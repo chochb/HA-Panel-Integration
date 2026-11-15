@@ -186,17 +186,18 @@ export class HaPanelChecklist extends LitElement {
     }
   }
 
-  /** Karte im HA-Editor öffnen: Ansicht im Bearbeitungsmodus, Karteneditor direkt. */
-  private _openEditor(n: TreeNode): void {
-    const rep = this._report;
-    if (!rep) return;
+  /** Ansicht und – falls direkt erreichbar (Karte in Abschnitt oder Ansicht) – Kartenpfad für HAs Editor. */
+  private _target(n: TreeNode): { view: number; cardPath?: number[] } {
     const p = n.path;
     const vi = p[0] === "views" && typeof p[1] === "number" ? p[1] : 0;
-    let cardPath: number[] | undefined;
-    if (p[0] === "views" && p[2] === "sections" && p[4] === "cards" && typeof p[3] === "number" && typeof p[5] === "number") cardPath = [vi, p[3], p[5]];
-    else if (p[0] === "views" && p[2] === "cards" && typeof p[3] === "number") cardPath = [vi, p[3]];
-    // Das Panel öffnet den HA-Editor im Vergleich (eingebettetes Dashboard) und darin den Karteneditor
-    this.dispatchEvent(new CustomEvent("open-editor", { detail: { view: vi, cardPath }, bubbles: true, composed: true }));
+    if (p[0] === "views" && p[2] === "sections" && p[4] === "cards" && typeof p[3] === "number" && typeof p[5] === "number") return { view: vi, cardPath: [vi, p[3], p[5]] };
+    if (p[0] === "views" && p[2] === "cards" && typeof p[3] === "number") return { view: vi, cardPath: [vi, p[3]] };
+    return { view: vi };
+  }
+
+  /** Das Panel öffnet die Ansicht im HA-Bearbeitungsmodus (Viewer) und darin ggf. den Karteneditor. */
+  private _openEditor(view: number, cardPath?: number[]): void {
+    this.dispatchEvent(new CustomEvent("open-editor", { detail: { view, cardPath }, bubbles: true, composed: true }));
   }
 
   private async _unignore(keys: string[]): Promise<void> {
@@ -218,7 +219,9 @@ export class HaPanelChecklist extends LitElement {
         <div class="lbl">${r.node.label}</div>
         <div class="message">${r.f.message}</div>
       </div>
-      <button class="small" title="Im HA-Editor öffnen (im Vergleich)" @click=${() => this._openEditor(r.node)}>✎ Editor</button>
+      ${this._target(r.node).cardPath
+        ? html`<button class="small" title="Karteneditor im Viewer öffnen" @click=${() => this._openEditor(this._target(r.node).view, this._target(r.node).cardPath)}>✎ Karte</button>`
+        : nothing}
       ${ignored
         ? html`<button class="small" @click=${() => this._unignore([r.key])}>Wieder anzeigen</button>`
         : html`<select
@@ -256,7 +259,11 @@ export class HaPanelChecklist extends LitElement {
       ${open.length
         ? views.map(
             (v) => html`<section class="group">
-              <h3>${v}</h3>
+              <h3>
+                <span>${v}</span>
+                <button class="small" title="Ansicht im Bearbeitungsmodus öffnen (für Einträge ohne direkten Karteneditor, z. B. Badges, Kopfbereich)"
+                  @click=${() => this._openEditor(this._target(open.find((r) => r.view === v)!.node).view)}>✎ Ansicht bearbeiten</button>
+              </h3>
               ${open.filter((r) => r.view === v).map((r) => this._row(r, false))}
             </section>`,
           )
@@ -280,7 +287,8 @@ export class HaPanelChecklist extends LitElement {
     .meta { opacity: 0.7; font-size: 12px; }
     .spacer { flex: 1; }
     .group { margin: 12px 0; }
-    h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; opacity: 0.85; }
+    h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+    h3 > span { opacity: 0.85; }
     h3.toggle { cursor: pointer; }
     .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; margin-bottom: 6px;
       background: var(--card-background-color, #1c1c1c); border: 1px solid var(--divider-color, #333); }

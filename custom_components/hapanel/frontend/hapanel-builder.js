@@ -625,17 +625,25 @@ var K, q = {
 			}
 		}
 	}
-	_openEditor(e) {
-		if (!this._report) return;
-		let t = e.path, n = t[0] === "views" && typeof t[1] == "number" ? t[1] : 0, r;
-		t[0] === "views" && t[2] === "sections" && t[4] === "cards" && typeof t[3] == "number" && typeof t[5] == "number" ? r = [
-			n,
-			t[3],
-			t[5]
-		] : t[0] === "views" && t[2] === "cards" && typeof t[3] == "number" && (r = [n, t[3]]), this.dispatchEvent(new CustomEvent("open-editor", {
+	_target(e) {
+		let t = e.path, n = t[0] === "views" && typeof t[1] == "number" ? t[1] : 0;
+		return t[0] === "views" && t[2] === "sections" && t[4] === "cards" && typeof t[3] == "number" && typeof t[5] == "number" ? {
+			view: n,
+			cardPath: [
+				n,
+				t[3],
+				t[5]
+			]
+		} : t[0] === "views" && t[2] === "cards" && typeof t[3] == "number" ? {
+			view: n,
+			cardPath: [n, t[3]]
+		} : { view: n };
+	}
+	_openEditor(e, t) {
+		this.dispatchEvent(new CustomEvent("open-editor", {
 			detail: {
-				view: n,
-				cardPath: r
+				view: e,
+				cardPath: t
 			},
 			bubbles: !0,
 			composed: !0
@@ -665,7 +673,7 @@ var K, q = {
         <div class="lbl">${e.node.label}</div>
         <div class="message">${e.f.message}</div>
       </div>
-      <button class="small" title="Im HA-Editor öffnen (im Vergleich)" @click=${() => this._openEditor(e.node)}>✎ Editor</button>
+      ${this._target(e.node).cardPath ? P`<button class="small" title="Karteneditor im Viewer öffnen" @click=${() => this._openEditor(this._target(e.node).view, this._target(e.node).cardPath)}>✎ Karte</button>` : I}
       ${t ? P`<button class="small" @click=${() => this._unignore([e.key])}>Wieder anzeigen</button>` : P`<select
             .value=${this._choice[e.key] ?? ""}
             @change=${(t) => this._choice = {
@@ -695,7 +703,11 @@ var K, q = {
       </div>
       ${this._msg ? P`<div class="msg ${this._msg.kind}" @click=${() => this._msg = void 0}>${this._msg.text}</div>` : I}
       ${r.length ? o.map((e) => P`<section class="group">
-              <h3>${e}</h3>
+              <h3>
+                <span>${e}</span>
+                <button class="small" title="Ansicht im Bearbeitungsmodus öffnen (für Einträge ohne direkten Karteneditor, z. B. Badges, Kopfbereich)"
+                  @click=${() => this._openEditor(this._target(r.find((t) => t.view === e).node).view)}>✎ Ansicht bearbeiten</button>
+              </h3>
               ${r.filter((t) => t.view === e).map((e) => this._row(e, !1))}
             </section>`) : P`<div class="msg ok">Keine offenen Befunde.</div>`}
       ${i.length ? P`<section class="group">
@@ -722,7 +734,8 @@ K = xe, K.properties = {
     .meta { opacity: 0.7; font-size: 12px; }
     .spacer { flex: 1; }
     .group { margin: 12px 0; }
-    h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; opacity: 0.85; }
+    h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+    h3 > span { opacity: 0.85; }
     h3.toggle { cursor: pointer; }
     .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; margin-bottom: 6px;
       background: var(--card-background-color, #1c1c1c); border: 1px solid var(--divider-color, #333); }
