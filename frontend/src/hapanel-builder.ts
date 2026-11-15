@@ -160,6 +160,7 @@ class HaPanelBuilder extends LitElement {
   declare private _previewStale: boolean;
   declare private _mode: "ha" | "schema";
   declare private _interactive: boolean;
+  declare private _haEdit: boolean;
   declare private _layerMsg?: string;
   declare private _gallery: Shot[];
   declare private _galleryBusy: boolean;
@@ -167,6 +168,7 @@ class HaPanelBuilder extends LitElement {
   static properties = {
     _mode: { state: true },
     _interactive: { state: true },
+    _haEdit: { state: true },
     _layerMsg: { state: true },
     _gallery: { state: true },
     _galleryBusy: { state: true },
@@ -219,6 +221,7 @@ class HaPanelBuilder extends LitElement {
     this._previewStale = false;
     this._mode = "ha";
     this._interactive = false;
+    this._haEdit = false;
     this._gallery = [];
     this._galleryBusy = false;
   }
@@ -281,9 +284,9 @@ class HaPanelBuilder extends LitElement {
         }
       },
       (ok, text) => (this._layerMsg = ok ? undefined : text),
+      (edit) => (this._haEdit = edit),
     );
     this._overlayFor = this._selected;
-    this._overlay.interactive = this._interactive;
     this._overlay.start();
     this._pushMarks();
   }
@@ -320,6 +323,46 @@ class HaPanelBuilder extends LitElement {
     const h = (d ? Math.round(d.height / den) : 960) + HA_HEADER;
     const s = Math.min(1, (window.innerHeight * 0.8) / h);
     return { w, h, s: Math.round(s * 1000) / 1000 };
+  }
+
+  // Schutzschicht im Prüfmodus: fängt alle Eingaben über dem Dashboard ab, HA bekommt nichts davon.
+  private _drag?: { x: number; y: number; moved: boolean };
+
+  private _framePoint(e: MouseEvent, s: number): { x: number; y: number } {
+    const r = (e.currentTarget as HTMLElement).parentElement!.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s };
+  }
+
+  private _shieldDown(e: PointerEvent): void {
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    this._drag = { x: e.clientX, y: e.clientY, moved: false };
+  }
+
+  private _shieldMove(e: PointerEvent, s: number): void {
+    const d = this._drag;
+    if (!d) return;
+    const dx = d.x - e.clientX, dy = d.y - e.clientY;
+    if (!d.moved && Math.hypot(dx, dy) < 6) return;
+    d.moved = true;
+    d.x = e.clientX;
+    d.y = e.clientY;
+    const p = this._framePoint(e, s);
+    this._overlay?.scroll(p.x, p.y, dx / s, dy / s);
+  }
+
+  private _shieldUp(e: PointerEvent, s: number): void {
+    const d = this._drag;
+    this._drag = undefined;
+    if (!d || d.moved) return;
+    const p = this._framePoint(e, s);
+    const where = this._overlay?.hit(p.x, p.y);
+    if (where) this._sel = where;
+  }
+
+  private _shieldWheel(e: WheelEvent, s: number): void {
+    e.preventDefault();
+    const p = this._framePoint(e, s);
+    this._overlay?.scroll(p.x, p.y, e.deltaX, e.deltaY);
   }
 
   private _frameSrc(): string {
@@ -1006,12 +1049,11 @@ class HaPanelBuilder extends LitElement {
                             title="Aus: Antippen wählt die Karte aus und löst nichts aus. Im HA-Bearbeitungsmodus wirkt das Antippen immer wie gewohnt."
                             @click=${() => {
                               this._interactive = !this._interactive;
-                              if (this._overlay) this._overlay.interactive = this._interactive;
                             }}
                           >
                             Bedienen: ${this._interactive ? "an" : "aus"}
                           </button>
-                          <span class="hint">Echtes HA-Dashboard in Displaygröße. Antippen wählt aus (löst nichts aus), Bearbeiten über das HA-Menü.</span>`
+                          <span class="hint">Prüfen: Antippen wählt aus, nichts wird ausgelöst. Ansichten wechseln und Bearbeiten über die HA-Kopfleiste; im Bearbeitungsmodus reagiert das Dashboard normal.</span>`
                       : nothing}
                   </div>
                   ${this._mode === "ha"
@@ -1025,6 +1067,16 @@ class HaPanelBuilder extends LitElement {
                               style="width:${f.w}px;height:${f.h}px;transform:scale(${f.s})"
                               title="HA-Dashboard"
                             ></iframe>
+                            ${this._interactive || this._haEdit
+                              ? nothing
+                              : html`<div
+                                  class="shield"
+                                  style="top:${HA_HEADER * f.s}px"
+                                  @pointerdown=${(e: PointerEvent) => this._shieldDown(e)}
+                                  @pointermove=${(e: PointerEvent) => this._shieldMove(e, f.s)}
+                                  @pointerup=${(e: PointerEvent) => this._shieldUp(e, f.s)}
+                                  @wheel=${(e: WheelEvent) => this._shieldWheel(e, f.s)}
+                                ></div>`}
                           </div>`;
                         })()}`
                     : html`<div class="tabs">
@@ -1098,7 +1150,8 @@ class HaPanelBuilder extends LitElement {
   }
 
   static styles = css`
-    .frame-wrap { overflow: hidden; margin-top: 8px; }
+    .frame-wrap { overflow: hidden; margin-top: 8px; position: relative; }
+    .shield { position: absolute; left: 0; right: 0; bottom: 0; cursor: pointer; touch-action: none; }
     iframe.ha { display: block; transform-origin: 0 0; border: 1px solid var(--divider-color, #444); border-radius: 12px; background: var(--primary-background-color, #111); }
     .replaced-sample { display: inline-block; width: 14px; height: 10px; border: 2px dashed #f44336; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
     .gallery-item img { width: 100%; border-radius: 8px; border: 1px solid var(--divider-color, #444); }

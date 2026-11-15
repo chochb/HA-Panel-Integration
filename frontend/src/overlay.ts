@@ -60,8 +60,6 @@ function rectOf(el: Element): DOMRect | undefined {
   return r.width >= 2 && r.height >= 2 ? r : undefined;
 }
 
-const GUARDED = ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click", "dblclick", "contextmenu"];
-
 export class DashboardOverlay {
   private frame: HTMLIFrameElement;
   private marks = new Map<string, Mark>();
@@ -71,9 +69,7 @@ export class DashboardOverlay {
   private raf = 0;
   private lastView = -1;
   private failed = false;
-  /** false = Prüfmodus: Antippen einer Karte wählt sie aus statt sie auszulösen (außer im HA-Bearbeitungsmodus). */
-  interactive = false;
-  private guarded?: Window;
+  private lastEdit?: boolean;
   selected?: string;
 
   constructor(
@@ -81,6 +77,7 @@ export class DashboardOverlay {
     private onPick: (where: string) => void,
     private onView: (view: number) => void,
     private onStatus: (ok: boolean, text?: string) => void,
+    private onEdit: (edit: boolean) => void = () => undefined,
   ) {
     this.frame = frame;
   }
@@ -95,10 +92,51 @@ export class DashboardOverlay {
     if (this.timer) clearInterval(this.timer);
     this.timer = undefined;
     this.frame.removeEventListener("load", this.onLoad);
-    if (this.guarded) for (const t of GUARDED) this.guarded.removeEventListener(t, this.guard, { capture: true });
-    this.guarded = undefined;
     this.layer?.remove();
     this.layer = undefined;
+  }
+
+  /** Kleinste Karte/Badge unter dem Punkt (iframe-Koordinaten). */
+  hit(x: number, y: number): string | undefined {
+    let best: { where: string; area: number } | undefined;
+    for (const b of this.boxes) {
+      const r = rectOf(b.el);
+      if (!r || x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
+      const area = r.width * r.height;
+      if (!best || area < best.area) best = { where: b.where, area };
+    }
+    return best?.where;
+  }
+
+  /** Scrollen am Punkt an das passende scrollbare Element weitergeben (sonst an das Dokument). */
+  scroll(x: number, y: number, dx: number, dy: number): void {
+    try {
+      const doc = this.frame.contentDocument;
+      const win = this.frame.contentWindow;
+      if (!doc || !win) return;
+      let el: Element | null = doc.elementFromPoint(x, y);
+      while (el?.shadowRoot) {
+        const inner = el.shadowRoot.elementFromPoint(x, y);
+        if (!inner || inner === el) break;
+        el = inner;
+      }
+      let rx = dx, ry = dy;
+      while (el && (rx || ry)) {
+        const cs = win.getComputedStyle(el);
+        const canY = ry && el.scrollHeight > el.clientHeight + 1 && /auto|scroll|overlay/.test(cs.overflowY);
+        const canX = rx && el.scrollWidth > el.clientWidth + 1 && /auto|scroll|overlay/.test(cs.overflowX);
+        if (canY || canX) {
+          const bx = el.scrollLeft, by = el.scrollTop;
+          el.scrollBy(canX ? rx : 0, canY ? ry : 0);
+          if (el.scrollLeft !== bx) rx = 0;
+          if (el.scrollTop !== by) ry = 0;
+        }
+        el = el.parentElement ?? ((el.getRootNode() as ShadowRoot).host ?? null);
+      }
+      if (rx || ry) win.scrollBy(rx, ry);
+    } catch {
+      /* Schicht ist optional */
+    }
   }
 
   setMarks(marks: Map<string, Mark>): void {
@@ -120,44 +158,23 @@ export class DashboardOverlay {
     this.frame.contentWindow?.addEventListener("resize", req);
   };
 
-  /** Eingabe-Wache am aktuellen Fenster des iframes anbringen (auch wenn es schon vor start() geladen war). */
-  private attachGuard(): void {
-    const win = this.frame.contentWindow;
-    if (!win || win === this.guarded) return;
-    for (const t of GUARDED) win.addEventListener(t, this.guard, { capture: true });
-    this.guarded = win;
-  }
 
-  /** Im Prüfmodus Eingaben auf Karten/Badges abfangen, bevor HA sie sieht; ein Klick wählt die Karte aus. */
-  private guard = (e: Event): void => {
-    try {
-      if (this.interactive) return;
-      const doc = this.frame.contentDocument;
-      const root = doc ? (first(doc, "hui-root") as (Element & { lovelace?: { editMode?: boolean } }) | undefined) : undefined;
-      if (root?.lovelace?.editMode) return;
-      const path = e.composedPath();
-      if (this.layer && path.includes(this.layer)) return;
-      const hit = this.boxes.find((b) => path.includes(b.el));
-      if (!hit) return;
-      e.stopImmediatePropagation();
-      if (e.type === "click" || e.type === "contextmenu" || e.type === "dblclick") e.preventDefault();
-      if (e.type === "click") this.onPick(hit.where);
-    } catch {
-      /* Schicht ist optional */
-    }
-  };
 
   /** Karten/Badges der aktuellen Ansicht im HA-DOM suchen und ihrer Konfigurationsstelle zuordnen. */
   private scan(): void {
     try {
       const doc = this.frame.contentDocument;
       if (!doc?.body) return;
-      this.attachGuard();
       const root = first(doc, "hui-root") as (Element & { _curView?: number | string }) | undefined;
       if (!root) {
         this.boxes = [];
         this.draw();
         return;
+      }
+      const edit = !!(root as Element & { lovelace?: { editMode?: boolean } }).lovelace?.editMode;
+      if (edit !== this.lastEdit) {
+        this.lastEdit = edit;
+        this.onEdit(edit);
       }
       const v = typeof root._curView === "number" ? root._curView : 0;
       if (v !== this.lastView) {
