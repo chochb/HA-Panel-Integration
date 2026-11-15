@@ -60,6 +60,8 @@ function rectOf(el: Element): DOMRect | undefined {
   return r.width >= 2 && r.height >= 2 ? r : undefined;
 }
 
+const GUARDED = ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click", "dblclick", "contextmenu"];
+
 export class DashboardOverlay {
   private frame: HTMLIFrameElement;
   private marks = new Map<string, Mark>();
@@ -69,6 +71,8 @@ export class DashboardOverlay {
   private raf = 0;
   private lastView = -1;
   private failed = false;
+  /** false = Prüfmodus: Antippen einer Karte wählt sie aus statt sie auszulösen (außer im HA-Bearbeitungsmodus). */
+  interactive = false;
   selected?: string;
 
   constructor(
@@ -110,7 +114,28 @@ export class DashboardOverlay {
       });
     };
     doc.addEventListener("scroll", req, { capture: true, passive: true });
-    this.frame.contentWindow?.addEventListener("resize", req);
+    const win = this.frame.contentWindow;
+    win?.addEventListener("resize", req);
+    for (const t of GUARDED) win?.addEventListener(t, this.guard, { capture: true });
+  };
+
+  /** Im Prüfmodus Eingaben auf Karten/Badges abfangen, bevor HA sie sieht; ein Klick wählt die Karte aus. */
+  private guard = (e: Event): void => {
+    try {
+      if (this.interactive) return;
+      const doc = this.frame.contentDocument;
+      const root = doc ? (first(doc, "hui-root") as (Element & { lovelace?: { editMode?: boolean } }) | undefined) : undefined;
+      if (root?.lovelace?.editMode) return;
+      const path = e.composedPath();
+      if (this.layer && path.includes(this.layer)) return;
+      const hit = this.boxes.find((b) => path.includes(b.el));
+      if (!hit) return;
+      e.stopImmediatePropagation();
+      if (e.type === "click" || e.type === "contextmenu" || e.type === "dblclick") e.preventDefault();
+      if (e.type === "click") this.onPick(hit.where);
+    } catch {
+      /* Schicht ist optional */
+    }
   };
 
   /** Karten/Badges der aktuellen Ansicht im HA-DOM suchen und ihrer Konfigurationsstelle zuordnen. */

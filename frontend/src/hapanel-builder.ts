@@ -92,6 +92,9 @@ interface Shot {
   height: number;
 }
 
+/** Höhe der HA-Kopfleiste (Ansichts-Tabs), die es in der App nicht gibt. */
+const HA_HEADER = 56;
+
 const LEVEL_TEXT: Record<Level, string> = {
   ok: "geht",
   superfluous: "überflüssig",
@@ -156,12 +159,14 @@ class HaPanelBuilder extends LitElement {
   declare private _previewError?: string;
   declare private _previewStale: boolean;
   declare private _mode: "ha" | "schema";
+  declare private _interactive: boolean;
   declare private _layerMsg?: string;
   declare private _gallery: Shot[];
   declare private _galleryBusy: boolean;
 
   static properties = {
     _mode: { state: true },
+    _interactive: { state: true },
     _layerMsg: { state: true },
     _gallery: { state: true },
     _galleryBusy: { state: true },
@@ -213,6 +218,7 @@ class HaPanelBuilder extends LitElement {
     this._previewBusy = false;
     this._previewStale = false;
     this._mode = "ha";
+    this._interactive = false;
     this._gallery = [];
     this._galleryBusy = false;
   }
@@ -277,6 +283,7 @@ class HaPanelBuilder extends LitElement {
       (ok, text) => (this._layerMsg = ok ? undefined : text),
     );
     this._overlayFor = this._selected;
+    this._overlay.interactive = this._interactive;
     this._overlay.start();
     this._pushMarks();
   }
@@ -304,10 +311,15 @@ class HaPanelBuilder extends LitElement {
     this._overlay.setMarks(marks);
   }
 
-  /** Breite des HA-Dashboards = Breite des gewählten Displays in dp (HA rechnet dann dieselben Spalten). */
-  private _frameWidth(): number {
+  /** Größe des HA-Dashboards = Displaygröße in dp (HA rechnet dann dieselben Spalten) plus HA-Kopfleiste,
+   *  die die App nicht hat. Passt das nicht in den Platz, wird das Ganze maßstäblich verkleinert. */
+  private _frameSize(): { w: number; h: number; s: number } {
     const d = this._dev();
-    return d && d.density ? Math.round(d.width / d.density) : 480;
+    const den = d && d.density ? d.density : 1.5;
+    const w = d ? Math.round(d.width / den) : 480;
+    const h = (d ? Math.round(d.height / den) : 960) + HA_HEADER;
+    const s = Math.min(1, (window.innerHeight * 0.8) / h);
+    return { w, h, s: Math.round(s * 1000) / 1000 };
   }
 
   private _frameSrc(): string {
@@ -989,19 +1001,32 @@ class HaPanelBuilder extends LitElement {
                     <button class="small ${this._mode === "ha" ? "primary" : ""}" @click=${() => (this._mode = "ha")}>HA-Dashboard</button>
                     <button class="small ${this._mode === "schema" ? "primary" : ""}" @click=${() => (this._mode = "schema")}>Schema</button>
                     ${this._mode === "ha"
-                      ? html`<span class="hint">Echtes HA-Dashboard in Display-Breite, bearbeitbar wie gewohnt. Rahmen = Befund, Marke antippen = Details.</span>`
+                      ? html`<button
+                            class="small ${this._interactive ? "primary" : ""}"
+                            title="Aus: Antippen wählt die Karte aus und löst nichts aus. Im HA-Bearbeitungsmodus wirkt das Antippen immer wie gewohnt."
+                            @click=${() => {
+                              this._interactive = !this._interactive;
+                              if (this._overlay) this._overlay.interactive = this._interactive;
+                            }}
+                          >
+                            Bedienen: ${this._interactive ? "an" : "aus"}
+                          </button>
+                          <span class="hint">Echtes HA-Dashboard in Displaygröße. Antippen wählt aus (löst nichts aus), Bearbeiten über das HA-Menü.</span>`
                       : nothing}
                   </div>
                   ${this._mode === "ha"
                     ? html`${this._layerMsg ? html`<div class="msg info">${this._layerMsg}</div>` : nothing}
-                        <div class="frame-wrap">
-                          <iframe
-                            class="ha"
-                            src=${this._frameUrl || this._frameSrc()}
-                            style="width:${this._frameWidth()}px"
-                            title="HA-Dashboard"
-                          ></iframe>
-                        </div>`
+                        ${(() => {
+                          const f = this._frameSize();
+                          return html`<div class="frame-wrap" style="width:${f.w * f.s}px;height:${f.h * f.s}px">
+                            <iframe
+                              class="ha"
+                              src=${this._frameUrl || this._frameSrc()}
+                              style="width:${f.w}px;height:${f.h}px;transform:scale(${f.s})"
+                              title="HA-Dashboard"
+                            ></iframe>
+                          </div>`;
+                        })()}`
                     : html`<div class="tabs">
                     ${views.map((x) => {
                       const vc = this._get(x.path) ?? {};
@@ -1073,8 +1098,8 @@ class HaPanelBuilder extends LitElement {
   }
 
   static styles = css`
-    .frame-wrap { overflow-x: auto; margin-top: 8px; }
-    iframe.ha { display: block; height: 78vh; border: 1px solid var(--divider-color, #444); border-radius: 12px; background: var(--primary-background-color, #111); }
+    .frame-wrap { overflow: hidden; margin-top: 8px; }
+    iframe.ha { display: block; transform-origin: 0 0; border: 1px solid var(--divider-color, #444); border-radius: 12px; background: var(--primary-background-color, #111); }
     .replaced-sample { display: inline-block; width: 14px; height: 10px; border: 2px dashed #f44336; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
     .gallery-item img { width: 100%; border-radius: 8px; border: 1px solid var(--divider-color, #444); }
     :host {
