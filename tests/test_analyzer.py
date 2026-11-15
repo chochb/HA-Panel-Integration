@@ -33,7 +33,7 @@ CONFIG = {
                             "icon": "ios:lamp",
                             "color": "amber",
                             "grid_options": {"columns": 6, "rows": 1, "min_rows": 1},
-                            "features": [{"type": "light-brightness"}, {"type": "fan-speed"}],
+                            "features": [{"type": "light-brightness"}, {"type": "bar-gauge"}],
                             "tap_action": {"action": "url", "url_path": "https://x"},
                             "visibility": [{"condition": "location", "locations": ["home"]}],
                         },
@@ -76,7 +76,7 @@ def _by_where(res):
 
 def test_summary_and_levels():
     res = analyzer.analyze(CONFIG, "db-test")
-    assert res["app_version"] == "0.9"
+    assert res["app_version"] == "0.11"
     assert res["summary"]["level"] == "unsupported"
     assert res["summary"]["cards"] == 8  # 6 im Abschnitt + Bild im Pop-up + Markdown
 
@@ -87,7 +87,7 @@ def test_card_and_option_findings():
     assert f["kiosk_mode"]["level"] == "superfluous"
     assert f["views[0].background"]["level"] == "superfluous"
     assert f[f"{sec}.column_span"]["level"] == "unsupported"
-    assert f[f"{sec}.cards[0].color"]["level"] == "unsupported"
+    assert f"{sec}.cards[0].color" not in f  # Kachelfarbe seit App 0.11 unterstützt
     assert f[f"{sec}.cards[0].grid_options.min_rows"]["level"] == "superfluous"
     assert f[f"{sec}.cards[0].features[1]"]["level"] == "unsupported"
     # nicht unterstützte Aktion und Bedingung: entfernbar, aber standardmäßig nicht
@@ -156,7 +156,7 @@ def test_apply_removals_default_targets():
     assert "kiosk_mode" not in cleaned
     cards = cleaned["views"][0]["sections"][0]["cards"]
     assert [c["type"] for c in cards] == ["tile", "thermostat", "custom:bubble-card", "custom:bubble-card", "clock"]
-    assert "color" not in cards[0] and "tap_action" in cards[0]  # Aktion bleibt (default False)
+    assert "color" in cards[0] and "tap_action" in cards[0]  # Farbe unterstützt, Aktion bleibt (default False)
     assert cards[0]["features"] == [{"type": "light-brightness"}]
     # zweiter Durchlauf: nur noch Befunde ohne Standard-Entfernung
     again = analyzer.analyze(cleaned, "db-test")
@@ -174,3 +174,26 @@ def test_paths_keep_original_view_index():
     f = _by_where(res)
     assert f["views[0]"]["level"] == "unsupported"
     assert "views[1].kiosk" in f
+
+
+def test_tile_replacement():
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [
+        {"type": "entities", "entities": ["light.a", {"entity": "switch.b", "name": "B"}, {"type": "divider"}]},
+        {"type": "custom:foo-card", "entity": "sensor.c", "grid_options": {"columns": 6, "rows": 3}},
+        {"type": "custom:bar-card", "title": "ohne Entität"},
+    ]}]}]}
+    res = analyzer.analyze(cfg, "db-x")
+    f = {x["where"]: x for x in _all(res["tree"])}
+    sec = "views[0].sections[0]"
+    stack = f[f"{sec}.cards[0]"]["replacement"]
+    assert stack == {"type": "vertical-stack", "cards": [
+        {"type": "tile", "entity": "light.a"}, {"type": "tile", "entity": "switch.b", "name": "B"}]}
+    assert f[f"{sec}.cards[1]"]["replacement"] == {"type": "tile", "entity": "sensor.c", "grid_options": {"columns": 6}}
+    assert "replacement" not in f[f"{sec}.cards[2]"]
+    repl = [{"path": f[f"{sec}.cards[1]"]["target"], "card": f[f"{sec}.cards[1]"]["replacement"]}]
+    out = analyzer.apply_removals(cfg, [f[f"{sec}.cards[2]"]["target"]], repl)
+    cards = out["views"][0]["sections"][0]["cards"]
+    assert [c["type"] for c in cards] == ["entities", "tile"]
+    assert cfg["views"][0]["sections"][0]["cards"][1]["type"] == "custom:foo-card"  # Original unverändert
+    again = analyzer.analyze(out, "db-x")
+    assert all(x["where"] != f"{sec}.cards[1]" or x["level"] != "unsupported" for x in _all(again["tree"]))

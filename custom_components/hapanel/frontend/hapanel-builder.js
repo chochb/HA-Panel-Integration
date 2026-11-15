@@ -609,18 +609,31 @@ var ve = class extends Y {
 	_targets() {
 		let e = [];
 		return this._analysis && this._walkFindings(this._analysis.tree, (t) => {
-			t.target && this._choice[t.where] && e.push(t.target);
+			t.target && !t.replacement && this._choice[t.where] && e.push(t.target);
 		}), e;
+	}
+	_replacements() {
+		let e = [];
+		return this._analysis && this._walkFindings(this._analysis.tree, (t) => {
+			t.target && t.replacement && this._choice[t.where] && e.push({
+				path: t.target,
+				card: t.replacement
+			});
+		}), e;
+	}
+	_changeCount() {
+		return this._targets().length + this._replacements().length;
 	}
 	async _cleaned() {
 		return (await this.hass.callWS({
 			type: "hapanel/apply",
 			config: this._config,
-			targets: this._targets()
+			targets: this._targets(),
+			replace: this._replacements()
 		})).config;
 	}
 	async _applyInPlace() {
-		let e = this._targets().length;
+		let e = this._changeCount();
 		if (!e) return;
 		let t = this._dashboards.find((e) => e.url_path === this._selected)?.title ?? this._selected;
 		if (confirm(`${e} Änderung(en) in „${t}“ speichern?\nVorher wird eine Sicherung angelegt.`)) {
@@ -747,7 +760,7 @@ var ve = class extends Y {
 		return this._analysis?.tree.children.filter((e) => e.kind === "view") ?? [];
 	}
 	_removed(e) {
-		return e.findings.some((t) => t.target && t.where === e.where && this._choice[t.where]);
+		return e.findings.some((t) => t.target && !t.replacement && t.where === e.where && this._choice[t.where]);
 	}
 	_setChoice(e, t) {
 		this._choice = {
@@ -837,7 +850,7 @@ var ve = class extends Y {
           type="checkbox"
           .checked=${!!this._choice[e.where]}
           @change=${(t) => this._setChoice(e.where, t.target.checked)}
-          title="Beim Anwenden entfernen"
+          title=${e.replacement ? "Beim Anwenden als Kachel darstellen" : "Beim Anwenden entfernen"}
         />` : R`<span class="nobox"></span>`}<span class="dot ${e.level}"></span
         ><span>${t ? R`<b>${t}:</b> ` : B}${e.message}</span></label
       >
@@ -977,7 +990,7 @@ var ve = class extends Y {
     </section>`;
 	}
 	render() {
-		let e = this._analysis, t = this._views(), n = t.find((e) => e.path[1] === this._viewIdx) ?? t[0], r = this._targets().length;
+		let e = this._analysis, t = this._views(), n = t.find((e) => e.path[1] === this._viewIdx) ?? t[0], r = this._changeCount();
 		return R`
       <div class="toolbar">
         ${this.narrow ? R`<button class="icon" @click=${this._toggleMenu} title="Menü">☰</button>` : B}
@@ -1010,7 +1023,7 @@ var ve = class extends Y {
 			"superfluous",
 			"unsupported"
 		].map((t) => R`<span class="chip"><span class="dot ${t}"></span>${e.summary.cards_by_level[t]} ${Z[t]}</span>`)}
-                <span class="chip">${r} zum Entfernen markiert</span>
+                <span class="chip">${r} Änderung(en) markiert</span>
                 <button class="small" @click=${() => this._setAll("superfluous", !0)}>Überflüssiges markieren</button>
                 <button class="small" @click=${() => this._setAll("all", !1)}>Keine</button>
               </div>` : R`<p class="hint">

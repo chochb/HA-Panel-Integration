@@ -77,12 +77,13 @@ async def ws_analyze(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Required("type"): "hapanel/apply",
         vol.Required("config"): dict,
         vol.Required("targets"): [[vol.Any(str, int)]],
+        vol.Optional("replace", default=[]): [{vol.Required("path"): [vol.Any(str, int)], vol.Required("card"): dict}],
     }
 )
 @callback
 def ws_apply(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Bereinigte Konfiguration berechnen (speichert nichts)."""
-    connection.send_result(msg["id"], {"config": analyzer.apply_removals(msg["config"], msg["targets"])})
+    connection.send_result(msg["id"], {"config": analyzer.apply_removals(msg["config"], msg["targets"], msg["replace"])})
 
 
 @websocket_api.require_admin

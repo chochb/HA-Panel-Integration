@@ -8,6 +8,8 @@ die bereinigte Konfiguration.
 
 from __future__ import annotations
 
+import copy
+
 import json
 from pathlib import Path
 from typing import Any
@@ -55,16 +57,18 @@ class _Node:
         message: str,
         target: PathT | None = None,
         default: bool = True,
+        replacement: dict[str, Any] | None = None,
     ) -> None:
-        self.findings.append(
-            {
-                "level": level,
-                "message": message,
-                "target": target,
-                "where": path_str(target) if target is not None else path_str(self.path),
-                "default": bool(target is not None and default),
-            }
-        )
+        finding = {
+            "level": level,
+            "message": message,
+            "target": target,
+            "where": path_str(target) if target is not None else path_str(self.path),
+            "default": bool(target is not None and default),
+        }
+        if replacement is not None:
+            finding["replacement"] = replacement
+        self.findings.append(finding)
 
     @property
     def level(self) -> str:
@@ -329,7 +333,11 @@ class Analyzer:
         else:
             spec = self.caps["cards"].get(ctype)
         if spec is None:
-            node.add(UNSUPPORTED, f"Kartentyp „{ctype}“ wird von HA Panel nicht dargestellt", path)
+            repl = tile_replacement(card)
+            if repl is not None:
+                node.add(UNSUPPORTED, f"Kartentyp „{ctype}“ wird von HA Panel nicht dargestellt – Ersatz: als Kachel", path, replacement=repl)
+            else:
+                node.add(UNSUPPORTED, f"Kartentyp „{ctype}“ wird von HA Panel nicht dargestellt", path)
             self.cards_by_level[UNSUPPORTED] += 1
             return node
         if spec.get("card_level"):
@@ -482,11 +490,49 @@ def analyze(config: dict[str, Any], url_path: str | None, caps: dict[str, Any] |
     return Analyzer(caps or load_capabilities(), config, url_path).run()
 
 
-def apply_removals(config: Any, targets: list[PathT]) -> Any:
-    """Konfiguration ohne die angegebenen Pfade zurückgeben (Original bleibt unverändert)."""
+def _tile(entry: Any) -> dict[str, Any] | None:
+    """Kachel aus einem Entitätseintrag (Zeichenkette oder {entity, name, icon})."""
+    if isinstance(entry, str) and "." in entry:
+        return {"type": "tile", "entity": entry}
+    if isinstance(entry, dict) and isinstance(entry.get("entity"), str) and "." in entry["entity"]:
+        tile: dict[str, Any] = {"type": "tile", "entity": entry["entity"]}
+        for key in ("name", "icon"):
+            if isinstance(entry.get(key), str) and entry[key]:
+                tile[key] = entry[key]
+        return tile
+    return None
+
+
+def tile_replacement(card: dict[str, Any]) -> dict[str, Any] | None:
+    """Ersatzregel für nicht darstellbare Karten: eine Entität -> Kachel, Entitätsliste -> Kacheln untereinander."""
+    if isinstance(card.get("entity"), str):
+        tile = _tile(card)
+        if tile is None:
+            return None
+        go = card.get("grid_options")
+        if isinstance(go, dict) and "columns" in go:
+            tile["grid_options"] = {"columns": go["columns"]}
+        return tile
+    entities = card.get("entities")
+    if isinstance(entities, list):
+        tiles = [t for t in (_tile(e) for e in entities) if t is not None]
+        if not tiles:
+            return None
+        if len(tiles) == 1:
+            return tiles[0]
+        stack: dict[str, Any] = {"type": "vertical-stack", "cards": tiles}
+        return stack
+    return None
+
+
+def apply_removals(config: Any, targets: list[PathT], replacements: list[dict[str, Any]] | None = None) -> Any:
+    """Konfiguration ohne die angegebenen Pfade zurückgeben, Ersatzkarten einsetzen (Original bleibt unverändert)."""
     marks = {tuple(t) for t in targets if t}
+    repl = {tuple(r["path"]): r["card"] for r in (replacements or []) if r.get("path")}
 
     def rebuild(obj: Any, path: tuple) -> Any:
+        if path in repl:
+            return copy.deepcopy(repl[path])
         if isinstance(obj, dict):
             return {k: rebuild(v, path + (k,)) for k, v in obj.items() if path + (k,) not in marks}
         if isinstance(obj, list):

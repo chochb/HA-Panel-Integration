@@ -14,6 +14,8 @@ interface Finding {
   target: PathT | null;
   where: string;
   default: boolean;
+  /** Ersatzkarte (Kachel) statt Entfernen */
+  replacement?: Record<string, unknown>;
 }
 
 interface TreeNode {
@@ -277,9 +279,23 @@ class HaPanelBuilder extends LitElement {
     const out: PathT[] = [];
     if (!this._analysis) return out;
     this._walkFindings(this._analysis.tree, (f) => {
-      if (f.target && this._choice[f.where]) out.push(f.target);
+      if (f.target && !f.replacement && this._choice[f.where]) out.push(f.target);
     });
     return out;
+  }
+
+  /** Markierte Ersatzregeln: Karte wird als Kachel dargestellt statt entfernt. */
+  private _replacements(): { path: PathT; card: Record<string, unknown> }[] {
+    const out: { path: PathT; card: Record<string, unknown> }[] = [];
+    if (!this._analysis) return out;
+    this._walkFindings(this._analysis.tree, (f) => {
+      if (f.target && f.replacement && this._choice[f.where]) out.push({ path: f.target, card: f.replacement });
+    });
+    return out;
+  }
+
+  private _changeCount(): number {
+    return this._targets().length + this._replacements().length;
   }
 
   private async _cleaned(): Promise<unknown> {
@@ -287,12 +303,13 @@ class HaPanelBuilder extends LitElement {
       type: "hapanel/apply",
       config: this._config,
       targets: this._targets(),
+      replace: this._replacements(),
     });
     return res.config;
   }
 
   private async _applyInPlace(): Promise<void> {
-    const n = this._targets().length;
+    const n = this._changeCount();
     if (!n) return;
     const title = this._dashboards.find((d) => d.url_path === this._selected)?.title ?? this._selected;
     if (!confirm(`${n} Änderung(en) in „${title}“ speichern?\nVorher wird eine Sicherung angelegt.`)) return;
@@ -402,7 +419,7 @@ class HaPanelBuilder extends LitElement {
 
   /** Karte/Badge wird beim Anwenden entfernt? */
   private _removed(n: TreeNode): boolean {
-    return n.findings.some((f) => f.target && f.where === n.where && this._choice[f.where]);
+    return n.findings.some((f) => f.target && !f.replacement && f.where === n.where && this._choice[f.where]);
   }
 
   private _setChoice(where: string, value: boolean): void {
@@ -513,7 +530,7 @@ class HaPanelBuilder extends LitElement {
           type="checkbox"
           .checked=${!!this._choice[f.where]}
           @change=${(e: Event) => this._setChoice(f.where, (e.target as HTMLInputElement).checked)}
-          title="Beim Anwenden entfernen"
+          title=${f.replacement ? "Beim Anwenden als Kachel darstellen" : "Beim Anwenden entfernen"}
         />`
       : html`<span class="nobox"></span>`;
     return html`<li class="finding">
@@ -738,7 +755,7 @@ class HaPanelBuilder extends LitElement {
     const a = this._analysis;
     const views = this._views();
     const v = views.find((x) => x.path[1] === this._viewIdx) ?? views[0];
-    const selectedCount = this._targets().length;
+    const selectedCount = this._changeCount();
     return html`
       <div class="toolbar">
         ${this.narrow ? html`<button class="icon" @click=${this._toggleMenu} title="Menü">☰</button>` : nothing}
@@ -773,7 +790,7 @@ class HaPanelBuilder extends LitElement {
                 ${(["ok", "partial", "superfluous", "unsupported"] as Level[]).map(
                   (l) => html`<span class="chip"><span class="dot ${l}"></span>${a.summary.cards_by_level[l]} ${LEVEL_TEXT[l]}</span>`,
                 )}
-                <span class="chip">${selectedCount} zum Entfernen markiert</span>
+                <span class="chip">${selectedCount} Änderung(en) markiert</span>
                 <button class="small" @click=${() => this._setAll("superfluous", true)}>Überflüssiges markieren</button>
                 <button class="small" @click=${() => this._setAll("all", false)}>Keine</button>
               </div>`
