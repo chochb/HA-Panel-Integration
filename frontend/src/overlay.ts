@@ -64,7 +64,9 @@ export class DashboardOverlay {
   private frame: HTMLIFrameElement;
   private marks = new Map<string, Mark>();
   private boxes: Box[] = [];
-  private layer?: HTMLDivElement;
+  /** Zeichenfläche im Builder über dem iframe; scale = Verkleinerung des iframes. */
+  host?: HTMLElement;
+  scale = 1;
   private timer?: number;
   private raf = 0;
   private lastView = -1;
@@ -92,8 +94,7 @@ export class DashboardOverlay {
     if (this.timer) clearInterval(this.timer);
     this.timer = undefined;
     this.frame.removeEventListener("load", this.onLoad);
-    this.layer?.remove();
-    this.layer = undefined;
+    if (this.host) this.host.innerHTML = "";
   }
 
   /** Kleinste Karte/Badge unter dem Punkt (iframe-Koordinaten). */
@@ -145,7 +146,6 @@ export class DashboardOverlay {
   }
 
   private onLoad = (): void => {
-    this.layer = undefined;
     const doc = this.frame.contentDocument;
     if (!doc) return;
     const req = (): void => {
@@ -215,22 +215,13 @@ export class DashboardOverlay {
     }
   }
 
-  private ensureLayer(doc: Document): HTMLDivElement {
-    if (this.layer && this.layer.isConnected) return this.layer;
-    const l = doc.createElement("div");
-    l.id = "hapanel-overlay";
-    l.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:6;";
-    doc.body.appendChild(l);
-    this.layer = l;
-    return l;
-  }
 
   /** Rahmen und Marken neu zeichnen (bei Scrollen, Größenänderung, neuen Befunden). */
   draw(): void {
     try {
-      const doc = this.frame.contentDocument;
-      if (!doc?.body) return;
-      const layer = this.ensureLayer(doc);
+      const host = this.host;
+      if (!host || !this.frame.contentDocument?.body) return;
+      const k = this.scale;
       const parts: string[] = [];
       for (const b of this.boxes) {
         const m = this.marks.get(b.where);
@@ -246,26 +237,18 @@ export class DashboardOverlay {
           : "";
         const glow = sel ? "box-shadow:0 0 0 3px rgba(3,169,244,.8);" : "";
         parts.push(
-          `<div style="position:fixed;left:${r.left - 2}px;top:${r.top - 2}px;width:${r.width + 4}px;height:${r.height + 4}px;` +
-            `border:${width}px ${style} ${col};border-radius:14px;box-sizing:border-box;${hatch}${glow}${m.level === "ok" ? "opacity:.45;" : ""}"></div>`,
+          `<div style="position:absolute;left:${(r.left - 2) * k}px;top:${(r.top - 2) * k}px;width:${(r.width + 4) * k}px;height:${(r.height + 4) * k}px;` +
+            `border:${width}px ${style} ${col};border-radius:${14 * k}px;box-sizing:border-box;${hatch}${glow}${m.level === "ok" ? "opacity:.45;" : ""}"></div>`,
         );
         if (m.level !== "ok" || m.removed || m.replaced) {
           const txt = m.replaced ? "→ Kachel" : m.removed ? "entfällt" : String(m.count || "");
           parts.push(
-            `<button data-where="${b.where}" title="${m.label.replace(/"/g, "&quot;")}" style="position:fixed;left:${r.left + 6}px;top:${r.top + 4}px;` +
-              `pointer-events:auto;cursor:pointer;border:none;border-radius:10px;padding:2px 8px;font:600 11px sans-serif;` +
-              `color:#fff;background:${col};box-shadow:0 1px 3px rgba(0,0,0,.4);">● ${txt}</button>`,
+            `<span style="position:absolute;left:${(r.left + 6) * k}px;top:${(r.top + 4) * k}px;border-radius:10px;padding:1px 7px;` +
+              `font:600 11px sans-serif;color:#fff;background:${col};box-shadow:0 1px 3px rgba(0,0,0,.4);">● ${txt}</span>`,
           );
         }
       }
-      layer.innerHTML = parts.join("");
-      layer.querySelectorAll("button[data-where]").forEach((el) =>
-        el.addEventListener("click", (e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          this.onPick((el as HTMLElement).dataset.where ?? "");
-        }),
-      );
+      host.innerHTML = parts.join("");
     } catch {
       /* Schicht ist optional */
     }

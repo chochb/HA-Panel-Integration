@@ -161,6 +161,7 @@ class HaPanelBuilder extends LitElement {
   declare private _mode: "ha" | "schema";
   declare private _interactive: boolean;
   declare private _haEdit: boolean;
+  declare private _hover?: { where: string; x: number; y: number };
   declare private _layerMsg?: string;
   declare private _gallery: Shot[];
   declare private _galleryBusy: boolean;
@@ -169,6 +170,7 @@ class HaPanelBuilder extends LitElement {
     _mode: { state: true },
     _interactive: { state: true },
     _haEdit: { state: true },
+    _hover: { state: true },
     _layerMsg: { state: true },
     _gallery: { state: true },
     _galleryBusy: { state: true },
@@ -242,6 +244,11 @@ class HaPanelBuilder extends LitElement {
         .catch(() => undefined);
     }
     this._syncOverlay();
+    this._overlayHost();
+    if (changed.has("_hover")) {
+      const tip = this.renderRoot.querySelector(".hover-tip") as HTMLElement | null;
+      if (tip) this._placeTip(tip);
+    }
     if (changed.has("_analysis") || changed.has("_choice") || changed.has("_sel")) this._pushMarks();
   }
 
@@ -288,6 +295,7 @@ class HaPanelBuilder extends LitElement {
     );
     this._overlayFor = this._selected;
     this._overlay.start();
+    this._overlayHost();
     this._pushMarks();
   }
 
@@ -338,12 +346,84 @@ class HaPanelBuilder extends LitElement {
     this._drag = { x: e.clientX, y: e.clientY, moved: false };
   }
 
+  private _overlayHost(): void {
+    const o = this._overlay;
+    if (!o) return;
+    const host = this.renderRoot.querySelector(".marks") as HTMLElement | null;
+    const s = this._frameSize().s;
+    if (host && (o.host !== host || o.scale !== s)) {
+      o.host = host;
+      o.scale = s;
+      o.draw();
+    }
+  }
+
+  private _setHover(h?: { where: string; x: number; y: number }): void {
+    if (!h) {
+      if (this._hover) this._hover = undefined;
+      return;
+    }
+    if (this._hover?.where !== h.where) {
+      this._hover = h;
+      return;
+    }
+    // gleiche Karte: nur die Position nachführen, ohne neu zu rendern
+    this._hover.x = h.x;
+    this._hover.y = h.y;
+    const tip = this.renderRoot.querySelector(".hover-tip") as HTMLElement | null;
+    if (tip) this._placeTip(tip);
+  }
+
+  private _placeTip(tip: HTMLElement): void {
+    const h = this._hover;
+    if (!h) return;
+    const w = tip.offsetWidth || 300;
+    const left = h.x + 16 + w > window.innerWidth ? h.x - 16 - w : h.x + 16;
+    tip.style.left = `${Math.max(4, left)}px`;
+    tip.style.top = `${Math.min(h.y + 16, window.innerHeight - (tip.offsetHeight || 80) - 4)}px`;
+  }
+
+  private _renderHover() {
+    const h = this._hover;
+    const n = h ? this._nodes.get(h.where) : undefined;
+    if (!h || !n) return nothing;
+    const own = n.findings.filter((f) => f.level !== "ok");
+    const kids: Finding[] = [];
+    const walk = (x: TreeNode): void => {
+      x.children.forEach((c) => {
+        kids.push(...c.findings.filter((f) => f.level !== "ok"));
+        walk(c);
+      });
+    };
+    walk(n);
+    const all = [...own, ...kids];
+    const replaced = n.findings.some((f) => f.replacement && f.where === n.where && this._choice[f.where]);
+    const removed = this._removed(n);
+    return html`<div class="hover-tip">
+      <div class="tip-head"><span class="tag ${n.level}">${LEVEL_TEXT[n.level]}</span> <b>${n.label}</b></div>
+      ${replaced ? html`<div class="tip-note">wird auf dem Display als Kachel dargestellt</div>` : nothing}
+      ${removed ? html`<div class="tip-note">wird entfernt</div>` : nothing}
+      ${all.length
+        ? html`<ul>
+            ${all.slice(0, 8).map((f) => html`<li><span class="dot ${f.level}"></span>${f.message}</li>`)}
+            ${all.length > 8 ? html`<li>… ${all.length - 8} weitere – antippen für Details</li>` : nothing}
+          </ul>`
+        : html`<div class="tip-note">Keine Einschränkungen.</div>`}
+    </div>`;
+  }
+
   private _shieldMove(e: PointerEvent, s: number): void {
     const d = this._drag;
-    if (!d) return;
+    if (!d) {
+      const p = this._framePoint(e, s);
+      const where = this._overlay?.hit(p.x, p.y);
+      this._setHover(where ? { where, x: e.clientX, y: e.clientY } : undefined);
+      return;
+    }
     const dx = d.x - e.clientX, dy = d.y - e.clientY;
     if (!d.moved && Math.hypot(dx, dy) < 6) return;
     d.moved = true;
+    this._setHover(undefined);
     d.x = e.clientX;
     d.y = e.clientY;
     const p = this._framePoint(e, s);
@@ -1067,6 +1147,7 @@ class HaPanelBuilder extends LitElement {
                               style="width:${f.w}px;height:${f.h}px;transform:scale(${f.s})"
                               title="HA-Dashboard"
                             ></iframe>
+                            <div class="marks" style="clip-path:inset(${HA_HEADER * f.s}px 0 0 0)"></div>
                             ${this._interactive || this._haEdit
                               ? nothing
                               : html`<div
@@ -1076,7 +1157,9 @@ class HaPanelBuilder extends LitElement {
                                   @pointermove=${(e: PointerEvent) => this._shieldMove(e, f.s)}
                                   @pointerup=${(e: PointerEvent) => this._shieldUp(e, f.s)}
                                   @wheel=${(e: WheelEvent) => this._shieldWheel(e, f.s)}
+                                  @pointerleave=${() => this._setHover(undefined)}
                                 ></div>`}
+                            ${this._renderHover()}
                           </div>`;
                         })()}`
                     : html`<div class="tabs">
@@ -1151,6 +1234,17 @@ class HaPanelBuilder extends LitElement {
 
   static styles = css`
     .frame-wrap { overflow: hidden; margin-top: 8px; position: relative; }
+    .marks { position: absolute; inset: 0; pointer-events: none; }
+    .hover-tip {
+      position: fixed; z-index: 10; max-width: 320px; pointer-events: none; padding: 8px 10px; border-radius: 10px; font-size: 12px;
+      background: var(--card-background-color, #222); color: var(--primary-text-color, #eee); box-shadow: 0 4px 16px rgba(0,0,0,.35);
+      border: 1px solid var(--divider-color, #444);
+    }
+    .hover-tip .tip-head { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+    .hover-tip .tip-note { opacity: .8; margin: 2px 0; }
+    .hover-tip ul { margin: 4px 0 0; padding: 0; list-style: none; }
+    .hover-tip li { display: flex; gap: 6px; align-items: baseline; margin: 2px 0; }
+    .hover-tip li .dot { flex: none; transform: translateY(-1px); }
     .shield { position: absolute; left: 0; right: 0; bottom: 0; cursor: pointer; touch-action: none; }
     iframe.ha { display: block; transform-origin: 0 0; border: 1px solid var(--divider-color, #444); border-radius: 12px; background: var(--primary-background-color, #111); }
     .replaced-sample { display: inline-block; width: 14px; height: 10px; border: 2px dashed #f44336; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
