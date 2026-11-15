@@ -83,7 +83,6 @@ export class HaPanelCompare extends LitElement {
   declare private _busy: boolean;
   declare private _err?: string;
   declare private _loc: string;
-  declare private _tab: "compare" | "check";
   declare private _views: ViewInfo[];
   declare private _side: "check" | "shot";
   private _editReq?: { path: (string | number)[]; tries: number; fired: number };
@@ -100,7 +99,6 @@ export class HaPanelCompare extends LitElement {
     _busy: { state: true },
     _err: { state: true },
     _loc: { state: true },
-    _tab: { state: true },
     _views: { state: true },
     _side: { state: true },
   };
@@ -120,7 +118,6 @@ export class HaPanelCompare extends LitElement {
     this._sync = true;
     this._busy = false;
     this._loc = "";
-    this._tab = "compare";
     this._views = [];
     this._side = "check";
   }
@@ -182,16 +179,6 @@ export class HaPanelCompare extends LitElement {
     this._scheduleShot(300);
   }
 
-  private _setTab(t: "compare" | "check"): void {
-    this._tab = t;
-    if (t === "compare") {
-      this._loc = "";
-      this._hooked = undefined;
-      this._home();
-      this._scheduleShot(300);
-    }
-  }
-
   private _showShot(): void {
     this._side = "shot";
     this._scheduleShot(0);
@@ -201,7 +188,6 @@ export class HaPanelCompare extends LitElement {
   private _openEditor(view: number, path?: (string | number)[]): void {
     const dash = this._dash(this._dev());
     if (!dash) return;
-    this._tab = "compare";
     this._loc = "";
     this._hooked = undefined;
     void this._loadViews();
@@ -449,12 +435,8 @@ export class HaPanelCompare extends LitElement {
           ${this._devices.map((d) => html`<option value=${d.device_id} ?selected=${d.device_id === this._deviceId}>${d.online ? "●" : "○"} ${d.name.split(" · ")[0]}</option>`)}
         </select>
         ${dev ? html`<span class="meta">${this._dash(dev) || "kein Dashboard"} · App ${dev.app_version}</span>` : nothing}
-        <span class="tabs">
-          <button class=${this._tab === "compare" ? "on" : ""} @click=${() => this._setTab("compare")}>Vergleich</button>
-          <button class=${this._tab === "check" ? "on" : ""} @click=${() => this._setTab("check")}>Prüfliste</button>
-        </span>
         <span class="spacer"></span>
-        ${this._tab === "compare"
+        ${dev
           ? html`<label><input type="checkbox" .checked=${this._sync} @change=${(e: Event) => (this._sync = (e.target as HTMLInputElement).checked)} /> Display mitschalten</label>
               ${this._side === "shot"
                 ? html`<button ?disabled=${!dev || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>`
@@ -462,13 +444,7 @@ export class HaPanelCompare extends LitElement {
           : nothing}
       </div>
       ${this._err ? html`<div class="msg" @click=${() => (this._err = undefined)}>${this._err}</div>` : nothing}
-      ${dev && this._tab === "check"
-        ? html`<hapanel-checklist
-            .hass=${this.hass}
-            .deviceId=${dev.device_id}
-            @open-editor=${(e: CustomEvent) => this._openEditor(e.detail.view, e.detail.path)}
-          ></hapanel-checklist>`
-        : !dev
+      ${!dev
         ? html`<div class="hint">Noch kein Display angemeldet.</div>`
         : !this._dash(dev)
           ? html`<div class="hint">Dem Display ist kein Dashboard zugewiesen (Gerät → Auswahl „Dashboard“).</div>`

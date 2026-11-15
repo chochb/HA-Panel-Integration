@@ -869,7 +869,7 @@ function Q(e, t, n = 0) {
 }
 var $ = class extends U {
 	constructor() {
-		super(), this._started = !1, this._shotAgain = !1, this._devices = [], this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._tab = "compare", this._views = [], this._side = "check";
+		super(), this._started = !1, this._shotAgain = !1, this._devices = [], this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._views = [], this._side = "check";
 	}
 	updated() {
 		this.hass && !this._started && (this._started = !0, this._init());
@@ -906,15 +906,12 @@ var $ = class extends U {
 		} catch {}
 		this._shot = void 0, this._err = void 0, this._loc = "", this._home(), this._scheduleShot(300);
 	}
-	_setTab(e) {
-		this._tab = e, e === "compare" && (this._loc = "", this._hooked = void 0, this._home(), this._scheduleShot(300));
-	}
 	_showShot() {
 		this._side = "shot", this._scheduleShot(0);
 	}
 	_openEditor(e, t) {
 		let n = this._dash(this._dev());
-		n && (this._tab = "compare", this._loc = "", this._hooked = void 0, this._loadViews(), this._src = `/${n}/${e}?edit=1&hapanel=${Date.now()}`, this._editReq = t ? {
+		n && (this._loc = "", this._hooked = void 0, this._loadViews(), this._src = `/${n}/${e}?edit=1&hapanel=${Date.now()}`, this._editReq = t ? {
 			path: t,
 			tries: 0,
 			fired: 0
@@ -1114,20 +1111,12 @@ var $ = class extends U {
           ${this._devices.map((e) => M`<option value=${e.device_id} ?selected=${e.device_id === this._deviceId}>${e.online ? "●" : "○"} ${e.name.split(" · ")[0]}</option>`)}
         </select>
         ${e ? M`<span class="meta">${this._dash(e) || "kein Dashboard"} · App ${e.app_version}</span>` : P}
-        <span class="tabs">
-          <button class=${this._tab === "compare" ? "on" : ""} @click=${() => this._setTab("compare")}>Vergleich</button>
-          <button class=${this._tab === "check" ? "on" : ""} @click=${() => this._setTab("check")}>Prüfliste</button>
-        </span>
         <span class="spacer"></span>
-        ${this._tab === "compare" ? M`<label><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> Display mitschalten</label>
+        ${e ? M`<label><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> Display mitschalten</label>
               ${this._side === "shot" ? M`<button ?disabled=${!e || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>` : P}` : P}
       </div>
       ${this._err ? M`<div class="msg" @click=${() => this._err = void 0}>${this._err}</div>` : P}
-      ${e && this._tab === "check" ? M`<hapanel-checklist
-            .hass=${this.hass}
-            .deviceId=${e.device_id}
-            @open-editor=${(e) => this._openEditor(e.detail.view, e.detail.path)}
-          ></hapanel-checklist>` : e ? this._dash(e) ? M`${this._renderNav()}<div class="pair">
+      ${e ? this._dash(e) ? M`${this._renderNav()}<div class="pair">
               <div class="col">
                 <div class="cap">
                   HA-Dashboard
@@ -1171,7 +1160,6 @@ Y = $, Y.properties = {
 	_busy: { state: !0 },
 	_err: { state: !0 },
 	_loc: { state: !0 },
-	_tab: { state: !0 },
 	_views: { state: !0 },
 	_side: { state: !0 }
 }, Y.styles = o`
