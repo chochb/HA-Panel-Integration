@@ -220,6 +220,8 @@ async def ws_devices(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Optional("view", default=0): int,
         vol.Optional("scale", default=1.0): vol.All(vol.Coerce(float), vol.Range(min=0.1, max=1.0)),
         vol.Optional("quality", default=85): vol.All(int, vol.Range(min=30, max=95)),
+        vol.Optional("full", default=False): bool,
+        vol.Optional("popup", default=""): str,
     }
 )
 @websocket_api.async_response
@@ -228,7 +230,10 @@ async def ws_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnec
     if msg["source"] == "config" and "config" not in msg:
         connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, "config fehlt")
         return
-    payload = {"type": "render", "source": msg["source"], "view": msg["view"], "scale": msg["scale"], "quality": msg["quality"]}
+    payload = {
+        "type": "render", "source": msg["source"], "view": msg["view"], "scale": msg["scale"], "quality": msg["quality"],
+        "full": msg["full"], "popup": msg["popup"],
+    }
     if msg["source"] == "config":
         payload["config"] = msg["config"]
     try:

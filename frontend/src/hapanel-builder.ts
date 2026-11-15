@@ -1,4 +1,5 @@
-import { LitElement, css, html, nothing, type TemplateResult } from "lit";
+import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from "lit";
+import { DashboardOverlay, type Mark } from "./overlay";
 
 /*
  * Panel-Builder: prüft ein Dashboard gegen die Fähigkeiten von HA Panel, zeigt es so,
@@ -78,6 +79,17 @@ interface Preview {
 
 interface Hass {
   callWS<T>(msg: Record<string, unknown>): Promise<T>;
+  connection: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    subscribeEvents(cb: (ev: any) => void, type: string): Promise<() => void>;
+  };
+}
+
+interface Shot {
+  label: string;
+  url: string;
+  width: number;
+  height: number;
 }
 
 const LEVEL_TEXT: Record<Level, string> = {
@@ -143,8 +155,16 @@ class HaPanelBuilder extends LitElement {
   declare private _previewBusy: boolean;
   declare private _previewError?: string;
   declare private _previewStale: boolean;
+  declare private _mode: "ha" | "schema";
+  declare private _layerMsg?: string;
+  declare private _gallery: Shot[];
+  declare private _galleryBusy: boolean;
 
   static properties = {
+    _mode: { state: true },
+    _layerMsg: { state: true },
+    _gallery: { state: true },
+    _galleryBusy: { state: true },
     hass: { attribute: false },
     narrow: { type: Boolean },
     panel: { attribute: false },
@@ -171,6 +191,11 @@ class HaPanelBuilder extends LitElement {
   private _loaded = false;
   private _nodes = new Map<string, TreeNode>();
   private _pvTimer?: number;
+  private _overlay?: DashboardOverlay;
+  private _overlayFor = "";
+  private _frameUrl = "";
+  private _unsubUpdated?: () => void;
+  private _reTimer?: number;
 
   constructor() {
     super();
@@ -187,19 +212,107 @@ class HaPanelBuilder extends LitElement {
     this._viewIdx = 0;
     this._previewBusy = false;
     this._previewStale = false;
+    this._mode = "ha";
+    this._gallery = [];
+    this._galleryBusy = false;
   }
 
-  protected updated(): void {
+  protected updated(changed: PropertyValues): void {
     if (this.hass && !this._loaded) {
       this._loaded = true;
       void this._loadDashboards();
       void this._loadDevices();
+      void this.hass.connection
+        .subscribeEvents((ev) => {
+          if (ev?.data?.url_path === this._selected && this._analysis) {
+            if (this._reTimer) clearTimeout(this._reTimer);
+            this._reTimer = window.setTimeout(() => void this._analyze(true), 600);
+          }
+        }, "lovelace_updated")
+        .then((u) => (this._unsubUpdated = u))
+        .catch(() => undefined);
     }
+    this._syncOverlay();
+    if (changed.has("_analysis") || changed.has("_choice") || changed.has("_sel")) this._pushMarks();
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
     if (this._pvTimer) clearTimeout(this._pvTimer);
+    this._overlay?.stop();
+    this._overlay = undefined;
+    this._overlayFor = "";
+    this._unsubUpdated?.();
+    this._unsubUpdated = undefined;
+    this._loaded = false;
+  }
+
+  // ------------------------------------------------------------ Befund-Schicht über dem HA-Dashboard
+
+  private _syncOverlay(): void {
+    const frame = this.renderRoot.querySelector("iframe.ha") as HTMLIFrameElement | null;
+    if (!frame || this._mode !== "ha") {
+      if (this._overlay && !frame) {
+        this._overlay.stop();
+        this._overlay = undefined;
+        this._overlayFor = "";
+      }
+      return;
+    }
+    if (this._overlay && this._overlayFor === this._selected) return;
+    this._overlay?.stop();
+    this._overlay = new DashboardOverlay(
+      frame,
+      (where) => {
+        this._sel = where;
+      },
+      (view) => {
+        if (view !== this._viewIdx) {
+          this._viewIdx = view;
+          this._sel = undefined;
+          this._gallery = [];
+          this._schedulePreview(0);
+        }
+      },
+      (ok, text) => (this._layerMsg = ok ? undefined : text),
+    );
+    this._overlayFor = this._selected;
+    this._overlay.start();
+    this._pushMarks();
+  }
+
+  private _pushMarks(): void {
+    if (!this._overlay) return;
+    const marks = new Map<string, Mark>();
+    for (const [where, n] of this._nodes) {
+      if (n.kind !== "card" && n.kind !== "badge") continue;
+      let count = 0;
+      const walk = (x: TreeNode): void => {
+        count += x.findings.filter((f) => f.level !== "ok").length;
+        x.children.forEach(walk);
+      };
+      walk(n);
+      marks.set(where, {
+        level: n.level,
+        removed: this._removed(n),
+        replaced: n.findings.some((f) => f.replacement && f.where === n.where && this._choice[f.where]),
+        count,
+        label: n.label,
+      });
+    }
+    this._overlay.selected = this._sel;
+    this._overlay.setMarks(marks);
+  }
+
+  /** Breite des HA-Dashboards = Breite des gewählten Displays in dp (HA rechnet dann dieselben Spalten). */
+  private _frameWidth(): number {
+    const d = this._dev();
+    return d && d.density ? Math.round(d.width / d.density) : 480;
+  }
+
+  private _frameSrc(): string {
+    const vc = this._get(["views", this._viewIdx]) ?? {};
+    return `/${this._selected}/${vc.path ?? this._viewIdx}`;
   }
 
   // ------------------------------------------------------------ Daten
@@ -228,8 +341,9 @@ class HaPanelBuilder extends LitElement {
     return this.hass.callWS({ type: "lovelace/config", url_path: this._selected, force: true });
   }
 
-  private async _analyze(): Promise<void> {
+  private async _analyze(keep = false): Promise<void> {
     if (!this._selected) return;
+    const old = keep ? this._choice : undefined;
     this._busy = true;
     this._message = undefined;
     try {
@@ -243,14 +357,18 @@ class HaPanelBuilder extends LitElement {
       });
       const choice: Record<string, boolean> = {};
       this._walkFindings(this._analysis.tree, (f) => {
-        if (f.target) choice[f.where] = f.default;
+        if (f.target) choice[f.where] = old && f.where in old ? old[f.where] : f.default;
       });
       this._choice = choice;
       this._nodes = new Map();
       this._index(this._analysis.tree);
       const nViews = this._views().length;
       if (this._viewIdx >= nViews) this._viewIdx = 0;
-      this._sel = undefined;
+      if (!keep || (this._sel && !this._nodes.has(this._sel))) this._sel = undefined;
+      if (!keep) {
+        this._frameUrl = this._frameSrc();
+        this._gallery = [];
+      }
       await this._loadBackups();
       await this._loadDevices();
       this._schedulePreview(0);
@@ -493,6 +611,7 @@ class HaPanelBuilder extends LitElement {
         view,
         scale: 0.5,
         quality: 80,
+        full: true,
       });
       this._preview = {
         url: `data:image/jpeg;base64,${res.image}`,
@@ -511,6 +630,51 @@ class HaPanelBuilder extends LitElement {
   }
 
   // ------------------------------------------------------------ Darstellung
+
+  /** Weitere Echtbilder: Pop-ups der Ansicht bzw. alle Ansichten (jeweils volle Höhe). */
+  private async _loadGallery(all: boolean): Promise<void> {
+    if (!this._analysis || !this._device || this._galleryBusy) return;
+    this._galleryBusy = true;
+    this._gallery = [];
+    this._previewError = undefined;
+    try {
+      const draft = await this._cleaned();
+      const jobs: { label: string; view: number; popup?: string }[] = [];
+      const views = this._views().filter((x) => all || x.path[1] === this._viewIdx);
+      for (const v of views) {
+        const idx = v.path[1] as number;
+        const vc = this._get(v.path) ?? {};
+        const name = vc.title ?? vc.path ?? `Ansicht ${idx + 1}`;
+        if (all) jobs.push({ label: name, view: idx });
+        for (const pn of this._popups(v)) {
+          const c = this._get(pn.path);
+          if (c?.hash) jobs.push({ label: `${name} · Pop-up ${c.hash}`, view: idx, popup: String(c.hash) });
+        }
+      }
+      if (!jobs.length) this._previewError = "Diese Ansicht hat keine Pop-ups.";
+      for (const j of jobs) {
+        try {
+          const res = await this.hass.callWS<{ image: string; width: number; height: number }>({
+            type: "hapanel/preview",
+            device_id: this._device,
+            config: draft,
+            view: j.view,
+            scale: 0.5,
+            quality: 80,
+            full: true,
+            popup: j.popup ?? "",
+          });
+          this._gallery = [...this._gallery, { label: j.label, url: `data:image/jpeg;base64,${res.image}`, width: res.width, height: res.height }];
+        } catch (e) {
+          this._gallery = [...this._gallery, { label: `${j.label} – ${errText(e)}`, url: "", width: 1, height: 1 }];
+        }
+      }
+    } catch (e) {
+      this._previewError = errText(e);
+    } finally {
+      this._galleryBusy = false;
+    }
+  }
 
   private _date(iso: string): string {
     try {
@@ -744,10 +908,25 @@ class HaPanelBuilder extends LitElement {
       </div>
       ${p
         ? html`<p class="hint">
-            Entwurf, Ansicht ${p.view + 1} · gerendert in ${(p.ms / 1000).toFixed(1)} s · vor ${ageS} s
+            Entwurf, Ansicht ${p.view + 1}, volle Höhe · gerendert in ${(p.ms / 1000).toFixed(1)} s · vor ${ageS} s
             ${this._previewStale && !this._previewBusy ? " · wird aktualisiert" : ""}
           </p>`
         : nothing}
+      <div class="row wrap">
+        <button ?disabled=${!dev || this._galleryBusy || !this._analysis} @click=${() => this._loadGallery(false)}>
+          Pop-ups dieser Ansicht
+        </button>
+        <button ?disabled=${!dev || this._galleryBusy || !this._analysis} @click=${() => this._loadGallery(true)}>
+          Alle Ansichten
+        </button>
+        ${this._galleryBusy ? html`<span class="hint">Display rendert ${this._gallery.length + 1}. Bild …</span>` : nothing}
+      </div>
+      ${this._gallery.map(
+        (g) => html`<div class="gallery-item">
+          <p class="hint"><b>${g.label}</b></p>
+          ${g.url ? html`<img src=${g.url} alt=${g.label} style="aspect-ratio:${g.width}/${g.height}" />` : nothing}
+        </div>`,
+      )}
     </section>`;
   }
 
@@ -780,7 +959,7 @@ class HaPanelBuilder extends LitElement {
                 </option>`,
               )}
             </select>
-            <button class="primary" ?disabled=${!this._selected || this._busy} @click=${this._analyze}>
+            <button class="primary" ?disabled=${!this._selected || this._busy} @click=${() => this._analyze()}>
               ${a ? "Neu prüfen" : "Prüfen"}
             </button>
           </div>
@@ -806,7 +985,24 @@ class HaPanelBuilder extends LitElement {
           ? html`<div class="main">
               <div class="left">
                 <section class="card-box">
-                  <div class="tabs">
+                  <div class="row">
+                    <button class="small ${this._mode === "ha" ? "primary" : ""}" @click=${() => (this._mode = "ha")}>HA-Dashboard</button>
+                    <button class="small ${this._mode === "schema" ? "primary" : ""}" @click=${() => (this._mode = "schema")}>Schema</button>
+                    ${this._mode === "ha"
+                      ? html`<span class="hint">Echtes HA-Dashboard in Display-Breite, bearbeitbar wie gewohnt. Rahmen = Befund, Marke antippen = Details.</span>`
+                      : nothing}
+                  </div>
+                  ${this._mode === "ha"
+                    ? html`${this._layerMsg ? html`<div class="msg info">${this._layerMsg}</div>` : nothing}
+                        <div class="frame-wrap">
+                          <iframe
+                            class="ha"
+                            src=${this._frameUrl || this._frameSrc()}
+                            style="width:${this._frameWidth()}px"
+                            title="HA-Dashboard"
+                          ></iframe>
+                        </div>`
+                    : html`<div class="tabs">
                     ${views.map((x) => {
                       const vc = this._get(x.path) ?? {};
                       return html`<button
@@ -823,12 +1019,13 @@ class HaPanelBuilder extends LitElement {
                       </button>`;
                     })}
                   </div>
-                  <div class="dash">${this._renderView(v)}</div>
+                  <div class="dash">${this._renderView(v)}</div>`}
                   <div class="legend">
                     ${(["ok", "partial", "superfluous", "unsupported"] as Level[]).map(
                       (l) => html`<span><span class="dot ${l}"></span>${LEVEL_TEXT[l]}</span>`,
                     )}
                     <span><span class="removed-sample"></span>wird entfernt</span>
+                    <span><span class="replaced-sample"></span>wird als Kachel dargestellt</span>
                   </div>
                 </section>
                 <section class="card-box">${this._renderDetail()} ${this._renderGeneral(v)}</section>
@@ -876,6 +1073,10 @@ class HaPanelBuilder extends LitElement {
   }
 
   static styles = css`
+    .frame-wrap { overflow-x: auto; margin-top: 8px; }
+    iframe.ha { display: block; height: 78vh; border: 1px solid var(--divider-color, #444); border-radius: 12px; background: var(--primary-background-color, #111); }
+    .replaced-sample { display: inline-block; width: 14px; height: 10px; border: 2px dashed #f44336; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+    .gallery-item img { width: 100%; border-radius: 8px; border: 1px solid var(--divider-color, #444); }
     :host {
       display: block;
       min-height: 100vh;
