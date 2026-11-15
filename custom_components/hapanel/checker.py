@@ -15,7 +15,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dis
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 
-from . import analyzer
+from . import analyzer, issues
 from .const import DATA_CAPS, DATA_CHECKER, SIGNAL_DEVICE_UPDATE
 from .devices import get_hub
 
@@ -124,6 +124,8 @@ class Checker:
             result["error"] = str(err)
         self.results[dev_id] = result
         async_dispatcher_send(self.hass, f"{SIGNAL_DEVICE_UPDATE}_result", dev_id)
+        titles = {r["dashboard"]: dashboard_title(self.hass, r["dashboard"]) for r in self.results.values() if r.get("dashboard")}
+        issues.async_sync(self.hass, self.results, hub.devices, titles)
         return result
 
 

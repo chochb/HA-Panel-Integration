@@ -99,21 +99,27 @@ def ws_apply(hass: HomeAssistant, connection: websocket_api.ActiveConnection, ms
 @websocket_api.async_response
 async def ws_backup_save(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Sicherung anlegen; je Dashboard bleiben die neuesten Einträge erhalten."""
+    entry = await async_save_backup(hass, msg["url_path"], msg["config"], msg["title"], msg["reason"])
+    connection.send_result(msg["id"], {"id": entry["id"], "created": entry["created"]})
+
+
+async def async_save_backup(hass: HomeAssistant, url_path: str, config: dict[str, Any], title: str, reason: str) -> dict[str, Any]:
+    """Sicherung eines Dashboards anlegen (auch für Reparaturen)."""
     backups = await _backups(hass)
     entry = {
         "id": uuid.uuid4().hex,
-        "url_path": msg["url_path"],
-        "title": msg["title"],
-        "reason": msg["reason"],
+        "url_path": url_path,
+        "title": title,
+        "reason": reason,
         "created": dt_util.utcnow().isoformat(),
-        "config": msg["config"],
+        "config": config,
     }
     backups.append(entry)
-    same = [b for b in backups if b["url_path"] == msg["url_path"]]
+    same = [b for b in backups if b["url_path"] == url_path]
     drop = {b["id"] for b in same[:-BACKUPS_PER_DASHBOARD]}
     backups = [b for b in backups if b["id"] not in drop]
     await _store(hass).async_save({"backups": backups})
-    connection.send_result(msg["id"], {"id": entry["id"], "created": entry["created"]})
+    return entry
 
 
 @websocket_api.require_admin

@@ -1,7 +1,7 @@
 """Konstanten der Integration HA Panel."""
 
 DOMAIN = "hapanel"
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 PANEL_URL_PATH = "hapanel-builder"
 PANEL_COMPONENT = "hapanel-builder"

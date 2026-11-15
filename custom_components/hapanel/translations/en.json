@@ -26,5 +26,34 @@
         "name": "Connected"
       }
     }
+  },
+  "issues": {
+    "dashboard_problems": {
+      "title": "Wall display: dashboard “{dashboard}” – {count} item(s) not supported",
+      "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\n“Fix” replaces cards with tiles or removes them (a backup is saved first). “Ignore” hides this until the findings change.",
+      "fix_flow": {
+        "step": {
+          "select": {
+            "title": "Adjust dashboard “{dashboard}”",
+            "description": "{findings}\n\nSelect what to change. A backup is saved first.",
+            "data": {
+              "replace": "Show as tile",
+              "remove": "Remove",
+              "ignore": "Ignore this issue (until the findings change)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "The dashboard no longer exists.",
+          "nothing_fixable": "No automatic fix for:\n\n{findings}",
+          "nothing_selected": "Nothing selected – no change.",
+          "ignored": "Issue ignored."
+        }
+      }
+    },
+    "dashboard_problems_manual": {
+      "title": "Wall display: dashboard “{dashboard}” – {count} item(s) not supported",
+      "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nThere is no automatic fix: adjust the dashboard in the editor or “Ignore” (until the findings change)."
+    }
   }
 }
