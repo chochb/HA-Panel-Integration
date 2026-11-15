@@ -29,11 +29,11 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
 	return a(t);
-})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: ee, getOwnPropertySymbols: te, getPrototypeOf: ne } = Object, f = globalThis, p = f.trustedTypes, re = p ? p.emptyScript : "", ie = f.reactiveElementPolyfillSupport, m = (e, t) => e, h = {
+})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: f, getOwnPropertySymbols: p, getPrototypeOf: m } = Object, h = globalThis, g = h.trustedTypes, ee = g ? g.emptyScript : "", te = h.reactiveElementPolyfillSupport, _ = (e, t) => e, v = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
-				e = e ? re : null;
+				e = e ? ee : null;
 				break;
 			case Object:
 			case Array: e = e == null ? e : JSON.stringify(e);
@@ -58,23 +58,23 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 		}
 		return n;
 	}
-}, g = (e, t) => !l(e, t), _ = {
+}, y = (e, t) => !l(e, t), ne = {
 	attribute: !0,
 	type: String,
-	converter: h,
+	converter: v,
 	reflect: !1,
 	useDefault: !1,
-	hasChanged: g
+	hasChanged: y
 };
-Symbol.metadata ??= Symbol("metadata"), f.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var v = class extends HTMLElement {
+Symbol.metadata ??= Symbol("metadata"), h.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+var b = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
 	}
 	static get observedAttributes() {
 		return this.finalize(), this._$Eh && [...this._$Eh.keys()];
 	}
-	static createProperty(e, t = _) {
+	static createProperty(e, t = ne) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
 			r !== void 0 && u(this.prototype, e, r);
@@ -100,17 +100,17 @@ var v = class extends HTMLElement {
 		};
 	}
 	static getPropertyOptions(e) {
-		return this.elementProperties.get(e) ?? _;
+		return this.elementProperties.get(e) ?? ne;
 	}
 	static _$Ei() {
-		if (this.hasOwnProperty(m("elementProperties"))) return;
-		let e = ne(this);
+		if (this.hasOwnProperty(_("elementProperties"))) return;
+		let e = m(this);
 		e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
 	}
 	static finalize() {
-		if (this.hasOwnProperty(m("finalized"))) return;
-		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(m("properties"))) {
-			let e = this.properties, t = [...ee(e), ...te(e)];
+		if (this.hasOwnProperty(_("finalized"))) return;
+		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(_("properties"))) {
+			let e = this.properties, t = [...f(e), ...p(e)];
 			for (let n of t) this.createProperty(n, e[n]);
 		}
 		let e = this[Symbol.metadata];
@@ -171,14 +171,14 @@ var v = class extends HTMLElement {
 	_$ET(e, t) {
 		let n = this.constructor.elementProperties.get(e), r = this.constructor._$Eu(e, n);
 		if (r !== void 0 && !0 === n.reflect) {
-			let i = (n.converter?.toAttribute === void 0 ? h : n.converter).toAttribute(t, n.type);
+			let i = (n.converter?.toAttribute === void 0 ? v : n.converter).toAttribute(t, n.type);
 			this._$Em = e, i == null ? this.removeAttribute(r) : this.setAttribute(r, i), this._$Em = null;
 		}
 	}
 	_$AK(e, t) {
 		let n = this.constructor, r = n._$Eh.get(e);
 		if (r !== void 0 && this._$Em !== r) {
-			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? h : e.converter;
+			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? v : e.converter;
 			this._$Em = r;
 			let a = i.fromAttribute(t, e.type);
 			this[r] = a ?? this._$Ej?.get(r) ?? a, this._$Em = null;
@@ -187,7 +187,7 @@ var v = class extends HTMLElement {
 	requestUpdate(e, t, n, r = !1, i) {
 		if (e !== void 0) {
 			let a = this.constructor;
-			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? g)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
+			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? y)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
 			this.C(e, t, n);
 		}
 		!1 === this.isUpdatePending && (this._$ES = this._$EP());
@@ -251,24 +251,24 @@ var v = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-v.elementStyles = [], v.shadowRootOptions = { mode: "open" }, v[m("elementProperties")] = /* @__PURE__ */ new Map(), v[m("finalized")] = /* @__PURE__ */ new Map(), ie?.({ ReactiveElement: v }), (f.reactiveElementVersions ??= []).push("2.1.2");
+b.elementStyles = [], b.shadowRootOptions = { mode: "open" }, b[_("elementProperties")] = /* @__PURE__ */ new Map(), b[_("finalized")] = /* @__PURE__ */ new Map(), te?.({ ReactiveElement: b }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var y = globalThis, b = (e) => e, x = y.trustedTypes, S = x ? x.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, C = "$lit$", w = `lit$${Math.random().toFixed(9).slice(2)}$`, T = "?" + w, ae = `<${T}>`, E = document, D = () => E.createComment(""), O = (e) => e === null || typeof e != "object" && typeof e != "function", k = Array.isArray, oe = (e) => k(e) || typeof e?.[Symbol.iterator] == "function", A = "[ 	\n\f\r]", j = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, M = /-->/g, N = />/g, P = RegExp(`>|${A}(?:([^\\s"'>=/]+)(${A}*=${A}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), F = /'/g, I = /"/g, L = /^(?:script|style|textarea|title)$/i, R = ((e) => (t, ...n) => ({
+var x = globalThis, S = (e) => e, C = x.trustedTypes, w = C ? C.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, T = "$lit$", E = `lit$${Math.random().toFixed(9).slice(2)}$`, D = "?" + E, re = `<${D}>`, O = document, k = () => O.createComment(""), A = (e) => e === null || typeof e != "object" && typeof e != "function", j = Array.isArray, ie = (e) => j(e) || typeof e?.[Symbol.iterator] == "function", M = "[ 	\n\f\r]", N = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, P = /-->/g, ae = />/g, F = RegExp(`>|${M}(?:([^\\s"'>=/]+)(${M}*=${M}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), oe = /'/g, I = /"/g, L = /^(?:script|style|textarea|title)$/i, R = ((e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}))(1), z = Symbol.for("lit-noChange"), B = Symbol.for("lit-nothing"), V = /* @__PURE__ */ new WeakMap(), H = E.createTreeWalker(E, 129);
+}))(1), z = Symbol.for("lit-noChange"), B = Symbol.for("lit-nothing"), V = /* @__PURE__ */ new WeakMap(), H = O.createTreeWalker(O, 129);
 function U(e, t) {
-	if (!k(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return S === void 0 ? t : S.createHTML(t);
+	if (!j(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return w === void 0 ? t : w.createHTML(t);
 }
 var se = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = j;
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = N;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === j ? c[1] === "!--" ? o = M : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = P) : (L.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = P) : o = N : o === P ? c[0] === ">" ? (o = i ?? j, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? P : c[3] === "\"" ? I : F) : o === I || o === F ? o = P : o === M || o === N ? o = j : (o = P, i = void 0);
-		let d = o === P && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === j ? n + ae : l >= 0 ? (r.push(s), n.slice(0, l) + C + n.slice(l) + w + d) : n + w + (l === -2 ? t : d);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === N ? c[1] === "!--" ? o = P : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = F) : (L.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = F) : o = ae : o === F ? c[0] === ">" ? (o = i ?? N, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? F : c[3] === "\"" ? I : oe) : o === I || o === oe ? o = F : o === P || o === ae ? o = N : (o = F, i = void 0);
+		let d = o === F && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === N ? n + re : l >= 0 ? (r.push(s), n.slice(0, l) + T + n.slice(l) + E + d) : n + E + (l === -2 ? t : d);
 	}
 	return [U(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
 }, W = class e {
@@ -282,8 +282,8 @@ var se = (e, t) => {
 		}
 		for (; (i = H.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(C)) {
-					let t = u[o++], n = i.getAttribute(e).split(w), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(T)) {
+					let t = u[o++], n = i.getAttribute(e).split(E), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
@@ -291,45 +291,45 @@ var se = (e, t) => {
 						strings: n,
 						ctor: r[1] === "." ? le : r[1] === "?" ? ue : r[1] === "@" ? de : q
 					}), i.removeAttribute(e);
-				} else e.startsWith(w) && (c.push({
+				} else e.startsWith(E) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
 				if (L.test(i.tagName)) {
-					let e = i.textContent.split(w), t = e.length - 1;
+					let e = i.textContent.split(E), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = x ? x.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], D()), H.nextNode(), c.push({
+						i.textContent = C ? C.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], k()), H.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], D());
+						i.append(e[t], k());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === T) c.push({
+				if (i.data === D) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(w, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(E, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += w.length - 1;
+					}), e += E.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = E.createElement("template");
+		let n = O.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
 function G(e, t, n = e, r) {
 	if (t === z) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = O(t) ? void 0 : t._$litDirective$;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = A(t) ? void 0 : t._$litDirective$;
 	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = G(e, i._$AS(e, t.values), i, r)), t;
 }
 var ce = class {
@@ -343,7 +343,7 @@ var ce = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? E).importNode(t, !0);
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? O).importNode(t, !0);
 		H.currentNode = r;
 		let i = H.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
@@ -353,7 +353,7 @@ var ce = class {
 			}
 			a !== s?.index && (i = H.nextNode(), a++);
 		}
-		return H.currentNode = E, r;
+		return H.currentNode = O, r;
 	}
 	p(e) {
 		let t = 0;
@@ -377,7 +377,7 @@ var ce = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = G(this, e, t), O(e) ? e === B || e == null || e === "" ? (this._$AH !== B && this._$AR(), this._$AH = B) : e !== this._$AH && e !== z && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? oe(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = G(this, e, t), A(e) ? e === B || e == null || e === "" ? (this._$AH !== B && this._$AR(), this._$AH = B) : e !== this._$AH && e !== z && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ie(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,7 +386,7 @@ var ce = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== B && O(this._$AH) ? this._$AA.nextSibling.data = e : this.T(E.createTextNode(e)), this._$AH = e;
+		this._$AH !== B && A(this._$AH) ? this._$AA.nextSibling.data = e : this.T(O.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
 		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = W.createElement(U(n.h, n.h[0]), this.options)), n);
@@ -401,15 +401,15 @@ var ce = class {
 		return t === void 0 && V.set(e.strings, t = new W(e)), t;
 	}
 	k(t) {
-		k(this._$AH) || (this._$AH = [], this._$AR());
+		j(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(D()), this.O(D()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(k()), this.O(k()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = b(e).nextSibling;
-			b(e).remove(), e = t;
+			let t = S(e).nextSibling;
+			S(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
@@ -427,10 +427,10 @@ var ce = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = G(this, e, t, 0), a = !O(e) || e !== this._$AH && e !== z, a && (this._$AH = e);
+		if (i === void 0) e = G(this, e, t, 0), a = !A(e) || e !== this._$AH && e !== z, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = G(this, r[n + o], t, o), s === z && (s = this._$AH[o]), a ||= !O(s) || s !== this._$AH[o], s === B ? e = B : e !== B && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = G(this, r[n + o], t, o), s === z && (s = this._$AH[o]), a ||= !A(s) || s !== this._$AH[o], s === B ? e = B : e !== B && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
@@ -473,16 +473,16 @@ var ce = class {
 	_$AI(e) {
 		G(this, e);
 	}
-}, pe = y.litHtmlPolyfillSupport;
-pe?.(W, K), (y.litHtmlVersions ??= []).push("3.3.3");
+}, pe = x.litHtmlPolyfillSupport;
+pe?.(W, K), (x.litHtmlVersions ??= []).push("3.3.3");
 var me = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new K(t.insertBefore(D(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new K(t.insertBefore(k(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, J = globalThis, Y = class extends v {
+}, J = globalThis, Y = class extends b {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -523,12 +523,23 @@ function $(e, t, n) {
 	}
 	return e;
 }
-var ge = class extends Y {
+var ge = (e) => e?.type === "custom:bubble-card" && e?.card_type === "pop-up";
+function _e(e) {
+	let t = e?.type, n = e?.grid_options ?? {}, r = t === "tile" ? 6 : t === "button" || t === "shortcut" ? 3 : 12, i = typeof n.columns == "number" ? n.columns : n.columns === "full" ? 12 : r, a = e?.features?.length ?? 0, o = +(t === "tile" && (a === 0 || e?.features_position === "inline")), s = typeof n.rows == "number" ? n.rows : n.rows === "auto" ? 0 : o;
+	return {
+		cols: Math.min(12, Math.max(1, i)),
+		rows: Math.max(0, s)
+	};
+}
+var ve = class extends Y {
 	constructor() {
-		super(), this._config = null, this._loaded = !1, this._dashboards = [], this._selected = "", this._snapshot = "", this._choice = {}, this._busy = !1, this._onlyIssues = !0, this._backups = [], this._newTitle = "", this._newPath = "";
+		super(), this._config = null, this._loaded = !1, this._nodes = /* @__PURE__ */ new Map(), this._dashboards = [], this._selected = "", this._snapshot = "", this._choice = {}, this._busy = !1, this._backups = [], this._newTitle = "", this._newPath = "", this._devices = [], this._device = "", this._viewIdx = 0, this._previewBusy = !1, this._previewStale = !1;
 	}
 	updated() {
-		this.hass && !this._loaded && (this._loaded = !0, this._loadDashboards());
+		this.hass && !this._loaded && (this._loaded = !0, this._loadDashboards(), this._loadDevices());
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback(), this._pvTimer && clearTimeout(this._pvTimer);
 	}
 	async _loadDashboards() {
 		try {
@@ -569,7 +580,9 @@ var ge = class extends Y {
 				let e = {};
 				this._walkFindings(this._analysis.tree, (t) => {
 					t.target && (e[t.where] = t.default);
-				}), this._choice = e, await this._loadBackups();
+				}), this._choice = e, this._nodes = /* @__PURE__ */ new Map(), this._index(this._analysis.tree);
+				let t = this._views().length;
+				this._viewIdx >= t && (this._viewIdx = 0), this._sel = void 0, await this._loadBackups(), await this._loadDevices(), this._schedulePreview(0);
 			} catch (e) {
 				this._analysis = void 0, this._message = {
 					kind: "error",
@@ -719,6 +732,89 @@ var ge = class extends Y {
 			}
 		}
 	}
+	_index(e) {
+		this._nodes.set(e.where, e), e.children.forEach((e) => this._index(e));
+	}
+	_get(e) {
+		let t = this._config;
+		for (let n of e) {
+			if (t == null) return;
+			t = t[n];
+		}
+		return t;
+	}
+	_views() {
+		return this._analysis?.tree.children.filter((e) => e.kind === "view") ?? [];
+	}
+	_removed(e) {
+		return e.findings.some((t) => t.target && t.where === e.where && this._choice[t.where]);
+	}
+	_setChoice(e, t) {
+		this._choice = {
+			...this._choice,
+			[e]: t
+		}, this._schedulePreview(1500);
+	}
+	_setAll(e, t) {
+		if (!this._analysis) return;
+		let n = { ...this._choice };
+		this._walkFindings(this._analysis.tree, (r) => {
+			r.target && (e === "all" || r.level === e) && (n[r.where] = t);
+		}), this._choice = n, this._schedulePreview(1500);
+	}
+	async _loadDevices() {
+		try {
+			this._devices = await this.hass.callWS({ type: "hapanel/devices" });
+		} catch {
+			this._devices = [];
+			return;
+		}
+		if (this._devices.some((e) => e.device_id === this._device)) return;
+		let e = null;
+		try {
+			e = localStorage.getItem("hapanel-builder.device");
+		} catch {}
+		let t = this._devices.find((t) => t.device_id === e) ?? this._devices.find((e) => e.online && e.dashboard === this._selected) ?? this._devices.find((e) => e.online) ?? this._devices[0];
+		this._device = t?.device_id ?? "";
+	}
+	_dev() {
+		return this._devices.find((e) => e.device_id === this._device);
+	}
+	_schedulePreview(e) {
+		this._pvTimer && clearTimeout(this._pvTimer), this._analysis && this._device && (this._previewStale = !0, this._pvTimer = window.setTimeout(() => void this._loadPreview(), e));
+	}
+	async _loadPreview() {
+		if (!this._analysis || !this._device) return;
+		if (this._previewBusy) {
+			this._schedulePreview(800);
+			return;
+		}
+		this._previewBusy = !0, this._previewError = void 0;
+		let e = this._viewIdx;
+		try {
+			if (await this._loadDevices(), !this._dev()?.online) throw Error("Das Display ist gerade nicht mit HA verbunden.");
+			let t = await this._cleaned(), n = await this.hass.callWS({
+				type: "hapanel/preview",
+				device_id: this._device,
+				config: t,
+				view: e,
+				scale: .5,
+				quality: 80
+			});
+			this._preview = {
+				url: `data:image/jpeg;base64,${n.image}`,
+				width: n.width,
+				height: n.height,
+				ms: n.duration_ms ?? 0,
+				at: Date.now(),
+				view: e
+			}, this._previewStale = e !== this._viewIdx;
+		} catch (e) {
+			this._previewError = Q(e);
+		} finally {
+			this._previewBusy = !1;
+		}
+	}
 	_date(e) {
 		try {
 			return new Date(e).toLocaleString("de-DE", {
@@ -735,47 +831,153 @@ var ge = class extends Y {
 			composed: !0
 		}));
 	}
-	_setAll(e, t) {
-		if (!this._analysis) return;
-		let n = { ...this._choice };
-		this._walkFindings(this._analysis.tree, (r) => {
-			r.target && (e === "all" || r.level === e) && (n[r.where] = t);
-		}), this._choice = n;
-	}
-	_finding(e) {
+	_finding(e, t) {
 		return R`<li class="finding">
       <label>${e.target ? R`<input
           type="checkbox"
           .checked=${!!this._choice[e.where]}
-          @change=${(t) => {
-			this._choice = {
-				...this._choice,
-				[e.where]: t.target.checked
-			};
-		}}
-          title="Entfernen"
-        />` : R`<span class="nobox"></span>`}<span class="dot ${e.level}"></span><span>${e.message}</span></label>
-      ${e.target ? R`<code>${e.where}</code>` : B}
+          @change=${(t) => this._setChoice(e.where, t.target.checked)}
+          title="Beim Anwenden entfernen"
+        />` : R`<span class="nobox"></span>`}<span class="dot ${e.level}"></span
+        ><span>${t ? R`<b>${t}:</b> ` : B}${e.message}</span></label
+      >
     </li>`;
 	}
-	_node(e, t = 0) {
-		if (this._onlyIssues && e.level === "ok" && t > 0) return B;
-		let n = e.children.map((e) => this._node(e, t + 1)), r = R`
-      ${e.findings.length ? R`<ul>${e.findings.map((e) => this._finding(e))}</ul>` : B}
-      ${n}
+	_findingsDeep(e, t = !0) {
+		return [...e.findings.map((n) => this._finding(n, t ? void 0 : e.label)), ...e.children.flatMap((e) => this._findingsDeep(e, !1))];
+	}
+	_select(e, t) {
+		t?.stopPropagation(), this._sel = this._sel === e.where ? void 0 : e.where;
+	}
+	_cls(e) {
+		return [
+			"lvl-" + e.level,
+			this._removed(e) ? "removed" : "",
+			this._sel === e.where ? "selected" : ""
+		].join(" ");
+	}
+	_cardBox(e, t = !1) {
+		let n = this._get(e.path);
+		if (ge(n)) return B;
+		let { cols: r, rows: i } = _e(n), a = t ? "" : `grid-column: span ${r};${i ? `grid-row: span ${i};` : ""}`, o = Array.isArray(n?.visibility) && n.visibility.length > 0, s = e.children.filter((e) => e.kind === "card"), c = n?.type, l = s.length === 0 ? B : c === "horizontal-stack" ? R`<div class="stack h">${s.map((e) => this._cardBox(e, !0))}</div>` : c === "grid" ? R`<div class="stack g" style="grid-template-columns:repeat(${n?.columns ?? 3},1fr)">
+                ${s.map((e) => this._cardBox(e, !0))}
+              </div>` : R`<div class="stack v">${s.map((e) => this._cardBox(e, !0))}</div>`, u = e.findings.filter((e) => e.level !== "ok").length;
+		return R`<div class="card ${this._cls(e)}" style=${a} @click=${(t) => this._select(e, t)}>
+      <div class="ctitle">
+        <span class="dot ${e.level}"></span>
+        <span class="clabel">${e.label}</span>
+        ${o ? R`<span class="badge" title="Sichtbarkeitsbedingung">bedingt</span>` : B}
+        ${u ? R`<span class="badge">${u}</span>` : B}
+      </div>
+      ${l}
+    </div>`;
+	}
+	_popups(e, t = []) {
+		for (let n of e.children) n.kind === "card" && ge(this._get(n.path)) ? t.push(n) : this._popups(n, t);
+		return t;
+	}
+	_renderView(e) {
+		let t = this._get(e.path) ?? {}, n = e.children.find((e) => e.kind === "header"), r = e.children.find((e) => e.kind === "badges"), i = e.children.find((e) => e.kind === "footer"), a = e.children.filter((e) => e.kind === "section"), o = t?.header?.badges_position === "top", s = this._dev(), c = s ? Math.round(s.width / (s.density || 1)) : 480, l = c <= 600 ? 8 : 32, u = (t.sections ?? []).map((e) => Math.max(1, e?.column_span ?? 1)).reduce((e, t) => e + t, 0), d = Math.min(Math.max(1, Math.floor((c + l) / (320 + l))), Math.max(1, t.max_columns ?? 4)), f = u > 0 ? Math.min(d, u) : 1, p = r ? R`<div class="badges">
+          ${r.children.map((e) => R`<span class="pill ${this._cls(e)}" @click=${(t) => this._select(e, t)}
+              ><span class="dot ${e.level}"></span>${e.label.replace(/^Badge /, "")}</span
+            >`)}
+        </div>` : B, m = n?.children.find((e) => e.kind === "card"), h = this._popups(e);
+		return R`
+      <div class="viewhint">
+        Raster für ${s ? s.name : "480 dp Breite"} · ${c} dp · ${f} Spalte${f > 1 ? "n" : ""}
+      </div>
+      ${o ? p : B}
+      ${m ? R`<div class="headercard">${this._cardBox(m, !0)}</div>` : B}
+      ${o ? B : p}
+      <div class="sections" style="grid-template-columns:repeat(${f},minmax(0,1fr))">
+        ${a.map((e) => {
+			let t = this._get(e.path) ?? {}, n = Math.min(f, Math.max(1, t.column_span ?? 1)), r = e.findings.filter((e) => e.level !== "ok").length;
+			return R`<div class="section ${this._sel === e.where ? "selected" : ""}" style="grid-column: span ${n}">
+            ${r || (t.visibility?.length ?? 0) ? R`<div class="shead" @click=${(t) => this._select(e, t)}>
+                  <span class="dot ${e.findings.length ? e.level : "ok"}"></span>${e.label}
+                  ${t.visibility?.length ? R`<span class="badge">bedingt</span>` : B}
+                </div>` : B}
+            <div class="grid">${e.children.map((e) => this._cardBox(e))}</div>
+          </div>`;
+		})}
+      </div>
+      ${i ? R`<div class="footer">
+            <div class="flabel">Fußzeile</div>
+            ${i.children.filter((e) => e.kind === "card").map((e) => this._cardBox(e, !0))}
+          </div>` : B}
+      ${h.length ? R`<div class="popups">
+            <div class="flabel">Pop-ups (erscheinen auf Tipp)</div>
+            ${h.map((e) => R`<div class="section popup ${this._cls(e)}">
+                <div class="shead" @click=${(t) => this._select(e, t)}>
+                  <span class="dot ${e.level}"></span>${e.label}
+                </div>
+                <div class="grid">${e.children.map((e) => this._cardBox(e))}</div>
+              </div>`)}
+          </div>` : B}
     `;
-		if (t === 0) return r;
-		let i = e.kind === "view" || e.level === "unsupported" || e.level === "partial";
-		return R`<details class="node ${e.kind}" ?open=${i}>
-      <summary>
+	}
+	_renderGeneral(e) {
+		let t = [
+			...this._analysis.tree.findings.map((e) => this._finding(e, "Dashboard")),
+			...e.findings.map((e) => this._finding(e, "Ansicht")),
+			...e.children.filter((e) => e.kind === "header" || e.kind === "footer" || e.kind === "badges").flatMap((e) => e.findings.map((t) => this._finding(t, e.label)))
+		];
+		return t.length ? R`<div class="general"><div class="flabel">Dashboard und Ansicht</div><ul>${t}</ul></div>` : B;
+	}
+	_renderDetail() {
+		let e = this._sel ? this._nodes.get(this._sel) : void 0;
+		if (!e) return R`<p class="hint">Karte, Badge oder Abschnitt antippen, um Details zu sehen.</p>`;
+		let t = this._findingsDeep(e);
+		return R`<div class="detail">
+      <div class="dhead">
         <span class="tag ${e.level}">${Z[e.level]}</span>
-        <span class="label">${e.label}</span>
-      </summary>
-      <div class="inner">${r}</div>
-    </details>`;
+        <b>${e.label}</b>
+        <code>${e.where}</code>
+        <button class="icon small" @click=${() => this._sel = void 0} title="Schließen">✕</button>
+      </div>
+      ${t.length ? R`<ul>${t}</ul>` : R`<p class="hint">Keine Hinweise – wird so dargestellt.</p>`}
+    </div>`;
+	}
+	_renderPreview() {
+		let e = this._dev(), t = this._preview, n = t ? Math.round((Date.now() - t.at) / 1e3) : 0;
+		return R`<section class="card-box preview">
+      <h2>Echtbild</h2>
+      <div class="row">
+        <select
+          .value=${this._device}
+          @change=${(e) => {
+			this._device = e.target.value;
+			try {
+				localStorage.setItem("hapanel-builder.device", this._device);
+			} catch {}
+			this._preview = void 0, this._schedulePreview(0);
+		}}
+        >
+          ${this._devices.length ? this._devices.map((e) => R`<option value=${e.device_id} ?selected=${e.device_id === this._device}>
+                  ${e.online ? "●" : "○"} ${e.name}
+                </option>`) : R`<option value="">– kein Display angemeldet –</option>`}
+        </select>
+        <button ?disabled=${!e || this._previewBusy || !this._analysis} @click=${() => this._schedulePreview(0)}>
+          Neu laden
+        </button>
+      </div>
+      ${e ? R`<p class="hint">
+            ${e.model} · ${e.width}×${e.height} px · Dichte ${e.density} · App ${e.app_version}
+            ${e.online ? "" : " · nicht verbunden"}
+          </p>` : R`<p class="hint">Displays erscheinen hier, sobald HA Panel ab Version 0.8 mit HA verbunden ist.</p>`}
+      ${this._previewError ? R`<div class="msg error">${this._previewError}</div>` : B}
+      <div class="shot ${this._previewBusy || this._previewStale ? "stale" : ""}">
+        ${t ? R`<img src=${t.url} alt="Echtbild vom Display" style="aspect-ratio:${t.width}/${t.height}" />` : R`<div class="empty">${this._previewBusy ? "Display rendert …" : "Noch kein Bild"}</div>`}
+        ${this._previewBusy ? R`<div class="spinner">Display rendert …</div>` : B}
+      </div>
+      ${t ? R`<p class="hint">
+            Entwurf, Ansicht ${t.view + 1} · gerendert in ${(t.ms / 1e3).toFixed(1)} s · vor ${n} s
+            ${this._previewStale && !this._previewBusy ? " · wird aktualisiert" : ""}
+          </p>` : B}
+    </section>`;
 	}
 	render() {
-		let e = this._analysis, t = this._targets().length;
+		let e = this._analysis, t = this._views(), n = t.find((e) => e.path[1] === this._viewIdx) ?? t[0], r = this._targets().length;
 		return R`
       <div class="toolbar">
         ${this.narrow ? R`<button class="icon" @click=${this._toggleMenu} title="Menü">☰</button>` : B}
@@ -783,16 +985,15 @@ var ge = class extends Y {
         ${e ? R`<span class="ver">geprüft gegen HA Panel ${e.app_version}</span>` : B}
       </div>
       <div class="content">
-        <section class="card">
-          <h2>Dashboard</h2>
+        <section class="card-box">
           <div class="row">
             <select
               .value=${this._selected}
               @change=${(e) => {
-			this._selected = e.target.value, this._analysis = void 0;
+			this._selected = e.target.value, this._analysis = void 0, this._preview = void 0;
 		}}
             >
-              <option value="" ?selected=${!this._selected}>– auswählen –</option>
+              <option value="" ?selected=${!this._selected}>– Dashboard auswählen –</option>
               ${this._dashboards.map((e) => R`<option value=${e.url_path} ?selected=${e.url_path === this._selected}>
                   ${e.title} (${e.url_path})
                 </option>`)}
@@ -801,81 +1002,92 @@ var ge = class extends Y {
               ${e ? "Neu prüfen" : "Prüfen"}
             </button>
           </div>
-          <p class="hint">
-            Zeigt je Karte und Option, was HA Panel darstellen kann. Markierte Punkte werden beim Anwenden entfernt.
-          </p>
-        </section>
-
-        ${this._message ? R`<div class="msg ${this._message.kind}">${this._message.text}</div>` : B}
-
-        ${e ? R`
-              <section class="card">
-                <h2>Ergebnis</h2>
-                <div class="chips">
-                  <span class="chip">${e.summary.cards} Karten</span>
-                  ${[
+          ${e ? R`<div class="chips">
+                <span class="chip">${e.summary.cards} Karten</span>
+                ${[
 			"ok",
 			"partial",
 			"superfluous",
 			"unsupported"
 		].map((t) => R`<span class="chip"><span class="dot ${t}"></span>${e.summary.cards_by_level[t]} ${Z[t]}</span>`)}
-                  <span class="chip">${e.summary.findings} Hinweise</span>
-                </div>
-                <div class="row wrap">
-                  <label class="switch">
-                    <input
-                      type="checkbox"
-                      .checked=${this._onlyIssues}
-                      @change=${(e) => this._onlyIssues = e.target.checked}
-                    />
-                    Nur Abweichungen zeigen
-                  </label>
-                  <button @click=${() => this._setAll("all", !0)}>Alle markieren</button>
-                  <button @click=${() => this._setAll("all", !1)}>Keine</button>
-                  <button @click=${() => this._setAll("superfluous", !0)}>Überflüssiges markieren</button>
-                </div>
-                <div class="tree">${this._node(e.tree)}</div>
-              </section>
+                <span class="chip">${r} zum Entfernen markiert</span>
+                <button class="small" @click=${() => this._setAll("superfluous", !0)}>Überflüssiges markieren</button>
+                <button class="small" @click=${() => this._setAll("all", !1)}>Keine</button>
+              </div>` : R`<p class="hint">
+                Zeigt das Dashboard so, wie es aufgebaut ist, markiert was HA Panel nicht darstellen kann, und holt
+                ein Echtbild vom Display.
+              </p>`}
+        </section>
 
-              <section class="card">
-                <h2>Anwenden</h2>
-                <p class="hint">${t} Änderung(en) ausgewählt.</p>
-                <div class="row wrap">
-                  <button class="primary" ?disabled=${!t || this._busy} @click=${this._applyInPlace}>
-                    In diesem Dashboard speichern
-                  </button>
-                </div>
-                <h3>Oder als neues Dashboard</h3>
-                <div class="row wrap">
-                  <input
-                    placeholder="Titel"
-                    .value=${this._newTitle}
-                    @input=${(e) => this._newTitle = e.target.value}
-                  />
-                  <input
-                    placeholder="url-pfad (z. B. panel-kueche)"
-                    .value=${this._newPath}
-                    @input=${(e) => this._newPath = e.target.value}
-                  />
-                  <button ?disabled=${!this._newPath || this._busy} @click=${this._saveAsNew}>Anlegen</button>
-                </div>
-              </section>
+        ${this._message ? R`<div class="msg ${this._message.kind}">${this._message.text}</div>` : B}
 
-              <section class="card">
-                <h2>Sicherungen</h2>
-                ${this._backups.length ? R`<ul class="backups">
-                      ${this._backups.map((e) => R`<li>
-                          <span>${this._date(e.created)} · ${e.reason}</span>
-                          <button ?disabled=${this._busy} @click=${() => this._restore(e)}>Wiederherstellen</button>
-                        </li>`)}
-                    </ul>` : R`<p class="hint">Noch keine Sicherung für dieses Dashboard.</p>`}
-              </section>
-            ` : B}
+        ${e && n ? R`<div class="main">
+              <div class="left">
+                <section class="card-box">
+                  <div class="tabs">
+                    ${t.map((e) => {
+			let t = this._get(e.path) ?? {};
+			return R`<button
+                        class="tab ${e === n ? "active" : ""}"
+                        @click=${() => {
+				this._viewIdx = e.path[1], this._sel = void 0, this._schedulePreview(0);
+			}}
+                      >
+                        <span class="dot ${e.level}"></span>${t.title ?? t.path ?? `Ansicht ${e.path[1] + 1}`}${t.subview ? R`<span class="sub">Unteransicht</span>` : B}
+                      </button>`;
+		})}
+                  </div>
+                  <div class="dash">${this._renderView(n)}</div>
+                  <div class="legend">
+                    ${[
+			"ok",
+			"partial",
+			"superfluous",
+			"unsupported"
+		].map((e) => R`<span><span class="dot ${e}"></span>${Z[e]}</span>`)}
+                    <span><span class="removed-sample"></span>wird entfernt</span>
+                  </div>
+                </section>
+                <section class="card-box">${this._renderDetail()} ${this._renderGeneral(n)}</section>
+              </div>
+              <div class="right">${this._renderPreview()}</div>
+            </div>
+
+            <section class="card-box">
+              <h2>Anwenden</h2>
+              <p class="hint">${r} Änderung(en) ausgewählt. Vor dem Speichern wird eine Sicherung angelegt.</p>
+              <div class="row wrap">
+                <button class="primary" ?disabled=${!r || this._busy} @click=${this._applyInPlace}>
+                  In diesem Dashboard speichern
+                </button>
+                <input
+                  placeholder="Titel"
+                  .value=${this._newTitle}
+                  @input=${(e) => this._newTitle = e.target.value}
+                />
+                <input
+                  placeholder="url-pfad (z. B. panel-kueche)"
+                  .value=${this._newPath}
+                  @input=${(e) => this._newPath = e.target.value}
+                />
+                <button ?disabled=${!this._newPath || this._busy} @click=${this._saveAsNew}>Als neues Dashboard</button>
+              </div>
+            </section>
+
+            <section class="card-box">
+              <h2>Sicherungen</h2>
+              ${this._backups.length ? R`<ul class="backups">
+                    ${this._backups.map((e) => R`<li>
+                        <span>${this._date(e.created)} · ${e.reason}</span>
+                        <button ?disabled=${this._busy} @click=${() => this._restore(e)}>Wiederherstellen</button>
+                      </li>`)}
+                  </ul>` : R`<p class="hint">Noch keine Sicherung für dieses Dashboard.</p>`}
+            </section>` : B}
       </div>
     `;
 	}
 };
-X = ge, X.properties = {
+X = ve, X.properties = {
 	hass: { attribute: !1 },
 	narrow: { type: Boolean },
 	panel: { attribute: !1 },
@@ -885,17 +1097,28 @@ X = ge, X.properties = {
 	_choice: { state: !0 },
 	_busy: { state: !0 },
 	_message: { state: !0 },
-	_onlyIssues: { state: !0 },
 	_backups: { state: !0 },
 	_newTitle: { state: !0 },
-	_newPath: { state: !0 }
+	_newPath: { state: !0 },
+	_devices: { state: !0 },
+	_device: { state: !0 },
+	_viewIdx: { state: !0 },
+	_sel: { state: !0 },
+	_preview: { state: !0 },
+	_previewBusy: { state: !0 },
+	_previewError: { state: !0 },
+	_previewStale: { state: !0 }
 }, X.styles = o`
     :host {
       display: block;
       min-height: 100vh;
       background: var(--primary-background-color);
       color: var(--primary-text-color);
-      font-family: var(--paper-font-body1_-_font-family, Roboto, sans-serif);
+      font-family: var(--ha-font-family-body, Roboto, sans-serif);
+      --ok: var(--success-color, #4caf50);
+      --partial: var(--warning-color, #ff9800);
+      --superfluous: var(--disabled-color, #9e9e9e);
+      --unsupported: var(--error-color, #f44336);
     }
     .toolbar {
       display: flex;
@@ -908,70 +1131,100 @@ X = ge, X.properties = {
     }
     h1 { font-size: 20px; font-weight: 400; margin: 0; }
     .ver { margin-left: auto; font-size: 12px; opacity: 0.8; }
-    .content { max-width: 1000px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
-    .card {
+    .content { max-width: 1400px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .card-box {
       background: var(--card-background-color);
       border-radius: var(--ha-card-border-radius, 12px);
       border: 1px solid var(--divider-color);
       padding: 16px;
     }
     h2 { margin: 0 0 12px; font-size: 18px; font-weight: 500; }
-    h3 { margin: 16px 0 8px; font-size: 15px; font-weight: 500; }
     .row { display: flex; gap: 8px; align-items: center; }
-    .row.wrap { flex-wrap: wrap; margin: 8px 0; }
-    select, input:not([type]), input[type="text"] {
-      flex: 1;
-      min-width: 160px;
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid var(--divider-color);
-      background: var(--secondary-background-color);
-      color: var(--primary-text-color);
-      font-size: 14px;
+    .row.wrap { flex-wrap: wrap; }
+    select, input:not([type]) {
+      flex: 1; min-width: 160px; padding: 8px; border-radius: 6px;
+      border: 1px solid var(--divider-color); background: var(--secondary-background-color);
+      color: var(--primary-text-color); font-size: 14px;
     }
     button {
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--divider-color);
-      background: var(--secondary-background-color);
-      color: var(--primary-text-color);
-      cursor: pointer;
-      font-size: 14px;
+      padding: 8px 14px; border-radius: 6px; border: 1px solid var(--divider-color);
+      background: var(--secondary-background-color); color: var(--primary-text-color); cursor: pointer; font-size: 14px;
     }
+    button.small { padding: 4px 10px; font-size: 13px; }
     button.primary { background: var(--primary-color); color: var(--text-primary-color, #fff); border-color: transparent; }
     button:disabled { opacity: 0.5; cursor: default; }
     button.icon { background: none; border: none; color: inherit; font-size: 20px; padding: 4px 8px; }
+    button.icon.small { font-size: 14px; margin-left: auto; }
     .hint { color: var(--secondary-text-color); font-size: 13px; margin: 8px 0 0; }
     .msg { padding: 10px 14px; border-radius: 8px; }
     .msg.ok { background: rgba(76, 175, 80, 0.15); }
-    .msg.error { background: rgba(244, 67, 54, 0.15); }
-    .msg.info { background: rgba(33, 150, 243, 0.15); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 12px; font-size: 13px;
-      background: var(--secondary-background-color);
-    }
-    .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
-    .dot.ok, .tag.ok { background: var(--success-color, #4caf50); }
-    .dot.partial, .tag.partial { background: var(--warning-color, #ff9800); }
-    .dot.superfluous, .tag.superfluous { background: var(--disabled-color, #9e9e9e); }
-    .dot.unsupported, .tag.unsupported { background: var(--error-color, #f44336); }
+    .msg.error { background: rgba(244, 67, 54, 0.15); margin-top: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 12px; font-size: 13px; background: var(--secondary-background-color); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+    .dot.ok, .tag.ok { background: var(--ok); }
+    .dot.partial, .tag.partial { background: var(--partial); }
+    .dot.superfluous, .tag.superfluous { background: var(--superfluous); }
+    .dot.unsupported, .tag.unsupported { background: var(--unsupported); }
     .tag { color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
-    .switch { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; margin-right: 8px; }
-    details.node { border-left: 2px solid var(--divider-color); margin: 4px 0 4px 4px; padding-left: 8px; }
-    details.view { border-left-color: var(--primary-color); }
-    summary { cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 4px 0; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::before { content: "▸"; color: var(--secondary-text-color); }
-    details[open] > summary::before { content: "▾"; }
-    .label { font-size: 14px; overflow-wrap: anywhere; }
-    .inner { padding-left: 4px; }
-    ul { list-style: none; margin: 4px 0; padding: 0; }
+
+    .main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+    .left { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .right { position: sticky; top: 8px; }
+    @media (max-width: 1000px) { .main { grid-template-columns: 1fr; } .right { position: static; } }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 16px; font-size: 13px; }
+    .tab.active { border-color: var(--primary-color); color: var(--primary-color); font-weight: 500; }
+    .tab .sub { font-size: 10px; opacity: 0.7; }
+    .viewhint { font-size: 11px; color: var(--secondary-text-color); margin-bottom: 8px; }
+    .dash { background: var(--primary-background-color); border-radius: 12px; padding: 10px; max-width: 520px; margin: 0 auto; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 14px; font-size: 12px; cursor: pointer;
+      background: var(--card-background-color); border: 1px solid var(--divider-color); }
+    .headercard { margin-bottom: 8px; }
+    .sections { display: grid; gap: 8px; }
+    .section { border-radius: 8px; }
+    .section.selected { outline: 2px solid var(--primary-color); }
+    .shead { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--secondary-text-color); margin: 4px 0; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(30px, auto); gap: 5px; }
+    .card {
+      position: relative; box-sizing: border-box; min-height: 30px; border-radius: 8px; padding: 5px 7px; cursor: pointer; font-size: 11px;
+      background: var(--card-background-color); border: 1px solid var(--divider-color); border-left: 4px solid var(--ok); overflow: hidden;
+    }
+    .card.lvl-partial { border-left-color: var(--partial); }
+    .card.lvl-superfluous { border-left-color: var(--superfluous); }
+    .card.lvl-unsupported { border-left-color: var(--unsupported); background: rgba(244, 67, 54, 0.08); }
+    .card.selected, .pill.selected { outline: 2px solid var(--primary-color); }
+    .card.removed, .pill.removed { opacity: 0.45; background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(127,127,127,.15) 6px 12px); }
+    .card.removed .clabel { text-decoration: line-through; }
+    .ctitle { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .clabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+    .badge { font-size: 10px; padding: 0 5px; border-radius: 8px; background: var(--secondary-background-color); color: var(--secondary-text-color); flex: none; }
+    .stack { display: flex; gap: 4px; margin-top: 4px; }
+    .stack.v { flex-direction: column; }
+    .stack.h > * { flex: 1; min-width: 0; }
+    .stack.g { display: grid; }
+    .footer, .popups, .general { margin-top: 12px; }
+    .flabel { font-size: 11px; color: var(--secondary-text-color); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .popup { border: 1px dashed var(--divider-color); padding: 6px; margin-bottom: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11px; color: var(--secondary-text-color); }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .removed-sample { width: 14px; height: 9px; border-radius: 2px; background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgba(127,127,127,.5) 3px 6px); }
+
+    .detail .dhead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .detail code { font-size: 11px; color: var(--secondary-text-color); }
+    ul { list-style: none; margin: 6px 0; padding: 0; }
     li.finding { padding: 3px 0; font-size: 13px; }
     li.finding label { display: flex; gap: 8px; align-items: flex-start; }
-    li.finding .dot { margin-top: 4px; }
-    li.finding code { display: block; margin-left: 46px; color: var(--secondary-text-color); font-size: 11px; overflow-wrap: anywhere; }
+    li.finding .dot { margin-top: 5px; }
     .nobox { width: 13px; flex: none; }
+
+    .preview .shot { position: relative; margin-top: 10px; background: #000; border-radius: 10px; overflow: hidden; }
+    .preview .shot img { display: block; width: 100%; height: auto; }
+    .preview .shot.stale img { opacity: 0.55; }
+    .preview .empty { aspect-ratio: 1 / 2; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 13px; }
+    .preview .spinner { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.7); color: #fff;
+      padding: 4px 12px; border-radius: 12px; font-size: 12px; }
     .backups li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
-  `, customElements.get("hapanel-builder") || customElements.define("hapanel-builder", ge);
+  `, customElements.get("hapanel-builder") || customElements.define("hapanel-builder", ve);

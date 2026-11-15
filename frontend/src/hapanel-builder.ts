@@ -1,6 +1,9 @@
 import { LitElement, css, html, nothing, type TemplateResult } from "lit";
 
-/* Panel-Builder: prüft ein Dashboard gegen die Fähigkeiten von HA Panel und bereinigt es. */
+/*
+ * Panel-Builder: prüft ein Dashboard gegen die Fähigkeiten von HA Panel, zeigt es so,
+ * wie es aufgebaut ist, und holt ein Echtbild vom Display (dieselbe Darstellung wie dort).
+ */
 
 type Level = "ok" | "superfluous" | "partial" | "unsupported";
 type PathT = (string | number)[];
@@ -49,9 +52,30 @@ interface Backup {
   reason: string;
 }
 
+interface Device {
+  device_id: string;
+  name: string;
+  model: string;
+  width: number;
+  height: number;
+  density: number;
+  app_version: string;
+  dashboard: string;
+  online: boolean;
+  last_seen?: string;
+}
+
+interface Preview {
+  url: string;
+  width: number;
+  height: number;
+  ms: number;
+  at: number;
+  view: number;
+}
+
 interface Hass {
   callWS<T>(msg: Record<string, unknown>): Promise<T>;
-  user?: { is_admin: boolean };
 }
 
 const LEVEL_TEXT: Record<Level, string> = {
@@ -79,6 +103,23 @@ function renameNavigation(obj: unknown, from: string, to: string): unknown {
   return obj;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Cfg = any;
+
+const isPopup = (c: Cfg): boolean => c?.type === "custom:bubble-card" && c?.card_type === "pop-up";
+
+/** Kartengröße wie in HA Panel (Cards.lp): Spalten 1..12, Zeilen 0 = automatisch. */
+function cardSize(c: Cfg): { cols: number; rows: number } {
+  const t = c?.type;
+  const go = c?.grid_options ?? {};
+  const colsDef = t === "tile" ? 6 : t === "button" || t === "shortcut" ? 3 : 12;
+  const cols = typeof go.columns === "number" ? go.columns : go.columns === "full" ? 12 : colsDef;
+  const bottom = c?.features?.length ?? 0;
+  const rowsDef = t === "tile" && (bottom === 0 || c?.features_position === "inline") ? 1 : 0;
+  const rows = typeof go.rows === "number" ? go.rows : go.rows === "auto" ? 0 : rowsDef;
+  return { cols: Math.min(12, Math.max(1, cols)), rows: Math.max(0, rows) };
+}
+
 class HaPanelBuilder extends LitElement {
   declare hass: Hass;
   declare narrow: boolean;
@@ -89,10 +130,17 @@ class HaPanelBuilder extends LitElement {
   declare private _choice: Record<string, boolean>;
   declare private _busy: boolean;
   declare private _message?: { kind: "ok" | "error" | "info"; text: string };
-  declare private _onlyIssues: boolean;
   declare private _backups: Backup[];
   declare private _newTitle: string;
   declare private _newPath: string;
+  declare private _devices: Device[];
+  declare private _device: string;
+  declare private _viewIdx: number;
+  declare private _sel?: string;
+  declare private _preview?: Preview;
+  declare private _previewBusy: boolean;
+  declare private _previewError?: string;
+  declare private _previewStale: boolean;
 
   static properties = {
     hass: { attribute: false },
@@ -104,14 +152,23 @@ class HaPanelBuilder extends LitElement {
     _choice: { state: true },
     _busy: { state: true },
     _message: { state: true },
-    _onlyIssues: { state: true },
     _backups: { state: true },
     _newTitle: { state: true },
     _newPath: { state: true },
+    _devices: { state: true },
+    _device: { state: true },
+    _viewIdx: { state: true },
+    _sel: { state: true },
+    _preview: { state: true },
+    _previewBusy: { state: true },
+    _previewError: { state: true },
+    _previewStale: { state: true },
   };
 
-  private _config: unknown = null;
+  private _config: Cfg = null;
   private _loaded = false;
+  private _nodes = new Map<string, TreeNode>();
+  private _pvTimer?: number;
 
   constructor() {
     super();
@@ -120,17 +177,27 @@ class HaPanelBuilder extends LitElement {
     this._snapshot = "";
     this._choice = {};
     this._busy = false;
-    this._onlyIssues = true;
     this._backups = [];
     this._newTitle = "";
     this._newPath = "";
+    this._devices = [];
+    this._device = "";
+    this._viewIdx = 0;
+    this._previewBusy = false;
+    this._previewStale = false;
   }
 
   protected updated(): void {
     if (this.hass && !this._loaded) {
       this._loaded = true;
       void this._loadDashboards();
+      void this._loadDevices();
     }
+  }
+
+  disconnectedCallback(): void {
+    super.disconnectedCallback();
+    if (this._pvTimer) clearTimeout(this._pvTimer);
   }
 
   // ------------------------------------------------------------ Daten
@@ -177,7 +244,14 @@ class HaPanelBuilder extends LitElement {
         if (f.target) choice[f.where] = f.default;
       });
       this._choice = choice;
+      this._nodes = new Map();
+      this._index(this._analysis.tree);
+      const nViews = this._views().length;
+      if (this._viewIdx >= nViews) this._viewIdx = 0;
+      this._sel = undefined;
       await this._loadBackups();
+      await this._loadDevices();
+      this._schedulePreview(0);
     } catch (e) {
       this._analysis = undefined;
       this._message = { kind: "error", text: `Prüfung fehlgeschlagen: ${errText(e)}` };
@@ -305,6 +379,120 @@ class HaPanelBuilder extends LitElement {
     }
   }
 
+
+  // ------------------------------------------------------------ Struktur
+
+  private _index(n: TreeNode): void {
+    this._nodes.set(n.where, n);
+    n.children.forEach((c) => this._index(c));
+  }
+
+  private _get(path: PathT): Cfg {
+    let o: Cfg = this._config;
+    for (const k of path) {
+      if (o == null) return undefined;
+      o = o[k as never];
+    }
+    return o;
+  }
+
+  private _views(): TreeNode[] {
+    return this._analysis?.tree.children.filter((c) => c.kind === "view") ?? [];
+  }
+
+  /** Karte/Badge wird beim Anwenden entfernt? */
+  private _removed(n: TreeNode): boolean {
+    return n.findings.some((f) => f.target && f.where === n.where && this._choice[f.where]);
+  }
+
+  private _setChoice(where: string, value: boolean): void {
+    this._choice = { ...this._choice, [where]: value };
+    this._schedulePreview(1500);
+  }
+
+  private _setAll(level: Level | "all", value: boolean): void {
+    if (!this._analysis) return;
+    const choice = { ...this._choice };
+    this._walkFindings(this._analysis.tree, (f) => {
+      if (f.target && (level === "all" || f.level === level)) choice[f.where] = value;
+    });
+    this._choice = choice;
+    this._schedulePreview(1500);
+  }
+
+  // ------------------------------------------------------------ Echtbild
+
+  private async _loadDevices(): Promise<void> {
+    try {
+      this._devices = await this.hass.callWS<Device[]>({ type: "hapanel/devices" });
+    } catch {
+      this._devices = [];
+      return;
+    }
+    if (this._devices.some((d) => d.device_id === this._device)) return;
+    let remembered: string | null = null;
+    try {
+      remembered = localStorage.getItem("hapanel-builder.device");
+    } catch {
+      /* ohne Speicher */
+    }
+    const pick =
+      this._devices.find((d) => d.device_id === remembered) ??
+      this._devices.find((d) => d.online && d.dashboard === this._selected) ??
+      this._devices.find((d) => d.online) ??
+      this._devices[0];
+    this._device = pick?.device_id ?? "";
+  }
+
+  private _dev(): Device | undefined {
+    return this._devices.find((d) => d.device_id === this._device);
+  }
+
+  private _schedulePreview(ms: number): void {
+    if (this._pvTimer) clearTimeout(this._pvTimer);
+    if (!this._analysis || !this._device) return;
+    this._previewStale = true;
+    this._pvTimer = window.setTimeout(() => void this._loadPreview(), ms);
+  }
+
+  private async _loadPreview(): Promise<void> {
+    if (!this._analysis || !this._device) return;
+    if (this._previewBusy) {
+      this._schedulePreview(800);
+      return;
+    }
+    this._previewBusy = true;
+    this._previewError = undefined;
+    const view = this._viewIdx;
+    try {
+      await this._loadDevices();
+      const dev = this._dev();
+      if (!dev?.online) throw new Error("Das Display ist gerade nicht mit HA verbunden.");
+      const draft = await this._cleaned();
+      const res = await this.hass.callWS<{ image: string; width: number; height: number; duration_ms?: number }>({
+        type: "hapanel/preview",
+        device_id: this._device,
+        config: draft,
+        view,
+        scale: 0.5,
+        quality: 80,
+      });
+      this._preview = {
+        url: `data:image/jpeg;base64,${res.image}`,
+        width: res.width,
+        height: res.height,
+        ms: res.duration_ms ?? 0,
+        at: Date.now(),
+        view,
+      };
+      this._previewStale = view !== this._viewIdx;
+    } catch (e) {
+      this._previewError = errText(e);
+    } finally {
+      this._previewBusy = false;
+    }
+  }
+
   // ------------------------------------------------------------ Darstellung
 
   private _date(iso: string): string {
@@ -319,73 +507,256 @@ class HaPanelBuilder extends LitElement {
     this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true }));
   }
 
-  private _setAll(level: Level | "all", value: boolean): void {
-    if (!this._analysis) return;
-    const choice = { ...this._choice };
-    this._walkFindings(this._analysis.tree, (f) => {
-      if (f.target && (level === "all" || f.level === level)) choice[f.where] = value;
-    });
-    this._choice = choice;
-  }
-
-  private _finding(f: Finding): TemplateResult {
+  private _finding(f: Finding, prefix?: string): TemplateResult {
     const box = f.target
       ? html`<input
           type="checkbox"
           .checked=${!!this._choice[f.where]}
-          @change=${(e: Event) => {
-            this._choice = { ...this._choice, [f.where]: (e.target as HTMLInputElement).checked };
-          }}
-          title="Entfernen"
+          @change=${(e: Event) => this._setChoice(f.where, (e.target as HTMLInputElement).checked)}
+          title="Beim Anwenden entfernen"
         />`
       : html`<span class="nobox"></span>`;
     return html`<li class="finding">
-      <label>${box}<span class="dot ${f.level}"></span><span>${f.message}</span></label>
-      ${f.target ? html`<code>${f.where}</code>` : nothing}
+      <label>${box}<span class="dot ${f.level}"></span
+        ><span>${prefix ? html`<b>${prefix}:</b> ` : nothing}${f.message}</span></label
+      >
     </li>`;
   }
 
-  private _node(n: TreeNode, depth = 0): TemplateResult | typeof nothing {
-    if (this._onlyIssues && n.level === "ok" && depth > 0) return nothing;
-    const children = n.children.map((c) => this._node(c, depth + 1));
-    const body = html`
-      ${n.findings.length ? html`<ul>${n.findings.map((f) => this._finding(f))}</ul>` : nothing}
-      ${children}
+  /** Befunde eines Knotens und seiner Kinder (mit Bezeichnung der Kinder). */
+  private _findingsDeep(n: TreeNode, top = true): TemplateResult[] {
+    const own = n.findings.map((f) => this._finding(f, top ? undefined : n.label));
+    return [...own, ...n.children.flatMap((c) => this._findingsDeep(c, false))];
+  }
+
+  private _select(n: TreeNode, e?: Event): void {
+    e?.stopPropagation();
+    this._sel = this._sel === n.where ? undefined : n.where;
+  }
+
+  private _cls(n: TreeNode): string {
+    return [
+      "lvl-" + n.level,
+      this._removed(n) ? "removed" : "",
+      this._sel === n.where ? "selected" : "",
+    ].join(" ");
+  }
+
+  private _cardBox(n: TreeNode, nested = false): TemplateResult | typeof nothing {
+    const c = this._get(n.path);
+    if (isPopup(c)) return nothing;
+    const { cols, rows } = cardSize(c);
+    const style = nested ? "" : `grid-column: span ${cols};${rows ? `grid-row: span ${rows};` : ""}`;
+    const cond = Array.isArray(c?.visibility) && c.visibility.length > 0;
+    const kids = n.children.filter((k) => k.kind === "card");
+    const t = c?.type;
+    const inner =
+      kids.length === 0
+        ? nothing
+        : t === "horizontal-stack"
+          ? html`<div class="stack h">${kids.map((k) => this._cardBox(k, true))}</div>`
+          : t === "grid"
+            ? html`<div class="stack g" style="grid-template-columns:repeat(${c?.columns ?? 3},1fr)">
+                ${kids.map((k) => this._cardBox(k, true))}
+              </div>`
+            : html`<div class="stack v">${kids.map((k) => this._cardBox(k, true))}</div>`;
+    const count = n.findings.filter((f) => f.level !== "ok").length;
+    return html`<div class="card ${this._cls(n)}" style=${style} @click=${(e: Event) => this._select(n, e)}>
+      <div class="ctitle">
+        <span class="dot ${n.level}"></span>
+        <span class="clabel">${n.label}</span>
+        ${cond ? html`<span class="badge" title="Sichtbarkeitsbedingung">bedingt</span>` : nothing}
+        ${count ? html`<span class="badge">${count}</span>` : nothing}
+      </div>
+      ${inner}
+    </div>`;
+  }
+
+  /** Pop-ups einer Ansicht einsammeln (sie nehmen auf dem Display keinen Platz ein). */
+  private _popups(n: TreeNode, out: TreeNode[] = []): TreeNode[] {
+    for (const c of n.children) {
+      if (c.kind === "card" && isPopup(this._get(c.path))) out.push(c);
+      else this._popups(c, out);
+    }
+    return out;
+  }
+
+  private _renderView(v: TreeNode): TemplateResult {
+    const vc = this._get(v.path) ?? {};
+    const header = v.children.find((c) => c.kind === "header");
+    const badges = v.children.find((c) => c.kind === "badges");
+    const footer = v.children.find((c) => c.kind === "footer");
+    const sections = v.children.filter((c) => c.kind === "section");
+    const badgesTop = vc?.header?.badges_position === "top";
+    // Abschnitte wie HA (und HA Panel) aus der Breite des gewählten Displays
+    const dev = this._dev();
+    const wDp = dev ? Math.round(dev.width / (dev.density || 1)) : 480;
+    const gap = wDp <= 600 ? 8 : 32;
+    const spans = (vc.sections ?? []).map((s: Cfg) => Math.max(1, s?.column_span ?? 1));
+    const spanSum = spans.reduce((a: number, b: number) => a + b, 0);
+    const fit = Math.min(Math.max(1, Math.floor((wDp + gap) / (320 + gap))), Math.max(1, vc.max_columns ?? 4));
+    const colCount = spanSum > 0 ? Math.min(fit, spanSum) : 1;
+    const badgeRow = badges
+      ? html`<div class="badges">
+          ${badges.children.map(
+            (b) => html`<span class="pill ${this._cls(b)}" @click=${(e: Event) => this._select(b, e)}
+              ><span class="dot ${b.level}"></span>${b.label.replace(/^Badge /, "")}</span
+            >`,
+          )}
+        </div>`
+      : nothing;
+    const headerCard = header?.children.find((c) => c.kind === "card");
+    const popups = this._popups(v);
+    return html`
+      <div class="viewhint">
+        Raster für ${dev ? dev.name : "480 dp Breite"} · ${wDp} dp · ${colCount} Spalte${colCount > 1 ? "n" : ""}
+      </div>
+      ${badgesTop ? badgeRow : nothing}
+      ${headerCard ? html`<div class="headercard">${this._cardBox(headerCard, true)}</div>` : nothing}
+      ${badgesTop ? nothing : badgeRow}
+      <div class="sections" style="grid-template-columns:repeat(${colCount},minmax(0,1fr))">
+        ${sections.map((s) => {
+          const sc = this._get(s.path) ?? {};
+          const span = Math.min(colCount, Math.max(1, sc.column_span ?? 1));
+          const own = s.findings.filter((f) => f.level !== "ok").length;
+          return html`<div class="section ${this._sel === s.where ? "selected" : ""}" style="grid-column: span ${span}">
+            ${own || (sc.visibility?.length ?? 0)
+              ? html`<div class="shead" @click=${(e: Event) => this._select(s, e)}>
+                  <span class="dot ${s.findings.length ? s.level : "ok"}"></span>${s.label}
+                  ${sc.visibility?.length ? html`<span class="badge">bedingt</span>` : nothing}
+                </div>`
+              : nothing}
+            <div class="grid">${s.children.map((c) => this._cardBox(c))}</div>
+          </div>`;
+        })}
+      </div>
+      ${footer
+        ? html`<div class="footer">
+            <div class="flabel">Fußzeile</div>
+            ${footer.children.filter((c) => c.kind === "card").map((c) => this._cardBox(c, true))}
+          </div>`
+        : nothing}
+      ${popups.length
+        ? html`<div class="popups">
+            <div class="flabel">Pop-ups (erscheinen auf Tipp)</div>
+            ${popups.map(
+              (p) => html`<div class="section popup ${this._cls(p)}">
+                <div class="shead" @click=${(e: Event) => this._select(p, e)}>
+                  <span class="dot ${p.level}"></span>${p.label}
+                </div>
+                <div class="grid">${p.children.map((c) => this._cardBox(c))}</div>
+              </div>`,
+            )}
+          </div>`
+        : nothing}
     `;
-    if (depth === 0) return body;
-    const open = n.kind === "view" || n.level === "unsupported" || n.level === "partial";
-    return html`<details class="node ${n.kind}" ?open=${open}>
-      <summary>
+  }
+
+  private _renderGeneral(v: TreeNode): TemplateResult | typeof nothing {
+    const root = this._analysis!.tree;
+    const items: TemplateResult[] = [
+      ...root.findings.map((f) => this._finding(f, "Dashboard")),
+      ...v.findings.map((f) => this._finding(f, "Ansicht")),
+      ...v.children
+        .filter((c) => c.kind === "header" || c.kind === "footer" || c.kind === "badges")
+        .flatMap((c) => c.findings.map((f) => this._finding(f, c.label))),
+    ];
+    if (!items.length) return nothing;
+    return html`<div class="general"><div class="flabel">Dashboard und Ansicht</div><ul>${items}</ul></div>`;
+  }
+
+  private _renderDetail(): TemplateResult | typeof nothing {
+    const n = this._sel ? this._nodes.get(this._sel) : undefined;
+    if (!n) return html`<p class="hint">Karte, Badge oder Abschnitt antippen, um Details zu sehen.</p>`;
+    const items = this._findingsDeep(n);
+    return html`<div class="detail">
+      <div class="dhead">
         <span class="tag ${n.level}">${LEVEL_TEXT[n.level]}</span>
-        <span class="label">${n.label}</span>
-      </summary>
-      <div class="inner">${body}</div>
-    </details>`;
+        <b>${n.label}</b>
+        <code>${n.where}</code>
+        <button class="icon small" @click=${() => (this._sel = undefined)} title="Schließen">✕</button>
+      </div>
+      ${items.length ? html`<ul>${items}</ul>` : html`<p class="hint">Keine Hinweise – wird so dargestellt.</p>`}
+    </div>`;
+  }
+
+  private _renderPreview(): TemplateResult {
+    const dev = this._dev();
+    const p = this._preview;
+    const ageS = p ? Math.round((Date.now() - p.at) / 1000) : 0;
+    return html`<section class="card-box preview">
+      <h2>Echtbild</h2>
+      <div class="row">
+        <select
+          .value=${this._device}
+          @change=${(e: Event) => {
+            this._device = (e.target as HTMLSelectElement).value;
+            try {
+              localStorage.setItem("hapanel-builder.device", this._device);
+            } catch {
+              /* ohne Speicher */
+            }
+            this._preview = undefined;
+            this._schedulePreview(0);
+          }}
+        >
+          ${this._devices.length
+            ? this._devices.map(
+                (d) => html`<option value=${d.device_id} ?selected=${d.device_id === this._device}>
+                  ${d.online ? "●" : "○"} ${d.name}
+                </option>`,
+              )
+            : html`<option value="">– kein Display angemeldet –</option>`}
+        </select>
+        <button ?disabled=${!dev || this._previewBusy || !this._analysis} @click=${() => this._schedulePreview(0)}>
+          Neu laden
+        </button>
+      </div>
+      ${dev
+        ? html`<p class="hint">
+            ${dev.model} · ${dev.width}×${dev.height} px · Dichte ${dev.density} · App ${dev.app_version}
+            ${dev.online ? "" : " · nicht verbunden"}
+          </p>`
+        : html`<p class="hint">Displays erscheinen hier, sobald HA Panel ab Version 0.8 mit HA verbunden ist.</p>`}
+      ${this._previewError ? html`<div class="msg error">${this._previewError}</div>` : nothing}
+      <div class="shot ${this._previewBusy || this._previewStale ? "stale" : ""}">
+        ${p
+          ? html`<img src=${p.url} alt="Echtbild vom Display" style="aspect-ratio:${p.width}/${p.height}" />`
+          : html`<div class="empty">${this._previewBusy ? "Display rendert …" : "Noch kein Bild"}</div>`}
+        ${this._previewBusy ? html`<div class="spinner">Display rendert …</div>` : nothing}
+      </div>
+      ${p
+        ? html`<p class="hint">
+            Entwurf, Ansicht ${p.view + 1} · gerendert in ${(p.ms / 1000).toFixed(1)} s · vor ${ageS} s
+            ${this._previewStale && !this._previewBusy ? " · wird aktualisiert" : ""}
+          </p>`
+        : nothing}
+    </section>`;
   }
 
   protected render(): TemplateResult {
     const a = this._analysis;
-    const selected = this._targets().length;
+    const views = this._views();
+    const v = views.find((x) => x.path[1] === this._viewIdx) ?? views[0];
+    const selectedCount = this._targets().length;
     return html`
       <div class="toolbar">
-        ${this.narrow
-          ? html`<button class="icon" @click=${this._toggleMenu} title="Menü">☰</button>`
-          : nothing}
+        ${this.narrow ? html`<button class="icon" @click=${this._toggleMenu} title="Menü">☰</button>` : nothing}
         <h1>Panel-Builder</h1>
         ${a ? html`<span class="ver">geprüft gegen HA Panel ${a.app_version}</span>` : nothing}
       </div>
       <div class="content">
-        <section class="card">
-          <h2>Dashboard</h2>
+        <section class="card-box">
           <div class="row">
             <select
               .value=${this._selected}
               @change=${(e: Event) => {
                 this._selected = (e.target as HTMLSelectElement).value;
                 this._analysis = undefined;
+                this._preview = undefined;
               }}
             >
-              <option value="" ?selected=${!this._selected}>– auswählen –</option>
+              <option value="" ?selected=${!this._selected}>– Dashboard auswählen –</option>
               ${this._dashboards.map(
                 (d) => html`<option value=${d.url_path} ?selected=${d.url_path === this._selected}>
                   ${d.title} (${d.url_path})
@@ -396,80 +767,92 @@ class HaPanelBuilder extends LitElement {
               ${a ? "Neu prüfen" : "Prüfen"}
             </button>
           </div>
-          <p class="hint">
-            Zeigt je Karte und Option, was HA Panel darstellen kann. Markierte Punkte werden beim Anwenden entfernt.
-          </p>
+          ${a
+            ? html`<div class="chips">
+                <span class="chip">${a.summary.cards} Karten</span>
+                ${(["ok", "partial", "superfluous", "unsupported"] as Level[]).map(
+                  (l) => html`<span class="chip"><span class="dot ${l}"></span>${a.summary.cards_by_level[l]} ${LEVEL_TEXT[l]}</span>`,
+                )}
+                <span class="chip">${selectedCount} zum Entfernen markiert</span>
+                <button class="small" @click=${() => this._setAll("superfluous", true)}>Überflüssiges markieren</button>
+                <button class="small" @click=${() => this._setAll("all", false)}>Keine</button>
+              </div>`
+            : html`<p class="hint">
+                Zeigt das Dashboard so, wie es aufgebaut ist, markiert was HA Panel nicht darstellen kann, und holt
+                ein Echtbild vom Display.
+              </p>`}
         </section>
 
-        ${this._message
-          ? html`<div class="msg ${this._message.kind}">${this._message.text}</div>`
-          : nothing}
+        ${this._message ? html`<div class="msg ${this._message.kind}">${this._message.text}</div>` : nothing}
 
-        ${a
-          ? html`
-              <section class="card">
-                <h2>Ergebnis</h2>
-                <div class="chips">
-                  <span class="chip">${a.summary.cards} Karten</span>
-                  ${(["ok", "partial", "superfluous", "unsupported"] as Level[]).map(
-                    (l) => html`<span class="chip"><span class="dot ${l}"></span>${a.summary.cards_by_level[l]} ${LEVEL_TEXT[l]}</span>`,
-                  )}
-                  <span class="chip">${a.summary.findings} Hinweise</span>
-                </div>
-                <div class="row wrap">
-                  <label class="switch">
-                    <input
-                      type="checkbox"
-                      .checked=${this._onlyIssues}
-                      @change=${(e: Event) => (this._onlyIssues = (e.target as HTMLInputElement).checked)}
-                    />
-                    Nur Abweichungen zeigen
-                  </label>
-                  <button @click=${() => this._setAll("all", true)}>Alle markieren</button>
-                  <button @click=${() => this._setAll("all", false)}>Keine</button>
-                  <button @click=${() => this._setAll("superfluous", true)}>Überflüssiges markieren</button>
-                </div>
-                <div class="tree">${this._node(a.tree)}</div>
-              </section>
+        ${a && v
+          ? html`<div class="main">
+              <div class="left">
+                <section class="card-box">
+                  <div class="tabs">
+                    ${views.map((x) => {
+                      const vc = this._get(x.path) ?? {};
+                      return html`<button
+                        class="tab ${x === v ? "active" : ""}"
+                        @click=${() => {
+                          this._viewIdx = x.path[1] as number;
+                          this._sel = undefined;
+                          this._schedulePreview(0);
+                        }}
+                      >
+                        <span class="dot ${x.level}"></span>${vc.title ?? vc.path ?? `Ansicht ${(x.path[1] as number) + 1}`}${vc.subview
+                          ? html`<span class="sub">Unteransicht</span>`
+                          : nothing}
+                      </button>`;
+                    })}
+                  </div>
+                  <div class="dash">${this._renderView(v)}</div>
+                  <div class="legend">
+                    ${(["ok", "partial", "superfluous", "unsupported"] as Level[]).map(
+                      (l) => html`<span><span class="dot ${l}"></span>${LEVEL_TEXT[l]}</span>`,
+                    )}
+                    <span><span class="removed-sample"></span>wird entfernt</span>
+                  </div>
+                </section>
+                <section class="card-box">${this._renderDetail()} ${this._renderGeneral(v)}</section>
+              </div>
+              <div class="right">${this._renderPreview()}</div>
+            </div>
 
-              <section class="card">
-                <h2>Anwenden</h2>
-                <p class="hint">${selected} Änderung(en) ausgewählt.</p>
-                <div class="row wrap">
-                  <button class="primary" ?disabled=${!selected || this._busy} @click=${this._applyInPlace}>
-                    In diesem Dashboard speichern
-                  </button>
-                </div>
-                <h3>Oder als neues Dashboard</h3>
-                <div class="row wrap">
-                  <input
-                    placeholder="Titel"
-                    .value=${this._newTitle}
-                    @input=${(e: Event) => (this._newTitle = (e.target as HTMLInputElement).value)}
-                  />
-                  <input
-                    placeholder="url-pfad (z. B. panel-kueche)"
-                    .value=${this._newPath}
-                    @input=${(e: Event) => (this._newPath = (e.target as HTMLInputElement).value)}
-                  />
-                  <button ?disabled=${!this._newPath || this._busy} @click=${this._saveAsNew}>Anlegen</button>
-                </div>
-              </section>
+            <section class="card-box">
+              <h2>Anwenden</h2>
+              <p class="hint">${selectedCount} Änderung(en) ausgewählt. Vor dem Speichern wird eine Sicherung angelegt.</p>
+              <div class="row wrap">
+                <button class="primary" ?disabled=${!selectedCount || this._busy} @click=${this._applyInPlace}>
+                  In diesem Dashboard speichern
+                </button>
+                <input
+                  placeholder="Titel"
+                  .value=${this._newTitle}
+                  @input=${(e: Event) => (this._newTitle = (e.target as HTMLInputElement).value)}
+                />
+                <input
+                  placeholder="url-pfad (z. B. panel-kueche)"
+                  .value=${this._newPath}
+                  @input=${(e: Event) => (this._newPath = (e.target as HTMLInputElement).value)}
+                />
+                <button ?disabled=${!this._newPath || this._busy} @click=${this._saveAsNew}>Als neues Dashboard</button>
+              </div>
+            </section>
 
-              <section class="card">
-                <h2>Sicherungen</h2>
-                ${this._backups.length
-                  ? html`<ul class="backups">
-                      ${this._backups.map(
-                        (b) => html`<li>
-                          <span>${this._date(b.created)} · ${b.reason}</span>
-                          <button ?disabled=${this._busy} @click=${() => this._restore(b)}>Wiederherstellen</button>
-                        </li>`,
-                      )}
-                    </ul>`
-                  : html`<p class="hint">Noch keine Sicherung für dieses Dashboard.</p>`}
-              </section>
-            `
+            <section class="card-box">
+              <h2>Sicherungen</h2>
+              ${this._backups.length
+                ? html`<ul class="backups">
+                    ${this._backups.map(
+                      (b) => html`<li>
+                        <span>${this._date(b.created)} · ${b.reason}</span>
+                        <button ?disabled=${this._busy} @click=${() => this._restore(b)}>Wiederherstellen</button>
+                      </li>`,
+                    )}
+                  </ul>`
+                : html`<p class="hint">Noch keine Sicherung für dieses Dashboard.</p>`}
+            </section>`
           : nothing}
       </div>
     `;
@@ -481,7 +864,11 @@ class HaPanelBuilder extends LitElement {
       min-height: 100vh;
       background: var(--primary-background-color);
       color: var(--primary-text-color);
-      font-family: var(--paper-font-body1_-_font-family, Roboto, sans-serif);
+      font-family: var(--ha-font-family-body, Roboto, sans-serif);
+      --ok: var(--success-color, #4caf50);
+      --partial: var(--warning-color, #ff9800);
+      --superfluous: var(--disabled-color, #9e9e9e);
+      --unsupported: var(--error-color, #f44336);
     }
     .toolbar {
       display: flex;
@@ -494,71 +881,101 @@ class HaPanelBuilder extends LitElement {
     }
     h1 { font-size: 20px; font-weight: 400; margin: 0; }
     .ver { margin-left: auto; font-size: 12px; opacity: 0.8; }
-    .content { max-width: 1000px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
-    .card {
+    .content { max-width: 1400px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .card-box {
       background: var(--card-background-color);
       border-radius: var(--ha-card-border-radius, 12px);
       border: 1px solid var(--divider-color);
       padding: 16px;
     }
     h2 { margin: 0 0 12px; font-size: 18px; font-weight: 500; }
-    h3 { margin: 16px 0 8px; font-size: 15px; font-weight: 500; }
     .row { display: flex; gap: 8px; align-items: center; }
-    .row.wrap { flex-wrap: wrap; margin: 8px 0; }
-    select, input:not([type]), input[type="text"] {
-      flex: 1;
-      min-width: 160px;
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid var(--divider-color);
-      background: var(--secondary-background-color);
-      color: var(--primary-text-color);
-      font-size: 14px;
+    .row.wrap { flex-wrap: wrap; }
+    select, input:not([type]) {
+      flex: 1; min-width: 160px; padding: 8px; border-radius: 6px;
+      border: 1px solid var(--divider-color); background: var(--secondary-background-color);
+      color: var(--primary-text-color); font-size: 14px;
     }
     button {
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--divider-color);
-      background: var(--secondary-background-color);
-      color: var(--primary-text-color);
-      cursor: pointer;
-      font-size: 14px;
+      padding: 8px 14px; border-radius: 6px; border: 1px solid var(--divider-color);
+      background: var(--secondary-background-color); color: var(--primary-text-color); cursor: pointer; font-size: 14px;
     }
+    button.small { padding: 4px 10px; font-size: 13px; }
     button.primary { background: var(--primary-color); color: var(--text-primary-color, #fff); border-color: transparent; }
     button:disabled { opacity: 0.5; cursor: default; }
     button.icon { background: none; border: none; color: inherit; font-size: 20px; padding: 4px 8px; }
+    button.icon.small { font-size: 14px; margin-left: auto; }
     .hint { color: var(--secondary-text-color); font-size: 13px; margin: 8px 0 0; }
     .msg { padding: 10px 14px; border-radius: 8px; }
     .msg.ok { background: rgba(76, 175, 80, 0.15); }
-    .msg.error { background: rgba(244, 67, 54, 0.15); }
-    .msg.info { background: rgba(33, 150, 243, 0.15); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 12px; font-size: 13px;
-      background: var(--secondary-background-color);
-    }
-    .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
-    .dot.ok, .tag.ok { background: var(--success-color, #4caf50); }
-    .dot.partial, .tag.partial { background: var(--warning-color, #ff9800); }
-    .dot.superfluous, .tag.superfluous { background: var(--disabled-color, #9e9e9e); }
-    .dot.unsupported, .tag.unsupported { background: var(--error-color, #f44336); }
+    .msg.error { background: rgba(244, 67, 54, 0.15); margin-top: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 12px; font-size: 13px; background: var(--secondary-background-color); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+    .dot.ok, .tag.ok { background: var(--ok); }
+    .dot.partial, .tag.partial { background: var(--partial); }
+    .dot.superfluous, .tag.superfluous { background: var(--superfluous); }
+    .dot.unsupported, .tag.unsupported { background: var(--unsupported); }
     .tag { color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
-    .switch { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; margin-right: 8px; }
-    details.node { border-left: 2px solid var(--divider-color); margin: 4px 0 4px 4px; padding-left: 8px; }
-    details.view { border-left-color: var(--primary-color); }
-    summary { cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 4px 0; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::before { content: "▸"; color: var(--secondary-text-color); }
-    details[open] > summary::before { content: "▾"; }
-    .label { font-size: 14px; overflow-wrap: anywhere; }
-    .inner { padding-left: 4px; }
-    ul { list-style: none; margin: 4px 0; padding: 0; }
+
+    .main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+    .left { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .right { position: sticky; top: 8px; }
+    @media (max-width: 1000px) { .main { grid-template-columns: 1fr; } .right { position: static; } }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 16px; font-size: 13px; }
+    .tab.active { border-color: var(--primary-color); color: var(--primary-color); font-weight: 500; }
+    .tab .sub { font-size: 10px; opacity: 0.7; }
+    .viewhint { font-size: 11px; color: var(--secondary-text-color); margin-bottom: 8px; }
+    .dash { background: var(--primary-background-color); border-radius: 12px; padding: 10px; max-width: 520px; margin: 0 auto; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 14px; font-size: 12px; cursor: pointer;
+      background: var(--card-background-color); border: 1px solid var(--divider-color); }
+    .headercard { margin-bottom: 8px; }
+    .sections { display: grid; gap: 8px; }
+    .section { border-radius: 8px; }
+    .section.selected { outline: 2px solid var(--primary-color); }
+    .shead { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--secondary-text-color); margin: 4px 0; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(30px, auto); gap: 5px; }
+    .card {
+      position: relative; box-sizing: border-box; min-height: 30px; border-radius: 8px; padding: 5px 7px; cursor: pointer; font-size: 11px;
+      background: var(--card-background-color); border: 1px solid var(--divider-color); border-left: 4px solid var(--ok); overflow: hidden;
+    }
+    .card.lvl-partial { border-left-color: var(--partial); }
+    .card.lvl-superfluous { border-left-color: var(--superfluous); }
+    .card.lvl-unsupported { border-left-color: var(--unsupported); background: rgba(244, 67, 54, 0.08); }
+    .card.selected, .pill.selected { outline: 2px solid var(--primary-color); }
+    .card.removed, .pill.removed { opacity: 0.45; background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(127,127,127,.15) 6px 12px); }
+    .card.removed .clabel { text-decoration: line-through; }
+    .ctitle { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .clabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+    .badge { font-size: 10px; padding: 0 5px; border-radius: 8px; background: var(--secondary-background-color); color: var(--secondary-text-color); flex: none; }
+    .stack { display: flex; gap: 4px; margin-top: 4px; }
+    .stack.v { flex-direction: column; }
+    .stack.h > * { flex: 1; min-width: 0; }
+    .stack.g { display: grid; }
+    .footer, .popups, .general { margin-top: 12px; }
+    .flabel { font-size: 11px; color: var(--secondary-text-color); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .popup { border: 1px dashed var(--divider-color); padding: 6px; margin-bottom: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11px; color: var(--secondary-text-color); }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .removed-sample { width: 14px; height: 9px; border-radius: 2px; background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgba(127,127,127,.5) 3px 6px); }
+
+    .detail .dhead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .detail code { font-size: 11px; color: var(--secondary-text-color); }
+    ul { list-style: none; margin: 6px 0; padding: 0; }
     li.finding { padding: 3px 0; font-size: 13px; }
     li.finding label { display: flex; gap: 8px; align-items: flex-start; }
-    li.finding .dot { margin-top: 4px; }
-    li.finding code { display: block; margin-left: 46px; color: var(--secondary-text-color); font-size: 11px; overflow-wrap: anywhere; }
+    li.finding .dot { margin-top: 5px; }
     .nobox { width: 13px; flex: none; }
+
+    .preview .shot { position: relative; margin-top: 10px; background: #000; border-radius: 10px; overflow: hidden; }
+    .preview .shot img { display: block; width: 100%; height: auto; }
+    .preview .shot.stale img { opacity: 0.55; }
+    .preview .empty { aspect-ratio: 1 / 2; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 13px; }
+    .preview .spinner { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.7); color: #fff;
+      padding: 4px 12px; border-radius: 12px; font-size: 12px; }
     .backups li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
   `;
 }
