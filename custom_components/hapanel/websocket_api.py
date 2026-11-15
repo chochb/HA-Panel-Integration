@@ -197,6 +197,9 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
         vol.Optional("height"): int,
         vol.Optional("duration_ms"): int,
         vol.Optional("error"): str,
+        # Rückmeldungen von Aufträgen ohne Bild (navigate, set_dashboard)
+        vol.Optional("ok"): bool,
+        vol.Optional("dashboard"): str,
     }
 )
 @callback
