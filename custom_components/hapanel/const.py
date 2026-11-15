@@ -1,7 +1,7 @@
 """Konstanten der Integration HA Panel."""
 
 DOMAIN = "hapanel"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 PANEL_URL_PATH = "hapanel-builder"
 PANEL_COMPONENT = "hapanel-builder"
@@ -18,3 +18,9 @@ DATA_STATIC = f"{DOMAIN}_static_registered"
 DATA_STORE = f"{DOMAIN}_store"
 DATA_DEVICES = f"{DOMAIN}_devices"
 DEVICES_STORAGE_KEY = f"{DOMAIN}.devices"
+
+# Displays als HA-Geräte
+PLATFORMS = ["binary_sensor", "select", "sensor"]
+SIGNAL_NEW_DEVICE = f"{DOMAIN}_new_device"
+SIGNAL_DEVICE_UPDATE = f"{DOMAIN}_device_update"
+DATA_CHECKER = f"{DOMAIN}_checker"

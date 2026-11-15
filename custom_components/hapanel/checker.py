@@ -1,0 +1,133 @@
+"""Regelmäßige Prüfung: Dashboard je Display gegen die Fähigkeiten der App.
+
+Geprüft wird beim Start, nach jeder Änderung an einem zugewiesenen Dashboard
+(``lovelace_updated``), wenn sich ein Display anmeldet (z. B. neue App-Version) und täglich.
+"""
+
+from __future__ import annotations
+
+from datetime import timedelta
+import logging
+from typing import Any
+
+from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
+from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
+from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.util import dt as dt_util
+
+from . import analyzer
+from .const import DATA_CAPS, DATA_CHECKER, SIGNAL_DEVICE_UPDATE
+from .devices import get_hub
+
+_LOGGER = logging.getLogger(__name__)
+
+CHECK_INTERVAL = timedelta(hours=24)
+
+
+def lovelace_dashboards(hass: HomeAssistant) -> dict[str | None, Any]:
+    """Dashboards der Lovelace-Integration (Objekt ab 2024.x, früher dict)."""
+    data = hass.data.get("lovelace")
+    if data is None:
+        return {}
+    return getattr(data, "dashboards", None) or (data.get("dashboards", {}) if isinstance(data, dict) else {})
+
+
+def dashboard_title(hass: HomeAssistant, url_path: str) -> str:
+    dash = lovelace_dashboards(hass).get(url_path)
+    cfg = getattr(dash, "config", None) or {}
+    return cfg.get("title") or url_path
+
+
+async def async_load_dashboard(hass: HomeAssistant, url_path: str) -> dict[str, Any] | None:
+    """Konfiguration eines Dashboards laden; None, wenn es das Dashboard nicht gibt."""
+    dash = lovelace_dashboards(hass).get(url_path)
+    if dash is None:
+        return None
+    try:
+        return await dash.async_load(False)
+    except Exception as err:  # noqa: BLE001 - ConfigNotFound u. a.: leeres Dashboard
+        if type(err).__name__ == "ConfigNotFound":
+            return {"views": []}
+        raise
+
+
+class Checker:
+    """Hält das letzte Prüfergebnis je Display."""
+
+    def __init__(self, hass: HomeAssistant) -> None:
+        self.hass = hass
+        self.results: dict[str, dict[str, Any]] = {}
+        self._unsubs: list[CALLBACK_TYPE] = []
+
+    async def _caps(self) -> dict[str, Any]:
+        if DATA_CAPS not in self.hass.data:
+            self.hass.data[DATA_CAPS] = await self.hass.async_add_executor_job(analyzer.load_capabilities)
+        return self.hass.data[DATA_CAPS]
+
+    @callback
+    def async_start(self) -> None:
+        self._unsubs.append(self.hass.bus.async_listen("lovelace_updated", self._on_lovelace_updated))
+        self._unsubs.append(async_track_time_interval(self.hass, self._on_interval, CHECK_INTERVAL))
+        self._unsubs.append(async_dispatcher_connect(self.hass, SIGNAL_DEVICE_UPDATE, self._on_device_update))
+
+    @callback
+    def async_stop(self) -> None:
+        while self._unsubs:
+            self._unsubs.pop()()
+
+    @callback
+    def _on_lovelace_updated(self, event: Event) -> None:
+        url = event.data.get("url_path")
+        for dev_id, dev in get_hub(self.hass).devices.items():
+            if dev.get("target") == url:
+                self.hass.async_create_task(self.async_check(dev_id))
+
+    async def _on_interval(self, _now: Any) -> None:
+        await self.async_check_all()
+
+    @callback
+    def _on_device_update(self, dev_id: str) -> None:
+        # nur prüfen, wenn sich Soll-Dashboard oder App-Version gegenüber der letzten Prüfung geändert haben
+        dev = get_hub(self.hass).devices.get(dev_id, {})
+        last = self.results.get(dev_id)
+        if last is None or last.get("dashboard") != dev.get("target") or last.get("device_app_version") != dev.get("app_version"):
+            self.hass.async_create_task(self.async_check(dev_id))
+
+    async def async_check_all(self) -> None:
+        hub = get_hub(self.hass)
+        await hub.async_load()
+        for dev_id in list(hub.devices):
+            await self.async_check(dev_id)
+
+    async def async_check(self, dev_id: str) -> dict[str, Any] | None:
+        hub = get_hub(self.hass)
+        dev = hub.devices.get(dev_id)
+        if dev is None:
+            return None
+        url = dev.get("target") or ""
+        result: dict[str, Any] = {
+            "dashboard": url,
+            "device_app_version": dev.get("app_version"),
+            "checked": dt_util.utcnow().isoformat(),
+        }
+        try:
+            config = await async_load_dashboard(self.hass, url) if url else None
+            if config is None:
+                result["error"] = "Kein Dashboard zugewiesen" if not url else f"Dashboard „{url}“ gibt es nicht"
+            else:
+                caps = await self._caps()
+                analysis = analyzer.analyze(config, url, caps)
+                result["analysis"] = analysis
+                result["config"] = config
+        except Exception as err:  # noqa: BLE001 - Prüfung darf nie die Integration stören
+            _LOGGER.warning("Prüfung für %s fehlgeschlagen: %s", dev_id, err)
+            result["error"] = str(err)
+        self.results[dev_id] = result
+        async_dispatcher_send(self.hass, f"{SIGNAL_DEVICE_UPDATE}_result", dev_id)
+        return result
+
+
+def get_checker(hass: HomeAssistant) -> Checker:
+    if DATA_CHECKER not in hass.data:
+        hass.data[DATA_CHECKER] = Checker(hass)
+    return hass.data[DATA_CHECKER]

@@ -14,10 +14,11 @@ from typing import Any
 import uuid
 
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .const import DATA_DEVICES, DEVICES_STORAGE_KEY, STORAGE_VERSION
+from .const import DATA_DEVICES, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, STORAGE_VERSION
 
 PREVIEW_TIMEOUT = 25.0
 
@@ -46,10 +47,37 @@ class DeviceHub:
     async def async_connected(self, info: dict[str, Any], send: Callable[[dict[str, Any]], None]) -> None:
         await self.async_load()
         dev_id = info["device_id"]
+        is_new = dev_id not in self.devices
         entry = {**self.devices.get(dev_id, {}), **info, "last_seen": dt_util.utcnow().isoformat()}
+        # Soll-Dashboard liegt in der Integration; beim ersten Kontakt übernimmt sie das der App
+        if not entry.get("target"):
+            entry["target"] = info.get("dashboard") or ""
         self.devices[dev_id] = entry
         self.online[dev_id] = send
         self._save()
+        if is_new:
+            async_dispatcher_send(self.hass, SIGNAL_NEW_DEVICE, dev_id)
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        if entry["target"] and entry["target"] != info.get("dashboard"):
+            self.hass.async_create_task(self._push_target(dev_id))
+
+    async def _push_target(self, dev_id: str) -> None:
+        """Display auf das Soll-Dashboard umstellen (es meldet sich danach neu an)."""
+        try:
+            await self.async_request(dev_id, {"type": "set_dashboard", "url_path": self.devices[dev_id]["target"]}, timeout=10)
+        except (LookupError, TimeoutError):
+            pass
+
+    async def async_set_target(self, dev_id: str, url_path: str) -> None:
+        """Soll-Dashboard setzen; ein verbundenes Display stellt sofort um, sonst beim nächsten Verbinden."""
+        await self.async_load()
+        if dev_id not in self.devices:
+            raise LookupError("Gerät unbekannt")
+        self.devices[dev_id]["target"] = url_path
+        self._save()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        if dev_id in self.online and self.devices[dev_id].get("dashboard") != url_path:
+            await self._push_target(dev_id)
 
     def disconnected(self, dev_id: str, send: Callable[[dict[str, Any]], None]) -> None:
         if self.online.get(dev_id) is send:
@@ -57,6 +85,7 @@ class DeviceHub:
             if dev_id in self.devices:
                 self.devices[dev_id]["last_seen"] = dt_util.utcnow().isoformat()
                 self._save()
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     async def async_list(self) -> list[dict[str, Any]]:
         await self.async_load()

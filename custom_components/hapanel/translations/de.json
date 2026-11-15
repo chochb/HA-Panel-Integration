@@ -9,5 +9,22 @@
     "abort": {
       "single_instance_allowed": "HA Panel ist bereits eingerichtet."
     }
+  },
+  "entity": {
+    "select": {
+      "dashboard": {
+        "name": "Dashboard"
+      }
+    },
+    "sensor": {
+      "problems": {
+        "name": "Probleme"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Verbunden"
+      }
+    }
   }
 }

@@ -262,14 +262,8 @@ async def ws_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnec
 async def ws_device_set_dashboard(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Dem Display ein anderes Dashboard zuweisen; die App lädt danach neu."""
     try:
-        result = await get_hub(hass).async_request(msg["device_id"], {"type": "set_dashboard", "url_path": msg["url_path"]}, timeout=10)
+        await get_hub(hass).async_set_target(msg["device_id"], msg["url_path"])
     except LookupError as err:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
         return
-    except TimeoutError:
-        connection.send_error(msg["id"], websocket_api.ERR_TIMEOUT, "Display hat nicht rechtzeitig geantwortet")
-        return
-    if result.get("error"):
-        connection.send_error(msg["id"], websocket_api.ERR_UNKNOWN_ERROR, result["error"])
-        return
-    connection.send_result(msg["id"], result)
+    connection.send_result(msg["id"], {"ok": True})
