@@ -76,7 +76,7 @@ def _by_where(res):
 
 def test_summary_and_levels():
     res = analyzer.analyze(CONFIG, "db-test")
-    assert res["app_version"] == "0.11"
+    assert res["app_version"] == "0.13"
     assert res["summary"]["level"] == "unsupported"
     assert res["summary"]["cards"] == 8  # 6 im Abschnitt + Bild im Pop-up + Markdown
 
@@ -197,3 +197,15 @@ def test_tile_replacement():
     assert cfg["views"][0]["sections"][0]["cards"][1]["type"] == "custom:foo-card"  # Original unverändert
     again = analyzer.analyze(out, "db-x")
     assert all(x["where"] != f"{sec}.cards[1]" or x["level"] != "unsupported" for x in _all(again["tree"]))
+
+
+def test_name_object_supported():
+    from custom_components.hapanel import analyzer
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [
+        {"type": "tile", "entity": "light.a", "name": [{"type": "area"}, {"type": "entity"}]},
+        {"type": "tile", "entity": "light.b", "name": {"type": "foo"}},
+    ]}]}]}
+    res = analyzer.analyze(cfg, "x")
+    msgs = [f["message"] for c in res["tree"]["children"][0]["children"][0]["children"] for f in c["findings"]]
+    assert not any("Namensteil" in m and "area" in m for m in msgs)
+    assert any("Namensteil foo" in m for m in msgs)

@@ -292,6 +292,16 @@ class Analyzer:
             good = self._keys(node, btn, bpath, spec["keys"], what="Sub-Button-Option")
             self._common_values(node, btn, bpath, good)
 
+    NAME_PARTS = ("entity", "device", "area", "text")
+
+    def _name(self, node: _Node, val: Any) -> None:
+        """Name als Objekt/Liste (HA 2025.x): die App setzt Entitäts-, Geräte-, Bereichsnamen und Text zusammen."""
+        parts = val if isinstance(val, list) else [val]
+        bad = [p.get("type") if isinstance(p, dict) else type(p).__name__ for p in parts
+               if not (isinstance(p, dict) and p.get("type") in self.NAME_PARTS)]
+        if bad:
+            node.add(PARTIAL, f"Namensteil {', '.join(map(str, bad))} wird nicht unterstützt – es wird der Anzeigename gezeigt")
+
     def _common_values(self, node: _Node, obj: dict[str, Any], path: PathT, good: list[str]) -> None:
         """Werte gemeinsamer Schlüssel prüfen (Aktionen, Sichtbarkeit, Icons …)."""
         for key in good:
@@ -304,7 +314,7 @@ class Analyzer:
             elif key == "icon":
                 self._icon(node, val, kpath)
             elif key == "name" and val is not None and not isinstance(val, str):
-                node.add(PARTIAL, "Name als Objekt/Liste: es wird der Anzeigename der Entität gezeigt")
+                self._name(node, val)
             elif key == "grid_options":
                 self._grid_options(node, val, kpath)
             elif key == "features":
