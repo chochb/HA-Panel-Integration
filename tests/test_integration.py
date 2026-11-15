@@ -76,3 +76,54 @@ async def test_non_admin_rejected(hass: HomeAssistant, hass_ws_client, hass_admi
     await ws.send_json({"id": 1, "type": "hapanel/analyze", "config": {}})
     res = await ws.receive_json()
     assert not res["success"] and res["error"]["code"] == "unauthorized"
+
+
+async def test_device_preview_roundtrip(hass: HomeAssistant, hass_ws_client) -> None:
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    builder = await hass_ws_client(hass)
+
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "Arbeitszimmer",
+                            "width": 720, "height": 1440, "density": 1.5, "app_version": "0.8", "dashboard": "db-x"})
+    assert (await device.receive_json())["success"]
+
+    await builder.send_json({"id": 1, "type": "hapanel/devices"})
+    devs = (await builder.receive_json())["result"]
+    assert devs[0]["device_id"] == "az" and devs[0]["online"] is True and devs[0]["width"] == 720
+
+    # Vorschau anfordern; das "Display" antwortet
+    await builder.send_json({"id": 2, "type": "hapanel/preview", "device_id": "az", "config": {"views": []}, "view": 0, "scale": 0.5})
+    ev = await device.receive_json()
+    assert ev["type"] == "event" and ev["event"]["type"] == "render" and ev["event"]["scale"] == 0.5
+    req = ev["event"]["request_id"]
+    await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": req, "image": "abc", "width": 360, "height": 720})
+    assert (await device.receive_json())["success"]
+    res = await builder.receive_json()
+    assert res["success"] and res["result"]["image"] == "abc" and res["result"]["width"] == 360
+
+    # Fehler vom Display wird durchgereicht
+    await builder.send_json({"id": 3, "type": "hapanel/preview", "device_id": "az", "source": "screen"})
+    req = (await device.receive_json())["event"]["request_id"]
+    await device.send_json({"id": 3, "type": "hapanel/device/render_result", "request_id": req, "error": "kaputt"})
+    await device.receive_json()
+    res = await builder.receive_json()
+    assert not res["success"] and res["error"]["message"] == "kaputt"
+
+    # Gerät trennt -> offline, Vorschau schlägt sofort fehl
+    await device.close()
+    await hass.async_block_till_done()
+    await builder.send_json({"id": 4, "type": "hapanel/devices"})
+    assert (await builder.receive_json())["result"][0]["online"] is False
+    await builder.send_json({"id": 5, "type": "hapanel/preview", "device_id": "az", "source": "screen"})
+    res = await builder.receive_json()
+    assert not res["success"] and res["error"]["code"] == "not_found"
+
+
+async def test_device_commands_without_admin(hass: HomeAssistant, hass_ws_client, hass_admin_user) -> None:
+    await _setup(hass)
+    hass_admin_user.groups = []
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "d1"})
+    assert (await ws.receive_json())["success"]
+    await ws.send_json({"id": 2, "type": "hapanel/preview", "device_id": "d1", "source": "screen"})
+    assert (await ws.receive_json())["error"]["code"] == "unauthorized"

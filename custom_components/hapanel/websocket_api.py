@@ -17,13 +17,17 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from . import analyzer
+from .devices import get_hub
 from .const import BACKUPS_PER_DASHBOARD, DATA_CAPS, DATA_STORE, STORAGE_KEY, STORAGE_VERSION
 
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
-    for handler in (ws_capabilities, ws_analyze, ws_apply, ws_backup_save, ws_backup_list, ws_backup_get):
+    for handler in (
+        ws_capabilities, ws_analyze, ws_apply, ws_backup_save, ws_backup_list, ws_backup_get,
+        ws_device_subscribe, ws_device_result, ws_devices, ws_preview,
+    ):
         websocket_api.async_register_command(hass, handler)
 
 
@@ -133,3 +137,108 @@ async def ws_backup_get(hass: HomeAssistant, connection: websocket_api.ActiveCon
             connection.send_result(msg["id"], b)
             return
     connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Sicherung nicht gefunden")
+
+
+# --- Geräte (Displays) ---------------------------------------------------------------
+# Die Gerätebefehle sind bewusst ohne require_admin: das Display meldet sich mit seinem
+# eigenen (Nicht-Admin-)Benutzer. Absicherung folgt mit der Vollintegration.
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/subscribe",
+        vol.Required("device_id"): str,
+        vol.Optional("name", default=""): str,
+        vol.Optional("model", default=""): str,
+        vol.Optional("width", default=0): int,
+        vol.Optional("height", default=0): int,
+        vol.Optional("density", default=1.0): vol.Coerce(float),
+        vol.Optional("app_version", default=""): str,
+        vol.Optional("dashboard", default=""): str,
+    }
+)
+@websocket_api.async_response
+async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Display meldet sich an und erhält Aufträge als Ereignisse dieses Abos."""
+    hub = get_hub(hass)
+    msg_id = msg["id"]
+    info = {k: msg[k] for k in ("device_id", "name", "model", "width", "height", "density", "app_version", "dashboard")}
+    info["user_id"] = connection.user.id if connection.user else None
+    info["user_name"] = connection.user.name if connection.user else None
+
+    @callback
+    def send(payload: dict[str, Any]) -> None:
+        connection.send_message(websocket_api.event_message(msg_id, payload))
+
+    await hub.async_connected(info, send)
+
+    @callback
+    def unsub() -> None:
+        hub.disconnected(info["device_id"], send)
+
+    connection.subscriptions[msg_id] = unsub
+    connection.send_result(msg_id)
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/render_result",
+        vol.Required("request_id"): str,
+        vol.Optional("image"): str,
+        vol.Optional("width"): int,
+        vol.Optional("height"): int,
+        vol.Optional("duration_ms"): int,
+        vol.Optional("error"): str,
+    }
+)
+@callback
+def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Ergebnis eines Auftrags vom Display."""
+    data = {k: v for k, v in msg.items() if k not in ("id", "type", "request_id")}
+    if get_hub(hass).result(msg["request_id"], data):
+        connection.send_result(msg["id"])
+    else:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Auftrag unbekannt oder abgelaufen")
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/devices"})
+@websocket_api.async_response
+async def ws_devices(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Bekannte Displays mit Online-Status."""
+    connection.send_result(msg["id"], await get_hub(hass).async_list())
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/preview",
+        vol.Required("device_id"): str,
+        vol.Optional("source", default="config"): vol.In(["config", "screen"]),
+        vol.Optional("config"): dict,
+        vol.Optional("view", default=0): int,
+        vol.Optional("scale", default=1.0): vol.All(vol.Coerce(float), vol.Range(min=0.1, max=1.0)),
+        vol.Optional("quality", default=85): vol.All(int, vol.Range(min=30, max=95)),
+    }
+)
+@websocket_api.async_response
+async def ws_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Echtbild vom Display: Entwurf rendern lassen (source=config) oder aktuellen Bildschirm (source=screen)."""
+    if msg["source"] == "config" and "config" not in msg:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, "config fehlt")
+        return
+    payload = {"type": "render", "source": msg["source"], "view": msg["view"], "scale": msg["scale"], "quality": msg["quality"]}
+    if msg["source"] == "config":
+        payload["config"] = msg["config"]
+    try:
+        result = await get_hub(hass).async_request(msg["device_id"], payload)
+    except LookupError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    except TimeoutError:
+        connection.send_error(msg["id"], websocket_api.ERR_TIMEOUT, "Display hat nicht rechtzeitig geantwortet")
+        return
+    if result.get("error"):
+        connection.send_error(msg["id"], websocket_api.ERR_UNKNOWN_ERROR, result["error"])
+        return
+    connection.send_result(msg["id"], result)
