@@ -186,7 +186,7 @@ export class HaPanelChecklist extends LitElement {
     }
   }
 
-  /** Dashboard im HA-Editor in neuem Tab öffnen, auf der Ansicht der Karte; Karteneditor wenn möglich direkt öffnen. */
+  /** Karte im HA-Editor öffnen: Ansicht im Bearbeitungsmodus, Karteneditor direkt. */
   private _openEditor(n: TreeNode): void {
     const rep = this._report;
     if (!rep) return;
@@ -195,9 +195,8 @@ export class HaPanelChecklist extends LitElement {
     let cardPath: number[] | undefined;
     if (p[0] === "views" && p[2] === "sections" && p[4] === "cards" && typeof p[3] === "number" && typeof p[5] === "number") cardPath = [vi, p[3], p[5]];
     else if (p[0] === "views" && p[2] === "cards" && typeof p[3] === "number") cardPath = [vi, p[3]];
-    // Den Karteneditor öffnet das Skript hapanel-edit.js im neuen Tab selbst (der Panel-Tab läuft dann im Hintergrund)
-    const q = cardPath ? `&hapanel_edit=${cardPath.join(",")}` : "";
-    window.open(`/${rep.dashboard}/${vi}?edit=1${q}`, "_blank");
+    // Das Panel öffnet den HA-Editor im Vergleich (eingebettetes Dashboard) und darin den Karteneditor
+    this.dispatchEvent(new CustomEvent("open-editor", { detail: { view: vi, cardPath }, bubbles: true, composed: true }));
   }
 
   private async _unignore(keys: string[]): Promise<void> {
@@ -219,7 +218,7 @@ export class HaPanelChecklist extends LitElement {
         <div class="lbl">${r.node.label}</div>
         <div class="message">${r.f.message}</div>
       </div>
-      <button class="small" title="Im HA-Editor öffnen (neuer Tab)" @click=${() => this._openEditor(r.node)}>✎ Editor</button>
+      <button class="small" title="Im HA-Editor öffnen (im Vergleich)" @click=${() => this._openEditor(r.node)}>✎ Editor</button>
       ${ignored
         ? html`<button class="small" @click=${() => this._unignore([r.key])}>Wieder anzeigen</button>`
         : html`<select

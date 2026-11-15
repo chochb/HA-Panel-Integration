@@ -20,15 +20,10 @@ from .const import (
 
 _FRONTEND_DIR = Path(__file__).parent / "frontend"
 _MODULE = "hapanel-builder.js"
-_EDIT_JS = "hapanel-edit.js"
 
 
 def _module_hash(name: str = _MODULE) -> str:
     return hashlib.sha1((_FRONTEND_DIR / name).read_bytes()).hexdigest()[:10]
-
-
-def _edit_url(version: str) -> str:
-    return f"{STATIC_URL}/{_EDIT_JS}?v={version}"
 
 
 async def async_register(hass: HomeAssistant) -> None:
@@ -39,10 +34,6 @@ async def async_register(hass: HomeAssistant) -> None:
         )
         hass.data[DATA_STATIC] = True
     version = await hass.async_add_executor_job(_module_hash)
-    # Hilfsskript auf allen HA-Seiten: öffnet den Karteneditor, wenn die Prüfliste das Dashboard so aufruft
-    edit_version = await hass.async_add_executor_job(_module_hash, _EDIT_JS)
-    hass.data[f"{DATA_STATIC}_edit"] = _edit_url(edit_version)
-    frontend.add_extra_js_url(hass, hass.data[f"{DATA_STATIC}_edit"])
     await panel_custom.async_register_panel(
         hass,
         frontend_url_path=PANEL_URL_PATH,
@@ -59,5 +50,4 @@ async def async_register(hass: HomeAssistant) -> None:
 def async_unregister(hass: HomeAssistant) -> None:
     """Panel entfernen (der statische Pfad bleibt bis zum Neustart bestehen)."""
     frontend.async_remove_panel(hass, PANEL_URL_PATH)
-    if url := hass.data.pop(f"{DATA_STATIC}_edit", None):
-        frontend.remove_extra_js_url(hass, url)
+

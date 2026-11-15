@@ -85,6 +85,7 @@ export class HaPanelCompare extends LitElement {
   declare private _loc: string;
   declare private _tab: "compare" | "check";
   declare private _views: ViewInfo[];
+  private _editReq?: { path: number[]; tries: number; fired: number };
 
   static properties = {
     hass: { attribute: false },
@@ -188,6 +189,59 @@ export class HaPanelCompare extends LitElement {
     }
   }
 
+  /** Aus der Prüfliste: im Vergleich die Ansicht im HA-Bearbeitungsmodus öffnen und den Karteneditor aufrufen. */
+  private _openEditor(view: number, cardPath?: number[]): void {
+    const dash = this._dash(this._dev());
+    if (!dash) return;
+    this._tab = "compare";
+    this._loc = "";
+    this._hooked = undefined;
+    void this._loadViews();
+    this._src = `/${dash}/${view}?edit=1&hapanel=${Date.now()}`;
+    this._editReq = cardPath ? { path: cardPath, tries: 0, fired: 0 } : undefined;
+  }
+
+  /** Karteneditor im eingebetteten Dashboard öffnen, sobald HA die Karte im Bearbeitungsmodus zeigt. */
+  private _openCardEditor(doc: any, win: any): void {
+    const req = this._editReq;
+    if (!req) return;
+    if (++req.tries > 60) {
+      this._editReq = undefined;
+      this._err = "Karteneditor konnte nicht geöffnet werden – Karte bitte im Bearbeitungsmodus anklicken.";
+      return;
+    }
+    const root = deepFind(doc, "hui-root");
+    if (!root?.lovelace) return;
+    if (!root.lovelace.editMode) {
+      root.lovelace.setEditMode?.(true);
+      return;
+    }
+    if (deepFind(doc, "hui-dialog-edit-card")) {
+      this._editReq = undefined;
+      return;
+    }
+    let el: any;
+    if (req.path.length === 3) {
+      const secs: any[] = [];
+      const all = (n: any, d = 0): void => {
+        if (!n || d > 30) return;
+        if (n.localName === "hui-section") secs.push(n);
+        if (n.shadowRoot) all(n.shadowRoot, d + 1);
+        for (const c of Array.from(n.children ?? [])) all(c, d + 1);
+      };
+      all(root);
+      const sec = secs.find((x) => (Array.isArray(x.path) ? x.path[x.path.length - 1] : x.index) === req.path[1]);
+      el = sec ? deepFind(sec, "hui-grid-section")?.cards?.[req.path[2]] : undefined;
+    } else {
+      el = (deepFind(root, "hui-masonry-view") ?? deepFind(root, "hui-panel-view"))?.cards?.[req.path[1]];
+    }
+    // alle ~1,5 s erneut auslösen, bis der Dialog offen ist (HA rendert den Bearbeitungsrahmen verzögert)
+    if (!el || (req.fired && req.tries % 3)) return;
+    req.fired++;
+    (el.firstElementChild ?? el).scrollIntoView?.({ block: "center" });
+    el.dispatchEvent(new win.CustomEvent("ll-edit-card", { detail: { path: req.path }, bubbles: true, composed: true }));
+  }
+
   /** Ansichten und Pop-ups des Dashboards für die Leiste laden (die HA-Tabs sind ausgeblendet). */
   private async _loadViews(): Promise<void> {
     const dash = this._dash(this._dev());
@@ -259,6 +313,11 @@ export class HaPanelCompare extends LitElement {
     }
     if (!win || !path || path === "blank") return;
     this._kiosk(frame);
+    try {
+      this._openCardEditor(frame.contentDocument, win);
+    } catch {
+      /* dann bleibt es beim Bearbeitungsmodus */
+    }
     if (win !== this._hooked) {
       this._hooked = win;
       // nur zuhören, nichts abfangen: nach dem Antippen ändert sich ggf. Sichtbarkeit/Zustand
@@ -277,12 +336,16 @@ export class HaPanelCompare extends LitElement {
       if (!doc) return;
       const root = deepFind(doc, "hui-root");
       const sr = root?.shadowRoot;
-      if (sr && !sr.getElementById("hapanel-kiosk")) {
-        const st = doc.createElement("style");
+      if (!sr) return;
+      let st = sr.getElementById("hapanel-kiosk");
+      if (!st) {
+        st = doc.createElement("style");
         st.id = "hapanel-kiosk";
-        st.textContent = KIOSK_CSS;
         sr.appendChild(st);
       }
+      // im Bearbeitungsmodus bleibt HAs Kopfleiste sichtbar (Fertig, Hinzufügen …)
+      const css = root.lovelace?.editMode ? "" : KIOSK_CSS;
+      if (st.textContent !== css) st.textContent = css;
     } catch {
       /* ohne Ausblenden geht es auch */
     }
@@ -384,7 +447,11 @@ export class HaPanelCompare extends LitElement {
       </div>
       ${this._err ? html`<div class="msg" @click=${() => (this._err = undefined)}>${this._err}</div>` : nothing}
       ${dev && this._tab === "check"
-        ? html`<hapanel-checklist .hass=${this.hass} .deviceId=${dev.device_id}></hapanel-checklist>`
+        ? html`<hapanel-checklist
+            .hass=${this.hass}
+            .deviceId=${dev.device_id}
+            @open-editor=${(e: CustomEvent) => this._openEditor(e.detail.view, e.detail.cardPath)}
+          ></hapanel-checklist>`
         : !dev
         ? html`<div class="hint">Noch kein Display angemeldet.</div>`
         : !this._dash(dev)
