@@ -1,0 +1,152 @@
+{
+  "app": "HA Panel",
+  "app_version": "0.7",
+  "dashboard": {
+    "keys": ["views", "title"],
+    "superfluous": ["kiosk_mode"]
+  },
+  "view": {
+    "keys": ["type", "title", "path", "icon", "subview", "sections", "cards", "badges", "header", "footer", "max_columns"],
+    "superfluous": ["background", "dense_section_placement", "show_icon_and_title", "theme", "top_margin", "back_path"],
+    "values": {
+      "type": {
+        "allowed": ["sections"],
+        "partial": ["masonry", "panel", "sidebar"],
+        "message": "Ansichtstyp wird nicht nachgebildet – Karten erscheinen einspaltig untereinander"
+      }
+    }
+  },
+  "header": {
+    "keys": ["card", "badges_position"],
+    "superfluous": ["layout", "badges_wrap"]
+  },
+  "footer": {
+    "keys": ["card"],
+    "superfluous": ["max_width"]
+  },
+  "section": {
+    "keys": ["type", "cards", "visibility"],
+    "superfluous": []
+  },
+  "card_common": {
+    "keys": ["type", "grid_options", "visibility"],
+    "superfluous": ["view_layout", "layout_options"]
+  },
+  "grid_options": {
+    "keys": ["columns", "rows"],
+    "superfluous": ["min_columns", "max_columns", "min_rows", "max_rows"]
+  },
+  "actions": {
+    "keys": ["action", "perform_action", "service", "data", "service_data", "target", "navigation_path", "confirmation"],
+    "supported": ["toggle", "more-info", "none", "perform-action", "call-service", "navigate"]
+  },
+  "conditions": {
+    "state": ["condition", "entity", "state", "state_not"],
+    "numeric_state": ["condition", "entity", "attribute", "above", "below"],
+    "time": ["condition", "after", "before", "weekdays"],
+    "screen": ["condition", "media_query"],
+    "user": ["condition", "users"],
+    "and": ["condition", "conditions"],
+    "or": ["condition", "conditions"],
+    "not": ["condition", "conditions"]
+  },
+  "features": {
+    "light-brightness": [],
+    "cover-open-close": [],
+    "cover-position": [],
+    "cover-position-favorite": [],
+    "cover-tilt-favorite": [],
+    "media-player-playback": ["controls"],
+    "media-player-volume-buttons": ["step"],
+    "media-player-volume-slider": [],
+    "climate-hvac-modes": ["hvac_modes"],
+    "target-temperature": [],
+    "toggle": []
+  },
+  "badges": {
+    "entity": {
+      "keys": ["entity", "name", "icon", "show_icon", "show_name", "show_state", "tap_action", "hold_action", "double_tap_action"]
+    },
+    "shortcut": {
+      "keys": ["icon", "text", "tap_action", "hold_action", "double_tap_action"]
+    }
+  },
+  "cards": {
+    "tile": {
+      "keys": ["entity", "name", "icon", "vertical", "features", "features_position", "show_entity_picture", "hide_state", "state_content",
+               "tap_action", "hold_action", "double_tap_action", "icon_tap_action", "icon_hold_action", "icon_double_tap_action"],
+      "values": {
+        "features_position": {"allowed": ["inline", "bottom"]}
+      }
+    },
+    "heading": {
+      "keys": ["heading", "heading_style", "icon", "tap_action", "hold_action", "double_tap_action"]
+    },
+    "clock": {
+      "keys": ["clock_size", "clock_style", "show_seconds", "no_background", "date_format"],
+      "superfluous": ["face_style", "border", "ticks", "seconds_motion"],
+      "values": {
+        "clock_style": {"allowed": ["digital"], "partial": ["analog"], "message": "Analoguhr wird digital angezeigt"},
+        "date_format": {
+          "items": ["weekday-short", "weekday-long", "day-numeric", "day-2-digit", "month-short", "month-long",
+                    "month-numeric", "month-2-digit", "year-numeric", "year-2-digit"],
+          "message": "Datumsteil wird nicht angezeigt"
+        }
+      }
+    },
+    "weather-forecast": {
+      "keys": ["entity", "name", "show_current", "show_forecast", "forecast_type", "forecast_slots", "tap_action", "hold_action", "double_tap_action"],
+      "values": {
+        "forecast_type": {"allowed": ["daily", "hourly"], "partial": ["twice_daily"], "message": "Zweimal täglich wird wie täglich beschriftet"}
+      }
+    },
+    "button": {
+      "keys": ["entity", "name", "label", "icon", "show_icon", "show_name", "show_state", "tap_action", "hold_action", "double_tap_action"]
+    },
+    "shortcut": {
+      "keys": ["entity", "name", "label", "icon", "show_icon", "show_name", "show_state", "tap_action", "hold_action", "double_tap_action"]
+    },
+    "thermostat": {
+      "card_level": "partial",
+      "card_note": "Wird als Kachel mit Zieltemperatur dargestellt, nicht als Rundregler",
+      "keys": ["entity", "name", "features"],
+      "superfluous": ["show_current_as_primary"]
+    },
+    "vertical-stack": {"keys": ["cards"]},
+    "horizontal-stack": {"keys": ["cards"]},
+    "grid": {"keys": ["columns", "cards"]},
+    "markdown": {
+      "keys": ["content", "text_only"],
+      "partial": {"card_mod": "Von card_mod wird nur die Hintergrundfarbe übernommen"},
+      "superfluous": ["entity_id"]
+    },
+    "custom:mushroom-template-card": {
+      "keys": ["entity", "primary", "secondary", "icon", "icon_color", "tap_action", "hold_action", "double_tap_action"],
+      "partial": {"card_mod": "Von card_mod wird nur die Hintergrundfarbe übernommen"}
+    },
+    "picture": {
+      "keys": ["image", "image_entity", "entity", "tap_action", "hold_action", "double_tap_action"]
+    }
+  },
+  "bubble": {
+    "button": {
+      "keys": ["card_type", "button_type", "entity", "name", "icon", "show_state", "sub_button", "button_action",
+               "tap_action", "hold_action", "double_tap_action"],
+      "values": {
+        "button_type": {"allowed": ["switch", "name", "state", "slider"]}
+      }
+    },
+    "separator": {"keys": ["card_type", "name", "icon"]},
+    "pop-up": {
+      "keys": ["card_type", "hash", "cards", "name", "icon", "close_on_click"],
+      "superfluous": ["button_type", "popup_mode", "with_bottom_offset"]
+    },
+    "sub_button": {
+      "keys": ["entity", "icon", "visibility", "tap_action", "hold_action", "double_tap_action"]
+    }
+  },
+  "image": {
+    "keys": ["media_content_id", "media_content_type"],
+    "superfluous": ["metadata"]
+  }
+}

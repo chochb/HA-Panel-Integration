@@ -1,0 +1,78 @@
+"""Integrationstest mit echter HA-Testumgebung (pytest-homeassistant-custom-component)."""
+
+import pytest
+
+pytest.importorskip("pytest_homeassistant_custom_component")
+
+from homeassistant import config_entries  # noqa: E402
+from homeassistant.core import HomeAssistant  # noqa: E402
+from homeassistant.setup import async_setup_component  # noqa: E402
+
+DOMAIN = "hapanel"
+
+
+@pytest.fixture(autouse=True)
+def _auto_custom(enable_custom_integrations):
+    """Die Testumgebung bringt ein eigenes custom_components-Paket mit; unseres anhängen."""
+    import sys
+    from pathlib import Path
+
+    import custom_components
+
+    ours = str(Path(__file__).parents[1] / "custom_components")
+    if ours not in list(custom_components.__path__):
+        custom_components.__path__.append(ours)
+    sys.modules.pop("custom_components.hapanel", None)
+    yield
+
+
+async def _setup(hass: HomeAssistant):
+    assert await async_setup_component(hass, "http", {})
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    assert result["type"] == "form"
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    assert result["type"] == "create_entry"
+    await hass.async_block_till_done()
+    return result["result"]
+
+
+async def test_setup_panel_and_ws(hass: HomeAssistant, hass_ws_client) -> None:
+    entry = await _setup(hass)
+    assert "hapanel-builder" in hass.data["frontend_panels"]
+
+    # zweiter Eintrag nicht möglich
+    again = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    assert again["type"] == "abort"
+
+    ws = await hass_ws_client(hass)
+    cfg = {"kiosk_mode": {}, "views": [{"type": "sections", "sections": [{"cards": [{"type": "entities"}]}]}]}
+    await ws.send_json({"id": 1, "type": "hapanel/analyze", "url_path": "db-x", "config": cfg})
+    res = await ws.receive_json()
+    assert res["success"], res
+    assert res["result"]["summary"]["level"] == "unsupported"
+
+    targets = [["kiosk_mode"], ["views", 0, "sections", 0, "cards", 0]]
+    await ws.send_json({"id": 2, "type": "hapanel/apply", "config": cfg, "targets": targets})
+    res = await ws.receive_json()
+    assert res["result"]["config"] == {"views": [{"type": "sections", "sections": [{"cards": []}]}]}
+
+    for i in range(12):
+        await ws.send_json({"id": 10 + i, "type": "hapanel/backup/save", "url_path": "db-x", "config": {"n": i}})
+        assert (await ws.receive_json())["success"]
+    await ws.send_json({"id": 30, "type": "hapanel/backup/list", "url_path": "db-x"})
+    lst = (await ws.receive_json())["result"]
+    assert len(lst) == 10 and "config" not in lst[0]
+    await ws.send_json({"id": 31, "type": "hapanel/backup/get", "backup_id": lst[0]["id"]})
+    assert (await ws.receive_json())["result"]["config"] == {"n": 11}
+
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    assert "hapanel-builder" not in hass.data["frontend_panels"]
+
+
+async def test_non_admin_rejected(hass: HomeAssistant, hass_ws_client, hass_admin_user) -> None:
+    await _setup(hass)
+    hass_admin_user.groups = []
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/analyze", "config": {}})
+    res = await ws.receive_json()
+    assert not res["success"] and res["error"]["code"] == "unauthorized"

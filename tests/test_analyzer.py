@@ -1,0 +1,176 @@
+"""Tests für den Analyzer (ohne Home Assistant lauffähig)."""
+
+import copy
+import importlib.util
+from pathlib import Path
+
+_SPEC = importlib.util.spec_from_file_location(
+    "analyzer", Path(__file__).parents[1] / "custom_components" / "hapanel" / "analyzer.py"
+)
+analyzer = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(analyzer)
+
+CONFIG = {
+    "kiosk_mode": {"hide_sidebar": True},
+    "views": [
+        {
+            "title": "Start",
+            "type": "sections",
+            "background": {"opacity": 33},
+            "badges": [
+                {"type": "entity", "entity": "light.a", "color": "red"},
+                {"type": "shortcut", "tap_action": {"action": "navigate", "navigation_path": "/profile"}},
+                {"type": "mushroom-chip"},
+            ],
+            "sections": [
+                {
+                    "type": "grid",
+                    "column_span": 2,
+                    "cards": [
+                        {
+                            "type": "tile",
+                            "entity": "light.a",
+                            "icon": "ios:lamp",
+                            "color": "amber",
+                            "grid_options": {"columns": 6, "rows": 1, "min_rows": 1},
+                            "features": [{"type": "light-brightness"}, {"type": "fan-speed"}],
+                            "tap_action": {"action": "url", "url_path": "https://x"},
+                            "visibility": [{"condition": "location", "locations": ["home"]}],
+                        },
+                        {"type": "entities", "entities": ["light.a"]},
+                        {"type": "thermostat", "entity": "climate.x", "show_current_as_primary": True},
+                        {
+                            "type": "custom:bubble-card",
+                            "card_type": "button",
+                            "name": "Radio",
+                            "tap_action": {"action": "navigate", "navigation_path": "#radio"},
+                            "sub_button": {"main": [{"entity": "button.b", "hide_when_parent_unavailable": False}], "bottom": []},
+                        },
+                        {
+                            "type": "custom:bubble-card",
+                            "card_type": "pop-up",
+                            "hash": "#radio",
+                            "popup_mode": "adaptive-dialog",
+                            "cards": [{"type": "picture", "image": {"media_content_id": "media-source://x", "metadata": {"a": 1}}}],
+                        },
+                        {"type": "clock", "clock_style": "analog", "date_format": ["day-2-digit", "weekday-narrow"]},
+                    ],
+                }
+            ],
+        },
+        {"title": "Unter", "path": "unter", "subview": True, "cards": [{"type": "markdown", "content": "x", "title": "T"}]},
+    ],
+}
+
+
+def _all(tree):
+    out = list(tree["findings"])
+    for c in tree["children"]:
+        out += _all(c)
+    return out
+
+
+def _by_where(res):
+    return {f["where"]: f for f in _all(res["tree"])}
+
+
+def test_summary_and_levels():
+    res = analyzer.analyze(CONFIG, "db-test")
+    assert res["app_version"] == "0.7"
+    assert res["summary"]["level"] == "unsupported"
+    assert res["summary"]["cards"] == 8  # 6 im Abschnitt + Bild im Pop-up + Markdown
+
+
+def test_card_and_option_findings():
+    f = _by_where(analyzer.analyze(CONFIG, "db-test"))
+    sec = "views[0].sections[0]"
+    assert f["kiosk_mode"]["level"] == "superfluous"
+    assert f["views[0].background"]["level"] == "superfluous"
+    assert f[f"{sec}.column_span"]["level"] == "unsupported"
+    assert f[f"{sec}.cards[0].color"]["level"] == "unsupported"
+    assert f[f"{sec}.cards[0].grid_options.min_rows"]["level"] == "superfluous"
+    assert f[f"{sec}.cards[0].features[1]"]["level"] == "unsupported"
+    # nicht unterstützte Aktion und Bedingung: entfernbar, aber standardmäßig nicht
+    assert f[f"{sec}.cards[0].tap_action"]["default"] is False
+    assert f[f"{sec}.cards[0].visibility[0]"]["default"] is False
+    assert f[f"{sec}.cards[1]"]["level"] == "unsupported"  # entities
+    assert f[f"{sec}.cards[1]"]["default"] is True
+    assert f[f"{sec}.cards[3].sub_button.bottom"]["level"] == "unsupported"
+    assert f[f"{sec}.cards[3].sub_button.main[0].hide_when_parent_unavailable"]["level"] == "unsupported"
+    assert f[f"{sec}.cards[4].popup_mode"]["level"] == "superfluous"
+    assert f[f"{sec}.cards[4].cards[0].image.metadata"]["level"] == "superfluous"
+    assert f[f"{sec}.cards[5].date_format[1]"]["level"] == "partial"
+    assert f["views[0].badges[0].color"]["level"] == "unsupported"
+    assert f["views[0].badges[1].tap_action"]["level"] == "unsupported"  # /profile verlässt das Dashboard
+    assert f["views[0].badges[2]"]["level"] == "unsupported"
+    assert f["views[1].cards[0].title"]["level"] == "unsupported"
+
+
+def test_partial_messages_without_target():
+    msgs = [x for x in _all(analyzer.analyze(CONFIG, "db-test")["tree"]) if x["level"] == "partial" and x["target"] is None]
+    text = " ".join(m["message"] for m in msgs)
+    assert "ios:" in text
+    assert "Rundregler" in text  # thermostat
+    assert "Analoguhr" in text
+    assert "einspaltig" in text  # Unteransicht ohne Typ = masonry
+
+
+def test_navigation_targets():
+    cfg = {"views": [
+        {"type": "sections", "path": "a", "sections": [{"cards": [
+            {"type": "button", "tap_action": {"action": "navigate", "navigation_path": "/db-test/b"}},
+            {"type": "button", "tap_action": {"action": "navigate", "navigation_path": "/db-test/1"}},
+            {"type": "button", "tap_action": {"action": "navigate", "navigation_path": "/db-test/fehlt"}},
+            {"type": "button", "tap_action": {"action": "navigate", "navigation_path": "/anderes/b"}},
+            {"type": "button", "tap_action": {"action": "navigate", "navigation_path": "#nirgends"}},
+        ]}]},
+        {"type": "sections", "path": "b"},
+    ]}
+    f = _by_where(analyzer.analyze(cfg, "db-test"))
+    base = "views[0].sections[0].cards"
+    assert f"{base}[0].tap_action" not in f
+    assert f"{base}[1].tap_action" not in f
+    assert f[f"{base}[2].tap_action"]["level"] == "unsupported"
+    assert f[f"{base}[3].tap_action"]["level"] == "unsupported"
+    assert f[f"{base}[4].tap_action"]["level"] == "unsupported"
+
+
+def test_supported_config_is_clean():
+    cfg = {"views": [{"type": "sections", "title": "X", "sections": [{"type": "grid", "cards": [
+        {"type": "tile", "entity": "light.a", "features": [{"type": "light-brightness"}], "features_position": "inline",
+         "grid_options": {"columns": 12, "rows": 1}, "icon_tap_action": {"action": "toggle"},
+         "visibility": [{"condition": "or", "conditions": [{"condition": "state", "entity": "light.a", "state": "on"}]}]},
+        {"type": "heading", "heading": "H", "heading_style": "subtitle", "icon": "mdi:home"},
+    ]}]}]}
+    res = analyzer.analyze(cfg, "db")
+    assert res["summary"]["level"] == "ok"
+    assert res["summary"]["findings"] == 0
+
+
+def test_apply_removals_default_targets():
+    res = analyzer.analyze(CONFIG, "db-test")
+    targets = [x["target"] for x in _all(res["tree"]) if x["default"]]
+    original = copy.deepcopy(CONFIG)
+    cleaned = analyzer.apply_removals(CONFIG, targets)
+    assert CONFIG == original  # Original unverändert
+    assert "kiosk_mode" not in cleaned
+    cards = cleaned["views"][0]["sections"][0]["cards"]
+    assert [c["type"] for c in cards] == ["tile", "thermostat", "custom:bubble-card", "custom:bubble-card", "clock"]
+    assert "color" not in cards[0] and "tap_action" in cards[0]  # Aktion bleibt (default False)
+    assert cards[0]["features"] == [{"type": "light-brightness"}]
+    # zweiter Durchlauf: nur noch Befunde ohne Standard-Entfernung
+    again = analyzer.analyze(cleaned, "db-test")
+    assert not [x for x in _all(again["tree"]) if x["default"]]
+
+
+def test_invalid_input():
+    res = analyzer.analyze({"views": ["x", {"sections": ["y"]}]}, None)
+    assert res["summary"]["level"] == "unsupported"
+    assert analyzer.analyze(None, None)["summary"]["cards"] == 0
+
+
+def test_paths_keep_original_view_index():
+    res = analyzer.analyze({"views": ["x", {"type": "sections", "kiosk": 1}]}, None)
+    f = _by_where(res)
+    assert f["views[0]"]["level"] == "unsupported"
+    assert "views[1].kiosk" in f

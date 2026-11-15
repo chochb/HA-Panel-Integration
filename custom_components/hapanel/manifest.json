@@ -1,0 +1,14 @@
+{
+  "domain": "hapanel",
+  "name": "HA Panel",
+  "codeowners": ["@chochb"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "lovelace", "panel_custom", "websocket_api"],
+  "documentation": "https://github.com/chochb/hapanel-integration",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/chochb/hapanel-integration/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

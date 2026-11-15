@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HA Panel einrichten",
+        "description": "Richtet den Panel-Builder in der Seitenleiste ein. Displays werden in einem späteren Schritt angebunden."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "HA Panel ist bereits eingerichtet."
+    }
+  }
+}
