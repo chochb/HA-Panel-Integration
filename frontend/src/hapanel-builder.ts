@@ -22,6 +22,24 @@ interface Device {
   online: boolean;
 }
 
+interface ViewInfo {
+  idx: number;
+  title: string;
+  path: string;
+  subview: boolean;
+  popups: string[];
+}
+
+/** Pop-up-Kennungen (Bubble Card) in einer Kartenliste, auch verschachtelt. */
+function collectPopups(cards: any[], out: string[]): void {
+  for (const c of cards ?? []) {
+    if (!c || typeof c !== "object") continue;
+    if (c.type === "custom:bubble-card" && c.card_type === "pop-up" && typeof c.hash === "string") out.push(c.hash.replace(/^#/, ""));
+    if (Array.isArray(c.cards)) collectPopups(c.cards, out);
+    if (c.card && typeof c.card === "object") collectPopups([c.card], out);
+  }
+}
+
 interface Shot {
   url: string;
   w: number;
@@ -66,6 +84,7 @@ export class HaPanelCompare extends LitElement {
   declare private _err?: string;
   declare private _loc: string;
   declare private _tab: "compare" | "check";
+  declare private _views: ViewInfo[];
 
   static properties = {
     hass: { attribute: false },
@@ -80,6 +99,7 @@ export class HaPanelCompare extends LitElement {
     _err: { state: true },
     _loc: { state: true },
     _tab: { state: true },
+    _views: { state: true },
   };
 
   private _started = false;
@@ -98,6 +118,7 @@ export class HaPanelCompare extends LitElement {
     this._busy = false;
     this._loc = "";
     this._tab = "compare";
+    this._views = [];
   }
 
   protected updated(): void {
@@ -167,7 +188,52 @@ export class HaPanelCompare extends LitElement {
     }
   }
 
+  /** Ansichten und Pop-ups des Dashboards für die Leiste laden (die HA-Tabs sind ausgeblendet). */
+  private async _loadViews(): Promise<void> {
+    const dash = this._dash(this._dev());
+    this._views = [];
+    if (!dash) return;
+    try {
+      const cfg = await this.hass.callWS({ type: "lovelace/config", url_path: dash });
+      this._views = (cfg?.views ?? []).map((v: any, idx: number) => {
+        const pops: string[] = [];
+        collectPopups(v.cards ?? [], pops);
+        for (const sec of v.sections ?? []) collectPopups(sec.cards ?? [], pops);
+        if (v.header?.card) collectPopups([v.header.card], pops);
+        return { idx, title: v.title || v.path || `Ansicht ${idx + 1}`, path: v.path ?? String(idx), subview: !!v.subview, popups: [...new Set(pops)] };
+      });
+    } catch {
+      /* ohne Leiste */
+    }
+  }
+
+  /** Im eingebetteten Dashboard wechseln wie HA selbst (Adresse + location-changed). */
+  private _go(path: string, hash = ""): void {
+    const win = this._frame()?.contentWindow as any;
+    const dash = this._dash(this._dev());
+    if (!win || !dash) return;
+    try {
+      const target = `/${dash}/${path}`;
+      if (win.location.pathname !== target) {
+        win.history.pushState(null, "", target);
+        win.dispatchEvent(new win.CustomEvent("location-changed", { detail: { replace: false } }));
+      }
+      // Bubble Card öffnet Pop-ups über den Hash; leerer Hash schließt sie
+      if (hash) win.location.hash = `#${hash}`;
+      else if (win.location.hash) win.history.pushState(null, "", target);
+      if (!hash && win.location.hash === "") win.dispatchEvent(new win.HashChangeEvent("hashchange"));
+    } catch {
+      /* Wechsel nicht möglich */
+    }
+  }
+
+  private _curView(): ViewInfo | undefined {
+    const part = this._loc.split("#")[0].split("/")[2] ?? "";
+    return this._views.find((v) => v.path === part) ?? this._views.find((v) => String(v.idx) === part) ?? this._views[0];
+  }
+
   private _home(): void {
+    void this._loadViews();
     const dash = this._dash(this._dev());
     // neue Adresse erzwingt Neuladen, auch wenn sie gleich bleibt
     this._src = dash ? `/${dash}?hapanel=${Date.now()}` : "";
@@ -273,6 +339,26 @@ export class HaPanelCompare extends LitElement {
     return { w, h, s: Math.max(0.4, Math.round(s * 1000) / 1000) };
   }
 
+  private _renderNav(): TemplateResult | typeof nothing {
+    if (!this._views.length) return nothing;
+    const cur = this._curView();
+    const hash = this._loc.split("#")[1] ?? "";
+    return html`<div class="nav">
+      ${this._views.map(
+        (v) => html`<button class="${cur?.idx === v.idx ? "on" : ""} ${v.subview ? "sub" : ""}" title=${v.subview ? "Unteransicht" : "Ansicht"} @click=${() => this._go(v.path)}>
+          ${v.subview ? "↳ " : ""}${v.title}
+        </button>`,
+      )}
+    </div>
+    ${cur?.popups.length
+      ? html`<div class="nav pops">
+          <span class="lbl">Pop-ups:</span>
+          ${cur.popups.map((h) => html`<button class=${hash === h ? "on" : ""} @click=${() => this._go(cur.path, h)}>#${h}</button>`)}
+          ${hash ? html`<button @click=${() => this._go(cur.path)}>schließen</button>` : nothing}
+        </div>`
+      : nothing}`;
+  }
+
   protected render(): TemplateResult {
     const dev = this._dev();
     const f = dev ? this._size(dev) : undefined;
@@ -303,7 +389,7 @@ export class HaPanelCompare extends LitElement {
         ? html`<div class="hint">Noch kein Display angemeldet.</div>`
         : !this._dash(dev)
           ? html`<div class="hint">Dem Display ist kein Dashboard zugewiesen (Gerät → Auswahl „Dashboard“).</div>`
-          : html`<div class="pair">
+          : html`${this._renderNav()}<div class="pair">
               <div class="col">
                 <div class="cap">
                   HA-Dashboard
@@ -342,6 +428,11 @@ export class HaPanelCompare extends LitElement {
     .shot img.busy { opacity: 0.6; }
     .hint { opacity: 0.7; font-size: 13px; padding: 12px; }
     .msg { padding: 8px 10px; border-radius: 8px; margin: 6px 0; background: rgba(244, 67, 54, 0.18); cursor: pointer; font-size: 13px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; align-items: center; }
+    .nav button { padding: 4px 10px; font-size: 12px; }
+    .nav button.on { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
+    .nav button.sub { font-style: italic; }
+    .nav .lbl { font-size: 12px; opacity: 0.7; }
     .tabs { display: inline-flex; gap: 4px; margin-left: 8px; }
     .tabs button.on { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
     button, select {
