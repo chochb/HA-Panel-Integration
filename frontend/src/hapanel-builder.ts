@@ -85,6 +85,7 @@ export class HaPanelCompare extends LitElement {
   declare private _loc: string;
   declare private _tab: "compare" | "check";
   declare private _views: ViewInfo[];
+  declare private _side: "check" | "shot";
   private _editReq?: { path: number[]; tries: number; fired: number };
 
   static properties = {
@@ -101,6 +102,7 @@ export class HaPanelCompare extends LitElement {
     _loc: { state: true },
     _tab: { state: true },
     _views: { state: true },
+    _side: { state: true },
   };
 
   private _started = false;
@@ -120,6 +122,7 @@ export class HaPanelCompare extends LitElement {
     this._loc = "";
     this._tab = "compare";
     this._views = [];
+    this._side = "check";
   }
 
   protected updated(): void {
@@ -187,6 +190,11 @@ export class HaPanelCompare extends LitElement {
       this._home();
       this._scheduleShot(300);
     }
+  }
+
+  private _showShot(): void {
+    this._side = "shot";
+    this._scheduleShot(0);
   }
 
   /** Aus der Prüfliste: im Vergleich die Ansicht im HA-Bearbeitungsmodus öffnen und den Karteneditor aufrufen. */
@@ -367,6 +375,7 @@ export class HaPanelCompare extends LitElement {
   }
 
   private _scheduleShot(ms: number): void {
+    if (this._side !== "shot") return; // Screenshots nur, wenn rechts das Echtbild gezeigt wird
     if (this._shotTimer) clearTimeout(this._shotTimer);
     this._shotTimer = window.setTimeout(() => void this._takeShot(), ms);
   }
@@ -442,7 +451,9 @@ export class HaPanelCompare extends LitElement {
         <span class="spacer"></span>
         ${this._tab === "compare"
           ? html`<label><input type="checkbox" .checked=${this._sync} @change=${(e: Event) => (this._sync = (e.target as HTMLInputElement).checked)} /> Display mitschalten</label>
-              <button ?disabled=${!dev || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>`
+              ${this._side === "shot"
+                ? html`<button ?disabled=${!dev || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>`
+                : nothing}`
           : nothing}
       </div>
       ${this._err ? html`<div class="msg" @click=${() => (this._err = undefined)}>${this._err}</div>` : nothing}
@@ -466,11 +477,25 @@ export class HaPanelCompare extends LitElement {
                   <iframe src=${this._src} style="width:${f!.w}px;height:${f!.h}px;transform:scale(${f!.s})" title="HA-Dashboard"></iframe>
                 </div>
               </div>
-              <div class="col">
-                <div class="cap">Display ${this._shot ? html`<span class="age">${new Date(this._shot.at).toLocaleTimeString()}</span>` : nothing}</div>
-                <div class="box shot" style="width:${f!.w * f!.s}px;height:${f!.h * f!.s}px">
-                  ${this._shot ? html`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt="Screenshot vom Display" />` : html`<div class="hint">Noch kein Screenshot.</div>`}
+              <div class="col side">
+                <div class="cap">
+                  <span class="tabs">
+                    <button class=${this._side === "check" ? "on" : ""} @click=${() => (this._side = "check")}>Prüfliste</button>
+                    <button class=${this._side === "shot" ? "on" : ""} @click=${() => this._showShot()}>Echtbild</button>
+                  </span>
+                  ${this._side === "shot" && this._shot ? html`<span class="age">${new Date(this._shot.at).toLocaleTimeString()}</span>` : nothing}
                 </div>
+                ${this._side === "check"
+                  ? html`<div class="list" style="height:${f!.h * f!.s}px">
+                      <hapanel-checklist
+                        .hass=${this.hass}
+                        .deviceId=${dev.device_id}
+                        @open-editor=${(e: CustomEvent) => this._openEditor(e.detail.view, e.detail.cardPath)}
+                      ></hapanel-checklist>
+                    </div>`
+                  : html`<div class="box shot" style="width:${f!.w * f!.s}px;height:${f!.h * f!.s}px">
+                      ${this._shot ? html`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt="Screenshot vom Display" />` : html`<div class="hint">Noch kein Screenshot.</div>`}
+                    </div>`}
               </div>
             </div>`}
     `;
@@ -489,6 +514,9 @@ export class HaPanelCompare extends LitElement {
     .pair { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
     .cap { display: flex; gap: 10px; align-items: center; font-size: 13px; opacity: 0.85; margin-bottom: 6px; min-height: 30px; }
     .age { opacity: 0.7; }
+    .side { flex: 1; min-width: 340px; }
+    .side .tabs { margin-left: 0; }
+    .list { overflow: auto; border-radius: 12px; border: 1px solid var(--divider-color, #444); padding: 0 12px; box-sizing: border-box; }
     .box { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--divider-color, #444); background: #000; }
     iframe { border: 0; transform-origin: 0 0; display: block; background: var(--primary-background-color); }
     .shot img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; }

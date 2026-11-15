@@ -765,7 +765,7 @@ function Q(e, t, n = 0) {
 }
 var $ = class extends G {
 	constructor() {
-		super(), this._started = !1, this._shotAgain = !1, this._devices = [], this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._tab = "compare", this._views = [];
+		super(), this._started = !1, this._shotAgain = !1, this._devices = [], this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._tab = "compare", this._views = [], this._side = "check";
 	}
 	updated() {
 		this.hass && !this._started && (this._started = !0, this._init());
@@ -804,6 +804,9 @@ var $ = class extends G {
 	}
 	_setTab(e) {
 		this._tab = e, e === "compare" && (this._loc = "", this._hooked = void 0, this._home(), this._scheduleShot(300));
+	}
+	_showShot() {
+		this._side = "shot", this._scheduleShot(0);
 	}
 	_openEditor(e, t) {
 		let n = this._dash(this._dev());
@@ -935,7 +938,7 @@ var $ = class extends G {
 		}
 	}
 	_scheduleShot(e) {
-		this._shotTimer && clearTimeout(this._shotTimer), this._shotTimer = window.setTimeout(() => void this._takeShot(), e);
+		this._side === "shot" && (this._shotTimer && clearTimeout(this._shotTimer), this._shotTimer = window.setTimeout(() => void this._takeShot(), e));
 	}
 	async _takeShot() {
 		let e = this._dev();
@@ -1006,7 +1009,7 @@ var $ = class extends G {
         </span>
         <span class="spacer"></span>
         ${this._tab === "compare" ? P`<label><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> Display mitschalten</label>
-              <button ?disabled=${!e || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>` : I}
+              ${this._side === "shot" ? P`<button ?disabled=${!e || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>` : I}` : I}
       </div>
       ${this._err ? P`<div class="msg" @click=${() => this._err = void 0}>${this._err}</div>` : I}
       ${e && this._tab === "check" ? P`<hapanel-checklist
@@ -1023,11 +1026,23 @@ var $ = class extends G {
                   <iframe src=${this._src} style="width:${t.w}px;height:${t.h}px;transform:scale(${t.s})" title="HA-Dashboard"></iframe>
                 </div>
               </div>
-              <div class="col">
-                <div class="cap">Display ${this._shot ? P`<span class="age">${new Date(this._shot.at).toLocaleTimeString()}</span>` : I}</div>
-                <div class="box shot" style="width:${t.w * t.s}px;height:${t.h * t.s}px">
-                  ${this._shot ? P`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt="Screenshot vom Display" />` : P`<div class="hint">Noch kein Screenshot.</div>`}
+              <div class="col side">
+                <div class="cap">
+                  <span class="tabs">
+                    <button class=${this._side === "check" ? "on" : ""} @click=${() => this._side = "check"}>Prüfliste</button>
+                    <button class=${this._side === "shot" ? "on" : ""} @click=${() => this._showShot()}>Echtbild</button>
+                  </span>
+                  ${this._side === "shot" && this._shot ? P`<span class="age">${new Date(this._shot.at).toLocaleTimeString()}</span>` : I}
                 </div>
+                ${this._side === "check" ? P`<div class="list" style="height:${t.h * t.s}px">
+                      <hapanel-checklist
+                        .hass=${this.hass}
+                        .deviceId=${e.device_id}
+                        @open-editor=${(e) => this._openEditor(e.detail.view, e.detail.cardPath)}
+                      ></hapanel-checklist>
+                    </div>` : P`<div class="box shot" style="width:${t.w * t.s}px;height:${t.h * t.s}px">
+                      ${this._shot ? P`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt="Screenshot vom Display" />` : P`<div class="hint">Noch kein Screenshot.</div>`}
+                    </div>`}
               </div>
             </div>` : P`<div class="hint">Dem Display ist kein Dashboard zugewiesen (Gerät → Auswahl „Dashboard“).</div>` : P`<div class="hint">Noch kein Display angemeldet.</div>`}
     `;
@@ -1046,7 +1061,8 @@ Y = $, Y.properties = {
 	_err: { state: !0 },
 	_loc: { state: !0 },
 	_tab: { state: !0 },
-	_views: { state: !0 }
+	_views: { state: !0 },
+	_side: { state: !0 }
 }, Y.styles = o`
     :host {
       display: block; min-height: 100vh; box-sizing: border-box; padding: 0 16px 16px;
@@ -1060,6 +1076,9 @@ Y = $, Y.properties = {
     .pair { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
     .cap { display: flex; gap: 10px; align-items: center; font-size: 13px; opacity: 0.85; margin-bottom: 6px; min-height: 30px; }
     .age { opacity: 0.7; }
+    .side { flex: 1; min-width: 340px; }
+    .side .tabs { margin-left: 0; }
+    .list { overflow: auto; border-radius: 12px; border: 1px solid var(--divider-color, #444); padding: 0 12px; box-sizing: border-box; }
     .box { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--divider-color, #444); background: #000; }
     iframe { border: 0; transform-origin: 0 0; display: block; background: var(--primary-background-color); }
     .shot img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; }
