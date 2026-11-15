@@ -186,18 +186,12 @@ export class HaPanelChecklist extends LitElement {
     }
   }
 
-  /** Ansicht und – falls direkt erreichbar (Karte in Abschnitt oder Ansicht) – Kartenpfad für HAs Editor. */
-  private _target(n: TreeNode): { view: number; cardPath?: number[] } {
+  /** Das Panel öffnet die Ansicht im HA-Bearbeitungsmodus (Viewer) und darin den Editor des Elements
+   *  (Karte, Badge, Kopf-/Fußkarte) mit dem längsten passenden Konfigurationspfad. */
+  private _openEditor(n: TreeNode): void {
     const p = n.path;
-    const vi = p[0] === "views" && typeof p[1] === "number" ? p[1] : 0;
-    if (p[0] === "views" && p[2] === "sections" && p[4] === "cards" && typeof p[3] === "number" && typeof p[5] === "number") return { view: vi, cardPath: [vi, p[3], p[5]] };
-    if (p[0] === "views" && p[2] === "cards" && typeof p[3] === "number") return { view: vi, cardPath: [vi, p[3]] };
-    return { view: vi };
-  }
-
-  /** Das Panel öffnet die Ansicht im HA-Bearbeitungsmodus (Viewer) und darin ggf. den Karteneditor. */
-  private _openEditor(view: number, cardPath?: number[]): void {
-    this.dispatchEvent(new CustomEvent("open-editor", { detail: { view, cardPath }, bubbles: true, composed: true }));
+    const view = p[0] === "views" && typeof p[1] === "number" ? p[1] : 0;
+    this.dispatchEvent(new CustomEvent("open-editor", { detail: { view, path: p }, bubbles: true, composed: true }));
   }
 
   private async _unignore(keys: string[]): Promise<void> {
@@ -219,9 +213,7 @@ export class HaPanelChecklist extends LitElement {
         <div class="lbl">${r.node.label}</div>
         <div class="message">${r.f.message}</div>
       </div>
-      ${this._target(r.node).cardPath
-        ? html`<button class="small" title="Karteneditor im Viewer öffnen" @click=${() => this._openEditor(this._target(r.node).view, this._target(r.node).cardPath)}>✎ Karte</button>`
-        : nothing}
+      <button class="small" title="Im Viewer im HA-Editor öffnen" @click=${() => this._openEditor(r.node)}>✎ Bearbeiten</button>
       ${ignored
         ? html`<button class="small" @click=${() => this._unignore([r.key])}>Wieder anzeigen</button>`
         : html`<select
@@ -259,11 +251,7 @@ export class HaPanelChecklist extends LitElement {
       ${open.length
         ? views.map(
             (v) => html`<section class="group">
-              <h3>
-                <span>${v}</span>
-                <button class="small" title="Ansicht im Bearbeitungsmodus öffnen (für Einträge ohne direkten Karteneditor, z. B. Badges, Kopfbereich)"
-                  @click=${() => this._openEditor(this._target(open.find((r) => r.view === v)!.node).view)}>✎ Ansicht bearbeiten</button>
-              </h3>
+              <h3><span>${v}</span></h3>
               ${open.filter((r) => r.view === v).map((r) => this._row(r, false))}
             </section>`,
           )

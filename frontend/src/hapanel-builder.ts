@@ -86,7 +86,7 @@ export class HaPanelCompare extends LitElement {
   declare private _tab: "compare" | "check";
   declare private _views: ViewInfo[];
   declare private _side: "check" | "shot";
-  private _editReq?: { path: number[]; tries: number; fired: number };
+  private _editReq?: { path: (string | number)[]; tries: number; fired: number };
 
   static properties = {
     hass: { attribute: false },
@@ -198,7 +198,7 @@ export class HaPanelCompare extends LitElement {
   }
 
   /** Aus der Prüfliste: im Vergleich die Ansicht im HA-Bearbeitungsmodus öffnen und den Karteneditor aufrufen. */
-  private _openEditor(view: number, cardPath?: number[]): void {
+  private _openEditor(view: number, path?: (string | number)[]): void {
     const dash = this._dash(this._dev());
     if (!dash) return;
     this._tab = "compare";
@@ -206,16 +206,16 @@ export class HaPanelCompare extends LitElement {
     this._hooked = undefined;
     void this._loadViews();
     this._src = `/${dash}/${view}?edit=1&hapanel=${Date.now()}`;
-    this._editReq = cardPath ? { path: cardPath, tries: 0, fired: 0 } : undefined;
+    this._editReq = path ? { path, tries: 0, fired: 0 } : undefined;
   }
 
-  /** Karteneditor im eingebetteten Dashboard öffnen, sobald HA die Karte im Bearbeitungsmodus zeigt. */
+  /** Editor im eingebetteten Dashboard öffnen: HA-Bearbeitungselement (Karte/Badge) mit längstem passendem Pfad. */
   private _openCardEditor(doc: any, win: any): void {
     const req = this._editReq;
     if (!req) return;
     if (++req.tries > 60) {
       this._editReq = undefined;
-      this._err = "Karteneditor konnte nicht geöffnet werden – Karte bitte im Bearbeitungsmodus anklicken.";
+      this._err = "Editor konnte nicht geöffnet werden – Element bitte im Bearbeitungsmodus anklicken.";
       return;
     }
     const root = deepFind(doc, "hui-root");
@@ -224,31 +224,36 @@ export class HaPanelCompare extends LitElement {
       root.lovelace.setEditMode?.(true);
       return;
     }
-    if (deepFind(doc, "hui-dialog-edit-card")) {
+    if (deepFind(doc, "hui-dialog-edit-card") || deepFind(doc, "hui-dialog-edit-badge")) {
       this._editReq = undefined;
       return;
     }
+    const cands: any[] = [];
+    const walk = (n: any, d = 0): void => {
+      if (!n || d > 40) return;
+      if (n.localName === "hui-card-edit-mode" || n.localName === "hui-badge-edit-mode") cands.push(n);
+      if (n.shadowRoot) walk(n.shadowRoot, d + 1);
+      for (const c of Array.from(n.children ?? [])) walk(c, d + 1);
+    };
+    walk(root);
     let el: any;
-    if (req.path.length === 3) {
-      const secs: any[] = [];
-      const all = (n: any, d = 0): void => {
-        if (!n || d > 30) return;
-        if (n.localName === "hui-section") secs.push(n);
-        if (n.shadowRoot) all(n.shadowRoot, d + 1);
-        for (const c of Array.from(n.children ?? [])) all(c, d + 1);
-      };
-      all(root);
-      const sec = secs.find((x) => (Array.isArray(x.path) ? x.path[x.path.length - 1] : x.index) === req.path[1]);
-      el = sec ? deepFind(sec, "hui-grid-section")?.cards?.[req.path[2]] : undefined;
-    } else {
-      el = (deepFind(root, "hui-masonry-view") ?? deepFind(root, "hui-panel-view"))?.cards?.[req.path[1]];
+    for (const c of cands) {
+      const cp: unknown[] = Array.isArray(c.path) ? c.path : [];
+      if (cp.length && cp.length <= req.path.length && cp.every((x, i) => x === req.path[i]) && (!el || cp.length > el.path.length)) el = c;
     }
-    // alle ~1,5 s erneut auslösen, bis der Dialog offen ist (HA rendert den Bearbeitungsrahmen verzögert)
-    if (!el || (req.fired && req.tries % 3)) return;
+    if (!el) {
+      // kein Einzeleditor (z. B. Ansichtseinstellung): Bearbeitungsmodus genügt, sobald HA die Elemente gerendert hat
+      if (cands.length && req.tries > 6) this._editReq = undefined;
+      return;
+    }
+    // alle ~1,5 s erneut auslösen, bis der Dialog offen ist (HA rendert verzögert)
+    if (req.fired && req.tries % 3) return;
     req.fired++;
-    (el.firstElementChild ?? el).scrollIntoView?.({ block: "center" });
-    el.dispatchEvent(new win.CustomEvent("ll-edit-card", { detail: { path: req.path }, bubbles: true, composed: true }));
+    el.scrollIntoView?.({ block: "center" });
+    const ev = el.localName === "hui-badge-edit-mode" ? "ll-edit-badge" : "ll-edit-card";
+    el.dispatchEvent(new win.CustomEvent(ev, { detail: { path: el.path }, bubbles: true, composed: true }));
   }
+
 
   /** Ansichten und Pop-ups des Dashboards für die Leiste laden (die HA-Tabs sind ausgeblendet). */
   private async _loadViews(): Promise<void> {
@@ -461,7 +466,7 @@ export class HaPanelCompare extends LitElement {
         ? html`<hapanel-checklist
             .hass=${this.hass}
             .deviceId=${dev.device_id}
-            @open-editor=${(e: CustomEvent) => this._openEditor(e.detail.view, e.detail.cardPath)}
+            @open-editor=${(e: CustomEvent) => this._openEditor(e.detail.view, e.detail.path)}
           ></hapanel-checklist>`
         : !dev
         ? html`<div class="hint">Noch kein Display angemeldet.</div>`
@@ -490,7 +495,7 @@ export class HaPanelCompare extends LitElement {
                       <hapanel-checklist
                         .hass=${this.hass}
                         .deviceId=${dev.device_id}
-                        @open-editor=${(e: CustomEvent) => this._openEditor(e.detail.view, e.detail.cardPath)}
+                        @open-editor=${(e: CustomEvent) => this._openEditor(e.detail.view, e.detail.path)}
                       ></hapanel-checklist>
                     </div>`
                   : html`<div class="box shot" style="width:${f!.w * f!.s}px;height:${f!.h * f!.s}px">

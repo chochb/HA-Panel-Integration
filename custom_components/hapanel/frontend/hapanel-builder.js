@@ -625,25 +625,12 @@ var K, q = {
 			}
 		}
 	}
-	_target(e) {
+	_openEditor(e) {
 		let t = e.path, n = t[0] === "views" && typeof t[1] == "number" ? t[1] : 0;
-		return t[0] === "views" && t[2] === "sections" && t[4] === "cards" && typeof t[3] == "number" && typeof t[5] == "number" ? {
-			view: n,
-			cardPath: [
-				n,
-				t[3],
-				t[5]
-			]
-		} : t[0] === "views" && t[2] === "cards" && typeof t[3] == "number" ? {
-			view: n,
-			cardPath: [n, t[3]]
-		} : { view: n };
-	}
-	_openEditor(e, t) {
 		this.dispatchEvent(new CustomEvent("open-editor", {
 			detail: {
-				view: e,
-				cardPath: t
+				view: n,
+				path: t
 			},
 			bubbles: !0,
 			composed: !0
@@ -673,7 +660,7 @@ var K, q = {
         <div class="lbl">${e.node.label}</div>
         <div class="message">${e.f.message}</div>
       </div>
-      ${this._target(e.node).cardPath ? P`<button class="small" title="Karteneditor im Viewer öffnen" @click=${() => this._openEditor(this._target(e.node).view, this._target(e.node).cardPath)}>✎ Karte</button>` : I}
+      <button class="small" title="Im Viewer im HA-Editor öffnen" @click=${() => this._openEditor(e.node)}>✎ Bearbeiten</button>
       ${t ? P`<button class="small" @click=${() => this._unignore([e.key])}>Wieder anzeigen</button>` : P`<select
             .value=${this._choice[e.key] ?? ""}
             @change=${(t) => this._choice = {
@@ -703,11 +690,7 @@ var K, q = {
       </div>
       ${this._msg ? P`<div class="msg ${this._msg.kind}" @click=${() => this._msg = void 0}>${this._msg.text}</div>` : I}
       ${r.length ? o.map((e) => P`<section class="group">
-              <h3>
-                <span>${e}</span>
-                <button class="small" title="Ansicht im Bearbeitungsmodus öffnen (für Einträge ohne direkten Karteneditor, z. B. Badges, Kopfbereich)"
-                  @click=${() => this._openEditor(this._target(r.find((t) => t.view === e).node).view)}>✎ Ansicht bearbeiten</button>
-              </h3>
+              <h3><span>${e}</span></h3>
               ${r.filter((t) => t.view === e).map((e) => this._row(e, !1))}
             </section>`) : P`<div class="msg ok">Keine offenen Befunde.</div>`}
       ${i.length ? P`<section class="group">
@@ -833,7 +816,7 @@ var $ = class extends G {
 		let n = this._editReq;
 		if (!n) return;
 		if (++n.tries > 60) {
-			this._editReq = void 0, this._err = "Karteneditor konnte nicht geöffnet werden – Karte bitte im Bearbeitungsmodus anklicken.";
+			this._editReq = void 0, this._err = "Editor konnte nicht geöffnet werden – Element bitte im Bearbeitungsmodus anklicken.";
 			return;
 		}
 		let r = Q(e, "hui-root");
@@ -842,27 +825,34 @@ var $ = class extends G {
 			r.lovelace.setEditMode?.(!0);
 			return;
 		}
-		if (Q(e, "hui-dialog-edit-card")) {
+		if (Q(e, "hui-dialog-edit-card") || Q(e, "hui-dialog-edit-badge")) {
 			this._editReq = void 0;
 			return;
 		}
-		let i;
-		if (n.path.length === 3) {
-			let e = [], t = (n, r = 0) => {
-				if (!(!n || r > 30)) {
-					n.localName === "hui-section" && e.push(n), n.shadowRoot && t(n.shadowRoot, r + 1);
-					for (let e of Array.from(n.children ?? [])) t(e, r + 1);
-				}
-			};
-			t(r);
-			let a = e.find((e) => (Array.isArray(e.path) ? e.path[e.path.length - 1] : e.index) === n.path[1]);
-			i = a ? Q(a, "hui-grid-section")?.cards?.[n.path[2]] : void 0;
-		} else i = (Q(r, "hui-masonry-view") ?? Q(r, "hui-panel-view"))?.cards?.[n.path[1]];
-		!i || n.fired && n.tries % 3 || (n.fired++, (i.firstElementChild ?? i).scrollIntoView?.({ block: "center" }), i.dispatchEvent(new t.CustomEvent("ll-edit-card", {
-			detail: { path: n.path },
+		let i = [], a = (e, t = 0) => {
+			if (!(!e || t > 40)) {
+				(e.localName === "hui-card-edit-mode" || e.localName === "hui-badge-edit-mode") && i.push(e), e.shadowRoot && a(e.shadowRoot, t + 1);
+				for (let n of Array.from(e.children ?? [])) a(n, t + 1);
+			}
+		};
+		a(r);
+		let o;
+		for (let e of i) {
+			let t = Array.isArray(e.path) ? e.path : [];
+			t.length && t.length <= n.path.length && t.every((e, t) => e === n.path[t]) && (!o || t.length > o.path.length) && (o = e);
+		}
+		if (!o) {
+			i.length && n.tries > 6 && (this._editReq = void 0);
+			return;
+		}
+		if (n.fired && n.tries % 3) return;
+		n.fired++, o.scrollIntoView?.({ block: "center" });
+		let s = o.localName === "hui-badge-edit-mode" ? "ll-edit-badge" : "ll-edit-card";
+		o.dispatchEvent(new t.CustomEvent(s, {
+			detail: { path: o.path },
 			bubbles: !0,
 			composed: !0
-		})));
+		}));
 	}
 	async _loadViews() {
 		let e = this._dash(this._dev());
@@ -1028,7 +1018,7 @@ var $ = class extends G {
       ${e && this._tab === "check" ? P`<hapanel-checklist
             .hass=${this.hass}
             .deviceId=${e.device_id}
-            @open-editor=${(e) => this._openEditor(e.detail.view, e.detail.cardPath)}
+            @open-editor=${(e) => this._openEditor(e.detail.view, e.detail.path)}
           ></hapanel-checklist>` : e ? this._dash(e) ? P`${this._renderNav()}<div class="pair">
               <div class="col">
                 <div class="cap">
@@ -1051,7 +1041,7 @@ var $ = class extends G {
                       <hapanel-checklist
                         .hass=${this.hass}
                         .deviceId=${e.device_id}
-                        @open-editor=${(e) => this._openEditor(e.detail.view, e.detail.cardPath)}
+                        @open-editor=${(e) => this._openEditor(e.detail.view, e.detail.path)}
                       ></hapanel-checklist>
                     </div>` : P`<div class="box shot" style="width:${t.w * t.s}px;height:${t.h * t.s}px">
                       ${this._shot ? P`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt="Screenshot vom Display" />` : P`<div class="hint">Noch kein Screenshot.</div>`}
