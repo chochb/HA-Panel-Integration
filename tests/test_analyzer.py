@@ -208,4 +208,4 @@ def test_name_object_supported():
     res = analyzer.analyze(cfg, "x")
     msgs = [f["message"] for c in res["tree"]["children"][0]["children"][0]["children"] for f in c["findings"]]
     assert not any("Namensteil" in m and "area" in m for m in msgs)
-    assert any("Namensteil foo" in m for m in msgs)
+    assert any("Namensteil „foo“" in m for m in msgs)

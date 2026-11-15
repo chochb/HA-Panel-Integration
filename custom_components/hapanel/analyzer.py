@@ -58,6 +58,7 @@ class _Node:
         target: PathT | None = None,
         default: bool = True,
         replacement: dict[str, Any] | None = None,
+        hint: str | None = None,
     ) -> None:
         finding = {
             "level": level,
@@ -68,6 +69,8 @@ class _Node:
         }
         if replacement is not None:
             finding["replacement"] = replacement
+        if hint:
+            finding["hint"] = hint
         self.findings.append(finding)
 
     @property
@@ -84,6 +87,24 @@ class _Node:
             "findings": self.findings,
             "children": [c.as_dict() for c in self.children],
         }
+
+
+_ACT = {"tap_action": "Tippen", "hold_action": "Gedrückthalten", "double_tap_action": "Doppeltippen"}
+
+
+def act_name(key: Any) -> str:
+    """tap_action → „Tippen“, icon_tap_action → „Tippen aufs Symbol“ usw."""
+    key = str(key)
+    for k, v in _ACT.items():
+        if key == k:
+            return v
+        if key.endswith("_" + k):
+            return f"{v} ({key[: -len(k) - 1]})".replace("(icon)", "aufs Symbol").replace("(button)", "auf den Button")
+    return key
+
+
+HINT_REMOVE = "Entfernen räumt die Konfiguration auf, am Aussehen ändert sich nichts."
+HINT_MDI = "Für gleiches Aussehen in HA und auf dem Display ein mdi:-Symbol wählen."
 
 
 class Analyzer:
@@ -142,11 +163,16 @@ class Analyzer:
             if key in keys:
                 good.append(key)
             elif key in partial:
-                node.add(PARTIAL, f"{what} „{key}“: {partial[key]}")
+                node.add(PARTIAL, partial[key])
             elif key in superfluous:
-                node.add(SUPERFLUOUS, f"{what} „{key}“ ist auf dem Panel überflüssig", path + [key])
+                node.add(SUPERFLUOUS, f"{what} „{key}“ hat auf dem Display keine Wirkung", path + [key], hint=HINT_REMOVE)
             else:
-                node.add(UNSUPPORTED, f"{what} „{key}“ wird von HA Panel ignoriert", path + [key])
+                node.add(
+                    UNSUPPORTED,
+                    f"{what} „{key}“ kennt das Display nicht – es zeigt das Element ohne diese Einstellung",
+                    path + [key],
+                    hint="Wenn die Einstellung auf dem Display wichtig ist: anders lösen; sonst entfernen.",
+                )
         return good
 
     def _value(self, node: _Node, key: str, value: Any, rule: dict[str, Any], path: PathT) -> None:
@@ -154,14 +180,14 @@ class Analyzer:
             if isinstance(value, list):
                 for i, item in enumerate(value):
                     if item not in rule["items"]:
-                        node.add(PARTIAL, f"„{key}“: „{item}“ – {rule.get('message', 'wird ignoriert')}", path + [i])
+                        node.add(PARTIAL, f"„{key}“ enthält „{item}“: {rule.get('message', 'fehlt auf dem Display')}", path + [i])
             return
         if value in rule.get("allowed", []):
             return
         if value in rule.get("partial", []):
-            node.add(PARTIAL, f"„{key}: {value}“ – {rule.get('message', 'wird nur teilweise unterstützt')}")
+            node.add(PARTIAL, f"„{key}: {value}“: {rule.get('message', 'stellt das Display nur teilweise dar')}")
             return
-        node.add(UNSUPPORTED, f"„{key}: {value}“ wird von HA Panel nicht unterstützt", path)
+        node.add(UNSUPPORTED, f"Wert „{value}“ für „{key}“ kennt das Display nicht – es nimmt die Standardeinstellung", path)
 
     @staticmethod
     def _label(card: dict[str, Any]) -> str:
@@ -180,12 +206,16 @@ class Analyzer:
         if not isinstance(value, str):
             return
         if value == "":
-            node.add(SUPERFLUOUS, "Leeres Icon-Feld", path)
+            node.add(SUPERFLUOUS, "Leeres Symbol-Feld hat keine Wirkung", path, hint=HINT_REMOVE)
         elif "{" in value:
             return  # Vorlage (mushroom-template), wird live gerendert
         elif not value.startswith("mdi:"):
             prefix = value.split(":", 1)[0]
-            node.add(PARTIAL, f"Icon-Set „{prefix}:“ wird durch ein MDI-Ersatzicon dargestellt ({value})")
+            node.add(
+                PARTIAL,
+                f"Symbol „{value}“ stammt aus dem Satz „{prefix}:“, den das Display nicht hat – es zeigt ein ähnliches Standardsymbol",
+                hint=HINT_MDI,
+            )
 
     def _action(self, node: _Node, action: Any, path: PathT) -> None:
         if not isinstance(action, dict):
@@ -195,33 +225,44 @@ class Analyzer:
         if name is not None and name not in spec["supported"]:
             node.add(
                 UNSUPPORTED,
-                f"Aktion „{name}“ ({path[-1]}) wird ignoriert",
+                f"{act_name(path[-1])}: Aktion „{name}“ kann das Display nicht ausführen – es passiert nichts",
                 path,
                 default=False,
+                hint="Entfernen macht daraus die Standardaktion – das ändert das Verhalten auch in HA.",
             )
             return
-        self._keys(node, action, path, spec["keys"], what=f"{path[-1]}-Option")
+        self._keys(node, action, path, spec["keys"], what=f"{act_name(path[-1])}: Option")
         if name == "navigate":
             self._navigation(node, action.get("navigation_path"), path)
         conf = action.get("confirmation")
         if isinstance(conf, dict):
-            self._keys(node, conf, path + ["confirmation"], ["title", "text"], what="Bestätigungs-Option")
+            self._keys(node, conf, path + ["confirmation"], ["title", "text"], what="Bestätigung: Option")
 
     def _navigation(self, node: _Node, target: Any, path: PathT) -> None:
         if not isinstance(target, str) or not target:
-            node.add(UNSUPPORTED, f"Navigation ohne Ziel ({path[-1]})", path, default=False)
+            node.add(UNSUPPORTED, f"{act_name(path[-1])}: Navigation ohne Ziel – es passiert nichts", path, default=False)
             return
         if target.startswith("#"):
             if target in self.view_hashes[self._view_idx]:
                 return
             if any(target in h for h in self.view_hashes):
-                node.add(PARTIAL, f"Pop-up {target} liegt in einer anderen Ansicht – öffnet nur, wenn diese vorher geladen war")
+                node.add(
+                    PARTIAL,
+                    f"{act_name(path[-1])} öffnet das Pop-up {target} aus einer anderen Ansicht – auf dem Display klappt das nur, wenn jene Ansicht vorher offen war",
+                    hint="Pop-up in diese Ansicht verschieben.",
+                )
             else:
-                node.add(UNSUPPORTED, f"Pop-up {target} existiert nicht ({path[-1]})", path, default=False)
+                node.add(UNSUPPORTED, f"{act_name(path[-1])} öffnet das Pop-up {target}, das es im Dashboard nicht gibt – es passiert nichts", path, default=False)
             return
         parts = target.strip("/").split("/")
         if self.url_path is None or parts[0] != self.url_path:
-            node.add(UNSUPPORTED, f"Navigation nach „{target}“ verlässt das Dashboard – wird ignoriert ({path[-1]})", path, default=False)
+            node.add(
+                UNSUPPORTED,
+                f"{act_name(path[-1])} führt nach „{target}“ außerhalb des Dashboards – das Display bleibt, wo es ist",
+                path,
+                default=False,
+                hint="Das Display zeigt nur sein zugewiesenes Dashboard.",
+            )
             return
         if len(parts) < 2 or parts[1] == "":
             return
@@ -231,7 +272,7 @@ class Analyzer:
         else:
             ok = any(isinstance(v, dict) and v.get("path") == key for v in self.views)
         if not ok:
-            node.add(UNSUPPORTED, f"Ansicht „{key}“ existiert nicht ({path[-1]})", path, default=False)
+            node.add(UNSUPPORTED, f"{act_name(path[-1])} führt zur Ansicht „{key}“, die es nicht gibt – es passiert nichts", path, default=False)
 
     def _conditions(self, node: _Node, conds: Any, path: PathT) -> None:
         if not isinstance(conds, list):
@@ -243,12 +284,16 @@ class Analyzer:
             cpath = path + [i]
             ctype = cond.get("condition")
             if ctype is None:
-                node.add(PARTIAL, "Bedingung ohne „condition“ (Altformat) wird nicht ausgewertet")
+                node.add(
+                    PARTIAL,
+                    "Sichtbarkeitsbedingung im alten Format wertet das Display nicht aus – das Element ist dort immer sichtbar",
+                    hint="Im HA-Editor neu anlegen, dann wird sie im aktuellen Format gespeichert.",
+                )
                 continue
             if ctype not in spec:
-                node.add(UNSUPPORTED, f"Bedingungstyp „{ctype}“ wird nicht ausgewertet", cpath, default=False)
+                node.add(UNSUPPORTED, f"Sichtbarkeitsbedingung „{ctype}“ wertet das Display nicht aus – sie wird übergangen", cpath, default=False)
                 continue
-            self._keys(node, cond, cpath, spec[ctype], what=f"Bedingungs-Option ({ctype})")
+            self._keys(node, cond, cpath, spec[ctype], what=f"Bedingung „{ctype}“: Option")
             if ctype in ("and", "or", "not"):
                 self._conditions(node, cond.get("conditions"), cpath + ["conditions"])
 
@@ -261,19 +306,19 @@ class Analyzer:
                 continue
             ftype = feat.get("type")
             if ftype not in spec:
-                node.add(UNSUPPORTED, f"Feature „{ftype}“ wird nicht dargestellt", path + [i])
+                node.add(UNSUPPORTED, f"Kachelfunktion „{ftype}“ fehlt auf dem Display", path + [i])
                 continue
-            self._keys(node, feat, path + [i], ["type", *spec[ftype]], what=f"Feature-Option ({ftype})")
+            self._keys(node, feat, path + [i], ["type", *spec[ftype]], what=f"Kachelfunktion „{ftype}“: Option")
 
     def _grid_options(self, node: _Node, go: Any, path: PathT) -> None:
         if isinstance(go, dict):
             spec = self.caps["grid_options"]
-            self._keys(node, go, path, spec["keys"], spec["superfluous"], what="grid_options")
+            self._keys(node, go, path, spec["keys"], spec["superfluous"], what="Größe (grid_options): Option")
 
     def _image(self, node: _Node, image: Any, path: PathT) -> None:
         if isinstance(image, dict):
             spec = self.caps["image"]
-            self._keys(node, image, path, spec["keys"], spec["superfluous"], what="Bild-Option")
+            self._keys(node, image, path, spec["keys"], spec["superfluous"], what="Bild: Option")
 
     def _sub_buttons(self, node: _Node, sub: Any, path: PathT) -> None:
         spec = self.caps["bubble"]["sub_button"]
@@ -285,11 +330,11 @@ class Analyzer:
                 if key == "main" and isinstance(val, list):
                     items = [(path + ["main", i], b) for i, b in enumerate(val)]
                 else:
-                    node.add(UNSUPPORTED, f"Sub-Button-Bereich „{key}“ wird nicht dargestellt", path + [key])
+                    node.add(UNSUPPORTED, f"Sub-Buttons im Bereich „{key}“ zeigt das Display nicht", path + [key])
         for bpath, btn in items:
             if not isinstance(btn, dict):
                 continue
-            good = self._keys(node, btn, bpath, spec["keys"], what="Sub-Button-Option")
+            good = self._keys(node, btn, bpath, spec["keys"], what="Sub-Button: Option")
             self._common_values(node, btn, bpath, good)
 
     NAME_PARTS = ("entity", "device", "area", "text")
@@ -300,7 +345,7 @@ class Analyzer:
         bad = [p.get("type") if isinstance(p, dict) else type(p).__name__ for p in parts
                if not (isinstance(p, dict) and p.get("type") in self.NAME_PARTS)]
         if bad:
-            node.add(PARTIAL, f"Namensteil {', '.join(map(str, bad))} wird nicht unterstützt – es wird der Anzeigename gezeigt")
+            node.add(PARTIAL, f"Namensteil „{', '.join(map(str, bad))}“ kennt das Display nicht – es zeigt stattdessen den Anzeigenamen")
 
     def _common_values(self, node: _Node, obj: dict[str, Any], path: PathT, good: list[str]) -> None:
         """Werte gemeinsamer Schlüssel prüfen (Aktionen, Sichtbarkeit, Icons …)."""
@@ -324,7 +369,7 @@ class Analyzer:
             elif key == "sub_button":
                 self._sub_buttons(node, val, kpath)
             elif key == "button_action" and isinstance(val, dict):
-                for akey in self._keys(node, val, kpath, ["tap_action", "hold_action", "double_tap_action"], what="button_action-Option"):
+                for akey in self._keys(node, val, kpath, ["tap_action", "hold_action", "double_tap_action"], what="Button-Aktion: Option"):
                     self._action(node, val[akey], kpath + [akey])
 
     def card(self, card: Any, path: PathT) -> _Node:
@@ -345,9 +390,15 @@ class Analyzer:
         if spec is None:
             repl = tile_replacement(card)
             if repl is not None:
-                node.add(UNSUPPORTED, f"Kartentyp „{ctype}“ wird von HA Panel nicht dargestellt – Ersatz: als Kachel", path, replacement=repl)
+                node.add(
+                    UNSUPPORTED,
+                    f"Kartentyp „{ctype}“ kann das Display nicht darstellen – die Karte fehlt dort",
+                    path,
+                    replacement=repl,
+                    hint="„Als Kachel darstellen“ ersetzt sie durch Kacheln ihrer Entitäten.",
+                )
             else:
-                node.add(UNSUPPORTED, f"Kartentyp „{ctype}“ wird von HA Panel nicht dargestellt", path)
+                node.add(UNSUPPORTED, f"Kartentyp „{ctype}“ kann das Display nicht darstellen – die Karte fehlt dort", path)
             self.cards_by_level[UNSUPPORTED] += 1
             return node
         if spec.get("card_level"):
@@ -385,12 +436,16 @@ class Analyzer:
         node = _Node("badge", path, label)
         spec = self.caps["badges"].get(btype)
         if spec is None:
-            node.add(UNSUPPORTED, f"Badge-Typ „{btype}“ wird nicht dargestellt", path)
+            node.add(UNSUPPORTED, f"Badge-Typ „{btype}“ kann das Display nicht darstellen – das Badge fehlt dort", path)
             return node
-        good = self._keys(node, badge, path, ["type", "visibility", *spec["keys"]], what="Badge-Option")
+        good = self._keys(node, badge, path, ["type", "visibility", *spec["keys"]], what="Option")
         # show_name darf in HA auch ein Text sein; die App wertet es als wahr/falsch
         if isinstance(badge.get("show_name"), str):
-            node.add(PARTIAL, "„show_name“ als Text wird nur als „Name anzeigen“ gewertet")
+            node.add(
+                PARTIAL,
+                f"„show_name“ ist als Text („{badge['show_name']}“) gesetzt – das Display wertet das nur als „Name anzeigen: ja“",
+                hint="true oder false verwenden.",
+            )
         self._common_values(node, badge, path, good)
         return node
 
@@ -400,7 +455,7 @@ class Analyzer:
         title = view.get("title") or view.get("path") or f"Ansicht {idx}"
         node = _Node("view", path, str(title) + (" (Unteransicht)" if view.get("subview") else ""))
         spec = self.caps["view"]
-        good = self._keys(node, view, path, spec["keys"], spec["superfluous"], what="Ansichts-Option")
+        good = self._keys(node, view, path, spec["keys"], spec["superfluous"], what="Ansicht: Option")
         vtype = view.get("type", "masonry")
         self._value(node, "type", vtype, spec["values"]["type"], path + ["type"])
         if not view.get("path") and not view.get("subview"):
@@ -413,7 +468,7 @@ class Analyzer:
             hpath = path + ["header"]
             hspec = self.caps["header"]
             hnode = _Node("header", hpath, "Kopfzeile")
-            self._keys(hnode, header, hpath, hspec["keys"], hspec["superfluous"], what="Kopfzeilen-Option")
+            self._keys(hnode, header, hpath, hspec["keys"], hspec["superfluous"], what="Titelbereich: Option")
             if isinstance(header.get("card"), dict):
                 hnode.children.append(self.card(header["card"], hpath + ["card"]))
             node.children.append(hnode)
@@ -435,9 +490,9 @@ class Analyzer:
                     snode.add(UNSUPPORTED, "Ungültiger Abschnitt", spath)
                     node.children.append(snode)
                     continue
-                sgood = self._keys(snode, sec, spath, sspec["keys"], sspec["superfluous"], what="Abschnitts-Option")
+                sgood = self._keys(snode, sec, spath, sspec["keys"], sspec["superfluous"], what="Abschnitt: Option")
                 if sec.get("type", "grid") != "grid":
-                    snode.add(UNSUPPORTED, f"Abschnittstyp „{sec.get('type')}“ wird nicht dargestellt", spath)
+                    snode.add(UNSUPPORTED, f"Abschnittstyp „{sec.get('type')}“ kann das Display nicht darstellen – der Abschnitt fehlt dort", spath)
                 if "visibility" in sgood:
                     self._conditions(snode, sec["visibility"], spath + ["visibility"])
                 for j, c in enumerate(sec.get("cards") or []):
@@ -456,7 +511,7 @@ class Analyzer:
             fpath = path + ["footer"]
             fspec = self.caps["footer"]
             fnode = _Node("footer", fpath, "Fußzeile")
-            self._keys(fnode, footer, fpath, fspec["keys"], fspec["superfluous"], what="Fußzeilen-Option")
+            self._keys(fnode, footer, fpath, fspec["keys"], fspec["superfluous"], what="Fußzeile: Option")
             if isinstance(footer.get("card"), dict):
                 fnode.children.append(self.card(footer["card"], fpath + ["card"]))
             node.children.append(fnode)
@@ -467,7 +522,7 @@ class Analyzer:
         spec = self.caps["dashboard"]
         if self.config.get("strategy"):
             root.add(UNSUPPORTED, "Strategie-Dashboards (automatisch erzeugt) werden nicht unterstützt")
-        self._keys(root, self.config, [], spec["keys"] + ["strategy"], spec["superfluous"], what="Dashboard-Option")
+        self._keys(root, self.config, [], spec["keys"] + ["strategy"], spec["superfluous"], what="Dashboard: Option")
         for i, view in enumerate(self.views):
             if isinstance(view, dict):
                 root.children.append(self.view(view, i))

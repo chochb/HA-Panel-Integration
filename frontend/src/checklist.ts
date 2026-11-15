@@ -17,6 +17,7 @@ interface Finding {
   target: PathT | null;
   where: string;
   replacement?: Record<string, unknown>;
+  hint?: string;
 }
 
 interface TreeNode {
@@ -54,6 +55,64 @@ const LEVEL: Record<Level, { text: string; cls: string; order: number }> = {
 
 const keyOf = (f: Finding): string => `${f.where}|${f.message}`;
 
+const TYPE_NAMES: Record<string, string> = {
+  tile: "Kachel", markdown: "Markdown", heading: "Überschrift", thermostat: "Thermostat", weather_forecast: "Wetter",
+  "weather-forecast": "Wetter", button: "Button", entities: "Entitäten", entity: "Entität", clock: "Uhr",
+  "vertical-stack": "Stapel (vertikal)", "horizontal-stack": "Stapel (horizontal)", grid: "Raster", conditional: "Bedingt",
+  picture: "Bild", "custom:mushroom-template-card": "Mushroom-Vorlage", "custom:mushroom-chips-card": "Mushroom-Chips",
+};
+
+/** Wert an einem Konfigurationspfad. */
+const at = (cfg: any, path: PathT): any => path.reduce((o, k) => (o == null ? undefined : o[k as any]), cfg);
+
+const isPopup = (c: any): boolean => c?.type === "custom:bubble-card" && c?.card_type === "pop-up";
+
+/** Sichtbarkeitsbedingungen wie HA auswerten (state, numeric_state, user, and/or/not, Altformat). undefined = nicht bestimmbar. */
+function condOk(hass: any, c: any): boolean | undefined {
+  if (!c || typeof c !== "object") return undefined;
+  const type = c.condition ?? (c.entity ? "state" : undefined);
+  const st = c.entity ? hass?.states?.[c.entity]?.state : undefined;
+  const list = (v: any): string[] => (Array.isArray(v) ? v.map(String) : v == null ? [] : [String(v)]);
+  switch (type) {
+    case "state":
+      if (st === undefined) return undefined;
+      if (c.state != null) return list(c.state).includes(st);
+      if (c.state_not != null) return !list(c.state_not).includes(st);
+      return undefined;
+    case "numeric_state": {
+      const n = Number(st);
+      if (Number.isNaN(n)) return undefined;
+      if (c.above != null && !(n > Number(c.above))) return false;
+      if (c.below != null && !(n < Number(c.below))) return false;
+      return true;
+    }
+    case "user":
+      return list(c.users).includes(hass?.user?.id);
+    case "and":
+    case "or":
+    case "not": {
+      const r = (c.conditions ?? []).map((x: any) => condOk(hass, x));
+      if (r.includes(undefined)) return undefined;
+      if (type === "and") return r.every(Boolean);
+      if (type === "or") return r.some(Boolean);
+      return !r.every(Boolean);
+    }
+    default:
+      return undefined; // screen u. a. hängt vom Display ab
+  }
+}
+
+/** Bedingung lesbar machen, z. B. „input_boolean.gute_nacht ist on“. */
+function condText(hass: any, c: any): string {
+  const name = (e: string): string => hass?.states?.[e]?.attributes?.friendly_name ?? e;
+  const type = c?.condition ?? (c?.entity ? "state" : "");
+  if (type === "state") return `${name(c.entity)} ${c.state != null ? "ist" : "ist nicht"} ${[c.state ?? c.state_not].flat().join(" / ")}`;
+  if (type === "numeric_state") return `${name(c.entity)}${c.above != null ? ` > ${c.above}` : ""}${c.below != null ? ` < ${c.below}` : ""}`;
+  if (type === "user") return "nur für bestimmte Benutzer";
+  if (type === "and" || type === "or" || type === "not") return `${type}: ${(c.conditions ?? []).map((x: any) => condText(hass, x)).join("; ")}`;
+  return String(type);
+}
+
 
 const errText = (e: unknown): string =>
   (e as { message?: string })?.message ?? (typeof e === "string" ? e : JSON.stringify(e));
@@ -67,6 +126,7 @@ export class HaPanelChecklist extends LitElement {
   declare private _msg?: { kind: "ok" | "error"; text: string };
   declare private _showInfo: boolean;
   declare private _showIgnored: boolean;
+  declare private _cfg?: any;
 
   static properties = {
     hass: { attribute: false },
@@ -77,6 +137,7 @@ export class HaPanelChecklist extends LitElement {
     _msg: { state: true },
     _showInfo: { state: true },
     _showIgnored: { state: true },
+    _cfg: { state: true },
   };
 
   private _unsub?: () => void;
@@ -128,6 +189,11 @@ export class HaPanelChecklist extends LitElement {
   private async _load(refresh = false): Promise<void> {
     try {
       this._report = await this.hass.callWS({ type: "hapanel/report", device_id: this.deviceId, refresh });
+      try {
+        this._cfg = await this.hass.callWS({ type: "lovelace/config", url_path: this._report?.dashboard });
+      } catch {
+        this._cfg = undefined; // dann ohne Namen/Verortung aus der Konfiguration
+      }
     } catch (e) {
       this._msg = { kind: "error", text: `Prüfliste konnte nicht geladen werden: ${errText(e)}` };
     }
@@ -205,13 +271,85 @@ export class HaPanelChecklist extends LitElement {
     }
   }
 
+  /** Wo im Dashboard: Badge, Titel, Abschnitt n (mit Überschrift), Pop-up, Fußzeile. */
+  private _place(path: PathT): string {
+    const cfg = this._cfg;
+    if (path[0] !== "views") return "Dashboard";
+    const view = at(cfg, path.slice(0, 2));
+    // Pop-up hat Vorrang: es erscheint unabhängig vom Abschnitt
+    for (let i = path.length; i > 2; i--) {
+      const c = at(cfg, path.slice(0, i));
+      if (isPopup(c)) return `Pop-up ${c.hash ?? ""}`.trim();
+    }
+    switch (path[2]) {
+      case undefined:
+        return "Ansicht (Einstellungen)";
+      case "badges":
+        return "Badge";
+      case "header":
+        return "Titel";
+      case "footer":
+        return "Fußzeile";
+      case "cards":
+        return "Karten";
+      case "sections": {
+        const n = Number(path[3]);
+        const sec = view?.sections?.[n];
+        const head = (sec?.cards ?? []).find((c: any) => c?.type === "heading" && c.heading)?.heading ?? sec?.title;
+        return `Abschnitt ${n + 1}${head ? ` · ${head}` : ""}`;
+      }
+      default:
+        return String(path[2]);
+    }
+  }
+
+  /** Was im Dashboard zu sehen ist: Name der Karte/des Badges bzw. Anzeigename der Entität, sonst die Art. */
+  private _name(r: Row): { name: string; kind: string } {
+    const obj = at(this._cfg, r.node.path);
+    const label = r.node.label;
+    const kindFallback = label.split(" · ")[0];
+    if (!obj || typeof obj !== "object") return { name: label.split(" · ")[1] ?? kindFallback, kind: kindFallback };
+    let kind: string;
+    if (r.node.kind === "badge") kind = `Badge (${obj.type ?? "entity"})`;
+    else if (r.node.kind === "view") kind = "Ansicht";
+    else if (obj.type === "custom:bubble-card") kind = `Bubble-${obj.card_type === "pop-up" ? "Pop-up" : obj.card_type ?? "Button"}`;
+    else kind = TYPE_NAMES[obj.type] ?? String(obj.type ?? kindFallback);
+    const friendly = (e: any): string | undefined => (typeof e === "string" ? this.hass?.states?.[e]?.attributes?.friendly_name ?? e : undefined);
+    const plain = (v: any): string | undefined => (typeof v === "string" && v.trim() && !v.includes("{{") ? v.trim() : undefined);
+    const name =
+      plain(obj.name) ?? plain(obj.heading) ?? plain(obj.primary) ?? plain(obj.title) ?? friendly(obj.entity) ??
+      (isPopup(obj) ? obj.hash : undefined) ?? plain(obj.text) ?? (typeof obj.content === "string" ? obj.content.replace(/[#*_>`]/g, "").trim().slice(0, 40) : undefined) ?? kind;
+    return { name, kind };
+  }
+
+  /** Aktuell ausgeblendet? Sichtbarkeit des Elements und seiner Eltern (Abschnitt, Stapel, bedingte Karte). */
+  private _hidden(path: PathT): string | undefined {
+    const cfg = this._cfg;
+    if (!cfg) return undefined;
+    for (let i = path.length; i >= 2; i--) {
+      const o = at(cfg, path.slice(0, i));
+      if (!o || typeof o !== "object" || Array.isArray(o)) continue;
+      const conds = [...(Array.isArray(o.visibility) ? o.visibility : []), ...(o.type === "conditional" && Array.isArray(o.conditions) ? o.conditions : [])];
+      for (const c of conds) if (condOk(this.hass, c) === false) return `Aktuell ausgeblendet – sichtbar, wenn ${condText(this.hass, c)}`;
+    }
+    return undefined;
+  }
+
   private _row(r: Row, ignored: boolean): TemplateResult {
     const lv = LEVEL[r.f.level];
+    const { name, kind } = this._name(r);
+    const hidden = this._hidden(r.node.path);
     return html`<div class="row ${lv.cls} ${ignored ? "ignored" : ""}">
       <span class="chip ${lv.cls}">${lv.text}</span>
       <div class="txt">
-        <div class="lbl">${r.node.label}</div>
+        <div class="lbl">
+          <span class="place">${this._place(r.node.path)}</span>
+          <span class="name">${name}</span>
+          ${kind !== name ? html`<span class="kind">${kind}</span>` : nothing}
+          ${hidden ? html`<ha-icon class="hid" icon="mdi:eye-off-outline" title=${hidden}></ha-icon><span class="hidtxt">${hidden}</span>` : nothing}
+        </div>
         <div class="message">${r.f.message}</div>
+        ${r.f.hint ? html`<div class="hint2">Tipp: ${r.f.hint}</div>` : nothing}
       </div>
       <button class="small" title="Im Viewer im HA-Editor öffnen" @click=${() => this._openEditor(r.node)}>✎ Bearbeiten</button>
       ${ignored
@@ -283,7 +421,14 @@ export class HaPanelChecklist extends LitElement {
     .row.ignored { opacity: 0.55; }
     .txt { flex: 1; min-width: 0; }
     .lbl { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .message { font-size: 12px; opacity: 0.85; }
+    .message { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+    .hint2 { font-size: 12px; opacity: 0.65; margin-top: 2px; }
+    .lbl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; white-space: normal; }
+    .place { font-weight: 400; opacity: 0.7; }
+    .place::after { content: "›"; margin-left: 6px; }
+    .kind { font-size: 11px; font-weight: 400; opacity: 0.6; border: 1px solid var(--divider-color, #444); border-radius: 6px; padding: 0 5px; }
+    .hid { --mdc-icon-size: 16px; opacity: 0.7; }
+    .hidtxt { font-size: 11px; font-weight: 400; opacity: 0.6; }
     .chip { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap; color: #fff; }
     .chip.err { background: var(--error-color, #f44336); }
     .chip.warn { background: var(--warning-color, #ff9800); }

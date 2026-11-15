@@ -12,7 +12,7 @@
       "type": {
         "allowed": ["sections"],
         "partial": ["masonry", "panel", "sidebar"],
-        "message": "Ansichtstyp wird nicht nachgebildet – Karten erscheinen einspaltig untereinander"
+        "message": "Dieser Ansichtstyp wird nicht nachgebildet – die Karten stehen auf dem Display einspaltig untereinander"
       }
     }
   },
@@ -121,11 +121,11 @@
       "keys": ["clock_size", "clock_style", "show_seconds", "no_background", "date_format"],
       "superfluous": ["face_style", "border", "ticks", "seconds_motion"],
       "values": {
-        "clock_style": {"allowed": ["digital"], "partial": ["analog"], "message": "Analoguhr wird digital angezeigt"},
+        "clock_style": {"allowed": ["digital"], "partial": ["analog"], "message": "Analoguhr erscheint auf dem Display digital"},
         "date_format": {
           "items": ["weekday-short", "weekday-long", "day-numeric", "day-2-digit", "month-short", "month-long",
                     "month-numeric", "month-2-digit", "year-numeric", "year-2-digit"],
-          "message": "Datumsteil wird nicht angezeigt"
+          "message": "dieser Datumsteil fehlt auf dem Display"
         }
       }
     },
@@ -150,12 +150,12 @@
     "grid": {"keys": ["columns", "cards"]},
     "markdown": {
       "keys": ["content", "text_only"],
-      "partial": {"card_mod": "Von card_mod wird nur die Hintergrundfarbe übernommen"},
+      "partial": {"card_mod": "Eigenes Styling (card_mod) zeigt das Display nur als Hintergrundfarbe – Rahmen, Schrift und Abstände bleiben Standard"},
       "superfluous": ["entity_id"]
     },
     "custom:mushroom-template-card": {
       "keys": ["entity", "primary", "secondary", "icon", "icon_color", "tap_action", "hold_action", "double_tap_action"],
-      "partial": {"card_mod": "Von card_mod wird nur die Hintergrundfarbe übernommen"}
+      "partial": {"card_mod": "Eigenes Styling (card_mod) zeigt das Display nur als Hintergrundfarbe – Rahmen, Schrift und Abstände bleiben Standard"}
     },
     "picture": {
       "keys": ["image", "image_entity", "entity", "tap_action", "hold_action", "double_tap_action"]
