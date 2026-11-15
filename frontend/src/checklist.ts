@@ -54,32 +54,6 @@ const LEVEL: Record<Level, { text: string; cls: string; order: number }> = {
 
 const keyOf = (f: Finding): string => `${f.where}|${f.message}`;
 
-/** Elemente im Shadow-DOM suchen (ohne instanceof: anderes Fenster). */
-function deepAll(root: any, tag: string, out: any[] = [], depth = 0): any[] {
-  if (!root || depth > 30) return out;
-  const kids: any[] = [];
-  if (root.shadowRoot) kids.push(root.shadowRoot);
-  kids.push(...Array.from(root.children ?? []));
-  for (const k of kids) {
-    if (k.localName === tag) out.push(k);
-    deepAll(k, tag, out, depth + 1);
-  }
-  return out;
-}
-
-/** Kartenelement im HA-Editor zu einem Kartenpfad [Ansicht, Abschnitt, Karte] bzw. [Ansicht, Karte]. */
-function findCardEl(root: any, cardPath: number[]): any {
-  if (cardPath.length === 3) {
-    const sec = deepAll(root, "hui-section").find((x) => {
-      const p = Array.isArray(x.path) ? x.path[x.path.length - 1] : x.index;
-      return p === cardPath[1];
-    });
-    const grid = sec ? deepAll(sec, "hui-grid-section")[0] : undefined;
-    return grid?.cards?.[cardPath[2]];
-  }
-  const view = deepAll(root, "hui-masonry-view")[0] ?? deepAll(root, "hui-panel-view")[0];
-  return view?.cards?.[cardPath[1]];
-}
 
 const errText = (e: unknown): string =>
   (e as { message?: string })?.message ?? (typeof e === "string" ? e : JSON.stringify(e));
@@ -221,26 +195,9 @@ export class HaPanelChecklist extends LitElement {
     let cardPath: number[] | undefined;
     if (p[0] === "views" && p[2] === "sections" && p[4] === "cards" && typeof p[3] === "number" && typeof p[5] === "number") cardPath = [vi, p[3], p[5]];
     else if (p[0] === "views" && p[2] === "cards" && typeof p[3] === "number") cardPath = [vi, p[3]];
-    const w = window.open(`/${rep.dashboard}/${vi}?edit=1`, "_blank");
-    if (!w || !cardPath) return;
-    let tries = 0;
-    const timer = window.setInterval(() => {
-      if (++tries > 40) {
-        clearInterval(timer);
-        return;
-      }
-      try {
-        const root = deepAll(w.document, "hui-root")[0];
-        if (!root?.lovelace?.editMode) return;
-        const el = findCardEl(root, cardPath!);
-        if (!el) return;
-        clearInterval(timer);
-        (el.firstElementChild ?? el).scrollIntoView?.({ block: "center" });
-        el.dispatchEvent(new (w as any).CustomEvent("ll-edit-card", { detail: { path: cardPath }, bubbles: true, composed: true }));
-      } catch {
-        /* dann bleibt es beim Bearbeitungsmodus der Ansicht */
-      }
-    }, 500);
+    // Den Karteneditor öffnet das Skript hapanel-edit.js im neuen Tab selbst (der Panel-Tab läuft dann im Hintergrund)
+    const q = cardPath ? `&hapanel_edit=${cardPath.join(",")}` : "";
+    window.open(`/${rep.dashboard}/${vi}?edit=1${q}`, "_blank");
   }
 
   private async _unignore(keys: string[]): Promise<void> {
