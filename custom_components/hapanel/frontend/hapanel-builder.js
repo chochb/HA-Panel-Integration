@@ -559,10 +559,7 @@ var Se = [
 			e.addEventListener("scroll", t, {
 				capture: !0,
 				passive: !0
-			});
-			let n = this.frame.contentWindow;
-			n?.addEventListener("resize", t);
-			for (let e of Se) n?.addEventListener(e, this.guard, { capture: !0 });
+			}), this.frame.contentWindow?.addEventListener("resize", t);
 		}, this.guard = (e) => {
 			try {
 				if (this.interactive) return;
@@ -580,15 +577,24 @@ var Se = [
 		this.stop(), this.timer = window.setInterval(() => this.scan(), 800), this.frame.addEventListener("load", this.onLoad);
 	}
 	stop() {
-		this.timer && clearInterval(this.timer), this.timer = void 0, this.frame.removeEventListener("load", this.onLoad), this.layer?.remove(), this.layer = void 0;
+		if (this.timer && clearInterval(this.timer), this.timer = void 0, this.frame.removeEventListener("load", this.onLoad), this.guarded) for (let e of Se) this.guarded.removeEventListener(e, this.guard, { capture: !0 });
+		this.guarded = void 0, this.layer?.remove(), this.layer = void 0;
 	}
 	setMarks(e) {
 		this.marks = e, this.draw();
+	}
+	attachGuard() {
+		let e = this.frame.contentWindow;
+		if (e && e !== this.guarded) {
+			for (let t of Se) e.addEventListener(t, this.guard, { capture: !0 });
+			this.guarded = e;
+		}
 	}
 	scan() {
 		try {
 			let e = this.frame.contentDocument;
 			if (!e?.body) return;
+			this.attachGuard();
 			let t = q(e, "hui-root");
 			if (!t) {
 				this.boxes = [], this.draw();

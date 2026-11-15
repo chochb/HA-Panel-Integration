@@ -73,6 +73,7 @@ export class DashboardOverlay {
   private failed = false;
   /** false = Prüfmodus: Antippen einer Karte wählt sie aus statt sie auszulösen (außer im HA-Bearbeitungsmodus). */
   interactive = false;
+  private guarded?: Window;
   selected?: string;
 
   constructor(
@@ -94,6 +95,8 @@ export class DashboardOverlay {
     if (this.timer) clearInterval(this.timer);
     this.timer = undefined;
     this.frame.removeEventListener("load", this.onLoad);
+    if (this.guarded) for (const t of GUARDED) this.guarded.removeEventListener(t, this.guard, { capture: true });
+    this.guarded = undefined;
     this.layer?.remove();
     this.layer = undefined;
   }
@@ -114,10 +117,16 @@ export class DashboardOverlay {
       });
     };
     doc.addEventListener("scroll", req, { capture: true, passive: true });
-    const win = this.frame.contentWindow;
-    win?.addEventListener("resize", req);
-    for (const t of GUARDED) win?.addEventListener(t, this.guard, { capture: true });
+    this.frame.contentWindow?.addEventListener("resize", req);
   };
+
+  /** Eingabe-Wache am aktuellen Fenster des iframes anbringen (auch wenn es schon vor start() geladen war). */
+  private attachGuard(): void {
+    const win = this.frame.contentWindow;
+    if (!win || win === this.guarded) return;
+    for (const t of GUARDED) win.addEventListener(t, this.guard, { capture: true });
+    this.guarded = win;
+  }
 
   /** Im Prüfmodus Eingaben auf Karten/Badges abfangen, bevor HA sie sieht; ein Klick wählt die Karte aus. */
   private guard = (e: Event): void => {
@@ -143,6 +152,7 @@ export class DashboardOverlay {
     try {
       const doc = this.frame.contentDocument;
       if (!doc?.body) return;
+      this.attachGuard();
       const root = first(doc, "hui-root") as (Element & { _curView?: number | string }) | undefined;
       if (!root) {
         this.boxes = [];
