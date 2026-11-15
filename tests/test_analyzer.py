@@ -76,7 +76,7 @@ def _by_where(res):
 
 def test_summary_and_levels():
     res = analyzer.analyze(CONFIG, "db-test")
-    assert res["app_version"] == "0.7"
+    assert res["app_version"] == "0.9"
     assert res["summary"]["level"] == "unsupported"
     assert res["summary"]["cards"] == 8  # 6 im Abschnitt + Bild im Pop-up + Markdown
 
@@ -110,7 +110,7 @@ def test_partial_messages_without_target():
     msgs = [x for x in _all(analyzer.analyze(CONFIG, "db-test")["tree"]) if x["level"] == "partial" and x["target"] is None]
     text = " ".join(m["message"] for m in msgs)
     assert "ios:" in text
-    assert "Rundregler" in text  # thermostat
+    assert "Rundregler" not in text  # Thermostat seit App 0.9 nativ
     assert "Analoguhr" in text
     assert "einspaltig" in text  # Unteransicht ohne Typ = masonry
 

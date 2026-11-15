@@ -1,6 +1,6 @@
 {
   "app": "HA Panel",
-  "app_version": "0.7",
+  "app_version": "0.9",
   "dashboard": {
     "keys": ["views", "title"],
     "superfluous": ["kiosk_mode"]
@@ -95,9 +95,9 @@
       }
     },
     "weather-forecast": {
-      "keys": ["entity", "name", "show_current", "show_forecast", "forecast_type", "forecast_slots", "tap_action", "hold_action", "double_tap_action"],
+      "keys": ["entity", "name", "show_current", "show_forecast", "forecast_type", "forecast_slots", "tap_action", "hold_action", "double_tap_action", "round_temperature", "secondary_info_attribute"],
       "values": {
-        "forecast_type": {"allowed": ["daily", "hourly"], "partial": ["twice_daily"], "message": "Zweimal täglich wird wie täglich beschriftet"}
+        "forecast_type": {"allowed": ["daily", "hourly", "twice_daily"]}
       }
     },
     "button": {
@@ -107,8 +107,6 @@
       "keys": ["entity", "name", "label", "icon", "show_icon", "show_name", "show_state", "tap_action", "hold_action", "double_tap_action"]
     },
     "thermostat": {
-      "card_level": "partial",
-      "card_note": "Wird als Kachel mit Zieltemperatur dargestellt, nicht als Rundregler",
       "keys": ["entity", "name", "features"],
       "superfluous": ["show_current_as_primary"]
     },
