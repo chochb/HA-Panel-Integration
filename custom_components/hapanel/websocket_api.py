@@ -26,7 +26,7 @@ def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
         ws_capabilities, ws_analyze, ws_apply, ws_backup_save, ws_backup_list, ws_backup_get,
-        ws_device_subscribe, ws_device_result, ws_devices, ws_preview,
+        ws_device_subscribe, ws_device_result, ws_devices, ws_preview, ws_device_set_dashboard,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -238,6 +238,31 @@ async def ws_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         payload["config"] = msg["config"]
     try:
         result = await get_hub(hass).async_request(msg["device_id"], payload)
+    except LookupError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    except TimeoutError:
+        connection.send_error(msg["id"], websocket_api.ERR_TIMEOUT, "Display hat nicht rechtzeitig geantwortet")
+        return
+    if result.get("error"):
+        connection.send_error(msg["id"], websocket_api.ERR_UNKNOWN_ERROR, result["error"])
+        return
+    connection.send_result(msg["id"], result)
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/set_dashboard",
+        vol.Required("device_id"): str,
+        vol.Required("url_path"): str,
+    }
+)
+@websocket_api.async_response
+async def ws_device_set_dashboard(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Dem Display ein anderes Dashboard zuweisen; die App lädt danach neu."""
+    try:
+        result = await get_hub(hass).async_request(msg["device_id"], {"type": "set_dashboard", "url_path": msg["url_path"]}, timeout=10)
     except LookupError as err:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
         return

@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { DashboardOverlay, type Mark } from "./overlay";
+import "./editor";
 
 /*
  * Panel-Builder: prüft ein Dashboard gegen die Fähigkeiten von HA Panel, zeigt es so,
@@ -159,6 +160,7 @@ class HaPanelBuilder extends LitElement {
   declare private _previewError?: string;
   declare private _previewStale: boolean;
   declare private _mode: "ha" | "schema";
+  declare private _tab: "build" | "check";
   declare private _interactive: boolean;
   declare private _haEdit: boolean;
   declare private _hover?: { where: string; x: number; y: number };
@@ -168,6 +170,7 @@ class HaPanelBuilder extends LitElement {
 
   static properties = {
     _mode: { state: true },
+    _tab: { state: true },
     _interactive: { state: true },
     _haEdit: { state: true },
     _hover: { state: true },
@@ -222,6 +225,7 @@ class HaPanelBuilder extends LitElement {
     this._previewBusy = false;
     this._previewStale = false;
     this._mode = "ha";
+    this._tab = "build";
     this._interactive = false;
     this._haEdit = false;
     this._gallery = [];
@@ -1065,17 +1069,29 @@ class HaPanelBuilder extends LitElement {
     </section>`;
   }
 
+  private _head(): TemplateResult {
+    const a = this._analysis;
+    return html`<div class="toolbar">
+      ${this.narrow ? html`<button class="icon" @click=${this._toggleMenu} title="Menü">☰</button>` : nothing}
+      <h1>Panel-Builder</h1>
+      <span class="tabs-top">
+        <button class="small ${this._tab === "build" ? "primary" : ""}" @click=${() => (this._tab = "build")}>Bauen</button>
+        <button class="small ${this._tab === "check" ? "primary" : ""}" @click=${() => (this._tab = "check")}>Prüfen</button>
+      </span>
+      ${a && this._tab === "check" ? html`<span class="ver">geprüft gegen HA Panel ${a.app_version}</span>` : nothing}
+    </div>`;
+  }
+
   protected render(): TemplateResult {
+    if (this._tab === "build")
+      return html`${this._head()}
+        <div class="content"><hapanel-editor .hass=${this.hass} .narrow=${this.narrow}></hapanel-editor></div>`;
     const a = this._analysis;
     const views = this._views();
     const v = views.find((x) => x.path[1] === this._viewIdx) ?? views[0];
     const selectedCount = this._changeCount();
     return html`
-      <div class="toolbar">
-        ${this.narrow ? html`<button class="icon" @click=${this._toggleMenu} title="Menü">☰</button>` : nothing}
-        <h1>Panel-Builder</h1>
-        ${a ? html`<span class="ver">geprüft gegen HA Panel ${a.app_version}</span>` : nothing}
-      </div>
+      ${this._head()}
       <div class="content">
         <section class="card-box">
           <div class="row">
@@ -1260,6 +1276,7 @@ class HaPanelBuilder extends LitElement {
       --superfluous: var(--disabled-color, #9e9e9e);
       --unsupported: var(--error-color, #f44336);
     }
+    .tabs-top { display: inline-flex; gap: 6px; margin-left: 12px; }
     .toolbar {
       display: flex;
       align-items: center;
