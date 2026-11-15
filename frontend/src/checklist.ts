@@ -310,15 +310,19 @@ export class HaPanelChecklist extends LitElement {
     const kindFallback = label.split(" · ")[0];
     if (!obj || typeof obj !== "object") return { name: label.split(" · ")[1] ?? kindFallback, kind: kindFallback };
     let kind: string;
-    if (r.node.kind === "badge") kind = `Badge (${obj.type ?? "entity"})`;
+    if (r.node.kind === "badge") kind = obj.type && obj.type !== "entity" ? `${obj.type[0].toUpperCase()}${obj.type.slice(1)}-Badge` : "Entität-Badge";
     else if (r.node.kind === "view") kind = "Ansicht";
     else if (obj.type === "custom:bubble-card") kind = `Bubble-${obj.card_type === "pop-up" ? "Pop-up" : obj.card_type ?? "Button"}`;
     else kind = TYPE_NAMES[obj.type] ?? String(obj.type ?? kindFallback);
     const friendly = (e: any): string | undefined => (typeof e === "string" ? this.hass?.states?.[e]?.attributes?.friendly_name ?? e : undefined);
-    const plain = (v: any): string | undefined => (typeof v === "string" && v.trim() && !v.includes("{{") ? v.trim() : undefined);
+    const plain = (v: any): string | undefined => (typeof v === "string" && v.trim() && !/{{|{%/.test(v) ? v.trim() : undefined);
+    const nav = [obj.tap_action, obj.badge_action, obj.button_action?.tap_action].find((a: any) => a?.navigation_path)?.navigation_path;
     const name =
       plain(obj.name) ?? plain(obj.heading) ?? plain(obj.primary) ?? plain(obj.title) ?? friendly(obj.entity) ??
-      (isPopup(obj) ? obj.hash : undefined) ?? plain(obj.text) ?? (typeof obj.content === "string" ? obj.content.replace(/[#*_>`]/g, "").trim().slice(0, 40) : undefined) ?? kind;
+      (isPopup(obj) ? obj.hash : undefined) ?? plain(obj.text) ??
+      (plain(obj.content) ? obj.content.replace(/[#*_>`]/g, "").trim().split("\n")[0].slice(0, 40) : undefined) ??
+      (typeof obj.content === "string" ? `${kind} (Vorlage)` : undefined) ??
+      (nav ? `→ ${nav}` : undefined) ?? kind;
     return { name, kind };
   }
 
@@ -346,7 +350,7 @@ export class HaPanelChecklist extends LitElement {
           <span class="place">${this._place(r.node.path)}</span>
           <span class="name">${name}</span>
           ${kind !== name ? html`<span class="kind">${kind}</span>` : nothing}
-          ${hidden ? html`<ha-icon class="hid" icon="mdi:eye-off-outline" title=${hidden}></ha-icon><span class="hidtxt">${hidden}</span>` : nothing}
+          ${hidden ? html`<span class="hidtxt" title=${hidden}><ha-icon class="hid" icon="mdi:eye-off-outline"></ha-icon> ausgeblendet</span>` : nothing}
         </div>
         <div class="message">${r.f.message}</div>
         ${r.f.hint ? html`<div class="hint2">Tipp: ${r.f.hint}</div>` : nothing}
@@ -428,7 +432,7 @@ export class HaPanelChecklist extends LitElement {
     .place::after { content: "›"; margin-left: 6px; }
     .kind { font-size: 11px; font-weight: 400; opacity: 0.6; border: 1px solid var(--divider-color, #444); border-radius: 6px; padding: 0 5px; }
     .hid { --mdc-icon-size: 16px; opacity: 0.7; }
-    .hidtxt { font-size: 11px; font-weight: 400; opacity: 0.6; }
+    .hidtxt { font-size: 11px; font-weight: 400; opacity: 0.65; cursor: help; display: inline-flex; align-items: center; gap: 2px; }
     .chip { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap; color: #fff; }
     .chip.err { background: var(--error-color, #f44336); }
     .chip.warn { background: var(--warning-color, #ff9800); }

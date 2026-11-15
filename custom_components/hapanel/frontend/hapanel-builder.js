@@ -730,10 +730,14 @@ var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Ee 
 			kind: r
 		};
 		let i;
-		i = e.node.kind === "badge" ? `Badge (${t.type ?? "entity"})` : e.node.kind === "view" ? "Ansicht" : t.type === "custom:bubble-card" ? `Bubble-${t.card_type === "pop-up" ? "Pop-up" : t.card_type ?? "Button"}` : Se[t.type] ?? String(t.type ?? r);
-		let a = (e) => typeof e == "string" ? this.hass?.states?.[e]?.attributes?.friendly_name ?? e : void 0, o = (e) => typeof e == "string" && e.trim() && !e.includes("{{") ? e.trim() : void 0;
+		i = e.node.kind === "badge" ? t.type && t.type !== "entity" ? `${t.type[0].toUpperCase()}${t.type.slice(1)}-Badge` : "Entität-Badge" : e.node.kind === "view" ? "Ansicht" : t.type === "custom:bubble-card" ? `Bubble-${t.card_type === "pop-up" ? "Pop-up" : t.card_type ?? "Button"}` : Se[t.type] ?? String(t.type ?? r);
+		let a = (e) => typeof e == "string" ? this.hass?.states?.[e]?.attributes?.friendly_name ?? e : void 0, o = (e) => typeof e == "string" && e.trim() && !/{{|{%/.test(e) ? e.trim() : void 0, s = [
+			t.tap_action,
+			t.badge_action,
+			t.button_action?.tap_action
+		].find((e) => e?.navigation_path)?.navigation_path;
 		return {
-			name: o(t.name) ?? o(t.heading) ?? o(t.primary) ?? o(t.title) ?? a(t.entity) ?? (Ce(t) ? t.hash : void 0) ?? o(t.text) ?? (typeof t.content == "string" ? t.content.replace(/[#*_>`]/g, "").trim().slice(0, 40) : void 0) ?? i,
+			name: o(t.name) ?? o(t.heading) ?? o(t.primary) ?? o(t.title) ?? a(t.entity) ?? (Ce(t) ? t.hash : void 0) ?? o(t.text) ?? (o(t.content) ? t.content.replace(/[#*_>`]/g, "").trim().split("\n")[0].slice(0, 40) : void 0) ?? (typeof t.content == "string" ? `${i} (Vorlage)` : void 0) ?? (s ? `→ ${s}` : void 0) ?? i,
 			kind: i
 		};
 	}
@@ -755,7 +759,7 @@ var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Ee 
           <span class="place">${this._place(e.node.path)}</span>
           <span class="name">${r}</span>
           ${i === r ? P : M`<span class="kind">${i}</span>`}
-          ${a ? M`<ha-icon class="hid" icon="mdi:eye-off-outline" title=${a}></ha-icon><span class="hidtxt">${a}</span>` : P}
+          ${a ? M`<span class="hidtxt" title=${a}><ha-icon class="hid" icon="mdi:eye-off-outline"></ha-icon> ausgeblendet</span>` : P}
         </div>
         <div class="message">${e.f.message}</div>
         ${e.f.hint ? M`<div class="hint2">Tipp: ${e.f.hint}</div>` : P}
@@ -833,7 +837,7 @@ W = Ee, W.properties = {
     .place::after { content: "›"; margin-left: 6px; }
     .kind { font-size: 11px; font-weight: 400; opacity: 0.6; border: 1px solid var(--divider-color, #444); border-radius: 6px; padding: 0 5px; }
     .hid { --mdc-icon-size: 16px; opacity: 0.7; }
-    .hidtxt { font-size: 11px; font-weight: 400; opacity: 0.6; }
+    .hidtxt { font-size: 11px; font-weight: 400; opacity: 0.65; cursor: help; display: inline-flex; align-items: center; gap: 2px; }
     .chip { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap; color: #fff; }
     .chip.err { background: var(--error-color, #f44336); }
     .chip.warn { background: var(--warning-color, #ff9800); }
