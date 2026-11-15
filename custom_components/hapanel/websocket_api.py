@@ -26,7 +26,7 @@ def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
         ws_capabilities, ws_analyze, ws_apply, ws_backup_save, ws_backup_list, ws_backup_get,
-        ws_device_subscribe, ws_device_result, ws_devices, ws_preview, ws_device_set_dashboard,
+        ws_device_subscribe, ws_device_result, ws_devices, ws_preview, ws_device_set_dashboard, ws_device_navigate,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -271,5 +271,27 @@ async def ws_device_set_dashboard(hass: HomeAssistant, connection: websocket_api
         await get_hub(hass).async_set_target(msg["device_id"], msg["url_path"])
     except LookupError as err:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    connection.send_result(msg["id"], {"ok": True})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/navigate",
+        vol.Required("device_id"): str,
+        vol.Required("path"): str,
+    }
+)
+@websocket_api.async_response
+async def ws_device_navigate(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Display auf eine Ansicht/Unteransicht/ein Pop-up (#hash) umschalten (Vergleichsansicht)."""
+    try:
+        await get_hub(hass).async_request(msg["device_id"], {"type": "navigate", "path": msg["path"]}, timeout=5)
+    except LookupError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    except TimeoutError:
+        connection.send_error(msg["id"], websocket_api.ERR_TIMEOUT, "Display hat nicht rechtzeitig geantwortet")
         return
     connection.send_result(msg["id"], {"ok": True})

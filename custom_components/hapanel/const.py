@@ -1,11 +1,11 @@
 """Konstanten der Integration HA Panel."""
 
 DOMAIN = "hapanel"
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 
 PANEL_URL_PATH = "hapanel-builder"
 PANEL_COMPONENT = "hapanel-builder"
-PANEL_TITLE = "Panel-Builder"
+PANEL_TITLE = "Wanddisplays"
 PANEL_ICON = "mdi:tablet-dashboard"
 STATIC_URL = "/hapanel_static"
 
