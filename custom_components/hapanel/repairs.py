@@ -43,7 +43,7 @@ class DashboardFixFlow(RepairsFlow):
                 return self.async_abort(reason="missing")
             caps = await get_checker(hass)._caps()  # noqa: SLF001
             analysis = analyzer.analyze(self.config, self.url_path, caps)
-            entries = problem_entries(analysis)
+            entries = problem_entries(analysis, get_checker(hass).ignored.get(self.url_path))
             opt_replace: dict[str, str] = {}
             opt_remove: dict[str, str] = {}
             for e in entries:

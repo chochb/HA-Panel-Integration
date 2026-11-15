@@ -27,6 +27,7 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (
         ws_capabilities, ws_analyze, ws_apply, ws_backup_save, ws_backup_list, ws_backup_get,
         ws_device_subscribe, ws_device_result, ws_devices, ws_preview, ws_device_set_dashboard, ws_device_navigate,
+        ws_report, ws_ignore, ws_fix,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -294,4 +295,67 @@ async def ws_device_navigate(hass: HomeAssistant, connection: websocket_api.Acti
     except TimeoutError:
         connection.send_error(msg["id"], websocket_api.ERR_TIMEOUT, "Display hat nicht rechtzeitig geantwortet")
         return
+    connection.send_result(msg["id"], {"ok": True})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/report", vol.Required("device_id"): str, vol.Optional("refresh", default=False): bool})
+@websocket_api.async_response
+async def ws_report(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Prüfergebnis eines Displays (Prüfliste) inkl. ignorierter Befunde."""
+    from .checker import dashboard_title, get_checker
+
+    checker = get_checker(hass)
+    res = checker.results.get(msg["device_id"])
+    if res is None or msg["refresh"]:
+        res = await checker.async_check(msg["device_id"])
+    if res is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Display unbekannt")
+        return
+    url = res.get("dashboard") or ""
+    connection.send_result(msg["id"], {
+        "dashboard": url,
+        "title": dashboard_title(hass, url) if url else "",
+        "checked": res.get("checked"),
+        "error": res.get("error"),
+        "analysis": res.get("analysis"),
+        "ignored": sorted(checker.ignored.get(url, set())),
+    })
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {vol.Required("type"): "hapanel/ignore", vol.Required("url_path"): str, vol.Required("keys"): [str], vol.Optional("ignored", default=True): bool}
+)
+@websocket_api.async_response
+async def ws_ignore(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Befunde ignorieren bzw. wieder anzeigen."""
+    from .checker import get_checker
+
+    await get_checker(hass).async_set_ignored(msg["url_path"], msg["keys"], msg["ignored"])
+    connection.send_result(msg["id"], {"ok": True})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/fix",
+        vol.Required("url_path"): str,
+        vol.Optional("remove", default=[]): [[vol.Any(str, int)]],
+        vol.Optional("replace", default=[]): [{vol.Required("path"): [vol.Any(str, int)], vol.Required("card"): dict}],
+    }
+)
+@websocket_api.async_response
+async def ws_fix(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Karten ersetzen/entfernen: Sicherung anlegen, Dashboard speichern (löst Neuprüfung aus)."""
+    from .checker import async_load_dashboard, dashboard_title, lovelace_dashboards
+
+    url = msg["url_path"]
+    config = await async_load_dashboard(hass, url)
+    if config is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Dashboard gibt es nicht")
+        return
+    await async_save_backup(hass, url, config, dashboard_title(hass, url), "vor Änderung aus der Prüfliste")
+    cleaned = analyzer.apply_removals(config, msg["remove"], msg["replace"])
+    await lovelace_dashboards(hass)[url].async_save(cleaned)
     connection.send_result(msg["id"], {"ok": True})

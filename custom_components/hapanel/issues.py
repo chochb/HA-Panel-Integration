@@ -20,12 +20,18 @@ LEVEL_TEXT = {"unsupported": "geht nicht", "partial": "teilweise", "superfluous"
 MAX_LINES = 40
 
 
-def problem_entries(analysis: dict[str, Any]) -> list[dict[str, Any]]:
-    """Knoten mit eigenen Befunden (geht nicht / teilweise), in Dashboard-Reihenfolge."""
+def finding_key(f: dict[str, Any]) -> str:
+    """Stabile Kennung eines Befunds (für „Ignorieren“)."""
+    return f"{f['where']}|{f['message']}"
+
+
+def problem_entries(analysis: dict[str, Any], ignored: set[str] | None = None, levels: tuple[str, ...] = PROBLEM_LEVELS) -> list[dict[str, Any]]:
+    """Knoten mit eigenen, nicht ignorierten Befunden der gewünschten Stufen, in Dashboard-Reihenfolge."""
     out: list[dict[str, Any]] = []
+    ign = ignored or set()
 
     def walk(node: dict[str, Any]) -> None:
-        own = [f for f in node["findings"] if f["level"] in PROBLEM_LEVELS]
+        own = [f for f in node["findings"] if f["level"] in levels and finding_key(f) not in ign]
         if own:
             out.append({"node": node, "findings": own})
         for child in node["children"]:
@@ -52,7 +58,13 @@ def _fingerprint(entries: list[dict[str, Any]]) -> str:
 
 
 @callback
-def async_sync(hass: HomeAssistant, results: dict[str, dict[str, Any]], devices: dict[str, dict[str, Any]], titles: dict[str, str]) -> None:
+def async_sync(
+    hass: HomeAssistant,
+    results: dict[str, dict[str, Any]],
+    devices: dict[str, dict[str, Any]],
+    titles: dict[str, str],
+    ignored: dict[str, set[str]],
+) -> None:
     """Reparaturen an die aktuellen Prüfergebnisse angleichen."""
     wanted: dict[str, dict[str, Any]] = {}
     for dev_id, res in results.items():
@@ -60,7 +72,7 @@ def async_sync(hass: HomeAssistant, results: dict[str, dict[str, Any]], devices:
         url = res.get("dashboard")
         if not analysis or not url:
             continue
-        entries = problem_entries(analysis)
+        entries = problem_entries(analysis, ignored.get(url))
         name = (devices.get(dev_id, {}).get("name") or dev_id).split(" · ")[0]
         if not entries:
             continue

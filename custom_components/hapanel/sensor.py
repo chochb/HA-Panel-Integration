@@ -8,6 +8,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .checker import get_checker
+from .issues import problem_entries
 from .entity import DisplayEntity, async_setup_display_platform
 
 
@@ -30,24 +31,28 @@ class Problems(DisplayEntity, SensorEntity):
     def available(self) -> bool:
         return "analysis" in self._result
 
-    @property
-    def native_value(self) -> int | None:
+    def _open(self) -> list[dict]:
         a = self._result.get("analysis")
         if not a:
+            return []
+        return problem_entries(a, get_checker(self.hass).ignored.get(self._result.get("dashboard")))
+
+    @property
+    def native_value(self) -> int | None:
+        if not self._result.get("analysis"):
             return None
-        by = a["summary"]["cards_by_level"]
-        return int(by.get("unsupported", 0)) + int(by.get("partial", 0))
+        return len(self._open())
 
     @property
     def extra_state_attributes(self) -> dict:
         r = self._result
         a = r.get("analysis") or {}
-        by = (a.get("summary") or {}).get("cards_by_level", {})
+        levels = [f["level"] for e in self._open() for f in e["findings"]]
         return {
             "dashboard": r.get("dashboard"),
-            "geht_nicht": by.get("unsupported", 0),
-            "teilweise": by.get("partial", 0),
-            "ueberfluessig": by.get("superfluous", 0),
+            "fehler_anzahl": levels.count("unsupported"),
+            "warnungen": levels.count("partial"),
+            "ignoriert": len(get_checker(self.hass).ignored.get(r.get("dashboard") or "", ())),
             "karten": (a.get("summary") or {}).get("cards", 0),
             "geprueft_gegen": a.get("app_version"),
             "geprueft": r.get("checked"),

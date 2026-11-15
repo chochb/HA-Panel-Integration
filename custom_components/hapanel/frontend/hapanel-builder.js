@@ -253,34 +253,34 @@ var v = class extends HTMLElement {
 };
 v.elementStyles = [], v.shadowRootOptions = { mode: "open" }, v[m("elementProperties")] = /* @__PURE__ */ new Map(), v[m("finalized")] = /* @__PURE__ */ new Map(), ie?.({ ReactiveElement: v }), (f.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var y = globalThis, b = (e) => e, x = y.trustedTypes, S = x ? x.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, C = "$lit$", w = `lit$${Math.random().toFixed(9).slice(2)}$`, T = "?" + w, ae = `<${T}>`, E = document, D = () => E.createComment(""), O = (e) => e === null || typeof e != "object" && typeof e != "function", k = Array.isArray, oe = (e) => k(e) || typeof e?.[Symbol.iterator] == "function", A = "[ 	\n\f\r]", j = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, M = /-->/g, N = />/g, P = RegExp(`>|${A}(?:([^\\s"'>=/]+)(${A}*=${A}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), F = /'/g, I = /"/g, L = /^(?:script|style|textarea|title)$/i, R = ((e) => (t, ...n) => ({
+var y = globalThis, b = (e) => e, x = y.trustedTypes, S = x ? x.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, C = "$lit$", w = `lit$${Math.random().toFixed(9).slice(2)}$`, T = "?" + w, ae = `<${T}>`, E = document, D = () => E.createComment(""), O = (e) => e === null || typeof e != "object" && typeof e != "function", k = Array.isArray, oe = (e) => k(e) || typeof e?.[Symbol.iterator] == "function", A = "[ 	\n\f\r]", j = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, M = /-->/g, se = />/g, N = RegExp(`>|${A}(?:([^\\s"'>=/]+)(${A}*=${A}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ce = /'/g, le = /"/g, P = /^(?:script|style|textarea|title)$/i, F = ((e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}))(1), z = Symbol.for("lit-noChange"), B = Symbol.for("lit-nothing"), V = /* @__PURE__ */ new WeakMap(), H = E.createTreeWalker(E, 129);
-function U(e, t) {
+}))(1), I = Symbol.for("lit-noChange"), L = Symbol.for("lit-nothing"), R = /* @__PURE__ */ new WeakMap(), z = E.createTreeWalker(E, 129);
+function B(e, t) {
 	if (!k(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
 	return S === void 0 ? t : S.createHTML(t);
 }
-var se = (e, t) => {
+var ue = (e, t) => {
 	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = j;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === j ? c[1] === "!--" ? o = M : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = P) : (L.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = P) : o = N : o === P ? c[0] === ">" ? (o = i ?? j, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? P : c[3] === "\"" ? I : F) : o === I || o === F ? o = P : o === M || o === N ? o = j : (o = P, i = void 0);
-		let d = o === P && e[t + 1].startsWith("/>") ? " " : "";
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === j ? c[1] === "!--" ? o = M : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = N) : (P.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = N) : o = se : o === N ? c[0] === ">" ? (o = i ?? j, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? N : c[3] === "\"" ? le : ce) : o === le || o === ce ? o = N : o === M || o === se ? o = j : (o = N, i = void 0);
+		let d = o === N && e[t + 1].startsWith("/>") ? " " : "";
 		a += o === j ? n + ae : l >= 0 ? (r.push(s), n.slice(0, l) + C + n.slice(l) + w + d) : n + w + (l === -2 ? t : d);
 	}
-	return [U(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, W = class e {
+	return [B(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, V = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = se(t, n);
-		if (this.el = e.createElement(l, r), H.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = ue(t, n);
+		if (this.el = e.createElement(l, r), z.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = H.nextNode()) !== null && c.length < s;) {
+		for (; (i = z.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
 				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(C)) {
 					let t = u[o++], n = i.getAttribute(e).split(w), r = /([.?@])?(.*)/.exec(t);
@@ -289,17 +289,17 @@ var se = (e, t) => {
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? le : r[1] === "?" ? ue : r[1] === "@" ? de : q
+						ctor: r[1] === "." ? fe : r[1] === "?" ? pe : r[1] === "@" ? me : W
 					}), i.removeAttribute(e);
 				} else e.startsWith(w) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (L.test(i.tagName)) {
+				if (P.test(i.tagName)) {
 					let e = i.textContent.split(w), t = e.length - 1;
 					if (t > 0) {
 						i.textContent = x ? x.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], D()), H.nextNode(), c.push({
+						for (let n = 0; n < t; n++) i.append(e[n], D()), z.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
@@ -327,12 +327,12 @@ var se = (e, t) => {
 		return n.innerHTML = e, n;
 	}
 };
-function G(e, t, n = e, r) {
-	if (t === z) return t;
+function H(e, t, n = e, r) {
+	if (t === I) return t;
 	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = O(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = G(e, i._$AS(e, t.values), i, r)), t;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = H(e, i._$AS(e, t.values), i, r)), t;
 }
-var ce = class {
+var de = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -344,27 +344,27 @@ var ce = class {
 	}
 	u(e) {
 		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? E).importNode(t, !0);
-		H.currentNode = r;
-		let i = H.nextNode(), a = 0, o = 0, s = n[0];
+		z.currentNode = r;
+		let i = z.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new K(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new fe(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new U(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new he(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = H.nextNode(), a++);
+			a !== s?.index && (i = z.nextNode(), a++);
 		}
-		return H.currentNode = E, r;
+		return z.currentNode = E, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, K = class e {
+}, U = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = B, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = L, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -377,7 +377,7 @@ var ce = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = G(this, e, t), O(e) ? e === B || e == null || e === "" ? (this._$AH !== B && this._$AR(), this._$AH = B) : e !== this._$AH && e !== z && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? oe(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = H(this, e, t), O(e) ? e === L || e == null || e === "" ? (this._$AH !== L && this._$AR(), this._$AH = L) : e !== this._$AH && e !== I && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? oe(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,19 +386,19 @@ var ce = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== B && O(this._$AH) ? this._$AA.nextSibling.data = e : this.T(E.createTextNode(e)), this._$AH = e;
+		this._$AH !== L && O(this._$AH) ? this._$AA.nextSibling.data = e : this.T(E.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = W.createElement(U(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = V.createElement(B(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new ce(r, this), n = e.u(this.options);
+			let e = new de(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = V.get(e.strings);
-		return t === void 0 && V.set(e.strings, t = new W(e)), t;
+		let t = R.get(e.strings);
+		return t === void 0 && R.set(e.strings, t = new V(e)), t;
 	}
 	k(t) {
 		k(this._$AH) || (this._$AH = [], this._$AR());
@@ -415,7 +415,7 @@ var ce = class {
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, q = class {
+}, W = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -423,47 +423,47 @@ var ce = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = B, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = B;
+		this.type = 1, this._$AH = L, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = L;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = G(this, e, t, 0), a = !O(e) || e !== this._$AH && e !== z, a && (this._$AH = e);
+		if (i === void 0) e = H(this, e, t, 0), a = !O(e) || e !== this._$AH && e !== I, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = G(this, r[n + o], t, o), s === z && (s = this._$AH[o]), a ||= !O(s) || s !== this._$AH[o], s === B ? e = B : e !== B && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = H(this, r[n + o], t, o), s === I && (s = this._$AH[o]), a ||= !O(s) || s !== this._$AH[o], s === L ? e = L : e !== L && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === B ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === L ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, le = class extends q {
+}, fe = class extends W {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === B ? void 0 : e;
+		this.element[this.name] = e === L ? void 0 : e;
 	}
-}, ue = class extends q {
+}, pe = class extends W {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== B);
+		this.element.toggleAttribute(this.name, !!e && e !== L);
 	}
-}, de = class extends q {
+}, me = class extends W {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = G(this, e, t, 0) ?? B) === z) return;
-		let n = this._$AH, r = e === B && n !== B || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== B && (n === B || r);
+		if ((e = H(this, e, t, 0) ?? L) === I) return;
+		let n = this._$AH, r = e === L && n !== L || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== L && (n === L || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, fe = class {
+}, he = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,18 +471,18 @@ var ce = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		G(this, e);
+		H(this, e);
 	}
-}, pe = y.litHtmlPolyfillSupport;
-pe?.(W, K), (y.litHtmlVersions ??= []).push("3.3.3");
-var me = (e, t, n) => {
+}, ge = y.litHtmlPolyfillSupport;
+ge?.(V, U), (y.litHtmlVersions ??= []).push("3.3.3");
+var _e = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new K(t.insertBefore(D(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new U(t.insertBefore(D(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, J = globalThis, Y = class extends v {
+}, G = globalThis, K = class extends v {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -492,7 +492,7 @@ var me = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = me(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = _e(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -501,27 +501,250 @@ var me = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return z;
+		return I;
 	}
 };
-Y._$litElement$ = !0, Y.finalized = !0, J.litElementHydrateSupport?.({ LitElement: Y });
-var he = J.litElementPolyfillSupport;
-he?.({ LitElement: Y }), (J.litElementVersions ??= []).push("4.2.2");
+K._$litElement$ = !0, K.finalized = !0, G.litElementHydrateSupport?.({ LitElement: K });
+var ve = G.litElementPolyfillSupport;
+ve?.({ LitElement: K }), (G.litElementVersions ??= []).push("4.2.2");
+// src/checklist.ts
+var q, J = {
+	unsupported: {
+		text: "Fehler",
+		cls: "err",
+		order: 0
+	},
+	partial: {
+		text: "Warnung",
+		cls: "warn",
+		order: 1
+	},
+	superfluous: {
+		text: "Hinweis",
+		cls: "info",
+		order: 2
+	},
+	ok: {
+		text: "ok",
+		cls: "ok",
+		order: 3
+	}
+}, Y = (e) => `${e.where}|${e.message}`, X = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), ye = class extends K {
+	constructor() {
+		super(), this.deviceId = "", this._choice = {}, this._busy = !1, this._showInfo = !0, this._showIgnored = !1;
+	}
+	connectedCallback() {
+		super.connectedCallback(), this._subscribe();
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback(), this._unsub?.(), this._unsub = void 0;
+	}
+	updated(e) {
+		e.has("deviceId") && this.deviceId && this.hass && (this._choice = {}, this._load()), e.has("hass") && !this._unsub && this._subscribe();
+	}
+	async _subscribe() {
+		if (this.hass && !this._unsub) try {
+			this._unsub = await this.hass.connection.subscribeEvents((e) => {
+				e?.data?.url_path && e.data.url_path === this._report?.dashboard && (this._timer && clearTimeout(this._timer), this._timer = window.setTimeout(() => void this._load(), 1200));
+			}, "lovelace_updated");
+		} catch {}
+	}
+	async _load(e = !1) {
+		try {
+			this._report = await this.hass.callWS({
+				type: "hapanel/report",
+				device_id: this.deviceId,
+				refresh: e
+			});
+		} catch (e) {
+			this._msg = {
+				kind: "error",
+				text: `Prüfliste konnte nicht geladen werden: ${X(e)}`
+			};
+		}
+	}
+	_rows() {
+		let e = [], t = this._report?.analysis?.tree;
+		if (!t) return e;
+		let n = (t, r) => {
+			for (let n of t.findings) n.level !== "ok" && e.push({
+				view: r,
+				node: t,
+				f: n,
+				key: Y(n)
+			});
+			t.children.forEach((e) => n(e, r));
+		};
+		for (let n of t.findings) n.level !== "ok" && e.push({
+			view: "Dashboard",
+			node: t,
+			f: n,
+			key: Y(n)
+		});
+		return t.children.forEach((e) => n(e, e.label)), e;
+	}
+	_actions(e) {
+		let t = [["", "– keine –"]];
+		return e.target && e.replacement && t.push(["replace", "Als Kachel darstellen"]), e.target && t.push(["remove", "Entfernen"]), t.push(["ignore", "Ignorieren"]), t;
+	}
+	_pending() {
+		return this._rows().filter((e) => this._choice[e.key]);
+	}
+	async _apply() {
+		let e = this._report, t = this._pending();
+		if (!e || !t.length) return;
+		let n = t.filter((e) => this._choice[e.key] === "replace" || this._choice[e.key] === "remove");
+		if (!n.length || confirm(`${n.length} Änderung(en) am Dashboard „${e.title}“ speichern?\nVorher wird eine Sicherung angelegt.`)) {
+			this._busy = !0;
+			try {
+				let r = t.filter((e) => this._choice[e.key] === "ignore").map((e) => e.key);
+				r.length && await this.hass.callWS({
+					type: "hapanel/ignore",
+					url_path: e.dashboard,
+					keys: r,
+					ignored: !0
+				}), n.length && await this.hass.callWS({
+					type: "hapanel/fix",
+					url_path: e.dashboard,
+					remove: n.filter((e) => this._choice[e.key] === "remove").map((e) => e.f.target),
+					replace: n.filter((e) => this._choice[e.key] === "replace").map((e) => ({
+						path: e.f.target,
+						card: e.f.replacement
+					}))
+				}), this._choice = {}, this._msg = {
+					kind: "ok",
+					text: `${t.length} Aktion(en) ausgeführt${n.length ? " (Sicherung angelegt)" : ""}.`
+				}, await this._load(!0);
+			} catch (e) {
+				this._msg = {
+					kind: "error",
+					text: `Anwenden fehlgeschlagen: ${X(e)}`
+				};
+			} finally {
+				this._busy = !1;
+			}
+		}
+	}
+	async _unignore(e) {
+		let t = this._report;
+		if (t) try {
+			await this.hass.callWS({
+				type: "hapanel/ignore",
+				url_path: t.dashboard,
+				keys: e,
+				ignored: !1
+			}), await this._load(!0);
+		} catch (e) {
+			this._msg = {
+				kind: "error",
+				text: X(e)
+			};
+		}
+	}
+	_row(e, t) {
+		let n = J[e.f.level];
+		return F`<div class="row ${n.cls} ${t ? "ignored" : ""}">
+      <span class="chip ${n.cls}">${n.text}</span>
+      <div class="txt">
+        <div class="lbl">${e.node.label}</div>
+        <div class="message">${e.f.message}</div>
+      </div>
+      ${t ? F`<button class="small" @click=${() => this._unignore([e.key])}>Wieder anzeigen</button>` : F`<select
+            .value=${this._choice[e.key] ?? ""}
+            @change=${(t) => this._choice = {
+			...this._choice,
+			[e.key]: t.target.value
+		}}
+          >
+            ${this._actions(e.f).map(([t, n]) => F`<option value=${t} ?selected=${(this._choice[e.key] ?? "") === t}>${n}</option>`)}
+          </select>`}
+    </div>`;
+	}
+	render() {
+		let e = this._report;
+		if (!e) return F`<div class="hint">Lädt …</div>`;
+		if (e.error) return F`<div class="msg error">${e.error}</div>`;
+		let t = new Set(e.ignored), n = this._rows().sort((e, t) => J[e.f.level].order - J[t.f.level].order), r = n.filter((e) => !t.has(e.key) && (this._showInfo || e.f.level !== "superfluous")), i = n.filter((e) => t.has(e.key)), a = (e) => n.filter((n) => !t.has(n.key) && n.f.level === e).length, o = [...new Set(r.map((e) => e.view))], s = this._pending().length;
+		return F`
+      <div class="head">
+        <span class="chip err">${a("unsupported")} Fehler</span>
+        <span class="chip warn">${a("partial")} Warnungen</span>
+        <span class="chip info">${a("superfluous")} Hinweise</span>
+        <span class="meta">„${e.title}“ · geprüft gegen HA Panel ${e.analysis?.app_version} · ${e.checked ? new Date(e.checked).toLocaleString() : ""}</span>
+        <span class="spacer"></span>
+        <label><input type="checkbox" .checked=${this._showInfo} @change=${(e) => this._showInfo = e.target.checked} /> Hinweise zeigen</label>
+        <button class="small" ?disabled=${this._busy} @click=${() => this._load(!0)}>Neu prüfen</button>
+        <button class="primary" ?disabled=${this._busy || !s} @click=${this._apply}>${s ? `${s} Aktion(en) anwenden` : "Anwenden"}</button>
+      </div>
+      ${this._msg ? F`<div class="msg ${this._msg.kind}" @click=${() => this._msg = void 0}>${this._msg.text}</div>` : L}
+      ${r.length ? o.map((e) => F`<section class="group">
+              <h3>${e}</h3>
+              ${r.filter((t) => t.view === e).map((e) => this._row(e, !1))}
+            </section>`) : F`<div class="msg ok">Keine offenen Befunde.</div>`}
+      ${i.length ? F`<section class="group">
+            <h3 class="toggle" @click=${() => this._showIgnored = !this._showIgnored}>${this._showIgnored ? "▾" : "▸"} Ignoriert (${i.length})</h3>
+            ${this._showIgnored ? F`${i.map((e) => this._row(e, !0))}
+                  <button class="small" @click=${() => this._unignore(i.map((e) => e.key))}>Alle wieder anzeigen</button>` : L}
+          </section>` : L}
+    `;
+	}
+};
+q = ye, q.properties = {
+	hass: { attribute: !1 },
+	deviceId: { type: String },
+	_report: { state: !0 },
+	_choice: { state: !0 },
+	_busy: { state: !0 },
+	_msg: { state: !0 },
+	_showInfo: { state: !0 },
+	_showIgnored: { state: !0 }
+}, q.styles = o`
+    :host { display: block; max-width: 1000px; }
+    .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; position: sticky; top: 0; z-index: 1;
+      background: var(--primary-background-color); padding: 6px 0; }
+    .meta { opacity: 0.7; font-size: 12px; }
+    .spacer { flex: 1; }
+    .group { margin: 12px 0; }
+    h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; opacity: 0.85; }
+    h3.toggle { cursor: pointer; }
+    .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; margin-bottom: 6px;
+      background: var(--card-background-color, #1c1c1c); border: 1px solid var(--divider-color, #333); }
+    .row.ignored { opacity: 0.55; }
+    .txt { flex: 1; min-width: 0; }
+    .lbl { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .message { font-size: 12px; opacity: 0.85; }
+    .chip { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap; color: #fff; }
+    .chip.err { background: var(--error-color, #f44336); }
+    .chip.warn { background: var(--warning-color, #ff9800); }
+    .chip.info { background: var(--disabled-color, #757575); }
+    .hint { opacity: 0.7; font-size: 13px; padding: 12px 0; }
+    .msg { padding: 8px 10px; border-radius: 8px; margin: 6px 0; cursor: pointer; font-size: 13px; }
+    .msg.error { background: rgba(244, 67, 54, 0.18); }
+    .msg.ok { background: rgba(76, 175, 80, 0.18); }
+    button, select {
+      font: inherit; font-size: 13px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
+      border: 1px solid var(--divider-color, #444); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+    }
+    button:disabled { opacity: 0.45; cursor: default; }
+    button.primary { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
+    button.small { padding: 4px 8px; font-size: 12px; }
+    label { font-size: 13px; }
+  `, customElements.get("hapanel-checklist") || customElements.define("hapanel-checklist", ye);
 // src/hapanel-builder.ts
-var X, ge = "\n  .header, .toolbar { display: none !important; }\n  #view, hui-view-container { padding-top: 0 !important; margin-top: 0 !important; }\n  :host { --header-height: 0px !important; }\n", Z = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e));
-function Q(e, t, n = 0) {
+var Z, be = "\n  .header, .toolbar { display: none !important; }\n  #view, hui-view-container { padding-top: 0 !important; margin-top: 0 !important; }\n  :host { --header-height: 0px !important; }\n", Q = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e));
+function xe(e, t, n = 0) {
 	if (n > 30 || !e) return;
 	let r = [];
 	e.shadowRoot && r.push(e.shadowRoot), r.push(...Array.from(e.children ?? []));
 	for (let e of r) {
 		if (e.localName === t) return e;
-		let r = Q(e, t, n + 1);
+		let r = xe(e, t, n + 1);
 		if (r) return r;
 	}
 }
-var $ = class extends Y {
+var $ = class extends K {
 	constructor() {
-		super(), this._started = !1, this._shotAgain = !1, this._devices = [], this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "";
+		super(), this._started = !1, this._shotAgain = !1, this._devices = [], this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._tab = "compare";
 	}
 	updated() {
 		this.hass && !this._started && (this._started = !0, this._init());
@@ -542,7 +765,7 @@ var $ = class extends Y {
 			let t = this._devices.find((t) => t.device_id === e) ?? this._devices.find((e) => e.online) ?? this._devices[0];
 			t && this._select(t.device_id);
 		} catch (e) {
-			this._err = `Displays konnten nicht geladen werden: ${Z(e)}`;
+			this._err = `Displays konnten nicht geladen werden: ${Q(e)}`;
 		}
 	}
 	_dev() {
@@ -557,6 +780,9 @@ var $ = class extends Y {
 			localStorage.setItem("hapanel-compare-device", e);
 		} catch {}
 		this._shot = void 0, this._err = void 0, this._loc = "", this._home(), this._scheduleShot(300);
+	}
+	_setTab(e) {
+		this._tab = e, e === "compare" && (this._loc = "", this._hooked = void 0, this._home(), this._scheduleShot(300));
 	}
 	_home() {
 		let e = this._dash(this._dev());
@@ -586,10 +812,10 @@ var $ = class extends Y {
 		try {
 			let t = e.contentDocument;
 			if (!t) return;
-			let n = Q(t, "hui-root")?.shadowRoot;
+			let n = xe(t, "hui-root")?.shadowRoot;
 			if (n && !n.getElementById("hapanel-kiosk")) {
 				let e = t.createElement("style");
-				e.id = "hapanel-kiosk", e.textContent = ge, n.appendChild(e);
+				e.id = "hapanel-kiosk", e.textContent = be, n.appendChild(e);
 			}
 		} catch {}
 	}
@@ -603,7 +829,7 @@ var $ = class extends Y {
 				path: e
 			}), this._scheduleShot(700);
 		} catch (e) {
-			this._err = `Display konnte nicht umschalten: ${Z(e)}`, this._scheduleShot(300);
+			this._err = `Display konnte nicht umschalten: ${Q(e)}`, this._scheduleShot(300);
 		}
 	}
 	_scheduleShot(e) {
@@ -630,7 +856,7 @@ var $ = class extends Y {
 						at: Date.now()
 					};
 				} catch (e) {
-					this._err = `Screenshot fehlgeschlagen: ${Z(e)}`;
+					this._err = `Screenshot fehlgeschlagen: ${Q(e)}`;
 				} finally {
 					this._busy = !1, this._shotAgain && (this._shotAgain = !1, this._scheduleShot(200));
 				}
@@ -647,44 +873,47 @@ var $ = class extends Y {
 	}
 	render() {
 		let e = this._dev(), t = e ? this._size(e) : void 0;
-		return R`
+		return F`
       <div class="toolbar">
-        ${this.narrow ? R`<button class="menu" title="Menü" @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", {
+        ${this.narrow ? F`<button class="menu" title="Menü" @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", {
 			bubbles: !0,
 			composed: !0
-		}))}>☰</button>` : B}
+		}))}>☰</button>` : L}
         <h1>Wanddisplays</h1>
         <select @change=${(e) => this._select(e.target.value)}>
-          ${this._devices.map((e) => R`<option value=${e.device_id} ?selected=${e.device_id === this._deviceId}>${e.online ? "●" : "○"} ${e.name.split(" · ")[0]}</option>`)}
+          ${this._devices.map((e) => F`<option value=${e.device_id} ?selected=${e.device_id === this._deviceId}>${e.online ? "●" : "○"} ${e.name.split(" · ")[0]}</option>`)}
         </select>
-        ${e ? R`<span class="meta">${this._dash(e) || "kein Dashboard"} · App ${e.app_version}</span>` : B}
+        ${e ? F`<span class="meta">${this._dash(e) || "kein Dashboard"} · App ${e.app_version}</span>` : L}
+        <span class="tabs">
+          <button class=${this._tab === "compare" ? "on" : ""} @click=${() => this._setTab("compare")}>Vergleich</button>
+          <button class=${this._tab === "check" ? "on" : ""} @click=${() => this._setTab("check")}>Prüfliste</button>
+        </span>
         <span class="spacer"></span>
-        <label><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> Display mitschalten</label>
-        <button ?disabled=${!e || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>
-        <a class="link" href="/config/repairs">Prüfliste (Reparaturen)</a>
+        ${this._tab === "compare" ? F`<label><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> Display mitschalten</label>
+              <button ?disabled=${!e || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>` : L}
       </div>
-      ${this._err ? R`<div class="msg" @click=${() => this._err = void 0}>${this._err}</div>` : B}
-      ${e ? this._dash(e) ? R`<div class="pair">
+      ${this._err ? F`<div class="msg" @click=${() => this._err = void 0}>${this._err}</div>` : L}
+      ${e && this._tab === "check" ? F`<hapanel-checklist .hass=${this.hass} .deviceId=${e.device_id}></hapanel-checklist>` : e ? this._dash(e) ? F`<div class="pair">
               <div class="col">
                 <div class="cap">
                   HA-Dashboard
-                  ${this._outside ? R`<button class="back" @click=${() => this._home()}>← Zurück zum Dashboard</button>` : B}
+                  ${this._outside ? F`<button class="back" @click=${() => this._home()}>← Zurück zum Dashboard</button>` : L}
                 </div>
                 <div class="box" style="width:${t.w * t.s}px;height:${t.h * t.s}px">
                   <iframe src=${this._src} style="width:${t.w}px;height:${t.h}px;transform:scale(${t.s})" title="HA-Dashboard"></iframe>
                 </div>
               </div>
               <div class="col">
-                <div class="cap">Display ${this._shot ? R`<span class="age">${new Date(this._shot.at).toLocaleTimeString()}</span>` : B}</div>
+                <div class="cap">Display ${this._shot ? F`<span class="age">${new Date(this._shot.at).toLocaleTimeString()}</span>` : L}</div>
                 <div class="box shot" style="width:${t.w * t.s}px;height:${t.h * t.s}px">
-                  ${this._shot ? R`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt="Screenshot vom Display" />` : R`<div class="hint">Noch kein Screenshot.</div>`}
+                  ${this._shot ? F`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt="Screenshot vom Display" />` : F`<div class="hint">Noch kein Screenshot.</div>`}
                 </div>
               </div>
-            </div>` : R`<div class="hint">Dem Display ist kein Dashboard zugewiesen (Gerät → Auswahl „Dashboard“).</div>` : R`<div class="hint">Noch kein Display angemeldet.</div>`}
+            </div>` : F`<div class="hint">Dem Display ist kein Dashboard zugewiesen (Gerät → Auswahl „Dashboard“).</div>` : F`<div class="hint">Noch kein Display angemeldet.</div>`}
     `;
 	}
 };
-X = $, X.properties = {
+Z = $, Z.properties = {
 	hass: { attribute: !1 },
 	narrow: { type: Boolean },
 	_devices: { state: !0 },
@@ -695,8 +924,9 @@ X = $, X.properties = {
 	_shot: { state: !0 },
 	_busy: { state: !0 },
 	_err: { state: !0 },
-	_loc: { state: !0 }
-}, X.styles = o`
+	_loc: { state: !0 },
+	_tab: { state: !0 }
+}, Z.styles = o`
     :host {
       display: block; min-height: 100vh; box-sizing: border-box; padding: 0 16px 16px;
       background: var(--primary-background-color); color: var(--primary-text-color);
@@ -715,7 +945,8 @@ X = $, X.properties = {
     .shot img.busy { opacity: 0.6; }
     .hint { opacity: 0.7; font-size: 13px; padding: 12px; }
     .msg { padding: 8px 10px; border-radius: 8px; margin: 6px 0; background: rgba(244, 67, 54, 0.18); cursor: pointer; font-size: 13px; }
-    .link { color: var(--primary-color); font-size: 13px; }
+    .tabs { display: inline-flex; gap: 4px; margin-left: 8px; }
+    .tabs button.on { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
     button, select {
       font: inherit; font-size: 13px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
       border: 1px solid var(--divider-color, #444); border-radius: 8px; padding: 6px 10px; cursor: pointer;

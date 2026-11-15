@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing, type TemplateResult } from "lit";
+import "./checklist";
 
 /*
  * Wanddisplay-Vergleich: das zugewiesene HA-Dashboard (ohne HA-Kopfleiste, in Displaygröße) neben einem
@@ -64,6 +65,7 @@ export class HaPanelCompare extends LitElement {
   declare private _busy: boolean;
   declare private _err?: string;
   declare private _loc: string;
+  declare private _tab: "compare" | "check";
 
   static properties = {
     hass: { attribute: false },
@@ -77,6 +79,7 @@ export class HaPanelCompare extends LitElement {
     _busy: { state: true },
     _err: { state: true },
     _loc: { state: true },
+    _tab: { state: true },
   };
 
   private _started = false;
@@ -94,6 +97,7 @@ export class HaPanelCompare extends LitElement {
     this._sync = true;
     this._busy = false;
     this._loc = "";
+    this._tab = "compare";
   }
 
   protected updated(): void {
@@ -151,6 +155,16 @@ export class HaPanelCompare extends LitElement {
     this._loc = "";
     this._home();
     this._scheduleShot(300);
+  }
+
+  private _setTab(t: "compare" | "check"): void {
+    this._tab = t;
+    if (t === "compare") {
+      this._loc = "";
+      this._hooked = undefined;
+      this._home();
+      this._scheduleShot(300);
+    }
   }
 
   private _home(): void {
@@ -272,13 +286,20 @@ export class HaPanelCompare extends LitElement {
           ${this._devices.map((d) => html`<option value=${d.device_id} ?selected=${d.device_id === this._deviceId}>${d.online ? "●" : "○"} ${d.name.split(" · ")[0]}</option>`)}
         </select>
         ${dev ? html`<span class="meta">${this._dash(dev) || "kein Dashboard"} · App ${dev.app_version}</span>` : nothing}
+        <span class="tabs">
+          <button class=${this._tab === "compare" ? "on" : ""} @click=${() => this._setTab("compare")}>Vergleich</button>
+          <button class=${this._tab === "check" ? "on" : ""} @click=${() => this._setTab("check")}>Prüfliste</button>
+        </span>
         <span class="spacer"></span>
-        <label><input type="checkbox" .checked=${this._sync} @change=${(e: Event) => (this._sync = (e.target as HTMLInputElement).checked)} /> Display mitschalten</label>
-        <button ?disabled=${!dev || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>
-        <a class="link" href="/config/repairs">Prüfliste (Reparaturen)</a>
+        ${this._tab === "compare"
+          ? html`<label><input type="checkbox" .checked=${this._sync} @change=${(e: Event) => (this._sync = (e.target as HTMLInputElement).checked)} /> Display mitschalten</label>
+              <button ?disabled=${!dev || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>`
+          : nothing}
       </div>
       ${this._err ? html`<div class="msg" @click=${() => (this._err = undefined)}>${this._err}</div>` : nothing}
-      ${!dev
+      ${dev && this._tab === "check"
+        ? html`<hapanel-checklist .hass=${this.hass} .deviceId=${dev.device_id}></hapanel-checklist>`
+        : !dev
         ? html`<div class="hint">Noch kein Display angemeldet.</div>`
         : !this._dash(dev)
           ? html`<div class="hint">Dem Display ist kein Dashboard zugewiesen (Gerät → Auswahl „Dashboard“).</div>`
@@ -321,7 +342,8 @@ export class HaPanelCompare extends LitElement {
     .shot img.busy { opacity: 0.6; }
     .hint { opacity: 0.7; font-size: 13px; padding: 12px; }
     .msg { padding: 8px 10px; border-radius: 8px; margin: 6px 0; background: rgba(244, 67, 54, 0.18); cursor: pointer; font-size: 13px; }
-    .link { color: var(--primary-color); font-size: 13px; }
+    .tabs { display: inline-flex; gap: 4px; margin-left: 8px; }
+    .tabs button.on { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
     button, select {
       font: inherit; font-size: 13px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
       border: 1px solid var(--divider-color, #444); border-radius: 8px; padding: 6px 10px; cursor: pointer;

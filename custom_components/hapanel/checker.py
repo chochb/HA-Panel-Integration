@@ -13,6 +13,7 @@ from typing import Any
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
 from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from . import analyzer, issues
@@ -58,6 +59,30 @@ class Checker:
         self.hass = hass
         self.results: dict[str, dict[str, Any]] = {}
         self._unsubs: list[CALLBACK_TYPE] = []
+        # ignorierte Befunde je Dashboard (Kennung siehe issues.finding_key)
+        self.ignored: dict[str, set[str]] = {}
+        self._store: Store = Store(hass, 1, "hapanel.ignored")
+        self._loaded = False
+
+    async def async_load(self) -> None:
+        if self._loaded:
+            return
+        data = await self._store.async_load() or {}
+        self.ignored = {url: set(keys) for url, keys in data.get("ignored", {}).items()}
+        self._loaded = True
+
+    async def async_set_ignored(self, url: str, keys: list[str], ignored: bool) -> None:
+        """Befunde ignorieren bzw. wieder anzeigen; danach neu prüfen (Sensor, Reparaturen)."""
+        await self.async_load()
+        cur = self.ignored.setdefault(url, set())
+        if ignored:
+            cur.update(keys)
+        else:
+            cur.difference_update(keys)
+        await self._store.async_save({"ignored": {u: sorted(k) for u, k in self.ignored.items() if k}})
+        for dev_id, dev in get_hub(self.hass).devices.items():
+            if dev.get("target") == url:
+                await self.async_check(dev_id)
 
     async def _caps(self) -> dict[str, Any]:
         if DATA_CAPS not in self.hass.data:
@@ -94,12 +119,14 @@ class Checker:
             self.hass.async_create_task(self.async_check(dev_id))
 
     async def async_check_all(self) -> None:
+        await self.async_load()
         hub = get_hub(self.hass)
         await hub.async_load()
         for dev_id in list(hub.devices):
             await self.async_check(dev_id)
 
     async def async_check(self, dev_id: str) -> dict[str, Any] | None:
+        await self.async_load()
         hub = get_hub(self.hass)
         dev = hub.devices.get(dev_id)
         if dev is None:
@@ -125,7 +152,7 @@ class Checker:
         self.results[dev_id] = result
         async_dispatcher_send(self.hass, f"{SIGNAL_DEVICE_UPDATE}_result", dev_id)
         titles = {r["dashboard"]: dashboard_title(self.hass, r["dashboard"]) for r in self.results.values() if r.get("dashboard")}
-        issues.async_sync(self.hass, self.results, hub.devices, titles)
+        issues.async_sync(self.hass, self.results, hub.devices, titles, self.ignored)
         return result
 
 
