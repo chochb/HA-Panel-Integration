@@ -20,6 +20,7 @@ from .const import (
 
 _FRONTEND_DIR = Path(__file__).parent / "frontend"
 _MODULE = "hapanel-builder.js"
+_ICONS_JS = "hapanel-icons.js"
 
 
 def _module_hash(name: str = _MODULE) -> str:
@@ -44,10 +45,16 @@ async def async_register(hass: HomeAssistant) -> None:
         require_admin=True,
         config={},
     )
+    # Hilfsskript auf allen HA-Seiten: löst Fremdsymbole (ios:, phu: …) für die Displays auf
+    icons_version = await hass.async_add_executor_job(_module_hash, _ICONS_JS)
+    hass.data[f"{DATA_STATIC}_icons"] = f"{STATIC_URL}/{_ICONS_JS}?v={icons_version}"
+    frontend.add_extra_js_url(hass, hass.data[f"{DATA_STATIC}_icons"])
 
 
 @callback
 def async_unregister(hass: HomeAssistant) -> None:
     """Panel entfernen (der statische Pfad bleibt bis zum Neustart bestehen)."""
     frontend.async_remove_panel(hass, PANEL_URL_PATH)
+    if url := hass.data.pop(f"{DATA_STATIC}_icons", None):
+        frontend.remove_extra_js_url(hass, url)
 

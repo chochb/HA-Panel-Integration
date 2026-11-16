@@ -209,3 +209,24 @@ def test_name_object_supported():
     msgs = [f["message"] for c in res["tree"]["children"][0]["children"][0]["children"] for f in c["findings"]]
     assert not any("Namensteil" in m and "area" in m for m in msgs)
     assert any("Namensteil „foo“" in m for m in msgs)
+
+
+def test_custom_icons_known():
+    from custom_components.hapanel import analyzer
+    cfg = {"views": [{"type": "sections", "icon": "ios:washer", "sections": [{"type": "grid", "cards": [
+        {"type": "tile", "entity": "light.a", "icon": "ios:lamp-desk"},
+        {"type": "tile", "entity": "light.b", "icon": "mdi:lamp"},
+        {"type": "custom:mushroom-template-card", "icon": "{{ 'ios:x' }}"},
+    ]}]}]}
+    assert analyzer.custom_icons(cfg) == {"ios:washer", "ios:lamp-desk"}
+    def msgs(res):
+        out = []
+        def walk(n):
+            out.extend(f["message"] for f in n["findings"])
+            for c in n["children"]:
+                walk(c)
+        walk(res["tree"])
+        return " ".join(out)
+    assert "ios:lamp-desk" in msgs(analyzer.analyze(cfg, "x"))
+    known = msgs(analyzer.analyze(cfg, "x", known_icons={"ios:lamp-desk"}))
+    assert "ios:lamp-desk" not in known and "ios:washer" in known

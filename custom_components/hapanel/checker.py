@@ -62,6 +62,10 @@ class Checker:
         # ignorierte Befunde je Dashboard (Kennung siehe issues.finding_key)
         self.ignored: dict[str, set[str]] = {}
         self._store: Store = Store(hass, 1, "hapanel.ignored")
+        # Fremdsymbole: Name -> {"viewBox": "...", "path": "..."}; aufgelöst im Browser (hapanel-icons.js)
+        self.icons: dict[str, dict[str, str]] = {}
+        self._icon_store: Store = Store(hass, 1, "hapanel.icons")
+        self._missing_fired: frozenset[str] = frozenset()
         self._loaded = False
 
     async def async_load(self) -> None:
@@ -69,7 +73,40 @@ class Checker:
             return
         data = await self._store.async_load() or {}
         self.ignored = {url: set(keys) for url, keys in data.get("ignored", {}).items()}
+        self.icons = (await self._icon_store.async_load() or {}).get("icons", {})
         self._loaded = True
+
+    def missing_icons(self) -> list[str]:
+        """Fremdsymbole der zugewiesenen Dashboards, deren Pfad noch fehlt."""
+        used: set[str] = set()
+        for res in self.results.values():
+            used |= analyzer.custom_icons(res.get("config"))
+        return sorted(used - set(self.icons))
+
+    async def async_store_icons(self, icons: dict[str, dict[str, str]]) -> int:
+        """Aufgelöste Symbole speichern, neu prüfen und den Displays Bescheid geben."""
+        await self.async_load()
+        new = {k: v for k, v in icons.items() if v.get("path") and self.icons.get(k) != v}
+        if not new:
+            return 0
+        self.icons.update(new)
+        await self._icon_store.async_save({"icons": self.icons})
+        hub = get_hub(self.hass)
+        for send in list(hub.online.values()):
+            try:
+                send({"type": "icons_updated", "names": sorted(new)})
+            except Exception:  # noqa: BLE001 - Verbindung kann gerade zugehen
+                pass
+        await self.async_check_all()
+        return len(new)
+
+    @callback
+    def _fire_missing(self) -> None:
+        """Offene Browser mit Admin-Konto (hapanel-icons.js) auffordern, fehlende Symbole aufzulösen."""
+        missing = frozenset(self.missing_icons())
+        if missing and missing != self._missing_fired:
+            self.hass.bus.async_fire("hapanel_icons_missing", {"icons": sorted(missing)})
+        self._missing_fired = missing
 
     async def async_set_ignored(self, url: str, keys: list[str], ignored: bool) -> None:
         """Befunde ignorieren bzw. wieder anzeigen; danach neu prüfen (Sensor, Reparaturen)."""
@@ -143,7 +180,7 @@ class Checker:
                 result["error"] = "Kein Dashboard zugewiesen" if not url else f"Dashboard „{url}“ gibt es nicht"
             else:
                 caps = await self._caps()
-                analysis = analyzer.analyze(config, url, caps)
+                analysis = analyzer.analyze(config, url, caps, set(self.icons))
                 result["analysis"] = analysis
                 result["config"] = config
         except Exception as err:  # noqa: BLE001 - Prüfung darf nie die Integration stören
@@ -153,6 +190,7 @@ class Checker:
         async_dispatcher_send(self.hass, f"{SIGNAL_DEVICE_UPDATE}_result", dev_id)
         titles = {r["dashboard"]: dashboard_title(self.hass, r["dashboard"]) for r in self.results.values() if r.get("dashboard")}
         issues.async_sync(self.hass, self.results, hub.devices, titles, self.ignored)
+        self._fire_missing()
         return result
 
 

@@ -110,8 +110,12 @@ HINT_MDI = "Für gleiches Aussehen in HA und auf dem Display ein mdi:-Symbol wä
 class Analyzer:
     """Ein Durchlauf über eine Dashboard-Konfiguration."""
 
-    def __init__(self, caps: dict[str, Any], config: dict[str, Any], url_path: str | None) -> None:
+    def __init__(
+        self, caps: dict[str, Any], config: dict[str, Any], url_path: str | None, known_icons: set[str] | None = None
+    ) -> None:
         self.caps = caps
+        # Fremdsymbole (ios:, phu: …), deren Pfade schon in der Integration liegen und die die App zeichnet
+        self.known_icons = known_icons or set()
         self.config = config if isinstance(config, dict) else {}
         self.url_path = url_path
         views = self.config.get("views")
@@ -209,12 +213,15 @@ class Analyzer:
             node.add(SUPERFLUOUS, "Leeres Symbol-Feld hat keine Wirkung", path, hint=HINT_REMOVE)
         elif "{" in value:
             return  # Vorlage (mushroom-template), wird live gerendert
-        elif not value.startswith("mdi:"):
+        elif not value.startswith("mdi:") and value not in self.known_icons:
             prefix = value.split(":", 1)[0]
             node.add(
                 PARTIAL,
-                f"Symbol „{value}“ stammt aus dem Satz „{prefix}:“, den das Display nicht hat – es zeigt ein ähnliches Standardsymbol",
-                hint=HINT_MDI,
+                f"Symbol „{value}“ (Satz „{prefix}:“) ist noch nicht ans Display übertragen – es zeigt vorerst ein ähnliches Standardsymbol",
+                hint=(
+                    "Wird automatisch übernommen, sobald Home Assistant in einem Browser mit Admin-Konto geöffnet ist "
+                    "(z. B. die Seite Wanddisplays). Bleibt der Hinweis, lädt HA den Symbolsatz nicht – oder ein mdi:-Symbol wählen."
+                ),
             )
 
     def _action(self, node: _Node, action: Any, path: PathT) -> None:
@@ -550,9 +557,30 @@ def _flatten(tree: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
-def analyze(config: dict[str, Any], url_path: str | None, caps: dict[str, Any] | None = None) -> dict[str, Any]:
+def analyze(
+    config: dict[str, Any], url_path: str | None, caps: dict[str, Any] | None = None, known_icons: set[str] | None = None
+) -> dict[str, Any]:
     """Konfiguration prüfen. url_path: Dashboard, zu dem die Konfiguration gehört."""
-    return Analyzer(caps or load_capabilities(), config, url_path).run()
+    return Analyzer(caps or load_capabilities(), config, url_path, known_icons).run()
+
+
+def custom_icons(config: Any) -> set[str]:
+    """Alle Fremdsymbole (nicht mdi:, keine Vorlagen) einer Dashboard-Konfiguration."""
+    found: set[str] = set()
+
+    def walk(o: Any) -> None:
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == "icon" and isinstance(v, str) and ":" in v and not v.startswith("mdi:") and "{" not in v:
+                    found.add(v.strip())
+                else:
+                    walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(config)
+    return found
 
 
 def _tile(entry: Any) -> dict[str, Any] | None:

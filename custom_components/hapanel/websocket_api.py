@@ -27,7 +27,7 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (
         ws_capabilities, ws_analyze, ws_apply, ws_backup_save, ws_backup_list, ws_backup_get,
         ws_device_subscribe, ws_device_result, ws_devices, ws_preview, ws_device_set_dashboard, ws_device_navigate,
-        ws_report, ws_ignore, ws_fix,
+        ws_report, ws_ignore, ws_fix, ws_icons_missing, ws_icons_store, ws_icons_get,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -362,3 +362,47 @@ async def ws_fix(hass: HomeAssistant, connection: websocket_api.ActiveConnection
     cleaned = analyzer.apply_removals(config, msg["remove"], msg["replace"])
     await lovelace_dashboards(hass)[url].async_save(cleaned)
     connection.send_result(msg["id"], {"ok": True})
+
+
+# --- Fremdsymbole (ios:, phu: …): im Browser aufgelöst, von der App gezeichnet ---
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/icons/missing"})
+@websocket_api.async_response
+async def ws_icons_missing(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Fremdsymbole der zugewiesenen Dashboards, deren Pfad noch fehlt."""
+    from .checker import get_checker  # noqa: PLC0415 - vermeidet Importzyklus
+
+    checker = get_checker(hass)
+    await checker.async_load()
+    connection.send_result(msg["id"], {"missing": checker.missing_icons()})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/icons/store",
+        vol.Required("icons"): {str: {vol.Required("viewBox"): str, vol.Required("path"): str}},
+    }
+)
+@websocket_api.async_response
+async def ws_icons_store(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Im Browser aufgelöste Symbole übernehmen."""
+    from .checker import get_checker  # noqa: PLC0415
+
+    icons = {k.strip(): v for k, v in msg["icons"].items() if ":" in k and len(v["path"]) < 200_000}
+    connection.send_result(msg["id"], {"stored": await get_checker(hass).async_store_icons(icons)})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/icons/get", vol.Optional("names"): [str]})
+@websocket_api.async_response
+async def ws_icons_get(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Symbolpfade für die App (wie die übrigen Gerätebefehle ohne Admin)."""
+    from .checker import get_checker  # noqa: PLC0415
+
+    checker = get_checker(hass)
+    await checker.async_load()
+    names = msg.get("names")
+    icons = checker.icons if names is None else {n: checker.icons[n] for n in names if n in checker.icons}
+    connection.send_result(msg["id"], {"icons": icons})
