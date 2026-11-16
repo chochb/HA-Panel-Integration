@@ -30,7 +30,6 @@
   "issues": {
     "dashboard_problems": {
       "title": "Wanddisplay: Dashboard „{dashboard}“ – {count} Stelle(n) nicht darstellbar",
-      "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\n„Beheben“ ersetzt Karten als Kachel oder entfernt sie (vorher wird eine Sicherung angelegt). „Ignorieren“ blendet die Meldung aus, bis sich die Befunde ändern.\n\n[Prüfliste und Vergleich öffnen]({link})",
       "fix_flow": {
         "step": {
           "select": {

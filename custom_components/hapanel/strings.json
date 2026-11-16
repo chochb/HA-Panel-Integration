@@ -30,7 +30,6 @@
   "issues": {
     "dashboard_problems": {
       "title": "Wall display: dashboard “{dashboard}” – {count} item(s) not supported",
-      "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\n“Fix” replaces cards with tiles or removes them (a backup is saved first). “Ignore” hides this until the findings change.\n\n[Open checklist and comparison]({link})",
       "fix_flow": {
         "step": {
           "select": {
