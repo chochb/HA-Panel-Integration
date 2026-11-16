@@ -200,7 +200,6 @@ def test_tile_replacement():
 
 
 def test_name_object_supported():
-    from custom_components.hapanel import analyzer
     cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [
         {"type": "tile", "entity": "light.a", "name": [{"type": "area"}, {"type": "entity"}]},
         {"type": "tile", "entity": "light.b", "name": {"type": "foo"}},
@@ -212,7 +211,6 @@ def test_name_object_supported():
 
 
 def test_custom_icons_known():
-    from custom_components.hapanel import analyzer
     cfg = {"views": [{"type": "sections", "icon": "ios:washer", "sections": [{"type": "grid", "cards": [
         {"type": "tile", "entity": "light.a", "icon": "ios:lamp-desk"},
         {"type": "tile", "entity": "light.b", "icon": "mdi:lamp"},
