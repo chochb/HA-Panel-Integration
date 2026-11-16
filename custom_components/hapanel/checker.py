@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 import logging
+import re
 from typing import Any
 
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
@@ -23,6 +24,7 @@ from .devices import get_hub
 _LOGGER = logging.getLogger(__name__)
 
 CHECK_INTERVAL = timedelta(hours=24)
+_ENTITY_RE = re.compile(r"^[a-z_]+\.[a-z0-9_]+$")
 
 
 def lovelace_dashboards(hass: HomeAssistant) -> dict[str | None, Any]:
@@ -81,7 +83,28 @@ class Checker:
         used: set[str] = set()
         for res in self.results.values():
             used |= analyzer.custom_icons(res.get("config"))
+            used |= self._entity_icons(res.get("config"))
         return sorted(used - set(self.icons))
+
+    def _entity_icons(self, config: Any) -> set[str]:
+        """Fremdsymbole, die Entitäten des Dashboards selbst tragen (Attribut icon, z. B. aus dem Entitätsregister)."""
+        found: set[str] = set()
+
+        def walk(o: Any) -> None:
+            if isinstance(o, dict):
+                for v in o.values():
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+            elif isinstance(o, str) and _ENTITY_RE.match(o):
+                st = self.hass.states.get(o)
+                icon = st.attributes.get("icon") if st else None
+                if isinstance(icon, str) and ":" in icon and not icon.startswith("mdi:"):
+                    found.add(icon.strip())
+
+        walk(config)
+        return found
 
     async def async_store_icons(self, icons: dict[str, dict[str, str]]) -> int:
         """Aufgelöste Symbole speichern, neu prüfen und den Displays Bescheid geben."""

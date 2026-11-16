@@ -1,6 +1,6 @@
 {
   "app": "HA Panel",
-  "app_version": "0.13",
+  "app_version": "0.15",
   "dashboard": {
     "keys": ["views", "title"],
     "superfluous": ["kiosk_mode"]

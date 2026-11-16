@@ -76,7 +76,7 @@ def _by_where(res):
 
 def test_summary_and_levels():
     res = analyzer.analyze(CONFIG, "db-test")
-    assert res["app_version"] == "0.13"
+    assert res["app_version"] == "0.15"
     assert res["summary"]["level"] == "unsupported"
     assert res["summary"]["cards"] == 8  # 6 im Abschnitt + Bild im Pop-up + Markdown
 
