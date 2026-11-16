@@ -9,11 +9,11 @@ from homeassistant.components import frontend, panel_custom
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.core import HomeAssistant, callback
 
+from .i18n import text
 from .const import (
     DATA_STATIC,
     PANEL_COMPONENT,
     PANEL_ICON,
-    PANEL_TITLE,
     PANEL_URL_PATH,
     STATIC_URL,
 )
@@ -39,7 +39,8 @@ async def async_register(hass: HomeAssistant) -> None:
         hass,
         frontend_url_path=PANEL_URL_PATH,
         webcomponent_name=PANEL_COMPONENT,
-        sidebar_title=PANEL_TITLE,
+        # Seitenleiste: HA übersetzt Titel eigener Panels nicht je Benutzer -> Systemsprache (die Seite selbst folgt dem Profil)
+        sidebar_title=text(hass.config.language, "panel_title"),
         sidebar_icon=PANEL_ICON,
         module_url=f"{STATIC_URL}/{_MODULE}?v={version}",
         require_admin=True,

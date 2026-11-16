@@ -79,6 +79,27 @@
     },
     "dashboard_not_found": {
       "message": "Dashboard gibt es nicht"
+    },
+    "app_url_path_missing": {
+      "message": "Display: Dashboard-Pfad fehlt"
+    },
+    "app_busy": {
+      "message": "Display rendert gerade eine andere Vorschau"
+    },
+    "app_no_dashboard": {
+      "message": "Auf dem Display ist kein Dashboard geladen"
+    },
+    "app_screen_failed": {
+      "message": "Display konnte den Bildschirm nicht aufnehmen: {detail}"
+    },
+    "app_build_failed": {
+      "message": "Display konnte die Ansicht nicht aufbauen: {detail}"
+    },
+    "app_render_failed": {
+      "message": "Display konnte die Ansicht nicht rendern: {detail}"
+    },
+    "app_popup_missing": {
+      "message": "Pop-up {detail} gibt es in dieser Ansicht nicht"
     }
   }
 }

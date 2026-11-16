@@ -4,11 +4,29 @@
  * Fehlende Schlüssel fallen auf Englisch zurück (Partial<Strings> genügt).
  * Plural: Wert als { one, other, … } (Kategorien von Intl.PluralRules), Zahl im Platzhalter {n}.
  */
+/// <reference types="vite/client" />
 import { en, type Key, type Msg, type Strings } from "./en";
 import { de } from "./de";
 
 const FALLBACK = "en";
 const LANGS: Record<string, Partial<Strings>> = { en, de };
+
+/**
+ * Fehlertexte der Integration: einzige Quelle sind die exceptions in custom_components/hapanel/translations/<sprache>.json
+ * (dieselben Schlüssel schickt die Integration als translation_key). Beim Build eingebunden, als err_<key> nachgeschlagen.
+ */
+const EXCEPTIONS: Record<string, Record<string, string>> = Object.fromEntries(
+  Object.entries(
+    // nur der Teil exceptions (benannter Export des JSON-Moduls), nicht die ganze Datei
+    import.meta.glob<Record<string, { message?: string }> | undefined>("../../../custom_components/hapanel/translations/*.json", {
+      eager: true,
+      import: "exceptions",
+    }),
+  ).map(([path, json]) => [
+    path.replace(/^.*\/|\.json$/g, ""),
+    Object.fromEntries(Object.entries(json ?? {}).map(([k, v]) => [`err_${k}`, v.message ?? ""])),
+  ]),
+);
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -43,7 +61,7 @@ function pick(msg: Msg, lang: string, params?: Params): string {
 
 /**
  * Fehlertext für die Anzeige: Fehler der Integration tragen translation_key (+ translation_placeholders);
- * dazu gibt es err_<key> in den Sprachdateien. Sonst (andere Fehler, ältere Integration) der Rohtext.
+ * dazu gibt es err_<key> (aus translations/<sprache>.json, siehe EXCEPTIONS). Sonst (andere Fehler, ältere Integration) der Rohtext.
  */
 export function errText(e: unknown, t: Translator): string {
   const err = e as { message?: string; translation_key?: string; translation_placeholders?: Params } | undefined;
@@ -57,8 +75,8 @@ export function translator(hass: any): Translator {
   const lang = langOf(hass);
   const hit = cache.get(lang);
   if (hit) return hit;
-  const table = LANGS[lang] as Record<string, Msg | undefined>;
-  const base = en as Record<string, Msg | undefined>;
+  const table = { ...EXCEPTIONS[lang], ...LANGS[lang] } as Record<string, Msg | undefined>;
+  const base = { ...EXCEPTIONS[FALLBACK], ...en } as Record<string, Msg | undefined>;
   const opt = (key: string, params?: Params): string | undefined => {
     const own = table[key];
     const msg = own ?? base[key];

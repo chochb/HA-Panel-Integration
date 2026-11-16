@@ -110,12 +110,21 @@ async def test_device_preview_roundtrip(hass: HomeAssistant, hass_ws_client) -> 
     assert not res["success"] and res["error"]["message"] == "kaputt"
     assert res["error"]["translation_key"] == "device_error" and res["error"]["translation_placeholders"] == {"error": "kaputt"}
 
+    # App ab 0.21: Fehler mit Schlüssel
+    await builder.send_json({"id": 31, "type": "hapanel/preview", "device_id": "az", "source": "screen"})
+    req = (await device.receive_json())["event"]["request_id"]
+    await device.send_json({"id": 31, "type": "hapanel/device/render_result", "request_id": req,
+                            "error": "Display is rendering another preview", "error_key": "busy"})
+    await device.receive_json()
+    res = await builder.receive_json()
+    assert not res["success"] and res["error"]["translation_key"] == "app_busy" and res["error"]["message"] == "Display is rendering another preview"
+
     # Gerät trennt -> offline, Vorschau schlägt sofort fehl
     await device.close()
     await hass.async_block_till_done()
-    await builder.send_json({"id": 4, "type": "hapanel/devices"})
+    await builder.send_json({"id": 40, "type": "hapanel/devices"})
     assert (await builder.receive_json())["result"][0]["online"] is False
-    await builder.send_json({"id": 5, "type": "hapanel/preview", "device_id": "az", "source": "screen"})
+    await builder.send_json({"id": 41, "type": "hapanel/preview", "device_id": "az", "source": "screen"})
     res = await builder.receive_json()
     assert not res["success"] and res["error"]["code"] == "not_found"
     assert res["error"]["translation_key"] == "device_offline" and res["error"]["translation_domain"] == DOMAIN

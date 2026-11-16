@@ -79,6 +79,27 @@
     },
     "dashboard_not_found": {
       "message": "Dashboard does not exist"
+    },
+    "app_url_path_missing": {
+      "message": "Display: dashboard path is missing"
+    },
+    "app_busy": {
+      "message": "Display is rendering another preview"
+    },
+    "app_no_dashboard": {
+      "message": "No dashboard loaded on the display"
+    },
+    "app_screen_failed": {
+      "message": "Display could not capture the screen: {detail}"
+    },
+    "app_build_failed": {
+      "message": "Display could not build the view: {detail}"
+    },
+    "app_render_failed": {
+      "message": "Display could not render the view: {detail}"
+    },
+    "app_popup_missing": {
+      "message": "Pop-up {detail} is not in this view"
     }
   }
 }

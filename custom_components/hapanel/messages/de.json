@@ -76,5 +76,6 @@
   "error_no_dashboard": "Kein Dashboard zugewiesen",
   "error_dashboard_missing": "Dashboard „{url}“ gibt es nicht",
   "key_partial": "{msg}",
-  "card_note": "{msg}"
+  "card_note": "{msg}",
+  "panel_title": "Wanddisplays"
 }

@@ -220,6 +220,9 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
         vol.Optional("height"): int,
         vol.Optional("duration_ms"): int,
         vol.Optional("error"): str,
+        # ab App 0.21: Schlüssel und Einzelheit zum Fehler (übersetzt als exceptions app_<key>)
+        vol.Optional("error_key"): str,
+        vol.Optional("error_detail"): str,
         # Rückmeldungen von Aufträgen ohne Bild (navigate, set_dashboard)
         vol.Optional("ok"): bool,
         vol.Optional("dashboard"): str,
@@ -278,8 +281,13 @@ async def ws_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         _error(connection, msg["id"], websocket_api.ERR_TIMEOUT, "device_timeout", "Display did not respond in time")
         return
     if result.get("error"):
-        # Text kommt von der App (bleibt roh); die Seite stellt „Display meldet einen Fehler“ voran
-        _error(connection, msg["id"], websocket_api.ERR_UNKNOWN_ERROR, "device_error", str(result["error"]), error=str(result["error"]))
+        if result.get("error_key"):
+            # App ab 0.21: bekannter Fehler mit Schlüssel; ohne Übersetzung zeigt die Seite den englischen Text der App
+            _error(connection, msg["id"], websocket_api.ERR_UNKNOWN_ERROR, f"app_{result['error_key']}", str(result["error"]),
+                   detail=str(result.get("error_detail") or ""))
+        else:
+            # ältere App: Freitext; die Seite stellt „Display meldet einen Fehler“ voran
+            _error(connection, msg["id"], websocket_api.ERR_UNKNOWN_ERROR, "device_error", str(result["error"]), error=str(result["error"]))
         return
     connection.send_result(msg["id"], result)
 

@@ -76,5 +76,6 @@
   "error_no_dashboard": "No dashboard assigned",
   "error_dashboard_missing": "Dashboard “{url}” does not exist",
   "key_partial": "{msg}",
-  "card_note": "{msg}"
+  "card_note": "{msg}",
+  "panel_title": "Wall displays"
 }

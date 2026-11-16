@@ -103,16 +103,30 @@ function condOk(hass: any, c: any): boolean | undefined {
   }
 }
 
-/** Bedingung lesbar machen, z. B. „input_boolean.gute_nacht ist on“ (Zustand roh wie in der Konfiguration). */
+/** Zustand so anzeigen wie HA (übersetzt, z. B. „Ein“ statt on); ohne formatEntityState (ältere HA) roh. */
+function stateText(hass: any, entity: string, state: unknown): string {
+  const obj = hass?.states?.[entity];
+  try {
+    if (obj && typeof hass?.formatEntityState === "function") return String(hass.formatEntityState(obj, String(state)));
+  } catch {
+    /* roh */
+  }
+  return String(state);
+}
+
+/** Bedingung lesbar machen, z. B. „Gute Nacht ist Ein“. */
 function condText(hass: any, t: Translator, c: any): string {
   const name = (e: string): string => hass?.states?.[e]?.attributes?.friendly_name ?? e;
   const type = c?.condition ?? (c?.entity ? "state" : "");
   if (type === "state") {
-    return t(c.state != null ? "cond_is" : "cond_is_not", { entity: name(c.entity), state: [c.state ?? c.state_not].flat().join(" / ") });
+    const states = [c.state ?? c.state_not].flat().map((v: unknown) => stateText(hass, c.entity, v));
+    return t(c.state != null ? "cond_is" : "cond_is_not", { entity: name(c.entity), state: states.join(" / ") });
   }
   if (type === "numeric_state") return `${name(c.entity)}${c.above != null ? ` > ${c.above}` : ""}${c.below != null ? ` < ${c.below}` : ""}`;
   if (type === "user") return t("cond_user");
-  if (type === "and" || type === "or" || type === "not") return `${type}: ${(c.conditions ?? []).map((x: any) => condText(hass, t, x)).join("; ")}`;
+  if (type === "and" || type === "or" || type === "not") {
+    return t(type === "and" ? "cond_and" : type === "or" ? "cond_or" : "cond_not", { list: (c.conditions ?? []).map((x: any) => condText(hass, t, x)).join("; ") });
+  }
   return String(type);
 }
 

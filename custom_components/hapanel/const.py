@@ -5,7 +5,6 @@ VERSION = "0.5.0"
 
 PANEL_URL_PATH = "hapanel-builder"
 PANEL_COMPONENT = "hapanel-builder"
-PANEL_TITLE = "Wanddisplays"
 PANEL_ICON = "mdi:tablet-dashboard"
 STATIC_URL = "/hapanel_static"
 
