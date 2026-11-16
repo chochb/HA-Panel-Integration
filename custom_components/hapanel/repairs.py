@@ -17,6 +17,20 @@ from .checker import async_load_dashboard, dashboard_title, get_checker, lovelac
 from .issues import WHOLE_KINDS, findings_markdown, panel_link, problem_entries
 
 
+def _position(config: dict[str, Any], path: list) -> str:
+    """Lesbare Lage eines Elements, um gleich benannte Einträge zu unterscheiden."""
+    parts: list[str] = []
+    try:
+        view = config["views"][path[1]]
+        parts.append(str(view.get("title") or view.get("path") or f"Ansicht {path[1] + 1}"))
+    except (IndexError, KeyError, TypeError):
+        pass
+    idx = [p for p in path if isinstance(p, int)]
+    if len(idx) > 1:
+        parts.append(f"Nr. {idx[-1] + 1}")
+    return ", ".join(parts) or ".".join(map(str, path))
+
+
 async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[str, Any] | None) -> RepairsFlow:
     return DashboardFixFlow(issue_id, (data or {}).get("url_path", ""), (data or {}).get("device_id"))
 
@@ -47,9 +61,12 @@ class DashboardFixFlow(RepairsFlow):
             entries = problem_entries(analysis, get_checker(hass).ignored.get(self.url_path))
             opt_replace: dict[str, str] = {}
             opt_remove: dict[str, str] = {}
+            names = [e["node"]["label"] for e in entries]
             for e in entries:
                 node = e["node"]
                 label = node["label"]
+                if names.count(label) > 1:
+                    label = f"{label} ({_position(self.config, node['path'])})"
                 if node["kind"] in WHOLE_KINDS and node["path"]:
                     key = f"{node['where']}|ganz"
                     self.remove[key] = node["path"]
