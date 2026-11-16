@@ -54,5 +54,31 @@
       "title": "Wall display: dashboard “{dashboard}” – {count} item(s) not supported",
       "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nThere is no automatic fix: adjust the dashboard in the editor or “Ignore” (until the findings change).\n\n[Open checklist and comparison]({link})"
     }
+  },
+  "exceptions": {
+    "backup_not_found": {
+      "message": "Backup not found"
+    },
+    "request_unknown": {
+      "message": "Request unknown or expired"
+    },
+    "config_missing": {
+      "message": "config is missing"
+    },
+    "device_unknown": {
+      "message": "Unknown display"
+    },
+    "device_offline": {
+      "message": "Display is not connected"
+    },
+    "device_timeout": {
+      "message": "Display did not respond in time"
+    },
+    "device_error": {
+      "message": "Display reported an error: {error}"
+    },
+    "dashboard_not_found": {
+      "message": "Dashboard does not exist"
+    }
   }
 }

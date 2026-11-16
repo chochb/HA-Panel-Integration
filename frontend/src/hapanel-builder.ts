@@ -1,6 +1,6 @@
 import { LitElement, css, html, nothing, type TemplateResult } from "lit";
 import "./checklist";
-import { translator, type Translator } from "./i18n";
+import { errText, translator, type Translator } from "./i18n";
 
 /*
  * Wanddisplay-Vergleich: das zugewiesene HA-Dashboard (ohne HA-Kopfleiste, in Displaygröße) neben einem
@@ -54,8 +54,6 @@ const KIOSK_CSS = `
   :host { --header-height: 0px !important; }
 `;
 
-const errText = (e: unknown): string =>
-  (e as { message?: string })?.message ?? (typeof e === "string" ? e : JSON.stringify(e));
 
 /** Element im Shadow-DOM suchen (begrenzte Tiefe). */
 function deepFind(root: any, tag: string, depth = 0): any {
@@ -165,7 +163,7 @@ export class HaPanelCompare extends LitElement {
         this._devices[0];
       if (dev) this._select(dev.device_id);
     } catch (e) {
-      this._err = this._t("devices_failed", { err: errText(e) });
+      this._err = this._t("devices_failed", { err: errText(e, this._t) });
     }
   }
 
@@ -372,7 +370,7 @@ export class HaPanelCompare extends LitElement {
       await this.hass.callWS({ type: "hapanel/device/navigate", device_id: dev.device_id, path });
       this._scheduleShot(700);
     } catch (e) {
-      this._err = this._t("navigate_failed", { err: errText(e) });
+      this._err = this._t("navigate_failed", { err: errText(e, this._t) });
       this._scheduleShot(300);
     }
   }
@@ -396,7 +394,7 @@ export class HaPanelCompare extends LitElement {
       const res = await this.hass.callWS({ type: "hapanel/preview", device_id: dev.device_id, source: "screen", scale: 0.5, quality: 80 });
       this._shot = { url: `data:image/jpeg;base64,${res.image}`, w: res.width, h: res.height, at: Date.now() };
     } catch (e) {
-      this._err = this._t("screenshot_failed", { err: errText(e) });
+      this._err = this._t("screenshot_failed", { err: errText(e, this._t) });
     } finally {
       this._busy = false;
       if (this._shotAgain) {

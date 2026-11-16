@@ -41,6 +41,16 @@ function pick(msg: Msg, lang: string, params?: Params): string {
   return msg[cat as keyof typeof msg] ?? msg.other;
 }
 
+/**
+ * Fehlertext für die Anzeige: Fehler der Integration tragen translation_key (+ translation_placeholders);
+ * dazu gibt es err_<key> in den Sprachdateien. Sonst (andere Fehler, ältere Integration) der Rohtext.
+ */
+export function errText(e: unknown, t: Translator): string {
+  const err = e as { message?: string; translation_key?: string; translation_placeholders?: Params } | undefined;
+  const own = err?.translation_key ? t.opt(`err_${err.translation_key}`, err.translation_placeholders ?? {}) : undefined;
+  return own ?? err?.message ?? (typeof e === "string" ? e : JSON.stringify(e));
+}
+
 const cache = new Map<string, Translator>();
 
 export function translator(hass: any): Translator {

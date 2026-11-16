@@ -83,6 +83,15 @@ export const en = {
   kind_badge_entity: "Entity badge",
   kind_bubble: "Bubble {type}",
   kind_template: "{kind} (template)",
+  // Fehler der Integration (translation_key; gleiche Schlüssel wie exceptions in strings.json)
+  err_backup_not_found: "Backup not found",
+  err_request_unknown: "Request unknown or expired",
+  err_config_missing: "config is missing",
+  err_device_unknown: "Unknown display",
+  err_device_offline: "Display is not connected",
+  err_device_timeout: "Display did not respond in time",
+  err_device_error: "Display reported an error: {error}",
+  err_dashboard_not_found: "Dashboard does not exist",
   // Kartentypen (Schlüssel type_<lovelace-typ>; unbekannte Typen erscheinen roh)
   "type_tile": "Tile",
   "type_markdown": "Markdown",

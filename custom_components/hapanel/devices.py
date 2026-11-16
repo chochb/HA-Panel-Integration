@@ -23,6 +23,14 @@ from .const import DATA_DEVICES, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGN
 PREVIEW_TIMEOUT = 25.0
 
 
+
+class DeviceError(LookupError):
+    """Gerät unbekannt oder nicht verbunden. key = Übersetzungsschlüssel (exceptions in strings.json, Frontend err_<key>)."""
+
+    def __init__(self, key: str, message: str) -> None:
+        super().__init__(message)
+        self.key = key
+
 class DeviceHub:
     """Geräteliste (gespeichert) und Verbindungen der gerade verbundenen Geräte."""
 
@@ -72,7 +80,7 @@ class DeviceHub:
         """Soll-Dashboard setzen; ein verbundenes Display stellt sofort um, sonst beim nächsten Verbinden."""
         await self.async_load()
         if dev_id not in self.devices:
-            raise LookupError("Gerät unbekannt")
+            raise DeviceError("device_unknown", "Unknown display")
         self.devices[dev_id]["target"] = url_path
         self._save()
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
@@ -98,7 +106,7 @@ class DeviceHub:
         """Auftrag an ein verbundenes Gerät schicken und auf das Ergebnis warten."""
         send = self.online.get(dev_id)
         if send is None:
-            raise LookupError("Gerät ist nicht verbunden")
+            raise DeviceError("device_offline", "Display is not connected")
         req_id = uuid.uuid4().hex
         fut: asyncio.Future = self.hass.loop.create_future()
         self._pending[req_id] = fut

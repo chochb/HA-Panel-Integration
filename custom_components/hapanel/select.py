@@ -10,6 +10,8 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .checker import lovelace_dashboards
+from .const import DOMAIN
+from .devices import DeviceError
 from .entity import DisplayEntity, async_setup_display_platform
 
 
@@ -63,4 +65,6 @@ class DashboardSelect(DisplayEntity, SelectEntity):
         try:
             await self.hub.async_set_target(self.dev_id, url)
         except LookupError as err:
-            raise HomeAssistantError(str(err)) from err
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
+            ) from err

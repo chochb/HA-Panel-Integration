@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from "lit";
-import { translator, type Translator } from "./i18n";
+import { errText, translator, type Translator } from "./i18n";
 
 /*
  * Prüfliste eines Displays: alle Befunde des zugewiesenen Dashboards (Fehler, Warnungen, Hinweise),
@@ -117,8 +117,6 @@ function condText(hass: any, t: Translator, c: any): string {
 }
 
 
-const errText = (e: unknown): string =>
-  (e as { message?: string })?.message ?? (typeof e === "string" ? e : JSON.stringify(e));
 
 export class HaPanelChecklist extends LitElement {
   declare hass: any;
@@ -145,6 +143,13 @@ export class HaPanelChecklist extends LitElement {
 
   private _unsub?: () => void;
   private _timer?: number;
+  /** Sprache, in der die angezeigten Meldungen geladen wurden (Neuladen bei Sprachwechsel). */
+  private _lang?: string;
+
+  /** Rohe Profilsprache aus HA; die Integration bildet sie selbst auf ihre Sprachdateien ab. */
+  private _userLang(): string {
+    return String(this.hass?.locale?.language ?? this.hass?.language ?? "en");
+  }
 
   /** Texte in der Sprache des HA-Benutzers (folgt einem Sprachwechsel beim nächsten Rendern). */
   private get _t(): Translator {
@@ -177,6 +182,7 @@ export class HaPanelChecklist extends LitElement {
       void this._load();
     }
     if (changed.has("hass") && !this._unsub) void this._subscribe();
+    if (changed.has("hass") && this._report && this._lang !== this._userLang()) void this._load();
   }
 
   /** Nach jeder Änderung am Dashboard neu laden (die Integration prüft dann schon neu). */
@@ -196,14 +202,17 @@ export class HaPanelChecklist extends LitElement {
 
   private async _load(refresh = false): Promise<void> {
     try {
-      this._report = await this.hass.callWS({ type: "hapanel/report", device_id: this.deviceId, refresh });
+      // Meldungen in der Sprache des Benutzers (die Integration prüft in der Systemsprache und übersetzt bei Bedarf)
+      const lang = this._userLang();
+      this._lang = lang;
+      this._report = await this.hass.callWS({ type: "hapanel/report", device_id: this.deviceId, refresh, language: lang });
       try {
         this._cfg = await this.hass.callWS({ type: "lovelace/config", url_path: this._report?.dashboard });
       } catch {
         this._cfg = undefined; // dann ohne Namen/Verortung aus der Konfiguration
       }
     } catch (e) {
-      this._msg = { kind: "error", text: this._t("checklist_failed", { err: errText(e) }) };
+      this._msg = { kind: "error", text: this._t("checklist_failed", { err: errText(e, this._t) }) };
     }
   }
 
@@ -263,7 +272,7 @@ export class HaPanelChecklist extends LitElement {
       this._msg = { kind: "ok", text: this._t(fixes.length ? "applied_backup" : "applied", { n: rows.length }) };
       await this._load(true);
     } catch (e) {
-      this._msg = { kind: "error", text: this._t("apply_failed", { err: errText(e) }) };
+      this._msg = { kind: "error", text: this._t("apply_failed", { err: errText(e, this._t) }) };
     } finally {
       this._busy = false;
     }
@@ -284,7 +293,7 @@ export class HaPanelChecklist extends LitElement {
       await this.hass.callWS({ type: "hapanel/ignore", url_path: rep.dashboard, keys, ignored: false });
       await this._load(true);
     } catch (e) {
-      this._msg = { kind: "error", text: errText(e) };
+      this._msg = { kind: "error", text: errText(e, this._t) };
     }
   }
 

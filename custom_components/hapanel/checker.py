@@ -240,7 +240,9 @@ class Checker:
             config = await async_load_dashboard(self.hass, url) if url else None
             if config is None:
                 lang = self.hass.config.language
-                result["error"] = text(lang, "error_no_dashboard") if not url else text(lang, "error_dashboard_missing", url=url)
+                # Code + Parameter gespeichert, damit die Prüfliste den Text in der Benutzersprache zeigen kann
+                result["error_msg"] = ["error_no_dashboard", {}] if not url else ["error_dashboard_missing", {"url": url}]
+                result["error"] = text(lang, result["error_msg"][0], **result["error_msg"][1])
             else:
                 caps = await self.caps_for(dev_id)
                 analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language)

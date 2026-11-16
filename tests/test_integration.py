@@ -108,6 +108,7 @@ async def test_device_preview_roundtrip(hass: HomeAssistant, hass_ws_client) -> 
     await device.receive_json()
     res = await builder.receive_json()
     assert not res["success"] and res["error"]["message"] == "kaputt"
+    assert res["error"]["translation_key"] == "device_error" and res["error"]["translation_placeholders"] == {"error": "kaputt"}
 
     # Gerät trennt -> offline, Vorschau schlägt sofort fehl
     await device.close()
@@ -117,6 +118,7 @@ async def test_device_preview_roundtrip(hass: HomeAssistant, hass_ws_client) -> 
     await builder.send_json({"id": 5, "type": "hapanel/preview", "device_id": "az", "source": "screen"})
     res = await builder.receive_json()
     assert not res["success"] and res["error"]["code"] == "not_found"
+    assert res["error"]["translation_key"] == "device_offline" and res["error"]["translation_domain"] == DOMAIN
 
 
 async def test_device_commands_without_admin(hass: HomeAssistant, hass_ws_client, hass_admin_user) -> None:
@@ -127,3 +129,28 @@ async def test_device_commands_without_admin(hass: HomeAssistant, hass_ws_client
     assert (await ws.receive_json())["success"]
     await ws.send_json({"id": 2, "type": "hapanel/preview", "device_id": "d1", "source": "screen"})
     assert (await ws.receive_json())["error"]["code"] == "unauthorized"
+
+
+async def test_report_language(hass: HomeAssistant, hass_ws_client) -> None:
+    """Prüfliste in der Benutzersprache: Text kommt in der gewünschten Sprache, ohne Angabe in der Systemsprache."""
+    await _setup(hass)
+    hass.config.language = "de"
+    device = await hass_ws_client(hass)
+    page = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "AZ", "app_version": "0.20", "dashboard": "db-gibts-nicht"})
+    assert (await device.receive_json())["success"]
+
+    async def report(i: int, **extra):
+        await page.send_json({"id": i, "type": "hapanel/report", "device_id": "az", "refresh": True, **extra})
+        res = await page.receive_json()
+        assert res["success"], res
+        return res["result"]
+
+    from custom_components.hapanel.i18n import text
+
+    de = await report(1)
+    en = await report(2, language="en-GB")
+    fr = await report(3, language="fr")
+    assert de["error"] == text("de", "error_dashboard_missing", url="db-gibts-nicht")
+    assert en["error"] == text("en", "error_dashboard_missing", url="db-gibts-nicht")
+    assert fr["error"] == en["error"] != de["error"]

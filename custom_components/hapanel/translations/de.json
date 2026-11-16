@@ -54,5 +54,31 @@
       "title": "Wanddisplay: Dashboard „{dashboard}“ – {count} Stelle(n) nicht darstellbar",
       "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\nFür diese Befunde gibt es keine automatische Lösung: im Dashboard-Editor anpassen oder „Ignorieren“ (gilt, bis sich die Befunde ändern).\n\n[Prüfliste und Vergleich öffnen]({link})"
     }
+  },
+  "exceptions": {
+    "backup_not_found": {
+      "message": "Sicherung nicht gefunden"
+    },
+    "request_unknown": {
+      "message": "Auftrag unbekannt oder abgelaufen"
+    },
+    "config_missing": {
+      "message": "config fehlt"
+    },
+    "device_unknown": {
+      "message": "Display unbekannt"
+    },
+    "device_offline": {
+      "message": "Display ist nicht verbunden"
+    },
+    "device_timeout": {
+      "message": "Display hat nicht rechtzeitig geantwortet"
+    },
+    "device_error": {
+      "message": "Display meldet einen Fehler: {error}"
+    },
+    "dashboard_not_found": {
+      "message": "Dashboard gibt es nicht"
+    }
   }
 }

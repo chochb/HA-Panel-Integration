@@ -17,8 +17,9 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from . import analyzer
-from .devices import get_hub
-from .const import BACKUPS_PER_DASHBOARD, DATA_CAPS, DATA_STORE, STORAGE_KEY, STORAGE_VERSION
+from .devices import DeviceError, get_hub
+from .i18n import lang_of, text
+from .const import DOMAIN, BACKUPS_PER_DASHBOARD, DATA_CAPS, DATA_STORE, STORAGE_KEY, STORAGE_VERSION
 
 
 @callback
@@ -36,6 +37,22 @@ async def _caps(hass: HomeAssistant) -> dict[str, Any]:
     if DATA_CAPS not in hass.data:
         hass.data[DATA_CAPS] = await hass.async_add_executor_job(analyzer.load_capabilities)
     return hass.data[DATA_CAPS]
+
+
+def _error(connection: websocket_api.ActiveConnection, msg_id: int, code: str, key: str, message: str, **placeholders: str) -> None:
+    """Fehler mit englischem Text (HA-Konvention) und Übersetzungsschlüssel.
+
+    Die Seite „Wanddisplays“ zeigt je Schlüssel den Text in der Sprache des Benutzers (frontend/src/i18n, err_<key>);
+    dieselben Schlüssel stehen unter exceptions in strings.json. Andere Clients sehen den englischen Text.
+    """
+    connection.send_error(
+        msg_id, code, message, translation_domain=DOMAIN, translation_key=key, translation_placeholders=placeholders or None
+    )
+
+
+def _device_error(connection: websocket_api.ActiveConnection, msg_id: int, err: LookupError) -> None:
+    key = err.key if isinstance(err, DeviceError) else "device_unknown"
+    _error(connection, msg_id, websocket_api.ERR_NOT_FOUND, key, str(err))
 
 
 def _store(hass: HomeAssistant) -> Store:
@@ -146,7 +163,7 @@ async def ws_backup_get(hass: HomeAssistant, connection: websocket_api.ActiveCon
         if b["id"] == msg["backup_id"]:
             connection.send_result(msg["id"], b)
             return
-    connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Sicherung nicht gefunden")
+    _error(connection, msg["id"], websocket_api.ERR_NOT_FOUND, "backup_not_found", "Backup not found")
 
 
 # --- Geräte (Displays) ---------------------------------------------------------------
@@ -215,7 +232,7 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
     if get_hub(hass).result(msg["request_id"], data):
         connection.send_result(msg["id"])
     else:
-        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Auftrag unbekannt oder abgelaufen")
+        _error(connection, msg["id"], websocket_api.ERR_NOT_FOUND, "request_unknown", "Request unknown or expired")
 
 
 @websocket_api.require_admin
@@ -244,7 +261,7 @@ async def ws_devices(hass: HomeAssistant, connection: websocket_api.ActiveConnec
 async def ws_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Echtbild vom Display: Entwurf rendern lassen (source=config) oder aktuellen Bildschirm (source=screen)."""
     if msg["source"] == "config" and "config" not in msg:
-        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, "config fehlt")
+        _error(connection, msg["id"], websocket_api.ERR_INVALID_FORMAT, "config_missing", "config is missing")
         return
     payload = {
         "type": "render", "source": msg["source"], "view": msg["view"], "scale": msg["scale"], "quality": msg["quality"],
@@ -255,13 +272,14 @@ async def ws_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnec
     try:
         result = await get_hub(hass).async_request(msg["device_id"], payload)
     except LookupError as err:
-        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        _device_error(connection, msg["id"], err)
         return
     except TimeoutError:
-        connection.send_error(msg["id"], websocket_api.ERR_TIMEOUT, "Display hat nicht rechtzeitig geantwortet")
+        _error(connection, msg["id"], websocket_api.ERR_TIMEOUT, "device_timeout", "Display did not respond in time")
         return
     if result.get("error"):
-        connection.send_error(msg["id"], websocket_api.ERR_UNKNOWN_ERROR, result["error"])
+        # Text kommt von der App (bleibt roh); die Seite stellt „Display meldet einen Fehler“ voran
+        _error(connection, msg["id"], websocket_api.ERR_UNKNOWN_ERROR, "device_error", str(result["error"]), error=str(result["error"]))
         return
     connection.send_result(msg["id"], result)
 
@@ -280,7 +298,7 @@ async def ws_device_set_dashboard(hass: HomeAssistant, connection: websocket_api
     try:
         await get_hub(hass).async_set_target(msg["device_id"], msg["url_path"])
     except LookupError as err:
-        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        _device_error(connection, msg["id"], err)
         return
     connection.send_result(msg["id"], {"ok": True})
 
@@ -299,19 +317,31 @@ async def ws_device_navigate(hass: HomeAssistant, connection: websocket_api.Acti
     try:
         await get_hub(hass).async_request(msg["device_id"], {"type": "navigate", "path": msg["path"]}, timeout=5)
     except LookupError as err:
-        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        _device_error(connection, msg["id"], err)
         return
     except TimeoutError:
-        connection.send_error(msg["id"], websocket_api.ERR_TIMEOUT, "Display hat nicht rechtzeitig geantwortet")
+        _error(connection, msg["id"], websocket_api.ERR_TIMEOUT, "device_timeout", "Display did not respond in time")
         return
     connection.send_result(msg["id"], {"ok": True})
 
 
 @websocket_api.require_admin
-@websocket_api.websocket_command({vol.Required("type"): "hapanel/report", vol.Required("device_id"): str, vol.Optional("refresh", default=False): bool})
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/report",
+        vol.Required("device_id"): str,
+        vol.Optional("refresh", default=False): bool,
+        vol.Optional("language"): str,
+    }
+)
 @websocket_api.async_response
 async def ws_report(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """Prüfergebnis eines Displays (Prüfliste) inkl. ignorierter Befunde."""
+    """Prüfergebnis eines Displays (Prüfliste) inkl. ignorierter Befunde.
+
+    language (optional, Sprache des HA-Benutzers): Weicht sie von der Sprache der letzten Prüfung ab
+    (Systemsprache), wird die gespeicherte Konfiguration ohne neue Prüfung in dieser Sprache ausgewertet.
+    Die Kennungen der Befunde sind sprachunabhängig; Ignorieren gilt also weiter.
+    """
     from .checker import dashboard_title, get_checker
 
     checker = get_checker(hass)
@@ -319,15 +349,24 @@ async def ws_report(hass: HomeAssistant, connection: websocket_api.ActiveConnect
     if res is None or msg["refresh"]:
         res = await checker.async_check(msg["device_id"])
     if res is None:
-        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Display unbekannt")
+        _error(connection, msg["id"], websocket_api.ERR_NOT_FOUND, "device_unknown", "Unknown display")
         return
     url = res.get("dashboard") or ""
+    analysis = res.get("analysis")
+    error = res.get("error")
+    if lang := msg.get("language"):
+        code = lang_of(lang)
+        if analysis and res.get("config") is not None and analysis.get("language") != code:
+            caps = await checker.caps_for(msg["device_id"])
+            analysis = analyzer.analyze(res["config"], url, caps, set(checker.icons), lang)
+        if isinstance(res.get("error_msg"), list):
+            error = text(lang, res["error_msg"][0], **res["error_msg"][1])
     connection.send_result(msg["id"], {
         "dashboard": url,
         "title": dashboard_title(hass, url) if url else "",
         "checked": res.get("checked"),
-        "error": res.get("error"),
-        "analysis": res.get("analysis"),
+        "error": error,
+        "analysis": analysis,
         "ignored": sorted(checker.ignored.get(url, set())),
     })
 
@@ -362,7 +401,7 @@ async def ws_fix(hass: HomeAssistant, connection: websocket_api.ActiveConnection
     url = msg["url_path"]
     config = await async_load_dashboard(hass, url)
     if config is None:
-        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Dashboard gibt es nicht")
+        _error(connection, msg["id"], websocket_api.ERR_NOT_FOUND, "dashboard_not_found", "Dashboard does not exist")
         return
     await async_save_backup(hass, url, config, dashboard_title(hass, url), "vor Änderung aus der Prüfliste")
     cleaned = analyzer.apply_removals(config, msg["remove"], msg["replace"])
