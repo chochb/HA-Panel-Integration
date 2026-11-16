@@ -290,6 +290,10 @@ class Analyzer:
                 continue
             cpath = path + [i]
             ctype = cond.get("condition")
+            if ctype is None and "" in spec and ("entity" in cond or "entity_id" in cond):
+                # altes Format (entity + state/state_not), ab App 0.17 als Zustandsbedingung ausgewertet
+                self._keys(node, cond, cpath, spec[""], what="Bedingung: Option")
+                continue
             if ctype is None:
                 node.add(
                     PARTIAL,
@@ -361,7 +365,7 @@ class Analyzer:
             kpath = path + [key]
             if key.endswith("tap_action") or key.endswith("hold_action"):
                 self._action(node, val, kpath)
-            elif key == "visibility":
+            elif key in ("visibility", "conditions"):
                 self._conditions(node, val, kpath)
             elif key == "icon":
                 self._icon(node, val, kpath)
@@ -426,6 +430,8 @@ class Analyzer:
         if "cards" in good and isinstance(card.get("cards"), list):
             for i, child in enumerate(card["cards"]):
                 node.children.append(self.card(child, path + ["cards", i]))
+        if "card" in good and isinstance(card.get("card"), dict):
+            node.children.append(self.card(card["card"], path + ["card"]))
         self.cards_by_level[worst(OK, *(f["level"] for f in node.findings))] += 1
         return node
 

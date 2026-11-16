@@ -228,3 +228,24 @@ def test_custom_icons_known():
     assert "ios:lamp-desk" in msgs(analyzer.analyze(cfg, "x"))
     known = msgs(analyzer.analyze(cfg, "x", known_icons={"ios:lamp-desk"}))
     assert "ios:lamp-desk" not in known and "ios:washer" in known
+
+
+def test_conditional_card():
+    caps = analyzer.load_capabilities()
+    caps = copy.deepcopy(caps)
+    caps["cards"]["conditional"] = {"keys": ["conditions", "card"]}
+    caps["conditions"][""] = ["entity", "entity_id", "state", "state_not"]
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [{
+        "type": "conditional",
+        "conditions": [{"entity": "light.a", "state": "on"}, {"condition": "state", "entity": "light.b", "state": "off"}],
+        "card": {"type": "unbekannt"},
+    }]}]}]}
+    res = analyzer.analyze(cfg, "x", caps)
+    findings = analyzer._flatten(res["tree"])
+    wheres = [f["where"] for f in findings]
+    assert any("cards[0].card" in w for w in wheres), wheres  # innere Karte wird geprüft
+    assert not any("altes Format" in f["message"] or "alten Format" in f["message"] for f in findings)
+    # ohne Unterstützung des alten Formats (ältere App) bleibt der Hinweis
+    del caps["conditions"][""]
+    res = analyzer.analyze(cfg, "x", caps)
+    assert any("alten Format" in f["message"] for f in analyzer._flatten(res["tree"]))
