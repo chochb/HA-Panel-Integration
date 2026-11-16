@@ -21,6 +21,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from . import analyzer, issues
+from .i18n import text
 from .const import DATA_CAPS, DATA_CHECKER, SIGNAL_DEVICE_UPDATE
 from .devices import get_hub
 
@@ -134,6 +135,25 @@ class Checker:
             self.hass.bus.async_fire("hapanel_icons_missing", {"icons": sorted(missing)})
         self._missing_fired = missing
 
+    async def _migrate_ignored(self, url: str, analysis: dict[str, Any]) -> None:
+        """Ignorierte Befunde mit alter Kennung (Ort + deutscher Text) auf die sprachunabhängige umstellen."""
+        ign = self.ignored.get(url)
+        if not ign:
+            return
+        changed = False
+        stack = [analysis["tree"]]
+        while stack:
+            node = stack.pop()
+            stack.extend(node["children"])
+            for f in node["findings"]:
+                old = analyzer.legacy_key(f)
+                if old in ign and f["key"] not in ign:
+                    ign.discard(old)
+                    ign.add(f["key"])
+                    changed = True
+        if changed:
+            await self._store.async_save({"ignored": {u: sorted(k) for u, k in self.ignored.items() if k}})
+
     async def async_set_ignored(self, url: str, keys: list[str], ignored: bool) -> None:
         """Befunde ignorieren bzw. wieder anzeigen; danach neu prüfen (Sensor, Reparaturen)."""
         await self.async_load()
@@ -219,10 +239,12 @@ class Checker:
         try:
             config = await async_load_dashboard(self.hass, url) if url else None
             if config is None:
-                result["error"] = "Kein Dashboard zugewiesen" if not url else f"Dashboard „{url}“ gibt es nicht"
+                lang = self.hass.config.language
+                result["error"] = text(lang, "error_no_dashboard") if not url else text(lang, "error_dashboard_missing", url=url)
             else:
                 caps = await self.caps_for(dev_id)
-                analysis = analyzer.analyze(config, url, caps, set(self.icons))
+                analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language)
+                await self._migrate_ignored(url, analysis)
                 result["analysis"] = analysis
                 result["config"] = config
         except Exception as err:  # noqa: BLE001 - Prüfung darf nie die Integration stören

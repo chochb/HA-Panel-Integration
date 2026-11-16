@@ -13,18 +13,19 @@ from typing import Any
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
 
+from .analyzer import legacy_key
 from .const import DOMAIN, PANEL_URL_PATH
+from .i18n import text
 
 PROBLEM_LEVELS = ("unsupported", "partial")
-LEVEL_TEXT = {"unsupported": "geht nicht", "partial": "teilweise", "superfluous": "überflüssig", "ok": "geht"}
 MAX_LINES = 40
 # Elemente, die der Fix-Dialog auch als Ganzes entfernen kann (Abschnitte/Ansichten bewusst nicht)
 WHOLE_KINDS = ("card", "badge")
 
 
 def finding_key(f: dict[str, Any]) -> str:
-    """Stabile Kennung eines Befunds (für „Ignorieren“)."""
-    return f"{f['where']}|{f['message']}"
+    """Stabile, sprachunabhängige Kennung eines Befunds (für „Ignorieren“)."""
+    return f.get("key") or f"{f['where']}|{f['message']}"
 
 
 def problem_entries(analysis: dict[str, Any], ignored: set[str] | None = None, levels: tuple[str, ...] = PROBLEM_LEVELS) -> list[dict[str, Any]]:
@@ -33,7 +34,10 @@ def problem_entries(analysis: dict[str, Any], ignored: set[str] | None = None, l
     ign = ignored or set()
 
     def walk(node: dict[str, Any]) -> None:
-        own = [f for f in node["findings"] if f["level"] in levels and finding_key(f) not in ign]
+        own = [
+            f for f in node["findings"]
+            if f["level"] in levels and finding_key(f) not in ign and not ("msg" in f and legacy_key(f) in ign)
+        ]
         if own:
             out.append({"node": node, "findings": own})
         for child in node["children"]:
@@ -43,19 +47,19 @@ def problem_entries(analysis: dict[str, Any], ignored: set[str] | None = None, l
     return out
 
 
-def findings_markdown(entries: list[dict[str, Any]]) -> str:
+def findings_markdown(entries: list[dict[str, Any]], lang: str | None = None) -> str:
     lines = []
     for e in entries[:MAX_LINES]:
         n = e["node"]
         msgs = "; ".join(f["message"] for f in e["findings"])
-        lines.append(f"- **{n['label']}** ({LEVEL_TEXT.get(n['level'], n['level'])}): {msgs}")
+        lines.append(f"- **{n['label']}** ({text(lang, 'level_' + n['level'])}): {msgs}")
     if len(entries) > MAX_LINES:
-        lines.append(f"- … und {len(entries) - MAX_LINES} weitere")
+        lines.append("- " + text(lang, "more_findings", n=len(entries) - MAX_LINES))
     return "\n".join(lines)
 
 
 def _fingerprint(entries: list[dict[str, Any]]) -> str:
-    raw = json.dumps([[e["node"]["where"], [f["message"] for f in e["findings"]]] for e in entries], ensure_ascii=False)
+    raw = json.dumps([[e["node"]["where"], [finding_key(f) for f in e["findings"]]] for e in entries], ensure_ascii=False)
     return hashlib.sha1(raw.encode()).hexdigest()[:10]
 
 
@@ -113,7 +117,7 @@ def async_sync(
                 "count": str(len(w["entries"])),
                 "displays": ", ".join(sorted(w["displays"])),
                 "app_version": str(w["app_version"]),
-                "findings": findings_markdown(w["entries"]),
+                "findings": findings_markdown(w["entries"], hass.config.language),
                 "link": panel_link(sorted(w["dev_ids"])[0]),
             },
             data={"url_path": w["url"], "device_id": sorted(w["dev_ids"])[0]},

@@ -10,6 +10,13 @@ _SPEC = importlib.util.spec_from_file_location(
 analyzer = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(analyzer)
 
+
+
+def analyze_de(*args, **kwargs):
+    """Die Erwartungen unten prüfen deutsche Texte."""
+    return analyzer.analyze(*args, lang="de", **kwargs)
+
+
 CONFIG = {
     "kiosk_mode": {"hide_sidebar": True},
     "views": [
@@ -75,14 +82,14 @@ def _by_where(res):
 
 
 def test_summary_and_levels():
-    res = analyzer.analyze(CONFIG, "db-test")
+    res = analyze_de(CONFIG, "db-test")
     assert res["app_version"] == "0.15"
     assert res["summary"]["level"] == "unsupported"
     assert res["summary"]["cards"] == 8  # 6 im Abschnitt + Bild im Pop-up + Markdown
 
 
 def test_card_and_option_findings():
-    f = _by_where(analyzer.analyze(CONFIG, "db-test"))
+    f = _by_where(analyze_de(CONFIG, "db-test"))
     sec = "views[0].sections[0]"
     assert f["kiosk_mode"]["level"] == "superfluous"
     assert f["views[0].background"]["level"] == "superfluous"
@@ -107,7 +114,7 @@ def test_card_and_option_findings():
 
 
 def test_partial_messages_without_target():
-    msgs = [x for x in _all(analyzer.analyze(CONFIG, "db-test")["tree"]) if x["level"] == "partial" and x["target"] is None]
+    msgs = [x for x in _all(analyze_de(CONFIG, "db-test")["tree"]) if x["level"] == "partial" and x["target"] is None]
     text = " ".join(m["message"] for m in msgs)
     assert "ios:" in text
     assert "Rundregler" not in text  # Thermostat seit App 0.9 nativ
@@ -126,7 +133,7 @@ def test_navigation_targets():
         ]}]},
         {"type": "sections", "path": "b"},
     ]}
-    f = _by_where(analyzer.analyze(cfg, "db-test"))
+    f = _by_where(analyze_de(cfg, "db-test"))
     base = "views[0].sections[0].cards"
     assert f"{base}[0].tap_action" not in f
     assert f"{base}[1].tap_action" not in f
@@ -142,13 +149,13 @@ def test_supported_config_is_clean():
          "visibility": [{"condition": "or", "conditions": [{"condition": "state", "entity": "light.a", "state": "on"}]}]},
         {"type": "heading", "heading": "H", "heading_style": "subtitle", "icon": "mdi:home"},
     ]}]}]}
-    res = analyzer.analyze(cfg, "db")
+    res = analyze_de(cfg, "db")
     assert res["summary"]["level"] == "ok"
     assert res["summary"]["findings"] == 0
 
 
 def test_apply_removals_default_targets():
-    res = analyzer.analyze(CONFIG, "db-test")
+    res = analyze_de(CONFIG, "db-test")
     targets = [x["target"] for x in _all(res["tree"]) if x["default"]]
     original = copy.deepcopy(CONFIG)
     cleaned = analyzer.apply_removals(CONFIG, targets)
@@ -159,18 +166,18 @@ def test_apply_removals_default_targets():
     assert "color" in cards[0] and "tap_action" in cards[0]  # Farbe unterstützt, Aktion bleibt (default False)
     assert cards[0]["features"] == [{"type": "light-brightness"}]
     # zweiter Durchlauf: nur noch Befunde ohne Standard-Entfernung
-    again = analyzer.analyze(cleaned, "db-test")
+    again = analyze_de(cleaned, "db-test")
     assert not [x for x in _all(again["tree"]) if x["default"]]
 
 
 def test_invalid_input():
-    res = analyzer.analyze({"views": ["x", {"sections": ["y"]}]}, None)
+    res = analyze_de({"views": ["x", {"sections": ["y"]}]}, None)
     assert res["summary"]["level"] == "unsupported"
-    assert analyzer.analyze(None, None)["summary"]["cards"] == 0
+    assert analyze_de(None, None)["summary"]["cards"] == 0
 
 
 def test_paths_keep_original_view_index():
-    res = analyzer.analyze({"views": ["x", {"type": "sections", "kiosk": 1}]}, None)
+    res = analyze_de({"views": ["x", {"type": "sections", "kiosk": 1}]}, None)
     f = _by_where(res)
     assert f["views[0]"]["level"] == "unsupported"
     assert "views[1].kiosk" in f
@@ -182,7 +189,7 @@ def test_tile_replacement():
         {"type": "custom:foo-card", "entity": "sensor.c", "grid_options": {"columns": 6, "rows": 3}},
         {"type": "custom:bar-card", "title": "ohne Entität"},
     ]}]}]}
-    res = analyzer.analyze(cfg, "db-x")
+    res = analyze_de(cfg, "db-x")
     f = {x["where"]: x for x in _all(res["tree"])}
     sec = "views[0].sections[0]"
     stack = f[f"{sec}.cards[0]"]["replacement"]
@@ -195,7 +202,7 @@ def test_tile_replacement():
     cards = out["views"][0]["sections"][0]["cards"]
     assert [c["type"] for c in cards] == ["entities", "tile"]
     assert cfg["views"][0]["sections"][0]["cards"][1]["type"] == "custom:foo-card"  # Original unverändert
-    again = analyzer.analyze(out, "db-x")
+    again = analyze_de(out, "db-x")
     assert all(x["where"] != f"{sec}.cards[1]" or x["level"] != "unsupported" for x in _all(again["tree"]))
 
 
@@ -204,7 +211,7 @@ def test_name_object_supported():
         {"type": "tile", "entity": "light.a", "name": [{"type": "area"}, {"type": "entity"}]},
         {"type": "tile", "entity": "light.b", "name": {"type": "foo"}},
     ]}]}]}
-    res = analyzer.analyze(cfg, "x")
+    res = analyze_de(cfg, "x")
     msgs = [f["message"] for c in res["tree"]["children"][0]["children"][0]["children"] for f in c["findings"]]
     assert not any("Namensteil" in m and "area" in m for m in msgs)
     assert any("Namensteil „foo“" in m for m in msgs)
@@ -225,8 +232,8 @@ def test_custom_icons_known():
                 walk(c)
         walk(res["tree"])
         return " ".join(out)
-    assert "ios:lamp-desk" in msgs(analyzer.analyze(cfg, "x"))
-    known = msgs(analyzer.analyze(cfg, "x", known_icons={"ios:lamp-desk"}))
+    assert "ios:lamp-desk" in msgs(analyze_de(cfg, "x"))
+    known = msgs(analyze_de(cfg, "x", known_icons={"ios:lamp-desk"}))
     assert "ios:lamp-desk" not in known and "ios:washer" in known
 
 
@@ -240,12 +247,44 @@ def test_conditional_card():
         "conditions": [{"entity": "light.a", "state": "on"}, {"condition": "state", "entity": "light.b", "state": "off"}],
         "card": {"type": "unbekannt"},
     }]}]}]}
-    res = analyzer.analyze(cfg, "x", caps)
+    res = analyze_de(cfg, "x", caps)
     findings = analyzer._flatten(res["tree"])
     wheres = [f["where"] for f in findings]
     assert any("cards[0].card" in w for w in wheres), wheres  # innere Karte wird geprüft
     assert not any("altes Format" in f["message"] or "alten Format" in f["message"] for f in findings)
     # ohne Unterstützung des alten Formats (ältere App) bleibt der Hinweis
     del caps["conditions"][""]
-    res = analyzer.analyze(cfg, "x", caps)
+    res = analyze_de(cfg, "x", caps)
     assert any("alten Format" in f["message"] for f in analyzer._flatten(res["tree"]))
+
+
+def test_languages_and_stable_keys():
+    """Gleiche Befunde in jeder Sprache, Kennung (für Ignorieren) sprachunabhängig; unbekannte Sprache -> Englisch."""
+    de = analyzer._flatten(analyze_de(CONFIG, "db-test")["tree"])
+    en = analyzer._flatten(analyzer.analyze(CONFIG, "db-test", lang="en")["tree"])
+    xx = analyzer._flatten(analyzer.analyze(CONFIG, "db-test", lang="xx-YY")["tree"])
+    assert [f["key"] for f in de] == [f["key"] for f in en] == [f["key"] for f in xx]
+    assert [f["message"] for f in en] == [f["message"] for f in xx]
+    assert any(a["message"] != b["message"] for a, b in zip(de, en))
+    assert all("„" not in f["message"] for f in en)
+    # Kennung bis 0.5 (Ort + deutscher Text) bleibt ableitbar
+    assert all(analyzer.legacy_key(f) == f"{f['where']}|{f['message']}" for f in de)
+
+
+def test_spec_messages_by_language():
+    caps = analyzer.load_capabilities()
+    cfg = {"views": [{"type": "masonry", "cards": []}]}
+    msg = lambda lang: [f["message"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", caps, lang=lang)["tree"])]
+    assert any("einspaltig" in m for m in msg("de"))
+    assert any("single column" in m for m in msg("en"))
+
+
+def test_key_independent_of_spec_texts():
+    """Texte aus der Fähigkeitsliste (alte App: deutsch, neue: Sprachobjekt) ändern die Kennung nicht."""
+    caps = analyzer.load_capabilities()
+    cfg = {"views": [{"type": "masonry", "cards": []}]}
+    k1 = [f["key"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", caps)["tree"])]
+    old = copy.deepcopy(caps)
+    old["view"]["values"]["type"]["message"] = old["view"]["values"]["type"]["message"]["de"]
+    k2 = [f["key"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", old)["tree"])]
+    assert k1 == k2

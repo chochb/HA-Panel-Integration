@@ -14,20 +14,21 @@ from homeassistant.helpers import config_validation as cv, issue_registry as ir
 from . import analyzer
 from .const import DOMAIN
 from .checker import async_load_dashboard, dashboard_title, get_checker, lovelace_dashboards
+from .i18n import text
 from .issues import WHOLE_KINDS, findings_markdown, panel_link, problem_entries
 
 
-def _position(config: dict[str, Any], path: list) -> str:
+def _position(config: dict[str, Any], path: list, lang: str | None) -> str:
     """Lesbare Lage eines Elements, um gleich benannte Einträge zu unterscheiden."""
     parts: list[str] = []
     try:
         view = config["views"][path[1]]
-        parts.append(str(view.get("title") or view.get("path") or f"Ansicht {path[1] + 1}"))
+        parts.append(str(view.get("title") or view.get("path") or text(lang, "label_view", idx=path[1] + 1)))
     except (IndexError, KeyError, TypeError):
         pass
     idx = [p for p in path if isinstance(p, int)]
     if len(idx) > 1:
-        parts.append(f"Nr. {idx[-1] + 1}")
+        parts.append(text(lang, "position_no", n=idx[-1] + 1))
     return ", ".join(parts) or ".".join(map(str, path))
 
 
@@ -57,7 +58,8 @@ class DashboardFixFlow(RepairsFlow):
             if self.config is None:
                 return self.async_abort(reason="missing")
             caps = await get_checker(hass).caps_for(self.device_id)
-            analysis = analyzer.analyze(self.config, self.url_path, caps, set(get_checker(hass).icons))
+            lang = hass.config.language
+            analysis = analyzer.analyze(self.config, self.url_path, caps, set(get_checker(hass).icons), lang)
             entries = problem_entries(analysis, get_checker(hass).ignored.get(self.url_path))
             opt_replace: dict[str, str] = {}
             opt_remove: dict[str, str] = {}
@@ -66,11 +68,11 @@ class DashboardFixFlow(RepairsFlow):
                 node = e["node"]
                 label = node["label"]
                 if names.count(label) > 1:
-                    label = f"{label} ({_position(self.config, node['path'])})"
+                    label = f"{label} ({_position(self.config, node['path'], lang)})"
                 if node["kind"] in WHOLE_KINDS and node["path"]:
                     key = f"{node['where']}|ganz"
                     self.remove[key] = node["path"]
-                    opt_remove[key] = f"{label}: ganz entfernen"
+                    opt_remove[key] = text(lang, "remove_whole", label=label)
                 for f in e["findings"]:
                     if not f.get("target"):
                         continue
@@ -84,7 +86,7 @@ class DashboardFixFlow(RepairsFlow):
             if not opt_replace and not opt_remove:
                 return self.async_abort(
                     reason="nothing_fixable",
-                    description_placeholders={"findings": findings_markdown(entries), "link": panel_link(self.device_id)},
+                    description_placeholders={"findings": findings_markdown(entries, lang), "link": panel_link(self.device_id)},
                 )
             schema: dict[Any, Any] = {}
             if opt_replace:

@@ -529,7 +529,7 @@ var U, Ce = ["card", "badge"], W = {
 		cls: "ok",
 		order: 3
 	}
-}, G = (e) => `${e.where}|${e.message}`, we = (e) => [...new Map(e.map((e) => [JSON.stringify(e), e])).values()], Te = {
+}, G = (e) => e.key ?? `${e.where}|${e.message}`, we = (e) => [...new Map(e.map((e) => [JSON.stringify(e), e])).values()], Te = {
 	tile: "Kachel",
 	markdown: "Markdown",
 	heading: "Überschrift",

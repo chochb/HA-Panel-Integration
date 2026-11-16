@@ -63,13 +63,15 @@ async def ws_capabilities(hass: HomeAssistant, connection: websocket_api.ActiveC
         vol.Required("type"): "hapanel/analyze",
         vol.Required("config"): dict,
         vol.Optional("url_path"): vol.Any(str, None),
+        vol.Optional("language"): str,
     }
 )
 @websocket_api.async_response
 async def ws_analyze(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Dashboard-Konfiguration prüfen."""
     caps = await _caps(hass)
-    connection.send_result(msg["id"], analyzer.analyze(msg["config"], msg.get("url_path"), caps))
+    lang = msg.get("language") or hass.config.language
+    connection.send_result(msg["id"], analyzer.analyze(msg["config"], msg.get("url_path"), caps, None, lang))
 
 
 @websocket_api.require_admin

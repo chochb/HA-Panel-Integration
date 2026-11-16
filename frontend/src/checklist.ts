@@ -21,6 +21,8 @@ interface Finding {
   where: string;
   replacement?: Record<string, unknown>;
   hint?: string;
+  /** Sprachunabhängige Kennung (ab Integration 0.6), sonst Ort + Text. */
+  key?: string;
 }
 
 interface TreeNode {
@@ -56,7 +58,7 @@ const LEVEL: Record<Level, { text: string; cls: string; order: number }> = {
   ok: { text: "ok", cls: "ok", order: 3 },
 };
 
-const keyOf = (f: Finding): string => `${f.where}|${f.message}`;
+const keyOf = (f: Finding): string => f.key ?? `${f.where}|${f.message}`;
 
 const uniquePaths = (paths: PathT[]): PathT[] => [...new Map(paths.map((p) => [JSON.stringify(p), p])).values()];
 
