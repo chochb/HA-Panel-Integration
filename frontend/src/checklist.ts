@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from "lit";
+import { translator, type Translator } from "./i18n";
 
 /*
  * Prüfliste eines Displays: alle Befunde des zugewiesenen Dashboards (Fehler, Warnungen, Hinweise),
@@ -51,23 +52,16 @@ interface Row {
   key: string;
 }
 
-const LEVEL: Record<Level, { text: string; cls: string; order: number }> = {
-  unsupported: { text: "Fehler", cls: "err", order: 0 },
-  partial: { text: "Warnung", cls: "warn", order: 1 },
-  superfluous: { text: "Hinweis", cls: "info", order: 2 },
-  ok: { text: "ok", cls: "ok", order: 3 },
+const LEVEL: Record<Level, { cls: string; order: number }> = {
+  unsupported: { cls: "err", order: 0 },
+  partial: { cls: "warn", order: 1 },
+  superfluous: { cls: "info", order: 2 },
+  ok: { cls: "ok", order: 3 },
 };
 
 const keyOf = (f: Finding): string => f.key ?? `${f.where}|${f.message}`;
 
 const uniquePaths = (paths: PathT[]): PathT[] => [...new Map(paths.map((p) => [JSON.stringify(p), p])).values()];
-
-const TYPE_NAMES: Record<string, string> = {
-  tile: "Kachel", markdown: "Markdown", heading: "Überschrift", thermostat: "Thermostat", weather_forecast: "Wetter",
-  "weather-forecast": "Wetter", button: "Button", entities: "Entitäten", entity: "Entität", clock: "Uhr",
-  "vertical-stack": "Stapel (vertikal)", "horizontal-stack": "Stapel (horizontal)", grid: "Raster", conditional: "Bedingt",
-  picture: "Bild", "custom:mushroom-template-card": "Mushroom-Vorlage", "custom:mushroom-chips-card": "Mushroom-Chips",
-};
 
 /** Wert an einem Konfigurationspfad. */
 const at = (cfg: any, path: PathT): any => path.reduce((o, k) => (o == null ? undefined : o[k as any]), cfg);
@@ -109,14 +103,16 @@ function condOk(hass: any, c: any): boolean | undefined {
   }
 }
 
-/** Bedingung lesbar machen, z. B. „input_boolean.gute_nacht ist on“. */
-function condText(hass: any, c: any): string {
+/** Bedingung lesbar machen, z. B. „input_boolean.gute_nacht ist on“ (Zustand roh wie in der Konfiguration). */
+function condText(hass: any, t: Translator, c: any): string {
   const name = (e: string): string => hass?.states?.[e]?.attributes?.friendly_name ?? e;
   const type = c?.condition ?? (c?.entity ? "state" : "");
-  if (type === "state") return `${name(c.entity)} ${c.state != null ? "ist" : "ist nicht"} ${[c.state ?? c.state_not].flat().join(" / ")}`;
+  if (type === "state") {
+    return t(c.state != null ? "cond_is" : "cond_is_not", { entity: name(c.entity), state: [c.state ?? c.state_not].flat().join(" / ") });
+  }
   if (type === "numeric_state") return `${name(c.entity)}${c.above != null ? ` > ${c.above}` : ""}${c.below != null ? ` < ${c.below}` : ""}`;
-  if (type === "user") return "nur für bestimmte Benutzer";
-  if (type === "and" || type === "or" || type === "not") return `${type}: ${(c.conditions ?? []).map((x: any) => condText(hass, x)).join("; ")}`;
+  if (type === "user") return t("cond_user");
+  if (type === "and" || type === "or" || type === "not") return `${type}: ${(c.conditions ?? []).map((x: any) => condText(hass, t, x)).join("; ")}`;
   return String(type);
 }
 
@@ -149,6 +145,11 @@ export class HaPanelChecklist extends LitElement {
 
   private _unsub?: () => void;
   private _timer?: number;
+
+  /** Texte in der Sprache des HA-Benutzers (folgt einem Sprachwechsel beim nächsten Rendern). */
+  private get _t(): Translator {
+    return translator(this.hass);
+  }
 
   constructor() {
     super();
@@ -202,7 +203,7 @@ export class HaPanelChecklist extends LitElement {
         this._cfg = undefined; // dann ohne Namen/Verortung aus der Konfiguration
       }
     } catch (e) {
-      this._msg = { kind: "error", text: `Prüfliste konnte nicht geladen werden: ${errText(e)}` };
+      this._msg = { kind: "error", text: this._t("checklist_failed", { err: errText(e) }) };
     }
   }
 
@@ -214,20 +215,21 @@ export class HaPanelChecklist extends LitElement {
       for (const f of n.findings) if (f.level !== "ok") out.push({ view, node: n, f, key: keyOf(f) });
       n.children.forEach((c) => walk(c, view));
     };
-    for (const f of tree.findings) if (f.level !== "ok") out.push({ view: "Dashboard", node: tree, f, key: keyOf(f) });
+    for (const f of tree.findings) if (f.level !== "ok") out.push({ view: this._t("place_dashboard"), node: tree, f, key: keyOf(f) });
     tree.children.forEach((v) => walk(v, v.label));
     return out;
   }
 
   private _actions(r: Row): [Action, string][] {
     const f = r.f;
-    const out: [Action, string][] = [["", "– keine –"]];
-    if (f.target && f.replacement) out.push(["replace", "Als Kachel darstellen"]);
-    if (f.target) out.push(["remove", "Entfernen"]);
+    const t = this._t;
+    const out: [Action, string][] = [["", t("action_none")]];
+    if (f.target && f.replacement) out.push(["replace", t("action_replace")]);
+    if (f.target) out.push(["remove", t("action_remove")]);
     if (WHOLE_KINDS.includes(r.node.kind) && r.node.path.length) {
-      out.push(["remove_node", r.node.kind === "badge" ? "Ganzen Badge entfernen" : "Ganze Karte entfernen"]);
+      out.push(["remove_node", t(r.node.kind === "badge" ? "action_remove_badge" : "action_remove_card")]);
     }
-    out.push(["ignore", "Ignorieren"]);
+    out.push(["ignore", t("action_ignore")]);
     return out;
   }
 
@@ -240,7 +242,7 @@ export class HaPanelChecklist extends LitElement {
     const rows = this._pending();
     if (!rep || !rows.length) return;
     const fixes = rows.filter((r) => ["replace", "remove", "remove_node"].includes(this._choice[r.key]));
-    if (fixes.length && !confirm(`${fixes.length} Änderung(en) am Dashboard „${rep.title}“ speichern?\nVorher wird eine Sicherung angelegt.`)) return;
+    if (fixes.length && !confirm(this._t("confirm_fix", { n: fixes.length, title: rep.title }))) return;
     this._busy = true;
     try {
       const ign = rows.filter((r) => this._choice[r.key] === "ignore").map((r) => r.key);
@@ -258,10 +260,10 @@ export class HaPanelChecklist extends LitElement {
         });
       }
       this._choice = {};
-      this._msg = { kind: "ok", text: `${rows.length} Aktion(en) ausgeführt${fixes.length ? " (Sicherung angelegt)" : ""}.` };
+      this._msg = { kind: "ok", text: this._t(fixes.length ? "applied_backup" : "applied", { n: rows.length }) };
       await this._load(true);
     } catch (e) {
-      this._msg = { kind: "error", text: `Anwenden fehlgeschlagen: ${errText(e)}` };
+      this._msg = { kind: "error", text: this._t("apply_failed", { err: errText(e) }) };
     } finally {
       this._busy = false;
     }
@@ -289,29 +291,30 @@ export class HaPanelChecklist extends LitElement {
   /** Wo im Dashboard: Badge, Titel, Abschnitt n (mit Überschrift), Pop-up, Fußzeile. */
   private _place(path: PathT): string {
     const cfg = this._cfg;
-    if (path[0] !== "views") return "Dashboard";
+    const t = this._t;
+    if (path[0] !== "views") return t("place_dashboard");
     const view = at(cfg, path.slice(0, 2));
     // Pop-up hat Vorrang: es erscheint unabhängig vom Abschnitt
     for (let i = path.length; i > 2; i--) {
       const c = at(cfg, path.slice(0, i));
-      if (isPopup(c)) return `Pop-up ${c.hash ?? ""}`.trim();
+      if (isPopup(c)) return t("place_popup", { hash: c.hash ?? "" }).trim();
     }
     switch (path[2]) {
       case undefined:
-        return "Ansicht (Einstellungen)";
+        return t("place_view_settings");
       case "badges":
-        return "Badge";
+        return t("place_badge");
       case "header":
-        return "Titel";
+        return t("place_header");
       case "footer":
-        return "Fußzeile";
+        return t("place_footer");
       case "cards":
-        return "Karten";
+        return t("place_cards");
       case "sections": {
         const n = Number(path[3]);
         const sec = view?.sections?.[n];
         const head = (sec?.cards ?? []).find((c: any) => c?.type === "heading" && c.heading)?.heading ?? sec?.title;
-        return `Abschnitt ${n + 1}${head ? ` · ${head}` : ""}`;
+        return `${t("place_section", { n: n + 1 })}${head ? ` · ${head}` : ""}`;
       }
       default:
         return String(path[2]);
@@ -322,13 +325,14 @@ export class HaPanelChecklist extends LitElement {
   private _name(r: Row): { name: string; kind: string } {
     const obj = at(this._cfg, r.node.path);
     const label = r.node.label;
+    const t = this._t;
     const kindFallback = label.split(" · ")[0];
     if (!obj || typeof obj !== "object") return { name: label.split(" · ")[1] ?? kindFallback, kind: kindFallback };
     let kind: string;
-    if (r.node.kind === "badge") kind = obj.type && obj.type !== "entity" ? `${obj.type[0].toUpperCase()}${obj.type.slice(1)}-Badge` : "Entität-Badge";
-    else if (r.node.kind === "view") kind = "Ansicht";
-    else if (obj.type === "custom:bubble-card") kind = `Bubble-${obj.card_type === "pop-up" ? "Pop-up" : (obj.card_type ?? "button").replace(/^./, (c: string) => c.toUpperCase())}`;
-    else kind = TYPE_NAMES[obj.type] ?? String(obj.type ?? kindFallback);
+    if (r.node.kind === "badge") kind = obj.type && obj.type !== "entity" ? t("kind_badge", { type: `${obj.type[0].toUpperCase()}${obj.type.slice(1)}` }) : t("kind_badge_entity");
+    else if (r.node.kind === "view") kind = t("kind_view");
+    else if (obj.type === "custom:bubble-card") kind = t("kind_bubble", { type: obj.card_type === "pop-up" ? "Pop-up" : (obj.card_type ?? "button").replace(/^./, (c: string) => c.toUpperCase()) });
+    else kind = t.opt(`type_${obj.type}`) ?? String(obj.type ?? kindFallback);
     const friendly = (e: any): string | undefined => (typeof e === "string" ? this.hass?.states?.[e]?.attributes?.friendly_name ?? e : undefined);
     const plain = (v: any): string | undefined => (typeof v === "string" && v.trim() && !/{{|{%/.test(v) ? v.trim() : undefined);
     const nav = [obj.tap_action, obj.badge_action, obj.button_action?.tap_action].find((a: any) => a?.navigation_path)?.navigation_path;
@@ -336,7 +340,7 @@ export class HaPanelChecklist extends LitElement {
       plain(obj.name) ?? plain(obj.heading) ?? plain(obj.primary) ?? plain(obj.title) ?? friendly(obj.entity) ??
       (isPopup(obj) ? obj.hash : undefined) ?? plain(obj.text) ??
       (plain(obj.content) ? obj.content.replace(/[#*_>`]/g, "").trim().split("\n")[0].slice(0, 40) : undefined) ??
-      (typeof obj.content === "string" ? `${kind} (Vorlage)` : undefined) ??
+      (typeof obj.content === "string" ? t("kind_template", { kind }) : undefined) ??
       (nav ? `→ ${nav}` : undefined) ?? kind;
     return { name, kind };
   }
@@ -349,30 +353,31 @@ export class HaPanelChecklist extends LitElement {
       const o = at(cfg, path.slice(0, i));
       if (!o || typeof o !== "object" || Array.isArray(o)) continue;
       const conds = [...(Array.isArray(o.visibility) ? o.visibility : []), ...(o.type === "conditional" && Array.isArray(o.conditions) ? o.conditions : [])];
-      for (const c of conds) if (condOk(this.hass, c) === false) return `Aktuell ausgeblendet – sichtbar, wenn ${condText(this.hass, c)}`;
+      for (const c of conds) if (condOk(this.hass, c) === false) return this._t("hidden_when", { cond: condText(this.hass, this._t, c) });
     }
     return undefined;
   }
 
   private _row(r: Row, ignored: boolean): TemplateResult {
+    const t = this._t;
     const lv = LEVEL[r.f.level];
     const { name, kind } = this._name(r);
     const hidden = this._hidden(r.node.path);
     return html`<div class="row ${lv.cls} ${ignored ? "ignored" : ""}">
-      <span class="chip ${lv.cls}">${lv.text}</span>
+      <span class="chip ${lv.cls}">${t(`level_${r.f.level}`)}</span>
       <div class="txt">
         <div class="lbl">
           <span class="place">${this._place(r.node.path)}</span>
           <span class="name">${name}</span>
           ${kind !== name ? html`<span class="kind">${kind}</span>` : nothing}
-          ${hidden ? html`<span class="hidtxt" title=${hidden}><ha-icon class="hid" icon="mdi:eye-off-outline"></ha-icon> ausgeblendet</span>` : nothing}
+          ${hidden ? html`<span class="hidtxt" title=${hidden}><ha-icon class="hid" icon="mdi:eye-off-outline"></ha-icon> ${t("hidden")}</span>` : nothing}
         </div>
         <div class="message">${r.f.message}</div>
-        ${r.f.hint ? html`<div class="hint2">Tipp: ${r.f.hint}</div>` : nothing}
+        ${r.f.hint ? html`<div class="hint2">${t("tip", { hint: r.f.hint })}</div>` : nothing}
       </div>
-      <button class="small" title="Im Viewer im HA-Editor öffnen" @click=${() => this._openEditor(r.node)}>✎ Bearbeiten</button>
+      <button class="small" title=${t("edit_title")} @click=${() => this._openEditor(r.node)}>${t("edit")}</button>
       ${ignored
-        ? html`<button class="small" @click=${() => this._unignore([r.key])}>Wieder anzeigen</button>`
+        ? html`<button class="small" @click=${() => this._unignore([r.key])}>${t("unignore")}</button>`
         : html`<select
             .value=${this._choice[r.key] ?? ""}
             @change=${(e: Event) => (this._choice = { ...this._choice, [r.key]: (e.target as HTMLSelectElement).value as Action })}
@@ -383,8 +388,9 @@ export class HaPanelChecklist extends LitElement {
   }
 
   protected render(): TemplateResult {
+    const t = this._t;
     const rep = this._report;
-    if (!rep) return html`<div class="hint">Lädt …</div>`;
+    if (!rep) return html`<div class="hint">${t("loading")}</div>`;
     if (rep.error) return html`<div class="msg error">${rep.error}</div>`;
     const ign = new Set(rep.ignored);
     const all = this._rows().sort((a, b) => LEVEL[a.f.level].order - LEVEL[b.f.level].order);
@@ -395,14 +401,18 @@ export class HaPanelChecklist extends LitElement {
     const pending = this._pending().length;
     return html`
       <div class="head">
-        <span class="chip err">${count("unsupported")} Fehler</span>
-        <span class="chip warn">${count("partial")} Warnungen</span>
-        <span class="chip info">${count("superfluous")} Hinweise</span>
-        <span class="meta">„${rep.title}“ · geprüft gegen HA Panel ${rep.analysis?.app_version} · ${rep.checked ? new Date(rep.checked).toLocaleString() : ""}</span>
+        <span class="chip err">${t("count_unsupported", { n: count("unsupported") })}</span>
+        <span class="chip warn">${t("count_partial", { n: count("partial") })}</span>
+        <span class="chip info">${t("count_superfluous", { n: count("superfluous") })}</span>
+        <span class="meta">${t("checked_meta", {
+          title: rep.title,
+          version: rep.analysis?.app_version ?? "",
+          time: rep.checked ? new Date(rep.checked).toLocaleString(t.lang) : "",
+        })}</span>
         <span class="spacer"></span>
-        <label><input type="checkbox" .checked=${this._showInfo} @change=${(e: Event) => (this._showInfo = (e.target as HTMLInputElement).checked)} /> Hinweise zeigen</label>
-        <button class="small" ?disabled=${this._busy} @click=${() => this._load(true)}>Neu prüfen</button>
-        <button class="primary" ?disabled=${this._busy || !pending} @click=${this._apply}>${pending ? `${pending} Aktion(en) anwenden` : "Anwenden"}</button>
+        <label><input type="checkbox" .checked=${this._showInfo} @change=${(e: Event) => (this._showInfo = (e.target as HTMLInputElement).checked)} /> ${t("show_notes")}</label>
+        <button class="small" ?disabled=${this._busy} @click=${() => this._load(true)}>${t("recheck")}</button>
+        <button class="primary" ?disabled=${this._busy || !pending} @click=${this._apply}>${pending ? t("apply_n", { n: pending }) : t("apply")}</button>
       </div>
       ${this._msg ? html`<div class="msg ${this._msg.kind}" @click=${() => (this._msg = undefined)}>${this._msg.text}</div>` : nothing}
       ${open.length
@@ -412,13 +422,13 @@ export class HaPanelChecklist extends LitElement {
               ${open.filter((r) => r.view === v).map((r) => this._row(r, false))}
             </section>`,
           )
-        : html`<div class="msg ok">Keine offenen Befunde.</div>`}
+        : html`<div class="msg ok">${t("no_findings")}</div>`}
       ${ignored.length
         ? html`<section class="group">
-            <h3 class="toggle" @click=${() => (this._showIgnored = !this._showIgnored)}>${this._showIgnored ? "▾" : "▸"} Ignoriert (${ignored.length})</h3>
+            <h3 class="toggle" @click=${() => (this._showIgnored = !this._showIgnored)}>${this._showIgnored ? "▾" : "▸"} ${t("ignored_n", { n: ignored.length })}</h3>
             ${this._showIgnored
               ? html`${ignored.map((r) => this._row(r, true))}
-                  <button class="small" @click=${() => this._unignore(ignored.map((r) => r.key))}>Alle wieder anzeigen</button>`
+                  <button class="small" @click=${() => this._unignore(ignored.map((r) => r.key))}>${t("unignore_all")}</button>`
               : nothing}
           </section>`
         : nothing}

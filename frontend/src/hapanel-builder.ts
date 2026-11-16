@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing, type TemplateResult } from "lit";
 import "./checklist";
+import { translator, type Translator } from "./i18n";
 
 /*
  * Wanddisplay-Vergleich: das zugewiesene HA-Dashboard (ohne HA-Kopfleiste, in Displaygröße) neben einem
@@ -109,6 +110,11 @@ export class HaPanelCompare extends LitElement {
   private _shotAgain = false;
   private _hooked?: Window;
 
+  /** Texte in der Sprache des HA-Benutzers (folgt einem Sprachwechsel beim nächsten Rendern). */
+  private get _t(): Translator {
+    return translator(this.hass);
+  }
+
   constructor() {
     super();
     this._devices = [];
@@ -159,7 +165,7 @@ export class HaPanelCompare extends LitElement {
         this._devices[0];
       if (dev) this._select(dev.device_id);
     } catch (e) {
-      this._err = `Displays konnten nicht geladen werden: ${errText(e)}`;
+      this._err = this._t("devices_failed", { err: errText(e) });
     }
   }
 
@@ -207,7 +213,7 @@ export class HaPanelCompare extends LitElement {
     if (!req) return;
     if (++req.tries > 60) {
       this._editReq = undefined;
-      this._err = "Editor konnte nicht geöffnet werden – Element bitte im Bearbeitungsmodus anklicken.";
+      this._err = this._t("editor_failed");
       return;
     }
     const root = deepFind(doc, "hui-root");
@@ -259,7 +265,7 @@ export class HaPanelCompare extends LitElement {
         collectPopups(v.cards ?? [], pops);
         for (const sec of v.sections ?? []) collectPopups(sec.cards ?? [], pops);
         if (v.header?.card) collectPopups([v.header.card], pops);
-        return { idx, title: v.title || v.path || `Ansicht ${idx + 1}`, path: v.path ?? String(idx), subview: !!v.subview, popups: [...new Set(pops)] };
+        return { idx, title: v.title || v.path || this._t("view_n", { n: idx + 1 }), path: v.path ?? String(idx), subview: !!v.subview, popups: [...new Set(pops)] };
       });
     } catch {
       /* ohne Leiste */
@@ -359,14 +365,14 @@ export class HaPanelCompare extends LitElement {
   private async _navigate(path: string): Promise<void> {
     const dev = this._dev();
     if (!dev?.online) {
-      this._err = "Display nicht verbunden.";
+      this._err = this._t("not_connected");
       return;
     }
     try {
       await this.hass.callWS({ type: "hapanel/device/navigate", device_id: dev.device_id, path });
       this._scheduleShot(700);
     } catch (e) {
-      this._err = `Display konnte nicht umschalten: ${errText(e)}`;
+      this._err = this._t("navigate_failed", { err: errText(e) });
       this._scheduleShot(300);
     }
   }
@@ -390,7 +396,7 @@ export class HaPanelCompare extends LitElement {
       const res = await this.hass.callWS({ type: "hapanel/preview", device_id: dev.device_id, source: "screen", scale: 0.5, quality: 80 });
       this._shot = { url: `data:image/jpeg;base64,${res.image}`, w: res.width, h: res.height, at: Date.now() };
     } catch (e) {
-      this._err = `Screenshot fehlgeschlagen: ${errText(e)}`;
+      this._err = this._t("screenshot_failed", { err: errText(e) });
     } finally {
       this._busy = false;
       if (this._shotAgain) {
@@ -410,67 +416,69 @@ export class HaPanelCompare extends LitElement {
 
   private _renderNav(): TemplateResult | typeof nothing {
     if (!this._views.length) return nothing;
+    const t = this._t;
     const cur = this._curView();
     const hash = this._loc.split("#")[1] ?? "";
     return html`<div class="nav">
       ${this._views.map(
-        (v) => html`<button class="${cur?.idx === v.idx ? "on" : ""} ${v.subview ? "sub" : ""}" title=${v.subview ? "Unteransicht" : "Ansicht"} @click=${() => this._go(v.path)}>
+        (v) => html`<button class="${cur?.idx === v.idx ? "on" : ""} ${v.subview ? "sub" : ""}" title=${t(v.subview ? "subview" : "view")} @click=${() => this._go(v.path)}>
           ${v.subview ? "↳ " : ""}${v.title}
         </button>`,
       )}
     </div>
     ${cur?.popups.length
       ? html`<div class="nav pops">
-          <span class="lbl">Pop-ups:</span>
+          <span class="lbl">${t("popups")}</span>
           ${cur.popups.map((h) => html`<button class=${hash === h ? "on" : ""} @click=${() => this._go(cur.path, h)}>#${h}</button>`)}
-          ${hash ? html`<button @click=${() => this._go(cur.path)}>schließen</button>` : nothing}
+          ${hash ? html`<button @click=${() => this._go(cur.path)}>${t("close")}</button>` : nothing}
         </div>`
       : nothing}`;
   }
 
   protected render(): TemplateResult {
+    const t = this._t;
     const dev = this._dev();
     const f = dev ? this._size(dev) : undefined;
     return html`
       <div class="toolbar">
         ${this.narrow
-          ? html`<button class="menu" title="Menü" @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true }))}>☰</button>`
+          ? html`<button class="menu" title=${t("menu")} @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true }))}>☰</button>`
           : nothing}
-        <h1>Wanddisplays</h1>
+        <h1>${t("title")}</h1>
         <select @change=${(e: Event) => this._select((e.target as HTMLSelectElement).value)}>
           ${this._devices.map((d) => html`<option value=${d.device_id} ?selected=${d.device_id === this._deviceId}>${d.online ? "●" : "○"} ${d.name.split(" · ")[0]}</option>`)}
         </select>
-        ${dev ? html`<span class="meta">${this._dash(dev) || "kein Dashboard"} · App ${dev.app_version}</span>` : nothing}
+        ${dev ? html`<span class="meta">${this._dash(dev) || t("no_dashboard")} · ${t("app_version", { version: dev.app_version })}</span>` : nothing}
         <span class="spacer"></span>
         ${dev
-          ? html`<label><input type="checkbox" .checked=${this._sync} @change=${(e: Event) => (this._sync = (e.target as HTMLInputElement).checked)} /> Display mitschalten</label>
+          ? html`<label><input type="checkbox" .checked=${this._sync} @change=${(e: Event) => (this._sync = (e.target as HTMLInputElement).checked)} /> ${t("sync")}</label>
               ${this._side === "shot"
-                ? html`<button ?disabled=${!dev || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>`
+                ? html`<button ?disabled=${!dev || this._busy} @click=${() => this._takeShot()}>${t(this._busy ? "screenshot_busy" : "screenshot")}</button>`
                 : nothing}`
           : nothing}
       </div>
       ${this._err ? html`<div class="msg" @click=${() => (this._err = undefined)}>${this._err}</div>` : nothing}
       ${!dev
-        ? html`<div class="hint">Noch kein Display angemeldet.</div>`
+        ? html`<div class="hint">${t("no_device")}</div>`
         : !this._dash(dev)
-          ? html`<div class="hint">Dem Display ist kein Dashboard zugewiesen (Gerät → Auswahl „Dashboard“).</div>`
+          ? html`<div class="hint">${t("no_assigned")}</div>`
           : html`${this._renderNav()}<div class="pair">
               <div class="col">
                 <div class="cap">
-                  HA-Dashboard
-                  ${this._outside ? html`<button class="back" @click=${() => this._home()}>← Zurück zum Dashboard</button>` : nothing}
+                  ${t("ha_dashboard")}
+                  ${this._outside ? html`<button class="back" @click=${() => this._home()}>${t("back")}</button>` : nothing}
                 </div>
                 <div class="box" style="width:${f!.w * f!.s}px;height:${f!.h * f!.s}px">
-                  <iframe src=${this._src} style="width:${f!.w}px;height:${f!.h}px;transform:scale(${f!.s})" title="HA-Dashboard"></iframe>
+                  <iframe src=${this._src} style="width:${f!.w}px;height:${f!.h}px;transform:scale(${f!.s})" title=${t("ha_dashboard")}></iframe>
                 </div>
               </div>
               <div class="col side">
                 <div class="cap">
                   <span class="tabs">
-                    <button class=${this._side === "check" ? "on" : ""} @click=${() => (this._side = "check")}>Prüfliste</button>
-                    <button class=${this._side === "shot" ? "on" : ""} @click=${() => this._showShot()}>Echtbild</button>
+                    <button class=${this._side === "check" ? "on" : ""} @click=${() => (this._side = "check")}>${t("tab_checklist")}</button>
+                    <button class=${this._side === "shot" ? "on" : ""} @click=${() => this._showShot()}>${t("tab_screen")}</button>
                   </span>
-                  ${this._side === "shot" && this._shot ? html`<span class="age">${new Date(this._shot.at).toLocaleTimeString()}</span>` : nothing}
+                  ${this._side === "shot" && this._shot ? html`<span class="age">${new Date(this._shot.at).toLocaleTimeString(t.lang)}</span>` : nothing}
                 </div>
                 ${this._side === "check"
                   ? html`<div class="list" style="height:${f!.h * f!.s}px">
@@ -481,7 +489,7 @@ export class HaPanelCompare extends LitElement {
                       ></hapanel-checklist>
                     </div>`
                   : html`<div class="box shot" style="width:${f!.w * f!.s}px;height:${f!.h * f!.s}px">
-                      ${this._shot ? html`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt="Screenshot vom Display" />` : html`<div class="hint">Noch kein Screenshot.</div>`}
+                      ${this._shot ? html`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt=${t("screenshot_alt")} />` : html`<div class="hint">${t("no_screenshot")}</div>`}
                     </div>`}
               </div>
             </div>`}

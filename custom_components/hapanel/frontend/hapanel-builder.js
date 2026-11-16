@@ -58,23 +58,23 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 		}
 		return n;
 	}
-}, g = (e, t) => !l(e, t), _ = {
+}, ae = (e, t) => !l(e, t), oe = {
 	attribute: !0,
 	type: String,
 	converter: h,
 	reflect: !1,
 	useDefault: !1,
-	hasChanged: g
+	hasChanged: ae
 };
 Symbol.metadata ??= Symbol("metadata"), f.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var v = class extends HTMLElement {
+var g = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
 	}
 	static get observedAttributes() {
 		return this.finalize(), this._$Eh && [...this._$Eh.keys()];
 	}
-	static createProperty(e, t = _) {
+	static createProperty(e, t = oe) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
 			r !== void 0 && u(this.prototype, e, r);
@@ -100,7 +100,7 @@ var v = class extends HTMLElement {
 		};
 	}
 	static getPropertyOptions(e) {
-		return this.elementProperties.get(e) ?? _;
+		return this.elementProperties.get(e) ?? oe;
 	}
 	static _$Ei() {
 		if (this.hasOwnProperty(m("elementProperties"))) return;
@@ -187,7 +187,7 @@ var v = class extends HTMLElement {
 	requestUpdate(e, t, n, r = !1, i) {
 		if (e !== void 0) {
 			let a = this.constructor;
-			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? g)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
+			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? ae)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
 			this.C(e, t, n);
 		}
 		!1 === this.isUpdatePending && (this._$ES = this._$EP());
@@ -251,24 +251,24 @@ var v = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-v.elementStyles = [], v.shadowRootOptions = { mode: "open" }, v[m("elementProperties")] = /* @__PURE__ */ new Map(), v[m("finalized")] = /* @__PURE__ */ new Map(), ie?.({ ReactiveElement: v }), (f.reactiveElementVersions ??= []).push("2.1.2");
+g.elementStyles = [], g.shadowRootOptions = { mode: "open" }, g[m("elementProperties")] = /* @__PURE__ */ new Map(), g[m("finalized")] = /* @__PURE__ */ new Map(), ie?.({ ReactiveElement: g }), (f.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var y = globalThis, ae = (e) => e, b = y.trustedTypes, oe = b ? b.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, x = "$lit$", S = `lit$${Math.random().toFixed(9).slice(2)}$`, C = "?" + S, se = `<${C}>`, w = document, T = () => w.createComment(""), E = (e) => e === null || typeof e != "object" && typeof e != "function", D = Array.isArray, ce = (e) => D(e) || typeof e?.[Symbol.iterator] == "function", O = "[ 	\n\f\r]", k = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, le = /-->/g, ue = />/g, A = RegExp(`>|${O}(?:([^\\s"'>=/]+)(${O}*=${O}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), de = /'/g, fe = /"/g, pe = /^(?:script|style|textarea|title)$/i, j = ((e) => (t, ...n) => ({
+var _ = globalThis, v = (e) => e, y = _.trustedTypes, b = y ? y.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, se = "$lit$", x = `lit$${Math.random().toFixed(9).slice(2)}$`, ce = "?" + x, le = `<${ce}>`, S = document, C = () => S.createComment(""), w = (e) => e === null || typeof e != "object" && typeof e != "function", T = Array.isArray, ue = (e) => T(e) || typeof e?.[Symbol.iterator] == "function", E = "[ 	\n\f\r]", D = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, O = /-->/g, k = />/g, A = RegExp(`>|${E}(?:([^\\s"'>=/]+)(${E}*=${E}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), de = /'/g, fe = /"/g, pe = /^(?:script|style|textarea|title)$/i, j = ((e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}))(1), M = Symbol.for("lit-noChange"), N = Symbol.for("lit-nothing"), P = /* @__PURE__ */ new WeakMap(), F = w.createTreeWalker(w, 129);
+}))(1), M = Symbol.for("lit-noChange"), N = Symbol.for("lit-nothing"), P = /* @__PURE__ */ new WeakMap(), F = S.createTreeWalker(S, 129);
 function I(e, t) {
-	if (!D(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return oe === void 0 ? t : oe.createHTML(t);
+	if (!T(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return b === void 0 ? t : b.createHTML(t);
 }
 var me = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = k;
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = D;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === k ? c[1] === "!--" ? o = le : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = A) : (pe.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = A) : o = ue : o === A ? c[0] === ">" ? (o = i ?? k, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? A : c[3] === "\"" ? fe : de) : o === fe || o === de ? o = A : o === le || o === ue ? o = k : (o = A, i = void 0);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === D ? c[1] === "!--" ? o = O : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = A) : (pe.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = A) : o = k : o === A ? c[0] === ">" ? (o = i ?? D, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? A : c[3] === "\"" ? fe : de) : o === fe || o === de ? o = A : o === O || o === k ? o = D : (o = A, i = void 0);
 		let d = o === A && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === k ? n + se : l >= 0 ? (r.push(s), n.slice(0, l) + x + n.slice(l) + S + d) : n + S + (l === -2 ? t : d);
+		a += o === D ? n + le : l >= 0 ? (r.push(s), n.slice(0, l) + se + n.slice(l) + x + d) : n + x + (l === -2 ? t : d);
 	}
 	return [I(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
 }, L = class e {
@@ -282,8 +282,8 @@ var me = (e, t) => {
 		}
 		for (; (i = F.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(x)) {
-					let t = u[o++], n = i.getAttribute(e).split(S), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(se)) {
+					let t = u[o++], n = i.getAttribute(e).split(x), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
@@ -291,45 +291,45 @@ var me = (e, t) => {
 						strings: n,
 						ctor: r[1] === "." ? ge : r[1] === "?" ? _e : r[1] === "@" ? ve : B
 					}), i.removeAttribute(e);
-				} else e.startsWith(S) && (c.push({
+				} else e.startsWith(x) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
 				if (pe.test(i.tagName)) {
-					let e = i.textContent.split(S), t = e.length - 1;
+					let e = i.textContent.split(x), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = b ? b.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], T()), F.nextNode(), c.push({
+						i.textContent = y ? y.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], C()), F.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], T());
+						i.append(e[t], C());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === C) c.push({
+				if (i.data === ce) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(S, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(x, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += S.length - 1;
+					}), e += x.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = w.createElement("template");
+		let n = S.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
 function R(e, t, n = e, r) {
 	if (t === M) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = E(t) ? void 0 : t._$litDirective$;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = w(t) ? void 0 : t._$litDirective$;
 	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = R(e, i._$AS(e, t.values), i, r)), t;
 }
 var he = class {
@@ -343,7 +343,7 @@ var he = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? w).importNode(t, !0);
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? S).importNode(t, !0);
 		F.currentNode = r;
 		let i = F.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
@@ -353,7 +353,7 @@ var he = class {
 			}
 			a !== s?.index && (i = F.nextNode(), a++);
 		}
-		return F.currentNode = w, r;
+		return F.currentNode = S, r;
 	}
 	p(e) {
 		let t = 0;
@@ -377,7 +377,7 @@ var he = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = R(this, e, t), E(e) ? e === N || e == null || e === "" ? (this._$AH !== N && this._$AR(), this._$AH = N) : e !== this._$AH && e !== M && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ce(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = R(this, e, t), w(e) ? e === N || e == null || e === "" ? (this._$AH !== N && this._$AR(), this._$AH = N) : e !== this._$AH && e !== M && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ue(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,7 +386,7 @@ var he = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== N && E(this._$AH) ? this._$AA.nextSibling.data = e : this.T(w.createTextNode(e)), this._$AH = e;
+		this._$AH !== N && w(this._$AH) ? this._$AA.nextSibling.data = e : this.T(S.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
 		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = L.createElement(I(n.h, n.h[0]), this.options)), n);
@@ -401,15 +401,15 @@ var he = class {
 		return t === void 0 && P.set(e.strings, t = new L(e)), t;
 	}
 	k(t) {
-		D(this._$AH) || (this._$AH = [], this._$AR());
+		T(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(T()), this.O(T()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(C()), this.O(C()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = ae(e).nextSibling;
-			ae(e).remove(), e = t;
+			let t = v(e).nextSibling;
+			v(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
@@ -427,10 +427,10 @@ var he = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = R(this, e, t, 0), a = !E(e) || e !== this._$AH && e !== M, a && (this._$AH = e);
+		if (i === void 0) e = R(this, e, t, 0), a = !w(e) || e !== this._$AH && e !== M, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = R(this, r[n + o], t, o), s === M && (s = this._$AH[o]), a ||= !E(s) || s !== this._$AH[o], s === N ? e = N : e !== N && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = R(this, r[n + o], t, o), s === M && (s = this._$AH[o]), a ||= !w(s) || s !== this._$AH[o], s === N ? e = N : e !== N && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
@@ -473,16 +473,16 @@ var he = class {
 	_$AI(e) {
 		R(this, e);
 	}
-}, be = y.litHtmlPolyfillSupport;
-be?.(L, z), (y.litHtmlVersions ??= []).push("3.3.3");
+}, be = _.litHtmlPolyfillSupport;
+be?.(L, z), (_.litHtmlVersions ??= []).push("3.3.3");
 var xe = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new z(t.insertBefore(T(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new z(t.insertBefore(C(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, V = globalThis, H = class extends v {
+}, V = globalThis, H = class extends g {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -507,48 +507,278 @@ var xe = (e, t, n) => {
 H._$litElement$ = !0, H.finalized = !0, V.litElementHydrateSupport?.({ LitElement: H });
 var Se = V.litElementPolyfillSupport;
 Se?.({ LitElement: H }), (V.litElementVersions ??= []).push("4.2.2");
+// src/i18n/en.ts
+var Ce = {
+	title: "Wall displays",
+	menu: "Menu",
+	devices_failed: "Could not load the displays: {err}",
+	no_dashboard: "no dashboard",
+	app_version: "App {version}",
+	sync: "Sync display",
+	screenshot: "Screenshot",
+	screenshot_busy: "Screenshot …",
+	no_device: "No display has registered yet.",
+	no_assigned: "No dashboard is assigned to this display (device → select “Dashboard”).",
+	ha_dashboard: "HA dashboard",
+	back: "← Back to the dashboard",
+	tab_checklist: "Checklist",
+	tab_screen: "Live screen",
+	screenshot_alt: "Screenshot of the display",
+	no_screenshot: "No screenshot yet.",
+	view_n: "View {n}",
+	view: "View",
+	subview: "Subview",
+	popups: "Pop-ups:",
+	close: "close",
+	not_connected: "Display not connected.",
+	navigate_failed: "Display could not switch: {err}",
+	screenshot_failed: "Screenshot failed: {err}",
+	editor_failed: "Could not open the editor – please click the element in edit mode.",
+	loading: "Loading …",
+	checklist_failed: "Could not load the checklist: {err}",
+	level_unsupported: "Error",
+	level_partial: "Warning",
+	level_superfluous: "Note",
+	level_ok: "ok",
+	count_unsupported: {
+		one: "{n} error",
+		other: "{n} errors"
+	},
+	count_partial: {
+		one: "{n} warning",
+		other: "{n} warnings"
+	},
+	count_superfluous: {
+		one: "{n} note",
+		other: "{n} notes"
+	},
+	checked_meta: "“{title}” · checked against HA Panel {version} · {time}",
+	show_notes: "Show notes",
+	recheck: "Check again",
+	apply: "Apply",
+	apply_n: {
+		one: "Apply {n} action",
+		other: "Apply {n} actions"
+	},
+	no_findings: "No open findings.",
+	ignored_n: "Ignored ({n})",
+	unignore: "Show again",
+	unignore_all: "Show all again",
+	edit: "✎ Edit",
+	edit_title: "Open in the HA editor (viewer)",
+	tip: "Tip: {hint}",
+	hidden: "hidden",
+	hidden_when: "Currently hidden – visible when {cond}",
+	cond_is: "{entity} is {state}",
+	cond_is_not: "{entity} is not {state}",
+	cond_user: "only for certain users",
+	action_none: "– none –",
+	action_replace: "Show as tile",
+	action_remove: "Remove",
+	action_remove_card: "Remove entire card",
+	action_remove_badge: "Remove entire badge",
+	action_ignore: "Ignore",
+	confirm_fix: {
+		one: "Save {n} change to dashboard “{title}”?\nA backup is created first.",
+		other: "Save {n} changes to dashboard “{title}”?\nA backup is created first."
+	},
+	applied: {
+		one: "{n} action done.",
+		other: "{n} actions done."
+	},
+	applied_backup: {
+		one: "{n} action done (backup created).",
+		other: "{n} actions done (backup created)."
+	},
+	apply_failed: "Applying failed: {err}",
+	place_dashboard: "Dashboard",
+	place_popup: "Pop-up {hash}",
+	place_view_settings: "View (settings)",
+	place_badge: "Badge",
+	place_header: "Title",
+	place_footer: "Footer",
+	place_cards: "Cards",
+	place_section: "Section {n}",
+	kind_view: "View",
+	kind_badge: "{type} badge",
+	kind_badge_entity: "Entity badge",
+	kind_bubble: "Bubble {type}",
+	kind_template: "{kind} (template)",
+	type_tile: "Tile",
+	type_markdown: "Markdown",
+	type_heading: "Heading",
+	type_thermostat: "Thermostat",
+	type_weather_forecast: "Weather",
+	"type_weather-forecast": "Weather",
+	type_button: "Button",
+	type_entities: "Entities",
+	type_entity: "Entity",
+	type_clock: "Clock",
+	"type_vertical-stack": "Stack (vertical)",
+	"type_horizontal-stack": "Stack (horizontal)",
+	type_grid: "Grid",
+	type_conditional: "Conditional",
+	type_picture: "Picture",
+	"type_custom:mushroom-template-card": "Mushroom template",
+	"type_custom:mushroom-chips-card": "Mushroom chips"
+}, we = {
+	title: "Wanddisplays",
+	menu: "Menü",
+	devices_failed: "Displays konnten nicht geladen werden: {err}",
+	no_dashboard: "kein Dashboard",
+	app_version: "App {version}",
+	sync: "Display mitschalten",
+	screenshot: "Screenshot",
+	screenshot_busy: "Screenshot …",
+	no_device: "Noch kein Display angemeldet.",
+	no_assigned: "Dem Display ist kein Dashboard zugewiesen (Gerät → Auswahl „Dashboard“).",
+	ha_dashboard: "HA-Dashboard",
+	back: "← Zurück zum Dashboard",
+	tab_checklist: "Prüfliste",
+	tab_screen: "Echtbild",
+	screenshot_alt: "Screenshot vom Display",
+	no_screenshot: "Noch kein Screenshot.",
+	view_n: "Ansicht {n}",
+	view: "Ansicht",
+	subview: "Unteransicht",
+	popups: "Pop-ups:",
+	close: "schließen",
+	not_connected: "Display nicht verbunden.",
+	navigate_failed: "Display konnte nicht umschalten: {err}",
+	screenshot_failed: "Screenshot fehlgeschlagen: {err}",
+	editor_failed: "Editor konnte nicht geöffnet werden – Element bitte im Bearbeitungsmodus anklicken.",
+	loading: "Lädt …",
+	checklist_failed: "Prüfliste konnte nicht geladen werden: {err}",
+	level_unsupported: "Fehler",
+	level_partial: "Warnung",
+	level_superfluous: "Hinweis",
+	level_ok: "ok",
+	count_unsupported: "{n} Fehler",
+	count_partial: {
+		one: "{n} Warnung",
+		other: "{n} Warnungen"
+	},
+	count_superfluous: {
+		one: "{n} Hinweis",
+		other: "{n} Hinweise"
+	},
+	checked_meta: "„{title}“ · geprüft gegen HA Panel {version} · {time}",
+	show_notes: "Hinweise zeigen",
+	recheck: "Neu prüfen",
+	apply: "Anwenden",
+	apply_n: {
+		one: "{n} Aktion anwenden",
+		other: "{n} Aktionen anwenden"
+	},
+	no_findings: "Keine offenen Befunde.",
+	ignored_n: "Ignoriert ({n})",
+	unignore: "Wieder anzeigen",
+	unignore_all: "Alle wieder anzeigen",
+	edit: "✎ Bearbeiten",
+	edit_title: "Im Viewer im HA-Editor öffnen",
+	tip: "Tipp: {hint}",
+	hidden: "ausgeblendet",
+	hidden_when: "Aktuell ausgeblendet – sichtbar, wenn {cond}",
+	cond_is: "{entity} ist {state}",
+	cond_is_not: "{entity} ist nicht {state}",
+	cond_user: "nur für bestimmte Benutzer",
+	action_none: "– keine –",
+	action_replace: "Als Kachel darstellen",
+	action_remove: "Entfernen",
+	action_remove_card: "Ganze Karte entfernen",
+	action_remove_badge: "Ganzen Badge entfernen",
+	action_ignore: "Ignorieren",
+	confirm_fix: {
+		one: "{n} Änderung am Dashboard „{title}“ speichern?\nVorher wird eine Sicherung angelegt.",
+		other: "{n} Änderungen am Dashboard „{title}“ speichern?\nVorher wird eine Sicherung angelegt."
+	},
+	applied: {
+		one: "{n} Aktion ausgeführt.",
+		other: "{n} Aktionen ausgeführt."
+	},
+	applied_backup: {
+		one: "{n} Aktion ausgeführt (Sicherung angelegt).",
+		other: "{n} Aktionen ausgeführt (Sicherung angelegt)."
+	},
+	apply_failed: "Anwenden fehlgeschlagen: {err}",
+	place_dashboard: "Dashboard",
+	place_popup: "Pop-up {hash}",
+	place_view_settings: "Ansicht (Einstellungen)",
+	place_badge: "Badge",
+	place_header: "Titel",
+	place_footer: "Fußzeile",
+	place_cards: "Karten",
+	place_section: "Abschnitt {n}",
+	kind_view: "Ansicht",
+	kind_badge: "{type}-Badge",
+	kind_badge_entity: "Entität-Badge",
+	kind_bubble: "Bubble-{type}",
+	kind_template: "{kind} (Vorlage)",
+	type_tile: "Kachel",
+	type_markdown: "Markdown",
+	type_heading: "Überschrift",
+	type_thermostat: "Thermostat",
+	type_weather_forecast: "Wetter",
+	"type_weather-forecast": "Wetter",
+	type_button: "Button",
+	type_entities: "Entitäten",
+	type_entity: "Entität",
+	type_clock: "Uhr",
+	"type_vertical-stack": "Stapel (vertikal)",
+	"type_horizontal-stack": "Stapel (horizontal)",
+	type_grid: "Raster",
+	type_conditional: "Bedingt",
+	type_picture: "Bild",
+	"type_custom:mushroom-template-card": "Mushroom-Vorlage",
+	"type_custom:mushroom-chips-card": "Mushroom-Chips"
+}, U = "en", W = {
+	en: Ce,
+	de: we
+};
+function Te(e) {
+	let t = String(e?.locale?.language ?? e?.language ?? U).replace("_", "-");
+	if (t in W) return t;
+	let n = t.split("-")[0].toLowerCase();
+	return n in W ? n : U;
+}
+function Ee(e, t) {
+	return t ? e.replace(/\{(\w+)\}/g, (e, n) => n in t ? String(t[n]) : e) : e;
+}
+function De(e, t, n) {
+	if (typeof e == "string") return e;
+	let r = Number(n?.n);
+	return e[Number.isFinite(r) ? new Intl.PluralRules(t).select(r) : "other"] ?? e.other;
+}
+var Oe = /* @__PURE__ */ new Map();
+function ke(e) {
+	let t = Te(e), n = Oe.get(t);
+	if (n) return n;
+	let r = W[t], i = Ce, a = (e, n) => {
+		let a = r[e], o = a ?? i[e];
+		return o === void 0 ? void 0 : Ee(De(o, a ? t : U, n), n);
+	}, o = ((e, t) => a(e, t) ?? e);
+	return o.lang = t, o.opt = a, Oe.set(t, o), o;
+}
 // src/checklist.ts
-var U, Ce = ["card", "badge"], W = {
+var G, Ae = ["card", "badge"], K = {
 	unsupported: {
-		text: "Fehler",
 		cls: "err",
 		order: 0
 	},
 	partial: {
-		text: "Warnung",
 		cls: "warn",
 		order: 1
 	},
 	superfluous: {
-		text: "Hinweis",
 		cls: "info",
 		order: 2
 	},
 	ok: {
-		text: "ok",
 		cls: "ok",
 		order: 3
 	}
-}, G = (e) => e.key ?? `${e.where}|${e.message}`, we = (e) => [...new Map(e.map((e) => [JSON.stringify(e), e])).values()], Te = {
-	tile: "Kachel",
-	markdown: "Markdown",
-	heading: "Überschrift",
-	thermostat: "Thermostat",
-	weather_forecast: "Wetter",
-	"weather-forecast": "Wetter",
-	button: "Button",
-	entities: "Entitäten",
-	entity: "Entität",
-	clock: "Uhr",
-	"vertical-stack": "Stapel (vertikal)",
-	"horizontal-stack": "Stapel (horizontal)",
-	grid: "Raster",
-	conditional: "Bedingt",
-	picture: "Bild",
-	"custom:mushroom-template-card": "Mushroom-Vorlage",
-	"custom:mushroom-chips-card": "Mushroom-Chips"
-}, K = (e, t) => t.reduce((e, t) => e?.[t], e), Ee = (e) => e?.type === "custom:bubble-card" && e?.card_type === "pop-up";
-function q(e, t) {
+}, je = (e) => e.key ?? `${e.where}|${e.message}`, Me = (e) => [...new Map(e.map((e) => [JSON.stringify(e), e])).values()], q = (e, t) => t.reduce((e, t) => e?.[t], e), Ne = (e) => e?.type === "custom:bubble-card" && e?.card_type === "pop-up";
+function Pe(e, t) {
 	if (!t || typeof t != "object") return;
 	let n = t.condition ?? (t.entity ? "state" : void 0), r = t.entity ? e?.states?.[t.entity]?.state : void 0, i = (e) => Array.isArray(e) ? e.map(String) : e == null ? [] : [String(e)];
 	switch (n) {
@@ -561,17 +791,23 @@ function q(e, t) {
 		case "and":
 		case "or":
 		case "not": {
-			let r = (t.conditions ?? []).map((t) => q(e, t));
+			let r = (t.conditions ?? []).map((t) => Pe(e, t));
 			return r.includes(void 0) ? void 0 : n === "and" ? r.every(Boolean) : n === "or" ? r.some(Boolean) : !r.every(Boolean);
 		}
 		default: return;
 	}
 }
-function De(e, t) {
-	let n = (t) => e?.states?.[t]?.attributes?.friendly_name ?? t, r = t?.condition ?? (t?.entity ? "state" : "");
-	return r === "state" ? `${n(t.entity)} ${t.state == null ? "ist nicht" : "ist"} ${[t.state ?? t.state_not].flat().join(" / ")}` : r === "numeric_state" ? `${n(t.entity)}${t.above == null ? "" : ` > ${t.above}`}${t.below == null ? "" : ` < ${t.below}`}` : r === "user" ? "nur für bestimmte Benutzer" : r === "and" || r === "or" || r === "not" ? `${r}: ${(t.conditions ?? []).map((t) => De(e, t)).join("; ")}` : String(r);
+function Fe(e, t, n) {
+	let r = (t) => e?.states?.[t]?.attributes?.friendly_name ?? t, i = n?.condition ?? (n?.entity ? "state" : "");
+	return i === "state" ? t(n.state == null ? "cond_is_not" : "cond_is", {
+		entity: r(n.entity),
+		state: [n.state ?? n.state_not].flat().join(" / ")
+	}) : i === "numeric_state" ? `${r(n.entity)}${n.above == null ? "" : ` > ${n.above}`}${n.below == null ? "" : ` < ${n.below}`}` : i === "user" ? t("cond_user") : i === "and" || i === "or" || i === "not" ? `${i}: ${(n.conditions ?? []).map((n) => Fe(e, t, n)).join("; ")}` : String(i);
 }
-var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Oe = class extends H {
+var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Ie = class extends H {
+	get _t() {
+		return ke(this.hass);
+	}
 	constructor() {
 		super(), this.deviceId = "", this._choice = {}, this._busy = !1, this._showInfo = !0, this._showIgnored = !1;
 	}
@@ -609,7 +845,7 @@ var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Oe 
 		} catch (e) {
 			this._msg = {
 				kind: "error",
-				text: `Prüfliste konnte nicht geladen werden: ${J(e)}`
+				text: this._t("checklist_failed", { err: J(e) })
 			};
 		}
 	}
@@ -621,21 +857,21 @@ var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Oe 
 				view: r,
 				node: t,
 				f: n,
-				key: G(n)
+				key: je(n)
 			});
 			t.children.forEach((e) => n(e, r));
 		};
 		for (let n of t.findings) n.level !== "ok" && e.push({
-			view: "Dashboard",
+			view: this._t("place_dashboard"),
 			node: t,
 			f: n,
-			key: G(n)
+			key: je(n)
 		});
 		return t.children.forEach((e) => n(e, e.label)), e;
 	}
 	_actions(e) {
-		let t = e.f, n = [["", "– keine –"]];
-		return t.target && t.replacement && n.push(["replace", "Als Kachel darstellen"]), t.target && n.push(["remove", "Entfernen"]), Ce.includes(e.node.kind) && e.node.path.length && n.push(["remove_node", e.node.kind === "badge" ? "Ganzen Badge entfernen" : "Ganze Karte entfernen"]), n.push(["ignore", "Ignorieren"]), n;
+		let t = e.f, n = this._t, r = [["", n("action_none")]];
+		return t.target && t.replacement && r.push(["replace", n("action_replace")]), t.target && r.push(["remove", n("action_remove")]), Ae.includes(e.node.kind) && e.node.path.length && r.push(["remove_node", n(e.node.kind === "badge" ? "action_remove_badge" : "action_remove_card")]), r.push(["ignore", n("action_ignore")]), r;
 	}
 	_pending() {
 		return this._rows().filter((e) => this._choice[e.key]);
@@ -648,7 +884,10 @@ var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Oe 
 			"remove",
 			"remove_node"
 		].includes(this._choice[e.key]));
-		if (!n.length || confirm(`${n.length} Änderung(en) am Dashboard „${e.title}“ speichern?\nVorher wird eine Sicherung angelegt.`)) {
+		if (!n.length || confirm(this._t("confirm_fix", {
+			n: n.length,
+			title: e.title
+		}))) {
 			this._busy = !0;
 			try {
 				let r = t.filter((e) => this._choice[e.key] === "ignore").map((e) => e.key);
@@ -660,19 +899,19 @@ var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Oe 
 				}), n.length && await this.hass.callWS({
 					type: "hapanel/fix",
 					url_path: e.dashboard,
-					remove: we(n.flatMap((e) => this._choice[e.key] === "remove_node" ? [e.node.path] : this._choice[e.key] === "remove" && e.f.target ? [e.f.target] : [])),
+					remove: Me(n.flatMap((e) => this._choice[e.key] === "remove_node" ? [e.node.path] : this._choice[e.key] === "remove" && e.f.target ? [e.f.target] : [])),
 					replace: n.filter((e) => this._choice[e.key] === "replace").map((e) => ({
 						path: e.f.target,
 						card: e.f.replacement
 					}))
 				}), this._choice = {}, this._msg = {
 					kind: "ok",
-					text: `${t.length} Aktion(en) ausgeführt${n.length ? " (Sicherung angelegt)" : ""}.`
+					text: this._t(n.length ? "applied_backup" : "applied", { n: t.length })
 				}, await this._load(!0);
 			} catch (e) {
 				this._msg = {
 					kind: "error",
-					text: `Anwenden fehlgeschlagen: ${J(e)}`
+					text: this._t("apply_failed", { err: J(e) })
 				};
 			} finally {
 				this._busy = !1;
@@ -707,69 +946,69 @@ var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Oe 
 		}
 	}
 	_place(e) {
-		let t = this._cfg;
-		if (e[0] !== "views") return "Dashboard";
-		let n = K(t, e.slice(0, 2));
-		for (let n = e.length; n > 2; n--) {
-			let r = K(t, e.slice(0, n));
-			if (Ee(r)) return `Pop-up ${r.hash ?? ""}`.trim();
+		let t = this._cfg, n = this._t;
+		if (e[0] !== "views") return n("place_dashboard");
+		let r = q(t, e.slice(0, 2));
+		for (let r = e.length; r > 2; r--) {
+			let i = q(t, e.slice(0, r));
+			if (Ne(i)) return n("place_popup", { hash: i.hash ?? "" }).trim();
 		}
 		switch (e[2]) {
-			case void 0: return "Ansicht (Einstellungen)";
-			case "badges": return "Badge";
-			case "header": return "Titel";
-			case "footer": return "Fußzeile";
-			case "cards": return "Karten";
+			case void 0: return n("place_view_settings");
+			case "badges": return n("place_badge");
+			case "header": return n("place_header");
+			case "footer": return n("place_footer");
+			case "cards": return n("place_cards");
 			case "sections": {
-				let t = Number(e[3]), r = n?.sections?.[t], i = (r?.cards ?? []).find((e) => e?.type === "heading" && e.heading)?.heading ?? r?.title;
-				return `Abschnitt ${t + 1}${i ? ` · ${i}` : ""}`;
+				let t = Number(e[3]), i = r?.sections?.[t], a = (i?.cards ?? []).find((e) => e?.type === "heading" && e.heading)?.heading ?? i?.title;
+				return `${n("place_section", { n: t + 1 })}${a ? ` · ${a}` : ""}`;
 			}
 			default: return String(e[2]);
 		}
 	}
 	_name(e) {
-		let t = K(this._cfg, e.node.path), n = e.node.label, r = n.split(" · ")[0];
+		let t = q(this._cfg, e.node.path), n = e.node.label, r = this._t, i = n.split(" · ")[0];
 		if (!t || typeof t != "object") return {
-			name: n.split(" · ")[1] ?? r,
-			kind: r
+			name: n.split(" · ")[1] ?? i,
+			kind: i
 		};
-		let i;
-		i = e.node.kind === "badge" ? t.type && t.type !== "entity" ? `${t.type[0].toUpperCase()}${t.type.slice(1)}-Badge` : "Entität-Badge" : e.node.kind === "view" ? "Ansicht" : t.type === "custom:bubble-card" ? `Bubble-${t.card_type === "pop-up" ? "Pop-up" : (t.card_type ?? "button").replace(/^./, (e) => e.toUpperCase())}` : Te[t.type] ?? String(t.type ?? r);
-		let a = (e) => typeof e == "string" ? this.hass?.states?.[e]?.attributes?.friendly_name ?? e : void 0, o = (e) => typeof e == "string" && e.trim() && !/{{|{%/.test(e) ? e.trim() : void 0, s = [
+		let a;
+		a = e.node.kind === "badge" ? t.type && t.type !== "entity" ? r("kind_badge", { type: `${t.type[0].toUpperCase()}${t.type.slice(1)}` }) : r("kind_badge_entity") : e.node.kind === "view" ? r("kind_view") : t.type === "custom:bubble-card" ? r("kind_bubble", { type: t.card_type === "pop-up" ? "Pop-up" : (t.card_type ?? "button").replace(/^./, (e) => e.toUpperCase()) }) : r.opt(`type_${t.type}`) ?? String(t.type ?? i);
+		let o = (e) => typeof e == "string" ? this.hass?.states?.[e]?.attributes?.friendly_name ?? e : void 0, s = (e) => typeof e == "string" && e.trim() && !/{{|{%/.test(e) ? e.trim() : void 0, c = [
 			t.tap_action,
 			t.badge_action,
 			t.button_action?.tap_action
 		].find((e) => e?.navigation_path)?.navigation_path;
 		return {
-			name: o(t.name) ?? o(t.heading) ?? o(t.primary) ?? o(t.title) ?? a(t.entity) ?? (Ee(t) ? t.hash : void 0) ?? o(t.text) ?? (o(t.content) ? t.content.replace(/[#*_>`]/g, "").trim().split("\n")[0].slice(0, 40) : void 0) ?? (typeof t.content == "string" ? `${i} (Vorlage)` : void 0) ?? (s ? `→ ${s}` : void 0) ?? i,
-			kind: i
+			name: s(t.name) ?? s(t.heading) ?? s(t.primary) ?? s(t.title) ?? o(t.entity) ?? (Ne(t) ? t.hash : void 0) ?? s(t.text) ?? (s(t.content) ? t.content.replace(/[#*_>`]/g, "").trim().split("\n")[0].slice(0, 40) : void 0) ?? (typeof t.content == "string" ? r("kind_template", { kind: a }) : void 0) ?? (c ? `→ ${c}` : void 0) ?? a,
+			kind: a
 		};
 	}
 	_hidden(e) {
 		let t = this._cfg;
 		if (t) for (let n = e.length; n >= 2; n--) {
-			let r = K(t, e.slice(0, n));
+			let r = q(t, e.slice(0, n));
 			if (!r || typeof r != "object" || Array.isArray(r)) continue;
 			let i = [...Array.isArray(r.visibility) ? r.visibility : [], ...r.type === "conditional" && Array.isArray(r.conditions) ? r.conditions : []];
-			for (let e of i) if (q(this.hass, e) === !1) return `Aktuell ausgeblendet – sichtbar, wenn ${De(this.hass, e)}`;
+			for (let e of i) if (Pe(this.hass, e) === !1) return this._t("hidden_when", { cond: Fe(this.hass, this._t, e) });
 		}
 	}
 	_row(e, t) {
-		let n = W[e.f.level], { name: r, kind: i } = this._name(e), a = this._hidden(e.node.path);
-		return j`<div class="row ${n.cls} ${t ? "ignored" : ""}">
-      <span class="chip ${n.cls}">${n.text}</span>
+		let n = this._t, r = K[e.f.level], { name: i, kind: a } = this._name(e), o = this._hidden(e.node.path);
+		return j`<div class="row ${r.cls} ${t ? "ignored" : ""}">
+      <span class="chip ${r.cls}">${n(`level_${e.f.level}`)}</span>
       <div class="txt">
         <div class="lbl">
           <span class="place">${this._place(e.node.path)}</span>
-          <span class="name">${r}</span>
-          ${i === r ? N : j`<span class="kind">${i}</span>`}
-          ${a ? j`<span class="hidtxt" title=${a}><ha-icon class="hid" icon="mdi:eye-off-outline"></ha-icon> ausgeblendet</span>` : N}
+          <span class="name">${i}</span>
+          ${a === i ? N : j`<span class="kind">${a}</span>`}
+          ${o ? j`<span class="hidtxt" title=${o}><ha-icon class="hid" icon="mdi:eye-off-outline"></ha-icon> ${n("hidden")}</span>` : N}
         </div>
         <div class="message">${e.f.message}</div>
-        ${e.f.hint ? j`<div class="hint2">Tipp: ${e.f.hint}</div>` : N}
+        ${e.f.hint ? j`<div class="hint2">${n("tip", { hint: e.f.hint })}</div>` : N}
       </div>
-      <button class="small" title="Im Viewer im HA-Editor öffnen" @click=${() => this._openEditor(e.node)}>✎ Bearbeiten</button>
-      ${t ? j`<button class="small" @click=${() => this._unignore([e.key])}>Wieder anzeigen</button>` : j`<select
+      <button class="small" title=${n("edit_title")} @click=${() => this._openEditor(e.node)}>${n("edit")}</button>
+      ${t ? j`<button class="small" @click=${() => this._unignore([e.key])}>${n("unignore")}</button>` : j`<select
             .value=${this._choice[e.key] ?? ""}
             @change=${(t) => this._choice = {
 			...this._choice,
@@ -781,35 +1020,39 @@ var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Oe 
     </div>`;
 	}
 	render() {
-		let e = this._report;
-		if (!e) return j`<div class="hint">Lädt …</div>`;
-		if (e.error) return j`<div class="msg error">${e.error}</div>`;
-		let t = new Set(e.ignored), n = this._rows().sort((e, t) => W[e.f.level].order - W[t.f.level].order), r = n.filter((e) => !t.has(e.key) && (this._showInfo || e.f.level !== "superfluous")), i = n.filter((e) => t.has(e.key)), a = (e) => n.filter((n) => !t.has(n.key) && n.f.level === e).length, o = [...new Set(r.map((e) => e.view))], s = this._pending().length;
+		let e = this._t, t = this._report;
+		if (!t) return j`<div class="hint">${e("loading")}</div>`;
+		if (t.error) return j`<div class="msg error">${t.error}</div>`;
+		let n = new Set(t.ignored), r = this._rows().sort((e, t) => K[e.f.level].order - K[t.f.level].order), i = r.filter((e) => !n.has(e.key) && (this._showInfo || e.f.level !== "superfluous")), a = r.filter((e) => n.has(e.key)), o = (e) => r.filter((t) => !n.has(t.key) && t.f.level === e).length, s = [...new Set(i.map((e) => e.view))], c = this._pending().length;
 		return j`
       <div class="head">
-        <span class="chip err">${a("unsupported")} Fehler</span>
-        <span class="chip warn">${a("partial")} Warnungen</span>
-        <span class="chip info">${a("superfluous")} Hinweise</span>
-        <span class="meta">„${e.title}“ · geprüft gegen HA Panel ${e.analysis?.app_version} · ${e.checked ? new Date(e.checked).toLocaleString() : ""}</span>
+        <span class="chip err">${e("count_unsupported", { n: o("unsupported") })}</span>
+        <span class="chip warn">${e("count_partial", { n: o("partial") })}</span>
+        <span class="chip info">${e("count_superfluous", { n: o("superfluous") })}</span>
+        <span class="meta">${e("checked_meta", {
+			title: t.title,
+			version: t.analysis?.app_version ?? "",
+			time: t.checked ? new Date(t.checked).toLocaleString(e.lang) : ""
+		})}</span>
         <span class="spacer"></span>
-        <label><input type="checkbox" .checked=${this._showInfo} @change=${(e) => this._showInfo = e.target.checked} /> Hinweise zeigen</label>
-        <button class="small" ?disabled=${this._busy} @click=${() => this._load(!0)}>Neu prüfen</button>
-        <button class="primary" ?disabled=${this._busy || !s} @click=${this._apply}>${s ? `${s} Aktion(en) anwenden` : "Anwenden"}</button>
+        <label><input type="checkbox" .checked=${this._showInfo} @change=${(e) => this._showInfo = e.target.checked} /> ${e("show_notes")}</label>
+        <button class="small" ?disabled=${this._busy} @click=${() => this._load(!0)}>${e("recheck")}</button>
+        <button class="primary" ?disabled=${this._busy || !c} @click=${this._apply}>${c ? e("apply_n", { n: c }) : e("apply")}</button>
       </div>
       ${this._msg ? j`<div class="msg ${this._msg.kind}" @click=${() => this._msg = void 0}>${this._msg.text}</div>` : N}
-      ${r.length ? o.map((e) => j`<section class="group">
+      ${i.length ? s.map((e) => j`<section class="group">
               <h3><span>${e}</span></h3>
-              ${r.filter((t) => t.view === e).map((e) => this._row(e, !1))}
-            </section>`) : j`<div class="msg ok">Keine offenen Befunde.</div>`}
-      ${i.length ? j`<section class="group">
-            <h3 class="toggle" @click=${() => this._showIgnored = !this._showIgnored}>${this._showIgnored ? "▾" : "▸"} Ignoriert (${i.length})</h3>
-            ${this._showIgnored ? j`${i.map((e) => this._row(e, !0))}
-                  <button class="small" @click=${() => this._unignore(i.map((e) => e.key))}>Alle wieder anzeigen</button>` : N}
+              ${i.filter((t) => t.view === e).map((e) => this._row(e, !1))}
+            </section>`) : j`<div class="msg ok">${e("no_findings")}</div>`}
+      ${a.length ? j`<section class="group">
+            <h3 class="toggle" @click=${() => this._showIgnored = !this._showIgnored}>${this._showIgnored ? "▾" : "▸"} ${e("ignored_n", { n: a.length })}</h3>
+            ${this._showIgnored ? j`${a.map((e) => this._row(e, !0))}
+                  <button class="small" @click=${() => this._unignore(a.map((e) => e.key))}>${e("unignore_all")}</button>` : N}
           </section>` : N}
     `;
 	}
 };
-U = Oe, U.properties = {
+G = Ie, G.properties = {
 	hass: { attribute: !1 },
 	deviceId: { type: String },
 	_report: { state: !0 },
@@ -819,7 +1062,7 @@ U = Oe, U.properties = {
 	_showInfo: { state: !0 },
 	_showIgnored: { state: !0 },
 	_cfg: { state: !0 }
-}, U.styles = o`
+}, G.styles = o`
     :host { display: block; max-width: 1000px; }
     .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; position: sticky; top: 0; z-index: 1;
       background: var(--primary-background-color); padding: 6px 0; }
@@ -858,13 +1101,13 @@ U = Oe, U.properties = {
     button.primary { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
     button.small { padding: 4px 8px; font-size: 12px; }
     label { font-size: 13px; }
-  `, customElements.get("hapanel-checklist") || customElements.define("hapanel-checklist", Oe);
+  `, customElements.get("hapanel-checklist") || customElements.define("hapanel-checklist", Ie);
 // src/hapanel-builder.ts
 var Y;
 function X(e, t) {
 	for (let n of e ?? []) n && typeof n == "object" && (n.type === "custom:bubble-card" && n.card_type === "pop-up" && typeof n.hash == "string" && t.push(n.hash.replace(/^#/, "")), Array.isArray(n.cards) && X(n.cards, t), n.card && typeof n.card == "object" && X([n.card], t));
 }
-var ke = "\n  .header, .toolbar { display: none !important; }\n  #view, hui-view-container { padding-top: 0 !important; margin-top: 0 !important; }\n  :host { --header-height: 0px !important; }\n", Z = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e));
+var Le = "\n  .header, .toolbar { display: none !important; }\n  #view, hui-view-container { padding-top: 0 !important; margin-top: 0 !important; }\n  :host { --header-height: 0px !important; }\n", Z = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e));
 function Q(e, t, n = 0) {
 	if (n > 30 || !e) return;
 	let r = [];
@@ -876,6 +1119,9 @@ function Q(e, t, n = 0) {
 	}
 }
 var $ = class extends H {
+	get _t() {
+		return ke(this.hass);
+	}
 	constructor() {
 		super(), this._started = !1, this._shotAgain = !1, this._devices = [], this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._views = [], this._side = "check";
 	}
@@ -898,7 +1144,7 @@ var $ = class extends H {
 			let t = new URLSearchParams(location.search).get("device") ?? "", n = this._devices.find((e) => e.device_id === t) ?? this._devices.find((t) => t.device_id === e) ?? this._devices.find((e) => e.online) ?? this._devices[0];
 			n && this._select(n.device_id);
 		} catch (e) {
-			this._err = `Displays konnten nicht geladen werden: ${Z(e)}`;
+			this._err = this._t("devices_failed", { err: Z(e) });
 		}
 	}
 	_dev() {
@@ -929,7 +1175,7 @@ var $ = class extends H {
 		let n = this._editReq;
 		if (!n) return;
 		if (++n.tries > 60) {
-			this._editReq = void 0, this._err = "Editor konnte nicht geöffnet werden – Element bitte im Bearbeitungsmodus anklicken.";
+			this._editReq = void 0, this._err = this._t("editor_failed");
 			return;
 		}
 		let r = Q(e, "hui-root");
@@ -980,7 +1226,7 @@ var $ = class extends H {
 				for (let t of e.sections ?? []) X(t.cards ?? [], n);
 				return e.header?.card && X([e.header.card], n), {
 					idx: t,
-					title: e.title || e.path || `Ansicht ${t + 1}`,
+					title: e.title || e.path || this._t("view_n", { n: t + 1 }),
 					path: e.path ?? String(t),
 					subview: !!e.subview,
 					popups: [...new Set(n)]
@@ -1036,13 +1282,13 @@ var $ = class extends H {
 			if (!r) return;
 			let i = r.getElementById("hapanel-kiosk");
 			i || (i = t.createElement("style"), i.id = "hapanel-kiosk", r.appendChild(i));
-			let a = n.lovelace?.editMode ? "" : ke;
+			let a = n.lovelace?.editMode ? "" : Le;
 			i.textContent !== a && (i.textContent = a);
 		} catch {}
 	}
 	async _navigate(e) {
 		let t = this._dev();
-		if (!t?.online) this._err = "Display nicht verbunden.";
+		if (!t?.online) this._err = this._t("not_connected");
 		else try {
 			await this.hass.callWS({
 				type: "hapanel/device/navigate",
@@ -1050,7 +1296,7 @@ var $ = class extends H {
 				path: e
 			}), this._scheduleShot(700);
 		} catch (e) {
-			this._err = `Display konnte nicht umschalten: ${Z(e)}`, this._scheduleShot(300);
+			this._err = this._t("navigate_failed", { err: Z(e) }), this._scheduleShot(300);
 		}
 	}
 	_scheduleShot(e) {
@@ -1077,7 +1323,7 @@ var $ = class extends H {
 						at: Date.now()
 					};
 				} catch (e) {
-					this._err = `Screenshot fehlgeschlagen: ${Z(e)}`;
+					this._err = this._t("screenshot_failed", { err: Z(e) });
 				} finally {
 					this._busy = !1, this._shotAgain && (this._shotAgain = !1, this._scheduleShot(200));
 				}
@@ -1094,65 +1340,65 @@ var $ = class extends H {
 	}
 	_renderNav() {
 		if (!this._views.length) return N;
-		let e = this._curView(), t = this._loc.split("#")[1] ?? "";
+		let e = this._t, t = this._curView(), n = this._loc.split("#")[1] ?? "";
 		return j`<div class="nav">
-      ${this._views.map((t) => j`<button class="${e?.idx === t.idx ? "on" : ""} ${t.subview ? "sub" : ""}" title=${t.subview ? "Unteransicht" : "Ansicht"} @click=${() => this._go(t.path)}>
-          ${t.subview ? "↳ " : ""}${t.title}
+      ${this._views.map((n) => j`<button class="${t?.idx === n.idx ? "on" : ""} ${n.subview ? "sub" : ""}" title=${e(n.subview ? "subview" : "view")} @click=${() => this._go(n.path)}>
+          ${n.subview ? "↳ " : ""}${n.title}
         </button>`)}
     </div>
-    ${e?.popups.length ? j`<div class="nav pops">
-          <span class="lbl">Pop-ups:</span>
-          ${e.popups.map((n) => j`<button class=${t === n ? "on" : ""} @click=${() => this._go(e.path, n)}>#${n}</button>`)}
-          ${t ? j`<button @click=${() => this._go(e.path)}>schließen</button>` : N}
+    ${t?.popups.length ? j`<div class="nav pops">
+          <span class="lbl">${e("popups")}</span>
+          ${t.popups.map((e) => j`<button class=${n === e ? "on" : ""} @click=${() => this._go(t.path, e)}>#${e}</button>`)}
+          ${n ? j`<button @click=${() => this._go(t.path)}>${e("close")}</button>` : N}
         </div>` : N}`;
 	}
 	render() {
-		let e = this._dev(), t = e ? this._size(e) : void 0;
+		let e = this._t, t = this._dev(), n = t ? this._size(t) : void 0;
 		return j`
       <div class="toolbar">
-        ${this.narrow ? j`<button class="menu" title="Menü" @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", {
+        ${this.narrow ? j`<button class="menu" title=${e("menu")} @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", {
 			bubbles: !0,
 			composed: !0
 		}))}>☰</button>` : N}
-        <h1>Wanddisplays</h1>
+        <h1>${e("title")}</h1>
         <select @change=${(e) => this._select(e.target.value)}>
           ${this._devices.map((e) => j`<option value=${e.device_id} ?selected=${e.device_id === this._deviceId}>${e.online ? "●" : "○"} ${e.name.split(" · ")[0]}</option>`)}
         </select>
-        ${e ? j`<span class="meta">${this._dash(e) || "kein Dashboard"} · App ${e.app_version}</span>` : N}
+        ${t ? j`<span class="meta">${this._dash(t) || e("no_dashboard")} · ${e("app_version", { version: t.app_version })}</span>` : N}
         <span class="spacer"></span>
-        ${e ? j`<label><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> Display mitschalten</label>
-              ${this._side === "shot" ? j`<button ?disabled=${!e || this._busy} @click=${() => this._takeShot()}>${this._busy ? "Screenshot …" : "Screenshot"}</button>` : N}` : N}
+        ${t ? j`<label><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> ${e("sync")}</label>
+              ${this._side === "shot" ? j`<button ?disabled=${!t || this._busy} @click=${() => this._takeShot()}>${e(this._busy ? "screenshot_busy" : "screenshot")}</button>` : N}` : N}
       </div>
       ${this._err ? j`<div class="msg" @click=${() => this._err = void 0}>${this._err}</div>` : N}
-      ${e ? this._dash(e) ? j`${this._renderNav()}<div class="pair">
+      ${t ? this._dash(t) ? j`${this._renderNav()}<div class="pair">
               <div class="col">
                 <div class="cap">
-                  HA-Dashboard
-                  ${this._outside ? j`<button class="back" @click=${() => this._home()}>← Zurück zum Dashboard</button>` : N}
+                  ${e("ha_dashboard")}
+                  ${this._outside ? j`<button class="back" @click=${() => this._home()}>${e("back")}</button>` : N}
                 </div>
-                <div class="box" style="width:${t.w * t.s}px;height:${t.h * t.s}px">
-                  <iframe src=${this._src} style="width:${t.w}px;height:${t.h}px;transform:scale(${t.s})" title="HA-Dashboard"></iframe>
+                <div class="box" style="width:${n.w * n.s}px;height:${n.h * n.s}px">
+                  <iframe src=${this._src} style="width:${n.w}px;height:${n.h}px;transform:scale(${n.s})" title=${e("ha_dashboard")}></iframe>
                 </div>
               </div>
               <div class="col side">
                 <div class="cap">
                   <span class="tabs">
-                    <button class=${this._side === "check" ? "on" : ""} @click=${() => this._side = "check"}>Prüfliste</button>
-                    <button class=${this._side === "shot" ? "on" : ""} @click=${() => this._showShot()}>Echtbild</button>
+                    <button class=${this._side === "check" ? "on" : ""} @click=${() => this._side = "check"}>${e("tab_checklist")}</button>
+                    <button class=${this._side === "shot" ? "on" : ""} @click=${() => this._showShot()}>${e("tab_screen")}</button>
                   </span>
-                  ${this._side === "shot" && this._shot ? j`<span class="age">${new Date(this._shot.at).toLocaleTimeString()}</span>` : N}
+                  ${this._side === "shot" && this._shot ? j`<span class="age">${new Date(this._shot.at).toLocaleTimeString(e.lang)}</span>` : N}
                 </div>
-                ${this._side === "check" ? j`<div class="list" style="height:${t.h * t.s}px">
+                ${this._side === "check" ? j`<div class="list" style="height:${n.h * n.s}px">
                       <hapanel-checklist
                         .hass=${this.hass}
-                        .deviceId=${e.device_id}
+                        .deviceId=${t.device_id}
                         @open-editor=${(e) => this._openEditor(e.detail.view, e.detail.path)}
                       ></hapanel-checklist>
-                    </div>` : j`<div class="box shot" style="width:${t.w * t.s}px;height:${t.h * t.s}px">
-                      ${this._shot ? j`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt="Screenshot vom Display" />` : j`<div class="hint">Noch kein Screenshot.</div>`}
+                    </div>` : j`<div class="box shot" style="width:${n.w * n.s}px;height:${n.h * n.s}px">
+                      ${this._shot ? j`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt=${e("screenshot_alt")} />` : j`<div class="hint">${e("no_screenshot")}</div>`}
                     </div>`}
               </div>
-            </div>` : j`<div class="hint">Dem Display ist kein Dashboard zugewiesen (Gerät → Auswahl „Dashboard“).</div>` : j`<div class="hint">Noch kein Display angemeldet.</div>`}
+            </div>` : j`<div class="hint">${e("no_assigned")}</div>` : j`<div class="hint">${e("no_device")}</div>`}
     `;
 	}
 };
