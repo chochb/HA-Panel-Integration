@@ -9,7 +9,10 @@ import { LitElement, css, html, nothing, type PropertyValues, type TemplateResul
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Level = "ok" | "superfluous" | "partial" | "unsupported";
 type PathT = (string | number)[];
-type Action = "" | "replace" | "remove" | "ignore";
+type Action = "" | "replace" | "remove" | "remove_node" | "ignore";
+
+/** Elemente, die sich als Ganzes entfernen lassen (wie WHOLE_KINDS in issues.py). */
+const WHOLE_KINDS = ["card", "badge"];
 
 interface Finding {
   level: Level;
@@ -54,6 +57,8 @@ const LEVEL: Record<Level, { text: string; cls: string; order: number }> = {
 };
 
 const keyOf = (f: Finding): string => `${f.where}|${f.message}`;
+
+const uniquePaths = (paths: PathT[]): PathT[] => [...new Map(paths.map((p) => [JSON.stringify(p), p])).values()];
 
 const TYPE_NAMES: Record<string, string> = {
   tile: "Kachel", markdown: "Markdown", heading: "Überschrift", thermostat: "Thermostat", weather_forecast: "Wetter",
@@ -212,10 +217,14 @@ export class HaPanelChecklist extends LitElement {
     return out;
   }
 
-  private _actions(f: Finding): [Action, string][] {
+  private _actions(r: Row): [Action, string][] {
+    const f = r.f;
     const out: [Action, string][] = [["", "– keine –"]];
     if (f.target && f.replacement) out.push(["replace", "Als Kachel darstellen"]);
     if (f.target) out.push(["remove", "Entfernen"]);
+    if (WHOLE_KINDS.includes(r.node.kind) && r.node.path.length) {
+      out.push(["remove_node", r.node.kind === "badge" ? "Ganzen Badge entfernen" : "Ganze Karte entfernen"]);
+    }
     out.push(["ignore", "Ignorieren"]);
     return out;
   }
@@ -228,7 +237,7 @@ export class HaPanelChecklist extends LitElement {
     const rep = this._report;
     const rows = this._pending();
     if (!rep || !rows.length) return;
-    const fixes = rows.filter((r) => this._choice[r.key] === "replace" || this._choice[r.key] === "remove");
+    const fixes = rows.filter((r) => ["replace", "remove", "remove_node"].includes(this._choice[r.key]));
     if (fixes.length && !confirm(`${fixes.length} Änderung(en) am Dashboard „${rep.title}“ speichern?\nVorher wird eine Sicherung angelegt.`)) return;
     this._busy = true;
     try {
@@ -238,7 +247,11 @@ export class HaPanelChecklist extends LitElement {
         await this.hass.callWS({
           type: "hapanel/fix",
           url_path: rep.dashboard,
-          remove: fixes.filter((r) => this._choice[r.key] === "remove").map((r) => r.f.target),
+          remove: uniquePaths(
+            fixes.flatMap((r) =>
+              this._choice[r.key] === "remove_node" ? [r.node.path] : this._choice[r.key] === "remove" && r.f.target ? [r.f.target] : [],
+            ),
+          ),
           replace: fixes.filter((r) => this._choice[r.key] === "replace").map((r) => ({ path: r.f.target, card: r.f.replacement })),
         });
       }
@@ -362,7 +375,7 @@ export class HaPanelChecklist extends LitElement {
             .value=${this._choice[r.key] ?? ""}
             @change=${(e: Event) => (this._choice = { ...this._choice, [r.key]: (e.target as HTMLSelectElement).value as Action })}
           >
-            ${this._actions(r.f).map(([v, t]) => html`<option value=${v} ?selected=${(this._choice[r.key] ?? "") === v}>${t}</option>`)}
+            ${this._actions(r).map(([v, t]) => html`<option value=${v} ?selected=${(this._choice[r.key] ?? "") === v}>${t}</option>`)}
           </select>`}
     </div>`;
   }
