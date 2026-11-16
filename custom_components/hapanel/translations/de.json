@@ -30,12 +30,12 @@
   "issues": {
     "dashboard_problems": {
       "title": "Wanddisplay: Dashboard „{dashboard}“ – {count} Stelle(n) nicht darstellbar",
-      "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\n„Beheben“ ersetzt Karten als Kachel oder entfernt sie (vorher wird eine Sicherung angelegt). „Ignorieren“ blendet die Meldung aus, bis sich die Befunde ändern.",
+      "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\n„Beheben“ ersetzt Karten als Kachel oder entfernt sie (vorher wird eine Sicherung angelegt). „Ignorieren“ blendet die Meldung aus, bis sich die Befunde ändern.\n\n[Prüfliste und Vergleich öffnen]({link})",
       "fix_flow": {
         "step": {
           "select": {
             "title": "Dashboard „{dashboard}“ anpassen",
-            "description": "{findings}\n\nAuswählen, was geändert werden soll. Vorher wird eine Sicherung angelegt.",
+            "description": "{findings}\n\nAuswählen, was geändert werden soll. Vorher wird eine Sicherung angelegt.\n\n[Prüfliste und Vergleich öffnen]({link})",
             "data": {
               "replace": "Als Kachel darstellen",
               "remove": "Entfernen",
@@ -45,7 +45,7 @@
         },
         "abort": {
           "missing": "Das Dashboard gibt es nicht mehr.",
-          "nothing_fixable": "Keine automatische Lösung für:\n\n{findings}",
+          "nothing_fixable": "Keine automatische Lösung für:\n\n{findings}\n\n[Prüfliste und Vergleich öffnen]({link})",
           "nothing_selected": "Nichts ausgewählt – keine Änderung.",
           "ignored": "Meldung wird ignoriert."
         }
@@ -53,7 +53,7 @@
     },
     "dashboard_problems_manual": {
       "title": "Wanddisplay: Dashboard „{dashboard}“ – {count} Stelle(n) nicht darstellbar",
-      "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\nFür diese Befunde gibt es keine automatische Lösung: im Dashboard-Editor anpassen oder „Ignorieren“ (gilt, bis sich die Befunde ändern)."
+      "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\nFür diese Befunde gibt es keine automatische Lösung: im Dashboard-Editor anpassen oder „Ignorieren“ (gilt, bis sich die Befunde ändern).\n\n[Prüfliste und Vergleich öffnen]({link})"
     }
   }
 }

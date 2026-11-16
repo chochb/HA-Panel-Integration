@@ -730,7 +730,7 @@ var J = (e) => e?.message ?? (typeof e == "string" ? e : JSON.stringify(e)), Ee 
 			kind: r
 		};
 		let i;
-		i = e.node.kind === "badge" ? t.type && t.type !== "entity" ? `${t.type[0].toUpperCase()}${t.type.slice(1)}-Badge` : "Entität-Badge" : e.node.kind === "view" ? "Ansicht" : t.type === "custom:bubble-card" ? `Bubble-${t.card_type === "pop-up" ? "Pop-up" : t.card_type ?? "Button"}` : Se[t.type] ?? String(t.type ?? r);
+		i = e.node.kind === "badge" ? t.type && t.type !== "entity" ? `${t.type[0].toUpperCase()}${t.type.slice(1)}-Badge` : "Entität-Badge" : e.node.kind === "view" ? "Ansicht" : t.type === "custom:bubble-card" ? `Bubble-${t.card_type === "pop-up" ? "Pop-up" : (t.card_type ?? "button").replace(/^./, (e) => e.toUpperCase())}` : Se[t.type] ?? String(t.type ?? r);
 		let a = (e) => typeof e == "string" ? this.hass?.states?.[e]?.attributes?.friendly_name ?? e : void 0, o = (e) => typeof e == "string" && e.trim() && !/{{|{%/.test(e) ? e.trim() : void 0, s = [
 			t.tap_action,
 			t.badge_action,
@@ -891,8 +891,8 @@ var $ = class extends U {
 			try {
 				e = localStorage.getItem("hapanel-compare-device") ?? "";
 			} catch {}
-			let t = this._devices.find((t) => t.device_id === e) ?? this._devices.find((e) => e.online) ?? this._devices[0];
-			t && this._select(t.device_id);
+			let t = new URLSearchParams(location.search).get("device") ?? "", n = this._devices.find((e) => e.device_id === t) ?? this._devices.find((t) => t.device_id === e) ?? this._devices.find((e) => e.online) ?? this._devices[0];
+			n && this._select(n.device_id);
 		} catch (e) {
 			this._err = `Displays konnten nicht geladen werden: ${Z(e)}`;
 		}

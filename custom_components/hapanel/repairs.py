@@ -14,18 +14,19 @@ from homeassistant.helpers import config_validation as cv, issue_registry as ir
 from . import analyzer
 from .const import DOMAIN
 from .checker import async_load_dashboard, dashboard_title, get_checker, lovelace_dashboards
-from .issues import findings_markdown, problem_entries
+from .issues import findings_markdown, panel_link, problem_entries
 
 
 async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[str, Any] | None) -> RepairsFlow:
-    return DashboardFixFlow(issue_id, (data or {}).get("url_path", ""))
+    return DashboardFixFlow(issue_id, (data or {}).get("url_path", ""), (data or {}).get("device_id"))
 
 
 class DashboardFixFlow(RepairsFlow):
     """Auswahl je Karte; gespeichert wird mit Sicherung, danach wird neu geprüft."""
 
-    def __init__(self, issue_id: str, url_path: str) -> None:
+    def __init__(self, issue_id: str, url_path: str, device_id: str | None = None) -> None:
         self.issue_id = issue_id
+        self.device_id = device_id
         self.url_path = url_path
         self.config: dict[str, Any] | None = None
         self.replace: dict[str, tuple[list, dict]] = {}
@@ -59,7 +60,10 @@ class DashboardFixFlow(RepairsFlow):
                         self.remove[key] = f["target"]
                         opt_remove[key] = f"{label}: {f['message']}"
             if not opt_replace and not opt_remove:
-                return self.async_abort(reason="nothing_fixable", description_placeholders={"findings": findings_markdown(entries)})
+                return self.async_abort(
+                    reason="nothing_fixable",
+                    description_placeholders={"findings": findings_markdown(entries), "link": panel_link(self.device_id)},
+                )
             schema: dict[Any, Any] = {}
             if opt_replace:
                 schema[vol.Optional("replace", default=list(opt_replace))] = cv.multi_select(opt_replace)
@@ -72,6 +76,7 @@ class DashboardFixFlow(RepairsFlow):
                 description_placeholders={
                     "dashboard": dashboard_title(hass, self.url_path),
                     "findings": findings_markdown(entries),
+                    "link": panel_link(self.device_id),
                 },
             )
 

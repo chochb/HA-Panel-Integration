@@ -312,7 +312,7 @@ export class HaPanelChecklist extends LitElement {
     let kind: string;
     if (r.node.kind === "badge") kind = obj.type && obj.type !== "entity" ? `${obj.type[0].toUpperCase()}${obj.type.slice(1)}-Badge` : "Entität-Badge";
     else if (r.node.kind === "view") kind = "Ansicht";
-    else if (obj.type === "custom:bubble-card") kind = `Bubble-${obj.card_type === "pop-up" ? "Pop-up" : obj.card_type ?? "Button"}`;
+    else if (obj.type === "custom:bubble-card") kind = `Bubble-${obj.card_type === "pop-up" ? "Pop-up" : (obj.card_type ?? "button").replace(/^./, (c: string) => c.toUpperCase())}`;
     else kind = TYPE_NAMES[obj.type] ?? String(obj.type ?? kindFallback);
     const friendly = (e: any): string | undefined => (typeof e === "string" ? this.hass?.states?.[e]?.attributes?.friendly_name ?? e : undefined);
     const plain = (v: any): string | undefined => (typeof v === "string" && v.trim() && !/{{|{%/.test(v) ? v.trim() : undefined);

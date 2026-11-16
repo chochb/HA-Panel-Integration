@@ -150,7 +150,13 @@ export class HaPanelCompare extends LitElement {
       } catch {
         /* ohne Speicher */
       }
-      const dev = this._devices.find((d) => d.device_id === remembered) ?? this._devices.find((d) => d.online) ?? this._devices[0];
+      // ?device=<id> (Link aus den HA-Reparaturen) hat Vorrang vor der zuletzt gewählten Auswahl
+      const wanted = new URLSearchParams(location.search).get("device") ?? "";
+      const dev =
+        this._devices.find((d) => d.device_id === wanted) ??
+        this._devices.find((d) => d.device_id === remembered) ??
+        this._devices.find((d) => d.online) ??
+        this._devices[0];
       if (dev) this._select(dev.device_id);
     } catch (e) {
       this._err = `Displays konnten nicht geladen werden: ${errText(e)}`;

@@ -13,7 +13,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
 
-from .const import DOMAIN
+from .const import DOMAIN, PANEL_URL_PATH
 
 PROBLEM_LEVELS = ("unsupported", "partial")
 LEVEL_TEXT = {"unsupported": "geht nicht", "partial": "teilweise", "superfluous": "überflüssig", "ok": "geht"}
@@ -57,6 +57,11 @@ def _fingerprint(entries: list[dict[str, Any]]) -> str:
     return hashlib.sha1(raw.encode()).hexdigest()[:10]
 
 
+def panel_link(dev_id: str | None) -> str:
+    """Pfad zur Seite „Wanddisplays“, mit vorausgewähltem Display."""
+    return f"/{PANEL_URL_PATH}" + (f"?device={dev_id}" if dev_id else "")
+
+
 @callback
 def async_sync(
     hass: HomeAssistant,
@@ -79,9 +84,10 @@ def async_sync(
         issue_id = f"dashboard_{url}_{_fingerprint(entries)}"
         if issue_id in wanted:
             wanted[issue_id]["displays"].append(name)
+            wanted[issue_id]["dev_ids"].append(dev_id)
             continue
         fixable = any(f.get("target") for e in entries for f in e["findings"])
-        wanted[issue_id] = {"url": url, "entries": entries, "displays": [name], "app_version": analysis.get("app_version"), "fixable": fixable}
+        wanted[issue_id] = {"url": url, "entries": entries, "displays": [name], "dev_ids": [dev_id], "app_version": analysis.get("app_version"), "fixable": fixable}
 
     reg = ir.async_get(hass)
     for (domain, issue_id) in list(reg.issues):
@@ -103,6 +109,7 @@ def async_sync(
                 "displays": ", ".join(sorted(w["displays"])),
                 "app_version": str(w["app_version"]),
                 "findings": findings_markdown(w["entries"]),
+                "link": panel_link(sorted(w["dev_ids"])[0]),
             },
-            data={"url_path": w["url"]},
+            data={"url_path": w["url"], "device_id": sorted(w["dev_ids"])[0]},
         )
