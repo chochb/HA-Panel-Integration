@@ -56,7 +56,7 @@ class DashboardFixFlow(RepairsFlow):
             self.config = await async_load_dashboard(hass, self.url_path)
             if self.config is None:
                 return self.async_abort(reason="missing")
-            caps = await get_checker(hass)._caps()  # noqa: SLF001
+            caps = await get_checker(hass).caps_for(self.device_id)
             analysis = analyzer.analyze(self.config, self.url_path, caps, set(get_checker(hass).icons))
             entries = problem_entries(analysis, get_checker(hass).ignored.get(self.url_path))
             opt_replace: dict[str, str] = {}

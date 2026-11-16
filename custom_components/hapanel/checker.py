@@ -6,6 +6,9 @@ Geprüft wird beim Start, nach jeder Änderung an einem zugewiesenen Dashboard
 
 from __future__ import annotations
 
+import hashlib
+import json
+
 from datetime import timedelta
 import logging
 import re
@@ -145,9 +148,18 @@ class Checker:
                 await self.async_check(dev_id)
 
     async def _caps(self) -> dict[str, Any]:
+        """Gebündelte Fähigkeiten (Rückfall für Apps, die ihre eigenen nicht melden)."""
         if DATA_CAPS not in self.hass.data:
             self.hass.data[DATA_CAPS] = await self.hass.async_add_executor_job(analyzer.load_capabilities)
         return self.hass.data[DATA_CAPS]
+
+    async def caps_for(self, dev_id: str | None) -> dict[str, Any]:
+        """Fähigkeiten, die das Display selbst gemeldet hat; sonst die gebündelten."""
+        dev = get_hub(self.hass).devices.get(dev_id or "", {})
+        caps = dev.get("capabilities")
+        if isinstance(caps, dict) and isinstance(caps.get("cards"), dict):
+            return caps
+        return await self._caps()
 
     @callback
     def async_start(self) -> None:
@@ -175,7 +187,12 @@ class Checker:
         # nur prüfen, wenn sich Soll-Dashboard oder App-Version gegenüber der letzten Prüfung geändert haben
         dev = get_hub(self.hass).devices.get(dev_id, {})
         last = self.results.get(dev_id)
-        if last is None or last.get("dashboard") != dev.get("target") or last.get("device_app_version") != dev.get("app_version"):
+        if (
+            last is None
+            or last.get("dashboard") != dev.get("target")
+            or last.get("device_app_version") != dev.get("app_version")
+            or last.get("caps_hash") != _caps_hash(dev.get("capabilities"))
+        ):
             self.hass.async_create_task(self.async_check(dev_id))
 
     async def async_check_all(self) -> None:
@@ -195,6 +212,8 @@ class Checker:
         result: dict[str, Any] = {
             "dashboard": url,
             "device_app_version": dev.get("app_version"),
+            "caps_hash": _caps_hash(dev.get("capabilities")),
+            "caps_source": "app" if isinstance(dev.get("capabilities"), dict) else "integration",
             "checked": dt_util.utcnow().isoformat(),
         }
         try:
@@ -202,7 +221,7 @@ class Checker:
             if config is None:
                 result["error"] = "Kein Dashboard zugewiesen" if not url else f"Dashboard „{url}“ gibt es nicht"
             else:
-                caps = await self._caps()
+                caps = await self.caps_for(dev_id)
                 analysis = analyzer.analyze(config, url, caps, set(self.icons))
                 result["analysis"] = analysis
                 result["config"] = config
@@ -221,3 +240,10 @@ def get_checker(hass: HomeAssistant) -> Checker:
     if DATA_CHECKER not in hass.data:
         hass.data[DATA_CHECKER] = Checker(hass)
     return hass.data[DATA_CHECKER]
+
+
+def _caps_hash(caps: Any) -> str | None:
+    """Kurzer Fingerabdruck der gemeldeten Fähigkeiten (Neuprüfung, wenn sie sich ändern)."""
+    if not isinstance(caps, dict):
+        return None
+    return hashlib.sha1(json.dumps(caps, sort_keys=True).encode()).hexdigest()[:12]

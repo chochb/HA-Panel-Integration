@@ -163,6 +163,8 @@ async def ws_backup_get(hass: HomeAssistant, connection: websocket_api.ActiveCon
         vol.Optional("density", default=1.0): vol.Coerce(float),
         vol.Optional("app_version", default=""): str,
         vol.Optional("dashboard", default=""): str,
+        # ab App 0.16: was die App darstellen kann (Aufbau wie capabilities.json)
+        vol.Optional("capabilities"): dict,
     }
 )
 @websocket_api.async_response
@@ -171,6 +173,8 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     hub = get_hub(hass)
     msg_id = msg["id"]
     info = {k: msg[k] for k in ("device_id", "name", "model", "width", "height", "density", "app_version", "dashboard")}
+    # immer setzen: meldet sich eine ältere App ohne Fähigkeiten an, gelten wieder die gebündelten
+    info["capabilities"] = msg.get("capabilities") if isinstance(msg.get("capabilities"), dict) else None
     info["user_id"] = connection.user.id if connection.user else None
     info["user_name"] = connection.user.name if connection.user else None
 
