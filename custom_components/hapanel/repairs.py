@@ -14,7 +14,7 @@ from homeassistant.helpers import config_validation as cv, issue_registry as ir
 from . import analyzer
 from .const import DOMAIN
 from .checker import async_load_dashboard, dashboard_title, get_checker, lovelace_dashboards
-from .issues import findings_markdown, panel_link, problem_entries
+from .issues import WHOLE_KINDS, findings_markdown, panel_link, problem_entries
 
 
 async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[str, Any] | None) -> RepairsFlow:
@@ -48,7 +48,12 @@ class DashboardFixFlow(RepairsFlow):
             opt_replace: dict[str, str] = {}
             opt_remove: dict[str, str] = {}
             for e in entries:
-                label = e["node"]["label"]
+                node = e["node"]
+                label = node["label"]
+                if node["kind"] in WHOLE_KINDS and node["path"]:
+                    key = f"{node['where']}|ganz"
+                    self.remove[key] = node["path"]
+                    opt_remove[key] = f"{label}: ganz entfernen"
                 for f in e["findings"]:
                     if not f.get("target"):
                         continue

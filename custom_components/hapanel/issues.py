@@ -18,6 +18,8 @@ from .const import DOMAIN, PANEL_URL_PATH
 PROBLEM_LEVELS = ("unsupported", "partial")
 LEVEL_TEXT = {"unsupported": "geht nicht", "partial": "teilweise", "superfluous": "überflüssig", "ok": "geht"}
 MAX_LINES = 40
+# Elemente, die der Fix-Dialog auch als Ganzes entfernen kann (Abschnitte/Ansichten bewusst nicht)
+WHOLE_KINDS = ("card", "badge")
 
 
 def finding_key(f: dict[str, Any]) -> str:
@@ -86,7 +88,10 @@ def async_sync(
             wanted[issue_id]["displays"].append(name)
             wanted[issue_id]["dev_ids"].append(dev_id)
             continue
-        fixable = any(f.get("target") for e in entries for f in e["findings"])
+        fixable = any(
+            (e["node"]["kind"] in WHOLE_KINDS and e["node"]["path"]) or any(f.get("target") for f in e["findings"])
+            for e in entries
+        )
         wanted[issue_id] = {"url": url, "entries": entries, "displays": [name], "dev_ids": [dev_id], "app_version": analysis.get("app_version"), "fixable": fixable}
 
     reg = ir.async_get(hass)
