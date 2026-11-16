@@ -523,7 +523,8 @@ var Ce = {
 	app_screen_failed: { message: "Display konnte den Bildschirm nicht aufnehmen: {detail}" },
 	app_build_failed: { message: "Display konnte die Ansicht nicht aufbauen: {detail}" },
 	app_render_failed: { message: "Display konnte die Ansicht nicht rendern: {detail}" },
-	app_popup_missing: { message: "Pop-up {detail} gibt es in dieser Ansicht nicht" }
+	app_popup_missing: { message: "Pop-up {detail} gibt es in dieser Ansicht nicht" },
+	app_theme_failed: { message: "Display konnte das Theme nicht speichern: {detail}" }
 }, we = {
 	backup_not_found: { message: "Backup not found" },
 	request_unknown: { message: "Request unknown or expired" },
@@ -539,7 +540,8 @@ var Ce = {
 	app_screen_failed: { message: "Display could not capture the screen: {detail}" },
 	app_build_failed: { message: "Display could not build the view: {detail}" },
 	app_render_failed: { message: "Display could not render the view: {detail}" },
-	app_popup_missing: { message: "Pop-up {detail} is not in this view" }
+	app_popup_missing: { message: "Pop-up {detail} is not in this view" },
+	app_theme_failed: { message: "Display could not save the theme: {detail}" }
 }, U = {
 	title: "Wall displays",
 	menu: "Menu",
@@ -547,6 +549,16 @@ var Ce = {
 	no_dashboard: "no dashboard",
 	app_version: "App {version}",
 	sync: "Sync display",
+	theme: "Theme",
+	theme_default: "Default",
+	mode_auto: "Automatic (sun)",
+	mode_light: "Light",
+	mode_dark: "Dark",
+	theme_effective: "shows: {theme}, {mode}",
+	theme_failed: "Could not set the theme: {err}",
+	theme_old_app: "Theme: app 0.27 or newer required",
+	theme_cardmod_short: "card-mod theme",
+	theme_cardmod: "This theme styles cards with card-mod CSS. The display only takes over its colour variables.",
 	screenshot: "Screenshot",
 	screenshot_busy: "Screenshot …",
 	no_device: "No display has registered yet.",
@@ -663,6 +675,16 @@ var Ce = {
 	no_dashboard: "kein Dashboard",
 	app_version: "App {version}",
 	sync: "Display mitschalten",
+	theme: "Theme",
+	theme_default: "Standard",
+	mode_auto: "Automatisch (Sonnenstand)",
+	mode_light: "Hell",
+	mode_dark: "Dunkel",
+	theme_effective: "zeigt: {theme}, {mode}",
+	theme_failed: "Theme konnte nicht gesetzt werden: {err}",
+	theme_old_app: "Theme: App ab 0.27 nötig",
+	theme_cardmod_short: "card-mod-Theme",
+	theme_cardmod: "Dieses Theme gestaltet Karten mit card-mod-CSS. Das Display übernimmt nur die Farbvariablen.",
 	screenshot: "Screenshot",
 	screenshot_busy: "Screenshot …",
 	no_device: "Noch kein Display angemeldet.",
@@ -1190,7 +1212,7 @@ var $ = class extends H {
 		return je(this.hass);
 	}
 	constructor() {
-		super(), this._started = !1, this._shotAgain = !1, this._devices = [], this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._views = [], this._side = "check";
+		super(), this._started = !1, this._shotAgain = !1, this._devices = [], this._themes = {}, this._themeBusy = !1, this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._views = [], this._side = "check";
 	}
 	updated() {
 		this.hass && !this._started && (this._started = !0, this._init());
@@ -1204,6 +1226,11 @@ var $ = class extends H {
 	async _init() {
 		try {
 			this._devices = await this.hass.callWS({ type: "hapanel/devices" });
+			try {
+				this._themes = (await this.hass.callWS({ type: "frontend/get_themes" }))?.themes ?? {};
+			} catch {
+				this._themes = {};
+			}
 			let e = "";
 			try {
 				e = localStorage.getItem("hapanel-compare-device") ?? "";
@@ -1213,6 +1240,44 @@ var $ = class extends H {
 		} catch (e) {
 			this._err = this._t("devices_failed", { err: K(e, this._t) });
 		}
+	}
+	async _setTheme(e, t, n) {
+		this._themeBusy = !0;
+		try {
+			await this.hass.callWS({
+				type: "hapanel/device/set_theme",
+				device_id: e.device_id,
+				theme: t,
+				mode: n
+			}), await new Promise((e) => setTimeout(e, 600)), this._devices = await this.hass.callWS({ type: "hapanel/devices" });
+		} catch (e) {
+			this._err = this._t("theme_failed", { err: K(e, this._t) });
+		} finally {
+			this._themeBusy = !1;
+		}
+	}
+	_renderTheme(e) {
+		let t = this._t, n = e.theme;
+		if (!n) return M`<span class="meta">${t("theme_old_app")}</span>`;
+		let r = Object.keys(this._themes).sort((e, t) => e.localeCompare(t)), i = n.theme || "", a = i && Object.keys(this._themes[i] ?? {}).some((e) => e.startsWith("card-mod")), o = !e.online || this._themeBusy;
+		return M`<label class="theme">${t("theme")}
+        <select ?disabled=${o} @change=${(t) => this._setTheme(e, t.target.value, n.mode)}>
+          <option value="" ?selected=${i === ""}>${t("theme_default")}</option>
+          ${r.map((e) => M`<option value=${e} ?selected=${e === i}>${e}</option>`)}
+          ${i && !r.includes(i) ? M`<option value=${i} selected>${i}</option>` : P}
+        </select>
+        <select ?disabled=${o} @change=${(t) => this._setTheme(e, i, t.target.value)}>
+          ${[
+			"auto",
+			"light",
+			"dark"
+		].map((e) => M`<option value=${e} ?selected=${e === n.mode}>${t(`mode_${e}`)}</option>`)}
+        </select></label>
+      ${n.effective !== (i || "default") || n.mode === "auto" ? M`<span class="meta">${t("theme_effective", {
+			theme: n.effective === "default" ? t("theme_default") : n.effective,
+			mode: t(n.dark ? "mode_dark" : "mode_light")
+		})}</span>` : P}
+      ${a ? M`<span class="meta warn" title=${t("theme_cardmod")}>⚠ ${t("theme_cardmod_short")}</span>` : P}`;
 	}
 	_dev() {
 		return this._devices.find((e) => e.device_id === this._deviceId);
@@ -1432,6 +1497,7 @@ var $ = class extends H {
           ${this._devices.map((e) => M`<option value=${e.device_id} ?selected=${e.device_id === this._deviceId}>${e.online ? "●" : "○"} ${e.name.split(" · ")[0]}</option>`)}
         </select>
         ${t ? M`<span class="meta">${this._dash(t) || e("no_dashboard")} · ${e("app_version", { version: t.app_version })}</span>` : P}
+        ${t ? this._renderTheme(t) : P}
         <span class="spacer"></span>
         ${t ? M`<label><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> ${e("sync")}</label>
               ${this._side === "shot" ? M`<button ?disabled=${!t || this._busy} @click=${() => this._takeShot()}>${e(this._busy ? "screenshot_busy" : "screenshot")}</button>` : P}` : P}
@@ -1473,6 +1539,8 @@ X = $, X.properties = {
 	hass: { attribute: !1 },
 	narrow: { type: Boolean },
 	_devices: { state: !0 },
+	_themes: { state: !0 },
+	_themeBusy: { state: !0 },
 	_deviceId: { state: !0 },
 	_src: { state: !0 },
 	_outside: { state: !0 },
@@ -1519,5 +1587,7 @@ X = $, X.properties = {
     button:disabled { opacity: 0.45; cursor: default; }
     button.back { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
     label { font-size: 13px; }
+    label.theme { display: inline-flex; gap: 6px; align-items: center; }
+    .warn { color: var(--warning-color, #ffa600); opacity: 1; }
   `, customElements.get("hapanel-builder") || customElements.define("hapanel-builder", $);
 export { $ as HaPanelCompare };
