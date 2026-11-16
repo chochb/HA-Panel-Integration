@@ -87,6 +87,23 @@ class DeviceHub:
         if dev_id in self.online and self.devices[dev_id].get("dashboard") != url_path:
             await self._push_target(dev_id)
 
+    async def async_update_state(self, dev_id: str, user_id: str | None, **state: Any) -> None:
+        """Zustandsmeldung eines verbundenen Displays übernehmen (nur vom angemeldeten Benutzer des Displays)."""
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None or dev_id not in self.online:
+            raise DeviceError("device_unknown", "Unknown display")
+        if dev.get("user_id") and user_id != dev.get("user_id"):
+            raise DeviceError("device_unknown", "Unknown display")
+        changed = False
+        for key, value in state.items():
+            if value is not None and dev.get(key) != value:
+                dev[key] = value
+                changed = True
+        if changed:
+            self._save()
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
     def disconnected(self, dev_id: str, send: Callable[[dict[str, Any]], None]) -> None:
         if self.online.get(dev_id) is send:
             self.online.pop(dev_id)

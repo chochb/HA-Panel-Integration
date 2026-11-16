@@ -21,6 +21,8 @@ interface Device {
   dashboard: string;
   target?: string;
   online: boolean;
+  /** ab App 0.27: Theme aus dem Profil des Display-Benutzers */
+  theme?: { theme: string; mode: "light" | "dark" | "auto"; effective: string; dark: boolean } | null;
 }
 
 interface ViewInfo {
@@ -84,12 +86,16 @@ export class HaPanelCompare extends LitElement {
   declare private _loc: string;
   declare private _views: ViewInfo[];
   declare private _side: "check" | "shot";
+  declare private _themes: Record<string, any>;
+  declare private _themeBusy: boolean;
   private _editReq?: { path: (string | number)[]; tries: number; fired: number };
 
   static properties = {
     hass: { attribute: false },
     narrow: { type: Boolean },
     _devices: { state: true },
+    _themes: { state: true },
+    _themeBusy: { state: true },
     _deviceId: { state: true },
     _src: { state: true },
     _outside: { state: true },
@@ -116,6 +122,8 @@ export class HaPanelCompare extends LitElement {
   constructor() {
     super();
     this._devices = [];
+    this._themes = {};
+    this._themeBusy = false;
     this._deviceId = "";
     this._src = "";
     this._outside = false;
@@ -148,6 +156,11 @@ export class HaPanelCompare extends LitElement {
   private async _init(): Promise<void> {
     try {
       this._devices = await this.hass.callWS({ type: "hapanel/devices" });
+      try {
+        this._themes = (await this.hass.callWS({ type: "frontend/get_themes" }))?.themes ?? {};
+      } catch {
+        this._themes = {};
+      }
       let remembered = "";
       try {
         remembered = localStorage.getItem("hapanel-compare-device") ?? "";
@@ -165,6 +178,43 @@ export class HaPanelCompare extends LitElement {
     } catch (e) {
       this._err = this._t("devices_failed", { err: errText(e, this._t) });
     }
+  }
+
+  /** Theme bzw. Modus fürs Display setzen; die App schreibt ins Profil ihres Benutzers und meldet den neuen Stand. */
+  private async _setTheme(dev: Device, theme: string, mode: string): Promise<void> {
+    this._themeBusy = true;
+    try {
+      await this.hass.callWS({ type: "hapanel/device/set_theme", device_id: dev.device_id, theme, mode });
+      await new Promise((r) => setTimeout(r, 600));
+      this._devices = await this.hass.callWS({ type: "hapanel/devices" });
+    } catch (e) {
+      this._err = this._t("theme_failed", { err: errText(e, this._t) });
+    } finally {
+      this._themeBusy = false;
+    }
+  }
+
+  private _renderTheme(dev: Device): TemplateResult | typeof nothing {
+    const t = this._t;
+    const st = dev.theme;
+    if (!st) return html`<span class="meta">${t("theme_old_app")}</span>`;
+    const names = Object.keys(this._themes).sort((a, b) => a.localeCompare(b));
+    const cur = st.theme || "";
+    const cardMod = cur && Object.keys(this._themes[cur] ?? {}).some((k) => k.startsWith("card-mod"));
+    const off = !dev.online || this._themeBusy;
+    return html`<label class="theme">${t("theme")}
+        <select ?disabled=${off} @change=${(e: Event) => this._setTheme(dev, (e.target as HTMLSelectElement).value, st.mode)}>
+          <option value="" ?selected=${cur === ""}>${t("theme_default")}</option>
+          ${names.map((n) => html`<option value=${n} ?selected=${n === cur}>${n}</option>`)}
+          ${cur && !names.includes(cur) ? html`<option value=${cur} selected>${cur}</option>` : nothing}
+        </select>
+        <select ?disabled=${off} @change=${(e: Event) => this._setTheme(dev, cur, (e.target as HTMLSelectElement).value)}>
+          ${(["auto", "light", "dark"] as const).map((m) => html`<option value=${m} ?selected=${m === st.mode}>${t(`mode_${m}`)}</option>`)}
+        </select></label>
+      ${st.effective !== (cur || "default") || (st.mode === "auto")
+        ? html`<span class="meta">${t("theme_effective", { theme: st.effective === "default" ? t("theme_default") : st.effective, mode: t(st.dark ? "mode_dark" : "mode_light") })}</span>`
+        : nothing}
+      ${cardMod ? html`<span class="meta warn" title=${t("theme_cardmod")}>⚠ ${t("theme_cardmod_short")}</span>` : nothing}`;
   }
 
   private _dev(): Device | undefined {
@@ -447,6 +497,7 @@ export class HaPanelCompare extends LitElement {
           ${this._devices.map((d) => html`<option value=${d.device_id} ?selected=${d.device_id === this._deviceId}>${d.online ? "●" : "○"} ${d.name.split(" · ")[0]}</option>`)}
         </select>
         ${dev ? html`<span class="meta">${this._dash(dev) || t("no_dashboard")} · ${t("app_version", { version: dev.app_version })}</span>` : nothing}
+        ${dev ? this._renderTheme(dev) : nothing}
         <span class="spacer"></span>
         ${dev
           ? html`<label><input type="checkbox" .checked=${this._sync} @change=${(e: Event) => (this._sync = (e.target as HTMLInputElement).checked)} /> ${t("sync")}</label>
@@ -530,6 +581,8 @@ export class HaPanelCompare extends LitElement {
     button:disabled { opacity: 0.45; cursor: default; }
     button.back { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
     label { font-size: 13px; }
+    label.theme { display: inline-flex; gap: 6px; align-items: center; }
+    .warn { color: var(--warning-color, #ffa600); opacity: 1; }
   `;
 }
 

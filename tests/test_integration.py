@@ -163,3 +163,46 @@ async def test_report_language(hass: HomeAssistant, hass_ws_client) -> None:
     assert de["error"] == text("de", "error_dashboard_missing", url="db-gibts-nicht")
     assert en["error"] == text("en", "error_dashboard_missing", url="db-gibts-nicht")
     assert fr["error"] == en["error"] != de["error"]
+
+
+async def test_device_theme(hass: HomeAssistant, hass_ws_client) -> None:
+    """Theme: Stand bei der Anmeldung und per device/state, Setzen über set_theme (App antwortet)."""
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    page = await hass_ws_client(hass)
+    st = {"theme": "", "mode": "dark", "effective": "default", "dark": True}
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.27", "theme": st})
+    assert (await device.receive_json())["success"]
+
+    async def theme(i: int):
+        await page.send_json({"id": i, "type": "hapanel/devices"})
+        return (await page.receive_json())["result"][0]["theme"]
+
+    assert await theme(1) == st
+
+    # Seite setzt Theme -> Auftrag an die App, App bestätigt
+    await page.send_json({"id": 2, "type": "hapanel/device/set_theme", "device_id": "az", "theme": "walldisplay", "mode": "auto"})
+    ev = (await device.receive_json())["event"]
+    assert ev["type"] == "set_theme" and ev["theme"] == "walldisplay" and ev["mode"] == "auto"
+    await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+    assert (await device.receive_json())["success"]
+    assert (await page.receive_json())["result"] == {"ok": True}
+
+    # App meldet den neuen Stand
+    st2 = {"theme": "walldisplay", "mode": "auto", "effective": "walldisplay", "dark": False}
+    await device.send_json({"id": 3, "type": "hapanel/device/state", "device_id": "az", "theme": st2})
+    assert (await device.receive_json())["success"]
+    assert await theme(4) == st2
+
+    # Fehler der App beim Speichern
+    await page.send_json({"id": 5, "type": "hapanel/device/set_theme", "device_id": "az", "theme": "x", "mode": "light"})
+    ev = (await device.receive_json())["event"]
+    await device.send_json({"id": 5, "type": "hapanel/device/render_result", "request_id": ev["request_id"],
+                            "error": "Could not save the theme", "error_key": "theme_failed", "error_detail": "nope"})
+    await device.receive_json()
+    res = await page.receive_json()
+    assert not res["success"] and res["error"]["translation_key"] == "app_theme_failed"
+
+    # Unbekanntes Gerät
+    await device.send_json({"id": 6, "type": "hapanel/device/state", "device_id": "gibtsnicht", "theme": st})
+    assert not (await device.receive_json())["success"]

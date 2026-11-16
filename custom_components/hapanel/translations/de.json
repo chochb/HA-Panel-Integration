@@ -100,6 +100,9 @@
     },
     "app_popup_missing": {
       "message": "Pop-up {detail} gibt es in dieser Ansicht nicht"
+    },
+    "app_theme_failed": {
+      "message": "Display konnte das Theme nicht speichern: {detail}"
     }
   }
 }

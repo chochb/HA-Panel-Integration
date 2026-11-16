@@ -27,7 +27,7 @@ def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
         ws_capabilities, ws_analyze, ws_apply, ws_backup_save, ws_backup_list, ws_backup_get,
-        ws_device_subscribe, ws_device_result, ws_devices, ws_preview, ws_device_set_dashboard, ws_device_navigate,
+        ws_device_subscribe, ws_device_result, ws_devices, ws_preview, ws_device_set_dashboard, ws_device_navigate, ws_device_state, ws_device_set_theme,
         ws_report, ws_ignore, ws_fix, ws_icons_missing, ws_icons_store, ws_icons_get,
     ):
         websocket_api.async_register_command(hass, handler)
@@ -184,6 +184,8 @@ async def ws_backup_get(hass: HomeAssistant, connection: websocket_api.ActiveCon
         vol.Optional("dashboard", default=""): str,
         # ab App 0.16: was die App darstellen kann (Aufbau wie capabilities.json)
         vol.Optional("capabilities"): dict,
+        # ab App 0.27: Theme-Stand aus dem Profil des Display-Benutzers {theme, mode, effective, dark}
+        vol.Optional("theme"): dict,
     }
 )
 @websocket_api.async_response
@@ -194,6 +196,7 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     info = {k: msg[k] for k in ("device_id", "name", "model", "width", "height", "density", "app_version", "dashboard")}
     # immer setzen: meldet sich eine ältere App ohne Fähigkeiten an, gelten wieder die gebündelten
     info["capabilities"] = msg.get("capabilities") if isinstance(msg.get("capabilities"), dict) else None
+    info["theme"] = msg.get("theme") if isinstance(msg.get("theme"), dict) else None
     info["user_id"] = connection.user.id if connection.user else None
     info["user_name"] = connection.user.name if connection.user else None
 
@@ -236,6 +239,53 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         connection.send_result(msg["id"])
     else:
         _error(connection, msg["id"], websocket_api.ERR_NOT_FOUND, "request_unknown", "Request unknown or expired")
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/state",
+        vol.Required("device_id"): str,
+        vol.Optional("theme"): dict,
+    }
+)
+@websocket_api.async_response
+async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Display meldet geänderten Zustand (ab App 0.27: Theme). Nur der Benutzer, mit dem es angemeldet ist."""
+    try:
+        await get_hub(hass).async_update_state(msg["device_id"], connection.user.id if connection.user else None, theme=msg.get("theme"))
+    except LookupError as err:
+        _device_error(connection, msg["id"], err)
+        return
+    connection.send_result(msg["id"])
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/set_theme",
+        vol.Required("device_id"): str,
+        vol.Required("theme"): str,
+        vol.Required("mode"): vol.In(["light", "dark", "auto"]),
+    }
+)
+@websocket_api.async_response
+async def ws_device_set_theme(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Theme und Modus für ein Display setzen. Die App schreibt sie ins Profil ihres Benutzers (frontend/set_user_data)."""
+    try:
+        result = await get_hub(hass).async_request(
+            msg["device_id"], {"type": "set_theme", "theme": msg["theme"], "mode": msg["mode"]}, timeout=10
+        )
+    except LookupError as err:
+        _device_error(connection, msg["id"], err)
+        return
+    except TimeoutError:
+        _error(connection, msg["id"], websocket_api.ERR_TIMEOUT, "device_timeout", "Display did not respond in time")
+        return
+    if result.get("error"):
+        _error(connection, msg["id"], websocket_api.ERR_UNKNOWN_ERROR, f"app_{result.get('error_key') or 'theme_failed'}",
+               str(result["error"]), detail=str(result.get("error_detail") or ""))
+        return
+    connection.send_result(msg["id"], {"ok": True})
 
 
 @websocket_api.require_admin
