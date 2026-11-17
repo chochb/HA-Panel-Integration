@@ -459,10 +459,23 @@ class Analyzer:
                 node.children.append(self.card(child, path + ["cards", i]))
         if "card" in good and isinstance(card.get("card"), dict):
             node.children.append(self.card(card["card"], path + ["card"]))
+        # Badges innerhalb einer Karte (z. B. heading): Spezifikation der App unter ``badges`` (keys + types)
+        sub = spec.get("badges")
+        if isinstance(sub, dict):
+            for bkey in sub.get("keys", []):
+                if bkey in good and isinstance(card.get(bkey), list):
+                    for i, b in enumerate(card[bkey]):
+                        node.children.append(self.badge(b, path + [bkey, i], sub.get("types", {})))
         self.cards_by_level[worst(OK, *(f["level"] for f in node.findings))] += 1
         return node
 
-    def badge(self, badge: Any, path: PathT) -> _Node:
+    def badge(self, badge: Any, path: PathT, specs: dict[str, Any] | None = None) -> _Node:
+        """Badge prüfen: ohne ``specs`` als Ansichts-Badge, sonst gegen die übergebenen Typen (Karten-Badges)."""
+        view_badge = specs is None
+        if specs is None:
+            specs = self.caps["badges"]
+        if isinstance(badge, str) and not view_badge:
+            badge = {"type": "entity", "entity": badge}
         if not isinstance(badge, dict):
             node = _Node("badge", path, "?")
             node.add(UNSUPPORTED, M("badge_invalid"), path)
@@ -474,13 +487,13 @@ class Analyzer:
                 label += f" · {badge[key].strip()}"
                 break
         node = _Node("badge", path, label)
-        spec = self.caps["badges"].get(btype)
+        spec = specs.get(btype)
         if spec is None:
             node.add(UNSUPPORTED, M("badge_unsupported", btype=btype), path)
             return node
         good = self._keys(node, badge, path, ["type", "visibility", *spec["keys"]], what=M("what_option"))
         # show_name darf in HA auch ein Text sein; die App wertet es als wahr/falsch
-        if isinstance(badge.get("show_name"), str):
+        if view_badge and isinstance(badge.get("show_name"), str):
             node.add(
                 PARTIAL,
                 M("badge_show_name_text", value=badge["show_name"]),

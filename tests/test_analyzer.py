@@ -311,3 +311,38 @@ def test_theme_findings():
     assert "foo-color" in msgs["superfluous"] and "primary-color" not in msgs["superfluous"]
     # ohne Theme-Stand kein Abschnitt
     assert not [c for c in analyzer.analyze({"views": []}, "x", caps, None, "de")["tree"]["children"] if c["kind"] == "theme"]
+
+
+def test_heading_badges():
+    """Badges in heading-Karten werden gegen die Typen aus der Karten-Spezifikation (``badges``) geprüft."""
+    caps = copy.deepcopy(analyzer.load_capabilities())
+    caps["cards"]["heading"] = {
+        "keys": ["heading", "badges", "entities"],
+        "badges": {
+            "keys": ["badges", "entities"],
+            "types": {"entity": {"keys": ["entity", "color"]}, "button": {"keys": ["icon", "text", "tap_action"]}},
+        },
+    }
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [{
+        "type": "heading",
+        "heading": "H",
+        "badges": [
+            {"type": "button", "icon": "mdi:x", "text": "A", "tap_action": {"action": "toggle"}, "visibility": []},
+            {"type": "button", "icon": "mdi:x", "foo": 1},
+            {"entity": "light.a", "color": "red"},
+            {"type": "custom:x"},
+        ],
+        "entities": ["light.b"],
+    }]}]}]}
+    f = _by_where(analyze_de(cfg, "x", caps))
+    card = "views[0].sections[0].cards[0]"
+    assert f"{card}.badges[0]" not in f and not any(w.startswith(f"{card}.badges[0].") for w in f)
+    assert f[f"{card}.badges[1].foo"]["level"] == "unsupported"
+    assert not any(w.startswith(f"{card}.badges[2]") for w in f)  # Typ entity als Standard
+    assert f[f"{card}.badges[3]"]["level"] == "unsupported"
+    assert not any(w.startswith(f"{card}.entities") for w in f)  # Altform, Zeichenkette = entity
+    # ältere App ohne Badge-Spezifikation: Schlüssel badges geht nicht
+    del caps["cards"]["heading"]["badges"]
+    caps["cards"]["heading"]["keys"] = ["heading"]
+    f = _by_where(analyze_de(cfg, "x", caps))
+    assert f[f"{card}.badges"]["level"] == "unsupported"
