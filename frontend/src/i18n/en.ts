@@ -15,7 +15,7 @@ export const en = {
   theme_default: "Default",
   mode_auto: "Automatic",
   mode_light: "Light",
-  theme_auto_hint: "Automatic follows the night mode of the display – like HA in the browser follows the light/dark mode of the operating system",
+  theme_auto_hint: "Automatic follows the “Dark mode” switch of the display – in the browser the light/dark mode of the operating system plays this role",
   mode_dark: "Dark",
   theme_effective: "shows: {theme}, {mode}",
   theme_failed: "Could not set the theme: {err}",

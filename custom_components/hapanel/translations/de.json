@@ -25,6 +25,11 @@
       "connected": {
         "name": "Verbunden"
       }
+    },
+    "switch": {
+      "night_mode": {
+        "name": "Dunkelmodus"
+      }
     }
   },
   "issues": {

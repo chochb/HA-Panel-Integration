@@ -206,3 +206,28 @@ async def test_device_theme(hass: HomeAssistant, hass_ws_client) -> None:
     # Unbekanntes Gerät
     await device.send_json({"id": 6, "type": "hapanel/device/state", "device_id": "gibtsnicht", "theme": st})
     assert not (await device.receive_json())["success"]
+
+
+async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
+    """Schalter „Dunkelmodus“: Wert in der Anmeldeantwort, Umschalten als Auftrag set_night."""
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
+    res = await device.receive_json()
+    assert res["success"] and res["result"] == {"night": False}
+    await hass.async_block_till_done()
+    ent = next(e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode"))
+    assert hass.states.get(ent).state == "off"
+
+    task = hass.async_create_task(hass.services.async_call("switch", "turn_on", {"entity_id": ent}, blocking=True))
+    ev = (await device.receive_json())["event"]
+    assert ev["type"] == "set_night" and ev["dark"] is True
+    await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+    assert (await device.receive_json())["success"]
+    await task
+    assert hass.states.get(ent).state == "on"
+
+    # neue Anmeldung bekommt den gespeicherten Wert
+    device2 = await hass_ws_client(hass)
+    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
+    assert (await device2.receive_json())["result"] == {"night": True}

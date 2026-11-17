@@ -25,6 +25,11 @@
       "connected": {
         "name": "Connected"
       }
+    },
+    "switch": {
+      "night_mode": {
+        "name": "Dark mode"
+      }
     }
   },
   "issues": {

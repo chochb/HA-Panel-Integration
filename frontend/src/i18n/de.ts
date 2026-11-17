@@ -11,7 +11,7 @@ export const de: Strings = {
   theme_default: "Standard",
   mode_auto: "Automatisch",
   mode_light: "Hell",
-  theme_auto_hint: "Automatisch folgt dem Nachtmodus des Displays – wie HA im Browser dem Hell/Dunkel-Modus des Betriebssystems",
+  theme_auto_hint: "Automatisch folgt dem Schalter „Dunkelmodus“ des Displays – im Browser übernimmt diese Rolle der Hell/Dunkel-Modus des Betriebssystems",
   mode_dark: "Dunkel",
   theme_effective: "zeigt: {theme}, {mode}",
   theme_failed: "Theme konnte nicht gesetzt werden: {err}",

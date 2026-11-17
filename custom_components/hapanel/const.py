@@ -19,7 +19,7 @@ DATA_DEVICES = f"{DOMAIN}_devices"
 DEVICES_STORAGE_KEY = f"{DOMAIN}.devices"
 
 # Displays als HA-Geräte
-PLATFORMS = ["binary_sensor", "select", "sensor"]
+PLATFORMS = ["binary_sensor", "select", "sensor", "switch"]
 SIGNAL_NEW_DEVICE = f"{DOMAIN}_new_device"
 SIGNAL_DEVICE_UPDATE = f"{DOMAIN}_device_update"
 DATA_CHECKER = f"{DOMAIN}_checker"

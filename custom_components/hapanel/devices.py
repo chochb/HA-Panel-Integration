@@ -87,6 +87,24 @@ class DeviceHub:
         if dev_id in self.online and self.devices[dev_id].get("dashboard") != url_path:
             await self._push_target(dev_id)
 
+    async def _push_night(self, dev_id: str) -> None:
+        """Schalter „Dunkelmodus“ ans Display schicken (ältere Apps kennen den Auftrag nicht)."""
+        try:
+            await self.async_request(dev_id, {"type": "set_night", "dark": bool(self.devices[dev_id].get("night", False))}, timeout=10)
+        except (LookupError, TimeoutError):
+            pass
+
+    async def async_set_night(self, dev_id: str, dark: bool) -> None:
+        """Schalter „Dunkelmodus“ setzen; ein verbundenes Display übernimmt ihn sofort, sonst beim nächsten Verbinden."""
+        await self.async_load()
+        if dev_id not in self.devices:
+            raise DeviceError("device_unknown", "Unknown display")
+        self.devices[dev_id]["night"] = dark
+        self._save()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        if dev_id in self.online:
+            await self._push_night(dev_id)
+
     async def async_update_state(self, dev_id: str, user_id: str | None, **state: Any) -> None:
         """Zustandsmeldung eines verbundenen Displays übernehmen (nur vom angemeldeten Benutzer des Displays)."""
         await self.async_load()

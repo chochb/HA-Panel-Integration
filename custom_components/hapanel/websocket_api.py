@@ -211,7 +211,8 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
         hub.disconnected(info["device_id"], send)
 
     connection.subscriptions[msg_id] = unsub
-    connection.send_result(msg_id)
+    # Schalter „Dunkelmodus“ gleich mitgeben; Änderungen kommen danach als Auftrag set_night
+    connection.send_result(msg_id, {"night": bool(hub.devices.get(info["device_id"], {}).get("night", False))})
 
 
 @websocket_api.websocket_command(
