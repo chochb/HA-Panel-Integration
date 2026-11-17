@@ -551,8 +551,9 @@ var Ce = {
 	sync: "Sync display",
 	theme: "Theme",
 	theme_default: "Default",
-	mode_auto: "Automatic (HA default)",
+	mode_auto: "Automatic",
 	mode_light: "Light",
+	theme_auto_hint: "Automatic follows the night mode of the display – like HA in the browser follows the light/dark mode of the operating system",
 	mode_dark: "Dark",
 	theme_effective: "shows: {theme}, {mode}",
 	theme_failed: "Could not set the theme: {err}",
@@ -678,8 +679,9 @@ var Ce = {
 	sync: "Display mitschalten",
 	theme: "Theme",
 	theme_default: "Standard",
-	mode_auto: "Automatisch (HA-Standard)",
+	mode_auto: "Automatisch",
 	mode_light: "Hell",
+	theme_auto_hint: "Automatisch folgt dem Nachtmodus des Displays – wie HA im Browser dem Hell/Dunkel-Modus des Betriebssystems",
 	mode_dark: "Dunkel",
 	theme_effective: "zeigt: {theme}, {mode}",
 	theme_failed: "Theme konnte nicht gesetzt werden: {err}",
@@ -1215,7 +1217,10 @@ var $ = class extends H {
 		return je(this.hass);
 	}
 	constructor() {
-		super(), this._started = !1, this._shotAgain = !1, this._devices = [], this._themes = {}, this._themeBusy = !1, this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._views = [], this._side = "check";
+		super(), this._themeDefaults = {
+			light: "default",
+			dark: ""
+		}, this._started = !1, this._shotAgain = !1, this._devices = [], this._themes = {}, this._themeBusy = !1, this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._views = [], this._side = "check";
 	}
 	updated() {
 		this.hass && !this._started && (this._started = !0, this._init());
@@ -1230,7 +1235,11 @@ var $ = class extends H {
 		try {
 			this._devices = await this.hass.callWS({ type: "hapanel/devices" });
 			try {
-				this._themes = (await this.hass.callWS({ type: "frontend/get_themes" }))?.themes ?? {};
+				let e = await this.hass.callWS({ type: "frontend/get_themes" });
+				this._themes = e?.themes ?? {}, this._themeDefaults = {
+					light: e?.default_theme || "default",
+					dark: e?.default_dark_theme || ""
+				};
 			} catch {
 				this._themes = {};
 			}
@@ -1259,24 +1268,33 @@ var $ = class extends H {
 			this._themeBusy = !1;
 		}
 	}
+	_hasModes(e) {
+		let t = e || this._themeDefaults.light;
+		if (t === "default" || !e && this._themeDefaults.dark) return !0;
+		let n = this._themes[t]?.modes;
+		return !!n && "light" in n && "dark" in n;
+	}
 	_renderTheme(e) {
 		let t = this._t, n = e.theme;
 		if (!n) return M`<span class="meta">${t("theme_old_app")}</span>`;
 		let r = Object.keys(this._themes).sort((e, t) => e.localeCompare(t)), i = n.theme || "", a = i && Object.keys(this._themes[i] ?? {}).some((e) => e.startsWith("card-mod")), o = !e.online || this._themeBusy;
 		return M`<label class="theme">${t("theme")}
-        <select ?disabled=${o} @change=${(t) => this._setTheme(e, t.target.value, n.mode)}>
+        <select ?disabled=${o} @change=${(t) => {
+			let r = t.target.value;
+			this._setTheme(e, r, this._hasModes(r) ? n.mode : "auto");
+		}}>
           <option value="" ?selected=${i === ""}>${t("theme_default")}</option>
           ${r.map((e) => M`<option value=${e} ?selected=${e === i}>${e}</option>`)}
           ${i && !r.includes(i) ? M`<option value=${i} selected>${i}</option>` : P}
         </select>
-        <select ?disabled=${o} @change=${(t) => this._setTheme(e, i, t.target.value)}>
-          ${[
+        ${this._hasModes(i) ? M`<select ?disabled=${o} @change=${(t) => this._setTheme(e, i, t.target.value)}>
+              ${[
 			"auto",
 			"light",
 			"dark"
 		].map((e) => M`<option value=${e} ?selected=${e === n.mode}>${t(`mode_${e}`)}</option>`)}
-        </select></label>
-      ${n.effective !== (i || "default") || n.mode === "auto" ? M`<span class="meta">${t("theme_effective", {
+            </select>` : P}</label>
+      ${n.effective !== (i || "default") || n.mode === "auto" ? M`<span class="meta" title=${n.mode === "auto" && this._hasModes(i) ? t("theme_auto_hint") : ""}>${t("theme_effective", {
 			theme: n.effective === "default" ? t("theme_default") : n.effective,
 			mode: t(n.dark ? "mode_dark" : "mode_light")
 		})}</span>` : P}

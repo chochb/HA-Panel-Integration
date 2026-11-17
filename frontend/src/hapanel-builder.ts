@@ -22,7 +22,7 @@ interface Device {
   target?: string;
   online: boolean;
   /** ab App 0.27: Theme aus dem Profil des Display-Benutzers */
-  theme?: { theme: string; mode: "light" | "dark" | "auto"; effective: string; dark: boolean } | null;
+  theme?: { theme: string; mode: "light" | "dark" | "auto"; effective: string; dark: boolean; system_dark?: boolean } | null;
 }
 
 interface ViewInfo {
@@ -87,6 +87,7 @@ export class HaPanelCompare extends LitElement {
   declare private _views: ViewInfo[];
   declare private _side: "check" | "shot";
   declare private _themes: Record<string, any>;
+  private _themeDefaults = { light: "default", dark: "" };
   declare private _themeBusy: boolean;
   private _editReq?: { path: (string | number)[]; tries: number; fired: number };
 
@@ -157,7 +158,9 @@ export class HaPanelCompare extends LitElement {
     try {
       this._devices = await this.hass.callWS({ type: "hapanel/devices" });
       try {
-        this._themes = (await this.hass.callWS({ type: "frontend/get_themes" }))?.themes ?? {};
+        const th: any = await this.hass.callWS({ type: "frontend/get_themes" });
+        this._themes = th?.themes ?? {};
+        this._themeDefaults = { light: th?.default_theme || "default", dark: th?.default_dark_theme || "" };
       } catch {
         this._themes = {};
       }
@@ -194,6 +197,18 @@ export class HaPanelCompare extends LitElement {
     }
   }
 
+  /**
+   * Hat das Theme einen Hell/Dunkel-Umschalter? Wie HA (ha-pick-theme-row): HA-Standard-Theme, „Standard“ mit
+   * Standard-Hell- und -Dunkel-Theme, oder ein Theme mit beiden Modi. Sonst gibt es keinen Modus.
+   */
+  private _hasModes(theme: string): boolean {
+    const resolved = theme || this._themeDefaults.light;
+    if (resolved === "default") return true;
+    if (!theme && this._themeDefaults.dark) return true;
+    const m = this._themes[resolved]?.modes;
+    return !!m && "light" in m && "dark" in m;
+  }
+
   private _renderTheme(dev: Device): TemplateResult | typeof nothing {
     const t = this._t;
     const st = dev.theme;
@@ -203,16 +218,21 @@ export class HaPanelCompare extends LitElement {
     const cardMod = cur && Object.keys(this._themes[cur] ?? {}).some((k) => k.startsWith("card-mod"));
     const off = !dev.online || this._themeBusy;
     return html`<label class="theme">${t("theme")}
-        <select ?disabled=${off} @change=${(e: Event) => this._setTheme(dev, (e.target as HTMLSelectElement).value, st.mode)}>
+        <select ?disabled=${off} @change=${(e: Event) => {
+          const n = (e.target as HTMLSelectElement).value;
+          this._setTheme(dev, n, this._hasModes(n) ? st.mode : "auto");
+        }}>
           <option value="" ?selected=${cur === ""}>${t("theme_default")}</option>
           ${names.map((n) => html`<option value=${n} ?selected=${n === cur}>${n}</option>`)}
           ${cur && !names.includes(cur) ? html`<option value=${cur} selected>${cur}</option>` : nothing}
         </select>
-        <select ?disabled=${off} @change=${(e: Event) => this._setTheme(dev, cur, (e.target as HTMLSelectElement).value)}>
-          ${(["auto", "light", "dark"] as const).map((m) => html`<option value=${m} ?selected=${m === st.mode}>${t(`mode_${m}`)}</option>`)}
-        </select></label>
+        ${this._hasModes(cur)
+          ? html`<select ?disabled=${off} @change=${(e: Event) => this._setTheme(dev, cur, (e.target as HTMLSelectElement).value)}>
+              ${(["auto", "light", "dark"] as const).map((m) => html`<option value=${m} ?selected=${m === st.mode}>${t(`mode_${m}`)}</option>`)}
+            </select>`
+          : nothing}</label>
       ${st.effective !== (cur || "default") || (st.mode === "auto")
-        ? html`<span class="meta">${t("theme_effective", { theme: st.effective === "default" ? t("theme_default") : st.effective, mode: t(st.dark ? "mode_dark" : "mode_light") })}</span>`
+        ? html`<span class="meta" title=${st.mode === "auto" && this._hasModes(cur) ? t("theme_auto_hint") : ""}>${t("theme_effective", { theme: st.effective === "default" ? t("theme_default") : st.effective, mode: t(st.dark ? "mode_dark" : "mode_light") })}</span>`
         : nothing}
       ${cardMod ? html`<span class="meta warn" title=${t("theme_cardmod")}>⚠ ${t("theme_cardmod_short")}</span>` : nothing}`;
   }
