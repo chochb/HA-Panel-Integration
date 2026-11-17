@@ -288,3 +288,26 @@ def test_key_independent_of_spec_texts():
     old["view"]["values"]["type"]["message"] = old["view"]["values"]["type"]["message"]["de"]
     k2 = [f["key"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", old)["tree"])]
     assert k1 == k2
+
+
+def test_theme_findings():
+    """Theme-Abschnitt: Muster aus den Fähigkeiten, nicht lesbare Werte, ungelesene Variablen."""
+    caps = analyzer.load_capabilities()
+    caps["theme"] = {
+        "unsupported": {"card-mod-*": {"en": "no css", "de": "kein CSS"}},
+        "partial": {"*box-shadow*": {"en": "no shadow", "de": "kein Schatten"}},
+    }
+    theme = {"effective": "Glas", "dark": False, "check": {
+        "keys": ["card-mod-card", "card-mod-root", "ha-card-box-shadow", "primary-color", "foo-color", "lovelace-background"],
+        "used": ["primary-color", "lovelace-background", "ha-card-box-shadow"],
+        "unparsed": {"lovelace-background": "radial-gradient(red, blue)"},
+    }}
+    res = analyzer.analyze({"views": []}, "x", caps, None, "de", theme)
+    node = [c for c in res["tree"]["children"] if c["kind"] == "theme"][0]
+    msgs = {f["level"]: f["message"] for f in node["findings"]}
+    assert node["label"] == "Theme · Glas (hell)"
+    assert "card-mod-card, card-mod-root: kein CSS" == msgs["unsupported"]
+    assert any("radial-gradient" in f["message"] for f in node["findings"])
+    assert "foo-color" in msgs["superfluous"] and "primary-color" not in msgs["superfluous"]
+    # ohne Theme-Stand kein Abschnitt
+    assert not [c for c in analyzer.analyze({"views": []}, "x", caps, None, "de")["tree"]["children"] if c["kind"] == "theme"]

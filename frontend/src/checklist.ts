@@ -315,6 +315,7 @@ export class HaPanelChecklist extends LitElement {
   private _place(path: PathT): string {
     const cfg = this._cfg;
     const t = this._t;
+    if (path[0] === "theme") return t("place_theme");
     if (path[0] !== "views") return t("place_dashboard");
     const view = at(cfg, path.slice(0, 2));
     // Pop-up hat Vorrang: es erscheint unabhängig vom Abschnitt
@@ -398,7 +399,9 @@ export class HaPanelChecklist extends LitElement {
         <div class="message">${r.f.message}</div>
         ${r.f.hint ? html`<div class="hint2">${t("tip", { hint: r.f.hint })}</div>` : nothing}
       </div>
-      <button class="small" title=${t("edit_title")} @click=${() => this._openEditor(r.node)}>${t("edit")}</button>
+      ${r.node.kind === "theme"
+        ? nothing
+        : html`<button class="small" title=${t("edit_title")} @click=${() => this._openEditor(r.node)}>${t("edit")}</button>`}
       ${ignored
         ? html`<button class="small" @click=${() => this._unignore([r.key])}>${t("unignore")}</button>`
         : html`<select

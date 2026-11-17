@@ -551,7 +551,7 @@ var Ce = {
 	sync: "Sync display",
 	theme: "Theme",
 	theme_default: "Default",
-	mode_auto: "Automatic (sun)",
+	mode_auto: "Automatic (HA default)",
 	mode_light: "Light",
 	mode_dark: "Dark",
 	theme_effective: "shows: {theme}, {mode}",
@@ -639,6 +639,7 @@ var Ce = {
 	},
 	apply_failed: "Applying failed: {err}",
 	place_dashboard: "Dashboard",
+	place_theme: "Theme",
 	place_popup: "Pop-up {hash}",
 	place_view_settings: "View (settings)",
 	place_badge: "Badge",
@@ -677,7 +678,7 @@ var Ce = {
 	sync: "Display mitschalten",
 	theme: "Theme",
 	theme_default: "Standard",
-	mode_auto: "Automatisch (Sonnenstand)",
+	mode_auto: "Automatisch (HA-Standard)",
 	mode_light: "Hell",
 	mode_dark: "Dunkel",
 	theme_effective: "zeigt: {theme}, {mode}",
@@ -762,6 +763,7 @@ var Ce = {
 	},
 	apply_failed: "Anwenden fehlgeschlagen: {err}",
 	place_dashboard: "Dashboard",
+	place_theme: "Theme",
 	place_popup: "Pop-up {hash}",
 	place_view_settings: "Ansicht (Einstellungen)",
 	place_badge: "Badge",
@@ -1036,6 +1038,7 @@ var ze = class extends H {
 	}
 	_place(e) {
 		let t = this._cfg, n = this._t;
+		if (e[0] === "theme") return n("place_theme");
 		if (e[0] !== "views") return n("place_dashboard");
 		let r = Y(t, e.slice(0, 2));
 		for (let r = e.length; r > 2; r--) {
@@ -1096,7 +1099,7 @@ var ze = class extends H {
         <div class="message">${e.f.message}</div>
         ${e.f.hint ? M`<div class="hint2">${n("tip", { hint: e.f.hint })}</div>` : P}
       </div>
-      <button class="small" title=${n("edit_title")} @click=${() => this._openEditor(e.node)}>${n("edit")}</button>
+      ${e.node.kind === "theme" ? P : M`<button class="small" title=${n("edit_title")} @click=${() => this._openEditor(e.node)}>${n("edit")}</button>`}
       ${t ? M`<button class="small" @click=${() => this._unignore([e.key])}>${n("unignore")}</button>` : M`<select
             .value=${this._choice[e.key] ?? ""}
             @change=${(t) => this._choice = {

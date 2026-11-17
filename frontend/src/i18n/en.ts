@@ -84,6 +84,7 @@ export const en = {
   applied_backup: { one: "{n} action done (backup created).", other: "{n} actions done (backup created)." },
   apply_failed: "Applying failed: {err}",
   place_dashboard: "Dashboard",
+  place_theme: "Theme",
   place_popup: "Pop-up {hash}",
   place_view_settings: "View (settings)",
   place_badge: "Badge",

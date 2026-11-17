@@ -9,6 +9,7 @@ die bereinigte Konfiguration.
 from __future__ import annotations
 
 import copy
+import fnmatch
 
 import json
 from pathlib import Path
@@ -69,6 +70,7 @@ class _Node:
         default: bool = True,
         replacement: dict[str, Any] | None = None,
         hint: Any = None,
+        keymsg: Any = None,
     ) -> None:
         finding = {
             "level": level,
@@ -81,6 +83,9 @@ class _Node:
             finding["replacement"] = replacement
         if hint:
             finding["hint"] = hint
+        if keymsg is not None:
+            # stabile Kennung (z. B. ohne wechselnde Anzahl), damit „Ignorieren“ hält
+            finding["keymsg"] = keymsg
         self.findings.append(finding)
 
     @property
@@ -110,7 +115,7 @@ def finalize(tree: dict[str, Any], lang: str) -> None:
         tree["label"] = render(tree["label"], lang)
     for f in tree["findings"]:
         f["message"] = render(f["msg"], lang)
-        f["key"] = f"{f['where']}|{msg_key(f['msg'])}"
+        f["key"] = f"{f['where']}|{msg_key(f.pop('keymsg', None) or f['msg'])}"
         if f.get("hint"):
             f["hint"] = render(f["hint"], lang)
     for c in tree["children"]:
@@ -132,8 +137,11 @@ class Analyzer:
         url_path: str | None,
         known_icons: set[str] | None = None,
         lang: str | None = None,
+        theme: dict[str, Any] | None = None,
     ) -> None:
         self.caps = caps
+        # Theme-Stand des Displays (ab App 0.32 mit "check": keys/used/unparsed)
+        self.theme_info = theme if isinstance(theme, dict) else None
         self.lang = lang_of(lang)
         # Fremdsymbole (ios:, phu: …), deren Pfade schon in der Integration liegen und die die App zeichnet
         self.known_icons = known_icons or set()
@@ -481,6 +489,45 @@ class Analyzer:
         self._common_values(node, badge, path, good)
         return node
 
+    def theme(self, info: dict[str, Any]) -> _Node | None:
+        """Wirksames Theme des Displays gegen die Theme-Fähigkeiten der App prüfen.
+
+        Die App meldet die Variablen des Themes (ohne reine Oberflächen-Variablen, Muster ``theme.ignored``),
+        die davon gelesenen und die nicht lesbaren Werte. Die Fähigkeiten nennen Muster für „geht nicht“
+        (``theme.unsupported``) und „teilweise“ (``theme.partial``) mit Text.
+        """
+        check = info.get("check")
+        if not isinstance(check, dict):
+            return None
+        keys = [k for k in check.get("keys") or [] if isinstance(k, str)]
+        used = {k for k in check.get("used") or [] if isinstance(k, str)}
+        unparsed = check.get("unparsed") if isinstance(check.get("unparsed"), dict) else {}
+        spec = self.caps.get("theme") if isinstance(self.caps.get("theme"), dict) else {}
+        name = str(info.get("effective") or "default")
+        node = _Node("theme", ["theme"], M("label_theme", name=name, mode=M("theme_mode_dark" if info.get("dark") else "theme_mode_light")))
+        claimed: set[str] = set()
+
+        def listing(names: list[str], limit: int) -> str:
+            shown = ", ".join(names[:limit])
+            return shown + (f" … (+{len(names) - limit})" if len(names) > limit else "")
+
+        for level, group in ((UNSUPPORTED, "unsupported"), (PARTIAL, "partial")):
+            for pattern, msg in (spec.get(group) or {}).items():
+                hit = [k for k in keys if fnmatch.fnmatchcase(k, pattern) and k not in claimed]
+                if not hit:
+                    continue
+                claimed.update(hit)
+                node.add(level, M("theme_pattern", vars=listing(hit, 4), n=len(hit), msg=LOC(msg)), keymsg=M("theme_pattern", pattern=pattern))
+        for key, value in sorted(unparsed.items()):
+            if key in claimed:
+                continue
+            claimed.add(key)
+            node.add(PARTIAL, M("theme_unparsed", var=key, value=str(value)[:80]), keymsg=M("theme_unparsed", var=key))
+        unused = [k for k in keys if k not in used and k not in claimed]
+        if unused:
+            node.add(SUPERFLUOUS, M("theme_unused", n=len(unused), vars=listing(unused, 8)), keymsg=M("theme_unused"))
+        return node if node.findings else None
+
     def view(self, view: dict[str, Any], idx: int) -> _Node:
         self._view_idx = idx
         path: PathT = ["views", idx]
@@ -560,6 +607,10 @@ class Analyzer:
                 root.children.append(self.view(view, i))
             else:
                 root.add(UNSUPPORTED, M("view_invalid", i=i), ["views", i])
+        if self.theme_info:
+            tnode = self.theme(self.theme_info)
+            if tnode is not None:
+                root.children.append(tnode)
         tree = root.as_dict()
         finalize(tree, self.lang)
         findings = _flatten(tree)
@@ -590,9 +641,11 @@ def analyze(
     caps: dict[str, Any] | None = None,
     known_icons: set[str] | None = None,
     lang: str | None = None,
+    theme: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Konfiguration prüfen. url_path: Dashboard, zu dem die Konfiguration gehört; lang: Sprache der Meldungen."""
-    return Analyzer(caps or load_capabilities(), config, url_path, known_icons, lang).run()
+    """Konfiguration prüfen. url_path: Dashboard, zu dem die Konfiguration gehört; lang: Sprache der Meldungen;
+    theme: Theme-Stand des Displays (für den Abschnitt „Theme“)."""
+    return Analyzer(caps or load_capabilities(), config, url_path, known_icons, lang, theme).run()
 
 
 def custom_icons(config: Any) -> set[str]:

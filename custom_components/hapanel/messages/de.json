@@ -77,5 +77,11 @@
   "error_dashboard_missing": "Dashboard „{url}“ gibt es nicht",
   "key_partial": "{msg}",
   "card_note": "{msg}",
-  "panel_title": "Wanddisplays"
+  "panel_title": "Wanddisplays",
+  "label_theme": "Theme · {name} ({mode})",
+  "theme_mode_dark": "dunkel",
+  "theme_mode_light": "hell",
+  "theme_pattern": "{vars}: {msg}",
+  "theme_unparsed": "Wert von „{var}“ kann das Display nicht lesen ({value}) – es nimmt den Standard",
+  "theme_unused": "{n} Variablen des Themes wirken auf diesem Display nicht (von der App nicht gelesen): {vars}"
 }

@@ -77,5 +77,11 @@
   "error_dashboard_missing": "Dashboard “{url}” does not exist",
   "key_partial": "{msg}",
   "card_note": "{msg}",
-  "panel_title": "Wall displays"
+  "panel_title": "Wall displays",
+  "label_theme": "Theme · {name} ({mode})",
+  "theme_mode_dark": "dark",
+  "theme_mode_light": "light",
+  "theme_pattern": "{vars}: {msg}",
+  "theme_unparsed": "The display cannot read the value of “{var}” ({value}) – it uses the default",
+  "theme_unused": "{n} theme variables have no effect on this display (not read by the app): {vars}"
 }

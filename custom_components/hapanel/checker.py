@@ -212,6 +212,7 @@ class Checker:
             or last.get("dashboard") != dev.get("target")
             or last.get("device_app_version") != dev.get("app_version")
             or last.get("caps_hash") != _caps_hash(dev.get("capabilities"))
+            or last.get("theme_hash") != _caps_hash(dev.get("theme"))
         ):
             self.hass.async_create_task(self.async_check(dev_id))
 
@@ -234,6 +235,8 @@ class Checker:
             "device_app_version": dev.get("app_version"),
             "caps_hash": _caps_hash(dev.get("capabilities")),
             "caps_source": "app" if isinstance(dev.get("capabilities"), dict) else "integration",
+            "theme_hash": _caps_hash(dev.get("theme")),
+            "theme": dev.get("theme"),
             "checked": dt_util.utcnow().isoformat(),
         }
         try:
@@ -245,7 +248,7 @@ class Checker:
                 result["error"] = text(lang, result["error_msg"][0], **result["error_msg"][1])
             else:
                 caps = await self.caps_for(dev_id)
-                analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language)
+                analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language, dev.get("theme"))
                 await self._migrate_ignored(url, analysis)
                 result["analysis"] = analysis
                 result["config"] = config

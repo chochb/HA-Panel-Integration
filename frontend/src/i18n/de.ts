@@ -79,6 +79,7 @@ export const de: Strings = {
   applied_backup: { one: "{n} Aktion ausgeführt (Sicherung angelegt).", other: "{n} Aktionen ausgeführt (Sicherung angelegt)." },
   apply_failed: "Anwenden fehlgeschlagen: {err}",
   place_dashboard: "Dashboard",
+  place_theme: "Theme",
   place_popup: "Pop-up {hash}",
   place_view_settings: "Ansicht (Einstellungen)",
   place_badge: "Badge",
