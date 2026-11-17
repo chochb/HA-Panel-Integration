@@ -9,7 +9,7 @@ export const de: Strings = {
   sync: "Display mitschalten",
   theme: "Theme",
   theme_default: "Standard",
-  mode_auto: "Automatisch (Sonnenstand)",
+  mode_auto: "Automatisch (HA-Standard)",
   mode_light: "Hell",
   mode_dark: "Dunkel",
   theme_effective: "zeigt: {theme}, {mode}",

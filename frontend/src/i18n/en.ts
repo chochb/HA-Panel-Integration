@@ -13,7 +13,7 @@ export const en = {
   sync: "Sync display",
   theme: "Theme",
   theme_default: "Default",
-  mode_auto: "Automatic (sun)",
+  mode_auto: "Automatic (HA default)",
   mode_light: "Light",
   mode_dark: "Dark",
   theme_effective: "shows: {theme}, {mode}",
