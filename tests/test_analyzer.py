@@ -316,6 +316,11 @@ def test_theme_findings():
     node = [c for c in res["tree"]["children"] if c["kind"] == "theme"][0]
     partial = [f["message"] for f in node["findings"] if f["level"] == "partial" and "kein Schatten" in f["message"]]
     assert partial == ["bubble-box-shadow: kein Schatten"]
+    # Platzhalter-Muster treffen gelesene Variablen nicht (ha-card-box-shadow ist in used)
+    caps["theme"]["partial"] = {"*box-shadow*": {"en": "no shadow", "de": "kein Schatten"}}
+    res = analyzer.analyze({"views": []}, "x", caps, None, "de", theme)
+    node = [c for c in res["tree"]["children"] if c["kind"] == "theme"][0]
+    assert [f["message"] for f in node["findings"] if "kein Schatten" in f["message"]] == ["bubble-box-shadow: kein Schatten"]
     # ohne Theme-Stand kein Abschnitt
     assert not [c for c in analyzer.analyze({"views": []}, "x", caps, None, "de")["tree"]["children"] if c["kind"] == "theme"]
 

@@ -539,8 +539,12 @@ class Analyzer:
         known = info.get("known_vars")
         for level, group in ((UNSUPPORTED, "unsupported"), (PARTIAL, "partial")):
             for pattern, msg in (spec.get(group) or {}).items():
+                # Muster mit Platzhalter („teilweise“) betreffen nur, was die App nicht liest – gelesene Variablen
+                # (z. B. über eine Kette wie frosted-glass-popup-backdrop-filter) haben ein eigenes Muster oder wirken
+                wild = any(ch in pattern for ch in "*?[")
                 hit = [k for k in keys if fnmatch.fnmatchcase(k, pattern) and k not in claimed
-                       and (group == "unsupported" or not known or k in known)]
+                       and (group == "unsupported" or not known or k in known)
+                       and not (group == "partial" and wild and k in used)]
                 if not hit:
                     continue
                 claimed.update(hit)
