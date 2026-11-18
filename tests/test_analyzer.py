@@ -383,3 +383,7 @@ def test_theme_unused_only_known_vars():
     flat = analyzer._flatten(analyze_de(cfg, "x", caps, theme={**info, "known_vars": {"a-color", "b-color"}})["tree"])
     msg = [f["message"] for f in flat if f["where"] == "theme"]
     assert any("a-color" in m for m in msg) and not any("theme-intern" in m for m in msg)
+    caps["theme"]["partial"] = {"*-filter": {"en": "x", "de": "x"}}
+    info2 = {**info, "check": {"keys": ["ha-x-filter", "intern-filter"], "used": [], "unparsed": {}}, "known_vars": {"ha-x-filter"}}
+    msg = [f["message"] for f in analyzer._flatten(analyze_de(cfg, "x", caps, theme=info2)["tree"]) if f["where"] == "theme"]
+    assert any("ha-x-filter" in m for m in msg) and not any("intern-filter" in m for m in msg)

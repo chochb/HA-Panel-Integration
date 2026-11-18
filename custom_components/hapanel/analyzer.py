@@ -534,9 +534,13 @@ class Analyzer:
             shown = ", ".join(names[:limit])
             return shown + (f" … (+{len(names) - limit})" if len(names) > limit else "")
 
+        # Was HA selbst nicht auswertet (kommt in HA-Frontend und Karten nicht als var(--…) vor), wird nicht gemeldet;
+        # card-mod-Stile („geht nicht“) liest card-mod direkt aus dem Theme, nicht per var()
+        known = info.get("known_vars")
         for level, group in ((UNSUPPORTED, "unsupported"), (PARTIAL, "partial")):
             for pattern, msg in (spec.get(group) or {}).items():
-                hit = [k for k in keys if fnmatch.fnmatchcase(k, pattern) and k not in claimed]
+                hit = [k for k in keys if fnmatch.fnmatchcase(k, pattern) and k not in claimed
+                       and (group == "unsupported" or not known or k in known)]
                 if not hit:
                     continue
                 claimed.update(hit)
@@ -548,7 +552,6 @@ class Analyzer:
             node.add(PARTIAL, M("theme_unparsed", var=key, value=str(value)[:80]), keymsg=M("theme_unparsed", var=key))
         # Nur melden, was HA selbst auswertet: Variablen, die im HA-Frontend oder in installierten Karten
         # (www) per var(--…) vorkommen (``known_vars``). Was HA nicht nutzt, wirkt auch im Browser nicht.
-        known = info.get("known_vars")
         unused = [k for k in keys if k not in used and k not in claimed and (not known or k in known)]
         if unused:
             node.add(SUPERFLUOUS, M("theme_unused", n=len(unused), vars=listing(unused, 8)), keymsg=M("theme_unused"))
