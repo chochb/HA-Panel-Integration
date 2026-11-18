@@ -72,6 +72,8 @@ class Checker:
         self.icons: dict[str, dict[str, str]] = {}
         self._icon_store: Store = Store(hass, 1, "hapanel.icons")
         self._missing_fired: frozenset[str] = frozenset()
+        # Konfigurationen aller Dashboards (für Fremdsymbole auch nicht zugewiesener Dashboards, ab 0.8.5)
+        self._dash_configs: dict[str, Any] = {}
         self._loaded = False
 
     async def async_load(self) -> None:
@@ -83,12 +85,28 @@ class Checker:
         self._loaded = True
 
     def missing_icons(self) -> list[str]:
-        """Fremdsymbole der zugewiesenen Dashboards, deren Pfad noch fehlt."""
+        """Fremdsymbole aller Dashboards (zugewiesene und auswählbare), deren Pfad noch fehlt.
+        Alle, damit ein Display nach dem Umschalten auf ein anderes Dashboard sofort die echten Symbole zeigt."""
         used: set[str] = set()
-        for res in self.results.values():
-            used |= analyzer.custom_icons(res.get("config"))
-            used |= self._entity_icons(res.get("config"))
+        configs = [res.get("config") for res in self.results.values()] + list(self._dash_configs.values())
+        for cfg in configs:
+            used |= analyzer.custom_icons(cfg)
+            used |= self._entity_icons(cfg)
         return sorted(used - set(self.icons))
+
+    async def async_refresh_dashboards(self, url: str | None = None) -> None:
+        """Konfiguration aller (bzw. eines) Dashboards für die Symbolsuche laden; Fehler einzelner Dashboards übergehen."""
+        urls = [url] if url else [u for u in lovelace_dashboards(self.hass) if u]
+        for u in urls:
+            try:
+                cfg = await async_load_dashboard(self.hass, u)
+            except Exception as err:  # noqa: BLE001 - z. B. YAML-Dashboard mit Fehler
+                _LOGGER.debug("Dashboard %s für Symbolsuche nicht ladbar: %s", u, err)
+                continue
+            if cfg is None:
+                self._dash_configs.pop(u, None)
+            else:
+                self._dash_configs[u] = cfg
 
     def _entity_icons(self, config: Any) -> set[str]:
         """Fremdsymbole, die Entitäten des Dashboards selbst tragen (Attribut icon, z. B. aus dem Entitätsregister)."""
@@ -195,9 +213,18 @@ class Checker:
     @callback
     def _on_lovelace_updated(self, event: Event) -> None:
         url = event.data.get("url_path")
+        checked = False
         for dev_id, dev in get_hub(self.hass).devices.items():
             if dev.get("target") == url:
                 self.hass.async_create_task(self.async_check(dev_id))
+                checked = True
+        if not checked and url:
+            self.hass.async_create_task(self._refresh_one(url))
+
+    async def _refresh_one(self, url: str) -> None:
+        """Nicht zugewiesenes Dashboard geändert: nur die Symbolsuche nachziehen."""
+        await self.async_refresh_dashboards(url)
+        self._fire_missing()
 
     async def _on_interval(self, _now: Any) -> None:
         await self.async_check_all()
@@ -218,6 +245,7 @@ class Checker:
 
     async def async_check_all(self) -> None:
         await self.async_load()
+        await self.async_refresh_dashboards()
         hub = get_hub(self.hass)
         await hub.async_load()
         for dev_id in list(hub.devices):
