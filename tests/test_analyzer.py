@@ -369,3 +369,17 @@ def test_bubble_sub_button_areas_and_groups():
     assert f[f"{c}.bottom[0].bar"]["level"] == "unsupported"
     assert f[f"{c}.bottom[0].group[1].foo"]["level"] == "unsupported"
     assert f"{c}.bottom[0].group[0].sub_button_type" not in f
+
+
+def test_theme_unused_only_known_vars():
+    """Nicht gelesene Theme-Variablen werden nur gemeldet, wenn HA sie selbst auswertet (known_vars)."""
+    caps = copy.deepcopy(analyzer.load_capabilities())
+    caps["theme"] = {"unsupported": {}, "partial": {}, "ignored": []}
+    info = {"effective": "T", "dark": True, "check": {"keys": ["a-color", "theme-intern", "b-color"], "used": ["b-color"], "unparsed": {}}}
+    cfg = {"views": [{"type": "sections", "sections": []}]}
+    flat = analyzer._flatten(analyze_de(cfg, "x", caps, theme=info)["tree"])
+    msg = [f["message"] for f in flat if f["where"] == "theme"]
+    assert any("theme-intern" in m and "a-color" in m for m in msg)
+    flat = analyzer._flatten(analyze_de(cfg, "x", caps, theme={**info, "known_vars": {"a-color", "b-color"}})["tree"])
+    msg = [f["message"] for f in flat if f["where"] == "theme"]
+    assert any("a-color" in m for m in msg) and not any("theme-intern" in m for m in msg)

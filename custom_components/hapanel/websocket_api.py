@@ -417,7 +417,7 @@ async def ws_report(hass: HomeAssistant, connection: websocket_api.ActiveConnect
         code = lang_of(lang)
         if analysis and res.get("config") is not None and analysis.get("language") != code:
             caps = await checker.caps_for(msg["device_id"])
-            analysis = analyzer.analyze(res["config"], url, caps, set(checker.icons), lang, res.get("theme"))
+            analysis = analyzer.analyze(res["config"], url, caps, set(checker.icons), lang, checker.theme_info(res.get("theme")))
         if isinstance(res.get("error_msg"), list):
             error = text(lang, res["error_msg"][0], **res["error_msg"][1])
     connection.send_result(msg["id"], {

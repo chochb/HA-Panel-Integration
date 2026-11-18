@@ -11,6 +11,7 @@ import json
 
 from datetime import timedelta
 import logging
+import os
 import re
 from typing import Any
 
@@ -74,7 +75,39 @@ class Checker:
         self._missing_fired: frozenset[str] = frozenset()
         # Konfigurationen aller Dashboards (für Fremdsymbole auch nicht zugewiesener Dashboards, ab 0.8.5)
         self._dash_configs: dict[str, Any] = {}
+        # CSS-Variablen, die HA-Frontend und installierte Karten auswerten (für die Theme-Prüfung, ab 0.8.6)
+        self.known_vars: set[str] = set()
         self._loaded = False
+
+    def theme_info(self, theme: Any) -> Any:
+        """Theme-Stand eines Displays um die von HA ausgewerteten Variablen ergänzen."""
+        if isinstance(theme, dict) and self.known_vars:
+            return {**theme, "known_vars": self.known_vars}
+        return theme
+
+    def _scan_known_vars(self) -> set[str]:
+        """var(--name) aus dem HA-Frontend (hass_frontend) und aus www (installierte Karten) sammeln."""
+        found: set[str] = set()
+        rx = re.compile(r"var\(\s*--([A-Za-z0-9_-]+)")
+        roots: list[str] = []
+        try:
+            import hass_frontend  # noqa: PLC0415 - nur hier gebraucht
+
+            roots.append(hass_frontend.where())
+        except Exception:  # noqa: BLE001
+            pass
+        roots.append(self.hass.config.path("www"))
+        for root in roots:
+            for dirpath, _dirs, files in os.walk(root):
+                for f in files:
+                    if not f.endswith(".js"):
+                        continue
+                    try:
+                        with open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore") as fh:
+                            found.update(rx.findall(fh.read()))
+                    except OSError:
+                        continue
+        return found
 
     async def async_load(self) -> None:
         if self._loaded:
@@ -82,6 +115,11 @@ class Checker:
         data = await self._store.async_load() or {}
         self.ignored = {url: set(keys) for url, keys in data.get("ignored", {}).items()}
         self.icons = (await self._icon_store.async_load() or {}).get("icons", {})
+        try:
+            self.known_vars = await self.hass.async_add_executor_job(self._scan_known_vars)
+            _LOGGER.debug("Theme-Prüfung: %d CSS-Variablen aus HA-Frontend und www", len(self.known_vars))
+        except Exception as err:  # noqa: BLE001 - Prüfung bleibt ohne Filter
+            _LOGGER.warning("CSS-Variablen von HA nicht lesbar: %s", err)
         self._loaded = True
 
     def missing_icons(self) -> list[str]:
@@ -276,7 +314,7 @@ class Checker:
                 result["error"] = text(lang, result["error_msg"][0], **result["error_msg"][1])
             else:
                 caps = await self.caps_for(dev_id)
-                analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language, dev.get("theme"))
+                analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language, self.theme_info(dev.get("theme")))
                 await self._migrate_ignored(url, analysis)
                 result["analysis"] = analysis
                 result["config"] = config
