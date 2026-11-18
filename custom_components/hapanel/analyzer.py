@@ -537,7 +537,8 @@ class Analyzer:
         # Was HA selbst nicht auswertet (kommt in HA-Frontend und Karten nicht als var(--…) vor), wird nicht gemeldet;
         # card-mod-Stile („geht nicht“) liest card-mod direkt aus dem Theme, nicht per var()
         known = info.get("known_vars")
-        for level, group in ((UNSUPPORTED, "unsupported"), (PARTIAL, "partial")):
+        # „teilweise“ zuerst: genaue Namen (z. B. card-mod-card) gehen vor allgemeinen „geht nicht“-Mustern (card-mod-*)
+        for level, group in ((PARTIAL, "partial"), (UNSUPPORTED, "unsupported")):
             for pattern, msg in (spec.get(group) or {}).items():
                 # Muster mit Platzhalter („teilweise“) betreffen nur, was die App nicht liest – gelesene Variablen
                 # (z. B. über eine Kette wie frosted-glass-popup-backdrop-filter) haben ein eigenes Muster oder wirken
