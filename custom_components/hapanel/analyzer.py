@@ -552,7 +552,9 @@ class Analyzer:
                 claimed.update(hit)
                 if msg is None:  # vollständig umgesetzt: nur vor allgemeineren Mustern schützen, nicht melden
                     continue
-                node.add(level, M("theme_pattern", vars=listing(hit, 4), n=len(hit), msg=LOC(msg)), keymsg=M("theme_pattern", pattern=pattern))
+                # "level": "hint" im Eintrag: bewusste, nicht behebbare Annäherung → nur Hinweis statt Warnung
+                lvl = SUPERFLUOUS if isinstance(msg, dict) and msg.get("level") == "hint" else level
+                node.add(lvl, M("theme_pattern", vars=listing(hit, 4), n=len(hit), msg=LOC(msg)), keymsg=M("theme_pattern", pattern=pattern))
         for key, value in sorted(unparsed.items()):
             if key in claimed:
                 continue

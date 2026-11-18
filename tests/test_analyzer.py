@@ -328,6 +328,11 @@ def test_theme_findings():
     node = [c for c in res["tree"]["children"] if c["kind"] == "theme"][0]
     found = [(f["level"], f["message"]) for f in node["findings"]]
     assert ("partial", "card-mod-card: teilweise") in found and ("unsupported", "card-mod-root: kein CSS") in found
+    # "level": "hint" stuft „teilweise“ zum Hinweis herab
+    caps["theme"]["partial"] = {"card-mod-card": {"en": "partly", "de": "teilweise", "level": "hint"}}
+    res = analyzer.analyze({"views": []}, "x", caps, None, "de", {**theme, "known_vars": {"primary-color"}})
+    node = [c for c in res["tree"]["children"] if c["kind"] == "theme"][0]
+    assert ("superfluous", "card-mod-card: teilweise") in [(f["level"], f["message"]) for f in node["findings"]]
     # ohne Theme-Stand kein Abschnitt
     assert not [c for c in analyzer.analyze({"views": []}, "x", caps, None, "de")["tree"]["children"] if c["kind"] == "theme"]
 
