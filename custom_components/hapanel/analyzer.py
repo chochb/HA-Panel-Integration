@@ -544,6 +544,8 @@ class Analyzer:
                 if not hit:
                     continue
                 claimed.update(hit)
+                if msg is None:  # vollständig umgesetzt: nur vor allgemeineren Mustern schützen, nicht melden
+                    continue
                 node.add(level, M("theme_pattern", vars=listing(hit, 4), n=len(hit), msg=LOC(msg)), keymsg=M("theme_pattern", pattern=pattern))
         for key, value in sorted(unparsed.items()):
             if key in claimed:

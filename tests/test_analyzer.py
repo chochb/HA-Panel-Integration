@@ -309,6 +309,13 @@ def test_theme_findings():
     assert "card-mod-card, card-mod-root: kein CSS" == msgs["unsupported"]
     assert any("radial-gradient" in f["message"] for f in node["findings"])
     assert "foo-color" in msgs["superfluous"] and "primary-color" not in msgs["superfluous"]
+    # Muster ohne Text: vollständig umgesetzt – schützt vor dem allgemeineren Muster, ohne Meldung
+    caps["theme"]["partial"] = {"ha-card-box-shadow": None, "*box-shadow*": {"en": "no shadow", "de": "kein Schatten"}}
+    theme["check"]["keys"].append("bubble-box-shadow")
+    res = analyzer.analyze({"views": []}, "x", caps, None, "de", theme)
+    node = [c for c in res["tree"]["children"] if c["kind"] == "theme"][0]
+    partial = [f["message"] for f in node["findings"] if f["level"] == "partial" and "kein Schatten" in f["message"]]
+    assert partial == ["bubble-box-shadow: kein Schatten"]
     # ohne Theme-Stand kein Abschnitt
     assert not [c for c in analyzer.analyze({"views": []}, "x", caps, None, "de")["tree"]["children"] if c["kind"] == "theme"]
 
