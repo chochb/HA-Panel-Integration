@@ -321,6 +321,13 @@ def test_theme_findings():
     res = analyzer.analyze({"views": []}, "x", caps, None, "de", theme)
     node = [c for c in res["tree"]["children"] if c["kind"] == "theme"][0]
     assert [f["message"] for f in node["findings"] if "kein Schatten" in f["message"]] == ["bubble-box-shadow: kein Schatten"]
+    # genau benannte „teilweise“-Einträge gelten auch ohne Eintrag in known_vars (card-mod liest direkt aus dem Theme)
+    caps["theme"] = {"unsupported": {"card-mod-*": {"en": "no css", "de": "kein CSS"}},
+                     "partial": {"card-mod-card": {"en": "partly", "de": "teilweise"}}}
+    res = analyzer.analyze({"views": []}, "x", caps, None, "de", {**theme, "known_vars": {"primary-color"}})
+    node = [c for c in res["tree"]["children"] if c["kind"] == "theme"][0]
+    found = [(f["level"], f["message"]) for f in node["findings"]]
+    assert ("partial", "card-mod-card: teilweise") in found and ("unsupported", "card-mod-root: kein CSS") in found
     # ohne Theme-Stand kein Abschnitt
     assert not [c for c in analyzer.analyze({"views": []}, "x", caps, None, "de")["tree"]["children"] if c["kind"] == "theme"]
 

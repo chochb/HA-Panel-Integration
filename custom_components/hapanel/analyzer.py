@@ -535,6 +535,7 @@ class Analyzer:
             return shown + (f" … (+{len(names) - limit})" if len(names) > limit else "")
 
         # Was HA selbst nicht auswertet (kommt in HA-Frontend und Karten nicht als var(--…) vor), wird nicht gemeldet;
+        # genau benannte Einträge (z. B. card-mod-card, von card-mod direkt gelesen) gelten unabhängig davon;
         # card-mod-Stile („geht nicht“) liest card-mod direkt aus dem Theme, nicht per var()
         known = info.get("known_vars")
         # „teilweise“ zuerst: genaue Namen (z. B. card-mod-card) gehen vor allgemeinen „geht nicht“-Mustern (card-mod-*)
@@ -544,7 +545,7 @@ class Analyzer:
                 # (z. B. über eine Kette wie frosted-glass-popup-backdrop-filter) haben ein eigenes Muster oder wirken
                 wild = any(ch in pattern for ch in "*?[")
                 hit = [k for k in keys if fnmatch.fnmatchcase(k, pattern) and k not in claimed
-                       and (group == "unsupported" or not known or k in known)
+                       and (group == "unsupported" or not wild or not known or k in known)
                        and not (group == "partial" and wild and k in used)]
                 if not hit:
                     continue
