@@ -360,17 +360,27 @@ class Analyzer:
 
     def _sub_buttons(self, node: _Node, sub: Any, path: PathT) -> None:
         spec = self.caps["bubble"]["sub_button"]
+        # Bereiche (main, ab App 0.47 auch bottom) und Gruppen ({group: [...], name, justify_content}) laut App
+        areas = spec.get("areas", ["main"])
+        group_keys = spec.get("group_keys")
         items: list[tuple[PathT, Any]] = []
         if isinstance(sub, list):
             items = [(path + [i], b) for i, b in enumerate(sub)]
         elif isinstance(sub, dict):
             for key, val in sub.items():
-                if key == "main" and isinstance(val, list):
-                    items = [(path + ["main", i], b) for i, b in enumerate(val)]
+                if key in areas and isinstance(val, list):
+                    items += [(path + [key, i], b) for i, b in enumerate(val)]
                 else:
                     node.add(UNSUPPORTED, M("sub_button_area", key=key), path + [key])
         for bpath, btn in items:
             if not isinstance(btn, dict):
+                continue
+            if group_keys is not None and isinstance(btn.get("group"), list):
+                self._keys(node, btn, bpath, group_keys, what=M("what_sub_button"))
+                for j, b in enumerate(btn["group"]):
+                    if isinstance(b, dict):
+                        good = self._keys(node, b, bpath + ["group", j], spec["keys"], what=M("what_sub_button"))
+                        self._common_values(node, b, bpath + ["group", j], good)
                 continue
             good = self._keys(node, btn, bpath, spec["keys"], what=M("what_sub_button"))
             self._common_values(node, btn, bpath, good)

@@ -346,3 +346,26 @@ def test_heading_badges():
     caps["cards"]["heading"]["keys"] = ["heading"]
     f = _by_where(analyze_de(cfg, "x", caps))
     assert f[f"{card}.badges"]["level"] == "unsupported"
+
+
+def test_bubble_sub_button_areas_and_groups():
+    """Bereiche und Gruppen der bubble-Unterknöpfe nach der Meldung der App (areas, group_keys)."""
+    caps = copy.deepcopy(analyzer.load_capabilities())
+    caps["bubble"]["sub_button"] = {"keys": ["entity", "icon", "sub_button_type"], "areas": ["main", "bottom"],
+                                    "group_keys": ["group", "name", "justify_content"]}
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [{
+        "type": "custom:bubble-card", "card_type": "button", "entity": "light.a",
+        "sub_button": {
+            "main": [{"entity": "button.b"}],
+            "bottom": [{"group": [{"entity": "select.s", "sub_button_type": "select"}, {"entity": "x.y", "foo": 1}],
+                        "justify_content": "flex-end", "bar": 2}],
+            "top": [],
+        },
+    }]}]}]}
+    f = _by_where(analyze_de(cfg, "x", caps))
+    c = "views[0].sections[0].cards[0].sub_button"
+    assert f"{c}.bottom" not in f
+    assert f[f"{c}.top"]["level"] == "unsupported"
+    assert f[f"{c}.bottom[0].bar"]["level"] == "unsupported"
+    assert f[f"{c}.bottom[0].group[1].foo"]["level"] == "unsupported"
+    assert f"{c}.bottom[0].group[0].sub_button_type" not in f
