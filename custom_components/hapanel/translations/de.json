@@ -103,7 +103,18 @@
     },
     "elevate_conflicts": {
       "title": "Wanddisplay {display}: ShellyElevate behindert HA Panel",
-      "description": "Am ShellyElevate-Gerät „{entry}“ müssen {count} Einstellung(en) geändert werden, damit HA Panel läuft:\n\n{settings}\n\nIn den ShellyElevate-Einstellungen ändern (am Display oder über dessen Integration). Die Meldung verschwindet bei der nächsten Prüfung (innerhalb einer Minute)."
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "ShellyElevate an {display} anpassen",
+            "description": "Diese Einstellungen an „{entry}“ werden über die ShellyElevate-Integration geändert:\n\n{settings}"
+          }
+        },
+        "abort": {
+          "missing": "Das Display ist nicht mehr bekannt.",
+          "elevate_failed": "ShellyElevate ließ sich nicht ändern: {error}"
+        }
+      }
     },
     "elevate_unreadable": {
       "title": "Wanddisplay {display}: ShellyElevate-Einstellungen nicht lesbar",

@@ -97,5 +97,25 @@ def async_sync(hass: HomeAssistant, dev_id: str, dev: dict[str, Any], result: di
         if domain == DOMAIN and iid.startswith(f"{ISSUE_PREFIX}{dev_id}_") and iid not in wanted:
             ir.async_delete_issue(hass, DOMAIN, iid)
     for iid, (key, ph) in wanted.items():
-        ir.async_create_issue(hass, DOMAIN, iid, is_fixable=False, is_persistent=False, severity=ir.IssueSeverity.WARNING,
-                              translation_key=key, translation_placeholders=ph)
+        ir.async_create_issue(hass, DOMAIN, iid, is_fixable=key == "elevate_conflicts", is_persistent=False,
+                              severity=ir.IssueSeverity.WARNING, translation_key=key, translation_placeholders=ph,
+                              data={"device_id": dev_id})
+
+
+async def async_fix(hass: HomeAssistant, dev: dict[str, Any]) -> dict[str, Any]:
+    """Konflikte über die Aktion shellyelevateintegration.set_settings beheben (offizieller Weg, nur Admin).
+
+    Ergebnis: {"changed": {key: soll}} oder {"error": text}.
+    """
+    result = check(hass, dev)
+    if result["status"] != "conflicts":
+        return {"changed": {}}
+    devices = dr.async_entries_for_config_entry(dr.async_get(hass), result["entry_id"])
+    if not devices:
+        return {"error": "no_device"}
+    changes = {c["key"]: c["want"] for c in result["conflicts"]}
+    try:
+        await hass.services.async_call(ELEVATE_DOMAIN, "set_settings", {"device_id": [devices[0].id], "settings": changes}, blocking=True)
+    except Exception as err:  # noqa: BLE001 – Fehlertext der fremden Integration an den Dialog weitergeben
+        return {"error": str(err) or type(err).__name__}
+    return {"changed": changes}

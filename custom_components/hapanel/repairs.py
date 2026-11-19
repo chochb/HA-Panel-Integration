@@ -33,6 +33,8 @@ def _position(config: dict[str, Any], path: list, lang: str | None) -> str:
 
 
 async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[str, Any] | None) -> RepairsFlow:
+    if issue_id.startswith("elevate_"):
+        return ElevateFixFlow(issue_id, (data or {}).get("device_id", ""))
     return DashboardFixFlow(issue_id, (data or {}).get("url_path", ""), (data or {}).get("device_id"))
 
 
@@ -116,4 +118,37 @@ class DashboardFixFlow(RepairsFlow):
         await async_save_backup(hass, self.url_path, self.config, dashboard_title(hass, self.url_path), "vor Reparatur")
         cleaned = analyzer.apply_removals(self.config, targets, repl)
         await lovelace_dashboards(hass)[self.url_path].async_save(cleaned)
+        return self.async_create_entry(data={})
+
+
+class ElevateFixFlow(RepairsFlow):
+    """ShellyElevate-Einstellungen anpassen, die HA Panel behindern (Bestätigen → set_settings)."""
+
+    def __init__(self, issue_id: str, device_id: str) -> None:
+        self.issue_id = issue_id
+        self.device_id = device_id
+
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        return await self.async_step_confirm()
+
+    async def async_step_confirm(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        from . import elevate
+        from .const import SIGNAL_DEVICE_UPDATE
+        from .devices import get_hub
+        from homeassistant.helpers.dispatcher import async_dispatcher_send
+
+        hub = get_hub(self.hass)
+        dev = hub.devices.get(self.device_id)
+        if dev is None:
+            return self.async_abort(reason="missing")
+        if user_input is None:
+            issue = ir.async_get(self.hass).async_get_issue(DOMAIN, self.issue_id)
+            ph = dict(issue.translation_placeholders or {}) if issue else {}
+            return self.async_show_form(step_id="confirm", data_schema=vol.Schema({}), description_placeholders=ph)
+        res = await elevate.async_fix(self.hass, dev)
+        if "error" in res:
+            return self.async_abort(reason="elevate_failed", description_placeholders={"error": res["error"]})
+        # neu prüfen: Meldung verschwindet, sobald die ShellyElevate-Integration den neuen Stand hat
+        hub.elevate.pop(self.device_id, None)
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, self.device_id)
         return self.async_create_entry(data={})

@@ -365,3 +365,44 @@ async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.98"})
     assert (await device2.receive_json())["result"]["screen"] == {"enabled": True}
+
+
+async def test_elevate_fix(hass: HomeAssistant, hass_ws_client) -> None:
+    """Beheben-Dialog: setzt die Sollwerte über shellyelevateintegration.set_settings, danach keine Meldung."""
+    from types import SimpleNamespace
+
+    from homeassistant.helpers import device_registry as dr
+    from homeassistant.helpers import issue_registry as ir
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.hapanel import repairs
+
+    await _setup(hass)
+    se = MockConfigEntry(domain="shellyelevateintegration", title="X2", data={"host": "192.0.2.120"})
+    se.add_to_hass(hass)
+    se.runtime_data = SimpleNamespace(settings={"liteMode": True, "screenSaver": True})
+    se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2")})
+    calls = []
+
+    async def set_settings(call):
+        calls.append(dict(call.data))
+        se.runtime_data.settings.update(call.data["settings"])
+
+    hass.services.async_register("shellyelevateintegration", "set_settings", set_settings)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.98",
+                            "network": {"ip": "192.0.2.120"}, "takes_over": ["screen"]})
+    await device.receive_json()
+    await hass.async_block_till_done()
+    [iid] = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_az_")]
+    assert ir.async_get(hass).issues[("hapanel", iid)].is_fixable
+    flow = await repairs.async_create_fix_flow(hass, iid, {"device_id": "az"})
+    flow.hass = hass
+    flow.flow_id = "x"
+    flow.handler = "hapanel"
+    assert (await flow.async_step_init())["type"] == "form"
+    res = await flow.async_step_confirm({})
+    assert res["type"] == "create_entry"
+    assert calls == [{"device_id": [se_dev.id], "settings": {"screenSaver": False}}]
+    await hass.async_block_till_done()
+    assert not [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_")]

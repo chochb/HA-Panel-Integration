@@ -103,7 +103,18 @@
     },
     "elevate_conflicts": {
       "title": "Wall display {display}: ShellyElevate interferes with HA Panel",
-      "description": "On the ShellyElevate device “{entry}”, {count} setting(s) must be changed so that HA Panel can run:\n\n{settings}\n\nChange them in the ShellyElevate settings (on the display or via its integration). The issue disappears at the next check (within a minute)."
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Adjust ShellyElevate on {display}",
+            "description": "These settings on “{entry}” will be changed via the ShellyElevate integration:\n\n{settings}"
+          }
+        },
+        "abort": {
+          "missing": "The display is no longer known.",
+          "elevate_failed": "ShellyElevate could not be changed: {error}"
+        }
+      }
     },
     "elevate_unreadable": {
       "title": "Wall display {display}: ShellyElevate settings not readable",
