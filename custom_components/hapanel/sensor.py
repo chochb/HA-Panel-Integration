@@ -19,7 +19,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
 
 # (Schlüssel, Einheit, Symbol, Attribute) – Werte meldet die App ab 0.92 alle 60 s per device/state „stats“
 STATS = (
-    ("load", PERCENTAGE, "mdi:speedometer", ("load_1m", "cores")),
+    ("loadavg", None, "mdi:speedometer", ("load_5m", "load_15m", "cores")),
     ("ram", PERCENTAGE, "mdi:memory", ("ram_total_mb", "ram_free_mb", "low_memory")),
     ("app_cpu", PERCENTAGE, "mdi:chip", ()),
     ("app_ram", UnitOfInformation.MEGABYTES, "mdi:memory", ("app_heap_mb",)),
@@ -32,7 +32,7 @@ class Stat(DisplayEntity, SensorEntity):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_state_class = SensorStateClass.MEASUREMENT
 
-    def __init__(self, hub, dev_id: str, key: str, unit: str, icon: str, attrs: tuple[str, ...]) -> None:
+    def __init__(self, hub, dev_id: str, key: str, unit: str | None, icon: str, attrs: tuple[str, ...]) -> None:
         super().__init__(hub, dev_id, key)
         self._key = key
         self._attrs = attrs
@@ -40,7 +40,7 @@ class Stat(DisplayEntity, SensorEntity):
         self._attr_icon = icon
         if unit == UnitOfInformation.MEGABYTES:
             self._attr_device_class = SensorDeviceClass.DATA_SIZE
-        self._attr_suggested_display_precision = 0 if unit == UnitOfInformation.MEGABYTES else 1
+        self._attr_suggested_display_precision = 0 if unit == UnitOfInformation.MEGABYTES else (2 if unit is None else 1)
 
     @property
     def _stats(self) -> dict:

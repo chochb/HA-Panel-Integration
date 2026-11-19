@@ -20,9 +20,6 @@
       "problems": {
         "name": "Problems"
       },
-      "load": {
-        "name": "System load"
-      },
       "ram": {
         "name": "Memory used"
       },
@@ -31,6 +28,9 @@
       },
       "app_ram": {
         "name": "App memory"
+      },
+      "loadavg": {
+        "name": "System load"
       }
     },
     "binary_sensor": {

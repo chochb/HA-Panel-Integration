@@ -282,15 +282,15 @@ async def test_stats(hass: HomeAssistant, hass_ws_client) -> None:
     from homeassistant.helpers import entity_registry as er
 
     reg = er.async_get(hass)
-    load = reg.async_get_entity_id("sensor", "hapanel", "az_load")
+    load = reg.async_get_entity_id("sensor", "hapanel", "az_loadavg")
     app_ram = reg.async_get_entity_id("sensor", "hapanel", "az_app_ram")
     assert hass.states.get(load).state == "unavailable"
-    st = {"load": 42.5, "load_1m": 1.7, "cores": 4, "ram": 61.0, "ram_total_mb": 1900, "ram_free_mb": 740, "low_memory": 0,
+    st = {"loadavg": 5.9, "load_5m": 6.1, "load_15m": 6.2, "cores": 4, "ram": 61.0, "ram_total_mb": 1900, "ram_free_mb": 740, "low_memory": 0,
           "app_cpu": 3.2, "app_ram": 182, "app_heap_mb": 40}
     await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "az", "stats": st})
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
-    assert hass.states.get(load).state == "42.5" and hass.states.get(load).attributes["cores"] == 4
+    assert hass.states.get(load).state == "5.9" and hass.states.get(load).attributes["cores"] == 4
     assert hass.states.get(app_ram).state == "182"
     await device.close()
     await hass.async_block_till_done()

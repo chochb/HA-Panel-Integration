@@ -20,9 +20,6 @@
       "problems": {
         "name": "Probleme"
       },
-      "load": {
-        "name": "Systemlast"
-      },
       "ram": {
         "name": "Arbeitsspeicher belegt"
       },
@@ -31,6 +28,9 @@
       },
       "app_ram": {
         "name": "App-Speicher"
+      },
+      "loadavg": {
+        "name": "Systemlast"
       }
     },
     "binary_sensor": {
