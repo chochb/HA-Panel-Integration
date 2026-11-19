@@ -29,6 +29,7 @@ RULES: tuple[tuple[str, Any, str | None], ...] = (
     ("automaticBrightness", False, "screen"),  # sonst überschreibt ShellyElevate die Helligkeit bei jeder Lichtänderung
     ("nightModeEnabled", False, "night"),
     ("publishSwipeEvents", False, "gestures"),
+    ("publishGestureEvents", False, "gestures"),
     ("switchOnSwipe", False, "gestures"),
 )
 

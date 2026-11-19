@@ -155,6 +155,9 @@ class DeviceHub:
         if dev.get("user_id") and user_id != dev.get("user_id"):
             raise DeviceError("device_unknown", "Unknown display")
         changed = False
+        gesture = state.pop("gesture", None)
+        if isinstance(gesture, dict):
+            async_dispatcher_send(self.hass, f"{SIGNAL_DEVICE_UPDATE}_gesture", dev_id, gesture.get("kind"), gesture.get("type"))
         stats = state.pop("stats", None)
         screen = state.pop("screen", None)
         if stats is not None or screen is not None:

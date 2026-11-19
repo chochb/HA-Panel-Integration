@@ -91,5 +91,6 @@
   "se_publishSwipeEvents": "Publish swipe events",
   "se_switchOnSwipe": "Switch relay on swipe",
   "se_on": "on",
-  "se_off": "off"
+  "se_off": "off",
+  "se_publishGestureEvents": "Publish gesture events"
 }

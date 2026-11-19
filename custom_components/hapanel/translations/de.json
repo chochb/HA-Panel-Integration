@@ -56,6 +56,12 @@
       },
       "auto_brightness": {
         "name": "Automatische Helligkeit"
+      },
+      "publish_swipes": {
+        "name": "Wischereignisse senden"
+      },
+      "publish_gestures": {
+        "name": "Gestenereignisse senden"
       }
     },
     "light": {
@@ -83,6 +89,14 @@
       },
       "lux_bright": {
         "name": "Hell ab"
+      }
+    },
+    "event": {
+      "swipe": {
+        "name": "Wischen"
+      },
+      "gesture": {
+        "name": "Geste"
       }
     }
   },

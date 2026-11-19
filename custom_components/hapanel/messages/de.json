@@ -91,5 +91,6 @@
   "se_publishSwipeEvents": "Wischereignisse senden",
   "se_switchOnSwipe": "Relais per Wischen schalten",
   "se_on": "an",
-  "se_off": "aus"
+  "se_off": "aus",
+  "se_publishGestureEvents": "Gestenereignisse senden"
 }
