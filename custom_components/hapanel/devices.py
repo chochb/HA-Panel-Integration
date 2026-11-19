@@ -41,6 +41,8 @@ class DeviceHub:
         self.online: dict[str, Callable[[dict[str, Any]], None]] = {}
         # Messwerte (Last, RAM, App) – nur im Speicher, nicht gespeichert
         self.stats: dict[str, dict[str, Any]] = {}
+        # Ergebnis der ShellyElevate-Gegenprüfung je Display (elevate.check)
+        self.elevate: dict[str, dict[str, Any]] = {}
         self._pending: dict[str, asyncio.Future] = {}
         self._loaded = False
 

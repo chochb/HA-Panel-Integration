@@ -73,6 +73,14 @@
     "dashboard_problems_manual": {
       "title": "Wall display: dashboard “{dashboard}” – {count} item(s) not supported",
       "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nThere is no automatic fix: adjust the dashboard in the editor or “Ignore” (until the findings change).\n\n[Open checklist and comparison]({link})"
+    },
+    "elevate_conflicts": {
+      "title": "Wall display {display}: ShellyElevate interferes with HA Panel",
+      "description": "On the ShellyElevate device “{entry}”, {count} setting(s) must be changed so that HA Panel can run:\n\n{settings}\n\nChange them in the ShellyElevate settings (on the display or via its integration). The issue disappears at the next check (within a minute)."
+    },
+    "elevate_unreadable": {
+      "title": "Wall display {display}: ShellyElevate settings not readable",
+      "description": "The ShellyElevate device “{entry}” was found, but its settings could not be read (not connected, or the ShellyElevate integration changed its structure). Whether ShellyElevate interferes with HA Panel is unknown."
     }
   },
   "exceptions": {

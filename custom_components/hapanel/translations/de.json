@@ -73,6 +73,14 @@
     "dashboard_problems_manual": {
       "title": "Wanddisplay: Dashboard „{dashboard}“ – {count} Stelle(n) nicht darstellbar",
       "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\nFür diese Befunde gibt es keine automatische Lösung: im Dashboard-Editor anpassen oder „Ignorieren“ (gilt, bis sich die Befunde ändern).\n\n[Prüfliste und Vergleich öffnen]({link})"
+    },
+    "elevate_conflicts": {
+      "title": "Wanddisplay {display}: ShellyElevate behindert HA Panel",
+      "description": "Am ShellyElevate-Gerät „{entry}“ müssen {count} Einstellung(en) geändert werden, damit HA Panel läuft:\n\n{settings}\n\nIn den ShellyElevate-Einstellungen ändern (am Display oder über dessen Integration). Die Meldung verschwindet bei der nächsten Prüfung (innerhalb einer Minute)."
+    },
+    "elevate_unreadable": {
+      "title": "Wanddisplay {display}: ShellyElevate-Einstellungen nicht lesbar",
+      "description": "Das ShellyElevate-Gerät „{entry}“ wurde gefunden, seine Einstellungen sind aber nicht lesbar (nicht verbunden oder die ShellyElevate-Integration hat ihren Aufbau geändert). Ob ShellyElevate HA Panel behindert, ist offen."
     }
   },
   "exceptions": {

@@ -100,7 +100,7 @@ def async_sync(
 
     reg = ir.async_get(hass)
     for (domain, issue_id) in list(reg.issues):
-        if domain == DOMAIN and issue_id not in wanted:
+        if domain == DOMAIN and issue_id.startswith("dashboard_") and issue_id not in wanted:
             ir.async_delete_issue(hass, DOMAIN, issue_id)
 
     for issue_id, w in wanted.items():

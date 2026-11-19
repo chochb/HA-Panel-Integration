@@ -295,3 +295,33 @@ async def test_stats(hass: HomeAssistant, hass_ws_client) -> None:
     await device.close()
     await hass.async_block_till_done()
     assert hass.states.get(load).state == "unavailable"
+
+
+async def test_elevate_check(hass: HomeAssistant, hass_ws_client) -> None:
+    """ShellyElevate-Gegenprüfung: Zuordnung über IP, Konflikte als Reparatur, Auflösung nach Korrektur."""
+    from types import SimpleNamespace
+
+    from homeassistant.helpers import issue_registry as ir
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    await _setup(hass)
+    se = MockConfigEntry(domain="shellyelevateintegration", title="X2 Arbeitszimmer", data={"host": "192.0.2.120"})
+    se.add_to_hass(hass)
+    se.runtime_data = SimpleNamespace(settings={"liteMode": False, "screenSaver": True, "publishSwipeEvents": True})
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.95",
+                            "network": {"ip": "192.0.2.120", "mac": "02:00:00:00:00:00"}, "takes_over": ["gestures"]})
+    await device.receive_json()
+    await hass.async_block_till_done()
+    issues = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_az_")]
+    assert len(issues) == 1
+    ph = ir.async_get(hass).issues[("hapanel", issues[0])].translation_placeholders
+    # liteMode immer, publishSwipeEvents wegen „gestures“; screenSaver nicht übernommen → kein Konflikt
+    assert ph["count"] == "2" and "liteMode" in ph["settings"] and "publishSwipeEvents" in ph["settings"] and "screenSaver" not in ph["settings"]
+    se.runtime_data.settings.update({"liteMode": True, "publishSwipeEvents": False})
+    await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "az", "stats": {"ram": 40}})
+    await device.receive_json()
+    await hass.async_block_till_done()
+    assert not [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_")]
+    ent = next(e for e in hass.states.async_entity_ids("binary_sensor"))
+    assert hass.states.get(ent).attributes["shellyelevate"] == "ok"

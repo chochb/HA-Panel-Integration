@@ -187,6 +187,9 @@ async def ws_backup_get(hass: HomeAssistant, connection: websocket_api.ActiveCon
         vol.Optional("capabilities"): dict,
         # ab App 0.27: Theme-Stand aus dem Profil des Display-Benutzers {theme, mode, effective, dark}
         vol.Optional("theme"): dict,
+        # ab App 0.95: {ip, mac} für die Zuordnung zu ShellyElevate; Funktionen, die die App selbst übernimmt
+        vol.Optional("network"): {vol.Optional("ip"): str, vol.Optional("mac"): str},
+        vol.Optional("takes_over"): [str],
     }
 )
 @websocket_api.async_response
@@ -198,6 +201,8 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     # immer setzen: meldet sich eine ältere App ohne Fähigkeiten an, gelten wieder die gebündelten
     info["capabilities"] = msg.get("capabilities") if isinstance(msg.get("capabilities"), dict) else None
     info["theme"] = msg.get("theme") if isinstance(msg.get("theme"), dict) else None
+    info["network"] = msg.get("network") or None
+    info["takes_over"] = msg.get("takes_over") or []
     info["user_id"] = connection.user.id if connection.user else None
     info["user_name"] = connection.user.name if connection.user else None
 

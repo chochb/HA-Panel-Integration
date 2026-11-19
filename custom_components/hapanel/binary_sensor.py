@@ -35,4 +35,7 @@ class Connected(DisplayEntity, BinarySensorEntity):
             "last_seen": d.get("last_seen"),
             "resolution": f"{d.get('width')}x{d.get('height')}",
             "density": d.get("density"),
+            "ip": (d.get("network") or {}).get("ip"),
+            "shellyelevate": (self.hub.elevate.get(self.dev_id) or {}).get("status"),
+            "shellyelevate_device": (self.hub.elevate.get(self.dev_id) or {}).get("entry"),
         }

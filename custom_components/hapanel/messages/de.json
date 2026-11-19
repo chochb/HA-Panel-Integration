@@ -83,5 +83,13 @@
   "theme_mode_light": "hell",
   "theme_pattern": "{vars}: {msg}",
   "theme_unparsed": "Wert von „{var}“ kann das Display nicht lesen ({value}) – es nimmt den Standard",
-  "theme_unused": "{n} Variablen des Themes wirken auf diesem Display nicht (von der App nicht gelesen): {vars}"
+  "theme_unused": "{n} Variablen des Themes wirken auf diesem Display nicht (von der App nicht gelesen): {vars}",
+  "se_liteMode": "Lite-Modus",
+  "se_screenSaver": "Bildschirmschoner",
+  "se_automaticBrightness": "Automatische Helligkeit",
+  "se_nightModeEnabled": "Nachtmodus",
+  "se_publishSwipeEvents": "Wischereignisse senden",
+  "se_switchOnSwipe": "Relais per Wischen schalten",
+  "se_on": "an",
+  "se_off": "aus"
 }
