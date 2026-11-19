@@ -1,0 +1,43 @@
+"""Licht „Bildschirm“: Hintergrundbeleuchtung an/aus und Helligkeit (wie bei ShellyElevate)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from homeassistant.components.light import ATTR_BRIGHTNESS, ColorMode, LightEntity
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
+
+from .entity import async_setup_display_platform
+from .screen import ScreenEntity
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [ScreenLight(hub, dev_id)])
+
+
+class ScreenLight(ScreenEntity, LightEntity):
+    _attr_icon = "mdi:tablet"
+    _attr_color_mode = ColorMode.BRIGHTNESS
+    _attr_supported_color_modes = {ColorMode.BRIGHTNESS}
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "screen")
+
+    @property
+    def is_on(self) -> bool:
+        return bool(self._screen.get("on"))
+
+    @property
+    def brightness(self) -> int | None:
+        return self._screen.get("brightness")
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        changes: dict[str, Any] = {"on": True}
+        if ATTR_BRIGHTNESS in kwargs:
+            changes["brightness"] = max(1, int(kwargs[ATTR_BRIGHTNESS]))
+        await self._send(**changes)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._send(on=False)

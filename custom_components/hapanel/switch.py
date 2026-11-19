@@ -19,11 +19,40 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN
 from .devices import DeviceError
 from .entity import DisplayEntity, async_setup_display_platform
+from .screen import ScreenEntity
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
-                                       lambda hub, dev_id: [NightSwitch(hub, dev_id), DebugSwitch(hub, dev_id)])
+                                       lambda hub, dev_id: [NightSwitch(hub, dev_id), DebugSwitch(hub, dev_id)]
+                                       + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES])
+
+
+# (Einstellung der App, Schlüssel, Symbol) – Bildschirmschoner einschalten = Übernahme „screen“ von ShellyElevate
+SCREEN_SWITCHES = (
+    ("enabled", "screen_saver", "mdi:monitor-shimmer"),
+    ("wake_proximity", "wake_on_proximity", "mdi:motion-sensor"),
+    ("wake_touch", "wake_on_touch", "mdi:gesture-tap"),
+)
+
+
+class ScreenSwitch(ScreenEntity, SwitchEntity):
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, hub, dev_id: str, setting: str, key: str, icon: str) -> None:
+        super().__init__(hub, dev_id, key)
+        self._setting = setting
+        self._attr_icon = icon
+
+    @property
+    def is_on(self) -> bool:
+        return bool(self._screen.get(self._setting))
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._send(**{self._setting: True})
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._send(**{self._setting: False})
 
 
 class NightSwitch(DisplayEntity, SwitchEntity):

@@ -214,7 +214,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
     res = await device.receive_json()
-    assert res["success"] and res["result"] == {"night": False, "debug": False}
+    assert res["success"] and res["result"] == {"night": False, "debug": False, "screen": {}}
     await hass.async_block_till_done()
     ent = next(e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode"))
     assert hass.states.get(ent).state == "off"
@@ -230,7 +230,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     # neue Anmeldung bekommt den gespeicherten Wert
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
-    assert (await device2.receive_json())["result"] == {"night": True, "debug": False}
+    assert (await device2.receive_json())["result"] == {"night": True, "debug": False, "screen": {}}
 
 
 async def test_debug_switch(hass: HomeAssistant, hass_ws_client) -> None:
@@ -325,3 +325,43 @@ async def test_elevate_check(hass: HomeAssistant, hass_ws_client) -> None:
     assert not [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_")]
     ent = next(e for e in hass.states.async_entity_ids("binary_sensor"))
     assert hass.states.get(ent).attributes["shellyelevate"] == "ok"
+
+
+async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
+    """Bildschirm: Zustand aus der App, Licht/Taste/Schalter als Auftrag set_screen, Einstellungen gespeichert."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.98"})
+    assert (await device.receive_json())["result"]["screen"] == {}
+    await hass.async_block_till_done()
+    reg = er.async_get(hass)
+    light = reg.async_get_entity_id("light", "hapanel", "az_screen")
+    saver = reg.async_get_entity_id("switch", "hapanel", "az_screen_saver")
+    wake = reg.async_get_entity_id("button", "hapanel", "az_screen_wake")
+    assert hass.states.get(light).state == "unavailable"
+    st = {"available": True, "enabled": False, "on": False, "brightness": 180, "delay": 15, "wake_proximity": True, "wake_touch": True}
+    await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "az", "screen": st})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert hass.states.get(light).state == "off" and hass.states.get(saver).state == "off"
+
+    ids = iter(range(100, 200))
+
+    async def answer(expect: dict) -> None:
+        ev = (await device.receive_json())["event"]
+        assert ev["type"] == "set_screen" and all(ev[k] == v for k, v in expect.items())
+        await device.send_json({"id": next(ids), "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+        assert (await device.receive_json())["success"]
+
+    task = hass.async_create_task(hass.services.async_call("button", "press", {"entity_id": wake}, blocking=True))
+    await answer({"on": True})
+    await task
+    task = hass.async_create_task(hass.services.async_call("switch", "turn_on", {"entity_id": saver}, blocking=True))
+    await answer({"enabled": True})
+    await task
+    # Einstellung gespeichert und bei neuer Anmeldung mitgegeben
+    device2 = await hass_ws_client(hass)
+    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.98"})
+    assert (await device2.receive_json())["result"]["screen"] == {"enabled": True}

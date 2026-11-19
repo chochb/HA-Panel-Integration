@@ -44,6 +44,33 @@
       },
       "debug_prefetch": {
         "name": "Debug preloading"
+      },
+      "screen_saver": {
+        "name": "Screen saver enabled"
+      },
+      "wake_on_proximity": {
+        "name": "Wake on proximity"
+      },
+      "wake_on_touch": {
+        "name": "Wake on touch"
+      }
+    },
+    "light": {
+      "screen": {
+        "name": "Screen"
+      }
+    },
+    "button": {
+      "screen_wake": {
+        "name": "Wake screen"
+      },
+      "screen_sleep": {
+        "name": "Put screen to sleep"
+      }
+    },
+    "number": {
+      "screen_saver_delay": {
+        "name": "Screen saver delay"
       }
     }
   },

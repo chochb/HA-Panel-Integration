@@ -219,7 +219,8 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     connection.subscriptions[msg_id] = unsub
     # Schalter „Dunkelmodus“ gleich mitgeben; Änderungen kommen danach als Auftrag set_night
     dev = hub.devices.get(info["device_id"], {})
-    connection.send_result(msg_id, {"night": bool(dev.get("night", False)), "debug": bool(dev.get("debug", False))})
+    connection.send_result(msg_id, {"night": bool(dev.get("night", False)), "debug": bool(dev.get("debug", False)),
+                                    "screen": dev.get("screen") or {}})
 
 
 @websocket_api.websocket_command(
@@ -256,6 +257,9 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Optional("theme"): dict,
         vol.Optional("debug_result"): dict,
         vol.Optional("stats"): {str: vol.Any(int, float, None)},
+        # ab App 0.98: Bildschirm-Zustand und geänderte Übernahmen
+        vol.Optional("screen"): dict,
+        vol.Optional("takes_over"): [str],
     }
 )
 @websocket_api.async_response
@@ -264,7 +268,8 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
     try:
         await get_hub(hass).async_update_state(msg["device_id"], connection.user.id if connection.user else None,
                                                theme=msg.get("theme"), debug_result=msg.get("debug_result"),
-                                               stats=msg.get("stats"))
+                                               stats=msg.get("stats"), screen=msg.get("screen"),
+                                               takes_over=msg.get("takes_over"))
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return

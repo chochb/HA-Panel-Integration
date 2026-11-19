@@ -41,6 +41,8 @@ class DeviceHub:
         self.online: dict[str, Callable[[dict[str, Any]], None]] = {}
         # Messwerte (Last, RAM, App) – nur im Speicher, nicht gespeichert
         self.stats: dict[str, dict[str, Any]] = {}
+        # Bildschirm-Zustand, wie ihn die App meldet (nur im Speicher)
+        self.screen: dict[str, dict[str, Any]] = {}
         # Ergebnis der ShellyElevate-Gegenprüfung je Display (elevate.check)
         self.elevate: dict[str, dict[str, Any]] = {}
         self._pending: dict[str, asyncio.Future] = {}
@@ -109,6 +111,21 @@ class DeviceHub:
         if dev_id in self.online:
             await self._push_night(dev_id)
 
+    async def async_set_screen(self, dev_id: str, changes: dict[str, Any]) -> None:
+        """Bildschirm steuern. Einstellungen (alles außer „on“) bleiben gespeichert und gehen beim Verbinden mit."""
+        await self.async_load()
+        if dev_id not in self.devices:
+            raise DeviceError("device_unknown", "Unknown display")
+        cfg = {k: v for k, v in changes.items() if k != "on"}
+        if cfg:
+            self.devices[dev_id]["screen"] = {**(self.devices[dev_id].get("screen") or {}), **cfg}
+            self._save()
+        if dev_id not in self.online:
+            if "on" in changes:
+                raise DeviceError("device_offline", "Display is not connected")
+            return
+        await self.async_request(dev_id, {"type": "set_screen", **changes}, timeout=10)
+
     async def _push_debug(self, dev_id: str) -> None:
         """Schalter „Debug Vorladen“ ans Display schicken (ältere Apps kennen den Auftrag nicht)."""
         try:
@@ -139,8 +156,12 @@ class DeviceHub:
             raise DeviceError("device_unknown", "Unknown display")
         changed = False
         stats = state.pop("stats", None)
-        if stats is not None:
-            self.stats[dev_id] = stats
+        screen = state.pop("screen", None)
+        if stats is not None or screen is not None:
+            if stats is not None:
+                self.stats[dev_id] = stats
+            if screen is not None:
+                self.screen[dev_id] = screen
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         for key, value in state.items():
             if value is not None and dev.get(key) != value:
@@ -154,6 +175,7 @@ class DeviceHub:
         if self.online.get(dev_id) is send:
             self.online.pop(dev_id)
             self.stats.pop(dev_id, None)
+            self.screen.pop(dev_id, None)
             if dev_id in self.devices:
                 self.devices[dev_id]["last_seen"] = dt_util.utcnow().isoformat()
                 self._save()

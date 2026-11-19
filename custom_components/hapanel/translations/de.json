@@ -44,6 +44,33 @@
       },
       "debug_prefetch": {
         "name": "Debug Vorladen"
+      },
+      "screen_saver": {
+        "name": "Bildschirmschoner aktiviert"
+      },
+      "wake_on_proximity": {
+        "name": "Bei Annäherung aufwecken"
+      },
+      "wake_on_touch": {
+        "name": "Durch Berührung aufwecken"
+      }
+    },
+    "light": {
+      "screen": {
+        "name": "Bildschirm"
+      }
+    },
+    "button": {
+      "screen_wake": {
+        "name": "Bildschirm aufwecken"
+      },
+      "screen_sleep": {
+        "name": "Bildschirm in Ruhezustand"
+      }
+    },
+    "number": {
+      "screen_saver_delay": {
+        "name": "Bildschirmschoner-Verzögerung"
       }
     }
   },
