@@ -13,6 +13,7 @@ import voluptuous as vol
 
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
@@ -28,7 +29,7 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (
         ws_capabilities, ws_analyze, ws_apply, ws_backup_save, ws_backup_list, ws_backup_get,
         ws_device_subscribe, ws_device_result, ws_devices, ws_preview, ws_device_set_dashboard, ws_device_navigate, ws_device_state, ws_device_set_theme,
-        ws_report, ws_ignore, ws_fix, ws_icons_missing, ws_icons_store, ws_icons_get,
+        ws_report, ws_ignore, ws_fix, ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -513,3 +514,26 @@ async def ws_icons_get(hass: HomeAssistant, connection: websocket_api.ActiveConn
     names = msg.get("names")
     icons = checker.icons if names is None else {n: checker.icons[n] for n in names if n in checker.icons}
     connection.send_result(msg["id"], {"icons": icons})
+
+
+# --- Registry-Optionen, die das Display (Nicht-Admin) selbst nicht lesen darf ---
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/timer_presets"})
+@callback
+def ws_timer_presets(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Voreinstellungen der Timer (Entitätsoptionen timer.presets, Sekunden) für die Kachelfunktion timer-presets.
+
+    Bewusst ohne require_admin: HA liest sie im Frontend aus config/entity_registry/list (nur Admin);
+    das Display meldet sich mit einem Nicht-Admin-Benutzer an. Herausgegeben werden nur diese Zahlen.
+    """
+    out: dict[str, list[int]] = {}
+    for entry in er.async_get(hass).entities.values():
+        if entry.domain != "timer":
+            continue
+        presets = ((entry.options or {}).get("timer") or {}).get("presets")
+        if isinstance(presets, list):
+            vals = sorted({int(float(p)) for p in presets if isinstance(p, (int, float, str)) and str(p).replace(".", "", 1).isdigit() and float(p) > 0})
+            if vals:
+                out[entry.entity_id] = vals
+    connection.send_result(msg["id"], {"presets": out})

@@ -254,3 +254,19 @@ async def test_debug_switch(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     a = hass.states.get(ent).attributes
     assert a["pruefung"] == "ok" and a["seiten"] == "2/2" and a["details_treffer"] == "4/5"
+
+
+async def test_timer_presets(hass: HomeAssistant, hass_ws_client, hass_admin_user) -> None:
+    """Timer-Voreinstellungen aus den Entitätsoptionen – auch für Nicht-Admin (Display)."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    reg = er.async_get(hass)
+    e = reg.async_get_or_create("timer", "timer", "eier", suggested_object_id="eier")
+    reg.async_update_entity_options(e.entity_id, "timer", {"presets": [300, "600", 0, "x"]})
+    reg.async_get_or_create("timer", "timer", "leer", suggested_object_id="leer")
+    hass_admin_user.groups = []
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/timer_presets"})
+    res = await ws.receive_json()
+    assert res["success"] and res["result"]["presets"] == {"timer.eier": [300, 600]}
