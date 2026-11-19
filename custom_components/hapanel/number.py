@@ -13,7 +13,36 @@ from .screen import ScreenEntity
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [ScreenDelay(hub, dev_id)])
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [ScreenDelay(hub, dev_id)] + [ScreenSetting(hub, dev_id, *d) for d in SETTINGS])
+
+
+# (Einstellung, Schlüssel, min, max, Schritt, Einheit, Symbol) – automatische Helligkeit
+SETTINGS = (
+    ("min_brightness", "min_brightness", 1, 255, 1, None, "mdi:brightness-4"),
+    ("lux_dark", "lux_dark", 0, 1000, 0.5, "lx", "mdi:weather-night"),
+    ("lux_bright", "lux_bright", 1, 5000, 0.5, "lx", "mdi:weather-sunny"),
+)
+
+
+class ScreenSetting(ScreenEntity, NumberEntity):
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_mode = NumberMode.BOX
+
+    def __init__(self, hub, dev_id: str, setting: str, key: str, lo: float, hi: float, step: float, unit: str | None, icon: str) -> None:
+        super().__init__(hub, dev_id, key)
+        self._setting = setting
+        self._attr_native_min_value = lo
+        self._attr_native_max_value = hi
+        self._attr_native_step = step
+        self._attr_native_unit_of_measurement = unit
+        self._attr_icon = icon
+
+    @property
+    def native_value(self) -> float | None:
+        return self._screen.get(self._setting)
+
+    async def async_set_native_value(self, value: float) -> None:
+        await self._send(**{self._setting: int(value) if self._setting == "min_brightness" else float(value)})
 
 
 class ScreenDelay(ScreenEntity, NumberEntity):

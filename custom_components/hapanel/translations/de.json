@@ -53,6 +53,9 @@
       },
       "wake_on_touch": {
         "name": "Durch Berührung aufwecken"
+      },
+      "auto_brightness": {
+        "name": "Automatische Helligkeit"
       }
     },
     "light": {
@@ -71,6 +74,15 @@
     "number": {
       "screen_saver_delay": {
         "name": "Bildschirmschoner-Verzögerung"
+      },
+      "min_brightness": {
+        "name": "Minimale Helligkeit"
+      },
+      "lux_dark": {
+        "name": "Dunkel bis"
+      },
+      "lux_bright": {
+        "name": "Hell ab"
       }
     }
   },

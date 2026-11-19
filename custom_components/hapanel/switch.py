@@ -33,6 +33,7 @@ SCREEN_SWITCHES = (
     ("enabled", "screen_saver", "mdi:monitor-shimmer"),
     ("wake_proximity", "wake_on_proximity", "mdi:motion-sensor"),
     ("wake_touch", "wake_on_touch", "mdi:gesture-tap"),
+    ("auto_brightness", "auto_brightness", "mdi:brightness-auto"),
 )
 
 

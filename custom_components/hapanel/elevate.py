@@ -26,7 +26,7 @@ ISSUE_PREFIX = "elevate_"
 RULES: tuple[tuple[str, Any, str | None], ...] = (
     ("liteMode", True, None),             # sonst holt der Kiosk-Wächter die ShellyElevate-Ansicht nach vorn
     ("screenSaver", False, "screen"),      # Ruhezustand, Aufwecken bei Annäherung/Berührung
-    ("automaticBrightness", False, "brightness"),
+    ("automaticBrightness", False, "screen"),  # sonst überschreibt ShellyElevate die Helligkeit bei jeder Lichtänderung
     ("nightModeEnabled", False, "night"),
     ("publishSwipeEvents", False, "gestures"),
     ("switchOnSwipe", False, "gestures"),

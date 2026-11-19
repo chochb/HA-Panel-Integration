@@ -33,10 +33,16 @@ class ScreenLight(ScreenEntity, LightEntity):
     def brightness(self) -> int | None:
         return self._screen.get("brightness")
 
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return {"automatische_helligkeit": self._screen.get("auto_brightness"), "beleuchtungsstaerke": self._screen.get("lux")}
+
     async def async_turn_on(self, **kwargs: Any) -> None:
         changes: dict[str, Any] = {"on": True}
         if ATTR_BRIGHTNESS in kwargs:
+            # Helligkeit von Hand schaltet die Automatik aus (wie beim Handy)
             changes["brightness"] = max(1, int(kwargs[ATTR_BRIGHTNESS]))
+            changes["auto_brightness"] = False
         await self._send(**changes)
 
     async def async_turn_off(self, **kwargs: Any) -> None:

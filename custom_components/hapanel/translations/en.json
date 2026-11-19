@@ -53,6 +53,9 @@
       },
       "wake_on_touch": {
         "name": "Wake on touch"
+      },
+      "auto_brightness": {
+        "name": "Automatic brightness"
       }
     },
     "light": {
@@ -71,6 +74,15 @@
     "number": {
       "screen_saver_delay": {
         "name": "Screen saver delay"
+      },
+      "min_brightness": {
+        "name": "Minimum brightness"
+      },
+      "lux_dark": {
+        "name": "Dark up to"
+      },
+      "lux_bright": {
+        "name": "Bright from"
       }
     }
   },

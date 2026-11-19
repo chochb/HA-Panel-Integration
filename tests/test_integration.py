@@ -361,10 +361,14 @@ async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
     task = hass.async_create_task(hass.services.async_call("switch", "turn_on", {"entity_id": saver}, blocking=True))
     await answer({"enabled": True})
     await task
+    # Helligkeit von Hand schaltet die Automatik aus
+    task = hass.async_create_task(hass.services.async_call("light", "turn_on", {"entity_id": light, "brightness": 120}, blocking=True))
+    await answer({"on": True, "brightness": 120, "auto_brightness": False})
+    await task
     # Einstellung gespeichert und bei neuer Anmeldung mitgegeben
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.98"})
-    assert (await device2.receive_json())["result"]["screen"] == {"enabled": True}
+    assert (await device2.receive_json())["result"]["screen"] == {"enabled": True, "brightness": 120, "auto_brightness": False}
 
 
 async def test_elevate_fix(hass: HomeAssistant, hass_ws_client) -> None:
@@ -380,7 +384,7 @@ async def test_elevate_fix(hass: HomeAssistant, hass_ws_client) -> None:
     await _setup(hass)
     se = MockConfigEntry(domain="shellyelevateintegration", title="X2", data={"host": "192.0.2.120"})
     se.add_to_hass(hass)
-    se.runtime_data = SimpleNamespace(settings={"liteMode": True, "screenSaver": True})
+    se.runtime_data = SimpleNamespace(settings={"liteMode": True, "screenSaver": True, "automaticBrightness": True})
     se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2")})
     calls = []
 
@@ -403,6 +407,6 @@ async def test_elevate_fix(hass: HomeAssistant, hass_ws_client) -> None:
     assert (await flow.async_step_init())["type"] == "form"
     res = await flow.async_step_confirm({})
     assert res["type"] == "create_entry"
-    assert calls == [{"device_id": [se_dev.id], "settings": {"screenSaver": False}}]
+    assert calls == [{"device_id": [se_dev.id], "settings": {"screenSaver": False, "automaticBrightness": False}}]
     await hass.async_block_till_done()
     assert not [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_")]
