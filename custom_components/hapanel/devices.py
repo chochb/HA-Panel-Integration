@@ -39,6 +39,8 @@ class DeviceHub:
         self._store: Store = Store(hass, STORAGE_VERSION, DEVICES_STORAGE_KEY)
         self.devices: dict[str, dict[str, Any]] = {}
         self.online: dict[str, Callable[[dict[str, Any]], None]] = {}
+        # Messwerte (Last, RAM, App) – nur im Speicher, nicht gespeichert
+        self.stats: dict[str, dict[str, Any]] = {}
         self._pending: dict[str, asyncio.Future] = {}
         self._loaded = False
 
@@ -134,6 +136,10 @@ class DeviceHub:
         if dev.get("user_id") and user_id != dev.get("user_id"):
             raise DeviceError("device_unknown", "Unknown display")
         changed = False
+        stats = state.pop("stats", None)
+        if stats is not None:
+            self.stats[dev_id] = stats
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         for key, value in state.items():
             if value is not None and dev.get(key) != value:
                 dev[key] = value
@@ -145,6 +151,7 @@ class DeviceHub:
     def disconnected(self, dev_id: str, send: Callable[[dict[str, Any]], None]) -> None:
         if self.online.get(dev_id) is send:
             self.online.pop(dev_id)
+            self.stats.pop(dev_id, None)
             if dev_id in self.devices:
                 self.devices[dev_id]["last_seen"] = dt_util.utcnow().isoformat()
                 self._save()

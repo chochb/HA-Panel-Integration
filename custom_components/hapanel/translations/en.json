@@ -19,6 +19,18 @@
     "sensor": {
       "problems": {
         "name": "Problems"
+      },
+      "load": {
+        "name": "System load"
+      },
+      "ram": {
+        "name": "Memory used"
+      },
+      "app_cpu": {
+        "name": "App CPU"
+      },
+      "app_ram": {
+        "name": "App memory"
       }
     },
     "binary_sensor": {

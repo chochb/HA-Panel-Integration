@@ -19,6 +19,18 @@
     "sensor": {
       "problems": {
         "name": "Probleme"
+      },
+      "load": {
+        "name": "Systemlast"
+      },
+      "ram": {
+        "name": "Arbeitsspeicher belegt"
+      },
+      "app_cpu": {
+        "name": "App-CPU"
+      },
+      "app_ram": {
+        "name": "App-Speicher"
       }
     },
     "binary_sensor": {

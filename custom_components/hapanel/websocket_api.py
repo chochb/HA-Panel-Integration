@@ -250,6 +250,7 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Required("device_id"): str,
         vol.Optional("theme"): dict,
         vol.Optional("debug_result"): dict,
+        vol.Optional("stats"): {str: vol.Any(int, float, None)},
     }
 )
 @websocket_api.async_response
@@ -257,7 +258,8 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
     """Display meldet geänderten Zustand (ab App 0.27: Theme). Nur der Benutzer, mit dem es angemeldet ist."""
     try:
         await get_hub(hass).async_update_state(msg["device_id"], connection.user.id if connection.user else None,
-                                               theme=msg.get("theme"), debug_result=msg.get("debug_result"))
+                                               theme=msg.get("theme"), debug_result=msg.get("debug_result"),
+                                               stats=msg.get("stats"))
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return
