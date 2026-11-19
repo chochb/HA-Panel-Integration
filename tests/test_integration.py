@@ -214,7 +214,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
     res = await device.receive_json()
-    assert res["success"] and res["result"] == {"night": False}
+    assert res["success"] and res["result"] == {"night": False, "debug": False}
     await hass.async_block_till_done()
     ent = next(e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode"))
     assert hass.states.get(ent).state == "off"
@@ -230,4 +230,27 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     # neue Anmeldung bekommt den gespeicherten Wert
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
-    assert (await device2.receive_json())["result"] == {"night": True}
+    assert (await device2.receive_json())["result"] == {"night": True, "debug": False}
+
+
+async def test_debug_switch(hass: HomeAssistant, hass_ws_client) -> None:
+    """Schalter „Debug Vorladen“: Auftrag set_debug, Ergebnis der Prüfung als Attribute."""
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.73"})
+    assert (await device.receive_json())["result"]["debug"] is False
+    await hass.async_block_till_done()
+    ent = next(e for e in hass.states.async_entity_ids("switch") if "debug" in e)
+    task = hass.async_create_task(hass.services.async_call("switch", "turn_on", {"entity_id": ent}, blocking=True))
+    ev = (await device.receive_json())["event"]
+    assert ev["type"] == "set_debug" and ev["on"] is True
+    await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+    assert (await device.receive_json())["success"]
+    await task
+    assert hass.states.get(ent).state == "on"
+    r = {"ok": True, "pages": "2/2", "details": "10/10", "page_hits": 3, "page_misses": 0, "detail_hits": 4, "detail_misses": 1, "missing": []}
+    await device.send_json({"id": 3, "type": "hapanel/device/state", "device_id": "az", "debug_result": r})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    a = hass.states.get(ent).attributes
+    assert a["pruefung"] == "ok" and a["seiten"] == "2/2" and a["details_treffer"] == "4/5"

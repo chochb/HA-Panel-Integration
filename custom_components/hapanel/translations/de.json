@@ -29,6 +29,9 @@
     "switch": {
       "night_mode": {
         "name": "Dunkelmodus"
+      },
+      "debug_prefetch": {
+        "name": "Debug Vorladen"
       }
     }
   },

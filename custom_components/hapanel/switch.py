@@ -11,6 +11,7 @@ from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -21,7 +22,8 @@ from .entity import DisplayEntity, async_setup_display_platform
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [NightSwitch(hub, dev_id)])
+    await async_setup_display_platform(hass, entry, async_add_entities,
+                                       lambda hub, dev_id: [NightSwitch(hub, dev_id), DebugSwitch(hub, dev_id)])
 
 
 class NightSwitch(DisplayEntity, SwitchEntity):
@@ -39,6 +41,52 @@ class NightSwitch(DisplayEntity, SwitchEntity):
     async def _set(self, dark: bool) -> None:
         try:
             await self.hub.async_set_night(self.dev_id, dark)
+        except LookupError as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
+            ) from err
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._set(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._set(False)
+
+
+class DebugSwitch(DisplayEntity, SwitchEntity):
+    """Debug „Vorladen“ der App: prüft vorgebaute Nachbarseiten und vorgeladene Detail-Daten (Standard: aus).
+
+    Das Ergebnis der letzten Prüfung steht in den Attributen; auf dem Display zeigt eine Leiste unten links
+    Treffer beim Wischen und Öffnen. Nach erfolgreicher Prüfung abschalten, bei Bedarf wieder einschalten.
+    """
+
+    _attr_icon = "mdi:bug-check-outline"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "debug_prefetch")
+
+    @property
+    def is_on(self) -> bool:
+        return bool(self.dev.get("debug", False))
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        r = self.dev.get("debug_result")
+        if not isinstance(r, dict):
+            return None
+        return {
+            "pruefung": "ok" if r.get("ok") else "fehlt",
+            "seiten": r.get("pages"),
+            "detail_daten": r.get("details"),
+            "wischen_treffer": f"{r.get('page_hits', 0)}/{r.get('page_hits', 0) + r.get('page_misses', 0)}",
+            "details_treffer": f"{r.get('detail_hits', 0)}/{r.get('detail_hits', 0) + r.get('detail_misses', 0)}",
+            "fehlend": r.get("missing") or [],
+        }
+
+    async def _set(self, on: bool) -> None:
+        try:
+            await self.hub.async_set_debug(self.dev_id, on)
         except LookupError as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"

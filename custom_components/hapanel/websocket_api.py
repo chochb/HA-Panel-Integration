@@ -212,7 +212,8 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
 
     connection.subscriptions[msg_id] = unsub
     # Schalter „Dunkelmodus“ gleich mitgeben; Änderungen kommen danach als Auftrag set_night
-    connection.send_result(msg_id, {"night": bool(hub.devices.get(info["device_id"], {}).get("night", False))})
+    dev = hub.devices.get(info["device_id"], {})
+    connection.send_result(msg_id, {"night": bool(dev.get("night", False)), "debug": bool(dev.get("debug", False))})
 
 
 @websocket_api.websocket_command(
@@ -247,13 +248,15 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Required("type"): "hapanel/device/state",
         vol.Required("device_id"): str,
         vol.Optional("theme"): dict,
+        vol.Optional("debug_result"): dict,
     }
 )
 @websocket_api.async_response
 async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Display meldet geänderten Zustand (ab App 0.27: Theme). Nur der Benutzer, mit dem es angemeldet ist."""
     try:
-        await get_hub(hass).async_update_state(msg["device_id"], connection.user.id if connection.user else None, theme=msg.get("theme"))
+        await get_hub(hass).async_update_state(msg["device_id"], connection.user.id if connection.user else None,
+                                               theme=msg.get("theme"), debug_result=msg.get("debug_result"))
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return
