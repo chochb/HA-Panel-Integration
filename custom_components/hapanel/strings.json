@@ -89,6 +89,9 @@
       },
       "lux_bright": {
         "name": "Bright from"
+      },
+      "density": {
+        "name": "Display density"
       }
     },
     "event": {

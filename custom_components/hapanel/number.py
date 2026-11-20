@@ -21,6 +21,8 @@ SETTINGS = (
     ("min_brightness", "min_brightness", 1, 255, 1, None, "mdi:brightness-4"),
     ("lux_dark", "lux_dark", 0, 1000, 0.5, "lx", "mdi:weather-night"),
     ("lux_bright", "lux_bright", 1, 5000, 0.5, "lx", "mdi:weather-sunny"),
+    # nur für HA Panel; 0 = Systemdichte (Attribut system_density)
+    ("density", "density", 0, 640, 5, "dpi", "mdi:resize"),
 )
 
 
@@ -41,8 +43,14 @@ class ScreenSetting(ScreenEntity, NumberEntity):
     def native_value(self) -> float | None:
         return self._screen.get(self._setting)
 
+    @property
+    def extra_state_attributes(self) -> dict | None:
+        if self._setting != "density":
+            return None
+        return {"systemdichte": self._screen.get("system_density")}
+
     async def async_set_native_value(self, value: float) -> None:
-        await self._send(**{self._setting: int(value) if self._setting == "min_brightness" else float(value)})
+        await self._send(**{self._setting: int(value) if self._setting in ("min_brightness", "density") else float(value)})
 
 
 class ScreenDelay(ScreenEntity, NumberEntity):

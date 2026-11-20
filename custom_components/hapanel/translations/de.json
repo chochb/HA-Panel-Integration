@@ -89,6 +89,9 @@
       },
       "lux_bright": {
         "name": "Hell ab"
+      },
+      "density": {
+        "name": "Anzeigedichte"
       }
     },
     "event": {
