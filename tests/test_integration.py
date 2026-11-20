@@ -411,27 +411,3 @@ async def test_elevate_fix(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     assert not [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_")]
 
-
-async def test_gesture_events(hass: HomeAssistant, hass_ws_client) -> None:
-    """Gesten aus der App als Ereignis-Entitäten „Wischen“/„Geste“ (Typen wie ShellyElevate)."""
-    from homeassistant.helpers import entity_registry as er
-
-    await _setup(hass)
-    device = await hass_ws_client(hass)
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.01"})
-    await device.receive_json()
-    await hass.async_block_till_done()
-    reg = er.async_get(hass)
-    swipe = reg.async_get_entity_id("event", "hapanel", "az_swipe")
-    gesture = reg.async_get_entity_id("event", "hapanel", "az_gesture")
-    assert hass.states.get(swipe).state == "unavailable"
-    await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "az",
-                            "screen": {"available": True, "publish_swipes": True, "publish_gestures": True}})
-    await device.receive_json()
-    await device.send_json({"id": 3, "type": "hapanel/device/state", "device_id": "az", "gesture": {"kind": "swipe", "type": "right_2"}})
-    await device.receive_json()
-    await device.send_json({"id": 4, "type": "hapanel/device/state", "device_id": "az", "gesture": {"kind": "gesture", "type": "double_tap_2"}})
-    await device.receive_json()
-    await hass.async_block_till_done()
-    assert hass.states.get(swipe).attributes["event_type"] == "right_2"
-    assert hass.states.get(gesture).attributes["event_type"] == "double_tap_2"

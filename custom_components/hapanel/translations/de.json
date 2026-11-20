@@ -56,12 +56,6 @@
       },
       "auto_brightness": {
         "name": "Automatische Helligkeit"
-      },
-      "publish_swipes": {
-        "name": "Wischereignisse senden"
-      },
-      "publish_gestures": {
-        "name": "Gestenereignisse senden"
       }
     },
     "light": {
@@ -92,14 +86,6 @@
       },
       "density": {
         "name": "Anzeigedichte"
-      }
-    },
-    "event": {
-      "swipe": {
-        "name": "Wischen"
-      },
-      "gesture": {
-        "name": "Geste"
       }
     }
   },

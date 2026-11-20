@@ -88,9 +88,6 @@
   "se_screenSaver": "Bildschirmschoner",
   "se_automaticBrightness": "Automatische Helligkeit",
   "se_nightModeEnabled": "Nachtmodus",
-  "se_publishSwipeEvents": "Wischereignisse senden",
-  "se_switchOnSwipe": "Relais per Wischen schalten",
   "se_on": "an",
-  "se_off": "aus",
-  "se_publishGestureEvents": "Gestenereignisse senden"
+  "se_off": "aus"
 }

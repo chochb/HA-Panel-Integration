@@ -88,9 +88,6 @@
   "se_screenSaver": "Screen saver",
   "se_automaticBrightness": "Automatic brightness",
   "se_nightModeEnabled": "Night mode",
-  "se_publishSwipeEvents": "Publish swipe events",
-  "se_switchOnSwipe": "Switch relay on swipe",
   "se_on": "on",
-  "se_off": "off",
-  "se_publishGestureEvents": "Publish gesture events"
+  "se_off": "off"
 }

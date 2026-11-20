@@ -260,8 +260,6 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         # ab App 0.98: Bildschirm-Zustand und geänderte Übernahmen
         vol.Optional("screen"): dict,
         vol.Optional("takes_over"): [str],
-        # ab App 1.01: Wisch-/Touch-Geste {kind: swipe|gesture, type}
-        vol.Optional("gesture"): {vol.Required("kind"): str, vol.Required("type"): str},
     }
 )
 @websocket_api.async_response
@@ -271,7 +269,7 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
         await get_hub(hass).async_update_state(msg["device_id"], connection.user.id if connection.user else None,
                                                theme=msg.get("theme"), debug_result=msg.get("debug_result"),
                                                stats=msg.get("stats"), screen=msg.get("screen"),
-                                               takes_over=msg.get("takes_over"), gesture=msg.get("gesture"))
+                                               takes_over=msg.get("takes_over"))
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return

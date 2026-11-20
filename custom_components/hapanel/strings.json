@@ -56,12 +56,6 @@
       },
       "auto_brightness": {
         "name": "Automatic brightness"
-      },
-      "publish_swipes": {
-        "name": "Publish swipe events"
-      },
-      "publish_gestures": {
-        "name": "Publish gesture events"
       }
     },
     "light": {
@@ -92,14 +86,6 @@
       },
       "density": {
         "name": "Display density"
-      }
-    },
-    "event": {
-      "swipe": {
-        "name": "Swipe"
-      },
-      "gesture": {
-        "name": "Gesture"
       }
     }
   },
