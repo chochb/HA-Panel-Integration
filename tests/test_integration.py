@@ -298,7 +298,7 @@ async def test_stats(hass: HomeAssistant, hass_ws_client) -> None:
 
 
 async def test_elevate_check(hass: HomeAssistant, hass_ws_client) -> None:
-    """ShellyElevate-Gegenprüfung: Zuordnung über IP, Konflikte als Reparatur, Auflösung nach Korrektur."""
+    """ShellyElevate-Gegenprüfung (ohne Anzeigemodul, alte Regel): Zuordnung über IP, Konflikte als Reparatur, Auflösung nach Korrektur."""
     from types import SimpleNamespace
 
     from homeassistant.helpers import issue_registry as ir
@@ -369,6 +369,46 @@ async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.98"})
     assert (await device2.receive_json())["result"]["screen"] == {"enabled": True, "brightness": 120, "auto_brightness": False}
+
+
+async def test_elevate_start_app(hass: HomeAssistant, hass_ws_client) -> None:
+    """Start: ShellyElevate mit Anzeigemodul soll HA Panel starten (displayModule=app, Paket, Lite-Modus aus)."""
+    from types import SimpleNamespace
+
+    from homeassistant.helpers import device_registry as dr
+    from homeassistant.helpers import issue_registry as ir
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.hapanel import elevate
+
+    await _setup(hass)
+    se = MockConfigEntry(domain="shellyelevateintegration", title="X2", data={"host": "192.0.2.120"})
+    se.add_to_hass(hass)
+    # Paket nie gesetzt (fehlt), Lite-Modus an, Web-Dashboard gewählt
+    se.runtime_data = SimpleNamespace(settings={"displayModule": "webview", "app.keepInFront": True, "liteMode": True, "screenSaver": True})
+    se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2")})
+    calls = []
+
+    async def set_settings(call):
+        calls.append(dict(call.data))
+        se.runtime_data.settings.update(call.data["settings"])
+
+    hass.services.async_register("shellyelevateintegration", "set_settings", set_settings)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.03",
+                            "network": {"ip": "192.0.2.120"}, "takes_over": []})
+    await device.receive_json()
+    await hass.async_block_till_done()
+    [iid] = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_az_")]
+    ph = ir.async_get(hass).issues[("hapanel", iid)].translation_placeholders
+    # screenSaver ohne Übernahme „screen“ unbeanstandet
+    assert ph["count"] == "3" and "screenSaver" not in ph["settings"]
+    assert all(k in ph["settings"] for k in ("displayModule", "app.package", "liteMode"))
+    dev = {"network": {"ip": "192.0.2.120"}, "takes_over": []}
+    assert await elevate.async_fix(hass, dev) == {"changed": {"displayModule": "app", "app.package": "io.github.chochb.hapanel", "liteMode": False}}
+    # Reihenfolge: Anzeigemodul vor Lite-Modus
+    assert list(calls[0]["settings"]) == ["displayModule", "app.package", "liteMode"] and calls[0]["device_id"] == [se_dev.id]
+    assert elevate.check(hass, dev)["status"] == "ok"
 
 
 async def test_elevate_fix(hass: HomeAssistant, hass_ws_client) -> None:

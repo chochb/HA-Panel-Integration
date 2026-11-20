@@ -4,6 +4,11 @@ ShellyElevate bleibt für Sensoren, Relais, Sprache und Medien zuständig; was H
 (App meldet ``takes_over``), muss in ShellyElevate aus sein. Die Einstellungen liest die Prüfung aus dem
 Speicher der Integration ``shellyelevateintegration`` (``entry.runtime_data.settings``) – keine eigene
 Verbindung. Das ist keine offizielle Schnittstelle: fehlt der Aufbau, lautet das Ergebnis „unreadable“.
+
+Start: ShellyElevate startet HA Panel nach einem Neustart des Displays und hält es vorn – über sein
+Anzeigemodul „app“ (``displayModule=app``, ``app.package``, ``app.keepInFront``). Das wirkt nur ohne
+Lite-Modus: Im Lite-Modus überspringt ShellyElevate beim Booten die Oberfläche und der Wächter ruht.
+Kennt ShellyElevate das Anzeigemodul nicht (``displayModule`` fehlt), gilt die alte Regel „Lite-Modus an“.
 Zuordnung Display ↔ ShellyElevate-Gerät: MAC (Geräteregister) vor IP (Host des Eintrags).
 """
 
@@ -22,13 +27,29 @@ from .i18n import text
 ELEVATE_DOMAIN = "shellyelevateintegration"
 ISSUE_PREFIX = "elevate_"
 
-# (Einstellung, Sollwert, Übernahme durch HA Panel – None = immer)
-RULES: tuple[tuple[str, Any, str | None], ...] = (
-    ("liteMode", True, None),             # sonst holt der Kiosk-Wächter die ShellyElevate-Ansicht nach vorn
+PANEL_PACKAGE = "io.github.chochb.hapanel"
+
+# (Einstellung, Sollwert, Übernahme durch HA Panel – None = immer). Reihenfolge = Reihenfolge beim Beheben:
+# erst das Anzeigemodul, dann Lite-Modus aus – sonst käme kurz die ShellyElevate-Ansicht nach vorn.
+START_RULES: tuple[tuple[str, Any, str | None], ...] = (
+    ("displayModule", "app", None),
+    ("app.package", PANEL_PACKAGE, None),
+    ("app.keepInFront", True, None),      # Wächter holt HA Panel zurück, wenn der Launcher vorn ist
+    ("liteMode", False, None),            # im Lite-Modus startet ShellyElevate beim Booten nichts
+)
+# ShellyElevate ohne Anzeigemodule: nur verhindern, dass der Kiosk-Wächter die eigene Ansicht nach vorn holt
+LEGACY_START_RULES: tuple[tuple[str, Any, str | None], ...] = (("liteMode", True, None),)
+TAKEOVER_RULES: tuple[tuple[str, Any, str | None], ...] = (
     ("screenSaver", False, "screen"),      # Ruhezustand, Aufwecken bei Annäherung/Berührung
     ("automaticBrightness", False, "screen"),  # sonst überschreibt ShellyElevate die Helligkeit bei jeder Lichtänderung
     ("nightModeEnabled", False, "night"),
 )
+# fehlt die Einstellung, gilt sie als leer (statt übersprungen zu werden)
+REQUIRED = {"app.package"}
+
+
+def rules(settings: dict[str, Any]) -> tuple[tuple[str, Any, str | None], ...]:
+    return (START_RULES if "displayModule" in settings else LEGACY_START_RULES) + TAKEOVER_RULES
 
 
 def _find(hass: HomeAssistant, net: dict[str, Any]) -> Any:
@@ -63,15 +84,15 @@ def check(hass: HomeAssistant, dev: dict[str, Any]) -> dict[str, Any]:
         return {"status": "unreadable", "entry": entry.title}
     takes = set(dev.get("takes_over") or [])
     conflicts = [
-        {"key": key, "is": settings[key], "want": want}
-        for key, want, needs in RULES
-        if (needs is None or needs in takes) and key in settings and settings[key] != want
+        {"key": key, "is": settings.get(key, ""), "want": want}
+        for key, want, needs in rules(settings)
+        if (needs is None or needs in takes) and (key in settings or key in REQUIRED) and settings.get(key, "") != want
     ]
     return {"status": "conflicts" if conflicts else "ok", "entry": entry.title, "entry_id": entry.entry_id, "conflicts": conflicts}
 
 
 def _value(lang: str | None, v: Any) -> str:
-    return text(lang, "se_on") if v is True else text(lang, "se_off") if v is False else str(v)
+    return text(lang, "se_on") if v is True else text(lang, "se_off") if v is False else f"`{v}`" if v != "" else "–"
 
 
 @callback
