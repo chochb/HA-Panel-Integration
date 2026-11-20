@@ -14,11 +14,21 @@ from typing import Any
 import uuid
 
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .const import DATA_DEVICES, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, STORAGE_VERSION
+from .const import DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, STORAGE_VERSION
+
+
+def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = None) -> str:
+    """Name des Displays, wie er in HA steht (Geräteregister, auch nach Umbenennen); sonst der von der App gemeldete."""
+    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    if device and (device.name_by_user or device.name):
+        return device.name_by_user or device.name
+    return ((dev or {}).get("name") or dev_id).split(" · ")[0]
+
 
 PREVIEW_TIMEOUT = 25.0
 
@@ -184,8 +194,8 @@ class DeviceHub:
     async def async_list(self) -> list[dict[str, Any]]:
         await self.async_load()
         return [
-            {**d, "online": dev_id in self.online}
-            for dev_id, d in sorted(self.devices.items(), key=lambda kv: kv[1].get("name", kv[0]))
+            {**d, "name": display_name(self.hass, dev_id, d), "online": dev_id in self.online}
+            for dev_id, d in sorted(self.devices.items(), key=lambda kv: display_name(self.hass, kv[0], kv[1]))
         ]
 
     async def async_request(self, dev_id: str, payload: dict[str, Any], timeout: float = PREVIEW_TIMEOUT) -> dict[str, Any]:

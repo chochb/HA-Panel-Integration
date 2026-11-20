@@ -15,6 +15,7 @@ from homeassistant.helpers import issue_registry as ir
 
 from .analyzer import legacy_key
 from .const import DOMAIN, PANEL_URL_PATH
+from .devices import display_name
 from .i18n import text
 
 PROBLEM_LEVELS = ("unsupported", "partial")
@@ -84,7 +85,7 @@ def async_sync(
         if not analysis or not url:
             continue
         entries = problem_entries(analysis, ignored.get(url))
-        name = (devices.get(dev_id, {}).get("name") or dev_id).split(" · ")[0]
+        name = display_name(hass, dev_id, devices.get(dev_id))
         if not entries:
             continue
         issue_id = f"dashboard_{url}_{_fingerprint(entries)}"

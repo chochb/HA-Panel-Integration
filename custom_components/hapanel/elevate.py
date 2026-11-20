@@ -22,6 +22,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import issue_registry as ir
 
 from .const import DOMAIN
+from .devices import display_name
 from .i18n import text
 
 ELEVATE_DOMAIN = "shellyelevateintegration"
@@ -99,7 +100,7 @@ def _value(lang: str | None, v: Any) -> str:
 def async_sync(hass: HomeAssistant, dev_id: str, dev: dict[str, Any], result: dict[str, Any]) -> None:
     """Reparatur des Displays an das Ergebnis angleichen (eine Meldung je Display und Befundlage)."""
     lang = hass.config.language
-    name = (dev.get("name") or dev_id).split(" · ")[0]
+    name = display_name(hass, dev_id, dev)
     wanted: dict[str, tuple[str, dict[str, str]]] = {}
     if result["status"] == "conflicts":
         keys = ",".join(f"{c['key']}={c['want']}" for c in result["conflicts"])

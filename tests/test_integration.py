@@ -394,13 +394,19 @@ async def test_elevate_start_app(hass: HomeAssistant, hass_ws_client) -> None:
         se.runtime_data.settings.update(call.data["settings"])
 
     hass.services.async_register("shellyelevateintegration", "set_settings", set_settings)
+    [hp] = hass.config_entries.async_entries("hapanel")
+    dr.async_get(hass).async_update_device(
+        dr.async_get(hass).async_get_or_create(config_entry_id=hp.entry_id, identifiers={("hapanel", "az")}, name="Pegasus").id,
+        name_by_user="Wall Display X2")
     device = await hass_ws_client(hass)
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.03",
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "Pegasus", "app_version": "1.03",
                             "network": {"ip": "192.0.2.120"}, "takes_over": []})
     await device.receive_json()
     await hass.async_block_till_done()
     [iid] = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_az_")]
     ph = ir.async_get(hass).issues[("hapanel", iid)].translation_placeholders
+    # Name aus dem Geräteregister (in HA umbenannt), nicht der von der App gemeldete
+    assert ph["display"] == "Wall Display X2"
     # screenSaver ohne Übernahme „screen“ unbeanstandet
     assert ph["count"] == "3" and "screenSaver" not in ph["settings"]
     assert all(k in ph["settings"] for k in ("displayModule", "app.package", "liteMode"))
