@@ -29,6 +29,32 @@ interface Device {
   elevate?: { status?: string | null; entry?: string | null; device_id?: string | null };
 }
 
+/**
+ * HAs Karten-Hilfen (window.loadCardHelpers) gibt es erst, wenn Lovelace geladen ist – in einer eigenen Seite nicht.
+ * Übliches Vorgehen eigener Panels: Lovelace über HAs partial-panel-resolver nachladen (HA-intern; bricht es nach
+ * einem Update, zeigt der Reiter den Hinweis auf die Geräteseite).
+ */
+async function cardHelpers(): Promise<any> {
+  const w = window as any;
+  if (!w.loadCardHelpers) {
+    try {
+      await Promise.race([customElements.whenDefined("partial-panel-resolver"), new Promise((r) => setTimeout(r, 3000))]);
+      const ppr: any = document.createElement("partial-panel-resolver");
+      ppr.hass = { panels: { tmp: { url_path: "tmp", component_name: "lovelace" } } };
+      try {
+        await ppr._updateRoutes();
+      } catch {
+        // routerOptions ist zu diesem Zeitpunkt schon gesetzt; der Rest braucht ein echtes hass
+      }
+      await ppr.routerOptions?.routes?.tmp?.load?.();
+      await Promise.race([customElements.whenDefined("hui-view"), new Promise((r) => setTimeout(r, 5000))]);
+    } catch {
+      // Rückfall: Hinweis im Reiter
+    }
+  }
+  return w.loadCardHelpers ? w.loadCardHelpers() : undefined;
+}
+
 /** Reiter „Display“: Gruppen mit den Schlüsseln der Entitäten (unique_id ohne Gerätekennung). */
 const DISPLAY_GROUPS: [string, string[]][] = [
   ["grp_view", ["dashboard", "night_mode", "density"]],
@@ -180,7 +206,7 @@ export class HaPanelCompare extends LitElement {
         host.textContent = t("display_no_entities");
         this._cards = [];
       } else {
-        const helpers = await (window as any).loadCardHelpers?.();
+        const helpers = await cardHelpers();
         if (!helpers) throw new Error("loadCardHelpers");
         const cards = await Promise.all(
           groups.map(([k, ents]) => helpers.createCardElement({ type: "entities", title: t(k as any), entities: ents })),

@@ -1237,7 +1237,24 @@ q = ze, q.properties = {
     label { font-size: 13px; }
   `, customElements.get("hapanel-checklist") || customElements.define("hapanel-checklist", ze);
 // src/hapanel-builder.ts
-var X, Be = [
+var X;
+async function Be() {
+	let e = window;
+	if (!e.loadCardHelpers) try {
+		await Promise.race([customElements.whenDefined("partial-panel-resolver"), new Promise((e) => setTimeout(e, 3e3))]);
+		let e = document.createElement("partial-panel-resolver");
+		e.hass = { panels: { tmp: {
+			url_path: "tmp",
+			component_name: "lovelace"
+		} } };
+		try {
+			await e._updateRoutes();
+		} catch {}
+		await e.routerOptions?.routes?.tmp?.load?.(), await Promise.race([customElements.whenDefined("hui-view"), new Promise((e) => setTimeout(e, 5e3))]);
+	} catch {}
+	return e.loadCardHelpers ? e.loadCardHelpers() : void 0;
+}
+var Ve = [
 	["grp_view", [
 		"dashboard",
 		"night_mode",
@@ -1271,7 +1288,7 @@ var X, Be = [
 function Z(e, t) {
 	for (let n of e ?? []) n && typeof n == "object" && (n.type === "custom:bubble-card" && n.card_type === "pop-up" && typeof n.hash == "string" && t.push(n.hash.replace(/^#/, "")), Array.isArray(n.cards) && Z(n.cards, t), n.card && typeof n.card == "object" && Z([n.card], t));
 }
-var Ve = "\n  .header, .toolbar { display: none !important; }\n  #view, hui-view-container { padding-top: 0 !important; margin-top: 0 !important; }\n  :host { --header-height: 0px !important; }\n";
+var He = "\n  .header, .toolbar { display: none !important; }\n  #view, hui-view-container { padding-top: 0 !important; margin-top: 0 !important; }\n  :host { --header-height: 0px !important; }\n";
 function Q(e, t, n = 0) {
 	if (n > 30 || !e) return;
 	let r = [];
@@ -1300,14 +1317,14 @@ var $ = class extends H {
 	async _syncCards(e) {
 		let t = this.renderRoot?.querySelector(".cards");
 		if (!t) return;
-		let n = this._t, r = Be.map(([t, n]) => [t, n.map((t) => e.entities?.[t]).filter((e) => !!e)]).filter(([, e]) => e.length), i = `${e.device_id}|${n.lang}|${JSON.stringify(r)}`;
+		let n = this._t, r = Ve.map(([t, n]) => [t, n.map((t) => e.entities?.[t]).filter((e) => !!e)]).filter(([, e]) => e.length), i = `${e.device_id}|${n.lang}|${JSON.stringify(r)}`;
 		if (i === this._cardsKey && t.childElementCount) for (let e of this._cards) e.hass = this.hass;
 		else if (!this._cardsBuilding) {
 			this._cardsBuilding = !0;
 			try {
 				if (!r.length) t.textContent = n("display_no_entities"), this._cards = [];
 				else {
-					let e = await window.loadCardHelpers?.();
+					let e = await Be();
 					if (!e) throw Error("loadCardHelpers");
 					let i = await Promise.all(r.map(([t, r]) => e.createCardElement({
 						type: "entities",
@@ -1550,7 +1567,7 @@ var $ = class extends H {
 			if (!r) return;
 			let i = r.getElementById("hapanel-kiosk");
 			i || (i = t.createElement("style"), i.id = "hapanel-kiosk", r.appendChild(i));
-			let a = n.lovelace?.editMode ? "" : Ve;
+			let a = n.lovelace?.editMode ? "" : He;
 			i.textContent !== a && (i.textContent = a);
 		} catch {}
 	}
