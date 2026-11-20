@@ -28,9 +28,7 @@ RULES: tuple[tuple[str, Any, str | None], ...] = (
     ("screenSaver", False, "screen"),      # Ruhezustand, Aufwecken bei Annäherung/Berührung
     ("automaticBrightness", False, "screen"),  # sonst überschreibt ShellyElevate die Helligkeit bei jeder Lichtänderung
     ("nightModeEnabled", False, "night"),
-    ("publishSwipeEvents", False, "gestures"),
-    ("publishGestureEvents", False, "gestures"),
-    ("switchOnSwipe", False, "gestures"),
+    # Gesten: keine Regel – ShellyElevate meldet Wischen/Gesten unabhängig von HA Panel (eigene Entitäten), kein Konflikt
 )
 
 

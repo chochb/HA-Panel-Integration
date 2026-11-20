@@ -307,18 +307,18 @@ async def test_elevate_check(hass: HomeAssistant, hass_ws_client) -> None:
     await _setup(hass)
     se = MockConfigEntry(domain="shellyelevateintegration", title="X2 Arbeitszimmer", data={"host": "192.0.2.120"})
     se.add_to_hass(hass)
-    se.runtime_data = SimpleNamespace(settings={"liteMode": False, "screenSaver": True, "publishSwipeEvents": True})
+    se.runtime_data = SimpleNamespace(settings={"liteMode": False, "screenSaver": True, "automaticBrightness": False, "publishSwipeEvents": True})
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.95",
-                            "network": {"ip": "192.0.2.120", "mac": "02:00:00:00:00:00"}, "takes_over": ["gestures"]})
+                            "network": {"ip": "192.0.2.120", "mac": "02:00:00:00:00:00"}, "takes_over": ["screen", "gestures"]})
     await device.receive_json()
     await hass.async_block_till_done()
     issues = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_az_")]
     assert len(issues) == 1
     ph = ir.async_get(hass).issues[("hapanel", issues[0])].translation_placeholders
-    # liteMode immer, publishSwipeEvents wegen „gestures“; screenSaver nicht übernommen → kein Konflikt
-    assert ph["count"] == "2" and "liteMode" in ph["settings"] and "publishSwipeEvents" in ph["settings"] and "screenSaver" not in ph["settings"]
-    se.runtime_data.settings.update({"liteMode": True, "publishSwipeEvents": False})
+    # liteMode immer, screenSaver wegen „screen“; Gesten ohne Regel → publishSwipeEvents bleibt unbeanstandet
+    assert ph["count"] == "2" and "liteMode" in ph["settings"] and "screenSaver" in ph["settings"] and "publishSwipeEvents" not in ph["settings"]
+    se.runtime_data.settings.update({"liteMode": True, "screenSaver": False})
     await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "az", "stats": {"ram": 40}})
     await device.receive_json()
     await hass.async_block_till_done()
