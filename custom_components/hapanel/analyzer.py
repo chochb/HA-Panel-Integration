@@ -8,6 +8,8 @@ die bereinigte Konfiguration.
 
 from __future__ import annotations
 
+import re
+
 import copy
 import fnmatch
 
@@ -696,6 +698,30 @@ def custom_icons(config: Any) -> set[str]:
             for k, v in o.items():
                 if k == "icon" and isinstance(v, str) and ":" in v and not v.startswith("mdi:") and "{" not in v:
                     found.add(v.strip())
+                else:
+                    walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(config)
+    return found
+
+
+# Symbolnamen „satz:name“ im Text einer Vorlage; Satz beginnt mit einem Buchstaben (schließt Uhrzeiten wie 08:00 aus)
+_TEMPLATE_ICON_RE = re.compile(r"(?<![\w.:/-])([a-z][a-z0-9_-]*:[a-z0-9][a-z0-9_-]*)(?![\w:/])")
+
+
+def template_icons(config: Any) -> set[str]:
+    """Mögliche Fremdsymbole aus Vorlagen ({{ … }}, {% … %}) in icon-Feldern: alle Namen aus allen Zweigen,
+    ohne die Vorlage auszuwerten. Kandidaten – der Aufrufer filtert nach bekannten Symbolsätzen."""
+    found: set[str] = set()
+
+    def walk(o: Any) -> None:
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == "icon" and isinstance(v, str) and "{" in v:
+                    found.update(m for m in _TEMPLATE_ICON_RE.findall(v) if not m.startswith("mdi:"))
                 else:
                     walk(v)
         elif isinstance(o, list):

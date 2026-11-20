@@ -48,12 +48,33 @@ def problem_entries(analysis: dict[str, Any], ignored: set[str] | None = None, l
     return out
 
 
-def findings_markdown(entries: list[dict[str, Any]], lang: str | None = None) -> str:
+def position(config: dict[str, Any] | None, path: list, lang: str | None) -> str:
+    """Lesbare Lage eines Elements (Ansicht, Nr.), um gleich benannte Einträge zu unterscheiden."""
+    parts: list[str] = []
+    try:
+        view = config["views"][path[1]]  # type: ignore[index]
+        parts.append(str(view.get("title") or view.get("path") or text(lang, "label_view", idx=path[1] + 1)))
+    except (IndexError, KeyError, TypeError):
+        pass
+    idx = [p for p in path if isinstance(p, int)]
+    if len(idx) > 1:
+        parts.append(text(lang, "position_no", n=idx[-1] + 1))
+    return ", ".join(parts) or ".".join(map(str, path))
+
+
+def findings_markdown(entries: list[dict[str, Any]], lang: str | None = None, config: dict[str, Any] | None = None) -> str:
+    """Befundliste der Meldung; gleich benannte Elemente bekommen ihre Lage dazu (z. B. „Arbeitszimmer, Nr. 2“)."""
     lines = []
+    counts: dict[str, int] = {}
+    for e in entries:
+        counts[e["node"]["label"]] = counts.get(e["node"]["label"], 0) + 1
     for e in entries[:MAX_LINES]:
         n = e["node"]
+        label = n["label"]
+        if counts[label] > 1 and n.get("path"):
+            label = f"{label} ({position(config, n['path'], lang)})"
         msgs = "; ".join(f["message"] for f in e["findings"])
-        lines.append(f"- **{n['label']}** ({text(lang, 'level_' + n['level'])}): {msgs}")
+        lines.append(f"- **{label}** ({text(lang, 'level_' + n['level'])}): {msgs}")
     if len(entries) > MAX_LINES:
         lines.append("- " + text(lang, "more_findings", n=len(entries) - MAX_LINES))
     return "\n".join(lines)
@@ -97,7 +118,8 @@ def async_sync(
             (e["node"]["kind"] in WHOLE_KINDS and e["node"]["path"]) or any(f.get("target") for f in e["findings"])
             for e in entries
         )
-        wanted[issue_id] = {"url": url, "entries": entries, "displays": [name], "dev_ids": [dev_id], "app_version": analysis.get("app_version"), "fixable": fixable}
+        wanted[issue_id] = {"url": url, "entries": entries, "displays": [name], "dev_ids": [dev_id], "app_version": analysis.get("app_version"),
+                            "fixable": fixable, "config": res.get("config")}
 
     reg = ir.async_get(hass)
     for (domain, issue_id) in list(reg.issues):
@@ -118,7 +140,7 @@ def async_sync(
                 "count": str(len(w["entries"])),
                 "displays": ", ".join(sorted(w["displays"])),
                 "app_version": str(w["app_version"]),
-                "findings": findings_markdown(w["entries"], hass.config.language),
+                "findings": findings_markdown(w["entries"], hass.config.language, w["config"]),
                 "link": panel_link(sorted(w["dev_ids"])[0]),
             },
             data={"url_path": w["url"], "device_id": sorted(w["dev_ids"])[0]},

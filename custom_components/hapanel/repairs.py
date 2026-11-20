@@ -15,21 +15,11 @@ from . import analyzer
 from .const import DOMAIN
 from .checker import async_load_dashboard, dashboard_title, get_checker, lovelace_dashboards
 from .i18n import text
-from .issues import WHOLE_KINDS, findings_markdown, panel_link, problem_entries
+from .issues import WHOLE_KINDS, findings_markdown, panel_link, position, problem_entries
 
 
 def _position(config: dict[str, Any], path: list, lang: str | None) -> str:
-    """Lesbare Lage eines Elements, um gleich benannte Einträge zu unterscheiden."""
-    parts: list[str] = []
-    try:
-        view = config["views"][path[1]]
-        parts.append(str(view.get("title") or view.get("path") or text(lang, "label_view", idx=path[1] + 1)))
-    except (IndexError, KeyError, TypeError):
-        pass
-    idx = [p for p in path if isinstance(p, int)]
-    if len(idx) > 1:
-        parts.append(text(lang, "position_no", n=idx[-1] + 1))
-    return ", ".join(parts) or ".".join(map(str, path))
+    return position(config, path, lang)
 
 
 async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[str, Any] | None) -> RepairsFlow:
@@ -90,7 +80,7 @@ class DashboardFixFlow(RepairsFlow):
             if not opt_replace and not opt_remove:
                 return self.async_abort(
                     reason="nothing_fixable",
-                    description_placeholders={"findings": findings_markdown(entries, lang), "link": panel_link(self.device_id)},
+                    description_placeholders={"findings": findings_markdown(entries, lang, self.config), "link": panel_link(self.device_id)},
                 )
             schema: dict[Any, Any] = {}
             if opt_replace:
@@ -103,7 +93,7 @@ class DashboardFixFlow(RepairsFlow):
                 data_schema=vol.Schema(schema),
                 description_placeholders={
                     "dashboard": dashboard_title(hass, self.url_path),
-                    "findings": findings_markdown(entries),
+                    "findings": findings_markdown(entries, lang, self.config),
                     "link": panel_link(self.device_id),
                 },
             )

@@ -411,3 +411,30 @@ def test_theme_unused_only_known_vars():
     info2 = {**info, "check": {"keys": ["ha-x-filter", "intern-filter"], "used": [], "unparsed": {}}, "known_vars": {"ha-x-filter"}}
     msg = [f["message"] for f in analyzer._flatten(analyze_de(cfg, "x", caps, theme=info2)["tree"]) if f["where"] == "theme"]
     assert any("ha-x-filter" in m for m in msg) and not any("intern-filter" in m for m in msg)
+
+
+def test_template_icons():
+    """Symbole aus Vorlagen: alle Zweige, keine mdi:, keine Uhrzeiten oder Adressen."""
+    from custom_components.hapanel.analyzer import template_icons
+
+    cfg = {"views": [{"cards": [
+        {"type": "custom:mushroom-template-card",
+         "icon": "{% if is_state('binary_sensor.tuer', 'on') %}ios:door-open{% else %}ios:door{% endif %}"},
+        {"type": "custom:mushroom-template-card", "icon": "{{ 'phu:ikea-lamp' if now().strftime('%H:%M') > '08:00' else 'mdi:lamp' }}"},
+        {"type": "tile", "icon": "ios:fest", "name": "{{ 'x:y' }}"},
+    ]}]}
+    assert template_icons(cfg) == {"ios:door-open", "ios:door", "phu:ikea-lamp"}
+
+
+def test_findings_markdown_positions():
+    """Gleich benannte Elemente bekommen ihre Lage, einmalige nicht."""
+    from custom_components.hapanel.issues import findings_markdown
+
+    def entry(label, path):
+        return {"node": {"label": label, "level": "partial", "path": path}, "findings": [{"message": "m"}]}
+
+    cfg = {"views": [{"title": "Arbeitszimmer"}, {"path": "klima"}]}
+    md = findings_markdown([entry("Licht", ["views", 0, "sections", 0, "cards", 1]),
+                            entry("Licht", ["views", 1, "sections", 0, "cards", 3]),
+                            entry("Uhr", ["views", 0, "sections", 0, "cards", 0])], "de", cfg)
+    assert "**Licht (Arbeitszimmer, Nr. 2)**" in md and "**Licht (klima, Nr. 4)**" in md and "**Uhr**" in md

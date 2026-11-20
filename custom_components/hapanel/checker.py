@@ -126,10 +126,16 @@ class Checker:
         """Fremdsymbole aller Dashboards (zugewiesene und auswählbare), deren Pfad noch fehlt.
         Alle, damit ein Display nach dem Umschalten auf ein anderes Dashboard sofort die echten Symbole zeigt."""
         used: set[str] = set()
+        from_templates: set[str] = set()
         configs = [res.get("config") for res in self.results.values()] + list(self._dash_configs.values())
         for cfg in configs:
             used |= analyzer.custom_icons(cfg)
             used |= self._entity_icons(cfg)
+            from_templates |= analyzer.template_icons(cfg)
+        # Vorlagen: nur Namen aus Symbolsätzen, die sonst schon vorkommen (feste Symbole, Entitäten, gespeicherte) –
+        # so landen keine Zufallstreffer wie „states:x“ in der Liste
+        sets = {i.split(":", 1)[0] for i in used | set(self.icons)}
+        used |= {i for i in from_templates if i.split(":", 1)[0] in sets}
         return sorted(used - set(self.icons))
 
     async def async_refresh_dashboards(self, url: str | None = None) -> None:
