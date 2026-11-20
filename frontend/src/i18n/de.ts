@@ -27,6 +27,8 @@ export const de: Strings = {
   tab_checklist: "Prüfliste",
   tab_screen: "Echtbild",
   tab_display: "Display",
+  state_online: "verbunden",
+  state_offline: "getrennt",
   grp_view: "Anzeige",
   grp_screen: "Bildschirm",
   grp_brightness: "Helligkeit",

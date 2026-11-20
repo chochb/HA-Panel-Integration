@@ -463,43 +463,43 @@ export class HaPanelChecklist extends LitElement {
 
   static styles = css`
     :host { display: block; max-width: 1000px; }
-    .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; position: sticky; top: 0; z-index: 1;
-      background: var(--primary-background-color); padding: 6px 0; }
-    .meta { opacity: 0.7; font-size: 12px; }
+    .head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; position: sticky; top: 0; z-index: 1;
+      background: var(--ha-card-background, var(--card-background-color, #1c1c1c)); padding: 12px 0; }
+    .meta { color: var(--secondary-text-color); font-size: 15px; }
     .spacer { flex: 1; }
-    .group { margin: 12px 0; }
-    h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+    .group { margin: 16px 0; }
+    h3 { font-size: 17px; font-weight: 500; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
     h3 > span { opacity: 0.85; }
     h3.toggle { cursor: pointer; }
-    .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; margin-bottom: 6px;
-      background: var(--card-background-color, #1c1c1c); border: 1px solid var(--divider-color, #333); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; margin-bottom: 8px;
+      background: var(--secondary-background-color, #2a2a2a); border: 1px solid var(--divider-color, #333); }
     .row.ignored { opacity: 0.55; }
     .txt { flex: 1; min-width: 0; }
-    .lbl { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .message { font-size: 12px; opacity: 0.9; margin-top: 2px; }
-    .hint2 { font-size: 12px; opacity: 0.65; margin-top: 2px; }
+    .lbl { font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .message { font-size: 15px; margin-top: 4px; }
+    .hint2 { font-size: 14px; color: var(--secondary-text-color); margin-top: 4px; }
     .lbl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; white-space: normal; }
     .place { font-weight: 400; opacity: 0.7; }
     .place::after { content: "›"; margin-left: 6px; }
-    .kind { font-size: 11px; font-weight: 400; opacity: 0.6; border: 1px solid var(--divider-color, #444); border-radius: 6px; padding: 0 5px; }
-    .hid { --mdc-icon-size: 16px; opacity: 0.7; }
-    .hidtxt { font-size: 11px; font-weight: 400; opacity: 0.65; cursor: help; display: inline-flex; align-items: center; gap: 2px; }
-    .chip { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap; color: #fff; }
+    .kind { font-size: 13px; font-weight: 400; color: var(--secondary-text-color); border: 1px solid var(--divider-color, #444); border-radius: 6px; padding: 1px 6px; }
+    .hid { --mdc-icon-size: 18px; opacity: 0.7; }
+    .hidtxt { font-size: 13px; font-weight: 400; color: var(--secondary-text-color); cursor: help; display: inline-flex; align-items: center; gap: 2px; }
+    .chip { font-size: 14px; font-weight: 500; padding: 4px 10px; border-radius: 14px; white-space: nowrap; color: #fff; }
     .chip.err { background: var(--error-color, #f44336); }
     .chip.warn { background: var(--warning-color, #ff9800); }
     .chip.info { background: var(--disabled-color, #757575); }
-    .hint { opacity: 0.7; font-size: 13px; padding: 12px 0; }
-    .msg { padding: 8px 10px; border-radius: 8px; margin: 6px 0; cursor: pointer; font-size: 13px; }
+    .hint { color: var(--secondary-text-color); font-size: 16px; padding: 16px 0; }
+    .msg { padding: 12px 14px; border-radius: 10px; margin: 8px 0; cursor: pointer; font-size: 15px; }
     .msg.error { background: rgba(244, 67, 54, 0.18); }
     .msg.ok { background: rgba(76, 175, 80, 0.18); }
     button, select {
-      font: inherit; font-size: 13px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
-      border: 1px solid var(--divider-color, #444); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+      font: inherit; font-size: 15px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
+      border: 1px solid var(--divider-color, #444); border-radius: 10px; padding: 8px 14px; min-height: 40px; cursor: pointer;
     }
     button:disabled { opacity: 0.45; cursor: default; }
     button.primary { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
-    button.small { padding: 4px 8px; font-size: 12px; }
-    label { font-size: 13px; }
+    button.small { padding: 8px 12px; font-size: 15px; }
+    label { font-size: 15px; }
   `;
 }
 

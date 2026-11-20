@@ -573,6 +573,8 @@ var Ce = {
 	tab_checklist: "Checklist",
 	tab_screen: "Live screen",
 	tab_display: "Display",
+	state_online: "connected",
+	state_offline: "disconnected",
 	grp_view: "Display",
 	grp_screen: "Screen",
 	grp_brightness: "Brightness",
@@ -719,6 +721,8 @@ var Ce = {
 	tab_checklist: "Prüfliste",
 	tab_screen: "Echtbild",
 	tab_display: "Display",
+	state_online: "verbunden",
+	state_offline: "getrennt",
 	grp_view: "Anzeige",
 	grp_screen: "Bildschirm",
 	grp_brightness: "Helligkeit",
@@ -1198,43 +1202,43 @@ q = ze, q.properties = {
 	_cfg: { state: !0 }
 }, q.styles = o`
     :host { display: block; max-width: 1000px; }
-    .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; position: sticky; top: 0; z-index: 1;
-      background: var(--primary-background-color); padding: 6px 0; }
-    .meta { opacity: 0.7; font-size: 12px; }
+    .head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; position: sticky; top: 0; z-index: 1;
+      background: var(--ha-card-background, var(--card-background-color, #1c1c1c)); padding: 12px 0; }
+    .meta { color: var(--secondary-text-color); font-size: 15px; }
     .spacer { flex: 1; }
-    .group { margin: 12px 0; }
-    h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+    .group { margin: 16px 0; }
+    h3 { font-size: 17px; font-weight: 500; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
     h3 > span { opacity: 0.85; }
     h3.toggle { cursor: pointer; }
-    .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; margin-bottom: 6px;
-      background: var(--card-background-color, #1c1c1c); border: 1px solid var(--divider-color, #333); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; margin-bottom: 8px;
+      background: var(--secondary-background-color, #2a2a2a); border: 1px solid var(--divider-color, #333); }
     .row.ignored { opacity: 0.55; }
     .txt { flex: 1; min-width: 0; }
-    .lbl { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .message { font-size: 12px; opacity: 0.9; margin-top: 2px; }
-    .hint2 { font-size: 12px; opacity: 0.65; margin-top: 2px; }
+    .lbl { font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .message { font-size: 15px; margin-top: 4px; }
+    .hint2 { font-size: 14px; color: var(--secondary-text-color); margin-top: 4px; }
     .lbl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; white-space: normal; }
     .place { font-weight: 400; opacity: 0.7; }
     .place::after { content: "›"; margin-left: 6px; }
-    .kind { font-size: 11px; font-weight: 400; opacity: 0.6; border: 1px solid var(--divider-color, #444); border-radius: 6px; padding: 0 5px; }
-    .hid { --mdc-icon-size: 16px; opacity: 0.7; }
-    .hidtxt { font-size: 11px; font-weight: 400; opacity: 0.65; cursor: help; display: inline-flex; align-items: center; gap: 2px; }
-    .chip { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap; color: #fff; }
+    .kind { font-size: 13px; font-weight: 400; color: var(--secondary-text-color); border: 1px solid var(--divider-color, #444); border-radius: 6px; padding: 1px 6px; }
+    .hid { --mdc-icon-size: 18px; opacity: 0.7; }
+    .hidtxt { font-size: 13px; font-weight: 400; color: var(--secondary-text-color); cursor: help; display: inline-flex; align-items: center; gap: 2px; }
+    .chip { font-size: 14px; font-weight: 500; padding: 4px 10px; border-radius: 14px; white-space: nowrap; color: #fff; }
     .chip.err { background: var(--error-color, #f44336); }
     .chip.warn { background: var(--warning-color, #ff9800); }
     .chip.info { background: var(--disabled-color, #757575); }
-    .hint { opacity: 0.7; font-size: 13px; padding: 12px 0; }
-    .msg { padding: 8px 10px; border-radius: 8px; margin: 6px 0; cursor: pointer; font-size: 13px; }
+    .hint { color: var(--secondary-text-color); font-size: 16px; padding: 16px 0; }
+    .msg { padding: 12px 14px; border-radius: 10px; margin: 8px 0; cursor: pointer; font-size: 15px; }
     .msg.error { background: rgba(244, 67, 54, 0.18); }
     .msg.ok { background: rgba(76, 175, 80, 0.18); }
     button, select {
-      font: inherit; font-size: 13px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
-      border: 1px solid var(--divider-color, #444); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+      font: inherit; font-size: 15px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
+      border: 1px solid var(--divider-color, #444); border-radius: 10px; padding: 8px 14px; min-height: 40px; cursor: pointer;
     }
     button:disabled { opacity: 0.45; cursor: default; }
     button.primary { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
-    button.small { padding: 4px 8px; font-size: 12px; }
-    label { font-size: 13px; }
+    button.small { padding: 8px 12px; font-size: 15px; }
+    label { font-size: 15px; }
   `, customElements.get("hapanel-checklist") || customElements.define("hapanel-checklist", ze);
 // src/hapanel-builder.ts
 var X;
@@ -1616,7 +1620,7 @@ var $ = class extends H {
 		}
 	}
 	_size(e) {
-		let t = e.density || 1.5, n = Math.round(e.width / t), r = Math.round(e.height / t), i = Math.min(1, (window.innerHeight - 170) / r);
+		let t = e.density || 1.5, n = Math.round(e.width / t), r = Math.round(e.height / t), i = Math.min(1, (window.innerHeight - 290) / r);
 		return {
 			w: n,
 			h: r,
@@ -1638,41 +1642,45 @@ var $ = class extends H {
         </div>` : P}`;
 	}
 	render() {
-		let e = this._t, t = this._dev(), n = t ? this._size(t) : void 0;
+		let e = this._t, t = this._dev(), n = t ? this._size(t) : void 0, r = (e, t, n) => M`<button class=${this._side === e ? "on" : ""} @click=${n}>${t}</button>`;
 		return M`
-      <div class="toolbar">
-        ${this.narrow ? M`<button class="menu" title=${e("menu")} @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", {
+      <header class="card head">
+        ${this.narrow ? M`<button class="icon" title=${e("menu")} @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", {
 			bubbles: !0,
 			composed: !0
 		}))}>☰</button>` : P}
         <h1>${e("title")}</h1>
-        <select @change=${(e) => this._select(e.target.value)}>
-          ${this._devices.map((e) => M`<option value=${e.device_id} ?selected=${e.device_id === this._deviceId}>${e.online ? "●" : "○"} ${e.name.split(" · ")[0]}</option>`)}
+        <select class="dev" @change=${(e) => this._select(e.target.value)}>
+          ${this._devices.map((e) => M`<option value=${e.device_id} ?selected=${e.device_id === this._deviceId}>${e.name.split(" · ")[0]}</option>`)}
         </select>
-        ${t ? M`<span class="meta">${this._dash(t) || e("no_dashboard")} · ${e("app_version", { version: t.app_version })}</span>` : P}
+        ${t ? M`<span class="chip ${t.online ? "ok" : "off"}">${e(t.online ? "state_online" : "state_offline")}</span>
+              <span class="meta">${this._dash(t) || e("no_dashboard")} · ${e("app_version", { version: t.app_version })}</span>` : P}
         <span class="spacer"></span>
-        ${t ? M`<label><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> ${e("sync")}</label>
-              ${this._side === "shot" ? M`<button ?disabled=${!t || this._busy} @click=${() => this._takeShot()}>${e(this._busy ? "screenshot_busy" : "screenshot")}</button>` : P}` : P}
-      </div>
+        ${t ? M`<label class="switch"><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> ${e("sync")}</label>` : P}
+      </header>
       ${this._err ? M`<div class="msg" @click=${() => this._err = void 0}>${this._err}</div>` : P}
-      ${t ? this._dash(t) ? M`${this._renderNav()}<div class="pair">
-              <div class="col">
-                <div class="cap">
-                  ${e("ha_dashboard")}
-                  ${this._outside ? M`<button class="back" @click=${() => this._home()}>${e("back")}</button>` : P}
+      ${t ? this._dash(t) ? M`<div class="pair">
+              <section class="card col">
+                <div class="card-head">
+                  <h2>${e("ha_dashboard")}</h2>
+                  <span class="spacer"></span>
+                  ${this._outside ? M`<button class="primary" @click=${() => this._home()}>${e("back")}</button>` : P}
                 </div>
+                ${this._renderNav()}
                 <div class="box" style="width:${n.w * n.s}px;height:${n.h * n.s}px">
                   <iframe src=${this._src} style="width:${n.w}px;height:${n.h}px;transform:scale(${n.s})" title=${e("ha_dashboard")}></iframe>
                 </div>
-              </div>
-              <div class="col side">
-                <div class="cap">
-                  <span class="tabs">
-                    <button class=${this._side === "check" ? "on" : ""} @click=${() => this._side = "check"}>${e("tab_checklist")}</button>
-                    <button class=${this._side === "shot" ? "on" : ""} @click=${() => this._showShot()}>${e("tab_screen")}</button>
-                    <button class=${this._side === "display" ? "on" : ""} @click=${() => this._side = "display"}>${e("tab_display")}</button>
+              </section>
+              <section class="card col side">
+                <div class="card-head">
+                  <span class="seg">
+                    ${r("check", e("tab_checklist"), () => this._side = "check")}
+                    ${r("shot", e("tab_screen"), () => this._showShot())}
+                    ${r("display", e("tab_display"), () => this._side = "display")}
                   </span>
-                  ${this._side === "shot" && this._shot ? M`<span class="age">${new Date(this._shot.at).toLocaleTimeString(e.lang)}</span>` : P}
+                  <span class="spacer"></span>
+                  ${this._side === "shot" ? M`${this._shot ? M`<span class="meta">${new Date(this._shot.at).toLocaleTimeString(e.lang)}</span>` : P}
+                        <button ?disabled=${this._busy} @click=${() => this._takeShot()}>${e(this._busy ? "screenshot_busy" : "screenshot")}</button>` : P}
                 </div>
                 ${this._side === "check" ? M`<div class="list" style="height:${n.h * n.s}px">
                       <hapanel-checklist
@@ -1681,10 +1689,10 @@ var $ = class extends H {
                         @open-editor=${(e) => this._openEditor(e.detail.view, e.detail.path)}
                       ></hapanel-checklist>
                     </div>` : this._side === "display" ? M`<div class="list disp" style="height:${n.h * n.s}px">${this._renderDisplay(t)}</div>` : M`<div class="box shot" style="width:${n.w * n.s}px;height:${n.h * n.s}px">
-                      ${this._shot ? M`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt=${e("screenshot_alt")} />` : M`<div class="hint">${e("no_screenshot")}</div>`}
-                    </div>`}
-              </div>
-            </div>` : M`<div class="hint">${e("no_assigned")}</div><div class="list disp">${this._renderDisplay(t)}</div>` : M`<div class="hint">${e("no_device")}</div>`}
+                        ${this._shot ? M`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt=${e("screenshot_alt")} />` : M`<div class="hint">${e("no_screenshot")}</div>`}
+                      </div>`}
+              </section>
+            </div>` : M`<div class="card hint">${e("no_assigned")}</div><section class="card"><div class="disp">${this._renderDisplay(t)}</div></section>` : M`<div class="card hint">${e("no_device")}</div>`}
     `;
 	}
 };
@@ -1706,44 +1714,57 @@ X = $, X.properties = {
 	_side: { state: !0 }
 }, X.styles = o`
     :host {
-      display: block; min-height: 100vh; box-sizing: border-box; padding: 0 16px 16px;
+      display: block; min-height: 100vh; box-sizing: border-box; padding: 16px;
       background: var(--primary-background-color); color: var(--primary-text-color);
-      font-family: var(--ha-font-family-body, Roboto, sans-serif);
+      font-family: var(--ha-font-family-body, Roboto, sans-serif); font-size: 16px; line-height: 1.4;
     }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; height: auto; min-height: var(--header-height, 56px); }
-    h1 { font-size: 20px; font-weight: 400; margin: 0 8px 0 0; }
-    .meta { opacity: 0.75; font-size: 13px; }
+    .card {
+      background: var(--ha-card-background, var(--card-background-color, #1c1c1c));
+      border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color, #333));
+      border-radius: var(--ha-card-border-radius, 12px); padding: 16px; box-sizing: border-box; margin-bottom: 16px;
+    }
+    .head { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+    h1 { font-size: 24px; font-weight: 400; margin: 0 8px 0 0; }
+    h2 { font-size: 18px; font-weight: 500; margin: 0; }
+    .meta { color: var(--secondary-text-color); font-size: 15px; }
     .spacer { flex: 1; }
-    .pair { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
-    .cap { display: flex; gap: 10px; align-items: center; font-size: 13px; opacity: 0.85; margin-bottom: 6px; min-height: 30px; }
-    .age { opacity: 0.7; }
-    .side { flex: 1; min-width: 340px; }
-    .side .tabs { margin-left: 0; }
-    .list { overflow: auto; border-radius: 12px; border: 1px solid var(--divider-color, #444); padding: 0 12px; box-sizing: border-box; }
-    .box { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--divider-color, #444); background: #000; }
+    .chip { font-size: 14px; font-weight: 500; padding: 4px 12px; border-radius: 16px; }
+    .chip.ok { background: rgba(76, 175, 80, 0.2); color: var(--success-color, #4caf50); }
+    .chip.off { background: rgba(158, 158, 158, 0.2); color: var(--secondary-text-color); }
+    .pair { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .col { margin-bottom: 0; }
+    .side { flex: 1; min-width: 380px; }
+    .card-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; min-height: 40px; }
+    .list { overflow: auto; border-radius: 10px; border: 1px solid var(--divider-color, #444); padding: 0 16px; box-sizing: border-box; }
+    .box { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid var(--divider-color, #444); background: #000; }
     iframe { border: 0; transform-origin: 0 0; display: block; background: var(--primary-background-color); }
     .shot img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; }
     .shot img.busy { opacity: 0.6; }
-    .hint { opacity: 0.7; font-size: 13px; padding: 12px; }
-    .msg { padding: 8px 10px; border-radius: 8px; margin: 6px 0; background: rgba(244, 67, 54, 0.18); cursor: pointer; font-size: 13px; }
-    .nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; align-items: center; }
-    .nav button { padding: 4px 10px; font-size: 12px; }
-    .nav button.on { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
-    .nav button.sub { font-style: italic; }
-    .nav .lbl { font-size: 12px; opacity: 0.7; }
-    .tabs { display: inline-flex; gap: 4px; margin-left: 8px; }
-    .tabs button.on { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
-    button, select {
-      font: inherit; font-size: 13px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
-      border: 1px solid var(--divider-color, #444); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+    .hint { color: var(--secondary-text-color); font-size: 16px; padding: 16px; }
+    .msg { padding: 12px 16px; border-radius: 10px; margin: 0 0 16px; background: rgba(244, 67, 54, 0.18); cursor: pointer; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; align-items: center; }
+    .nav button.on, .seg button.on, button.primary {
+      background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent;
     }
+    .nav button.sub { font-style: italic; }
+    .nav .lbl { color: var(--secondary-text-color); font-size: 15px; }
+    .seg { display: inline-flex; border: 1px solid var(--divider-color, #444); border-radius: 10px; overflow: hidden; }
+    .seg button { border: 0; border-radius: 0; min-width: 110px; }
+    .seg button + button { border-left: 1px solid var(--divider-color, #444); }
+    button, select {
+      font: inherit; font-size: 15px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
+      border: 1px solid var(--divider-color, #444); border-radius: 10px; padding: 8px 16px; min-height: 40px; cursor: pointer;
+    }
+    select.dev { font-size: 17px; min-width: 220px; }
+    button.icon { min-width: 40px; padding: 8px; }
     button:disabled { opacity: 0.45; cursor: default; }
-    button.back { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
-    label { font-size: 13px; }
-    label.theme { display: inline-flex; gap: 6px; align-items: center; }
-    .warn { color: var(--warning-color, #ffa600); opacity: 1; }
-    .disp { padding: 12px; }
-    .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 10px; }
-    .cards { display: flex; flex-direction: column; gap: 12px; }
+    label { font-size: 15px; }
+    label.switch { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+    label.switch input { width: 20px; height: 20px; }
+    label.theme { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .warn { color: var(--warning-color, #ffa600); }
+    .disp { padding: 16px; }
+    .drow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 16px; margin-bottom: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; align-items: start; }
   `, customElements.get("hapanel-builder") || customElements.define("hapanel-builder", $);
 export { $ as HaPanelCompare };

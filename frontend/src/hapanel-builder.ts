@@ -588,7 +588,7 @@ export class HaPanelCompare extends LitElement {
     const den = dev.density || 1.5;
     const w = Math.round(dev.width / den);
     const h = Math.round(dev.height / den);
-    const s = Math.min(1, (window.innerHeight - 170) / h);
+    const s = Math.min(1, (window.innerHeight - 290) / h);
     return { w, h, s: Math.max(0.4, Math.round(s * 1000) / 1000) };
   }
 
@@ -617,47 +617,55 @@ export class HaPanelCompare extends LitElement {
     const t = this._t;
     const dev = this._dev();
     const f = dev ? this._size(dev) : undefined;
+    const side = (key: "check" | "shot" | "display", label: string, go: () => void) =>
+      html`<button class=${this._side === key ? "on" : ""} @click=${go}>${label}</button>`;
     return html`
-      <div class="toolbar">
+      <header class="card head">
         ${this.narrow
-          ? html`<button class="menu" title=${t("menu")} @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true }))}>☰</button>`
+          ? html`<button class="icon" title=${t("menu")} @click=${() => this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true }))}>☰</button>`
           : nothing}
         <h1>${t("title")}</h1>
-        <select @change=${(e: Event) => this._select((e.target as HTMLSelectElement).value)}>
-          ${this._devices.map((d) => html`<option value=${d.device_id} ?selected=${d.device_id === this._deviceId}>${d.online ? "●" : "○"} ${d.name.split(" · ")[0]}</option>`)}
+        <select class="dev" @change=${(e: Event) => this._select((e.target as HTMLSelectElement).value)}>
+          ${this._devices.map((d) => html`<option value=${d.device_id} ?selected=${d.device_id === this._deviceId}>${d.name.split(" · ")[0]}</option>`)}
         </select>
-        ${dev ? html`<span class="meta">${this._dash(dev) || t("no_dashboard")} · ${t("app_version", { version: dev.app_version })}</span>` : nothing}
+        ${dev
+          ? html`<span class="chip ${dev.online ? "ok" : "off"}">${t(dev.online ? "state_online" : "state_offline")}</span>
+              <span class="meta">${this._dash(dev) || t("no_dashboard")} · ${t("app_version", { version: dev.app_version })}</span>`
+          : nothing}
         <span class="spacer"></span>
         ${dev
-          ? html`<label><input type="checkbox" .checked=${this._sync} @change=${(e: Event) => (this._sync = (e.target as HTMLInputElement).checked)} /> ${t("sync")}</label>
-              ${this._side === "shot"
-                ? html`<button ?disabled=${!dev || this._busy} @click=${() => this._takeShot()}>${t(this._busy ? "screenshot_busy" : "screenshot")}</button>`
-                : nothing}`
+          ? html`<label class="switch"><input type="checkbox" .checked=${this._sync} @change=${(e: Event) => (this._sync = (e.target as HTMLInputElement).checked)} /> ${t("sync")}</label>`
           : nothing}
-      </div>
+      </header>
       ${this._err ? html`<div class="msg" @click=${() => (this._err = undefined)}>${this._err}</div>` : nothing}
       ${!dev
-        ? html`<div class="hint">${t("no_device")}</div>`
+        ? html`<div class="card hint">${t("no_device")}</div>`
         : !this._dash(dev)
-          ? html`<div class="hint">${t("no_assigned")}</div><div class="list disp">${this._renderDisplay(dev)}</div>`
-          : html`${this._renderNav()}<div class="pair">
-              <div class="col">
-                <div class="cap">
-                  ${t("ha_dashboard")}
-                  ${this._outside ? html`<button class="back" @click=${() => this._home()}>${t("back")}</button>` : nothing}
+          ? html`<div class="card hint">${t("no_assigned")}</div><section class="card"><div class="disp">${this._renderDisplay(dev)}</div></section>`
+          : html`<div class="pair">
+              <section class="card col">
+                <div class="card-head">
+                  <h2>${t("ha_dashboard")}</h2>
+                  <span class="spacer"></span>
+                  ${this._outside ? html`<button class="primary" @click=${() => this._home()}>${t("back")}</button>` : nothing}
                 </div>
+                ${this._renderNav()}
                 <div class="box" style="width:${f!.w * f!.s}px;height:${f!.h * f!.s}px">
                   <iframe src=${this._src} style="width:${f!.w}px;height:${f!.h}px;transform:scale(${f!.s})" title=${t("ha_dashboard")}></iframe>
                 </div>
-              </div>
-              <div class="col side">
-                <div class="cap">
-                  <span class="tabs">
-                    <button class=${this._side === "check" ? "on" : ""} @click=${() => (this._side = "check")}>${t("tab_checklist")}</button>
-                    <button class=${this._side === "shot" ? "on" : ""} @click=${() => this._showShot()}>${t("tab_screen")}</button>
-                    <button class=${this._side === "display" ? "on" : ""} @click=${() => (this._side = "display")}>${t("tab_display")}</button>
+              </section>
+              <section class="card col side">
+                <div class="card-head">
+                  <span class="seg">
+                    ${side("check", t("tab_checklist"), () => (this._side = "check"))}
+                    ${side("shot", t("tab_screen"), () => this._showShot())}
+                    ${side("display", t("tab_display"), () => (this._side = "display"))}
                   </span>
-                  ${this._side === "shot" && this._shot ? html`<span class="age">${new Date(this._shot.at).toLocaleTimeString(t.lang)}</span>` : nothing}
+                  <span class="spacer"></span>
+                  ${this._side === "shot"
+                    ? html`${this._shot ? html`<span class="meta">${new Date(this._shot.at).toLocaleTimeString(t.lang)}</span>` : nothing}
+                        <button ?disabled=${this._busy} @click=${() => this._takeShot()}>${t(this._busy ? "screenshot_busy" : "screenshot")}</button>`
+                    : nothing}
                 </div>
                 ${this._side === "check"
                   ? html`<div class="list" style="height:${f!.h * f!.s}px">
@@ -668,56 +676,70 @@ export class HaPanelCompare extends LitElement {
                       ></hapanel-checklist>
                     </div>`
                   : this._side === "display"
-                  ? html`<div class="list disp" style="height:${f!.h * f!.s}px">${this._renderDisplay(dev)}</div>`
-                  : html`<div class="box shot" style="width:${f!.w * f!.s}px;height:${f!.h * f!.s}px">
-                      ${this._shot ? html`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt=${t("screenshot_alt")} />` : html`<div class="hint">${t("no_screenshot")}</div>`}
-                    </div>`}
-              </div>
+                    ? html`<div class="list disp" style="height:${f!.h * f!.s}px">${this._renderDisplay(dev)}</div>`
+                    : html`<div class="box shot" style="width:${f!.w * f!.s}px;height:${f!.h * f!.s}px">
+                        ${this._shot ? html`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt=${t("screenshot_alt")} />` : html`<div class="hint">${t("no_screenshot")}</div>`}
+                      </div>`}
+              </section>
             </div>`}
     `;
   }
 
+  /* Maße nach HA: Grundschrift 16 px, Bedienelemente mindestens 40 px hoch, Abstände 8/16 px, Karten wie ha-card. */
   static styles = css`
     :host {
-      display: block; min-height: 100vh; box-sizing: border-box; padding: 0 16px 16px;
+      display: block; min-height: 100vh; box-sizing: border-box; padding: 16px;
       background: var(--primary-background-color); color: var(--primary-text-color);
-      font-family: var(--ha-font-family-body, Roboto, sans-serif);
+      font-family: var(--ha-font-family-body, Roboto, sans-serif); font-size: 16px; line-height: 1.4;
     }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; height: auto; min-height: var(--header-height, 56px); }
-    h1 { font-size: 20px; font-weight: 400; margin: 0 8px 0 0; }
-    .meta { opacity: 0.75; font-size: 13px; }
+    .card {
+      background: var(--ha-card-background, var(--card-background-color, #1c1c1c));
+      border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color, #333));
+      border-radius: var(--ha-card-border-radius, 12px); padding: 16px; box-sizing: border-box; margin-bottom: 16px;
+    }
+    .head { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+    h1 { font-size: 24px; font-weight: 400; margin: 0 8px 0 0; }
+    h2 { font-size: 18px; font-weight: 500; margin: 0; }
+    .meta { color: var(--secondary-text-color); font-size: 15px; }
     .spacer { flex: 1; }
-    .pair { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
-    .cap { display: flex; gap: 10px; align-items: center; font-size: 13px; opacity: 0.85; margin-bottom: 6px; min-height: 30px; }
-    .age { opacity: 0.7; }
-    .side { flex: 1; min-width: 340px; }
-    .side .tabs { margin-left: 0; }
-    .list { overflow: auto; border-radius: 12px; border: 1px solid var(--divider-color, #444); padding: 0 12px; box-sizing: border-box; }
-    .box { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--divider-color, #444); background: #000; }
+    .chip { font-size: 14px; font-weight: 500; padding: 4px 12px; border-radius: 16px; }
+    .chip.ok { background: rgba(76, 175, 80, 0.2); color: var(--success-color, #4caf50); }
+    .chip.off { background: rgba(158, 158, 158, 0.2); color: var(--secondary-text-color); }
+    .pair { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .col { margin-bottom: 0; }
+    .side { flex: 1; min-width: 380px; }
+    .card-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; min-height: 40px; }
+    .list { overflow: auto; border-radius: 10px; border: 1px solid var(--divider-color, #444); padding: 0 16px; box-sizing: border-box; }
+    .box { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid var(--divider-color, #444); background: #000; }
     iframe { border: 0; transform-origin: 0 0; display: block; background: var(--primary-background-color); }
     .shot img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; }
     .shot img.busy { opacity: 0.6; }
-    .hint { opacity: 0.7; font-size: 13px; padding: 12px; }
-    .msg { padding: 8px 10px; border-radius: 8px; margin: 6px 0; background: rgba(244, 67, 54, 0.18); cursor: pointer; font-size: 13px; }
-    .nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; align-items: center; }
-    .nav button { padding: 4px 10px; font-size: 12px; }
-    .nav button.on { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
-    .nav button.sub { font-style: italic; }
-    .nav .lbl { font-size: 12px; opacity: 0.7; }
-    .tabs { display: inline-flex; gap: 4px; margin-left: 8px; }
-    .tabs button.on { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
-    button, select {
-      font: inherit; font-size: 13px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
-      border: 1px solid var(--divider-color, #444); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+    .hint { color: var(--secondary-text-color); font-size: 16px; padding: 16px; }
+    .msg { padding: 12px 16px; border-radius: 10px; margin: 0 0 16px; background: rgba(244, 67, 54, 0.18); cursor: pointer; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; align-items: center; }
+    .nav button.on, .seg button.on, button.primary {
+      background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent;
     }
+    .nav button.sub { font-style: italic; }
+    .nav .lbl { color: var(--secondary-text-color); font-size: 15px; }
+    .seg { display: inline-flex; border: 1px solid var(--divider-color, #444); border-radius: 10px; overflow: hidden; }
+    .seg button { border: 0; border-radius: 0; min-width: 110px; }
+    .seg button + button { border-left: 1px solid var(--divider-color, #444); }
+    button, select {
+      font: inherit; font-size: 15px; color: inherit; background: var(--secondary-background-color, #2a2a2a);
+      border: 1px solid var(--divider-color, #444); border-radius: 10px; padding: 8px 16px; min-height: 40px; cursor: pointer;
+    }
+    select.dev { font-size: 17px; min-width: 220px; }
+    button.icon { min-width: 40px; padding: 8px; }
     button:disabled { opacity: 0.45; cursor: default; }
-    button.back { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); border-color: transparent; }
-    label { font-size: 13px; }
-    label.theme { display: inline-flex; gap: 6px; align-items: center; }
-    .warn { color: var(--warning-color, #ffa600); opacity: 1; }
-    .disp { padding: 12px; }
-    .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 10px; }
-    .cards { display: flex; flex-direction: column; gap: 12px; }
+    label { font-size: 15px; }
+    label.switch { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+    label.switch input { width: 20px; height: 20px; }
+    label.theme { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .warn { color: var(--warning-color, #ffa600); }
+    .disp { padding: 16px; }
+    .drow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 16px; margin-bottom: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; align-items: start; }
   `;
 }
 

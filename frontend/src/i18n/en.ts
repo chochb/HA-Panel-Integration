@@ -31,6 +31,8 @@ export const en = {
   tab_checklist: "Checklist",
   tab_screen: "Live screen",
   tab_display: "Display",
+  state_online: "connected",
+  state_offline: "disconnected",
   grp_view: "Display",
   grp_screen: "Screen",
   grp_brightness: "Brightness",
