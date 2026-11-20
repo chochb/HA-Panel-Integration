@@ -26,6 +26,15 @@ def _auto_custom(enable_custom_integrations):
     yield
 
 
+@pytest.fixture(autouse=True)
+def _no_approval(monkeypatch):
+    """Diese Tests prüfen die Funktionen hinter der Anmeldung; Freigabe und Schlüssel prüft test_approval.py."""
+    from custom_components.hapanel import devices
+
+    monkeypatch.setattr(devices.DeviceHub, "authorize", lambda self, dev_id, key: ("ok", None))
+    yield
+
+
 async def _setup(hass: HomeAssistant):
     assert await async_setup_component(hass, "http", {})
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})

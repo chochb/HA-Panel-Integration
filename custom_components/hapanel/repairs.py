@@ -33,6 +33,8 @@ def _position(config: dict[str, Any], path: list, lang: str | None) -> str:
 
 
 async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[str, Any] | None) -> RepairsFlow:
+    if issue_id.startswith("pending_"):
+        return ApprovalFixFlow(issue_id, (data or {}).get("device_id", ""))
     if issue_id.startswith("elevate_"):
         return ElevateFixFlow(issue_id, (data or {}).get("device_id", ""))
     return DashboardFixFlow(issue_id, (data or {}).get("url_path", ""), (data or {}).get("device_id"))
@@ -151,4 +153,35 @@ class ElevateFixFlow(RepairsFlow):
         # neu prüfen: Meldung verschwindet, sobald die ShellyElevate-Integration den neuen Stand hat
         hub.elevate.pop(self.device_id, None)
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, self.device_id)
+        return self.async_create_entry(data={})
+
+
+class ApprovalFixFlow(RepairsFlow):
+    """Vorgemerkte Anmeldung eines Displays freigeben oder ablehnen (approval.py)."""
+
+    def __init__(self, issue_id: str, device_id: str) -> None:
+        self.issue_id = issue_id
+        self.device_id = device_id
+
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        from .devices import get_hub
+
+        if self.device_id not in get_hub(self.hass).pending:
+            return self.async_abort(reason="missing")
+        issue = ir.async_get(self.hass).async_get_issue(DOMAIN, self.issue_id)
+        ph = dict(issue.translation_placeholders or {}) if issue else {}
+        return self.async_show_menu(step_id="init", menu_options=["approve", "reject"], description_placeholders=ph)
+
+    async def async_step_approve(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        from .devices import get_hub
+
+        if not await get_hub(self.hass).async_approve(self.device_id):
+            return self.async_abort(reason="missing")
+        return self.async_create_entry(data={})
+
+    async def async_step_reject(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        from .devices import get_hub
+
+        if not get_hub(self.hass).reject(self.device_id):
+            return self.async_abort(reason="missing")
         return self.async_create_entry(data={})

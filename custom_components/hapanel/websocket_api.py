@@ -17,7 +17,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from . import analyzer
+from . import analyzer, approval
 from .devices import DeviceError, get_hub
 from .i18n import lang_of, text
 from .const import DOMAIN, BACKUPS_PER_DASHBOARD, DATA_CAPS, DATA_STORE, STORAGE_KEY, STORAGE_VERSION
@@ -168,8 +168,8 @@ async def ws_backup_get(hass: HomeAssistant, connection: websocket_api.ActiveCon
 
 
 # --- Geräte (Displays) ---------------------------------------------------------------
-# Die Gerätebefehle sind bewusst ohne require_admin: das Display meldet sich mit seinem
-# eigenen (Nicht-Admin-)Benutzer. Absicherung folgt mit der Vollintegration.
+# Die Gerätebefehle sind ohne require_admin: das Display meldet sich mit einem eigenen (Nicht-Admin-)Benutzer an.
+# Abgesichert über Freigabe und Schlüssel je Display (approval.py, ab 0.15.0).
 
 
 @websocket_api.websocket_command(
@@ -190,6 +190,8 @@ async def ws_backup_get(hass: HomeAssistant, connection: websocket_api.ActiveCon
         # ab App 0.95: {ip, mac} für die Zuordnung zu ShellyElevate; Funktionen, die die App selbst übernimmt
         vol.Optional("network"): {vol.Optional("ip"): str, vol.Optional("mac"): str},
         vol.Optional("takes_over"): [str],
+        # ab App 1.04: Schlüssel des Displays ("" = noch keiner); fehlt das Feld, ist die App älter (approval.py)
+        vol.Optional("key"): str,
     }
 )
 @websocket_api.async_response
@@ -210,6 +212,27 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     def send(payload: dict[str, Any]) -> None:
         connection.send_message(websocket_api.event_message(msg_id, payload))
 
+    # Freigabe und Schlüssel (approval.py): alle Displays nutzen denselben HA-Benutzer
+    await hub.async_load()
+    dev_id = info["device_id"]
+    status, new_key = hub.authorize(dev_id, msg.get("key"))
+    if status == approval.REJECTED:
+        _error(connection, msg_id, websocket_api.ERR_UNAUTHORIZED, "device_rejected", "Display was rejected")
+        return
+    if status == approval.TOO_OLD:
+        _error(connection, msg_id, websocket_api.ERR_NOT_SUPPORTED, "device_app_too_old", "New displays need HA Panel 1.04 or later")
+        return
+    if status in (approval.PENDING, approval.DENIED):
+        hub.add_pending(dev_id, info, send, status)
+
+        @callback
+        def unsub_pending() -> None:
+            hub.drop_pending(dev_id, send)
+
+        connection.subscriptions[msg_id] = unsub_pending
+        connection.send_result(msg_id, {"pending": True, "reason": "new" if status == approval.PENDING else "key"})
+        return
+
     await hub.async_connected(info, send)
 
     @callback
@@ -219,8 +242,11 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     connection.subscriptions[msg_id] = unsub
     # Schalter „Dunkelmodus“ gleich mitgeben; Änderungen kommen danach als Auftrag set_night
     dev = hub.devices.get(info["device_id"], {})
-    connection.send_result(msg_id, {"night": bool(dev.get("night", False)), "debug": bool(dev.get("debug", False)),
-                                    "screen": dev.get("screen") or {}})
+    result: dict[str, Any] = {"night": bool(dev.get("night", False)), "debug": bool(dev.get("debug", False)),
+                              "screen": dev.get("screen") or {}}
+    if new_key:
+        result["key"] = new_key
+    connection.send_result(msg_id, result)
 
 
 @websocket_api.websocket_command(

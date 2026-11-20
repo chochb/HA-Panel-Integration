@@ -134,6 +134,42 @@
     "elevate_unreadable": {
       "title": "Wanddisplay {display}: ShellyElevate-Einstellungen nicht lesbar",
       "description": "Das ShellyElevate-Gerät „{entry}“ wurde gefunden, seine Einstellungen sind aber nicht lesbar (nicht verbunden oder die ShellyElevate-Integration hat ihren Aufbau geändert). Ob ShellyElevate HA Panel behindert, ist offen."
+    },
+    "device_new": {
+      "title": "Neues Wanddisplay möchte sich verbinden: {display}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Wanddisplay {display} freigeben?",
+            "description": "Ein Display hat sich bei HA Panel angemeldet und wartet auf Freigabe. Bis dahin bekommt es kein Gerät, keine Entitäten und keine Aufträge.\n\n- Modell: {model}\n- IP: {ip}\n- MAC: {mac}\n- HA-Benutzer: {user}\n- App: {app_version}\n- Gerätekennung: {device_id}\n\nNur Displays freigeben, die du selbst eingerichtet hast.",
+            "menu_options": {
+              "approve": "Freigeben",
+              "reject": "Ablehnen (bis zum Neustart von Home Assistant)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "Das Display wartet nicht mehr auf Freigabe (getrennt oder schon erledigt)."
+        }
+      }
+    },
+    "device_key": {
+      "title": "Wanddisplay {display}: Anmeldung ohne gültigen Schlüssel",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Anmeldung für {display} ohne gültigen Schlüssel",
+            "description": "Eine Anmeldung nutzte die Kennung des bekannten Displays „{display}“, aber nicht dessen Schlüssel. Ein verbundenes Display bleibt verbunden.\n\n- Modell: {model}\n- IP: {ip}\n- MAC: {mac}\n- HA-Benutzer: {user}\n- App: {app_version}\n\nDas passiert, wenn die App-Daten gelöscht oder die App neu installiert wurde. Nur freigeben, wenn es dein Display ist: Es bekommt einen neuen Schlüssel, der alte wird ungültig.",
+            "menu_options": {
+              "approve": "Mit neuem Schlüssel freigeben",
+              "reject": "Ablehnen (bis zum Neustart von Home Assistant)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "Die Anmeldung wartet nicht mehr (getrennt oder schon erledigt)."
+        }
+      }
     }
   },
   "exceptions": {
@@ -184,6 +220,12 @@
     },
     "app_theme_failed": {
       "message": "Display konnte das Theme nicht speichern: {detail}"
+    },
+    "device_rejected": {
+      "message": "Das Display wurde abgelehnt"
+    },
+    "device_app_too_old": {
+      "message": "Neue Displays brauchen HA Panel 1.04 oder neuer"
     }
   }
 }

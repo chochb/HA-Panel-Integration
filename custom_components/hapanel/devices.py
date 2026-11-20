@@ -58,6 +58,11 @@ class DeviceHub:
         # Ergebnis der ShellyElevate-Gegenprüfung je Display (elevate.check)
         self.elevate: dict[str, dict[str, Any]] = {}
         self._pending: dict[str, asyncio.Future] = {}
+        # Freigabe (approval.py): SHA-256 der Schlüssel je Display (gespeichert), vorgemerkte Anmeldungen und
+        # abgelehnte Kennungen (nur im Speicher, bis HA-Neustart)
+        self.keys: dict[str, str] = {}
+        self.pending: dict[str, dict[str, Any]] = {}
+        self.rejected: set[str] = set()
         self._loaded = False
 
     async def async_load(self) -> None:
@@ -65,10 +70,69 @@ class DeviceHub:
             return
         data = await self._store.async_load() or {}
         self.devices = data.get("devices", {})
+        self.keys = data.get("keys", {})
         self._loaded = True
 
     def _save(self) -> None:
-        self._store.async_delay_save(lambda: {"devices": self.devices}, 5)
+        self._store.async_delay_save(lambda: {"devices": self.devices, "keys": self.keys}, 5)
+
+    # --- Freigabe (approval.py) ---
+
+    def authorize(self, dev_id: str, key: str | None) -> tuple[str, str | None]:
+        """Anmeldung prüfen. Ergebnis (Status, neuer Schlüssel – nur beim Übergang eines bekannten Displays)."""
+        from . import approval
+
+        status = approval.decide(dev_id in self.devices, self.keys.get(dev_id), key, dev_id in self.rejected)
+        if status == approval.OK and dev_id not in self.keys and key is not None:
+            return status, self._issue_key(dev_id)
+        return status, None
+
+    def _issue_key(self, dev_id: str) -> str:
+        from . import approval
+
+        key = approval.new_key()
+        self.keys[dev_id] = approval.hash_key(key)
+        self._save()
+        return key
+
+    def add_pending(self, dev_id: str, info: dict[str, Any], send: Callable[[dict[str, Any]], None], kind: str) -> None:
+        from . import approval
+
+        self.pending[dev_id] = {"info": info, "send": send, "kind": kind}
+        approval.async_sync(self.hass, self, dev_id)
+
+    def drop_pending(self, dev_id: str, send: Callable[[dict[str, Any]], None]) -> None:
+        from . import approval
+
+        p = self.pending.get(dev_id)
+        if p is not None and p["send"] is send:
+            self.pending.pop(dev_id)
+            approval.async_sync(self.hass, self, dev_id)
+
+    async def async_approve(self, dev_id: str) -> bool:
+        """Vorgemerkte Anmeldung freigeben: neuer Schlüssel an genau diese Verbindung, sie meldet sich damit neu an."""
+        from . import approval
+
+        await self.async_load()
+        p = self.pending.pop(dev_id, None)
+        if p is None:
+            return False
+        self.rejected.discard(dev_id)
+        key = self._issue_key(dev_id)
+        p["send"]({"type": "approved", "key": key})
+        approval.async_sync(self.hass, self, dev_id)
+        return True
+
+    def reject(self, dev_id: str) -> bool:
+        from . import approval
+
+        p = self.pending.pop(dev_id, None)
+        if p is None:
+            return False
+        self.rejected.add(dev_id)
+        p["send"]({"type": "rejected"})
+        approval.async_sync(self.hass, self, dev_id)
+        return True
 
     async def async_connected(self, info: dict[str, Any], send: Callable[[dict[str, Any]], None]) -> None:
         await self.async_load()

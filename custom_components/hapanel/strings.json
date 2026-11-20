@@ -134,6 +134,42 @@
     "elevate_unreadable": {
       "title": "Wall display {display}: ShellyElevate settings not readable",
       "description": "The ShellyElevate device “{entry}” was found, but its settings could not be read (not connected, or the ShellyElevate integration changed its structure). Whether ShellyElevate interferes with HA Panel is unknown."
+    },
+    "device_new": {
+      "title": "New wall display wants to connect: {display}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Approve wall display {display}?",
+            "description": "A display has signed in to HA Panel and is waiting for approval. Until then it gets no device, no entities and no commands.\n\n- Model: {model}\n- IP: {ip}\n- MAC: {mac}\n- HA user: {user}\n- App: {app_version}\n- Device ID: {device_id}\n\nOnly approve displays you have set up yourself.",
+            "menu_options": {
+              "approve": "Approve",
+              "reject": "Reject (until Home Assistant restarts)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "The display is no longer waiting for approval (disconnected or already handled)."
+        }
+      }
+    },
+    "device_key": {
+      "title": "Wall display {display}: sign-in without a valid key",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Sign-in for {display} without a valid key",
+            "description": "A sign-in used the ID of the known display “{display}” but did not present its key. The connected display (if any) stays connected.\n\n- Model: {model}\n- IP: {ip}\n- MAC: {mac}\n- HA user: {user}\n- App: {app_version}\n\nThis happens when the app data was cleared or the app was reinstalled. Approve only if this is your display: it gets a new key and the old one becomes invalid.",
+            "menu_options": {
+              "approve": "Approve with a new key",
+              "reject": "Reject (until Home Assistant restarts)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "The sign-in is no longer waiting (disconnected or already handled)."
+        }
+      }
     }
   },
   "exceptions": {
@@ -184,6 +220,12 @@
     },
     "app_theme_failed": {
       "message": "Display could not save the theme: {detail}"
+    },
+    "device_rejected": {
+      "message": "The display was rejected"
+    },
+    "device_app_too_old": {
+      "message": "New displays need HA Panel 1.04 or later"
     }
   }
 }
