@@ -335,8 +335,28 @@ async def ws_device_set_theme(hass: HomeAssistant, connection: websocket_api.Act
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/devices"})
 @websocket_api.async_response
 async def ws_devices(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """Bekannte Displays mit Online-Status."""
-    connection.send_result(msg["id"], await get_hub(hass).async_list())
+    """Bekannte Displays mit Online-Status; dazu HA-Gerät, Entitäten (Schlüssel → entity_id) und ShellyElevate-Zuordnung
+    für den Reiter „Display“ der Seite (ab 0.16.0)."""
+    from homeassistant.helpers import device_registry as dr
+
+    from . import elevate
+
+    hub = get_hub(hass)
+    devices = await hub.async_list()
+    entries = hass.config_entries.async_entries(DOMAIN)
+    ent_reg = er.async_get(hass)
+    dev_reg = dr.async_get(hass)
+    reg_entities = [e for entry in entries for e in er.async_entries_for_config_entry(ent_reg, entry.entry_id)]
+    reg_devices = [d for entry in entries for d in dr.async_entries_for_config_entry(dev_reg, entry.entry_id)]
+    for d in devices:
+        dev_id = d["device_id"]
+        prefix = f"{dev_id}_"
+        d["entities"] = {e.unique_id[len(prefix):]: e.entity_id for e in reg_entities if e.unique_id.startswith(prefix)}
+        d["ha_device_id"] = next((x.id for x in reg_devices if (DOMAIN, dev_id) in x.identifiers), None)
+        res = hub.elevate.get(dev_id) or {}
+        linked = elevate.find_device(hass, hub.devices.get(dev_id, {}))
+        d["elevate"] = {"status": res.get("status"), "entry": res.get("entry"), "device_id": linked.id if linked else None}
+    connection.send_result(msg["id"], devices)
 
 
 @websocket_api.require_admin

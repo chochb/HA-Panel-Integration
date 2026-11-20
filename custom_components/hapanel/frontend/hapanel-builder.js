@@ -524,7 +524,9 @@ var Ce = {
 	app_build_failed: { message: "Display konnte die Ansicht nicht aufbauen: {detail}" },
 	app_render_failed: { message: "Display konnte die Ansicht nicht rendern: {detail}" },
 	app_popup_missing: { message: "Pop-up {detail} gibt es in dieser Ansicht nicht" },
-	app_theme_failed: { message: "Display konnte das Theme nicht speichern: {detail}" }
+	app_theme_failed: { message: "Display konnte das Theme nicht speichern: {detail}" },
+	device_rejected: { message: "Das Display wurde abgelehnt" },
+	device_app_too_old: { message: "Neue Displays brauchen HA Panel 1.04 oder neuer" }
 }, we = {
 	backup_not_found: { message: "Backup not found" },
 	request_unknown: { message: "Request unknown or expired" },
@@ -541,7 +543,9 @@ var Ce = {
 	app_build_failed: { message: "Display could not build the view: {detail}" },
 	app_render_failed: { message: "Display could not render the view: {detail}" },
 	app_popup_missing: { message: "Pop-up {detail} is not in this view" },
-	app_theme_failed: { message: "Display could not save the theme: {detail}" }
+	app_theme_failed: { message: "Display could not save the theme: {detail}" },
+	device_rejected: { message: "The display was rejected" },
+	device_app_too_old: { message: "New displays need HA Panel 1.04 or later" }
 }, U = {
 	title: "Wall displays",
 	menu: "Menu",
@@ -568,6 +572,24 @@ var Ce = {
 	back: "← Back to the dashboard",
 	tab_checklist: "Checklist",
 	tab_screen: "Live screen",
+	tab_display: "Display",
+	grp_view: "Display",
+	grp_screen: "Screen",
+	grp_brightness: "Brightness",
+	grp_state: "Status",
+	grp_diag: "Diagnostics",
+	se_label: "ShellyElevate:",
+	se_ok: "settings fit",
+	se_conflicts: "settings interfere – see Repairs",
+	se_unreadable: "settings not readable",
+	se_not_found: "no ShellyElevate device found",
+	se_no_info: "display did not report network data",
+	se_none: "not checked (display offline?)",
+	open_se_device: "ShellyElevate device",
+	open_device: "Device page",
+	open_repairs: "Repairs",
+	cards_unavailable: "Home Assistant cards are not available here – use the device page.",
+	display_no_entities: "No entities for this display yet.",
 	screenshot_alt: "Screenshot of the display",
 	no_screenshot: "No screenshot yet.",
 	view_n: "View {n}",
@@ -696,6 +718,24 @@ var Ce = {
 	back: "← Zurück zum Dashboard",
 	tab_checklist: "Prüfliste",
 	tab_screen: "Echtbild",
+	tab_display: "Display",
+	grp_view: "Anzeige",
+	grp_screen: "Bildschirm",
+	grp_brightness: "Helligkeit",
+	grp_state: "Zustand",
+	grp_diag: "Diagnose",
+	se_label: "ShellyElevate:",
+	se_ok: "Einstellungen passen",
+	se_conflicts: "Einstellungen stören – siehe Reparaturen",
+	se_unreadable: "Einstellungen nicht lesbar",
+	se_not_found: "kein ShellyElevate-Gerät gefunden",
+	se_no_info: "Display hat keine Netzdaten gemeldet",
+	se_none: "nicht geprüft (Display offline?)",
+	open_se_device: "ShellyElevate-Gerät",
+	open_device: "Geräteseite",
+	open_repairs: "Reparaturen",
+	cards_unavailable: "HA-Karten sind hier nicht verfügbar – bitte die Geräteseite nutzen.",
+	display_no_entities: "Für dieses Display gibt es noch keine Entitäten.",
 	screenshot_alt: "Screenshot vom Display",
 	no_screenshot: "Noch kein Screenshot.",
 	view_n: "Ansicht {n}",
@@ -1197,11 +1237,41 @@ q = ze, q.properties = {
     label { font-size: 13px; }
   `, customElements.get("hapanel-checklist") || customElements.define("hapanel-checklist", ze);
 // src/hapanel-builder.ts
-var X;
+var X, Be = [
+	["grp_view", [
+		"dashboard",
+		"night_mode",
+		"density"
+	]],
+	["grp_screen", [
+		"screen",
+		"screen_saver",
+		"screen_saver_delay",
+		"wake_on_touch",
+		"wake_on_proximity",
+		"screen_wake",
+		"screen_sleep"
+	]],
+	["grp_brightness", [
+		"auto_brightness",
+		"min_brightness",
+		"lux_dark",
+		"lux_bright"
+	]],
+	["grp_state", [
+		"connected",
+		"problems",
+		"app_ram",
+		"app_cpu",
+		"ram",
+		"loadavg"
+	]],
+	["grp_diag", ["debug_prefetch"]]
+];
 function Z(e, t) {
 	for (let n of e ?? []) n && typeof n == "object" && (n.type === "custom:bubble-card" && n.card_type === "pop-up" && typeof n.hash == "string" && t.push(n.hash.replace(/^#/, "")), Array.isArray(n.cards) && Z(n.cards, t), n.card && typeof n.card == "object" && Z([n.card], t));
 }
-var Be = "\n  .header, .toolbar { display: none !important; }\n  #view, hui-view-container { padding-top: 0 !important; margin-top: 0 !important; }\n  :host { --header-height: 0px !important; }\n";
+var Ve = "\n  .header, .toolbar { display: none !important; }\n  #view, hui-view-container { padding-top: 0 !important; margin-top: 0 !important; }\n  :host { --header-height: 0px !important; }\n";
 function Q(e, t, n = 0) {
 	if (n > 30 || !e) return;
 	let r = [];
@@ -1220,10 +1290,55 @@ var $ = class extends H {
 		super(), this._themeDefaults = {
 			light: "default",
 			dark: ""
-		}, this._started = !1, this._shotAgain = !1, this._devices = [], this._themes = {}, this._themeBusy = !1, this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._views = [], this._side = "check";
+		}, this._started = !1, this._shotAgain = !1, this._cards = [], this._cardsKey = "", this._cardsBuilding = !1, this._devices = [], this._themes = {}, this._themeBusy = !1, this._deviceId = "", this._src = "", this._outside = !1, this._sync = !0, this._busy = !1, this._loc = "", this._views = [], this._side = "check";
 	}
 	updated() {
 		this.hass && !this._started && (this._started = !0, this._init());
+		let e = this._dev();
+		e && this._syncCards(e);
+	}
+	async _syncCards(e) {
+		let t = this.renderRoot?.querySelector(".cards");
+		if (!t) return;
+		let n = this._t, r = Be.map(([t, n]) => [t, n.map((t) => e.entities?.[t]).filter((e) => !!e)]).filter(([, e]) => e.length), i = `${e.device_id}|${n.lang}|${JSON.stringify(r)}`;
+		if (i === this._cardsKey && t.childElementCount) for (let e of this._cards) e.hass = this.hass;
+		else if (!this._cardsBuilding) {
+			this._cardsBuilding = !0;
+			try {
+				if (!r.length) t.textContent = n("display_no_entities"), this._cards = [];
+				else {
+					let e = await window.loadCardHelpers?.();
+					if (!e) throw Error("loadCardHelpers");
+					let i = await Promise.all(r.map(([t, r]) => e.createCardElement({
+						type: "entities",
+						title: n(t),
+						entities: r
+					})));
+					for (let e of i) e.hass = this.hass;
+					t.replaceChildren(...i), this._cards = i;
+				}
+				this._cardsKey = i;
+			} catch {
+				t.textContent = n("cards_unavailable"), this._cards = [], this._cardsKey = i;
+			} finally {
+				this._cardsBuilding = !1;
+			}
+		}
+	}
+	_navigateHa(e) {
+		history.pushState(null, "", e), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !1 } }));
+	}
+	_renderDisplay(e) {
+		let t = this._t, n = e.elevate, r = n?.status || "none", i = r === "conflicts" || r === "unreadable";
+		return M`<div class="drow">${this._renderTheme(e)}</div>
+      ${n ? M`<div class="drow">
+            <span>${t("se_label")}</span>
+            <span class=${i ? "warn" : "meta"}>${t("se_" + r)}${n.entry ? ` · ${n.entry}` : ""}</span>
+            ${n.device_id ? M`<button @click=${() => this._navigateHa(`/config/devices/device/${n.device_id}`)}>${t("open_se_device")}</button>` : P}
+            ${i ? M`<button @click=${() => this._navigateHa("/config/repairs")}>${t("open_repairs")}</button>` : P}
+          </div>` : P}
+      ${e.ha_device_id ? M`<div class="drow"><button @click=${() => this._navigateHa(`/config/devices/device/${e.ha_device_id}`)}>${t("open_device")}</button></div>` : P}
+      <div class="cards"></div>`;
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._poll = window.setInterval(() => this._watch(), 500);
@@ -1435,7 +1550,7 @@ var $ = class extends H {
 			if (!r) return;
 			let i = r.getElementById("hapanel-kiosk");
 			i || (i = t.createElement("style"), i.id = "hapanel-kiosk", r.appendChild(i));
-			let a = n.lovelace?.editMode ? "" : Be;
+			let a = n.lovelace?.editMode ? "" : Ve;
 			i.textContent !== a && (i.textContent = a);
 		} catch {}
 	}
@@ -1518,7 +1633,6 @@ var $ = class extends H {
           ${this._devices.map((e) => M`<option value=${e.device_id} ?selected=${e.device_id === this._deviceId}>${e.online ? "●" : "○"} ${e.name.split(" · ")[0]}</option>`)}
         </select>
         ${t ? M`<span class="meta">${this._dash(t) || e("no_dashboard")} · ${e("app_version", { version: t.app_version })}</span>` : P}
-        ${t ? this._renderTheme(t) : P}
         <span class="spacer"></span>
         ${t ? M`<label><input type="checkbox" .checked=${this._sync} @change=${(e) => this._sync = e.target.checked} /> ${e("sync")}</label>
               ${this._side === "shot" ? M`<button ?disabled=${!t || this._busy} @click=${() => this._takeShot()}>${e(this._busy ? "screenshot_busy" : "screenshot")}</button>` : P}` : P}
@@ -1539,6 +1653,7 @@ var $ = class extends H {
                   <span class="tabs">
                     <button class=${this._side === "check" ? "on" : ""} @click=${() => this._side = "check"}>${e("tab_checklist")}</button>
                     <button class=${this._side === "shot" ? "on" : ""} @click=${() => this._showShot()}>${e("tab_screen")}</button>
+                    <button class=${this._side === "display" ? "on" : ""} @click=${() => this._side = "display"}>${e("tab_display")}</button>
                   </span>
                   ${this._side === "shot" && this._shot ? M`<span class="age">${new Date(this._shot.at).toLocaleTimeString(e.lang)}</span>` : P}
                 </div>
@@ -1548,11 +1663,11 @@ var $ = class extends H {
                         .deviceId=${t.device_id}
                         @open-editor=${(e) => this._openEditor(e.detail.view, e.detail.path)}
                       ></hapanel-checklist>
-                    </div>` : M`<div class="box shot" style="width:${n.w * n.s}px;height:${n.h * n.s}px">
+                    </div>` : this._side === "display" ? M`<div class="list disp" style="height:${n.h * n.s}px">${this._renderDisplay(t)}</div>` : M`<div class="box shot" style="width:${n.w * n.s}px;height:${n.h * n.s}px">
                       ${this._shot ? M`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt=${e("screenshot_alt")} />` : M`<div class="hint">${e("no_screenshot")}</div>`}
                     </div>`}
               </div>
-            </div>` : M`<div class="hint">${e("no_assigned")}</div>` : M`<div class="hint">${e("no_device")}</div>`}
+            </div>` : M`<div class="hint">${e("no_assigned")}</div><div class="list disp">${this._renderDisplay(t)}</div>` : M`<div class="hint">${e("no_device")}</div>`}
     `;
 	}
 };
@@ -1610,5 +1725,8 @@ X = $, X.properties = {
     label { font-size: 13px; }
     label.theme { display: inline-flex; gap: 6px; align-items: center; }
     .warn { color: var(--warning-color, #ffa600); opacity: 1; }
+    .disp { padding: 12px; }
+    .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 10px; }
+    .cards { display: flex; flex-direction: column; gap: 12px; }
   `, customElements.get("hapanel-builder") || customElements.define("hapanel-builder", $);
 export { $ as HaPanelCompare };

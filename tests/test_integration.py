@@ -96,9 +96,14 @@ async def test_device_preview_roundtrip(hass: HomeAssistant, hass_ws_client) -> 
                             "width": 720, "height": 1440, "density": 1.5, "app_version": "0.8", "dashboard": "db-x"})
     assert (await device.receive_json())["success"]
 
+    await hass.async_block_till_done()
     await builder.send_json({"id": 1, "type": "hapanel/devices"})
     devs = (await builder.receive_json())["result"]
     assert devs[0]["device_id"] == "az" and devs[0]["online"] is True and devs[0]["width"] == 720
+    # Reiter „Display“: HA-Gerät und Entitäten je Schlüssel
+    ents = devs[0]["entities"]
+    assert devs[0]["ha_device_id"] and ents["dashboard"].startswith("select.") and ents["screen_saver"].startswith("switch.")
+    assert ents["connected"].startswith("binary_sensor.") and devs[0]["elevate"]["device_id"] is None
 
     # Vorschau anfordern; das "Display" antwortet
     await builder.send_json({"id": 2, "type": "hapanel/preview", "device_id": "az", "config": {"views": []}, "view": 0, "scale": 0.5})

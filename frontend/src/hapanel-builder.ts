@@ -23,7 +23,20 @@ interface Device {
   online: boolean;
   /** ab App 0.27: Theme aus dem Profil des Display-Benutzers */
   theme?: { theme: string; mode: "light" | "dark" | "auto"; effective: string; dark: boolean; system_dark?: boolean } | null;
+  /** ab Integration 0.16.0: Entitäten (Schlüssel → entity_id), HA-Gerät, ShellyElevate-Zuordnung */
+  entities?: Record<string, string>;
+  ha_device_id?: string | null;
+  elevate?: { status?: string | null; entry?: string | null; device_id?: string | null };
 }
+
+/** Reiter „Display“: Gruppen mit den Schlüsseln der Entitäten (unique_id ohne Gerätekennung). */
+const DISPLAY_GROUPS: [string, string[]][] = [
+  ["grp_view", ["dashboard", "night_mode", "density"]],
+  ["grp_screen", ["screen", "screen_saver", "screen_saver_delay", "wake_on_touch", "wake_on_proximity", "screen_wake", "screen_sleep"]],
+  ["grp_brightness", ["auto_brightness", "min_brightness", "lux_dark", "lux_bright"]],
+  ["grp_state", ["connected", "problems", "app_ram", "app_cpu", "ram", "loadavg"]],
+  ["grp_diag", ["debug_prefetch"]],
+];
 
 interface ViewInfo {
   idx: number;
@@ -85,7 +98,7 @@ export class HaPanelCompare extends LitElement {
   declare private _err?: string;
   declare private _loc: string;
   declare private _views: ViewInfo[];
-  declare private _side: "check" | "shot";
+  declare private _side: "check" | "shot" | "display";
   declare private _themes: Record<string, any>;
   private _themeDefaults = { light: "default", dark: "" };
   declare private _themeBusy: boolean;
@@ -114,6 +127,10 @@ export class HaPanelCompare extends LitElement {
   private _shotTimer?: number;
   private _shotAgain = false;
   private _hooked?: Window;
+  /** Reiter „Display“: HAs Entitätenkarten (loadCardHelpers), außerhalb von Lit in .cards eingehängt */
+  private _cards: any[] = [];
+  private _cardsKey = "";
+  private _cardsBuilding = false;
 
   /** Texte in der Sprache des HA-Benutzers (folgt einem Sprachwechsel beim nächsten Rendern). */
   private get _t(): Translator {
@@ -140,6 +157,73 @@ export class HaPanelCompare extends LitElement {
       this._started = true;
       void this._init();
     }
+    const dev = this._dev();
+    if (dev) void this._syncCards(dev);
+  }
+
+  /** Entitätenkarten im Reiter „Display“ anlegen (bei Wechsel von Display, Sprache, Entitäten) bzw. hass weitergeben. */
+  private async _syncCards(dev: Device): Promise<void> {
+    const host = this.renderRoot?.querySelector(".cards") as HTMLElement | null;
+    if (!host) return;
+    const t = this._t;
+    const groups = DISPLAY_GROUPS.map(([k, keys]) => [k, keys.map((x) => dev.entities?.[x]).filter((e): e is string => !!e)] as const)
+      .filter(([, ents]) => ents.length);
+    const key = `${dev.device_id}|${t.lang}|${JSON.stringify(groups)}`;
+    if (key === this._cardsKey && host.childElementCount) {
+      for (const c of this._cards) c.hass = this.hass;
+      return;
+    }
+    if (this._cardsBuilding) return;
+    this._cardsBuilding = true;
+    try {
+      if (!groups.length) {
+        host.textContent = t("display_no_entities");
+        this._cards = [];
+      } else {
+        const helpers = await (window as any).loadCardHelpers?.();
+        if (!helpers) throw new Error("loadCardHelpers");
+        const cards = await Promise.all(
+          groups.map(([k, ents]) => helpers.createCardElement({ type: "entities", title: t(k as any), entities: ents })),
+        );
+        for (const c of cards) c.hass = this.hass;
+        host.replaceChildren(...cards);
+        this._cards = cards;
+      }
+      this._cardsKey = key;
+    } catch {
+      host.textContent = t("cards_unavailable");
+      this._cards = [];
+      this._cardsKey = key;
+    } finally {
+      this._cardsBuilding = false;
+    }
+  }
+
+  /** Innerhalb von HA navigieren (wie HAs navigate()). */
+  private _navigateHa(path: string): void {
+    history.pushState(null, "", path);
+    window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
+  }
+
+  /** Reiter „Display“: Theme, ShellyElevate-Zuordnung, Verweise; darunter die Entitätenkarten. */
+  private _renderDisplay(dev: Device): TemplateResult {
+    const t = this._t;
+    const el = dev.elevate;
+    const st = el?.status || "none";
+    const bad = st === "conflicts" || st === "unreadable";
+    return html`<div class="drow">${this._renderTheme(dev)}</div>
+      ${el
+        ? html`<div class="drow">
+            <span>${t("se_label")}</span>
+            <span class=${bad ? "warn" : "meta"}>${t(("se_" + st) as any)}${el.entry ? ` · ${el.entry}` : ""}</span>
+            ${el.device_id ? html`<button @click=${() => this._navigateHa(`/config/devices/device/${el.device_id}`)}>${t("open_se_device")}</button>` : nothing}
+            ${bad ? html`<button @click=${() => this._navigateHa("/config/repairs")}>${t("open_repairs")}</button>` : nothing}
+          </div>`
+        : nothing}
+      ${dev.ha_device_id
+        ? html`<div class="drow"><button @click=${() => this._navigateHa(`/config/devices/device/${dev.ha_device_id}`)}>${t("open_device")}</button></div>`
+        : nothing}
+      <div class="cards"></div>`;
   }
 
   connectedCallback(): void {
@@ -517,7 +601,6 @@ export class HaPanelCompare extends LitElement {
           ${this._devices.map((d) => html`<option value=${d.device_id} ?selected=${d.device_id === this._deviceId}>${d.online ? "●" : "○"} ${d.name.split(" · ")[0]}</option>`)}
         </select>
         ${dev ? html`<span class="meta">${this._dash(dev) || t("no_dashboard")} · ${t("app_version", { version: dev.app_version })}</span>` : nothing}
-        ${dev ? this._renderTheme(dev) : nothing}
         <span class="spacer"></span>
         ${dev
           ? html`<label><input type="checkbox" .checked=${this._sync} @change=${(e: Event) => (this._sync = (e.target as HTMLInputElement).checked)} /> ${t("sync")}</label>
@@ -530,7 +613,7 @@ export class HaPanelCompare extends LitElement {
       ${!dev
         ? html`<div class="hint">${t("no_device")}</div>`
         : !this._dash(dev)
-          ? html`<div class="hint">${t("no_assigned")}</div>`
+          ? html`<div class="hint">${t("no_assigned")}</div><div class="list disp">${this._renderDisplay(dev)}</div>`
           : html`${this._renderNav()}<div class="pair">
               <div class="col">
                 <div class="cap">
@@ -546,6 +629,7 @@ export class HaPanelCompare extends LitElement {
                   <span class="tabs">
                     <button class=${this._side === "check" ? "on" : ""} @click=${() => (this._side = "check")}>${t("tab_checklist")}</button>
                     <button class=${this._side === "shot" ? "on" : ""} @click=${() => this._showShot()}>${t("tab_screen")}</button>
+                    <button class=${this._side === "display" ? "on" : ""} @click=${() => (this._side = "display")}>${t("tab_display")}</button>
                   </span>
                   ${this._side === "shot" && this._shot ? html`<span class="age">${new Date(this._shot.at).toLocaleTimeString(t.lang)}</span>` : nothing}
                 </div>
@@ -557,6 +641,8 @@ export class HaPanelCompare extends LitElement {
                         @open-editor=${(e: CustomEvent) => this._openEditor(e.detail.view, e.detail.path)}
                       ></hapanel-checklist>
                     </div>`
+                  : this._side === "display"
+                  ? html`<div class="list disp" style="height:${f!.h * f!.s}px">${this._renderDisplay(dev)}</div>`
                   : html`<div class="box shot" style="width:${f!.w * f!.s}px;height:${f!.h * f!.s}px">
                       ${this._shot ? html`<img class=${this._busy ? "busy" : ""} src=${this._shot.url} alt=${t("screenshot_alt")} />` : html`<div class="hint">${t("no_screenshot")}</div>`}
                     </div>`}
@@ -603,6 +689,9 @@ export class HaPanelCompare extends LitElement {
     label { font-size: 13px; }
     label.theme { display: inline-flex; gap: 6px; align-items: center; }
     .warn { color: var(--warning-color, #ffa600); opacity: 1; }
+    .disp { padding: 12px; }
+    .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 10px; }
+    .cards { display: flex; flex-direction: column; gap: 12px; }
   `;
 }
 
