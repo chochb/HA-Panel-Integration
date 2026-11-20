@@ -24,9 +24,11 @@ from .const import DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDA
 
 def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = None) -> str:
     """Name des Displays, wie er in HA steht (Geräteregister, auch nach Umbenennen); sonst der von der App gemeldete."""
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
-    if device and (device.name_by_user or device.name):
-        return device.name_by_user or device.name
+    reg = dr.async_get(hass)
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        for device in dr.async_entries_for_config_entry(reg, entry.entry_id):
+            if (DOMAIN, dev_id) in device.identifiers and (device.name_by_user or device.name):
+                return device.name_by_user or device.name
     return ((dev or {}).get("name") or dev_id).split(" · ")[0]
 
 

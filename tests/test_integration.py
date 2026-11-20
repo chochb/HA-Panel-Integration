@@ -386,7 +386,8 @@ async def test_elevate_start_app(hass: HomeAssistant, hass_ws_client) -> None:
     se.add_to_hass(hass)
     # Paket nie gesetzt (fehlt), Lite-Modus an, Web-Dashboard gewählt
     se.runtime_data = SimpleNamespace(settings={"displayModule": "webview", "app.keepInFront": True, "liteMode": True, "screenSaver": True})
-    se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2")})
+    se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2")},
+                                                    connections={(dr.CONNECTION_NETWORK_MAC, "02:00:00:53:e0:a7")})
     calls = []
 
     async def set_settings(call):
@@ -400,9 +401,12 @@ async def test_elevate_start_app(hass: HomeAssistant, hass_ws_client) -> None:
         name_by_user="Wall Display X2")
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "Pegasus", "app_version": "1.03",
-                            "network": {"ip": "192.0.2.120"}, "takes_over": []})
+                            "network": {"ip": "203.0.113.9", "mac": "02:00:00:53:E0:A7"}, "takes_over": []})
     await device.receive_json()
     await hass.async_block_till_done()
+    # Zuordnung über die MAC (IP passt absichtlich nicht); eigenes Gerät mit MAC und Verweis „verbunden über“
+    [own] = [d for d in dr.async_entries_for_config_entry(dr.async_get(hass), hp.entry_id) if ("hapanel", "az") in d.identifiers]
+    assert (dr.CONNECTION_NETWORK_MAC, "02:00:00:53:e0:a7") in own.connections and own.via_device_id == se_dev.id and own.id != se_dev.id
     [iid] = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_az_")]
     ph = ir.async_get(hass).issues[("hapanel", iid)].translation_placeholders
     # Name aus dem Geräteregister (in HA umbenannt), nicht der von der App gemeldete
@@ -410,7 +414,7 @@ async def test_elevate_start_app(hass: HomeAssistant, hass_ws_client) -> None:
     # screenSaver ohne Übernahme „screen“ unbeanstandet
     assert ph["count"] == "3" and "screenSaver" not in ph["settings"]
     assert all(k in ph["settings"] for k in ("displayModule", "app.package", "liteMode"))
-    dev = {"network": {"ip": "192.0.2.120"}, "takes_over": []}
+    dev = {"network": {"mac": "02:00:00:53:e0:a7"}, "takes_over": []}
     assert await elevate.async_fix(hass, dev) == {"changed": {"displayModule": "app", "app.package": "io.github.chochb.hapanel", "liteMode": False}}
     # Reihenfolge: Anzeigemodul vor Lite-Modus
     assert list(calls[0]["settings"]) == ["displayModule", "app.package", "liteMode"] and calls[0]["device_id"] == [se_dev.id]

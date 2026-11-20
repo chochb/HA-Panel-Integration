@@ -7,11 +7,13 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from . import elevate
 from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE
 from .devices import DeviceHub, get_hub
 
@@ -28,13 +30,25 @@ class DisplayEntity(Entity):
         self._attr_unique_id = f"{dev_id}_{key}"
         self._attr_translation_key = key
         dev = hub.devices.get(dev_id, {})
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, dev_id)},
-            name=(dev.get("name") or dev_id).split(" · ")[0],
-            manufacturer="HA Panel",
-            model=dev.get("model"),
-            sw_version=dev.get("app_version"),
-        )
+        info: dict[str, Any] = {
+            "identifiers": {(DOMAIN, dev_id)},
+            "name": (dev.get("name") or dev_id).split(" · ")[0],
+            "manufacturer": "HA Panel",
+            "model": dev.get("model"),
+            "sw_version": dev.get("app_version"),
+        }
+        # MAC des Displays (ab App 0.95). HA führt Geräte verschiedener Integrationen nicht mehr zusammen (seit 2026.8);
+        # der Verweis auf das ShellyElevate-Gerät desselben Displays läuft deshalb über „verbunden über“.
+        mac = ((dev.get("network") or {}).get("mac") or "").strip()
+        if mac:
+            info["connections"] = {(dr.CONNECTION_NETWORK_MAC, dr.format_mac(mac))}
+        linked = elevate.find_device(hub.hass, dev)
+        if linked is not None:
+            if "via_device_id" in getattr(DeviceInfo, "__annotations__", {}):
+                info["via_device_id"] = linked.id
+            elif linked.identifiers:  # HA vor 2026.8
+                info["via_device"] = next(iter(linked.identifiers))
+        self._attr_device_info = DeviceInfo(**info)
 
     @property
     def dev(self) -> dict[str, Any]:

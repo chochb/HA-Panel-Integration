@@ -53,16 +53,22 @@ def rules(settings: dict[str, Any]) -> tuple[tuple[str, Any, str | None], ...]:
     return (START_RULES if "displayModule" in settings else LEGACY_START_RULES) + TAKEOVER_RULES
 
 
+def _mac(net: dict[str, Any]) -> str:
+    mac = (net.get("mac") or "").strip()
+    return dr.format_mac(mac) if mac else ""
+
+
 def _find(hass: HomeAssistant, net: dict[str, Any]) -> Any:
+    """Eintrag von shellyelevateintegration zu einem Display: MAC (Geräte des Eintrags) vor IP (Host)."""
     entries = hass.config_entries.async_entries(ELEVATE_DOMAIN)
     if not entries:
         return None
-    mac = (net.get("mac") or "").lower()
+    mac = _mac(net)
     if mac:
-        device = dr.async_get(hass).async_get_device(connections={(dr.CONNECTION_NETWORK_MAC, dr.format_mac(mac))})
-        if device:
-            for e in entries:
-                if e.entry_id in device.config_entries:
+        reg = dr.async_get(hass)
+        for e in entries:
+            for device in dr.async_entries_for_config_entry(reg, e.entry_id):
+                if (dr.CONNECTION_NETWORK_MAC, mac) in device.connections:
                     return e
     ip = net.get("ip")
     if ip:
@@ -70,6 +76,17 @@ def _find(hass: HomeAssistant, net: dict[str, Any]) -> Any:
             if e.data.get("host") == ip:
                 return e
     return None
+
+
+def find_device(hass: HomeAssistant, dev: dict[str, Any]) -> dr.DeviceEntry | None:
+    """ShellyElevate-Gerät (HA-Geräteregister) zu einem Display – für den Verweis „verbunden über“ und Aktionen."""
+    net = dev.get("network") or {}
+    entry = _find(hass, net) if net else None
+    if entry is None:
+        return None
+    devices = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+    mac = _mac(net)
+    return next((d for d in devices if mac and (dr.CONNECTION_NETWORK_MAC, mac) in d.connections), devices[0] if devices else None)
 
 
 def check(hass: HomeAssistant, dev: dict[str, Any]) -> dict[str, Any]:
@@ -130,12 +147,12 @@ async def async_fix(hass: HomeAssistant, dev: dict[str, Any]) -> dict[str, Any]:
     result = check(hass, dev)
     if result["status"] != "conflicts":
         return {"changed": {}}
-    devices = dr.async_entries_for_config_entry(dr.async_get(hass), result["entry_id"])
-    if not devices:
+    device = find_device(hass, dev)
+    if device is None:
         return {"error": "no_device"}
     changes = {c["key"]: c["want"] for c in result["conflicts"]}
     try:
-        await hass.services.async_call(ELEVATE_DOMAIN, "set_settings", {"device_id": [devices[0].id], "settings": changes}, blocking=True)
+        await hass.services.async_call(ELEVATE_DOMAIN, "set_settings", {"device_id": [device.id], "settings": changes}, blocking=True)
     except Exception as err:  # noqa: BLE001 – Fehlertext der fremden Integration an den Dialog weitergeben
         return {"error": str(err) or type(err).__name__}
     return {"changed": changes}
