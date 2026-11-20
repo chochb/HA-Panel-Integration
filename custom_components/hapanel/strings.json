@@ -226,6 +226,50 @@
     },
     "device_app_too_old": {
       "message": "New displays need HA Panel 1.04 or later"
+    },
+    "install_not_elevate": {
+      "message": "This is not a device of the Shelly Elevate integration"
+    },
+    "install_no_adb": {
+      "message": "ADB is off for {display} in the Shelly Elevate integration"
+    },
+    "install_no_apk": {
+      "message": "No app file at {path}"
+    },
+    "install_failed": {
+      "message": "Installing the app failed: {error}"
+    },
+    "install_no_id": {
+      "message": "Could not read the device ID of the display"
+    },
+    "install_no_dashboard": {
+      "message": "Choose the dashboard the display should show"
+    },
+    "install_no_url": {
+      "message": "No local URL of Home Assistant is known"
+    },
+    "login_no_elevate": {
+      "message": "The Shelly Elevate integration is needed for the display login"
+    }
+  },
+  "services": {
+    "install": {
+      "name": "Install HA Panel",
+      "description": "Installs or updates HA Panel on a Shelly wall display via the ADB access of the Shelly Elevate integration, sets ShellyElevate to start it and sets up its login (approved right away).",
+      "fields": {
+        "device_id": {
+          "name": "Display",
+          "description": "Shelly Elevate device of the display (ADB must be on)."
+        },
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL path of the dashboard the display shows (needed for a new display)."
+        },
+        "update_only": {
+          "name": "Update only",
+          "description": "Only install the app; keep login, key and settings."
+        }
+      }
     }
   }
 }

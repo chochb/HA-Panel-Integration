@@ -61,6 +61,8 @@ class DeviceHub:
         # Freigabe (approval.py): SHA-256 der Schlüssel je Display (gespeichert), vorgemerkte Anmeldungen und
         # abgelehnte Kennungen (nur im Speicher, bis HA-Neustart)
         self.keys: dict[str, str] = {}
+        # Zugang je Display (login.py): ID des Refresh-Tokens (gespeichert)
+        self.logins: dict[str, str] = {}
         self.pending: dict[str, dict[str, Any]] = {}
         self.rejected: set[str] = set()
         self._loaded = False
@@ -71,10 +73,33 @@ class DeviceHub:
         data = await self._store.async_load() or {}
         self.devices = data.get("devices", {})
         self.keys = data.get("keys", {})
+        self.logins = data.get("logins", {})
         self._loaded = True
 
     def _save(self) -> None:
-        self._store.async_delay_save(lambda: {"devices": self.devices, "keys": self.keys}, 5)
+        self._store.async_delay_save(lambda: {"devices": self.devices, "keys": self.keys, "logins": self.logins}, 5)
+
+    def set_login(self, dev_id: str, token_id: str) -> None:
+        self.logins[dev_id] = token_id
+        self._save()
+
+    def issue_key(self, dev_id: str) -> str:
+        """Schlüssel ausstellen (Installation aus HA = freigegeben)."""
+        self.rejected.discard(dev_id)
+        return self._issue_key(dev_id)
+
+    async def async_set_mode(self, dev_id: str, mode: str) -> None:
+        """Hell/Dunkel/Automatisch je Display (ab 0.18.0, statt Profil); verbundenes Display bekommt es sofort."""
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        dev["mode"] = mode
+        self._save()
+        send = self.online.get(dev_id)
+        if send is not None:
+            send({"type": "set_mode", "mode": mode})
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     # --- Freigabe (approval.py) ---
 

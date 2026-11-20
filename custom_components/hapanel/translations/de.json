@@ -226,6 +226,50 @@
     },
     "device_app_too_old": {
       "message": "Neue Displays brauchen HA Panel 1.04 oder neuer"
+    },
+    "install_not_elevate": {
+      "message": "Das ist kein Gerät der Shelly-Elevate-Integration"
+    },
+    "install_no_adb": {
+      "message": "ADB ist für {display} in der Shelly-Elevate-Integration aus"
+    },
+    "install_no_apk": {
+      "message": "Keine App-Datei unter {path}"
+    },
+    "install_failed": {
+      "message": "Installation der App fehlgeschlagen: {error}"
+    },
+    "install_no_id": {
+      "message": "Gerätekennung des Displays nicht lesbar"
+    },
+    "install_no_dashboard": {
+      "message": "Bitte das Dashboard angeben, das das Display zeigen soll"
+    },
+    "install_no_url": {
+      "message": "Keine lokale Adresse von Home Assistant bekannt"
+    },
+    "login_no_elevate": {
+      "message": "Für die Anmeldung der Displays wird die Shelly-Elevate-Integration gebraucht"
+    }
+  },
+  "services": {
+    "install": {
+      "name": "HA Panel installieren",
+      "description": "Installiert oder aktualisiert HA Panel auf einem Shelly-Wanddisplay über den ADB-Zugang der Shelly-Elevate-Integration, stellt ShellyElevate so ein, dass es HA Panel startet, und richtet die Anmeldung ein (gleich freigegeben).",
+      "fields": {
+        "device_id": {
+          "name": "Display",
+          "description": "Shelly-Elevate-Gerät des Displays (ADB muss an sein)."
+        },
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL-Pfad des Dashboards, das das Display zeigt (für ein neues Display nötig)."
+        },
+        "update_only": {
+          "name": "Nur aktualisieren",
+          "description": "Nur die App installieren; Anmeldung, Schlüssel und Einstellungen bleiben."
+        }
+      }
     }
   }
 }

@@ -1,0 +1,17 @@
+install:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: shellyelevateintegration
+    dashboard:
+      required: false
+      example: db-arbeitszimmer
+      selector:
+        text:
+    update_only:
+      required: false
+      default: false
+      selector:
+        boolean:

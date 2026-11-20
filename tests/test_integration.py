@@ -180,46 +180,153 @@ async def test_report_language(hass: HomeAssistant, hass_ws_client) -> None:
 
 
 async def test_device_theme(hass: HomeAssistant, hass_ws_client) -> None:
-    """Theme: Stand bei der Anmeldung und per device/state, Setzen über set_theme (App antwortet)."""
+    """Ab 0.18: Theme an jede Ansicht des Dashboards (mit Sicherung), Modus je Display in der Integration."""
     await _setup(hass)
-    device = await hass_ws_client(hass)
+    assert await async_setup_component(hass, "lovelace", {})
     page = await hass_ws_client(hass)
-    st = {"theme": "", "mode": "dark", "effective": "default", "dark": True}
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.27", "theme": st})
+    await page.send_json({"id": 1, "type": "lovelace/dashboards/create", "url_path": "db-x", "title": "X", "mode": "storage"})
+    assert (await page.receive_json())["success"]
+    await page.send_json({"id": 2, "type": "lovelace/config/save", "url_path": "db-x",
+                          "config": {"views": [{"title": "A"}, {"title": "B", "theme": "alt"}]}})
+    assert (await page.receive_json())["success"]
+
+    device = await hass_ws_client(hass)
+    st = {"theme": "", "mode": "auto", "effective": "default", "dark": False}
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.06", "dashboard": "db-x", "theme": st})
+    res = await device.receive_json()
+    assert res["success"] and "mode" not in res["result"]
+    await page.send_json({"id": 3, "type": "hapanel/devices"})
+    assert (await page.receive_json())["result"][0]["theme"] == st
+
+    await page.send_json({"id": 4, "type": "hapanel/device/set_theme", "device_id": "az", "theme": "walldisplay", "mode": "dark"})
+    assert (await page.receive_json())["result"] == {"ok": True}
+    assert (await device.receive_json())["event"] == {"type": "set_mode", "mode": "dark"}
+    await page.send_json({"id": 5, "type": "lovelace/config", "url_path": "db-x"})
+    cfg = (await page.receive_json())["result"]
+    assert [v.get("theme") for v in cfg["views"]] == ["walldisplay", "walldisplay"]
+    await page.send_json({"id": 6, "type": "hapanel/backup/list", "url_path": "db-x"})
+    assert (await page.receive_json())["result"]
+
+    # Standard-Theme: theme entfernt; eine neue Anmeldung bekommt den Modus mit
+    await page.send_json({"id": 7, "type": "hapanel/device/set_theme", "device_id": "az", "theme": "", "mode": "light"})
+    assert (await page.receive_json())["success"]
+    await page.send_json({"id": 8, "type": "lovelace/config", "url_path": "db-x"})
+    assert all("theme" not in v for v in (await page.receive_json())["result"]["views"])
+    device2 = await hass_ws_client(hass)
+    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.06", "dashboard": "db-x"})
+    assert (await device2.receive_json())["result"]["mode"] == "light"
+
+    # unbekanntes Gerät
+    await page.send_json({"id": 9, "type": "hapanel/device/set_theme", "device_id": "gibtsnicht", "theme": "", "mode": "auto"})
+    assert not (await page.receive_json())["success"]
+
+
+async def test_login_issue(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
+    """Zugang: App mit Langzeit-Token bekommt einen Refresh-Token (set_login); passt er, bleibt er."""
+    from custom_components.hapanel import login
+    from custom_components.hapanel.devices import get_hub
+
+    await _setup(hass)
+    user = await hass.auth.async_create_user("Shelly Elevate", group_ids=["system-users"], local_only=True)
+
+    async def _user(_hass):
+        return user
+
+    monkeypatch.setattr(login, "async_user", _user)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.06",
+                            "login": {"type": "token", "client_id": ""}})
     assert (await device.receive_json())["success"]
-
-    async def theme(i: int):
-        await page.send_json({"id": i, "type": "hapanel/devices"})
-        return (await page.receive_json())["result"][0]["theme"]
-
-    assert await theme(1) == st
-
-    # Seite setzt Theme -> Auftrag an die App, App bestätigt
-    await page.send_json({"id": 2, "type": "hapanel/device/set_theme", "device_id": "az", "theme": "walldisplay", "mode": "auto"})
     ev = (await device.receive_json())["event"]
-    assert ev["type"] == "set_theme" and ev["theme"] == "walldisplay" and ev["mode"] == "auto"
+    assert ev["type"] == "set_login" and ev["client_id"] == login.CLIENT_ID and ev["refresh_token"]
     await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
     assert (await device.receive_json())["success"]
-    assert (await page.receive_json())["result"] == {"ok": True}
+    await hass.async_block_till_done()
+    hub = get_hub(hass)
+    tid = hub.logins["az"]
+    tok = hass.auth.async_get_refresh_token(tid)
+    tok = await tok if hasattr(tok, "__await__") else tok
+    assert tok.user.id == user.id and tok.client_id == login.CLIENT_ID and tok.token == ev["refresh_token"]
 
-    # App meldet den neuen Stand
-    st2 = {"theme": "walldisplay", "mode": "auto", "effective": "walldisplay", "dark": False}
-    await device.send_json({"id": 3, "type": "hapanel/device/state", "device_id": "az", "theme": st2})
-    assert (await device.receive_json())["success"]
-    assert await theme(4) == st2
+    # App meldet sich mit diesem Refresh-Token an: nichts Neues
+    device2 = await hass_ws_client(hass)
+    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.06",
+                             "login": {"type": "refresh", "client_id": login.CLIENT_ID}})
+    assert (await device2.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert hub.logins["az"] == tid
 
-    # Fehler der App beim Speichern
-    await page.send_json({"id": 5, "type": "hapanel/device/set_theme", "device_id": "az", "theme": "x", "mode": "light"})
-    ev = (await device.receive_json())["event"]
-    await device.send_json({"id": 5, "type": "hapanel/device/render_result", "request_id": ev["request_id"],
-                            "error": "Could not save the theme", "error_key": "theme_failed", "error_detail": "nope"})
-    await device.receive_json()
-    res = await page.receive_json()
-    assert not res["success"] and res["error"]["translation_key"] == "app_theme_failed"
 
-    # Unbekanntes Gerät
-    await device.send_json({"id": 6, "type": "hapanel/device/state", "device_id": "gibtsnicht", "theme": st})
-    assert not (await device.receive_json())["success"]
+async def test_install(hass: HomeAssistant, monkeypatch) -> None:
+    """hapanel.install: APK über den adb-Zugang der Shelly-Elevate-Integration, ShellyElevate einstellen, Einrichtung per adb."""
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from homeassistant.helpers import device_registry as dr
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.hapanel import login
+    from custom_components.hapanel.devices import get_hub
+
+    await _setup(hass)
+    user = await hass.auth.async_create_user("Shelly Elevate", group_ids=["system-users"], local_only=True)
+
+    async def _user(_hass):
+        return user
+
+    monkeypatch.setattr(login, "async_user", _user)
+    hass.config.internal_url = "http://192.0.2.13:8123"
+    apk = Path(hass.config.path("hapanel"))
+    apk.mkdir(parents=True, exist_ok=True)
+    (apk / "hapanel.apk").write_bytes(b"APK")
+
+    calls: dict = {"apk": None, "shell": [], "settings": None}
+
+    class Adb:
+        async def async_install_apk(self, data, progress=None):
+            calls["apk"] = data
+
+        async def async_shell(self, command, *, timeout=30, auth_timeout=5):
+            calls["shell"].append(command)
+            return "a1b2c3d4e5f60718\n" if "android_id" in command else ""
+
+    se = MockConfigEntry(domain="shellyelevateintegration", title="Wall Display X2", data={"host": "192.0.2.120"})
+    se.add_to_hass(hass)
+    se.runtime_data = SimpleNamespace(adb=Adb())
+    se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2")})
+
+    async def set_settings(call):
+        calls["settings"] = dict(call.data)
+
+    hass.services.async_register("shellyelevateintegration", "set_settings", set_settings)
+
+    res = await hass.services.async_call("hapanel", "install", {"device_id": se_dev.id, "dashboard": "db-arbeitszimmer"},
+                                         blocking=True, return_response=True)
+    assert res["display_id"] == "a1b2c3d4e5f60718" and res["dashboard"] == "db-arbeitszimmer"
+    assert calls["apk"] == b"APK"
+    assert calls["settings"]["settings"] == {"displayModule": "app", "app.package": "io.github.chochb.hapanel", "app.keepInFront": True, "liteMode": False}
+    cmd = calls["shell"][-1]
+    assert cmd.startswith("am start -n io.github.chochb.hapanel/.MainActivity") and "--es dashboard db-arbeitszimmer" in cmd
+    assert "--es key " in cmd and "--es refresh_token " in cmd and "--es url http://192.0.2.13:8123" in cmd
+    hub = get_hub(hass)
+    assert "a1b2c3d4e5f60718" in hub.keys and "a1b2c3d4e5f60718" in hub.logins
+
+    # nur aktualisieren: nur die APK
+    calls["shell"].clear()
+    res = await hass.services.async_call("hapanel", "install", {"device_id": se_dev.id, "update_only": True}, blocking=True, return_response=True)
+    assert res == {"installed": True, "updated_only": True} and calls["shell"] == []
+
+    # kein Shelly-Elevate-Gerät
+    import pytest as _pt
+    from homeassistant.exceptions import ServiceValidationError
+
+    other = dr.async_get(hass).async_get_or_create(config_entry_id=(await _first_entry(hass)).entry_id, identifiers={("x", "y")})
+    with _pt.raises(ServiceValidationError):
+        await hass.services.async_call("hapanel", "install", {"device_id": other.id}, blocking=True, return_response=True)
+
+
+async def _first_entry(hass):
+    return hass.config_entries.async_entries("hapanel")[0]
 
 
 async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:

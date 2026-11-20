@@ -9,7 +9,9 @@ from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
-from homeassistant.core import CoreState, Event, HomeAssistant, callback
+from homeassistant.core import CoreState, Event, HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse, callback
+from homeassistant.exceptions import Unauthorized
+import voluptuous as vol
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
@@ -24,8 +26,24 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """WS-Befehle einmalig registrieren."""
+    """WS-Befehle und Aktionen einmalig registrieren."""
     websocket_api.async_register(hass)
+
+    async def _install(call: ServiceCall) -> ServiceResponse:
+        """HA Panel auf einem Shelly-Elevate-Display installieren bzw. aktualisieren (nur Admin)."""
+        if call.context.user_id:
+            user = await hass.auth.async_get_user(call.context.user_id)
+            if user is None or not user.is_admin:
+                raise Unauthorized(context=call.context)
+        from . import installer
+
+        return await installer.async_install(hass, call.data["device_id"], call.data.get("dashboard"), call.data.get("update_only", False))
+
+    hass.services.async_register(
+        DOMAIN, "install", _install,
+        schema=vol.Schema({vol.Required("device_id"): cv.string, vol.Optional("dashboard"): cv.string, vol.Optional("update_only", default=False): cv.boolean}),
+        supports_response=SupportsResponse.OPTIONAL,
+    )
     return True
 
 

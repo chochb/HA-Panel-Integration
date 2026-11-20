@@ -192,6 +192,8 @@ async def ws_backup_get(hass: HomeAssistant, connection: websocket_api.ActiveCon
         vol.Optional("takes_over"): [str],
         # ab App 1.04: Schlüssel des Displays ("" = noch keiner); fehlt das Feld, ist die App älter (approval.py)
         vol.Optional("key"): str,
+        # ab App 1.05: Zugangsart {type: refresh|token, client_id} – die Integration stellt den Refresh-Token aus (login.py)
+        vol.Optional("login"): dict,
     }
 )
 @websocket_api.async_response
@@ -246,7 +248,15 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
                               "screen": dev.get("screen") or {}}
     if new_key:
         result["key"] = new_key
+    if dev.get("mode"):
+        result["mode"] = dev["mode"]
     connection.send_result(msg_id, result)
+    # Zugang prüfen bzw. neu ausstellen (Benutzer „Shelly Elevate“), nicht blockierend
+    if "login" in msg:
+        from . import login as login_mod
+        from .devices import display_name
+
+        hass.async_create_task(login_mod.async_ensure(hass, hub, dev_id, msg.get("login"), display_name(hass, dev_id, dev)))
 
 
 @websocket_api.websocket_command(
@@ -313,21 +323,34 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
 )
 @websocket_api.async_response
 async def ws_device_set_theme(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """Theme und Modus für ein Display setzen. Die App schreibt sie ins Profil ihres Benutzers (frontend/set_user_data)."""
-    try:
-        result = await get_hub(hass).async_request(
-            msg["device_id"], {"type": "set_theme", "theme": msg["theme"], "mode": msg["mode"]}, timeout=10
-        )
-    except LookupError as err:
-        _device_error(connection, msg["id"], err)
+    """Theme und Modus für ein Display (ab 0.18.0): Theme an jede Ansicht seines Dashboards (HA-Standard `theme`,
+    mit Sicherung), Modus je Display in der Integration. Ältere Apps lesen das Theme aus dem Profil (bleibt unverändert)."""
+    from .checker import async_load_dashboard, dashboard_title, lovelace_dashboards
+
+    hub = get_hub(hass)
+    await hub.async_load()
+    dev = hub.devices.get(msg["device_id"])
+    if dev is None:
+        _error(connection, msg["id"], websocket_api.ERR_NOT_FOUND, "device_unknown", "Unknown display")
         return
-    except TimeoutError:
-        _error(connection, msg["id"], websocket_api.ERR_TIMEOUT, "device_timeout", "Display did not respond in time")
+    url = dev.get("target") or dev.get("dashboard") or ""
+    cfg = await async_load_dashboard(hass, url) if url else None
+    if cfg is None or url not in lovelace_dashboards(hass):
+        _error(connection, msg["id"], websocket_api.ERR_NOT_FOUND, "dashboard_not_found", "Dashboard not found")
         return
-    if result.get("error"):
-        _error(connection, msg["id"], websocket_api.ERR_UNKNOWN_ERROR, f"app_{result.get('error_key') or 'theme_failed'}",
-               str(result["error"]), detail=str(result.get("error_detail") or ""))
-        return
+    theme = msg["theme"]
+    views = cfg.get("views") or []
+    if any((v.get("theme") or "") != theme for v in views if isinstance(v, dict)):
+        await async_save_backup(hass, url, cfg, dashboard_title(hass, url), "vor Theme")
+        for v in views:
+            if not isinstance(v, dict):
+                continue
+            if theme:
+                v["theme"] = theme
+            else:
+                v.pop("theme", None)
+        await lovelace_dashboards(hass)[url].async_save(cfg)
+    await hub.async_set_mode(msg["device_id"], msg["mode"])
     connection.send_result(msg["id"], {"ok": True})
 
 
