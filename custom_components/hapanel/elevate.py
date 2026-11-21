@@ -5,7 +5,11 @@ ShellyElevate bleibt für Sensoren, Relais, Sprache und Medien zuständig; was H
 Speicher der Integration ``shellyelevateintegration`` (``entry.runtime_data.settings``) – keine eigene
 Verbindung. Das ist keine offizielle Schnittstelle: fehlt der Aufbau, lautet das Ergebnis „unreadable“.
 
-Start: ShellyElevate startet HA Panel nach einem Neustart des Displays und hält es vorn – über sein
+Start: Ab App 1.39 startet HA Panel sich selbst (Startmeldung des Systems, eigener Wächter) und meldet das als
+``start`` in ``takes_over`` – aber nur, wenn es nachweislich funktioniert (Startmeldung in diesem Systemstart
+erhalten, ab Android 10 Recht „Über anderen Apps einblenden“). Dann gehört ShellyElevate in den Lite-Modus,
+damit nicht zwei Wächter um den Vordergrund streiten.
+Sonst startet ShellyElevate HA Panel nach einem Neustart des Displays und hält es vorn – über sein
 Anzeigemodul „app“ (``displayModule=app``, ``app.package``, ``app.keepInFront``). Das wirkt nur ohne
 Lite-Modus: Im Lite-Modus überspringt ShellyElevate beim Booten die Oberfläche und der Wächter ruht.
 Kennt ShellyElevate das Anzeigemodul nicht (``displayModule`` fehlt), gilt die alte Regel „Lite-Modus an“.
@@ -38,6 +42,8 @@ START_RULES: tuple[tuple[str, Any, str | None], ...] = (
     ("app.keepInFront", True, None),      # Wächter holt HA Panel zurück, wenn der Launcher vorn ist
     ("liteMode", False, None),            # im Lite-Modus startet ShellyElevate beim Booten nichts
 )
+# HA Panel startet selbst (takes_over „start“): ShellyElevate startet nichts
+SELF_START_RULES: tuple[tuple[str, Any, str | None], ...] = (("liteMode", True, None),)
 # ShellyElevate ohne Anzeigemodule: nur verhindern, dass der Kiosk-Wächter die eigene Ansicht nach vorn holt
 LEGACY_START_RULES: tuple[tuple[str, Any, str | None], ...] = (("liteMode", True, None),)
 TAKEOVER_RULES: tuple[tuple[str, Any, str | None], ...] = (
@@ -49,8 +55,12 @@ TAKEOVER_RULES: tuple[tuple[str, Any, str | None], ...] = (
 REQUIRED = {"app.package"}
 
 
-def rules(settings: dict[str, Any]) -> tuple[tuple[str, Any, str | None], ...]:
-    return (START_RULES if "displayModule" in settings else LEGACY_START_RULES) + TAKEOVER_RULES
+def rules(settings: dict[str, Any], takes: set[str] | frozenset[str] = frozenset()) -> tuple[tuple[str, Any, str | None], ...]:
+    if "start" in takes:
+        start = SELF_START_RULES
+    else:
+        start = START_RULES if "displayModule" in settings else LEGACY_START_RULES
+    return start + TAKEOVER_RULES
 
 
 def _mac(net: dict[str, Any]) -> str:
@@ -105,7 +115,7 @@ def check(hass: HomeAssistant, dev: dict[str, Any]) -> dict[str, Any]:
     takes = set(dev.get("takes_over") or [])
     conflicts = [
         {"key": key, "is": settings.get(key, ""), "want": want}
-        for key, want, needs in rules(settings)
+        for key, want, needs in rules(settings, takes)
         if (needs is None or needs in takes) and (key in settings or key in REQUIRED) and settings.get(key, "") != want
     ]
     return {"status": "conflicts" if conflicts else "ok", "entry": entry.title, "entry_id": entry.entry_id, "conflicts": conflicts}

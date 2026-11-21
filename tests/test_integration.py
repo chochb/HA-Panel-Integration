@@ -203,7 +203,7 @@ async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     from homeassistant.helpers import device_registry as dr
     from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-    from custom_components.hapanel import login
+    from custom_components.hapanel import installer, login
     from custom_components.hapanel.devices import get_hub
 
     await _setup(hass)
@@ -243,6 +243,10 @@ async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     assert res["dashboard"] == "db-arbeitszimmer" and "display_id" not in res
     assert calls["apk"] == b"APK"
     assert calls["settings"]["settings"] == {"displayModule": "app", "app.package": "io.github.chochb.hapanel", "app.keepInFront": True, "liteMode": False}
+    # ab 0.24.0: Rechte für den eigenen Start der App (Einblenden, Doze, Unisoc-Startsperre)
+    assert "appops set io.github.chochb.hapanel SYSTEM_ALERT_WINDOW allow" in calls["shell"]
+    assert "dumpsys deviceidle whitelist +io.github.chochb.hapanel" in calls["shell"]
+    assert any(c.startswith("su 0 sh -c ") and "appPowerSaveConfig.xml" in c for c in calls["shell"])
     cmd = calls["shell"][-1]
     assert cmd.startswith("am start -n io.github.chochb.hapanel/.MainActivity") and "--es dashboard db-arbeitszimmer" in cmd
     assert "--es key " in cmd and "--es refresh_token " in cmd and "--es url http://192.0.2.13:8123" in cmd
@@ -263,10 +267,10 @@ async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     assert hub.devices["appid1234567890a"]["target"] == "db-arbeitszimmer"
     assert hass.states.async_entity_ids("binary_sensor")
 
-    # nur aktualisieren: nur die APK
+    # nur aktualisieren: APK und Start-Rechte (ab 0.24.0), kein Start, keine Einstellungen
     calls["shell"].clear()
     res = await hass.services.async_call("hapanel", "install", {"device_id": se_dev.id, "update_only": True}, blocking=True, return_response=True)
-    assert res == {"installed": True, "updated_only": True} and calls["shell"] == []
+    assert res == {"installed": True, "updated_only": True} and calls["shell"] == list(installer.START_RIGHTS)
 
     # kein Shelly-Elevate-Gerät
     import pytest as _pt
@@ -489,6 +493,18 @@ async def test_elevate_start_app(hass: HomeAssistant, hass_ws_client) -> None:
     # Reihenfolge: Anzeigemodul vor Lite-Modus
     assert list(calls[0]["settings"]) == ["displayModule", "app.package", "liteMode"] and calls[0]["device_id"] == [se_dev.id]
     assert elevate.check(hass, dev)["status"] == "ok"
+
+
+async def test_elevate_self_start() -> None:
+    """Ab 0.24.0: App meldet „start“ (startet sich selbst) -> ShellyElevate in den Lite-Modus, Anzeigemodul egal."""
+    from custom_components.hapanel import elevate
+
+    full = {"displayModule": "app", "app.package": "io.github.chochb.hapanel", "app.keepInFront": True, "liteMode": False}
+    assert [r[0] for r in elevate.rules(full, {"start"}) if r[2] is None] == ["liteMode"]
+    assert dict((k, v) for k, v, n in elevate.rules(full, {"start"}) if n is None) == {"liteMode": True}
+    # ohne „start“ wie bisher: ShellyElevate startet HA Panel (Lite aus)
+    assert ("liteMode", False, None) in elevate.rules(full, set())
+    assert ("liteMode", True, None) in elevate.rules({"liteMode": False}, set())
 
 
 async def test_elevate_fix(hass: HomeAssistant, hass_ws_client) -> None:

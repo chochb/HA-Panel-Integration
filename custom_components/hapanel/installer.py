@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 from pathlib import Path
 import shlex
 from typing import Any
@@ -28,6 +29,8 @@ from homeassistant.helpers.network import NoURLAvailableError, get_url
 from . import login
 from .const import DOMAIN
 from .elevate import ELEVATE_DOMAIN, PANEL_PACKAGE
+
+_LOGGER = logging.getLogger(__name__)
 
 APK_DIR = "hapanel"
 APK_NAME = "hapanel.apk"
@@ -74,6 +77,35 @@ def _elevate(hass: HomeAssistant, device_id: str) -> tuple[Any, Any]:
     return entry, adb
 
 
+# Rechte für den eigenen Start (App ab 1.39, Autostart.kt). Jeder Schritt einzeln und ohne Abbruch bei Fehlern:
+# - „Über anderen Apps einblenden“: ab Android 10 Voraussetzung, damit sich HA Panel aus dem Hintergrund nach vorn holt.
+# - Ausnahme von der Energiesparsteuerung (Doze), wie ShellyElevate.
+# - Unisoc-Displays (X2, Android 8.1): Herstellersperre „autolaunch“ in /data/system/appPowerSaveConfig.xml verwirft die
+#   Startmeldung; Eintrag auf autolaunch/secondarylaunch="2" (wie ShellyElevate). Nur wenn die Datei existiert und su geht;
+#   per cat statt sed -i, damit Besitzer und SELinux-Kontext bleiben. Wirkt ab dem nächsten Neustart.
+_APSC = (
+    r'F=/data/system/appPowerSaveConfig.xml; [ -f "$F" ] || exit 0; P=' + PANEL_PACKAGE + r'; T=/data/local/tmp/hapanel-apsc.tmp; '
+    r'if grep -q "\"$P\"" "$F"; then '
+    r'sed "/\"$P\"/s/autolaunch=\"[0-9]\" secondarylaunch=\"[0-9]\"/autolaunch=\"2\" secondarylaunch=\"2\"/" "$F" > "$T"; '
+    r'else sed "s#</app_powersave_config>#<package name=\"$P\" optimize=\"0\" alarm=\"0\" wakelock=\"0\" network=\"0\" '
+    r'autolaunch=\"2\" secondarylaunch=\"2\" lockscreencleanup=\"0\" consumertype=\"0\" />\n</app_powersave_config>#" "$F" > "$T"; fi '
+    r'&& [ -s "$T" ] && cat "$T" > "$F"; rm -f "$T"'
+)
+START_RIGHTS: tuple[str, ...] = (
+    f"appops set {PANEL_PACKAGE} SYSTEM_ALERT_WINDOW allow",
+    f"dumpsys deviceidle whitelist +{PANEL_PACKAGE}",
+    f"su 0 sh -c {shlex.quote(_APSC)}",
+)
+
+
+async def _async_start_rights(adb: Any) -> None:
+    for cmd in START_RIGHTS:
+        try:
+            await adb.async_shell(cmd)
+        except Exception:  # noqa: BLE001 – Rechte sind Zusatz; ohne sie startet weiter ShellyElevate HA Panel
+            _LOGGER.debug("Startrecht nicht gesetzt: %s", cmd.split(" ")[0], exc_info=True)
+
+
 async def async_install(hass: HomeAssistant, device_id: str, dashboard: str | None, update_only: bool = False) -> dict[str, Any]:
     from .devices import get_hub
 
@@ -90,6 +122,7 @@ async def async_install(hass: HomeAssistant, device_id: str, dashboard: str | No
         await adb.async_install_apk(apk)
     except Exception as err:  # noqa: BLE001 – Fehlertext der fremden Integration weitergeben
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_failed", translation_placeholders={"error": str(err) or type(err).__name__}) from err
+    await _async_start_rights(adb)
     if update_only:
         return {"installed": True, "updated_only": True}
 
