@@ -448,3 +448,48 @@ def test_findings_markdown_positions():
                             entry("Licht", ["views", 1, "sections", 0, "cards", 3]),
                             entry("Uhr", ["views", 0, "sections", 0, "cards", 0])], "de", cfg)
     assert "**Licht (Arbeitszimmer, Nr. 2)**" in md and "**Licht (klima, Nr. 4)**" in md and "**Uhr**" in md
+
+
+STYLE = json.loads((Path(__file__).parents[2] / "hapanel" / "app" / "src" / "main" / "assets" / "style-standard.json").read_text(encoding="utf-8")) \
+    if (Path(__file__).parents[2] / "hapanel" / "app" / "src" / "main" / "assets" / "style-standard.json").exists() else {
+    "properties": ["--*", "background", "background-color", "color", "border", "border-radius", "opacity", "box-shadow",
+                   "font-size", "font-weight", "backdrop-filter", "content"],
+    "selectors": {"card_mod": {"ha-card": "", ":host": "", "ha-state-icon": "", "ha-card::before": ""},
+                  "bubble": {".bubble-button-card-container": "", ".bubble-name": "", ".bubble-icon": "", ".bubble-pop-up": ""}},
+    "templates": {"jinja": "", "js-einfach": ""},
+}
+
+
+def _style_findings(card, with_style=True):
+    caps = copy.deepcopy(CAPS)
+    if with_style:
+        caps["style"] = STYLE
+    caps["bubble"]["button"]["keys"].append("styles")
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [card]}]}]}
+    res = analyzer.analyze(cfg, "x", caps, lang="de")
+    return [f["message"] for f in analyzer._flatten(res["tree"])]
+
+
+def test_style_standard_card_mod():
+    """Mit Stil-Standard: card_mod innerhalb → kein Befund (auch kein allgemeiner „teilweise“-Text); außerhalb → Befund mit Einträgen."""
+    inside = {"type": "markdown", "content": "x", "card_mod": {"style": "ha-card { background: red; border-radius: 4px; opacity: 0.5 }"}}
+    msgs = _style_findings(inside)
+    assert not any("Stil" in m or "card_mod" in m for m in msgs), msgs
+    out = {"type": "markdown", "content": "x", "card_mod": {"style": "ha-card { padding: 4px; color: red } .title { margin: 0 }"}}
+    msgs = _style_findings(out)
+    hit = [m for m in msgs if "außerhalb des Stil-Standards" in m]
+    assert hit and "padding" in hit[0] and ".title" in hit[0] and "margin" in hit[0] and "color" not in hit[0], msgs
+    nested = {"type": "markdown", "content": "x", "card_mod": {"style": {"ha-markdown$": "h1 { color: red }"}}}
+    assert any("verschachtelten" in m for m in _style_findings(nested))
+    # ohne Stil-Standard (ältere App): weiter der allgemeine Text der Fähigkeiten
+    assert any("Hintergrundfarbe" in m for m in _style_findings(out, with_style=False))
+
+
+def test_style_standard_bubble_js():
+    simple = {"type": "custom:bubble-card", "card_type": "button", "name": "a",
+              "styles": ".bubble-name { color: ${state === 'on' ? 'red' : 'blue'} !important; }"}
+    assert not any("Stil" in m for m in _style_findings(simple))
+    complex_ = {"type": "custom:bubble-card", "card_type": "button", "name": "a",
+                "styles": ".bubble-name { color: ${hass.states['x'].state.includes('a') ? 'red' : 'blue'}; } .bubble-sub-button-1 { display: none }"}
+    hit = [m for m in _style_findings(complex_) if "außerhalb" in m]
+    assert hit and "js-komplex" in hit[0] and "display" in hit[0] and ".bubble-sub-button-1" in hit[0], hit

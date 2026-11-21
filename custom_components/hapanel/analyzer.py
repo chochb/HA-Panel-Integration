@@ -18,8 +18,13 @@ from typing import Any
 
 try:  # als Paket in HA
     from .i18n import ACT, LOC, M, lang_of, msg_key, render
+    from . import stylecheck
 except ImportError:  # einzeln geladen (Tests ohne HA): Nachbardatei direkt laden
     import importlib.util as _ilu
+
+    _sspec = _ilu.spec_from_file_location("hapanel_stylecheck", Path(__file__).with_name("stylecheck.py"))
+    stylecheck = _ilu.module_from_spec(_sspec)
+    _sspec.loader.exec_module(stylecheck)  # type: ignore[union-attr]
 
     _spec = _ilu.spec_from_file_location("hapanel_i18n", Path(__file__).with_name("i18n.py"))
     _i18n = _ilu.module_from_spec(_spec)
@@ -30,6 +35,8 @@ OK = "ok"
 SUPERFLUOUS = "superfluous"
 PARTIAL = "partial"
 UNSUPPORTED = "unsupported"
+
+_STYLE_KEYS = ("card_mod", "styles")
 
 _RANK = {OK: 0, SUPERFLUOUS: 1, PARTIAL: 2, UNSUPPORTED: 3}
 
@@ -135,6 +142,8 @@ class Analyzer:
         theme: dict[str, Any] | None = None,
     ) -> None:
         self.caps = caps
+        # Stil-Standard der App (ab App 1.13): card_mod und Bubble-styles werden gegen ihn geprüft
+        self.style = caps.get("style") if isinstance(caps.get("style"), dict) else None
         # Theme-Stand des Displays (ab App 0.32 mit "check": keys/used/unparsed)
         self.theme_info = theme if isinstance(theme, dict) else None
         self.lang = lang_of(lang)
@@ -189,7 +198,8 @@ class Analyzer:
         what = what or M("what_option")
         good: list[str] = []
         for key in obj:
-            if key in keys:
+            if key in keys or (self.style is not None and key in _STYLE_KEYS and key in partial):
+                # mit Stil-Standard prüft _style die Stile selbst; der allgemeine „teilweise“-Text entfällt
                 good.append(key)
             elif key in partial:
                 node.add(PARTIAL, M("key_partial", key=key, msg=LOC(partial[key])))
@@ -390,6 +400,17 @@ class Analyzer:
         if bad:
             node.add(PARTIAL, M("name_parts", parts=", ".join(map(str, bad))))
 
+    def _style(self, node: _Node, key: str, val: Any) -> None:
+        """card_mod bzw. Bubble-styles gegen den Stil-Standard: nur melden, was außerhalb liegt."""
+        source = "card_mod" if key == "card_mod" else "bubble"
+        out = stylecheck.outside(self.style or {}, source, val)
+        items = [*out["prop"], *out["sel"], *out["tpl"]]
+        if items:
+            shown = ", ".join(items[:6]) + (f" … (+{len(items) - 6})" if len(items) > 6 else "")
+            node.add(PARTIAL, M("style_outside", src=key, items=shown), keymsg=M("style_outside", src=key))
+        if out["nested"]:
+            node.add(PARTIAL, M("style_nested", paths=", ".join(out["nested"][:3])), keymsg=M("style_nested"))
+
     def _common_values(self, node: _Node, obj: dict[str, Any], path: PathT, good: list[str]) -> None:
         """Werte gemeinsamer Schlüssel prüfen (Aktionen, Sichtbarkeit, Icons …)."""
         for key in good:
@@ -411,6 +432,8 @@ class Analyzer:
                 self._image(node, val, kpath)
             elif key == "sub_button":
                 self._sub_buttons(node, val, kpath)
+            elif key in _STYLE_KEYS and self.style is not None:
+                self._style(node, key, val)
             elif key == "button_action" and isinstance(val, dict):
                 for akey in self._keys(node, val, kpath, ["tap_action", "hold_action", "double_tap_action"], what=M("what_button_action")):
                     self._action(node, val[akey], kpath + [akey])

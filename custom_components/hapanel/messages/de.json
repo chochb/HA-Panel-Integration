@@ -92,5 +92,7 @@
   "se_automaticBrightness": "Automatische Helligkeit",
   "se_nightModeEnabled": "Nachtmodus",
   "se_on": "an",
-  "se_off": "aus"
+  "se_off": "aus",
+  "style_outside": "Stil ({src}) teils außerhalb des Stil-Standards – das Display übernimmt das nicht: {items}",
+  "style_nested": "card_mod mit verschachtelten Pfaden ({paths}) – liegt außerhalb des Stil-Standards, das Display übernimmt das nicht"
 }
