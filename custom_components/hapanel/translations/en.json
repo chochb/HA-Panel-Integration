@@ -95,6 +95,11 @@
       "density": {
         "name": "Display density"
       }
+    },
+    "update": {
+      "app_update": {
+        "name": "App"
+      }
     }
   },
   "issues": {
@@ -225,6 +230,9 @@
     },
     "login_no_elevate": {
       "message": "The Shelly Elevate integration is needed for the display login"
+    },
+    "install_apk_mismatch": {
+      "message": "APK does not match hapanel.json (sha256) – copy both files again"
     }
   },
   "services": {

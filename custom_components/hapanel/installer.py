@@ -2,7 +2,8 @@
 
 Nutzt den adb-Zugang, den shellyelevateintegration je Display hält (entry.runtime_data.adb, AdbManager) – intern, keine
 offizielle Schnittstelle (geplant: PR „install_apk“ upstream). Ablauf:
-1. APK (vorerst /config/hapanel/hapanel.apk, später GitHub-Release) per adb installieren
+1. APK (vorerst /config/hapanel/hapanel.apk mit hapanel.json, später GitHub-Release) per adb installieren;
+   steht in hapanel.json eine sha256, muss sie zur APK passen
 2. ShellyElevate einstellen: Anzeigemodul „app“ mit HA Panel, Lite-Modus aus (offizielle Aktion set_settings)
 3. Schlüssel und Zugang (Refresh-Token) als Einmal-Einrichtung vormerken: Die Gerätekennung der App (ANDROID_ID) ist
    seit Android 8 je App verschieden und per adb-Shell nicht lesbar; die Integration ordnet Schlüssel und Zugang bei der
@@ -13,6 +14,8 @@ Nur „update“: nur Schritt 1; Zugang, Schlüssel und Einstellungen bleiben.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from pathlib import Path
 import shlex
 from typing import Any
@@ -28,10 +31,25 @@ from .elevate import ELEVATE_DOMAIN, PANEL_PACKAGE
 
 APK_DIR = "hapanel"
 APK_NAME = "hapanel.apk"
+INFO_NAME = "hapanel.json"
 
 
 def apk_path(hass: HomeAssistant) -> Path:
     return Path(hass.config.path(APK_DIR, APK_NAME))
+
+
+def _read_info(path: Path) -> dict[str, Any] | None:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) and data.get("version") else None
+
+
+async def async_apk_info(hass: HomeAssistant) -> dict[str, Any] | None:
+    """Angaben zur bereitgestellten APK (hapanel.json vom Build: version, version_code, sha256) oder None."""
+    path = Path(hass.config.path(APK_DIR, INFO_NAME))
+    return await hass.async_add_executor_job(_read_info, path)
 
 
 def _elevate(hass: HomeAssistant, device_id: str) -> tuple[Any, Any]:
@@ -64,6 +82,10 @@ async def async_install(hass: HomeAssistant, device_id: str, dashboard: str | No
     apk = await hass.async_add_executor_job(lambda: path.read_bytes() if path.is_file() else None)
     if not apk:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_no_apk", translation_placeholders={"path": str(path)})
+    # passt die APK nicht zur Versionsdatei (halb kopiert, vertauscht), nicht installieren
+    info = await async_apk_info(hass)
+    if info and info.get("sha256") and hashlib.sha256(apk).hexdigest() != str(info["sha256"]).lower():
+        raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_apk_mismatch")
     try:
         await adb.async_install_apk(apk)
     except Exception as err:  # noqa: BLE001 – Fehlertext der fremden Integration weitergeben

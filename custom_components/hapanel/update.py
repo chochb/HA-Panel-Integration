@@ -1,0 +1,61 @@
+"""Update-Eintrag je Display (ab 0.20.0): installierte App-Version gegen die bereitgestellte APK.
+
+Quelle (Entscheidung 21.11.2026): Datei in HA, /config/hapanel/hapanel.apk mit hapanel.json (version, version_code,
+sha256), beides vom Build auf Jarvis. Installieren nutzt den Installer (nur Update: APK per adb über ShellyElevate;
+Zugang, Schlüssel und Einstellungen bleiben). Später auf GitHub-Releases umstellbar (installer.async_apk_info).
+"""
+
+from __future__ import annotations
+
+from datetime import timedelta
+from typing import Any
+
+from homeassistant.components.update import UpdateEntity, UpdateEntityFeature
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
+from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
+
+from . import elevate, installer
+from .const import DOMAIN
+from .entity import DisplayEntity, async_setup_display_platform
+
+SCAN_INTERVAL = timedelta(minutes=5)
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [PanelUpdate(hub, dev_id)])
+
+
+class PanelUpdate(DisplayEntity, UpdateEntity):
+    """App HA Panel auf diesem Display: installiert (meldet die App) gegen bereitgestellt (hapanel.json)."""
+
+    _attr_should_poll = True
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_supported_features = UpdateEntityFeature.INSTALL
+    _attr_title = "HA Panel"
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "app_update")
+        self._info: dict[str, Any] | None = None
+
+    @property
+    def installed_version(self) -> str | None:
+        return self.dev.get("app_version") or None
+
+    @property
+    def latest_version(self) -> str | None:
+        # ohne bereitgestellte APK: kein Update bekannt (Zustand „aus“ statt „unbekannt“)
+        return (self._info or {}).get("version") or self.installed_version
+
+    async def async_update(self) -> None:
+        self._info = await installer.async_apk_info(self.hass)
+
+    async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
+        se = elevate.find_device(self.hass, self.dev)
+        if se is None:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_not_elevate")
+        await installer.async_install(self.hass, se.id, None, update_only=True)
+        # Die App startet neu und meldet sich mit der neuen Version an (Zustand folgt über die Anmeldung)
+        self._info = await installer.async_apk_info(self.hass)

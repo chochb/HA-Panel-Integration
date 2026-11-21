@@ -95,6 +95,11 @@
       "density": {
         "name": "Anzeigedichte"
       }
+    },
+    "update": {
+      "app_update": {
+        "name": "App"
+      }
     }
   },
   "issues": {
@@ -225,6 +230,9 @@
     },
     "login_no_elevate": {
       "message": "Für die Anmeldung der Displays wird die Shelly-Elevate-Integration gebraucht"
+    },
+    "install_apk_mismatch": {
+      "message": "APK passt nicht zu hapanel.json (sha256) – beide Dateien neu kopieren"
     }
   },
   "services": {

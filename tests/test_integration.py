@@ -531,3 +531,66 @@ async def test_elevate_fix(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     assert not [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_")]
 
+
+
+async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
+    """Ab 0.20.0: Update-Eintrag je Display – installiert (App) gegen bereitgestellt (hapanel.json), Installieren nur Update."""
+    import hashlib
+    import json
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from homeassistant.exceptions import HomeAssistantError
+    from homeassistant.helpers import entity_registry as er
+    from homeassistant.helpers.entity_component import async_update_entity
+
+    from custom_components.hapanel import elevate, installer
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    ent = er.async_get(hass).async_get_entity_id("update", "hapanel", "az_app_update")
+    assert ent
+
+    # ohne bereitgestellte APK: kein Update
+    await async_update_entity(hass, ent)
+    assert hass.states.get(ent).state == "off"
+
+    folder = Path(hass.config.path("hapanel"))
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "hapanel.apk").write_bytes(b"APK-108")
+    (folder / "hapanel.json").write_text(json.dumps({"version": "1.08", "version_code": 109,
+                                                     "sha256": hashlib.sha256(b"APK-108").hexdigest()}))
+    await async_update_entity(hass, ent)
+    st = hass.states.get(ent)
+    assert st.state == "on" and st.attributes["installed_version"] == "1.07" and st.attributes["latest_version"] == "1.08"
+
+    calls = []
+
+    async def fake_install(_hass, device_id, dashboard, update_only=False):
+        calls.append((device_id, dashboard, update_only))
+        return {"installed": True}
+
+    monkeypatch.setattr(elevate, "find_device", lambda _hass, _dev: SimpleNamespace(id="se-dev"))
+    monkeypatch.setattr(installer, "async_install", fake_install)
+    await hass.services.async_call("update", "install", {"entity_id": ent}, blocking=True)
+    assert calls == [("se-dev", None, True)]
+
+    # APK passt nicht zur Versionsdatei: nicht installieren
+    monkeypatch.undo()
+    installed = []
+
+    class Adb:
+        async def async_install_apk(self, data, progress=None):
+            installed.append(data)
+
+    monkeypatch.setattr(installer, "_elevate", lambda _hass, _id: (SimpleNamespace(title="X2"), Adb()))
+    (folder / "hapanel.apk").write_bytes(b"ANDERE")
+    with pytest.raises(HomeAssistantError):
+        await installer.async_install(hass, "se-dev", None, update_only=True)
+    assert not installed
+    (folder / "hapanel.apk").write_bytes(b"APK-108")
+    assert (await installer.async_install(hass, "se-dev", None, update_only=True))["updated_only"]
+    assert installed == [b"APK-108"]
