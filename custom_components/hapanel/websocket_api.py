@@ -124,6 +124,8 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
         result["key"] = new_key
     if dev.get("mode"):
         result["mode"] = dev["mode"]
+    # Titelleiste (ab 0.22.0, App ab 1.20); ältere Apps ignorieren den Schlüssel
+    result["header"] = bool(dev.get("header", True))
     connection.send_result(msg_id, result)
     # Zugang prüfen bzw. neu ausstellen (Benutzer „Shelly Elevate“), nicht blockierend
     if "login" in msg:

@@ -287,7 +287,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
     res = await device.receive_json()
-    assert res["success"] and res["result"] == {"night": False, "screen": {}}
+    assert res["success"] and res["result"] == {"night": False, "screen": {}, "header": True}
     await hass.async_block_till_done()
     ent = next(e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode"))
     assert hass.states.get(ent).state == "off"
@@ -303,7 +303,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     # neue Anmeldung bekommt den gespeicherten Wert
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
-    assert (await device2.receive_json())["result"] == {"night": True, "screen": {}}
+    assert (await device2.receive_json())["result"] == {"night": True, "screen": {}, "header": True}
 
 
 async def test_reset_ignored(hass: HomeAssistant, hass_ws_client) -> None:
@@ -695,3 +695,26 @@ async def test_onboard(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     panel_dev = dr.async_get(hass).async_get_device(identifiers={("hapanel", "bad")})
     assert panel_dev.name == "Wall Display Bad HA Panel"
     assert panel_dev.area_id == bad_area.id
+
+
+async def test_header_switch(hass: HomeAssistant, hass_ws_client) -> None:
+    """Ab 0.22.0: Schalter „Titelleiste“ je Display (Standard an), Auftrag set_header, Anmeldeantwort header."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.20"})
+    res = await device.receive_json()
+    assert res["success"] and res["result"]["header"] is True
+    await hass.async_block_till_done()
+    ent = er.async_get(hass).async_get_entity_id("switch", "hapanel", "az_header")
+    assert ent and hass.states.get(ent).state == "on"
+
+    await hass.services.async_call("switch", "turn_off", {"entity_id": ent}, blocking=True)
+    assert (await device.receive_json())["event"] == {"type": "set_header", "show": False}
+    await hass.async_block_till_done()
+    assert hass.states.get(ent).state == "off"
+
+    device2 = await hass_ws_client(hass)
+    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.20"})
+    assert (await device2.receive_json())["result"]["header"] is False

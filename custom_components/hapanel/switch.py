@@ -24,7 +24,7 @@ from .screen import ScreenEntity
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
-                                       lambda hub, dev_id: [NightSwitch(hub, dev_id)]
+                                       lambda hub, dev_id: [NightSwitch(hub, dev_id), HeaderSwitch(hub, dev_id)]
                                        + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES])
 
 
@@ -71,6 +71,37 @@ class NightSwitch(DisplayEntity, SwitchEntity):
     async def _set(self, dark: bool) -> None:
         try:
             await self.hub.async_set_night(self.dev_id, dark)
+        except LookupError as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
+            ) from err
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._set(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._set(False)
+
+
+class HeaderSwitch(DisplayEntity, SwitchEntity):
+    """Titelleiste (Kopfzeile wie HA) auf dem Display (ab App 1.20, Standard: an).
+
+    Aus blendet sie auf diesem Display aus; ein Dashboard mit kiosk_mode.hide_header blendet sie unabhängig davon aus.
+    """
+
+    _attr_icon = "mdi:page-layout-header"
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "header")
+
+    @property
+    def is_on(self) -> bool:
+        return bool(self.dev.get("header", True))
+
+    async def _set(self, show: bool) -> None:
+        try:
+            await self.hub.async_set_header(self.dev_id, show)
         except LookupError as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"

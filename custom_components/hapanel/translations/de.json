@@ -61,6 +61,9 @@
       },
       "auto_brightness": {
         "name": "Automatische Helligkeit"
+      },
+      "header": {
+        "name": "Titelleiste"
       }
     },
     "light": {
