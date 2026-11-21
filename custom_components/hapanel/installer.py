@@ -4,7 +4,9 @@ Nutzt den adb-Zugang, den shellyelevateintegration je Display hält (entry.runti
 offizielle Schnittstelle (geplant: PR „install_apk“ upstream). Ablauf:
 1. APK (vorerst /config/hapanel/hapanel.apk, später GitHub-Release) per adb installieren
 2. ShellyElevate einstellen: Anzeigemodul „app“ mit HA Panel, Lite-Modus aus (offizielle Aktion set_settings)
-3. Gerätekennung (ANDROID_ID) lesen, Schlüssel ausstellen (= freigegeben) und Zugang (Refresh-Token) erzeugen
+3. Schlüssel und Zugang (Refresh-Token) als Einmal-Einrichtung vormerken: Die Gerätekennung der App (ANDROID_ID) ist
+   seit Android 8 je App verschieden und per adb-Shell nicht lesbar; die Integration ordnet Schlüssel und Zugang bei der
+   ersten Anmeldung mit diesem Schlüssel zu (devices.DeviceHub.add_setup / authorize, gilt 1 Stunde)
 4. App per adb einrichten: URL, Dashboard, Refresh-Token, Client-ID, Schlüssel
 Nur „update“: nur Schritt 1; Zugang, Schlüssel und Einstellungen bleiben.
 """
@@ -12,7 +14,6 @@ Nur „update“: nur Schritt 1; Zugang, Schlüssel und Einstellungen bleiben.
 from __future__ import annotations
 
 from pathlib import Path
-import re
 import shlex
 from typing import Any
 
@@ -27,7 +28,6 @@ from .elevate import ELEVATE_DOMAIN, PANEL_PACKAGE
 
 APK_DIR = "hapanel"
 APK_NAME = "hapanel.apk"
-_ID_RE = re.compile(r"^[0-9a-fA-F]{8,32}$")
 
 
 def apk_path(hass: HomeAssistant) -> Path:
@@ -73,10 +73,7 @@ async def async_install(hass: HomeAssistant, device_id: str, dashboard: str | No
 
     hub = get_hub(hass)
     await hub.async_load()
-    android_id = (await adb.async_shell("settings get secure android_id")).strip()
-    if not _ID_RE.match(android_id):
-        raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_no_id")
-    url_path = dashboard or (hub.devices.get(android_id) or {}).get("target") or ""
+    url_path = dashboard or ""
     if not url_path:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_no_dashboard")
     try:
@@ -89,10 +86,8 @@ async def async_install(hass: HomeAssistant, device_id: str, dashboard: str | No
         {"device_id": [device_id], "settings": {"displayModule": "app", "app.package": PANEL_PACKAGE, "app.keepInFront": True, "liteMode": False}},
         blocking=True,
     )
-    key = hub.issue_key(android_id)
-    refresh = await login.async_issue(hass, hub, android_id, entry.title)
-    if android_id in hub.devices:
-        hub.devices[android_id]["target"] = url_path
+    refresh, token_id = await login.async_issue_new(hass, entry.title)
+    key = hub.add_setup(token_id, url_path)
     cmd = " ".join([
         f"am start -n {PANEL_PACKAGE}/.MainActivity",
         "--es url", shlex.quote(base),
@@ -102,4 +97,4 @@ async def async_install(hass: HomeAssistant, device_id: str, dashboard: str | No
         "--es key", shlex.quote(key),
     ])
     await adb.async_shell(cmd)
-    return {"installed": True, "display_id": android_id, "dashboard": url_path, "url": base}
+    return {"installed": True, "dashboard": url_path, "url": base}

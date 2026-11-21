@@ -9,6 +9,7 @@ intern (keine offizielle Schnittstelle, gekapselt hier).
 
 from __future__ import annotations
 
+import hashlib
 import inspect
 import logging
 from typing import Any
@@ -52,6 +53,27 @@ def _remove(hass: HomeAssistant, token: Any) -> None:
         _LOGGER.debug("Refresh-Token nicht entfernbar: %s", err)
 
 
+def token_hash(token: str) -> str:
+    """Kurzer Hash eines Refresh-Tokens – die App meldet ihn, damit die Integration weiß, welchen Token sie hat."""
+    return hashlib.sha256(token.encode()).hexdigest()[:16]
+
+
+async def async_issue_new(hass: HomeAssistant, title: str) -> tuple[str, str]:
+    """Refresh-Token ohne Zuordnung (Installation): (Token, Token-ID)."""
+    user = await async_user(hass)
+    token = await hass.auth.async_create_refresh_token(user, client_id=CLIENT_ID, client_name=f"{CLIENT_NAME}: {title}")
+    return str(token.token), token.id
+
+
+def remove(hass: HomeAssistant, token_id: str | None) -> None:
+    """Token widerrufen (z. B. verfallene Einrichtung)."""
+    if not token_id:
+        return
+    tok = hass.auth.async_get_refresh_token(token_id)
+    if tok is not None and not inspect.isawaitable(tok):
+        _remove(hass, tok)
+
+
 async def async_issue(hass: HomeAssistant, hub: Any, dev_id: str, title: str) -> str:
     """Neuen Refresh-Token für ein Display ausstellen (alter wird erst nach Bestätigung bzw. hier sofort widerrufen)."""
     user = await async_user(hass)
@@ -78,6 +100,8 @@ async def async_ensure(hass: HomeAssistant, hub: Any, dev_id: str, login: dict[s
         and current is not None
         and current.user.id == user.id
         and current.client_id == login.get("client_id")
+        # ab App 1.07: Hash des Tokens, den die App hat – muss der gespeicherte sein
+        and login.get("hash", token_hash(str(current.token))) == token_hash(str(current.token))
     ):
         return
     new = await hass.auth.async_create_refresh_token(user, client_id=CLIENT_ID, client_name=f"{CLIENT_NAME}: {title}")

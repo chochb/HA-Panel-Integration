@@ -26,11 +26,16 @@ def _auto_custom(enable_custom_integrations):
     yield
 
 
+_REAL_AUTHORIZE = None
+
+
 @pytest.fixture(autouse=True)
 def _no_approval(monkeypatch):
     """Diese Tests prüfen die Funktionen hinter der Anmeldung; Freigabe und Schlüssel prüft test_approval.py."""
     from custom_components.hapanel import devices
 
+    global _REAL_AUTHORIZE
+    _REAL_AUTHORIZE = devices.DeviceHub.authorize
     monkeypatch.setattr(devices.DeviceHub, "authorize", lambda self, dev_id, key: ("ok", None))
     yield
 
@@ -248,17 +253,33 @@ async def test_login_issue(hass: HomeAssistant, hass_ws_client, monkeypatch) -> 
     tok = await tok if hasattr(tok, "__await__") else tok
     assert tok.user.id == user.id and tok.client_id == login.CLIENT_ID and tok.token == ev["refresh_token"]
 
-    # App meldet sich mit diesem Refresh-Token an: nichts Neues
+    # App meldet sich mit diesem Refresh-Token an (Hash passt): nichts Neues
     device2 = await hass_ws_client(hass)
-    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.06",
-                             "login": {"type": "refresh", "client_id": login.CLIENT_ID}})
+    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07",
+                             "login": {"type": "refresh", "client_id": login.CLIENT_ID, "hash": login.token_hash(ev["refresh_token"])}})
     assert (await device2.receive_json())["success"]
     await hass.async_block_till_done()
     assert hub.logins["az"] == tid
 
+    # App hat einen anderen Token (Hash passt nicht): neuer Zugang, der alte wird widerrufen
+    device3 = await hass_ws_client(hass)
+    await device3.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07",
+                             "login": {"type": "refresh", "client_id": login.CLIENT_ID, "hash": "0000000000000000"}})
+    assert (await device3.receive_json())["success"]
+    ev3 = (await device3.receive_json())["event"]
+    assert ev3["type"] == "set_login"
+    await device3.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": ev3["request_id"], "ok": True})
+    assert (await device3.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert hub.logins["az"] != tid and hass.auth.async_get_refresh_token(tid) is None
 
-async def test_install(hass: HomeAssistant, monkeypatch) -> None:
+
+async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
     """hapanel.install: APK über den adb-Zugang der Shelly-Elevate-Integration, ShellyElevate einstellen, Einrichtung per adb."""
+    from custom_components.hapanel import devices as _devices
+
+    monkeypatch.undo()  # echte Freigabe (die autouse-Attrappe würde jede Anmeldung durchlassen)
+    monkeypatch.setattr(_devices.DeviceHub, "authorize", _REAL_AUTHORIZE)
     from pathlib import Path
     from types import SimpleNamespace
 
@@ -302,14 +323,28 @@ async def test_install(hass: HomeAssistant, monkeypatch) -> None:
 
     res = await hass.services.async_call("hapanel", "install", {"device_id": se_dev.id, "dashboard": "db-arbeitszimmer"},
                                          blocking=True, return_response=True)
-    assert res["display_id"] == "a1b2c3d4e5f60718" and res["dashboard"] == "db-arbeitszimmer"
+    assert res["dashboard"] == "db-arbeitszimmer" and "display_id" not in res
     assert calls["apk"] == b"APK"
     assert calls["settings"]["settings"] == {"displayModule": "app", "app.package": "io.github.chochb.hapanel", "app.keepInFront": True, "liteMode": False}
     cmd = calls["shell"][-1]
     assert cmd.startswith("am start -n io.github.chochb.hapanel/.MainActivity") and "--es dashboard db-arbeitszimmer" in cmd
     assert "--es key " in cmd and "--es refresh_token " in cmd and "--es url http://192.0.2.13:8123" in cmd
     hub = get_hub(hass)
-    assert "a1b2c3d4e5f60718" in hub.keys and "a1b2c3d4e5f60718" in hub.logins
+    assert not any("android_id" in c for c in calls["shell"])
+    key = cmd.split("--es key ")[1].split()[0]
+    assert len(hub.setups) == 1 and not hub.keys
+
+    # erste Anmeldung der App mit diesem Schlüssel: Kennung bekommt Schlüssel, Zugang und Dashboard
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "appid1234567890a", "app_version": "1.07", "key": key})
+    res2 = await ws.receive_json()
+    while res2.get("type") == "event":  # z. B. set_dashboard (Dashboard der Einrichtung) vor der Antwort
+        res2 = await ws.receive_json()
+    assert res2["success"] and "pending" not in res2["result"]
+    await hass.async_block_till_done()
+    assert "appid1234567890a" in hub.keys and "appid1234567890a" in hub.logins and not hub.setups
+    assert hub.devices["appid1234567890a"]["target"] == "db-arbeitszimmer"
+    assert hass.states.async_entity_ids("binary_sensor")
 
     # nur aktualisieren: nur die APK
     calls["shell"].clear()

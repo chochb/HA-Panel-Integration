@@ -9,6 +9,7 @@ Vollintegration; bis dahin kann sich jeder angemeldete HA-Benutzer als Display m
 from __future__ import annotations
 
 import asyncio
+import time
 from collections.abc import Callable
 from typing import Any
 import uuid
@@ -34,6 +35,9 @@ def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = 
 
 PREVIEW_TIMEOUT = 25.0
 
+
+
+SETUP_TTL = 3600  # Sekunden, die eine Einmal-Einrichtung aus hapanel.install gilt
 
 
 class DeviceError(LookupError):
@@ -63,6 +67,9 @@ class DeviceHub:
         self.keys: dict[str, str] = {}
         # Zugang je Display (login.py): ID des Refresh-Tokens (gespeichert)
         self.logins: dict[str, str] = {}
+        # Einmal-Einrichtungen aus hapanel.install (nur im Speicher): Hash des Schlüssels -> {login, target, at}
+        self.setups: dict[str, dict[str, Any]] = {}
+        self.setup_targets: dict[str, str] = {}
         self.pending: dict[str, dict[str, Any]] = {}
         self.rejected: set[str] = set()
         self._loaded = False
@@ -74,6 +81,12 @@ class DeviceHub:
         self.devices = data.get("devices", {})
         self.keys = data.get("keys", {})
         self.logins = data.get("logins", {})
+        # Aufräumen: Schlüssel/Zugänge ohne bekanntes Display (z. B. falsche Kennung aus hapanel.install 0.18.0)
+        from . import login
+
+        for dev_id in [d for d in set(self.keys) | set(self.logins) if d not in self.devices]:
+            self.keys.pop(dev_id, None)
+            login.remove(self.hass, self.logins.pop(dev_id, None))
         self._loaded = True
 
     def _save(self) -> None:
@@ -103,10 +116,45 @@ class DeviceHub:
 
     # --- Freigabe (approval.py) ---
 
+    def add_setup(self, token_id: str, target: str) -> str:
+        """Einmal-Einrichtung (hapanel.install): Schlüssel, der bei der ersten Anmeldung der Kennung zugeordnet wird."""
+        from . import approval
+
+        key = approval.new_key()
+        self.setups[approval.hash_key(key)] = {"login": token_id, "target": target, "at": time.monotonic()}
+        return key
+
+    def _adopt_setup(self, dev_id: str, key: str | None) -> bool:
+        """Anmeldung mit dem Schlüssel einer Einmal-Einrichtung: Schlüssel, Zugang und Dashboard übernehmen."""
+        from . import approval, login
+
+        for h, st in list(self.setups.items()):
+            if time.monotonic() - st["at"] > SETUP_TTL:
+                self.setups.pop(h)
+                login.remove(self.hass, st["login"])
+        if not key:
+            return False
+        st = self.setups.pop(approval.hash_key(key), None)
+        if st is None:
+            return False
+        self.keys[dev_id] = approval.hash_key(key)
+        old = self.logins.get(dev_id)
+        self.logins[dev_id] = st["login"]
+        if old and old != st["login"]:
+            login.remove(self.hass, old)
+        if st.get("target"):
+            # erst in async_connected übernehmen – ein neues Display muss dort noch „neu“ sein (Entitäten anlegen)
+            self.setup_targets[dev_id] = st["target"]
+        self.rejected.discard(dev_id)
+        self._save()
+        return True
+
     def authorize(self, dev_id: str, key: str | None) -> tuple[str, str | None]:
         """Anmeldung prüfen. Ergebnis (Status, neuer Schlüssel – nur beim Übergang eines bekannten Displays)."""
         from . import approval
 
+        if self._adopt_setup(dev_id, key):
+            return approval.OK, None
         status = approval.decide(dev_id in self.devices, self.keys.get(dev_id), key, dev_id in self.rejected)
         if status == approval.OK and dev_id not in self.keys and key is not None:
             return status, self._issue_key(dev_id)
@@ -164,6 +212,8 @@ class DeviceHub:
         dev_id = info["device_id"]
         is_new = dev_id not in self.devices
         entry = {**self.devices.get(dev_id, {}), **info, "last_seen": dt_util.utcnow().isoformat()}
+        if dev_id in self.setup_targets:
+            entry["target"] = self.setup_targets.pop(dev_id)
         # Soll-Dashboard liegt in der Integration; beim ersten Kontakt übernimmt sie das der App
         if not entry.get("target"):
             entry["target"] = info.get("dashboard") or ""
