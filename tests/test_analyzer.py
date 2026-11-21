@@ -422,7 +422,7 @@ def test_theme_unused_only_known_vars():
 
 def test_template_icons():
     """Symbole aus Vorlagen: alle Zweige, keine mdi:, keine Uhrzeiten oder Adressen."""
-    from custom_components.hapanel.analyzer import template_icons
+    template_icons = analyzer.template_icons
 
     cfg = {"views": [{"cards": [
         {"type": "custom:mushroom-template-card",
@@ -434,7 +434,10 @@ def test_template_icons():
 
 
 def test_findings_markdown_positions():
-    """Gleich benannte Elemente bekommen ihre Lage, einmalige nicht."""
+    """Gleich benannte Elemente bekommen ihre Lage, einmalige nicht (braucht HA: läuft nur im Container-Test, nicht in GitHub)."""
+    import pytest
+
+    pytest.importorskip("homeassistant")
     from custom_components.hapanel.issues import findings_markdown
 
     def entry(label, path):
