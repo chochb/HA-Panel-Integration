@@ -30,5 +30,6 @@ class ScreenEntity(DisplayEntity):
             await self.hub.async_set_screen(self.dev_id, changes)
         except (LookupError, TimeoutError) as err:
             raise HomeAssistantError(
-                translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
+                translation_domain=DOMAIN,
+                translation_key=err.key if isinstance(err, DeviceError) else "device_timeout" if isinstance(err, TimeoutError) else "device_unknown",
             ) from err

@@ -14,6 +14,14 @@
     "select": {
       "dashboard": {
         "name": "Dashboard"
+      },
+      "theme_mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Automatic",
+          "light": "Light",
+          "dark": "Dark"
+        }
       }
     },
     "sensor": {
@@ -42,9 +50,6 @@
       "night_mode": {
         "name": "Dark mode"
       },
-      "debug_prefetch": {
-        "name": "Debug preloading"
-      },
       "screen_saver": {
         "name": "Screen saver enabled"
       },
@@ -69,6 +74,9 @@
       },
       "screen_sleep": {
         "name": "Put screen to sleep"
+      },
+      "reset_ignored": {
+        "name": "Reset ignored findings"
       }
     },
     "number": {
@@ -96,7 +104,7 @@
         "step": {
           "select": {
             "title": "Adjust dashboard “{dashboard}”",
-            "description": "{findings}\n\nSelect what to change. A backup is saved first.\n\n[Open checklist and comparison]({link})",
+            "description": "{findings}\n\nSelect what to change. A backup is saved first.\n\n[Edit dashboard]({link})",
             "data": {
               "replace": "Show as tile",
               "remove": "Remove",
@@ -106,7 +114,7 @@
         },
         "abort": {
           "missing": "The dashboard no longer exists.",
-          "nothing_fixable": "No automatic fix for:\n\n{findings}\n\n[Open checklist and comparison]({link})",
+          "nothing_fixable": "No automatic fix for:\n\n{findings}\n\n[Edit dashboard]({link})",
           "nothing_selected": "Nothing selected – no change.",
           "ignored": "Issue ignored."
         }
@@ -114,7 +122,7 @@
     },
     "dashboard_problems_manual": {
       "title": "Wall display: dashboard “{dashboard}” – {count} item(s) not supported",
-      "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nThere is no automatic fix: adjust the dashboard in the editor or “Ignore” (until the findings change).\n\n[Open checklist and comparison]({link})"
+      "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nThere is no automatic fix: adjust the dashboard in the editor or “Ignore” (until the findings change).\n\n[Edit dashboard]({link})"
     },
     "elevate_conflicts": {
       "title": "Wall display {display}: ShellyElevate interferes with HA Panel",
@@ -173,14 +181,8 @@
     }
   },
   "exceptions": {
-    "backup_not_found": {
-      "message": "Backup not found"
-    },
     "request_unknown": {
       "message": "Request unknown or expired"
-    },
-    "config_missing": {
-      "message": "config is missing"
     },
     "device_unknown": {
       "message": "Unknown display"
@@ -193,33 +195,6 @@
     },
     "device_error": {
       "message": "Display reported an error: {error}"
-    },
-    "dashboard_not_found": {
-      "message": "Dashboard does not exist"
-    },
-    "app_url_path_missing": {
-      "message": "Display: dashboard path is missing"
-    },
-    "app_busy": {
-      "message": "Display is rendering another preview"
-    },
-    "app_no_dashboard": {
-      "message": "No dashboard loaded on the display"
-    },
-    "app_screen_failed": {
-      "message": "Display could not capture the screen: {detail}"
-    },
-    "app_build_failed": {
-      "message": "Display could not build the view: {detail}"
-    },
-    "app_render_failed": {
-      "message": "Display could not render the view: {detail}"
-    },
-    "app_popup_missing": {
-      "message": "Pop-up {detail} is not in this view"
-    },
-    "app_theme_failed": {
-      "message": "Display could not save the theme: {detail}"
     },
     "device_rejected": {
       "message": "The display was rejected"

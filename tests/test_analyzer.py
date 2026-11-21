@@ -2,6 +2,7 @@
 
 import copy
 import importlib.util
+import json
 from pathlib import Path
 
 _SPEC = importlib.util.spec_from_file_location(
@@ -12,8 +13,14 @@ _SPEC.loader.exec_module(analyzer)
 
 
 
+# Fähigkeiten einer App (Stand der früher gebündelten capabilities.json); seit 0.19.0 meldet sie das Display selbst
+CAPS = json.loads(Path(__file__).with_name("capabilities.json").read_text(encoding="utf-8"))
+
+
 def analyze_de(*args, **kwargs):
-    """Die Erwartungen unten prüfen deutsche Texte."""
+    """Die Erwartungen unten prüfen deutsche Texte; ohne Angabe gelten die Test-Fähigkeiten."""
+    if len(args) < 3 and "caps" not in kwargs:
+        kwargs["caps"] = copy.deepcopy(CAPS)
     return analyzer.analyze(*args, lang="de", **kwargs)
 
 
@@ -238,7 +245,7 @@ def test_custom_icons_known():
 
 
 def test_conditional_card():
-    caps = analyzer.load_capabilities()
+    caps = copy.deepcopy(CAPS)
     caps = copy.deepcopy(caps)
     caps["cards"]["conditional"] = {"keys": ["conditions", "card"]}
     caps["conditions"][""] = ["entity", "entity_id", "state", "state_not"]
@@ -261,8 +268,8 @@ def test_conditional_card():
 def test_languages_and_stable_keys():
     """Gleiche Befunde in jeder Sprache, Kennung (für Ignorieren) sprachunabhängig; unbekannte Sprache -> Englisch."""
     de = analyzer._flatten(analyze_de(CONFIG, "db-test")["tree"])
-    en = analyzer._flatten(analyzer.analyze(CONFIG, "db-test", lang="en")["tree"])
-    xx = analyzer._flatten(analyzer.analyze(CONFIG, "db-test", lang="xx-YY")["tree"])
+    en = analyzer._flatten(analyzer.analyze(CONFIG, "db-test", CAPS, lang="en")["tree"])
+    xx = analyzer._flatten(analyzer.analyze(CONFIG, "db-test", CAPS, lang="xx-YY")["tree"])
     assert [f["key"] for f in de] == [f["key"] for f in en] == [f["key"] for f in xx]
     assert [f["message"] for f in en] == [f["message"] for f in xx]
     assert any(a["message"] != b["message"] for a, b in zip(de, en))
@@ -272,7 +279,7 @@ def test_languages_and_stable_keys():
 
 
 def test_spec_messages_by_language():
-    caps = analyzer.load_capabilities()
+    caps = copy.deepcopy(CAPS)
     cfg = {"views": [{"type": "masonry", "cards": []}]}
     msg = lambda lang: [f["message"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", caps, lang=lang)["tree"])]
     assert any("einspaltig" in m for m in msg("de"))
@@ -281,7 +288,7 @@ def test_spec_messages_by_language():
 
 def test_key_independent_of_spec_texts():
     """Texte aus der Fähigkeitsliste (alte App: deutsch, neue: Sprachobjekt) ändern die Kennung nicht."""
-    caps = analyzer.load_capabilities()
+    caps = copy.deepcopy(CAPS)
     cfg = {"views": [{"type": "masonry", "cards": []}]}
     k1 = [f["key"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", caps)["tree"])]
     old = copy.deepcopy(caps)
@@ -292,7 +299,7 @@ def test_key_independent_of_spec_texts():
 
 def test_theme_findings():
     """Theme-Abschnitt: Muster aus den Fähigkeiten, nicht lesbare Werte, ungelesene Variablen."""
-    caps = analyzer.load_capabilities()
+    caps = copy.deepcopy(CAPS)
     caps["theme"] = {
         "unsupported": {"card-mod-*": {"en": "no css", "de": "kein CSS"}},
         "partial": {"*box-shadow*": {"en": "no shadow", "de": "kein Schatten"}},
@@ -339,7 +346,7 @@ def test_theme_findings():
 
 def test_heading_badges():
     """Badges in heading-Karten werden gegen die Typen aus der Karten-Spezifikation (``badges``) geprüft."""
-    caps = copy.deepcopy(analyzer.load_capabilities())
+    caps = copy.deepcopy(CAPS)
     caps["cards"]["heading"] = {
         "keys": ["heading", "badges", "entities"],
         "badges": {
@@ -374,7 +381,7 @@ def test_heading_badges():
 
 def test_bubble_sub_button_areas_and_groups():
     """Bereiche und Gruppen der bubble-Unterknöpfe nach der Meldung der App (areas, group_keys)."""
-    caps = copy.deepcopy(analyzer.load_capabilities())
+    caps = copy.deepcopy(CAPS)
     caps["bubble"]["sub_button"] = {"keys": ["entity", "icon", "sub_button_type"], "areas": ["main", "bottom"],
                                     "group_keys": ["group", "name", "justify_content"]}
     cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [{
@@ -397,7 +404,7 @@ def test_bubble_sub_button_areas_and_groups():
 
 def test_theme_unused_only_known_vars():
     """Nicht gelesene Theme-Variablen werden nur gemeldet, wenn HA sie selbst auswertet (known_vars)."""
-    caps = copy.deepcopy(analyzer.load_capabilities())
+    caps = copy.deepcopy(CAPS)
     caps["theme"] = {"unsupported": {}, "partial": {}, "ignored": []}
     info = {"effective": "T", "dark": True, "check": {"keys": ["a-color", "theme-intern", "b-color"], "used": ["b-color"], "unparsed": {}}}
     cfg = {"views": [{"type": "sections", "sections": []}]}

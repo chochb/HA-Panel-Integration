@@ -2,7 +2,7 @@
 
 Jedes Display ist ein HA-Gerät: Auswahl „Dashboard“ (Soll liegt in der Integration),
 Sensor „Probleme“, Verbindung. Das zugewiesene Dashboard wird regelmäßig gegen die
-Fähigkeiten der App geprüft. Das Panel in der Seitenleiste dient dem Vergleich.
+Fähigkeiten der App geprüft; Befunde stehen als Reparaturen in HA.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dis
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
-from . import panel, websocket_api
+from . import icons, websocket_api
 from .checker import get_checker
 from . import elevate
 from .const import DOMAIN, PLATFORMS, SIGNAL_DEVICE_UPDATE
@@ -48,9 +48,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Panel, Display-Entitäten und Prüfung einrichten."""
+    """Symbolskript, Display-Entitäten und Prüfung einrichten."""
     await get_hub(hass).async_load()
-    await panel.async_register(hass)
+    await icons.async_register(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     checker = get_checker(hass)
     checker.async_start()
@@ -82,7 +82,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Panel, Entitäten und Prüfung entfernen."""
+    """Symbolskript, Entitäten und Prüfung entfernen."""
     get_checker(hass).async_stop()
-    panel.async_unregister(hass)
+    icons.async_unregister(hass)
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

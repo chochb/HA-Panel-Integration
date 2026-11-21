@@ -14,7 +14,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
 
 from .analyzer import legacy_key
-from .const import DOMAIN, PANEL_URL_PATH
+from .const import DOMAIN
 from .devices import display_name
 from .i18n import text
 
@@ -85,9 +85,9 @@ def _fingerprint(entries: list[dict[str, Any]]) -> str:
     return hashlib.sha1(raw.encode()).hexdigest()[:10]
 
 
-def panel_link(dev_id: str | None) -> str:
-    """Pfad zur Seite „Wanddisplays“, mit vorausgewähltem Display."""
-    return f"/{PANEL_URL_PATH}" + (f"?device={dev_id}" if dev_id else "")
+def dashboard_link(url_path: str) -> str:
+    """Pfad zum Dashboard im Bearbeitungsmodus."""
+    return f"/{url_path}/0?edit=1"
 
 
 @callback
@@ -141,7 +141,7 @@ def async_sync(
                 "displays": ", ".join(sorted(w["displays"])),
                 "app_version": str(w["app_version"]),
                 "findings": findings_markdown(w["entries"], hass.config.language, w["config"]),
-                "link": panel_link(sorted(w["dev_ids"])[0]),
+                "link": dashboard_link(w["url"]),
             },
             data={"url_path": w["url"], "device_id": sorted(w["dev_ids"])[0]},
         )

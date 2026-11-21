@@ -50,103 +50,41 @@ async def _setup(hass: HomeAssistant):
     return result["result"]
 
 
-async def test_setup_panel_and_ws(hass: HomeAssistant, hass_ws_client) -> None:
+async def test_setup_icons_and_backups(hass: HomeAssistant, hass_ws_client) -> None:
+    """Ab 0.19.0: keine Seite in der Seitenleiste mehr, nur das Symbolskript; Entwicklerbefehle entfernt; Sicherungen bleiben."""
+    from custom_components.hapanel import backups
+
     entry = await _setup(hass)
-    assert "hapanel-builder" in hass.data["frontend_panels"]
+    assert "hapanel-builder" not in hass.data.get("frontend_panels", {})
+    assert hass.data["hapanel_icons_url"].startswith("/hapanel_static/hapanel-icons.js?v=")
 
     # zweiter Eintrag nicht möglich
     again = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     assert again["type"] == "abort"
 
     ws = await hass_ws_client(hass)
-    cfg = {"kiosk_mode": {}, "views": [{"type": "sections", "sections": [{"cards": [{"type": "entities"}]}]}]}
-    await ws.send_json({"id": 1, "type": "hapanel/analyze", "url_path": "db-x", "config": cfg})
-    res = await ws.receive_json()
-    assert res["success"], res
-    assert res["result"]["summary"]["level"] == "unsupported"
-
-    targets = [["kiosk_mode"], ["views", 0, "sections", 0, "cards", 0]]
-    await ws.send_json({"id": 2, "type": "hapanel/apply", "config": cfg, "targets": targets})
-    res = await ws.receive_json()
-    assert res["result"]["config"] == {"views": [{"type": "sections", "sections": [{"cards": []}]}]}
+    for i, cmd in enumerate(("hapanel/analyze", "hapanel/apply", "hapanel/preview", "hapanel/devices", "hapanel/report",
+                             "hapanel/backup/list", "hapanel/device/set_theme", "hapanel/capabilities"), start=1):
+        await ws.send_json({"id": i, "type": cmd})
+        res = await ws.receive_json()
+        assert not res["success"] and res["error"]["code"] == "unknown_command", (cmd, res)
 
     for i in range(12):
-        await ws.send_json({"id": 10 + i, "type": "hapanel/backup/save", "url_path": "db-x", "config": {"n": i}})
-        assert (await ws.receive_json())["success"]
-    await ws.send_json({"id": 30, "type": "hapanel/backup/list", "url_path": "db-x"})
-    lst = (await ws.receive_json())["result"]
-    assert len(lst) == 10 and "config" not in lst[0]
-    await ws.send_json({"id": 31, "type": "hapanel/backup/get", "backup_id": lst[0]["id"]})
-    assert (await ws.receive_json())["result"]["config"] == {"n": 11}
+        await backups.async_save_backup(hass, "db-x", {"n": i}, "X", "Test")
+    lst = [b for b in await backups.async_backups(hass) if b["url_path"] == "db-x"]
+    assert len(lst) == 10 and lst[-1]["config"] == {"n": 11}
 
     assert await hass.config_entries.async_unload(entry.entry_id)
-    assert "hapanel-builder" not in hass.data["frontend_panels"]
+    assert "hapanel_icons_url" not in hass.data
 
 
 async def test_non_admin_rejected(hass: HomeAssistant, hass_ws_client, hass_admin_user) -> None:
     await _setup(hass)
     hass_admin_user.groups = []
     ws = await hass_ws_client(hass)
-    await ws.send_json({"id": 1, "type": "hapanel/analyze", "config": {}})
+    await ws.send_json({"id": 1, "type": "hapanel/icons/missing"})
     res = await ws.receive_json()
     assert not res["success"] and res["error"]["code"] == "unauthorized"
-
-
-async def test_device_preview_roundtrip(hass: HomeAssistant, hass_ws_client) -> None:
-    await _setup(hass)
-    device = await hass_ws_client(hass)
-    builder = await hass_ws_client(hass)
-
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "Arbeitszimmer",
-                            "width": 720, "height": 1440, "density": 1.5, "app_version": "0.8", "dashboard": "db-x"})
-    assert (await device.receive_json())["success"]
-
-    await hass.async_block_till_done()
-    await builder.send_json({"id": 1, "type": "hapanel/devices"})
-    devs = (await builder.receive_json())["result"]
-    assert devs[0]["device_id"] == "az" and devs[0]["online"] is True and devs[0]["width"] == 720
-    # Reiter „Display“: HA-Gerät und Entitäten je Schlüssel
-    ents = devs[0]["entities"]
-    assert devs[0]["ha_device_id"] and ents["dashboard"].startswith("select.") and ents["screen_saver"].startswith("switch.")
-    assert ents["connected"].startswith("binary_sensor.") and devs[0]["elevate"]["device_id"] is None
-
-    # Vorschau anfordern; das "Display" antwortet
-    await builder.send_json({"id": 2, "type": "hapanel/preview", "device_id": "az", "config": {"views": []}, "view": 0, "scale": 0.5})
-    ev = await device.receive_json()
-    assert ev["type"] == "event" and ev["event"]["type"] == "render" and ev["event"]["scale"] == 0.5
-    req = ev["event"]["request_id"]
-    await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": req, "image": "abc", "width": 360, "height": 720})
-    assert (await device.receive_json())["success"]
-    res = await builder.receive_json()
-    assert res["success"] and res["result"]["image"] == "abc" and res["result"]["width"] == 360
-
-    # Fehler vom Display wird durchgereicht
-    await builder.send_json({"id": 3, "type": "hapanel/preview", "device_id": "az", "source": "screen"})
-    req = (await device.receive_json())["event"]["request_id"]
-    await device.send_json({"id": 3, "type": "hapanel/device/render_result", "request_id": req, "error": "kaputt"})
-    await device.receive_json()
-    res = await builder.receive_json()
-    assert not res["success"] and res["error"]["message"] == "kaputt"
-    assert res["error"]["translation_key"] == "device_error" and res["error"]["translation_placeholders"] == {"error": "kaputt"}
-
-    # App ab 0.21: Fehler mit Schlüssel
-    await builder.send_json({"id": 31, "type": "hapanel/preview", "device_id": "az", "source": "screen"})
-    req = (await device.receive_json())["event"]["request_id"]
-    await device.send_json({"id": 31, "type": "hapanel/device/render_result", "request_id": req,
-                            "error": "Display is rendering another preview", "error_key": "busy"})
-    await device.receive_json()
-    res = await builder.receive_json()
-    assert not res["success"] and res["error"]["translation_key"] == "app_busy" and res["error"]["message"] == "Display is rendering another preview"
-
-    # Gerät trennt -> offline, Vorschau schlägt sofort fehl
-    await device.close()
-    await hass.async_block_till_done()
-    await builder.send_json({"id": 40, "type": "hapanel/devices"})
-    assert (await builder.receive_json())["result"][0]["online"] is False
-    await builder.send_json({"id": 41, "type": "hapanel/preview", "device_id": "az", "source": "screen"})
-    res = await builder.receive_json()
-    assert not res["success"] and res["error"]["code"] == "not_found"
-    assert res["error"]["translation_key"] == "device_offline" and res["error"]["translation_domain"] == DOMAIN
 
 
 async def test_device_commands_without_admin(hass: HomeAssistant, hass_ws_client, hass_admin_user) -> None:
@@ -155,75 +93,54 @@ async def test_device_commands_without_admin(hass: HomeAssistant, hass_ws_client
     ws = await hass_ws_client(hass)
     await ws.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "d1"})
     assert (await ws.receive_json())["success"]
-    await ws.send_json({"id": 2, "type": "hapanel/preview", "device_id": "d1", "source": "screen"})
-    assert (await ws.receive_json())["error"]["code"] == "unauthorized"
+    # Rückmeldung zu einem unbekannten Auftrag
+    await ws.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": "gibtsnicht", "ok": True})
+    assert (await ws.receive_json())["error"]["code"] == "not_found"
 
 
-async def test_report_language(hass: HomeAssistant, hass_ws_client) -> None:
-    """Prüfliste in der Benutzersprache: Text kommt in der gewünschten Sprache, ohne Angabe in der Systemsprache."""
+async def test_check_language_and_caps(hass: HomeAssistant, hass_ws_client) -> None:
+    """Prüfung: Text in der Systemsprache; ohne gemeldete Fähigkeiten keine Prüfung (capabilities.json entfernt)."""
+    from custom_components.hapanel.checker import get_checker
+    from custom_components.hapanel.i18n import text
+
     await _setup(hass)
     hass.config.language = "de"
     device = await hass_ws_client(hass)
-    page = await hass_ws_client(hass)
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "AZ", "app_version": "0.20", "dashboard": "db-gibts-nicht"})
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "AZ", "app_version": "1.07",
+                            "dashboard": "db-gibts-nicht", "capabilities": {"cards": {}}})
     assert (await device.receive_json())["success"]
-
-    async def report(i: int, **extra):
-        await page.send_json({"id": i, "type": "hapanel/report", "device_id": "az", "refresh": True, **extra})
-        res = await page.receive_json()
-        assert res["success"], res
-        return res["result"]
-
-    from custom_components.hapanel.i18n import text
-
-    de = await report(1)
-    en = await report(2, language="en-GB")
-    fr = await report(3, language="fr")
-    assert de["error"] == text("de", "error_dashboard_missing", url="db-gibts-nicht")
-    assert en["error"] == text("en", "error_dashboard_missing", url="db-gibts-nicht")
-    assert fr["error"] == en["error"] != de["error"]
+    old = await hass_ws_client(hass)
+    await old.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "alt", "app_version": "0.15", "dashboard": "db-gibts-nicht"})
+    assert (await old.receive_json())["success"]
+    checker = get_checker(hass)
+    assert (await checker.async_check("az"))["error"] == text("de", "error_dashboard_missing", url="db-gibts-nicht")
+    res = await checker.async_check("alt")
+    assert res["error"] == text("de", "error_no_caps") and "analysis" not in res
 
 
-async def test_device_theme(hass: HomeAssistant, hass_ws_client) -> None:
-    """Ab 0.18: Theme an jede Ansicht des Dashboards (mit Sicherung), Modus je Display in der Integration."""
+async def test_mode_select(hass: HomeAssistant, hass_ws_client) -> None:
+    """Ab 0.19.0: Hell/Dunkel/Automatisch je Display über die Auswahl „Modus“ (vorher über die Seite)."""
+    from homeassistant.helpers import entity_registry as er
+
     await _setup(hass)
-    assert await async_setup_component(hass, "lovelace", {})
-    page = await hass_ws_client(hass)
-    await page.send_json({"id": 1, "type": "lovelace/dashboards/create", "url_path": "db-x", "title": "X", "mode": "storage"})
-    assert (await page.receive_json())["success"]
-    await page.send_json({"id": 2, "type": "lovelace/config/save", "url_path": "db-x",
-                          "config": {"views": [{"title": "A"}, {"title": "B", "theme": "alt"}]}})
-    assert (await page.receive_json())["success"]
-
     device = await hass_ws_client(hass)
-    st = {"theme": "", "mode": "auto", "effective": "default", "dark": False}
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.06", "dashboard": "db-x", "theme": st})
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07"})
     res = await device.receive_json()
     assert res["success"] and "mode" not in res["result"]
-    await page.send_json({"id": 3, "type": "hapanel/devices"})
-    assert (await page.receive_json())["result"][0]["theme"] == st
+    await hass.async_block_till_done()
+    ent = er.async_get(hass).async_get_entity_id("select", "hapanel", "az_theme_mode")
+    assert ent and hass.states.get(ent).state == "unknown"
+    assert hass.states.get(ent).attributes["options"] == ["auto", "light", "dark"]
 
-    await page.send_json({"id": 4, "type": "hapanel/device/set_theme", "device_id": "az", "theme": "walldisplay", "mode": "dark"})
-    assert (await page.receive_json())["result"] == {"ok": True}
+    await hass.services.async_call("select", "select_option", {"entity_id": ent, "option": "dark"}, blocking=True)
     assert (await device.receive_json())["event"] == {"type": "set_mode", "mode": "dark"}
-    await page.send_json({"id": 5, "type": "lovelace/config", "url_path": "db-x"})
-    cfg = (await page.receive_json())["result"]
-    assert [v.get("theme") for v in cfg["views"]] == ["walldisplay", "walldisplay"]
-    await page.send_json({"id": 6, "type": "hapanel/backup/list", "url_path": "db-x"})
-    assert (await page.receive_json())["result"]
+    await hass.async_block_till_done()
+    assert hass.states.get(ent).state == "dark"
 
-    # Standard-Theme: theme entfernt; eine neue Anmeldung bekommt den Modus mit
-    await page.send_json({"id": 7, "type": "hapanel/device/set_theme", "device_id": "az", "theme": "", "mode": "light"})
-    assert (await page.receive_json())["success"]
-    await page.send_json({"id": 8, "type": "lovelace/config", "url_path": "db-x"})
-    assert all("theme" not in v for v in (await page.receive_json())["result"]["views"])
+    # neue Anmeldung bekommt den Modus mit
     device2 = await hass_ws_client(hass)
-    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.06", "dashboard": "db-x"})
-    assert (await device2.receive_json())["result"]["mode"] == "light"
-
-    # unbekanntes Gerät
-    await page.send_json({"id": 9, "type": "hapanel/device/set_theme", "device_id": "gibtsnicht", "theme": "", "mode": "auto"})
-    assert not (await page.receive_json())["success"]
+    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07"})
+    assert (await device2.receive_json())["result"]["mode"] == "dark"
 
 
 async def test_login_issue(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
@@ -370,7 +287,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
     res = await device.receive_json()
-    assert res["success"] and res["result"] == {"night": False, "debug": False, "screen": {}}
+    assert res["success"] and res["result"] == {"night": False, "screen": {}}
     await hass.async_block_till_done()
     ent = next(e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode"))
     assert hass.states.get(ent).state == "off"
@@ -386,30 +303,27 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     # neue Anmeldung bekommt den gespeicherten Wert
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
-    assert (await device2.receive_json())["result"] == {"night": True, "debug": False, "screen": {}}
+    assert (await device2.receive_json())["result"] == {"night": True, "screen": {}}
 
 
-async def test_debug_switch(hass: HomeAssistant, hass_ws_client) -> None:
-    """Schalter „Debug Vorladen“: Auftrag set_debug, Ergebnis der Prüfung als Attribute."""
+async def test_reset_ignored(hass: HomeAssistant, hass_ws_client) -> None:
+    """Knopf „Ignorierte Befunde zurücksetzen“: leert die einzeln ignorierten Befunde des zugewiesenen Dashboards."""
+    from homeassistant.helpers import entity_registry as er
+    from custom_components.hapanel.checker import get_checker
+
     await _setup(hass)
     device = await hass_ws_client(hass)
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.73"})
-    assert (await device.receive_json())["result"]["debug"] is False
-    await hass.async_block_till_done()
-    ent = next(e for e in hass.states.async_entity_ids("switch") if "debug" in e)
-    task = hass.async_create_task(hass.services.async_call("switch", "turn_on", {"entity_id": ent}, blocking=True))
-    ev = (await device.receive_json())["event"]
-    assert ev["type"] == "set_debug" and ev["on"] is True
-    await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
-    assert (await device.receive_json())["success"]
-    await task
-    assert hass.states.get(ent).state == "on"
-    r = {"ok": True, "pages": "2/2", "details": "10/10", "page_hits": 3, "page_misses": 0, "detail_hits": 4, "detail_misses": 1, "missing": []}
-    await device.send_json({"id": 3, "type": "hapanel/device/state", "device_id": "az", "debug_result": r})
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07", "dashboard": "db-x"})
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
-    a = hass.states.get(ent).attributes
-    assert a["pruefung"] == "ok" and a["seiten"] == "2/2" and a["details_treffer"] == "4/5"
+    assert not [e for e in hass.states.async_entity_ids("switch") if "debug" in e]
+    checker = get_checker(hass)
+    await checker.async_load()
+    checker.ignored["db-x"] = {"k1", "k2"}
+    checker.ignored["db-y"] = {"k3"}
+    btn = er.async_get(hass).async_get_entity_id("button", "hapanel", "az_reset_ignored")
+    await hass.services.async_call("button", "press", {"entity_id": btn}, blocking=True)
+    assert not checker.ignored.get("db-x") and checker.ignored["db-y"] == {"k3"}
 
 
 async def test_timer_presets(hass: HomeAssistant, hass_ws_client, hass_admin_user) -> None:

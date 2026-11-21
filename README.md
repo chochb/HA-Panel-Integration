@@ -3,18 +3,20 @@
 Companion integration for **HA Panel**, a native Android dashboard app for wall displays
 (Shelly Wall Display). The app renders a Lovelace dashboard natively instead of in a WebView.
 
-## Step 1: Panel Builder
+## What it does
 
-Adds a *Panel-Builder* entry to the sidebar (admins only):
+- Every display is a Home Assistant device: dashboard and mode (light/dark/automatic) selection,
+  dark-mode and screen controls, connection and performance sensors.
+- The assigned dashboard is checked against the capabilities the app reports. Findings appear
+  as repairs; fixable ones can be replaced or removed there (a backup is stored first).
+- New displays are approved through a repair; each display gets its own key.
+- Service `hapanel.install` installs or updates the app on a display via the Shelly Elevate
+  integration (APK from `/config/hapanel/hapanel.apk`).
+- Icons from custom icon sets (`ios:`, `phu:` …) are resolved by a small script in an admin's
+  browser and served to the app.
 
-- pick a storage-mode dashboard,
-- see for every view, section, card, badge and option whether HA Panel can render it
-  (*geht* / *teilweise* / *überflüssig* / *geht nicht*),
-- remove what the panel cannot use – in place (a backup is stored first and can be restored)
-  or as a new dashboard.
-
-The list of supported features lives in `custom_components/hapanel/capabilities.json`
-and follows the app version.
+The comparison and development tools (former sidebar page) live in a separate development
+environment since 0.19.0.
 
 ## Installation
 
@@ -23,6 +25,5 @@ restart Home Assistant and add the integration *HA Panel*.
 
 ## Development
 
-- Frontend: `cd frontend && npm install && npm run build` (writes `custom_components/hapanel/frontend/hapanel-builder.js`)
 - Tests: `pytest` (analyzer tests run without Home Assistant; integration tests need
-  `pytest-homeassistant-custom-component`)
+  `pytest-homeassistant-custom-component`). `tests/capabilities.json` holds sample app capabilities.

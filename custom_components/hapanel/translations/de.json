@@ -14,6 +14,14 @@
     "select": {
       "dashboard": {
         "name": "Dashboard"
+      },
+      "theme_mode": {
+        "name": "Modus",
+        "state": {
+          "auto": "Automatisch",
+          "light": "Hell",
+          "dark": "Dunkel"
+        }
       }
     },
     "sensor": {
@@ -42,9 +50,6 @@
       "night_mode": {
         "name": "Dunkelmodus"
       },
-      "debug_prefetch": {
-        "name": "Debug Vorladen"
-      },
       "screen_saver": {
         "name": "Bildschirmschoner aktiviert"
       },
@@ -69,6 +74,9 @@
       },
       "screen_sleep": {
         "name": "Bildschirm in Ruhezustand"
+      },
+      "reset_ignored": {
+        "name": "Ignorierte Befunde zurücksetzen"
       }
     },
     "number": {
@@ -96,7 +104,7 @@
         "step": {
           "select": {
             "title": "Dashboard „{dashboard}“ anpassen",
-            "description": "{findings}\n\nAuswählen, was geändert werden soll. Vorher wird eine Sicherung angelegt.\n\n[Prüfliste und Vergleich öffnen]({link})",
+            "description": "{findings}\n\nAuswählen, was geändert werden soll. Vorher wird eine Sicherung angelegt.\n\n[Dashboard bearbeiten]({link})",
             "data": {
               "replace": "Als Kachel darstellen",
               "remove": "Entfernen",
@@ -106,7 +114,7 @@
         },
         "abort": {
           "missing": "Das Dashboard gibt es nicht mehr.",
-          "nothing_fixable": "Keine automatische Lösung für:\n\n{findings}\n\n[Prüfliste und Vergleich öffnen]({link})",
+          "nothing_fixable": "Keine automatische Lösung für:\n\n{findings}\n\n[Dashboard bearbeiten]({link})",
           "nothing_selected": "Nichts ausgewählt – keine Änderung.",
           "ignored": "Meldung wird ignoriert."
         }
@@ -114,7 +122,7 @@
     },
     "dashboard_problems_manual": {
       "title": "Wanddisplay: Dashboard „{dashboard}“ – {count} Stelle(n) nicht darstellbar",
-      "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\nFür diese Befunde gibt es keine automatische Lösung: im Dashboard-Editor anpassen oder „Ignorieren“ (gilt, bis sich die Befunde ändern).\n\n[Prüfliste und Vergleich öffnen]({link})"
+      "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\nFür diese Befunde gibt es keine automatische Lösung: im Dashboard-Editor anpassen oder „Ignorieren“ (gilt, bis sich die Befunde ändern).\n\n[Dashboard bearbeiten]({link})"
     },
     "elevate_conflicts": {
       "title": "Wanddisplay {display}: ShellyElevate behindert HA Panel",
@@ -173,14 +181,8 @@
     }
   },
   "exceptions": {
-    "backup_not_found": {
-      "message": "Sicherung nicht gefunden"
-    },
     "request_unknown": {
       "message": "Auftrag unbekannt oder abgelaufen"
-    },
-    "config_missing": {
-      "message": "config fehlt"
     },
     "device_unknown": {
       "message": "Display unbekannt"
@@ -193,33 +195,6 @@
     },
     "device_error": {
       "message": "Display meldet einen Fehler: {error}"
-    },
-    "dashboard_not_found": {
-      "message": "Dashboard gibt es nicht"
-    },
-    "app_url_path_missing": {
-      "message": "Display: Dashboard-Pfad fehlt"
-    },
-    "app_busy": {
-      "message": "Display rendert gerade eine andere Vorschau"
-    },
-    "app_no_dashboard": {
-      "message": "Auf dem Display ist kein Dashboard geladen"
-    },
-    "app_screen_failed": {
-      "message": "Display konnte den Bildschirm nicht aufnehmen: {detail}"
-    },
-    "app_build_failed": {
-      "message": "Display konnte die Ansicht nicht aufbauen: {detail}"
-    },
-    "app_render_failed": {
-      "message": "Display konnte die Ansicht nicht rendern: {detail}"
-    },
-    "app_popup_missing": {
-      "message": "Pop-up {detail} gibt es in dieser Ansicht nicht"
-    },
-    "app_theme_failed": {
-      "message": "Display konnte das Theme nicht speichern: {detail}"
     },
     "device_rejected": {
       "message": "Das Display wurde abgelehnt"

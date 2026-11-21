@@ -13,7 +13,6 @@ import re
 import copy
 import fnmatch
 
-import json
 from pathlib import Path
 from typing import Any
 
@@ -36,12 +35,6 @@ _RANK = {OK: 0, SUPERFLUOUS: 1, PARTIAL: 2, UNSUPPORTED: 3}
 
 PathT = list  # Liste aus str (Schlüssel) und int (Listenindex)
 
-_CAPS_FILE = Path(__file__).with_name("capabilities.json")
-
-
-def load_capabilities(path: Path | None = None) -> dict[str, Any]:
-    """Fähigkeitsliste der App laden."""
-    return json.loads((path or _CAPS_FILE).read_text(encoding="utf-8"))
 
 
 def path_str(path: PathT) -> str:
@@ -679,14 +672,14 @@ def _flatten(tree: dict[str, Any]) -> list[dict[str, Any]]:
 def analyze(
     config: dict[str, Any],
     url_path: str | None,
-    caps: dict[str, Any] | None = None,
+    caps: dict[str, Any],
     known_icons: set[str] | None = None,
     lang: str | None = None,
     theme: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Konfiguration prüfen. url_path: Dashboard, zu dem die Konfiguration gehört; lang: Sprache der Meldungen;
-    theme: Theme-Stand des Displays (für den Abschnitt „Theme“)."""
-    return Analyzer(caps or load_capabilities(), config, url_path, known_icons, lang, theme).run()
+    theme: Theme-Stand des Displays (für den Abschnitt „Theme“); caps: Fähigkeiten, die das Display meldet."""
+    return Analyzer(caps, config, url_path, known_icons, lang, theme).run()
 
 
 def custom_icons(config: Any) -> set[str]:

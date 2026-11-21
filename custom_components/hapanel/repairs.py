@@ -15,7 +15,7 @@ from . import analyzer
 from .const import DOMAIN
 from .checker import async_load_dashboard, dashboard_title, get_checker, lovelace_dashboards
 from .i18n import text
-from .issues import WHOLE_KINDS, findings_markdown, panel_link, position, problem_entries
+from .issues import WHOLE_KINDS, dashboard_link, findings_markdown, position, problem_entries
 
 
 def _position(config: dict[str, Any], path: list, lang: str | None) -> str:
@@ -51,7 +51,9 @@ class DashboardFixFlow(RepairsFlow):
             self.config = await async_load_dashboard(hass, self.url_path)
             if self.config is None:
                 return self.async_abort(reason="missing")
-            caps = await get_checker(hass).caps_for(self.device_id)
+            caps = get_checker(hass).caps_for(self.device_id)
+            if caps is None:
+                return self.async_abort(reason="missing")
             lang = hass.config.language
             analysis = analyzer.analyze(self.config, self.url_path, caps, set(get_checker(hass).icons), lang)
             entries = problem_entries(analysis, get_checker(hass).ignored.get(self.url_path))
@@ -80,7 +82,7 @@ class DashboardFixFlow(RepairsFlow):
             if not opt_replace and not opt_remove:
                 return self.async_abort(
                     reason="nothing_fixable",
-                    description_placeholders={"findings": findings_markdown(entries, lang, self.config), "link": panel_link(self.device_id)},
+                    description_placeholders={"findings": findings_markdown(entries, lang, self.config), "link": dashboard_link(self.url_path)},
                 )
             schema: dict[Any, Any] = {}
             if opt_replace:
@@ -94,7 +96,7 @@ class DashboardFixFlow(RepairsFlow):
                 description_placeholders={
                     "dashboard": dashboard_title(hass, self.url_path),
                     "findings": findings_markdown(entries, lang, self.config),
-                    "link": panel_link(self.device_id),
+                    "link": dashboard_link(self.url_path),
                 },
             )
 
@@ -105,7 +107,7 @@ class DashboardFixFlow(RepairsFlow):
         repl = [{"path": self.replace[k][0], "card": self.replace[k][1]} for k in user_input.get("replace", []) if k in self.replace]
         if not targets and not repl:
             return self.async_abort(reason="nothing_selected")
-        from .websocket_api import async_save_backup
+        from .backups import async_save_backup
 
         await async_save_backup(hass, self.url_path, self.config, dashboard_title(hass, self.url_path), "vor Reparatur")
         cleaned = analyzer.apply_removals(self.config, targets, repl)

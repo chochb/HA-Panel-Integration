@@ -23,7 +23,7 @@ from homeassistant.util import dt as dt_util
 
 from . import analyzer, issues
 from .i18n import text
-from .const import DATA_CAPS, DATA_CHECKER, SIGNAL_DEVICE_UPDATE
+from .const import DATA_CHECKER, SIGNAL_DEVICE_UPDATE
 from .devices import get_hub
 
 _LOGGER = logging.getLogger(__name__)
@@ -229,19 +229,13 @@ class Checker:
             if dev.get("target") == url:
                 await self.async_check(dev_id)
 
-    async def _caps(self) -> dict[str, Any]:
-        """Gebündelte Fähigkeiten (Rückfall für Apps, die ihre eigenen nicht melden)."""
-        if DATA_CAPS not in self.hass.data:
-            self.hass.data[DATA_CAPS] = await self.hass.async_add_executor_job(analyzer.load_capabilities)
-        return self.hass.data[DATA_CAPS]
-
-    async def caps_for(self, dev_id: str | None) -> dict[str, Any]:
-        """Fähigkeiten, die das Display selbst gemeldet hat; sonst die gebündelten."""
+    def caps_for(self, dev_id: str | None) -> dict[str, Any] | None:
+        """Fähigkeiten, die das Display selbst meldet (ab App 0.16); ohne sie keine Prüfung."""
         dev = get_hub(self.hass).devices.get(dev_id or "", {})
         caps = dev.get("capabilities")
         if isinstance(caps, dict) and isinstance(caps.get("cards"), dict):
             return caps
-        return await self._caps()
+        return None
 
     @callback
     def async_start(self) -> None:
@@ -306,20 +300,22 @@ class Checker:
             "dashboard": url,
             "device_app_version": dev.get("app_version"),
             "caps_hash": _caps_hash(dev.get("capabilities")),
-            "caps_source": "app" if isinstance(dev.get("capabilities"), dict) else "integration",
             "theme_hash": _caps_hash(dev.get("theme")),
             "theme": dev.get("theme"),
             "checked": dt_util.utcnow().isoformat(),
         }
         try:
-            config = await async_load_dashboard(self.hass, url) if url else None
-            if config is None:
+            caps = self.caps_for(dev_id)
+            config = await async_load_dashboard(self.hass, url) if url and caps else None
+            if caps is None:
+                result["error_msg"] = ["error_no_caps", {}]
+                result["error"] = text(self.hass.config.language, "error_no_caps")
+            elif config is None:
                 lang = self.hass.config.language
-                # Code + Parameter gespeichert, damit die Prüfliste den Text in der Benutzersprache zeigen kann
+                # Code + Parameter gespeichert, damit die Meldung den Text in der Benutzersprache zeigen kann
                 result["error_msg"] = ["error_no_dashboard", {}] if not url else ["error_dashboard_missing", {"url": url}]
                 result["error"] = text(lang, result["error_msg"][0], **result["error_msg"][1])
             else:
-                caps = await self.caps_for(dev_id)
                 analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language, self.theme_info(dev.get("theme")))
                 await self._migrate_ignored(url, analysis)
                 result["analysis"] = analysis

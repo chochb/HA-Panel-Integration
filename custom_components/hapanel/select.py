@@ -1,4 +1,4 @@
-"""Auswahl „Dashboard“: welches Dashboard das Display zeigt (Soll liegt in der Integration)."""
+"""Auswahl „Dashboard“ (Soll liegt in der Integration) und „Modus“ (Hell/Dunkel/Automatisch) je Display."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from .entity import DisplayEntity, async_setup_display_platform
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id)])
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ModeSelect(hub, dev_id)])
 
 
 class DashboardSelect(DisplayEntity, SelectEntity):
@@ -64,6 +64,33 @@ class DashboardSelect(DisplayEntity, SelectEntity):
         url = self._choices().get(option, option)
         try:
             await self.hub.async_set_target(self.dev_id, url)
+        except LookupError as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
+            ) from err
+
+
+class ModeSelect(DisplayEntity, SelectEntity):
+    """Hell/Dunkel/Automatisch des Themes (ab 0.18.0 je Display in der Integration; das Theme steht im Dashboard).
+
+    Ohne Auswahl folgt die App dem Profil des Display-Benutzers. „Automatisch“ richtet sich nach dem Schalter „Dunkelmodus“.
+    """
+
+    _attr_icon = "mdi:theme-light-dark"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_options = ["auto", "light", "dark"]
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "theme_mode")
+
+    @property
+    def current_option(self) -> str | None:
+        mode = self.dev.get("mode")
+        return mode if mode in self._attr_options else None
+
+    async def async_select_option(self, option: str) -> None:
+        try:
+            await self.hub.async_set_mode(self.dev_id, option)
         except LookupError as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"

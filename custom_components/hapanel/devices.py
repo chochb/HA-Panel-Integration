@@ -87,6 +87,10 @@ class DeviceHub:
         for dev_id in [d for d in set(self.keys) | set(self.logins) if d not in self.devices]:
             self.keys.pop(dev_id, None)
             login.remove(self.hass, self.logins.pop(dev_id, None))
+        # bis 0.18.x: Debug „Vorladen“ (Schalter entfernt)
+        for dev in self.devices.values():
+            dev.pop("debug", None)
+            dev.pop("debug_result", None)
         self._loaded = True
 
     def _save(self) -> None:
@@ -277,26 +281,6 @@ class DeviceHub:
             return
         await self.async_request(dev_id, {"type": "set_screen", **changes}, timeout=10)
 
-    async def _push_debug(self, dev_id: str) -> None:
-        """Schalter „Debug Vorladen“ ans Display schicken (ältere Apps kennen den Auftrag nicht)."""
-        try:
-            await self.async_request(dev_id, {"type": "set_debug", "on": bool(self.devices[dev_id].get("debug", False))}, timeout=10)
-        except (LookupError, TimeoutError):
-            pass
-
-    async def async_set_debug(self, dev_id: str, on: bool) -> None:
-        """Debug „Vorladen“ der App schalten; ein verbundenes Display übernimmt ihn sofort, sonst beim nächsten Verbinden."""
-        await self.async_load()
-        if dev_id not in self.devices:
-            raise DeviceError("device_unknown", "Unknown display")
-        self.devices[dev_id]["debug"] = on
-        if not on:
-            self.devices[dev_id].pop("debug_result", None)
-        self._save()
-        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
-        if dev_id in self.online:
-            await self._push_debug(dev_id)
-
     async def async_update_state(self, dev_id: str, user_id: str | None, **state: Any) -> None:
         """Zustandsmeldung eines verbundenen Displays übernehmen (nur vom angemeldeten Benutzer des Displays)."""
         await self.async_load()
@@ -331,13 +315,6 @@ class DeviceHub:
                 self.devices[dev_id]["last_seen"] = dt_util.utcnow().isoformat()
                 self._save()
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
-
-    async def async_list(self) -> list[dict[str, Any]]:
-        await self.async_load()
-        return [
-            {**d, "name": display_name(self.hass, dev_id, d), "online": dev_id in self.online}
-            for dev_id, d in sorted(self.devices.items(), key=lambda kv: display_name(self.hass, kv[0], kv[1]))
-        ]
 
     async def async_request(self, dev_id: str, payload: dict[str, Any], timeout: float = PREVIEW_TIMEOUT) -> dict[str, Any]:
         """Auftrag an ein verbundenes Gerät schicken und auf das Ergebnis warten."""
