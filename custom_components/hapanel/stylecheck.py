@@ -16,6 +16,13 @@ _LIT = r"(?:'[^']*'|\"[^\"]*\"|`[^`]*`|-?\d+(?:\.\d+)?|true|false)"
 SIMPLE_JS = re.compile(rf"^\s*{_OPERAND}\s*(?:===|!==|==|!=|>=|<=|>|<)\s*{_LIT}\s*\?\s*{_LIT}\s*:\s*{_LIT}\s*$")
 
 
+# Muster, die die App als native Option umsetzt: was zum Muster gehört, liegt nicht außerhalb des Standards
+POPUP_TOP = re.compile(r"\.bubble-pop-up[^{]*\{[^}]*\btop:\s*0")
+PATTERN_COVERS = {
+    "popup-top": {"prop": {"top", "bottom", "transform"}, "sel": {".bubble-pop-up .bubble-pop-up-background"}},
+}
+
+
 def _norm_sel(s: str) -> str:
     s = re.sub(r":host\([^)]*\)", ":host(…)", s)
     s = re.sub(r":not\([^)]*\)", "", s)
@@ -33,7 +40,7 @@ def _props(body: str, out: set[str]) -> None:
 
 def analyze(css: str) -> dict[str, set[str]]:
     """CSS-Text → Selektoren, Eigenschaften, Vorlagen (jinja, js-einfach, js-komplex)."""
-    found: dict[str, set[str]] = {"sel": set(), "prop": set(), "tpl": set()}
+    found: dict[str, set[str]] = {"sel": set(), "prop": set(), "tpl": set(), "pattern": set()}
     if "{{" in css or "{%" in css:
         found["tpl"].add("jinja")
     for expr in re.findall(r"\$\{([^{}]*)\}", css):
@@ -42,6 +49,8 @@ def analyze(css: str) -> dict[str, set[str]]:
     c = re.sub(r"\{%.*?%\}", "", c, flags=re.S)
     c = re.sub(r"\{\{.*?\}\}", "X", c, flags=re.S)
     c = re.sub(r"\$\{[^{}]*\}", "X", c)
+    if POPUP_TOP.search(c) and "translate" in c:
+        found["pattern"].add("popup-top")
     if "{" not in c:  # card_mod ohne Selektor: Deklarationen gelten für ha-card
         _props(c, found["prop"])
         return found
@@ -77,6 +86,9 @@ def outside(standard: dict[str, Any], source: str, value: Any) -> dict[str, list
     if source == "card_mod":
         sels |= {"ha-card", ":host"}
     tpls = set(standard.get("templates") or {})
+    for pat in found["pattern"] & set(standard.get("patterns") or {}):
+        props |= PATTERN_COVERS.get(pat, {}).get("prop", set())
+        sels |= PATTERN_COVERS.get(pat, {}).get("sel", set())
     res["prop"] = sorted(p for p in found["prop"] if p not in props)
     res["sel"] = sorted(s for s in found["sel"] if s not in sels)
     res["tpl"] = sorted(t for t in found["tpl"] if t not in tpls or (source == "card_mod" and t.startswith("js")))

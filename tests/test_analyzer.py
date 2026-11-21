@@ -457,6 +457,7 @@ STYLE = json.loads((Path(__file__).parents[2] / "hapanel" / "app" / "src" / "mai
     "selectors": {"card_mod": {"ha-card": "", ":host": "", "ha-state-icon": "", "ha-card::before": ""},
                   "bubble": {".bubble-button-card-container": "", ".bubble-name": "", ".bubble-icon": "", ".bubble-pop-up": ""}},
     "templates": {"jinja": "", "js-einfach": ""},
+    "patterns": {"popup-top": ""},
 }
 
 
@@ -493,3 +494,21 @@ def test_style_standard_bubble_js():
                 "styles": ".bubble-name { color: ${hass.states['x'].state.includes('a') ? 'red' : 'blue'}; } .bubble-sub-button-1 { display: none }"}
     hit = [m for m in _style_findings(complex_) if "außerhalb" in m]
     assert hit and "js-komplex" in hit[0] and "display" in hit[0] and ".bubble-sub-button-1" in hit[0], hit
+
+
+def test_style_standard_popup_top_pattern():
+    """Muster „Pop-up von oben“: top/bottom/transform und die Rundung des Hintergrunds gehören zum Muster."""
+    caps = copy.deepcopy(CAPS)
+    caps["style"] = STYLE
+    caps["bubble"]["pop-up"]["keys"].append("styles")
+    styles = (".bubble-pop-up:not(.editor) { top: 0 !important; bottom: auto !important; border-radius: 0 0 32px 32px !important; }\n"
+              ".bubble-pop-up:not(.editor) .bubble-pop-up-background { border-radius: 0 0 32px 32px !important; }\n"
+              ".bubble-pop-up.is-popup-closed:not(.editor) { transform: translate3d(0, -100%, 0) !important; }")
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [
+        {"type": "custom:bubble-card", "card_type": "pop-up", "hash": "#r", "styles": styles}]}]}]}
+    msgs = [f["message"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", caps, lang="de")["tree"])]
+    assert not any("Stil-Standard" in m for m in msgs), msgs
+    # ohne translate kein Muster: top/bottom liegen außerhalb
+    cfg["views"][0]["sections"][0]["cards"][0]["styles"] = ".bubble-pop-up { top: 0; bottom: auto }"
+    msgs = [f["message"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", caps, lang="de")["tree"])]
+    assert any("Stil-Standard" in m and "top" in m for m in msgs), msgs
