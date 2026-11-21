@@ -287,7 +287,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
     res = await device.receive_json()
-    assert res["success"] and res["result"] == {"night": False, "screen": {}, "header": True}
+    assert res["success"] and res["result"] == {"night": False, "screen": {}, "header": True, "theme": ""}
     await hass.async_block_till_done()
     ent = next(e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode"))
     assert hass.states.get(ent).state == "off"
@@ -303,7 +303,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     # neue Anmeldung bekommt den gespeicherten Wert
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
-    assert (await device2.receive_json())["result"] == {"night": True, "screen": {}, "header": True}
+    assert (await device2.receive_json())["result"] == {"night": True, "screen": {}, "header": True, "theme": ""}
 
 
 async def test_reset_ignored(hass: HomeAssistant, hass_ws_client) -> None:
@@ -731,3 +731,39 @@ async def test_header_switch(hass: HomeAssistant, hass_ws_client) -> None:
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.20"})
     assert (await device2.receive_json())["result"]["header"] is False
+
+
+async def test_theme_select(hass: HomeAssistant, hass_ws_client) -> None:
+    """Ab 0.23.0: Grundtheme je Display (Auftrag set_theme, Anmeldeantwort theme); Modus nur bei Themes mit beiden Modi."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    # Themes wie nach frontend.reload_themes (das Frontend legt beim Start ein leeres frontend_themes an)
+    hass.data["frontend_themes"] = {"Glas": {"modes": {"light": {}, "dark": {}}}, "Nur dunkel": {"modes": {"dark": {}}}, "Schlicht": {"primary-color": "red"}}
+    hass.bus.async_fire("themes_updated")
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.22"})
+    res = await device.receive_json()
+    assert res["success"] and res["result"]["theme"] == ""
+    await hass.async_block_till_done()
+    reg = er.async_get(hass)
+    ent = reg.async_get_entity_id("select", "hapanel", "az_theme")
+    mode = reg.async_get_entity_id("select", "hapanel", "az_theme_mode")
+    st = hass.states.get(ent)
+    assert st.state == "system" and st.attributes["options"] == ["system", "default", "Glas", "Nur dunkel", "Schlicht"]
+    assert hass.states.get(mode).state != "unavailable"
+
+    await hass.services.async_call("select", "select_option", {"entity_id": ent, "option": "Schlicht"}, blocking=True)
+    assert (await device.receive_json())["event"] == {"type": "set_theme", "theme": "Schlicht"}
+    await hass.async_block_till_done()
+    assert hass.states.get(ent).state == "Schlicht"
+    assert hass.states.get(mode).state == "unavailable"
+
+    await hass.services.async_call("select", "select_option", {"entity_id": ent, "option": "Glas"}, blocking=True)
+    assert (await device.receive_json())["event"] == {"type": "set_theme", "theme": "Glas"}
+    await hass.async_block_till_done()
+    assert hass.states.get(mode).state != "unavailable"
+
+    device2 = await hass_ws_client(hass)
+    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.22"})
+    assert (await device2.receive_json())["result"]["theme"] == "Glas"

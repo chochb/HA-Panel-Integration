@@ -22,6 +22,13 @@
           "light": "Hell",
           "dark": "Dunkel"
         }
+      },
+      "theme": {
+        "name": "Theme",
+        "state": {
+          "system": "Standard aus Home Assistant",
+          "default": "Home Assistant"
+        }
       }
     },
     "sensor": {

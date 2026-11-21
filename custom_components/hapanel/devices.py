@@ -118,6 +118,19 @@ class DeviceHub:
             send({"type": "set_mode", "mode": mode})
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
+    async def async_set_theme(self, dev_id: str, theme: str) -> None:
+        """Grundtheme je Display (ab 0.23.0); verbundenes Display bekommt es sofort (Auftrag set_theme)."""
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        dev["base_theme"] = theme   # "theme" hält den gemeldeten Theme-Stand der App
+        self._save()
+        send = self.online.get(dev_id)
+        if send is not None:
+            send({"type": "set_theme", "theme": theme})
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
     async def async_set_header(self, dev_id: str, show: bool) -> None:
         """Titelleiste je Display (ab 0.22.0); verbundenes Display bekommt es sofort (Auftrag set_header)."""
         await self.async_load()
