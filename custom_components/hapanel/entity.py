@@ -7,7 +7,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import area_registry as ar, device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import Entity
@@ -44,6 +44,14 @@ class DisplayEntity(Entity):
             info["connections"] = {(dr.CONNECTION_NETWORK_MAC, dr.format_mac(mac))}
         linked = elevate.find_device(hub.hass, dev)
         if linked is not None:
+            # Name und Bereich vom ShellyElevate-Gerät ableiten (ab 0.21.4): „<Name> HA Panel“ statt Modellname der App.
+            # Gilt für den Gerätenamen der Integration; ein von Hand vergebener Name (name_by_user) bleibt.
+            se_name = linked.name_by_user or linked.name
+            if se_name:
+                info["name"] = f"{se_name} HA Panel"
+            area = ar.async_get(hub.hass).async_get_area(linked.area_id) if linked.area_id else None
+            if area is not None:
+                info["suggested_area"] = area.name
             if "via_device_id" in getattr(DeviceInfo, "__annotations__", {}):
                 info["via_device_id"] = linked.id
             elif linked.identifiers:  # HA vor 2026.8

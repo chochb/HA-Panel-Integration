@@ -84,7 +84,9 @@ def find_device(hass: HomeAssistant, dev: dict[str, Any]) -> dr.DeviceEntry | No
     entry = _find(hass, net) if net else None
     if entry is None:
         return None
-    devices = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+    # ohne eigene Geräte: HA vor 2026.8 führt Geräte mit gleicher MAC über Integrationen hinweg zusammen
+    devices = [d for d in dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+               if not any(i[0] == DOMAIN for i in d.identifiers)]
     mac = _mac(net)
     return next((d for d in devices if mac and (dr.CONNECTION_NETWORK_MAC, mac) in d.connections), devices[0] if devices else None)
 

@@ -620,11 +620,15 @@ async def test_onboard(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     se_dev = dr.async_get(hass).async_get_or_create(
         config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2i")},
         connections={(dr.CONNECTION_NETWORK_MAC, "02:00:00:9d:95:2e")}, name="Wall Display Bad")
+    from homeassistant.helpers import area_registry as ar
+
+    bad_area = ar.async_get(hass).async_create("Badezimmer")
+    dr.async_get(hass).async_update_device(se_dev.id, area_id=bad_area.id)
     onboard.async_sync(hass)
     iid = f"setup_{se.entry_id}"
     issues = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("setup_")]
     assert issues == [iid]  # nicht für den Eintrag „panel“
-    assert ir.async_get(hass).issues[("hapanel", iid)].translation_placeholders["display"] == "Wall Display Bad"
+    assert ir.async_get(hass).issues[("hapanel", iid)].translation_placeholders["display"] == "Wall Display Bad (Badezimmer)"
 
     # Dialog: adb aus -> Schritt adb; Einschalten setzt die Option
     reloads = []
@@ -677,12 +681,17 @@ async def test_onboard(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     res = await flow2.async_step_failed()
     assert res["type"] == "abort" and "nicht autorisiert" in res["description_placeholders"]["error"]
 
-    # Display mit HA Panel (gleiche MAC): keine Meldung
+    # Display mit HA Panel (gleiche IP): keine Meldung. Nur IP, weil die Test-HA (vor 2026.8) Geräte mit gleicher MAC
+    # über Integrationen hinweg zusammenführt (im echten HA ab 2026.8 gilt die Zuordnung über die MAC).
     onboard._RECENT.clear()
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "bad", "app_version": "1.13",
-                            "network": {"ip": "192.0.2.124", "mac": "02:00:00:9D:95:2E"}})
+                            "network": {"ip": "192.0.2.124"}})
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
     onboard.async_sync(hass)
     assert ("hapanel", iid) not in ir.async_get(hass).issues
+    # Gerätename und Bereich vom ShellyElevate-Gerät abgeleitet (0.21.4)
+    panel_dev = dr.async_get(hass).async_get_device(identifiers={("hapanel", "bad")})
+    assert panel_dev.name == "Wall Display Bad HA Panel"
+    assert panel_dev.area_id == bad_area.id
