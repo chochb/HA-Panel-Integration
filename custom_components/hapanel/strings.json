@@ -183,6 +183,33 @@
           "missing": "The sign-in is no longer waiting (disconnected or already handled)."
         }
       }
+    },
+    "setup_display": {
+      "title": "Wall display {display}: set up HA Panel",
+      "fix_flow": {
+        "step": {
+          "adb": {
+            "title": "Enable ADB for {display}",
+            "description": "HA Panel needs the adb access of the Shelly Elevate integration to install. For this display “Use ADB (port 5555)” is off.\n\nSubmitting turns the option on and reloads the Shelly Elevate entry (its entities are briefly unavailable). ADB over Wi-Fi must be active on the display."
+          },
+          "dashboard": {
+            "title": "Set up HA Panel on {display}",
+            "description": "HA Panel will be installed on the display ({ip}). Shelly Elevate then shows HA Panel instead of its own view (display module “app”, lite mode off); the integration sets up access and key.\n\nWhen HA connects to this display via adb for the first time, it asks “Allow USB debugging?” – tap “Always allow” on the display.",
+            "data": {
+              "dashboard": "Dashboard"
+            }
+          }
+        },
+        "progress": {
+          "install": "Installing HA Panel on {display} (transfer APK, configure Shelly Elevate) – this takes up to two minutes. If the display asks “Allow USB debugging?”, tap “Always allow”."
+        },
+        "abort": {
+          "missing": "The display no longer exists in the Shelly Elevate integration.",
+          "adb_failed": "Could not enable ADB for {display}. Is ADB over Wi-Fi active on the display?",
+          "no_dashboard": "There is no dashboard with its own URL.",
+          "install_failed": "Installation on {display} failed: {error}\n\nThe repair stays; try again, e.g. after tapping “Always allow” on the display."
+        }
+      }
     }
   },
   "exceptions": {

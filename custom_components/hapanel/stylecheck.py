@@ -27,6 +27,7 @@ def _norm_sel(s: str) -> str:
     s = re.sub(r":host\([^)]*\)", ":host(…)", s)
     s = re.sub(r":not\([^)]*\)", "", s)
     s = re.sub(r"\.(is|has)-[\w-]+", "", s)
+    s = re.sub(r"\.bubble-sub-button-\d+\b", ".bubble-sub-button-N", s)
     return re.sub(r"\s+", " ", s).strip()
 
 

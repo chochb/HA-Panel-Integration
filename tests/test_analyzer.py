@@ -455,7 +455,8 @@ STYLE = json.loads((Path(__file__).parents[2] / "hapanel" / "app" / "src" / "mai
     "properties": ["--*", "background", "background-color", "color", "border", "border-radius", "opacity", "box-shadow",
                    "font-size", "font-weight", "backdrop-filter", "content"],
     "selectors": {"card_mod": {"ha-card": "", ":host": "", "ha-state-icon": "", "ha-card::before": ""},
-                  "bubble": {".bubble-button-card-container": "", ".bubble-name": "", ".bubble-icon": "", ".bubble-pop-up": ""}},
+                  "bubble": {".bubble-button-card-container": "", ".bubble-name": "", ".bubble-icon": "", ".bubble-pop-up": "",
+                             ".bubble-sub-button-N": ""}},
     "templates": {"jinja": "", "js-einfach": ""},
     "patterns": {"popup-top": ""},
 }
@@ -493,7 +494,7 @@ def test_style_standard_bubble_js():
     complex_ = {"type": "custom:bubble-card", "card_type": "button", "name": "a",
                 "styles": ".bubble-name { color: ${hass.states['x'].state.includes('a') ? 'red' : 'blue'}; } .bubble-sub-button-1 { display: none }"}
     hit = [m for m in _style_findings(complex_) if "außerhalb" in m]
-    assert hit and "js-komplex" in hit[0] and "display" in hit[0] and ".bubble-sub-button-1" in hit[0], hit
+    assert hit and "js-komplex" in hit[0] and "display" in hit[0] and ".bubble-sub-button-1" not in hit[0], hit
 
 
 def test_style_standard_popup_top_pattern():

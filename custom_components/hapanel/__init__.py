@@ -7,7 +7,7 @@ Fähigkeiten der App geprüft; Befunde stehen als Reparaturen in HA.
 
 from __future__ import annotations
 
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import SIGNAL_CONFIG_ENTRY_CHANGED, ConfigEntry, ConfigEntryChange
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import CoreState, Event, HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse, callback
 from homeassistant.exceptions import Unauthorized
@@ -71,7 +71,24 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _elevate))
 
+    # Neue Displays (onboard.py): ShellyElevate-Displays ohne HA Panel als Reparatur „HA Panel einrichten“
+    from . import onboard
+
+    @callback
+    def _onboard(*_args) -> None:
+        if hass.state is CoreState.running:
+            onboard.async_sync(hass)
+
+    @callback
+    def _entry_changed(_change: ConfigEntryChange, changed: ConfigEntry) -> None:
+        if changed.domain == elevate.ELEVATE_DOMAIN:
+            _onboard()
+
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _onboard))
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_CONFIG_ENTRY_CHANGED, _entry_changed))
+
     async def _first_check(_event: Event | None = None) -> None:
+        onboard.async_sync(hass)
         await checker.async_check_all()
 
     if hass.state is CoreState.running:

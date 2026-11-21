@@ -183,6 +183,33 @@
           "missing": "Die Anmeldung wartet nicht mehr (getrennt oder schon erledigt)."
         }
       }
+    },
+    "setup_display": {
+      "title": "Wanddisplay {display}: HA Panel einrichten",
+      "fix_flow": {
+        "step": {
+          "adb": {
+            "title": "ADB für {display} einschalten",
+            "description": "Für die Installation braucht HA Panel den adb-Zugang der Shelly-Elevate-Integration. Bei diesem Display ist „ADB verwenden (Port 5555)“ aus.\n\nMit „Absenden“ wird die Option eingeschaltet und der ShellyElevate-Eintrag neu geladen (seine Entitäten sind dabei kurz nicht verfügbar). ADB über WLAN muss auf dem Display aktiv sein."
+          },
+          "dashboard": {
+            "title": "HA Panel auf {display} einrichten",
+            "description": "HA Panel wird auf dem Display ({ip}) installiert. ShellyElevate zeigt danach HA Panel statt seiner eigenen Ansicht (Anzeigemodul „App“, Lite-Modus aus); Zugang und Schlüssel richtet die Integration ein.\n\nVerbindet sich HA zum ersten Mal per adb mit diesem Display, fragt es „USB-Debugging zulassen?“ – dann am Display „Immer zulassen“ antippen.",
+            "data": {
+              "dashboard": "Dashboard"
+            }
+          }
+        },
+        "progress": {
+          "install": "HA Panel wird auf {display} installiert (APK übertragen, ShellyElevate einstellen) – das dauert bis zu zwei Minuten. Bei der Frage „USB-Debugging zulassen?“ am Display „Immer zulassen“ antippen."
+        },
+        "abort": {
+          "missing": "Das Display ist in der Shelly-Elevate-Integration nicht mehr vorhanden.",
+          "adb_failed": "ADB für {display} ließ sich nicht einschalten. Ist ADB über WLAN auf dem Display aktiv?",
+          "no_dashboard": "Es gibt kein Dashboard mit eigener Adresse.",
+          "install_failed": "Installation auf {display} fehlgeschlagen: {error}\n\nDie Meldung bleibt; erneut versuchen, z. B. nachdem am Display „Immer zulassen“ angetippt wurde."
+        }
+      }
     }
   },
   "exceptions": {

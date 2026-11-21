@@ -27,6 +27,8 @@ async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[s
         return ApprovalFixFlow(issue_id, (data or {}).get("device_id", ""))
     if issue_id.startswith("elevate_"):
         return ElevateFixFlow(issue_id, (data or {}).get("device_id", ""))
+    if issue_id.startswith("setup_"):
+        return SetupFixFlow(issue_id, (data or {}).get("entry_id", ""))
     return DashboardFixFlow(issue_id, (data or {}).get("url_path", ""), (data or {}).get("device_id"))
 
 
@@ -177,3 +179,98 @@ class ApprovalFixFlow(RepairsFlow):
         if not get_hub(self.hass).reject(self.device_id):
             return self.async_abort(reason="missing")
         return self.async_create_entry(data={})
+
+
+class SetupFixFlow(RepairsFlow):
+    """HA Panel auf einem ShellyElevate-Display einrichten (onboard.py): ggf. adb einschalten, Dashboard, installieren."""
+
+    def __init__(self, issue_id: str, entry_id: str) -> None:
+        self.issue_id = issue_id
+        self.entry_id = entry_id
+        self.dashboard: str | None = None
+        self._task: Any = None
+        self._error: str | None = None
+
+    def _entry(self) -> Any:
+        from .elevate import ELEVATE_DOMAIN
+
+        e = self.hass.config_entries.async_get_entry(self.entry_id)
+        return e if e is not None and e.domain == ELEVATE_DOMAIN else None
+
+    def _ph(self) -> dict[str, str]:
+        from . import onboard
+
+        e = self._entry()
+        return {"display": onboard.display_title(self.hass, e) if e else "?", "ip": (e.data.get("host") if e else None) or "?"}
+
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        from . import onboard
+
+        e = self._entry()
+        if e is None:
+            return self.async_abort(reason="missing")
+        if onboard.adb_of(e) is None:
+            return await self.async_step_adb()
+        return await self.async_step_dashboard()
+
+    async def async_step_adb(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        from . import onboard
+
+        e = self._entry()
+        if e is None:
+            return self.async_abort(reason="missing")
+        if user_input is None:
+            return self.async_show_form(step_id="adb", data_schema=vol.Schema({}), description_placeholders=self._ph())
+        if not await onboard.async_enable_adb(self.hass, e):
+            return self.async_abort(reason="adb_failed", description_placeholders=self._ph())
+        return await self.async_step_dashboard()
+
+    async def async_step_dashboard(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        from . import onboard
+
+        e = self._entry()
+        if e is None:
+            return self.async_abort(reason="missing")
+        choices: dict[str, str] = {}
+        for url, dash in lovelace_dashboards(self.hass).items():
+            if url:
+                choices[url] = f"{(getattr(dash, 'config', None) or {}).get('title') or url} ({url})"
+        if not choices:
+            return self.async_abort(reason="no_dashboard")
+        if user_input is None:
+            area = (onboard.area_name(self.hass, e) or "").lower()
+            default = next((u for u, t in choices.items() if area and (area in t.lower() or area in u.lower())), next(iter(choices)))
+            return self.async_show_form(
+                step_id="dashboard", data_schema=vol.Schema({vol.Required("dashboard", default=default): vol.In(dict(sorted(choices.items(), key=lambda kv: kv[1])))}),
+                description_placeholders=self._ph(),
+            )
+        self.dashboard = user_input["dashboard"]
+        return await self.async_step_install()
+
+    async def async_step_install(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        from . import installer, onboard
+
+        if self._task is None:
+            e = self._entry()
+            dev = onboard.se_device(self.hass, e) if e else None
+            if dev is None:
+                return self.async_abort(reason="missing")
+
+            async def _run() -> None:
+                try:
+                    await installer.async_install(self.hass, dev.id, self.dashboard)
+                except Exception as err:  # noqa: BLE001 – Fehler im Dialog zeigen
+                    self._error = str(err) or type(err).__name__
+
+            self._task = self.hass.async_create_task(_run())
+        if not self._task.done():
+            return self.async_show_progress(step_id="install", progress_action="install", progress_task=self._task,
+                                            description_placeholders=self._ph())
+        return self.async_show_progress_done(next_step_id="failed" if self._error else "done")
+
+    async def async_step_done(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
+        return self.async_create_entry(data={})
+
+    async def async_step_failed(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        return self.async_abort(reason="install_failed", description_placeholders={**self._ph(), "error": self._error or "?"})

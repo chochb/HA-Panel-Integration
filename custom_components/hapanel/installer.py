@@ -119,4 +119,9 @@ async def async_install(hass: HomeAssistant, device_id: str, dashboard: str | No
         "--es key", shlex.quote(key),
     ])
     await adb.async_shell(cmd)
+    # Meldung „HA Panel einrichten“ ruht, bis sich die App anmeldet (onboard.py)
+    from . import onboard
+
+    onboard.mark_installed(entry.entry_id)
+    onboard.async_sync(hass)
     return {"installed": True, "dashboard": url_path, "url": base}
