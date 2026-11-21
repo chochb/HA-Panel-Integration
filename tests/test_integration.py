@@ -554,6 +554,19 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
     ent = er.async_get(hass).async_get_entity_id("update", "hapanel", "az_app_update")
     assert ent
 
+    # App-Version im Geräteregister; nach Update und neuer Anmeldung nachgezogen (0.22.1)
+    from homeassistant.helpers import device_registry as dr
+
+    assert dr.async_get(hass).async_get_device(identifiers={("hapanel", "az")}).sw_version == "1.07"
+    device2 = await hass_ws_client(hass)
+    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07b"})
+    assert (await device2.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert dr.async_get(hass).async_get_device(identifiers={("hapanel", "az")}).sw_version == "1.07b"
+    await device2.send_json({"id": 2, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07"})
+    assert (await device2.receive_json())["success"]
+    await hass.async_block_till_done()
+
     # ohne bereitgestellte APK: kein Update
     await async_update_entity(hass, ent)
     assert hass.states.get(ent).state == "off"
