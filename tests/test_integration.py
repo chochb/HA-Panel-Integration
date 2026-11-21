@@ -594,3 +594,95 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
     (folder / "hapanel.apk").write_bytes(b"APK-108")
     assert (await installer.async_install(hass, "se-dev", None, update_only=True))["updated_only"]
     assert installed == [b"APK-108"]
+
+
+async def test_onboard(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
+    """Ab 0.21.0: ShellyElevate-Display ohne HA Panel -> Reparatur; Dialog schaltet adb ein, Dashboard, Installation."""
+    from types import SimpleNamespace
+
+    from homeassistant.helpers import device_registry as dr
+    from homeassistant.helpers import issue_registry as ir
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.hapanel import installer, onboard, repairs
+
+    await _setup(hass)
+    assert await async_setup_component(hass, "lovelace", {})
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "lovelace/dashboards/create", "url_path": "db-badezimmer", "title": "Badezimmer", "mode": "storage"})
+    assert (await ws.receive_json())["success"]
+
+    panel = MockConfigEntry(domain="shellyelevateintegration", title="Shelly Elevate panel", data={"panel": True})
+    panel.add_to_hass(hass)
+    se = MockConfigEntry(domain="shellyelevateintegration", title="Shelly Wall Display X2i",
+                         data={"host": "192.0.2.124", "mac": "02:00:00:9D:95:2E"}, options={"thermostat": True})
+    se.add_to_hass(hass)
+    se_dev = dr.async_get(hass).async_get_or_create(
+        config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2i")},
+        connections={(dr.CONNECTION_NETWORK_MAC, "02:00:00:9d:95:2e")}, name="Wall Display Bad")
+    onboard.async_sync(hass)
+    iid = f"setup_{se.entry_id}"
+    issues = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("setup_")]
+    assert issues == [iid]  # nicht für den Eintrag „panel“
+    assert ir.async_get(hass).issues[("hapanel", iid)].translation_placeholders["display"] == "Wall Display Bad"
+
+    # Dialog: adb aus -> Schritt adb; Einschalten setzt die Option
+    reloads = []
+
+    async def fake_reload(entry_id):
+        reloads.append(entry_id)
+        se.runtime_data = SimpleNamespace(adb=object())
+        return True
+
+    monkeypatch.setattr(hass.config_entries, "async_reload", fake_reload)
+    flow = await repairs.async_create_fix_flow(hass, iid, {"entry_id": se.entry_id})
+    flow.hass, flow.flow_id, flow.handler = hass, "x", "hapanel"
+    res = await flow.async_step_init()
+    assert res["type"] == "form" and res["step_id"] == "adb"
+    res = await flow.async_step_adb({})
+    assert reloads == [se.entry_id] and se.options == {"thermostat": True, "adb": True}
+    assert res["type"] == "form" and res["step_id"] == "dashboard"
+
+    calls = []
+
+    async def fake_install(_hass, device_id, dashboard, update_only=False):
+        calls.append((device_id, dashboard, update_only))
+        onboard.mark_installed(se.entry_id)
+        onboard.async_sync(_hass)
+        return {"installed": True}
+
+    monkeypatch.setattr(installer, "async_install", fake_install)
+    res = await flow.async_step_dashboard({"dashboard": "db-badezimmer"})
+    if res["type"] == "progress":  # echte Installation läuft im Hintergrund; die Attrappe ist sofort fertig
+        await hass.async_block_till_done()
+        res = await flow.async_step_install()
+    assert res["type"] == "progress_done" and res["step_id"] == "done"
+    assert (await flow.async_step_done())["type"] == "create_entry"
+    assert calls == [(se_dev.id, "db-badezimmer", False)]
+    assert ("hapanel", iid) not in ir.async_get(hass).issues
+
+    # Fehler bei der Installation: Meldung im Dialog
+    async def bad_install(_hass, device_id, dashboard, update_only=False):
+        raise RuntimeError("adb: nicht autorisiert")
+
+    monkeypatch.setattr(installer, "async_install", bad_install)
+    flow2 = await repairs.async_create_fix_flow(hass, iid, {"entry_id": se.entry_id})
+    flow2.hass, flow2.flow_id, flow2.handler = hass, "y", "hapanel"
+    assert (await flow2.async_step_init())["step_id"] == "dashboard"  # adb ist jetzt da
+    res = await flow2.async_step_dashboard({"dashboard": "db-badezimmer"})
+    if res["type"] == "progress":
+        await hass.async_block_till_done()
+        res = await flow2.async_step_install()
+    assert res["step_id"] == "failed"
+    res = await flow2.async_step_failed()
+    assert res["type"] == "abort" and "nicht autorisiert" in res["description_placeholders"]["error"]
+
+    # Display mit HA Panel (gleiche MAC): keine Meldung
+    onboard._RECENT.clear()
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "bad", "app_version": "1.13",
+                            "network": {"ip": "192.0.2.124", "mac": "02:00:00:9D:95:2E"}})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    onboard.async_sync(hass)
+    assert ("hapanel", iid) not in ir.async_get(hass).issues
