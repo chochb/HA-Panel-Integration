@@ -49,6 +49,12 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Symbolskript, Display-Entitäten und Prüfung einrichten."""
+    # Ab 0.25.0 keine eigenen Dashboard-Sicherungen mehr (Wiederherstellen gab es seit 0.19.0 nicht): alte Datei entfernen
+    from homeassistant.helpers.storage import Store
+
+    from .const import OLD_BACKUPS_STORAGE_KEY, STORAGE_VERSION
+
+    await Store(hass, STORAGE_VERSION, OLD_BACKUPS_STORAGE_KEY).async_remove()
     await get_hub(hass).async_load()
     await icons.async_register(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

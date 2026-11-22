@@ -33,7 +33,7 @@ async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[s
 
 
 class DashboardFixFlow(RepairsFlow):
-    """Auswahl je Karte; gespeichert wird mit Sicherung, danach wird neu geprüft.
+    """Auswahl je Karte; gespeichert wird ohne eigene Sicherung (ab 0.25.0), danach wird neu geprüft.
 
     Ab 0.25.0: Prüfung wie checker.py mit Theme (sonst fehlt der Theme-Befund und die Anzahl im Titel weicht ab);
     einzelne Befunde per Mehrfachauswahl ignorierbar; Meldungen ohne automatische Lösung zeigen Schritt „manual“.
@@ -48,7 +48,9 @@ class DashboardFixFlow(RepairsFlow):
         self.remove: dict[str, list] = {}
         # Auswahlschlüssel → Befund-Kennungen (finding_key); Ersetzen/Entfernen entfällt, wenn alle davon ignoriert werden
         self.option_keys: dict[str, set[str]] = {}
+        # Ignorieren je Element (Schlüssel = where): Anzeige und zugehörige Befund-Kennungen
         self.ignore_opts: dict[str, str] = {}
+        self.ignore_keys: dict[str, set[str]] = {}
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         """HA startet den Dialog mit den Meldungsdaten – direkt zur Auswahl."""
@@ -79,17 +81,19 @@ class DashboardFixFlow(RepairsFlow):
             names = [e["node"]["label"] for e in entries]
             for e in entries:
                 node = e["node"]
+                # Kurzbezeichnung: bei gleich benannten Elementen nur die Lage („Badezimmer, Nr. 1“), sie steht in der Liste vorn
                 label = node["label"]
                 if names.count(label) > 1 and node.get("path"):
-                    label = f"{label} ({_position(self.config, node['path'], lang)})"
+                    label = _position(self.config, node["path"], lang)
                 node_keys = {finding_key(f) for f in e["findings"]}
+                self.ignore_opts[node["where"]] = label
+                self.ignore_keys[node["where"]] = node_keys
                 if node["kind"] in WHOLE_KINDS and node["path"]:
                     key = f"{node['where']}|ganz"
                     self.remove[key] = node["path"]
                     self.option_keys[key] = node_keys
-                    opt_remove[key] = text(lang, "remove_whole", label=label)
+                    opt_remove[key] = label
                 for f in e["findings"]:
-                    self.ignore_opts[finding_key(f)] = f"{label}: {f['message']}"
                     if not f.get("target"):
                         continue
                     if f.get("replacement"):
@@ -109,7 +113,6 @@ class DashboardFixFlow(RepairsFlow):
             if opt_remove:
                 schema[vol.Optional("remove", default=[])] = cv.multi_select(opt_remove)
             schema[vol.Optional("ignore_items", default=[])] = cv.multi_select(self.ignore_opts)
-            schema[vol.Optional("ignore", default=False)] = bool
             issue = ir.async_get(hass).async_get_issue(DOMAIN, self.issue_id)
             ph = dict(issue.translation_placeholders or {}) if issue else {}
             return self.async_show_form(
@@ -124,11 +127,10 @@ class DashboardFixFlow(RepairsFlow):
                 },
             )
 
-        if user_input.get("ignore"):
-            ir.async_ignore_issue(hass, DOMAIN, self.issue_id, True)
-            return self.async_abort(reason="ignored")
-        ign = [k for k in user_input.get("ignore_items", []) if k in self.ignore_opts]
-        skip = set(ign)
+        skip: set[str] = set()
+        for k in user_input.get("ignore_items", []):
+            skip |= self.ignore_keys.get(k, set())
+        ign = sorted(skip)
 
         def wanted(k: str) -> bool:
             return not (self.option_keys.get(k) and self.option_keys[k] <= skip)
@@ -138,9 +140,7 @@ class DashboardFixFlow(RepairsFlow):
         if not targets and not repl and not ign:
             return self.async_abort(reason="nothing_selected")
         if targets or repl:
-            from .backups import async_save_backup
-
-            await async_save_backup(hass, self.url_path, self.config, dashboard_title(hass, self.url_path), "vor Reparatur")
+            # ab 0.25.0 ohne eigene Sicherung (Entscheidung Maintainer): rückgängig über HA-Backup oder den Dashboard-Editor
             cleaned = analyzer.apply_removals(self.config, targets, repl)
             await lovelace_dashboards(hass)[self.url_path].async_save(cleaned)
         if ign:

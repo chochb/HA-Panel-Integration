@@ -50,11 +50,12 @@ async def _setup(hass: HomeAssistant):
     return result["result"]
 
 
-async def test_setup_icons_and_backups(hass: HomeAssistant, hass_ws_client) -> None:
-    """Ab 0.19.0: keine Seite in der Seitenleiste mehr, nur das Symbolskript; Entwicklerbefehle entfernt; Sicherungen bleiben."""
-    from custom_components.hapanel import backups
-
+async def test_setup_icons_and_backups(hass: HomeAssistant, hass_ws_client, hass_storage) -> None:
+    """Ab 0.19.0: keine Seite in der Seitenleiste mehr, nur das Symbolskript; Entwicklerbefehle entfernt.
+    Ab 0.25.0: keine eigenen Sicherungen mehr, alte Datei hapanel.backups wird beim Start gelöscht."""
+    hass_storage["hapanel.backups"] = {"version": 1, "key": "hapanel.backups", "data": {"backups": []}}
     entry = await _setup(hass)
+    assert "hapanel.backups" not in hass_storage
     assert "hapanel-builder" not in hass.data.get("frontend_panels", {})
     assert hass.data["hapanel_icons_url"].startswith("/hapanel_static/hapanel-icons.js?v=")
 
@@ -68,11 +69,6 @@ async def test_setup_icons_and_backups(hass: HomeAssistant, hass_ws_client) -> N
         await ws.send_json({"id": i, "type": cmd})
         res = await ws.receive_json()
         assert not res["success"] and res["error"]["code"] == "unknown_command", (cmd, res)
-
-    for i in range(12):
-        await backups.async_save_backup(hass, "db-x", {"n": i}, "X", "Test")
-    lst = [b for b in await backups.async_backups(hass) if b["url_path"] == "db-x"]
-    assert len(lst) == 10 and lst[-1]["config"] == {"n": 11}
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     assert "hapanel_icons_url" not in hass.data
@@ -825,12 +821,12 @@ async def test_dashboard_fix_ignore_items(hass: HomeAssistant, hass_ws_client, m
     res = await flow.async_step_init()
     assert res["type"] == "form" and res["step_id"] == "select"
     keys = list(flow.ignore_opts)
-    badge = [k for k in keys if "badges[0]" in k]
+    badge = [k for k in keys if k.endswith("badges[0]")]  # je Element, Schlüssel = where
     assert badge and len(keys) >= 2
     # Ignorieren allein: „Ersetzen“ ist vorbelegt, betrifft aber nicht den Badge; nichts wird gespeichert
     res = await flow.async_step_select({"ignore_items": badge, "remove": []})
     assert res["type"] == "create_entry"
-    assert set(badge) <= checker.ignored["db-x"]
+    assert flow.ignore_keys[badge[0]] <= checker.ignored["db-x"]
     assert int(issue().translation_placeholders["count"]) == count - 1
 
     # Nur Befunde ohne automatische Lösung (Ansicht, kein Element): Schritt „manual“ mit Mehrfachauswahl

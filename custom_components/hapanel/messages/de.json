@@ -71,7 +71,6 @@
   "level_superfluous": "überflüssig",
   "level_ok": "geht",
   "more_findings": "… und {n} weitere",
-  "remove_whole": "{label}: ganz entfernen",
   "position_no": "Nr. {n}",
   "error_no_dashboard": "Kein Dashboard zugewiesen",
   "error_no_caps": "Display meldet keine Fähigkeiten (App vor 0.16) – keine Prüfung",

@@ -71,7 +71,6 @@
   "level_superfluous": "superfluous",
   "level_ok": "supported",
   "more_findings": "… and {n} more",
-  "remove_whole": "{label}: remove entirely",
   "position_no": "no. {n}",
   "error_no_dashboard": "No dashboard assigned",
   "error_no_caps": "Display reports no capabilities (app before 0.16) – not checked",

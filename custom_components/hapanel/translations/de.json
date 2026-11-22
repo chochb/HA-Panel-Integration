@@ -119,27 +119,32 @@
         "step": {
           "select": {
             "title": "Dashboard „{dashboard}“ anpassen",
-            "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\nAuswählen, was geändert oder ignoriert werden soll. Vor Änderungen wird eine Sicherung angelegt.\n\n[Dashboard bearbeiten]({link})",
+            "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\n[Dashboard bearbeiten]({link})",
             "data": {
               "replace": "Als Kachel darstellen",
               "remove": "Entfernen",
-              "ignore_items": "Ausgewählte Befunde ignorieren (bis „Ignorierte Befunde zurücksetzen“ auf der Geräteseite)",
-              "ignore": "Meldung ignorieren (bis sich die Befunde ändern)"
+              "ignore_items": "Ignorieren"
+            },
+            "data_description": {
+              "replace": "Ändert das Dashboard: Die Karte wird durch eine Kachel mit derselben Entität ersetzt – auch in HA.",
+              "remove": "Ändert das Dashboard: Element bzw. Option wird gelöscht – auch in HA. Keine eigene Sicherung; rückgängig über den Dashboard-Editor oder ein HA-Backup.",
+              "ignore_items": "Dashboard bleibt unverändert; die Stelle wird nicht mehr gemeldet, bis auf der Geräteseite „Ignorierte Befunde zurücksetzen“ gedrückt wird."
             }
           },
           "manual": {
             "title": "Dashboard „{dashboard}“",
-            "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\nFür diese Befunde gibt es keine automatische Lösung: im Dashboard-Editor anpassen oder unten einzelne Befunde ignorieren.\n\n[Dashboard bearbeiten]({link})",
+            "description": "Display(s): {displays}\nGeprüft gegen HA Panel {app_version}.\n\n{findings}\n\nFür diese Befunde gibt es keine automatische Lösung: im Dashboard-Editor anpassen oder unten ignorieren.\n\n[Dashboard bearbeiten]({link})",
             "data": {
-              "ignore_items": "Ausgewählte Befunde ignorieren (bis „Ignorierte Befunde zurücksetzen“ auf der Geräteseite)",
-              "ignore": "Meldung ignorieren (bis sich die Befunde ändern)"
+              "ignore_items": "Ignorieren"
+            },
+            "data_description": {
+              "ignore_items": "Dashboard bleibt unverändert; die Stelle wird nicht mehr gemeldet, bis auf der Geräteseite „Ignorierte Befunde zurücksetzen“ gedrückt wird."
             }
           }
         },
         "abort": {
           "missing": "Das Dashboard gibt es nicht mehr.",
           "nothing_selected": "Nichts ausgewählt – keine Änderung.",
-          "ignored": "Meldung wird ignoriert.",
           "resolved": "Keine offenen Befunde mehr – nichts zu tun."
         }
       }

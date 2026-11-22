@@ -119,27 +119,32 @@
         "step": {
           "select": {
             "title": "Adjust dashboard “{dashboard}”",
-            "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nSelect what to change or ignore. Changes save a backup first.\n\n[Edit dashboard]({link})",
+            "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\n[Edit dashboard]({link})",
             "data": {
               "replace": "Show as tile",
               "remove": "Remove",
-              "ignore_items": "Ignore selected findings (until “Reset ignored findings” on the device page)",
-              "ignore": "Ignore this issue (until the findings change)"
+              "ignore_items": "Ignore"
+            },
+            "data_description": {
+              "replace": "Changes the dashboard: the card is replaced by a tile with the same entity – in HA as well.",
+              "remove": "Changes the dashboard: the element or option is deleted – in HA as well. No separate backup; undo via the dashboard editor or an HA backup.",
+              "ignore_items": "The dashboard stays unchanged; the item is no longer reported until “Reset ignored findings” is pressed on the device page."
             }
           },
           "manual": {
             "title": "Dashboard “{dashboard}”",
-            "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nThere is no automatic fix: adjust the dashboard in the editor or ignore findings below.\n\n[Edit dashboard]({link})",
+            "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nThere is no automatic fix: adjust the dashboard in the editor or ignore below.\n\n[Edit dashboard]({link})",
             "data": {
-              "ignore_items": "Ignore selected findings (until “Reset ignored findings” on the device page)",
-              "ignore": "Ignore this issue (until the findings change)"
+              "ignore_items": "Ignore"
+            },
+            "data_description": {
+              "ignore_items": "The dashboard stays unchanged; the item is no longer reported until “Reset ignored findings” is pressed on the device page."
             }
           }
         },
         "abort": {
           "missing": "The dashboard no longer exists.",
           "nothing_selected": "Nothing selected – no change.",
-          "ignored": "Issue ignored.",
           "resolved": "No open findings left – nothing to do."
         }
       }

@@ -447,7 +447,7 @@ def test_findings_markdown_positions():
     md = findings_markdown([entry("Licht", ["views", 0, "sections", 0, "cards", 1]),
                             entry("Licht", ["views", 1, "sections", 0, "cards", 3]),
                             entry("Uhr", ["views", 0, "sections", 0, "cards", 0])], "de", cfg)
-    assert "**Licht (Arbeitszimmer, Nr. 2)**" in md and "**Licht (klima, Nr. 4)**" in md and "**Uhr**" in md
+    assert "**Arbeitszimmer, Nr. 2: Licht**" in md and "**klima, Nr. 4: Licht**" in md and "**Uhr**" in md  # ab 0.25.0 Lage vorn
 
 
 STYLE = json.loads((Path(__file__).parents[2] / "hapanel" / "app" / "src" / "main" / "assets" / "style-standard.json").read_text(encoding="utf-8")) \

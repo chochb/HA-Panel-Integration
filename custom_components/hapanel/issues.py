@@ -72,7 +72,8 @@ def findings_markdown(entries: list[dict[str, Any]], lang: str | None = None, co
         n = e["node"]
         label = n["label"]
         if counts[label] > 1 and n.get("path"):
-            label = f"{label} ({position(config, n['path'], lang)})"
+            # Lage vorn (wie die Kurzbezeichnung im Dialog), z. B. „Badezimmer, Nr. 1: Badge entity · …“
+            label = f"{position(config, n['path'], lang)}: {label}"
         msgs = "; ".join(f["message"] for f in e["findings"])
         lines.append(f"- **{label}** ({text(lang, 'level_' + n['level'])}): {msgs}")
     if len(entries) > MAX_LINES:
