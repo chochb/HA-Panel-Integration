@@ -169,11 +169,11 @@
       "description": "The ShellyElevate device “{entry}” was found, but its settings could not be read (not connected, or the ShellyElevate integration changed its structure). Whether ShellyElevate interferes with HA Panel is unknown."
     },
     "device_new": {
-      "title": "New wall display wants to connect: {display}",
+      "title": "{display} wants to connect",
       "fix_flow": {
         "step": {
           "init": {
-            "title": "Approve wall display {display}?",
+            "title": "Approve {display}?",
             "description": "A display has signed in to HA Panel and is waiting for approval. Until then it gets no device, no entities and no commands.\n\n- Model: {model}\n- IP: {ip}\n- MAC: {mac}\n- HA user: {user}\n- App: {app_version}\n- Device ID: {device_id}\n\nOnly approve displays you have set up yourself.",
             "menu_options": {
               "approve": "Approve",

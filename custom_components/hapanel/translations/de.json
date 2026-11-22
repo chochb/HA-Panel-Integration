@@ -169,11 +169,11 @@
       "description": "Das ShellyElevate-Gerät „{entry}“ wurde gefunden, seine Einstellungen sind aber nicht lesbar (nicht verbunden oder die ShellyElevate-Integration hat ihren Aufbau geändert). Ob ShellyElevate HA Panel behindert, ist offen."
     },
     "device_new": {
-      "title": "Neues Wanddisplay möchte sich verbinden: {display}",
+      "title": "{display} möchte sich verbinden",
       "fix_flow": {
         "step": {
           "init": {
-            "title": "Wanddisplay {display} freigeben?",
+            "title": "{display} freigeben?",
             "description": "Ein Display hat sich bei HA Panel angemeldet und wartet auf Freigabe. Bis dahin bekommt es kein Gerät, keine Entitäten und keine Aufträge.\n\n- Modell: {model}\n- IP: {ip}\n- MAC: {mac}\n- HA-Benutzer: {user}\n- App: {app_version}\n- Gerätekennung: {device_id}\n\nNur Displays freigeben, die du selbst eingerichtet hast.",
             "menu_options": {
               "approve": "Freigeben",
