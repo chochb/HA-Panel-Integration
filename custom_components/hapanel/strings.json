@@ -119,25 +119,30 @@
         "step": {
           "select": {
             "title": "Adjust dashboard “{dashboard}”",
-            "description": "{findings}\n\nSelect what to change. A backup is saved first.\n\n[Edit dashboard]({link})",
+            "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nSelect what to change or ignore. Changes save a backup first.\n\n[Edit dashboard]({link})",
             "data": {
               "replace": "Show as tile",
               "remove": "Remove",
+              "ignore_items": "Ignore selected findings (until “Reset ignored findings” on the device page)",
+              "ignore": "Ignore this issue (until the findings change)"
+            }
+          },
+          "manual": {
+            "title": "Dashboard “{dashboard}”",
+            "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nThere is no automatic fix: adjust the dashboard in the editor or ignore findings below.\n\n[Edit dashboard]({link})",
+            "data": {
+              "ignore_items": "Ignore selected findings (until “Reset ignored findings” on the device page)",
               "ignore": "Ignore this issue (until the findings change)"
             }
           }
         },
         "abort": {
           "missing": "The dashboard no longer exists.",
-          "nothing_fixable": "No automatic fix for:\n\n{findings}\n\n[Edit dashboard]({link})",
           "nothing_selected": "Nothing selected – no change.",
-          "ignored": "Issue ignored."
+          "ignored": "Issue ignored.",
+          "resolved": "No open findings left – nothing to do."
         }
       }
-    },
-    "dashboard_problems_manual": {
-      "title": "Wall display: dashboard “{dashboard}” – {count} item(s) not supported",
-      "description": "Display(s): {displays}\nChecked against HA Panel {app_version}.\n\n{findings}\n\nThere is no automatic fix: adjust the dashboard in the editor or “Ignore” (until the findings change).\n\n[Edit dashboard]({link})"
     },
     "elevate_conflicts": {
       "title": "Wall display {display}: ShellyElevate interferes with HA Panel",

@@ -783,3 +783,62 @@ async def test_theme_select(hass: HomeAssistant, hass_ws_client) -> None:
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.22"})
     assert (await device2.receive_json())["result"]["theme"] == "Glas"
+
+
+async def test_dashboard_fix_ignore_items(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
+    """Ab 0.25.0: Dashboard-Meldung immer mit Dialog; einzelne Befunde per Mehrfachauswahl ignorieren; ohne Lösung Schritt „manual“."""
+    import json
+    from pathlib import Path
+
+    from homeassistant.helpers import issue_registry as ir
+    from custom_components.hapanel import checker as checker_mod, repairs
+    from custom_components.hapanel.checker import get_checker
+
+    caps = json.loads(Path(__file__).with_name("capabilities.json").read_text(encoding="utf-8"))
+    cfg = {"views": [{"type": "sections", "sections": [], "badges": [{"type": "entity", "entity": "input_boolean.x", "show_name": "Hallo"}],
+                      "cards": [{"type": "foo-card"}]}]}
+    state = {"cfg": cfg}
+
+    async def load(hass_, url):
+        return json.loads(json.dumps(state["cfg"])) if url == "db-x" else None
+
+    monkeypatch.setattr(checker_mod, "async_load_dashboard", load)
+    monkeypatch.setattr(repairs, "async_load_dashboard", load)
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "AZ", "app_version": "1.49",
+                            "dashboard": "db-x", "capabilities": caps})
+    assert (await device.receive_json())["success"]
+    checker = get_checker(hass)
+    await checker.async_check("az")
+
+    def issue():
+        found = [i for (d, iid), i in ir.async_get(hass).issues.items() if d == "hapanel" and iid.startswith("dashboard_db-x")]
+        assert len(found) == 1
+        return found[0]
+
+    iss = issue()
+    assert iss.is_fixable and iss.translation_key == "dashboard_problems"
+    count = int(iss.translation_placeholders["count"])
+    flow = repairs.DashboardFixFlow(iss.issue_id, "db-x", "az")
+    flow.hass = hass
+    res = await flow.async_step_init()
+    assert res["type"] == "form" and res["step_id"] == "select"
+    keys = list(flow.ignore_opts)
+    badge = [k for k in keys if "badges[0]" in k]
+    assert badge and len(keys) >= 2
+    # Ignorieren allein: „Ersetzen“ ist vorbelegt, betrifft aber nicht den Badge; nichts wird gespeichert
+    res = await flow.async_step_select({"ignore_items": badge, "remove": []})
+    assert res["type"] == "create_entry"
+    assert set(badge) <= checker.ignored["db-x"]
+    assert int(issue().translation_placeholders["count"]) == count - 1
+
+    # Nur Befunde ohne automatische Lösung (Ansicht, kein Element): Schritt „manual“ mit Mehrfachauswahl
+    state["cfg"] = {"views": [{"title": "Masonry", "cards": []}]}  # Ansicht ohne Typ: nur „teilweise“, kein Ziel
+    await checker.async_check("az")
+    iss = issue()
+    flow = repairs.DashboardFixFlow(iss.issue_id, "db-x", "az")
+    flow.hass = hass
+    res = await flow.async_step_init()
+    assert res["type"] == "form" and res["step_id"] == "manual" and flow.ignore_opts
+    assert (await flow.async_step_manual({}))["reason"] == "nothing_selected"

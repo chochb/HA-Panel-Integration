@@ -114,12 +114,9 @@ def async_sync(
             wanted[issue_id]["displays"].append(name)
             wanted[issue_id]["dev_ids"].append(dev_id)
             continue
-        fixable = any(
-            (e["node"]["kind"] in WHOLE_KINDS and e["node"]["path"]) or any(f.get("target") for f in e["findings"])
-            for e in entries
-        )
+        # Ab 0.25.0 immer mit Dialog: dort lassen sich auch einzelne Befunde ignorieren (ohne automatische Lösung Schritt „manual“)
         wanted[issue_id] = {"url": url, "entries": entries, "displays": [name], "dev_ids": [dev_id], "app_version": analysis.get("app_version"),
-                            "fixable": fixable, "config": res.get("config")}
+                            "config": res.get("config")}
 
     reg = ir.async_get(hass)
     for (domain, issue_id) in list(reg.issues):
@@ -131,10 +128,10 @@ def async_sync(
             hass,
             DOMAIN,
             issue_id,
-            is_fixable=w["fixable"],
+            is_fixable=True,
             is_persistent=False,
             severity=ir.IssueSeverity.WARNING,
-            translation_key="dashboard_problems" if w["fixable"] else "dashboard_problems_manual",
+            translation_key="dashboard_problems",
             translation_placeholders={
                 "dashboard": titles.get(w["url"], w["url"]),
                 "count": str(len(w["entries"])),
