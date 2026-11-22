@@ -791,7 +791,7 @@ async def test_dashboard_fix_ignore_items(hass: HomeAssistant, hass_ws_client, m
     from custom_components.hapanel.checker import get_checker
 
     caps = json.loads(Path(__file__).with_name("capabilities.json").read_text(encoding="utf-8"))
-    cfg = {"views": [{"type": "sections", "sections": [], "badges": [{"type": "entity", "entity": "input_boolean.x", "show_name": "Hallo"}],
+    cfg = {"views": [{"type": "sections", "sections": [], "badges": [{"type": "entity", "entity": "input_boolean.x", "foo": "bar"}],
                       "cards": [{"type": "foo-card"}]}]}
     state = {"cfg": cfg}
 

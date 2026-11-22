@@ -520,13 +520,7 @@ class Analyzer:
             node.add(UNSUPPORTED, M("badge_unsupported", btype=btype), path)
             return node
         good = self._keys(node, badge, path, ["type", "visibility", *spec["keys"]], what=M("what_option"))
-        # show_name darf in HA auch ein Text sein; die App wertet es als wahr/falsch
-        if view_badge and isinstance(badge.get("show_name"), str):
-            node.add(
-                PARTIAL,
-                M("badge_show_name_text", value=badge["show_name"]),
-                hint=M("hint_true_false"),
-            )
+        # show_name als Text: kein Befund (ab 0.25.2). HA wertet es nur als wahr/falsch (Text wird nie angezeigt), die App ebenso.
         self._common_values(node, badge, path, good)
         return node
 

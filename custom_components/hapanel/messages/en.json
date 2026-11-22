@@ -52,8 +52,6 @@
   "hint_card_tile": "“Show as tile” replaces it with tiles of its entities.",
   "badge_invalid": "Invalid badge entry",
   "badge_unsupported": "The display cannot show badge type “{btype}” – the badge is missing there",
-  "badge_show_name_text": "“show_name” is set as text (“{value}”) – the display only reads it as “show name: yes”",
-  "hint_true_false": "Use true or false.",
   "label_view": "View {idx}",
   "label_subview": "{title} (subview)",
   "label_header": "Header",

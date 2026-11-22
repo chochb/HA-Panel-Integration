@@ -52,8 +52,6 @@
   "hint_card_tile": "„Als Kachel darstellen“ ersetzt sie durch Kacheln ihrer Entitäten.",
   "badge_invalid": "Ungültiger Badge-Eintrag",
   "badge_unsupported": "Badge-Typ „{btype}“ kann das Display nicht darstellen – das Badge fehlt dort",
-  "badge_show_name_text": "„show_name“ ist als Text („{value}“) gesetzt – das Display wertet das nur als „Name anzeigen: ja“",
-  "hint_true_false": "true oder false verwenden.",
   "label_view": "Ansicht {idx}",
   "label_subview": "{title} (Unteransicht)",
   "label_header": "Kopfzeile",
