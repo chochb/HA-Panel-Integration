@@ -14,6 +14,9 @@ Nur „update“: nur Schritt 1; Zugang, Schlüssel und Einstellungen bleiben.
 
 from __future__ import annotations
 
+import asyncio
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 import hashlib
 import json
 import logging
@@ -90,6 +93,35 @@ class _OwnAdb:
         await adb_mod.async_install_apk(self.hass, self.host, apk)
 
 
+@asynccontextmanager
+async def adb_open(hass: HomeAssistant, dev_id: str | None, host: str | None) -> AsyncIterator[None]:
+    """adb für die Dauer einer Installation offen halten (ab 0.32.0, HP-047).
+
+    Darf die App adb schalten, wird der Sollwert so lange ausgesetzt; ist adb aus, schaltet die Integration es über die
+    App ein und wartet bis zu 120 s auf den Port. Danach gilt wieder der Sollwert (die neue App meldet sich mit ihrem
+    Zustand, dann schaltet die Integration adb wieder aus).
+    """
+    from .devices import get_hub
+
+    hub = get_hub(hass)
+    st = hub.adb.get(dev_id or "") or {}
+    if not dev_id or not st.get("control"):
+        yield
+        return
+    hub.adb_hold.add(dev_id)
+    try:
+        if not st.get("enabled") and host and await hub.async_push_adb(dev_id, True):
+            for _ in range(24):
+                if await adb_mod.async_check(hass, host) != "unreachable":
+                    break
+                await asyncio.sleep(5)
+        yield
+    finally:
+        hub.adb_hold.discard(dev_id)
+        hub._adb_sent.pop(dev_id, None)
+        hub.adb_reconcile(dev_id)
+
+
 async def async_channel(hass: HomeAssistant, host: str | None, elevate_adb: Any, title: str) -> Any:
     """adb-Weg (ab 0.31.0, HP-037): eigener Zugang, sonst der von ShellyElevate (Übergang bis zur Freigabe am Display)."""
     state = await adb_mod.async_check(hass, host) if host else "unreachable"
@@ -128,6 +160,8 @@ START_RIGHTS: tuple[str, ...] = (
     # meldet sich als HOME an; ältere Apps: Befehl schlägt fehl, wird übergangen). Rückfall: Jailbreak-Launcher l.l bleibt.
     f"cmd package set-home-activity {PANEL_PACKAGE}/.MainActivity",
     f"appops set {PANEL_PACKAGE} SYSTEM_ALERT_WINDOW allow",
+    # ab 0.32.0 (HP-047): App darf adb schalten (Settings.Global adb_enabled); App ab 1.54 fordert das Recht an
+    f"pm grant {PANEL_PACKAGE} android.permission.WRITE_SECURE_SETTINGS",
     f"dumpsys deviceidle whitelist +{PANEL_PACKAGE}",
     f"su 0 sh -c {shlex.quote(_APSC)}",
 )

@@ -82,7 +82,9 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
                                          translation_placeholders={"version": version, "available": ", ".join(
                                              v for v in (self.latest_version, (prev or {}).get("version")) if v)})
             names.update(apk_name=dist.PREV_APK, info_name=dist.PREV_INFO)
-        result = await installer.async_install(self.hass, se.id if se is not None else None, None, update_only=True, **names)
+        # ab 0.32.0: adb ist im Betrieb aus – für die Installation über die App einschalten, danach wieder aus
+        async with installer.adb_open(self.hass, self.dev_id, names["host"]):
+            result = await installer.async_install(self.hass, se.id if se is not None else None, None, update_only=True, **names)
         # ab 0.31.4: letzte Installation mit adb-Weg merken (Attribute am Update-Eintrag)
         self.dev["last_install"] = {"version": version or self.latest_version, "adb": (result or {}).get("adb"),
                                     "time": dt_util.utcnow().isoformat(timespec="seconds")}

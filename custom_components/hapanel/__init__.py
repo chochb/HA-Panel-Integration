@@ -82,7 +82,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         host = ((hub.devices.get(dev_id) or {}).get("network") or {}).get("ip") if dev_id else None
         if not host:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_no_id")
-        state = await adb.async_check(hass, host, auth_timeout=60.0)
+        from .installer import adb_open
+
+        async with adb_open(hass, dev_id, host):
+            state = await adb.async_check(hass, host, auth_timeout=60.0)
         if state != "ok":
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="adb_pair_failed", translation_placeholders={"state": state})
         ir.async_delete_issue(hass, DOMAIN, f"adb_unauthorized_{host}")

@@ -91,5 +91,6 @@
   "se_on": "an",
   "se_off": "aus",
   "style_outside": "Stil ({src}) teils außerhalb des Stil-Standards – das Display übernimmt das nicht: {items}",
-  "style_nested": "card_mod mit verschachtelten Pfaden ({paths}) – liegt außerhalb des Stil-Standards, das Display übernimmt das nicht"
+  "style_nested": "card_mod mit verschachtelten Pfaden ({paths}) – liegt außerhalb des Stil-Standards, das Display übernimmt das nicht",
+  "se_adbWifiEnabled": "ADB über WLAN"
 }

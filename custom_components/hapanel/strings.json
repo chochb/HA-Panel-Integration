@@ -71,6 +71,9 @@
       },
       "header": {
         "name": "Title bar"
+      },
+      "adb": {
+        "name": "adb"
       }
     },
     "light": {
@@ -313,6 +316,9 @@
     },
     "adb_pair_failed": {
       "message": "adb access not allowed: {state}"
+    },
+    "adb_switch_failed": {
+      "message": "Display did not switch adb"
     }
   },
   "services": {

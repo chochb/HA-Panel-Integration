@@ -1033,3 +1033,48 @@ async def test_adb_install_timeouts(hass: HomeAssistant, monkeypatch) -> None:
     await adb.async_install_apk(hass, "198.51.100.9", b"apk")
     assert [c[0] for c in calls] == ["push", "pm", "rm"]
     assert calls[0][1]["transport_timeout_s"] == adb.INSTALL_TRANSPORT_TIMEOUT == calls[1][1]["transport_timeout_s"]
+
+
+async def test_adb_switching(hass: HomeAssistant, monkeypatch) -> None:
+    """adb im Betrieb aus, für Installation an (0.32.0, HP-047)."""
+    from custom_components.hapanel import installer
+    from custom_components.hapanel.devices import get_hub
+
+    hub = get_hub(hass)
+    await hub.async_load()
+    hub.devices["d1"] = {"name": "X2"}
+    sent = []
+
+    def send(payload):
+        sent.append(payload)
+        if payload.get("request_id"):
+            hass.loop.call_soon(hub.result, payload["request_id"], {"ok": True})
+
+    hub.online["d1"] = send
+    # App meldet adb an, darf schalten: Integration schaltet aus (Standard)
+    await hub.async_update_state("d1", None, adb={"enabled": True, "control": True})
+    await hass.async_block_till_done()
+    assert [p["enabled"] for p in sent if p["type"] == "set_adb"] == [False]
+    # ohne Recht: nichts schicken
+    sent.clear()
+    hub._adb_sent.clear()
+    await hub.async_update_state("d1", None, adb={"enabled": True, "control": False})
+    await hass.async_block_till_done()
+    assert not sent
+    # Installation: an, Port abwarten, danach wieder Sollwert (aus)
+    hub.adb["d1"] = {"enabled": False, "control": True}
+
+    async def check(_hass, _host, auth_timeout=1.0):
+        return "ok"
+
+    monkeypatch.setattr(installer.adb_mod, "async_check", check)
+    async with installer.adb_open(hass, "d1", "198.51.100.9"):
+        assert "d1" in hub.adb_hold
+        hub.adb["d1"] = {"enabled": True, "control": True}
+    await hass.async_block_till_done()
+    assert [p["enabled"] for p in sent if p["type"] == "set_adb"] == [True, False]
+    assert "d1" not in hub.adb_hold
+    # Schalter: Sollwert an bleibt an
+    sent.clear()
+    await hub.async_set_adb_wanted("d1", True)
+    assert hub.devices["d1"]["adb_wanted"] is True and [p["enabled"] for p in sent] == [True]

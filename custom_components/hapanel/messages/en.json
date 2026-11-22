@@ -91,5 +91,6 @@
   "se_on": "on",
   "se_off": "off",
   "style_outside": "Styling ({src}) partly outside the style standard – the display does not take this over: {items}",
-  "style_nested": "card_mod with nested paths ({paths}) – outside the style standard, the display does not take this over"
+  "style_nested": "card_mod with nested paths ({paths}) – outside the style standard, the display does not take this over",
+  "se_adbWifiEnabled": "ADB over Wi-Fi"
 }

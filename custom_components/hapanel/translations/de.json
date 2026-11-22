@@ -71,6 +71,9 @@
       },
       "header": {
         "name": "Titelleiste"
+      },
+      "adb": {
+        "name": "adb"
       }
     },
     "light": {
@@ -313,6 +316,9 @@
     },
     "adb_pair_failed": {
       "message": "adb-Zugang nicht freigegeben: {state}"
+    },
+    "adb_switch_failed": {
+      "message": "Das Display hat adb nicht umgeschaltet"
     }
   },
   "services": {

@@ -24,7 +24,7 @@ from .screen import ScreenEntity
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
-                                       lambda hub, dev_id: [NightSwitch(hub, dev_id), HeaderSwitch(hub, dev_id)]
+                                       lambda hub, dev_id: [NightSwitch(hub, dev_id), HeaderSwitch(hub, dev_id), AdbSwitch(hub, dev_id)]
                                        + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES])
 
 
@@ -104,6 +104,45 @@ class HeaderSwitch(DisplayEntity, SwitchEntity):
     async def _set(self, show: bool) -> None:
         try:
             await self.hub.async_set_header(self.dev_id, show)
+        except LookupError as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
+            ) from err
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._set(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._set(False)
+
+
+class AdbSwitch(DisplayEntity, SwitchEntity):
+    """adb am Display (ab 0.32.0, HP-047): Standard aus; Installation/Update schalten es kurz selbst ein.
+
+    Verfügbar, wenn die App (ab 1.54) adb schalten darf. Zustand = was das Display meldet; Schalten setzt den Sollwert.
+    """
+
+    _attr_icon = "mdi:console-network"
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "adb")
+
+    @property
+    def available(self) -> bool:
+        return self.dev_id in self.hub.online and bool((self.hub.adb.get(self.dev_id) or {}).get("control"))
+
+    @property
+    def is_on(self) -> bool:
+        return bool((self.hub.adb.get(self.dev_id) or {}).get("enabled"))
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return {"wanted": bool(self.dev.get("adb_wanted", False)), "held": self.dev_id in self.hub.adb_hold}
+
+    async def _set(self, on: bool) -> None:
+        try:
+            await self.hub.async_set_adb_wanted(self.dev_id, on)
         except LookupError as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"

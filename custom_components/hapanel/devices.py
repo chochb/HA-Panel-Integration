@@ -14,7 +14,7 @@ from collections.abc import Callable
 from typing import Any
 import uuid
 
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
@@ -59,6 +59,11 @@ class DeviceHub:
         self.stats: dict[str, dict[str, Any]] = {}
         # Bildschirm-Zustand, wie ihn die App meldet (nur im Speicher)
         self.screen: dict[str, dict[str, Any]] = {}
+        # adb am Display (ab 0.32.0, HP-047): Zustand von der App {enabled, control}, gehaltene Displays (Installation),
+        # letzter Auftrag (gegen Pendeln)
+        self.adb: dict[str, dict[str, Any]] = {}
+        self.adb_hold: set[str] = set()
+        self._adb_sent: dict[str, float] = {}
         # Ergebnis der ShellyElevate-Gegenprüfung je Display (elevate.check)
         self.elevate: dict[str, dict[str, Any]] = {}
         self._pending: dict[str, asyncio.Future] = {}
@@ -323,6 +328,43 @@ class DeviceHub:
             return
         await self.async_request(dev_id, {"type": "set_screen", **changes}, timeout=10)
 
+    @callback
+    def adb_reconcile(self, dev_id: str) -> None:
+        """adb am Display auf den Sollwert bringen (Standard: aus); nicht während einer Installation, höchstens alle 30 s."""
+        st = self.adb.get(dev_id) or {}
+        if not st.get("control") or dev_id in self.adb_hold or dev_id not in self.online:
+            return
+        want = bool((self.devices.get(dev_id) or {}).get("adb_wanted", False))
+        if st.get("enabled") == want:
+            return
+        now = time.monotonic()
+        if now - self._adb_sent.get(dev_id, -1e9) < 30:
+            return
+        self._adb_sent[dev_id] = now
+        self.hass.async_create_task(self.async_push_adb(dev_id, want))
+
+    async def async_push_adb(self, dev_id: str, enabled: bool) -> bool:
+        """Auftrag set_adb an die App (ab App 1.54); Ergebnis ok = Einstellung gesetzt."""
+        try:
+            res = await self.async_request(dev_id, {"type": "set_adb", "enabled": enabled}, timeout=10)
+        except (LookupError, TimeoutError):
+            return False
+        return bool(res.get("ok"))
+
+    async def async_set_adb_wanted(self, dev_id: str, on: bool) -> None:
+        """Schalter „adb“: Sollwert merken und sofort anwenden (Display muss verbunden sein und adb schalten dürfen)."""
+        await self.async_load()
+        if dev_id not in self.devices:
+            raise DeviceError("device_unknown", "Unknown display")
+        self.devices[dev_id]["adb_wanted"] = on
+        self._save()
+        if dev_id not in self.online:
+            raise DeviceError("device_offline", "Display is not connected")
+        self._adb_sent.pop(dev_id, None)
+        if dev_id not in self.adb_hold and not await self.async_push_adb(dev_id, on):
+            raise DeviceError("adb_switch_failed", "Display did not switch adb")
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
     async def async_update_state(self, dev_id: str, user_id: str | None, **state: Any) -> None:
         """Zustandsmeldung eines verbundenen Displays übernehmen (nur vom angemeldeten Benutzer des Displays)."""
         await self.async_load()
@@ -334,6 +376,13 @@ class DeviceHub:
         changed = False
         stats = state.pop("stats", None)
         screen = state.pop("screen", None)
+        adb = state.pop("adb", None)
+        if isinstance(adb, dict):
+            adb = {"enabled": bool(adb.get("enabled")), "control": bool(adb.get("control"))}
+            if self.adb.get(dev_id) != adb:
+                self.adb[dev_id] = adb
+                async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+            self.adb_reconcile(dev_id)
         if stats is not None or screen is not None:
             if stats is not None:
                 self.stats[dev_id] = stats
@@ -353,6 +402,7 @@ class DeviceHub:
             self.online.pop(dev_id)
             self.stats.pop(dev_id, None)
             self.screen.pop(dev_id, None)
+            self.adb.pop(dev_id, None)
             if dev_id in self.devices:
                 self.devices[dev_id]["last_seen"] = dt_util.utcnow().isoformat()
                 self._save()

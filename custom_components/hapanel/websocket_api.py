@@ -71,6 +71,7 @@ def _device_error(connection: websocket_api.ActiveConnection, msg_id: int, err: 
         vol.Optional("login"): dict,
         # ab App 1.50: {elevate: {installed, version}, provides: [...]} – Betriebsart und Anbieter je Funktion (elevate.mode)
         vol.Optional("hardware"): dict,
+        vol.Optional("adb"): dict,
     }
 )
 @websocket_api.async_response
@@ -180,6 +181,7 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Optional("takes_over"): [str],
         # ab App 1.50: ShellyElevate installiert/entfernt
         vol.Optional("hardware"): dict,
+        vol.Optional("adb"): dict,
     }
 )
 @websocket_api.async_response
@@ -189,7 +191,8 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
         await get_hub(hass).async_update_state(msg["device_id"], connection.user.id if connection.user else None,
                                                theme=msg.get("theme"),
                                                stats=msg.get("stats"), screen=msg.get("screen"),
-                                               takes_over=msg.get("takes_over"), hardware=msg.get("hardware"))
+                                               takes_over=msg.get("takes_over"), hardware=msg.get("hardware"),
+                                               adb=msg.get("adb"))
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return
