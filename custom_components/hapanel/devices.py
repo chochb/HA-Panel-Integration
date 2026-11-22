@@ -74,6 +74,7 @@ class DeviceHub:
         self.adb_hold: set[str] = set()
         self._adb_sent: dict[str, float] = {}
         self._adb_fallback: set[str] = set()
+        self._adb_diff: dict[str, int] = {}
         self._started = dt_util.utcnow()
         # Ergebnis der ShellyElevate-Gegenprüfung je Display (elevate.check)
         self.elevate: dict[str, dict[str, Any]] = {}
@@ -366,7 +367,26 @@ class DeviceHub:
         st = self.adb.setdefault(dev_id, {})
         before = dict(st)
         st["via"] = self.adb_via(dev_id)
-        st["listening"] = await adb_mod.async_port_open(host) if host else None
+        prev = st.get("listening")
+        listening = await adb_mod.async_port_open(host) if host else None
+        st["listening"] = listening
+        # ab 0.34.1: Änderung von außen (z. B. ShellyElevate „ADB über WLAN“, Android-Einstellungen) wird zum neuen
+        # Sollwert statt überstimmt zu werden. Erst nach zwei gleichen Messungen (ein Messfehler am X2 schaltet nicht).
+        own = time.monotonic() - self._adb_sent.get(dev_id, -1e9) < 120
+        if (prev is not None and listening is not None and listening != prev and not own
+                and dev_id not in self.adb_hold and dev_id in self.online):
+            self._adb_diff[dev_id] = self._adb_diff.get(dev_id, 0) + 1
+            if self._adb_diff[dev_id] >= 2:
+                self._adb_diff.pop(dev_id, None)
+                dev = self.devices.get(dev_id) or {}
+                if dev.get("adb_wanted", False) != listening:
+                    dev["adb_wanted"] = listening
+                    self._save()
+                    _LOGGER.info("adb an %s von außen %s – als Sollwert übernommen", dev_id, "eingeschaltet" if listening else "ausgeschaltet")
+            else:
+                st["listening"] = prev
+        else:
+            self._adb_diff.pop(dev_id, None)
         if st != before:
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         self.adb_reconcile(dev_id)
@@ -478,6 +498,9 @@ class DeviceHub:
         self._adb_sent[dev_id] = time.monotonic()
         if dev_id not in self.adb_hold and not await self.async_apply_adb(dev_id, on):
             raise DeviceError("adb_switch_failed", "Display did not switch adb")
+        # ab 0.34.1: Schalter zeigt sofort den neuen Stand; die Nachprüfung nach 15 s korrigiert, falls nötig
+        self.adb.setdefault(dev_id, {})["listening"] = on
+        self._adb_diff.pop(dev_id, None)
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     async def async_update_state(self, dev_id: str, user_id: str | None, **state: Any) -> None:

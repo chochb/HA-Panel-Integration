@@ -1143,3 +1143,39 @@ async def test_adb_fallback(hass: HomeAssistant, monkeypatch) -> None:
     hub.devices["d1"]["last_seen"] = (dt_util.utcnow() - timedelta(minutes=5)).isoformat()
     await hub.async_adb_fallback()
     assert len(calls) == 1
+
+
+async def test_adb_external_change(hass: HomeAssistant, monkeypatch) -> None:
+    """Änderung von außen wird Sollwert, erst nach zwei Messungen (0.34.1); Schalter zeigt sofort."""
+    from custom_components.hapanel import installer
+    from custom_components.hapanel.devices import get_hub
+
+    hub = get_hub(hass)
+    await hub.async_load()
+    hub.devices["d2"] = {"name": "XL", "network": {"ip": "198.51.100.8"}, "adb_wanted": False}
+    port = {"open": False}
+
+    def send(payload):
+        if payload.get("request_id"):
+            hass.loop.call_soon(hub.result, payload["request_id"], {"ok": True})
+            port["open"] = payload["enabled"]
+
+    async def port_open(_host, timeout=5.0):
+        return port["open"]
+
+    monkeypatch.setattr(installer.adb_mod, "async_port_open", port_open)
+    hub.online["d2"] = send
+    await hub.async_update_state("d2", None, adb={"enabled": True, "control": True})
+    await hass.async_block_till_done()
+    assert hub.adb["d2"]["listening"] is False
+    # von außen eingeschaltet: erste Messung noch nicht übernommen, zweite schon
+    port["open"] = True
+    await hub.async_adb_refresh("d2")
+    assert hub.devices["d2"]["adb_wanted"] is False and hub.adb["d2"]["listening"] is False
+    await hub.async_adb_refresh("d2")
+    assert hub.devices["d2"]["adb_wanted"] is True and hub.adb["d2"]["listening"] is True
+    await hass.async_block_till_done()
+    assert port["open"] is True
+    # Schalter aus: sofort angezeigt
+    await hub.async_set_adb_wanted("d2", False)
+    assert hub.adb["d2"]["listening"] is False and port["open"] is False

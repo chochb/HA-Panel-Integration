@@ -94,7 +94,7 @@ async def _async_connect(hass: HomeAssistant, host: str, auth_timeout: float) ->
     return device
 
 
-async def async_port_open(host: str, timeout: float = 2.0) -> bool:
+async def async_port_open(host: str, timeout: float = 5.0) -> bool:
     """Lauscht adb am Display auf 5555 (nur TCP-Verbindung, ohne adb-Anmeldung)."""
     try:
         _reader, writer = await asyncio.wait_for(asyncio.open_connection(host, PORT), timeout)
