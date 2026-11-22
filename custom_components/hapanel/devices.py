@@ -264,9 +264,11 @@ class DeviceHub:
         if not version:
             return
         reg = dr.async_get(self.hass)
-        # nicht async_get_device (veraltet, entfällt mit HA 2027.8): Kennungen sind nicht mehr je Eintrag eindeutig
+        # nicht async_get_device (veraltet ab 2027.8) und nicht reg.devices als Mapping (veraltet ab 2027.9):
+        # Geräte des eigenen Eintrags über die Hilfsfunktion, darin nach der Kennung suchen
         ident = (DOMAIN, dev_id)
-        device = next((d for d in reg.devices.values() if ident in d.identifiers), None)
+        device = next((d for e in self.hass.config_entries.async_entries(DOMAIN)
+                       for d in dr.async_entries_for_config_entry(reg, e.entry_id) if ident in d.identifiers), None)
         if device is not None and device.sw_version != version:
             reg.async_update_device(device.id, sw_version=version)
 
