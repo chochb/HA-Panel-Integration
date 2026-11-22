@@ -230,6 +230,14 @@
           "install_failed": "Installation on {display} failed: {error}\n\nThe repair stays; try again, e.g. after tapping “Always allow” on the display."
         }
       }
+    },
+    "elevate_mixed_entry": {
+      "title": "{display}: ShellyElevate set up, but not on the display",
+      "description": "There is the ShellyElevate entry “{entry}” for this display, but the ShellyElevate app is not installed (or disabled) on the display.\n\nUntil then HA Panel provides only its own functions. Either reinstall ShellyElevate on the display or delete the entry in Home Assistant."
+    },
+    "elevate_mixed_app": {
+      "title": "{display}: ShellyElevate installed, but not in Home Assistant",
+      "description": "The ShellyElevate app is installed on the display, but Home Assistant has no Shelly Elevate integration entry for it.\n\nEither set up the Shelly Elevate integration for this display or remove ShellyElevate from the display."
     }
   },
   "exceptions": {

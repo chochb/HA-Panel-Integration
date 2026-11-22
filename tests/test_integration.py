@@ -838,3 +838,23 @@ async def test_dashboard_fix_ignore_items(hass: HomeAssistant, hass_ws_client, m
     res = await flow.async_step_init()
     assert res["type"] == "form" and res["step_id"] == "manual" and flow.ignore_opts
     assert (await flow.async_step_manual({}))["reason"] == "nothing_selected"
+
+
+def test_elevate_mode() -> None:
+    """Betriebsart und Anbieter (0.26.0, HP-035)."""
+    from custom_components.hapanel.elevate import mode
+
+    hw = lambda inst, prov=(): {"elevate": {"installed": inst}, "provides": list(prov)}  # noqa: E731
+    r = mode({"hardware": hw(True, ["start", "screen"])}, "ok")
+    assert r["mode"] == "elevate" and r["mode_detail"] is None
+    assert r["providers"]["screen"] == "hapanel" and r["providers"]["relay"] == "elevate" and r["providers"]["audio"] == "elevate"
+    r = mode({"hardware": hw(False, ["start", "audio"])}, "not_found")
+    assert r["mode"] == "standalone" and r["providers"]["start"] == "hapanel"
+    assert r["providers"]["audio"] is None and r["providers"]["relay"] is None
+    assert mode({"hardware": hw(False)}, "ok") == {**mode({"hardware": hw(False)}, "ok"), "mode": "mixed", "mode_detail": "entry_without_app"}
+    assert mode({"hardware": hw(True)}, "not_found")["mode_detail"] == "app_without_entry"
+    # ältere App ohne hardware: Eintrag entscheidet, takes_over zählt als bereitgestellt
+    r = mode({"takes_over": ["screen"]}, "conflicts")
+    assert r["mode"] == "elevate" and r["providers"]["screen"] == "hapanel"
+    assert mode({}, "not_found")["mode"] == "standalone"
+    assert mode({"hardware": hw(True)}, "no_info")["mode"] == "elevate"

@@ -101,7 +101,43 @@ def find_device(hass: HomeAssistant, dev: dict[str, Any]) -> dr.DeviceEntry | No
     return next((d for d in devices if mac and (dr.CONNECTION_NETWORK_MAC, mac) in d.connections), devices[0] if devices else None)
 
 
+# Funktionen eines Displays und wer sie bereitstellt (ab 0.26.0, HP-035). Lautsprecher und Mikrofon bleiben immer bei
+# ShellyElevate (Entscheidung 22.11.2026); alles andere übernimmt HA Panel, sobald die App es kann (hardware.provides).
+FUNCTIONS: tuple[str, ...] = ("start", "screen", "brightness", "lux", "proximity", "temperature", "humidity",
+                              "relay", "input", "climate", "gesture", "ble", "audio", "voice")
+ELEVATE_ONLY = frozenset({"audio", "voice"})
+
+
+def mode(dev: dict[str, Any], status: str) -> dict[str, Any]:
+    """Betriebsart: elevate (Eintrag und App), standalone (keins von beiden), mixed (nur eins) – dazu Anbieter je Funktion.
+
+    Ohne Angaben der App (vor 1.50) entscheidet allein der Eintrag von shellyelevateintegration.
+    """
+    entry = status not in ("not_found", "no_info")
+    hw = dev.get("hardware") if isinstance(dev.get("hardware"), dict) else None
+    app = (hw.get("elevate") or {}).get("installed") if hw else None
+    if status == "no_info":
+        entry = bool(app)            # ohne Netzangaben keine Zuordnung möglich: App-Angabe zählt
+    if app is None or app == entry:
+        m, detail = ("elevate" if entry else "standalone"), None
+    else:
+        m, detail = "mixed", ("entry_without_app" if entry else "app_without_entry")
+    provides = set((hw or {}).get("provides") or []) | set(dev.get("takes_over") or [])
+    elevate_on = m == "elevate" or (m == "mixed" and app)
+    providers = {
+        f: "hapanel" if f in provides and f not in ELEVATE_ONLY else ("elevate" if elevate_on else None)
+        for f in FUNCTIONS
+    }
+    return {"mode": m, "mode_detail": detail, "providers": providers}
+
+
 def check(hass: HomeAssistant, dev: dict[str, Any]) -> dict[str, Any]:
+    """Gegenprüfung (_check) mit Betriebsart und Anbietern (mode)."""
+    result = _check(hass, dev)
+    return {**result, **mode(dev, result["status"])}
+
+
+def _check(hass: HomeAssistant, dev: dict[str, Any]) -> dict[str, Any]:
     """Ergebnis: status ok | conflicts | not_found | unreadable | no_info, dazu Konflikte (key, ist, soll)."""
     net = dev.get("network") or {}
     if not net:
@@ -141,6 +177,9 @@ def async_sync(hass: HomeAssistant, dev_id: str, dev: dict[str, Any], result: di
         wanted[iid] = ("elevate_conflicts", {"display": name, "entry": result["entry"], "settings": lines, "count": str(len(result["conflicts"]))})
     elif result["status"] == "unreadable":
         wanted[f"{ISSUE_PREFIX}{dev_id}_unreadable"] = ("elevate_unreadable", {"display": name, "entry": result["entry"]})
+    if result.get("mode") == "mixed":
+        key = "elevate_mixed_app" if result.get("mode_detail") == "app_without_entry" else "elevate_mixed_entry"
+        wanted[f"{ISSUE_PREFIX}{dev_id}_mixed"] = (key, {"display": name, "entry": result.get("entry") or "–"})
     reg = ir.async_get(hass)
     for (domain, iid) in list(reg.issues):
         if domain == DOMAIN and iid.startswith(f"{ISSUE_PREFIX}{dev_id}_") and iid not in wanted:

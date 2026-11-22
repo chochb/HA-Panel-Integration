@@ -69,6 +69,8 @@ def _device_error(connection: websocket_api.ActiveConnection, msg_id: int, err: 
         vol.Optional("key"): str,
         # ab App 1.05: Zugangsart {type: refresh|token, client_id} – die Integration stellt den Refresh-Token aus (login.py)
         vol.Optional("login"): dict,
+        # ab App 1.50: {elevate: {installed, version}, provides: [...]} – Betriebsart und Anbieter je Funktion (elevate.mode)
+        vol.Optional("hardware"): dict,
     }
 )
 @websocket_api.async_response
@@ -82,6 +84,7 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     info["theme"] = msg.get("theme") if isinstance(msg.get("theme"), dict) else None
     info["network"] = msg.get("network") or None
     info["takes_over"] = msg.get("takes_over") or []
+    info["hardware"] = msg.get("hardware") if isinstance(msg.get("hardware"), dict) else None
     info["user_id"] = connection.user.id if connection.user else None
     info["user_name"] = connection.user.name if connection.user else None
 
@@ -175,6 +178,8 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         # ab App 0.98: Bildschirm-Zustand und geänderte Übernahmen
         vol.Optional("screen"): dict,
         vol.Optional("takes_over"): [str],
+        # ab App 1.50: ShellyElevate installiert/entfernt
+        vol.Optional("hardware"): dict,
     }
 )
 @websocket_api.async_response
@@ -184,7 +189,7 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
         await get_hub(hass).async_update_state(msg["device_id"], connection.user.id if connection.user else None,
                                                theme=msg.get("theme"),
                                                stats=msg.get("stats"), screen=msg.get("screen"),
-                                               takes_over=msg.get("takes_over"))
+                                               takes_over=msg.get("takes_over"), hardware=msg.get("hardware"))
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return
