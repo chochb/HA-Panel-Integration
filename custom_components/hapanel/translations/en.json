@@ -114,7 +114,7 @@
   },
   "issues": {
     "dashboard_problems": {
-      "title": "Wall display: dashboard “{dashboard}” – {count} item(s) not supported",
+      "title": "Dashboard “{dashboard}”: {count} item(s) not supported",
       "fix_flow": {
         "step": {
           "select": {
@@ -150,7 +150,7 @@
       }
     },
     "elevate_conflicts": {
-      "title": "Wall display {display}: ShellyElevate interferes with HA Panel",
+      "title": "{display}: ShellyElevate interferes with HA Panel",
       "fix_flow": {
         "step": {
           "confirm": {
@@ -165,7 +165,7 @@
       }
     },
     "elevate_unreadable": {
-      "title": "Wall display {display}: ShellyElevate settings not readable",
+      "title": "{display}: ShellyElevate settings not readable",
       "description": "The ShellyElevate device “{entry}” was found, but its settings could not be read (not connected, or the ShellyElevate integration changed its structure). Whether ShellyElevate interferes with HA Panel is unknown."
     },
     "device_new": {
@@ -187,7 +187,7 @@
       }
     },
     "device_key": {
-      "title": "Wall display {display}: sign-in without a valid key",
+      "title": "{display}: sign-in without a valid key",
       "fix_flow": {
         "step": {
           "init": {
@@ -205,7 +205,7 @@
       }
     },
     "setup_display": {
-      "title": "Wall display {display}: set up HA Panel",
+      "title": "{display}: set up HA Panel",
       "fix_flow": {
         "step": {
           "adb": {

@@ -114,7 +114,7 @@
   },
   "issues": {
     "dashboard_problems": {
-      "title": "Wanddisplay: Dashboard „{dashboard}“ – {count} Stelle(n) nicht darstellbar",
+      "title": "Dashboard „{dashboard}“: {count} Stelle(n) nicht darstellbar",
       "fix_flow": {
         "step": {
           "select": {
@@ -150,7 +150,7 @@
       }
     },
     "elevate_conflicts": {
-      "title": "Wanddisplay {display}: ShellyElevate behindert HA Panel",
+      "title": "{display}: ShellyElevate behindert HA Panel",
       "fix_flow": {
         "step": {
           "confirm": {
@@ -165,7 +165,7 @@
       }
     },
     "elevate_unreadable": {
-      "title": "Wanddisplay {display}: ShellyElevate-Einstellungen nicht lesbar",
+      "title": "{display}: ShellyElevate-Einstellungen nicht lesbar",
       "description": "Das ShellyElevate-Gerät „{entry}“ wurde gefunden, seine Einstellungen sind aber nicht lesbar (nicht verbunden oder die ShellyElevate-Integration hat ihren Aufbau geändert). Ob ShellyElevate HA Panel behindert, ist offen."
     },
     "device_new": {
@@ -187,7 +187,7 @@
       }
     },
     "device_key": {
-      "title": "Wanddisplay {display}: Anmeldung ohne gültigen Schlüssel",
+      "title": "{display}: Anmeldung ohne gültigen Schlüssel",
       "fix_flow": {
         "step": {
           "init": {
@@ -205,7 +205,7 @@
       }
     },
     "setup_display": {
-      "title": "Wanddisplay {display}: HA Panel einrichten",
+      "title": "{display}: HA Panel einrichten",
       "fix_flow": {
         "step": {
           "adb": {
