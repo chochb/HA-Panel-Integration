@@ -266,7 +266,7 @@ async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     # nur aktualisieren: APK und Start-Rechte (ab 0.24.0), kein Start, keine Einstellungen
     calls["shell"].clear()
     res = await hass.services.async_call("hapanel", "install", {"device_id": se_dev.id, "update_only": True}, blocking=True, return_response=True)
-    assert res == {"installed": True, "updated_only": True} and calls["shell"] == list(installer.START_RIGHTS)
+    assert res == {"installed": True, "updated_only": True, "adb": "elevate"} and calls["shell"] == list(installer.START_RIGHTS)
 
     # kein Shelly-Elevate-Gerät
     import pytest as _pt
@@ -596,12 +596,14 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
 
     async def fake_install(_hass, device_id, dashboard, update_only=False, **_kw):
         calls.append((device_id, dashboard, update_only))
-        return {"installed": True}
+        return {"installed": True, "adb": "own"}
 
     monkeypatch.setattr(elevate, "find_device", lambda _hass, _dev: SimpleNamespace(id="se-dev"))
     monkeypatch.setattr(installer, "async_install", fake_install)
     await hass.services.async_call("update", "install", {"entity_id": ent}, blocking=True)
     assert calls == [("se-dev", None, True)]
+    st = hass.states.get(ent)
+    assert st.attributes["last_install_adb"] == "own" and st.attributes["last_install_version"] == "1.08"
 
     # APK passt nicht zur Versionsdatei: nicht installieren
     monkeypatch.undo()
@@ -617,7 +619,8 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
         await installer.async_install(hass, "se-dev", None, update_only=True)
     assert not installed
     (folder / "hapanel.apk").write_bytes(b"APK-108")
-    assert (await installer.async_install(hass, "se-dev", None, update_only=True))["updated_only"]
+    res = await installer.async_install(hass, "se-dev", None, update_only=True)
+    assert res["updated_only"] and res["adb"] == "elevate"
     assert installed == [b"APK-108"]
 
 

@@ -16,6 +16,7 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util import dt as dt_util
 
 from . import dist, elevate, installer
 from .const import DOMAIN
@@ -59,6 +60,13 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
         notes = (self._info or {}).get("notes")
         return notes if isinstance(notes, str) and notes else self.release_summary
 
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        last = self.dev.get("last_install")
+        if not isinstance(last, dict):
+            return None
+        return {"last_install_version": last.get("version"), "last_install_adb": last.get("adb"), "last_install_time": last.get("time")}
+
     async def async_update(self) -> None:
         self._info = await installer.async_apk_info(self.hass)
 
@@ -74,6 +82,10 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
                                          translation_placeholders={"version": version, "available": ", ".join(
                                              v for v in (self.latest_version, (prev or {}).get("version")) if v)})
             names.update(apk_name=dist.PREV_APK, info_name=dist.PREV_INFO)
-        await installer.async_install(self.hass, se.id if se is not None else None, None, update_only=True, **names)
+        result = await installer.async_install(self.hass, se.id if se is not None else None, None, update_only=True, **names)
+        # ab 0.31.4: letzte Installation mit adb-Weg merken (Attribute am Update-Eintrag)
+        self.dev["last_install"] = {"version": version or self.latest_version, "adb": (result or {}).get("adb"),
+                                    "time": dt_util.utcnow().isoformat(timespec="seconds")}
+        self.hub._save()
         # Die App startet neu und meldet sich mit der neuen Version an (Zustand folgt über die Anmeldung)
         self._info = await installer.async_apk_info(self.hass)

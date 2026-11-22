@@ -165,8 +165,14 @@ async def async_install(hass: HomeAssistant, device_id: str | None, dashboard: s
     except Exception as err:  # noqa: BLE001 – Fehlertext der fremden Integration weitergeben
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_failed", translation_placeholders={"error": str(err) or type(err).__name__}) from err
     await _async_start_rights(adb)
+    # Bericht über den adb-Weg (0.31.4): eigener Zugang als Info, Rückfall auf ShellyElevate als Warnung
+    channel = "own" if isinstance(adb, _OwnAdb) else "elevate"
+    if channel == "own":
+        _LOGGER.info("HA Panel auf %s installiert über den eigenen adb-Zugang", host)
+    else:
+        _LOGGER.warning("HA Panel auf %s installiert über den adb von ShellyElevate (eigener Zugang nicht nutzbar)", host)
     if update_only:
-        return {"installed": True, "updated_only": True}
+        return {"installed": True, "updated_only": True, "adb": channel}
 
     hub = get_hub(hass)
     await hub.async_load()
@@ -199,4 +205,4 @@ async def async_install(hass: HomeAssistant, device_id: str | None, dashboard: s
 
     onboard.mark_installed(entry.entry_id)
     onboard.async_sync(hass)
-    return {"installed": True, "dashboard": url_path, "url": base}
+    return {"installed": True, "dashboard": url_path, "url": base, "adb": channel}
