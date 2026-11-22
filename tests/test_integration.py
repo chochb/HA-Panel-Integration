@@ -1093,3 +1093,53 @@ async def test_adb_switching(hass: HomeAssistant, monkeypatch) -> None:
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=16))
     await hass.async_block_till_done()
     assert hub.adb["d1"]["listening"] is True
+
+
+async def test_adb_fallback(hass: HomeAssistant, monkeypatch) -> None:
+    """adb-Rückfall mit ShellyElevate (0.34.0): 30 min ohne App bei Bildschirm an → adb über ShellyElevate an."""
+    from datetime import timedelta
+
+    from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
+    from homeassistant.util import dt as dt_util
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.hapanel import adb, elevate
+    from custom_components.hapanel.devices import get_hub
+
+    se_entry = MockConfigEntry(domain=elevate.ELEVATE_DOMAIN, data={"host": "198.51.100.9"}, title="X2")
+    se_entry.add_to_hass(hass)
+    se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se_entry.entry_id, identifiers={(elevate.ELEVATE_DOMAIN, "x2")})
+    light = er.async_get(hass).async_get_or_create("light", elevate.ELEVATE_DOMAIN, "x2_screen", device_id=se_dev.id,
+                                                   config_entry=se_entry, translation_key="screen")
+    hub = get_hub(hass)
+    await hub.async_load()
+    hub._started = dt_util.utcnow() - timedelta(minutes=20)
+    hub.devices["d1"] = {"name": "X2", "network": {"ip": "198.51.100.9"},
+                         "last_seen": (dt_util.utcnow() - timedelta(minutes=40)).isoformat()}
+    calls = []
+
+    async def set_settings(call):
+        calls.append(dict(call.data))
+
+    hass.services.async_register(elevate.ELEVATE_DOMAIN, "set_settings", set_settings)
+    monkeypatch.setattr(elevate, "find_device", lambda _hass, _dev: se_dev)
+
+    async def port_open(_host, timeout=2.0):
+        return False
+
+    monkeypatch.setattr(adb, "async_port_open", port_open)
+    # Bildschirm aus (Ruhezustand): kein Rückfall
+    hass.states.async_set(light.entity_id, "off")
+    await hub.async_adb_fallback()
+    assert not calls
+    # Bildschirm an: Rückfall, einmalig, mit Meldung
+    hass.states.async_set(light.entity_id, "on")
+    await hub.async_adb_fallback()
+    await hub.async_adb_fallback()
+    assert calls == [{"device_id": [se_dev.id], "settings": {"adbWifiEnabled": True}}]
+    assert ir.async_get(hass).async_get_issue("hapanel", "adb_fallback_d1") is not None
+    # zu kurz getrennt: nichts
+    hub._adb_fallback.clear()
+    hub.devices["d1"]["last_seen"] = (dt_util.utcnow() - timedelta(minutes=5)).isoformat()
+    await hub.async_adb_fallback()
+    assert len(calls) == 1

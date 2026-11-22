@@ -9,6 +9,8 @@ Vollintegration; bis dahin kann sich jeder angemeldete HA-Benutzer als Display m
 from __future__ import annotations
 
 import asyncio
+from datetime import timedelta
+import logging
 import time
 from collections.abc import Callable
 from typing import Any
@@ -21,6 +23,13 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, STORAGE_VERSION
+
+_LOGGER = logging.getLogger(__name__)
+
+# Rückfall adb mit ShellyElevate (0.34.0): so lange ohne Verbindung der App bei eingeschaltetem Bildschirm
+ADB_FALLBACK_AFTER = timedelta(minutes=30)
+# nach dem HA-Start erst abwarten, bis sich die Displays wieder angemeldet haben
+ADB_FALLBACK_GRACE = timedelta(minutes=10)
 
 
 def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = None) -> str:
@@ -64,6 +73,8 @@ class DeviceHub:
         self.adb: dict[str, dict[str, Any]] = {}
         self.adb_hold: set[str] = set()
         self._adb_sent: dict[str, float] = {}
+        self._adb_fallback: set[str] = set()
+        self._started = dt_util.utcnow()
         # Ergebnis der ShellyElevate-Gegenprüfung je Display (elevate.check)
         self.elevate: dict[str, dict[str, Any]] = {}
         self._pending: dict[str, asyncio.Future] = {}
@@ -346,6 +357,11 @@ class DeviceHub:
         """Port prüfen, Zustand merken, ggf. auf den Sollwert bringen."""
         from . import adb as adb_mod
 
+        if dev_id in self.online and dev_id in self._adb_fallback:
+            from homeassistant.helpers import issue_registry as ir
+
+            self._adb_fallback.discard(dev_id)
+            ir.async_delete_issue(self.hass, DOMAIN, f"adb_fallback_{dev_id}")
         host = ((self.devices.get(dev_id) or {}).get("network") or {}).get("ip")
         st = self.adb.setdefault(dev_id, {})
         before = dict(st)
@@ -401,6 +417,54 @@ class DeviceHub:
 
         async_call_later(self.hass, 15, _later)
         return ok
+
+    async def async_adb_fallback(self) -> None:
+        """Rückfall mit ShellyElevate (ab 0.34.0, HP-047).
+
+        Die App kann mit ShellyElevate adb nicht selbst wieder öffnen (ShellyElevate setzt den Port beim Ausschalten
+        auf -1). Ist ein Display seit 30 min nicht verbunden, sein Bildschirm laut ShellyElevate aber an (also nicht nur
+        im Ruhezustand) und adb zu, schaltet die Integration adb über ShellyElevate ein – z. B. wenn die App abstürzt.
+        Meldet sich die App wieder, gilt der Sollwert (Standard: aus).
+        """
+        from homeassistant.exceptions import HomeAssistantError
+        from homeassistant.helpers import entity_registry as er, issue_registry as ir
+
+        from . import adb as adb_mod, elevate
+
+        now = dt_util.utcnow()
+        if now - self._started < ADB_FALLBACK_GRACE:
+            return
+        for dev_id, dev in list(self.devices.items()):
+            if dev_id in self.online or dev_id in self._adb_fallback:
+                continue
+            seen = dt_util.parse_datetime(dev.get("last_seen") or "")
+            if seen is None or now - seen < ADB_FALLBACK_AFTER:
+                continue
+            se = elevate.find_device(self.hass, dev)
+            host = (dev.get("network") or {}).get("ip")
+            if se is None or not host:
+                continue
+            reg = er.async_get(self.hass)
+            screen = next((e.entity_id for e in er.async_entries_for_device(reg, se.id)
+                           if e.domain == "light" and e.translation_key == "screen"), None)
+            st = self.hass.states.get(screen) if screen else None
+            if st is None or st.state != "on":
+                continue
+            if await adb_mod.async_port_open(host):
+                self._adb_fallback.add(dev_id)
+                continue
+            try:
+                await self.hass.services.async_call(elevate.ELEVATE_DOMAIN, "set_settings",
+                                                    {"device_id": [se.id], "settings": {"adbWifiEnabled": True}}, blocking=True)
+            except HomeAssistantError as err:
+                _LOGGER.debug("adb-Rückfall für %s nicht möglich: %s", dev_id, err)
+                continue
+            self._adb_fallback.add(dev_id)
+            name = display_name(self.hass, dev_id, dev)
+            _LOGGER.warning("adb-Rückfall: %s seit über 30 min nicht verbunden, Bildschirm an – adb über ShellyElevate eingeschaltet", name)
+            ir.async_create_issue(self.hass, DOMAIN, f"adb_fallback_{dev_id}", is_fixable=False, is_persistent=False,
+                                  severity=ir.IssueSeverity.WARNING, translation_key="adb_fallback",
+                                  translation_placeholders={"display": name, "host": host})
 
     async def async_set_adb_wanted(self, dev_id: str, on: bool) -> None:
         """Schalter „adb“: Sollwert merken und sofort anwenden."""

@@ -245,6 +245,10 @@
     "adb_unauthorized": {
       "title": "{display}: allow adb access on the display",
       "description": "HA Panel uses its own adb access to the display ({host}). The display shows “Allow USB debugging?”: tick **Always allow from this computer** and tap **Allow**. Until then HA Panel installs via the adb access of ShellyElevate (if present). If no prompt is shown: run the action **HA Panel: allow adb access** – it asks again."
+    },
+    "adb_fallback": {
+      "title": "{display}: adb switched on as fallback",
+      "description": "The HA Panel app on {display} ({host}) has not been connected for more than 30 minutes while the screen is on. HA Panel switched adb on through ShellyElevate so the display can be repaired remotely. When the app connects again, adb is switched off again (switch „adb“)."
     }
   },
   "exceptions": {

@@ -8,6 +8,7 @@ Fähigkeiten der App geprüft; Befunde stehen als Reparaturen in HA.
 from __future__ import annotations
 
 import logging
+from datetime import timedelta
 from typing import Any
 
 from homeassistant.config_entries import SIGNAL_CONFIG_ENTRY_CHANGED, ConfigEntry, ConfigEntryChange
@@ -175,6 +176,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             _LOGGER.warning("Neue HA-Panel-Version nicht abrufbar: %s", err)
 
     entry.async_on_unload(async_track_time_interval(hass, _fetch, dist.INTERVAL))
+
+    # adb-Rückfall mit ShellyElevate (ab 0.34.0): alle 5 min prüfen
+    async def _adb_fallback(_now: Any = None) -> None:
+        await hub.async_adb_fallback()
+
+    entry.async_on_unload(async_track_time_interval(hass, _adb_fallback, timedelta(minutes=5)))
     entry.async_on_unload(entry.add_update_listener(lambda h, e: _fetch()))
 
     if hass.state is CoreState.running:
