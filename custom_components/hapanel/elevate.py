@@ -50,7 +50,6 @@ TAKEOVER_RULES: tuple[tuple[str, Any, str | None], ...] = (
     ("screenSaver", False, "screen"),      # Ruhezustand, Aufwecken bei Annäherung/Berührung
     ("automaticBrightness", False, "screen"),  # sonst überschreibt ShellyElevate die Helligkeit bei jeder Lichtänderung
     ("nightModeEnabled", False, "night"),
-    ("adbWifiEnabled", False, "adb"),      # ab 0.32.0: HA Panel schaltet adb; sonst schaltet ShellyElevate es beim Start ein
 )
 # fehlt die Einstellung, gilt sie als leer (statt übersprungen zu werden)
 REQUIRED = {"app.package"}

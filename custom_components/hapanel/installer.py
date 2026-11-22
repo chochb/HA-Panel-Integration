@@ -95,31 +95,29 @@ class _OwnAdb:
 
 @asynccontextmanager
 async def adb_open(hass: HomeAssistant, dev_id: str | None, host: str | None) -> AsyncIterator[None]:
-    """adb für die Dauer einer Installation offen halten (ab 0.32.0, HP-047).
+    """adb für die Dauer einer Installation offen halten (ab 0.32.0, HP-047; Weg je Betriebsart ab 0.33.0).
 
-    Darf die App adb schalten, wird der Sollwert so lange ausgesetzt; ist adb aus, schaltet die Integration es über die
-    App ein und wartet bis zu 120 s auf den Port. Danach gilt wieder der Sollwert (die neue App meldet sich mit ihrem
-    Zustand, dann schaltet die Integration adb wieder aus).
+    Solange gilt der Sollwert nicht; lauscht Port 5555 nicht, schaltet die Integration adb ein (über ShellyElevate oder
+    die App) und wartet bis zu 120 s. Danach gilt wieder der Sollwert.
     """
     from .devices import get_hub
 
     hub = get_hub(hass)
-    st = hub.adb.get(dev_id or "") or {}
-    if not dev_id or not st.get("control"):
+    if not dev_id or not host or not hub.adb_via(dev_id):
         yield
         return
     hub.adb_hold.add(dev_id)
     try:
-        if not st.get("enabled") and host and await hub.async_push_adb(dev_id, True):
+        if not await adb_mod.async_port_open(host) and await hub.async_apply_adb(dev_id, True):
             for _ in range(24):
-                if await adb_mod.async_check(hass, host) != "unreachable":
+                if await adb_mod.async_port_open(host):
                     break
                 await asyncio.sleep(5)
         yield
     finally:
         hub.adb_hold.discard(dev_id)
         hub._adb_sent.pop(dev_id, None)
-        hub.adb_reconcile(dev_id)
+        hass.async_create_task(hub.async_adb_refresh(dev_id))
 
 
 async def async_channel(hass: HomeAssistant, host: str | None, elevate_adb: Any, title: str) -> Any:

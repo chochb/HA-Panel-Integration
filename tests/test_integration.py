@@ -1036,45 +1036,50 @@ async def test_adb_install_timeouts(hass: HomeAssistant, monkeypatch) -> None:
 
 
 async def test_adb_switching(hass: HomeAssistant, monkeypatch) -> None:
-    """adb im Betrieb aus, für Installation an (0.32.0, HP-047)."""
-    from custom_components.hapanel import installer
+    """adb im Betrieb aus, für Installation an (0.32.0); Weg über ShellyElevate oder App (0.33.0, HP-047)."""
+    from types import SimpleNamespace
+
+    from custom_components.hapanel import elevate, installer
     from custom_components.hapanel.devices import get_hub
 
     hub = get_hub(hass)
     await hub.async_load()
-    hub.devices["d1"] = {"name": "X2"}
-    sent = []
+    hub.devices["d1"] = {"name": "X2", "network": {"ip": "198.51.100.9"}}
+    sent, se_calls = [], []
+    port = {"open": True}
 
     def send(payload):
         sent.append(payload)
         if payload.get("request_id"):
             hass.loop.call_soon(hub.result, payload["request_id"], {"ok": True})
+            port["open"] = payload["enabled"]
 
+    async def port_open(_host, timeout=2.0):
+        return port["open"]
+
+    monkeypatch.setattr(installer.adb_mod, "async_port_open", port_open)
     hub.online["d1"] = send
-    # App meldet adb an, darf schalten: Integration schaltet aus (Standard)
+    # ohne ShellyElevate: App schaltet, Standard aus
     await hub.async_update_state("d1", None, adb={"enabled": True, "control": True})
     await hass.async_block_till_done()
+    assert hub.adb["d1"]["via"] == "app"
     assert [p["enabled"] for p in sent if p["type"] == "set_adb"] == [False]
-    # ohne Recht: nichts schicken
-    sent.clear()
+    # Installation: an, danach wieder aus
     hub._adb_sent.clear()
-    await hub.async_update_state("d1", None, adb={"enabled": True, "control": False})
-    await hass.async_block_till_done()
-    assert not sent
-    # Installation: an, Port abwarten, danach wieder Sollwert (aus)
-    hub.adb["d1"] = {"enabled": False, "control": True}
-
-    async def check(_hass, _host, auth_timeout=1.0):
-        return "ok"
-
-    monkeypatch.setattr(installer.adb_mod, "async_check", check)
     async with installer.adb_open(hass, "d1", "198.51.100.9"):
-        assert "d1" in hub.adb_hold
-        hub.adb["d1"] = {"enabled": True, "control": True}
+        assert "d1" in hub.adb_hold and port["open"]
     await hass.async_block_till_done()
-    assert [p["enabled"] for p in sent if p["type"] == "set_adb"] == [True, False]
-    assert "d1" not in hub.adb_hold
-    # Schalter: Sollwert an bleibt an
+    assert [p["enabled"] for p in sent if p["type"] == "set_adb"] == [False, True, False]
+    # mit ShellyElevate: Einstellung adbWifiEnabled statt App
     sent.clear()
+
+    async def set_settings(call):
+        se_calls.append(dict(call.data))
+        port["open"] = call.data["settings"]["adbWifiEnabled"]
+
+    hass.services.async_register(elevate.ELEVATE_DOMAIN, "set_settings", set_settings)
+    hub.elevate["d1"] = {"mode": "elevate"}
+    monkeypatch.setattr(elevate, "find_device", lambda _hass, _dev: SimpleNamespace(id="se1"))
     await hub.async_set_adb_wanted("d1", True)
-    assert hub.devices["d1"]["adb_wanted"] is True and [p["enabled"] for p in sent] == [True]
+    assert se_calls == [{"device_id": ["se1"], "settings": {"adbWifiEnabled": True}}] and not sent
+    assert hub.devices["d1"]["adb_wanted"] is True

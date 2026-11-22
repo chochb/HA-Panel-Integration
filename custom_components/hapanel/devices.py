@@ -328,31 +328,78 @@ class DeviceHub:
             return
         await self.async_request(dev_id, {"type": "set_screen", **changes}, timeout=10)
 
+    # --- adb am Display (ab 0.32.0, HP-047; ab 0.33.0 Weg je Betriebsart) ---
+    # Mit ShellyElevate schaltet dessen Einstellung „ADB über WLAN“ (adbWifiEnabled): ShellyElevate setzt dabei die
+    # Port-Eigenschaften und hat einen eigenen Wächter, der adb sonst wieder einschaltet bzw. nach einem Ausschalten
+    # über adb_enabled den Port auf -1 stellt. Ohne ShellyElevate schaltet die App (adb_enabled, Port bleibt 5555).
+    # Maßgeblich ist, ob Port 5555 lauscht.
+
+    def adb_via(self, dev_id: str) -> str | None:
+        from . import elevate
+
+        dev = self.devices.get(dev_id) or {}
+        if (self.elevate.get(dev_id) or {}).get("mode") == "elevate" and elevate.find_device(self.hass, dev) is not None:
+            return "elevate"
+        return "app" if (self.adb.get(dev_id) or {}).get("control") else None
+
+    async def async_adb_refresh(self, dev_id: str) -> None:
+        """Port prüfen, Zustand merken, ggf. auf den Sollwert bringen."""
+        from . import adb as adb_mod
+
+        host = ((self.devices.get(dev_id) or {}).get("network") or {}).get("ip")
+        st = self.adb.setdefault(dev_id, {})
+        before = dict(st)
+        st["via"] = self.adb_via(dev_id)
+        st["listening"] = await adb_mod.async_port_open(host) if host else None
+        if st != before:
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        self.adb_reconcile(dev_id)
+
     @callback
     def adb_reconcile(self, dev_id: str) -> None:
-        """adb am Display auf den Sollwert bringen (Standard: aus); nicht während einer Installation, höchstens alle 30 s."""
+        """adb auf den Sollwert bringen (Standard: aus); nicht während einer Installation, höchstens alle 60 s."""
         st = self.adb.get(dev_id) or {}
-        if not st.get("control") or dev_id in self.adb_hold or dev_id not in self.online:
+        if not st.get("via") or st.get("listening") is None or dev_id in self.adb_hold or dev_id not in self.online:
             return
         want = bool((self.devices.get(dev_id) or {}).get("adb_wanted", False))
-        if st.get("enabled") == want:
+        if st.get("listening") == want:
             return
         now = time.monotonic()
-        if now - self._adb_sent.get(dev_id, -1e9) < 30:
+        if now - self._adb_sent.get(dev_id, -1e9) < 60:
             return
         self._adb_sent[dev_id] = now
-        self.hass.async_create_task(self.async_push_adb(dev_id, want))
+        self.hass.async_create_task(self.async_apply_adb(dev_id, want))
 
-    async def async_push_adb(self, dev_id: str, enabled: bool) -> bool:
-        """Auftrag set_adb an die App (ab App 1.54); Ergebnis ok = Einstellung gesetzt."""
-        try:
-            res = await self.async_request(dev_id, {"type": "set_adb", "enabled": enabled}, timeout=10)
-        except (LookupError, TimeoutError):
-            return False
-        return bool(res.get("ok"))
+    async def async_apply_adb(self, dev_id: str, enabled: bool) -> bool:
+        """adb schalten – über ShellyElevate (set_settings) oder die App (Auftrag set_adb, ab App 1.54)."""
+        via = self.adb_via(dev_id)
+        ok = False
+        if via == "elevate":
+            from homeassistant.exceptions import HomeAssistantError
+
+            from . import elevate
+
+            se = elevate.find_device(self.hass, self.devices.get(dev_id) or {})
+            try:
+                await self.hass.services.async_call(elevate.ELEVATE_DOMAIN, "set_settings",
+                                                    {"device_id": [se.id], "settings": {"adbWifiEnabled": enabled}}, blocking=True)
+                ok = True
+            except (HomeAssistantError, AttributeError):
+                ok = False
+        elif via == "app":
+            try:
+                res = await self.async_request(dev_id, {"type": "set_adb", "enabled": enabled}, timeout=10)
+                ok = bool(res.get("ok"))
+            except (LookupError, TimeoutError):
+                ok = False
+        # Zustand kurz danach neu prüfen (Neustart von adbd dauert einige Sekunden)
+        from homeassistant.helpers.event import async_call_later
+
+        async_call_later(self.hass, 15, lambda _now: self.hass.async_create_task(self.async_adb_refresh(dev_id)))
+        return ok
 
     async def async_set_adb_wanted(self, dev_id: str, on: bool) -> None:
-        """Schalter „adb“: Sollwert merken und sofort anwenden (Display muss verbunden sein und adb schalten dürfen)."""
+        """Schalter „adb“: Sollwert merken und sofort anwenden."""
         await self.async_load()
         if dev_id not in self.devices:
             raise DeviceError("device_unknown", "Unknown display")
@@ -360,8 +407,8 @@ class DeviceHub:
         self._save()
         if dev_id not in self.online:
             raise DeviceError("device_offline", "Display is not connected")
-        self._adb_sent.pop(dev_id, None)
-        if dev_id not in self.adb_hold and not await self.async_push_adb(dev_id, on):
+        self._adb_sent[dev_id] = time.monotonic()
+        if dev_id not in self.adb_hold and not await self.async_apply_adb(dev_id, on):
             raise DeviceError("adb_switch_failed", "Display did not switch adb")
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
@@ -378,11 +425,10 @@ class DeviceHub:
         screen = state.pop("screen", None)
         adb = state.pop("adb", None)
         if isinstance(adb, dict):
-            adb = {"enabled": bool(adb.get("enabled")), "control": bool(adb.get("control"))}
-            if self.adb.get(dev_id) != adb:
-                self.adb[dev_id] = adb
-                async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
-            self.adb_reconcile(dev_id)
+            # App meldet die Einstellung adb_enabled und ob sie schalten darf; Port prüft die Integration selbst
+            st = self.adb.setdefault(dev_id, {})
+            st.update(enabled=bool(adb.get("enabled")), control=bool(adb.get("control")))
+            self.hass.async_create_task(self.async_adb_refresh(dev_id))
         if stats is not None or screen is not None:
             if stats is not None:
                 self.stats[dev_id] = stats

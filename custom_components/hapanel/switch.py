@@ -130,15 +130,19 @@ class AdbSwitch(DisplayEntity, SwitchEntity):
 
     @property
     def available(self) -> bool:
-        return self.dev_id in self.hub.online and bool((self.hub.adb.get(self.dev_id) or {}).get("control"))
+        st = self.hub.adb.get(self.dev_id) or {}
+        return self.dev_id in self.hub.online and bool(st.get("via")) and st.get("listening") is not None
 
     @property
     def is_on(self) -> bool:
-        return bool((self.hub.adb.get(self.dev_id) or {}).get("enabled"))
+        # an = Port 5555 lauscht
+        return bool((self.hub.adb.get(self.dev_id) or {}).get("listening"))
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        return {"wanted": bool(self.dev.get("adb_wanted", False)), "held": self.dev_id in self.hub.adb_hold}
+        st = self.hub.adb.get(self.dev_id) or {}
+        return {"wanted": bool(self.dev.get("adb_wanted", False)), "held": self.dev_id in self.hub.adb_hold,
+                "via": st.get("via"), "adb_enabled": st.get("enabled")}
 
     async def _set(self, on: bool) -> None:
         try:
