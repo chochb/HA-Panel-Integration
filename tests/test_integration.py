@@ -1004,3 +1004,29 @@ async def test_elevate_disabled_entry(hass: HomeAssistant) -> None:
     net = {"ip": "198.51.100.9"}
     assert elevate._find(hass, net) is None
     assert elevate.check(hass, {"network": net, "hardware": {"elevate": {"installed": False}, "provides": ["start"]}})["mode"] == "standalone"
+
+
+async def test_adb_install_timeouts(hass: HomeAssistant, monkeypatch) -> None:
+    """Installation über eigenen adb: längere Transport-Wartezeit für langsame Displays (0.31.3)."""
+    from custom_components.hapanel import adb
+
+    calls = []
+
+    class Dev:
+        async def push(self, *a, **kw):
+            calls.append(("push", kw))
+
+        async def shell(self, cmd, **kw):
+            calls.append((cmd.split()[0], kw))
+            return "Success" if cmd.startswith("pm ") else ""
+
+        async def close(self):
+            pass
+
+    async def _connect(*_a):
+        return Dev()
+
+    monkeypatch.setattr(adb, "_async_connect", _connect)
+    await adb.async_install_apk(hass, "198.51.100.9", b"apk")
+    assert [c[0] for c in calls] == ["push", "pm", "rm"]
+    assert calls[0][1]["transport_timeout_s"] == adb.INSTALL_TRANSPORT_TIMEOUT == calls[1][1]["transport_timeout_s"]

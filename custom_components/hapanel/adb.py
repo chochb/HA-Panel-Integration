@@ -22,6 +22,7 @@ _LOGGER = logging.getLogger(__name__)
 
 KEY_FILE = ".storage/hapanel_adbkey"
 PORT = 5555
+INSTALL_TRANSPORT_TIMEOUT = 60.0
 REMOTE_APK = "/data/local/tmp/hapanel.apk"
 _KEY_LOCK = asyncio.Lock()
 
@@ -120,8 +121,10 @@ async def async_install_apk(hass: HomeAssistant, host: str, apk: bytes) -> None:
         await hass.async_add_executor_job(lambda: (os.write(fd, apk), os.close(fd)))
         device = await _async_connect(hass, host, 1.0)
         try:
-            await device.push(tmp, REMOTE_APK, read_timeout_s=120)
-            out = str(await device.shell(f"pm install -r -g -d {REMOTE_APK}", read_timeout_s=180, timeout_s=180) or "")
+            # Einzelne Lesevorgänge brauchen auf ausgelasteten Displays (X2) länger als die 10 s Vorgabe (0.31.3)
+            await device.push(tmp, REMOTE_APK, read_timeout_s=120, transport_timeout_s=INSTALL_TRANSPORT_TIMEOUT)
+            out = str(await device.shell(f"pm install -r -g -d {REMOTE_APK}", read_timeout_s=180, timeout_s=180,
+                                         transport_timeout_s=INSTALL_TRANSPORT_TIMEOUT) or "")
             await device.shell(f"rm -f {REMOTE_APK}")
         except AdbError:
             raise
