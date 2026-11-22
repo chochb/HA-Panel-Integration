@@ -987,3 +987,20 @@ async def test_adb_channel(hass: HomeAssistant, tmp_path, monkeypatch) -> None:
         await installer.async_channel(hass, "198.51.100.9", None, "X2")
     # Schlüssel wird beim ersten Bedarf erzeugt
     assert (await adb.async_public_key(hass)).startswith("QAAAA")
+
+
+async def test_elevate_disabled_entry(hass: HomeAssistant) -> None:
+    """Deaktivierter Eintrag von ShellyElevate zählt als nicht vorhanden (0.31.2)."""
+    from homeassistant.config_entries import ConfigEntryDisabler
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.hapanel import elevate
+
+    MockConfigEntry(domain=elevate.ELEVATE_DOMAIN, data={"host": "198.51.100.9"}, title="X2",
+                    disabled_by=ConfigEntryDisabler.USER).add_to_hass(hass)
+    e = MockConfigEntry(domain=elevate.ELEVATE_DOMAIN, data={"host": "198.51.100.8"}, title="X2 b")
+    e.add_to_hass(hass)
+    assert elevate._find(hass, {"ip": "198.51.100.8"}) is e
+    net = {"ip": "198.51.100.9"}
+    assert elevate._find(hass, net) is None
+    assert elevate.check(hass, {"network": net, "hardware": {"elevate": {"installed": False}, "provides": ["start"]}})["mode"] == "standalone"

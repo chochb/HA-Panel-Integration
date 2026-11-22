@@ -70,7 +70,8 @@ def _mac(net: dict[str, Any]) -> str:
 
 def _find(hass: HomeAssistant, net: dict[str, Any]) -> Any:
     """Eintrag von shellyelevateintegration zu einem Display: MAC (Geräte des Eintrags) vor IP (Host)."""
-    entries = hass.config_entries.async_entries(ELEVATE_DOMAIN)
+    # Deaktivierter Eintrag zählt wie kein Eintrag (0.31.2): ShellyElevate ist in HA dann nicht aktiv
+    entries = [e for e in hass.config_entries.async_entries(ELEVATE_DOMAIN) if not e.disabled_by]
     if not entries:
         return None
     mac = _mac(net)

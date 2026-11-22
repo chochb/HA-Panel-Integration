@@ -31,7 +31,7 @@ _RECENT: dict[str, float] = {}  # ShellyElevate-Eintrag -> Zeitpunkt der Install
 
 def displays(hass: HomeAssistant) -> list[ConfigEntry]:
     """Display-Einträge von ShellyElevate (ohne den Eintrag „panel“)."""
-    return [e for e in hass.config_entries.async_entries(ELEVATE_DOMAIN) if e.data.get("host") and not e.data.get("panel")]
+    return [e for e in hass.config_entries.async_entries(ELEVATE_DOMAIN) if e.data.get("host") and not e.data.get("panel") and not e.disabled_by]
 
 
 def se_device(hass: HomeAssistant, entry: ConfigEntry) -> dr.DeviceEntry | None:
