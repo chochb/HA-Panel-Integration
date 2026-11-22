@@ -37,8 +37,8 @@ APK_NAME = "hapanel.apk"
 INFO_NAME = "hapanel.json"
 
 
-def apk_path(hass: HomeAssistant) -> Path:
-    return Path(hass.config.path(APK_DIR, APK_NAME))
+def apk_path(hass: HomeAssistant, name: str = APK_NAME) -> Path:
+    return Path(hass.config.path(APK_DIR, name))
 
 
 def _read_info(path: Path) -> dict[str, Any] | None:
@@ -49,9 +49,9 @@ def _read_info(path: Path) -> dict[str, Any] | None:
     return data if isinstance(data, dict) and data.get("version") else None
 
 
-async def async_apk_info(hass: HomeAssistant) -> dict[str, Any] | None:
+async def async_apk_info(hass: HomeAssistant, name: str = INFO_NAME) -> dict[str, Any] | None:
     """Angaben zur bereitgestellten APK (hapanel.json vom Build: version, version_code, sha256) oder None."""
-    path = Path(hass.config.path(APK_DIR, INFO_NAME))
+    path = Path(hass.config.path(APK_DIR, name))
     return await hass.async_add_executor_job(_read_info, path)
 
 
@@ -106,16 +106,17 @@ async def _async_start_rights(adb: Any) -> None:
             _LOGGER.debug("Startrecht nicht gesetzt: %s", cmd.split(" ")[0], exc_info=True)
 
 
-async def async_install(hass: HomeAssistant, device_id: str, dashboard: str | None, update_only: bool = False) -> dict[str, Any]:
+async def async_install(hass: HomeAssistant, device_id: str, dashboard: str | None, update_only: bool = False,
+                        apk_name: str = APK_NAME, info_name: str = INFO_NAME) -> dict[str, Any]:
     from .devices import get_hub
 
     entry, adb = _elevate(hass, device_id)
-    path = apk_path(hass)
+    path = apk_path(hass, apk_name)
     apk = await hass.async_add_executor_job(lambda: path.read_bytes() if path.is_file() else None)
     if not apk:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_no_apk", translation_placeholders={"path": str(path)})
     # passt die APK nicht zur Versionsdatei (halb kopiert, vertauscht), nicht installieren
-    info = await async_apk_info(hass)
+    info = await async_apk_info(hass, info_name)
     if info and info.get("sha256") and hashlib.sha256(apk).hexdigest() != str(info["sha256"]).lower():
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_apk_mismatch")
     try:

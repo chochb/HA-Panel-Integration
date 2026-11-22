@@ -7,13 +7,17 @@ Fähigkeiten der App geprüft; Befunde stehen als Reparaturen in HA.
 
 from __future__ import annotations
 
+import logging
+from typing import Any
+
 from homeassistant.config_entries import SIGNAL_CONFIG_ENTRY_CHANGED, ConfigEntry, ConfigEntryChange
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import CoreState, Event, HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse, callback
-from homeassistant.exceptions import Unauthorized
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError, Unauthorized
 import voluptuous as vol
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.typing import ConfigType
 
 from . import icons, websocket_api
@@ -21,6 +25,8 @@ from .checker import get_checker
 from . import elevate
 from .const import DOMAIN, PLATFORMS, SIGNAL_DEVICE_UPDATE
 from .devices import get_hub
+
+_LOGGER = logging.getLogger(__name__)
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -38,6 +44,26 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         from . import installer
 
         return await installer.async_install(hass, call.data["device_id"], call.data.get("dashboard"), call.data.get("update_only", False))
+
+    async def _fetch_update(call: ServiceCall) -> ServiceResponse:
+        """Neue App-Version sofort von der eingestellten Quelle holen (ab 0.27.0)."""
+        if call.context.user_id:
+            user = await hass.auth.async_get_user(call.context.user_id)
+            if user is None or not user.is_admin:
+                raise Unauthorized(context=call.context)
+        from . import dist
+
+        entries = hass.config_entries.async_entries(DOMAIN)
+        source = entries[0].options.get(dist.CONF_APK_SOURCE) if entries else None
+        if not source:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="fetch_no_source")
+        try:
+            return await dist.async_fetch(hass, source)
+        except dist.FetchError as err:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="fetch_failed",
+                                     translation_placeholders={"error": str(err)}) from err
+
+    hass.services.async_register(DOMAIN, "fetch_update", _fetch_update, supports_response=SupportsResponse.OPTIONAL)
 
     hass.services.async_register(
         DOMAIN, "install", _install,
@@ -97,10 +123,27 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         onboard.async_sync(hass)
         await checker.async_check_all()
 
+    # Neue App-Versionen von der Quelle holen (dist.py, ab 0.27.0): beim Start und alle 15 min
+    from . import dist
+
+    async def _fetch(_now: Any = None) -> None:
+        source = entry.options.get(dist.CONF_APK_SOURCE)
+        if not source:
+            return
+        try:
+            await dist.async_fetch(hass, source)
+        except dist.FetchError as err:
+            _LOGGER.warning("Neue HA-Panel-Version nicht abrufbar: %s", err)
+
+    entry.async_on_unload(async_track_time_interval(hass, _fetch, dist.INTERVAL))
+    entry.async_on_unload(entry.add_update_listener(lambda h, e: _fetch()))
+
     if hass.state is CoreState.running:
         hass.async_create_task(_first_check())
+        hass.async_create_task(_fetch())
     else:
         entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _first_check))
+        entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _fetch))
     return True
 
 

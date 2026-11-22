@@ -858,3 +858,42 @@ def test_elevate_mode() -> None:
     assert r["mode"] == "elevate" and r["providers"]["screen"] == "hapanel"
     assert mode({}, "not_found")["mode"] == "standalone"
     assert mode({"hardware": hw(True)}, "no_info")["mode"] == "elevate"
+
+
+async def test_dist_fetch(hass: HomeAssistant, aioclient_mock, tmp_path) -> None:
+    """App-Update per Pull (0.27.0, HP-003): Prüfsumme, Ablage, Vorversion."""
+    import hashlib
+    import json as _json
+
+    import pytest
+
+    from custom_components.hapanel import dist, installer
+
+    hass.config.config_dir = str(tmp_path)
+    src = "http://dist.test/dist"
+    apk1, apk2 = b"apk-1", b"apk-2"
+    info = lambda v, c, b: {"version": v, "version_code": c, "sha256": hashlib.sha256(b).hexdigest(), "summary": "s", "notes": "n"}  # noqa: E731
+
+    aioclient_mock.get(f"{src}/hapanel.json", text=_json.dumps(info("1.0", 1, apk1)))
+    aioclient_mock.get(f"{src}/hapanel.apk", content=apk1)
+    assert (await dist.async_fetch(hass, src))["status"] == "updated"
+    assert (tmp_path / "hapanel" / "hapanel.apk").read_bytes() == apk1
+    assert (await dist.async_fetch(hass, src + "/"))["status"] == "current"
+
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(f"{src}/hapanel.json", text=_json.dumps(info("1.1", 2, apk2)))
+    aioclient_mock.get(f"{src}/hapanel.apk", content=apk2)
+    r = await dist.async_fetch(hass, src)
+    assert r == {"status": "updated", "version": "1.1", "previous": "1.0"}
+    assert (tmp_path / "hapanel" / "hapanel.apk").read_bytes() == apk2
+    assert (tmp_path / "hapanel" / dist.PREV_APK).read_bytes() == apk1
+    assert (await installer.async_apk_info(hass, dist.PREV_INFO))["version"] == "1.0"
+
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(f"{src}/hapanel.json", text=_json.dumps(info("1.2", 3, b"other")))
+    aioclient_mock.get(f"{src}/hapanel.apk", content=b"tampered")
+    with pytest.raises(dist.FetchError):
+        await dist.async_fetch(hass, src)
+    assert (tmp_path / "hapanel" / "hapanel.apk").read_bytes() == apk2
+    with pytest.raises(dist.FetchError):
+        await dist.async_fetch(hass, "ftp://x")

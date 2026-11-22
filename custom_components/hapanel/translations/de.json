@@ -288,6 +288,15 @@
     },
     "install_apk_mismatch": {
       "message": "APK passt nicht zu hapanel.json (sha256) – beide Dateien neu kopieren"
+    },
+    "install_version_unknown": {
+      "message": "Version {version} ist nicht verfügbar (verfügbar: {available})."
+    },
+    "fetch_no_source": {
+      "message": "In den Optionen von HA Panel ist keine Quelle für App-Updates eingetragen."
+    },
+    "fetch_failed": {
+      "message": "Neue Version nicht abrufbar: {error}"
     }
   },
   "services": {
@@ -306,6 +315,21 @@
         "update_only": {
           "name": "Nur aktualisieren",
           "description": "Nur die App installieren; Anmeldung, Schlüssel und Einstellungen bleiben."
+        }
+      }
+    },
+    "fetch_update": {
+      "name": "App-Update abrufen",
+      "description": "Holt die neueste App-Version von der eingestellten Quelle (Prüfsumme geprüft, Vorversion bleibt erhalten)."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HA Panel – Optionen",
+        "description": "Quelle für neue App-Versionen: Basis-URL, unter der hapanel.json und hapanel.apk liegen (z. B. http://192.0.2.10:8790/dist, später https://github.com/<owner>/hapanel/releases/latest/download). Leer: Dateien von Hand nach /config/hapanel/ legen.",
+        "data": {
+          "apk_source": "Quelle für App-Updates"
         }
       }
     }

@@ -15,3 +15,5 @@ install:
       default: false
       selector:
         boolean:
+
+fetch_update: {}

@@ -17,7 +17,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from . import elevate, installer
+from . import dist, elevate, installer
 from .const import DOMAIN
 from .entity import DisplayEntity, async_setup_display_platform
 
@@ -33,7 +33,8 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
 
     _attr_should_poll = True
     _attr_entity_category = EntityCategory.CONFIG
-    _attr_supported_features = UpdateEntityFeature.INSTALL
+    # ab 0.27.0: Änderungstext und Rückweg auf die Vorversion (update.install mit version, HP-003)
+    _attr_supported_features = UpdateEntityFeature.INSTALL | UpdateEntityFeature.RELEASE_NOTES | UpdateEntityFeature.SPECIFIC_VERSION
     _attr_title = "HA Panel"
 
     def __init__(self, hub, dev_id: str) -> None:
@@ -49,6 +50,15 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
         # ohne bereitgestellte APK: kein Update bekannt (Zustand „aus“ statt „unbekannt“)
         return (self._info or {}).get("version") or self.installed_version
 
+    @property
+    def release_summary(self) -> str | None:
+        text = (self._info or {}).get("summary")
+        return text[:255] if isinstance(text, str) and text else None
+
+    async def async_release_notes(self) -> str | None:
+        notes = (self._info or {}).get("notes")
+        return notes if isinstance(notes, str) and notes else self.release_summary
+
     async def async_update(self) -> None:
         self._info = await installer.async_apk_info(self.hass)
 
@@ -56,6 +66,15 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
         se = elevate.find_device(self.hass, self.dev)
         if se is None:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_not_elevate")
-        await installer.async_install(self.hass, se.id, None, update_only=True)
+        names: dict[str, str] = {}
+        if version and version != self.latest_version:
+            # Rückweg: nur die behaltene Vorversion ist installierbar
+            prev = await installer.async_apk_info(self.hass, dist.PREV_INFO)
+            if not prev or prev.get("version") != version:
+                raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_version_unknown",
+                                         translation_placeholders={"version": version, "available": ", ".join(
+                                             v for v in (self.latest_version, (prev or {}).get("version")) if v)})
+            names = {"apk_name": dist.PREV_APK, "info_name": dist.PREV_INFO}
+        await installer.async_install(self.hass, se.id, None, update_only=True, **names)
         # Die App startet neu und meldet sich mit der neuen Version an (Zustand folgt über die Anmeldung)
         self._info = await installer.async_apk_info(self.hass)
