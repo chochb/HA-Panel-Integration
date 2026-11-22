@@ -18,4 +18,6 @@ DEVICES_STORAGE_KEY = f"{DOMAIN}.devices"
 PLATFORMS = ["binary_sensor", "button", "light", "number", "select", "sensor", "switch", "update"]
 SIGNAL_NEW_DEVICE = f"{DOMAIN}_new_device"
 SIGNAL_DEVICE_UPDATE = f"{DOMAIN}_device_update"
+# ab 0.30.0: Anbieter je Funktion eines Displays geändert (Entitäten anlegen/entfernen, HP-036)
+SIGNAL_PROVIDERS = f"{DOMAIN}_providers"
 DATA_CHECKER = f"{DOMAIN}_checker"

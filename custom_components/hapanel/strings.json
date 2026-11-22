@@ -297,6 +297,9 @@
     },
     "fetch_failed": {
       "message": "New version not available: {error}"
+    },
+    "login_no_entry": {
+      "message": "HA Panel is not set up."
     }
   },
   "services": {

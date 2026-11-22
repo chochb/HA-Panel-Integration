@@ -297,6 +297,9 @@
     },
     "fetch_failed": {
       "message": "Neue Version nicht abrufbar: {error}"
+    },
+    "login_no_entry": {
+      "message": "HA Panel ist nicht eingerichtet."
     }
   },
   "services": {

@@ -23,7 +23,7 @@ from homeassistant.helpers.typing import ConfigType
 from . import icons, websocket_api
 from .checker import get_checker
 from . import elevate
-from .const import DOMAIN, PLATFORMS, SIGNAL_DEVICE_UPDATE
+from .const import DOMAIN, PLATFORMS, SIGNAL_DEVICE_UPDATE, SIGNAL_PROVIDERS
 from .devices import get_hub
 
 _LOGGER = logging.getLogger(__name__)
@@ -95,6 +95,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if dev is None or dev_id not in hub.online:
             return
         result = elevate.check(hass, dev)
+        # Anbieter je Funktion merken (HP-036): nur hier, also nur mit verbundenem Display – kein Flattern beim HA-Start
+        providers = result.get("providers")
+        # Ohne Angaben der App (vor 1.50) bleibt es bei „unbekannt“ – alle Entitäten wie bisher
+        if isinstance(providers, dict) and isinstance(dev.get("hardware"), dict) and dev.get("providers") != providers:
+            dev["providers"] = providers
+            hub._save()
+            async_dispatcher_send(hass, SIGNAL_PROVIDERS, dev_id)
         if hub.elevate.get(dev_id) != result:
             hub.elevate[dev_id] = result
             elevate.async_sync(hass, dev_id, dev, result)
@@ -115,6 +122,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     def _entry_changed(_change: ConfigEntryChange, changed: ConfigEntry) -> None:
         if changed.domain == elevate.ELEVATE_DOMAIN:
             _onboard()
+            # ShellyElevate hinzugefügt/entfernt: Betriebsart und Anbieter gleich neu bestimmen (HP-036)
+            for dev_id in list(hub.online):
+                _elevate(dev_id)
 
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _onboard))
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_CONFIG_ENTRY_CHANGED, _entry_changed))

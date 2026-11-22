@@ -44,6 +44,8 @@ class ScreenSwitch(ScreenEntity, SwitchEntity):
         super().__init__(hub, dev_id, key)
         self._setting = setting
         self._attr_icon = icon
+        if setting == "auto_brightness":
+            self._function = "brightness"
 
     @property
     def is_on(self) -> bool:

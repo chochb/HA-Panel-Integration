@@ -33,6 +33,8 @@ class ScreenSetting(ScreenEntity, NumberEntity):
     def __init__(self, hub, dev_id: str, setting: str, key: str, lo: float, hi: float, step: float, unit: str | None, icon: str) -> None:
         super().__init__(hub, dev_id, key)
         self._setting = setting
+        # Anzeigedichte gehört zur App, nicht zum Bildschirm: immer vorhanden
+        self._function = None if setting == "density" else "brightness" if setting in ("min_brightness", "lux_dark", "lux_bright") else "screen"
         self._attr_native_min_value = lo
         self._attr_native_max_value = hi
         self._attr_native_step = step

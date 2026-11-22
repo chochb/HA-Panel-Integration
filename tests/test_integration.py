@@ -897,3 +897,62 @@ async def test_dist_fetch(hass: HomeAssistant, aioclient_mock, tmp_path) -> None
     assert (tmp_path / "hapanel" / "hapanel.apk").read_bytes() == apk2
     with pytest.raises(dist.FetchError):
         await dist.async_fetch(hass, "ftp://x")
+
+
+async def test_login_own_user(hass: HomeAssistant) -> None:
+    """Eigener Display-Benutzer „HA Panel“ (0.29.0, HP-037)."""
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.hapanel import login
+
+    await hass.auth.async_create_user("Besitzer")  # erster Benutzer wird Besitzer – wie in einer echten Installation vorher
+    entry = MockConfigEntry(domain="hapanel", data={})
+    entry.add_to_hass(hass)
+    user = await login.async_user(hass)
+    assert user.name == "HA Panel" and not user.is_admin and user.local_only
+    assert entry.data[login.CONF_USER_ID] == user.id
+    assert (await login.async_user(hass)).id == user.id
+    await hass.auth.async_remove_user(user)
+    again = await login.async_user(hass)
+    assert again.id != user.id and entry.data[login.CONF_USER_ID] == again.id
+
+
+def test_entity_provided() -> None:
+    """Entitäten nur bei Anbieter HA Panel (0.30.0, HP-036)."""
+    from types import SimpleNamespace
+
+    from custom_components.hapanel.entity import provided
+
+    hub = SimpleNamespace(devices={"a": {}, "b": {"providers": {"screen": "hapanel", "brightness": "elevate"}}})
+    assert provided(hub, "a", "screen")          # Anbieter unbekannt: wie bisher anlegen
+    assert provided(hub, "b", None)              # ohne Funktion: immer
+    assert provided(hub, "b", "screen")
+    assert not provided(hub, "b", "brightness")
+    assert not provided(hub, "b", "relay")       # Funktion ohne Eintrag: nicht HA Panel
+
+
+async def test_entities_follow_providers(hass: HomeAssistant, hass_ws_client) -> None:
+    """Bildschirm-Entitäten verschwinden, wenn HA Panel den Bildschirm nicht bereitstellt, und kommen mit gleicher ID wieder."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    reg = er.async_get(hass)
+    device = await hass_ws_client(hass)
+    hw = {"elevate": {"installed": False}, "provides": ["start", "screen"]}
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "pv", "app_version": "1.50", "hardware": hw})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    light = reg.async_get_entity_id("light", "hapanel", "pv_screen")
+    assert light and reg.async_get_entity_id("switch", "hapanel", "pv_screen_saver")
+    # Display meldet: Bildschirm nicht mehr bereitgestellt
+    await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "pv", "hardware": {**hw, "provides": ["start"]}})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("light", "hapanel", "pv_screen") is None
+    assert reg.async_get_entity_id("number", "hapanel", "pv_density")  # Anzeigedichte gehört zur App
+    assert reg.async_get_entity_id("select", "hapanel", "pv_theme")
+    # wieder bereitgestellt: gleiche Entitäts-ID
+    await device.send_json({"id": 3, "type": "hapanel/device/state", "device_id": "pv", "hardware": hw})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("light", "hapanel", "pv_screen") == light

@@ -1,14 +1,17 @@
-"""Zugang je Display (ab 0.18.0): Refresh-Token für den Benutzer „Shelly Elevate“ – wie ha_login der Shelly-Elevate-Integration.
+"""Zugang je Display (ab 0.18.0): Refresh-Token für den gemeinsamen Display-Benutzer.
 
-Alle Displays nutzen den lokalen Benutzer „Shelly Elevate“ (angelegt und verwaltet von shellyelevateintegration, ha_login.py).
+Ab 0.29.0 (HP-037, Entscheidung 22.11.2026): eigener HA-Benutzer „HA Panel“ (normaler Benutzer, nur lokal), von dieser
+Integration angelegt und verwaltet – unabhängig von ShellyElevate, ein Benutzer für alle Displays. Die ID steht in den
+Daten des Konfigurationseintrags (login_user_id); fehlt der Benutzer, wird er neu angelegt. Bis 0.28.x war es der Benutzer
+„Shelly Elevate“ der Shelly-Elevate-Integration; vorhandene Displays wechseln bei der nächsten Anmeldung automatisch
+(async_ensure: Token passt nicht zum Benutzer → neuer Token, Ereignis „set_login“, alter Token widerrufen).
 Je Display gibt es einen Refresh-Token („HA Panel: <Display>“); die App holt sich damit kurzlebige Zugangstoken über
-/auth/token. Die Integration prüft bei jeder Anmeldung, ob der Token noch gilt und zum Benutzer passt, stellt sonst einen
-neuen aus (Ereignis „set_login“) und widerruft den alten. Den Benutzer-Verwalter der Shelly-Elevate-Integration nutzt sie
-intern (keine offizielle Schnittstelle, gekapselt hier).
+/auth/token.
 """
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import inspect
 import logging
@@ -29,14 +32,28 @@ class LoginError(HomeAssistantError):
     """Zugang nicht möglich (z. B. Shelly-Elevate-Integration fehlt)."""
 
 
+USER_NAME = "HA Panel"
+CONF_USER_ID = "login_user_id"
+_USER_LOCK = asyncio.Lock()
+
+
 async def async_user(hass: HomeAssistant) -> Any:
-    """Der gemeinsame Display-Benutzer „Shelly Elevate“ (über den Benutzer-Verwalter der Shelly-Elevate-Integration)."""
-    try:
-        from custom_components.shellyelevateintegration.ha_login import async_get_ha_login_manager  # type: ignore[import-not-found]
-    except ImportError as err:
-        raise LoginError(translation_domain=DOMAIN, translation_key="login_no_elevate") from err
-    manager = await async_get_ha_login_manager(hass)
-    return await manager.async_dedicated_user()
+    """Der gemeinsame Display-Benutzer „HA Panel“ (bei Bedarf angelegt)."""
+    from homeassistant.auth.const import GROUP_ID_USER
+
+    async with _USER_LOCK:
+        entries = hass.config_entries.async_entries(DOMAIN)
+        if not entries:
+            raise LoginError(translation_domain=DOMAIN, translation_key="login_no_entry")
+        entry = entries[0]
+        user_id = entry.data.get(CONF_USER_ID)
+        user = await hass.auth.async_get_user(user_id) if user_id else None
+        if user is not None and user.is_active and not user.system_generated:
+            return user
+        user = await hass.auth.async_create_user(USER_NAME, group_ids=[GROUP_ID_USER], local_only=True)
+        hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_USER_ID: user.id})
+        _LOGGER.info("Display-Benutzer %s angelegt", USER_NAME)
+        return user
 
 
 async def _get(hass: HomeAssistant, token_id: str | None) -> Any:

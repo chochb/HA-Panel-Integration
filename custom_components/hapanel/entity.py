@@ -7,14 +7,14 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import area_registry as ar, device_registry as dr
+from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import elevate
-from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE
+from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, SIGNAL_PROVIDERS
 from .devices import DeviceHub, get_hub
 
 
@@ -23,6 +23,8 @@ class DisplayEntity(Entity):
 
     _attr_has_entity_name = True
     _attr_should_poll = False
+    # Funktion (elevate.FUNCTIONS), zu der die Entität gehört; None = immer vorhanden (HP-036)
+    _function: str | None = None
 
     def __init__(self, hub: DeviceHub, dev_id: str, key: str) -> None:
         self.hub = hub
@@ -72,22 +74,52 @@ class DisplayEntity(Entity):
             self.async_write_ha_state()
 
 
+def provided(hub: DeviceHub, dev_id: str, function: str | None) -> bool:
+    """Gehört die Funktion auf diesem Display zu HA Panel? Ohne bekannte Anbieter (ältere App, noch nie geprüft): ja."""
+    if function is None:
+        return True
+    providers = (hub.devices.get(dev_id) or {}).get("providers")
+    if not isinstance(providers, dict):
+        return True
+    return providers.get(function) == "hapanel"
+
+
 async def async_setup_display_platform(
     hass: HomeAssistant,
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
     factory: Callable[[DeviceHub, str], list[Entity]],
 ) -> None:
-    """Entitäten für bekannte Displays anlegen und für neu angemeldete nachziehen."""
+    """Entitäten für bekannte Displays anlegen und für neu angemeldete nachziehen.
+
+    Ab 0.30.0 (HP-036): nur Entitäten, deren Funktion HA Panel bereitstellt (provided). Ändern sich die Anbieter eines
+    Displays (SIGNAL_PROVIDERS), werden fehlende angelegt und nicht mehr bereitgestellte aus dem Entitätsregister
+    entfernt; beim erneuten Anlegen bleibt die Entitäts-ID (gleiche unique_id).
+    """
     hub = get_hub(hass)
     await hub.async_load()
-    entities: list[Entity] = []
-    for dev_id in hub.devices:
-        entities.extend(factory(hub, dev_id))
-    async_add_entities(entities)
+    domain = getattr(factory, "__module__", "").rsplit(".", 1)[-1]
+    added: set[str] = set()
 
     @callback
-    def _new(dev_id: str) -> None:
-        async_add_entities(factory(hub, dev_id))
+    def _sync(dev_id: str, initial: bool = False) -> None:
+        new: list[Entity] = []
+        reg = er.async_get(hass)
+        for ent in factory(hub, dev_id):
+            uid = ent.unique_id
+            if provided(hub, dev_id, ent._function):
+                if uid not in added:
+                    added.add(uid)
+                    new.append(ent)
+            else:
+                added.discard(uid)
+                entity_id = reg.async_get_entity_id(domain, DOMAIN, uid) if domain else None
+                if entity_id:
+                    reg.async_remove(entity_id)
+        if new:
+            async_add_entities(new)
 
-    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_NEW_DEVICE, _new))
+    for dev_id in list(hub.devices):
+        _sync(dev_id, True)
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_NEW_DEVICE, _sync))
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_PROVIDERS, _sync))

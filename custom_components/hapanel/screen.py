@@ -17,6 +17,8 @@ from .entity import DisplayEntity
 
 
 class ScreenEntity(DisplayEntity):
+    # Funktion für den Anbieter (HP-036): Bildschirm; Helligkeitsautomatik und ihre Eckwerte „brightness“
+    _function = "screen"
     @property
     def _screen(self) -> dict[str, Any]:
         return self.hub.screen.get(self.dev_id) or {}
