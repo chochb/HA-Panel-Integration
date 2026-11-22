@@ -78,6 +78,7 @@ def _elevate(hass: HomeAssistant, device_id: str) -> tuple[Any, Any]:
 
 
 # Rechte für den eigenen Start (App ab 1.39, Autostart.kt). Jeder Schritt einzeln und ohne Abbruch bei Fehlern:
+# - Startbildschirm (ab 0.28.0): HA Panel als HOME-Activity.
 # - „Über anderen Apps einblenden“: ab Android 10 Voraussetzung, damit sich HA Panel aus dem Hintergrund nach vorn holt.
 # - Ausnahme von der Energiesparsteuerung (Doze), wie ShellyElevate.
 # - Unisoc-Displays (X2, Android 8.1): Herstellersperre „autolaunch“ in /data/system/appPowerSaveConfig.xml verwirft die
@@ -92,6 +93,9 @@ _APSC = (
     r'&& [ -s "$T" ] && cat "$T" > "$F"; rm -f "$T"'
 )
 START_RIGHTS: tuple[str, ...] = (
+    # ab 0.28.0 (HP-038, Entscheidung 22.11.2026): HA Panel ist Startbildschirm, mit und ohne ShellyElevate (App ab 1.51
+    # meldet sich als HOME an; ältere Apps: Befehl schlägt fehl, wird übergangen). Rückfall: Jailbreak-Launcher l.l bleibt.
+    f"cmd package set-home-activity {PANEL_PACKAGE}/.MainActivity",
     f"appops set {PANEL_PACKAGE} SYSTEM_ALERT_WINDOW allow",
     f"dumpsys deviceidle whitelist +{PANEL_PACKAGE}",
     f"su 0 sh -c {shlex.quote(_APSC)}",
