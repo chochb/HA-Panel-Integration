@@ -238,6 +238,10 @@
     "elevate_mixed_app": {
       "title": "{display}: ShellyElevate installiert, aber nicht in Home Assistant",
       "description": "Auf dem Display ist die App ShellyElevate installiert, in Home Assistant gibt es dazu aber keinen Eintrag der Integration Shelly Elevate.\n\nEntweder die Integration Shelly Elevate für dieses Display einrichten oder ShellyElevate vom Display entfernen."
+    },
+    "adb_unauthorized": {
+      "title": "{display}: adb-Zugang am Display freigeben",
+      "description": "HA Panel nutzt einen eigenen adb-Zugang zum Display ({host}). Am Display steht die Abfrage „USB-Debugging zulassen?“: **„Immer von diesem Computer zulassen“** ankreuzen und **Zulassen** tippen. Bis dahin installiert HA Panel über den adb-Zugang von ShellyElevate (falls vorhanden). Steht keine Abfrage am Display: Aktion **HA Panel: adb-Zugang freigeben** ausführen – sie fragt erneut."
     }
   },
   "exceptions": {
@@ -300,6 +304,15 @@
     },
     "login_no_entry": {
       "message": "HA Panel ist nicht eingerichtet."
+    },
+    "install_adb_unauthorized": {
+      "message": "{display}: adb-Zugang ist am Display noch nicht freigegeben ({host}) – Abfrage am Display bestätigen."
+    },
+    "install_adb_unreachable": {
+      "message": "{display}: adb nicht erreichbar ({host}, Port 5555)."
+    },
+    "adb_pair_failed": {
+      "message": "adb-Zugang nicht freigegeben: {state}"
     }
   },
   "services": {
@@ -324,6 +337,16 @@
     "fetch_update": {
       "name": "App-Update abrufen",
       "description": "Holt die neueste App-Version von der eingestellten Quelle (Prüfsumme geprüft, Vorversion bleibt erhalten)."
+    },
+    "adb_pair": {
+      "name": "adb-Zugang freigeben",
+      "description": "Verbindet sich mit dem eigenen adb-Schlüssel und wartet bis zu 60 s auf die Freigabe am Display („USB-Debugging zulassen?“ → Immer zulassen).",
+      "fields": {
+        "device_id": {
+          "name": "Display",
+          "description": "Gerät von HA Panel"
+        }
+      }
     }
   },
   "options": {

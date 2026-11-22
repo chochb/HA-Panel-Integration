@@ -238,6 +238,10 @@
     "elevate_mixed_app": {
       "title": "{display}: ShellyElevate installed, but not in Home Assistant",
       "description": "The ShellyElevate app is installed on the display, but Home Assistant has no Shelly Elevate integration entry for it.\n\nEither set up the Shelly Elevate integration for this display or remove ShellyElevate from the display."
+    },
+    "adb_unauthorized": {
+      "title": "{display}: allow adb access on the display",
+      "description": "HA Panel uses its own adb access to the display ({host}). The display shows “Allow USB debugging?”: tick **Always allow from this computer** and tap **Allow**. Until then HA Panel installs via the adb access of ShellyElevate (if present). If no prompt is shown: run the action **HA Panel: allow adb access** – it asks again."
     }
   },
   "exceptions": {
@@ -300,6 +304,15 @@
     },
     "login_no_entry": {
       "message": "HA Panel is not set up."
+    },
+    "install_adb_unauthorized": {
+      "message": "{display}: adb access is not yet allowed on the display ({host}) – confirm the prompt on the display."
+    },
+    "install_adb_unreachable": {
+      "message": "{display}: adb not reachable ({host}, port 5555)."
+    },
+    "adb_pair_failed": {
+      "message": "adb access not allowed: {state}"
     }
   },
   "services": {
@@ -324,6 +337,16 @@
     "fetch_update": {
       "name": "Fetch app update",
       "description": "Fetches the latest app version from the configured source (checksum verified, previous version kept)."
+    },
+    "adb_pair": {
+      "name": "Allow adb access",
+      "description": "Connects with the own adb key and waits up to 60 s for approval on the display (“Allow USB debugging?” → Always allow).",
+      "fields": {
+        "device_id": {
+          "name": "Display",
+          "description": "HA Panel device"
+        }
+      }
     }
   },
   "options": {

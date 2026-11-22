@@ -17,3 +17,11 @@ install:
         boolean:
 
 fetch_update: {}
+
+adb_pair:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: hapanel

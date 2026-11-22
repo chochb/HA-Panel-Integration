@@ -63,10 +63,9 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
         self._info = await installer.async_apk_info(self.hass)
 
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
+        # ab 0.31.0: auch ohne ShellyElevate (eigener adb-Zugang über die IP aus der Anmeldung)
         se = elevate.find_device(self.hass, self.dev)
-        if se is None:
-            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_not_elevate")
-        names: dict[str, str] = {}
+        names: dict[str, Any] = {"host": (self.dev.get("network") or {}).get("ip"), "title": self.device_info.get("name") if self.device_info else None}
         if version and version != self.latest_version:
             # Rückweg: nur die behaltene Vorversion ist installierbar
             prev = await installer.async_apk_info(self.hass, dist.PREV_INFO)
@@ -74,7 +73,7 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
                 raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_version_unknown",
                                          translation_placeholders={"version": version, "available": ", ".join(
                                              v for v in (self.latest_version, (prev or {}).get("version")) if v)})
-            names = {"apk_name": dist.PREV_APK, "info_name": dist.PREV_INFO}
-        await installer.async_install(self.hass, se.id, None, update_only=True, **names)
+            names.update(apk_name=dist.PREV_APK, info_name=dist.PREV_INFO)
+        await installer.async_install(self.hass, se.id if se is not None else None, None, update_only=True, **names)
         # Die App startet neu und meldet sich mit der neuen Version an (Zustand folgt über die Anmeldung)
         self._info = await installer.async_apk_info(self.hass)

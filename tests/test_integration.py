@@ -594,7 +594,7 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
 
     calls = []
 
-    async def fake_install(_hass, device_id, dashboard, update_only=False):
+    async def fake_install(_hass, device_id, dashboard, update_only=False, **_kw):
         calls.append((device_id, dashboard, update_only))
         return {"installed": True}
 
@@ -674,7 +674,7 @@ async def test_onboard(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
 
     calls = []
 
-    async def fake_install(_hass, device_id, dashboard, update_only=False):
+    async def fake_install(_hass, device_id, dashboard, update_only=False, **_kw):
         calls.append((device_id, dashboard, update_only))
         onboard.mark_installed(se.entry_id)
         onboard.async_sync(_hass)
@@ -956,3 +956,34 @@ async def test_entities_follow_providers(hass: HomeAssistant, hass_ws_client) ->
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
     assert reg.async_get_entity_id("light", "hapanel", "pv_screen") == light
+
+
+async def test_adb_channel(hass: HomeAssistant, tmp_path, monkeypatch) -> None:
+    """Eigener adb-Zugang (0.31.0, HP-037): ok → eigener Weg; nicht freigegeben → Reparatur und ShellyElevate; ohne beides Fehler."""
+    import pytest
+    from homeassistant.exceptions import ServiceValidationError
+    from homeassistant.helpers import issue_registry as ir
+
+    from custom_components.hapanel import adb, installer
+
+    hass.config.config_dir = str(tmp_path)
+    state = {"v": "ok"}
+
+    async def check(_hass, host, auth_timeout=1.0):
+        return state["v"]
+
+    monkeypatch.setattr(adb, "async_check", check)
+    se = object()
+    ch = await installer.async_channel(hass, "198.51.100.9", se, "X2")
+    assert isinstance(ch, installer._OwnAdb) and ch.host == "198.51.100.9"
+    state["v"] = "unauthorized"
+    assert await installer.async_channel(hass, "198.51.100.9", se, "X2") is se
+    assert ir.async_get(hass).async_get_issue("hapanel", "adb_unauthorized_198.51.100.9") is not None
+    state["v"] = "ok"
+    await installer.async_channel(hass, "198.51.100.9", se, "X2")
+    assert ir.async_get(hass).async_get_issue("hapanel", "adb_unauthorized_198.51.100.9") is None
+    state["v"] = "unreachable"
+    with pytest.raises(ServiceValidationError):
+        await installer.async_channel(hass, "198.51.100.9", None, "X2")
+    # Schlüssel wird beim ersten Bedarf erzeugt
+    assert (await adb.async_public_key(hass)).startswith("QAAAA")

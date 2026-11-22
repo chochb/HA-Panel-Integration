@@ -23,10 +23,10 @@ from typing import Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import device_registry as dr, issue_registry as ir
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 
-from . import login
+from . import adb as adb_mod, login
 from .const import DOMAIN
 from .elevate import ELEVATE_DOMAIN, PANEL_PACKAGE
 
@@ -73,8 +73,39 @@ def _elevate(hass: HomeAssistant, device_id: str) -> tuple[Any, Any]:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_not_elevate")
     adb = getattr(getattr(entry, "runtime_data", None), "adb", None)
     if adb is None or not hasattr(adb, "async_install_apk"):
-        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_no_adb", translation_placeholders={"display": entry.title})
+        adb = None
     return entry, adb
+
+
+class _OwnAdb:
+    """Eigener adb-Zugang (adb.py) mit derselben Schnittstelle wie der AdbManager von ShellyElevate."""
+
+    def __init__(self, hass: HomeAssistant, host: str) -> None:
+        self.hass, self.host = hass, host
+
+    async def async_shell(self, cmd: str) -> str:
+        return await adb_mod.async_shell(self.hass, self.host, cmd)
+
+    async def async_install_apk(self, apk: bytes) -> None:
+        await adb_mod.async_install_apk(self.hass, self.host, apk)
+
+
+async def async_channel(hass: HomeAssistant, host: str | None, elevate_adb: Any, title: str) -> Any:
+    """adb-Weg (ab 0.31.0, HP-037): eigener Zugang, sonst der von ShellyElevate (Übergang bis zur Freigabe am Display)."""
+    state = await adb_mod.async_check(hass, host) if host else "unreachable"
+    issue_id = f"adb_unauthorized_{host}"
+    if state == "ok":
+        ir.async_delete_issue(hass, DOMAIN, issue_id)
+        return _OwnAdb(hass, host)
+    if state == "unauthorized":
+        # Freigabe-Abfrage steht jetzt am Display: Hinweis als Reparatur
+        ir.async_create_issue(hass, DOMAIN, issue_id, is_fixable=False, is_persistent=False, severity=ir.IssueSeverity.WARNING,
+                              translation_key="adb_unauthorized", translation_placeholders={"display": title, "host": host or "?"})
+    if elevate_adb is not None:
+        _LOGGER.debug("Eigener adb-Zugang zu %s: %s – nutze ShellyElevate", host, state)
+        return elevate_adb
+    raise ServiceValidationError(translation_domain=DOMAIN, translation_key=f"install_adb_{state}",
+                                 translation_placeholders={"display": title, "host": host or "?"})
 
 
 # Rechte für den eigenen Start (App ab 1.39, Autostart.kt). Jeder Schritt einzeln und ohne Abbruch bei Fehlern:
@@ -110,11 +141,17 @@ async def _async_start_rights(adb: Any) -> None:
             _LOGGER.debug("Startrecht nicht gesetzt: %s", cmd.split(" ")[0], exc_info=True)
 
 
-async def async_install(hass: HomeAssistant, device_id: str, dashboard: str | None, update_only: bool = False,
-                        apk_name: str = APK_NAME, info_name: str = INFO_NAME) -> dict[str, Any]:
+async def async_install(hass: HomeAssistant, device_id: str | None, dashboard: str | None, update_only: bool = False,
+                        apk_name: str = APK_NAME, info_name: str = INFO_NAME, host: str | None = None,
+                        title: str | None = None) -> dict[str, Any]:
+    """Installieren (mit ShellyElevate-Gerät) oder nur aktualisieren (auch ohne: host = IP des Displays)."""
     from .devices import get_hub
 
-    entry, adb = _elevate(hass, device_id)
+    entry, se_adb = _elevate(hass, device_id) if device_id else (None, None)
+    if entry is None and not update_only:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_not_elevate")
+    host = host or (getattr(entry, "data", None) or {}).get("host")
+    adb = await async_channel(hass, host, se_adb, title or getattr(entry, "title", None) or host or "?")
     path = apk_path(hass, apk_name)
     apk = await hass.async_add_executor_job(lambda: path.read_bytes() if path.is_file() else None)
     if not apk:

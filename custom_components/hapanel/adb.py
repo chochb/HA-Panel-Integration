@@ -1,0 +1,135 @@
+"""Eigener adb-Zugang der Integration (ab 0.31.0, HP-037, Entscheidung 22.11.2026).
+
+Mit und ohne ShellyElevate: Installation, Update, Rechte und Einstellungen über eine eigene adb-Verbindung (Bibliothek
+adb-shell) zum Display (Port 5555, IP aus der Anmeldung der App bzw. dem ShellyElevate-Eintrag). Der Schlüssel liegt in
+/config/.storage/hapanel_adbkey(.pub) und wird beim ersten Bedarf erzeugt. Ein neuer Schlüssel muss am Display einmal
+bestätigt werden („USB-Debugging zulassen?“ → „Immer zulassen“); bis dahin nutzt der Installer den adb-Zugang der
+Shelly-Elevate-Integration, falls vorhanden (installer.py), und die Reparatur „adb freigeben“ weist darauf hin.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+from pathlib import Path
+import tempfile
+from typing import Any
+
+from homeassistant.core import HomeAssistant
+
+_LOGGER = logging.getLogger(__name__)
+
+KEY_FILE = ".storage/hapanel_adbkey"
+PORT = 5555
+REMOTE_APK = "/data/local/tmp/hapanel.apk"
+_KEY_LOCK = asyncio.Lock()
+
+
+class AdbError(Exception):
+    """adb nicht erreichbar, nicht freigegeben oder Befehl fehlgeschlagen."""
+
+    def __init__(self, reason: str, detail: str = "") -> None:
+        super().__init__(f"{reason}: {detail}" if detail else reason)
+        self.reason = reason  # unreachable | unauthorized | failed
+
+
+async def async_signer(hass: HomeAssistant) -> Any:
+    """Signierer mit dem eigenen Schlüssel (bei Bedarf erzeugt)."""
+    try:
+        from adb_shell.auth.keygen import keygen
+        from adb_shell.auth.sign_pythonrsa import PythonRSASigner
+    except ImportError as err:  # Anforderung aus manifest.json nicht installiert
+        raise AdbError("unreachable", "adb-shell fehlt") from err
+
+    path = hass.config.path(KEY_FILE)
+
+    def _load() -> Any:
+        if not os.path.isfile(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            keygen(path)
+            os.chmod(path, 0o600)
+        with open(path) as f:
+            priv = f.read()
+        with open(path + ".pub") as f:
+            pub = f.read()
+        return PythonRSASigner(pub, priv)
+
+    async with _KEY_LOCK:
+        return await hass.async_add_executor_job(_load)
+
+
+async def async_public_key(hass: HomeAssistant) -> str:
+    """Öffentlicher Schlüssel (für das Vorab-Eintragen per root, z. B. am X2)."""
+    await async_signer(hass)
+    path = hass.config.path(KEY_FILE + ".pub")
+    return await hass.async_add_executor_job(lambda: Path(path).read_text().strip())
+
+
+async def _async_connect(hass: HomeAssistant, host: str, auth_timeout: float) -> Any:
+    try:
+        from adb_shell.adb_device_async import AdbDeviceTcpAsync
+        from adb_shell.exceptions import DeviceAuthError
+    except ImportError as err:
+        raise AdbError("unreachable", "adb-shell fehlt") from err
+
+    signer = await async_signer(hass)  # AdbError, falls adb-shell fehlt
+    device = AdbDeviceTcpAsync(host, PORT, default_transport_timeout_s=10.0)
+    try:
+        ok = await device.connect(rsa_keys=[signer], auth_timeout_s=auth_timeout)
+    except DeviceAuthError as err:
+        await device.close()
+        raise AdbError("unauthorized", str(err)) from err
+    except (OSError, asyncio.TimeoutError) as err:
+        await device.close()
+        raise AdbError("unreachable", str(err) or type(err).__name__) from err
+    except Exception as err:  # noqa: BLE001 – adb-shell wirft je nach Lage verschiedene Fehler
+        await device.close()
+        text = str(err) or type(err).__name__
+        raise AdbError("unauthorized" if "auth" in text.lower() else "unreachable", text) from err
+    if not ok:
+        await device.close()
+        raise AdbError("unauthorized")
+    return device
+
+
+async def async_check(hass: HomeAssistant, host: str, auth_timeout: float = 1.0) -> str:
+    """Zustand des Zugangs: ok | unauthorized | unreachable (mit langem auth_timeout: Freigabe am Display abwarten)."""
+    try:
+        device = await _async_connect(hass, host, auth_timeout)
+    except AdbError as err:
+        return err.reason
+    await device.close()
+    return "ok"
+
+
+async def async_shell(hass: HomeAssistant, host: str, cmd: str, timeout: float = 30.0) -> str:
+    device = await _async_connect(hass, host, 1.0)
+    try:
+        return str(await device.shell(cmd, read_timeout_s=timeout, timeout_s=timeout) or "")
+    except Exception as err:  # noqa: BLE001
+        raise AdbError("failed", str(err) or type(err).__name__) from err
+    finally:
+        await device.close()
+
+
+async def async_install_apk(hass: HomeAssistant, host: str, apk: bytes) -> None:
+    """APK übertragen und installieren (-r ersetzen, -g Rechte, -d Rückweg auf ältere Version)."""
+    fd, tmp = tempfile.mkstemp(suffix=".apk")
+    try:
+        await hass.async_add_executor_job(lambda: (os.write(fd, apk), os.close(fd)))
+        device = await _async_connect(hass, host, 1.0)
+        try:
+            await device.push(tmp, REMOTE_APK, read_timeout_s=120)
+            out = str(await device.shell(f"pm install -r -g -d {REMOTE_APK}", read_timeout_s=180, timeout_s=180) or "")
+            await device.shell(f"rm -f {REMOTE_APK}")
+        except AdbError:
+            raise
+        except Exception as err:  # noqa: BLE001
+            raise AdbError("failed", str(err) or type(err).__name__) from err
+        finally:
+            await device.close()
+        if "Success" not in out:
+            raise AdbError("failed", out.strip()[-300:])
+    finally:
+        await hass.async_add_executor_job(lambda: os.path.exists(tmp) and os.remove(tmp))

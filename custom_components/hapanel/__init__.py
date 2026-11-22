@@ -65,6 +65,32 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
     hass.services.async_register(DOMAIN, "fetch_update", _fetch_update, supports_response=SupportsResponse.OPTIONAL)
 
+    async def _adb_pair(call: ServiceCall) -> ServiceResponse:
+        """Eigenen adb-Zugang am Display freigeben lassen (ab 0.31.0): verbinden und bis zu 60 s auf „Zulassen“ warten."""
+        if call.context.user_id:
+            user = await hass.auth.async_get_user(call.context.user_id)
+            if user is None or not user.is_admin:
+                raise Unauthorized(context=call.context)
+        from homeassistant.helpers import device_registry as dr, issue_registry as ir
+
+        from . import adb
+
+        device = dr.async_get(hass).async_get(call.data["device_id"])
+        dev_id = next((i[1] for i in (device.identifiers if device else ()) if i[0] == DOMAIN), None)
+        hub = get_hub(hass)
+        await hub.async_load()
+        host = ((hub.devices.get(dev_id) or {}).get("network") or {}).get("ip") if dev_id else None
+        if not host:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_no_id")
+        state = await adb.async_check(hass, host, auth_timeout=60.0)
+        if state != "ok":
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="adb_pair_failed", translation_placeholders={"state": state})
+        ir.async_delete_issue(hass, DOMAIN, f"adb_unauthorized_{host}")
+        return {"host": host, "state": state}
+
+    hass.services.async_register(DOMAIN, "adb_pair", _adb_pair, schema=vol.Schema({vol.Required("device_id"): cv.string}),
+                                 supports_response=SupportsResponse.OPTIONAL)
+
     hass.services.async_register(
         DOMAIN, "install", _install,
         schema=vol.Schema({vol.Required("device_id"): cv.string, vol.Optional("dashboard"): cv.string, vol.Optional("update_only", default=False): cv.boolean}),
