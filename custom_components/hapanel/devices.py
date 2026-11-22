@@ -395,7 +395,11 @@ class DeviceHub:
         # Zustand kurz danach neu prüfen (Neustart von adbd dauert einige Sekunden)
         from homeassistant.helpers.event import async_call_later
 
-        async_call_later(self.hass, 15, lambda _now: self.hass.async_create_task(self.async_adb_refresh(dev_id)))
+        @callback
+        def _later(_now: Any) -> None:
+            self.hass.async_create_task(self.async_adb_refresh(dev_id))
+
+        async_call_later(self.hass, 15, _later)
         return ok
 
     async def async_set_adb_wanted(self, dev_id: str, on: bool) -> None:

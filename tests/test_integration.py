@@ -1083,3 +1083,13 @@ async def test_adb_switching(hass: HomeAssistant, monkeypatch) -> None:
     await hub.async_set_adb_wanted("d1", True)
     assert se_calls == [{"device_id": ["se1"], "settings": {"adbWifiEnabled": True}}] and not sent
     assert hub.devices["d1"]["adb_wanted"] is True
+    # Nachprüfung 15 s später (0.33.1: Rückruf im Ereignis-Loop, nicht im Thread)
+    from datetime import timedelta
+
+    from homeassistant.util import dt as dt_util
+    from pytest_homeassistant_custom_component.common import async_fire_time_changed
+
+    hub.adb["d1"]["listening"] = None
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=16))
+    await hass.async_block_till_done()
+    assert hub.adb["d1"]["listening"] is True
