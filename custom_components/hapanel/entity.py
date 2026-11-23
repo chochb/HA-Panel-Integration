@@ -74,13 +74,43 @@ class DisplayEntity(Entity):
             self.async_write_ha_state()
 
 
+class HwEntity(DisplayEntity):
+    """Hardware des Displays ohne ShellyElevate (ab 0.36.0, HP-039/HP-040); Zustand meldet die App per „hw“."""
+
+    @property
+    def _hw(self) -> dict[str, Any]:
+        return self.hub.hw.get(self.dev_id) or {}
+
+    @property
+    def _info(self) -> dict[str, Any]:
+        hw = self.dev.get("hardware")
+        return hw if isinstance(hw, dict) else {}
+
+
+def hw_relays(hub: DeviceHub, dev_id: str) -> int:
+    """Anzahl Relais laut App (hardware.relays)."""
+    hw = (hub.devices.get(dev_id) or {}).get("hardware")
+    return int(hw.get("relays") or 0) if isinstance(hw, dict) else 0
+
+
+def hw_buttons(hub: DeviceHub, dev_id: str) -> list[str]:
+    """Ereignisquellen laut App (hardware.buttons): button_1…button_4, power, input_1."""
+    hw = (hub.devices.get(dev_id) or {}).get("hardware")
+    return [b for b in (hw.get("buttons") or []) if isinstance(b, str)] if isinstance(hw, dict) else []
+
+
+# ab 0.36.0 (HP-039/HP-040): Funktionen, deren Entitäten nur mit ausdrücklichem Anbieter HA Panel entstehen
+# (ältere Apps melden sie nicht; ohne Angaben würden sonst dauerhaft nicht verfügbare Entitäten angelegt)
+STRICT = frozenset({"lux", "proximity", "temperature", "humidity", "relay", "input"})
+
+
 def provided(hub: DeviceHub, dev_id: str, function: str | None) -> bool:
     """Gehört die Funktion auf diesem Display zu HA Panel? Ohne bekannte Anbieter (ältere App, noch nie geprüft): ja."""
     if function is None:
         return True
     providers = (hub.devices.get(dev_id) or {}).get("providers")
     if not isinstance(providers, dict):
-        return True
+        return function not in STRICT
     return providers.get(function) == "hapanel"
 
 

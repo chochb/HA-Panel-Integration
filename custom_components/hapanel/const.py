@@ -15,9 +15,11 @@ DATA_DEVICES = f"{DOMAIN}_devices"
 DEVICES_STORAGE_KEY = f"{DOMAIN}.devices"
 
 # Displays als HA-Geräte
-PLATFORMS = ["binary_sensor", "button", "light", "number", "select", "sensor", "switch", "update"]
+PLATFORMS = ["binary_sensor", "button", "event", "light", "number", "select", "sensor", "switch", "update"]
 SIGNAL_NEW_DEVICE = f"{DOMAIN}_new_device"
 SIGNAL_DEVICE_UPDATE = f"{DOMAIN}_device_update"
 # ab 0.30.0: Anbieter je Funktion eines Displays geändert (Entitäten anlegen/entfernen, HP-036)
 SIGNAL_PROVIDERS = f"{DOMAIN}_providers"
+# ab 0.36.0: Tastendruck eines Displays (dev_id, Quelle, Druckart; HP-040)
+SIGNAL_HW_EVENT = f"{DOMAIN}_hw_event"
 DATA_CHECKER = f"{DOMAIN}_checker"

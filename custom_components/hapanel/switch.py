@@ -18,14 +18,53 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN
 from .devices import DeviceError
-from .entity import DisplayEntity, async_setup_display_platform
+from .entity import DisplayEntity, HwEntity, async_setup_display_platform, hw_relays
 from .screen import ScreenEntity
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
                                        lambda hub, dev_id: [NightSwitch(hub, dev_id), HeaderSwitch(hub, dev_id), AdbSwitch(hub, dev_id)]
-                                       + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES])
+                                       + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES]
+                                       + [Relay(hub, dev_id, i) for i in range(hw_relays(hub, dev_id))])
+
+
+class Relay(HwEntity, SwitchEntity):
+    """Relais des Displays (ab 0.36.0, HP-040), nur wenn HA Panel Anbieter ist (HP-036)."""
+
+    _function = "relay"
+    _attr_icon = "mdi:electric-switch"
+
+    def __init__(self, hub, dev_id: str, index: int) -> None:
+        super().__init__(hub, dev_id, f"relay_{index + 1}")
+        self._index = index
+        self._attr_translation_key = "relay"
+        self._attr_translation_placeholders = {"n": str(index + 1)}
+
+    @property
+    def available(self) -> bool:
+        relays = self._hw.get("relays") or []
+        return self.dev_id in self.hub.online and len(relays) > self._index and relays[self._index] is not None
+
+    @property
+    def is_on(self) -> bool | None:
+        relays = self._hw.get("relays") or []
+        return bool(relays[self._index]) if len(relays) > self._index and relays[self._index] is not None else None
+
+    async def _set(self, on: bool) -> None:
+        try:
+            await self.hub.async_set_relay(self.dev_id, self._index, on)
+        except (LookupError, TimeoutError) as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key=err.key if isinstance(err, DeviceError) else "device_timeout" if isinstance(err, TimeoutError) else "device_unknown",
+            ) from err
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._set(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._set(False)
 
 
 # (Einstellung der App, Schlüssel, Symbol) – Bildschirmschoner einschalten = Übernahme „screen“ von ShellyElevate

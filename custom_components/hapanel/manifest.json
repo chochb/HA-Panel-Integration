@@ -20,5 +20,5 @@
     "adb-shell[async]==0.4.4"
   ],
   "single_config_entry": true,
-  "version": "0.35.0"
+  "version": "0.36.0"
 }

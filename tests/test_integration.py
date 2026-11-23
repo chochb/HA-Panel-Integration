@@ -1320,3 +1320,69 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
     with pytest.raises(vol.Invalid):
         await hass.services.async_call(DOMAIN, "install", {"dashboard": "x"}, blocking=True, return_response=True)
     assert installer.START_RIGHTS[-1] == "setprop persist.adb.tcp.port 5555"
+
+
+async def test_hw_entities(hass: HomeAssistant, hass_ws_client) -> None:
+    """Sensoren, Relais, Tasten ohne ShellyElevate (0.36.0, HP-039/HP-040)."""
+    import asyncio
+
+    from homeassistant.helpers import entity_registry as er
+
+    from custom_components.hapanel.entity import provided
+
+    # ohne Anbieterangaben (ältere App): keine Hardware-Entitäten
+    from types import SimpleNamespace
+    assert not provided(SimpleNamespace(devices={"a": {}}), "a", "relay")
+
+    await _setup(hass)
+    reg = er.async_get(hass)
+    device = await hass_ws_client(hass)
+    hw = {"elevate": {"installed": False}, "provides": ["start", "lux", "proximity", "temperature", "humidity", "relay", "input"],
+          "model": "Pegasus", "relays": 2, "buttons": ["input_1"]}
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "hw", "app_version": "1.57", "hardware": hw})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    ids = {k: reg.async_get_entity_id(d, "hapanel", f"hw_{k}") for d, k in (
+        ("sensor", "illuminance"), ("sensor", "temperature"), ("sensor", "humidity"), ("binary_sensor", "proximity"),
+        ("binary_sensor", "input_1"), ("switch", "relay_1"), ("switch", "relay_2"), ("event", "press_input_1"))}
+    assert all(ids.values()), ids
+    await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "hw",
+                            "hw": {"lux": 12.5, "proximity": True, "temperature": 21.3, "humidity": 45, "relays": [False, True], "inputs": [False]}})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert hass.states.get(ids["temperature"]).state == "21.3"
+    assert hass.states.get(ids["proximity"]).state == "on"
+    assert hass.states.get(ids["relay_2"]).state == "on" and hass.states.get(ids["relay_1"]).state == "off"
+    assert hass.states.get(ids["input_1"]).state == "off"
+
+    # Relais schalten: Auftrag set_relay ans Display, Ergebnis ok
+    task = hass.async_create_task(hass.services.async_call("switch", "turn_on", {"entity_id": ids["relay_1"]}, blocking=True))
+    for _ in range(20):
+        msg = await device.receive_json()
+        if msg.get("event", {}).get("type") == "set_relay":
+            break
+    ev = msg["event"]
+    assert ev["relay"] == 0 and ev["on"] is True
+    await device.send_json({"id": 3, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+    await asyncio.wait_for(task, 5)
+    assert hass.states.get(ids["relay_1"]).state == "on"
+
+    # Tastendruck
+    await device.send_json({"id": 4, "type": "hapanel/device/event", "device_id": "hw", "source": "input_1", "press": "double"})
+    for _ in range(20):
+        msg = await device.receive_json()
+        if msg.get("id") == 4:
+            break
+    assert msg["success"]
+    await hass.async_block_till_done()
+    assert hass.states.get(ids["press_input_1"]).attributes["event_type"] == "double"
+
+    # ShellyElevate übernimmt nicht mehr bereitgestellte Funktion: Relais-Entitäten verschwinden
+    await device.send_json({"id": 5, "type": "hapanel/device/state", "device_id": "hw", "hardware": {**hw, "provides": ["start", "lux"]}})
+    for _ in range(20):
+        msg = await device.receive_json()
+        if msg.get("id") == 5:
+            break
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "hw_relay_1") is None
+    assert reg.async_get_entity_id("sensor", "hapanel", "hw_illuminance")

@@ -46,11 +46,26 @@
       },
       "loadavg": {
         "name": "Systemlast"
+      },
+      "illuminance": {
+        "name": "Beleuchtungsstärke"
+      },
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "humidity": {
+        "name": "Luftfeuchtigkeit"
       }
     },
     "binary_sensor": {
       "connected": {
         "name": "Verbunden"
+      },
+      "proximity": {
+        "name": "Näherung"
+      },
+      "input": {
+        "name": "Eingang {n}"
       }
     },
     "switch": {
@@ -74,6 +89,9 @@
       },
       "adb": {
         "name": "adb"
+      },
+      "relay": {
+        "name": "Relais {n}"
       }
     },
     "light": {
@@ -112,6 +130,47 @@
     "update": {
       "app_update": {
         "name": "App"
+      }
+    },
+    "event": {
+      "press_button": {
+        "name": "Taste {n}",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Kurz gedrückt",
+              "double": "Doppelt gedrückt",
+              "triple": "Dreifach gedrückt",
+              "long": "Lang gedrückt"
+            }
+          }
+        }
+      },
+      "press_power": {
+        "name": "Ein/Aus-Taste",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Kurz gedrückt",
+              "double": "Doppelt gedrückt",
+              "triple": "Dreifach gedrückt",
+              "long": "Lang gedrückt"
+            }
+          }
+        }
+      },
+      "press_input": {
+        "name": "Eingang {n} Druck",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Kurz gedrückt",
+              "double": "Doppelt gedrückt",
+              "triple": "Dreifach gedrückt",
+              "long": "Lang gedrückt"
+            }
+          }
+        }
       }
     }
   },
@@ -357,6 +416,9 @@
     },
     "adb_switch_failed": {
       "message": "Das Display hat adb nicht umgeschaltet"
+    },
+    "relay_failed": {
+      "message": "Relais konnte nicht geschaltet werden"
     }
   },
   "services": {

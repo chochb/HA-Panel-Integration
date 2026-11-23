@@ -22,7 +22,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .const import DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, STORAGE_VERSION
+from .const import DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE, STORAGE_VERSION
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -68,6 +68,8 @@ class DeviceHub:
         self.stats: dict[str, dict[str, Any]] = {}
         # Bildschirm-Zustand, wie ihn die App meldet (nur im Speicher)
         self.screen: dict[str, dict[str, Any]] = {}
+        # Hardware ohne ShellyElevate (ab 0.36.0, HP-039/HP-040): {lux, proximity, temperature, humidity, relays, inputs}
+        self.hw: dict[str, dict[str, Any]] = {}
         # adb am Display (ab 0.32.0, HP-047): Zustand von der App {enabled, control}, gehaltene Displays (Installation),
         # letzter Auftrag (gegen Pendeln)
         self.adb: dict[str, dict[str, Any]] = {}
@@ -340,6 +342,26 @@ class DeviceHub:
             return
         await self.async_request(dev_id, {"type": "set_screen", **changes}, timeout=10)
 
+    async def async_set_relay(self, dev_id: str, relay: int, on: bool) -> None:
+        """Relais des Displays schalten (ab 0.36.0, HP-040; relay ab 0). Zustand meldet die App danach per „hw“."""
+        if dev_id not in self.online:
+            raise DeviceError("device_offline", "Display is not connected")
+        res = await self.async_request(dev_id, {"type": "set_relay", "relay": relay, "on": on}, timeout=10)
+        if not res.get("ok"):
+            raise DeviceError("relay_failed", "Relay could not be switched")
+        relays = list((self.hw.get(dev_id) or {}).get("relays") or [])
+        if 0 <= relay < len(relays):
+            relays[relay] = on
+            self.hw.setdefault(dev_id, {})["relays"] = relays
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
+    def device_event(self, dev_id: str, user_id: str | None, source: str, press: str) -> None:
+        """Tastendruck vom Display (ab 0.36.0, HP-040) an die Ereignis-Entitäten weitergeben."""
+        dev = self.devices.get(dev_id)
+        if dev is None or dev_id not in self.online or (dev.get("user_id") and user_id != dev.get("user_id")):
+            raise DeviceError("device_unknown", "Unknown display")
+        async_dispatcher_send(self.hass, SIGNAL_HW_EVENT, dev_id, source, press)
+
     # --- adb am Display (ab 0.32.0, HP-047; ab 0.33.0 Weg je Betriebsart) ---
     # Mit ShellyElevate schaltet dessen Einstellung „ADB über WLAN“ (adbWifiEnabled): ShellyElevate setzt dabei die
     # Port-Eigenschaften und hat einen eigenen Wächter, der adb sonst wieder einschaltet bzw. nach einem Ausschalten
@@ -514,7 +536,11 @@ class DeviceHub:
         changed = False
         stats = state.pop("stats", None)
         screen = state.pop("screen", None)
+        hw = state.pop("hw", None)
         adb = state.pop("adb", None)
+        if isinstance(hw, dict):
+            self.hw[dev_id] = {**(self.hw.get(dev_id) or {}), **hw}
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if isinstance(adb, dict):
             # App meldet die Einstellung adb_enabled und ob sie schalten darf; Port prüft die Integration selbst
             st = self.adb.setdefault(dev_id, {})
@@ -539,6 +565,7 @@ class DeviceHub:
             self.online.pop(dev_id)
             self.stats.pop(dev_id, None)
             self.screen.pop(dev_id, None)
+            self.hw.pop(dev_id, None)
             self.adb.pop(dev_id, None)
             if dev_id in self.devices:
                 self.devices[dev_id]["last_seen"] = dt_util.utcnow().isoformat()

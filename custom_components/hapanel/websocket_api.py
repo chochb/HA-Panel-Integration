@@ -24,7 +24,7 @@ from .const import DOMAIN
 def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
-        ws_device_subscribe, ws_device_result, ws_device_state,
+        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event,
         ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets,
     ):
         websocket_api.async_register_command(hass, handler)
@@ -72,6 +72,8 @@ def _device_error(connection: websocket_api.ActiveConnection, msg_id: int, err: 
         # ab App 1.50: {elevate: {installed, version}, provides: [...]} – Betriebsart und Anbieter je Funktion (elevate.mode)
         vol.Optional("hardware"): dict,
         vol.Optional("adb"): dict,
+        # ab App 1.57 (HP-039/HP-040): Sensoren, Relais, Eingang
+        vol.Optional("hw"): dict,
     }
 )
 @websocket_api.async_response
@@ -182,6 +184,8 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         # ab App 1.50: ShellyElevate installiert/entfernt
         vol.Optional("hardware"): dict,
         vol.Optional("adb"): dict,
+        # ab App 1.57 (HP-039/HP-040): Sensoren, Relais, Eingang
+        vol.Optional("hw"): dict,
     }
 )
 @websocket_api.async_response
@@ -192,7 +196,26 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
                                                theme=msg.get("theme"),
                                                stats=msg.get("stats"), screen=msg.get("screen"),
                                                takes_over=msg.get("takes_over"), hardware=msg.get("hardware"),
-                                               adb=msg.get("adb"))
+                                               adb=msg.get("adb"), hw=msg.get("hw"))
+    except LookupError as err:
+        _device_error(connection, msg["id"], err)
+        return
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/event",
+        vol.Required("device_id"): str,
+        vol.Required("source"): str,
+        vol.Required("press"): vol.In(["short", "double", "triple", "long"]),
+    }
+)
+@callback
+def ws_device_event(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Tastendruck am Display (ab App 1.57, HP-040): Taste 1–4, Ein/Aus, Eingang."""
+    try:
+        get_hub(hass).device_event(msg["device_id"], connection.user.id if connection.user else None, msg["source"], msg["press"])
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return

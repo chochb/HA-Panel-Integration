@@ -8,11 +8,54 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .entity import DisplayEntity, async_setup_display_platform
+from .entity import DisplayEntity, HwEntity, async_setup_display_platform, hw_buttons
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Connected(hub, dev_id)])
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Connected(hub, dev_id), Proximity(hub, dev_id)]
+                                       + [Input(hub, dev_id, 0)] * ("input_1" in hw_buttons(hub, dev_id)))
+
+
+class Proximity(HwEntity, BinarySensorEntity):
+    """Näherung am Display (ab 0.36.0, HP-039)."""
+
+    _attr_device_class = BinarySensorDeviceClass.OCCUPANCY
+    _function = "proximity"
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "proximity")
+
+    @property
+    def available(self) -> bool:
+        return self.dev_id in self.hub.online and self._hw.get("proximity") is not None
+
+    @property
+    def is_on(self) -> bool | None:
+        v = self._hw.get("proximity")
+        return None if v is None else bool(v)
+
+
+class Input(HwEntity, BinarySensorEntity):
+    """Eingang (SW-Klemme) des Displays: geschlossen = an (ab 0.36.0, HP-040)."""
+
+    _function = "input"
+    _attr_icon = "mdi:electric-switch"
+
+    def __init__(self, hub, dev_id: str, index: int) -> None:
+        super().__init__(hub, dev_id, f"input_{index + 1}")
+        self._index = index
+        self._attr_translation_key = "input"
+        self._attr_translation_placeholders = {"n": str(index + 1)}
+
+    @property
+    def available(self) -> bool:
+        inputs = self._hw.get("inputs") or []
+        return self.dev_id in self.hub.online and len(inputs) > self._index and inputs[self._index] is not None
+
+    @property
+    def is_on(self) -> bool | None:
+        inputs = self._hw.get("inputs") or []
+        return bool(inputs[self._index]) if len(inputs) > self._index and inputs[self._index] is not None else None
 
 
 class Connected(DisplayEntity, BinarySensorEntity):

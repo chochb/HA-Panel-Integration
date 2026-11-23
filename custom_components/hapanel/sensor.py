@@ -3,18 +3,49 @@
 from __future__ import annotations
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfInformation
+from homeassistant.const import LIGHT_LUX, PERCENTAGE, EntityCategory, UnitOfInformation, UnitOfTemperature
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .checker import get_checker
 from .issues import problem_entries
-from .entity import DisplayEntity, async_setup_display_platform
+from .entity import DisplayEntity, HwEntity, async_setup_display_platform
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Problems(hub, dev_id)] + [Stat(hub, dev_id, *d) for d in STATS])
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Problems(hub, dev_id)] + [Stat(hub, dev_id, *d) for d in STATS]
+                                       + [HwSensor(hub, dev_id, *d) for d in HW_SENSORS])
+
+
+# ab 0.36.0 (HP-039): (Wert in „hw“, Funktion, Geräteklasse, Einheit, Nachkommastellen)
+HW_SENSORS = (
+    ("lux", "lux", SensorDeviceClass.ILLUMINANCE, LIGHT_LUX, 0),
+    ("temperature", "temperature", SensorDeviceClass.TEMPERATURE, UnitOfTemperature.CELSIUS, 1),
+    ("humidity", "humidity", SensorDeviceClass.HUMIDITY, PERCENTAGE, 0),
+)
+
+
+class HwSensor(HwEntity, SensorEntity):
+    """Sensor des Displays (Lux, Temperatur, Feuchte), nur wenn HA Panel Anbieter ist (HP-036)."""
+
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, hub, dev_id: str, key: str, function: str, device_class, unit: str, precision: int) -> None:
+        super().__init__(hub, dev_id, "illuminance" if key == "lux" else key)
+        self._key = key
+        self._function = function
+        self._attr_device_class = device_class
+        self._attr_native_unit_of_measurement = unit
+        self._attr_suggested_display_precision = precision
+
+    @property
+    def available(self) -> bool:
+        return self.dev_id in self.hub.online and self._hw.get(self._key) is not None
+
+    @property
+    def native_value(self):
+        return self._hw.get(self._key)
 
 
 # (Schlüssel, Einheit, Symbol, Attribute) – Werte meldet die App ab 0.92 alle 60 s per device/state „stats“

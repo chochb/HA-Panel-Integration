@@ -46,11 +46,26 @@
       },
       "loadavg": {
         "name": "System load"
+      },
+      "illuminance": {
+        "name": "Illuminance"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "humidity": {
+        "name": "Humidity"
       }
     },
     "binary_sensor": {
       "connected": {
         "name": "Connected"
+      },
+      "proximity": {
+        "name": "Proximity"
+      },
+      "input": {
+        "name": "Input {n}"
       }
     },
     "switch": {
@@ -74,6 +89,9 @@
       },
       "adb": {
         "name": "adb"
+      },
+      "relay": {
+        "name": "Relay {n}"
       }
     },
     "light": {
@@ -112,6 +130,47 @@
     "update": {
       "app_update": {
         "name": "App"
+      }
+    },
+    "event": {
+      "press_button": {
+        "name": "Button {n}",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Short press",
+              "double": "Double press",
+              "triple": "Triple press",
+              "long": "Long press"
+            }
+          }
+        }
+      },
+      "press_power": {
+        "name": "Power button",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Short press",
+              "double": "Double press",
+              "triple": "Triple press",
+              "long": "Long press"
+            }
+          }
+        }
+      },
+      "press_input": {
+        "name": "Input {n} press",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Short press",
+              "double": "Double press",
+              "triple": "Triple press",
+              "long": "Long press"
+            }
+          }
+        }
       }
     }
   },
@@ -357,6 +416,9 @@
     },
     "adb_switch_failed": {
       "message": "Display did not switch adb"
+    },
+    "relay_failed": {
+      "message": "Relay could not be switched"
     }
   },
   "services": {
