@@ -854,6 +854,11 @@ def test_elevate_mode() -> None:
     r = mode({"hardware": hw(False, ["start", "audio"])}, "not_found")
     assert r["mode"] == "standalone" and r["providers"]["start"] == "hapanel"
     assert r["providers"]["audio"] is None and r["providers"]["relay"] is None
+    # 0.36.1: Hardware bleibt bei ShellyElevate, solange es läuft; eigenständig liefert HA Panel
+    r = mode({"hardware": hw(True, ["start", "relay", "lux"])}, "ok")
+    assert r["providers"]["relay"] == "elevate" and r["providers"]["lux"] == "elevate" and r["providers"]["start"] == "hapanel"
+    r = mode({"hardware": hw(False, ["relay", "lux"])}, "not_found")
+    assert r["providers"]["relay"] == "hapanel" and r["providers"]["lux"] == "hapanel"
     assert mode({"hardware": hw(False)}, "ok") == {**mode({"hardware": hw(False)}, "ok"), "mode": "mixed", "mode_detail": "entry_without_app"}
     assert mode({"hardware": hw(True)}, "not_found")["mode_detail"] == "app_without_entry"
     # ältere App ohne hardware: Eintrag entscheidet, takes_over zählt als bereitgestellt

@@ -107,6 +107,9 @@ def find_device(hass: HomeAssistant, dev: dict[str, Any]) -> dr.DeviceEntry | No
 FUNCTIONS: tuple[str, ...] = ("start", "screen", "brightness", "lux", "proximity", "temperature", "humidity",
                               "relay", "input", "climate", "gesture", "ble", "audio", "voice")
 ELEVATE_ONLY = frozenset({"audio", "voice"})
+# ab 0.36.1 (Maintainer 23.11.2026): Hardware-Funktionen behält ShellyElevate, solange es läuft – HA Panel liefert sie nur
+# eigenständig, damit keine doppelten Entitäten entstehen. Start, Bildschirm, Helligkeit übernimmt HA Panel weiterhin.
+ELEVATE_FIRST = frozenset({"lux", "proximity", "temperature", "humidity", "relay", "input", "climate", "gesture", "ble"})
 
 
 def mode(dev: dict[str, Any], status: str) -> dict[str, Any]:
@@ -126,7 +129,8 @@ def mode(dev: dict[str, Any], status: str) -> dict[str, Any]:
     provides = set((hw or {}).get("provides") or []) | set(dev.get("takes_over") or [])
     elevate_on = m == "elevate" or (m == "mixed" and app)
     providers = {
-        f: "hapanel" if f in provides and f not in ELEVATE_ONLY else ("elevate" if elevate_on else None)
+        f: "elevate" if elevate_on and f in ELEVATE_FIRST
+        else "hapanel" if f in provides and f not in ELEVATE_ONLY else ("elevate" if elevate_on else None)
         for f in FUNCTIONS
     }
     return {"mode": m, "mode_detail": detail, "providers": providers}
