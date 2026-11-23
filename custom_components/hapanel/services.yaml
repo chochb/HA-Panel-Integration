@@ -1,10 +1,20 @@
 install:
   fields:
     device_id:
-      required: true
+      required: false
       selector:
         device:
           integration: shellyelevateintegration
+    host:
+      required: false
+      example: 192.0.2.120
+      selector:
+        text:
+    name:
+      required: false
+      example: Wall Display Arbeitszimmer
+      selector:
+        text:
     dashboard:
       required: false
       example: db-arbeitszimmer

@@ -27,6 +27,10 @@ async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[s
         return ApprovalFixFlow(issue_id, (data or {}).get("device_id", ""))
     if issue_id.startswith("elevate_"):
         return ElevateFixFlow(issue_id, (data or {}).get("device_id", ""))
+    if issue_id.startswith("setup_shelly_"):
+        from .setup_flow import StandaloneFixFlow
+
+        return StandaloneFixFlow(issue_id, (data or {}).get("shelly_entry_id", ""))
     if issue_id.startswith("setup_"):
         return SetupFixFlow(issue_id, (data or {}).get("entry_id", ""))
     return DashboardFixFlow(issue_id, (data or {}).get("url_path", ""), (data or {}).get("device_id"))

@@ -8,6 +8,10 @@ nicht gewünschte Displays ignorieren). Der Dialog:
 2. Dashboard wählen (Vorschlag: Dashboard mit dem Namen des Bereichs)
 3. Installieren wie hapanel.install: APK, ShellyElevate auf „HA Panel anzeigen“, Zugang und Schlüssel
 Nach der Installation ruht die Meldung eine Stunde (SETUP_TTL); meldet sich die App an, entfällt sie.
+
+Ab 0.35.0 (HP-038) auch ohne ShellyElevate: Wall Displays der HA-Integration „shelly“ (Kandidaten) ohne HA Panel und ohne
+ShellyElevate-Eintrag bekommen die Reparatur „HA Panel einrichten (ohne ShellyElevate)“ (setup_flow.py); weitere Displays
+per IP über die Optionen der Integration.
 """
 
 from __future__ import annotations
@@ -25,6 +29,8 @@ from .devices import SETUP_TTL
 from .elevate import ELEVATE_DOMAIN, _mac
 
 ISSUE_PREFIX = "setup_"
+SHELLY_PREFIX = "setup_shelly_"
+SHELLY_DOMAIN = "shelly"
 OPT_ADB = "adb"
 _RECENT: dict[str, float] = {}  # ShellyElevate-Eintrag -> Zeitpunkt der Installation
 
@@ -56,12 +62,51 @@ def area_name(hass: HomeAssistant, entry: ConfigEntry) -> str | None:
 
 def has_panel(hub: Any, entry: ConfigEntry) -> bool:
     mac = dr.format_mac(entry.data.get("mac") or "") if entry.data.get("mac") else ""
-    host = entry.data.get("host")
+    return has_panel_at(hub, entry.data.get("host"), mac)
+
+
+def has_panel_at(hub: Any, host: str | None, mac: str = "") -> bool:
+    """Gibt es ein HA-Panel-Gerät mit dieser IP bzw. MAC?"""
     for dev in hub.devices.values():
         net = dev.get("network") or {}
         if (mac and _mac(net) == mac) or (host and net.get("ip") == host):
             return True
     return False
+
+
+def _is_wall_display(device: dr.DeviceEntry) -> bool:
+    text = f"{device.model or ''} {getattr(device, 'model_id', None) or ''}".lower()
+    return "wall display" in text or "sawd" in text
+
+
+def _dev_mac(device: dr.DeviceEntry) -> str:
+    return next((dr.format_mac(v) for k, v in device.connections if k == dr.CONNECTION_NETWORK_MAC), "")
+
+
+def candidates(hass: HomeAssistant) -> list[dict[str, Any]]:
+    """Wall Displays der Integration „shelly“ ohne ShellyElevate-Eintrag (Kandidaten für HA Panel ohne ShellyElevate).
+
+    Je Kandidat: entry_id, host, mac, title, area. Displays mit ShellyElevate laufen über die Reparatur „HA Panel einrichten“.
+    """
+    se_hosts = {e.data.get("host") for e in displays(hass)}
+    se_macs = {dr.format_mac(e.data["mac"]) for e in displays(hass) if e.data.get("mac")}
+    reg, areas = dr.async_get(hass), ar.async_get(hass)
+    out: list[dict[str, Any]] = []
+    for entry in hass.config_entries.async_entries(SHELLY_DOMAIN):
+        host = entry.data.get("host")
+        if entry.disabled_by or not host or host in se_hosts:
+            continue
+        dev = next((d for d in dr.async_entries_for_config_entry(reg, entry.entry_id) if _is_wall_display(d)), None)
+        if dev is None:
+            continue
+        mac = _dev_mac(dev)
+        if mac and mac in se_macs:
+            continue
+        area = areas.async_get_area(dev.area_id) if dev.area_id else None
+        name = dev.name_by_user or dev.name or entry.title
+        out.append({"entry_id": entry.entry_id, "host": host, "mac": mac, "area": area.name if area else None,
+                    "title": f"{name} ({area.name})" if area and area.name not in name else name})
+    return out
 
 
 def adb_of(entry: ConfigEntry | None) -> Any:
@@ -91,6 +136,20 @@ def async_sync(hass: HomeAssistant) -> None:
             translation_key="setup_display",
             translation_placeholders={"display": display_title(hass, entry), "ip": entry.data.get("host") or "?"},
             data={"entry_id": entry.entry_id},
+        )
+    # ohne ShellyElevate (ab 0.35.0, HP-038)
+    for cand in candidates(hass):
+        if has_panel_at(hub, cand["host"], cand["mac"]):
+            continue
+        if any(time.monotonic() - _RECENT.get(k, -1e9) < SETUP_TTL for k in (cand["entry_id"], cand["host"])):
+            continue
+        iid = f"{SHELLY_PREFIX}{cand['entry_id']}"
+        wanted.add(iid)
+        ir.async_create_issue(
+            hass, DOMAIN, iid, is_fixable=True, is_persistent=False, severity=ir.IssueSeverity.WARNING,
+            translation_key="setup_standalone",
+            translation_placeholders={"display": cand["title"], "ip": cand["host"]},
+            data={"shelly_entry_id": cand["entry_id"]},
         )
     for domain, iid in list(ir.async_get(hass).issues):
         if domain == DOMAIN and iid.startswith(ISSUE_PREFIX) and iid not in wanted:

@@ -37,14 +37,16 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     websocket_api.async_register(hass)
 
     async def _install(call: ServiceCall) -> ServiceResponse:
-        """HA Panel auf einem Shelly-Elevate-Display installieren bzw. aktualisieren (nur Admin)."""
+        """HA Panel auf einem Display installieren bzw. aktualisieren, mit ShellyElevate oder per IP (nur Admin)."""
         if call.context.user_id:
             user = await hass.auth.async_get_user(call.context.user_id)
             if user is None or not user.is_admin:
                 raise Unauthorized(context=call.context)
         from . import installer
 
-        return await installer.async_install(hass, call.data["device_id"], call.data.get("dashboard"), call.data.get("update_only", False))
+        # ab 0.35.0 (HP-038): ohne ShellyElevate host (IP) statt device_id
+        return await installer.async_install(hass, call.data.get("device_id"), call.data.get("dashboard"), call.data.get("update_only", False),
+                                             host=call.data.get("host"), title=call.data.get("name"))
 
     async def _fetch_update(call: ServiceCall) -> ServiceResponse:
         """Neue App-Version sofort von der eingestellten Quelle holen (ab 0.27.0)."""
@@ -97,7 +99,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
     hass.services.async_register(
         DOMAIN, "install", _install,
-        schema=vol.Schema({vol.Required("device_id"): cv.string, vol.Optional("dashboard"): cv.string, vol.Optional("update_only", default=False): cv.boolean}),
+        schema=vol.All(vol.Schema({vol.Optional("device_id"): cv.string, vol.Optional("host"): cv.string, vol.Optional("name"): cv.string,
+                                   vol.Optional("dashboard"): cv.string, vol.Optional("update_only", default=False): cv.boolean}),
+                       cv.has_at_least_one_key("device_id", "host")),
         supports_response=SupportsResponse.OPTIONAL,
     )
     return True
@@ -150,6 +154,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     @callback
     def _entry_changed(_change: ConfigEntryChange, changed: ConfigEntry) -> None:
+        if changed.domain == onboard.SHELLY_DOMAIN:
+            _onboard()  # Kandidaten ohne ShellyElevate (ab 0.35.0, HP-038)
         if changed.domain == elevate.ELEVATE_DOMAIN:
             _onboard()
             # ShellyElevate hinzugefügt/entfernt: Betriebsart und Anbieter gleich neu bestimmen (HP-036)

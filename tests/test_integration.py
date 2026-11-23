@@ -1179,3 +1179,144 @@ async def test_adb_external_change(hass: HomeAssistant, monkeypatch) -> None:
     # Schalter aus: sofort angezeigt
     await hub.async_set_adb_wanted("d2", False)
     assert hub.adb["d2"]["listening"] is False and port["open"] is False
+
+
+async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
+    """HP-038 (0.35.0): ohne ShellyElevate – Kandidat aus „shelly“ als Reparatur, Einrichtung per Optionen und Aktion mit IP."""
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from homeassistant.helpers import area_registry as ar, device_registry as dr, issue_registry as ir
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.hapanel import adb as adb_mod, installer, login, onboard, setup_flow
+
+    entry = await _setup(hass)
+    user = await hass.auth.async_create_user("HA Panel", local_only=True)
+
+    async def _user(_hass):
+        return user
+
+    monkeypatch.setattr(login, "async_user", _user)
+    hass.config.internal_url = "http://192.0.2.13:8123"
+    apk_dir = Path(hass.config.path("hapanel"))
+    apk_dir.mkdir(parents=True, exist_ok=True)
+    (apk_dir / "hapanel.apk").write_bytes(b"APK")
+    (apk_dir / "hapanel.json").unlink(missing_ok=True)
+
+    calls: dict = {"apk": [], "shell": []}
+
+    async def _check(_hass, host, auth_timeout=1.0):
+        return "ok"
+
+    async def _port(host, timeout=5.0):
+        return True
+
+    async def _shell(_hass, host, cmd, timeout=30.0):
+        calls["shell"].append((host, cmd))
+        return ""
+
+    async def _apk(_hass, host, data):
+        calls["apk"].append(host)
+
+    monkeypatch.setattr(adb_mod, "async_check", _check)
+    monkeypatch.setattr(adb_mod, "async_port_open", _port)
+    monkeypatch.setattr(adb_mod, "async_shell", _shell)
+    monkeypatch.setattr(adb_mod, "async_install_apk", _apk)
+    monkeypatch.setattr(setup_flow, "lovelace_dashboards",
+                        lambda _h: {"db-buero": SimpleNamespace(config={"title": "Büro"}), "db-kueche": SimpleNamespace(config={"title": "Küche"})})
+
+    # Kandidat: Wall Display der Integration „shelly“ ohne ShellyElevate → Reparatur
+    area = ar.async_get(hass).async_create("Büro")
+    sh = MockConfigEntry(domain="shelly", title="Wall Display Büro", data={"host": "192.0.2.121"})
+    sh.add_to_hass(hass)
+    dr.async_get(hass).async_get_or_create(config_entry_id=sh.entry_id, identifiers={("shelly", "wd1")}, name="Wall Display",
+                                           model="Wall Display X2", connections={(dr.CONNECTION_NETWORK_MAC, "aa:bb:cc:dd:ee:01")})
+    dev = next(iter(dr.async_entries_for_config_entry(dr.async_get(hass), sh.entry_id)))
+    dr.async_get(hass).async_update_device(dev.id, area_id=area.id)
+    # anderes Shelly-Gerät (kein Wall Display) zählt nicht
+    other = MockConfigEntry(domain="shelly", title="Plug", data={"host": "192.0.2.50"})
+    other.add_to_hass(hass)
+    dr.async_get(hass).async_get_or_create(config_entry_id=other.entry_id, identifiers={("shelly", "plug")}, model="Plus Plug S")
+    assert [c["host"] for c in onboard.candidates(hass)] == ["192.0.2.121"]
+    onboard.async_sync(hass)
+    iid = f"setup_shelly_{sh.entry_id}"
+    assert ir.async_get(hass).async_get_issue(DOMAIN, iid) is not None
+
+    # Reparatur durchlaufen: adb ok → Freigabe → Dashboard (Vorschlag Bereich) → Installation
+    from custom_components.hapanel.repairs import async_create_fix_flow
+
+    flow = await async_create_fix_flow(hass, iid, {"shelly_entry_id": sh.entry_id})
+    flow.hass, flow.flow_id, flow.handler = hass, "f1", DOMAIN
+    res = await flow.async_step_init()
+    if res["type"] == "progress":
+        assert res["step_id"] == "pair"
+        await flow._pair_task
+        res = await flow.async_step_pair()
+    assert res["type"] == "progress_done" and res["step_id"] == "dashboard"
+    res = await flow.async_step_dashboard()
+    assert res["type"] == "form" and res["data_schema"]({})["dashboard"] == "db-buero"
+    res = await flow.async_step_dashboard({"dashboard": "db-buero"})
+    if res["type"] == "progress":
+        await flow._task
+        res = await flow.async_step_install()
+    assert res["step_id"] == "done" and flow._error is None
+    res = await flow.async_step_done()
+    assert res["type"] == "create_entry" and ir.async_get(hass).async_get_issue(DOMAIN, iid) is None
+    cmds = [c for h, c in calls["shell"] if h == "192.0.2.121"]
+    assert calls["apk"] == ["192.0.2.121"] and "setprop persist.adb.tcp.port 5555" in cmds
+    assert any(c.startswith("cmd package set-home-activity") for c in cmds)
+    assert cmds[-1].startswith("am start -n io.github.chochb.hapanel/.MainActivity") and "--es dashboard db-buero" in cmds[-1]
+    # nach der Installation ruht die Meldung
+    onboard.async_sync(hass)
+    assert ir.async_get(hass).async_get_issue(DOMAIN, iid) is None
+
+    # Optionen: Menü, Display per IP; ungültige IP, Port zu → Anleitung, dann ok
+    res = await hass.config_entries.options.async_init(entry.entry_id)
+    assert res["type"] == "menu" and set(res["menu_options"]) == {"source", "add_display"}
+    res = await hass.config_entries.options.async_configure(res["flow_id"], {"next_step_id": "add_display"})
+    assert res["step_id"] == "add_display"
+    res = await hass.config_entries.options.async_configure(res["flow_id"], {"host": "kein-ip"})
+    assert res["errors"] == {"host": "invalid_host"}
+    open_ = {"v": False}
+
+    async def _port2(host, timeout=5.0):
+        return open_["v"]
+
+    monkeypatch.setattr(adb_mod, "async_port_open", _port2)
+    res = await hass.config_entries.options.async_configure(res["flow_id"], {"host": "192.0.2.130", "name": "Wall Display Küche"})
+    assert res["step_id"] == "adb" and not res["errors"]
+    res = await hass.config_entries.options.async_configure(res["flow_id"], {})
+    assert res["step_id"] == "adb" and res["errors"] == {"base": "unreachable"}
+    open_["v"] = True
+    res = await hass.config_entries.options.async_configure(res["flow_id"], {})
+    await hass.async_block_till_done()
+    res = await hass.config_entries.options.async_configure(res["flow_id"])
+    assert res["step_id"] == "dashboard" and res["data_schema"]({})["dashboard"] == "db-kueche"
+    res = await hass.config_entries.options.async_configure(res["flow_id"], {"dashboard": "db-kueche"})
+    await hass.async_block_till_done()
+    res = await hass.config_entries.options.async_configure(res["flow_id"])
+    assert res["type"] == "create_entry"
+    assert calls["apk"][-1] == "192.0.2.130"
+
+    # Optionen „Quelle“ (Abruf ausgeschaltet)
+    from custom_components.hapanel import dist
+
+    async def _no_fetch(_hass, _source):
+        return {}
+
+    monkeypatch.setattr(dist, "async_fetch", _no_fetch)
+    res = await hass.config_entries.options.async_init(entry.entry_id)
+    res = await hass.config_entries.options.async_configure(res["flow_id"], {"next_step_id": "source"})
+    res = await hass.config_entries.options.async_configure(res["flow_id"], {"apk_source": " http://x/dist "})
+    assert res["type"] == "create_entry" and entry.options["apk_source"] == "http://x/dist"
+
+    # Aktion mit IP statt Gerät
+    res = await hass.services.async_call(DOMAIN, "install", {"host": "192.0.2.140", "name": "X2i", "dashboard": "db-kueche"},
+                                         blocking=True, return_response=True)
+    assert res["mode"] == "standalone" and res["adb"] == "own" and calls["apk"][-1] == "192.0.2.140"
+    import voluptuous as vol
+
+    with pytest.raises(vol.Invalid):
+        await hass.services.async_call(DOMAIN, "install", {"dashboard": "x"}, blocking=True, return_response=True)
+    assert installer.START_RIGHTS[-1] == "setprop persist.adb.tcp.port 5555"

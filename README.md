@@ -10,8 +10,11 @@ Companion integration for **HA Panel**, a native Android dashboard app for wall 
 - The assigned dashboard is checked against the capabilities the app reports. Findings appear
   as repairs; fixable ones can be replaced or removed there (a backup is stored first).
 - New displays are approved through a repair; each display gets its own key.
-- Service `hapanel.install` installs or updates the app on a display via the Shelly Elevate
-  integration (APK from `/config/hapanel/hapanel.apk`).
+- Service `hapanel.install` installs or updates the app on a display via adb, with the Shelly
+  Elevate integration (device) or without it (IP address), APK from `/config/hapanel/hapanel.apk`.
+- New displays: repair “Set up HA Panel” for ShellyElevate displays; without ShellyElevate a
+  repair for wall displays of the Shelly integration, or *Configure › Set up display without
+  ShellyElevate* (IP address, adb guide, approval on the display, dashboard, install).
 - Icons from custom icon sets (`ios:`, `phu:` …) are resolved by a small script in an admin's
   browser and served to the app.
 

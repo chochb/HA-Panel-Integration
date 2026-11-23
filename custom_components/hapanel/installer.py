@@ -10,6 +10,8 @@ offizielle Schnittstelle (geplant: PR „install_apk“ upstream). Ablauf:
    ersten Anmeldung mit diesem Schlüssel zu (devices.DeviceHub.add_setup / authorize, gilt 1 Stunde)
 4. App per adb einrichten: URL, Dashboard, Refresh-Token, Client-ID, Schlüssel
 Nur „update“: nur Schritt 1; Zugang, Schlüssel und Einstellungen bleiben.
+Ab 0.35.0 (HP-038) auch ohne ShellyElevate: host (IP) und title statt device_id; Schritt 2 entfällt, HA Panel ist dann
+Startbildschirm (START_RIGHTS) und schaltet adb selbst (HP-047).
 """
 
 from __future__ import annotations
@@ -162,6 +164,9 @@ START_RIGHTS: tuple[str, ...] = (
     f"pm grant {PANEL_PACKAGE} android.permission.WRITE_SECURE_SETTINGS",
     f"dumpsys deviceidle whitelist +{PANEL_PACKAGE}",
     f"su 0 sh -c {shlex.quote(_APSC)}",
+    # ab 0.35.0 (HP-038): Netzwerk-adb bleibt über Neustart auf 5555 (ohne ShellyElevate setzt es sonst niemand; geht ohne
+    # root, Befund XL 22.11.2026). Ob adb lauscht, schaltet weiter adb_enabled (HP-047).
+    "setprop persist.adb.tcp.port 5555",
 )
 
 
@@ -180,10 +185,11 @@ async def async_install(hass: HomeAssistant, device_id: str | None, dashboard: s
     from .devices import get_hub
 
     entry, se_adb = _elevate(hass, device_id) if device_id else (None, None)
-    if entry is None and not update_only:
+    if entry is None and not host:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_not_elevate")
     host = host or (getattr(entry, "data", None) or {}).get("host")
-    adb = await async_channel(hass, host, se_adb, title or getattr(entry, "title", None) or host or "?")
+    title = title or getattr(entry, "title", None) or host
+    adb = await async_channel(hass, host, se_adb, title or "?")
     path = apk_path(hass, apk_name)
     apk = await hass.async_add_executor_job(lambda: path.read_bytes() if path.is_file() else None)
     if not apk:
@@ -216,12 +222,13 @@ async def async_install(hass: HomeAssistant, device_id: str | None, dashboard: s
     except NoURLAvailableError as err:
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_no_url") from err
 
-    await hass.services.async_call(
-        ELEVATE_DOMAIN, "set_settings",
-        {"device_id": [device_id], "settings": {"displayModule": "app", "app.package": PANEL_PACKAGE, "app.keepInFront": True, "liteMode": False}},
-        blocking=True,
-    )
-    refresh, token_id = await login.async_issue_new(hass, entry.title)
+    if entry is not None:
+        await hass.services.async_call(
+            ELEVATE_DOMAIN, "set_settings",
+            {"device_id": [device_id], "settings": {"displayModule": "app", "app.package": PANEL_PACKAGE, "app.keepInFront": True, "liteMode": False}},
+            blocking=True,
+        )
+    refresh, token_id = await login.async_issue_new(hass, title)
     key = hub.add_setup(token_id, url_path)
     cmd = " ".join([
         f"am start -n {PANEL_PACKAGE}/.MainActivity",
@@ -235,6 +242,6 @@ async def async_install(hass: HomeAssistant, device_id: str | None, dashboard: s
     # Meldung „HA Panel einrichten“ ruht, bis sich die App anmeldet (onboard.py)
     from . import onboard
 
-    onboard.mark_installed(entry.entry_id)
+    onboard.mark_installed(entry.entry_id if entry is not None else host)
     onboard.async_sync(hass)
-    return {"installed": True, "dashboard": url_path, "url": base, "adb": channel}
+    return {"installed": True, "dashboard": url_path, "url": base, "adb": channel, "mode": "elevate" if entry is not None else "standalone"}
