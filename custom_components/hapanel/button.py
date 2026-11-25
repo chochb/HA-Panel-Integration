@@ -1,4 +1,4 @@
-"""Tasten „Bildschirm aufwecken“, „Bildschirm in Ruhezustand“ (Namen wie bei ShellyElevate) und „Ignorierte Befunde zurücksetzen“."""
+"""Tasten „Bildschirm aufwecken“, „Bildschirm in Ruhezustand“ und „Ignorierte Befunde zurücksetzen“."""
 
 from __future__ import annotations
 

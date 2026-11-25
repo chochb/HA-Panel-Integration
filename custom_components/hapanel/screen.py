@@ -1,4 +1,4 @@
-"""Bildschirm des Displays (Übernahme „screen“ von ShellyElevate): gemeinsame Basis der Entitäten.
+"""Bildschirm des Displays (Funktion „screen“): gemeinsame Basis der Entitäten.
 
 Zustand meldet die App per device/state „screen“ ({available, enabled, on, brightness, delay, wake_proximity,
 wake_touch, keep_awake}); Befehle gehen als Auftrag set_screen. Nicht verfügbar, solange die App keinen

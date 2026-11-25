@@ -1,12 +1,7 @@
 install:
   fields:
-    device_id:
-      required: false
-      selector:
-        device:
-          integration: shellyelevateintegration
     host:
-      required: false
+      required: true
       example: 192.0.2.120
       selector:
         text:

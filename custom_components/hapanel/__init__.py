@@ -8,7 +8,6 @@ Fähigkeiten der App geprüft; Befunde stehen als Reparaturen in HA.
 from __future__ import annotations
 
 import logging
-from datetime import timedelta
 from typing import Any
 
 from homeassistant.config_entries import SIGNAL_CONFIG_ENTRY_CHANGED, ConfigEntry, ConfigEntryChange
@@ -18,12 +17,13 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError,
 import voluptuous as vol
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.typing import ConfigType
 
 from . import icons, websocket_api
 from .checker import get_checker
-from . import elevate
+from . import providers as providers_mod
 from .const import DOMAIN, PLATFORMS, SIGNAL_DEVICE_UPDATE, SIGNAL_PROVIDERS
 from .devices import get_hub
 
@@ -37,16 +37,15 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     websocket_api.async_register(hass)
 
     async def _install(call: ServiceCall) -> ServiceResponse:
-        """HA Panel auf einem Display installieren bzw. aktualisieren, mit ShellyElevate oder per IP (nur Admin)."""
+        """HA Panel auf einem Display per IP installieren bzw. aktualisieren (nur Admin)."""
         if call.context.user_id:
             user = await hass.auth.async_get_user(call.context.user_id)
             if user is None or not user.is_admin:
                 raise Unauthorized(context=call.context)
         from . import installer
 
-        # ab 0.35.0 (HP-038): ohne ShellyElevate host (IP) statt device_id
-        return await installer.async_install(hass, call.data.get("device_id"), call.data.get("dashboard"), call.data.get("update_only", False),
-                                             host=call.data.get("host"), title=call.data.get("name"))
+        return await installer.async_install(hass, call.data["host"], call.data.get("dashboard"), call.data.get("update_only", False),
+                                             title=call.data.get("name"))
 
     async def _fetch_update(call: ServiceCall) -> ServiceResponse:
         """Neue App-Version sofort von der eingestellten Quelle holen (ab 0.27.0)."""
@@ -99,9 +98,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
     hass.services.async_register(
         DOMAIN, "install", _install,
-        schema=vol.All(vol.Schema({vol.Optional("device_id"): cv.string, vol.Optional("host"): cv.string, vol.Optional("name"): cv.string,
-                                   vol.Optional("dashboard"): cv.string, vol.Optional("update_only", default=False): cv.boolean}),
-                       cv.has_at_least_one_key("device_id", "host")),
+        schema=vol.Schema({vol.Required("host"): cv.string, vol.Optional("name"): cv.string,
+                           vol.Optional("dashboard"): cv.string, vol.Optional("update_only", default=False): cv.boolean}),
         supports_response=SupportsResponse.OPTIONAL,
     )
     return True
@@ -122,29 +120,26 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     checker.async_start()
     hub = get_hub(hass)
 
+    # ab 0.38.0 stand-alone: Meldungen aus der Zeit mit ShellyElevate entfernen
+    for domain, iid in list(ir.async_get(hass).issues):
+        if domain == DOMAIN and iid.startswith(("elevate_", "adb_fallback_")):
+            ir.async_delete_issue(hass, DOMAIN, iid)
+
     @callback
-    def _elevate(dev_id: str) -> None:
-        """ShellyElevate-Gegenprüfung; Anlass: Anmeldung oder Messwerte (minütlich, solange verbunden)."""
+    def _providers(dev_id: str) -> None:
+        """Anbieter je Funktion (HP-036) aus den Angaben der App; Anlass: Anmeldung oder Zustandsmeldung."""
         dev = hub.devices.get(dev_id)
-        if dev is None or dev_id not in hub.online:
-            return
-        result = elevate.check(hass, dev)
-        # Anbieter je Funktion merken (HP-036): nur hier, also nur mit verbundenem Display – kein Flattern beim HA-Start
-        providers = result.get("providers")
-        # Ohne Angaben der App (vor 1.50) bleibt es bei „unbekannt“ – alle Entitäten wie bisher
-        if isinstance(providers, dict) and isinstance(dev.get("hardware"), dict) and dev.get("providers") != providers:
-            dev["providers"] = providers
+        if dev is None or dev_id not in hub.online or not isinstance(dev.get("hardware"), dict):
+            return  # ohne Angaben der App (vor 1.50) bleibt es bei „unbekannt“
+        result = providers_mod.providers(dev)
+        if dev.get("providers") != result:
+            dev["providers"] = result
             hub._save()
             async_dispatcher_send(hass, SIGNAL_PROVIDERS, dev_id)
-        if hub.elevate.get(dev_id) != result:
-            hub.elevate[dev_id] = result
-            elevate.async_sync(hass, dev_id, dev, result)
-            # Verbindungs-Sensor zeigt das Ergebnis als Attribut (zweiter Durchlauf ändert nichts mehr)
-            async_dispatcher_send(hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
-    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _elevate))
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _providers))
 
-    # Neue Displays (onboard.py): ShellyElevate-Displays ohne HA Panel als Reparatur „HA Panel einrichten“
+    # Neue Displays (onboard.py): Wall Displays der Integration „shelly“ ohne HA Panel als Reparatur „HA Panel einrichten“
     from . import onboard
 
     @callback
@@ -155,12 +150,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     @callback
     def _entry_changed(_change: ConfigEntryChange, changed: ConfigEntry) -> None:
         if changed.domain == onboard.SHELLY_DOMAIN:
-            _onboard()  # Kandidaten ohne ShellyElevate (ab 0.35.0, HP-038)
-        if changed.domain == elevate.ELEVATE_DOMAIN:
             _onboard()
-            # ShellyElevate hinzugefügt/entfernt: Betriebsart und Anbieter gleich neu bestimmen (HP-036)
-            for dev_id in list(hub.online):
-                _elevate(dev_id)
 
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _onboard))
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_CONFIG_ENTRY_CHANGED, _entry_changed))
@@ -183,11 +173,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(async_track_time_interval(hass, _fetch, dist.INTERVAL))
 
-    # adb-Rückfall mit ShellyElevate (ab 0.34.0): alle 5 min prüfen
-    async def _adb_fallback(_now: Any = None) -> None:
-        await hub.async_adb_fallback()
-
-    entry.async_on_unload(async_track_time_interval(hass, _adb_fallback, timedelta(minutes=5)))
     entry.async_on_unload(entry.add_update_listener(lambda h, e: _fetch()))
 
     if hass.state is CoreState.running:

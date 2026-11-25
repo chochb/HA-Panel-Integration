@@ -81,16 +81,6 @@
   "theme_pattern": "{vars}: {msg}",
   "theme_unparsed": "Wert von „{var}“ kann das Display nicht lesen ({value}) – es nimmt den Standard",
   "theme_unused": "{n} Variablen des Themes wirken auf diesem Display nicht (von der App nicht gelesen): {vars}",
-  "se_displayModule": "Anzeige",
-  "se_app.package": "Angezeigte App",
-  "se_app.keepInFront": "App zurückholen, wenn sie schließt",
-  "se_liteMode": "Lite-Modus",
-  "se_screenSaver": "Bildschirmschoner",
-  "se_automaticBrightness": "Automatische Helligkeit",
-  "se_nightModeEnabled": "Nachtmodus",
-  "se_on": "an",
-  "se_off": "aus",
   "style_outside": "Stil ({src}) teils außerhalb des Stil-Standards – das Display übernimmt das nicht: {items}",
-  "style_nested": "card_mod mit verschachtelten Pfaden ({paths}) – liegt außerhalb des Stil-Standards, das Display übernimmt das nicht",
-  "se_adbWifiEnabled": "ADB über WLAN"
+  "style_nested": "card_mod mit verschachtelten Pfaden ({paths}) – liegt außerhalb des Stil-Standards, das Display übernimmt das nicht"
 }

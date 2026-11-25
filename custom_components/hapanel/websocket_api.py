@@ -62,14 +62,14 @@ def _device_error(connection: websocket_api.ActiveConnection, msg_id: int, err: 
         vol.Optional("capabilities"): dict,
         # ab App 0.27: Theme-Stand aus dem Profil des Display-Benutzers {theme, mode, effective, dark}
         vol.Optional("theme"): dict,
-        # ab App 0.95: {ip, mac} für die Zuordnung zu ShellyElevate; Funktionen, die die App selbst übernimmt
+        # ab App 0.95: {ip, mac} (adb, Kandidaten); Funktionen, die die App selbst übernimmt
         vol.Optional("network"): {vol.Optional("ip"): str, vol.Optional("mac"): str},
         vol.Optional("takes_over"): [str],
         # ab App 1.04: Schlüssel des Displays ("" = noch keiner); fehlt das Feld, ist die App älter (approval.py)
         vol.Optional("key"): str,
         # ab App 1.05: Zugangsart {type: refresh|token, client_id} – die Integration stellt den Refresh-Token aus (login.py)
         vol.Optional("login"): dict,
-        # ab App 1.50: {elevate: {installed, version}, provides: [...]} – Betriebsart und Anbieter je Funktion (elevate.mode)
+        # ab App 1.50: {provides: [...], …} – Anbieter je Funktion (providers.py)
         vol.Optional("hardware"): dict,
         vol.Optional("adb"): dict,
         # ab App 1.57 (HP-039/HP-040): Sensoren, Relais, Eingang
@@ -135,7 +135,7 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     # Grundtheme (ab 0.23.0, App ab 1.22); immer mitgeben, "" = nicht gewählt (App setzt einen gespeicherten Wert zurück)
     result["theme"] = dev.get("base_theme") or ""
     connection.send_result(msg_id, result)
-    # Zugang prüfen bzw. neu ausstellen (Benutzer „Shelly Elevate“), nicht blockierend
+    # Zugang prüfen bzw. neu ausstellen (Benutzer „HA Panel“), nicht blockierend
     if "login" in msg:
         from . import login as login_mod
         from .devices import display_name
@@ -181,7 +181,7 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         # ab App 0.98: Bildschirm-Zustand und geänderte Übernahmen
         vol.Optional("screen"): dict,
         vol.Optional("takes_over"): [str],
-        # ab App 1.50: ShellyElevate installiert/entfernt
+        # ab App 1.50: Hardware-Angaben (provides, …)
         vol.Optional("hardware"): dict,
         vol.Optional("adb"): dict,
         # ab App 1.57 (HP-039/HP-040): Sensoren, Relais, Eingang

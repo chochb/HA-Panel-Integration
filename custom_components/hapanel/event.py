@@ -1,7 +1,7 @@
 """Tasten und Eingang des Displays als Ereignis-Entitäten (ab 0.36.0, HP-040).
 
-Die App liest die Tasten aus /dev/input und meldet je Druck Quelle und Art (device/event); Druckarten wie
-ShellyElevate: short, double, triple, long. Quellen laut App (hardware.buttons): button_1…button_4, power, input_1.
+Die App liest die Tasten aus /dev/input und meldet je Druck Quelle und Art (device/event); Druckarten:
+short, double, triple, long. Quellen laut App (hardware.buttons): button_1…button_4, power, input_1.
 """
 
 from __future__ import annotations

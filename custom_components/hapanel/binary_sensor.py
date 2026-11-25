@@ -79,9 +79,6 @@ class Connected(DisplayEntity, BinarySensorEntity):
             "resolution": f"{d.get('width')}x{d.get('height')}",
             "density": d.get("density"),
             "ip": (d.get("network") or {}).get("ip"),
-            "shellyelevate": (self.hub.elevate.get(self.dev_id) or {}).get("status"),
-            "shellyelevate_device": (self.hub.elevate.get(self.dev_id) or {}).get("entry"),
-            # ab 0.26.0: Betriebsart (elevate | standalone | mixed) und Anbieter je Funktion (hapanel | elevate | None)
-            "mode": (self.hub.elevate.get(self.dev_id) or {}).get("mode"),
-            "providers": (self.hub.elevate.get(self.dev_id) or {}).get("providers"),
+            # ab 0.26.0: Anbieter je Funktion (hapanel | None)
+            "providers": d.get("providers"),
         }

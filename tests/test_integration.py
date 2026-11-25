@@ -145,7 +145,7 @@ async def test_login_issue(hass: HomeAssistant, hass_ws_client, monkeypatch) -> 
     from custom_components.hapanel.devices import get_hub
 
     await _setup(hass)
-    user = await hass.auth.async_create_user("Shelly Elevate", group_ids=["system-users"], local_only=True)
+    user = await hass.auth.async_create_user("HA Panel", group_ids=["system-users"], local_only=True)
 
     async def _user(_hass):
         return user
@@ -188,22 +188,18 @@ async def test_login_issue(hass: HomeAssistant, hass_ws_client, monkeypatch) -> 
 
 
 async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
-    """hapanel.install: APK über den adb-Zugang der Shelly-Elevate-Integration, ShellyElevate einstellen, Einrichtung per adb."""
+    """hapanel.install: APK über den eigenen adb-Zugang (IP), Rechte, Einrichtung per adb."""
     from custom_components.hapanel import devices as _devices
 
     monkeypatch.undo()  # echte Freigabe (die autouse-Attrappe würde jede Anmeldung durchlassen)
     monkeypatch.setattr(_devices.DeviceHub, "authorize", _REAL_AUTHORIZE)
     from pathlib import Path
-    from types import SimpleNamespace
-
-    from homeassistant.helpers import device_registry as dr
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
 
     from custom_components.hapanel import installer, login
     from custom_components.hapanel.devices import get_hub
 
     await _setup(hass)
-    user = await hass.auth.async_create_user("Shelly Elevate", group_ids=["system-users"], local_only=True)
+    user = await hass.auth.async_create_user("HA Panel", group_ids=["system-users"], local_only=True)
 
     async def _user(_hass):
         return user
@@ -214,7 +210,7 @@ async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     apk.mkdir(parents=True, exist_ok=True)
     (apk / "hapanel.apk").write_bytes(b"APK")
 
-    calls: dict = {"apk": None, "shell": [], "settings": None}
+    calls: dict = {"apk": None, "shell": []}
 
     class Adb:
         async def async_install_apk(self, data, progress=None):
@@ -224,21 +220,16 @@ async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
             calls["shell"].append(command)
             return "a1b2c3d4e5f60718\n" if "android_id" in command else ""
 
-    se = MockConfigEntry(domain="shellyelevateintegration", title="Wall Display X2", data={"host": "192.0.2.120"})
-    se.add_to_hass(hass)
-    se.runtime_data = SimpleNamespace(adb=Adb())
-    se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2")})
+    async def channel(_hass, host, title):
+        assert host == "192.0.2.120"
+        return Adb()
 
-    async def set_settings(call):
-        calls["settings"] = dict(call.data)
+    monkeypatch.setattr(installer, "async_channel", channel)
 
-    hass.services.async_register("shellyelevateintegration", "set_settings", set_settings)
-
-    res = await hass.services.async_call("hapanel", "install", {"device_id": se_dev.id, "dashboard": "db-arbeitszimmer"},
+    res = await hass.services.async_call("hapanel", "install", {"host": "192.0.2.120", "dashboard": "db-arbeitszimmer"},
                                          blocking=True, return_response=True)
-    assert res["dashboard"] == "db-arbeitszimmer" and "display_id" not in res
+    assert res["dashboard"] == "db-arbeitszimmer" and "display_id" not in res and "mode" not in res
     assert calls["apk"] == b"APK"
-    assert calls["settings"]["settings"] == {"displayModule": "app", "app.package": "io.github.chochb.hapanel", "app.keepInFront": True, "liteMode": False}
     # ab 0.24.0: Rechte für den eigenen Start der App (Einblenden, Doze, Unisoc-Startsperre)
     assert "appops set io.github.chochb.hapanel SYSTEM_ALERT_WINDOW allow" in calls["shell"]
     assert "dumpsys deviceidle whitelist +io.github.chochb.hapanel" in calls["shell"]
@@ -265,16 +256,15 @@ async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
 
     # nur aktualisieren: APK und Start-Rechte (ab 0.24.0), kein Start, keine Einstellungen
     calls["shell"].clear()
-    res = await hass.services.async_call("hapanel", "install", {"device_id": se_dev.id, "update_only": True}, blocking=True, return_response=True)
-    assert res == {"installed": True, "updated_only": True, "adb": "elevate"} and calls["shell"] == list(installer.START_RIGHTS)
+    res = await hass.services.async_call("hapanel", "install", {"host": "192.0.2.120", "update_only": True}, blocking=True, return_response=True)
+    assert res == {"installed": True, "updated_only": True, "adb": "own"} and calls["shell"] == list(installer.START_RIGHTS)
 
-    # kein Shelly-Elevate-Gerät
+    # ohne IP: Aufruf ungültig (ab 0.38.0 nur noch per IP)
     import pytest as _pt
-    from homeassistant.exceptions import ServiceValidationError
+    import voluptuous as _vol
 
-    other = dr.async_get(hass).async_get_or_create(config_entry_id=(await _first_entry(hass)).entry_id, identifiers={("x", "y")})
-    with _pt.raises(ServiceValidationError):
-        await hass.services.async_call("hapanel", "install", {"device_id": other.id}, blocking=True, return_response=True)
+    with _pt.raises(_vol.Invalid):
+        await hass.services.async_call("hapanel", "install", {"device_id": "x"}, blocking=True, return_response=True)
 
 
 async def _first_entry(hass):
@@ -367,36 +357,6 @@ async def test_stats(hass: HomeAssistant, hass_ws_client) -> None:
     assert hass.states.get(load).state == "unavailable"
 
 
-async def test_elevate_check(hass: HomeAssistant, hass_ws_client) -> None:
-    """ShellyElevate-Gegenprüfung (ohne Anzeigemodul, alte Regel): Zuordnung über IP, Konflikte als Reparatur, Auflösung nach Korrektur."""
-    from types import SimpleNamespace
-
-    from homeassistant.helpers import issue_registry as ir
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
-
-    await _setup(hass)
-    se = MockConfigEntry(domain="shellyelevateintegration", title="X2 Arbeitszimmer", data={"host": "192.0.2.120"})
-    se.add_to_hass(hass)
-    se.runtime_data = SimpleNamespace(settings={"liteMode": False, "screenSaver": True, "automaticBrightness": False, "publishSwipeEvents": True})
-    device = await hass_ws_client(hass)
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.95",
-                            "network": {"ip": "192.0.2.120", "mac": "02:00:00:00:00:00"}, "takes_over": ["screen", "gestures"]})
-    await device.receive_json()
-    await hass.async_block_till_done()
-    issues = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_az_")]
-    assert len(issues) == 1
-    ph = ir.async_get(hass).issues[("hapanel", issues[0])].translation_placeholders
-    # liteMode immer, screenSaver wegen „screen“; Gesten ohne Regel → publishSwipeEvents bleibt unbeanstandet
-    assert ph["count"] == "2" and "liteMode" in ph["settings"] and "screenSaver" in ph["settings"] and "publishSwipeEvents" not in ph["settings"]
-    se.runtime_data.settings.update({"liteMode": True, "screenSaver": False})
-    await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "az", "stats": {"ram": 40}})
-    await device.receive_json()
-    await hass.async_block_till_done()
-    assert not [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_")]
-    ent = next(e for e in hass.states.async_entity_ids("binary_sensor"))
-    assert hass.states.get(ent).attributes["shellyelevate"] == "ok"
-
-
 async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
     """Bildschirm: Zustand aus der App, Licht/Taste/Schalter als Auftrag set_screen, Einstellungen gespeichert."""
     from homeassistant.helpers import entity_registry as er
@@ -441,126 +401,22 @@ async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
     assert (await device2.receive_json())["result"]["screen"] == {"enabled": True, "brightness": 120, "auto_brightness": False}
 
 
-async def test_elevate_start_app(hass: HomeAssistant, hass_ws_client) -> None:
-    """Start: ShellyElevate mit Anzeigemodul soll HA Panel starten (displayModule=app, Paket, Lite-Modus aus)."""
-    from types import SimpleNamespace
-
-    from homeassistant.helpers import device_registry as dr
-    from homeassistant.helpers import issue_registry as ir
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
-
-    from custom_components.hapanel import elevate
-
-    await _setup(hass)
-    se = MockConfigEntry(domain="shellyelevateintegration", title="X2", data={"host": "192.0.2.120"})
-    se.add_to_hass(hass)
-    # Paket nie gesetzt (fehlt), Lite-Modus an, Web-Dashboard gewählt
-    se.runtime_data = SimpleNamespace(settings={"displayModule": "webview", "app.keepInFront": True, "liteMode": True, "screenSaver": True})
-    se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2")},
-                                                    connections={(dr.CONNECTION_NETWORK_MAC, "02:00:00:53:e0:a7")})
-    calls = []
-
-    async def set_settings(call):
-        calls.append(dict(call.data))
-        se.runtime_data.settings.update(call.data["settings"])
-
-    hass.services.async_register("shellyelevateintegration", "set_settings", set_settings)
-    [hp] = hass.config_entries.async_entries("hapanel")
-    dr.async_get(hass).async_update_device(
-        dr.async_get(hass).async_get_or_create(config_entry_id=hp.entry_id, identifiers={("hapanel", "az")}, name="Pegasus").id,
-        name_by_user="Wall Display X2")
-    device = await hass_ws_client(hass)
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "Pegasus", "app_version": "1.03",
-                            "network": {"ip": "203.0.113.9", "mac": "02:00:00:53:E0:A7"}, "takes_over": []})
-    await device.receive_json()
-    await hass.async_block_till_done()
-    # Zuordnung über die MAC (IP passt absichtlich nicht); eigenes Gerät mit MAC und Verweis „verbunden über“
-    [own] = [d for d in dr.async_entries_for_config_entry(dr.async_get(hass), hp.entry_id) if ("hapanel", "az") in d.identifiers]
-    assert (dr.CONNECTION_NETWORK_MAC, "02:00:00:53:e0:a7") in own.connections and own.via_device_id == se_dev.id and own.id != se_dev.id
-    [iid] = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_az_")]
-    ph = ir.async_get(hass).issues[("hapanel", iid)].translation_placeholders
-    # Name aus dem Geräteregister (in HA umbenannt), nicht der von der App gemeldete
-    assert ph["display"] == "Wall Display X2"
-    # screenSaver ohne Übernahme „screen“ unbeanstandet
-    assert ph["count"] == "3" and "screenSaver" not in ph["settings"]
-    assert all(k in ph["settings"] for k in ("displayModule", "app.package", "liteMode"))
-    dev = {"network": {"mac": "02:00:00:53:e0:a7"}, "takes_over": []}
-    assert await elevate.async_fix(hass, dev) == {"changed": {"displayModule": "app", "app.package": "io.github.chochb.hapanel", "liteMode": False}}
-    # Reihenfolge: Anzeigemodul vor Lite-Modus
-    assert list(calls[0]["settings"]) == ["displayModule", "app.package", "liteMode"] and calls[0]["device_id"] == [se_dev.id]
-    assert elevate.check(hass, dev)["status"] == "ok"
-
-
-async def test_elevate_self_start() -> None:
-    """Ab 0.24.0: App meldet „start“ (startet sich selbst) -> ShellyElevate in den Lite-Modus, Anzeigemodul egal."""
-    from custom_components.hapanel import elevate
-
-    full = {"displayModule": "app", "app.package": "io.github.chochb.hapanel", "app.keepInFront": True, "liteMode": False}
-    assert [r[0] for r in elevate.rules(full, {"start"}) if r[2] is None] == ["liteMode"]
-    assert dict((k, v) for k, v, n in elevate.rules(full, {"start"}) if n is None) == {"liteMode": True}
-    # ohne „start“ wie bisher: ShellyElevate startet HA Panel (Lite aus)
-    assert ("liteMode", False, None) in elevate.rules(full, set())
-    assert ("liteMode", True, None) in elevate.rules({"liteMode": False}, set())
-
-
-async def test_elevate_fix(hass: HomeAssistant, hass_ws_client) -> None:
-    """Beheben-Dialog: setzt die Sollwerte über shellyelevateintegration.set_settings, danach keine Meldung."""
-    from types import SimpleNamespace
-
-    from homeassistant.helpers import device_registry as dr
-    from homeassistant.helpers import issue_registry as ir
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
-
-    from custom_components.hapanel import repairs
-
-    await _setup(hass)
-    se = MockConfigEntry(domain="shellyelevateintegration", title="X2", data={"host": "192.0.2.120"})
-    se.add_to_hass(hass)
-    se.runtime_data = SimpleNamespace(settings={"liteMode": True, "screenSaver": True, "automaticBrightness": True})
-    se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2")})
-    calls = []
-
-    async def set_settings(call):
-        calls.append(dict(call.data))
-        se.runtime_data.settings.update(call.data["settings"])
-
-    hass.services.async_register("shellyelevateintegration", "set_settings", set_settings)
-    device = await hass_ws_client(hass)
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.98",
-                            "network": {"ip": "192.0.2.120"}, "takes_over": ["screen"]})
-    await device.receive_json()
-    await hass.async_block_till_done()
-    [iid] = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_az_")]
-    assert ir.async_get(hass).issues[("hapanel", iid)].is_fixable
-    flow = await repairs.async_create_fix_flow(hass, iid, {"device_id": "az"})
-    flow.hass = hass
-    flow.flow_id = "x"
-    flow.handler = "hapanel"
-    assert (await flow.async_step_init())["type"] == "form"
-    res = await flow.async_step_confirm({})
-    assert res["type"] == "create_entry"
-    assert calls == [{"device_id": [se_dev.id], "settings": {"screenSaver": False, "automaticBrightness": False}}]
-    await hass.async_block_till_done()
-    assert not [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("elevate_")]
-
-
-
 async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
     """Ab 0.20.0: Update-Eintrag je Display – installiert (App) gegen bereitgestellt (hapanel.json), Installieren nur Update."""
     import hashlib
     import json
     from pathlib import Path
-    from types import SimpleNamespace
 
     from homeassistant.exceptions import HomeAssistantError
     from homeassistant.helpers import entity_registry as er
     from homeassistant.helpers.entity_component import async_update_entity
 
-    from custom_components.hapanel import elevate, installer
+    from custom_components.hapanel import installer
 
     await _setup(hass)
     device = await hass_ws_client(hass)
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07"})
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07",
+                            "network": {"ip": "192.0.2.120"}})
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
     ent = er.async_get(hass).async_get_entity_id("update", "hapanel", "az_app_update")
@@ -575,7 +431,8 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
     assert (await device2.receive_json())["success"]
     await hass.async_block_till_done()
     assert dr.async_get(hass).async_get_device(identifiers={("hapanel", "az")}).sw_version == "1.07b"
-    await device2.send_json({"id": 2, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07"})
+    await device2.send_json({"id": 2, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07",
+                             "network": {"ip": "192.0.2.120"}})
     assert (await device2.receive_json())["success"]
     await hass.async_block_till_done()
 
@@ -594,14 +451,13 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
 
     calls = []
 
-    async def fake_install(_hass, device_id, dashboard, update_only=False, **_kw):
-        calls.append((device_id, dashboard, update_only))
+    async def fake_install(_hass, host, dashboard, update_only=False, **_kw):
+        calls.append((host, dashboard, update_only))
         return {"installed": True, "adb": "own"}
 
-    monkeypatch.setattr(elevate, "find_device", lambda _hass, _dev: SimpleNamespace(id="se-dev"))
     monkeypatch.setattr(installer, "async_install", fake_install)
     await hass.services.async_call("update", "install", {"entity_id": ent}, blocking=True)
-    assert calls == [("se-dev", None, True)]
+    assert calls == [("192.0.2.120", None, True)]
     st = hass.states.get(ent)
     assert st.attributes["last_install_adb"] == "own" and st.attributes["last_install_version"] == "1.08"
 
@@ -613,116 +469,21 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
         async def async_install_apk(self, data, progress=None):
             installed.append(data)
 
-    monkeypatch.setattr(installer, "_elevate", lambda _hass, _id: (SimpleNamespace(title="X2"), Adb()))
+        async def async_shell(self, cmd):
+            return ""
+
+    async def channel(_hass, _host, _title):
+        return Adb()
+
+    monkeypatch.setattr(installer, "async_channel", channel)
     (folder / "hapanel.apk").write_bytes(b"ANDERE")
     with pytest.raises(HomeAssistantError):
-        await installer.async_install(hass, "se-dev", None, update_only=True)
+        await installer.async_install(hass, "192.0.2.120", None, update_only=True)
     assert not installed
     (folder / "hapanel.apk").write_bytes(b"APK-108")
-    res = await installer.async_install(hass, "se-dev", None, update_only=True)
-    assert res["updated_only"] and res["adb"] == "elevate"
+    res = await installer.async_install(hass, "192.0.2.120", None, update_only=True)
+    assert res["updated_only"] and res["adb"] == "own"
     assert installed == [b"APK-108"]
-
-
-async def test_onboard(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
-    """Ab 0.21.0: ShellyElevate-Display ohne HA Panel -> Reparatur; Dialog schaltet adb ein, Dashboard, Installation."""
-    from types import SimpleNamespace
-
-    from homeassistant.helpers import device_registry as dr
-    from homeassistant.helpers import issue_registry as ir
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
-
-    from custom_components.hapanel import installer, onboard, repairs
-
-    await _setup(hass)
-    assert await async_setup_component(hass, "lovelace", {})
-    ws = await hass_ws_client(hass)
-    await ws.send_json({"id": 1, "type": "lovelace/dashboards/create", "url_path": "db-badezimmer", "title": "Badezimmer", "mode": "storage"})
-    assert (await ws.receive_json())["success"]
-
-    panel = MockConfigEntry(domain="shellyelevateintegration", title="Shelly Elevate panel", data={"panel": True})
-    panel.add_to_hass(hass)
-    se = MockConfigEntry(domain="shellyelevateintegration", title="Shelly Wall Display X2i",
-                         data={"host": "192.0.2.124", "mac": "02:00:00:9D:95:2E"}, options={"thermostat": True})
-    se.add_to_hass(hass)
-    se_dev = dr.async_get(hass).async_get_or_create(
-        config_entry_id=se.entry_id, identifiers={("shellyelevateintegration", "x2i")},
-        connections={(dr.CONNECTION_NETWORK_MAC, "02:00:00:9d:95:2e")}, name="Wall Display Bad")
-    from homeassistant.helpers import area_registry as ar
-
-    bad_area = ar.async_get(hass).async_create("Badezimmer")
-    dr.async_get(hass).async_update_device(se_dev.id, area_id=bad_area.id)
-    onboard.async_sync(hass)
-    iid = f"setup_{se.entry_id}"
-    issues = [i for (d, i) in ir.async_get(hass).issues if d == "hapanel" and i.startswith("setup_")]
-    assert issues == [iid]  # nicht für den Eintrag „panel“
-    assert ir.async_get(hass).issues[("hapanel", iid)].translation_placeholders["display"] == "Wall Display Bad (Badezimmer)"
-
-    # Dialog: adb aus -> Schritt adb; Einschalten setzt die Option
-    reloads = []
-
-    async def fake_reload(entry_id):
-        reloads.append(entry_id)
-        se.runtime_data = SimpleNamespace(adb=object())
-        return True
-
-    monkeypatch.setattr(hass.config_entries, "async_reload", fake_reload)
-    flow = await repairs.async_create_fix_flow(hass, iid, {"entry_id": se.entry_id})
-    flow.hass, flow.flow_id, flow.handler = hass, "x", "hapanel"
-    res = await flow.async_step_init()
-    assert res["type"] == "form" and res["step_id"] == "adb"
-    res = await flow.async_step_adb({})
-    assert reloads == [se.entry_id] and se.options == {"thermostat": True, "adb": True}
-    assert res["type"] == "form" and res["step_id"] == "dashboard"
-
-    calls = []
-
-    async def fake_install(_hass, device_id, dashboard, update_only=False, **_kw):
-        calls.append((device_id, dashboard, update_only))
-        onboard.mark_installed(se.entry_id)
-        onboard.async_sync(_hass)
-        return {"installed": True}
-
-    monkeypatch.setattr(installer, "async_install", fake_install)
-    res = await flow.async_step_dashboard({"dashboard": "db-badezimmer"})
-    if res["type"] == "progress":  # echte Installation läuft im Hintergrund; die Attrappe ist sofort fertig
-        await hass.async_block_till_done()
-        res = await flow.async_step_install()
-    assert res["type"] == "progress_done" and res["step_id"] == "done"
-    assert (await flow.async_step_done())["type"] == "create_entry"
-    assert calls == [(se_dev.id, "db-badezimmer", False)]
-    assert ("hapanel", iid) not in ir.async_get(hass).issues
-
-    # Fehler bei der Installation: Meldung im Dialog
-    async def bad_install(_hass, device_id, dashboard, update_only=False):
-        raise RuntimeError("adb: nicht autorisiert")
-
-    monkeypatch.setattr(installer, "async_install", bad_install)
-    flow2 = await repairs.async_create_fix_flow(hass, iid, {"entry_id": se.entry_id})
-    flow2.hass, flow2.flow_id, flow2.handler = hass, "y", "hapanel"
-    assert (await flow2.async_step_init())["step_id"] == "dashboard"  # adb ist jetzt da
-    res = await flow2.async_step_dashboard({"dashboard": "db-badezimmer"})
-    if res["type"] == "progress":
-        await hass.async_block_till_done()
-        res = await flow2.async_step_install()
-    assert res["step_id"] == "failed"
-    res = await flow2.async_step_failed()
-    assert res["type"] == "abort" and "nicht autorisiert" in res["description_placeholders"]["error"]
-
-    # Display mit HA Panel (gleiche IP): keine Meldung. Nur IP, weil die Test-HA (vor 2026.8) Geräte mit gleicher MAC
-    # über Integrationen hinweg zusammenführt (im echten HA ab 2026.8 gilt die Zuordnung über die MAC).
-    onboard._RECENT.clear()
-    device = await hass_ws_client(hass)
-    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "bad", "app_version": "1.13",
-                            "network": {"ip": "192.0.2.124"}})
-    assert (await device.receive_json())["success"]
-    await hass.async_block_till_done()
-    onboard.async_sync(hass)
-    assert ("hapanel", iid) not in ir.async_get(hass).issues
-    # Gerätename und Bereich vom ShellyElevate-Gerät abgeleitet (0.21.4)
-    panel_dev = dr.async_get(hass).async_get_device(identifiers={("hapanel", "bad")})
-    assert panel_dev.name == "Wall Display Bad HA Panel"
-    assert panel_dev.area_id == bad_area.id
 
 
 async def test_header_switch(hass: HomeAssistant, hass_ws_client) -> None:
@@ -843,31 +604,6 @@ async def test_dashboard_fix_ignore_items(hass: HomeAssistant, hass_ws_client, m
     assert (await flow.async_step_manual({}))["reason"] == "nothing_selected"
 
 
-def test_elevate_mode() -> None:
-    """Betriebsart und Anbieter (0.26.0, HP-035)."""
-    from custom_components.hapanel.elevate import mode
-
-    hw = lambda inst, prov=(): {"elevate": {"installed": inst}, "provides": list(prov)}  # noqa: E731
-    r = mode({"hardware": hw(True, ["start", "screen"])}, "ok")
-    assert r["mode"] == "elevate" and r["mode_detail"] is None
-    assert r["providers"]["screen"] == "hapanel" and r["providers"]["relay"] == "elevate" and r["providers"]["audio"] == "elevate"
-    r = mode({"hardware": hw(False, ["start", "audio"])}, "not_found")
-    assert r["mode"] == "standalone" and r["providers"]["start"] == "hapanel"
-    assert r["providers"]["audio"] is None and r["providers"]["relay"] is None
-    # 0.36.1: Hardware bleibt bei ShellyElevate, solange es läuft; eigenständig liefert HA Panel
-    r = mode({"hardware": hw(True, ["start", "relay", "lux"])}, "ok")
-    assert r["providers"]["relay"] == "elevate" and r["providers"]["lux"] == "elevate" and r["providers"]["start"] == "hapanel"
-    r = mode({"hardware": hw(False, ["relay", "lux"])}, "not_found")
-    assert r["providers"]["relay"] == "hapanel" and r["providers"]["lux"] == "hapanel"
-    assert mode({"hardware": hw(False)}, "ok") == {**mode({"hardware": hw(False)}, "ok"), "mode": "mixed", "mode_detail": "entry_without_app"}
-    assert mode({"hardware": hw(True)}, "not_found")["mode_detail"] == "app_without_entry"
-    # ältere App ohne hardware: Eintrag entscheidet, takes_over zählt als bereitgestellt
-    r = mode({"takes_over": ["screen"]}, "conflicts")
-    assert r["mode"] == "elevate" and r["providers"]["screen"] == "hapanel"
-    assert mode({}, "not_found")["mode"] == "standalone"
-    assert mode({"hardware": hw(True)}, "no_info")["mode"] == "elevate"
-
-
 async def test_dist_fetch(hass: HomeAssistant, aioclient_mock, tmp_path) -> None:
     """App-Update per Pull (0.27.0, HP-003): Prüfsumme, Ablage, Vorversion."""
     import hashlib
@@ -931,7 +667,7 @@ def test_entity_provided() -> None:
 
     from custom_components.hapanel.entity import provided
 
-    hub = SimpleNamespace(devices={"a": {}, "b": {"providers": {"screen": "hapanel", "brightness": "elevate"}}})
+    hub = SimpleNamespace(devices={"a": {}, "b": {"providers": {"screen": "hapanel", "brightness": None}}})
     assert provided(hub, "a", "screen")          # Anbieter unbekannt: wie bisher anlegen
     assert provided(hub, "b", None)              # ohne Funktion: immer
     assert provided(hub, "b", "screen")
@@ -946,7 +682,7 @@ async def test_entities_follow_providers(hass: HomeAssistant, hass_ws_client) ->
     await _setup(hass)
     reg = er.async_get(hass)
     device = await hass_ws_client(hass)
-    hw = {"elevate": {"installed": False}, "provides": ["start", "screen"]}
+    hw = {"provides": ["start", "screen"]}
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "pv", "app_version": "1.50", "hardware": hw})
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
@@ -967,7 +703,7 @@ async def test_entities_follow_providers(hass: HomeAssistant, hass_ws_client) ->
 
 
 async def test_adb_channel(hass: HomeAssistant, tmp_path, monkeypatch) -> None:
-    """Eigener adb-Zugang (0.31.0, HP-037): ok → eigener Weg; nicht freigegeben → Reparatur und ShellyElevate; ohne beides Fehler."""
+    """Eigener adb-Zugang (0.31.0, HP-037): ok → eigener Weg; nicht freigegeben → Reparatur und Fehler; nicht erreichbar → Fehler."""
     import pytest
     from homeassistant.exceptions import ServiceValidationError
     from homeassistant.helpers import issue_registry as ir
@@ -981,37 +717,20 @@ async def test_adb_channel(hass: HomeAssistant, tmp_path, monkeypatch) -> None:
         return state["v"]
 
     monkeypatch.setattr(adb, "async_check", check)
-    se = object()
-    ch = await installer.async_channel(hass, "198.51.100.9", se, "X2")
+    ch = await installer.async_channel(hass, "198.51.100.9", "X2")
     assert isinstance(ch, installer._OwnAdb) and ch.host == "198.51.100.9"
     state["v"] = "unauthorized"
-    assert await installer.async_channel(hass, "198.51.100.9", se, "X2") is se
+    with pytest.raises(ServiceValidationError):
+        await installer.async_channel(hass, "198.51.100.9", "X2")
     assert ir.async_get(hass).async_get_issue("hapanel", "adb_unauthorized_198.51.100.9") is not None
     state["v"] = "ok"
-    await installer.async_channel(hass, "198.51.100.9", se, "X2")
+    await installer.async_channel(hass, "198.51.100.9", "X2")
     assert ir.async_get(hass).async_get_issue("hapanel", "adb_unauthorized_198.51.100.9") is None
     state["v"] = "unreachable"
     with pytest.raises(ServiceValidationError):
-        await installer.async_channel(hass, "198.51.100.9", None, "X2")
+        await installer.async_channel(hass, "198.51.100.9", "X2")
     # Schlüssel wird beim ersten Bedarf erzeugt
     assert (await adb.async_public_key(hass)).startswith("QAAAA")
-
-
-async def test_elevate_disabled_entry(hass: HomeAssistant) -> None:
-    """Deaktivierter Eintrag von ShellyElevate zählt als nicht vorhanden (0.31.2)."""
-    from homeassistant.config_entries import ConfigEntryDisabler
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
-
-    from custom_components.hapanel import elevate
-
-    MockConfigEntry(domain=elevate.ELEVATE_DOMAIN, data={"host": "198.51.100.9"}, title="X2",
-                    disabled_by=ConfigEntryDisabler.USER).add_to_hass(hass)
-    e = MockConfigEntry(domain=elevate.ELEVATE_DOMAIN, data={"host": "198.51.100.8"}, title="X2 b")
-    e.add_to_hass(hass)
-    assert elevate._find(hass, {"ip": "198.51.100.8"}) is e
-    net = {"ip": "198.51.100.9"}
-    assert elevate._find(hass, net) is None
-    assert elevate.check(hass, {"network": net, "hardware": {"elevate": {"installed": False}, "provides": ["start"]}})["mode"] == "standalone"
 
 
 async def test_adb_install_timeouts(hass: HomeAssistant, monkeypatch) -> None:
@@ -1041,16 +760,14 @@ async def test_adb_install_timeouts(hass: HomeAssistant, monkeypatch) -> None:
 
 
 async def test_adb_switching(hass: HomeAssistant, monkeypatch) -> None:
-    """adb im Betrieb aus, für Installation an (0.32.0); Weg über ShellyElevate oder App (0.33.0, HP-047)."""
-    from types import SimpleNamespace
-
-    from custom_components.hapanel import elevate, installer
+    """adb im Betrieb aus, für Installation an (0.32.0); die App schaltet (HP-047)."""
+    from custom_components.hapanel import installer
     from custom_components.hapanel.devices import get_hub
 
     hub = get_hub(hass)
     await hub.async_load()
     hub.devices["d1"] = {"name": "X2", "network": {"ip": "198.51.100.9"}}
-    sent, se_calls = [], []
+    sent = []
     port = {"open": True}
 
     def send(payload):
@@ -1064,7 +781,7 @@ async def test_adb_switching(hass: HomeAssistant, monkeypatch) -> None:
 
     monkeypatch.setattr(installer.adb_mod, "async_port_open", port_open)
     hub.online["d1"] = send
-    # ohne ShellyElevate: App schaltet, Standard aus
+    # App schaltet, Standard aus
     await hub.async_update_state("d1", None, adb={"enabled": True, "control": True})
     await hass.async_block_till_done()
     assert hub.adb["d1"]["via"] == "app"
@@ -1075,18 +792,10 @@ async def test_adb_switching(hass: HomeAssistant, monkeypatch) -> None:
         assert "d1" in hub.adb_hold and port["open"]
     await hass.async_block_till_done()
     assert [p["enabled"] for p in sent if p["type"] == "set_adb"] == [False, True, False]
-    # mit ShellyElevate: Einstellung adbWifiEnabled statt App
+    # Schalter „adb“ an: Auftrag an die App
     sent.clear()
-
-    async def set_settings(call):
-        se_calls.append(dict(call.data))
-        port["open"] = call.data["settings"]["adbWifiEnabled"]
-
-    hass.services.async_register(elevate.ELEVATE_DOMAIN, "set_settings", set_settings)
-    hub.elevate["d1"] = {"mode": "elevate"}
-    monkeypatch.setattr(elevate, "find_device", lambda _hass, _dev: SimpleNamespace(id="se1"))
     await hub.async_set_adb_wanted("d1", True)
-    assert se_calls == [{"device_id": ["se1"], "settings": {"adbWifiEnabled": True}}] and not sent
+    assert [p["enabled"] for p in sent if p["type"] == "set_adb"] == [True]
     assert hub.devices["d1"]["adb_wanted"] is True
     # Nachprüfung 15 s später (0.33.1: Rückruf im Ereignis-Loop, nicht im Thread)
     from datetime import timedelta
@@ -1098,56 +807,6 @@ async def test_adb_switching(hass: HomeAssistant, monkeypatch) -> None:
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=16))
     await hass.async_block_till_done()
     assert hub.adb["d1"]["listening"] is True
-
-
-async def test_adb_fallback(hass: HomeAssistant, monkeypatch) -> None:
-    """adb-Rückfall mit ShellyElevate (0.34.0): 30 min ohne App bei Bildschirm an → adb über ShellyElevate an."""
-    from datetime import timedelta
-
-    from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
-    from homeassistant.util import dt as dt_util
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
-
-    from custom_components.hapanel import adb, elevate
-    from custom_components.hapanel.devices import get_hub
-
-    se_entry = MockConfigEntry(domain=elevate.ELEVATE_DOMAIN, data={"host": "198.51.100.9"}, title="X2")
-    se_entry.add_to_hass(hass)
-    se_dev = dr.async_get(hass).async_get_or_create(config_entry_id=se_entry.entry_id, identifiers={(elevate.ELEVATE_DOMAIN, "x2")})
-    light = er.async_get(hass).async_get_or_create("light", elevate.ELEVATE_DOMAIN, "x2_screen", device_id=se_dev.id,
-                                                   config_entry=se_entry, translation_key="screen")
-    hub = get_hub(hass)
-    await hub.async_load()
-    hub._started = dt_util.utcnow() - timedelta(minutes=20)
-    hub.devices["d1"] = {"name": "X2", "network": {"ip": "198.51.100.9"},
-                         "last_seen": (dt_util.utcnow() - timedelta(minutes=40)).isoformat()}
-    calls = []
-
-    async def set_settings(call):
-        calls.append(dict(call.data))
-
-    hass.services.async_register(elevate.ELEVATE_DOMAIN, "set_settings", set_settings)
-    monkeypatch.setattr(elevate, "find_device", lambda _hass, _dev: se_dev)
-
-    async def port_open(_host, timeout=2.0):
-        return False
-
-    monkeypatch.setattr(adb, "async_port_open", port_open)
-    # Bildschirm aus (Ruhezustand): kein Rückfall
-    hass.states.async_set(light.entity_id, "off")
-    await hub.async_adb_fallback()
-    assert not calls
-    # Bildschirm an: Rückfall, einmalig, mit Meldung
-    hass.states.async_set(light.entity_id, "on")
-    await hub.async_adb_fallback()
-    await hub.async_adb_fallback()
-    assert calls == [{"device_id": [se_dev.id], "settings": {"adbWifiEnabled": True}}]
-    assert ir.async_get(hass).async_get_issue("hapanel", "adb_fallback_d1") is not None
-    # zu kurz getrennt: nichts
-    hub._adb_fallback.clear()
-    hub.devices["d1"]["last_seen"] = (dt_util.utcnow() - timedelta(minutes=5)).isoformat()
-    await hub.async_adb_fallback()
-    assert len(calls) == 1
 
 
 async def test_adb_external_change(hass: HomeAssistant, monkeypatch) -> None:
@@ -1187,7 +846,7 @@ async def test_adb_external_change(hass: HomeAssistant, monkeypatch) -> None:
 
 
 async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
-    """HP-038 (0.35.0): ohne ShellyElevate – Kandidat aus „shelly“ als Reparatur, Einrichtung per Optionen und Aktion mit IP."""
+    """HP-038 (0.35.0): Kandidat aus „shelly“ als Reparatur, Einrichtung per Optionen und Aktion mit IP."""
     from pathlib import Path
     from types import SimpleNamespace
 
@@ -1231,7 +890,7 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
     monkeypatch.setattr(setup_flow, "lovelace_dashboards",
                         lambda _h: {"db-buero": SimpleNamespace(config={"title": "Büro"}), "db-kueche": SimpleNamespace(config={"title": "Küche"})})
 
-    # Kandidat: Wall Display der Integration „shelly“ ohne ShellyElevate → Reparatur
+    # Kandidat: Wall Display der Integration „shelly“ → Reparatur
     area = ar.async_get(hass).async_create("Büro")
     sh = MockConfigEntry(domain="shelly", title="Wall Display Büro", data={"host": "192.0.2.121"})
     sh.add_to_hass(hass)
@@ -1319,7 +978,7 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
     # Aktion mit IP statt Gerät
     res = await hass.services.async_call(DOMAIN, "install", {"host": "192.0.2.140", "name": "X2i", "dashboard": "db-kueche"},
                                          blocking=True, return_response=True)
-    assert res["mode"] == "standalone" and res["adb"] == "own" and calls["apk"][-1] == "192.0.2.140"
+    assert "mode" not in res and res["adb"] == "own" and calls["apk"][-1] == "192.0.2.140"
     import voluptuous as vol
 
     with pytest.raises(vol.Invalid):
@@ -1328,7 +987,7 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
 
 
 async def test_hw_entities(hass: HomeAssistant, hass_ws_client) -> None:
-    """Sensoren, Relais, Tasten ohne ShellyElevate (0.36.0, HP-039/HP-040)."""
+    """Sensoren, Relais, Tasten des Displays (0.36.0, HP-039/HP-040)."""
     import asyncio
 
     from homeassistant.helpers import entity_registry as er
@@ -1342,7 +1001,7 @@ async def test_hw_entities(hass: HomeAssistant, hass_ws_client) -> None:
     await _setup(hass)
     reg = er.async_get(hass)
     device = await hass_ws_client(hass)
-    hw = {"elevate": {"installed": False}, "provides": ["start", "lux", "proximity", "temperature", "humidity", "relay", "input"],
+    hw = {"provides": ["start", "lux", "proximity", "temperature", "humidity", "relay", "input"],
           "model": "Pegasus", "relays": 2, "buttons": ["input_1"]}
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "hw", "app_version": "1.57", "hardware": hw})
     assert (await device.receive_json())["success"]
@@ -1382,7 +1041,7 @@ async def test_hw_entities(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     assert hass.states.get(ids["press_input_1"]).attributes["event_type"] == "double"
 
-    # ShellyElevate übernimmt nicht mehr bereitgestellte Funktion: Relais-Entitäten verschwinden
+    # App stellt Relais nicht mehr bereit: Relais-Entitäten verschwinden
     await device.send_json({"id": 5, "type": "hapanel/device/state", "device_id": "hw", "hardware": {**hw, "provides": ["start", "lux"]}})
     for _ in range(20):
         msg = await device.receive_json()
@@ -1391,3 +1050,18 @@ async def test_hw_entities(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     assert reg.async_get_entity_id("switch", "hapanel", "hw_relay_1") is None
     assert reg.async_get_entity_id("sensor", "hapanel", "hw_illuminance")
+
+
+async def test_standalone_cleanup(hass: HomeAssistant) -> None:
+    """Ab 0.38.0 stand-alone: alte ShellyElevate-Meldungen weg, Anbieter nur HA Panel oder keiner."""
+    from homeassistant.helpers import issue_registry as ir
+
+    from custom_components.hapanel.providers import providers
+
+    for iid in ("elevate_d1_unreadable", "adb_fallback_d1"):
+        ir.async_create_issue(hass, DOMAIN, iid, is_fixable=False, severity=ir.IssueSeverity.WARNING, translation_key="x")
+    await _setup(hass)
+    assert not [i for (d, i) in ir.async_get(hass).issues if d == DOMAIN and i.startswith(("elevate_", "adb_fallback_"))]
+    p = providers({"hardware": {"provides": ["screen", "relay"]}, "takes_over": ["start"]})
+    assert p["screen"] == p["relay"] == p["start"] == "hapanel" and p["lux"] is None
+    assert set(p.values()) <= {"hapanel", None}

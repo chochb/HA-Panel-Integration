@@ -211,25 +211,6 @@
         }
       }
     },
-    "elevate_conflicts": {
-      "title": "{display}: ShellyElevate behindert HA Panel",
-      "fix_flow": {
-        "step": {
-          "confirm": {
-            "title": "ShellyElevate an {display} anpassen",
-            "description": "Diese Einstellungen an „{entry}“ werden über die ShellyElevate-Integration geändert:\n\n{settings}"
-          }
-        },
-        "abort": {
-          "missing": "Das Display ist nicht mehr bekannt.",
-          "elevate_failed": "ShellyElevate ließ sich nicht ändern: {error}"
-        }
-      }
-    },
-    "elevate_unreadable": {
-      "title": "{display}: ShellyElevate-Einstellungen nicht lesbar",
-      "description": "Das ShellyElevate-Gerät „{entry}“ wurde gefunden, seine Einstellungen sind aber nicht lesbar (nicht verbunden oder die ShellyElevate-Integration hat ihren Aufbau geändert). Ob ShellyElevate HA Panel behindert, ist offen."
-    },
     "device_new": {
       "title": "{display} möchte sich verbinden",
       "fix_flow": {
@@ -266,51 +247,12 @@
         }
       }
     },
-    "setup_display": {
-      "title": "{display}: HA Panel einrichten",
-      "fix_flow": {
-        "step": {
-          "adb": {
-            "title": "ADB für {display} einschalten",
-            "description": "Für die Installation braucht HA Panel den adb-Zugang der Shelly-Elevate-Integration. Bei diesem Display ist „ADB verwenden (Port 5555)“ aus.\n\nMit „Absenden“ wird die Option eingeschaltet und der ShellyElevate-Eintrag neu geladen (seine Entitäten sind dabei kurz nicht verfügbar). ADB über WLAN muss auf dem Display aktiv sein."
-          },
-          "dashboard": {
-            "title": "HA Panel auf {display} einrichten",
-            "description": "HA Panel wird auf dem Display ({ip}) installiert. ShellyElevate zeigt danach HA Panel statt seiner eigenen Ansicht (Anzeigemodul „App“, Lite-Modus aus); Zugang und Schlüssel richtet die Integration ein.\n\nVerbindet sich HA zum ersten Mal per adb mit diesem Display, fragt es „USB-Debugging zulassen?“ – dann am Display „Immer zulassen“ antippen.",
-            "data": {
-              "dashboard": "Dashboard"
-            }
-          }
-        },
-        "progress": {
-          "install": "HA Panel wird auf {display} installiert (APK übertragen, ShellyElevate einstellen) – das dauert bis zu zwei Minuten. Bei der Frage „USB-Debugging zulassen?“ am Display „Immer zulassen“ antippen."
-        },
-        "abort": {
-          "missing": "Das Display ist in der Shelly-Elevate-Integration nicht mehr vorhanden.",
-          "adb_failed": "ADB für {display} ließ sich nicht einschalten. Ist ADB über WLAN auf dem Display aktiv?",
-          "no_dashboard": "Es gibt kein Dashboard mit eigener Adresse.",
-          "install_failed": "Installation auf {display} fehlgeschlagen: {error}\n\nDie Meldung bleibt; erneut versuchen, z. B. nachdem am Display „Immer zulassen“ angetippt wurde."
-        }
-      }
-    },
-    "elevate_mixed_entry": {
-      "title": "{display}: ShellyElevate eingetragen, aber nicht auf dem Display",
-      "description": "Zu diesem Display gibt es den ShellyElevate-Eintrag „{entry}“, die App ShellyElevate ist auf dem Display aber nicht installiert (oder deaktiviert).\n\nHA Panel stellt solange nur seine eigenen Funktionen bereit. Entweder ShellyElevate auf dem Display wieder installieren oder den Eintrag in Home Assistant löschen."
-    },
-    "elevate_mixed_app": {
-      "title": "{display}: ShellyElevate installiert, aber nicht in Home Assistant",
-      "description": "Auf dem Display ist die App ShellyElevate installiert, in Home Assistant gibt es dazu aber keinen Eintrag der Integration Shelly Elevate.\n\nEntweder die Integration Shelly Elevate für dieses Display einrichten oder ShellyElevate vom Display entfernen."
-    },
     "adb_unauthorized": {
       "title": "{display}: adb-Zugang am Display freigeben",
-      "description": "HA Panel nutzt einen eigenen adb-Zugang zum Display ({host}). Am Display steht die Abfrage „USB-Debugging zulassen?“: **„Immer von diesem Computer zulassen“** ankreuzen und **Zulassen** tippen. Bis dahin installiert HA Panel über den adb-Zugang von ShellyElevate (falls vorhanden). Steht keine Abfrage am Display: Aktion **HA Panel: adb-Zugang freigeben** ausführen – sie fragt erneut."
-    },
-    "adb_fallback": {
-      "title": "{display}: adb als Rückfall eingeschaltet",
-      "description": "Die App HA Panel auf {display} ({host}) ist seit über 30 Minuten nicht verbunden, obwohl der Bildschirm an ist. HA Panel hat adb über ShellyElevate eingeschaltet, damit das Display aus der Ferne repariert werden kann. Meldet sich die App wieder, schaltet HA Panel adb wieder aus (Schalter „adb“)."
+      "description": "HA Panel nutzt einen eigenen adb-Zugang zum Display ({host}). Am Display steht die Abfrage „USB-Debugging zulassen?“: **„Immer von diesem Computer zulassen“** ankreuzen und **Zulassen** tippen. Steht keine Abfrage am Display: Aktion **HA Panel: adb-Zugang freigeben** ausführen – sie fragt erneut."
     },
     "setup_standalone": {
-      "title": "{display}: HA Panel einrichten (ohne ShellyElevate)",
+      "title": "{display}: HA Panel einrichten",
       "fix_flow": {
         "step": {
           "adb": {
@@ -323,7 +265,7 @@
           },
           "dashboard": {
             "title": "HA Panel auf {display} einrichten",
-            "description": "HA Panel wird ohne ShellyElevate auf dem Display ({ip}) installiert: Es wird Startbildschirm, hält Netzwerk-adb auf Port 5555 bereit und schaltet adb im Betrieb aus. Zugang und Schlüssel richtet die Integration ein.",
+            "description": "HA Panel wird auf dem Display ({ip}) installiert: Es wird Startbildschirm, hält Netzwerk-adb auf Port 5555 bereit und schaltet adb im Betrieb aus. Zugang und Schlüssel richtet die Integration ein.",
             "data": {
               "dashboard": "Dashboard"
             }
@@ -334,7 +276,7 @@
           "install": "HA Panel wird auf {display} installiert (APK übertragen, Startbildschirm, Rechte) – das dauert bis zu zwei Minuten."
         },
         "abort": {
-          "missing": "Das Display ist nicht mehr in der Shelly-Integration oder hat inzwischen ShellyElevate.",
+          "missing": "Das Display ist nicht mehr in der Shelly-Integration.",
           "no_dashboard": "Es gibt kein Dashboard mit eigener Adresse.",
           "install_failed": "Installation auf {display} fehlgeschlagen: {error}"
         },
@@ -366,12 +308,6 @@
     "device_app_too_old": {
       "message": "Neue Displays brauchen HA Panel 1.04 oder neuer"
     },
-    "install_not_elevate": {
-      "message": "Das ist kein Gerät der Shelly-Elevate-Integration (ohne ShellyElevate: IP-Adresse angeben)"
-    },
-    "install_no_adb": {
-      "message": "ADB ist für {display} in der Shelly-Elevate-Integration aus"
-    },
     "install_no_apk": {
       "message": "Keine App-Datei unter {path}"
     },
@@ -386,9 +322,6 @@
     },
     "install_no_url": {
       "message": "Keine lokale Adresse von Home Assistant bekannt"
-    },
-    "login_no_elevate": {
-      "message": "Für die Anmeldung der Displays wird die Shelly-Elevate-Integration gebraucht"
     },
     "install_apk_mismatch": {
       "message": "APK passt nicht zu hapanel.json (sha256) – beide Dateien neu kopieren"
@@ -424,12 +357,8 @@
   "services": {
     "install": {
       "name": "HA Panel installieren",
-      "description": "Installiert oder aktualisiert HA Panel per adb auf einem Shelly-Wanddisplay – mit ShellyElevate (Gerät) oder ohne (IP-Adresse des Displays) – und richtet die Anmeldung ein (gleich freigegeben).",
+      "description": "Installiert oder aktualisiert HA Panel per adb auf einem Shelly-Wanddisplay (IP-Adresse des Displays) und richtet die Anmeldung ein (gleich freigegeben).",
       "fields": {
-        "device_id": {
-          "name": "Display",
-          "description": "Shelly-Elevate-Gerät des Displays. Ohne ShellyElevate leer lassen und die IP-Adresse angeben."
-        },
         "dashboard": {
           "name": "Dashboard",
           "description": "URL-Pfad des Dashboards, das das Display zeigt (für ein neues Display nötig)."
@@ -440,11 +369,11 @@
         },
         "host": {
           "name": "IP-Adresse",
-          "description": "Display ohne ShellyElevate: IP-Adresse (adb über WLAN auf Port 5555 muss an sein)."
+          "description": "IP-Adresse des Displays (adb über WLAN auf Port 5555 muss an sein)."
         },
         "name": {
           "name": "Name",
-          "description": "Name des Displays für den Zugang (ohne ShellyElevate)."
+          "description": "Name des Displays für den Zugang."
         }
       }
     },
@@ -469,19 +398,19 @@
         "title": "HA Panel – Optionen",
         "menu_options": {
           "source": "Quelle für App-Updates",
-          "add_display": "Display ohne ShellyElevate einrichten"
+          "add_display": "Display einrichten"
         }
       },
       "source": {
         "title": "HA Panel – Optionen",
-        "description": "Quelle für neue App-Versionen: Basis-URL, unter der hapanel.json und hapanel.apk liegen (z. B. http://192.0.2.10:8790/dist, später https://github.com/<owner>/hapanel/releases/latest/download). Leer: Dateien von Hand nach /config/hapanel/ legen.",
+        "description": "Quelle für neue App-Versionen: Basis-URL, unter der hapanel.json und hapanel.apk liegen (z. B. {example_local}, später {example_github}). Leer: Dateien von Hand nach /config/hapanel/ legen.",
         "data": {
           "apk_source": "Quelle für App-Updates"
         }
       },
       "add_display": {
-        "title": "Display ohne ShellyElevate einrichten",
-        "description": "IP-Adresse des Shelly-Wanddisplays (Vorschläge: Wanddisplays der Shelly-Integration ohne ShellyElevate). Displays mit ShellyElevate laufen über die Reparatur „HA Panel einrichten“.",
+        "title": "Display einrichten",
+        "description": "IP-Adresse des Shelly-Wanddisplays (Vorschläge: Wanddisplays der Shelly-Integration).",
         "data": {
           "host": "IP-Adresse",
           "name": "Name (optional)"
@@ -497,7 +426,7 @@
       },
       "dashboard": {
         "title": "HA Panel auf {display} einrichten",
-        "description": "HA Panel wird ohne ShellyElevate auf dem Display ({ip}) installiert: Es wird Startbildschirm, hält Netzwerk-adb auf Port 5555 bereit und schaltet adb im Betrieb aus. Zugang und Schlüssel richtet die Integration ein.",
+        "description": "HA Panel wird auf dem Display ({ip}) installiert: Es wird Startbildschirm, hält Netzwerk-adb auf Port 5555 bereit und schaltet adb im Betrieb aus. Zugang und Schlüssel richtet die Integration ein.",
         "data": {
           "dashboard": "Dashboard"
         }
@@ -508,7 +437,7 @@
       "install": "HA Panel wird auf {display} installiert (APK übertragen, Startbildschirm, Rechte) – das dauert bis zu zwei Minuten."
     },
     "abort": {
-      "missing": "Das Display ist nicht mehr in der Shelly-Integration oder hat inzwischen ShellyElevate.",
+      "missing": "Das Display ist nicht mehr in der Shelly-Integration.",
       "no_dashboard": "Es gibt kein Dashboard mit eigener Adresse.",
       "install_failed": "Installation auf {display} fehlgeschlagen: {error}"
     },

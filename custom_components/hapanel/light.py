@@ -1,4 +1,4 @@
-"""Licht „Bildschirm“: Hintergrundbeleuchtung an/aus und Helligkeit (wie bei ShellyElevate)."""
+"""Licht „Bildschirm“: Hintergrundbeleuchtung an/aus und Helligkeit."""
 
 from __future__ import annotations
 

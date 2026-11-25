@@ -67,7 +67,7 @@ class Relay(HwEntity, SwitchEntity):
         await self._set(False)
 
 
-# (Einstellung der App, Schlüssel, Symbol) – Bildschirmschoner einschalten = Übernahme „screen“ von ShellyElevate
+# (Einstellung der App, Schlüssel, Symbol) – Bildschirmschoner einschalten = Funktion „screen“
 SCREEN_SWITCHES = (
     ("enabled", "screen_saver", "mdi:monitor-shimmer"),
     ("wake_proximity", "wake_on_proximity", "mdi:motion-sensor"),

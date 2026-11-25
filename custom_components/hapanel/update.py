@@ -1,7 +1,7 @@
 """Update-Eintrag je Display (ab 0.20.0): installierte App-Version gegen die bereitgestellte APK.
 
 Quelle (Entscheidung 21.11.2026): Datei in HA, /config/hapanel/hapanel.apk mit hapanel.json (version, version_code,
-sha256), beides vom Build auf Jarvis. Installieren nutzt den Installer (nur Update: APK per adb über ShellyElevate;
+sha256), beides vom Build auf Jarvis. Installieren nutzt den Installer (nur Update: APK über den eigenen adb-Zugang;
 Zugang, Schlüssel und Einstellungen bleiben). Später auf GitHub-Releases umstellbar (installer.async_apk_info).
 """
 
@@ -18,7 +18,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
-from . import dist, elevate, installer
+from . import dist, installer
 from .const import DOMAIN
 from .entity import DisplayEntity, async_setup_display_platform
 
@@ -71,8 +71,7 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
         self._info = await installer.async_apk_info(self.hass)
 
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
-        # ab 0.31.0: auch ohne ShellyElevate (eigener adb-Zugang über die IP aus der Anmeldung)
-        se = elevate.find_device(self.hass, self.dev)
+        # eigener adb-Zugang über die IP aus der Anmeldung (ab 0.31.0)
         names: dict[str, Any] = {"host": (self.dev.get("network") or {}).get("ip"), "title": self.device_info.get("name") if self.device_info else None}
         if version and version != self.latest_version:
             # Rückweg: nur die behaltene Vorversion ist installierbar
@@ -84,7 +83,7 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
             names.update(apk_name=dist.PREV_APK, info_name=dist.PREV_INFO)
         # ab 0.32.0: adb ist im Betrieb aus – für die Installation über die App einschalten, danach wieder aus
         async with installer.adb_open(self.hass, self.dev_id, names["host"]):
-            result = await installer.async_install(self.hass, se.id if se is not None else None, None, update_only=True, **names)
+            result = await installer.async_install(self.hass, names.pop("host"), None, update_only=True, **names)
         # ab 0.31.4: letzte Installation mit adb-Weg merken (Attribute am Update-Eintrag)
         self.dev["last_install"] = {"version": version or self.latest_version, "adb": (result or {}).get("adb"),
                                     "time": dt_util.utcnow().isoformat(timespec="seconds")}

@@ -1,9 +1,9 @@
 """Zugang je Display (ab 0.18.0): Refresh-Token für den gemeinsamen Display-Benutzer.
 
 Ab 0.29.0 (HP-037, Entscheidung 22.11.2026): eigener HA-Benutzer „HA Panel“ (normaler Benutzer, nur lokal), von dieser
-Integration angelegt und verwaltet – unabhängig von ShellyElevate, ein Benutzer für alle Displays. Die ID steht in den
-Daten des Konfigurationseintrags (login_user_id); fehlt der Benutzer, wird er neu angelegt. Bis 0.28.x war es der Benutzer
-„Shelly Elevate“ der Shelly-Elevate-Integration; vorhandene Displays wechseln bei der nächsten Anmeldung automatisch
+Integration angelegt und verwaltet – ein Benutzer für alle Displays. Die ID steht in den
+Daten des Konfigurationseintrags (login_user_id); fehlt der Benutzer, wird er neu angelegt. Passt ein Token nicht zum Benutzer (z. B.
+aus der Zeit vor 0.29.0), wechselt das Display bei der nächsten Anmeldung automatisch
 (async_ensure: Token passt nicht zum Benutzer → neuer Token, Ereignis „set_login“, alter Token widerrufen).
 Je Display gibt es einen Refresh-Token („HA Panel: <Display>“); die App holt sich damit kurzlebige Zugangstoken über
 /auth/token.
@@ -29,7 +29,7 @@ CLIENT_NAME = "HA Panel"
 
 
 class LoginError(HomeAssistantError):
-    """Zugang nicht möglich (z. B. Shelly-Elevate-Integration fehlt)."""
+    """Zugang nicht möglich."""
 
 
 USER_NAME = "HA Panel"

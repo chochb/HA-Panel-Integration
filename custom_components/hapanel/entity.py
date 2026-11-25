@@ -7,13 +7,12 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from . import elevate
 from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, SIGNAL_PROVIDERS
 from .devices import DeviceHub, get_hub
 
@@ -23,7 +22,7 @@ class DisplayEntity(Entity):
 
     _attr_has_entity_name = True
     _attr_should_poll = False
-    # Funktion (elevate.FUNCTIONS), zu der die Entität gehört; None = immer vorhanden (HP-036)
+    # Funktion (providers.FUNCTIONS), zu der die Entität gehört; None = immer vorhanden (HP-036)
     _function: str | None = None
 
     def __init__(self, hub: DeviceHub, dev_id: str, key: str) -> None:
@@ -34,30 +33,18 @@ class DisplayEntity(Entity):
         dev = hub.devices.get(dev_id, {})
         info: dict[str, Any] = {
             "identifiers": {(DOMAIN, dev_id)},
-            "name": (dev.get("name") or dev_id).split(" · ")[0],
             "manufacturer": "HA Panel",
             "model": dev.get("model"),
             "sw_version": dev.get("app_version"),
         }
-        # MAC des Displays (ab App 0.95). HA führt Geräte verschiedener Integrationen nicht mehr zusammen (seit 2026.8);
-        # der Verweis auf das ShellyElevate-Gerät desselben Displays läuft deshalb über „verbunden über“.
+        # Name nur beim ersten Anlegen setzen (ab 0.38.0): vorhandene Gerätenamen (früher vom ShellyElevate-Gerät
+        # abgeleitet, „<Name> HA Panel“) bleiben so erhalten.
+        if dr.async_get(hub.hass).async_get_device(identifiers={(DOMAIN, dev_id)}) is None:
+            info["name"] = (dev.get("name") or dev_id).split(" · ")[0]
+        # MAC des Displays (ab App 0.95)
         mac = ((dev.get("network") or {}).get("mac") or "").strip()
         if mac:
             info["connections"] = {(dr.CONNECTION_NETWORK_MAC, dr.format_mac(mac))}
-        linked = elevate.find_device(hub.hass, dev)
-        if linked is not None:
-            # Name und Bereich vom ShellyElevate-Gerät ableiten (ab 0.21.4): „<Name> HA Panel“ statt Modellname der App.
-            # Gilt für den Gerätenamen der Integration; ein von Hand vergebener Name (name_by_user) bleibt.
-            se_name = linked.name_by_user or linked.name
-            if se_name:
-                info["name"] = f"{se_name} HA Panel"
-            area = ar.async_get(hub.hass).async_get_area(linked.area_id) if linked.area_id else None
-            if area is not None:
-                info["suggested_area"] = area.name
-            if "via_device_id" in getattr(DeviceInfo, "__annotations__", {}):
-                info["via_device_id"] = linked.id
-            elif linked.identifiers:  # HA vor 2026.8
-                info["via_device"] = next(iter(linked.identifiers))
         self._attr_device_info = DeviceInfo(**info)
 
     @property
@@ -75,7 +62,7 @@ class DisplayEntity(Entity):
 
 
 class HwEntity(DisplayEntity):
-    """Hardware des Displays ohne ShellyElevate (ab 0.36.0, HP-039/HP-040); Zustand meldet die App per „hw“."""
+    """Hardware des Displays (ab 0.36.0, HP-039/HP-040); Zustand meldet die App per „hw“."""
 
     @property
     def _hw(self) -> dict[str, Any]:

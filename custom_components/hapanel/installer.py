@@ -1,17 +1,14 @@
-"""Installation und Update von HA Panel huckepack über die Shelly-Elevate-Integration (ab 0.18.0).
+"""Installation und Update von HA Panel über den eigenen adb-Zugang (adb.py) zum Display (ab 0.18.0; stand-alone ab 0.38.0).
 
-Nutzt den adb-Zugang, den shellyelevateintegration je Display hält (entry.runtime_data.adb, AdbManager) – intern, keine
-offizielle Schnittstelle (geplant: PR „install_apk“ upstream). Ablauf:
-1. APK (vorerst /config/hapanel/hapanel.apk mit hapanel.json, später GitHub-Release) per adb installieren;
-   steht in hapanel.json eine sha256, muss sie zur APK passen
-2. ShellyElevate einstellen: Anzeigemodul „app“ mit HA Panel, Lite-Modus aus (offizielle Aktion set_settings)
+Ablauf:
+1. APK (/config/hapanel/hapanel.apk mit hapanel.json) per adb installieren; steht in hapanel.json eine sha256, muss sie
+   zur APK passen
+2. Rechte als Startbildschirm (START_RIGHTS)
 3. Schlüssel und Zugang (Refresh-Token) als Einmal-Einrichtung vormerken: Die Gerätekennung der App (ANDROID_ID) ist
    seit Android 8 je App verschieden und per adb-Shell nicht lesbar; die Integration ordnet Schlüssel und Zugang bei der
    ersten Anmeldung mit diesem Schlüssel zu (devices.DeviceHub.add_setup / authorize, gilt 1 Stunde)
 4. App per adb einrichten: URL, Dashboard, Refresh-Token, Client-ID, Schlüssel
-Nur „update“: nur Schritt 1; Zugang, Schlüssel und Einstellungen bleiben.
-Ab 0.35.0 (HP-038) auch ohne ShellyElevate: host (IP) und title statt device_id; Schritt 2 entfällt, HA Panel ist dann
-Startbildschirm (START_RIGHTS) und schaltet adb selbst (HP-047).
+Nur „update“: nur Schritt 1 und 2; Zugang, Schlüssel und Einstellungen bleiben. HA Panel schaltet adb selbst (HP-047).
 """
 
 from __future__ import annotations
@@ -28,18 +25,18 @@ from typing import Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from homeassistant.helpers import device_registry as dr, issue_registry as ir
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 
 from . import adb as adb_mod, login
 from .const import DOMAIN
-from .elevate import ELEVATE_DOMAIN, PANEL_PACKAGE
 
 _LOGGER = logging.getLogger(__name__)
 
 APK_DIR = "hapanel"
 APK_NAME = "hapanel.apk"
 INFO_NAME = "hapanel.json"
+PANEL_PACKAGE = "io.github.chochb.hapanel"
 
 
 def apk_path(hass: HomeAssistant, name: str = APK_NAME) -> Path:
@@ -60,30 +57,8 @@ async def async_apk_info(hass: HomeAssistant, name: str = INFO_NAME) -> dict[str
     return await hass.async_add_executor_job(_read_info, path)
 
 
-def _elevate(hass: HomeAssistant, device_id: str) -> tuple[Any, Any]:
-    """(ShellyElevate-Eintrag, adb) zu einem Gerät der Shelly-Elevate-Integration."""
-    device = dr.async_get(hass).async_get(device_id)
-    entry = None
-    if device is not None:
-        # ab HA 2026.8: genau ein Eintrag je Gerät (config_entry_id); davor die Menge config_entries
-        ids = [getattr(device, "config_entry_id", None)]
-        if not ids[0]:
-            ids = list(getattr(device, "config_entries", None) or [])
-        for eid in ids:
-            e = hass.config_entries.async_get_entry(eid) if eid else None
-            if e is not None and e.domain == ELEVATE_DOMAIN:
-                entry = e
-                break
-    if entry is None:
-        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_not_elevate")
-    adb = getattr(getattr(entry, "runtime_data", None), "adb", None)
-    if adb is None or not hasattr(adb, "async_install_apk"):
-        adb = None
-    return entry, adb
-
-
 class _OwnAdb:
-    """Eigener adb-Zugang (adb.py) mit derselben Schnittstelle wie der AdbManager von ShellyElevate."""
+    """Eigener adb-Zugang (adb.py)."""
 
     def __init__(self, hass: HomeAssistant, host: str) -> None:
         self.hass, self.host = hass, host
@@ -97,10 +72,10 @@ class _OwnAdb:
 
 @asynccontextmanager
 async def adb_open(hass: HomeAssistant, dev_id: str | None, host: str | None) -> AsyncIterator[None]:
-    """adb für die Dauer einer Installation offen halten (ab 0.32.0, HP-047; Weg je Betriebsart ab 0.33.0).
+    """adb für die Dauer einer Installation offen halten (ab 0.32.0, HP-047).
 
-    Solange gilt der Sollwert nicht; lauscht Port 5555 nicht, schaltet die Integration adb ein (über ShellyElevate oder
-    die App) und wartet bis zu 120 s. Danach gilt wieder der Sollwert.
+    Solange gilt der Sollwert nicht; lauscht Port 5555 nicht, schaltet die Integration adb über die App ein und wartet
+    bis zu 120 s. Danach gilt wieder der Sollwert.
     """
     from .devices import get_hub
 
@@ -122,8 +97,8 @@ async def adb_open(hass: HomeAssistant, dev_id: str | None, host: str | None) ->
         hass.async_create_task(hub.async_adb_refresh(dev_id))
 
 
-async def async_channel(hass: HomeAssistant, host: str | None, elevate_adb: Any, title: str) -> Any:
-    """adb-Weg (ab 0.31.0, HP-037): eigener Zugang, sonst der von ShellyElevate (Übergang bis zur Freigabe am Display)."""
+async def async_channel(hass: HomeAssistant, host: str | None, title: str) -> Any:
+    """Eigener adb-Zugang (ab 0.31.0, HP-037); ohne Freigabe am Display Hinweis als Reparatur und Fehler."""
     state = await adb_mod.async_check(hass, host) if host else "unreachable"
     issue_id = f"adb_unauthorized_{host}"
     if state == "ok":
@@ -133,9 +108,6 @@ async def async_channel(hass: HomeAssistant, host: str | None, elevate_adb: Any,
         # Freigabe-Abfrage steht jetzt am Display: Hinweis als Reparatur
         ir.async_create_issue(hass, DOMAIN, issue_id, is_fixable=False, is_persistent=False, severity=ir.IssueSeverity.WARNING,
                               translation_key="adb_unauthorized", translation_placeholders={"display": title, "host": host or "?"})
-    if elevate_adb is not None:
-        _LOGGER.debug("Eigener adb-Zugang zu %s: %s – nutze ShellyElevate", host, state)
-        return elevate_adb
     raise ServiceValidationError(translation_domain=DOMAIN, translation_key=f"install_adb_{state}",
                                  translation_placeholders={"display": title, "host": host or "?"})
 
@@ -143,9 +115,9 @@ async def async_channel(hass: HomeAssistant, host: str | None, elevate_adb: Any,
 # Rechte für den eigenen Start (App ab 1.39, Autostart.kt). Jeder Schritt einzeln und ohne Abbruch bei Fehlern:
 # - Startbildschirm (ab 0.28.0): HA Panel als HOME-Activity.
 # - „Über anderen Apps einblenden“: ab Android 10 Voraussetzung, damit sich HA Panel aus dem Hintergrund nach vorn holt.
-# - Ausnahme von der Energiesparsteuerung (Doze), wie ShellyElevate.
+# - Ausnahme von der Energiesparsteuerung (Doze).
 # - Unisoc-Displays (X2, Android 8.1): Herstellersperre „autolaunch“ in /data/system/appPowerSaveConfig.xml verwirft die
-#   Startmeldung; Eintrag auf autolaunch/secondarylaunch="2" (wie ShellyElevate). Nur wenn die Datei existiert und su geht;
+#   Startmeldung; Eintrag auf autolaunch/secondarylaunch="2". Nur wenn die Datei existiert und su geht;
 #   per cat statt sed -i, damit Besitzer und SELinux-Kontext bleiben. Wirkt ab dem nächsten Neustart.
 _APSC = (
     r'F=/data/system/appPowerSaveConfig.xml; [ -f "$F" ] || exit 0; P=' + PANEL_PACKAGE + r'; T=/data/local/tmp/hapanel-apsc.tmp; '
@@ -156,7 +128,7 @@ _APSC = (
     r'&& [ -s "$T" ] && cat "$T" > "$F"; rm -f "$T"'
 )
 START_RIGHTS: tuple[str, ...] = (
-    # ab 0.28.0 (HP-038, Entscheidung 22.11.2026): HA Panel ist Startbildschirm, mit und ohne ShellyElevate (App ab 1.51
+    # ab 0.28.0 (HP-038, Entscheidung 22.11.2026): HA Panel ist Startbildschirm (App ab 1.51
     # meldet sich als HOME an; ältere Apps: Befehl schlägt fehl, wird übergangen). Rückfall: Jailbreak-Launcher l.l bleibt.
     f"cmd package set-home-activity {PANEL_PACKAGE}/.MainActivity",
     f"appops set {PANEL_PACKAGE} SYSTEM_ALERT_WINDOW allow",
@@ -164,7 +136,7 @@ START_RIGHTS: tuple[str, ...] = (
     f"pm grant {PANEL_PACKAGE} android.permission.WRITE_SECURE_SETTINGS",
     f"dumpsys deviceidle whitelist +{PANEL_PACKAGE}",
     f"su 0 sh -c {shlex.quote(_APSC)}",
-    # ab 0.35.0 (HP-038): Netzwerk-adb bleibt über Neustart auf 5555 (ohne ShellyElevate setzt es sonst niemand; geht ohne
+    # ab 0.35.0 (HP-038): Netzwerk-adb bleibt über Neustart auf 5555 (setzt sonst niemand; geht ohne
     # root, Befund XL 22.11.2026). Ob adb lauscht, schaltet weiter adb_enabled (HP-047).
     "setprop persist.adb.tcp.port 5555",
 )
@@ -174,22 +146,17 @@ async def _async_start_rights(adb: Any) -> None:
     for cmd in START_RIGHTS:
         try:
             await adb.async_shell(cmd)
-        except Exception:  # noqa: BLE001 – Rechte sind Zusatz; ohne sie startet weiter ShellyElevate HA Panel
+        except Exception:  # noqa: BLE001 – Rechte sind Zusatz; Fehler einzeln übergehen
             _LOGGER.debug("Startrecht nicht gesetzt: %s", cmd.split(" ")[0], exc_info=True)
 
 
-async def async_install(hass: HomeAssistant, device_id: str | None, dashboard: str | None, update_only: bool = False,
-                        apk_name: str = APK_NAME, info_name: str = INFO_NAME, host: str | None = None,
-                        title: str | None = None) -> dict[str, Any]:
-    """Installieren (mit ShellyElevate-Gerät) oder nur aktualisieren (auch ohne: host = IP des Displays)."""
+async def async_install(hass: HomeAssistant, host: str, dashboard: str | None, update_only: bool = False,
+                        apk_name: str = APK_NAME, info_name: str = INFO_NAME, title: str | None = None) -> dict[str, Any]:
+    """Installieren bzw. nur aktualisieren; host = IP des Displays."""
     from .devices import get_hub
 
-    entry, se_adb = _elevate(hass, device_id) if device_id else (None, None)
-    if entry is None and not host:
-        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="install_not_elevate")
-    host = host or (getattr(entry, "data", None) or {}).get("host")
-    title = title or getattr(entry, "title", None) or host
-    adb = await async_channel(hass, host, se_adb, title or "?")
+    title = title or host
+    adb = await async_channel(hass, host, title or "?")
     path = apk_path(hass, apk_name)
     apk = await hass.async_add_executor_job(lambda: path.read_bytes() if path.is_file() else None)
     if not apk:
@@ -200,15 +167,11 @@ async def async_install(hass: HomeAssistant, device_id: str | None, dashboard: s
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_apk_mismatch")
     try:
         await adb.async_install_apk(apk)
-    except Exception as err:  # noqa: BLE001 – Fehlertext der fremden Integration weitergeben
+    except Exception as err:  # noqa: BLE001 – Fehlertext von adb weitergeben
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_failed", translation_placeholders={"error": str(err) or type(err).__name__}) from err
     await _async_start_rights(adb)
-    # Bericht über den adb-Weg (0.31.4): eigener Zugang als Info, Rückfall auf ShellyElevate als Warnung
-    channel = "own" if isinstance(adb, _OwnAdb) else "elevate"
-    if channel == "own":
-        _LOGGER.info("HA Panel auf %s installiert über den eigenen adb-Zugang", host)
-    else:
-        _LOGGER.warning("HA Panel auf %s installiert über den adb von ShellyElevate (eigener Zugang nicht nutzbar)", host)
+    channel = "own"
+    _LOGGER.info("HA Panel auf %s installiert über den eigenen adb-Zugang", host)
     if update_only:
         return {"installed": True, "updated_only": True, "adb": channel}
 
@@ -222,12 +185,6 @@ async def async_install(hass: HomeAssistant, device_id: str | None, dashboard: s
     except NoURLAvailableError as err:
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_no_url") from err
 
-    if entry is not None:
-        await hass.services.async_call(
-            ELEVATE_DOMAIN, "set_settings",
-            {"device_id": [device_id], "settings": {"displayModule": "app", "app.package": PANEL_PACKAGE, "app.keepInFront": True, "liteMode": False}},
-            blocking=True,
-        )
     refresh, token_id = await login.async_issue_new(hass, title)
     key = hub.add_setup(token_id, url_path)
     cmd = " ".join([
@@ -242,6 +199,6 @@ async def async_install(hass: HomeAssistant, device_id: str | None, dashboard: s
     # Meldung „HA Panel einrichten“ ruht, bis sich die App anmeldet (onboard.py)
     from . import onboard
 
-    onboard.mark_installed(entry.entry_id if entry is not None else host)
+    onboard.mark_installed(host)
     onboard.async_sync(hass)
-    return {"installed": True, "dashboard": url_path, "url": base, "adb": channel, "mode": "elevate" if entry is not None else "standalone"}
+    return {"installed": True, "dashboard": url_path, "url": base, "adb": channel}

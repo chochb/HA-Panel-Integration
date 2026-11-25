@@ -1,10 +1,9 @@
 """Eigener adb-Zugang der Integration (ab 0.31.0, HP-037, Entscheidung 22.11.2026).
 
-Mit und ohne ShellyElevate: Installation, Update, Rechte und Einstellungen über eine eigene adb-Verbindung (Bibliothek
-adb-shell) zum Display (Port 5555, IP aus der Anmeldung der App bzw. dem ShellyElevate-Eintrag). Der Schlüssel liegt in
-/config/.storage/hapanel_adbkey(.pub) und wird beim ersten Bedarf erzeugt. Ein neuer Schlüssel muss am Display einmal
-bestätigt werden („USB-Debugging zulassen?“ → „Immer zulassen“); bis dahin nutzt der Installer den adb-Zugang der
-Shelly-Elevate-Integration, falls vorhanden (installer.py), und die Reparatur „adb freigeben“ weist darauf hin.
+Installation, Update, Rechte und Einstellungen über eine eigene adb-Verbindung (Bibliothek adb-shell) zum Display
+(Port 5555, IP aus der Anmeldung der App bzw. dem Kandidaten). Der Schlüssel liegt in /config/.storage/hapanel_adbkey(.pub)
+und wird beim ersten Bedarf erzeugt. Ein neuer Schlüssel muss am Display einmal bestätigt werden („USB-Debugging
+zulassen?“ → „Immer zulassen“); bis dahin weist die Reparatur „adb freigeben“ darauf hin.
 """
 
 from __future__ import annotations

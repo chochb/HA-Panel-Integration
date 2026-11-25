@@ -1,6 +1,6 @@
-"""HA Panel ohne ShellyElevate einrichten (ab 0.35.0, HP-038).
+"""HA Panel auf einem Display einrichten (ab 0.35.0, HP-038).
 
-Gemeinsame Schritte für die Reparatur „HA Panel einrichten (ohne ShellyElevate)“ (Kandidat aus der Integration „shelly“,
+Gemeinsame Schritte für die Reparatur „HA Panel einrichten“ (Kandidat aus der Integration „shelly“,
 onboard.py) und die Optionen der Integration („Display einrichten“ per IP):
 1. adb: Port 5555 erreichbar? Sonst Anleitung (adb über die Shelly-Firmware einschalten) und erneut prüfen.
 2. Freigabe: Verbindung mit dem eigenen Schlüssel, bis zu 60 s auf „Immer zulassen“ am Display warten.
@@ -107,7 +107,7 @@ class StandaloneSteps:
         if self._task is None:
             async def _run() -> None:
                 try:
-                    await installer.async_install(self.hass, None, self.dashboard, host=self.host, title=self.title)
+                    await installer.async_install(self.hass, self.host, self.dashboard, title=self.title)
                 except Exception as err:  # noqa: BLE001 – Fehler im Dialog zeigen
                     self._error = str(err) or type(err).__name__
 
@@ -125,7 +125,7 @@ class StandaloneSteps:
 
 
 class StandaloneFixFlow(StandaloneSteps, RepairsFlow):
-    """Reparatur „HA Panel einrichten (ohne ShellyElevate)“ zu einem Wall Display der Integration „shelly“."""
+    """Reparatur „HA Panel einrichten“ zu einem Wall Display der Integration „shelly“."""
 
     def __init__(self, issue_id: str, shelly_entry_id: str) -> None:
         self.issue_id = issue_id

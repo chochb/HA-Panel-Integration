@@ -1,4 +1,4 @@
-"""Einrichtung von HA Panel: ein Eintrag; Displays ohne ShellyElevate über die Optionen (ab 0.35.0, HP-038)."""
+"""Einrichtung von HA Panel: ein Eintrag; Displays per IP über die Optionen (ab 0.35.0, HP-038)."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ class HaPanelConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class HaPanelOptionsFlow(StandaloneSteps, OptionsFlow):
-    """Optionen: Quelle für neue App-Versionen (dist.py, ab 0.27.0); Display ohne ShellyElevate einrichten (ab 0.35.0)."""
+    """Optionen: Quelle für neue App-Versionen (dist.py, ab 0.27.0); Display einrichten (ab 0.35.0)."""
 
     def __init__(self) -> None:
         self.host = ""
@@ -48,10 +48,12 @@ class HaPanelOptionsFlow(StandaloneSteps, OptionsFlow):
                                                  CONF_APK_SOURCE: (user_input.get(CONF_APK_SOURCE) or "").strip()})
         current = self.config_entry.options.get(CONF_APK_SOURCE, "")
         return self.async_show_form(step_id="source", data_schema=vol.Schema(
-            {vol.Optional(CONF_APK_SOURCE, description={"suggested_value": current}): str}))
+            {vol.Optional(CONF_APK_SOURCE, description={"suggested_value": current}): str}),
+            description_placeholders={"example_local": "http://192.0.2.10:8790/dist",
+                                      "example_github": "https://github.com/chochb/hapanel/releases/latest/download"})
 
     async def async_step_add_display(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Display per IP (Vorschläge: Wall Displays der Integration „shelly“ ohne ShellyElevate)."""
+        """Display per IP (Vorschläge: Wall Displays der Integration „shelly“)."""
         from . import onboard
 
         cands = {c["host"]: c for c in onboard.candidates(self.hass)}
