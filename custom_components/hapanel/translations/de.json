@@ -29,6 +29,12 @@
           "system": "Standard aus Home Assistant",
           "default": "Home Assistant"
         }
+      },
+      "zoom": {
+        "name": "Zoom",
+        "state": {
+          "system": "Systemdichte"
+        }
       }
     },
     "sensor": {

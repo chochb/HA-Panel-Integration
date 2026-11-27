@@ -13,10 +13,11 @@ from .checker import lovelace_dashboards
 from .const import DOMAIN
 from .devices import DeviceError
 from .entity import DisplayEntity, async_setup_display_platform
+from .screen import ZOOM_WIDTHS, ScreenEntity, css_width, sections_columns
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id)])
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id)])
 
 
 # Werte von hass.data im Frontend (homeassistant.components.frontend: DATA_THEMES, DATA_DEFAULT_THEME, DATA_DEFAULT_DARK_THEME)
@@ -173,3 +174,67 @@ class ModeSelect(DisplayEntity, SelectEntity):
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
             ) from err
+
+
+class ZoomSelect(ScreenEntity, SelectEntity):
+    """Zoom (ab 0.39.0, HP-050): feste Stufen als CSS-Breite („435 px“), setzt die Anzeigedichte der App.
+
+    „system“ = Systemdichte. Attribute zeigen je Stufe Breite und Spalten einer Abschnittsansicht, damit man
+    die Stufe wählen kann, bei der wie in HA keine Bedienelemente wegfallen.
+    """
+
+    _attr_icon = "mdi:magnify-plus-outline"
+    _attr_entity_category = EntityCategory.CONFIG
+    _function = None
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "zoom")
+
+    @property
+    def available(self) -> bool:
+        return self._app_available and bool(self.dev.get("width"))
+
+    def _px(self) -> int:
+        return int(self.dev.get("width") or 0)
+
+    def _widths(self) -> list[int]:
+        px = self._px()
+        # nur Stufen mit gültiger App-Dichte (80–640 dpi) und nicht breiter als die Pixelbreite
+        return [w for w in ZOOM_WIDTHS if w <= px and 80 <= round(px * 160 / w) <= 640]
+
+    def _current_width(self) -> int | None:
+        d = self._screen.get("density")
+        return css_width(self._px(), int(d)) if d else None
+
+    @property
+    def options(self) -> list[str]:
+        opts = ["system", *(f"{w} px" for w in self._widths())]
+        cur = self._current_width()
+        if cur and f"{cur} px" not in opts:
+            opts.append(f"{cur} px")
+        return opts
+
+    @property
+    def current_option(self) -> str | None:
+        cur = self._current_width()
+        return f"{cur} px" if cur else "system"
+
+    @property
+    def extra_state_attributes(self) -> dict | None:
+        sysw = css_width(self._px(), self._screen.get("system_density"))
+        return {
+            "css_breite": css_width(self._px(), self._density_dpi()),
+            "system_breite": sysw,
+            "spalten": {o: sections_columns(sysw if o == "system" else int(o.split()[0])) for o in self.options},
+        }
+
+    async def async_select_option(self, option: str) -> None:
+        if option == "system":
+            dpi = 0
+        else:
+            try:
+                w = int(option.split()[0])
+            except (ValueError, IndexError) as err:
+                raise HomeAssistantError(f"Unbekannte Stufe {option}") from err
+            dpi = round(self._px() * 160 / w)
+        await self._send(density=dpi)

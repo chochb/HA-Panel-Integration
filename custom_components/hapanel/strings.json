@@ -29,6 +29,12 @@
           "system": "Home Assistant default",
           "default": "Home Assistant"
         }
+      },
+      "zoom": {
+        "name": "Zoom",
+        "state": {
+          "system": "System density"
+        }
       }
     },
     "sensor": {
