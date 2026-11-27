@@ -16,6 +16,25 @@ from .devices import DeviceError
 from .entity import DisplayEntity
 
 
+# Zoom-Stufen (ab 0.39.0, HP-050): Breite in CSS-Pixeln wie im Browser; Dichte = Pixel · 160 / Breite
+ZOOM_WIDTHS = (360, 384, 411, 435, 480, 540, 600, 720, 800, 960, 1024, 1138, 1280)
+
+
+def css_width(px: int | None, dpi: int | None) -> int | None:
+    """CSS-Breite des Displays bei einer Dichte (dpi); None ohne Pixelbreite."""
+    if not px or not dpi:
+        return None
+    return round(px * 160 / dpi)
+
+
+def sections_columns(width: int | None) -> int | None:
+    """Spalten einer Abschnittsansicht wie hui-sections-view (min. 320 CSS-px, Abstand 8 bzw. 32 ab 600 px, max. 4)."""
+    if not width:
+        return None
+    gap = 8 if width <= 600 else 32
+    return max(1, min(4, (width + gap) // (320 + gap)))
+
+
 class ScreenEntity(DisplayEntity):
     # Funktion für den Anbieter (HP-036): Bildschirm; Helligkeitsautomatik und ihre Eckwerte „brightness“
     _function = "screen"
@@ -26,6 +45,16 @@ class ScreenEntity(DisplayEntity):
     @property
     def available(self) -> bool:
         return bool(self._screen.get("available"))
+
+    @property
+    def _app_available(self) -> bool:
+        """Einstellungen der App selbst (Dichte, Zoom): nur Verbindung und gemeldeter Zustand, nicht die Bildschirmsteuerung (HP-050)."""
+        return self.dev_id in self.hub.online and bool(self._screen)
+
+    def _density_dpi(self) -> int | None:
+        """Wirksame Dichte (App-eigene oder System)."""
+        d = self._screen.get("density") or self._screen.get("system_density")
+        return int(d) if d else None
 
     async def _send(self, **changes: Any) -> None:
         try:

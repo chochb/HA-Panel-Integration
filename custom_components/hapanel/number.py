@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .entity import async_setup_display_platform
-from .screen import ScreenEntity
+from .screen import ScreenEntity, css_width, sections_columns
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
@@ -42,6 +42,11 @@ class ScreenSetting(ScreenEntity, NumberEntity):
         self._attr_icon = icon
 
     @property
+    def available(self) -> bool:
+        # ab 0.39.0 (HP-050): Dichte gehört zur App, nicht zur Bildschirmsteuerung (X2i ohne beschreibbare Helligkeit)
+        return self._app_available if self._setting == "density" else super().available
+
+    @property
     def native_value(self) -> float | None:
         return self._screen.get(self._setting)
 
@@ -49,7 +54,8 @@ class ScreenSetting(ScreenEntity, NumberEntity):
     def extra_state_attributes(self) -> dict | None:
         if self._setting != "density":
             return None
-        return {"systemdichte": self._screen.get("system_density")}
+        w = css_width(self.dev.get("width"), self._density_dpi())
+        return {"systemdichte": self._screen.get("system_density"), "css_breite": w, "spalten": sections_columns(w)}
 
     async def async_set_native_value(self, value: float) -> None:
         await self._send(**{self._setting: int(value) if self._setting in ("min_brightness", "density") else float(value)})
