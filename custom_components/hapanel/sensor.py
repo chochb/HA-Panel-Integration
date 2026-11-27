@@ -14,7 +14,7 @@ from .entity import DisplayEntity, HwEntity, async_setup_display_platform
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Problems(hub, dev_id)] + [Stat(hub, dev_id, *d) for d in STATS]
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Problems(hub, dev_id), Notifications(hub, dev_id)] + [Stat(hub, dev_id, *d) for d in STATS]
                                        + [HwSensor(hub, dev_id, *d) for d in HW_SENSORS])
 
 
@@ -131,4 +131,34 @@ class Problems(DisplayEntity, SensorEntity):
             "geprueft_gegen": a.get("app_version"),
             "geprueft": r.get("checked"),
             "fehler": r.get("error"),
+        }
+
+
+class Notifications(DisplayEntity, SensorEntity):
+    """Offene Mitteilungen am Display (ab 0.41.0, HP-074); Attribute: Dienstname und Liste."""
+
+    _attr_icon = "mdi:message-badge-outline"
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "notifications")
+
+    @property
+    def _items(self) -> list[dict]:
+        from .notifications import get_notifier
+
+        return get_notifier(self.hass).items.get(self.dev_id, [])
+
+    @property
+    def native_value(self) -> int:
+        return len(self._items)
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        from .notifications import get_notifier
+
+        svc = get_notifier(self.hass).services.get(self.dev_id)
+        return {
+            "dienst": f"notify.{svc}" if svc else None,
+            "live": sum(1 for n in self._items if (n.get("data") or {}).get("live_update") in (True, "true", 1)),
+            "mitteilungen": [{"tag": n.get("tag"), "title": n.get("title"), "message": n.get("message")} for n in self._items[-10:]],
         }

@@ -1,0 +1,261 @@
+"""Mitteilungen und Live-Aktivitäten am Display (ab 0.41.0, HP-074/HP-075).
+
+Je Display ein Dienst ``notify.hapanel_<display>`` im Datenformat der Companion App (``notify.mobile_app_*``):
+``message``, ``title`` und ``data`` mit u. a. ``tag``, ``timeout``, ``sticky``, ``importance``/``priority``, ``color``,
+``notification_icon``, ``image``, ``actions``, ``live_update``, ``progress``/``progress_max``, ``chronometer``/``when``.
+Sondernachrichten wie dort: ``clear_notification`` (mit ``data.tag``), ``command_screen_on``/``command_screen_off``.
+
+Die Integration hält die offenen Mitteilungen je Display (gespeichert) und stellt sie beim Verbinden zu, damit nichts
+verloren geht, während ein Display getrennt ist. Tasten und Wegwischen am Display lösen dieselben Ereignisse aus wie
+die Companion App (``mobile_app_notification_action``/``mobile_app_notification_cleared``).
+"""
+
+from __future__ import annotations
+
+import logging
+import time
+import uuid
+from datetime import timedelta
+from typing import Any
+
+import voluptuous as vol
+
+from homeassistant.core import HomeAssistant, ServiceCall, callback
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.dispatcher import async_dispatcher_send
+from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers.storage import Store
+from homeassistant.util import slugify
+
+from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, STORAGE_VERSION
+
+_LOGGER = logging.getLogger(__name__)
+
+NOTIFY_DOMAIN = "notify"
+STORAGE_KEY = f"{DOMAIN}.notifications"
+DATA_NOTIFIER = f"{DOMAIN}_notifier"
+MAX_PER_DEVICE = 50
+# ohne timeout: wie lange eine (nicht wegegewischte) Mitteilung höchstens gepuffert wird
+MAX_AGE = 7 * 24 * 3600
+PURGE_INTERVAL = timedelta(seconds=30)
+
+EVENT_ACTION = "mobile_app_notification_action"
+EVENT_CLEARED = "mobile_app_notification_cleared"
+
+CLEAR = "clear_notification"
+SCREEN_ON = "command_screen_on"
+SCREEN_OFF = "command_screen_off"
+# Companion-Befehle ohne Gegenstück am Display: still annehmen
+IGNORED = {"remove_channel", "request_location_update", "command_update_sensors"}
+
+SERVICE_SCHEMA = vol.Schema(
+    {
+        vol.Required("message"): cv.string,
+        vol.Optional("title"): cv.string,
+        vol.Optional("target"): vol.Any(cv.string, [cv.string]),
+        vol.Optional("data"): dict,
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+
+
+def service_name(name: str) -> str:
+    """Dienstname wie bei mobile_app: hapanel_<Name des Displays als slug>."""
+    return f"{DOMAIN}_{slugify(name) or 'display'}"
+
+
+def _num(v: Any) -> float | None:
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def build(message: str, title: str | None, data: dict[str, Any] | None, now: float | None = None) -> dict[str, Any]:
+    """Mitteilung für das Display aus den Dienstdaten (Companion-Format); Zeiten absolut in ms."""
+    now = time.time() if now is None else now
+    data = dict(data or {})
+    tag = str(data.get("tag") or "") or uuid.uuid4().hex[:12]
+    n: dict[str, Any] = {"tag": tag, "message": message, "title": title or "", "data": data, "created": int(now * 1000)}
+    timeout = _num(data.get("timeout"))
+    if timeout and timeout > 0:
+        n["expires"] = int((now + timeout) * 1000)
+    when = _num(data.get("when"))
+    if when is not None:
+        rel = data.get("when_relative") in (True, "true", "True", 1)
+        n["when_ms"] = int(((now + when) if rel else when) * 1000)
+    return n
+
+
+class Notifier:
+    """Offene Mitteilungen je Display, Dienste notify.hapanel_*, Zustellung und Rückmeldungen."""
+
+    def __init__(self, hass: HomeAssistant) -> None:
+        self.hass = hass
+        self._store: Store = Store(hass, STORAGE_VERSION, STORAGE_KEY)
+        self.items: dict[str, list[dict[str, Any]]] = {}
+        self.services: dict[str, str] = {}  # dev_id -> Dienstname
+        self._unsub = None
+
+    async def async_load(self) -> None:
+        data = await self._store.async_load() or {}
+        self.items = {k: v for k, v in (data.get("items") or {}).items() if isinstance(v, list)}
+        self._unsub = async_track_time_interval(self.hass, self._purge, PURGE_INTERVAL)
+
+    def async_unload(self) -> None:
+        if self._unsub:
+            self._unsub()
+            self._unsub = None
+        for name in self.services.values():
+            self.hass.services.async_remove(NOTIFY_DOMAIN, name)
+        self.services.clear()
+
+    def _save(self) -> None:
+        self._store.async_delay_save(lambda: {"items": self.items}, 2)
+
+    def _changed(self, dev_id: str) -> None:
+        self._save()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
+    # --- Dienste -----------------------------------------------------------------------------------------------
+
+    @callback
+    def register(self, dev_id: str, name: str) -> None:
+        """Dienst für ein Display anlegen (bzw. nach Umbenennen neu)."""
+        svc = service_name(name)
+        old = self.services.get(dev_id)
+        if old == svc:
+            return
+        if old:
+            self.hass.services.async_remove(NOTIFY_DOMAIN, old)
+        if self.hass.services.has_service(NOTIFY_DOMAIN, svc) and svc not in self.services.values():
+            svc = f"{svc}_{dev_id[-4:]}"
+        self.services[dev_id] = svc
+
+        async def _handle(call: ServiceCall) -> None:
+            await self.async_send(dev_id, call.data["message"], call.data.get("title"), call.data.get("data"))
+
+        self.hass.services.async_register(NOTIFY_DOMAIN, svc, _handle, schema=SERVICE_SCHEMA)
+
+    # --- Senden ------------------------------------------------------------------------------------------------
+
+    def _push(self, dev_id: str, payload: dict[str, Any]) -> bool:
+        from .devices import get_hub
+
+        send = get_hub(self.hass).online.get(dev_id)
+        if send is None:
+            return False
+        send(payload)
+        return True
+
+    async def async_send(self, dev_id: str, message: str, title: str | None, data: dict[str, Any] | None) -> None:
+        data = dict(data or {})
+        if message == CLEAR:
+            self.clear(dev_id, str(data.get("tag") or ""))
+            return
+        if message in (SCREEN_ON, SCREEN_OFF):
+            from .devices import get_hub
+
+            try:
+                await get_hub(self.hass).async_set_screen(dev_id, {"on": message == SCREEN_ON})
+            except LookupError as err:
+                _LOGGER.debug("Bildschirm %s nicht schaltbar: %s", dev_id, err)
+            return
+        if message in IGNORED:
+            return
+        n = build(message, title, data)
+        lst = [x for x in self.items.get(dev_id, []) if x.get("tag") != n["tag"]]
+        lst.append(n)
+        self.items[dev_id] = lst[-MAX_PER_DEVICE:]
+        self._changed(dev_id)
+        self._push(dev_id, {"type": "notify", "notification": n})
+
+    @callback
+    def clear(self, dev_id: str, tag: str) -> None:
+        """Mitteilung mit diesem tag entfernen (Dienst clear_notification); am Display verschwindet sie."""
+        before = self.items.get(dev_id, [])
+        after = [x for x in before if x.get("tag") != tag]
+        if len(after) != len(before):
+            self.items[dev_id] = after
+            self._changed(dev_id)
+        self._push(dev_id, {"type": "notify_clear", "tag": tag})
+
+    @callback
+    def sync(self, dev_id: str) -> None:
+        """Beim Verbinden: alle offenen Mitteilungen zustellen (die App ersetzt ihre Liste damit)."""
+        self._purge_dev(dev_id)
+        self._push(dev_id, {"type": "notify_sync", "notifications": self.items.get(dev_id, [])})
+
+    def _purge_dev(self, dev_id: str, now_ms: int | None = None) -> list[str]:
+        now_ms = int(time.time() * 1000) if now_ms is None else now_ms
+        lst = self.items.get(dev_id, [])
+        keep = [x for x in lst if x.get("expires", x.get("created", now_ms) + MAX_AGE * 1000) > now_ms]
+        gone = [x["tag"] for x in lst if x not in keep]
+        if gone:
+            self.items[dev_id] = keep
+            self._changed(dev_id)
+        return gone
+
+    @callback
+    def _purge(self, _now: Any = None) -> None:
+        for dev_id in list(self.items):
+            for tag in self._purge_dev(dev_id):
+                self._push(dev_id, {"type": "notify_clear", "tag": tag})
+
+    # --- Rückmeldungen vom Display -----------------------------------------------------------------------------
+
+    def _event_data(self, dev_id: str, n: dict[str, Any] | None, tag: str) -> dict[str, Any]:
+        from homeassistant.helpers import device_registry as dr
+
+        from .devices import display_name
+
+        n = n or {}
+        out: dict[str, Any] = {k: v for k, v in (n.get("data") or {}).items() if k != "actions" and isinstance(v, (str, int, float, bool))}
+        out.update({"tag": tag, "title": n.get("title", ""), "message": n.get("message", "")})
+        dev = dr.async_get(self.hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+        out["device_id"] = dev.id if dev else None
+        out["display"] = display_name(self.hass, dev_id)
+        out["service"] = self.services.get(dev_id)
+        return out
+
+    @callback
+    def feedback(self, dev_id: str, op: str, tag: str, action: str | None = None, reply: str | None = None) -> None:
+        """Taste gedrückt (op=action) oder weggewischt (op=dismiss) am Display."""
+        n = next((x for x in self.items.get(dev_id, []) if x.get("tag") == tag), None)
+        data = self._event_data(dev_id, n, tag)
+        if op == "action" and action:
+            data["action"] = action
+            if reply is not None:
+                data["reply_text"] = reply
+            self.hass.bus.async_fire(EVENT_ACTION, data)
+            # Companion: Tastendruck schließt die Mitteilung, außer sticky/live
+            if n and not _true((n.get("data") or {}).get("sticky")) and not _true((n.get("data") or {}).get("live_update")):
+                self._remove(dev_id, tag)
+        elif op == "dismiss":
+            self.hass.bus.async_fire(EVENT_CLEARED, data)
+            self._remove(dev_id, tag)
+
+    def _remove(self, dev_id: str, tag: str) -> None:
+        before = self.items.get(dev_id, [])
+        after = [x for x in before if x.get("tag") != tag]
+        if len(after) != len(before):
+            self.items[dev_id] = after
+            self._changed(dev_id)
+
+    def forget(self, dev_id: str) -> None:
+        """Display entfernt: Puffer und Dienst weg."""
+        self.items.pop(dev_id, None)
+        svc = self.services.pop(dev_id, None)
+        if svc:
+            self.hass.services.async_remove(NOTIFY_DOMAIN, svc)
+        self._save()
+
+
+def _true(v: Any) -> bool:
+    return v in (True, "true", "True", 1, "1")
+
+
+def get_notifier(hass: HomeAssistant) -> Notifier:
+    if DATA_NOTIFIER not in hass.data:
+        hass.data[DATA_NOTIFIER] = Notifier(hass)
+    return hass.data[DATA_NOTIFIER]
