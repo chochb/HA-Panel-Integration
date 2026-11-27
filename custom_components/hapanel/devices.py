@@ -40,6 +40,9 @@ PREVIEW_TIMEOUT = 25.0
 
 
 SETUP_TTL = 3600  # Sekunden, die eine Einmal-Einrichtung aus hapanel.install gilt
+# Einstellungen des Bildschirms, die die Einstellungsseite der App melden darf (ab 0.40.0; „on“ ist Zustand, keine Einstellung)
+SCREEN_SETTINGS = frozenset({"enabled", "delay", "wake_proximity", "wake_touch", "keep_awake", "brightness", "auto_brightness",
+                             "min_brightness", "lux_dark", "lux_bright", "density"})
 
 
 class DeviceError(LookupError):
@@ -151,6 +154,36 @@ class DeviceHub:
         if send is not None:
             send({"type": "set_header", "show": bool(show)})
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
+    async def async_local_settings(self, dev_id: str, user_id: str | None, settings: dict[str, Any]) -> None:
+        """Einstellungen von der Einstellungsseite des Displays übernehmen (ab 0.40.0).
+
+        Speichert wie die Entitäten, damit HA und die nächste Anmeldung denselben Stand haben; das Display hat sie
+        schon angewendet (der Rückauftrag ist für die App ohne Wirkung).
+        """
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None or dev_id not in self.online:
+            raise DeviceError("device_unknown", "Unknown display")
+        if dev.get("user_id") and user_id != dev.get("user_id"):
+            raise DeviceError("device_unknown", "Unknown display")
+        screen = settings.get("screen")
+        if isinstance(screen, dict):
+            cfg = {k: v for k, v in screen.items() if k in SCREEN_SETTINGS}
+            if cfg:
+                dev["screen"] = {**(dev.get("screen") or {}), **cfg}
+                self._save()
+                async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        if "mode" in settings:
+            await self.async_set_mode(dev_id, settings["mode"])
+        if "theme" in settings:
+            await self.async_set_theme(dev_id, settings["theme"])
+        if "header" in settings:
+            await self.async_set_header(dev_id, settings["header"])
+        if "night" in settings:
+            dev["night"] = bool(settings["night"])
+            self._save()
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     # --- Freigabe (approval.py) ---
 

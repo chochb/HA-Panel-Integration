@@ -1065,3 +1065,26 @@ async def test_standalone_cleanup(hass: HomeAssistant) -> None:
     p = providers({"hardware": {"provides": ["screen", "relay"]}, "takes_over": ["start"]})
     assert p["screen"] == p["relay"] == p["start"] == "hapanel" and p["lux"] is None
     assert set(p.values()) <= {"hapanel", None}
+
+
+async def test_local_settings(hass: HomeAssistant) -> None:
+    """Einstellungsseite der App (0.40.0): Werte wie über die Entitäten speichern, fremde Schlüssel ignorieren."""
+    from custom_components.hapanel.devices import DeviceError, get_hub
+
+    hub = get_hub(hass)
+    await hub.async_load()
+    hub.devices["d1"] = {"name": "X2", "user_id": "u1", "screen": {"delay": 30}}
+    sent = []
+    hub.online["d1"] = sent.append
+    await hub.async_local_settings("d1", "u1", {"screen": {"delay": 60, "density": 200, "on": False, "x": 1},
+                                               "mode": "dark", "theme": "Mushroom", "header": False, "night": True})
+    dev = hub.devices["d1"]
+    assert dev["screen"] == {"delay": 60, "density": 200}
+    assert dev["mode"] == "dark" and dev["base_theme"] == "Mushroom" and dev["header"] is False and dev["night"] is True
+    assert {p["type"] for p in sent} == {"set_mode", "set_theme", "set_header"}
+    try:
+        await hub.async_local_settings("d1", "fremd", {"header": True})
+        raise AssertionError("fremder Benutzer angenommen")
+    except DeviceError:
+        pass
+    assert dev["header"] is False
