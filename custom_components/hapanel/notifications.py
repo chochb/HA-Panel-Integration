@@ -182,8 +182,12 @@ class Notifier:
 
     @callback
     def sync(self, dev_id: str) -> None:
-        """Beim Verbinden: alle offenen Mitteilungen zustellen (die App ersetzt ihre Liste damit)."""
+        """Beim Verbinden: alle offenen Mitteilungen zustellen (die App ersetzt ihre Liste damit); ab App 1.76."""
+        from .devices import get_hub
+
         self._purge_dev(dev_id)
+        if not supports(get_hub(self.hass).devices.get(dev_id, {}).get("app_version")):
+            return
         self._push(dev_id, {"type": "notify_sync", "notifications": self.items.get(dev_id, [])})
 
     def _purge_dev(self, dev_id: str, now_ms: int | None = None) -> list[str]:
@@ -249,6 +253,15 @@ class Notifier:
         if svc:
             self.hass.services.async_remove(NOTIFY_DOMAIN, svc)
         self._save()
+
+
+def supports(version: str | None) -> bool:
+    """App kennt Mitteilungen (ab 1.76)."""
+    try:
+        major, minor = (int(x) for x in str(version or "").split(".")[:2])
+    except ValueError:
+        return False
+    return (major, minor) >= (1, 76)
 
 
 def _true(v: Any) -> bool:

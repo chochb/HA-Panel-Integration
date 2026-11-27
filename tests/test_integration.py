@@ -1088,3 +1088,40 @@ async def test_local_settings(hass: HomeAssistant) -> None:
     except DeviceError:
         pass
     assert dev["header"] is False
+
+
+async def test_notifications(hass: HomeAssistant, hass_ws_client) -> None:
+    """Mitteilungen (HP-074/HP-075): Dienst je Display, Zustellung, Taste → Companion-Ereignis, Puffer offline."""
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "Arbeitszimmer", "app_version": "1.76"})
+    assert (await device.receive_json())["success"]
+    sync = await device.receive_json()
+    assert sync["event"] == {"type": "notify_sync", "notifications": []}
+    await hass.async_block_till_done()
+    assert hass.services.has_service("notify", "hapanel_arbeitszimmer")
+    await hass.services.async_call("notify", "hapanel_arbeitszimmer", {
+        "title": "Tür", "message": "Klingel", "data": {"tag": "door", "actions": [{"action": "OPEN", "title": "Öffnen"}]}}, blocking=True)
+    ev = (await device.receive_json())["event"]
+    assert ev["type"] == "notify" and ev["notification"]["tag"] == "door" and ev["notification"]["title"] == "Tür"
+    await hass.async_block_till_done()
+    sensor = [s for s in hass.states.async_all("sensor") if s.attributes.get("dienst") == "notify.hapanel_arbeitszimmer"][0]
+    assert sensor.state == "1"
+    fired = []
+    hass.bus.async_listen("mobile_app_notification_action", lambda e: fired.append(e.data))
+    await device.send_json({"id": 2, "type": "hapanel/device/notification", "device_id": "az", "op": "action", "tag": "door", "action": "OPEN"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert fired and fired[0]["action"] == "OPEN" and fired[0]["tag"] == "door" and fired[0]["message"] == "Klingel"
+    assert hass.states.get(sensor.entity_id).state == "0"
+    # offline: puffern, beim Verbinden zustellen; clear_notification entfernt
+    await device.close()
+    await hass.async_block_till_done()
+    await hass.services.async_call("notify", "hapanel_arbeitszimmer", {"message": "Waschmaschine", "data": {"tag": "wm", "live_update": True, "progress": 40, "progress_max": 100}}, blocking=True)
+    await hass.services.async_call("notify", "hapanel_arbeitszimmer", {"message": "Post", "data": {"tag": "post"}}, blocking=True)
+    await hass.services.async_call("notify", "hapanel_arbeitszimmer", {"message": "clear_notification", "data": {"tag": "post"}}, blocking=True)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "Arbeitszimmer", "app_version": "1.76"})
+    assert (await device.receive_json())["success"]
+    sync = (await device.receive_json())["event"]
+    assert [n["tag"] for n in sync["notifications"]] == ["wm"]
