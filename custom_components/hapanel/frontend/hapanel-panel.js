@@ -3,7 +3,8 @@
 // Ab 0.46.1: Aussehen wie ein Dashboard (ha-card, ha-switch, wenn geladen), Reiter nach Bereich.
 // Spricht nur über hapanel/config/* (config_api.py). Ohne Build-Schritt, reines DOM, Farben aus dem HA-Theme.
 // Ab 0.51.0 (HP-091): auch die Einstellungen der Display-Entitäten (Anzeige, Bildschirm, Wartung, Diagnose als Badges).
-// „Nur hier“-Einstellungen (PANEL_ONLY in layout.py) sind im Gerät ausgeblendet, je Eintrag „auch im Gerät zeigen“.
+// „Nur hier“-Einstellungen (PANEL_ONLY in layout.py) haben ab 0.51.1 keine Entität (hapanel/config/setting); das
+// Symbol an der Einstellung legt sie auf Wunsch auch im Gerät an (hapanel/config/on_device).
 // HP-042: Quelle für Hell/Dunkel „Automatisch“. Thermostat: Zeitplan und Übernehmen zugeklappt.
 
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
@@ -147,7 +148,8 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _sig() {
-    const ents = this._dev?.entities || {};
+    const ents = { ...(this._dev?.entities || {}) };
+    for (const k of this._dev?.panel_only || []) delete ents[k];
     return Object.values(ents).map((id) => { const st = this._hass.states[id]; return st ? `${st.state}|${st.last_updated}` : ""; }).join(",");
   }
   set narrow(n) { const ch = this._narrow !== n; this._narrow = n; if (ch && this._data) this._render(); }
@@ -169,6 +171,17 @@ class HaPanelPanel extends HTMLElement {
     } catch (e) { this._msg = `Fehler: ${e.message || e}`; }
     this._render();
   }
+
+  // ab 0.51.1: Einstellungen ohne Entität (adb, Befunde …) alle 15 s nachladen, solange sichtbar und nichts bearbeitet wird
+  connectedCallback() {
+    if (this._timer) return;
+    this._timer = setInterval(() => {
+      const a = this.shadowRoot.activeElement;
+      if (this._data && document.visibilityState === "visible" && !(a && ["INPUT", "SELECT"].includes(a.tagName)) && !this._pickOpen) this._reload();
+    }, 15000);
+  }
+
+  disconnectedCallback() { clearInterval(this._timer); this._timer = null; }
 
   get _dev() { return this._data?.displays.find((d) => d.id === this._sel); }
 
@@ -238,7 +251,7 @@ class HaPanelPanel extends HTMLElement {
     this._lastSig = this._sig();
     this._stale = false;
     w.append(this._badges(d));
-    w.append(this._el("div", { class: "col" }, ...SECTIONS.map(([title, rows]) => this._section(d, title, rows)).filter(Boolean), this._onDevice(d)),
+    w.append(this._el("div", { class: "col" }, ...SECTIONS.map(([title, rows]) => this._section(d, title, rows)).filter(Boolean)),
       this._el("div", { class: "col" }, this._features(d), this._voice(d), this._thermostat(d)));
     if (!this._focusOut) {
       this._focusOut = true;
@@ -268,9 +281,9 @@ class HaPanelPanel extends HTMLElement {
       const st = this._st(d, k);
       if (st && !["unavailable", "unknown"].includes(st.state)) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, l), this._fmt(st)));
     }
-    const pr = this._st(d, "problems");
-    if (pr && !["unavailable", "unknown"].includes(pr.state)) box.append(this._el("div", { class: `badge${Number(pr.state) ? " bad" : ""}` },
-      this._el("span", { class: "k" }, "Befunde"), pr.state));
+    const pr = d.settings?.problems;
+    if (pr?.available && pr.value != null) box.append(this._el("div", { class: `badge${Number(pr.value) ? " bad" : ""}` },
+      this._el("span", { class: "k" }, "Befunde"), String(pr.value)));
     return box;
   }
 
@@ -283,6 +296,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _entRow(d, key, label, sec) {
+    if ((d.panel_only || []).includes(key)) return this._setRow(d, key, label, sec);
     const st = this._st(d, key);
     if (!st) return null;
     const id = st.entity_id;
@@ -332,19 +346,56 @@ class HaPanelPanel extends HTMLElement {
     return box;
   }
 
-  // HP-091: „Nur hier“-Einstellungen wahlweise auch auf der Geräteseite zeigen
-  _onDevice(d) {
-    const keys = (d.panel_only || []).filter((k) => d.entities?.[k]);
-    if (!keys.length) return null;
-    const open = this._open?.has("on_device");
-    const card = this._card("Geräteseite", null);
-    const c = card.content;
-    c.append(this._fold("on_device", "Auch im Gerät zeigen", `${(d.on_device || []).length} von ${keys.length}`));
-    if (!open) return card;
-    c.append(this._el("div", { class: "muted" }, "Diese Einstellungen stehen nur hier; im Gerät sind sie ausgeblendet (in HA unter „nicht angezeigte Entitäten“). Für Automationen und Dashboards bleiben sie nutzbar."));
-    for (const k of keys) c.append(this._row(LABEL[k] || k, d.entities[k],
-      this._toggle((d.on_device || []).includes(k), (on) => this._call({ type: "hapanel/config/on_device", device_id: d.id, key: k, show: on }))));
-    return card;
+  // HP-091 (ab 0.51.1): Einstellung ohne Entität, Wert aus d.settings, setzen über hapanel/config/setting
+  _setRow(d, key, label, sec) {
+    const v = d.settings?.[key];
+    if (!v) return null;
+    const off = !v.available;
+    const set = (value) => this._call({ type: "hapanel/config/setting", device_id: d.id, key, ...(value === undefined ? {} : { value }) });
+    let ctl;
+    if (v.domain === "switch") ctl = this._toggle(v.value, (on) => set(on), off);
+    else if (v.domain === "number") ctl = this._el("span", {}, this._el("input", { type: "number", min: v.min, max: v.max, step: v.step,
+      value: v.value ?? "", disabled: off, onchange: (ev) => set(Number(ev.target.value)) }), v.unit ? this._el("span", { class: "unit" }, ` ${v.unit}`) : null);
+    else if (v.domain === "select") { ctl = this._select(v.value, v.options.map((o) => [o, o]), (o) => set(o)); ctl.disabled = off; }
+    else if (v.domain === "button") {
+      const danger = key === "reboot" || key === "restart_app";
+      const armed = this._armed === key;
+      ctl = this._el("button", { class: "t", disabled: off, onclick: () => {
+        if (danger && !armed) { this._armed = key; this._render(); setTimeout(() => { if (this._armed === key) { this._armed = null; this._render(); } }, 4000); return; }
+        this._armed = null; set();
+      } }, armed ? "Wirklich?" : key === "reset_ignored" ? "Zurücksetzen" : "Ausführen");
+    } else ctl = this._el("span", {}, v.value == null ? "–" : String(v.value));
+    if (off) sec = "nicht verfügbar";
+    const row = this._row(label, sec, ctl, this._deviceIcon(d, key));
+    if (key === "home_on_wake" && v.value) return this._el("div", {}, row, this._homeView(d));
+    return row;
+  }
+
+  // Symbol: Einstellung auch im Gerät (als Entität) zeigen – aus = keine Entität, nicht in Automationen
+  _deviceIcon(d, key) {
+    const on = (d.on_device || []).includes(key);
+    const btn = this._el("button", { class: `eye${on ? " on" : ""}`, title: on ? "Auch im Gerät (Entität vorhanden) – antippen: nur hier" : "Nur hier (keine Entität) – antippen: auch im Gerät zeigen",
+      onclick: () => this._call({ type: "hapanel/config/on_device", device_id: d.id, key, show: !on }) });
+    if (customElements.get("ha-icon")) { const i = document.createElement("ha-icon"); i.icon = on ? "mdi:devices" : "mdi:monitor-off"; i.style.setProperty("--mdc-icon-size", "18px"); btn.append(i); }
+    else btn.append(on ? "im Gerät" : "nur hier");
+    return btn;
+  }
+
+  // HP-090: Seite beim Einschalten (Standard: Startseite)
+  _homeView(d) {
+    const v = d.settings?.home_view?.value || "";
+    const views = this._views?.[d.target];
+    if (views === undefined && d.target) {
+      this._views = this._views || {};
+      this._views[d.target] = null;
+      this._hass.callWS({ type: "lovelace/config", url_path: d.target })
+        .then((cfg) => { this._views[d.target] = (cfg.views || []).map((x, i) => [x.path || String(i), x.title || x.path || `Ansicht ${i + 1}`, x.subview]); this._render(); })
+        .catch(() => { this._views[d.target] = []; this._render(); });
+    }
+    const opts = [["", "Startseite (erste Ansicht)"], ...(views || []).filter((x) => !x[2]).map(([p, t]) => [p, t])];
+    if (v && !opts.some(([p]) => p === v)) opts.push([v, v]);
+    return this._el("div", { class: "guide" }, this._row("Seite beim Einschalten", null,
+      this._select(v, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p }))));
   }
 
   _fold(key, title, extra) {
@@ -412,7 +463,7 @@ class HaPanelPanel extends HTMLElement {
         onchange: (ev) => { t.presets[k] = Number(ev.target.value); this._dirty = true; } }), " °C"))));
     c.append(this._el("div", { class: "row" }, this._el("label", {}, "Außerhalb der Zeitplan-Blöcke"),
       this._select(t.default, PRESETS, (v) => set("default", v))));
-    c.append(this._row("Ohne HA-Verbindung im Vordergrund", "Nach 1 Minute ohne HA zeigt das Display das Thermostat",
+    c.append(this._row("Ohne HA eigenständig", "Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite (ab App 2.03)",
       this._toggle(t.offline_front, (on) => set("offline_front", on))));
     c.append(this._fold("schedule", "Zeitplan", t.schedule_source === "helper" ? "Zeitplan-Helfer" : null));
     if (this._open.has("schedule")) {

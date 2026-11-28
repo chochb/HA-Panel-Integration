@@ -60,10 +60,6 @@ class DisplayEntity(Entity):
         await super().async_added_to_hass()  # ab 0.46.0: Mehrfachvererbung (Assist-Satellit, Pipeline-Auswahl)
         for signal in (SIGNAL_DEVICE_UPDATE, f"{SIGNAL_DEVICE_UPDATE}_result"):
             self.async_on_remove(async_dispatcher_connect(self.hass, signal, self._on_update))
-        # ab 0.51.0 (HP-091): Einstellungen nur für die Seitenleiste im Gerät ausblenden
-        from . import layout
-
-        layout.apply_entity(self.hass, self.hub, self.dev_id, self.entity_id, self.unique_id)
 
     @callback
     def _on_update(self, dev_id: str) -> None:
@@ -144,13 +140,17 @@ async def async_setup_display_platform(
     domain = getattr(factory, "__module__", "").rsplit(".", 1)[-1]
     added: set[str] = set()
 
+    from . import layout
+
     @callback
     def _sync(dev_id: str, initial: bool = False) -> None:
         new: list[Entity] = []
         reg = er.async_get(hass)
         for ent in factory(hub, dev_id):
             uid = ent.unique_id
-            if provided(hub, dev_id, ent._function) and not switched_off(hub, dev_id, ent.feature):
+            # ab 0.51.1 (HP-091): Einstellungen nur der Seitenleiste ohne Entität (außer „auch im Gerät zeigen“)
+            if (provided(hub, dev_id, ent._function) and not switched_off(hub, dev_id, ent.feature)
+                    and not layout.panel_only(hub, dev_id, uid)):
                 if uid not in added:
                     added.add(uid)
                     new.append(ent)

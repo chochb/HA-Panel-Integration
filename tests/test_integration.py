@@ -1358,29 +1358,45 @@ async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client) -> None
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
     reg = er.async_get(hass)
-    adb = reg.async_get_entity_id("switch", "hapanel", "az_adb")
+    # nur Seitenleiste: keine Entität
+    assert reg.async_get_entity_id("switch", "hapanel", "az_adb") is None
+    assert reg.async_get_entity_id("switch", "hapanel", "az_home_on_wake") is None
+    assert reg.async_get_entity_id("button", "hapanel", "az_reboot") is None
     header = reg.async_get_entity_id("switch", "hapanel", "az_header")
-    home = reg.async_get_entity_id("switch", "hapanel", "az_home_on_wake")
-    assert home
-    assert reg.async_get(adb).hidden_by == er.RegistryEntryHider.INTEGRATION
-    assert reg.async_get(home).hidden_by == er.RegistryEntryHider.INTEGRATION
-    assert reg.async_get(header).hidden_by is None
+    assert header
 
     ws = await hass_ws_client(hass)
     await ws.send_json({"id": 1, "type": "hapanel/config/list"})
     d = (await ws.receive_json())["result"]["displays"][0]
-    assert d["entities"]["adb"] == adb and "adb" in d["panel_only"] and d["on_device"] == []
+    assert "adb" not in d["entities"] and "adb" in d["panel_only"] and d["on_device"] == []
+    assert d["settings"]["adb"]["domain"] == "switch" and d["settings"]["reboot"]["domain"] == "button"
+    assert d["settings"]["home_view"]["value"] == ""
     assert d["auto_mode"] == {"source": "switch", "dark": "21:00", "light": "07:00"}
 
+    # Symbol „auch im Gerät“: Entität entsteht, aus: wieder ganz weg
     await ws.send_json({"id": 2, "type": "hapanel/config/on_device", "device_id": "az", "key": "adb", "show": True})
     res = await ws.receive_json()
     assert res["success"] and res["result"]["on_device"] == ["adb"]
-    assert reg.async_get(adb).hidden_by is None
+    await hass.async_block_till_done()
+    adb = reg.async_get_entity_id("switch", "hapanel", "az_adb")
+    assert adb and reg.async_get(adb).hidden_by is None
     await ws.send_json({"id": 3, "type": "hapanel/config/on_device", "device_id": "az", "key": "adb", "show": False})
     assert (await ws.receive_json())["success"]
-    assert reg.async_get(adb).hidden_by == er.RegistryEntryHider.INTEGRATION
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "az_adb") is None
     await ws.send_json({"id": 4, "type": "hapanel/config/on_device", "device_id": "az", "key": "header", "show": True})
     assert not (await ws.receive_json())["success"]
+
+    # Seite beim Einschalten (HP-090) ohne Entität: Auftrag set_screen ans Display, gespeichert
+    await ws.send_json({"id": 7, "type": "hapanel/config/setting", "device_id": "az", "key": "home_view", "value": "kueche"})
+    ev = (await device.receive_json())["event"]
+    while ev["type"] != "set_screen":
+        ev = (await device.receive_json())["event"]
+    assert ev["home_view"] == "kueche"
+    await device.send_json({"id": 3, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+    assert (await device.receive_json())["success"]
+    res = await ws.receive_json()
+    assert res["success"] and res["result"]["settings"]["home_view"]["value"] == "kueche"
 
     # HP-042: Modus „Automatisch“, Quelle Uhrzeit: jetzt liegt zwischen „dunkel ab“ (vor 1 h) und „hell ab“ (in 1 h)
     from datetime import timedelta
@@ -1400,7 +1416,7 @@ async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client) -> None
     while ev["type"] != "set_night":  # Mitteilungen o. ä. vorher
         ev = (await device.receive_json())["event"]
     assert ev["type"] == "set_night" and ev["dark"] is True
-    await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+    await device.send_json({"id": 4, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
     assert hub.devices["az"]["night"] is True
