@@ -1280,3 +1280,23 @@ async def test_notifications(hass: HomeAssistant, hass_ws_client) -> None:
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
     assert hass.states.get(mute.entity_id).state == "off"
+
+
+def test_zoom_factor() -> None:
+    """Zoom als Faktor der Systemdichte, nur bedienbare Stufen (HP-083)."""
+    from types import SimpleNamespace
+
+    from custom_components.hapanel.select import ZoomSelect
+
+    z = object.__new__(ZoomSelect)
+    z.dev_id = "x2"
+    z.hub = SimpleNamespace(devices={"x2": {"width": 720}}, screen={"x2": {"system_density": 280, "density": 0}}, online={"x2": 1})
+    opts = z.options
+    assert opts[0] == "60 %" and opts[-1] == "170 %" and "system" in opts and "105 %" in opts
+    assert z.current_option == "system"
+    z.hub.screen["x2"]["density"] = 350  # 125 %
+    assert z.current_option == "125 %"
+    z.hub.screen["x2"]["density"] = 265  # alter Wert zwischen den Stufen: 95 %
+    assert z.current_option == "95 %"
+    attrs = z.extra_state_attributes
+    assert attrs["systemdichte"] == 280 and attrs["breiten"]["system"] == 411 and attrs["spalten"]["60 %"] == 2
