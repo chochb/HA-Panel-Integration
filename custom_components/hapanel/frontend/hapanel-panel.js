@@ -19,7 +19,7 @@ const FEATURE_NAMES = {
 const SECTIONS = [
   ["Anzeige", [["dashboard", "Dashboard"], ["theme", "Theme"], ["theme_mode", "Modus"], ["header", "Titelleiste"], ["zoom", "Zoom"]]],
   ["Bildschirm", [["screen_saver", "Bildschirmschoner aktiviert"], ["screen_saver_delay", "Bildschirmschoner-Verzögerung"],
-    ["home_on_wake", "Beim Einschalten zur Startseite", "Dashboard springt auf die erste Ansicht, wenn der Bildschirm angeht (ab App 2.02)"],
+    ["home_on_wake", "Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite (ab App 2.04)"],
     ["wake_on_touch", "Durch Berührung aufwecken"], ["wake_on_proximity", "Bei Annäherung aufwecken"],
     ["auto_brightness", "Automatische Helligkeit"], ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
     ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
@@ -395,10 +395,12 @@ class HaPanelPanel extends HTMLElement {
         .then((cfg) => { this._views[d.target] = (cfg.views || []).map((x, i) => [x.path || String(i), x.title || x.path || `Ansicht ${i + 1}`, x.subview]); this._render(); })
         .catch(() => { this._views[d.target] = []; this._render(); });
     }
-    const opts = [["", "Startseite (erste Ansicht)"], ...(views || []).filter((x) => !x[2]).map(([p, t]) => [p, t])];
-    if (v && !opts.some(([p]) => p === v)) opts.push([v, v]);
-    return this._el("div", { class: "guide" }, this._row("Seite beim Einschalten", null,
-      this._select(v, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p }))));
+    // Standard (leer) = erste Ansicht; bei nur einer Ansicht keine Auswahl
+    const opts = (views || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
+    if (opts.length < 2) return null;
+    const cur = v && opts.some(([p]) => p === v) ? v : opts[0][0];
+    return this._el("div", { class: "guide" }, this._row("Dashboard-Seiten", null,
+      this._select(cur, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p === opts[0][0] ? "" : p }))));
   }
 
   _fold(key, title, extra) {
