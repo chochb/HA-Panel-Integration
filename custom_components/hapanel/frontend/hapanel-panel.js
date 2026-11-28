@@ -28,7 +28,8 @@ const SECTIONS = [
 ];
 const DIAGNOSE = [["connected", "Verbunden"], ["ram", "RAM"], ["app_ram", "App-Speicher"], ["app_cpu", "App-CPU"], ["loadavg", "Systemlast"]];
 const LABEL = Object.fromEntries(SECTIONS.flatMap(([, rows]) => rows.map(([k, l]) => [k, l])));
-const AUTO_SOURCES = [["switch", "Schalter „Dunkelmodus“ (z. B. eigene Automation)"], ["sun", "Sonnenstand"], ["times", "Feste Uhrzeiten"]];
+const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
+const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
 const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
 
 const css = `
@@ -328,23 +329,18 @@ class HaPanelPanel extends HTMLElement {
     if (off && dom !== "update") sec = key === "theme_mode" ? "Nur bei Themes mit Hell und Dunkel" : "nicht verfügbar";
     const row = this._row(label, sec, ctl);
     // HP-042: Quelle für „Automatisch“ immer zeigen (wirkt nur bei Modus „Automatisch“)
-    if (key === "theme_mode" && !off) return this._el("div", {}, row, this._autoMode(d, st.state === "auto"));
     return row;
   }
 
   // HP-042: wer bei „Automatisch“ hell/dunkel umschaltet
-  _autoMode(d, active = true) {
-    const a = d.auto_mode || { source: "switch", dark: "21:00", light: "07:00" };
+  _autoMode(d) {
+    const a = d.auto_mode || { source: "sun", dark: "21:00", light: "07:00" };
     const save = async (changes) => { if (await this._call({ type: "hapanel/config/auto_mode", device_id: d.id, changes })) this._render(); };
     const box = this._el("div", { class: "guide" });
-    if (!active) box.append(this._el("div", { class: "muted" }, "Gilt, wenn Modus auf „Automatisch“ steht."));
     box.append(this._row("Hell/Dunkel nach", null, this._select(a.source, AUTO_SOURCES, (v) => save({ source: v }))));
     if (a.source === "times") box.append(this._row("Dunkel ab", null, this._el("input", { type: "time", value: a.dark, onchange: (ev) => save({ dark: ev.target.value }) })),
       this._row("Hell ab", null, this._el("input", { type: "time", value: a.light, onchange: (ev) => save({ light: ev.target.value }) })));
     if (a.source === "sun" && !this._hass.states["sun.sun"]) box.append(this._el("div", { class: "warn" }, "sun.sun fehlt (Integration „Sonne“)."));
-    const night = this._st(d, "night_mode");
-    if (night) box.append(this._row("Dunkelmodus", a.source === "switch" ? "Schalten von Hand oder per Automation" : "Wird beim Wechsel gesetzt; von Hand gilt bis zum nächsten Wechsel",
-      this._toggle(night.state === "on", (on) => this._svc("switch", on ? "turn_on" : "turn_off", night.entity_id))));
     return box;
   }
 
@@ -358,7 +354,10 @@ class HaPanelPanel extends HTMLElement {
     if (v.domain === "switch") ctl = this._toggle(v.value, (on) => set(on), off);
     else if (v.domain === "number") ctl = this._el("span", {}, this._el("input", { type: "number", min: v.min, max: v.max, step: v.step,
       value: v.value ?? "", disabled: off, onchange: (ev) => set(Number(ev.target.value)) }), v.unit ? this._el("span", { class: "unit" }, ` ${v.unit}`) : null);
-    else if (v.domain === "select") { ctl = this._select(v.value, v.options.map((o) => [o, o]), (o) => set(o)); ctl.disabled = off; }
+    else if (v.domain === "select") {
+      ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : o]), (o) => set(o));
+      ctl.disabled = off;
+    }
     else if (v.domain === "button") {
       const danger = key === "reboot" || key === "restart_app";
       const armed = this._armed === key;
@@ -367,9 +366,11 @@ class HaPanelPanel extends HTMLElement {
         this._armed = null; set();
       } }, armed ? "Wirklich?" : key === "reset_ignored" ? "Zurücksetzen" : "Ausführen");
     } else ctl = this._el("span", {}, v.value == null ? "–" : String(v.value));
-    if (off) sec = "nicht verfügbar";
+    if (off) sec = key === "theme_mode" ? "Nur bei Themes mit Hell und Dunkel" : "nicht verfügbar";
     const row = this._row(label, sec, ctl, this._deviceIcon(d, key));
     if (key === "home_on_wake" && v.value) return this._el("div", {}, row, this._homeView(d));
+    // HP-042: nur bei „Automatisch“ die Quelle (Sonnenstand oder Uhrzeit); Hell/Dunkel fest ohne weitere Optionen
+    if (key === "theme_mode" && !off && v.value === "auto") return this._el("div", {}, row, this._autoMode(d));
     return row;
   }
 

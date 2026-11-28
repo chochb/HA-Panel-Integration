@@ -1,9 +1,8 @@
 """Hell/Dunkel automatisch (ab 0.51.0, HP-042).
 
-Bei Modus „Automatisch“ entscheidet der Schalter „Dunkelmodus“. Wer ihn setzt, wählt man je Display
-(devices[id]["auto_mode"]):
-- switch: niemand (Schalter von Hand oder per eigener HA-Automation, wie bisher)
-- sun: Sonnenstand (sun.sun unter dem Horizont = dunkel)
+Bei Modus „Automatisch“ setzt die Integration den Dunkelmodus des Displays (devices[id]["night"]) je Display nach
+(devices[id]["auto_mode"]; ab 0.51.2 ohne Schalter „Dunkelmodus“, „switch“ gilt als „sun“):
+- sun: Sonnenstand (sun.sun unter dem Horizont = dunkel, Standard)
 - times: feste Uhrzeiten (dunkel ab „dark“, hell ab „light“, über Mitternacht)
 Geschaltet wird nur beim Wechsel (und beim Einstellen); ein Umschalten von Hand gilt bis zum nächsten Wechsel.
 """
@@ -16,8 +15,8 @@ from typing import Any
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.util import dt as dt_util
 
-SOURCES = ("switch", "sun", "times")
-DEFAULT = {"source": "switch", "dark": "21:00", "light": "07:00"}
+SOURCES = ("sun", "times")
+DEFAULT = {"source": "sun", "dark": "21:00", "light": "07:00"}
 
 
 def _hhmm(v: Any, fallback: str) -> str:

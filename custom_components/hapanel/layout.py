@@ -20,12 +20,12 @@ from .const import DOMAIN
 
 PANEL_ONLY = (
     "adb", "restart_app", "reboot", "auto_brightness", "wake_on_proximity", "wake_on_touch", "screen_saver_delay",
-    "lux_dark", "lux_bright", "dashboard", "reset_ignored", "problems", "home_on_wake",
+    "lux_dark", "lux_bright", "dashboard", "reset_ignored", "problems", "home_on_wake", "theme_mode",
 )
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
 EXTRA = ("home_view",)
-BOTH = ("app_update", "screen_saver", "theme_mode", "theme", "header", "zoom")
+BOTH = ("app_update", "screen_saver", "theme", "header", "zoom")
 DIAGNOSE = ("connected", "ram", "app_ram", "app_cpu", "loadavg")
 
 
@@ -76,6 +76,8 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
         domain, ent = "number", number.ScreenDelay(hub, dev_id)
     elif key in {d[1] for d in number.SETTINGS}:
         domain, ent = "number", number.ScreenSetting(hub, dev_id, *next(d for d in number.SETTINGS if d[1] == key))
+    elif key == "theme_mode":  # ab 0.51.2: Modus optional im Gerät (für eigene Automationen)
+        domain, ent = "select", select.ModeSelect(hub, dev_id)
     elif key == "dashboard":
         domain, ent = "select", select.DashboardSelect(hub, dev_id)
     elif key == "problems":

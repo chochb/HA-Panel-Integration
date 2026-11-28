@@ -453,6 +453,11 @@ class DeviceHub:
                 raise DeviceError("device_offline", "Display is not connected")
             return
         await self.async_request(dev_id, {"type": "set_screen", **changes}, timeout=10)
+        # ab 0.51.2: Zustand gleich übernehmen (die Meldung der App kommt erst ~300 ms später; vorher sprang die
+        # Seitenleiste auf den alten Wert zurück)
+        if cfg and dev_id in self.screen:
+            self.screen[dev_id] = {**self.screen[dev_id], **cfg}
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     async def async_set_relay(self, dev_id: str, relay: int, on: bool) -> None:
         """Relais des Displays schalten (ab 0.36.0, HP-040; relay ab 0). Zustand meldet die App danach per „hw“."""
