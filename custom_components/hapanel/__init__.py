@@ -142,6 +142,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if domain == DOMAIN and iid.startswith(("elevate_", "adb_fallback_")):
             ir.async_delete_issue(hass, DOMAIN, iid)
 
+    hw_sig: dict[str, tuple] = {}
+
     @callback
     def _providers(dev_id: str) -> None:
         """Anbieter je Funktion (HP-036) aus den Angaben der App; Anlass: Anmeldung oder Zustandsmeldung."""
@@ -149,10 +151,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if dev is None or dev_id not in hub.online or not isinstance(dev.get("hardware"), dict):
             return  # ohne Angaben der App (vor 1.50) bleibt es bei „unbekannt“
         result = providers_mod.providers(dev)
-        if dev.get("providers") != result:
+        # ab 0.43.0 (HP-082): auch geänderte Ausstattung (Tasten, Relais) gleicht die Entitäten ab
+        hw = dev["hardware"]
+        sig = (tuple(hw.get("buttons") or []), hw.get("relays"))
+        if dev.get("providers") != result or hw_sig.get(dev_id, sig) != sig:
             dev["providers"] = result
             hub._save()
+            hw_sig[dev_id] = sig
             async_dispatcher_send(hass, SIGNAL_PROVIDERS, dev_id)
+        hw_sig[dev_id] = sig
 
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _providers))
 
