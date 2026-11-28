@@ -1097,7 +1097,7 @@ async def test_notifications(hass: HomeAssistant, hass_ws_client) -> None:
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "name": "Arbeitszimmer", "app_version": "1.76"})
     assert (await device.receive_json())["success"]
     sync = await device.receive_json()
-    assert sync["event"] == {"type": "notify_sync", "notifications": []}
+    assert sync["event"] == {"type": "notify_sync", "notifications": [], "mute": 0}
     await hass.async_block_till_done()
     assert hass.services.has_service("notify", "hapanel_arbeitszimmer")
     await hass.services.async_call("notify", "hapanel_arbeitszimmer", {
@@ -1125,3 +1125,13 @@ async def test_notifications(hass: HomeAssistant, hass_ws_client) -> None:
     assert (await device.receive_json())["success"]
     sync = (await device.receive_json())["event"]
     assert [n["tag"] for n in sync["notifications"]] == ["wm"]
+    # Stumm (0.42.0): Schalter → Display; Display → Schalter
+    mute = [s for s in hass.states.async_all("switch") if s.entity_id.endswith("_notifications_muted") or "stumm" in s.entity_id or "mute" in s.entity_id][0]
+    assert mute.state == "off"
+    await hass.services.async_call("switch", "turn_on", {"entity_id": mute.entity_id}, blocking=True)
+    assert (await device.receive_json())["event"] == {"type": "notify_mute", "mute": -1}
+    assert hass.states.get(mute.entity_id).state == "on"
+    await device.send_json({"id": 3, "type": "hapanel/device/notification", "device_id": "az", "op": "mute", "until": 0})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert hass.states.get(mute.entity_id).state == "off"

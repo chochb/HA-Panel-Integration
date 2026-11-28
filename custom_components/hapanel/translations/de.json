@@ -78,6 +78,9 @@
       }
     },
     "switch": {
+      "notifications_muted": {
+        "name": "Mitteilungen stumm"
+      },
       "night_mode": {
         "name": "Dunkelmodus"
       },

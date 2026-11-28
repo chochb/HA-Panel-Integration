@@ -253,8 +253,9 @@ async def ws_device_settings(hass: HomeAssistant, connection: websocket_api.Acti
     {
         vol.Required("type"): "hapanel/device/notification",
         vol.Required("device_id"): str,
-        vol.Required("op"): vol.In(["action", "dismiss"]),
-        vol.Required("tag"): str,
+        vol.Required("op"): vol.In(["action", "dismiss", "mute"]),
+        vol.Optional("tag", default=""): str,
+        vol.Optional("until"): vol.Coerce(int),
         vol.Optional("action"): str,
         vol.Optional("reply"): str,
     }
@@ -270,7 +271,11 @@ def ws_device_notification(hass: HomeAssistant, connection: websocket_api.Active
     if dev is None or msg["device_id"] not in hub.online or (dev.get("user_id") and user_id != dev.get("user_id")):
         _device_error(connection, msg["id"], LookupError())
         return
-    get_notifier(hass).feedback(msg["device_id"], msg["op"], msg["tag"], msg.get("action"), msg.get("reply"))
+    if msg["op"] == "mute":
+        # ab 0.42.0: Stumm am Display gesetzt/aufgehoben → Schalter
+        get_notifier(hass).set_mute(msg["device_id"], msg.get("until", 0), from_display=True)
+    else:
+        get_notifier(hass).feedback(msg["device_id"], msg["op"], msg["tag"], msg.get("action"), msg.get("reply"))
     connection.send_result(msg["id"])
 
 

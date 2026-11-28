@@ -78,6 +78,9 @@
       }
     },
     "switch": {
+      "notifications_muted": {
+        "name": "Mute notifications"
+      },
       "night_mode": {
         "name": "Dark mode"
       },

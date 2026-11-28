@@ -8,6 +8,9 @@ Sondernachrichten wie dort: ``clear_notification`` (mit ``data.tag``), ``command
 Die Integration hält die offenen Mitteilungen je Display (gespeichert) und stellt sie beim Verbinden zu, damit nichts
 verloren geht, während ein Display getrennt ist. Tasten und Wegwischen am Display lösen dieselben Ereignisse aus wie
 die Companion App (``mobile_app_notification_action``/``mobile_app_notification_cleared``).
+
+Ab 0.42.0: „Stumm“ je Display (Schalter ``switch.*_mitteilungen_stumm`` bzw. Langdruck-Menü am Display): keine Banner,
+kein Wecken, kein Leuchtbalken. Wert ``mute`` = bis (ms), ``-1`` = bis zum Ausschalten, ``0`` = aus.
 """
 
 from __future__ import annotations
@@ -35,6 +38,7 @@ NOTIFY_DOMAIN = "notify"
 STORAGE_KEY = f"{DOMAIN}.notifications"
 DATA_NOTIFIER = f"{DOMAIN}_notifier"
 MAX_PER_DEVICE = 50
+MUTE_FOREVER = -1
 # ohne timeout: wie lange eine (nicht wegegewischte) Mitteilung höchstens gepuffert wird
 MAX_AGE = 7 * 24 * 3600
 PURGE_INTERVAL = timedelta(seconds=30)
@@ -95,11 +99,13 @@ class Notifier:
         self._store: Store = Store(hass, STORAGE_VERSION, STORAGE_KEY)
         self.items: dict[str, list[dict[str, Any]]] = {}
         self.services: dict[str, str] = {}  # dev_id -> Dienstname
+        self.mute: dict[str, int] = {}  # dev_id -> bis (ms) bzw. MUTE_FOREVER
         self._unsub = None
 
     async def async_load(self) -> None:
         data = await self._store.async_load() or {}
         self.items = {k: v for k, v in (data.get("items") or {}).items() if isinstance(v, list)}
+        self.mute = {k: int(v) for k, v in (data.get("mute") or {}).items() if isinstance(v, (int, float))}
         self._unsub = async_track_time_interval(self.hass, self._purge, PURGE_INTERVAL)
 
     def async_unload(self) -> None:
@@ -111,7 +117,7 @@ class Notifier:
         self.services.clear()
 
     def _save(self) -> None:
-        self._store.async_delay_save(lambda: {"items": self.items}, 2)
+        self._store.async_delay_save(lambda: {"items": self.items, "mute": self.mute}, 2)
 
     def _changed(self, dev_id: str) -> None:
         self._save()
@@ -188,7 +194,32 @@ class Notifier:
         self._purge_dev(dev_id)
         if not supports(get_hub(self.hass).devices.get(dev_id, {}).get("app_version")):
             return
-        self._push(dev_id, {"type": "notify_sync", "notifications": self.items.get(dev_id, [])})
+        self._push(dev_id, {"type": "notify_sync", "notifications": self.items.get(dev_id, []), "mute": self.mute_value(dev_id)})
+
+    # --- Stumm (ab 0.42.0) -------------------------------------------------------------------------------------
+
+    def mute_value(self, dev_id: str, now_ms: int | None = None) -> int:
+        """Stumm bis (ms), MUTE_FOREVER oder 0 (aus bzw. abgelaufen)."""
+        now_ms = int(time.time() * 1000) if now_ms is None else now_ms
+        v = self.mute.get(dev_id, 0)
+        return v if v == MUTE_FOREVER or v > now_ms else 0
+
+    def is_muted(self, dev_id: str) -> bool:
+        return self.mute_value(dev_id) != 0
+
+    @callback
+    def set_mute(self, dev_id: str, until: int, from_display: bool = False) -> None:
+        """Stumm setzen (until: ms, MUTE_FOREVER, 0 = aus); das Display bekommt es sofort, sonst beim Verbinden."""
+        until = int(until)
+        if until != MUTE_FOREVER and until <= int(time.time() * 1000):
+            until = 0
+        if until:
+            self.mute[dev_id] = until
+        else:
+            self.mute.pop(dev_id, None)
+        self._changed(dev_id)
+        if not from_display:
+            self._push(dev_id, {"type": "notify_mute", "mute": until})
 
     def _purge_dev(self, dev_id: str, now_ms: int | None = None) -> list[str]:
         now_ms = int(time.time() * 1000) if now_ms is None else now_ms
@@ -205,6 +236,11 @@ class Notifier:
         for dev_id in list(self.items):
             for tag in self._purge_dev(dev_id):
                 self._push(dev_id, {"type": "notify_clear", "tag": tag})
+        # abgelaufenes Stumm: Schalter aus
+        for dev_id, v in list(self.mute.items()):
+            if v != MUTE_FOREVER and v <= int(time.time() * 1000):
+                self.mute.pop(dev_id)
+                self._changed(dev_id)
 
     # --- Rückmeldungen vom Display -----------------------------------------------------------------------------
 
@@ -249,6 +285,7 @@ class Notifier:
     def forget(self, dev_id: str) -> None:
         """Display entfernt: Puffer und Dienst weg."""
         self.items.pop(dev_id, None)
+        self.mute.pop(dev_id, None)
         svc = self.services.pop(dev_id, None)
         if svc:
             self.hass.services.async_remove(NOTIFY_DOMAIN, svc)

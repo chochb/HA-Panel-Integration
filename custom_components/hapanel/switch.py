@@ -24,7 +24,7 @@ from .screen import ScreenEntity
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
-                                       lambda hub, dev_id: [NightSwitch(hub, dev_id), HeaderSwitch(hub, dev_id), AdbSwitch(hub, dev_id)]
+                                       lambda hub, dev_id: [NightSwitch(hub, dev_id), HeaderSwitch(hub, dev_id), AdbSwitch(hub, dev_id), MuteSwitch(hub, dev_id)]
                                        + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES]
                                        + [Relay(hub, dev_id, i) for i in range(hw_relays(hub, dev_id))])
 
@@ -190,6 +190,47 @@ class AdbSwitch(DisplayEntity, SwitchEntity):
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
             ) from err
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._set(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._set(False)
+
+
+class MuteSwitch(DisplayEntity, SwitchEntity):
+    """Mitteilungen stumm (ab 0.42.0, HP-074): keine Banner, kein Wecken, kein Leuchtbalken.
+
+    Ein am Display für eine Zeit gesetztes Stumm zeigt der Schalter als an (Attribut „bis“); Einschalten in HA gilt bis
+    zum Ausschalten.
+    """
+
+    _attr_icon = "mdi:bell-off-outline"
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "notifications_muted")
+
+    @property
+    def is_on(self) -> bool:
+        from .notifications import get_notifier
+
+        return get_notifier(self.hass).is_muted(self.dev_id)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        from datetime import datetime, timezone
+
+        from .notifications import MUTE_FOREVER, get_notifier
+
+        v = get_notifier(self.hass).mute_value(self.dev_id)
+        return {"bis": datetime.fromtimestamp(v / 1000, timezone.utc).isoformat() if v not in (0, MUTE_FOREVER) else None}
+
+    async def _set(self, on: bool) -> None:
+        from .notifications import MUTE_FOREVER, get_notifier
+
+        if self.dev_id not in self.hub.devices:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="device_unknown")
+        get_notifier(self.hass).set_mute(self.dev_id, MUTE_FOREVER if on else 0)
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         await self._set(True)
