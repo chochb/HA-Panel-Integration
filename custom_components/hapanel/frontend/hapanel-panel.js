@@ -411,7 +411,7 @@ class HaPanelPanel extends HTMLElement {
 
   _badges(d) {
     const box = this._el("div", { class: "badges" });
-    box.append(this._el("div", { class: `badge${d.online ? "" : " bad"}` }, this._el("span", { class: "k" }, d.model || "Display"), d.online ? "verbunden" : "getrennt"));
+    box.append(this._el("div", { class: `badge${d.online ? "" : " bad"}` }, this._el("span", { class: "k" }, d.name || "Display"), d.online ? "verbunden" : "getrennt"));
     if (d.app_version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "App"), d.app_version));
     for (const [k, l] of DIAGNOSE.slice(1)) {
       const st = this._st(d, k);
@@ -545,7 +545,7 @@ class HaPanelPanel extends HTMLElement {
 
   // --- Funktionen (HP-086) ---
   _features(d) {
-    const card = this._card("Funktionen", { sub: `${d.name}${d.model ? ` · ${d.model}` : ""}${d.app_version ? ` · App ${d.app_version}` : ""}`,
+    const card = this._card("Funktionen", {
       help: "Abgewählte Funktionen verlieren ihre Entitäten; das Display liest und meldet sie nicht mehr." });
     const c = card.content;
     if (!d.features.length) { c.append(this._el("div", { class: "muted" }, "Keine abwählbaren Funktionen gemeldet (Display noch nicht verbunden?).")); return card; }
