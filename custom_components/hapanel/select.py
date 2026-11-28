@@ -180,7 +180,7 @@ class ZoomSelect(ScreenEntity, SelectEntity):
     """Zoom als Faktor der Systemdichte (ab 0.44.0, HP-083; vorher CSS-Breiten, HP-050).
 
     „system“ = 100 % (Systemdichte). Höherer Faktor = größerer Inhalt (dpi = Systemdichte × Faktor). Angeboten werden
-    5-%-Stufen im bedienbaren Bereich: CSS-Breite mindestens ZOOM_MIN_CSS (eine Abschnittsspalte), höchstens die
+    5-%-Stufen im bedienbaren Bereich: CSS-Breite mindestens ZOOM_MIN_CSS, höchstens die
     Pixelbreite (Dichte nicht unter 1,0), dazu ZOOM_MIN_PCT…ZOOM_MAX_PCT. Attribute zeigen je Stufe Breite und Spalten.
     """
 

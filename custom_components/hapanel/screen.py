@@ -18,9 +18,9 @@ from .entity import DisplayEntity
 
 # Zoom-Stufen (ab 0.39.0, HP-050): Breite in CSS-Pixeln wie im Browser; Dichte = Pixel · 160 / Breite
 # Zoom (ab 0.44.0, HP-083): Faktor der Systemdichte in 5-%-Stufen; bedienbar nur mit mindestens einer Spalte
-# einer Abschnittsansicht (320 CSS-px) und ohne Dichte unter 1,0 (CSS-Breite höchstens Pixelbreite)
+# von 240 CSS-px (ab 0.44.1; eine Abschnittsspalte hat sonst 320) und ohne Dichte unter 1,0 (CSS-Breite höchstens Pixelbreite)
 ZOOM_MIN_PCT, ZOOM_MAX_PCT, ZOOM_STEP_PCT = 50, 200, 5
-ZOOM_MIN_CSS = 320
+ZOOM_MIN_CSS = 240  # ab 0.44.1: unter einer Spalte (320) noch bedienbar, Karten werden schmaler
 
 
 def css_width(px: int | None, dpi: int | None) -> int | None:

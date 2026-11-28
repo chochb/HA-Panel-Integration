@@ -1292,7 +1292,7 @@ def test_zoom_factor() -> None:
     z.dev_id = "x2"
     z.hub = SimpleNamespace(devices={"x2": {"width": 720}}, screen={"x2": {"system_density": 280, "density": 0}}, online={"x2": 1})
     opts = z.options
-    assert opts[0] == "60 %" and opts[-1] == "125 %" and "system" in opts and "105 %" in opts
+    assert opts[0] == "60 %" and opts[-1] == "170 %" and "system" in opts and "105 %" in opts
     assert z.current_option == "system"
     z.hub.screen["x2"]["density"] = 350  # 125 %
     assert z.current_option == "125 %"
