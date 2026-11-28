@@ -142,7 +142,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if domain == DOMAIN and iid.startswith(("elevate_", "adb_fallback_")):
             ir.async_delete_issue(hass, DOMAIN, iid)
 
-    hw_sig: dict[str, tuple] = {}
+    hw_sig: dict[str, tuple] = {
+        d: (tuple(v["hardware"].get("buttons") or []), v["hardware"].get("relays"))
+        for d, v in hub.devices.items() if isinstance(v.get("hardware"), dict)
+    }
 
     @callback
     def _providers(dev_id: str) -> None:
