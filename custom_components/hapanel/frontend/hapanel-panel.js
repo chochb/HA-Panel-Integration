@@ -327,15 +327,17 @@ class HaPanelPanel extends HTMLElement {
     } else ctl = this._el("span", {}, off ? "–" : this._fmt(st));
     if (off && dom !== "update") sec = key === "theme_mode" ? "Nur bei Themes mit Hell und Dunkel" : "nicht verfügbar";
     const row = this._row(label, sec, ctl);
-    if (key === "theme_mode" && st.state === "auto") return this._el("div", {}, row, this._autoMode(d));
+    // HP-042: Quelle für „Automatisch“ immer zeigen (wirkt nur bei Modus „Automatisch“)
+    if (key === "theme_mode" && !off) return this._el("div", {}, row, this._autoMode(d, st.state === "auto"));
     return row;
   }
 
   // HP-042: wer bei „Automatisch“ hell/dunkel umschaltet
-  _autoMode(d) {
+  _autoMode(d, active = true) {
     const a = d.auto_mode || { source: "switch", dark: "21:00", light: "07:00" };
     const save = async (changes) => { if (await this._call({ type: "hapanel/config/auto_mode", device_id: d.id, changes })) this._render(); };
     const box = this._el("div", { class: "guide" });
+    if (!active) box.append(this._el("div", { class: "muted" }, "Gilt, wenn Modus auf „Automatisch“ steht."));
     box.append(this._row("Hell/Dunkel nach", null, this._select(a.source, AUTO_SOURCES, (v) => save({ source: v }))));
     if (a.source === "times") box.append(this._row("Dunkel ab", null, this._el("input", { type: "time", value: a.dark, onchange: (ev) => save({ dark: ev.target.value }) })),
       this._row("Hell ab", null, this._el("input", { type: "time", value: a.light, onchange: (ev) => save({ light: ev.target.value }) })));
