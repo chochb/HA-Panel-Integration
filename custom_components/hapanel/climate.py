@@ -16,7 +16,7 @@ from .devices import DeviceError
 from .entity import HwEntity, async_setup_display_platform, hw_relays
 from . import thermostat
 
-PRESET_MODES = ["schedule", *thermostat.PRESETS]
+PRESET_MODES = ["schedule", *thermostat.TEMPS]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:

@@ -492,7 +492,7 @@ class DeviceHub:
             if key in changes:
                 cfg[key] = float(changes[key])
         if "presets" in changes:
-            cfg["presets"] = {p: float((changes["presets"] or {}).get(p, cfg["presets"][p])) for p in thermostat.PRESETS}
+            cfg["presets"] = {p: float((changes["presets"] or {}).get(p, cfg["presets"][p])) for p in thermostat.TEMPS}
         if changes.get("default") in thermostat.PRESETS:
             cfg["default"] = changes["default"]
         if changes.get("schedule_source") in ("own", "helper"):
@@ -533,7 +533,7 @@ class DeviceHub:
             _LOGGER.warning("BLE-Rechte für %s nicht gesetzt: %s", dev_id, err)
 
     async def async_set_thermostat(self, dev_id: str, **changes: Any) -> None:
-        """Betrieb am Display ändern: mode (heat/off), preset (schedule/comfort/eco/sleep), target (°C)."""
+        """Betrieb am Display ändern: mode (heat/off), preset (schedule/comfort/eco/sleep/away), target (°C)."""
         if dev_id not in self.online:
             raise DeviceError("device_offline", "Display is not connected")
         res = await self.async_request(dev_id, {"type": "set_thermostat", **changes}, timeout=10)

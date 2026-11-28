@@ -5,6 +5,8 @@
 
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
+// ab 0.47.0: Abwesend hat eine eigene Temperatur, ist aber kein Zeitplan-Block
+const TEMPS = [...PRESETS, ["away", "Abwesend"]];
 const FEATURE_NAMES = {
   relay_1: "Relais 1", relay_2: "Relais 2", input_1: "Eingang 1 (SW-Klemme)", buttons: "Tasten",
   lux: "Lichtsensor", proximity: "Näherungssensor", temperature: "Temperatursensor", humidity: "Feuchtesensor",
@@ -216,8 +218,11 @@ class HaPanelPanel extends HTMLElement {
       this._el("span", { class: "chip" }, `${st.current ?? "–"} °C · ${{ ble: "Bluetooth", ha: "HA", display: "Display" }[st.source] || "kein Messwert"}`),
       this._el("span", { class: "chip" }, `Soll ${st.target ?? "–"} °C`),
       this._el("span", { class: "chip" }, { heating: "heizt", idle: "aus (Soll erreicht)", off: "aus" }[st.action] || "–"),
-      st.preset ? this._el("span", { class: "chip" }, ({ schedule: "Zeitplan", comfort: "Komfort", eco: "Eco", sleep: "Nacht", manual: "Manuell" })[st.preset] || st.preset) : null));
+      st.preset ? this._el("span", { class: "chip" }, ({ schedule: "Zeitplan", comfort: "Komfort", eco: "Eco", sleep: "Nacht", away: "Abwesend", manual: "Manuell" })[st.preset] || st.preset) : null));
     c.append(this._row("Thermostat einschalten", null, this._toggle(t.enabled, (on) => set("enabled", on))));
+    if (t.enabled && st) c.append(this._row("Abwesend", "Hält die Abwesend-Temperatur, bis es aufgehoben wird (auch ohne HA)",
+      this._toggle(st.preset === "away", (on) => this._away(on, [d.id])),
+      this._el("button", { class: "t", onclick: () => this._away(!this._allAway(), null) }, this._allAway() ? "Alle zurück auf Zeitplan" : "Alle Displays abwesend")));
     if (!t.enabled) {
       c.append(this._guide(d));
     }
@@ -230,7 +235,7 @@ class HaPanelPanel extends HTMLElement {
     c.append(this._el("div", { class: "row" }, this._el("label", {}, "Schaltschwelle ± °C"),
       this._el("input", { type: "number", step: "0.1", min: "0.1", max: "2", value: t.hysteresis, onchange: (ev) => set("hysteresis", Number(ev.target.value)) })));
     c.append(this._el("h3", {}, "Voreinstellungen"));
-    c.append(this._el("div", { class: "row" }, PRESETS.map(([k, l]) => this._el("span", {}, `${l} `,
+    c.append(this._el("div", { class: "row" }, TEMPS.map(([k, l]) => this._el("span", {}, `${l} `,
       this._el("input", { type: "number", step: "0.5", min: t.min_temp, max: t.max_temp, value: t.presets[k],
         onchange: (ev) => { t.presets[k] = Number(ev.target.value); this._dirty = true; } }), " °C"))));
     c.append(this._el("div", { class: "row" }, this._el("label", {}, "Außerhalb der Zeitplan-Blöcke"),
@@ -380,6 +385,30 @@ class HaPanelPanel extends HTMLElement {
     }
     pick.ids.clear();
     this._msg = `Zeitplan übernommen: ${names.join(", ")}.`;
+    this._render();
+  }
+
+  _allAway() {
+    const on = this._data.displays.filter((x) => x.thermostat?.enabled);
+    return on.length > 0 && on.every((x) => x.thermo_state?.preset === "away");
+  }
+
+  async _away(away, ids) {
+    try {
+      const res = await this._hass.callWS({ type: "hapanel/config/away", away, ...(ids ? { device_ids: ids } : {}) });
+      const failed = Object.keys(res.failed || {}).map((id) => { const x = this._data.displays.find((y) => y.id === id); return x?.area || x?.name || id; });
+      this._msg = failed.length ? `Fehler: nicht erreicht: ${failed.join(", ")}` : (away ? "Abwesend gesetzt." : "Zurück auf Zeitplan.");
+      // Zustand der Displays kommt mit ihrer nächsten Meldung; Liste kurz danach neu laden
+      setTimeout(() => this._reload(), 1500);
+    } catch (e) { this._msg = `Fehler: ${e.message || e}`; }
+    this._render();
+  }
+
+  async _reload() {
+    try {
+      const data = await this._hass.callWS({ type: "hapanel/config/list" });
+      this._data.displays = data.displays;
+    } catch (e) { /* nächster Versuch beim Neuladen */ }
     this._render();
   }
 

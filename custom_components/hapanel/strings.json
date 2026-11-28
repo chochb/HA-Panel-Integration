@@ -203,6 +203,7 @@
         "state_attributes": {
           "preset_mode": {
             "state": {
+              "away": "Away",
               "comfort": "Comfort",
               "eco": "Eco",
               "sleep": "Night",

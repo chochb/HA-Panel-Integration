@@ -26,7 +26,7 @@ def test_clean_schedule_sorts_and_checks():
 
 def test_config_defaults():
     cfg = thermostat.config({"thermostat": {"enabled": True, "presets": {"comfort": 21}}})
-    assert cfg["presets"] == {"comfort": 21, "eco": 19.0, "sleep": 18.0}
+    assert cfg["presets"] == {"comfort": 21, "eco": 19.0, "sleep": 18.0, "away": 16.0}
     assert set(cfg["schedule"]) == set(thermostat.DAYS)
     assert cfg["schedule_source"] == "own"
 
@@ -42,3 +42,12 @@ def test_switched_off():
 
 def test_display_sensor_source():
     assert thermostat.sensor_source(None, "display") == ("", "display")
+
+
+def test_away_not_in_schedule():
+    """Abwesend (0.47.0) hat eine Temperatur, ist aber kein Zeitplan-Block."""
+    import pytest
+
+    assert thermostat.AWAY in thermostat.TEMPS and thermostat.AWAY not in thermostat.PRESETS
+    with pytest.raises(ValueError):
+        thermostat.clean_schedule({"mon": [["08:00", "10:00", "away"]]})

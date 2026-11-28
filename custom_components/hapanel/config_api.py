@@ -28,7 +28,7 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_device_voice):
+                    ws_config_voice, ws_device_voice, ws_config_away):
         websocket_api.async_register_command(hass, handler)
 
 
@@ -226,3 +226,23 @@ def ws_device_voice(hass: HomeAssistant, connection: websocket_api.ActiveConnect
         return
     async_dispatcher_send(hass, assist_satellite.SIGNAL_VOICE, msg["device_id"], msg["op"], msg)
     connection.send_result(msg["id"])
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/away", vol.Required("away"): bool,
+                                  vol.Optional("device_ids"): [str]})
+@websocket_api.async_response
+async def ws_config_away(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.47.0: Abwesend für alle (oder die genannten) Displays mit Thermostat setzen bzw. aufheben (zurück auf Zeitplan).
+    Ergebnis: {done: [dev_id], failed: {dev_id: Grund}}; getrennte Displays landen in failed."""
+    hub = get_hub(hass)
+    await hub.async_load()
+    ids = msg.get("device_ids") or [d for d, dev in hub.devices.items() if thermostat.config(dev)["enabled"]]
+    done, failed = [], {}
+    for dev_id in ids:
+        try:
+            await hub.async_set_thermostat(dev_id, preset=thermostat.AWAY if msg["away"] else "schedule")
+            done.append(dev_id)
+        except (DeviceError, TimeoutError) as err:
+            failed[dev_id] = str(err) or "timeout"
+    connection.send_result(msg["id"], {"done": done, "failed": failed})

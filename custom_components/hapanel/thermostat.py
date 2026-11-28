@@ -5,7 +5,7 @@ schaltet ein Relais nach Zeitplan und Voreinstellungen. HA konfiguriert und zeig
 Display weiter. Konfiguration je Display in devices[dev_id]["thermostat"]:
 
 - enabled, relay (0-basiert), sensor (Entitäts-ID in HA), mac/kind (aus dem Gerät des Sensors), hysteresis
-- presets {comfort, eco, sleep} in °C, default (Voreinstellung außerhalb der Zeitplan-Blöcke)
+- presets {comfort, eco, sleep, away} in °C, default (Voreinstellung außerhalb der Zeitplan-Blöcke)
 - schedule_source "own" (Zeitplan in der Integration) oder "helper" (Zeitplan-Helfer, nur lesen), helper
 - schedule {mon..sun: [[von, bis, preset], …]} – bei „helper“ aus dem Helfer abgeleitet
 - offline_front: Thermostat bei fehlender HA-Verbindung im Vordergrund
@@ -29,6 +29,9 @@ _LOGGER = logging.getLogger(__name__)
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 HELPER_DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 PRESETS = ("comfort", "eco", "sleep")
+# ab 0.47.0: Abwesend mit eigener Temperatur; gilt bis zur Aufhebung, nicht in Zeitplan-Blöcken (App ab 1.97)
+AWAY = "away"
+TEMPS = (*PRESETS, AWAY)
 DEFAULTS: dict[str, Any] = {
     "enabled": False,
     "relay": 0,
@@ -36,7 +39,7 @@ DEFAULTS: dict[str, Any] = {
     "mac": "",
     "kind": "",
     "hysteresis": 0.3,
-    "presets": {"comfort": 22.0, "eco": 19.0, "sleep": 18.0},
+    "presets": {"comfort": 22.0, "eco": 19.0, "sleep": 18.0, "away": 16.0},
     "default": "sleep",
     "schedule_source": "own",
     "helper": "",

@@ -76,6 +76,7 @@ class Connected(DisplayEntity, BinarySensorEntity):
     @property
     def extra_state_attributes(self) -> dict:
         d = self.dev
+        drop = (self.hub.hw.get(self.dev_id) or {}).get("last_drop") or {}
         return {
             "app_version": d.get("app_version"),
             "dashboard_shown": d.get("dashboard"),
@@ -85,4 +86,8 @@ class Connected(DisplayEntity, BinarySensorEntity):
             "ip": (d.get("network") or {}).get("ip"),
             # ab 0.26.0: Anbieter je Funktion (hapanel | None)
             "providers": d.get("providers"),
+            # ab 0.47.0 (App ab 1.97): letzte Trennung von HA laut Display
+            "last_disconnect": drop.get("at"),
+            "last_disconnect_reason": drop.get("reason"),
+            "last_disconnect_offline_s": drop.get("offline_s"),
         }
