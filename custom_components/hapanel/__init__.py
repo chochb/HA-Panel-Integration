@@ -120,6 +120,23 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     checker.async_start()
     hub = get_hub(hass)
 
+    # Mitteilungen (ab 0.41.0, HP-074/HP-075): Dienst notify.hapanel_<display> je bekanntem Display
+    from .devices import display_name
+    from .notifications import get_notifier, notify_display_name
+
+    notifier = get_notifier(hass)
+    await notifier.async_load()
+
+    @callback
+    def _notify_services(dev_id: str | None = None) -> None:
+        for d in ([dev_id] if dev_id else list(hub.devices)):
+            if d in hub.devices:
+                notifier.register(d, notify_display_name(hass, d, display_name(hass, d, hub.devices[d])))
+
+    _notify_services()
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _notify_services))
+    entry.async_on_unload(notifier.async_unload)
+
     # ab 0.38.0 stand-alone: Meldungen aus der Zeit mit ShellyElevate entfernen
     for domain, iid in list(ir.async_get(hass).issues):
         if domain == DOMAIN and iid.startswith(("elevate_", "adb_fallback_")):

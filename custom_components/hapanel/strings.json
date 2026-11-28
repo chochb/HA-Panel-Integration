@@ -61,6 +61,9 @@
       },
       "humidity": {
         "name": "Humidity"
+      },
+      "notifications": {
+        "name": "Notifications"
       }
     },
     "binary_sensor": {
@@ -75,6 +78,9 @@
       }
     },
     "switch": {
+      "notifications_muted": {
+        "name": "Mute notifications"
+      },
       "night_mode": {
         "name": "Dark mode"
       },

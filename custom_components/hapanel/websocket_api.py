@@ -24,7 +24,7 @@ from .const import DOMAIN
 def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
-        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_settings,
+        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_settings, ws_device_notification,
         ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets,
     ):
         websocket_api.async_register_command(hass, handler)
@@ -135,6 +135,10 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     # Grundtheme (ab 0.23.0, App ab 1.22); immer mitgeben, "" = nicht gewählt (App setzt einen gespeicherten Wert zurück)
     result["theme"] = dev.get("base_theme") or ""
     connection.send_result(msg_id, result)
+    # offene Mitteilungen zustellen (ab 0.41.0, HP-074); ältere Apps ignorieren den Auftrag
+    from .notifications import get_notifier
+
+    get_notifier(hass).sync(dev_id)
     # Zugang prüfen bzw. neu ausstellen (Benutzer „HA Panel“), nicht blockierend
     if "login" in msg:
         from . import login as login_mod
@@ -242,6 +246,36 @@ async def ws_device_settings(hass: HomeAssistant, connection: websocket_api.Acti
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/notification",
+        vol.Required("device_id"): str,
+        vol.Required("op"): vol.In(["action", "dismiss", "mute"]),
+        vol.Optional("tag", default=""): str,
+        vol.Optional("until"): vol.Coerce(int),
+        vol.Optional("action"): str,
+        vol.Optional("reply"): str,
+    }
+)
+@callback
+def ws_device_notification(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Taste oder Wegwischen an einer Mitteilung (ab 0.41.0, HP-074): Ereignisse wie die Companion App."""
+    from .notifications import get_notifier
+
+    hub = get_hub(hass)
+    dev = hub.devices.get(msg["device_id"])
+    user_id = connection.user.id if connection.user else None
+    if dev is None or msg["device_id"] not in hub.online or (dev.get("user_id") and user_id != dev.get("user_id")):
+        _device_error(connection, msg["id"], LookupError())
+        return
+    if msg["op"] == "mute":
+        # ab 0.42.0: Stumm am Display gesetzt/aufgehoben → Schalter
+        get_notifier(hass).set_mute(msg["device_id"], msg.get("until", 0), from_display=True)
+    else:
+        get_notifier(hass).feedback(msg["device_id"], msg["op"], msg["tag"], msg.get("action"), msg.get("reply"))
     connection.send_result(msg["id"])
 
 
