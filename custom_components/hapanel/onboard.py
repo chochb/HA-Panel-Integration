@@ -91,4 +91,7 @@ def async_sync(hass: HomeAssistant) -> None:
     for domain, iid in list(ir.async_get(hass).issues):
         if domain == DOMAIN and iid.startswith(ISSUE_PREFIX) and iid not in wanted:
             ir.async_delete_issue(hass, DOMAIN, iid)
+    # ab 0.53.0 (HP-088): Wechsel von Shelly abschließen (migrate.py)
+    from . import migrate
 
+    migrate.async_sync(hass)
