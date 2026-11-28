@@ -28,6 +28,7 @@ def _auto_custom(enable_custom_integrations):
 
 async def _setup(hass: HomeAssistant):
     assert await async_setup_component(hass, "http", {})
+    assert await async_setup_component(hass, "homeassistant", {})
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     await hass.async_block_till_done()
