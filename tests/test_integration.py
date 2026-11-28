@@ -42,6 +42,7 @@ def _no_approval(monkeypatch):
 
 async def _setup(hass: HomeAssistant):
     assert await async_setup_component(hass, "http", {})
+    assert await async_setup_component(hass, "homeassistant", {})  # ab 0.46.0: conversation (Assist) braucht es
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     assert result["type"] == "form"
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
