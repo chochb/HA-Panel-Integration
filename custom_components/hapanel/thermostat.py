@@ -119,7 +119,10 @@ def sensor_source(hass: HomeAssistant, entity_id: str) -> tuple[str, str]:
 
 def candidates(hass: HomeAssistant) -> list[dict[str, str]]:
     """Temperatursensoren von BTHome-/SwitchBot-Geräten, die das Display direkt lesen kann."""
+    from homeassistant.helpers import area_registry as ar, device_registry as dr
+
     out = []
+    devs, areas = dr.async_get(hass), ar.async_get(hass)
     for ent in er.async_get(hass).entities.values():
         if ent.domain != "sensor" or ent.platform not in ("bthome", "switchbot") or ent.disabled_by:
             continue
@@ -130,7 +133,15 @@ def candidates(hass: HomeAssistant) -> list[dict[str, str]]:
         mac, kind = sensor_source(hass, ent.entity_id)
         if mac:
             name = st.attributes.get("friendly_name") if st else None
-            out.append({"entity_id": ent.entity_id, "name": str(name or ent.entity_id), "mac": mac, "kind": kind})
+            device = devs.async_get(ent.device_id) if ent.device_id else None
+            area_id = ent.area_id or (device.area_id if device else None)
+            area = areas.async_get_area(area_id) if area_id else None
+            # ab 0.46.1: Bereich, Gerät, Messwert für die Suche in der Seitenleiste (wie die Auswahl in HA)
+            out.append({"entity_id": ent.entity_id, "name": str(name or ent.entity_id), "mac": mac, "kind": kind,
+                        "entity_name": ent.name or ent.original_name or "",
+                        "device": (device.name_by_user or device.name) if device else "",
+                        "area": area.name if area else "",
+                        "state": f"{st.state} {st.attributes.get('unit_of_measurement', '')}".strip() if st else ""})
     return sorted(out, key=lambda c: c["name"].lower())
 
 

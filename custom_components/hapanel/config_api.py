@@ -61,6 +61,7 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
     return {
         "id": dev_id,
         "name": display_name(hass, dev_id, dev),
+        "area": _area(hass, dev_id),
         "model": dev.get("model"),
         "online": dev_id in hub.online,
         "app_version": dev.get("app_version"),
@@ -72,6 +73,17 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "voice": assist_satellite.config(dev),
         "wake_words": assist_satellite.WAKE_WORDS,
     }
+
+
+def _area(hass: HomeAssistant, dev_id: str) -> str | None:
+    """Bereich (Raum) des Displays laut Geräteregister (ab 0.46.1: Reiter der Seitenleiste)."""
+    from homeassistant.helpers import area_registry as ar, device_registry as dr
+
+    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    if device is None or not device.area_id:
+        return None
+    area = ar.async_get(hass).async_get_area(device.area_id)
+    return area.name if area else None
 
 
 @websocket_api.require_admin
