@@ -21,9 +21,11 @@ _LOGGER = logging.getLogger(__name__)
 
 KEY_FILE = ".storage/hapanel_adbkey"
 PORT = 5555
-INSTALL_TRANSPORT_TIMEOUT = 60.0
+INSTALL_TRANSPORT_TIMEOUT = 30.0  # je Versuch (bis 0.43.0: 60 s, ein Versuch)
+INSTALL_ATTEMPTS = 2
 REMOTE_APK = "/data/local/tmp/hapanel.apk"
 _KEY_LOCK = asyncio.Lock()
+_INSTALL_LOCK = asyncio.Lock()
 
 
 class AdbError(Exception):
@@ -31,7 +33,7 @@ class AdbError(Exception):
 
     def __init__(self, reason: str, detail: str = "") -> None:
         super().__init__(f"{reason}: {detail}" if detail else reason)
-        self.reason = reason  # unreachable | unauthorized | failed
+        self.reason = reason  # unreachable | unauthorized | failed | stalled (nur intern)
 
 
 async def async_signer(hass: HomeAssistant) -> Any:
@@ -128,14 +130,37 @@ async def async_shell(hass: HomeAssistant, host: str, cmd: str, timeout: float =
 
 
 async def async_install_apk(hass: HomeAssistant, host: str, apk: bytes) -> None:
-    """APK übertragen und installieren (-r ersetzen, -g Rechte, -d Rückweg auf ältere Version)."""
+    """APK übertragen und installieren (-r ersetzen, -g Rechte, -d Rückweg auf ältere Version).
+
+    Ab 0.43.1: Installationen laufen nacheinander (eine gleichzeitige Übertragung an zwei Displays blieb am
+    28.11.2026 am X2i 60 s ohne ein Byte hängen), und eine hängende Übertragung wird einmal mit neuer Verbindung
+    wiederholt.
+    """
+    async with _INSTALL_LOCK:
+        for attempt in range(INSTALL_ATTEMPTS):
+            try:
+                await _async_install_once(hass, host, apk)
+                return
+            except AdbError as err:
+                if err.reason != "stalled":
+                    raise
+                if attempt == INSTALL_ATTEMPTS - 1:
+                    raise AdbError("failed", str(err)) from err
+                _LOGGER.warning("Übertragung an %s hängt (%s) – neuer Versuch", host, err)
+                await asyncio.sleep(3)
+
+
+async def _async_install_once(hass: HomeAssistant, host: str, apk: bytes) -> None:
     fd, tmp = tempfile.mkstemp(suffix=".apk")
     try:
         await hass.async_add_executor_job(lambda: (os.write(fd, apk), os.close(fd)))
         device = await _async_connect(hass, host, 1.0)
         try:
             # Einzelne Lesevorgänge brauchen auf ausgelasteten Displays (X2) länger als die 10 s Vorgabe (0.31.3)
-            await device.push(tmp, REMOTE_APK, read_timeout_s=120, transport_timeout_s=INSTALL_TRANSPORT_TIMEOUT)
+            try:
+                await device.push(tmp, REMOTE_APK, read_timeout_s=120, transport_timeout_s=INSTALL_TRANSPORT_TIMEOUT)
+            except Exception as err:  # noqa: BLE001 – TcpTimeoutException u. a.: Übertragung hängt
+                raise AdbError("stalled", str(err) or type(err).__name__) from err
             out = str(await device.shell(f"pm install -r -g -d {REMOTE_APK}", read_timeout_s=180, timeout_s=180,
                                          transport_timeout_s=INSTALL_TRANSPORT_TIMEOUT) or "")
             await device.shell(f"rm -f {REMOTE_APK}")
