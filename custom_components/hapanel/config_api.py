@@ -17,7 +17,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import assist_satellite, thermostat
+from . import assist_satellite, daynight, layout, thermostat
 from .const import DOMAIN, STATIC_URL
 from .devices import DeviceError, display_name, get_hub
 
@@ -28,7 +28,8 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_device_voice, ws_config_away):
+                    ws_config_voice, ws_device_voice, ws_config_away, ws_config_on_device, ws_config_auto_mode,
+                    ws_config_setting):
         websocket_api.async_register_command(hass, handler)
 
 
@@ -74,6 +75,16 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "thermo_problems": hub.thermo_watch.problems(dev_id) if getattr(hub, "thermo_watch", None) else {},
         "voice": assist_satellite.config(dev),
         "wake_words": assist_satellite.WAKE_WORDS,
+        # ab 0.51.0 (HP-091): Entitäten des Displays für die Bereiche Anzeige, Bildschirm, Wartung, Diagnose
+        "entities": layout.entities(hass, dev_id),
+        # ab 0.51.1: Einstellungen nur der Seitenleiste (ohne Entität) mit Wert und Rahmen
+        "settings": layout.describe(hass, hub, dev_id),
+        "target": dev.get("target"),
+        "panel_only": list(layout.PANEL_ONLY),
+        "on_device": layout.on_device(dev),
+        "mode": dev.get("mode"),
+        # ab 0.51.0 (HP-042): Quelle für Hell/Dunkel „Automatisch“
+        "auto_mode": daynight.config(dev),
     }
 
 
@@ -248,3 +259,57 @@ async def ws_config_away(hass: HomeAssistant, connection: websocket_api.ActiveCo
         except (DeviceError, TimeoutError) as err:
             failed[dev_id] = str(err) or "timeout"
     connection.send_result(msg["id"], {"done": done, "failed": failed})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/on_device", vol.Required("device_id"): str,
+                                  vol.Required("key"): vol.In(layout.PANEL_ONLY), vol.Required("show"): bool})
+@websocket_api.async_response
+async def ws_config_on_device(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.51.0 (HP-091): Einstellung der Seitenleiste auch im Gerät zeigen (bzw. dort wieder ausblenden)."""
+    hub = get_hub(hass)
+    await hub.async_load()
+    if msg["device_id"] not in hub.devices:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    layout.set_shown(hass, hub, msg["device_id"], msg["key"], msg["show"])
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/auto_mode", vol.Required("device_id"): str,
+                                  vol.Required("changes"): dict})
+@websocket_api.async_response
+async def ws_config_auto_mode(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.51.0 (HP-042): Quelle für Hell/Dunkel „Automatisch“ (switch | sun | times, dark/light HH:MM)."""
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_auto_mode(msg["device_id"], msg["changes"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    except (TypeError, ValueError) as err:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/setting", vol.Required("device_id"): str,
+                                  vol.Required("key"): vol.In(layout.PANEL_ONLY + layout.EXTRA), vol.Optional("value"): vol.Any(bool, int, float, str)})
+@websocket_api.async_response
+async def ws_config_setting(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.51.1 (HP-091): Einstellung der Seitenleiste setzen bzw. Taste auslösen (ohne eigene Entität)."""
+    from homeassistant.exceptions import HomeAssistantError
+
+    hub = get_hub(hass)
+    await hub.async_load()
+    if msg["device_id"] not in hub.devices:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    try:
+        await layout.async_set(hass, hub, msg["device_id"], msg["key"], msg.get("value"))
+    except (HomeAssistantError, LookupError, TimeoutError, ValueError) as err:
+        connection.send_error(msg["id"], "failed", str(err) or type(err).__name__)
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))

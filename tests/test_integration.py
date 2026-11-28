@@ -125,6 +125,11 @@ async def test_mode_select(hass: HomeAssistant, hass_ws_client) -> None:
     res = await device.receive_json()
     assert res["success"] and "mode" not in res["result"]
     await hass.async_block_till_done()
+    from custom_components.hapanel import layout as _layout
+    from custom_components.hapanel.devices import get_hub as _get_hub
+
+    _layout.set_shown(hass, _get_hub(hass), "az", "theme_mode", True)
+    await hass.async_block_till_done()
     ent = er.async_get(hass).async_get_entity_id("select", "hapanel", "az_theme_mode")
     assert ent and hass.states.get(ent).state == "unknown"
     assert hass.states.get(ent).attributes["options"] == ["auto", "light", "dark"]
@@ -273,23 +278,24 @@ async def _first_entry(hass):
 
 
 async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
-    """Schalter „Dunkelmodus“: Wert in der Anmeldeantwort, Umschalten als Auftrag set_night."""
+    """Dunkelmodus des Displays: Wert in der Anmeldeantwort, Änderung als Auftrag set_night. Ab 0.51.2 ohne Schalter
+    (HP-042: setzt die Integration bei Modus „Automatisch“ nach Sonnenstand/Uhrzeit)."""
+    from custom_components.hapanel.devices import get_hub
+
     await _setup(hass)
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
     res = await device.receive_json()
     assert res["success"] and res["result"] == {"night": False, "screen": {}, "header": True, "theme": ""}
     await hass.async_block_till_done()
-    ent = next(e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode"))
-    assert hass.states.get(ent).state == "off"
+    assert not [e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode")]
 
-    task = hass.async_create_task(hass.services.async_call("switch", "turn_on", {"entity_id": ent}, blocking=True))
+    task = hass.async_create_task(get_hub(hass).async_set_night("az", True))
     ev = (await device.receive_json())["event"]
     assert ev["type"] == "set_night" and ev["dark"] is True
     await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
     assert (await device.receive_json())["success"]
     await task
-    assert hass.states.get(ent).state == "on"
 
     # neue Anmeldung bekommt den gespeicherten Wert
     device2 = await hass_ws_client(hass)
@@ -312,8 +318,11 @@ async def test_reset_ignored(hass: HomeAssistant, hass_ws_client) -> None:
     await checker.async_load()
     checker.ignored["db-x"] = {"k1", "k2"}
     checker.ignored["db-y"] = {"k3"}
-    btn = er.async_get(hass).async_get_entity_id("button", "hapanel", "az_reset_ignored")
-    await hass.services.async_call("button", "press", {"entity_id": btn}, blocking=True)
+    # ab 0.51.1 (HP-091): ohne Entität, in der Seitenleiste
+    assert er.async_get(hass).async_get_entity_id("button", "hapanel", "az_reset_ignored") is None
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/config/setting", "device_id": "az", "key": "reset_ignored"})
+    assert (await ws.receive_json())["success"]
     assert not checker.ignored.get("db-x") and checker.ignored["db-y"] == {"k3"}
 
 
@@ -522,6 +531,11 @@ async def test_theme_select(hass: HomeAssistant, hass_ws_client) -> None:
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.22"})
     res = await device.receive_json()
     assert res["success"] and res["result"]["theme"] == ""
+    await hass.async_block_till_done()
+    from custom_components.hapanel import layout as _layout
+    from custom_components.hapanel.devices import get_hub as _get_hub
+
+    _layout.set_shown(hass, _get_hub(hass), "az", "theme_mode", True)
     await hass.async_block_till_done()
     reg = er.async_get(hass)
     ent = reg.async_get_entity_id("select", "hapanel", "az_theme")
@@ -1345,3 +1359,94 @@ async def test_gestures(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     assert hass.states.get(tap).attributes["event_type"] == "long_1"
     assert "from_left" in hass.states.get(swipe).attributes["event_types"]
+
+
+async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client) -> None:
+    """Ab 0.51.0: HP-091 Einstellungen nur in der Seitenleiste (im Gerät ausgeblendet, schaltbar), HP-042 Hell/Dunkel
+    automatisch nach Uhrzeit, HP-090 Schalter „Beim Einschalten zur Startseite“."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "2.02"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    reg = er.async_get(hass)
+    # nur Seitenleiste: keine Entität
+    assert reg.async_get_entity_id("switch", "hapanel", "az_adb") is None
+    assert reg.async_get_entity_id("switch", "hapanel", "az_home_on_wake") is None
+    assert reg.async_get_entity_id("button", "hapanel", "az_reboot") is None
+    header = reg.async_get_entity_id("switch", "hapanel", "az_header")
+    assert header
+
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/config/list"})
+    d = (await ws.receive_json())["result"]["displays"][0]
+    assert "adb" not in d["entities"] and "adb" in d["panel_only"] and d["on_device"] == []
+    assert d["settings"]["adb"]["domain"] == "switch" and d["settings"]["reboot"]["domain"] == "button"
+    assert d["settings"]["home_view"]["value"] == ""
+    assert d["auto_mode"] == {"source": "sun", "dark": "21:00", "light": "07:00"}
+    assert "theme_mode" not in d["entities"] and d["settings"]["theme_mode"]["domain"] == "select"
+
+    # Symbol „auch im Gerät“: Entität entsteht, aus: wieder ganz weg
+    await ws.send_json({"id": 2, "type": "hapanel/config/on_device", "device_id": "az", "key": "adb", "show": True})
+    res = await ws.receive_json()
+    assert res["success"] and res["result"]["on_device"] == ["adb"]
+    await hass.async_block_till_done()
+    adb = reg.async_get_entity_id("switch", "hapanel", "az_adb")
+    assert adb and reg.async_get(adb).hidden_by is None
+    await ws.send_json({"id": 3, "type": "hapanel/config/on_device", "device_id": "az", "key": "adb", "show": False})
+    assert (await ws.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "az_adb") is None
+    await ws.send_json({"id": 4, "type": "hapanel/config/on_device", "device_id": "az", "key": "header", "show": True})
+    assert not (await ws.receive_json())["success"]
+
+    # Seite beim Einschalten (HP-090) ohne Entität: Auftrag set_screen ans Display, gespeichert
+    await ws.send_json({"id": 5, "type": "hapanel/config/setting", "device_id": "az", "key": "home_view", "value": "kueche"})
+    ev = (await device.receive_json())["event"]
+    while ev["type"] != "set_screen":
+        ev = (await device.receive_json())["event"]
+    assert ev["home_view"] == "kueche"
+    await device.send_json({"id": 3, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+    assert (await device.receive_json())["success"]
+    res = await ws.receive_json()
+    assert res["success"] and res["result"]["settings"]["home_view"]["value"] == "kueche"
+
+    # HP-042: Modus „Automatisch“, Quelle Uhrzeit: jetzt liegt zwischen „dunkel ab“ (vor 1 h) und „hell ab“ (in 1 h)
+    from datetime import timedelta
+
+    from homeassistant.util import dt as dt_util
+
+    now = dt_util.now()
+    dark, light = (now - timedelta(hours=1)).strftime("%H:%M"), (now + timedelta(hours=1)).strftime("%H:%M")
+    from custom_components.hapanel.devices import get_hub
+
+    hub = get_hub(hass)
+    hub.devices["az"]["mode"] = "auto"
+    await ws.send_json({"id": 6, "type": "hapanel/config/auto_mode", "device_id": "az",
+                        "changes": {"source": "times", "dark": dark, "light": light}})
+    assert (await ws.receive_json())["result"]["auto_mode"]["source"] == "times"
+    ev = (await device.receive_json())["event"]
+    while ev["type"] != "set_night":  # Mitteilungen o. ä. vorher
+        ev = (await device.receive_json())["event"]
+    assert ev["type"] == "set_night" and ev["dark"] is True
+    await device.send_json({"id": 4, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert hub.devices["az"]["night"] is True
+    await ws.send_json({"id": 7, "type": "hapanel/config/auto_mode", "device_id": "az", "changes": {"dark": "25:99"}})
+    assert not (await ws.receive_json())["success"]
+
+
+def test_daynight_desired() -> None:
+    from datetime import datetime
+
+    from custom_components.hapanel import daynight
+
+    cfg = daynight.config({"auto_mode": {"source": "times", "dark": "21:00", "light": "07:00"}})
+    assert daynight.desired(None, cfg, datetime(2026, 1, 1, 22, 0)) is True
+    assert daynight.desired(None, cfg, datetime(2026, 1, 1, 3, 0)) is True
+    assert daynight.desired(None, cfg, datetime(2026, 1, 1, 7, 0)) is False
+    assert daynight.desired(None, cfg, datetime(2026, 1, 1, 20, 59)) is False
+    assert daynight.config({"auto_mode": {"source": "switch"}})["source"] == "sun"

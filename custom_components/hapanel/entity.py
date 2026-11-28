@@ -140,13 +140,17 @@ async def async_setup_display_platform(
     domain = getattr(factory, "__module__", "").rsplit(".", 1)[-1]
     added: set[str] = set()
 
+    from . import layout
+
     @callback
     def _sync(dev_id: str, initial: bool = False) -> None:
         new: list[Entity] = []
         reg = er.async_get(hass)
         for ent in factory(hub, dev_id):
             uid = ent.unique_id
-            if provided(hub, dev_id, ent._function) and not switched_off(hub, dev_id, ent.feature):
+            # ab 0.51.1 (HP-091): Einstellungen nur der Seitenleiste ohne Entität (außer „auch im Gerät zeigen“)
+            if (provided(hub, dev_id, ent._function) and not switched_off(hub, dev_id, ent.feature)
+                    and not layout.panel_only(hub, dev_id, uid)):
                 if uid not in added:
                     added.add(uid)
                     new.append(ent)

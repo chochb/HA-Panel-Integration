@@ -1,0 +1,151 @@
+"""Aufteilung der Einstellungen zwischen Geräteseite und Seitenleiste „HA Panel“ (ab 0.51.0, HP-091).
+
+- BOTH: Entitäten im Gerät, in der Seitenleiste bedienbar (Softwareupdate, Bildschirmschoner, Modus, Theme,
+  Titelleiste, Zoom, Diagnose).
+- PANEL_ONLY: nur in der Seitenleiste. Ab 0.51.1 ohne Entität (nicht nur ausgeblendet): sie stehen damit nicht in
+  Automationen, Dashboards oder der Entitätsliste. Je Display und Eintrag kann man sie per Symbol an der Einstellung
+  „auch im Gerät zeigen“ (devices[id]["on_device"]); dann entsteht die Entität wieder (gleiche unique_id und ID).
+Die Seitenleiste liest und setzt sie über [describe]/[async_set] (WS hapanel/config/setting), mit derselben Logik wie
+die Entitäten (Entitätsobjekt ohne Registrierung).
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr, entity_registry as er
+
+from .const import DOMAIN
+
+PANEL_ONLY = (
+    "adb", "restart_app", "reboot", "auto_brightness", "wake_on_proximity", "wake_on_touch", "screen_saver_delay",
+    "lux_dark", "lux_bright", "dashboard", "reset_ignored", "problems", "home_on_wake", "theme_mode",
+)
+# ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
+# ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
+EXTRA = ("home_view",)
+BOTH = ("app_update", "screen_saver", "theme", "header", "zoom")
+DIAGNOSE = ("connected", "ram", "app_ram", "app_cpu", "loadavg")
+
+
+def key_of(dev_id: str, unique_id: str) -> str | None:
+    prefix = f"{dev_id}_"
+    return unique_id[len(prefix):] if unique_id.startswith(prefix) else None
+
+
+def on_device(dev: dict[str, Any]) -> list[str]:
+    return [k for k in (dev.get("on_device") or []) if k in PANEL_ONLY]
+
+
+def panel_only(hub: Any, dev_id: str, unique_id: str | None) -> bool:
+    """Entität gehört nur in die Seitenleiste (und soll nicht im Gerät stehen) → nicht anlegen bzw. entfernen."""
+    key = key_of(dev_id, unique_id or "")
+    return key in PANEL_ONLY and key not in on_device(hub.devices.get(dev_id) or {})
+
+
+@callback
+def entities(hass: HomeAssistant, dev_id: str) -> dict[str, str]:
+    """{Schlüssel: entity_id} der Entitäten dieses Displays (Relais/Eingänge mit Nummer: relay_1 …)."""
+    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    if device is None:
+        return {}
+    out: dict[str, str] = {}
+    for e in er.async_entries_for_device(er.async_get(hass), device.id, include_disabled_entities=False):
+        if e.platform == DOMAIN and (k := key_of(dev_id, e.unique_id)):
+            out[k] = e.entity_id
+    return out
+
+
+def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
+    """(Domäne, Entitätsobjekt) für eine Einstellung der Seitenleiste – ohne Registrierung, nur für Wert und Befehl."""
+    from . import button, number, select, sensor, switch  # noqa: PLC0415 - Importzyklus
+
+    ent = None
+    domain = None
+    if key == "adb":
+        domain, ent = "switch", switch.AdbSwitch(hub, dev_id)
+    elif key in {k for _, k, _ in switch.SCREEN_SWITCHES}:
+        setting, _, icon = next(d for d in switch.SCREEN_SWITCHES if d[1] == key)
+        domain, ent = "switch", switch.ScreenSwitch(hub, dev_id, setting, key, icon)
+    elif key in ("restart_app", "reboot"):
+        domain, ent = "button", button.RestartButton(hub, dev_id, key)
+    elif key == "reset_ignored":
+        domain, ent = "button", button.ResetIgnoredButton(hub, dev_id)
+    elif key == "screen_saver_delay":
+        domain, ent = "number", number.ScreenDelay(hub, dev_id)
+    elif key in {d[1] for d in number.SETTINGS}:
+        domain, ent = "number", number.ScreenSetting(hub, dev_id, *next(d for d in number.SETTINGS if d[1] == key))
+    elif key == "theme_mode":  # ab 0.51.2: Modus optional im Gerät (für eigene Automationen)
+        domain, ent = "select", select.ModeSelect(hub, dev_id)
+    elif key == "dashboard":
+        domain, ent = "select", select.DashboardSelect(hub, dev_id)
+    elif key == "problems":
+        domain, ent = "sensor", sensor.Problems(hub, dev_id)
+    if ent is not None:
+        ent.hass = hass
+    return domain, ent
+
+
+def describe(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, dict[str, Any]]:
+    """Wert und Rahmen je PANEL_ONLY-Einstellung (für die Seitenleiste)."""
+    out: dict[str, dict[str, Any]] = {}
+    for key in PANEL_ONLY:
+        try:
+            domain, ent = _entity(hass, hub, dev_id, key)
+        except Exception:  # noqa: BLE001 - eine Einstellung darf die Liste nicht verhindern
+            continue
+        if ent is None:
+            continue
+        from .entity import provided  # noqa: PLC0415
+
+        if not provided(hub, dev_id, ent._function):
+            continue
+        d: dict[str, Any] = {"domain": domain, "available": bool(ent.available)}
+        if domain == "switch":
+            d["value"] = bool(ent.is_on)
+        elif domain == "number":
+            d.update(value=ent.native_value, min=ent.native_min_value, max=ent.native_max_value, step=ent.native_step,
+                     unit=ent.native_unit_of_measurement)
+        elif domain == "select":
+            d.update(value=ent.current_option, options=list(ent.options))
+        elif domain == "sensor":
+            d.update(value=ent.native_value, attributes=ent.extra_state_attributes if ent.available else {})
+        out[key] = d
+    scr = {**((hub.devices.get(dev_id) or {}).get("screen") or {}), **(hub.screen.get(dev_id) or {})}
+    out["home_view"] = {"domain": "view", "available": True, "value": str(scr.get("home_view") or "")}
+    return out
+
+
+async def async_set(hass: HomeAssistant, hub: Any, dev_id: str, key: str, value: Any) -> None:
+    if key == "home_view":
+        await hub.async_set_screen(dev_id, {"home_view": str(value or "")})
+        return
+    domain, ent = _entity(hass, hub, dev_id, key)
+    if ent is None:
+        raise ValueError(f"unknown setting {key}")
+    if domain == "switch":
+        await (ent.async_turn_on() if value else ent.async_turn_off())
+    elif domain == "number":
+        await ent.async_set_native_value(float(value))
+    elif domain == "select":
+        await ent.async_select_option(str(value))
+    elif domain == "button":
+        await ent.async_press()
+    else:
+        raise ValueError(f"{key} is read-only")
+
+
+@callback
+def set_shown(hass: HomeAssistant, hub: Any, dev_id: str, key: str, show: bool) -> None:
+    """Symbol „auch im Gerät zeigen“ der Seitenleiste: Entität anlegen bzw. ganz entfernen."""
+    from homeassistant.helpers.dispatcher import async_dispatcher_send  # noqa: PLC0415
+
+    from .const import SIGNAL_PROVIDERS  # noqa: PLC0415
+
+    dev = hub.devices[dev_id]
+    keys = set(on_device(dev))
+    keys.add(key) if show else keys.discard(key)
+    dev["on_device"] = sorted(keys)
+    hub._save()
+    async_dispatcher_send(hass, SIGNAL_PROVIDERS, dev_id)

@@ -2,6 +2,10 @@
 // Bereiche: Funktionen (HP-086), Thermostat mit Zeitplan (HP-083), Sprachassistent (HP-085).
 // Ab 0.46.1: Aussehen wie ein Dashboard (ha-card, ha-switch, wenn geladen), Reiter nach Bereich.
 // Spricht nur über hapanel/config/* (config_api.py). Ohne Build-Schritt, reines DOM, Farben aus dem HA-Theme.
+// Ab 0.51.0 (HP-091): auch die Einstellungen der Display-Entitäten (Anzeige, Bildschirm, Wartung, Diagnose als Badges).
+// „Nur hier“-Einstellungen (PANEL_ONLY in layout.py) haben ab 0.51.1 keine Entität (hapanel/config/setting); das
+// Symbol an der Einstellung legt sie auf Wunsch auch im Gerät an (hapanel/config/on_device).
+// HP-042: Quelle für Hell/Dunkel „Automatisch“. Thermostat: Zeitplan und Übernehmen zugeklappt.
 
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
@@ -11,6 +15,21 @@ const FEATURE_NAMES = {
   relay_1: "Relais 1", relay_2: "Relais 2", input_1: "Eingang 1 (SW-Klemme)", buttons: "Tasten",
   lux: "Lichtsensor", proximity: "Näherungssensor", temperature: "Temperatursensor", humidity: "Feuchtesensor",
 };
+// Bereiche der Entitäts-Einstellungen (HP-091): [Schlüssel, Bezeichnung, Zusatz]
+const SECTIONS = [
+  ["Anzeige", [["dashboard", "Dashboard"], ["theme", "Theme"], ["theme_mode", "Modus"], ["header", "Titelleiste"], ["zoom", "Zoom"]]],
+  ["Bildschirm", [["screen_saver", "Bildschirmschoner aktiviert"], ["screen_saver_delay", "Bildschirmschoner-Verzögerung"],
+    ["home_on_wake", "Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite (ab App 2.04)"],
+    ["wake_on_touch", "Durch Berührung aufwecken"], ["wake_on_proximity", "Bei Annäherung aufwecken"],
+    ["auto_brightness", "Automatische Helligkeit"], ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
+    ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
+  ["Wartung", [["app_update", "Softwareupdate"], ["restart_app", "App neu starten"], ["reboot", "Display neu starten"], ["adb", "adb", "Installation/Update schalten es kurz selbst ein"],
+    ["problems", "Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"], ["reset_ignored", "Ignorierte Befunde zurücksetzen"]]],
+];
+const DIAGNOSE = [["connected", "Verbunden"], ["ram", "RAM"], ["app_ram", "App-Speicher"], ["app_cpu", "App-CPU"], ["loadavg", "Systemlast"]];
+const LABEL = Object.fromEntries(SECTIONS.flatMap(([, rows]) => rows.map(([k, l]) => [k, l])));
+const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
+const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
 const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
 
 const css = `
@@ -88,6 +107,22 @@ const css = `
   .pick-list { max-height: 320px; overflow-y: auto; margin-top: 4px; border: 1px solid var(--divider-color); border-radius: 8px; padding: 4px; }
   .pick-none { padding: 12px; }
   ol { margin: 4px 0 0; padding-left: 20px; } li { margin: 4px 0; }
+  .badges { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0; }
+  .badge { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 18px; font-size: 14px;
+           background: var(--ha-card-background, var(--card-background-color, #fff)); box-shadow: var(--ha-card-box-shadow, none);
+           border: 1px solid var(--ha-card-border-color, var(--divider-color, #e0e0e0)); }
+  .badge .k { color: var(--secondary-text-color); font-size: 12px; }
+  .badge.bad { color: var(--error-color, #db4437); }
+  .fold { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-height: 40px; }
+  .fold h3 { margin: 0; flex: 1; }
+  .fold .chev { color: var(--secondary-text-color); transition: transform .15s; }
+  .fold.open .chev { transform: rotate(90deg); }
+  .day { cursor: default; }
+  .day strong.click { cursor: pointer; }
+  .eye { font: inherit; font-size: 12px; border: 1px solid var(--divider-color); border-radius: 12px; background: none; cursor: pointer;
+         color: var(--secondary-text-color); height: 24px; padding: 0 8px; white-space: nowrap; }
+  .eye.on { color: var(--primary-color); border-color: var(--primary-color); }
+  .unit { color: var(--secondary-text-color); font-size: 14px; }
 `;
 
 class HaPanelPanel extends HTMLElement {
@@ -100,7 +135,24 @@ class HaPanelPanel extends HTMLElement {
     this._msg = "";
   }
 
-  set hass(h) { const first = !this._hass; this._hass = h; if (first) this._load(); }
+  set hass(h) {
+    const first = !this._hass;
+    this._hass = h;
+    if (first) { this._load(); return; }
+    // ab 0.51.0: Entitäten des gewählten Displays geändert → neu zeichnen, außer während einer Eingabe
+    const sig = this._sig();
+    if (sig === this._lastSig) return;
+    this._lastSig = sig;
+    const a = this.shadowRoot.activeElement;
+    if (a && ["INPUT", "SELECT"].includes(a.tagName)) { this._stale = true; return; }
+    if (this._data) this._render();
+  }
+
+  _sig() {
+    const ents = { ...(this._dev?.entities || {}) };
+    for (const k of this._dev?.panel_only || []) delete ents[k];
+    return Object.values(ents).map((id) => { const st = this._hass.states[id]; return st ? `${st.state}|${st.last_updated}` : ""; }).join(",");
+  }
   set narrow(n) { const ch = this._narrow !== n; this._narrow = n; if (ch && this._data) this._render(); }
 
   async _ensureHa() {
@@ -120,6 +172,17 @@ class HaPanelPanel extends HTMLElement {
     } catch (e) { this._msg = `Fehler: ${e.message || e}`; }
     this._render();
   }
+
+  // ab 0.51.1: Einstellungen ohne Entität (adb, Befunde …) alle 15 s nachladen, solange sichtbar und nichts bearbeitet wird
+  connectedCallback() {
+    if (this._timer) return;
+    this._timer = setInterval(() => {
+      const a = this.shadowRoot.activeElement;
+      if (this._data && document.visibilityState === "visible" && !(a && ["INPUT", "SELECT"].includes(a.tagName)) && !this._pickOpen) this._reload();
+    }, 15000);
+  }
+
+  disconnectedCallback() { clearInterval(this._timer); this._timer = null; }
 
   get _dev() { return this._data?.displays.find((d) => d.id === this._sel); }
 
@@ -186,7 +249,165 @@ class HaPanelPanel extends HTMLElement {
     if (!this._data) { w.append(this._card("HA Panel", null, this._el("div", { class: "muted" }, this._msg || "Lädt …"))); return; }
     if (!ds.length) { w.append(this._card("HA Panel", null, "Noch kein Display eingerichtet.")); return; }
     const d = this._dev;
-    w.append(this._el("div", { class: "col" }, this._features(d), this._voice(d)), this._el("div", { class: "col" }, this._thermostat(d)));
+    this._lastSig = this._sig();
+    this._stale = false;
+    w.append(this._badges(d));
+    w.append(this._el("div", { class: "col" }, ...SECTIONS.map(([title, rows]) => this._section(d, title, rows)).filter(Boolean)),
+      this._el("div", { class: "col" }, this._features(d), this._voice(d), this._thermostat(d)));
+    if (!this._focusOut) {
+      this._focusOut = true;
+      this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
+    }
+  }
+
+  // --- Entitäten des Displays (HP-091) ---
+  _st(d, key) { const id = d.entities?.[key]; return id ? this._hass.states[id] : undefined; }
+
+  _fmt(st, value) {
+    try { if (this._hass.formatEntityState) return value === undefined ? this._hass.formatEntityState(st) : this._hass.formatEntityState(st, value); } catch (e) { /* ältere HA */ }
+    const v = value === undefined ? st.state : value;
+    return st.attributes.unit_of_measurement && value === undefined ? `${v} ${st.attributes.unit_of_measurement}` : v;
+  }
+
+  async _svc(domain, service, entity_id, data = {}) {
+    try { await this._hass.callService(domain, service, { entity_id, ...data }); this._msgEnt = ""; }
+    catch (e) { this._msgEnt = `Fehler: ${e.message || e}`; this._render(); }
+  }
+
+  _badges(d) {
+    const box = this._el("div", { class: "badges" });
+    box.append(this._el("div", { class: `badge${d.online ? "" : " bad"}` }, this._el("span", { class: "k" }, d.model || "Display"), d.online ? "verbunden" : "getrennt"));
+    if (d.app_version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "App"), d.app_version));
+    for (const [k, l] of DIAGNOSE.slice(1)) {
+      const st = this._st(d, k);
+      if (st && !["unavailable", "unknown"].includes(st.state)) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, l), this._fmt(st)));
+    }
+    const pr = d.settings?.problems;
+    if (pr?.available && pr.value != null) box.append(this._el("div", { class: `badge${Number(pr.value) ? " bad" : ""}` },
+      this._el("span", { class: "k" }, "Befunde"), String(pr.value)));
+    return box;
+  }
+
+  _section(d, title, rows) {
+    const items = rows.map(([k, l, sec]) => this._entRow(d, k, l, sec)).filter(Boolean);
+    if (!items.length) return null;
+    const card = this._card(title, null, ...items);
+    if (title === "Wartung" && this._msgEnt) card.content.append(this._el("div", { class: "err" }, this._msgEnt));
+    return card;
+  }
+
+  _entRow(d, key, label, sec) {
+    if ((d.panel_only || []).includes(key)) return this._setRow(d, key, label, sec);
+    const st = this._st(d, key);
+    if (!st) return null;
+    const id = st.entity_id;
+    const off = st.state === "unavailable";
+    const dom = id.split(".")[0];
+    let ctl;
+    if (dom === "switch") ctl = this._toggle(st.state === "on", (on) => this._svc("switch", on ? "turn_on" : "turn_off", id), off);
+    else if (dom === "select") {
+      ctl = this._select(st.state, (st.attributes.options || []).map((o) => [o, this._fmt(st, o)]), (v) => this._svc("select", "select_option", id, { option: v }));
+      ctl.disabled = off;
+    } else if (dom === "number") {
+      const a = st.attributes;
+      ctl = this._el("span", {}, this._el("input", { type: "number", min: a.min, max: a.max, step: a.step, value: off ? "" : st.state, disabled: off,
+        onchange: (ev) => this._svc("number", "set_value", id, { value: Number(ev.target.value) }) }),
+        a.unit_of_measurement ? this._el("span", { class: "unit" }, ` ${a.unit_of_measurement}`) : null);
+    } else if (dom === "button") {
+      const danger = key === "reboot" || key === "restart_app";
+      const armed = this._armed === id;
+      ctl = this._el("button", { class: "t", disabled: off, onclick: () => {
+        if (danger && !armed) { this._armed = id; this._render(); setTimeout(() => { if (this._armed === id) { this._armed = null; this._render(); } }, 4000); return; }
+        this._armed = null; this._svc("button", "press", id);
+      } }, armed ? "Wirklich?" : key === "reset_ignored" ? "Zurücksetzen" : "Ausführen");
+    } else if (dom === "update") {
+      const a = st.attributes;
+      sec = off ? "nicht verfügbar" : `installiert ${a.installed_version || "–"}${st.state === "on" ? ` · verfügbar ${a.latest_version}` : " · aktuell"}`;
+      ctl = st.state === "on" ? this._el("button", { class: "b", disabled: a.in_progress, onclick: () => this._svc("update", "install", id) },
+        a.in_progress ? "Wird installiert …" : "Installieren") : null;
+    } else ctl = this._el("span", {}, off ? "–" : this._fmt(st));
+    if (off && dom !== "update") sec = key === "theme_mode" ? "Nur bei Themes mit Hell und Dunkel" : "nicht verfügbar";
+    const row = this._row(label, sec, ctl);
+    // HP-042: Quelle für „Automatisch“ immer zeigen (wirkt nur bei Modus „Automatisch“)
+    return row;
+  }
+
+  // HP-042: wer bei „Automatisch“ hell/dunkel umschaltet
+  _autoMode(d) {
+    const a = d.auto_mode || { source: "sun", dark: "21:00", light: "07:00" };
+    const save = async (changes) => { if (await this._call({ type: "hapanel/config/auto_mode", device_id: d.id, changes })) this._render(); };
+    const box = this._el("div", { class: "guide" });
+    box.append(this._row("Hell/Dunkel nach", null, this._select(a.source, AUTO_SOURCES, (v) => save({ source: v }))));
+    if (a.source === "times") box.append(this._row("Dunkel ab", null, this._el("input", { type: "time", value: a.dark, onchange: (ev) => save({ dark: ev.target.value }) })),
+      this._row("Hell ab", null, this._el("input", { type: "time", value: a.light, onchange: (ev) => save({ light: ev.target.value }) })));
+    if (a.source === "sun" && !this._hass.states["sun.sun"]) box.append(this._el("div", { class: "warn" }, "sun.sun fehlt (Integration „Sonne“)."));
+    return box;
+  }
+
+  // HP-091 (ab 0.51.1): Einstellung ohne Entität, Wert aus d.settings, setzen über hapanel/config/setting
+  _setRow(d, key, label, sec) {
+    const v = d.settings?.[key];
+    if (!v) return null;
+    const off = !v.available;
+    const set = (value) => this._call({ type: "hapanel/config/setting", device_id: d.id, key, ...(value === undefined ? {} : { value }) });
+    let ctl;
+    if (v.domain === "switch") ctl = this._toggle(v.value, (on) => set(on), off);
+    else if (v.domain === "number") ctl = this._el("span", {}, this._el("input", { type: "number", min: v.min, max: v.max, step: v.step,
+      value: v.value ?? "", disabled: off, onchange: (ev) => set(Number(ev.target.value)) }), v.unit ? this._el("span", { class: "unit" }, ` ${v.unit}`) : null);
+    else if (v.domain === "select") {
+      ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : o]), (o) => set(o));
+      ctl.disabled = off;
+    }
+    else if (v.domain === "button") {
+      const danger = key === "reboot" || key === "restart_app";
+      const armed = this._armed === key;
+      ctl = this._el("button", { class: "t", disabled: off, onclick: () => {
+        if (danger && !armed) { this._armed = key; this._render(); setTimeout(() => { if (this._armed === key) { this._armed = null; this._render(); } }, 4000); return; }
+        this._armed = null; set();
+      } }, armed ? "Wirklich?" : key === "reset_ignored" ? "Zurücksetzen" : "Ausführen");
+    } else ctl = this._el("span", {}, v.value == null ? "–" : String(v.value));
+    if (off) sec = key === "theme_mode" ? "Nur bei Themes mit Hell und Dunkel" : "nicht verfügbar";
+    const row = this._row(label, sec, ctl, this._deviceIcon(d, key));
+    if (key === "home_on_wake" && v.value) return this._el("div", {}, row, this._homeView(d));
+    // HP-042: nur bei „Automatisch“ die Quelle (Sonnenstand oder Uhrzeit); Hell/Dunkel fest ohne weitere Optionen
+    if (key === "theme_mode" && !off && v.value === "auto") return this._el("div", {}, row, this._autoMode(d));
+    return row;
+  }
+
+  // Symbol: Einstellung auch im Gerät (als Entität) zeigen – aus = keine Entität, nicht in Automationen
+  _deviceIcon(d, key) {
+    const on = (d.on_device || []).includes(key);
+    const btn = this._el("button", { class: `eye${on ? " on" : ""}`, title: on ? "Auch im Gerät (Entität vorhanden) – antippen: nur hier" : "Nur hier (keine Entität) – antippen: auch im Gerät zeigen",
+      onclick: () => this._call({ type: "hapanel/config/on_device", device_id: d.id, key, show: !on }) });
+    if (customElements.get("ha-icon")) { const i = document.createElement("ha-icon"); i.icon = on ? "mdi:devices" : "mdi:monitor-off"; i.style.setProperty("--mdc-icon-size", "18px"); btn.append(i); }
+    else btn.append(on ? "im Gerät" : "nur hier");
+    return btn;
+  }
+
+  // HP-090: Seite beim Einschalten (Standard: Startseite)
+  _homeView(d) {
+    const v = d.settings?.home_view?.value || "";
+    const views = this._views?.[d.target];
+    if (views === undefined && d.target) {
+      this._views = this._views || {};
+      this._views[d.target] = null;
+      this._hass.callWS({ type: "lovelace/config", url_path: d.target })
+        .then((cfg) => { this._views[d.target] = (cfg.views || []).map((x, i) => [x.path || String(i), x.title || x.path || `Ansicht ${i + 1}`, x.subview]); this._render(); })
+        .catch(() => { this._views[d.target] = []; this._render(); });
+    }
+    // Standard (leer) = erste Ansicht; bei nur einer Ansicht keine Auswahl
+    const opts = (views || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
+    if (opts.length < 2) return null;
+    const cur = v && opts.some(([p]) => p === v) ? v : opts[0][0];
+    return this._el("div", { class: "guide" }, this._row("Dashboard-Seiten", null,
+      this._select(cur, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p === opts[0][0] ? "" : p }))));
+  }
+
+  _fold(key, title, extra) {
+    this._open = this._open || new Set();
+    const open = this._open.has(key);
+    return this._el("div", { class: `fold${open ? " open" : ""}`, onclick: () => { open ? this._open.delete(key) : this._open.add(key); this._render(); } },
+      this._el("h3", {}, title), extra ? this._el("span", { class: "muted" }, extra) : null, this._el("span", { class: "chev" }, "▶"));
   }
 
   // --- Funktionen (HP-086) ---
@@ -247,9 +468,10 @@ class HaPanelPanel extends HTMLElement {
         onchange: (ev) => { t.presets[k] = Number(ev.target.value); this._dirty = true; } }), " °C"))));
     c.append(this._el("div", { class: "row" }, this._el("label", {}, "Außerhalb der Zeitplan-Blöcke"),
       this._select(t.default, PRESETS, (v) => set("default", v))));
-    c.append(this._row("Ohne HA-Verbindung im Vordergrund", "Nach 1 Minute ohne HA zeigt das Display das Thermostat",
+    c.append(this._row("Ohne HA eigenständig", "Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite (ab App 2.03)",
       this._toggle(t.offline_front, (on) => set("offline_front", on))));
-    c.append(this._el("h3", {}, "Zeitplan"));
+    c.append(this._fold("schedule", "Zeitplan", t.schedule_source === "helper" ? "Zeitplan-Helfer" : null));
+    if (this._open.has("schedule")) {
     c.append(this._el("div", { class: "row" }, this._el("label", {}, "Quelle"),
       this._select(t.schedule_source, [["own", "In HA Panel pflegen"], ["helper", "Zeitplan-Helfer (nur lesen)"]], (v) => set("schedule_source", v))));
     if (t.schedule_source === "helper") {
@@ -259,7 +481,9 @@ class HaPanelPanel extends HTMLElement {
     } else {
       c.append(this._schedule(t));
     }
-    c.append(this._copyTo(d, t));
+    }
+    c.append(this._fold("copy", "Auf andere Displays übernehmen"));
+    if (this._open.has("copy")) c.append(this._copyTo(d, t));
     c.append(this._el("div", { class: "actions" },
       this._el("button", { class: "b", onclick: () => this._saveThermostat(d) }, "Speichern"),
       this._el("button", { class: "t", onclick: () => { this._resetDraft(); this._dirty = false; this._msg = ""; this._render(); } }, "Verwerfen"),
@@ -324,6 +548,8 @@ class HaPanelPanel extends HTMLElement {
 
   _schedule(t) {
     const box = this._el("div", {});
+    this._open = this._open || new Set();
+    box.append(this._el("div", { class: "muted" }, "Tag oder Balken antippen zum Bearbeiten."));
     box.append(this._el("div", { class: "legend" }, PRESETS.map(([k, l]) => this._el("span", {},
       this._el("i", { style: `background:${PRESET_COLOR[k]}` }), l))));
     for (const [day, label] of DAYS) {
@@ -334,6 +560,11 @@ class HaPanelPanel extends HTMLElement {
         bar.append(this._el("div", { style: `left:${m(a)}%;width:${m(b) - m(a)}%;background:${PRESET_COLOR[p]}` }));
       }
       const list = this._el("div", { class: "blocks" }, bar);
+      const dayOpen = this._open.has(`day_${day}`);
+      const toggleDay = () => { dayOpen ? this._open.delete(`day_${day}`) : this._open.add(`day_${day}`); this._render(); };
+      bar.style.cursor = "pointer";
+      bar.addEventListener("click", toggleDay);
+      if (!dayOpen) { box.append(this._el("div", { class: "day" }, this._el("strong", { class: "click", onclick: toggleDay }, label), list)); continue; }
       blocks.forEach((blk, i) => list.append(this._el("div", { class: "row" },
         this._el("input", { type: "time", step: "900", value: blk[0], onchange: (ev) => { blk[0] = ev.target.value; this._dirty = true; this._render(); } }),
         "–",
@@ -354,7 +585,7 @@ class HaPanelPanel extends HTMLElement {
           this._dirty = true; this._render();
         } }, "→ Di–Fr übernehmen") : null,
         day === "sat" ? this._el("button", { class: "t", onclick: () => { t.schedule.sun = JSON.parse(JSON.stringify(blocks)); this._dirty = true; this._render(); } }, "→ So übernehmen") : null));
-      box.append(this._el("div", { class: "day" }, this._el("strong", {}, label), list));
+      box.append(this._el("div", { class: "day" }, this._el("strong", { class: "click", onclick: toggleDay }, label), list));
     }
     return box;
   }
@@ -362,7 +593,7 @@ class HaPanelPanel extends HTMLElement {
   // Zeitplan (und auf Wunsch Voreinstellungen) auf andere Displays übernehmen; Ziel-Thermostat bleibt sonst unverändert
   _copyTo(d, t) {
     const others = this._data.displays.filter((x) => x.id !== d.id);
-    const box = this._el("div", {}, this._el("h3", {}, "Auf andere Displays übernehmen"));
+    const box = this._el("div", {});
     if (!others.length) { box.append(this._el("div", { class: "muted" }, "Keine weiteren Displays.")); return box; }
     const pick = this._copyPick || (this._copyPick = { ids: new Set(), presets: true });
     pick.ids.delete(d.id);

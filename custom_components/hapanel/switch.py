@@ -24,7 +24,7 @@ from .screen import ScreenEntity
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
-                                       lambda hub, dev_id: [NightSwitch(hub, dev_id), HeaderSwitch(hub, dev_id), AdbSwitch(hub, dev_id), MuteSwitch(hub, dev_id)]
+                                       lambda hub, dev_id: [HeaderSwitch(hub, dev_id), AdbSwitch(hub, dev_id), MuteSwitch(hub, dev_id)]
                                        + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES]
                                        + [Relay(hub, dev_id, i) for i in range(hw_relays(hub, dev_id))])
 
@@ -77,6 +77,8 @@ SCREEN_SWITCHES = (
     ("wake_proximity", "wake_on_proximity", "mdi:motion-sensor"),
     ("wake_touch", "wake_on_touch", "mdi:gesture-tap"),
     ("auto_brightness", "auto_brightness", "mdi:brightness-auto"),
+    # ab 0.51.0 (HP-090, App ab 2.02): beim Einschalten des Bildschirms zur Startseite
+    ("home_on_wake", "home_on_wake", "mdi:home-import-outline"),
 )
 
 
@@ -102,7 +104,11 @@ class ScreenSwitch(ScreenEntity, SwitchEntity):
 
 
 class NightSwitch(DisplayEntity, SwitchEntity):
-    """Dunkelmodus des Displays für Theme-Modus „Automatisch“ (Standard: aus)."""
+    """Dunkelmodus des Displays für Theme-Modus „Automatisch“ (Standard: aus).
+
+    Ab 0.51.2 (HP-042) nicht mehr angelegt: „Automatisch“ richtet sich nach Sonnenstand oder Uhrzeit (daynight.py);
+    für eigene Automationen gibt es die Auswahl „Modus“ (optional im Gerät).
+    """
 
     _attr_icon = "mdi:theme-light-dark"
 

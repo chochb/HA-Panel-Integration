@@ -102,6 +102,9 @@
       "auto_brightness": {
         "name": "Automatic brightness"
       },
+      "home_on_wake": {
+        "name": "Home view"
+      },
       "header": {
         "name": "Title bar"
       },

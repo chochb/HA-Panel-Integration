@@ -127,6 +127,9 @@ class DeviceHub:
             raise DeviceError("device_unknown", "Unknown display")
         dev["mode"] = mode
         self._save()
+        if getattr(self, "daynight", None):  # ab 0.51.0 (HP-042): „Automatisch“ gleich nach Quelle setzen
+            self.daynight.reset(dev_id)
+            self.daynight.async_check()
         send = self.online.get(dev_id)
         if send is not None:
             send({"type": "set_mode", "mode": mode})
@@ -409,6 +412,22 @@ class DeviceHub:
         except (LookupError, TimeoutError):
             pass
 
+    async def async_set_auto_mode(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
+        """Quelle für „Automatisch“ (ab 0.51.0, HP-042): switch | sun | times (+ dark/light HH:MM)."""
+        from . import daynight
+
+        await self.async_load()
+        if dev_id not in self.devices:
+            raise DeviceError("device_unknown", "Unknown display")
+        cfg = {**daynight.config(self.devices[dev_id]), **daynight.validate(changes)}
+        self.devices[dev_id]["auto_mode"] = cfg
+        self._save()
+        if getattr(self, "daynight", None):
+            self.daynight.reset(dev_id)
+            self.daynight.async_check()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        return cfg
+
     async def async_set_night(self, dev_id: str, dark: bool) -> None:
         """Schalter „Dunkelmodus“ setzen; ein verbundenes Display übernimmt ihn sofort, sonst beim nächsten Verbinden."""
         await self.async_load()
@@ -434,6 +453,11 @@ class DeviceHub:
                 raise DeviceError("device_offline", "Display is not connected")
             return
         await self.async_request(dev_id, {"type": "set_screen", **changes}, timeout=10)
+        # ab 0.51.2: Zustand gleich übernehmen (die Meldung der App kommt erst ~300 ms später; vorher sprang die
+        # Seitenleiste auf den alten Wert zurück)
+        if cfg and dev_id in self.screen:
+            self.screen[dev_id] = {**self.screen[dev_id], **cfg}
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     async def async_set_relay(self, dev_id: str, relay: int, on: bool) -> None:
         """Relais des Displays schalten (ab 0.36.0, HP-040; relay ab 0). Zustand meldet die App danach per „hw“."""
