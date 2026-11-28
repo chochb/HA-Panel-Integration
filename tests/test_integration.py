@@ -1345,3 +1345,72 @@ async def test_gestures(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     assert hass.states.get(tap).attributes["event_type"] == "long_1"
     assert "from_left" in hass.states.get(swipe).attributes["event_types"]
+
+
+async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client, freezer) -> None:
+    """Ab 0.51.0: HP-091 Einstellungen nur in der Seitenleiste (im Gerät ausgeblendet, schaltbar), HP-042 Hell/Dunkel
+    automatisch nach Uhrzeit, HP-090 Schalter „Beim Einschalten zur Startseite“."""
+    from homeassistant.helpers import entity_registry as er
+
+    freezer.move_to("2026-11-28 12:00:00+00:00")
+    await hass.config.async_set_time_zone("UTC")
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "2.02"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    reg = er.async_get(hass)
+    adb = reg.async_get_entity_id("switch", "hapanel", "az_adb")
+    header = reg.async_get_entity_id("switch", "hapanel", "az_header")
+    home = reg.async_get_entity_id("switch", "hapanel", "az_home_on_wake")
+    assert home
+    assert reg.async_get(adb).hidden_by == er.RegistryEntryHider.INTEGRATION
+    assert reg.async_get(home).hidden_by == er.RegistryEntryHider.INTEGRATION
+    assert reg.async_get(header).hidden_by is None
+
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/config/list"})
+    d = (await ws.receive_json())["result"]["displays"][0]
+    assert d["entities"]["adb"] == adb and "adb" in d["panel_only"] and d["on_device"] == []
+    assert d["auto_mode"] == {"source": "switch", "dark": "21:00", "light": "07:00"}
+
+    await ws.send_json({"id": 2, "type": "hapanel/config/on_device", "device_id": "az", "key": "adb", "show": True})
+    res = await ws.receive_json()
+    assert res["success"] and res["result"]["on_device"] == ["adb"]
+    assert reg.async_get(adb).hidden_by is None
+    await ws.send_json({"id": 3, "type": "hapanel/config/on_device", "device_id": "az", "key": "adb", "show": False})
+    assert (await ws.receive_json())["success"]
+    assert reg.async_get(adb).hidden_by == er.RegistryEntryHider.INTEGRATION
+    await ws.send_json({"id": 4, "type": "hapanel/config/on_device", "device_id": "az", "key": "header", "show": True})
+    assert not (await ws.receive_json())["success"]
+
+    # HP-042: Modus „Automatisch“, Quelle Uhrzeit: 12:00 liegt zwischen hell (07:00) und dunkel (11:00 → dunkel)
+    from custom_components.hapanel.devices import get_hub
+
+    hub = get_hub(hass)
+    hub.devices["az"]["mode"] = "auto"
+    await ws.send_json({"id": 5, "type": "hapanel/config/auto_mode", "device_id": "az",
+                        "changes": {"source": "times", "dark": "11:00", "light": "07:00"}})
+    assert (await ws.receive_json())["result"]["auto_mode"]["source"] == "times"
+    ev = (await device.receive_json())["event"]
+    assert ev["type"] == "set_night" and ev["dark"] is True
+    await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert hub.devices["az"]["night"] is True
+    await ws.send_json({"id": 6, "type": "hapanel/config/auto_mode", "device_id": "az", "changes": {"dark": "25:99"}})
+    assert not (await ws.receive_json())["success"]
+
+
+def test_daynight_desired() -> None:
+    from datetime import datetime
+
+    from custom_components.hapanel import daynight
+
+    cfg = daynight.config({"auto_mode": {"source": "times", "dark": "21:00", "light": "07:00"}})
+    assert daynight.desired(None, cfg, datetime(2026, 1, 1, 22, 0)) is True
+    assert daynight.desired(None, cfg, datetime(2026, 1, 1, 3, 0)) is True
+    assert daynight.desired(None, cfg, datetime(2026, 1, 1, 7, 0)) is False
+    assert daynight.desired(None, cfg, datetime(2026, 1, 1, 20, 59)) is False
+    assert daynight.config({"auto_mode": {"source": "x"}})["source"] == "switch"
+    assert daynight.desired(None, daynight.config({}), datetime(2026, 1, 1, 22, 0)) is None

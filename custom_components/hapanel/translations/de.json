@@ -102,6 +102,9 @@
       "auto_brightness": {
         "name": "Automatische Helligkeit"
       },
+      "home_on_wake": {
+        "name": "Beim Einschalten zur Startseite"
+      },
       "header": {
         "name": "Titelleiste"
       },

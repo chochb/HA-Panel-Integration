@@ -161,6 +161,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         else:
             entry.async_on_unload(hass.bus.async_listen(_ev, hub.thermo_watch.async_check))
 
+    # ab 0.51.0 (HP-042): Hell/Dunkel automatisch nach Sonnenstand oder Uhrzeit
+    from homeassistant.helpers.event import async_track_state_change_event, async_track_time_change
+    from .daynight import DayNight
+
+    hub.daynight = DayNight(hass, hub)
+    entry.async_on_unload(async_track_time_change(hass, hub.daynight.async_check, second=0))
+    entry.async_on_unload(async_track_state_change_event(hass, ["sun.sun"], hub.daynight.async_check))
+    hub.daynight.async_check()
+
     # ab 0.38.0 stand-alone: Meldungen aus der Zeit mit ShellyElevate entfernen
     for domain, iid in list(ir.async_get(hass).issues):
         if domain == DOMAIN and iid.startswith(("elevate_", "adb_fallback_")):

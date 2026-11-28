@@ -77,6 +77,8 @@ SCREEN_SWITCHES = (
     ("wake_proximity", "wake_on_proximity", "mdi:motion-sensor"),
     ("wake_touch", "wake_on_touch", "mdi:gesture-tap"),
     ("auto_brightness", "auto_brightness", "mdi:brightness-auto"),
+    # ab 0.51.0 (HP-090, App ab 2.02): beim Einschalten des Bildschirms zur Startseite
+    ("home_on_wake", "home_on_wake", "mdi:home-import-outline"),
 )
 
 
