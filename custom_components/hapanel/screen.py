@@ -17,7 +17,10 @@ from .entity import DisplayEntity
 
 
 # Zoom-Stufen (ab 0.39.0, HP-050): Breite in CSS-Pixeln wie im Browser; Dichte = Pixel · 160 / Breite
-ZOOM_WIDTHS = (360, 384, 411, 435, 480, 540, 600, 720, 800, 960, 1024, 1138, 1280)
+# Zoom (ab 0.44.0, HP-083): Faktor der Systemdichte in 5-%-Stufen; bedienbar nur mit mindestens einer Spalte
+# einer Abschnittsansicht (320 CSS-px) und ohne Dichte unter 1,0 (CSS-Breite höchstens Pixelbreite)
+ZOOM_MIN_PCT, ZOOM_MAX_PCT, ZOOM_STEP_PCT = 50, 200, 5
+ZOOM_MIN_CSS = 320
 
 
 def css_width(px: int | None, dpi: int | None) -> int | None:

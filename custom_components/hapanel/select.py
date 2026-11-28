@@ -13,7 +13,7 @@ from .checker import lovelace_dashboards
 from .const import DOMAIN
 from .devices import DeviceError
 from .entity import DisplayEntity, async_setup_display_platform
-from .screen import ZOOM_WIDTHS, ScreenEntity, css_width, sections_columns
+from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, ScreenEntity, css_width, sections_columns
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
@@ -177,10 +177,11 @@ class ModeSelect(DisplayEntity, SelectEntity):
 
 
 class ZoomSelect(ScreenEntity, SelectEntity):
-    """Zoom (ab 0.39.0, HP-050): feste Stufen als CSS-Breite („435 px“), setzt die Anzeigedichte der App.
+    """Zoom als Faktor der Systemdichte (ab 0.44.0, HP-083; vorher CSS-Breiten, HP-050).
 
-    „system“ = Systemdichte. Attribute zeigen je Stufe Breite und Spalten einer Abschnittsansicht, damit man
-    die Stufe wählen kann, bei der wie in HA keine Bedienelemente wegfallen.
+    „system“ = 100 % (Systemdichte). Höherer Faktor = größerer Inhalt (dpi = Systemdichte × Faktor). Angeboten werden
+    5-%-Stufen im bedienbaren Bereich: CSS-Breite mindestens ZOOM_MIN_CSS (eine Abschnittsspalte), höchstens die
+    Pixelbreite (Dichte nicht unter 1,0), dazu ZOOM_MIN_PCT…ZOOM_MAX_PCT. Attribute zeigen je Stufe Breite und Spalten.
     """
 
     _attr_icon = "mdi:magnify-plus-outline"
@@ -192,43 +193,61 @@ class ZoomSelect(ScreenEntity, SelectEntity):
 
     @property
     def available(self) -> bool:
-        return self._app_available and bool(self.dev.get("width"))
+        return self._app_available and bool(self.dev.get("width")) and bool(self._sys())
 
     def _px(self) -> int:
         return int(self.dev.get("width") or 0)
 
-    def _widths(self) -> list[int]:
-        px = self._px()
-        # nur Stufen mit gültiger App-Dichte (80–640 dpi) und nicht breiter als die Pixelbreite
-        return [w for w in ZOOM_WIDTHS if w <= px and 80 <= round(px * 160 / w) <= 640]
+    def _sys(self) -> int:
+        return int(self._screen.get("system_density") or 0)
 
-    def _current_width(self) -> int | None:
-        d = self._screen.get("density")
-        return css_width(self._px(), int(d)) if d else None
+    def _dpi(self, pct: int) -> int:
+        return round(self._sys() * pct / 100)
+
+    def _pcts(self) -> list[int]:
+        px, out = self._px(), []
+        for pct in range(ZOOM_MIN_PCT, ZOOM_MAX_PCT + 1, ZOOM_STEP_PCT):
+            dpi = self._dpi(pct)
+            w = css_width(px, dpi)
+            if pct == 100 or (w and ZOOM_MIN_CSS <= w <= px and 80 <= dpi <= 640):
+                out.append(pct)
+        return out
+
+    def _current_pct(self) -> int | None:
+        d, sysd = self._screen.get("density"), self._sys()
+        if not d or not sysd or int(d) == sysd:
+            return None
+        return round(int(d) * 100 / sysd)
+
+    @staticmethod
+    def _label(pct: int) -> str:
+        return "system" if pct == 100 else f"{pct} %"
 
     @property
     def options(self) -> list[str]:
-        opts = ["system", *(f"{w} px" for w in self._widths())]
-        cur = self._current_width()
-        if cur and f"{cur} px" not in opts:
-            opts.append(f"{cur} px")
+        opts = [self._label(p) for p in self._pcts()]
+        cur = self._current_pct()
+        if cur and self._label(cur) not in opts:
+            opts.append(self._label(cur))
+            opts.sort(key=lambda o: 100 if o == "system" else int(o.split()[0]))
         return opts
 
     @property
     def current_option(self) -> str | None:
-        cur = self._current_width()
-        return f"{cur} px" if cur else "system"
+        cur = self._current_pct()
+        return self._label(cur) if cur else "system"
 
     @property
     def extra_state_attributes(self) -> dict | None:
-        sysw = css_width(self._px(), self._screen.get("system_density"))
+        px = self._px()
+        widths = {o: css_width(px, self._dpi(100 if o == "system" else int(o.split()[0]))) for o in self.options}
         return {
-            # ab 0.43.0 (HP-082): Werte der entfallenen Entität „Anzeigedichte“
             "dpi": self._density_dpi(),
-            "systemdichte": self._screen.get("system_density"),
-            "css_breite": css_width(self._px(), self._density_dpi()),
-            "system_breite": sysw,
-            "spalten": {o: sections_columns(sysw if o == "system" else int(o.split()[0])) for o in self.options},
+            "systemdichte": self._sys() or None,
+            "css_breite": css_width(px, self._density_dpi()),
+            "system_breite": css_width(px, self._sys()),
+            "breiten": widths,
+            "spalten": {o: sections_columns(w) for o, w in widths.items()},
         }
 
     async def async_select_option(self, option: str) -> None:
@@ -236,8 +255,10 @@ class ZoomSelect(ScreenEntity, SelectEntity):
             dpi = 0
         else:
             try:
-                w = int(option.split()[0])
+                pct = int(option.split()[0])
             except (ValueError, IndexError) as err:
                 raise HomeAssistantError(f"Unbekannte Stufe {option}") from err
-            dpi = round(self._px() * 160 / w)
+            if not self._sys():
+                raise HomeAssistantError("Systemdichte unbekannt")
+            dpi = self._dpi(pct)
         await self._send(density=dpi)
