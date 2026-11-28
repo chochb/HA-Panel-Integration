@@ -6,6 +6,8 @@
 // „Nur hier“-Einstellungen (PANEL_ONLY in layout.py) haben ab 0.51.1 keine Entität (hapanel/config/setting); das
 // Symbol an der Einstellung legt sie auf Wunsch auch im Gerät an (hapanel/config/on_device).
 // HP-042: Quelle für Hell/Dunkel „Automatisch“. Thermostat: Zeitplan und Übernehmen zugeklappt.
+// Ab 0.52.0: Hilfetexte als Info-Symbol mit Tooltip (Maus darüber, Antippen auf Touch). Abhängige Einstellungen bleiben
+// sichtbar, sind aber gesperrt (Schloss); der Tooltip der Zeile nennt den Grund (_lock).
 
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
@@ -18,14 +20,25 @@ const FEATURE_NAMES = {
 // Bereiche der Entitäts-Einstellungen (HP-091): [Schlüssel, Bezeichnung, Zusatz]
 const SECTIONS = [
   ["Anzeige", [["dashboard", "Dashboard"], ["theme", "Theme"], ["theme_mode", "Modus"], ["header", "Titelleiste"], ["zoom", "Zoom"]]],
-  ["Bildschirm", [["screen_saver", "Bildschirmschoner aktiviert"], ["screen_saver_delay", "Bildschirmschoner-Verzögerung"],
+  ["Bildschirm", [["screen_saver", "Bildschirmschoner aktiviert", "Bildschirm geht nach der Verzögerung aus. Davon hängen Wecken, Startseite und automatische Helligkeit ab."],
+    ["screen_saver_delay", "Bildschirmschoner-Verzögerung", "Zeit ohne Berührung, bis der Bildschirm ausgeht"],
     ["home_on_wake", "Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite (ab App 2.04)"],
-    ["wake_on_touch", "Durch Berührung aufwecken"], ["wake_on_proximity", "Bei Annäherung aufwecken"],
-    ["auto_brightness", "Automatische Helligkeit"], ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
+    ["wake_on_touch", "Durch Berührung aufwecken", "Aus: Berührung weckt nicht, nur Annäherung oder HA"],
+    ["wake_on_proximity", "Bei Annäherung aufwecken", "Bildschirm geht an, wenn jemand vor das Display tritt (Näherungssensor)"],
+    ["auto_brightness", "Automatische Helligkeit", "Helligkeit nach dem Lichtsensor zwischen „Dunkel bis“ und „Hell ab“"],
+    ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
     ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
-  ["Wartung", [["app_update", "Softwareupdate"], ["restart_app", "App neu starten"], ["reboot", "Display neu starten"], ["adb", "adb", "Installation/Update schalten es kurz selbst ein"],
-    ["problems", "Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"], ["reset_ignored", "Ignorierte Befunde zurücksetzen"]]],
+  ["Wartung", [["app_update", "Softwareupdate"], ["restart_app", "App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
+    ["reboot", "Display neu starten", "Zweimal antippen (Sicherheitsabfrage)"], ["adb", "adb", "Installation/Update schalten es kurz selbst ein"],
+    ["problems", "Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"],
+    ["reset_ignored", "Ignorierte Befunde zurücksetzen", "Als ignoriert markierte Befunde werden wieder gemeldet"]]],
 ];
+// Hilfetexte der Anzeige-Einstellungen (ab 0.52.0)
+const HELP = {
+  dashboard: "Dashboard, das das Display zeigt",
+  theme_mode: "Hell, Dunkel oder Automatisch (nach Sonnenstand oder Uhrzeit). Nur bei Themes mit Hell- und Dunkel-Variante.",
+  zoom: "Vergrößerung der Anzeige",
+};
 const DIAGNOSE = [["connected", "Verbunden"], ["ram", "RAM"], ["app_ram", "App-Speicher"], ["app_cpu", "App-CPU"], ["loadavg", "Systemlast"]];
 const LABEL = Object.fromEntries(SECTIONS.flatMap(([, rows]) => rows.map(([k, l]) => [k, l])));
 const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
@@ -123,6 +136,22 @@ const css = `
          color: var(--secondary-text-color); height: 24px; padding: 0 8px; white-space: nowrap; }
   .eye.on { color: var(--primary-color); border-color: var(--primary-color); }
   .unit { color: var(--secondary-text-color); font-size: 14px; }
+  /* ab 0.52.0: Info-Symbol, Schloss, Tooltip */
+  .lt { display: inline-flex; align-items: center; gap: 4px; }
+  .ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; flex: none;
+         color: var(--secondary-text-color); font-size: 14px; line-height: 1; cursor: help; outline: none; --mdc-icon-size: 16px; }
+  .ico:hover, .ico:focus-visible { color: var(--primary-color); }
+  .ico.lock { color: var(--warning-color, #ffa600); }
+  .card-header .ico { vertical-align: middle; margin-left: 6px; }
+  .row.locked { cursor: not-allowed; }
+  .row.locked > label { color: var(--secondary-text-color); }
+  .row.locked > :not(label):not(.eye) { opacity: .45; pointer-events: none; }
+  .tooltip { position: fixed; z-index: 20; display: none; max-width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 8px 12px;
+             border-radius: 8px; font-size: 13px; line-height: 18px; pointer-events: none;
+             background: var(--ha-tooltip-background-color, var(--primary-text-color, #212121)); color: var(--ha-tooltip-text-color, var(--primary-background-color, #fff));
+             box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .tooltip b { display: block; margin-bottom: 2px; }
+  .tooltip ol { padding-left: 18px; }
 `;
 
 class HaPanelPanel extends HTMLElement {
@@ -133,6 +162,14 @@ class HaPanelPanel extends HTMLElement {
     this._data = null;
     this._draft = null;
     this._msg = "";
+    // Tooltip, dessen Element beim Neuzeichnen ersetzt wurde, verbergen, sobald die Maus woanders ist
+    this.shadowRoot.addEventListener("mousemove", (ev) => {
+      const t = this._tipId && this._tips?.get(this._tipId);
+      if (t && !ev.composedPath().includes(t.el)) this._hideTip();
+    });
+    this.addEventListener("mouseleave", () => this._hideTip());
+    // Antippen außerhalb schließt einen per Antippen geöffneten Tooltip
+    this.shadowRoot.addEventListener("click", (ev) => { if (this._tipId && !ev.composedPath().some((x) => x.dataset?.tip)) this._hideTip(); });
   }
 
   set hass(h) {
@@ -200,10 +237,13 @@ class HaPanelPanel extends HTMLElement {
     return e;
   }
 
-  // HA-Bausteine, wenn das Frontend sie geladen hat; sonst gleich aussehende eigene
+  // HA-Bausteine, wenn das Frontend sie geladen hat; sonst gleich aussehende eigene.
+  // sub: Text unter dem Titel (Zustand) oder { sub, help } (ab 0.52.0: help als Info-Symbol am Titel)
   _card(title, sub, ...kids) {
+    let help = null;
+    if (sub && typeof sub === "object" && !sub.nodeType) ({ sub, help } = sub);
     const card = this._el(customElements.get("ha-card") ? "ha-card" : "div", { class: customElements.get("ha-card") ? "" : "card" });
-    card.append(this._el("div", { class: "card-header" }, title));
+    card.append(this._el("div", { class: "card-header" }, title, help ? this._info(`card:${title}`, help) : null));
     if (sub) card.append(this._el("div", { class: "card-sub" }, sub));
     const content = this._el("div", { class: "card-content" }, ...kids);
     card.append(content);
@@ -222,8 +262,99 @@ class HaPanelPanel extends HTMLElement {
     return this._el("input", { type: "checkbox", class: "sw", checked: !!checked, disabled, onchange: (ev) => onchange(ev.target.checked) });
   }
 
-  _row(label, sec, ...controls) {
-    return this._el("div", { class: "row" }, this._el("label", {}, label, sec ? this._el("span", { class: "sec" }, sec) : null), ...controls);
+  // ab 0.52.0: opts = Hilfetext (String/Knoten → Info-Symbol) oder { help, status, lock }.
+  // status bleibt sichtbar unter der Bezeichnung (Zustand, kein Hilfetext). lock: Grund der Sperre → Zeile sichtbar,
+  // Bedienelemente gesperrt, Schloss; Tooltip über der ganzen Zeile (gesperrte Elemente melden selbst keine Maus).
+  _row(label, opts, ...controls) {
+    const o = typeof opts === "string" || opts?.nodeType ? { help: opts } : (opts || {});
+    const id = `row:${label}`;
+    const lt = this._el("span", { class: "lt" }, label);
+    const row = this._el("div", { class: `row${o.lock ? " locked" : ""}` },
+      this._el("label", {}, lt, o.status ? this._el("span", { class: "sec" }, o.status) : null), ...controls);
+    if (!o.lock) { if (o.help) lt.append(this._info(id, o.help)); return row; }
+    const content = this._el("div", {}, this._el("b", {}, "Gesperrt"), o.lock);
+    if (o.help) content.append(this._el("div", { style: "margin-top:6px;opacity:.85" }, o.help.nodeType ? o.help.cloneNode(true) : o.help));
+    const ico = this._icon("lock", "mdi:lock-outline", "🔒", id);
+    lt.append(ico);
+    this._tip(row, content, id, ico);
+    for (const c of row.querySelectorAll("input, select, button:not(.eye), ha-switch")) c.disabled = true;
+    return row;
+  }
+
+  // --- Tooltips (ab 0.52.0): ein gemeinsames, festes Element über allem; nach _render() am neuen Anker wieder zeigen ---
+  _icon(kind, mdi, fallback, id) {
+    const e = this._el("span", { class: `ico ${kind}`, tabindex: "0", "data-tip": id });
+    if (customElements.get("ha-icon")) { const i = document.createElement("ha-icon"); i.icon = mdi; e.append(i); } else e.append(fallback);
+    return e;
+  }
+
+  _info(id, content) {
+    const e = this._icon("info", "mdi:information-outline", "ⓘ", id);
+    this._tip(e, content, id, e);
+    // Touch: Antippen zeigt/verbirgt; nicht an Klapp-Kopfzeilen weiterreichen
+    e.addEventListener("click", (ev) => { ev.stopPropagation(); ev.preventDefault(); this._tipId === id ? this._hideTip() : this._showTip(id); });
+    return e;
+  }
+
+  _tip(el, content, id, anchor) {
+    this._tips = this._tips || new Map();
+    this._tips.set(id, { content, anchor, el });
+    el.addEventListener("mouseenter", () => this._showTip(id));
+    el.addEventListener("mouseleave", () => this._hideTip(id));
+    if (anchor === el) { el.addEventListener("focus", () => this._showTip(id)); el.addEventListener("blur", () => this._hideTip(id)); }
+  }
+
+  _showTip(id) {
+    const t = this._tips?.get(id);
+    if (!t || !t.anchor.isConnected) return this._hideTip();
+    let box = this._tipEl;
+    if (!box || !box.isConnected) { box = this._tipEl = this._el("div", { class: "tooltip", role: "tooltip" }); this.shadowRoot.append(box); }
+    box.replaceChildren(typeof t.content === "string" ? t.content : t.content.cloneNode(true));
+    box.style.display = "block";
+    this._tipId = id;
+    const r = t.anchor.getBoundingClientRect();
+    const w = box.offsetWidth, h = box.offsetHeight;
+    box.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8))}px`;
+    box.style.top = `${r.top - h - 8 >= 8 ? r.top - h - 8 : r.bottom + 8}px`;
+  }
+
+  _hideTip(id) {
+    if (id && this._tipId !== id) return;
+    this._tipId = null;
+    if (this._tipEl) this._tipEl.style.display = "none";
+  }
+
+  // --- Abhängigkeiten (ab 0.52.0): Wert einer Einstellung (ohne Entität aus d.settings, sonst Entitätszustand) ---
+  _val(d, key) {
+    if ((d.panel_only || []).includes(key)) return d.settings?.[key]?.available ? d.settings[key].value : undefined;
+    const st = this._st(d, key);
+    if (!st || ["unavailable", "unknown"].includes(st.state)) return undefined;
+    return st.entity_id.startsWith("switch.") ? st.state === "on" : st.state;
+  }
+
+  // Grund, warum key gerade nicht wirkt (null = frei). Unbekannte Werte sperren nicht.
+  // Bildschirm: die App weckt, regelt die Helligkeit und springt zur Startseite nur bei eingeschaltetem Schoner (Screen.kt: enabled &&).
+  _lock(d, key) {
+    const saver = this._val(d, "screen_saver") === false;
+    const need = "erst „Bildschirmschoner aktiviert“ einschalten.";
+    const feat = (f, name) => (d.off || []).includes(f) ? `${name} ist unter Funktionen abgewählt.` : null;
+    switch (key) {
+      case "screen_saver_delay": return saver ? `Nur mit Bildschirmschoner: ${need}` : null;
+      case "wake_on_touch": return saver ? `Ohne Bildschirmschoner bleibt der Bildschirm an, es gibt nichts zu wecken: ${need}` : null;
+      case "wake_on_proximity": return feat("proximity", "Der Näherungssensor")
+        || (saver ? `Ohne Bildschirmschoner bleibt der Bildschirm an, es gibt nichts zu wecken: ${need}` : null);
+      case "home_on_wake": return saver ? `Die Startseite folgt auf „Bildschirm aus“, das gibt es nur mit Bildschirmschoner: ${need}` : null;
+      case "auto_brightness": return feat("lux", "Der Lichtsensor") || (saver ? `Die App regelt die Helligkeit nur mit Bildschirmschoner: ${need}` : null);
+      case "lux_dark": case "lux_bright":
+        return this._lock(d, "auto_brightness") || (this._val(d, "auto_brightness") === false ? "Nur mit „Automatische Helligkeit“." : null);
+      default: return null;
+    }
+  }
+
+  // Sperrgrund für „nicht verfügbar“
+  _offReason(d, key) {
+    if (key === "theme_mode") return "Nur bei Themes mit Hell- und Dunkel-Variante.";
+    return d.online ? "Gerade nicht verfügbar." : "Nicht verfügbar: Display getrennt.";
   }
 
   _select(value, options, onchange) {
@@ -233,7 +364,11 @@ class HaPanelPanel extends HTMLElement {
 
   _render() {
     const r = this.shadowRoot;
+    const tip = this._tipId;
+    this._tips = new Map();
     r.innerHTML = "";
+    this._tipEl = null;
+    queueMicrotask(() => { this._tipId = null; if (tip) this._showTip(tip); });
     r.append(this._el("style", {}, css));
     // Seitenmenü-Knopf nur schmal (Handy), wie in HA; breit bleibt die Seitenleiste ohnehin sichtbar
     const menu = this._narrow ? this._el("button", { class: "menu", title: "Menü",
@@ -289,21 +424,21 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _section(d, title, rows) {
-    const items = rows.map(([k, l, sec]) => this._entRow(d, k, l, sec)).filter(Boolean);
+    const items = rows.map(([k, l, help]) => this._entRow(d, k, l, help || HELP[k])).filter(Boolean);
     if (!items.length) return null;
     const card = this._card(title, null, ...items);
     if (title === "Wartung" && this._msgEnt) card.content.append(this._el("div", { class: "err" }, this._msgEnt));
     return card;
   }
 
-  _entRow(d, key, label, sec) {
-    if ((d.panel_only || []).includes(key)) return this._setRow(d, key, label, sec);
+  _entRow(d, key, label, help) {
+    if ((d.panel_only || []).includes(key)) return this._setRow(d, key, label, help);
     const st = this._st(d, key);
     if (!st) return null;
     const id = st.entity_id;
     const off = st.state === "unavailable";
     const dom = id.split(".")[0];
-    let ctl;
+    let ctl, status = null;
     if (dom === "switch") ctl = this._toggle(st.state === "on", (on) => this._svc("switch", on ? "turn_on" : "turn_off", id), off);
     else if (dom === "select") {
       ctl = this._select(st.state, (st.attributes.options || []).map((o) => [o, this._fmt(st, o)]), (v) => this._svc("select", "select_option", id, { option: v }));
@@ -322,14 +457,12 @@ class HaPanelPanel extends HTMLElement {
       } }, armed ? "Wirklich?" : key === "reset_ignored" ? "Zurücksetzen" : "Ausführen");
     } else if (dom === "update") {
       const a = st.attributes;
-      sec = off ? "nicht verfügbar" : `installiert ${a.installed_version || "–"}${st.state === "on" ? ` · verfügbar ${a.latest_version}` : " · aktuell"}`;
+      status = off ? "nicht verfügbar" : `installiert ${a.installed_version || "–"}${st.state === "on" ? ` · verfügbar ${a.latest_version}` : " · aktuell"}`;
       ctl = st.state === "on" ? this._el("button", { class: "b", disabled: a.in_progress, onclick: () => this._svc("update", "install", id) },
         a.in_progress ? "Wird installiert …" : "Installieren") : null;
     } else ctl = this._el("span", {}, off ? "–" : this._fmt(st));
-    if (off && dom !== "update") sec = key === "theme_mode" ? "Nur bei Themes mit Hell und Dunkel" : "nicht verfügbar";
-    const row = this._row(label, sec, ctl);
-    // HP-042: Quelle für „Automatisch“ immer zeigen (wirkt nur bei Modus „Automatisch“)
-    return row;
+    const lock = off && dom !== "update" ? this._offReason(d, key) : this._lock(d, key);
+    return this._row(label, { help, status, lock }, ctl);
   }
 
   // HP-042: wer bei „Automatisch“ hell/dunkel umschaltet
@@ -345,7 +478,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // HP-091 (ab 0.51.1): Einstellung ohne Entität, Wert aus d.settings, setzen über hapanel/config/setting
-  _setRow(d, key, label, sec) {
+  _setRow(d, key, label, help) {
     const v = d.settings?.[key];
     if (!v) return null;
     const off = !v.available;
@@ -366,9 +499,9 @@ class HaPanelPanel extends HTMLElement {
         this._armed = null; set();
       } }, armed ? "Wirklich?" : key === "reset_ignored" ? "Zurücksetzen" : "Ausführen");
     } else ctl = this._el("span", {}, v.value == null ? "–" : String(v.value));
-    if (off) sec = key === "theme_mode" ? "Nur bei Themes mit Hell und Dunkel" : "nicht verfügbar";
-    const row = this._row(label, sec, ctl, this._deviceIcon(d, key));
-    if (key === "home_on_wake" && v.value) return this._el("div", {}, row, this._homeView(d));
+    const lock = off ? this._offReason(d, key) : this._lock(d, key);
+    const row = this._row(label, { help, lock }, ctl, this._deviceIcon(d, key));
+    if (key === "home_on_wake" && v.value && !lock) return this._el("div", {}, row, this._homeView(d));
     // HP-042: nur bei „Automatisch“ die Quelle (Sonnenstand oder Uhrzeit); Hell/Dunkel fest ohne weitere Optionen
     if (key === "theme_mode" && !off && v.value === "auto") return this._el("div", {}, row, this._autoMode(d));
     return row;
@@ -412,14 +545,15 @@ class HaPanelPanel extends HTMLElement {
 
   // --- Funktionen (HP-086) ---
   _features(d) {
-    const card = this._card("Funktionen", `${d.name}${d.model ? ` · ${d.model}` : ""}${d.app_version ? ` · App ${d.app_version}` : ""}`);
+    const card = this._card("Funktionen", { sub: `${d.name}${d.model ? ` · ${d.model}` : ""}${d.app_version ? ` · App ${d.app_version}` : ""}`,
+      help: "Abgewählte Funktionen verlieren ihre Entitäten; das Display liest und meldet sie nicht mehr." });
     const c = card.content;
     if (!d.features.length) { c.append(this._el("div", { class: "muted" }, "Keine abwählbaren Funktionen gemeldet (Display noch nicht verbunden?).")); return card; }
-    c.append(this._el("div", { class: "muted" }, "Abgewählte Funktionen verlieren ihre Entitäten; das Display liest und meldet sie nicht mehr."));
     const relay = d.thermostat.enabled ? `relay_${(d.thermostat.relay || 0) + 1}` : null;
     for (const f of d.features) {
       const used = f === relay;
-      c.append(this._row(FEATURE_NAMES[f] || f, used ? "schaltet das Thermostat" : null,
+      c.append(this._row(FEATURE_NAMES[f] || f, used ? { status: "schaltet das Thermostat",
+        lock: "Schaltet das Thermostat. Erst das Thermostat ausschalten oder ein anderes Relais wählen." } : null,
         this._toggle(!d.off.includes(f), async (on) => {
           const off = new Set(d.off);
           if (on) off.delete(f); else off.add(f);
@@ -433,7 +567,7 @@ class HaPanelPanel extends HTMLElement {
   _thermostat(d) {
     const t = this._draft;
     const set = (k, v) => { t[k] = v; this._dirty = true; this._render(); };
-    const card = this._card("Thermostat", "Regelt auf dem Display, auch ohne HA");
+    const card = this._card("Thermostat", { help: "Regelt auf dem Display, auch ohne HA" });
     const c = card.content;
     const st = d.thermo_state;
     if (st) c.append(this._el("div", { class: "state" },
@@ -447,20 +581,18 @@ class HaPanelPanel extends HTMLElement {
       `Sensor nicht per Bluetooth erreichbar: seit ${pr.ble_missing.minutes} min kein Messwert von ${pr.ble_missing.mac}, Wert kommt aus ${pr.ble_missing.source}.`));
     if (pr.sensor_area) c.append(this._el("div", { class: "warn" },
       `Sensor liegt im Bereich „${pr.sensor_area.sensor_area}“, das Display in „${pr.sensor_area.display_area}“. Umgezogen? Dann hier einen Sensor aus „${pr.sensor_area.display_area}“ wählen.`));
-    c.append(this._row("Thermostat einschalten", null, this._toggle(t.enabled, (on) => set("enabled", on))));
-    if (t.enabled && st) c.append(this._row("Abwesend", "Hält die Abwesend-Temperatur, bis es aufgehoben wird (auch ohne HA)",
-      this._toggle(st.preset === "away", (on) => this._away(on, [d.id])),
+    c.append(this._row("Thermostat einschalten", { help: this._guide(d) }, this._toggle(t.enabled, (on) => set("enabled", on))));
+    const live = d.thermostat.enabled && st;
+    c.append(this._row("Abwesend", { help: "Hält die Abwesend-Temperatur, bis es aufgehoben wird (auch ohne HA)",
+      lock: live ? null : d.thermostat.enabled ? "Das Display hat noch keinen Thermostat-Zustand gemeldet." : "Erst das Thermostat einschalten und speichern." },
+      this._toggle(st?.preset === "away", (on) => this._away(on, [d.id])),
       this._el("button", { class: "t", onclick: () => this._away(!this._allAway(), null) }, this._allAway() ? "Alle zurück auf Zeitplan" : "Alle Displays abwesend")));
-    if (!t.enabled) {
-      c.append(this._guide(d));
-    }
     if (!d.relays) c.append(this._el("div", { class: "err" }, "Das Display meldet kein Relais."));
     c.append(this._el("div", { class: "row" }, this._el("label", {}, "Relais (Heizung)"),
       this._select(String(t.relay), Array.from({ length: Math.max(d.relays, 1) }, (_, i) => [String(i), `Relais ${i + 1}`]), (v) => set("relay", Number(v)))));
-    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Temperatursensor",
-      this._el("span", { class: "sec" }, "Eingebauter Sensor des Displays oder BTHome-/SwitchBot-Gerät"))));
+    c.append(this._row("Temperatursensor", "Eingebauter Sensor des Displays oder BTHome-/SwitchBot-Gerät"));
     c.append(this._sensorPicker(d, t.sensor, (v) => set("sensor", v)));
-    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Schaltschwelle ± °C"),
+    c.append(this._row("Schaltschwelle ± °C", "Abstand zur Soll-Temperatur, ab dem das Relais schaltet; größer = seltener schalten",
       this._el("input", { type: "number", step: "0.1", min: "0.1", max: "2", value: t.hysteresis, onchange: (ev) => set("hysteresis", Number(ev.target.value)) })));
     c.append(this._el("h3", {}, "Voreinstellungen"));
     c.append(this._el("div", { class: "row" }, TEMPS.map(([k, l]) => this._el("span", {}, `${l} `,
@@ -475,9 +607,8 @@ class HaPanelPanel extends HTMLElement {
     c.append(this._el("div", { class: "row" }, this._el("label", {}, "Quelle"),
       this._select(t.schedule_source, [["own", "In HA Panel pflegen"], ["helper", "Zeitplan-Helfer (nur lesen)"]], (v) => set("schedule_source", v))));
     if (t.schedule_source === "helper") {
-      c.append(this._el("div", { class: "row" }, this._el("label", {}, "Zeitplan-Helfer"),
+      c.append(this._row("Zeitplan-Helfer", "Blöcke des Helfers mit Zusatzdaten „preset: comfort|eco|sleep“ (ohne Angabe: Komfort). Bearbeiten im Helfer; am Display nur Anzeige.",
         this._select(t.helper, [["", "– bitte wählen –"], ...this._data.helpers.map((h) => [h.entity_id, h.name])], (v) => set("helper", v))));
-      c.append(this._el("div", { class: "muted" }, "Blöcke des Helfers mit Zusatzdaten „preset: comfort|eco|sleep“ (ohne Angabe: Komfort). Bearbeiten im Helfer; am Display nur Anzeige."));
     } else {
       c.append(this._schedule(t));
     }
@@ -537,7 +668,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _guide(d) {
-    return this._el("div", { class: "muted guide" }, "Einrichtung:", this._el("ol", {},
+    return this._el("div", {}, "Einrichtung:", this._el("ol", {},
       this._el("li", {}, "Sensor wählen: den eingebauten des Displays oder einen Bluetooth-Sensor (BTHome, z. B. Shelly BLU H&T, oder SwitchBot Meter), der in HA eingebunden ist. Verschlüsselte BTHome-Sensoren gehen noch nicht."),
       this._el("li", {}, "Einen Bluetooth-Sensor liest das Display selbst, ohne Kopplung; bis zum ersten Funkwert nimmt es den Wert aus HA."),
       this._el("li", {}, "Relais wählen, an dem die Heizung hängt. Der Schalter dieses Relais verschwindet aus HA, das Display schaltet es selbst."),
@@ -598,7 +729,7 @@ class HaPanelPanel extends HTMLElement {
     const pick = this._copyPick || (this._copyPick = { ids: new Set(), presets: true });
     pick.ids.delete(d.id);
     for (const x of others) {
-      box.append(this._row(x.area || x.name, [x.name, x.thermostat?.enabled ? "Thermostat an" : "Thermostat aus", x.online ? null : "getrennt"].filter(Boolean).join(" · "),
+      box.append(this._row(x.area || x.name, { status: [x.name, x.thermostat?.enabled ? "Thermostat an" : "Thermostat aus", x.online ? null : "getrennt"].filter(Boolean).join(" · ") },
         this._toggle(pick.ids.has(x.id), (on) => { on ? pick.ids.add(x.id) : pick.ids.delete(x.id); this._render(); })));
     }
     box.append(this._row("Voreinstellungen mitnehmen", "Temperaturen für Komfort, Eco, Nacht und „Außerhalb der Blöcke“",
@@ -668,16 +799,17 @@ class HaPanelPanel extends HTMLElement {
   _voice(d) {
     const v = d.voice || {};
     const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
-    const card = this._card("Sprachassistent", "Aktivwort auf dem Display, Antwort vom Assistenten in HA (ab App 1.94)");
+    const card = this._card("Sprachassistent", { help: "Aktivwort auf dem Display, Antwort vom Assistenten in HA (ab App 1.94)" });
     const c = card.content;
     c.append(this._row("Sprachassistent einschalten", "Assistent wählen: Entität „Assistent“ des Displays",
       this._toggle(v.enabled, (on) => save({ enabled: on }))));
-    if (!v.enabled) return card;
-    c.append(this._row("Aktivwort", null, this._select(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))));
-    c.append(this._row(`Empfindlichkeit ${v.sensitivity} %`, "Höher: erkennt leiser und weiter weg, aber öfter versehentlich",
+    // ab 0.52.0: bei ausgeschaltetem Assistenten sichtbar, aber gesperrt
+    const lock = v.enabled ? null : "Erst „Sprachassistent einschalten“.";
+    c.append(this._row("Aktivwort", { lock }, this._select(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))));
+    c.append(this._row(`Empfindlichkeit ${v.sensitivity ?? "–"} %`, { help: "Höher: erkennt leiser und weiter weg, aber öfter versehentlich", lock },
       this._el("input", { type: "range", min: 0, max: 100, step: 5, value: v.sensitivity,
         onchange: (ev) => save({ sensitivity: Number(ev.target.value) }) })));
-    c.append(this._row("Ton beim Aktivwort", null, this._toggle(v.sound, (on) => save({ sound: on }))));
+    c.append(this._row("Ton beim Aktivwort", { lock }, this._toggle(v.sound, (on) => save({ sound: on }))));
     return card;
   }
 
