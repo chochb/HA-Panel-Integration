@@ -395,7 +395,6 @@
     },
     "shelly_migrate": {
       "title": "{display}: finish switch from Shelly",
-      "description": "{display} runs HA Panel but is still set up in the Shelly integration ({count} entities to map). Fix shows affected automations, scripts and helpers.",
       "fix_flow": {
         "step": {
           "init": {

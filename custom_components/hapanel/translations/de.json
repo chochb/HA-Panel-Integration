@@ -395,7 +395,6 @@
     },
     "shelly_migrate": {
       "title": "{display}: Wechsel von Shelly abschließen",
-      "description": "{display} läuft mit HA Panel, ist aber noch in der Shelly-Integration eingetragen ({count} Entitäten zuzuordnen). Beheben zeigt betroffene Automationen, Skripte und Helfer.",
       "fix_flow": {
         "step": {
           "init": {
