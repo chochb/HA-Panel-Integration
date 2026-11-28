@@ -79,6 +79,17 @@ SERVICE_FIELDS = {
 }
 
 
+def notify_display_name(hass: HomeAssistant, dev_id: str, name: str) -> str:
+    """Bereich + Gerätename (ab 0.42.2), damit der Dienst wie die Entitäten heißt (notify.hapanel_arbeitszimmer_…)."""
+    from homeassistant.helpers import area_registry as ar, device_registry as dr
+
+    dev = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    area = ar.async_get(hass).async_get_area(dev.area_id) if dev and dev.area_id else None
+    if area is None or slugify(name).startswith(slugify(area.name)):
+        return name
+    return f"{area.name} {name}"
+
+
 def service_name(name: str) -> str:
     """Dienstname wie bei mobile_app: hapanel_<Name des Displays als slug>."""
     return f"{DOMAIN}_{slugify(name) or 'display'}"

@@ -122,7 +122,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Mitteilungen (ab 0.41.0, HP-074/HP-075): Dienst notify.hapanel_<display> je bekanntem Display
     from .devices import display_name
-    from .notifications import get_notifier
+    from .notifications import get_notifier, notify_display_name
 
     notifier = get_notifier(hass)
     await notifier.async_load()
@@ -131,7 +131,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     def _notify_services(dev_id: str | None = None) -> None:
         for d in ([dev_id] if dev_id else list(hub.devices)):
             if d in hub.devices:
-                notifier.register(d, display_name(hass, d, hub.devices[d]))
+                notifier.register(d, notify_display_name(hass, d, display_name(hass, d, hub.devices[d])))
 
     _notify_services()
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _notify_services))
