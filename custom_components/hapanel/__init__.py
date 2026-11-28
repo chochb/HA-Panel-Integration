@@ -148,6 +148,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _notify_services))
     entry.async_on_unload(notifier.async_unload)
 
+    # ab 0.48.0: Thermostat-Sensor überwachen (Bluetooth-Empfang, Bereich), Meldungen unter Reparaturen
+    from homeassistant.helpers import area_registry as _ar, device_registry as _dr, entity_registry as _er
+    from .thermo_watch import INTERVAL as _WATCH_INTERVAL, ThermoWatch
+
+    hub.thermo_watch = ThermoWatch(hass, hub)
+    entry.async_on_unload(async_track_time_interval(hass, hub.thermo_watch.async_check, _WATCH_INTERVAL))
+    for _ev in (_ar.EVENT_AREA_REGISTRY_UPDATED, _dr.EVENT_DEVICE_REGISTRY_UPDATED, _er.EVENT_ENTITY_REGISTRY_UPDATED,
+                f"{DOMAIN}_thermostat_config"):
+        if _ev.startswith(DOMAIN):
+            entry.async_on_unload(async_dispatcher_connect(hass, _ev, hub.thermo_watch.async_check))
+        else:
+            entry.async_on_unload(hass.bus.async_listen(_ev, hub.thermo_watch.async_check))
+
     # ab 0.38.0 stand-alone: Meldungen aus der Zeit mit ShellyElevate entfernen
     for domain, iid in list(ir.async_get(hass).issues):
         if domain == DOMAIN and iid.startswith(("elevate_", "adb_fallback_")):

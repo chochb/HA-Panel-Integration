@@ -51,3 +51,37 @@ def test_away_not_in_schedule():
     assert thermostat.AWAY in thermostat.TEMPS and thermostat.AWAY not in thermostat.PRESETS
     with pytest.raises(ValueError):
         thermostat.clean_schedule({"mon": [["08:00", "10:00", "away"]]})
+
+
+def test_thermo_watch_ble_missing_after_grace():
+    """Überwachung (0.48.0): Meldung erst nach GRACE ohne Bluetooth-Messwert, weg sobald Werte kommen."""
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    from custom_components.hapanel import thermo_watch as tw
+
+    hub = SimpleNamespace(
+        devices={"d1": {"name": "XL", "thermostat": {"enabled": True, "sensor": "sensor.t", "mac": "AA:BB:CC:DD:EE:FF", "kind": "bthome"}}},
+        hw={"d1": {"thermo": {"source": "ha"}}}, online={"d1": object()})
+    w = tw.ThermoWatch(None, hub)
+    with patch.object(tw, "_area_of_entity", return_value=None), patch.object(tw, "_area_of_display", return_value=None):
+        assert w.problems("d1", now=0) == {}
+        assert "ble_missing" in w.problems("d1", now=tw.GRACE)
+        hub.hw["d1"]["thermo"] = {"source": "ble", "age": 30}
+        assert w.problems("d1", now=tw.GRACE + 1) == {}
+
+
+def test_thermo_watch_area_mismatch():
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    from custom_components.hapanel import thermo_watch as tw
+
+    hub = SimpleNamespace(
+        devices={"d1": {"name": "XL", "thermostat": {"enabled": True, "sensor": "sensor.t", "kind": "bthome"}}},
+        hw={"d1": {"thermo": {"source": "ble", "age": 5}}}, online={"d1": object()})
+    w = tw.ThermoWatch(None, hub)
+    with patch.object(tw, "_area_of_entity", return_value="kueche"), patch.object(tw, "_area_of_display", return_value="wohnzimmer"), \
+            patch.object(tw, "_area_name", side_effect=lambda h, a: a):
+        p = w.problems("d1")
+    assert p == {"sensor_area": {"display": "XL", "sensor": "sensor.t", "sensor_area": "kueche", "display_area": "wohnzimmer"}}

@@ -330,6 +330,14 @@
           "unreachable": "Port 5555 ist weiterhin nicht erreichbar."
         }
       }
+    },
+    "thermo_ble_missing": {
+      "title": "{display}: Thermostat-Sensor nicht per Bluetooth erreichbar",
+      "description": "Das Display empfängt seit {minutes} Minuten keinen Messwert von {sensor} ({mac}) per Bluetooth. Es regelt mit dem Wert aus: {source}. Ohne HA-Verbindung fehlt ihm damit der Messwert.\n\nPrüfen: Sensor in Reichweite des Displays? Batterie? Unverschlüsselt (BTHome ohne Schlüssel)? Die Meldung verschwindet, sobald wieder Werte ankommen."
+    },
+    "thermo_sensor_area": {
+      "title": "{display}: Thermostat-Sensor liegt in einem anderen Raum",
+      "description": "Das Thermostat von {display} ({display_area}) regelt mit {sensor}, der Sensor ist aber dem Bereich {sensor_area} zugeordnet. Wurde er umgezogen, bitte in der Seitenleiste „HA Panel“ einen Sensor aus {display_area} wählen. Passt die Zuordnung, Bereich des Sensors oder Displays anpassen; die Meldung verschwindet dann."
     }
   },
   "exceptions": {

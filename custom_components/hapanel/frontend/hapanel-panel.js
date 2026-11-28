@@ -69,6 +69,7 @@ const css = `
   .legend { display: flex; gap: 16px; font-size: 13px; color: var(--secondary-text-color); padding: 4px 0; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
   .err { color: var(--error-color, #db4437); font-size: 14px; }
+  .warn { color: var(--warning-color, #ffa600); border-left: 3px solid var(--warning-color, #ffa600); padding: 4px 8px; margin: 6px 0; font-size: 14px; }
   .ok { color: var(--success-color, #43a047); font-size: 14px; }
   .guide { background: var(--secondary-background-color); border-radius: 8px; padding: 8px 12px; margin: 4px 0 8px; }
   .pick { margin: 0 0 8px; }
@@ -219,6 +220,12 @@ class HaPanelPanel extends HTMLElement {
       this._el("span", { class: "chip" }, `Soll ${st.target ?? "–"} °C`),
       this._el("span", { class: "chip" }, { heating: "heizt", idle: "aus (Soll erreicht)", off: "aus" }[st.action] || "–"),
       st.preset ? this._el("span", { class: "chip" }, ({ schedule: "Zeitplan", comfort: "Komfort", eco: "Eco", sleep: "Nacht", away: "Abwesend", manual: "Manuell" })[st.preset] || st.preset) : null));
+    // ab 0.48.0: Hinweise der Sensor-Überwachung (auch unter Einstellungen → Reparaturen)
+    const pr = d.thermo_problems || {};
+    if (pr.ble_missing) c.append(this._el("div", { class: "warn" },
+      `Sensor nicht per Bluetooth erreichbar: seit ${pr.ble_missing.minutes} min kein Messwert von ${pr.ble_missing.mac}, Wert kommt aus ${pr.ble_missing.source}.`));
+    if (pr.sensor_area) c.append(this._el("div", { class: "warn" },
+      `Sensor liegt im Bereich „${pr.sensor_area.sensor_area}“, das Display in „${pr.sensor_area.display_area}“. Umgezogen? Dann hier einen Sensor aus „${pr.sensor_area.display_area}“ wählen.`));
     c.append(this._row("Thermostat einschalten", null, this._toggle(t.enabled, (on) => set("enabled", on))));
     if (t.enabled && st) c.append(this._row("Abwesend", "Hält die Abwesend-Temperatur, bis es aufgehoben wird (auch ohne HA)",
       this._toggle(st.preset === "away", (on) => this._away(on, [d.id])),

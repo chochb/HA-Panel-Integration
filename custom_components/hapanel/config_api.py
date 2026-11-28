@@ -70,6 +70,8 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "off": list(dev.get("off") or []),
         "thermostat": thermostat.config(dev),
         "thermo_state": (hub.hw.get(dev_id) or {}).get("thermo"),
+        # ab 0.48.0: Hinweise der Sensor-Überwachung {ble_missing|sensor_area: Platzhalter}
+        "thermo_problems": hub.thermo_watch.problems(dev_id) if getattr(hub, "thermo_watch", None) else {},
         "voice": assist_satellite.config(dev),
         "wake_words": assist_satellite.WAKE_WORDS,
     }
