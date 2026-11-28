@@ -1305,6 +1305,8 @@ def test_zoom_factor() -> None:
 
 async def test_gestures(hass: HomeAssistant, hass_ws_client) -> None:
     """Ab 0.49.0 (HP-068): Wischen mit 2–3 Fingern und gespeicherte Kombinationen als Ereignisse."""
+    from homeassistant.helpers import entity_registry as er
+
     await _setup(hass)
     reg = er.async_get(hass)
     device = await hass_ws_client(hass)
