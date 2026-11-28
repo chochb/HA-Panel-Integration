@@ -22,7 +22,8 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .const import DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE, STORAGE_VERSION
+from .const import (DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_GESTURE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE,
+                    SIGNAL_PROVIDERS, STORAGE_VERSION, model_name)
 
 _LOGGER = logging.getLogger(__name__)
 APP_PACKAGE = "io.github.chochb.hapanel"
@@ -300,7 +301,7 @@ class DeviceHub:
         self.devices[dev_id] = entry
         self.online[dev_id] = send
         self._save()
-        self._sync_sw_version(dev_id, entry.get("app_version"))
+        self._sync_sw_version(dev_id, entry.get("app_version"), entry.get("model"))
         if is_new:
             async_dispatcher_send(self.hass, SIGNAL_NEW_DEVICE, dev_id)
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
@@ -308,6 +309,12 @@ class DeviceHub:
             self.hass.async_create_task(self._push_target(dev_id))
         if not net.get("mac"):
             self.hass.async_create_task(self.async_learn_mac(dev_id))
+        if entry.get("off"):
+            self.push_features(dev_id)
+        if entry.get("thermostat"):
+            self.push_thermostat(dev_id)
+        if entry.get("voice"):
+            self.push_voice(dev_id)
 
     # --- MAC (ab 0.43.0, HP-081) ---
     # Ab Android 11 (XL, X2i) liefert NetworkInterface.hardwareAddress Apps keine MAC. Die Integration ermittelt sie
@@ -353,7 +360,7 @@ class DeviceHub:
         except Exception as err:  # noqa: BLE001 - z. B. DeviceConnectionCollisionError (MAC an anderem Gerät)
             _LOGGER.warning("MAC %s für %s nicht eintragbar: %s", mac, dev_id, err)
 
-    def _sync_sw_version(self, dev_id: str, version: str | None) -> None:
+    def _sync_sw_version(self, dev_id: str, version: str | None, model: str | None = None) -> None:
         """App-Version im Geräteregister nachziehen (ab 0.22.1): DeviceInfo greift nur beim Anlegen der Entitäten."""
         from homeassistant.helpers import device_registry as dr
 
@@ -365,8 +372,17 @@ class DeviceHub:
         ident = (DOMAIN, dev_id)
         device = next((d for e in self.hass.config_entries.async_entries(DOMAIN)
                        for d in dr.async_entries_for_config_entry(reg, e.entry_id) if ident in d.identifiers), None)
-        if device is not None and device.sw_version != version:
-            reg.async_update_device(device.id, sw_version=version)
+        if device is None:
+            return
+        changes: dict[str, str] = {}
+        if device.sw_version != version:
+            changes["sw_version"] = version
+        # ab 0.50.1: lesbarer Modellname (Pegasus → Wall Display X2 …)
+        name = model_name(model)
+        if name and device.model != name:
+            changes["model"] = name
+        if changes:
+            reg.async_update_device(device.id, **changes)
 
     async def _push_target(self, dev_id: str) -> None:
         """Display auf das Soll-Dashboard umstellen (es meldet sich danach neu an)."""
@@ -432,6 +448,154 @@ class DeviceHub:
             self.hw.setdefault(dev_id, {})["relays"] = relays
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
+    # --- Konfiguration (ab 0.45.0, HP-084/HP-086) ---
+
+    def push_features(self, dev_id: str) -> None:
+        """Abgewählte Funktionen ans Display (App ab 1.93 liest/meldet sie nicht mehr; ältere Apps ignorieren es)."""
+        send = self.online.get(dev_id)
+        if send is not None:
+            send({"type": "set_features", "off": list((self.devices.get(dev_id) or {}).get("off") or [])})
+
+    async def async_set_off(self, dev_id: str, off: list[str]) -> None:
+        """Funktionen abwählen (HP-086): Entitäten verschwinden (SIGNAL_PROVIDERS), die App bekommt die Liste."""
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        off = sorted({str(f) for f in off})
+        if off == sorted(dev.get("off") or []):
+            return
+        dev["off"] = off
+        self._save()
+        async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        self.push_features(dev_id)
+
+    # --- Thermostat auf dem Display (ab 0.45.0, HP-083, thermostat.py) ---
+
+    def push_thermostat(self, dev_id: str) -> None:
+        """Konfiguration ans verbundene Display (App ab 1.93; ältere Apps ignorieren den Auftrag)."""
+        from . import thermostat
+
+        send = self.online.get(dev_id)
+        dev = self.devices.get(dev_id)
+        if send is not None and dev is not None and (dev.get("thermostat") or {}).get("enabled") is not None:
+            send(thermostat.payload(self.hass, dev_id, dev))
+
+    async def async_set_thermostat_config(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
+        """Konfiguration ändern (Seitenleiste „HA Panel“ bzw. Display). Prüft Zeitplan und Sensor, liefert den neuen Stand."""
+        from . import thermostat
+
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        cfg = thermostat.config(dev)
+        old_enabled, old_relay = cfg["enabled"], cfg["relay"]
+        for key in ("enabled", "offline_front"):
+            if key in changes:
+                cfg[key] = bool(changes[key])
+        if "relay" in changes:
+            cfg["relay"] = max(0, int(changes["relay"]))
+        for key in ("hysteresis", "min_temp", "max_temp"):
+            if key in changes:
+                cfg[key] = float(changes[key])
+        if "presets" in changes:
+            cfg["presets"] = {p: float((changes["presets"] or {}).get(p, cfg["presets"][p])) for p in thermostat.TEMPS}
+        if changes.get("default") in thermostat.PRESETS:
+            cfg["default"] = changes["default"]
+        if changes.get("schedule_source") in ("own", "helper"):
+            cfg["schedule_source"] = changes["schedule_source"]
+        if "helper" in changes:
+            cfg["helper"] = str(changes["helper"] or "")
+        if "schedule" in changes:
+            cfg["schedule"] = thermostat.clean_schedule(changes["schedule"])
+        if "sensor" in changes:
+            cfg["sensor"] = str(changes["sensor"] or "")
+            cfg["mac"], cfg["kind"] = thermostat.sensor_source(self.hass, cfg["sensor"])
+            # eingebauter Sensor als Quelle: darf nicht abgewählt sein (HP-086)
+            if cfg["sensor"] == thermostat.DISPLAY_SENSOR and "temperature" in (dev.get("off") or []):
+                dev["off"] = [f for f in dev["off"] if f != "temperature"]
+                async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
+                self.push_features(dev_id)
+        dev["thermostat"] = {k: v for k, v in cfg.items() if k != "entity_id"}
+        self._save()
+        if cfg["enabled"] != old_enabled or cfg["relay"] != old_relay:
+            async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        async_dispatcher_send(self.hass, f"{DOMAIN}_thermostat_config")
+        self.push_thermostat(dev_id)
+        if cfg["enabled"] and not old_enabled:
+            self.hass.async_create_task(self._grant_ble(dev_id))
+        return cfg
+
+    async def _grant_ble(self, dev_id: str) -> None:
+        """BLE-Suche braucht unter Android den Standort (Recht und Standortdienst); einmalig per adb setzen."""
+        from .installer import PANEL_PACKAGE
+
+        try:
+            await self._async_adb_cmd(dev_id, f"pm grant {PANEL_PACKAGE} android.permission.ACCESS_FINE_LOCATION; "
+                                              f"pm grant {PANEL_PACKAGE} android.permission.ACCESS_COARSE_LOCATION; "
+                                              "settings put secure location_providers_allowed +gps,network; "
+                                              "settings put secure location_mode 3")
+        except Exception as err:  # noqa: BLE001 – Display ohne adb: Hinweis im Protokoll, App meldet fehlendes Recht
+            _LOGGER.warning("BLE-Rechte für %s nicht gesetzt: %s", dev_id, err)
+
+    async def async_set_thermostat(self, dev_id: str, **changes: Any) -> None:
+        """Betrieb am Display ändern: mode (heat/off), preset (schedule/comfort/eco/sleep/away), target (°C)."""
+        if dev_id not in self.online:
+            raise DeviceError("device_offline", "Display is not connected")
+        res = await self.async_request(dev_id, {"type": "set_thermostat", **changes}, timeout=10)
+        if not res.get("ok"):
+            raise DeviceError("thermostat_failed", "Thermostat did not accept the change")
+
+    # --- Sprachassistent (ab 0.46.0, HP-085, assist_satellite.py) ---
+
+    def push_voice(self, dev_id: str) -> None:
+        """Aktivwort-Einstellungen ans Display (App ab 1.94; ältere Apps ignorieren den Auftrag)."""
+        from . import assist_satellite
+
+        send = self.online.get(dev_id)
+        dev = self.devices.get(dev_id)
+        if send is not None and dev is not None:
+            send(assist_satellite.payload(dev))
+
+    async def async_set_voice_config(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
+        """Sprachassistent ändern: enabled, wake_word, sensitivity (0–100), sound. Liefert den neuen Stand."""
+        from . import assist_satellite
+
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        cfg = assist_satellite.config(dev)
+        old_enabled = cfg["enabled"]
+        for key in ("enabled", "sound"):
+            if key in changes:
+                cfg[key] = bool(changes[key])
+        if changes.get("wake_word") in assist_satellite.WAKE_WORDS:
+            cfg["wake_word"] = changes["wake_word"]
+        if "sensitivity" in changes:
+            cfg["sensitivity"] = max(0, min(100, int(changes["sensitivity"])))
+        dev["voice"] = cfg
+        self._save()
+        if cfg["enabled"] != old_enabled:
+            async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        self.push_voice(dev_id)
+        if cfg["enabled"] and not old_enabled:
+            self.hass.async_create_task(self._grant_mic(dev_id))
+        return cfg
+
+    async def _grant_mic(self, dev_id: str) -> None:
+        """Mikrofon-Recht einmalig per adb (ältere Installationen; neue bekommen es mit START_RIGHTS)."""
+        from .installer import PANEL_PACKAGE
+
+        try:
+            await self._async_adb_cmd(dev_id, f"pm grant {PANEL_PACKAGE} android.permission.RECORD_AUDIO")
+        except Exception as err:  # noqa: BLE001 – Display ohne adb: App meldet fehlendes Recht
+            _LOGGER.warning("Mikrofon-Recht für %s nicht gesetzt: %s", dev_id, err)
+
     # --- Neustart (ab 0.43.0, HP-080) ---
 
     async def async_restart_app(self, dev_id: str) -> None:
@@ -473,6 +637,13 @@ class DeviceHub:
         if dev is None or dev_id not in self.online or (dev.get("user_id") and user_id != dev.get("user_id")):
             raise DeviceError("device_unknown", "Unknown display")
         async_dispatcher_send(self.hass, SIGNAL_HW_EVENT, dev_id, source, press)
+
+    def device_gesture(self, dev_id: str, user_id: str | None, kind: str, gesture: str) -> None:
+        """Geste vom Display (ab 0.49.0, HP-068): Wischen mit mehreren Fingern oder gespeicherte Kombination."""
+        dev = self.devices.get(dev_id)
+        if dev is None or dev_id not in self.online or (dev.get("user_id") and user_id != dev.get("user_id")):
+            raise DeviceError("device_unknown", "Unknown display")
+        async_dispatcher_send(self.hass, SIGNAL_GESTURE, dev_id, kind, gesture)
 
     # --- adb am Display (ab 0.32.0, HP-047) ---
     # Die App schaltet adb (adb_enabled, Port bleibt 5555). Maßgeblich ist, ob Port 5555 lauscht.

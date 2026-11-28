@@ -1,0 +1,469 @@
+// Seitenleiste „HA Panel“ (Integration ab 0.45.0, HP-084): Konfiguration je Display ohne eigene Entitäten.
+// Bereiche: Funktionen (HP-086), Thermostat mit Zeitplan (HP-083), Sprachassistent (HP-085).
+// Ab 0.46.1: Aussehen wie ein Dashboard (ha-card, ha-switch, wenn geladen), Reiter nach Bereich.
+// Spricht nur über hapanel/config/* (config_api.py). Ohne Build-Schritt, reines DOM, Farben aus dem HA-Theme.
+
+const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
+const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
+// ab 0.47.0: Abwesend hat eine eigene Temperatur, ist aber kein Zeitplan-Block
+const TEMPS = [...PRESETS, ["away", "Abwesend"]];
+const FEATURE_NAMES = {
+  relay_1: "Relais 1", relay_2: "Relais 2", input_1: "Eingang 1 (SW-Klemme)", buttons: "Tasten",
+  lux: "Lichtsensor", proximity: "Näherungssensor", temperature: "Temperatursensor", humidity: "Feuchtesensor",
+};
+const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
+
+const css = `
+  :host { display: block; background: var(--lovelace-background, var(--primary-background-color)); color: var(--primary-text-color);
+          min-height: 100vh; font-family: var(--ha-font-family-body, var(--paper-font-body1_-_font-family, Roboto, sans-serif)); }
+  .header { position: sticky; top: 0; z-index: 4; background: var(--app-header-background-color, var(--primary-color));
+            color: var(--app-header-text-color, var(--text-primary-color, #fff)); border-bottom: var(--app-header-border-bottom, none); }
+  .toolbar { display: flex; align-items: center; height: var(--header-height, 56px); padding: 0 12px; gap: 4px; }
+  .toolbar .title { font-size: var(--ha-font-size-xl, 20px); font-weight: 400; margin-left: 12px; white-space: nowrap; }
+  .menu { background: none; border: 0; color: inherit; font-size: 22px; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; }
+  .tabs { display: flex; align-self: stretch; margin-left: 24px; overflow-x: auto; scrollbar-width: none; }
+  .tab { display: flex; align-items: center; padding: 0 16px; cursor: pointer; font-size: 14px; font-weight: 500; white-space: nowrap;
+         opacity: .7; border-bottom: 2px solid transparent; }
+  .tab.on { opacity: 1; border-bottom-color: var(--app-header-selection-bar-color, var(--app-header-text-color, #fff)); }
+  .tab .off { font-weight: 400; opacity: .8; margin-left: 4px; }
+  .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
+  .col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  @media (max-width: 870px) { .wrap { grid-template-columns: minmax(0, 1fr); } .tabs { margin-left: 8px; } }
+  ha-card, .card { display: block; }
+  .card { background: var(--ha-card-background, var(--card-background-color, #fff)); border-radius: var(--ha-card-border-radius, 12px);
+          box-shadow: var(--ha-card-box-shadow, none); border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color, #e0e0e0)); }
+  .card-header { font-size: var(--ha-card-header-font-size, 24px); color: var(--ha-card-header-color, var(--primary-text-color));
+                 letter-spacing: -0.012em; line-height: 48px; padding: 12px 16px 0; }
+  .card-sub { color: var(--secondary-text-color); font-size: 14px; padding: 0 16px; margin-top: -8px; }
+  .card-content { padding: 8px 16px 16px; }
+  h3 { margin: 16px 0 4px; font-size: 16px; font-weight: 500; }
+  .row { display: flex; align-items: center; gap: 12px; min-height: 48px; flex-wrap: wrap; }
+  .row > label { flex: 1 1 200px; font-size: 14px; line-height: 20px; }
+  .row > label .sec { display: block; color: var(--secondary-text-color); font-size: 12px; }
+  .muted { color: var(--secondary-text-color); font-size: 14px; line-height: 20px; }
+  .state { display: flex; gap: 8px; flex-wrap: wrap; padding: 4px 0 8px; }
+  .chip { font-size: 13px; padding: 4px 10px; border-radius: 16px; background: var(--secondary-background-color); }
+  select, input:not(.sw) { font: inherit; font-size: 14px; color: var(--primary-text-color); height: 40px; box-sizing: border-box;
+    background: var(--mdc-text-field-fill-color, var(--secondary-background-color, #f5f5f5)); border: 0;
+    border-bottom: 1px solid var(--mdc-text-field-idle-line-color, var(--secondary-text-color)); border-radius: 4px 4px 0 0; padding: 0 12px; outline: none; }
+  select:focus, input:not(.sw):focus { border-bottom: 2px solid var(--primary-color); }
+  select { max-width: 100%; }
+  input[type=number] { width: 88px; } input[type=time] { width: 116px; } input[type=range] { padding: 0; background: none; border: 0; flex: 1 1 160px; accent-color: var(--primary-color); }
+  input.sw { appearance: none; -webkit-appearance: none; width: 36px; height: 14px; border-radius: 7px; position: relative; cursor: pointer; margin: 0 6px;
+             background: var(--switch-unchecked-track-color, #9e9e9e); opacity: .9; }
+  input.sw::after { content: ""; position: absolute; top: -3px; left: -6px; width: 20px; height: 20px; border-radius: 50%;
+             background: var(--switch-unchecked-button-color, #fafafa); box-shadow: 0 1px 3px rgba(0,0,0,.4); transition: left .15s; }
+  input.sw:checked { background: var(--switch-checked-track-color, var(--primary-color)); opacity: .55; }
+  input.sw:checked::after { left: 22px; background: var(--switch-checked-button-color, var(--primary-color)); }
+  input.sw:disabled { opacity: .3; cursor: default; }
+  .actions { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--divider-color); margin: 16px -16px -16px; padding: 8px 16px; }
+  button.b { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; border: 0; border-radius: 20px; height: 40px; padding: 0 24px;
+             background: var(--primary-color); color: var(--text-primary-color, #fff); }
+  button.t { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; border: 0; border-radius: 20px; background: none; color: var(--primary-color); height: 36px; padding: 0 12px; }
+  button.t:hover, button.b:hover { filter: brightness(1.1); }
+  .day { display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: start; margin: 8px 0; }
+  .day strong { line-height: 14px; font-weight: 500; font-size: 14px; }
+  .bar { position: relative; height: 14px; border-radius: 7px; overflow: hidden; }
+  .bar div { position: absolute; top: 0; bottom: 0; }
+  .blocks .row { min-height: 44px; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--secondary-text-color); padding: 4px 0; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+  .err { color: var(--error-color, #db4437); font-size: 14px; }
+  .warn { color: var(--warning-color, #ffa600); border-left: 3px solid var(--warning-color, #ffa600); padding: 4px 8px; margin: 6px 0; font-size: 14px; }
+  .ok { color: var(--success-color, #43a047); font-size: 14px; }
+  .guide { background: var(--secondary-background-color); border-radius: 8px; padding: 8px 12px; margin: 4px 0 8px; }
+  .pick { margin: 0 0 8px; }
+  .pick-item { display: flex; align-items: center; gap: 16px; padding: 8px 12px; cursor: pointer; border-radius: 8px; min-height: 48px; }
+  .pick > .pick-item { background: var(--mdc-text-field-fill-color, var(--secondary-background-color)); border-radius: 4px 4px 0 0;
+                       border-bottom: 1px solid var(--mdc-text-field-idle-line-color, var(--secondary-text-color)); }
+  .pick-item.empty { color: var(--secondary-text-color); font-size: 14px; }
+  .pick-list .pick-item:hover, .pick-list .pick-item.sel { background: var(--secondary-background-color); }
+  .pick-icon { width: 24px; text-align: center; font-size: 20px; opacity: .8; }
+  .pick-text { flex: 1; min-width: 0; font-size: 14px; line-height: 20px; }
+  .pick-sec { color: var(--secondary-text-color); font-size: 12px; line-height: 16px; }
+  .pick-id { color: var(--secondary-text-color); font-family: var(--ha-font-family-code, monospace); font-size: 11px; line-height: 16px; overflow-wrap: anywhere; }
+  .pick-meta { text-align: right; font-size: 14px; white-space: nowrap; }
+  .pick-bar { display: flex; gap: 8px; align-items: center; }
+  .pick-bar input { flex: 1; }
+  .pick-list { max-height: 320px; overflow-y: auto; margin-top: 4px; border: 1px solid var(--divider-color); border-radius: 8px; padding: 4px; }
+  .pick-none { padding: 12px; }
+  ol { margin: 4px 0 0; padding-left: 20px; } li { margin: 4px 0; }
+`;
+
+class HaPanelPanel extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._sel = null;
+    this._data = null;
+    this._draft = null;
+    this._msg = "";
+  }
+
+  set hass(h) { const first = !this._hass; this._hass = h; if (first) this._load(); }
+  set narrow(n) { const ch = this._narrow !== n; this._narrow = n; if (ch && this._data) this._render(); }
+
+  async _ensureHa() {
+    // ha-card/ha-switch lädt das Frontend erst bei Bedarf; Kartenhelfer anstoßen, sonst eigene Bausteine
+    try { (await window.loadCardHelpers?.())?.createCardElement({ type: "entities", entities: [] }); } catch (e) { /* ohne Helfer */ }
+    await Promise.race([customElements.whenDefined("ha-card"), new Promise((r) => setTimeout(r, 1500))]);
+    if (!customElements.get("ha-switch")) customElements.whenDefined("ha-switch").then(() => this._data && this._render());
+  }
+
+  async _load() {
+    await this._ensureHa();
+    try {
+      this._data = await this._hass.callWS({ type: "hapanel/config/list" });
+      const ids = this._data.displays.map((d) => d.id);
+      if (!ids.includes(this._sel)) this._sel = ids[0] || null;
+      this._resetDraft();
+    } catch (e) { this._msg = `Fehler: ${e.message || e}`; }
+    this._render();
+  }
+
+  get _dev() { return this._data?.displays.find((d) => d.id === this._sel); }
+
+  _resetDraft() { const d = this._dev; this._draft = d ? JSON.parse(JSON.stringify(d.thermostat)) : null; }
+
+  _el(tag, attrs = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (k === "class") e.className = v;
+      else if (v === true) e.setAttribute(k, "");
+      else if (v !== false && v != null) { if (k in e && k !== "list") e[k] = v; else e.setAttribute(k, v); }
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    return e;
+  }
+
+  // HA-Bausteine, wenn das Frontend sie geladen hat; sonst gleich aussehende eigene
+  _card(title, sub, ...kids) {
+    const card = this._el(customElements.get("ha-card") ? "ha-card" : "div", { class: customElements.get("ha-card") ? "" : "card" });
+    card.append(this._el("div", { class: "card-header" }, title));
+    if (sub) card.append(this._el("div", { class: "card-sub" }, sub));
+    const content = this._el("div", { class: "card-content" }, ...kids);
+    card.append(content);
+    card.content = content;
+    return card;
+  }
+
+  _toggle(checked, onchange, disabled = false) {
+    if (customElements.get("ha-switch")) {
+      const sw = document.createElement("ha-switch");
+      sw.checked = !!checked;
+      sw.disabled = !!disabled;
+      sw.addEventListener("change", (ev) => onchange(ev.target.checked));
+      return sw;
+    }
+    return this._el("input", { type: "checkbox", class: "sw", checked: !!checked, disabled, onchange: (ev) => onchange(ev.target.checked) });
+  }
+
+  _row(label, sec, ...controls) {
+    return this._el("div", { class: "row" }, this._el("label", {}, label, sec ? this._el("span", { class: "sec" }, sec) : null), ...controls);
+  }
+
+  _select(value, options, onchange) {
+    return this._el("select", { onchange: (ev) => onchange(ev.target.value) },
+      options.map(([v, l]) => this._el("option", { value: v, selected: v === value }, l)));
+  }
+
+  _render() {
+    const r = this.shadowRoot;
+    r.innerHTML = "";
+    r.append(this._el("style", {}, css));
+    // Seitenmenü-Knopf nur schmal (Handy), wie in HA; breit bleibt die Seitenleiste ohnehin sichtbar
+    const menu = this._narrow ? this._el("button", { class: "menu", title: "Menü",
+      onclick: () => this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true })) }, "☰") : null;
+    const ds = this._data?.displays || [];
+    r.append(this._el("div", { class: "header" }, this._el("div", { class: "toolbar" }, menu, this._el("div", { class: "title" }, "HA Panel"),
+      this._el("div", { class: "tabs" }, ds.map((d) => this._el("div", {
+        class: `tab${d.id === this._sel ? " on" : ""}`, title: d.name,
+        onclick: () => { this._sel = d.id; this._resetDraft(); this._msg = ""; this._render(); },
+      }, d.area || d.name, d.online ? null : this._el("span", { class: "off" }, "· getrennt")))))));
+    const w = this._el("div", { class: "wrap" });
+    r.append(w);
+    if (!this._data) { w.append(this._card("HA Panel", null, this._el("div", { class: "muted" }, this._msg || "Lädt …"))); return; }
+    if (!ds.length) { w.append(this._card("HA Panel", null, "Noch kein Display eingerichtet.")); return; }
+    const d = this._dev;
+    w.append(this._el("div", { class: "col" }, this._features(d), this._voice(d)), this._el("div", { class: "col" }, this._thermostat(d)));
+  }
+
+  // --- Funktionen (HP-086) ---
+  _features(d) {
+    const card = this._card("Funktionen", `${d.name}${d.model ? ` · ${d.model}` : ""}${d.app_version ? ` · App ${d.app_version}` : ""}`);
+    const c = card.content;
+    if (!d.features.length) { c.append(this._el("div", { class: "muted" }, "Keine abwählbaren Funktionen gemeldet (Display noch nicht verbunden?).")); return card; }
+    c.append(this._el("div", { class: "muted" }, "Abgewählte Funktionen verlieren ihre Entitäten; das Display liest und meldet sie nicht mehr."));
+    const relay = d.thermostat.enabled ? `relay_${(d.thermostat.relay || 0) + 1}` : null;
+    for (const f of d.features) {
+      const used = f === relay;
+      c.append(this._row(FEATURE_NAMES[f] || f, used ? "schaltet das Thermostat" : null,
+        this._toggle(!d.off.includes(f), async (on) => {
+          const off = new Set(d.off);
+          if (on) off.delete(f); else off.add(f);
+          await this._call({ type: "hapanel/config/features", device_id: d.id, off: [...off] });
+        }, used)));
+    }
+    return card;
+  }
+
+  // --- Thermostat (HP-083) ---
+  _thermostat(d) {
+    const t = this._draft;
+    const set = (k, v) => { t[k] = v; this._dirty = true; this._render(); };
+    const card = this._card("Thermostat", "Regelt auf dem Display, auch ohne HA");
+    const c = card.content;
+    const st = d.thermo_state;
+    if (st) c.append(this._el("div", { class: "state" },
+      this._el("span", { class: "chip" }, `${st.current ?? "–"} °C · ${{ ble: "Bluetooth", ha: "HA", display: "Display" }[st.source] || "kein Messwert"}`),
+      this._el("span", { class: "chip" }, `Soll ${st.target ?? "–"} °C`),
+      this._el("span", { class: "chip" }, { heating: "heizt", idle: "aus (Soll erreicht)", off: "aus" }[st.action] || "–"),
+      st.preset ? this._el("span", { class: "chip" }, ({ schedule: "Zeitplan", comfort: "Komfort", eco: "Eco", sleep: "Nacht", away: "Abwesend", manual: "Manuell" })[st.preset] || st.preset) : null));
+    // ab 0.48.0: Hinweise der Sensor-Überwachung (auch unter Einstellungen → Reparaturen)
+    const pr = d.thermo_problems || {};
+    if (pr.ble_missing) c.append(this._el("div", { class: "warn" },
+      `Sensor nicht per Bluetooth erreichbar: seit ${pr.ble_missing.minutes} min kein Messwert von ${pr.ble_missing.mac}, Wert kommt aus ${pr.ble_missing.source}.`));
+    if (pr.sensor_area) c.append(this._el("div", { class: "warn" },
+      `Sensor liegt im Bereich „${pr.sensor_area.sensor_area}“, das Display in „${pr.sensor_area.display_area}“. Umgezogen? Dann hier einen Sensor aus „${pr.sensor_area.display_area}“ wählen.`));
+    c.append(this._row("Thermostat einschalten", null, this._toggle(t.enabled, (on) => set("enabled", on))));
+    if (t.enabled && st) c.append(this._row("Abwesend", "Hält die Abwesend-Temperatur, bis es aufgehoben wird (auch ohne HA)",
+      this._toggle(st.preset === "away", (on) => this._away(on, [d.id])),
+      this._el("button", { class: "t", onclick: () => this._away(!this._allAway(), null) }, this._allAway() ? "Alle zurück auf Zeitplan" : "Alle Displays abwesend")));
+    if (!t.enabled) {
+      c.append(this._guide(d));
+    }
+    if (!d.relays) c.append(this._el("div", { class: "err" }, "Das Display meldet kein Relais."));
+    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Relais (Heizung)"),
+      this._select(String(t.relay), Array.from({ length: Math.max(d.relays, 1) }, (_, i) => [String(i), `Relais ${i + 1}`]), (v) => set("relay", Number(v)))));
+    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Temperatursensor",
+      this._el("span", { class: "sec" }, "Eingebauter Sensor des Displays oder BTHome-/SwitchBot-Gerät"))));
+    c.append(this._sensorPicker(d, t.sensor, (v) => set("sensor", v)));
+    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Schaltschwelle ± °C"),
+      this._el("input", { type: "number", step: "0.1", min: "0.1", max: "2", value: t.hysteresis, onchange: (ev) => set("hysteresis", Number(ev.target.value)) })));
+    c.append(this._el("h3", {}, "Voreinstellungen"));
+    c.append(this._el("div", { class: "row" }, TEMPS.map(([k, l]) => this._el("span", {}, `${l} `,
+      this._el("input", { type: "number", step: "0.5", min: t.min_temp, max: t.max_temp, value: t.presets[k],
+        onchange: (ev) => { t.presets[k] = Number(ev.target.value); this._dirty = true; } }), " °C"))));
+    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Außerhalb der Zeitplan-Blöcke"),
+      this._select(t.default, PRESETS, (v) => set("default", v))));
+    c.append(this._row("Ohne HA-Verbindung im Vordergrund", "Nach 1 Minute ohne HA zeigt das Display das Thermostat",
+      this._toggle(t.offline_front, (on) => set("offline_front", on))));
+    c.append(this._el("h3", {}, "Zeitplan"));
+    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Quelle"),
+      this._select(t.schedule_source, [["own", "In HA Panel pflegen"], ["helper", "Zeitplan-Helfer (nur lesen)"]], (v) => set("schedule_source", v))));
+    if (t.schedule_source === "helper") {
+      c.append(this._el("div", { class: "row" }, this._el("label", {}, "Zeitplan-Helfer"),
+        this._select(t.helper, [["", "– bitte wählen –"], ...this._data.helpers.map((h) => [h.entity_id, h.name])], (v) => set("helper", v))));
+      c.append(this._el("div", { class: "muted" }, "Blöcke des Helfers mit Zusatzdaten „preset: comfort|eco|sleep“ (ohne Angabe: Komfort). Bearbeiten im Helfer; am Display nur Anzeige."));
+    } else {
+      c.append(this._schedule(t));
+    }
+    c.append(this._copyTo(d, t));
+    c.append(this._el("div", { class: "actions" },
+      this._el("button", { class: "b", onclick: () => this._saveThermostat(d) }, "Speichern"),
+      this._el("button", { class: "t", onclick: () => { this._resetDraft(); this._dirty = false; this._msg = ""; this._render(); } }, "Verwerfen"),
+      this._el("span", { class: this._msg.startsWith("Fehler") ? "err" : "ok" }, this._msg)));
+    return card;
+  }
+
+  // Auswahl wie in HA: Suche über Name, Bereich, Gerät, entity_id, MAC; Einträge dreizeilig
+  _sensorItem(sn, onclick, selected) {
+    const sub = [sn.area, sn.device].filter(Boolean).join(" ▸ ");
+    return this._el("div", { class: `pick-item${selected ? " sel" : ""}`, onclick },
+      this._el("span", { class: "pick-icon" }, sn.kind === "display" ? "▣" : "🌡"),
+      this._el("div", { class: "pick-text" },
+        this._el("div", {}, sn.entity_name || sn.name),
+        sub ? this._el("div", { class: "pick-sec" }, sub) : null,
+        this._el("div", { class: "pick-id" }, sn.kind === "display" ? (sn.note || "misst im Gehäuse, kann durch die Eigenwärme höher liegen") : sn.entity_id)),
+      this._el("div", { class: "pick-meta" }, this._el("div", {}, sn.state || ""),
+        this._el("div", { class: "pick-sec" }, sn.kind === "display" ? "im Display" : `${sn.kind === "bthome" ? "BTHome" : "SwitchBot"} ${sn.mac || ""}`)));
+  }
+
+  _sensorPicker(d, value, onpick) {
+    // ab 0.46.2: eingebauter Sensor („display“), wenn das Display einen meldet (App ab 1.95)
+    const own = d.features.includes("temperature") ? [{ entity_id: "display", kind: "display", entity_name: "Eingebauter Temperatursensor",
+      name: "Eingebauter Temperatursensor", area: d.area || "", device: d.name, mac: "", state: "",
+      note: d.off.includes("temperature") ? "wird beim Speichern wieder eingeschaltet" : "" }] : [];
+    const sensors = [...own, ...this._data.sensors];
+    const cur = sensors.find((x) => x.entity_id === value);
+    const box = this._el("div", { class: "pick" });
+    if (!this._pickOpen) {
+      box.append(cur ? this._sensorItem(cur, () => { this._pickOpen = true; this._pickQuery = ""; this._render(); }, true)
+        : this._el("div", { class: "pick-item empty", onclick: () => { this._pickOpen = true; this._pickQuery = ""; this._render(); } },
+          value ? `${value} (nicht lesbar)` : "Sensor suchen und wählen …"));
+      return box;
+    }
+    const list = this._el("div", { class: "pick-list" });
+    const fill = () => {
+      const q = (this._pickQuery || "").toLowerCase().split(/\s+/).filter(Boolean);
+      const hits = sensors.filter((x) => q.every((w) => [x.name, x.entity_name, x.area, x.device, x.entity_id, x.mac, x.kind]
+        .join(" ").toLowerCase().includes(w)));
+      list.replaceChildren(...(hits.length ? hits.map((x) => this._sensorItem(x, () => { this._pickOpen = false; onpick(x.entity_id); }, x.entity_id === value))
+        : [this._el("div", { class: "muted pick-none" }, sensors.length ? "Kein Treffer." : "Kein BTHome- oder SwitchBot-Temperatursensor in HA.")]));
+    };
+    const input = this._el("input", { class: "pick-search", type: "search", placeholder: "Suchen: Name, Raum, Gerät, MAC …", value: this._pickQuery || "",
+      oninput: (ev) => { this._pickQuery = ev.target.value; fill(); },
+      onkeydown: (ev) => { if (ev.key === "Escape") { this._pickOpen = false; this._render(); } } });
+    box.append(this._el("div", { class: "pick-bar" }, input,
+      this._el("button", { class: "t", onclick: () => { this._pickOpen = false; this._render(); } }, "Abbrechen")), list);
+    fill();
+    setTimeout(() => input.focus(), 0);
+    return box;
+  }
+
+  _guide(d) {
+    return this._el("div", { class: "muted guide" }, "Einrichtung:", this._el("ol", {},
+      this._el("li", {}, "Sensor wählen: den eingebauten des Displays oder einen Bluetooth-Sensor (BTHome, z. B. Shelly BLU H&T, oder SwitchBot Meter), der in HA eingebunden ist. Verschlüsselte BTHome-Sensoren gehen noch nicht."),
+      this._el("li", {}, "Einen Bluetooth-Sensor liest das Display selbst, ohne Kopplung; bis zum ersten Funkwert nimmt es den Wert aus HA."),
+      this._el("li", {}, "Relais wählen, an dem die Heizung hängt. Der Schalter dieses Relais verschwindet aus HA, das Display schaltet es selbst."),
+      this._el("li", {}, "Voreinstellungen und Zeitplan pflegen (oder einen Zeitplan-Helfer wählen), einschalten, Speichern."),
+      this._el("li", {}, "HA legt climate.…_thermostat an. Eine bisherige Regelung für dieses Relais (z. B. Generic Thermostat) danach abschalten."),
+      this._el("li", {}, `Das Display braucht das Standort-Recht für Bluetooth; die Integration setzt es beim Einschalten per adb (${d.online ? "Display verbunden" : "Display gerade getrennt"}).`)));
+  }
+
+  _schedule(t) {
+    const box = this._el("div", {});
+    box.append(this._el("div", { class: "legend" }, PRESETS.map(([k, l]) => this._el("span", {},
+      this._el("i", { style: `background:${PRESET_COLOR[k]}` }), l))));
+    for (const [day, label] of DAYS) {
+      const blocks = t.schedule[day] || (t.schedule[day] = []);
+      const bar = this._el("div", { class: "bar", style: `background:${PRESET_COLOR[t.default]}` });
+      for (const [a, b, p] of blocks) {
+        const m = (s) => { const [h, mi] = s.split(":").map(Number); return (h * 60 + mi) / 14.4; };
+        bar.append(this._el("div", { style: `left:${m(a)}%;width:${m(b) - m(a)}%;background:${PRESET_COLOR[p]}` }));
+      }
+      const list = this._el("div", { class: "blocks" }, bar);
+      blocks.forEach((blk, i) => list.append(this._el("div", { class: "row" },
+        this._el("input", { type: "time", step: "900", value: blk[0], onchange: (ev) => { blk[0] = ev.target.value; this._dirty = true; this._render(); } }),
+        "–",
+        this._el("input", { type: "time", step: "900", value: blk[1] === "24:00" ? "23:59" : blk[1], onchange: (ev) => { blk[1] = ev.target.value === "23:59" ? "24:00" : ev.target.value; this._dirty = true; this._render(); } }),
+        this._select(blk[2], PRESETS, (v) => { blk[2] = v; this._dirty = true; this._render(); }),
+        this._el("button", { class: "t", title: "Block löschen", onclick: () => { blocks.splice(i, 1); this._dirty = true; this._render(); } }, "✕"))));
+      list.append(this._el("div", { class: "row" },
+        this._el("button", { class: "t", onclick: () => {
+          const last = blocks[blocks.length - 1];
+          const from = last ? last[1] : "06:00";
+          if (from >= "24:00") return;
+          const h = Math.min(24, Number(from.slice(0, 2)) + 2);
+          blocks.push([from, `${String(h).padStart(2, "0")}:${h === 24 ? "00" : from.slice(3)}`, "comfort"]);
+          this._dirty = true; this._render();
+        } }, "+ Block"),
+        day === "mon" ? this._el("button", { class: "t", onclick: () => {
+          for (const [dd] of DAYS.slice(1, 5)) t.schedule[dd] = JSON.parse(JSON.stringify(blocks));
+          this._dirty = true; this._render();
+        } }, "→ Di–Fr übernehmen") : null,
+        day === "sat" ? this._el("button", { class: "t", onclick: () => { t.schedule.sun = JSON.parse(JSON.stringify(blocks)); this._dirty = true; this._render(); } }, "→ So übernehmen") : null));
+      box.append(this._el("div", { class: "day" }, this._el("strong", {}, label), list));
+    }
+    return box;
+  }
+
+  // Zeitplan (und auf Wunsch Voreinstellungen) auf andere Displays übernehmen; Ziel-Thermostat bleibt sonst unverändert
+  _copyTo(d, t) {
+    const others = this._data.displays.filter((x) => x.id !== d.id);
+    const box = this._el("div", {}, this._el("h3", {}, "Auf andere Displays übernehmen"));
+    if (!others.length) { box.append(this._el("div", { class: "muted" }, "Keine weiteren Displays.")); return box; }
+    const pick = this._copyPick || (this._copyPick = { ids: new Set(), presets: true });
+    pick.ids.delete(d.id);
+    for (const x of others) {
+      box.append(this._row(x.area || x.name, [x.name, x.thermostat?.enabled ? "Thermostat an" : "Thermostat aus", x.online ? null : "getrennt"].filter(Boolean).join(" · "),
+        this._toggle(pick.ids.has(x.id), (on) => { on ? pick.ids.add(x.id) : pick.ids.delete(x.id); this._render(); })));
+    }
+    box.append(this._row("Voreinstellungen mitnehmen", "Temperaturen für Komfort, Eco, Nacht und „Außerhalb der Blöcke“",
+      this._toggle(pick.presets, (on) => { pick.presets = on; this._render(); })));
+    box.append(this._el("div", { class: "actions" },
+      this._el("button", { class: "t", disabled: !pick.ids.size, onclick: () => this._copySchedule(d, t) },
+        pick.ids.size ? `Zeitplan auf ${pick.ids.size} Display${pick.ids.size > 1 ? "s" : ""} übernehmen` : "Zeitplan übernehmen"),
+      this._dirty ? this._el("span", { class: "muted" }, "Übernommen wird der angezeigte Stand, auch ungespeichert.") : null));
+    return box;
+  }
+
+  async _copySchedule(d, t) {
+    const pick = this._copyPick;
+    const changes = { schedule_source: t.schedule_source, helper: t.helper };
+    if (t.schedule_source === "own") changes.schedule = t.schedule;
+    if (pick.presets) { changes.presets = t.presets; changes.default = t.default; }
+    const names = [];
+    for (const id of pick.ids) {
+      const x = this._data.displays.find((y) => y.id === id);
+      if (!(await this._call({ type: "hapanel/config/thermostat", device_id: id, changes }))) return;
+      names.push(x?.area || x?.name || id);
+    }
+    pick.ids.clear();
+    this._msg = `Zeitplan übernommen: ${names.join(", ")}.`;
+    this._render();
+  }
+
+  _allAway() {
+    const on = this._data.displays.filter((x) => x.thermostat?.enabled);
+    return on.length > 0 && on.every((x) => x.thermo_state?.preset === "away");
+  }
+
+  async _away(away, ids) {
+    try {
+      const res = await this._hass.callWS({ type: "hapanel/config/away", away, ...(ids ? { device_ids: ids } : {}) });
+      const failed = Object.keys(res.failed || {}).map((id) => { const x = this._data.displays.find((y) => y.id === id); return x?.area || x?.name || id; });
+      this._msg = failed.length ? `Fehler: nicht erreicht: ${failed.join(", ")}` : (away ? "Abwesend gesetzt." : "Zurück auf Zeitplan.");
+      // Zustand der Displays kommt mit ihrer nächsten Meldung; Liste kurz danach neu laden
+      setTimeout(() => this._reload(), 1500);
+    } catch (e) { this._msg = `Fehler: ${e.message || e}`; }
+    this._render();
+  }
+
+  async _reload() {
+    try {
+      const data = await this._hass.callWS({ type: "hapanel/config/list" });
+      this._data.displays = data.displays;
+    } catch (e) { /* nächster Versuch beim Neuladen */ }
+    this._render();
+  }
+
+  async _saveThermostat(d) {
+    const t = this._draft;
+    const changes = { enabled: t.enabled, relay: t.relay, sensor: t.sensor, hysteresis: t.hysteresis, presets: t.presets,
+      default: t.default, offline_front: t.offline_front, schedule_source: t.schedule_source, helper: t.helper };
+    if (t.schedule_source === "own") changes.schedule = t.schedule;
+    if (t.enabled && !t.sensor) { this._msg = "Fehler: bitte einen Sensor wählen."; this._render(); return; }
+    if (await this._call({ type: "hapanel/config/thermostat", device_id: d.id, changes })) {
+      this._dirty = false;
+      this._resetDraft();
+      this._msg = d.online ? "Gespeichert, ans Display geschickt." : "Gespeichert; geht beim nächsten Verbinden ans Display.";
+      this._render();
+    }
+  }
+
+  // --- Sprachassistent (HP-085) ---
+  _voice(d) {
+    const v = d.voice || {};
+    const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
+    const card = this._card("Sprachassistent", "Aktivwort auf dem Display, Antwort vom Assistenten in HA (ab App 1.94)");
+    const c = card.content;
+    c.append(this._row("Sprachassistent einschalten", "Assistent wählen: Entität „Assistent“ des Displays",
+      this._toggle(v.enabled, (on) => save({ enabled: on }))));
+    if (!v.enabled) return card;
+    c.append(this._row("Aktivwort", null, this._select(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))));
+    c.append(this._row(`Empfindlichkeit ${v.sensitivity} %`, "Höher: erkennt leiser und weiter weg, aber öfter versehentlich",
+      this._el("input", { type: "range", min: 0, max: 100, step: 5, value: v.sensitivity,
+        onchange: (ev) => save({ sensitivity: Number(ev.target.value) }) })));
+    c.append(this._row("Ton beim Aktivwort", null, this._toggle(v.sound, (on) => save({ sound: on }))));
+    return card;
+  }
+
+  async _call(msg) {
+    try {
+      const res = await this._hass.callWS(msg);
+      const i = this._data.displays.findIndex((x) => x.id === res.id);
+      if (i >= 0) this._data.displays[i] = res;
+      this._msg = "";
+      if (msg.type !== "hapanel/config/thermostat") this._render();
+      return true;
+    } catch (e) {
+      this._msg = `Fehler: ${e.message || e}`;
+      this._render();
+      return false;
+    }
+  }
+}
+
+customElements.define("hapanel-panel", HaPanelPanel);

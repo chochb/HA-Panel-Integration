@@ -35,6 +35,10 @@ class Relay(HwEntity, SwitchEntity):
     _function = "relay"
     _attr_icon = "mdi:electric-switch"
 
+    @property
+    def feature(self) -> str:
+        return f"relay_{self._index + 1}"
+
     def __init__(self, hub, dev_id: str, index: int) -> None:
         super().__init__(hub, dev_id, f"relay_{index + 1}")
         self._index = index

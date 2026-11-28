@@ -13,7 +13,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, SIGNAL_PROVIDERS
+from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, SIGNAL_PROVIDERS, model_name
 from .devices import DeviceHub, get_hub
 
 
@@ -25,6 +25,11 @@ class DisplayEntity(Entity):
     # Funktion (providers.FUNCTIONS), zu der die Entität gehört; None = immer vorhanden (HP-036)
     _function: str | None = None
 
+    @property
+    def feature(self) -> str | None:
+        """Abwählbare Funktion (ab 0.45.0, HP-086): relay_1…, input_1, buttons, lux, proximity, temperature, humidity."""
+        return self._function if self._function in OPTIONAL else None
+
     def __init__(self, hub: DeviceHub, dev_id: str, key: str) -> None:
         self.hub = hub
         self.dev_id = dev_id
@@ -34,7 +39,7 @@ class DisplayEntity(Entity):
         info: dict[str, Any] = {
             "identifiers": {(DOMAIN, dev_id)},
             "manufacturer": "HA Panel",
-            "model": dev.get("model"),
+            "model": model_name(dev.get("model")),
             "sw_version": dev.get("app_version"),
         }
         # Name nur beim ersten Anlegen setzen (ab 0.38.0): vorhandene Gerätenamen (früher vom ShellyElevate-Gerät
@@ -52,6 +57,7 @@ class DisplayEntity(Entity):
         return self.hub.devices.get(self.dev_id, {})
 
     async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()  # ab 0.46.0: Mehrfachvererbung (Assist-Satellit, Pipeline-Auswahl)
         for signal in (SIGNAL_DEVICE_UPDATE, f"{SIGNAL_DEVICE_UPDATE}_result"):
             self.async_on_remove(async_dispatcher_connect(self.hass, signal, self._on_update))
 
@@ -89,6 +95,22 @@ def hw_buttons(hub: DeviceHub, dev_id: str) -> list[str]:
 # ab 0.36.0 (HP-039/HP-040): Funktionen, deren Entitäten nur mit ausdrücklichem Anbieter HA Panel entstehen
 # (ältere Apps melden sie nicht; ohne Angaben würden sonst dauerhaft nicht verfügbare Entitäten angelegt)
 STRICT = frozenset({"lux", "proximity", "temperature", "humidity", "relay", "input"})
+# ab 0.45.0 (HP-086): in der Konfiguration abwählbare Funktionen (Relais/Eingänge einzeln, siehe feature)
+OPTIONAL = frozenset({"lux", "proximity", "temperature", "humidity"})
+
+
+def switched_off(hub: DeviceHub, dev_id: str, feature: str | None) -> bool:
+    """In der Konfiguration des Displays abgewählt (devices[dev_id]["off"], ab 0.45.0, HP-086)?"""
+    if not feature:
+        return False
+    if feature in ("thermostat", "voice"):  # Thermostat bzw. Sprachassistent (ab 0.46.0) nicht eingeschaltet
+        return True
+    dev = hub.devices.get(dev_id) or {}
+    # ab 0.45.0 (HP-083): das Relais des Thermostats schaltet das Display selbst, kein Schalter in HA
+    thermo = dev.get("thermostat") or {}
+    if thermo.get("enabled") and feature == f"relay_{int(thermo.get('relay') or 0) + 1}":
+        return True
+    return feature in (dev.get("off") or [])
 
 
 def provided(hub: DeviceHub, dev_id: str, function: str | None) -> bool:
@@ -124,7 +146,7 @@ async def async_setup_display_platform(
         reg = er.async_get(hass)
         for ent in factory(hub, dev_id):
             uid = ent.unique_id
-            if provided(hub, dev_id, ent._function):
+            if provided(hub, dev_id, ent._function) and not switched_off(hub, dev_id, ent.feature):
                 if uid not in added:
                     added.add(uid)
                     new.append(ent)

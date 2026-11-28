@@ -15,11 +15,20 @@ DATA_DEVICES = f"{DOMAIN}_devices"
 DEVICES_STORAGE_KEY = f"{DOMAIN}.devices"
 
 # Displays als HA-Geräte
-PLATFORMS = ["binary_sensor", "button", "event", "light", "number", "select", "sensor", "switch", "update"]
+PLATFORMS = ["assist_satellite", "binary_sensor", "button", "climate", "event", "light", "number", "select", "sensor", "switch", "update"]
 SIGNAL_NEW_DEVICE = f"{DOMAIN}_new_device"
 SIGNAL_DEVICE_UPDATE = f"{DOMAIN}_device_update"
 # ab 0.30.0: Anbieter je Funktion eines Displays geändert (Entitäten anlegen/entfernen, HP-036)
 SIGNAL_PROVIDERS = f"{DOMAIN}_providers"
 # ab 0.36.0: Tastendruck eines Displays (dev_id, Quelle, Druckart; HP-040)
 SIGNAL_HW_EVENT = f"{DOMAIN}_hw_event"
+SIGNAL_GESTURE = f"{DOMAIN}_gesture"  # ab 0.49.0 (HP-068)
 DATA_CHECKER = f"{DOMAIN}_checker"
+
+# ab 0.50.1: Android meldet als Modell die Codenamen der Shelly-Displays; im Geräteregister lesbar anzeigen
+MODEL_NAMES = {"Pegasus": "Wall Display X2", "Jenna": "Wall Display X2i", "Blake": "Wall Display XL"}
+
+
+def model_name(model: str | None) -> str | None:
+    """Lesbarer Modellname (Codename → Shelly-Bezeichnung), sonst unverändert."""
+    return MODEL_NAMES.get(model or "", model)

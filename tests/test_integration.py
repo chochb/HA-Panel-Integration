@@ -42,6 +42,7 @@ def _no_approval(monkeypatch):
 
 async def _setup(hass: HomeAssistant):
     assert await async_setup_component(hass, "http", {})
+    assert await async_setup_component(hass, "homeassistant", {})  # ab 0.46.0: conversation (Assist) braucht es
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     assert result["type"] == "form"
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
@@ -1300,3 +1301,47 @@ def test_zoom_factor() -> None:
     assert z.current_option == "95 %"
     attrs = z.extra_state_attributes
     assert attrs["systemdichte"] == 280 and attrs["breiten"]["system"] == 411 and attrs["spalten"]["60 %"] == 2
+
+
+async def test_gestures(hass: HomeAssistant, hass_ws_client) -> None:
+    """Ab 0.49.0 (HP-068): Wischen mit 2–3 Fingern und gespeicherte Kombinationen als Ereignisse."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    reg = er.async_get(hass)
+    device = await hass_ws_client(hass)
+    hw = {"provides": ["start", "gestures"], "model": "X2", "relays": 0, "buttons": [], "gestures": ["Radio"]}
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "g", "app_version": "1.99", "hardware": hw})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    swipe = reg.async_get_entity_id("event", "hapanel", "g_swipe")
+    gesture = reg.async_get_entity_id("event", "hapanel", "g_gesture")
+    assert swipe and gesture
+    assert "right_2" in hass.states.get(swipe).attributes["event_types"]
+    assert hass.states.get(gesture).attributes["event_types"] == ["Radio"]
+    await device.send_json({"id": 2, "type": "hapanel/device/gesture", "device_id": "g", "kind": "swipe", "gesture": "right_2"})
+    for _ in range(20):
+        if (await device.receive_json()).get("id") == 2:
+            break
+    await hass.async_block_till_done()
+    assert hass.states.get(swipe).attributes["event_type"] == "right_2"
+    # neue Kombination: Ereignistypen folgen hardware.gestures
+    await device.send_json({"id": 3, "type": "hapanel/device/state", "device_id": "g", "hardware": {**hw, "gestures": ["Radio", "Licht"]}})
+    for _ in range(20):
+        if (await device.receive_json()).get("id") == 3:
+            break
+    await device.send_json({"id": 4, "type": "hapanel/device/gesture", "device_id": "g", "kind": "combo", "gesture": "Licht"})
+    for _ in range(20):
+        if (await device.receive_json()).get("id") == 4:
+            break
+    await hass.async_block_till_done()
+    assert hass.states.get(gesture).attributes["event_type"] == "Licht"
+    tap = reg.async_get_entity_id("event", "hapanel", "g_tap")
+    assert tap and "double_1" in hass.states.get(tap).attributes["event_types"]
+    await device.send_json({"id": 5, "type": "hapanel/device/gesture", "device_id": "g", "kind": "tap", "gesture": "long_1"})
+    for _ in range(20):
+        if (await device.receive_json()).get("id") == 5:
+            break
+    await hass.async_block_till_done()
+    assert hass.states.get(tap).attributes["event_type"] == "long_1"
+    assert "from_left" in hass.states.get(swipe).attributes["event_types"]

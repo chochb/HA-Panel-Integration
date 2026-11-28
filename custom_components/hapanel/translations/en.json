@@ -35,6 +35,12 @@
         "state": {
           "system": "100 % (system)"
         }
+      },
+      "pipeline": {
+        "name": "Assistant",
+        "state": {
+          "preferred": "Preferred"
+        }
       }
     },
     "sensor": {
@@ -189,6 +195,72 @@
             }
           }
         }
+      },
+      "swipe": {
+        "name": "Swipe",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "left_2": "Swipe left (2 fingers)",
+              "right_2": "Swipe right (2 fingers)",
+              "up_2": "Swipe up (2 fingers)",
+              "down_2": "Swipe down (2 fingers)",
+              "left_3": "Swipe left (3 fingers)",
+              "right_3": "Swipe right (3 fingers)",
+              "up_3": "Swipe up (3 fingers)",
+              "down_3": "Swipe down (3 fingers)",
+              "from_left": "From left edge",
+              "from_right": "From right edge",
+              "from_top": "From top edge",
+              "from_bottom": "From bottom edge"
+            }
+          }
+        }
+      },
+      "tap": {
+        "name": "Tap",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "double_1": "Double tap",
+              "triple_1": "Triple tap",
+              "long_1": "Long press",
+              "tap_2": "Tap (2 fingers)",
+              "double_2": "Double tap (2 fingers)",
+              "triple_2": "Triple tap (2 fingers)",
+              "long_2": "Long press (2 fingers)",
+              "tap_3": "Tap (3 fingers)",
+              "double_3": "Double tap (3 fingers)",
+              "triple_3": "Triple tap (3 fingers)",
+              "long_3": "Long press (3 fingers)"
+            }
+          }
+        }
+      },
+      "gesture": {
+        "name": "Gesture"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "name": "Thermostat",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Away",
+              "comfort": "Comfort",
+              "eco": "Eco",
+              "sleep": "Night",
+              "schedule": "Schedule",
+              "manual": "Manual"
+            }
+          }
+        }
+      }
+    },
+    "assist_satellite": {
+      "voice": {
+        "name": "Voice assistant"
       }
     }
   },
@@ -302,6 +374,14 @@
           "unreachable": "Port 5555 is still not reachable."
         }
       }
+    },
+    "thermo_ble_missing": {
+      "title": "{display}: thermostat sensor not reachable via Bluetooth",
+      "description": "The display has not received a Bluetooth reading from {sensor} ({mac}) for {minutes} minutes. It is regulating with the value from: {source}. Without a HA connection it has no reading.\n\nCheck: sensor in range of the display? Battery? Unencrypted (BTHome without key)? This notice disappears once readings arrive again."
+    },
+    "thermo_sensor_area": {
+      "title": "{display}: thermostat sensor is in another room",
+      "description": "The thermostat of {display} ({display_area}) uses {sensor}, but the sensor is assigned to area {sensor_area}. If it was moved, pick a sensor from {display_area} in the “HA Panel” sidebar. If the assignment is correct, adjust the area of the sensor or display; the notice then disappears."
     }
   },
   "exceptions": {
@@ -376,6 +456,12 @@
     },
     "restart_failed": {
       "message": "Restart failed: {error}"
+    },
+    "thermostat_failed": {
+      "message": "Thermostat did not accept the change"
+    },
+    "invalid_schedule": {
+      "message": "Invalid schedule: {error}"
     }
   },
   "services": {

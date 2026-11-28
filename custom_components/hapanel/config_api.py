@@ -1,0 +1,250 @@
+"""Seitenleiste „HA Panel“ (ab 0.45.0, HP-084): Konfiguration je Display, die keine eigene Entität braucht.
+
+Bereiche: Funktionen (HP-086, abwählen), Thermostat (HP-083, Sensor, Relais, Voreinstellungen, Zeitplan),
+Sprachassistent (HP-085, ab 0.46.0: Aktivwort, Empfindlichkeit, Ton). Dazu „hapanel/device/voice“: Mikrofon vom Display.
+Das Panel (frontend/hapanel-panel.js) spricht über diese WebSocket-Befehle (nur Admins). Dazu „hapanel/device/thermostat“:
+Änderungen am Display (Zeitplan, Voreinstellungen), auch nachgereicht nach einer Zeit ohne HA.
+"""
+
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+from typing import Any
+
+import voluptuous as vol
+
+from homeassistant.components import frontend, panel_custom, websocket_api
+from homeassistant.core import HomeAssistant, callback
+
+from . import assist_satellite, thermostat
+from .const import DOMAIN, STATIC_URL
+from .devices import DeviceError, display_name, get_hub
+
+PANEL_URL = "hapanel"
+PANEL_JS = "hapanel-panel.js"
+
+
+@callback
+def async_register(hass: HomeAssistant) -> None:
+    for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
+                    ws_config_voice, ws_device_voice, ws_config_away):
+        websocket_api.async_register_command(hass, handler)
+
+
+def _hash() -> str:
+    return hashlib.sha1((Path(__file__).parent / "frontend" / PANEL_JS).read_bytes()).hexdigest()[:10]
+
+
+async def async_register_panel(hass: HomeAssistant) -> None:
+    """Seitenleisteneintrag (nur Admins); das Skript liegt unter STATIC_URL (icons.py registriert den Pfad)."""
+    if PANEL_URL in hass.data.get(frontend.DATA_PANELS, {}):
+        return
+    version = await hass.async_add_executor_job(_hash)
+    await panel_custom.async_register_panel(
+        hass, webcomponent_name="hapanel-panel", frontend_url_path=PANEL_URL, sidebar_title="HA Panel",
+        sidebar_icon="mdi:tablet-dashboard", module_url=f"{STATIC_URL}/{PANEL_JS}?v={version}", require_admin=True,
+        embed_iframe=False,
+    )
+
+
+@callback
+def async_unregister_panel(hass: HomeAssistant) -> None:
+    frontend.async_remove_panel(hass, PANEL_URL, warn_if_unknown=False)
+
+
+def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
+    from .display_config import features
+
+    dev = hub.devices.get(dev_id) or {}
+    hw = dev.get("hardware") if isinstance(dev.get("hardware"), dict) else {}
+    return {
+        "id": dev_id,
+        "name": display_name(hass, dev_id, dev),
+        "area": _area(hass, dev_id),
+        "model": dev.get("model"),
+        "online": dev_id in hub.online,
+        "app_version": dev.get("app_version"),
+        "relays": int(hw.get("relays") or 0),
+        "features": features(hub, dev_id),
+        "off": list(dev.get("off") or []),
+        "thermostat": thermostat.config(dev),
+        "thermo_state": (hub.hw.get(dev_id) or {}).get("thermo"),
+        # ab 0.48.0: Hinweise der Sensor-Überwachung {ble_missing|sensor_area: Platzhalter}
+        "thermo_problems": hub.thermo_watch.problems(dev_id) if getattr(hub, "thermo_watch", None) else {},
+        "voice": assist_satellite.config(dev),
+        "wake_words": assist_satellite.WAKE_WORDS,
+    }
+
+
+def _area(hass: HomeAssistant, dev_id: str) -> str | None:
+    """Bereich (Raum) des Displays laut Geräteregister (ab 0.46.1: Reiter der Seitenleiste)."""
+    from homeassistant.helpers import area_registry as ar, device_registry as dr
+
+    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    if device is None or not device.area_id:
+        return None
+    area = ar.async_get(hass).async_get_area(device.area_id)
+    return area.name if area else None
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/list"})
+@websocket_api.async_response
+async def ws_config_list(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    hub = get_hub(hass)
+    await hub.async_load()
+    helpers = sorted(hass.states.async_entity_ids("schedule"))
+    connection.send_result(msg["id"], {
+        "displays": [_display(hass, hub, d) for d in hub.devices],
+        "sensors": thermostat.candidates(hass),
+        "helpers": [{"entity_id": h, "name": (hass.states.get(h).attributes.get("friendly_name") or h)} for h in helpers],
+    })
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/features", vol.Required("device_id"): str,
+                                  vol.Required("off"): [str]})
+@websocket_api.async_response
+async def ws_config_features(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_off(msg["device_id"], msg["off"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/thermostat", vol.Required("device_id"): str,
+                                  vol.Required("changes"): dict})
+@websocket_api.async_response
+async def ws_config_thermostat(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_thermostat_config(msg["device_id"], msg["changes"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    except (TypeError, ValueError) as err:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/thermostat", vol.Required("device_id"): str,
+                                  vol.Optional("schedule"): dict, vol.Optional("presets"): dict,
+                                  vol.Optional("default"): str, vol.Optional("enabled"): bool})
+@websocket_api.async_response
+async def ws_device_thermostat(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Thermostat-Einstellungen vom Display (App ab 1.93). Zeitplan nur, wenn er in der Integration liegt."""
+    hub = get_hub(hass)
+    await hub.async_load()
+    dev = hub.devices.get(msg["device_id"])
+    user_id = connection.user.id if connection.user else None
+    if dev is None or msg["device_id"] not in hub.online or (dev.get("user_id") and dev.get("user_id") != user_id):
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    changes = {k: msg[k] for k in ("presets", "default", "enabled") if k in msg}
+    if "schedule" in msg and thermostat.config(dev)["schedule_source"] == "own":
+        changes["schedule"] = msg["schedule"]
+    try:
+        await hub.async_set_thermostat_config(msg["device_id"], changes)
+    except (TypeError, ValueError) as err:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, str(err))
+        return
+    connection.send_result(msg["id"])
+
+
+def _own_display(hass: HomeAssistant, connection, dev_id: str) -> dict[str, Any] | None:
+    hub = get_hub(hass)
+    dev = hub.devices.get(dev_id)
+    user_id = connection.user.id if connection.user else None
+    if dev is None or dev_id not in hub.online or (dev.get("user_id") and dev.get("user_id") != user_id):
+        return None
+    return dev
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/update", vol.Required("device_id"): str,
+                                  vol.Optional("install", default=False): bool})
+@websocket_api.async_response
+async def ws_device_update(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Update-Karte der Einstellungsseite (App ab 1.93, HP-077): bereitgestellte Version, Änderungen, Installation
+    über den Update-Eintrag (wie „Installieren“ in HA; die App wird dabei ersetzt und startet neu)."""
+    from homeassistant.helpers import entity_registry as er
+
+    from . import installer
+
+    await get_hub(hass).async_load()
+    dev = _own_display(hass, connection, msg["device_id"])
+    if dev is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    info = await installer.async_apk_info(hass) or {}
+    entity_id = er.async_get(hass).async_get_entity_id("update", DOMAIN, f"{msg['device_id']}_app_update")
+    st = hass.states.get(entity_id) if entity_id else None
+    result = {"installed": dev.get("app_version"), "latest": info.get("version"), "summary": info.get("summary"),
+              "notes": info.get("notes"), "entity_id": entity_id,
+              "in_progress": bool(st and st.attributes.get("in_progress")), "last_install": dev.get("last_install")}
+    if msg["install"]:
+        if not entity_id or not info.get("version") or info.get("version") == dev.get("app_version"):
+            connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "No update available")
+            return
+        hass.async_create_task(hass.services.async_call("update", "install", {"entity_id": entity_id}, blocking=False))
+        result["started"] = True
+    connection.send_result(msg["id"], result)
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/voice", vol.Required("device_id"): str,
+                                  vol.Required("changes"): dict})
+@websocket_api.async_response
+async def ws_config_voice(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_voice_config(msg["device_id"], msg["changes"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    except (TypeError, ValueError) as err:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/voice", vol.Required("device_id"): str,
+                                  vol.Required("op"): vol.In(["start", "audio", "end", "stop", "done"]),
+                                  vol.Optional("session"): str, vol.Optional("data"): str,
+                                  vol.Optional("wake_word"): str})
+@callback
+def ws_device_voice(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Sprachassistent vom Display (App ab 1.94): start (Aktivwort erkannt), audio (PCM 16 kHz, base64), end, stop,
+    done (Ansage fertig)."""
+    from homeassistant.helpers.dispatcher import async_dispatcher_send
+
+    if _own_display(hass, connection, msg["device_id"]) is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    async_dispatcher_send(hass, assist_satellite.SIGNAL_VOICE, msg["device_id"], msg["op"], msg)
+    connection.send_result(msg["id"])
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/away", vol.Required("away"): bool,
+                                  vol.Optional("device_ids"): [str]})
+@websocket_api.async_response
+async def ws_config_away(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.47.0: Abwesend für alle (oder die genannten) Displays mit Thermostat setzen bzw. aufheben (zurück auf Zeitplan).
+    Ergebnis: {done: [dev_id], failed: {dev_id: Grund}}; getrennte Displays landen in failed."""
+    hub = get_hub(hass)
+    await hub.async_load()
+    ids = msg.get("device_ids") or [d for d, dev in hub.devices.items() if thermostat.config(dev)["enabled"]]
+    done, failed = [], {}
+    for dev_id in ids:
+        try:
+            await hub.async_set_thermostat(dev_id, preset=thermostat.AWAY if msg["away"] else "schedule")
+            done.append(dev_id)
+        except (DeviceError, TimeoutError) as err:
+            failed[dev_id] = str(err) or "timeout"
+    connection.send_result(msg["id"], {"done": done, "failed": failed})
