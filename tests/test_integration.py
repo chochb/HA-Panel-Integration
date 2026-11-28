@@ -312,8 +312,11 @@ async def test_reset_ignored(hass: HomeAssistant, hass_ws_client) -> None:
     await checker.async_load()
     checker.ignored["db-x"] = {"k1", "k2"}
     checker.ignored["db-y"] = {"k3"}
-    btn = er.async_get(hass).async_get_entity_id("button", "hapanel", "az_reset_ignored")
-    await hass.services.async_call("button", "press", {"entity_id": btn}, blocking=True)
+    # ab 0.51.1 (HP-091): ohne Entität, in der Seitenleiste
+    assert er.async_get(hass).async_get_entity_id("button", "hapanel", "az_reset_ignored") is None
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/config/setting", "device_id": "az", "key": "reset_ignored"})
+    assert (await ws.receive_json())["success"]
     assert not checker.ignored.get("db-x") and checker.ignored["db-y"] == {"k3"}
 
 
@@ -1388,7 +1391,7 @@ async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client) -> None
     assert not (await ws.receive_json())["success"]
 
     # Seite beim Einschalten (HP-090) ohne Entität: Auftrag set_screen ans Display, gespeichert
-    await ws.send_json({"id": 7, "type": "hapanel/config/setting", "device_id": "az", "key": "home_view", "value": "kueche"})
+    await ws.send_json({"id": 5, "type": "hapanel/config/setting", "device_id": "az", "key": "home_view", "value": "kueche"})
     ev = (await device.receive_json())["event"]
     while ev["type"] != "set_screen":
         ev = (await device.receive_json())["event"]
@@ -1409,7 +1412,7 @@ async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client) -> None
 
     hub = get_hub(hass)
     hub.devices["az"]["mode"] = "auto"
-    await ws.send_json({"id": 5, "type": "hapanel/config/auto_mode", "device_id": "az",
+    await ws.send_json({"id": 6, "type": "hapanel/config/auto_mode", "device_id": "az",
                         "changes": {"source": "times", "dark": dark, "light": light}})
     assert (await ws.receive_json())["result"]["auto_mode"]["source"] == "times"
     ev = (await device.receive_json())["event"]
@@ -1420,7 +1423,7 @@ async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client) -> None
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
     assert hub.devices["az"]["night"] is True
-    await ws.send_json({"id": 6, "type": "hapanel/config/auto_mode", "device_id": "az", "changes": {"dark": "25:99"}})
+    await ws.send_json({"id": 7, "type": "hapanel/config/auto_mode", "device_id": "az", "changes": {"dark": "25:99"}})
     assert not (await ws.receive_json())["success"]
 
 
