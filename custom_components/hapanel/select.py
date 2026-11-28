@@ -12,12 +12,14 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .checker import lovelace_dashboards
 from .const import DOMAIN
 from .devices import DeviceError
+from .assist_satellite import VoicePipelineSelect
 from .entity import DisplayEntity, async_setup_display_platform
 from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, ScreenEntity, css_width, sections_columns
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id)])
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id),
+                                                                                         VoicePipelineSelect(hub, dev_id)])
 
 
 # Werte von hass.data im Frontend (homeassistant.components.frontend: DATA_THEMES, DATA_DEFAULT_THEME, DATA_DEFAULT_DARK_THEME)

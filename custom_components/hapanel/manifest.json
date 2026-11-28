@@ -6,6 +6,8 @@
   ],
   "config_flow": true,
   "dependencies": [
+    "assist_pipeline",
+    "assist_satellite",
     "frontend",
     "http",
     "lovelace",
@@ -21,5 +23,5 @@
     "adb-shell[async]>=0.4.4"
   ],
   "single_config_entry": true,
-  "version": "0.45.0"
+  "version": "0.46.0"
 }

@@ -1,6 +1,7 @@
 """Seitenleiste „HA Panel“ (ab 0.45.0, HP-084): Konfiguration je Display, die keine eigene Entität braucht.
 
-Bereiche: Funktionen (HP-086, abwählen), Thermostat (HP-083, Sensor, Relais, Voreinstellungen, Zeitplan).
+Bereiche: Funktionen (HP-086, abwählen), Thermostat (HP-083, Sensor, Relais, Voreinstellungen, Zeitplan),
+Sprachassistent (HP-085, ab 0.46.0: Aktivwort, Empfindlichkeit, Ton). Dazu „hapanel/device/voice“: Mikrofon vom Display.
 Das Panel (frontend/hapanel-panel.js) spricht über diese WebSocket-Befehle (nur Admins). Dazu „hapanel/device/thermostat“:
 Änderungen am Display (Zeitplan, Voreinstellungen), auch nachgereicht nach einer Zeit ohne HA.
 """
@@ -16,7 +17,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import thermostat
+from . import assist_satellite, thermostat
 from .const import DOMAIN, STATIC_URL
 from .devices import DeviceError, display_name, get_hub
 
@@ -26,7 +27,8 @@ PANEL_JS = "hapanel-panel.js"
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
-    for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update):
+    for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
+                    ws_config_voice, ws_device_voice):
         websocket_api.async_register_command(hass, handler)
 
 
@@ -67,6 +69,8 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "off": list(dev.get("off") or []),
         "thermostat": thermostat.config(dev),
         "thermo_state": (hub.hw.get(dev_id) or {}).get("thermo"),
+        "voice": assist_satellite.config(dev),
+        "wake_words": assist_satellite.WAKE_WORDS,
     }
 
 
@@ -176,3 +180,37 @@ async def ws_device_update(hass: HomeAssistant, connection: websocket_api.Active
         hass.async_create_task(hass.services.async_call("update", "install", {"entity_id": entity_id}, blocking=False))
         result["started"] = True
     connection.send_result(msg["id"], result)
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/voice", vol.Required("device_id"): str,
+                                  vol.Required("changes"): dict})
+@websocket_api.async_response
+async def ws_config_voice(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_voice_config(msg["device_id"], msg["changes"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    except (TypeError, ValueError) as err:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/voice", vol.Required("device_id"): str,
+                                  vol.Required("op"): vol.In(["start", "audio", "end", "stop", "done"]),
+                                  vol.Optional("session"): str, vol.Optional("data"): str,
+                                  vol.Optional("wake_word"): str})
+@callback
+def ws_device_voice(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Sprachassistent vom Display (App ab 1.94): start (Aktivwort erkannt), audio (PCM 16 kHz, base64), end, stop,
+    done (Ansage fertig)."""
+    from homeassistant.helpers.dispatcher import async_dispatcher_send
+
+    if _own_display(hass, connection, msg["device_id"]) is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    async_dispatcher_send(hass, assist_satellite.SIGNAL_VOICE, msg["device_id"], msg["op"], msg)
+    connection.send_result(msg["id"])

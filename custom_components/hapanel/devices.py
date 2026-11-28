@@ -313,6 +313,8 @@ class DeviceHub:
             self.push_features(dev_id)
         if entry.get("thermostat"):
             self.push_thermostat(dev_id)
+        if entry.get("voice"):
+            self.push_voice(dev_id)
 
     # --- MAC (ab 0.43.0, HP-081) ---
     # Ab Android 11 (XL, X2i) liefert NetworkInterface.hardwareAddress Apps keine MAC. Die Integration ermittelt sie
@@ -532,6 +534,53 @@ class DeviceHub:
         res = await self.async_request(dev_id, {"type": "set_thermostat", **changes}, timeout=10)
         if not res.get("ok"):
             raise DeviceError("thermostat_failed", "Thermostat did not accept the change")
+
+    # --- Sprachassistent (ab 0.46.0, HP-085, assist_satellite.py) ---
+
+    def push_voice(self, dev_id: str) -> None:
+        """Aktivwort-Einstellungen ans Display (App ab 1.94; ältere Apps ignorieren den Auftrag)."""
+        from . import assist_satellite
+
+        send = self.online.get(dev_id)
+        dev = self.devices.get(dev_id)
+        if send is not None and dev is not None:
+            send(assist_satellite.payload(dev))
+
+    async def async_set_voice_config(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
+        """Sprachassistent ändern: enabled, wake_word, sensitivity (0–100), sound. Liefert den neuen Stand."""
+        from . import assist_satellite
+
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        cfg = assist_satellite.config(dev)
+        old_enabled = cfg["enabled"]
+        for key in ("enabled", "sound"):
+            if key in changes:
+                cfg[key] = bool(changes[key])
+        if changes.get("wake_word") in assist_satellite.WAKE_WORDS:
+            cfg["wake_word"] = changes["wake_word"]
+        if "sensitivity" in changes:
+            cfg["sensitivity"] = max(0, min(100, int(changes["sensitivity"])))
+        dev["voice"] = cfg
+        self._save()
+        if cfg["enabled"] != old_enabled:
+            async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        self.push_voice(dev_id)
+        if cfg["enabled"] and not old_enabled:
+            self.hass.async_create_task(self._grant_mic(dev_id))
+        return cfg
+
+    async def _grant_mic(self, dev_id: str) -> None:
+        """Mikrofon-Recht einmalig per adb (ältere Installationen; neue bekommen es mit START_RIGHTS)."""
+        from .installer import PANEL_PACKAGE
+
+        try:
+            await self._async_adb_cmd(dev_id, f"pm grant {PANEL_PACKAGE} android.permission.RECORD_AUDIO")
+        except Exception as err:  # noqa: BLE001 – Display ohne adb: App meldet fehlendes Recht
+            _LOGGER.warning("Mikrofon-Recht für %s nicht gesetzt: %s", dev_id, err)
 
     # --- Neustart (ab 0.43.0, HP-080) ---
 

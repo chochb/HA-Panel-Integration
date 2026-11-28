@@ -99,7 +99,7 @@ class HaPanelPanel extends HTMLElement {
       class: `tab${d.id === this._sel ? " on" : ""}`, onclick: () => { this._sel = d.id; this._resetDraft(); this._msg = ""; this._render(); },
     }, `${d.name}${d.online ? "" : " (getrennt)"}`))));
     const d = this._dev;
-    w.append(this._features(d), this._thermostat(d), this._voice());
+    w.append(this._features(d), this._thermostat(d), this._voice(d));
   }
 
   // --- Funktionen (HP-086) ---
@@ -231,9 +231,24 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // --- Sprachassistent (HP-085) ---
-  _voice() {
-    return this._el("div", { class: "card" }, this._el("h2", {}, "Sprachassistent"),
-      this._el("div", { class: "muted" }, "Folgt (HP-085)."));
+  _voice(d) {
+    const v = d.voice || {};
+    const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
+    const c = this._el("div", { class: "card" }, this._el("h2", {}, "Sprachassistent"));
+    c.append(this._el("div", { class: "muted" }, "Das Display hört auf das Aktivwort (erkannt auf dem Display, ab App 1.94) und "
+      + "schickt danach die Sprache an den Assistenten von HA. Assistent wählen: Entität „Assistent“ des Displays."));
+    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Sprachassistent einschalten"),
+      this._el("input", { type: "checkbox", checked: !!v.enabled, onchange: (ev) => save({ enabled: ev.target.checked }) })));
+    if (!v.enabled) return c;
+    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Aktivwort"),
+      this._select(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))));
+    c.append(this._el("div", { class: "row" }, this._el("label", {}, `Empfindlichkeit (${v.sensitivity})`),
+      this._el("input", { type: "range", min: 0, max: 100, step: 5, value: v.sensitivity,
+        onchange: (ev) => save({ sensitivity: Number(ev.target.value) }) })));
+    c.append(this._el("div", { class: "muted" }, "Höher: erkennt leiser und weiter weg, aber öfter versehentlich."));
+    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Ton beim Aktivwort"),
+      this._el("input", { type: "checkbox", checked: !!v.sound, onchange: (ev) => save({ sound: ev.target.checked }) })));
+    return c;
   }
 
   async _call(msg) {

@@ -35,6 +35,12 @@
         "state": {
           "system": "100 % (system)"
         }
+      },
+      "pipeline": {
+        "name": "Assistant",
+        "state": {
+          "preferred": "Preferred"
+        }
       }
     },
     "sensor": {
@@ -205,6 +211,11 @@
             }
           }
         }
+      }
+    },
+    "assist_satellite": {
+      "voice": {
+        "name": "Voice assistant"
       }
     }
   },

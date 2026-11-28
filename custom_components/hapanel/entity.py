@@ -57,6 +57,7 @@ class DisplayEntity(Entity):
         return self.hub.devices.get(self.dev_id, {})
 
     async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()  # ab 0.46.0: Mehrfachvererbung (Assist-Satellit, Pipeline-Auswahl)
         for signal in (SIGNAL_DEVICE_UPDATE, f"{SIGNAL_DEVICE_UPDATE}_result"):
             self.async_on_remove(async_dispatcher_connect(self.hass, signal, self._on_update))
 
@@ -102,7 +103,7 @@ def switched_off(hub: DeviceHub, dev_id: str, feature: str | None) -> bool:
     """In der Konfiguration des Displays abgewählt (devices[dev_id]["off"], ab 0.45.0, HP-086)?"""
     if not feature:
         return False
-    if feature == "thermostat":  # climate.Thermostat ohne eingeschaltetes Thermostat
+    if feature in ("thermostat", "voice"):  # Thermostat bzw. Sprachassistent (ab 0.46.0) nicht eingeschaltet
         return True
     dev = hub.devices.get(dev_id) or {}
     # ab 0.45.0 (HP-083): das Relais des Thermostats schaltet das Display selbst, kein Schalter in HA
