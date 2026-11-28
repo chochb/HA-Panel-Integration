@@ -208,7 +208,31 @@
               "left_3": "Wischen nach links (3 Finger)",
               "right_3": "Wischen nach rechts (3 Finger)",
               "up_3": "Wischen nach oben (3 Finger)",
-              "down_3": "Wischen nach unten (3 Finger)"
+              "down_3": "Wischen nach unten (3 Finger)",
+              "from_left": "Vom linken Rand",
+              "from_right": "Vom rechten Rand",
+              "from_top": "Vom oberen Rand",
+              "from_bottom": "Vom unteren Rand"
+            }
+          }
+        }
+      },
+      "tap": {
+        "name": "Tippen",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "double_1": "Doppeltippen",
+              "triple_1": "Dreifachtippen",
+              "long_1": "Lang drücken",
+              "tap_2": "Tippen (2 Finger)",
+              "double_2": "Doppeltippen (2 Finger)",
+              "triple_2": "Dreifachtippen (2 Finger)",
+              "long_2": "Lang drücken (2 Finger)",
+              "tap_3": "Tippen (3 Finger)",
+              "double_3": "Doppeltippen (3 Finger)",
+              "triple_3": "Dreifachtippen (3 Finger)",
+              "long_3": "Lang drücken (3 Finger)"
             }
           }
         }

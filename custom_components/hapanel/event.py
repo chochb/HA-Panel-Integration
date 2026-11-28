@@ -4,7 +4,7 @@ Die App liest die Tasten aus /dev/input und meldet je Druck Quelle und Art (devi
 short, double, triple, long. Quellen laut App (hardware.buttons): button_1…button_4, power, input_1.
 
 Ab 0.49.0 (HP-068): Gesten am Bildschirm. „Wischen“ = Wischen mit 2 oder 3 Fingern (left_2 … down_3, wie bei
-ShellyElevate), „Geste“ = in der App gespeicherte Kombinationen (Ereignistyp = Name, Liste laut hardware.gestures).
+ShellyElevate; ab 0.50.0 auch vom Rand: from_left …), „Tippen“ (ab 0.50.0: double_1, long_1, tap_2 …), „Geste“ = in der App gespeicherte Kombinationen (Ereignistyp = Name, Liste laut hardware.gestures).
 """
 
 from __future__ import annotations
@@ -19,13 +19,15 @@ from .const import SIGNAL_GESTURE, SIGNAL_HW_EVENT
 from .entity import HwEntity, async_setup_display_platform, hw_buttons
 
 PRESS_TYPES = ["short", "double", "triple", "long"]
-SWIPE_TYPES = [f"{d}_{n}" for n in (2, 3) for d in ("left", "right", "up", "down")]
+SWIPE_TYPES = [f"{d}_{n}" for n in (2, 3) for d in ("left", "right", "up", "down")] + [
+    "from_left", "from_right", "from_top", "from_bottom"]  # ab 0.50.0: vom Rand (ein Finger)
+TAP_TYPES = ["double_1", "triple_1", "long_1"] + [f"{k}_{n}" for n in (2, 3) for k in ("tap", "double", "triple", "long")]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
                                        lambda hub, dev_id: [Press(hub, dev_id, src) for src in hw_buttons(hub, dev_id)]
-                                       + [Swipe(hub, dev_id), Gesture(hub, dev_id)])
+                                       + [Swipe(hub, dev_id), Tap(hub, dev_id), Gesture(hub, dev_id)])
 
 
 class Press(HwEntity, EventEntity):
@@ -95,6 +97,17 @@ class Swipe(_GestureEvent):
 
     def __init__(self, hub, dev_id: str) -> None:
         super().__init__(hub, dev_id, "swipe")
+
+
+class Tap(_GestureEvent):
+    """Ab 0.50.0: Doppel-/Dreifachtippen, lang drücken, Tippen mit 2–3 Fingern (tap_2 …)."""
+
+    _attr_translation_key = "tap"
+    _attr_event_types = TAP_TYPES
+    _kind = "tap"
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "tap")
 
 
 class Gesture(_GestureEvent):

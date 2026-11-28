@@ -230,7 +230,7 @@ def ws_device_event(hass: HomeAssistant, connection: websocket_api.ActiveConnect
     {
         vol.Required("type"): "hapanel/device/gesture",
         vol.Required("device_id"): str,
-        vol.Required("kind"): vol.In(["swipe", "combo"]),
+        vol.Required("kind"): vol.In(["swipe", "tap", "combo"]),
         vol.Required("gesture"): vol.All(str, vol.Length(min=1, max=64)),
     }
 )

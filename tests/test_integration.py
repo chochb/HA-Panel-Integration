@@ -1336,3 +1336,12 @@ async def test_gestures(hass: HomeAssistant, hass_ws_client) -> None:
             break
     await hass.async_block_till_done()
     assert hass.states.get(gesture).attributes["event_type"] == "Licht"
+    tap = reg.async_get_entity_id("event", "hapanel", "g_tap")
+    assert tap and "double_1" in hass.states.get(tap).attributes["event_types"]
+    await device.send_json({"id": 5, "type": "hapanel/device/gesture", "device_id": "g", "kind": "tap", "gesture": "long_1"})
+    for _ in range(20):
+        if (await device.receive_json()).get("id") == 5:
+            break
+    await hass.async_block_till_done()
+    assert hass.states.get(tap).attributes["event_type"] == "long_1"
+    assert "from_left" in hass.states.get(swipe).attributes["event_types"]
