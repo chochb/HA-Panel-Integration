@@ -120,6 +120,12 @@
       },
       "reset_ignored": {
         "name": "Ignorierte Befunde zurücksetzen"
+      },
+      "restart_app": {
+        "name": "App neu starten"
+      },
+      "reboot": {
+        "name": "Display neu starten"
       }
     },
     "number": {
@@ -364,6 +370,12 @@
     },
     "relay_failed": {
       "message": "Relais konnte nicht geschaltet werden"
+    },
+    "adb_unreachable": {
+      "message": "adb am Display nicht erreichbar (adb bzw. Netzwerk-Debugging am Display einschalten)"
+    },
+    "restart_failed": {
+      "message": "Neustart fehlgeschlagen: {error}"
     }
   },
   "services": {

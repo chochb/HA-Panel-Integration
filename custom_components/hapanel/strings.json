@@ -120,6 +120,12 @@
       },
       "reset_ignored": {
         "name": "Reset ignored findings"
+      },
+      "restart_app": {
+        "name": "Restart app"
+      },
+      "reboot": {
+        "name": "Restart display"
       }
     },
     "number": {
@@ -364,6 +370,12 @@
     },
     "relay_failed": {
       "message": "Relay could not be switched"
+    },
+    "adb_unreachable": {
+      "message": "adb on the display is not reachable (switch on adb or network debugging on the display)"
+    },
+    "restart_failed": {
+      "message": "Restart failed: {error}"
     }
   },
   "services": {

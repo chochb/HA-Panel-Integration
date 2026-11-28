@@ -133,8 +133,25 @@ async def async_setup_display_platform(
                 entity_id = reg.async_get_entity_id(domain, DOMAIN, uid) if domain else None
                 if entity_id:
                     reg.async_remove(entity_id)
+        _drop_stale(dev_id, {ent.unique_id for ent in factory(hub, dev_id)})
         if new:
             async_add_entities(new)
+
+    @callback
+    def _drop_stale(dev_id: str, uids: set[str]) -> None:
+        """Ab 0.43.0 (HP-082): Entitäten dieser Plattform, die das Display nicht mehr hat (z. B. Ein/Aus-Taste am X2i,
+        entfallene Anzeigedichte), aus dem Register entfernen. Nur mit bekannter Ausstattung (hardware)."""
+        if not domain or not isinstance((hub.devices.get(dev_id) or {}).get("hardware"), dict):
+            return
+        reg = er.async_get(hass)
+        device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+        if device is None:
+            return
+        for e in er.async_entries_for_device(reg, device.id, include_disabled_entities=True):
+            if (e.platform == DOMAIN and e.domain == domain and e.unique_id.startswith(f"{dev_id}_")
+                    and e.unique_id not in uids):
+                added.discard(e.unique_id)
+                reg.async_remove(e.entity_id)
 
     for dev_id in list(hub.devices):
         _sync(dev_id, True)

@@ -693,7 +693,7 @@ async def test_entities_follow_providers(hass: HomeAssistant, hass_ws_client) ->
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
     assert reg.async_get_entity_id("light", "hapanel", "pv_screen") is None
-    assert reg.async_get_entity_id("number", "hapanel", "pv_density")  # Anzeigedichte gehört zur App
+    assert reg.async_get_entity_id("select", "hapanel", "pv_zoom")  # Zoom gehört zur App
     assert reg.async_get_entity_id("select", "hapanel", "pv_theme")
     # wieder bereitgestellt: gleiche Entitäts-ID
     await device.send_json({"id": 3, "type": "hapanel/device/state", "device_id": "pv", "hardware": hw})
@@ -1050,6 +1050,103 @@ async def test_hw_entities(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     assert reg.async_get_entity_id("switch", "hapanel", "hw_relay_1") is None
     assert reg.async_get_entity_id("sensor", "hapanel", "hw_illuminance")
+
+    # Taste fällt weg (X2i ohne Ein/Aus-Taste, HP-082): Entität wird entfernt
+    hw2 = {**hw, "buttons": ["power", "input_1"]}
+    await device.send_json({"id": 6, "type": "hapanel/device/state", "device_id": "hw", "hardware": hw2})
+    for _ in range(20):
+        if (await device.receive_json()).get("id") == 6:
+            break
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("event", "hapanel", "hw_press_power")
+    await device.send_json({"id": 7, "type": "hapanel/device/state", "device_id": "hw", "hardware": hw})
+    for _ in range(20):
+        if (await device.receive_json()).get("id") == 7:
+            break
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("event", "hapanel", "hw_press_power") is None
+    assert reg.async_get_entity_id("event", "hapanel", "hw_press_input_1")
+
+
+def test_valid_mac() -> None:
+    """MAC aus adb-/ARP-Text (HP-081), ohne Android-Platzhalter."""
+    from custom_components.hapanel.devices import valid_mac
+
+    assert valid_mac("02:00:00:9C:F9:43\n") == "02:00:00:9c:f9:43"
+    assert valid_mac("02:00:00:00:00:00") is None
+    assert valid_mac("cat: permission denied") is None
+
+
+async def test_mac_learn_and_keep(hass: HomeAssistant, monkeypatch) -> None:
+    """Android 11 liefert keine MAC: Integration ermittelt sie (ARP, sonst adb) und behält sie (HP-081)."""
+    from homeassistant.helpers import device_registry as dr
+
+    from custom_components.hapanel import adb as adb_mod, devices as devmod
+    from custom_components.hapanel.devices import get_hub
+
+    await _setup(hass)
+    hub = get_hub(hass)
+    monkeypatch.setattr(devmod, "arp_mac", lambda host: None)
+
+    async def shell(_hass, host, cmd, timeout=30.0):
+        assert "wlan0/address" in cmd
+        return "02:00:00:9c:f9:43\n"
+
+    monkeypatch.setattr(adb_mod, "async_shell", shell)
+    await hub.async_connected({"device_id": "xl", "name": "XL", "app_version": "1.89", "network": {"ip": "192.0.2.110"}}, lambda p: None)
+    await hass.async_block_till_done()
+    assert not hub._has_mac("xl")
+    assert await hub.async_learn_mac("xl", via_adb=True) == "02:00:00:9c:f9:43"
+    device = dr.async_get(hass).async_get_device(identifiers={("hapanel", "xl")})
+    assert (dr.CONNECTION_NETWORK_MAC, "02:00:00:9c:f9:43") in device.connections
+    # erneute Anmeldung ohne MAC: gespeicherte bleibt
+    await hub.async_connected({"device_id": "xl", "network": {"ip": "192.0.2.110"}}, lambda p: None)
+    assert hub.devices["xl"]["network"]["mac"] == "02:00:00:9c:f9:43"
+
+
+async def test_restart_buttons(hass: HomeAssistant, monkeypatch) -> None:
+    """App neu starten über die App, sonst adb; Display neu starten per adb (HP-080)."""
+    from custom_components.hapanel import adb as adb_mod, installer
+    from custom_components.hapanel.devices import DeviceError, get_hub
+
+    await _setup(hass)
+    hub = get_hub(hass)
+    sent, cmds = [], []
+
+    def send(payload):
+        sent.append(payload)
+        if payload.get("request_id"):
+            hass.loop.call_soon(hub.result, payload["request_id"], {"ok": True})
+
+    async def port_open(_host, timeout=2.0):
+        return True
+
+    async def shell(_hass, host, cmd, timeout=30.0):
+        cmds.append(cmd)
+        return ""
+
+    monkeypatch.setattr(adb_mod, "async_port_open", port_open)
+    monkeypatch.setattr(installer.adb_mod, "async_port_open", port_open)
+    monkeypatch.setattr(adb_mod, "async_shell", shell)
+    await hub.async_connected({"device_id": "r1", "name": "X2", "app_version": "1.89", "network": {"ip": "192.0.2.120", "mac": "02:00:00:53:e0:a7"}}, send)
+    await hass.async_block_till_done()
+    await hub.async_restart_app("r1")
+    assert [p["type"] for p in sent if p.get("type") == "restart_app"] == ["restart_app"] and not cmds
+    hub.online.pop("r1")
+    await hub.async_restart_app("r1")
+    assert "am force-stop io.github.chochb.hapanel" in cmds[-1]
+    await hub.async_reboot("r1")
+    assert cmds[-1] == "reboot"
+
+    async def closed(_host, timeout=2.0):
+        return False
+
+    monkeypatch.setattr(adb_mod, "async_port_open", closed)
+    try:
+        await hub.async_reboot("r1")
+        raise AssertionError("adb zu: Fehler erwartet")
+    except DeviceError as err:
+        assert err.key == "adb_unreachable"
 
 
 async def test_standalone_cleanup(hass: HomeAssistant) -> None:

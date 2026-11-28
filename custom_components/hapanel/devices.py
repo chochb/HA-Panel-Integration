@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import time
 from collections.abc import Callable
 from typing import Any
@@ -24,6 +25,7 @@ from homeassistant.util import dt as dt_util
 from .const import DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE, STORAGE_VERSION
 
 _LOGGER = logging.getLogger(__name__)
+APP_PACKAGE = "io.github.chochb.hapanel"
 
 def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = None) -> str:
     """Name des Displays, wie er in HA steht (Geräteregister, auch nach Umbenennen); sonst der von der App gemeldete."""
@@ -282,7 +284,14 @@ class DeviceHub:
         await self.async_load()
         dev_id = info["device_id"]
         is_new = dev_id not in self.devices
-        entry = {**self.devices.get(dev_id, {}), **info, "last_seen": dt_util.utcnow().isoformat()}
+        prev = self.devices.get(dev_id, {})
+        entry = {**prev, **info, "last_seen": dt_util.utcnow().isoformat()}
+        # ab 0.43.0 (HP-081): Android 11 (XL, X2i) gibt Apps keine MAC; eine früher ermittelte bleibt erhalten
+        net = dict(entry.get("network") or {})
+        old_mac = (prev.get("network") or {}).get("mac")
+        if not net.get("mac") and old_mac:
+            net["mac"] = old_mac
+            entry["network"] = net
         if dev_id in self.setup_targets:
             entry["target"] = self.setup_targets.pop(dev_id)
         # Soll-Dashboard liegt in der Integration; beim ersten Kontakt übernimmt sie das der App
@@ -297,6 +306,52 @@ class DeviceHub:
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if entry["target"] and entry["target"] != info.get("dashboard"):
             self.hass.async_create_task(self._push_target(dev_id))
+        if not net.get("mac"):
+            self.hass.async_create_task(self.async_learn_mac(dev_id))
+
+    # --- MAC (ab 0.43.0, HP-081) ---
+    # Ab Android 11 (XL, X2i) liefert NetworkInterface.hardwareAddress Apps keine MAC. Die Integration ermittelt sie
+    # dann selbst: zuerst aus der ARP-Tabelle des HA-Hosts, sonst per adb (/sys/class/net/wlan0/address), sobald
+    # Port 5555 lauscht. Die MAC wird gespeichert und als Geräteverbindung eingetragen.
+
+    def _has_mac(self, dev_id: str) -> bool:
+        return bool(((self.devices.get(dev_id) or {}).get("network") or {}).get("mac"))
+
+    async def async_learn_mac(self, dev_id: str, via_adb: bool = False) -> str | None:
+        dev = self.devices.get(dev_id)
+        host = ((dev or {}).get("network") or {}).get("ip")
+        if not dev or not host or self._has_mac(dev_id):
+            return None
+        mac = await self.hass.async_add_executor_job(arp_mac, host)
+        if not mac and via_adb:
+            from . import adb as adb_mod  # noqa: PLC0415
+
+            try:
+                out = await adb_mod.async_shell(self.hass, host, "cat /sys/class/net/wlan0/address", timeout=10)
+            except Exception as err:  # noqa: BLE001
+                _LOGGER.debug("MAC per adb von %s nicht lesbar: %s", dev_id, err)
+                out = ""
+            mac = valid_mac(out)
+        if not mac:
+            return None
+        dev["network"] = {**(dev.get("network") or {}), "mac": mac}
+        self._save()
+        self._apply_mac(dev_id, mac)
+        _LOGGER.info("MAC von %s ermittelt: %s", dev_id, mac)
+        return mac
+
+    def _apply_mac(self, dev_id: str, mac: str) -> None:
+        reg = dr.async_get(self.hass)
+        device = reg.async_get_device(identifiers={(DOMAIN, dev_id)})
+        if device is None:
+            return
+        conn = (dr.CONNECTION_NETWORK_MAC, dr.format_mac(mac))
+        if conn in device.connections:
+            return
+        try:
+            reg.async_update_device(device.id, merge_connections={conn})
+        except Exception as err:  # noqa: BLE001 - z. B. DeviceConnectionCollisionError (MAC an anderem Gerät)
+            _LOGGER.warning("MAC %s für %s nicht eintragbar: %s", mac, dev_id, err)
 
     def _sync_sw_version(self, dev_id: str, version: str | None) -> None:
         """App-Version im Geräteregister nachziehen (ab 0.22.1): DeviceInfo greift nur beim Anlegen der Entitäten."""
@@ -377,6 +432,41 @@ class DeviceHub:
             self.hw.setdefault(dev_id, {})["relays"] = relays
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
+    # --- Neustart (ab 0.43.0, HP-080) ---
+
+    async def async_restart_app(self, dev_id: str) -> None:
+        """App neu starten: über die App (Auftrag restart_app, ab App 1.89), sonst per adb (Prozess beenden, starten)."""
+        if dev_id in self.online:
+            try:
+                res = await self.async_request(dev_id, {"type": "restart_app"}, timeout=5)
+                if res.get("ok"):
+                    return
+            except (DeviceError, TimeoutError):
+                pass
+        await self._async_adb_cmd(dev_id, f"am force-stop {APP_PACKAGE}; sleep 1; "
+                                          f"monkey -p {APP_PACKAGE} -c android.intent.category.LAUNCHER 1")
+
+    async def async_reboot(self, dev_id: str) -> None:
+        """Display neu starten (per adb; schaltet adb über die App bei Bedarf kurz ein)."""
+        await self._async_adb_cmd(dev_id, "reboot", wait=False)
+
+    async def _async_adb_cmd(self, dev_id: str, cmd: str, wait: bool = True) -> None:
+        from . import adb as adb_mod  # noqa: PLC0415
+        from .installer import adb_open  # noqa: PLC0415
+
+        host = ((self.devices.get(dev_id) or {}).get("network") or {}).get("ip")
+        if not host:
+            raise DeviceError("device_offline", "Display is not connected")
+        async with adb_open(self.hass, dev_id, host):
+            if not await adb_mod.async_port_open(host):
+                raise DeviceError("adb_unreachable", "adb on the display is not reachable")
+            try:
+                await adb_mod.async_shell(self.hass, host, cmd, timeout=15)
+            except adb_mod.AdbError:
+                if wait:
+                    raise
+                # „reboot“ trennt die Verbindung, bevor eine Antwort kommt
+
     def device_event(self, dev_id: str, user_id: str | None, source: str, press: str) -> None:
         """Tastendruck vom Display (ab 0.36.0, HP-040) an die Ereignis-Entitäten weitergeben."""
         dev = self.devices.get(dev_id)
@@ -420,6 +510,8 @@ class DeviceHub:
             self._adb_diff.pop(dev_id, None)
         if st != before:
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        if listening and not self._has_mac(dev_id):
+            self.hass.async_create_task(self.async_learn_mac(dev_id, via_adb=True))
         self.adb_reconcile(dev_id)
 
     @callback
@@ -540,6 +632,28 @@ class DeviceHub:
             return False
         fut.set_result(data)
         return True
+
+
+def valid_mac(text: str | None) -> str | None:
+    """MAC aus Text (aa:bb:…), ohne Platzhalter von Android (02:00:00:00:00:00) und Nullen."""
+    m = re.search(r"\b([0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){5})\b", text or "")
+    if not m:
+        return None
+    mac = m.group(1).lower()
+    return None if mac in ("02:00:00:00:00:00", "00:00:00:00:00:00") else mac
+
+
+def arp_mac(host: str) -> str | None:
+    """MAC zu einer IP aus der ARP-Tabelle des HA-Hosts (/proc/net/arp; HA OS: Host-Netz)."""
+    try:
+        with open("/proc/net/arp", encoding="ascii") as f:
+            for line in f.read().splitlines()[1:]:
+                parts = line.split()
+                if len(parts) >= 4 and parts[0] == host and parts[2] != "0x0":
+                    return valid_mac(parts[3])
+    except OSError:
+        return None
+    return None
 
 
 def get_hub(hass: HomeAssistant) -> DeviceHub:
