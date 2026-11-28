@@ -1397,6 +1397,8 @@ async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client) -> None
                         "changes": {"source": "times", "dark": dark, "light": light}})
     assert (await ws.receive_json())["result"]["auto_mode"]["source"] == "times"
     ev = (await device.receive_json())["event"]
+    while ev["type"] != "set_night":  # Mitteilungen o. ä. vorher
+        ev = (await device.receive_json())["event"]
     assert ev["type"] == "set_night" and ev["dark"] is True
     await device.send_json({"id": 2, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
     assert (await device.receive_json())["success"]
