@@ -67,6 +67,12 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
             return None
         return {"last_install_version": last.get("version"), "last_install_adb": last.get("adb"), "last_install_time": last.get("time")}
 
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        # ab 0.43.1: bereitgestellte Version gleich beim Start lesen (sonst erst nach der ersten Abfrage, bis 5 min)
+        self._info = await installer.async_apk_info(self.hass)
+        self.async_write_ha_state()
+
     async def async_update(self) -> None:
         self._info = await installer.async_apk_info(self.hass)
 

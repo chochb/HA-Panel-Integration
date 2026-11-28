@@ -150,6 +150,15 @@ async def _async_start_rights(adb: Any) -> None:
             _LOGGER.debug("Startrecht nicht gesetzt: %s", cmd.split(" ")[0], exc_info=True)
 
 
+async def _async_installed_version(adb: Any) -> str | None:
+    """versionName der installierten App laut Paketverwaltung (None, wenn nicht lesbar)."""
+    try:
+        out = await adb.async_shell(f"dumpsys package {PANEL_PACKAGE} | grep -m1 versionName=")
+    except Exception:  # noqa: BLE001
+        return None
+    return out.split("versionName=", 1)[1].split()[0].strip() if "versionName=" in out else None
+
+
 async def async_install(hass: HomeAssistant, host: str, dashboard: str | None, update_only: bool = False,
                         apk_name: str = APK_NAME, info_name: str = INFO_NAME, title: str | None = None) -> dict[str, Any]:
     """Installieren bzw. nur aktualisieren; host = IP des Displays."""
@@ -168,7 +177,12 @@ async def async_install(hass: HomeAssistant, host: str, dashboard: str | None, u
     try:
         await adb.async_install_apk(apk)
     except Exception as err:  # noqa: BLE001 – Fehlertext von adb weitergeben
-        raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_failed", translation_placeholders={"error": str(err) or type(err).__name__}) from err
+        # ab 0.43.1: ist die Zielversion trotz Fehler schon installiert, gilt die Installation als erfolgt
+        if info and info.get("version") and await _async_installed_version(adb) == str(info["version"]):
+            _LOGGER.warning("Installation auf %s meldete %s, Version %s ist aber installiert", host, err, info["version"])
+        else:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_failed",
+                                     translation_placeholders={"error": str(err) or type(err).__name__}) from err
     await _async_start_rights(adb)
     channel = "own"
     _LOGGER.info("HA Panel auf %s installiert über den eigenen adb-Zugang", host)

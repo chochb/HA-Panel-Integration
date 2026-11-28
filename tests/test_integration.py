@@ -759,6 +759,50 @@ async def test_adb_install_timeouts(hass: HomeAssistant, monkeypatch) -> None:
     assert calls[0][1]["transport_timeout_s"] == adb.INSTALL_TRANSPORT_TIMEOUT == calls[1][1]["transport_timeout_s"]
 
 
+async def test_adb_install_retry_on_stall(hass: HomeAssistant, monkeypatch) -> None:
+    """Hängende Übertragung: einmal mit neuer Verbindung wiederholen (0.43.1)."""
+    from custom_components.hapanel import adb
+
+    pushes = []
+
+    class Dev:
+        async def push(self, *a, **kw):
+            pushes.append(1)
+            if len(pushes) == 1:
+                raise TimeoutError("Sending data to 198.51.100.9:5555 timed out after 30.0 seconds. No data was sent.")
+
+        async def shell(self, cmd, **kw):
+            return "Success" if cmd.startswith("pm ") else ""
+
+        async def close(self):
+            pass
+
+    async def _connect(*_a):
+        return Dev()
+
+    async def _sleep(*_a):
+        return None
+
+    monkeypatch.setattr(adb, "_async_connect", _connect)
+    monkeypatch.setattr(adb.asyncio, "sleep", _sleep)
+    await adb.async_install_apk(hass, "198.51.100.9", b"apk")
+    assert len(pushes) == 2
+    pushes.clear()
+    pushes.extend([1, 1])  # jede weitere Übertragung hängt
+
+    class Stuck(Dev):
+        async def push(self, *a, **kw):
+            raise TimeoutError("timed out")
+
+    async def _connect2(*_a):
+        return Stuck()
+
+    monkeypatch.setattr(adb, "_async_connect", _connect2)
+    with pytest.raises(adb.AdbError) as err:
+        await adb.async_install_apk(hass, "198.51.100.9", b"apk")
+    assert err.value.reason == "failed"
+
+
 async def test_adb_switching(hass: HomeAssistant, monkeypatch) -> None:
     """adb im Betrieb aus, für Installation an (0.32.0); die App schaltet (HP-047)."""
     from custom_components.hapanel import installer
