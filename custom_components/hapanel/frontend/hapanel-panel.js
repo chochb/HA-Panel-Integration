@@ -247,6 +247,7 @@ class HaPanelPanel extends HTMLElement {
     } else {
       c.append(this._schedule(t));
     }
+    c.append(this._copyTo(d, t));
     c.append(this._el("div", { class: "actions" },
       this._el("button", { class: "b", onclick: () => this._saveThermostat(d) }, "Speichern"),
       this._el("button", { class: "t", onclick: () => { this._resetDraft(); this._dirty = false; this._msg = ""; this._render(); } }, "Verwerfen"),
@@ -344,6 +345,42 @@ class HaPanelPanel extends HTMLElement {
       box.append(this._el("div", { class: "day" }, this._el("strong", {}, label), list));
     }
     return box;
+  }
+
+  // Zeitplan (und auf Wunsch Voreinstellungen) auf andere Displays übernehmen; Ziel-Thermostat bleibt sonst unverändert
+  _copyTo(d, t) {
+    const others = this._data.displays.filter((x) => x.id !== d.id);
+    const box = this._el("div", {}, this._el("h3", {}, "Auf andere Displays übernehmen"));
+    if (!others.length) { box.append(this._el("div", { class: "muted" }, "Keine weiteren Displays.")); return box; }
+    const pick = this._copyPick || (this._copyPick = { ids: new Set(), presets: true });
+    pick.ids.delete(d.id);
+    for (const x of others) {
+      box.append(this._row(x.area || x.name, [x.name, x.thermostat?.enabled ? "Thermostat an" : "Thermostat aus", x.online ? null : "getrennt"].filter(Boolean).join(" · "),
+        this._toggle(pick.ids.has(x.id), (on) => { on ? pick.ids.add(x.id) : pick.ids.delete(x.id); this._render(); })));
+    }
+    box.append(this._row("Voreinstellungen mitnehmen", "Temperaturen für Komfort, Eco, Nacht und „Außerhalb der Blöcke“",
+      this._toggle(pick.presets, (on) => { pick.presets = on; this._render(); })));
+    box.append(this._el("div", { class: "actions" },
+      this._el("button", { class: "t", disabled: !pick.ids.size, onclick: () => this._copySchedule(d, t) },
+        pick.ids.size ? `Zeitplan auf ${pick.ids.size} Display${pick.ids.size > 1 ? "s" : ""} übernehmen` : "Zeitplan übernehmen"),
+      this._dirty ? this._el("span", { class: "muted" }, "Übernommen wird der angezeigte Stand, auch ungespeichert.") : null));
+    return box;
+  }
+
+  async _copySchedule(d, t) {
+    const pick = this._copyPick;
+    const changes = { schedule_source: t.schedule_source, helper: t.helper };
+    if (t.schedule_source === "own") changes.schedule = t.schedule;
+    if (pick.presets) { changes.presets = t.presets; changes.default = t.default; }
+    const names = [];
+    for (const id of pick.ids) {
+      const x = this._data.displays.find((y) => y.id === id);
+      if (!(await this._call({ type: "hapanel/config/thermostat", device_id: id, changes }))) return;
+      names.push(x?.area || x?.name || id);
+    }
+    pick.ids.clear();
+    this._msg = `Zeitplan übernommen: ${names.join(", ")}.`;
+    this._render();
   }
 
   async _saveThermostat(d) {
