@@ -1347,13 +1347,11 @@ async def test_gestures(hass: HomeAssistant, hass_ws_client) -> None:
     assert "from_left" in hass.states.get(swipe).attributes["event_types"]
 
 
-async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client, freezer) -> None:
+async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client) -> None:
     """Ab 0.51.0: HP-091 Einstellungen nur in der Seitenleiste (im Gerät ausgeblendet, schaltbar), HP-042 Hell/Dunkel
     automatisch nach Uhrzeit, HP-090 Schalter „Beim Einschalten zur Startseite“."""
     from homeassistant.helpers import entity_registry as er
 
-    freezer.move_to("2026-11-28 12:00:00+00:00")
-    await hass.config.async_set_time_zone("UTC")
     await _setup(hass)
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "2.02"})
@@ -1384,13 +1382,19 @@ async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client, freezer
     await ws.send_json({"id": 4, "type": "hapanel/config/on_device", "device_id": "az", "key": "header", "show": True})
     assert not (await ws.receive_json())["success"]
 
-    # HP-042: Modus „Automatisch“, Quelle Uhrzeit: 12:00 liegt zwischen hell (07:00) und dunkel (11:00 → dunkel)
+    # HP-042: Modus „Automatisch“, Quelle Uhrzeit: jetzt liegt zwischen „dunkel ab“ (vor 1 h) und „hell ab“ (in 1 h)
+    from datetime import timedelta
+
+    from homeassistant.util import dt as dt_util
+
+    now = dt_util.now()
+    dark, light = (now - timedelta(hours=1)).strftime("%H:%M"), (now + timedelta(hours=1)).strftime("%H:%M")
     from custom_components.hapanel.devices import get_hub
 
     hub = get_hub(hass)
     hub.devices["az"]["mode"] = "auto"
     await ws.send_json({"id": 5, "type": "hapanel/config/auto_mode", "device_id": "az",
-                        "changes": {"source": "times", "dark": "11:00", "light": "07:00"}})
+                        "changes": {"source": "times", "dark": dark, "light": light}})
     assert (await ws.receive_json())["result"]["auto_mode"]["source"] == "times"
     ev = (await device.receive_json())["event"]
     assert ev["type"] == "set_night" and ev["dark"] is True
