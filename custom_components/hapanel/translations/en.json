@@ -190,6 +190,22 @@
           }
         }
       }
+    },
+    "climate": {
+      "thermostat": {
+        "name": "Thermostat",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "comfort": "Comfort",
+              "eco": "Eco",
+              "sleep": "Night",
+              "schedule": "Schedule",
+              "manual": "Manual"
+            }
+          }
+        }
+      }
     }
   },
   "issues": {
@@ -376,6 +392,12 @@
     },
     "restart_failed": {
       "message": "Restart failed: {error}"
+    },
+    "thermostat_failed": {
+      "message": "Thermostat did not accept the change"
+    },
+    "invalid_schedule": {
+      "message": "Invalid schedule: {error}"
     }
   },
   "services": {

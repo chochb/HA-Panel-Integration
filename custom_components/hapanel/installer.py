@@ -134,6 +134,8 @@ START_RIGHTS: tuple[str, ...] = (
     f"appops set {PANEL_PACKAGE} SYSTEM_ALERT_WINDOW allow",
     # ab 0.32.0 (HP-047): App darf adb schalten (Settings.Global adb_enabled); App ab 1.54 fordert das Recht an
     f"pm grant {PANEL_PACKAGE} android.permission.WRITE_SECURE_SETTINGS",
+    # ab 0.45.0 (HP-083): BLE-Suche (Standort) für das Thermostat
+    f"pm grant {PANEL_PACKAGE} android.permission.ACCESS_FINE_LOCATION",
     f"dumpsys deviceidle whitelist +{PANEL_PACKAGE}",
     f"su 0 sh -c {shlex.quote(_APSC)}",
     # ab 0.35.0 (HP-038): Netzwerk-adb bleibt über Neustart auf 5555 (setzt sonst niemand; geht ohne

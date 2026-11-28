@@ -190,6 +190,22 @@
           }
         }
       }
+    },
+    "climate": {
+      "thermostat": {
+        "name": "Thermostat",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "comfort": "Komfort",
+              "eco": "Eco",
+              "sleep": "Nacht",
+              "schedule": "Zeitplan",
+              "manual": "Manuell"
+            }
+          }
+        }
+      }
     }
   },
   "issues": {
@@ -376,6 +392,12 @@
     },
     "restart_failed": {
       "message": "Neustart fehlgeschlagen: {error}"
+    },
+    "thermostat_failed": {
+      "message": "Das Thermostat hat die Änderung nicht übernommen"
+    },
+    "invalid_schedule": {
+      "message": "Ungültiger Zeitplan: {error}"
     }
   },
   "services": {

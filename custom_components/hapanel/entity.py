@@ -25,6 +25,11 @@ class DisplayEntity(Entity):
     # Funktion (providers.FUNCTIONS), zu der die Entität gehört; None = immer vorhanden (HP-036)
     _function: str | None = None
 
+    @property
+    def feature(self) -> str | None:
+        """Abwählbare Funktion (ab 0.45.0, HP-086): relay_1…, input_1, buttons, lux, proximity, temperature, humidity."""
+        return self._function if self._function in OPTIONAL else None
+
     def __init__(self, hub: DeviceHub, dev_id: str, key: str) -> None:
         self.hub = hub
         self.dev_id = dev_id
@@ -89,6 +94,22 @@ def hw_buttons(hub: DeviceHub, dev_id: str) -> list[str]:
 # ab 0.36.0 (HP-039/HP-040): Funktionen, deren Entitäten nur mit ausdrücklichem Anbieter HA Panel entstehen
 # (ältere Apps melden sie nicht; ohne Angaben würden sonst dauerhaft nicht verfügbare Entitäten angelegt)
 STRICT = frozenset({"lux", "proximity", "temperature", "humidity", "relay", "input"})
+# ab 0.45.0 (HP-086): in der Konfiguration abwählbare Funktionen (Relais/Eingänge einzeln, siehe feature)
+OPTIONAL = frozenset({"lux", "proximity", "temperature", "humidity"})
+
+
+def switched_off(hub: DeviceHub, dev_id: str, feature: str | None) -> bool:
+    """In der Konfiguration des Displays abgewählt (devices[dev_id]["off"], ab 0.45.0, HP-086)?"""
+    if not feature:
+        return False
+    if feature == "thermostat":  # climate.Thermostat ohne eingeschaltetes Thermostat
+        return True
+    dev = hub.devices.get(dev_id) or {}
+    # ab 0.45.0 (HP-083): das Relais des Thermostats schaltet das Display selbst, kein Schalter in HA
+    thermo = dev.get("thermostat") or {}
+    if thermo.get("enabled") and feature == f"relay_{int(thermo.get('relay') or 0) + 1}":
+        return True
+    return feature in (dev.get("off") or [])
 
 
 def provided(hub: DeviceHub, dev_id: str, function: str | None) -> bool:
@@ -124,7 +145,7 @@ async def async_setup_display_platform(
         reg = er.async_get(hass)
         for ent in factory(hub, dev_id):
             uid = ent.unique_id
-            if provided(hub, dev_id, ent._function):
+            if provided(hub, dev_id, ent._function) and not switched_off(hub, dev_id, ent.feature):
                 if uid not in added:
                     added.add(uid)
                     new.append(ent)

@@ -41,6 +41,10 @@ class Input(HwEntity, BinarySensorEntity):
     _function = "input"
     _attr_icon = "mdi:electric-switch"
 
+    @property
+    def feature(self) -> str:
+        return f"input_{self._index + 1}"
+
     def __init__(self, hub, dev_id: str, index: int) -> None:
         super().__init__(hub, dev_id, f"input_{index + 1}")
         self._index = index

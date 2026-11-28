@@ -35,6 +35,9 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """WS-Befehle und Aktionen einmalig registrieren."""
     websocket_api.async_register(hass)
+    from . import config_api
+
+    config_api.async_register(hass)
 
     async def _install(call: ServiceCall) -> ServiceResponse:
         """HA Panel auf einem Display per IP installieren bzw. aktualisieren (nur Admin)."""
@@ -115,6 +118,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await Store(hass, STORAGE_VERSION, OLD_BACKUPS_STORAGE_KEY).async_remove()
     await get_hub(hass).async_load()
     await icons.async_register(hass)
+    # ab 0.45.0 (HP-084): Seitenleiste „HA Panel“ (Konfiguration je Display), Zeitplan-Helfer der Thermostate (HP-083)
+    from . import config_api, thermostat as thermostat_mod
+
+    await config_api.async_register_panel(hass)
+    helper_watch = thermostat_mod.HelperWatch(hass, get_hub(hass))
+    helper_watch.sync()
+    entry.async_on_unload(async_dispatcher_connect(hass, f"{DOMAIN}_thermostat_config", helper_watch.sync))
+    entry.async_on_unload(helper_watch.stop)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     checker = get_checker(hass)
     checker.async_start()
@@ -215,4 +226,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Symbolskript, Entitäten und Prüfung entfernen."""
     get_checker(hass).async_stop()
     icons.async_unregister(hass)
+    from . import config_api
+
+    config_api.async_unregister_panel(hass)
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

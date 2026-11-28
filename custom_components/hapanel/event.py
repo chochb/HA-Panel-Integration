@@ -28,6 +28,11 @@ class Press(HwEntity, EventEntity):
     _attr_device_class = EventDeviceClass.BUTTON
     _attr_event_types = PRESS_TYPES
 
+    @property
+    def feature(self) -> str:
+        """input_1 gehört zum Eingang, Tasten/Ein-Aus zusammen zu „buttons“ (HP-086)."""
+        return self._source if self._source.startswith("input_") else "buttons"
+
     def __init__(self, hub, dev_id: str, source: str) -> None:
         super().__init__(hub, dev_id, f"press_{source}")
         self._source = source

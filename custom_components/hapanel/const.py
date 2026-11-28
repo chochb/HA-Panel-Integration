@@ -15,7 +15,7 @@ DATA_DEVICES = f"{DOMAIN}_devices"
 DEVICES_STORAGE_KEY = f"{DOMAIN}.devices"
 
 # Displays als HA-Geräte
-PLATFORMS = ["binary_sensor", "button", "event", "light", "number", "select", "sensor", "switch", "update"]
+PLATFORMS = ["binary_sensor", "button", "climate", "event", "light", "number", "select", "sensor", "switch", "update"]
 SIGNAL_NEW_DEVICE = f"{DOMAIN}_new_device"
 SIGNAL_DEVICE_UPDATE = f"{DOMAIN}_device_update"
 # ab 0.30.0: Anbieter je Funktion eines Displays geändert (Entitäten anlegen/entfernen, HP-036)
