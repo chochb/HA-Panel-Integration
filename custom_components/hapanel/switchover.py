@@ -1,0 +1,184 @@
+"""Umschalten zwischen HA Panel und der Shelly-App Stargate, Deinstallation, Werkseinstellung (ab 0.53.0, HP-088 Teil B).
+
+Nicht parallel: Es läuft immer eine App als Startbildschirm.
+- Zu Stargate: adb bleibt an (sonst käme man nicht zurück), Startbildschirm Stargate, HA Panel wird auf dem Display
+  deaktiviert (bleibt installiert), HA-Panel-Gerät in HA deaktiviert, Shelly-Eintrag aktiviert, übernommene
+  Entitäts-IDs (migrate.py, Feld „id_swap“) gehen an die Shelly-Entitäten zurück. Reparatur „läuft mit Shelly Stargate“
+  nennt Automationen usw., die HA-Panel-Entitäten ohne Shelly-Gegenstück nutzen.
+- Zu HA Panel: umgekehrt.
+- Deinstallieren: wie zu Stargate, dazu App entfernen und das Display aus HA Panel löschen.
+- Werkseinstellung: deinstallieren, dann Shelly-RPC Shelly.FactoryReset an Stargate (Display verliert WLAN usw.).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from typing import Any
+
+from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+from . import installer, migrate
+from .const import DOMAIN
+
+_LOGGER = logging.getLogger(__name__)
+
+STARGATE = "cloud.shelly.stargate"
+STARGATE_HOME = f"{STARGATE}/.activities.SplashActivity"
+PANEL = installer.PANEL_PACKAGE
+PANEL_HOME = f"{PANEL}/.MainActivity"
+ISSUE_PREFIX = "stargate_"
+
+
+def _ctx(hass: HomeAssistant, dev_id: str) -> tuple[Any, dict[str, Any], str, str]:
+    from .devices import display_name, get_hub
+
+    hub = get_hub(hass)
+    dev = hub.devices.get(dev_id)
+    if dev is None:
+        raise HomeAssistantError(f"Display {dev_id} unbekannt")
+    host = (dev.get("network") or {}).get("ip")
+    if not host:
+        raise HomeAssistantError("IP des Displays unbekannt")
+    return hub, dev, host, display_name(hass, dev_id, dev)
+
+
+async def _shell(hass: HomeAssistant, host: str, title: str, cmds: list[str]) -> None:
+    ch = await installer.async_channel(hass, host, title)
+    for cmd in cmds:
+        out = await ch.async_shell(cmd)
+        _LOGGER.debug("%s: %s → %s", title, cmd, (out or "").strip()[:200])
+
+
+def _swap(hass: HomeAssistant, dev: dict[str, Any], to_shelly: bool) -> None:
+    """Übernommene Entitäts-IDs tauschen: to_shelly → Shelly-Entitäten bekommen ihre IDs zurück, sonst HA Panel."""
+    reg = er.async_get(hass)
+    for old, panel_orig, shelly_new in dev.get("id_swap") or []:
+        if to_shelly and reg.async_get(old) and reg.async_get(old).platform == DOMAIN and not reg.async_get(panel_orig):
+            reg.async_update_entity(old, new_entity_id=panel_orig)
+            if reg.async_get(shelly_new) and not reg.async_get(old):
+                reg.async_update_entity(shelly_new, new_entity_id=old)
+        elif not to_shelly and reg.async_get(panel_orig) and not reg.async_get(shelly_new):
+            if reg.async_get(old):
+                reg.async_update_entity(old, new_entity_id=shelly_new)
+            if not reg.async_get(old):
+                reg.async_update_entity(panel_orig, new_entity_id=old)
+
+
+async def _shelly_entry(hass: HomeAssistant, dev: dict[str, Any], enable: bool) -> None:
+    from homeassistant.config_entries import ConfigEntryDisabler
+
+    pair = migrate.shelly_counterpart(hass, dev.get("network") or {})
+    if pair is None:
+        return
+    entry = pair[0]
+    if enable and entry.disabled_by:
+        await hass.config_entries.async_set_disabled_by(entry.entry_id, None)
+    elif not enable and not entry.disabled_by:
+        await hass.config_entries.async_set_disabled_by(entry.entry_id, ConfigEntryDisabler.USER)
+
+
+def _panel_device(hass: HomeAssistant, dev_id: str) -> dr.DeviceEntry | None:
+    return dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+
+
+def _issue(hass: HomeAssistant, dev_id: str, title: str) -> None:
+    """Hinweis: läuft mit Stargate; Nutzer von HA-Panel-Entitäten ohne Shelly-Gegenstück."""
+    device = _panel_device(hass, dev_id)
+    reg = er.async_get(hass)
+    swapped = set()
+    from .devices import get_hub
+
+    for old, panel_orig, _ in (get_hub(hass).devices.get(dev_id) or {}).get("id_swap") or []:
+        swapped |= {old, panel_orig}
+    ids = [e.entity_id for e in er.async_entries_for_device(reg, device.id, include_disabled_entities=True)
+           if e.entity_id not in swapped] if device else []
+    users = migrate.consumers(hass, ids)
+    ir.async_create_issue(
+        hass, DOMAIN, f"{ISSUE_PREFIX}{dev_id}", is_fixable=False, is_persistent=False, severity=ir.IssueSeverity.WARNING,
+        translation_key="stargate_active",
+        translation_placeholders={"display": title, "users": "\n".join(f"- {u}" for u in users) or "- (keine)"},
+    )
+
+
+async def async_to_stargate(hass: HomeAssistant, dev_id: str) -> None:
+    hub, dev, host, title = _ctx(hass, dev_id)
+    async with installer.adb_open(hass, dev_id, host):
+        await _shell(hass, host, title, [
+            "settings put global adb_enabled 1",
+            f"cmd package set-home-activity {STARGATE_HOME}",
+            f"pm enable {STARGATE}",
+            f"am force-stop {PANEL}",
+            f"pm disable-user --user 0 {PANEL}",
+            f"am start -n {STARGATE_HOME}",
+        ])
+    dev["app"] = "stargate"
+    hub._save()  # noqa: SLF001
+    _swap(hass, dev, to_shelly=True)
+    await _shelly_entry(hass, dev, enable=True)
+    if (device := _panel_device(hass, dev_id)) is not None and not device.disabled_by:
+        dr.async_get(hass).async_update_device(device.id, disabled_by=dr.DeviceEntryDisabler.USER)
+    _issue(hass, dev_id, title)
+
+
+async def async_to_hapanel(hass: HomeAssistant, dev_id: str) -> None:
+    hub, dev, host, title = _ctx(hass, dev_id)
+    await _shell(hass, host, title, [
+        f"pm enable {PANEL}",
+        f"cmd package set-home-activity {PANEL_HOME}",
+        f"am start -n {PANEL_HOME}",
+    ])
+    dev["app"] = "hapanel"
+    hub._save()  # noqa: SLF001
+    await _shelly_entry(hass, dev, enable=False)
+    if (device := _panel_device(hass, dev_id)) is not None and device.disabled_by:
+        dr.async_get(hass).async_update_device(device.id, disabled_by=None)
+    _swap(hass, dev, to_shelly=False)
+    ir.async_delete_issue(hass, DOMAIN, f"{ISSUE_PREFIX}{dev_id}")
+
+
+async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
+    hub, dev, host, title = _ctx(hass, dev_id)
+    async with installer.adb_open(hass, dev_id, host):
+        await _shell(hass, host, title, [
+            "settings put global adb_enabled 1",
+            f"pm enable {STARGATE}",
+            f"cmd package set-home-activity {STARGATE_HOME}",
+            f"am force-stop {PANEL}",
+            f"pm uninstall {PANEL}",
+            f"am start -n {STARGATE_HOME}",
+        ])
+    _swap(hass, dev, to_shelly=True)
+    await _shelly_entry(hass, dev, enable=True)
+    from . import login
+
+    login.remove(hass, hub.logins.pop(dev_id, None))
+    hub.devices.pop(dev_id, None)
+    hub.keys.pop(dev_id, None)
+    hub._save()  # noqa: SLF001
+    for domain, iid in list(ir.async_get(hass).issues):
+        if domain == DOMAIN and iid.endswith(dev_id):
+            ir.async_delete_issue(hass, DOMAIN, iid)
+    if (device := _panel_device(hass, dev_id)) is not None:
+        dr.async_get(hass).async_remove_device(device.id)
+
+
+async def async_factory_reset(hass: HomeAssistant, dev_id: str) -> None:
+    """Deinstallieren, dann Werkseinstellung über die Shelly-RPC von Stargate (wartet bis 90 s auf Stargate)."""
+    _, _, host, _ = _ctx(hass, dev_id)
+    await async_uninstall(hass, dev_id)
+    session = async_get_clientsession(hass)
+    last: Exception | None = None
+    for _ in range(18):
+        try:
+            async with session.post(f"http://{host}/rpc/Shelly.FactoryReset", json={}, timeout=5) as resp:
+                if resp.status == 200:
+                    return
+                last = HomeAssistantError(f"HTTP {resp.status}")
+        except Exception as err:  # noqa: BLE001 – Stargate startet noch
+            last = err
+        await asyncio.sleep(5)
+    raise HomeAssistantError(f"Werkseinstellung nicht ausgelöst: {last}")

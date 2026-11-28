@@ -411,6 +411,10 @@
           "missing": "Das Display ist nicht mehr in der Shelly-Integration."
         }
       }
+    },
+    "stargate_active": {
+      "title": "{display} läuft mit Shelly Stargate",
+      "description": "{display} wurde auf die Shelly-App Stargate umgeschaltet; HA Panel ist auf dem Display deaktiviert, das Gerät in HA ebenfalls. Zurück: Seitenleiste HA Panel › App › Zu HA Panel wechseln.\n\nDiese Automationen, Skripte und Helfer nutzen HA-Panel-Entitäten ohne Shelly-Gegenstück und funktionieren bis zum Zurückschalten nicht:\n{users}"
     }
   },
   "exceptions": {

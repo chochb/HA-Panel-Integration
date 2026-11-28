@@ -411,6 +411,10 @@
           "missing": "The display is no longer in the Shelly integration."
         }
       }
+    },
+    "stargate_active": {
+      "title": "{display} runs Shelly Stargate",
+      "description": "{display} was switched to the Shelly app Stargate; HA Panel is disabled on the display and its device in HA. Switch back: sidebar HA Panel › App › Switch to HA Panel.\n\nThese automations, scripts and helpers use HA Panel entities without a Shelly counterpart and will not work until you switch back:\n{users}"
     }
   },
   "exceptions": {
