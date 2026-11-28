@@ -1100,6 +1100,10 @@ async def test_notifications(hass: HomeAssistant, hass_ws_client) -> None:
     assert sync["event"] == {"type": "notify_sync", "notifications": [], "mute": 0}
     await hass.async_block_till_done()
     assert hass.services.has_service("notify", "hapanel_arbeitszimmer")
+    from homeassistant.helpers.service import async_get_all_descriptions
+
+    desc = (await async_get_all_descriptions(hass))["notify"]["hapanel_arbeitszimmer"]
+    assert set(desc["fields"]) == {"message", "title", "data"}
     await hass.services.async_call("notify", "hapanel_arbeitszimmer", {
         "title": "Tür", "message": "Klingel", "data": {"tag": "door", "actions": [{"action": "OPEN", "title": "Öffnen"}]}}, blocking=True)
     ev = (await device.receive_json())["event"]

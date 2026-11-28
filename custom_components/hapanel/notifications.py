@@ -27,6 +27,7 @@ from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers.service import async_set_service_schema
 from homeassistant.helpers.storage import Store
 from homeassistant.util import slugify
 
@@ -61,6 +62,21 @@ SERVICE_SCHEMA = vol.Schema(
     },
     extra=vol.ALLOW_EXTRA,
 )
+
+
+SERVICE_FIELDS = {
+    "message": {"name": "Text", "description": "Text der Mitteilung; Sonderwerte: clear_notification (mit data.tag), command_screen_on, command_screen_off.",
+                "required": True, "example": "Es hat geklingelt", "selector": {"text": {}}},
+    "title": {"name": "Titel", "description": "Überschrift.", "example": "Haustür", "selector": {"text": {}}},
+    "data": {
+        "name": "Daten",
+        "description": "Wie Companion App: tag, color, notification_icon, importance, sticky, timeout, actions (action/title/uri), "
+                       "live_update, progress, progress_max, chronometer, when, when_relative, tap_action, hold_action.",
+        "example": {"tag": "waschmaschine", "live_update": True, "progress": 40, "progress_max": 100,
+                    "notification_icon": "mdi:washing-machine", "color": "#ff9800"},
+        "selector": {"object": {}},
+    },
+}
 
 
 def service_name(name: str) -> str:
@@ -142,6 +158,12 @@ class Notifier:
             await self.async_send(dev_id, call.data["message"], call.data.get("title"), call.data.get("data"))
 
         self.hass.services.async_register(NOTIFY_DOMAIN, svc, _handle, schema=SERVICE_SCHEMA)
+        # ab 0.42.1: Felder für Entwicklerwerkzeuge/Automationen (dynamischer Dienst, kein services.yaml-Eintrag)
+        async_set_service_schema(self.hass, NOTIFY_DOMAIN, svc, {
+            "name": f"HA Panel: {name}",
+            "description": f"Mitteilung oder Live-Aktivität an {name} (Format wie notify.mobile_app_*).",
+            "fields": SERVICE_FIELDS,
+        })
 
     # --- Senden ------------------------------------------------------------------------------------------------
 
