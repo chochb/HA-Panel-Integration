@@ -223,6 +223,9 @@ class ZoomSelect(ScreenEntity, SelectEntity):
     def extra_state_attributes(self) -> dict | None:
         sysw = css_width(self._px(), self._screen.get("system_density"))
         return {
+            # ab 0.43.0 (HP-082): Werte der entfallenen Entität „Anzeigedichte“
+            "dpi": self._density_dpi(),
+            "systemdichte": self._screen.get("system_density"),
             "css_breite": css_width(self._px(), self._density_dpi()),
             "system_breite": sysw,
             "spalten": {o: sections_columns(sysw if o == "system" else int(o.split()[0])) for o in self.options},
