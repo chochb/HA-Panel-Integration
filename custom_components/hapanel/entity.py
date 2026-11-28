@@ -13,7 +13,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, SIGNAL_PROVIDERS
+from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, SIGNAL_PROVIDERS, model_name
 from .devices import DeviceHub, get_hub
 
 
@@ -39,7 +39,7 @@ class DisplayEntity(Entity):
         info: dict[str, Any] = {
             "identifiers": {(DOMAIN, dev_id)},
             "manufacturer": "HA Panel",
-            "model": dev.get("model"),
+            "model": model_name(dev.get("model")),
             "sw_version": dev.get("app_version"),
         }
         # Name nur beim ersten Anlegen setzen (ab 0.38.0): vorhandene Gerätenamen (früher vom ShellyElevate-Gerät

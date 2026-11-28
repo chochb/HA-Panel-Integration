@@ -24,3 +24,11 @@ SIGNAL_PROVIDERS = f"{DOMAIN}_providers"
 SIGNAL_HW_EVENT = f"{DOMAIN}_hw_event"
 SIGNAL_GESTURE = f"{DOMAIN}_gesture"  # ab 0.49.0 (HP-068)
 DATA_CHECKER = f"{DOMAIN}_checker"
+
+# ab 0.50.1: Android meldet als Modell die Codenamen der Shelly-Displays; im Geräteregister lesbar anzeigen
+MODEL_NAMES = {"Pegasus": "Wall Display X2", "Jenna": "Wall Display X2i", "Blake": "Wall Display XL"}
+
+
+def model_name(model: str | None) -> str | None:
+    """Lesbarer Modellname (Codename → Shelly-Bezeichnung), sonst unverändert."""
+    return MODEL_NAMES.get(model or "", model)

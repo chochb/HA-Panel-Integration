@@ -23,7 +23,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_GESTURE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE,
-                    SIGNAL_PROVIDERS, STORAGE_VERSION)
+                    SIGNAL_PROVIDERS, STORAGE_VERSION, model_name)
 
 _LOGGER = logging.getLogger(__name__)
 APP_PACKAGE = "io.github.chochb.hapanel"
@@ -301,7 +301,7 @@ class DeviceHub:
         self.devices[dev_id] = entry
         self.online[dev_id] = send
         self._save()
-        self._sync_sw_version(dev_id, entry.get("app_version"))
+        self._sync_sw_version(dev_id, entry.get("app_version"), entry.get("model"))
         if is_new:
             async_dispatcher_send(self.hass, SIGNAL_NEW_DEVICE, dev_id)
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
@@ -360,7 +360,7 @@ class DeviceHub:
         except Exception as err:  # noqa: BLE001 - z. B. DeviceConnectionCollisionError (MAC an anderem Gerät)
             _LOGGER.warning("MAC %s für %s nicht eintragbar: %s", mac, dev_id, err)
 
-    def _sync_sw_version(self, dev_id: str, version: str | None) -> None:
+    def _sync_sw_version(self, dev_id: str, version: str | None, model: str | None = None) -> None:
         """App-Version im Geräteregister nachziehen (ab 0.22.1): DeviceInfo greift nur beim Anlegen der Entitäten."""
         from homeassistant.helpers import device_registry as dr
 
@@ -372,8 +372,17 @@ class DeviceHub:
         ident = (DOMAIN, dev_id)
         device = next((d for e in self.hass.config_entries.async_entries(DOMAIN)
                        for d in dr.async_entries_for_config_entry(reg, e.entry_id) if ident in d.identifiers), None)
-        if device is not None and device.sw_version != version:
-            reg.async_update_device(device.id, sw_version=version)
+        if device is None:
+            return
+        changes: dict[str, str] = {}
+        if device.sw_version != version:
+            changes["sw_version"] = version
+        # ab 0.50.1: lesbarer Modellname (Pegasus → Wall Display X2 …)
+        name = model_name(model)
+        if name and device.model != name:
+            changes["model"] = name
+        if changes:
+            reg.async_update_device(device.id, **changes)
 
     async def _push_target(self, dev_id: str) -> None:
         """Display auf das Soll-Dashboard umstellen (es meldet sich danach neu an)."""
