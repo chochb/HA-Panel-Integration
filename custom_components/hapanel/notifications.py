@@ -71,7 +71,8 @@ SERVICE_FIELDS = {
     "data": {
         "name": "Daten",
         "description": "Wie Companion App: tag, color, notification_icon, importance, sticky, timeout, actions (action/title/uri), "
-                       "live_update, progress, progress_max, chronometer, when, when_relative, tap_action, hold_action.",
+                       "live_update, progress, progress_max, chronometer, when, when_relative, tap_action, hold_action, "
+                       "entity_id bzw. clickAction/uri „entityId:<id>“ (Tippen öffnet die Ansicht mit der Entität und Mehr-Infos).",
         "example": {"tag": "waschmaschine", "live_update": True, "progress": 40, "progress_max": 100,
                     "notification_icon": "mdi:washing-machine", "color": "#ff9800"},
         "selector": {"object": {}},
