@@ -195,6 +195,26 @@
             }
           }
         }
+      },
+      "swipe": {
+        "name": "Swipe",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "left_2": "Swipe left (2 fingers)",
+              "right_2": "Swipe right (2 fingers)",
+              "up_2": "Swipe up (2 fingers)",
+              "down_2": "Swipe down (2 fingers)",
+              "left_3": "Swipe left (3 fingers)",
+              "right_3": "Swipe right (3 fingers)",
+              "up_3": "Swipe up (3 fingers)",
+              "down_3": "Swipe down (3 fingers)"
+            }
+          }
+        }
+      },
+      "gesture": {
+        "name": "Gesture"
       }
     },
     "climate": {

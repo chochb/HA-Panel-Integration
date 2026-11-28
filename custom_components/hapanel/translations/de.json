@@ -195,6 +195,26 @@
             }
           }
         }
+      },
+      "swipe": {
+        "name": "Wischen",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "left_2": "Wischen nach links (2 Finger)",
+              "right_2": "Wischen nach rechts (2 Finger)",
+              "up_2": "Wischen nach oben (2 Finger)",
+              "down_2": "Wischen nach unten (2 Finger)",
+              "left_3": "Wischen nach links (3 Finger)",
+              "right_3": "Wischen nach rechts (3 Finger)",
+              "up_3": "Wischen nach oben (3 Finger)",
+              "down_3": "Wischen nach unten (3 Finger)"
+            }
+          }
+        }
+      },
+      "gesture": {
+        "name": "Geste"
       }
     },
     "climate": {

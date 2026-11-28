@@ -24,7 +24,7 @@ from .const import DOMAIN
 def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
-        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_settings, ws_device_notification,
+        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_settings, ws_device_notification,
         ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets,
     ):
         websocket_api.async_register_command(hass, handler)
@@ -220,6 +220,25 @@ def ws_device_event(hass: HomeAssistant, connection: websocket_api.ActiveConnect
     """Tastendruck am Display (ab App 1.57, HP-040): Taste 1–4, Ein/Aus, Eingang."""
     try:
         get_hub(hass).device_event(msg["device_id"], connection.user.id if connection.user else None, msg["source"], msg["press"])
+    except LookupError as err:
+        _device_error(connection, msg["id"], err)
+        return
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/gesture",
+        vol.Required("device_id"): str,
+        vol.Required("kind"): vol.In(["swipe", "combo"]),
+        vol.Required("gesture"): vol.All(str, vol.Length(min=1, max=64)),
+    }
+)
+@callback
+def ws_device_gesture(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Geste am Display (ab App 1.99, HP-068): Wischen mit 2–3 Fingern, gespeicherte Kombination."""
+    try:
+        get_hub(hass).device_gesture(msg["device_id"], connection.user.id if connection.user else None, msg["kind"], msg["gesture"])
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return

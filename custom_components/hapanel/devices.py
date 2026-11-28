@@ -22,7 +22,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .const import (DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE,
+from .const import (DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_GESTURE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE,
                     SIGNAL_PROVIDERS, STORAGE_VERSION)
 
 _LOGGER = logging.getLogger(__name__)
@@ -628,6 +628,13 @@ class DeviceHub:
         if dev is None or dev_id not in self.online or (dev.get("user_id") and user_id != dev.get("user_id")):
             raise DeviceError("device_unknown", "Unknown display")
         async_dispatcher_send(self.hass, SIGNAL_HW_EVENT, dev_id, source, press)
+
+    def device_gesture(self, dev_id: str, user_id: str | None, kind: str, gesture: str) -> None:
+        """Geste vom Display (ab 0.49.0, HP-068): Wischen mit mehreren Fingern oder gespeicherte Kombination."""
+        dev = self.devices.get(dev_id)
+        if dev is None or dev_id not in self.online or (dev.get("user_id") and user_id != dev.get("user_id")):
+            raise DeviceError("device_unknown", "Unknown display")
+        async_dispatcher_send(self.hass, SIGNAL_GESTURE, dev_id, kind, gesture)
 
     # --- adb am Display (ab 0.32.0, HP-047) ---
     # Die App schaltet adb (adb_enabled, Port bleibt 5555). Maßgeblich ist, ob Port 5555 lauscht.

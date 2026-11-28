@@ -22,4 +22,5 @@ SIGNAL_DEVICE_UPDATE = f"{DOMAIN}_device_update"
 SIGNAL_PROVIDERS = f"{DOMAIN}_providers"
 # ab 0.36.0: Tastendruck eines Displays (dev_id, Quelle, Druckart; HP-040)
 SIGNAL_HW_EVENT = f"{DOMAIN}_hw_event"
+SIGNAL_GESTURE = f"{DOMAIN}_gesture"  # ab 0.49.0 (HP-068)
 DATA_CHECKER = f"{DOMAIN}_checker"
