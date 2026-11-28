@@ -38,3 +38,7 @@ def test_switched_off():
     assert not switched_off(hub, "d", "relay_2")
     assert not switched_off(hub, "d", None)
     assert switched_off(hub, "d", "thermostat")
+
+
+def test_display_sensor_source():
+    assert thermostat.sensor_source(None, "display") == ("", "display")

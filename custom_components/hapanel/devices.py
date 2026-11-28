@@ -504,6 +504,11 @@ class DeviceHub:
         if "sensor" in changes:
             cfg["sensor"] = str(changes["sensor"] or "")
             cfg["mac"], cfg["kind"] = thermostat.sensor_source(self.hass, cfg["sensor"])
+            # eingebauter Sensor als Quelle: darf nicht abgewählt sein (HP-086)
+            if cfg["sensor"] == thermostat.DISPLAY_SENSOR and "temperature" in (dev.get("off") or []):
+                dev["off"] = [f for f in dev["off"] if f != "temperature"]
+                async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
+                self.push_features(dev_id)
         dev["thermostat"] = {k: v for k, v in cfg.items() if k != "entity_id"}
         self._save()
         if cfg["enabled"] != old_enabled or cfg["relay"] != old_relay:

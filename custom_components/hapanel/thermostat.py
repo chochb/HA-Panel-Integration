@@ -96,8 +96,14 @@ def helper_schedule(hass: HomeAssistant, entity_id: str, fallback: str = "comfor
     return out
 
 
+DISPLAY_SENSOR = "display"
+
+
 def sensor_source(hass: HomeAssistant, entity_id: str) -> tuple[str, str]:
-    """(MAC, Art) des Bluetooth-Geräts hinter einem Sensor: bthome/switchbot, sonst ("", "")."""
+    """(MAC, Art) des Bluetooth-Geräts hinter einem Sensor: bthome/switchbot, sonst ("", "").
+    ab 0.46.2: „display“ = eingebauter Temperatursensor des Displays (App ab 1.95)."""
+    if entity_id == DISPLAY_SENSOR:
+        return "", DISPLAY_SENSOR
     ent = er.async_get(hass).async_get(entity_id) if entity_id else None
     if ent is None or ent.platform not in ("bthome", "switchbot") or not ent.device_id:
         return "", ""

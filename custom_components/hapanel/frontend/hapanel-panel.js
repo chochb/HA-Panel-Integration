@@ -224,9 +224,9 @@ class HaPanelPanel extends HTMLElement {
     if (!d.relays) c.append(this._el("div", { class: "err" }, "Das Display meldet kein Relais."));
     c.append(this._el("div", { class: "row" }, this._el("label", {}, "Relais (Heizung)"),
       this._select(String(t.relay), Array.from({ length: Math.max(d.relays, 1) }, (_, i) => [String(i), `Relais ${i + 1}`]), (v) => set("relay", Number(v)))));
-    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Bluetooth-Sensor",
-      this._el("span", { class: "sec" }, "Temperatursensoren von BTHome- und SwitchBot-Geräten"))));
-    c.append(this._sensorPicker(t.sensor, (v) => set("sensor", v)));
+    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Temperatursensor",
+      this._el("span", { class: "sec" }, "Eingebauter Sensor des Displays oder BTHome-/SwitchBot-Gerät"))));
+    c.append(this._sensorPicker(d, t.sensor, (v) => set("sensor", v)));
     c.append(this._el("div", { class: "row" }, this._el("label", {}, "Schaltschwelle ± °C"),
       this._el("input", { type: "number", step: "0.1", min: "0.1", max: "2", value: t.hysteresis, onchange: (ev) => set("hysteresis", Number(ev.target.value)) })));
     c.append(this._el("h3", {}, "Voreinstellungen"));
@@ -258,17 +258,21 @@ class HaPanelPanel extends HTMLElement {
   _sensorItem(sn, onclick, selected) {
     const sub = [sn.area, sn.device].filter(Boolean).join(" ▸ ");
     return this._el("div", { class: `pick-item${selected ? " sel" : ""}`, onclick },
-      this._el("span", { class: "pick-icon" }, "🌡"),
+      this._el("span", { class: "pick-icon" }, sn.kind === "display" ? "▣" : "🌡"),
       this._el("div", { class: "pick-text" },
         this._el("div", {}, sn.entity_name || sn.name),
         sub ? this._el("div", { class: "pick-sec" }, sub) : null,
-        this._el("div", { class: "pick-id" }, sn.entity_id)),
+        this._el("div", { class: "pick-id" }, sn.kind === "display" ? (sn.note || "misst im Gehäuse, kann durch die Eigenwärme höher liegen") : sn.entity_id)),
       this._el("div", { class: "pick-meta" }, this._el("div", {}, sn.state || ""),
-        this._el("div", { class: "pick-sec" }, `${sn.kind === "bthome" ? "BTHome" : "SwitchBot"} ${sn.mac || ""}`)));
+        this._el("div", { class: "pick-sec" }, sn.kind === "display" ? "im Display" : `${sn.kind === "bthome" ? "BTHome" : "SwitchBot"} ${sn.mac || ""}`)));
   }
 
-  _sensorPicker(value, onpick) {
-    const sensors = this._data.sensors;
+  _sensorPicker(d, value, onpick) {
+    // ab 0.46.2: eingebauter Sensor („display“), wenn das Display einen meldet (App ab 1.95)
+    const own = d.features.includes("temperature") ? [{ entity_id: "display", kind: "display", entity_name: "Eingebauter Temperatursensor",
+      name: "Eingebauter Temperatursensor", area: d.area || "", device: d.name, mac: "", state: "",
+      note: d.off.includes("temperature") ? "wird beim Speichern wieder eingeschaltet" : "" }] : [];
+    const sensors = [...own, ...this._data.sensors];
     const cur = sensors.find((x) => x.entity_id === value);
     const box = this._el("div", { class: "pick" });
     if (!this._pickOpen) {
@@ -297,8 +301,8 @@ class HaPanelPanel extends HTMLElement {
 
   _guide(d) {
     return this._el("div", { class: "muted guide" }, "Einrichtung:", this._el("ol", {},
-      this._el("li", {}, "Bluetooth-Sensor (BTHome, z. B. Shelly BLU H&T, oder SwitchBot Meter) in HA einbinden. Verschlüsselte BTHome-Sensoren gehen noch nicht."),
-      this._el("li", {}, "Sensor unten wählen. Das Display liest ihn selbst über Bluetooth, ohne Kopplung; bis zum ersten Funkwert nimmt es den Wert aus HA."),
+      this._el("li", {}, "Sensor wählen: den eingebauten des Displays oder einen Bluetooth-Sensor (BTHome, z. B. Shelly BLU H&T, oder SwitchBot Meter), der in HA eingebunden ist. Verschlüsselte BTHome-Sensoren gehen noch nicht."),
+      this._el("li", {}, "Einen Bluetooth-Sensor liest das Display selbst, ohne Kopplung; bis zum ersten Funkwert nimmt es den Wert aus HA."),
       this._el("li", {}, "Relais wählen, an dem die Heizung hängt. Der Schalter dieses Relais verschwindet aus HA, das Display schaltet es selbst."),
       this._el("li", {}, "Voreinstellungen und Zeitplan pflegen (oder einen Zeitplan-Helfer wählen), einschalten, Speichern."),
       this._el("li", {}, "HA legt climate.…_thermostat an. Eine bisherige Regelung für dieses Relais (z. B. Generic Thermostat) danach abschalten."),
