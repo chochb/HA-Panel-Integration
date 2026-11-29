@@ -9,6 +9,7 @@ Das Panel (frontend/hapanel-panel.js) spricht über diese WebSocket-Befehle (nur
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +23,7 @@ from .const import DOMAIN, STATIC_URL
 from .devices import DeviceError, display_name, get_hub
 
 PANEL_URL = "hapanel"
+_VERSION = json.loads((Path(__file__).parent / "manifest.json").read_text(encoding="utf-8")).get("version")
 PANEL_JS = "hapanel-panel.js"
 
 
@@ -135,6 +137,8 @@ async def ws_config_list(hass: HomeAssistant, connection: websocket_api.ActiveCo
         "displays": [_display(hass, hub, d) for d in hub.devices],
         "sensors": thermostat.candidates(hass),
         "helpers": [{"entity_id": h, "name": (hass.states.get(h).attributes.get("friendly_name") or h)} for h in helpers],
+        # ab 0.53.5: Version der Integration (Badge in der Seitenleiste)
+        "version": _VERSION,
     })
 
 

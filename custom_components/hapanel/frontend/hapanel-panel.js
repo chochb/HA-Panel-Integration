@@ -414,6 +414,7 @@ class HaPanelPanel extends HTMLElement {
     const box = this._el("div", { class: "badges" });
     box.append(this._el("div", { class: `badge${d.online ? "" : " bad"}` }, this._el("span", { class: "k" }, d.name || "Display"), d.online ? "verbunden" : "getrennt"));
     if (d.app_version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "App"), d.app_version));
+    if (this._data?.version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "Integration"), this._data.version));
     for (const [k, l] of DIAGNOSE.slice(1)) {
       const st = this._st(d, k);
       if (st && !["unavailable", "unknown"].includes(st.state)) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, l), this._fmt(st)));
