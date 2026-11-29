@@ -113,7 +113,7 @@ class DeviceHub:
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "density", "screen", "adb_wanted")
+                    "density", "screen", "adb_wanted", "order")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
