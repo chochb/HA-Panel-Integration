@@ -13,7 +13,8 @@
 
 HA Panel ersetzt auf einem Shelly Wall Display die Shelly-App durch eine Android-App, die dein
 Lovelace-Dashboard **nativ** zeichnet: kein WebView, kein Browser, keine Kiosk-Tricks. Sie startet schnell,
-scrollt auch auf dem kleinen X2 flüssig und läuft wochenlang durch. Dieses Repository enthält die
+scrollt auch auf dem kleinen X2 flüssig und läuft wochenlang durch. (Die Shelly-App zeigt HA in einem WebView; die HA Companion App lässt sich auf X2i und
+XL installieren, ist dort aber ziemlich träge.) Dieses Repository enthält die
 Home-Assistant-Integration (`hapanel`), die die App installiert, einrichtet und verbindet; die App selbst liegt
 in [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 
@@ -53,11 +54,22 @@ Entitäten zurück. adb dient nur zum Installieren und Aktualisieren und ist son
 - Abschnitts- und Masonry-Ansichten, Unteransichten, Badges, Überschriften, bedingte Karten und Sichtbarkeitsregeln.
 - Eingebaute Karten: Kachel (mit Features), Entitäten, Schaltfläche, Glance, Anzeige, Sensor, Licht, Thermostat,
   Luftbefeuchter, Wettervorhersage, Kalender, To-do, Karte, Logbuch, Mediensteuerung, Bildkarten,
-  Bildelemente, Statistik und Verlaufsgrafiken, Alarmanlage, Pflanzenstatus, Bereich, Zuhause-Übersicht und die
-  Energie-Karten (Verteilung, Sankey, Grafiken, Anzeigen).
-- Tippen, Halten und Doppeltippen wie in HA, samt Detaildialogen.
+  Bildelemente, **Kamera live** (HLS), Statistik und Verlaufsgrafiken, Alarmanlage, Pflanzenstatus, Bereich,
+  Zuhause-Übersicht und die Energie-Karten (Verteilung, Sankey, Grafiken, Anzeigen).
+- Tippen, Halten und Doppeltippen wie in HA, samt Detaildialogen (Unterblatt, auf dem XL quer als mittiger
+  Dialog; nach unten ziehen schließt).
+- **Wischen zwischen Ansichten:** Die Seite folgt dem Finger, die Nachbarseite liegt schon bereit, und oben
+  zeigt eine Notch Symbol und Titel der Zielseite.
 - Dein HA-Theme mit Schriften und Farben; Hell/Dunkel von Hand, nach Sonnenstand oder Uhrzeit.
 - Eigene Symbolsätze (`ios:`, `phu:` …) löst Home Assistant auf und gibt sie an die App.
+
+### <img src="docs/images/icons/zoom.svg" width="28" align="top" alt=""> Zoom, Titelleiste und Startseite
+
+- **Zoom** in 5-%-Stufen bezogen auf die Systemdichte, damit dasselbe Dashboard auf das kleine X2 und das XL
+  passt (X2/X2i bis 170 %). Einstellbar in HA (`select.…_zoom`) oder am Display.
+- Titelleiste mit den Ansichts-Reitern ein oder aus.
+- **Startseite:** War der Bildschirm 10 s aus, springt das Display auf eine gewählte Ansicht zurück und schließt
+  offene Dialoge; es wacht also immer auf derselben Seite auf.
 
 ### <img src="docs/images/icons/cards.svg" width="28" align="top" alt=""> Beliebte Custom Cards
 
@@ -73,16 +85,40 @@ am Dashboard und wenn sich eine neue App-Version meldet. Nicht unterstützte Kar
 
 ### <img src="docs/images/icons/device.svg" width="28" align="top" alt=""> Das Display als Home-Assistant-Gerät
 
-- **Bildschirm:** an/aus, Helligkeit, automatische Helligkeit mit Lux-Schwellen, Wecken per Annäherung oder
-  Berührung, Ruhezeit, Zoom/Dichte, Titelleiste, App neu starten, Neustart.
-- **Sensoren:** Licht, Annäherung, Temperatur, Feuchte, Eingänge, Relais, RAM, CPU, Verbindung.
+- **Bildschirm:** an/aus, Helligkeit, automatische Helligkeit mit Lux-Schwellen und Mindesthelligkeit, Wecken
+  per Annäherung oder Berührung, Ruhezeit, Bildschirmzustand `off` / `saver` / `on`.
+- **Darstellung:** Dashboard, Theme, Hell/Dunkel, Zoom, Titelleiste, Startseite.
+- **Wartung:** App-Update, App neu starten, Display neu starten, offene Befunde der Dashboard-Prüfung.
+- **Sensoren:** Licht, Annäherung, Temperatur, Feuchte, Eingänge, Relais, RAM, CPU, Systemlast, Verbindung,
+  Anzahl offener Mitteilungen.
+- **Nicht benötigte Funktionen abwählbar** je Display (Relais, Eingänge, Tasten, Sensoren); ihre Entitäten
+  verschwinden, das Display liest sie nicht mehr.
 - **Entitäts-IDs nach Shelly-Schema** (`<raum>_shelly_wall_display_<modell>_<attribut>`); die Reparatur
   *Wechsel von Shelly abschließen* übernimmt die bisherigen IDs, deine Automationen laufen weiter.
 
+### <img src="docs/images/icons/settings.svg" width="28" align="top" alt=""> Einstellungen am Display
+
+Von der ersten Ansicht nach rechts wischen (oder auf den Zahnrad-Reiter tippen) öffnet die
+**Einstellungsseite am Display**, im Theme deines Dashboards:
+
+- **Bildschirm:** Helligkeit, Automatik, Bildschirmschoner, Wecken.
+- **Darstellung:** Modus, Theme, Zoom, Titelleiste.
+- **Thermostat:** Voreinstellungen, Zeitplan, Sensor.
+- **Mitteilungen:** Liste offener Mitteilungen, Stumm, Ton, Position und Wischrichtungen, Leuchtbalken.
+- **Gesten:** eigene Gesten aufnehmen und belegen.
+- **System:** Verbindung und HA-Adresse, Update, App-Neustart, Zwischenspeicher leeren, Zoom/Theme zurücksetzen,
+  adb, Protokoll.
+
+Sie funktioniert auch ohne HA und vor der Einrichtung; Änderungen ohne Verbindung gehen bei der nächsten
+Anmeldung an die Integration.
+
 ### <img src="docs/images/icons/gesture.svg" width="28" align="top" alt=""> Tasten, Wischen und Gesten
 
-Hardware-Tasten, Wischen vom Rand, Tippen und Mehrfinger-Gesten kommen als **Ereignis-Entitäten** an, bereit für
-Automationen (z. B. nach oben wischen = alle Lichter aus).
+- Hardware-Tasten, Wischen vom Rand, Tippen (doppelt, dreifach, lang) und Wischen mit 2–3 Fingern kommen als
+  **Ereignis-Entitäten** an, bereit für Automationen (z. B. mit zwei Fingern nach oben wischen = alle Lichter aus).
+- **Eigene Gesten** am Display aufnehmen (Tippen, Halten, Wischen, auch mit mehreren Fingern) und mit einer
+  Systemfunktion belegen (App-Neustart, Einstellungen, Startseite, neu verbinden) oder als Ereignis an HA
+  schicken. Werkseinstellung: 5 × tippen, dann nach unten wischen = App-Neustart. Mehr: [Wiki › Display settings](docs/wiki/Display-Settings.md).
 
 ### <img src="docs/images/icons/screensaver.svg" width="28" align="top" alt=""> Bildschirmschoner
 
@@ -91,17 +127,19 @@ Automationen (z. B. nach oben wischen = alle Lichter aus).
 Startet nach einer Zeit ohne Berührung und kann den Bildschirm danach ausschalten. Drei Arten:
 **Uhr** (digital oder analog, mit Datum, Wetter, Kalender, To-dos, Sensorwerten und laufender Wiedergabe),
 **Fotos** (HA-Medienordner, Bild-URLs, Kameras, Zufalls- oder Wetterfotos mit Überblenden, immer mit Uhr)
-oder **eine Seite deines Dashboards**. Tippen auf Wetter oder Wiedergabe öffnet die Details. Die Auswahl-Entität
-`screen_state` (`off` / `saver` / `on`) steuert ihn aus Automationen.
+oder **eine Seite deines Dashboards**. Mediaplayer erscheinen nur, solange etwas läuft (Titel, Künstler,
+optional Cover). Tippen auf Wetter oder Wiedergabe öffnet die Details. Die Auswahl-Entität `screen_state`
+(`off` / `saver` / `on`) steuert ihn aus Automationen.
 
 ### <img src="docs/images/icons/thermostat.svg" width="28" align="top" alt=""> Thermostat im Display
 
 ![Thermostat: Das Display liest einen Bluetooth-Sensor und schaltet sein Relais selbst; Home Assistant konfiguriert](docs/images/thermostat.svg)
 
-Das Display liest einen **Bluetooth-Sensor** (BTHome oder SwitchBot) direkt und schaltet sein Relais nach
-**Zeitplan und Voreinstellungen** (Komfort, Eco, Nacht, Abwesend) mit Hysterese. Home Assistant stellt ein und
-zeigt es als `climate`-Entität, das Display regelt aber weiter, wenn HA oder WLAN ausfallen. Reparaturen warnen,
-wenn der Sensor schweigt oder in einem anderen Raum liegt.
+Das Display liest einen **Bluetooth-Sensor** (BTHome oder SwitchBot) oder seinen eigenen Temperatursensor (X2)
+und schaltet sein Relais nach **Zeitplan und Voreinstellungen** (Komfort, Eco, Nacht, Abwesend) mit Hysterese.
+Home Assistant stellt ein und zeigt es als `climate`-Entität, das Display regelt aber weiter, wenn HA oder WLAN
+ausfallen: nach einer Minute ohne HA auf Wunsch im **eigenständigen Modus** nur mit Thermostat-Ansicht und
+Einstellungen. Reparaturen warnen, wenn der Sensor schweigt oder in einem anderen Raum liegt.
 
 ### <img src="docs/images/icons/voice.svg" width="28" align="top" alt=""> Sprachassistent
 
@@ -109,21 +147,31 @@ Aktivwort im Display selbst (Okay Nabu, Hey Jarvis, Alexa, Hey Mycroft; Empfindl
 streamt das Display an deine **Assist-Pipeline** und spielt die Antwort ab. Es ist ein normaler
 `assist_satellite`, Ansagen und *Gespräch starten* gehen also auch.
 
-### <img src="docs/images/icons/notify.svg" width="28" align="top" alt=""> Mitteilungen
+### <img src="docs/images/icons/notify.svg" width="28" align="top" alt=""> Mitteilungen und Live-Aktivitäten
 
-`notify.hapanel_<display>` versteht das **Format der Companion App**: Titel, Text, Bild, Aktionen, dauerhaft,
-Wichtigkeit, Farbe, Live-Aktivitäten mit Fortschritt und Stoppuhr, `clear_notification` und
-`command_screen_on/off`. Ist ein Display offline, werden Mitteilungen gesammelt und nachgeliefert.
+`notify.hapanel_<display>` versteht das **Format der Companion App**: Titel, Text, Symbol, Farbe, Bild,
+Aktionen, dauerhaft, Wichtigkeit, `clear_notification` und `command_screen_on/off`. Ist ein Display offline,
+werden Mitteilungen gesammelt und nachgeliefert.
+
+- **Banner** oben im Theme; mehrere offene stapeln sich wie bei iOS, Tippen klappt die Liste auf.
+- **Live-Aktivitäten** (`live_update`) als Leiste mit **Fortschritt und Countdown**; solange sie laufen,
+  erinnert ein **Leuchtbalken** am oberen Rand (Pulsieren, Leuchten, Linie oder aus).
+- Halb nach links wischen zeigt **Stumm / Löschen**, ganz nach links löscht. Halten schaltet **stumm**: diese,
+  alle laufenden oder alle für 15 Min, 1 Std, 4 Std oder bis 7 Uhr.
+- **Tipp- und Halte-Aktionen** wie im Dashboard (Navigieren, Details, Umschalten, Aktion, URL); eine Mitteilung
+  mit `entity_id` öffnet die Ansicht, auf der die Entität steht.
+- Ton aus / nur wichtige / immer; Position oben / Mitte / unten; Wecken und Anzeigedauer. Mehr: [Wiki › Notifications](docs/wiki/Notifications.md).
 
 ### <img src="docs/images/icons/bluetooth.svg" width="28" align="top" alt=""> Bluetooth-Proxy
 
-Jedes Display kann als Bluetooth-Proxy für Home Assistant dienen: mehr Reichweite für BLE-Sensoren in jedem Raum.
+Jedes Display kann als Bluetooth-Proxy für Home Assistant dienen (es erscheint als ESPHome-Gerät): mehr
+Reichweite für BLE-Sensoren in jedem Raum.
 
 ### <img src="docs/images/icons/update.svg" width="28" align="top" alt=""> Updates aus Home Assistant
 
-Neue App-Versionen erscheinen als **Update-Entitäten** mit Änderungen und Fortschritt. Die Integration prüft die
-SHA-256, wählt die kleinere APK für den Prozessor des Displays, behält die Vorversion für den Rückweg und braucht
-keinen Rechner.
+Neue App-Versionen erscheinen als **Update-Entitäten** mit Änderungen und **Fortschritt in %**. Die Integration
+prüft die SHA-256, wählt die kleinere APK für den Prozessor des Displays, behält die Vorversion für den Rückweg
+und braucht keinen Rechner. Auch die Einstellungsseite am Display zeigt die angebotene Version und ihre Änderungen.
 
 ### <img src="docs/images/icons/check.svg" width="28" align="top" alt=""> Selbstheilung
 
@@ -133,7 +181,8 @@ Neuverbinden und adb nach 30 Minuten ohne HA wieder aus.
 ### <img src="docs/images/icons/help.svg" width="28" align="top" alt=""> Alles an einem Ort
 
 Die Seitenleisten-Seite **HA Panel** enthält alle Einstellungen je Display: Anzeige, Bildschirm, Schoner,
-Wartung, Thermostat, Sprache, Funktionen und den Bereich *Erweitert*. Das **?** oben rechts öffnet diese Doku.
+Wartung, Thermostat, Sprache, Funktionen und den Bereich *Erweitert*. Die Reiter der Displays lassen sich per
+Ziehen sortieren. Das **?** oben rechts öffnet diese Doku.
 
 ## Installation
 

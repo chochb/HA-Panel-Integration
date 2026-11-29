@@ -13,6 +13,8 @@ Start with the README ([English](https://github.com/chochb/HA-Panel-Integration/
 
 - [Installation](Installation) – Marketplace/HACS, app source, adb, setting up a display
 - [Security](Security) – HA user, display key, adb
+- [Display settings, zoom, gestures](Display-Settings) – settings page on the display, zoom, title bar, start page, swipes and gestures
+- [Notifications](Notifications) – notify service, live activities, mute, actions
 - [Screensaver](Screensaver) – clock, photos, weather, dashboard page
 - [Stargate and uninstall](Stargate-and-Uninstall) – switch back to the Shelly app, uninstall, factory reset
 - [Troubleshooting](Troubleshooting)
