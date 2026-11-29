@@ -68,8 +68,8 @@ class _OwnAdb:
     async def async_shell(self, cmd: str) -> str:
         return await adb_mod.async_shell(self.hass, self.host, cmd)
 
-    async def async_install_apk(self, apk: bytes) -> None:
-        await adb_mod.async_install_apk(self.hass, self.host, apk)
+    async def async_install_apk(self, apk: bytes, progress: Any = None) -> None:
+        await adb_mod.async_install_apk(self.hass, self.host, apk, progress)
 
 
 @asynccontextmanager
@@ -163,6 +163,26 @@ async def _async_start_rights(adb: Any) -> None:
             _LOGGER.debug("Startrecht nicht gesetzt: %s", cmd.split(" ")[0], exc_info=True)
 
 
+async def _async_abi_apk(hass: HomeAssistant, adb: Any, info: dict[str, Any]) -> bytes | None:
+    from . import dist
+
+    digests = dist.abis(info)
+    if not digests:
+        return None
+    try:
+        abi = (await adb.async_shell("getprop ro.product.cpu.abi") or "").strip()
+    except Exception:  # noqa: BLE001
+        return None
+    if abi not in digests:
+        return None
+    path = apk_path(hass, dist.abi_apk(abi))
+    data = await hass.async_add_executor_job(lambda: path.read_bytes() if path.is_file() else None)
+    if not data or hashlib.sha256(data).hexdigest() != digests[abi]:
+        return None
+    _LOGGER.debug("APK für %s: %s (%d MB)", abi, path.name, len(data) // 1_000_000)
+    return data
+
+
 async def _async_installed_version(adb: Any) -> str | None:
     """versionName der installierten App laut Paketverwaltung (None, wenn nicht lesbar)."""
     try:
@@ -173,7 +193,8 @@ async def _async_installed_version(adb: Any) -> str | None:
 
 
 async def async_install(hass: HomeAssistant, host: str, dashboard: str | None, update_only: bool = False,
-                        apk_name: str = APK_NAME, info_name: str = INFO_NAME, title: str | None = None) -> dict[str, Any]:
+                        apk_name: str = APK_NAME, info_name: str = INFO_NAME, title: str | None = None,
+                        progress: Any = None) -> dict[str, Any]:
     """Installieren bzw. nur aktualisieren; host = IP des Displays."""
     from .devices import get_hub
 
@@ -187,8 +208,11 @@ async def async_install(hass: HomeAssistant, host: str, dashboard: str | None, u
     info = await async_apk_info(hass, info_name)
     if info and info.get("sha256") and hashlib.sha256(apk).hexdigest() != str(info["sha256"]).lower():
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_apk_mismatch")
+    # ab 0.56.4: kleinere APK für die Architektur des Displays (X2: nur 32 bit), wenn bereitgestellt und unverändert
+    if apk_name == APK_NAME and info:
+        apk = await _async_abi_apk(hass, adb, info) or apk
     try:
-        await adb.async_install_apk(apk)
+        await adb.async_install_apk(apk, progress)
     except Exception as err:  # noqa: BLE001 – Fehlertext von adb weitergeben
         # ab 0.43.1: ist die Zielversion trotz Fehler schon installiert, gilt die Installation als erfolgt
         if info and info.get("version") and await _async_installed_version(adb) == str(info["version"]):

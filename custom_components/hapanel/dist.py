@@ -34,6 +34,21 @@ PREV_APK = "hapanel-prev.apk"
 PREV_INFO = "hapanel-prev.json"
 MAX_APK = 200 * 1024 * 1024
 _LOCK = asyncio.Lock()
+# ab 0.56.4: kleinere APK je Prozessorarchitektur (Feld „abis“ in hapanel.json: {abi: sha256}); Datei hapanel-<abi>.apk.
+# Nur für die aktuelle Version; Rückweg und Displays ohne passende Datei nehmen die universelle hapanel.apk.
+ABI_RE = re.compile(r"[a-z0-9_-]{2,20}")
+
+
+def abi_apk(abi: str) -> str:
+    return f"hapanel-{abi}.apk"
+
+
+def abis(info: dict[str, Any] | None) -> dict[str, str]:
+    raw = (info or {}).get("abis")
+    if not isinstance(raw, dict):
+        return {}
+    return {a: h.lower() for a, h in raw.items() if isinstance(a, str) and ABI_RE.fullmatch(a)
+            and isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h.lower())}
 
 
 class FetchError(Exception):
@@ -46,8 +61,17 @@ def _valid(info: Any) -> bool:
             and isinstance(info.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", info["sha256"].lower()) is not None)
 
 
-def _store(directory: Path, apk: bytes, info: dict[str, Any], keep_prev: bool) -> None:
+def _store(directory: Path, apk: bytes, info: dict[str, Any], keep_prev: bool,
+           extra: dict[str, bytes] | None = None) -> None:
     directory.mkdir(parents=True, exist_ok=True)
+    # APKs je Architektur der bisherigen Version entfernen, neue ablegen (vor hapanel.json, die sie nennt)
+    for old in directory.glob("hapanel-*.apk"):
+        if old.name != PREV_APK and old.name not in (extra or {}):
+            old.unlink(missing_ok=True)
+    for name, data in (extra or {}).items():
+        tmp = directory / (name + ".tmp")
+        tmp.write_bytes(data)
+        tmp.replace(directory / name)
     apk_p, info_p = directory / installer.APK_NAME, directory / installer.INFO_NAME
     if keep_prev and apk_p.is_file() and info_p.is_file():
         apk_p.replace(directory / PREV_APK)
@@ -92,9 +116,22 @@ async def async_fetch(hass: HomeAssistant, source: str) -> dict[str, Any]:
             raise FetchError(f"{installer.APK_NAME}: {err or type(err).__name__}") from err
         if hashlib.sha256(apk).hexdigest() != info["sha256"].lower():
             raise FetchError(f"{installer.APK_NAME}: Prüfsumme passt nicht")
+        extra: dict[str, bytes] = {}
+        for abi, digest in abis(info).items():
+            name = abi_apk(abi)
+            try:
+                async with session.get(f"{base}/{name}", timeout=300) as r:
+                    if r.status != 200:
+                        raise FetchError(f"{name}: HTTP {r.status}")
+                    data = await r.read()
+            except (aiohttp.ClientError, OSError, asyncio.TimeoutError) as err:
+                raise FetchError(f"{name}: {err or type(err).__name__}") from err
+            if len(data) > MAX_APK or hashlib.sha256(data).hexdigest() != digest:
+                raise FetchError(f"{name}: Prüfsumme passt nicht")
+            extra[name] = data
         # Vorversion nur bei anderer Version behalten (ein Neubau derselben Version ersetzt nur)
         keep_prev = local.get("version_code") not in (None, info["version_code"])
         directory = installer.apk_path(hass).parent
-        await hass.async_add_executor_job(_store, directory, apk, info, keep_prev)
+        await hass.async_add_executor_job(_store, directory, apk, info, keep_prev, extra)
         _LOGGER.info("HA Panel %s bereitgestellt (Quelle %s)", info["version"], base)
         return {"status": "updated", "version": info["version"], "previous": local.get("version")}

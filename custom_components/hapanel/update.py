@@ -23,6 +23,8 @@ from .const import DOMAIN
 from .entity import DisplayEntity, async_setup_display_platform
 
 SCAN_INTERVAL = timedelta(minutes=5)
+SLOW_MODEL = "Pegasus"
+SLOW_HINT = "Hinweis: Das Wall Display X2 installiert langsamer (WLAN), rechne mit 2–5 Minuten."
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
@@ -35,8 +37,12 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
     _attr_should_poll = True
     _attr_entity_category = EntityCategory.CONFIG
     # ab 0.27.0: Änderungstext und Rückweg auf die Vorversion (update.install mit version, HP-003)
-    _attr_supported_features = UpdateEntityFeature.INSTALL | UpdateEntityFeature.RELEASE_NOTES | UpdateEntityFeature.SPECIFIC_VERSION
+    # ab 0.56.4: Fortschritt (Übertragung 0–90 %, Installation am Display bis 100 %)
+    _attr_supported_features = (UpdateEntityFeature.INSTALL | UpdateEntityFeature.RELEASE_NOTES
+                                | UpdateEntityFeature.SPECIFIC_VERSION | UpdateEntityFeature.PROGRESS)
     _attr_title = "HA Panel"
+    _attr_in_progress = False
+    _attr_update_percentage = None
 
     def __init__(self, hub, dev_id: str) -> None:
         super().__init__(hub, dev_id, "app_update")
@@ -54,7 +60,11 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
     @property
     def release_summary(self) -> str | None:
         text = (self._info or {}).get("summary")
-        return text[:255] if isinstance(text, str) and text else None
+        text = text if isinstance(text, str) and text else ""
+        # ab 0.56.4: Wall Display X2 (Pegasus) überträgt per WLAN deutlich langsamer (30–150 KB/s)
+        if self.dev.get("model") == SLOW_MODEL:
+            text = f"{SLOW_HINT} {text}".strip()
+        return text[:255] or None
 
     async def async_release_notes(self) -> str | None:
         notes = (self._info or {}).get("notes")
@@ -88,8 +98,22 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
                                              v for v in (self.latest_version, (prev or {}).get("version")) if v)})
             names.update(apk_name=dist.PREV_APK, info_name=dist.PREV_INFO)
         # ab 0.32.0: adb ist im Betrieb aus – für die Installation über die App einschalten, danach wieder aus
-        async with installer.adb_open(self.hass, self.dev_id, names["host"]):
-            result = await installer.async_install(self.hass, names.pop("host"), None, update_only=True, **names)
+        def _progress(pct: int | None) -> None:
+            if pct != self._attr_update_percentage:
+                self._attr_update_percentage = pct
+                self.async_write_ha_state()
+
+        self._attr_in_progress = True
+        self._attr_update_percentage = None  # wartet ggf. auf ein anderes Display (Installationen nacheinander)
+        self.async_write_ha_state()
+        try:
+            async with installer.adb_open(self.hass, self.dev_id, names["host"]):
+                result = await installer.async_install(self.hass, names.pop("host"), None, update_only=True,
+                                                       progress=_progress, **names)
+        finally:
+            self._attr_in_progress = False
+            self._attr_update_percentage = None
+            self.async_write_ha_state()
         # ab 0.31.4: letzte Installation mit adb-Weg merken (Attribute am Update-Eintrag)
         self.dev["last_install"] = {"version": version or self.latest_version, "adb": (result or {}).get("adb"),
                                     "time": dt_util.utcnow().isoformat(timespec="seconds")}
