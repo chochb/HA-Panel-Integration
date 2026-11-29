@@ -18,7 +18,7 @@ from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, Scr
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id),
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ScreenStateSelect(hub, dev_id),
                                                                                          VoicePipelineSelect(hub, dev_id)])
 
 
@@ -264,3 +264,33 @@ class ZoomSelect(ScreenEntity, SelectEntity):
                 raise HomeAssistantError("Systemdichte unbekannt")
             dpi = self._dpi(pct)
         await self._send(density=dpi)
+
+
+class ScreenStateSelect(ScreenEntity, SelectEntity):
+    """Bildschirm Aus / Bildschirmschoner / An (ab 0.55.0, HP-043; App ab 2.16 meldet „saver“).
+
+    „saver“ zeigt den Schoner sofort (auch wenn er in der Seitenleiste nicht eingeschaltet ist); Berührung beendet ihn.
+    """
+
+    _attr_icon = "mdi:monitor-shimmer"
+    _attr_options = ["off", "saver", "on"]
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "screen_state")
+
+    @property
+    def current_option(self) -> str | None:
+        s = self._screen
+        if "on" not in s:
+            return None
+        if not s.get("on"):
+            return "off"
+        return "saver" if s.get("saver") else "on"
+
+    async def async_select_option(self, option: str) -> None:
+        if option == "saver":
+            await self._send(saver=True)
+        elif option in ("on", "off"):
+            await self._send(on=option == "on")
+        else:
+            raise HomeAssistantError(f"Unbekannter Zustand {option}")

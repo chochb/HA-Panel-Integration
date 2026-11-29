@@ -41,6 +41,14 @@
         "state": {
           "preferred": "Bevorzugt"
         }
+      },
+      "screen_state": {
+        "name": "Bildschirmzustand",
+        "state": {
+          "off": "Aus",
+          "saver": "Bildschirmschoner",
+          "on": "An"
+        }
       }
     },
     "sensor": {

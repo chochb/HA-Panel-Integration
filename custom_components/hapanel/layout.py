@@ -25,7 +25,7 @@ PANEL_ONLY = (
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
 EXTRA = ("home_view",)
-BOTH = ("app_update", "screen_saver", "theme", "header", "zoom")
+BOTH = ("app_update", "screen_state", "screen_saver", "theme", "header", "zoom")
 DIAGNOSE = ("connected", "ram", "app_ram", "app_cpu", "loadavg")
 
 

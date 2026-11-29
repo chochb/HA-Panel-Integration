@@ -21,8 +21,9 @@ const FEATURE_NAMES = {
 // Bereiche der Entitäts-Einstellungen (HP-091): [Schlüssel, Bezeichnung, Zusatz]
 const SECTIONS = [
   ["Anzeige", [["dashboard", "Dashboard"], ["theme", "Theme"], ["theme_mode", "Modus"], ["header", "Titelleiste"], ["zoom", "Zoom"]]],
-  ["Bildschirm", [["screen_saver", "Bildschirmschoner aktiviert", "Bildschirm geht nach der Verzögerung aus. Davon hängen Wecken, Startseite und automatische Helligkeit ab."],
-    ["screen_saver_delay", "Bildschirmschoner-Verzögerung", "Zeit ohne Berührung, bis der Bildschirm ausgeht"],
+  ["Bildschirm", [["screen_state", "Bildschirmzustand", "Aus, Bildschirmschoner oder An (ab App 2.16). Auch für Automationen, z. B. nachts „Aus“."],
+    ["screen_saver", "Bildschirm automatisch aus", "Bildschirm geht nach der Verzögerung aus (mit Bildschirmschoner: nach dem Schoner). Davon hängen Wecken, Startseite und automatische Helligkeit ab."],
+    ["screen_saver_delay", "Ausschalten nach", "Zeit ohne Berührung, bis der Bildschirm ausgeht; mit Bildschirmschoner gerechnet ab Beginn des Schoners"],
     ["home_on_wake", "Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite (ab App 2.04)"],
     ["wake_on_touch", "Durch Berührung aufwecken", "Aus: Berührung weckt nicht, nur Annäherung oder HA"],
     ["wake_on_proximity", "Bei Annäherung aufwecken", "Bildschirm geht an, wenn jemand vor das Display tritt (Näherungssensor)"],
@@ -390,7 +391,7 @@ class HaPanelPanel extends HTMLElement {
   // Bildschirm: die App weckt, regelt die Helligkeit und springt zur Startseite nur bei eingeschaltetem Schoner (Screen.kt: enabled &&).
   _lock(d, key) {
     const saver = this._val(d, "screen_saver") === false;
-    const need = "erst „Bildschirmschoner aktiviert“ einschalten.";
+    const need = "erst „Bildschirm automatisch aus“ einschalten.";
     const feat = (f, name) => (d.off || []).includes(f) ? `${name} ist unter Funktionen abgewählt.` : null;
     switch (key) {
       case "screen_saver_delay": return saver ? `Nur mit Bildschirmschoner: ${need}` : null;
@@ -443,7 +444,7 @@ class HaPanelPanel extends HTMLElement {
     this._stale = false;
     w.append(this._badges(d));
     w.append(this._el("div", { class: "col" }, ...SECTIONS.map(([title, rows]) => this._section(d, title, rows)).filter(Boolean)),
-      this._el("div", { class: "col" }, this._app(d), this._features(d), this._voice(d), this._thermostat(d)));
+      this._el("div", { class: "col" }, this._app(d), this._features(d), this._saver(d), this._voice(d), this._thermostat(d)));
     if (!this._focusOut) {
       this._focusOut = true;
       this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
@@ -883,6 +884,53 @@ class HaPanelPanel extends HTMLElement {
       this._msg = d.online ? "Gespeichert, ans Display geschickt." : "Gespeichert; geht beim nächsten Verbinden ans Display.";
       this._render();
     }
+  }
+
+  // --- Bildschirmschoner (HP-043, ab 0.55.0, App ab 2.16) ---
+  _saver(d) {
+    const v = d.saver || {};
+    const save = (changes) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes });
+    const card = this._card("Bildschirmschoner", { help: "Eigener Zustand zwischen An und Aus: nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite. Berührung beendet ihn. Ist „Bildschirm automatisch aus“ an, geht der Bildschirm danach aus (ab App 2.16)." });
+    const c = card.content;
+    const states = this._hass?.states || {};
+    const name = (id) => states[id]?.attributes?.friendly_name || id;
+    const ids = (pred) => Object.keys(states).filter(pred).sort((a, b) => name(a).localeCompare(name(b)));
+    c.append(this._row("Bildschirmschoner einschalten", null, this._toggle(v.enabled, (on) => save({ enabled: on }))));
+    const lock = v.enabled ? null : "Erst „Bildschirmschoner einschalten“.";
+    const num = (key, min, max, step = 1) => this._el("input", { type: "number", min, max, step, value: v[key], disabled: !!lock,
+      onchange: (ev) => save({ [key]: Number(ev.target.value) }) });
+    c.append(this._row("Starten nach (s)", { help: "Zeit ohne Berührung bis zum Schoner", lock }, num("after", 5, 3600, 5)));
+    c.append(this._row("Inhalt", { lock }, this._select(v.content, [["clock", "Uhr und Infos"], ["photos", "Fotos mit Uhr"], ["dashboard", "Dashboard-Seite"]], (x) => save({ content: x }))));
+    if (v.content === "dashboard") {
+      const views = (this._views?.[d.target] || []).map(([p, t]) => [p, t]);
+      c.append(this._row("Seite", { help: "Seite des Dashboards (Pfad oder Nummer), die der Schoner zeigt", lock },
+        views.length ? this._select(v.view, [["", "– bitte wählen –"], ...views], (x) => save({ view: x }))
+          : this._el("input", { type: "text", value: v.view, placeholder: "z. B. uhr oder 2", disabled: !!lock, onchange: (ev) => save({ view: ev.target.value }) })));
+    } else {
+      c.append(this._row("Uhr", { lock }, this._select(v.clock, [["digital", "Digital"], ["analog", "Analog"]], (x) => save({ clock: x }))));
+      c.append(this._row("Sekunden", { lock }, this._toggle(v.seconds, (on) => save({ seconds: on }), !!lock)));
+      c.append(this._row("Datum", { lock }, this._toggle(v.date, (on) => save({ date: on }), !!lock)));
+      c.append(this._row("Wetter", { lock }, this._select(v.weather, [["", "– ohne –"], ...ids((e) => e.startsWith("weather.")).map((e) => [e, name(e)])], (x) => save({ weather: x }))));
+    }
+    if (v.content === "photos") {
+      c.append(this._row("Fotos", { help: "Medienordner (media-source://media_source/local/…) oder Bild-URLs, eine je Zeile (Internetquellen, z. B. Webcam-Bild)", lock }));
+      c.append(this._el("textarea", { rows: 3, style: "width:100%;box-sizing:border-box", disabled: !!lock,
+        placeholder: "media-source://media_source/local/Fotos", onchange: (ev) => save({ photos: ev.target.value }) }, v.photos || ""));
+      c.append(this._row("Wechsel nach (s)", { lock }, num("photo_interval", 5, 3600, 5)));
+    }
+    c.append(this._row("Helligkeit im Schoner (%)", { help: "0 = unverändert", lock }, num("dim", 0, 100, 5)));
+    if (v.content !== "dashboard") {
+      c.append(this._row("Info-Entitäten", { help: "Bis zu 8: Kalender (nächster Termin), To-do-Listen (offene Einträge), Sensorwerte, Wiedergabe (Titel)", lock }));
+      const list = [...(v.entities || [])];
+      for (const id of list) c.append(this._row(name(id), { status: id, lock },
+        this._el("button", { class: "t", disabled: !!lock, onclick: () => save({ entities: list.filter((x) => x !== id) }) }, "Entfernen")));
+      if (list.length < 8) {
+        const doms = ["calendar", "todo", "sensor", "binary_sensor", "media_player", "climate", "input_number", "input_boolean", "input_select", "input_text", "switch", "light", "cover", "lock", "person"];
+        const opts = ids((e) => doms.includes(e.split(".")[0]) && !list.includes(e)).map((e) => [e, `${name(e)} (${e.split(".")[0]})`]);
+        c.append(this._row("Hinzufügen", { lock }, this._select("", [["", "– Entität wählen –"], ...opts], (x) => { if (x) save({ entities: [...list, x] }); })));
+      }
+    }
+    return card;
   }
 
   // --- Sprachassistent (HP-085) ---

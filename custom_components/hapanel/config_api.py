@@ -18,7 +18,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import assist_satellite, daynight, layout, thermostat
+from . import assist_satellite, daynight, layout, saver, thermostat
 from .const import DOMAIN, STATIC_URL
 from .devices import DeviceError, display_name, get_hub
 
@@ -30,7 +30,7 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_device_voice, ws_config_away, ws_config_on_device, ws_config_auto_mode,
+                    ws_config_voice, ws_config_saver, ws_device_voice, ws_config_away, ws_config_on_device, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order):
         websocket_api.async_register_command(hass, handler)
 
@@ -76,6 +76,8 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         # ab 0.48.0: Hinweise der Sensor-Überwachung {ble_missing|sensor_area: Platzhalter}
         "thermo_problems": hub.thermo_watch.problems(dev_id) if getattr(hub, "thermo_watch", None) else {},
         "voice": assist_satellite.config(dev),
+        # ab 0.55.0 (HP-043): Bildschirmschoner
+        "saver": saver.config(dev),
         "wake_words": assist_satellite.WAKE_WORDS,
         # ab 0.51.0 (HP-091): Entitäten des Displays für die Bereiche Anzeige, Bildschirm, Wartung, Diagnose
         "entities": layout.entities(hass, dev_id),
@@ -265,6 +267,23 @@ async def ws_config_voice(hass: HomeAssistant, connection: websocket_api.ActiveC
     hub = get_hub(hass)
     try:
         await hub.async_set_voice_config(msg["device_id"], msg["changes"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    except (TypeError, ValueError) as err:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/saver", vol.Required("device_id"): str,
+                                  vol.Required("changes"): dict})
+@websocket_api.async_response
+async def ws_config_saver(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_saver_config(msg["device_id"], msg["changes"])
     except DeviceError as err:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
         return

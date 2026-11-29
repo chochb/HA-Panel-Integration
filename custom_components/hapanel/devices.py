@@ -115,7 +115,7 @@ class DeviceHub:
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "density", "screen", "adb_wanted", "order")
+                    "saver", "density", "screen", "adb_wanted", "order")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -370,6 +370,8 @@ class DeviceHub:
             self.push_thermostat(dev_id)
         if entry.get("voice"):
             self.push_voice(dev_id)
+        if entry.get("saver"):
+            self.push_saver(dev_id)
 
     # --- MAC (ab 0.43.0, HP-081) ---
     # Ab Android 11 (XL, X2i) liefert NetworkInterface.hardwareAddress Apps keine MAC. Die Integration ermittelt sie
@@ -496,12 +498,12 @@ class DeviceHub:
         await self.async_load()
         if dev_id not in self.devices:
             raise DeviceError("device_unknown", "Unknown display")
-        cfg = {k: v for k, v in changes.items() if k != "on"}
+        cfg = {k: v for k, v in changes.items() if k not in ("on", "saver")}
         if cfg:
             self.devices[dev_id]["screen"] = {**(self.devices[dev_id].get("screen") or {}), **cfg}
             self._save()
         if dev_id not in self.online:
-            if "on" in changes:
+            if "on" in changes or "saver" in changes:
                 raise DeviceError("device_offline", "Display is not connected")
             return
         await self.async_request(dev_id, {"type": "set_screen", **changes}, timeout=10)
@@ -624,6 +626,32 @@ class DeviceHub:
         res = await self.async_request(dev_id, {"type": "set_thermostat", **changes}, timeout=10)
         if not res.get("ok"):
             raise DeviceError("thermostat_failed", "Thermostat did not accept the change")
+
+    # --- Bildschirmschoner (ab 0.55.0, HP-043, saver.py) ---
+
+    def push_saver(self, dev_id: str) -> None:
+        """Schoner-Einstellungen ans Display (App ab 2.16; ältere Apps ignorieren den Auftrag)."""
+        from . import saver
+
+        send = self.online.get(dev_id)
+        dev = self.devices.get(dev_id)
+        if send is not None and dev is not None:
+            send(saver.payload(dev))
+
+    async def async_set_saver_config(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
+        """Bildschirmschoner ändern (Schlüssel wie saver.DEFAULTS). Liefert den neuen Stand."""
+        from . import saver
+
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        cfg = saver.normalize({**saver.config(dev), **{k: v for k, v in changes.items() if k in saver.DEFAULTS}})
+        dev["saver"] = cfg
+        self._save()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        self.push_saver(dev_id)
+        return cfg
 
     # --- Sprachassistent (ab 0.46.0, HP-085, assist_satellite.py) ---
 

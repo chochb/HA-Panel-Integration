@@ -41,6 +41,14 @@
         "state": {
           "preferred": "Preferred"
         }
+      },
+      "screen_state": {
+        "name": "Screen state",
+        "state": {
+          "off": "Off",
+          "saver": "Screensaver",
+          "on": "On"
+        }
       }
     },
     "sensor": {
