@@ -137,6 +137,9 @@ START_RIGHTS: tuple[str, ...] = (
     f"pm disable-user --user 0 {JAILBREAK_LAUNCHER}",
     # ab 0.53.3 (HP-088): Shelly Stargate beenden – läuft sie noch (nach Umschalten), holt sie sich nach einem Update vor
     f"am force-stop {STARGATE_PACKAGE}",
+    # ab 0.56.2: Stargate-Modus der App beenden (App ab 2.11). Blieb er nach Umschalten + Gerät löschen/neu einrichten
+    # stehen, startete die App nach einem Neustart nicht und Stargate blieb vorn (X2i 29.11.2026)
+    f"am broadcast -n {PANEL_PACKAGE}/.AutostartReceiver -a io.github.chochb.hapanel.STARGATE --ez on false",
     f"appops set {PANEL_PACKAGE} SYSTEM_ALERT_WINDOW allow",
     # ab 0.32.0 (HP-047): App darf adb schalten (Settings.Global adb_enabled); App ab 1.54 fordert das Recht an
     f"pm grant {PANEL_PACKAGE} android.permission.WRITE_SECURE_SETTINGS",
