@@ -9,6 +9,7 @@ Das Panel (frontend/hapanel-panel.js) spricht über diese WebSocket-Befehle (nur
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +23,7 @@ from .const import DOMAIN, STATIC_URL
 from .devices import DeviceError, display_name, get_hub
 
 PANEL_URL = "hapanel"
+_VERSION = json.loads((Path(__file__).parent / "manifest.json").read_text(encoding="utf-8")).get("version")
 PANEL_JS = "hapanel-panel.js"
 
 
@@ -29,7 +31,7 @@ PANEL_JS = "hapanel-panel.js"
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_device_voice, ws_config_away, ws_config_on_device, ws_config_auto_mode,
-                    ws_config_setting):
+                    ws_config_setting, ws_device_app):
         websocket_api.async_register_command(hass, handler)
 
 
@@ -85,7 +87,32 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "mode": dev.get("mode"),
         # ab 0.51.0 (HP-042): Quelle für Hell/Dunkel „Automatisch“
         "auto_mode": daynight.config(dev),
+        # ab 0.53.0 (HP-088): laufende App (hapanel|stargate) und ob es das Display in der Shelly-Integration gibt
+        "app": dev.get("app") or "hapanel",
+        "shelly": _shelly_title(hass, dev),
+        # ab 0.53.4: Gerät in HA zum Verlinken (HA Panel oder im Stargate-Betrieb das Shelly-Gerät)
+        "ha_device": _ha_device(hass, dev_id, dev),
     }
+
+
+def _ha_device(hass: HomeAssistant, dev_id: str, dev: dict[str, Any]) -> str | None:
+    from homeassistant.helpers import device_registry as dr
+
+    from . import migrate
+
+    if (dev.get("app") or "hapanel") == "stargate":
+        pair = migrate.shelly_counterpart(hass, dev.get("network") or {})
+        if pair:
+            return pair[1].id
+    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    return device.id if device else None
+
+
+def _shelly_title(hass: HomeAssistant, dev: dict[str, Any]) -> str | None:
+    from . import migrate
+
+    pair = migrate.shelly_counterpart(hass, dev.get("network") or {})
+    return pair[0].title if pair else None
 
 
 def _area(hass: HomeAssistant, dev_id: str) -> str | None:
@@ -110,6 +137,8 @@ async def ws_config_list(hass: HomeAssistant, connection: websocket_api.ActiveCo
         "displays": [_display(hass, hub, d) for d in hub.devices],
         "sensors": thermostat.candidates(hass),
         "helpers": [{"entity_id": h, "name": (hass.states.get(h).attributes.get("friendly_name") or h)} for h in helpers],
+        # ab 0.53.5: Version der Integration (Badge in der Seitenleiste)
+        "version": _VERSION,
     })
 
 
@@ -313,3 +342,30 @@ async def ws_config_setting(hass: HomeAssistant, connection: websocket_api.Activ
         connection.send_error(msg["id"], "failed", str(err) or type(err).__name__)
         return
     connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/app", vol.Required("device_id"): str,
+                                  vol.Required("action"): vol.In(["stargate", "hapanel", "uninstall", "factory_reset"])})
+@websocket_api.async_response
+async def ws_device_app(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Ab 0.53.0 (HP-088 Teil B): zu Shelly Stargate/HA Panel umschalten, HA Panel deinstallieren, Werkseinstellung."""
+    from . import switchover
+
+    hub = get_hub(hass)
+    await hub.async_load()
+    dev_id = msg["device_id"]
+    if dev_id not in hub.devices:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    run = {"stargate": switchover.async_to_stargate, "hapanel": switchover.async_to_hapanel,
+           "uninstall": switchover.async_uninstall, "factory_reset": switchover.async_factory_reset}[msg["action"]]
+    try:
+        await run(hass, dev_id)
+    except Exception as err:  # noqa: BLE001 – Fehler in der Seitenleiste zeigen
+        connection.send_error(msg["id"], websocket_api.ERR_UNKNOWN_ERROR, str(err) or type(err).__name__)
+        return
+    if dev_id not in hub.devices:
+        connection.send_result(msg["id"], {"id": dev_id, "removed": True})
+        return
+    connection.send_result(msg["id"], _display(hass, hub, dev_id))

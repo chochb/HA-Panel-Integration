@@ -350,7 +350,7 @@
         "step": {
           "adb": {
             "title": "Enable adb on {display}",
-            "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there.\n\nTurn on adb on the display (once):\n1. Settings › About the device: tap the Firmware (F) and Hardware (H) lines in the order F H F F H F H H – Android settings open.\n2. Developer options: turn on USB debugging.\n3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`.\n\nAn original Wall Display (Shelly app Stargate only) needs the jailbreak first. Submit to check again."
+            "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there.\n\nTurn on adb on the display (once):\n1. Settings › General › About device: tap the Firmware (F) and Hardware (H) rows – X2 from firmware 2.8.4: H F H H F F F F, older firmware and other models: F H F F H F H H. The Shelly developer options open; at the bottom tap “Open Android settings”.\n2. Developer options: turn on USB debugging.\n3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`.\n\nAn original Wall Display (Shelly app Stargate only) needs the jailbreak first. Submit to check again."
           },
           "pair_failed": {
             "title": "adb not allowed on {display}",
@@ -361,6 +361,13 @@
             "description": "HA Panel will be installed on the display ({ip}): it becomes the home screen, keeps network adb on port 5555 and switches adb off in normal operation. The integration sets up access and key.",
             "data": {
               "dashboard": "Dashboard"
+            }
+          },
+          "done": {
+            "title": "Shelly integration for {display}",
+            "description": "HA Panel is installed on {display}. The display is still set up in the Shelly integration ({shelly}).\n\nDisabling avoids duplicate entities. Once HA Panel connects, the repair “Finish switch from Shelly” lists affected automations, scripts and helpers and can take over the previous entity IDs.",
+            "data": {
+              "disable_shelly": "Disable Shelly entry"
             }
           }
         },
@@ -385,6 +392,28 @@
     "thermo_sensor_area": {
       "title": "{display}: thermostat sensor is in another room",
       "description": "The thermostat of {display} ({display_area}) uses {sensor}, but the sensor is assigned to area {sensor_area}. If it was moved, pick a sensor from {display_area} in the “HA Panel” sidebar. If the assignment is correct, adjust the area of the sensor or display; the notice then disappears."
+    },
+    "shelly_migrate": {
+      "title": "{display}: finish switch from Shelly",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Finish switch from Shelly: {display}",
+            "description": "Shelly entry: {shelly} ({state})\n\n**Mapping Shelly → HA Panel**\n{map}\n\n**Using Shelly entities**\n{users}\n\n“Take over entity IDs” renames the Shelly entities with suffix `_shelly` and gives the HA Panel entities their previous IDs. Automations, scripts, helpers and dashboards keep working unchanged.",
+            "data": {
+              "disable_shelly": "Disable Shelly entry",
+              "take_ids": "Take over entity IDs"
+            }
+          }
+        },
+        "abort": {
+          "missing": "The display is no longer in the Shelly integration."
+        }
+      }
+    },
+    "stargate_active": {
+      "title": "{display} runs Shelly Stargate",
+      "description": "{display} was switched to the Shelly app Stargate; HA Panel is disabled on the display and its device in HA. Switch back: sidebar HA Panel › App › Switch to HA Panel.\n\nThese automations, scripts and helpers use HA Panel entities without a Shelly counterpart and will not work until you switch back:\n{users}"
     }
   },
   "exceptions": {
@@ -531,7 +560,7 @@
       },
       "adb": {
         "title": "Enable adb on {display}",
-        "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there.\n\nTurn on adb on the display (once):\n1. Settings › About the device: tap the Firmware (F) and Hardware (H) lines in the order F H F F H F H H – Android settings open.\n2. Developer options: turn on USB debugging.\n3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`.\n\nAn original Wall Display (Shelly app Stargate only) needs the jailbreak first. Submit to check again."
+        "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there.\n\nTurn on adb on the display (once):\n1. Settings › General › About device: tap the Firmware (F) and Hardware (H) rows – X2 from firmware 2.8.4: H F H H F F F F, older firmware and other models: F H F F H F H H. The Shelly developer options open; at the bottom tap “Open Android settings”.\n2. Developer options: turn on USB debugging.\n3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`.\n\nAn original Wall Display (Shelly app Stargate only) needs the jailbreak first. Submit to check again."
       },
       "pair_failed": {
         "title": "adb not allowed on {display}",
@@ -542,6 +571,13 @@
         "description": "HA Panel will be installed on the display ({ip}): it becomes the home screen, keeps network adb on port 5555 and switches adb off in normal operation. The integration sets up access and key.",
         "data": {
           "dashboard": "Dashboard"
+        }
+      },
+      "done": {
+        "title": "Shelly integration for {display}",
+        "description": "HA Panel is installed on {display}. The display is still set up in the Shelly integration ({shelly}).\n\nDisabling avoids duplicate entities. Once HA Panel connects, the repair “Finish switch from Shelly” lists affected automations, scripts and helpers and can take over the previous entity IDs.",
+        "data": {
+          "disable_shelly": "Disable Shelly entry"
         }
       }
     },

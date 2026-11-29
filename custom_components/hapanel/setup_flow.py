@@ -7,6 +7,8 @@ onboard.py) und die Optionen der Integration („Display einrichten“ per IP):
 3. Dashboard wählen (Vorschlag: Name des Bereichs bzw. Displays).
 4. Installieren (installer.async_install mit host): APK, Startbildschirm und Rechte, Port 5555 dauerhaft, Zugang und
    Schlüssel. Danach schaltet die App adb im Betrieb aus (HP-047, Rückfall der App nach 30 min ohne HA).
+5. Ab 0.53.0 (HP-088): Shelly-Eintrag des Displays deaktivieren (Abfrage); Entitäts-IDs und Nutzer danach über die
+   Reparatur „Wechsel von Shelly abschließen“ (migrate.py), sobald sich die App angemeldet hat.
 """
 
 from __future__ import annotations
@@ -118,6 +120,19 @@ class StandaloneSteps:
         return self.async_show_progress_done(next_step_id="failed" if self._error else "done")
 
     async def async_step_done(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        """Ab 0.53.0 (HP-088): Gibt es das Display in der Shelly-Integration, deren Eintrag deaktivieren (Abfrage)."""
+        from . import onboard
+
+        cand = next((c for c in onboard.candidates(self.hass) if c["host"] == self.host), None)
+        if cand is None:
+            return self._finish()
+        if user_input is None or "disable_shelly" not in user_input:  # auch weitergereichte Eingabe nach „progress_done“
+            return self.async_show_form(step_id="done", data_schema=vol.Schema({vol.Optional("disable_shelly", default=True): bool}),
+                                        description_placeholders={**self._ph(), "shelly": cand["title"]})
+        if user_input["disable_shelly"]:
+            from homeassistant.config_entries import ConfigEntryDisabler
+
+            await self.hass.config_entries.async_set_disabled_by(cand["entry_id"], ConfigEntryDisabler.USER)
         return self._finish()
 
     async def async_step_failed(self, user_input: dict[str, Any] | None = None) -> FlowResult:

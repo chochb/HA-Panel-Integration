@@ -24,6 +24,10 @@ def _position(config: dict[str, Any], path: list, lang: str | None) -> str:
 async def async_create_fix_flow(hass: HomeAssistant, issue_id: str, data: dict[str, Any] | None) -> RepairsFlow:
     if issue_id.startswith("pending_"):
         return ApprovalFixFlow(issue_id, (data or {}).get("device_id", ""))
+    if issue_id.startswith("migrate_"):
+        from .migrate import MigrateFixFlow
+
+        return MigrateFixFlow(issue_id, (data or {}).get("device_id", ""))
     if issue_id.startswith("setup_shelly_"):
         from .setup_flow import StandaloneFixFlow
 

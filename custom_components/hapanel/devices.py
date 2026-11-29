@@ -81,6 +81,9 @@ class DeviceHub:
         self.keys: dict[str, str] = {}
         # Zugang je Display (login.py): ID des Refresh-Tokens (gespeichert)
         self.logins: dict[str, str] = {}
+        # ab 0.53.6 (HP-088): Einstellungen deinstallierter Displays (gespeichert), Schlüssel MAC bzw. IP; beim erneuten
+        # Einrichten desselben Displays werden sie übernommen (switchover.async_uninstall, async_connected)
+        self.archive: dict[str, dict[str, Any]] = {}
         # Einmal-Einrichtungen aus hapanel.install (nur im Speicher): Hash des Schlüssels -> {login, target, at}
         self.setups: dict[str, dict[str, Any]] = {}
         self.setup_targets: dict[str, str] = {}
@@ -95,6 +98,7 @@ class DeviceHub:
         self.devices = data.get("devices", {})
         self.keys = data.get("keys", {})
         self.logins = data.get("logins", {})
+        self.archive = data.get("archive", {})
         # Aufräumen: Schlüssel/Zugänge ohne bekanntes Display (z. B. falsche Kennung aus hapanel.install 0.18.0)
         from . import login
 
@@ -107,8 +111,24 @@ class DeviceHub:
             dev.pop("debug_result", None)
         self._loaded = True
 
+    # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
+    ARCHIVE_KEYS = ("auto_mode", "base_theme", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
+                    "density", "screen", "adb_wanted")
+
+    def archive_settings(self, dev: dict[str, Any]) -> None:
+        saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
+        saved["name"] = dev.get("name")
+        net = dev.get("network") or {}
+        for k in (f"mac:{net.get('mac')}" if net.get("mac") else None, f"ip:{net.get('ip')}" if net.get("ip") else None):
+            if k:
+                self.archive[k] = saved
+
+    async def async_save_now(self) -> None:
+        await self._store.async_save({"devices": self.devices, "keys": self.keys, "logins": self.logins, "archive": self.archive})
+
     def _save(self) -> None:
-        self._store.async_delay_save(lambda: {"devices": self.devices, "keys": self.keys, "logins": self.logins}, 5)
+        self._store.async_delay_save(lambda: {"devices": self.devices, "keys": self.keys, "logins": self.logins,
+                                              "archive": self.archive}, 5)
 
     def set_login(self, dev_id: str, token_id: str) -> None:
         self.logins[dev_id] = token_id
@@ -296,6 +316,16 @@ class DeviceHub:
         if not net.get("mac") and old_mac:
             net["mac"] = old_mac
             entry["network"] = net
+        if is_new:
+            # ab 0.53.6: Einstellungen eines früher deinstallierten Displays (gleiche MAC bzw. IP) übernehmen
+            for k in (f"mac:{net.get('mac')}" if net.get("mac") else None, f"ip:{net.get('ip')}" if net.get("ip") else None):
+                if k and k in self.archive:
+                    saved = self.archive.pop(k)
+                    for other in [a for a, v in self.archive.items() if v is saved or v == saved]:
+                        self.archive.pop(other, None)
+                    entry = {**saved, **entry}
+                    _LOGGER.info("Einstellungen von %s übernommen (%s)", saved.get("name") or "Display", k)
+                    break
         if dev_id in self.setup_targets:
             entry["target"] = self.setup_targets.pop(dev_id)
         # Soll-Dashboard liegt in der Integration; beim ersten Kontakt übernimmt sie das der App

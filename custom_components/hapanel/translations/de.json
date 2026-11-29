@@ -350,7 +350,7 @@
         "step": {
           "adb": {
             "title": "adb an {display} einschalten",
-            "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht.\n\nadb am Display einschalten (einmalig):\n1. Einstellungen › Über das Gerät: Zeilen Firmware (F) und Hardware (H) in der Folge F H F F H F H H antippen – die Android-Einstellungen öffnen sich.\n2. Entwickleroptionen: USB-Debugging einschalten.\n3. Rechner per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`.\n\nEin Original-Wall-Display (nur Shelly-App Stargate) braucht zuerst den Jailbreak. Absenden prüft erneut."
+            "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht.\n\nadb am Display einschalten (einmalig):\n1. Einstellungen › Allgemein › Über das Gerät: Zeilen Firmware (F) und Hardware (H) antippen – X2 ab Firmware 2.8.4: H F H H F F F F, ältere Firmware und andere Modelle: F H F F H F H H. Es öffnen sich die Shelly-Entwickleroptionen; ganz unten „Open Android settings“.\n2. Entwickleroptionen: USB-Debugging einschalten.\n3. Rechner per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`.\n\nEin Original-Wall-Display (nur Shelly-App Stargate) braucht zuerst den Jailbreak. Absenden prüft erneut."
           },
           "pair_failed": {
             "title": "adb an {display} nicht freigegeben",
@@ -361,6 +361,13 @@
             "description": "HA Panel wird auf dem Display ({ip}) installiert: Es wird Startbildschirm, hält Netzwerk-adb auf Port 5555 bereit und schaltet adb im Betrieb aus. Zugang und Schlüssel richtet die Integration ein.",
             "data": {
               "dashboard": "Dashboard"
+            }
+          },
+          "done": {
+            "title": "Shelly-Integration für {display}",
+            "description": "HA Panel ist auf {display} installiert. Das Display ist noch in der Shelly-Integration eingetragen ({shelly}).\n\nDeaktivieren verhindert doppelte Entitäten. Sobald sich HA Panel anmeldet, zeigt die Reparatur „Wechsel von Shelly abschließen“ betroffene Automationen, Skripte und Helfer und kann die bisherigen Entitäts-IDs übernehmen.",
+            "data": {
+              "disable_shelly": "Shelly-Eintrag deaktivieren"
             }
           }
         },
@@ -385,6 +392,28 @@
     "thermo_sensor_area": {
       "title": "{display}: Thermostat-Sensor liegt in einem anderen Raum",
       "description": "Das Thermostat von {display} ({display_area}) regelt mit {sensor}, der Sensor ist aber dem Bereich {sensor_area} zugeordnet. Wurde er umgezogen, bitte in der Seitenleiste „HA Panel“ einen Sensor aus {display_area} wählen. Passt die Zuordnung, Bereich des Sensors oder Displays anpassen; die Meldung verschwindet dann."
+    },
+    "shelly_migrate": {
+      "title": "{display}: Wechsel von Shelly abschließen",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Wechsel von Shelly abschließen: {display}",
+            "description": "Shelly-Eintrag: {shelly} ({state})\n\n**Zuordnung Shelly → HA Panel**\n{map}\n\n**Nutzen Shelly-Entitäten**\n{users}\n\nMit „Entitäts-IDs übernehmen“ bekommen die Shelly-Entitäten die Endung `_shelly` und die HA-Panel-Entitäten deren bisherige IDs. Automationen, Skripte, Helfer und Dashboards laufen dann ohne Änderung weiter.",
+            "data": {
+              "disable_shelly": "Shelly-Eintrag deaktivieren",
+              "take_ids": "Entitäts-IDs übernehmen"
+            }
+          }
+        },
+        "abort": {
+          "missing": "Das Display ist nicht mehr in der Shelly-Integration."
+        }
+      }
+    },
+    "stargate_active": {
+      "title": "{display} läuft mit Shelly Stargate",
+      "description": "{display} wurde auf die Shelly-App Stargate umgeschaltet; HA Panel ist auf dem Display deaktiviert, das Gerät in HA ebenfalls. Zurück: Seitenleiste HA Panel › App › Zu HA Panel wechseln.\n\nDiese Automationen, Skripte und Helfer nutzen HA-Panel-Entitäten ohne Shelly-Gegenstück und funktionieren bis zum Zurückschalten nicht:\n{users}"
     }
   },
   "exceptions": {
@@ -531,7 +560,7 @@
       },
       "adb": {
         "title": "adb an {display} einschalten",
-        "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht.\n\nadb am Display einschalten (einmalig):\n1. Einstellungen › Über das Gerät: Zeilen Firmware (F) und Hardware (H) in der Folge F H F F H F H H antippen – die Android-Einstellungen öffnen sich.\n2. Entwickleroptionen: USB-Debugging einschalten.\n3. Rechner per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`.\n\nEin Original-Wall-Display (nur Shelly-App Stargate) braucht zuerst den Jailbreak. Absenden prüft erneut."
+        "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht.\n\nadb am Display einschalten (einmalig):\n1. Einstellungen › Allgemein › Über das Gerät: Zeilen Firmware (F) und Hardware (H) antippen – X2 ab Firmware 2.8.4: H F H H F F F F, ältere Firmware und andere Modelle: F H F F H F H H. Es öffnen sich die Shelly-Entwickleroptionen; ganz unten „Open Android settings“.\n2. Entwickleroptionen: USB-Debugging einschalten.\n3. Rechner per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`.\n\nEin Original-Wall-Display (nur Shelly-App Stargate) braucht zuerst den Jailbreak. Absenden prüft erneut."
       },
       "pair_failed": {
         "title": "adb an {display} nicht freigegeben",
@@ -542,6 +571,13 @@
         "description": "HA Panel wird auf dem Display ({ip}) installiert: Es wird Startbildschirm, hält Netzwerk-adb auf Port 5555 bereit und schaltet adb im Betrieb aus. Zugang und Schlüssel richtet die Integration ein.",
         "data": {
           "dashboard": "Dashboard"
+        }
+      },
+      "done": {
+        "title": "Shelly-Integration für {display}",
+        "description": "HA Panel ist auf {display} installiert. Das Display ist noch in der Shelly-Integration eingetragen ({shelly}).\n\nDeaktivieren verhindert doppelte Entitäten. Sobald sich HA Panel anmeldet, zeigt die Reparatur „Wechsel von Shelly abschließen“ betroffene Automationen, Skripte und Helfer und kann die bisherigen Entitäts-IDs übernehmen.",
+        "data": {
+          "disable_shelly": "Shelly-Eintrag deaktivieren"
         }
       }
     },

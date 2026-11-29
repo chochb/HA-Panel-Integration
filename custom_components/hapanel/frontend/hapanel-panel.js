@@ -8,6 +8,7 @@
 // HP-042: Quelle für Hell/Dunkel „Automatisch“. Thermostat: Zeitplan und Übernehmen zugeklappt.
 // Ab 0.52.0: Hilfetexte als Info-Symbol mit Tooltip (Maus darüber, Antippen auf Touch). Abhängige Einstellungen bleiben
 // sichtbar, sind aber gesperrt (Schloss); der Tooltip der Zeile nennt den Grund (_lock).
+// Ab 0.53.0 (HP-088): Karte „App“: zu Shelly Stargate/HA Panel umschalten, deinstallieren, Werkseinstellung (switchover.py).
 
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
@@ -388,7 +389,7 @@ class HaPanelPanel extends HTMLElement {
     this._stale = false;
     w.append(this._badges(d));
     w.append(this._el("div", { class: "col" }, ...SECTIONS.map(([title, rows]) => this._section(d, title, rows)).filter(Boolean)),
-      this._el("div", { class: "col" }, this._features(d), this._voice(d), this._thermostat(d)));
+      this._el("div", { class: "col" }, this._app(d), this._features(d), this._voice(d), this._thermostat(d)));
     if (!this._focusOut) {
       this._focusOut = true;
       this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
@@ -411,8 +412,9 @@ class HaPanelPanel extends HTMLElement {
 
   _badges(d) {
     const box = this._el("div", { class: "badges" });
-    box.append(this._el("div", { class: `badge${d.online ? "" : " bad"}` }, this._el("span", { class: "k" }, d.model || "Display"), d.online ? "verbunden" : "getrennt"));
+    box.append(this._el("div", { class: `badge${d.online ? "" : " bad"}` }, this._el("span", { class: "k" }, d.name || "Display"), d.online ? "verbunden" : "getrennt"));
     if (d.app_version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "App"), d.app_version));
+    if (this._data?.version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "Integration"), this._data.version));
     for (const [k, l] of DIAGNOSE.slice(1)) {
       const st = this._st(d, k);
       if (st && !["unavailable", "unknown"].includes(st.state)) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, l), this._fmt(st)));
@@ -543,9 +545,43 @@ class HaPanelPanel extends HTMLElement {
       this._el("h3", {}, title), extra ? this._el("span", { class: "muted" }, extra) : null, this._el("span", { class: "chev" }, "▶"));
   }
 
+  // --- App (ab 0.53.0, HP-088): HA Panel oder Shelly Stargate, deinstallieren, Werkseinstellung ---
+  _app(d) {
+    const stargate = d.app === "stargate";
+    const card = this._card("App", { sub: stargate ? "Läuft mit Shelly Stargate" : "Läuft mit HA Panel",
+      help: "Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit." });
+    const c = card.content;
+    const act = (action, label, warn) => {
+      const key = `app:${d.id}:${action}`;
+      const armed = this._armed === key;
+      return this._el("button", { class: "t", disabled: this._busy === d.id, onclick: async () => {
+        if (!armed) { this._armed = key; this._render(); setTimeout(() => { if (this._armed === key) { this._armed = null; this._render(); } }, 4000); return; }
+        this._armed = null; this._busy = d.id; this._msgApp = ""; this._render();
+        try {
+          const res = await this._hass.callWS({ type: "hapanel/device/app", device_id: d.id, action });
+          if (res.removed) { this._data = await this._hass.callWS({ type: "hapanel/config/list" }); this._sel = null; }
+          else { const i = this._data.displays.findIndex((x) => x.id === res.id); if (i >= 0) this._data.displays[i] = res; }
+        } catch (e) { this._msgApp = `Fehler: ${e.message || e}`; }
+        this._busy = null; this._render();
+      } }, this._busy === d.id ? "Läuft …" : armed ? (warn || "Wirklich?") : label);
+    };
+    c.append(this._row(stargate ? "Zu HA Panel wechseln" : "Zu Shelly Stargate wechseln",
+      { help: stargate ? "HA Panel wieder als Startbildschirm, Shelly-Eintrag wird deaktiviert" : "Shelly-App als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann" },
+      act(stargate ? "hapanel" : "stargate", "Umschalten")));
+    c.append(this._row("HA Panel deinstallieren", { help: "Entfernt die App vom Display und das Display aus HA Panel; Shelly Stargate wird Startbildschirm. Einstellungen (Thermostat, Sprachassistent, Funktionen, Anzeige) bleiben gesichert und kommen beim erneuten Einrichten zurück." },
+      act("uninstall", "Deinstallieren", "Wirklich deinstallieren?")));
+    c.append(this._row("Werkseinstellungen", { help: "Deinstalliert HA Panel und setzt das Display über Shelly zurück (WLAN, Einstellungen). Danach neu einrichten." },
+      act("factory_reset", "Zurücksetzen", "Wirklich zurücksetzen?")));
+    if (d.ha_device) c.append(this._row(stargate ? "Gerät (Shelly)" : "Gerät (HA Panel)", { help: "Geräteseite in Home Assistant für die gerade laufende App" },
+      this._el("button", { class: "t", onclick: () => { history.pushState(null, "", `/config/devices/device/${d.ha_device}`); window.dispatchEvent(new CustomEvent("location-changed")); } }, "Öffnen")));
+    if (d.shelly) c.append(this._el("div", { class: "muted" }, `Shelly-Integration: ${d.shelly}`));
+    if (this._msgApp) c.append(this._el("div", { class: "err" }, this._msgApp));
+    return card;
+  }
+
   // --- Funktionen (HP-086) ---
   _features(d) {
-    const card = this._card("Funktionen", { sub: `${d.name}${d.model ? ` · ${d.model}` : ""}${d.app_version ? ` · App ${d.app_version}` : ""}`,
+    const card = this._card("Funktionen", {
       help: "Abgewählte Funktionen verlieren ihre Entitäten; das Display liest und meldet sie nicht mehr." });
     const c = card.content;
     if (!d.features.length) { c.append(this._el("div", { class: "muted" }, "Keine abwählbaren Funktionen gemeldet (Display noch nicht verbunden?).")); return card; }
