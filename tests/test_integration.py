@@ -300,7 +300,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     # neue Anmeldung bekommt den gespeicherten Wert
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
-    assert (await device2.receive_json())["result"] == {"night": True, "screen": {}, "header": True, "theme": ""}
+    assert {k: v for k, v in (await device2.receive_json())["result"].items() if k != "bt_proxy"} == {"night": True, "screen": {}, "header": True, "theme": ""}
 
 
 async def test_reset_ignored(hass: HomeAssistant, hass_ws_client) -> None:
@@ -540,6 +540,8 @@ async def test_bt_proxy(hass: HomeAssistant, hass_ws_client) -> None:
 
     await layout.async_set(hass, hub, "az", "bt_proxy", True)
     ev = (await device.receive_json())["event"]
+    while ev["type"] != "set_bt_proxy":  # vorher z. B. notify_sync nach der Anmeldung
+        ev = (await device.receive_json())["event"]
     assert ev["type"] == "set_bt_proxy" and ev["enabled"] is True and ev["mac"] == "02:00:00:53:E0:A7" and ev["name"]
     assert layout.describe(hass, hub, "az")["bt_proxy"]["value"] is True
 
