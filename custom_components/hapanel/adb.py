@@ -129,17 +129,18 @@ async def async_shell(hass: HomeAssistant, host: str, cmd: str, timeout: float =
         await device.close()
 
 
-async def async_install_apk(hass: HomeAssistant, host: str, apk: bytes) -> None:
+async def async_install_apk(hass: HomeAssistant, host: str, apk: bytes, progress: Any = None) -> None:
     """APK übertragen und installieren (-r ersetzen, -g Rechte, -d Rückweg auf ältere Version).
 
     Ab 0.43.1: Installationen laufen nacheinander (eine gleichzeitige Übertragung an zwei Displays blieb am
     28.11.2026 am X2i 60 s ohne ein Byte hängen), und eine hängende Übertragung wird einmal mit neuer Verbindung
     wiederholt.
+    Ab 0.56.4: progress(prozent | None) meldet den Fortschritt (Übertragung 0–90 %, danach pm install).
     """
     async with _INSTALL_LOCK:
         for attempt in range(INSTALL_ATTEMPTS):
             try:
-                await _async_install_once(hass, host, apk)
+                await _async_install_once(hass, host, apk, progress)
                 return
             except AdbError as err:
                 if err.reason != "stalled":
@@ -150,7 +151,28 @@ async def async_install_apk(hass: HomeAssistant, host: str, apk: bytes) -> None:
                 await asyncio.sleep(3)
 
 
-async def _async_install_once(hass: HomeAssistant, host: str, apk: bytes) -> None:
+def _report(progress: Any, value: int | None) -> None:
+    if progress is None:
+        return
+    try:
+        progress(value)
+    except Exception:  # noqa: BLE001 – Anzeige darf die Installation nicht stören
+        _LOGGER.debug("Fortschritt nicht gemeldet", exc_info=True)
+
+
+async def _async_install_once(hass: HomeAssistant, host: str, apk: bytes, progress: Any = None) -> None:
+    sent = 0
+    last = -1
+
+    async def _pushed(_path: str, size: int, total: int) -> None:
+        nonlocal sent, last
+        sent += size
+        pct = min(90, int(sent * 90 / total)) if total else 0
+        if pct != last:
+            last = pct
+            _report(progress, pct)
+
+    _report(progress, 0)
     fd, tmp = tempfile.mkstemp(suffix=".apk")
     try:
         await hass.async_add_executor_job(lambda: (os.write(fd, apk), os.close(fd)))
@@ -158,9 +180,11 @@ async def _async_install_once(hass: HomeAssistant, host: str, apk: bytes) -> Non
         try:
             # Einzelne Lesevorgänge brauchen auf ausgelasteten Displays (X2) länger als die 10 s Vorgabe (0.31.3)
             try:
-                await device.push(tmp, REMOTE_APK, read_timeout_s=120, transport_timeout_s=INSTALL_TRANSPORT_TIMEOUT)
+                await device.push(tmp, REMOTE_APK, progress_callback=_pushed if progress else None,
+                                  read_timeout_s=120, transport_timeout_s=INSTALL_TRANSPORT_TIMEOUT)
             except Exception as err:  # noqa: BLE001 – TcpTimeoutException u. a.: Übertragung hängt
                 raise AdbError("stalled", str(err) or type(err).__name__) from err
+            _report(progress, 92)
             out = str(await device.shell(f"pm install -r -g -d {REMOTE_APK}", read_timeout_s=180, timeout_s=180,
                                          transport_timeout_s=INSTALL_TRANSPORT_TIMEOUT) or "")
             await device.shell(f"rm -f {REMOTE_APK}")

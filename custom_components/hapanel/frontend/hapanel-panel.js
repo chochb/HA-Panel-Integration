@@ -534,8 +534,13 @@ class HaPanelPanel extends HTMLElement {
     } else if (dom === "update") {
       const a = st.attributes;
       status = off ? "nicht verfügbar" : `installiert ${a.installed_version || "–"}${st.state === "on" ? ` · verfügbar ${a.latest_version}` : " · aktuell"}`;
+      // ab 0.56.4: Fortschritt in % (Übertragung bis 90 %), Hinweis X2 langsamer
+      const pct = typeof a.update_percentage === "number" ? a.update_percentage : null;
+      if (st.state === "on" && d.model === "Pegasus") status += " · X2 installiert langsamer (2–5 min)";
       ctl = st.state === "on" ? this._el("button", { class: "b", disabled: a.in_progress, onclick: () => this._svc("update", "install", id) },
-        a.in_progress ? "Wird installiert …" : "Installieren") : null;
+        a.in_progress ? (pct === null ? "Wartet …" : `Wird installiert … ${pct} %`) : "Installieren") : null;
+      if (a.in_progress && pct !== null) ctl = this._el("span", { style: "display:flex;align-items:center;gap:8px" },
+        this._el("progress", { max: "100", value: String(pct), style: "width:90px" }), ctl);
     } else ctl = this._el("span", {}, off ? "–" : this._fmt(st));
     const lock = off && dom !== "update" ? this._offReason(d, key) : this._lock(d, key);
     return this._row(label, { help, status, lock }, ctl);
