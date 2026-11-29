@@ -2,13 +2,14 @@
 
 ## Requirements
 
-- Home Assistant 2025.1 or newer, HACS (optional)
+- Home Assistant 2025.1 or newer (Marketplace from 2026.11, before that HACS)
 - Shelly Wall Display X2, X2i or XL in the same network as Home Assistant
 - A computer with `adb` (Android platform tools) and a USB cable – only once per display
 
 ## 1. Integration
 
-1. HACS › ⋮ › **Custom repositories** › `https://github.com/chochb/hapanel-integration`, category **Integration**.
+1. Home Assistant 2026.11+: Settings › **Marketplace** › add a repository by link › `https://github.com/chochb/HA-Panel-Integration`.
+   Older versions: HACS › ⋮ › **Custom repositories** › same URL, category **Integration**.
 2. Install **HA Panel**, restart Home Assistant.
 3. Settings › Devices & services › **Add integration** › *HA Panel*. Only one entry is allowed; it serves all displays.
 
@@ -19,7 +20,7 @@ The integration adds the sidebar page **HA Panel** (admins only) with all displa
 Integration › **Configure** › **Source for app updates**:
 
 ```
-https://github.com/chochb/hapanel/releases/latest/download
+https://github.com/chochb/HA-Panel/releases/latest/download
 ```
 
 Every 15 minutes the integration reads `hapanel.json` (version, SHA-256, notes) from that URL and downloads
@@ -66,4 +67,4 @@ suffix `_shelly`, the HA Panel entities take their previous IDs. Nothing else ne
 ## Updates
 
 New app versions appear as `update.<display>_app`. Installing an update keeps access, key and settings.
-Integration updates come through HACS as usual.
+Integration updates come through the Marketplace (or HACS) as usual.

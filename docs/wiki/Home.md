@@ -2,16 +2,16 @@
 
 HA Panel is a native Home Assistant dashboard for Shelly Wall Displays (X2, X2i, XL). It consists of
 
-- the **Android app** ([chochb/hapanel](https://github.com/chochb/hapanel)) that renders Lovelace natively, and
-- the **Home Assistant integration** ([chochb/hapanel-integration](https://github.com/chochb/hapanel-integration))
+- the **Android app** ([chochb/HA-Panel](https://github.com/chochb/HA-Panel)) that renders Lovelace natively, and
+- the **Home Assistant integration** ([chochb/HA-Panel-Integration](https://github.com/chochb/HA-Panel-Integration))
   that installs, configures and connects the app.
 
-Start with the README ([English](https://github.com/chochb/hapanel-integration/blob/main/README.md) ·
-[Deutsch](https://github.com/chochb/hapanel-integration/blob/main/README.de.md)).
+Start with the README ([English](https://github.com/chochb/HA-Panel-Integration/blob/main/README.md) ·
+[Deutsch](https://github.com/chochb/HA-Panel-Integration/blob/main/README.de.md)).
 
 ## Pages
 
-- [Installation](Installation) – HACS, app source, adb, setting up a display
+- [Installation](Installation) – Marketplace/HACS, app source, adb, setting up a display
 - [Security](Security) – HA user, display key, adb
 - [Screensaver](Screensaver) – clock, photos, weather, dashboard page
 - [Stargate and uninstall](Stargate-and-Uninstall) – switch back to the Shelly app, uninstall, factory reset

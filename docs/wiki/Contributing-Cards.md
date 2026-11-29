@@ -1,20 +1,20 @@
 # Contributing cards
 
 HA Panel renders every card natively in Kotlin, so each Lovelace card type (built-in or custom) needs its own
-implementation in the app ([chochb/hapanel](https://github.com/chochb/hapanel)). This page describes the
+implementation in the app ([chochb/HA-Panel](https://github.com/chochb/HA-Panel)). This page describes the
 three ways to get a card supported, and contains a ready-to-use prompt for AI coding assistants.
 
 ## Three ways
 
 | Way | You do | Then |
 |---|---|---|
-| **1. Request** | Open a [card request](https://github.com/chochb/hapanel/issues/new?template=card_request.yml) with the card YAML, a screenshot from Home Assistant and a link to the card's source. | A maintainer may label it `ai-build`; a GitHub Action then lets Claude implement it and opens a pull request. |
-| **2. Build with your AI** | Copy the [prompt](#prompt-for-ai-assistants) below into Claude Code, Codex, Cursor … in a fork of `chochb/hapanel`. | Open a pull request (path below). |
+| **1. Request** | Open a [card request](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) with the card YAML, a screenshot from Home Assistant and a link to the card's source. | A maintainer may label it `ai-build`; a GitHub Action then lets Claude implement it and opens a pull request. |
+| **2. Build with your AI** | Copy the [prompt](#prompt-for-ai-assistants) below into Claude Code, Codex, Cursor … in a fork of `chochb/HA-Panel`. | Open a pull request (path below). |
 | **3. Build by hand** | Follow the [checklist](#checklist-for-a-card-pull-request). | Open a pull request. |
 
 ## Pull request path
 
-1. Fork `chochb/hapanel`, branch `card/<card-type>` from `main`.
+1. Fork `chochb/HA-Panel`, branch `card/<card-type>` from `main`.
 2. Implement the card (prompt or checklist below).
 3. `./gradlew testDebugUnitTest assembleDebug` must pass (CI runs the same on every PR).
 4. Open the PR against `main` using the PR template: card type, card version you rebuilt, screenshots
@@ -46,13 +46,13 @@ three ways to get a card supported, and contains a ready-to-use prompt for AI co
 
 ## Prompt for AI assistants
 
-Copy everything in the block (also in [docs/ai-card-prompt.md](https://github.com/chochb/hapanel/blob/main/docs/ai-card-prompt.md)) into your assistant, replace the two placeholders, and run it in a clone of your
-fork of `chochb/hapanel`.
+Copy everything in the block (also in [docs/ai-card-prompt.md](https://github.com/chochb/HA-Panel/blob/main/docs/ai-card-prompt.md)) into your assistant, replace the two placeholders, and run it in a clone of your
+fork of `chochb/HA-Panel`.
 
 ```text
 You are adding native support for a Home Assistant Lovelace card to HA Panel, an Android app (Kotlin, no WebView,
 no Compose; classic Android Views) that renders Lovelace dashboards natively on Shelly Wall Displays
-(X2: Android 8.1, 32 bit; X2i/XL: Android 11). Repository: this working copy of github.com/chochb/hapanel.
+(X2: Android 8.1, 32 bit; X2i/XL: Android 11). Repository: this working copy of github.com/chochb/HA-Panel.
 
 Card to add: <CARD TYPE, e.g. custom:my-card>
 Reference: <URL of the card's source code and version, plus example YAML>
@@ -83,7 +83,7 @@ Rules
    Do not change versionName/versionCode in app/build.gradle.kts.
 10. Run `./gradlew testDebugUnitTest assembleDebug` and fix everything until it passes.
 11. Commit on branch card/<card-type-without-custom:> with message "Card: <card type>" and open a pull request
-    against chochb/hapanel main using .github/PULL_REQUEST_TEMPLATE.md. List any options you could not
+    against chochb/HA-Panel main using .github/PULL_REQUEST_TEMPLATE.md. List any options you could not
     rebuild and why. If you cannot open the PR yourself, print the PR title and body.
 ```
 
@@ -91,4 +91,4 @@ Rules
 
 Usually nothing is needed: the app reports its cards and options, and the integration's dashboard check uses
 that. Only new style rules (card_mod, Bubble styles) touch `style-standard.json` in the app or
-`analyzer.py` / `stylecheck.py` in [hapanel-integration](https://github.com/chochb/hapanel-integration).
+`analyzer.py` / `stylecheck.py` in [HA-Panel-Integration](https://github.com/chochb/HA-Panel-Integration).

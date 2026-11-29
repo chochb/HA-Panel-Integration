@@ -50,7 +50,7 @@ class HaPanelOptionsFlow(StandaloneSteps, OptionsFlow):
         return self.async_show_form(step_id="source", data_schema=vol.Schema(
             {vol.Optional(CONF_APK_SOURCE, description={"suggested_value": current}): str}),
             description_placeholders={"example_local": "http://192.0.2.10:8790/dist",
-                                      "example_github": "https://github.com/chochb/hapanel/releases/latest/download"})
+                                      "example_github": "https://github.com/chochb/HA-Panel/releases/latest/download"})
 
     async def async_step_add_display(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Display per IP (Vorschläge: Wall Displays der Integration „shelly“)."""
