@@ -13,6 +13,7 @@
 // Werkseinstellung in „Erweitert“ (volle Breite, zugeklappt, ganz unten). Rechts Thermostat, Sprachassistent, Funktionen.
 // Schoner-Fotos: Quellen als Liste, Medienordner per Auswahlfenster (media_source/browse_media), Bild-URL nur auf Wunsch.
 
+const HELP_URL = "https://github.com/chochb/hapanel-integration/blob/main/docs/wiki/Home.md";
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
 // ab 0.47.0: Abwesend hat eine eigene Temperatur, ist aber kein Zeitplan-Block
@@ -59,6 +60,9 @@ const css = `
             color: var(--app-header-text-color, var(--text-primary-color, #fff)); border-bottom: var(--app-header-border-bottom, none); }
   .toolbar { display: flex; align-items: center; height: var(--header-height, 56px); padding: 0 12px; gap: 4px; }
   .toolbar .title { font-size: var(--ha-font-size-xl, 20px); font-weight: 400; margin-left: 12px; white-space: nowrap; }
+  .help { margin-left: auto; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px;
+          border-radius: 50%; color: inherit; text-decoration: none; font-size: 22px; }
+  .help:hover, .help:focus-visible { background: rgba(127, 127, 127, 0.2); }
   .menu { background: none; border: 0; color: inherit; font-size: 22px; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; }
   .tabs { display: flex; align-self: stretch; margin-left: 24px; overflow-x: auto; scrollbar-width: none; }
   .tab { display: flex; align-items: center; padding: 0 16px; cursor: pointer; font-size: 14px; font-weight: 500; white-space: nowrap;
@@ -434,6 +438,13 @@ class HaPanelPanel extends HTMLElement {
       options.map(([v, l]) => this._el("option", { value: v, selected: v === value }, l)));
   }
 
+  // ab 0.56.5: „?“ rechts in der Titelleiste, öffnet Doku/Wiki auf GitHub in neuem Tab
+  _help() {
+    const a = this._el("a", { class: "help", href: HELP_URL, target: "_blank", rel: "noopener noreferrer", title: "Hilfe und Wiki (GitHub)" });
+    if (customElements.get("ha-icon")) { const i = document.createElement("ha-icon"); i.icon = "mdi:help-circle-outline"; a.append(i); } else a.append("?");
+    return a;
+  }
+
   _render() {
     const r = this.shadowRoot;
     const tip = this._tipId;
@@ -451,7 +462,7 @@ class HaPanelPanel extends HTMLElement {
         class: `tab${d.id === this._sel ? " on" : ""}`, title: `${d.name} – ziehen zum Umsortieren`, "data-id": d.id,
         onpointerdown: (ev) => this._dragStart(ev),
         onclick: () => { if (this._dragged) return; this._sel = d.id; this._resetDraft(); this._msg = ""; this._render(); },
-      }, d.area || d.name, d.online ? null : this._el("span", { class: "off" }, "· getrennt")))))));
+      }, d.area || d.name, d.online ? null : this._el("span", { class: "off" }, "· getrennt")))), this._help())));
     const w = this._el("div", { class: "wrap" });
     r.append(w);
     if (!this._data) { w.append(this._card("HA Panel", null, this._el("div", { class: "muted" }, this._msg || "Lädt …"))); return; }
