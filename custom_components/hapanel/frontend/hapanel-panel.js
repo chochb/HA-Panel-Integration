@@ -9,6 +9,8 @@
 // Ab 0.52.0: Hilfetexte als Info-Symbol mit Tooltip (Maus darüber, Antippen auf Touch). Abhängige Einstellungen bleiben
 // sichtbar, sind aber gesperrt (Schloss); der Tooltip der Zeile nennt den Grund (_lock).
 // Ab 0.53.0 (HP-088): Karte „App“: zu Shelly Stargate/HA Panel umschalten, deinstallieren, Werkseinstellung (switchover.py).
+// Ab 0.56.0: Neuordnung: Startseite unter Anzeige, Bluetooth-Proxy unter Funktionen; adb und App-Wechsel/Deinstallieren/
+// Werkseinstellung in „Erweitert“ (volle Breite, zugeklappt, ganz unten). Rechts Thermostat, Sprachassistent, Funktionen.
 
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
@@ -20,22 +22,23 @@ const FEATURE_NAMES = {
 };
 // Bereiche der Entitäts-Einstellungen (HP-091): [Schlüssel, Bezeichnung, Zusatz]
 const SECTIONS = [
-  ["Anzeige", [["dashboard", "Dashboard"], ["theme", "Theme"], ["theme_mode", "Modus"], ["header", "Titelleiste"], ["zoom", "Zoom"]]],
+  ["Anzeige", [["dashboard", "Dashboard"], ["home_on_wake", "Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite (ab App 2.04)"],
+    ["theme", "Theme"], ["theme_mode", "Modus"], ["header", "Titelleiste"], ["zoom", "Zoom"]]],
   ["Bildschirm", [["screen_state", "Bildschirmzustand", "Aus, Bildschirmschoner oder An (ab App 2.16). Auch für Automationen, z. B. nachts „Aus“."],
     ["screen_saver", "Bildschirm automatisch aus", "Bildschirm geht nach der Verzögerung aus (mit Bildschirmschoner: nach dem Schoner). Davon hängen Wecken, Startseite und automatische Helligkeit ab."],
     ["screen_saver_delay", "Ausschalten nach", "Zeit ohne Berührung, bis der Bildschirm ausgeht; mit Bildschirmschoner gerechnet ab Beginn des Schoners"],
-    ["home_on_wake", "Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite (ab App 2.04)"],
     ["wake_on_touch", "Durch Berührung aufwecken", "Aus: Berührung weckt nicht, nur Annäherung oder HA"],
     ["wake_on_proximity", "Bei Annäherung aufwecken", "Bildschirm geht an, wenn jemand vor das Display tritt (Näherungssensor)"],
     ["auto_brightness", "Automatische Helligkeit", "Helligkeit nach dem Lichtsensor zwischen „Dunkel bis“ und „Hell ab“"],
     ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
     ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
   ["Wartung", [["app_update", "Softwareupdate"], ["restart_app", "App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
-    ["reboot", "Display neu starten", "Zweimal antippen (Sicherheitsabfrage)"], ["adb", "adb", "Installation/Update schalten es kurz selbst ein"],
-    ["bt_proxy", "Bluetooth-Proxy", "Display meldet sich als ESPHome-Gerät und leitet Bluetooth-Pakete an HA weiter (passiv, ab App 2.13). Danach in HA unter Einstellungen → Geräte & Dienste → Entdeckt „ESPHome“ hinzufügen."],
-    ["problems", "Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"],
+    ["reboot", "Display neu starten", "Zweimal antippen (Sicherheitsabfrage)"], ["problems", "Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"],
     ["reset_ignored", "Ignorierte Befunde zurücksetzen", "Als ignoriert markierte Befunde werden wieder gemeldet"]]],
 ];
+// ab 0.56.0 (Neuordnung): Bluetooth-Proxy in „Funktionen“, adb in „Erweitert“ (zugeklappt, ganz unten)
+const FEATURE_ROWS = [["bt_proxy", "Bluetooth-Proxy", "Display meldet sich als ESPHome-Gerät und leitet Bluetooth-Pakete an HA weiter (passiv, ab App 2.13). Danach in HA unter Einstellungen → Geräte & Dienste → Entdeckt „ESPHome“ hinzufügen."]];
+const SYSTEM_ROWS = [["adb", "adb (Netzwerk)", "Installation/Update schalten es kurz selbst ein"]];
 // Hilfetexte der Anzeige-Einstellungen (ab 0.52.0)
 const HELP = {
   dashboard: "Dashboard, das das Display zeigt",
@@ -43,7 +46,7 @@ const HELP = {
   zoom: "Vergrößerung der Anzeige",
 };
 const DIAGNOSE = [["connected", "Verbunden"], ["ram", "RAM"], ["app_ram", "App-Speicher"], ["app_cpu", "App-CPU"], ["loadavg", "Systemlast"]];
-const LABEL = Object.fromEntries(SECTIONS.flatMap(([, rows]) => rows.map(([k, l]) => [k, l])));
+const LABEL = Object.fromEntries([...SECTIONS.flatMap(([, rows]) => rows), ...FEATURE_ROWS, ...SYSTEM_ROWS].map(([k, l]) => [k, l]));
 const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
 const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
 const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
@@ -132,6 +135,8 @@ const css = `
   .badge.bad { color: var(--error-color, #db4437); }
   .fold { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-height: 40px; }
   .fold h3 { margin: 0; flex: 1; }
+  .wide { grid-column: 1 / -1; }
+  .card-header.fold { min-height: 48px; padding-right: 16px; }
   .fold .chev { color: var(--secondary-text-color); transition: transform .15s; }
   .fold.open .chev { transform: rotate(90deg); }
   .day { cursor: default; }
@@ -443,8 +448,10 @@ class HaPanelPanel extends HTMLElement {
     this._lastSig = this._sig();
     this._stale = false;
     w.append(this._badges(d));
-    w.append(this._el("div", { class: "col" }, ...SECTIONS.map(([title, rows]) => this._section(d, title, rows)).filter(Boolean)),
-      this._el("div", { class: "col" }, this._app(d), this._features(d), this._saver(d), this._voice(d), this._thermostat(d)));
+    // ab 0.56.0: links Anzeige/Bildschirm/Schoner/Wartung, rechts Thermostat/Sprache/Funktionen, unten zugeklappt „Erweitert“
+    const sec = SECTIONS.map(([title, rows]) => this._section(d, title, rows));
+    w.append(this._el("div", { class: "col" }, ...[sec[0], sec[1], this._saver(d), sec[2]].filter(Boolean)),
+      this._el("div", { class: "col" }, this._thermostat(d), this._voice(d), this._features(d)), this._system(d));
     if (!this._focusOut) {
       this._focusOut = true;
       this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
@@ -600,12 +607,24 @@ class HaPanelPanel extends HTMLElement {
       this._el("h3", {}, title), extra ? this._el("span", { class: "muted" }, extra) : null, this._el("span", { class: "chev" }, "▶"));
   }
 
-  // --- App (ab 0.53.0, HP-088): HA Panel oder Shelly Stargate, deinstallieren, Werkseinstellung ---
-  _app(d) {
+  // --- Erweitert (ab 0.56.0, volle Breite, zugeklappt): adb und App (ab 0.53.0, HP-088): HA Panel oder Shelly Stargate,
+  // deinstallieren, Werkseinstellung. Offen bleibt sie, solange eine Aktion läuft oder bestätigt werden muss.
+  _system(d) {
     const stargate = d.app === "stargate";
-    const card = this._card("App", { sub: stargate ? "Läuft mit Shelly Stargate" : "Läuft mit HA Panel",
-      help: "Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit." });
+    this._open = this._open || new Set();
+    const open = this._open.has("system") || this._busy === d.id || String(this._armed || "").startsWith(`app:${d.id}:`) || !!this._msgApp;
+    const card = this._card("", { sub: `${stargate ? "Läuft mit Shelly Stargate" : "Läuft mit HA Panel"} · adb, App-Wechsel, Deinstallieren, Werkseinstellungen` });
+    card.classList.add("wide");
+    const head = card.querySelector(".card-header");
+    head.classList.add("fold");
+    head.replaceChildren(this._el("span", { style: "flex:1" }, "Erweitert",
+      this._info("card:Erweitert", "Selten gebraucht: Fernwartung (adb) und App-Wechsel. Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit.")),
+      this._el("span", { class: "chev", style: open ? "transform:rotate(90deg)" : "" }, "▶"));
+    head.onclick = () => { this._open.has("system") ? this._open.delete("system") : this._open.add("system"); this._render(); };
+    head.style.cursor = "pointer";
     const c = card.content;
+    if (!open) { c.remove(); return card; }
+    for (const [k, l, h] of SYSTEM_ROWS) { const r = this._entRow(d, k, l, h); if (r) c.append(r); }
     const act = (action, label, warn) => {
       const key = `app:${d.id}:${action}`;
       const armed = this._armed === key;
@@ -639,7 +658,8 @@ class HaPanelPanel extends HTMLElement {
     const card = this._card("Funktionen", {
       help: "Abgewählte Funktionen verlieren ihre Entitäten; das Display liest und meldet sie nicht mehr." });
     const c = card.content;
-    if (!d.features.length) { c.append(this._el("div", { class: "muted" }, "Keine abwählbaren Funktionen gemeldet (Display noch nicht verbunden?).")); return card; }
+    const extra = FEATURE_ROWS.map(([k, l, h]) => this._entRow(d, k, l, h)).filter(Boolean);
+    if (!d.features.length) { c.append(this._el("div", { class: "muted" }, "Keine abwählbaren Funktionen gemeldet (Display noch nicht verbunden?)."), ...extra); return card; }
     const relay = d.thermostat.enabled ? `relay_${(d.thermostat.relay || 0) + 1}` : null;
     for (const f of d.features) {
       const used = f === relay;
@@ -651,6 +671,7 @@ class HaPanelPanel extends HTMLElement {
           await this._call({ type: "hapanel/config/features", device_id: d.id, off: [...off] });
         }, used)));
     }
+    c.append(...extra);
     return card;
   }
 
