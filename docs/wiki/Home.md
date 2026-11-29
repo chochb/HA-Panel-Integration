@@ -11,12 +11,12 @@ Start with the README ([English](https://github.com/chochb/HA-Panel-Integration/
 
 ## Pages
 
-- [Installation](Installation) – Marketplace/HACS, app source, adb, setting up a display
-- [Security](Security) – HA user, display key, adb
-- [Beta channel](Beta-Channel) – test new versions on chosen displays first
-- [Display settings, zoom, gestures](Display-Settings) – settings page on the display, zoom, title bar, start page, swipes and gestures
-- [Notifications](Notifications) – notify service, live activities, mute, actions
-- [Screensaver](Screensaver) – clock, photos, weather, dashboard page
-- [Stargate and uninstall](Stargate-and-Uninstall) – switch back to the Shelly app, uninstall, factory reset
-- [Troubleshooting](Troubleshooting)
-- [Contributing cards](Contributing-Cards) – AI prompt and pull request path for new cards
+- [Installation](Installation.md) – Marketplace/HACS, app source, adb, setting up a display
+- [Security](Security.md) – HA user, display key, adb
+- [Beta channel](Beta-Channel.md) – test new versions on chosen displays first
+- [Display settings, zoom, gestures](Display-Settings.md) – settings page on the display, zoom, title bar, start page, swipes and gestures
+- [Notifications](Notifications.md) – notify service, live activities, mute, actions
+- [Screensaver](Screensaver.md) – clock, photos, weather, dashboard page
+- [Stargate and uninstall](Stargate-and-Uninstall.md) – switch back to the Shelly app, uninstall, factory reset
+- [Troubleshooting](Troubleshooting.md)
+- [Contributing cards](Contributing-Cards.md) – AI prompt and pull request path for new cards
