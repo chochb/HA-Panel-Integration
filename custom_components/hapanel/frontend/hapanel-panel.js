@@ -966,6 +966,18 @@ class HaPanelPanel extends HTMLElement {
         c.append(this._row("Hinzufügen", { lock }, this._select("", [["", "– Entität wählen –"], ...opts], (x) => { if (x) save({ entities: [...list, x] }); })));
       }
     }
+    if (v.content !== "dashboard") {
+      // ab 0.56.1: Wiedergabe – nur sichtbar, während etwas spielt; Tippen öffnet die Details (ab App 2.22)
+      c.append(this._row("Wiedergabe", { help: "Mediaplayer (bis zu 4) erscheinen nur, während etwas spielt: Titel, Künstler, optional kleines Cover, ohne Tasten. Tippen öffnet die Details des Players (ab App 2.22). Tippen auf das Wetter öffnet die Wetter-Details.", lock }));
+      const media = [...(v.media || [])];
+      for (const id of media) c.append(this._row(name(id), { status: id, lock },
+        this._el("button", { class: "t", disabled: !!lock, onclick: () => save({ media: media.filter((x) => x !== id) }) }, "Entfernen")));
+      if (media.length < 4) {
+        const opts = ids((e) => e.startsWith("media_player.") && !media.includes(e)).map((e) => [e, name(e)]);
+        c.append(this._row("Mediaplayer hinzufügen", { lock }, this._select("", [["", "– wählen –"], ...opts], (x) => { if (x) save({ media: [...media, x] }); })));
+      }
+      c.append(this._row("Cover anzeigen", { lock }, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }), !!lock)));
+    }
     return card;
   }
 

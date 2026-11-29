@@ -29,6 +29,8 @@ DEFAULTS: dict[str, Any] = {
     "view": "",              # Dashboard-Seite (Pfad oder Nummer) bei content=dashboard
     "entities": [],          # Info-Entitäten
     "dim": 0,                # Helligkeit im Schoner in % (0: unverändert)
+    "media": [],             # ab 0.56.1: media_player.*, nur sichtbar während Wiedergabe (Titel, Künstler)
+    "media_cover": True,     # kleines Cover dazu
 }
 
 
@@ -57,6 +59,13 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
         if "." in e and e.split(".", 1)[0] in INFO_DOMAINS and e not in ents:
             ents.append(e)
     out["entities"] = ents[:MAX_ENTITIES]
+    med: list[str] = []
+    for e in cfg.get("media") or []:
+        e = str(e)
+        if e.startswith("media_player.") and e not in med:
+            med.append(e)
+    out["media"] = med[:4]
+    out["media_cover"] = bool(cfg.get("media_cover", True))
     return out
 
 
