@@ -1,5 +1,7 @@
 # HA Panel
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/chochb)
+
 **A native Home Assistant dashboard for Shelly Wall Displays.**
 
 [Deutsch](README.de.md) · [Wiki](docs/wiki/Home.md) · [Android app](https://github.com/chochb/hapanel)
@@ -132,6 +134,10 @@ See [Wiki › Troubleshooting](docs/wiki/Troubleshooting.md). Bugs and ideas:
 
 - Tests: `pytest` (analyzer tests run without Home Assistant; integration tests need
   `pytest-homeassistant-custom-component`). `tests/capabilities.json` holds sample app capabilities.
+
+## Support
+
+If HA Panel is useful to you, you can support its development via [GitHub Sponsors](https://github.com/sponsors/chochb).
 
 ## Disclaimer
 

@@ -20,8 +20,10 @@ Stand 29.11.2026. ✓ = erfüllt, ○ = offen (Maintainer / Release-Thread).
 ## hapanel (App)
 
 - ○ Repo öffentlich, LICENSE
+- ○ GitHub Sponsors: Profil in Prüfung; `.github/FUNDING.yml` (`github: chochb`) und Badges liegen bereit
 - ○ **Release-Build signiert** (eigener Release-Key, nicht Debug); Key-Wechsel heißt Neuinstallation auf allen Displays,
-  daher vor dem ersten öffentlichen Release festlegen
+  daher vor dem ersten öffentlichen Release festlegen. Heute: Keystore `~/.android/hapanel-signing.keystore` auf Jarvis
+  mit Passwort `android` (steht im Code) – Datei geheim halten und sichern, sonst keine Updates mehr möglich
 - ○ GitHub-Release je Version mit Assets `hapanel.json`, `hapanel.apk` (universell) und `hapanel-<abi>.apk`
   (Feld `abis` in hapanel.json) – Pfad `…/releases/latest/download/` passt dann zur Option „Quelle für App-Updates“
 - ○ Optional: Workflow, der beim Tag baut, signiert und die Assets hochlädt
