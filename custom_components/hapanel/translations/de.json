@@ -350,7 +350,7 @@
         "step": {
           "adb": {
             "title": "adb an {display} einschalten",
-            "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht.\n\nadb am Display einschalten (einmalig):\n1. Einstellungen › Über das Gerät: Zeilen Firmware (F) und Hardware (H) in der Folge F H F F H F H H antippen – die Android-Einstellungen öffnen sich.\n2. Entwickleroptionen: USB-Debugging einschalten.\n3. Rechner per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`.\n\nEin Original-Wall-Display (nur Shelly-App Stargate) braucht zuerst den Jailbreak. Absenden prüft erneut."
+            "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht.\n\nadb am Display einschalten (einmalig):\n1. Einstellungen › Allgemein › Über das Gerät: Zeilen Firmware (F) und Hardware (H) antippen – X2 ab Firmware 2.8.4: H F H H F F F F, ältere Firmware und andere Modelle: F H F F H F H H. Es öffnen sich die Shelly-Entwickleroptionen; ganz unten „Open Android settings“.\n2. Entwickleroptionen: USB-Debugging einschalten.\n3. Rechner per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`.\n\nEin Original-Wall-Display (nur Shelly-App Stargate) braucht zuerst den Jailbreak. Absenden prüft erneut."
           },
           "pair_failed": {
             "title": "adb an {display} nicht freigegeben",
@@ -560,7 +560,7 @@
       },
       "adb": {
         "title": "adb an {display} einschalten",
-        "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht.\n\nadb am Display einschalten (einmalig):\n1. Einstellungen › Über das Gerät: Zeilen Firmware (F) und Hardware (H) in der Folge F H F F H F H H antippen – die Android-Einstellungen öffnen sich.\n2. Entwickleroptionen: USB-Debugging einschalten.\n3. Rechner per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`.\n\nEin Original-Wall-Display (nur Shelly-App Stargate) braucht zuerst den Jailbreak. Absenden prüft erneut."
+        "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht.\n\nadb am Display einschalten (einmalig):\n1. Einstellungen › Allgemein › Über das Gerät: Zeilen Firmware (F) und Hardware (H) antippen – X2 ab Firmware 2.8.4: H F H H F F F F, ältere Firmware und andere Modelle: F H F F H F H H. Es öffnen sich die Shelly-Entwickleroptionen; ganz unten „Open Android settings“.\n2. Entwickleroptionen: USB-Debugging einschalten.\n3. Rechner per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`.\n\nEin Original-Wall-Display (nur Shelly-App Stargate) braucht zuerst den Jailbreak. Absenden prüft erneut."
       },
       "pair_failed": {
         "title": "adb an {display} nicht freigegeben",

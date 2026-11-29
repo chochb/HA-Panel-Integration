@@ -350,7 +350,7 @@
         "step": {
           "adb": {
             "title": "Enable adb on {display}",
-            "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there.\n\nTurn on adb on the display (once):\n1. Settings › About the device: tap the Firmware (F) and Hardware (H) lines in the order F H F F H F H H – Android settings open.\n2. Developer options: turn on USB debugging.\n3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`.\n\nAn original Wall Display (Shelly app Stargate only) needs the jailbreak first. Submit to check again."
+            "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there.\n\nTurn on adb on the display (once):\n1. Settings › General › About device: tap the Firmware (F) and Hardware (H) rows – X2 from firmware 2.8.4: H F H H F F F F, older firmware and other models: F H F F H F H H. The Shelly developer options open; at the bottom tap “Open Android settings”.\n2. Developer options: turn on USB debugging.\n3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`.\n\nAn original Wall Display (Shelly app Stargate only) needs the jailbreak first. Submit to check again."
           },
           "pair_failed": {
             "title": "adb not allowed on {display}",
@@ -560,7 +560,7 @@
       },
       "adb": {
         "title": "Enable adb on {display}",
-        "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there.\n\nTurn on adb on the display (once):\n1. Settings › About the device: tap the Firmware (F) and Hardware (H) lines in the order F H F F H F H H – Android settings open.\n2. Developer options: turn on USB debugging.\n3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`.\n\nAn original Wall Display (Shelly app Stargate only) needs the jailbreak first. Submit to check again."
+        "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there.\n\nTurn on adb on the display (once):\n1. Settings › General › About device: tap the Firmware (F) and Hardware (H) rows – X2 from firmware 2.8.4: H F H H F F F F, older firmware and other models: F H F F H F H H. The Shelly developer options open; at the bottom tap “Open Android settings”.\n2. Developer options: turn on USB debugging.\n3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`.\n\nAn original Wall Display (Shelly app Stargate only) needs the jailbreak first. Submit to check again."
       },
       "pair_failed": {
         "title": "adb not allowed on {display}",
