@@ -178,8 +178,22 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
     ch = await installer.async_channel(hass, host, title)
     if PANEL in (await ch.async_shell(f"pm list packages {PANEL}") or ""):
         raise HomeAssistantError(f"HA Panel ist auf {title} noch installiert (pm uninstall fehlgeschlagen)")
-    from . import login
+    await async_forget(hass, dev_id)
 
+
+async def async_forget(hass: HomeAssistant, dev_id: str, remove_device: bool = True) -> None:
+    """Display aus HA Panel entfernen, ohne das Display anzufassen (ab 0.55.1 auch „Gerät löschen“ in HA).
+
+    Einstellungen werden gesichert (kommen beim erneuten Einrichten zurück), Zugang widerrufen, Schlüssel verworfen,
+    Entitäts-IDs an Shelly zurückgegeben und der Shelly-Eintrag wieder aktiviert.
+    """
+    from . import login
+    from .devices import get_hub
+
+    hub = get_hub(hass)
+    dev = hub.devices.get(dev_id)
+    if dev is None:
+        return
     # Zuerst die Daten der Integration (sofort gespeichert), dann HA-Einträge – ein späterer Fehler lässt das Display
     # sonst halb entfernt zurück (0.53.6: Seitenleiste zeigte HA Panel, obwohl die App weg war)
     hub.archive_settings(dev)
@@ -193,7 +207,7 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
             ir.async_delete_issue(hass, DOMAIN, iid)
     await _step("IDs zurücktauschen", lambda: _swap(hass, dev, to_shelly=True))
     await _step("Shelly-Eintrag aktivieren", lambda: _shelly_entry(hass, dev, enable=True))
-    if (device := _panel_device(hass, dev_id)) is not None:
+    if remove_device and (device := _panel_device(hass, dev_id)) is not None:
         await _step("Gerät entfernen", lambda: dr.async_get(hass).async_remove_device(device.id))
 
 

@@ -244,6 +244,24 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return True
 
 
+async def async_remove_config_entry_device(hass: HomeAssistant, entry: ConfigEntry, device: Any) -> bool:
+    """„Gerät löschen“ in HA (ab 0.55.1): Display aus HA Panel entfernen, ohne es anzufassen.
+
+    Die App bleibt auf dem Display; meldet sie sich wieder, erscheint die Reparatur „Neues Display“. Sauber mit App:
+    Seitenleiste → App → „HA Panel deinstallieren“.
+    """
+    from . import switchover
+
+    dev_id = next((i for d, i in device.identifiers if d == DOMAIN), None)
+    if dev_id is None:
+        return True
+    hub = get_hub(hass)
+    if dev_id in hub.online and (hub.devices.get(dev_id) or {}).get("app") != "stargate":
+        raise HomeAssistantError("Display ist verbunden: bitte in der Seitenleiste HA Panel → App → „HA Panel deinstallieren“ verwenden")
+    await switchover.async_forget(hass, dev_id, remove_device=False)
+    return True
+
+
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Symbolskript, Entitäten und Prüfung entfernen."""
     get_checker(hass).async_stop()
