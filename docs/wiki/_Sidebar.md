@@ -1,6 +1,8 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Security](Security)
+- [Display settings, zoom, gestures](Display-Settings)
+- [Notifications](Notifications)
 - [Screensaver](Screensaver)
 - [Stargate and uninstall](Stargate-and-Uninstall)
 - [Troubleshooting](Troubleshooting)
