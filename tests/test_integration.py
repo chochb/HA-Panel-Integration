@@ -1020,8 +1020,12 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
         await flow._task
         res = await flow.async_step_install()
     assert res["step_id"] == "done" and flow._error is None
+    # ab 0.53.0 (HP-088): Abfrage, ob der Eintrag der Shelly-Integration deaktiviert wird (Standard ja)
     res = await flow.async_step_done()
+    assert res["type"] == "form" and res["step_id"] == "done"
+    res = await flow.async_step_done({"disable_shelly": True})
     assert res["type"] == "create_entry" and ir.async_get(hass).async_get_issue(DOMAIN, iid) is None
+    assert hass.config_entries.async_get_entry(sh.entry_id).disabled_by is not None
     cmds = [c for h, c in calls["shell"] if h == "192.0.2.121"]
     assert calls["apk"] == ["192.0.2.121"] and "setprop persist.adb.tcp.port 5555" in cmds
     assert any(c.startswith("cmd package set-home-activity") for c in cmds)
