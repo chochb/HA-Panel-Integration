@@ -123,6 +123,9 @@ class DeviceHub:
             if k:
                 self.archive[k] = saved
 
+    async def async_save_now(self) -> None:
+        await self._store.async_save({"devices": self.devices, "keys": self.keys, "logins": self.logins, "archive": self.archive})
+
     def _save(self) -> None:
         self._store.async_delay_save(lambda: {"devices": self.devices, "keys": self.keys, "logins": self.logins,
                                               "archive": self.archive}, 5)

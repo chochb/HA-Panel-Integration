@@ -47,11 +47,27 @@ def _ctx(hass: HomeAssistant, dev_id: str) -> tuple[Any, dict[str, Any], str, st
     return hub, dev, host, display_name(hass, dev_id, dev)
 
 
-async def _shell(hass: HomeAssistant, host: str, title: str, cmds: list[str]) -> None:
+async def _shell(hass: HomeAssistant, host: str, title: str, cmds: list[str]) -> Any:
+    """Befehle nacheinander; ab 0.53.7 bricht ein einzelner Fehler (z. B. Zeitüberschreitung nach „pm uninstall“) nicht
+    den ganzen Ablauf ab – nur ein fehlender adb-Zugang. Liefert den Kanal für Nachprüfungen."""
     ch = await installer.async_channel(hass, host, title)
     for cmd in cmds:
-        out = await ch.async_shell(cmd)
-        _LOGGER.debug("%s: %s → %s", title, cmd, (out or "").strip()[:200])
+        try:
+            out = await ch.async_shell(cmd)
+            _LOGGER.debug("%s: %s → %s", title, cmd, (out or "").strip()[:200])
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.warning("%s: %s fehlgeschlagen: %s", title, cmd, err)
+    return ch
+
+
+async def _step(what: str, coro: Any) -> None:
+    """HA-seitiger Schritt; Fehler protokollieren, Ablauf fortsetzen (ab 0.53.7)."""
+    try:
+        res = coro()
+        if asyncio.iscoroutine(res):
+            await res
+    except Exception:  # noqa: BLE001
+        _LOGGER.exception("Umschalten: %s fehlgeschlagen", what)
 
 
 def _swap(hass: HomeAssistant, dev: dict[str, Any], to_shelly: bool) -> None:
@@ -159,20 +175,26 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
             f"pm uninstall {PANEL}",
             f"am start -n {STARGATE_HOME}",
         ])
-    _swap(hass, dev, to_shelly=True)
-    await _shelly_entry(hass, dev, enable=True)
+    ch = await installer.async_channel(hass, host, title)
+    if PANEL in (await ch.async_shell(f"pm list packages {PANEL}") or ""):
+        raise HomeAssistantError(f"HA Panel ist auf {title} noch installiert (pm uninstall fehlgeschlagen)")
     from . import login
 
+    # Zuerst die Daten der Integration (sofort gespeichert), dann HA-Einträge – ein späterer Fehler lässt das Display
+    # sonst halb entfernt zurück (0.53.6: Seitenleiste zeigte HA Panel, obwohl die App weg war)
+    hub.archive_settings(dev)
     login.remove(hass, hub.logins.pop(dev_id, None))
-    hub.archive_settings(dev)  # ab 0.53.6: beim erneuten Einrichten übernehmen
     hub.devices.pop(dev_id, None)
     hub.keys.pop(dev_id, None)
-    hub._save()  # noqa: SLF001
+    hub.online.pop(dev_id, None)
+    await hub.async_save_now()
     for domain, iid in list(ir.async_get(hass).issues):
         if domain == DOMAIN and iid.endswith(dev_id):
             ir.async_delete_issue(hass, DOMAIN, iid)
+    await _step("IDs zurücktauschen", lambda: _swap(hass, dev, to_shelly=True))
+    await _step("Shelly-Eintrag aktivieren", lambda: _shelly_entry(hass, dev, enable=True))
     if (device := _panel_device(hass, dev_id)) is not None:
-        dr.async_get(hass).async_remove_device(device.id)
+        await _step("Gerät entfernen", lambda: dr.async_get(hass).async_remove_device(device.id))
 
 
 async def async_factory_reset(hass: HomeAssistant, dev_id: str) -> None:
