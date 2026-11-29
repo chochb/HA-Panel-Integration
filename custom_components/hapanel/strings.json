@@ -111,6 +111,9 @@
       "adb": {
         "name": "adb"
       },
+      "bt_proxy": {
+        "name": "Bluetooth proxy"
+      },
       "relay": {
         "name": "Relay {n}"
       }

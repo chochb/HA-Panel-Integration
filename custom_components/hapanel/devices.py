@@ -72,6 +72,8 @@ class DeviceHub:
         # adb am Display (ab 0.32.0, HP-047): Zustand von der App {enabled, control}, gehaltene Displays (Installation),
         # letzter Auftrag (gegen Pendeln)
         self.adb: dict[str, dict[str, Any]] = {}
+        # ab 0.54.0 (HP-095): Zustand des Bluetooth-Proxys je Display (Meldung der App ab 2.13)
+        self.bt_proxy: dict[str, dict[str, Any]] = {}
         self.adb_hold: set[str] = set()
         self._adb_sent: dict[str, float] = {}
         self._adb_diff: dict[str, int] = {}
@@ -112,8 +114,8 @@ class DeviceHub:
         self._loaded = True
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
-    ARCHIVE_KEYS = ("auto_mode", "base_theme", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "density", "screen", "adb_wanted")
+    ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
+                    "density", "screen", "adb_wanted", "order")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -179,6 +181,26 @@ class DeviceHub:
         send = self.online.get(dev_id)
         if send is not None:
             send({"type": "set_header", "show": bool(show)})
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
+    def bt_proxy_config(self, dev_id: str) -> dict[str, Any]:
+        """Auftrag für die App (ab 2.13): ein/aus, Name (Gerätename → ESPHome-Name), MAC des Displays."""
+        dev = self.devices.get(dev_id) or {}
+        name = display_name(self.hass, dev_id, dev)
+        return {"enabled": bool(dev.get("bt_proxy", False)), "name": name, "friendly_name": name,
+                "mac": ((dev.get("network") or {}).get("mac") or "").upper()}
+
+    async def async_set_bt_proxy(self, dev_id: str, on: bool) -> None:
+        """Bluetooth-Proxy (ESPHome-API) ein/aus (ab 0.54.0, HP-095); verbundenes Display bekommt es sofort."""
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        dev["bt_proxy"] = bool(on)
+        self._save()
+        send = self.online.get(dev_id)
+        if send is not None:
+            send({"type": "set_bt_proxy", **self.bt_proxy_config(dev_id)})
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     async def async_local_settings(self, dev_id: str, user_id: str | None, settings: dict[str, Any]) -> None:
@@ -803,6 +825,10 @@ class DeviceHub:
         screen = state.pop("screen", None)
         hw = state.pop("hw", None)
         adb = state.pop("adb", None)
+        btp = state.pop("bt_proxy", None)
+        if isinstance(btp, dict):
+            self.bt_proxy[dev_id] = btp
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if isinstance(hw, dict):
             self.hw[dev_id] = {**(self.hw.get(dev_id) or {}), **hw}
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)

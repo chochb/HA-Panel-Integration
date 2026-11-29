@@ -31,6 +31,7 @@ const SECTIONS = [
     ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
   ["Wartung", [["app_update", "Softwareupdate"], ["restart_app", "App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
     ["reboot", "Display neu starten", "Zweimal antippen (Sicherheitsabfrage)"], ["adb", "adb", "Installation/Update schalten es kurz selbst ein"],
+    ["bt_proxy", "Bluetooth-Proxy", "Display meldet sich als ESPHome-Gerät und leitet Bluetooth-Pakete an HA weiter (passiv, ab App 2.13). Danach in HA unter Einstellungen → Geräte & Dienste → Entdeckt „ESPHome“ hinzufügen."],
     ["problems", "Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"],
     ["reset_ignored", "Ignorierte Befunde zurücksetzen", "Als ignoriert markierte Befunde werden wieder gemeldet"]]],
 ];
@@ -56,8 +57,9 @@ const css = `
   .menu { background: none; border: 0; color: inherit; font-size: 22px; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; }
   .tabs { display: flex; align-self: stretch; margin-left: 24px; overflow-x: auto; scrollbar-width: none; }
   .tab { display: flex; align-items: center; padding: 0 16px; cursor: pointer; font-size: 14px; font-weight: 500; white-space: nowrap;
-         opacity: .7; border-bottom: 2px solid transparent; }
+         opacity: .7; border-bottom: 2px solid transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .tab.on { opacity: 1; border-bottom-color: var(--app-header-selection-bar-color, var(--app-header-text-color, #fff)); }
+  .tab.drag { opacity: 1; background: rgba(255, 255, 255, .15); cursor: grabbing; }
   .tab .off { font-weight: 400; opacity: .8; margin-left: 4px; }
   .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
   .col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -182,7 +184,7 @@ class HaPanelPanel extends HTMLElement {
     if (sig === this._lastSig) return;
     this._lastSig = sig;
     const a = this.shadowRoot.activeElement;
-    if (a && ["INPUT", "SELECT"].includes(a.tagName)) { this._stale = true; return; }
+    if (this._dragging || (a && ["INPUT", "SELECT"].includes(a.tagName))) { this._stale = true; return; }
     if (this._data) this._render();
   }
 
@@ -216,11 +218,62 @@ class HaPanelPanel extends HTMLElement {
     if (this._timer) return;
     this._timer = setInterval(() => {
       const a = this.shadowRoot.activeElement;
-      if (this._data && document.visibilityState === "visible" && !(a && ["INPUT", "SELECT"].includes(a.tagName)) && !this._pickOpen) this._reload();
+      if (this._data && document.visibilityState === "visible" && !(a && ["INPUT", "SELECT"].includes(a.tagName)) && !this._pickOpen && !this._dragging) this._reload();
     }, 15000);
   }
 
   disconnectedCallback() { clearInterval(this._timer); this._timer = null; }
+
+  // ab 0.53.8: Reiter-Reihenfolge per Ziehen (Maus: sofort nach 6 px, Touch: langes Drücken 400 ms), gespeichert in HA
+  _dragStart(ev) {
+    if (ev.button > 0) return;
+    const tab = ev.currentTarget, bar = tab.parentElement, x0 = ev.clientX, y0 = ev.clientY, touch = ev.pointerType !== "mouse";
+    this._dragged = false;
+    let on = false, timer = null;
+    const begin = () => {
+      on = true; this._dragged = true; this._dragging = true;
+      tab.classList.add("drag");
+      try { tab.setPointerCapture(ev.pointerId); } catch (e) { /* egal */ }
+    };
+    const noScroll = (e) => { if (on) e.preventDefault(); };
+    const move = (e) => {
+      if (!on) {
+        if (Math.hypot(e.clientX - x0, e.clientY - y0) < 6) return;
+        if (touch) { clearTimeout(timer); return end(); }
+        begin();
+      }
+      const over = [...bar.children].find((t) => t !== tab && (() => { const r = t.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right; })());
+      if (!over) return;
+      const r = over.getBoundingClientRect();
+      bar.insertBefore(tab, e.clientX < r.left + r.width / 2 ? over : over.nextSibling);
+    };
+    const end = () => {
+      clearTimeout(timer);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+      tab.removeEventListener("touchmove", noScroll);
+      tab.classList.remove("drag");
+      this._dragging = false;
+      if (!on && this._stale) this._render();
+      if (on) this._saveOrder([...bar.children].map((t) => t.dataset.id));
+      setTimeout(() => { this._dragged = false; }, 0);
+    };
+    if (touch) timer = setTimeout(begin, 400);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    tab.addEventListener("touchmove", noScroll, { passive: false });
+  }
+
+  async _saveOrder(ids) {
+    const old = this._data.displays.map((d) => d.id);
+    if (ids.join() === old.join()) return;
+    const by = Object.fromEntries(this._data.displays.map((d) => [d.id, d]));
+    this._data.displays = ids.map((i) => by[i]).filter(Boolean);
+    try { await this._hass.callWS({ type: "hapanel/config/order", device_ids: ids }); } catch (e) { this._msg = `Fehler: ${e.message || e}`; }
+    this._render();
+  }
 
   get _dev() { return this._data?.displays.find((d) => d.id === this._sel); }
 
@@ -377,8 +430,9 @@ class HaPanelPanel extends HTMLElement {
     const ds = this._data?.displays || [];
     r.append(this._el("div", { class: "header" }, this._el("div", { class: "toolbar" }, menu, this._el("div", { class: "title" }, "HA Panel"),
       this._el("div", { class: "tabs" }, ds.map((d) => this._el("div", {
-        class: `tab${d.id === this._sel ? " on" : ""}`, title: d.name,
-        onclick: () => { this._sel = d.id; this._resetDraft(); this._msg = ""; this._render(); },
+        class: `tab${d.id === this._sel ? " on" : ""}`, title: `${d.name} – ziehen zum Umsortieren`, "data-id": d.id,
+        onpointerdown: (ev) => this._dragStart(ev),
+        onclick: () => { if (this._dragged) return; this._sel = d.id; this._resetDraft(); this._msg = ""; this._render(); },
       }, d.area || d.name, d.online ? null : this._el("span", { class: "off" }, "· getrennt")))))));
     const w = this._el("div", { class: "wrap" });
     r.append(w);

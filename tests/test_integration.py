@@ -286,7 +286,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
     res = await device.receive_json()
-    assert res["success"] and res["result"] == {"night": False, "screen": {}, "header": True, "theme": ""}
+    assert res["success"] and {k: v for k, v in res["result"].items() if k != "bt_proxy"} == {"night": False, "screen": {}, "header": True, "theme": ""}
     await hass.async_block_till_done()
     assert not [e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode")]
 
@@ -300,7 +300,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     # neue Anmeldung bekommt den gespeicherten Wert
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
-    assert (await device2.receive_json())["result"] == {"night": True, "screen": {}, "header": True, "theme": ""}
+    assert {k: v for k, v in (await device2.receive_json())["result"].items() if k != "bt_proxy"} == {"night": True, "screen": {}, "header": True, "theme": ""}
 
 
 async def test_reset_ignored(hass: HomeAssistant, hass_ws_client) -> None:
@@ -517,6 +517,42 @@ async def test_header_switch(hass: HomeAssistant, hass_ws_client) -> None:
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.20"})
     assert (await device2.receive_json())["result"]["header"] is False
+
+
+async def test_bt_proxy(hass: HomeAssistant, hass_ws_client) -> None:
+    """Ab 0.54.0 (HP-095): Bluetooth-Proxy nur in der Seitenleiste (ohne Entität), Auftrag set_bt_proxy mit Name und MAC,
+    Anmeldeantwort bt_proxy, Zustandsmeldung der App als Wert der Einstellung."""
+    from homeassistant.helpers import entity_registry as er
+
+    from custom_components.hapanel import layout
+    from custom_components.hapanel.devices import get_hub
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "2.12",
+                            "name": "Arbeitszimmer", "network": {"ip": "192.0.2.120", "mac": "02:00:00:53:e0:a7"}})
+    res = await device.receive_json()
+    assert res["success"]
+    await hass.async_block_till_done()
+    assert er.async_get(hass).async_get_entity_id("switch", "hapanel", "az_bt_proxy") is None
+    hub = get_hub(hass)
+    assert layout.describe(hass, hub, "az")["bt_proxy"]["value"] is False
+
+    await layout.async_set(hass, hub, "az", "bt_proxy", True)
+    ev = (await device.receive_json())["event"]
+    while ev["type"] != "set_bt_proxy":  # vorher z. B. notify_sync nach der Anmeldung
+        ev = (await device.receive_json())["event"]
+    assert ev["type"] == "set_bt_proxy" and ev["enabled"] is True and ev["mac"] == "02:00:00:53:E0:A7" and ev["name"]
+    assert layout.describe(hass, hub, "az")["bt_proxy"]["value"] is True
+
+    await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "az",
+                            "bt_proxy": {"enabled": True, "status": "verbunden", "ads": 5}})
+    assert (await device.receive_json())["success"]
+    assert hub.bt_proxy["az"]["status"] == "verbunden"
+
+    device2 = await hass_ws_client(hass)
+    await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "2.12"})
+    assert (await device2.receive_json())["result"]["bt_proxy"]["enabled"] is True
 
 
 async def test_theme_select(hass: HomeAssistant, hass_ws_client) -> None:

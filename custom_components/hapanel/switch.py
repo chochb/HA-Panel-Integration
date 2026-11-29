@@ -24,7 +24,8 @@ from .screen import ScreenEntity
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
-                                       lambda hub, dev_id: [HeaderSwitch(hub, dev_id), AdbSwitch(hub, dev_id), MuteSwitch(hub, dev_id)]
+                                       lambda hub, dev_id: [HeaderSwitch(hub, dev_id), AdbSwitch(hub, dev_id), MuteSwitch(hub, dev_id),
+                                                                     BtProxySwitch(hub, dev_id)]
                                        + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES]
                                        + [Relay(hub, dev_id, i) for i in range(hw_relays(hub, dev_id))])
 
@@ -196,6 +197,43 @@ class AdbSwitch(DisplayEntity, SwitchEntity):
     async def _set(self, on: bool) -> None:
         try:
             await self.hub.async_set_adb_wanted(self.dev_id, on)
+        except LookupError as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
+            ) from err
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._set(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._set(False)
+
+
+class BtProxySwitch(DisplayEntity, SwitchEntity):
+    """Bluetooth-Proxy (ab 0.54.0, HP-095, App ab 2.13): das Display meldet sich als ESPHome-Gerät (Port 6053) und leitet
+    BLE-Werbepakete an HA weiter (passiv). Nach dem Einschalten findet HA es unter „Entdeckt“ (ESPHome) – einmal
+    hinzufügen. Zustand = Einstellung; Attribute zeigen, was die App meldet (Status, Pakete, verbundener HA).
+    """
+
+    _attr_icon = "mdi:bluetooth-connect"
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "bt_proxy")
+
+    @property
+    def is_on(self) -> bool:
+        return bool(self.dev.get("bt_proxy", False))
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        st = self.hub.bt_proxy.get(self.dev_id) or {}
+        return {"status": st.get("status"), "esphome_name": st.get("name"), "port": st.get("port"),
+                "advertisements": st.get("ads"), "client": st.get("client")}
+
+    async def _set(self, on: bool) -> None:
+        try:
+            await self.hub.async_set_bt_proxy(self.dev_id, on)
         except LookupError as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"

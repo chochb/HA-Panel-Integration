@@ -31,7 +31,7 @@ PANEL_JS = "hapanel-panel.js"
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_device_voice, ws_config_away, ws_config_on_device, ws_config_auto_mode,
-                    ws_config_setting, ws_device_app):
+                    ws_config_setting, ws_device_app, ws_config_order):
         websocket_api.async_register_command(hass, handler)
 
 
@@ -126,6 +126,26 @@ def _area(hass: HomeAssistant, dev_id: str) -> str | None:
     return area.name if area else None
 
 
+def _ordered(hub) -> list[str]:
+    ids = list(hub.devices)
+    return sorted(ids, key=lambda d: (hub.devices[d].get("order", len(ids) + ids.index(d)), ids.index(d)))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/order", vol.Required("device_ids"): [str]})
+@websocket_api.async_response
+async def ws_config_order(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Ab 0.53.8: Reihenfolge der Display-Reiter in der Seitenleiste (Ziehen der Reiter) speichern."""
+    hub = get_hub(hass)
+    await hub.async_load()
+    ids = [d for d in msg["device_ids"] if d in hub.devices]
+    ids += [d for d in _ordered(hub) if d not in ids]
+    for i, d in enumerate(ids):
+        hub.devices[d]["order"] = i
+    hub._save()
+    connection.send_result(msg["id"], {"device_ids": ids})
+
+
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/list"})
 @websocket_api.async_response
@@ -134,7 +154,8 @@ async def ws_config_list(hass: HomeAssistant, connection: websocket_api.ActiveCo
     await hub.async_load()
     helpers = sorted(hass.states.async_entity_ids("schedule"))
     connection.send_result(msg["id"], {
-        "displays": [_display(hass, hub, d) for d in hub.devices],
+        # ab 0.53.8: Reihenfolge der Reiter wie in der Seitenleiste festgelegt (Feld „order“), neue Displays hinten
+        "displays": [_display(hass, hub, d) for d in _ordered(hub)],
         "sensors": thermostat.candidates(hass),
         "helpers": [{"entity_id": h, "name": (hass.states.get(h).attributes.get("friendly_name") or h)} for h in helpers],
         # ab 0.53.5: Version der Integration (Badge in der Seitenleiste)
