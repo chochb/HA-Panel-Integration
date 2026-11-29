@@ -21,5 +21,5 @@
 - Display (adb on): `adb logcat -G 4M` (bigger buffer, the camera decoder fills the default one), then
   `adb logcat | grep -i hapanel`.
 
-When opening an [issue](https://github.com/chochb/hapanel-integration/issues), include display model, app and
+When opening an [issue](https://github.com/chochb/HA-Panel-Integration/issues), include display model, app and
 integration version and the log lines.

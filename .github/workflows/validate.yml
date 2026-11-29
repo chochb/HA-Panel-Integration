@@ -12,9 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: home-assistant/actions/hassfest@master
 
-  # HACS prüft nur öffentliche Repos – beim Marketplace-Release wieder aktivieren
   hacs:
-    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: hacs/action@main

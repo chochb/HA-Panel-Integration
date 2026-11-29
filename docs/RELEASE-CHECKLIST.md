@@ -9,18 +9,19 @@ Stand 29.11.2026. ✓ = erfüllt, ○ = offen (Maintainer / Release-Thread).
 - ✓ Genau eine Integration unter `custom_components/`
 - ✓ hassfest-Workflow (`.github/workflows/validate.yml`)
 - ✓ Brand-Icons lokal (`custom_components/hapanel/brand/`)
-- ○ Repo **öffentlich** schalten (HACS liest nur öffentliche Repos)
+- ✓ Repo öffentlich (HA-Panel-Integration, 29.11.2026)
 - ○ Repo-Beschreibung und Topics setzen (z. B. `home-assistant`, `hacs`, `shelly`, `wall-display`, `lovelace`)
 - ✓ LICENSE: MIT (Entscheidung 29.11.2026, alle Repos)
-- ○ Im `validate.yml` den HACS-Job aktivieren (`if: false` entfernen), nach Veröffentlichung grün
+- ✓ HACS-Prüfung in `validate.yml` aktiv
 - ○ **GitHub-Release** mit Tag = manifest-Version (z. B. `v0.56.5`); HACS bietet Releases als Versionen an
 - ○ Optional später: Aufnahme in HACS-Default (PR an `hacs/default`), braucht grüne HACS-Action und Release
-- ○ Hinweis: Beispiel `http://192.0.2.10:8790/dist` in den Optionen (config_flow.py) ist privat, durch GitHub-URL ersetzen
+- ✓ Historie bereinigt (E-Mail, IPs, MACs, Vorname), neue Repos HA-Panel / HA-Panel-Integration (29.11.2026)
+- ✓ HA 2026.11: HACS heißt jetzt Marketplace (Einstellungen › Marketplace › Über Link hinzufügen), `hacs.json` bleibt Pflicht
 
 ## hapanel (App)
 
 - ✓ LICENSE MIT (Wake-Word-Modelle bleiben Apache-2.0)
-- ○ Repo öffentlich
+- ✓ Repo öffentlich (HA-Panel)
 - ○ GitHub Sponsors: Profil in Prüfung; `.github/FUNDING.yml` (`github: chochb`) und Badges liegen bereit
 - ✓ Signatur ab App 2.26 ohne Passwort im Code (Umgebung `HAPANEL_KEYSTORE_PASSWORD` bzw. `~/.android/hapanel-signing.properties`)
 - ○ Maintainer: Keystore-Passwort auf Jarvis ändern, properties-Datei anlegen, Keystore + Passwort sichern (Passwortmanager)
@@ -37,5 +38,5 @@ Stand 29.11.2026. ✓ = erfüllt, ○ = offen (Maintainer / Release-Thread).
 
 - `docs/wiki/*.md` sind die Wiki-Seiten. GitHub-Wiki ist für private Repos (Free) nicht verfügbar.
   Nach dem Öffentlichschalten: Wiki aktivieren, erste Seite anlegen, dann
-  `git clone https://github.com/chochb/hapanel-integration.wiki.git` und `docs/wiki/*` hineinkopieren und pushen.
+  `git clone https://github.com/chochb/HA-Panel-Integration.wiki.git` und `docs/wiki/*` hineinkopieren und pushen.
   Danach `HELP_URL` in `frontend/hapanel-panel.js` auf `…/wiki` umstellen (optional).
