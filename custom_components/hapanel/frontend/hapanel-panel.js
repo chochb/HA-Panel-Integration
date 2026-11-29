@@ -11,6 +11,7 @@
 // Ab 0.53.0 (HP-088): Karte „App“: zu Shelly Stargate/HA Panel umschalten, deinstallieren, Werkseinstellung (switchover.py).
 // Ab 0.56.0: Neuordnung: Startseite unter Anzeige, Bluetooth-Proxy unter Funktionen; adb und App-Wechsel/Deinstallieren/
 // Werkseinstellung in „Erweitert“ (volle Breite, zugeklappt, ganz unten). Rechts Thermostat, Sprachassistent, Funktionen.
+// Schoner-Fotos: Quellen als Liste, Medienordner per Auswahlfenster (media_source/browse_media), Bild-URL nur auf Wunsch.
 
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
@@ -934,13 +935,23 @@ class HaPanelPanel extends HTMLElement {
       c.append(this._row("Wetter", { lock }, this._select(v.weather, [["", "– ohne –"], ...ids((e) => e.startsWith("weather.")).map((e) => [e, name(e)])], (x) => save({ weather: x }))));
     }
     if (v.content === "photos") {
-      c.append(this._row("Fotos", { help: "Eine Quelle je Zeile: Medienordner (media-source://…, auch Immich oder Google Fotos über HA), „zufall“ (Zufallsfotos aus dem Internet), „wetter“ (Fotos passend zum aktuellen Wetter, Wetter-Entität nötig), Bild- oder Kamera-Entität (image.…, camera.…) oder Bild-URL (ab App 2.17)", lock }));
-      const addLine = (x) => { if (x) save({ photos: [...(v.photos || "").split("\n").filter((l) => l.trim()), x].join("\n") }); };
+      c.append(this._row("Fotos", { help: "Mehrere Quellen möglich: Medienordner (Auswahlfenster, auch Immich oder Google Fotos über HA), „zufall“ (Zufallsfotos aus dem Internet), „wetter“ (Fotos passend zum aktuellen Wetter, Wetter-Entität nötig), Bild- oder Kamera-Entität (image.…, camera.…) oder Bild-URL (ab App 2.17)", lock }));
+      // ab 0.56.0: Quellen als Liste mit Entfernen; Medienordner über Auswahlfenster (media_source/browse_media), Bild-URL als Eingabe
+      const lines = (v.photos || "").split("\n").map((l) => l.trim()).filter(Boolean);
+      const setLines = (ls) => save({ photos: ls.join("\n") });
+      const addLine = (x) => { if (x && !lines.includes(x)) setLines([...lines, x]); };
+      const label = (l) => l === "zufall" ? "Zufallsfotos (Internet)" : l === "wetter" ? "Wetterfotos (Internet)"
+        : /^(image|camera)\./.test(l) ? `${name(l)} (${l.split(".")[0]})` : l.startsWith("media-source://") ? `Medienordner ${decodeURIComponent(l.replace(/^media-source:\/\/media_source\/?/, "").replace(/^media-source:\/\//, "")) || "(alle)"}` : l;
+      for (const l of lines) c.append(this._row(label(l), { status: l === label(l) || l === "zufall" || l === "wetter" ? null : l, lock },
+        this._el("button", { class: "t", disabled: !!lock, onclick: () => setLines(lines.filter((x) => x !== l)) }, "Entfernen")));
       c.append(this._row("Quelle hinzufügen", { lock }, this._select("", [["", "– wählen –"], ["zufall", "Zufallsfotos (Internet)"], ["wetter", "Wetterfotos (Internet)"],
-        ["media-source://media_source/local", "Medienordner „Lokale Medien“"],
-        ...ids((e) => e.startsWith("image.") || e.startsWith("camera.")).map((e) => [e, `${name(e)} (${e.split(".")[0]})`])], addLine)));
-      c.append(this._el("textarea", { rows: 3, style: "width:100%;box-sizing:border-box", disabled: !!lock,
-        placeholder: "media-source://media_source/local/Fotos", onchange: (ev) => save({ photos: ev.target.value }) }, v.photos || ""));
+        ["@media", "Medienordner …"], ["@url", "Bild-URL …"],
+        ...ids((e) => e.startsWith("image.") || e.startsWith("camera.")).map((e) => [e, `${name(e)} (${e.split(".")[0]})`])],
+        (x) => { if (x === "@media") this._mediaBrowse(""); else if (x === "@url") { this._photoUrl = true; this._render(); } else addLine(x); })));
+      if (this._photoUrl && !lock) c.append(this._row("Bild-URL", null, this._el("input", { type: "url", placeholder: "https://…", style: "flex:1 1 200px",
+        onchange: (ev) => { this._photoUrl = false; addLine(ev.target.value.trim()); } }),
+        this._el("button", { class: "t", onclick: () => { this._photoUrl = false; this._render(); } }, "Abbrechen")));
+      if (this._media && !lock) c.append(this._mediaPane((id) => addLine(id)));
       c.append(this._row("Wechsel nach (s)", { lock }, num("photo_interval", 5, 3600, 5)));
     }
     c.append(this._row("Helligkeit im Schoner (%)", { help: "0 = unverändert", lock }, num("dim", 0, 100, 5)));
@@ -956,6 +967,41 @@ class HaPanelPanel extends HTMLElement {
       }
     }
     return card;
+  }
+
+  // --- Medienordner wählen (ab 0.56.0): Ordner in HA-Medien durchklicken, „Diesen Ordner nehmen“ ---
+  async _mediaBrowse(id) {
+    this._media = { id, loading: true, path: this._media?.path || [] };
+    this._pickOpen = true;
+    this._render();
+    try {
+      const r = await this._hass.callWS({ type: "media_source/browse_media", ...(id ? { media_content_id: id } : {}) });
+      this._media = { ...this._media, loading: false, node: r };
+    } catch (e) { this._media = { ...this._media, loading: false, err: e.message || String(e) }; }
+    this._render();
+  }
+
+  _mediaPane(onpick) {
+    const m = this._media;
+    const close = () => { this._media = null; this._pickOpen = false; this._render(); };
+    const box = this._el("div", { class: "guide" });
+    const n = m.node;
+    const back = m.path.length ? this._el("button", { class: "t", onclick: () => { const p = m.path.slice(0, -1); const prev = m.path[m.path.length - 1]; this._media.path = p; this._mediaBrowse(prev); } }, "← Zurück") : null;
+    box.append(this._el("div", { class: "pick-bar", style: "display:flex;align-items:center;gap:8px" },
+      this._el("strong", { style: "flex:1" }, n?.title || "Medien"), back,
+      this._el("button", { class: "t", onclick: close }, "Abbrechen")));
+    if (m.loading) { box.append(this._el("div", { class: "muted" }, "Lädt …")); return box; }
+    if (m.err) { box.append(this._el("div", { class: "err" }, `Fehler: ${m.err}`)); return box; }
+    const kids = (n.children || []).filter((k) => k.can_expand);
+    const list = this._el("div", { class: "pick-list" }, ...(kids.length ? kids.map((k) => this._el("div", { class: "pick-item", onclick: () => {
+      this._media.path = [...m.path, m.id]; this._mediaBrowse(k.media_content_id); } },
+      this._el("span", { class: "pick-icon" }, "📁"), this._el("span", { class: "pick-text" }, k.title), this._el("span", { class: "pick-meta" }, "›")))
+      : [this._el("div", { class: "muted pick-none" }, "Keine Unterordner.")]));
+    box.append(list);
+    const imgs = (n.children || []).filter((k) => !k.can_expand && (k.media_class === "image" || /^image\//.test(k.media_content_type || ""))).length;
+    if (m.id) box.append(this._el("div", { class: "row" }, this._el("label", {}, `Dieser Ordner${imgs ? ` · ${imgs} ${imgs === 1 ? "Bild" : "Bilder"}` : ""}`),
+      this._el("button", { class: "b", onclick: () => { const id = m.id; close(); onpick(id); } }, "Ordner nehmen")));
+    return box;
   }
 
   // --- Sprachassistent (HP-085) ---
