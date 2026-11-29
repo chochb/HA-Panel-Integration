@@ -134,7 +134,7 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     result["header"] = bool(dev.get("header", True))
     # Grundtheme (ab 0.23.0, App ab 1.22); immer mitgeben, "" = nicht gewählt (App setzt einen gespeicherten Wert zurück)
     result["theme"] = dev.get("base_theme") or ""
-    # Bluetooth-Proxy (ab 0.54.0, App ab 2.12); immer mitgeben, damit ein ausgeschalteter Proxy auch aus bleibt
+    # Bluetooth-Proxy (ab 0.54.0, App ab 2.13); immer mitgeben, damit ein ausgeschalteter Proxy auch aus bleibt
     if dev:
         result["bt_proxy"] = hub.bt_proxy_config(info["device_id"])
     connection.send_result(msg_id, result)
@@ -193,7 +193,7 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Optional("adb"): dict,
         # ab App 1.57 (HP-039/HP-040): Sensoren, Relais, Eingang
         vol.Optional("hw"): dict,
-        # ab App 2.12 (HP-095): Bluetooth-Proxy {enabled, status, port, ads, client, name}
+        # ab App 2.13 (HP-095): Bluetooth-Proxy {enabled, status, port, ads, client, name}
         vol.Optional("bt_proxy"): dict,
     }
 )

@@ -72,7 +72,7 @@ class DeviceHub:
         # adb am Display (ab 0.32.0, HP-047): Zustand von der App {enabled, control}, gehaltene Displays (Installation),
         # letzter Auftrag (gegen Pendeln)
         self.adb: dict[str, dict[str, Any]] = {}
-        # ab 0.54.0 (HP-095): Zustand des Bluetooth-Proxys je Display (Meldung der App ab 2.12)
+        # ab 0.54.0 (HP-095): Zustand des Bluetooth-Proxys je Display (Meldung der App ab 2.13)
         self.bt_proxy: dict[str, dict[str, Any]] = {}
         self.adb_hold: set[str] = set()
         self._adb_sent: dict[str, float] = {}
@@ -115,7 +115,7 @@ class DeviceHub:
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "density", "screen", "adb_wanted")
+                    "density", "screen", "adb_wanted", "order")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -184,7 +184,7 @@ class DeviceHub:
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     def bt_proxy_config(self, dev_id: str) -> dict[str, Any]:
-        """Auftrag für die App (ab 2.12): ein/aus, Name (Gerätename → ESPHome-Name), MAC des Displays."""
+        """Auftrag für die App (ab 2.13): ein/aus, Name (Gerätename → ESPHome-Name), MAC des Displays."""
         dev = self.devices.get(dev_id) or {}
         name = display_name(self.hass, dev_id, dev)
         return {"enabled": bool(dev.get("bt_proxy", False)), "name": name, "friendly_name": name,

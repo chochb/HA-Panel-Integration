@@ -210,7 +210,7 @@ class AdbSwitch(DisplayEntity, SwitchEntity):
 
 
 class BtProxySwitch(DisplayEntity, SwitchEntity):
-    """Bluetooth-Proxy (ab 0.54.0, HP-095, App ab 2.12): das Display meldet sich als ESPHome-Gerät (Port 6053) und leitet
+    """Bluetooth-Proxy (ab 0.54.0, HP-095, App ab 2.13): das Display meldet sich als ESPHome-Gerät (Port 6053) und leitet
     BLE-Werbepakete an HA weiter (passiv). Nach dem Einschalten findet HA es unter „Entdeckt“ (ESPHome) – einmal
     hinzufügen. Zustand = Einstellung; Attribute zeigen, was die App meldet (Status, Pakete, verbundener HA).
     """
