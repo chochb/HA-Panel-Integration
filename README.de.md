@@ -140,6 +140,10 @@ Siehe [Wiki › Fehlersuche](docs/wiki/Troubleshooting.md). Fehler und Ideen:
 
 Wenn dir HA Panel hilft, kannst du die Entwicklung über [GitHub Sponsors](https://github.com/sponsors/chochb) unterstützen.
 
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
+
 ## Hinweis
 
 HA Panel steht in keiner Verbindung zu Shelly / Allterco Robotics oder Home Assistant. Shelly und Wall Display

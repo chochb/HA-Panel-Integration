@@ -11,7 +11,7 @@ Stand 29.11.2026. ✓ = erfüllt, ○ = offen (Maintainer / Release-Thread).
 - ✓ Brand-Icons lokal (`custom_components/hapanel/brand/`)
 - ○ Repo **öffentlich** schalten (HACS liest nur öffentliche Repos)
 - ○ Repo-Beschreibung und Topics setzen (z. B. `home-assistant`, `hacs`, `shelly`, `wall-display`, `lovelace`)
-- ○ **LICENSE** wählen und einchecken (Vorschlag: Apache-2.0 oder MIT; Wake-Word-Modelle sind Apache-2.0)
+- ✓ LICENSE: MIT (Entscheidung 29.11.2026, alle Repos)
 - ○ Im `validate.yml` den HACS-Job aktivieren (`if: false` entfernen), nach Veröffentlichung grün
 - ○ **GitHub-Release** mit Tag = manifest-Version (z. B. `v0.56.5`); HACS bietet Releases als Versionen an
 - ○ Optional später: Aufnahme in HACS-Default (PR an `hacs/default`), braucht grüne HACS-Action und Release
@@ -19,7 +19,8 @@ Stand 29.11.2026. ✓ = erfüllt, ○ = offen (Maintainer / Release-Thread).
 
 ## hapanel (App)
 
-- ○ Repo öffentlich, LICENSE
+- ✓ LICENSE MIT (Wake-Word-Modelle bleiben Apache-2.0)
+- ○ Repo öffentlich
 - ○ GitHub Sponsors: Profil in Prüfung; `.github/FUNDING.yml` (`github: chochb`) und Badges liegen bereit
 - ○ **Release-Build signiert** (eigener Release-Key, nicht Debug); Key-Wechsel heißt Neuinstallation auf allen Displays,
   daher vor dem ersten öffentlichen Release festlegen. Heute: Keystore `~/.android/hapanel-signing.keystore` auf Jarvis
