@@ -913,7 +913,11 @@ class HaPanelPanel extends HTMLElement {
       c.append(this._row("Wetter", { lock }, this._select(v.weather, [["", "– ohne –"], ...ids((e) => e.startsWith("weather.")).map((e) => [e, name(e)])], (x) => save({ weather: x }))));
     }
     if (v.content === "photos") {
-      c.append(this._row("Fotos", { help: "Medienordner (media-source://media_source/local/…) oder Bild-URLs, eine je Zeile (Internetquellen, z. B. Webcam-Bild)", lock }));
+      c.append(this._row("Fotos", { help: "Eine Quelle je Zeile: Medienordner (media-source://…, auch Immich oder Google Fotos über HA), „zufall“ (Zufallsfotos aus dem Internet), „wetter“ (Fotos passend zum aktuellen Wetter, Wetter-Entität nötig), Bild- oder Kamera-Entität (image.…, camera.…) oder Bild-URL (ab App 2.17)", lock }));
+      const addLine = (x) => { if (x) save({ photos: [...(v.photos || "").split("\n").filter((l) => l.trim()), x].join("\n") }); };
+      c.append(this._row("Quelle hinzufügen", { lock }, this._select("", [["", "– wählen –"], ["zufall", "Zufallsfotos (Internet)"], ["wetter", "Wetterfotos (Internet)"],
+        ["media-source://media_source/local", "Medienordner „Lokale Medien“"],
+        ...ids((e) => e.startsWith("image.") || e.startsWith("camera.")).map((e) => [e, `${name(e)} (${e.split(".")[0]})`])], addLine)));
       c.append(this._el("textarea", { rows: 3, style: "width:100%;box-sizing:border-box", disabled: !!lock,
         placeholder: "media-source://media_source/local/Fotos", onchange: (ev) => save({ photos: ev.target.value }) }, v.photos || ""));
       c.append(this._row("Wechsel nach (s)", { lock }, num("photo_interval", 5, 3600, 5)));

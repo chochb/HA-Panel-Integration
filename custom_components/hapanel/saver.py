@@ -24,7 +24,7 @@ DEFAULTS: dict[str, Any] = {
     "seconds": False,
     "date": True,
     "weather": "",           # weather.* (leer: ohne)
-    "photos": "",            # media-source://… oder Bild-URLs (eine je Zeile)
+    "photos": "",            # je Zeile: media-source://…, zufall, wetter, image.*/camera.*, Bild-URL
     "photo_interval": 30,    # s je Foto
     "view": "",              # Dashboard-Seite (Pfad oder Nummer) bei content=dashboard
     "entities": [],          # Info-Entitäten
