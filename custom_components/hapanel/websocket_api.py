@@ -134,6 +134,9 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     result["header"] = bool(dev.get("header", True))
     # Grundtheme (ab 0.23.0, App ab 1.22); immer mitgeben, "" = nicht gewählt (App setzt einen gespeicherten Wert zurück)
     result["theme"] = dev.get("base_theme") or ""
+    # Bluetooth-Proxy (ab 0.54.0, App ab 2.12); immer mitgeben, damit ein ausgeschalteter Proxy auch aus bleibt
+    if dev:
+        result["bt_proxy"] = hub.bt_proxy_config(info["device_id"])
     connection.send_result(msg_id, result)
     # offene Mitteilungen zustellen (ab 0.41.0, HP-074); ältere Apps ignorieren den Auftrag
     from .notifications import get_notifier
@@ -190,6 +193,8 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Optional("adb"): dict,
         # ab App 1.57 (HP-039/HP-040): Sensoren, Relais, Eingang
         vol.Optional("hw"): dict,
+        # ab App 2.12 (HP-095): Bluetooth-Proxy {enabled, status, port, ads, client, name}
+        vol.Optional("bt_proxy"): dict,
     }
 )
 @websocket_api.async_response
@@ -200,7 +205,7 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
                                                theme=msg.get("theme"),
                                                stats=msg.get("stats"), screen=msg.get("screen"),
                                                takes_over=msg.get("takes_over"), hardware=msg.get("hardware"),
-                                               adb=msg.get("adb"), hw=msg.get("hw"))
+                                               adb=msg.get("adb"), hw=msg.get("hw"), bt_proxy=msg.get("bt_proxy"))
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return

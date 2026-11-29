@@ -31,6 +31,7 @@ const SECTIONS = [
     ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
   ["Wartung", [["app_update", "Softwareupdate"], ["restart_app", "App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
     ["reboot", "Display neu starten", "Zweimal antippen (Sicherheitsabfrage)"], ["adb", "adb", "Installation/Update schalten es kurz selbst ein"],
+    ["bt_proxy", "Bluetooth-Proxy", "Display meldet sich als ESPHome-Gerät und leitet Bluetooth-Pakete an HA weiter (passiv, ab App 2.12). Danach in HA unter Einstellungen → Geräte & Dienste → Entdeckt „ESPHome“ hinzufügen."],
     ["problems", "Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"],
     ["reset_ignored", "Ignorierte Befunde zurücksetzen", "Als ignoriert markierte Befunde werden wieder gemeldet"]]],
 ];

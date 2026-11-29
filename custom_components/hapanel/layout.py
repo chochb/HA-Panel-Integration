@@ -20,7 +20,7 @@ from .const import DOMAIN
 
 PANEL_ONLY = (
     "adb", "restart_app", "reboot", "auto_brightness", "wake_on_proximity", "wake_on_touch", "screen_saver_delay",
-    "lux_dark", "lux_bright", "dashboard", "reset_ignored", "problems", "home_on_wake", "theme_mode",
+    "lux_dark", "lux_bright", "dashboard", "reset_ignored", "problems", "home_on_wake", "theme_mode", "bt_proxy",
 )
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
@@ -65,6 +65,8 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
     domain = None
     if key == "adb":
         domain, ent = "switch", switch.AdbSwitch(hub, dev_id)
+    elif key == "bt_proxy":  # ab 0.54.0 (HP-095)
+        domain, ent = "switch", switch.BtProxySwitch(hub, dev_id)
     elif key in {k for _, k, _ in switch.SCREEN_SWITCHES}:
         setting, _, icon = next(d for d in switch.SCREEN_SWITCHES if d[1] == key)
         domain, ent = "switch", switch.ScreenSwitch(hub, dev_id, setting, key, icon)
