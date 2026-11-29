@@ -111,6 +111,7 @@ async def async_to_stargate(hass: HomeAssistant, dev_id: str) -> None:
             "settings put global adb_enabled 1",
             f"cmd package set-home-activity {STARGATE_HOME}",
             f"pm enable {STARGATE}",
+            f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
             f"am force-stop {PANEL}",
             f"pm disable-user --user 0 {PANEL}",
             f"am start -n {STARGATE_HOME}",
@@ -128,6 +129,7 @@ async def async_to_hapanel(hass: HomeAssistant, dev_id: str) -> None:
     hub, dev, host, title = _ctx(hass, dev_id)
     await _shell(hass, host, title, [
         f"pm enable {PANEL}",
+        f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
         f"cmd package set-home-activity {PANEL_HOME}",
         f"am start -n {PANEL_HOME}",
     ])
@@ -146,6 +148,7 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
         await _shell(hass, host, title, [
             "settings put global adb_enabled 1",
             f"pm enable {STARGATE}",
+            f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
             f"cmd package set-home-activity {STARGATE_HOME}",
             f"am force-stop {PANEL}",
             f"pm uninstall {PANEL}",

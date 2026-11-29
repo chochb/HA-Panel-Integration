@@ -37,6 +37,7 @@ APK_DIR = "hapanel"
 APK_NAME = "hapanel.apk"
 INFO_NAME = "hapanel.json"
 PANEL_PACKAGE = "io.github.chochb.hapanel"
+JAILBREAK_LAUNCHER = "l.l"  # Launcher des Jailbreaks; meldet sich auch als Startbildschirm
 
 
 def apk_path(hass: HomeAssistant, name: str = APK_NAME) -> Path:
@@ -131,6 +132,8 @@ START_RIGHTS: tuple[str, ...] = (
     # ab 0.28.0 (HP-038, Entscheidung 22.11.2026): HA Panel ist Startbildschirm (App ab 1.51
     # meldet sich als HOME an; ältere Apps: Befehl schlägt fehl, wird übergangen). Rückfall: Jailbreak-Launcher l.l bleibt.
     f"cmd package set-home-activity {PANEL_PACKAGE}/.MainActivity",
+    # ab 0.53.1 (HP-088): Jailbreak-Launcher l.l abschalten (nicht entfernen); Rückfall ist jetzt Shelly Stargate
+    f"pm disable-user --user 0 {JAILBREAK_LAUNCHER}",
     f"appops set {PANEL_PACKAGE} SYSTEM_ALERT_WINDOW allow",
     # ab 0.32.0 (HP-047): App darf adb schalten (Settings.Global adb_enabled); App ab 1.54 fordert das Recht an
     f"pm grant {PANEL_PACKAGE} android.permission.WRITE_SECURE_SETTINGS",
