@@ -571,6 +571,8 @@ class HaPanelPanel extends HTMLElement {
       act("uninstall", "Deinstallieren", "Wirklich deinstallieren?")));
     c.append(this._row("Werkseinstellungen", { help: "Deinstalliert HA Panel und setzt das Display über Shelly zurück (WLAN, Einstellungen). Danach neu einrichten." },
       act("factory_reset", "Zurücksetzen", "Wirklich zurücksetzen?")));
+    if (d.ha_device) c.append(this._row(stargate ? "Gerät (Shelly)" : "Gerät (HA Panel)", { help: "Geräteseite in Home Assistant für die gerade laufende App" },
+      this._el("button", { class: "t", onclick: () => { history.pushState(null, "", `/config/devices/device/${d.ha_device}`); window.dispatchEvent(new CustomEvent("location-changed")); } }, "Öffnen")));
     if (d.shelly) c.append(this._el("div", { class: "muted" }, `Shelly-Integration: ${d.shelly}`));
     if (this._msgApp) c.append(this._el("div", { class: "err" }, this._msgApp));
     return card;

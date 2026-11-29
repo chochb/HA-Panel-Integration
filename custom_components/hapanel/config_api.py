@@ -88,7 +88,22 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         # ab 0.53.0 (HP-088): laufende App (hapanel|stargate) und ob es das Display in der Shelly-Integration gibt
         "app": dev.get("app") or "hapanel",
         "shelly": _shelly_title(hass, dev),
+        # ab 0.53.4: Gerät in HA zum Verlinken (HA Panel oder im Stargate-Betrieb das Shelly-Gerät)
+        "ha_device": _ha_device(hass, dev_id, dev),
     }
+
+
+def _ha_device(hass: HomeAssistant, dev_id: str, dev: dict[str, Any]) -> str | None:
+    from homeassistant.helpers import device_registry as dr
+
+    from . import migrate
+
+    if (dev.get("app") or "hapanel") == "stargate":
+        pair = migrate.shelly_counterpart(hass, dev.get("network") or {})
+        if pair:
+            return pair[1].id
+    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    return device.id if device else None
 
 
 def _shelly_title(hass: HomeAssistant, dev: dict[str, Any]) -> str | None:
