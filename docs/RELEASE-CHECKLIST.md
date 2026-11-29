@@ -22,12 +22,10 @@ Stand 29.11.2026. ✓ = erfüllt, ○ = offen (Maintainer / Release-Thread).
 - ✓ LICENSE MIT (Wake-Word-Modelle bleiben Apache-2.0)
 - ○ Repo öffentlich
 - ○ GitHub Sponsors: Profil in Prüfung; `.github/FUNDING.yml` (`github: chochb`) und Badges liegen bereit
-- ○ **Release-Build signiert** (eigener Release-Key, nicht Debug); Key-Wechsel heißt Neuinstallation auf allen Displays,
-  daher vor dem ersten öffentlichen Release festlegen. Heute: Keystore `~/.android/hapanel-signing.keystore` auf Jarvis
-  mit Passwort `android` (steht im Code) – Datei geheim halten und sichern, sonst keine Updates mehr möglich
-- ○ GitHub-Release je Version mit Assets `hapanel.json`, `hapanel.apk` (universell) und `hapanel-<abi>.apk`
-  (Feld `abis` in hapanel.json) – Pfad `…/releases/latest/download/` passt dann zur Option „Quelle für App-Updates“
-- ○ Optional: Workflow, der beim Tag baut, signiert und die Assets hochlädt
+- ✓ Signatur ab App 2.26 ohne Passwort im Code (Umgebung `HAPANEL_KEYSTORE_PASSWORD` bzw. `~/.android/hapanel-signing.properties`)
+- ○ Maintainer: Keystore-Passwort auf Jarvis ändern, properties-Datei anlegen, Keystore + Passwort sichern (Passwortmanager)
+- ○ Maintainer: Secrets `HAPANEL_KEYSTORE_B64` und `HAPANEL_KEYSTORE_PASSWORD` im Repo hapanel
+- ✓ Workflow `release.yml`: Tag `v<versionName>` → signierter Build, Release mit `hapanel.json`, `hapanel.apk`, `hapanel-<abi>.apk`
 - ○ Optional: Standardquelle in der Integration auf GitHub-Releases setzen (heute leer = Dateien von Hand)
 - ○ Secret `CLAUDE_CODE_OAUTH_TOKEN` + Label `ai-build` anlegen, falls die KI-Kartenbauten genutzt werden sollen
 
