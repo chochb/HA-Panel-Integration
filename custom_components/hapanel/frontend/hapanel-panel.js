@@ -137,6 +137,8 @@ const css = `
   .fold { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-height: 40px; }
   .fold h3 { margin: 0; flex: 1; }
   .wide { grid-column: 1 / -1; }
+  .card-header.head-sw { display: flex; align-items: center; gap: 4px; padding-right: 16px; }
+  .collapsed .card-header { padding-bottom: 12px; }
   .card-header.fold { min-height: 48px; padding-right: 16px; }
   .fold .chev { color: var(--secondary-text-color); transition: transform .15s; }
   .fold.open .chev { transform: rotate(90deg); }
@@ -309,6 +311,15 @@ class HaPanelPanel extends HTMLElement {
     const content = this._el("div", { class: "card-content" }, ...kids);
     card.append(content);
     card.content = content;
+    return card;
+  }
+
+  // ab 0.56.2: Ein/Aus-Schalter in der Kartenüberschrift; aus = Karte zugeklappt (nur Überschrift)
+  _headToggle(card, on, onchange) {
+    const head = card.querySelector(".card-header");
+    head.classList.add("head-sw");
+    head.append(this._el("span", { style: "flex:1" }), this._toggle(on, onchange));
+    if (!on) { card.content.remove(); card.classList.add("collapsed"); }
     return card;
   }
 
@@ -680,8 +691,11 @@ class HaPanelPanel extends HTMLElement {
   _thermostat(d) {
     const t = this._draft;
     const set = (k, v) => { t[k] = v; this._dirty = true; this._render(); };
-    const card = this._card("Thermostat", { help: "Regelt auf dem Display, auch ohne HA" });
+    const card = this._card("Thermostat", { help: "Regelt auf dem Display, auch ohne HA. Einschalten: Relais und Sensor wählen, dann Speichern. Ausschalten gilt sofort." });
     const c = card.content;
+    this._headToggle(card, !!t.enabled, (on) => { t.enabled = on; if (on) { this._dirty = true; this._render(); } else this._saveThermostat(d); });
+    if (!t.enabled) return card;
+    if (!d.thermostat.enabled) c.append(this._el("div", { class: "guide" }, this._guide(d)));
     const st = d.thermo_state;
     if (st) c.append(this._el("div", { class: "state" },
       this._el("span", { class: "chip" }, `${st.current ?? "–"} °C · ${{ ble: "Bluetooth", ha: "HA", display: "Display" }[st.source] || "kein Messwert"}`),
@@ -694,7 +708,6 @@ class HaPanelPanel extends HTMLElement {
       `Sensor nicht per Bluetooth erreichbar: seit ${pr.ble_missing.minutes} min kein Messwert von ${pr.ble_missing.mac}, Wert kommt aus ${pr.ble_missing.source}.`));
     if (pr.sensor_area) c.append(this._el("div", { class: "warn" },
       `Sensor liegt im Bereich „${pr.sensor_area.sensor_area}“, das Display in „${pr.sensor_area.display_area}“. Umgezogen? Dann hier einen Sensor aus „${pr.sensor_area.display_area}“ wählen.`));
-    c.append(this._row("Thermostat einschalten", { help: this._guide(d) }, this._toggle(t.enabled, (on) => set("enabled", on))));
     const live = d.thermostat.enabled && st;
     c.append(this._row("Abwesend", { help: "Hält die Abwesend-Temperatur, bis es aufgehoben wird (auch ohne HA)",
       lock: live ? null : d.thermostat.enabled ? "Das Display hat noch keinen Thermostat-Zustand gemeldet." : "Erst das Thermostat einschalten und speichern." },
@@ -917,7 +930,8 @@ class HaPanelPanel extends HTMLElement {
     const states = this._hass?.states || {};
     const name = (id) => states[id]?.attributes?.friendly_name || id;
     const ids = (pred) => Object.keys(states).filter(pred).sort((a, b) => name(a).localeCompare(name(b)));
-    c.append(this._row("Bildschirmschoner einschalten", null, this._toggle(v.enabled, (on) => save({ enabled: on }))));
+    this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }));
+    if (!v.enabled) return card;
     const lock = v.enabled ? null : "Erst „Bildschirmschoner einschalten“.";
     const num = (key, min, max, step = 1) => this._el("input", { type: "number", min, max, step, value: v[key], disabled: !!lock,
       onchange: (ev) => save({ [key]: Number(ev.target.value) }) });
@@ -1022,8 +1036,9 @@ class HaPanelPanel extends HTMLElement {
     const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
     const card = this._card("Sprachassistent", { help: "Aktivwort auf dem Display, Antwort vom Assistenten in HA (ab App 1.94)" });
     const c = card.content;
-    c.append(this._row("Sprachassistent einschalten", "Assistent wählen: Entität „Assistent“ des Displays",
-      this._toggle(v.enabled, (on) => save({ enabled: on }))));
+    this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }));
+    if (!v.enabled) return card;
+    c.append(this._el("div", { class: "muted" }, "Assistent wählen: Entität „Assistent“ des Displays"));
     // ab 0.52.0: bei ausgeschaltetem Assistenten sichtbar, aber gesperrt
     const lock = v.enabled ? null : "Erst „Sprachassistent einschalten“.";
     c.append(this._row("Aktivwort", { lock }, this._select(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))));
