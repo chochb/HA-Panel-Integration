@@ -1,8 +1,8 @@
 """Umschalten zwischen HA Panel und der Shelly-App Stargate, Deinstallation, Werkseinstellung (ab 0.53.0, HP-088 Teil B).
 
 Nicht parallel: Es läuft immer eine App als Startbildschirm.
-- Zu Stargate: adb bleibt an (sonst käme man nicht zurück), Startbildschirm Stargate, HA Panel wird auf dem Display
-  deaktiviert (bleibt installiert), HA-Panel-Gerät in HA deaktiviert, Shelly-Eintrag aktiviert, übernommene
+- Zu Stargate: adb bleibt an (sonst käme man nicht zurück), Startbildschirm Stargate, HA Panel ruht im Stargate-Modus
+  (App ab 2.11: startet nichts, schaltet nach Neustarts adb wieder ein; bleibt installiert), HA-Panel-Gerät in HA deaktiviert, Shelly-Eintrag aktiviert, übernommene
   Entitäts-IDs (migrate.py, Feld „id_swap“) gehen an die Shelly-Entitäten zurück. Reparatur „läuft mit Shelly Stargate“
   nennt Automationen usw., die HA-Panel-Entitäten ohne Shelly-Gegenstück nutzen.
 - Zu HA Panel: umgekehrt.
@@ -30,6 +30,7 @@ STARGATE = "cloud.shelly.stargate"
 STARGATE_HOME = f"{STARGATE}/.activities.SplashActivity"
 PANEL = installer.PANEL_PACKAGE
 PANEL_HOME = f"{PANEL}/.MainActivity"
+STARGATE_ACTION = "io.github.chochb.hapanel.STARGATE"
 ISSUE_PREFIX = "stargate_"
 
 
@@ -112,8 +113,10 @@ async def async_to_stargate(hass: HomeAssistant, dev_id: str) -> None:
             f"cmd package set-home-activity {STARGATE_HOME}",
             f"pm enable {STARGATE}",
             f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
-            f"am force-stop {PANEL}",
-            f"pm disable-user --user 0 {PANEL}",
+            f"pm enable {PANEL}",
+            # ab 0.53.2: HA Panel ruht im Stargate-Modus (App ab 2.11) statt deaktiviert zu sein: nach einem Neustart
+            # schaltet sie adb wieder ein (Shelly-Firmware lässt es sonst aus, Zurückschalten wäre unmöglich)
+            f"am broadcast -n {PANEL}/.AutostartReceiver -a {STARGATE_ACTION} --ez on true",
             f"am start -n {STARGATE_HOME}",
         ])
     dev["app"] = "stargate"
@@ -129,6 +132,7 @@ async def async_to_hapanel(hass: HomeAssistant, dev_id: str) -> None:
     hub, dev, host, title = _ctx(hass, dev_id)
     await _shell(hass, host, title, [
         f"pm enable {PANEL}",
+        f"am broadcast -n {PANEL}/.AutostartReceiver -a {STARGATE_ACTION} --ez on false",
         f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
         f"cmd package set-home-activity {PANEL_HOME}",
         f"am start -n {PANEL_HOME}",
