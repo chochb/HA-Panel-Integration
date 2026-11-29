@@ -568,7 +568,7 @@ class HaPanelPanel extends HTMLElement {
     c.append(this._row(stargate ? "Zu HA Panel wechseln" : "Zu Shelly Stargate wechseln",
       { help: stargate ? "HA Panel wieder als Startbildschirm, Shelly-Eintrag wird deaktiviert" : "Shelly-App als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann" },
       act(stargate ? "hapanel" : "stargate", "Umschalten")));
-    c.append(this._row("HA Panel deinstallieren", { help: "Entfernt die App vom Display und das Display aus HA Panel; Shelly Stargate wird Startbildschirm" },
+    c.append(this._row("HA Panel deinstallieren", { help: "Entfernt die App vom Display und das Display aus HA Panel; Shelly Stargate wird Startbildschirm. Einstellungen (Thermostat, Sprachassistent, Funktionen, Anzeige) bleiben gesichert und kommen beim erneuten Einrichten zurück." },
       act("uninstall", "Deinstallieren", "Wirklich deinstallieren?")));
     c.append(this._row("Werkseinstellungen", { help: "Deinstalliert HA Panel und setzt das Display über Shelly zurück (WLAN, Einstellungen). Danach neu einrichten." },
       act("factory_reset", "Zurücksetzen", "Wirklich zurücksetzen?")));

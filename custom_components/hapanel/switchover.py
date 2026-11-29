@@ -164,6 +164,7 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
     from . import login
 
     login.remove(hass, hub.logins.pop(dev_id, None))
+    hub.archive_settings(dev)  # ab 0.53.6: beim erneuten Einrichten übernehmen
     hub.devices.pop(dev_id, None)
     hub.keys.pop(dev_id, None)
     hub._save()  # noqa: SLF001
