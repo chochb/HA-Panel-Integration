@@ -37,6 +37,7 @@ APK_DIR = "hapanel"
 APK_NAME = "hapanel.apk"
 INFO_NAME = "hapanel.json"
 PANEL_PACKAGE = "io.github.chochb.hapanel"
+STARGATE_PACKAGE = "cloud.shelly.stargate"
 JAILBREAK_LAUNCHER = "l.l"  # Launcher des Jailbreaks; meldet sich auch als Startbildschirm
 
 
@@ -134,6 +135,8 @@ START_RIGHTS: tuple[str, ...] = (
     f"cmd package set-home-activity {PANEL_PACKAGE}/.MainActivity",
     # ab 0.53.1 (HP-088): Jailbreak-Launcher l.l abschalten (nicht entfernen); Rückfall ist jetzt Shelly Stargate
     f"pm disable-user --user 0 {JAILBREAK_LAUNCHER}",
+    # ab 0.53.3 (HP-088): Shelly Stargate beenden – läuft sie noch (nach Umschalten), holt sie sich nach einem Update vor
+    f"am force-stop {STARGATE_PACKAGE}",
     f"appops set {PANEL_PACKAGE} SYSTEM_ALERT_WINDOW allow",
     # ab 0.32.0 (HP-047): App darf adb schalten (Settings.Global adb_enabled); App ab 1.54 fordert das Recht an
     f"pm grant {PANEL_PACKAGE} android.permission.WRITE_SECURE_SETTINGS",

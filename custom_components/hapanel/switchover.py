@@ -135,6 +135,7 @@ async def async_to_hapanel(hass: HomeAssistant, dev_id: str) -> None:
         f"am broadcast -n {PANEL}/.AutostartReceiver -a {STARGATE_ACTION} --ez on false",
         f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
         f"cmd package set-home-activity {PANEL_HOME}",
+        f"am force-stop {STARGATE}",
         f"am start -n {PANEL_HOME}",
     ])
     dev["app"] = "hapanel"
