@@ -38,6 +38,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     from . import config_api
 
     config_api.async_register(hass)
+    # ab 0.60.0: Dashboard-Builder (WS hapanel/builder/*, Aktion hapanel.build_dashboard)
+    from . import builder_ha
+
+    builder_ha.async_register(hass)
 
     async def _install(call: ServiceCall) -> ServiceResponse:
         """HA Panel auf einem Display per IP installieren bzw. aktualisieren (nur Admin)."""
@@ -269,4 +273,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     from . import config_api
 
     config_api.async_unregister_panel(hass)
+    from . import builder_entities
+
+    builder_entities.async_unload(hass)
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

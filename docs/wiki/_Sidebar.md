@@ -2,6 +2,7 @@
 - [Installation](Installation.md)
 - [Security](Security.md)
 - [Display settings, zoom, gestures](Display-Settings.md)
+- [Dashboard builder](Dashboard-Builder.md)
 - [Notifications](Notifications.md)
 - [Screensaver](Screensaver.md)
 - [Stargate and uninstall](Stargate-and-Uninstall.md)

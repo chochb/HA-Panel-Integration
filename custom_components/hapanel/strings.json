@@ -512,6 +512,15 @@
     },
     "invalid_schedule": {
       "message": "Invalid schedule: {error}"
+    },
+    "builder_no_dashboard": {
+      "message": "Dashboard “{url_path}” does not exist yet. Create it in the sidebar HA Panel › Dashboard builder."
+    },
+    "builder_foreign_dashboard": {
+      "message": "Dashboard “{url_path}” was not created by the builder and is not empty. Choose another URL or overwrite it explicitly."
+    },
+    "builder_no_backup": {
+      "message": "No earlier version of the dashboard is stored."
     }
   },
   "services": {
@@ -548,6 +557,16 @@
         "device_id": {
           "name": "Display",
           "description": "HA Panel device"
+        }
+      }
+    },
+    "build_dashboard": {
+      "name": "Build dashboard",
+      "description": "Generates the dashboard from floors, areas and devices with the settings of the dashboard builder (sidebar HA Panel). The previous version is kept.",
+      "fields": {
+        "force": {
+          "name": "Overwrite",
+          "description": "Also overwrite a dashboard that the builder did not create."
         }
       }
     }

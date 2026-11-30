@@ -16,6 +16,10 @@ from .entity import DisplayEntity, HwEntity, async_setup_display_platform
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Problems(hub, dev_id), Notifications(hub, dev_id)] + [Stat(hub, dev_id, *d) for d in STATS]
                                        + [HwSensor(hub, dev_id, *d) for d in HW_SENSORS])
+    # ab 0.60.0: abgeleitete Entitäten des Dashboard-Builders
+    from . import builder_entities
+
+    builder_entities.register_platform(hass, "sensor", async_add_entities)
 
 
 # ab 0.36.0 (HP-039): (Wert in „hw“, Funktion, Geräteklasse, Einheit, Nachkommastellen)

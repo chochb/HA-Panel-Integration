@@ -1,0 +1,6 @@
+HA Panel Integration
+Copyright (c) 2026 chochb, MIT License (see LICENSE)
+
+The layout rules of the dashboard builder (custom_components/hapanel/builder) follow the ideas of
+HausPanel, Copyright (c) 2026 Alpaca Labs, MIT License, https://github.com/alpacalabs-de/hauspanel
+No code was copied.

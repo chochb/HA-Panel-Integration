@@ -30,3 +30,11 @@ adb_pair:
       selector:
         device:
           integration: hapanel
+
+build_dashboard:
+  fields:
+    force:
+      required: false
+      default: false
+      selector:
+        boolean:

@@ -36,7 +36,13 @@ def async_register(hass: HomeAssistant) -> None:
 
 
 def _hash() -> str:
-    return hashlib.sha1((Path(__file__).parent / "frontend" / PANEL_JS).read_bytes()).hexdigest()[:10]
+    # ab 0.60.0: der Builder-Reiter (hapanel-builder.js) wird mit derselben Version geladen
+    h = hashlib.sha1()
+    for name in (PANEL_JS, "hapanel-builder.js"):
+        f = Path(__file__).parent / "frontend" / name
+        if f.exists():
+            h.update(f.read_bytes())
+    return h.hexdigest()[:10]
 
 
 async def async_register_panel(hass: HomeAssistant) -> None:

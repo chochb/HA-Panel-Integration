@@ -13,6 +13,11 @@
 // Werkseinstellung in „Erweitert“ (volle Breite, zugeklappt, ganz unten). Rechts Thermostat, Sprachassistent, Funktionen.
 // Schoner-Fotos: Quellen als Liste, Medienordner per Auswahlfenster (media_source/browse_media), Bild-URL nur auf Wunsch.
 
+// ab 0.60.0: Reiter „Dashboard-Builder“ (eigene Datei, gleiche Version wie dieses Skript)
+const BUILDER = "__builder";
+let builderMod = null;
+const loadBuilderModule = () => import(new URL(`./hapanel-builder.js${new URL(import.meta.url).search}`, import.meta.url).href)
+  .then((m) => { builderMod = m; return m; });
 const HELP_URL = "https://github.com/chochb/HA-Panel-Integration/blob/main/docs/wiki/Home.md";
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
@@ -181,6 +186,7 @@ class HaPanelPanel extends HTMLElement {
     this._data = null;
     this._draft = null;
     this._msg = "";
+    this._b = {};
     // Tooltip, dessen Element beim Neuzeichnen ersetzt wurde, verbergen, sobald die Maus woanders ist
     this.shadowRoot.addEventListener("mousemove", (ev) => {
       const t = this._tipId && this._tips?.get(this._tipId);
@@ -223,7 +229,7 @@ class HaPanelPanel extends HTMLElement {
     try {
       this._data = await this._hass.callWS({ type: "hapanel/config/list" });
       const ids = this._data.displays.map((d) => d.id);
-      if (!ids.includes(this._sel)) this._sel = ids[0] || null;
+      if (this._sel !== BUILDER && !ids.includes(this._sel)) this._sel = ids[0] || null;
       this._resetDraft();
     } catch (e) { this._msg = `Fehler: ${e.message || e}`; }
     this._render();
@@ -272,7 +278,7 @@ class HaPanelPanel extends HTMLElement {
       tab.classList.remove("drag");
       this._dragging = false;
       if (!on && this._stale) this._render();
-      if (on) this._saveOrder([...bar.children].map((t) => t.dataset.id));
+      if (on) this._saveOrder([...bar.children].map((t) => t.dataset.id).filter(Boolean));
       setTimeout(() => { this._dragged = false; }, 0);
     };
     if (touch) timer = setTimeout(begin, 400);
@@ -465,10 +471,17 @@ class HaPanelPanel extends HTMLElement {
         class: `tab${d.id === this._sel ? " on" : ""}`, title: `${d.name} – ziehen zum Umsortieren`, "data-id": d.id,
         onpointerdown: (ev) => this._dragStart(ev),
         onclick: () => { if (this._dragged) return; this._sel = d.id; this._resetDraft(); this._msg = ""; this._render(); },
-      }, d.area || d.name, d.online ? null : this._el("span", { class: "off" }, "· getrennt")))), this._help())));
+      }, d.area || d.name, d.online ? null : this._el("span", { class: "off" }, "· getrennt"))),
+      this._el("div", { class: `tab${this._sel === BUILDER ? " on" : ""}`, title: "Dashboard aus Etagen, Bereichen und Geräten erzeugen (Beta)",
+        onclick: () => { this._sel = BUILDER; this._msg = ""; this._render(); } }, "Dashboard-Builder")), this._help())));
     const w = this._el("div", { class: "wrap" });
     r.append(w);
     if (!this._data) { w.append(this._card("HA Panel", null, this._el("div", { class: "muted" }, this._msg || "Lädt …"))); return; }
+    if (this._sel === BUILDER) {
+      if (builderMod) w.append(...builderMod.builderView(this));
+      else { w.append(this._card("Dashboard-Builder", null, this._el("div", { class: "muted" }, "Lädt …"))); loadBuilderModule().then(() => this._render()); }
+      return;
+    }
     if (!ds.length) { w.append(this._card("HA Panel", null, "Noch kein Display eingerichtet.")); return; }
     const d = this._dev;
     this._lastSig = this._sig();

@@ -14,6 +14,10 @@ from .entity import DisplayEntity, HwEntity, async_setup_display_platform, hw_bu
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Connected(hub, dev_id), Proximity(hub, dev_id)]
                                        + [Input(hub, dev_id, 0)] * ("input_1" in hw_buttons(hub, dev_id)))
+    # ab 0.60.0: abgeleitete Entitäten des Dashboard-Builders
+    from . import builder_entities
+
+    builder_entities.register_platform(hass, "binary_sensor", async_add_entities)
 
 
 class Proximity(HwEntity, BinarySensorEntity):

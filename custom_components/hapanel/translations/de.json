@@ -512,6 +512,15 @@
     },
     "invalid_schedule": {
       "message": "Ungültiger Zeitplan: {error}"
+    },
+    "builder_no_dashboard": {
+      "message": "Dashboard „{url_path}“ gibt es noch nicht. Bitte in der Seitenleiste HA Panel › Dashboard-Builder anlegen."
+    },
+    "builder_foreign_dashboard": {
+      "message": "Dashboard „{url_path}“ stammt nicht vom Builder und ist nicht leer. Andere Adresse wählen oder ausdrücklich überschreiben."
+    },
+    "builder_no_backup": {
+      "message": "Es ist keine frühere Fassung des Dashboards gespeichert."
     }
   },
   "services": {
@@ -548,6 +557,16 @@
         "device_id": {
           "name": "Display",
           "description": "Gerät von HA Panel"
+        }
+      }
+    },
+    "build_dashboard": {
+      "name": "Dashboard erzeugen",
+      "description": "Erzeugt das Dashboard aus Etagen, Bereichen und Geräten mit den Einstellungen des Dashboard-Builders (Seitenleiste HA Panel). Die vorige Fassung bleibt erhalten.",
+      "fields": {
+        "force": {
+          "name": "Überschreiben",
+          "description": "Auch ein Dashboard überschreiben, das nicht vom Builder stammt."
         }
       }
     }

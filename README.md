@@ -77,6 +77,14 @@ Mushroom (all cards and chips), Bubble Card (pop-ups, buttons, media, calendar),
 clock-weather-card, vacuum-card and berlin-transport-card are rebuilt natively. Missing a card? See
 [Contributing cards](docs/wiki/Contributing-Cards.md) – there is a ready-made prompt for AI assistants.
 
+### <img src="docs/images/icons/dashboard.svg" width="28" align="top" alt=""> Dashboard builder (beta)
+
+No dashboard yet? Sidebar **HA Panel › Dashboard builder** generates one from your floors, areas and devices:
+Home with status badges, notices, weather, departures and every room by floor; one page (or Bubble pop-up) per room,
+sorted climate, lights, switches, shades, media, security; a security page. Cards: standard, Mushroom or Bubble Card.
+It only overwrites the dashboard it created and keeps the previous version. See
+[Dashboard builder](docs/wiki/Dashboard-Builder.md).
+
 ### <img src="docs/images/icons/repair.svg" width="28" align="top" alt=""> Dashboard check with repairs
 
 Every dashboard assigned to a display is checked against what the app can draw – at start, after every
