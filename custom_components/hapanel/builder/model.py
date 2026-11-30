@@ -8,7 +8,7 @@ Input is a plain snapshot (built by builder_ha.snapshot from the registries and 
       "areas": [{"area_id", "name", "icon", "floor_id"}],            # in HA's order
       "devices": {device_id: {"name", "area_id"}},
       "entities": [{"entity_id", "device_id", "area_id", "platform", "name", "hidden", "disabled", "category",
-                    "device_class"}],                                  # registry entries
+                    "device_class", "main"}],                          # registry entries; main: the device's main entity
       "states": {entity_id: {"state": str, "attributes": {...}}},
       "resources": ["mushroom", "bubble", "berlin_transport"],         # custom cards installed
     }
@@ -41,6 +41,8 @@ TRANSPORT_PLATFORMS = ("berlin_transport", "hafas", "db_infoscreen", "deutscheba
                        "wiener_linien", "nmbs", "ns", "transport_nsw", "gtfs", "gtfs2")
 OUTDOOR_WORDS = ("garten", "garden", "terrasse", "terrace", "balkon", "balcony", "hof", "yard", "outdoor", "außen", "aussen",
                  "draußen", "draussen", "einfahrt", "driveway", "carport", "garage", "pool", "patio", "veranda")
+
+OWN_PLATFORMS = ("hapanel",)  # the displays' own entities (screen, relays …) are not room devices
 
 # HausPanel thresholds for "time to air"
 CO2_LIMIT = 1400.0
@@ -153,6 +155,18 @@ def build(snap: dict[str, Any], settings: dict[str, Any]) -> House:
     hazards: list[str] = []
     batteries: list[str] = []
 
+    # switches: only sockets and main switches of a device (not the settings switches of a TV or a server)
+    power_devices: set[str] = set()
+    switch_count: dict[str, int] = {}
+    for e in snap.get("entities") or []:
+        if e.get("disabled") or e.get("hidden") or e.get("category") or not e.get("device_id"):
+            continue
+        dom = e["entity_id"].split(".", 1)[0]
+        if dom == "sensor" and e.get("device_class") in ("power", "energy"):
+            power_devices.add(e["device_id"])
+        elif dom == "switch":
+            switch_count[e["device_id"]] = switch_count.get(e["device_id"], 0) + 1
+
     for e in sorted(snap.get("entities") or [], key=lambda x: _sort_key(snap, x["entity_id"])):
         eid = e["entity_id"]
         if e.get("disabled") or eid not in states:
@@ -201,7 +215,11 @@ def build(snap: dict[str, Any], settings: dict[str, Any]) -> House:
                 room.groups.setdefault("security", []).append(eid)
             continue
         group = DOMAIN_GROUP.get(domain)
-        if group is None:
+        if group is None or e.get("platform") in OWN_PLATFORMS:
+            continue
+        dev = e.get("device_id")
+        if domain == "switch" and dev and not (dc == "outlet" or e.get("main", True) or dev in power_devices
+                                               or switch_count.get(dev, 0) <= 1):
             continue
         if domain == "light":
             lights.append(eid)

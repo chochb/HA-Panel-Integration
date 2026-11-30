@@ -32,9 +32,9 @@ analyzer = _load("hapanel_analyzer_b", ROOT / "analyzer.py")
 CAPS = json.loads((Path(__file__).with_name("capabilities_app.json")).read_text(encoding="utf-8"))
 
 
-def ent(eid, area=None, device=None, platform="demo", dc=None, category=None, hidden=False, name=None):
+def ent(eid, area=None, device=None, platform="demo", dc=None, category=None, hidden=False, name=None, main=True):
     return {"entity_id": eid, "device_id": device, "area_id": area, "platform": platform, "name": name, "hidden": hidden,
-            "disabled": False, "category": category, "device_class": dc}
+            "disabled": False, "category": category, "device_class": dc, "main": main}
 
 
 def st(state, **attrs):
@@ -69,6 +69,13 @@ def snapshot():
         ent("sensor.u_alt_mariendorf", platform="berlin_transport"),
         ent("sensor.rotkopfweg", platform="berlin_transport"),
         ent("update.something", area="wohnzimmer"),
+        ent("switch.tv_bluetooth", device="tv", main=False),
+        ent("switch.tv_mute", device="tv", main=False),
+        ent("media_player.tv", device="tv"),
+        ent("switch.plug_relay", device="plug", main=False),
+        ent("switch.plug_led", device="plug", main=False),
+        ent("sensor.plug_power", device="plug", dc="power"),
+        ent("light.display_screen", area="wohnzimmer", platform="hapanel"),
     ]
     states = {e["entity_id"]: st("off") for e in entities}
     states.update({
@@ -93,7 +100,8 @@ def snapshot():
             {"area_id": "versteckt", "name": "versteckt", "icon": None, "floor_id": None},
             {"area_id": "leer", "name": "Leer", "icon": None, "floor_id": "eg"},
         ],
-        "devices": {"d1": {"name": "Decke", "area_id": "wohnzimmer"}},
+        "devices": {"d1": {"name": "Decke", "area_id": "wohnzimmer"}, "tv": {"name": "TV", "area_id": "wohnzimmer"},
+                "plug": {"name": "Steckdose", "area_id": "wohnzimmer"}},
         "entities": entities,
         "states": states,
         "resources": ["mushroom", "bubble", "berlin_transport"],
@@ -118,6 +126,9 @@ def test_model_rooms_floors_and_order():
     wz = h.rooms["wohnzimmer"]
     assert wz.groups["light"] == ["light.wohnzimmer_decke", "light.wohnzimmer_stehlampe"]  # device area counts
     assert "switch.wohnzimmer_kindersicherung" not in wz.groups["switch"]  # config entity
+    # settings switches of a TV are left out, a socket with power measurement keeps its switches
+    assert "switch.tv_mute" not in wz.groups["switch"] and "switch.plug_relay" in wz.groups["switch"]
+    assert "light.display_screen" not in wz.groups["light"]  # own display entities
     assert wz.readings == {"temperature": "sensor.wohnzimmer_temperatur", "carbon_dioxide": "sensor.wohnzimmer_co2"}
     assert wz.can_window_heating and wz.can_ventilate
     assert h.scenes == ["scene.gute_nacht"] and h.persons == ["person.christoph"] and h.weather == "weather.forecast_home"

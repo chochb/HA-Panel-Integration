@@ -108,6 +108,8 @@ def snapshot(hass: HomeAssistant) -> dict[str, Any]:
             "name": e.name or e.original_name, "hidden": e.hidden_by is not None, "disabled": e.disabled_by is not None,
             "category": e.entity_category.value if e.entity_category else None,
             "device_class": e.device_class or e.original_device_class,
+            # main entity of its device (entity without own name), or an integration without entity names
+            "main": not e.has_entity_name or not e.original_name,
         })
     known = {e["entity_id"] for e in entities}
     # entities without registry entry (YAML, persons, weather of some integrations)
