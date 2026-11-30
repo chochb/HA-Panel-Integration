@@ -49,6 +49,13 @@
           "saver": "Bildschirmschoner",
           "on": "An"
         }
+      },
+      "update_channel": {
+        "name": "Update-Kanal",
+        "state": {
+          "stable": "Stabil",
+          "beta": "Beta"
+        }
       }
     },
     "sensor": {
@@ -556,9 +563,10 @@
       },
       "source": {
         "title": "HA Panel – Optionen",
-        "description": "Quelle für neue App-Versionen: Basis-URL, unter der hapanel.json und hapanel.apk liegen (z. B. {example_local}, später {example_github}). Leer: Dateien von Hand nach /config/hapanel/ legen.",
+        "description": "Quelle für neue App-Versionen: Basis-URL, unter der hapanel.json und hapanel.apk liegen (z. B. {example_local}, später {example_github}). Leer: Dateien von Hand nach /config/hapanel/ legen. Beta-Versionen: Displays mit Update-Kanal „Beta“ bekommen zusätzlich Vorabversionen. Beta-Quelle leer lassen: bei GitHub als Quelle automatisch die Pre-Releases.",
         "data": {
-          "apk_source": "Quelle für App-Updates"
+          "apk_source": "Quelle für App-Updates",
+          "apk_source_beta": "Quelle für Beta-Versionen (optional)"
         }
       },
       "add_display": {

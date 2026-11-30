@@ -237,18 +237,21 @@ async def ws_device_update(hass: HomeAssistant, connection: websocket_api.Active
     über den Update-Eintrag (wie „Installieren“ in HA; die App wird dabei ersetzt und startet neu)."""
     from homeassistant.helpers import entity_registry as er
 
-    from . import installer
+    from . import dist, installer
 
     await get_hub(hass).async_load()
     dev = _own_display(hass, connection, msg["device_id"])
     if dev is None:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
-    info = await installer.async_apk_info(hass) or {}
+    # ab 0.57.0: Version nach Update-Kanal des Displays (Beta nur, wenn neuer als stabil)
+    info, channel = dist.pick(await installer.async_apk_info(hass),
+                              await installer.async_apk_info(hass, dist.channel_names("beta")[1]), dev.get("update_channel"))
+    info = info or {}
     entity_id = er.async_get(hass).async_get_entity_id("update", DOMAIN, f"{msg['device_id']}_app_update")
     st = hass.states.get(entity_id) if entity_id else None
     result = {"installed": dev.get("app_version"), "latest": info.get("version"), "summary": info.get("summary"),
-              "notes": info.get("notes"), "entity_id": entity_id,
+              "notes": info.get("notes"), "entity_id": entity_id, "channel": channel,
               "in_progress": bool(st and st.attributes.get("in_progress")), "last_install": dev.get("last_install")}
     if msg["install"]:
         if not entity_id or not info.get("version") or info.get("version") == dev.get("app_version"):

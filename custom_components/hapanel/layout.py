@@ -21,6 +21,7 @@ from .const import DOMAIN
 PANEL_ONLY = (
     "adb", "restart_app", "reboot", "auto_brightness", "wake_on_proximity", "wake_on_touch", "screen_saver_delay",
     "lux_dark", "lux_bright", "dashboard", "reset_ignored", "problems", "home_on_wake", "theme_mode", "bt_proxy",
+    "update_channel",  # ab 0.57.0: Beta-Kanal je Display
 )
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
@@ -82,6 +83,8 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
         domain, ent = "select", select.ModeSelect(hub, dev_id)
     elif key == "dashboard":
         domain, ent = "select", select.DashboardSelect(hub, dev_id)
+    elif key == "update_channel":
+        domain, ent = "select", select.UpdateChannelSelect(hub, dev_id)
     elif key == "problems":
         domain, ent = "sensor", sensor.Problems(hub, dev_id)
     if ent is not None:

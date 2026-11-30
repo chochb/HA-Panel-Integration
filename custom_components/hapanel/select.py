@@ -7,10 +7,12 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .checker import lovelace_dashboards
-from .const import DOMAIN
+from .const import DOMAIN, SIGNAL_DEVICE_UPDATE
+from .dist import CHANNELS
 from .devices import DeviceError
 from .assist_satellite import VoicePipelineSelect
 from .entity import DisplayEntity, async_setup_display_platform
@@ -19,7 +21,7 @@ from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, Scr
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ScreenStateSelect(hub, dev_id),
-                                                                                         VoicePipelineSelect(hub, dev_id)])
+                                                                                         VoicePipelineSelect(hub, dev_id), UpdateChannelSelect(hub, dev_id)])
 
 
 # Werte von hass.data im Frontend (homeassistant.components.frontend: DATA_THEMES, DATA_DEFAULT_THEME, DATA_DEFAULT_DARK_THEME)
@@ -294,3 +296,24 @@ class ScreenStateSelect(ScreenEntity, SelectEntity):
             await self._send(on=option == "on")
         else:
             raise HomeAssistantError(f"Unbekannter Zustand {option}")
+
+
+class UpdateChannelSelect(DisplayEntity, SelectEntity):
+    """Update-Kanal je Display (ab 0.57.0): „stable“ nur Releases, „beta“ zusätzlich Pre-Releases (dist.py)."""
+
+    _attr_icon = "mdi:flask-outline"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_options = list(CHANNELS)
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "update_channel")
+
+    @property
+    def current_option(self) -> str | None:
+        ch = self.dev.get("update_channel")
+        return ch if ch in CHANNELS else "stable"
+
+    async def async_select_option(self, option: str) -> None:
+        self.dev["update_channel"] = option
+        self.hub._save()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, self.dev_id)

@@ -30,6 +30,15 @@ Stand 29.11.2026. ✓ = erfüllt, ○ = offen (Maintainer / Release-Thread).
 - ○ Optional: Standardquelle in der Integration auf GitHub-Releases setzen (heute leer = Dateien von Hand)
 - ○ Secret `CLAUDE_CODE_OAUTH_TOKEN` + Label `ai-build` anlegen, falls die KI-Kartenbauten genutzt werden sollen
 
+## Beta-Kanal (ab 0.57.0 / App 2.27)
+
+- Neue Versionen zuerst als Beta: Integration `v0.57.0b1`, App `v2.27b1` (versionCode +1). `release.yml` beider Repos
+  macht aus `aN`/`bN`/`rcN` ein Pre-Release.
+- Integration: HACS zeigt Pre-Releases nur mit „Beta-Versionen anzeigen“.
+- App: Displays mit Update-Kanal = Beta (Seitenleiste › Wartung) bekommen das neueste Pre-Release (GitHub-Quelle automatisch,
+  sonst Option „Quelle für Beta-Versionen“). Beta nur, wenn neuer als stabil.
+- Nach OK des Maintainers: stabile Version taggen. Details: `docs/wiki/Beta-Channel.md`.
+
 ## hapanel-dev
 
 - Bleibt privat (interne IPs, Jarvis, Tokens-Pfade). Kein Release.

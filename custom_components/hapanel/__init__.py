@@ -63,7 +63,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         if not source:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="fetch_no_source")
         try:
-            return await dist.async_fetch(hass, source)
+            return await dist.async_fetch_all(hass, entries[0].options)
         except dist.FetchError as err:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="fetch_failed",
                                      translation_placeholders={"error": str(err)}) from err
@@ -227,7 +227,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if not source:
             return
         try:
-            await dist.async_fetch(hass, source)
+            await dist.async_fetch_all(hass, entry.options)
         except dist.FetchError as err:
             _LOGGER.warning("Neue HA-Panel-Version nicht abrufbar: %s", err)
 

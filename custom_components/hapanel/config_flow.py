@@ -12,7 +12,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.selector import SelectOptionDict, SelectSelector, SelectSelectorConfig, SelectSelectorMode
 
 from .const import DOMAIN
-from .dist import CONF_APK_SOURCE
+from .dist import CONF_APK_SOURCE, CONF_APK_SOURCE_BETA
 from .setup_flow import StandaloneSteps
 
 
@@ -45,10 +45,13 @@ class HaPanelOptionsFlow(StandaloneSteps, OptionsFlow):
     async def async_step_source(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is not None:
             return self.async_create_entry(data={**self.config_entry.options,
-                                                 CONF_APK_SOURCE: (user_input.get(CONF_APK_SOURCE) or "").strip()})
-        current = self.config_entry.options.get(CONF_APK_SOURCE, "")
-        return self.async_show_form(step_id="source", data_schema=vol.Schema(
-            {vol.Optional(CONF_APK_SOURCE, description={"suggested_value": current}): str}),
+                                                 CONF_APK_SOURCE: (user_input.get(CONF_APK_SOURCE) or "").strip(),
+                                                 CONF_APK_SOURCE_BETA: (user_input.get(CONF_APK_SOURCE_BETA) or "").strip()})
+        opts = self.config_entry.options
+        return self.async_show_form(step_id="source", data_schema=vol.Schema({
+            vol.Optional(CONF_APK_SOURCE, description={"suggested_value": opts.get(CONF_APK_SOURCE, "")}): str,
+            # ab 0.57.0: Beta-Kanal; leer = bei GitHub-Quelle automatisch Pre-Releases
+            vol.Optional(CONF_APK_SOURCE_BETA, description={"suggested_value": opts.get(CONF_APK_SOURCE_BETA, "")}): str}),
             description_placeholders={"example_local": "http://192.0.2.10:8790/dist",
                                       "example_github": "https://github.com/chochb/HA-Panel/releases/latest/download"})
 

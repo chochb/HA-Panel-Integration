@@ -46,7 +46,22 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
 
     def __init__(self, hub, dev_id: str) -> None:
         super().__init__(hub, dev_id, "app_update")
-        self._info: dict[str, Any] | None = None
+        self._stable: dict[str, Any] | None = None
+        self._beta: dict[str, Any] | None = None
+
+    @property
+    def channel(self) -> str:
+        """Update-Kanal des Displays (ab 0.57.0, Auswahl „Update-Kanal“): stable | beta."""
+        ch = self.dev.get("update_channel")
+        return ch if ch in dist.CHANNELS else "stable"
+
+    @property
+    def _info(self) -> dict[str, Any] | None:
+        return dist.pick(self._stable, self._beta, self.channel)[0]
+
+    async def _async_read(self) -> None:
+        self._stable = await installer.async_apk_info(self.hass)
+        self._beta = await installer.async_apk_info(self.hass, dist.channel_names("beta")[1])
 
     @property
     def installed_version(self) -> str | None:
@@ -61,6 +76,8 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
     def release_summary(self) -> str | None:
         text = (self._info or {}).get("summary")
         text = text if isinstance(text, str) and text else ""
+        if dist.pick(self._stable, self._beta, self.channel)[1] == "beta":
+            text = f"Beta: {text}".strip()
         # ab 0.56.4: Wall Display X2 (Pegasus) überträgt per WLAN deutlich langsamer (30–150 KB/s)
         if self.dev.get("model") == SLOW_MODEL:
             text = f"{SLOW_HINT} {text}".strip()
@@ -73,30 +90,38 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
         last = self.dev.get("last_install")
-        if not isinstance(last, dict):
-            return None
-        return {"last_install_version": last.get("version"), "last_install_adb": last.get("adb"), "last_install_time": last.get("time")}
+        attrs: dict[str, Any] = {"channel": self.channel}
+        if isinstance(last, dict):
+            attrs.update(last_install_version=last.get("version"), last_install_adb=last.get("adb"),
+                         last_install_time=last.get("time"))
+        return attrs
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
         # ab 0.43.1: bereitgestellte Version gleich beim Start lesen (sonst erst nach der ersten Abfrage, bis 5 min)
-        self._info = await installer.async_apk_info(self.hass)
+        await self._async_read()
         self.async_write_ha_state()
 
     async def async_update(self) -> None:
-        self._info = await installer.async_apk_info(self.hass)
+        await self._async_read()
 
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
         # eigener adb-Zugang über die IP aus der Anmeldung (ab 0.31.0)
         names: dict[str, Any] = {"host": (self.dev.get("network") or {}).get("ip"), "title": self.device_info.get("name") if self.device_info else None}
+        apk_name, info_name = dist.channel_names(dist.pick(self._stable, self._beta, self.channel)[1])
+        names.update(apk_name=apk_name, info_name=info_name)
         if version and version != self.latest_version:
-            # Rückweg: nur die behaltene Vorversion ist installierbar
+            # Rückweg: stabile Version (ab 0.57.0, von Beta zurück) oder die behaltene Vorversion
             prev = await installer.async_apk_info(self.hass, dist.PREV_INFO)
-            if not prev or prev.get("version") != version:
+            if self._stable and self._stable.get("version") == version:
+                names.update(apk_name=installer.APK_NAME, info_name=installer.INFO_NAME)
+            elif prev and prev.get("version") == version:
+                names.update(apk_name=dist.PREV_APK, info_name=dist.PREV_INFO)
+            else:
                 raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_version_unknown",
-                                         translation_placeholders={"version": version, "available": ", ".join(
-                                             v for v in (self.latest_version, (prev or {}).get("version")) if v)})
-            names.update(apk_name=dist.PREV_APK, info_name=dist.PREV_INFO)
+                                         translation_placeholders={"version": version, "available": ", ".join(dict.fromkeys(
+                                             v for v in (self.latest_version, (self._stable or {}).get("version"),
+                                                         (prev or {}).get("version")) if v))})
         # ab 0.32.0: adb ist im Betrieb aus – für die Installation über die App einschalten, danach wieder aus
         def _progress(pct: int | None) -> None:
             if pct != self._attr_update_percentage:
@@ -119,4 +144,4 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
                                     "time": dt_util.utcnow().isoformat(timespec="seconds")}
         self.hub._save()
         # Die App startet neu und meldet sich mit der neuen Version an (Zustand folgt über die Anmeldung)
-        self._info = await installer.async_apk_info(self.hass)
+        await self._async_read()

@@ -6,6 +6,11 @@ legt beides unter /config/hapanel/ ab. Die bisherige Version bleibt als hapanel-
 Update-Eintrag mit Angabe der Version). Vorerst Quelle hapanel-dev auf Jarvis (http://<jarvis>:8790/dist); später
 GitHub-Releases (…/releases/latest/download) – gleiche Dateinamen, nur die Quelle wechselt.
 Ohne Quelle bleibt es beim Ablegen der Dateien von Hand.
+
+ab 0.57.0: Beta-Kanal. Betas liegen getrennt unter /config/hapanel/beta/ (gleiche Dateinamen). Quelle: Option
+„apk_source_beta“ oder, wenn die normale Quelle GitHub (…/releases/latest/download) ist, automatisch das neueste
+Release inkl. Pre-Releases (GitHub-API). Displays mit Kanal „Beta“ bekommen die Beta nur, wenn sie neuer als die
+stabile Version ist; sonst die stabile.
 """
 
 from __future__ import annotations
@@ -29,6 +34,10 @@ from . import installer
 _LOGGER = logging.getLogger(__name__)
 
 CONF_APK_SOURCE = "apk_source"
+CONF_APK_SOURCE_BETA = "apk_source_beta"
+BETA_DIR = "beta"
+CHANNELS = ("stable", "beta")
+GITHUB_LATEST_RE = re.compile(r"https://github\.com/([\w.-]+)/([\w.-]+)/releases/latest/download")
 INTERVAL = timedelta(minutes=15)
 PREV_APK = "hapanel-prev.apk"
 PREV_INFO = "hapanel-prev.json"
@@ -84,7 +93,64 @@ def _store(directory: Path, apk: bytes, info: dict[str, Any], keep_prev: bool,
     tmp.replace(info_p)
 
 
-async def async_fetch(hass: HomeAssistant, source: str) -> dict[str, Any]:
+def channel_names(channel: str | None) -> tuple[str, str]:
+    """(apk_name, info_name) relativ zu /config/hapanel/ für den Kanal."""
+    if channel == "beta":
+        return f"{BETA_DIR}/{installer.APK_NAME}", f"{BETA_DIR}/{installer.INFO_NAME}"
+    return installer.APK_NAME, installer.INFO_NAME
+
+
+def pick(stable: dict[str, Any] | None, beta: dict[str, Any] | None, channel: str | None) -> tuple[dict[str, Any] | None, str]:
+    """Bereitgestellte Version für den Kanal: Beta nur, wenn neuer als stabil. Ergebnis (info, kanal der Dateien)."""
+    if channel == "beta" and beta and int(beta.get("version_code") or 0) > int((stable or {}).get("version_code") or 0):
+        return beta, "beta"
+    return stable, "stable"
+
+
+def _clear(directory: Path) -> None:
+    for f in directory.glob("hapanel*"):
+        f.unlink(missing_ok=True)
+
+
+async def async_fetch_beta(hass: HomeAssistant, source: str | None, beta_source: str | None) -> dict[str, Any]:
+    """Beta holen (ab 0.57.0). Ohne Beta-Quelle oder wenn das neueste Release keine Beta ist: Beta-Ordner leeren."""
+    directory = installer.apk_path(hass).parent / BETA_DIR
+    base = (beta_source or "").strip()
+    if not base:
+        m = GITHUB_LATEST_RE.fullmatch((source or "").strip().rstrip("/"))
+        if m:
+            api = f"https://api.github.com/repos/{m[1]}/{m[2]}/releases?per_page=10"
+            try:
+                async with async_get_clientsession(hass).get(api, timeout=20,
+                                                             headers={"Accept": "application/vnd.github+json"}) as r:
+                    if r.status != 200:
+                        raise FetchError(f"GitHub-Releases: HTTP {r.status}")
+                    releases = json.loads(await r.text())
+            except (aiohttp.ClientError, OSError, asyncio.TimeoutError, ValueError) as err:
+                raise FetchError(f"GitHub-Releases: {err or type(err).__name__}") from err
+            rel = next((x for x in releases if isinstance(x, dict) and not x.get("draft")
+                        and any(a.get("name") == installer.INFO_NAME for a in x.get("assets") or [])), None)
+            if rel and rel.get("prerelease") and isinstance(rel.get("tag_name"), str):
+                base = f"https://github.com/{m[1]}/{m[2]}/releases/download/{rel['tag_name']}"
+    if not base:
+        await hass.async_add_executor_job(_clear, directory)
+        return {"status": "none"}
+    return await async_fetch(hass, base, BETA_DIR)
+
+
+async def async_fetch_all(hass: HomeAssistant, options: dict[str, Any]) -> dict[str, Any]:
+    """Stabil und Beta holen; Fehler der Beta beeinträchtigen den stabilen Kanal nicht."""
+    source = options.get(CONF_APK_SOURCE)
+    result = await async_fetch(hass, source)
+    try:
+        result["beta"] = await async_fetch_beta(hass, source, options.get(CONF_APK_SOURCE_BETA))
+    except FetchError as err:
+        _LOGGER.warning("HA-Panel-Beta nicht abrufbar: %s", err)
+        result["beta"] = {"status": "error", "error": str(err)}
+    return result
+
+
+async def async_fetch(hass: HomeAssistant, source: str, subdir: str = "") -> dict[str, Any]:
     """Neue Version holen. Ergebnis {"status": "current"|"updated", "version": …}; Fehler als FetchError."""
     base = source.strip().rstrip("/")
     if not base.startswith(("http://", "https://")):
@@ -100,7 +166,8 @@ async def async_fetch(hass: HomeAssistant, source: str) -> dict[str, Any]:
             raise FetchError(f"{installer.INFO_NAME}: {err or type(err).__name__}") from err
         if not _valid(info):
             raise FetchError(f"{installer.INFO_NAME}: Angaben unvollständig")
-        local = await installer.async_apk_info(hass) or {}
+        info_name = f"{subdir}/{installer.INFO_NAME}" if subdir else installer.INFO_NAME
+        local = await installer.async_apk_info(hass, info_name) or {}
         if str(local.get("sha256", "")).lower() == info["sha256"].lower():
             return {"status": "current", "version": info["version"]}
         try:
@@ -130,8 +197,9 @@ async def async_fetch(hass: HomeAssistant, source: str) -> dict[str, Any]:
                 raise FetchError(f"{name}: Prüfsumme passt nicht")
             extra[name] = data
         # Vorversion nur bei anderer Version behalten (ein Neubau derselben Version ersetzt nur)
-        keep_prev = local.get("version_code") not in (None, info["version_code"])
-        directory = installer.apk_path(hass).parent
+        # Beta-Ordner ohne Vorversion (Rückweg über den stabilen Kanal)
+        keep_prev = not subdir and local.get("version_code") not in (None, info["version_code"])
+        directory = installer.apk_path(hass).parent / subdir if subdir else installer.apk_path(hass).parent
         await hass.async_add_executor_job(_store, directory, apk, info, keep_prev, extra)
-        _LOGGER.info("HA Panel %s bereitgestellt (Quelle %s)", info["version"], base)
+        _LOGGER.info("HA Panel %s%s bereitgestellt (Quelle %s)", info["version"], " (Beta)" if subdir else "", base)
         return {"status": "updated", "version": info["version"], "previous": local.get("version")}

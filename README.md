@@ -170,6 +170,8 @@ for BLE sensors in every room.
 New app versions appear as **update entities** with release notes and **progress in %**. The integration
 checks the SHA-256, picks the smaller APK for the display's CPU, keeps the previous version for a roll-back
 and needs no computer. The display's settings page shows the offered version and its changes as well.
+**Beta channel:** set **Update channel** (sidebar page HA Panel › Maintenance) to *Beta* to get pre-releases there first
+([wiki](https://github.com/chochb/HA-Panel-Integration/wiki/Beta-Channel)).
 
 ### <img src="docs/images/icons/check.svg" width="28" align="top" alt=""> Self-healing
 
