@@ -1,6 +1,7 @@
 # Beta channel
 
 New versions are published as **beta** first. Stable releases follow once the beta has run without problems.
+App and integration have **separate** beta switches: one doesn't need the other.
 
 ## Integration (Marketplace / HACS)
 

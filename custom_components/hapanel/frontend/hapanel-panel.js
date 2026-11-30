@@ -35,7 +35,7 @@ const SECTIONS = [
     ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
     ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
   ["Wartung", [["app_update", "Softwareupdate"],
-    ["update_channel", "Update-Kanal", "Stabil: nur freigegebene Versionen. Beta: auch Vorabversionen zum Testen (ab 0.57.0)"],
+    ["update_channel", "Update-Kanal", "Gilt für die App auf diesem Display. Stabil: nur freigegebene Versionen. Beta: auch Vorabversionen zum Testen. Betas der Integration selbst: in HACS/Marketplace „Beta-Versionen anzeigen“ einschalten."],
     ["restart_app", "App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
     ["reboot", "Display neu starten", "Zweimal antippen (Sicherheitsabfrage)"], ["problems", "Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"],
     ["reset_ignored", "Ignorierte Befunde zurücksetzen", "Als ignoriert markierte Befunde werden wieder gemeldet"]]],

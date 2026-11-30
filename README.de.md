@@ -209,6 +209,20 @@ Integration › **Konfigurieren** › **Quelle für App-Updates**:
 https://github.com/chochb/HA-Panel/releases/latest/download
 ```
 
+### Beta-Versionen (optional)
+
+Neue Versionen erscheinen zuerst als **Beta** und werden nach dem Test stabil. App und Integration haben
+getrennte Schalter:
+
+| | Beta einschalten | Zurück auf stabil |
+|---|---|---|
+| **Integration** | HACS/Marketplace › HA Panel › ⋮ › *Erneut herunterladen* › **Beta-Versionen anzeigen** einschalten, `b`-Version wählen (z. B. `0.57.0b1`) | Schalter aus, neueste stabile Version installieren |
+| **App** (je Display) | Seitenleiste HA Panel › Wartung › **Update-Kanal** = *Beta* | Kanal auf *Stabil*, stabile Version über den Update-Eintrag installieren |
+
+Die App-Beta braucht die GitHub-Quelle aus Schritt 2 und wird automatisch gefunden. Betas können Fehler
+enthalten – nur auf einem Display nutzen, an das man gut herankommt. Details:
+[Wiki](https://github.com/chochb/HA-Panel-Integration/wiki/Beta-Channel).
+
 ### 3. adb am Display einschalten (einmalig)
 
 1. Am Display: Einstellungen › Allgemein › Über das Gerät. Die Zeilen **Firmware (F)** und **Hardware (H)** tippen:
