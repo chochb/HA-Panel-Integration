@@ -172,6 +172,8 @@ Reichweite für BLE-Sensoren in jedem Raum.
 Neue App-Versionen erscheinen als **Update-Entitäten** mit Änderungen und **Fortschritt in %**. Die Integration
 prüft die SHA-256, wählt die kleinere APK für den Prozessor des Displays, behält die Vorversion für den Rückweg
 und braucht keinen Rechner. Auch die Einstellungsseite am Display zeigt die angebotene Version und ihre Änderungen.
+**Beta-Kanal:** **Update-Kanal** (Seitenleiste HA Panel › Wartung) auf *Beta* stellen, dann kommen Vorabversionen dort zuerst an
+([Wiki](https://github.com/chochb/HA-Panel-Integration/wiki/Beta-Channel)).
 
 ### <img src="docs/images/icons/check.svg" width="28" align="top" alt=""> Selbstheilung
 

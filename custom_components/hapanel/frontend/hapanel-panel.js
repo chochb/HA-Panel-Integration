@@ -34,7 +34,9 @@ const SECTIONS = [
     ["auto_brightness", "Automatische Helligkeit", "Helligkeit nach dem Lichtsensor zwischen „Dunkel bis“ und „Hell ab“"],
     ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
     ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
-  ["Wartung", [["app_update", "Softwareupdate"], ["restart_app", "App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
+  ["Wartung", [["app_update", "Softwareupdate"],
+    ["update_channel", "Update-Kanal", "Stabil: nur freigegebene Versionen. Beta: auch Vorabversionen zum Testen (ab 0.57.0)"],
+    ["restart_app", "App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
     ["reboot", "Display neu starten", "Zweimal antippen (Sicherheitsabfrage)"], ["problems", "Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"],
     ["reset_ignored", "Ignorierte Befunde zurücksetzen", "Als ignoriert markierte Befunde werden wieder gemeldet"]]],
 ];
@@ -51,6 +53,7 @@ const DIAGNOSE = [["connected", "Verbunden"], ["ram", "RAM"], ["app_ram", "App-S
 const LABEL = Object.fromEntries([...SECTIONS.flatMap(([, rows]) => rows), ...FEATURE_ROWS, ...SYSTEM_ROWS].map(([k, l]) => [k, l]));
 const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
 const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
+const CHANNEL_LABEL = { stable: "Stabil", beta: "Beta" };
 const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
 
 const css = `
@@ -580,7 +583,7 @@ class HaPanelPanel extends HTMLElement {
     else if (v.domain === "number") ctl = this._el("span", {}, this._el("input", { type: "number", min: v.min, max: v.max, step: v.step,
       value: v.value ?? "", disabled: off, onchange: (ev) => set(Number(ev.target.value)) }), v.unit ? this._el("span", { class: "unit" }, ` ${v.unit}`) : null);
     else if (v.domain === "select") {
-      ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : o]), (o) => set(o));
+      ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : key === "update_channel" ? CHANNEL_LABEL[o] || o : o]), (o) => set(o));
       ctl.disabled = off;
     }
     else if (v.domain === "button") {

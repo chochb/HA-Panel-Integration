@@ -5,5 +5,6 @@
 - [Notifications](Notifications)
 - [Screensaver](Screensaver)
 - [Stargate and uninstall](Stargate-and-Uninstall)
+- [Beta channel](Beta-Channel)
 - [Troubleshooting](Troubleshooting)
 - [Contributing cards](Contributing-Cards)

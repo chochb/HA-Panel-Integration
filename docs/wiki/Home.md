@@ -13,6 +13,7 @@ Start with the README ([English](https://github.com/chochb/HA-Panel-Integration/
 
 - [Installation](Installation) – Marketplace/HACS, app source, adb, setting up a display
 - [Security](Security) – HA user, display key, adb
+- [Beta channel](Beta-Channel) – test new versions on chosen displays first
 - [Display settings, zoom, gestures](Display-Settings) – settings page on the display, zoom, title bar, start page, swipes and gestures
 - [Notifications](Notifications) – notify service, live activities, mute, actions
 - [Screensaver](Screensaver) – clock, photos, weather, dashboard page

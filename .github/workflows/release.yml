@@ -1,0 +1,27 @@
+# GitHub-Release für HACS/Marketplace (ab 0.57.0): Tag v<manifest-version> pushen, z. B. `git tag v0.57.0 && git push origin v0.57.0`.
+# Beta-Kanal: Versionen mit a/b/rc (z. B. 0.57.0b1) werden Pre-Releases. HACS zeigt sie nur bei „Beta-Versionen anzeigen“.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag passt zur manifest-Version
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('custom_components/hapanel/manifest.json'))['version'])")
+          [ "v$V" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} ≠ manifest $V"; exit 1; }
+      - name: GitHub-Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PRE=""
+          echo "${GITHUB_REF_NAME#v}" | grep -Eq '(a|b|rc)[0-9]+$' && PRE="--prerelease"
+          gh release create "$GITHUB_REF_NAME" --title "HA Panel Integration ${GITHUB_REF_NAME#v}" --generate-notes $PRE

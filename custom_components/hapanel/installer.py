@@ -163,7 +163,7 @@ async def _async_start_rights(adb: Any) -> None:
             _LOGGER.debug("Startrecht nicht gesetzt: %s", cmd.split(" ")[0], exc_info=True)
 
 
-async def _async_abi_apk(hass: HomeAssistant, adb: Any, info: dict[str, Any]) -> bytes | None:
+async def _async_abi_apk(hass: HomeAssistant, adb: Any, info: dict[str, Any], subdir: str = "") -> bytes | None:
     from . import dist
 
     digests = dist.abis(info)
@@ -175,7 +175,7 @@ async def _async_abi_apk(hass: HomeAssistant, adb: Any, info: dict[str, Any]) ->
         return None
     if abi not in digests:
         return None
-    path = apk_path(hass, dist.abi_apk(abi))
+    path = apk_path(hass, f"{subdir}/{dist.abi_apk(abi)}" if subdir else dist.abi_apk(abi))
     data = await hass.async_add_executor_job(lambda: path.read_bytes() if path.is_file() else None)
     if not data or hashlib.sha256(data).hexdigest() != digests[abi]:
         return None
@@ -209,8 +209,9 @@ async def async_install(hass: HomeAssistant, host: str, dashboard: str | None, u
     if info and info.get("sha256") and hashlib.sha256(apk).hexdigest() != str(info["sha256"]).lower():
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_apk_mismatch")
     # ab 0.56.4: kleinere APK für die Architektur des Displays (X2: nur 32 bit), wenn bereitgestellt und unverändert
-    if apk_name == APK_NAME and info:
-        apk = await _async_abi_apk(hass, adb, info) or apk
+    # ab 0.57.0 auch im Beta-Ordner (beta/hapanel.apk); Vorversion hapanel-prev.apk bleibt universell
+    if apk_name.rsplit("/", 1)[-1] == APK_NAME and info:
+        apk = await _async_abi_apk(hass, adb, info, apk_name.rpartition("/")[0]) or apk
     try:
         await adb.async_install_apk(apk, progress)
     except Exception as err:  # noqa: BLE001 – Fehlertext von adb weitergeben

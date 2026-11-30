@@ -49,6 +49,13 @@
           "saver": "Screensaver",
           "on": "On"
         }
+      },
+      "update_channel": {
+        "name": "Update channel",
+        "state": {
+          "stable": "Stable",
+          "beta": "Beta"
+        }
       }
     },
     "sensor": {
@@ -556,9 +563,10 @@
       },
       "source": {
         "title": "HA Panel – options",
-        "description": "Source for new app versions: base URL that serves hapanel.json and hapanel.apk (e.g. {example_local}, later {example_github}). Empty: place the files in /config/hapanel/ by hand.",
+        "description": "Source for new app versions: base URL that serves hapanel.json and hapanel.apk (e.g. {example_local}, later {example_github}). Empty: place the files in /config/hapanel/ by hand. Beta versions: displays with update channel “Beta” also get pre-releases. Leave the beta source empty to use GitHub pre-releases automatically when the source is GitHub.",
         "data": {
-          "apk_source": "Source for app updates"
+          "apk_source": "Source for app updates",
+          "apk_source_beta": "Source for beta versions (optional)"
         }
       },
       "add_display": {
