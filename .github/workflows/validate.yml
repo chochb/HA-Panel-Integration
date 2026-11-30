@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
 
 jobs:
   hassfest:
@@ -18,8 +20,6 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # Brand-Icons sind noch nicht eingereicht
-          ignore: brands
 
   tests:
     runs-on: ubuntu-latest
