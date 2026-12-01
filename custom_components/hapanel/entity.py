@@ -13,7 +13,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, SIGNAL_PROVIDERS, model_name
+from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, SIGNAL_PROVIDERS, device_label, model_name
 from .devices import DeviceHub, get_hub
 
 
@@ -45,7 +45,7 @@ class DisplayEntity(Entity):
         # Name nur beim ersten Anlegen setzen (ab 0.38.0): vorhandene Gerätenamen (früher vom ShellyElevate-Gerät
         # abgeleitet, „<Name> HA Panel“) bleiben so erhalten.
         if dr.async_get(hub.hass).async_get_device(identifiers={(DOMAIN, dev_id)}) is None:
-            info["name"] = (dev.get("name") or dev_id).split(" · ")[0]
+            info["name"] = device_label((dev.get("name") or dev_id).split(" · ")[0])
         # MAC des Displays (ab App 0.95)
         mac = ((dev.get("network") or {}).get("mac") or "").strip()
         if mac:

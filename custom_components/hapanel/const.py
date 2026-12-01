@@ -32,3 +32,10 @@ MODEL_NAMES = {"Pegasus": "Wall Display X2", "Jenna": "Wall Display X2i", "Blake
 def model_name(model: str | None) -> str | None:
     """Lesbarer Modellname (Codename → Shelly-Bezeichnung), sonst unverändert."""
     return MODEL_NAMES.get(model or "", model)
+
+
+def device_label(name: str | None) -> str | None:
+    """Gerätename ohne Android-Codename (ab 0.58.0, HP-104): „Pegasus“ → „Shelly Wall Display X2“, sonst unverändert."""
+    if name and name.strip() in MODEL_NAMES:
+        return f"Shelly {MODEL_NAMES[name.strip()]}"
+    return name
