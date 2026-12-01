@@ -143,8 +143,8 @@ const css = `
   details.multi .list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 10; min-width: 100%; max-height: 280px; overflow: auto;
                         background: var(--ha-card-background, var(--card-background-color, #fff)); border: 1px solid var(--divider-color);
                         border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); padding: 4px 0; }
-  details.multi label { display: flex; align-items: center; gap: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
-  details.multi label input { margin: 0; }
+  details.multi label { display: flex; align-items: center; gap: 8px; padding: 5px 12px; line-height: 1.3; cursor: pointer; white-space: nowrap; }
+  details.multi label input { margin: 0; padding: 0; width: 16px; height: 16px; min-height: 0; flex: none; }
   details.multi label.allrow { border-bottom: 1px solid var(--divider-color); }
   .pick { margin: 0 0 8px; }
   .pick-item { display: flex; align-items: center; gap: 16px; padding: 8px 12px; cursor: pointer; border-radius: 8px; min-height: 48px; }
