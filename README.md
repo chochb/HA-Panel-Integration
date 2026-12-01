@@ -82,9 +82,18 @@ only to install and update the app and is switched off the rest of the time.
 
 Mushroom (all cards and chips), Bubble Card (pop-ups, buttons, media, calendar), button-card,
 clock-weather-card (with animated icons), vacuum-card and berlin-transport-card are rebuilt natively. button-card
-supports `custom_fields`, lock, PIN protection, tooltips, spinner and live-stream backgrounds. Missing a card?
-**Card packages** add card types as JSON (from the catalog or `/local/hapanel/cards`), or see
-[Contributing cards](docs/wiki/Contributing-Cards.md) – there is a ready-made prompt for AI assistants.
+supports `custom_fields`, lock, PIN protection, tooltips, spinner and live-stream backgrounds.
+
+**Card packages** (since app 2.27): a card the app does not know can be added **without an app update** as a
+small JSON package that builds it from supported cards (tile, entities, grid …).
+
+- **Catalog:** packages in the app repository are loaded by every display automatically – e.g. the Home Connect
+  appliance cards. List and format: [Card packages](https://github.com/chochb/HA-Panel/blob/main/cards/README.md).
+- **Your own:** put the file into `/config/www/hapanel/cards/` and list it in `index.json` there; the displays
+  load it at the next connection. A local package overrides a catalog package of the same card type.
+- **Let an AI write it:** [PROMPT.md](https://github.com/chochb/HA-Panel/blob/main/cards/PROMPT.md); share good packages by pull request.
+
+Native support for a card instead: [Contributing cards](docs/wiki/Contributing-Cards.md).
 
 ### <img src="docs/images/icons/repair.svg" width="28" align="top" alt=""> Dashboard check with repairs
 

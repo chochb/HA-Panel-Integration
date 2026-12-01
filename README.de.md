@@ -83,9 +83,18 @@ Entitäten zurück. adb dient nur zum Installieren und Aktualisieren und ist son
 
 Mushroom (alle Karten und Chips), Bubble Card (Pop-ups, Schaltflächen, Medien, Kalender), button-card,
 clock-weather-card (mit animierten Symbolen), vacuum-card und berlin-transport-card sind nativ nachgebaut.
-button-card kann `custom_fields`, Sperre, PIN-Schutz, Tooltips, Spinner und Livebild als Hintergrund. Dir fehlt
-eine Karte? **Kartenpakete** ergänzen Kartentypen als JSON (aus dem Katalog oder `/local/hapanel/cards`), oder
-siehe [Contributing cards](docs/wiki/Contributing-Cards.md), mit fertigem Prompt für KI-Assistenten.
+button-card kann `custom_fields`, Sperre, PIN-Schutz, Tooltips, Spinner und Livebild als Hintergrund.
+
+**Kartenpakete** (ab App 2.27): Eine Karte, die die App nicht kennt, lässt sich **ohne App-Update** als kleines
+JSON-Paket ergänzen, das sie aus unterstützten Karten (Kachel, Entitäten, Raster …) zusammensetzt.
+
+- **Katalog:** Pakete im App-Repository lädt jedes Display automatisch, z. B. die Home-Connect-Gerätekarten.
+  Liste und Format: [Kartenpakete](https://github.com/chochb/HA-Panel/blob/main/cards/README.md).
+- **Eigene:** Datei nach `/config/www/hapanel/cards/` legen und dort in `index.json` eintragen; die Displays laden
+  sie bei der nächsten Verbindung. Ein lokales Paket ersetzt ein Katalogpaket für denselben Kartentyp.
+- **Von einer KI schreiben lassen:** [PROMPT.md](https://github.com/chochb/HA-Panel/blob/main/cards/PROMPT.md); gute Pakete per Pull Request teilen.
+
+Stattdessen native Unterstützung für eine Karte: [Contributing cards](docs/wiki/Contributing-Cards.md).
 
 ### <img src="docs/images/icons/repair.svg" width="28" align="top" alt=""> Dashboard-Prüfung mit Reparaturen
 
