@@ -1057,7 +1057,14 @@ class HaPanelPanel extends HTMLElement {
       // ab 0.58.0 (HP-102): Wetterbilder – Fotos aus dem HA-Panel-Repository, bewegtes Wetter darüber oder gezeichnet
       if (lines.includes("wetter")) c.append(this._row("Wetterbilder", { help: "Fotos: freie Wetterfotos (HA-Panel auf GitHub). Fotos mit bewegtem Wetter: Regen, Schnee, Blitze, Nebel, Sterne über dem Foto. Animiert: gezeichnetes Wetterbild mit Himmel, Sonne/Mond und ziehenden Wolken (ab App 2.27)", lock },
         this._select(v.weather_style || "photo_fx", [["photo", "Fotos"], ["photo_fx", "Fotos mit bewegtem Wetter"], ["animated", "Animiert (gezeichnet)"]], (x) => save({ weather_style: x }))));
-      c.append(this._row("Wechsel nach (s)", { lock }, num("photo_interval", 5, 3600, 5)));
+      // ab 0.58.0b5: ob und wie die Bilder wechseln
+      const change = v.photo_change || "interval";
+      c.append(this._row("Bildwechsel", { help: "Alle N Sekunden, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)", lock },
+        this._select(change, [["interval", "Nach Zeit"], ...(lines.includes("wetter") ? [["weather", "Bei Wetter- oder Tageszeitwechsel"]] : []), ["off", "Kein Wechsel"]], (x) => save({ photo_change: x }))));
+      if (change === "interval") c.append(this._row("Wechsel nach (s)", { lock }, num("photo_interval", 5, 3600, 5)));
+      c.append(this._row("Übergang", { help: "Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt (ab App 2.27b8)", lock },
+        this._select(v.photo_transition || "fade", [["fade", "Überblenden"], ["kenburns", "Überblenden + langsamer Zoom"], ["cut", "Harter Schnitt"]], (x) => save({ photo_transition: x }))));
+      if ((v.photo_transition || "fade") !== "cut") c.append(this._row("Übergangsdauer (ms)", { lock }, num("transition_ms", 200, 5000, 100)));
     }
     c.append(this._row("Helligkeit im Schoner (%)", { help: "0 = unverändert", lock }, num("dim", 0, 100, 5)));
     if (v.content !== "dashboard") {

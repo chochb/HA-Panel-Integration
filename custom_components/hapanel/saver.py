@@ -32,8 +32,13 @@ DEFAULTS: dict[str, Any] = {
     "media": [],             # ab 0.56.1: media_player.*, nur sichtbar während Wiedergabe (Titel, Künstler)
     "media_cover": True,     # kleines Cover dazu
     "weather_style": "photo_fx",  # ab 0.58.0 (HP-102): photo | photo_fx (Foto + bewegtes Wetter) | animated (gezeichnet)
+    "photo_change": "interval",   # ab 0.58.0b5: interval | weather (nur bei Wetter-/Tageszeitwechsel) | off
+    "photo_transition": "fade",   # ab 0.58.0b5: fade | kenburns (überblenden + langsamer Zoom) | cut
+    "transition_ms": 1500,        # Dauer des Übergangs
 }
 WEATHER_STYLES = ("photo", "photo_fx", "animated")
+PHOTO_CHANGES = ("interval", "weather", "off")
+PHOTO_TRANSITIONS = ("fade", "kenburns", "cut")
 
 
 def config(dev: dict[str, Any]) -> dict[str, Any]:
@@ -70,6 +75,11 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["media_cover"] = bool(cfg.get("media_cover", True))
     ws = cfg.get("weather_style")
     out["weather_style"] = ws if ws in WEATHER_STYLES else DEFAULTS["weather_style"]
+    pc = cfg.get("photo_change")
+    out["photo_change"] = pc if pc in PHOTO_CHANGES else DEFAULTS["photo_change"]
+    pt = cfg.get("photo_transition")
+    out["photo_transition"] = pt if pt in PHOTO_TRANSITIONS else DEFAULTS["photo_transition"]
+    out["transition_ms"] = max(200, min(5000, int(cfg.get("transition_ms") or DEFAULTS["transition_ms"])))
     return out
 
 
