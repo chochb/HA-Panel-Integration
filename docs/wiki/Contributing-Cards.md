@@ -4,6 +4,16 @@ HA Panel renders every card natively in Kotlin, so each Lovelace card type (buil
 implementation in the app ([chochb/HA-Panel](https://github.com/chochb/HA-Panel)). This page describes the
 three ways to get a card supported, and contains a ready-to-use prompt for AI coding assistants.
 
+## Quickest: a card package (no app update)
+
+Since app 2.27 many cards can be added as a **card package** – a JSON file that maps the unknown card type to
+cards the app already draws (tile, entities, grid, button, markdown …). Put it into `/config/www/hapanel/cards/`
+(with an `index.json`) or contribute it to the catalog by pull request. Format, catalog and AI prompt:
+[Card packages](https://github.com/chochb/HA-Panel/blob/main/cards/README.md) · [PROMPT.md](https://github.com/chochb/HA-Panel/blob/main/cards/PROMPT.md).
+
+Choose a package when the card can be rebuilt from existing cards; choose native support (below) when it needs
+its own drawing or behaviour.
+
 ## Three ways
 
 | Way | You do | Then |
