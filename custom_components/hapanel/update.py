@@ -72,6 +72,10 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
         # ohne bereitgestellte APK: kein Update bekannt (Zustand „aus“ statt „unbekannt“)
         return (self._info or {}).get("version") or self.installed_version
 
+    def version_is_newer(self, latest_version: str, installed_version: str) -> bool:
+        """Eigener Vergleich (ab 0.58.0b4): AwesomeVersion hält 2.27b4 nicht für neuer als 2.27b1."""
+        return app_version_key(latest_version) > app_version_key(installed_version)
+
     @property
     def release_summary(self) -> str | None:
         text = (self._info or {}).get("summary")
@@ -145,3 +149,16 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
         self.hub._save()
         # Die App startet neu und meldet sich mit der neuen Version an (Zustand folgt über die Anmeldung)
         await self._async_read()
+
+
+
+def app_version_key(v: str | None) -> tuple:
+    """„2.27b4“ → ((2, 27), 1, 4); stabile Version („2.27“) steht über ihren Vorabversionen (a < b < rc < stabil)."""
+    import re
+    m = re.match(r"^\s*v?(\d+(?:\.\d+)*)(?:[-.]?(a|alpha|b|beta|rc)\.?(\d*))?", v or "")
+    if not m:
+        return ((), -1, 0)
+    nums = tuple(int(x) for x in m.group(1).split("."))
+    nums = nums + (0,) * (3 - len(nums)) if len(nums) < 3 else nums
+    rank = {"a": 0, "alpha": 0, "b": 1, "beta": 1, "rc": 2}.get(m.group(2) or "", 3)
+    return (nums, rank, int(m.group(3) or 0))
