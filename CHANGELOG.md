@@ -2,30 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
-## 0.59.0b6 (2026-12-01, beta)
+## 0.59.0 (2026-12-01)
 
-- Sidebar: the live badge page list opens inline instead of floating, so it is no longer covered by the next row.
-
-## 0.59.0b5 (2026-12-01, beta)
-
-- Sidebar: live badge page selection is a compact dropdown with a floating checkbox list.
-- Sidebar: info tooltips no longer jump to the top-left corner after the page refreshes.
-
-## 0.59.0b4 (2026-12-01, beta)
-
-- Sidebar: the live badge card no longer replaces the status row at the top (it showed up huge in the first column).
-
-## 0.59.0b3 (2026-12-01, beta)
-
-- Beta channel: the newest pre-release is found even when GitHub lists the latest stable release first.
-
-## 0.59.0b2 (2026-12-01, beta)
-
-- Sidebar: dynamic badge settings per display (on/off, all views or start page, position); needs app 2.28b2.
-
-## 0.59.0b1 (2026-12-01, beta)
-
-New screen logic, needs app **2.28b1**. See [Screen control](docs/wiki/Screen.md).
+Changes since 0.58.0, including the betas 0.59.0b1–b6.
+New screen logic, needs app **2.28**. See [Screen control](docs/wiki/Screen.md).
 
 ### Breaking
 - Removed: select *Screen state*, buttons *Wake screen* / *Put screen to sleep*, switches *Screen saver enabled*
@@ -41,6 +21,14 @@ New screen logic, needs app **2.28b1**. See [Screen control](docs/wiki/Screen.md
 - Sidebar: *Turn off automatically* (was *Screen saver enabled*), *Time until off*, *Proximity* and new
   *Notification*: nothing / screensaver / dashboard. Help texts for every setting.
 - Attributes `ausloeser` (cause of the last change), `gehalten`, `bildschirmschoner`.
+
+### Dynamic badges
+- Sidebar card *Live badges* per display: on/off, add a badge row, pages (dropdown, all or selected), position;
+  needs app 2.28 (b2, b4–b6).
+
+### Fixes
+- Beta channel: the newest pre-release is found even when GitHub lists the latest stable release first (b3).
+- Sidebar: info tooltips no longer jump to the top-left corner after the page refreshes (b5).
 
 ## 0.58.0 (2026-12-01)
 
