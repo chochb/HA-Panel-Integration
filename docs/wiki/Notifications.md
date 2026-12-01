@@ -1,4 +1,4 @@
-# Notifications and live activities
+# Notifications, live activities and dynamic badges
 
 Each display gets a notify service `notify.hapanel_<display>` in the **Companion App format** – automations
 written for `notify.mobile_app_*` work with few or no changes.
@@ -56,18 +56,47 @@ data:
 
 Send again with the same `tag` to update it; `message: clear_notification` ends it.
 
+Add `entity_id` (e.g. `switch.washing_machine`) so that tapping the dynamic badge opens that entity.
+
+## Dynamic badges (live badges)
+
+![A live activity is swiped away and keeps running as a pulsing badge in the badge row of the view](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
+
+*Since app 2.27.* A live activity you swipe away does not disappear – it keeps running as a **dynamic
+badge** in the badge row at the top of the view, next to your normal badges:
+
+- **Swipe up, right or fully left** on a live activity to turn it into a badge. (A half swipe left still shows
+  *mute* and *delete*.)
+- The badge shows icon, title and progress in %; its border pulses softly in the notification `color`.
+- If the view has no badges, the badge row is shown just for the dynamic badges and hidden again when the
+  activity ends.
+- **Tap:** opens the more-info dialog of `data.entity_id`; without an entity it shows the live activity again.
+  **Hold:** shows the live activity again.
+- Updates with the same `tag` update the badge; `clear_notification` removes it.
+
+Settings on the display (settings page › *Notifications*):
+
+| Setting | Options |
+|---|---|
+| Dynamic badges | on (default) / off – off: hidden activities are shown by the glow bar as before |
+| Show on | all views (default) / start page only |
+| Position | centre (default) / left of the first badge / right of the last badge |
+
 ## On the display
 
 - Banners appear at the top in your theme. Several open ones **stack like on iOS**; tap the stack to unfold
   it (count, *less*, *clear all*).
-- While live activities run, a **glow bar** lights up at the top edge (pulse, glow, line or off). Tap it or
-  swipe down on it to show them again.
-- **Swipe half left** for *mute* and *delete*, fully left to delete. Swiping up/down/right only hides.
+- Hidden live activities become [dynamic badges](#dynamic-badges-live-badges). With dynamic badges off, a
+  **glow bar** lights up at the top edge instead (pulse, glow, line or off); tap it or swipe down on it to show
+  them again.
+- **Swipe half left** for *mute* and *delete*. Normal notifications: fully left deletes, up/down/right only
+  hides. Live activities: up, right or fully left collapses them to a badge.
 - **Hold** a notification (without `hold_action`) to mute: this one, all running ones, or all for 15 min,
   1 h, 4 h or until 7 am. Muted = no banner, no sound, no wake-up.
 
 ## Settings
 
 On the display: settings page › **Notifications** (position top/middle/bottom, distance to the edge, swipe
-directions, sound off/important/always, wake the screen, display time, glow bar style, test sound).
+directions, sound off/important/always, wake the screen, display time, glow bar style, test sound, dynamic
+badges on/off, all views or start page, position).
 In HA: switch *Mute notifications*, sensor *Notifications* (number of open notifications).
