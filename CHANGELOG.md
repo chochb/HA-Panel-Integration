@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.59.0b4 (2026-12-01, beta)
+
+- Sidebar: the live badge card no longer replaces the status row at the top (it showed up huge in the first column).
+
 ## 0.59.0b3 (2026-12-01, beta)
 
 - Beta channel: the newest pre-release is found even when GitHub lists the latest stable release first.

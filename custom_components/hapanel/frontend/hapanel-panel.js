@@ -530,7 +530,7 @@ class HaPanelPanel extends HTMLElement {
     // ab 0.56.0: links Anzeige/Bildschirm/Schoner/Wartung, rechts Thermostat/Sprache/Funktionen, unten zugeklappt „Erweitert“
     const sec = SECTIONS.map(([title, rows]) => this._section(d, title, rows));
     w.append(this._el("div", { class: "col" }, ...[sec[0], sec[1], this._saver(d), sec[2]].filter(Boolean)),
-      this._el("div", { class: "col" }, this._thermostat(d), this._voice(d), this._badges(d), this._features(d)), this._system(d));
+      this._el("div", { class: "col" }, this._thermostat(d), this._voice(d), this._liveBadges(d), this._features(d)), this._system(d));
     if (!this._focusOut) {
       this._focusOut = true;
       this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
@@ -1132,7 +1132,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // --- Dynamic Badges (ab 0.59.0, App ab 2.28) ---
-  _badges(d) {
+  _liveBadges(d) {
     const b = d.badges || {};
     const save = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
     const card = this._card("Live-Badges", { help: "Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht (ab App 2.28). Aus: nur Leuchtbalken am Rand." });
