@@ -2,9 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.59.0b6 (2026-12-01, beta)
+
+- Sidebar: the live badge page list opens inline instead of floating, so it is no longer covered by the next row.
+
 ## 0.59.0b5 (2026-12-01, beta)
 
-- Sidebar: live badge page selection is a compact dropdown with a checkbox list that opens inline.
+- Sidebar: live badge page selection is a compact dropdown with a floating checkbox list.
 - Sidebar: info tooltips no longer jump to the top-left corner after the page refreshes.
 
 ## 0.59.0b4 (2026-12-01, beta)
