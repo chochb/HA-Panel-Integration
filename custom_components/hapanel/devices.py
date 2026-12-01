@@ -49,7 +49,7 @@ PREVIEW_TIMEOUT = 25.0
 
 SETUP_TTL = 3600  # Sekunden, die eine Einmal-Einrichtung aus hapanel.install gilt
 # Einstellungen des Bildschirms, die die Einstellungsseite der App melden darf (ab 0.40.0; „on“ ist Zustand, keine Einstellung)
-SCREEN_SETTINGS = frozenset({"enabled", "delay", "wake_proximity", "proximity_action", "wake_touch", "keep_awake", "brightness", "auto_brightness",
+SCREEN_SETTINGS = frozenset({"enabled", "delay", "wake_proximity", "proximity_action", "proximity_target", "notif_target", "wake_touch", "keep_awake", "brightness", "auto_brightness",
                              "min_brightness", "lux_dark", "lux_bright", "density"})
 
 
@@ -120,7 +120,7 @@ class DeviceHub:
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "saver", "density", "screen", "adb_wanted", "order")
+                    "saver", "density", "screen", "adb_wanted", "order", "on_device", "off_device")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -655,10 +655,14 @@ class DeviceHub:
         dev = self.devices.get(dev_id)
         if dev is None:
             raise DeviceError("device_unknown", "Unknown display")
+        was = saver.config(dev)["enabled"]
         cfg = saver.normalize({**saver.config(dev), **{k: v for k, v in changes.items() if k in saver.DEFAULTS}})
         dev["saver"] = cfg
         self._save()
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        # ab 0.59.0: Schalter „Bildschirmschoner“ gibt es nur bei eingeschaltetem Schoner
+        if cfg["enabled"] != was:
+            async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
         self.push_saver(dev_id)
         return cfg
 

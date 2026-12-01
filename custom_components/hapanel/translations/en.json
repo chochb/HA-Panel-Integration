@@ -42,14 +42,6 @@
           "preferred": "Preferred"
         }
       },
-      "screen_state": {
-        "name": "Screen state",
-        "state": {
-          "off": "Off",
-          "saver": "Screensaver",
-          "on": "On"
-        }
-      },
       "update_channel": {
         "name": "Update channel",
         "state": {
@@ -61,8 +53,16 @@
         "name": "Proximity",
         "state": {
           "none": "Nothing",
-          "wake": "Wake",
-          "saver": "Wake and end screensaver"
+          "saver": "Screensaver",
+          "on": "Dashboard"
+        }
+      },
+      "notification_action": {
+        "name": "Notification",
+        "state": {
+          "none": "Nothing",
+          "saver": "Screensaver",
+          "on": "Dashboard"
         }
       }
     },
@@ -113,12 +113,6 @@
       "night_mode": {
         "name": "Dark mode"
       },
-      "screen_saver": {
-        "name": "Screen saver enabled"
-      },
-      "wake_on_proximity": {
-        "name": "Wake on proximity"
-      },
       "wake_on_touch": {
         "name": "Wake on touch"
       },
@@ -139,6 +133,12 @@
       },
       "relay": {
         "name": "Relay {n}"
+      },
+      "auto_off": {
+        "name": "Turn off automatically"
+      },
+      "saver": {
+        "name": "Screensaver"
       }
     },
     "light": {
@@ -147,12 +147,6 @@
       }
     },
     "button": {
-      "screen_wake": {
-        "name": "Wake screen"
-      },
-      "screen_sleep": {
-        "name": "Put screen to sleep"
-      },
       "reset_ignored": {
         "name": "Reset ignored findings"
       },
@@ -165,7 +159,7 @@
     },
     "number": {
       "screen_saver_delay": {
-        "name": "Screen saver delay"
+        "name": "Time until off"
       },
       "min_brightness": {
         "name": "Minimum brightness"

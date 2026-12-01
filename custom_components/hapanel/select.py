@@ -20,7 +20,7 @@ from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, Scr
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ScreenStateSelect(hub, dev_id), ProximitySelect(hub, dev_id),
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ProximitySelect(hub, dev_id), NotificationSelect(hub, dev_id),
                                                                                          VoicePipelineSelect(hub, dev_id), UpdateChannelSelect(hub, dev_id)])
 
 
@@ -268,36 +268,6 @@ class ZoomSelect(ScreenEntity, SelectEntity):
         await self._send(density=dpi)
 
 
-class ScreenStateSelect(ScreenEntity, SelectEntity):
-    """Bildschirm Aus / Bildschirmschoner / An (ab 0.55.0, HP-043; App ab 2.16 meldet „saver“).
-
-    „saver“ zeigt den Schoner sofort (auch wenn er in der Seitenleiste nicht eingeschaltet ist); Berührung beendet ihn.
-    """
-
-    _attr_icon = "mdi:monitor-shimmer"
-    _attr_options = ["off", "saver", "on"]
-
-    def __init__(self, hub, dev_id: str) -> None:
-        super().__init__(hub, dev_id, "screen_state")
-
-    @property
-    def current_option(self) -> str | None:
-        s = self._screen
-        if "on" not in s:
-            return None
-        if not s.get("on"):
-            return "off"
-        return "saver" if s.get("saver") else "on"
-
-    async def async_select_option(self, option: str) -> None:
-        if option == "saver":
-            await self._send(saver=True)
-        elif option in ("on", "off"):
-            await self._send(on=option == "on")
-        else:
-            raise HomeAssistantError(f"Unbekannter Zustand {option}")
-
-
 class UpdateChannelSelect(DisplayEntity, SelectEntity):
     """Update-Kanal je Display (ab 0.57.0): „stable“ nur Releases, „beta“ zusätzlich Pre-Releases (dist.py)."""
 
@@ -320,15 +290,18 @@ class UpdateChannelSelect(DisplayEntity, SelectEntity):
 
 
 class ProximitySelect(ScreenEntity, SelectEntity):
-    """Verhalten bei Annäherung (ab 0.58.0, HP-098; App ab 2.27): nichts / wecken / wecken und Schoner beenden.
+    """Bei Annäherung (ab 0.59.0, App ab 2.28): nichts / Schoner / Dashboard (Optionen none/saver/on).
 
-    Ersetzt in der Seitenleiste den Schalter „Bei Annäherung aufwecken“. Ältere Apps kennen nur wake_proximity: das
-    wird mitgeschickt (none = aus).
+    Wecken hebt nur an: „saver“ zeigt bei dunklem Bildschirm den Schoner, ein laufender Schoner bleibt; „on“ beendet
+    auch den Schoner. Die Wartezeiten beginnen neu. Bis 0.58: none/wake/saver (wake = heute saver, saver = heute on);
+    an ältere Apps geht beides mit.
     """
 
     _attr_icon = "mdi:motion-sensor"
     _attr_entity_category = EntityCategory.CONFIG
-    _attr_options = ["none", "wake", "saver"]
+    _attr_options = ["none", "saver", "on"]
+    _OLD = {"none": "none", "wake": "saver", "saver": "on"}
+    _TO_OLD = {"none": "none", "saver": "wake", "on": "saver"}
 
     def __init__(self, hub, dev_id: str) -> None:
         super().__init__(hub, dev_id, "proximity_action")
@@ -336,13 +309,41 @@ class ProximitySelect(ScreenEntity, SelectEntity):
     @property
     def current_option(self) -> str | None:
         s = self._screen
-        if s.get("proximity_action") in self._attr_options:
-            return s["proximity_action"]
+        if s.get("proximity_target") in self._attr_options:
+            return s["proximity_target"]
+        if s.get("proximity_action") in self._OLD:
+            return self._OLD[s["proximity_action"]]
         if "wake_proximity" not in s:
             return None
-        return "saver" if s.get("wake_proximity") else "none"
+        return "on" if s.get("wake_proximity") else "none"
 
     async def async_select_option(self, option: str) -> None:
         if option not in self._attr_options:
             raise HomeAssistantError(f"Unbekannte Option {option}")
-        await self._send(proximity_action=option, wake_proximity=option != "none")
+        await self._send(proximity_target=option, proximity_action=self._TO_OLD[option], wake_proximity=option != "none")
+
+
+class NotificationSelect(ScreenEntity, SelectEntity):
+    """Bei Mitteilung (ab 0.59.0, App ab 2.28): nichts / Schoner / Dashboard. Wichtige Mitteilungen (importance bzw.
+    priority high/max/critical) wecken immer ins Dashboard; low/min nie. Ältere Apps melden notif_target nicht → nicht verfügbar."""
+
+    _attr_icon = "mdi:message-badge-outline"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_options = ["none", "saver", "on"]
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "notification_action")
+
+    @property
+    def available(self) -> bool:
+        return super().available and self._screen.get("notif_target") in self._attr_options
+
+    @property
+    def current_option(self) -> str | None:
+        v = self._screen.get("notif_target")
+        return v if v in self._attr_options else None
+
+    async def async_select_option(self, option: str) -> None:
+        if option not in self._attr_options:
+            raise HomeAssistantError(f"Unbekannte Option {option}")
+        await self._send(notif_target=option)

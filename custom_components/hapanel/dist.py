@@ -128,8 +128,11 @@ async def async_fetch_beta(hass: HomeAssistant, source: str | None, beta_source:
                     releases = json.loads(await r.text())
             except (aiohttp.ClientError, OSError, asyncio.TimeoutError, ValueError) as err:
                 raise FetchError(f"GitHub-Releases: {err or type(err).__name__}") from err
-            rel = next((x for x in releases if isinstance(x, dict) and not x.get("draft")
-                        and any(a.get("name") == installer.INFO_NAME for a in x.get("assets") or [])), None)
+            # ab 0.59.0b2: GitHub listet das als „latest“ markierte Release zuerst → nach Veröffentlichung sortieren
+            cand = [x for x in releases if isinstance(x, dict) and not x.get("draft")
+                    and any(a.get("name") == installer.INFO_NAME for a in x.get("assets") or [])]
+            cand.sort(key=lambda x: str(x.get("published_at") or x.get("created_at") or ""), reverse=True)
+            rel = cand[0] if cand else None
             if rel and rel.get("prerelease") and isinstance(rel.get("tag_name"), str):
                 base = f"https://github.com/{m[1]}/{m[2]}/releases/download/{rel['tag_name']}"
     if not base:

@@ -26,11 +26,13 @@ const FEATURE_NAMES = {
 const SECTIONS = [
   ["Anzeige", [["dashboard", "Dashboard"], ["home_on_wake", "Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite (ab App 2.04)"],
     ["theme", "Theme"], ["theme_mode", "Modus"], ["header", "Titelleiste"], ["zoom", "Zoom"]]],
-  ["Bildschirm", [["screen_state", "Bildschirmzustand", "Aus, Bildschirmschoner oder An (ab App 2.16). Auch für Automationen, z. B. nachts „Aus“."],
-    ["screen_saver", "Bildschirm automatisch aus", "Bildschirm geht nach der Verzögerung aus (mit Bildschirmschoner: nach dem Schoner). Davon hängen Wecken, Startseite und automatische Helligkeit ab."],
-    ["screen_saver_delay", "Ausschalten nach", "Zeit ohne Berührung, bis der Bildschirm ausgeht; mit Bildschirmschoner gerechnet ab Beginn des Schoners"],
-    ["wake_on_touch", "Durch Berührung aufwecken", "Aus: Berührung weckt nicht, nur Annäherung oder HA"],
-    ["proximity_action", "Bei Annäherung", "Nichts, Wecken (Bildschirm an, Schoner bleibt) oder Wecken und Bildschirmschoner beenden (Näherungssensor, ab App 2.27)"],
+  // ab 0.59.0: Bildschirmlogik neu – Display (Licht) als Steuerung, Wecken mit Ziel, keine Tasten/Zustandsauswahl mehr
+  ["Bildschirm", [["screen", "Display", "An, solange etwas zu sehen ist (Dashboard oder Bildschirmschoner). Ausschalten = Bildschirm aus, Einschalten = Dashboard. Als Entität: Licht „Bildschirm“ mit Helligkeit, für Automationen (Symbol rechts: Entität anlegen ja/nein)."],
+    ["auto_off", "Automatisch ausschalten", "Schaltet den Bildschirm nach „Zeit bis Aus“ ohne Berührung aus. Mit Bildschirmschoner zählt die Zeit ab Beginn des Schoners. Aus: der Bildschirm geht nur per Automation oder Taste aus."],
+    ["screen_saver_delay", "Zeit bis Aus", "Wartezeit bis zum Ausschalten (mit Bildschirmschoner ab dessen Beginn)"],
+    ["wake_on_touch", "Durch Berührung aufwecken", "Berührung schaltet den dunklen Bildschirm ein. Ein Tippen löst dabei nichts aus, Wischen wirkt sofort."],
+    ["proximity_action", "Bei Annäherung", "Bildschirmschoner: dunkler Bildschirm zeigt den Schoner, ein laufender Schoner bleibt. Dashboard: beendet auch den Schoner. Die Wartezeiten beginnen jeweils neu (Näherungssensor)."],
+    ["notification_action", "Bei Mitteilung", "Wie Annäherung. Wichtige Mitteilungen (importance/priority high) wecken immer ins Dashboard, unwichtige (low/min) nie (ab App 2.28)."],
     ["auto_brightness", "Automatische Helligkeit", "Helligkeit nach dem Lichtsensor zwischen „Dunkel bis“ und „Hell ab“"],
     ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
     ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
@@ -54,7 +56,7 @@ const LABEL = Object.fromEntries([...SECTIONS.flatMap(([, rows]) => rows), ...FE
 const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
 const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
 const CHANNEL_LABEL = { stable: "Stabil", beta: "Beta" };
-const PROX_LABEL = { none: "Nichts", wake: "Wecken", saver: "Wecken und Schoner beenden" };
+const PROX_LABEL = { none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
 
 const css = `
@@ -132,6 +134,18 @@ const css = `
   .warn { color: var(--warning-color, #ffa600); border-left: 3px solid var(--warning-color, #ffa600); padding: 4px 8px; margin: 6px 0; font-size: 14px; }
   .ok { color: var(--success-color, #43a047); font-size: 14px; }
   .guide { background: var(--secondary-background-color); border-radius: 8px; padding: 8px 12px; margin: 4px 0 8px; }
+  details.multi { position: relative; min-width: 180px; max-width: 260px; }
+  details.multi summary { cursor: pointer; padding: 6px 28px 6px 10px; border: 1px solid var(--divider-color); border-radius: 6px; list-style: none;
+                          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+  details.multi summary::-webkit-details-marker { display: none; }
+  details.multi summary::after { content: "▾"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--secondary-text-color); }
+  details.multi[open] summary::after { content: "▴"; }
+  details.multi .list { position: static; margin-top: 4px; min-width: 100%; max-height: 280px; overflow: auto;
+                        background: var(--ha-card-background, var(--card-background-color, #fff)); border: 1px solid var(--divider-color);
+                        border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); padding: 4px 0; }
+  details.multi label { display: flex; align-items: center; gap: 8px; padding: 5px 12px; line-height: 1.3; cursor: pointer; white-space: nowrap; }
+  details.multi label input { margin: 0; padding: 0; width: 16px; height: 16px; min-height: 0; flex: none; }
+  details.multi label.allrow { border-bottom: 1px solid var(--divider-color); }
   .pick { margin: 0 0 8px; }
   .pick-item { display: flex; align-items: center; gap: 16px; padding: 8px 12px; cursor: pointer; border-radius: 8px; min-height: 48px; }
   .pick > .pick-item { background: var(--mdc-text-field-fill-color, var(--secondary-background-color)); border-radius: 4px 4px 0 0;
@@ -428,21 +442,36 @@ class HaPanelPanel extends HTMLElement {
 
   _tip(el, content, id, anchor) {
     this._tips = this._tips || new Map();
-    this._tips.set(id, { content, anchor, el });
+    // gleiche ID mehrfach (z. B. Zeile in zugeklappter Karte): alle merken, gezeigt wird der sichtbare Anker
+    const prev = this._tips.get(id);
+    const t = { content, anchor, el, alt: prev ? [...prev.alt, prev] : [] };
+    this._tips.set(id, t);
     el.addEventListener("mouseenter", () => this._showTip(id));
     el.addEventListener("mouseleave", () => this._hideTip(id));
     if (anchor === el) { el.addEventListener("focus", () => this._showTip(id)); el.addEventListener("blur", () => this._hideTip(id)); }
   }
 
-  _showTip(id) {
+  _showTip(id, retry) {
     const t = this._tips?.get(id);
     if (!t || !t.anchor.isConnected) return this._hideTip();
+    // ab 0.59.0b5: Anker nach Neuzeichnen noch ohne Layout (0×0) -> nicht links oben anzeigen, einen Frame später erneut
+    let a = t.anchor.getBoundingClientRect();
+    if (!a.width && !a.height) {
+      const v = t.alt.find((x) => x.anchor.isConnected && x.anchor.getBoundingClientRect().width);
+      if (v) { t.anchor = v.anchor; t.content = v.content; t.el = v.el; a = t.anchor.getBoundingClientRect(); }
+    }
+    if (!a.width && !a.height) {
+      if (this._tipEl) this._tipEl.style.display = "none";
+      if (!retry) { this._tipId = id; requestAnimationFrame(() => { if (this._tipId === id) this._showTip(id, true); }); }
+      else this._tipId = null;
+      return;
+    }
     let box = this._tipEl;
     if (!box || !box.isConnected) { box = this._tipEl = this._el("div", { class: "tooltip", role: "tooltip" }); this.shadowRoot.append(box); }
     box.replaceChildren(typeof t.content === "string" ? t.content : t.content.cloneNode(true));
     box.style.display = "block";
     this._tipId = id;
-    const r = t.anchor.getBoundingClientRect();
+    const r = a;
     const w = box.offsetWidth, h = box.offsetHeight;
     box.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8))}px`;
     box.style.top = `${r.top - h - 8 >= 8 ? r.top - h - 8 : r.bottom + 8}px`;
@@ -463,19 +492,14 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // Grund, warum key gerade nicht wirkt (null = frei). Unbekannte Werte sperren nicht.
-  // Bildschirm: die App weckt, regelt die Helligkeit und springt zur Startseite nur bei eingeschaltetem Schoner (Screen.kt: enabled &&).
+  // ab 0.59.0: Wecken, Startseite und automatische Helligkeit hängen nicht mehr an „Automatisch ausschalten“.
   _lock(d, key) {
-    const saver = this._val(d, "screen_saver") === false;
-    const need = "erst „Bildschirm automatisch aus“ einschalten.";
+    const auto = this._val(d, "auto_off") === false;
     const feat = (f, name) => (d.off || []).includes(f) ? `${name} ist unter Funktionen abgewählt.` : null;
     switch (key) {
-      case "screen_saver_delay": return saver ? `Nur mit Bildschirmschoner: ${need}` : null;
-      case "wake_on_touch": return saver ? `Ohne Bildschirmschoner bleibt der Bildschirm an, es gibt nichts zu wecken: ${need}` : null;
+      case "screen_saver_delay": return auto ? "Nur mit „Automatisch ausschalten“." : null;
       case "proximity_action": return feat("proximity", "Der Näherungssensor");
-      case "wake_on_proximity": return feat("proximity", "Der Näherungssensor")
-        || (saver ? `Ohne Bildschirmschoner bleibt der Bildschirm an, es gibt nichts zu wecken: ${need}` : null);
-      case "home_on_wake": return saver ? `Die Startseite folgt auf „Bildschirm aus“, das gibt es nur mit Bildschirmschoner: ${need}` : null;
-      case "auto_brightness": return feat("lux", "Der Lichtsensor") || (saver ? `Die App regelt die Helligkeit nur mit Bildschirmschoner: ${need}` : null);
+      case "auto_brightness": return feat("lux", "Der Lichtsensor");
       case "lux_dark": case "lux_bright":
         return this._lock(d, "auto_brightness") || (this._val(d, "auto_brightness") === false ? "Nur mit „Automatische Helligkeit“." : null);
       default: return null;
@@ -530,7 +554,7 @@ class HaPanelPanel extends HTMLElement {
     // ab 0.56.0: links Anzeige/Bildschirm/Schoner/Wartung, rechts Thermostat/Sprache/Funktionen, unten zugeklappt „Erweitert“
     const sec = SECTIONS.map(([title, rows]) => this._section(d, title, rows));
     w.append(this._el("div", { class: "col" }, ...[sec[0], sec[1], this._saver(d), sec[2]].filter(Boolean)),
-      this._el("div", { class: "col" }, this._thermostat(d), this._voice(d), this._features(d)), this._system(d));
+      this._el("div", { class: "col" }, this._thermostat(d), this._voice(d), this._liveBadges(d), this._features(d)), this._system(d));
     if (!this._focusOut) {
       this._focusOut = true;
       this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
@@ -634,11 +658,11 @@ class HaPanelPanel extends HTMLElement {
     const off = !v.available;
     const set = (value) => this._call({ type: "hapanel/config/setting", device_id: d.id, key, ...(value === undefined ? {} : { value }) });
     let ctl;
-    if (v.domain === "switch") ctl = this._toggle(v.value, (on) => set(on), off);
+    if (v.domain === "switch" || v.domain === "light") ctl = this._toggle(v.value, (on) => set(on), off);
     else if (v.domain === "number") ctl = this._el("span", {}, this._el("input", { type: "number", min: v.min, max: v.max, step: v.step,
       value: v.value ?? "", disabled: off, onchange: (ev) => set(Number(ev.target.value)) }), v.unit ? this._el("span", { class: "unit" }, ` ${v.unit}`) : null);
     else if (v.domain === "select") {
-      ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : key === "update_channel" ? CHANNEL_LABEL[o] || o : key === "proximity_action" ? PROX_LABEL[o] || o : o]), (o) => set(o));
+      ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : key === "update_channel" ? CHANNEL_LABEL[o] || o : ["proximity_action", "notification_action"].includes(key) ? PROX_LABEL[o] || o : o]), (o) => set(o));
       ctl.disabled = off;
     }
     else if (v.domain === "button") {
@@ -1013,7 +1037,7 @@ class HaPanelPanel extends HTMLElement {
   _saver(d) {
     const v = d.saver || {};
     const save = (changes) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes });
-    const card = this._card("Bildschirmschoner", { help: "Eigener Zustand zwischen An und Aus: nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite. Berührung beendet ihn. Ist „Bildschirm automatisch aus“ an, geht der Bildschirm danach aus (ab App 2.16)." });
+    const card = this._card("Bildschirmschoner", { help: "Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Ist „Automatisch ausschalten“ an, geht der Bildschirm „Zeit bis Aus“ nach Beginn des Schoners aus." });
     const c = card.content;
     const states = this._hass?.states || {};
     const name = (id) => states[id]?.attributes?.friendly_name || id;
@@ -1023,7 +1047,10 @@ class HaPanelPanel extends HTMLElement {
     const lock = v.enabled ? null : "Erst „Bildschirmschoner einschalten“.";
     const num = (key, min, max, step = 1) => this._el("input", { type: "number", min, max, step, value: v[key], disabled: !!lock,
       onchange: (ev) => save({ [key]: Number(ev.target.value) }) });
-    c.append(this._row("Starten nach (s)", { help: "Zeit ohne Berührung bis zum Schoner", lock }, num("after", 5, 3600, 5)));
+    // ab 0.59.0: Schalter „Bildschirmschoner“ (Steuerung, Entität optional)
+    const sw = this._setRow(d, "saver", "Schoner jetzt", "An: Schoner sofort zeigen. Hat HA (Automation) ihn eingeschaltet, wird er gehalten: kein automatisches Ausschalten, nach einer Berührung kehrt er nach „Zeit bis Schoner“ zurück. Aus: Dashboard. Als Entität: Schalter „Bildschirmschoner“ (Symbol rechts).");
+    if (sw) c.append(sw);
+    c.append(this._row("Zeit bis Schoner (s)", { help: "Zeit ohne Berührung bis zum Schoner", lock }, num("after", 5, 3600, 5)));
     c.append(this._row("Inhalt", { lock }, this._select(v.content, [["clock", "Uhr und Infos"], ["photos", "Fotos mit Uhr"], ["dashboard", "Dashboard-Seite"]], (x) => save({ content: x }))));
     if (v.content === "dashboard") {
       const views = (this._views?.[d.target] || []).map(([p, t]) => [p, t]);
@@ -1066,7 +1093,7 @@ class HaPanelPanel extends HTMLElement {
         this._select(v.photo_transition || "fade", [["fade", "Überblenden"], ["kenburns", "Überblenden + langsamer Zoom"], ["cut", "Harter Schnitt"]], (x) => save({ photo_transition: x }))));
       if ((v.photo_transition || "fade") !== "cut") c.append(this._row("Übergangsdauer (ms)", { lock }, num("transition_ms", 200, 5000, 100)));
     }
-    c.append(this._row("Helligkeit im Schoner (%)", { help: "0 = unverändert", lock }, num("dim", 0, 100, 5)));
+    c.append(this._row("Helligkeit im Schoner (%)", { help: "0 = wie im Dashboard", lock }, num("dim", 0, 100, 5)));
     if (v.content !== "dashboard") {
       c.append(this._row("Info-Entitäten", { help: "Bis zu 8: Kalender (nächster Termin), To-do-Listen (offene Einträge), Sensorwerte, Wiedergabe (Titel)", lock }));
       const list = [...(v.entities || [])];
@@ -1126,6 +1153,47 @@ class HaPanelPanel extends HTMLElement {
     if (m.id) box.append(this._el("div", { class: "row" }, this._el("label", {}, `Dieser Ordner${imgs ? ` · ${imgs} ${imgs === 1 ? "Bild" : "Bilder"}` : ""}`),
       this._el("button", { class: "b", onclick: () => { const id = m.id; close(); onpick(id); } }, "Ordner nehmen")));
     return box;
+  }
+
+  // --- Dynamic Badges (ab 0.59.0, App ab 2.28) ---
+  _liveBadges(d) {
+    const b = d.badges || {};
+    const save = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
+    const card = this._card("Live-Badges", { help: "Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht (ab App 2.28). Aus: nur Leuchtbalken am Rand." });
+    const c = card.content;
+    this._headToggle(card, b.enabled !== false, (on) => save({ enabled: on }));
+    if (b.enabled === false) return card;
+    c.append(this._row("Badge-Leiste einblenden", { help: "Hat eine Ansicht keine Badges, wird für die Live-Badges eine Leiste eingeblendet (ohne laufende Aktivität unsichtbar)" },
+      this._toggle(b.row !== false, (on) => save({ row: on }))));
+    // Seiten des Dashboards (Mehrfachauswahl, leer = alle)
+    const views = this._views?.[d.target];
+    if (views === undefined && d.target) {
+      this._views = this._views || {};
+      this._views[d.target] = null;
+      this._hass.callWS({ type: "lovelace/config", url_path: d.target })
+        .then((cfg) => { this._views[d.target] = (cfg.views || []).map((x, i) => [x.path || String(i), x.title || x.path || `Ansicht ${i + 1}`, x.subview]); this._render(); })
+        .catch(() => { this._views[d.target] = []; this._render(); });
+    }
+    const opts = (views || []).filter((x) => !x[2]);
+    const sel = new Set(b.views || []);
+    const all = !sel.size;
+    const label = all ? "Alle Seiten" : opts.filter(([p]) => sel.has(p)).map(([, t]) => t).join(", ") || `${sel.size} Seiten`;
+    const toggle = (p, on) => {
+      const cur = all ? [] : [...sel];
+      const next = on ? [...new Set([...cur, p])] : cur.filter((x) => x !== p);
+      save({ views: next.length >= opts.length ? [] : next });
+    };
+    // zugeklappt wie ein Auswahlfeld; Liste schwebt darüber (bleibt nach dem Speichern offen)
+    this._multiOpen = this._multiOpen || new Set();
+    const box = this._el("details", { class: "multi", open: this._multiOpen.has(d.id),
+      ontoggle: (ev) => { ev.target.open ? this._multiOpen.add(d.id) : this._multiOpen.delete(d.id); } }, this._el("summary", { title: label }, label),
+      this._el("div", { class: "list" },
+        this._el("label", { class: "allrow" }, this._el("input", { type: "checkbox", checked: all, onchange: (ev) => { if (ev.target.checked) save({ views: [] }); } }), "Alle Seiten"),
+        ...opts.map(([p, t]) => this._el("label", {}, this._el("input", { type: "checkbox", checked: !all && sel.has(p), disabled: false,
+          onchange: (ev) => toggle(p, ev.target.checked) }), t))));
+    c.append(this._row("Anzeigen auf", { help: "Auf welchen Seiten des Dashboards die Live-Badges erscheinen" }, opts.length ? box : this._el("span", { class: "muted" }, "Alle Seiten")));
+    c.append(this._row("Einsortieren", null, this._select(b.pos || "center", [["start", "Links vom ersten Badge"], ["center", "Mittig"], ["end", "Rechts vom letzten Badge"]], (x) => save({ pos: x }))));
+    return card;
   }
 
   // --- Sprachassistent (HP-085) ---

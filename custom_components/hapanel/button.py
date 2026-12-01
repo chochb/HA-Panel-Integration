@@ -1,4 +1,4 @@
-"""Tasten „Bildschirm aufwecken“, „Bildschirm in Ruhezustand“, „Ignorierte Befunde zurücksetzen“ und Neustart (App, Display)."""
+"""Tasten (ab 0.59.0 ohne „Bildschirm aufwecken“/„in Ruhezustand“: Licht „Bildschirm“ und Schalter „Bildschirmschoner“), „Ignorierte Befunde zurücksetzen“ und Neustart (App, Display)."""
 
 from __future__ import annotations
 
@@ -12,24 +12,12 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN
 from .devices import DeviceError
 from .entity import DisplayEntity, async_setup_display_platform
-from .screen import ScreenEntity
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
-                                       lambda hub, dev_id: [ScreenButton(hub, dev_id, "wake", True), ScreenButton(hub, dev_id, "sleep", False),
-                                                        ResetIgnoredButton(hub, dev_id), RestartButton(hub, dev_id, "restart_app"),
+                                       lambda hub, dev_id: [ResetIgnoredButton(hub, dev_id), RestartButton(hub, dev_id, "restart_app"),
                                                         RestartButton(hub, dev_id, "reboot")])
-
-
-class ScreenButton(ScreenEntity, ButtonEntity):
-    def __init__(self, hub, dev_id: str, key: str, on: bool) -> None:
-        super().__init__(hub, dev_id, f"screen_{key}")
-        self._on = on
-        self._attr_icon = "mdi:monitor" if on else "mdi:monitor-off"
-
-    async def async_press(self) -> None:
-        await self._send(on=self._on)
 
 
 class ResetIgnoredButton(DisplayEntity, ButtonEntity):

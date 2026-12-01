@@ -1,0 +1,82 @@
+# Screen control
+
+*Since app 2.28 / integration 0.59.0.* The display has three states:
+
+**Off** < **Screensaver** < **Dashboard**
+
+The app keeps the state and its timers itself, so it also works without HA. HA sends commands and settings,
+and the app reports every change back.
+
+## Rules
+
+| Event | Effect |
+|---|---|
+| No touch for *Time until screensaver* | Dashboard → screensaver (if the screensaver is on) |
+| No touch for *Time until off* | screensaver (or dashboard without screensaver) → off, only with *Turn off automatically*. With screensaver the time counts from its start |
+| Touch | dashboard (from off only with *Wake on touch*). The waking touch does not trigger a tap; a swipe works right away |
+| Proximity / notification | wakes to the chosen target: nothing, screensaver or dashboard. Waking only raises the state, never lowers it, and restarts the timers |
+| Important notification (`importance`/`priority` high or max) | always to the dashboard; low/min never wake |
+
+## Control from HA
+
+Each display has two controls. In the sidebar (**HA Panel** › display) you choose per control whether it is
+also an **entity** (device icon on the right of the row). Both are entities by default.
+
+| Entity | State | Turn on | Turn off |
+|---|---|---|---|
+| Light *Screen* (`light.<room>_shelly_wall_display_<model>_screen`) | on = something is visible (dashboard **or** screensaver); brightness = dashboard brightness | from off: dashboard; a running screensaver stays | screen off |
+| Switch *Screensaver* (`switch.<room>_shelly_wall_display_<model>_screensaver`), only when the screensaver is enabled | on = screensaver visible | shows the screensaver now and **holds** it | dashboard |
+
+**Hold:** while HA has turned the screensaver on, the screen does not turn off automatically. A touch shows
+the dashboard, and after *Time until screensaver* the screensaver comes back. Holding ends when HA turns the
+switch off or the light off. A screensaver started by the local timer does not hold.
+
+Attributes: `bildschirmschoner` (light: screensaver visible), `gehalten` (switch: held), `ausloeser` (both:
+what caused the last change: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
+
+### Examples
+
+```yaml
+# Bathroom: screensaver while someone is there, off when the room is empty
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.bathroom_occupancy
+actions:
+  - if: "{{ trigger.to_state.state == 'on' }}"
+    then:
+      - action: switch.turn_on
+        target: { entity_id: switch.bathroom_shelly_wall_display_x2i_screensaver }
+    else:
+      - action: light.turn_off
+        target: { entity_id: light.bathroom_shelly_wall_display_x2i_screen }
+```
+
+Doorbell → `light.turn_on` (dashboard). Away → `light.turn_off`.
+
+## Settings (sidebar › *Screen*)
+
+| Setting | Meaning |
+|---|---|
+| Display | the control above (entity optional) |
+| Turn off automatically | turns the screen off after *Time until off* without touch |
+| Time until off | waiting time; with screensaver counted from its start |
+| Wake on touch | a touch turns the dark screen on |
+| Proximity | nothing / screensaver / dashboard |
+| Notification | nothing / screensaver / dashboard; important ones always dashboard |
+| Automatic brightness, Dark up to, Bright from | brightness from the light sensor (independent of *Turn off automatically*) |
+
+Screensaver card: switch in the header (enabled), *Screensaver now* (the switch above), *Time until
+screensaver*, content, *Brightness in screensaver* (0 = as dashboard).
+
+## Changed in 0.59.0
+
+| Before | Now |
+|---|---|
+| Select *Screen state* (off/saver/on) | light *Screen* + switch *Screensaver* |
+| Buttons *Wake screen* / *Put screen to sleep* | `light.turn_on` / `light.turn_off` |
+| Switch *Screen saver enabled* (was really auto-off) | sidebar setting *Turn off automatically* |
+| Switch *Wake on proximity* | select *Proximity* |
+| Proximity *Wake* / *Wake and end screensaver* | *Screensaver* / *Dashboard* |
+| Notification wake *always/important/never* (app only) | *Notification* nothing/screensaver/dashboard (sidebar and app) |
+
+Automations that used the removed entities must be changed.

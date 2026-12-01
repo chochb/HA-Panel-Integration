@@ -104,10 +104,12 @@ am Dashboard und wenn sich eine neue App-Version meldet. Nicht unterstützte Kar
 
 ### <img src="docs/images/icons/device.svg" width="28" align="top" alt=""> Das Display als Home-Assistant-Gerät
 
-- **Bildschirm:** an/aus, Helligkeit, automatische Helligkeit mit Lux-Schwellen und Mindesthelligkeit, Wecken
-  per Berührung, Ruhezeit, Bildschirmzustand `off` / `saver` / `on`.
-- **Bei Annäherung:** *nichts*, *wecken* (Bildschirm an, der Schoner läuft weiter und seine Ausschaltzeit
-  beginnt neu) oder *wecken und Bildschirmschoner beenden*.
+- **Bildschirm:** drei Zustände Aus < Schoner < Dashboard. Für Automationen: Licht *Bildschirm* (an = Dashboard
+  oder Schoner, Helligkeit) und Schalter *Bildschirmschoner* (zeigt und hält ihn); jeweils optional als Entität.
+  Automatisch ausschalten, Wecken per Berührung, automatische Helligkeit mit Lux-Schwellen. Siehe
+  [Screen control](docs/wiki/Screen.md).
+- **Bei Annäherung / Mitteilung:** wecken nach *nichts*, *Bildschirmschoner* oder *Dashboard*; wichtige
+  Mitteilungen immer ins Dashboard.
 - **Darstellung:** Dashboard, Theme, Hell/Dunkel, Zoom, Titelleiste, Startseite.
 - **Wartung:** App-Update, App neu starten, Display neu starten, offene Befunde der Dashboard-Prüfung.
 - **Sensoren:** Licht, Annäherung, Temperatur, Feuchte, Eingänge, Relais, RAM, CPU, Systemlast, Verbindung,
