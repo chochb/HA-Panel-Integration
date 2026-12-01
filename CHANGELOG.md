@@ -2,9 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
-## 0.59.0b2 (2026-12-01, beta)
+## 0.59.0b3 (2026-12-01, beta)
 
 - Beta channel: the newest pre-release is found even when GitHub lists the latest stable release first.
+
+## 0.59.0b2 (2026-12-01, beta)
+
+- Sidebar: dynamic badge settings per display (on/off, all views or start page, position); needs app 2.28b2.
 
 ## 0.59.0b1 (2026-12-01, beta)
 
