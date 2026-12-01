@@ -975,7 +975,7 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
         calls["shell"].append((host, cmd))
         return ""
 
-    async def _apk(_hass, host, data):
+    async def _apk(_hass, host, data, progress=None):
         calls["apk"].append(host)
 
     monkeypatch.setattr(adb_mod, "async_check", _check)
@@ -1019,7 +1019,7 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
     if res["type"] == "progress":
         await flow._task
         res = await flow.async_step_install()
-    assert res["step_id"] == "done" and flow._error is None
+    assert res["step_id"] == "done" and flow._error is None, flow._error
     # ab 0.53.0 (HP-088): Abfrage, ob der Eintrag der Shelly-Integration deaktiviert wird (Standard ja)
     res = await flow.async_step_done()
     assert res["type"] == "form" and res["step_id"] == "done"

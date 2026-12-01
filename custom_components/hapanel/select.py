@@ -20,7 +20,7 @@ from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, Scr
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ScreenStateSelect(hub, dev_id),
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ScreenStateSelect(hub, dev_id), ProximitySelect(hub, dev_id),
                                                                                          VoicePipelineSelect(hub, dev_id), UpdateChannelSelect(hub, dev_id)])
 
 
@@ -317,3 +317,32 @@ class UpdateChannelSelect(DisplayEntity, SelectEntity):
         self.dev["update_channel"] = option
         self.hub._save()
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, self.dev_id)
+
+
+class ProximitySelect(ScreenEntity, SelectEntity):
+    """Verhalten bei Annäherung (ab 0.58.0, HP-098; App ab 2.27): nichts / wecken / wecken und Schoner beenden.
+
+    Ersetzt in der Seitenleiste den Schalter „Bei Annäherung aufwecken“. Ältere Apps kennen nur wake_proximity: das
+    wird mitgeschickt (none = aus).
+    """
+
+    _attr_icon = "mdi:motion-sensor"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_options = ["none", "wake", "saver"]
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "proximity_action")
+
+    @property
+    def current_option(self) -> str | None:
+        s = self._screen
+        if s.get("proximity_action") in self._attr_options:
+            return s["proximity_action"]
+        if "wake_proximity" not in s:
+            return None
+        return "saver" if s.get("wake_proximity") else "none"
+
+    async def async_select_option(self, option: str) -> None:
+        if option not in self._attr_options:
+            raise HomeAssistantError(f"Unbekannte Option {option}")
+        await self._send(proximity_action=option, wake_proximity=option != "none")

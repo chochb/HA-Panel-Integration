@@ -17,13 +17,13 @@ from typing import Any
 import uuid
 
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import area_registry as ar, device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_GESTURE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE,
-                    SIGNAL_PROVIDERS, STORAGE_VERSION, model_name)
+                    SIGNAL_PROVIDERS, STORAGE_VERSION, device_label, model_name)
 
 _LOGGER = logging.getLogger(__name__)
 APP_PACKAGE = "io.github.chochb.hapanel"
@@ -34,8 +34,13 @@ def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = 
     for entry in hass.config_entries.async_entries(DOMAIN):
         for device in dr.async_entries_for_config_entry(reg, entry.entry_id):
             if (DOMAIN, dev_id) in device.identifiers and (device.name_by_user or device.name):
-                return device.name_by_user or device.name
-    return ((dev or {}).get("name") or dev_id).split(" · ")[0]
+                name = device.name_by_user or device_label(device.name) or dev_id
+                # ab 0.58.0b3: Bereich voran („Wohnzimmer Shelly Wall Display XL“), wenn er nicht schon im Namen steht
+                area = ar.async_get(hass).async_get_area(device.area_id) if device.area_id else None
+                if area and area.name.lower() not in name.lower():
+                    return f"{area.name} {name}"
+                return name
+    return device_label(((dev or {}).get("name") or dev_id).split(" · ")[0])
 
 
 PREVIEW_TIMEOUT = 25.0
@@ -44,7 +49,7 @@ PREVIEW_TIMEOUT = 25.0
 
 SETUP_TTL = 3600  # Sekunden, die eine Einmal-Einrichtung aus hapanel.install gilt
 # Einstellungen des Bildschirms, die die Einstellungsseite der App melden darf (ab 0.40.0; „on“ ist Zustand, keine Einstellung)
-SCREEN_SETTINGS = frozenset({"enabled", "delay", "wake_proximity", "wake_touch", "keep_awake", "brightness", "auto_brightness",
+SCREEN_SETTINGS = frozenset({"enabled", "delay", "wake_proximity", "proximity_action", "wake_touch", "keep_awake", "brightness", "auto_brightness",
                              "min_brightness", "lux_dark", "lux_bright", "density"})
 
 
@@ -438,6 +443,10 @@ class DeviceHub:
         name = model_name(model)
         if name and device.model != name:
             changes["model"] = name
+        # ab 0.58.0 (HP-104): Gerätename „Pegasus“/„Blake“/„Jenna“ (Android-Codename) → „Shelly Wall Display …“
+        label = device_label(device.name)
+        if label != device.name:
+            changes["name"] = label
         if changes:
             reg.async_update_device(device.id, **changes)
 
