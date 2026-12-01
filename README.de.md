@@ -8,6 +8,8 @@
 
 [English](README.md) · [Wiki](docs/wiki/Home.md) · [Android-App](https://github.com/chochb/HA-Panel)
 
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chochb&repository=HA-Panel-Integration&category=integration)
+
 ![HA Panel auf einem Wall Display: natives Dashboard mit Kacheln, Wetter und Medien](docs/images/hero.svg)
 <sub>Gezeichnete Illustration, kein Screenshot. Die Bilder sind englisch beschriftet.</sub>
 
@@ -192,13 +194,18 @@ Ziehen sortieren. Das **?** oben rechts öffnet diese Doku.
 
 ### 1. Integration installieren
 
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chochb&repository=HA-Panel-Integration&category=integration)
+
 **Home Assistant 2026.11 oder neuer (Marketplace):** Einstellungen › **Marketplace** › **Über Link hinzufügen** ›
 `https://github.com/chochb/HA-Panel-Integration`. **HA Panel** installieren, Home Assistant neu starten.
 
 **Ältere Versionen (HACS):** HACS › ⋮ › **Benutzerdefinierte Repositories** ›
 `https://github.com/chochb/HA-Panel-Integration`, Kategorie **Integration**. **HA Panel** installieren, neu starten.
 
-Dann: Einstellungen › Geräte & Dienste › **Integration hinzufügen** › *HA Panel*.
+Dann: Einstellungen › Geräte & Dienste › **Integration hinzufügen** › *HA Panel*, oder direkt:
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hapanel)
+
 Von Hand: `custom_components/hapanel` nach `config/custom_components/` kopieren und neu starten.
 
 ### 2. Quelle für die App
