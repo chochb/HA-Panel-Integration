@@ -103,10 +103,11 @@ dashboard change and when a new app version signs in. Unsupported cards or optio
 
 ### <img src="docs/images/icons/device.svg" width="28" align="top" alt=""> The display as a Home Assistant device
 
-- **Screen:** on/off, brightness, auto brightness with lux thresholds and minimum brightness, wake on touch,
-  sleep timer, screen state `off` / `saver` / `on`.
-- **Proximity:** *nothing*, *wake* (screen on, the screensaver keeps running and its screen-off timer starts
-  again) or *wake and end screensaver*.
+- **Screen:** three states off < screensaver < dashboard. For automations: light *Screen* (on = dashboard or
+  screensaver, brightness) and switch *Screensaver* (shows and holds it); each optional as an entity. Turn off
+  automatically, wake on touch, auto brightness with lux thresholds. See [Screen control](docs/wiki/Screen.md).
+- **Proximity / notification:** wake to *nothing*, *screensaver* or *dashboard*; important notifications always
+  to the dashboard.
 - **Appearance:** dashboard, theme, light/dark mode, zoom, title bar, start page.
 - **Maintenance:** app update, restart app, reboot display, open findings of the dashboard check.
 - **Sensors:** light, proximity, temperature, humidity, inputs, relays, RAM, CPU, system load, connection,
@@ -193,7 +194,7 @@ display is offline.
   1 h, 4 h or until 7 am.
 - **Tap and hold actions** like in the dashboard (navigate, more-info, toggle, perform action, URL); a
   notification with an `entity_id` opens the view that shows the entity.
-- Sound off / important only / always; position top / middle / bottom; screen wake and display time.
+- Sound off / important only / always; position top / middle / bottom; wake target (nothing / screensaver / dashboard) and display time.
 
 ![A live activity is swiped away and keeps running as a pulsing badge in the badge row of the view](docs/images/live-badges.svg)
 

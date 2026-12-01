@@ -1,4 +1,8 @@
-"""Licht „Bildschirm“: Hintergrundbeleuchtung an/aus und Helligkeit."""
+"""Licht „Bildschirm“ (Display): an = etwas sichtbar (Dashboard oder Bildschirmschoner), Helligkeit.
+
+Ab 0.59.0 (App ab 2.28): Einschalten aus „aus“ zeigt das Dashboard, ein laufender Schoner bleibt; Ausschalten = Bildschirm
+aus (beendet auch ein gehaltener Schoner). Entität optional (Seitenleiste: „auch im Gerät“).
+"""
 
 from __future__ import annotations
 
@@ -35,7 +39,9 @@ class ScreenLight(ScreenEntity, LightEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        return {"automatische_helligkeit": self._screen.get("auto_brightness"), "beleuchtungsstaerke": self._screen.get("lux")}
+        s = self._screen
+        return {"automatische_helligkeit": s.get("auto_brightness"), "beleuchtungsstaerke": s.get("lux"),
+                "bildschirmschoner": bool(s.get("saver")), "ausloeser": s.get("cause")}
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         changes: dict[str, Any] = {"on": True}

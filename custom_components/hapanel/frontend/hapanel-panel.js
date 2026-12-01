@@ -26,11 +26,13 @@ const FEATURE_NAMES = {
 const SECTIONS = [
   ["Anzeige", [["dashboard", "Dashboard"], ["home_on_wake", "Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite (ab App 2.04)"],
     ["theme", "Theme"], ["theme_mode", "Modus"], ["header", "Titelleiste"], ["zoom", "Zoom"]]],
-  ["Bildschirm", [["screen_state", "Bildschirmzustand", "Aus, Bildschirmschoner oder An (ab App 2.16). Auch für Automationen, z. B. nachts „Aus“."],
-    ["screen_saver", "Bildschirm automatisch aus", "Bildschirm geht nach der Verzögerung aus (mit Bildschirmschoner: nach dem Schoner). Davon hängen Wecken, Startseite und automatische Helligkeit ab."],
-    ["screen_saver_delay", "Ausschalten nach", "Zeit ohne Berührung, bis der Bildschirm ausgeht; mit Bildschirmschoner gerechnet ab Beginn des Schoners"],
-    ["wake_on_touch", "Durch Berührung aufwecken", "Aus: Berührung weckt nicht, nur Annäherung oder HA"],
-    ["proximity_action", "Bei Annäherung", "Nichts, Wecken (Bildschirm an, Schoner bleibt) oder Wecken und Bildschirmschoner beenden (Näherungssensor, ab App 2.27)"],
+  // ab 0.59.0: Bildschirmlogik neu – Display (Licht) als Steuerung, Wecken mit Ziel, keine Tasten/Zustandsauswahl mehr
+  ["Bildschirm", [["screen", "Display", "An, solange etwas zu sehen ist (Dashboard oder Bildschirmschoner). Ausschalten = Bildschirm aus, Einschalten = Dashboard. Als Entität: Licht „Bildschirm“ mit Helligkeit, für Automationen (Symbol rechts: Entität anlegen ja/nein)."],
+    ["auto_off", "Automatisch ausschalten", "Schaltet den Bildschirm nach „Zeit bis Aus“ ohne Berührung aus. Mit Bildschirmschoner zählt die Zeit ab Beginn des Schoners. Aus: der Bildschirm geht nur per Automation oder Taste aus."],
+    ["screen_saver_delay", "Zeit bis Aus", "Wartezeit bis zum Ausschalten (mit Bildschirmschoner ab dessen Beginn)"],
+    ["wake_on_touch", "Durch Berührung aufwecken", "Berührung schaltet den dunklen Bildschirm ein. Ein Tippen löst dabei nichts aus, Wischen wirkt sofort."],
+    ["proximity_action", "Bei Annäherung", "Bildschirmschoner: dunkler Bildschirm zeigt den Schoner, ein laufender Schoner bleibt. Dashboard: beendet auch den Schoner. Die Wartezeiten beginnen jeweils neu (Näherungssensor)."],
+    ["notification_action", "Bei Mitteilung", "Wie Annäherung. Wichtige Mitteilungen (importance/priority high) wecken immer ins Dashboard, unwichtige (low/min) nie (ab App 2.28)."],
     ["auto_brightness", "Automatische Helligkeit", "Helligkeit nach dem Lichtsensor zwischen „Dunkel bis“ und „Hell ab“"],
     ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
     ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
@@ -54,7 +56,7 @@ const LABEL = Object.fromEntries([...SECTIONS.flatMap(([, rows]) => rows), ...FE
 const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
 const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
 const CHANNEL_LABEL = { stable: "Stabil", beta: "Beta" };
-const PROX_LABEL = { none: "Nichts", wake: "Wecken", saver: "Wecken und Schoner beenden" };
+const PROX_LABEL = { none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
 
 const css = `
@@ -463,19 +465,14 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // Grund, warum key gerade nicht wirkt (null = frei). Unbekannte Werte sperren nicht.
-  // Bildschirm: die App weckt, regelt die Helligkeit und springt zur Startseite nur bei eingeschaltetem Schoner (Screen.kt: enabled &&).
+  // ab 0.59.0: Wecken, Startseite und automatische Helligkeit hängen nicht mehr an „Automatisch ausschalten“.
   _lock(d, key) {
-    const saver = this._val(d, "screen_saver") === false;
-    const need = "erst „Bildschirm automatisch aus“ einschalten.";
+    const auto = this._val(d, "auto_off") === false;
     const feat = (f, name) => (d.off || []).includes(f) ? `${name} ist unter Funktionen abgewählt.` : null;
     switch (key) {
-      case "screen_saver_delay": return saver ? `Nur mit Bildschirmschoner: ${need}` : null;
-      case "wake_on_touch": return saver ? `Ohne Bildschirmschoner bleibt der Bildschirm an, es gibt nichts zu wecken: ${need}` : null;
+      case "screen_saver_delay": return auto ? "Nur mit „Automatisch ausschalten“." : null;
       case "proximity_action": return feat("proximity", "Der Näherungssensor");
-      case "wake_on_proximity": return feat("proximity", "Der Näherungssensor")
-        || (saver ? `Ohne Bildschirmschoner bleibt der Bildschirm an, es gibt nichts zu wecken: ${need}` : null);
-      case "home_on_wake": return saver ? `Die Startseite folgt auf „Bildschirm aus“, das gibt es nur mit Bildschirmschoner: ${need}` : null;
-      case "auto_brightness": return feat("lux", "Der Lichtsensor") || (saver ? `Die App regelt die Helligkeit nur mit Bildschirmschoner: ${need}` : null);
+      case "auto_brightness": return feat("lux", "Der Lichtsensor");
       case "lux_dark": case "lux_bright":
         return this._lock(d, "auto_brightness") || (this._val(d, "auto_brightness") === false ? "Nur mit „Automatische Helligkeit“." : null);
       default: return null;
@@ -634,11 +631,11 @@ class HaPanelPanel extends HTMLElement {
     const off = !v.available;
     const set = (value) => this._call({ type: "hapanel/config/setting", device_id: d.id, key, ...(value === undefined ? {} : { value }) });
     let ctl;
-    if (v.domain === "switch") ctl = this._toggle(v.value, (on) => set(on), off);
+    if (v.domain === "switch" || v.domain === "light") ctl = this._toggle(v.value, (on) => set(on), off);
     else if (v.domain === "number") ctl = this._el("span", {}, this._el("input", { type: "number", min: v.min, max: v.max, step: v.step,
       value: v.value ?? "", disabled: off, onchange: (ev) => set(Number(ev.target.value)) }), v.unit ? this._el("span", { class: "unit" }, ` ${v.unit}`) : null);
     else if (v.domain === "select") {
-      ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : key === "update_channel" ? CHANNEL_LABEL[o] || o : key === "proximity_action" ? PROX_LABEL[o] || o : o]), (o) => set(o));
+      ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : key === "update_channel" ? CHANNEL_LABEL[o] || o : ["proximity_action", "notification_action"].includes(key) ? PROX_LABEL[o] || o : o]), (o) => set(o));
       ctl.disabled = off;
     }
     else if (v.domain === "button") {
@@ -1013,7 +1010,7 @@ class HaPanelPanel extends HTMLElement {
   _saver(d) {
     const v = d.saver || {};
     const save = (changes) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes });
-    const card = this._card("Bildschirmschoner", { help: "Eigener Zustand zwischen An und Aus: nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite. Berührung beendet ihn. Ist „Bildschirm automatisch aus“ an, geht der Bildschirm danach aus (ab App 2.16)." });
+    const card = this._card("Bildschirmschoner", { help: "Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Ist „Automatisch ausschalten“ an, geht der Bildschirm „Zeit bis Aus“ nach Beginn des Schoners aus." });
     const c = card.content;
     const states = this._hass?.states || {};
     const name = (id) => states[id]?.attributes?.friendly_name || id;
@@ -1023,7 +1020,10 @@ class HaPanelPanel extends HTMLElement {
     const lock = v.enabled ? null : "Erst „Bildschirmschoner einschalten“.";
     const num = (key, min, max, step = 1) => this._el("input", { type: "number", min, max, step, value: v[key], disabled: !!lock,
       onchange: (ev) => save({ [key]: Number(ev.target.value) }) });
-    c.append(this._row("Starten nach (s)", { help: "Zeit ohne Berührung bis zum Schoner", lock }, num("after", 5, 3600, 5)));
+    // ab 0.59.0: Schalter „Bildschirmschoner“ (Steuerung, Entität optional)
+    const sw = this._setRow(d, "saver", "Schoner jetzt", "An: Schoner sofort zeigen. Hat HA (Automation) ihn eingeschaltet, wird er gehalten: kein automatisches Ausschalten, nach einer Berührung kehrt er nach „Zeit bis Schoner“ zurück. Aus: Dashboard. Als Entität: Schalter „Bildschirmschoner“ (Symbol rechts).");
+    if (sw) c.append(sw);
+    c.append(this._row("Zeit bis Schoner (s)", { help: "Zeit ohne Berührung bis zum Schoner", lock }, num("after", 5, 3600, 5)));
     c.append(this._row("Inhalt", { lock }, this._select(v.content, [["clock", "Uhr und Infos"], ["photos", "Fotos mit Uhr"], ["dashboard", "Dashboard-Seite"]], (x) => save({ content: x }))));
     if (v.content === "dashboard") {
       const views = (this._views?.[d.target] || []).map(([p, t]) => [p, t]);
@@ -1066,7 +1066,7 @@ class HaPanelPanel extends HTMLElement {
         this._select(v.photo_transition || "fade", [["fade", "Überblenden"], ["kenburns", "Überblenden + langsamer Zoom"], ["cut", "Harter Schnitt"]], (x) => save({ photo_transition: x }))));
       if ((v.photo_transition || "fade") !== "cut") c.append(this._row("Übergangsdauer (ms)", { lock }, num("transition_ms", 200, 5000, 100)));
     }
-    c.append(this._row("Helligkeit im Schoner (%)", { help: "0 = unverändert", lock }, num("dim", 0, 100, 5)));
+    c.append(this._row("Helligkeit im Schoner (%)", { help: "0 = wie im Dashboard", lock }, num("dim", 0, 100, 5)));
     if (v.content !== "dashboard") {
       c.append(this._row("Info-Entitäten", { help: "Bis zu 8: Kalender (nächster Termin), To-do-Listen (offene Einträge), Sensorwerte, Wiedergabe (Titel)", lock }));
       const list = [...(v.entities || [])];

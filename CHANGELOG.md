@@ -2,6 +2,25 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.59.0b1 (2026-12-01, beta)
+
+New screen logic, needs app **2.28b1**. See [Screen control](docs/wiki/Screen.md).
+
+### Breaking
+- Removed: select *Screen state*, buttons *Wake screen* / *Put screen to sleep*, switches *Screen saver enabled*
+  and *Wake on proximity*. Automations using them must switch to the light *Screen* and the switch
+  *Screensaver*.
+
+### Screen
+- Light *Screen* = display: on while dashboard or screensaver is visible; on from off shows the dashboard, off
+  turns the screen off.
+- New switch *Screensaver* (only when the screensaver is enabled): on shows and holds it (no auto-off, comes
+  back after a touch), off shows the dashboard.
+- Both controls are entities by default; the sidebar can turn the entity off per display.
+- Sidebar: *Turn off automatically* (was *Screen saver enabled*), *Time until off*, *Proximity* and new
+  *Notification*: nothing / screensaver / dashboard. Help texts for every setting.
+- Attributes `ausloeser` (cause of the last change), `gehalten`, `bildschirmschoner`.
+
 ## 0.58.0 (2026-12-01)
 
 Changes since 0.57.1, including the betas 0.58.0b1–b5. The new display settings need app **2.27**.

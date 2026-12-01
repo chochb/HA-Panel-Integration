@@ -97,6 +97,6 @@ Settings on the display (settings page › *Notifications*):
 ## Settings
 
 On the display: settings page › **Notifications** (position top/middle/bottom, distance to the edge, swipe
-directions, sound off/important/always, wake the screen, display time, glow bar style, test sound, dynamic
+directions, sound off/important/always, on notification (nothing/screensaver/dashboard, important ones always wake), display time, glow bar style, test sound, dynamic
 badges on/off, all views or start page, position).
 In HA: switch *Mute notifications*, sensor *Notifications* (number of open notifications).

@@ -3,6 +3,7 @@
 - [Security](Security.md)
 - [Display settings, zoom, gestures](Display-Settings.md)
 - [Notifications](Notifications.md)
+- [Screen control](Screen.md)
 - [Screensaver](Screensaver.md)
 - [Stargate and uninstall](Stargate-and-Uninstall.md)
 - [Beta channel](Beta-Channel.md)

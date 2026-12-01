@@ -27,6 +27,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
                                        lambda hub, dev_id: [HeaderSwitch(hub, dev_id), AdbSwitch(hub, dev_id), MuteSwitch(hub, dev_id),
                                                                      BtProxySwitch(hub, dev_id)]
                                        + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES]
+                                       + ([SaverSwitch(hub, dev_id)] if saver_enabled(hub, dev_id) else [])
                                        + [Relay(hub, dev_id, i) for i in range(hw_relays(hub, dev_id))])
 
 
@@ -72,10 +73,11 @@ class Relay(HwEntity, SwitchEntity):
         await self._set(False)
 
 
-# (Einstellung der App, Schlüssel, Symbol) – Bildschirmschoner einschalten = Funktion „screen“
+# (Einstellung der App, Schlüssel, Symbol)
+# ab 0.59.0: „enabled“ der App heißt „Automatisch ausschalten“ (auto_off, vorher screen_saver „Bildschirmschoner
+# aktiviert“); „Bei Annäherung aufwecken“ entfällt (Auswahl „Bei Annäherung“)
 SCREEN_SWITCHES = (
-    ("enabled", "screen_saver", "mdi:monitor-shimmer"),
-    ("wake_proximity", "wake_on_proximity", "mdi:motion-sensor"),
+    ("enabled", "auto_off", "mdi:timer-off-outline"),
     ("wake_touch", "wake_on_touch", "mdi:gesture-tap"),
     ("auto_brightness", "auto_brightness", "mdi:brightness-auto"),
     # ab 0.51.0 (HP-090, App ab 2.02): beim Einschalten des Bildschirms zur Startseite
@@ -102,6 +104,43 @@ class ScreenSwitch(ScreenEntity, SwitchEntity):
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         await self._send(**{self._setting: False})
+
+
+def saver_enabled(hub, dev_id: str) -> bool:
+    """Bildschirmschoner in der Konfiguration eingeschaltet (nur dann gibt es den Schalter „Bildschirmschoner“)."""
+    from . import saver  # noqa: PLC0415
+
+    return bool(saver.config(hub.devices.get(dev_id) or {}).get("enabled"))
+
+
+class SaverSwitch(ScreenEntity, SwitchEntity):
+    """Schalter „Bildschirmschoner“ (ab 0.59.0, App ab 2.28): an = Schoner sichtbar.
+
+    Einschalten zeigt den Schoner sofort (weckt bei Bedarf) und hält ihn: kein automatisches Ausschalten, nach einer
+    Berührung kehrt er nach „Zeit bis Schoner“ zurück. Das Halten endet mit Ausschalten (Dashboard) oder Licht aus.
+    Nur bei eingeschaltetem Bildschirmschoner; Entität optional (Seitenleiste: „auch im Gerät“).
+    """
+
+    _attr_icon = "mdi:monitor-shimmer"
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "saver")
+
+    @property
+    def is_on(self) -> bool | None:
+        s = self._screen
+        return bool(s.get("on")) and bool(s.get("saver")) if "on" in s else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        s = self._screen
+        return {"gehalten": bool(s.get("saver_hold")), "ausloeser": s.get("cause")}
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._send(saver=True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._send(saver=False)
 
 
 class NightSwitch(DisplayEntity, SwitchEntity):

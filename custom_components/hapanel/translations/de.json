@@ -42,14 +42,6 @@
           "preferred": "Bevorzugt"
         }
       },
-      "screen_state": {
-        "name": "Bildschirmzustand",
-        "state": {
-          "off": "Aus",
-          "saver": "Bildschirmschoner",
-          "on": "An"
-        }
-      },
       "update_channel": {
         "name": "Update-Kanal",
         "state": {
@@ -61,8 +53,16 @@
         "name": "Bei Annäherung",
         "state": {
           "none": "Nichts",
-          "wake": "Wecken",
-          "saver": "Wecken und Schoner beenden"
+          "saver": "Bildschirmschoner",
+          "on": "Dashboard"
+        }
+      },
+      "notification_action": {
+        "name": "Bei Mitteilung",
+        "state": {
+          "none": "Nichts",
+          "saver": "Bildschirmschoner",
+          "on": "Dashboard"
         }
       }
     },
@@ -113,12 +113,6 @@
       "night_mode": {
         "name": "Dunkelmodus"
       },
-      "screen_saver": {
-        "name": "Bildschirmschoner aktiviert"
-      },
-      "wake_on_proximity": {
-        "name": "Bei Annäherung aufwecken"
-      },
       "wake_on_touch": {
         "name": "Durch Berührung aufwecken"
       },
@@ -139,6 +133,12 @@
       },
       "relay": {
         "name": "Relais {n}"
+      },
+      "auto_off": {
+        "name": "Automatisch ausschalten"
+      },
+      "saver": {
+        "name": "Bildschirmschoner"
       }
     },
     "light": {
@@ -147,12 +147,6 @@
       }
     },
     "button": {
-      "screen_wake": {
-        "name": "Bildschirm aufwecken"
-      },
-      "screen_sleep": {
-        "name": "Bildschirm in Ruhezustand"
-      },
       "reset_ignored": {
         "name": "Ignorierte Befunde zurücksetzen"
       },
@@ -165,7 +159,7 @@
     },
     "number": {
       "screen_saver_delay": {
-        "name": "Bildschirmschoner-Verzögerung"
+        "name": "Zeit bis Aus"
       },
       "min_brightness": {
         "name": "Minimale Helligkeit"

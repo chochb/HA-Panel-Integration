@@ -1,6 +1,6 @@
 """Aufteilung der Einstellungen zwischen Geräteseite und Seitenleiste „HA Panel“ (ab 0.51.0, HP-091).
 
-- BOTH: Entitäten im Gerät, in der Seitenleiste bedienbar (Softwareupdate, Bildschirmschoner, Modus, Theme,
+- BOTH: Entitäten im Gerät, in der Seitenleiste bedienbar (Softwareupdate, Modus, Theme,
   Titelleiste, Zoom, Diagnose).
 - PANEL_ONLY: nur in der Seitenleiste. Ab 0.51.1 ohne Entität (nicht nur ausgeblendet): sie stehen damit nicht in
   Automationen, Dashboards oder der Entitätsliste. Je Display und Eintrag kann man sie per Symbol an der Einstellung
@@ -19,15 +19,20 @@ from homeassistant.helpers import device_registry as dr, entity_registry as er
 from .const import DOMAIN
 
 PANEL_ONLY = (
-    "adb", "restart_app", "reboot", "auto_brightness", "wake_on_proximity", "wake_on_touch", "screen_saver_delay",
+    "adb", "restart_app", "reboot", "auto_brightness", "wake_on_touch", "screen_saver_delay",
     "lux_dark", "lux_bright", "dashboard", "reset_ignored", "problems", "home_on_wake", "theme_mode", "bt_proxy",
     "update_channel",  # ab 0.57.0: Beta-Kanal je Display
     "proximity_action",  # ab 0.58.0 (HP-098): ersetzt in der Seitenleiste wake_on_proximity
+    # ab 0.59.0 (Bildschirmlogik neu): Automatisch ausschalten, Bei Mitteilung; Steuerung Display (Licht) und
+    # Bildschirmschoner (Schalter) mit Entität als Vorgabe (DEFAULT_ON, abwählbar)
+    "auto_off", "notification_action", "screen", "saver",
 )
+# ab 0.59.0: Steuer-Entitäten, die ohne Abwahl im Gerät stehen (devices[id]["off_device"] = abgewählt)
+DEFAULT_ON = ("screen", "saver")
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
 EXTRA = ("home_view",)
-BOTH = ("app_update", "screen_state", "screen_saver", "theme", "header", "zoom")
+BOTH = ("app_update", "theme", "header", "zoom")
 DIAGNOSE = ("connected", "ram", "app_ram", "app_cpu", "loadavg")
 
 
@@ -37,7 +42,8 @@ def key_of(dev_id: str, unique_id: str) -> str | None:
 
 
 def on_device(dev: dict[str, Any]) -> list[str]:
-    return [k for k in (dev.get("on_device") or []) if k in PANEL_ONLY]
+    hidden = dev.get("off_device") or []
+    return [k for k in (dev.get("on_device") or []) if k in PANEL_ONLY and k not in DEFAULT_ON] + [k for k in DEFAULT_ON if k not in hidden]
 
 
 def panel_only(hub: Any, dev_id: str, unique_id: str | None) -> bool:
@@ -61,11 +67,16 @@ def entities(hass: HomeAssistant, dev_id: str) -> dict[str, str]:
 
 def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
     """(Domäne, Entitätsobjekt) für eine Einstellung der Seitenleiste – ohne Registrierung, nur für Wert und Befehl."""
-    from . import button, number, select, sensor, switch  # noqa: PLC0415 - Importzyklus
+    from . import button, light, number, select, sensor, switch  # noqa: PLC0415 - Importzyklus
 
     ent = None
     domain = None
-    if key == "adb":
+    if key == "screen":  # ab 0.59.0: Display an/aus
+        domain, ent = "light", light.ScreenLight(hub, dev_id)
+    elif key == "saver":  # ab 0.59.0: nur bei eingeschaltetem Bildschirmschoner
+        if switch.saver_enabled(hub, dev_id):
+            domain, ent = "switch", switch.SaverSwitch(hub, dev_id)
+    elif key == "adb":
         domain, ent = "switch", switch.AdbSwitch(hub, dev_id)
     elif key == "bt_proxy":  # ab 0.54.0 (HP-095)
         domain, ent = "switch", switch.BtProxySwitch(hub, dev_id)
@@ -88,6 +99,8 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
         domain, ent = "select", select.UpdateChannelSelect(hub, dev_id)
     elif key == "proximity_action":
         domain, ent = "select", select.ProximitySelect(hub, dev_id)
+    elif key == "notification_action":
+        domain, ent = "select", select.NotificationSelect(hub, dev_id)
     elif key == "problems":
         domain, ent = "sensor", sensor.Problems(hub, dev_id)
     if ent is not None:
@@ -110,7 +123,7 @@ def describe(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, dict[str, 
         if not provided(hub, dev_id, ent._function):
             continue
         d: dict[str, Any] = {"domain": domain, "available": bool(ent.available)}
-        if domain == "switch":
+        if domain in ("switch", "light"):
             d["value"] = bool(ent.is_on)
         elif domain == "number":
             d.update(value=ent.native_value, min=ent.native_min_value, max=ent.native_max_value, step=ent.native_step,
@@ -132,7 +145,7 @@ async def async_set(hass: HomeAssistant, hub: Any, dev_id: str, key: str, value:
     domain, ent = _entity(hass, hub, dev_id, key)
     if ent is None:
         raise ValueError(f"unknown setting {key}")
-    if domain == "switch":
+    if domain in ("switch", "light"):
         await (ent.async_turn_on() if value else ent.async_turn_off())
     elif domain == "number":
         await ent.async_set_native_value(float(value))
@@ -152,8 +165,13 @@ def set_shown(hass: HomeAssistant, hub: Any, dev_id: str, key: str, show: bool) 
     from .const import SIGNAL_PROVIDERS  # noqa: PLC0415
 
     dev = hub.devices[dev_id]
-    keys = set(on_device(dev))
-    keys.add(key) if show else keys.discard(key)
-    dev["on_device"] = sorted(keys)
+    if key in DEFAULT_ON:
+        hidden = set(dev.get("off_device") or [])
+        hidden.discard(key) if show else hidden.add(key)
+        dev["off_device"] = sorted(hidden)
+    else:
+        keys = set(dev.get("on_device") or []) - set(DEFAULT_ON)
+        keys.add(key) if show else keys.discard(key)
+        dev["on_device"] = sorted(keys)
     hub._save()
     async_dispatcher_send(hass, SIGNAL_PROVIDERS, dev_id)

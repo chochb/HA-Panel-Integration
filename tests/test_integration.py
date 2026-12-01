@@ -368,7 +368,7 @@ async def test_stats(hass: HomeAssistant, hass_ws_client) -> None:
 
 
 async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
-    """Bildschirm: Zustand aus der App, Licht/Taste/Schalter als Auftrag set_screen, Einstellungen gespeichert."""
+    """Bildschirm (ab 0.59.0): Licht = Display, Schalter „Bildschirmschoner“ nur bei aktivem Schoner, Einstellungen gespeichert."""
     from homeassistant.helpers import entity_registry as er
 
     await _setup(hass)
@@ -378,37 +378,64 @@ async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     reg = er.async_get(hass)
     light = reg.async_get_entity_id("light", "hapanel", "az_screen")
-    saver = reg.async_get_entity_id("switch", "hapanel", "az_screen_saver")
-    wake = reg.async_get_entity_id("button", "hapanel", "az_screen_wake")
     assert hass.states.get(light).state == "unavailable"
-    st = {"available": True, "enabled": False, "on": False, "brightness": 180, "delay": 15, "wake_proximity": True, "wake_touch": True}
+    # alte Steuerung gibt es nicht mehr
+    assert reg.async_get_entity_id("button", "hapanel", "az_screen_wake") is None
+    assert reg.async_get_entity_id("select", "hapanel", "az_screen_state") is None
+    assert reg.async_get_entity_id("switch", "hapanel", "az_screen_saver") is None
+    assert reg.async_get_entity_id("switch", "hapanel", "az_saver") is None  # Schoner aus → kein Schalter
+    st = {"available": True, "enabled": False, "on": False, "brightness": 180, "delay": 15, "proximity_target": "on", "wake_touch": True,
+          "saver": False, "notif_target": "saver"}
     await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "az", "screen": st})
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
-    assert hass.states.get(light).state == "off" and hass.states.get(saver).state == "off"
+    assert hass.states.get(light).state == "off"
 
     ids = iter(range(100, 200))
 
-    async def answer(expect: dict) -> None:
+    async def answer(expect: dict) -> dict:
         ev = (await device.receive_json())["event"]
-        assert ev["type"] == "set_screen" and all(ev[k] == v for k, v in expect.items())
+        while ev["type"] != "set_screen":
+            ev = (await device.receive_json())["event"]
+        assert all(ev[k] == v for k, v in expect.items()), ev
         await device.send_json({"id": next(ids), "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
         assert (await device.receive_json())["success"]
+        return ev
 
-    task = hass.async_create_task(hass.services.async_call("button", "press", {"entity_id": wake}, blocking=True))
+    task = hass.async_create_task(hass.services.async_call("light", "turn_on", {"entity_id": light}, blocking=True))
     await answer({"on": True})
     await task
-    task = hass.async_create_task(hass.services.async_call("switch", "turn_on", {"entity_id": saver}, blocking=True))
+    # Seitenleiste: Automatisch ausschalten (ohne Entität), Bei Annäherung mit Zuordnung für ältere Apps
+    admin = await hass_ws_client(hass)
+    task = hass.async_create_task(admin.send_json({"id": 1, "type": "hapanel/config/setting", "device_id": "az", "key": "auto_off", "value": True}))
     await answer({"enabled": True})
+    assert (await admin.receive_json())["success"]
+    await admin.send_json({"id": 2, "type": "hapanel/config/setting", "device_id": "az", "key": "proximity_action", "value": "saver"})
+    ev = await answer({"proximity_target": "saver", "proximity_action": "wake", "wake_proximity": True})
+    assert (await admin.receive_json())["success"]
+    # Schoner einschalten → Schalter „Bildschirmschoner“ entsteht
+    await admin.send_json({"id": 3, "type": "hapanel/config/saver", "device_id": "az", "changes": {"enabled": True}})
+    assert (await admin.receive_json())["success"]
+    await hass.async_block_till_done()
+    sw = reg.async_get_entity_id("switch", "hapanel", "az_saver")
+    assert sw
+    task = hass.async_create_task(hass.services.async_call("switch", "turn_on", {"entity_id": sw}, blocking=True))
+    await answer({"saver": True})
     await task
     # Helligkeit von Hand schaltet die Automatik aus
     task = hass.async_create_task(hass.services.async_call("light", "turn_on", {"entity_id": light, "brightness": 120}, blocking=True))
     await answer({"on": True, "brightness": 120, "auto_brightness": False})
     await task
+    # Entität abwählen (Seitenleiste „nur hier“) → Schalter verschwindet
+    await admin.send_json({"id": 4, "type": "hapanel/config/on_device", "device_id": "az", "key": "saver", "show": False})
+    assert (await admin.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "az_saver") is None
     # Einstellung gespeichert und bei neuer Anmeldung mitgegeben
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.98"})
-    assert (await device2.receive_json())["result"]["screen"] == {"enabled": True, "brightness": 120, "auto_brightness": False}
+    scr = (await device2.receive_json())["result"]["screen"]
+    assert scr["enabled"] is True and scr["proximity_target"] == "saver" and scr["brightness"] == 120
 
 
 async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
@@ -738,7 +765,7 @@ async def test_entities_follow_providers(hass: HomeAssistant, hass_ws_client) ->
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
     light = reg.async_get_entity_id("light", "hapanel", "pv_screen")
-    assert light and reg.async_get_entity_id("switch", "hapanel", "pv_screen_saver")
+    assert light
     # Display meldet: Bildschirm nicht mehr bereitgestellt
     await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "pv", "hardware": {**hw, "provides": ["start"]}})
     assert (await device.receive_json())["success"]
