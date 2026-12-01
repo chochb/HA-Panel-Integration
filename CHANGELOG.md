@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.59.0b2 (2026-12-01, beta)
+
+- Beta channel: the newest pre-release is found even when GitHub lists the latest stable release first.
+
 ## 0.59.0b1 (2026-12-01, beta)
 
 New screen logic, needs app **2.28b1**. See [Screen control](docs/wiki/Screen.md).
