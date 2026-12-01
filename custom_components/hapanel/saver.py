@@ -31,7 +31,9 @@ DEFAULTS: dict[str, Any] = {
     "dim": 0,                # Helligkeit im Schoner in % (0: unverändert)
     "media": [],             # ab 0.56.1: media_player.*, nur sichtbar während Wiedergabe (Titel, Künstler)
     "media_cover": True,     # kleines Cover dazu
+    "weather_style": "photo_fx",  # ab 0.58.0 (HP-102): photo | photo_fx (Foto + bewegtes Wetter) | animated (gezeichnet)
 }
+WEATHER_STYLES = ("photo", "photo_fx", "animated")
 
 
 def config(dev: dict[str, Any]) -> dict[str, Any]:
@@ -66,6 +68,8 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
             med.append(e)
     out["media"] = med[:4]
     out["media_cover"] = bool(cfg.get("media_cover", True))
+    ws = cfg.get("weather_style")
+    out["weather_style"] = ws if ws in WEATHER_STYLES else DEFAULTS["weather_style"]
     return out
 
 

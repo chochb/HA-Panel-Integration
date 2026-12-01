@@ -1042,11 +1042,11 @@ class HaPanelPanel extends HTMLElement {
       const lines = (v.photos || "").split("\n").map((l) => l.trim()).filter(Boolean);
       const setLines = (ls) => save({ photos: ls.join("\n") });
       const addLine = (x) => { if (x && !lines.includes(x)) setLines([...lines, x]); };
-      const label = (l) => l === "zufall" ? "Zufallsfotos (Internet)" : l === "wetter" ? "Wetterfotos (Internet)"
+      const label = (l) => l === "zufall" ? "Zufallsfotos (Internet)" : l === "wetter" ? "Wetterbilder (Internet)"
         : /^(image|camera)\./.test(l) ? `${name(l)} (${l.split(".")[0]})` : l.startsWith("media-source://") ? `Medienordner ${decodeURIComponent(l.replace(/^media-source:\/\/media_source\/?/, "").replace(/^media-source:\/\//, "")) || "(alle)"}` : l;
       for (const l of lines) c.append(this._row(label(l), { status: l === label(l) || l === "zufall" || l === "wetter" ? null : l, lock },
         this._el("button", { class: "t", disabled: !!lock, onclick: () => setLines(lines.filter((x) => x !== l)) }, "Entfernen")));
-      c.append(this._row("Quelle hinzufügen", { lock }, this._select("", [["", "– wählen –"], ["zufall", "Zufallsfotos (Internet)"], ["wetter", "Wetterfotos (Internet)"],
+      c.append(this._row("Quelle hinzufügen", { lock }, this._select("", [["", "– wählen –"], ["zufall", "Zufallsfotos (Internet)"], ["wetter", "Wetterbilder (Internet)"],
         ["@media", "Medienordner …"], ["@url", "Bild-URL …"],
         ...ids((e) => e.startsWith("image.") || e.startsWith("camera.")).map((e) => [e, `${name(e)} (${e.split(".")[0]})`])],
         (x) => { if (x === "@media") this._mediaBrowse(""); else if (x === "@url") { this._photoUrl = true; this._render(); } else addLine(x); })));
@@ -1054,6 +1054,9 @@ class HaPanelPanel extends HTMLElement {
         onchange: (ev) => { this._photoUrl = false; addLine(ev.target.value.trim()); } }),
         this._el("button", { class: "t", onclick: () => { this._photoUrl = false; this._render(); } }, "Abbrechen")));
       if (this._media && !lock) c.append(this._mediaPane((id) => addLine(id)));
+      // ab 0.58.0 (HP-102): Wetterbilder – Fotos aus dem HA-Panel-Repository, bewegtes Wetter darüber oder gezeichnet
+      if (lines.includes("wetter")) c.append(this._row("Wetterbilder", { help: "Fotos: freie Wetterfotos (HA-Panel auf GitHub). Fotos mit bewegtem Wetter: Regen, Schnee, Blitze, Nebel, Sterne über dem Foto. Animiert: gezeichnetes Wetterbild mit Himmel, Sonne/Mond und ziehenden Wolken (ab App 2.27)", lock },
+        this._select(v.weather_style || "photo_fx", [["photo", "Fotos"], ["photo_fx", "Fotos mit bewegtem Wetter"], ["animated", "Animiert (gezeichnet)"]], (x) => save({ weather_style: x }))));
       c.append(this._row("Wechsel nach (s)", { lock }, num("photo_interval", 5, 3600, 5)));
     }
     c.append(this._row("Helligkeit im Schoner (%)", { help: "0 = unverändert", lock }, num("dim", 0, 100, 5)));
