@@ -134,9 +134,18 @@ const css = `
   .warn { color: var(--warning-color, #ffa600); border-left: 3px solid var(--warning-color, #ffa600); padding: 4px 8px; margin: 6px 0; font-size: 14px; }
   .ok { color: var(--success-color, #43a047); font-size: 14px; }
   .guide { background: var(--secondary-background-color); border-radius: 8px; padding: 8px 12px; margin: 4px 0 8px; }
-  details.multi { position: relative; min-width: 180px; }
-  details.multi summary { cursor: pointer; padding: 6px 10px; border: 1px solid var(--divider-color); border-radius: 6px; list-style: none; }
-  details.multi label { display: block; padding: 4px 10px; cursor: pointer; }
+  details.multi { position: relative; min-width: 180px; max-width: 260px; }
+  details.multi summary { cursor: pointer; padding: 6px 28px 6px 10px; border: 1px solid var(--divider-color); border-radius: 6px; list-style: none;
+                          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+  details.multi summary::-webkit-details-marker { display: none; }
+  details.multi summary::after { content: "▾"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--secondary-text-color); }
+  details.multi[open] summary::after { content: "▴"; }
+  details.multi .list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 10; min-width: 100%; max-height: 280px; overflow: auto;
+                        background: var(--ha-card-background, var(--card-background-color, #fff)); border: 1px solid var(--divider-color);
+                        border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); padding: 4px 0; }
+  details.multi label { display: flex; align-items: center; gap: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  details.multi label input { margin: 0; }
+  details.multi label.allrow { border-bottom: 1px solid var(--divider-color); }
   .pick { margin: 0 0 8px; }
   .pick-item { display: flex; align-items: center; gap: 16px; padding: 8px 12px; cursor: pointer; border-radius: 8px; min-height: 48px; }
   .pick > .pick-item { background: var(--mdc-text-field-fill-color, var(--secondary-background-color)); border-radius: 4px 4px 0 0;
@@ -1155,13 +1164,18 @@ class HaPanelPanel extends HTMLElement {
     const all = !sel.size;
     const label = all ? "Alle Seiten" : opts.filter(([p]) => sel.has(p)).map(([, t]) => t).join(", ") || `${sel.size} Seiten`;
     const toggle = (p, on) => {
-      const cur = all ? opts.map(([x]) => x) : [...sel];
+      const cur = all ? [] : [...sel];
       const next = on ? [...new Set([...cur, p])] : cur.filter((x) => x !== p);
       save({ views: next.length >= opts.length ? [] : next });
     };
-    const box = this._el("details", { class: "multi" }, this._el("summary", {}, label),
-      this._el("label", {}, this._el("input", { type: "checkbox", checked: all, onchange: (ev) => { if (ev.target.checked) save({ views: [] }); } }), " Alle Seiten"),
-      ...opts.map(([p, t]) => this._el("label", {}, this._el("input", { type: "checkbox", checked: all || sel.has(p), onchange: (ev) => toggle(p, ev.target.checked) }), ` ${t}`)));
+    // zugeklappt wie ein Auswahlfeld; Liste schwebt darüber (bleibt nach dem Speichern offen)
+    this._multiOpen = this._multiOpen || new Set();
+    const box = this._el("details", { class: "multi", open: this._multiOpen.has(d.id),
+      ontoggle: (ev) => { ev.target.open ? this._multiOpen.add(d.id) : this._multiOpen.delete(d.id); } }, this._el("summary", { title: label }, label),
+      this._el("div", { class: "list" },
+        this._el("label", { class: "allrow" }, this._el("input", { type: "checkbox", checked: all, onchange: (ev) => { if (ev.target.checked) save({ views: [] }); } }), "Alle Seiten"),
+        ...opts.map(([p, t]) => this._el("label", {}, this._el("input", { type: "checkbox", checked: !all && sel.has(p), disabled: false,
+          onchange: (ev) => toggle(p, ev.target.checked) }), t))));
     c.append(this._row("Anzeigen auf", { help: "Auf welchen Seiten des Dashboards die Live-Badges erscheinen" }, opts.length ? box : this._el("span", { class: "muted" }, "Alle Seiten")));
     c.append(this._row("Einsortieren", null, this._select(b.pos || "center", [["start", "Links vom ersten Badge"], ["center", "Mittig"], ["end", "Rechts vom letzten Badge"]], (x) => save({ pos: x }))));
     return card;
