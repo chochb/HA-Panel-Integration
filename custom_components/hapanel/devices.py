@@ -17,7 +17,7 @@ from typing import Any
 import uuid
 
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import area_registry as ar, device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
@@ -34,7 +34,12 @@ def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = 
     for entry in hass.config_entries.async_entries(DOMAIN):
         for device in dr.async_entries_for_config_entry(reg, entry.entry_id):
             if (DOMAIN, dev_id) in device.identifiers and (device.name_by_user or device.name):
-                return device.name_by_user or device_label(device.name)
+                name = device.name_by_user or device_label(device.name) or dev_id
+                # ab 0.58.0b3: Bereich voran („Wohnzimmer Shelly Wall Display XL“), wenn er nicht schon im Namen steht
+                area = ar.async_get(hass).async_get_area(device.area_id) if device.area_id else None
+                if area and area.name.lower() not in name.lower():
+                    return f"{area.name} {name}"
+                return name
     return device_label(((dev or {}).get("name") or dev_id).split(" · ")[0])
 
 
