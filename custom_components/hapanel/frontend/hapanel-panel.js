@@ -30,7 +30,7 @@ const SECTIONS = [
     ["screen_saver", "Bildschirm automatisch aus", "Bildschirm geht nach der Verzögerung aus (mit Bildschirmschoner: nach dem Schoner). Davon hängen Wecken, Startseite und automatische Helligkeit ab."],
     ["screen_saver_delay", "Ausschalten nach", "Zeit ohne Berührung, bis der Bildschirm ausgeht; mit Bildschirmschoner gerechnet ab Beginn des Schoners"],
     ["wake_on_touch", "Durch Berührung aufwecken", "Aus: Berührung weckt nicht, nur Annäherung oder HA"],
-    ["wake_on_proximity", "Bei Annäherung aufwecken", "Bildschirm geht an, wenn jemand vor das Display tritt (Näherungssensor)"],
+    ["proximity_action", "Bei Annäherung", "Nichts, Wecken (Bildschirm an, Schoner bleibt) oder Wecken und Bildschirmschoner beenden (Näherungssensor, ab App 2.27)"],
     ["auto_brightness", "Automatische Helligkeit", "Helligkeit nach dem Lichtsensor zwischen „Dunkel bis“ und „Hell ab“"],
     ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
     ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
@@ -54,6 +54,7 @@ const LABEL = Object.fromEntries([...SECTIONS.flatMap(([, rows]) => rows), ...FE
 const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
 const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
 const CHANNEL_LABEL = { stable: "Stabil", beta: "Beta" };
+const PROX_LABEL = { none: "Nichts", wake: "Wecken", saver: "Wecken und Schoner beenden" };
 const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
 
 const css = `
@@ -420,6 +421,7 @@ class HaPanelPanel extends HTMLElement {
     switch (key) {
       case "screen_saver_delay": return saver ? `Nur mit Bildschirmschoner: ${need}` : null;
       case "wake_on_touch": return saver ? `Ohne Bildschirmschoner bleibt der Bildschirm an, es gibt nichts zu wecken: ${need}` : null;
+      case "proximity_action": return feat("proximity", "Der Näherungssensor");
       case "wake_on_proximity": return feat("proximity", "Der Näherungssensor")
         || (saver ? `Ohne Bildschirmschoner bleibt der Bildschirm an, es gibt nichts zu wecken: ${need}` : null);
       case "home_on_wake": return saver ? `Die Startseite folgt auf „Bildschirm aus“, das gibt es nur mit Bildschirmschoner: ${need}` : null;
@@ -583,7 +585,7 @@ class HaPanelPanel extends HTMLElement {
     else if (v.domain === "number") ctl = this._el("span", {}, this._el("input", { type: "number", min: v.min, max: v.max, step: v.step,
       value: v.value ?? "", disabled: off, onchange: (ev) => set(Number(ev.target.value)) }), v.unit ? this._el("span", { class: "unit" }, ` ${v.unit}`) : null);
     else if (v.domain === "select") {
-      ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : key === "update_channel" ? CHANNEL_LABEL[o] || o : o]), (o) => set(o));
+      ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : key === "update_channel" ? CHANNEL_LABEL[o] || o : key === "proximity_action" ? PROX_LABEL[o] || o : o]), (o) => set(o));
       ctl.disabled = off;
     }
     else if (v.domain === "button") {

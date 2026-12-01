@@ -56,6 +56,14 @@
           "stable": "Stabil",
           "beta": "Beta"
         }
+      },
+      "proximity_action": {
+        "name": "Bei Annäherung",
+        "state": {
+          "none": "Nichts",
+          "wake": "Wecken",
+          "saver": "Wecken und Schoner beenden"
+        }
       }
     },
     "sensor": {

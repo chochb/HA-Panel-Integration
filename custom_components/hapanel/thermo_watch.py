@@ -68,7 +68,7 @@ class ThermoWatch:
             self._bad_since.pop(dev_id, None)
             return {}
         now = time.monotonic() if now is None else now
-        name = display_name(self.hass, dev_id, dev)
+        name = display_name(self.hass, dev_id, dev) if self.hass is not None else (dev.get("name") or dev_id).split(" · ")[0]
         out: dict[str, dict[str, str]] = {}
         if cfg.get("kind") in BLE_KINDS:
             st = (self.hub.hw.get(dev_id) or {}).get("thermo") or {}

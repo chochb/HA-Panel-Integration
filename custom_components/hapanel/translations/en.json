@@ -56,6 +56,14 @@
           "stable": "Stable",
           "beta": "Beta"
         }
+      },
+      "proximity_action": {
+        "name": "Proximity",
+        "state": {
+          "none": "Nothing",
+          "wake": "Wake",
+          "saver": "Wake and end screensaver"
+        }
       }
     },
     "sensor": {

@@ -44,7 +44,7 @@ PREVIEW_TIMEOUT = 25.0
 
 SETUP_TTL = 3600  # Sekunden, die eine Einmal-Einrichtung aus hapanel.install gilt
 # Einstellungen des Bildschirms, die die Einstellungsseite der App melden darf (ab 0.40.0; „on“ ist Zustand, keine Einstellung)
-SCREEN_SETTINGS = frozenset({"enabled", "delay", "wake_proximity", "wake_touch", "keep_awake", "brightness", "auto_brightness",
+SCREEN_SETTINGS = frozenset({"enabled", "delay", "wake_proximity", "proximity_action", "wake_touch", "keep_awake", "brightness", "auto_brightness",
                              "min_brightness", "lux_dark", "lux_bright", "density"})
 
 
