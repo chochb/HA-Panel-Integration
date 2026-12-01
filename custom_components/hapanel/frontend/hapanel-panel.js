@@ -58,6 +58,18 @@ const PROX_LABEL = { none: "Nichts", wake: "Wecken", saver: "Wecken und Schoner 
 const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
 
 const css = `
+  .waitbg { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .32); display: flex; align-items: center; justify-content: center; }
+  .waitbox { background: var(--ha-card-background, var(--card-background-color, #fff)); color: var(--primary-text-color); border-radius: 16px;
+             min-width: 240px; max-width: 360px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+             box-shadow: 0 8px 24px rgba(0, 0, 0, .3); text-align: center; }
+  .waitbox .wt { font-size: 16px; font-weight: 500; }
+  .waitbox .ws { font-size: 13px; color: var(--secondary-text-color); }
+  .spin { width: 36px; height: 36px; border-radius: 50%; border: 4px solid rgba(127, 127, 127, .25); border-top-color: var(--primary-color);
+          animation: hp-spin .9s linear infinite; }
+  @keyframes hp-spin { to { transform: rotate(360deg); } }
+  .okmark, .errmark { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;
+                      color: #fff; background: var(--success-color, #43a047); }
+  .errmark { background: var(--error-color, #db4437); }
   :host { display: block; background: var(--lovelace-background, var(--primary-background-color)); color: var(--primary-text-color);
           min-height: 100vh; font-family: var(--ha-font-family-body, var(--paper-font-body1_-_font-family, Roboto, sans-serif)); }
   .header { position: sticky; top: 0; z-index: 4; background: var(--app-header-background-color, var(--primary-color));
@@ -195,13 +207,14 @@ class HaPanelPanel extends HTMLElement {
   set hass(h) {
     const first = !this._hass;
     this._hass = h;
-    if (first) { this._load(); return; }
+    for (const p of this.shadowRoot?.querySelectorAll("ha-entity-picker") || []) p.hass = h;
+    if (first) { this._loadPicker(); this._load(); return; }
     // ab 0.51.0: Entitäten des gewählten Displays geändert → neu zeichnen, außer während einer Eingabe
     const sig = this._sig();
     if (sig === this._lastSig) return;
     this._lastSig = sig;
     const a = this.shadowRoot.activeElement;
-    if (this._dragging || (a && ["INPUT", "SELECT"].includes(a.tagName))) { this._stale = true; return; }
+    if (this._dragging || (a && ["INPUT", "SELECT", "HA-ENTITY-PICKER"].includes(a.tagName))) { this._stale = true; return; }
     if (this._data) this._render();
   }
 
@@ -231,11 +244,48 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // ab 0.51.1: Einstellungen ohne Entität (adb, Befunde …) alle 15 s nachladen, solange sichtbar und nichts bearbeitet wird
+  // ab 0.58.0 (HP-099): HA-eigene Entitätsauswahl (ha-entity-picker mit Suche). HA lädt sie erst mit einem Karteneditor;
+  // ohne sie bleibt die einfache Auswahlliste.
+  async _loadPicker() {
+    if (customElements.get("ha-entity-picker")) return;
+    try {
+      const h = await window.loadCardHelpers?.();
+      const card = await h?.createCardElement({ type: "entities", entities: [] });
+      await card?.constructor?.getConfigElement?.();
+      await Promise.race([customElements.whenDefined("ha-entity-picker"), new Promise((r) => setTimeout(r, 5000))]);
+      if (customElements.get("ha-entity-picker") && this._data) this._render();
+    } catch (e) { /* einfache Auswahl */ }
+  }
+
+  // Entität wählen: ha-entity-picker (Suche, Symbole, Bereiche wie in HA), sonst Auswahlliste. domains/filter schränken ein.
+  _entityPicker(value, { domains, filter, label, disabled } = {}, onpick) {
+    if (customElements.get("ha-entity-picker")) {
+      const p = document.createElement("ha-entity-picker");
+      p.hass = this._hass;
+      p.value = value || "";
+      if (domains) p.includeDomains = domains;
+      if (filter) p.entityFilter = (st) => filter(st.entity_id);
+      if (label) p.label = label;
+      p.disabled = !!disabled;
+      p.allowCustomEntity = false;
+      p.addEventListener("value-changed", (ev) => { const v = ev.detail?.value || ""; if (v !== (value || "")) onpick(v); });
+      p.style.minWidth = "240px"; p.style.flex = "1";
+      return p;
+    }
+    const states = this._hass.states;
+    const name = (id) => states[id]?.attributes?.friendly_name || id;
+    const opts = Object.keys(states).filter((e) => (!domains || domains.includes(e.split(".")[0])) && (!filter || filter(e)))
+      .sort((a, b) => name(a).localeCompare(name(b))).map((e) => [e, domains && domains.length === 1 ? name(e) : `${name(e)} (${e.split(".")[0]})`]);
+    const sel = this._select(value || "", [["", label || "– Entität wählen –"], ...opts], (x) => onpick(x));
+    sel.disabled = !!disabled;
+    return sel;
+  }
+
   connectedCallback() {
     if (this._timer) return;
     this._timer = setInterval(() => {
       const a = this.shadowRoot.activeElement;
-      if (this._data && document.visibilityState === "visible" && !(a && ["INPUT", "SELECT"].includes(a.tagName)) && !this._pickOpen && !this._dragging) this._reload();
+      if (this._data && document.visibilityState === "visible" && !(a && ["INPUT", "SELECT", "HA-ENTITY-PICKER"].includes(a.tagName)) && !this._pickOpen && !this._dragging) this._reload();
     }, 15000);
   }
 
@@ -456,6 +506,7 @@ class HaPanelPanel extends HTMLElement {
     this._tips = new Map();
     r.innerHTML = "";
     this._tipEl = null;
+    queueMicrotask(() => { if (this._waitBox && !this._waitBox.isConnected) r.append(this._waitBox); });
     queueMicrotask(() => { this._tipId = null; if (tip) this._showTip(tip); });
     r.append(this._el("style", {}, css));
     // Seitenmenü-Knopf nur schmal (Handy), wie in HA; breit bleibt die Seitenleiste ohnehin sichtbar
@@ -496,8 +547,10 @@ class HaPanelPanel extends HTMLElement {
   }
 
   async _svc(domain, service, entity_id, data = {}) {
-    try { await this._hass.callService(domain, service, { entity_id, ...data }); this._msgEnt = ""; }
-    catch (e) { this._msgEnt = `Fehler: ${e.message || e}`; this._render(); }
+    const w = entity_id && entity_id.startsWith("button.") && /neu|restart|reboot/.test(entity_id) ? this._wait("Befehl wird gesendet …")
+      : this._wait(null);
+    try { await this._hass.callService(domain, service, { entity_id, ...data }); this._msgEnt = ""; w.ok(); }
+    catch (e) { w.fail(e.message || e); this._msgEnt = `Fehler: ${e.message || e}`; this._render(); }
   }
 
   _badges(d) {
@@ -783,6 +836,20 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _sensorPicker(d, value, onpick) {
+    // ab 0.58.0 (HP-099): HA-Entitätsauswahl, beschränkt auf lesbare BTHome-/SwitchBot-Temperatursensoren
+    if (customElements.get("ha-entity-picker")) {
+      const ok = new Set(this._data.sensors.map((x) => x.entity_id));
+      const own = d.features.includes("temperature");
+      const box = this._el("div", { class: "pick-bar" });
+      if (value !== "display") box.append(this._entityPicker(value, { domains: ["sensor"], filter: (e) => ok.has(e), label: "Temperatursensor (Bluetooth)" }, (v) => { if (v) onpick(v); }));
+      else box.append(this._el("div", { class: "pick-item" }, "Eingebauter Temperatursensor"));
+      if (own) box.append(this._el("button", { class: "t", onclick: () => onpick(value === "display" ? "" : "display") },
+        value === "display" ? "Bluetooth-Sensor wählen" : "Eingebauten Sensor nutzen"));
+      const cur = this._data.sensors.find((x) => x.entity_id === value);
+      const wrap = this._el("div", {}, box);
+      if (cur) wrap.append(this._el("div", { class: "muted" }, [cur.kind, cur.mac, cur.state].filter(Boolean).join(" · ")));
+      return wrap;
+    }
     // ab 0.46.2: eingebauter Sensor („display“), wenn das Display einen meldet (App ab 1.95)
     const own = d.features.includes("temperature") ? [{ entity_id: "display", kind: "display", entity_name: "Eingebauter Temperatursensor",
       name: "Eingebauter Temperatursensor", area: d.area || "", device: d.name, mac: "", state: "",
@@ -967,7 +1034,7 @@ class HaPanelPanel extends HTMLElement {
       c.append(this._row("Uhr", { lock }, this._select(v.clock, [["digital", "Digital"], ["analog", "Analog"]], (x) => save({ clock: x }))));
       c.append(this._row("Sekunden", { lock }, this._toggle(v.seconds, (on) => save({ seconds: on }), !!lock)));
       c.append(this._row("Datum", { lock }, this._toggle(v.date, (on) => save({ date: on }), !!lock)));
-      c.append(this._row("Wetter", { lock }, this._select(v.weather, [["", "– ohne –"], ...ids((e) => e.startsWith("weather.")).map((e) => [e, name(e)])], (x) => save({ weather: x }))));
+      c.append(this._row("Wetter", { lock }, this._entityPicker(v.weather, { domains: ["weather"], label: "– ohne –", disabled: !!lock }, (x) => save({ weather: x }))));
     }
     if (v.content === "photos") {
       c.append(this._row("Fotos", { help: "Mehrere Quellen möglich: Medienordner (Auswahlfenster, auch Immich oder Google Fotos über HA), „zufall“ (Zufallsfotos aus dem Internet), „wetter“ (Fotos passend zum aktuellen Wetter, Wetter-Entität nötig), Bild- oder Kamera-Entität (image.…, camera.…) oder Bild-URL (ab App 2.17)", lock }));
@@ -997,8 +1064,8 @@ class HaPanelPanel extends HTMLElement {
         this._el("button", { class: "t", disabled: !!lock, onclick: () => save({ entities: list.filter((x) => x !== id) }) }, "Entfernen")));
       if (list.length < 8) {
         const doms = ["calendar", "todo", "sensor", "binary_sensor", "media_player", "climate", "input_number", "input_boolean", "input_select", "input_text", "switch", "light", "cover", "lock", "person"];
-        const opts = ids((e) => doms.includes(e.split(".")[0]) && !list.includes(e)).map((e) => [e, `${name(e)} (${e.split(".")[0]})`]);
-        c.append(this._row("Hinzufügen", { lock }, this._select("", [["", "– Entität wählen –"], ...opts], (x) => { if (x) save({ entities: [...list, x] }); })));
+        c.append(this._row("Hinzufügen", { lock }, this._entityPicker("", { domains: doms, filter: (e) => !list.includes(e), label: "Entität wählen", disabled: !!lock },
+          (x) => { if (x) save({ entities: [...list, x] }); })));
       }
     }
     if (v.content !== "dashboard") {
@@ -1008,8 +1075,8 @@ class HaPanelPanel extends HTMLElement {
       for (const id of media) c.append(this._row(name(id), { status: id, lock },
         this._el("button", { class: "t", disabled: !!lock, onclick: () => save({ media: media.filter((x) => x !== id) }) }, "Entfernen")));
       if (media.length < 4) {
-        const opts = ids((e) => e.startsWith("media_player.") && !media.includes(e)).map((e) => [e, name(e)]);
-        c.append(this._row("Mediaplayer hinzufügen", { lock }, this._select("", [["", "– wählen –"], ...opts], (x) => { if (x) save({ media: [...media, x] }); })));
+        c.append(this._row("Mediaplayer hinzufügen", { lock }, this._entityPicker("", { domains: ["media_player"], filter: (e) => !media.includes(e), label: "Mediaplayer wählen", disabled: !!lock },
+          (x) => { if (x) save({ media: [...media, x] }); })));
       }
       c.append(this._row("Cover anzeigen", { lock }, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }), !!lock)));
     }
@@ -1070,15 +1137,55 @@ class HaPanelPanel extends HTMLElement {
     return card;
   }
 
+  // ab 0.58.0 (HP-101): Befehle ans Display mit Warte-Fenster (ab 400 ms), danach „Übernommen“ bzw. Fehler mit OK.
+  _wait(label) {
+    let box = null, done = false;
+    const show = () => {
+      if (done) return;
+      box = this._el("div", { class: "waitbg" }, this._el("div", { class: "waitbox" },
+        this._el("div", { class: "spin" }), this._el("div", { class: "wt" }, label || "Wird an das Display gesendet …"),
+        this._el("div", { class: "ws" }, "Warte auf Antwort des Displays")));
+      this.shadowRoot.append(box);
+      this._waitBox = box;
+    };
+    const close = () => { if (box) { box.remove(); if (this._waitBox === box) this._waitBox = null; } };
+    const timer = setTimeout(show, 400);
+    return {
+      ok: (text) => {
+        done = true; clearTimeout(timer);
+        if (!box) return;
+        box.firstChild.replaceChildren(this._el("div", { class: "okmark" }, "✓"), this._el("div", { class: "wt" }, text || "Übernommen"));
+        setTimeout(close, 900);
+      },
+      fail: (err) => {
+        done = true; clearTimeout(timer);
+        if (!box) show();
+        box.firstChild.replaceChildren(this._el("div", { class: "errmark" }, "!"), this._el("div", { class: "wt" }, "Display hat nicht bestätigt"),
+          this._el("div", { class: "ws" }, String(err)), this._el("button", { class: "t", onclick: close }, "OK"));
+      },
+    };
+  }
+
+  _waitLabel(msg) {
+    const k = msg.key;
+    if (k === "restart_app") return "App wird neu gestartet …";
+    if (k === "reboot") return "Display wird neu gestartet …";
+    if (msg.type === "hapanel/config/thermostat") return "Thermostat wird übertragen …";
+    return null;
+  }
+
   async _call(msg) {
+    const w = msg.type === "hapanel/config/on_device" ? null : this._wait(this._waitLabel(msg));
     try {
       const res = await this._hass.callWS(msg);
+      w?.ok(msg.key === "reboot" || msg.key === "restart_app" ? "Befehl angenommen" : null);
       const i = this._data.displays.findIndex((x) => x.id === res.id);
       if (i >= 0) this._data.displays[i] = res;
       this._msg = "";
       if (msg.type !== "hapanel/config/thermostat") this._render();
       return true;
     } catch (e) {
+      w?.fail(e.message || e);
       this._msg = `Fehler: ${e.message || e}`;
       this._render();
       return false;
