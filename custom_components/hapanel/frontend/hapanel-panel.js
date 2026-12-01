@@ -134,6 +134,9 @@ const css = `
   .warn { color: var(--warning-color, #ffa600); border-left: 3px solid var(--warning-color, #ffa600); padding: 4px 8px; margin: 6px 0; font-size: 14px; }
   .ok { color: var(--success-color, #43a047); font-size: 14px; }
   .guide { background: var(--secondary-background-color); border-radius: 8px; padding: 8px 12px; margin: 4px 0 8px; }
+  details.multi { position: relative; min-width: 180px; }
+  details.multi summary { cursor: pointer; padding: 6px 10px; border: 1px solid var(--divider-color); border-radius: 6px; list-style: none; }
+  details.multi label { display: block; padding: 4px 10px; cursor: pointer; }
   .pick { margin: 0 0 8px; }
   .pick-item { display: flex; align-items: center; gap: 16px; padding: 8px 12px; cursor: pointer; border-radius: 8px; min-height: 48px; }
   .pick > .pick-item { background: var(--mdc-text-field-fill-color, var(--secondary-background-color)); border-radius: 4px 4px 0 0;
@@ -527,7 +530,7 @@ class HaPanelPanel extends HTMLElement {
     // ab 0.56.0: links Anzeige/Bildschirm/Schoner/Wartung, rechts Thermostat/Sprache/Funktionen, unten zugeklappt „Erweitert“
     const sec = SECTIONS.map(([title, rows]) => this._section(d, title, rows));
     w.append(this._el("div", { class: "col" }, ...[sec[0], sec[1], this._saver(d), sec[2]].filter(Boolean)),
-      this._el("div", { class: "col" }, this._thermostat(d), this._voice(d), this._features(d)), this._system(d));
+      this._el("div", { class: "col" }, this._thermostat(d), this._voice(d), this._badges(d), this._features(d)), this._system(d));
     if (!this._focusOut) {
       this._focusOut = true;
       this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
@@ -1126,6 +1129,42 @@ class HaPanelPanel extends HTMLElement {
     if (m.id) box.append(this._el("div", { class: "row" }, this._el("label", {}, `Dieser Ordner${imgs ? ` · ${imgs} ${imgs === 1 ? "Bild" : "Bilder"}` : ""}`),
       this._el("button", { class: "b", onclick: () => { const id = m.id; close(); onpick(id); } }, "Ordner nehmen")));
     return box;
+  }
+
+  // --- Dynamic Badges (ab 0.59.0, App ab 2.28) ---
+  _badges(d) {
+    const b = d.badges || {};
+    const save = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
+    const card = this._card("Live-Badges", { help: "Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht (ab App 2.28). Aus: nur Leuchtbalken am Rand." });
+    const c = card.content;
+    this._headToggle(card, b.enabled !== false, (on) => save({ enabled: on }));
+    if (b.enabled === false) return card;
+    c.append(this._row("Badge-Leiste einblenden", { help: "Hat eine Ansicht keine Badges, wird für die Live-Badges eine Leiste eingeblendet (ohne laufende Aktivität unsichtbar)" },
+      this._toggle(b.row !== false, (on) => save({ row: on }))));
+    // Seiten des Dashboards (Mehrfachauswahl, leer = alle)
+    const views = this._views?.[d.target];
+    if (views === undefined && d.target) {
+      this._views = this._views || {};
+      this._views[d.target] = null;
+      this._hass.callWS({ type: "lovelace/config", url_path: d.target })
+        .then((cfg) => { this._views[d.target] = (cfg.views || []).map((x, i) => [x.path || String(i), x.title || x.path || `Ansicht ${i + 1}`, x.subview]); this._render(); })
+        .catch(() => { this._views[d.target] = []; this._render(); });
+    }
+    const opts = (views || []).filter((x) => !x[2]);
+    const sel = new Set(b.views || []);
+    const all = !sel.size;
+    const label = all ? "Alle Seiten" : opts.filter(([p]) => sel.has(p)).map(([, t]) => t).join(", ") || `${sel.size} Seiten`;
+    const toggle = (p, on) => {
+      const cur = all ? opts.map(([x]) => x) : [...sel];
+      const next = on ? [...new Set([...cur, p])] : cur.filter((x) => x !== p);
+      save({ views: next.length >= opts.length ? [] : next });
+    };
+    const box = this._el("details", { class: "multi" }, this._el("summary", {}, label),
+      this._el("label", {}, this._el("input", { type: "checkbox", checked: all, onchange: (ev) => { if (ev.target.checked) save({ views: [] }); } }), " Alle Seiten"),
+      ...opts.map(([p, t]) => this._el("label", {}, this._el("input", { type: "checkbox", checked: all || sel.has(p), onchange: (ev) => toggle(p, ev.target.checked) }), ` ${t}`)));
+    c.append(this._row("Anzeigen auf", { help: "Auf welchen Seiten des Dashboards die Live-Badges erscheinen" }, opts.length ? box : this._el("span", { class: "muted" }, "Alle Seiten")));
+    c.append(this._row("Einsortieren", null, this._select(b.pos || "center", [["start", "Links vom ersten Badge"], ["center", "Mittig"], ["end", "Rechts vom letzten Badge"]], (x) => save({ pos: x }))));
+    return card;
   }
 
   // --- Sprachassistent (HP-085) ---

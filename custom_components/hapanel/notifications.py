@@ -119,6 +119,25 @@ def build(message: str, title: str | None, data: dict[str, Any] | None, now: flo
     return n
 
 
+# ab 0.59.0: Dynamic Badges (App ab 2.28) – an/aus, Leiste anlegen, Seiten (Pfad oder Nummer; leer = alle), Einsortierung
+BADGE_DEFAULTS: dict[str, Any] = {"enabled": True, "row": True, "views": [], "pos": "center"}
+BADGE_POS = ("center", "start", "end")
+
+
+def badge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
+    raw = raw if isinstance(raw, dict) else {}
+    out = dict(BADGE_DEFAULTS)
+    if "enabled" in raw:
+        out["enabled"] = bool(raw["enabled"])
+    if "row" in raw:
+        out["row"] = bool(raw["row"])
+    if isinstance(raw.get("views"), list):
+        out["views"] = [str(v) for v in raw["views"] if str(v).strip()][:50]
+    if raw.get("pos") in BADGE_POS:
+        out["pos"] = raw["pos"]
+    return out
+
+
 class Notifier:
     """Offene Mitteilungen je Display, Dienste notify.hapanel_*, Zustellung und Rückmeldungen."""
 
@@ -128,12 +147,14 @@ class Notifier:
         self.items: dict[str, list[dict[str, Any]]] = {}
         self.services: dict[str, str] = {}  # dev_id -> Dienstname
         self.mute: dict[str, int] = {}  # dev_id -> bis (ms) bzw. MUTE_FOREVER
+        self.badges: dict[str, dict[str, Any]] = {}  # dev_id -> Dynamic-Badge-Einstellungen
         self._unsub = None
 
     async def async_load(self) -> None:
         data = await self._store.async_load() or {}
         self.items = {k: v for k, v in (data.get("items") or {}).items() if isinstance(v, list)}
         self.mute = {k: int(v) for k, v in (data.get("mute") or {}).items() if isinstance(v, (int, float))}
+        self.badges = {k: badge_config(v) for k, v in (data.get("badges") or {}).items() if isinstance(v, dict)}
         self._unsub = async_track_time_interval(self.hass, self._purge, PURGE_INTERVAL)
 
     def async_unload(self) -> None:
@@ -145,7 +166,7 @@ class Notifier:
         self.services.clear()
 
     def _save(self) -> None:
-        self._store.async_delay_save(lambda: {"items": self.items, "mute": self.mute}, 2)
+        self._store.async_delay_save(lambda: {"items": self.items, "mute": self.mute, "badges": self.badges}, 2)
 
     def _changed(self, dev_id: str) -> None:
         self._save()
@@ -228,7 +249,25 @@ class Notifier:
         self._purge_dev(dev_id)
         if not supports(get_hub(self.hass).devices.get(dev_id, {}).get("app_version")):
             return
-        self._push(dev_id, {"type": "notify_sync", "notifications": self.items.get(dev_id, []), "mute": self.mute_value(dev_id)})
+        payload = {"type": "notify_sync", "notifications": self.items.get(dev_id, []), "mute": self.mute_value(dev_id)}
+        if dev_id in self.badges:  # sonst gilt die Einstellung des Displays (meldet sich mit op „badges“)
+            payload["badges"] = self.badges[dev_id]
+        self._push(dev_id, payload)
+
+    # --- Dynamic Badges (ab 0.59.0) ----------------------------------------------------------------------------
+
+    def badge_settings(self, dev_id: str) -> dict[str, Any]:
+        return badge_config(self.badges.get(dev_id))
+
+    @callback
+    def set_badges(self, dev_id: str, changes: dict[str, Any], from_display: bool = False) -> dict[str, Any]:
+        """Einstellungen ändern (Seitenleiste oder Display); das Display bekommt sie sofort, sonst beim Verbinden."""
+        cfg = badge_config({**self.badge_settings(dev_id), **(changes or {})})
+        self.badges[dev_id] = cfg
+        self._changed(dev_id)
+        if not from_display:
+            self._push(dev_id, {"type": "notify_badges", "badges": cfg})
+        return cfg
 
     # --- Stumm (ab 0.42.0) -------------------------------------------------------------------------------------
 
@@ -320,6 +359,7 @@ class Notifier:
         """Display entfernt: Puffer und Dienst weg."""
         self.items.pop(dev_id, None)
         self.mute.pop(dev_id, None)
+        self.badges.pop(dev_id, None)
         svc = self.services.pop(dev_id, None)
         if svc:
             self.hass.services.async_remove(NOTIFY_DOMAIN, svc)
