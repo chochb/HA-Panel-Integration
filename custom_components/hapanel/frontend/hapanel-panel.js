@@ -442,21 +442,36 @@ class HaPanelPanel extends HTMLElement {
 
   _tip(el, content, id, anchor) {
     this._tips = this._tips || new Map();
-    this._tips.set(id, { content, anchor, el });
+    // gleiche ID mehrfach (z. B. Zeile in zugeklappter Karte): alle merken, gezeigt wird der sichtbare Anker
+    const prev = this._tips.get(id);
+    const t = { content, anchor, el, alt: prev ? [...prev.alt, prev] : [] };
+    this._tips.set(id, t);
     el.addEventListener("mouseenter", () => this._showTip(id));
     el.addEventListener("mouseleave", () => this._hideTip(id));
     if (anchor === el) { el.addEventListener("focus", () => this._showTip(id)); el.addEventListener("blur", () => this._hideTip(id)); }
   }
 
-  _showTip(id) {
+  _showTip(id, retry) {
     const t = this._tips?.get(id);
     if (!t || !t.anchor.isConnected) return this._hideTip();
+    // ab 0.59.0b5: Anker nach Neuzeichnen noch ohne Layout (0×0) -> nicht links oben anzeigen, einen Frame später erneut
+    let a = t.anchor.getBoundingClientRect();
+    if (!a.width && !a.height) {
+      const v = t.alt.find((x) => x.anchor.isConnected && x.anchor.getBoundingClientRect().width);
+      if (v) { t.anchor = v.anchor; t.content = v.content; t.el = v.el; a = t.anchor.getBoundingClientRect(); }
+    }
+    if (!a.width && !a.height) {
+      if (this._tipEl) this._tipEl.style.display = "none";
+      if (!retry) { this._tipId = id; requestAnimationFrame(() => { if (this._tipId === id) this._showTip(id, true); }); }
+      else this._tipId = null;
+      return;
+    }
     let box = this._tipEl;
     if (!box || !box.isConnected) { box = this._tipEl = this._el("div", { class: "tooltip", role: "tooltip" }); this.shadowRoot.append(box); }
     box.replaceChildren(typeof t.content === "string" ? t.content : t.content.cloneNode(true));
     box.style.display = "block";
     this._tipId = id;
-    const r = t.anchor.getBoundingClientRect();
+    const r = a;
     const w = box.offsetWidth, h = box.offsetHeight;
     box.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8))}px`;
     box.style.top = `${r.top - h - 8 >= 8 ? r.top - h - 8 : r.bottom + 8}px`;
