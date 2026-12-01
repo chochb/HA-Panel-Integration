@@ -15,8 +15,9 @@ Start with the README ([English](https://github.com/chochb/HA-Panel-Integration/
 - [Security](Security.md) – HA user, display key, adb
 - [Beta channel](Beta-Channel.md) – test new versions on chosen displays first
 - [Display settings, zoom, gestures](Display-Settings.md) – settings page on the display, zoom, title bar, start page, swipes and gestures
-- [Notifications](Notifications.md) – notify service, live activities, mute, actions
-- [Screensaver](Screensaver.md) – clock, photos, weather, dashboard page
+- [Notifications](Notifications.md) – notify service, live activities, dynamic badges, mute, actions
+- [Screensaver](Screensaver.md) – clock, photos, weather images, photo change, dashboard page
 - [Stargate and uninstall](Stargate-and-Uninstall.md) – switch back to the Shelly app, uninstall, factory reset
 - [Troubleshooting](Troubleshooting.md)
 - [Contributing cards](Contributing-Cards.md) – AI prompt and pull request path for new cards
+- Changelog: [app](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md) · [integration](https://github.com/chochb/HA-Panel-Integration/blob/main/CHANGELOG.md)

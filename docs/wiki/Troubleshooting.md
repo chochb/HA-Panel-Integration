@@ -7,7 +7,10 @@
 | Repair “<display> wants to connect” after reinstalling the app | Expected: the new installation has a new key. Approve it. |
 | Repair “Dashboard … not supported” | The dashboard uses cards or options the app does not render. Replace them by tiles, remove them or ignore the finding. See [Contributing cards](Contributing-Cards.md) to add support. |
 | Display shows the Shelly app after a reboot | Sidebar › Advanced: check whether it is set to Stargate; *Switch to HA Panel*. Fixed for the stuck case in integration 0.56.2 / app 2.23. |
-| Thermostat repair “sensor not reachable via Bluetooth” | Sensor too far away or battery empty; the display uses the value from HA meanwhile. |
+| Thermostat repair “sensor not reachable via Bluetooth” | Sensor too far away or battery empty; the display uses the value from HA meanwhile. Since app 2.27 the display switches Bluetooth on by itself and restarts it when Android stops accepting scans (at most hourly). |
+| Repair names the display “Pegasus”, “Jenna” or “Blake” | Android codenames; integration 0.58.0 renames such devices to the Shelly model name. |
+| Live activity disappeared after swiping | Since app 2.27 it runs on as a dynamic badge in the view's badge row (or the glow bar, if dynamic badges are off; with *start page only* it shows only there). Hold the badge to show it again. |
+| Update to a newer beta is not offered | Fixed in integration 0.58.0 (beta versions are compared correctly). |
 | App update fails | Check that adb can be switched on (sidebar › Advanced); check the app source URL in the integration options. |
 
 ## Logs

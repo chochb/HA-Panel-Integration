@@ -8,14 +8,24 @@ sign-in.
 
 | Section | Contents |
 |---|---|
-| Screen | brightness, auto brightness, screensaver, wake on touch / proximity |
+| Screen | brightness, auto brightness, screensaver, wake on touch, proximity action |
 | Appearance | light/dark mode, theme, zoom, title bar |
 | Thermostat | presets, schedule, sensor, stand-alone mode without HA |
-| Notifications | open notifications, mute, sound, position, swipe directions, glow bar |
+| Notifications | open notifications, mute, sound, position, swipe directions, glow bar, dynamic badges |
 | Gestures | record gestures and assign them |
 | System | connection and HA address, update, restart app (with confirmation), clear cache, reset zoom/theme, adb, log |
 
 Rarely used items sit on sub-pages with a back arrow; the back button closes them.
+
+## Proximity
+
+*Since app 2.27 / integration 0.58.0.* Select *Proximity* (sidebar › display › *Screen*, or the select entity):
+
+| Option | Effect |
+|---|---|
+| Nothing | the proximity sensor does not wake the display |
+| Wake | screen on; a running screensaver stays and its *turn screen off* timer starts again |
+| Wake and end screensaver | screen on and back to the dashboard |
 
 ## Zoom
 

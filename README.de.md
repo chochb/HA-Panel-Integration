@@ -57,7 +57,13 @@ Entitäten zurück. adb dient nur zum Installieren und Aktualisieren und ist son
 - Eingebaute Karten: Kachel (mit Features), Entitäten, Schaltfläche, Glance, Anzeige, Sensor, Licht, Thermostat,
   Luftbefeuchter, Wettervorhersage, Kalender, To-do, Karte, Logbuch, Mediensteuerung, Bildkarten,
   Bildelemente, **Kamera live** (HLS), Statistik und Verlaufsgrafiken, Alarmanlage, Pflanzenstatus, Bereich,
-  Zuhause-Übersicht und die Energie-Karten (Verteilung, Sankey, Grafiken, Anzeigen).
+  Zuhause-Übersicht und die Energie-Karten (Verteilung, Sankey im Layout von Home Assistant, Grafiken, Anzeigen;
+  Tag / Woche / Monat / Jahr mit *Vergleich mit Vorperiode* und der Datumsauswahl-Karte).
+- **Kamera im Vollbild:** Tippen auf eine Kamera öffnet das Livebild im Vollbild, mit Ton und optionalen
+  Aktionstasten.
+- **Karte:** Verlaufspfade, Marker-Gruppen, Maßstab, Zonenradius und Übersichtsliste.
+- **Badges:** Optionen für Zustand und Beschriftung, Entitätsbilder, Mushroom-Chips; dazu
+  [Dynamic Badges](#-mitteilungen-live-aktivitäten-und-dynamic-badges) für laufende Live-Aktivitäten.
 - Tippen, Halten und Doppeltippen wie in HA, samt Detaildialogen (Unterblatt, auf dem XL quer als mittiger
   Dialog; nach unten ziehen schließt).
 - **Wischen zwischen Ansichten:** Die Seite folgt dem Finger, die Nachbarseite liegt schon bereit, und oben
@@ -76,8 +82,10 @@ Entitäten zurück. adb dient nur zum Installieren und Aktualisieren und ist son
 ### <img src="docs/images/icons/cards.svg" width="28" align="top" alt=""> Beliebte Custom Cards
 
 Mushroom (alle Karten und Chips), Bubble Card (Pop-ups, Schaltflächen, Medien, Kalender), button-card,
-clock-weather-card, vacuum-card und berlin-transport-card sind nativ nachgebaut. Dir fehlt eine Karte? Siehe
-[Contributing cards](docs/wiki/Contributing-Cards.md), mit fertigem Prompt für KI-Assistenten.
+clock-weather-card (mit animierten Symbolen), vacuum-card und berlin-transport-card sind nativ nachgebaut.
+button-card kann `custom_fields`, Sperre, PIN-Schutz, Tooltips, Spinner und Livebild als Hintergrund. Dir fehlt
+eine Karte? **Kartenpakete** ergänzen Kartentypen als JSON (aus dem Katalog oder `/local/hapanel/cards`), oder
+siehe [Contributing cards](docs/wiki/Contributing-Cards.md), mit fertigem Prompt für KI-Assistenten.
 
 ### <img src="docs/images/icons/repair.svg" width="28" align="top" alt=""> Dashboard-Prüfung mit Reparaturen
 
@@ -88,7 +96,9 @@ am Dashboard und wenn sich eine neue App-Version meldet. Nicht unterstützte Kar
 ### <img src="docs/images/icons/device.svg" width="28" align="top" alt=""> Das Display als Home-Assistant-Gerät
 
 - **Bildschirm:** an/aus, Helligkeit, automatische Helligkeit mit Lux-Schwellen und Mindesthelligkeit, Wecken
-  per Annäherung oder Berührung, Ruhezeit, Bildschirmzustand `off` / `saver` / `on`.
+  per Berührung, Ruhezeit, Bildschirmzustand `off` / `saver` / `on`.
+- **Bei Annäherung:** *nichts*, *wecken* (Bildschirm an, der Schoner läuft weiter und seine Ausschaltzeit
+  beginnt neu) oder *wecken und Bildschirmschoner beenden*.
 - **Darstellung:** Dashboard, Theme, Hell/Dunkel, Zoom, Titelleiste, Startseite.
 - **Wartung:** App-Update, App neu starten, Display neu starten, offene Befunde der Dashboard-Prüfung.
 - **Sensoren:** Licht, Annäherung, Temperatur, Feuchte, Eingänge, Relais, RAM, CPU, Systemlast, Verbindung,
@@ -106,7 +116,8 @@ Von der ersten Ansicht nach rechts wischen (oder auf den Zahnrad-Reiter tippen) 
 - **Bildschirm:** Helligkeit, Automatik, Bildschirmschoner, Wecken.
 - **Darstellung:** Modus, Theme, Zoom, Titelleiste.
 - **Thermostat:** Voreinstellungen, Zeitplan, Sensor.
-- **Mitteilungen:** Liste offener Mitteilungen, Stumm, Ton, Position und Wischrichtungen, Leuchtbalken.
+- **Mitteilungen:** Liste offener Mitteilungen, Stumm, Ton, Position und Wischrichtungen, Leuchtbalken,
+  Dynamic Badges (an/aus, alle Seiten oder nur Startseite, Einsortierung).
 - **Gesten:** eigene Gesten aufnehmen und belegen.
 - **System:** Verbindung und HA-Adresse, Update, App-Neustart, Zwischenspeicher leeren, Zoom/Theme zurücksetzen,
   adb, Protokoll.
@@ -128,10 +139,17 @@ Anmeldung an die Integration.
 
 Startet nach einer Zeit ohne Berührung und kann den Bildschirm danach ausschalten. Drei Arten:
 **Uhr** (digital oder analog, mit Datum, Wetter, Kalender, To-dos, Sensorwerten und laufender Wiedergabe),
-**Fotos** (HA-Medienordner, Bild-URLs, Kameras, Zufalls- oder Wetterfotos mit Überblenden, immer mit Uhr)
+**Fotos** (HA-Medienordner, Bild-URLs, Kameras, Zufalls- oder Wetterfotos, immer mit Uhr)
 oder **eine Seite deines Dashboards**. Mediaplayer erscheinen nur, solange etwas läuft (Titel, Künstler,
 optional Cover). Tippen auf Wetter oder Wiedergabe öffnet die Details. Die Auswahl-Entität `screen_state`
 (`off` / `saver` / `on`) steuert ihn aus Automationen.
+
+- **Wetterbilder** in drei Stilen: freie Fotos je Wetterlage, Fotos mit **bewegtem Wetter** (Regen, Schnee,
+  Blitze, Nebel, Sterne) oder eine **animierte, gezeichnete Szene**. Sie folgen der Tageszeit (Morgen-
+  dämmerung, Tag, Abenddämmerung, Nacht nach Sonnenstand); die Himmelsfarben der Animation stammen aus der
+  Nimbus Weather Card (MIT).
+- **Bildwechsel:** nach Zeit, bei Wetter- oder Tageszeitwechsel oder gar nicht; **Übergang** Überblenden,
+  Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt, mit einstellbarer Dauer.
 
 ### <img src="docs/images/icons/thermostat.svg" width="28" align="top" alt=""> Thermostat im Display
 
@@ -141,7 +159,9 @@ Das Display liest einen **Bluetooth-Sensor** (BTHome oder SwitchBot) oder seinen
 und schaltet sein Relais nach **Zeitplan und Voreinstellungen** (Komfort, Eco, Nacht, Abwesend) mit Hysterese.
 Home Assistant stellt ein und zeigt es als `climate`-Entität, das Display regelt aber weiter, wenn HA oder WLAN
 ausfallen: nach einer Minute ohne HA auf Wunsch im **eigenständigen Modus** nur mit Thermostat-Ansicht und
-Einstellungen. Reparaturen warnen, wenn der Sensor schweigt oder in einem anderen Raum liegt.
+Einstellungen. Der Bluetooth-Sensor bleibt **direkt mit dem Display** verbunden (Werte, die der Bluetooth-Proxy
+empfängt, zählen mit); HA ist nur Rückfall. Bluetooth wird bei Bedarf selbst eingeschaltet und neu gestartet,
+wenn Android keine Suche mehr annimmt. Reparaturen warnen, wenn der Sensor schweigt oder in einem anderen Raum liegt.
 
 ### <img src="docs/images/icons/voice.svg" width="28" align="top" alt=""> Sprachassistent
 
@@ -149,20 +169,30 @@ Aktivwort im Display selbst (Okay Nabu, Hey Jarvis, Alexa, Hey Mycroft; Empfindl
 streamt das Display an deine **Assist-Pipeline** und spielt die Antwort ab. Es ist ein normaler
 `assist_satellite`, Ansagen und *Gespräch starten* gehen also auch.
 
-### <img src="docs/images/icons/notify.svg" width="28" align="top" alt=""> Mitteilungen und Live-Aktivitäten
+### <img src="docs/images/icons/notify.svg" width="28" align="top" alt=""> Mitteilungen, Live-Aktivitäten und Dynamic Badges
 
 `notify.hapanel_<display>` versteht das **Format der Companion App**: Titel, Text, Symbol, Farbe, Bild,
 Aktionen, dauerhaft, Wichtigkeit, `clear_notification` und `command_screen_on/off`. Ist ein Display offline,
 werden Mitteilungen gesammelt und nachgeliefert.
 
 - **Banner** oben im Theme; mehrere offene stapeln sich wie bei iOS, Tippen klappt die Liste auf.
-- **Live-Aktivitäten** (`live_update`) als Leiste mit **Fortschritt und Countdown**; solange sie laufen,
-  erinnert ein **Leuchtbalken** am oberen Rand (Pulsieren, Leuchten, Linie oder aus).
-- Halb nach links wischen zeigt **Stumm / Löschen**, ganz nach links löscht. Halten schaltet **stumm**: diese,
-  alle laufenden oder alle für 15 Min, 1 Std, 4 Std oder bis 7 Uhr.
+- **Live-Aktivitäten** (`live_update`) als Leiste mit **Fortschritt und Countdown**.
+- **Dynamic Badges (Live-Badges):** Eine Live-Aktivität nach oben, rechts oder ganz nach links wischen, und sie
+  läuft als kleines, sanft pulsierendes **Badge in der Badge-Leiste der Ansicht** weiter: Symbol, Titel und
+  Fortschritt in %. Hat die Ansicht keine Badges, wird die Leiste nur dafür eingeblendet. Tippen zeigt die
+  Details der zugehörigen Entität (`entity_id`), Halten holt die Aktivität wieder hervor. Am Display
+  einstellbar: an/aus, alle Seiten oder nur Startseite, Einsortierung mittig / links / rechts.
+- Sind Dynamic Badges aus, erinnert ein **Leuchtbalken** am oberen Rand an ausgeblendete Aktivitäten
+  (Pulsieren, Leuchten, Linie oder aus).
+- Halb nach links wischen zeigt **Stumm / Löschen**. Halten schaltet **stumm**: diese, alle laufenden oder
+  alle für 15 Min, 1 Std, 4 Std oder bis 7 Uhr.
 - **Tipp- und Halte-Aktionen** wie im Dashboard (Navigieren, Details, Umschalten, Aktion, URL); eine Mitteilung
   mit `entity_id` öffnet die Ansicht, auf der die Entität steht.
-- Ton aus / nur wichtige / immer; Position oben / Mitte / unten; Wecken und Anzeigedauer. Mehr: [Wiki › Notifications](docs/wiki/Notifications.md).
+- Ton aus / nur wichtige / immer; Position oben / Mitte / unten; Wecken und Anzeigedauer.
+
+![Eine Live-Aktivität wird weggewischt und läuft als pulsierendes Badge in der Badge-Leiste der Ansicht weiter](docs/images/live-badges.svg)
+
+Mehr: [Wiki › Notifications](docs/wiki/Notifications.md).
 
 ### <img src="docs/images/icons/bluetooth.svg" width="28" align="top" alt=""> Bluetooth-Proxy
 
@@ -186,7 +216,10 @@ Neuverbinden und adb nach 30 Minuten ohne HA wieder aus.
 
 Die Seitenleisten-Seite **HA Panel** enthält alle Einstellungen je Display: Anzeige, Bildschirm, Schoner,
 Wartung, Thermostat, Sprache, Funktionen und den Bereich *Erweitert*. Die Reiter der Displays lassen sich per
-Ziehen sortieren. Das **?** oben rechts öffnet diese Doku.
+Ziehen sortieren. Entitäten (Sensoren, Wetter, Info-Entitäten, Mediaplayer) wählst du mit der **Entitätssuche**
+von Home Assistant. Befehle an ein Display (Neustart, Display neu starten …) zeigen einen **Warte-Dialog**, bis
+das Display bestätigt. Reparaturen und Mitteilungen nennen ein Display mit **Gerätename und Bereich** (z. B.
+*Wohnzimmer Shelly Wall Display XL*), nie mit dem Android-Codenamen. Das **?** oben rechts öffnet diese Doku.
 
 ## Installation
 
@@ -292,7 +325,9 @@ Wenn dir HA Panel hilft, kannst du die Entwicklung über [GitHub Sponsors](https
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE). Symbole: [Material Design Icons](https://pictogrammers.com/library/mdi/)
-(Apache-2.0). Die Bilder in `docs/images` sind gezeichnet, keine Screenshots.
+(Apache-2.0). Die Bilder in `docs/images` sind gezeichnet, keine Screenshots. Die Wetterfotos des Schoners sind
+CC0 / gemeinfrei ([Nachweise](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)); Himmelsfarben
+der Wetter-Animation aus der [Nimbus Weather Card](https://github.com/maxfok/nimbus-weather-card) (MIT).
 
 ## Hinweis
 

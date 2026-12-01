@@ -8,3 +8,4 @@
 - [Beta channel](Beta-Channel.md)
 - [Troubleshooting](Troubleshooting.md)
 - [Contributing cards](Contributing-Cards.md)
+- [Changelog](https://github.com/chochb/HA-Panel-Integration/blob/main/CHANGELOG.md)

@@ -57,7 +57,12 @@ only to install and update the app and is switched off the rest of the time.
 - Built-in cards: tile (with features), entities, button, glance, gauge, sensor, light, thermostat,
   humidifier, weather forecast, calendar, to-do, map, logbook, media control, picture cards, picture elements,
   **live camera** (HLS), statistic / statistics graph / history graph, alarm panel, plant status, area,
-  home summary and the energy cards (distribution, Sankey, graphs, gauges).
+  home summary and the energy cards (distribution, Sankey in Home Assistant's own layout, graphs, gauges;
+  day / week / month / year with *compare with previous period* and the date selection card).
+- **Camera full screen:** tap a camera for a full-screen live view with sound and optional action buttons.
+- **Map:** history paths, marker clusters, scale ruler, zone radius and an overview list.
+- **Badges:** state-label options, entity pictures, Mushroom chips; plus [dynamic badges](#-notifications-live-activities-and-dynamic-badges)
+  for running live activities.
 - Taps, holds and double taps behave like in HA, including the more-info dialogs (bottom sheet, or a centred
   dialog on the landscape XL; drag down to close).
 - **Swipe between views:** the page follows your finger, the neighbouring view is already prepared, and a
@@ -76,7 +81,9 @@ only to install and update the app and is switched off the rest of the time.
 ### <img src="docs/images/icons/cards.svg" width="28" align="top" alt=""> Popular custom cards
 
 Mushroom (all cards and chips), Bubble Card (pop-ups, buttons, media, calendar), button-card,
-clock-weather-card, vacuum-card and berlin-transport-card are rebuilt natively. Missing a card? See
+clock-weather-card (with animated icons), vacuum-card and berlin-transport-card are rebuilt natively. button-card
+supports `custom_fields`, lock, PIN protection, tooltips, spinner and live-stream backgrounds. Missing a card?
+**Card packages** add card types as JSON (from the catalog or `/local/hapanel/cards`), or see
 [Contributing cards](docs/wiki/Contributing-Cards.md) – there is a ready-made prompt for AI assistants.
 
 ### <img src="docs/images/icons/repair.svg" width="28" align="top" alt=""> Dashboard check with repairs
@@ -87,8 +94,10 @@ dashboard change and when a new app version signs in. Unsupported cards or optio
 
 ### <img src="docs/images/icons/device.svg" width="28" align="top" alt=""> The display as a Home Assistant device
 
-- **Screen:** on/off, brightness, auto brightness with lux thresholds and minimum brightness, wake on
-  proximity or touch, sleep timer, screen state `off` / `saver` / `on`.
+- **Screen:** on/off, brightness, auto brightness with lux thresholds and minimum brightness, wake on touch,
+  sleep timer, screen state `off` / `saver` / `on`.
+- **Proximity:** *nothing*, *wake* (screen on, the screensaver keeps running and its screen-off timer starts
+  again) or *wake and end screensaver*.
 - **Appearance:** dashboard, theme, light/dark mode, zoom, title bar, start page.
 - **Maintenance:** app update, restart app, reboot display, open findings of the dashboard check.
 - **Sensors:** light, proximity, temperature, humidity, inputs, relays, RAM, CPU, system load, connection,
@@ -106,7 +115,8 @@ the theme of your dashboard:
 - **Screen:** brightness, auto brightness, screensaver, wake.
 - **Appearance:** mode, theme, zoom, title bar.
 - **Thermostat:** presets, schedule, sensor.
-- **Notifications:** list of open notifications, mute, sound, position and swipe directions, glow bar.
+- **Notifications:** list of open notifications, mute, sound, position and swipe directions, glow bar,
+  dynamic badges (on/off, all views or start page only, position).
 - **Gestures:** record your own gestures and assign them.
 - **System:** connection and HA address, update, restart app, clear cache, reset zoom/theme, adb, log.
 
@@ -126,10 +136,16 @@ It works without HA and before setup; changes made offline are sent to the integ
 
 Starts after a delay without touch and can turn the screen off later. Three modes:
 **clock** (digital or analog, with date, weather, calendar, to-dos, sensor values and what is playing),
-**photos** (HA media folder, image URLs, cameras, random or weather photos that crossfade, always with a clock),
+**photos** (HA media folder, image URLs, cameras, random or weather photos, always with a clock),
 or **a page of your dashboard**. Media players appear only while something plays (title, artist, optional
 cover). Tap the weather or the media block to open the details. The select entity `screen_state`
 (`off` / `saver` / `on`) lets automations control it.
+
+- **Weather images** in three styles: free photos per weather condition, photos with **moving weather** (rain,
+  snow, lightning, fog, stars) or an **animated drawn scene**. They follow the time of day (dawn, day, dusk,
+  night by sun elevation); the sky colours of the animated scene come from the Nimbus Weather Card (MIT).
+- **Photo change:** after a time, on a change of weather or time of day, or not at all; **transition** fade,
+  fade with slow zoom (Ken Burns) or cut, with adjustable duration.
 
 ### <img src="docs/images/icons/thermostat.svg" width="28" align="top" alt=""> Thermostat on the display
 
@@ -139,7 +155,9 @@ The display reads a **Bluetooth sensor** (BTHome or SwitchBot) or its own temper
 switches its relay by **schedule and presets** (comfort, eco, night, away) with hysteresis. Home Assistant
 configures it and shows it as a `climate` entity – but the display keeps regulating when HA or Wi-Fi is
 down: after one minute without HA it can switch to a **stand-alone mode** with only the thermostat view and
-the settings. Repairs warn when the sensor goes quiet or sits in another room.
+the settings. The Bluetooth sensor stays connected **directly to the display** (readings that reach the
+Bluetooth proxy count too); HA is only the fallback. Bluetooth is switched on automatically when needed and
+restarted when Android stops accepting scans. Repairs warn when the sensor goes quiet or sits in another room.
 
 ### <img src="docs/images/icons/voice.svg" width="28" align="top" alt=""> Voice assistant
 
@@ -147,20 +165,30 @@ Wake word on the display itself (Okay Nabu, Hey Jarvis, Alexa, Hey Mycroft; adju
 the wake word the display streams to your **Assist pipeline** and plays the answer. It is a normal
 `assist_satellite`, so announcements and *start conversation* work too.
 
-### <img src="docs/images/icons/notify.svg" width="28" align="top" alt=""> Notifications and live activities
+### <img src="docs/images/icons/notify.svg" width="28" align="top" alt=""> Notifications, live activities and dynamic badges
 
 `notify.hapanel_<display>` speaks the **Companion App format**: title, message, icon, colour, image,
 actions, sticky, importance, `clear_notification` and `command_screen_on/off`. Messages are queued while a
 display is offline.
 
 - **Banners** at the top in your theme; several open ones stack like on iOS – tap to unfold the list.
-- **Live activities** (`live_update`) show as a bar with **progress and countdown**; while they run, a
-  **glow bar** at the top edge reminds you (pulse, glow, line or off).
-- Swipe half left for **mute / delete**, fully left to delete. Hold to **mute** this one, all running ones
-  or all for 15 min, 1 h, 4 h or until 7 am.
+- **Live activities** (`live_update`) show as a bar with **progress and countdown**.
+- **Dynamic badges:** swipe a live activity up, right or fully left and it keeps running as a small,
+  softly pulsing **badge in the badge row of the view** – icon, title and progress in %. If the view has no
+  badges, the row appears just for it. Tap the badge for the details of the related entity (`entity_id`),
+  hold it to show the activity again. On the display: on/off, all views or start page only, position
+  centre / left / right.
+- With dynamic badges off, a **glow bar** at the top edge reminds you of hidden activities (pulse, glow,
+  line or off).
+- Swipe half left for **mute / delete**. Hold to **mute** this one, all running ones or all for 15 min,
+  1 h, 4 h or until 7 am.
 - **Tap and hold actions** like in the dashboard (navigate, more-info, toggle, perform action, URL); a
   notification with an `entity_id` opens the view that shows the entity.
-- Sound off / important only / always; position top / middle / bottom; screen wake and display time. More: [Wiki › Notifications](docs/wiki/Notifications.md).
+- Sound off / important only / always; position top / middle / bottom; screen wake and display time.
+
+![A live activity is swiped away and keeps running as a pulsing badge in the badge row of the view](docs/images/live-badges.svg)
+
+More: [Wiki › Notifications](docs/wiki/Notifications.md).
 
 ### <img src="docs/images/icons/bluetooth.svg" width="28" align="top" alt=""> Bluetooth proxy
 
@@ -183,8 +211,11 @@ and adb switched off again after 30 minutes without HA.
 ### <img src="docs/images/icons/help.svg" width="28" align="top" alt=""> Everything in one place
 
 The sidebar page **HA Panel** holds all settings per display: display, screen, screensaver, maintenance,
-thermostat, voice, functions and an *Advanced* section. Drag the display tabs into the order you like. The
-**?** at the top right opens this documentation.
+thermostat, voice, functions and an *Advanced* section. Drag the display tabs into the order you like.
+Entities (sensors, weather, info entities, media players) are picked with Home Assistant's own **entity
+search**. Commands sent to a display (restart, reboot …) show a **wait dialog** until the display confirms.
+Repairs and notifications name a display by its **device name and area** (e.g. *Living room Shelly Wall
+Display XL*), never by the Android codename. The **?** at the top right opens this documentation.
 
 ## Installation
 
@@ -287,7 +318,9 @@ If HA Panel is useful to you, you can support its development via [GitHub Sponso
 ## License
 
 MIT, see [LICENSE](LICENSE). Icons: [Material Design Icons](https://pictogrammers.com/library/mdi/)
-(Apache-2.0). Illustrations in `docs/images` are drawn, not screenshots.
+(Apache-2.0). Illustrations in `docs/images` are drawn, not screenshots. Screensaver weather photos are
+CC0 / public domain ([credits](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)); sky colours
+of the animated weather from [Nimbus Weather Card](https://github.com/maxfok/nimbus-weather-card) (MIT).
 
 ## Disclaimer
 
