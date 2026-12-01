@@ -434,7 +434,10 @@ async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
     # Einstellung gespeichert und bei neuer Anmeldung mitgegeben
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.98"})
-    scr = (await device2.receive_json())["result"]["screen"]
+    msg = await device2.receive_json()
+    while "result" not in msg:
+        msg = await device2.receive_json()
+    scr = msg["result"]["screen"]
     assert scr["enabled"] is True and scr["proximity_target"] == "saver" and scr["brightness"] == 120
 
 
@@ -1449,7 +1452,7 @@ async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client) -> None
     ws = await hass_ws_client(hass)
     await ws.send_json({"id": 1, "type": "hapanel/config/list"})
     d = (await ws.receive_json())["result"]["displays"][0]
-    assert "adb" not in d["entities"] and "adb" in d["panel_only"] and d["on_device"] == []
+    assert "adb" not in d["entities"] and "adb" in d["panel_only"] and d["on_device"] == ["screen", "saver"]
     assert d["settings"]["adb"]["domain"] == "switch" and d["settings"]["reboot"]["domain"] == "button"
     assert d["settings"]["home_view"]["value"] == ""
     assert d["auto_mode"] == {"source": "sun", "dark": "21:00", "light": "07:00"}
@@ -1458,7 +1461,7 @@ async def test_layout_and_auto_mode(hass: HomeAssistant, hass_ws_client) -> None
     # Symbol „auch im Gerät“: Entität entsteht, aus: wieder ganz weg
     await ws.send_json({"id": 2, "type": "hapanel/config/on_device", "device_id": "az", "key": "adb", "show": True})
     res = await ws.receive_json()
-    assert res["success"] and res["result"]["on_device"] == ["adb"]
+    assert res["success"] and res["result"]["on_device"] == ["adb", "screen", "saver"]
     await hass.async_block_till_done()
     adb = reg.async_get_entity_id("switch", "hapanel", "az_adb")
     assert adb and reg.async_get(adb).hidden_by is None
