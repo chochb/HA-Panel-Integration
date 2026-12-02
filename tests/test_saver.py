@@ -31,6 +31,12 @@ def test_layout_options() -> None:
     assert saver.default_slot("photos") == "bl" and saver.default_slot("clock") == "c"
 
 
+def test_backdrop():
+    assert saver.normalize({})["backdrop"] == "tiles"
+    assert saver.normalize({"backdrop": "scrim"})["backdrop"] == "scrim"
+    assert saver.normalize({"backdrop": "x"})["backdrop"] == "tiles"
+
+
 def test_weather_source_and_pixabay_query():
     from custom_components.hapanel import pixabay, saver
     assert saver.normalize({"weather_source": "pixabay"})["weather_source"] == "pixabay"

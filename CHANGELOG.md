@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.61.0b8 (beta)
+
+- Screensaver settings: clock, weather, info entities and media players each have a "Settings" window (content,
+  appearance, position and size); the large layout preview card is gone.
+- Screensaver photos: new option "Backdrop" – tinted tiles behind clock and texts (default), soft gradient, or none.
+
 ## 0.61.0b7 (beta)
 
 - Pixabay weather photos match better: separate searches for night, and results are filtered by their tags (weather
