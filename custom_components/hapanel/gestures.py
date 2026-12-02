@@ -5,7 +5,6 @@ und Aktion. Aktionen:
 - App-Funktionen: restart, settings, home, reconnect, saver (Schoner zeigen), screen_off (Bildschirm aus)
 - ha: nur Ereignis „Geste“ (Ereignistyp = Name) für Automationen
 - script: script.* ausführen (target)
-- service: Dienst domain.service (target) mit Daten (data, JSON-Objekt)
 - entity: Entität öffnen (target) – wie bei Mitteilungen: steht sie auf dem Dashboard, dorthin wechseln, sonst Pop-up
 Gespeichert in devices[id]["gesture_combos"]; ans Display als Auftrag set_gestures. Fehlt die Liste, übernimmt die
 Integration beim Verbinden die der App (hardware.gesture_combos, App ab 2.29). Änderungen in der App kommen über
@@ -17,7 +16,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
-ACTIONS = ("ha", "restart", "settings", "home", "reconnect", "saver", "screen_off", "script", "service", "entity")
+# ab 0.61.0b3: „service“ entfällt (Christoph); vorhandene werden beim Laden verworfen
+ACTIONS = ("ha", "restart", "settings", "home", "reconnect", "saver", "screen_off", "script", "entity")
 TOKEN = re.compile(r"^(tap|long|left|right|up|down|fromleft|fromright|fromtop|frombottom)[1-3]$")
 MAX_COMBOS = 30
 MAX_STEPS = 12
@@ -35,20 +35,17 @@ def _combo(c: Any) -> dict[str, Any] | None:
     toks = [str(t).strip() for t in toks if str(t).strip()]
     if not name or not toks or len(toks) > MAX_STEPS or not all(TOKEN.match(t) for t in toks):
         return None
-    action = c.get("action") if c.get("action") in ACTIONS else "ha"
+    if c.get("action") not in ACTIONS and c.get("action") is not None and c.get("action") != "":
+        return None
+    action = c.get("action") or "ha"
     out: dict[str, Any] = {"name": name, "seq": ",".join(toks), "action": action}
     target = str(c.get("target") or "").strip()[:255]
     if action == "script" and not target.startswith("script."):
         return None
-    if action == "service" and not re.match(r"^[a-z0-9_]+\.[a-z0-9_]+$", target):
-        return None
     if action == "entity" and "." not in target:
         return None
-    if action in ("script", "service", "entity"):
+    if action in ("script", "entity"):
         out["target"] = target
-    if action == "service":
-        data = c.get("data")
-        out["data"] = data if isinstance(data, dict) else {}
     return out
 
 

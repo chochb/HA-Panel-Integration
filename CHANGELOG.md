@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.61.0b3 (beta)
+
+- Gestures: script and entity are picked with the HA entity picker inside the editor; picking no longer closes the
+  editor without saving. The action *service* is removed (existing ones are dropped).
+
 ## 0.61.0b2 (beta)
 
 Needs app **2.29b1** for the new features.

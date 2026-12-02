@@ -70,7 +70,7 @@ const AREA_HELP = {
 // ab 0.61.0 (HP-108): Gesten-Builder – Grundgesten (wie App-Token ohne Fingerzahl) und Aktionen
 const G_BASE = [["tap", "Tippen"], ["long", "Lang drücken"], ["left", "Wischen ←"], ["right", "Wischen →"], ["up", "Wischen ↑"], ["down", "Wischen ↓"],
   ["fromleft", "Vom linken Rand"], ["fromright", "Vom rechten Rand"], ["fromtop", "Vom oberen Rand"], ["frombottom", "Vom unteren Rand"]];
-const G_ACTIONS = [["ha", "Nur Ereignis an HA (Automation)"], ["entity", "Entität öffnen"], ["script", "Skript ausführen"], ["service", "Dienst ausführen"],
+const G_ACTIONS = [["ha", "Nur Ereignis an HA (Automation)"], ["entity", "Entität öffnen"], ["script", "Skript ausführen"],
   ["saver", "App: Bildschirmschoner"], ["screen_off", "App: Bildschirm aus"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"],
   ["reconnect", "App: Neu verbinden"], ["restart", "App: Neu starten"]];
 const DIAGNOSE = [["connected", "Verbunden"], ["ram", "RAM"], ["app_ram", "App-Speicher"], ["app_cpu", "App-CPU"], ["loadavg", "Systemlast"]];
@@ -1902,8 +1902,8 @@ class HaPanelPanel extends HTMLElement {
     const st = this._hass?.states || {};
     const name = (id) => st[id]?.attributes?.friendly_name || id;
     const act = (c) => (G_ACTIONS.find(([k]) => k === c.action) || [c.action, c.action])[1].replace(/^App: /, "")
-      + (c.target ? `: ${c.action === "service" ? c.target : name(c.target)}` : "");
-    const card = this._card("Gesten", { help: "Gesten und Gesten-Kombinationen am Display anlegen und zuordnen: App-Funktion, Skript, Dienst oder Entität öffnen (steht sie auf dem Dashboard, wechselt das Display dorthin, sonst Pop-up). „Nur Ereignis“ meldet die Kombination an die Entität „Geste“ für Automationen." });
+      + (c.target ? `: ${name(c.target)}` : "");
+    const card = this._card("Gesten", { help: "Gesten und Gesten-Kombinationen am Display anlegen und zuordnen: App-Funktion, Skript oder Entität öffnen (steht sie auf dem Dashboard, wechselt das Display dorthin, sonst Pop-up). „Nur Ereignis“ meldet die Kombination an die Entität „Geste“ für Automationen." });
     const c = card.content;
     list.forEach((g, i) => c.append(this._row(g.name, { status: `${this._gLabel(g.seq.split(","))} · ${act(g)}` },
       this._el("button", { class: "t", onclick: () => this._gOpen(d, i) }, "Bearbeiten"))));
@@ -1916,7 +1916,7 @@ class HaPanelPanel extends HTMLElement {
   _gOpen(d, idx) {
     const g = idx >= 0 ? d.gestures[idx] : null;
     this._gEdit = { dev: d.id, idx, name: g?.name || "", seq: g ? g.seq.split(",") : [], action: g?.action || "ha", target: g?.target || "",
-      data: g?.data ? JSON.stringify(g.data, null, 1) : "", base: "tap", fingers: "1", err: "" };
+      base: "tap", fingers: "1", err: "" };
     this._openModal({ title: idx >= 0 ? "Geste bearbeiten" : "Geste anlegen", wide: true, body: () => this._gBody() });
   }
 
@@ -1936,17 +1936,10 @@ class HaPanelPanel extends HTMLElement {
       this._el("button", { class: "t", disabled: e.seq.length >= 12, onclick: () => upd({ seq: [...e.seq, e.base + e.fingers] }) }, "Hinzufügen"),
       this._el("button", { class: "t", disabled: !e.seq.length, onclick: () => upd({ seq: e.seq.slice(0, -1) }) }, "Letzten entfernen")));
     out.push(this._row("Aktion", null, this._select(e.action, G_ACTIONS, (x) => upd({ action: x, target: "" }))));
-    if (e.action === "script") out.push(this._row("Skript", null, this._entityBtn(e.target, { domains: ["script"], label: "Skript wählen" }, (x) => upd({ target: x }))));
+    // ab 0.61.0b3: HA-Entitätsauswahl direkt im Fenster (ein zweites Auswahlfenster schloss den Editor ohne Speichern)
+    if (e.action === "script") out.push(this._row("Skript", null, this._entityPicker(e.target, { domains: ["script"], label: "Skript" }, (x) => upd({ target: x }))));
     if (e.action === "entity") out.push(this._row("Entität", { help: "Steht sie auf einer Seite des Dashboards, wechselt das Display dorthin und öffnet die Details; sonst Details als Pop-up" },
-      this._entityBtn(e.target, { label: "Entität wählen" }, (x) => upd({ target: x }))));
-    if (e.action === "service") {
-      const svcs = Object.entries(this._hass?.services || {}).flatMap(([dom, m]) => Object.keys(m).map((k) => `${dom}.${k}`)).sort();
-      const dl = this._el("datalist", { id: "hp-svcs" }, svcs.map((x) => this._el("option", { value: x })));
-      out.push(this._row("Dienst", { help: "domain.dienst, z. B. light.toggle" }, dl,
-        this._el("input", { type: "text", list: "hp-svcs", value: e.target, placeholder: "light.toggle", onchange: (ev) => { e.target = ev.target.value.trim(); } })));
-      out.push(this._row("Daten (JSON)", { help: "z. B. {\"entity_id\": \"light.flur\"}" },
-        this._el("textarea", { rows: 3, style: "flex:1 1 240px;font-family:monospace", value: e.data, onchange: (ev) => { e.data = ev.target.value; } })));
-    }
+      this._entityPicker(e.target, { label: "Entität" }, (x) => upd({ target: x }))));
     if (e.err) out.push(this._el("div", { class: "err" }, e.err));
     const others = d.gestures.filter((_, i) => i !== e.idx);
     const save = async (list) => { if (await this._call({ type: "hapanel/config/gestures", device_id: d.id, gestures: list })) this._closeModal(); };
@@ -1956,16 +1949,14 @@ class HaPanelPanel extends HTMLElement {
       this._el("button", { class: "t", onclick: () => this._closeModal() }, "Abbrechen"),
       this._el("button", { class: "t primary", onclick: () => {
         const seq = e.seq.join(",");
-        let data = {};
         let err = "";
         if (!e.name.trim()) err = "Name fehlt";
         else if (!e.seq.length) err = "Erst Schritte hinzufügen";
         else if (e.seq.every((t) => t === "tap1") && e.seq.length < 3) err = "Zu einfach: Tippen allein braucht mindestens 3 Schritte";
         else if (others.some((g) => g.seq === seq)) err = "Diese Gestenfolge ist schon belegt";
-        else if (["script", "entity", "service"].includes(e.action) && !e.target) err = "Ziel fehlt";
-        else if (e.action === "service" && e.data.trim()) { try { data = JSON.parse(e.data); if (typeof data !== "object" || Array.isArray(data)) err = "Daten müssen ein JSON-Objekt sein"; } catch (x) { err = `Daten: ${x.message}`; } }
+        else if (["script", "entity"].includes(e.action) && !e.target) err = "Ziel fehlt";
         if (err) { upd({ err }); return; }
-        const g = { name: e.name.trim(), seq, action: e.action, ...(e.target ? { target: e.target } : {}), ...(e.action === "service" ? { data } : {}) };
+        const g = { name: e.name.trim(), seq, action: e.action, ...(e.target ? { target: e.target } : {}) };
         const list = [...d.gestures];
         if (e.idx >= 0) list[e.idx] = g; else list.push(g);
         save(list);

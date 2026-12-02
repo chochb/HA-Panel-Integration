@@ -1576,7 +1576,8 @@ async def test_gesture_builder(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     ws = await hass_ws_client(hass)
     combos = [
-        {"name": "Licht", "seq": "tap2,tap2", "action": "service", "target": "light.toggle", "data": {"entity_id": "light.flur"}},
+        {"name": "Licht", "seq": "tap2,tap2", "action": "entity", "target": "light.flur"},
+        {"name": "Dienst", "seq": "down2", "action": "service", "target": "light.toggle"},
         {"name": "Skript", "seq": "fromleft1", "action": "script", "target": "script.gute_nacht"},
         {"name": "Kaputt", "seq": "wink1", "action": "ha"},
         {"name": "Doppelt", "seq": "tap2,tap2", "action": "ha"},
@@ -1587,7 +1588,7 @@ async def test_gesture_builder(hass: HomeAssistant, hass_ws_client) -> None:
     assert res["success"], res
     got = res["result"]["gestures"]
     assert [g["name"] for g in got] == ["Licht", "Skript"]
-    assert got[0]["data"] == {"entity_id": "light.flur"}
+    assert got[0]["target"] == "light.flur"
     msg = await device.receive_json()
     while msg.get("event", {}).get("type") != "set_gestures":
         msg = await device.receive_json()
