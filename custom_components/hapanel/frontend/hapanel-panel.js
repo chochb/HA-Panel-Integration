@@ -1211,13 +1211,16 @@ class HaPanelPanel extends HTMLElement {
     else if (v.domain === "button") {
       const danger = key === "reboot" || key === "restart_app";
       const armed = this._armed === key;
-      ctl = this._el("button", { class: "t", disabled: off, onclick: () => {
+      // ab 0.60.0b6: „Ignorierte zurücksetzen“ zeigt die Anzahl und ist ohne Ignoriertes gesperrt
+      const none = key === "reset_ignored" && v.value === 0;
+      ctl = this._el("button", { class: "t", disabled: off || none, onclick: () => {
         if (danger && !armed) { this._armed = key; this._render(); setTimeout(() => { if (this._armed === key) { this._armed = null; this._render(); } }, 4000); return; }
         this._armed = null; set();
       } }, armed ? "Wirklich?" : key === "reset_ignored" ? "Zurücksetzen" : "Ausführen");
     } else ctl = this._el("span", { class: "val" }, v.value == null ? "–" : String(v.value));
     const lock = off ? this._offReason(d, key) : this._lock(d, key);
-    const row = this._row(label, { help, lock }, ctl, this._deviceIcon(d, key));
+    const status = key === "reset_ignored" && typeof v.value === "number" ? (v.value ? `${v.value} ignoriert` : "nichts ignoriert") : null;
+    const row = this._row(label, { help, lock, status }, ctl, this._deviceIcon(d, key));
     if (key === "home_on_wake" && v.value && !lock) return this._el("div", {}, row, this._homeView(d));
     // HP-042: nur bei „Automatisch“ die Quelle (Sonnenstand oder Uhrzeit); Hell/Dunkel fest ohne weitere Optionen
     if (key === "theme_mode" && !off && v.value === "auto") return this._el("div", {}, row, this._autoMode(d));

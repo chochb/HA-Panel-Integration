@@ -33,14 +33,47 @@ class ResetIgnoredButton(DisplayEntity, ButtonEntity):
         super().__init__(hub, dev_id, "reset_ignored")
 
     async def async_press(self) -> None:
-        from .checker import get_checker  # noqa: PLC0415 - vermeidet Importzyklus
-
         url = self.dev.get("target")
         if not url:
-            return
-        checker = get_checker(self.hass)
-        await checker.async_load()
-        await checker.async_set_ignored(url, sorted(checker.ignored.get(url, set())), False)
+            raise HomeAssistantError("Kein Dashboard zugewiesen")
+        if not await async_reset_ignored(self.hass, url):
+            raise HomeAssistantError("Für dieses Dashboard ist nichts ignoriert")
+
+
+def ignored_count(hass: HomeAssistant, url: str | None) -> int:
+    """Ignorierte Befunde des Dashboards plus in HA unter Reparaturen ignorierte Meldungen dazu (ab 0.60.0b6)."""
+    from homeassistant.helpers import issue_registry as ir  # noqa: PLC0415
+
+    from .checker import get_checker  # noqa: PLC0415 - vermeidet Importzyklus
+
+    if not url:
+        return 0
+    n = len(get_checker(hass).ignored.get(url, ()))
+    for (domain, issue_id), issue in ir.async_get(hass).issues.items():
+        if domain == DOMAIN and issue_id.startswith(f"dashboard_{url}_") and issue.dismissed_version:
+            n += 1
+    return n
+
+
+async def async_reset_ignored(hass: HomeAssistant, url: str) -> int:
+    """Ignorierte Befunde wieder melden und in HA ignorierte Reparaturen wieder zeigen; Anzahl zurückgesetzt."""
+    from homeassistant.helpers import issue_registry as ir  # noqa: PLC0415
+
+    from .checker import get_checker  # noqa: PLC0415
+
+    checker = get_checker(hass)
+    await checker.async_load()
+    reg = ir.async_get(hass)
+    n = 0
+    for (domain, issue_id), issue in list(reg.issues.items()):
+        if domain == DOMAIN and issue_id.startswith(f"dashboard_{url}_") and issue.dismissed_version:
+            reg.async_ignore(DOMAIN, issue_id, False)
+            n += 1
+    keys = sorted(checker.ignored.get(url, set()))
+    n += len(keys)
+    # auch ohne Einträge neu prüfen, damit Sensor und Reparaturen aktuell sind
+    await checker.async_set_ignored(url, keys, False)
+    return n
 
 
 class RestartButton(DisplayEntity, ButtonEntity):
