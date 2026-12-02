@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.61.0b7 (beta)
+
+- Pixabay weather photos match better: separate searches for night, and results are filtered by their tags (weather
+  and time of day must fit; no people, space, aurora or storm photos unless it storms).
+
 ## 0.61.0b6 (beta)
 
 - Repairs: badge options the app marks as without effect are reported as such instead of "unknown"; button-card
