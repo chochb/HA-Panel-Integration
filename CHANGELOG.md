@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.60.0b4 (beta)
+
+### Sidebar: thermostat section
+- Own section *Thermostat* (`#thermostat`) with the cards *Thermostat* (relay, sensor, away, switching threshold),
+  *Temperatures* (presets, default outside blocks), *Schedule* (always open) and *Copy to other displays*.
+- *Save* / *Discard* sit in a bar at the bottom while thermostat changes are unsaved, as in HA editors.
+- *Functions* keeps voice assistant and hardware.
+
 ## 0.60.0b3 (beta)
 
 ### Sidebar: consistent controls

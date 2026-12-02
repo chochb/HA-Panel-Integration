@@ -52,7 +52,7 @@ const ROWS = {
   adb: ["adb (Netzwerk)", "Fernwartung. Installation und Update schalten es kurz selbst ein."],
 };
 // ab 0.60.0: Bereiche als zweite Reiterzeile (URL-Anker #<bereich>, zuletzt gewählter je Browser gemerkt)
-const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["saver", "Schoner"], ["look", "Darstellung"], ["features", "Funktionen"], ["system", "System"]];
+const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["saver", "Schoner"], ["thermostat", "Thermostat"], ["look", "Darstellung"], ["features", "Funktionen"], ["system", "System"]];
 const DIAGNOSE = [["connected", "Verbunden"], ["ram", "RAM"], ["app_ram", "App-Speicher"], ["app_cpu", "App-CPU"], ["loadavg", "Systemlast"]];
 const LABEL = Object.fromEntries(Object.entries(ROWS).map(([k, [l]]) => [k, l]));
 const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
@@ -225,6 +225,11 @@ const css = `
   .fold h3 { font-size: 14px; font-weight: 500; color: var(--secondary-text-color); }
   .fold .muted { font-size: 13px; }
   .card-header.fold { border-top: 0; margin: 0; }
+  .savebar { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+             padding: 8px 16px; background: var(--ha-card-background, var(--card-background-color, #fff)); border-top: 1px solid var(--divider-color);
+             box-shadow: 0 -2px 8px rgba(0, 0, 0, .12); }
+  .savebar .msg { flex: 1; font-size: 14px; color: var(--secondary-text-color); }
+  .savebar button.t { min-width: 112px; }
   .sub { margin: 0 0 4px 8px; padding-left: 12px; border-left: 2px solid var(--divider-color); }
   details.multi summary { height: 40px; box-sizing: border-box; display: flex; align-items: center; padding: 0 32px 0 12px; border: 0;
     border-bottom: 1px solid var(--mdc-text-field-idle-line-color, var(--secondary-text-color)); border-radius: 4px 4px 0 0;
@@ -612,9 +617,10 @@ class HaPanelPanel extends HTMLElement {
       onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); this._go(k); } } }, l))));
     const [left, right] = {
       overview: () => this._areaOverview(d), screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
-      look: () => this._areaLook(d), features: () => this._areaFeatures(d), system: () => this._areaSystem(d),
+      thermostat: () => this._thermostat(d), look: () => this._areaLook(d), features: () => this._areaFeatures(d), system: () => this._areaSystem(d),
     }[area]();
     w.append(this._el("div", { class: "col" }, ...left.filter(Boolean)), this._el("div", { class: "col" }, ...right.filter(Boolean)));
+    if (area === "thermostat") { const bar = this._saveBar(d); if (bar) { r.append(bar); w.style.paddingBottom = "72px"; } }
     if (!this._focusOut) {
       this._focusOut = true;
       this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
@@ -731,7 +737,8 @@ class HaPanelPanel extends HTMLElement {
         .filter(Boolean).join(" · "),
       saver: sv.enabled ? ({ clock: "Uhr und Infos", photos: "Fotos mit Uhr", dashboard: "Dashboard-Seite" }[sv.content] || sv.content) : "aus",
       look: [this._txt(d, "dashboard"), this._txt(d, "theme")].filter(Boolean).join(" · "),
-      features: [`Thermostat ${on(d.thermostat?.enabled)}`, `Sprache ${on(d.voice?.enabled)}`, `Live-Badges ${on(d.badges?.enabled !== false)}`].join(" · "),
+      thermostat: d.thermostat?.enabled ? [d.thermo_state?.current != null ? `${d.thermo_state.current} °C` : null, d.thermo_state?.target != null ? `Soll ${d.thermo_state.target} °C` : null].filter(Boolean).join(" · ") || "an" : "aus",
+      features: [`Sprache ${on(d.voice?.enabled)}`, `Bluetooth-Proxy ${this._txt(d, "bt_proxy") || "–"}`].join(" · "),
       system: [`Kanal ${CHANNEL_LABEL[d.settings?.update_channel?.value] || "–"}`, `adb ${this._txt(d, "adb") || "–"}`].join(" · "),
     };
     const nav = this._card("Bereiche", null, ...AREAS.slice(1).map(([k, l]) => this._el("div", { class: "row nav", role: "button", tabindex: "0",
@@ -774,7 +781,7 @@ class HaPanelPanel extends HTMLElement {
     return [[dash], [this._liveBadges(d)]];
   }
 
-  _areaFeatures(d) { return [[this._thermostat(d)], [this._voice(d), this._features(d)]]; }
+  _areaFeatures(d) { return [[this._voice(d)], [this._features(d)]]; }
 
   _areaSystem(d) {
     const upd = this._box("Updates", null, [this._r(d, "app_update"), this._r(d, "update_channel"),
@@ -972,10 +979,11 @@ class HaPanelPanel extends HTMLElement {
   _thermostat(d) {
     const t = this._draft;
     const set = (k, v) => { t[k] = v; this._dirty = true; this._render(); };
+    // ab 0.60.0: eigener Bereich mit vier Karten; Speichern/Verwerfen in der Leiste unten (_saveBar), solange etwas geändert ist
     const card = this._card("Thermostat", { help: "Regelt auf dem Display, auch ohne HA. Einschalten: Relais und Sensor wählen, dann Speichern. Ausschalten gilt sofort." });
     const c = card.content;
     this._headToggle(card, !!t.enabled, (on) => { t.enabled = on; if (on) { this._dirty = true; this._render(); } else this._saveThermostat(d); });
-    if (!t.enabled) return card;
+    if (!t.enabled) return [[card], []];
     if (!d.thermostat.enabled) c.append(this._el("div", { class: "guide" }, this._guide(d)));
     const st = d.thermo_state;
     if (st) c.append(this._el("div", { class: "state" },
@@ -1001,30 +1009,35 @@ class HaPanelPanel extends HTMLElement {
     c.append(this._sensorPicker(d, t.sensor, (v) => set("sensor", v)));
     c.append(this._row("Schaltschwelle ±", "Abstand zur Soll-Temperatur, ab dem das Relais schaltet; größer = seltener schalten",
       this._num(t.hysteresis, { step: 0.1, min: 0.1, max: 2, unit: "°C" }, (x) => set("hysteresis", x))));
-    c.append(this._el("h3", {}, "Voreinstellungen"));
-    for (const [k, l] of TEMPS) c.append(this._row(l, null, this._num(t.presets[k], { step: 0.5, min: t.min_temp, max: t.max_temp, unit: "°C" },
-      (x) => { t.presets[k] = x; this._dirty = true; })));
-    c.append(this._row("Außerhalb der Zeitplan-Blöcke", null, this._select(t.default, PRESETS, (v) => set("default", v))));
-    c.append(this._row("Ohne HA eigenständig", "Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite (ab App 2.03)",
-      this._toggle(t.offline_front, (on) => set("offline_front", on))));
-    c.append(this._fold("schedule", "Zeitplan", t.schedule_source === "helper" ? "Zeitplan-Helfer" : null));
-    if (this._open.has("schedule")) {
-    c.append(this._row("Quelle", null,
+    c.append(this._adv("thermo-main", [this._row("Ohne HA eigenständig", "Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite",
+      this._toggle(t.offline_front, (on) => set("offline_front", on)))]));
+    const temps = this._card("Temperaturen", { help: "Voreinstellungen, die der Zeitplan und „Abwesend“ verwenden" });
+    for (const [k, l] of TEMPS) temps.content.append(this._row(l, null, this._num(t.presets[k], { step: 0.5, min: t.min_temp, max: t.max_temp, unit: "°C" },
+      (x) => { t.presets[k] = x; const first = !this._dirty; this._dirty = true; if (first) this._render(); })));
+    temps.content.append(this._row("Außerhalb der Zeitplan-Blöcke", null, this._select(t.default, PRESETS, (v) => set("default", v))));
+    const sched = this._card("Zeitplan", null);
+    const sc = sched.content;
+    sc.append(this._row("Quelle", null,
       this._select(t.schedule_source, [["own", "In HA Panel pflegen"], ["helper", "Zeitplan-Helfer (nur lesen)"]], (v) => set("schedule_source", v))));
     if (t.schedule_source === "helper") {
-      c.append(this._row("Zeitplan-Helfer", "Blöcke des Helfers mit Zusatzdaten „preset: comfort|eco|sleep“ (ohne Angabe: Komfort). Bearbeiten im Helfer; am Display nur Anzeige.",
+      sc.append(this._row("Zeitplan-Helfer", "Blöcke des Helfers mit Zusatzdaten „preset: comfort|eco|sleep“ (ohne Angabe: Komfort). Bearbeiten im Helfer; am Display nur Anzeige.",
         this._select(t.helper, [["", "– bitte wählen –"], ...this._data.helpers.map((h) => [h.entity_id, h.name])], (v) => set("helper", v))));
     } else {
-      c.append(this._schedule(t));
+      sc.append(this._schedule(t));
     }
-    }
-    c.append(this._fold("copy", "Auf andere Displays übernehmen"));
-    if (this._open.has("copy")) c.append(this._copyTo(d, t));
-    c.append(this._el("div", { class: "actions" },
-      this._el("button", { class: "b", onclick: () => this._saveThermostat(d) }, "Speichern"),
-      this._el("button", { class: "t", onclick: () => { this._resetDraft(); this._dirty = false; this._msg = ""; this._render(); } }, "Verwerfen"),
-      this._el("span", { class: this._msg.startsWith("Fehler") ? "err" : "ok" }, this._msg)));
-    return card;
+    const copy = this._others(d).length ? this._card("Auf andere Displays übernehmen", null, this._copyTo(d, t)) : null;
+    return [[card, temps], [sched, copy]];
+  }
+
+  _others(d) { return (this._data?.displays || []).filter((x) => x.id !== d.id); }
+
+  // ab 0.60.0: Leiste unten wie in HA-Editoren, solange der Thermostat-Entwurf ungespeichert ist (oder eine Meldung zeigt)
+  _saveBar(d) {
+    if (!this._dirty && !this._msg) return null;
+    return this._el("div", { class: "savebar" },
+      this._el("span", { class: `msg ${this._msg.startsWith("Fehler") ? "err" : this._dirty ? "" : "ok"}` }, this._dirty ? "Ungespeicherte Änderungen am Thermostat" : this._msg),
+      this._dirty ? this._el("button", { class: "t", onclick: () => { this._resetDraft(); this._dirty = false; this._msg = ""; this._render(); } }, "Verwerfen") : null,
+      this._dirty ? this._el("button", { class: "b", onclick: () => this._saveThermostat(d) }, "Speichern") : null);
   }
 
   // Auswahl wie in HA: Suche über Name, Bereich, Gerät, entity_id, MAC; Einträge dreizeilig
