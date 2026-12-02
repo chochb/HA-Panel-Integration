@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.60.0
+
+Sidebar redesign, stable release of 0.60.0b2–b8:
+- Section tabs (Overview, Screen, Screensaver, Thermostat, Appearance, Functions, System), *Advanced* per card, uniform controls.
+- Thermostat in its own section with a save bar.
+- Status pills above every section with *Open device*.
+- Help overlays with diagrams, effect hints per card, view options (help icons, entity switches).
+- Entity pickers and live-badge page selection as overlays.
+- *Reset ignored findings* only when something is ignored; also restores repairs ignored in HA.
+
 ## 0.60.0b8 (beta)
 
 - Fix: overlay background was transparent in b7 (invalid CSS); now solid base plus theme colour.
