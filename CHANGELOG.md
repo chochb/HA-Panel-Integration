@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.60.0b6 (beta)
+
+- *Reset ignored findings* also shows repairs again that were ignored in HA under *Repairs*.
+- The sidebar shows the button only when something is ignored for the display's dashboard, with the count.
+
 ## 0.60.0b5 (beta)
 
 ### Sidebar: help, effects and pickers (HP-111)
