@@ -2,6 +2,19 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.60.0b5 (beta)
+
+### Sidebar: help, effects and pickers (HP-111)
+- Status pills are back above every section (connection, versions, memory, CPU, findings); *Open device* jumps to the HA device page.
+- *?* in the header opens a help overlay: page overview with a diagram, section list and view options
+  (*Help at the settings* on/off, *Entity switches* on/off), link to the wiki.
+- Tapping a card's info icon opens a large help overlay with diagrams (timeline, wake sources, brightness curve,
+  thermostat hysteresis, schedule, badge position).
+- Cards show what the current settings do (screen timing, wake, brightness, saver, thermostat, live badges).
+- Entity selection (saver weather, info entities, media players) is a button opening an overlay with search.
+- Live badges: *Show on* opens a small overlay instead of expanding the card; *Sort in* has a help text.
+- Overview: the *Status* card is reduced to *Update* (the rest is in the pills).
+
 ## 0.60.0b4 (beta)
 
 ### Sidebar: thermostat section
