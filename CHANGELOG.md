@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.60.0b8 (beta)
+
+- Fix: overlay background was transparent in b7 (invalid CSS); now solid base plus theme colour.
+
 ## 0.60.0b7 (beta)
 
 - Overlays stay opaque with translucent themes (theme colour over a solid light/dark base, blurred backdrop).

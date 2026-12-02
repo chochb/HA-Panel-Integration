@@ -187,7 +187,8 @@ const css = `
   button.help { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; }
   .modalbg { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
   /* deckend auch bei durchscheinenden Themes: Theme-Farbe über festem Grund (hell/dunkel je HA-Modus) */
-  .modal { --mbase: #fff; background: linear-gradient(var(--ha-dialog-surface-background, var(--mdc-theme-surface, var(--primary-background-color, #fff))) 0 0 / 100% 100%), var(--mbase); color: var(--primary-text-color); border-radius: 12px;
+  .modal { --mbase: #fff; --msurf: var(--ha-dialog-surface-background, var(--mdc-theme-surface, var(--primary-background-color, #fff)));
+           background-color: var(--mbase); background-image: linear-gradient(var(--msurf), var(--msurf)); color: var(--primary-text-color); border-radius: 12px;
            width: min(420px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(0,0,0,.3); }
   .modal:focus { outline: none; } .modal.dark { --mbase: #1c1c1c; }
   .modal.wide { width: min(720px, 100%); }
