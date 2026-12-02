@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.61.0b4 (beta)
+
+Needs app **2.29b4** for Pexels photos.
+- Screensaver weather photos can come from Pexels (screensaver › Photos › advanced › Photo source). Enter your own
+  free Pexels API key; it is checked on saving, kept in HA and only used by the integration. Results are cached for
+  12 h per search; without a valid key the HA Panel photos are used. The photographer is credited in the caption.
+
 ## 0.61.0b3 (beta)
 
 - Gestures: script and entity are picked with the HA entity picker inside the editor; picking no longer closes the

@@ -29,3 +29,12 @@ def test_layout_options() -> None:
     assert cfg["entity_content"] == ["icon", "state"]
     assert cfg["media_content"] == ["title", "artist"]
     assert saver.default_slot("photos") == "bl" and saver.default_slot("clock") == "c"
+
+
+def test_weather_source_and_pexels_query():
+    from custom_components.hapanel import pexels, saver
+    assert saver.normalize({"weather_source": "pexels"})["weather_source"] == "pexels"
+    assert saver.normalize({"weather_source": "x"})["weather_source"] == "repo"
+    assert pexels.query("rainy", "night") == "rain landscape night"
+    assert pexels.query("clear-night", "night") == "starry night sky landscape"
+    assert pexels.query("unknown", "day") == "weather sky landscape"

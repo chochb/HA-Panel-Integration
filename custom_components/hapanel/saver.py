@@ -34,6 +34,7 @@ DEFAULTS: dict[str, Any] = {
     "weather_style": "photo_fx",  # ab 0.58.0 (HP-102): photo | photo_fx (Foto + bewegtes Wetter) | animated (gezeichnet)
     "photo_change": "interval",   # ab 0.58.0b5: interval | weather (nur bei Wetter-/Tageszeitwechsel) | off
     "photo_transition": "fade",   # ab 0.58.0b5: fade | kenburns (überblenden + langsamer Zoom) | cut
+    "weather_source": "repo",     # ab 0.61.0b4: repo (HA-Panel-Fotos) | pexels (Schlüssel in der Integration)
     "transition_ms": 1500,        # Dauer des Übergangs
     # ab 0.61.0 (HP-110): Lage und Größe je Inhalt (Raster 3×3; gleiche Stelle = untereinander, nie überlappend),
     # Uhr-Optionen wie die HA-Uhrkarte, Inhalte der Info-Entitäten wie die Kachelkarte
@@ -102,6 +103,7 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["weather_style"] = ws if ws in WEATHER_STYLES else DEFAULTS["weather_style"]
     pc = cfg.get("photo_change")
     out["photo_change"] = pc if pc in PHOTO_CHANGES else DEFAULTS["photo_change"]
+    out["weather_source"] = "pexels" if cfg.get("weather_source") == "pexels" else "repo"
     pt = cfg.get("photo_transition")
     out["photo_transition"] = pt if pt in PHOTO_TRANSITIONS else DEFAULTS["photo_transition"]
     out["transition_ms"] = max(200, min(5000, int(cfg.get("transition_ms") or DEFAULTS["transition_ms"])))
