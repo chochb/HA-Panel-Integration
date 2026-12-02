@@ -2,6 +2,17 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.60.0b3 (beta)
+
+### Sidebar: consistent controls
+- Every value sits right-aligned in the same width: selects, entity pickers, page list, numbers (unit inside the
+  field, also thermostat presets and voice sensitivity).
+- Every action is an outlined button of the same width (*Install*, *Run*, *Open*, *Remove* …); red = cannot be
+  undone. Only card footers (thermostat *Save*) use a filled button.
+- The *entity* symbol is a round icon in its own column; cards that use it keep that column free in every row.
+- Sub-options (start page, light/dark source) are indented rows instead of grey boxes; *Schedule*, *Copy to other
+  displays* and *Advanced* use the same fold style.
+
 ## 0.60.0b2 (beta)
 
 ### Sidebar settings page

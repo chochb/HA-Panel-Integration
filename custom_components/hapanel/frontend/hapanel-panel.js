@@ -205,6 +205,32 @@ const css = `
          color: var(--secondary-text-color); height: 24px; padding: 0 8px; white-space: nowrap; }
   .eye.on { color: var(--primary-color); border-color: var(--primary-color); }
   .unit { color: var(--secondary-text-color); font-size: 14px; }
+  /* ab 0.60.0: einheitliche Bedienelemente. Jeder Wert steht rechts in gleicher Breite (--ctl): Auswahl, Entität, Zahl
+     (Einheit im Feld), Mehrfachauswahl, Text. Jede Aktion ist ein umrandeter Knopf derselben Breite; rot = nicht umkehrbar.
+     Schalter bleiben rechtsbündig. Das Entitäts-Symbol hat eine feste Spalte, die Karten mit Symbol für jede Zeile freihalten. */
+  :host { --ctl: 200px; }
+  .row > select, .row > ha-entity-picker, .row > details.multi, .row > .num, .row > input[type=text], .row > input[type=url],
+  .row > button.t, .row > button.b, .row > .ctl { flex: 0 0 var(--ctl); width: var(--ctl); max-width: 100%; box-sizing: border-box; }
+  .num { position: relative; display: inline-flex; }
+  .num input { width: 100% !important; padding-right: 44px; }
+  .num .unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 13px; }
+  button.t { border: 1px solid var(--divider-color); padding: 0 16px; }
+  button.t:disabled { opacity: .5; cursor: default; }
+  button.t.danger { border-color: var(--error-color, #db4437); }
+  .row > button.b { height: 36px; }
+  .eye { width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .card-content:has(.eye) .row:not(:has(.eye)):not(.nav) { padding-right: 44px; }
+  /* Klappbereiche (Zeitplan, Übernehmen, Erweitert) gleich: Trennlinie, kleine graue Überschrift, Pfeil rechts */
+  .fold { border-top: 1px solid var(--divider-color); margin: 8px -16px 0; padding: 0 16px; min-height: 44px; }
+  .fold h3 { font-size: 14px; font-weight: 500; color: var(--secondary-text-color); }
+  .fold .muted { font-size: 13px; }
+  .card-header.fold { border-top: 0; margin: 0; }
+  .sub { margin: 0 0 4px 8px; padding-left: 12px; border-left: 2px solid var(--divider-color); }
+  details.multi summary { height: 40px; box-sizing: border-box; display: flex; align-items: center; padding: 0 32px 0 12px; border: 0;
+    border-bottom: 1px solid var(--mdc-text-field-idle-line-color, var(--secondary-text-color)); border-radius: 4px 4px 0 0;
+    background: var(--mdc-text-field-fill-color, var(--secondary-background-color, #f5f5f5)); font-size: 14px; }
+  details.multi { min-width: 0; max-width: none; }
+  @media (max-width: 600px) { :host { --ctl: 168px; } .row > label { flex-basis: 120px; } }
   /* ab 0.52.0: Info-Symbol, Schloss, Tooltip */
   .lt { display: inline-flex; align-items: center; gap: 4px; }
   .ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; flex: none;
@@ -306,7 +332,6 @@ class HaPanelPanel extends HTMLElement {
       p.disabled = !!disabled;
       p.allowCustomEntity = false;
       p.addEventListener("value-changed", (ev) => { const v = ev.detail?.value || ""; if (v !== (value || "")) onpick(v); });
-      p.style.minWidth = "240px"; p.style.flex = "1";
       return p;
     }
     const states = this._hass.states;
@@ -536,6 +561,12 @@ class HaPanelPanel extends HTMLElement {
     return d.online ? "Gerade nicht verfügbar." : "Nicht verfügbar: Display getrennt.";
   }
 
+  // ab 0.60.0: Zahlenfeld einheitlich (gleiche Breite wie Auswahlfelder, Einheit im Feld)
+  _num(value, { min, max, step, unit, disabled } = {}, onchange) {
+    return this._el("span", { class: "num" }, this._el("input", { type: "number", min, max, step, value: value ?? "", disabled: !!disabled,
+      onchange: (ev) => { if (ev.target.value !== "") onchange(Number(ev.target.value)); } }), unit ? this._el("span", { class: "unit" }, unit) : null);
+  }
+
   _select(value, options, onchange) {
     return this._el("select", { onchange: (ev) => onchange(ev.target.value) },
       options.map(([v, l]) => this._el("option", { value: v, selected: v === value }, l)));
@@ -716,9 +747,8 @@ class HaPanelPanel extends HTMLElement {
     const autoBr = this._val(d, "auto_brightness");
     const timing = this._box("Zeitablauf", "Ohne Berührung: erst Bildschirmschoner (falls an), dann Bildschirm aus (falls „Automatisch ausschalten“ an).", [
       this._row("Bildschirmschoner", { help: "Inhalt des Schoners unter „Schoner“" }, this._toggle(!!sv.enabled, (x) => saveSaver({ enabled: x }))),
-      sv.enabled ? this._row("Zeit bis Schoner", { help: "Zeit ohne Berührung bis zum Schoner" }, this._el("span", {},
-        this._el("input", { type: "number", min: 5, max: 3600, step: 5, value: sv.after, onchange: (ev) => saveSaver({ after: Number(ev.target.value) }) }),
-        this._el("span", { class: "unit" }, " s"))) : null,
+      sv.enabled ? this._row("Zeit bis Schoner", { help: "Zeit ohne Berührung bis zum Schoner" },
+        this._num(sv.after, { min: 5, max: 3600, step: 5, unit: "s" }, (x) => saveSaver({ after: x }))) : null,
       this._r(d, "auto_off"),
       autoOff === false ? null : this._r(d, "screen_saver_delay")]);
     const wake = this._box("Aufwecken", "Was den Bildschirm aus dem dunklen Zustand oder dem Schoner holt", [
@@ -770,9 +800,8 @@ class HaPanelPanel extends HTMLElement {
       ctl.disabled = off;
     } else if (dom === "number") {
       const a = st.attributes;
-      ctl = this._el("span", {}, this._el("input", { type: "number", min: a.min, max: a.max, step: a.step, value: off ? "" : st.state, disabled: off,
-        onchange: (ev) => this._svc("number", "set_value", id, { value: Number(ev.target.value) }) }),
-        a.unit_of_measurement ? this._el("span", { class: "unit" }, ` ${a.unit_of_measurement}`) : null);
+      ctl = this._num(off ? "" : st.state, { min: a.min, max: a.max, step: a.step, unit: a.unit_of_measurement, disabled: off },
+        (x) => this._svc("number", "set_value", id, { value: x }));
     } else if (dom === "button") {
       const danger = key === "reboot" || key === "restart_app";
       const armed = this._armed === id;
@@ -786,11 +815,11 @@ class HaPanelPanel extends HTMLElement {
       // ab 0.56.4: Fortschritt in % (Übertragung bis 90 %), Hinweis X2 langsamer
       const pct = typeof a.update_percentage === "number" ? a.update_percentage : null;
       if (st.state === "on" && d.model === "Pegasus") status += " · X2 installiert langsamer (2–5 min)";
-      ctl = st.state === "on" ? this._el("button", { class: "b", disabled: a.in_progress, onclick: () => this._svc("update", "install", id) },
+      ctl = st.state === "on" ? this._el("button", { class: "t", disabled: a.in_progress, onclick: () => this._svc("update", "install", id) },
         a.in_progress ? (pct === null ? "Wartet …" : `Wird installiert … ${pct} %`) : "Installieren") : null;
       if (a.in_progress && pct !== null) ctl = this._el("span", { style: "display:flex;align-items:center;gap:8px" },
         this._el("progress", { max: "100", value: String(pct), style: "width:90px" }), ctl);
-    } else ctl = this._el("span", {}, off ? "–" : this._fmt(st));
+    } else ctl = this._el("span", { class: "val" }, off ? "–" : this._fmt(st));
     const lock = off && dom !== "update" ? this._offReason(d, key) : this._lock(d, key);
     return this._row(label, { help, status, lock }, ctl);
   }
@@ -799,7 +828,7 @@ class HaPanelPanel extends HTMLElement {
   _autoMode(d) {
     const a = d.auto_mode || { source: "sun", dark: "21:00", light: "07:00" };
     const save = async (changes) => { if (await this._call({ type: "hapanel/config/auto_mode", device_id: d.id, changes })) this._render(); };
-    const box = this._el("div", { class: "guide" });
+    const box = this._el("div", { class: "sub" });
     box.append(this._row("Hell/Dunkel nach", null, this._select(a.source, AUTO_SOURCES, (v) => save({ source: v }))));
     if (a.source === "times") box.append(this._row("Dunkel ab", null, this._el("input", { type: "time", value: a.dark, onchange: (ev) => save({ dark: ev.target.value }) })),
       this._row("Hell ab", null, this._el("input", { type: "time", value: a.light, onchange: (ev) => save({ light: ev.target.value }) })));
@@ -815,8 +844,7 @@ class HaPanelPanel extends HTMLElement {
     const set = (value) => this._call({ type: "hapanel/config/setting", device_id: d.id, key, ...(value === undefined ? {} : { value }) });
     let ctl;
     if (v.domain === "switch" || v.domain === "light") ctl = this._toggle(v.value, (on) => set(on), off);
-    else if (v.domain === "number") ctl = this._el("span", {}, this._el("input", { type: "number", min: v.min, max: v.max, step: v.step,
-      value: v.value ?? "", disabled: off, onchange: (ev) => set(Number(ev.target.value)) }), v.unit ? this._el("span", { class: "unit" }, ` ${v.unit}`) : null);
+    else if (v.domain === "number") ctl = this._num(v.value, { min: v.min, max: v.max, step: v.step, unit: v.unit, disabled: off }, (x) => set(x));
     else if (v.domain === "select") {
       ctl = this._select(v.value, v.options.map((o) => [o, key === "theme_mode" ? MODE_LABEL[o] || o : key === "update_channel" ? CHANNEL_LABEL[o] || o : ["proximity_action", "notification_action"].includes(key) ? PROX_LABEL[o] || o : o]), (o) => set(o));
       ctl.disabled = off;
@@ -828,7 +856,7 @@ class HaPanelPanel extends HTMLElement {
         if (danger && !armed) { this._armed = key; this._render(); setTimeout(() => { if (this._armed === key) { this._armed = null; this._render(); } }, 4000); return; }
         this._armed = null; set();
       } }, armed ? "Wirklich?" : key === "reset_ignored" ? "Zurücksetzen" : "Ausführen");
-    } else ctl = this._el("span", {}, v.value == null ? "–" : String(v.value));
+    } else ctl = this._el("span", { class: "val" }, v.value == null ? "–" : String(v.value));
     const lock = off ? this._offReason(d, key) : this._lock(d, key);
     const row = this._row(label, { help, lock }, ctl, this._deviceIcon(d, key));
     if (key === "home_on_wake" && v.value && !lock) return this._el("div", {}, row, this._homeView(d));
@@ -843,7 +871,7 @@ class HaPanelPanel extends HTMLElement {
     const btn = this._el("button", { class: `eye${on ? " on" : ""}`, title: on ? "Auch im Gerät (Entität vorhanden) – antippen: nur hier" : "Nur hier (keine Entität) – antippen: auch im Gerät zeigen",
       onclick: () => this._call({ type: "hapanel/config/on_device", device_id: d.id, key, show: !on }) });
     if (customElements.get("ha-icon")) { const i = document.createElement("ha-icon"); i.icon = on ? "mdi:devices" : "mdi:monitor-off"; i.style.setProperty("--mdc-icon-size", "18px"); btn.append(i); }
-    else btn.append(on ? "im Gerät" : "nur hier");
+    else btn.append(on ? "◉" : "○");
     return btn;
   }
 
@@ -855,7 +883,7 @@ class HaPanelPanel extends HTMLElement {
     const opts = (views || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
     if (opts.length < 2) return null;
     const cur = v && opts.some(([p]) => p === v) ? v : opts[0][0];
-    return this._el("div", { class: "guide" }, this._row("Dashboard-Seiten", null,
+    return this._el("div", { class: "sub" }, this._row("Seite", { help: "Seite, auf die das Display zurückspringt" },
       this._select(cur, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p === opts[0][0] ? "" : p }))));
   }
 
@@ -967,23 +995,21 @@ class HaPanelPanel extends HTMLElement {
       this._toggle(st?.preset === "away", (on) => this._away(on, [d.id])),
       this._el("button", { class: "t", onclick: () => this._away(!this._allAway(), null) }, this._allAway() ? "Alle zurück auf Zeitplan" : "Alle Displays abwesend")));
     if (!d.relays) c.append(this._el("div", { class: "err" }, "Das Display meldet kein Relais."));
-    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Relais (Heizung)"),
+    c.append(this._row("Relais (Heizung)", null,
       this._select(String(t.relay), Array.from({ length: Math.max(d.relays, 1) }, (_, i) => [String(i), `Relais ${i + 1}`]), (v) => set("relay", Number(v)))));
     c.append(this._row("Temperatursensor", "Eingebauter Sensor des Displays oder BTHome-/SwitchBot-Gerät"));
     c.append(this._sensorPicker(d, t.sensor, (v) => set("sensor", v)));
-    c.append(this._row("Schaltschwelle ± °C", "Abstand zur Soll-Temperatur, ab dem das Relais schaltet; größer = seltener schalten",
-      this._el("input", { type: "number", step: "0.1", min: "0.1", max: "2", value: t.hysteresis, onchange: (ev) => set("hysteresis", Number(ev.target.value)) })));
+    c.append(this._row("Schaltschwelle ±", "Abstand zur Soll-Temperatur, ab dem das Relais schaltet; größer = seltener schalten",
+      this._num(t.hysteresis, { step: 0.1, min: 0.1, max: 2, unit: "°C" }, (x) => set("hysteresis", x))));
     c.append(this._el("h3", {}, "Voreinstellungen"));
-    c.append(this._el("div", { class: "row" }, TEMPS.map(([k, l]) => this._el("span", {}, `${l} `,
-      this._el("input", { type: "number", step: "0.5", min: t.min_temp, max: t.max_temp, value: t.presets[k],
-        onchange: (ev) => { t.presets[k] = Number(ev.target.value); this._dirty = true; } }), " °C"))));
-    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Außerhalb der Zeitplan-Blöcke"),
-      this._select(t.default, PRESETS, (v) => set("default", v))));
+    for (const [k, l] of TEMPS) c.append(this._row(l, null, this._num(t.presets[k], { step: 0.5, min: t.min_temp, max: t.max_temp, unit: "°C" },
+      (x) => { t.presets[k] = x; this._dirty = true; })));
+    c.append(this._row("Außerhalb der Zeitplan-Blöcke", null, this._select(t.default, PRESETS, (v) => set("default", v))));
     c.append(this._row("Ohne HA eigenständig", "Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite (ab App 2.03)",
       this._toggle(t.offline_front, (on) => set("offline_front", on))));
     c.append(this._fold("schedule", "Zeitplan", t.schedule_source === "helper" ? "Zeitplan-Helfer" : null));
     if (this._open.has("schedule")) {
-    c.append(this._el("div", { class: "row" }, this._el("label", {}, "Quelle"),
+    c.append(this._row("Quelle", null,
       this._select(t.schedule_source, [["own", "In HA Panel pflegen"], ["helper", "Zeitplan-Helfer (nur lesen)"]], (v) => set("schedule_source", v))));
     if (t.schedule_source === "helper") {
       c.append(this._row("Zeitplan-Helfer", "Blöcke des Helfers mit Zusatzdaten „preset: comfort|eco|sleep“ (ohne Angabe: Komfort). Bearbeiten im Helfer; am Display nur Anzeige.",
@@ -1196,8 +1222,7 @@ class HaPanelPanel extends HTMLElement {
     const states = this._hass?.states || {};
     const name = (id) => states[id]?.attributes?.friendly_name || id;
     const ids = (pred) => Object.keys(states).filter(pred).sort((a, b) => name(a).localeCompare(name(b)));
-    const num = (key, min, max, step, unit) => this._el("span", {}, this._el("input", { type: "number", min, max, step, value: v[key],
-      onchange: (ev) => save({ [key]: Number(ev.target.value) }) }), unit ? this._el("span", { class: "unit" }, ` ${unit}`) : null);
+    const num = (key, min, max, step, unit) => this._num(v[key], { min, max, step, unit }, (x) => save({ [key]: x }));
     const remove = (onclick) => this._el("button", { class: "t", onclick }, "Entfernen");
 
     // Inhalt
@@ -1356,9 +1381,8 @@ class HaPanelPanel extends HTMLElement {
     if (!v.enabled) return card;
     c.append(this._row("Aktivwort", { help: "Den Assistenten wählt die Entität „Assistent“ des Displays" }, this._select(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))));
     c.append(this._adv("features-voice", [
-      this._row(`Empfindlichkeit ${v.sensitivity ?? "–"} %`, { help: "Höher: erkennt leiser und weiter weg, aber öfter versehentlich" },
-        this._el("input", { type: "range", min: 0, max: 100, step: 5, value: v.sensitivity,
-          onchange: (ev) => save({ sensitivity: Number(ev.target.value) }) })),
+      this._row("Empfindlichkeit", { help: "Höher: erkennt leiser und weiter weg, aber öfter versehentlich" },
+        this._num(v.sensitivity, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ sensitivity: x }))),
       this._row("Ton beim Aktivwort", null, this._toggle(v.sound, (on) => save({ sound: on })))]));
     return card;
   }
