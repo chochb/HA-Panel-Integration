@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.61.0b6 (beta)
+
+- Repairs: badge options the app marks as without effect are reported as such instead of "unknown"; button-card
+  `protect` in actions and button-card `styles` objects are no longer reported (with app 2.29b6).
+
 ## 0.61.0b5 (beta)
 
 Needs app **2.29b5**.
