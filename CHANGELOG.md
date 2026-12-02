@@ -2,6 +2,30 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.61.0b2 (beta)
+
+Needs app **2.29b1** for the new features.
+
+### Gesture builder (HP-108)
+- New card *Gestures* under Features: create gestures and combinations step by step (tap, long press, swipe,
+  from an edge; 1–3 fingers; up to 12 steps) and assign an action: event only (entity *Gesture* for
+  automations), open entity (like notifications: its page if it is on the dashboard, otherwise a pop-up),
+  run a script, call a service with data, or an app function (screensaver, screen off, home, settings,
+  reconnect, restart).
+- Stored per display, sent to the app (`set_gestures`); changes made in the app come back
+  (`hapanel/device/gestures`). Card menu: reset and copy to other displays.
+
+### Screensaver layout (HP-110)
+- New card *Layout*: position (3×3 grid) and size for clock, date, weather, infos and playback, with a
+  schematic preview (tap an item, then its new place). Same position stacks; nothing overlaps.
+- Clock options like the HA clock card: time format; analog face, ticks, border, second hand motion.
+- Infos and playback (advanced): which parts to show (icon, name, state, last changed; title, artist,
+  album, app).
+
+### Dictation (HP-106)
+- WebSocket `hapanel/device/dictate`: the display streams microphone audio, the preferred Assist pipeline
+  runs speech-to-text only and the text goes back as `dictate_event`.
+
 ## 0.61.0b1 (beta)
 
 ### Sidebar: card menu

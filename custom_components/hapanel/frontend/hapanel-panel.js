@@ -56,7 +56,7 @@ const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["saver", "
 // Karten mit ausführlicher Hilfe (Overlay, _cardHelp)
 // ab 0.61.0: Kartenmenü ⋮ (Standard / Übernehmen); Titel → Karte im Backend (cards.py)
 const CARD_MENU = { "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light", "Bildschirmschoner": "saver", "Fotos": "photos",
-  "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice" };
+  "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice", "Anordnung": "layout", "Gesten": "gestures" };
 const HELP_CARDS = new Set(["Zeitablauf", "Aufwecken", "Helligkeit", "Bildschirmschoner", "Thermostat", "Temperaturen", "Zeitplan", "Live-Badges", "Sprachassistent", "Hardware"]);
 const AREA_HELP = {
   overview: "Zustand, Update, Display jetzt ein/aus, Neustarts und eine Kurzfassung aller Bereiche",
@@ -67,6 +67,12 @@ const AREA_HELP = {
   features: "Sprachassistent und Hardware (Relais, Sensoren, Bluetooth-Proxy)",
   system: "Updates, Diagnose, Fernwartung, Deinstallieren",
 };
+// ab 0.61.0 (HP-108): Gesten-Builder – Grundgesten (wie App-Token ohne Fingerzahl) und Aktionen
+const G_BASE = [["tap", "Tippen"], ["long", "Lang drücken"], ["left", "Wischen ←"], ["right", "Wischen →"], ["up", "Wischen ↑"], ["down", "Wischen ↓"],
+  ["fromleft", "Vom linken Rand"], ["fromright", "Vom rechten Rand"], ["fromtop", "Vom oberen Rand"], ["frombottom", "Vom unteren Rand"]];
+const G_ACTIONS = [["ha", "Nur Ereignis an HA (Automation)"], ["entity", "Entität öffnen"], ["script", "Skript ausführen"], ["service", "Dienst ausführen"],
+  ["saver", "App: Bildschirmschoner"], ["screen_off", "App: Bildschirm aus"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"],
+  ["reconnect", "App: Neu verbinden"], ["restart", "App: Neu starten"]];
 const DIAGNOSE = [["connected", "Verbunden"], ["ram", "RAM"], ["app_ram", "App-Speicher"], ["app_cpu", "App-CPU"], ["loadavg", "Systemlast"]];
 const LABEL = Object.fromEntries(Object.entries(ROWS).map(([k, [l]]) => [k, l]));
 const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
@@ -271,6 +277,19 @@ const css = `
   .num .unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 13px; }
   button.t { border: 1px solid var(--divider-color); padding: 0 16px; }
   button.t:disabled { opacity: .5; cursor: default; }
+  button.t.primary { background: var(--primary-color); color: var(--text-primary-color, #fff); border-color: var(--primary-color); }
+  .spv { display: flex; flex-direction: column; aspect-ratio: 16 / 10; border: 1px solid var(--divider-color); border-radius: 8px; padding: 6px; margin: 8px 0 12px; background: var(--secondary-background-color); gap: 4px; box-sizing: border-box; }
+  .spv.photo { background: linear-gradient(135deg, #4a6a8a, #2a3a4a); color: #fff; }
+  .spr { display: flex; gap: 4px; min-height: 0; overflow: hidden; }
+  .spc { display: flex; flex-direction: column; gap: 3px; min-width: 0; overflow: hidden; border-radius: 4px; }
+  .spc.drop { outline: 1px dashed var(--primary-color); min-height: 24px; cursor: pointer; }
+  .spc.vt { justify-content: flex-start; } .spc.vm { justify-content: center; } .spc.vb { justify-content: flex-end; }
+  .spc.hl { align-items: flex-start; } .spc.hc { align-items: center; } .spc.hr { align-items: flex-end; }
+  .spe { border: 1px solid currentColor; border-radius: 10px; padding: 2px 8px; font-size: 12px; white-space: nowrap; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .spe.zs { font-size: 10px; } .spe.zl { font-size: 15px; font-weight: 500; }
+  .spe.sel { background: var(--primary-color); color: var(--text-primary-color, #fff); border-color: var(--primary-color); }
+  .gseq { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; min-height: 32px; align-items: center; }
+  .gchip { border: 1px solid var(--divider-color); border-radius: 16px; padding: 4px 10px; font-size: 13px; }
   button.t.danger { border-color: var(--error-color, #db4437); }
   .row > button.b { height: 36px; }
   .eye { width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
@@ -1145,7 +1164,7 @@ class HaPanelPanel extends HTMLElement {
     return [[dash], [this._liveBadges(d)]];
   }
 
-  _areaFeatures(d) { return [[this._voice(d)], [this._features(d)]]; }
+  _areaFeatures(d) { return [[this._voice(d), this._gestures(d)], [this._features(d)]]; }
 
   _areaSystem(d) {
     const upd = this._box("Updates", null, [this._r(d, "app_update"), this._r(d, "update_channel"),
@@ -1668,6 +1687,14 @@ class HaPanelPanel extends HTMLElement {
         this._entityBtn(v.weather, { domains: ["weather"], label: "Wetter wählen", clear: "Ohne Wetter" }, (x) => save({ weather: x }))));
       mainAdv.push(this._row("Sekunden", null, this._toggle(v.seconds, (on) => save({ seconds: on }))));
       mainAdv.push(this._row("Datum", null, this._toggle(v.date, (on) => save({ date: on }))));
+      // ab 0.61.0 (HP-110): Optionen wie die HA-Uhrkarte
+      if (v.clock !== "analog") mainAdv.push(this._row("Zeitformat", null, this._select(v.time_format || "language", [["language", "Wie Sprache"], ["24", "24 Stunden"], ["12", "12 Stunden"]], (x) => save({ time_format: x }))));
+      else {
+        mainAdv.push(this._row("Zifferblatt", null, this._select(v.face_style || "numbers_upright", [["markers", "Striche"], ["numbers_upright", "Zahlen"], ["roman", "Römische Zahlen"]], (x) => save({ face_style: x }))));
+        mainAdv.push(this._row("Markierungen", null, this._select(v.ticks || "minute", [["none", "Keine"], ["quarter", "Viertelstunden"], ["hour", "Stunden"], ["minute", "Minuten"]], (x) => save({ ticks: x }))));
+        mainAdv.push(this._row("Rand", null, this._toggle(v.border !== false, (on) => save({ border: on }))));
+        if (v.seconds) mainAdv.push(this._row("Sekundenzeiger", null, this._select(v.seconds_motion || "continuous", [["continuous", "Gleitend"], ["tick", "Springend"]], (x) => save({ seconds_motion: x }))));
+      }
     }
     mainAdv.push(this._row("Helligkeit im Schoner", { help: "0 = wie im Dashboard" }, num("dim", 0, 100, 5, "%")));
     const content = this._box("Bildschirmschoner", "Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Wann er kommt: Bildschirm › Zeitablauf.",
@@ -1725,9 +1752,58 @@ class HaPanelPanel extends HTMLElement {
         rows.push(this._row("Mediaplayer hinzufügen", null, this._entityBtn("", { domains: ["media_player"], filter: (e) => !media.includes(e), label: "Mediaplayer hinzufügen" },
           (x) => { if (x) save({ media: [...media, x] }); })));
       }
-      infos = this._box("Infos und Wiedergabe", null, rows, ["saver-infos", [this._row("Cover anzeigen", null, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on })))]]);
+      const flags = (key, def, item) => (v[key] || def).includes(item);
+      const flip = (key, def, item, on, order) => save({ [key]: order.filter((x) => x === item ? on : (v[key] || def).includes(x)) });
+      const EC = ["icon", "name", "state", "last_changed"];
+      const MC = ["title", "artist", "album", "app"];
+      const ecRows = [["icon", "Symbol"], ["name", "Name"], ["state", "Zustand"], ["last_changed", "Zuletzt geändert"]].map(([k, l]) =>
+        this._row(`Info: ${l}`, null, this._toggle(flags("entity_content", ["name", "state"], k), (on) => flip("entity_content", ["name", "state"], k, on, EC))));
+      const mcRows = [["title", "Titel"], ["artist", "Künstler"], ["album", "Album"], ["app", "App / Quelle"]].map(([k, l]) =>
+        this._row(`Wiedergabe: ${l}`, null, this._toggle(flags("media_content", ["title", "artist"], k), (on) => flip("media_content", ["title", "artist"], k, on, MC))));
+      infos = this._box("Infos und Wiedergabe", null, rows, ["saver-infos", [...ecRows, this._row("Cover anzeigen", null, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))), ...mcRows]]);
     }
-    return [[content, photos], [infos]];
+    return [[content, photos], [infos, v.content !== "dashboard" ? this._saverLayout(d, v, save) : null]];
+  }
+
+  // --- Anordnung der Schoner-Inhalte (ab 0.61.0, HP-110): Raster 3×3 mit Vorschau ---
+  _saverLayout(d, v, save) {
+    const SLOT = [["tl", "Oben links"], ["tc", "Oben Mitte"], ["tr", "Oben rechts"], ["ml", "Mitte links"], ["c", "Mitte"], ["mr", "Mitte rechts"],
+      ["bl", "Unten links"], ["bc", "Unten Mitte"], ["br", "Unten rechts"]];
+    const SIZE = [["s", "Klein"], ["m", "Mittel"], ["l", "Groß"]];
+    const def = v.content === "photos" ? "bl" : "c";
+    const els = [["clock", "Uhr", true], ["date", "Datum", v.date !== false], ["weather", "Wetter", !!v.weather],
+      ["entities", "Info-Entitäten", (v.entities || []).length > 0], ["media", "Wiedergabe", (v.media || []).length > 0]].filter((x) => x[2]);
+    const posOf = (e) => (v.positions || {})[e] || def;
+    const sizeOf = (e) => (v.sizes || {})[e] || "m";
+    const setPos = (e, x) => save({ positions: { ...(v.positions || {}), [e]: x } });
+    // Vorschau: wie die App – leere Zeilen/Spalten geben Platz ab, belegte Mitte teilt gleich mit den Nachbarn
+    const used = (k) => els.some(([e]) => posOf(e) === k);
+    const key = (r, c) => (r === "m" && c === "c" ? "c" : `${r}${c}`);
+    const rowsU = ["t", "m", "b"].map((r) => ["l", "c", "r"].some((c) => used(key(r, c))));
+    const evenR = rowsU[1] && (rowsU[0] || rowsU[2]);
+    const prev = this._el("div", { class: `spv${v.content === "photos" ? " photo" : ""}` });
+    ["t", "m", "b"].forEach((r, ri) => {
+      const colsU = ["l", "c", "r"].map((c) => used(key(r, c)));
+      const evenC = colsU[1] && (colsU[0] || colsU[2]);
+      const row = this._el("div", { class: "spr", style: `flex:${evenR || rowsU[ri] ? 1 : 0}` });
+      ["l", "c", "r"].forEach((c, ci) => {
+        const k = key(r, c);
+        const here = els.filter(([e]) => posOf(e) === k);
+        const cell = this._el("div", { class: `spc v${r} h${c}${this._spSel ? " drop" : ""}`, style: `flex:${evenC || colsU[ci] ? 1 : (this._spSel ? 0.35 : 0)}`,
+          title: SLOT.find(([x]) => x === k)[1],
+          onclick: () => { if (this._spSel) { const e = this._spSel; this._spSel = null; setPos(e, k); } } },
+        here.map(([e, l]) => this._el("span", { class: `spe z${sizeOf(e)}${this._spSel === e ? " sel" : ""}`,
+          onclick: (ev) => { ev.stopPropagation(); this._spSel = this._spSel === e ? null : e; this._render(); } }, l)));
+        row.append(cell);
+      });
+      prev.append(row);
+    });
+    const rows = [this._el("div", { class: "muted" }, this._spSel ? "Jetzt die neue Stelle in der Vorschau antippen." : "Inhalt antippen, dann die neue Stelle. Gleiche Stelle = untereinander; Inhalte überlappen nie, zu große werden verkleinert."), prev];
+    for (const [e, l] of els) rows.push(this._row(l, null, this._select(posOf(e), SLOT, (x) => setPos(e, x)),
+      this._select(sizeOf(e), SIZE, (x) => save({ sizes: { ...(v.sizes || {}), [e]: x } }))));
+    rows.push(this._el("div", { class: "row" }, this._el("span", { style: "flex:1" }),
+      this._el("button", { class: "t", onclick: () => save({ positions: {}, sizes: {} }) }, "Anordnung zurücksetzen")));
+    return this._box("Anordnung", "Wo und wie groß Uhr, Datum, Wetter, Infos und Wiedergabe im Schoner stehen. Die Vorschau zeigt die Aufteilung schematisch.", rows);
   }
 
   // --- Medienordner wählen (ab 0.56.0): Ordner in HA-Medien durchklicken, „Diesen Ordner nehmen“ ---
@@ -1807,6 +1883,96 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // --- Sprachassistent (HP-085) ---
+  // --- Gesten-Builder (ab 0.61.0, HP-108) ---
+  _gTok(t) {
+    const m = /^([a-z]+)([1-3])$/.exec(t || "");
+    if (!m) return t;
+    const b = (G_BASE.find(([k]) => k === m[1]) || [m[1], m[1]])[1];
+    return m[2] === "1" ? b : `${b} (${m[2]} Finger)`;
+  }
+
+  _gLabel(seq) {
+    const parts = [];
+    for (const t of seq) { const l = parts[parts.length - 1]; if (l && l[0] === t) l[1]++; else parts.push([t, 1]); }
+    return parts.map(([t, n]) => (n > 1 ? `${n}× ` : "") + this._gTok(t)).join(" + ") || "–";
+  }
+
+  _gestures(d) {
+    const list = d.gestures || [];
+    const st = this._hass?.states || {};
+    const name = (id) => st[id]?.attributes?.friendly_name || id;
+    const act = (c) => (G_ACTIONS.find(([k]) => k === c.action) || [c.action, c.action])[1].replace(/^App: /, "")
+      + (c.target ? `: ${c.action === "service" ? c.target : name(c.target)}` : "");
+    const card = this._card("Gesten", { help: "Gesten und Gesten-Kombinationen am Display anlegen und zuordnen: App-Funktion, Skript, Dienst oder Entität öffnen (steht sie auf dem Dashboard, wechselt das Display dorthin, sonst Pop-up). „Nur Ereignis“ meldet die Kombination an die Entität „Geste“ für Automationen." });
+    const c = card.content;
+    list.forEach((g, i) => c.append(this._row(g.name, { status: `${this._gLabel(g.seq.split(","))} · ${act(g)}` },
+      this._el("button", { class: "t", onclick: () => this._gOpen(d, i) }, "Bearbeiten"))));
+    if (!list.length) c.append(this._el("div", { class: "muted" }, "Keine Gesten angelegt."));
+    c.append(this._el("div", { class: "row" }, this._el("span", { style: "flex:1" }),
+      this._el("button", { class: "t", onclick: () => this._gOpen(d, -1) }, "Geste anlegen")));
+    return card;
+  }
+
+  _gOpen(d, idx) {
+    const g = idx >= 0 ? d.gestures[idx] : null;
+    this._gEdit = { dev: d.id, idx, name: g?.name || "", seq: g ? g.seq.split(",") : [], action: g?.action || "ha", target: g?.target || "",
+      data: g?.data ? JSON.stringify(g.data, null, 1) : "", base: "tap", fingers: "1", err: "" };
+    this._openModal({ title: idx >= 0 ? "Geste bearbeiten" : "Geste anlegen", wide: true, body: () => this._gBody() });
+  }
+
+  _gBody() {
+    const e = this._gEdit;
+    const d = (this._data?.displays || []).find((x) => x.id === e.dev);
+    if (!d) return [];
+    const upd = (ch) => { Object.assign(this._gEdit, ch); this._render(); };
+    const out = [];
+    out.push(this._row("Name", { help: "Erscheint als Ereignistyp der Entität „Geste“ (bei „Nur Ereignis“) und im Protokoll" },
+      this._el("input", { type: "text", value: e.name, placeholder: "z. B. Licht an", onchange: (ev) => { e.name = ev.target.value; } })));
+    out.push(this._el("div", { class: "gseq" }, e.seq.length ? e.seq.map((t, i) => this._el("span", { class: "gchip" }, `${i + 1}. ${this._gTok(t)}`))
+      : this._el("span", { class: "muted" }, "Noch keine Geste – unten Schritte hinzufügen (bis zu 12).")));
+    out.push(this._row("Schritt", { help: "Mehrere Schritte mit höchstens 0,7 s Pause bilden eine Kombination. Einfaches Tippen allein braucht mindestens 3 Schritte, damit normales Bedienen nicht auslöst. Vom Rand nur mit einem Finger." },
+      this._select(e.base, G_BASE, (x) => upd({ base: x, fingers: x.startsWith("from") ? "1" : e.fingers })),
+      this._select(e.fingers, [["1", "1 Finger"], ["2", "2 Finger"], ["3", "3 Finger"]].filter(([f]) => f === "1" || !e.base.startsWith("from")), (x) => upd({ fingers: x })),
+      this._el("button", { class: "t", disabled: e.seq.length >= 12, onclick: () => upd({ seq: [...e.seq, e.base + e.fingers] }) }, "Hinzufügen"),
+      this._el("button", { class: "t", disabled: !e.seq.length, onclick: () => upd({ seq: e.seq.slice(0, -1) }) }, "Letzten entfernen")));
+    out.push(this._row("Aktion", null, this._select(e.action, G_ACTIONS, (x) => upd({ action: x, target: "" }))));
+    if (e.action === "script") out.push(this._row("Skript", null, this._entityBtn(e.target, { domains: ["script"], label: "Skript wählen" }, (x) => upd({ target: x }))));
+    if (e.action === "entity") out.push(this._row("Entität", { help: "Steht sie auf einer Seite des Dashboards, wechselt das Display dorthin und öffnet die Details; sonst Details als Pop-up" },
+      this._entityBtn(e.target, { label: "Entität wählen" }, (x) => upd({ target: x }))));
+    if (e.action === "service") {
+      const svcs = Object.entries(this._hass?.services || {}).flatMap(([dom, m]) => Object.keys(m).map((k) => `${dom}.${k}`)).sort();
+      const dl = this._el("datalist", { id: "hp-svcs" }, svcs.map((x) => this._el("option", { value: x })));
+      out.push(this._row("Dienst", { help: "domain.dienst, z. B. light.toggle" }, dl,
+        this._el("input", { type: "text", list: "hp-svcs", value: e.target, placeholder: "light.toggle", onchange: (ev) => { e.target = ev.target.value.trim(); } })));
+      out.push(this._row("Daten (JSON)", { help: "z. B. {\"entity_id\": \"light.flur\"}" },
+        this._el("textarea", { rows: 3, style: "flex:1 1 240px;font-family:monospace", value: e.data, onchange: (ev) => { e.data = ev.target.value; } })));
+    }
+    if (e.err) out.push(this._el("div", { class: "err" }, e.err));
+    const others = d.gestures.filter((_, i) => i !== e.idx);
+    const save = async (list) => { if (await this._call({ type: "hapanel/config/gestures", device_id: d.id, gestures: list })) this._closeModal(); };
+    out.push(this._el("div", { class: "row" },
+      e.idx >= 0 ? this._el("button", { class: "t danger", onclick: () => save(others) }, "Löschen") : null,
+      this._el("span", { style: "flex:1" }),
+      this._el("button", { class: "t", onclick: () => this._closeModal() }, "Abbrechen"),
+      this._el("button", { class: "t primary", onclick: () => {
+        const seq = e.seq.join(",");
+        let data = {};
+        let err = "";
+        if (!e.name.trim()) err = "Name fehlt";
+        else if (!e.seq.length) err = "Erst Schritte hinzufügen";
+        else if (e.seq.every((t) => t === "tap1") && e.seq.length < 3) err = "Zu einfach: Tippen allein braucht mindestens 3 Schritte";
+        else if (others.some((g) => g.seq === seq)) err = "Diese Gestenfolge ist schon belegt";
+        else if (["script", "entity", "service"].includes(e.action) && !e.target) err = "Ziel fehlt";
+        else if (e.action === "service" && e.data.trim()) { try { data = JSON.parse(e.data); if (typeof data !== "object" || Array.isArray(data)) err = "Daten müssen ein JSON-Objekt sein"; } catch (x) { err = `Daten: ${x.message}`; } }
+        if (err) { upd({ err }); return; }
+        const g = { name: e.name.trim(), seq, action: e.action, ...(e.target ? { target: e.target } : {}), ...(e.action === "service" ? { data } : {}) };
+        const list = [...d.gestures];
+        if (e.idx >= 0) list[e.idx] = g; else list.push(g);
+        save(list);
+      } }, "Speichern")));
+    return out;
+  }
+
   _voice(d) {
     const v = d.voice || {};
     const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });

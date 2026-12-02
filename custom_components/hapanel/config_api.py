@@ -18,7 +18,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import assist_satellite, cards, daynight, layout, saver, thermostat
+from . import assist_satellite, cards, daynight, gestures, layout, saver, thermostat
 from .const import DOMAIN, STATIC_URL
 from .devices import DeviceError, display_name, get_hub
 
@@ -30,8 +30,8 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_config_away, ws_config_on_device, ws_config_auto_mode,
-                    ws_config_setting, ws_device_app, ws_config_order, ws_config_card):
+                    ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
+                    ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_device_gestures):
         websocket_api.async_register_command(hass, handler)
 
 
@@ -78,6 +78,7 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "voice": assist_satellite.config(dev),
         # ab 0.55.0 (HP-043): Bildschirmschoner
         "saver": saver.config(dev),
+        "gestures": gestures.config(dev),
         # ab 0.59.0: Dynamic Badges (Live-Aktivitäten als Badges)
         "badges": _badges(hass, dev_id),
         "wake_words": assist_satellite.WAKE_WORDS,
@@ -337,6 +338,69 @@ def ws_device_voice(hass: HomeAssistant, connection: websocket_api.ActiveConnect
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
     async_dispatcher_send(hass, assist_satellite.SIGNAL_VOICE, msg["device_id"], msg["op"], msg)
+    connection.send_result(msg["id"])
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/gestures", vol.Required("device_id"): str,
+                                  vol.Required("gestures"): list})
+@websocket_api.async_response
+async def ws_config_gestures(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0 (HP-108): Gesten und Kombinationen eines Displays ersetzen (Gesten-Builder der Konfigseite)."""
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_gestures(msg["device_id"], msg["gestures"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/gestures", vol.Required("device_id"): str,
+                                  vol.Required("gestures"): list})
+@websocket_api.async_response
+async def ws_device_gestures(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0 (HP-108): in der App geänderte Kombinationen übernehmen (ohne Rücksendung)."""
+    if _own_display(hass, connection, msg["device_id"]) is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    try:
+        await get_hub(hass).async_set_gestures(msg["device_id"], msg["gestures"], from_display=True)
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/dictate", vol.Required("device_id"): str,
+                                  vol.Required("op"): vol.In(["start", "audio", "end", "stop"]),
+                                  vol.Required("session"): str, vol.Optional("data"): str})
+@callback
+def ws_device_dictate(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0 (HP-106): Spracheingabe für Textfelder – start, audio (PCM 16 kHz, base64), end, stop.
+    Ergebnis kommt als „dictate_event“ (text, listening_end, error) über die Display-Verbindung."""
+    from . import dictate
+
+    if _own_display(hass, connection, msg["device_id"]) is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    hub = get_hub(hass)
+    dev_id = msg["device_id"]
+
+    def send(payload: dict[str, Any]) -> None:
+        if fn := hub.online.get(dev_id):
+            fn(payload)
+
+    d = dictate.get(hass, dev_id, send)
+    op = msg["op"]
+    if op == "start":
+        d.start(msg["session"], connection.user.id if connection.user else None)
+    elif op == "audio":
+        d.audio(msg["session"], msg.get("data"))
+    elif op == "end" and msg["session"] == d.session:
+        d.end()
+    elif op == "stop" and msg["session"] == d.session:
+        d.stop()
     connection.send_result(msg["id"])
 
 

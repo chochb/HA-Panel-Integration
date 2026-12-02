@@ -35,7 +35,32 @@ DEFAULTS: dict[str, Any] = {
     "photo_change": "interval",   # ab 0.58.0b5: interval | weather (nur bei Wetter-/Tageszeitwechsel) | off
     "photo_transition": "fade",   # ab 0.58.0b5: fade | kenburns (überblenden + langsamer Zoom) | cut
     "transition_ms": 1500,        # Dauer des Übergangs
+    # ab 0.61.0 (HP-110): Lage und Größe je Inhalt (Raster 3×3; gleiche Stelle = untereinander, nie überlappend),
+    # Uhr-Optionen wie die HA-Uhrkarte, Inhalte der Info-Entitäten wie die Kachelkarte
+    "positions": {},              # element → tl|tc|tr|ml|c|mr|bl|bc|br (fehlt: Vorgabe je Inhalt)
+    "sizes": {},                  # element → s|m|l (fehlt: m)
+    "time_format": "language",    # language | 12 | 24
+    "face_style": "numbers_upright",  # markers | numbers_upright | roman (analog)
+    "border": True,               # Rand des Zifferblatts
+    "ticks": "minute",            # none | quarter | hour | minute
+    "seconds_motion": "continuous",   # continuous | tick
+    "entity_content": ["name", "state"],  # icon, name, state, last_changed
+    "media_content": ["title", "artist"],  # title, artist, album, app
 }
+ELEMENTS = ("clock", "date", "weather", "entities", "media")
+SLOTS = ("tl", "tc", "tr", "ml", "c", "mr", "bl", "bc", "br")
+SIZES = ("s", "m", "l")
+TIME_FORMATS = ("language", "12", "24")
+FACE_STYLES = ("markers", "numbers_upright", "roman")
+TICKS = ("none", "quarter", "hour", "minute")
+SECONDS_MOTIONS = ("continuous", "tick")
+ENTITY_CONTENT = ("icon", "name", "state", "last_changed")
+MEDIA_CONTENT = ("title", "artist", "album", "app")
+
+
+def default_slot(content: str) -> str:
+    """Bisherige Anordnung: Uhrmodus mittig, auf Fotos unten links."""
+    return "bl" if content == "photos" else "c"
 WEATHER_STYLES = ("photo", "photo_fx", "animated")
 PHOTO_CHANGES = ("interval", "weather", "off")
 PHOTO_TRANSITIONS = ("fade", "kenburns", "cut")
@@ -80,6 +105,21 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     pt = cfg.get("photo_transition")
     out["photo_transition"] = pt if pt in PHOTO_TRANSITIONS else DEFAULTS["photo_transition"]
     out["transition_ms"] = max(200, min(5000, int(cfg.get("transition_ms") or DEFAULTS["transition_ms"])))
+    pos = cfg.get("positions") if isinstance(cfg.get("positions"), dict) else {}
+    # nur gewählte Stellen speichern; fehlende = Vorgabe je Inhalt (default_slot), damit ein Inhaltswechsel sie mitnimmt
+    out["positions"] = {e: pos[e] for e in ELEMENTS if pos.get(e) in SLOTS}
+    siz = cfg.get("sizes") if isinstance(cfg.get("sizes"), dict) else {}
+    out["sizes"] = {e: siz[e] for e in ELEMENTS if siz.get(e) in SIZES}
+    tf = str(cfg.get("time_format") or "")
+    out["time_format"] = tf if tf in TIME_FORMATS else DEFAULTS["time_format"]
+    out["face_style"] = cfg.get("face_style") if cfg.get("face_style") in FACE_STYLES else DEFAULTS["face_style"]
+    out["border"] = bool(cfg.get("border", True))
+    out["ticks"] = cfg.get("ticks") if cfg.get("ticks") in TICKS else DEFAULTS["ticks"]
+    out["seconds_motion"] = cfg.get("seconds_motion") if cfg.get("seconds_motion") in SECONDS_MOTIONS else DEFAULTS["seconds_motion"]
+    ec = cfg.get("entity_content")
+    out["entity_content"] = [x for x in ENTITY_CONTENT if x in ec] if isinstance(ec, list) else list(DEFAULTS["entity_content"])
+    mc = cfg.get("media_content")
+    out["media_content"] = [x for x in MEDIA_CONTENT if x in mc] if isinstance(mc, list) else list(DEFAULTS["media_content"])
     return out
 
 

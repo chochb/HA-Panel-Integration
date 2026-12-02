@@ -14,3 +14,18 @@ def test_defaults_and_bounds():
     assert cfg["enabled"] is True and cfg["after"] == 5 and cfg["content"] == "clock" and cfg["clock"] == "analog"
     assert cfg["weather"] == "" and cfg["entities"][:2] == ["calendar.a", "todo.b"] and len(cfg["entities"]) == saver.MAX_ENTITIES
     assert saver.payload({"saver": {"content": "photos"}}) == {"type": "saver_config", "config": {**saver.DEFAULTS, "content": "photos"}}
+
+
+def test_layout_options() -> None:
+    """ab 0.61.0 (HP-110): Lage, Größe, Uhr- und Inhaltsoptionen."""
+    from custom_components.hapanel import saver
+
+    cfg = saver.normalize({"positions": {"clock": "tr", "date": "xx", "foo": "c"}, "sizes": {"clock": "l", "weather": "huge"},
+                           "time_format": "12", "face_style": "roman", "ticks": "bad", "border": False,
+                           "entity_content": ["state", "icon", "x"], "media_content": "title"})
+    assert cfg["positions"] == {"clock": "tr"}
+    assert cfg["sizes"] == {"clock": "l"}
+    assert cfg["time_format"] == "12" and cfg["face_style"] == "roman" and cfg["ticks"] == "minute" and cfg["border"] is False
+    assert cfg["entity_content"] == ["icon", "state"]
+    assert cfg["media_content"] == ["title", "artist"]
+    assert saver.default_slot("photos") == "bl" and saver.default_slot("clock") == "c"

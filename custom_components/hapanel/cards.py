@@ -21,9 +21,11 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "timing": {"settings": ("auto_off", "screen_saver_delay"), "saver": ("enabled", "after")},
     "wake": {"settings": ("wake_on_touch", "proximity_action", "notification_action")},
     "light": {"settings": ("auto_brightness", "lux_dark", "lux_bright")},
-    "saver": {"saver": ("content", "clock", "seconds", "date", "weather", "view", "dim")},
+    "saver": {"saver": ("content", "clock", "seconds", "date", "weather", "view", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion")},
     "photos": {"saver": ("photos", "photo_interval", "photo_change", "photo_transition", "transition_ms", "weather_style")},
-    "infos": {"saver": ("entities", "media", "media_cover")},
+    "infos": {"saver": ("entities", "media", "media_cover", "entity_content", "media_content")},
+    "layout": {"saver": ("positions", "sizes")},
+    "gestures": {"gestures": ("list",)},
     "badges": {"badges": ("enabled", "row", "views", "pos")},
     "voice": {"voice": ("enabled", "wake_word", "sensitivity", "sound")},
 }
@@ -52,6 +54,10 @@ def _values(hass: HomeAssistant, hub: Any, dev_id: str, card: str) -> dict[str, 
     if "voice" in spec:
         cfg = assist_satellite.config(dev)
         out["voice"] = {k: cfg[k] for k in spec["voice"]}
+    if "gestures" in spec:
+        from . import gestures  # noqa: PLC0415
+
+        out["gestures"] = {"list": gestures.config(dev)}
     return out
 
 
@@ -59,7 +65,10 @@ def _defaults(card: str) -> dict[str, dict[str, Any]]:
     from . import assist_satellite, saver  # noqa: PLC0415
     from .notifications import BADGE_DEFAULTS  # noqa: PLC0415
 
-    src = {"settings": SETTING_DEFAULTS, "saver": saver.DEFAULTS, "badges": BADGE_DEFAULTS, "voice": assist_satellite.DEFAULTS}
+    from . import gestures  # noqa: PLC0415
+
+    src = {"settings": SETTING_DEFAULTS, "saver": saver.DEFAULTS, "badges": BADGE_DEFAULTS, "voice": assist_satellite.DEFAULTS,
+           "gestures": {"list": gestures.normalize(gestures.DEFAULTS)}}
     return {group: {k: src[group][k] for k in keys} for group, keys in CARDS[card].items()}
 
 
@@ -87,6 +96,8 @@ async def _apply(hass: HomeAssistant, hub: Any, dev_id: str, values: dict[str, d
         get_notifier(hass).set_badges(dev_id, values["badges"])
     if values.get("voice"):
         await hub.async_set_voice_config(dev_id, values["voice"])
+    if values.get("gestures"):
+        await hub.async_set_gestures(dev_id, values["gestures"]["list"])
     return failed
 
 
