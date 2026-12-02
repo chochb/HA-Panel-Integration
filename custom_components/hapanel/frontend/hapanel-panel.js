@@ -185,8 +185,8 @@ const css = `
   .badge.bad[title] { cursor: pointer; }
   /* ab 0.60.0b5 (HP-111): Overlay-Fenster, Grafiken, Wirkung, Auswahlknopf */
   button.help { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; }
-  .modalbg { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
-  .modal { background: var(--ha-card-background, var(--card-background-color, #fff)); color: var(--primary-text-color); border-radius: 12px;
+  .modalbg { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+  .modal { background: var(--ha-dialog-surface-background, var(--mdc-theme-surface, var(--primary-background-color, #fff))); color: var(--primary-text-color); border-radius: 12px;
            width: min(420px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(0,0,0,.3); }
   .modal:focus { outline: none; }
   .modal.wide { width: min(720px, 100%); }
@@ -207,7 +207,7 @@ const css = `
             border: 1px solid var(--divider-color); background: var(--card-background-color, transparent); color: var(--primary-text-color); text-align: left; }
   .selbtn .sl { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .selbtn .car { color: var(--secondary-text-color); }
   .esearch { width: 100%; box-sizing: border-box; height: 40px; padding: 0 12px; margin-bottom: 8px; border: 1px solid var(--divider-color); border-radius: 6px;
-             font: inherit; background: transparent; color: inherit; }
+             font: inherit; background: var(--secondary-background-color); color: inherit; }
   .modal-body > button.t { margin-bottom: 8px; }
   .elist { max-height: 50vh; overflow: auto; border: 1px solid var(--divider-color); border-radius: 6px; }
   .eitem { padding: 8px 12px; cursor: pointer; border-bottom: 1px solid var(--divider-color); } .eitem:last-child { border-bottom: 0; }

@@ -6,6 +6,7 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 
 - *Reset ignored findings* also shows repairs again that were ignored in HA under *Repairs*.
 - The sidebar shows the button only when something is ignored for the display's dashboard, with the count.
+- Overlays (entity search, help) use the opaque dialog background instead of the card background (unreadable with translucent themes).
 
 ## 0.60.0b5 (beta)
 
