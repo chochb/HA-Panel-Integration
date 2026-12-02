@@ -55,9 +55,11 @@ Doorbell → `light.turn_on` (dashboard). Away → `light.turn_off`.
 
 ## Settings (sidebar › *Screen*)
 
+*Display* and *Screensaver now* (the controls above) are under *Overview* › *Now*.
+
 | Setting | Meaning |
 |---|---|
-| Display | the control above (entity optional) |
+| Screensaver, Time until screensaver | card *Timing*: on/off and waiting time |
 | Turn off automatically | turns the screen off after *Time until off* without touch |
 | Time until off | waiting time; with screensaver counted from its start |
 | Wake on touch | a touch turns the dark screen on |
@@ -65,8 +67,8 @@ Doorbell → `light.turn_on` (dashboard). Away → `light.turn_off`.
 | Notification | nothing / screensaver / dashboard; important ones always dashboard |
 | Automatic brightness, Dark up to, Bright from | brightness from the light sensor (independent of *Turn off automatically*) |
 
-Screensaver card: switch in the header (enabled), *Screensaver now* (the switch above), *Time until
-screensaver*, content, *Brightness in screensaver* (0 = as dashboard).
+Section *Screensaver* (only when enabled): content, clock, weather, photo sources, info entities and media
+players; transitions, seconds, date, cover and *Brightness in screensaver* (0 = as dashboard) under *Advanced*.
 
 ## Changed in 0.59.0
 

@@ -1,6 +1,6 @@
 # Switch back to the Shelly app, uninstall, factory reset
 
-Sidebar **HA Panel** › display › **Advanced** (collapsed at the bottom). Exactly one app is the home screen at
+Sidebar **HA Panel** › display › **System** (cards *Remote maintenance* and *Danger zone*). Exactly one app is the home screen at
 any time; HA Panel and the Shelly app (Stargate) never run side by side.
 
 ## Switch to Shelly Stargate

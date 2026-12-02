@@ -2,6 +2,21 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.60.0b2 (beta)
+
+### Sidebar settings page
+- Sections as a second tab row: *Overview*, *Screen*, *Screensaver*, *Appearance*, *Functions*, *System*
+  instead of all cards on one page. The last section is remembered; `#screen`, `#saver` … link directly.
+- *Overview*: status (connection, versions, update, findings), *Now* (display, screensaver now, restarts) and a
+  short summary per section.
+- *Screen*: cards *Timing* (screensaver on/off and time, turn off automatically, time until off), *Wake* and
+  *Brightness*. *Screensaver*: content, photos, info and media as separate cards.
+- Rarely used settings under *Advanced* at the bottom of each card (lux thresholds, seconds/date, transitions,
+  title bar/zoom, badge row/position, voice sensitivity/sound).
+- Settings that have no effect are hidden instead of locked (e.g. *Time until off* without auto-off).
+- *System*: updates, diagnostics (was the badge row), remote maintenance (adb, device page, Stargate) and a red
+  danger zone (uninstall, factory reset). The status badges at the top are gone.
+
 ## 0.59.0 (2026-12-01)
 
 Changes since 0.58.0, including the betas 0.59.0b1–b6.

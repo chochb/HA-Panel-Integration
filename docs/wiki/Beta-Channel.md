@@ -11,7 +11,7 @@ App and integration have **separate** beta switches: one doesn't need the other.
 
 ## App (per display)
 
-- Each display has the setting **Update channel** (sidebar page **HA Panel** › *Maintenance*; German *Update-Kanal*).
+- Each display has the setting **Update channel** (sidebar page **HA Panel** › *System* › *Updates*; German *Update-Kanal*).
   Like other sidebar settings it can also be shown on the device as an entity (`select.<display>_update_channel`).
   - **Stable** – only stable releases.
   - **Beta** – pre-releases too (e.g. `2.27b1`). If the newest stable version is newer than the beta, the

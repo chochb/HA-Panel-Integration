@@ -27,7 +27,7 @@ Select *Proximity* (sidebar › display › *Screen*): nothing, screensaver or d
 Zoom is a factor of the Android system density in **5 % steps** (100 % = system). The X2 and X2i go up to
 170 %, which is about a 240 px wide CSS layout. Set it
 
-- in HA: the *Zoom* select entity of the display, or the sidebar **HA Panel** › display › *Display*, or
+- in HA: the *Zoom* select entity of the display, or the sidebar **HA Panel** › display › *Appearance* (under *Advanced*), or
 - on the display: settings page › *Appearance*.
 
 Zoom changes the column count of sections views the same way a narrower browser window would.

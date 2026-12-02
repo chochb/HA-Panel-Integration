@@ -12,6 +12,8 @@
 // Ab 0.56.0: Neuordnung: Startseite unter Anzeige, Bluetooth-Proxy unter Funktionen; adb und App-Wechsel/Deinstallieren/
 // Werkseinstellung in „Erweitert“ (volle Breite, zugeklappt, ganz unten). Rechts Thermostat, Sprachassistent, Funktionen.
 // Schoner-Fotos: Quellen als Liste, Medienordner per Auswahlfenster (media_source/browse_media), Bild-URL nur auf Wunsch.
+// Ab 0.60.0: Bereichs-Reiter (AREAS) unter den Display-Reitern: Übersicht, Bildschirm, Schoner, Darstellung, Funktionen,
+// System. Seltene Einstellungen je Karte unter „Erweitert“ (_adv), Unwirksames ausgeblendet statt gesperrt.
 
 const HELP_URL = "https://github.com/chochb/HA-Panel-Integration/blob/main/docs/wiki/Home.md";
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
@@ -22,37 +24,37 @@ const FEATURE_NAMES = {
   relay_1: "Relais 1", relay_2: "Relais 2", input_1: "Eingang 1 (SW-Klemme)", buttons: "Tasten",
   lux: "Lichtsensor", proximity: "Näherungssensor", temperature: "Temperatursensor", humidity: "Feuchtesensor",
 };
-// Bereiche der Entitäts-Einstellungen (HP-091): [Schlüssel, Bezeichnung, Zusatz]
-const SECTIONS = [
-  ["Anzeige", [["dashboard", "Dashboard"], ["home_on_wake", "Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite (ab App 2.04)"],
-    ["theme", "Theme"], ["theme_mode", "Modus"], ["header", "Titelleiste"], ["zoom", "Zoom"]]],
-  // ab 0.59.0: Bildschirmlogik neu – Display (Licht) als Steuerung, Wecken mit Ziel, keine Tasten/Zustandsauswahl mehr
-  ["Bildschirm", [["screen", "Display", "An, solange etwas zu sehen ist (Dashboard oder Bildschirmschoner). Ausschalten = Bildschirm aus, Einschalten = Dashboard. Als Entität: Licht „Bildschirm“ mit Helligkeit, für Automationen (Symbol rechts: Entität anlegen ja/nein)."],
-    ["auto_off", "Automatisch ausschalten", "Schaltet den Bildschirm nach „Zeit bis Aus“ ohne Berührung aus. Mit Bildschirmschoner zählt die Zeit ab Beginn des Schoners. Aus: der Bildschirm geht nur per Automation oder Taste aus."],
-    ["screen_saver_delay", "Zeit bis Aus", "Wartezeit bis zum Ausschalten (mit Bildschirmschoner ab dessen Beginn)"],
-    ["wake_on_touch", "Durch Berührung aufwecken", "Berührung schaltet den dunklen Bildschirm ein. Ein Tippen löst dabei nichts aus, Wischen wirkt sofort."],
-    ["proximity_action", "Bei Annäherung", "Bildschirmschoner: dunkler Bildschirm zeigt den Schoner, ein laufender Schoner bleibt. Dashboard: beendet auch den Schoner. Die Wartezeiten beginnen jeweils neu (Näherungssensor)."],
-    ["notification_action", "Bei Mitteilung", "Wie Annäherung. Wichtige Mitteilungen (importance/priority high) wecken immer ins Dashboard, unwichtige (low/min) nie (ab App 2.28)."],
-    ["auto_brightness", "Automatische Helligkeit", "Helligkeit nach dem Lichtsensor zwischen „Dunkel bis“ und „Hell ab“"],
-    ["lux_dark", "Dunkel bis", "Lichtwert für die minimale Helligkeit"],
-    ["lux_bright", "Hell ab", "Lichtwert für volle Helligkeit"]]],
-  ["Wartung", [["app_update", "Softwareupdate"],
-    ["update_channel", "Update-Kanal", "Gilt für die App auf diesem Display. Stabil: nur freigegebene Versionen. Beta: auch Vorabversionen zum Testen. Betas der Integration selbst: in HACS/Marketplace „Beta-Versionen anzeigen“ einschalten."],
-    ["restart_app", "App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
-    ["reboot", "Display neu starten", "Zweimal antippen (Sicherheitsabfrage)"], ["problems", "Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"],
-    ["reset_ignored", "Ignorierte Befunde zurücksetzen", "Als ignoriert markierte Befunde werden wieder gemeldet"]]],
-];
-// ab 0.56.0 (Neuordnung): Bluetooth-Proxy in „Funktionen“, adb in „Erweitert“ (zugeklappt, ganz unten)
-const FEATURE_ROWS = [["bt_proxy", "Bluetooth-Proxy", "Display meldet sich als ESPHome-Gerät und leitet Bluetooth-Pakete an HA weiter (passiv, ab App 2.13). Danach in HA unter Einstellungen → Geräte & Dienste → Entdeckt „ESPHome“ hinzufügen."]];
-const SYSTEM_ROWS = [["adb", "adb (Netzwerk)", "Installation/Update schalten es kurz selbst ein"]];
-// Hilfetexte der Anzeige-Einstellungen (ab 0.52.0)
-const HELP = {
-  dashboard: "Dashboard, das das Display zeigt",
-  theme_mode: "Hell, Dunkel oder Automatisch (nach Sonnenstand oder Uhrzeit). Nur bei Themes mit Hell- und Dunkel-Variante.",
-  zoom: "Vergrößerung der Anzeige",
+// ab 0.60.0: Einstellungen der Display-Entitäten nach Schlüssel: [Bezeichnung, Hilfetext (Info-Symbol)].
+// Welche Karte sie zeigt, legt _area* fest (Bereichs-Reiter).
+const ROWS = {
+  dashboard: ["Dashboard", "Dashboard, das das Display zeigt"],
+  home_on_wake: ["Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite"],
+  theme: ["Theme"],
+  theme_mode: ["Modus", "Hell, Dunkel oder Automatisch (nach Sonnenstand oder Uhrzeit). Nur bei Themes mit Hell- und Dunkel-Variante."],
+  header: ["Titelleiste"],
+  zoom: ["Zoom", "Vergrößerung der Anzeige"],
+  screen: ["Display", "An, solange etwas zu sehen ist (Dashboard oder Bildschirmschoner). Aus = Bildschirm aus, An = Dashboard. Als Entität: Licht „Bildschirm“ mit Helligkeit, für Automationen."],
+  auto_off: ["Automatisch ausschalten", "Schaltet den Bildschirm nach „Zeit bis Aus“ ohne Berührung aus. Mit Bildschirmschoner zählt die Zeit ab Beginn des Schoners. Aus: nur per Automation."],
+  screen_saver_delay: ["Zeit bis Aus", "Wartezeit bis zum Ausschalten (mit Bildschirmschoner ab dessen Beginn)"],
+  wake_on_touch: ["Berührung", "Berührung schaltet den dunklen Bildschirm ein. Ein Tippen löst dabei nichts aus, Wischen wirkt sofort."],
+  proximity_action: ["Annäherung", "Bildschirmschoner: dunkler Bildschirm zeigt den Schoner, ein laufender Schoner bleibt. Dashboard: beendet auch den Schoner. Wartezeiten beginnen neu."],
+  notification_action: ["Mitteilung", "Wie Annäherung. Wichtige Mitteilungen wecken immer ins Dashboard, unwichtige nie."],
+  auto_brightness: ["Automatische Helligkeit", "Helligkeit nach dem Lichtsensor zwischen „Dunkel bis“ und „Hell ab“"],
+  lux_dark: ["Dunkel bis", "Lichtwert für die minimale Helligkeit"],
+  lux_bright: ["Hell ab", "Lichtwert für volle Helligkeit"],
+  app_update: ["Softwareupdate"],
+  update_channel: ["Update-Kanal", "Gilt für die App auf diesem Display. Stabil: nur freigegebene Versionen. Beta: auch Vorabversionen. Betas der Integration: in HACS „Beta-Versionen anzeigen“."],
+  restart_app: ["App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
+  reboot: ["Display neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
+  problems: ["Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"],
+  reset_ignored: ["Ignorierte Befunde zurücksetzen", "Als ignoriert markierte Befunde werden wieder gemeldet"],
+  bt_proxy: ["Bluetooth-Proxy", "Display meldet sich als ESPHome-Gerät und leitet Bluetooth-Pakete an HA weiter (passiv). Danach in HA unter Einstellungen → Geräte & Dienste → Entdeckt „ESPHome“ hinzufügen."],
+  adb: ["adb (Netzwerk)", "Fernwartung. Installation und Update schalten es kurz selbst ein."],
 };
+// ab 0.60.0: Bereiche als zweite Reiterzeile (URL-Anker #<bereich>, zuletzt gewählter je Browser gemerkt)
+const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["saver", "Schoner"], ["look", "Darstellung"], ["features", "Funktionen"], ["system", "System"]];
 const DIAGNOSE = [["connected", "Verbunden"], ["ram", "RAM"], ["app_ram", "App-Speicher"], ["app_cpu", "App-CPU"], ["loadavg", "Systemlast"]];
-const LABEL = Object.fromEntries([...SECTIONS.flatMap(([, rows]) => rows), ...FEATURE_ROWS, ...SYSTEM_ROWS].map(([k, l]) => [k, l]));
+const LABEL = Object.fromEntries(Object.entries(ROWS).map(([k, [l]]) => [k, l]));
 const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
 const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
 const CHANNEL_LABEL = { stable: "Stabil", beta: "Beta" };
@@ -171,6 +173,27 @@ const css = `
   .fold { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-height: 40px; }
   .fold h3 { margin: 0; flex: 1; }
   .wide { grid-column: 1 / -1; }
+  /* ab 0.60.0: Bereichs-Reiter, Erweitert je Karte, Gefahrenzone */
+  .areas { display: flex; height: 48px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .area { display: flex; align-items: center; padding: 0 16px; cursor: pointer; font-size: 14px; font-weight: 500; white-space: nowrap;
+          opacity: .7; border-bottom: 2px solid transparent; user-select: none; -webkit-user-select: none; outline: none; }
+  .area:hover, .area:focus-visible { opacity: 1; }
+  .area.on { opacity: 1; border-bottom-color: var(--app-header-selection-bar-color, var(--app-header-text-color, #fff)); }
+  .adv { border-top: 1px solid var(--divider-color); margin: 8px -16px -8px; }
+  .adv-head { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; user-select: none;
+              font-size: 14px; font-weight: 500; color: var(--secondary-text-color); outline: none; }
+  .adv-head > span:first-child { flex: 1; }
+  .adv-head:hover, .adv-head:focus-visible { color: var(--primary-text-color); }
+  .adv-body { padding: 0 16px 8px; }
+  .chev { color: var(--secondary-text-color); transition: transform .15s; font-size: 12px; }
+  .chev.open { transform: rotate(90deg); }
+  .val { font-size: 14px; color: var(--secondary-text-color); }
+  .val.bad { color: var(--error-color, #db4437); }
+  .row.nav { cursor: pointer; border-radius: 8px; margin: 0 -8px; padding: 0 8px; outline: none; }
+  .row.nav:hover, .row.nav:focus-visible { background: var(--secondary-background-color); }
+  .danger { border-color: var(--error-color, #db4437) !important; }
+  .danger .card-header { color: var(--error-color, #db4437); }
+  button.t.danger { color: var(--error-color, #db4437); }
   .card-header.head-sw { display: flex; align-items: center; gap: 4px; padding-right: 16px; }
   .collapsed .card-header { padding-bottom: 12px; }
   .card-header.fold { min-height: 48px; padding-right: 16px; }
@@ -296,6 +319,9 @@ class HaPanelPanel extends HTMLElement {
   }
 
   connectedCallback() {
+    // ab 0.60.0: Bereich per URL-Anker (#screen …), z. B. aus dem Wiki verlinkt
+    this._onHash = this._onHash || (() => { const h = (location.hash || "").slice(1); if (AREAS.some(([a]) => a === h) && h !== this._area && this._data) { this._area = h; this._render(); } });
+    window.addEventListener("hashchange", this._onHash);
     if (this._timer) return;
     this._timer = setInterval(() => {
       const a = this.shadowRoot.activeElement;
@@ -303,7 +329,7 @@ class HaPanelPanel extends HTMLElement {
     }, 15000);
   }
 
-  disconnectedCallback() { clearInterval(this._timer); this._timer = null; }
+  disconnectedCallback() { clearInterval(this._timer); this._timer = null; window.removeEventListener("hashchange", this._onHash); }
 
   // ab 0.53.8: Reiter-Reihenfolge per Ziehen (Maus: sofort nach 6 px, Touch: langes Drücken 400 ms), gespeichert in HA
   _dragStart(ev) {
@@ -494,10 +520,8 @@ class HaPanelPanel extends HTMLElement {
   // Grund, warum key gerade nicht wirkt (null = frei). Unbekannte Werte sperren nicht.
   // ab 0.59.0: Wecken, Startseite und automatische Helligkeit hängen nicht mehr an „Automatisch ausschalten“.
   _lock(d, key) {
-    const auto = this._val(d, "auto_off") === false;
-    const feat = (f, name) => (d.off || []).includes(f) ? `${name} ist unter Funktionen abgewählt.` : null;
+    const feat = (f, name) => (d.off || []).includes(f) ? `${name} ist unter Funktionen › Hardware abgewählt.` : null;
     switch (key) {
-      case "screen_saver_delay": return auto ? "Nur mit „Automatisch ausschalten“." : null;
       case "proximity_action": return feat("proximity", "Der Näherungssensor");
       case "auto_brightness": return feat("lux", "Der Lichtsensor");
       case "lux_dark": case "lux_bright":
@@ -550,11 +574,16 @@ class HaPanelPanel extends HTMLElement {
     const d = this._dev;
     this._lastSig = this._sig();
     this._stale = false;
-    w.append(this._badges(d));
-    // ab 0.56.0: links Anzeige/Bildschirm/Schoner/Wartung, rechts Thermostat/Sprache/Funktionen, unten zugeklappt „Erweitert“
-    const sec = SECTIONS.map(([title, rows]) => this._section(d, title, rows));
-    w.append(this._el("div", { class: "col" }, ...[sec[0], sec[1], this._saver(d), sec[2]].filter(Boolean)),
-      this._el("div", { class: "col" }, this._thermostat(d), this._voice(d), this._liveBadges(d), this._features(d)), this._system(d));
+    // ab 0.60.0: Bereichs-Reiter statt aller Karten auf einer Seite; je Bereich zwei Spalten
+    const area = this._areaKey();
+    r.querySelector(".header").append(this._el("div", { class: "areas", role: "tablist" }, AREAS.map(([k, l]) => this._el("div", {
+      class: `area${k === area ? " on" : ""}`, role: "tab", tabindex: "0", onclick: () => this._go(k),
+      onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); this._go(k); } } }, l))));
+    const [left, right] = {
+      overview: () => this._areaOverview(d), screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
+      look: () => this._areaLook(d), features: () => this._areaFeatures(d), system: () => this._areaSystem(d),
+    }[area]();
+    w.append(this._el("div", { class: "col" }, ...left.filter(Boolean)), this._el("div", { class: "col" }, ...right.filter(Boolean)));
     if (!this._focusOut) {
       this._focusOut = true;
       this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
@@ -577,27 +606,154 @@ class HaPanelPanel extends HTMLElement {
     catch (e) { w.fail(e.message || e); this._msgEnt = `Fehler: ${e.message || e}`; this._render(); }
   }
 
-  _badges(d) {
-    const box = this._el("div", { class: "badges" });
-    box.append(this._el("div", { class: `badge${d.online ? "" : " bad"}` }, this._el("span", { class: "k" }, d.name || "Display"), d.online ? "verbunden" : "getrennt"));
-    if (d.app_version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "App"), d.app_version));
-    if (this._data?.version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "Integration"), this._data.version));
-    for (const [k, l] of DIAGNOSE.slice(1)) {
-      const st = this._st(d, k);
-      if (st && !["unavailable", "unknown"].includes(st.state)) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, l), this._fmt(st)));
+  // --- Bereiche (ab 0.60.0) ---
+  _areaKey() {
+    if (!this._area) {
+      const h = (location.hash || "").slice(1);
+      let s = null;
+      try { s = localStorage.getItem("hapanel.area"); } catch (e) { /* ohne Speicher */ }
+      const ok = (k) => AREAS.some(([a]) => a === k);
+      this._area = ok(h) ? h : ok(s) ? s : "overview";
     }
-    const pr = d.settings?.problems;
-    if (pr?.available && pr.value != null) box.append(this._el("div", { class: `badge${Number(pr.value) ? " bad" : ""}` },
-      this._el("span", { class: "k" }, "Befunde"), String(pr.value)));
-    return box;
+    return this._area;
   }
 
-  _section(d, title, rows) {
-    const items = rows.map(([k, l, help]) => this._entRow(d, k, l, help || HELP[k])).filter(Boolean);
-    if (!items.length) return null;
-    const card = this._card(title, null, ...items);
-    if (title === "Wartung" && this._msgEnt) card.content.append(this._el("div", { class: "err" }, this._msgEnt));
-    return card;
+  _go(area) {
+    if (area === this._area) return;
+    this._area = area;
+    try { localStorage.setItem("hapanel.area", area); } catch (e) { /* ohne Speicher */ }
+    try { history.replaceState(history.state, "", `${location.pathname}${location.search}#${area}`); } catch (e) { /* egal */ }
+    this._hideTip();
+    this._render();
+  }
+
+  // Zeile einer Display-Einstellung nach Schlüssel (Bezeichnung und Hilfe aus ROWS)
+  _r(d, key, label) { const [l, h] = ROWS[key] || [key]; return this._entRow(d, key, label || l, h); }
+
+  // Karte aus Zeilen; adv = [Schlüssel, Zeilen] für den Aufklapper „Erweitert“. Ohne Zeilen keine Karte.
+  _box(title, help, rows, adv) {
+    const items = rows.filter(Boolean);
+    const a = adv ? this._adv(adv[0], adv[1].filter(Boolean)) : null;
+    if (!items.length && !a) return null;
+    return this._card(title, help ? { help } : null, ...items, a);
+  }
+
+  // „Erweitert“ am Kartenende, zugeklappt; offen/zu je Karte im Browser gemerkt
+  _adv(key, rows) {
+    if (!rows.length) return null;
+    const open = this._advOpen().has(key);
+    const head = this._el("div", { class: "adv-head", role: "button", tabindex: "0", "aria-expanded": String(open),
+      onclick: () => this._advToggle(key), onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); this._advToggle(key); } } },
+    this._el("span", {}, "Erweitert"), this._el("span", { class: `chev${open ? " open" : ""}` }, "▶"));
+    return this._el("div", { class: `adv${open ? " open" : ""}` }, head, open ? this._el("div", { class: "adv-body" }, ...rows) : null);
+  }
+
+  _advOpen() {
+    if (!this._advSet) {
+      let a = [];
+      try { a = JSON.parse(localStorage.getItem("hapanel.adv") || "[]"); } catch (e) { /* ohne Speicher */ }
+      this._advSet = new Set(Array.isArray(a) ? a : []);
+    }
+    return this._advSet;
+  }
+
+  _advToggle(key) {
+    const s = this._advOpen();
+    s.has(key) ? s.delete(key) : s.add(key);
+    try { localStorage.setItem("hapanel.adv", JSON.stringify([...s])); } catch (e) { /* ohne Speicher */ }
+    this._render();
+  }
+
+  // Wert als Text (für Übersicht/Diagnose)
+  _txt(d, key) {
+    if ((d.panel_only || []).includes(key)) {
+      const v = d.settings?.[key];
+      if (!v?.available || v.value == null) return null;
+      if (typeof v.value === "boolean") return v.value ? "an" : "aus";
+      return `${v.value}${v.unit ? ` ${v.unit}` : ""}`;
+    }
+    const st = this._st(d, key);
+    return st && !["unavailable", "unknown"].includes(st.state) ? String(this._fmt(st)) : null;
+  }
+
+  _valRow(label, value, help) { return value == null ? null : this._row(label, help ? { help } : null, this._el("span", { class: "val" }, value)); }
+
+  _areaOverview(d) {
+    const pr = d.settings?.problems;
+    const status = this._card("Status", null,
+      this._row("Verbindung", null, this._el("span", { class: `val${d.online ? "" : " bad"}` }, d.online ? "verbunden" : "getrennt")),
+      this._valRow("App", d.app_version), this._valRow("Integration", this._data?.version),
+      this._r(d, "app_update"),
+      pr?.available && pr.value != null ? this._row("Befunde", { help: ROWS.problems[1] },
+        this._el("span", { class: `val${Number(pr.value) ? " bad" : ""}` }, String(pr.value))) : null);
+    const now = this._box("Jetzt", "Steuerung des Displays. Alles Einstellbare liegt in den Bereichen oben.", [
+      this._r(d, "screen"),
+      d.saver?.enabled ? this._setRow(d, "saver", "Schoner jetzt", "An: Schoner sofort zeigen. Von HA (Automation) eingeschaltet wird er gehalten: kein automatisches Ausschalten, nach einer Berührung kehrt er nach „Zeit bis Schoner“ zurück. Aus: Dashboard. Als Entität: Schalter „Bildschirmschoner“ (Symbol rechts).") : null,
+      this._r(d, "restart_app"), this._r(d, "reboot"),
+      this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
+    // Kurzfassung je Bereich, Antippen öffnet ihn
+    const sv = d.saver || {};
+    const on = (x) => (x ? "an" : "aus");
+    const autoOff = this._val(d, "auto_off");
+    const sum = {
+      screen: [sv.enabled ? `Schoner nach ${sv.after} s` : "kein Schoner", autoOff === false ? "bleibt an" : autoOff ? `aus nach ${this._txt(d, "screen_saver_delay") || "–"}` : null]
+        .filter(Boolean).join(" · "),
+      saver: sv.enabled ? ({ clock: "Uhr und Infos", photos: "Fotos mit Uhr", dashboard: "Dashboard-Seite" }[sv.content] || sv.content) : "aus",
+      look: [this._txt(d, "dashboard"), this._txt(d, "theme")].filter(Boolean).join(" · "),
+      features: [`Thermostat ${on(d.thermostat?.enabled)}`, `Sprache ${on(d.voice?.enabled)}`, `Live-Badges ${on(d.badges?.enabled !== false)}`].join(" · "),
+      system: [`Kanal ${CHANNEL_LABEL[d.settings?.update_channel?.value] || "–"}`, `adb ${this._txt(d, "adb") || "–"}`].join(" · "),
+    };
+    const nav = this._card("Bereiche", null, ...AREAS.slice(1).map(([k, l]) => this._el("div", { class: "row nav", role: "button", tabindex: "0",
+      onclick: () => this._go(k), onkeydown: (ev) => { if (ev.key === "Enter") this._go(k); } },
+    this._el("label", {}, this._el("span", { class: "lt" }, l), sum[k] ? this._el("span", { class: "sec" }, sum[k]) : null), this._el("span", { class: "chev" }, "▶"))));
+    return [[status, now], [nav]];
+  }
+
+  _areaScreen(d) {
+    const sv = d.saver || {};
+    const saveSaver = (changes) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes });
+    const autoOff = this._val(d, "auto_off");
+    const autoBr = this._val(d, "auto_brightness");
+    const timing = this._box("Zeitablauf", "Ohne Berührung: erst Bildschirmschoner (falls an), dann Bildschirm aus (falls „Automatisch ausschalten“ an).", [
+      this._row("Bildschirmschoner", { help: "Inhalt des Schoners unter „Schoner“" }, this._toggle(!!sv.enabled, (x) => saveSaver({ enabled: x }))),
+      sv.enabled ? this._row("Zeit bis Schoner", { help: "Zeit ohne Berührung bis zum Schoner" }, this._el("span", {},
+        this._el("input", { type: "number", min: 5, max: 3600, step: 5, value: sv.after, onchange: (ev) => saveSaver({ after: Number(ev.target.value) }) }),
+        this._el("span", { class: "unit" }, " s"))) : null,
+      this._r(d, "auto_off"),
+      autoOff === false ? null : this._r(d, "screen_saver_delay")]);
+    const wake = this._box("Aufwecken", "Was den Bildschirm aus dem dunklen Zustand oder dem Schoner holt", [
+      this._r(d, "wake_on_touch"), this._r(d, "proximity_action"), this._r(d, "notification_action")]);
+    const light = this._box("Helligkeit", null, [this._r(d, "auto_brightness")],
+      ["screen-light", autoBr === false ? [] : [this._r(d, "lux_dark"), this._r(d, "lux_bright")]]);
+    return [[timing, wake], [light]];
+  }
+
+  _areaSaver(d) {
+    const v = d.saver || {};
+    if (!v.enabled) {
+      const card = this._card("Bildschirmschoner", { help: "Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards." });
+      this._headToggle(card, false, (on) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes: { enabled: on } }));
+      return [[card], []];
+    }
+    return this._saver(d);
+  }
+
+  _areaLook(d) {
+    const dash = this._box("Dashboard", null, [this._r(d, "dashboard"), this._r(d, "home_on_wake"), this._r(d, "theme"), this._r(d, "theme_mode")],
+      ["look-dash", [this._r(d, "header"), this._r(d, "zoom")]]);
+    return [[dash], [this._liveBadges(d)]];
+  }
+
+  _areaFeatures(d) { return [[this._thermostat(d)], [this._voice(d), this._features(d)]]; }
+
+  _areaSystem(d) {
+    const upd = this._box("Updates", null, [this._r(d, "app_update"), this._r(d, "update_channel"),
+      this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
+    const diag = this._box("Diagnose", null, [
+      ...DIAGNOSE.slice(1).map(([k, l]) => this._valRow(l, this._txt(d, k))),
+      this._r(d, "problems"), this._r(d, "reset_ignored")]);
+    const [remote, danger] = this._system(d);
+    return [[upd, diag], [remote, danger]];
   }
 
   _entRow(d, key, label, help) {
@@ -694,6 +850,17 @@ class HaPanelPanel extends HTMLElement {
   // HP-090: Seite beim Einschalten (Standard: Startseite)
   _homeView(d) {
     const v = d.settings?.home_view?.value || "";
+    const views = this._viewsOf(d);
+    // Standard (leer) = erste Ansicht; bei nur einer Ansicht keine Auswahl
+    const opts = (views || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
+    if (opts.length < 2) return null;
+    const cur = v && opts.some(([p]) => p === v) ? v : opts[0][0];
+    return this._el("div", { class: "guide" }, this._row("Dashboard-Seiten", null,
+      this._select(cur, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p === opts[0][0] ? "" : p }))));
+  }
+
+  // Ansichten des Dashboards [Pfad, Titel, Unteransicht]; lädt beim ersten Aufruf nach (null = lädt, [] = keine)
+  _viewsOf(d) {
     const views = this._views?.[d.target];
     if (views === undefined && d.target) {
       this._views = this._views || {};
@@ -702,12 +869,7 @@ class HaPanelPanel extends HTMLElement {
         .then((cfg) => { this._views[d.target] = (cfg.views || []).map((x, i) => [x.path || String(i), x.title || x.path || `Ansicht ${i + 1}`, x.subview]); this._render(); })
         .catch(() => { this._views[d.target] = []; this._render(); });
     }
-    // Standard (leer) = erste Ansicht; bei nur einer Ansicht keine Auswahl
-    const opts = (views || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
-    if (opts.length < 2) return null;
-    const cur = v && opts.some(([p]) => p === v) ? v : opts[0][0];
-    return this._el("div", { class: "guide" }, this._row("Dashboard-Seiten", null,
-      this._select(cur, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p === opts[0][0] ? "" : p }))));
+    return this._views?.[d.target];
   }
 
   _fold(key, title, extra) {
@@ -717,28 +879,13 @@ class HaPanelPanel extends HTMLElement {
       this._el("h3", {}, title), extra ? this._el("span", { class: "muted" }, extra) : null, this._el("span", { class: "chev" }, "▶"));
   }
 
-  // --- Erweitert (ab 0.56.0, volle Breite, zugeklappt): adb und App (ab 0.53.0, HP-088): HA Panel oder Shelly Stargate,
-  // deinstallieren, Werkseinstellung. Offen bleibt sie, solange eine Aktion läuft oder bestätigt werden muss.
+  // --- System (ab 0.60.0): Fernwartung (adb, Geräteseite, App-Wechsel HP-088) und Gefahrenzone (Deinstallieren, Werkseinstellung) ---
   _system(d) {
     const stargate = d.app === "stargate";
-    this._open = this._open || new Set();
-    const open = this._open.has("system") || this._busy === d.id || String(this._armed || "").startsWith(`app:${d.id}:`) || !!this._msgApp;
-    const card = this._card("", { sub: `${stargate ? "Läuft mit Shelly Stargate" : "Läuft mit HA Panel"} · adb, App-Wechsel, Deinstallieren, Werkseinstellungen` });
-    card.classList.add("wide");
-    const head = card.querySelector(".card-header");
-    head.classList.add("fold");
-    head.replaceChildren(this._el("span", { style: "flex:1" }, "Erweitert",
-      this._info("card:Erweitert", "Selten gebraucht: Fernwartung (adb) und App-Wechsel. Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit.")),
-      this._el("span", { class: "chev", style: open ? "transform:rotate(90deg)" : "" }, "▶"));
-    head.onclick = () => { this._open.has("system") ? this._open.delete("system") : this._open.add("system"); this._render(); };
-    head.style.cursor = "pointer";
-    const c = card.content;
-    if (!open) { c.remove(); return card; }
-    for (const [k, l, h] of SYSTEM_ROWS) { const r = this._entRow(d, k, l, h); if (r) c.append(r); }
     const act = (action, label, warn) => {
       const key = `app:${d.id}:${action}`;
       const armed = this._armed === key;
-      return this._el("button", { class: "t", disabled: this._busy === d.id, onclick: async () => {
+      return this._el("button", { class: `t${action === "uninstall" || action === "factory_reset" ? " danger" : ""}`, disabled: this._busy === d.id, onclick: async () => {
         if (!armed) { this._armed = key; this._render(); setTimeout(() => { if (this._armed === key) { this._armed = null; this._render(); } }, 4000); return; }
         this._armed = null; this._busy = d.id; this._msgApp = ""; this._render();
         try {
@@ -749,26 +896,34 @@ class HaPanelPanel extends HTMLElement {
         this._busy = null; this._render();
       } }, this._busy === d.id ? "Läuft …" : armed ? (warn || "Wirklich?") : label);
     };
+    const remote = this._card("Fernwartung", { sub: stargate ? "Läuft mit Shelly Stargate" : "Läuft mit HA Panel",
+      help: "Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit." });
+    const c = remote.content;
+    const adb = this._r(d, "adb");
+    if (adb) c.append(adb);
+    if (d.ha_device) c.append(this._row(stargate ? "Gerät (Shelly)" : "Gerät (HA Panel)", { help: "Geräteseite in Home Assistant für die gerade laufende App" },
+      this._el("button", { class: "t", onclick: () => { history.pushState(null, "", `/config/devices/device/${d.ha_device}`); window.dispatchEvent(new CustomEvent("location-changed")); } }, "Öffnen")));
     c.append(this._row(stargate ? "Zu HA Panel wechseln" : "Zu Shelly Stargate wechseln",
       { help: stargate ? "HA Panel wieder als Startbildschirm, Shelly-Eintrag wird deaktiviert" : "Shelly-App als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann" },
       act(stargate ? "hapanel" : "stargate", "Umschalten")));
-    c.append(this._row("HA Panel deinstallieren", { help: "Entfernt die App vom Display und das Display aus HA Panel; Shelly Stargate wird Startbildschirm. Einstellungen (Thermostat, Sprachassistent, Funktionen, Anzeige) bleiben gesichert und kommen beim erneuten Einrichten zurück." },
-      act("uninstall", "Deinstallieren", "Wirklich deinstallieren?")));
-    c.append(this._row("Werkseinstellungen", { help: "Deinstalliert HA Panel und setzt das Display über Shelly zurück (WLAN, Einstellungen). Danach neu einrichten." },
-      act("factory_reset", "Zurücksetzen", "Wirklich zurücksetzen?")));
-    if (d.ha_device) c.append(this._row(stargate ? "Gerät (Shelly)" : "Gerät (HA Panel)", { help: "Geräteseite in Home Assistant für die gerade laufende App" },
-      this._el("button", { class: "t", onclick: () => { history.pushState(null, "", `/config/devices/device/${d.ha_device}`); window.dispatchEvent(new CustomEvent("location-changed")); } }, "Öffnen")));
     if (d.shelly) c.append(this._el("div", { class: "muted" }, `Shelly-Integration: ${d.shelly}`));
-    if (this._msgApp) c.append(this._el("div", { class: "err" }, this._msgApp));
-    return card;
+    const danger = this._card("Gefahrenzone", { help: "Nicht rückgängig zu machen. Zweimal antippen (Sicherheitsabfrage)." });
+    danger.classList.add("danger");
+    danger.content.append(
+      this._row("HA Panel deinstallieren", { help: "Entfernt die App vom Display und das Display aus HA Panel; Shelly Stargate wird Startbildschirm. Einstellungen (Thermostat, Sprachassistent, Funktionen, Anzeige) bleiben gesichert und kommen beim erneuten Einrichten zurück." },
+        act("uninstall", "Deinstallieren", "Wirklich deinstallieren?")),
+      this._row("Werkseinstellungen", { help: "Deinstalliert HA Panel und setzt das Display über Shelly zurück (WLAN, Einstellungen). Danach neu einrichten." },
+        act("factory_reset", "Zurücksetzen", "Wirklich zurücksetzen?")));
+    if (this._msgApp) danger.content.append(this._el("div", { class: "err" }, this._msgApp));
+    return [remote, danger];
   }
 
   // --- Funktionen (HP-086) ---
   _features(d) {
-    const card = this._card("Funktionen", {
+    const card = this._card("Hardware", {
       help: "Abgewählte Funktionen verlieren ihre Entitäten; das Display liest und meldet sie nicht mehr." });
     const c = card.content;
-    const extra = FEATURE_ROWS.map(([k, l, h]) => this._entRow(d, k, l, h)).filter(Boolean);
+    const extra = [this._r(d, "bt_proxy")].filter(Boolean);
     if (!d.features.length) { c.append(this._el("div", { class: "muted" }, "Keine abwählbaren Funktionen gemeldet (Display noch nicht verbunden?)."), ...extra); return card; }
     const relay = d.thermostat.enabled ? `relay_${(d.thermostat.relay || 0) + 1}` : null;
     for (const f of d.features) {
@@ -1033,91 +1188,92 @@ class HaPanelPanel extends HTMLElement {
     }
   }
 
-  // --- Bildschirmschoner (HP-043, ab 0.55.0, App ab 2.16) ---
+  // --- Bildschirmschoner (ab 0.60.0 eigener Bereich, nur bei eingeschaltetem Schoner): Inhalt, Fotos, Infos und Wiedergabe ---
+  // Rückgabe: [linke Karten, rechte Karten]. Ein/Aus und „Zeit bis Schoner“ stehen unter Bildschirm › Zeitablauf.
   _saver(d) {
     const v = d.saver || {};
     const save = (changes) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes });
-    const card = this._card("Bildschirmschoner", { help: "Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Ist „Automatisch ausschalten“ an, geht der Bildschirm „Zeit bis Aus“ nach Beginn des Schoners aus." });
-    const c = card.content;
     const states = this._hass?.states || {};
     const name = (id) => states[id]?.attributes?.friendly_name || id;
     const ids = (pred) => Object.keys(states).filter(pred).sort((a, b) => name(a).localeCompare(name(b)));
-    this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }));
-    if (!v.enabled) return card;
-    const lock = v.enabled ? null : "Erst „Bildschirmschoner einschalten“.";
-    const num = (key, min, max, step = 1) => this._el("input", { type: "number", min, max, step, value: v[key], disabled: !!lock,
-      onchange: (ev) => save({ [key]: Number(ev.target.value) }) });
-    // ab 0.59.0: Schalter „Bildschirmschoner“ (Steuerung, Entität optional)
-    const sw = this._setRow(d, "saver", "Schoner jetzt", "An: Schoner sofort zeigen. Hat HA (Automation) ihn eingeschaltet, wird er gehalten: kein automatisches Ausschalten, nach einer Berührung kehrt er nach „Zeit bis Schoner“ zurück. Aus: Dashboard. Als Entität: Schalter „Bildschirmschoner“ (Symbol rechts).");
-    if (sw) c.append(sw);
-    c.append(this._row("Zeit bis Schoner (s)", { help: "Zeit ohne Berührung bis zum Schoner", lock }, num("after", 5, 3600, 5)));
-    c.append(this._row("Inhalt", { lock }, this._select(v.content, [["clock", "Uhr und Infos"], ["photos", "Fotos mit Uhr"], ["dashboard", "Dashboard-Seite"]], (x) => save({ content: x }))));
+    const num = (key, min, max, step, unit) => this._el("span", {}, this._el("input", { type: "number", min, max, step, value: v[key],
+      onchange: (ev) => save({ [key]: Number(ev.target.value) }) }), unit ? this._el("span", { class: "unit" }, ` ${unit}`) : null);
+    const remove = (onclick) => this._el("button", { class: "t", onclick }, "Entfernen");
+
+    // Inhalt
+    const main = [this._row("Inhalt", null, this._select(v.content, [["clock", "Uhr und Infos"], ["photos", "Fotos mit Uhr"], ["dashboard", "Dashboard-Seite"]], (x) => save({ content: x })))];
+    const mainAdv = [];
     if (v.content === "dashboard") {
-      const views = (this._views?.[d.target] || []).map(([p, t]) => [p, t]);
-      c.append(this._row("Seite", { help: "Seite des Dashboards (Pfad oder Nummer), die der Schoner zeigt", lock },
+      const views = (this._viewsOf(d) || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
+      main.push(this._row("Seite", { help: "Seite des Dashboards (Pfad oder Nummer), die der Schoner zeigt" },
         views.length ? this._select(v.view, [["", "– bitte wählen –"], ...views], (x) => save({ view: x }))
-          : this._el("input", { type: "text", value: v.view, placeholder: "z. B. uhr oder 2", disabled: !!lock, onchange: (ev) => save({ view: ev.target.value }) })));
+          : this._el("input", { type: "text", value: v.view, placeholder: "z. B. uhr oder 2", onchange: (ev) => save({ view: ev.target.value }) })));
     } else {
-      c.append(this._row("Uhr", { lock }, this._select(v.clock, [["digital", "Digital"], ["analog", "Analog"]], (x) => save({ clock: x }))));
-      c.append(this._row("Sekunden", { lock }, this._toggle(v.seconds, (on) => save({ seconds: on }), !!lock)));
-      c.append(this._row("Datum", { lock }, this._toggle(v.date, (on) => save({ date: on }), !!lock)));
-      c.append(this._row("Wetter", { lock }, this._entityPicker(v.weather, { domains: ["weather"], label: "– ohne –", disabled: !!lock }, (x) => save({ weather: x }))));
+      main.push(this._row("Uhr", null, this._select(v.clock, [["digital", "Digital"], ["analog", "Analog"]], (x) => save({ clock: x }))));
+      main.push(this._row("Wetter", { help: "Tippen auf das Wetter öffnet die Wetter-Details" },
+        this._entityPicker(v.weather, { domains: ["weather"], label: "– ohne –" }, (x) => save({ weather: x }))));
+      mainAdv.push(this._row("Sekunden", null, this._toggle(v.seconds, (on) => save({ seconds: on }))));
+      mainAdv.push(this._row("Datum", null, this._toggle(v.date, (on) => save({ date: on }))));
     }
+    mainAdv.push(this._row("Helligkeit im Schoner", { help: "0 = wie im Dashboard" }, num("dim", 0, 100, 5, "%")));
+    const content = this._box("Bildschirmschoner", "Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Wann er kommt: Bildschirm › Zeitablauf.",
+      main, ["saver-main", mainAdv]);
+
+    // Fotos (Quellen als Liste; Medienordner per Auswahlfenster, Bild-URL nur auf Wunsch)
+    let photos = null;
     if (v.content === "photos") {
-      c.append(this._row("Fotos", { help: "Mehrere Quellen möglich: Medienordner (Auswahlfenster, auch Immich oder Google Fotos über HA), „zufall“ (Zufallsfotos aus dem Internet), „wetter“ (Fotos passend zum aktuellen Wetter, Wetter-Entität nötig), Bild- oder Kamera-Entität (image.…, camera.…) oder Bild-URL (ab App 2.17)", lock }));
-      // ab 0.56.0: Quellen als Liste mit Entfernen; Medienordner über Auswahlfenster (media_source/browse_media), Bild-URL als Eingabe
       const lines = (v.photos || "").split("\n").map((l) => l.trim()).filter(Boolean);
       const setLines = (ls) => save({ photos: ls.join("\n") });
       const addLine = (x) => { if (x && !lines.includes(x)) setLines([...lines, x]); };
       const label = (l) => l === "zufall" ? "Zufallsfotos (Internet)" : l === "wetter" ? "Wetterbilder (Internet)"
         : /^(image|camera)\./.test(l) ? `${name(l)} (${l.split(".")[0]})` : l.startsWith("media-source://") ? `Medienordner ${decodeURIComponent(l.replace(/^media-source:\/\/media_source\/?/, "").replace(/^media-source:\/\//, "")) || "(alle)"}` : l;
-      for (const l of lines) c.append(this._row(label(l), { status: l === label(l) || l === "zufall" || l === "wetter" ? null : l, lock },
-        this._el("button", { class: "t", disabled: !!lock, onclick: () => setLines(lines.filter((x) => x !== l)) }, "Entfernen")));
-      c.append(this._row("Quelle hinzufügen", { lock }, this._select("", [["", "– wählen –"], ["zufall", "Zufallsfotos (Internet)"], ["wetter", "Wetterbilder (Internet)"],
-        ["@media", "Medienordner …"], ["@url", "Bild-URL …"],
-        ...ids((e) => e.startsWith("image.") || e.startsWith("camera.")).map((e) => [e, `${name(e)} (${e.split(".")[0]})`])],
+      const rows = lines.map((l) => this._row(label(l), { status: l === label(l) || l === "zufall" || l === "wetter" ? null : l },
+        remove(() => setLines(lines.filter((x) => x !== l)))));
+      if (!lines.length) rows.push(this._el("div", { class: "muted" }, "Noch keine Quelle gewählt."));
+      rows.push(this._row("Quelle hinzufügen", { help: "Medienordner (auch Immich oder Google Fotos über HA), Zufallsfotos, Wetterbilder (Wetter-Entität nötig), Bild- oder Kamera-Entität oder Bild-URL" },
+        this._select("", [["", "– wählen –"], ["zufall", "Zufallsfotos (Internet)"], ["wetter", "Wetterbilder (Internet)"],
+          ["@media", "Medienordner …"], ["@url", "Bild-URL …"],
+          ...ids((e) => e.startsWith("image.") || e.startsWith("camera.")).map((e) => [e, `${name(e)} (${e.split(".")[0]})`])],
         (x) => { if (x === "@media") this._mediaBrowse(""); else if (x === "@url") { this._photoUrl = true; this._render(); } else addLine(x); })));
-      if (this._photoUrl && !lock) c.append(this._row("Bild-URL", null, this._el("input", { type: "url", placeholder: "https://…", style: "flex:1 1 200px",
+      if (this._photoUrl) rows.push(this._row("Bild-URL", null, this._el("input", { type: "url", placeholder: "https://…", style: "flex:1 1 200px",
         onchange: (ev) => { this._photoUrl = false; addLine(ev.target.value.trim()); } }),
-        this._el("button", { class: "t", onclick: () => { this._photoUrl = false; this._render(); } }, "Abbrechen")));
-      if (this._media && !lock) c.append(this._mediaPane((id) => addLine(id)));
-      // ab 0.58.0 (HP-102): Wetterbilder – Fotos aus dem HA-Panel-Repository, bewegtes Wetter darüber oder gezeichnet
-      if (lines.includes("wetter")) c.append(this._row("Wetterbilder", { help: "Fotos: freie Wetterfotos (HA-Panel auf GitHub). Fotos mit bewegtem Wetter: Regen, Schnee, Blitze, Nebel, Sterne über dem Foto. Animiert: gezeichnetes Wetterbild mit Himmel, Sonne/Mond und ziehenden Wolken (ab App 2.27)", lock },
-        this._select(v.weather_style || "photo_fx", [["photo", "Fotos"], ["photo_fx", "Fotos mit bewegtem Wetter"], ["animated", "Animiert (gezeichnet)"]], (x) => save({ weather_style: x }))));
-      // ab 0.58.0b5: ob und wie die Bilder wechseln
+      this._el("button", { class: "t", onclick: () => { this._photoUrl = false; this._render(); } }, "Abbrechen")));
+      if (this._media) rows.push(this._mediaPane((id) => addLine(id)));
       const change = v.photo_change || "interval";
-      c.append(this._row("Bildwechsel", { help: "Alle N Sekunden, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)", lock },
+      rows.push(this._row("Bildwechsel", { help: "Nach Zeit, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)" },
         this._select(change, [["interval", "Nach Zeit"], ...(lines.includes("wetter") ? [["weather", "Bei Wetter- oder Tageszeitwechsel"]] : []), ["off", "Kein Wechsel"]], (x) => save({ photo_change: x }))));
-      if (change === "interval") c.append(this._row("Wechsel nach (s)", { lock }, num("photo_interval", 5, 3600, 5)));
-      c.append(this._row("Übergang", { help: "Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt (ab App 2.27b8)", lock },
+      const adv = [];
+      if (change === "interval") adv.push(this._row("Wechsel nach", null, num("photo_interval", 5, 3600, 5, "s")));
+      adv.push(this._row("Übergang", { help: "Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt" },
         this._select(v.photo_transition || "fade", [["fade", "Überblenden"], ["kenburns", "Überblenden + langsamer Zoom"], ["cut", "Harter Schnitt"]], (x) => save({ photo_transition: x }))));
-      if ((v.photo_transition || "fade") !== "cut") c.append(this._row("Übergangsdauer (ms)", { lock }, num("transition_ms", 200, 5000, 100)));
+      if ((v.photo_transition || "fade") !== "cut") adv.push(this._row("Übergangsdauer", null, num("transition_ms", 200, 5000, 100, "ms")));
+      if (lines.includes("wetter")) adv.push(this._row("Wetterbilder", { help: "Fotos: freie Wetterfotos (HA-Panel auf GitHub). Mit bewegtem Wetter: Regen, Schnee, Blitze, Nebel, Sterne über dem Foto. Animiert: gezeichnetes Wetterbild mit Himmel, Sonne/Mond und ziehenden Wolken." },
+        this._select(v.weather_style || "photo_fx", [["photo", "Fotos"], ["photo_fx", "Fotos mit bewegtem Wetter"], ["animated", "Animiert (gezeichnet)"]], (x) => save({ weather_style: x }))));
+      photos = this._box("Fotos", null, rows, ["saver-photos", adv]);
     }
-    c.append(this._row("Helligkeit im Schoner (%)", { help: "0 = wie im Dashboard", lock }, num("dim", 0, 100, 5)));
+
+    // Infos und Wiedergabe
+    let infos = null;
     if (v.content !== "dashboard") {
-      c.append(this._row("Info-Entitäten", { help: "Bis zu 8: Kalender (nächster Termin), To-do-Listen (offene Einträge), Sensorwerte, Wiedergabe (Titel)", lock }));
+      const rows = [];
       const list = [...(v.entities || [])];
-      for (const id of list) c.append(this._row(name(id), { status: id, lock },
-        this._el("button", { class: "t", disabled: !!lock, onclick: () => save({ entities: list.filter((x) => x !== id) }) }, "Entfernen")));
+      rows.push(this._el("h3", {}, "Info-Entitäten", this._info("row:Info-Entitäten", "Bis zu 8: Kalender (nächster Termin), To-do-Listen (offene Einträge), Sensorwerte, Wiedergabe (Titel)")));
+      for (const id of list) rows.push(this._row(name(id), { status: id }, remove(() => save({ entities: list.filter((x) => x !== id) }))));
       if (list.length < 8) {
         const doms = ["calendar", "todo", "sensor", "binary_sensor", "media_player", "climate", "input_number", "input_boolean", "input_select", "input_text", "switch", "light", "cover", "lock", "person"];
-        c.append(this._row("Hinzufügen", { lock }, this._entityPicker("", { domains: doms, filter: (e) => !list.includes(e), label: "Entität wählen", disabled: !!lock },
+        rows.push(this._row("Hinzufügen", null, this._entityPicker("", { domains: doms, filter: (e) => !list.includes(e), label: "Entität wählen" },
           (x) => { if (x) save({ entities: [...list, x] }); })));
       }
-    }
-    if (v.content !== "dashboard") {
-      // ab 0.56.1: Wiedergabe – nur sichtbar, während etwas spielt; Tippen öffnet die Details (ab App 2.22)
-      c.append(this._row("Wiedergabe", { help: "Mediaplayer (bis zu 4) erscheinen nur, während etwas spielt: Titel, Künstler, optional kleines Cover, ohne Tasten. Tippen öffnet die Details des Players (ab App 2.22). Tippen auf das Wetter öffnet die Wetter-Details.", lock }));
       const media = [...(v.media || [])];
-      for (const id of media) c.append(this._row(name(id), { status: id, lock },
-        this._el("button", { class: "t", disabled: !!lock, onclick: () => save({ media: media.filter((x) => x !== id) }) }, "Entfernen")));
+      rows.push(this._el("h3", {}, "Wiedergabe", this._info("row:Wiedergabe", "Mediaplayer (bis zu 4) erscheinen nur, während etwas spielt: Titel, Künstler, optional kleines Cover, ohne Tasten. Tippen öffnet die Details des Players.")));
+      for (const id of media) rows.push(this._row(name(id), { status: id }, remove(() => save({ media: media.filter((x) => x !== id) }))));
       if (media.length < 4) {
-        c.append(this._row("Mediaplayer hinzufügen", { lock }, this._entityPicker("", { domains: ["media_player"], filter: (e) => !media.includes(e), label: "Mediaplayer wählen", disabled: !!lock },
+        rows.push(this._row("Mediaplayer hinzufügen", null, this._entityPicker("", { domains: ["media_player"], filter: (e) => !media.includes(e), label: "Mediaplayer wählen" },
           (x) => { if (x) save({ media: [...media, x] }); })));
       }
-      c.append(this._row("Cover anzeigen", { lock }, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }), !!lock)));
+      infos = this._box("Infos und Wiedergabe", null, rows, ["saver-infos", [this._row("Cover anzeigen", null, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on })))]]);
     }
-    return card;
+    return [[content, photos], [infos]];
   }
 
   // --- Medienordner wählen (ab 0.56.0): Ordner in HA-Medien durchklicken, „Diesen Ordner nehmen“ ---
@@ -1159,21 +1315,12 @@ class HaPanelPanel extends HTMLElement {
   _liveBadges(d) {
     const b = d.badges || {};
     const save = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
-    const card = this._card("Live-Badges", { help: "Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht (ab App 2.28). Aus: nur Leuchtbalken am Rand." });
+    const card = this._card("Live-Badges", { help: "Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht Aus: nur Leuchtbalken am Rand." });
     const c = card.content;
     this._headToggle(card, b.enabled !== false, (on) => save({ enabled: on }));
     if (b.enabled === false) return card;
-    c.append(this._row("Badge-Leiste einblenden", { help: "Hat eine Ansicht keine Badges, wird für die Live-Badges eine Leiste eingeblendet (ohne laufende Aktivität unsichtbar)" },
-      this._toggle(b.row !== false, (on) => save({ row: on }))));
     // Seiten des Dashboards (Mehrfachauswahl, leer = alle)
-    const views = this._views?.[d.target];
-    if (views === undefined && d.target) {
-      this._views = this._views || {};
-      this._views[d.target] = null;
-      this._hass.callWS({ type: "lovelace/config", url_path: d.target })
-        .then((cfg) => { this._views[d.target] = (cfg.views || []).map((x, i) => [x.path || String(i), x.title || x.path || `Ansicht ${i + 1}`, x.subview]); this._render(); })
-        .catch(() => { this._views[d.target] = []; this._render(); });
-    }
+    const views = this._viewsOf(d);
     const opts = (views || []).filter((x) => !x[2]);
     const sel = new Set(b.views || []);
     const all = !sel.size;
@@ -1192,7 +1339,10 @@ class HaPanelPanel extends HTMLElement {
         ...opts.map(([p, t]) => this._el("label", {}, this._el("input", { type: "checkbox", checked: !all && sel.has(p), disabled: false,
           onchange: (ev) => toggle(p, ev.target.checked) }), t))));
     c.append(this._row("Anzeigen auf", { help: "Auf welchen Seiten des Dashboards die Live-Badges erscheinen" }, opts.length ? box : this._el("span", { class: "muted" }, "Alle Seiten")));
-    c.append(this._row("Einsortieren", null, this._select(b.pos || "center", [["start", "Links vom ersten Badge"], ["center", "Mittig"], ["end", "Rechts vom letzten Badge"]], (x) => save({ pos: x }))));
+    c.append(this._adv("look-badges", [
+      this._row("Badge-Leiste einblenden", { help: "Hat eine Ansicht keine Badges, wird für die Live-Badges eine Leiste eingeblendet (ohne laufende Aktivität unsichtbar)" },
+        this._toggle(b.row !== false, (on) => save({ row: on }))),
+      this._row("Einsortieren", null, this._select(b.pos || "center", [["start", "Links vom ersten Badge"], ["center", "Mittig"], ["end", "Rechts vom letzten Badge"]], (x) => save({ pos: x })))]));
     return card;
   }
 
@@ -1200,18 +1350,16 @@ class HaPanelPanel extends HTMLElement {
   _voice(d) {
     const v = d.voice || {};
     const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
-    const card = this._card("Sprachassistent", { help: "Aktivwort auf dem Display, Antwort vom Assistenten in HA (ab App 1.94)" });
+    const card = this._card("Sprachassistent", { help: "Aktivwort auf dem Display, Antwort vom Assistenten in HA" });
     const c = card.content;
     this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }));
     if (!v.enabled) return card;
-    c.append(this._el("div", { class: "muted" }, "Assistent wählen: Entität „Assistent“ des Displays"));
-    // ab 0.52.0: bei ausgeschaltetem Assistenten sichtbar, aber gesperrt
-    const lock = v.enabled ? null : "Erst „Sprachassistent einschalten“.";
-    c.append(this._row("Aktivwort", { lock }, this._select(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))));
-    c.append(this._row(`Empfindlichkeit ${v.sensitivity ?? "–"} %`, { help: "Höher: erkennt leiser und weiter weg, aber öfter versehentlich", lock },
-      this._el("input", { type: "range", min: 0, max: 100, step: 5, value: v.sensitivity,
-        onchange: (ev) => save({ sensitivity: Number(ev.target.value) }) })));
-    c.append(this._row("Ton beim Aktivwort", { lock }, this._toggle(v.sound, (on) => save({ sound: on }))));
+    c.append(this._row("Aktivwort", { help: "Den Assistenten wählt die Entität „Assistent“ des Displays" }, this._select(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))));
+    c.append(this._adv("features-voice", [
+      this._row(`Empfindlichkeit ${v.sensitivity ?? "–"} %`, { help: "Höher: erkennt leiser und weiter weg, aber öfter versehentlich" },
+        this._el("input", { type: "range", min: 0, max: 100, step: 5, value: v.sensitivity,
+          onchange: (ev) => save({ sensitivity: Number(ev.target.value) }) })),
+      this._row("Ton beim Aktivwort", null, this._toggle(v.sound, (on) => save({ sound: on })))]));
     return card;
   }
 

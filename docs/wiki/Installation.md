@@ -13,7 +13,9 @@
 2. Install **HA Panel**, restart Home Assistant.
 3. Settings › Devices & services › **Add integration** › *HA Panel*. Only one entry is allowed; it serves all displays.
 
-The integration adds the sidebar page **HA Panel** (admins only) with all display settings.
+The integration adds the sidebar page **HA Panel** (admins only) with all display settings: one tab per display, then the
+sections *Overview*, *Screen*, *Screensaver*, *Appearance*, *Functions* and *System*. Rarely used settings sit under
+*Advanced* at the bottom of each card. A section can be linked directly, e.g. `/hapanel#saver`.
 
 ## 2. App source
 
