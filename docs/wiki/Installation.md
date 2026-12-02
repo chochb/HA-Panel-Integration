@@ -18,6 +18,7 @@ sections *Overview*, *Screen*, *Screensaver*, *Thermostat*, *Appearance*, *Funct
 *Advanced* at the bottom of each card. A section can be linked directly, e.g. `/hapanel#saver`.
 Status pills above each section show connection, versions and load; *Open device* leads to the HA device page. *?* in the
 header explains the page and lets you hide help icons or entity switches; a card's info icon opens detailed help with diagrams.
+The *⋮* menu of a card resets it to defaults or copies its settings to other displays.
 
 ## 2. App source
 

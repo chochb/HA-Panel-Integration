@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.61.0b1 (beta)
+
+### Sidebar: card menu
+- *⋮* on the cards Timing, Wake, Brightness, Screensaver, Photos, Infos and playback, Live badges and Voice assistant.
+- *Reset to defaults*: the card's settings go back to the values of a new setup (with confirmation).
+- *Copy to other displays*: pick displays; settings a display does not have or that are unavailable are skipped and listed.
+- WebSocket `hapanel/config/card` (`reset` / `copy`).
+
 ## 0.60.0
 
 Sidebar redesign, stable release of 0.60.0b2–b8:
