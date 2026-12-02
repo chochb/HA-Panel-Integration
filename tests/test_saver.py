@@ -31,10 +31,11 @@ def test_layout_options() -> None:
     assert saver.default_slot("photos") == "bl" and saver.default_slot("clock") == "c"
 
 
-def test_weather_source_and_pexels_query():
-    from custom_components.hapanel import pexels, saver
-    assert saver.normalize({"weather_source": "pexels"})["weather_source"] == "pexels"
+def test_weather_source_and_pixabay_query():
+    from custom_components.hapanel import pixabay, saver
+    assert saver.normalize({"weather_source": "pixabay"})["weather_source"] == "pixabay"
+    assert saver.normalize({"weather_source": "pexels"})["weather_source"] == "pixabay"
     assert saver.normalize({"weather_source": "x"})["weather_source"] == "repo"
-    assert pexels.query("rainy", "night") == "rain landscape night"
-    assert pexels.query("clear-night", "night") == "starry night sky landscape"
-    assert pexels.query("unknown", "day") == "weather sky landscape"
+    assert pixabay.query("rainy", "night") == "rain landscape night"
+    assert pixabay.query("clear-night", "night") == "starry sky night landscape"
+    assert pixabay.query("unknown", "day") == "sky landscape"

@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.61.0b5 (beta)
+
+Needs app **2.29b5**.
+- Weather photos: **Pixabay replaces Pexels** as optional source. Enter your own free Pixabay API key (checked on
+  saving, kept in HA). As Pixabay requires, search results are cached for 24 h and images are not hotlinked: HA
+  downloads each photo on first use, keeps up to 300 locally (`<config>/hapanel/pixabay`) and serves them to the
+  displays. The photographer is credited in the caption. A saved Pexels choice switches to Pixabay.
+
 ## 0.61.0b4 (beta)
 
 Needs app **2.29b4** for Pexels photos.

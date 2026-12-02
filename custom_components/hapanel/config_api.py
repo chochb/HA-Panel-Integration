@@ -32,8 +32,12 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_device_gestures,
-                    ws_config_pexels, ws_device_weather_photos):
+                    ws_config_pixabay, ws_device_weather_photos):
         websocket_api.async_register_command(hass, handler)
+    if getattr(hass, "http", None) is not None:
+        from .pixabay import PixabayImageView
+
+        hass.http.register_view(PixabayImageView())
 
 
 def _hash() -> str:
@@ -374,19 +378,19 @@ async def ws_device_gestures(hass: HomeAssistant, connection: websocket_api.Acti
 
 
 @websocket_api.require_admin
-@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/pexels", vol.Optional("key"): str})
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/pixabay", vol.Optional("key"): str})
 @websocket_api.async_response
-async def ws_config_pexels(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """ab 0.61.0b4: Pexels-Schlüssel prüfen und speichern (leer = entfernen); ohne key nur Status."""
-    from . import pexels
+async def ws_config_pixabay(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0b4: Pixabay-Schlüssel prüfen und speichern (leer = entfernen); ohne key nur Status."""
+    from . import pixabay
 
     if "key" in msg:
         try:
-            await pexels.async_set_key(hass, msg["key"])
-        except pexels.PexelsError as err:
-            connection.send_error(msg["id"], "pexels", str(err))
+            await pixabay.async_set_key(hass, msg["key"])
+        except pixabay.PixabayError as err:
+            connection.send_error(msg["id"], "pixabay", str(err))
             return
-    connection.send_result(msg["id"], {"set": bool(pexels.api_key(hass))})
+    connection.send_result(msg["id"], {"set": bool(pixabay.api_key(hass))})
 
 
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/device/weather_photos", vol.Required("device_id"): str,
@@ -394,16 +398,16 @@ async def ws_config_pexels(hass: HomeAssistant, connection: websocket_api.Active
                                   vol.Optional("orientation", default="landscape"): str})
 @websocket_api.async_response
 async def ws_device_weather_photos(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """ab 0.61.0b4: Wetterfotos von Pexels für den Schoner (url, by, link)."""
-    from . import pexels
+    """ab 0.61.0b4: Wetterfotos von Pixabay für den Schoner (url = eigene Auslieferung, by, link)."""
+    from . import pixabay
 
     if _own_display(hass, connection, msg["device_id"]) is None:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
     try:
-        photos = await pexels.async_search(hass, msg["condition"], msg["phase"], msg["orientation"])
-    except pexels.PexelsError as err:
-        connection.send_error(msg["id"], "pexels", str(err))
+        photos = await pixabay.async_search(hass, msg["condition"], msg["phase"], msg["orientation"])
+    except pixabay.PixabayError as err:
+        connection.send_error(msg["id"], "pixabay", str(err))
         return
     connection.send_result(msg["id"], {"photos": photos})
 

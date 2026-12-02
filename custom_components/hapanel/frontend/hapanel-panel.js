@@ -1731,11 +1731,11 @@ class HaPanelPanel extends HTMLElement {
       if ((v.photo_transition || "fade") !== "cut") adv.push(this._row("Übergangsdauer", null, num("transition_ms", 200, 5000, 100, "ms")));
       if (lines.includes("wetter")) adv.push(this._row("Wetterbilder", { help: "Fotos: freie Wetterfotos (HA-Panel auf GitHub). Mit bewegtem Wetter: Regen, Schnee, Blitze, Nebel, Sterne über dem Foto. Animiert: gezeichnetes Wetterbild mit Himmel, Sonne/Mond und ziehenden Wolken." },
         this._select(v.weather_style || "photo_fx", [["photo", "Fotos"], ["photo_fx", "Fotos mit bewegtem Wetter"], ["animated", "Animiert (gezeichnet)"]], (x) => save({ weather_style: x }))));
-      // ab 0.61.0b4: Wetterfotos von Pexels (eigener Schlüssel, bleibt in HA)
+      // ab 0.61.0b5: Wetterfotos von Pixabay (eigener Schlüssel, bleibt in HA)
       if (lines.includes("wetter") && (v.weather_style || "photo_fx") !== "animated") {
-        adv.push(this._row("Fotoquelle", { help: "HA-Panel: freie Wetterfotos aus dem App-Repository. Pexels: große Auswahl je Wetter und Tageszeit, braucht einen kostenlosen API-Schlüssel (pexels.com/api). Ohne gültigen Schlüssel werden die HA-Panel-Fotos genutzt." },
-          this._select(v.weather_source || "repo", [["repo", "HA-Panel"], ["pexels", "Pexels"]], (x) => save({ weather_source: x }))));
-        if (v.weather_source === "pexels") adv.push(this._pexelsRow());
+        adv.push(this._row("Fotoquelle", { help: "HA-Panel: freie Wetterfotos aus dem App-Repository. Pixabay: große Auswahl je Wetter und Tageszeit, braucht einen kostenlosen API-Schlüssel (pixabay.com/api/docs, nach Anmeldung). HA lädt die Bilder selbst und speichert bis zu 300 lokal. Ohne gültigen Schlüssel werden die HA-Panel-Fotos genutzt." },
+          this._select(v.weather_source || "repo", [["repo", "HA-Panel"], ["pixabay", "Pixabay"]], (x) => save({ weather_source: x }))));
+        if (v.weather_source === "pixabay") adv.push(this._pixabayRow());
       }
       photos = this._box("Fotos", null, rows, ["saver-photos", adv]);
     }
@@ -1773,26 +1773,26 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // --- Anordnung der Schoner-Inhalte (ab 0.61.0, HP-110): Raster 3×3 mit Vorschau ---
-  /** ab 0.61.0b4: Pexels-Schlüssel (für alle Displays), Prüfung beim Speichern. */
-  _pexelsRow() {
-    if (this._pexels === undefined) {
-      this._pexels = null;
-      this._hass.callWS({ type: "hapanel/config/pexels" }).then((r) => { this._pexels = !!r.set; this._render(); }).catch(() => { this._pexels = false; });
+  /** ab 0.61.0b5: Pixabay-Schlüssel (für alle Displays), Prüfung beim Speichern. */
+  _pixabayRow() {
+    if (this._pixabay === undefined) {
+      this._pixabay = null;
+      this._hass.callWS({ type: "hapanel/config/pixabay" }).then((r) => { this._pixabay = !!r.set; this._render(); }).catch(() => { this._pixabay = false; });
     }
-    const set = this._pexels === true;
+    const set = this._pixabay === true;
     const input = this._el("input", { type: "password", placeholder: set ? "gespeichert – neu eingeben zum Ändern" : "API-Schlüssel", autocomplete: "off" });
     const btn = this._el("button", { class: "t", onclick: async () => {
       btn.disabled = true;
       try {
-        const r = await this._hass.callWS({ type: "hapanel/config/pexels", key: input.value });
-        this._pexels = !!r.set; this._msg = r.set ? "Pexels-Schlüssel gespeichert" : "Pexels-Schlüssel entfernt";
+        const r = await this._hass.callWS({ type: "hapanel/config/pixabay", key: input.value });
+        this._pixabay = !!r.set; this._msg = r.set ? "Pixabay-Schlüssel gespeichert" : "Pixabay-Schlüssel entfernt";
       } catch (e) {
         const m = String(e.message || e);
-        this._msg = m.includes("invalid_key") ? "Pexels: Schlüssel ungültig" : `Pexels: ${m}`;
+        this._msg = m.includes("invalid_key") ? "Pixabay: Schlüssel ungültig" : `Pixabay: ${m}`;
       }
       btn.disabled = false; this._render();
     } }, "Speichern");
-    const sub = this._row("API-Schlüssel", { help: "Kostenlos auf pexels.com/api. Leer speichern entfernt den Schlüssel. Er gilt für alle Displays und verlässt HA nicht." },
+    const sub = this._row("API-Schlüssel", { help: "Kostenlos auf pixabay.com/api/docs. Leer speichern entfernt den Schlüssel. Er gilt für alle Displays und verlässt HA nicht." },
       this._el("div", { class: "pxk" }, input, btn));
     sub.classList.add("sub");
     return sub;
