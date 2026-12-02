@@ -185,10 +185,11 @@ const css = `
   .badge.bad[title] { cursor: pointer; }
   /* ab 0.60.0b5 (HP-111): Overlay-Fenster, Grafiken, Wirkung, Auswahlknopf */
   button.help { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; }
-  .modalbg { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
-  .modal { background: var(--ha-dialog-surface-background, var(--mdc-theme-surface, var(--primary-background-color, #fff))); color: var(--primary-text-color); border-radius: 12px;
+  .modalbg { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+  /* deckend auch bei durchscheinenden Themes: Theme-Farbe über festem Grund (hell/dunkel je HA-Modus) */
+  .modal { --mbase: #fff; background: linear-gradient(var(--ha-dialog-surface-background, var(--mdc-theme-surface, var(--primary-background-color, #fff))) 0 0 / 100% 100%), var(--mbase); color: var(--primary-text-color); border-radius: 12px;
            width: min(420px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(0,0,0,.3); }
-  .modal:focus { outline: none; }
+  .modal:focus { outline: none; } .modal.dark { --mbase: #1c1c1c; }
   .modal.wide { width: min(720px, 100%); }
   .modal-head { display: flex; align-items: center; gap: 8px; padding: 12px 8px 8px 20px; border-bottom: 1px solid var(--divider-color); }
   .modal-title { flex: 1; font-size: 18px; font-weight: 500; }
@@ -747,7 +748,7 @@ class HaPanelPanel extends HTMLElement {
   _modalEl() {
     const m = this._modal;
     if (!m) return null;
-    const box = this._el("div", { class: `modal${m.wide ? " wide" : ""}`, role: "dialog", "aria-modal": "true", "aria-label": m.title, tabindex: "-1",
+    const box = this._el("div", { class: `modal${m.wide ? " wide" : ""}${this._hass?.themes?.darkMode ? " dark" : ""}`, role: "dialog", "aria-modal": "true", "aria-label": m.title, tabindex: "-1",
       onclick: (ev) => ev.stopPropagation() },
     this._el("div", { class: "modal-head" }, this._el("span", { class: "modal-title" }, m.title),
       this._el("button", { class: "x", title: "Schließen", "aria-label": "Schließen", onclick: () => this._closeModal() }, "✕")),

@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.60.0b7 (beta)
+
+- Overlays stay opaque with translucent themes (theme colour over a solid light/dark base, blurred backdrop).
+
 ## 0.60.0b6 (beta)
 
 - *Reset ignored findings* also shows repairs again that were ignored in HA under *Repairs*.
