@@ -132,6 +132,10 @@ def describe(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, dict[str, 
             d.update(value=ent.current_option, options=list(ent.options))
         elif domain == "sensor":
             d.update(value=ent.native_value, attributes=ent.extra_state_attributes if ent.available else {})
+        elif key == "reset_ignored":  # ab 0.60.0b6: Anzahl, damit die Seitenleiste zeigt, ob es etwas zurückzusetzen gibt
+            from . import button  # noqa: PLC0415
+
+            d["value"] = button.ignored_count(hass, (hub.devices.get(dev_id) or {}).get("target"))
         out[key] = d
     scr = {**((hub.devices.get(dev_id) or {}).get("screen") or {}), **(hub.screen.get(dev_id) or {})}
     out["home_view"] = {"domain": "view", "available": True, "value": str(scr.get("home_view") or "")}

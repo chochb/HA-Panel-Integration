@@ -2,6 +2,77 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.60.0
+
+Sidebar redesign, stable release of 0.60.0b2–b8:
+- Section tabs (Overview, Screen, Screensaver, Thermostat, Appearance, Functions, System), *Advanced* per card, uniform controls.
+- Thermostat in its own section with a save bar.
+- Status pills above every section with *Open device*.
+- Help overlays with diagrams, effect hints per card, view options (help icons, entity switches).
+- Entity pickers and live-badge page selection as overlays.
+- *Reset ignored findings* only when something is ignored; also restores repairs ignored in HA.
+
+## 0.60.0b8 (beta)
+
+- Fix: overlay background was transparent in b7 (invalid CSS); now solid base plus theme colour.
+
+## 0.60.0b7 (beta)
+
+- Overlays stay opaque with translucent themes (theme colour over a solid light/dark base, blurred backdrop).
+
+## 0.60.0b6 (beta)
+
+- *Reset ignored findings* also shows repairs again that were ignored in HA under *Repairs*.
+- The sidebar shows the button only when something is ignored for the display's dashboard, with the count.
+- Overlays (entity search, help) use the opaque dialog background instead of the card background (unreadable with translucent themes).
+
+## 0.60.0b5 (beta)
+
+### Sidebar: help, effects and pickers (HP-111)
+- Status pills are back above every section (connection, versions, memory, CPU, findings); *Open device* jumps to the HA device page.
+- *?* in the header opens a help overlay: page overview with a diagram, section list and view options
+  (*Help at the settings* on/off, *Entity switches* on/off), link to the wiki.
+- Tapping a card's info icon opens a large help overlay with diagrams (timeline, wake sources, brightness curve,
+  thermostat hysteresis, schedule, badge position).
+- Cards show what the current settings do (screen timing, wake, brightness, saver, thermostat, live badges).
+- Entity selection (saver weather, info entities, media players) is a button opening an overlay with search.
+- Live badges: *Show on* opens a small overlay instead of expanding the card; *Sort in* has a help text.
+- Overview: the *Status* card is reduced to *Update* (the rest is in the pills).
+
+## 0.60.0b4 (beta)
+
+### Sidebar: thermostat section
+- Own section *Thermostat* (`#thermostat`) with the cards *Thermostat* (relay, sensor, away, switching threshold),
+  *Temperatures* (presets, default outside blocks), *Schedule* (always open) and *Copy to other displays*.
+- *Save* / *Discard* sit in a bar at the bottom while thermostat changes are unsaved, as in HA editors.
+- *Functions* keeps voice assistant and hardware.
+
+## 0.60.0b3 (beta)
+
+### Sidebar: consistent controls
+- Every value sits right-aligned in the same width: selects, entity pickers, page list, numbers (unit inside the
+  field, also thermostat presets and voice sensitivity).
+- Every action is an outlined button of the same width (*Install*, *Run*, *Open*, *Remove* …); red = cannot be
+  undone. Only card footers (thermostat *Save*) use a filled button.
+- The *entity* symbol is a round icon in its own column; cards that use it keep that column free in every row.
+- Sub-options (start page, light/dark source) are indented rows instead of grey boxes; *Schedule*, *Copy to other
+  displays* and *Advanced* use the same fold style.
+
+## 0.60.0b2 (beta)
+
+### Sidebar settings page
+- Sections as a second tab row: *Overview*, *Screen*, *Screensaver*, *Appearance*, *Functions*, *System*
+  instead of all cards on one page. The last section is remembered; `#screen`, `#saver` … link directly.
+- *Overview*: status (connection, versions, update, findings), *Now* (display, screensaver now, restarts) and a
+  short summary per section.
+- *Screen*: cards *Timing* (screensaver on/off and time, turn off automatically, time until off), *Wake* and
+  *Brightness*. *Screensaver*: content, photos, info and media as separate cards.
+- Rarely used settings under *Advanced* at the bottom of each card (lux thresholds, seconds/date, transitions,
+  title bar/zoom, badge row/position, voice sensitivity/sound).
+- Settings that have no effect are hidden instead of locked (e.g. *Time until off* without auto-off).
+- *System*: updates, diagnostics (was the badge row), remote maintenance (adb, device page, Stargate) and a red
+  danger zone (uninstall, factory reset). The status badges at the top are gone.
+
 ## 0.59.0 (2026-12-01)
 
 Changes since 0.58.0, including the betas 0.59.0b1–b6.

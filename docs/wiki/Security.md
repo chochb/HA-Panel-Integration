@@ -24,8 +24,8 @@ approval repair appears.
 - The integration has its own adb key (`/config/.storage/hapanel_adbkey`), created on first use and confirmed once
   on the display (“Always allow from this computer”).
 - In normal operation the **app switches adb off**. The integration opens it only for installs, updates and the
-  functions in *Advanced*, and the app closes it again (fallback after 30 minutes without Home Assistant).
-- The adb state is shown and can be switched in the sidebar under **Advanced**.
+  functions in *System*, and the app closes it again (fallback after 30 minutes without Home Assistant).
+- The adb state is shown and can be switched in the sidebar under **System › Remote maintenance**.
 
 ## App packages
 

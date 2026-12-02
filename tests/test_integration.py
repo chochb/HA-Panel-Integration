@@ -324,6 +324,20 @@ async def test_reset_ignored(hass: HomeAssistant, hass_ws_client) -> None:
     await ws.send_json({"id": 1, "type": "hapanel/config/setting", "device_id": "az", "key": "reset_ignored"})
     assert (await ws.receive_json())["success"]
     assert not checker.ignored.get("db-x") and checker.ignored["db-y"] == {"k3"}
+    # ab 0.60.0b6: in HA unter Reparaturen ignorierte Meldung wird wieder gezeigt; ohne Ignoriertes Fehlermeldung
+    from homeassistant.helpers import issue_registry as ir
+
+    ir.async_create_issue(hass, "hapanel", "dashboard_db-x_abc", is_fixable=False, severity=ir.IssueSeverity.WARNING, translation_key="dashboard_problems")
+    ir.async_get(hass).async_ignore("hapanel", "dashboard_db-x_abc", True)
+    from custom_components.hapanel.button import ignored_count
+
+    assert ignored_count(hass, "db-x") == 1
+    await ws.send_json({"id": 2, "type": "hapanel/config/setting", "device_id": "az", "key": "reset_ignored"})
+    assert (await ws.receive_json())["success"]
+    issue = ir.async_get(hass).async_get_issue("hapanel", "dashboard_db-x_abc")
+    assert issue is None or not issue.dismissed_version
+    await ws.send_json({"id": 3, "type": "hapanel/config/setting", "device_id": "az", "key": "reset_ignored"})
+    assert not (await ws.receive_json())["success"]
 
 
 async def test_timer_presets(hass: HomeAssistant, hass_ws_client, hass_admin_user) -> None:
