@@ -1534,3 +1534,34 @@ def test_daynight_desired() -> None:
     assert daynight.desired(None, cfg, datetime(2026, 1, 1, 7, 0)) is False
     assert daynight.desired(None, cfg, datetime(2026, 1, 1, 20, 59)) is False
     assert daynight.config({"auto_mode": {"source": "switch"}})["source"] == "sun"
+
+
+async def test_card_menu(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 0.61.0: Kartenmenü – Karte zurücksetzen bzw. auf andere Displays übernehmen."""
+    await _setup(hass)
+    for dev_id in ("az", "wz"):
+        device = await hass_ws_client(hass)
+        await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": dev_id, "app_version": "2.28"})
+        assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/config/saver", "device_id": "az",
+                        "changes": {"photos": "zufall", "photo_interval": 90, "content": "photos", "dim": 30}})
+    assert (await ws.receive_json())["success"]
+    await ws.send_json({"id": 2, "type": "hapanel/config/card", "device_id": "az", "card": "photos", "action": "copy", "targets": ["wz"]})
+    res = await ws.receive_json()
+    assert res["success"], res
+    from custom_components.hapanel.devices import get_hub
+
+    hub = get_hub(hass)
+    assert hub.devices["wz"]["saver"]["photos"] == "zufall" and hub.devices["wz"]["saver"]["photo_interval"] == 90
+    assert hub.devices["wz"]["saver"].get("dim", 0) == 0  # andere Karte bleibt
+    await ws.send_json({"id": 3, "type": "hapanel/config/card", "device_id": "az", "card": "photos", "action": "reset"})
+    assert (await ws.receive_json())["success"]
+    assert hub.devices["az"]["saver"]["photos"] == "" and hub.devices["az"]["saver"]["dim"] == 30
+    await ws.send_json({"id": 4, "type": "hapanel/config/card", "device_id": "az", "card": "badges", "action": "copy", "targets": ["wz", "x"]})
+    assert (await ws.receive_json())["success"]
+    await ws.send_json({"id": 5, "type": "hapanel/config/card", "device_id": "az", "card": "gibtsnicht", "action": "reset"})
+    assert not (await ws.receive_json())["success"]
+    await ws.send_json({"id": 6, "type": "hapanel/config/card", "device_id": "az", "card": "wake", "action": "copy", "targets": ["wz"]})
+    assert (await ws.receive_json())["success"]

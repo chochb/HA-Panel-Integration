@@ -54,6 +54,9 @@ const ROWS = {
 // ab 0.60.0: Bereiche als zweite Reiterzeile (URL-Anker #<bereich>, zuletzt gewählter je Browser gemerkt)
 const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["saver", "Schoner"], ["thermostat", "Thermostat"], ["look", "Darstellung"], ["features", "Funktionen"], ["system", "System"]];
 // Karten mit ausführlicher Hilfe (Overlay, _cardHelp)
+// ab 0.61.0: Kartenmenü ⋮ (Standard / Übernehmen); Titel → Karte im Backend (cards.py)
+const CARD_MENU = { "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light", "Bildschirmschoner": "saver", "Fotos": "photos",
+  "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice" };
 const HELP_CARDS = new Set(["Zeitablauf", "Aufwecken", "Helligkeit", "Bildschirmschoner", "Thermostat", "Temperaturen", "Zeitplan", "Live-Badges", "Sprachassistent", "Hardware"]);
 const AREA_HELP = {
   overview: "Zustand, Update, Display jetzt ein/aus, Neustarts und eine Kurzfassung aller Bereiche",
@@ -244,6 +247,9 @@ const css = `
   .danger .card-header { color: var(--error-color, #db4437); }
   button.t.danger { color: var(--error-color, #db4437); }
   .card-header.head-sw { display: flex; align-items: center; gap: 4px; padding-right: 16px; }
+  .kmenu { background: none; border: 0; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 20px; line-height: 1;
+           color: var(--secondary-text-color); flex: none; } .kmenu:hover { background: var(--secondary-background-color); }
+  .effect.bad { border-left-color: var(--error-color, #db4437); background: color-mix(in srgb, var(--error-color, #db4437) 10%, transparent); }
   .collapsed .card-header { padding-bottom: 12px; }
   .card-header.fold { min-height: 48px; padding-right: 16px; }
   .fold .chev { color: var(--secondary-text-color); transition: transform .15s; }
@@ -485,7 +491,10 @@ class HaPanelPanel extends HTMLElement {
     if (sub && typeof sub === "object" && !sub.nodeType) ({ sub, help } = sub);
     const card = this._el(customElements.get("ha-card") ? "ha-card" : "div", { class: customElements.get("ha-card") ? "" : "card" });
     const rich = HELP_CARDS.has(title) ? () => this._openModal({ title, wide: true, body: () => this._cardHelp(title, this._dev) || [] }) : null;
-    card.append(this._el("div", { class: "card-header" }, title, help || rich ? this._info(`card:${title}`, help || title, rich) : null));
+    const menu = CARD_MENU[title] && this._dev ? this._el("button", { class: "kmenu", title: "Kartenmenü", "aria-label": "Kartenmenü",
+      onclick: (ev) => { ev.stopPropagation(); this._cardMenu(title); } }, "⋮") : null;
+    card.append(this._el("div", { class: `card-header${menu ? " head-sw" : ""}` }, title, help || rich ? this._info(`card:${title}`, help || title, rich) : null,
+      menu ? this._el("span", { style: "flex:1" }) : null, menu));
     if (sub) card.append(this._el("div", { class: "card-sub" }, sub));
     const content = this._el("div", { class: "card-content" }, ...kids);
     card.append(content);
@@ -497,7 +506,8 @@ class HaPanelPanel extends HTMLElement {
   _headToggle(card, on, onchange) {
     const head = card.querySelector(".card-header");
     head.classList.add("head-sw");
-    head.append(this._el("span", { style: "flex:1" }), this._toggle(on, onchange));
+    if (!head.querySelector(".kmenu")) head.append(this._el("span", { style: "flex:1" }));
+    head.append(this._toggle(on, onchange));
     if (!on) { card.content.remove(); card.classList.add("collapsed"); }
     return card;
   }
@@ -1383,6 +1393,56 @@ class HaPanelPanel extends HTMLElement {
     }
     const copy = this._others(d).length ? this._card("Auf andere Displays übernehmen", null, this._copyTo(d, t)) : null;
     return [[card, temps], [sched, copy]];
+  }
+
+  // ab 0.61.0: Kartenmenü im kleinen Overlay
+  _cardMenu(title) {
+    this._cardRes = null;
+    this._cardSel = new Set();
+    this._openModal({ title, body: () => this._cardMenuBody(title) });
+  }
+
+  _cardMenuBody(title) {
+    const d = this._dev;
+    if (!d) return [];
+    const card = CARD_MENU[title];
+    const others = this._others(d);
+    const armed = this._armed === `card:${card}`;
+    const out = [];
+    if (this._cardRes) out.push(this._el("div", { class: `effect${this._cardRes.err ? " bad" : ""}` }, this._cardRes.text));
+    out.push(this._el("h3", {}, "Auf Standard zurücksetzen"),
+      this._el("p", { class: "muted" }, `Alle Einstellungen dieser Karte auf ${d.area || d.name} wieder auf die Werte einer neuen Einrichtung.`),
+      this._el("button", { class: "t", onclick: () => {
+        if (!armed) { this._armed = `card:${card}`; this._render(); setTimeout(() => { if (this._armed === `card:${card}`) { this._armed = null; this._render(); } }, 4000); return; }
+        this._armed = null; this._cardAction(d, title, "reset", []);
+      } }, armed ? "Wirklich zurücksetzen?" : "Zurücksetzen"));
+    if (others.length) {
+      out.push(this._el("h3", {}, "Auf andere Displays übernehmen"),
+        this._el("p", { class: "muted" }, "Übernimmt die Einstellungen dieser Karte. Was ein Display nicht hat, wird übersprungen."),
+        this._el("div", { class: "checks" }, ...others.map((o) => this._el("label", {},
+          this._el("input", { type: "checkbox", checked: this._cardSel.has(o.id), onchange: (ev) => { ev.target.checked ? this._cardSel.add(o.id) : this._cardSel.delete(o.id); this._render(); } }),
+          o.area || o.name, o.online ? null : this._el("span", { class: "muted" }, " · getrennt")))),
+        this._el("button", { class: "t", disabled: !this._cardSel.size, onclick: () => this._cardAction(d, title, "copy", [...this._cardSel]) }, "Übernehmen"));
+    }
+    return out;
+  }
+
+  async _cardAction(d, title, action, targets) {
+    const w = this._wait(action === "reset" ? "Wird zurückgesetzt …" : "Wird übernommen …");
+    try {
+      const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, card: CARD_MENU[title], action, targets });
+      if (action === "copy") this._data = await this._hass.callWS({ type: "hapanel/config/list" });
+      else { const i = this._data.displays.findIndex((x) => x.id === res.id); if (i >= 0) this._data.displays[i] = res; }
+      const nameOf = (id) => { const x = this._data.displays.find((y) => y.id === id); return x ? x.area || x.name : id; };
+      const skipped = Object.entries(res.skipped || {}).map(([id, keys]) => `${nameOf(id)}: ${keys.map((k) => LABEL[k] || k).join(", ")}`);
+      this._cardRes = { text: `${action === "reset" ? "Zurückgesetzt" : `Übernommen auf ${targets.map(nameOf).join(", ")}`}.${skipped.length ? ` Übersprungen (nicht vorhanden oder nicht verfügbar): ${skipped.join("; ")}.` : ""}` };
+      this._cardSel = new Set();
+      w.ok(null);
+    } catch (e) {
+      w.fail(e.message || e);
+      this._cardRes = { err: true, text: `Fehler: ${e.message || e}` };
+    }
+    this._render();
   }
 
   _others(d) { return (this._data?.displays || []).filter((x) => x.id !== d.id); }

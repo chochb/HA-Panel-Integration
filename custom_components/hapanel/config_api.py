@@ -18,7 +18,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import assist_satellite, daynight, layout, saver, thermostat
+from . import assist_satellite, cards, daynight, layout, saver, thermostat
 from .const import DOMAIN, STATIC_URL
 from .devices import DeviceError, display_name, get_hub
 
@@ -31,7 +31,7 @@ PANEL_JS = "hapanel-panel.js"
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_config_away, ws_config_on_device, ws_config_auto_mode,
-                    ws_config_setting, ws_device_app, ws_config_order):
+                    ws_config_setting, ws_device_app, ws_config_order, ws_config_card):
         websocket_api.async_register_command(hass, handler)
 
 
@@ -412,6 +412,29 @@ async def ws_config_setting(hass: HomeAssistant, connection: websocket_api.Activ
         connection.send_error(msg["id"], "failed", str(err) or type(err).__name__)
         return
     connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/card", vol.Required("device_id"): str,
+                                  vol.Required("card"): vol.In(list(cards.CARDS)), vol.Required("action"): vol.In(["reset", "copy"]),
+                                  vol.Optional("targets", default=[]): [str]})
+@websocket_api.async_response
+async def ws_config_card(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0: Kartenmenü – Karte auf Standard zurücksetzen bzw. auf andere Displays übernehmen."""
+    hub = get_hub(hass)
+    await hub.async_load()
+    if msg["device_id"] not in hub.devices:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    try:
+        if msg["action"] == "reset":
+            skipped = {msg["device_id"]: await cards.async_reset(hass, hub, msg["device_id"], msg["card"])}
+        else:
+            skipped = await cards.async_copy(hass, hub, msg["device_id"], msg["card"], msg["targets"])
+    except (DeviceError, TypeError, ValueError) as err:
+        connection.send_error(msg["id"], "failed", str(err) or type(err).__name__)
+        return
+    connection.send_result(msg["id"], {**_display(hass, hub, msg["device_id"]), "skipped": {k: v for k, v in skipped.items() if v}})
 
 
 @websocket_api.require_admin
