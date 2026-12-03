@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.62.0b1 (beta)
+
+- Same as 0.61.0b10. New version number because HACS sorted 0.61.0b10 below 0.61.0b9.
+
 ## 0.61.0b10 (beta)
 
 - Settings page: the "Appearance" area is merged into "Overview" (dashboard and theme card); Live badges moved to
