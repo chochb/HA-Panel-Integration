@@ -52,19 +52,18 @@ const ROWS = {
   adb: ["adb (Netzwerk)", "Fernwartung. Installation und Update schalten es kurz selbst ein."],
 };
 // ab 0.60.0: Bereiche als zweite Reiterzeile (URL-Anker #<bereich>, zuletzt gewählter je Browser gemerkt)
-const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["saver", "Schoner"], ["thermostat", "Thermostat"], ["look", "Darstellung"], ["features", "Funktionen"], ["system", "System"]];
+const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["saver", "Schoner"], ["thermostat", "Thermostat"], ["features", "Funktionen"], ["system", "System"]];
 // Karten mit ausführlicher Hilfe (Overlay, _cardHelp)
 // ab 0.61.0: Kartenmenü ⋮ (Standard / Übernehmen); Titel → Karte im Backend (cards.py)
 const CARD_MENU = { "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light", "Bildschirmschoner": "saver", "Fotos": "photos",
   "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice", "Anordnung": "layout", "Gesten": "gestures" };
 const HELP_CARDS = new Set(["Zeitablauf", "Aufwecken", "Helligkeit", "Bildschirmschoner", "Thermostat", "Temperaturen", "Zeitplan", "Live-Badges", "Sprachassistent", "Hardware"]);
 const AREA_HELP = {
-  overview: "Zustand, Update, Display jetzt ein/aus, Neustarts und eine Kurzfassung aller Bereiche",
+  overview: "Update, Display jetzt ein/aus, Neustarts, Dashboard und Theme, Kurzfassung aller Bereiche",
   screen: "Wann Schoner und Bildschirm-Aus kommen, was weckt, Helligkeit",
   saver: "Inhalt des Bildschirmschoners: Uhr, Fotos, Infos, Wiedergabe",
   thermostat: "Regelung auf dem Display: Relais, Sensor, Temperaturen, Zeitplan",
-  look: "Dashboard, Startseite, Theme, Modus, Live-Badges",
-  features: "Sprachassistent und Hardware (Relais, Sensoren, Bluetooth-Proxy)",
+  features: "Live-Badges, Sprachassistent, Gesten und Hardware (Relais, Sensoren, Bluetooth-Proxy)",
   system: "Updates, Diagnose, Fernwartung, Deinstallieren",
 };
 // ab 0.61.0 (HP-108): Gesten-Builder – Grundgesten (wie App-Token ohne Fingerzahl) und Aktionen
@@ -720,7 +719,7 @@ class HaPanelPanel extends HTMLElement {
       onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); this._go(k); } } }, l))));
     const [left, right] = {
       overview: () => this._areaOverview(d), screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
-      thermostat: () => this._thermostat(d), look: () => this._areaLook(d), features: () => this._areaFeatures(d), system: () => this._areaSystem(d),
+      thermostat: () => this._thermostat(d), features: () => this._areaFeatures(d), system: () => this._areaSystem(d),
     }[area]();
     w.append(this._statusBar(d), this._el("div", { class: "col" }, ...left.filter(Boolean)), this._el("div", { class: "col" }, ...right.filter(Boolean)));
     if (area === "thermostat") { const bar = this._saveBar(d); if (bar) { r.append(bar); w.style.paddingBottom = "72px"; } }
@@ -995,7 +994,7 @@ class HaPanelPanel extends HTMLElement {
       let s = null;
       try { s = localStorage.getItem("hapanel.area"); } catch (e) { /* ohne Speicher */ }
       const ok = (k) => AREAS.some(([a]) => a === k);
-      this._area = ok(h) ? h : ok(s) ? s : "overview";
+      this._area = ok(h) ? h : ok(s) ? s : "overview";  // „look“ (bis 0.61.0b9) gibt es nicht mehr → Übersicht
     }
     return this._area;
   }
@@ -1078,7 +1077,6 @@ class HaPanelPanel extends HTMLElement {
       screen: [sv.enabled ? `Schoner nach ${sv.after} s` : "kein Schoner", autoOff === false ? "bleibt an" : autoOff ? `aus nach ${this._txt(d, "screen_saver_delay") || "–"}` : null]
         .filter(Boolean).join(" · "),
       saver: sv.enabled ? ({ clock: "Uhr und Infos", photos: "Fotos mit Uhr", dashboard: "Dashboard-Seite" }[sv.content] || sv.content) : "aus",
-      look: [this._txt(d, "dashboard"), this._txt(d, "theme")].filter(Boolean).join(" · "),
       thermostat: d.thermostat?.enabled ? [d.thermo_state?.current != null ? `${d.thermo_state.current} °C` : null, d.thermo_state?.target != null ? `Soll ${d.thermo_state.target} °C` : null].filter(Boolean).join(" · ") || "an" : "aus",
       features: [`Sprache ${on(d.voice?.enabled)}`, `Bluetooth-Proxy ${this._txt(d, "bt_proxy") || "–"}`].join(" · "),
       system: [`Kanal ${CHANNEL_LABEL[d.settings?.update_channel?.value] || "–"}`, `adb ${this._txt(d, "adb") || "–"}`].join(" · "),
@@ -1086,7 +1084,8 @@ class HaPanelPanel extends HTMLElement {
     const nav = this._card("Bereiche", null, ...AREAS.slice(1).map(([k, l]) => this._el("div", { class: "row nav", role: "button", tabindex: "0",
       onclick: () => this._go(k), onkeydown: (ev) => { if (ev.key === "Enter") this._go(k); } },
     this._el("label", {}, this._el("span", { class: "lt" }, l), sum[k] ? this._el("span", { class: "sec" }, sum[k]) : null), this._el("span", { class: "chev" }, "▶"))));
-    return [[status, now], [nav]];
+    // ab 0.61.0b10: Darstellung (Dashboard, Theme) in der Übersicht
+    return [[status, now, this._lookCard(d)], [nav]];
   }
 
   _areaScreen(d) {
@@ -1171,13 +1170,13 @@ class HaPanelPanel extends HTMLElement {
     return this._saver(d);
   }
 
-  _areaLook(d) {
-    const dash = this._box("Dashboard", null, [this._r(d, "dashboard"), this._r(d, "home_on_wake"), this._r(d, "theme"), this._r(d, "theme_mode")],
+  _lookCard(d) {
+    return this._box("Dashboard", null, [this._r(d, "dashboard"), this._r(d, "home_on_wake"), this._r(d, "theme"), this._r(d, "theme_mode")],
       ["look-dash", [this._r(d, "header"), this._r(d, "zoom")]]);
-    return [[dash], [this._liveBadges(d)]];
   }
 
-  _areaFeatures(d) { return [[this._voice(d), this._gestures(d)], [this._features(d)]]; }
+  // ab 0.61.0b10: Live-Badges unter Funktionen
+  _areaFeatures(d) { return [[this._liveBadges(d), this._voice(d)], [this._gestures(d), this._features(d)]]; }
 
   _areaSystem(d) {
     const upd = this._box("Updates", null, [this._r(d, "app_update"), this._r(d, "update_channel"),

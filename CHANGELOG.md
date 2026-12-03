@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.61.0b10 (beta)
+
+- Settings page: the "Appearance" area is merged into "Overview" (dashboard and theme card); Live badges moved to
+  "Features".
+
 ## 0.61.0b9 (beta)
 
 - Screensaver settings windows rebuilt like the card editors: Home Assistant entity pickers, collapsible sections
