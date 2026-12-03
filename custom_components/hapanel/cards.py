@@ -22,7 +22,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "wake": {"settings": ("wake_on_touch", "proximity_action", "notification_action")},
     "light": {"settings": ("auto_brightness", "lux_dark", "lux_bright")},
     "saver": {"saver": ("content", "clock", "seconds", "date", "weather", "view", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion")},
-    "photos": {"saver": ("photos", "photo_interval", "photo_change", "photo_transition", "transition_ms", "weather_style", "weather_source", "backdrop")},
+    "photos": {"saver": ("photos", "photo_interval", "photo_change", "photo_transition", "transition_ms", "weather_style", "weather_source", "backdrop", "photo_motif")},
     "infos": {"saver": ("entities", "media", "media_cover", "entity_content", "media_content")},
     "layout": {"saver": ("positions", "sizes")},
     "gestures": {"gestures": ("list",)},

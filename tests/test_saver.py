@@ -31,6 +31,19 @@ def test_layout_options() -> None:
     assert saver.default_slot("photos") == "bl" and saver.default_slot("clock") == "c"
 
 
+def test_pixabay_motif_filter():
+    from custom_components.hapanel import pixabay
+    assert pixabay.query("cloudy", "night", "landscape") == "night clouds landscape"
+    assert pixabay.fits("night, clouds, landscape, moon", "cloudy", "night", "landscape")
+    assert not pixabay.fits("night, clouds, landscape, stars", "cloudy", "night", "landscape")
+    assert not pixabay.fits("rain, landscape, moon, night", "rainy", "night", "landscape")
+    assert not pixabay.fits("night, clouds, castle, landscape", "cloudy", "night", "landscape")
+    assert pixabay.fits("night, clouds, city, skyline", "cloudy", "night", "city")
+    assert not pixabay.fits("moon, night, clouds", "cloudy", "night", "landscape")
+    assert saver.normalize({"photo_motif": "city"})["photo_motif"] == "city"
+    assert saver.normalize({"photo_motif": "x"})["photo_motif"] == "landscape"
+
+
 def test_backdrop():
     assert saver.normalize({})["backdrop"] == "tiles"
     assert saver.normalize({"backdrop": "scrim"})["backdrop"] == "scrim"
@@ -42,11 +55,11 @@ def test_weather_source_and_pixabay_query():
     assert saver.normalize({"weather_source": "pixabay"})["weather_source"] == "pixabay"
     assert saver.normalize({"weather_source": "pexels"})["weather_source"] == "pixabay"
     assert saver.normalize({"weather_source": "x"})["weather_source"] == "repo"
-    assert pixabay.query("rainy", "night") == "rain night"
+    assert pixabay.query("rainy", "night") == "rain night landscape"
     assert pixabay.query("partlycloudy", "dusk") == "clouds sun landscape sunset"
-    assert pixabay.query("clear-night", "night") == "starry sky night landscape"
-    assert pixabay.fits("night, moon, clouds, night sky", "cloudy", "night")
+    assert pixabay.query("clear-night", "night") == "starry night landscape"
+    assert pixabay.fits("night, moon, clouds, night sky, landscape", "cloudy", "night")
     assert not pixabay.fits("sky, clouds, blue sky, landscape", "cloudy", "night")
-    assert not pixabay.fits("thunderstorm, clouds, night", "cloudy", "night")
-    assert not pixabay.fits("moon, clouds, night", "cloudy", "day")
-    assert pixabay.query("unknown", "day") == "sky landscape"
+    assert not pixabay.fits("thunderstorm, clouds, night, landscape", "cloudy", "night")
+    assert not pixabay.fits("moon, clouds, night, landscape", "cloudy", "day")
+    assert pixabay.query("unknown", "day") == "clouds landscape"

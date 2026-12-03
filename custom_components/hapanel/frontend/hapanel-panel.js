@@ -220,6 +220,17 @@ const css = `
   .esearch { width: 100%; box-sizing: border-box; height: 40px; padding: 0 12px; margin-bottom: 8px; border: 1px solid var(--divider-color); border-radius: 6px;
              font: inherit; background: var(--secondary-background-color); color: inherit; }
   .modal-body > button.t { margin-bottom: 8px; }
+  /* ab 0.61.0b9: Schoner-Fenster wie der HA-Karteneditor */
+  .modal .row > label { flex: 1 1 0; min-width: 0; }
+  .erow { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; } .erow > ha-entity-picker, .erow > select { flex: 1; min-width: 0; }
+  .erow > .x { flex: 0 0 40px; }
+  details.exp { border: 1px solid var(--divider-color); border-radius: 12px; margin: 12px 0 0; }
+  details.exp > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; min-height: 48px; cursor: pointer; font-weight: 500; }
+  details.exp > summary::-webkit-details-marker { display: none; }
+  details.exp > summary ha-icon { color: var(--secondary-text-color); --mdc-icon-size: 22px; } details.exp > summary .et { flex: 1; }
+  details.exp > summary .car { color: var(--secondary-text-color); transition: transform .2s; } details.exp[open] > summary .car { transform: rotate(180deg); }
+  details.exp > .expb { padding: 0 16px 8px; }
+  .svsum { color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
   .elist { max-height: 50vh; overflow: auto; border: 1px solid var(--divider-color); border-radius: 6px; }
   .eitem { padding: 8px 12px; cursor: pointer; border-bottom: 1px solid var(--divider-color); } .eitem:last-child { border-bottom: 0; }
   .eitem:hover, .eitem:focus { background: var(--secondary-background-color); outline: none; } .eitem.sel { color: var(--primary-color); }
@@ -1685,10 +1696,18 @@ class HaPanelPanel extends HTMLElement {
           : this._el("input", { type: "text", value: v.view, placeholder: "z. B. uhr oder 2", onchange: (ev) => save({ view: ev.target.value }) })));
     } else {
       // ab 0.61.0b8: Einstellungen je Inhalt im Fenster (Aufbau wie der Kachel-Editor: Inhalt, Darstellung, Anordnung)
-      const clockSum = [v.clock === "analog" ? "Analog" : "Digital", v.seconds ? "mit Sekunden" : null, v.date !== false ? "mit Datum" : null].filter(Boolean).join(", ");
-      main.push(this._row("Uhr", null, this._el("span", { class: "muted" }, clockSum), this._svBtn("clock")));
-      main.push(this._row("Wetter", { help: "Tippen auf das Wetter öffnet die Wetter-Details" },
-        this._entityBtn(v.weather, { domains: ["weather"], label: "Wetter wählen", clear: "Ohne Wetter" }, (x) => save({ weather: x })), v.weather ? this._svBtn("weather") : null));
+      // ab 0.61.0b9: je Inhalt eine Zeile mit Kurzfassung; alles Weitere im Fenster (Entitätsauswahl von HA, Klappbereiche)
+      const n = (a, one, many, none) => (a || []).length ? ((a || []).length === 1 ? name(a[0]) : `${a.length} ${many}`) : none;
+      const sum = {
+        clock: [v.clock === "analog" ? "Analog" : "Digital", v.seconds ? "Sekunden" : null, v.date !== false ? "Datum" : null].filter(Boolean).join(" · "),
+        weather: v.weather ? name(v.weather) : "Kein Wetter",
+        entities: n(v.entities, "", "Entitäten", "Keine"),
+        media: n(v.media, "", "Mediaplayer", "Keine"),
+      };
+      for (const [k, l, h] of [["clock", "Uhr", null], ["weather", "Wetter", "Tippen auf das Wetter öffnet die Wetter-Details"],
+        ["entities", "Info-Entitäten", "Bis zu 8: Kalender (nächster Termin), To-do-Listen (offene Einträge), Sensorwerte, Wiedergabe (Titel)"],
+        ["media", "Wiedergabe", "Mediaplayer (bis zu 4) erscheinen nur, während etwas spielt: Titel, Künstler, optional kleines Cover, ohne Tasten"]])
+        main.push(this._row(l, h ? { help: h } : null, this._el("span", { class: "val svsum" }, sum[k]), this._svBtn(k)));
     }
     mainAdv.push(this._row("Helligkeit im Schoner", { help: "0 = wie im Dashboard" }, num("dim", 0, 100, 5, "%")));
     if (v.content !== "dashboard") mainAdv.push(this._row("Anordnung", { help: "Lage und Größe aller Inhalte auf die Vorgabe zurücksetzen" },
@@ -1726,45 +1745,56 @@ class HaPanelPanel extends HTMLElement {
       adv.push(this._row("Übergang", { help: "Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt" },
         this._select(v.photo_transition || "fade", [["fade", "Überblenden"], ["kenburns", "Überblenden + langsamer Zoom"], ["cut", "Harter Schnitt"]], (x) => save({ photo_transition: x }))));
       if ((v.photo_transition || "fade") !== "cut") adv.push(this._row("Übergangsdauer", null, num("transition_ms", 200, 5000, 100, "ms")));
-      if (lines.includes("wetter")) adv.push(this._row("Wetterbilder", { help: "Fotos: freie Wetterfotos (HA-Panel auf GitHub). Mit bewegtem Wetter: Regen, Schnee, Blitze, Nebel, Sterne über dem Foto. Animiert: gezeichnetes Wetterbild mit Himmel, Sonne/Mond und ziehenden Wolken." },
+      if (lines.includes("wetter")) rows.push(this._row("Wetterbilder", { help: "Fotos: freie Wetterfotos (HA-Panel auf GitHub). Mit bewegtem Wetter: Regen, Schnee, Blitze, Nebel, Sterne über dem Foto. Animiert: gezeichnetes Wetterbild mit Himmel, Sonne/Mond und ziehenden Wolken." },
         this._select(v.weather_style || "photo_fx", [["photo", "Fotos"], ["photo_fx", "Fotos mit bewegtem Wetter"], ["animated", "Animiert (gezeichnet)"]], (x) => save({ weather_style: x }))));
       // ab 0.61.0b5: Wetterfotos von Pixabay (eigener Schlüssel, bleibt in HA)
       if (lines.includes("wetter") && (v.weather_style || "photo_fx") !== "animated") {
-        adv.push(this._row("Fotoquelle", { help: "HA-Panel: freie Wetterfotos aus dem App-Repository. Pixabay: große Auswahl je Wetter und Tageszeit, braucht einen kostenlosen API-Schlüssel (pixabay.com/api/docs, nach Anmeldung). HA lädt die Bilder selbst und speichert bis zu 300 lokal. Ohne gültigen Schlüssel werden die HA-Panel-Fotos genutzt." },
+        rows.push(this._row("Fotoquelle", { help: "HA-Panel: freie Wetterfotos aus dem App-Repository. Pixabay: große Auswahl je Wetter und Tageszeit, braucht einen kostenlosen API-Schlüssel (pixabay.com/api/docs, nach Anmeldung). HA lädt die Bilder selbst und speichert bis zu 300 lokal. Ohne gültigen Schlüssel werden die HA-Panel-Fotos genutzt." },
           this._select(v.weather_source || "repo", [["repo", "HA-Panel"], ["pixabay", "Pixabay"]], (x) => save({ weather_source: x }))));
-        if (v.weather_source === "pixabay") adv.push(this._pixabayRow());
+        if (v.weather_source === "pixabay") {
+          // ab 0.61.0b9: Motiv der Suche
+          const m = this._row("Motiv", { help: "Was auf den Wetterfotos zu sehen ist. Wetter und Tageszeit kommen immer dazu; Montagen, Menschen und Tiere werden aussortiert." },
+            this._select(v.photo_motif || "landscape", [["landscape", "Landschaft"], ["sky", "Himmel"], ["city", "Stadt"], ["forest", "Wald"]], (x) => save({ photo_motif: x })));
+          m.classList.add("sub");
+          rows.push(m);
+          adv.push(this._pixabayRow());
+        }
       }
+      // ab 0.61.0b9: Bild sofort wechseln; unpassendes Pixabay-Bild dauerhaft aussortieren (wirkt nur bei laufendem Schoner)
+      const next = (ban) => this._call({ type: "hapanel/config/saver_next", device_id: d.id, ban });
+      rows.push(this._row("Bild", { help: "Wirkt, während der Schoner läuft. „Passt nicht“ zeigt das aktuelle Pixabay-Bild nie wieder." },
+        this._el("button", { class: "t", onclick: () => next(false) }, "Neues Bild"),
+        v.weather_source === "pixabay" && lines.includes("wetter") ? this._el("button", { class: "t", onclick: () => next(true) }, "Passt nicht") : null));
       photos = this._box("Fotos", null, rows, ["saver-photos", adv]);
     }
 
-    // Infos und Wiedergabe
-    let infos = null;
-    if (v.content !== "dashboard") {
-      const rows = [];
-      const list = [...(v.entities || [])];
-      rows.push(this._el("h3", { class: "svh" }, "Info-Entitäten", this._info("row:Info-Entitäten", "Bis zu 8: Kalender (nächster Termin), To-do-Listen (offene Einträge), Sensorwerte, Wiedergabe (Titel)"), list.length ? this._svBtn("entities") : null));
-      for (const id of list) rows.push(this._row(name(id), { status: id }, remove(() => save({ entities: list.filter((x) => x !== id) }))));
-      if (list.length < 8) {
-        const doms = ["calendar", "todo", "sensor", "binary_sensor", "media_player", "climate", "input_number", "input_boolean", "input_select", "input_text", "switch", "light", "cover", "lock", "person"];
-        rows.push(this._row("Hinzufügen", null, this._entityBtn("", { domains: doms, filter: (e) => !list.includes(e), label: "Entität hinzufügen" },
-          (x) => { if (x) save({ entities: [...list, x] }); })));
-      }
-      const media = [...(v.media || [])];
-      rows.push(this._el("h3", { class: "svh" }, "Wiedergabe", this._info("row:Wiedergabe", "Mediaplayer (bis zu 4) erscheinen nur, während etwas spielt: Titel, Künstler, optional kleines Cover, ohne Tasten. Tippen öffnet die Details des Players."), media.length ? this._svBtn("media") : null));
-      for (const id of media) rows.push(this._row(name(id), { status: id }, remove(() => save({ media: media.filter((x) => x !== id) }))));
-      if (media.length < 4) {
-        rows.push(this._row("Mediaplayer hinzufügen", null, this._entityBtn("", { domains: ["media_player"], filter: (e) => !media.includes(e), label: "Mediaplayer hinzufügen" },
-          (x) => { if (x) save({ media: [...media, x] }); })));
-      }
-      infos = this._box("Infos und Wiedergabe", null, rows);
-    }
-    return [[content, photos], [infos]];
+    return [[content], [photos]];
   }
 
   // ab 0.61.0b8: Einstellungs-Knopf und Fenster je Schoner-Inhalt (ersetzt „Erweitert“ der Infos und die Karte „Anordnung“)
   _svBtn(kind) {
     const T = { clock: "Uhr", weather: "Wetter", entities: "Info-Entitäten", media: "Wiedergabe" };
-    return this._el("button", { class: "t", onclick: () => this._openModal({ title: T[kind], body: () => this._svBody(kind) }) }, "Einstellungen");
+    return this._el("button", { class: "t", onclick: () => this._openModal({ title: `Schoner: ${T[kind]}`, wide: true, body: () => this._svBody(kind) }) }, "Bearbeiten");
+  }
+
+  // Klappbereich wie im HA-Karteneditor (Symbol, Titel, Pfeil); offen/zu bleibt beim Neuzeichnen
+  _exp(key, title, icon, rows) {
+    const open = this._expOpen || (this._expOpen = new Set(["Inhalt"]));
+    const det = this._el("details", { class: "exp", ontoggle: () => { det.open ? open.add(key) : open.delete(key); } },
+      this._el("summary", {}, this._el("ha-icon", { icon }), this._el("span", { class: "et" }, title), this._el("span", { class: "car" }, "⌄")),
+      this._el("div", { class: "expb" }, ...rows.filter(Boolean)));
+    det.open = open.has(key);
+    return det;
+  }
+
+  // Liste von Entitäten mit HA-Auswahl je Eintrag (ändern/entfernen) und leerer Auswahl zum Hinzufügen
+  _entList(list, max, domains, onset) {
+    const out = list.map((id, i) => this._el("div", { class: "erow" },
+      this._entityPicker(id, { domains }, (x) => onset(x ? list.map((y, j) => (j === i ? x : y)) : list.filter((_, j) => j !== i))),
+      this._el("button", { class: "x", title: "Entfernen", "aria-label": "Entfernen", onclick: () => onset(list.filter((_, j) => j !== i)) }, "✕")));
+    if (list.length < max) out.push(this._el("div", { class: "erow" },
+      this._entityPicker("", { domains, filter: (e) => !list.includes(e), label: "Entität hinzufügen" }, (x) => { if (x) onset([...list, x]); })));
+    return out;
   }
 
   _svBody(kind) {
@@ -1782,36 +1812,38 @@ class HaPanelPanel extends HTMLElement {
       this._row(label ? `${label}: Größe` : "Größe", null, this._select((v.sizes || {})[e] || "m", SIZE, (x) => save({ sizes: { ...(v.sizes || {}), [e]: x } })))];
     const flags = (key, def2, item) => (v[key] || def2).includes(item);
     const flip = (key, def2, item, on, order) => save({ [key]: order.filter((x) => x === item ? on : (v[key] || def2).includes(x)) });
-    const h = (t) => this._el("h3", {}, t);
     const out = [];
     if (kind === "clock") {
-      out.push(h("Inhalt"));
-      out.push(this._row("Art", null, this._select(v.clock, [["digital", "Digital"], ["analog", "Analog"]], (x) => save({ clock: x }))));
-      out.push(this._row("Sekunden", null, this._toggle(v.seconds, (on) => save({ seconds: on }))));
-      out.push(this._row("Datum", null, this._toggle(v.date !== false, (on) => save({ date: on }))));
-      out.push(h("Darstellung"));
-      if (v.clock !== "analog") out.push(this._row("Zeitformat", null, this._select(v.time_format || "language", [["language", "Wie Sprache"], ["24", "24 Stunden"], ["12", "12 Stunden"]], (x) => save({ time_format: x }))));
-      else {
-        out.push(this._row("Zifferblatt", null, this._select(v.face_style || "numbers_upright", [["markers", "Striche"], ["numbers_upright", "Zahlen"], ["roman", "Römische Zahlen"]], (x) => save({ face_style: x }))));
-        out.push(this._row("Markierungen", null, this._select(v.ticks || "minute", [["none", "Keine"], ["quarter", "Viertelstunden"], ["hour", "Stunden"], ["minute", "Minuten"]], (x) => save({ ticks: x }))));
-        out.push(this._row("Rand", null, this._toggle(v.border !== false, (on) => save({ border: on }))));
-        if (v.seconds) out.push(this._row("Sekundenzeiger", null, this._select(v.seconds_motion || "continuous", [["continuous", "Gleitend"], ["tick", "Springend"]], (x) => save({ seconds_motion: x }))));
-      }
-      out.push(h("Anordnung"), ...place("clock", "Uhr"));
-      if (v.date !== false) out.push(...place("date", "Datum"));
+      out.push(this._exp("Inhalt", "Inhalt", "mdi:text-box-outline", [
+        this._row("Art", null, this._select(v.clock || "digital", [["digital", "Digital"], ["analog", "Analog"]], (x) => save({ clock: x }))),
+        this._row("Sekunden", null, this._toggle(v.seconds, (on) => save({ seconds: on }))),
+        this._row("Datum", null, this._toggle(v.date !== false, (on) => save({ date: on })))]));
+      out.push(this._exp("Darstellung", "Darstellung", "mdi:palette-outline", v.clock !== "analog"
+        ? [this._row("Zeitformat", null, this._select(v.time_format || "language", [["language", "Wie Sprache"], ["24", "24 Stunden"], ["12", "12 Stunden"]], (x) => save({ time_format: x })))]
+        : [this._row("Zifferblatt", null, this._select(v.face_style || "numbers_upright", [["markers", "Striche"], ["numbers_upright", "Zahlen"], ["roman", "Römische Zahlen"]], (x) => save({ face_style: x }))),
+          this._row("Markierungen", null, this._select(v.ticks || "minute", [["none", "Keine"], ["quarter", "Viertelstunden"], ["hour", "Stunden"], ["minute", "Minuten"]], (x) => save({ ticks: x }))),
+          this._row("Rand", null, this._toggle(v.border !== false, (on) => save({ border: on }))),
+          v.seconds ? this._row("Sekundenzeiger", null, this._select(v.seconds_motion || "continuous", [["continuous", "Gleitend"], ["tick", "Springend"]], (x) => save({ seconds_motion: x }))) : null]));
+      out.push(this._exp("Anordnung", "Anordnung", "mdi:view-grid-outline", [...place("clock", "Uhr"), ...(v.date !== false ? place("date", "Datum") : [])]));
     } else if (kind === "weather") {
-      out.push(h("Anordnung"), ...place("weather"));
+      out.push(this._el("div", { class: "erow" }, this._entityPicker(v.weather || "", { domains: ["weather"], label: "Wetter" }, (x) => save({ weather: x }))));
+      if (v.weather) out.push(this._exp("Anordnung", "Anordnung", "mdi:view-grid-outline", place("weather")));
     } else if (kind === "entities") {
+      const doms = ["calendar", "todo", "sensor", "binary_sensor", "media_player", "climate", "input_number", "input_boolean", "input_select", "input_text", "switch", "light", "cover", "lock", "person"];
+      const list = [...(v.entities || [])];
+      out.push(...this._entList(list, 8, doms, (x) => save({ entities: x })));
       const EC = ["icon", "name", "state", "last_changed"];
-      out.push(h("Inhalt"), ...[["icon", "Symbol"], ["name", "Name"], ["state", "Zustand"], ["last_changed", "Zuletzt geändert"]].map(([k, l]) =>
-        this._row(l, null, this._toggle(flags("entity_content", ["name", "state"], k), (on) => flip("entity_content", ["name", "state"], k, on, EC)))));
-      out.push(h("Anordnung"), ...place("entities"));
+      out.push(this._exp("Inhalt", "Inhalt", "mdi:text-box-outline", [["icon", "Symbol"], ["name", "Name"], ["state", "Zustand"], ["last_changed", "Zuletzt geändert"]].map(([k, l]) =>
+        this._row(l, null, this._toggle(flags("entity_content", ["name", "state"], k), (on) => flip("entity_content", ["name", "state"], k, on, EC))))));
+      out.push(this._exp("Anordnung", "Anordnung", "mdi:view-grid-outline", place("entities")));
     } else if (kind === "media") {
+      const list = [...(v.media || [])];
+      out.push(...this._entList(list, 4, ["media_player"], (x) => save({ media: x })));
       const MC = ["title", "artist", "album", "app"];
-      out.push(h("Inhalt"), ...[["title", "Titel"], ["artist", "Künstler"], ["album", "Album"], ["app", "App / Quelle"]].map(([k, l]) =>
-        this._row(l, null, this._toggle(flags("media_content", ["title", "artist"], k), (on) => flip("media_content", ["title", "artist"], k, on, MC)))));
-      out.push(h("Darstellung"), this._row("Cover anzeigen", null, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))));
-      out.push(h("Anordnung"), ...place("media"));
+      out.push(this._exp("Inhalt", "Inhalt", "mdi:text-box-outline", [["title", "Titel"], ["artist", "Künstler"], ["album", "Album"], ["app", "App / Quelle"]].map(([k, l]) =>
+        this._row(l, null, this._toggle(flags("media_content", ["title", "artist"], k), (on) => flip("media_content", ["title", "artist"], k, on, MC))))));
+      out.push(this._exp("Darstellung", "Darstellung", "mdi:palette-outline", [this._row("Cover anzeigen", null, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on })))]));
+      out.push(this._exp("Anordnung", "Anordnung", "mdi:view-grid-outline", place("media")));
     }
     return out;
   }

@@ -32,7 +32,7 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_device_gestures,
-                    ws_config_pixabay, ws_device_weather_photos):
+                    ws_config_pixabay, ws_device_weather_photos, ws_config_saver_next, ws_device_photo_ban):
         websocket_api.async_register_command(hass, handler)
     if getattr(hass, "http", None) is not None:
         from .pixabay import PixabayImageView
@@ -395,17 +395,19 @@ async def ws_config_pixabay(hass: HomeAssistant, connection: websocket_api.Activ
 
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/device/weather_photos", vol.Required("device_id"): str,
                                   vol.Required("condition"): str, vol.Optional("phase", default="day"): str,
-                                  vol.Optional("orientation", default="landscape"): str})
+                                  vol.Optional("orientation", default="landscape"): str, vol.Optional("motif"): str})
 @websocket_api.async_response
 async def ws_device_weather_photos(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """ab 0.61.0b4: Wetterfotos von Pixabay für den Schoner (url = eigene Auslieferung, by, link)."""
     from . import pixabay
 
-    if _own_display(hass, connection, msg["device_id"]) is None:
+    dev = _own_display(hass, connection, msg["device_id"])
+    if dev is None:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
+    motif = msg.get("motif") or str((dev.get("saver") or {}).get("photo_motif") or "landscape")
     try:
-        photos = await pixabay.async_search(hass, msg["condition"], msg["phase"], msg["orientation"])
+        photos = await pixabay.async_search(hass, msg["condition"], msg["phase"], msg["orientation"], motif=motif)
     except pixabay.PixabayError as err:
         connection.send_error(msg["id"], "pixabay", str(err))
         return
@@ -566,3 +568,30 @@ async def ws_device_app(hass: HomeAssistant, connection: websocket_api.ActiveCon
         connection.send_result(msg["id"], {"id": dev_id, "removed": True})
         return
     connection.send_result(msg["id"], _display(hass, hub, dev_id))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/saver_next", vol.Required("device_id"): str,
+                                  vol.Optional("ban", default=False): bool})
+@callback
+def ws_config_saver_next(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0b9: Schoner auf dem Display zum nächsten Bild; ban = aktuelles Pixabay-Bild nie wieder zeigen."""
+    send = get_hub(hass).online.get(msg["device_id"])
+    if send is None:
+        connection.send_error(msg["id"], "offline", "Display not connected")
+        return
+    send({"type": "saver_next", "ban": msg["ban"]})
+    connection.send_result(msg["id"], {"sent": True})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/photo_ban", vol.Required("device_id"): str,
+                                  vol.Required("url"): str})
+@websocket_api.async_response
+async def ws_device_photo_ban(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0b9: Display meldet das gerade gezeigte Bild als unpassend (nur Pixabay-Bilder)."""
+    from . import pixabay
+
+    if _own_display(hass, connection, msg["device_id"]) is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    connection.send_result(msg["id"], {"banned": await pixabay.async_ban(hass, msg["url"])})

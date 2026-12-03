@@ -2,6 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.61.0b9 (beta)
+
+- Screensaver settings windows rebuilt like the card editors: Home Assistant entity pickers, collapsible sections
+  (content, appearance, layout); one row per content with a summary in the main card.
+- Pixabay weather photos: motif choice (landscape, sky, city, forest); stricter filtering (no composites, animals,
+  buildings outside "city", no moon/stars/sun when it is overcast or raining); up to 3 result pages for rare cases
+  such as cloudy nights.
+- "New photo" and "Doesn't fit" buttons; a photo marked as not fitting is never shown again.
+
 ## 0.61.0b8 (beta)
 
 - Screensaver settings: clock, weather, info entities and media players each have a "Settings" window (content,

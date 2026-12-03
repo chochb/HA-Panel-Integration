@@ -36,6 +36,7 @@ DEFAULTS: dict[str, Any] = {
     "photo_transition": "fade",   # ab 0.58.0b5: fade | kenburns (überblenden + langsamer Zoom) | cut
     "weather_source": "repo",     # ab 0.61.0b5: repo (HA-Panel-Fotos) | pixabay (Schlüssel in der Integration)
     "transition_ms": 1500,        # Dauer des Übergangs
+    "photo_motif": "landscape",   # ab 0.61.0b9: Motiv der Pixabay-Wetterfotos: landscape | sky | city | forest
     "backdrop": "tiles",          # ab 0.61.0b8: Lesbarkeit auf Fotos: tiles (getönte Kacheln) | scrim (weicher Verlauf) | none
     # ab 0.61.0 (HP-110): Lage und Größe je Inhalt (Raster 3×3; gleiche Stelle = untereinander, nie überlappend),
     # Uhr-Optionen wie die HA-Uhrkarte, Inhalte der Info-Entitäten wie die Kachelkarte
@@ -105,6 +106,7 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     pc = cfg.get("photo_change")
     out["photo_change"] = pc if pc in PHOTO_CHANGES else DEFAULTS["photo_change"]
     out["weather_source"] = "pixabay" if cfg.get("weather_source") in ("pixabay", "pexels") else "repo"
+    out["photo_motif"] = cfg.get("photo_motif") if cfg.get("photo_motif") in ("landscape", "sky", "city", "forest") else "landscape"
     out["backdrop"] = cfg.get("backdrop") if cfg.get("backdrop") in ("tiles", "scrim", "none") else "tiles"
     pt = cfg.get("photo_transition")
     out["photo_transition"] = pt if pt in PHOTO_TRANSITIONS else DEFAULTS["photo_transition"]

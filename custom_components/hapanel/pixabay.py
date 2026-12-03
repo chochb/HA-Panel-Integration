@@ -8,6 +8,7 @@ Höchstens MAX_FILES Bilder, ältere werden gelöscht.
 """
 from __future__ import annotations
 
+import json
 import os
 import time
 from typing import Any
@@ -25,20 +26,34 @@ API = "https://pixabay.com/api/"
 TTL = 24 * 3600
 MAX_FILES = 300
 URL = "/api/hapanel/pixabay"
+# ab 0.61.0b9: Suche = Wetter (je Tageszeit) + Motiv; kurze Begriffe, weil Pixabay alle Wörter verlangt
 QUERY = {
-    "sunny": "sunny landscape blue sky", "clear-night": "starry sky night landscape", "partlycloudy": "clouds sun landscape",
-    "cloudy": "overcast sky landscape", "fog": "fog landscape", "rainy": "rain landscape", "pouring": "heavy rain",
-    "lightning": "lightning storm", "lightning-rainy": "thunderstorm rain", "snowy": "snow landscape", "snowy-rainy": "sleet winter",
-    "hail": "hail storm", "windy": "wind trees storm", "windy-variant": "wind clouds landscape", "exceptional": "storm sky dramatic",
+    "sunny": "sunny", "clear-night": "starry night", "partlycloudy": "clouds sun", "cloudy": "overcast clouds", "fog": "fog",
+    "rainy": "rain", "pouring": "heavy rain", "lightning": "lightning", "lightning-rainy": "thunderstorm", "snowy": "snow",
+    "snowy-rainy": "sleet", "hail": "hail", "windy": "wind", "windy-variant": "wind clouds", "exceptional": "storm",
 }
-# ab 0.61.0b7: eigene Suchen je Tageszeit (Tagesbegriffe wie „blue sky“ lieferten nachts Tagfotos)
 QUERY_NIGHT = {
-    "clear-night": "starry sky night landscape", "sunny": "starry sky night landscape", "partlycloudy": "night clouds moon",
-    "cloudy": "cloudy night sky moon", "fog": "fog night", "rainy": "rain night", "pouring": "heavy rain night",
-    "lightning": "lightning night", "lightning-rainy": "thunderstorm night", "snowy": "snow night landscape",
-    "snowy-rainy": "snow rain night", "hail": "storm night", "windy": "windy night clouds", "windy-variant": "windy night clouds",
-    "exceptional": "storm night",
+    "clear-night": "starry night", "sunny": "starry night", "partlycloudy": "night clouds", "cloudy": "night clouds",
+    "fog": "fog night", "rainy": "rain night", "pouring": "rain night", "lightning": "lightning night",
+    "lightning-rainy": "thunderstorm night", "snowy": "snow night", "snowy-rainy": "snow night", "hail": "storm night",
+    "windy": "night clouds", "windy-variant": "night clouds", "exceptional": "storm night",
 }
+MOTIFS = ("landscape", "sky", "city", "forest")
+MOTIF_Q = {"landscape": "landscape", "sky": "sky", "city": "city", "forest": "forest"}
+# Motiv muss in den Schlagworten vorkommen (Himmel: keine Pflicht)
+MOTIF_WORDS = {
+    "landscape": ("landscape", "nature", "mountains", "mountain", "field", "meadow", "hills", "lake", "sea", "coast", "countryside",
+                  "valley", "forest", "trees", "tree", "scenery", "rural", "panorama"),
+    "city": ("city", "skyline", "town", "buildings", "architecture", "street", "urban", "cityscape"),
+    "forest": ("forest", "trees", "woods", "tree", "woodland"),
+}
+BUILDINGS = ("castle", "mosque", "church", "temple", "cathedral", "building", "buildings", "architecture", "city", "skyline",
+             "skyscraper", "tower", "bridge", "street", "town", "urban", "cityscape", "lighthouse")
+# ohne klaren Himmel weder Mond, Sterne noch Sonne
+CLEAR = ("sunny", "clear-night", "partlycloudy")
+MOON = ("moon", "full moon", "moonlight", "supermoon")
+SKY_LIGHTS = ("moon", "full moon", "moonlight", "supermoon", "stars", "starry", "starry sky", "milky way", "sun", "sunshine",
+              "sunny", "blue sky", "clear sky")
 # Schlagworte (Pixabay „tags“): Treffer müssen zum Wetter und zur Tageszeit passen
 COND_WORDS = {
     "sunny": ("sunny", "sunshine", "sun", "blue sky", "clear sky", "summer"),
@@ -58,7 +73,7 @@ COND_WORDS = {
     "exceptional": ("storm", "dramatic"),
 }
 PHASE_WORDS = {
-    "night": ("night", "moon", "moonlight", "stars", "starry", "night sky", "midnight", "full moon", "at night"),
+    "night": ("night", "moon", "moonlight", "stars", "starry", "night sky", "midnight", "full moon", "at night", "nightscape"),
     "dawn": ("sunrise", "dawn", "morning"),
     "dusk": ("sunset", "dusk", "evening", "twilight"),
 }
@@ -67,7 +82,11 @@ STORM_WORDS = ("lightning", "thunder", "thunderstorm", "storm", "tornado", "hurr
 STORMY = ("lightning", "lightning-rainy", "hail", "windy", "windy-variant", "exceptional")
 BAN = ("space", "planet", "galaxy", "universe", "astronomy", "cosmos", "aurora", "northern lights", "aurora borealis",
        "woman", "man", "girl", "boy", "people", "person", "umbrella", "neon", "shop", "store", "halloween", "fantasy",
-       "car", "traffic", "food", "animal", "dog", "cat", "bird", "kid", "child", "children", "baby", "kite")
+       "car", "traffic", "food", "animal", "dog", "cat", "bird", "kid", "child", "children", "baby", "kite",
+       # ab 0.61.0b9: Montagen und Kitsch (vor allem bei Nachtbildern häufig)
+       "surreal", "composing", "photoshop", "manipulation", "digital art", "dream", "fairy tale", "mystical", "magic",
+       "romance", "romantic", "elephant", "horse", "carriage", "deer", "animals", "wildlife", "window", "frame",
+       "silhouette", "horror", "ghost", "witch", "colorful", "purple")
 PHASE = {"night": "night", "dawn": "sunrise", "dusk": "sunset"}
 _cache: dict[str, tuple[float, list[dict[str, str]]]] = {}
 # Bild-ID → Download-Adresse aus der letzten Suche (für den ersten Abruf)
@@ -101,16 +120,15 @@ async def async_set_key(hass: HomeAssistant, key: str) -> None:
     _cache.clear()
 
 
-def query(condition: str, phase: str) -> str:
-    if phase == "night":
-        return QUERY_NIGHT.get(condition, "night sky landscape")
-    q = QUERY.get(condition, "sky landscape")
-    p = PHASE.get(phase)
-    return f"{q} {p}" if p and p not in q else q
+def query(condition: str, phase: str, motif: str = "landscape") -> str:
+    q = (QUERY_NIGHT if phase == "night" else QUERY).get(condition, "clouds")
+    m = MOTIF_Q.get(motif, "landscape")
+    p = PHASE.get(phase) if phase != "night" else None
+    return " ".join(x for x in (q, m if m not in q else None, p if p and p not in q else None) if x)
 
 
-def fits(tags: str, condition: str, phase: str) -> bool:
-    """Passt ein Treffer nach seinen Schlagworten zu Wetter und Tageszeit? (ab 0.61.0b7)"""
+def fits(tags: str, condition: str, phase: str, motif: str = "landscape") -> bool:
+    """Passt ein Treffer nach seinen Schlagworten zu Wetter, Tageszeit und Motiv? (ab 0.61.0b7, Motiv ab 0.61.0b9)"""
     tl = [t.strip().lower() for t in tags.split(",") if t.strip()]
     words = set(tl) | {w for t in tl for w in t.split()}
 
@@ -121,6 +139,15 @@ def fits(tags: str, condition: str, phase: str) -> bool:
         return False
     if condition not in STORMY and has(STORM_WORDS):
         return False
+    if condition not in CLEAR:
+        # bewölkte Nacht: Mond hinter Wolken ist plausibel, Sterne nicht
+        lights = tuple(w for w in SKY_LIGHTS if w not in MOON) if phase == "night" and condition in ("cloudy", "windy", "windy-variant") else SKY_LIGHTS
+        if has(lights):
+            return False
+    if motif != "city" and has(BUILDINGS):
+        return False
+    if motif in MOTIF_WORDS and not has(MOTIF_WORDS[motif]):
+        return False
     cond_words = COND_WORDS.get(condition)
     if cond_words and not has(cond_words):
         return False
@@ -130,37 +157,46 @@ def fits(tags: str, condition: str, phase: str) -> bool:
 
 
 async def async_search(hass: HomeAssistant, condition: str, phase: str, orientation: str = "landscape",
-                       key: str | None = None, cache: bool = True) -> list[dict[str, str]]:
+                       key: str | None = None, cache: bool = True, motif: str = "landscape") -> list[dict[str, str]]:
     key = key if key is not None else api_key(hass)
     if not key:
         raise PixabayError("no_key")
     orient = "vertical" if orientation == "portrait" else "horizontal"
-    q = query(condition, phase)
-    ck = f"{q}|{orient}"
+    motif = motif if motif in MOTIFS else "landscape"
+    q = query(condition, phase, motif)
+    ck = f"{q}|{orient}|{motif}|{condition}|{phase}"
     hit = _cache.get(ck)
     if cache and hit and time.time() - hit[0] < TTL:
         return hit[1]
     session = async_get_clientsession(hass)
-    params = {"key": key, "q": q, "image_type": "photo", "orientation": orient, "safesearch": "true",
-              "per_page": "100", "min_width": "1280"}
-    try:
-        async with session.get(API, params=params, timeout=15, headers={"User-Agent": "HA-Panel"}) as resp:
-            if resp.status == 429:
-                raise PixabayError("rate_limit")
-            if resp.status != 200:
-                text = (await resp.text())[:120]
-                raise PixabayError("invalid_key" if "key" in text.lower() else f"http_{resp.status}")
-            data: dict[str, Any] = await resp.json(content_type=None)
-    except PixabayError:
-        raise
-    except Exception as err:  # noqa: BLE001 – Netzfehler
-        raise PixabayError(f"network: {err}") from err
-    out = []
-    for h in data.get("hits") or []:
-        pid, src = str(h.get("id") or ""), h.get("largeImageURL") or h.get("webformatURL")
-        if pid.isdigit() and src and fits(str(h.get("tags") or ""), condition, phase):
-            _src[pid] = src
-            out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
+    banned = await _banned(hass)
+    out: list[dict[str, str]] = []
+    # ab 0.61.0b9: bis zu 3 Seiten, solange zu wenig passt (Nachtbilder sind selten)
+    for page in (1, 2, 3):
+        params = {"key": key, "q": q, "image_type": "photo", "orientation": orient, "safesearch": "true",
+                  "per_page": "100", "min_width": "1280", "page": str(page)}
+        try:
+            async with session.get(API, params=params, timeout=15, headers={"User-Agent": "HA-Panel"}) as resp:
+                if resp.status == 429:
+                    raise PixabayError("rate_limit")
+                if resp.status == 400 and page > 1:
+                    break
+                if resp.status != 200:
+                    text = (await resp.text())[:120]
+                    raise PixabayError("invalid_key" if "key" in text.lower() else f"http_{resp.status}")
+                data: dict[str, Any] = await resp.json(content_type=None)
+        except PixabayError:
+            raise
+        except Exception as err:  # noqa: BLE001 – Netzfehler
+            raise PixabayError(f"network: {err}") from err
+        hits = data.get("hits") or []
+        for h in hits:
+            pid, src = str(h.get("id") or ""), h.get("largeImageURL") or h.get("webformatURL")
+            if pid.isdigit() and pid not in banned and src and fits(str(h.get("tags") or ""), condition, phase, motif):
+                _src[pid] = src
+                out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
+        if len(out) >= 20 or len(hits) < 100 or not key or not cache and page == 1:
+            break
     if cache:
         _cache[ck] = (time.time(), out)
     return out
@@ -168,6 +204,49 @@ async def async_search(hass: HomeAssistant, condition: str, phase: str, orientat
 
 def _dir(hass: HomeAssistant) -> str:
     return hass.config.path("hapanel", "pixabay")
+
+
+_ban: set[str] | None = None
+
+
+def _ban_file(hass: HomeAssistant) -> str:
+    return hass.config.path("hapanel", "pixabay_banned.json")
+
+
+async def _banned(hass: HomeAssistant) -> set[str]:
+    """ab 0.61.0b9: Bilder, die „passt nicht“ bekommen haben (bleiben ausgeschlossen)."""
+    global _ban
+    if _ban is None:
+        def load() -> set[str]:
+            try:
+                with open(_ban_file(hass), encoding="utf-8") as f:
+                    return {str(x) for x in json.load(f)}
+            except (OSError, ValueError):
+                return set()
+        _ban = await hass.async_add_executor_job(load)
+    return _ban
+
+
+async def async_ban(hass: HomeAssistant, url: str) -> bool:
+    """Bild aus der Auswahl nehmen (Adresse /api/hapanel/pixabay/<id>.jpg), Datei löschen."""
+    pid = url.rsplit("/", 1)[-1].removesuffix(".jpg")
+    if not pid.isdigit():
+        return False
+    ban = await _banned(hass)
+    ban.add(pid)
+    for k, (t, lst) in list(_cache.items()):
+        _cache[k] = (t, [x for x in lst if not x["url"].endswith(f"/{pid}.jpg")])
+
+    def save() -> None:
+        os.makedirs(os.path.dirname(_ban_file(hass)), exist_ok=True)
+        with open(_ban_file(hass), "w", encoding="utf-8") as f:
+            json.dump(sorted(ban), f)
+        try:
+            os.remove(os.path.join(_dir(hass), pid + ".jpg"))
+        except OSError:
+            pass
+    await hass.async_add_executor_job(save)
+    return True
 
 
 def _store(folder: str, name: str, data: bytes) -> None:
