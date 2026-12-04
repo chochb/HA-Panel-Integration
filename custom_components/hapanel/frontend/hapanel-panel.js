@@ -769,8 +769,8 @@ class HaPanelPanel extends HTMLElement {
       : key === "update_channel" ? this._labels.CHANNEL_LABEL
       : ["proximity_action", "notification_action"].includes(key) ? this._labels.PROX_LABEL : null;
     if (labels?.[value]) return labels[value];
-    if (key === "base_theme" && value === "system") return this._t("Vom Backend gewählt");
-    if (key === "base_theme" && value === "default") return this._t("Standard");
+    if (key === "theme" && value === "system") return this._t("Vom Backend gewählt");
+    if (key === "theme" && value === "default") return this._t("Standard");
     return state ? this._fmt(state, value) : value;
   }
 

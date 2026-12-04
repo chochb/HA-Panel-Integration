@@ -88,3 +88,11 @@ test('unavailable storage still allows an in-memory language choice', () => {
     assert.equal(p._language, 'en');
   } finally { globalThis.localStorage = saved; }
 });
+
+test('built-in options use the chosen language without translating custom names', () => {
+  const fr = panel('option-test', 'fr');
+  assert.equal(fr._optionLabel('theme', 'system'), 'Sélectionné par le serveur');
+  assert.equal(fr._optionLabel('theme', 'default'), 'Par défaut');
+  assert.equal(fr._optionLabel('theme', 'My theme'), 'My theme');
+  assert.equal(fr._optionLabel('theme_mode', 'dark'), 'Sombre');
+});
