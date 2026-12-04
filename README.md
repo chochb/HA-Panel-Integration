@@ -336,3 +336,9 @@ of the animated weather from [Nimbus Weather Card](https://github.com/maxfok/nim
 
 HA Panel is not affiliated with Shelly / Allterco Robotics or Home Assistant. Shelly and Wall Display are
 trademarks of their respective owners.
+
+### Settings language
+
+The HA Panel sidebar includes a **Language** selector: **Automatic (Home Assistant)**, **English**, **Français**, and **Deutsch**. Automatic follows the Home Assistant profile language (unsupported languages use English). The choice is saved in this browser separately for each Home Assistant user. It translates the settings, help, and diagrams without renaming entities or changing commands or the Assist pipeline. The Android app has its own language choice under **Appearance → Language**.
+
+Frontend translation checks: `node --test tests/frontend-i18n.test.mjs` (Node 22 or later).

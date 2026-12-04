@@ -36,7 +36,9 @@ def async_register(hass: HomeAssistant) -> None:
 
 
 def _hash() -> str:
-    return hashlib.sha1((Path(__file__).parent / "frontend" / PANEL_JS).read_bytes()).hexdigest()[:10]
+    frontend_dir = Path(__file__).parent / "frontend"
+    return hashlib.sha1(b"".join((frontend_dir / name).read_bytes()
+                                 for name in (PANEL_JS, "hapanel-i18n.js"))).hexdigest()[:10]
 
 
 async def async_register_panel(hass: HomeAssistant) -> None:
