@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.2.0 (2026-12-05)
+
+Stable release of 1.2.0b1–1.2.0b2 (needs app 2.33):
+- Screensaver clock like the clock card: date inside the clock (weekday, day, month, year), more dial styles, round
+  background for analog clocks.
+- Weather photos: switch *Forecast image* (off by default); Pixabay up to 60 photos per search.
+
 ## 1.2.0b2 (beta)
 
 - Screensaver clock like the clock card: date inside the clock (weekday, day, month, year; order from the language),
