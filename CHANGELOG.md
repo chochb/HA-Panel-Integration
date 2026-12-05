@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.1.0 (2026-12-05)
+
+Stable release of 1.1.0b1–1.1.0b4 (needs app 2.32):
+- Screensaver time of day in 6 steps by sun elevation; *On time-of-day change* now also for own photos (subfolder or
+  file names), Pixabay searched per step with fallback to morning/evening; *Test time of day*.
+- Experimental Sonoff NSPanel Pro 86 (Gen1): device name, proximity threshold, install rights; diagnostics download
+  with hardware report (no addresses or keys).
+
 ## 1.1.0b4 (beta)
 
 - Screensaver time of day in 6 steps by sun elevation: dawn twilight (−6…0°), sunrise (0…8°), day, sunset, dusk
