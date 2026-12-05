@@ -2069,14 +2069,15 @@ class HaPanelPanel extends HTMLElement {
         this._row(this._t("Art"), null, this._pick(v.clock || "digital", [["digital", this._t("Digital")], ["analog", this._t("Analog")]], (x) => save({ clock: x }))),
         this._row(this._t("Sekunden"), null, this._toggle(v.seconds, (on) => save({ seconds: on }))),
         this._row(this._t("Datum"), null, this._toggle(v.date !== false, (on) => save({ date: on })))]));
-      out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", v.clock !== "analog"
+      // ab 0.64.0: concat gehört an die Zeilenliste, nicht an den Klappbereich (seit 0.63.0b5 öffnete sich das Uhr-Fenster nicht)
+      out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", (v.clock !== "analog"
         ? [this._row(this._t("Zeitformat"), null, this._pick(v.time_format || "language", [["language", this._t("Wie Sprache")], ["24", this._t("24 Stunden")], ["12", this._t("12 Stunden")]], (x) => save({ time_format: x })))]
         : [this._row(this._t("Zifferblatt"), null, this._pick(v.face_style || "numbers_upright", [["markers", this._t("Striche")], ["numbers_upright", this._t("Zahlen")], ["roman", this._t("Römische Zahlen")]], (x) => save({ face_style: x }))),
           this._row(this._t("Markierungen"), null, this._pick(v.ticks || "minute", [["none", this._t("Keine")], ["quarter", this._t("Viertelstunden")], ["hour", this._t("Stunden")], ["minute", this._t("Minuten")]], (x) => save({ ticks: x }))),
           this._row(this._t("Rand"), null, this._toggle(v.border !== false, (on) => save({ border: on }))),
           v.seconds ? this._row(this._t("Sekundenzeiger"), null, this._pick(v.seconds_motion || "continuous", [["continuous", this._t("Gleitend")], ["tick", this._t("Springend")]], (x) => save({ seconds_motion: x }))) : null]
         ).concat(v.content === "photos" ? [this._row(this._t("Hintergrund"), { help: this._t("Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.") },
-          this._toggle(!!v.clock_backdrop, (on) => save({ clock_backdrop: on })))] : []));
+          this._toggle(!!v.clock_backdrop, (on) => save({ clock_backdrop: on })))] : [])));
       out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", [...place("clock", this._t("Uhr")), ...(v.date !== false ? place("date", this._t("Datum")) : [])]));
     } else if (kind === "weather") {
       out.push(this._el("div", { class: "erow" }, this._entityPicker(v.weather || "", { domains: ["weather"], label: this._t("Wetter") }, (x) => save({ weather: x }))));

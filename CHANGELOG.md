@@ -8,6 +8,7 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
   left, screensaver and photos on the right. *Time until screensaver* moved into the *Screensaver* card (with its
   on/off switch); the card menu of *Screensaver* now resets/copies this time, *Timing* no longer touches the
   screensaver. Old links to `#saver` open *Screen*.
+- Fixed: the screensaver clock settings did not open (since 0.63.0b5).
 
 ## 0.63.0b9 (beta)
 
