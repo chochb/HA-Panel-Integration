@@ -55,7 +55,29 @@
     sendMessagePromise: function (m) { return h.callWS(m); },
     addEventListener: function () {}, removeEventListener: function () {},
   };
-  h.formatEntityState = function (s, st) { return st !== undefined ? String(st) : s ? s.state : ''; };
+  // like the frontend: a number with its unit in the user's number format, otherwise the translated state word
+  var ST = d.state_translations || {};
+  var DEC = (d.language || 'en').split('-')[0];
+  h.formatEntityState = function (s, st) {
+    if (!s) return '';
+    var v = st !== undefined ? String(st) : s.state;
+    var id = s.entity_id || '', dom = id.split('.')[0], a = s.attributes || {}, e = ents[id] || {};
+    if (v === 'unavailable' || v === 'unknown') return ST['component.' + dom + '.entity_component._.state.' + v] || T['state.default.' + v] || v;
+    if (v !== '' && isFinite(Number(v)) && (a.unit_of_measurement || dom === 'sensor' || dom === 'number' || dom === 'input_number')) {
+      var n = Number(v), dp = e.display_precision;
+      var txt;
+      try { txt = n.toLocaleString(DEC, dp !== undefined ? { minimumFractionDigits: dp, maximumFractionDigits: dp } : { maximumFractionDigits: 2 }); } catch (x) { txt = String(n); }
+      var u = a.unit_of_measurement;
+      return u ? txt + (u === '%' ? (DEC === 'de' ? '\u00a0%' : '%') : u === '°' ? '°' : '\u00a0' + u) : txt;
+    }
+    var dc = a.device_class;
+    if (e.translation_key && e.platform) {
+      var k = ST['component.' + e.platform + '.entity.' + dom + '.' + e.translation_key + '.state.' + v];
+      if (k) return k;
+    }
+    return (dc && ST['component.' + dom + '.entity_component.' + dc + '.state.' + v])
+      || ST['component.' + dom + '.entity_component._.state.' + v] || v;
+  };
   h.formatEntityAttributeValue = function (s, a, v) { return v !== undefined ? String(v) : s && s.attributes ? String(s.attributes[a]) : ''; };
   h.formatEntityAttributeName = function (s, a) { return a; };
   h.formatEntityName = function (s) { return s && s.attributes && s.attributes.friendly_name || ''; };

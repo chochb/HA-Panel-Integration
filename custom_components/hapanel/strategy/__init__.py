@@ -516,10 +516,12 @@ class StrategyEngine:
                 _LOGGER.debug("hass data %s: %s", t, err)
                 return None
 
-        states, disp, devs, areas, floors, cfg, panels, user = await asyncio.gather(
+        states, disp, devs, areas, floors, cfg, panels, user, tr_comp, tr_ent = await asyncio.gather(
             get("get_states"), get("config/entity_registry/list_for_display"), get("config/device_registry/list"),
             get("config/area_registry/list"), get("config/floor_registry/list"), get("get_config"), get("get_panels"),
             get("auth/current_user"),
+            get("frontend/get_translations", language=language, category="entity_component"),
+            get("frontend/get_translations", language=language, category="entity"),
         )
         return {
             "states": {s["entity_id"]: s for s in states or []},
@@ -533,6 +535,8 @@ class StrategyEngine:
             "user": user or {"id": "", "name": "", "is_admin": False, "is_owner": False},
             "language": language,
             "translations": self._tr.get(language, {}),
+            # state words of the backend (hass.formatEntityState in hass.js): entity_component and entity translations
+            "state_translations": {**((tr_comp or {}).get("resources") or {}), **((tr_ent or {}).get("resources") or {})},
         }
 
     async def _custom_scripts(self, bridge: _Bridge, raw: dict[str, Any]) -> list[tuple[str, str]]:

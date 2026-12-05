@@ -92,7 +92,11 @@
   function grafit(el, card, key) {
     el._hass = __hass;
     el._ctx = null;
+    var room = card.type === 'custom:grafit-room';
+    // a room renders every key: the app knows the card's width and fits the rows (4 at most) and the "+N" itself
+    if (room) { el._size = null; el._size = Object.assign({}, el.size, { contentW: 100000, contentH: null }); }
     var ctx = el.ctx, out = { grafit: String(card.type).slice(7), key: key || 'g' + (gSeq++), live: true };
+    if (room) { try { out.more = el.t('room.more_n', { n: '{n}' }); } catch (e) {} }
     gEls[out.key] = { el: el, card: card };
     out.shell = el.shell(ctx);
     out.regions = el.regions(ctx);
