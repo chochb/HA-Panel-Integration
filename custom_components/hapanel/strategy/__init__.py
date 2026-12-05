@@ -35,7 +35,7 @@ TIMEOUT = 60.0
 MAX_ATTEMPTS = 400
 REFRESH_SECONDS = 15 * 60
 
-_EXPORTS_RE = re.compile(r"export const (__rspack_esm_ids|__webpack_modules__|__rspack_esm_runtime)=")
+_EXPORTS_RE = re.compile(r"export const (__rspack_esm_ids?|__webpack_modules__|__rspack_esm_runtime)=")
 _MAP_RE = re.compile(r"//# sourceMappingURL=.*$")
 _ESM_RE = re.compile(r"^\s*(import\s*[\w{*'\"]|export\s)", re.M)
 
@@ -98,7 +98,7 @@ class _Frontend:
             if pos < 0:
                 continue
             mods = [m.group(1) for m in re.finditer(r"[{,](\d+)\([a-z],[a-z],[a-z]\)\{", t[:pos])]
-            cid = re.search(r"__rspack_esm_ids=\[(\d+)", t)
+            cid = re.search(r"__rspack_esm_ids=\[(\"?\d+\"?)", t)
             if mods and cid:
                 self.gs_chunk, self.gs_module = cid.group(1), mods[-1]
                 break
