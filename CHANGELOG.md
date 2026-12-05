@@ -2,6 +2,18 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.64.0 (2026-12-05)
+
+Stable release of 0.63.0b1–0.64.0b1:
+- Screensaver photos restructured: one source (Weather, Theme, Own, Image entities), Pixabay themes with
+  multi-select, combinable image-change triggers (time, time of day, weather), moving weather effects as a switch,
+  "Test weather"; drawn "Animated" style and random picsum photos removed.
+- Settings panel with one consistent way of operating: segment buttons for short choices, indented dependent
+  options, one feedback notice at the bottom, red confirmed restart buttons, lists with ✕ / Add. *Screen* and
+  *Screensaver* merged into one section; *Time until screensaver* is in the *Screensaver* card.
+- Battery sensor and charging binary sensor for devices with a battery (needs app 2.30).
+- Fixes: screensaver clock settings open again; Pixabay key messages visible. Details in the beta entries below.
+
 ## 0.64.0b1 (beta)
 
 - Settings panel: *Screen* and *Screensaver* are now one section *Screen* – timing, wake-up and brightness on the
