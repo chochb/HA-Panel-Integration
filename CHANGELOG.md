@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.0.0 (2026-12-05)
+
+First stable major release – HA Panel is no longer a pre-release on Shelly Wall Displays (X2, X2i, XL).
+Same code as 0.64.0; new documentation:
+- READMEs (EN/DE) with real screenshots from our displays: themes light/dark, live activities and live badges,
+  pop-ups, screensaver with moving weather, settings on the display and in the sidebar, overview of the cards.
+- Supported devices table: X2, X2i, XL tested; X1 and X1i compatible but not tested yet (device reports
+  welcome); Sonoff NSPanel Pro coming soon.
+- Voice typing with the keyboard microphone key documented.
+
 ## 0.64.0 (2026-12-05)
 
 Stable release of 0.63.0b1–0.64.0b1:

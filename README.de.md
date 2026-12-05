@@ -2,16 +2,18 @@
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/chochb)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-41BDF5?logo=homeassistant)
+![Version](https://img.shields.io/badge/Version-1.0-brightgreen)
 ![Lizenz](https://img.shields.io/badge/Lizenz-MIT-blue)
 
-**Dein Home-Assistant-Dashboard, nativ auf dem Shelly Wall Display.**
+**Dein Home-Assistant-Dashboard, nativ auf deinem Wanddisplay.**
+Gebaut für Shelly Wall Displays – weitere Android-Wandpanels folgen.
 
 [English](README.md) · [Wiki](docs/wiki/Home.md) · [Android-App](https://github.com/chochb/HA-Panel)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chochb&repository=HA-Panel-Integration&category=integration)
 
-![HA Panel auf einem Wall Display: natives Dashboard mit Kacheln, Wetter und Medien](docs/images/hero.svg)
-<sub>Gezeichnete Illustration, kein Screenshot. Die Bilder sind englisch beschriftet.</sub>
+![HA Panel auf einem Shelly Wall Display XL: natives Dashboard mit Kacheln, Wettervorhersage, Chips und Medien](docs/images/screens/hero-xl.jpg)
+<sub>Screenshot von einem Shelly Wall Display XL (Theme visionOS, dunkel). Die Screenshots sind englisch.</sub>
 
 HA Panel ersetzt auf einem Shelly Wall Display die Shelly-App durch eine Android-App, die dein
 Lovelace-Dashboard **nativ** zeichnet: kein WebView, kein Browser, keine Kiosk-Tricks. Sie startet schnell,
@@ -20,25 +22,77 @@ XL installieren, ist dort aber ziemlich träge.) Dieses Repository enthält die
 Home-Assistant-Integration (`hapanel`), die die App installiert, einrichtet und verbindet; die App selbst liegt
 in [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 
-> **Stand:** frühes öffentliches Release, täglich im Einsatz auf vier Displays (X2, X2i, XL). Der Weg zurück
-> zur Shelly-App ist jederzeit möglich, siehe [Zurück zur Shelly-App](#-zurück-zur-shelly-app).
+> **Stand: 1.0 – stabil auf Shelly Wall Displays.** HA Panel läuft täglich auf vier Displays (X2, X2i, XL)
+> und ist für diese Geräte kein Pre-Release mehr. Neue Funktionen kommen weiterhin zuerst im optionalen
+> [Beta-Kanal](#beta-versionen-optional). Der Weg zurück zur Shelly-App ist jederzeit möglich, siehe
+> [Zurück zur Shelly-App](#-zurück-zur-shelly-app).
 
 ## Inhalt
 
-[Geräte](#unterstützte-geräte) · [Funktionen](#funktionen) · [Installation](#installation) ·
-[Sicherheit](#-sicherheitsmodell) · [Zurück zur Shelly-App](#-zurück-zur-shelly-app) ·
+[Geräte](#unterstützte-geräte) · [Screenshots](#screenshots) · [Funktionen](#funktionen) ·
+[Installation](#installation) · [Sicherheit](#-sicherheitsmodell) · [Zurück zur Shelly-App](#-zurück-zur-shelly-app) ·
 [Fehlersuche](#fehlersuche) · [Mitmachen](#mitmachen) · [Unterstützen](#unterstützen)
 
 ## Unterstützte Geräte
 
-| Gerät | Android | Genutzte Hardware |
-|---|---|---|
-| Shelly Wall Display **X2** | 8.1 (32 Bit) | Relais, Temperatur, Feuchte, Licht- und Näherungssensor |
-| Shelly Wall Display **X2i** | 11 | Relais (keine Ein/Aus-Taste) |
-| Shelly Wall Display **XL** | 11 | Relais, Licht- und Näherungssensor |
+HA Panel ist **für Shelly Wall Displays gebaut** und nutzt deren Hardware (Relais, Sensoren, Tasten) direkt.
+Die App selbst ist eine normale Android-App, **weitere Android-Wandpanels folgen**.
 
-Nötig sind Home Assistant **2025.1** oder neuer, das Display im selben Netz und einmalig **adb über WLAN**
+| Gerät | Stand | Android | Genutzte Hardware |
+|---|---|---|---|
+| Shelly Wall Display **X2** | ✅ getestet, täglich im Einsatz | 8.1 (32 Bit) | Relais, Temperatur-, Feuchte-, Licht- und Näherungssensor |
+| Shelly Wall Display **X2i** | ✅ getestet, täglich im Einsatz | 11 | Relais (keine Ein/Aus-Taste) |
+| Shelly Wall Display **XL** | ✅ getestet, täglich im Einsatz | 11 | Relais, Licht- und Näherungssensor |
+| Shelly Wall Display **X1** | 🟡 kompatibel, noch nicht getestet | – | voraussichtlich wie X2 |
+| Shelly Wall Display **X1i** | 🟡 kompatibel, noch nicht getestet | – | voraussichtlich wie X2i |
+| Sonoff **NSPanel Pro** | 🔜 kommt bald | – | – |
+| Weitere Android-Wandpanels | 🔜 geplant | – | – |
+
+> **Du hast ein X1 oder X1i? Hilf mit!** Installiere HA Panel, nutze es ein paar Tage und erzähl uns, wie es
+> lief – was geht, was nicht, gern mit Screenshot. Lege dazu ein
+> [Issue](https://github.com/chochb/HA-Panel-Integration/issues/new) mit dem Titel *„Device report: X1“* (bzw.
+> *X1i*) an. Jede Rückmeldung bringt ein Gerät von 🟡 auf ✅. Berichte zu anderen Android-Wandpanels sind
+> ebenfalls willkommen.
+
+Du brauchst Home Assistant **2025.1** oder neuer, das Display im selben Netz und einmalig **adb über WLAN**
 ([so geht's](#3-adb-am-display-einschalten-einmalig)).
+
+## Screenshots
+
+Alle Screenshots stammen von unseren eigenen Displays (Shelly Wall Display XL und X2i) mit einer neutralen
+Testansicht.
+
+**Dein Theme, hell oder dunkel** – HA-Themes werden nativ umgesetzt, hell/dunkel von Hand, nach Sonne oder Uhrzeit:
+
+![Dasselbe Dashboard in den Themes visionOS, Graphite und Liquid Glass, jeweils hell und dunkel](docs/images/screens/themes.jpg)
+
+**Live-Aktivitäten und Live-Badges** – Fortschritt und Countdown in einer Leiste mit leuchtendem Rand;
+weggewischt laufen sie als pulsierendes Badge in der Badge-Leiste weiter:
+
+![Links: zwei Live-Aktivitäten mit Fortschritt und Countdown; rechts: dieselben Aktivitäten als Live-Badges](docs/images/screens/live-activities.jpg)
+
+**Pop-ups und Dialoge** – Bubble-Card-Pop-ups und die Mehr-Info-Dialoge von Home Assistant, nativ gezeichnet:
+
+![Links: Bubble-Card-Pop-up mit Licht-Kacheln; rechts: Mehr-Info-Dialog einer Lampe](docs/images/screens/popups.jpg)
+
+**Bildschirmschoner** – Uhr, Wetterfotos und bewegtes Wetter (Regen, Schnee, Blitze, Sterne) passend zum echten
+Wetter und zur Tageszeit:
+
+![Schoner: Digitaluhr, Wetterfoto mit Analoguhr, Schnee-Animation, Gewitter mit Regen und Blitz](docs/images/screens/screensaver.jpg)
+
+**Einstellungen am Display** – vom ersten Reiter nach rechts wischen; geht auch ohne HA:
+
+![Einstellungsseite am Display: Bildschirm, Darstellung, Thermostat, Mitteilungen, Gesten, System](docs/images/screens/settings-display.jpg)
+
+**Einstellungen in Home Assistant** – die Seitenleisten-Seite *HA Panel* bündelt alles je Display:
+
+| Übersicht | Bildschirm und Schoner | Funktionen |
+|---|---|---|
+| ![Seitenleiste HA Panel: Übersicht eines Displays](docs/images/screens/sidebar-overview.jpg) | ![Seitenleiste HA Panel: Bildschirm und Schoner](docs/images/screens/sidebar-screen.jpg) | ![Seitenleiste HA Panel: Live-Badges, Sprachassistent, Gesten, Hardware](docs/images/screens/sidebar-features.jpg) |
+
+**Karten, die HA Panel nativ zeichnet:**
+
+![Übersicht der unterstützten Karten in farbigen Gruppen: Layout, Bedienung, Kachel-Funktionen, Medien, Information, Energie, Mushroom, Bubble Card und weitere Custom Cards](docs/images/screens/cards-overview.png)
 
 ## So funktioniert es
 
@@ -178,6 +232,10 @@ wenn Android keine Suche mehr annimmt. Reparaturen warnen, wenn der Sensor schwe
 Aktivwort im Display selbst (Okay Nabu, Hey Jarvis, Alexa, Hey Mycroft; Empfindlichkeit einstellbar). Danach
 streamt das Display an deine **Assist-Pipeline** und spielt die Antwort ab. Es ist ein normaler
 `assist_satellite`, Ansagen und *Gespräch starten* gehen also auch.
+
+**Spracheingabe über die Tastatur:** HA Panel trägt sich als Spracheingabe des Displays ein. Die Mikrofon-Taste
+der Bildschirmtastatur diktiert in jedes Textfeld – Einkaufsliste, Suche, Nachricht – mit der
+Android-Spracherkennung, wo vorhanden, sonst mit der Sprache-zu-Text-Funktion deiner Assist-Pipeline.
 
 ### <img src="docs/images/icons/notify.svg" width="28" align="top" alt=""> Mitteilungen, Live-Aktivitäten und Dynamic Badges
 
@@ -339,7 +397,7 @@ Wenn dir HA Panel hilft, kannst du die Entwicklung über [GitHub Sponsors](https
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE). Symbole: [Material Design Icons](https://pictogrammers.com/library/mdi/)
-(Apache-2.0). Die Bilder in `docs/images` sind gezeichnet, keine Screenshots. Die Wetterfotos des Schoners sind
+(Apache-2.0). Die Illustrationen in `docs/images` sind gezeichnet; die Screenshots in `docs/images/screens` stammen von unseren eigenen Displays. Die Wetterfotos des Schoners sind
 CC0 / gemeinfrei ([Nachweise](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)); Himmelsfarben
 der Wetter-Animation aus der [Nimbus Weather Card](https://github.com/maxfok/nimbus-weather-card) (MIT).
 
