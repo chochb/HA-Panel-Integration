@@ -553,6 +553,9 @@ class StrategyEngine:
 
 
 MINI_RACER_VERSION = "0.14.1"
+# Build used when the requirement does not load. musl: 0.14.x musllinux wheels still need glibc
+# (ld-linux, __memcpy_chk ...); 0.12.4 is a real musl build and only needs libatomic.
+FALLBACK_VERSION = {"musllinux_1_2": "0.12.4", "manylinux_2_27": MINI_RACER_VERSION}
 _racer_lock = __import__("threading").Lock()
 _racer_cls: Any = None
 
@@ -561,8 +564,8 @@ def _racer_class(base: str) -> Any:
     """MiniRacer class whose native V8 library loads on this system (executor).
 
     Home Assistant OS is musl based, but pip can end up with the glibc build of mini-racer there
-    ("Error loading shared library ld-linux-x86-64.so.2"). Then the matching wheel from PyPI is
-    fetched once (hash checked), unpacked below .storage and imported instead.
+    ("Error loading shared library ld-linux-x86-64.so.2"). Then a matching wheel from PyPI is
+    fetched once (hash checked), unpacked below /config/.hapanel_engine and imported instead.
     """
     global _racer_cls  # noqa: PLW0603
     with _racer_lock:
@@ -582,11 +585,15 @@ def _racer_class(base: str) -> Any:
 
         machine = {"amd64": "x86_64", "arm64": "aarch64"}.get(platform.machine().lower(), platform.machine().lower())
         musl = os.path.exists(f"/lib/ld-musl-{machine}.so.1")
-        tag = f"{'musllinux_1_2' if musl else 'manylinux_2_27'}_{machine}"
-        dest = os.path.join(base, f"mini_racer-{MINI_RACER_VERSION}-{tag}")
+        plat = "musllinux_1_2" if musl else "manylinux_2_27"
+        tag = f"{plat}_{machine}"
+        version = FALLBACK_VERSION[plat]
+        dest = os.path.join(base, f"mini_racer-{version}-{tag}")
         try:
             if not os.path.isfile(os.path.join(dest, "py_mini_racer", "__init__.py")):
-                _fetch_wheel(tag, dest)
+                _fetch_wheel(version, tag, dest)
+            if musl:
+                _ensure_libatomic(dest, machine)
             for name in [m for m in sys.modules if m == "py_mini_racer" or m.startswith("py_mini_racer.")]:
                 del sys.modules[name]
             sys.path.insert(0, dest)
@@ -597,19 +604,66 @@ def _racer_class(base: str) -> Any:
             MiniRacer().close()
         except Exception as err:  # noqa: BLE001
             raise StrategyError("unsupported", f"JavaScript engine not loadable ({first}); fallback {tag}: {err}") from err
-        _LOGGER.info("JavaScript engine: using mini-racer %s (%s) from %s", MINI_RACER_VERSION, tag, dest)
+        _LOGGER.info("JavaScript engine: using mini-racer %s (%s) from %s", version, tag, dest)
         _racer_cls = MiniRacer
         return MiniRacer
 
 
-def _fetch_wheel(tag: str, dest: str) -> None:
+_LIB_DIRS = ("/lib", "/usr/local/lib", "/usr/lib")
+
+
+def _ensure_libatomic(dest: str, machine: str) -> None:
+    """The musl build links libatomic.so.1, which the Home Assistant image lacks.
+
+    musl only finds it on its default search path, so a copy goes to /usr/local/lib (container
+    file system: gone after a Home Assistant update, then restored from the copy kept in dest).
+    """
+    import shutil  # noqa: PLC0415
+
+    if any(os.path.exists(os.path.join(d, "libatomic.so.1")) for d in _LIB_DIRS):
+        return
+    keep = os.path.join(dest, "libatomic.so.1")
+    if not os.path.isfile(keep):
+        import io  # noqa: PLC0415
+        import tarfile  # noqa: PLC0415
+        import urllib.request  # noqa: PLC0415
+
+        with open("/etc/alpine-release", encoding="utf-8") as f:
+            rel = ".".join(f.read().strip().split(".")[:2])
+        repo = f"https://dl-cdn.alpinelinux.org/alpine/v{rel}/main/{machine}/"
+        with urllib.request.urlopen(repo + "APKINDEX.tar.gz", timeout=30) as r:  # noqa: S310
+            with tarfile.open(fileobj=io.BytesIO(r.read())) as t:
+                index = t.extractfile("APKINDEX").read().decode()  # type: ignore[union-attr]
+        version = None
+        for block in index.split("\n\n"):
+            fields = dict(line.split(":", 1) for line in block.splitlines() if ":" in line)
+            if fields.get("P") == "libatomic":
+                version = fields.get("V")
+                break
+        if not version:
+            raise StrategyError("unsupported", f"libatomic not found for alpine {rel}")
+        with urllib.request.urlopen(f"{repo}libatomic-{version}.apk", timeout=60) as r:  # noqa: S310
+            apk = r.read()
+        with tarfile.open(fileobj=io.BytesIO(apk), mode="r:gz", ignore_zeros=True) as t:
+            member = next((m for m in t.getmembers() if m.isfile() and m.name.startswith("usr/lib/libatomic.so.1")), None)
+            if member is None:
+                raise StrategyError("unsupported", "libatomic package without library")
+            data = t.extractfile(member).read()  # type: ignore[union-attr]
+        with open(keep + ".tmp", "wb") as out:
+            out.write(data)
+        os.replace(keep + ".tmp", keep)
+    shutil.copyfile(keep, "/usr/local/lib/libatomic.so.1.tmp")
+    os.replace("/usr/local/lib/libatomic.so.1.tmp", "/usr/local/lib/libatomic.so.1")
+
+
+def _fetch_wheel(version: str, tag: str, dest: str) -> None:
     import hashlib  # noqa: PLC0415
     import io  # noqa: PLC0415
     import shutil  # noqa: PLC0415
     import urllib.request  # noqa: PLC0415
     import zipfile  # noqa: PLC0415
 
-    with urllib.request.urlopen(f"https://pypi.org/pypi/mini-racer/{MINI_RACER_VERSION}/json", timeout=30) as r:  # noqa: S310
+    with urllib.request.urlopen(f"https://pypi.org/pypi/mini-racer/{version}/json", timeout=30) as r:  # noqa: S310
         meta = json.load(r)
     url = next((u for u in meta["urls"] if u["filename"].endswith(f"-{tag}.whl")), None)
     if url is None:
@@ -623,7 +677,7 @@ def _fetch_wheel(tag: str, dest: str) -> None:
     os.makedirs(os.path.join(tmp, "py_mini_racer"))
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         for name in z.namelist():
-            part = name.split("/py_mini_racer/", 1)
+            part = ("/" + name).split("/py_mini_racer/", 1)
             if len(part) == 2 and part[1] and not name.endswith("/"):
                 with z.open(name) as src, open(os.path.join(tmp, "py_mini_racer", part[1]), "wb") as out:
                     shutil.copyfileobj(src, out)

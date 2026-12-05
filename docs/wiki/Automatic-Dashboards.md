@@ -36,5 +36,6 @@ Please [report](https://github.com/chochb/HA-Panel-Integration/issues/new) strat
 ## Requirements
 
 - Integration 1.4.0 or newer, app 2.35 or newer.
-- The `mini-racer` package is installed by Home Assistant automatically (wheels for x86-64 and ARM64, also Home
-  Assistant OS). First computation of a large dashboard takes about 1–2 seconds, later ones come from the cache.
+- The `mini-racer` package is installed by Home Assistant automatically (x86-64 and ARM64). On Home Assistant OS
+  (musl) the integration downloads a matching build once on first use (from PyPI, plus `libatomic` from the
+  Alpine repository) into `/config/.hapanel_engine`; this needs internet access once. First computation of a large dashboard takes about 1–2 seconds, later ones come from the cache.

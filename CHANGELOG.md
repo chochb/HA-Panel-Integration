@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.4.0b3 (beta)
+
+- Fix: automatic dashboards did not load on Home Assistant OS (`Error loading shared library ld-linux-x86-64.so.2`):
+  the JavaScript engine is the glibc build there. The integration now fetches a real musl build once
+  (mini-racer 0.12.4 plus `libatomic`, stored in `/config/.hapanel_engine`).
+
 ## 1.4.0b2 (beta)
 
 - Fix: automatic dashboards failed on HA 2026.12 (internal connection needs the new `remote` argument).
