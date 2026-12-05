@@ -2,6 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.62.0 (2026-12-05)
+
+Stable release of 0.61.0b1–0.62.0b3:
+- Sidebar and Home Assistant dialogs in English, Deutsch, Français, Nederlands, Español, Italiano and Polski, with a
+  Language selector in the sidebar. Contributed by @jf2020 (#12); translations generated with AI, corrections welcome.
+  One translation file per language, see README › Settings language.
+- Card menu (reset to defaults, apply to other displays), screensaver editor windows like HA card editors, Pixabay
+  weather photos, gesture builder, Overview with dashboard and theme. Details in the beta entries below.
+
 ## 0.62.0b3 (beta)
 
 - Sidebar and Home Assistant dialogs (setup, options, entity names, repairs, dashboard check) now also in Dutch,
