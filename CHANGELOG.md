@@ -2,6 +2,19 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.4.0b1 (beta)
+
+Automatic dashboards (needs app 2.35b1):
+- The Overview (`home`) and strategy dashboards (Areas, Map, original states, custom strategies such as simon42) now
+  work on the panels. The integration runs the dashboard's own strategy code in an embedded JavaScript engine
+  (no browser) with the display user's rights and sends ready views to the panel.
+- Background refresh: after changes to devices, areas, entities, labels or dashboards (and every 15 minutes) the
+  dashboards are computed again; panels reload only when the result really changed.
+- Custom cards of simon42 (summary, lights group, covers group): the integration takes their entity lists, tiles and
+  texts from simon42's own code, the app draws them natively.
+- *Overview* can be chosen as the dashboard of a display.
+- New requirement: `mini-racer` (embedded V8).
+
 ## 1.2.0 (2026-12-05)
 
 Stable release of 1.2.0b1–1.2.0b2 (needs app 2.33):
