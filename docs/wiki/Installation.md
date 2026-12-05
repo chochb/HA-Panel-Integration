@@ -14,8 +14,8 @@
 3. Settings › Devices & services › **Add integration** › *HA Panel*. Only one entry is allowed; it serves all displays.
 
 The integration adds the sidebar page **HA Panel** (admins only) with all display settings: one tab per display, then the
-sections *Overview*, *Screen*, *Screensaver*, *Thermostat*, *Appearance*, *Functions* and *System*. Rarely used settings sit under
-*Advanced* at the bottom of each card. A section can be linked directly, e.g. `/hapanel#saver`.
+sections *Overview*, *Screen* (incl. screensaver), *Thermostat*, *Functions* and *System*. Rarely used settings sit under
+*Advanced* at the bottom of each card. A section can be linked directly, e.g. `/hapanel#screen`.
 Status pills above each section show connection, versions and load; *Open device* leads to the HA device page. *?* in the
 header explains the page and lets you hide help icons or entity switches; a card's info icon opens detailed help with diagrams.
 The *⋮* menu of a card resets it to defaults or copies its settings to other displays.
