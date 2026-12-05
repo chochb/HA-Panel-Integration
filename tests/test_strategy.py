@@ -97,3 +97,22 @@ async def test_view_strategy_in_normal_dashboard(hass: HomeAssistant, hass_ws_cl
     if "strategy" in views[1]:
         pytest.skip("frontend of this HA version expands view strategies only while rendering")
     assert "light.kitchen_ceiling" in str(views[1])
+
+
+def test_live_card_helpers() -> None:
+    """Live cards (Grafit): found by key, replaced in place, ignored when comparing the rest of the config."""
+    from custom_components.hapanel.strategy import _live_cards, _replace_live, _without_live
+
+    cfg = {"views": [{"sections": [{"cards": [
+        {"type": "custom:grafit-columns", "cards": [
+            {"type": "custom:grafit-room", "area": "a", "hp": {"live": True, "key": "g0", "regions": {"head": "<h3>A</h3>"}}},
+        ]},
+        {"type": "tile", "entity": "light.x", "hp": {"entities": ["light.x"]}},
+    ]}]}]}
+    assert list(_live_cards(cfg)) == ["g0"]
+    before = _without_live(cfg)
+    _replace_live(cfg, {"g0": {"live": True, "key": "g0", "regions": {"head": "<h3>B</h3>"}}})
+    assert _live_cards(cfg)["g0"]["regions"]["head"] == "<h3>B</h3>"
+    assert _without_live(cfg) == before
+    cfg["views"][0]["sections"][0]["cards"][1]["entity"] = "light.y"
+    assert _without_live(cfg) != before

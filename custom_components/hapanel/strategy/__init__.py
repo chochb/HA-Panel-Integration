@@ -34,6 +34,9 @@ HERE = os.path.dirname(__file__)
 TIMEOUT = 60.0
 MAX_ATTEMPTS = 400
 REFRESH_SECONDS = 15 * 60
+LIVE_DEBOUNCE = 0.5      # s after a watched state change before live cards render again
+LIVE_MIN_GAP = 1.0       # s between two live renders of one dashboard
+LIVE_TICK_SECONDS = 60   # live cards also say "since 5 min." and follow the time of day
 
 _EXPORTS_RE = re.compile(r"export const (__rspack_esm_ids?|__webpack_modules__|__rspack_esm_runtime)=")
 _MAP_RE = re.compile(r"//# sourceMappingURL=.*$")
@@ -220,9 +223,18 @@ def _resource_path(hass: HomeAssistant, url: str) -> str | None:
 class StrategyEngine:
     """Resolves strategy dashboards, caches them and tells the displays about changes."""
 
-    def __init__(self, hass: HomeAssistant, notify: Callable[[list[str]], None]) -> None:
+    def __init__(self, hass: HomeAssistant, notify: Callable[[list[str]], None],
+                 notify_live: Callable[[str, dict[str, Any]], None] | None = None) -> None:
         self.hass = hass
         self._notify = notify
+        self._notify_live = notify_live
+        # live cards (Grafit): cache key -> entities their regions depend on; pending keys and the last run per key
+        self._watch: dict[tuple[str, str, str], set[str]] = {}
+        self._live_pending: set[tuple[str, str, str]] = set()
+        self._live_timer: asyncio.TimerHandle | None = None
+        self._live_task: asyncio.Task | None = None
+        self._live_last: dict[tuple[str, str, str], float] = {}
+        self._live_ctx: dict[tuple[str, str, str], Any] = {}   # V8 context that keeps the live card elements
         self._fe: _Frontend | None = None
         self._tr: dict[str, dict[str, str]] = {}
         self._cache: dict[tuple[str, str, str], tuple[float, dict[str, Any], tuple[Any, Any]]] = {}
@@ -244,6 +256,8 @@ class StrategyEngine:
         ):
             self._unsubs.append(self.hass.bus.async_listen(event, self._changed))
         self._unsubs.append(async_track_time_interval(self.hass, self._periodic, timedelta(seconds=REFRESH_SECONDS)))
+        self._unsubs.append(self.hass.bus.async_listen("state_changed", self._state_changed))
+        self._unsubs.append(async_track_time_interval(self.hass, self._live_tick, timedelta(seconds=LIVE_TICK_SECONDS)))
 
     @callback
     def async_stop(self) -> None:
@@ -254,6 +268,100 @@ class StrategyEngine:
             self._debounce.cancel()
         if self._refresh_task and not self._refresh_task.done():
             self._refresh_task.cancel()
+        if self._live_timer:
+            self._live_timer.cancel()
+        if self._live_task and not self._live_task.done():
+            self._live_task.cancel()
+        for key in list(self._live_ctx):
+            self._drop_ctx(key)
+
+    # -- live cards
+
+    def _drop_ctx(self, key: tuple[str, str, str]) -> None:
+        ctx = self._live_ctx.pop(key, None)
+        if ctx is not None:
+            try:
+                ctx.close()
+            except Exception:  # noqa: BLE001
+                pass
+
+    def _keep_ctx(self, key: tuple[str, str, str] | None, ctx: Any) -> None:
+        if key is None:
+            ctx.close()
+            return
+        self._drop_ctx(key)
+        self._live_ctx[key] = ctx
+
+    async def _live(self, keys: set[tuple[str, str, str]]) -> None:
+        """New states into the kept contexts: the live cards render their regions again, changed ones go to the displays."""
+        states = "{" + ",".join(
+            json.dumps(st.entity_id) + ":" + (st.as_dict_json.decode() if isinstance(getattr(st, "as_dict_json", None), (bytes, bytearray))
+                                              else json.dumps(st.as_dict(), default=str))
+            for st in self.hass.states.async_all()
+        ) + "}"
+        for key in keys:
+            self._live_last[key] = time.monotonic()
+            hit = self._cache.get(key)
+            if hit is None or key not in self._live_ctx:
+                continue
+            async with self._lock:
+                ctx = self._live_ctx.get(key)
+                if ctx is None:
+                    continue
+                try:
+                    new = json.loads(await self.hass.async_add_executor_job(ctx.eval, "__hpLive(" + states + ")"))
+                except Exception as err:  # noqa: BLE001 - context gone bad: the next full refresh builds a new one
+                    _LOGGER.debug("Live cards of %s failed: %s", key[0], err)
+                    self._drop_ctx(key)
+                    continue
+            old = _live_cards(hit[1].get("config"))
+            diff = {k: v for k, v in new.items() if k in old and json.dumps(v, sort_keys=True) != json.dumps(old[k], sort_keys=True)}
+            if not diff:
+                continue
+            _replace_live(hit[1].get("config"), diff)
+            self._track(key, hit[1])
+            if self._notify_live:
+                self._notify_live(key[0], diff)
+
+    @callback
+    def _state_changed(self, event: Any) -> None:
+        if not self._watch:
+            return
+        eid = event.data.get("entity_id")
+        hit = [k for k, ids in self._watch.items() if eid in ids]
+        if hit:
+            self._live_pending.update(hit)
+            self._live_schedule(LIVE_DEBOUNCE)
+
+    @callback
+    def _live_tick(self, _now: Any) -> None:
+        if self._watch:
+            self._live_pending.update(self._watch)
+            self._live_schedule(0)
+
+    @callback
+    def _live_schedule(self, delay: float) -> None:
+        if self._live_timer:
+            self._live_timer.cancel()
+        self._live_timer = self.hass.loop.call_later(delay, self._live_flush)
+
+    @callback
+    def _live_flush(self) -> None:
+        self._live_timer = None
+        if not self._live_pending:
+            return
+        if self._live_task is not None and not self._live_task.done():
+            self._live_schedule(LIVE_DEBOUNCE)   # one run at a time: the pending keys wait for the next
+            return
+        now = time.monotonic()
+        due = {k for k in self._live_pending if now - self._live_last.get(k, 0) >= LIVE_MIN_GAP}
+        if not due:
+            self._live_schedule(LIVE_MIN_GAP - max(now - self._live_last.get(k, 0) for k in self._live_pending))
+            return
+        self._live_pending -= due
+        self._live_task = self.hass.async_create_background_task(self._live(due), "hapanel live cards")
+        if self._live_pending:
+            self._live_schedule(LIVE_MIN_GAP)
 
     @callback
     def _changed(self, event: Any) -> None:
@@ -275,28 +383,53 @@ class StrategyEngine:
         if self._cache and (self._refresh_task is None or self._refresh_task.done()):
             self._refresh_task = self.hass.async_create_background_task(self._refresh(), "hapanel strategy refresh")
 
-    async def _refresh(self) -> None:
-        """Recompute every cached dashboard in the background; tell the displays only about real changes."""
+    async def _refresh(self, only: set[tuple[str, str, str]] | None = None) -> None:
+        """Recompute cached dashboards in the background; tell the displays only about real changes.
+
+        A change in live cards alone (their regions follow the states) goes out as dashboard_live with just those
+        cards, every other change as dashboard_updated (the display loads the dashboard again)."""
         changed: set[str] = set()
         for key, (_, old, who) in list(self._cache.items()):
+            if only is not None and key not in only:
+                continue
+            self._live_last[key] = time.monotonic()
             user, token = who
             try:
                 async with self._lock:
                     bridge = _Bridge(self.hass, user, token)
                     try:
-                        res = await self._resolve(bridge, key[0], key[2])
+                        res = await self._resolve(bridge, key[0], key[2], key)
                     finally:
                         bridge.close()
             except Exception as err:  # noqa: BLE001 - token revoked, dashboard deleted, ...: compute again on demand
                 _LOGGER.debug("Refresh of %s failed: %s", key[0], err)
                 self._cache.pop(key, None)
+                self._watch.pop(key, None)
+                self._drop_ctx(key)
                 changed.add(key[0])
                 continue
             self._cache[key] = (time.monotonic(), res, who)
-            if json.dumps(res.get("config"), sort_keys=True) != json.dumps(old.get("config"), sort_keys=True):
+            self._track(key, res)
+            if json.dumps(res.get("config"), sort_keys=True) == json.dumps(old.get("config"), sort_keys=True):
+                continue
+            old_live, new_live = _live_cards(old.get("config")), _live_cards(res.get("config"))
+            if self._notify_live and old_live.keys() == new_live.keys() and _without_live(old.get("config")) == _without_live(res.get("config")):
+                diff = {k: v for k, v in new_live.items() if json.dumps(v, sort_keys=True) != json.dumps(old_live[k], sort_keys=True)}
+                if diff:
+                    self._notify_live(key[0], diff)
+            else:
                 changed.add(key[0])
         if changed:
             self._notify(sorted(changed))
+
+    def _track(self, key: tuple[str, str, str], res: dict[str, Any]) -> None:
+        ids: set[str] = set()
+        for hp in _live_cards(res.get("config")).values():
+            ids.update(hp.get("watch") or [])
+        if ids:
+            self._watch[key] = ids
+        else:
+            self._watch.pop(key, None)
 
     # -- public
 
@@ -312,10 +445,11 @@ class StrategyEngine:
                 return {**hit[1], "cached": True}
             bridge = _Bridge(self.hass, user, refresh_token)
             try:
-                res = await self._resolve(bridge, url_path, language)
+                res = await self._resolve(bridge, url_path, language, key)
             finally:
                 bridge.close()
             self._cache[key] = (time.monotonic(), res, (user, refresh_token))
+            self._track(key, res)
             return {**res, "cached": False}
 
     # -- internals
@@ -340,7 +474,8 @@ class StrategyEngine:
             # default dashboard without a stored config: the frontend shows the Overview strategy
             return {"strategy": {"type": "home"}}
 
-    async def _resolve(self, bridge: _Bridge, url_path: str, language: str) -> dict[str, Any]:
+    async def _resolve(self, bridge: _Bridge, url_path: str, language: str,
+                       key: tuple[str, str, str] | None = None) -> dict[str, Any]:
         t0 = time.monotonic()
         raw = await self._raw(bridge, url_path)
         if not isinstance(raw, dict) or not isinstance(raw.get("strategy"), dict):
@@ -365,7 +500,10 @@ class StrategyEngine:
             except Exception as err:  # noqa: BLE001 - reported to the strategy
                 return {"err": {"code": "failed", "message": str(err)}}
 
-        config = await self.hass.async_add_executor_job(self._run, raw, data, scripts, ws_sync, stype)
+        kept: list[Any] = []
+        config = await self.hass.async_add_executor_job(self._run, raw, data, scripts, ws_sync, stype, kept.append)
+        if kept:
+            self._keep_ctx(key, kept[0])
         ms = int((time.monotonic() - t0) * 1000)
         _LOGGER.debug("Strategy %s for %s resolved in %d ms", stype, url_path, ms)
         return {"config": config, "strategy": stype, "ms": ms}
@@ -437,8 +575,11 @@ class StrategyEngine:
         return out
 
     def _run(self, raw: dict[str, Any], data: dict[str, Any], scripts: list[tuple[str, str]],
-             ws_sync: Callable[[dict[str, Any]], dict[str, Any]], stype: str) -> dict[str, Any]:
-        """Executor: run the strategy in V8. Retries with a fresh context when a module is missing."""
+             ws_sync: Callable[[dict[str, Any]], dict[str, Any]], stype: str,
+             keep: Callable[[Any], None] | None = None) -> dict[str, Any]:
+        """Executor: run the strategy in V8. Retries with a fresh context when a module is missing.
+
+        With live cards in the result the context is handed to `keep` instead of closed (live updates reuse it)."""
         MiniRacer = _racer_class(self.hass.config.path(".hapanel_engine"))
         fe = self._fe
         assert fe is not None
@@ -544,12 +685,16 @@ class StrategyEngine:
                     m = re.search(r"Error loading the (?:dashboard|view) strategy:\\n> ([^\"]+)", txt)
                     if m:
                         raise StrategyError("failed", m.group(1)[:300])
+                if keep is not None and ctx.eval("__hpLiveCount()"):
+                    keep(ctx)
+                    ctx = None
                 return out
             finally:
-                try:
-                    ctx.close()
-                except Exception:  # noqa: BLE001
-                    pass
+                if ctx is not None:
+                    try:
+                        ctx.close()
+                    except Exception:  # noqa: BLE001
+                        pass
 
 
 MINI_RACER_VERSION = "0.14.1"
@@ -720,6 +865,56 @@ def _has_custom_views(raw: dict[str, Any]) -> bool:
     return any(t for t in _custom_tags(raw))
 
 
+def _live_cards(config: Any) -> dict[str, Any]:
+    """Live cards of a resolved config by their key: {key: hp}."""
+    out: dict[str, Any] = {}
+
+    def walk(o: Any) -> None:
+        if isinstance(o, dict):
+            hp = o.get("hp")
+            if isinstance(hp, dict) and hp.get("live") and hp.get("key"):
+                out[hp["key"]] = hp
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(config)
+    return out
+
+
+def _replace_live(config: Any, cards: dict[str, Any]) -> None:
+    """Put new hp of live cards into a resolved config (in place)."""
+    def walk(o: Any) -> None:
+        if isinstance(o, dict):
+            hp = o.get("hp")
+            if isinstance(hp, dict) and hp.get("live") and hp.get("key") in cards:
+                o["hp"] = cards[hp["key"]]
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(config)
+
+
+def _without_live(config: Any) -> str:
+    """The config as JSON with the content of live cards left out (only their key stays)."""
+    def strip(o: Any) -> Any:
+        if isinstance(o, dict):
+            hp = o.get("hp")
+            if isinstance(hp, dict) and hp.get("live"):
+                o = {**o, "hp": {"key": hp.get("key")}}
+            return {k: strip(v) for k, v in o.items()}
+        if isinstance(o, list):
+            return [strip(v) for v in o]
+        return o
+
+    return json.dumps(strip(config), sort_keys=True)
+
+
 @callback
 def get_engine(hass: HomeAssistant) -> StrategyEngine:
     eng = hass.data.get(DATA_KEY)
@@ -734,6 +929,14 @@ def get_engine(hass: HomeAssistant) -> StrategyEngine:
                 except Exception:  # noqa: BLE001 - display gone
                     pass
 
-        eng = hass.data[DATA_KEY] = StrategyEngine(hass, notify)
+        def notify_live(path: str, cards: dict[str, Any]) -> None:
+            hub = get_hub(hass)
+            for send in list(hub.online.values()):
+                try:
+                    send({"type": "dashboard_live", "url_path": path, "cards": cards})
+                except Exception:  # noqa: BLE001 - display gone
+                    pass
+
+        eng = hass.data[DATA_KEY] = StrategyEngine(hass, notify, notify_live)
         eng.async_start()
     return eng

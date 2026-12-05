@@ -88,9 +88,12 @@
     delete el.actions;
     return rec;
   }
-  function grafit(el, card) {
+  var gEls = {};
+  function grafit(el, card, key) {
     el._hass = __hass;
-    var ctx = el.ctx, out = { grafit: String(card.type).slice(7), key: 'g' + (gSeq++), live: true };
+    el._ctx = null;
+    var ctx = el.ctx, out = { grafit: String(card.type).slice(7), key: key || 'g' + (gSeq++), live: true };
+    gEls[out.key] = { el: el, card: card };
     out.shell = el.shell(ctx);
     out.regions = el.regions(ctx);
     try { out.watch = Array.from(el.watch(ctx) || []); } catch (e) { out.watch = []; }
@@ -179,8 +182,21 @@
     if (card.sidebar) enrich(card.sidebar);
   }
 
+  // live cards: the elements stay in this context; new states re-render only their regions (milliseconds, no strategy run)
+  globalThis.__hpLiveCount = function () { return Object.keys(gEls).length; };
+  globalThis.__hpLive = function (states) {
+    __hass.states = states;
+    if (__hass.hass) __hass.hass.states = states;
+    var out = {};
+    Object.keys(gEls).forEach(function (k) {
+      try { out[k] = grafit(gEls[k].el, gEls[k].card, k); } catch (e) { console.warn('hp live ' + k + ': ' + (e && e.message || e)); }
+    });
+    return JSON.stringify(out);
+  };
+
   globalThis.__hpEnrich = function (config) {
     gSeq = 0;
+    gEls = {};
     try { (config.views || []).forEach(enrich); } catch (e) { console.warn('hp enrich: ' + e); }
     return config;
   };
