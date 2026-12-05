@@ -93,6 +93,9 @@
       },
       "notifications": {
         "name": "Notificaciones"
+      },
+      "battery": {
+        "name": "Batería"
       }
     },
     "binary_sensor": {
@@ -104,6 +107,9 @@
       },
       "input": {
         "name": "Entrada {n}"
+      },
+      "charging": {
+        "name": "Cargando"
       }
     },
     "switch": {

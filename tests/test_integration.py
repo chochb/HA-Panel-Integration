@@ -1153,6 +1153,9 @@ async def test_hw_entities(hass: HomeAssistant, hass_ws_client) -> None:
         ("sensor", "illuminance"), ("sensor", "temperature"), ("sensor", "humidity"), ("binary_sensor", "proximity"),
         ("binary_sensor", "input_1"), ("switch", "relay_1"), ("switch", "relay_2"), ("event", "press_input_1"))}
     assert all(ids.values()), ids
+    # ohne Akku (Wanddisplay): keine Akku-Entitäten (GitHub #8)
+    assert reg.async_get_entity_id("sensor", "hapanel", "hw_battery") is None
+    assert reg.async_get_entity_id("binary_sensor", "hapanel", "hw_charging") is None
     await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "hw",
                             "hw": {"lux": 12.5, "proximity": True, "temperature": 21.3, "humidity": 45, "relays": [False, True], "inputs": [False]}})
     assert (await device.receive_json())["success"]
@@ -1604,3 +1607,29 @@ async def test_gesture_builder(hass: HomeAssistant, hass_ws_client) -> None:
     await ws.send_json({"id": 2, "type": "hapanel/config/card", "device_id": "az", "card": "gestures", "action": "reset"})
     assert (await ws.receive_json())["success"]
     assert hub.devices["az"]["gesture_combos"][0]["action"] == "restart"
+
+
+async def test_battery_entities_only_with_battery(hass, hass_ws_client):
+    """Tablet mit Akku (GitHub #8): Akku-Sensor und Laden-Binärsensor aus „hw“."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    reg = er.async_get(hass)
+    device = await hass_ws_client(hass)
+    hw = {"provides": ["start", "lux", "battery"], "model": "", "relays": 0, "buttons": []}
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "tab", "app_version": "2.30", "hardware": hw})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    bat = reg.async_get_entity_id("sensor", "hapanel", "tab_battery")
+    chg = reg.async_get_entity_id("binary_sensor", "hapanel", "tab_charging")
+    assert bat and chg
+    await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "tab", "hw": {"battery": 57, "charging": True}})
+    for _ in range(20):
+        msg = await device.receive_json()
+        if msg.get("id") == 2:
+            break
+    assert msg["success"]
+    await hass.async_block_till_done()
+    assert hass.states.get(bat).state == "57"
+    assert hass.states.get(bat).attributes["device_class"] == "battery"
+    assert hass.states.get(chg).state == "on"

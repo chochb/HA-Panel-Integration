@@ -12,7 +12,7 @@ from .entity import DisplayEntity, HwEntity, async_setup_display_platform, hw_bu
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Connected(hub, dev_id), Proximity(hub, dev_id)]
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Connected(hub, dev_id), Proximity(hub, dev_id), Charging(hub, dev_id)]
                                        + [Input(hub, dev_id, 0)] * ("input_1" in hw_buttons(hub, dev_id)))
 
 
@@ -32,6 +32,25 @@ class Proximity(HwEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool | None:
         v = self._hw.get("proximity")
+        return None if v is None else bool(v)
+
+
+class Charging(HwEntity, BinarySensorEntity):
+    """Akku wird geladen (ab 0.63.0, GitHub #8); nur bei Geräten mit Akku."""
+
+    _attr_device_class = BinarySensorDeviceClass.BATTERY_CHARGING
+    _function = "battery"
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "charging")
+
+    @property
+    def available(self) -> bool:
+        return self.dev_id in self.hub.online and self._hw.get("charging") is not None
+
+    @property
+    def is_on(self) -> bool | None:
+        v = self._hw.get("charging")
         return None if v is None else bool(v)
 
 

@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.63.0b8 (beta)
+
+- Battery sensor and charging binary sensor for devices with a battery, e.g. Android tablets (needs app 2.30b7).
+  Displays without a battery (Shelly Wall Displays) get no battery entities
+  ([HA-Panel #8](https://github.com/chochb/HA-Panel/issues/8)).
+
 ## 0.63.0b7 (beta)
 
 - Screensaver weather photos: "Test weather" shows photo and weather animation for a chosen condition for two

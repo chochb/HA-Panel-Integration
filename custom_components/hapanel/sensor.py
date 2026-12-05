@@ -23,11 +23,13 @@ HW_SENSORS = (
     ("lux", "lux", SensorDeviceClass.ILLUMINANCE, LIGHT_LUX, 0),
     ("temperature", "temperature", SensorDeviceClass.TEMPERATURE, UnitOfTemperature.CELSIUS, 1),
     ("humidity", "humidity", SensorDeviceClass.HUMIDITY, PERCENTAGE, 0),
+    # ab 0.63.0 (GitHub #8): Akku, nur wenn das Gerät einen hat (App meldet „battery“ in provides)
+    ("battery", "battery", SensorDeviceClass.BATTERY, PERCENTAGE, 0),
 )
 
 
 class HwSensor(HwEntity, SensorEntity):
-    """Sensor des Displays (Lux, Temperatur, Feuchte), nur wenn HA Panel Anbieter ist (HP-036)."""
+    """Sensor des Displays (Lux, Temperatur, Feuchte, Akku), nur wenn HA Panel Anbieter ist (HP-036)."""
 
     _attr_state_class = SensorStateClass.MEASUREMENT
 
