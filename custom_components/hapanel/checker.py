@@ -32,6 +32,18 @@ CHECK_INTERVAL = timedelta(hours=24)
 _ENTITY_RE = re.compile(r"^[a-z_]+\.[a-z0-9_]+$")
 
 
+def _has_strategy(cfg: Any) -> bool:
+    """Strategie auf Dashboard-, Ansichts- oder Abschnittsebene (automatische Ansichten/Abschnitte)."""
+    if not isinstance(cfg, dict):
+        return False
+    if cfg.get("strategy") and not cfg.get("views"):
+        return True
+    for v in cfg.get("views") or []:
+        if isinstance(v, dict) and (v.get("strategy") or any(isinstance(s, dict) and s.get("strategy") for s in v.get("sections") or [])):
+            return True
+    return False
+
+
 def lovelace_dashboards(hass: HomeAssistant) -> dict[str | None, Any]:
     """Dashboards der Lovelace-Integration (Objekt ab 2024.x, früher dict)."""
     data = hass.data.get("lovelace")
@@ -318,7 +330,7 @@ class Checker:
             caps = self.caps_for(dev_id)
             config = await async_load_dashboard(self.hass, url) if url and caps and url != "home" else None
             # ab 1.4.0: automatische Dashboards (Übersicht, Strategien) wie das Display prüfen: die berechneten Ansichten
-            if caps and url and (url == "home" or (isinstance(config, dict) and config.get("strategy") and not config.get("views"))):
+            if caps and url and (url == "home" or _has_strategy(config)):
                 config = await self._resolved(url)
             if caps is None:
                 result["error_msg"] = ["error_no_caps", {}]

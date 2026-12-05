@@ -80,3 +80,18 @@ async def test_builtin_strategies(hass: HomeAssistant, hass_ws_client) -> None:
             assert "light.kitchen_ceiling" in str(views)
     msg = await _resolve(hass, hass_ws_client, "no-such-dashboard")
     assert not msg["success"]
+
+
+async def test_view_strategy_in_normal_dashboard(hass: HomeAssistant, hass_ws_client) -> None:
+    await _setup(hass)
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "lovelace/dashboards/create", "url_path": "dash-mixed", "title": "m", "mode": "storage"})
+    assert (await ws.receive_json())["success"]
+    cfg = {"views": [{"title": "Own", "cards": [{"type": "markdown", "content": "x"}]}, {"strategy": {"type": "original-states"}}]}
+    await ws.send_json({"id": 2, "type": "lovelace/config/save", "url_path": "dash-mixed", "config": cfg})
+    assert (await ws.receive_json())["success"]
+    msg = await _resolve(hass, hass_ws_client, "dash-mixed")
+    assert msg["success"], msg
+    views = msg["result"]["config"]["views"]
+    assert len(views) == 2 and views[0]["title"] == "Own"
+    assert "strategy" not in views[1] and "light.kitchen_ceiling" in str(views[1])
