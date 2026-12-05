@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.2.0b2 (beta)
+
+- Screensaver clock like the clock card: date inside the clock (weekday, day, month, year; order from the language),
+  more dial styles (numbers rotated, Roman upright). *Background* on an analog clock is now a round disc behind the dial
+  only, without the square tile (needs app 2.33b3).
+- Weather photos: new switch *Forecast image* (off by default). The forecast photo used to rotate in automatically
+  with *After a time*.
+
 ## 1.2.0b1 (beta)
 
 - Pixabay weather photos: up to 60 instead of 20 matching photos per search (more variety, fewer repeats).
