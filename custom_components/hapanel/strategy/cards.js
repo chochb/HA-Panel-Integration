@@ -25,22 +25,6 @@
       return orig.call(document, t);
     };
 
-  // built-in cards whose entity list HA computes at render time from all states (not part of the subscribed config)
-  function maintenance() {
-    var out = [];
-    var ents = __hass.entities || {};
-    Object.keys(__hass.states).forEach(function (id) {
-      var st = __hass.states[id], dom = id.split('.')[0], dc = (st.attributes || {}).device_class;
-      if (ents[id] && ents[id].hidden) return;
-      if ((dom === 'sensor' && dc === 'battery') || (dom === 'binary_sensor' && (dc === 'battery' || dc === 'problem'))) out.push(id);
-    });
-    return out;
-  }
-  var PLAIN = {
-    'home-summary': function (card) {
-      return card.summary === 'maintenance' ? { entities: maintenance() } : null;
-    },
-  };
     try { return fn(); } finally { document.createElement = orig; }
   }
 
@@ -73,6 +57,23 @@
       var ids = el._getFilteredCoverEntities(__hass);
       el._cachedFilteredIds = new Set(ids);
       return { entities: ids, tiles: tiles(el, ids), heading: el._buildHeadingConfig([PH]) };
+    },
+  };
+
+  // built-in cards whose entity list HA computes at render time from all states (not part of the subscribed config)
+  function maintenance() {
+    var out = [];
+    var ents = __hass.entities || {};
+    Object.keys(__hass.states).forEach(function (id) {
+      var st = __hass.states[id], dom = id.split('.')[0], dc = (st.attributes || {}).device_class;
+      if (ents[id] && ents[id].hidden) return;
+      if ((dom === 'sensor' && dc === 'battery') || (dom === 'binary_sensor' && (dc === 'battery' || dc === 'problem'))) out.push(id);
+    });
+    return out;
+  }
+  var PLAIN = {
+    'home-summary': function (card) {
+      return card.summary === 'maintenance' ? { entities: maintenance() } : null;
     },
   };
 
