@@ -1,0 +1,50 @@
+"""Presentation validation works without a running Home Assistant instance."""
+import importlib.util
+from pathlib import Path
+import pytest
+
+spec = importlib.util.spec_from_file_location("luxe", Path(__file__).parents[1] / "custom_components/hapanel/luxe.py")
+luxe = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(luxe)
+
+
+def test_defaults_roundtrip_and_no_input_mutation():
+    assert luxe.normalize({}) == luxe.DEFAULTS
+    value = {"mode": "luxe", "rooms": {"kitchen": {"image": "/local/art.webp", "light": "light.kitchen", "tiles": [{"entity": "light.kitchen", "brightness": False}]}}}
+    cfg = luxe.normalize(value)
+    assert cfg["rooms"]["kitchen"]["shortcuts"] == []
+    assert "shortcuts" not in value["rooms"]["kitchen"]
+    assert luxe.normalize(cfg) == cfg
+    assert luxe.payload({"luxe": cfg}) == {"type": "luxe_config", "config": cfg}
+
+
+@pytest.mark.parametrize("value", [None, [], {"version": True}, {"version": "1"}, {"version": 2}, {"mode": "unknown"}, {"rooms": []}, {"dashboard": "/wall"}, {"unknown": True}])
+def test_rejects_invalid_root(value):
+    with pytest.raises(ValueError):
+        luxe.normalize(value)
+
+
+@pytest.mark.parametrize("room", [
+    {"image": "//evil.example/a"}, {"image": "file:///tmp/a"}, {"image": "https://user:pass@example.org/a"},
+    {"image": "/local/\\a"}, {"light": False}, {"shortcuts": [12]}, {"shortcuts": ["light.a"] * 5},
+    {"tiles": [None]}, {"tiles": [{"entity": "light.a", "brightness": "true"}]},
+    {"tiles": [{"entity": "light.a", "tap_action": {"action": "toggle"}}]},
+    {"tiles": [{"entity": "bad"}]}, {"tiles": [{"entity": "light.a"}] * 49},
+])
+def test_rejects_invalid_room(room):
+    with pytest.raises(ValueError):
+        luxe.normalize({"rooms": {"room": room}})
+
+
+def test_bounds_and_missing_tiles_preserve_derivation():
+    assert "tiles" not in luxe.normalize({"rooms": {"room": {}}})["rooms"]["room"]
+    assert luxe.normalize({"rooms": {"room": {"tiles": []}}})["rooms"]["room"]["tiles"] == []
+    with pytest.raises(ValueError):
+        luxe.normalize({"rooms": {str(i): {} for i in range(25)}})
+    assert luxe.config({"luxe": {"version": 2}}) == luxe.DEFAULTS
+
+
+def test_capability_gating_handles_old_and_malformed_clients():
+    for dev in ({}, {"capabilities": []}, {"capabilities": {"presentation": True}}, {"capabilities": {"presentation": {"luxe": {"version": True}}}}):
+        assert not luxe.supported(dev)
+    assert luxe.supported({"capabilities": {"presentation": {"luxe": {"version": 1}}}})

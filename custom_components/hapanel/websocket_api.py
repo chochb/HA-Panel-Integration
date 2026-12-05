@@ -255,6 +255,7 @@ def ws_device_gesture(hass: HomeAssistant, connection: websocket_api.ActiveConne
 @websocket_api.websocket_command(
     {
         vol.Required("type"): "hapanel/device/settings",
+        vol.Optional("luxe_mode"): vol.In(["classic", "luxe"]),
         vol.Required("device_id"): str,
         vol.Optional("screen"): dict,
         vol.Optional("mode"): vol.In(["auto", "light", "dark"]),
@@ -266,7 +267,7 @@ def ws_device_gesture(hass: HomeAssistant, connection: websocket_api.ActiveConne
 @websocket_api.async_response
 async def ws_device_settings(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Einstellung am Display geändert (ab 0.40.0, Einstellungsseite der App): wie die Entitäten speichern."""
-    settings = {k: msg[k] for k in ("screen", "mode", "theme", "header", "night") if k in msg}
+    settings = {k: msg[k] for k in ("screen", "mode", "theme", "header", "night", "luxe_mode") if k in msg}
     try:
         await get_hub(hass).async_local_settings(msg["device_id"], connection.user.id if connection.user else None, settings)
     except LookupError as err:

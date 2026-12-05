@@ -1,4 +1,6 @@
-import { LANGUAGES, hasCatalog, loadCatalog, resolveLanguage, setVersion, translate } from './hapanel-i18n.js';
+import { luxeCard } from './hapanel-luxe.js?v=2';
+// Version module imports as well as catalogs: older frontends cached the pre-LANGUAGES module.
+import { LANGUAGES, hasCatalog, loadCatalog, resolveLanguage, setVersion, translate } from './hapanel-i18n.js?v=2';
 
 try { setVersion(new URL(import.meta.url).searchParams.get("v")); } catch (e) { /* ohne Version */ }
 
@@ -1290,7 +1292,7 @@ class HaPanelPanel extends HTMLElement {
       onclick: () => this._go(k), onkeydown: (ev) => { if (ev.key === "Enter") this._go(k); } },
     this._el("label", {}, this._el("span", { class: "lt" }, l), sum[k] ? this._el("span", { class: "sec" }, sum[k]) : null), this._el("span", { class: "chev" }, "▶"))));
     // ab 0.61.0b10: Darstellung (Dashboard, Theme) in der Übersicht
-    return [[status, now, this._lookCard(d)], [nav]];
+    return [[status, now, this._lookCard(d), luxeCard(this, d)], [nav]];
   }
 
   _areaScreen(d) {

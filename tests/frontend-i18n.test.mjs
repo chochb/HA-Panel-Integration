@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
-import { LANGUAGES, SOURCE, resolveLanguage, setCatalog, translate } from '../custom_components/hapanel/frontend/hapanel-i18n.js';
+import { LANGUAGES, SOURCE, resolveLanguage, setCatalog, translate } from '../custom_components/hapanel/frontend/hapanel-i18n.js?v=2';
 
 const dir = new URL('../custom_components/hapanel/frontend/i18n/', import.meta.url);
 const catalogs = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.json'))
@@ -121,4 +121,57 @@ test('all labels of built-in lists and help texts have catalog entries', () => {
     else visit(value);
   }
   assert.deepEqual([...missing], []);
+});
+
+test('Luxe editor labels are translated in French and English', () => {
+  const source = readFileSync(new URL('../custom_components/hapanel/frontend/hapanel-luxe.js', import.meta.url), 'utf8');
+  for (const match of source.matchAll(/\b(?:t|field|button)\('([^']+)'/g)) {
+    assert.ok(Object.hasOwn(catalogs.en, match[1]), match[1]);
+    assert.ok(Object.hasOwn(catalogs.fr, match[1]), match[1]);
+  }
+});
+
+const { openLuxe, luxeCard } = await import('../custom_components/hapanel/frontend/hapanel-luxe.js');
+function luxeEditor(device) {
+  let modal, sent;
+  const node = (tag, attrs, ...children) => ({ tag, attrs, children: children.flat().filter(Boolean) });
+  const p = {
+    _t: s => s,
+    _el: node,
+    _row: (label, help, control) => node('row', { label, help }, control),
+    _select: (value, options, change) => node('select', { value, options, change }),
+    _box: (title, help, children) => node('box', { title, help }, children),
+    _openModal: value => { modal = value; },
+    _closeModal: () => { modal = undefined; },
+    _render: () => {},
+    _call: async message => { sent = structuredClone(message); return true; },
+  };
+  const all = (nodes) => nodes.flatMap(n => [n, ...all(n.children || [])]);
+  return { p, nodes: () => all(modal.body()), sent: () => sent, closed: () => !modal };
+}
+
+test('Luxe edits survive rerenders, are isolated from saved state, and save per device', async () => {
+  const d = { id: 'display-one', luxe: { version: 1, mode: 'classic', dashboard: 'wall', rooms: { kitchen: { image: '/local/old.webp' } } } };
+  const e = luxeEditor(d);
+  openLuxe(e.p, d);
+  const row = e.nodes().find(n => n.attrs?.label === 'Raumbild');
+  row.children[0].attrs.value = '/local/new.webp'; // The browser updates the input before dispatching input.
+  row.children[0].attrs.oninput({ target: { value: '/local/new.webp' } });
+  assert.equal(e.nodes().find(n => n.attrs?.label === 'Raumbild'), row); // State refresh keeps open details/focus.
+  assert.equal(d.luxe.rooms.kitchen.image, '/local/old.webp');
+  assert.equal(e.nodes().find(n => n.attrs?.label === 'Raumbild').children[0].attrs.value, '/local/new.webp');
+  await e.nodes().find(n => n.tag === 'button' && n.children.includes('Speichern')).attrs.onclick();
+  assert.equal(e.sent().device_id, 'display-one');
+  assert.equal(e.sent().config.rooms.kitchen.image, '/local/new.webp');
+  assert.ok(e.closed());
+});
+
+test('Luxe cancellation sends nothing and unsupported devices cannot select Luxe', () => {
+  const d = { id: 'old-display', luxe_supported: false };
+  const e = luxeEditor(d);
+  assert.equal(luxeCard(e.p, d).children[0].children[0].disabled, true);
+  openLuxe(e.p, d);
+  e.nodes().find(n => n.tag === 'button' && n.children.includes('Abbrechen')).attrs.onclick();
+  assert.equal(e.sent(), undefined);
+  assert.ok(e.closed());
 });

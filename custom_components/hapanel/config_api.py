@@ -18,7 +18,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import assist_satellite, cards, daynight, gestures, layout, saver, thermostat
+from . import assist_satellite, cards, daynight, gestures, layout, luxe, saver, thermostat
 from .const import DOMAIN, STATIC_URL
 from .devices import DeviceError, display_name, get_hub
 
@@ -30,7 +30,7 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
+                    ws_config_voice, ws_config_luxe, ws_config_saver, ws_config_badges, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban):
         websocket_api.async_register_command(hass, handler)
@@ -43,7 +43,7 @@ def async_register(hass: HomeAssistant) -> None:
 def _hash() -> str:
     # Panel, Übersetzungsmodul und eine Datei je Sprache (frontend/i18n/*.json) bestimmen die Version im Abruf-URL
     frontend_dir = Path(__file__).parent / "frontend"
-    files = [frontend_dir / PANEL_JS, frontend_dir / "hapanel-i18n.js", *sorted((frontend_dir / "i18n").glob("*.json"))]
+    files = [frontend_dir / PANEL_JS, frontend_dir / "hapanel-i18n.js", frontend_dir / "hapanel-luxe.js", *sorted((frontend_dir / "i18n").glob("*.json"))]
     return hashlib.sha1(b"".join(f.read_bytes() for f in files)).hexdigest()[:10]
 
 
@@ -86,6 +86,8 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "voice": assist_satellite.config(dev),
         # ab 0.55.0 (HP-043): Bildschirmschoner
         "saver": saver.config(dev),
+        "luxe": luxe.config(dev),
+        "luxe_supported": luxe.supported(dev),
         "gestures": gestures.config(dev),
         # ab 1.3.0: Tastenbelegung und vorhandene Tasten
         "keys": gestures.keys_config(dev),
@@ -652,3 +654,21 @@ async def ws_device_photo_ban(hass: HomeAssistant, connection: websocket_api.Act
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
     connection.send_result(msg["id"], {"banned": await pixabay.async_ban(hass, msg["url"])})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/luxe", vol.Required("device_id"): str,
+                                  vol.Required("config"): dict})
+@websocket_api.async_response
+async def ws_config_luxe(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Store and deliver a validated native presentation without changing the dashboard."""
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_luxe_config(msg["device_id"], msg["config"])
+    except LookupError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    except (TypeError, ValueError) as err:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))

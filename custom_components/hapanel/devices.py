@@ -120,7 +120,7 @@ class DeviceHub:
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "saver", "density", "screen", "adb_wanted", "order", "on_device", "off_device")
+                    "saver", "luxe", "density", "screen", "adb_wanted", "order", "on_device", "off_device")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -227,6 +227,9 @@ class DeviceHub:
                 dev["screen"] = {**(dev.get("screen") or {}), **cfg}
                 self._save()
                 async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        if "luxe_mode" in settings:
+            from . import luxe
+            await self.async_set_luxe_config(dev_id, {**luxe.config(dev), "mode": settings["luxe_mode"]})
         if "mode" in settings:
             await self.async_set_mode(dev_id, settings["mode"])
         if "theme" in settings:
@@ -375,6 +378,7 @@ class DeviceHub:
             self.push_thermostat(dev_id)
         if entry.get("voice"):
             self.push_voice(dev_id)
+        self.push_luxe(dev_id)
         if entry.get("saver"):
             self.push_saver(dev_id)
         # ab 1.3.0 auch für die Tastenbelegung (Werkseinstellung Ein/Aus-Taste)
@@ -640,6 +644,28 @@ class DeviceHub:
             raise DeviceError("thermostat_failed", "Thermostat did not accept the change")
 
     # --- Bildschirmschoner (ab 0.55.0, HP-043, saver.py) ---
+
+    def push_luxe(self, dev_id: str) -> None:
+        from . import luxe
+        dev = self.devices.get(dev_id)
+        send = self.online.get(dev_id)
+        if dev is not None and send is not None and luxe.supported(dev):
+            send(luxe.payload(dev))
+
+    async def async_set_luxe_config(self, dev_id: str, value: dict[str, Any]) -> dict[str, Any]:
+        from . import luxe
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        cfg = luxe.normalize(value)
+        if cfg["mode"] == "luxe" and not luxe.supported(dev):
+            raise ValueError("This display app does not support Luxe yet")
+        dev["luxe"] = cfg
+        self._save()
+        self.push_luxe(dev_id)
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        return cfg
 
     def push_saver(self, dev_id: str) -> None:
         """Schoner-Einstellungen ans Display (App ab 2.16; ältere Apps ignorieren den Auftrag)."""
