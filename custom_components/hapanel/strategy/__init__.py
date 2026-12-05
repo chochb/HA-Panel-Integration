@@ -331,7 +331,7 @@ class StrategyEngine:
         try:
             return await bridge.call({"type": "lovelace/config", "url_path": None if url_path in ("", "lovelace") else url_path})
         except StrategyError as err:
-            if err.code != "config_not_found":
+            if err.code != "config_not_found" or url_path not in ("", "lovelace"):
                 raise
             # default dashboard without a stored config: the frontend shows the Overview strategy
             return {"strategy": {"type": "home"}}
