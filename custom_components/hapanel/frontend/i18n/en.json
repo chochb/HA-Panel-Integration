@@ -581,7 +581,7 @@
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "New image at morning, day, evening and night (by sun position)",
   "Bei Wetterwechsel": "On weather change",
   "Hintergrund": "Background",
-  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Photos only: tinted area behind the clock. Off: clock floats freely with a shadow.",
+  "Nur auf Fotos: analog eine runde Scheibe nur hinter dem Zifferblatt, digital eine getönte Fläche. Aus: Uhr frei mit Schatten.": "Photos only: analog a round disc just behind the dial, digital a tinted area. Off: clock free with shadow.",
   "Wetter testen": "Test weather",
   "Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.": "Shows the photo and weather animation for the chosen condition while the screensaver is running. Back to the real weather after 2 minutes.",
   "Echtes Wetter": "Real weather",
@@ -610,5 +610,16 @@
   "Morgendämmerung": "Dawn twilight",
   "Sonnenaufgang": "Sunrise",
   "Sonnenuntergang": "Sunset",
-  "Abenddämmerung": "Dusk twilight"
+  "Abenddämmerung": "Dusk twilight",
+  "Datum in der Uhr": "Date in the clock",
+  "Wie bei der Uhr-Karte: Teile wählen, Reihenfolge und Trenner kommen aus der Sprache. Analog im Zifferblatt, digital unter der Uhrzeit.": "Like the clock card: pick the parts, order and separators follow the language. Analog inside the dial, digital below the time.",
+  "Wochentag": "Weekday",
+  "Monat": "Month",
+  "Jahr": "Year",
+  "Kurz": "Short",
+  "Lang": "Long",
+  "Zahlen (gedreht)": "Numbers (rotated)",
+  "Römische Zahlen (aufrecht)": "Roman numerals (upright)",
+  "Vorhersage-Bild": "Forecast image",
+  "Im Wechsel auch ein Bild zur Vorhersage (heute, ab 18 Uhr morgen), immer als Tagbild. Nur mit Bildwechsel nach Zeit.": "Also shows an image for the forecast in rotation (today, from 6 pm tomorrow), always as a day image. Only with photo change after a time."
 }

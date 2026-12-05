@@ -581,7 +581,7 @@
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nowy obraz rano, w dzień, wieczorem i w nocy (według położenia słońca)",
   "Bei Wetterwechsel": "Przy zmianie pogody",
   "Hintergrund": "Tło",
-  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Tylko na zdjęciach: przyciemnione tło za zegarem. Wył.: zegar swobodnie z cieniem.",
+  "Nur auf Fotos: analog eine runde Scheibe nur hinter dem Zifferblatt, digital eine getönte Fläche. Aus: Uhr frei mit Schatten.": "Tylko na zdjęciach: analogowy okrągły krążek tylko za tarczą, cyfrowy przyciemnione pole. Wył.: zegar swobodnie z cieniem.",
   "Wetter testen": "Testuj pogodę",
   "Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.": "Pokazuje zdjęcie i animację pogody dla wybranego stanu, gdy wygaszacz działa. Po 2 minutach znów prawdziwa pogoda.",
   "Echtes Wetter": "Prawdziwa pogoda",
@@ -610,5 +610,16 @@
   "Morgendämmerung": "Świt",
   "Sonnenaufgang": "Wschód słońca",
   "Sonnenuntergang": "Zachód słońca",
-  "Abenddämmerung": "Zmierzch"
+  "Abenddämmerung": "Zmierzch",
+  "Datum in der Uhr": "Data w zegarze",
+  "Wie bei der Uhr-Karte: Teile wählen, Reihenfolge und Trenner kommen aus der Sprache. Analog im Zifferblatt, digital unter der Uhrzeit.": "Jak karta zegara: wybierz części, kolejność i separatory wynikają z języka. Analogowo na tarczy, cyfrowo pod godziną.",
+  "Wochentag": "Dzień tygodnia",
+  "Monat": "Miesiąc",
+  "Jahr": "Rok",
+  "Kurz": "Krótko",
+  "Lang": "Długo",
+  "Zahlen (gedreht)": "Cyfry (obrócone)",
+  "Römische Zahlen (aufrecht)": "Cyfry rzymskie (pionowe)",
+  "Vorhersage-Bild": "Obraz prognozy",
+  "Im Wechsel auch ein Bild zur Vorhersage (heute, ab 18 Uhr morgen), immer als Tagbild. Nur mit Bildwechsel nach Zeit.": "Pokazuje na zmianę także obraz prognozy (dziś, od 18:00 jutro), zawsze dzienny. Tylko ze zmianą obrazu po czasie."
 }

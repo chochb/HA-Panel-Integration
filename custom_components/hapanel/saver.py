@@ -59,6 +59,8 @@ DEFAULTS: dict[str, Any] = {
     "clock_backdrop": False,      # ab 0.63.0b5: Hintergrund (Kachel/Scheibe) hinter der Uhr auf Fotos; Standard frei mit Schatten
     "ticks": "minute",            # none | quarter | hour | minute
     "seconds_motion": "continuous",   # continuous | tick
+    "clock_date": [],             # ab 1.2.0b2: Datum in der Uhr wie die Uhr-Karte (weekday-short|long, day-numeric, month-*, year-numeric)
+    "forecast_photo": False,      # ab 1.2.0b2: Quelle weather – im Wechsel auch ein Vorhersage-Bild (heute, ab 18 Uhr morgen)
     "entity_content": ["name", "state"],  # icon, name, state, last_changed
     "media_content": ["title", "artist"],  # title, artist, album, app
 }
@@ -66,7 +68,9 @@ ELEMENTS = ("clock", "date", "weather", "entities", "media")
 SLOTS = ("tl", "tc", "tr", "ml", "c", "mr", "bl", "bc", "br")
 SIZES = ("s", "m", "l")
 TIME_FORMATS = ("language", "12", "24")
-FACE_STYLES = ("markers", "numbers_upright", "roman")
+FACE_STYLES = ("markers", "numbers", "numbers_upright", "roman", "roman_upright")
+CLOCK_DATE = ("weekday-short", "weekday-long", "day-numeric", "day-2-digit", "month-short", "month-long", "month-numeric",
+              "month-2-digit", "year-numeric", "year-2-digit")
 TICKS = ("none", "quarter", "hour", "minute")
 SECONDS_MOTIONS = ("continuous", "tick")
 ENTITY_CONTENT = ("icon", "name", "state", "last_changed")
@@ -195,6 +199,9 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["clock_backdrop"] = bool(cfg.get("clock_backdrop", False))
     out["ticks"] = cfg.get("ticks") if cfg.get("ticks") in TICKS else DEFAULTS["ticks"]
     out["seconds_motion"] = cfg.get("seconds_motion") if cfg.get("seconds_motion") in SECONDS_MOTIONS else DEFAULTS["seconds_motion"]
+    cd = cfg.get("clock_date")
+    out["clock_date"] = [x for x in CLOCK_DATE if isinstance(cd, list) and x in cd]
+    out["forecast_photo"] = bool(cfg.get("forecast_photo"))
     ec = cfg.get("entity_content")
     out["entity_content"] = [x for x in ENTITY_CONTENT if x in ec] if isinstance(ec, list) else list(DEFAULTS["entity_content"])
     mc = cfg.get("media_content")

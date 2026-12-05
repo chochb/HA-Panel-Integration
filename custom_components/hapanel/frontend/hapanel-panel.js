@@ -1967,6 +1967,9 @@ class HaPanelPanel extends HTMLElement {
           this._pick(v.weather_source || "repo", [["repo", "HA-Panel"], ["pixabay", "Pixabay"]], (x) => save({ weather_source: x }))));
         if (v.weather_source === "pixabay") rows.push(sub(this._row(this._t("Motiv"), { help: this._t("Was auf den Wetterfotos zu sehen ist. Wetter und Tageszeit kommen immer dazu; Montagen, Menschen und Tiere werden aussortiert.") },
           this._multi("wxmotif", v.photo_motifs || ["landscape"], [["landscape", this._t("Landschaft")], ["sky", this._t("Himmel")], ["city", this._t("Stadt")], ["forest", this._t("Wald")]], (x) => save({ photo_motifs: x })))));
+        // ab 1.2.0b2: Vorhersage-Bild als eigener Schalter (vorher immer mit „Nach Zeit“)
+        rows.push(this._row(this._t("Vorhersage-Bild"), { help: this._t("Im Wechsel auch ein Bild zur Vorhersage (heute, ab 18 Uhr morgen), immer als Tagbild. Nur mit Bildwechsel nach Zeit.") },
+          this._toggle(!!v.forecast_photo, (on) => save({ forecast_photo: on }))));
         rows.push(this._row(this._t("Bewegtes Wetter"), { help: this._t("Regen, Schnee, Blitze, Nebel und Sterne über dem Foto") }, this._toggle(v.weather_fx !== false, (on) => save({ weather_fx: on }))));
         changeRow();
       } else if (src === "motif") {
@@ -2075,19 +2078,32 @@ class HaPanelPanel extends HTMLElement {
     const flags = (key, def2, item) => (v[key] || def2).includes(item);
     const flip = (key, def2, item, on, order) => save({ [key]: order.filter((x) => x === item ? on : (v[key] || def2).includes(x)) });
     const out = [];
+    const clockDateRows = () => {
+      const cd = v.clock_date || [];
+      const pickOf = (opts) => opts.find((o) => cd.includes(o)) || "";
+      const setPart = (opts, x) => save({ clock_date: [...cd.filter((p) => !opts.includes(p)), ...(x ? [x] : [])] });
+      const WD = ["weekday-short", "weekday-long"], DY = ["day-numeric", "day-2-digit"], MO = ["month-numeric", "month-2-digit", "month-short", "month-long"], YR = ["year-numeric", "year-2-digit"];
+      return [this._group(this._t("Datum in der Uhr"), this._t("Wie bei der Uhr-Karte: Teile wählen, Reihenfolge und Trenner kommen aus der Sprache. Analog im Zifferblatt, digital unter der Uhrzeit.")),
+        this._row(this._t("Wochentag"), null, this._pick(pickOf(WD), [["", this._t("Aus")], ["weekday-short", this._t("Kurz")], ["weekday-long", this._t("Lang")]], (x) => setPart(WD, x))),
+        this._row(this._t("Tag"), null, this._pick(pickOf(DY), [["", this._t("Aus")], ["day-numeric", "5"], ["day-2-digit", "05"]], (x) => setPart(DY, x))),
+        this._row(this._t("Monat"), null, this._pick(pickOf(MO), [["", this._t("Aus")], ["month-numeric", "12"], ["month-short", this._t("Kurz")], ["month-long", this._t("Lang")]], (x) => setPart(MO, x))),
+        this._row(this._t("Jahr"), null, this._pick(pickOf(YR), [["", this._t("Aus")], ["year-numeric", "2026"], ["year-2-digit", "26"]], (x) => setPart(YR, x)))];
+    };
     if (kind === "clock") {
       out.push(this._exp("Inhalt", this._t("Inhalt"), "mdi:text-box-outline", [
         this._row(this._t("Art"), null, this._pick(v.clock || "digital", [["digital", this._t("Digital")], ["analog", this._t("Analog")]], (x) => save({ clock: x }))),
         this._row(this._t("Sekunden"), null, this._toggle(v.seconds, (on) => save({ seconds: on }))),
-        this._row(this._t("Datum"), null, this._toggle(v.date !== false, (on) => save({ date: on })))]));
+        this._row(this._t("Datum"), null, this._toggle(v.date !== false, (on) => save({ date: on }))),
+        // ab 1.2.0b2: Datum in der Uhr wie bei der Uhr-Karte (Teile, Reihenfolge nach Sprache)
+        ...clockDateRows()]));
       // ab 0.64.0: concat gehört an die Zeilenliste, nicht an den Klappbereich (seit 0.63.0b5 öffnete sich das Uhr-Fenster nicht)
       out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", (v.clock !== "analog"
         ? [this._row(this._t("Zeitformat"), null, this._pick(v.time_format || "language", [["language", this._t("Wie Sprache")], ["24", this._t("24 Stunden")], ["12", this._t("12 Stunden")]], (x) => save({ time_format: x })))]
-        : [this._row(this._t("Zifferblatt"), null, this._pick(v.face_style || "numbers_upright", [["markers", this._t("Striche")], ["numbers_upright", this._t("Zahlen")], ["roman", this._t("Römische Zahlen")]], (x) => save({ face_style: x }))),
+        : [this._row(this._t("Zifferblatt"), null, this._pick(v.face_style || "numbers_upright", [["markers", this._t("Striche")], ["numbers_upright", this._t("Zahlen")], ["numbers", this._t("Zahlen (gedreht)")], ["roman", this._t("Römische Zahlen")], ["roman_upright", this._t("Römische Zahlen (aufrecht)")]], (x) => save({ face_style: x }))),
           this._row(this._t("Markierungen"), null, this._pick(v.ticks || "minute", [["none", this._t("Keine")], ["quarter", this._t("Viertelstunden")], ["hour", this._t("Stunden")], ["minute", this._t("Minuten")]], (x) => save({ ticks: x }))),
           this._row(this._t("Rand"), null, this._toggle(v.border !== false, (on) => save({ border: on }))),
           v.seconds ? this._row(this._t("Sekundenzeiger"), null, this._pick(v.seconds_motion || "continuous", [["continuous", this._t("Gleitend")], ["tick", this._t("Springend")]], (x) => save({ seconds_motion: x }))) : null]
-        ).concat(v.content === "photos" ? [this._row(this._t("Hintergrund"), { help: this._t("Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.") },
+        ).concat(v.content === "photos" ? [this._row(this._t("Hintergrund"), { help: this._t("Nur auf Fotos: analog eine runde Scheibe nur hinter dem Zifferblatt, digital eine getönte Fläche. Aus: Uhr frei mit Schatten.") },
           this._toggle(!!v.clock_backdrop, (on) => save({ clock_backdrop: on })))] : [])));
       out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", [...place("clock", this._t("Uhr")), ...(v.date !== false ? place("date", this._t("Datum")) : [])]));
     } else if (kind === "weather") {

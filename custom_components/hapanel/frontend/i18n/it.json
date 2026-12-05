@@ -581,7 +581,7 @@
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nuova immagine a mattina, giorno, sera e notte (secondo il sole)",
   "Bei Wetterwechsel": "Al cambio del meteo",
   "Hintergrund": "Sfondo",
-  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Solo sulle foto: area colorata dietro l'orologio. Disattivato: orologio libero con ombra.",
+  "Nur auf Fotos: analog eine runde Scheibe nur hinter dem Zifferblatt, digital eine getönte Fläche. Aus: Uhr frei mit Schatten.": "Solo sulle foto: analogico un disco rotondo solo dietro il quadrante, digitale un'area colorata. Spento: orologio libero con ombra.",
   "Wetter testen": "Prova meteo",
   "Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.": "Mostra foto e animazione meteo per la condizione scelta mentre il salvaschermo è attivo. Dopo 2 minuti torna il meteo reale.",
   "Echtes Wetter": "Meteo reale",
@@ -610,5 +610,16 @@
   "Morgendämmerung": "Alba",
   "Sonnenaufgang": "Sorgere del sole",
   "Sonnenuntergang": "Tramonto",
-  "Abenddämmerung": "Crepuscolo"
+  "Abenddämmerung": "Crepuscolo",
+  "Datum in der Uhr": "Data nell'orologio",
+  "Wie bei der Uhr-Karte: Teile wählen, Reihenfolge und Trenner kommen aus der Sprache. Analog im Zifferblatt, digital unter der Uhrzeit.": "Come la scheda orologio: scegli le parti, ordine e separatori seguono la lingua. Analogico nel quadrante, digitale sotto l'ora.",
+  "Wochentag": "Giorno della settimana",
+  "Monat": "Mese",
+  "Jahr": "Anno",
+  "Kurz": "Breve",
+  "Lang": "Lungo",
+  "Zahlen (gedreht)": "Numeri (ruotati)",
+  "Römische Zahlen (aufrecht)": "Numeri romani (dritti)",
+  "Vorhersage-Bild": "Immagine previsione",
+  "Im Wechsel auch ein Bild zur Vorhersage (heute, ab 18 Uhr morgen), immer als Tagbild. Nur mit Bildwechsel nach Zeit.": "Mostra a rotazione anche un'immagine della previsione (oggi, dalle 18 domani), sempre di giorno. Solo con cambio immagine a tempo."
 }

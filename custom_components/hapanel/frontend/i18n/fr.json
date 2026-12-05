@@ -581,7 +581,7 @@
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nouvelle image le matin, le jour, le soir et la nuit (selon le soleil)",
   "Bei Wetterwechsel": "Au changement de météo",
   "Hintergrund": "Arrière-plan",
-  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Photos uniquement : zone teintée derrière l'horloge. Désactivé : horloge libre avec ombre.",
+  "Nur auf Fotos: analog eine runde Scheibe nur hinter dem Zifferblatt, digital eine getönte Fläche. Aus: Uhr frei mit Schatten.": "Photos uniquement : en analogique un disque rond juste derrière le cadran, en numérique une zone teintée. Désactivé : horloge libre avec ombre.",
   "Wetter testen": "Tester la météo",
   "Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.": "Affiche la photo et l'animation météo pour l'état choisi pendant que l'économiseur tourne. Retour à la vraie météo après 2 minutes.",
   "Echtes Wetter": "Météo réelle",
@@ -610,5 +610,16 @@
   "Morgendämmerung": "Aube",
   "Sonnenaufgang": "Lever du soleil",
   "Sonnenuntergang": "Coucher du soleil",
-  "Abenddämmerung": "Crépuscule"
+  "Abenddämmerung": "Crépuscule",
+  "Datum in der Uhr": "Date dans l'horloge",
+  "Wie bei der Uhr-Karte: Teile wählen, Reihenfolge und Trenner kommen aus der Sprache. Analog im Zifferblatt, digital unter der Uhrzeit.": "Comme la carte horloge : choisir les éléments, l'ordre et les séparateurs suivent la langue. Analogique dans le cadran, numérique sous l'heure.",
+  "Wochentag": "Jour de la semaine",
+  "Monat": "Mois",
+  "Jahr": "Année",
+  "Kurz": "Court",
+  "Lang": "Long",
+  "Zahlen (gedreht)": "Chiffres (tournés)",
+  "Römische Zahlen (aufrecht)": "Chiffres romains (droits)",
+  "Vorhersage-Bild": "Image de prévision",
+  "Im Wechsel auch ein Bild zur Vorhersage (heute, ab 18 Uhr morgen), immer als Tagbild. Nur mit Bildwechsel nach Zeit.": "Affiche aussi en alternance une image de la prévision (aujourd'hui, dès 18 h demain), toujours de jour. Seulement avec changement d'image après un délai."
 }

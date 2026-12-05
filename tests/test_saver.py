@@ -95,6 +95,10 @@ def test_photo_source_migration():
     # ab 1.1.0b2: Tageszeit auch bei eigenen Fotos (Ordner-/Dateiname), nicht bei Bildentitäten
     assert saver.normalize({"photo_source": "own", "change_phase": True})["change_phase"] is True
     assert saver.normalize({"photo_source": "entities", "change_phase": True})["change_phase"] is False
+    # ab 1.2.0b2: Datum in der Uhr (feste Reihenfolge, nur bekannte Teile), Vorhersage-Bild, weitere Zifferblätter
+    cfg = saver.normalize({"clock_date": ["month-long", "x", "weekday-short"], "forecast_photo": 1, "face_style": "roman_upright"})
+    assert cfg["clock_date"] == ["weekday-short", "month-long"] and cfg["forecast_photo"] is True and cfg["face_style"] == "roman_upright"
+    assert saver.normalize({})["clock_date"] == [] and saver.normalize({})["forecast_photo"] is False
 
 
 def test_pixabay_topic_filter():

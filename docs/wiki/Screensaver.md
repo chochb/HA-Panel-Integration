@@ -11,7 +11,7 @@ Sidebar **HA Panel** › display › **Screensaver** (switch in the card header)
 
 | Mode | Shows |
 |---|---|
-| Clock | digital or analog clock with date, weather and info entities (calendar, to-dos, sensor values, now playing) |
+| Clock | digital or analog clock with date, weather and info entities (calendar, to-dos, sensor values, now playing). From 1.2.0 like the clock card: **Date in the clock** (weekday, day, month, year; analog inside the dial, digital below the time), all dial styles; *Background* on an analog clock is a round disc behind the dial |
 | Photos | photos with clock from **one source** (see below) |
 | Dashboard page | one view of the assigned dashboard |
 
@@ -23,7 +23,7 @@ Tapping the weather or the media block opens the matching more-info dialog.
 
 | Source | Shows | Options |
 |---|---|---|
-| Weather | photos matching the current weather and the forecast (needs a weather entity, card *Screensaver* › Weather) | photo source HA-Panel or Pixabay (+ motif), **Moving weather** (rain, snow, lightning, fog, stars over the photo) |
+| Weather | photos matching the current weather (needs a weather entity, card *Screensaver* › Weather) | photo source HA-Panel or Pixabay (+ motif), **Moving weather** (rain, snow, lightning, fog, stars over the photo), **Forecast image** (from 1.2.0, off by default: a day photo for today's/tomorrow's forecast in rotation) |
 | Theme | Pixabay photos on one or more topics, independent of the weather: nature, landscape, mountains, sea, forest, flowers, city, sky | topics (multi-select); needs a free Pixabay API key |
 | Own | HA media folders (also Immich or Google Photos via HA); image URL under *Advanced* | folders |
 | Image entities | up to 8 `image.` / `camera.` entities | rotating or grid, refresh interval (new camera still), fill or show whole |

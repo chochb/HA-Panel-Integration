@@ -581,7 +581,7 @@
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nueva imagen por la mañana, de día, por la tarde y de noche (según el sol)",
   "Bei Wetterwechsel": "Al cambiar el tiempo",
   "Hintergrund": "Fondo",
-  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Solo en fotos: zona tintada detrás del reloj. Desactivado: reloj libre con sombra.",
+  "Nur auf Fotos: analog eine runde Scheibe nur hinter dem Zifferblatt, digital eine getönte Fläche. Aus: Uhr frei mit Schatten.": "Solo en fotos: analógico un disco redondo solo detrás de la esfera, digital un área tintada. Desactivado: reloj libre con sombra.",
   "Wetter testen": "Probar el tiempo",
   "Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.": "Muestra la foto y la animación del tiempo elegido mientras el salvapantallas está activo. Tras 2 minutos vuelve el tiempo real.",
   "Echtes Wetter": "Tiempo real",
@@ -610,5 +610,16 @@
   "Morgendämmerung": "Alba",
   "Sonnenaufgang": "Amanecer",
   "Sonnenuntergang": "Atardecer",
-  "Abenddämmerung": "Crepúsculo"
+  "Abenddämmerung": "Crepúsculo",
+  "Datum in der Uhr": "Fecha en el reloj",
+  "Wie bei der Uhr-Karte: Teile wählen, Reihenfolge und Trenner kommen aus der Sprache. Analog im Zifferblatt, digital unter der Uhrzeit.": "Como la tarjeta de reloj: elige las partes, el orden y los separadores siguen el idioma. Analógico en la esfera, digital bajo la hora.",
+  "Wochentag": "Día de la semana",
+  "Monat": "Mes",
+  "Jahr": "Año",
+  "Kurz": "Corto",
+  "Lang": "Largo",
+  "Zahlen (gedreht)": "Números (girados)",
+  "Römische Zahlen (aufrecht)": "Números romanos (verticales)",
+  "Vorhersage-Bild": "Imagen de previsión",
+  "Im Wechsel auch ein Bild zur Vorhersage (heute, ab 18 Uhr morgen), immer als Tagbild. Nur mit Bildwechsel nach Zeit.": "Muestra también en alternancia una imagen de la previsión (hoy, desde las 18 h mañana), siempre de día. Solo con cambio de imagen por tiempo."
 }
