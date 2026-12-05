@@ -12,31 +12,35 @@ Sidebar **HA Panel** › display › **Screensaver** (switch in the card header)
 | Mode | Shows |
 |---|---|
 | Clock | digital or analog clock with date, weather and info entities (calendar, to-dos, sensor values, now playing) |
-| Photos | photos with clock; sources: HA media folder (media browser), image URLs, `image.`/`camera.` entities, random photos, weather photos (current weather and the forecast for later / tomorrow, crossfading) |
+| Photos | photos with clock from **one source** (see below) |
 | Dashboard page | one view of the assigned dashboard |
 
 Tapping the weather or the media block opens the matching more-info dialog.
 
-## Weather images
+## Photo sources
 
-*Since app 2.27 / integration 0.58.0.* With weather photos as source, choose the **style**:
+*Since integration 0.63.0 / app 2.30.* The **Photos** card starts with the source; only its options are shown.
 
-| Style | Shows |
-|---|---|
-| Photos | a free photo matching the current weather |
-| Photos with moving weather (default) | the photo plus animated rain, snow, lightning, fog or stars |
-| Animated | a drawn, animated sky with weather – no photos needed |
+| Source | Shows | Options |
+|---|---|---|
+| Weather | photos matching the current weather and the forecast (needs a weather entity, card *Screensaver* › Weather) | photo source HA-Panel or Pixabay (+ motif), **Moving weather** (rain, snow, lightning, fog, stars over the photo) |
+| Theme | Pixabay photos on a topic, independent of the weather: nature, landscape, mountains, sea, forest, flowers, city, sky | topic; needs a free Pixabay API key |
+| Own | HA media folders (also Immich or Google Photos via HA); image URL under *Advanced* | folders |
+| Image entities | up to 8 `image.` / `camera.` entities | rotating or grid, refresh interval (new camera still), fill or show whole |
 
-The images follow the **time of day** by sun elevation (dawn, day, dusk, night): photos for dawn, dusk and
-night, day photos tinted at twilight. The sky colours of the animated style come from the
-[Nimbus Weather Card](https://github.com/maxfok/nimbus-weather-card) (MIT). The photos are CC0 / public domain
-and are loaded from the [app repository](https://github.com/chochb/HA-Panel/tree/main/weather)
-([credits](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)); Openverse is only a fallback.
+The weather images follow the **time of day** by sun elevation (dawn, day, dusk, night): photos for dawn, dusk and
+night, day photos tinted at twilight. HA-Panel photos are CC0 / public domain and are loaded from the
+[app repository](https://github.com/chochb/HA-Panel/tree/main/weather)
+([credits](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Pixabay photos are searched and served
+by Home Assistant (the key never leaves HA); **Doesn't fit** hides the current Pixabay photo for good.
+
+Changes in 0.63.0: "Random photos (Internet)" (picsum.photos) became **Theme**, the drawn **Animated** weather style
+was removed (now photos with moving weather). Existing settings are migrated automatically.
 
 ## Photo change and transition
 
 | Setting | Options |
 |---|---|
-| Photo change | after a time (interval), on a change of weather or time of day (weather photos only), no change |
+| Photo change | after a time (interval), on a change of weather or time of day (weather only), no change; image entities: *Change after* plus refresh interval |
 | Transition | fade, fade with slow zoom (Ken Burns), cut |
 | Transition duration | 200–5000 ms (not for *cut*) |

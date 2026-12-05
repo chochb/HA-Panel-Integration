@@ -146,14 +146,14 @@ It works without HA and before setup; changes made offline are sent to the integ
 
 Starts after a delay without touch and can turn the screen off later. Three modes:
 **clock** (digital or analog, with date, weather, calendar, to-dos, sensor values and what is playing),
-**photos** (HA media folder, image URLs, cameras, random or weather photos, always with a clock),
+**photos** from one source: weather photos, Pixabay photos on a theme, HA media folders or image/camera
+entities (rotating or as a grid), always with a clock,
 or **a page of your dashboard**. Media players appear only while something plays (title, artist, optional
 cover). Tap the weather or the media block to open the details. The select entity `screen_state`
 (`off` / `saver` / `on`) lets automations control it.
 
-- **Weather images** in three styles: free photos per weather condition, photos with **moving weather** (rain,
-  snow, lightning, fog, stars) or an **animated drawn scene**. They follow the time of day (dawn, day, dusk,
-  night by sun elevation); the sky colours of the animated scene come from the Nimbus Weather Card (MIT).
+- **Weather images:** free photos (or Pixabay) per weather condition, optionally with **moving weather** (rain,
+  snow, lightning, fog, stars). They follow the time of day (dawn, day, dusk, night by sun elevation).
 - **Photo change:** after a time, on a change of weather or time of day, or not at all; **transition** fade,
   fade with slow zoom (Ken Burns) or cut, with adjustable duration.
 

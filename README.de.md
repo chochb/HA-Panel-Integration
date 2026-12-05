@@ -150,15 +150,14 @@ Anmeldung an die Integration.
 
 Startet nach einer Zeit ohne Berührung und kann den Bildschirm danach ausschalten. Drei Arten:
 **Uhr** (digital oder analog, mit Datum, Wetter, Kalender, To-dos, Sensorwerten und laufender Wiedergabe),
-**Fotos** (HA-Medienordner, Bild-URLs, Kameras, Zufalls- oder Wetterfotos, immer mit Uhr)
+**Fotos** aus einer Quelle: Wetterfotos, Pixabay-Fotos zu einem Motiv, HA-Medienordner oder Bild-/Kamera-
+Entitäten (im Wechsel oder als Raster), immer mit Uhr,
 oder **eine Seite deines Dashboards**. Mediaplayer erscheinen nur, solange etwas läuft (Titel, Künstler,
 optional Cover). Tippen auf Wetter oder Wiedergabe öffnet die Details. Die Auswahl-Entität `screen_state`
 (`off` / `saver` / `on`) steuert ihn aus Automationen.
 
-- **Wetterbilder** in drei Stilen: freie Fotos je Wetterlage, Fotos mit **bewegtem Wetter** (Regen, Schnee,
-  Blitze, Nebel, Sterne) oder eine **animierte, gezeichnete Szene**. Sie folgen der Tageszeit (Morgen-
-  dämmerung, Tag, Abenddämmerung, Nacht nach Sonnenstand); die Himmelsfarben der Animation stammen aus der
-  Nimbus Weather Card (MIT).
+- **Wetterbilder:** freie Fotos (oder Pixabay) je Wetterlage, wahlweise mit **bewegtem Wetter** (Regen, Schnee,
+  Blitze, Nebel, Sterne). Sie folgen der Tageszeit (Morgendämmerung, Tag, Abenddämmerung, Nacht nach Sonnenstand).
 - **Bildwechsel:** nach Zeit, bei Wetter- oder Tageszeitwechsel oder gar nicht; **Übergang** Überblenden,
   Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt, mit einstellbarer Dauer.
 
