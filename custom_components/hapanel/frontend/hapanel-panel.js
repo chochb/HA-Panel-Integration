@@ -313,6 +313,7 @@ const css = `
   .seg { display: flex; border: 1px solid var(--divider-color); border-radius: 8px; overflow: hidden; margin: 4px 0 8px; }
   .seg > button { flex: 1 1 0; min-width: 0; border: 0; border-left: 1px solid var(--divider-color); background: none; color: var(--secondary-text-color); padding: 8px 4px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .seg > button:first-child { border-left: 0; }
+  .pair { display: flex; gap: 8px; } .pair > button.t { flex: 1 1 0; min-width: 0; padding: 0 6px; height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .seg > button.on { background: rgba(var(--rgb-primary-color, 3, 169, 244), .2); color: var(--primary-text-color); font-weight: 500; }
   .row > button.b { height: 36px; }
   .eye { width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
@@ -1865,8 +1866,8 @@ class HaPanelPanel extends HTMLElement {
       // Bild sofort wechseln; unpassendes Pixabay-Bild dauerhaft aussortieren (wirkt nur bei laufendem Schoner)
       const next = (ban) => this._call({ type: "hapanel/config/saver_next", device_id: d.id, ban });
       if (!grid) rows.push(this._row(this._t("Bild"), { help: this._t("Wirkt, während der Schoner läuft. „Passt nicht“ zeigt das aktuelle Pixabay-Bild nie wieder.") },
-        this._el("button", { class: "t", onclick: () => next(false) }, this._t("Neues Bild")),
-        pixabay ? this._el("button", { class: "t", onclick: () => next(true) }, this._t("Passt nicht")) : null));
+        this._el("span", { class: "ctl pair" }, this._el("button", { class: "t", onclick: () => next(false) }, this._t("Neues Bild")),
+          pixabay ? this._el("button", { class: "t", onclick: () => next(true) }, this._t("Passt nicht")) : null)));
       if (!grid) {
         adv.push(this._row(this._t("Übergang"), { help: this._t("Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt") },
           this._select(v.photo_transition || "fade", [["fade", this._t("Überblenden")], ["kenburns", this._t("Überblenden + langsamer Zoom")], ["cut", this._t("Harter Schnitt")]], (x) => save({ photo_transition: x }))));
