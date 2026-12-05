@@ -439,10 +439,7 @@ class StrategyEngine:
     def _run(self, raw: dict[str, Any], data: dict[str, Any], scripts: list[tuple[str, str]],
              ws_sync: Callable[[dict[str, Any]], dict[str, Any]], stype: str) -> dict[str, Any]:
         """Executor: run the strategy in V8. Retries with a fresh context when a module is missing."""
-        try:
-            from py_mini_racer import MiniRacer  # noqa: PLC0415 - requirement, loaded on demand
-        except ImportError as err:
-            raise StrategyError("unsupported", f"JavaScript engine missing: {err}") from err
+        MiniRacer = _racer_class(self.hass.config.path(".hapanel_engine"))
         fe = self._fe
         assert fe is not None
         with open(os.path.join(HERE, "shim.js"), encoding="utf-8") as f:
@@ -553,6 +550,85 @@ class StrategyEngine:
                     ctx.close()
                 except Exception:  # noqa: BLE001
                     pass
+
+
+MINI_RACER_VERSION = "0.14.1"
+_racer_lock = __import__("threading").Lock()
+_racer_cls: Any = None
+
+
+def _racer_class(base: str) -> Any:
+    """MiniRacer class whose native V8 library loads on this system (executor).
+
+    Home Assistant OS is musl based, but pip can end up with the glibc build of mini-racer there
+    ("Error loading shared library ld-linux-x86-64.so.2"). Then the matching wheel from PyPI is
+    fetched once (hash checked), unpacked below .storage and imported instead.
+    """
+    global _racer_cls  # noqa: PLW0603
+    with _racer_lock:
+        if _racer_cls is not None:
+            return _racer_cls
+        first: Exception | None = None
+        try:
+            from py_mini_racer import MiniRacer  # noqa: PLC0415 - requirement, loaded on demand
+
+            MiniRacer().close()
+            _racer_cls = MiniRacer
+            return MiniRacer
+        except Exception as err:  # noqa: BLE001 - ImportError, OSError of the native library, ...
+            first = err
+        import platform  # noqa: PLC0415
+        import sys  # noqa: PLC0415
+
+        machine = {"amd64": "x86_64", "arm64": "aarch64"}.get(platform.machine().lower(), platform.machine().lower())
+        musl = os.path.exists(f"/lib/ld-musl-{machine}.so.1")
+        tag = f"{'musllinux_1_2' if musl else 'manylinux_2_27'}_{machine}"
+        dest = os.path.join(base, f"mini_racer-{MINI_RACER_VERSION}-{tag}")
+        try:
+            if not os.path.isfile(os.path.join(dest, "py_mini_racer", "__init__.py")):
+                _fetch_wheel(tag, dest)
+            for name in [m for m in sys.modules if m == "py_mini_racer" or m.startswith("py_mini_racer.")]:
+                del sys.modules[name]
+            sys.path.insert(0, dest)
+            try:
+                from py_mini_racer import MiniRacer  # noqa: PLC0415
+            finally:
+                sys.path.remove(dest)
+            MiniRacer().close()
+        except Exception as err:  # noqa: BLE001
+            raise StrategyError("unsupported", f"JavaScript engine not loadable ({first}); fallback {tag}: {err}") from err
+        _LOGGER.info("JavaScript engine: using mini-racer %s (%s) from %s", MINI_RACER_VERSION, tag, dest)
+        _racer_cls = MiniRacer
+        return MiniRacer
+
+
+def _fetch_wheel(tag: str, dest: str) -> None:
+    import hashlib  # noqa: PLC0415
+    import io  # noqa: PLC0415
+    import shutil  # noqa: PLC0415
+    import urllib.request  # noqa: PLC0415
+    import zipfile  # noqa: PLC0415
+
+    with urllib.request.urlopen(f"https://pypi.org/pypi/mini-racer/{MINI_RACER_VERSION}/json", timeout=30) as r:  # noqa: S310
+        meta = json.load(r)
+    url = next((u for u in meta["urls"] if u["filename"].endswith(f"-{tag}.whl")), None)
+    if url is None:
+        raise StrategyError("unsupported", f"no mini-racer build for {tag}")
+    with urllib.request.urlopen(url["url"], timeout=120) as r:  # noqa: S310
+        blob = r.read()
+    if hashlib.sha256(blob).hexdigest() != url["digests"]["sha256"]:
+        raise StrategyError("unsupported", "mini-racer download corrupt")
+    tmp = dest + ".tmp"
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(os.path.join(tmp, "py_mini_racer"))
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        for name in z.namelist():
+            part = name.split("/py_mini_racer/", 1)
+            if len(part) == 2 and part[1] and not name.endswith("/"):
+                with z.open(name) as src, open(os.path.join(tmp, "py_mini_racer", part[1]), "wb") as out:
+                    shutil.copyfileobj(src, out)
+    shutil.rmtree(dest, ignore_errors=True)
+    os.replace(tmp, dest)
 
 
 def _static_file(root: str, url: str) -> dict[str, Any]:
