@@ -16,6 +16,7 @@ from .dist import CHANNELS
 from .devices import DeviceError
 from .assist_satellite import VoicePipelineSelect
 from .entity import DisplayEntity, async_setup_display_platform
+from .i18n import text
 from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, ScreenEntity, css_width, sections_columns
 
 
@@ -101,13 +102,13 @@ class DashboardSelect(DisplayEntity, SelectEntity):
     def _choices(self) -> dict[str, str]:
         """Anzeige -> url_path (nur Dashboards mit eigener Adresse)."""
         items: list[tuple[str, str]] = []
+        out: dict[str, str] = {text(self.hass.config.language, "dash_overview"): "home"}  # ab 1.4.0: Übersicht (automatisch)
         for url, dash in lovelace_dashboards(self.hass).items():
             if not url:
                 continue
             cfg = getattr(dash, "config", None) or {}
             items.append(((cfg.get("title") or url), url))
         titles = [t for t, _ in items]
-        out: dict[str, str] = {}
         for title, url in sorted(items):
             out[f"{title} ({url})" if titles.count(title) > 1 else title] = url
         return out

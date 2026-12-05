@@ -208,10 +208,11 @@ class StrategyEngine:
         self._notify = notify
         self._fe: _Frontend | None = None
         self._tr: dict[str, dict[str, str]] = {}
-        self._cache: dict[tuple[str, str, str], tuple[float, dict[str, Any]]] = {}
+        self._cache: dict[tuple[str, str, str], tuple[float, dict[str, Any], tuple[Any, Any]]] = {}
         self._lock = asyncio.Lock()
         self._unsubs: list[Callable[[], None]] = []
         self._debounce: asyncio.TimerHandle | None = None
+        self._refresh_task: asyncio.Task | None = None
 
     # -- lifecycle
 
@@ -234,6 +235,8 @@ class StrategyEngine:
         self._unsubs.clear()
         if self._debounce:
             self._debounce.cancel()
+        if self._refresh_task and not self._refresh_task.done():
+            self._refresh_task.cancel()
 
     @callback
     def _changed(self, event: Any) -> None:
@@ -252,10 +255,31 @@ class StrategyEngine:
     @callback
     def _flush(self) -> None:
         self._debounce = None
-        paths = sorted({k[0] for k in self._cache})
-        self._cache.clear()
-        if paths:
-            self._notify(paths)
+        if self._cache and (self._refresh_task is None or self._refresh_task.done()):
+            self._refresh_task = self.hass.async_create_background_task(self._refresh(), "hapanel strategy refresh")
+
+    async def _refresh(self) -> None:
+        """Recompute every cached dashboard in the background; tell the displays only about real changes."""
+        changed: set[str] = set()
+        for key, (_, old, who) in list(self._cache.items()):
+            user, token = who
+            try:
+                async with self._lock:
+                    bridge = _Bridge(self.hass, user, token)
+                    try:
+                        res = await self._resolve(bridge, key[0], key[2])
+                    finally:
+                        bridge.close()
+            except Exception as err:  # noqa: BLE001 - token revoked, dashboard deleted, ...: compute again on demand
+                _LOGGER.debug("Refresh of %s failed: %s", key[0], err)
+                self._cache.pop(key, None)
+                changed.add(key[0])
+                continue
+            self._cache[key] = (time.monotonic(), res, who)
+            if json.dumps(res.get("config"), sort_keys=True) != json.dumps(old.get("config"), sort_keys=True):
+                changed.add(key[0])
+        if changed:
+            self._notify(sorted(changed))
 
     # -- public
 
@@ -274,7 +298,7 @@ class StrategyEngine:
                 res = await self._resolve(bridge, url_path, language)
             finally:
                 bridge.close()
-            self._cache[key] = (time.monotonic(), res)
+            self._cache[key] = (time.monotonic(), res, (user, refresh_token))
             return {**res, "cached": False}
 
     # -- internals

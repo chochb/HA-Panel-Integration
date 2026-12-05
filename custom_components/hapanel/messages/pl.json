@@ -82,5 +82,6 @@
   "theme_unparsed": "Wyświetlacz nie może odczytać wartości „{var}” ({value}) – używa wartości domyślnej",
   "theme_unused": "Zmienne motywu bez wpływu na ten wyświetlacz (aplikacja ich nie odczytuje): {n} – {vars}",
   "style_outside": "Stylizacja ({src}) częściowo poza standardem stylów – wyświetlacz jej nie przejmuje: {items}",
-  "style_nested": "card_mod z zagnieżdżonymi ścieżkami ({paths}) – poza standardem stylów, wyświetlacz tego nie przejmuje"
+  "style_nested": "card_mod z zagnieżdżonymi ścieżkami ({paths}) – poza standardem stylów, wyświetlacz tego nie przejmuje",
+  "dash_overview": "Przegląd"
 }

@@ -82,5 +82,6 @@
   "theme_unparsed": "La pantalla no puede leer el valor de «{var}» ({value}): usa el predeterminado",
   "theme_unused": "{n} variables de tema no tienen efecto en esta pantalla (la aplicación no las lee): {vars}",
   "style_outside": "Estilos ({src}) parcialmente fuera del estándar de estilos: la pantalla no los adopta: {items}",
-  "style_nested": "card_mod con rutas anidadas ({paths}): fuera del estándar de estilos, la pantalla no lo adopta"
+  "style_nested": "card_mod con rutas anidadas ({paths}): fuera del estándar de estilos, la pantalla no lo adopta",
+  "dash_overview": "Resumen"
 }

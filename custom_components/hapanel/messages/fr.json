@@ -82,5 +82,6 @@
   "theme_unparsed": "L'écran ne peut pas lire la valeur de « {var} » ({value}) – il utilise la valeur par défaut",
   "theme_unused": "{n} variables de thème n'ont aucun effet sur cet écran (non lues par l'application) : {vars}",
   "style_outside": "Style ({src}) partiellement hors du standard de style – l'écran ne le reprend pas : {items}",
-  "style_nested": "card_mod avec des chemins imbriqués ({paths}) – hors du standard de style, l'écran ne le reprend pas"
+  "style_nested": "card_mod avec des chemins imbriqués ({paths}) – hors du standard de style, l'écran ne le reprend pas",
+  "dash_overview": "Aperçu"
 }

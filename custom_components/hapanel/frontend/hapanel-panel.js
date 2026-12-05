@@ -2305,7 +2305,7 @@ class HaPanelPanel extends HTMLElement {
     if (this._dashes === undefined) {
       this._dashes = null;
       this._hass.callWS({ type: "lovelace/dashboards/list" })
-        .then((l) => { this._dashes = [["lovelace", this._t("Übersicht")], ...(l || []).filter((x) => x.url_path).map((x) => [x.url_path, x.title || x.url_path])]; this._render(); })
+        .then((l) => { this._dashes = [["home", this._t("Übersicht")], ["lovelace", "Dashboard (lovelace)"], ...(l || []).filter((x) => x.url_path).map((x) => [x.url_path, x.title || x.url_path])]; this._render(); })
         .catch(() => { this._dashes = []; this._render(); });
     }
     return this._dashes;
