@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.62.0b3 (beta)
+
+- Sidebar and Home Assistant dialogs (setup, options, entity names, repairs, dashboard check) now also in Dutch,
+  Spanish, Italian and Polish; setup/repairs also in French. AI translations, corrections welcome.
+
 ## 0.62.0b2 (beta)
 
 - Sidebar settings in English, French or German: new **Language** selector (Automatic follows the Home Assistant

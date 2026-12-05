@@ -6,8 +6,12 @@
 export const SOURCE = 'de';
 export const LANGUAGES = [
   ['en', 'English'],
-  ['fr', 'Français'],
   ['de', 'Deutsch'],
+  ['fr', 'Français'],
+  ['nl', 'Nederlands'],
+  ['es', 'Español'],
+  ['it', 'Italiano'],
+  ['pl', 'Polski'],
 ];
 
 const catalogs = { [SOURCE]: {} };

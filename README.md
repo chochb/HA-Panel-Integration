@@ -339,7 +339,7 @@ trademarks of their respective owners.
 
 ### Settings language
 
-The HA Panel sidebar includes a **Language** selector: **Automatic (Home Assistant)**, **English**, **Français**, and **Deutsch**. Automatic follows the Home Assistant profile language (unsupported languages use English). The choice is saved in this browser separately for each Home Assistant user. It translates the settings, help, and diagrams without renaming entities or changing commands or the Assist pipeline. The Android app has its own language choice under **Appearance → Language**.
+The HA Panel sidebar includes a **Language** selector: **Automatic (Home Assistant)**, **English**, **Deutsch**, **Français**, **Nederlands**, **Español**, **Italiano** and **Polski**. Automatic follows the Home Assistant profile language (unsupported languages use English). The choice is saved in this browser separately for each Home Assistant user. It translates the settings, help, and diagrams without renaming entities or changing commands or the Assist pipeline. The Android app has its own language choice under **Appearance → Language**.
 
 **Adding or correcting a language:** translations live in one file per language,
 `custom_components/hapanel/frontend/i18n/<code>.json` (`{"German source text": "translation"}`). To add a language,

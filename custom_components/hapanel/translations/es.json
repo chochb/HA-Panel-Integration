@@ -1,0 +1,619 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurar HA Panel",
+        "description": "Añade el Panel Builder a la barra lateral. Las pantallas se conectarán en un paso posterior."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "HA Panel ya está configurado."
+    }
+  },
+  "entity": {
+    "select": {
+      "dashboard": {
+        "name": "Panel"
+      },
+      "theme_mode": {
+        "name": "Modo",
+        "state": {
+          "auto": "Automático",
+          "light": "Claro",
+          "dark": "Oscuro"
+        }
+      },
+      "theme": {
+        "name": "Tema",
+        "state": {
+          "system": "Predeterminado de Home Assistant",
+          "default": "Home Assistant"
+        }
+      },
+      "zoom": {
+        "name": "Zoom",
+        "state": {
+          "system": "100 % (sistema)"
+        }
+      },
+      "pipeline": {
+        "name": "Asistente",
+        "state": {
+          "preferred": "Preferido"
+        }
+      },
+      "update_channel": {
+        "name": "Canal de actualización",
+        "state": {
+          "stable": "Estable",
+          "beta": "Beta"
+        }
+      },
+      "proximity_action": {
+        "name": "Proximidad",
+        "state": {
+          "none": "Nada",
+          "saver": "Salvapantallas",
+          "on": "Panel"
+        }
+      },
+      "notification_action": {
+        "name": "Notificación",
+        "state": {
+          "none": "Nada",
+          "saver": "Salvapantallas",
+          "on": "Panel"
+        }
+      }
+    },
+    "sensor": {
+      "problems": {
+        "name": "Problemas"
+      },
+      "ram": {
+        "name": "Memoria usada"
+      },
+      "app_cpu": {
+        "name": "CPU de la aplicación"
+      },
+      "app_ram": {
+        "name": "Memoria de la aplicación"
+      },
+      "loadavg": {
+        "name": "Carga del sistema"
+      },
+      "illuminance": {
+        "name": "Iluminancia"
+      },
+      "temperature": {
+        "name": "Temperatura"
+      },
+      "humidity": {
+        "name": "Humedad"
+      },
+      "notifications": {
+        "name": "Notificaciones"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Conectado"
+      },
+      "proximity": {
+        "name": "Proximidad"
+      },
+      "input": {
+        "name": "Entrada {n}"
+      }
+    },
+    "switch": {
+      "notifications_muted": {
+        "name": "Silenciar notificaciones"
+      },
+      "night_mode": {
+        "name": "Modo oscuro"
+      },
+      "wake_on_touch": {
+        "name": "Activar al tocar"
+      },
+      "auto_brightness": {
+        "name": "Brillo automático"
+      },
+      "home_on_wake": {
+        "name": "Vista de inicio"
+      },
+      "header": {
+        "name": "Barra de título"
+      },
+      "adb": {
+        "name": "adb"
+      },
+      "bt_proxy": {
+        "name": "Proxy Bluetooth"
+      },
+      "relay": {
+        "name": "Relé {n}"
+      },
+      "auto_off": {
+        "name": "Apagar automáticamente"
+      },
+      "saver": {
+        "name": "Salvapantallas"
+      }
+    },
+    "light": {
+      "screen": {
+        "name": "Pantalla"
+      }
+    },
+    "button": {
+      "reset_ignored": {
+        "name": "Restablecer hallazgos ignorados"
+      },
+      "restart_app": {
+        "name": "Reiniciar aplicación"
+      },
+      "reboot": {
+        "name": "Reiniciar pantalla"
+      }
+    },
+    "number": {
+      "screen_saver_delay": {
+        "name": "Tiempo hasta apagar"
+      },
+      "min_brightness": {
+        "name": "Brillo mínimo"
+      },
+      "lux_dark": {
+        "name": "Oscuro hasta"
+      },
+      "lux_bright": {
+        "name": "Claro desde"
+      },
+      "density": {
+        "name": "Densidad de pantalla"
+      }
+    },
+    "update": {
+      "app_update": {
+        "name": "Aplicación"
+      }
+    },
+    "event": {
+      "press_button": {
+        "name": "Botón {n}",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Pulsación corta",
+              "double": "Pulsación doble",
+              "triple": "Pulsación triple",
+              "long": "Pulsación larga"
+            }
+          }
+        }
+      },
+      "press_power": {
+        "name": "Botón de encendido",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Pulsación corta",
+              "double": "Pulsación doble",
+              "triple": "Pulsación triple",
+              "long": "Pulsación larga"
+            }
+          }
+        }
+      },
+      "press_input": {
+        "name": "Pulsación de entrada {n}",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Pulsación corta",
+              "double": "Pulsación doble",
+              "triple": "Pulsación triple",
+              "long": "Pulsación larga"
+            }
+          }
+        }
+      },
+      "swipe": {
+        "name": "Deslizamiento",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "left_2": "Deslizar a la izquierda (2 dedos)",
+              "right_2": "Deslizar a la derecha (2 dedos)",
+              "up_2": "Deslizar hacia arriba (2 dedos)",
+              "down_2": "Deslizar hacia abajo (2 dedos)",
+              "left_3": "Deslizar a la izquierda (3 dedos)",
+              "right_3": "Deslizar a la derecha (3 dedos)",
+              "up_3": "Deslizar hacia arriba (3 dedos)",
+              "down_3": "Deslizar hacia abajo (3 dedos)",
+              "from_left": "Desde el borde izquierdo",
+              "from_right": "Desde el borde derecho",
+              "from_top": "Desde el borde superior",
+              "from_bottom": "Desde el borde inferior"
+            }
+          }
+        }
+      },
+      "tap": {
+        "name": "Toque",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "double_1": "Doble toque",
+              "triple_1": "Triple toque",
+              "long_1": "Pulsación larga",
+              "tap_2": "Toque (2 dedos)",
+              "double_2": "Doble toque (2 dedos)",
+              "triple_2": "Triple toque (2 dedos)",
+              "long_2": "Pulsación larga (2 dedos)",
+              "tap_3": "Toque (3 dedos)",
+              "double_3": "Doble toque (3 dedos)",
+              "triple_3": "Triple toque (3 dedos)",
+              "long_3": "Pulsación larga (3 dedos)"
+            }
+          }
+        }
+      },
+      "gesture": {
+        "name": "Gesto"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "name": "Termostato",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Ausente",
+              "comfort": "Confort",
+              "eco": "Eco",
+              "sleep": "Noche",
+              "schedule": "Programación",
+              "manual": "Manual"
+            }
+          }
+        }
+      }
+    },
+    "assist_satellite": {
+      "voice": {
+        "name": "Asistente de voz"
+      }
+    }
+  },
+  "issues": {
+    "dashboard_problems": {
+      "title": "Panel «{dashboard}»: {count} elemento(s) no compatible(s)",
+      "fix_flow": {
+        "step": {
+          "select": {
+            "title": "Ajustar el panel «{dashboard}»",
+            "description": "Pantalla(s): {displays}\nComprobado con HA Panel {app_version}.\n\n{findings}\n\n[Editar panel]({link})",
+            "data": {
+              "replace": "Mostrar como mosaico",
+              "remove": "Eliminar",
+              "ignore_items": "Ignorar"
+            },
+            "data_description": {
+              "replace": "Modifica el panel: la tarjeta se sustituye por un mosaico con la misma entidad, también en HA.",
+              "remove": "Modifica el panel: el elemento u opción se elimina, también en HA. Sin copia de seguridad aparte; se puede deshacer con el editor del panel o una copia de seguridad de HA.",
+              "ignore_items": "El panel no cambia; el elemento deja de notificarse hasta que se pulse «Restablecer hallazgos ignorados» en la página del dispositivo."
+            }
+          },
+          "manual": {
+            "title": "Panel «{dashboard}»",
+            "description": "Pantalla(s): {displays}\nComprobado con HA Panel {app_version}.\n\n{findings}\n\nNo hay corrección automática: ajusta el panel en el editor o ignóralo abajo.\n\n[Editar panel]({link})",
+            "data": {
+              "ignore_items": "Ignorar"
+            },
+            "data_description": {
+              "ignore_items": "El panel no cambia; el elemento deja de notificarse hasta que se pulse «Restablecer hallazgos ignorados» en la página del dispositivo."
+            }
+          }
+        },
+        "abort": {
+          "missing": "El panel ya no existe.",
+          "nothing_selected": "No se ha seleccionado nada: sin cambios.",
+          "resolved": "No quedan hallazgos abiertos: no hay nada que hacer."
+        }
+      }
+    },
+    "device_new": {
+      "title": "{display} quiere conectarse",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "¿Aprobar {display}?",
+            "description": "Una pantalla ha iniciado sesión en HA Panel y espera aprobación. Hasta entonces no recibe dispositivo, entidades ni comandos.\n\n- Modelo: {model}\n- IP: {ip}\n- MAC: {mac}\n- Usuario de HA: {user}\n- Aplicación: {app_version}\n- ID de dispositivo: {device_id}\n\nAprueba solo pantallas que hayas configurado tú.",
+            "menu_options": {
+              "approve": "Aprobar",
+              "reject": "Rechazar (hasta que Home Assistant se reinicie)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "La pantalla ya no espera aprobación (desconectada o ya gestionada)."
+        }
+      }
+    },
+    "device_key": {
+      "title": "{display}: inicio de sesión sin clave válida",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Inicio de sesión de {display} sin clave válida",
+            "description": "Un inicio de sesión usó el ID de la pantalla conocida «{display}», pero no presentó su clave. La pantalla conectada (si la hay) sigue conectada.\n\n- Modelo: {model}\n- IP: {ip}\n- MAC: {mac}\n- Usuario de HA: {user}\n- Aplicación: {app_version}\n\nEsto ocurre cuando se borraron los datos de la aplicación o se reinstaló. Apruébalo solo si es tu pantalla: recibe una clave nueva y la antigua deja de ser válida.",
+            "menu_options": {
+              "approve": "Aprobar con una clave nueva",
+              "reject": "Rechazar (hasta que Home Assistant se reinicie)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "El inicio de sesión ya no está en espera (desconectado o ya gestionado)."
+        }
+      }
+    },
+    "adb_unauthorized": {
+      "title": "{display}: permitir acceso adb en la pantalla",
+      "description": "HA Panel usa su propio acceso adb a la pantalla ({host}). La pantalla muestra «¿Permitir depuración USB?»: marca **Permitir siempre desde este ordenador** y toca **Permitir**. Si no aparece ninguna solicitud: ejecuta la acción **HA Panel: permitir acceso adb**; vuelve a preguntar."
+    },
+    "setup_standalone": {
+      "title": "{display}: configurar HA Panel",
+      "fix_flow": {
+        "step": {
+          "adb": {
+            "title": "Habilitar adb en {display}",
+            "description": "HA Panel instala mediante adb por Wi-Fi (puerto 5555), pero {display} ({ip}) no responde ahí.\n\nActiva adb en la pantalla (una sola vez):\n1. Ajustes › General › Acerca del dispositivo: toca las filas Firmware (F) y Hardware (H) – X2 desde el firmware 2.8.4: H F H H F F F F; firmware anterior y otros modelos: F H F F H F H H. Se abren las opciones de desarrollador de Shelly; abajo del todo toca «Abrir ajustes de Android».\n2. Opciones de desarrollador: activa la depuración USB.\n3. Conecta un ordenador por USB, ejecuta `adb devices`, confirma en la pantalla y después `adb tcpip 5555`.\n\nUna Wall Display original (solo con la app Shelly Stargate) necesita primero el jailbreak. Envía para comprobarlo de nuevo."
+          },
+          "pair_failed": {
+            "title": "adb no permitido en {display}",
+            "description": "HA Panel no pudo iniciar sesión mediante adb ({state}). En la pantalla marca **Permitir siempre desde este ordenador** y toca **Permitir** cuando aparezca «¿Permitir depuración USB?». Envía para intentarlo de nuevo."
+          },
+          "dashboard": {
+            "title": "Configurar HA Panel en {display}",
+            "description": "HA Panel se instalará en la pantalla ({ip}): se convierte en la pantalla de inicio, mantiene adb de red en el puerto 5555 y desactiva adb durante el funcionamiento normal. La integración configura el acceso y la clave.",
+            "data": {
+              "dashboard": "Panel"
+            }
+          },
+          "done": {
+            "title": "Integración Shelly para {display}",
+            "description": "HA Panel está instalado en {display}. La pantalla sigue configurada en la integración Shelly ({shelly}).\n\nDeshabilitarla evita entidades duplicadas. En cuanto HA Panel se conecte, la reparación «Completar el cambio desde Shelly» enumera las automatizaciones, scripts y ayudantes afectados y puede adoptar los ID de entidad anteriores.",
+            "data": {
+              "disable_shelly": "Deshabilitar entrada de Shelly"
+            }
+          }
+        },
+        "progress": {
+          "pair": "Conectando con {display} mediante adb. Si la pantalla pregunta «¿Permitir depuración USB?», marca «Permitir siempre» y toca «Permitir» (espera hasta 60 s).",
+          "install": "Instalando HA Panel en {display} (transferir APK, pantalla de inicio, permisos): tarda hasta dos minutos."
+        },
+        "abort": {
+          "missing": "La pantalla ya no está en la integración Shelly.",
+          "no_dashboard": "No hay ningún panel con URL propia.",
+          "install_failed": "La instalación en {display} ha fallado: {error}"
+        },
+        "error": {
+          "unreachable": "El puerto 5555 sigue sin estar accesible."
+        }
+      }
+    },
+    "thermo_ble_missing": {
+      "title": "{display}: sensor del termostato no accesible por Bluetooth",
+      "description": "La pantalla no ha recibido ninguna lectura Bluetooth de {sensor} ({mac}) desde hace {minutes} minutos. Está regulando con el valor de: {source}. Sin conexión con HA no tiene lectura.\n\nComprueba: ¿el sensor está al alcance de la pantalla? ¿La batería? ¿Sin cifrar (BTHome sin clave)? Este aviso desaparece en cuanto vuelvan a llegar lecturas."
+    },
+    "thermo_sensor_area": {
+      "title": "{display}: el sensor del termostato está en otra habitación",
+      "description": "El termostato de {display} ({display_area}) usa {sensor}, pero el sensor está asignado al área {sensor_area}. Si se ha movido, elige un sensor de {display_area} en la barra lateral «HA Panel». Si la asignación es correcta, ajusta el área del sensor o de la pantalla; entonces el aviso desaparece."
+    },
+    "shelly_migrate": {
+      "title": "{display}: completar el cambio desde Shelly",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Completar el cambio desde Shelly: {display}",
+            "description": "Entrada de Shelly: {shelly} ({state})\n\n**Correspondencia Shelly → HA Panel**\n{map}\n\n**Uso de entidades de Shelly**\n{users}\n\n«Adoptar ID de entidad» renombra las entidades de Shelly con el sufijo `_shelly` y asigna a las entidades de HA Panel sus ID anteriores. Las automatizaciones, scripts, ayudantes y paneles siguen funcionando sin cambios.",
+            "data": {
+              "disable_shelly": "Deshabilitar entrada de Shelly",
+              "take_ids": "Adoptar ID de entidad"
+            }
+          }
+        },
+        "abort": {
+          "missing": "La pantalla ya no está en la integración Shelly."
+        }
+      }
+    },
+    "stargate_active": {
+      "title": "{display} ejecuta Shelly Stargate",
+      "description": "{display} se ha cambiado a la app Shelly Stargate; HA Panel está deshabilitado en la pantalla y su dispositivo en HA. Para volver: barra lateral HA Panel › Aplicación › Cambiar a HA Panel.\n\nEstas automatizaciones, scripts y ayudantes usan entidades de HA Panel sin equivalente en Shelly y no funcionarán hasta que vuelvas a cambiar:\n{users}"
+    }
+  },
+  "exceptions": {
+    "request_unknown": {
+      "message": "Solicitud desconocida o caducada"
+    },
+    "device_unknown": {
+      "message": "Pantalla desconocida"
+    },
+    "device_offline": {
+      "message": "La pantalla no está conectada"
+    },
+    "device_timeout": {
+      "message": "La pantalla no respondió a tiempo"
+    },
+    "device_error": {
+      "message": "La pantalla informó de un error: {error}"
+    },
+    "device_rejected": {
+      "message": "La pantalla ha sido rechazada"
+    },
+    "device_app_too_old": {
+      "message": "Las pantallas nuevas necesitan HA Panel 1.04 o posterior"
+    },
+    "install_no_apk": {
+      "message": "No hay archivo de la aplicación en {path}"
+    },
+    "install_failed": {
+      "message": "La instalación de la aplicación ha fallado: {error}"
+    },
+    "install_no_id": {
+      "message": "No se pudo leer el ID de dispositivo de la pantalla"
+    },
+    "install_no_dashboard": {
+      "message": "Elige el panel que debe mostrar la pantalla"
+    },
+    "install_no_url": {
+      "message": "No se conoce ninguna URL local de Home Assistant"
+    },
+    "install_apk_mismatch": {
+      "message": "El APK no coincide con hapanel.json (sha256): copia de nuevo ambos archivos"
+    },
+    "install_version_unknown": {
+      "message": "La versión {version} no está disponible (disponibles: {available})."
+    },
+    "fetch_no_source": {
+      "message": "No se ha configurado ninguna fuente de actualizaciones de la aplicación en las opciones de HA Panel."
+    },
+    "fetch_failed": {
+      "message": "Nueva versión no disponible: {error}"
+    },
+    "login_no_entry": {
+      "message": "HA Panel no está configurado."
+    },
+    "install_adb_unauthorized": {
+      "message": "{display}: el acceso adb aún no está permitido en la pantalla ({host}); confirma la solicitud en la pantalla."
+    },
+    "install_adb_unreachable": {
+      "message": "{display}: adb no accesible ({host}, puerto 5555)."
+    },
+    "adb_pair_failed": {
+      "message": "Acceso adb no permitido: {state}"
+    },
+    "adb_switch_failed": {
+      "message": "La pantalla no ha cambiado adb"
+    },
+    "relay_failed": {
+      "message": "No se pudo conmutar el relé"
+    },
+    "adb_unreachable": {
+      "message": "adb en la pantalla no está accesible (activa adb o la depuración por red en la pantalla)"
+    },
+    "restart_failed": {
+      "message": "El reinicio ha fallado: {error}"
+    },
+    "thermostat_failed": {
+      "message": "El termostato no aceptó el cambio"
+    },
+    "invalid_schedule": {
+      "message": "Programación no válida: {error}"
+    }
+  },
+  "services": {
+    "install": {
+      "name": "Instalar HA Panel",
+      "description": "Instala o actualiza HA Panel en una Shelly Wall Display mediante adb (dirección IP de la pantalla) y configura su inicio de sesión (aprobado de inmediato).",
+      "fields": {
+        "dashboard": {
+          "name": "Panel",
+          "description": "Ruta URL del panel que muestra la pantalla (necesaria para una pantalla nueva)."
+        },
+        "update_only": {
+          "name": "Solo actualizar",
+          "description": "Instalar solo la aplicación; mantener inicio de sesión, clave y ajustes."
+        },
+        "host": {
+          "name": "Dirección IP",
+          "description": "Dirección IP de la pantalla (adb por Wi-Fi en el puerto 5555 debe estar activado)."
+        },
+        "name": {
+          "name": "Nombre",
+          "description": "Nombre de la pantalla para el inicio de sesión."
+        }
+      }
+    },
+    "fetch_update": {
+      "name": "Obtener actualización de la aplicación",
+      "description": "Obtiene la última versión de la aplicación de la fuente configurada (suma de comprobación verificada, se conserva la versión anterior)."
+    },
+    "adb_pair": {
+      "name": "Permitir acceso adb",
+      "description": "Se conecta con la clave adb propia y espera hasta 60 s la aprobación en la pantalla («¿Permitir depuración USB?» → Permitir siempre).",
+      "fields": {
+        "device_id": {
+          "name": "Pantalla",
+          "description": "Dispositivo HA Panel"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HA Panel: opciones",
+        "menu_options": {
+          "source": "Fuente de actualizaciones de la aplicación",
+          "add_display": "Configurar pantalla"
+        }
+      },
+      "source": {
+        "title": "HA Panel: opciones",
+        "description": "Fuente de nuevas versiones de la aplicación: URL base que sirve hapanel.json y hapanel.apk (p. ej. {example_local}, más adelante {example_github}). Vacío: coloca los archivos en /config/hapanel/ manualmente. Versiones beta: las pantallas con el canal de actualización «Beta» también reciben versiones preliminares. Deja vacía la fuente beta para usar automáticamente las versiones preliminares de GitHub cuando la fuente sea GitHub.",
+        "data": {
+          "apk_source": "Fuente de actualizaciones de la aplicación",
+          "apk_source_beta": "Fuente de versiones beta (opcional)"
+        }
+      },
+      "add_display": {
+        "title": "Configurar pantalla",
+        "description": "Dirección IP de la Shelly Wall Display (sugerencias: Wall Displays de la integración Shelly).",
+        "data": {
+          "host": "Dirección IP",
+          "name": "Nombre (opcional)"
+        }
+      },
+      "adb": {
+        "title": "Habilitar adb en {display}",
+        "description": "HA Panel instala mediante adb por Wi-Fi (puerto 5555), pero {display} ({ip}) no responde ahí.\n\nActiva adb en la pantalla (una sola vez):\n1. Ajustes › General › Acerca del dispositivo: toca las filas Firmware (F) y Hardware (H) – X2 desde el firmware 2.8.4: H F H H F F F F; firmware anterior y otros modelos: F H F F H F H H. Se abren las opciones de desarrollador de Shelly; abajo del todo toca «Abrir ajustes de Android».\n2. Opciones de desarrollador: activa la depuración USB.\n3. Conecta un ordenador por USB, ejecuta `adb devices`, confirma en la pantalla y después `adb tcpip 5555`.\n\nUna Wall Display original (solo con la app Shelly Stargate) necesita primero el jailbreak. Envía para comprobarlo de nuevo."
+      },
+      "pair_failed": {
+        "title": "adb no permitido en {display}",
+        "description": "HA Panel no pudo iniciar sesión mediante adb ({state}). En la pantalla marca **Permitir siempre desde este ordenador** y toca **Permitir** cuando aparezca «¿Permitir depuración USB?». Envía para intentarlo de nuevo."
+      },
+      "dashboard": {
+        "title": "Configurar HA Panel en {display}",
+        "description": "HA Panel se instalará en la pantalla ({ip}): se convierte en la pantalla de inicio, mantiene adb de red en el puerto 5555 y desactiva adb durante el funcionamiento normal. La integración configura el acceso y la clave.",
+        "data": {
+          "dashboard": "Panel"
+        }
+      },
+      "done": {
+        "title": "Integración Shelly para {display}",
+        "description": "HA Panel está instalado en {display}. La pantalla sigue configurada en la integración Shelly ({shelly}).\n\nDeshabilitarla evita entidades duplicadas. En cuanto HA Panel se conecte, la reparación «Completar el cambio desde Shelly» enumera las automatizaciones, scripts y ayudantes afectados y puede adoptar los ID de entidad anteriores.",
+        "data": {
+          "disable_shelly": "Deshabilitar entrada de Shelly"
+        }
+      }
+    },
+    "progress": {
+      "pair": "Conectando con {display} mediante adb. Si la pantalla pregunta «¿Permitir depuración USB?», marca «Permitir siempre» y toca «Permitir» (espera hasta 60 s).",
+      "install": "Instalando HA Panel en {display} (transferir APK, pantalla de inicio, permisos): tarda hasta dos minutos."
+    },
+    "abort": {
+      "missing": "La pantalla ya no está en la integración Shelly.",
+      "no_dashboard": "No hay ningún panel con URL propia.",
+      "install_failed": "La instalación en {display} ha fallado: {error}"
+    },
+    "error": {
+      "unreachable": "El puerto 5555 sigue sin estar accesible.",
+      "invalid_host": "No es una dirección IP válida."
+    }
+  }
+}

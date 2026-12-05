@@ -13,7 +13,8 @@ test('locale selection supports regional profiles, explicit override and English
   assert.equal(resolveLanguage('auto', 'fr-CA'), 'fr');
   assert.equal(resolveLanguage('', 'de_DE'), 'de');
   assert.equal(resolveLanguage('en', 'fr'), 'en');
-  assert.equal(resolveLanguage('auto', 'nl'), 'en');
+  assert.equal(resolveLanguage('auto', 'sv'), 'en');
+  assert.equal(resolveLanguage('auto', 'nl-BE'), 'nl');
   assert.equal(resolveLanguage(null, null), 'en');
 });
 

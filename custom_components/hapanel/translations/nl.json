@@ -1,0 +1,619 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HA Panel instellen",
+        "description": "Voegt de Panel Builder toe aan de zijbalk. Displays worden in een latere stap verbonden."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "HA Panel is al ingesteld."
+    }
+  },
+  "entity": {
+    "select": {
+      "dashboard": {
+        "name": "Dashboard"
+      },
+      "theme_mode": {
+        "name": "Modus",
+        "state": {
+          "auto": "Automatisch",
+          "light": "Licht",
+          "dark": "Donker"
+        }
+      },
+      "theme": {
+        "name": "Thema",
+        "state": {
+          "system": "Home Assistant-standaard",
+          "default": "Home Assistant"
+        }
+      },
+      "zoom": {
+        "name": "Zoom",
+        "state": {
+          "system": "100 % (systeem)"
+        }
+      },
+      "pipeline": {
+        "name": "Assistent",
+        "state": {
+          "preferred": "Voorkeur"
+        }
+      },
+      "update_channel": {
+        "name": "Updatekanaal",
+        "state": {
+          "stable": "Stabiel",
+          "beta": "Bèta"
+        }
+      },
+      "proximity_action": {
+        "name": "Nadering",
+        "state": {
+          "none": "Niets",
+          "saver": "Schermbeveiliging",
+          "on": "Dashboard"
+        }
+      },
+      "notification_action": {
+        "name": "Melding",
+        "state": {
+          "none": "Niets",
+          "saver": "Schermbeveiliging",
+          "on": "Dashboard"
+        }
+      }
+    },
+    "sensor": {
+      "problems": {
+        "name": "Problemen"
+      },
+      "ram": {
+        "name": "Gebruikt geheugen"
+      },
+      "app_cpu": {
+        "name": "App-CPU"
+      },
+      "app_ram": {
+        "name": "App-geheugen"
+      },
+      "loadavg": {
+        "name": "Systeembelasting"
+      },
+      "illuminance": {
+        "name": "Verlichtingssterkte"
+      },
+      "temperature": {
+        "name": "Temperatuur"
+      },
+      "humidity": {
+        "name": "Luchtvochtigheid"
+      },
+      "notifications": {
+        "name": "Meldingen"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Verbonden"
+      },
+      "proximity": {
+        "name": "Nadering"
+      },
+      "input": {
+        "name": "Ingang {n}"
+      }
+    },
+    "switch": {
+      "notifications_muted": {
+        "name": "Meldingen dempen"
+      },
+      "night_mode": {
+        "name": "Donkere modus"
+      },
+      "wake_on_touch": {
+        "name": "Wekken bij aanraking"
+      },
+      "auto_brightness": {
+        "name": "Automatische helderheid"
+      },
+      "home_on_wake": {
+        "name": "Startweergave"
+      },
+      "header": {
+        "name": "Titelbalk"
+      },
+      "adb": {
+        "name": "adb"
+      },
+      "bt_proxy": {
+        "name": "Bluetooth-proxy"
+      },
+      "relay": {
+        "name": "Relais {n}"
+      },
+      "auto_off": {
+        "name": "Automatisch uitschakelen"
+      },
+      "saver": {
+        "name": "Schermbeveiliging"
+      }
+    },
+    "light": {
+      "screen": {
+        "name": "Scherm"
+      }
+    },
+    "button": {
+      "reset_ignored": {
+        "name": "Genegeerde bevindingen resetten"
+      },
+      "restart_app": {
+        "name": "App herstarten"
+      },
+      "reboot": {
+        "name": "Display herstarten"
+      }
+    },
+    "number": {
+      "screen_saver_delay": {
+        "name": "Tijd tot uit"
+      },
+      "min_brightness": {
+        "name": "Minimale helderheid"
+      },
+      "lux_dark": {
+        "name": "Donker tot"
+      },
+      "lux_bright": {
+        "name": "Licht vanaf"
+      },
+      "density": {
+        "name": "Weergavedichtheid"
+      }
+    },
+    "update": {
+      "app_update": {
+        "name": "App"
+      }
+    },
+    "event": {
+      "press_button": {
+        "name": "Knop {n}",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Kort indrukken",
+              "double": "Dubbel indrukken",
+              "triple": "Driemaal indrukken",
+              "long": "Lang indrukken"
+            }
+          }
+        }
+      },
+      "press_power": {
+        "name": "Aan/uit-knop",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Kort indrukken",
+              "double": "Dubbel indrukken",
+              "triple": "Driemaal indrukken",
+              "long": "Lang indrukken"
+            }
+          }
+        }
+      },
+      "press_input": {
+        "name": "Ingang {n} ingedrukt",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Kort indrukken",
+              "double": "Dubbel indrukken",
+              "triple": "Driemaal indrukken",
+              "long": "Lang indrukken"
+            }
+          }
+        }
+      },
+      "swipe": {
+        "name": "Vegen",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "left_2": "Naar links vegen (2 vingers)",
+              "right_2": "Naar rechts vegen (2 vingers)",
+              "up_2": "Omhoog vegen (2 vingers)",
+              "down_2": "Omlaag vegen (2 vingers)",
+              "left_3": "Naar links vegen (3 vingers)",
+              "right_3": "Naar rechts vegen (3 vingers)",
+              "up_3": "Omhoog vegen (3 vingers)",
+              "down_3": "Omlaag vegen (3 vingers)",
+              "from_left": "Vanaf linkerrand",
+              "from_right": "Vanaf rechterrand",
+              "from_top": "Vanaf bovenrand",
+              "from_bottom": "Vanaf onderrand"
+            }
+          }
+        }
+      },
+      "tap": {
+        "name": "Tikken",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "double_1": "Dubbeltikken",
+              "triple_1": "Driemaal tikken",
+              "long_1": "Lang indrukken",
+              "tap_2": "Tikken (2 vingers)",
+              "double_2": "Dubbeltikken (2 vingers)",
+              "triple_2": "Driemaal tikken (2 vingers)",
+              "long_2": "Lang indrukken (2 vingers)",
+              "tap_3": "Tikken (3 vingers)",
+              "double_3": "Dubbeltikken (3 vingers)",
+              "triple_3": "Driemaal tikken (3 vingers)",
+              "long_3": "Lang indrukken (3 vingers)"
+            }
+          }
+        }
+      },
+      "gesture": {
+        "name": "Gebaar"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "name": "Thermostaat",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Afwezig",
+              "comfort": "Comfort",
+              "eco": "Eco",
+              "sleep": "Nacht",
+              "schedule": "Schema",
+              "manual": "Handmatig"
+            }
+          }
+        }
+      }
+    },
+    "assist_satellite": {
+      "voice": {
+        "name": "Spraakassistent"
+      }
+    }
+  },
+  "issues": {
+    "dashboard_problems": {
+      "title": "Dashboard “{dashboard}”: {count} item(s) niet ondersteund",
+      "fix_flow": {
+        "step": {
+          "select": {
+            "title": "Dashboard “{dashboard}” aanpassen",
+            "description": "Display(s): {displays}\nGecontroleerd met HA Panel {app_version}.\n\n{findings}\n\n[Dashboard bewerken]({link})",
+            "data": {
+              "replace": "Als tegel tonen",
+              "remove": "Verwijderen",
+              "ignore_items": "Negeren"
+            },
+            "data_description": {
+              "replace": "Wijzigt het dashboard: de kaart wordt vervangen door een tegel met dezelfde entiteit – ook in HA.",
+              "remove": "Wijzigt het dashboard: het element of de optie wordt verwijderd – ook in HA. Geen aparte back-up; ongedaan maken via de dashboard-editor of een HA-back-up.",
+              "ignore_items": "Het dashboard blijft ongewijzigd; het item wordt niet meer gemeld totdat op de apparaatpagina op “Genegeerde bevindingen resetten” wordt gedrukt."
+            }
+          },
+          "manual": {
+            "title": "Dashboard “{dashboard}”",
+            "description": "Display(s): {displays}\nGecontroleerd met HA Panel {app_version}.\n\n{findings}\n\nEr is geen automatische oplossing: pas het dashboard aan in de editor of negeer het hieronder.\n\n[Dashboard bewerken]({link})",
+            "data": {
+              "ignore_items": "Negeren"
+            },
+            "data_description": {
+              "ignore_items": "Het dashboard blijft ongewijzigd; het item wordt niet meer gemeld totdat op de apparaatpagina op “Genegeerde bevindingen resetten” wordt gedrukt."
+            }
+          }
+        },
+        "abort": {
+          "missing": "Het dashboard bestaat niet meer.",
+          "nothing_selected": "Niets geselecteerd – geen wijziging.",
+          "resolved": "Geen openstaande bevindingen meer – niets te doen."
+        }
+      }
+    },
+    "device_new": {
+      "title": "{display} wil verbinden",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "{display} goedkeuren?",
+            "description": "Een display heeft zich aangemeld bij HA Panel en wacht op goedkeuring. Tot die tijd krijgt het geen apparaat, geen entiteiten en geen opdrachten.\n\n- Model: {model}\n- IP: {ip}\n- MAC: {mac}\n- HA-gebruiker: {user}\n- App: {app_version}\n- Apparaat-ID: {device_id}\n\nKeur alleen displays goed die je zelf hebt ingesteld.",
+            "menu_options": {
+              "approve": "Goedkeuren",
+              "reject": "Weigeren (tot Home Assistant herstart)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "Het display wacht niet meer op goedkeuring (verbinding verbroken of al afgehandeld)."
+        }
+      }
+    },
+    "device_key": {
+      "title": "{display}: aanmelding zonder geldige sleutel",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Aanmelding voor {display} zonder geldige sleutel",
+            "description": "Een aanmelding gebruikte de ID van het bekende display “{display}”, maar toonde niet de bijbehorende sleutel. Het verbonden display (indien aanwezig) blijft verbonden.\n\n- Model: {model}\n- IP: {ip}\n- MAC: {mac}\n- HA-gebruiker: {user}\n- App: {app_version}\n\nDit gebeurt als de appgegevens zijn gewist of de app opnieuw is geïnstalleerd. Keur alleen goed als dit jouw display is: het krijgt een nieuwe sleutel en de oude wordt ongeldig.",
+            "menu_options": {
+              "approve": "Goedkeuren met nieuwe sleutel",
+              "reject": "Weigeren (tot Home Assistant herstart)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "De aanmelding wacht niet meer (verbinding verbroken of al afgehandeld)."
+        }
+      }
+    },
+    "adb_unauthorized": {
+      "title": "{display}: adb-toegang toestaan op het display",
+      "description": "HA Panel gebruikt eigen adb-toegang tot het display ({host}). Het display toont “USB-foutopsporing toestaan?”: vink **Altijd toestaan vanaf deze computer** aan en tik op **Toestaan**. Verschijnt er geen vraag: voer de actie **HA Panel: adb-toegang toestaan** uit – die vraagt het opnieuw."
+    },
+    "setup_standalone": {
+      "title": "{display}: HA Panel instellen",
+      "fix_flow": {
+        "step": {
+          "adb": {
+            "title": "adb inschakelen op {display}",
+            "description": "HA Panel installeert via adb over wifi (poort 5555), maar {display} ({ip}) reageert daar niet.\n\nZet adb eenmalig aan op het display:\n1. Instellingen › Algemeen › Over het apparaat: tik op de rijen Firmware (F) en Hardware (H) – X2 vanaf firmware 2.8.4: H F H H F F F F, oudere firmware en andere modellen: F H F F H F H H. De Shelly-ontwikkelaarsopties openen; tik onderaan op “Android-instellingen openen”.\n2. Ontwikkelaarsopties: zet USB-foutopsporing aan.\n3. Sluit een computer aan via USB, voer `adb devices` uit, bevestig op het display en daarna `adb tcpip 5555`.\n\nEen origineel Wall Display (alleen Shelly-app Stargate) heeft eerst de jailbreak nodig. Verzend om opnieuw te controleren."
+          },
+          "pair_failed": {
+            "title": "adb niet toegestaan op {display}",
+            "description": "HA Panel kon niet inloggen via adb ({state}). Vink op het display **Altijd toestaan vanaf deze computer** aan en tik op **Toestaan** wanneer “USB-foutopsporing toestaan?” verschijnt. Verzend om het opnieuw te proberen."
+          },
+          "dashboard": {
+            "title": "HA Panel instellen op {display}",
+            "description": "HA Panel wordt op het display ({ip}) geïnstalleerd: het wordt het startscherm, houdt netwerk-adb op poort 5555 aan en schakelt adb uit tijdens normaal gebruik. De integratie stelt toegang en sleutel in.",
+            "data": {
+              "dashboard": "Dashboard"
+            }
+          },
+          "done": {
+            "title": "Shelly-integratie voor {display}",
+            "description": "HA Panel is geïnstalleerd op {display}. Het display is nog ingesteld in de Shelly-integratie ({shelly}).\n\nUitschakelen voorkomt dubbele entiteiten. Zodra HA Panel verbindt, toont de reparatie “Overstap van Shelly afronden” de betrokken automatiseringen, scripts en helpers en kan deze de eerdere entiteits-ID's overnemen.",
+            "data": {
+              "disable_shelly": "Shelly-invoer uitschakelen"
+            }
+          }
+        },
+        "progress": {
+          "pair": "Verbinden met {display} via adb. Als het display vraagt “USB-foutopsporing toestaan?”, vink dan “Altijd toestaan” aan en tik op “Toestaan” (wacht maximaal 60 s).",
+          "install": "HA Panel wordt op {display} geïnstalleerd (APK overzetten, startscherm, rechten) – dit duurt maximaal twee minuten."
+        },
+        "abort": {
+          "missing": "Het display staat niet meer in de Shelly-integratie.",
+          "no_dashboard": "Er is geen dashboard met een eigen URL.",
+          "install_failed": "Installatie op {display} mislukt: {error}"
+        },
+        "error": {
+          "unreachable": "Poort 5555 is nog steeds niet bereikbaar."
+        }
+      }
+    },
+    "thermo_ble_missing": {
+      "title": "{display}: thermostaatsensor niet bereikbaar via Bluetooth",
+      "description": "Het display heeft al {minutes} minuten geen Bluetooth-meting van {sensor} ({mac}) ontvangen. Het regelt met de waarde van: {source}. Zonder verbinding met HA heeft het geen meetwaarde.\n\nControleer: sensor binnen bereik van het display? Batterij? Onversleuteld (BTHome zonder sleutel)? Deze melding verdwijnt zodra er weer metingen binnenkomen."
+    },
+    "thermo_sensor_area": {
+      "title": "{display}: thermostaatsensor staat in een andere ruimte",
+      "description": "De thermostaat van {display} ({display_area}) gebruikt {sensor}, maar de sensor is toegewezen aan ruimte {sensor_area}. Is hij verplaatst, kies dan een sensor uit {display_area} in de zijbalk “HA Panel”. Klopt de toewijzing, pas dan de ruimte van de sensor of het display aan; de melding verdwijnt dan."
+    },
+    "shelly_migrate": {
+      "title": "{display}: overstap van Shelly afronden",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Overstap van Shelly afronden: {display}",
+            "description": "Shelly-invoer: {shelly} ({state})\n\n**Koppeling Shelly → HA Panel**\n{map}\n\n**Gebruik van Shelly-entiteiten**\n{users}\n\n“Entiteits-ID's overnemen” hernoemt de Shelly-entiteiten met achtervoegsel `_shelly` en geeft de HA Panel-entiteiten hun eerdere ID's. Automatiseringen, scripts, helpers en dashboards blijven ongewijzigd werken.",
+            "data": {
+              "disable_shelly": "Shelly-invoer uitschakelen",
+              "take_ids": "Entiteits-ID's overnemen"
+            }
+          }
+        },
+        "abort": {
+          "missing": "Het display staat niet meer in de Shelly-integratie."
+        }
+      }
+    },
+    "stargate_active": {
+      "title": "{display} draait Shelly Stargate",
+      "description": "{display} is overgeschakeld naar de Shelly-app Stargate; HA Panel is uitgeschakeld op het display en het apparaat ervan in HA. Terugschakelen: zijbalk HA Panel › App › Overschakelen naar HA Panel.\n\nDeze automatiseringen, scripts en helpers gebruiken HA Panel-entiteiten zonder Shelly-tegenhanger en werken pas weer als je terugschakelt:\n{users}"
+    }
+  },
+  "exceptions": {
+    "request_unknown": {
+      "message": "Verzoek onbekend of verlopen"
+    },
+    "device_unknown": {
+      "message": "Onbekend display"
+    },
+    "device_offline": {
+      "message": "Display is niet verbonden"
+    },
+    "device_timeout": {
+      "message": "Display reageerde niet op tijd"
+    },
+    "device_error": {
+      "message": "Display meldde een fout: {error}"
+    },
+    "device_rejected": {
+      "message": "Het display is geweigerd"
+    },
+    "device_app_too_old": {
+      "message": "Nieuwe displays vereisen HA Panel 1.04 of nieuwer"
+    },
+    "install_no_apk": {
+      "message": "Geen app-bestand op {path}"
+    },
+    "install_failed": {
+      "message": "Installeren van de app mislukt: {error}"
+    },
+    "install_no_id": {
+      "message": "Kon de apparaat-ID van het display niet lezen"
+    },
+    "install_no_dashboard": {
+      "message": "Kies het dashboard dat het display moet tonen"
+    },
+    "install_no_url": {
+      "message": "Er is geen lokale URL van Home Assistant bekend"
+    },
+    "install_apk_mismatch": {
+      "message": "APK komt niet overeen met hapanel.json (sha256) – kopieer beide bestanden opnieuw"
+    },
+    "install_version_unknown": {
+      "message": "Versie {version} is niet beschikbaar (beschikbaar: {available})."
+    },
+    "fetch_no_source": {
+      "message": "Er is geen bron voor app-updates ingesteld in de HA Panel-opties."
+    },
+    "fetch_failed": {
+      "message": "Nieuwe versie niet beschikbaar: {error}"
+    },
+    "login_no_entry": {
+      "message": "HA Panel is niet ingesteld."
+    },
+    "install_adb_unauthorized": {
+      "message": "{display}: adb-toegang is nog niet toegestaan op het display ({host}) – bevestig de vraag op het display."
+    },
+    "install_adb_unreachable": {
+      "message": "{display}: adb niet bereikbaar ({host}, poort 5555)."
+    },
+    "adb_pair_failed": {
+      "message": "adb-toegang niet toegestaan: {state}"
+    },
+    "adb_switch_failed": {
+      "message": "Display heeft adb niet geschakeld"
+    },
+    "relay_failed": {
+      "message": "Relais kon niet worden geschakeld"
+    },
+    "adb_unreachable": {
+      "message": "adb op het display is niet bereikbaar (zet adb of netwerkfoutopsporing aan op het display)"
+    },
+    "restart_failed": {
+      "message": "Herstarten mislukt: {error}"
+    },
+    "thermostat_failed": {
+      "message": "Thermostaat heeft de wijziging niet geaccepteerd"
+    },
+    "invalid_schedule": {
+      "message": "Ongeldig schema: {error}"
+    }
+  },
+  "services": {
+    "install": {
+      "name": "HA Panel installeren",
+      "description": "Installeert of updatet HA Panel op een Shelly Wall Display via adb (IP-adres van het display) en stelt de aanmelding in (direct goedgekeurd).",
+      "fields": {
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "URL-pad van het dashboard dat het display toont (nodig voor een nieuw display)."
+        },
+        "update_only": {
+          "name": "Alleen updaten",
+          "description": "Alleen de app installeren; aanmelding, sleutel en instellingen behouden."
+        },
+        "host": {
+          "name": "IP-adres",
+          "description": "IP-adres van het display (adb over wifi op poort 5555 moet aan staan)."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Weergavenaam voor de aanmelding."
+        }
+      }
+    },
+    "fetch_update": {
+      "name": "App-update ophalen",
+      "description": "Haalt de nieuwste appversie op van de ingestelde bron (controlesom geverifieerd, vorige versie bewaard)."
+    },
+    "adb_pair": {
+      "name": "adb-toegang toestaan",
+      "description": "Verbindt met de eigen adb-sleutel en wacht maximaal 60 s op goedkeuring op het display (“USB-foutopsporing toestaan?” → Altijd toestaan).",
+      "fields": {
+        "device_id": {
+          "name": "Display",
+          "description": "HA Panel-apparaat"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HA Panel – opties",
+        "menu_options": {
+          "source": "Bron voor app-updates",
+          "add_display": "Display instellen"
+        }
+      },
+      "source": {
+        "title": "HA Panel – opties",
+        "description": "Bron voor nieuwe appversies: basis-URL die hapanel.json en hapanel.apk aanbiedt (bijv. {example_local}, later {example_github}). Leeg: plaats de bestanden handmatig in /config/hapanel/. Bètaversies: displays met updatekanaal “Bèta” krijgen ook pre-releases. Laat de bètabron leeg om automatisch GitHub-pre-releases te gebruiken als de bron GitHub is.",
+        "data": {
+          "apk_source": "Bron voor app-updates",
+          "apk_source_beta": "Bron voor bètaversies (optioneel)"
+        }
+      },
+      "add_display": {
+        "title": "Display instellen",
+        "description": "IP-adres van het Shelly Wall Display (suggesties: Wall Displays uit de Shelly-integratie).",
+        "data": {
+          "host": "IP-adres",
+          "name": "Naam (optioneel)"
+        }
+      },
+      "adb": {
+        "title": "adb inschakelen op {display}",
+        "description": "HA Panel installeert via adb over wifi (poort 5555), maar {display} ({ip}) reageert daar niet.\n\nZet adb eenmalig aan op het display:\n1. Instellingen › Algemeen › Over het apparaat: tik op de rijen Firmware (F) en Hardware (H) – X2 vanaf firmware 2.8.4: H F H H F F F F, oudere firmware en andere modellen: F H F F H F H H. De Shelly-ontwikkelaarsopties openen; tik onderaan op “Android-instellingen openen”.\n2. Ontwikkelaarsopties: zet USB-foutopsporing aan.\n3. Sluit een computer aan via USB, voer `adb devices` uit, bevestig op het display en daarna `adb tcpip 5555`.\n\nEen origineel Wall Display (alleen Shelly-app Stargate) heeft eerst de jailbreak nodig. Verzend om opnieuw te controleren."
+      },
+      "pair_failed": {
+        "title": "adb niet toegestaan op {display}",
+        "description": "HA Panel kon niet inloggen via adb ({state}). Vink op het display **Altijd toestaan vanaf deze computer** aan en tik op **Toestaan** wanneer “USB-foutopsporing toestaan?” verschijnt. Verzend om het opnieuw te proberen."
+      },
+      "dashboard": {
+        "title": "HA Panel instellen op {display}",
+        "description": "HA Panel wordt op het display ({ip}) geïnstalleerd: het wordt het startscherm, houdt netwerk-adb op poort 5555 aan en schakelt adb uit tijdens normaal gebruik. De integratie stelt toegang en sleutel in.",
+        "data": {
+          "dashboard": "Dashboard"
+        }
+      },
+      "done": {
+        "title": "Shelly-integratie voor {display}",
+        "description": "HA Panel is geïnstalleerd op {display}. Het display is nog ingesteld in de Shelly-integratie ({shelly}).\n\nUitschakelen voorkomt dubbele entiteiten. Zodra HA Panel verbindt, toont de reparatie “Overstap van Shelly afronden” de betrokken automatiseringen, scripts en helpers en kan deze de eerdere entiteits-ID's overnemen.",
+        "data": {
+          "disable_shelly": "Shelly-invoer uitschakelen"
+        }
+      }
+    },
+    "progress": {
+      "pair": "Verbinden met {display} via adb. Als het display vraagt “USB-foutopsporing toestaan?”, vink dan “Altijd toestaan” aan en tik op “Toestaan” (wacht maximaal 60 s).",
+      "install": "HA Panel wordt op {display} geïnstalleerd (APK overzetten, startscherm, rechten) – dit duurt maximaal twee minuten."
+    },
+    "abort": {
+      "missing": "Het display staat niet meer in de Shelly-integratie.",
+      "no_dashboard": "Er is geen dashboard met een eigen URL.",
+      "install_failed": "Installatie op {display} mislukt: {error}"
+    },
+    "error": {
+      "unreachable": "Poort 5555 is nog steeds niet bereikbaar.",
+      "invalid_host": "Geen geldig IP-adres."
+    }
+  }
+}
