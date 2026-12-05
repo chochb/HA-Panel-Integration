@@ -445,6 +445,8 @@ class StrategyEngine:
             shim = f.read()
         with open(os.path.join(HERE, "hass.js"), encoding="utf-8") as f:
             hass_js = f.read()
+        with open(os.path.join(HERE, "cards.js"), encoding="utf-8") as f:
+            hass_js += "\n" + f.read()
         script_files: dict[str, str] = {}
         for url, text in scripts:
             script_files[url] = text
@@ -481,7 +483,7 @@ class StrategyEngine:
                     "__req.e(%s).then(function(){var m=__req(%s);"
                     "var f=Object.keys(m).map(function(k){return m[k];}).find(function(fn){return typeof fn==='function'&&/views=await Promise\\.all/.test(fn.toString());});"
                     "if(!f) throw new Error('expand function not found');"
-                    "return f(%s, __hass);}).then(function(x){__res=JSON.stringify(x);},function(e){__err=String(e&&e.stack||e);});"
+                    "return f(%s, __hass);}).then(function(x){__res=JSON.stringify(__hpEnrich(x));},function(e){__err=String(e&&e.stack||e);});"
                     % (fe.gs_chunk, fe.gs_module, json.dumps(raw))
                 )
                 while True:
