@@ -739,6 +739,9 @@ class HaPanelPanel extends HTMLElement {
       options.map(([v, l]) => this._el("option", { value: v, selected: v === value }, l)));
   }
 
+  // ab 0.63.0b2: Unteroption einer Zeile (eingerückt mit Linie); null bleibt null
+  _sub(el) { el?.classList.add("sub"); return el; }
+
   // ab 0.63.0b2: Mehrfachauswahl (Aufklappliste mit Häkchen, mind. ein Eintrag); offen/zu bleibt beim Neuzeichnen
   _multi(key, values, options, onchange) {
     const open = this._multiOpen || (this._multiOpen = new Set());
@@ -1200,14 +1203,15 @@ class HaPanelPanel extends HTMLElement {
     const timing = this._box(this._t("Zeitablauf"), this._t("Ohne Berührung: erst Bildschirmschoner (falls an), dann Bildschirm aus (falls „Automatisch ausschalten“ an)."), [
       this._effect(this._fxTiming(d)),
       this._row(this._t("Bildschirmschoner"), { help: this._t("Inhalt des Schoners unter „Schoner“") }, this._toggle(!!sv.enabled, (x) => saveSaver({ enabled: x }))),
-      sv.enabled ? this._row(this._t("Zeit bis Schoner"), { help: this._t("Zeit ohne Berührung bis zum Schoner") },
-        this._num(sv.after, { min: 5, max: 3600, step: 5, unit: "s" }, (x) => saveSaver({ after: x }))) : null,
+      sv.enabled ? this._sub(this._row(this._t("Zeit bis Schoner"), { help: this._t("Zeit ohne Berührung bis zum Schoner") },
+        this._num(sv.after, { min: 5, max: 3600, step: 5, unit: "s" }, (x) => saveSaver({ after: x })))) : null,
       this._r(d, "auto_off"),
-      autoOff === false ? null : this._r(d, "screen_saver_delay")]);
+      autoOff === false ? null : this._sub(this._r(d, "screen_saver_delay"))]);
     const wake = this._box(this._t("Aufwecken"), this._t("Was den Bildschirm aus dem dunklen Zustand oder dem Schoner holt"), [
       this._effect(this._fxWake(d)), this._r(d, "wake_on_touch"), this._r(d, "proximity_action"), this._r(d, "notification_action")]);
-    const light = this._box(this._t("Helligkeit"), null, [this._effect(this._fxLight(d)), this._r(d, "auto_brightness")],
-      ["screen-light", autoBr === false ? [] : [this._r(d, "lux_dark"), this._r(d, "lux_bright")]]);
+    // ab 0.63.0b2: abhängige Werte eingerückt direkt unter ihrem Schalter (statt unter „Erweitert“)
+    const light = this._box(this._t("Helligkeit"), null, [this._effect(this._fxLight(d)), this._r(d, "auto_brightness"),
+      ...(autoBr === false ? [] : [this._sub(this._r(d, "lux_dark")), this._sub(this._r(d, "lux_bright"))])]);
     return [[timing, wake], [light]];
   }
 
@@ -1523,8 +1527,8 @@ class HaPanelPanel extends HTMLElement {
     temps.content.append(this._row(this._t("Außerhalb der Zeitplan-Blöcke"), null, this._select(t.default, this._labels.PRESETS, (v) => set("default", v))));
     const sched = this._card(this._t("Zeitplan"), null);
     const sc = sched.content;
-    sc.append(this._row(this._t("Quelle"), null,
-      this._select(t.schedule_source, [["own", this._t("In HA Panel pflegen")], ["helper", this._t("Zeitplan-Helfer (nur lesen)")]], (v) => set("schedule_source", v))));
+    // ab 0.63.0b2: Hauptwahl der Karte als Segmentauswahl, darunter nur die Optionen der gewählten Quelle
+    sc.append(this._seg(t.schedule_source, [["own", this._t("In HA Panel pflegen")], ["helper", this._t("Zeitplan-Helfer (nur lesen)")]], (v) => set("schedule_source", v)));
     if (t.schedule_source === "helper") {
       sc.append(this._row(this._t("Zeitplan-Helfer"), this._t("Blöcke des Helfers mit Zusatzdaten „preset: comfort|eco|sleep“ (ohne Angabe: Komfort). Bearbeiten im Helfer; am Display nur Anzeige."),
         this._select(t.helper, [["", this._t("– bitte wählen –")], ...this._data.helpers.map((h) => [h.entity_id, h.name])], (v) => set("helper", v))));

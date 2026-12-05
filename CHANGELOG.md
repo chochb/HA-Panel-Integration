@@ -9,6 +9,9 @@ Needs app 2.30b3.
 - Photo change triggers combine freely: after a time, on a time-of-day change (Weather, Theme) and on a weather
   change (Weather). With Theme, "on time-of-day change" also picks photos that match morning, day, evening or night.
 - Existing "on weather or time-of-day change" becomes both triggers without timer; "no change" becomes no trigger.
+- Sidebar layout rule: a card's main choice is a segmented control at the top, below it only the options of that
+  choice; dependent values sit indented directly under their switch. Applied to Screensaver, Photos, Thermostat ›
+  Schedule (source), Screen › Timing and Brightness (light thresholds no longer under Advanced).
 
 ## 0.63.0b1 (beta)
 
