@@ -1,7 +1,7 @@
 # Sonoff NSPanel Pro (experimental)
 
 > **Beta, not yet tested on a real unit.** The device profile is built from public reports of other projects.
-> If you own an NSPanel Pro, please test it and send a hardware report – see [Call for testers](https://github.com/chochb/HA-Panel/issues?q=label%3Ansp-testing).
+> If you own an NSPanel Pro, please test it and send a hardware report – see [Call for testers](https://github.com/chochb/HA-Panel/issues/15).
 
 ## What is supported
 
