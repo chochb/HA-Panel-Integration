@@ -71,10 +71,50 @@
     });
     return out;
   }
+  // area card: entities of the area HA looks at (controls per domain / cover device class, sensors, alerts)
+  function areaEntities(areaId) {
+    var ents = __hass.entities || {}, devs = __hass.devices || {};
+    return Object.keys(__hass.states).filter(function (id) {
+      var e = ents[id];
+      if (!e || e.hidden || e.entity_category) return false;
+      var a = e.area_id || (e.device_id && devs[e.device_id] && devs[e.device_id].area_id);
+      return a === areaId;
+    });
+  }
+  function dc(id) { return ((__hass.states[id] || {}).attributes || {}).device_class; }
+  var AREA_DOMAINS = ['light', 'fan', 'switch', 'cover-shutter', 'cover-blind', 'cover-curtain', 'cover-shade', 'cover-awning',
+    'cover-garage', 'cover-gate', 'cover-door', 'cover-window', 'cover-damper'];
+  function area(card) {
+    if (!card.area) return null;
+    var ids = areaEntities(card.area), out = {}, controls = {};
+    function member(ctl) {
+      return ids.filter(function (id) {
+        var d = id.split('.')[0];
+        return ctl.indexOf('cover-') === 0 ? d === 'cover' && dc(id) === ctl.slice(6) : d === ctl;
+      });
+    }
+    (card.features || []).forEach(function (f) {
+      if (f.type !== 'area-controls') return;
+      (Array.isArray(f.controls) ? f.controls : AREA_DOMAINS).forEach(function (c) {
+        if (typeof c === 'string' && (AREA_DOMAINS.indexOf(c) >= 0 || c.indexOf('cover-') === 0)) controls[c] = member(c);
+      });
+    });
+    var used = {};
+    Object.keys(controls).forEach(function (k) { controls[k].forEach(function (id) { used[id] = 1; }); });
+    ids.forEach(function (id) {
+      var d = id.split('.')[0], c = dc(id);
+      if ((d === 'sensor' && (card.sensor_classes || []).indexOf(c) >= 0) || d === 'climate' || d === 'humidifier' ||
+          (d === 'binary_sensor' && (card.alert_classes || []).indexOf(c) >= 0)) used[id] = 1;
+    });
+    out.entities = Object.keys(used);
+    out.controls = controls;
+    return out;
+  }
   var PLAIN = {
     'home-summary': function (card) {
       return card.summary === 'maintenance' ? { entities: maintenance() } : null;
     },
+    'area': area,
   };
 
   function enrich(card) {
