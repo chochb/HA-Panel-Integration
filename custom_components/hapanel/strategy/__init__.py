@@ -165,10 +165,10 @@ class _Bridge:
         self.hass = hass
         self._futs: dict[int, asyncio.Future] = {}
         self._id = 0
-        import inspect  # noqa: PLC0415
-
-        # HA 2026.12 added a required `remote` (client address, for logs); older versions do not know it
-        kw = {"remote": "hapanel"} if "remote" in inspect.signature(websocket_api.ActiveConnection).parameters else {}
+        # HA 2026.12 added a required `remote` (client address, for logs); older versions do not know it.
+        # Argument names from the code object: inspect.signature would evaluate annotations (TYPE_CHECKING-only names).
+        code = websocket_api.ActiveConnection.__init__.__code__
+        kw = {"remote": "hapanel"} if "remote" in code.co_varnames[: code.co_argcount + code.co_kwonlyargcount] else {}
         self.conn = websocket_api.ActiveConnection(_LOGGER, hass, self._send, user, refresh_token, **kw)
 
     @callback
