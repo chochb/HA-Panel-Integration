@@ -61,6 +61,47 @@
   };
 
   // built-in cards whose entity list HA computes at render time from all states (not part of the subscribed config)
+
+  // Grafit (dnlbbrg/grafit-cards): every card renders its regions as HTML from its own model. The card code runs here, the app
+  // draws the regions natively and re-reads them when the integration pushes new ones (state changes of the watched entities).
+  // Per key the tap is recorded (service call, confirm, navigation, sheet), so the app acts like the card without running it.
+  var gSeq = 0;
+  function grafitTap(el, id) {
+    var rec = { call: null, confirm: null, nav: null, sheet: false };
+    var keep = { call: el.call, arm: el.arm, armed: el.armed, open: el.open, nav: el.actions.nav, disp: el.dispatchEvent };
+    var conf = null;
+    el.call = function (domain, service, data) { rec.call = { domain: domain, service: service, data: data || {} }; return Promise.resolve(); };
+    el.arm = function (kid, t) { conf = t; };
+    el.armed = function () { return null; };
+    el.open = function () { rec.sheet = true; };
+    el.actions = Object.assign(Object.create(Object.getPrototypeOf(el.actions)), el.actions, { nav: function (p) { rec.nav = p; } });
+    el.dispatchEvent = function (e) { if (e && e.type === 'hass-more-info') rec.sheet = true; return true; };
+    try {
+      el.actions.key.call(el, id);
+      if (conf) {
+        rec.confirm = el.t('key.confirm_again', { action: el.t(conf) });
+        el.armed = function () { return conf; };
+        el.actions.key.call(el, id);
+      }
+    } catch (e) { rec.err = String(e && e.message || e); }
+    el.call = keep.call; el.arm = keep.arm; el.armed = keep.armed; el.open = keep.open; el.dispatchEvent = keep.disp;
+    delete el.actions;
+    return rec;
+  }
+  function grafit(el, card) {
+    el._hass = __hass;
+    var ctx = el.ctx, out = { grafit: String(card.type).slice(7), key: 'g' + (gSeq++), live: true };
+    out.shell = el.shell(ctx);
+    out.regions = el.regions(ctx);
+    try { out.watch = Array.from(el.watch(ctx) || []); } catch (e) { out.watch = []; }
+    var taps = {}, html = Object.keys(out.regions).map(function (k) { return out.regions[k] || ''; }).join('');
+    var re = /data-a="key" data-p="([^"]+)"/g, m;
+    while ((m = re.exec(html))) if (!taps[m[1]]) taps[m[1]] = grafitTap(el, m[1]);
+    out.taps = taps;
+    return out;
+  }
+  ['grafit-room', 'grafit-card', 'grafit-glance', 'grafit-media', 'grafit-key'].forEach(function (t) { HANDLERS[t] = grafit; });
+
   function maintenance() {
     var out = [];
     var ents = __hass.entities || {};
@@ -128,7 +169,7 @@
     if (h) {
       try {
         var el = make(t, card);
-        if (el) card.hp = h(el);
+        if (el) card.hp = h(el, card);
       } catch (e) {
         console.warn('hp card ' + t + ': ' + (e && e.message || e));
       }
@@ -139,6 +180,7 @@
   }
 
   globalThis.__hpEnrich = function (config) {
+    gSeq = 0;
     try { (config.views || []).forEach(enrich); } catch (e) { console.warn('hp enrich: ' + e); }
     return config;
   };
