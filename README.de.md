@@ -329,6 +329,10 @@ Karten-Unterstützung steckt in der App, siehe [CONTRIBUTING](https://github.com
 und [Wiki › Contributing cards](docs/wiki/Contributing-Cards.md). Tests der Integration: `pytest`
 (Analyzer-Tests ohne Home Assistant; der Rest braucht `pytest-homeassistant-custom-component`).
 
+Übersetzungen: Seitenleiste in `custom_components/hapanel/frontend/i18n/<code>.json` (eine Datei je Sprache,
+`{"deutscher Text": "Übersetzung"}`), neue Sprache zusätzlich in `LANGUAGES` in `hapanel-i18n.js` eintragen; App in
+`values-<code>/settings.xml` und `strings.xml` im HA-Panel-Repository. Fehlende Einträge fallen auf Englisch zurück.
+
 ## Unterstützen
 
 Wenn dir HA Panel hilft, kannst du die Entwicklung über [GitHub Sponsors](https://github.com/sponsors/chochb) unterstützen.

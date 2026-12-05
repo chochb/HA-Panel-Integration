@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.62.0b2 (beta)
+
+- Sidebar settings in English, French or German: new **Language** selector (Automatic follows the Home Assistant
+  profile, fallback English), saved per browser and HA user. Contributed by @jf2020 (PR #12); translations were
+  generated with AI and are open for corrections.
+- One translation file per language (`custom_components/hapanel/frontend/i18n/<code>.json`), loaded on demand. New
+  languages can be added with a single file, see README › Settings language.
+
 ## 0.62.0b1 (beta)
 
 - Same as 0.61.0b10. New version number because HACS sorted 0.61.0b10 below 0.61.0b9.

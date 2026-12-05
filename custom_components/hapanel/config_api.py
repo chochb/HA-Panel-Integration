@@ -41,7 +41,10 @@ def async_register(hass: HomeAssistant) -> None:
 
 
 def _hash() -> str:
-    return hashlib.sha1((Path(__file__).parent / "frontend" / PANEL_JS).read_bytes()).hexdigest()[:10]
+    # Panel, Übersetzungsmodul und eine Datei je Sprache (frontend/i18n/*.json) bestimmen die Version im Abruf-URL
+    frontend_dir = Path(__file__).parent / "frontend"
+    files = [frontend_dir / PANEL_JS, frontend_dir / "hapanel-i18n.js", *sorted((frontend_dir / "i18n").glob("*.json"))]
+    return hashlib.sha1(b"".join(f.read_bytes() for f in files)).hexdigest()[:10]
 
 
 async def async_register_panel(hass: HomeAssistant) -> None:
