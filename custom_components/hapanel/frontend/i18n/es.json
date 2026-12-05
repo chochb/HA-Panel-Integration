@@ -577,6 +577,7 @@
   "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Disparadores de una nueva imagen, combinables libremente. Sin disparador se queda la primera imagen.",
   "Bei Tageszeitwechsel": "Al cambiar la hora del día",
   "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Las fotos coinciden con la hora del día (mañana, día, tarde, noche) y cambian con ella",
+  "Fotos passen zur Tageszeit: Unterordner oder Dateinamen mit Morgen, Tag, Abend oder Nacht (auch Sonnenaufgang, Sonnenuntergang). Fotos ohne solches Wort kommen, wenn nichts Passendes da ist.": "Las fotos coinciden con la hora del día: subcarpetas o nombres de archivo con mañana, día, tarde o noche (también amanecer, atardecer). Las fotos sin esa palabra se muestran si nada coincide.",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nueva imagen por la mañana, de día, por la tarde y de noche (según el sol)",
   "Bei Wetterwechsel": "Al cambiar el tiempo",
   "Hintergrund": "Fondo",

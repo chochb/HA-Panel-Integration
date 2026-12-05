@@ -88,6 +88,9 @@ def test_photo_source_migration():
     assert cfg["photos"] == "https://a/b.jpg" and cfg["photo_entities"] == ["camera.a"]
     assert cfg["entity_layout"] == "grid" and cfg["entity_refresh"] == 2 and cfg["photo_fit"] == "contain" and cfg["motif_topics"] == ["sea", "city"]
     assert saver.normalize({"photo_source": "x", "motif_topics": ["y"]})["motif_topics"] == ["nature"]
+    # ab 1.1.0b2: Tageszeit auch bei eigenen Fotos (Ordner-/Dateiname), nicht bei Bildentitäten
+    assert saver.normalize({"photo_source": "own", "change_phase": True})["change_phase"] is True
+    assert saver.normalize({"photo_source": "entities", "change_phase": True})["change_phase"] is False
 
 
 def test_pixabay_topic_filter():

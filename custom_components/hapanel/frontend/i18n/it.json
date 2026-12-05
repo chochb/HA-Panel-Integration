@@ -577,6 +577,7 @@
   "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Attivatori per una nuova immagine, combinabili liberamente. Senza attivatore resta la prima immagine.",
   "Bei Tageszeitwechsel": "Al cambio del momento della giornata",
   "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Le foto corrispondono al momento della giornata (mattina, giorno, sera, notte) e cambiano con esso",
+  "Fotos passen zur Tageszeit: Unterordner oder Dateinamen mit Morgen, Tag, Abend oder Nacht (auch Sonnenaufgang, Sonnenuntergang). Fotos ohne solches Wort kommen, wenn nichts Passendes da ist.": "Le foto corrispondono al momento della giornata: sottocartelle o nomi di file con mattina, giorno, sera o notte (anche alba, tramonto). Le foto senza tale parola compaiono se nulla corrisponde.",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nuova immagine a mattina, giorno, sera e notte (secondo il sole)",
   "Bei Wetterwechsel": "Al cambio del meteo",
   "Hintergrund": "Sfondo",

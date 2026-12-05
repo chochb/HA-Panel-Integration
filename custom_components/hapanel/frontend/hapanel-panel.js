@@ -1953,8 +1953,11 @@ class HaPanelPanel extends HTMLElement {
         const timer = v.change_timer !== false;
         rows.push(sub(this._row(this._t("Nach Zeit"), null, this._toggle(timer, (on) => save({ change_timer: on })))));
         if (timer) { const r = interval(); r.classList.add("sub2"); rows.push(r); }
-        if (src === "weather" || src === "motif") rows.push(sub(this._row(this._t("Bei Tageszeitwechsel"),
-          { help: src === "motif" ? this._t("Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr") : this._t("Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)") },
+        // ab 1.1.0b2: auch eigene Fotos – Tageszeit aus Ordner- oder Dateinamen (App 2.32b2, PhotoPhase)
+        const phaseHelp = { motif: this._t("Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr"),
+          own: this._t("Fotos passen zur Tageszeit: Unterordner oder Dateinamen mit Morgen, Tag, Abend oder Nacht (auch Sonnenaufgang, Sonnenuntergang). Fotos ohne solches Wort kommen, wenn nichts Passendes da ist.") };
+        rows.push(sub(this._row(this._t("Bei Tageszeitwechsel"),
+          { help: phaseHelp[src] || this._t("Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)") },
           this._toggle(!!v.change_phase, (on) => save({ change_phase: on })))));
         if (src === "weather") rows.push(sub(this._row(this._t("Bei Wetterwechsel"), null, this._toggle(!!v.change_weather, (on) => save({ change_weather: on })))));
       };

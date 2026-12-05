@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.1.0b2 (beta)
+
+- Screensaver › Own photos: the trigger *On time-of-day change* is now offered here too. Photos then match the time
+  of day at your location (sun elevation): subfolders or file names with morning, day, evening or night (needs app
+  2.32b2). See the wiki page *Screensaver*.
+
 ## 1.1.0b1 (beta)
 
 - Experimental support for the Sonoff NSPanel Pro 86 (Gen1, needs app 2.32b1). Not yet tested on a real unit –

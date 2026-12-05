@@ -577,6 +577,7 @@
   "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Déclencheurs d’une nouvelle image, combinables à volonté. Sans déclencheur, la première image reste.",
   "Bei Tageszeitwechsel": "Au changement de moment de la journée",
   "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Les photos correspondent au moment de la journée (matin, jour, soir, nuit) et changent avec lui",
+  "Fotos passen zur Tageszeit: Unterordner oder Dateinamen mit Morgen, Tag, Abend oder Nacht (auch Sonnenaufgang, Sonnenuntergang). Fotos ohne solches Wort kommen, wenn nichts Passendes da ist.": "Les photos correspondent au moment de la journée : sous-dossiers ou noms de fichiers avec matin, jour, soir ou nuit (aussi aube, coucher de soleil). Les photos sans un tel mot s'affichent si rien ne correspond.",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nouvelle image le matin, le jour, le soir et la nuit (selon le soleil)",
   "Bei Wetterwechsel": "Au changement de météo",
   "Hintergrund": "Arrière-plan",

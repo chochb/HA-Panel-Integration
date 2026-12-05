@@ -577,6 +577,7 @@
   "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Triggers voor een nieuwe afbeelding, vrij te combineren. Zonder trigger blijft de eerste afbeelding staan.",
   "Bei Tageszeitwechsel": "Bij wisseling van tijdstip",
   "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Foto's passen bij het tijdstip (ochtend, dag, avond, nacht) en wisselen mee",
+  "Fotos passen zur Tageszeit: Unterordner oder Dateinamen mit Morgen, Tag, Abend oder Nacht (auch Sonnenaufgang, Sonnenuntergang). Fotos ohne solches Wort kommen, wenn nichts Passendes da ist.": "Foto's passen bij het tijdstip: submappen of bestandsnamen met ochtend, dag, avond of nacht (ook zonsopgang, zonsondergang). Foto's zonder zo'n woord verschijnen als niets past.",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nieuwe afbeelding bij ochtend, dag, avond en nacht (volgens zonnestand)",
   "Bei Wetterwechsel": "Bij weerswisseling",
   "Hintergrund": "Achtergrond",

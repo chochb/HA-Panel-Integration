@@ -42,7 +42,7 @@ DEFAULTS: dict[str, Any] = {
     "weather_fx": True,           # ab 0.63.0: bewegtes Wetter über dem Foto (ersetzt weather_style; „animated“ entfällt)
     # ab 0.63.0b2: Bildwechsel-Auslöser, kombinierbar (ersetzt photo_change interval|weather|off)
     "change_timer": True,         # nach photo_interval Sekunden
-    "change_phase": False,        # bei Tageszeitwechsel (Morgen/Tag/Abend/Nacht); bei Motiv passen die Fotos dann zur Tageszeit
+    "change_phase": False,        # bei Tageszeitwechsel (Morgen/Tag/Abend/Nacht); bei Motiv und eigenen Fotos (ab 1.1.0b2, Ordner-/Dateiname) passen die Fotos dann zur Tageszeit
     "change_weather": False,      # bei Wetterwechsel (nur Quelle weather)
     "photo_transition": "fade",   # ab 0.58.0b5: fade | kenburns (überblenden + langsamer Zoom) | cut
     "weather_source": "repo",     # ab 0.61.0b5: repo (HA-Panel-Fotos) | pixabay (Schlüssel in der Integration)
@@ -173,7 +173,7 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["media_cover"] = bool(cfg.get("media_cover", True))
     out["weather_fx"] = bool(cfg.get("weather_fx", True))
     out["change_timer"] = bool(cfg.get("change_timer", True))
-    out["change_phase"] = bool(cfg.get("change_phase")) and out["photo_source"] in ("weather", "motif")
+    out["change_phase"] = bool(cfg.get("change_phase")) and out["photo_source"] in ("weather", "motif", "own")
     out["change_weather"] = bool(cfg.get("change_weather")) and out["photo_source"] == "weather"
     out["weather_source"] = "pixabay" if cfg.get("weather_source") in ("pixabay", "pexels") else "repo"
     pm = cfg.get("photo_motifs")

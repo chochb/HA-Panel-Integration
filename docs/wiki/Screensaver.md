@@ -34,6 +34,13 @@ night, day photos tinted at twilight. HA-Panel photos are CC0 / public domain an
 ([credits](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Pixabay photos are searched and served
 by Home Assistant (the key never leaves HA); **Doesn't fit** hides the current Pixabay photo for good.
 
+**Own photos by time of day** (from 1.1.0b2 / app 2.32b2): with the trigger *On time-of-day change*, the
+screensaver shows only photos whose subfolder or file name contains a time-of-day word, e.g. a media folder
+`Screensaver` with subfolders `Morning`, `Day`, `Evening`, `Night` (also German *Morgen/Tag/Abend/Nacht*,
+*sunrise/sunset* and the other panel languages), or file names like `lake_evening.jpg`. Photos without such a word are
+used when nothing matches the current time of day; at dawn and dusk without matching photos, day photos are used.
+Only one subfolder level below an added folder is read.
+
 Changes in 0.63.0: "Random photos (Internet)" (picsum.photos) became **Theme**, the drawn **Animated** weather style
 was removed (now photos with moving weather). Existing settings are migrated automatically.
 
@@ -41,6 +48,6 @@ was removed (now photos with moving weather). Existing settings are migrated aut
 
 | Setting | Options |
 |---|---|
-| Photo change | triggers, combine freely: after a time, on a time-of-day change (Weather, Theme: photos then match morning, day, evening or night), on a weather change (Weather); none = first image stays. Image entities: *Change after* plus refresh interval |
+| Photo change | triggers, combine freely: after a time, on a time-of-day change (Weather, Theme, Own: photos then match morning, day, evening or night), on a weather change (Weather); none = first image stays. Image entities: *Change after* plus refresh interval |
 | Transition | fade, fade with slow zoom (Ken Burns), cut |
 | Transition duration | 200–5000 ms (not for *cut*) |
