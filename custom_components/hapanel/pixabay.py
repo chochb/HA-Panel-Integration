@@ -171,8 +171,8 @@ def fits(tags: str, condition: str, phase: str, motif: str = "landscape") -> boo
     return not has(NIGHT_WORDS)
 
 
-def fits_topic(tags: str, topic: str) -> bool:
-    """Passt ein Treffer zum Thema? Gleiche Sperrliste wie bei den Wetterfotos, Gebäude nur bei „Stadt“."""
+def fits_topic(tags: str, topic: str, phase: str | None = None) -> bool:
+    """Passt ein Treffer zum Thema (und ab 0.63.0b2 zur Tageszeit)? Sperrliste wie bei den Wetterfotos, Gebäude nur bei „Stadt“."""
     tl = [t.strip().lower() for t in tags.split(",") if t.strip()]
     words = set(tl) | {w for t in tl for w in t.split()}
 
@@ -181,25 +181,33 @@ def fits_topic(tags: str, topic: str) -> bool:
 
     if has(BAN) or (topic != "city" and has(BUILDINGS)):
         return False
-    return has(TOPIC_WORDS.get(topic, TOPIC_WORDS["nature"]))
+    if not has(TOPIC_WORDS.get(topic, TOPIC_WORDS["nature"])):
+        return False
+    if phase in PHASE_WORDS:
+        return has(PHASE_WORDS[phase])
+    if phase == "day":
+        return not has(NIGHT_WORDS)
+    return True
 
 
-async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str = "landscape") -> list[dict[str, str]]:
+async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str = "landscape", phase: str | None = None) -> list[dict[str, str]]:
     """ab 0.63.0: Fotos zu einem Thema (Quelle „Motiv“), 24 h zwischengespeichert, Sperrliste wie bei den Wetterfotos."""
     key = api_key(hass)
     if not key:
         raise PixabayError("no_key")
     topic = topic if topic in TOPIC_Q else "nature"
     orient = "vertical" if orientation == "portrait" else "horizontal"
-    ck = f"topic|{topic}|{orient}"
+    phase = phase if phase in ("day", "dawn", "dusk", "night") else None
+    ck = f"topic|{topic}|{orient}|{phase}"
+    q = TOPIC_Q[topic] + (f" {PHASE[phase]}" if phase in PHASE else "")
     hit = _cache.get(ck)
     if hit and time.time() - hit[0] < TTL:
         return hit[1]
     session = async_get_clientsession(hass)
     banned = await _banned(hass)
     out: list[dict[str, str]] = []
-    for page in (1, 2):
-        params = {"key": key, "q": TOPIC_Q[topic], "image_type": "photo", "orientation": orient, "safesearch": "true",
+    for page in (1, 2, 3):
+        params = {"key": key, "q": q, "image_type": "photo", "orientation": orient, "safesearch": "true",
                   "per_page": "100", "min_width": "1280", "page": str(page), "order": "popular"}
         try:
             async with session.get(API, params=params, timeout=15, headers={"User-Agent": "HA-Panel"}) as resp:
@@ -218,7 +226,7 @@ async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str =
         hits = data.get("hits") or []
         for h in hits:
             pid, src = str(h.get("id") or ""), h.get("largeImageURL") or h.get("webformatURL")
-            if pid.isdigit() and pid not in banned and src and fits_topic(str(h.get("tags") or ""), topic):
+            if pid.isdigit() and pid not in banned and src and fits_topic(str(h.get("tags") or ""), topic, phase):
                 _src[pid] = src
                 out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
         if len(out) >= 40 or len(hits) < 100:

@@ -188,7 +188,6 @@
   "Helligkeit folgt dem Lichtsensor.": "La luminosité suit le capteur de lumière.",
   "eine Dashboard-Seite": "une vue du tableau de bord",
   "ohne Wechsel": "sans changement",
-  "Wechsel bei Wetter oder Tageszeit": "changement selon la météo ou le moment de la journée",
   "Wechsel alle {0}": "changement toutes les {0}",
   ", aber noch keine Quelle gewählt": ", mais aucune source n’est encore choisie",
   "wie im Dashboard": "comme le tableau de bord",
@@ -320,10 +319,7 @@
   "Medienordner …": "Dossier multimédia…",
   "Bild-URL": "URL d’image",
   "Bildwechsel": "Changement d’image",
-  "Nach Zeit, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)": "Changer selon un délai, selon la météo ou le moment de la journée (images météo), ou jamais (conserver la première image)",
   "Nach Zeit": "Selon un délai",
-  "Bei Wetter- oder Tageszeitwechsel": "Lors d’un changement de météo ou de moment de la journée",
-  "Kein Wechsel": "Sans changement",
   "Wechsel nach": "Changer après",
   "Übergang": "Transition",
   "Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt": "Fondu, fondu avec zoom lent (Ken Burns) ou coupe directe",
@@ -575,5 +571,12 @@
   "Bildausschnitt": "Cadrage",
   "Füllen: Bild füllt die Fläche, Ränder werden abgeschnitten. Ganz zeigen: ganzes Bild, ggf. mit Rand.": "Remplir : l’image remplit la surface, les bords sont rognés. Entière : toute l’image, avec bordures si nécessaire.",
   "Füllen": "Remplir",
-  "Ganz zeigen": "Entière"
+  "Ganz zeigen": "Entière",
+  "Tageszeit": "moment de la journée",
+  "Wechsel bei {0}": "changement selon {0}",
+  "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Déclencheurs d’une nouvelle image, combinables à volonté. Sans déclencheur, la première image reste.",
+  "Bei Tageszeitwechsel": "Au changement de moment de la journée",
+  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Les photos correspondent au moment de la journée (matin, jour, soir, nuit) et changent avec lui",
+  "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nouvelle image le matin, le jour, le soir et la nuit (selon le soleil)",
+  "Bei Wetterwechsel": "Au changement de météo"
 }

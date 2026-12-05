@@ -188,7 +188,6 @@
   "Helligkeit folgt dem Lichtsensor.": "Jasność podąża za czujnikiem światła.",
   "eine Dashboard-Seite": "widok dashboardu",
   "ohne Wechsel": "bez zmiany",
-  "Wechsel bei Wetter oder Tageszeit": "zmiana zależnie od pogody lub pory dnia",
   "Wechsel alle {0}": "zmiana co {0}",
   ", aber noch keine Quelle gewählt": ", ale nie wybrano jeszcze źródła",
   "wie im Dashboard": "jak dashboard",
@@ -320,10 +319,7 @@
   "Medienordner …": "Folder multimediów…",
   "Bild-URL": "URL obrazu",
   "Bildwechsel": "Zmiana obrazu",
-  "Nach Zeit, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)": "Zmieniaj według czasu, tylko przy zmianie pogody/pory dnia (obrazy pogody) lub wcale (pozostaje pierwszy obraz)",
   "Nach Zeit": "Według czasu",
-  "Bei Wetter- oder Tageszeitwechsel": "Przy zmianie pogody lub pory dnia",
-  "Kein Wechsel": "Bez zmiany",
   "Wechsel nach": "Zmiana po",
   "Übergang": "Przejście",
   "Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt": "Przenikanie, przenikanie z powolnym zbliżeniem (Ken Burns) lub cięcie",
@@ -575,5 +571,12 @@
   "Bildausschnitt": "Dopasowanie obrazu",
   "Füllen: Bild füllt die Fläche, Ränder werden abgeschnitten. Ganz zeigen: ganzes Bild, ggf. mit Rand.": "Wypełnij: obraz wypełnia obszar, krawędzie są przycinane. Cały: cały obraz, w razie potrzeby z ramką.",
   "Füllen": "Wypełnij",
-  "Ganz zeigen": "Cały"
+  "Ganz zeigen": "Cały",
+  "Tageszeit": "pora dnia",
+  "Wechsel bei {0}": "zmiana przy: {0}",
+  "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Wyzwalacze nowego obrazu, dowolnie łączone. Bez wyzwalacza zostaje pierwszy obraz.",
+  "Bei Tageszeitwechsel": "Przy zmianie pory dnia",
+  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Zdjęcia pasują do pory dnia (rano, dzień, wieczór, noc) i zmieniają się wraz z nią",
+  "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nowy obraz rano, w dzień, wieczorem i w nocy (według położenia słońca)",
+  "Bei Wetterwechsel": "Przy zmianie pogody"
 }

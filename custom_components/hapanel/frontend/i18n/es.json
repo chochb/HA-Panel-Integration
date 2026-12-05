@@ -188,7 +188,6 @@
   "Helligkeit folgt dem Lichtsensor.": "El brillo sigue al sensor de luz.",
   "eine Dashboard-Seite": "una vista del panel de control",
   "ohne Wechsel": "sin rotación",
-  "Wechsel bei Wetter oder Tageszeit": "cambia según el tiempo o la hora del día",
   "Wechsel alle {0}": "cambia cada {0}",
   ", aber noch keine Quelle gewählt": ", pero aún no se ha seleccionado ninguna fuente",
   "wie im Dashboard": "igual que el panel de control",
@@ -320,10 +319,7 @@
   "Medienordner …": "Carpeta multimedia…",
   "Bild-URL": "URL de imagen",
   "Bildwechsel": "Rotación de imágenes",
-  "Nach Zeit, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)": "Cambiar por temporizador, solo con cambios de tiempo/momento del día (imágenes del tiempo) o nunca (mantener la primera imagen)",
   "Nach Zeit": "Por temporizador",
-  "Bei Wetter- oder Tageszeitwechsel": "Cuando cambia el tiempo o el momento del día",
-  "Kein Wechsel": "Sin rotación",
   "Wechsel nach": "Cambiar tras",
   "Übergang": "Transición",
   "Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt": "Fundido, fundido con zoom lento (Ken Burns) o corte",
@@ -575,5 +571,12 @@
   "Bildausschnitt": "Encuadre",
   "Füllen: Bild füllt die Fläche, Ränder werden abgeschnitten. Ganz zeigen: ganzes Bild, ggf. mit Rand.": "Rellenar: la imagen llena el área y se recortan los bordes. Completa: toda la imagen, con bordes si hace falta.",
   "Füllen": "Rellenar",
-  "Ganz zeigen": "Completa"
+  "Ganz zeigen": "Completa",
+  "Tageszeit": "hora del día",
+  "Wechsel bei {0}": "cambio por {0}",
+  "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Disparadores de una nueva imagen, combinables libremente. Sin disparador se queda la primera imagen.",
+  "Bei Tageszeitwechsel": "Al cambiar la hora del día",
+  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Las fotos coinciden con la hora del día (mañana, día, tarde, noche) y cambian con ella",
+  "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nueva imagen por la mañana, de día, por la tarde y de noche (según el sol)",
+  "Bei Wetterwechsel": "Al cambiar el tiempo"
 }

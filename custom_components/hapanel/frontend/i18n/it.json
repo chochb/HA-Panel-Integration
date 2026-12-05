@@ -188,7 +188,6 @@
   "Helligkeit folgt dem Lichtsensor.": "La luminosità segue il sensore di luminosità.",
   "eine Dashboard-Seite": "una vista della plancia",
   "ohne Wechsel": "nessuna rotazione",
-  "Wechsel bei Wetter oder Tageszeit": "cambia con il meteo o l'ora del giorno",
   "Wechsel alle {0}": "cambia ogni {0}",
   ", aber noch keine Quelle gewählt": ", ma nessuna sorgente ancora selezionata",
   "wie im Dashboard": "come la plancia",
@@ -320,10 +319,7 @@
   "Medienordner …": "Cartella multimediale…",
   "Bild-URL": "URL immagine",
   "Bildwechsel": "Cambio immagine",
-  "Nach Zeit, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)": "Cambia a intervalli, solo al cambio di meteo/momento della giornata (immagini meteo) o mai (mantiene la prima immagine)",
   "Nach Zeit": "A intervalli",
-  "Bei Wetter- oder Tageszeitwechsel": "Al cambio di meteo o momento della giornata",
-  "Kein Wechsel": "Nessun cambio",
   "Wechsel nach": "Cambia dopo",
   "Übergang": "Transizione",
   "Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt": "Dissolvenza, dissolvenza con zoom lento (Ken Burns) o taglio netto",
@@ -575,5 +571,12 @@
   "Bildausschnitt": "Adattamento immagine",
   "Füllen: Bild füllt die Fläche, Ränder werden abgeschnitten. Ganz zeigen: ganzes Bild, ggf. mit Rand.": "Riempi: l’immagine riempie l’area, i bordi vengono tagliati. Intera: tutta l’immagine, con bordi se necessario.",
   "Füllen": "Riempi",
-  "Ganz zeigen": "Intera"
+  "Ganz zeigen": "Intera",
+  "Tageszeit": "momento della giornata",
+  "Wechsel bei {0}": "cambio con {0}",
+  "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Attivatori per una nuova immagine, combinabili liberamente. Senza attivatore resta la prima immagine.",
+  "Bei Tageszeitwechsel": "Al cambio del momento della giornata",
+  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Le foto corrispondono al momento della giornata (mattina, giorno, sera, notte) e cambiano con esso",
+  "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nuova immagine a mattina, giorno, sera e notte (secondo il sole)",
+  "Bei Wetterwechsel": "Al cambio del meteo"
 }

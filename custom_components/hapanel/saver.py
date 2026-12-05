@@ -32,7 +32,7 @@ DEFAULTS: dict[str, Any] = {
     "entity_layout": "cycle",     # ab 0.63.0: cycle (im Wechsel) | grid (alle als Raster)
     "entity_refresh": 10,         # ab 0.63.0: s bis zum neuen Standbild
     "photo_fit": "cover",         # ab 0.63.0: cover (füllen) | contain (ganz zeigen)
-    "motif_topic": "nature",      # ab 0.63.0, Quelle motif: Thema der Pixabay-Fotos
+    "motif_topics": ["nature"],   # ab 0.63.0b2, Quelle motif: Themen der Pixabay-Fotos (Mehrfachauswahl)
     "photo_interval": 30,    # s je Foto
     "view": "",              # Dashboard-Seite (Pfad oder Nummer) bei content=dashboard
     "entities": [],          # Info-Entitäten
@@ -40,7 +40,10 @@ DEFAULTS: dict[str, Any] = {
     "media": [],             # ab 0.56.1: media_player.*, nur sichtbar während Wiedergabe (Titel, Künstler)
     "media_cover": True,     # kleines Cover dazu
     "weather_fx": True,           # ab 0.63.0: bewegtes Wetter über dem Foto (ersetzt weather_style; „animated“ entfällt)
-    "photo_change": "interval",   # ab 0.58.0b5: interval | weather (nur bei Wetter-/Tageszeitwechsel) | off
+    # ab 0.63.0b2: Bildwechsel-Auslöser, kombinierbar (ersetzt photo_change interval|weather|off)
+    "change_timer": True,         # nach photo_interval Sekunden
+    "change_phase": False,        # bei Tageszeitwechsel (Morgen/Tag/Abend/Nacht); bei Motiv passen die Fotos dann zur Tageszeit
+    "change_weather": False,      # bei Wetterwechsel (nur Quelle weather)
     "photo_transition": "fade",   # ab 0.58.0b5: fade | kenburns (überblenden + langsamer Zoom) | cut
     "weather_source": "repo",     # ab 0.61.0b5: repo (HA-Panel-Fotos) | pixabay (Schlüssel in der Integration)
     "transition_ms": 1500,        # Dauer des Übergangs
@@ -75,13 +78,12 @@ def default_slot(content: str) -> str:
 PHOTO_SOURCES = ("weather", "motif", "own", "entities")
 TOPICS = ("nature", "landscape", "mountains", "sea", "forest", "flowers", "city", "sky")
 LEGACY = ("zufall", "random", "picsum", "wetter", "weather")
-PHOTO_CHANGES = ("interval", "weather", "off")
 PHOTO_TRANSITIONS = ("fade", "kenburns", "cut")
 
 
 def config(dev: dict[str, Any]) -> dict[str, Any]:
     raw = dev.get("saver") or {}
-    return normalize({**DEFAULTS, **migrate(raw)})
+    return normalize({**DEFAULTS, **_migrate_change(migrate(raw))})
 
 
 def migrate(raw: dict[str, Any]) -> dict[str, Any]:
@@ -106,6 +108,20 @@ def migrate(raw: dict[str, Any]) -> dict[str, Any]:
     out["photo_entities"] = ents
     out["weather_fx"] = raw.get("weather_style", "photo_fx") != "photo"
     out.pop("weather_style", None)
+    return out
+
+
+def _migrate_change(raw: dict[str, Any]) -> dict[str, Any]:
+    """photo_change (bis 0.63.0b1) → change_timer/change_phase/change_weather; motif_topic → motif_topics."""
+    out = dict(raw)
+    if "change_timer" not in raw and "photo_change" in raw:
+        pc = raw.get("photo_change")
+        out["change_timer"] = pc not in ("weather", "off")
+        out["change_phase"] = out["change_weather"] = pc == "weather"
+    if "motif_topics" not in raw and raw.get("motif_topic"):
+        out["motif_topics"] = [raw["motif_topic"]]
+    out.pop("photo_change", None)
+    out.pop("motif_topic", None)
     return out
 
 
@@ -134,7 +150,9 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["entity_layout"] = "grid" if cfg.get("entity_layout") == "grid" else "cycle"
     out["entity_refresh"] = max(2, min(3600, int(cfg.get("entity_refresh") or DEFAULTS["entity_refresh"])))
     out["photo_fit"] = "contain" if cfg.get("photo_fit") == "contain" else "cover"
-    out["motif_topic"] = cfg.get("motif_topic") if cfg.get("motif_topic") in TOPICS else DEFAULTS["motif_topic"]
+    mt = cfg.get("motif_topics")
+    mt = [x for x in TOPICS if x in mt] if isinstance(mt, list) else []
+    out["motif_topics"] = mt or list(DEFAULTS["motif_topics"])
     out["view"] = str(cfg.get("view") or "").strip()[:200]
     ents: list[str] = []
     for e in cfg.get("entities") or []:
@@ -150,10 +168,9 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["media"] = med[:4]
     out["media_cover"] = bool(cfg.get("media_cover", True))
     out["weather_fx"] = bool(cfg.get("weather_fx", True))
-    pc = cfg.get("photo_change")
-    out["photo_change"] = pc if pc in PHOTO_CHANGES else DEFAULTS["photo_change"]
-    if out["photo_change"] == "weather" and out["photo_source"] != "weather":
-        out["photo_change"] = "interval"
+    out["change_timer"] = bool(cfg.get("change_timer", True))
+    out["change_phase"] = bool(cfg.get("change_phase")) and out["photo_source"] in ("weather", "motif")
+    out["change_weather"] = bool(cfg.get("change_weather")) and out["photo_source"] == "weather"
     out["weather_source"] = "pixabay" if cfg.get("weather_source") in ("pixabay", "pexels") else "repo"
     out["photo_motif"] = cfg.get("photo_motif") if cfg.get("photo_motif") in ("landscape", "sky", "city", "forest") else "landscape"
     out["backdrop"] = cfg.get("backdrop") if cfg.get("backdrop") in ("tiles", "scrim", "none") else "tiles"

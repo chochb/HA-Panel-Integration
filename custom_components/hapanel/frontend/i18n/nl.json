@@ -188,7 +188,6 @@
   "Helligkeit folgt dem Lichtsensor.": "Helderheid volgt de lichtsensor.",
   "eine Dashboard-Seite": "een dashboardweergave",
   "ohne Wechsel": "zonder wisselen",
-  "Wechsel bei Wetter oder Tageszeit": "wisselen met weer of tijdstip",
   "Wechsel alle {0}": "wisselen elke {0}",
   ", aber noch keine Quelle gewählt": ", maar nog geen bron gekozen",
   "wie im Dashboard": "zoals in het dashboard",
@@ -320,10 +319,7 @@
   "Medienordner …": "Mediamap…",
   "Bild-URL": "Afbeeldings-URL",
   "Bildwechsel": "Afbeeldingswissel",
-  "Nach Zeit, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)": "Wisselen op tijd, alleen bij verandering van weer of dagdeel (weerafbeeldingen), of nooit (eerste afbeelding blijft)",
   "Nach Zeit": "Op tijd",
-  "Bei Wetter- oder Tageszeitwechsel": "Bij verandering van weer of dagdeel",
-  "Kein Wechsel": "Niet wisselen",
   "Wechsel nach": "Wisselen na",
   "Übergang": "Overgang",
   "Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt": "Overvloeien, overvloeien met langzame zoom (Ken Burns) of harde overgang",
@@ -575,5 +571,12 @@
   "Bildausschnitt": "Beeldvulling",
   "Füllen: Bild füllt die Fläche, Ränder werden abgeschnitten. Ganz zeigen: ganzes Bild, ggf. mit Rand.": "Vullen: de afbeelding vult het vlak, randen worden bijgesneden. Geheel tonen: de hele afbeelding, zo nodig met rand.",
   "Füllen": "Vullen",
-  "Ganz zeigen": "Geheel tonen"
+  "Ganz zeigen": "Geheel tonen",
+  "Tageszeit": "tijdstip",
+  "Wechsel bei {0}": "wissel bij {0}",
+  "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Triggers voor een nieuwe afbeelding, vrij te combineren. Zonder trigger blijft de eerste afbeelding staan.",
+  "Bei Tageszeitwechsel": "Bij wisseling van tijdstip",
+  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Foto's passen bij het tijdstip (ochtend, dag, avond, nacht) en wisselen mee",
+  "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nieuwe afbeelding bij ochtend, dag, avond en nacht (volgens zonnestand)",
+  "Bei Wetterwechsel": "Bij weerswisseling"
 }

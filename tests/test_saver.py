@@ -72,17 +72,21 @@ def test_photo_source_migration():
     assert "weather_style" not in cfg
     assert saver.config({"saver": {"photos": "wetter", "weather_style": "photo"}})["weather_fx"] is False
     cfg = saver.config({"saver": {"photos": "zufall", "photo_change": "weather"}})
-    assert cfg["photo_source"] == "motif" and cfg["photos"] == "" and cfg["photo_change"] == "interval"
+    assert cfg["photo_source"] == "motif" and cfg["photos"] == ""
+    assert cfg["change_timer"] is False and cfg["change_phase"] is True and cfg["change_weather"] is False  # Wetter nur bei Quelle weather
+    cfg = saver.config({"saver": {"photo_source": "weather", "photo_change": "off", "motif_topic": "sea"}})
+    assert (cfg["change_timer"], cfg["change_phase"], cfg["change_weather"]) == (False, False, False) and cfg["motif_topics"] == ["sea"]
+    assert "photo_change" not in cfg and "motif_topic" not in cfg
     cfg = saver.config({"saver": {"photos": "camera.tuer\nimage.karte"}})
     assert cfg["photo_source"] == "entities" and cfg["photo_entities"] == ["camera.tuer", "image.karte"] and cfg["photos"] == ""
     cfg = saver.config({"saver": {"photos": "https://x/y.jpg\ncamera.tuer"}})
     assert cfg["photo_source"] == "own" and cfg["photos"] == "https://x/y.jpg" and cfg["photo_entities"] == ["camera.tuer"]
     # neuer Stand bleibt, Schlüsselwörter fliegen aus „photos“
     cfg = saver.normalize({"photo_source": "own", "photos": "zufall\nhttps://a/b.jpg", "photo_entities": ["sensor.x", "camera.a", "camera.a"],
-                           "entity_layout": "grid", "entity_refresh": 1, "photo_fit": "contain", "motif_topic": "sea"})
+                           "entity_layout": "grid", "entity_refresh": 1, "photo_fit": "contain", "motif_topics": ["x", "sea", "city"]})
     assert cfg["photos"] == "https://a/b.jpg" and cfg["photo_entities"] == ["camera.a"]
-    assert cfg["entity_layout"] == "grid" and cfg["entity_refresh"] == 2 and cfg["photo_fit"] == "contain" and cfg["motif_topic"] == "sea"
-    assert saver.normalize({"photo_source": "x", "motif_topic": "y"})["photo_source"] == "weather"
+    assert cfg["entity_layout"] == "grid" and cfg["entity_refresh"] == 2 and cfg["photo_fit"] == "contain" and cfg["motif_topics"] == ["sea", "city"]
+    assert saver.normalize({"photo_source": "x", "motif_topics": ["y"]})["motif_topics"] == ["nature"]
 
 
 def test_pixabay_topic_filter():
@@ -92,3 +96,5 @@ def test_pixabay_topic_filter():
     assert not pixabay.fits_topic("mountains, castle", "mountains")
     assert pixabay.fits_topic("city, skyline, night", "city")
     assert not pixabay.fits_topic("flowers, garden", "sea")
+    assert pixabay.fits_topic("sea, beach, sunset", "sea", "dusk") and not pixabay.fits_topic("sea, beach", "sea", "dusk")
+    assert not pixabay.fits_topic("sea, beach, night", "sea", "day") and pixabay.fits_topic("sea, beach", "sea", None)

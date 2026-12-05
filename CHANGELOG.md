@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.63.0b2 (beta)
+
+Needs app 2.30b3.
+- Theme: several topics at once (multi-select).
+- Photo change triggers combine freely: after a time, on a time-of-day change (Weather, Theme) and on a weather
+  change (Weather). With Theme, "on time-of-day change" also picks photos that match morning, day, evening or night.
+- Existing "on weather or time-of-day change" becomes both triggers without timer; "no change" becomes no trigger.
+
 ## 0.63.0b1 (beta)
 
 Screensaver photos restructured (needs app 2.30b2):

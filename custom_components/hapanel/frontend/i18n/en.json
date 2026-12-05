@@ -188,7 +188,6 @@
   "Helligkeit folgt dem Lichtsensor.": "Brightness follows the light sensor.",
   "eine Dashboard-Seite": "a dashboard view",
   "ohne Wechsel": "no rotation",
-  "Wechsel bei Wetter oder Tageszeit": "change with weather or time of day",
   "Wechsel alle {0}": "change every {0}",
   ", aber noch keine Quelle gewählt": ", but no source selected yet",
   "wie im Dashboard": "same as dashboard",
@@ -320,10 +319,7 @@
   "Medienordner …": "Media folder…",
   "Bild-URL": "Image URL",
   "Bildwechsel": "Image rotation",
-  "Nach Zeit, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)": "Change on a timer, only with weather/time-of-day changes (weather images), or never (keep the first image)",
   "Nach Zeit": "On a timer",
-  "Bei Wetter- oder Tageszeitwechsel": "When weather or time of day changes",
-  "Kein Wechsel": "No rotation",
   "Wechsel nach": "Change after",
   "Übergang": "Transition",
   "Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt": "Crossfade, crossfade with slow zoom (Ken Burns) or cut",
@@ -575,5 +571,12 @@
   "Bildausschnitt": "Image fit",
   "Füllen: Bild füllt die Fläche, Ränder werden abgeschnitten. Ganz zeigen: ganzes Bild, ggf. mit Rand.": "Fill: the image fills the area, edges are cropped. Show whole: the entire image, with borders if needed.",
   "Füllen": "Fill",
-  "Ganz zeigen": "Show whole"
+  "Ganz zeigen": "Show whole",
+  "Tageszeit": "time of day",
+  "Wechsel bei {0}": "change on {0}",
+  "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Triggers for a new image, combine freely. Without a trigger the first image stays.",
+  "Bei Tageszeitwechsel": "On time-of-day change",
+  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Photos match the time of day (morning, day, evening, night) and change with it",
+  "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "New image at morning, day, evening and night (by sun position)",
+  "Bei Wetterwechsel": "On weather change"
 }

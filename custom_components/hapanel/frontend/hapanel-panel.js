@@ -313,6 +313,7 @@ const css = `
   .seg { display: flex; border: 1px solid var(--divider-color); border-radius: 8px; overflow: hidden; margin: 4px 0 8px; }
   .seg > button { flex: 1 1 0; min-width: 0; border: 0; border-left: 1px solid var(--divider-color); background: none; color: var(--secondary-text-color); padding: 8px 4px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .seg > button:first-child { border-left: 0; }
+  .row.sub.sub2 { margin-left: 32px; }
   .pair { display: flex; gap: 8px; } .pair > button.t { flex: 1 1 0; min-width: 0; padding: 0 6px; height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .seg > button.on { background: rgba(var(--rgb-primary-color, 3, 169, 244), .2); color: var(--primary-text-color); font-weight: 500; }
   .row > button.b { height: 36px; }
@@ -736,6 +737,19 @@ class HaPanelPanel extends HTMLElement {
   _select(value, options, onchange) {
     return this._el("select", { onchange: (ev) => onchange(ev.target.value) },
       options.map(([v, l]) => this._el("option", { value: v, selected: v === value }, l)));
+  }
+
+  // ab 0.63.0b2: Mehrfachauswahl (Aufklappliste mit Häkchen, mind. ein Eintrag); offen/zu bleibt beim Neuzeichnen
+  _multi(key, values, options, onchange) {
+    const open = this._multiOpen || (this._multiOpen = new Set());
+    const sel = new Set(values);
+    const label = options.filter(([v]) => sel.has(v)).map(([, l]) => l).join(", ") || this._t("– wählen –");
+    const det = this._el("details", { class: "multi", ontoggle: () => { det.open ? open.add(key) : open.delete(key); } },
+      this._el("summary", { title: label }, label),
+      this._el("div", { class: "list" }, options.map(([v, l]) => this._el("label", {}, this._el("input", { type: "checkbox", checked: sel.has(v),
+        onchange: (ev) => { const next = options.map(([x]) => x).filter((x) => (x === v ? ev.target.checked : sel.has(x))); if (next.length) onchange(next); else ev.target.checked = true; } }), l))));
+    det.open = open.has(key);
+    return det;
   }
 
   // ab 0.63.0: Segmentauswahl (wenige gleichrangige Möglichkeiten oben in einer Karte, z. B. Schoner-Inhalt, Fotoquelle)
@@ -1229,10 +1243,11 @@ class HaPanelPanel extends HTMLElement {
     // ab 0.63.0: eine Quelle je Display
     const src = v.photo_source || "weather";
     const empty = (src === "own" && !(v.photos || "").trim()) || (src === "entities" && !(v.photo_entities || []).length);
-    const pc = src === "entities" ? (v.entity_layout === "grid" ? "grid" : "interval") : (v.photo_change || "interval");
+    const trig = [v.change_phase ? this._t("Tageszeit") : null, v.change_weather ? this._t("Wetter") : null].filter(Boolean);
+    const pc = src === "entities" ? (v.entity_layout === "grid" ? "grid" : "interval") : v.change_timer !== false ? "interval" : trig.length ? "weather" : "off";
     const from = { weather: this._t("Wetterfotos"), motif: this._t("Motiv-Fotos"), own: this._t("eigene Fotos"), entities: this._t("Bildentitäten") }[src];
     const photos = v.content === "photos" ? (empty ? this._t(", aber noch keine Quelle gewählt")
-      : ` (${from}, ${pc === "grid" ? this._t("als Raster") : pc === "off" ? this._t("ohne Wechsel") : pc === "weather" ? this._t("Wechsel bei Wetter oder Tageszeit") : this._t("Wechsel alle {0}", this._dur(v.photo_interval || 30))})`) : "";
+      : ` (${from}, ${pc === "grid" ? this._t("als Raster") : pc === "off" ? this._t("ohne Wechsel") : pc === "weather" ? this._t("Wechsel bei {0}", trig.join(", ")) : this._t("Wechsel alle {0}", this._dur(v.photo_interval || 30))})`) : "";
     return this._t("Zeigt nach {0} ohne Berührung {1}{2}. Helligkeit {3}.", this._dur(v.after), what, photos, Number(v.dim) ? `${v.dim} %` : this._t("wie im Dashboard"));
   }
 
@@ -1817,13 +1832,18 @@ class HaPanelPanel extends HTMLElement {
       const adv = [];
       const pixabay = (src === "weather" && v.weather_source === "pixabay") || src === "motif";
       const grid = src === "entities" && v.entity_layout === "grid";
-      const change = src !== "weather" && v.photo_change === "weather" ? "interval" : (v.photo_change || "interval");
       const sub = (row) => { row.classList.add("sub"); return row; };
       const interval = () => sub(this._row(this._t("Wechsel nach"), null, num("photo_interval", 5, 3600, 5, "s")));
+      // ab 0.63.0b2: Auslöser kombinierbar – Zeit, Tageszeit (Wetter, Motiv), Wetter (nur Wetter); keiner = erstes Bild bleibt
       const changeRow = () => {
-        rows.push(this._row(this._t("Bildwechsel"), { help: this._t("Nach Zeit, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)") },
-          this._select(change, [["interval", this._t("Nach Zeit")], ...(src === "weather" ? [["weather", this._t("Bei Wetter- oder Tageszeitwechsel")]] : []), ["off", this._t("Kein Wechsel")]], (x) => save({ photo_change: x }))));
-        if (change === "interval") rows.push(interval());
+        rows.push(this._row(this._t("Bildwechsel"), { help: this._t("Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.") }));
+        const timer = v.change_timer !== false;
+        rows.push(sub(this._row(this._t("Nach Zeit"), null, this._toggle(timer, (on) => save({ change_timer: on })))));
+        if (timer) { const r = interval(); r.classList.add("sub2"); rows.push(r); }
+        if (src === "weather" || src === "motif") rows.push(sub(this._row(this._t("Bei Tageszeitwechsel"),
+          { help: src === "motif" ? this._t("Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr") : this._t("Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)") },
+          this._toggle(!!v.change_phase, (on) => save({ change_phase: on })))));
+        if (src === "weather") rows.push(sub(this._row(this._t("Bei Wetterwechsel"), null, this._toggle(!!v.change_weather, (on) => save({ change_weather: on })))));
       };
       if (src === "weather") {
         if (!v.weather) rows.push(this._el("div", { class: "muted" }, this._t("Wetter-Entität fehlt: oben unter Wetter › Bearbeiten wählen.")));
@@ -1835,8 +1855,8 @@ class HaPanelPanel extends HTMLElement {
         changeRow();
       } else if (src === "motif") {
         rows.push(this._row(this._t("Motiv"), { help: this._t("Fotos von Pixabay zu einem Thema, unabhängig vom Wetter. Menschen, Tiere und Montagen werden aussortiert.") },
-          this._select(v.motif_topic || "nature", [["nature", this._t("Natur")], ["landscape", this._t("Landschaft")], ["mountains", this._t("Berge")], ["sea", this._t("Meer")],
-            ["forest", this._t("Wald")], ["flowers", this._t("Blumen")], ["city", this._t("Stadt")], ["sky", this._t("Himmel")]], (x) => save({ motif_topic: x }))));
+          this._multi("motif", v.motif_topics || ["nature"], [["nature", this._t("Natur")], ["landscape", this._t("Landschaft")], ["mountains", this._t("Berge")], ["sea", this._t("Meer")],
+            ["forest", this._t("Wald")], ["flowers", this._t("Blumen")], ["city", this._t("Stadt")], ["sky", this._t("Himmel")]], (x) => save({ motif_topics: x }))));
         changeRow();
       } else if (src === "own") {
         const lines = (v.photos || "").split("\n").map((l) => l.trim()).filter(Boolean);
