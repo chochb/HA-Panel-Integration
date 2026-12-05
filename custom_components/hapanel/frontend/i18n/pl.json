@@ -602,5 +602,11 @@
   "Neu starten": "Uruchom ponownie",
   "Auto": "Auto",
   "Einschalten …": "Włącz …",
-  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Wyłączanie ekranu, wybudzanie, jasność i wygaszacz (czas, treść, zdjęcia)"
+  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Wyłączanie ekranu, wybudzanie, jasność i wygaszacz (czas, treść, zdjęcia)",
+  "Echte Tageszeit": "Rzeczywista pora dnia",
+  "Tageszeit testen": "Testuj porę dnia",
+  "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Pokazuje obrazy dla wybranej pory dnia, gdy wygaszacz działa. Po 2 minutach znowu rzeczywista pora dnia.",
+  "Morgen": "Rano",
+  "Tag": "Dzień",
+  "Abend": "Wieczór"
 }

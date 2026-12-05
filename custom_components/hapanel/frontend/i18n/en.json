@@ -602,5 +602,11 @@
   "Neu starten": "Restart",
   "Auto": "Auto",
   "Einschalten …": "Turn on …",
-  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Screen off, wake-up, brightness and screensaver (delay, content, photos)"
+  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Screen off, wake-up, brightness and screensaver (delay, content, photos)",
+  "Echte Tageszeit": "Real time of day",
+  "Tageszeit testen": "Test time of day",
+  "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Shows the images for the selected time of day while the screensaver is running. After 2 minutes back to the real time of day.",
+  "Morgen": "Morning",
+  "Tag": "Day",
+  "Abend": "Evening"
 }

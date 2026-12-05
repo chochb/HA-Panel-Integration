@@ -602,5 +602,11 @@
   "Neu starten": "Redémarrer",
   "Auto": "Auto",
   "Einschalten …": "Activer …",
-  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Extinction de l'écran, réveil, luminosité et économiseur d'écran (délai, contenu, photos)"
+  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Extinction de l'écran, réveil, luminosité et économiseur d'écran (délai, contenu, photos)",
+  "Echte Tageszeit": "Heure réelle",
+  "Tageszeit testen": "Tester le moment de la journée",
+  "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Affiche les images du moment choisi tant que l'économiseur tourne. Après 2 minutes, retour à l'heure réelle.",
+  "Morgen": "Matin",
+  "Tag": "Jour",
+  "Abend": "Soir"
 }

@@ -602,5 +602,11 @@
   "Neu starten": "Riavvia",
   "Auto": "Auto",
   "Einschalten …": "Attiva …",
-  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Spegnimento schermo, risveglio, luminosità e salvaschermo (attesa, contenuto, foto)"
+  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Spegnimento schermo, risveglio, luminosità e salvaschermo (attesa, contenuto, foto)",
+  "Echte Tageszeit": "Ora reale",
+  "Tageszeit testen": "Prova momento della giornata",
+  "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Mostra le immagini per il momento scelto finché il salvaschermo è attivo. Dopo 2 minuti torna l'ora reale.",
+  "Morgen": "Mattina",
+  "Tag": "Giorno",
+  "Abend": "Sera"
 }

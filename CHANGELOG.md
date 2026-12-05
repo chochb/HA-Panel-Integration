@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.1.0b3 (beta)
+
+- Screensaver › Photos (Weather, Theme, Own): new *Test time of day* (morning, day, evening, night) – the display shows
+  the images for that time of day for 2 minutes while the screensaver runs, like *Test weather* (needs app 2.32b3).
+
 ## 1.1.0b2 (beta)
 
 - Screensaver › Own photos: the trigger *On time-of-day change* is now offered here too. Photos then match the time

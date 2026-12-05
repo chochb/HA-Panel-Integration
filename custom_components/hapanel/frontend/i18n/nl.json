@@ -602,5 +602,11 @@
   "Neu starten": "Herstarten",
   "Auto": "Auto",
   "Einschalten …": "Inschakelen …",
-  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Scherm uit, wekken, helderheid en schermbeveiliging (wachttijd, inhoud, foto’s)"
+  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Scherm uit, wekken, helderheid en schermbeveiliging (wachttijd, inhoud, foto’s)",
+  "Echte Tageszeit": "Echt tijdstip",
+  "Tageszeit testen": "Tijdstip testen",
+  "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Toont de afbeeldingen voor het gekozen tijdstip zolang de schermbeveiliging loopt. Na 2 minuten weer het echte tijdstip.",
+  "Morgen": "Ochtend",
+  "Tag": "Dag",
+  "Abend": "Avond"
 }

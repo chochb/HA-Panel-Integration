@@ -2012,6 +2012,12 @@ class HaPanelPanel extends HTMLElement {
         rows.push(this._row(this._t("Wetter testen"), { help: this._t("Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.") },
           this._select(this._wxTest || "", W, (x) => { this._wxTest = x; this._call({ type: "hapanel/config/saver_next", device_id: d.id, weather: x }); })));
       }
+      // ab 1.1.0b3: Tageszeit testen – Bilder wie zu Morgen, Tag, Abend oder Nacht (2 Minuten, nur bei laufendem Schoner)
+      if (src === "weather" || src === "motif" || src === "own") {
+        const P = [["", this._t("Echte Tageszeit")], ["dawn", this._t("Morgen")], ["day", this._t("Tag")], ["dusk", this._t("Abend")], ["night", this._t("Nacht")]];
+        rows.push(this._row(this._t("Tageszeit testen"), { help: this._t("Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.") },
+          this._select(this._phaseTest || "", P, (x) => { this._phaseTest = x; this._call({ type: "hapanel/config/saver_next", device_id: d.id, phase: x }); })));
+      }
       if (!grid) {
         adv.push(this._row(this._t("Übergang"), { help: this._t("Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt") },
           this._pick(v.photo_transition || "fade", [["fade", this._t("Überblenden")], ["kenburns", this._t("Überblenden + langsamer Zoom")], ["cut", this._t("Harter Schnitt")]], (x) => save({ photo_transition: x }))));

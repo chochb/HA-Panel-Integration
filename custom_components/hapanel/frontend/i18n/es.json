@@ -602,5 +602,11 @@
   "Neu starten": "Reiniciar",
   "Auto": "Auto",
   "Einschalten …": "Activar …",
-  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Apagado de pantalla, activación, brillo y salvapantallas (espera, contenido, fotos)"
+  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Apagado de pantalla, activación, brillo y salvapantallas (espera, contenido, fotos)",
+  "Echte Tageszeit": "Hora real",
+  "Tageszeit testen": "Probar hora del día",
+  "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Muestra las imágenes de la hora del día elegida mientras el salvapantallas está activo. Tras 2 minutos vuelve la hora real.",
+  "Morgen": "Mañana",
+  "Tag": "Día",
+  "Abend": "Tarde"
 }

@@ -39,7 +39,8 @@ screensaver shows only photos whose subfolder or file name contains a time-of-da
 `Screensaver` with subfolders `Morning`, `Day`, `Evening`, `Night` (also German *Morgen/Tag/Abend/Nacht*,
 *sunrise/sunset* and the other panel languages), or file names like `lake_evening.jpg`. Photos without such a word are
 used when nothing matches the current time of day; at dawn and dusk without matching photos, day photos are used.
-Only one subfolder level below an added folder is read.
+Only one subfolder level below an added folder is read. **Test time of day** (Weather, Theme, Own) shows the images of
+a chosen time of day for 2 minutes while the screensaver runs.
 
 Changes in 0.63.0: "Random photos (Internet)" (picsum.photos) became **Theme**, the drawn **Animated** weather style
 was removed (now photos with moving weather). Existing settings are migrated automatically.
