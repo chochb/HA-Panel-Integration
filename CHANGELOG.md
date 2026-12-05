@@ -2,6 +2,105 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.62.0b3 (beta)
+
+- Sidebar and Home Assistant dialogs (setup, options, entity names, repairs, dashboard check) now also in Dutch,
+  Spanish, Italian and Polish; setup/repairs also in French. AI translations, corrections welcome.
+
+## 0.62.0b2 (beta)
+
+- Sidebar settings in English, French or German: new **Language** selector (Automatic follows the Home Assistant
+  profile, fallback English), saved per browser and HA user. Contributed by @jf2020 (PR #12); translations were
+  generated with AI and are open for corrections.
+- One translation file per language (`custom_components/hapanel/frontend/i18n/<code>.json`), loaded on demand. New
+  languages can be added with a single file, see README › Settings language.
+
+## 0.62.0b1 (beta)
+
+- Same as 0.61.0b10. New version number because HACS sorted 0.61.0b10 below 0.61.0b9.
+
+## 0.61.0b10 (beta)
+
+- Settings page: the "Appearance" area is merged into "Overview" (dashboard and theme card); Live badges moved to
+  "Features".
+
+## 0.61.0b9 (beta)
+
+- Screensaver settings windows rebuilt like the card editors: Home Assistant entity pickers, collapsible sections
+  (content, appearance, layout); one row per content with a summary in the main card.
+- Pixabay weather photos: motif choice (landscape, sky, city, forest); stricter filtering (no composites, animals,
+  buildings outside "city", no moon/stars/sun when it is overcast or raining); up to 3 result pages for rare cases
+  such as cloudy nights.
+- "New photo" and "Doesn't fit" buttons; a photo marked as not fitting is never shown again.
+
+## 0.61.0b8 (beta)
+
+- Screensaver settings: clock, weather, info entities and media players each have a "Settings" window (content,
+  appearance, position and size); the large layout preview card is gone.
+- Screensaver photos: new option "Backdrop" – tinted tiles behind clock and texts (default), soft gradient, or none.
+
+## 0.61.0b7 (beta)
+
+- Pixabay weather photos match better: separate searches for night, and results are filtered by their tags (weather
+  and time of day must fit; no people, space, aurora or storm photos unless it storms).
+
+## 0.61.0b6 (beta)
+
+- Repairs: badge options the app marks as without effect are reported as such instead of "unknown"; button-card
+  `protect` in actions and button-card `styles` objects are no longer reported (with app 2.29b6).
+
+## 0.61.0b5 (beta)
+
+Needs app **2.29b5**.
+- Weather photos: **Pixabay replaces Pexels** as optional source. Enter your own free Pixabay API key (checked on
+  saving, kept in HA). As Pixabay requires, search results are cached for 24 h and images are not hotlinked: HA
+  downloads each photo on first use, keeps up to 300 locally (`<config>/hapanel/pixabay`) and serves them to the
+  displays. The photographer is credited in the caption. A saved Pexels choice switches to Pixabay.
+
+## 0.61.0b4 (beta)
+
+Needs app **2.29b4** for Pexels photos.
+- Screensaver weather photos can come from Pexels (screensaver › Photos › advanced › Photo source). Enter your own
+  free Pexels API key; it is checked on saving, kept in HA and only used by the integration. Results are cached for
+  12 h per search; without a valid key the HA Panel photos are used. The photographer is credited in the caption.
+
+## 0.61.0b3 (beta)
+
+- Gestures: script and entity are picked with the HA entity picker inside the editor; picking no longer closes the
+  editor without saving. The action *service* is removed (existing ones are dropped).
+
+## 0.61.0b2 (beta)
+
+Needs app **2.29b1** for the new features.
+
+### Gesture builder (HP-108)
+- New card *Gestures* under Features: create gestures and combinations step by step (tap, long press, swipe,
+  from an edge; 1–3 fingers; up to 12 steps) and assign an action: event only (entity *Gesture* for
+  automations), open entity (like notifications: its page if it is on the dashboard, otherwise a pop-up),
+  run a script, call a service with data, or an app function (screensaver, screen off, home, settings,
+  reconnect, restart).
+- Stored per display, sent to the app (`set_gestures`); changes made in the app come back
+  (`hapanel/device/gestures`). Card menu: reset and copy to other displays.
+
+### Screensaver layout (HP-110)
+- New card *Layout*: position (3×3 grid) and size for clock, date, weather, infos and playback, with a
+  schematic preview (tap an item, then its new place). Same position stacks; nothing overlaps.
+- Clock options like the HA clock card: time format; analog face, ticks, border, second hand motion.
+- Infos and playback (advanced): which parts to show (icon, name, state, last changed; title, artist,
+  album, app).
+
+### Dictation (HP-106)
+- WebSocket `hapanel/device/dictate`: the display streams microphone audio, the preferred Assist pipeline
+  runs speech-to-text only and the text goes back as `dictate_event`.
+
+## 0.61.0b1 (beta)
+
+### Sidebar: card menu
+- *⋮* on the cards Timing, Wake, Brightness, Screensaver, Photos, Infos and playback, Live badges and Voice assistant.
+- *Reset to defaults*: the card's settings go back to the values of a new setup (with confirmation).
+- *Copy to other displays*: pick displays; settings a display does not have or that are unavailable are skipped and listed.
+- WebSocket `hapanel/config/card` (`reset` / `copy`).
+
 ## 0.60.0
 
 Sidebar redesign, stable release of 0.60.0b2–b8:

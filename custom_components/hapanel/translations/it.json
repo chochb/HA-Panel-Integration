@@ -1,0 +1,619 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configura HA Panel",
+        "description": "Aggiunge Panel Builder alla barra laterale. I display verranno collegati in un passaggio successivo."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "HA Panel è già configurato."
+    }
+  },
+  "entity": {
+    "select": {
+      "dashboard": {
+        "name": "Dashboard"
+      },
+      "theme_mode": {
+        "name": "Modalità",
+        "state": {
+          "auto": "Automatica",
+          "light": "Chiara",
+          "dark": "Scura"
+        }
+      },
+      "theme": {
+        "name": "Tema",
+        "state": {
+          "system": "Predefinito di Home Assistant",
+          "default": "Home Assistant"
+        }
+      },
+      "zoom": {
+        "name": "Zoom",
+        "state": {
+          "system": "100 % (sistema)"
+        }
+      },
+      "pipeline": {
+        "name": "Assistente",
+        "state": {
+          "preferred": "Preferito"
+        }
+      },
+      "update_channel": {
+        "name": "Canale di aggiornamento",
+        "state": {
+          "stable": "Stabile",
+          "beta": "Beta"
+        }
+      },
+      "proximity_action": {
+        "name": "Prossimità",
+        "state": {
+          "none": "Niente",
+          "saver": "Screensaver",
+          "on": "Dashboard"
+        }
+      },
+      "notification_action": {
+        "name": "Notifica",
+        "state": {
+          "none": "Niente",
+          "saver": "Screensaver",
+          "on": "Dashboard"
+        }
+      }
+    },
+    "sensor": {
+      "problems": {
+        "name": "Problemi"
+      },
+      "ram": {
+        "name": "Memoria utilizzata"
+      },
+      "app_cpu": {
+        "name": "CPU app"
+      },
+      "app_ram": {
+        "name": "Memoria app"
+      },
+      "loadavg": {
+        "name": "Carico di sistema"
+      },
+      "illuminance": {
+        "name": "Illuminamento"
+      },
+      "temperature": {
+        "name": "Temperatura"
+      },
+      "humidity": {
+        "name": "Umidità"
+      },
+      "notifications": {
+        "name": "Notifiche"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Connesso"
+      },
+      "proximity": {
+        "name": "Prossimità"
+      },
+      "input": {
+        "name": "Ingresso {n}"
+      }
+    },
+    "switch": {
+      "notifications_muted": {
+        "name": "Silenzia notifiche"
+      },
+      "night_mode": {
+        "name": "Modalità scura"
+      },
+      "wake_on_touch": {
+        "name": "Riattiva al tocco"
+      },
+      "auto_brightness": {
+        "name": "Luminosità automatica"
+      },
+      "home_on_wake": {
+        "name": "Vista iniziale"
+      },
+      "header": {
+        "name": "Barra del titolo"
+      },
+      "adb": {
+        "name": "adb"
+      },
+      "bt_proxy": {
+        "name": "Proxy Bluetooth"
+      },
+      "relay": {
+        "name": "Relè {n}"
+      },
+      "auto_off": {
+        "name": "Spegni automaticamente"
+      },
+      "saver": {
+        "name": "Screensaver"
+      }
+    },
+    "light": {
+      "screen": {
+        "name": "Schermo"
+      }
+    },
+    "button": {
+      "reset_ignored": {
+        "name": "Reimposta segnalazioni ignorate"
+      },
+      "restart_app": {
+        "name": "Riavvia app"
+      },
+      "reboot": {
+        "name": "Riavvia display"
+      }
+    },
+    "number": {
+      "screen_saver_delay": {
+        "name": "Tempo allo spegnimento"
+      },
+      "min_brightness": {
+        "name": "Luminosità minima"
+      },
+      "lux_dark": {
+        "name": "Scuro fino a"
+      },
+      "lux_bright": {
+        "name": "Chiaro da"
+      },
+      "density": {
+        "name": "Densità display"
+      }
+    },
+    "update": {
+      "app_update": {
+        "name": "App"
+      }
+    },
+    "event": {
+      "press_button": {
+        "name": "Pulsante {n}",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Pressione breve",
+              "double": "Doppia pressione",
+              "triple": "Tripla pressione",
+              "long": "Pressione prolungata"
+            }
+          }
+        }
+      },
+      "press_power": {
+        "name": "Pulsante di accensione",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Pressione breve",
+              "double": "Doppia pressione",
+              "triple": "Tripla pressione",
+              "long": "Pressione prolungata"
+            }
+          }
+        }
+      },
+      "press_input": {
+        "name": "Pressione ingresso {n}",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Pressione breve",
+              "double": "Doppia pressione",
+              "triple": "Tripla pressione",
+              "long": "Pressione prolungata"
+            }
+          }
+        }
+      },
+      "swipe": {
+        "name": "Scorrimento",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "left_2": "Scorri a sinistra (2 dita)",
+              "right_2": "Scorri a destra (2 dita)",
+              "up_2": "Scorri in alto (2 dita)",
+              "down_2": "Scorri in basso (2 dita)",
+              "left_3": "Scorri a sinistra (3 dita)",
+              "right_3": "Scorri a destra (3 dita)",
+              "up_3": "Scorri in alto (3 dita)",
+              "down_3": "Scorri in basso (3 dita)",
+              "from_left": "Dal bordo sinistro",
+              "from_right": "Dal bordo destro",
+              "from_top": "Dal bordo superiore",
+              "from_bottom": "Dal bordo inferiore"
+            }
+          }
+        }
+      },
+      "tap": {
+        "name": "Tocco",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "double_1": "Doppio tocco",
+              "triple_1": "Triplo tocco",
+              "long_1": "Pressione prolungata",
+              "tap_2": "Tocco (2 dita)",
+              "double_2": "Doppio tocco (2 dita)",
+              "triple_2": "Triplo tocco (2 dita)",
+              "long_2": "Pressione prolungata (2 dita)",
+              "tap_3": "Tocco (3 dita)",
+              "double_3": "Doppio tocco (3 dita)",
+              "triple_3": "Triplo tocco (3 dita)",
+              "long_3": "Pressione prolungata (3 dita)"
+            }
+          }
+        }
+      },
+      "gesture": {
+        "name": "Gesto"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "name": "Termostato",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Assente",
+              "comfort": "Comfort",
+              "eco": "Eco",
+              "sleep": "Notte",
+              "schedule": "Programmazione",
+              "manual": "Manuale"
+            }
+          }
+        }
+      }
+    },
+    "assist_satellite": {
+      "voice": {
+        "name": "Assistente vocale"
+      }
+    }
+  },
+  "issues": {
+    "dashboard_problems": {
+      "title": "Dashboard “{dashboard}”: {count} elemento/i non supportato/i",
+      "fix_flow": {
+        "step": {
+          "select": {
+            "title": "Modifica la dashboard “{dashboard}”",
+            "description": "Display: {displays}\nVerificato con HA Panel {app_version}.\n\n{findings}\n\n[Modifica dashboard]({link})",
+            "data": {
+              "replace": "Mostra come riquadro",
+              "remove": "Rimuovi",
+              "ignore_items": "Ignora"
+            },
+            "data_description": {
+              "replace": "Modifica la dashboard: la scheda viene sostituita da un riquadro con la stessa entità – anche in HA.",
+              "remove": "Modifica la dashboard: l'elemento o l'opzione viene eliminato – anche in HA. Nessun backup separato; annulla tramite l'editor della dashboard o un backup di HA.",
+              "ignore_items": "La dashboard resta invariata; l'elemento non viene più segnalato finché non premi “Reimposta segnalazioni ignorate” nella pagina del dispositivo."
+            }
+          },
+          "manual": {
+            "title": "Dashboard “{dashboard}”",
+            "description": "Display: {displays}\nVerificato con HA Panel {app_version}.\n\n{findings}\n\nNon esiste una correzione automatica: modifica la dashboard nell'editor o ignora qui sotto.\n\n[Modifica dashboard]({link})",
+            "data": {
+              "ignore_items": "Ignora"
+            },
+            "data_description": {
+              "ignore_items": "La dashboard resta invariata; l'elemento non viene più segnalato finché non premi “Reimposta segnalazioni ignorate” nella pagina del dispositivo."
+            }
+          }
+        },
+        "abort": {
+          "missing": "La dashboard non esiste più.",
+          "nothing_selected": "Nessuna selezione – nessuna modifica.",
+          "resolved": "Nessuna segnalazione aperta – niente da fare."
+        }
+      }
+    },
+    "device_new": {
+      "title": "{display} vuole connettersi",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Approvare {display}?",
+            "description": "Un display ha effettuato l'accesso a HA Panel ed è in attesa di approvazione. Fino ad allora non riceve dispositivo, entità né comandi.\n\n- Modello: {model}\n- IP: {ip}\n- MAC: {mac}\n- Utente HA: {user}\n- App: {app_version}\n- ID dispositivo: {device_id}\n\nApprova solo display che hai configurato tu.",
+            "menu_options": {
+              "approve": "Approva",
+              "reject": "Rifiuta (fino al riavvio di Home Assistant)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "Il display non è più in attesa di approvazione (disconnesso o già gestito)."
+        }
+      }
+    },
+    "device_key": {
+      "title": "{display}: accesso senza una chiave valida",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Accesso per {display} senza una chiave valida",
+            "description": "Un accesso ha usato l'ID del display noto “{display}” ma non ha presentato la sua chiave. Il display connesso (se presente) resta connesso.\n\n- Modello: {model}\n- IP: {ip}\n- MAC: {mac}\n- Utente HA: {user}\n- App: {app_version}\n\nQuesto accade quando i dati dell'app sono stati cancellati o l'app è stata reinstallata. Approva solo se è il tuo display: riceve una nuova chiave e quella vecchia non sarà più valida.",
+            "menu_options": {
+              "approve": "Approva con una nuova chiave",
+              "reject": "Rifiuta (fino al riavvio di Home Assistant)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "L'accesso non è più in attesa (disconnesso o già gestito)."
+        }
+      }
+    },
+    "adb_unauthorized": {
+      "title": "{display}: consenti l'accesso adb sul display",
+      "description": "HA Panel usa un proprio accesso adb al display ({host}). Il display mostra “Consentire il debug USB?”: spunta **Consenti sempre da questo computer** e tocca **Consenti**. Se non appare alcuna richiesta: esegui l'azione **HA Panel: consenti accesso adb** – la richiesta verrà ripetuta."
+    },
+    "setup_standalone": {
+      "title": "{display}: configura HA Panel",
+      "fix_flow": {
+        "step": {
+          "adb": {
+            "title": "Attiva adb su {display}",
+            "description": "HA Panel si installa tramite adb su Wi-Fi (porta 5555), ma {display} ({ip}) non risponde lì.\n\nAttiva adb sul display (una sola volta):\n1. Impostazioni › Generale › Info dispositivo: tocca le righe Firmware (F) e Hardware (H) – X2 dal firmware 2.8.4: H F H H F F F F, firmware precedenti e altri modelli: F H F F H F H H. Si aprono le opzioni sviluppatore Shelly; in fondo tocca “Apri impostazioni Android”.\n2. Opzioni sviluppatore: attiva Debug USB.\n3. Collega un computer via USB, esegui `adb devices`, conferma sul display, poi `adb tcpip 5555`.\n\nUn Wall Display originale (solo app Shelly Stargate) richiede prima il jailbreak. Invia per verificare di nuovo."
+          },
+          "pair_failed": {
+            "title": "adb non consentito su {display}",
+            "description": "HA Panel non è riuscito ad accedere tramite adb ({state}). Sul display spunta **Consenti sempre da questo computer** e tocca **Consenti** quando appare “Consentire il debug USB?”. Invia per riprovare."
+          },
+          "dashboard": {
+            "title": "Configura HA Panel su {display}",
+            "description": "HA Panel verrà installato sul display ({ip}): diventa la schermata iniziale, mantiene adb di rete sulla porta 5555 e disattiva adb durante il funzionamento normale. L'integrazione configura accesso e chiave.",
+            "data": {
+              "dashboard": "Dashboard"
+            }
+          },
+          "done": {
+            "title": "Integrazione Shelly per {display}",
+            "description": "HA Panel è installato su {display}. Il display è ancora configurato nell'integrazione Shelly ({shelly}).\n\nLa disattivazione evita entità duplicate. Una volta connesso HA Panel, la riparazione “Completa il passaggio da Shelly” elenca automazioni, script e aiutanti interessati e può riprendere gli ID entità precedenti.",
+            "data": {
+              "disable_shelly": "Disattiva voce Shelly"
+            }
+          }
+        },
+        "progress": {
+          "pair": "Connessione a {display} tramite adb. Se il display chiede “Consentire il debug USB?”, spunta “Consenti sempre” e tocca “Consenti” (attesa fino a 60 s).",
+          "install": "Installazione di HA Panel su {display} (trasferimento APK, schermata iniziale, permessi) – richiede fino a due minuti."
+        },
+        "abort": {
+          "missing": "Il display non è più nell'integrazione Shelly.",
+          "no_dashboard": "Non esiste alcuna dashboard con un proprio URL.",
+          "install_failed": "Installazione su {display} non riuscita: {error}"
+        },
+        "error": {
+          "unreachable": "La porta 5555 non è ancora raggiungibile."
+        }
+      }
+    },
+    "thermo_ble_missing": {
+      "title": "{display}: sensore del termostato non raggiungibile via Bluetooth",
+      "description": "Il display non riceve una lettura Bluetooth da {sensor} ({mac}) da {minutes} minuti. Sta regolando con il valore da: {source}. Senza connessione a HA non ha alcuna lettura.\n\nVerifica: il sensore è nel raggio del display? Batteria? Non crittografato (BTHome senza chiave)? Questo avviso scompare non appena tornano le letture."
+    },
+    "thermo_sensor_area": {
+      "title": "{display}: il sensore del termostato si trova in un'altra stanza",
+      "description": "Il termostato di {display} ({display_area}) usa {sensor}, ma il sensore è assegnato all'area {sensor_area}. Se è stato spostato, scegli un sensore di {display_area} nella barra laterale “HA Panel”. Se l'assegnazione è corretta, modifica l'area del sensore o del display; l'avviso scomparirà."
+    },
+    "shelly_migrate": {
+      "title": "{display}: completa il passaggio da Shelly",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Completa il passaggio da Shelly: {display}",
+            "description": "Voce Shelly: {shelly} ({state})\n\n**Corrispondenza Shelly → HA Panel**\n{map}\n\n**Uso delle entità Shelly**\n{users}\n\n“Riprendi ID entità” rinomina le entità Shelly con il suffisso `_shelly` e assegna alle entità HA Panel i loro ID precedenti. Automazioni, script, aiutanti e dashboard continuano a funzionare senza modifiche.",
+            "data": {
+              "disable_shelly": "Disattiva voce Shelly",
+              "take_ids": "Riprendi ID entità"
+            }
+          }
+        },
+        "abort": {
+          "missing": "Il display non è più nell'integrazione Shelly."
+        }
+      }
+    },
+    "stargate_active": {
+      "title": "{display} esegue Shelly Stargate",
+      "description": "{display} è passato all'app Shelly Stargate; HA Panel è disattivato sul display e il suo dispositivo in HA. Per tornare indietro: barra laterale HA Panel › App › Passa a HA Panel.\n\nQueste automazioni, script e aiutanti usano entità HA Panel senza un equivalente Shelly e non funzioneranno finché non torni indietro:\n{users}"
+    }
+  },
+  "exceptions": {
+    "request_unknown": {
+      "message": "Richiesta sconosciuta o scaduta"
+    },
+    "device_unknown": {
+      "message": "Display sconosciuto"
+    },
+    "device_offline": {
+      "message": "Il display non è connesso"
+    },
+    "device_timeout": {
+      "message": "Il display non ha risposto in tempo"
+    },
+    "device_error": {
+      "message": "Il display ha segnalato un errore: {error}"
+    },
+    "device_rejected": {
+      "message": "Il display è stato rifiutato"
+    },
+    "device_app_too_old": {
+      "message": "I nuovi display richiedono HA Panel 1.04 o successivo"
+    },
+    "install_no_apk": {
+      "message": "Nessun file dell'app in {path}"
+    },
+    "install_failed": {
+      "message": "Installazione dell'app non riuscita: {error}"
+    },
+    "install_no_id": {
+      "message": "Impossibile leggere l'ID dispositivo del display"
+    },
+    "install_no_dashboard": {
+      "message": "Scegli la dashboard che il display deve mostrare"
+    },
+    "install_no_url": {
+      "message": "Nessun URL locale di Home Assistant noto"
+    },
+    "install_apk_mismatch": {
+      "message": "L'APK non corrisponde a hapanel.json (sha256) – copia di nuovo entrambi i file"
+    },
+    "install_version_unknown": {
+      "message": "La versione {version} non è disponibile (disponibili: {available})."
+    },
+    "fetch_no_source": {
+      "message": "Nessuna sorgente per gli aggiornamenti dell'app impostata nelle opzioni di HA Panel."
+    },
+    "fetch_failed": {
+      "message": "Nuova versione non disponibile: {error}"
+    },
+    "login_no_entry": {
+      "message": "HA Panel non è configurato."
+    },
+    "install_adb_unauthorized": {
+      "message": "{display}: l'accesso adb non è ancora consentito sul display ({host}) – conferma la richiesta sul display."
+    },
+    "install_adb_unreachable": {
+      "message": "{display}: adb non raggiungibile ({host}, porta 5555)."
+    },
+    "adb_pair_failed": {
+      "message": "Accesso adb non consentito: {state}"
+    },
+    "adb_switch_failed": {
+      "message": "Il display non ha commutato adb"
+    },
+    "relay_failed": {
+      "message": "Impossibile commutare il relè"
+    },
+    "adb_unreachable": {
+      "message": "adb sul display non è raggiungibile (attiva adb o il debug di rete sul display)"
+    },
+    "restart_failed": {
+      "message": "Riavvio non riuscito: {error}"
+    },
+    "thermostat_failed": {
+      "message": "Il termostato non ha accettato la modifica"
+    },
+    "invalid_schedule": {
+      "message": "Programmazione non valida: {error}"
+    }
+  },
+  "services": {
+    "install": {
+      "name": "Installa HA Panel",
+      "description": "Installa o aggiorna HA Panel su uno Shelly Wall Display tramite adb (indirizzo IP del display) e ne configura l'accesso (approvato subito).",
+      "fields": {
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "Percorso URL della dashboard mostrata dal display (necessario per un nuovo display)."
+        },
+        "update_only": {
+          "name": "Solo aggiornamento",
+          "description": "Installa solo l'app; mantieni accesso, chiave e impostazioni."
+        },
+        "host": {
+          "name": "Indirizzo IP",
+          "description": "Indirizzo IP del display (adb su Wi-Fi sulla porta 5555 deve essere attivo)."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Nome visualizzato per l'accesso."
+        }
+      }
+    },
+    "fetch_update": {
+      "name": "Scarica aggiornamento app",
+      "description": "Scarica l'ultima versione dell'app dalla sorgente configurata (checksum verificato, versione precedente conservata)."
+    },
+    "adb_pair": {
+      "name": "Consenti accesso adb",
+      "description": "Si connette con la propria chiave adb e attende fino a 60 s l'approvazione sul display (“Consentire il debug USB?” → Consenti sempre).",
+      "fields": {
+        "device_id": {
+          "name": "Display",
+          "description": "Dispositivo HA Panel"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HA Panel – opzioni",
+        "menu_options": {
+          "source": "Sorgente per gli aggiornamenti dell'app",
+          "add_display": "Configura display"
+        }
+      },
+      "source": {
+        "title": "HA Panel – opzioni",
+        "description": "Sorgente per le nuove versioni dell'app: URL di base che fornisce hapanel.json e hapanel.apk (es. {example_local}, in seguito {example_github}). Vuoto: inserisci i file manualmente in /config/hapanel/. Versioni beta: i display con canale di aggiornamento “Beta” ricevono anche le pre-release. Lascia vuota la sorgente beta per usare automaticamente le pre-release di GitHub quando la sorgente è GitHub.",
+        "data": {
+          "apk_source": "Sorgente per gli aggiornamenti dell'app",
+          "apk_source_beta": "Sorgente per le versioni beta (opzionale)"
+        }
+      },
+      "add_display": {
+        "title": "Configura display",
+        "description": "Indirizzo IP dello Shelly Wall Display (suggerimenti: Wall Display dell'integrazione Shelly).",
+        "data": {
+          "host": "Indirizzo IP",
+          "name": "Nome (opzionale)"
+        }
+      },
+      "adb": {
+        "title": "Attiva adb su {display}",
+        "description": "HA Panel si installa tramite adb su Wi-Fi (porta 5555), ma {display} ({ip}) non risponde lì.\n\nAttiva adb sul display (una sola volta):\n1. Impostazioni › Generale › Info dispositivo: tocca le righe Firmware (F) e Hardware (H) – X2 dal firmware 2.8.4: H F H H F F F F, firmware precedenti e altri modelli: F H F F H F H H. Si aprono le opzioni sviluppatore Shelly; in fondo tocca “Apri impostazioni Android”.\n2. Opzioni sviluppatore: attiva Debug USB.\n3. Collega un computer via USB, esegui `adb devices`, conferma sul display, poi `adb tcpip 5555`.\n\nUn Wall Display originale (solo app Shelly Stargate) richiede prima il jailbreak. Invia per verificare di nuovo."
+      },
+      "pair_failed": {
+        "title": "adb non consentito su {display}",
+        "description": "HA Panel non è riuscito ad accedere tramite adb ({state}). Sul display spunta **Consenti sempre da questo computer** e tocca **Consenti** quando appare “Consentire il debug USB?”. Invia per riprovare."
+      },
+      "dashboard": {
+        "title": "Configura HA Panel su {display}",
+        "description": "HA Panel verrà installato sul display ({ip}): diventa la schermata iniziale, mantiene adb di rete sulla porta 5555 e disattiva adb durante il funzionamento normale. L'integrazione configura accesso e chiave.",
+        "data": {
+          "dashboard": "Dashboard"
+        }
+      },
+      "done": {
+        "title": "Integrazione Shelly per {display}",
+        "description": "HA Panel è installato su {display}. Il display è ancora configurato nell'integrazione Shelly ({shelly}).\n\nLa disattivazione evita entità duplicate. Una volta connesso HA Panel, la riparazione “Completa il passaggio da Shelly” elenca automazioni, script e aiutanti interessati e può riprendere gli ID entità precedenti.",
+        "data": {
+          "disable_shelly": "Disattiva voce Shelly"
+        }
+      }
+    },
+    "progress": {
+      "pair": "Connessione a {display} tramite adb. Se il display chiede “Consentire il debug USB?”, spunta “Consenti sempre” e tocca “Consenti” (attesa fino a 60 s).",
+      "install": "Installazione di HA Panel su {display} (trasferimento APK, schermata iniziale, permessi) – richiede fino a due minuti."
+    },
+    "abort": {
+      "missing": "Il display non è più nell'integrazione Shelly.",
+      "no_dashboard": "Non esiste alcuna dashboard con un proprio URL.",
+      "install_failed": "Installazione su {display} non riuscita: {error}"
+    },
+    "error": {
+      "unreachable": "La porta 5555 non è ancora raggiungibile.",
+      "invalid_host": "Indirizzo IP non valido."
+    }
+  }
+}

@@ -256,7 +256,7 @@ class Analyzer:
                 hint=M("hint_icon_foreign"),
             )
 
-    def _action(self, node: _Node, action: Any, path: PathT) -> None:
+    def _action(self, node: _Node, action: Any, path: PathT, extra: list[str] | None = None) -> None:
         if not isinstance(action, dict):
             return
         spec = self.caps["actions"]
@@ -270,7 +270,7 @@ class Analyzer:
                 hint=M("hint_action_unsupported"),
             )
             return
-        self._keys(node, action, path, spec["keys"], what=M("what_action_option", act=act_name(path[-1])))
+        self._keys(node, action, path, [*spec["keys"], *(extra or [])], what=M("what_action_option", act=act_name(path[-1])))
         if name == "navigate":
             self._navigation(node, action.get("navigation_path"), path)
         conf = action.get("confirmation")
@@ -402,6 +402,10 @@ class Analyzer:
 
     def _style(self, node: _Node, key: str, val: Any) -> None:
         """card_mod bzw. Bubble-styles gegen den Stil-Standard: nur melden, was außerhalb liegt."""
+        if key == "styles" and isinstance(val, dict):
+            # button-card: styles als Objekt je Teil (card, name, custom_fields …) – Umfang regelt die Kartenspezifikation
+            # („partial“), kein CSS-Text für den Stil-Standard (0.61.0b6)
+            return
         source = "card_mod" if key == "card_mod" else "bubble"
         out = stylecheck.outside(self.style or {}, source, val)
         items = [*out["prop"], *out["sel"], *out["tpl"]]
@@ -413,11 +417,14 @@ class Analyzer:
 
     def _common_values(self, node: _Node, obj: dict[str, Any], path: PathT, good: list[str]) -> None:
         """Werte gemeinsamer Schlüssel prüfen (Aktionen, Sichtbarkeit, Icons …)."""
+        # ab 0.61.0b6: kartenspezifische Aktionsoptionen (App-Spezifikation „action_keys“, z. B. button-card protect)
+        cspec = (self.caps.get("cards") or {}).get(obj.get("type")) if isinstance(obj.get("type"), str) else None
+        extra = (cspec or {}).get("action_keys") or []
         for key in good:
             val = obj[key]
             kpath = path + [key]
             if key.endswith("tap_action") or key.endswith("hold_action"):
-                self._action(node, val, kpath)
+                self._action(node, val, kpath, extra)
             elif key in ("visibility", "conditions"):
                 self._conditions(node, val, kpath)
             elif key == "icon":
@@ -519,7 +526,7 @@ class Analyzer:
         if spec is None:
             node.add(UNSUPPORTED, M("badge_unsupported", btype=btype), path)
             return node
-        good = self._keys(node, badge, path, ["type", "visibility", *spec["keys"]], what=M("what_option"))
+        good = self._keys(node, badge, path, ["type", "visibility", *spec["keys"]], spec.get("superfluous"), what=M("what_option"))
         # show_name als Text: kein Befund (ab 0.25.2). HA wertet es nur als wahr/falsch (Text wird nie angezeigt), die App ebenso.
         self._common_values(node, badge, path, good)
         return node

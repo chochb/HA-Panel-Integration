@@ -18,7 +18,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import assist_satellite, daynight, layout, saver, thermostat
+from . import assist_satellite, cards, daynight, gestures, layout, saver, thermostat
 from .const import DOMAIN, STATIC_URL
 from .devices import DeviceError, display_name, get_hub
 
@@ -30,13 +30,21 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_config_away, ws_config_on_device, ws_config_auto_mode,
-                    ws_config_setting, ws_device_app, ws_config_order):
+                    ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
+                    ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_device_gestures,
+                    ws_config_pixabay, ws_device_weather_photos, ws_config_saver_next, ws_device_photo_ban):
         websocket_api.async_register_command(hass, handler)
+    if getattr(hass, "http", None) is not None:
+        from .pixabay import PixabayImageView
+
+        hass.http.register_view(PixabayImageView())
 
 
 def _hash() -> str:
-    return hashlib.sha1((Path(__file__).parent / "frontend" / PANEL_JS).read_bytes()).hexdigest()[:10]
+    # Panel, Übersetzungsmodul und eine Datei je Sprache (frontend/i18n/*.json) bestimmen die Version im Abruf-URL
+    frontend_dir = Path(__file__).parent / "frontend"
+    files = [frontend_dir / PANEL_JS, frontend_dir / "hapanel-i18n.js", *sorted((frontend_dir / "i18n").glob("*.json"))]
+    return hashlib.sha1(b"".join(f.read_bytes() for f in files)).hexdigest()[:10]
 
 
 async def async_register_panel(hass: HomeAssistant) -> None:
@@ -78,6 +86,7 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "voice": assist_satellite.config(dev),
         # ab 0.55.0 (HP-043): Bildschirmschoner
         "saver": saver.config(dev),
+        "gestures": gestures.config(dev),
         # ab 0.59.0: Dynamic Badges (Live-Aktivitäten als Badges)
         "badges": _badges(hass, dev_id),
         "wake_words": assist_satellite.WAKE_WORDS,
@@ -341,6 +350,106 @@ def ws_device_voice(hass: HomeAssistant, connection: websocket_api.ActiveConnect
 
 
 @websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/gestures", vol.Required("device_id"): str,
+                                  vol.Required("gestures"): list})
+@websocket_api.async_response
+async def ws_config_gestures(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0 (HP-108): Gesten und Kombinationen eines Displays ersetzen (Gesten-Builder der Konfigseite)."""
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_gestures(msg["device_id"], msg["gestures"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/gestures", vol.Required("device_id"): str,
+                                  vol.Required("gestures"): list})
+@websocket_api.async_response
+async def ws_device_gestures(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0 (HP-108): in der App geänderte Kombinationen übernehmen (ohne Rücksendung)."""
+    if _own_display(hass, connection, msg["device_id"]) is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    try:
+        await get_hub(hass).async_set_gestures(msg["device_id"], msg["gestures"], from_display=True)
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    connection.send_result(msg["id"])
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/pixabay", vol.Optional("key"): str})
+@websocket_api.async_response
+async def ws_config_pixabay(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0b4: Pixabay-Schlüssel prüfen und speichern (leer = entfernen); ohne key nur Status."""
+    from . import pixabay
+
+    if "key" in msg:
+        try:
+            await pixabay.async_set_key(hass, msg["key"])
+        except pixabay.PixabayError as err:
+            connection.send_error(msg["id"], "pixabay", str(err))
+            return
+    connection.send_result(msg["id"], {"set": bool(pixabay.api_key(hass))})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/weather_photos", vol.Required("device_id"): str,
+                                  vol.Required("condition"): str, vol.Optional("phase", default="day"): str,
+                                  vol.Optional("orientation", default="landscape"): str, vol.Optional("motif"): str})
+@websocket_api.async_response
+async def ws_device_weather_photos(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0b4: Wetterfotos von Pixabay für den Schoner (url = eigene Auslieferung, by, link)."""
+    from . import pixabay
+
+    dev = _own_display(hass, connection, msg["device_id"])
+    if dev is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    motif = msg.get("motif") or str((dev.get("saver") or {}).get("photo_motif") or "landscape")
+    try:
+        photos = await pixabay.async_search(hass, msg["condition"], msg["phase"], msg["orientation"], motif=motif)
+    except pixabay.PixabayError as err:
+        connection.send_error(msg["id"], "pixabay", str(err))
+        return
+    connection.send_result(msg["id"], {"photos": photos})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/dictate", vol.Required("device_id"): str,
+                                  vol.Required("op"): vol.In(["start", "audio", "end", "stop"]),
+                                  vol.Required("session"): str, vol.Optional("data"): str})
+@callback
+def ws_device_dictate(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0 (HP-106): Spracheingabe für Textfelder – start, audio (PCM 16 kHz, base64), end, stop.
+    Ergebnis kommt als „dictate_event“ (text, listening_end, error) über die Display-Verbindung."""
+    from . import dictate
+
+    if _own_display(hass, connection, msg["device_id"]) is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    hub = get_hub(hass)
+    dev_id = msg["device_id"]
+
+    def send(payload: dict[str, Any]) -> None:
+        if fn := hub.online.get(dev_id):
+            fn(payload)
+
+    d = dictate.get(hass, dev_id, send)
+    op = msg["op"]
+    if op == "start":
+        d.start(msg["session"], connection.user.id if connection.user else None)
+    elif op == "audio":
+        d.audio(msg["session"], msg.get("data"))
+    elif op == "end" and msg["session"] == d.session:
+        d.end()
+    elif op == "stop" and msg["session"] == d.session:
+        d.stop()
+    connection.send_result(msg["id"])
+
+
+@websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/away", vol.Required("away"): bool,
                                   vol.Optional("device_ids"): [str]})
 @websocket_api.async_response
@@ -415,6 +524,29 @@ async def ws_config_setting(hass: HomeAssistant, connection: websocket_api.Activ
 
 
 @websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/card", vol.Required("device_id"): str,
+                                  vol.Required("card"): vol.In(list(cards.CARDS)), vol.Required("action"): vol.In(["reset", "copy"]),
+                                  vol.Optional("targets", default=[]): [str]})
+@websocket_api.async_response
+async def ws_config_card(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0: Kartenmenü – Karte auf Standard zurücksetzen bzw. auf andere Displays übernehmen."""
+    hub = get_hub(hass)
+    await hub.async_load()
+    if msg["device_id"] not in hub.devices:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    try:
+        if msg["action"] == "reset":
+            skipped = {msg["device_id"]: await cards.async_reset(hass, hub, msg["device_id"], msg["card"])}
+        else:
+            skipped = await cards.async_copy(hass, hub, msg["device_id"], msg["card"], msg["targets"])
+    except (DeviceError, TypeError, ValueError) as err:
+        connection.send_error(msg["id"], "failed", str(err) or type(err).__name__)
+        return
+    connection.send_result(msg["id"], {**_display(hass, hub, msg["device_id"]), "skipped": {k: v for k, v in skipped.items() if v}})
+
+
+@websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/device/app", vol.Required("device_id"): str,
                                   vol.Required("action"): vol.In(["stargate", "hapanel", "uninstall", "factory_reset"])})
 @websocket_api.async_response
@@ -439,3 +571,30 @@ async def ws_device_app(hass: HomeAssistant, connection: websocket_api.ActiveCon
         connection.send_result(msg["id"], {"id": dev_id, "removed": True})
         return
     connection.send_result(msg["id"], _display(hass, hub, dev_id))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/saver_next", vol.Required("device_id"): str,
+                                  vol.Optional("ban", default=False): bool})
+@callback
+def ws_config_saver_next(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0b9: Schoner auf dem Display zum nächsten Bild; ban = aktuelles Pixabay-Bild nie wieder zeigen."""
+    send = get_hub(hass).online.get(msg["device_id"])
+    if send is None:
+        connection.send_error(msg["id"], "offline", "Display not connected")
+        return
+    send({"type": "saver_next", "ban": msg["ban"]})
+    connection.send_result(msg["id"], {"sent": True})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/photo_ban", vol.Required("device_id"): str,
+                                  vol.Required("url"): str})
+@websocket_api.async_response
+async def ws_device_photo_ban(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.61.0b9: Display meldet das gerade gezeigte Bild als unpassend (nur Pixabay-Bilder)."""
+    from . import pixabay
+
+    if _own_display(hass, connection, msg["device_id"]) is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    connection.send_result(msg["id"], {"banned": await pixabay.async_ban(hass, msg["url"])})

@@ -377,6 +377,8 @@ class DeviceHub:
             self.push_voice(dev_id)
         if entry.get("saver"):
             self.push_saver(dev_id)
+        if isinstance(entry.get("gesture_combos"), list):
+            self.push_gestures(dev_id)
 
     # --- MAC (ab 0.43.0, HP-081) ---
     # Ab Android 11 (XL, X2i) liefert NetworkInterface.hardwareAddress Apps keine MAC. Die Integration ermittelt sie
@@ -665,6 +667,36 @@ class DeviceHub:
             async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
         self.push_saver(dev_id)
         return cfg
+
+    # --- Gesten-Builder (ab 0.61.0, HP-108, gestures.py) ---
+
+    def push_gestures(self, dev_id: str) -> None:
+        """Kombinationen ans Display (App ab 2.29; ältere Apps ignorieren den Auftrag)."""
+        from . import gestures
+
+        send = self.online.get(dev_id)
+        dev = self.devices.get(dev_id)
+        if send is not None and dev is not None:
+            send(gestures.payload(dev))
+
+    async def async_set_gestures(self, dev_id: str, combos: Any, from_display: bool = False) -> list[dict[str, Any]]:
+        """Kombinationen ersetzen (Konfigseite oder App). Liefert die gespeicherte Liste."""
+        from . import gestures
+
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        dev["gesture_combos"] = gestures.normalize(combos)
+        # Ereignistypen der Entität „Geste“ = Namen der Kombinationen mit Aktion „ha“
+        hw = dict(dev.get("hardware") or {})
+        hw["gestures"] = [c["name"] for c in dev["gesture_combos"] if c["action"] == "ha"]
+        dev["hardware"] = hw
+        self._save()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        if not from_display:
+            self.push_gestures(dev_id)
+        return dev["gesture_combos"]
 
     # --- Sprachassistent (ab 0.46.0, HP-085, assist_satellite.py) ---
 

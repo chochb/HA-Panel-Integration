@@ -1534,3 +1534,73 @@ def test_daynight_desired() -> None:
     assert daynight.desired(None, cfg, datetime(2026, 1, 1, 7, 0)) is False
     assert daynight.desired(None, cfg, datetime(2026, 1, 1, 20, 59)) is False
     assert daynight.config({"auto_mode": {"source": "switch"}})["source"] == "sun"
+
+
+async def test_card_menu(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 0.61.0: Kartenmenü – Karte zurücksetzen bzw. auf andere Displays übernehmen."""
+    await _setup(hass)
+    for dev_id in ("az", "wz"):
+        device = await hass_ws_client(hass)
+        await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": dev_id, "app_version": "2.28"})
+        assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/config/saver", "device_id": "az",
+                        "changes": {"photos": "zufall", "photo_interval": 90, "content": "photos", "dim": 30}})
+    assert (await ws.receive_json())["success"]
+    await ws.send_json({"id": 2, "type": "hapanel/config/card", "device_id": "az", "card": "photos", "action": "copy", "targets": ["wz"]})
+    res = await ws.receive_json()
+    assert res["success"], res
+    from custom_components.hapanel.devices import get_hub
+
+    hub = get_hub(hass)
+    assert hub.devices["wz"]["saver"]["photos"] == "zufall" and hub.devices["wz"]["saver"]["photo_interval"] == 90
+    assert hub.devices["wz"]["saver"].get("dim", 0) == 0  # andere Karte bleibt
+    await ws.send_json({"id": 3, "type": "hapanel/config/card", "device_id": "az", "card": "photos", "action": "reset"})
+    assert (await ws.receive_json())["success"]
+    assert hub.devices["az"]["saver"]["photos"] == "" and hub.devices["az"]["saver"]["dim"] == 30
+    await ws.send_json({"id": 4, "type": "hapanel/config/card", "device_id": "az", "card": "badges", "action": "copy", "targets": ["wz", "x"]})
+    assert (await ws.receive_json())["success"]
+    await ws.send_json({"id": 5, "type": "hapanel/config/card", "device_id": "az", "card": "gibtsnicht", "action": "reset"})
+    assert not (await ws.receive_json())["success"]
+    await ws.send_json({"id": 6, "type": "hapanel/config/card", "device_id": "az", "card": "wake", "action": "copy", "targets": ["wz"]})
+    assert (await ws.receive_json())["success"]
+
+
+async def test_gesture_builder(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 0.61.0 (HP-108): Gesten-Builder – Liste setzen, ans Display schicken, App-Änderung ohne Rücksendung."""
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "2.29"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    ws = await hass_ws_client(hass)
+    combos = [
+        {"name": "Licht", "seq": "tap2,tap2", "action": "entity", "target": "light.flur"},
+        {"name": "Dienst", "seq": "down2", "action": "service", "target": "light.toggle"},
+        {"name": "Skript", "seq": "fromleft1", "action": "script", "target": "script.gute_nacht"},
+        {"name": "Kaputt", "seq": "wink1", "action": "ha"},
+        {"name": "Doppelt", "seq": "tap2,tap2", "action": "ha"},
+        {"name": "Ohne Ziel", "seq": "up3", "action": "entity"},
+    ]
+    await ws.send_json({"id": 1, "type": "hapanel/config/gestures", "device_id": "az", "gestures": combos})
+    res = await ws.receive_json()
+    assert res["success"], res
+    got = res["result"]["gestures"]
+    assert [g["name"] for g in got] == ["Licht", "Skript"]
+    assert got[0]["target"] == "light.flur"
+    msg = await device.receive_json()
+    while msg.get("event", {}).get("type") != "set_gestures":
+        msg = await device.receive_json()
+    assert [g["name"] for g in msg["event"]["gestures"]] == ["Licht", "Skript"]
+    await device.send_json({"id": 2, "type": "hapanel/device/gestures", "device_id": "az",
+                            "gestures": [{"name": "Radio", "seq": "right2", "action": "ha"}]})
+    assert (await device.receive_json())["success"]
+    from custom_components.hapanel.devices import get_hub
+
+    hub = get_hub(hass)
+    assert hub.devices["az"]["gesture_combos"] == [{"name": "Radio", "seq": "right2", "action": "ha"}]
+    assert hub.devices["az"]["hardware"]["gestures"] == ["Radio"]
+    await ws.send_json({"id": 2, "type": "hapanel/config/card", "device_id": "az", "card": "gestures", "action": "reset"})
+    assert (await ws.receive_json())["success"]
+    assert hub.devices["az"]["gesture_combos"][0]["action"] == "restart"
