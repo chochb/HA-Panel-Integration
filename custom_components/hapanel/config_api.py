@@ -398,7 +398,8 @@ async def ws_config_pixabay(hass: HomeAssistant, connection: websocket_api.Activ
 
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/device/weather_photos", vol.Required("device_id"): str,
                                   vol.Required("condition"): str, vol.Optional("phase", default="day"): str,
-                                  vol.Optional("orientation", default="landscape"): str, vol.Optional("motif"): str})
+                                  vol.Optional("orientation", default="landscape"): str, vol.Optional("motif"): str,
+                                  vol.Optional("motifs"): [str]})
 @websocket_api.async_response
 async def ws_device_weather_photos(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """ab 0.61.0b4: Wetterfotos von Pixabay für den Schoner (url = eigene Auslieferung, by, link)."""
@@ -408,9 +409,12 @@ async def ws_device_weather_photos(hass: HomeAssistant, connection: websocket_ap
     if dev is None:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
-    motif = msg.get("motif") or str((dev.get("saver") or {}).get("photo_motif") or "landscape")
+    # ab 0.63.0b3: mehrere Motive (Treffer gemischt)
+    motifs = msg.get("motifs") or ([msg["motif"]] if msg.get("motif") else None) or list((dev.get("saver") or {}).get("photo_motifs") or ["landscape"])
     try:
-        photos = await pixabay.async_search(hass, msg["condition"], msg["phase"], msg["orientation"], motif=motif)
+        photos = []
+        for motif in motifs[:4]:
+            photos += await pixabay.async_search(hass, msg["condition"], msg["phase"], msg["orientation"], motif=motif)
     except pixabay.PixabayError as err:
         connection.send_error(msg["id"], "pixabay", str(err))
         return

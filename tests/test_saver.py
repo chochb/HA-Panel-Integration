@@ -40,8 +40,9 @@ def test_pixabay_motif_filter():
     assert not pixabay.fits("night, clouds, castle, landscape", "cloudy", "night", "landscape")
     assert pixabay.fits("night, clouds, city, skyline", "cloudy", "night", "city")
     assert not pixabay.fits("moon, night, clouds", "cloudy", "night", "landscape")
-    assert saver.normalize({"photo_motif": "city"})["photo_motif"] == "city"
-    assert saver.normalize({"photo_motif": "x"})["photo_motif"] == "landscape"
+    assert saver.normalize({"photo_motifs": ["city", "x"]})["photo_motifs"] == ["city"]
+    assert saver.normalize({"photo_motifs": ["x"]})["photo_motifs"] == ["landscape"]
+    assert saver.config({"saver": {"photo_source": "weather", "photo_motif": "forest"}})["photo_motifs"] == ["forest"]
 
 
 def test_backdrop():

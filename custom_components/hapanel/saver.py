@@ -47,7 +47,7 @@ DEFAULTS: dict[str, Any] = {
     "photo_transition": "fade",   # ab 0.58.0b5: fade | kenburns (überblenden + langsamer Zoom) | cut
     "weather_source": "repo",     # ab 0.61.0b5: repo (HA-Panel-Fotos) | pixabay (Schlüssel in der Integration)
     "transition_ms": 1500,        # Dauer des Übergangs
-    "photo_motif": "landscape",   # ab 0.61.0b9: Motiv der Pixabay-Wetterfotos: landscape | sky | city | forest
+    "photo_motifs": ["landscape"],  # ab 0.63.0b3: Motive der Pixabay-Wetterfotos (Mehrfachauswahl): landscape | sky | city | forest
     "backdrop": "tiles",          # ab 0.61.0b8: Lesbarkeit auf Fotos: tiles (getönte Kacheln) | scrim (weicher Verlauf) | none
     # ab 0.61.0 (HP-110): Lage und Größe je Inhalt (Raster 3×3; gleiche Stelle = untereinander, nie überlappend),
     # Uhr-Optionen wie die HA-Uhrkarte, Inhalte der Info-Entitäten wie die Kachelkarte
@@ -118,6 +118,9 @@ def _migrate_change(raw: dict[str, Any]) -> dict[str, Any]:
         pc = raw.get("photo_change")
         out["change_timer"] = pc not in ("weather", "off")
         out["change_phase"] = out["change_weather"] = pc == "weather"
+    if "photo_motifs" not in raw and raw.get("photo_motif"):
+        out["photo_motifs"] = [raw["photo_motif"]]
+    out.pop("photo_motif", None)
     if "motif_topics" not in raw and raw.get("motif_topic"):
         out["motif_topics"] = [raw["motif_topic"]]
     out.pop("photo_change", None)
@@ -172,7 +175,9 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["change_phase"] = bool(cfg.get("change_phase")) and out["photo_source"] in ("weather", "motif")
     out["change_weather"] = bool(cfg.get("change_weather")) and out["photo_source"] == "weather"
     out["weather_source"] = "pixabay" if cfg.get("weather_source") in ("pixabay", "pexels") else "repo"
-    out["photo_motif"] = cfg.get("photo_motif") if cfg.get("photo_motif") in ("landscape", "sky", "city", "forest") else "landscape"
+    pm = cfg.get("photo_motifs")
+    pm = [x for x in ("landscape", "sky", "city", "forest") if x in pm] if isinstance(pm, list) else []
+    out["photo_motifs"] = pm or list(DEFAULTS["photo_motifs"])
     out["backdrop"] = cfg.get("backdrop") if cfg.get("backdrop") in ("tiles", "scrim", "none") else "tiles"
     pt = cfg.get("photo_transition")
     out["photo_transition"] = pt if pt in PHOTO_TRANSITIONS else DEFAULTS["photo_transition"]

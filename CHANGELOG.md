@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.63.0b3 (beta)
+
+- Weather photos from Pixabay: several motifs at once (multi-select; needs app 2.30b4).
+
 ## 0.63.0b2 (beta)
 
 Needs app 2.30b3.
