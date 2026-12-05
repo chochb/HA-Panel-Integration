@@ -24,6 +24,23 @@
       }
       return orig.call(document, t);
     };
+
+  // built-in cards whose entity list HA computes at render time from all states (not part of the subscribed config)
+  function maintenance() {
+    var out = [];
+    var ents = __hass.entities || {};
+    Object.keys(__hass.states).forEach(function (id) {
+      var st = __hass.states[id], dom = id.split('.')[0], dc = (st.attributes || {}).device_class;
+      if (ents[id] && ents[id].hidden) return;
+      if ((dom === 'sensor' && dc === 'battery') || (dom === 'binary_sensor' && (dc === 'battery' || dc === 'problem'))) out.push(id);
+    });
+    return out;
+  }
+  var PLAIN = {
+    'home-summary': function (card) {
+      return card.summary === 'maintenance' ? { entities: maintenance() } : null;
+    },
+  };
     try { return fn(); } finally { document.createElement = orig; }
   }
 
@@ -62,6 +79,10 @@
   function enrich(card) {
     if (!card || typeof card !== 'object') return;
     var t = typeof card.type === 'string' && card.type.indexOf('custom:') === 0 ? card.type.slice(7) : null;
+    var pl = typeof card.type === 'string' && PLAIN[card.type];
+    if (pl) {
+      try { var r = pl(card); if (r) card.hp = r; } catch (e) { console.warn('hp card ' + card.type + ': ' + (e && e.message || e)); }
+    }
     var h = t && HANDLERS[t];
     if (h) {
       try {
@@ -73,6 +94,7 @@
     }
     ['cards', 'sections', 'badges'].forEach(function (k) { if (Array.isArray(card[k])) card[k].forEach(enrich); });
     if (card.card) enrich(card.card);
+    if (card.sidebar) enrich(card.sidebar);
   }
 
   globalThis.__hpEnrich = function (config) {
