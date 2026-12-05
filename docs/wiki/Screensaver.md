@@ -34,11 +34,15 @@ night, day photos tinted at twilight. HA-Panel photos are CC0 / public domain an
 ([credits](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Pixabay photos are searched and served
 by Home Assistant (the key never leaves HA); **Doesn't fit** hides the current Pixabay photo for good.
 
+**Time of day in 6 steps** (from 1.1.0b4 / app 2.32b4) by sun elevation: night (below −6°), dawn twilight (−6…0°,
+rising), sunrise (0…8°), day, sunset (8…0°, setting), dusk twilight (0…−6°).
+
 **Own photos by time of day** (from 1.1.0b2 / app 2.32b2): with the trigger *On time-of-day change*, the
 screensaver shows only photos whose subfolder or file name contains a time-of-day word, e.g. a media folder
-`Screensaver` with subfolders `Morning`, `Day`, `Evening`, `Night` (also German *Morgen/Tag/Abend/Nacht*,
-*sunrise/sunset* and the other panel languages), or file names like `lake_evening.jpg`. Photos without such a word are
-used when nothing matches the current time of day; at dawn and dusk without matching photos, day photos are used.
+`Screensaver` with subfolders `Dawn`, `Sunrise`, `Day`, `Sunset`, `Dusk`, `Night` (German *Morgendämmerung,
+Sonnenaufgang, Tag, Sonnenuntergang, Abenddämmerung, Nacht*; *Morning/Morgen* counts as sunrise, *Evening/Abend* as
+sunset; other panel languages too), or file names like `lake_sunset.jpg`. If a step has no photos, the coarser step
+(morning/evening) is used, then photos without such a word, then day photos.
 Only one subfolder level below an added folder is read. **Test time of day** (Weather, Theme, Own) shows the images of
 a chosen time of day for 2 minutes while the screensaver runs.
 

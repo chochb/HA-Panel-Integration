@@ -576,8 +576,8 @@
   "Wechsel bei {0}": "changement selon {0}",
   "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Déclencheurs d’une nouvelle image, combinables à volonté. Sans déclencheur, la première image reste.",
   "Bei Tageszeitwechsel": "Au changement de moment de la journée",
-  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Les photos correspondent au moment de la journée (matin, jour, soir, nuit) et changent avec lui",
-  "Fotos passen zur Tageszeit: Unterordner oder Dateinamen mit Morgen, Tag, Abend oder Nacht (auch Sonnenaufgang, Sonnenuntergang). Fotos ohne solches Wort kommen, wenn nichts Passendes da ist.": "Les photos correspondent au moment de la journée : sous-dossiers ou noms de fichiers avec matin, jour, soir ou nuit (aussi aube, coucher de soleil). Les photos sans un tel mot s'affichent si rien ne correspond.",
+  "Fotos passen zur Tageszeit (Dämmerung, Sonnenaufgang, Tag, Sonnenuntergang, Nacht) und wechseln mit ihr": "Les photos suivent le moment de la journée (crépuscule, lever, jour, coucher, nuit) et changent avec lui",
+  "Fotos passen zur Tageszeit (6 Stufen nach Sonnenstand): Unterordner oder Dateinamen mit Morgendämmerung, Sonnenaufgang (oder Morgen), Tag, Sonnenuntergang (oder Abend), Abenddämmerung, Nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort.": "Les photos suivent le moment de la journée (6 étapes selon le soleil) : sous-dossiers ou noms de fichiers avec aube, lever du soleil (ou matin), jour, coucher du soleil (ou soir), crépuscule, nuit. Si une étape manque, l'étape plus grossière suivante est utilisée, puis les photos sans tel mot.",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nouvelle image le matin, le jour, le soir et la nuit (selon le soleil)",
   "Bei Wetterwechsel": "Au changement de météo",
   "Hintergrund": "Arrière-plan",
@@ -606,7 +606,9 @@
   "Echte Tageszeit": "Heure réelle",
   "Tageszeit testen": "Tester le moment de la journée",
   "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Affiche les images du moment choisi tant que l'économiseur tourne. Après 2 minutes, retour à l'heure réelle.",
-  "Morgen": "Matin",
   "Tag": "Jour",
-  "Abend": "Soir"
+  "Morgendämmerung": "Aube",
+  "Sonnenaufgang": "Lever du soleil",
+  "Sonnenuntergang": "Coucher du soleil",
+  "Abenddämmerung": "Crépuscule"
 }

@@ -576,8 +576,8 @@
   "Wechsel bei {0}": "wissel bij {0}",
   "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Triggers voor een nieuwe afbeelding, vrij te combineren. Zonder trigger blijft de eerste afbeelding staan.",
   "Bei Tageszeitwechsel": "Bij wisseling van tijdstip",
-  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Foto's passen bij het tijdstip (ochtend, dag, avond, nacht) en wisselen mee",
-  "Fotos passen zur Tageszeit: Unterordner oder Dateinamen mit Morgen, Tag, Abend oder Nacht (auch Sonnenaufgang, Sonnenuntergang). Fotos ohne solches Wort kommen, wenn nichts Passendes da ist.": "Foto's passen bij het tijdstip: submappen of bestandsnamen met ochtend, dag, avond of nacht (ook zonsopgang, zonsondergang). Foto's zonder zo'n woord verschijnen als niets past.",
+  "Fotos passen zur Tageszeit (Dämmerung, Sonnenaufgang, Tag, Sonnenuntergang, Nacht) und wechseln mit ihr": "Foto's passen bij het tijdstip (schemering, zonsopgang, dag, zonsondergang, nacht) en wisselen mee",
+  "Fotos passen zur Tageszeit (6 Stufen nach Sonnenstand): Unterordner oder Dateinamen mit Morgendämmerung, Sonnenaufgang (oder Morgen), Tag, Sonnenuntergang (oder Abend), Abenddämmerung, Nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort.": "Foto's volgen het tijdstip (6 stappen naar zonnestand): submappen of bestandsnamen met ochtendschemering, zonsopgang (of ochtend), dag, zonsondergang (of avond), avondschemering, nacht. Ontbreekt een stap, dan de volgende grovere, daarna foto's zonder zo'n woord.",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nieuwe afbeelding bij ochtend, dag, avond en nacht (volgens zonnestand)",
   "Bei Wetterwechsel": "Bij weerswisseling",
   "Hintergrund": "Achtergrond",
@@ -606,7 +606,9 @@
   "Echte Tageszeit": "Echt tijdstip",
   "Tageszeit testen": "Tijdstip testen",
   "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Toont de afbeeldingen voor het gekozen tijdstip zolang de schermbeveiliging loopt. Na 2 minuten weer het echte tijdstip.",
-  "Morgen": "Ochtend",
   "Tag": "Dag",
-  "Abend": "Avond"
+  "Morgendämmerung": "Ochtendschemering",
+  "Sonnenaufgang": "Zonsopgang",
+  "Sonnenuntergang": "Zonsondergang",
+  "Abenddämmerung": "Avondschemering"
 }

@@ -576,8 +576,8 @@
   "Wechsel bei {0}": "cambio con {0}",
   "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Attivatori per una nuova immagine, combinabili liberamente. Senza attivatore resta la prima immagine.",
   "Bei Tageszeitwechsel": "Al cambio del momento della giornata",
-  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Le foto corrispondono al momento della giornata (mattina, giorno, sera, notte) e cambiano con esso",
-  "Fotos passen zur Tageszeit: Unterordner oder Dateinamen mit Morgen, Tag, Abend oder Nacht (auch Sonnenaufgang, Sonnenuntergang). Fotos ohne solches Wort kommen, wenn nichts Passendes da ist.": "Le foto corrispondono al momento della giornata: sottocartelle o nomi di file con mattina, giorno, sera o notte (anche alba, tramonto). Le foto senza tale parola compaiono se nulla corrisponde.",
+  "Fotos passen zur Tageszeit (Dämmerung, Sonnenaufgang, Tag, Sonnenuntergang, Nacht) und wechseln mit ihr": "Le foto seguono il momento della giornata (crepuscolo, alba, giorno, tramonto, notte) e cambiano con esso",
+  "Fotos passen zur Tageszeit (6 Stufen nach Sonnenstand): Unterordner oder Dateinamen mit Morgendämmerung, Sonnenaufgang (oder Morgen), Tag, Sonnenuntergang (oder Abend), Abenddämmerung, Nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort.": "Le foto seguono il momento della giornata (6 fasi secondo il sole): sottocartelle o nomi di file con alba, sorgere del sole (o mattina), giorno, tramonto (o sera), crepuscolo, notte. Se manca una fase si usa la successiva più generica, poi le foto senza tale parola.",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nuova immagine a mattina, giorno, sera e notte (secondo il sole)",
   "Bei Wetterwechsel": "Al cambio del meteo",
   "Hintergrund": "Sfondo",
@@ -606,7 +606,9 @@
   "Echte Tageszeit": "Ora reale",
   "Tageszeit testen": "Prova momento della giornata",
   "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Mostra le immagini per il momento scelto finché il salvaschermo è attivo. Dopo 2 minuti torna l'ora reale.",
-  "Morgen": "Mattina",
   "Tag": "Giorno",
-  "Abend": "Sera"
+  "Morgendämmerung": "Alba",
+  "Sonnenaufgang": "Sorgere del sole",
+  "Sonnenuntergang": "Tramonto",
+  "Abenddämmerung": "Crepuscolo"
 }

@@ -64,6 +64,10 @@ def test_weather_source_and_pixabay_query():
     assert not pixabay.fits("thunderstorm, clouds, night, landscape", "cloudy", "night")
     assert not pixabay.fits("moon, clouds, night, landscape", "cloudy", "day")
     assert pixabay.query("unknown", "day") == "clouds landscape"
+    # ab 1.1.0b4: feine Stufen nach Sonnenstand
+    assert pixabay.query("sunny", "sunset").endswith("sunset") and "twilight" in pixabay.query("cloudy", "twilight_am")
+    assert pixabay.fits_topic("lake, blue hour, mountains", "nature", "twilight_pm")
+    assert not pixabay.fits_topic("lake, golden hour, mountains", "nature", "day")
 
 
 def test_photo_source_migration():

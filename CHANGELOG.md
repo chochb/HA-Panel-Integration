@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.1.0b4 (beta)
+
+- Screensaver time of day in 6 steps by sun elevation: dawn twilight (−6…0°), sunrise (0…8°), day, sunset, dusk
+  twilight, night (needs app 2.32b4). Applies to own photos (folder/file names), Theme and Pixabay weather photos;
+  if a fine step has no photos, the coarser morning/evening is used. *Test time of day* offers all 6 steps.
+
 ## 1.1.0b3 (beta)
 
 - Screensaver › Photos (Weather, Theme, Own): new *Test time of day* (morning, day, evening, night) – the display shows

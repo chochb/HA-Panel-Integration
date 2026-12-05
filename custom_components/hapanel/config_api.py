@@ -604,7 +604,7 @@ async def ws_device_app(hass: HomeAssistant, connection: websocket_api.ActiveCon
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/saver_next", vol.Required("device_id"): str,
                                   vol.Optional("ban", default=False): bool, vol.Optional("weather"): str,
-                                  vol.Optional("phase"): vol.In(["", "dawn", "day", "dusk", "night"])})
+                                  vol.Optional("phase"): vol.In(["", "dawn", "day", "dusk", "night", "twilight_am", "sunrise", "sunset", "twilight_pm"])})
 @callback
 def ws_config_saver_next(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """ab 0.61.0b9: Schoner auf dem Display zum nächsten Bild; ban = aktuelles Pixabay-Bild nie wieder zeigen."""
