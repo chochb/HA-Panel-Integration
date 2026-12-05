@@ -286,7 +286,8 @@ async def async_search(hass: HomeAssistant, condition: str, phase: str, orientat
             if pid.isdigit() and pid not in banned and src and fits(str(h.get("tags") or ""), condition, phase, motif):
                 _src[pid] = src
                 out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
-        if len(out) >= 20 or len(hits) < 100 or not key or not cache and page == 1:
+        # ab 1.2.0b1: bis zu 60 statt 20 Treffer je Suche (weniger Wiederholungen)
+        if len(out) >= 60 or len(hits) < 100 or not key or not cache and page == 1:
             break
     if len(out) < 5 and phase in COARSE:
         out += [x for x in await async_search(hass, condition, COARSE[phase], orientation, key, cache, motif) if x not in out]

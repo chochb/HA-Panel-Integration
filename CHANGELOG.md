@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.2.0b1 (beta)
+
+- Pixabay weather photos: up to 60 instead of 20 matching photos per search (more variety, fewer repeats).
+
 ## 1.1.0 (2026-12-05)
 
 Stable release of 1.1.0b1–1.1.0b4 (needs app 2.32):
