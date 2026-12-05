@@ -56,7 +56,8 @@ const ROWS = {
   adb: ["adb (Netzwerk)", "Fernwartung. Installation und Update schalten es kurz selbst ein."],
 };
 // ab 0.60.0: Bereiche als zweite Reiterzeile (URL-Anker #<bereich>, zuletzt gewählter je Browser gemerkt)
-const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["saver", "Schoner"], ["thermostat", "Thermostat"], ["features", "Funktionen"], ["system", "System"]];
+// ab 0.64.0: Bildschirm und Schoner in einem Reiter (Schoner-Karten rechts)
+const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["thermostat", "Thermostat"], ["features", "Funktionen"], ["system", "System"]];
 // Karten mit ausführlicher Hilfe (Overlay, _cardHelp)
 // ab 0.61.0: Kartenmenü ⋮ (Standard / Übernehmen); Titel → Karte im Backend (cards.py)
 const CARD_MENU = { "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light", "Bildschirmschoner": "saver", "Fotos": "photos",
@@ -64,8 +65,7 @@ const CARD_MENU = { "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "
 const HELP_CARDS = new Set(["Zeitablauf", "Aufwecken", "Helligkeit", "Bildschirmschoner", "Thermostat", "Temperaturen", "Zeitplan", "Live-Badges", "Sprachassistent", "Hardware"]);
 const AREA_HELP = {
   overview: "Update, Display jetzt ein/aus, Neustarts, Dashboard und Theme, Kurzfassung aller Bereiche",
-  screen: "Wann Schoner und Bildschirm-Aus kommen, was weckt, Helligkeit",
-  saver: "Inhalt des Bildschirmschoners: Uhr, Fotos, Infos, Wiedergabe",
+  screen: "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)",
   thermostat: "Regelung auf dem Display: Relais, Sensor, Temperaturen, Zeitplan",
   features: "Live-Badges, Sprachassistent, Gesten und Hardware (Relais, Sensoren, Bluetooth-Proxy)",
   system: "Updates, Diagnose, Fernwartung, Deinstallieren",
@@ -904,7 +904,7 @@ class HaPanelPanel extends HTMLElement {
       class: `area${k === area ? " on" : ""}`, role: "tab", tabindex: "0", onclick: () => this._go(k),
       onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); this._go(k); } } }, l))));
     const [left, right] = {
-      overview: () => this._areaOverview(d), screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
+      overview: () => this._areaOverview(d), screen: () => this._areaScreen(d),
       thermostat: () => this._thermostat(d), features: () => this._areaFeatures(d), system: () => this._areaSystem(d),
     }[area]();
     w.append(this._statusBar(d), this._el("div", { class: "col" }, ...left.filter(Boolean)), this._el("div", { class: "col" }, ...right.filter(Boolean)));
@@ -1194,7 +1194,8 @@ class HaPanelPanel extends HTMLElement {
       let s = null;
       try { s = localStorage.getItem("hapanel.area"); } catch (e) { /* ohne Speicher */ }
       const ok = (k) => this._labels.AREAS.some(([a]) => a === k);
-      this._area = ok(h) ? h : ok(s) ? s : "overview";  // „look“ (bis 0.61.0b9) gibt es nicht mehr → Übersicht
+      const old = (k) => (k === "saver" ? "screen" : k);  // „saver“ (bis 0.63.0) liegt jetzt unter Bildschirm
+      this._area = ok(old(h)) ? old(h) : ok(old(s)) ? old(s) : "overview";  // „look“ (bis 0.61.0b9) gibt es nicht mehr → Übersicht
     }
     return this._area;
   }
@@ -1274,9 +1275,9 @@ class HaPanelPanel extends HTMLElement {
     const on = (x) => (x ? this._t("an") : this._t("aus"));
     const autoOff = this._val(d, "auto_off");
     const sum = {
-      screen: [sv.enabled ? this._t("Schoner nach {0} s", sv.after) : this._t("kein Schoner"), autoOff === false ? this._t("bleibt an") : autoOff ? this._t("aus nach {0}", this._txt(d, "screen_saver_delay") || "–") : null]
+      screen: [sv.enabled ? this._t("Schoner nach {0} s", sv.after) : this._t("kein Schoner"),
+        sv.enabled ? ({ clock: this._t("Uhr und Infos"), photos: this._t("Fotos mit Uhr"), dashboard: this._t("Dashboard-Seite") }[sv.content] || sv.content) : null, autoOff === false ? this._t("bleibt an") : autoOff ? this._t("aus nach {0}", this._txt(d, "screen_saver_delay") || "–") : null]
         .filter(Boolean).join(" · "),
-      saver: sv.enabled ? ({ clock: this._t("Uhr und Infos"), photos: this._t("Fotos mit Uhr"), dashboard: this._t("Dashboard-Seite") }[sv.content] || sv.content) : this._t("aus"),
       thermostat: d.thermostat?.enabled ? [d.thermo_state?.current != null ? `${d.thermo_state.current} °C` : null, d.thermo_state?.target != null ? this._t("Soll {0} °C", d.thermo_state.target) : null].filter(Boolean).join(" · ") || this._t("an") : this._t("aus"),
       features: [this._t("Sprache {0}", on(d.voice?.enabled)), this._t("Bluetooth-Proxy {0}", this._txt(d, "bt_proxy") || "–")].join(" · "),
       system: [this._t("Kanal {0}", this._labels.CHANNEL_LABEL[d.settings?.update_channel?.value] || "–"), `adb ${this._txt(d, "adb") || "–"}`].join(" · "),
@@ -1296,9 +1297,7 @@ class HaPanelPanel extends HTMLElement {
     // ab 0.64.0 (R9): Schoner ein/aus nur noch im Kopf der Schoner-Karte; hier nur die Wartezeit bzw. ein Sprung dorthin
     const timing = this._box(this._t("Zeitablauf"), this._t("Ohne Berührung: erst Bildschirmschoner (falls an), dann Bildschirm aus (falls „Automatisch ausschalten“ an)."), [
       this._effect(this._fxTiming(d)),
-      sv.enabled ? this._row(this._t("Zeit bis Schoner"), { help: this._t("Zeit ohne Berührung bis zum Schoner") },
-        this._num(sv.after, { min: 5, max: 3600, step: 5, unit: "s" }, (x) => saveSaver({ after: x })))
-        : this._row(this._t("Bildschirmschoner"), { status: this._t("aus") }, this._el("button", { class: "t", onclick: () => this._go("saver") }, this._t("Einschalten …"))),
+
       this._r(d, "auto_off"),
       autoOff === false ? null : this._sub(this._r(d, "screen_saver_delay"))]);
     const wake = this._box(this._t("Aufwecken"), this._t("Was den Bildschirm aus dem dunklen Zustand oder dem Schoner holt"), [
@@ -1306,7 +1305,9 @@ class HaPanelPanel extends HTMLElement {
     // ab 0.63.0b2: abhängige Werte eingerückt direkt unter ihrem Schalter (statt unter „Erweitert“)
     const light = this._box(this._t("Helligkeit"), null, [this._effect(this._fxLight(d)), this._r(d, "auto_brightness"),
       ...(autoBr === false ? [] : [this._sub(this._r(d, "lux_dark")), this._sub(this._r(d, "lux_bright"))])]);
-    return [[timing, wake], [light]];
+    // ab 0.64.0: Schoner-Karten rechts im selben Reiter
+    const [[saverCard], [photos]] = this._areaSaver(d);
+    return [[timing, wake, light], [saverCard, photos]];
   }
 
   // --- Auswirkungen (HP-111): was die aktuellen Einstellungen bewirken, in einem Satz ---
@@ -1904,8 +1905,8 @@ class HaPanelPanel extends HTMLElement {
     const num = (key, min, max, step, unit) => this._num(v[key], { min, max, step, unit }, (x) => save({ [key]: x }));
     const remove = (onclick) => this._el("button", { class: "x", title: this._t("Entfernen"), "aria-label": this._t("Entfernen"), onclick }, "✕");
 
-    // Inhalt
-    const main = [this._effect(this._fxSaver(v)), this._seg(v.content, [["clock", this._t("Uhr und Infos")], ["photos", this._t("Fotos mit Uhr")], ["dashboard", this._t("Dashboard-Seite")]], (x) => save({ content: x }))];
+    // Inhalt; ab 0.64.0 Wartezeit als erste Zeile (vorher Bildschirm › Zeitablauf)
+    const main = [this._effect(this._fxSaver(v)), this._row(this._t("Zeit bis Schoner"), { help: this._t("Zeit ohne Berührung bis zum Schoner") }, num("after", 5, 3600, 5, "s")), this._seg(v.content, [["clock", this._t("Uhr und Infos")], ["photos", this._t("Fotos mit Uhr")], ["dashboard", this._t("Dashboard-Seite")]], (x) => save({ content: x }))];
     const mainAdv = [];
     if (v.content === "dashboard") {
       const views = (this._viewsOf(d) || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);

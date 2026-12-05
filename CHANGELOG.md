@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.64.0b1 (beta)
+
+- Settings panel: *Screen* and *Screensaver* are now one section *Screen* – timing, wake-up and brightness on the
+  left, screensaver and photos on the right. *Time until screensaver* moved into the *Screensaver* card (with its
+  on/off switch); the card menu of *Screensaver* now resets/copies this time, *Timing* no longer touches the
+  screensaver. Old links to `#saver` open *Screen*.
+
 ## 0.63.0b9 (beta)
 
 - Settings panel: one consistent way of operating every card. Short choices with 2–3 values (theme mode,

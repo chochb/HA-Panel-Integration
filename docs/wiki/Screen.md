@@ -59,7 +59,7 @@ Doorbell → `light.turn_on` (dashboard). Away → `light.turn_off`.
 
 | Setting | Meaning |
 |---|---|
-| Time until screensaver | card *Timing*: waiting time (switching the screensaver on/off is in the header of the *Screensaver* card) |
+| Time until screensaver | card *Screensaver* (right column), together with its on/off switch in the card header |
 | Turn off automatically | turns the screen off after *Time until off* without touch |
 | Time until off | waiting time; with screensaver counted from its start |
 | Wake on touch | a touch turns the dark screen on |
@@ -67,7 +67,7 @@ Doorbell → `light.turn_on` (dashboard). Away → `light.turn_off`.
 | Notification | nothing / screensaver / dashboard; important ones always dashboard |
 | Automatic brightness, Dark up to, Bright from | brightness from the light sensor (independent of *Turn off automatically*) |
 
-Section *Screensaver* (on/off switch in the card header; settings only when enabled): content, clock, weather, photo sources, info entities and media
+Card *Screensaver* in section *Screen* (on/off switch in the card header; settings only when enabled): content, clock, weather, photo sources, info entities and media
 players; transitions, seconds, date, cover and *Brightness in screensaver* (0 = as dashboard) under *Advanced*.
 
 ## Changed in 0.59.0
