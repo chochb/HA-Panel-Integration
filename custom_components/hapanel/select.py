@@ -102,7 +102,12 @@ class DashboardSelect(DisplayEntity, SelectEntity):
     def _choices(self) -> dict[str, str]:
         """Anzeige -> url_path (nur Dashboards mit eigener Adresse)."""
         items: list[tuple[str, str]] = []
-        out: dict[str, str] = {text(self.hass.config.language, "dash_overview"): "home"}  # ab 1.4.0: Übersicht (automatisch)
+        out: dict[str, str] = {}
+        # ab 1.4.0: Übersicht (automatisch berechnet); laden kann sie erst App 2.35 – ältere Apps blieben bei „Lade …“ stehen
+        from .update import app_version_key  # noqa: PLC0415
+
+        if app_version_key(self.dev.get("app_version")) >= app_version_key("2.35b1") or self.dev.get("target") == "home":
+            out[text(self.hass.config.language, "dash_overview")] = "home"
         for url, dash in lovelace_dashboards(self.hass).items():
             if not url:
                 continue
