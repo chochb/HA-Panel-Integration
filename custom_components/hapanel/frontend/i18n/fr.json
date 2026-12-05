@@ -580,5 +580,21 @@
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nouvelle image le matin, le jour, le soir et la nuit (selon le soleil)",
   "Bei Wetterwechsel": "Au changement de météo",
   "Hintergrund": "Arrière-plan",
-  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Photos uniquement : zone teintée derrière l'horloge. Désactivé : horloge libre avec ombre."
+  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Photos uniquement : zone teintée derrière l'horloge. Désactivé : horloge libre avec ombre.",
+  "Wetter testen": "Tester la météo",
+  "Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.": "Affiche la photo et l'animation météo pour l'état choisi pendant que l'économiseur tourne. Retour à la vraie météo après 2 minutes.",
+  "Echtes Wetter": "Météo réelle",
+  "Sonnig": "Ensoleillé",
+  "Klare Nacht": "Nuit claire",
+  "Teilweise bewölkt": "Partiellement nuageux",
+  "Bewölkt": "Nuageux",
+  "Nebel": "Brouillard",
+  "Windig": "Venteux",
+  "Regen": "Pluie",
+  "Starkregen": "Forte pluie",
+  "Gewitter": "Orage",
+  "Gewitter mit Regen": "Orage avec pluie",
+  "Schnee": "Neige",
+  "Schneeregen": "Neige fondue",
+  "Hagel": "Grêle"
 }

@@ -580,5 +580,21 @@
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nueva imagen por la mañana, de día, por la tarde y de noche (según el sol)",
   "Bei Wetterwechsel": "Al cambiar el tiempo",
   "Hintergrund": "Fondo",
-  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Solo en fotos: zona tintada detrás del reloj. Desactivado: reloj libre con sombra."
+  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Solo en fotos: zona tintada detrás del reloj. Desactivado: reloj libre con sombra.",
+  "Wetter testen": "Probar el tiempo",
+  "Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.": "Muestra la foto y la animación del tiempo elegido mientras el salvapantallas está activo. Tras 2 minutos vuelve el tiempo real.",
+  "Echtes Wetter": "Tiempo real",
+  "Sonnig": "Soleado",
+  "Klare Nacht": "Noche despejada",
+  "Teilweise bewölkt": "Parcialmente nublado",
+  "Bewölkt": "Nublado",
+  "Nebel": "Niebla",
+  "Windig": "Ventoso",
+  "Regen": "Lluvia",
+  "Starkregen": "Lluvia intensa",
+  "Gewitter": "Tormenta",
+  "Gewitter mit Regen": "Tormenta con lluvia",
+  "Schnee": "Nieve",
+  "Schneeregen": "Aguanieve",
+  "Hagel": "Granizo"
 }

@@ -1904,6 +1904,14 @@ class HaPanelPanel extends HTMLElement {
       if (!grid) rows.push(this._row(this._t("Bild"), { help: this._t("Wirkt, während der Schoner läuft. „Passt nicht“ zeigt das aktuelle Pixabay-Bild nie wieder.") },
         this._el("span", { class: "ctl pair" }, this._el("button", { class: "t", onclick: () => next(false) }, this._t("Neues Bild")),
           pixabay ? this._el("button", { class: "t", onclick: () => next(true) }, this._t("Passt nicht")) : null)));
+      // ab 0.63.0b7: Wetter testen – zeigt Foto und Wetteranimation für einen Zustand (2 Minuten, nur bei laufendem Schoner)
+      if (src === "weather") {
+        const W = [["", this._t("Echtes Wetter")], ["sunny", this._t("Sonnig")], ["clear-night", this._t("Klare Nacht")], ["partlycloudy", this._t("Teilweise bewölkt")],
+          ["cloudy", this._t("Bewölkt")], ["fog", this._t("Nebel")], ["windy", this._t("Windig")], ["rainy", this._t("Regen")], ["pouring", this._t("Starkregen")],
+          ["lightning", this._t("Gewitter")], ["lightning-rainy", this._t("Gewitter mit Regen")], ["snowy", this._t("Schnee")], ["snowy-rainy", this._t("Schneeregen")], ["hail", this._t("Hagel")]];
+        rows.push(this._row(this._t("Wetter testen"), { help: this._t("Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.") },
+          this._select(this._wxTest || "", W, (x) => { this._wxTest = x; this._call({ type: "hapanel/config/saver_next", device_id: d.id, weather: x }); })));
+      }
       if (!grid) {
         adv.push(this._row(this._t("Übergang"), { help: this._t("Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt") },
           this._select(v.photo_transition || "fade", [["fade", this._t("Überblenden")], ["kenburns", this._t("Überblenden + langsamer Zoom")], ["cut", this._t("Harter Schnitt")]], (x) => save({ photo_transition: x }))));

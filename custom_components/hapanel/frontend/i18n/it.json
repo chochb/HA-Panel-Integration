@@ -580,5 +580,21 @@
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nuova immagine a mattina, giorno, sera e notte (secondo il sole)",
   "Bei Wetterwechsel": "Al cambio del meteo",
   "Hintergrund": "Sfondo",
-  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Solo sulle foto: area colorata dietro l'orologio. Disattivato: orologio libero con ombra."
+  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Solo sulle foto: area colorata dietro l'orologio. Disattivato: orologio libero con ombra.",
+  "Wetter testen": "Prova meteo",
+  "Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.": "Mostra foto e animazione meteo per la condizione scelta mentre il salvaschermo è attivo. Dopo 2 minuti torna il meteo reale.",
+  "Echtes Wetter": "Meteo reale",
+  "Sonnig": "Soleggiato",
+  "Klare Nacht": "Notte serena",
+  "Teilweise bewölkt": "Parzialmente nuvoloso",
+  "Bewölkt": "Nuvoloso",
+  "Nebel": "Nebbia",
+  "Windig": "Ventoso",
+  "Regen": "Pioggia",
+  "Starkregen": "Pioggia forte",
+  "Gewitter": "Temporale",
+  "Gewitter mit Regen": "Temporale con pioggia",
+  "Schnee": "Neve",
+  "Schneeregen": "Nevischio",
+  "Hagel": "Grandine"
 }

@@ -580,5 +580,21 @@
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "New image at morning, day, evening and night (by sun position)",
   "Bei Wetterwechsel": "On weather change",
   "Hintergrund": "Background",
-  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Photos only: tinted area behind the clock. Off: clock floats freely with a shadow."
+  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Photos only: tinted area behind the clock. Off: clock floats freely with a shadow.",
+  "Wetter testen": "Test weather",
+  "Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.": "Shows the photo and weather animation for the chosen condition while the screensaver is running. Back to the real weather after 2 minutes.",
+  "Echtes Wetter": "Real weather",
+  "Sonnig": "Sunny",
+  "Klare Nacht": "Clear night",
+  "Teilweise bewölkt": "Partly cloudy",
+  "Bewölkt": "Cloudy",
+  "Nebel": "Fog",
+  "Windig": "Windy",
+  "Regen": "Rain",
+  "Starkregen": "Heavy rain",
+  "Gewitter": "Thunderstorm",
+  "Gewitter mit Regen": "Thunderstorm with rain",
+  "Schnee": "Snow",
+  "Schneeregen": "Sleet",
+  "Hagel": "Hail"
 }

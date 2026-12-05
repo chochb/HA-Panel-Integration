@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.63.0b7 (beta)
+
+- Screensaver weather photos: "Test weather" shows photo and weather animation for a chosen condition for two
+  minutes while the screensaver is running (needs app 2.30b6).
+
 ## 0.63.0b6 (beta)
 
 - Pixabay API key: the button shows "Save" once a new key is typed and "Delete" when a key is stored.

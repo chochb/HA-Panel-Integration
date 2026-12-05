@@ -580,5 +580,21 @@
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nowy obraz rano, w dzień, wieczorem i w nocy (według położenia słońca)",
   "Bei Wetterwechsel": "Przy zmianie pogody",
   "Hintergrund": "Tło",
-  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Tylko na zdjęciach: przyciemnione tło za zegarem. Wył.: zegar swobodnie z cieniem."
+  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Tylko na zdjęciach: przyciemnione tło za zegarem. Wył.: zegar swobodnie z cieniem.",
+  "Wetter testen": "Testuj pogodę",
+  "Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.": "Pokazuje zdjęcie i animację pogody dla wybranego stanu, gdy wygaszacz działa. Po 2 minutach znów prawdziwa pogoda.",
+  "Echtes Wetter": "Prawdziwa pogoda",
+  "Sonnig": "Słonecznie",
+  "Klare Nacht": "Pogodna noc",
+  "Teilweise bewölkt": "Częściowe zachmurzenie",
+  "Bewölkt": "Pochmurno",
+  "Nebel": "Mgła",
+  "Windig": "Wietrznie",
+  "Regen": "Deszcz",
+  "Starkregen": "Ulewa",
+  "Gewitter": "Burza",
+  "Gewitter mit Regen": "Burza z deszczem",
+  "Schnee": "Śnieg",
+  "Schneeregen": "Deszcz ze śniegiem",
+  "Hagel": "Grad"
 }
