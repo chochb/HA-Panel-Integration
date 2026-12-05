@@ -1609,6 +1609,53 @@ async def test_gesture_builder(hass: HomeAssistant, hass_ws_client) -> None:
     assert hub.devices["az"]["gesture_combos"][0]["action"] == "restart"
 
 
+def test_key_actions_normalize() -> None:
+    """ab 1.3.0: Tastenbelegung prüfen, Werkseinstellung nur mit Ein/Aus-Taste, neue Aktionen für Gesten."""
+    from custom_components.hapanel import gestures
+
+    keys = gestures.normalize_keys([
+        {"source": "button_1", "press": "short", "action": "toggle", "target": "light.flur"},
+        {"source": "button_1", "press": "short", "action": "home"},  # doppelt
+        {"source": "button_2", "press": "long", "action": "dashboard", "target": "/kameras/eingang/"},
+        {"source": "button_3", "press": "double", "action": "view", "target": ""},  # Ziel fehlt
+        {"source": "button_9", "press": "short", "action": "home"},  # unbekannte Quelle
+        {"source": "power", "press": "short", "action": "ha"},  # nur Ereignis wird nicht gespeichert
+    ])
+    assert keys == [{"source": "button_1", "press": "short", "action": "toggle", "target": "light.flur"},
+                    {"source": "button_2", "press": "long", "action": "dashboard", "target": "kameras/eingang"}]
+    assert gestures.keys_config({"hardware": {"buttons": ["button_1", "power", "input_1"]}}) == [{"source": "power", "press": "short", "action": "screen"}]
+    assert gestures.keys_config({"hardware": {"buttons": ["input_1"]}}) == []
+    assert gestures.normalize([{"name": "Kamera", "seq": "up2", "action": "view", "target": "kamera"}])[0]["target"] == "kamera"
+
+
+async def test_key_actions_ws(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 1.3.0: Tastenbelegung über die Konfigseite setzen und ans Display schicken."""
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    hw = {"provides": ["start"], "model": "Blake", "relays": 2, "buttons": ["button_1", "button_2", "power", "input_1"]}
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "xl", "app_version": "2.34", "hardware": hw})
+    msg = await device.receive_json()
+    while msg.get("type") != "result":
+        msg = await device.receive_json()
+    assert msg["success"]
+    await hass.async_block_till_done()
+    ws = await hass_ws_client(hass)
+    keys = [{"source": "button_1", "press": "short", "action": "view", "target": "licht"}]
+    await ws.send_json({"id": 1, "type": "hapanel/config/keys", "device_id": "xl", "keys": keys})
+    res = await ws.receive_json()
+    assert res["success"], res
+    assert res["result"]["keys"] == keys
+    assert res["result"]["key_sources"] == ["button_1", "button_2", "power", "input_1"]
+    msg = await device.receive_json()
+    while msg.get("event", {}).get("type") != "set_gestures" or msg["event"].get("keys") != keys:
+        msg = await device.receive_json()
+    await ws.send_json({"id": 2, "type": "hapanel/config/card", "device_id": "xl", "card": "gestures", "action": "reset"})
+    assert (await ws.receive_json())["success"]
+    from custom_components.hapanel.devices import get_hub
+
+    assert get_hub(hass).devices["xl"]["key_actions"] == [{"source": "power", "press": "short", "action": "screen"}]
+
+
 async def test_battery_entities_only_with_battery(hass, hass_ws_client):
     """Tablet mit Akku (GitHub #8): Akku-Sensor und Laden-Binärsensor aus „hw“."""
     from homeassistant.helpers import entity_registry as er
