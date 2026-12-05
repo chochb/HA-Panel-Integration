@@ -578,5 +578,7 @@
   "Bei Tageszeitwechsel": "Przy zmianie pory dnia",
   "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Zdjęcia pasują do pory dnia (rano, dzień, wieczór, noc) i zmieniają się wraz z nią",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nowy obraz rano, w dzień, wieczorem i w nocy (według położenia słońca)",
-  "Bei Wetterwechsel": "Przy zmianie pogody"
+  "Bei Wetterwechsel": "Przy zmianie pogody",
+  "Hintergrund": "Tło",
+  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Tylko na zdjęciach: przyciemnione tło za zegarem. Wył.: zegar swobodnie z cieniem."
 }

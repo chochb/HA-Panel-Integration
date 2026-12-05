@@ -56,6 +56,7 @@ DEFAULTS: dict[str, Any] = {
     "time_format": "language",    # language | 12 | 24
     "face_style": "numbers_upright",  # markers | numbers_upright | roman (analog)
     "border": True,               # Rand des Zifferblatts
+    "clock_backdrop": False,      # ab 0.63.0b5: Hintergrund (Kachel/Scheibe) hinter der Uhr auf Fotos; Standard frei mit Schatten
     "ticks": "minute",            # none | quarter | hour | minute
     "seconds_motion": "continuous",   # continuous | tick
     "entity_content": ["name", "state"],  # icon, name, state, last_changed
@@ -191,6 +192,7 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["time_format"] = tf if tf in TIME_FORMATS else DEFAULTS["time_format"]
     out["face_style"] = cfg.get("face_style") if cfg.get("face_style") in FACE_STYLES else DEFAULTS["face_style"]
     out["border"] = bool(cfg.get("border", True))
+    out["clock_backdrop"] = bool(cfg.get("clock_backdrop", False))
     out["ticks"] = cfg.get("ticks") if cfg.get("ticks") in TICKS else DEFAULTS["ticks"]
     out["seconds_motion"] = cfg.get("seconds_motion") if cfg.get("seconds_motion") in SECONDS_MOTIONS else DEFAULTS["seconds_motion"]
     ec = cfg.get("entity_content")

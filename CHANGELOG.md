@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.63.0b5 (beta)
+
+- Screensaver clock on photos: no background by default; new option "Background" in the clock editor turns the
+  tinted area back on (needs app 2.30b5).
+- App 2.30b5: the configured home page is shown again while the screensaver is running.
+
 ## 0.63.0b4 (beta)
 
 - Sidebar windows (card menu, help, editors) were unreadable with themes that use light text in light mode (e.g.

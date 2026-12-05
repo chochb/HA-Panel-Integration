@@ -578,5 +578,7 @@
   "Bei Tageszeitwechsel": "Al cambio del momento della giornata",
   "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Le foto corrispondono al momento della giornata (mattina, giorno, sera, notte) e cambiano con esso",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nuova immagine a mattina, giorno, sera e notte (secondo il sole)",
-  "Bei Wetterwechsel": "Al cambio del meteo"
+  "Bei Wetterwechsel": "Al cambio del meteo",
+  "Hintergrund": "Sfondo",
+  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Solo sulle foto: area colorata dietro l'orologio. Disattivato: orologio libero con ombra."
 }

@@ -578,5 +578,7 @@
   "Bei Tageszeitwechsel": "Al cambiar la hora del día",
   "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Las fotos coinciden con la hora del día (mañana, día, tarde, noche) y cambian con ella",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nueva imagen por la mañana, de día, por la tarde y de noche (según el sol)",
-  "Bei Wetterwechsel": "Al cambiar el tiempo"
+  "Bei Wetterwechsel": "Al cambiar el tiempo",
+  "Hintergrund": "Fondo",
+  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Solo en fotos: zona tintada detrás del reloj. Desactivado: reloj libre con sombra."
 }

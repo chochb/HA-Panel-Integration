@@ -578,5 +578,7 @@
   "Bei Tageszeitwechsel": "On time-of-day change",
   "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Photos match the time of day (morning, day, evening, night) and change with it",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "New image at morning, day, evening and night (by sun position)",
-  "Bei Wetterwechsel": "On weather change"
+  "Bei Wetterwechsel": "On weather change",
+  "Hintergrund": "Background",
+  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Photos only: tinted area behind the clock. Off: clock floats freely with a shadow."
 }

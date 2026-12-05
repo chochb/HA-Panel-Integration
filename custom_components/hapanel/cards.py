@@ -21,7 +21,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "timing": {"settings": ("auto_off", "screen_saver_delay"), "saver": ("enabled", "after")},
     "wake": {"settings": ("wake_on_touch", "proximity_action", "notification_action")},
     "light": {"settings": ("auto_brightness", "lux_dark", "lux_bright")},
-    "saver": {"saver": ("content", "clock", "seconds", "date", "weather", "view", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion")},
+    "saver": {"saver": ("content", "clock", "seconds", "date", "weather", "view", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion", "clock_backdrop")},
     "photos": {"saver": ("photo_source", "photos", "photo_entities", "entity_layout", "entity_refresh", "photo_fit", "motif_topics", "photo_interval",
                          "change_timer", "change_phase", "change_weather", "photo_transition", "transition_ms", "weather_fx", "weather_source", "backdrop", "photo_motifs")},
     "infos": {"saver": ("entities", "media", "media_cover", "entity_content", "media_content")},

@@ -1969,7 +1969,9 @@ class HaPanelPanel extends HTMLElement {
         : [this._row(this._t("Zifferblatt"), null, this._select(v.face_style || "numbers_upright", [["markers", this._t("Striche")], ["numbers_upright", this._t("Zahlen")], ["roman", this._t("Römische Zahlen")]], (x) => save({ face_style: x }))),
           this._row(this._t("Markierungen"), null, this._select(v.ticks || "minute", [["none", this._t("Keine")], ["quarter", this._t("Viertelstunden")], ["hour", this._t("Stunden")], ["minute", this._t("Minuten")]], (x) => save({ ticks: x }))),
           this._row(this._t("Rand"), null, this._toggle(v.border !== false, (on) => save({ border: on }))),
-          v.seconds ? this._row(this._t("Sekundenzeiger"), null, this._select(v.seconds_motion || "continuous", [["continuous", this._t("Gleitend")], ["tick", this._t("Springend")]], (x) => save({ seconds_motion: x }))) : null]));
+          v.seconds ? this._row(this._t("Sekundenzeiger"), null, this._select(v.seconds_motion || "continuous", [["continuous", this._t("Gleitend")], ["tick", this._t("Springend")]], (x) => save({ seconds_motion: x }))) : null]
+        ).concat(v.content === "photos" ? [this._row(this._t("Hintergrund"), { help: this._t("Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.") },
+          this._toggle(!!v.clock_backdrop, (on) => save({ clock_backdrop: on })))] : []));
       out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", [...place("clock", this._t("Uhr")), ...(v.date !== false ? place("date", this._t("Datum")) : [])]));
     } else if (kind === "weather") {
       out.push(this._el("div", { class: "erow" }, this._entityPicker(v.weather || "", { domains: ["weather"], label: this._t("Wetter") }, (x) => save({ weather: x }))));

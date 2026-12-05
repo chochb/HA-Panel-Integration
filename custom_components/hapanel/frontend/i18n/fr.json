@@ -578,5 +578,7 @@
   "Bei Tageszeitwechsel": "Au changement de moment de la journée",
   "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Les photos correspondent au moment de la journée (matin, jour, soir, nuit) et changent avec lui",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nouvelle image le matin, le jour, le soir et la nuit (selon le soleil)",
-  "Bei Wetterwechsel": "Au changement de météo"
+  "Bei Wetterwechsel": "Au changement de météo",
+  "Hintergrund": "Arrière-plan",
+  "Nur auf Fotos: getönte Fläche hinter der Uhr. Aus: Uhr frei mit Schatten.": "Photos uniquement : zone teintée derrière l'horloge. Désactivé : horloge libre avec ombre."
 }
