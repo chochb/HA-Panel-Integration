@@ -165,7 +165,11 @@ class _Bridge:
         self.hass = hass
         self._futs: dict[int, asyncio.Future] = {}
         self._id = 0
-        self.conn = websocket_api.ActiveConnection(_LOGGER, hass, self._send, user, refresh_token)
+        import inspect  # noqa: PLC0415
+
+        # HA 2026.12 added a required `remote` (client address, for logs); older versions do not know it
+        kw = {"remote": "hapanel"} if "remote" in inspect.signature(websocket_api.ActiveConnection).parameters else {}
+        self.conn = websocket_api.ActiveConnection(_LOGGER, hass, self._send, user, refresh_token, **kw)
 
     @callback
     def _send(self, msg: Any) -> None:

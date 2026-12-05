@@ -138,6 +138,16 @@ class Checker:
         used |= {i for i in from_templates if i.split(":", 1)[0] in sets}
         return sorted(used - set(self.icons))
 
+    async def _resolved(self, url: str) -> dict[str, Any] | None:
+        """Ansichten eines automatischen Dashboards, wie die Integration sie dem Display schickt."""
+        from .strategy import get_engine  # noqa: PLC0415
+
+        owner = await self.hass.auth.async_get_owner()
+        if owner is None:
+            return None
+        res = await get_engine(self.hass).async_resolve(owner, None, url, self.hass.config.language)
+        return res.get("config")
+
     async def async_refresh_dashboards(self, url: str | None = None) -> None:
         """Konfiguration aller (bzw. eines) Dashboards für die Symbolsuche laden; Fehler einzelner Dashboards übergehen."""
         urls = [url] if url else [u for u in lovelace_dashboards(self.hass) if u]
@@ -306,7 +316,10 @@ class Checker:
         }
         try:
             caps = self.caps_for(dev_id)
-            config = await async_load_dashboard(self.hass, url) if url and caps else None
+            config = await async_load_dashboard(self.hass, url) if url and caps and url != "home" else None
+            # ab 1.4.0: automatische Dashboards (Übersicht, Strategien) wie das Display prüfen: die berechneten Ansichten
+            if caps and url and (url == "home" or (isinstance(config, dict) and config.get("strategy") and not config.get("views"))):
+                config = await self._resolved(url)
             if caps is None:
                 result["error_msg"] = ["error_no_caps", {}]
                 result["error"] = text(self.hass.config.language, "error_no_caps")

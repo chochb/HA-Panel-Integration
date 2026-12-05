@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.4.0b2 (beta)
+
+- Fix: automatic dashboards failed on HA 2026.12 (internal connection needs the new `remote` argument).
+- Dashboard check: automatic dashboards (Overview, strategies) are checked with their computed views instead of
+  being reported as unsupported.
+- *Overview* is only offered to displays with app 2.35 or newer.
+- Fix: dashboard check failed with `'superfluous'` when the app sent a card spec without that key.
+
 ## 1.4.0b1 (beta)
 
 Automatic dashboards (needs app 2.35b1):

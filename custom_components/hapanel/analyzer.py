@@ -356,12 +356,12 @@ class Analyzer:
     def _grid_options(self, node: _Node, go: Any, path: PathT) -> None:
         if isinstance(go, dict):
             spec = self.caps["grid_options"]
-            self._keys(node, go, path, spec["keys"], spec["superfluous"], what=M("what_grid"))
+            self._keys(node, go, path, spec["keys"], spec.get("superfluous", []), what=M("what_grid"))
 
     def _image(self, node: _Node, image: Any, path: PathT) -> None:
         if isinstance(image, dict):
             spec = self.caps["image"]
-            self._keys(node, image, path, spec["keys"], spec["superfluous"], what=M("what_image"))
+            self._keys(node, image, path, spec["keys"], spec.get("superfluous", []), what=M("what_image"))
 
     def _sub_buttons(self, node: _Node, sub: Any, path: PathT) -> None:
         spec = self.caps["bubble"]["sub_button"]
@@ -482,7 +482,7 @@ class Analyzer:
             card,
             path,
             list(dict.fromkeys(common["keys"] + spec.get("keys", []))),
-            common["superfluous"] + spec.get("superfluous", []),
+            common.get("superfluous", []) + spec.get("superfluous", []),
             spec.get("partial"),
         )
         for key, rule in spec.get("values", {}).items():
@@ -592,7 +592,7 @@ class Analyzer:
         title: Any = view.get("title") or view.get("path") or M("label_view", idx=idx)
         node = _Node("view", path, M("label_subview", title=title) if view.get("subview") else title)
         spec = self.caps["view"]
-        good = self._keys(node, view, path, spec["keys"], spec["superfluous"], what=M("what_view"))
+        good = self._keys(node, view, path, spec["keys"], spec.get("superfluous", []), what=M("what_view"))
         vtype = view.get("type", "masonry")
         self._value(node, "type", vtype, spec["values"]["type"], path + ["type"])
         if not view.get("path") and not view.get("subview"):
@@ -605,7 +605,7 @@ class Analyzer:
             hpath = path + ["header"]
             hspec = self.caps["header"]
             hnode = _Node("header", hpath, M("label_header"))
-            self._keys(hnode, header, hpath, hspec["keys"], hspec["superfluous"], what=M("what_header"))
+            self._keys(hnode, header, hpath, hspec["keys"], hspec.get("superfluous", []), what=M("what_header"))
             if isinstance(header.get("card"), dict):
                 hnode.children.append(self.card(header["card"], hpath + ["card"]))
             node.children.append(hnode)
@@ -627,7 +627,7 @@ class Analyzer:
                     snode.add(UNSUPPORTED, M("section_invalid"), spath)
                     node.children.append(snode)
                     continue
-                sgood = self._keys(snode, sec, spath, sspec["keys"], sspec["superfluous"], what=M("what_section"))
+                sgood = self._keys(snode, sec, spath, sspec["keys"], sspec.get("superfluous", []), what=M("what_section"))
                 if sec.get("type", "grid") != "grid":
                     snode.add(UNSUPPORTED, M("section_unsupported", stype=sec.get("type")), spath)
                 if "visibility" in sgood:
@@ -648,7 +648,7 @@ class Analyzer:
             fpath = path + ["footer"]
             fspec = self.caps["footer"]
             fnode = _Node("footer", fpath, M("label_footer"))
-            self._keys(fnode, footer, fpath, fspec["keys"], fspec["superfluous"], what=M("what_footer"))
+            self._keys(fnode, footer, fpath, fspec["keys"], fspec.get("superfluous", []), what=M("what_footer"))
             if isinstance(footer.get("card"), dict):
                 fnode.children.append(self.card(footer["card"], fpath + ["card"]))
             node.children.append(fnode)
@@ -659,7 +659,7 @@ class Analyzer:
         spec = self.caps["dashboard"]
         if self.config.get("strategy"):
             root.add(UNSUPPORTED, M("strategy"))
-        self._keys(root, self.config, [], spec["keys"] + ["strategy"], spec["superfluous"], what=M("what_dashboard"))
+        self._keys(root, self.config, [], spec["keys"] + ["strategy"], spec.get("superfluous", []), what=M("what_dashboard"))
         for i, view in enumerate(self.views):
             if isinstance(view, dict):
                 root.children.append(self.view(view, i))
