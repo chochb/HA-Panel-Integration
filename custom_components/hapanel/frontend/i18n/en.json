@@ -576,7 +576,8 @@
   "Wechsel bei {0}": "change on {0}",
   "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Triggers for a new image, combine freely. Without a trigger the first image stays.",
   "Bei Tageszeitwechsel": "On time-of-day change",
-  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Photos match the time of day (morning, day, evening, night) and change with it",
+  "Fotos passen zur Tageszeit (Dämmerung, Sonnenaufgang, Tag, Sonnenuntergang, Nacht) und wechseln mit ihr": "Photos match the time of day (twilight, sunrise, day, sunset, night) and change with it",
+  "Fotos passen zur Tageszeit (6 Stufen nach Sonnenstand): Unterordner oder Dateinamen mit Morgendämmerung, Sonnenaufgang (oder Morgen), Tag, Sonnenuntergang (oder Abend), Abenddämmerung, Nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort.": "Photos match the time of day (6 steps by sun elevation): subfolders or file names with dawn twilight, sunrise (or morning), day, sunset (or evening), dusk twilight, night. If a step is missing, the next coarser one is used, then photos without such a word.",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "New image at morning, day, evening and night (by sun position)",
   "Bei Wetterwechsel": "On weather change",
   "Hintergrund": "Background",
@@ -601,5 +602,13 @@
   "Neu starten": "Restart",
   "Auto": "Auto",
   "Einschalten …": "Turn on …",
-  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Screen off, wake-up, brightness and screensaver (delay, content, photos)"
+  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Screen off, wake-up, brightness and screensaver (delay, content, photos)",
+  "Echte Tageszeit": "Real time of day",
+  "Tageszeit testen": "Test time of day",
+  "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Shows the images for the selected time of day while the screensaver is running. After 2 minutes back to the real time of day.",
+  "Tag": "Day",
+  "Morgendämmerung": "Dawn twilight",
+  "Sonnenaufgang": "Sunrise",
+  "Sonnenuntergang": "Sunset",
+  "Abenddämmerung": "Dusk twilight"
 }

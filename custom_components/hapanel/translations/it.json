@@ -164,6 +164,9 @@
       }
     },
     "number": {
+      "proximity_threshold": {
+        "name": "Soglia di prossimità"
+      },
       "screen_saver_delay": {
         "name": "Tempo allo spegnimento"
       },

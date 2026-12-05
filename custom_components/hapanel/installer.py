@@ -155,8 +155,29 @@ START_RIGHTS: tuple[str, ...] = (
 )
 
 
+# ab 1.1.0: Sonoff NSPanel Pro 86 (board name px30_evb, App 2.32 profile „NSPanelPro“). The backlight node is root-only,
+# so the app controls brightness and off via system settings (WRITE_SETTINGS); automatic brightness of Android off.
+# NSPanel Pro Tools (third-party app, if installed) also controls screen and proximity and would fight HA Panel:
+# disabled, not removed (re-enable: pm enable com.seaky.nspanelpro.tools).
+NSPANEL_MODELS = frozenset({"px30_evb"})
+NSPANEL_RIGHTS: tuple[str, ...] = (
+    f"appops set {PANEL_PACKAGE} WRITE_SETTINGS allow",
+    "settings put system screen_brightness_mode 0",
+    "pm disable-user --user 0 com.seaky.nspanelpro.tools",
+)
+
+
+async def _async_device_rights(adb: Any) -> tuple[str, ...]:
+    """Extra rights per device profile (ab 1.1.0)."""
+    try:
+        model = (await adb.async_shell("getprop ro.product.model") or "").strip()
+    except Exception:  # noqa: BLE001
+        return ()
+    return NSPANEL_RIGHTS if model in NSPANEL_MODELS else ()
+
+
 async def _async_start_rights(adb: Any) -> None:
-    for cmd in START_RIGHTS:
+    for cmd in START_RIGHTS + await _async_device_rights(adb):
         try:
             await adb.async_shell(cmd)
         except Exception:  # noqa: BLE001 – Rechte sind Zusatz; Fehler einzeln übergehen

@@ -164,6 +164,9 @@
       }
     },
     "number": {
+      "proximity_threshold": {
+        "name": "Näherungsschwelle"
+      },
       "screen_saver_delay": {
         "name": "Zeit bis Aus"
       },

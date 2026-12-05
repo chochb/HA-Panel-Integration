@@ -165,6 +165,8 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
         # Rückmeldungen von Aufträgen ohne Bild (navigate, set_dashboard)
         vol.Optional("ok"): bool,
         vol.Optional("dashboard"): str,
+        # ab 1.1.0: hardware report of the app (2.32, diagnostics)
+        vol.Optional("report"): dict,
     }
 )
 @callback

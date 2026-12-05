@@ -576,7 +576,8 @@
   "Wechsel bei {0}": "zmiana przy: {0}",
   "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Wyzwalacze nowego obrazu, dowolnie łączone. Bez wyzwalacza zostaje pierwszy obraz.",
   "Bei Tageszeitwechsel": "Przy zmianie pory dnia",
-  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Zdjęcia pasują do pory dnia (rano, dzień, wieczór, noc) i zmieniają się wraz z nią",
+  "Fotos passen zur Tageszeit (Dämmerung, Sonnenaufgang, Tag, Sonnenuntergang, Nacht) und wechseln mit ihr": "Zdjęcia pasują do pory dnia (zmierzch, wschód, dzień, zachód, noc) i zmieniają się razem z nią",
+  "Fotos passen zur Tageszeit (6 Stufen nach Sonnenstand): Unterordner oder Dateinamen mit Morgendämmerung, Sonnenaufgang (oder Morgen), Tag, Sonnenuntergang (oder Abend), Abenddämmerung, Nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort.": "Zdjęcia podążają za porą dnia (6 etapów wg słońca): podfoldery lub nazwy plików ze świtem, wschodem słońca (lub rano), dniem, zachodem słońca (lub wieczorem), zmierzchem, nocą. Gdy etapu brak, używany jest ogólniejszy, potem zdjęcia bez takiego słowa.",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nowy obraz rano, w dzień, wieczorem i w nocy (według położenia słońca)",
   "Bei Wetterwechsel": "Przy zmianie pogody",
   "Hintergrund": "Tło",
@@ -601,5 +602,13 @@
   "Neu starten": "Uruchom ponownie",
   "Auto": "Auto",
   "Einschalten …": "Włącz …",
-  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Wyłączanie ekranu, wybudzanie, jasność i wygaszacz (czas, treść, zdjęcia)"
+  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Wyłączanie ekranu, wybudzanie, jasność i wygaszacz (czas, treść, zdjęcia)",
+  "Echte Tageszeit": "Rzeczywista pora dnia",
+  "Tageszeit testen": "Testuj porę dnia",
+  "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Pokazuje obrazy dla wybranej pory dnia, gdy wygaszacz działa. Po 2 minutach znowu rzeczywista pora dnia.",
+  "Tag": "Dzień",
+  "Morgendämmerung": "Świt",
+  "Sonnenaufgang": "Wschód słońca",
+  "Sonnenuntergang": "Zachód słońca",
+  "Abenddämmerung": "Zmierzch"
 }

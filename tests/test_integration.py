@@ -263,7 +263,7 @@ async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     # nur aktualisieren: APK und Start-Rechte (ab 0.24.0), kein Start, keine Einstellungen
     calls["shell"].clear()
     res = await hass.services.async_call("hapanel", "install", {"host": "192.0.2.120", "update_only": True}, blocking=True, return_response=True)
-    assert res == {"installed": True, "updated_only": True, "adb": "own"} and calls["shell"] == list(installer.START_RIGHTS)
+    assert res == {"installed": True, "updated_only": True, "adb": "own"} and [c for c in calls["shell"] if c != "getprop ro.product.model"] == list(installer.START_RIGHTS)
 
     # ohne IP: Aufruf ungültig (ab 0.38.0 nur noch per IP)
     import pytest as _pt

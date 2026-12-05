@@ -164,6 +164,9 @@
       }
     },
     "number": {
+      "proximity_threshold": {
+        "name": "Proximity threshold"
+      },
       "screen_saver_delay": {
         "name": "Time until off"
       },

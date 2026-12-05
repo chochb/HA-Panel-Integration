@@ -76,8 +76,16 @@ PHASE_WORDS = {
     "night": ("night", "moon", "moonlight", "stars", "starry", "night sky", "midnight", "full moon", "at night", "nightscape"),
     "dawn": ("sunrise", "dawn", "morning"),
     "dusk": ("sunset", "dusk", "evening", "twilight"),
+    # ab 1.1.0b4: feine Stufen nach Sonnenstand (Dämmerung −6…0°, Sonnenauf-/-untergang 0…8°)
+    "twilight_am": ("twilight", "blue hour", "dawn", "daybreak"),
+    "sunrise": ("sunrise", "golden hour", "dawn", "morning"),
+    "sunset": ("sunset", "golden hour", "evening"),
+    "twilight_pm": ("twilight", "blue hour", "dusk"),
 }
-NIGHT_WORDS = PHASE_WORDS["night"] + PHASE_WORDS["dawn"] + PHASE_WORDS["dusk"]
+# feine Stufe → grobe (Fallback, wenn die feine Suche nichts findet)
+COARSE = {"twilight_am": "dawn", "sunrise": "dawn", "sunset": "dusk", "twilight_pm": "dusk"}
+PHASES = ("day", "dawn", "dusk", "night", *COARSE)
+NIGHT_WORDS = PHASE_WORDS["night"] + PHASE_WORDS["dawn"] + PHASE_WORDS["dusk"] + ("blue hour", "golden hour")
 STORM_WORDS = ("lightning", "thunder", "thunderstorm", "storm", "tornado", "hurricane")
 STORMY = ("lightning", "lightning-rainy", "hail", "windy", "windy-variant", "exceptional")
 BAN = ("space", "planet", "galaxy", "universe", "astronomy", "cosmos", "aurora", "northern lights", "aurora borealis",
@@ -87,7 +95,8 @@ BAN = ("space", "planet", "galaxy", "universe", "astronomy", "cosmos", "aurora",
        "surreal", "composing", "photoshop", "manipulation", "digital art", "dream", "fairy tale", "mystical", "magic",
        "romance", "romantic", "elephant", "horse", "carriage", "deer", "animals", "wildlife", "window", "frame",
        "silhouette", "horror", "ghost", "witch", "colorful", "purple")
-PHASE = {"night": "night", "dawn": "sunrise", "dusk": "sunset"}
+PHASE = {"night": "night", "dawn": "sunrise", "dusk": "sunset", "twilight_am": "twilight", "sunrise": "sunrise",
+         "sunset": "sunset", "twilight_pm": "twilight"}
 _cache: dict[str, tuple[float, list[dict[str, str]]]] = {}
 # Bild-ID → Download-Adresse aus der letzten Suche (für den ersten Abruf)
 _src: dict[str, str] = {}
@@ -197,7 +206,7 @@ async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str =
         raise PixabayError("no_key")
     topic = topic if topic in TOPIC_Q else "nature"
     orient = "vertical" if orientation == "portrait" else "horizontal"
-    phase = phase if phase in ("day", "dawn", "dusk", "night") else None
+    phase = phase if phase in PHASES else None
     ck = f"topic|{topic}|{orient}|{phase}"
     q = TOPIC_Q[topic] + (f" {PHASE[phase]}" if phase in PHASE else "")
     hit = _cache.get(ck)
@@ -231,6 +240,9 @@ async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str =
                 out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
         if len(out) >= 40 or len(hits) < 100:
             break
+    # ab 1.1.0b4: feine Stufe ohne genug Treffer → grobe Stufe (Morgen/Abend)
+    if len(out) < 5 and phase in COARSE:
+        out += [x for x in await async_search_topic(hass, topic, orientation, COARSE[phase]) if x not in out]
     _cache[ck] = (time.time(), out)
     return out
 
@@ -276,6 +288,8 @@ async def async_search(hass: HomeAssistant, condition: str, phase: str, orientat
                 out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
         if len(out) >= 20 or len(hits) < 100 or not key or not cache and page == 1:
             break
+    if len(out) < 5 and phase in COARSE:
+        out += [x for x in await async_search(hass, condition, COARSE[phase], orientation, key, cache, motif) if x not in out]
     if cache:
         _cache[ck] = (time.time(), out)
     return out

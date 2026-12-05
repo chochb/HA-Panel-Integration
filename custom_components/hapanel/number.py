@@ -8,12 +8,24 @@ from homeassistant.const import EntityCategory, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .entity import async_setup_display_platform
+from homeassistant.exceptions import HomeAssistantError
+
+from .const import DOMAIN, REFLECTANCE_MODELS
+from .devices import DeviceError
+from .entity import HwEntity, async_setup_display_platform
 from .screen import ScreenEntity
 
 
+def _entities(hub, dev_id: str) -> list:
+    ents = [ScreenDelay(hub, dev_id)] + [ScreenSetting(hub, dev_id, *d) for d in SETTINGS]
+    # ab 1.1.0: threshold of a reflectance proximity sensor (NSPanel Pro)
+    if (hub.devices.get(dev_id) or {}).get("model") in REFLECTANCE_MODELS:
+        ents.append(ProximityThreshold(hub, dev_id))
+    return ents
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [ScreenDelay(hub, dev_id)] + [ScreenSetting(hub, dev_id, *d) for d in SETTINGS])
+    await async_setup_display_platform(hass, entry, async_add_entities, _entities)
 
 
 # (Einstellung, Schlüssel, min, max, Schritt, Einheit, Symbol) – automatische Helligkeit
@@ -45,6 +57,37 @@ class ScreenSetting(ScreenEntity, NumberEntity):
 
     async def async_set_native_value(self, value: float) -> None:
         await self._send(**{self._setting: int(value) if self._setting == "min_brightness" else float(value)})
+
+
+class ProximityThreshold(HwEntity, NumberEntity):
+    """How far the reflectance must rise above the learned resting level to count as near (App 2.32)."""
+
+    _function = "proximity"
+    _attr_icon = "mdi:motion-sensor"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_native_min_value = 5
+    _attr_native_max_value = 500
+    _attr_native_step = 1
+    _attr_mode = NumberMode.BOX
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "proximity_threshold")
+
+    @property
+    def available(self) -> bool:
+        return self.dev_id in self.hub.online and "proximity_delta" in self._hw
+
+    @property
+    def native_value(self) -> float | None:
+        return self._hw.get("proximity_delta")
+
+    async def async_set_native_value(self, value: float) -> None:
+        try:
+            await self.hub.async_request(self.dev_id, {"type": "set_proximity", "delta": int(value)}, timeout=10)
+        except (DeviceError, TimeoutError) as err:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="device_offline") from err
+        self.hub.hw.setdefault(self.dev_id, {})["proximity_delta"] = int(value)
+        self.async_write_ha_state()
 
 
 class ScreenDelay(ScreenEntity, NumberEntity):

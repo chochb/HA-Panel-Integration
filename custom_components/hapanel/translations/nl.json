@@ -164,6 +164,9 @@
       }
     },
     "number": {
+      "proximity_threshold": {
+        "name": "Drempel nabijheid"
+      },
       "screen_saver_delay": {
         "name": "Tijd tot uit"
       },

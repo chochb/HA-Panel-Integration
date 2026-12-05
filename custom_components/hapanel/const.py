@@ -26,7 +26,13 @@ SIGNAL_GESTURE = f"{DOMAIN}_gesture"  # ab 0.49.0 (HP-068)
 DATA_CHECKER = f"{DOMAIN}_checker"
 
 # ab 0.50.1: Android meldet als Modell die Codenamen der Shelly-Displays; im Geräteregister lesbar anzeigen
-MODEL_NAMES = {"Pegasus": "Wall Display X2", "Jenna": "Wall Display X2i", "Blake": "Wall Display XL"}
+MODEL_NAMES = {"Pegasus": "Wall Display X2", "Jenna": "Wall Display X2i", "Blake": "Wall Display XL",
+               # ab 1.1.0: device profile of the app (2.32) for the Sonoff NSPanel Pro 86 (board name px30_evb)
+               "NSPanelPro": "NSPanel Pro"}
+# Manufacturer per model (ab 1.1.0); not listed = Shelly
+MODEL_VENDORS = {"NSPanelPro": "Sonoff"}
+# Models whose proximity sensor reports reflectance (threshold adjustable, ab 1.1.0)
+REFLECTANCE_MODELS = frozenset({"NSPanelPro"})
 
 
 def model_name(model: str | None) -> str | None:
@@ -37,5 +43,5 @@ def model_name(model: str | None) -> str | None:
 def device_label(name: str | None) -> str | None:
     """Gerätename ohne Android-Codename (ab 0.58.0, HP-104): „Pegasus“ → „Shelly Wall Display X2“, sonst unverändert."""
     if name and name.strip() in MODEL_NAMES:
-        return f"Shelly {MODEL_NAMES[name.strip()]}"
+        return f"{MODEL_VENDORS.get(name.strip(), 'Shelly')} {MODEL_NAMES[name.strip()]}"
     return name

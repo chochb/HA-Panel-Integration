@@ -164,6 +164,9 @@
       }
     },
     "number": {
+      "proximity_threshold": {
+        "name": "Próg zbliżenia"
+      },
       "screen_saver_delay": {
         "name": "Czas do wyłączenia"
       },

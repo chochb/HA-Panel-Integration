@@ -603,7 +603,8 @@ async def ws_device_app(hass: HomeAssistant, connection: websocket_api.ActiveCon
 
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/saver_next", vol.Required("device_id"): str,
-                                  vol.Optional("ban", default=False): bool, vol.Optional("weather"): str})
+                                  vol.Optional("ban", default=False): bool, vol.Optional("weather"): str,
+                                  vol.Optional("phase"): vol.In(["", "dawn", "day", "dusk", "night", "twilight_am", "sunrise", "sunset", "twilight_pm"])})
 @callback
 def ws_config_saver_next(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """ab 0.61.0b9: Schoner auf dem Display zum nächsten Bild; ban = aktuelles Pixabay-Bild nie wieder zeigen."""
@@ -611,7 +612,10 @@ def ws_config_saver_next(hass: HomeAssistant, connection: websocket_api.ActiveCo
     if send is None:
         connection.send_error(msg["id"], "offline", "Display not connected")
         return
-    if "weather" in msg:
+    if "phase" in msg:
+        # ab 1.1.0b3: Tageszeit testen (App ab 2.32b3), leer = echter Sonnenstand
+        send({"type": "saver_test", "phase": msg["phase"]})
+    elif "weather" in msg:
         # ab 0.63.0b7: Wetterzustand testen (App ab 2.30b6), leer = echtes Wetter
         send({"type": "saver_test", "weather": msg["weather"]})
     else:

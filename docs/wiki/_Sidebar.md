@@ -6,6 +6,7 @@
 - [Screen control](Screen.md)
 - [Screensaver](Screensaver.md)
 - [Stargate and uninstall](Stargate-and-Uninstall.md)
+- [Sonoff NSPanel Pro (beta)](NSPanel-Pro.md)
 - [Beta channel](Beta-Channel.md)
 - [Troubleshooting](Troubleshooting.md)
 - [Contributing cards](Contributing-Cards.md)

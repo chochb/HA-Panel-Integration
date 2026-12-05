@@ -164,6 +164,9 @@
       }
     },
     "number": {
+      "proximity_threshold": {
+        "name": "Seuil de proximité"
+      },
       "screen_saver_delay": {
         "name": "Délai avant extinction"
       },

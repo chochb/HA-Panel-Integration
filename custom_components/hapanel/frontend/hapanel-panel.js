@@ -1953,8 +1953,11 @@ class HaPanelPanel extends HTMLElement {
         const timer = v.change_timer !== false;
         rows.push(sub(this._row(this._t("Nach Zeit"), null, this._toggle(timer, (on) => save({ change_timer: on })))));
         if (timer) { const r = interval(); r.classList.add("sub2"); rows.push(r); }
-        if (src === "weather" || src === "motif") rows.push(sub(this._row(this._t("Bei Tageszeitwechsel"),
-          { help: src === "motif" ? this._t("Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr") : this._t("Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)") },
+        // ab 1.1.0b2: auch eigene Fotos – Tageszeit aus Ordner- oder Dateinamen (App 2.32b2, PhotoPhase)
+        const phaseHelp = { motif: this._t("Fotos passen zur Tageszeit (Dämmerung, Sonnenaufgang, Tag, Sonnenuntergang, Nacht) und wechseln mit ihr"),
+          own: this._t("Fotos passen zur Tageszeit (6 Stufen nach Sonnenstand): Unterordner oder Dateinamen mit Morgendämmerung, Sonnenaufgang (oder Morgen), Tag, Sonnenuntergang (oder Abend), Abenddämmerung, Nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort.") };
+        rows.push(sub(this._row(this._t("Bei Tageszeitwechsel"),
+          { help: phaseHelp[src] || this._t("Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)") },
           this._toggle(!!v.change_phase, (on) => save({ change_phase: on })))));
         if (src === "weather") rows.push(sub(this._row(this._t("Bei Wetterwechsel"), null, this._toggle(!!v.change_weather, (on) => save({ change_weather: on })))));
       };
@@ -2008,6 +2011,14 @@ class HaPanelPanel extends HTMLElement {
           ["lightning", this._t("Gewitter")], ["lightning-rainy", this._t("Gewitter mit Regen")], ["snowy", this._t("Schnee")], ["snowy-rainy", this._t("Schneeregen")], ["hail", this._t("Hagel")]];
         rows.push(this._row(this._t("Wetter testen"), { help: this._t("Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.") },
           this._select(this._wxTest || "", W, (x) => { this._wxTest = x; this._call({ type: "hapanel/config/saver_next", device_id: d.id, weather: x }); })));
+      }
+      // ab 1.1.0b3: Tageszeit testen – Bilder wie zu Morgen, Tag, Abend oder Nacht (2 Minuten, nur bei laufendem Schoner)
+      if (src === "weather" || src === "motif" || src === "own") {
+        // ab 1.1.0b4: 6 Stufen nach Sonnenstand
+        const P = [["", this._t("Echte Tageszeit")], ["twilight_am", this._t("Morgendämmerung")], ["sunrise", this._t("Sonnenaufgang")], ["day", this._t("Tag")],
+          ["sunset", this._t("Sonnenuntergang")], ["twilight_pm", this._t("Abenddämmerung")], ["night", this._t("Nacht")]];
+        rows.push(this._row(this._t("Tageszeit testen"), { help: this._t("Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.") },
+          this._select(this._phaseTest || "", P, (x) => { this._phaseTest = x; this._call({ type: "hapanel/config/saver_next", device_id: d.id, phase: x }); })));
       }
       if (!grid) {
         adv.push(this._row(this._t("Übergang"), { help: this._t("Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt") },

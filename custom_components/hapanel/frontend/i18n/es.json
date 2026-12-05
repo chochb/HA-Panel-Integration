@@ -576,7 +576,8 @@
   "Wechsel bei {0}": "cambio por {0}",
   "Auslöser für ein neues Bild, beliebig kombinierbar. Ohne Auslöser bleibt das erste Bild.": "Disparadores de una nueva imagen, combinables libremente. Sin disparador se queda la primera imagen.",
   "Bei Tageszeitwechsel": "Al cambiar la hora del día",
-  "Fotos passen zur Tageszeit (Morgen, Tag, Abend, Nacht) und wechseln mit ihr": "Las fotos coinciden con la hora del día (mañana, día, tarde, noche) y cambian con ella",
+  "Fotos passen zur Tageszeit (Dämmerung, Sonnenaufgang, Tag, Sonnenuntergang, Nacht) und wechseln mit ihr": "Las fotos siguen la hora del día (crepúsculo, amanecer, día, atardecer, noche) y cambian con ella",
+  "Fotos passen zur Tageszeit (6 Stufen nach Sonnenstand): Unterordner oder Dateinamen mit Morgendämmerung, Sonnenaufgang (oder Morgen), Tag, Sonnenuntergang (oder Abend), Abenddämmerung, Nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort.": "Las fotos siguen la hora del día (6 pasos según el sol): subcarpetas o nombres de archivo con alba, amanecer (o mañana), día, atardecer (o tarde), crepúsculo, noche. Si falta un paso se usa el siguiente más general y después fotos sin esa palabra.",
   "Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)": "Nueva imagen por la mañana, de día, por la tarde y de noche (según el sol)",
   "Bei Wetterwechsel": "Al cambiar el tiempo",
   "Hintergrund": "Fondo",
@@ -601,5 +602,13 @@
   "Neu starten": "Reiniciar",
   "Auto": "Auto",
   "Einschalten …": "Activar …",
-  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Apagado de pantalla, activación, brillo y salvapantallas (espera, contenido, fotos)"
+  "Bildschirm-Aus, Aufwecken, Helligkeit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)": "Apagado de pantalla, activación, brillo y salvapantallas (espera, contenido, fotos)",
+  "Echte Tageszeit": "Hora real",
+  "Tageszeit testen": "Probar hora del día",
+  "Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.": "Muestra las imágenes de la hora del día elegida mientras el salvapantallas está activo. Tras 2 minutos vuelve la hora real.",
+  "Tag": "Día",
+  "Morgendämmerung": "Alba",
+  "Sonnenaufgang": "Amanecer",
+  "Sonnenuntergang": "Atardecer",
+  "Abenddämmerung": "Crepúsculo"
 }

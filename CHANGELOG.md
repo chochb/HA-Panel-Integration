@@ -2,6 +2,41 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.1.0 (2026-12-05)
+
+Stable release of 1.1.0b1–1.1.0b4 (needs app 2.32):
+- Screensaver time of day in 6 steps by sun elevation; *On time-of-day change* now also for own photos (subfolder or
+  file names), Pixabay searched per step with fallback to morning/evening; *Test time of day*.
+- Experimental Sonoff NSPanel Pro 86 (Gen1): device name, proximity threshold, install rights; diagnostics download
+  with hardware report (no addresses or keys).
+
+## 1.1.0b4 (beta)
+
+- Screensaver time of day in 6 steps by sun elevation: dawn twilight (−6…0°), sunrise (0…8°), day, sunset, dusk
+  twilight, night (needs app 2.32b4). Applies to own photos (folder/file names), Theme and Pixabay weather photos;
+  if a fine step has no photos, the coarser morning/evening is used. *Test time of day* offers all 6 steps.
+
+## 1.1.0b3 (beta)
+
+- Screensaver › Photos (Weather, Theme, Own): new *Test time of day* (morning, day, evening, night) – the display shows
+  the images for that time of day for 2 minutes while the screensaver runs, like *Test weather* (needs app 2.32b3).
+
+## 1.1.0b2 (beta)
+
+- Screensaver › Own photos: the trigger *On time-of-day change* is now offered here too. Photos then match the time
+  of day at your location (sun elevation): subfolders or file names with morning, day, evening or night (needs app
+  2.32b2). See the wiki page *Screensaver*.
+
+## 1.1.0b1 (beta)
+
+- Experimental support for the Sonoff NSPanel Pro 86 (Gen1, needs app 2.32b1). Not yet tested on a real unit –
+  device reports welcome:
+  - Device name "Sonoff NSPanel Pro", relays, light sensor and proximity like on the Shelly displays.
+  - New number *Proximity threshold* (5–500): how far the reflectance must rise above the learned resting level.
+  - Installation sets the rights the panel needs (system brightness) and disables NSPanel Pro Tools if installed.
+- Diagnostics download (device page › *Download diagnostics*) with a hardware report of the display: sensors,
+  backlight/LED/GPIO/input nodes, home apps. No IP/MAC addresses, keys or tokens – safe to attach to an issue.
+
 ## 1.0.0 (2026-12-05)
 
 First stable major release – HA Panel is no longer a pre-release on Shelly Wall Displays (X2, X2i, XL).
