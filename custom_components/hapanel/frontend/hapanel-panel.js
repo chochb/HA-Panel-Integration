@@ -739,6 +739,18 @@ class HaPanelPanel extends HTMLElement {
       options.map(([v, l]) => this._el("option", { value: v, selected: v === value }, l)));
   }
 
+  // ab 0.63.0b3: Grund der Overlays nach der Textfarbe des Themes statt nach dem HA-Modus – Themes wie visionOS haben
+  // auch im Hellmodus hellen Text auf dunklem Glas; heller Grund machte die Fenster dort unlesbar
+  _darkText() {
+    const c = getComputedStyle(this).getPropertyValue("--primary-text-color").trim();
+    const m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    let rgb = null;
+    if (m) { const h = m[1].length === 3 ? m[1].replace(/./g, "$&$&") : m[1]; rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+    else { const r = c.match(/rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/); if (r) rgb = r.slice(1, 4).map(Number); }
+    if (!rgb) return !!this._hass?.themes?.darkMode;
+    return (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 > 0.5;
+  }
+
   // ab 0.63.0b2: Unteroption einer Zeile (eingerückt mit Linie); null bleibt null
   _sub(el) { el?.classList.add("sub"); return el; }
 
@@ -893,7 +905,7 @@ class HaPanelPanel extends HTMLElement {
   _modalEl() {
     const m = this._modal;
     if (!m) return null;
-    const box = this._el("div", { class: `modal${m.wide ? " wide" : ""}${this._hass?.themes?.darkMode ? " dark" : ""}`, role: "dialog", "aria-modal": "true", "aria-label": m.title, tabindex: "-1",
+    const box = this._el("div", { class: `modal${m.wide ? " wide" : ""}${this._darkText() ? " dark" : ""}`, role: "dialog", "aria-modal": "true", "aria-label": m.title, tabindex: "-1",
       onclick: (ev) => ev.stopPropagation() },
     this._el("div", { class: "modal-head" }, this._el("span", { class: "modal-title" }, m.title),
       this._el("button", { class: "x", title: this._t("Schließen"), "aria-label": this._t("Schließen"), onclick: () => this._closeModal() }, "✕")),

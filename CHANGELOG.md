@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.63.0b4 (beta)
+
+- Sidebar windows (card menu, help, editors) were unreadable with themes that use light text in light mode (e.g.
+  visionOS): the window background now follows the theme's text colour instead of the HA dark mode.
+
 ## 0.63.0b3 (beta)
 
 - Weather photos from Pixabay: several motifs at once (multi-select; needs app 2.30b4).
