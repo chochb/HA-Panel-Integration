@@ -61,7 +61,7 @@ const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["thermosta
 // Karten mit ausführlicher Hilfe (Overlay, _cardHelp)
 // ab 0.61.0: Kartenmenü ⋮ (Standard / Übernehmen); Titel → Karte im Backend (cards.py)
 const CARD_MENU = { "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light", "Bildschirmschoner": "saver", "Fotos": "photos",
-  "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice", "Anordnung": "layout", "Gesten": "gestures" };
+  "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice", "Anordnung": "layout", "Gesten": "gestures", "Gesten und Tasten": "gestures" };
 const HELP_CARDS = new Set(["Zeitablauf", "Aufwecken", "Helligkeit", "Bildschirmschoner", "Thermostat", "Temperaturen", "Zeitplan", "Live-Badges", "Sprachassistent", "Hardware"]);
 const AREA_HELP = {
   overview: "Update, Display jetzt ein/aus, Neustarts, Dashboard und Theme, Kurzfassung aller Bereiche",
@@ -73,9 +73,13 @@ const AREA_HELP = {
 // ab 0.61.0 (HP-108): Gesten-Builder – Grundgesten (wie App-Token ohne Fingerzahl) und Aktionen
 const G_BASE = [["tap", "Tippen"], ["long", "Lang drücken"], ["left", "Wischen ←"], ["right", "Wischen →"], ["up", "Wischen ↑"], ["down", "Wischen ↓"],
   ["fromleft", "Vom linken Rand"], ["fromright", "Vom rechten Rand"], ["fromtop", "Vom oberen Rand"], ["frombottom", "Vom unteren Rand"]];
-const G_ACTIONS = [["ha", "Nur Ereignis an HA (Automation)"], ["entity", "Entität öffnen"], ["script", "Skript ausführen"],
-  ["saver", "App: Bildschirmschoner"], ["screen_off", "App: Bildschirm aus"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"],
+const G_ACTIONS = [["ha", "Nur Ereignis an HA (Automation)"], ["entity", "Entität öffnen"], ["toggle", "Entität umschalten"], ["script", "Skript ausführen"],
+  ["view", "Ansicht öffnen"], ["dashboard", "Dashboard öffnen"],
+  ["saver", "App: Bildschirmschoner"], ["screen", "App: Bildschirm an/aus"], ["screen_off", "App: Bildschirm aus"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"],
   ["reconnect", "App: Neu verbinden"], ["restart", "App: Neu starten"]];
+// ab 1.3.0: Hardware-Tasten (Druckarten wie Ereignis „Taste“) und umschaltbare Bereiche für „Entität umschalten“
+const K_PRESS = [["short", "Kurz"], ["double", "Doppelt"], ["triple", "Dreifach"], ["long", "Lang"]];
+const TOGGLE_DOMAINS = ["light", "switch", "fan", "input_boolean", "cover", "media_player", "automation", "siren", "humidifier", "lock", "climate", "valve", "group"];
 const DIAGNOSE = [["connected", "Verbunden"], ["ram", "RAM"], ["app_ram", "App-Speicher"], ["app_cpu", "App-CPU"], ["loadavg", "Systemlast"]];
 const LABEL = Object.fromEntries(Object.entries(ROWS).map(([k, [l]]) => [k, l]));
 const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
@@ -419,7 +423,7 @@ class HaPanelPanel extends HTMLElement {
         ROWS: Object.fromEntries(Object.entries(ROWS).map(([key, values]) => [key, values.map(text)])),
         HELP_CARDS: new Set([...HELP_CARDS].map(text)),
         CARD_MENU: Object.fromEntries(Object.entries(CARD_MENU).map(([title, card]) => [text(title), card])),
-        G_BASE: pairs(G_BASE), G_ACTIONS: pairs(G_ACTIONS),
+        G_BASE: pairs(G_BASE), G_ACTIONS: pairs(G_ACTIONS), K_PRESS: pairs(K_PRESS),
       };
       this._labelLanguage = language;
     }
@@ -2238,18 +2242,120 @@ class HaPanelPanel extends HTMLElement {
 
   _gestures(d) {
     const list = d.gestures || [];
-    const st = this._hass?.states || {};
-    const name = (id) => st[id]?.attributes?.friendly_name || id;
-    const act = (c) => (this._labels.G_ACTIONS.find(([k]) => k === c.action) || [c.action, c.action])[1].replace(/^App\s?:\s*/, "")
-      + (c.target ? `: ${name(c.target)}` : "");
-    const card = this._card(this._t("Gesten"), { help: this._t("Gesten und Gesten-Kombinationen am Display anlegen und zuordnen: App-Funktion, Skript oder Entität öffnen (steht sie auf dem Dashboard, wechselt das Display dorthin, sonst Pop-up). „Nur Ereignis“ meldet die Kombination an die Entität „Geste“ für Automationen.") });
+    const srcs = d.key_sources || [];
+    const card = this._card(srcs.length ? this._t("Gesten und Tasten") : this._t("Gesten"), { help: this._t("Gesten und Tasten am Display belegen: App-Funktion, Ansicht oder Dashboard öffnen, Entität öffnen oder umschalten, Skript. „Nur Ereignis“ meldet eine Geste an die Entität „Geste“ für Automationen; Tasten melden ihr Ereignis immer zusätzlich an die Entität „Taste“.") });
     const c = card.content;
-    list.forEach((g, i) => c.append(this._row(g.name, { status: `${this._gLabel(g.seq.split(","))} · ${act(g)}` },
+    const tab = srcs.length ? ((this._gTab || {})[d.id] || "gestures") : "gestures";
+    if (srcs.length) c.append(this._seg(tab, [["gestures", this._t("Gesten")], ["keys", this._t("Tasten")]], (x) => { this._gTab = { ...(this._gTab || {}), [d.id]: x }; this._render(); }));
+    if (tab === "keys") {
+      const keys = d.keys || [];
+      keys.forEach((k, i) => c.append(this._row(this._kSrc(k.source), { status: `${this._kPress(k.press)} · ${this._gAct(k)}` },
+        this._el("button", { class: "t", onclick: () => this._kOpen(d, i) }, this._t("Bearbeiten")))));
+      if (!keys.length) c.append(this._el("div", { class: "muted" }, this._t("Keine Taste belegt – alle melden nur ihr Ereignis an HA.")));
+      c.append(this._el("div", { class: "row" }, this._el("span", { style: "flex:1" }),
+        this._el("button", { class: "t", onclick: () => this._kOpen(d, -1) }, this._t("Hinzufügen"))));
+      return card;
+    }
+    list.forEach((g, i) => c.append(this._row(g.name, { status: `${this._gLabel(g.seq.split(","))} · ${this._gAct(g)}` },
       this._el("button", { class: "t", onclick: () => this._gOpen(d, i) }, this._t("Bearbeiten")))));
     if (!list.length) c.append(this._el("div", { class: "muted" }, this._t("Keine Gesten angelegt.")));
     c.append(this._el("div", { class: "row" }, this._el("span", { style: "flex:1" }),
       this._el("button", { class: "t", onclick: () => this._gOpen(d, -1) }, this._t("Hinzufügen"))));
     return card;
+  }
+
+  // Aktion lesbar (ohne „App:“) mit Ziel
+  _gAct(c) {
+    const st = this._hass?.states || {};
+    const l = (this._labels.G_ACTIONS.find(([k]) => k === c.action) || [c.action, c.action])[1].replace(/^App\s?:\s*/, "");
+    if (!c.target) return l;
+    const t = ["entity", "toggle", "script"].includes(c.action) ? (st[c.target]?.attributes?.friendly_name || c.target) : c.target;
+    return `${l}: ${t}`;
+  }
+
+  // ab 1.3.0: Ziel je Aktion (Gesten und Tasten gemeinsam); e = Editor-Zustand mit action/target, d = Display
+  _actTarget(e, d, upd) {
+    const out = [];
+    if (e.action === "script") out.push(this._row(this._t("Skript"), null, this._entityPicker(e.target, { domains: ["script"], label: this._t("Skript") }, (x) => upd({ target: x }))));
+    if (e.action === "entity") out.push(this._row(this._t("Entität"), { help: this._t("Steht sie auf einer Seite des Dashboards, wechselt das Display dorthin und öffnet die Details; sonst Details als Pop-up") },
+      this._entityPicker(e.target, { label: this._t("Entität") }, (x) => upd({ target: x }))));
+    if (e.action === "toggle") out.push(this._row(this._t("Entität"), { help: this._t("Schaltet ein oder aus (Licht, Schalter, Abdeckung, Medienplayer …)") },
+      this._entityPicker(e.target, { domains: TOGGLE_DOMAINS, label: this._t("Entität") }, (x) => upd({ target: x }))));
+    if (e.action === "view") {
+      const views = (this._viewsOf(d) || []).map(([p, t]) => [p, t]);
+      out.push(this._row(this._t("Ansicht"), { help: this._t("Seite des Dashboards, das das Display zeigt") },
+        views.length ? this._select(e.target, [["", this._t("– bitte wählen –")], ...views], (x) => upd({ target: x })) : this._el("span", { class: "val" }, this._t("Lädt …"))));
+    }
+    if (e.action === "dashboard") {
+      const [dash, view = ""] = (e.target || "").split("/");
+      const dl = this._dashList();
+      const set = (a, v) => upd({ target: a ? (v ? `${a}/${v}` : a) : "" });
+      out.push(this._row(this._t("Dashboard"), { help: this._t("Das Display zeigt dieses Dashboard, bis Startansicht, Schoner oder Aufwecken zum eigenen zurückführen") },
+        dl ? this._select(dash, [["", this._t("– bitte wählen –")], ...dl], (x) => set(x, "")) : this._el("span", { class: "val" }, this._t("Lädt …"))));
+      if (dash) {
+        const views = (this._viewsOf({ target: dash }) || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
+        out.push(this._sub(this._row(this._t("Ansicht"), null, this._select(view, [["", this._t("Erste Ansicht")], ...views], (x) => set(dash, x)))));
+      }
+    }
+    return out;
+  }
+
+  // ab 1.3.0: Dashboards [url_path, Titel] (null = lädt)
+  _dashList() {
+    if (this._dashes === undefined) {
+      this._dashes = null;
+      this._hass.callWS({ type: "lovelace/dashboards/list" })
+        .then((l) => { this._dashes = [["lovelace", this._t("Übersicht")], ...(l || []).filter((x) => x.url_path).map((x) => [x.url_path, x.title || x.url_path])]; this._render(); })
+        .catch(() => { this._dashes = []; this._render(); });
+    }
+    return this._dashes;
+  }
+
+  _kSrc(src) {
+    if (src === "power") return this._t("Ein/Aus-Taste");
+    if (src === "input_1") return this._t("Schalteingang");
+    return this._t("Taste {0}", (src || "").replace("button_", ""));
+  }
+
+  _kPress(p) { return (this._labels.K_PRESS.find(([k]) => k === p) || [p, p])[1]; }
+
+  _kOpen(d, idx) {
+    const k = idx >= 0 ? d.keys[idx] : null;
+    this._kEdit = { dev: d.id, idx, source: k?.source || d.key_sources[0], press: k?.press || "short", action: k?.action || "screen", target: k?.target || "", err: "" };
+    this._openModal({ title: idx >= 0 ? this._t("Taste bearbeiten") : this._t("Taste belegen"), wide: true, body: () => this._kBody() });
+  }
+
+  _kBody() {
+    const e = this._kEdit;
+    const d = (this._data?.displays || []).find((x) => x.id === e.dev);
+    if (!d) return [];
+    const upd = (ch) => { Object.assign(this._kEdit, ch, { err: "" }); this._render(); };
+    const out = [];
+    out.push(this._row(this._t("Taste"), null, this._select(e.source, (d.key_sources || []).map((s) => [s, this._kSrc(s)]), (x) => upd({ source: x }))));
+    out.push(this._row(this._t("Drücken"), { help: this._t("Lang = mindestens 1 s gehalten; doppelt und dreifach mit höchstens 0,4 s Pause") }, this._select(e.press, this._labels.K_PRESS, (x) => upd({ press: x }))));
+    out.push(this._row(this._t("Aktion"), null, this._select(e.action, this._labels.G_ACTIONS.filter(([a]) => a !== "ha"), (x) => upd({ action: x, target: "" }))));
+    out.push(...this._actTarget(e, d, upd));
+    if (e.err) out.push(this._el("div", { class: "err" }, e.err));
+    const others = (d.keys || []).filter((_, i) => i !== e.idx);
+    const save = async (list) => { if (await this._call({ type: "hapanel/config/keys", device_id: d.id, keys: list })) this._closeModal(); };
+    out.push(this._el("div", { class: "row" },
+      e.idx >= 0 ? this._el("button", { class: "t danger", onclick: () => {
+        if (this._armed !== "key") { this._armed = "key"; this._render(); setTimeout(() => { if (this._armed === "key") { this._armed = null; this._render(); } }, 4000); return; }
+        this._armed = null; save(others);
+      } }, this._armed === "key" ? this._t("Wirklich?") : this._t("Löschen")) : null,
+      this._el("span", { style: "flex:1" }),
+      this._el("button", { class: "t", onclick: () => this._closeModal() }, this._t("Abbrechen")),
+      this._el("button", { class: "b", onclick: () => {
+        let err = "";
+        if (others.some((k) => k.source === e.source && k.press === e.press)) err = this._t("Diese Taste ist für diese Druckart schon belegt");
+        else if (["script", "entity", "toggle", "view", "dashboard"].includes(e.action) && !e.target) err = this._t("Ziel fehlt");
+        if (err) { Object.assign(this._kEdit, { err }); this._render(); return; }
+        const k = { source: e.source, press: e.press, action: e.action, ...(e.target ? { target: e.target } : {}) };
+        const list = [...others];
+        if (e.idx >= 0) list.splice(e.idx, 0, k); else list.push(k);
+        save(list);
+      } }, this._t("Speichern"))));
+    return out;
   }
 
   _gOpen(d, idx) {
@@ -2275,10 +2381,8 @@ class HaPanelPanel extends HTMLElement {
       this._el("button", { class: "t", disabled: e.seq.length >= 12, onclick: () => upd({ seq: [...e.seq, e.base + e.fingers] }) }, this._t("Hinzufügen")),
       this._el("button", { class: "t", disabled: !e.seq.length, onclick: () => upd({ seq: e.seq.slice(0, -1) }) }, this._t("Letzten entfernen"))));
     out.push(this._row(this._t("Aktion"), null, this._select(e.action, this._labels.G_ACTIONS, (x) => upd({ action: x, target: "" }))));
-    // ab 0.61.0b3: HA-Entitätsauswahl direkt im Fenster (ein zweites Auswahlfenster schloss den Editor ohne Speichern)
-    if (e.action === "script") out.push(this._row(this._t("Skript"), null, this._entityPicker(e.target, { domains: ["script"], label: this._t("Skript") }, (x) => upd({ target: x }))));
-    if (e.action === "entity") out.push(this._row(this._t("Entität"), { help: this._t("Steht sie auf einer Seite des Dashboards, wechselt das Display dorthin und öffnet die Details; sonst Details als Pop-up") },
-      this._entityPicker(e.target, { label: this._t("Entität") }, (x) => upd({ target: x }))));
+    // ab 0.61.0b3: HA-Entitätsauswahl direkt im Fenster (ein zweites Auswahlfenster schloss den Editor ohne Speichern); ab 1.3.0 gemeinsam mit Tasten
+    out.push(...this._actTarget(e, d, upd));
     if (e.err) out.push(this._el("div", { class: "err" }, e.err));
     const others = d.gestures.filter((_, i) => i !== e.idx);
     const save = async (list) => { if (await this._call({ type: "hapanel/config/gestures", device_id: d.id, gestures: list })) this._closeModal(); };
@@ -2297,7 +2401,7 @@ class HaPanelPanel extends HTMLElement {
         else if (!e.seq.length) err = this._t("Erst Schritte hinzufügen");
         else if (e.seq.every((t) => t === "tap1") && e.seq.length < 3) err = this._t("Zu einfach: Tippen allein braucht mindestens 3 Schritte");
         else if (others.some((g) => g.seq === seq)) err = this._t("Diese Gestenfolge ist schon belegt");
-        else if (["script", "entity"].includes(e.action) && !e.target) err = this._t("Ziel fehlt");
+        else if (["script", "entity", "toggle", "view", "dashboard"].includes(e.action) && !e.target) err = this._t("Ziel fehlt");
         if (err) { upd({ err }); return; }
         const g = { name: e.name.trim(), seq, action: e.action, ...(e.target ? { target: e.target } : {}) };
         const list = [...d.gestures];

@@ -26,7 +26,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
                          "change_timer", "change_phase", "change_weather", "photo_transition", "transition_ms", "weather_fx", "weather_source", "backdrop", "photo_motifs", "forecast_photo")},
     "infos": {"saver": ("entities", "media", "media_cover", "entity_content", "media_content")},
     "layout": {"saver": ("positions", "sizes")},
-    "gestures": {"gestures": ("list",)},
+    "gestures": {"gestures": ("list", "keys")},
     "badges": {"badges": ("enabled", "row", "views", "pos")},
     "voice": {"voice": ("enabled", "wake_word", "sensitivity", "sound")},
 }
@@ -58,7 +58,7 @@ def _values(hass: HomeAssistant, hub: Any, dev_id: str, card: str) -> dict[str, 
     if "gestures" in spec:
         from . import gestures  # noqa: PLC0415
 
-        out["gestures"] = {"list": gestures.config(dev)}
+        out["gestures"] = {"list": gestures.config(dev), "keys": gestures.keys_config(dev)}
     return out
 
 
@@ -69,7 +69,7 @@ def _defaults(card: str) -> dict[str, dict[str, Any]]:
     from . import gestures  # noqa: PLC0415
 
     src = {"settings": SETTING_DEFAULTS, "saver": saver.DEFAULTS, "badges": BADGE_DEFAULTS, "voice": assist_satellite.DEFAULTS,
-           "gestures": {"list": gestures.normalize(gestures.DEFAULTS)}}
+           "gestures": {"list": gestures.normalize(gestures.DEFAULTS), "keys": gestures.normalize_keys(gestures.KEY_DEFAULTS)}}
     return {group: {k: src[group][k] for k in keys} for group, keys in CARDS[card].items()}
 
 
@@ -98,7 +98,10 @@ async def _apply(hass: HomeAssistant, hub: Any, dev_id: str, values: dict[str, d
     if values.get("voice"):
         await hub.async_set_voice_config(dev_id, values["voice"])
     if values.get("gestures"):
-        await hub.async_set_gestures(dev_id, values["gestures"]["list"])
+        if "list" in values["gestures"]:
+            await hub.async_set_gestures(dev_id, values["gestures"]["list"])
+        if "keys" in values["gestures"]:
+            await hub.async_set_keys(dev_id, values["gestures"]["keys"])
     return failed
 
 

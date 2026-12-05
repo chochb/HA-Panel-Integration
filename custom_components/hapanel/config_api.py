@@ -31,7 +31,7 @@ PANEL_JS = "hapanel-panel.js"
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
-                    ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_device_gestures,
+                    ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban):
         websocket_api.async_register_command(hass, handler)
     if getattr(hass, "http", None) is not None:
@@ -87,6 +87,9 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         # ab 0.55.0 (HP-043): Bildschirmschoner
         "saver": saver.config(dev),
         "gestures": gestures.config(dev),
+        # ab 1.3.0: Tastenbelegung und vorhandene Tasten
+        "keys": gestures.keys_config(dev),
+        "key_sources": gestures.sources(dev),
         # ab 0.59.0: Dynamic Badges (Live-Aktivitäten als Badges)
         "badges": _badges(hass, dev_id),
         "wake_words": assist_satellite.WAKE_WORDS,
@@ -358,6 +361,21 @@ async def ws_config_gestures(hass: HomeAssistant, connection: websocket_api.Acti
     hub = get_hub(hass)
     try:
         await hub.async_set_gestures(msg["device_id"], msg["gestures"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/keys", vol.Required("device_id"): str,
+                                  vol.Required("keys"): list})
+@websocket_api.async_response
+async def ws_config_keys(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 1.3.0: Tastenbelegung eines Displays ersetzen."""
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_keys(msg["device_id"], msg["keys"])
     except DeviceError as err:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
         return

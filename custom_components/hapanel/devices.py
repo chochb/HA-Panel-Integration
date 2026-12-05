@@ -377,7 +377,8 @@ class DeviceHub:
             self.push_voice(dev_id)
         if entry.get("saver"):
             self.push_saver(dev_id)
-        if isinstance(entry.get("gesture_combos"), list):
+        # ab 1.3.0 auch für die Tastenbelegung (Werkseinstellung Ein/Aus-Taste)
+        if isinstance(entry.get("gesture_combos"), list) or isinstance(entry.get("key_actions"), list) or "power" in ((entry.get("hardware") or {}).get("buttons") or []):
             self.push_gestures(dev_id)
 
     # --- MAC (ab 0.43.0, HP-081) ---
@@ -669,6 +670,20 @@ class DeviceHub:
         return cfg
 
     # --- Gesten-Builder (ab 0.61.0, HP-108, gestures.py) ---
+
+    async def async_set_keys(self, dev_id: str, keys: Any) -> list[dict[str, Any]]:
+        """ab 1.3.0: Tastenbelegung ersetzen (Konfigseite) und ans Display senden."""
+        from . import gestures
+
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        dev["key_actions"] = gestures.normalize_keys(keys)
+        self._save()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        self.push_gestures(dev_id)
+        return dev["key_actions"]
 
     def push_gestures(self, dev_id: str) -> None:
         """Kombinationen ans Display (App ab 2.29; ältere Apps ignorieren den Auftrag)."""
