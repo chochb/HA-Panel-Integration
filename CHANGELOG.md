@@ -2,6 +2,18 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.63.0b1 (beta)
+
+Screensaver photos restructured (needs app 2.30b2):
+- One photo source per display, chosen at the top of the Photos card: Weather, Theme, Own or Image entities.
+- Theme (new): Pixabay photos on a topic (nature, landscape, mountains, sea, forest, flowers, city, sky), independent
+  of the weather, with the same filters and "Doesn't fit" as the weather photos. Replaces "Random photos (Internet)"
+  (picsum.photos).
+- Image entities as their own source: up to 8 image/camera entities, rotating or as a grid, refresh interval, fill or
+  show whole.
+- Weather: "Moving weather" is a switch; the drawn "Animated" style is removed.
+- Existing settings are migrated automatically (random photos → Theme, Animated → photos with moving weather).
+
 ## 0.62.0 (2026-12-05)
 
 Stable release of 0.61.0b1–0.62.0b3:

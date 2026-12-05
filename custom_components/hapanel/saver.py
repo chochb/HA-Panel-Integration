@@ -3,7 +3,9 @@
 Nach „after“ Sekunden ohne Berührung zeigt die App (ab 2.16) den Schoner; ist „Bildschirm ausschalten“
 (screen_saver) an, geht der Bildschirm „delay“ Sekunden danach aus. Berührung beendet den Schoner.
 Inhalt: Uhr (digital/analog) mit Datum, Wetter und Info-Entitäten (Kalender, To-dos, Sensorwerte, Wiedergabe),
-Fotos (Medienordner oder Bild-URLs) mit Uhr, oder eine Seite des Dashboards.
+Fotos mit Uhr, oder eine Seite des Dashboards. Ab 0.63.0 hat „Fotos“ genau eine Quelle (photo_source):
+weather (Wetterfotos HA-Panel/Pixabay), motif (Pixabay nach Thema, ersetzt die Zufallsfotos von picsum.photos),
+own (Medienordner und Bild-URLs) oder entities (Bild- und Kamera-Entitäten, im Wechsel oder als Raster).
 Gespeichert in devices[id]["saver"], ans Display als Auftrag saver_config (beim Verbinden und bei Änderung).
 """
 
@@ -24,14 +26,20 @@ DEFAULTS: dict[str, Any] = {
     "seconds": False,
     "date": True,
     "weather": "",           # weather.* (leer: ohne)
-    "photos": "",            # je Zeile: media-source://…, zufall, wetter, image.*/camera.*, Bild-URL
+    "photo_source": "weather",   # ab 0.63.0: weather | motif | own | entities
+    "photos": "",            # Quelle own: je Zeile media-source://… oder Bild-URL
+    "photo_entities": [],    # ab 0.63.0, Quelle entities: image.* / camera.* (bis 8)
+    "entity_layout": "cycle",     # ab 0.63.0: cycle (im Wechsel) | grid (alle als Raster)
+    "entity_refresh": 10,         # ab 0.63.0: s bis zum neuen Standbild
+    "photo_fit": "cover",         # ab 0.63.0: cover (füllen) | contain (ganz zeigen)
+    "motif_topic": "nature",      # ab 0.63.0, Quelle motif: Thema der Pixabay-Fotos
     "photo_interval": 30,    # s je Foto
     "view": "",              # Dashboard-Seite (Pfad oder Nummer) bei content=dashboard
     "entities": [],          # Info-Entitäten
     "dim": 0,                # Helligkeit im Schoner in % (0: unverändert)
     "media": [],             # ab 0.56.1: media_player.*, nur sichtbar während Wiedergabe (Titel, Künstler)
     "media_cover": True,     # kleines Cover dazu
-    "weather_style": "photo_fx",  # ab 0.58.0 (HP-102): photo | photo_fx (Foto + bewegtes Wetter) | animated (gezeichnet)
+    "weather_fx": True,           # ab 0.63.0: bewegtes Wetter über dem Foto (ersetzt weather_style; „animated“ entfällt)
     "photo_change": "interval",   # ab 0.58.0b5: interval | weather (nur bei Wetter-/Tageszeitwechsel) | off
     "photo_transition": "fade",   # ab 0.58.0b5: fade | kenburns (überblenden + langsamer Zoom) | cut
     "weather_source": "repo",     # ab 0.61.0b5: repo (HA-Panel-Fotos) | pixabay (Schlüssel in der Integration)
@@ -64,14 +72,41 @@ MEDIA_CONTENT = ("title", "artist", "album", "app")
 def default_slot(content: str) -> str:
     """Bisherige Anordnung: Uhrmodus mittig, auf Fotos unten links."""
     return "bl" if content == "photos" else "c"
-WEATHER_STYLES = ("photo", "photo_fx", "animated")
+PHOTO_SOURCES = ("weather", "motif", "own", "entities")
+TOPICS = ("nature", "landscape", "mountains", "sea", "forest", "flowers", "city", "sky")
+LEGACY = ("zufall", "random", "picsum", "wetter", "weather")
 PHOTO_CHANGES = ("interval", "weather", "off")
 PHOTO_TRANSITIONS = ("fade", "kenburns", "cut")
 
 
 def config(dev: dict[str, Any]) -> dict[str, Any]:
-    cfg = {**DEFAULTS, **(dev.get("saver") or {})}
-    return normalize(cfg)
+    raw = dev.get("saver") or {}
+    return normalize({**DEFAULTS, **migrate(raw)})
+
+
+def migrate(raw: dict[str, Any]) -> dict[str, Any]:
+    """Stand vor 0.63.0 (gemischte Quellenliste, weather_style) auf eine feste Quelle umstellen."""
+    if not raw or "photo_source" in raw:
+        return dict(raw)
+    out = dict(raw)
+    lines = [x.strip() for x in str(raw.get("photos") or "").split("\n") if x.strip()]
+    low = [x.lower() for x in lines]
+    ents = [x for x in lines if x.startswith(("image.", "camera."))]
+    own = [x for x in lines if x.lower() not in LEGACY and x not in ents]
+    if any(x in ("wetter", "weather") for x in low):
+        src = "weather"
+    elif any(x in ("zufall", "random", "picsum") for x in low):
+        src = "motif"
+    elif ents and not own:
+        src = "entities"
+    else:
+        src = "own" if lines else "weather"
+    out["photo_source"] = src
+    out["photos"] = "\n".join(own)
+    out["photo_entities"] = ents
+    out["weather_fx"] = raw.get("weather_style", "photo_fx") != "photo"
+    out.pop("weather_style", None)
+    return out
 
 
 def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
@@ -86,7 +121,20 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["clock"] = cfg.get("clock") if cfg.get("clock") in CLOCKS else DEFAULTS["clock"]
     w = str(cfg.get("weather") or "")
     out["weather"] = w if w.startswith("weather.") else ""
-    out["photos"] = str(cfg.get("photos") or "").strip()[:2000]
+    out["photo_source"] = cfg.get("photo_source") if cfg.get("photo_source") in PHOTO_SOURCES else DEFAULTS["photo_source"]
+    # nur Medienordner und Bild-URLs; Schlüsselwörter und Entitäten haben eigene Quellen
+    out["photos"] = "\n".join(x for x in (y.strip() for y in str(cfg.get("photos") or "").split("\n"))
+                              if x and x.lower() not in LEGACY and not x.startswith(("image.", "camera.")))[:2000]
+    pe: list[str] = []
+    for e in cfg.get("photo_entities") or []:
+        e = str(e)
+        if e.startswith(("image.", "camera.")) and e not in pe:
+            pe.append(e)
+    out["photo_entities"] = pe[:MAX_ENTITIES]
+    out["entity_layout"] = "grid" if cfg.get("entity_layout") == "grid" else "cycle"
+    out["entity_refresh"] = max(2, min(3600, int(cfg.get("entity_refresh") or DEFAULTS["entity_refresh"])))
+    out["photo_fit"] = "contain" if cfg.get("photo_fit") == "contain" else "cover"
+    out["motif_topic"] = cfg.get("motif_topic") if cfg.get("motif_topic") in TOPICS else DEFAULTS["motif_topic"]
     out["view"] = str(cfg.get("view") or "").strip()[:200]
     ents: list[str] = []
     for e in cfg.get("entities") or []:
@@ -101,10 +149,11 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
             med.append(e)
     out["media"] = med[:4]
     out["media_cover"] = bool(cfg.get("media_cover", True))
-    ws = cfg.get("weather_style")
-    out["weather_style"] = ws if ws in WEATHER_STYLES else DEFAULTS["weather_style"]
+    out["weather_fx"] = bool(cfg.get("weather_fx", True))
     pc = cfg.get("photo_change")
     out["photo_change"] = pc if pc in PHOTO_CHANGES else DEFAULTS["photo_change"]
+    if out["photo_change"] == "weather" and out["photo_source"] != "weather":
+        out["photo_change"] = "interval"
     out["weather_source"] = "pixabay" if cfg.get("weather_source") in ("pixabay", "pexels") else "repo"
     out["photo_motif"] = cfg.get("photo_motif") if cfg.get("photo_motif") in ("landscape", "sky", "city", "forest") else "landscape"
     out["backdrop"] = cfg.get("backdrop") if cfg.get("backdrop") in ("tiles", "scrim", "none") else "tiles"

@@ -63,3 +63,32 @@ def test_weather_source_and_pixabay_query():
     assert not pixabay.fits("thunderstorm, clouds, night, landscape", "cloudy", "night")
     assert not pixabay.fits("moon, clouds, night, landscape", "cloudy", "day")
     assert pixabay.query("unknown", "day") == "clouds landscape"
+
+
+def test_photo_source_migration():
+    """ab 0.63.0: gemischte Quellenliste → eine Quelle; Zufallsfotos → Motiv, „Animiert“ → bewegtes Wetter."""
+    cfg = saver.config({"saver": {"photos": "wetter\nmedia-source://media_source/local/a", "weather_style": "animated"}})
+    assert cfg["photo_source"] == "weather" and cfg["weather_fx"] is True and cfg["photos"] == "media-source://media_source/local/a"
+    assert "weather_style" not in cfg
+    assert saver.config({"saver": {"photos": "wetter", "weather_style": "photo"}})["weather_fx"] is False
+    cfg = saver.config({"saver": {"photos": "zufall", "photo_change": "weather"}})
+    assert cfg["photo_source"] == "motif" and cfg["photos"] == "" and cfg["photo_change"] == "interval"
+    cfg = saver.config({"saver": {"photos": "camera.tuer\nimage.karte"}})
+    assert cfg["photo_source"] == "entities" and cfg["photo_entities"] == ["camera.tuer", "image.karte"] and cfg["photos"] == ""
+    cfg = saver.config({"saver": {"photos": "https://x/y.jpg\ncamera.tuer"}})
+    assert cfg["photo_source"] == "own" and cfg["photos"] == "https://x/y.jpg" and cfg["photo_entities"] == ["camera.tuer"]
+    # neuer Stand bleibt, Schlüsselwörter fliegen aus „photos“
+    cfg = saver.normalize({"photo_source": "own", "photos": "zufall\nhttps://a/b.jpg", "photo_entities": ["sensor.x", "camera.a", "camera.a"],
+                           "entity_layout": "grid", "entity_refresh": 1, "photo_fit": "contain", "motif_topic": "sea"})
+    assert cfg["photos"] == "https://a/b.jpg" and cfg["photo_entities"] == ["camera.a"]
+    assert cfg["entity_layout"] == "grid" and cfg["entity_refresh"] == 2 and cfg["photo_fit"] == "contain" and cfg["motif_topic"] == "sea"
+    assert saver.normalize({"photo_source": "x", "motif_topic": "y"})["photo_source"] == "weather"
+
+
+def test_pixabay_topic_filter():
+    from custom_components.hapanel import pixabay
+    assert pixabay.fits_topic("sea, beach, waves", "sea")
+    assert not pixabay.fits_topic("sea, beach, woman", "sea")
+    assert not pixabay.fits_topic("mountains, castle", "mountains")
+    assert pixabay.fits_topic("city, skyline, night", "city")
+    assert not pixabay.fits_topic("flowers, garden", "sea")

@@ -93,6 +93,21 @@ _cache: dict[str, tuple[float, list[dict[str, str]]]] = {}
 _src: dict[str, str] = {}
 
 
+# ab 0.63.0: Quelle „Motiv“ (ersetzt die Zufallsfotos): Pixabay nach Thema, unabhängig vom Wetter
+TOPIC_Q = {"nature": "nature landscape", "landscape": "landscape", "mountains": "mountains", "sea": "sea coast",
+           "forest": "forest", "flowers": "flowers", "city": "city skyline", "sky": "sky clouds"}
+TOPIC_WORDS = {
+    "nature": MOTIF_WORDS["landscape"] + ("flowers", "river", "waterfall", "beach"),
+    "landscape": MOTIF_WORDS["landscape"],
+    "mountains": ("mountains", "mountain", "alps", "peak", "summit", "hills"),
+    "sea": ("sea", "ocean", "coast", "beach", "waves", "shore", "bay"),
+    "forest": MOTIF_WORDS["forest"],
+    "flowers": ("flowers", "flower", "blossom", "bloom", "garden", "meadow", "tulips", "roses"),
+    "city": MOTIF_WORDS["city"],
+    "sky": ("sky", "clouds", "cloud", "sunset", "sunrise", "blue sky"),
+}
+
+
 class PixabayError(Exception):
     """Abfrage fehlgeschlagen (Schlüssel, Netz, Limit)."""
 
@@ -154,6 +169,62 @@ def fits(tags: str, condition: str, phase: str, motif: str = "landscape") -> boo
     if phase in PHASE_WORDS:
         return has(PHASE_WORDS[phase])
     return not has(NIGHT_WORDS)
+
+
+def fits_topic(tags: str, topic: str) -> bool:
+    """Passt ein Treffer zum Thema? Gleiche Sperrliste wie bei den Wetterfotos, Gebäude nur bei „Stadt“."""
+    tl = [t.strip().lower() for t in tags.split(",") if t.strip()]
+    words = set(tl) | {w for t in tl for w in t.split()}
+
+    def has(cands: tuple[str, ...]) -> bool:
+        return any(c in words or c in tl for c in cands)
+
+    if has(BAN) or (topic != "city" and has(BUILDINGS)):
+        return False
+    return has(TOPIC_WORDS.get(topic, TOPIC_WORDS["nature"]))
+
+
+async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str = "landscape") -> list[dict[str, str]]:
+    """ab 0.63.0: Fotos zu einem Thema (Quelle „Motiv“), 24 h zwischengespeichert, Sperrliste wie bei den Wetterfotos."""
+    key = api_key(hass)
+    if not key:
+        raise PixabayError("no_key")
+    topic = topic if topic in TOPIC_Q else "nature"
+    orient = "vertical" if orientation == "portrait" else "horizontal"
+    ck = f"topic|{topic}|{orient}"
+    hit = _cache.get(ck)
+    if hit and time.time() - hit[0] < TTL:
+        return hit[1]
+    session = async_get_clientsession(hass)
+    banned = await _banned(hass)
+    out: list[dict[str, str]] = []
+    for page in (1, 2):
+        params = {"key": key, "q": TOPIC_Q[topic], "image_type": "photo", "orientation": orient, "safesearch": "true",
+                  "per_page": "100", "min_width": "1280", "page": str(page), "order": "popular"}
+        try:
+            async with session.get(API, params=params, timeout=15, headers={"User-Agent": "HA-Panel"}) as resp:
+                if resp.status == 429:
+                    raise PixabayError("rate_limit")
+                if resp.status == 400 and page > 1:
+                    break
+                if resp.status != 200:
+                    text = (await resp.text())[:120]
+                    raise PixabayError("invalid_key" if "key" in text.lower() else f"http_{resp.status}")
+                data: dict[str, Any] = await resp.json(content_type=None)
+        except PixabayError:
+            raise
+        except Exception as err:  # noqa: BLE001 – Netzfehler
+            raise PixabayError(f"network: {err}") from err
+        hits = data.get("hits") or []
+        for h in hits:
+            pid, src = str(h.get("id") or ""), h.get("largeImageURL") or h.get("webformatURL")
+            if pid.isdigit() and pid not in banned and src and fits_topic(str(h.get("tags") or ""), topic):
+                _src[pid] = src
+                out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
+        if len(out) >= 40 or len(hits) < 100:
+            break
+    _cache[ck] = (time.time(), out)
+    return out
 
 
 async def async_search(hass: HomeAssistant, condition: str, phase: str, orientation: str = "landscape",

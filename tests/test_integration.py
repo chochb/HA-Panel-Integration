@@ -1546,7 +1546,7 @@ async def test_card_menu(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     ws = await hass_ws_client(hass)
     await ws.send_json({"id": 1, "type": "hapanel/config/saver", "device_id": "az",
-                        "changes": {"photos": "zufall", "photo_interval": 90, "content": "photos", "dim": 30}})
+                        "changes": {"photos": "media-source://media_source/local/x", "photo_interval": 90, "content": "photos", "dim": 30}})
     assert (await ws.receive_json())["success"]
     await ws.send_json({"id": 2, "type": "hapanel/config/card", "device_id": "az", "card": "photos", "action": "copy", "targets": ["wz"]})
     res = await ws.receive_json()
@@ -1554,7 +1554,7 @@ async def test_card_menu(hass: HomeAssistant, hass_ws_client) -> None:
     from custom_components.hapanel.devices import get_hub
 
     hub = get_hub(hass)
-    assert hub.devices["wz"]["saver"]["photos"] == "zufall" and hub.devices["wz"]["saver"]["photo_interval"] == 90
+    assert hub.devices["wz"]["saver"]["photos"] == "media-source://media_source/local/x" and hub.devices["wz"]["saver"]["photo_interval"] == 90
     assert hub.devices["wz"]["saver"].get("dim", 0) == 0  # andere Karte bleibt
     await ws.send_json({"id": 3, "type": "hapanel/config/card", "device_id": "az", "card": "photos", "action": "reset"})
     assert (await ws.receive_json())["success"]

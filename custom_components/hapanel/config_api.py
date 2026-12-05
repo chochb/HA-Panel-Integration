@@ -32,7 +32,7 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_device_gestures,
-                    ws_config_pixabay, ws_device_weather_photos, ws_config_saver_next, ws_device_photo_ban):
+                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban):
         websocket_api.async_register_command(hass, handler)
     if getattr(hass, "http", None) is not None:
         from .pixabay import PixabayImageView
@@ -411,6 +411,26 @@ async def ws_device_weather_photos(hass: HomeAssistant, connection: websocket_ap
     motif = msg.get("motif") or str((dev.get("saver") or {}).get("photo_motif") or "landscape")
     try:
         photos = await pixabay.async_search(hass, msg["condition"], msg["phase"], msg["orientation"], motif=motif)
+    except pixabay.PixabayError as err:
+        connection.send_error(msg["id"], "pixabay", str(err))
+        return
+    connection.send_result(msg["id"], {"photos": photos})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/motif_photos", vol.Required("device_id"): str,
+                                  vol.Optional("topic"): str, vol.Optional("orientation", default="landscape"): str})
+@websocket_api.async_response
+async def ws_device_motif_photos(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 0.63.0: Pixabay-Fotos nach Thema für den Schoner (Quelle „Motiv“)."""
+    from . import pixabay
+
+    dev = _own_display(hass, connection, msg["device_id"])
+    if dev is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    topic = msg.get("topic") or str((dev.get("saver") or {}).get("motif_topic") or "nature")
+    try:
+        photos = await pixabay.async_search_topic(hass, topic, msg["orientation"])
     except pixabay.PixabayError as err:
         connection.send_error(msg["id"], "pixabay", str(err))
         return

@@ -310,6 +310,10 @@ const css = `
   .gseq { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; min-height: 32px; align-items: center; }
   .gchip { border: 1px solid var(--divider-color); border-radius: 16px; padding: 4px 10px; font-size: 13px; }
   button.t.danger { border-color: var(--error-color, #db4437); }
+  .seg { display: flex; border: 1px solid var(--divider-color); border-radius: 8px; overflow: hidden; margin: 4px 0 8px; }
+  .seg > button { flex: 1 1 0; min-width: 0; border: 0; border-left: 1px solid var(--divider-color); background: none; color: var(--secondary-text-color); padding: 8px 4px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seg > button:first-child { border-left: 0; }
+  .seg > button.on { background: rgba(var(--rgb-primary-color, 3, 169, 244), .2); color: var(--primary-text-color); font-weight: 500; }
   .row > button.b { height: 36px; }
   .eye { width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .ents .card-content:has(.eye) .row:not(:has(.eye)):not(.nav) { padding-right: 44px; }
@@ -731,6 +735,12 @@ class HaPanelPanel extends HTMLElement {
   _select(value, options, onchange) {
     return this._el("select", { onchange: (ev) => onchange(ev.target.value) },
       options.map(([v, l]) => this._el("option", { value: v, selected: v === value }, l)));
+  }
+
+  // ab 0.63.0: Segmentauswahl (wenige gleichrangige Möglichkeiten oben in einer Karte, z. B. Schoner-Inhalt, Fotoquelle)
+  _seg(value, options, onchange) {
+    return this._el("div", { class: "seg", role: "radiogroup" }, options.map(([v, l]) => this._el("button", { class: v === value ? "on" : "",
+      role: "radio", "aria-checked": String(v === value), onclick: () => { if (v !== value) onchange(v); } }, l)));
   }
 
   // ab 0.56.5: „?“ rechts in der Titelleiste, öffnet Doku/Wiki auf GitHub in neuem Tab
@@ -1215,9 +1225,13 @@ class HaPanelPanel extends HTMLElement {
 
   _fxSaver(v) {
     const what = { clock: this._t("Uhr und Infos"), photos: this._t("Fotos mit Uhr"), dashboard: this._t("eine Dashboard-Seite") }[v.content] || v.content;
-    const n = (v.photos || "").split("\n").filter((l) => l.trim()).length;
-    const pc = v.photo_change || "interval";
-    const photos = v.content === "photos" ? (n ? ` ${this._t(n === 1 ? "aus {0} Quelle" : "aus {0} Quellen", n)}, ${pc === "off" ? this._t("ohne Wechsel") : pc === "weather" ? this._t("Wechsel bei Wetter oder Tageszeit") : this._t("Wechsel alle {0}", this._dur(v.photo_interval || 30))}` : this._t(", aber noch keine Quelle gewählt")) : "";
+    // ab 0.63.0: eine Quelle je Display
+    const src = v.photo_source || "weather";
+    const empty = (src === "own" && !(v.photos || "").trim()) || (src === "entities" && !(v.photo_entities || []).length);
+    const pc = src === "entities" ? (v.entity_layout === "grid" ? "grid" : "interval") : (v.photo_change || "interval");
+    const from = { weather: this._t("Wetterfotos"), motif: this._t("Motiv-Fotos"), own: this._t("eigene Fotos"), entities: this._t("Bildentitäten") }[src];
+    const photos = v.content === "photos" ? (empty ? this._t(", aber noch keine Quelle gewählt")
+      : ` (${from}, ${pc === "grid" ? this._t("als Raster") : pc === "off" ? this._t("ohne Wechsel") : pc === "weather" ? this._t("Wechsel bei Wetter oder Tageszeit") : this._t("Wechsel alle {0}", this._dur(v.photo_interval || 30))})`) : "";
     return this._t("Zeigt nach {0} ohne Berührung {1}{2}. Helligkeit {3}.", this._dur(v.after), what, photos, Number(v.dim) ? `${v.dim} %` : this._t("wie im Dashboard"));
   }
 
@@ -1765,7 +1779,7 @@ class HaPanelPanel extends HTMLElement {
     const remove = (onclick) => this._el("button", { class: "t", onclick }, this._t("Entfernen"));
 
     // Inhalt
-    const main = [this._effect(this._fxSaver(v)), this._row(this._t("Inhalt"), null, this._select(v.content, [["clock", this._t("Uhr und Infos")], ["photos", this._t("Fotos mit Uhr")], ["dashboard", this._t("Dashboard-Seite")]], (x) => save({ content: x })))];
+    const main = [this._effect(this._fxSaver(v)), this._seg(v.content, [["clock", this._t("Uhr und Infos")], ["photos", this._t("Fotos mit Uhr")], ["dashboard", this._t("Dashboard-Seite")]], (x) => save({ content: x }))];
     const mainAdv = [];
     if (v.content === "dashboard") {
       const views = (this._viewsOf(d) || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
@@ -1793,56 +1807,73 @@ class HaPanelPanel extends HTMLElement {
     const content = this._box(this._t("Bildschirmschoner"), this._t("Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Wann er kommt: Bildschirm › Zeitablauf."),
       main, ["saver-main", mainAdv]);
 
-    // Fotos (Quellen als Liste; Medienordner per Auswahlfenster, Bild-URL nur auf Wunsch)
+    // ab 0.63.0: Fotos mit genau einer Quelle (Wetter, Motiv, Eigene, Bildentitäten); je Quelle nur ihre Optionen
     let photos = null;
     if (v.content === "photos") {
-      const lines = (v.photos || "").split("\n").map((l) => l.trim()).filter(Boolean);
-      const setLines = (ls) => save({ photos: ls.join("\n") });
-      const addLine = (x) => { if (x && !lines.includes(x)) setLines([...lines, x]); };
-      const label = (l) => l === "zufall" ? this._t("Zufallsfotos (Internet)") : l === "wetter" ? this._t("Wetterbilder (Internet)")
-        : /^(image|camera)\./.test(l) ? `${name(l)} (${l.split(".")[0]})` : l.startsWith("media-source://") ? this._t("Medienordner {0}", decodeURIComponent(l.replace(/^media-source:\/\/media_source\/?/, "").replace(/^media-source:\/\//, "")) || "(alle)") : l;
-      const rows = lines.map((l) => this._row(label(l), { status: l === label(l) || l === "zufall" || l === "wetter" ? null : l },
-        remove(() => setLines(lines.filter((x) => x !== l)))));
-      if (!lines.length) rows.push(this._el("div", { class: "muted" }, this._t("Noch keine Quelle gewählt.")));
-      rows.push(this._row(this._t("Quelle hinzufügen"), { help: this._t("Medienordner (auch Immich oder Google Fotos über HA), Zufallsfotos, Wetterbilder (Wetter-Entität nötig), Bild- oder Kamera-Entität oder Bild-URL") },
-        this._select("", [["", this._t("– wählen –")], ["zufall", this._t("Zufallsfotos (Internet)")], ["wetter", this._t("Wetterbilder (Internet)")],
-          ["@media", this._t("Medienordner …")], ["@url", this._t("Bild-URL …")],
-          ...ids((e) => e.startsWith("image.") || e.startsWith("camera.")).map((e) => [e, `${name(e)} (${e.split(".")[0]})`])],
-        (x) => { if (x === "@media") this._mediaBrowse(""); else if (x === "@url") { this._photoUrl = true; this._render(); } else addLine(x); })));
-      if (this._photoUrl) rows.push(this._row(this._t("Bild-URL"), null, this._el("input", { type: "url", placeholder: "https://…", style: "flex:1 1 200px",
-        onchange: (ev) => { this._photoUrl = false; addLine(ev.target.value.trim()); } }),
-      this._el("button", { class: "t", onclick: () => { this._photoUrl = false; this._render(); } }, this._t("Abbrechen"))));
-      if (this._media) rows.push(this._mediaPane((id) => addLine(id)));
-      const change = v.photo_change || "interval";
-      rows.push(this._row(this._t("Bildwechsel"), { help: this._t("Nach Zeit, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)") },
-        this._select(change, [["interval", this._t("Nach Zeit")], ...(lines.includes("wetter") ? [["weather", this._t("Bei Wetter- oder Tageszeitwechsel")]] : []), ["off", this._t("Kein Wechsel")]], (x) => save({ photo_change: x }))));
-      rows.push(this._row(this._t("Hinterlegung"), { help: this._t("Damit Uhr und Texte auf hellen Fotos lesbar bleiben: getönte Kacheln hinter den Inhalten, ein weicher Verlauf (passt sich der Bildhelligkeit an) oder nichts") },
-        this._select(v.backdrop || "tiles", [["tiles", this._t("Kacheln")], ["scrim", this._t("Weicher Verlauf")], ["none", this._t("Keine")]], (x) => save({ backdrop: x }))));
+      const src = v.photo_source || "weather";
+      const SRC = [["weather", this._t("Wetter")], ["motif", this._t("Motiv")], ["own", this._t("Eigene")], ["entities", this._t("Bildentitäten")]];
+      const rows = [this._seg(src, SRC, (x) => save({ photo_source: x }))];
       const adv = [];
-      if (change === "interval") adv.push(this._row(this._t("Wechsel nach"), null, num("photo_interval", 5, 3600, 5, "s")));
-      adv.push(this._row(this._t("Übergang"), { help: this._t("Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt") },
-        this._select(v.photo_transition || "fade", [["fade", this._t("Überblenden")], ["kenburns", this._t("Überblenden + langsamer Zoom")], ["cut", this._t("Harter Schnitt")]], (x) => save({ photo_transition: x }))));
-      if ((v.photo_transition || "fade") !== "cut") adv.push(this._row(this._t("Übergangsdauer"), null, num("transition_ms", 200, 5000, 100, "ms")));
-      if (lines.includes("wetter")) rows.push(this._row(this._t("Wetterbilder"), { help: this._t("Fotos: freie Wetterfotos (HA-Panel auf GitHub). Mit bewegtem Wetter: Regen, Schnee, Blitze, Nebel, Sterne über dem Foto. Animiert: gezeichnetes Wetterbild mit Himmel, Sonne/Mond und ziehenden Wolken.") },
-        this._select(v.weather_style || "photo_fx", [["photo", this._t("Fotos")], ["photo_fx", this._t("Fotos mit bewegtem Wetter")], ["animated", this._t("Animiert (gezeichnet)")]], (x) => save({ weather_style: x }))));
-      // ab 0.61.0b5: Wetterfotos von Pixabay (eigener Schlüssel, bleibt in HA)
-      if (lines.includes("wetter") && (v.weather_style || "photo_fx") !== "animated") {
+      const pixabay = (src === "weather" && v.weather_source === "pixabay") || src === "motif";
+      const grid = src === "entities" && v.entity_layout === "grid";
+      const change = src !== "weather" && v.photo_change === "weather" ? "interval" : (v.photo_change || "interval");
+      const sub = (row) => { row.classList.add("sub"); return row; };
+      const interval = () => sub(this._row(this._t("Wechsel nach"), null, num("photo_interval", 5, 3600, 5, "s")));
+      const changeRow = () => {
+        rows.push(this._row(this._t("Bildwechsel"), { help: this._t("Nach Zeit, nur wenn sich Wetter oder Tageszeit ändern (nur Wetterbilder), oder gar nicht (erstes Bild bleibt)") },
+          this._select(change, [["interval", this._t("Nach Zeit")], ...(src === "weather" ? [["weather", this._t("Bei Wetter- oder Tageszeitwechsel")]] : []), ["off", this._t("Kein Wechsel")]], (x) => save({ photo_change: x }))));
+        if (change === "interval") rows.push(interval());
+      };
+      if (src === "weather") {
+        if (!v.weather) rows.push(this._el("div", { class: "muted" }, this._t("Wetter-Entität fehlt: oben unter Wetter › Bearbeiten wählen.")));
         rows.push(this._row(this._t("Fotoquelle"), { help: this._t("HA-Panel: freie Wetterfotos aus dem App-Repository. Pixabay: große Auswahl je Wetter und Tageszeit, braucht einen kostenlosen API-Schlüssel (pixabay.com/api/docs, nach Anmeldung). HA lädt die Bilder selbst und speichert bis zu 300 lokal. Ohne gültigen Schlüssel werden die HA-Panel-Fotos genutzt.") },
           this._select(v.weather_source || "repo", [["repo", "HA-Panel"], ["pixabay", "Pixabay"]], (x) => save({ weather_source: x }))));
-        if (v.weather_source === "pixabay") {
-          // ab 0.61.0b9: Motiv der Suche
-          const m = this._row(this._t("Motiv"), { help: this._t("Was auf den Wetterfotos zu sehen ist. Wetter und Tageszeit kommen immer dazu; Montagen, Menschen und Tiere werden aussortiert.") },
-            this._select(v.photo_motif || "landscape", [["landscape", this._t("Landschaft")], ["sky", this._t("Himmel")], ["city", this._t("Stadt")], ["forest", this._t("Wald")]], (x) => save({ photo_motif: x })));
-          m.classList.add("sub");
-          rows.push(m);
-          adv.push(this._pixabayRow());
-        }
+        if (v.weather_source === "pixabay") rows.push(sub(this._row(this._t("Motiv"), { help: this._t("Was auf den Wetterfotos zu sehen ist. Wetter und Tageszeit kommen immer dazu; Montagen, Menschen und Tiere werden aussortiert.") },
+          this._select(v.photo_motif || "landscape", [["landscape", this._t("Landschaft")], ["sky", this._t("Himmel")], ["city", this._t("Stadt")], ["forest", this._t("Wald")]], (x) => save({ photo_motif: x })))));
+        rows.push(this._row(this._t("Bewegtes Wetter"), { help: this._t("Regen, Schnee, Blitze, Nebel und Sterne über dem Foto") }, this._toggle(v.weather_fx !== false, (on) => save({ weather_fx: on }))));
+        changeRow();
+      } else if (src === "motif") {
+        rows.push(this._row(this._t("Motiv"), { help: this._t("Fotos von Pixabay zu einem Thema, unabhängig vom Wetter. Menschen, Tiere und Montagen werden aussortiert.") },
+          this._select(v.motif_topic || "nature", [["nature", this._t("Natur")], ["landscape", this._t("Landschaft")], ["mountains", this._t("Berge")], ["sea", this._t("Meer")],
+            ["forest", this._t("Wald")], ["flowers", this._t("Blumen")], ["city", this._t("Stadt")], ["sky", this._t("Himmel")]], (x) => save({ motif_topic: x }))));
+        changeRow();
+      } else if (src === "own") {
+        const lines = (v.photos || "").split("\n").map((l) => l.trim()).filter(Boolean);
+        const setLines = (ls) => save({ photos: ls.join("\n") });
+        const addLine = (x) => { if (x && !lines.includes(x)) setLines([...lines, x]); };
+        const label = (l) => l.startsWith("media-source://") ? this._t("Medienordner {0}", decodeURIComponent(l.replace(/^media-source:\/\/media_source\/?/, "").replace(/^media-source:\/\//, "")) || "(alle)") : l;
+        for (const l of lines) rows.push(this._row(label(l), null, remove(() => setLines(lines.filter((x) => x !== l)))));
+        if (!lines.length) rows.push(this._el("div", { class: "muted" }, this._t("Noch kein Ordner gewählt.")));
+        rows.push(this._row(this._t("Ordner hinzufügen"), { help: this._t("Medienordner von HA, auch Immich oder Google Fotos über HA") },
+          this._el("button", { class: "t", onclick: () => this._mediaBrowse("") }, this._t("Medienordner …"))));
+        if (this._media) rows.push(this._mediaPane((id) => addLine(id)));
+        changeRow();
+        adv.push(this._row(this._t("Bild-URL"), { help: this._t("Einzelnes Bild aus dem Netz, z. B. eine Webcam") }, this._el("input", { type: "url", placeholder: "https://…",
+          onchange: (ev) => addLine(ev.target.value.trim()) })));
+      } else {
+        rows.push(this._row(this._t("Entitäten"), { help: this._t("Bild- und Kamera-Entitäten, bis zu 8") }));
+        rows.push(...this._entList([...(v.photo_entities || [])], 8, ["image", "camera"], (x) => save({ photo_entities: x })));
+        rows.push(this._row(this._t("Anzeige"), { help: this._t("Im Wechsel: ein Bild nach dem anderen. Raster: alle gleichzeitig.") },
+          this._select(v.entity_layout || "cycle", [["cycle", this._t("Im Wechsel")], ["grid", this._t("Raster")]], (x) => save({ entity_layout: x }))));
+        if (!grid) rows.push(interval());
+        rows.push(this._row(this._t("Bild aktualisieren"), { help: this._t("Kameras liefern ein Standbild; so oft wird ein neues geholt") }, num("entity_refresh", 2, 3600, 1, "s")));
+        rows.push(this._row(this._t("Bildausschnitt"), { help: this._t("Füllen: Bild füllt die Fläche, Ränder werden abgeschnitten. Ganz zeigen: ganzes Bild, ggf. mit Rand.") },
+          this._select(v.photo_fit || "cover", [["cover", this._t("Füllen")], ["contain", this._t("Ganz zeigen")]], (x) => save({ photo_fit: x }))));
       }
-      // ab 0.61.0b9: Bild sofort wechseln; unpassendes Pixabay-Bild dauerhaft aussortieren (wirkt nur bei laufendem Schoner)
+      rows.push(this._row(this._t("Hinterlegung"), { help: this._t("Damit Uhr und Texte auf hellen Fotos lesbar bleiben: getönte Kacheln hinter den Inhalten, ein weicher Verlauf (passt sich der Bildhelligkeit an) oder nichts") },
+        this._select(v.backdrop || "tiles", [["tiles", this._t("Kacheln")], ["scrim", this._t("Weicher Verlauf")], ["none", this._t("Keine")]], (x) => save({ backdrop: x }))));
+      // Bild sofort wechseln; unpassendes Pixabay-Bild dauerhaft aussortieren (wirkt nur bei laufendem Schoner)
       const next = (ban) => this._call({ type: "hapanel/config/saver_next", device_id: d.id, ban });
-      rows.push(this._row(this._t("Bild"), { help: this._t("Wirkt, während der Schoner läuft. „Passt nicht“ zeigt das aktuelle Pixabay-Bild nie wieder.") },
+      if (!grid) rows.push(this._row(this._t("Bild"), { help: this._t("Wirkt, während der Schoner läuft. „Passt nicht“ zeigt das aktuelle Pixabay-Bild nie wieder.") },
         this._el("button", { class: "t", onclick: () => next(false) }, this._t("Neues Bild")),
-        v.weather_source === "pixabay" && lines.includes("wetter") ? this._el("button", { class: "t", onclick: () => next(true) }, this._t("Passt nicht")) : null));
+        pixabay ? this._el("button", { class: "t", onclick: () => next(true) }, this._t("Passt nicht")) : null));
+      if (!grid) {
+        adv.push(this._row(this._t("Übergang"), { help: this._t("Überblenden, Überblenden mit langsamem Zoom (Ken Burns) oder harter Schnitt") },
+          this._select(v.photo_transition || "fade", [["fade", this._t("Überblenden")], ["kenburns", this._t("Überblenden + langsamer Zoom")], ["cut", this._t("Harter Schnitt")]], (x) => save({ photo_transition: x }))));
+        if ((v.photo_transition || "fade") !== "cut") adv.push(this._row(this._t("Übergangsdauer"), null, num("transition_ms", 200, 5000, 100, "ms")));
+      }
+      // Pixabay-Schlüssel: ohne Schlüssel sichtbar (Motiv geht sonst nicht), mit Schlüssel unter Erweitert
+      if (pixabay) (src === "motif" && this._pixabay === false ? rows : adv).push(this._pixabayRow());
       photos = this._box(this._t("Fotos"), null, rows, ["saver-photos", adv]);
     }
 
