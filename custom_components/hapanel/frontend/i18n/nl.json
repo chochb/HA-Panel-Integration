@@ -490,7 +490,7 @@
   "Pixabay-Schlüssel gespeichert": "Pixabay-sleutel opgeslagen",
   "Pixabay-Schlüssel entfernt": "Pixabay-sleutel verwijderd",
   "Pixabay: Schlüssel ungültig": "Pixabay: ongeldige sleutel",
-  "Kostenlos auf pixabay.com/api/docs. Leer speichern entfernt den Schlüssel. Er gilt für alle Displays und verlässt HA nicht.": "Gratis via pixabay.com/api/docs. Een lege waarde opslaan verwijdert de sleutel. Geldt voor alle displays en verlaat HA nooit.",
+  "Kostenlos auf pixabay.com/api/docs. Ist ein Schlüssel hinterlegt, entfernt „Löschen“ ihn. Er gilt für alle Displays und verlässt HA nicht.": "Gratis op pixabay.com/api/docs. Is er een sleutel opgeslagen, dan verwijdert „Verwijderen” hem. Hij geldt voor alle displays en verlaat HA nooit.",
   "{0} ({1} Finger)": "{0} ({1} vingers)",
   "Gesten": "Gebaren",
   "Gesten und Gesten-Kombinationen am Display anlegen und zuordnen: App-Funktion, Skript oder Entität öffnen (steht sie auf dem Dashboard, wechselt das Display dorthin, sonst Pop-up). „Nur Ereignis“ meldet die Kombination an die Entität „Geste“ für Automationen.": "Maak gebaren en gebarencombinaties op het display en wijs ze toe: app-functie, script of entiteit openen (staat die op het dashboard, dan schakelt het display daarheen, anders een pop-up). “Alleen gebeurtenis” meldt de combinatie aan de “Gebaar”-entiteit voor automatiseringen.",

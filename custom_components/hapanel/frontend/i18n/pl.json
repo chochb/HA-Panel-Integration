@@ -490,7 +490,7 @@
   "Pixabay-Schlüssel gespeichert": "Zapisano klucz Pixabay",
   "Pixabay-Schlüssel entfernt": "Usunięto klucz Pixabay",
   "Pixabay: Schlüssel ungültig": "Pixabay: nieprawidłowy klucz",
-  "Kostenlos auf pixabay.com/api/docs. Leer speichern entfernt den Schlüssel. Er gilt für alle Displays und verlässt HA nicht.": "Za darmo na pixabay.com/api/docs. Zapisanie pustej wartości usuwa klucz. Dotyczy wszystkich wyświetlaczy i nigdy nie opuszcza HA.",
+  "Kostenlos auf pixabay.com/api/docs. Ist ein Schlüssel hinterlegt, entfernt „Löschen“ ihn. Er gilt für alle Displays und verlässt HA nicht.": "Bezpłatnie na pixabay.com/api/docs. Jeśli klucz jest zapisany, „Usuń” go usuwa. Obowiązuje dla wszystkich wyświetlaczy i nigdy nie opuszcza HA.",
   "{0} ({1} Finger)": "{0} (palce: {1})",
   "Gesten": "Gesty",
   "Gesten und Gesten-Kombinationen am Display anlegen und zuordnen: App-Funktion, Skript oder Entität öffnen (steht sie auf dem Dashboard, wechselt das Display dorthin, sonst Pop-up). „Nur Ereignis“ meldet die Kombination an die Entität „Geste“ für Automationen.": "Twórz gesty i kombinacje gestów na wyświetlaczu i przypisuj je: funkcja aplikacji, skrypt lub otwarcie encji (jeśli jest na dashboardzie, wyświetlacz przełącza się tam, w przeciwnym razie okno podręczne). „Tylko zdarzenie” zgłasza kombinację do encji „Gest” dla automatyzacji.",

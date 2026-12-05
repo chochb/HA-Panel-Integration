@@ -2004,18 +2004,28 @@ class HaPanelPanel extends HTMLElement {
     }
     const set = this._pixabay === true;
     const input = this._el("input", { type: "password", placeholder: set ? this._t("gespeichert – neu eingeben zum Ändern") : this._t("API-Schlüssel"), autocomplete: "off" });
+    // Knopf: „Speichern“ bei eingetipptem Schlüssel, „Löschen“ wenn einer hinterlegt und das Feld leer ist
     const btn = this._el("button", { class: "t", onclick: async () => {
+      const key = input.value.trim();
       btn.disabled = true;
       try {
-        const r = await this._hass.callWS({ type: "hapanel/config/pixabay", key: input.value });
+        const r = await this._hass.callWS({ type: "hapanel/config/pixabay", key });
         this._pixabay = !!r.set; this._msg = r.set ? this._t("Pixabay-Schlüssel gespeichert") : this._t("Pixabay-Schlüssel entfernt");
       } catch (e) {
         const m = String(e.message || e);
         this._msg = m.includes("invalid_key") ? this._t("Pixabay: Schlüssel ungültig") : `Pixabay: ${m}`;
       }
       btn.disabled = false; this._render();
-    } }, this._t("Speichern"));
-    const sub = this._row(this._t("API-Schlüssel"), { help: this._t("Kostenlos auf pixabay.com/api/docs. Leer speichern entfernt den Schlüssel. Er gilt für alle Displays und verlässt HA nicht.") },
+    } });
+    const mode = () => {
+      const typed = !!input.value.trim();
+      btn.textContent = typed || !set ? this._t("Speichern") : this._t("Löschen");
+      btn.classList.toggle("danger", !typed && set);
+      btn.disabled = !typed && !set;
+    };
+    input.addEventListener("input", mode);
+    mode();
+    const sub = this._row(this._t("API-Schlüssel"), { help: this._t("Kostenlos auf pixabay.com/api/docs. Ist ein Schlüssel hinterlegt, entfernt „Löschen“ ihn. Er gilt für alle Displays und verlässt HA nicht.") },
       this._el("div", { class: "pxk" }, input, btn));
     sub.classList.add("sub");
     return sub;

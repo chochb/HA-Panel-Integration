@@ -490,7 +490,7 @@
   "Pixabay-Schlüssel gespeichert": "Chiave Pixabay salvata",
   "Pixabay-Schlüssel entfernt": "Chiave Pixabay rimossa",
   "Pixabay: Schlüssel ungültig": "Pixabay: chiave non valida",
-  "Kostenlos auf pixabay.com/api/docs. Leer speichern entfernt den Schlüssel. Er gilt für alle Displays und verlässt HA nicht.": "Gratuita su pixabay.com/api/docs. Salvare un valore vuoto rimuove la chiave. Vale per tutti i display e non lascia mai HA.",
+  "Kostenlos auf pixabay.com/api/docs. Ist ein Schlüssel hinterlegt, entfernt „Löschen“ ihn. Er gilt für alle Displays und verlässt HA nicht.": "Gratuita su pixabay.com/api/docs. Se è salvata una chiave, «Elimina» la rimuove. Vale per tutti i display e non lascia mai HA.",
   "{0} ({1} Finger)": "{0} ({1} dita)",
   "Gesten": "Gesti",
   "Gesten und Gesten-Kombinationen am Display anlegen und zuordnen: App-Funktion, Skript oder Entität öffnen (steht sie auf dem Dashboard, wechselt das Display dorthin, sonst Pop-up). „Nur Ereignis“ meldet die Kombination an die Entität „Geste“ für Automationen.": "Crea gesti e combinazioni di gesti sul display e assegnali: funzione dell'app, script o apertura di un'entità (se è nella dashboard, il display passa lì, altrimenti si apre un pop-up). “Solo evento” segnala la combinazione all'entità “Gesto” per le automazioni.",

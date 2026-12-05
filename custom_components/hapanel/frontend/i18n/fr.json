@@ -490,7 +490,7 @@
   "Pixabay-Schlüssel gespeichert": "Clé Pixabay enregistrée",
   "Pixabay-Schlüssel entfernt": "Clé Pixabay supprimée",
   "Pixabay: Schlüssel ungültig": "Pixabay : clé invalide",
-  "Kostenlos auf pixabay.com/api/docs. Leer speichern entfernt den Schlüssel. Er gilt für alle Displays und verlässt HA nicht.": "Gratuite sur pixabay.com/api/docs. Enregistrer une valeur vide supprime la clé. Elle s’applique à tous les écrans et ne quitte jamais HA.",
+  "Kostenlos auf pixabay.com/api/docs. Ist ein Schlüssel hinterlegt, entfernt „Löschen“ ihn. Er gilt für alle Displays und verlässt HA nicht.": "Gratuit sur pixabay.com/api/docs. Si une clé est enregistrée, « Supprimer » la retire. Elle vaut pour tous les écrans et ne quitte jamais HA.",
   "{0} ({1} Finger)": "{0} ({1} doigts)",
   "Gesten": "Gestes",
   "Gesten und Gesten-Kombinationen am Display anlegen und zuordnen: App-Funktion, Skript oder Entität öffnen (steht sie auf dem Dashboard, wechselt das Display dorthin, sonst Pop-up). „Nur Ereignis“ meldet die Kombination an die Entität „Geste“ für Automationen.": "Créer des gestes et combinaisons de gestes sur l’écran et les associer : fonction de l’application, script ou ouverture d’une entité (si elle figure sur le tableau de bord, l’écran y bascule, sinon fenêtre contextuelle). « Événement seul » signale la combinaison à l’entité « Geste » pour les automatisations.",

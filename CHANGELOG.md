@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.63.0b6 (beta)
+
+- Pixabay API key: the button shows "Save" once a new key is typed and "Delete" when a key is stored.
+
 ## 0.63.0b5 (beta)
 
 - Screensaver clock on photos: no background by default; new option "Background" in the clock editor turns the
