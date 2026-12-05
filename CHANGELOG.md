@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.1.0b1 (beta)
+
+- Experimental support for the Sonoff NSPanel Pro 86 (Gen1, needs app 2.32b1). Not yet tested on a real unit –
+  device reports welcome:
+  - Device name "Sonoff NSPanel Pro", relays, light sensor and proximity like on the Shelly displays.
+  - New number *Proximity threshold* (5–500): how far the reflectance must rise above the learned resting level.
+  - Installation sets the rights the panel needs (system brightness) and disables NSPanel Pro Tools if installed.
+- Diagnostics download (device page › *Download diagnostics*) with a hardware report of the display: sensors,
+  backlight/LED/GPIO/input nodes, home apps. No IP/MAC addresses, keys or tokens – safe to attach to an issue.
+
 ## 1.0.0 (2026-12-05)
 
 First stable major release – HA Panel is no longer a pre-release on Shelly Wall Displays (X2, X2i, XL).

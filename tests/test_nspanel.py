@@ -1,0 +1,52 @@
+"""Device profiles beyond Shelly (ab 1.1.0): Sonoff NSPanel Pro names, install rights, diagnostics."""
+
+import pytest
+
+pytest.importorskip("pytest_homeassistant_custom_component")
+
+
+@pytest.fixture(autouse=True)
+def _auto_custom(enable_custom_integrations):
+    import sys
+    from pathlib import Path
+
+    import custom_components
+
+    ours = str(Path(__file__).parents[1] / "custom_components")
+    if ours not in list(custom_components.__path__):
+        custom_components.__path__.append(ours)
+    sys.modules.pop("custom_components.hapanel", None)
+    yield
+
+
+def test_device_names() -> None:
+    from custom_components.hapanel.const import device_label, model_name
+
+    assert device_label("Pegasus") == "Shelly Wall Display X2"
+    assert device_label("NSPanelPro") == "Sonoff NSPanel Pro"
+    assert model_name("NSPanelPro") == "NSPanel Pro"
+    assert device_label("Tablet") == "Tablet"
+
+
+class _FakeAdb:
+    def __init__(self, model: str) -> None:
+        self.model = model
+        self.cmds: list[str] = []
+
+    async def async_shell(self, cmd: str) -> str:
+        self.cmds.append(cmd)
+        return self.model if cmd == "getprop ro.product.model" else ""
+
+
+async def test_install_rights_per_profile() -> None:
+    from custom_components.hapanel import installer
+
+    ns = _FakeAdb("px30_evb")
+    await installer._async_start_rights(ns)
+    assert "settings put system screen_brightness_mode 0" in ns.cmds
+    assert any("WRITE_SETTINGS allow" in c for c in ns.cmds)
+
+    shelly = _FakeAdb("Pegasus")
+    await installer._async_start_rights(shelly)
+    assert not any("screen_brightness_mode" in c for c in shelly.cmds)
+    assert not any("nspanelpro" in c for c in shelly.cmds)

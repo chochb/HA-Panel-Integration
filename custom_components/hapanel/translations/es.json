@@ -164,6 +164,9 @@
       }
     },
     "number": {
+      "proximity_threshold": {
+        "name": "Umbral de proximidad"
+      },
       "screen_saver_delay": {
         "name": "Tiempo hasta apagar"
       },
