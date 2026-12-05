@@ -133,6 +133,14 @@ Entitäten zurück. adb dient nur zum Installieren und Aktualisieren und ist son
 - **Startseite:** War der Bildschirm 10 s aus, springt das Display auf eine gewählte Ansicht zurück und schließt
   offene Dialoge; es wacht also immer auf derselben Seite auf.
 
+### Automatische Dashboards
+
+Die **Übersicht** von Home Assistant, Bereiche, Karte und Community-Dashboards wie **simon42** oder **Grafit** bestehen
+nur aus einer Strategie, die die Ansichten erst beim Öffnen erzeugt. Ab Integration 1.4.0 führt die Integration den
+Original-Code der Strategie selbst aus (ohne Browser) und schickt die fertigen Ansichten ans Display; bei Änderungen an
+Geräten, Bereichen oder Dashboards wird im Hintergrund neu berechnet. Kompatibilitätsliste:
+[Automatische Dashboards](docs/wiki/Automatic-Dashboards.md).
+
 ### <img src="docs/images/icons/cards.svg" width="28" align="top" alt=""> Beliebte Custom Cards
 
 Mushroom (alle Karten und Chips), Bubble Card (Pop-ups, Schaltflächen, Medien, Kalender), button-card,

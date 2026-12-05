@@ -17,6 +17,7 @@ Start with the README ([English](https://github.com/chochb/HA-Panel-Integration/
 - [Security](Security.md) – HA user, display key, adb
 - [Beta channel](Beta-Channel.md) – test new versions on chosen displays first
 - [Display settings, zoom, gestures](Display-Settings.md) – settings page on the display, zoom, title bar, start page, swipes and gestures
+- [Automatic dashboards](Automatic-Dashboards.md) – Overview, Areas, simon42, Grafit and other strategy dashboards; compatibility list
 - [Notifications](Notifications.md) – notify service, live activities, dynamic badges, mute, actions
 - [Screen control](Screen.md) – on/screensaver/off, waking, entities for automations
 - [Screensaver](Screensaver.md) – clock, photos, weather images, photo change, dashboard page

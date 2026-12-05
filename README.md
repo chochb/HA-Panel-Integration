@@ -130,6 +130,14 @@ only to install and update the app and is switched off the rest of the time.
 - **Start page:** after the screen was off for 10 s the display returns to a view of your choice and closes
   open dialogs, so it always wakes up on the same page.
 
+### Automatic dashboards
+
+The Home Assistant **Overview**, Areas, Map and community dashboards such as **simon42** or **Grafit** consist only of
+a strategy that builds the views when the dashboard opens. From integration 1.4.0 the integration runs the strategy's
+original code itself (no browser) and sends the finished views to the display; it computes them again in the
+background when devices, areas or dashboards change. Compatibility list:
+[Automatic dashboards](docs/wiki/Automatic-Dashboards.md).
+
 ### <img src="docs/images/icons/cards.svg" width="28" align="top" alt=""> Popular custom cards
 
 Mushroom (all cards and chips), Bubble Card (pop-ups, buttons, media, calendar), button-card,
