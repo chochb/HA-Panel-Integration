@@ -63,15 +63,28 @@ class _Frontend:
         self.app_name = os.path.basename(apps[0])
         with open(apps[0], encoding="utf-8") as f:
             app = f.read()
-        app = app.replace('r.b=new URL("./",import.meta.url);', 'r.b="/frontend_latest/";')
-        app = app.replace('import("./"+r.u(a))', "__hpImport(r.u(a))")
-        app = re.sub(r"var n=r\((\d+)\);n=await n;\s*(//.*)?$", "globalThis.__req=r;", app.rstrip())
-        app = app.replace(
-            "return a[e].call(n.exports,n,n.exports,r),n.exports}",
-            'if(!a[e]){delete o[e];throw new Error("HPMISSING:"+e)}return a[e].call(n.exports,n,n.exports,r),n.exports}',
-            1,
+        # rspack runtime, minified names differ between HA versions: patch by shape, not by name
+        app, n_base = re.subn(r'(\w+)\.b=new URL\("\./",import\.meta\.url\);', r'\1.b="/frontend_latest/";', app, count=1)
+        app, n_imp = re.subn(r'import\("\./"\+(\w+)\.u\((\w+)\)\)', r"__hpImport(\1.u(\2))", app, count=1)
+        req = re.search(
+            r"var (\w+)=(\w+)\[(\w+)\]=\{exports:\{\}\};return (\w+)\[\3\]\.call\(\1\.exports,\1,\1\.exports,(\w+)\),\1\.exports\}", app
         )
-        if "__req=r" not in app or "HPMISSING" not in app or "__hpImport" not in app:
+        n_entry = 0
+        if req:
+            mod, cache, key, table, rq = req.groups()
+            app = app[: req.start()] + (
+                "var %s=%s[%s]={exports:{}};if(!%s[%s]){delete %s[%s];throw new Error(\"HPMISSING:\"+%s)}"
+                "return %s[%s].call(%s.exports,%s,%s.exports,%s),%s.exports}"
+                % (mod, cache, key, table, key, cache, key, key, table, key, mod, mod, mod, rq, mod)
+            ) + app[req.end():]
+            # entry module call at the end (sync or top-level await) → only keep the runtime
+            body = re.sub(r"\s*//# sourceMappingURL=.*$", "", app.rstrip())
+            body, n_entry = re.subn(
+                r"(?:var (\w+)=%s\(\d+\);\1=await \1;|%s\(\d+\);)$" % (re.escape(rq), re.escape(rq)),
+                "globalThis.__req=%s;" % rq, body,
+            )
+            app = body
+        if not (n_base and n_imp and req and n_entry):
             raise StrategyError("unsupported", "HA frontend bundle has an unknown format")
         self.app = app
         self._text: dict[str, str] = {}
