@@ -2,6 +2,19 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 0.63.0b9 (beta)
+
+- Settings panel: one consistent way of operating every card. Short choices with 2–3 values (theme mode,
+  light/dark source, update channel, photo source, layout, fit, clock type …) are small segment buttons; long
+  lists stay drop-downs. Dependent options are indented directly below their parent.
+- Feedback for every action as a short notice at the bottom of the page (errors stay longer); the waiting window
+  only appears when the display takes longer than about a second. The Pixabay key message is now visible.
+- Screensaver on/off only in the header of the *Screensaver* card (no longer duplicated under *Screen › Timing*).
+- Restart buttons read "Restart", are red and ask for confirmation; deleting a gesture asks for confirmation.
+- Lists use ✕ to remove and "Add" to add (media folders now open in a dialog); live badge pages use the same
+  multi-select as photo motifs; time fields and free-text fields (image URL, dashboard page) match the other
+  controls, text fields get a Save/Delete button.
+
 ## 0.63.0b8 (beta)
 
 - Battery sensor and charging binary sensor for devices with a battery, e.g. Android tablets (needs app 2.30b7).
