@@ -67,3 +67,12 @@ globalThis.URLSearchParams = globalThis.URLSearchParams || class { constructor()
     upgrade: function () {},
   };
 })();
+globalThis.__fetchPending = []; globalThis.__fetchWait = {}; var __fetchId = 0;
+globalThis.fetch = function (url) {
+  var id = ++__fetchId; __fetchPending.push({ id: id, url: String(url && url.url || url) });
+  return new Promise(function (res) { __fetchWait[id] = res; });
+};
+globalThis.__fetchDone = function (id, r) {
+  var f = __fetchWait[id]; delete __fetchWait[id]; if (!f) return;
+  f({ ok: r.status === 200, status: r.status, text: function () { return Promise.resolve(r.body); }, json: function () { return Promise.resolve(JSON.parse(r.body || 'null')); } });
+};

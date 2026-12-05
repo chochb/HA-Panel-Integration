@@ -513,6 +513,9 @@ class StrategyEngine:
                         else:
                             ctx.eval(text)
                             ctx.eval("__loaded(%s,true)" % json.dumps(src))
+                    for req in json.loads(ctx.eval("JSON.stringify(__fetchPending.splice(0))")):
+                        busy = True
+                        ctx.eval("__fetchDone(%d,%s)" % (req["id"], json.dumps(_static_file(fe.root, req["url"]))))
                     for req in json.loads(ctx.eval("JSON.stringify(__wsPending.splice(0))")):
                         busy = True
                         ctx.eval("__wsDone(%d,%s)" % (req["id"], json.dumps(ws_sync(req["msg"]))))
@@ -532,12 +535,30 @@ class StrategyEngine:
                     continue
                 if err:
                     raise StrategyError("failed", err.splitlines()[0][:300])
-                return json.loads(res)
+                out = json.loads(res)
+                # the frontend turns a failing strategy into one error view: report it as an error
+                views = out.get("views") if isinstance(out, dict) else None
+                if isinstance(views, list) and len(views) == 1:
+                    txt = json.dumps(views[0])
+                    m = re.search(r"Error loading the (?:dashboard|view) strategy:\\n> ([^\"]+)", txt)
+                    if m:
+                        raise StrategyError("failed", m.group(1)[:300])
+                return out
             finally:
                 try:
                     ctx.close()
                 except Exception:  # noqa: BLE001
                     pass
+
+
+def _static_file(root: str, url: str) -> dict[str, Any]:
+    """fetch() of a frontend file (translations …) from the installed frontend; nothing else is reachable."""
+    path = re.sub(r"^https?://[^/]+", "", str(url)).split("?")[0]
+    full = os.path.normpath(os.path.join(root, path.lstrip("/")))
+    if not full.startswith(os.path.normpath(root) + os.sep) or not os.path.isfile(full):
+        return {"status": 404, "body": ""}
+    with open(full, encoding="utf-8") as f:
+        return {"status": 200, "body": f.read()}
 
 
 def _custom_tags(raw: dict[str, Any]) -> list[str]:
