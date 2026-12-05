@@ -2,16 +2,18 @@
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/chochb)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-41BDF5?logo=homeassistant)
+![Version](https://img.shields.io/badge/version-1.0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**Your Home Assistant dashboard, native on the Shelly Wall Display.**
+**Your Home Assistant dashboard, native on your wall display.**
+Built for Shelly Wall Displays – more Android wall panels are coming.
 
 [Deutsch](README.de.md) · [Wiki](docs/wiki/Home.md) · [Android app](https://github.com/chochb/HA-Panel)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chochb&repository=HA-Panel-Integration&category=integration)
 
-![HA Panel on a wall display: native dashboard with tiles, weather and media](docs/images/hero.svg)
-<sub>Drawn illustration, not a screenshot.</sub>
+![HA Panel on a Shelly Wall Display XL: native dashboard with tiles, weather forecast, chips and media](docs/images/screens/hero-xl.jpg)
+<sub>Screenshot from a Shelly Wall Display XL (visionOS theme, dark).</sub>
 
 HA Panel replaces the Shelly app on a Shelly Wall Display with an Android app that draws your Lovelace
 dashboard **natively** – no WebView, no browser, no kiosk hacks. It starts fast, scrolls smoothly even on the
@@ -20,25 +22,75 @@ X2i and XL but is quite sluggish there.) This repository holds the Home Assistan
 installs, configures and connects the app; the app itself lives in
 [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 
-> **Status:** early public release, in daily use on four displays (X2, X2i, XL). You can always switch back
-> to the Shelly app – see [Back to the Shelly app](#-back-to-the-shelly-app).
+> **Status: 1.0 – stable on Shelly Wall Displays.** HA Panel runs every day on four displays (X2, X2i, XL)
+> and is no longer a pre-release for these devices. New features still arrive on the optional
+> [beta channel](#beta-versions-optional) first. You can always switch back to the Shelly app – see
+> [Back to the Shelly app](#-back-to-the-shelly-app).
 
 ## Contents
 
-[Supported devices](#supported-devices) · [Features](#features) · [Installation](#installation) ·
-[Security](#-security-model) · [Back to the Shelly app](#-back-to-the-shelly-app) ·
+[Supported devices](#supported-devices) · [Screenshots](#screenshots) · [Features](#features) ·
+[Installation](#installation) · [Security](#-security-model) · [Back to the Shelly app](#-back-to-the-shelly-app) ·
 [Troubleshooting](#troubleshooting) · [Contributing](#contributing) · [Support](#support)
 
 ## Supported devices
 
-| Device | Android | Hardware HA Panel uses |
-|---|---|---|
-| Shelly Wall Display **X2** | 8.1 (32 bit) | relay, temperature, humidity, light and proximity sensor |
-| Shelly Wall Display **X2i** | 11 | relay (no power button) |
-| Shelly Wall Display **XL** | 11 | relays, light and proximity sensor |
+HA Panel is **built for Shelly Wall Displays** and uses their hardware (relays, sensors, buttons) directly.
+The app itself is a normal Android app, so **more Android wall panels will follow**.
+
+| Device | Status | Android | Hardware HA Panel uses |
+|---|---|---|---|
+| Shelly Wall Display **X2** | ✅ tested, in daily use | 8.1 (32 bit) | relay, temperature, humidity, light and proximity sensor |
+| Shelly Wall Display **X2i** | ✅ tested, in daily use | 11 | relay (no power button) |
+| Shelly Wall Display **XL** | ✅ tested, in daily use | 11 | relays, light and proximity sensor |
+| Shelly Wall Display **X1** | 🟡 compatible, not tested yet | – | expected like the X2 |
+| Shelly Wall Display **X1i** | 🟡 compatible, not tested yet | – | expected like the X2i |
+| Sonoff **NSPanel Pro** | 🔜 coming soon | – | – |
+| Other Android wall panels | 🔜 planned | – | – |
+
+> **Own an X1 or X1i? Please help!** Install HA Panel, try it for a few days and tell us how it went – what
+> works, what doesn't, with a screenshot if possible. Open an
+> [issue](https://github.com/chochb/HA-Panel-Integration/issues/new) with the title *“Device report: X1”* (or
+> *X1i*). Every report moves a device from 🟡 to ✅. Reports for other Android wall panels are welcome too.
 
 You need Home Assistant **2025.1** or newer, the display in the same network, and **adb over Wi-Fi** switched
 on once ([how](#3-enable-adb-on-the-display-once)).
+
+## Screenshots
+
+All screenshots are taken on our own displays (Shelly Wall Display XL and X2i) with a neutral test view.
+
+**Your theme, light or dark** – HA themes are applied natively, light/dark by hand, by the sun or by time:
+
+![The same dashboard in the themes visionOS, Graphite and Liquid Glass, each light and dark](docs/images/screens/themes.jpg)
+
+**Live activities and live badges** – progress and countdowns in a bar with a glowing edge; swipe one away and it
+keeps running as a pulsing badge in the badge row:
+
+![Left: two live activities with progress and countdown; right: the same activities as live badges in the badge row](docs/images/screens/live-activities.jpg)
+
+**Pop-ups and dialogs** – Bubble Card pop-ups and Home Assistant's more-info dialogs, drawn natively:
+
+![Left: a Bubble Card pop-up with light tiles; right: the more-info dialog of a light](docs/images/screens/popups.jpg)
+
+**Screensaver** – clock, weather photos and moving weather (rain, snow, lightning, stars) that follows the
+real weather and the time of day:
+
+![Screensaver: digital clock, weather photo with analog clock, snow animation, thunderstorm with rain and lightning](docs/images/screens/screensaver.jpg)
+
+**Settings on the display** – swipe right from the first view; works even without HA:
+
+![Settings page on the display: screen, appearance, thermostat, notifications, gestures, system](docs/images/screens/settings-display.jpg)
+
+**Settings in Home Assistant** – the sidebar page *HA Panel* holds everything per display:
+
+| Overview | Screen and screensaver | Features |
+|---|---|---|
+| ![Sidebar page HA Panel: overview of a display](docs/images/screens/sidebar-overview.jpg) | ![Sidebar page HA Panel: screen and screensaver settings](docs/images/screens/sidebar-screen.jpg) | ![Sidebar page HA Panel: live badges, voice assistant, gestures and hardware](docs/images/screens/sidebar-features.jpg) |
+
+**Cards HA Panel draws natively:**
+
+![Overview of the supported cards in coloured groups: layout, controls, tile features, media, information, energy, Mushroom, Bubble Card and more custom cards](docs/images/screens/cards-overview.png)
 
 ## How it works
 
@@ -174,6 +226,10 @@ restarted when Android stops accepting scans. Repairs warn when the sensor goes 
 Wake word on the display itself (Okay Nabu, Hey Jarvis, Alexa, Hey Mycroft; adjustable sensitivity). After
 the wake word the display streams to your **Assist pipeline** and plays the answer. It is a normal
 `assist_satellite`, so announcements and *start conversation* work too.
+
+**Voice typing on the keyboard:** HA Panel registers itself as the voice input of the display. The microphone
+key of the on-screen keyboard dictates into any text field – a to-do item, a search, a message – using Android
+speech recognition where available, otherwise the speech-to-text of your Assist pipeline.
 
 ### <img src="docs/images/icons/notify.svg" width="28" align="top" alt=""> Notifications, live activities and dynamic badges
 
@@ -328,7 +384,7 @@ If HA Panel is useful to you, you can support its development via [GitHub Sponso
 ## License
 
 MIT, see [LICENSE](LICENSE). Icons: [Material Design Icons](https://pictogrammers.com/library/mdi/)
-(Apache-2.0). Illustrations in `docs/images` are drawn, not screenshots. Screensaver weather photos are
+(Apache-2.0). Illustrations in `docs/images` are drawn; screenshots in `docs/images/screens` are taken on our own displays. Screensaver weather photos are
 CC0 / public domain ([credits](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)); sky colours
 of the animated weather from [Nimbus Weather Card](https://github.com/maxfok/nimbus-weather-card) (MIT).
 

@@ -3,7 +3,7 @@
 ## Requirements
 
 - Home Assistant 2025.1 or newer (Marketplace from 2026.11, before that HACS)
-- Shelly Wall Display X2, X2i or XL in the same network as Home Assistant
+- Shelly Wall Display X2, X2i or XL (X1/X1i should work but are not tested yet) in the same network as Home Assistant
 - A computer with `adb` (Android platform tools) and a USB cable – only once per display
 
 ## 1. Integration
