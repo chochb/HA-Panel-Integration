@@ -187,8 +187,6 @@
   "Helligkeit folgt dem Licht: bis {0} lx minimal, ab {1} lx voll.": "Brightness follows ambient light: minimum below {0} lx, full above {1} lx.",
   "Helligkeit folgt dem Lichtsensor.": "Brightness follows the light sensor.",
   "eine Dashboard-Seite": "a dashboard view",
-  "Quelle": "source",
-  "Quellen": "sources",
   "ohne Wechsel": "no rotation",
   "Wechsel bei Wetter oder Tageszeit": "change with weather or time of day",
   "Wechsel alle {0}": "change every {0}",
@@ -354,8 +352,7 @@
   "← Zurück": "← Back",
   "Medien": "Media",
   "Keine Unterordner.": "No subfolders.",
-  "Bild": "image",
-  "Bilder": "images",
+  "Bild": "Image",
   "Dieser Ordner{0}": "This folder{0}",
   "Ordner nehmen": "Use folder",
   "Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht Aus: nur Leuchtbalken am Rand.": "Dismissed live activities appear as glowing badges in the view’s badge row. When disabled, only glowing bars remain at the edge.",
@@ -556,5 +553,10 @@
   "App: Startansicht": "App: home view",
   "App: Einstellungen öffnen": "App: open settings",
   "App: Neu verbinden": "App: reconnect",
-  "App: Neu starten": "App: restart"
+  "App: Neu starten": "App: restart",
+  "aus {0} Quelle": "from {0} source",
+  "aus {0} Quellen": "from {0} sources",
+  "{0} Bild": "{0} image",
+  "{0} Bilder": "{0} images",
+  "Quelle": "Source"
 }

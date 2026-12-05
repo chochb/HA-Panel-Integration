@@ -187,8 +187,6 @@
   "Helligkeit folgt dem Licht: bis {0} lx minimal, ab {1} lx voll.": "La luminosité suit l’éclairage ambiant : minimale sous {0} lx, maximale au-dessus de {1} lx.",
   "Helligkeit folgt dem Lichtsensor.": "La luminosité suit le capteur de lumière.",
   "eine Dashboard-Seite": "une vue du tableau de bord",
-  "Quelle": "source",
-  "Quellen": "sources",
   "ohne Wechsel": "sans changement",
   "Wechsel bei Wetter oder Tageszeit": "changement selon la météo ou le moment de la journée",
   "Wechsel alle {0}": "changement toutes les {0}",
@@ -354,8 +352,7 @@
   "← Zurück": "← Retour",
   "Medien": "Multimédia",
   "Keine Unterordner.": "Aucun sous-dossier.",
-  "Bild": "image",
-  "Bilder": "images",
+  "Bild": "Image",
   "Dieser Ordner{0}": "Ce dossier{0}",
   "Ordner nehmen": "Utiliser ce dossier",
   "Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht Aus: nur Leuchtbalken am Rand.": "Les activités en direct réduites apparaissent comme badges lumineux dans la barre de la vue. Si désactivé, seules les barres lumineuses restent au bord.",
@@ -556,5 +553,10 @@
   "App: Startansicht": "App: vue d’accueil",
   "App: Einstellungen öffnen": "App: ouvrir les réglages",
   "App: Neu verbinden": "App: reconnecter",
-  "App: Neu starten": "App: redémarrer"
+  "App: Neu starten": "App: redémarrer",
+  "aus {0} Quelle": "depuis {0} source",
+  "aus {0} Quellen": "depuis {0} sources",
+  "{0} Bild": "{0} image",
+  "{0} Bilder": "{0} images",
+  "Quelle": "Source"
 }

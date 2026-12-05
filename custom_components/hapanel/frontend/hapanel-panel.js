@@ -1217,7 +1217,7 @@ class HaPanelPanel extends HTMLElement {
     const what = { clock: this._t("Uhr und Infos"), photos: this._t("Fotos mit Uhr"), dashboard: this._t("eine Dashboard-Seite") }[v.content] || v.content;
     const n = (v.photos || "").split("\n").filter((l) => l.trim()).length;
     const pc = v.photo_change || "interval";
-    const photos = v.content === "photos" ? (n ? ` aus ${n} ${n === 1 ? this._t("Quelle") : this._t("Quellen")}, ${pc === "off" ? this._t("ohne Wechsel") : pc === "weather" ? this._t("Wechsel bei Wetter oder Tageszeit") : this._t("Wechsel alle {0}", this._dur(v.photo_interval || 30))}` : this._t(", aber noch keine Quelle gewählt")) : "";
+    const photos = v.content === "photos" ? (n ? ` ${this._t(n === 1 ? "aus {0} Quelle" : "aus {0} Quellen", n)}, ${pc === "off" ? this._t("ohne Wechsel") : pc === "weather" ? this._t("Wechsel bei Wetter oder Tageszeit") : this._t("Wechsel alle {0}", this._dur(v.photo_interval || 30))}` : this._t(", aber noch keine Quelle gewählt")) : "";
     return this._t("Zeigt nach {0} ohne Berührung {1}{2}. Helligkeit {3}.", this._dur(v.after), what, photos, Number(v.dim) ? `${v.dim} %` : this._t("wie im Dashboard"));
   }
 
@@ -1981,7 +1981,7 @@ class HaPanelPanel extends HTMLElement {
       : [this._el("div", { class: "muted pick-none" }, this._t("Keine Unterordner."))]));
     box.append(list);
     const imgs = (n.children || []).filter((k) => !k.can_expand && (k.media_class === "image" || /^image\//.test(k.media_content_type || ""))).length;
-    if (m.id) box.append(this._el("div", { class: "row" }, this._el("label", {}, this._t("Dieser Ordner{0}", imgs ? ` · ${imgs} ${imgs === 1 ? this._t("Bild") : this._t("Bilder")}` : "")),
+    if (m.id) box.append(this._el("div", { class: "row" }, this._el("label", {}, this._t("Dieser Ordner{0}", imgs ? ` · ${this._t(imgs === 1 ? "{0} Bild" : "{0} Bilder", imgs)}` : "")),
       this._el("button", { class: "b", onclick: () => { const id = m.id; close(); onpick(id); } }, this._t("Ordner nehmen"))));
     return box;
   }
