@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## Unreleased (comes with 1.4.0)
+
+- Switch to Shelly Stargate and Factory reset only on Shelly Wall Displays: hidden (and refused) on Android tablets
+  and the Sonoff NSPanel Pro. Uninstall there just removes the app; it no longer tries to make Stargate the home
+  screen.
+- Docs: device table lists Android tablets (reported working, battery sensor) and the NSPanel Pro as experimental.
+
 ## 1.4.0b9 (beta)
 
 - Preloaded pages: up to 16 (app 2.35b8; older apps cap at 8).
