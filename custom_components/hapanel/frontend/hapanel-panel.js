@@ -1552,7 +1552,7 @@ class HaPanelPanel extends HTMLElement {
         this._busy = null; this._render();
       } }, this._busy === d.id ? this._t("Läuft …") : armed ? (warn || this._t("Wirklich?")) : label);
     };
-    // ab 1.3.1: Stargate-Wechsel und Werkseinstellung (Shelly-RPC) nur auf Shelly Wall Displays
+    // ab 1.4.0: Stargate-Wechsel und Werkseinstellung (Shelly-RPC) nur auf Shelly Wall Displays
     const shelly = d.is_shelly !== false;
     const remote = this._card(this._t("Fernwartung"), { sub: stargate ? this._t("Läuft mit Shelly Stargate") : this._t("Läuft mit HA Panel"),
       help: shelly ? this._t("Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit.") : null });

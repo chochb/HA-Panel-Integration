@@ -34,7 +34,7 @@ MODEL_VENDORS = {"NSPanelPro": "Sonoff"}
 # Models whose proximity sensor reports reflectance (threshold adjustable, ab 1.1.0)
 REFLECTANCE_MODELS = frozenset({"NSPanelPro"})
 
-# ab 1.3.1: Android codenames/SKUs of the Shelly Wall Displays (as in the app's device profiles). Only these have the
+# ab 1.4.0: Android codenames/SKUs of the Shelly Wall Displays (as in the app's device profiles). Only these have the
 # Shelly app Stargate and the Shelly RPC: switching to Stargate and the factory reset are hidden on other devices
 # (Android tablets, NSPanel Pro)
 SHELLY_MODELS = frozenset({"Stargate", "Atlantis", "Pegasus", "Blake", "Maverick", "Jenna", "Cally", "Dayna"})

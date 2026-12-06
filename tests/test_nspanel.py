@@ -53,7 +53,7 @@ async def test_install_rights_per_profile() -> None:
 
 
 def test_is_shelly() -> None:
-    """ab 1.3.1: Stargate switch and factory reset only on Shelly Wall Displays."""
+    """ab 1.4.0: Stargate switch and factory reset only on Shelly Wall Displays."""
     from custom_components.hapanel.const import is_shelly
 
     for model in ("Pegasus", "Jenna", "Blake", "Atlantis", "SAWD-0A1XX10EU1"):

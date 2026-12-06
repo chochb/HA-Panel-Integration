@@ -105,7 +105,7 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "auto_mode": daynight.config(dev),
         # ab 0.53.0 (HP-088): laufende App (hapanel|stargate) und ob es das Display in der Shelly-Integration gibt
         "app": dev.get("app") or "hapanel",
-        # ab 1.3.1: Shelly Wall Display? Only then switching to Stargate and the factory reset (Shelly RPC)
+        # ab 1.4.0: Shelly Wall Display? Only then switching to Stargate and the factory reset (Shelly RPC)
         "is_shelly": is_shelly(dev),
         "shelly": _shelly_title(hass, dev),
         # ab 0.53.4: Gerät in HA zum Verlinken (HA Panel oder im Stargate-Betrieb das Shelly-Gerät)
