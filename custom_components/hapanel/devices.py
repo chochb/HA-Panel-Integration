@@ -544,7 +544,11 @@ class DeviceHub:
         """Abgewählte Funktionen ans Display (App ab 1.93 liest/meldet sie nicht mehr; ältere Apps ignorieren es)."""
         send = self.online.get(dev_id)
         if send is not None:
-            send({"type": "set_features", "off": list((self.devices.get(dev_id) or {}).get("off") or [])})
+            off = list((self.devices.get(dev_id) or {}).get("off") or [])
+            send({"type": "set_features", "off": off})
+            # ab 2.1.1: deselected camera must not keep running without its switch (App 2.37 knows set_camera)
+            if "camera" in off and (self.hw.get(dev_id) or {}).get("cam_on"):
+                send({"type": "set_camera", "enabled": False})
 
     async def async_set_off(self, dev_id: str, off: list[str]) -> None:
         """Funktionen abwählen (HP-086): Entitäten verschwinden (SIGNAL_PROVIDERS), die App bekommt die Liste."""

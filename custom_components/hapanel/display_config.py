@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from .entity import hw_buttons, hw_relays, provided
 
-SENSORS = ("lux", "proximity", "temperature", "humidity")
+SENSORS = ("lux", "proximity", "temperature", "humidity", "camera")  # ab 2.1.1: camera
 
 
 def features(hub, dev_id: str) -> list[str]:
