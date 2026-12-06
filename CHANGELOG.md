@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.4.0b7 (beta)
+
+Needs app 2.35b4:
+- Overview: the summary tiles open their pages (Lights, Climate, Security, Maintenance, Energy). The integration
+  computes these HA pages like dashboards.
+- Dashboard check: an automatic dashboard that could not be computed is no longer reported as "strategy dashboards
+  are not supported".
+
 ## 1.4.0b6 (beta)
 
 - Fix: automatic dashboards failed with `Error: missing chunk 93513.undefined.js`. The strategy module is in several
