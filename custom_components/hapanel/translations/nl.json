@@ -96,6 +96,9 @@
       },
       "battery": {
         "name": "Batterij"
+      },
+      "camera_illuminance": {
+        "name": "Verlichtingssterkte (camera)"
       }
     },
     "binary_sensor": {
@@ -110,6 +113,9 @@
       },
       "charging": {
         "name": "Opladen"
+      },
+      "motion": {
+        "name": "Beweging"
       }
     },
     "switch": {
@@ -145,6 +151,9 @@
       },
       "saver": {
         "name": "Schermbeveiliging"
+      },
+      "camera_motion": {
+        "name": "Camerabeweging"
       }
     },
     "light": {
@@ -181,6 +190,9 @@
       },
       "density": {
         "name": "Weergavedichtheid"
+      },
+      "motion_sensitivity": {
+        "name": "Bewegingsgevoeligheid"
       }
     },
     "update": {

@@ -12,7 +12,7 @@ from .entity import DisplayEntity, HwEntity, async_setup_display_platform, hw_bu
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Connected(hub, dev_id), Proximity(hub, dev_id), Charging(hub, dev_id)]
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [Connected(hub, dev_id), Proximity(hub, dev_id), Charging(hub, dev_id), Motion(hub, dev_id)]
                                        + [Input(hub, dev_id, 0)] * ("input_1" in hw_buttons(hub, dev_id)))
 
 
@@ -33,6 +33,29 @@ class Proximity(HwEntity, BinarySensorEntity):
     def is_on(self) -> bool | None:
         v = self._hw.get("proximity")
         return None if v is None else bool(v)
+
+
+class Motion(HwEntity, BinarySensorEntity):
+    """Motion seen by the display's camera (ab 2.1.0, App 2.37b1); only with a camera, only while switched on."""
+
+    _attr_device_class = BinarySensorDeviceClass.MOTION
+    _function = "camera"
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "motion")
+
+    @property
+    def available(self) -> bool:
+        return self.dev_id in self.hub.online and bool(self._hw.get("cam_on")) and self._hw.get("motion") is not None
+
+    @property
+    def is_on(self) -> bool | None:
+        v = self._hw.get("motion")
+        return None if v is None else bool(v)
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        return {"camera_error": self._hw.get("cam_error")}
 
 
 class Charging(HwEntity, BinarySensorEntity):

@@ -38,7 +38,7 @@ installs, configures and connects the app; the app itself lives in
 ## Supported devices
 
 HA Panel is **built for Shelly Wall Displays** and uses their hardware (relays, sensors, buttons) directly.
-The app itself is a normal Android app and also runs **on Android tablets** (hardware there: battery sensor).
+The app itself is a normal Android app and also runs **on Android tablets** (hardware there: battery sensor, camera as motion sensor).
 
 | Device | Status | Android | Hardware HA Panel uses |
 |---|---|---|---|
@@ -48,7 +48,7 @@ The app itself is a normal Android app and also runs **on Android tablets** (har
 | Shelly Wall Display **X1** | 🟡 first user report ([#15](https://github.com/chochb/HA-Panel-Integration/issues/15)), runs | – | expected like the X2 |
 | Shelly Wall Display **X1i** | ✅ user report ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)) | 11 | relay, light and proximity sensor (touch only, no buttons) |
 | Sonoff **NSPanel Pro** (86, Gen1) | 🧪 experimental – [testers wanted](https://github.com/chochb/HA-Panel/issues/15) | 8.1 | relays, light and proximity sensor ([details](docs/wiki/NSPanel-Pro.md)) |
-| Android tablets, e.g. **Teclast T65** | ✅ reported working by users | 7.0 or newer | battery level and charging sensor (only on devices with a battery) |
+| Android tablets, e.g. **Teclast T65** | ✅ reported working by users | 7.0 or newer | battery level and charging sensor (only on devices with a battery); camera as motion sensor (experimental, opt-in) |
 | Other Android wall panels | 🟡 should work – please report | 7.0 or newer | – |
 
 > **Own an X1 or X1i? Please help!** Install HA Panel, try it for a few days and tell us how it went – what

@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 FUNCTIONS: tuple[str, ...] = ("start", "screen", "brightness", "lux", "proximity", "temperature", "humidity",
-                              "relay", "input", "gestures", "battery")
+                              "relay", "input", "gestures", "battery", "camera")
 
 
 def providers(dev: dict[str, Any]) -> dict[str, str | None]:

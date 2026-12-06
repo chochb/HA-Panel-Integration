@@ -151,6 +151,9 @@ START_RIGHTS: tuple[str, ...] = (
     f"pm grant {PANEL_PACKAGE} android.permission.ACCESS_FINE_LOCATION",
     # ab 0.46.0 (HP-085): Mikrofon für den Sprachassistenten (App ab 1.94)
     f"pm grant {PANEL_PACKAGE} android.permission.RECORD_AUDIO",
+    # ab 2.1.0: camera for motion detection (App ab 2.37b1). Only the permission; the camera stays off until the
+    # switch „Camera motion“ is turned on. Devices without a camera: harmless.
+    f"pm grant {PANEL_PACKAGE} android.permission.CAMERA",
     f"dumpsys deviceidle whitelist +{PANEL_PACKAGE}",
     f"su 0 sh -c {shlex.quote(_APSC)}",
     # ab 0.35.0 (HP-038): Netzwerk-adb bleibt über Neustart auf 5555 (setzt sonst niemand; geht ohne

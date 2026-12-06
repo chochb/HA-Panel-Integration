@@ -94,7 +94,7 @@ def hw_buttons(hub: DeviceHub, dev_id: str) -> list[str]:
 
 # ab 0.36.0 (HP-039/HP-040): Funktionen, deren Entitäten nur mit ausdrücklichem Anbieter HA Panel entstehen
 # (ältere Apps melden sie nicht; ohne Angaben würden sonst dauerhaft nicht verfügbare Entitäten angelegt)
-STRICT = frozenset({"lux", "proximity", "temperature", "humidity", "relay", "input", "battery"})
+STRICT = frozenset({"lux", "proximity", "temperature", "humidity", "relay", "input", "battery", "camera"})
 # ab 0.45.0 (HP-086): in der Konfiguration abwählbare Funktionen (Relais/Eingänge einzeln, siehe feature)
 OPTIONAL = frozenset({"lux", "proximity", "temperature", "humidity"})
 
