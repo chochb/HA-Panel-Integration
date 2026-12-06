@@ -96,6 +96,9 @@
       },
       "battery": {
         "name": "Batterie"
+      },
+      "camera_illuminance": {
+        "name": "Éclairement (caméra)"
       }
     },
     "binary_sensor": {
@@ -110,6 +113,9 @@
       },
       "charging": {
         "name": "En charge"
+      },
+      "motion": {
+        "name": "Mouvement"
       }
     },
     "switch": {
@@ -145,6 +151,9 @@
       },
       "saver": {
         "name": "Économiseur d'écran"
+      },
+      "camera_motion": {
+        "name": "Mouvement caméra"
       }
     },
     "light": {
@@ -181,6 +190,9 @@
       },
       "density": {
         "name": "Densité d'affichage"
+      },
+      "motion_sensitivity": {
+        "name": "Sensibilité du mouvement"
       }
     },
     "update": {

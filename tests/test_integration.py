@@ -1682,3 +1682,65 @@ async def test_battery_entities_only_with_battery(hass, hass_ws_client):
     assert hass.states.get(bat).state == "57"
     assert hass.states.get(bat).attributes["device_class"] == "battery"
     assert hass.states.get(chg).state == "on"
+
+
+async def test_camera_entities_only_with_camera(hass, hass_ws_client):
+    """ab 2.1.0: camera motion (App 2.37b1) only on devices that report a camera; switch and sensitivity send set_camera."""
+    import asyncio
+
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    reg = er.async_get(hass)
+
+    # Shelly display without camera: no camera entities
+    shelly = await hass_ws_client(hass)
+    await shelly.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "x2", "app_version": "2.37b1",
+                            "hardware": {"provides": ["start", "lux", "proximity"], "model": "Pegasus", "relays": 2, "buttons": []}})
+    assert (await shelly.receive_json())["success"]
+    await hass.async_block_till_done()
+    for dom, key in (("switch", "camera_motion"), ("binary_sensor", "motion"), ("number", "motion_sensitivity"),
+                     ("sensor", "camera_illuminance")):
+        assert reg.async_get_entity_id(dom, "hapanel", f"x2_{key}") is None
+
+    # tablet with camera
+    device = await hass_ws_client(hass)
+    hw = {"provides": ["start", "battery", "camera"], "model": "", "relays": 0, "buttons": [], "camera": True}
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "tab", "app_version": "2.37b1", "hardware": hw})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    sw = reg.async_get_entity_id("switch", "hapanel", "tab_camera_motion")
+    mo = reg.async_get_entity_id("binary_sensor", "hapanel", "tab_motion")
+    sens = reg.async_get_entity_id("number", "hapanel", "tab_motion_sensitivity")
+    lux = reg.async_get_entity_id("sensor", "hapanel", "tab_camera_illuminance")
+    assert sw and mo and sens and lux
+
+    async def state(i, h):
+        await device.send_json({"id": i, "type": "hapanel/device/state", "device_id": "tab", "hw": h})
+        for _ in range(20):
+            msg = await device.receive_json()
+            if msg.get("id") == i:
+                break
+        assert msg["success"]
+        await hass.async_block_till_done()
+
+    # off (default): switch off, motion unavailable
+    await state(2, {"cam_on": False, "motion_sensitivity": 50, "motion": None, "cam_lux": None})
+    assert hass.states.get(sw).state == "off"
+    assert hass.states.get(mo).state == "unavailable"
+    assert hass.states.get(sens).state == "50"
+
+    # switch on: command set_camera, app answers
+    task = hass.async_create_task(hass.services.async_call("switch", "turn_on", {"entity_id": sw}, blocking=True))
+    ev = (await device.receive_json())["event"]
+    while ev["type"] != "set_camera":
+        ev = (await device.receive_json())["event"]
+    assert ev["enabled"] is True
+    await device.send_json({"id": 3, "type": "hapanel/device/render_result", "request_id": ev["request_id"], "ok": True})
+    await asyncio.wait_for(task, 5)
+    assert hass.states.get(sw).state == "on"
+
+    await state(4, {"cam_on": True, "motion": True, "cam_lux": 120.5})
+    assert hass.states.get(mo).state == "on"
+    assert hass.states.get(mo).attributes["device_class"] == "motion"
+    assert hass.states.get(lux).state == "120.5"

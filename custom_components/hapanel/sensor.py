@@ -25,6 +25,8 @@ HW_SENSORS = (
     ("humidity", "humidity", SensorDeviceClass.HUMIDITY, PERCENTAGE, 0),
     # ab 0.63.0 (GitHub #8): Akku, nur wenn das Gerät einen hat (App meldet „battery“ in provides)
     ("battery", "battery", SensorDeviceClass.BATTERY, PERCENTAGE, 0),
+    # ab 2.1.0 (App 2.37b1): brightness estimated from the camera's exposure, only while camera motion is on
+    ("cam_lux", "camera", SensorDeviceClass.ILLUMINANCE, LIGHT_LUX, 0),
 )
 
 
@@ -34,7 +36,7 @@ class HwSensor(HwEntity, SensorEntity):
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, hub, dev_id: str, key: str, function: str, device_class, unit: str, precision: int) -> None:
-        super().__init__(hub, dev_id, "illuminance" if key == "lux" else key)
+        super().__init__(hub, dev_id, {"lux": "illuminance", "cam_lux": "camera_illuminance"}.get(key, key))
         self._key = key
         self._function = function
         self._attr_device_class = device_class

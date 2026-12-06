@@ -2,6 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.1.0b1 (beta)
+
+Needs app 2.37b1 for the new entities.
+- **Camera as motion sensor** (tablets with a camera; step 1 of replacing Fully Kiosk): switch „Camera motion“
+  (off by default, opt-in per display), binary sensor „Motion“, number „Motion sensitivity“ (1–100) and sensor
+  „Illuminance (camera)“ from the exposure. Detection runs on the tablet, no image is sent to HA. Created only when the
+  app reports a camera; Shelly displays get nothing new.
+- Install/update grants the camera permission (the camera still stays off until switched on).
+
 ## 2.0.1 (2026-12-06)
 
 Stable release of 2.0.1b1 (app 2.36 recommended for the X1i).
