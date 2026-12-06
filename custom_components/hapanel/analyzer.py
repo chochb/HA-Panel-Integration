@@ -611,7 +611,9 @@ class Analyzer:
         spec = self.caps["view"]
         good = self._keys(node, view, path, spec["keys"], spec.get("superfluous", []), what=M("what_view"))
         vtype = view.get("type", "masonry")
-        self._value(node, "type", vtype, spec["values"]["type"], path + ["type"])
+        # ab 2.1.1: a panel view with one card (HA shows only the first card, full size) looks the same on the display
+        if not (vtype == "panel" and not view.get("sections") and len(view.get("cards") or []) <= 1):
+            self._value(node, "type", vtype, spec["values"]["type"], path + ["type"])
         if not view.get("path") and not view.get("subview"):
             pass  # Pfad optional; Navigation per Index funktioniert in der App
         if "icon" in good:
