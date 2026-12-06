@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.4.0b5 (beta)
+
+- Fix attempt: automatic dashboards failed with `Error: missing chunk` on some installations. A chunk the frontend
+  runtime asks for is now also found with a path or query around its name, and the log names the chunk and the
+  frontend folder when it is really missing.
+
 ## 1.4.0b4 (beta)
 
 Needs app 2.35b3 for the new cards:

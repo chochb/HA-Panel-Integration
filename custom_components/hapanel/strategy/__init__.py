@@ -116,7 +116,21 @@ class _Frontend:
                 self._text[name] = f.read()
         return self._text[name]
 
-    def chunk_js(self, name: str, install: bool) -> str:
+    def chunk_file(self, name: Any) -> str | None:
+        """File of a chunk the runtime asks for (its name, also with a path or query in front of / behind it)."""
+        if not isinstance(name, str):
+            return None
+        if name in self.files:
+            return name
+        base = os.path.basename(name.split("?")[0].split("#")[0])
+        if base in self.files:
+            return base
+        if base and os.path.isfile(os.path.join(self.dir, base)):
+            self.files.add(base)
+            return base
+        return None
+
+    def chunk_js(self, name: str, install: bool, as_name: str | None = None) -> str:
         """Chunk as script: registers its modules (install) or resolves the pending import."""
         t = _MAP_RE.sub("", _EXPORTS_RE.sub(r"__m.\1=", self.text(name)))
         if install:
@@ -125,7 +139,7 @@ class _Frontend:
                 "if(__m.__rspack_esm_runtime) __m.__rspack_esm_runtime(__req);"
             )
         else:
-            tail = "__hpResolve(%s, __m);" % json.dumps(name)
+            tail = "__hpResolve(%s, __m);" % json.dumps(as_name or name)
         return "(function(){var __m={};" + t + "\n;" + tail + "})();"
 
     def chunk_of_module(self, mid: str) -> str | None:
@@ -611,6 +625,7 @@ class StrategyEngine:
             if attempt > MAX_ATTEMPTS:
                 raise StrategyError("failed", "too many missing modules")
             ctx = MiniRacer()
+            missing: list[str] = []
             try:
                 try:
                     ctx.set_hard_memory_limit(768 * 1024 * 1024)
@@ -644,10 +659,12 @@ class StrategyEngine:
                     busy = False
                     for name in json.loads(ctx.eval("JSON.stringify(__imPending.splice(0))")):
                         busy = True
-                        if name in fe.files:
-                            ctx.eval(fe.chunk_js(name, install=False))
+                        file = fe.chunk_file(name)
+                        if file is not None:
+                            ctx.eval(fe.chunk_js(file, install=False, as_name=name))
                         else:
-                            ctx.eval("__hpReject(%s,'missing chunk')" % json.dumps(name))
+                            missing.append(str(name))
+                            ctx.eval("__hpReject(%s,%s)" % (json.dumps(name), json.dumps("missing chunk " + str(name))))
                     for src in json.loads(ctx.eval("JSON.stringify(__pending.splice(0))")):
                         busy = True
                         clean = re.sub(r"^https?://[^/]+", "", src).split("?")[0]
@@ -686,6 +703,9 @@ class StrategyEngine:
                     extra.append(chunk)
                     continue
                 if err:
+                    if missing:
+                        _LOGGER.warning("Strategy %s: frontend chunks not found in %s (%d files): %s; %s",
+                                        stype, fe.dir, len(fe.files), missing[:5], err[:1500])
                     raise StrategyError("failed", err.splitlines()[0][:300])
                 out = json.loads(res)
                 # the frontend turns a failing strategy into one error view: report it as an error
