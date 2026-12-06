@@ -2,8 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
-## Unreleased (comes with 1.4.0)
+## 1.4.0rc1 (beta)
 
+- Check of automatic dashboards: links to HA settings pages (e.g. device pages, automations) and HA-internal buttons
+  ("assign device") are no longer counted; they cannot be changed and the display shows the cards anyway. The
+  Overview went from about 200 findings to 3.
 - Switch to Shelly Stargate and Factory reset only on Shelly Wall Displays: hidden (and refused) on Android tablets
   and the Sonoff NSPanel Pro. Uninstall there just removes the app; it no longer tries to make Stargate the home
   screen.
