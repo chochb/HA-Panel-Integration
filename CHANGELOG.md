@@ -2,6 +2,17 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.4.0b4 (beta)
+
+Needs app 2.35b3 for the new cards:
+- Grafit: the cards run in the engine and send their regions, actions and watched entities to the panel, which draws
+  them natively.
+- Live cards: the engine keeps its context and pushes only the changed cards (`dashboard_live`) when a watched entity
+  changes (debounced, at most once a second, plus a tick every minute for clocks).
+- State words like the browser (backend translations, units, number format).
+- Automatic sections: normal dashboards with view or section strategies (common controls, device, entities) are
+  expanded too.
+
 ## 1.4.0b3 (beta)
 
 - Fix: automatic dashboards did not load on Home Assistant OS (`Error loading shared library ld-linux-x86-64.so.2`):

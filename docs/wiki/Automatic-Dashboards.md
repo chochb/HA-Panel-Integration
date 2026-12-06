@@ -27,7 +27,8 @@ Pick the dashboard of a display as usual (device page › *Dashboard*, or the si
 | Map | `map` | ✅ supported | |
 | Unused entities / original states | `original-states` | ✅ supported | |
 | [simon42 Dashboard Strategy](https://github.com/TheRealSimon42/simon42-dashboard-strategy) | `custom:simon42-dashboard` | ✅ supported | summary, lights group and covers group cards drawn natively |
-| [Grafit](https://github.com/dnlbbrg/grafit-cards) | `custom:grafit` | 🟡 views supported | Grafit's own cards (room, glance, columns, media, key) still show as placeholders; native Grafit look is in progress |
+| [Grafit](https://github.com/dnlbbrg/grafit-cards) | `custom:grafit` | ✅ supported (app 2.35b3) | room, glance, home, columns, media and key cards drawn natively with live updates; arranging keys, sheets and the wall mode are not available |
+| Automatic sections | `common-controls`, `device`, `entities` | ✅ supported | section strategies (and view strategies) inside normal dashboards |
 | Other custom strategies | `custom:…` | 🟡 usually | works when the strategy is loaded as a classic script resource; ES module resources are not supported yet |
 
 A strategy that cannot run shows its error on the panel and in the HA log (`custom_components.hapanel.strategy`).
