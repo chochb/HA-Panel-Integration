@@ -334,6 +334,7 @@ class Checker:
             # ab 1.4.0: automatische Dashboards (Übersicht, Strategien) wie das Display prüfen: die berechneten Ansichten
             if caps and url and (url == "home" or _has_strategy(config)):
                 config = await self._resolved(url)
+                result["auto"] = True   # ab 1.4.0b9: nicht editierbar → keine Reparatur, Befunde nur in der Seitenleiste
                 if config is not None and _has_strategy(config) and not config.get("views"):
                     raise RuntimeError("automatic dashboard not resolved")   # never report "strategies unsupported" for it
             if caps is None:

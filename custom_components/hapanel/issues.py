@@ -104,7 +104,7 @@ def async_sync(
     for dev_id, res in results.items():
         analysis = res.get("analysis")
         url = res.get("dashboard")
-        if not analysis or not url:
+        if not analysis or not url or res.get("auto"):
             continue
         entries = problem_entries(analysis, ignored.get(url))
         name = display_name(hass, dev_id, devices.get(dev_id))

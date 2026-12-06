@@ -198,6 +198,8 @@ class Analyzer:
         what = what or M("what_option")
         good: list[str] = []
         for key in obj:
+            if key == "hp":   # ab 1.4.0b9: Zusatzdaten der Integration für automatische Dashboards, keine Benutzeroption
+                continue
             if key in keys or (self.style is not None and key in _STYLE_KEYS and key in partial):
                 # mit Stil-Standard prüft _style die Stile selbst; der allgemeine „teilweise“-Text entfällt
                 good.append(key)
@@ -293,7 +295,14 @@ class Analyzer:
             else:
                 node.add(UNSUPPORTED, M("nav_popup_missing", act=act_name(path[-1]), target=target), path, default=False)
             return
+        # ab 1.4.0b9: Abfrage/Anker zählen nicht; relative Ziele („areas-kueche“) meinen eine Ansicht dieses Dashboards
+        target = target.split("?", 1)[0].split("#", 1)[0]
+        if target and not target.startswith("/") and self.url_path is not None:
+            target = f"/{self.url_path}/{target}"
         parts = target.strip("/").split("/")
+        # ab App 2.35b4: HA-Seiten (Übersicht, Beleuchtung …) und andere Dashboards öffnet das Display vorübergehend
+        if parts[0] != self.url_path and (parts[0] in _HA_PANELS or "-" in parts[0]) and _app_key(self.caps.get("app_version")) >= _app_key("2.35b4"):
+            return
         if self.url_path is None or parts[0] != self.url_path:
             node.add(
                 UNSUPPORTED,
@@ -691,6 +700,19 @@ def _flatten(tree: dict[str, Any]) -> list[dict[str, Any]]:
     for child in tree["children"]:
         out.extend(_flatten(child))
     return out
+
+
+_HA_PANELS = ("home", "light", "climate", "security", "maintenance", "energy")
+
+
+def _app_key(v: Any) -> tuple:
+    """„2.35b4“ → ((2, 35, 0), 1, 4) wie update.app_version_key (hier ohne Import, Analyzer läuft auch ohne HA)."""
+    m = re.match(r"^\s*v?(\d+(?:\.\d+)*)(?:[-.]?(a|b|rc)\.?(\d*))?", v if isinstance(v, str) else "")
+    if not m:
+        return ((), -1, 0)
+    nums = tuple(int(x) for x in m.group(1).split("."))
+    nums = nums + (0,) * (3 - len(nums))
+    return (nums, {"a": 0, "b": 1, "rc": 2}.get(m.group(2) or "", 3), int(m.group(3) or 0))
 
 
 def analyze(

@@ -2,6 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.4.0b9 (beta)
+
+- Preloaded pages: up to 16 (app 2.35b8; older apps cap at 8).
+- Automatic dashboards (Overview, strategies) no longer raise repairs: they cannot be edited, the findings stay in
+  the sidebar check.
+- Check: relative links ("areas-kitchen"), links with "?…" and links to HA pages (Lights, Climate, Security,
+  Maintenance, Energy, Overview) or other dashboards count as supported from app 2.35b4; the internal "hp" data of
+  automatic cards is no longer reported as an unknown option.
+
 ## 1.4.0b8 (beta)
 
 - Sidebar: new setting "Preloaded pages" (Dashboard › Advanced): how many sub pages the display builds ahead

@@ -32,7 +32,7 @@ DEFAULT_ON = ("screen", "saver")
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
 EXTRA = ("home_view", "prebuild_pages")
-PREBUILD_MAX = 8
+PREBUILD_MAX = 16
 BOTH = ("app_update", "theme", "header", "zoom")
 DIAGNOSE = ("connected", "ram", "app_ram", "app_cpu", "loadavg")
 
