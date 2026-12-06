@@ -643,5 +643,7 @@
   "Entität umschalten": "Przełącz encję",
   "Ansicht öffnen": "Otwórz widok",
   "Dashboard öffnen": "Otwórz pulpit",
-  "App: Bildschirm an/aus": "Aplikacja: ekran wł./wył."
+  "App: Bildschirm an/aus": "Aplikacja: ekran wł./wył.",
+  "Vorgeladene Seiten": "Wstępnie ładowane strony",
+  "Unteransichten, die im Leerlauf vorbereitet werden und dann sofort öffnen. Mehr Seiten brauchen mehr Speicher. Automatisch: nach Gerätespeicher 2, 4 oder 6.": "Podwidoki przygotowywane w bezczynności, aby otwierały się od razu. Więcej stron zużywa więcej pamięci. Automatycznie: 2, 4 lub 6 zależnie od pamięci urządzenia."
 }

@@ -31,7 +31,8 @@ PANEL_ONLY = (
 DEFAULT_ON = ("screen", "saver")
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
-EXTRA = ("home_view",)
+EXTRA = ("home_view", "prebuild_pages")
+PREBUILD_MAX = 8
 BOTH = ("app_update", "theme", "header", "zoom")
 DIAGNOSE = ("connected", "ram", "app_ram", "app_cpu", "loadavg")
 
@@ -139,12 +140,20 @@ def describe(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, dict[str, 
         out[key] = d
     scr = {**((hub.devices.get(dev_id) or {}).get("screen") or {}), **(hub.screen.get(dev_id) or {})}
     out["home_view"] = {"domain": "view", "available": True, "value": str(scr.get("home_view") or "")}
+    # ab 1.4.0b8: vorgebaute Seiten (Unteransichten im Leerlauf); "auto" = nach Gerätespeicher (2/4/6)
+    pb = scr.get("prebuild_pages")
+    out["prebuild_pages"] = {"domain": "count", "available": True, "value": "auto" if pb is None or pb == "" or int(pb) < 0 else str(int(pb)),
+                             "options": ["auto"] + [str(i) for i in range(PREBUILD_MAX + 1)]}
     return out
 
 
 async def async_set(hass: HomeAssistant, hub: Any, dev_id: str, key: str, value: Any) -> None:
     if key == "home_view":
         await hub.async_set_screen(dev_id, {"home_view": str(value or "")})
+        return
+    if key == "prebuild_pages":
+        n = -1 if value in (None, "", "auto") else max(-1, min(PREBUILD_MAX, int(float(value))))
+        await hub.async_set_screen(dev_id, {"prebuild_pages": n})
         return
     domain, ent = _entity(hass, hub, dev_id, key)
     if ent is None:

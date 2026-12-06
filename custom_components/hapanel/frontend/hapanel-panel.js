@@ -1384,7 +1384,7 @@ class HaPanelPanel extends HTMLElement {
 
   _lookCard(d) {
     return this._box(this._t("Dashboard"), null, [this._r(d, "dashboard"), this._r(d, "home_on_wake"), this._r(d, "theme"), this._r(d, "theme_mode")],
-      ["look-dash", [this._r(d, "header"), this._r(d, "zoom")]]);
+      ["look-dash", [this._r(d, "header"), this._r(d, "zoom"), this._prebuild(d)]]);
   }
 
   // ab 0.61.0b10: Live-Badges unter Funktionen
@@ -1513,6 +1513,15 @@ class HaPanelPanel extends HTMLElement {
     const cur = v && opts.some(([p]) => p === v) ? v : opts[0][0];
     return this._sub(this._row(this._t("Seite"), { help: this._t("Seite, auf die das Display zurückspringt") },
       this._select(cur, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p === opts[0][0] ? "" : p }))));
+  }
+
+  // ab 1.4.0b8: Anzahl vorgebauter Seiten (verlinkte Unteransichten werden im Leerlauf vorbereitet und öffnen sofort)
+  _prebuild(d) {
+    const v = d.settings?.prebuild_pages;
+    if (!v) return null;
+    const opts = v.options.map((o) => [o, o === "auto" ? this._t("Automatisch") : o]);
+    return this._row(this._t("Vorgeladene Seiten"), { help: this._t("Unteransichten, die im Leerlauf vorbereitet werden und dann sofort öffnen. Mehr Seiten brauchen mehr Speicher. Automatisch: nach Gerätespeicher 2, 4 oder 6.") },
+      this._select(String(v.value), opts, (o) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "prebuild_pages", value: o })));
   }
 
   // Ansichten des Dashboards [Pfad, Titel, Unteransicht]; lädt beim ersten Aufruf nach (null = lädt, [] = keine)

@@ -643,5 +643,7 @@
   "Entität umschalten": "Entiteit schakelen",
   "Ansicht öffnen": "Weergave openen",
   "Dashboard öffnen": "Dashboard openen",
-  "App: Bildschirm an/aus": "App: scherm aan/uit"
+  "App: Bildschirm an/aus": "App: scherm aan/uit",
+  "Vorgeladene Seiten": "Vooraf geladen pagina's",
+  "Unteransichten, die im Leerlauf vorbereitet werden und dann sofort öffnen. Mehr Seiten brauchen mehr Speicher. Automatisch: nach Gerätespeicher 2, 4 oder 6.": "Subweergaven die bij inactiviteit worden voorbereid en direct openen. Meer pagina's gebruiken meer geheugen. Automatisch: 2, 4 of 6 afhankelijk van het apparaatgeheugen."
 }

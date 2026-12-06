@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.4.0b8 (beta)
+
+- Sidebar: new setting "Preloaded pages" (Dashboard › Advanced): how many sub pages the display builds ahead
+  while idle (Automatic or 0–8). Needs app 2.35b7.
+
 ## 1.4.0b7 (beta)
 
 Needs app 2.35b4:

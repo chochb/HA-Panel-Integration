@@ -643,5 +643,7 @@
   "Entität umschalten": "Alternar entidad",
   "Ansicht öffnen": "Abrir vista",
   "Dashboard öffnen": "Abrir panel",
-  "App: Bildschirm an/aus": "App: pantalla encendida/apagada"
+  "App: Bildschirm an/aus": "App: pantalla encendida/apagada",
+  "Vorgeladene Seiten": "Páginas precargadas",
+  "Unteransichten, die im Leerlauf vorbereitet werden und dann sofort öffnen. Mehr Seiten brauchen mehr Speicher. Automatisch: nach Gerätespeicher 2, 4 oder 6.": "Subvistas preparadas en reposo para abrirse al instante. Más páginas usan más memoria. Automático: 2, 4 o 6 según la memoria del dispositivo."
 }
