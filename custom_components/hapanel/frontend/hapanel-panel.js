@@ -27,6 +27,7 @@ const TEMPS = [...PRESETS, ["away", "Abwesend"]];
 const FEATURE_NAMES = {
   relay_1: "Relais 1", relay_2: "Relais 2", input_1: "Eingang 1 (SW-Klemme)", buttons: "Tasten",
   lux: "Lichtsensor", proximity: "Näherungssensor", temperature: "Temperatursensor", humidity: "Feuchtesensor",
+  camera: "Kamera (Bewegung)",
 };
 // ab 0.60.0: Einstellungen der Display-Entitäten nach Schlüssel: [Bezeichnung, Hilfetext (Info-Symbol)].
 // Welche Karte sie zeigt, legt _area* fest (Bereichs-Reiter).

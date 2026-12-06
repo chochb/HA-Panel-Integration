@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.1.1 (2026-12-06)
+
+- Camera motion: no camera entities on Shelly Wall Displays (the X2 reports a camera to Android although it has none
+  usable); existing ones are removed. On tablets the camera can be deselected like the sensors (sidebar › functions).
+
 ## 2.1.0 (2026-12-06)
 
 Stable release of 2.1.0b1 (needs app 2.37). Camera motion is **experimental**: not yet tested on a tablet with a camera,

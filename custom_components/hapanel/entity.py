@@ -96,7 +96,7 @@ def hw_buttons(hub: DeviceHub, dev_id: str) -> list[str]:
 # (ältere Apps melden sie nicht; ohne Angaben würden sonst dauerhaft nicht verfügbare Entitäten angelegt)
 STRICT = frozenset({"lux", "proximity", "temperature", "humidity", "relay", "input", "battery", "camera"})
 # ab 0.45.0 (HP-086): in der Konfiguration abwählbare Funktionen (Relais/Eingänge einzeln, siehe feature)
-OPTIONAL = frozenset({"lux", "proximity", "temperature", "humidity"})
+OPTIONAL = frozenset({"lux", "proximity", "temperature", "humidity", "camera"})  # ab 2.1.1: camera abwählbar
 
 
 def switched_off(hub: DeviceHub, dev_id: str, feature: str | None) -> bool:
@@ -117,6 +117,14 @@ def provided(hub: DeviceHub, dev_id: str, function: str | None) -> bool:
     """Gehört die Funktion auf diesem Display zu HA Panel? Ohne bekannte Anbieter (ältere App, noch nie geprüft): ja."""
     if function is None:
         return True
+    # ab 2.1.1: Shelly Wall Displays have no usable camera (the X2 HAL lists one anyway): no camera entities there
+    if function == "camera":
+        from .const import is_shelly
+
+        dev = hub.devices.get(dev_id) or {}
+        hw = dev.get("hardware") if isinstance(dev.get("hardware"), dict) else {}
+        if is_shelly(dev) or is_shelly({"model": hw.get("model")}):
+            return False
     providers = (hub.devices.get(dev_id) or {}).get("providers")
     if not isinstance(providers, dict):
         return function not in STRICT

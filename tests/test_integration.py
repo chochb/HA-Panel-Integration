@@ -1744,3 +1744,35 @@ async def test_camera_entities_only_with_camera(hass, hass_ws_client):
     assert hass.states.get(mo).state == "on"
     assert hass.states.get(mo).attributes["device_class"] == "motion"
     assert hass.states.get(lux).state == "120.5"
+
+
+async def test_camera_not_on_shelly_and_deselectable(hass, hass_ws_client):
+    """ab 2.1.1: no camera entities on Shelly displays even if the app reports a camera; camera deselectable."""
+    from homeassistant.helpers import entity_registry as er
+
+    from custom_components.hapanel import display_config
+    from custom_components.hapanel.devices import get_hub
+
+    await _setup(hass)
+    reg = er.async_get(hass)
+    shelly = await hass_ws_client(hass)
+    await shelly.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "x2", "app_version": "2.37",
+                            "hardware": {"provides": ["start", "lux", "camera"], "model": "Pegasus", "relays": 2,
+                                         "buttons": [], "camera": True}})
+    assert (await shelly.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "x2_camera_motion") is None
+    assert "camera" not in display_config.features(get_hub(hass), "x2")
+
+    tab = await hass_ws_client(hass)
+    await tab.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "tab", "app_version": "2.37",
+                         "hardware": {"provides": ["start", "camera"], "model": "", "relays": 0, "buttons": [], "camera": True}})
+    assert (await tab.receive_json())["success"]
+    await hass.async_block_till_done()
+    hub = get_hub(hass)
+    assert reg.async_get_entity_id("switch", "hapanel", "tab_camera_motion")
+    assert "camera" in display_config.features(hub, "tab")
+    await hub.async_set_off("tab", ["camera"])
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "tab_camera_motion") is None
+    assert reg.async_get_entity_id("binary_sensor", "hapanel", "tab_motion") is None
