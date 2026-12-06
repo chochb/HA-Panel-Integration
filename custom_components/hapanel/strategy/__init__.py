@@ -478,9 +478,15 @@ class StrategyEngine:
                        key: tuple[str, str, str] | None = None) -> dict[str, Any]:
         t0 = time.monotonic()
         raw = await self._raw(bridge, url_path)
-        if not isinstance(raw, dict) or not isinstance(raw.get("strategy"), dict):
+        if not isinstance(raw, dict):
             return {"config": raw, "strategy": None, "ms": 0}
-        stype = str(raw["strategy"].get("type") or "")
+        if isinstance(raw.get("strategy"), dict):
+            stype = str(raw["strategy"].get("type") or "")
+        elif _inner_strategies(raw):
+            # a normal dashboard with view or section strategies (automatic sections): the frontend expands them the same way
+            stype = "inner"
+        else:
+            return {"config": raw, "strategy": None, "ms": 0}
         if self._fe is None:
             import hass_frontend  # noqa: PLC0415 - part of HA
 
@@ -863,6 +869,16 @@ def _custom_tags(raw: dict[str, Any]) -> list[str]:
                 if isinstance(s, dict):
                     add("section", (s.get("strategy") or {}).get("type"))
     return tags
+
+
+def _inner_strategies(raw: dict[str, Any]) -> bool:
+    """True when a view or a section (also nested) of a stored config is a strategy."""
+    def sec(s: Any) -> bool:
+        return isinstance(s, dict) and (isinstance(s.get("strategy"), dict) or any(sec(c) for c in s.get("sections") or []))
+    for v in raw.get("views") or []:
+        if isinstance(v, dict) and (isinstance(v.get("strategy"), dict) or any(sec(s) for s in v.get("sections") or [])):
+            return True
+    return False
 
 
 def _has_custom_views(raw: dict[str, Any]) -> bool:
