@@ -30,11 +30,12 @@ MODEL_NAMES = {"Pegasus": "Wall Display X2", "Jenna": "Wall Display X2i", "Blake
                # ab 2.1.3: Wall Display X1i (SAWD-6A1…) and X1 (SAWD-6A0…), GitHub #16
                "Cally": "Wall Display X1i", "Dayna": "Wall Display X1",
                # ab 1.1.0: device profile of the app (2.32) for the Sonoff NSPanel Pro 86 (board name px30_evb)
-               "NSPanelPro": "NSPanel Pro"}
+               # ab 2.2.0: Gen1 86 and 120 as own profiles (app 2.40, both without relays, GitHub HA-Panel#15)
+               "NSPanelPro": "NSPanel Pro 86", "NSPanelPro120": "NSPanel Pro 120"}
 # Manufacturer per model (ab 1.1.0); not listed = Shelly
-MODEL_VENDORS = {"NSPanelPro": "Sonoff"}
+MODEL_VENDORS = {"NSPanelPro": "Sonoff", "NSPanelPro120": "Sonoff"}
 # Models whose proximity sensor reports reflectance (threshold adjustable, ab 1.1.0)
-REFLECTANCE_MODELS = frozenset({"NSPanelPro"})
+REFLECTANCE_MODELS = frozenset({"NSPanelPro", "NSPanelPro120"})
 
 # ab 1.4.0: Android codenames/SKUs of the Shelly Wall Displays (as in the app's device profiles). Only these have the
 # Shelly app Stargate and the Shelly RPC: switching to Stargate and the factory reset are hidden on other devices

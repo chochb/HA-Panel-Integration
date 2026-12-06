@@ -20,11 +20,13 @@ def _auto_custom(enable_custom_integrations):
 
 
 def test_device_names() -> None:
-    from custom_components.hapanel.const import device_label, model_name
+    from custom_components.hapanel.const import REFLECTANCE_MODELS, device_label, model_name
 
     assert device_label("Pegasus") == "Shelly Wall Display X2"
-    assert device_label("NSPanelPro") == "Sonoff NSPanel Pro"
-    assert model_name("NSPanelPro") == "NSPanel Pro"
+    assert device_label("NSPanelPro") == "Sonoff NSPanel Pro 86"
+    assert model_name("NSPanelPro") == "NSPanel Pro 86"
+    assert device_label("NSPanelPro120") == "Sonoff NSPanel Pro 120"
+    assert "NSPanelPro120" in REFLECTANCE_MODELS
     assert device_label("Tablet") == "Tablet"
     assert device_label("Cally") == "Shelly Wall Display X1i"
     assert model_name("Dayna") == "Wall Display X1"
