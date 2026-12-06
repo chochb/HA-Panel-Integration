@@ -526,3 +526,13 @@ def test_navigation_relative_and_ha_pages():
     assert "außerhalb" not in text and "„hp“" not in text and "fehlt" not in text
     caps["app_version"] = "2.35b3"
     assert "außerhalb" in json.dumps(analyze_de(cfg, "db-test", caps), ensure_ascii=False)
+
+
+def test_auto_dashboard_ignores_ha_internal_links():
+    """ab 1.4.0rc1: im automatischen Dashboard zählen Links auf HA-Einstellungsseiten und fire-dom-event nicht."""
+    caps = copy.deepcopy(CAPS)
+    cfg = {"views": [{"path": "o", "cards": [
+        {"type": "button", "tap_action": {"action": "navigate", "navigation_path": "/config/devices/device/x"}},
+        {"type": "button", "tap_action": {"action": "fire-dom-event", "home_panel": {}}}]}]}
+    base = analyze_de(cfg, "home", caps, auto=True)["summary"]["findings"]   # Ansichtstyp der Test-Fähigkeiten bleibt
+    assert analyze_de(cfg, "home", caps)["summary"]["findings"] == base + 2

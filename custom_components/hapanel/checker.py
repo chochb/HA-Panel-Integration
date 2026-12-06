@@ -346,7 +346,8 @@ class Checker:
                 result["error_msg"] = ["error_no_dashboard", {}] if not url else ["error_dashboard_missing", {"url": url}]
                 result["error"] = text(lang, result["error_msg"][0], **result["error_msg"][1])
             else:
-                analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language, self.theme_info(dev.get("theme")))
+                analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language, self.theme_info(dev.get("theme")),
+                                            auto=bool(result.get("auto")))
                 await self._migrate_ignored(url, analysis)
                 result["analysis"] = analysis
                 result["config"] = config

@@ -140,8 +140,12 @@ class Analyzer:
         known_icons: set[str] | None = None,
         lang: str | None = None,
         theme: dict[str, Any] | None = None,
+        auto: bool = False,
     ) -> None:
         self.caps = caps
+        # ab 1.4.0b10: automatisches Dashboard (Übersicht, Strategie): HA-interne Verweise (Einstellungsseiten, Frontend-
+        # Ereignisse) sind kein Fehler – nicht änderbar, und das Display zeigt die Karte trotzdem richtig
+        self.auto = auto
         # Stil-Standard der App (ab App 1.13): card_mod und Bubble-styles werden gegen ihn geprüft
         self.style = caps.get("style") if isinstance(caps.get("style"), dict) else None
         # Theme-Stand des Displays (ab App 0.32 mit "check": keys/used/unparsed)
@@ -263,6 +267,8 @@ class Analyzer:
             return
         spec = self.caps["actions"]
         name = action.get("action")
+        if self.auto and name == "fire-dom-event":
+            return
         if name is not None and name not in spec["supported"]:
             node.add(
                 UNSUPPORTED,
@@ -300,6 +306,8 @@ class Analyzer:
         if target and not target.startswith("/") and self.url_path is not None:
             target = f"/{self.url_path}/{target}"
         parts = target.strip("/").split("/")
+        if self.auto and parts[0] in ("config", "profile", "developer-tools", "history", "logbook"):
+            return
         # ab App 2.35b4: HA-Seiten (Übersicht, Beleuchtung …) und andere Dashboards öffnet das Display vorübergehend
         if parts[0] != self.url_path and (parts[0] in _HA_PANELS or "-" in parts[0]) and _app_key(self.caps.get("app_version")) >= _app_key("2.35b4"):
             return
@@ -722,10 +730,11 @@ def analyze(
     known_icons: set[str] | None = None,
     lang: str | None = None,
     theme: dict[str, Any] | None = None,
+    auto: bool = False,
 ) -> dict[str, Any]:
     """Konfiguration prüfen. url_path: Dashboard, zu dem die Konfiguration gehört; lang: Sprache der Meldungen;
     theme: Theme-Stand des Displays (für den Abschnitt „Theme“); caps: Fähigkeiten, die das Display meldet."""
-    return Analyzer(caps, config, url_path, known_icons, lang, theme).run()
+    return Analyzer(caps, config, url_path, known_icons, lang, theme, auto).run()
 
 
 def custom_icons(config: Any) -> set[str]:
