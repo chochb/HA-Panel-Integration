@@ -13,6 +13,7 @@ from datetime import timedelta
 import logging
 import os
 import re
+from collections.abc import Mapping
 from typing import Any
 
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
@@ -30,6 +31,19 @@ _LOGGER = logging.getLogger(__name__)
 
 CHECK_INTERVAL = timedelta(hours=24)
 _ENTITY_RE = re.compile(r"^[a-z_]+\.[a-z0-9_]+$")
+
+
+def _has_strategy(cfg: Any) -> bool:
+    """Strategie auf Dashboard-, Ansichts- oder Abschnittsebene (automatische Ansichten/Abschnitte)."""
+    # the stored config may come as a read-only mapping (not a dict)
+    if not isinstance(cfg, Mapping):
+        return False
+    if cfg.get("strategy") and not cfg.get("views"):
+        return True
+    for v in cfg.get("views") or []:
+        if isinstance(v, Mapping) and (v.get("strategy") or any(isinstance(s, Mapping) and s.get("strategy") for s in v.get("sections") or [])):
+            return True
+    return False
 
 
 def lovelace_dashboards(hass: HomeAssistant) -> dict[str | None, Any]:
@@ -137,6 +151,16 @@ class Checker:
         sets = {i.split(":", 1)[0] for i in used | set(self.icons)}
         used |= {i for i in from_templates if i.split(":", 1)[0] in sets}
         return sorted(used - set(self.icons))
+
+    async def _resolved(self, url: str) -> dict[str, Any] | None:
+        """Ansichten eines automatischen Dashboards, wie die Integration sie dem Display schickt."""
+        from .strategy import get_engine  # noqa: PLC0415
+
+        owner = await self.hass.auth.async_get_owner()
+        if owner is None:
+            return None
+        res = await get_engine(self.hass).async_resolve(owner, None, url, self.hass.config.language)
+        return res.get("config")
 
     async def async_refresh_dashboards(self, url: str | None = None) -> None:
         """Konfiguration aller (bzw. eines) Dashboards für die Symbolsuche laden; Fehler einzelner Dashboards übergehen."""
@@ -306,7 +330,13 @@ class Checker:
         }
         try:
             caps = self.caps_for(dev_id)
-            config = await async_load_dashboard(self.hass, url) if url and caps else None
+            config = await async_load_dashboard(self.hass, url) if url and caps and url != "home" else None
+            # ab 1.4.0: automatische Dashboards (Übersicht, Strategien) wie das Display prüfen: die berechneten Ansichten
+            if caps and url and (url == "home" or _has_strategy(config)):
+                config = await self._resolved(url)
+                result["auto"] = True   # ab 1.4.0b9: nicht editierbar → keine Reparatur, Befunde nur in der Seitenleiste
+                if config is not None and _has_strategy(config) and not config.get("views"):
+                    raise RuntimeError("automatic dashboard not resolved")   # never report "strategies unsupported" for it
             if caps is None:
                 result["error_msg"] = ["error_no_caps", {}]
                 result["error"] = text(self.hass.config.language, "error_no_caps")
@@ -316,7 +346,8 @@ class Checker:
                 result["error_msg"] = ["error_no_dashboard", {}] if not url else ["error_dashboard_missing", {"url": url}]
                 result["error"] = text(lang, result["error_msg"][0], **result["error_msg"][1])
             else:
-                analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language, self.theme_info(dev.get("theme")))
+                analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language, self.theme_info(dev.get("theme")),
+                                            auto=bool(result.get("auto")))
                 await self._migrate_ignored(url, analysis)
                 result["analysis"] = analysis
                 result["config"] = config

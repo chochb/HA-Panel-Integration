@@ -23,6 +23,7 @@ from homeassistant.helpers import issue_registry as ir
 
 from .checker import lovelace_dashboards
 from .const import DOMAIN
+from .i18n import text
 
 PAIR_TIMEOUT = 60.0
 
@@ -85,6 +86,9 @@ class StandaloneSteps:
     async def async_step_dashboard(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         choices: dict[str, str] = {}
         names: dict[str, str] = {}
+        # ab 1.4.0: Übersicht (automatisches Dashboard, von der Integration berechnet)
+        names["home"] = text(self.hass.config.language, "dash_overview")
+        choices["home"] = f"{names['home']} (home)"
         for url, dash in lovelace_dashboards(self.hass).items():
             if url:
                 names[url] = str((getattr(dash, 'config', None) or {}).get('title') or url)

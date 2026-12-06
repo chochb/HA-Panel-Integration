@@ -7,7 +7,7 @@
 ![Lizenz](https://img.shields.io/badge/Lizenz-MIT-blue)
 
 **Dein Home-Assistant-Dashboard, nativ auf deinem Wanddisplay.**
-Gebaut für Shelly Wall Displays – weitere Android-Wandpanels folgen.
+Gebaut für Shelly Wall Displays – läuft auch auf Android-Tablets.
 
 [English](README.md) · [Wiki](docs/wiki/Home.md) · [Android-App](https://github.com/chochb/HA-Panel)
 
@@ -23,7 +23,8 @@ XL installieren, ist dort aber ziemlich träge.) Dieses Repository enthält die
 Home-Assistant-Integration (`hapanel`), die die App installiert, einrichtet und verbindet; die App selbst liegt
 in [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 
-> **Stand: 1.0 – stabil auf Shelly Wall Displays.** HA Panel läuft täglich auf vier Displays (X2, X2i, XL)
+> **Stand: 2.0 – stabil auf Shelly Wall Displays.** Neu in 2.0: [automatische Dashboards](#automatische-dashboards)
+> (HA-Übersicht, simon42, Grafit und andere Strategie-Dashboards). HA Panel läuft täglich auf vier Displays (X2, X2i, XL)
 > und ist für diese Geräte kein Pre-Release mehr. Neue Funktionen kommen weiterhin zuerst im optionalen
 > [Beta-Kanal](#beta-versionen-optional). Der Weg zurück zur Shelly-App ist jederzeit möglich, siehe
 > [Zurück zur Shelly-App](#-zurück-zur-shelly-app).
@@ -37,7 +38,7 @@ in [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 ## Unterstützte Geräte
 
 HA Panel ist **für Shelly Wall Displays gebaut** und nutzt deren Hardware (Relais, Sensoren, Tasten) direkt.
-Die App selbst ist eine normale Android-App, **weitere Android-Wandpanels folgen**.
+Die App selbst ist eine normale Android-App und läuft **auch auf Android-Tablets** (Hardware dort: Akku-Sensor).
 
 | Gerät | Stand | Android | Genutzte Hardware |
 |---|---|---|---|
@@ -46,8 +47,9 @@ Die App selbst ist eine normale Android-App, **weitere Android-Wandpanels folgen
 | Shelly Wall Display **XL** | ✅ getestet, täglich im Einsatz | 11 | Relais, Licht- und Näherungssensor |
 | Shelly Wall Display **X1** | 🟡 kompatibel, noch nicht getestet | – | voraussichtlich wie X2 |
 | Shelly Wall Display **X1i** | 🟡 kompatibel, noch nicht getestet | – | voraussichtlich wie X2i |
-| Sonoff **NSPanel Pro** | 🔜 kommt bald | – | – |
-| Weitere Android-Wandpanels | 🔜 geplant | – | – |
+| Sonoff **NSPanel Pro** (86, Gen1) | 🧪 experimentell – [Tester gesucht](https://github.com/chochb/HA-Panel/issues/15) | 8.1 | Relais, Licht- und Näherungssensor ([Details](docs/wiki/NSPanel-Pro.md)) |
+| Android-Tablets, z. B. **Teclast T65** | ✅ laut Nutzern funktionsfähig | ab 7.0 | Akkustand und Lade-Sensor (nur bei Geräten mit Akku) |
+| Weitere Android-Wandpanels | 🟡 sollte laufen – bitte melden | ab 7.0 | – |
 
 > **Du hast ein X1 oder X1i? Hilf mit!** Installiere HA Panel, nutze es ein paar Tage und erzähl uns, wie es
 > lief – was geht, was nicht, gern mit Screenshot. Lege dazu ein
@@ -134,6 +136,27 @@ Entitäten zurück. adb dient nur zum Installieren und Aktualisieren und ist son
 - **Startseite:** War der Bildschirm 10 s aus, springt das Display auf eine gewählte Ansicht zurück und schließt
   offene Dialoge; es wacht also immer auf derselben Seite auf.
 
+### Automatische Dashboards
+
+Die **Übersicht** von Home Assistant, Bereiche, Karte und Community-Dashboards wie **simon42** oder **Grafit** bestehen
+nur aus einer Strategie, die die Ansichten erst beim Öffnen erzeugt. Ab Integration 2.0 führt die Integration den
+Original-Code der Strategie selbst aus (eingebettetes V8, ohne Browser) und schickt die fertigen Ansichten ans Display;
+bei Änderungen an Geräten, Bereichen oder Dashboards wird im Hintergrund neu berechnet, gesendet wird nur bei echten
+Änderungen.
+
+- Die **Übersicht** ist als Dashboard eines Displays wählbar. Ihre Bereichs-Kacheln öffnen die Bereichsseiten, die
+  Zusammenfassungen die HA-Seiten *Beleuchtung*, *Raumklima*, *Sicherheit*, *Wartung* und *Energie* – das Display
+  zeigt sie vorübergehend und kehrt mit dem Zurück-Pfeil oder per Wischen zum eigenen Dashboard zurück.
+- **simon42** und **Grafit**: Ihre eigenen Karten (Zusammenfassungen, Licht- und Rollladengruppen, Grafit-Räume,
+  Medien- und Tastenraster) zeichnet die App nativ, mit Live-Werten.
+- **Automatische Abschnitte:** Normale Dashboards mit Ansichts- oder Abschnitts-Strategie werden ebenfalls aufgelöst.
+- **Schnelle Unterseiten:** In jeder Unterseite geht Wischen nach rechts zurück. Verlinkte Unterseiten baut das
+  Display im Leerlauf vor, sie öffnen sofort; wie viele, ist je Display einstellbar (*Dashboard › Erweitert ›
+  Vorgeladene Seiten*, automatisch oder 0–16; bei knappem App-Speicher hört die App früher auf).
+- Läuft auch unter Home Assistant OS (die Integration lädt beim ersten Mal eine passende V8-Engine).
+
+Kompatibilitätsliste: [Automatische Dashboards](docs/wiki/Automatic-Dashboards.md).
+
 ### <img src="docs/images/icons/cards.svg" width="28" align="top" alt=""> Beliebte Custom Cards
 
 Mushroom (alle Karten und Chips), Bubble Card (Pop-ups, Schaltflächen, Medien, Kalender), button-card,
@@ -156,6 +179,8 @@ Stattdessen native Unterstützung für eine Karte: [Contributing cards](docs/wik
 Jedes zugewiesene Dashboard wird gegen das geprüft, was die App zeichnen kann: beim Start, nach jeder Änderung
 am Dashboard und wenn sich eine neue App-Version meldet. Nicht unterstützte Karten oder Optionen erscheinen unter
 **Einstellungen › Reparaturen**; dort lassen sie sich durch eine Kachel ersetzen, entfernen oder ignorieren.
+Automatische Dashboards werden ebenfalls geprüft, lassen sich aber nicht bearbeiten – ihre Befunde stehen nur in der
+Seitenleiste, nicht als Reparatur.
 
 ### <img src="docs/images/icons/device.svg" width="28" align="top" alt=""> Das Display als Home-Assistant-Gerät
 
@@ -375,6 +400,10 @@ Seitenleiste **HA Panel** › Display › **Erweitert**:
   macht es rückgängig.
 - **HA Panel deinstallieren:** entfernt App und Display; Einstellungen bleiben für später gesichert.
 - **Werkseinstellungen:** deinstallieren, dann Display über Shelly zurücksetzen (WLAN und Einstellungen weg).
+
+Wechsel zu Stargate und Werkseinstellungen gibt es nur auf Shelly Wall Displays. Auf Android-Tablets und dem NSPanel
+Pro sind sie ausgeblendet; Deinstallieren entfernt dort nur die App, Android nutzt wieder seinen eigenen
+Startbildschirm.
 
 ## Fehlersuche
 

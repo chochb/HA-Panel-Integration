@@ -643,5 +643,8 @@
   "Entität umschalten": "Basculer l’entité",
   "Ansicht öffnen": "Ouvrir la vue",
   "Dashboard öffnen": "Ouvrir le tableau de bord",
-  "App: Bildschirm an/aus": "App : écran allumé/éteint"
+  "App: Bildschirm an/aus": "App : écran allumé/éteint",
+  "Vorgeladene Seiten": "Pages préchargées",
+  "Unteransichten, die im Leerlauf vorbereitet werden und dann sofort öffnen. Mehr Seiten brauchen mehr Speicher. Automatisch: nach Gerätespeicher 2, 4 oder 6.": "Sous-vues préparées pendant l'inactivité pour s'ouvrir instantanément. Plus de pages utilisent plus de mémoire. Automatique : 2, 4 ou 6 selon la mémoire de l'appareil.",
+  "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Supprime l'application de l'écran et l'écran de HA Panel ; Android utilise ensuite à nouveau son propre écran d'accueil. Les réglages restent sauvegardés et reviennent lors d'une nouvelle configuration."
 }

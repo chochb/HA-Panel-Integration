@@ -7,6 +7,7 @@ der Displays, Fremdsymbole und Timer-Voreinstellungen.
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import voluptuous as vol
@@ -19,13 +20,15 @@ from . import approval
 from .devices import DeviceError, get_hub
 from .const import DOMAIN
 
+_LOGGER = logging.getLogger(__name__)
+
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
         ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_settings, ws_device_notification,
-        ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets,
+        ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets, ws_dashboard_resolve,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -374,3 +377,32 @@ def ws_timer_presets(hass: HomeAssistant, connection: websocket_api.ActiveConnec
             if vals:
                 out[entry.entity_id] = vals
     connection.send_result(msg["id"], {"presets": out})
+
+
+# --- Automatische Dashboards (ab 1.4.0, strategy/) ----------------------------------------------
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/dashboard/resolve",
+        vol.Required("url_path"): str,
+        vol.Optional("language", default=""): str,
+    }
+)
+@websocket_api.async_response
+async def ws_dashboard_resolve(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Strategie-Dashboard (automatisch erzeugt, Übersicht, eigene Strategien) als fertige Lovelace-Konfiguration."""
+    from .strategy import StrategyError, get_engine
+
+    refresh = hass.auth.async_get_refresh_token(connection.refresh_token_id) if connection.refresh_token_id else None
+    language = msg["language"] or hass.config.language or "en"
+    try:
+        res = await get_engine(hass).async_resolve(connection.user, refresh, msg["url_path"], language)
+    except StrategyError as err:
+        connection.send_error(msg["id"], err.code, str(err))
+        return
+    except Exception as err:  # noqa: BLE001 - Strategie-Code ist fremd; Fehler als Antwort statt Abbruch
+        _LOGGER.exception("Dashboard %s nicht auflösbar", msg["url_path"])
+        connection.send_error(msg["id"], "failed", str(err))
+        return
+    connection.send_result(msg["id"], res)

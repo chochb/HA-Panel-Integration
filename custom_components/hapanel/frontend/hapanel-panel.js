@@ -1384,7 +1384,7 @@ class HaPanelPanel extends HTMLElement {
 
   _lookCard(d) {
     return this._box(this._t("Dashboard"), null, [this._r(d, "dashboard"), this._r(d, "home_on_wake"), this._r(d, "theme"), this._r(d, "theme_mode")],
-      ["look-dash", [this._r(d, "header"), this._r(d, "zoom")]]);
+      ["look-dash", [this._r(d, "header"), this._r(d, "zoom"), this._prebuild(d)]]);
   }
 
   // ab 0.61.0b10: Live-Badges unter Funktionen
@@ -1515,6 +1515,15 @@ class HaPanelPanel extends HTMLElement {
       this._select(cur, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p === opts[0][0] ? "" : p }))));
   }
 
+  // ab 1.4.0b8: Anzahl vorgebauter Seiten (verlinkte Unteransichten werden im Leerlauf vorbereitet und öffnen sofort)
+  _prebuild(d) {
+    const v = d.settings?.prebuild_pages;
+    if (!v) return null;
+    const opts = v.options.map((o) => [o, o === "auto" ? this._t("Automatisch") : o]);
+    return this._row(this._t("Vorgeladene Seiten"), { help: this._t("Unteransichten, die im Leerlauf vorbereitet werden und dann sofort öffnen. Mehr Seiten brauchen mehr Speicher. Automatisch: nach Gerätespeicher 2, 4 oder 6.") },
+      this._select(String(v.value), opts, (o) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "prebuild_pages", value: o })));
+  }
+
   // Ansichten des Dashboards [Pfad, Titel, Unteransicht]; lädt beim ersten Aufruf nach (null = lädt, [] = keine)
   _viewsOf(d) {
     const views = this._views?.[d.target];
@@ -1552,20 +1561,25 @@ class HaPanelPanel extends HTMLElement {
         this._busy = null; this._render();
       } }, this._busy === d.id ? this._t("Läuft …") : armed ? (warn || this._t("Wirklich?")) : label);
     };
+    // ab 1.4.0: Stargate-Wechsel und Werkseinstellung (Shelly-RPC) nur auf Shelly Wall Displays
+    const shelly = d.is_shelly !== false;
     const remote = this._card(this._t("Fernwartung"), { sub: stargate ? this._t("Läuft mit Shelly Stargate") : this._t("Läuft mit HA Panel"),
-      help: this._t("Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit.") });
+      help: shelly ? this._t("Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit.") : null });
     const c = remote.content;
     const adb = this._r(d, "adb");
     if (adb) c.append(adb);
-    c.append(this._row(stargate ? this._t("Zu HA Panel wechseln") : this._t("Zu Shelly Stargate wechseln"),
+    if (shelly) c.append(this._row(stargate ? this._t("Zu HA Panel wechseln") : this._t("Zu Shelly Stargate wechseln"),
       { help: stargate ? this._t("HA Panel wieder als Startbildschirm, Shelly-Eintrag wird deaktiviert") : this._t("Shelly-App als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann") },
       act(stargate ? "hapanel" : "stargate", this._t("Umschalten"))));
     if (d.shelly) c.append(this._el("div", { class: "muted" }, this._t("Shelly-Integration: {0}", d.shelly)));
     const danger = this._card(this._t("Gefahrenzone"), { help: this._t("Nicht rückgängig zu machen. Zweimal antippen (Sicherheitsabfrage).") });
     danger.classList.add("danger");
     danger.content.append(
-      this._row(this._t("HA Panel deinstallieren"), { help: this._t("Entfernt die App vom Display und das Display aus HA Panel; Shelly Stargate wird Startbildschirm. Einstellungen (Thermostat, Sprachassistent, Funktionen, Anzeige) bleiben gesichert und kommen beim erneuten Einrichten zurück.") },
-        act("uninstall", this._t("Deinstallieren"), this._t("Wirklich deinstallieren?"))),
+      this._row(this._t("HA Panel deinstallieren"), { help: shelly
+        ? this._t("Entfernt die App vom Display und das Display aus HA Panel; Shelly Stargate wird Startbildschirm. Einstellungen (Thermostat, Sprachassistent, Funktionen, Anzeige) bleiben gesichert und kommen beim erneuten Einrichten zurück.")
+        : this._t("Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.") },
+        act("uninstall", this._t("Deinstallieren"), this._t("Wirklich deinstallieren?"))));
+    if (shelly) danger.content.append(
       this._row(this._t("Werkseinstellungen"), { help: this._t("Deinstalliert HA Panel und setzt das Display über Shelly zurück (WLAN, Einstellungen). Danach neu einrichten.") },
         act("factory_reset", this._t("Zurücksetzen"), this._t("Wirklich zurücksetzen?"))));
     if (this._msgApp) danger.content.append(this._el("div", { class: "err" }, this._msgApp));
@@ -2305,7 +2319,7 @@ class HaPanelPanel extends HTMLElement {
     if (this._dashes === undefined) {
       this._dashes = null;
       this._hass.callWS({ type: "lovelace/dashboards/list" })
-        .then((l) => { this._dashes = [["lovelace", this._t("Übersicht")], ...(l || []).filter((x) => x.url_path).map((x) => [x.url_path, x.title || x.url_path])]; this._render(); })
+        .then((l) => { this._dashes = [["home", this._t("Übersicht")], ["lovelace", "Dashboard (lovelace)"], ...(l || []).filter((x) => x.url_path).map((x) => [x.url_path, x.title || x.url_path])]; this._render(); })
         .catch(() => { this._dashes = []; this._render(); });
     }
     return this._dashes;
