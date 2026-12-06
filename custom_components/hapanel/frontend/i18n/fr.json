@@ -643,5 +643,6 @@
   "Entität umschalten": "Basculer l’entité",
   "Ansicht öffnen": "Ouvrir la vue",
   "Dashboard öffnen": "Ouvrir le tableau de bord",
-  "App: Bildschirm an/aus": "App : écran allumé/éteint"
+  "App: Bildschirm an/aus": "App : écran allumé/éteint",
+  "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Supprime l'application de l'écran et l'écran de HA Panel ; Android utilise ensuite à nouveau son propre écran d'accueil. Les réglages restent sauvegardés et reviennent lors d'une nouvelle configuration."
 }

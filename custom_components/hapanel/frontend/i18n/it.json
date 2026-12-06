@@ -643,5 +643,6 @@
   "Entität umschalten": "Commuta entità",
   "Ansicht öffnen": "Apri vista",
   "Dashboard öffnen": "Apri dashboard",
-  "App: Bildschirm an/aus": "App: schermo acceso/spento"
+  "App: Bildschirm an/aus": "App: schermo acceso/spento",
+  "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Rimuove l'app dal display e il display da HA Panel; Android usa poi di nuovo la propria schermata iniziale. Le impostazioni restano salvate e tornano quando lo configuri di nuovo."
 }

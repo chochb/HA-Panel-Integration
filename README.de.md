@@ -45,8 +45,9 @@ Die App selbst ist eine normale Android-App, **weitere Android-Wandpanels folgen
 | Shelly Wall Display **XL** | ✅ getestet, täglich im Einsatz | 11 | Relais, Licht- und Näherungssensor |
 | Shelly Wall Display **X1** | 🟡 kompatibel, noch nicht getestet | – | voraussichtlich wie X2 |
 | Shelly Wall Display **X1i** | 🟡 kompatibel, noch nicht getestet | – | voraussichtlich wie X2i |
-| Sonoff **NSPanel Pro** | 🔜 kommt bald | – | – |
-| Weitere Android-Wandpanels | 🔜 geplant | – | – |
+| Sonoff **NSPanel Pro** (86, Gen1) | 🧪 experimentell – [Tester gesucht](https://github.com/chochb/HA-Panel/issues/15) | 8.1 | Relais, Licht- und Näherungssensor ([Details](docs/wiki/NSPanel-Pro.md)) |
+| Android-Tablets, z. B. **Teclast T65** | ✅ laut Nutzern funktionsfähig | ab 7.0 | Akkustand und Lade-Sensor (nur bei Geräten mit Akku) |
+| Weitere Android-Wandpanels | 🟡 sollte laufen – bitte melden | ab 7.0 | – |
 
 > **Du hast ein X1 oder X1i? Hilf mit!** Installiere HA Panel, nutze es ein paar Tage und erzähl uns, wie es
 > lief – was geht, was nicht, gern mit Screenshot. Lege dazu ein
@@ -374,6 +375,10 @@ Seitenleiste **HA Panel** › Display › **Erweitert**:
   macht es rückgängig.
 - **HA Panel deinstallieren:** entfernt App und Display; Einstellungen bleiben für später gesichert.
 - **Werkseinstellungen:** deinstallieren, dann Display über Shelly zurücksetzen (WLAN und Einstellungen weg).
+
+Wechsel zu Stargate und Werkseinstellungen gibt es nur auf Shelly Wall Displays. Auf Android-Tablets und dem NSPanel
+Pro sind sie ausgeblendet; Deinstallieren entfernt dort nur die App, Android nutzt wieder seinen eigenen
+Startbildschirm.
 
 ## Fehlersuche
 
