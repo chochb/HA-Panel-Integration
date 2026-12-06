@@ -536,3 +536,11 @@ def test_auto_dashboard_ignores_ha_internal_links():
         {"type": "button", "tap_action": {"action": "fire-dom-event", "home_panel": {}}}]}]}
     base = analyze_de(cfg, "home", caps, auto=True)["summary"]["findings"]   # Ansichtstyp der Test-Fähigkeiten bleibt
     assert analyze_de(cfg, "home", caps)["summary"]["findings"] == base + 2
+
+
+def test_panel_view_with_one_card_is_clean():
+    """ab 2.1.1: Panel-Ansicht mit einer Karte sieht auf dem Display gleich aus (HA zeigt nur die erste Karte)."""
+    one = {"views": [{"path": "p", "type": "panel", "cards": [{"type": "markdown", "content": "x"}]}]}
+    two = {"views": [{"path": "p", "type": "panel", "cards": [{"type": "markdown", "content": "x"}, {"type": "markdown", "content": "y"}]}]}
+    assert "Ansichtstyp" not in json.dumps(analyze_de(one, "db"), ensure_ascii=False)
+    assert "Ansichtstyp" in json.dumps(analyze_de(two, "db"), ensure_ascii=False)
