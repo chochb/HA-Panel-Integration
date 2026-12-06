@@ -28,7 +28,42 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
                                                                      BtProxySwitch(hub, dev_id)]
                                        + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES]
                                        + ([SaverSwitch(hub, dev_id)] if saver_enabled(hub, dev_id) else [])
-                                       + [Relay(hub, dev_id, i) for i in range(hw_relays(hub, dev_id))])
+                                       + [Relay(hub, dev_id, i) for i in range(hw_relays(hub, dev_id))]
+                                       + [CameraMotion(hub, dev_id)])
+
+
+class CameraMotion(HwEntity, SwitchEntity):
+    """Camera as motion sensor on/off (ab 2.1.0, App 2.37b1). Opt-in: off until switched on; only with a camera."""
+
+    _function = "camera"
+    _attr_icon = "mdi:cctv"
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "camera_motion")
+
+    @property
+    def available(self) -> bool:
+        return self.dev_id in self.hub.online and "cam_on" in self._hw
+
+    @property
+    def is_on(self) -> bool | None:
+        v = self._hw.get("cam_on")
+        return None if v is None else bool(v)
+
+    async def _set(self, on: bool) -> None:
+        try:
+            await self.hub.async_request(self.dev_id, {"type": "set_camera", "enabled": on}, timeout=10)
+        except (DeviceError, TimeoutError) as err:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="device_offline") from err
+        self.hub.hw.setdefault(self.dev_id, {})["cam_on"] = on
+        self.async_write_ha_state()
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._set(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._set(False)
 
 
 class Relay(HwEntity, SwitchEntity):

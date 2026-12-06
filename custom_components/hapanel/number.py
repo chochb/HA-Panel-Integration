@@ -21,6 +21,7 @@ def _entities(hub, dev_id: str) -> list:
     # ab 1.1.0: threshold of a reflectance proximity sensor (NSPanel Pro)
     if (hub.devices.get(dev_id) or {}).get("model") in REFLECTANCE_MODELS:
         ents.append(ProximityThreshold(hub, dev_id))
+    ents.append(MotionSensitivity(hub, dev_id))  # ab 2.1.0: only created with a camera (function „camera“)
     return ents
 
 
@@ -87,6 +88,37 @@ class ProximityThreshold(HwEntity, NumberEntity):
         except (DeviceError, TimeoutError) as err:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="device_offline") from err
         self.hub.hw.setdefault(self.dev_id, {})["proximity_delta"] = int(value)
+        self.async_write_ha_state()
+
+
+class MotionSensitivity(HwEntity, NumberEntity):
+    """Sensitivity of the camera motion detection, 1–100 (ab 2.1.0, App 2.37b1)."""
+
+    _function = "camera"
+    _attr_icon = "mdi:tune-vertical"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_native_min_value = 1
+    _attr_native_max_value = 100
+    _attr_native_step = 1
+    _attr_mode = NumberMode.SLIDER
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "motion_sensitivity")
+
+    @property
+    def available(self) -> bool:
+        return self.dev_id in self.hub.online and "motion_sensitivity" in self._hw
+
+    @property
+    def native_value(self) -> float | None:
+        return self._hw.get("motion_sensitivity")
+
+    async def async_set_native_value(self, value: float) -> None:
+        try:
+            await self.hub.async_request(self.dev_id, {"type": "set_camera", "sensitivity": int(value)}, timeout=10)
+        except (DeviceError, TimeoutError) as err:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="device_offline") from err
+        self.hub.hw.setdefault(self.dev_id, {})["motion_sensitivity"] = int(value)
         self.async_write_ha_state()
 
 
