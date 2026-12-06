@@ -162,7 +162,7 @@ START_RIGHTS: tuple[str, ...] = (
 )
 
 
-# ab 1.1.0: Sonoff NSPanel Pro 86 (board name px30_evb, App 2.32 profile „NSPanelPro“). The backlight node is root-only,
+# ab 1.1.0: Sonoff NSPanel Pro 86 and 120 Gen1 (both board name px30_evb, App 2.32 profile „NSPanelPro“). The backlight node is root-only,
 # so the app controls brightness and off via system settings (WRITE_SETTINGS); automatic brightness of Android off.
 # NSPanel Pro Tools (third-party app, if installed) also controls screen and proximity and would fight HA Panel:
 # disabled, not removed (re-enable: pm enable com.seaky.nspanelpro.tools).

@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.2.0b1 (beta)
+
+- Sonoff NSPanel Pro (app 2.40b1, HA-Panel#15): device names „Sonoff NSPanel Pro 86“ and new „Sonoff NSPanel Pro 120“
+  (Gen1, both without relays: the relay switches of earlier betas disappear), proximity threshold also on the 120.
+  NSPanel Pro 86 Gen2 runs as a generic display until a hardware report gives its relays.
+
 ## 2.1.3 (2026-12-06)
 
 Stable release of 2.1.3b1.
