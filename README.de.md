@@ -6,7 +6,7 @@
 ![Lizenz](https://img.shields.io/badge/Lizenz-MIT-blue)
 
 **Dein Home-Assistant-Dashboard, nativ auf deinem Wanddisplay.**
-Gebaut für Shelly Wall Displays – weitere Android-Wandpanels folgen.
+Gebaut für Shelly Wall Displays – läuft auch auf Android-Tablets.
 
 [English](README.md) · [Wiki](docs/wiki/Home.md) · [Android-App](https://github.com/chochb/HA-Panel)
 
@@ -36,7 +36,7 @@ in [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 ## Unterstützte Geräte
 
 HA Panel ist **für Shelly Wall Displays gebaut** und nutzt deren Hardware (Relais, Sensoren, Tasten) direkt.
-Die App selbst ist eine normale Android-App, **weitere Android-Wandpanels folgen**.
+Die App selbst ist eine normale Android-App und läuft **auch auf Android-Tablets** (Hardware dort: Akku-Sensor).
 
 | Gerät | Stand | Android | Genutzte Hardware |
 |---|---|---|---|
