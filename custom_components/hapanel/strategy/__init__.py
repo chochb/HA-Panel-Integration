@@ -34,6 +34,7 @@ HERE = os.path.dirname(__file__)
 TIMEOUT = 60.0
 MAX_ATTEMPTS = 400
 REFRESH_SECONDS = 15 * 60
+PANEL_VIEWS = ("light", "climate", "security", "maintenance")   # panels made of one view strategy (HA 2026.12)
 LIVE_DEBOUNCE = 0.5      # s after a watched state change before live cards render again
 LIVE_MIN_GAP = 1.0       # s between two live renders of one dashboard
 LIVE_TICK_SECONDS = 60   # live cards also say "since 5 min." and follow the time of day
@@ -475,6 +476,11 @@ class StrategyEngine:
     # -- internals
 
     async def _raw(self, bridge: _Bridge, url_path: str) -> dict[str, Any]:
+        # the panels the Overview links to (/light, /climate …): one view of the panel's own strategy, like the frontend
+        if url_path in PANEL_VIEWS:
+            return {"views": [{"strategy": {"type": url_path}}]}
+        if url_path == "energy":
+            return {"strategy": {"type": "energy"}}
         if url_path == "home":
             try:
                 sysdata = (await bridge.call({"type": "frontend/get_system_data", "key": "home"})) or {}
@@ -530,6 +536,11 @@ class StrategyEngine:
         config = await self.hass.async_add_executor_job(self._run, raw, data, scripts, ws_sync, stype, kept.append)
         if kept:
             self._keep_ctx(key, kept[0])
+        if url_path in PANEL_VIEWS and isinstance(config, dict) and config.get("views"):
+            view = config["views"][0]
+            view.setdefault("path", url_path)
+            view.setdefault("title", self._tr.get(language, {}).get(f"panel.{url_path}") or url_path.capitalize())
+            view["subview"] = True   # a page with a back arrow, like the panel
         ms = int((time.monotonic() - t0) * 1000)
         _LOGGER.debug("Strategy %s for %s resolved in %d ms", stype, url_path, ms)
         return {"config": config, "strategy": stype, "ms": ms}
