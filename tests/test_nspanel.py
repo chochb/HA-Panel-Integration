@@ -26,6 +26,8 @@ def test_device_names() -> None:
     assert device_label("NSPanelPro") == "Sonoff NSPanel Pro"
     assert model_name("NSPanelPro") == "NSPanel Pro"
     assert device_label("Tablet") == "Tablet"
+    assert device_label("Cally") == "Shelly Wall Display X1i"
+    assert model_name("Dayna") == "Wall Display X1"
 
 
 class _FakeAdb:

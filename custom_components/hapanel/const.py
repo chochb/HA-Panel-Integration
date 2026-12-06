@@ -27,6 +27,8 @@ DATA_CHECKER = f"{DOMAIN}_checker"
 
 # ab 0.50.1: Android meldet als Modell die Codenamen der Shelly-Displays; im Geräteregister lesbar anzeigen
 MODEL_NAMES = {"Pegasus": "Wall Display X2", "Jenna": "Wall Display X2i", "Blake": "Wall Display XL",
+               # ab 2.1.3: Wall Display X1i (SAWD-6A1…) and X1 (SAWD-6A0…), GitHub #16
+               "Cally": "Wall Display X1i", "Dayna": "Wall Display X1",
                # ab 1.1.0: device profile of the app (2.32) for the Sonoff NSPanel Pro 86 (board name px30_evb)
                "NSPanelPro": "NSPanel Pro"}
 # Manufacturer per model (ab 1.1.0); not listed = Shelly

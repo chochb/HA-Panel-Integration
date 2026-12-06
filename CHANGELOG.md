@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.1.3b1 (beta)
+
+- Device names: Wall Display X1i (Cally) and X1 (Dayna) now show their Shelly names in Home Assistant instead of the
+  Android code name (GitHub #16). Found with the new emulator test environment.
+
 ## 2.1.2 (2026-12-06)
 
 Stable release of 2.1.2b1 (app 2.38 recommended).
