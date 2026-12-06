@@ -141,6 +141,10 @@ START_RIGHTS: tuple[str, ...] = (
     # stehen, startete die App nach einem Neustart nicht und Stargate blieb vorn (X2i 29.11.2026)
     f"am broadcast -n {PANEL_PACKAGE}/.AutostartReceiver -a io.github.chochb.hapanel.STARGATE --ez on false",
     f"appops set {PANEL_PACKAGE} SYSTEM_ALERT_WINDOW allow",
+    # ab 2.0.1 (#15): Shelly Stargate (device owner, can't be stopped on Android 11 X1/X1i) draws its back arrow and
+    # logo over every app. Take away its overlay permission; it keeps running in the background. Reset to default when
+    # switching back to Stargate or uninstalling. No Stargate (tablets): command fails and is skipped.
+    f"appops set {STARGATE_PACKAGE} SYSTEM_ALERT_WINDOW ignore",
     # ab 0.32.0 (HP-047): App darf adb schalten (Settings.Global adb_enabled); App ab 1.54 fordert das Recht an
     f"pm grant {PANEL_PACKAGE} android.permission.WRITE_SECURE_SETTINGS",
     # ab 0.45.0 (HP-083): BLE-Suche (Standort) für das Thermostat

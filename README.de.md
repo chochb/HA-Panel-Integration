@@ -45,8 +45,8 @@ Die App selbst ist eine normale Android-App und läuft **auch auf Android-Tablet
 | Shelly Wall Display **X2** | ✅ getestet, täglich im Einsatz | 8.1 (32 Bit) | Relais, Temperatur-, Feuchte-, Licht- und Näherungssensor |
 | Shelly Wall Display **X2i** | ✅ getestet, täglich im Einsatz | 11 | Relais (keine Ein/Aus-Taste) |
 | Shelly Wall Display **XL** | ✅ getestet, täglich im Einsatz | 11 | Relais, Licht- und Näherungssensor |
-| Shelly Wall Display **X1** | 🟡 kompatibel, noch nicht getestet | – | voraussichtlich wie X2 |
-| Shelly Wall Display **X1i** | 🟡 kompatibel, noch nicht getestet | – | voraussichtlich wie X2i |
+| Shelly Wall Display **X1** | 🟡 erste Nutzer-Rückmeldung ([#15](https://github.com/chochb/HA-Panel-Integration/issues/15)), läuft | – | voraussichtlich wie X2 |
+| Shelly Wall Display **X1i** | ✅ Nutzer-Rückmeldung ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)) | 11 | Relais, Licht- und Näherungssensor (nur Touch, keine Tasten) |
 | Sonoff **NSPanel Pro** (86, Gen1) | 🧪 experimentell – [Tester gesucht](https://github.com/chochb/HA-Panel/issues/15) | 8.1 | Relais, Licht- und Näherungssensor ([Details](docs/wiki/NSPanel-Pro.md)) |
 | Android-Tablets, z. B. **Teclast T65** | ✅ laut Nutzern funktionsfähig | ab 7.0 | Akkustand und Lade-Sensor (nur bei Geräten mit Akku) |
 | Weitere Android-Wandpanels | 🟡 sollte laufen – bitte melden | ab 7.0 | – |

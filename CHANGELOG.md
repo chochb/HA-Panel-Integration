@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.0.1 (2026-12-06)
+
+Stable release of 2.0.1b1 (app 2.36 recommended for the X1i).
+
+## 2.0.1b1 (beta)
+
+- Shelly Wall Display X1 / X1i (Android 11): the Shelly navigation (back arrow and logo) no longer stays on top of
+  HA Panel. Installing or updating the app takes away Stargate's permission to draw over other apps; switching back to
+  Stargate or uninstalling restores it (#15, cause and fix found by @deichy).
+
 ## 2.0.0 (2026-12-06)
 
 Stable release of 1.4.0b1–1.4.0rc1 (needs app 2.35). The version jumps to 2.0 for the size of the change:
