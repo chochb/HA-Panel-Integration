@@ -22,7 +22,8 @@ XL installieren, ist dort aber ziemlich träge.) Dieses Repository enthält die
 Home-Assistant-Integration (`hapanel`), die die App installiert, einrichtet und verbindet; die App selbst liegt
 in [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 
-> **Stand: 1.0 – stabil auf Shelly Wall Displays.** HA Panel läuft täglich auf vier Displays (X2, X2i, XL)
+> **Stand: 2.0 – stabil auf Shelly Wall Displays.** Neu in 2.0: [automatische Dashboards](#automatische-dashboards)
+> (HA-Übersicht, simon42, Grafit und andere Strategie-Dashboards). HA Panel läuft täglich auf vier Displays (X2, X2i, XL)
 > und ist für diese Geräte kein Pre-Release mehr. Neue Funktionen kommen weiterhin zuerst im optionalen
 > [Beta-Kanal](#beta-versionen-optional). Der Weg zurück zur Shelly-App ist jederzeit möglich, siehe
 > [Zurück zur Shelly-App](#-zurück-zur-shelly-app).
@@ -137,10 +138,23 @@ Entitäten zurück. adb dient nur zum Installieren und Aktualisieren und ist son
 ### Automatische Dashboards
 
 Die **Übersicht** von Home Assistant, Bereiche, Karte und Community-Dashboards wie **simon42** oder **Grafit** bestehen
-nur aus einer Strategie, die die Ansichten erst beim Öffnen erzeugt. Ab Integration 1.4.0 führt die Integration den
-Original-Code der Strategie selbst aus (ohne Browser) und schickt die fertigen Ansichten ans Display; bei Änderungen an
-Geräten, Bereichen oder Dashboards wird im Hintergrund neu berechnet. Kompatibilitätsliste:
-[Automatische Dashboards](docs/wiki/Automatic-Dashboards.md).
+nur aus einer Strategie, die die Ansichten erst beim Öffnen erzeugt. Ab Integration 2.0 führt die Integration den
+Original-Code der Strategie selbst aus (eingebettetes V8, ohne Browser) und schickt die fertigen Ansichten ans Display;
+bei Änderungen an Geräten, Bereichen oder Dashboards wird im Hintergrund neu berechnet, gesendet wird nur bei echten
+Änderungen.
+
+- Die **Übersicht** ist als Dashboard eines Displays wählbar. Ihre Bereichs-Kacheln öffnen die Bereichsseiten, die
+  Zusammenfassungen die HA-Seiten *Beleuchtung*, *Raumklima*, *Sicherheit*, *Wartung* und *Energie* – das Display
+  zeigt sie vorübergehend und kehrt mit dem Zurück-Pfeil oder per Wischen zum eigenen Dashboard zurück.
+- **simon42** und **Grafit**: Ihre eigenen Karten (Zusammenfassungen, Licht- und Rollladengruppen, Grafit-Räume,
+  Medien- und Tastenraster) zeichnet die App nativ, mit Live-Werten.
+- **Automatische Abschnitte:** Normale Dashboards mit Ansichts- oder Abschnitts-Strategie werden ebenfalls aufgelöst.
+- **Schnelle Unterseiten:** In jeder Unterseite geht Wischen nach rechts zurück. Verlinkte Unterseiten baut das
+  Display im Leerlauf vor, sie öffnen sofort; wie viele, ist je Display einstellbar (*Dashboard › Erweitert ›
+  Vorgeladene Seiten*, automatisch oder 0–16; bei knappem App-Speicher hört die App früher auf).
+- Läuft auch unter Home Assistant OS (die Integration lädt beim ersten Mal eine passende V8-Engine).
+
+Kompatibilitätsliste: [Automatische Dashboards](docs/wiki/Automatic-Dashboards.md).
 
 ### <img src="docs/images/icons/cards.svg" width="28" align="top" alt=""> Beliebte Custom Cards
 
@@ -164,6 +178,8 @@ Stattdessen native Unterstützung für eine Karte: [Contributing cards](docs/wik
 Jedes zugewiesene Dashboard wird gegen das geprüft, was die App zeichnen kann: beim Start, nach jeder Änderung
 am Dashboard und wenn sich eine neue App-Version meldet. Nicht unterstützte Karten oder Optionen erscheinen unter
 **Einstellungen › Reparaturen**; dort lassen sie sich durch eine Kachel ersetzen, entfernen oder ignorieren.
+Automatische Dashboards werden ebenfalls geprüft, lassen sich aber nicht bearbeiten – ihre Befunde stehen nur in der
+Seitenleiste, nicht als Reparatur.
 
 ### <img src="docs/images/icons/device.svg" width="28" align="top" alt=""> Das Display als Home-Assistant-Gerät
 

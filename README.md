@@ -2,7 +2,7 @@
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/chochb)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-41BDF5?logo=homeassistant)
-![Version](https://img.shields.io/badge/version-1.0-brightgreen)
+![Version](https://img.shields.io/badge/version-2.0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 **Your Home Assistant dashboard, native on your wall display.**
@@ -22,7 +22,8 @@ X2i and XL but is quite sluggish there.) This repository holds the Home Assistan
 installs, configures and connects the app; the app itself lives in
 [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 
-> **Status: 1.0 – stable on Shelly Wall Displays.** HA Panel runs every day on four displays (X2, X2i, XL)
+> **Status: 2.0 – stable on Shelly Wall Displays.** New in 2.0: [automatic dashboards](#automatic-dashboards)
+> (the HA Overview, simon42, Grafit and other strategy dashboards). HA Panel runs every day on four displays (X2, X2i, XL)
 > and is no longer a pre-release for these devices. New features still arrive on the optional
 > [beta channel](#beta-versions-optional) first. You can always switch back to the Shelly app – see
 > [Back to the Shelly app](#-back-to-the-shelly-app).
@@ -134,10 +135,22 @@ only to install and update the app and is switched off the rest of the time.
 ### Automatic dashboards
 
 The Home Assistant **Overview**, Areas, Map and community dashboards such as **simon42** or **Grafit** consist only of
-a strategy that builds the views when the dashboard opens. From integration 1.4.0 the integration runs the strategy's
-original code itself (no browser) and sends the finished views to the display; it computes them again in the
-background when devices, areas or dashboards change. Compatibility list:
-[Automatic dashboards](docs/wiki/Automatic-Dashboards.md).
+a strategy that builds the views when the dashboard opens. From integration 2.0 the integration runs the strategy's
+original code itself (embedded V8, no browser) and sends the finished views to the display; it computes them again in
+the background when devices, areas or dashboards change, and only pushes real changes.
+
+- **Overview** can be chosen as the dashboard of a display. Its area tiles open the area pages, the summary tiles
+  open the HA pages *Lights*, *Climate*, *Security*, *Maintenance* and *Energy* – the display shows them temporarily
+  and returns to your dashboard with the back arrow or a swipe.
+- **simon42** and **Grafit**: their own cards (summaries, light and cover groups, Grafit rooms, media and key grids)
+  are drawn natively, with live values.
+- **Automatic sections:** normal dashboards with a view or section strategy are expanded too.
+- **Fast sub pages:** swipe right in any sub page to go back. Sub pages the current view links to are built ahead
+  while the display is idle and open instantly; how many is set per display (*Dashboard › Advanced › Preloaded
+  pages*, automatic or 0–16; the app stops early when its memory gets tight).
+- Runs on Home Assistant OS too (the integration fetches a matching V8 engine on first use).
+
+Compatibility list: [Automatic dashboards](docs/wiki/Automatic-Dashboards.md).
 
 ### <img src="docs/images/icons/cards.svg" width="28" align="top" alt=""> Popular custom cards
 
@@ -160,7 +173,8 @@ Native support for a card instead: [Contributing cards](docs/wiki/Contributing-C
 
 Every dashboard assigned to a display is checked against what the app can draw – at start, after every
 dashboard change and when a new app version signs in. Unsupported cards or options show up under
-**Settings › Repairs**, where you can replace a card by a tile, remove it or ignore the finding.
+**Settings › Repairs**, where you can replace a card by a tile, remove it or ignore the finding. Automatic dashboards
+are checked as well, but cannot be edited – their findings only appear in the sidebar, not as repairs.
 
 ### <img src="docs/images/icons/device.svg" width="28" align="top" alt=""> The display as a Home Assistant device
 

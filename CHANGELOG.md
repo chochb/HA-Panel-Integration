@@ -2,6 +2,24 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.0.0 (2026-12-06)
+
+Stable release of 1.4.0b1–1.4.0rc1 (needs app 2.35). The version jumps to 2.0 for the size of the change:
+- **Automatic dashboards:** the HA Overview, Areas, Map, simon42, Grafit and other strategy dashboards. The
+  integration runs the strategy's own code in an embedded V8 (`mini-racer`; on Home Assistant OS a matching build is
+  fetched once) and sends the finished views to the displays; recomputed in the background on registry changes, pushed
+  only on real changes. View and section strategies inside normal dashboards are expanded too.
+- *Overview* can be chosen as the dashboard of a display; its summary tiles open the HA pages Lights, Climate,
+  Security, Maintenance and Energy.
+- simon42 and Grafit custom cards are handed to the app as data (entities, tiles, headings, HTML regions) and drawn
+  natively, with live updates.
+- Sidebar: *Preloaded pages* per display (Dashboard › Advanced; automatic or 0–16).
+- Dashboard check: automatic dashboards raise no repairs (they cannot be edited); links to HA settings pages, relative
+  links, HA pages and HA-internal buttons are judged correctly.
+- Switch to Shelly Stargate and Factory reset only on Shelly Wall Displays (hidden and refused on Android tablets and
+  the NSPanel Pro); uninstall there just removes the app.
+- Docs: automatic dashboards with compatibility list; device table with Android tablets.
+
 ## 1.4.0rc1 (beta)
 
 - Check of automatic dashboards: links to HA settings pages (e.g. device pages, automations) and HA-internal buttons
@@ -83,6 +101,14 @@ Automatic dashboards (needs app 2.35b1):
   texts from simon42's own code, the app draws them natively.
 - *Overview* can be chosen as the dashboard of a display.
 - New requirement: `mini-racer` (embedded V8).
+
+## 1.3.0 (2026-12-05)
+
+Stable release of 1.3.0b1 (needs app 2.34):
+- Buttons and gestures freely assignable per display: open a view, open another dashboard temporarily (back on
+  start page, screensaver or wake), toggle an entity, app functions, scripts; the event to HA is always sent too.
+- Hardware buttons (Blake/Cally), the power button (short press = screen on/off) and the Shelly input (`input_1`)
+  can be assigned in the sidebar.
 
 ## 1.2.0 (2026-12-05)
 
