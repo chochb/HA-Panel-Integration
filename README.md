@@ -45,8 +45,9 @@ The app itself is a normal Android app, so **more Android wall panels will follo
 | Shelly Wall Display **XL** | ✅ tested, in daily use | 11 | relays, light and proximity sensor |
 | Shelly Wall Display **X1** | 🟡 compatible, not tested yet | – | expected like the X2 |
 | Shelly Wall Display **X1i** | 🟡 compatible, not tested yet | – | expected like the X2i |
-| Sonoff **NSPanel Pro** | 🔜 coming soon | – | – |
-| Other Android wall panels | 🔜 planned | – | – |
+| Sonoff **NSPanel Pro** (86, Gen1) | 🧪 experimental – [testers wanted](https://github.com/chochb/HA-Panel/issues/15) | 8.1 | relays, light and proximity sensor ([details](docs/wiki/NSPanel-Pro.md)) |
+| Android tablets, e.g. **Teclast T65** | ✅ reported working by users | 7.0 or newer | battery level and charging sensor (only on devices with a battery) |
+| Other Android wall panels | 🟡 should work – please report | 7.0 or newer | – |
 
 > **Own an X1 or X1i? Please help!** Install HA Panel, try it for a few days and tell us how it went – what
 > works, what doesn't, with a screenshot if possible. Open an
@@ -365,6 +366,9 @@ Sidebar **HA Panel** › display › **Advanced**:
   idle, the Shelly entry is enabled and entity IDs go back to Shelly. **Switch to HA Panel** reverses it.
 - **Uninstall HA Panel:** removes the app and the display; settings are kept for a later reinstall.
 - **Factory reset:** uninstall, then reset the display through Shelly (Wi-Fi and settings are lost).
+
+Switching to Stargate and the factory reset exist only on Shelly Wall Displays. On Android tablets and the NSPanel
+Pro they are hidden; uninstalling just removes the app and Android uses its own home screen again.
 
 ## Troubleshooting
 

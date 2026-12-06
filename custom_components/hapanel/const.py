@@ -34,6 +34,18 @@ MODEL_VENDORS = {"NSPanelPro": "Sonoff"}
 # Models whose proximity sensor reports reflectance (threshold adjustable, ab 1.1.0)
 REFLECTANCE_MODELS = frozenset({"NSPanelPro"})
 
+# ab 1.3.1: Android codenames/SKUs of the Shelly Wall Displays (as in the app's device profiles). Only these have the
+# Shelly app Stargate and the Shelly RPC: switching to Stargate and the factory reset are hidden on other devices
+# (Android tablets, NSPanel Pro)
+SHELLY_MODELS = frozenset({"Stargate", "Atlantis", "Pegasus", "Blake", "Maverick", "Jenna", "Cally", "Dayna"})
+
+
+def is_shelly(dev: dict | None) -> bool:
+    """Shelly Wall Display (Stargate available)? By model, or if the display already runs with Stargate."""
+    dev = dev or {}
+    model = str(dev.get("model") or "").strip()
+    return model in SHELLY_MODELS or model.upper().startswith("SAWD-") or dev.get("app") == "stargate"
+
 
 def model_name(model: str | None) -> str | None:
     """Lesbarer Modellname (Codename → Shelly-Bezeichnung), sonst unverändert."""

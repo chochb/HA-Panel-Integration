@@ -3,6 +3,10 @@
 Sidebar **HA Panel** › display › **System** (cards *Remote maintenance* and *Danger zone*). Exactly one app is the home screen at
 any time; HA Panel and the Shelly app (Stargate) never run side by side.
 
+> Only on Shelly Wall Displays. On Android tablets and the Sonoff NSPanel Pro there is no Stargate: *Switch to
+> Shelly Stargate* and *Factory reset* are hidden, and *Uninstall* just removes the app (Android uses its own home
+> screen again).
+
 ## Switch to Shelly Stargate
 
 - Stargate becomes the home screen. HA Panel **stays installed** and idles (starts nothing, keeps adb on so you

@@ -22,7 +22,7 @@ from homeassistant.helpers import device_registry as dr, entity_registry as er, 
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from . import installer, migrate
-from .const import DOMAIN
+from .const import DOMAIN, is_shelly
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -123,6 +123,8 @@ def _issue(hass: HomeAssistant, dev_id: str, title: str) -> None:
 
 async def async_to_stargate(hass: HomeAssistant, dev_id: str) -> None:
     hub, dev, host, title = _ctx(hass, dev_id)
+    if not is_shelly(dev):
+        raise HomeAssistantError("Switching to Shelly Stargate is only available on Shelly Wall Displays")
     async with installer.adb_open(hass, dev_id, host):
         await _shell(hass, host, title, [
             "settings put global adb_enabled 1",
@@ -165,8 +167,8 @@ async def async_to_hapanel(hass: HomeAssistant, dev_id: str) -> None:
 
 async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
     hub, dev, host, title = _ctx(hass, dev_id)
-    async with installer.adb_open(hass, dev_id, host):
-        await _shell(hass, host, title, [
+    if is_shelly(dev):
+        cmds = [
             "settings put global adb_enabled 1",
             f"pm enable {STARGATE}",
             f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
@@ -174,7 +176,12 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
             f"am force-stop {PANEL}",
             f"pm uninstall {PANEL}",
             f"am start -n {STARGATE_HOME}",
-        ])
+        ]
+    else:
+        # ab 1.3.1: no Stargate on Android tablets/NSPanel Pro – Android picks its own launcher again after uninstall
+        cmds = [f"am force-stop {PANEL}", f"pm uninstall {PANEL}"]
+    async with installer.adb_open(hass, dev_id, host):
+        await _shell(hass, host, title, cmds)
     ch = await installer.async_channel(hass, host, title)
     if PANEL in (await ch.async_shell(f"pm list packages {PANEL}") or ""):
         raise HomeAssistantError(f"HA Panel ist auf {title} noch installiert (pm uninstall fehlgeschlagen)")
@@ -213,7 +220,9 @@ async def async_forget(hass: HomeAssistant, dev_id: str, remove_device: bool = T
 
 async def async_factory_reset(hass: HomeAssistant, dev_id: str) -> None:
     """Deinstallieren, dann Werkseinstellung über die Shelly-RPC von Stargate (wartet bis 90 s auf Stargate)."""
-    _, _, host, _ = _ctx(hass, dev_id)
+    _, dev, host, _ = _ctx(hass, dev_id)
+    if not is_shelly(dev):
+        raise HomeAssistantError("Factory reset is only available on Shelly Wall Displays")
     await async_uninstall(hass, dev_id)
     session = async_get_clientsession(hass)
     last: Exception | None = None

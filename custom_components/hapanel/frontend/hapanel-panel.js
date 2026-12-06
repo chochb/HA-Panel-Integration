@@ -1552,20 +1552,25 @@ class HaPanelPanel extends HTMLElement {
         this._busy = null; this._render();
       } }, this._busy === d.id ? this._t("Läuft …") : armed ? (warn || this._t("Wirklich?")) : label);
     };
+    // ab 1.3.1: Stargate-Wechsel und Werkseinstellung (Shelly-RPC) nur auf Shelly Wall Displays
+    const shelly = d.is_shelly !== false;
     const remote = this._card(this._t("Fernwartung"), { sub: stargate ? this._t("Läuft mit Shelly Stargate") : this._t("Läuft mit HA Panel"),
-      help: this._t("Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit.") });
+      help: shelly ? this._t("Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit.") : null });
     const c = remote.content;
     const adb = this._r(d, "adb");
     if (adb) c.append(adb);
-    c.append(this._row(stargate ? this._t("Zu HA Panel wechseln") : this._t("Zu Shelly Stargate wechseln"),
+    if (shelly) c.append(this._row(stargate ? this._t("Zu HA Panel wechseln") : this._t("Zu Shelly Stargate wechseln"),
       { help: stargate ? this._t("HA Panel wieder als Startbildschirm, Shelly-Eintrag wird deaktiviert") : this._t("Shelly-App als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann") },
       act(stargate ? "hapanel" : "stargate", this._t("Umschalten"))));
     if (d.shelly) c.append(this._el("div", { class: "muted" }, this._t("Shelly-Integration: {0}", d.shelly)));
     const danger = this._card(this._t("Gefahrenzone"), { help: this._t("Nicht rückgängig zu machen. Zweimal antippen (Sicherheitsabfrage).") });
     danger.classList.add("danger");
     danger.content.append(
-      this._row(this._t("HA Panel deinstallieren"), { help: this._t("Entfernt die App vom Display und das Display aus HA Panel; Shelly Stargate wird Startbildschirm. Einstellungen (Thermostat, Sprachassistent, Funktionen, Anzeige) bleiben gesichert und kommen beim erneuten Einrichten zurück.") },
-        act("uninstall", this._t("Deinstallieren"), this._t("Wirklich deinstallieren?"))),
+      this._row(this._t("HA Panel deinstallieren"), { help: shelly
+        ? this._t("Entfernt die App vom Display und das Display aus HA Panel; Shelly Stargate wird Startbildschirm. Einstellungen (Thermostat, Sprachassistent, Funktionen, Anzeige) bleiben gesichert und kommen beim erneuten Einrichten zurück.")
+        : this._t("Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.") },
+        act("uninstall", this._t("Deinstallieren"), this._t("Wirklich deinstallieren?"))));
+    if (shelly) danger.content.append(
       this._row(this._t("Werkseinstellungen"), { help: this._t("Deinstalliert HA Panel und setzt das Display über Shelly zurück (WLAN, Einstellungen). Danach neu einrichten.") },
         act("factory_reset", this._t("Zurücksetzen"), this._t("Wirklich zurücksetzen?"))));
     if (this._msgApp) danger.content.append(this._el("div", { class: "err" }, this._msgApp));

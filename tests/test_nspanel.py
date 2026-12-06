@@ -50,3 +50,15 @@ async def test_install_rights_per_profile() -> None:
     await installer._async_start_rights(shelly)
     assert not any("screen_brightness_mode" in c for c in shelly.cmds)
     assert not any("nspanelpro" in c for c in shelly.cmds)
+
+
+def test_is_shelly() -> None:
+    """ab 1.3.1: Stargate switch and factory reset only on Shelly Wall Displays."""
+    from custom_components.hapanel.const import is_shelly
+
+    for model in ("Pegasus", "Jenna", "Blake", "Atlantis", "SAWD-0A1XX10EU1"):
+        assert is_shelly({"model": model})
+    for model in ("NSPanelPro", "T65", "", None):
+        assert not is_shelly({"model": model})
+    assert is_shelly({"model": "T65", "app": "stargate"})
+    assert not is_shelly(None)

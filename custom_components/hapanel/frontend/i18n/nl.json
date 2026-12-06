@@ -643,5 +643,6 @@
   "Entität umschalten": "Entiteit schakelen",
   "Ansicht öffnen": "Weergave openen",
   "Dashboard öffnen": "Dashboard openen",
-  "App: Bildschirm an/aus": "App: scherm aan/uit"
+  "App: Bildschirm an/aus": "App: scherm aan/uit",
+  "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Verwijdert de app van het display en het display uit HA Panel; Android gebruikt daarna weer zijn eigen startscherm. Instellingen blijven bewaard en komen terug bij opnieuw instellen."
 }
