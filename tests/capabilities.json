@@ -6,7 +6,7 @@
     "superfluous": ["kiosk_mode"]
   },
   "view": {
-    "keys": ["type", "title", "path", "icon", "subview", "sections", "cards", "badges", "header", "footer", "max_columns"],
+    "keys": ["type", "title", "path", "icon", "subview", "sections", "cards", "badges", "header", "footer", "max_columns", "sidebar"],
     "superfluous": ["background", "dense_section_placement", "show_icon_and_title", "theme", "top_margin", "back_path"],
     "values": {
       "type": {
@@ -42,6 +42,7 @@
   },
   "conditions": {
     "state": ["condition", "entity", "state", "state_not"],
+    "view_columns": ["condition", "min", "max"],
     "numeric_state": ["condition", "entity", "attribute", "above", "below"],
     "time": ["condition", "after", "before", "weekdays"],
     "screen": ["condition", "media_query"],

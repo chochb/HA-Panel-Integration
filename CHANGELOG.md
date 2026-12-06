@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.1.2 (2026-12-06)
+
+Stable release of 2.1.2b1 (app 2.38 recommended).
+
+## 2.1.2b1 (beta)
+
+- Dashboard check: a panel view with a single card is no longer a warning (HA shows only that card, the display looks
+  the same). With app 2.38b2 the Overview's sidebar and the `view_columns` condition count as supported, so the
+  Overview has no findings anymore.
+
 ## 2.1.1 (2026-12-06)
 
 - Camera motion: no camera entities on Shelly Wall Displays (the X2 reports a camera to Android although it has none
