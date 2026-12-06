@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.1.0 (2026-12-06)
+
+Stable release of 2.1.0b1 (needs app 2.37). Camera motion is **experimental**: not yet tested on a tablet with a camera,
+reports welcome.
+
 ## 2.1.0b1 (beta)
 
 Needs app 2.37b1 for the new entities.
