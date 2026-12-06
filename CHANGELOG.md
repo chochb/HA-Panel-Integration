@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 1.4.0b6 (beta)
+
+- Fix: automatic dashboards failed with `Error: missing chunk 93513.undefined.js`. The strategy module is in several
+  frontend chunks, one of them belongs to another entry point; the integration picked one at random. It now only uses
+  chunks the frontend runtime can load.
+
 ## 1.4.0b5 (beta)
 
 - Fix attempt: automatic dashboards failed with `Error: missing chunk` on some installations. A chunk the frontend

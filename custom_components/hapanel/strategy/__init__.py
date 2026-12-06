@@ -95,7 +95,13 @@ class _Frontend:
         self.files = {os.path.basename(p) for p in glob.glob(os.path.join(self.dir, "*.js"))}
         # strategy module (get-strategy): chunk + module id
         self.gs_chunk = self.gs_module = None
-        for name in self.files:
+        # several chunks carry the module (also chunks of other entry points the app runtime cannot load, e.g. 93513
+        # in 20261125.4): only chunks the runtime knows (id:"hash" in its map), in a fixed order
+        def known(fname: str) -> bool:
+            m = re.match(r"(\d+)\.([0-9a-f]+)\.js$", fname)
+            return bool(m) and re.search(r'[{,]"?%s"?:"%s"' % (m.group(1), m.group(2)), app) is not None
+
+        for name in sorted(n for n in self.files if known(n)):
             t = self.text(name)
             pos = t.find('"original-states":()=>')
             if pos < 0:
