@@ -178,7 +178,7 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
             f"am start -n {STARGATE_HOME}",
         ]
     else:
-        # ab 1.3.1: no Stargate on Android tablets/NSPanel Pro – Android picks its own launcher again after uninstall
+        # ab 1.4.0: no Stargate on Android tablets/NSPanel Pro – Android picks its own launcher again after uninstall
         cmds = [f"am force-stop {PANEL}", f"pm uninstall {PANEL}"]
     async with installer.adb_open(hass, dev_id, host):
         await _shell(hass, host, title, cmds)
