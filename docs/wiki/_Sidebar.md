@@ -2,6 +2,7 @@
 - [Installation](Installation.md)
 - [Security](Security.md)
 - [Display settings, zoom, gestures](Display-Settings.md)
+- [Automatic dashboards](Automatic-Dashboards.md)
 - [Notifications](Notifications.md)
 - [Screen control](Screen.md)
 - [Screensaver](Screensaver.md)

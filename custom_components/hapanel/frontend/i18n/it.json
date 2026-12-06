@@ -643,5 +643,8 @@
   "Entität umschalten": "Commuta entità",
   "Ansicht öffnen": "Apri vista",
   "Dashboard öffnen": "Apri dashboard",
-  "App: Bildschirm an/aus": "App: schermo acceso/spento"
+  "App: Bildschirm an/aus": "App: schermo acceso/spento",
+  "Vorgeladene Seiten": "Pagine precaricate",
+  "Unteransichten, die im Leerlauf vorbereitet werden und dann sofort öffnen. Mehr Seiten brauchen mehr Speicher. Automatisch: nach Gerätespeicher 2, 4 oder 6.": "Sottoviste preparate a riposo per aprirsi subito. Più pagine usano più memoria. Automatico: 2, 4 o 6 in base alla memoria del dispositivo.",
+  "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Rimuove l'app dal display e il display da HA Panel; Android usa poi di nuovo la propria schermata iniziale. Le impostazioni restano salvate e tornano quando lo configuri di nuovo."
 }

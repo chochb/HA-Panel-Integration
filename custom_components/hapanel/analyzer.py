@@ -140,8 +140,12 @@ class Analyzer:
         known_icons: set[str] | None = None,
         lang: str | None = None,
         theme: dict[str, Any] | None = None,
+        auto: bool = False,
     ) -> None:
         self.caps = caps
+        # ab 1.4.0b10: automatisches Dashboard (Übersicht, Strategie): HA-interne Verweise (Einstellungsseiten, Frontend-
+        # Ereignisse) sind kein Fehler – nicht änderbar, und das Display zeigt die Karte trotzdem richtig
+        self.auto = auto
         # Stil-Standard der App (ab App 1.13): card_mod und Bubble-styles werden gegen ihn geprüft
         self.style = caps.get("style") if isinstance(caps.get("style"), dict) else None
         # Theme-Stand des Displays (ab App 0.32 mit "check": keys/used/unparsed)
@@ -198,6 +202,8 @@ class Analyzer:
         what = what or M("what_option")
         good: list[str] = []
         for key in obj:
+            if key == "hp":   # ab 1.4.0b9: Zusatzdaten der Integration für automatische Dashboards, keine Benutzeroption
+                continue
             if key in keys or (self.style is not None and key in _STYLE_KEYS and key in partial):
                 # mit Stil-Standard prüft _style die Stile selbst; der allgemeine „teilweise“-Text entfällt
                 good.append(key)
@@ -261,6 +267,8 @@ class Analyzer:
             return
         spec = self.caps["actions"]
         name = action.get("action")
+        if self.auto and name == "fire-dom-event":
+            return
         if name is not None and name not in spec["supported"]:
             node.add(
                 UNSUPPORTED,
@@ -293,7 +301,16 @@ class Analyzer:
             else:
                 node.add(UNSUPPORTED, M("nav_popup_missing", act=act_name(path[-1]), target=target), path, default=False)
             return
+        # ab 1.4.0b9: Abfrage/Anker zählen nicht; relative Ziele („areas-kueche“) meinen eine Ansicht dieses Dashboards
+        target = target.split("?", 1)[0].split("#", 1)[0]
+        if target and not target.startswith("/") and self.url_path is not None:
+            target = f"/{self.url_path}/{target}"
         parts = target.strip("/").split("/")
+        if self.auto and parts[0] in ("config", "profile", "developer-tools", "history", "logbook"):
+            return
+        # ab App 2.35b4: HA-Seiten (Übersicht, Beleuchtung …) und andere Dashboards öffnet das Display vorübergehend
+        if parts[0] != self.url_path and (parts[0] in _HA_PANELS or "-" in parts[0]) and _app_key(self.caps.get("app_version")) >= _app_key("2.35b4"):
+            return
         if self.url_path is None or parts[0] != self.url_path:
             node.add(
                 UNSUPPORTED,
@@ -356,12 +373,12 @@ class Analyzer:
     def _grid_options(self, node: _Node, go: Any, path: PathT) -> None:
         if isinstance(go, dict):
             spec = self.caps["grid_options"]
-            self._keys(node, go, path, spec["keys"], spec["superfluous"], what=M("what_grid"))
+            self._keys(node, go, path, spec["keys"], spec.get("superfluous", []), what=M("what_grid"))
 
     def _image(self, node: _Node, image: Any, path: PathT) -> None:
         if isinstance(image, dict):
             spec = self.caps["image"]
-            self._keys(node, image, path, spec["keys"], spec["superfluous"], what=M("what_image"))
+            self._keys(node, image, path, spec["keys"], spec.get("superfluous", []), what=M("what_image"))
 
     def _sub_buttons(self, node: _Node, sub: Any, path: PathT) -> None:
         spec = self.caps["bubble"]["sub_button"]
@@ -482,7 +499,7 @@ class Analyzer:
             card,
             path,
             list(dict.fromkeys(common["keys"] + spec.get("keys", []))),
-            common["superfluous"] + spec.get("superfluous", []),
+            common.get("superfluous", []) + spec.get("superfluous", []),
             spec.get("partial"),
         )
         for key, rule in spec.get("values", {}).items():
@@ -592,7 +609,7 @@ class Analyzer:
         title: Any = view.get("title") or view.get("path") or M("label_view", idx=idx)
         node = _Node("view", path, M("label_subview", title=title) if view.get("subview") else title)
         spec = self.caps["view"]
-        good = self._keys(node, view, path, spec["keys"], spec["superfluous"], what=M("what_view"))
+        good = self._keys(node, view, path, spec["keys"], spec.get("superfluous", []), what=M("what_view"))
         vtype = view.get("type", "masonry")
         self._value(node, "type", vtype, spec["values"]["type"], path + ["type"])
         if not view.get("path") and not view.get("subview"):
@@ -605,7 +622,7 @@ class Analyzer:
             hpath = path + ["header"]
             hspec = self.caps["header"]
             hnode = _Node("header", hpath, M("label_header"))
-            self._keys(hnode, header, hpath, hspec["keys"], hspec["superfluous"], what=M("what_header"))
+            self._keys(hnode, header, hpath, hspec["keys"], hspec.get("superfluous", []), what=M("what_header"))
             if isinstance(header.get("card"), dict):
                 hnode.children.append(self.card(header["card"], hpath + ["card"]))
             node.children.append(hnode)
@@ -627,7 +644,7 @@ class Analyzer:
                     snode.add(UNSUPPORTED, M("section_invalid"), spath)
                     node.children.append(snode)
                     continue
-                sgood = self._keys(snode, sec, spath, sspec["keys"], sspec["superfluous"], what=M("what_section"))
+                sgood = self._keys(snode, sec, spath, sspec["keys"], sspec.get("superfluous", []), what=M("what_section"))
                 if sec.get("type", "grid") != "grid":
                     snode.add(UNSUPPORTED, M("section_unsupported", stype=sec.get("type")), spath)
                 if "visibility" in sgood:
@@ -648,7 +665,7 @@ class Analyzer:
             fpath = path + ["footer"]
             fspec = self.caps["footer"]
             fnode = _Node("footer", fpath, M("label_footer"))
-            self._keys(fnode, footer, fpath, fspec["keys"], fspec["superfluous"], what=M("what_footer"))
+            self._keys(fnode, footer, fpath, fspec["keys"], fspec.get("superfluous", []), what=M("what_footer"))
             if isinstance(footer.get("card"), dict):
                 fnode.children.append(self.card(footer["card"], fpath + ["card"]))
             node.children.append(fnode)
@@ -659,7 +676,7 @@ class Analyzer:
         spec = self.caps["dashboard"]
         if self.config.get("strategy"):
             root.add(UNSUPPORTED, M("strategy"))
-        self._keys(root, self.config, [], spec["keys"] + ["strategy"], spec["superfluous"], what=M("what_dashboard"))
+        self._keys(root, self.config, [], spec["keys"] + ["strategy"], spec.get("superfluous", []), what=M("what_dashboard"))
         for i, view in enumerate(self.views):
             if isinstance(view, dict):
                 root.children.append(self.view(view, i))
@@ -693,6 +710,19 @@ def _flatten(tree: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
+_HA_PANELS = ("home", "light", "climate", "security", "maintenance", "energy")
+
+
+def _app_key(v: Any) -> tuple:
+    """„2.35b4“ → ((2, 35, 0), 1, 4) wie update.app_version_key (hier ohne Import, Analyzer läuft auch ohne HA)."""
+    m = re.match(r"^\s*v?(\d+(?:\.\d+)*)(?:[-.]?(a|b|rc)\.?(\d*))?", v if isinstance(v, str) else "")
+    if not m:
+        return ((), -1, 0)
+    nums = tuple(int(x) for x in m.group(1).split("."))
+    nums = nums + (0,) * (3 - len(nums))
+    return (nums, {"a": 0, "b": 1, "rc": 2}.get(m.group(2) or "", 3), int(m.group(3) or 0))
+
+
 def analyze(
     config: dict[str, Any],
     url_path: str | None,
@@ -700,10 +730,11 @@ def analyze(
     known_icons: set[str] | None = None,
     lang: str | None = None,
     theme: dict[str, Any] | None = None,
+    auto: bool = False,
 ) -> dict[str, Any]:
     """Konfiguration prüfen. url_path: Dashboard, zu dem die Konfiguration gehört; lang: Sprache der Meldungen;
     theme: Theme-Stand des Displays (für den Abschnitt „Theme“); caps: Fähigkeiten, die das Display meldet."""
-    return Analyzer(caps, config, url_path, known_icons, lang, theme).run()
+    return Analyzer(caps, config, url_path, known_icons, lang, theme, auto).run()
 
 
 def custom_icons(config: Any) -> set[str]:

@@ -643,5 +643,8 @@
   "Entität umschalten": "Alternar entidad",
   "Ansicht öffnen": "Abrir vista",
   "Dashboard öffnen": "Abrir panel",
-  "App: Bildschirm an/aus": "App: pantalla encendida/apagada"
+  "App: Bildschirm an/aus": "App: pantalla encendida/apagada",
+  "Vorgeladene Seiten": "Páginas precargadas",
+  "Unteransichten, die im Leerlauf vorbereitet werden und dann sofort öffnen. Mehr Seiten brauchen mehr Speicher. Automatisch: nach Gerätespeicher 2, 4 oder 6.": "Subvistas preparadas en reposo para abrirse al instante. Más páginas usan más memoria. Automático: 2, 4 o 6 según la memoria del dispositivo.",
+  "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Elimina la app de la pantalla y la pantalla de HA Panel; después Android vuelve a usar su propia pantalla de inicio. Los ajustes quedan guardados y vuelven al configurarla de nuevo."
 }

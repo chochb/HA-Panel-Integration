@@ -269,4 +269,9 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     from . import config_api
 
     config_api.async_unregister_panel(hass)
+    # automatische Dashboards (ab 1.4.0): Ereignis-Abos beenden, Zwischenspeicher verwerfen
+    from .strategy import DATA_KEY as STRATEGY_KEY
+
+    if (eng := hass.data.pop(STRATEGY_KEY, None)) is not None:
+        eng.async_stop()
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

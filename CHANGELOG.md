@@ -2,6 +2,114 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.0.0 (2026-12-06)
+
+Stable release of 1.4.0b1–1.4.0rc1 (needs app 2.35). The version jumps to 2.0 for the size of the change:
+- **Automatic dashboards:** the HA Overview, Areas, Map, simon42, Grafit and other strategy dashboards. The
+  integration runs the strategy's own code in an embedded V8 (`mini-racer`; on Home Assistant OS a matching build is
+  fetched once) and sends the finished views to the displays; recomputed in the background on registry changes, pushed
+  only on real changes. View and section strategies inside normal dashboards are expanded too.
+- *Overview* can be chosen as the dashboard of a display; its summary tiles open the HA pages Lights, Climate,
+  Security, Maintenance and Energy.
+- simon42 and Grafit custom cards are handed to the app as data (entities, tiles, headings, HTML regions) and drawn
+  natively, with live updates.
+- Sidebar: *Preloaded pages* per display (Dashboard › Advanced; automatic or 0–16).
+- Dashboard check: automatic dashboards raise no repairs (they cannot be edited); links to HA settings pages, relative
+  links, HA pages and HA-internal buttons are judged correctly.
+- Switch to Shelly Stargate and Factory reset only on Shelly Wall Displays (hidden and refused on Android tablets and
+  the NSPanel Pro); uninstall there just removes the app.
+- Docs: automatic dashboards with compatibility list; device table with Android tablets.
+
+## 1.4.0rc1 (beta)
+
+- Check of automatic dashboards: links to HA settings pages (e.g. device pages, automations) and HA-internal buttons
+  ("assign device") are no longer counted; they cannot be changed and the display shows the cards anyway. The
+  Overview went from about 200 findings to 3.
+- Switch to Shelly Stargate and Factory reset only on Shelly Wall Displays: hidden (and refused) on Android tablets
+  and the Sonoff NSPanel Pro. Uninstall there just removes the app; it no longer tries to make Stargate the home
+  screen.
+- Docs: device table lists Android tablets (reported working, battery sensor) and the NSPanel Pro as experimental.
+
+## 1.4.0b9 (beta)
+
+- Preloaded pages: up to 16 (app 2.35b8; older apps cap at 8).
+- Automatic dashboards (Overview, strategies) no longer raise repairs: they cannot be edited, the findings stay in
+  the sidebar check.
+- Check: relative links ("areas-kitchen"), links with "?…" and links to HA pages (Lights, Climate, Security,
+  Maintenance, Energy, Overview) or other dashboards count as supported from app 2.35b4; the internal "hp" data of
+  automatic cards is no longer reported as an unknown option.
+
+## 1.4.0b8 (beta)
+
+- Sidebar: new setting "Preloaded pages" (Dashboard › Advanced): how many sub pages the display builds ahead
+  while idle (Automatic or 0–8). Needs app 2.35b7.
+
+## 1.4.0b7 (beta)
+
+Needs app 2.35b4:
+- Overview: the summary tiles open their pages (Lights, Climate, Security, Maintenance, Energy). The integration
+  computes these HA pages like dashboards.
+- Dashboard check: an automatic dashboard that could not be computed is no longer reported as "strategy dashboards
+  are not supported".
+
+## 1.4.0b6 (beta)
+
+- Fix: automatic dashboards failed with `Error: missing chunk 93513.undefined.js`. The strategy module is in several
+  frontend chunks, one of them belongs to another entry point; the integration picked one at random. It now only uses
+  chunks the frontend runtime can load.
+
+## 1.4.0b5 (beta)
+
+- Fix attempt: automatic dashboards failed with `Error: missing chunk` on some installations. A chunk the frontend
+  runtime asks for is now also found with a path or query around its name, and the log names the chunk and the
+  frontend folder when it is really missing.
+
+## 1.4.0b4 (beta)
+
+Needs app 2.35b3 for the new cards:
+- Grafit: the cards run in the engine and send their regions, actions and watched entities to the panel, which draws
+  them natively.
+- Live cards: the engine keeps its context and pushes only the changed cards (`dashboard_live`) when a watched entity
+  changes (debounced, at most once a second, plus a tick every minute for clocks).
+- State words like the browser (backend translations, units, number format).
+- Automatic sections: normal dashboards with view or section strategies (common controls, device, entities) are
+  expanded too.
+
+## 1.4.0b3 (beta)
+
+- Fix: automatic dashboards did not load on Home Assistant OS (`Error loading shared library ld-linux-x86-64.so.2`):
+  the JavaScript engine is the glibc build there. The integration now fetches a real musl build once
+  (mini-racer 0.12.4 plus `libatomic`, stored in `/config/.hapanel_engine`).
+
+## 1.4.0b2 (beta)
+
+- Fix: automatic dashboards failed on HA 2026.12 (internal connection needs the new `remote` argument).
+- Dashboard check: automatic dashboards (Overview, strategies) are checked with their computed views instead of
+  being reported as unsupported.
+- *Overview* is only offered to displays with app 2.35 or newer.
+- Fix: dashboard check failed with `'superfluous'` when the app sent a card spec without that key.
+
+## 1.4.0b1 (beta)
+
+Automatic dashboards (needs app 2.35b1):
+- The Overview (`home`) and strategy dashboards (Areas, Map, original states, custom strategies such as simon42) now
+  work on the panels. The integration runs the dashboard's own strategy code in an embedded JavaScript engine
+  (no browser) with the display user's rights and sends ready views to the panel.
+- Background refresh: after changes to devices, areas, entities, labels or dashboards (and every 15 minutes) the
+  dashboards are computed again; panels reload only when the result really changed.
+- Custom cards of simon42 (summary, lights group, covers group): the integration takes their entity lists, tiles and
+  texts from simon42's own code, the app draws them natively.
+- *Overview* can be chosen as the dashboard of a display.
+- New requirement: `mini-racer` (embedded V8).
+
+## 1.3.0 (2026-12-05)
+
+Stable release of 1.3.0b1 (needs app 2.34):
+- Buttons and gestures freely assignable per display: open a view, open another dashboard temporarily (back on
+  start page, screensaver or wake), toggle an entity, app functions, scripts; the event to HA is always sent too.
+- Hardware buttons (Blake/Cally), the power button (short press = screen on/off) and the Shelly input (`input_1`)
+  can be assigned in the sidebar.
+
 ## 1.2.0 (2026-12-05)
 
 Stable release of 1.2.0b1–1.2.0b2 (needs app 2.33):

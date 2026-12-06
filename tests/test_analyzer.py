@@ -513,3 +513,26 @@ def test_style_standard_popup_top_pattern():
     cfg["views"][0]["sections"][0]["cards"][0]["styles"] = ".bubble-pop-up { top: 0; bottom: auto }"
     msgs = [f["message"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", caps, lang="de")["tree"])]
     assert any("Stil-Standard" in m and "top" in m for m in msgs), msgs
+
+
+def test_navigation_relative_and_ha_pages():
+    """ab 1.4.0b9: relative Ziele, „?…“ und HA-Seiten/andere Dashboards (ab App 2.35b4) sind kein Befund; „hp“ wird übergangen."""
+    caps = copy.deepcopy(CAPS)
+    caps["app_version"] = "2.35b4"
+    nav = lambda p: {"type": "button", "hp": {"x": 1}, "tap_action": {"action": "navigate", "navigation_path": p}}
+    cfg = {"views": [{"path": "start", "cards": [nav("sub?x=1"), nav("/light?historyBack=1"), nav("/dashboard-x/0"), nav("/db-test/sub#a")]},
+                     {"path": "sub", "subview": True, "cards": []}]}
+    text = json.dumps(analyze_de(cfg, "db-test", caps), ensure_ascii=False)
+    assert "außerhalb" not in text and "„hp“" not in text and "fehlt" not in text
+    caps["app_version"] = "2.35b3"
+    assert "außerhalb" in json.dumps(analyze_de(cfg, "db-test", caps), ensure_ascii=False)
+
+
+def test_auto_dashboard_ignores_ha_internal_links():
+    """ab 1.4.0rc1: im automatischen Dashboard zählen Links auf HA-Einstellungsseiten und fire-dom-event nicht."""
+    caps = copy.deepcopy(CAPS)
+    cfg = {"views": [{"path": "o", "cards": [
+        {"type": "button", "tap_action": {"action": "navigate", "navigation_path": "/config/devices/device/x"}},
+        {"type": "button", "tap_action": {"action": "fire-dom-event", "home_panel": {}}}]}]}
+    base = analyze_de(cfg, "home", caps, auto=True)["summary"]["findings"]   # Ansichtstyp der Test-Fähigkeiten bleibt
+    assert analyze_de(cfg, "home", caps)["summary"]["findings"] == base + 2
