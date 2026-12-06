@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.2.0 (2026-12-06)
+
+Stable release of 2.2.0b1 (app 2.40 recommended); docs: NSPanel Pro Gen1 without relays.
+
 ## 2.2.0b1 (beta)
 
 - Sonoff NSPanel Pro (app 2.40b1, HA-Panel#15): device names „Sonoff NSPanel Pro 86“ and new „Sonoff NSPanel Pro 120“
