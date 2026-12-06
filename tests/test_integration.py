@@ -238,6 +238,8 @@ async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     assert calls["apk"] == b"APK"
     # ab 0.24.0: Rechte für den eigenen Start der App (Einblenden, Doze, Unisoc-Startsperre)
     assert "appops set io.github.chochb.hapanel SYSTEM_ALERT_WINDOW allow" in calls["shell"]
+    # ab 2.0.1 (#15): Stargate may no longer draw its navigation over HA Panel
+    assert "appops set cloud.shelly.stargate SYSTEM_ALERT_WINDOW ignore" in calls["shell"]
     assert "dumpsys deviceidle whitelist +io.github.chochb.hapanel" in calls["shell"]
     assert any(c.startswith("su 0 sh -c ") and "appPowerSaveConfig.xml" in c for c in calls["shell"])
     cmd = calls["shell"][-1]

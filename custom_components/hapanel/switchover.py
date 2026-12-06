@@ -130,6 +130,7 @@ async def async_to_stargate(hass: HomeAssistant, dev_id: str) -> None:
             "settings put global adb_enabled 1",
             f"cmd package set-home-activity {STARGATE_HOME}",
             f"pm enable {STARGATE}",
+            f"appops set {STARGATE} SYSTEM_ALERT_WINDOW default",
             f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
             f"pm enable {PANEL}",
             # ab 0.53.2: HA Panel ruht im Stargate-Modus (App ab 2.11) statt deaktiviert zu sein: nach einem Neustart
@@ -154,6 +155,7 @@ async def async_to_hapanel(hass: HomeAssistant, dev_id: str) -> None:
         f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
         f"cmd package set-home-activity {PANEL_HOME}",
         f"am force-stop {STARGATE}",
+        f"appops set {STARGATE} SYSTEM_ALERT_WINDOW ignore",
         f"am start -n {PANEL_HOME}",
     ])
     dev["app"] = "hapanel"
@@ -171,6 +173,7 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
         cmds = [
             "settings put global adb_enabled 1",
             f"pm enable {STARGATE}",
+            f"appops set {STARGATE} SYSTEM_ALERT_WINDOW default",
             f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
             f"cmd package set-home-activity {STARGATE_HOME}",
             f"am force-stop {PANEL}",
