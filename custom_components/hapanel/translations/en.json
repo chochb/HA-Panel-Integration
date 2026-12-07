@@ -64,6 +64,13 @@
           "saver": "Screensaver",
           "on": "Dashboard"
         }
+      },
+      "card_style": {
+        "name": "Card style",
+        "state": {
+          "standard": "Standard",
+          "m3": "M3"
+        }
       }
     },
     "sensor": {

@@ -22,7 +22,8 @@ from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, Scr
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ProximitySelect(hub, dev_id), NotificationSelect(hub, dev_id),
-                                                                                         VoicePipelineSelect(hub, dev_id), UpdateChannelSelect(hub, dev_id)])
+                                                                                         VoicePipelineSelect(hub, dev_id), UpdateChannelSelect(hub, dev_id),
+                                                                                         CardStyleSelect(hub, dev_id)])
 
 
 # Werte von hass.data im Frontend (homeassistant.components.frontend: DATA_THEMES, DATA_DEFAULT_THEME, DATA_DEFAULT_DARK_THEME)
@@ -293,6 +294,64 @@ class UpdateChannelSelect(DisplayEntity, SelectEntity):
         self.dev["update_channel"] = option
         self.hub._save()
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, self.dev_id)
+
+
+M3_CARDS = "m3_cards"   # hass.data[DOMAIN][M3_CARDS]: M3 Cards als Lovelace-Ressource installiert (ab 2.4.0)
+
+
+async def async_check_m3(hass: HomeAssistant) -> bool:
+    """M3 Cards (j0sp0r/m3-cards) als Dashboard-Ressource vorhanden? Ergebnis auch in hass.data für [m3_installed]."""
+    found = False
+    try:
+        try:
+            from homeassistant.components.lovelace.const import LOVELACE_DATA  # noqa: PLC0415
+            data = hass.data.get(LOVELACE_DATA)
+        except ImportError:
+            data = hass.data.get("lovelace")
+        res = getattr(data, "resources", None)
+        if res is None and isinstance(data, dict):
+            res = data.get("resources")
+        if res is not None:
+            if getattr(res, "loaded", True) is False:  # Speicher-Ressourcen erst laden (wie lovelace/resources)
+                await res.async_load()
+                res.loaded = True
+            found = any("m3-cards" in str(item.get("url", "")).lower() for item in res.async_items())
+    except Exception:  # noqa: BLE001 - ohne Erkennung bleibt die Auswahl verborgen
+        found = False
+    hass.data.setdefault(DOMAIN, {})[M3_CARDS] = found
+    return found
+
+
+def m3_installed(hass: HomeAssistant) -> bool:
+    d = hass.data.get(DOMAIN)
+    return bool(d.get(M3_CARDS)) if isinstance(d, dict) else False
+
+
+class CardStyleSelect(ScreenEntity, SelectEntity):
+    """Kartenstil je Display (ab 2.4.0, App ab 2.47): „standard“ wie HA, „m3“ = Entitäts-Badges als m3-badge und
+    Mehr-Infos als M3-Detailblatt (wie detail_mode: sheet für alle Karten). Was eine Karte selbst angibt (detail_mode),
+    gilt weiter. Nur, wenn M3 Cards als Ressource installiert sind; ältere Apps melden card_style nicht → nicht verfügbar."""
+
+    _attr_icon = "mdi:palette-swatch-variant"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_options = ["standard", "m3"]
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "card_style")
+
+    @property
+    def available(self) -> bool:
+        return self._app_available and self._screen.get("card_style") in self._attr_options
+
+    @property
+    def current_option(self) -> str | None:
+        v = self._screen.get("card_style")
+        return v if v in self._attr_options else None
+
+    async def async_select_option(self, option: str) -> None:
+        if option not in self._attr_options:
+            raise HomeAssistantError(f"Unbekannte Option {option}")
+        await self._send(card_style=option)
 
 
 class ProximitySelect(ScreenEntity, SelectEntity):

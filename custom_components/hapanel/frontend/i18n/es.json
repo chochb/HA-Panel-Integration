@@ -725,5 +725,7 @@
   "nein (kein root)": "no (sin root)",
   "Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist": "Sin presencia, las actividades en vivo siguen invisibles (sin barra, sin badge, tampoco en el salvapantallas) y aparecen en cuanto hay alguien",
   "Laden am Gerät abschaltbar": "Carga desactivable en el dispositivo",
-  "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "Este dispositivo no permite detener la carga (requiere root). Elige un enchufe."
+  "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "Este dispositivo no permite detener la carga (requiere root). Elige un enchufe.",
+  "Kartenstil": "Estilo de tarjetas",
+  "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards.": "Estándar como en Home Assistant. M3: insignias con el aspecto de m3-badge, más información como hoja de detalles M3. Lo que una tarjeta define por sí misma (detail_mode) sigue aplicándose. Solo con M3 Cards instalado."
 }

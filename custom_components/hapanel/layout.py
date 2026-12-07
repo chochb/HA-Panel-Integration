@@ -27,6 +27,7 @@ PANEL_ONLY = (
     # Bildschirmschoner (Schalter) mit Entität als Vorgabe (DEFAULT_ON, abwählbar)
     "auto_off", "notification_action", "screen", "saver",
     "android_settings",  # ab 2.2.3 (#28): Android-Einstellungen auf dem Display öffnen
+    "card_style",  # ab 2.4.0: Kartenstil Standard/M3 (nur mit installierten M3 Cards)
 )
 # ab 0.59.0: Steuer-Entitäten, die ohne Abwahl im Gerät stehen (devices[id]["off_device"] = abgewählt)
 DEFAULT_ON = ("screen", "saver")
@@ -105,6 +106,9 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
         domain, ent = "select", select.ProximitySelect(hub, dev_id)
     elif key == "notification_action":
         domain, ent = "select", select.NotificationSelect(hub, dev_id)
+    elif key == "card_style":  # ab 2.4.0: nur, wenn M3 Cards als Ressource installiert sind
+        if select.m3_installed(hass):
+            domain, ent = "select", select.CardStyleSelect(hub, dev_id)
     elif key == "problems":
         domain, ent = "sensor", sensor.Problems(hub, dev_id)
     if ent is not None:

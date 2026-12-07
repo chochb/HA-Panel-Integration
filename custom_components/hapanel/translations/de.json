@@ -64,6 +64,13 @@
           "saver": "Bildschirmschoner",
           "on": "Dashboard"
         }
+      },
+      "card_style": {
+        "name": "Kartenstil",
+        "state": {
+          "standard": "Standard",
+          "m3": "M3"
+        }
       }
     },
     "sensor": {

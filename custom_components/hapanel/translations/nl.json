@@ -64,6 +64,13 @@
           "saver": "Schermbeveiliging",
           "on": "Dashboard"
         }
+      },
+      "card_style": {
+        "name": "Kaartstijl",
+        "state": {
+          "standard": "Standaard",
+          "m3": "M3"
+        }
       }
     },
     "sensor": {

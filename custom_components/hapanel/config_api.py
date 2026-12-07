@@ -249,6 +249,9 @@ async def ws_config_order(hass: HomeAssistant, connection: websocket_api.ActiveC
 async def ws_config_list(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     hub = get_hub(hass)
     await hub.async_load()
+    # ab 2.4.0: Kartenstil Standard/M3 nur mit installierten M3 Cards (Ressourcen können sich jederzeit ändern)
+    from .select import async_check_m3  # noqa: PLC0415
+    await async_check_m3(hass)
     helpers = sorted(hass.states.async_entity_ids("schedule"))
     connection.send_result(msg["id"], {
         # ab 0.53.8: Reihenfolge der Reiter wie in der Seitenleiste festgelegt (Feld „order“), neue Displays hinten

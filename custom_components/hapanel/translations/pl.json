@@ -64,6 +64,13 @@
           "saver": "Wygaszacz",
           "on": "Dashboard"
         }
+      },
+      "card_style": {
+        "name": "Styl kart",
+        "state": {
+          "standard": "Standardowy",
+          "m3": "M3"
+        }
       }
     },
     "sensor": {

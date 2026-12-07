@@ -36,6 +36,7 @@ const ROWS = {
   home_on_wake: ["Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite"],
   theme: ["Theme"],
   theme_mode: ["Modus", "Hell, Dunkel oder Automatisch (nach Sonnenstand oder Uhrzeit). Nur bei Themes mit Hell- und Dunkel-Variante."],
+  card_style: ["Kartenstil", "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards."],
   header: ["Titelleiste"],
   zoom: ["Zoom", "Vergrößerung der Anzeige"],
   screen: ["Display", "An, solange etwas zu sehen ist (Dashboard oder Bildschirmschoner). Aus = Bildschirm aus, An = Dashboard. Als Entität: Licht „Bildschirm“ mit Helligkeit, für Automationen."],
@@ -88,6 +89,7 @@ const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
 const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
 const CHANNEL_LABEL = { stable: "Stabil", beta: "Beta" };
 const PROX_LABEL = { none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
+const STYLE_LABEL = { standard: "Standard", m3: "M3" };
 const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
 
 const css = `
@@ -421,7 +423,7 @@ class HaPanelPanel extends HTMLElement {
         DAYS: pairs(DAYS), PRESETS: pairs(PRESETS), TEMPS: pairs(TEMPS), AREAS: pairs(AREAS),
         DIAGNOSE: pairs(DIAGNOSE), AUTO_SOURCES: pairs(AUTO_SOURCES),
         FEATURE_NAMES: object(FEATURE_NAMES), AREA_HELP: object(AREA_HELP), LABEL: object(LABEL),
-        MODE_LABEL: object(MODE_LABEL), CHANNEL_LABEL: object(CHANNEL_LABEL), PROX_LABEL: object(PROX_LABEL),
+        MODE_LABEL: object(MODE_LABEL), CHANNEL_LABEL: object(CHANNEL_LABEL), PROX_LABEL: object(PROX_LABEL), STYLE_LABEL: object(STYLE_LABEL),
         ROWS: Object.fromEntries(Object.entries(ROWS).map(([key, values]) => [key, values.map(text)])),
         HELP_CARDS: new Set([...HELP_CARDS].map(text)),
         CARD_MENU: Object.fromEntries(Object.entries(CARD_MENU).map(([title, card]) => [text(title), card])),
@@ -957,7 +959,8 @@ class HaPanelPanel extends HTMLElement {
   _optionLabel(key, value, state) {
     const labels = key === "theme_mode" ? this._labels.MODE_LABEL
       : key === "update_channel" ? this._labels.CHANNEL_LABEL
-      : ["proximity_action", "notification_action"].includes(key) ? this._labels.PROX_LABEL : null;
+      : ["proximity_action", "notification_action"].includes(key) ? this._labels.PROX_LABEL
+      : key === "card_style" ? this._labels.STYLE_LABEL : null;
     if (labels?.[value]) return labels[value];
     if (key === "theme" && value === "system") return this._t("Vom Backend gewählt");
     if (key === "theme" && value === "default") return this._t("Standard");
@@ -1398,7 +1401,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _lookCard(d) {
-    return this._box(this._t("Dashboard"), null, [this._r(d, "dashboard"), this._r(d, "home_on_wake"), this._r(d, "theme"), this._r(d, "theme_mode")],
+    return this._box(this._t("Dashboard"), null, [this._r(d, "dashboard"), this._r(d, "home_on_wake"), this._r(d, "theme"), this._r(d, "theme_mode"), this._r(d, "card_style")],
       ["look-dash", [this._r(d, "header"), this._r(d, "zoom"), this._prebuild(d)]]);
   }
 
@@ -1539,7 +1542,7 @@ class HaPanelPanel extends HTMLElement {
 
   // Feste Wertelisten dürfen Segment werden; Listen aus Benutzerdaten (Dashboards, Themes) bleiben Auswahlfeld
   _choose(key, value, options, onchange, disabled) {
-    if (["theme_mode", "update_channel", "proximity_action", "notification_action"].includes(key)) return this._pick(value, options, onchange, disabled);
+    if (["theme_mode", "update_channel", "proximity_action", "notification_action", "card_style"].includes(key)) return this._pick(value, options, onchange, disabled);
     const s = this._select(value, options, onchange); s.disabled = !!disabled; return s;
   }
 
@@ -1572,7 +1575,7 @@ class HaPanelPanel extends HTMLElement {
     if (v.domain === "switch" || v.domain === "light") ctl = this._toggle(v.value, (on) => set(on), off);
     else if (v.domain === "number") ctl = this._num(v.value, { min: v.min, max: v.max, step: v.step, unit: v.unit, disabled: off }, (x) => set(x));
     else if (v.domain === "select") {
-      ctl = this._choose(key, v.value, v.options.map((o) => [o, key === "theme_mode" ? (o === "auto" ? this._t("Auto") : this._labels.MODE_LABEL[o] || o) : key === "update_channel" ? this._labels.CHANNEL_LABEL[o] || o : ["proximity_action", "notification_action"].includes(key) ? this._labels.PROX_LABEL[o] || o : o]), (o) => set(o), off);
+      ctl = this._choose(key, v.value, v.options.map((o) => [o, key === "theme_mode" ? (o === "auto" ? this._t("Auto") : this._labels.MODE_LABEL[o] || o) : key === "update_channel" ? this._labels.CHANNEL_LABEL[o] || o : ["proximity_action", "notification_action"].includes(key) ? this._labels.PROX_LABEL[o] || o : key === "card_style" ? this._labels.STYLE_LABEL[o] || o : o]), (o) => set(o), off);
     }
     else if (v.domain === "button") {
       const danger = key === "reboot" || key === "restart_app";

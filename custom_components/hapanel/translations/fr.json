@@ -64,6 +64,13 @@
           "saver": "Économiseur d'écran",
           "on": "Tableau de bord"
         }
+      },
+      "card_style": {
+        "name": "Style des cartes",
+        "state": {
+          "standard": "Standard",
+          "m3": "M3"
+        }
       }
     },
     "sensor": {
