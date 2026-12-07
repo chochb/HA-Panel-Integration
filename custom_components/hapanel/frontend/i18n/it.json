@@ -726,6 +726,13 @@
   "Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist": "Senza presenza le attività live continuano invisibili (niente barra, niente badge, nemmeno nello screensaver) e compaiono appena c'è qualcuno",
   "Laden am Gerät abschaltbar": "Ricarica disattivabile sul dispositivo",
   "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "Questo dispositivo non permette di fermare la ricarica (serve root). Scegli una presa.",
+  "Anwesenheit unter System einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Attiva la presenza in Sistema; così attività live e badge compaiono solo quando c'è qualcuno",
+  "Was der Bildschirm tut, wenn niemand mehr da ist bzw. wieder jemand kommt": "Cosa fa lo schermo quando non c'è più nessuno o qualcuno ritorna",
+  "Anwesenheit unter System einschalten, dann kann der Bildschirm darauf reagieren.": "Attiva la presenza in Sistema; così lo schermo può reagire.",
+  "Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges (Funktionen) und unter Bildschirm ein.": "Sensori, persone, dispositivi o aree dicono al display se c'è qualcuno. Cosa fa poi si imposta in Badge live (Funzioni) e Schermo.",
+  "Bei Anwesenheit": "Presenza",
+  "Melder": "Sensori",
+  "Nur bei Anwesenheit": "Solo con presenza",
   "Kartenstil": "Stile delle schede",
   "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards.": "Standard come in Home Assistant. M3: badge con l'aspetto di m3-badge, più informazioni come foglio di dettaglio M3. Ciò che una scheda imposta da sé (detail_mode) resta valido. Solo con M3 Cards installato."
 }

@@ -1,7 +1,8 @@
 """Anwesenheit je Display (ab 2.4.0, HP-118).
 
-Ein oder mehrere Entitäten (Präsenz-/Bewegungsmelder, Personen, Schalter) und/oder ein Bereich bestimmen, ob jemand
-da ist. Die Integration wertet aus und schickt dem Display {"type": "presence", ...}; das Display entscheidet selbst:
+Ein Ziel wie in Automationen (ab 2.4.0b4: target = entity_id/device_id/area_id/floor_id/label_id, HA-eigene Auswahl)
+bestimmt, ob jemand da ist. Entitäten zählen direkt; Geräte, Bereiche, Etagen und Labels über ihre Präsenz-,
+Belegungs- und Bewegungsmelder. Alt (bis 2.4.0b3): entities + area, wird beim Lesen ins Ziel übernommen. Die Integration wertet aus und schickt dem Display {"type": "presence", ...}; das Display entscheidet selbst:
 - absent: was bei Abwesenheit passiert (none | saver | off), present: was bei Rückkehr (none | saver | on)
 - live: Live-Aktivitäten nur bei Anwesenheit zeigen; sie laufen im Hintergrund weiter (Automationen schicken sie
   einfach immer an alle Displays)
@@ -20,7 +21,8 @@ ABSENT = ("none", "saver", "off")
 PRESENT = ("none", "saver", "on")
 # Bereich: diese Melder zählen (binary_sensor mit passender Geräteklasse)
 AREA_CLASSES = ("occupancy", "presence", "motion")
-DEFAULTS: dict[str, Any] = {"enabled": False, "entities": [], "area": "", "delay": 300, "absent": "none",
+TARGET_KEYS = ("entity_id", "device_id", "area_id", "floor_id", "label_id")
+DEFAULTS: dict[str, Any] = {"enabled": False, "target": {}, "delay": 300, "absent": "none",
                             "present": "none", "live": True}
 PRESENT_STATES = ("on", "home", "occupied", "detected", "present", "true")
 
@@ -33,9 +35,10 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
 def normalize(c: dict[str, Any]) -> dict[str, Any]:
     out = dict(DEFAULTS)
     out["enabled"] = bool(c.get("enabled"))
-    ents = c.get("entities") if isinstance(c.get("entities"), list) else []
-    out["entities"] = [str(e) for e in ents if isinstance(e, str) and "." in e][:20]
-    out["area"] = str(c.get("area") or "")
+    out["target"] = norm_target(c.get("target"))
+    if not out["target"]:  # alt: entities + area
+        ents = c.get("entities") if isinstance(c.get("entities"), list) else []
+        out["target"] = norm_target({"entity_id": ents, "area_id": c.get("area") or []})
     try:
         out["delay"] = max(0, min(int(c.get("delay", DEFAULTS["delay"])), 86400))
     except (TypeError, ValueError):
@@ -46,13 +49,33 @@ def normalize(c: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def norm_target(t: Any, nested: bool = False) -> dict[str, Any]:
+    """Ziel wie im Target-Selector; Einzelwerte werden Listen, Leeres fällt weg. exclude (HA 2026.12) wie ein Ziel."""
+    if not isinstance(t, dict):
+        return {}
+    out: dict[str, Any] = {}
+    for k in TARGET_KEYS:
+        v = t.get(k)
+        vals = [v] if isinstance(v, str) else v if isinstance(v, list) else []
+        vals = [x for x in dict.fromkeys(str(x) for x in vals if isinstance(x, str) and x)][:50]
+        if k == "entity_id":
+            vals = [x for x in vals if "." in x]
+        if vals:
+            out[k] = vals
+    if not nested and out:
+        ex = norm_target(t.get("exclude"), nested=True)
+        if ex:
+            out["exclude"] = ex
+    return out
+
+
 def validate(changes: dict[str, Any]) -> dict[str, Any]:
     if "absent" in changes and changes["absent"] not in ABSENT:
         raise ValueError(f"absent must be one of {ABSENT}")
     if "present" in changes and changes["present"] not in PRESENT:
         raise ValueError(f"present must be one of {PRESENT}")
-    if "entities" in changes and not isinstance(changes["entities"], list):
-        raise ValueError("entities must be a list")
+    if "target" in changes and not isinstance(changes["target"], dict):
+        raise ValueError("target must be an object")
     return {k: v for k, v in changes.items() if k in DEFAULTS}
 
 
@@ -71,32 +94,61 @@ def is_present_state(entity_id: str, state: str | None) -> bool:
     return False
 
 
-def area_entities(hass: HomeAssistant, area_id: str) -> list[str]:
-    """Melder des Bereichs (eigener Bereich oder über das Gerät) mit Geräteklasse Belegung/Präsenz/Bewegung."""
-    if not area_id:
-        return []
-    from homeassistant.helpers import device_registry as dr, entity_registry as er
+# Auswahl in der Seitenleiste (ha-selector target) und Auflösung von Geräten/Bereichen/Etagen/Labels: dieselben Entitäten
+PICK_DOMAINS = ("person", "device_tracker", "input_boolean")
 
-    ereg, dreg = er.async_get(hass), dr.async_get(hass)
-    out = []
+
+def _matches(hass: HomeAssistant, e: Any) -> bool:
+    if e.disabled_by:
+        return False
+    if e.domain in PICK_DOMAINS:
+        return True
+    if e.domain != "binary_sensor":
+        return False
+    st = hass.states.get(e.entity_id)
+    dc = (st.attributes.get("device_class") if st else None) or e.device_class or e.original_device_class
+    return dc in AREA_CLASSES
+
+
+def _expand(hass: HomeAssistant, target: dict[str, Any]) -> list[str]:
+    from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
+
+    ids = list(target.get("entity_id", []))
+    devs, areas, floors, labels = (set(target.get(k, [])) for k in ("device_id", "area_id", "floor_id", "label_id"))
+    if not (devs or areas or floors or labels):
+        return ids
+    ereg, dreg, areg = er.async_get(hass), dr.async_get(hass), ar.async_get(hass)
+    if floors or labels:
+        for a in areg.async_list_areas():
+            if (floors and a.floor_id in floors) or (labels and labels & set(a.labels or ())):
+                areas.add(a.id)
+    if labels:
+        devs |= {d.id for d in dreg.devices.values() if labels & set(d.labels or ())}
     for e in ereg.entities.values():
-        if e.domain != "binary_sensor" or e.disabled_by:
+        if not _matches(hass, e):
             continue
-        area = e.area_id
-        if not area and e.device_id:
-            dev = dreg.async_get(e.device_id)
-            area = dev.area_id if dev else None
-        if area != area_id:
+        if labels and labels & set(e.labels or ()):
+            ids.append(e.entity_id)
             continue
-        st = hass.states.get(e.entity_id)
-        dc = (st.attributes.get("device_class") if st else None) or e.device_class or e.original_device_class
-        if dc in AREA_CLASSES:
-            out.append(e.entity_id)
-    return out
+        dev = dreg.async_get(e.device_id) if e.device_id else None
+        area = e.area_id or (dev.area_id if dev else None)
+        if (e.device_id and e.device_id in devs) or (area and area in areas):
+            ids.append(e.entity_id)
+    return list(dict.fromkeys(ids))
+
+
+def resolve(hass: HomeAssistant, target: dict[str, Any]) -> list[str]:
+    """Beobachtete Entitäten: Entitäten direkt, Geräte/Bereiche/Etagen/Labels über ihre Melder, minus exclude."""
+    ids = _expand(hass, target)
+    ex = target.get("exclude")
+    if isinstance(ex, dict) and ex:
+        drop = set(_expand(hass, ex))
+        ids = [i for i in ids if i not in drop]
+    return ids
 
 
 def watched(hass: HomeAssistant, cfg: dict[str, Any]) -> list[str]:
-    return list(dict.fromkeys([*cfg["entities"], *area_entities(hass, cfg["area"])]))
+    return resolve(hass, cfg["target"])
 
 
 def evaluate(hass: HomeAssistant, cfg: dict[str, Any]) -> bool | None:
