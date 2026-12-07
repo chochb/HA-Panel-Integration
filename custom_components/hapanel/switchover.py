@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import shlex
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -167,7 +168,8 @@ async def _async_to_original(hass: HomeAssistant, dev_id: str) -> None:
             "settings put global adb_enabled 1",
             f"pm enable {home.split('/')[0]}",
             f"cmd package set-home-activity {home}",
-            f"am broadcast -n {PANEL}/.AutostartReceiver -a {STARGATE_ACTION} --ez on true",
+            # ab 2.4.1b1: the app (2.48b2) keeps the original home and hands a HOME start over to it (HA-Panel#15)
+            f"am broadcast -n {PANEL}/.AutostartReceiver -a {STARGATE_ACTION} --ez on true --es home {shlex.quote(home)}",
             f"am start -n {home}",
             start,
         ])

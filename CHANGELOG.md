@@ -7,6 +7,9 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 - Sonoff NSPanel Pro 86 Gen2: both relays as switches (with app 2.48b2). Their nodes (`/sys/class/st_relay/relay1|2`)
   are root-only after every boot; the integration makes them writable via adb at setup and whenever the panel
   connects. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Switch to the original interface (eWeLink, tablet launcher): HA Panel no longer comes back on its own. The app
+  (2.48b2) now knows the original home screen and hands over to it when Android starts HA Panel as home (e.g. while
+  the eWeLink launcher restarts). Switch once more after updating. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
 
 ## 2.4.0 (2026-12-07)
 
