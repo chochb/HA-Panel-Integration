@@ -1324,7 +1324,7 @@ class HaPanelPanel extends HTMLElement {
       ...(autoBr === false ? [] : [this._sub(this._r(d, "lux_dark")), this._sub(this._r(d, "lux_bright"))])]);
     // ab 0.64.0: Schoner-Karten rechts im selben Reiter
     const [[saverCard], [photos]] = this._areaSaver(d);
-    return [[timing, wake, light], [saverCard, photos]];
+    return [[timing, wake, this._presence(d), light], [saverCard, photos]];
   }
 
   // --- Auswirkungen (HP-111): was die aktuellen Einstellungen bewirken, in einem Satz ---
@@ -1382,7 +1382,9 @@ class HaPanelPanel extends HTMLElement {
     if (b.enabled === false) return this._t("Weggewischte Live-Aktivitäten bleiben nur als Leuchtbalken am Rand.");
     const pos = { start: this._t("links vor den Badges"), center: this._t("mittig"), end: this._t("rechts nach den Badges") }[b.pos || "center"];
     const views = (b.views || []).length ? this._t("auf {0} Seiten", (b.views || []).length) : this._t("auf allen Seiten");
-    return this._t("Weggewischte Live-Aktivitäten erscheinen {0} in der Badge-Leiste, {1}{2}.", pos, views, b.row !== false ? this._t("; fehlt die Leiste, wird sie eingeblendet") : "");
+    const first = b.mode === "badge" ? this._t("Live-Aktivitäten erscheinen gleich {0} in der Badge-Leiste, {1}{2}.", pos, views, b.row !== false ? this._t("; fehlt die Leiste, wird sie eingeblendet") : "")
+      : this._t("Weggewischte Live-Aktivitäten erscheinen {0} in der Badge-Leiste, {1}{2}.", pos, views, b.row !== false ? this._t("; fehlt die Leiste, wird sie eingeblendet") : "");
+    return b.saver ? `${first} ${this._t("Im Schoner stehen sie unter der Uhr.")}` : first;
   }
 
   _areaSaver(d) {
@@ -1400,8 +1402,73 @@ class HaPanelPanel extends HTMLElement {
       ["look-dash", [this._r(d, "header"), this._r(d, "zoom"), this._prebuild(d)]]);
   }
 
-  // ab 0.61.0b10: Live-Badges unter Funktionen
-  _areaFeatures(d) { return [[this._liveBadges(d), this._voice(d)], [this._gestures(d), this._features(d)]]; }
+  // ab 0.61.0b10: Live-Badges unter Funktionen; ab 2.4.0 Akkuautomatik (nur Displays mit Akku)
+  _areaFeatures(d) { return [[this._liveBadges(d), this._voice(d)], [this._battery(d), this._gestures(d), this._features(d)]]; }
+
+  // --- Anwesenheit (ab 2.4.0, HP-118) ---
+  _presence(d) {
+    const p = d.presence || {};
+    const ps = d.presence_state || {};
+    const save = (changes) => this._call({ type: "hapanel/config/presence", device_id: d.id, changes });
+    const card = this._card(this._t("Anwesenheit"), { help: this._t("Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display steuert danach Bildschirm und Live-Aktivitäten selbst; Automationen schicken Live-Aktivitäten einfach an alle Displays.") });
+    const c = card.content;
+    this._headToggle(card, !!p.enabled, (on) => save({ enabled: on }));
+    if (!p.enabled) return card;
+    c.append(this._effect(this._fxPresence(d)));
+    const ents = p.entities || [];
+    const st = this._hass.states;
+    ents.forEach((e, i) => c.append(this._row(st[e]?.attributes?.friendly_name || e, { status: `${e} · ${st[e] ? this._fmt(st[e]) : this._t("fehlt")}` },
+      this._el("button", { class: "t", onclick: () => save({ entities: ents.filter((_, j) => j !== i) }) }, this._t("Entfernen")))));
+    c.append(this._row(this._t("Melder hinzufügen"), { help: this._t("Präsenz- oder Bewegungsmelder, Person, Schalter … Jemand ist da, wenn einer davon an bzw. zuhause ist.") },
+      this._entityBtn("", { domains: ["binary_sensor", "person", "device_tracker", "input_boolean", "switch", "zone", "sensor"], label: this._t("Entität wählen") },
+        (x) => { if (x && !ents.includes(x)) save({ entities: [...ents, x] }); })));
+    const areas = Object.values(this._hass.areas || {}).map((a) => [a.area_id, a.name]).sort((a, b) => a[1].localeCompare(b[1]));
+    c.append(this._row(this._t("Bereich"), { help: this._t("Alle Präsenz-, Belegungs- und Bewegungsmelder dieses Bereichs zählen mit") },
+      this._select(p.area || "", [["", this._t("– keiner –")], ...areas], (x) => save({ area: x }))));
+    if ((ps.watched || []).length && p.area) c.append(this._sub(this._el("div", { class: "muted" }, this._t("Beobachtet: {0}", ps.watched.map((e) => st[e]?.attributes?.friendly_name || e).join(", ")))));
+    c.append(this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
+      this._pick(p.absent || "saver", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => save({ absent: x }))));
+    c.append(this._sub(this._row(this._t("Abwesend nach"), { help: this._t("So lange muss niemand erkannt werden (Bewegungsmelder fallen oft kurz ab)") },
+      this._num(Math.round((p.delay ?? 300) / 60), { min: 0, max: 1440, step: 1, unit: "min" }, (v) => save({ delay: Math.round(v * 60) })))));
+    c.append(this._row(this._t("Bei Rückkehr"), { help: this._t("Was das Display tut, wenn wieder jemand da ist") },
+      this._pick(p.present || "on", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => save({ present: x }))));
+    c.append(this._row(this._t("Live-Aktivitäten nur bei Anwesenheit"), { help: this._t("Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter und erscheinen, sobald jemand da ist") },
+      this._toggle(p.live !== false, (on) => save({ live: on }))));
+    return card;
+  }
+
+  _fxPresence(d) {
+    const p = d.presence || {};
+    const ps = d.presence_state || {};
+    if (!(p.entities || []).length && !(ps.watched || []).length) return this._t("Noch kein Melder gewählt.");
+    const now = ps.present === true ? this._t("Jetzt: jemand da.") : ps.present === false ? this._t("Jetzt: niemand da.") : ps.waiting ? this._t("Jetzt: niemand erkannt, Wartezeit läuft.") : "";
+    const abs = { none: this._t("nichts"), saver: this._t("Schoner"), off: this._t("Bildschirm aus") }[p.absent || "saver"];
+    return `${now} ${this._t("Nach {0} ohne Anwesenheit: {1}.", this._dur(p.delay ?? 300), abs)}${p.live !== false ? ` ${this._t("Live-Aktivitäten nur bei Anwesenheit.")}` : ""}`.trim();
+  }
+
+  // --- Akkuautomatik (ab 2.4.0, HP-117) ---
+  _battery(d) {
+    const bs = d.battery_state || {};
+    if (!(d.features || []).includes("battery") && bs.level == null) return null;
+    const b = d.battery_auto || {};
+    const save = (changes) => this._call({ type: "hapanel/config/battery", device_id: d.id, changes });
+    const card = this._card(this._t("Akkuautomatik"), { help: this._t("Android lässt das Laden nicht abschalten. HA Panel schaltet deshalb die Steckdose des Netzteils: ein, wenn der Akku leer wird, aus, wenn er voll genug ist. Schont den Akku bei Dauerbetrieb.") });
+    const c = card.content;
+    this._headToggle(card, !!b.enabled, (on) => save({ enabled: on }));
+    const lvl = bs.level != null ? `${bs.level} %${bs.charging ? ` · ${this._t("lädt")}` : ""}` : "–";
+    if (!b.enabled) { c.append(this._valRow(this._t("Akku"), lvl)); return card; }
+    c.append(this._effect(b.switch ? this._t("Lädt ab {0} % und hört bei {1} % auf.", b.start ?? 20, b.stop ?? 80) : this._t("Noch keine Steckdose gewählt.")));
+    c.append(this._valRow(this._t("Akku"), lvl));
+    c.append(this._row(this._t("Steckdose"), { help: this._t("Schalter, an dem das Netzteil hängt (switch, input_boolean, light)") },
+      this._entityBtn(b.switch || "", { domains: ["switch", "input_boolean", "light", "fan"], label: this._t("Entität wählen") }, (x) => save({ switch: x }))));
+    c.append(this._row(this._t("Laden ein bei"), null, this._num(b.start ?? 20, { min: 5, max: 95, step: 5, unit: "%" }, (v) => save({ start: v }))));
+    c.append(this._row(this._t("Laden aus bei"), null, this._num(b.stop ?? 80, { min: 10, max: 100, step: 5, unit: "%" }, (v) => save({ stop: v }))));
+    c.append(this._row(this._t("Bei Trennung einschalten"), { help: this._t("Meldet sich das Display so lange nicht (Akku leer?), wird die Steckdose eingeschaltet") },
+      this._toggle(b.offline_on !== false, (on) => save({ offline_on: on }))));
+    if (b.offline_on !== false) c.append(this._sub(this._row(this._t("Nach"), null, this._num(b.offline_min ?? 10, { min: 1, max: 1440, step: 1, unit: "min" }, (v) => save({ offline_min: v })))));
+    if (bs.last) c.append(this._el("div", { class: "muted" }, this._t("Zuletzt: {0} bei {1} %", bs.last.action === "on" ? this._t("eingeschaltet") : this._t("ausgeschaltet"), bs.last.level ?? "–")));
+    return card;
+  }
 
   // ab 2.2.3b3: Befunde automatischer Dashboards (keine Reparatur, weil nicht bearbeitbar) hier als Liste
   _autoFindings(d) {
@@ -2256,6 +2323,13 @@ class HaPanelPanel extends HTMLElement {
     this._headToggle(card, b.enabled !== false, (on) => save({ enabled: on }));
     if (b.enabled === false) return card;
     c.append(this._effect(this._fxBadges(d)));
+    // ab 2.4.0 (HP-116): gleich als Badge statt Leiste; Live-Badges auch im Bildschirmschoner
+    c.append(this._row(this._t("Live-Aktivität zeigen"), { help: this._t("Als Leiste: neue Aktivität erscheint groß oben, wegwischen macht sie zum Badge. Als Badge: sie erscheint gleich als Badge in der Badge-Leiste und verschwindet mit dem Ende der Aktivität. Tippen auf das Badge öffnet sie groß.") },
+      this._pick(b.mode || "bar", [["bar", this._t("Als Leiste")], ["badge", this._t("Als Badge")]], (x) => save({ mode: x }))));
+    c.append(this._row(this._t("Im Bildschirmschoner"), { help: this._t("Laufende Live-Aktivitäten als Badges auch im Bildschirmschoner zeigen") },
+      this._toggle(!!b.saver, (on) => save({ saver: on }))));
+    if (b.saver) c.append(this._sub(this._row(this._t("Tippen im Schoner"), { help: this._t("Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.") },
+      this._pick(b.saver_tap || "keep", [["keep", this._t("Schoner bleibt")], ["close", this._t("Schoner beenden")]], (x) => save({ saver_tap: x })))));
     // Seiten des Dashboards: ab 0.64.0 (R2) Mehrfachauswahl wie überall (_multi); alle gewählt = leer gespeichert (= alle, auch neue Seiten)
     const opts = (this._viewsOf(d) || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
     const sel = (b.views || []).filter((p) => opts.some(([x]) => x === p));

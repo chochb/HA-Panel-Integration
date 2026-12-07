@@ -18,7 +18,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import assist_satellite, cards, daynight, gestures, layout, saver, thermostat
+from . import assist_satellite, battery, cards, daynight, gestures, layout, presence, saver, thermostat
 from .const import DOMAIN, STATIC_URL, is_shelly
 from .devices import DeviceError, display_name, get_hub
 
@@ -30,7 +30,7 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_config_saver, ws_config_badges, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
+                    ws_config_voice, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban):
         websocket_api.async_register_command(hass, handler)
@@ -92,6 +92,11 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "key_sources": gestures.sources(dev),
         # ab 0.59.0: Dynamic Badges (Live-Aktivitäten als Badges)
         "badges": _badges(hass, dev_id),
+        # ab 2.4.0: Anwesenheit (HP-118) und Akkuautomatik (HP-117) mit aktuellem Stand
+        "presence": presence.config(dev),
+        "presence_state": hub.presence.status(dev_id) if getattr(hub, "presence", None) else {},
+        "battery_auto": battery.config(dev),
+        "battery_state": hub.battery_auto.status(dev_id) if getattr(hub, "battery_auto", None) else {},
         "wake_words": assist_satellite.WAKE_WORDS,
         # ab 0.51.0 (HP-091): Entitäten des Displays für die Bereiche Anzeige, Bildschirm, Wartung, Diagnose
         "entities": layout.entities(hass, dev_id),
@@ -187,6 +192,40 @@ def _area(hass: HomeAssistant, dev_id: str) -> str | None:
 def _ordered(hub) -> list[str]:
     ids = list(hub.devices)
     return sorted(ids, key=lambda d: (hub.devices[d].get("order", len(ids) + ids.index(d)), ids.index(d)))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/presence", vol.Required("device_id"): str,
+                                  vol.Required("changes"): dict})
+@websocket_api.async_response
+async def ws_config_presence(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 2.4.0 (HP-118): Anwesenheit je Display (Entitäten, Bereich, Wartezeit, Verhalten)."""
+    await _set_cfg(hass, connection, msg, "async_set_presence_config")
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/battery", vol.Required("device_id"): str,
+                                  vol.Required("changes"): dict})
+@websocket_api.async_response
+async def ws_config_battery(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 2.4.0 (HP-117): Akkuautomatik je Display (Steckdose, Ladegrenzen, Schutz bei Trennung)."""
+    await _set_cfg(hass, connection, msg, "async_set_battery_config")
+    hub = get_hub(hass)
+    if getattr(hub, "battery_auto", None):
+        hub.battery_auto.async_check(msg["device_id"])
+
+
+async def _set_cfg(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any], method: str) -> None:
+    hub = get_hub(hass)
+    try:
+        await getattr(hub, method)(msg["device_id"], msg["changes"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    except (TypeError, ValueError) as err:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
 
 
 @websocket_api.require_admin

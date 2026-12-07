@@ -377,6 +377,9 @@ class DeviceHub:
             self.push_voice(dev_id)
         if entry.get("saver"):
             self.push_saver(dev_id)
+        # ab 2.4.0 (HP-118): Anwesenheit (auch „unbekannt“, damit ein Display nach dem Abwählen nicht hängen bleibt)
+        if getattr(self, "presence", None) is not None:
+            self.presence.push(dev_id)
         # ab 1.3.0 auch für die Tastenbelegung (Werkseinstellung Ein/Aus-Taste)
         if isinstance(entry.get("gesture_combos"), list) or isinstance(entry.get("key_actions"), list) or "power" in ((entry.get("hardware") or {}).get("buttons") or []):
             self.push_gestures(dev_id)
@@ -671,6 +674,38 @@ class DeviceHub:
         if cfg["enabled"] != was:
             async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
         self.push_saver(dev_id)
+        return cfg
+
+    # --- Anwesenheit (ab 2.4.0, HP-118, presence.py) und Akkuautomatik (HP-117, battery.py) ---
+
+    async def async_set_presence_config(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
+        """Anwesenheit ändern (Schlüssel wie presence.DEFAULTS); Display bekommt den neuen Stand sofort."""
+        from . import presence
+
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        cfg = presence.normalize({**presence.config(dev), **presence.validate(changes)})
+        dev["presence"] = cfg
+        self._save()
+        if getattr(self, "presence", None) is not None:
+            self.presence.refresh()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        return cfg
+
+    async def async_set_battery_config(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
+        """Akkuautomatik ändern (Schlüssel wie battery.DEFAULTS) und gleich prüfen."""
+        from . import battery
+
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        cfg = battery.normalize({**battery.config(dev), **battery.validate(changes)})
+        dev["battery_auto"] = cfg
+        self._save()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         return cfg
 
     # --- Gesten-Builder (ab 0.61.0, HP-108, gestures.py) ---

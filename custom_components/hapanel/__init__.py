@@ -170,6 +170,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(async_track_state_change_event(hass, ["sun.sun"], hub.daynight.async_check))
     hub.daynight.async_check()
 
+    # ab 2.4.0 (HP-118): Anwesenheit je Display; (HP-117) Akkuautomatik über eine Steckdose
+    from .battery import INTERVAL as _BAT_INTERVAL, BatteryAuto
+    from .presence import PresenceWatch
+
+    hub.presence = PresenceWatch(hass, hub)
+    entry.async_on_unload(hub.presence.start())
+    for _ev in (_ar.EVENT_AREA_REGISTRY_UPDATED, _dr.EVENT_DEVICE_REGISTRY_UPDATED, _er.EVENT_ENTITY_REGISTRY_UPDATED):
+        entry.async_on_unload(hass.bus.async_listen(_ev, hub.presence.refresh))
+    hub.battery_auto = BatteryAuto(hass, hub)
+    entry.async_on_unload(async_track_time_interval(hass, hub.battery_auto.async_check, _BAT_INTERVAL))
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, hub.battery_auto.async_check))
+
     # ab 0.38.0 stand-alone: Meldungen aus der Zeit mit ShellyElevate entfernen
     for domain, iid in list(ir.async_get(hass).issues):
         if domain == DOMAIN and iid.startswith(("elevate_", "adb_fallback_")):

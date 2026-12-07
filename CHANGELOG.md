@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.0b2 (beta)
+
+- Presence (HP-118): per display, pick presence/motion sensors, people or an area. When nobody is there the display
+  shows the screensaver or turns the screen off (after a delay), and wakes again when someone returns. Live activities
+  can be limited to presence: automations just send them to all displays, each display decides (app 2.47).
+- Battery automation (HP-117): displays with a battery switch a plug (switch, input_boolean, light) on at ≤ 20 % and
+  off at ≥ 80 % (adjustable); if the display stays disconnected for 10 min, the plug is turned on.
+- Live badges (HP-116): new options "show live activity as badge right away" and "live badges in the screensaver"
+  (tap keeps the screensaver or ends it).
+
 ## 2.4.0b1 (beta)
 
 - Automatic dashboards: the *simon42 M3* strategy (simon42 dashboard rendered with M3 Cards) works on the display;
