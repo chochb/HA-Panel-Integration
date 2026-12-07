@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.2.3b2 (beta)
+
+- Switch back to the original interface now also outside Shelly: **Sonoff NSPanel Pro** → eWeLink, **Android
+  tablets** → the Android home screen used before HA Panel, then the HA Companion app (if installed). Sidebar HA Panel
+  › System › Remote maintenance › *Switch to …*; HA Panel stays installed and rests until you switch back.
+  ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+
 ## 2.2.3b1 (beta)
 
 - New action **Android settings** per display (sidebar HA Panel › *Now*, optionally also as a button entity): opens the

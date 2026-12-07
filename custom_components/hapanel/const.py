@@ -49,7 +49,9 @@ def is_shelly(dev: dict | None) -> bool:
     """Shelly Wall Display (Stargate available)? By model, or if the display already runs with Stargate."""
     dev = dev or {}
     model = str(dev.get("model") or "").strip()
-    return model in SHELLY_MODELS or model.upper().startswith("SAWD-") or dev.get("app") == "stargate"
+    # ab 2.2.3b2: other devices can also run their original app ("app" == "stargate"), they then carry "original_home"
+    return (model in SHELLY_MODELS or model.upper().startswith("SAWD-")
+            or (dev.get("app") == "stargate" and not dev.get("original_home")))
 
 
 def model_name(model: str | None) -> str | None:

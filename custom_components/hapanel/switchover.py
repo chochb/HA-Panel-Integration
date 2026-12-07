@@ -32,6 +32,31 @@ PANEL = installer.PANEL_PACKAGE
 PANEL_HOME = f"{PANEL}/.MainActivity"
 STARGATE_ACTION = "io.github.chochb.hapanel.STARGATE"
 ISSUE_PREFIX = "stargate_"
+# ab 2.2.3b2 (HA-Panel#15): back to the original interface also on other devices – Sonoff NSPanel Pro (eWeLink
+# launcher) and Android tablets (Android launcher, then the HA Companion app if installed)
+EWELINK = "com.eWeLinkControlPanel"
+COMPANION = ("io.homeassistant.companion.android", "io.homeassistant.companion.android.minimal")
+ORIGINAL_NAMES = {"stargate": "Shelly Stargate", "ewelink": "eWeLink", "companion": "HA Companion"}
+
+
+def original_kind(dev: dict[str, Any]) -> str:
+    """Original interface of the display: stargate (Shelly), ewelink (Sonoff NSPanel Pro) or companion (tablets)."""
+    from .const import MODEL_VENDORS  # noqa: PLC0415
+
+    if is_shelly(dev):
+        return "stargate"
+    return "ewelink" if MODEL_VENDORS.get(str(dev.get("model") or "")) == "Sonoff" else "companion"
+
+
+def pick_home(lines: list[str], kind: str, stored: str | None = None) -> str | None:
+    """Home activity to switch to, from `cmd package query-activities --brief` lines (pkg/activity)."""
+    homes = [x.strip() for x in lines if "/" in x and not x.strip().startswith(PANEL + "/")]
+    homes = [h for h in homes if not h.startswith("com.android.settings/")]  # FallbackHome, no real launcher
+    if stored and stored in homes:
+        return stored
+    if kind == "ewelink":
+        return next((h for h in homes if h.startswith(EWELINK + "/")), None)
+    return homes[0] if homes else None
 
 
 def _ctx(hass: HomeAssistant, dev_id: str) -> tuple[Any, dict[str, Any], str, str]:
@@ -121,10 +146,41 @@ def _issue(hass: HomeAssistant, dev_id: str, title: str) -> None:
     )
 
 
+async def _async_to_original(hass: HomeAssistant, dev_id: str) -> None:
+    """ab 2.2.3b2: non-Shelly devices – original launcher as home, HA Panel rests (same app mode as with Stargate)."""
+    hub, dev, host, title = _ctx(hass, dev_id)
+    kind = original_kind(dev)
+    async with installer.adb_open(hass, dev_id, host):
+        ch = await installer.async_channel(hass, host, title)
+        out = await ch.async_shell("cmd package query-activities --brief -a android.intent.action.MAIN "
+                                   "-c android.intent.category.HOME") or ""
+        home = pick_home(out.replace("\r", "").splitlines(), kind, dev.get("original_home"))
+        if not home:
+            raise HomeAssistantError(f"No other home screen found on {title}")
+        start = f"am start -n {home}"
+        if kind == "companion":
+            pkgs = (await ch.async_shell("pm list packages io.homeassistant.companion.android") or "").replace("\r", "")
+            app = next((p for p in COMPANION if f"package:{p}\n" in pkgs + "\n"), None)
+            if app:
+                start = f"monkey -p {app} -c android.intent.category.LAUNCHER 1"
+        await _shell(hass, host, title, [
+            "settings put global adb_enabled 1",
+            f"pm enable {home.split('/')[0]}",
+            f"cmd package set-home-activity {home}",
+            f"am broadcast -n {PANEL}/.AutostartReceiver -a {STARGATE_ACTION} --ez on true",
+            f"am start -n {home}",
+            start,
+        ])
+    dev["app"] = "stargate"
+    dev["original_home"] = home
+    hub._save()  # noqa: SLF001
+
+
 async def async_to_stargate(hass: HomeAssistant, dev_id: str) -> None:
     hub, dev, host, title = _ctx(hass, dev_id)
     if not is_shelly(dev):
-        raise HomeAssistantError("Switching to Shelly Stargate is only available on Shelly Wall Displays")
+        await _async_to_original(hass, dev_id)
+        return
     async with installer.adb_open(hass, dev_id, host):
         await _shell(hass, host, title, [
             "settings put global adb_enabled 1",

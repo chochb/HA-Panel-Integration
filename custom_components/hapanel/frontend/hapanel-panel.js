@@ -944,7 +944,7 @@ class HaPanelPanel extends HTMLElement {
       onclick: () => this._go("system") }, this._el("span", { class: "k" }, this._t("Befunde")), String(pr.value)));
     if (d.ha_device) box.append(this._el("button", { class: "badge link", title: this._t("Geräteseite in Home Assistant öffnen"),
       onclick: () => { history.pushState(null, "", `/config/devices/device/${d.ha_device}`); window.dispatchEvent(new CustomEvent("location-changed")); } },
-    d.app === "stargate" ? this._t("Shelly-Gerät öffnen") : this._t("Gerät öffnen"), this._el("span", { class: "car" }, "›")));
+    d.app === "stargate" && d.is_shelly !== false ? this._t("Shelly-Gerät öffnen") : this._t("Gerät öffnen"), this._el("span", { class: "car" }, "›")));
     return box;
   }
 
@@ -1573,13 +1573,21 @@ class HaPanelPanel extends HTMLElement {
     };
     // ab 1.4.0: Stargate-Wechsel und Werkseinstellung (Shelly-RPC) nur auf Shelly Wall Displays
     const shelly = d.is_shelly !== false;
-    const remote = this._card(this._t("Fernwartung"), { sub: stargate ? this._t("Läuft mit Shelly Stargate") : this._t("Läuft mit HA Panel"),
-      help: shelly ? this._t("Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit.") : null });
+    // ab 2.2.3b2: auch NSPanel Pro (eWeLink) und Tablets (Android-Startbildschirm, dann HA Companion)
+    const orig = d.original_name || "Shelly Stargate";
+    const remote = this._card(this._t("Fernwartung"), { sub: stargate ? this._t("Läuft mit {0}", orig) : this._t("Läuft mit HA Panel"),
+      help: shelly ? this._t("Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert; Shelly- bzw. HA-Panel-Eintrag in HA werden passend aktiviert, übernommene Entitäts-IDs wandern mit.")
+        : this._t("Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert und ruht, bis du zurückschaltest.") });
     const c = remote.content;
     const adb = this._r(d, "adb");
     if (adb) c.append(adb);
     if (shelly) c.append(this._row(stargate ? this._t("Zu HA Panel wechseln") : this._t("Zu Shelly Stargate wechseln"),
       { help: stargate ? this._t("HA Panel wieder als Startbildschirm, Shelly-Eintrag wird deaktiviert") : this._t("Shelly-App als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann") },
+      act(stargate ? "hapanel" : "stargate", this._t("Umschalten"))));
+    else c.append(this._row(stargate ? this._t("Zu HA Panel wechseln") : this._t("Zu {0} wechseln", orig),
+      { help: stargate ? this._t("HA Panel wieder als Startbildschirm")
+        : d.original === "companion" ? this._t("Android-Startbildschirm wie vor HA Panel, danach startet die HA Companion App (falls installiert); adb bleibt an, damit HA Panel zurückschalten kann")
+        : this._t("{0} als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann", orig) },
       act(stargate ? "hapanel" : "stargate", this._t("Umschalten"))));
     if (d.shelly) c.append(this._el("div", { class: "muted" }, this._t("Shelly-Integration: {0}", d.shelly)));
     const danger = this._card(this._t("Gefahrenzone"), { help: this._t("Nicht rückgängig zu machen. Zweimal antippen (Sicherheitsabfrage).") });

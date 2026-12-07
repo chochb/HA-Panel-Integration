@@ -39,5 +39,6 @@ your test report.
 
 ## Back to the eWeLink interface
 
-Not automated yet. Until then: uninstall HA Panel (*Uninstall* in the sidebar) or choose the eWeLink launcher as
-home app in Android settings. Your hardware report tells us which package to switch to.
+From integration 2.2.3b2: sidebar **HA Panel › your panel › System › Remote maintenance › Switch to eWeLink**. The
+eWeLink launcher becomes the home screen again, HA Panel stays installed and rests; *Switch to HA Panel* brings it
+back. adb stays on so HA Panel can switch back.

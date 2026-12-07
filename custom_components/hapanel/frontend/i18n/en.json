@@ -650,5 +650,11 @@
   "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Removes the app from the display and the display from HA Panel; Android then uses its own home screen again. Settings remain backed up and return when you set it up again.",
   "Android-Einstellungen": "Android settings",
   "Öffnet die Android-Einstellungen auf dem Display (WLAN, Ton, Datum …)": "Opens the Android settings on the display (Wi-Fi, sound, date …)",
-  "Öffnen": "Open"
+  "Öffnen": "Open",
+  "Läuft mit {0}": "Running {0}",
+  "Umschalten wechselt den Startbildschirm. HA Panel bleibt installiert und ruht, bis du zurückschaltest.": "Switching changes the home screen. HA Panel stays installed and rests until you switch back.",
+  "Zu {0} wechseln": "Switch to {0}",
+  "HA Panel wieder als Startbildschirm": "HA Panel as home screen again",
+  "Android-Startbildschirm wie vor HA Panel, danach startet die HA Companion App (falls installiert); adb bleibt an, damit HA Panel zurückschalten kann": "Android home screen as before HA Panel, then the HA Companion app starts (if installed); adb stays on so HA Panel can switch back",
+  "{0} als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann": "{0} as home screen; adb stays on so HA Panel can switch back"
 }

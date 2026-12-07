@@ -82,3 +82,26 @@ def test_is_shelly() -> None:
         assert not is_shelly({"model": model})
     assert is_shelly({"model": "T65", "app": "stargate"})
     assert not is_shelly(None)
+
+
+def test_original_interface() -> None:
+    """ab 2.2.3b2: switch back to eWeLink (NSPanel Pro) or the Android launcher + HA Companion (tablets)."""
+    from custom_components.hapanel.const import is_shelly
+    from custom_components.hapanel.switchover import original_kind, pick_home
+
+    assert original_kind({"model": "Pegasus"}) == "stargate"
+    assert original_kind({"model": "NSPanelProGen2"}) == "ewelink"
+    assert original_kind({"model": "SM-X200"}) == "companion"
+    homes = ["com.eWeLinkControlPanel/com.coolkit.nspanelpro.ui.activity.MainActivity",
+             "io.github.chochb.hapanel/io.github.chochb.hapanel.MainActivity",
+             "uk.nktnet.webviewkiosk/uk.nktnet.webviewkiosk.HomeActivity",
+             "com.android.settings/com.android.settings.FallbackHome"]
+    assert pick_home(homes, "ewelink") == homes[0]
+    assert pick_home(homes[1:], "ewelink") is None
+    tablet = ["io.github.chochb.hapanel/io.github.chochb.hapanel.MainActivity",
+              "com.android.launcher3/.uioverrides.QuickstepLauncher"]
+    assert pick_home(tablet, "companion") == tablet[1]
+    assert pick_home(homes, "companion", stored=homes[2]) == homes[2]
+    # a tablet running its original launcher is still no Shelly display
+    assert not is_shelly({"model": "SM-X200", "app": "stargate", "original_home": tablet[1]})
+    assert is_shelly({"app": "stargate"})

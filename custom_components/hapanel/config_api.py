@@ -107,10 +107,25 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "app": dev.get("app") or "hapanel",
         # ab 1.4.0: Shelly Wall Display? Only then switching to Stargate and the factory reset (Shelly RPC)
         "is_shelly": is_shelly(dev),
+        # ab 2.2.3b2: original interface to switch to (stargate | ewelink | companion) and its name
+        "original": _original(dev),
+        "original_name": _original_name(dev),
         "shelly": _shelly_title(hass, dev),
         # ab 0.53.4: Gerät in HA zum Verlinken (HA Panel oder im Stargate-Betrieb das Shelly-Gerät)
         "ha_device": _ha_device(hass, dev_id, dev),
     }
+
+
+def _original(dev: dict[str, Any]) -> str:
+    from .switchover import original_kind  # noqa: PLC0415
+
+    return original_kind(dev)
+
+
+def _original_name(dev: dict[str, Any]) -> str:
+    from .switchover import ORIGINAL_NAMES  # noqa: PLC0415
+
+    return ORIGINAL_NAMES[_original(dev)]
 
 
 def _badges(hass: HomeAssistant, dev_id: str) -> dict[str, Any]:
@@ -608,7 +623,7 @@ async def ws_device_app(hass: HomeAssistant, connection: websocket_api.ActiveCon
     if dev_id not in hub.devices:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
-    if msg["action"] in ("stargate", "factory_reset") and not is_shelly(hub.devices[dev_id]):
+    if msg["action"] == "factory_reset" and not is_shelly(hub.devices[dev_id]):
         connection.send_error(msg["id"], websocket_api.ERR_NOT_SUPPORTED, "Only available on Shelly Wall Displays")
         return
     run = {"stargate": switchover.async_to_stargate, "hapanel": switchover.async_to_hapanel,
