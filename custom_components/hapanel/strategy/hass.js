@@ -45,13 +45,24 @@
   };
   h.loadFragmentTranslation = function () { return Promise.resolve(h.localize); };
   h.callService = function () { return Promise.reject(new Error('not available')); };
-  h.callApi = function () { return Promise.reject(new Error('not available')); };
+  // calendars like the REST API (the integration asks calendar.get_events); everything else is not available here
+  h.callApi = function (method, path) {
+    if (method === 'GET' && /^calendars\/[^/?]+\?/.test(String(path))) return h.callWS({ type: '__api', path: String(path) });
+    return Promise.reject(new Error('not available'));
+  };
   h.fetchWithAuth = function () { return Promise.reject(new Error('not available')); };
   h.hassUrl = function (p) { return p || ''; };
+  var SUBS = ['weather/subscribe_forecast', 'todo/item/subscribe'];
   h.connection = {
     haVersion: d.config.version,
     subscribeEvents: function () { return Promise.resolve(function () {}); },
-    subscribeMessage: function () { return Promise.resolve(function () {}); },
+    // forecast and to-do items: the first event comes from the integration (the background refresh renders again later)
+    subscribeMessage: function (cb, msg) {
+      if (msg && SUBS.indexOf(msg.type) >= 0) {
+        h.callWS({ type: '__sub', msg: msg }).then(function (ev) { try { cb(ev); } catch (e) { console.warn('hp sub ' + msg.type + ': ' + e); } }, function () {});
+      }
+      return Promise.resolve(function () {});
+    },
     sendMessagePromise: function (m) { return h.callWS(m); },
     addEventListener: function () {}, removeEventListener: function () {},
   };

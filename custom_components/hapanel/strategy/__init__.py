@@ -188,6 +188,7 @@ class _Bridge:
     def __init__(self, hass: HomeAssistant, user: Any, refresh_token: Any) -> None:
         self.hass = hass
         self._futs: dict[int, asyncio.Future] = {}
+        self._evts: dict[int, asyncio.Future] = {}
         self._id = 0
         # HA 2026.12 added a required `remote` (client address, for logs); older versions do not know it.
         # Argument names from the code object: inspect.signature would evaluate annotations (TYPE_CHECKING-only names).
@@ -203,6 +204,11 @@ class _Bridge:
             except ValueError:
                 return
         for m in msg if isinstance(msg, list) else [msg]:
+            if isinstance(m, dict) and m.get("type") == "event":
+                evt = self._evts.pop(m.get("id"), None)
+                if evt is not None and not evt.done():
+                    evt.set_result(m.get("event"))
+                continue
             if not isinstance(m, dict) or m.get("type") != "result":
                 continue
             fut = self._futs.pop(m.get("id"), None)
@@ -220,6 +226,47 @@ class _Bridge:
             err = res.get("error") or {}
             raise StrategyError(err.get("code") or "failed", err.get("message") or "error")
         return res.get("result")
+
+    async def first_event(self, payload: dict[str, Any], timeout: float = 10) -> Any:
+        """First event of a subscription (forecast, to-do items), then unsubscribe."""
+        self._id += 1
+        msg_id = self._id
+        fut = self.hass.loop.create_future()
+        evt = self.hass.loop.create_future()
+        self._futs[msg_id] = fut
+        self._evts[msg_id] = evt
+        try:
+            self.conn.async_handle({**payload, "id": msg_id})
+            res = await asyncio.wait_for(fut, timeout)
+            if not res.get("success"):
+                err = res.get("error") or {}
+                raise StrategyError(err.get("code") or "failed", err.get("message") or "error")
+            return await asyncio.wait_for(evt, timeout)
+        finally:
+            self._evts.pop(msg_id, None)
+            try:
+                await self.call({"type": "unsubscribe_events", "subscription": msg_id}, 5)
+            except Exception:  # noqa: BLE001 - already gone
+                pass
+
+    async def calendar_events(self, path: str) -> list[dict[str, Any]]:
+        """REST calendars/<entity>?start=&end= like the frontend's callApi, through the calendar.get_events service."""
+        from urllib.parse import parse_qs, urlsplit  # noqa: PLC0415
+
+        parts = urlsplit(path)
+        entity = parts.path.split("/", 1)[1]
+        q = parse_qs(parts.query)
+        res = await self.call({
+            "type": "call_service", "domain": "calendar", "service": "get_events", "target": {"entity_id": entity},
+            "service_data": {"start_date_time": q["start"][0], "end_date_time": q["end"][0]}, "return_response": True,
+        })
+        events = (((res or {}).get("response") or {}).get(entity) or {}).get("events") or []
+
+        def when(v: Any) -> dict[str, str]:
+            v = str(v or "")
+            return {"date": v} if len(v) == 10 else {"dateTime": v}
+
+        return [{**e, "start": when(e.get("start")), "end": when(e.get("end"))} for e in events]
 
     def close(self) -> None:
         try:
@@ -525,8 +572,14 @@ class StrategyEngine:
 
         def ws_sync(msg: dict[str, Any]) -> dict[str, Any]:
             msg = {k: v for k, v in msg.items() if k != "id"}
+            if msg.get("type") == "__sub":
+                coro = bridge.first_event(msg["msg"])
+            elif msg.get("type") == "__api":
+                coro = bridge.calendar_events(str(msg.get("path") or ""))
+            else:
+                coro = bridge.call(msg)
             try:
-                return {"ok": asyncio.run_coroutine_threadsafe(bridge.call(msg), loop).result(20)}
+                return {"ok": asyncio.run_coroutine_threadsafe(coro, loop).result(20)}
             except StrategyError as err:
                 return {"err": {"code": err.code, "message": str(err)}}
             except Exception as err:  # noqa: BLE001 - reported to the strategy
@@ -732,6 +785,8 @@ class StrategyEngine:
                     m = re.search(r"Error loading the (?:dashboard|view) strategy:\\n> ([^\"]+)", txt)
                     if m:
                         raise StrategyError("failed", m.group(1)[:300])
+                if ctx.eval("__hpLiveCount()"):
+                    self._settle(ctx, out, ws_sync, t0)
                 if keep is not None and ctx.eval("__hpLiveCount()"):
                     keep(ctx)
                     ctx = None
@@ -742,6 +797,25 @@ class StrategyEngine:
                         ctx.close()
                     except Exception:  # noqa: BLE001
                         pass
+
+
+    @staticmethod
+    def _settle(ctx: Any, out: Any, ws_sync: Callable[[dict[str, Any]], dict[str, Any]], t0: float) -> None:
+        """Live cards ask for data while they render (forecast, to-do items, calendars): answer, then render them again.
+
+        Subscriptions get their first event only; the background refresh computes the dashboard again later."""
+        got = False
+        for _ in range(4):
+            if time.monotonic() - t0 > TIMEOUT:
+                break
+            reqs = json.loads(ctx.eval("JSON.stringify(__wsPending.splice(0))"))
+            if not reqs:
+                break
+            for req in reqs:
+                ctx.eval("__wsDone(%d,%s)" % (req["id"], json.dumps(ws_sync(req["msg"]))))
+                got = True
+        if got:
+            _replace_live(out, json.loads(ctx.eval("__hpLive(__hass.states)")))
 
 
 MINI_RACER_VERSION = "0.14.1"
