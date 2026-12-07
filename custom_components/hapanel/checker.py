@@ -304,6 +304,9 @@ class Checker:
             or last.get("theme_hash") != _caps_hash(dev.get("theme"))
         ):
             self.hass.async_create_task(self.async_check(dev_id))
+        else:
+            # Verbinden/Trennen ändert, welche Displays Reparaturen erzeugen (ab 2.2.1b2)
+            self._sync_issues()
 
     async def async_check_all(self) -> None:
         await self.async_load()
@@ -356,16 +359,38 @@ class Checker:
             result["error"] = str(err)
         self.results[dev_id] = result
         async_dispatcher_send(self.hass, f"{SIGNAL_DEVICE_UPDATE}_result", dev_id)
-        titles = {r["dashboard"]: dashboard_title(self.hass, r["dashboard"]) for r in self.results.values() if r.get("dashboard")}
-        issues.async_sync(self.hass, self.results, hub.devices, titles, self.ignored)
+        self._sync_issues()
         self._fire_missing()
         return result
+
+    @callback
+    def _sync_issues(self) -> None:
+        hub = get_hub(self.hass)
+        titles = {r["dashboard"]: dashboard_title(self.hass, r["dashboard"]) for r in self.results.values() if r.get("dashboard")}
+        issues.async_sync(self.hass, self.results, hub.devices, titles, self.ignored, _active_devices(hub))
 
 
 def get_checker(hass: HomeAssistant) -> Checker:
     if DATA_CHECKER not in hass.data:
         hass.data[DATA_CHECKER] = Checker(hass)
     return hass.data[DATA_CHECKER]
+
+
+ACTIVE_GRACE = timedelta(hours=1)
+
+
+def _active_devices(hub: Any) -> set[str]:
+    """Displays, deren Prüfergebnis als Reparatur zählt: verbunden oder in der letzten Stunde gesehen."""
+    now = dt_util.utcnow()
+    out: set[str] = set()
+    for dev_id, dev in hub.devices.items():
+        if dev_id in hub.online:
+            out.add(dev_id)
+            continue
+        seen = dt_util.parse_datetime(dev.get("last_seen") or "") if isinstance(dev.get("last_seen"), str) else None
+        if seen is not None and now - seen < ACTIVE_GRACE:
+            out.add(dev_id)
+    return out
 
 
 def _caps_hash(caps: Any) -> str | None:

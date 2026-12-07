@@ -98,10 +98,16 @@ def async_sync(
     devices: dict[str, dict[str, Any]],
     titles: dict[str, str],
     ignored: dict[str, set[str]],
+    active: set[str] | None = None,
 ) -> None:
-    """Reparaturen an die aktuellen Prüfergebnisse angleichen."""
+    """Reparaturen an die aktuellen Prüfergebnisse angleichen.
+
+    active: Displays, die zählen (verbunden oder kürzlich gesehen). Alte, nicht mehr verbundene Einträge
+    (z. B. Emulator, ersetztes Gerät) erzeugen sonst dauerhaft Reparaturen mit veralteter App-Version."""
     wanted: dict[str, dict[str, Any]] = {}
     for dev_id, res in results.items():
+        if active is not None and dev_id not in active:
+            continue
         analysis = res.get("analysis")
         url = res.get("dashboard")
         if not analysis or not url or res.get("auto"):

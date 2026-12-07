@@ -1776,3 +1776,44 @@ async def test_camera_not_on_shelly_and_deselectable(hass, hass_ws_client):
     await hass.async_block_till_done()
     assert reg.async_get_entity_id("switch", "hapanel", "tab_camera_motion") is None
     assert reg.async_get_entity_id("binary_sensor", "hapanel", "tab_motion") is None
+
+
+async def test_dashboard_issue_only_for_active_displays(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
+    """Ab 2.2.1b2: Ein Display, das seit über einer Stunde nicht verbunden ist (alter Eintrag, Emulator), erzeugt keine Reparatur mehr."""
+    import json
+    from datetime import timedelta
+    from pathlib import Path
+
+    from homeassistant.helpers import issue_registry as ir
+    from homeassistant.util import dt as dt_util
+    from custom_components.hapanel import checker as checker_mod
+    from custom_components.hapanel.checker import get_checker
+    from custom_components.hapanel.devices import get_hub
+
+    caps = json.loads(Path(__file__).with_name("capabilities.json").read_text(encoding="utf-8"))
+    cfg = {"views": [{"type": "sections", "sections": [], "cards": [{"type": "foo-card"}]}]}
+
+    async def load(hass_, url):
+        return json.loads(json.dumps(cfg)) if url == "db-y" else None
+
+    monkeypatch.setattr(checker_mod, "async_load_dashboard", load)
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "old", "name": "Old", "app_version": "1.49",
+                            "dashboard": "db-y", "capabilities": caps})
+    assert (await device.receive_json())["success"]
+    checker = get_checker(hass)
+    await checker.async_check("old")
+
+    def found():
+        return [iid for (d, iid) in ir.async_get(hass).issues if d == "hapanel" and iid.startswith("dashboard_db-y")]
+
+    assert len(found()) == 1
+    hub = get_hub(hass)
+    hub.online.pop("old")
+    hub.devices["old"]["last_seen"] = (dt_util.utcnow() - timedelta(minutes=30)).isoformat()
+    checker._sync_issues()
+    assert len(found()) == 1  # kurz getrennt: Meldung bleibt
+    hub.devices["old"]["last_seen"] = (dt_util.utcnow() - timedelta(hours=2)).isoformat()
+    checker._sync_issues()
+    assert found() == []
