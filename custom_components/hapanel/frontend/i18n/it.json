@@ -660,7 +660,6 @@
   "Automatisches Dashboard: Karten, die HA Panel nur teilweise zeichnet. Keine Reparatur, Liste unter System › Diagnose": "Dashboard automatica: schede che HA Panel disegna solo in parte. Nessuna riparazione, elenco in Sistema › Diagnostica",
   "Automatisches Dashboard: keine Reparatur, weil es sich nicht bearbeiten lässt. Diese Karten zeichnet HA Panel nur teilweise:": "Dashboard automatica: nessuna riparazione, perché non è modificabile. HA Panel disegna queste schede solo in parte:",
   "Live-Aktivitäten erscheinen gleich {0} in der Badge-Leiste, {1}{2}.": "Le attività live compaiono subito {0} nella barra dei badge, {1}{2}.",
-  "Im Schoner stehen sie unter der Uhr.": "Nello screensaver stanno sotto l'orologio.",
   "Anwesenheit": "Presenza",
   "Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display steuert danach Bildschirm und Live-Aktivitäten selbst; Automationen schicken Live-Aktivitäten einfach an alle Displays.": "Sensori, persone o un'area dicono al display se c'è qualcuno. Il display gestisce poi da sé schermo e attività live; le automazioni inviano semplicemente le attività live a tutti i display.",
   "fehlt": "mancante",
@@ -710,5 +709,6 @@
   "Tippen im Schoner": "Tocco nello screensaver",
   "Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.": "Lo screensaver resta: toccare un badge mostra i dettagli sopra lo screensaver. Termina screensaver: come ogni tocco, poi i dettagli nella dashboard.",
   "Schoner bleibt": "Resta attivo",
-  "Schoner beenden": "Termina"
+  "Schoner beenden": "Termina",
+  "Im Schoner stehen sie oben.": "Nello screensaver compaiono in alto."
 }

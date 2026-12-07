@@ -660,7 +660,6 @@
   "Automatisches Dashboard: Karten, die HA Panel nur teilweise zeichnet. Keine Reparatur, Liste unter System › Diagnose": "Pulpit automatyczny: karty, które HA Panel rysuje tylko częściowo. Bez naprawy, lista w System › Diagnostyka",
   "Automatisches Dashboard: keine Reparatur, weil es sich nicht bearbeiten lässt. Diese Karten zeichnet HA Panel nur teilweise:": "Pulpit automatyczny: bez naprawy, bo nie można go edytować. Te karty HA Panel rysuje tylko częściowo:",
   "Live-Aktivitäten erscheinen gleich {0} in der Badge-Leiste, {1}{2}.": "Aktywności na żywo pojawiają się od razu {0} w pasku odznak, {1}{2}.",
-  "Im Schoner stehen sie unter der Uhr.": "W wygaszaczu stoją pod zegarem.",
   "Anwesenheit": "Obecność",
   "Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display steuert danach Bildschirm und Live-Aktivitäten selbst; Automationen schicken Live-Aktivitäten einfach an alle Displays.": "Czujniki, osoby lub obszar mówią wyświetlaczowi, czy ktoś jest obecny. Wyświetlacz sam steruje wtedy ekranem i aktywnościami na żywo; automatyzacje po prostu wysyłają aktywności na żywo do wszystkich wyświetlaczy.",
   "fehlt": "brak",
@@ -710,5 +709,6 @@
   "Tippen im Schoner": "Dotyk w wygaszaczu",
   "Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.": "Wygaszacz zostaje: dotknięcie odznaki pokazuje szczegóły nad wygaszaczem. Zakończ wygaszacz: jak każdy dotyk, potem szczegóły na pulpicie.",
   "Schoner bleibt": "Zostaje",
-  "Schoner beenden": "Zakończ"
+  "Schoner beenden": "Zakończ",
+  "Im Schoner stehen sie oben.": "W wygaszaczu pojawiają się u góry."
 }

@@ -1384,7 +1384,7 @@ class HaPanelPanel extends HTMLElement {
     const views = (b.views || []).length ? this._t("auf {0} Seiten", (b.views || []).length) : this._t("auf allen Seiten");
     const first = b.mode === "badge" ? this._t("Live-Aktivitäten erscheinen gleich {0} in der Badge-Leiste, {1}{2}.", pos, views, b.row !== false ? this._t("; fehlt die Leiste, wird sie eingeblendet") : "")
       : this._t("Weggewischte Live-Aktivitäten erscheinen {0} in der Badge-Leiste, {1}{2}.", pos, views, b.row !== false ? this._t("; fehlt die Leiste, wird sie eingeblendet") : "");
-    return b.saver ? `${first} ${this._t("Im Schoner stehen sie unter der Uhr.")}` : first;
+    return b.saver ? `${first} ${this._t("Im Schoner stehen sie oben.")}` : first;
   }
 
   _areaSaver(d) {

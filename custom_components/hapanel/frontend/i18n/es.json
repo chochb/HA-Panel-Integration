@@ -660,7 +660,6 @@
   "Automatisches Dashboard: Karten, die HA Panel nur teilweise zeichnet. Keine Reparatur, Liste unter System › Diagnose": "Panel automático: tarjetas que HA Panel dibuja solo en parte. Sin reparación, lista en Sistema › Diagnóstico",
   "Automatisches Dashboard: keine Reparatur, weil es sich nicht bearbeiten lässt. Diese Karten zeichnet HA Panel nur teilweise:": "Panel automático: sin reparación, porque no se puede editar. HA Panel dibuja estas tarjetas solo en parte:",
   "Live-Aktivitäten erscheinen gleich {0} in der Badge-Leiste, {1}{2}.": "Las actividades en directo aparecen directamente {0} en la fila de insignias, {1}{2}.",
-  "Im Schoner stehen sie unter der Uhr.": "En el salvapantallas aparecen bajo el reloj.",
   "Anwesenheit": "Presencia",
   "Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display steuert danach Bildschirm und Live-Aktivitäten selbst; Automationen schicken Live-Aktivitäten einfach an alle Displays.": "Sensores, personas o un área indican a la pantalla si hay alguien. La pantalla controla entonces por sí misma la pantalla y las actividades en directo; las automatizaciones simplemente envían las actividades en directo a todas las pantallas.",
   "fehlt": "falta",
@@ -710,5 +709,6 @@
   "Tippen im Schoner": "Tocar en salvapantallas",
   "Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.": "El salvapantallas sigue: tocar una insignia muestra los detalles sobre él. Salir del salvapantallas: como cualquier toque, luego los detalles en el panel.",
   "Schoner bleibt": "Sigue activo",
-  "Schoner beenden": "Salir"
+  "Schoner beenden": "Salir",
+  "Im Schoner stehen sie oben.": "En el salvapantallas aparecen arriba."
 }

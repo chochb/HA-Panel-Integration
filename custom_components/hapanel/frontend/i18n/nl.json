@@ -660,7 +660,6 @@
   "Automatisches Dashboard: Karten, die HA Panel nur teilweise zeichnet. Keine Reparatur, Liste unter System › Diagnose": "Automatisch dashboard: kaarten die HA Panel maar deels tekent. Geen reparatie, lijst onder Systeem › Diagnose",
   "Automatisches Dashboard: keine Reparatur, weil es sich nicht bearbeiten lässt. Diese Karten zeichnet HA Panel nur teilweise:": "Automatisch dashboard: geen reparatie, omdat het niet te bewerken is. Deze kaarten tekent HA Panel maar deels:",
   "Live-Aktivitäten erscheinen gleich {0} in der Badge-Leiste, {1}{2}.": "Live-activiteiten verschijnen meteen {0} in de badgebalk, {1}{2}.",
-  "Im Schoner stehen sie unter der Uhr.": "In de schermbeveiliging staan ze onder de klok.",
   "Anwesenheit": "Aanwezigheid",
   "Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display steuert danach Bildschirm und Live-Aktivitäten selbst; Automationen schicken Live-Aktivitäten einfach an alle Displays.": "Sensoren, personen of een ruimte vertellen het display of er iemand is. Het display regelt daarna zelf het scherm en de live-activiteiten; automatiseringen sturen live-activiteiten gewoon naar alle displays.",
   "fehlt": "ontbreekt",
@@ -710,5 +709,6 @@
   "Tippen im Schoner": "Tikken in beveiliging",
   "Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.": "Schermbeveiliging blijft: tikken op een live-badge toont de details erover. Beveiliging beëindigen: zoals elke aanraking, daarna de details in het dashboard.",
   "Schoner bleibt": "Blijft staan",
-  "Schoner beenden": "Beëindigen"
+  "Schoner beenden": "Beëindigen",
+  "Im Schoner stehen sie oben.": "In de schermbeveiliging staan ze bovenaan."
 }

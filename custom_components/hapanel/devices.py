@@ -377,8 +377,8 @@ class DeviceHub:
             self.push_voice(dev_id)
         if entry.get("saver"):
             self.push_saver(dev_id)
-        # ab 2.4.0 (HP-118): Anwesenheit (auch „unbekannt“, damit ein Display nach dem Abwählen nicht hängen bleibt)
-        if getattr(self, "presence", None) is not None:
+        # ab 2.4.0 (HP-118): Anwesenheit (nur wenn eingeschaltet)
+        if getattr(self, "presence", None) is not None and (entry.get("presence") or {}).get("enabled"):
             self.presence.push(dev_id)
         # ab 1.3.0 auch für die Tastenbelegung (Werkseinstellung Ein/Aus-Taste)
         if isinstance(entry.get("gesture_combos"), list) or isinstance(entry.get("key_actions"), list) or "power" in ((entry.get("hardware") or {}).get("buttons") or []):

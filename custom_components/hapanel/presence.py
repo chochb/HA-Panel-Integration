@@ -163,6 +163,9 @@ class PresenceWatch:
             return
         cfg = config(dev)
         now = evaluate(self.hass, cfg) if cfg["enabled"] else None
+        if now is None and self.state.get(dev_id) is None and not cfg["enabled"]:
+            self._raw[dev_id] = None  # nie benutzt: nichts senden
+            return
         if not force and now == self._raw.get(dev_id):
             return
         self._raw[dev_id] = now
