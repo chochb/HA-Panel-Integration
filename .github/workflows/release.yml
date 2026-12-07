@@ -22,6 +22,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME existiert schon (manuell angelegt) – nichts zu tun."; exit 0
+          fi
           PRE=""
           echo "${GITHUB_REF_NAME#v}" | grep -Eq '(a|b|rc)[0-9]+$' && PRE="--prerelease"
           gh release create "$GITHUB_REF_NAME" --title "HA Panel Integration ${GITHUB_REF_NAME#v}" --generate-notes $PRE
