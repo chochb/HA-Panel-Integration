@@ -97,8 +97,8 @@
     var room = card.type === 'custom:grafit-room';
     // a room renders every key: the app knows the card's width and fits the rows (4 at most) and the "+N" itself
     if (room) { el._size = null; el._size = Object.assign({}, el.size, { contentW: 100000, contentH: null }); }
-    // the media card as wide as on a tablet: every player in the list (the app lays out its columns itself)
-    if (card.type === 'custom:grafit-media') { el._size = null; el._size = Object.assign({}, el.size, { w: 'l', contentW: 1200, contentH: null }); }
+    // media: every player in the list (the card fits the rows to the height of its left column, the app lays out its columns itself)
+    if (card.type === 'custom:grafit-media') el._fitRows = 99;
     var ctx = el.ctx, out = { grafit: String(card.type).slice(7), key: key || 'g' + (gSeq++), live: true };
     if (room) { try { out.more = el.t('room.more_n', { n: '{n}' }); } catch (e) {} }
     gEls[out.key] = { el: el, card: card };
