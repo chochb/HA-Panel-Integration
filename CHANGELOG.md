@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.0b6 (beta)
+
+Contains 2.4.0b5.
+
+- Card style per display (Display › Dashboard › Card style, app 2.47b4): *Standard* as in Home Assistant or *M3*
+  (entity badges in the `m3-badge` look, more-info as the M3 detail sheet). Offered only when M3 Cards are installed
+  as a dashboard resource; can also be added to the device as a select entity.
+
 ## 2.4.0b5 (beta)
 
 - Presence (HP-118): the card moved to *System*; "live activities and badges only when present" is now in the *Live
