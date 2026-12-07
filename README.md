@@ -48,7 +48,7 @@ The app itself is a normal Android app and also runs **on Android tablets** (har
 | Shelly Wall Display **X1** | 🟡 first user report ([#15](https://github.com/chochb/HA-Panel-Integration/issues/15)), runs | – | expected like the X2 |
 | Shelly Wall Display **X1i** | ✅ user report ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)) | 11 | relay, light and proximity sensor (touch only, no buttons) |
 | Sonoff **NSPanel Pro** 86 and 120 (Gen1), 86 Gen2 (relays not yet) | 🧪 experimental – [testers wanted](https://github.com/chochb/HA-Panel/issues/15) | 8.1 / 11 | light and proximity sensor (Gen1 has no relays) ([details](docs/wiki/NSPanel-Pro.md)) |
-| Android tablets, e.g. **Teclast T65** | ✅ reported working by users | 7.0 or newer | battery level and charging sensor (only on devices with a battery); camera as motion sensor (experimental, opt-in) |
+| Android tablets, e.g. **Teclast T65** | ✅ reported working by users | 7.0 or newer | battery level and charging sensor (only on devices with a battery), [battery automation](#-android-tablets-battery-automation); camera as motion sensor (experimental, opt-in) |
 | Other Android wall panels | 🟡 should work – please report | 7.0 or newer | – |
 
 > **Own an X1 or X1i? Please help!** Install HA Panel, try it for a few days and tell us how it went – what
@@ -278,6 +278,12 @@ display is offline.
   badges, the row appears just for it. Tap the badge for the details of the related entity (`entity_id`),
   hold it to show the activity again. On the display: on/off, all views or start page only, position
   centre / left / right.
+- **As badge right away** (beta): per display a new live activity can appear directly as a badge (no bar to
+  swipe away) and disappear when it ends; `data: badge: true/false` decides per notification. Optionally live
+  badges also show **in the screensaver** – tapping one keeps the screensaver or ends it, as set.
+- **Presence** (beta): presence/motion sensors, people or an area tell each display whether someone is there –
+  live activities and badges are shown only then (automations simply send to all displays). Optionally the
+  screen goes to the screensaver or off when nobody is there. [Wiki › Presence](docs/wiki/Presence.md)
 - With dynamic badges off, a **glow bar** at the top edge reminds you of hidden activities (pulse, glow,
   line or off).
 - Swipe half left for **mute / delete**. Hold to **mute** this one, all running ones or all for 15 min,
@@ -289,6 +295,21 @@ display is offline.
 ![A live activity is swiped away and keeps running as a pulsing badge in the badge row of the view](docs/images/live-badges.svg)
 
 More: [Wiki › Notifications](docs/wiki/Notifications.md).
+
+### <img src="docs/images/icons/energy.svg" width="28" align="top" alt=""> Android tablets: battery automation
+
+Tablets on the charger around the clock wear out their battery. The **battery automation** (beta) keeps it
+between two limits – charging on at ≤ 20 %, off at ≥ 80 % (adjustable):
+
+- **On the device:** HA Panel stops and starts **Android's own charging** – no extra hardware. Android has no
+  public API for this; it works where the kernel has a charging switch and the app may write it (usually
+  **root**). Below 10 % the app always charges again, even without Home Assistant.
+- **Outlet (optional):** for tablets without root, HA switches the plug of the power supply; if the tablet stays
+  offline for 10 min, the plug is turned on.
+- *Automatic* picks the device when possible, otherwise the outlet. Battery level and charging are also sensors
+  for your own automations.
+
+More: [Wiki › Battery automation](docs/wiki/Battery-Automation.md).
 
 ### <img src="docs/images/icons/bluetooth.svg" width="28" align="top" alt=""> Bluetooth proxy
 

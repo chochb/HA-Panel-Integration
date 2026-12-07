@@ -48,7 +48,7 @@ Die App selbst ist eine normale Android-App und läuft **auch auf Android-Tablet
 | Shelly Wall Display **X1** | 🟡 erste Nutzer-Rückmeldung ([#15](https://github.com/chochb/HA-Panel-Integration/issues/15)), läuft | – | voraussichtlich wie X2 |
 | Shelly Wall Display **X1i** | ✅ Nutzer-Rückmeldung ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)) | 11 | Relais, Licht- und Näherungssensor (nur Touch, keine Tasten) |
 | Sonoff **NSPanel Pro** 86 und 120 (Gen1), 86 Gen2 (Relais noch nicht) | 🧪 experimentell – [Tester gesucht](https://github.com/chochb/HA-Panel/issues/15) | 8.1 / 11 | Licht- und Näherungssensor (Gen1 hat keine Relais) ([Details](docs/wiki/NSPanel-Pro.md)) |
-| Android-Tablets, z. B. **Teclast T65** | ✅ laut Nutzern funktionsfähig | ab 7.0 | Akkustand und Lade-Sensor (nur bei Geräten mit Akku); Kamera als Bewegungsmelder (experimentell, opt-in) |
+| Android-Tablets, z. B. **Teclast T65** | ✅ laut Nutzern funktionsfähig | ab 7.0 | Akkustand und Lade-Sensor (nur bei Geräten mit Akku), [Akkuautomatik](#-android-tablets-akkuautomatik); Kamera als Bewegungsmelder (experimentell, opt-in) |
 | Weitere Android-Wandpanels | 🟡 sollte laufen – bitte melden | ab 7.0 | – |
 
 > **Du hast ein X1 oder X1i? Hilf mit!** Installiere HA Panel, nutze es ein paar Tage und erzähl uns, wie es
@@ -287,6 +287,13 @@ werden Mitteilungen gesammelt und nachgeliefert.
   Fortschritt in %. Hat die Ansicht keine Badges, wird die Leiste nur dafür eingeblendet. Tippen zeigt die
   Details der zugehörigen Entität (`entity_id`), Halten holt die Aktivität wieder hervor. Am Display
   einstellbar: an/aus, alle Seiten oder nur Startseite, Einsortierung mittig / links / rechts.
+- **Gleich als Badge** (Beta): je Display erscheint eine neue Live-Aktivität direkt als Badge (keine Leiste zum
+  Wegwischen) und verschwindet mit ihrem Ende; `data: badge: true/false` entscheidet je Mitteilung. Auf Wunsch
+  stehen Live-Badges auch **im Bildschirmschoner** – Tippen lässt den Schoner stehen oder beendet ihn, wie
+  eingestellt.
+- **Anwesenheit** (Beta): Präsenz-/Bewegungsmelder, Personen oder ein Bereich sagen jedem Display, ob jemand da
+  ist – nur dann zeigt es Live-Aktivitäten und Badges (Automationen schicken einfach an alle Displays). Optional
+  geht der Bildschirm bei Abwesenheit in den Schoner oder aus. [Wiki › Presence](docs/wiki/Presence.md)
 - Sind Dynamic Badges aus, erinnert ein **Leuchtbalken** am oberen Rand an ausgeblendete Aktivitäten
   (Pulsieren, Leuchten, Linie oder aus).
 - Halb nach links wischen zeigt **Stumm / Löschen**. Halten schaltet **stumm**: diese, alle laufenden oder
@@ -298,6 +305,21 @@ werden Mitteilungen gesammelt und nachgeliefert.
 ![Eine Live-Aktivität wird weggewischt und läuft als pulsierendes Badge in der Badge-Leiste der Ansicht weiter](docs/images/live-badges.svg)
 
 Mehr: [Wiki › Notifications](docs/wiki/Notifications.md).
+
+### <img src="docs/images/icons/energy.svg" width="28" align="top" alt=""> Android-Tablets: Akkuautomatik
+
+Tablets, die rund um die Uhr am Netzteil hängen, verschleißen ihren Akku. Die **Akkuautomatik** (Beta) hält ihn
+zwischen zwei Grenzen – Laden ein bei ≤ 20 %, aus bei ≥ 80 % (einstellbar):
+
+- **Am Gerät:** HA Panel stoppt und startet das **Android-eigene Laden** – ohne Zusatzhardware. Android hat dafür
+  keine öffentliche Schnittstelle; es geht, wo der Kernel einen Lade-Schalter hat und die App ihn schreiben darf
+  (meist **root**). Unter 10 % lädt die App immer wieder, auch ohne Home Assistant.
+- **Steckdose (optional):** für Tablets ohne root schaltet HA die Steckdose des Netzteils; ist das Tablet
+  10 Min offline, wird sie eingeschaltet.
+- *Automatisch* nimmt das Gerät, wenn möglich, sonst die Steckdose. Akkustand und Laden gibt es zusätzlich als
+  Sensoren für eigene Automationen.
+
+Mehr: [Wiki › Battery automation](docs/wiki/Battery-Automation.md).
 
 ### <img src="docs/images/icons/bluetooth.svg" width="28" align="top" alt=""> Bluetooth-Proxy
 

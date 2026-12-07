@@ -58,6 +58,27 @@ Send again with the same `tag` to update it; `message: clear_notification` ends 
 
 Add `entity_id` (e.g. `switch.washing_machine`) so that tapping the dynamic badge opens that entity.
 
+Live activity that appears **right away as a badge** (no bar), regardless of the display setting
+(*app 2.47b2 / integration 2.4.0b3, beta*):
+
+```yaml
+action: notify.hapanel_kitchen
+data:
+  title: Washing machine
+  message: 40 min left
+  data:
+    tag: washer
+    live_update: true
+    badge: true          # true = badge right away, false = always as bar; omit = display setting
+    progress: 60
+    progress_max: 100
+    notification_icon: mdi:washing-machine
+    entity_id: switch.washing_machine
+```
+
+To send it to all displays, use the `notify.hapanel_*` actions of all displays (or a `notify` group); each display
+decides itself how to show it (badge mode, screensaver, [presence](Presence.md)).
+
 ## Dynamic badges (live badges)
 
 ![A live activity is swiped away and keeps running as a pulsing badge in the badge row of the view](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
@@ -81,6 +102,18 @@ Settings on the display (settings page › *Notifications*):
 | Dynamic badges | on (default) / off – off: hidden activities are shown by the glow bar as before |
 | Show on | all views (default) / start page only |
 | Position | centre (default) / left of the first badge / right of the last badge |
+
+Per display in Home Assistant (sidebar *HA Panel* › display › *Functions* › **Live badges**, *since app 2.47 /
+integration 2.4.0, beta*):
+
+| Setting | Options |
+|---|---|
+| Show live activity | **as bar** (default: appears large at the top, swipe turns it into a badge) / **as badge** (appears right away as a badge and disappears when the activity ends; tap opens it large) |
+| In the screensaver | off (default) / on – running live activities appear as badges at the top of the screensaver |
+| Tap in the screensaver | **saver stays** (details shown over the screensaver) / **end saver** (like any touch, then details on the dashboard) |
+
+`data.badge` in a notification overrides *Show live activity* for that one activity. With
+[presence](Presence.md) a display can also hide live activities and badges while nobody is there.
 
 ## On the display
 

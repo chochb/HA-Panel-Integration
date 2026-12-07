@@ -7,6 +7,8 @@
 - [Notifications](Notifications.md)
 - [Screen control](Screen.md)
 - [Screensaver](Screensaver.md)
+- [Presence](Presence.md)
+- [Battery automation (tablets)](Battery-Automation.md)
 - [Stargate and uninstall](Stargate-and-Uninstall.md)
 - [Sonoff NSPanel Pro (beta)](NSPanel-Pro.md)
 - [Beta channel](Beta-Channel.md)
