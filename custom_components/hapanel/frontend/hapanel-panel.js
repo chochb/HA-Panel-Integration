@@ -1450,7 +1450,7 @@ class HaPanelPanel extends HTMLElement {
     return this._box(this._t("Bei Anwesenheit"), this._t("Was der Bildschirm tut, wenn niemand mehr da ist bzw. wieder jemand kommt"), [
       this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
         this._pick(p.absent || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => save({ absent: x }))),
-      this._row(this._t("Solange jemand da ist"), { help: this._t("Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47b4)") },
+      this._row(this._t("Solange jemand da ist"), { help: this._t("Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47)") },
         this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => save({ present: x })))]);
   }
 

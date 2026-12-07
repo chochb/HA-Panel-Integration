@@ -736,5 +736,5 @@
   "Kartenstil": "Kaartstijl",
   "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards.": "Standaard zoals in Home Assistant. M3: badges in de stijl van m3-badge, meer info als M3-detailblad. Wat een kaart zelf instelt (detail_mode), blijft gelden. Alleen met geïnstalleerde M3 Cards.",
   "Solange jemand da ist": "Zolang er iemand is",
-  "Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47b4)": "Wekt het scherm en houdt het zo zolang er iemand is: schermbeveiliging = gaat niet uit, dashboard = geen schermbeveiliging en niet uit (app 2.47b4 of nieuwer)"
+  "Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47)": "Wekt het scherm en houdt het zo zolang er iemand is: schermbeveiliging = gaat niet uit, dashboard = geen schermbeveiliging en niet uit (app 2.47 of nieuwer)"
 }

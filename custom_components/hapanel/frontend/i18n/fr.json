@@ -736,5 +736,5 @@
   "Kartenstil": "Style des cartes",
   "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards.": "Standard comme dans Home Assistant. M3 : badges au style m3-badge, plus d'infos dans la feuille de détails M3. Ce qu'une carte définit elle-même (detail_mode) reste valable. Uniquement si M3 Cards est installé.",
   "Solange jemand da ist": "Tant que quelqu'un est là",
-  "Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47b4)": "Réveille l'écran et le maintient ainsi tant que quelqu'un est là : économiseur = ne s'éteint pas, tableau de bord = ni économiseur ni extinction (app 2.47b4 ou plus)"
+  "Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47)": "Réveille l'écran et le maintient ainsi tant que quelqu'un est là : économiseur = ne s'éteint pas, tableau de bord = ni économiseur ni extinction (app 2.47 ou plus)"
 }

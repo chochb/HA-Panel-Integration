@@ -736,5 +736,5 @@
   "Kartenstil": "Estilo de tarjetas",
   "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards.": "Estándar como en Home Assistant. M3: insignias con el aspecto de m3-badge, más información como hoja de detalles M3. Lo que una tarjeta define por sí misma (detail_mode) sigue aplicándose. Solo con M3 Cards instalado.",
   "Solange jemand da ist": "Mientras haya alguien",
-  "Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47b4)": "Enciende la pantalla y la mantiene así mientras haya alguien: salvapantallas = no se apaga, panel = ni salvapantallas ni apagado (app 2.47b4 o posterior)"
+  "Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47)": "Enciende la pantalla y la mantiene así mientras haya alguien: salvapantallas = no se apaga, panel = ni salvapantallas ni apagado (app 2.47 o posterior)"
 }

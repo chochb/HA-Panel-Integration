@@ -2,13 +2,23 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
-## 2.4.0b6 (beta)
+## 2.4.0 (2026-12-07)
 
-Contains 2.4.0b5.
+Stable release of 2.4.0b1–2.4.0b5 plus the card style (with app 2.47):
 
-- Card style per display (Display › Dashboard › Card style, app 2.47b4): *Standard* as in Home Assistant or *M3*
-  (entity badges in the `m3-badge` look, more-info as the M3 detail sheet). Offered only when M3 Cards are installed
-  as a dashboard resource; can also be added to the device as a select entity.
+- Card style per display (Display › Dashboard › Card style): *Standard* as in Home Assistant or *M3* (entity badges
+  in the `m3-badge` look, more-info as the M3 detail sheet). Offered only when M3 Cards are installed as a dashboard
+  resource; also available as a select entity.
+- Presence (HP-118): per display, presence/occupancy/motion sensors, people, devices, areas, floors or labels picked
+  with Home Assistant's target picker (with "Exclude target"). Main purpose: live activities and badges only while
+  someone is there; screen actions on absence/return are optional (default "nothing"). Device trackers/helpers in an
+  area no longer count (router trackers are always home); the screen setting now applies "while someone is there".
+- Battery automation (HP-117): control charging via Automatic / Device / Outlet. Device = the display stops and starts
+  Android's own charging (needs a writable kernel charging switch, usually root); the outlet is optional.
+- Live badges (HP-116): "show live activity as badge right away" and "live badges in the screensaver".
+- Automatic dashboards: the *simon42 M3* strategy works on the display.
+- Dashboard check: `custom:m3-popup-card` hashes count as pop-up targets.
+- App 2.47: HA frontend 2026.12 cards/options (#31) and clock-weather-card 3.2.0 (#32).
 
 ## 2.4.0b5 (beta)
 

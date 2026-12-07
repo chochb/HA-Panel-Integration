@@ -736,5 +736,5 @@
   "Kartenstil": "Card style",
   "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards.": "Standard as in Home Assistant. M3: badges in the m3-badge look, more-info as the M3 detail sheet. What a card sets itself (detail_mode) still applies. Only with M3 Cards installed.",
   "Solange jemand da ist": "While someone is there",
-  "Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47b4)": "Wakes the screen and keeps it there while someone is present: screensaver = never turns off, dashboard = neither screensaver nor off (app 2.47b4 or newer)"
+  "Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47)": "Wakes the screen and keeps it there while someone is present: screensaver = never turns off, dashboard = neither screensaver nor off (app 2.47 or newer)"
 }
