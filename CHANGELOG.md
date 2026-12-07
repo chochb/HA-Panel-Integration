@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.2.2 (2026-12-07)
+
+Stable release of 2.2.2b1.
+
 ## 2.2.2b1 (beta)
 
 - Dashboard repairs only count displays that are connected or were seen within the last hour. An old, no longer
