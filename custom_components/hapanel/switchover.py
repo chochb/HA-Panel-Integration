@@ -302,13 +302,16 @@ async def async_factory_reset(hass: HomeAssistant, dev_id: str) -> None:
 async def async_original_background(hass: HomeAssistant, dev_id: str) -> None:
     """ab 2.4.1b2 (HA-Panel#15): Sonoff NSPanel Pro in HA Panel mode – the eWeLink launcher also runs the panel's
     Zigbee/Matter and app connection, but Android doesn't start it after a boot because HA Panel is the home screen.
-    If it isn't running: start it once, then bring HA Panel back to the front; eWeLink keeps running in the background."""
+    Once per boot (ab 2.4.1b5): bring it to the front, then HA Panel again; eWeLink keeps running in the background."""
     hub, dev, host, title = _ctx(hass, dev_id)
     if original_kind(dev) != "ewelink" or dev.get("app") == "stargate":
         return
     async with installer.adb_open(hass, dev_id, host):
         ch = await installer.async_channel(hass, host, title)
-        if (await ch.async_shell(f"pidof {EWELINK}") or "").strip():
+        # ab 2.4.1b5 (#15): once per boot, even if the process already runs – after a boot eWeLink's process exists
+        # but does nothing until its launcher has been in front once (tester report)
+        boot = (await ch.async_shell("cat /proc/sys/kernel/random/boot_id") or "").strip()
+        if boot and boot == dev.get("ewelink_boot"):
             return
         out = await ch.async_shell("cmd package query-activities --brief -a android.intent.action.MAIN "
                                    "-c android.intent.category.HOME") or ""
@@ -319,3 +322,6 @@ async def async_original_background(hass: HomeAssistant, dev_id: str) -> None:
         await _shell(hass, host, title, [f"am start -n {home}"])
         await asyncio.sleep(8)
         await _shell(hass, host, title, [f"am start -n {PANEL_HOME}"])
+        if boot:
+            dev["ewelink_boot"] = boot
+            hub._save()  # noqa: SLF001

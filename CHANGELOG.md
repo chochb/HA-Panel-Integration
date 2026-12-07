@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.1b5 (beta)
+
+- Sonoff NSPanel Pro: eWeLink is brought to the front once after every boot, even if its process already runs – after
+  a boot the process exists but Zigbee/Matter and the app connection only start once its launcher was in front.
+  ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+
 ## 2.4.1b4 (beta)
 
 - Sidebar: help dialogs with graphics now have their own button (book + "Help") so they are easy to tell apart from

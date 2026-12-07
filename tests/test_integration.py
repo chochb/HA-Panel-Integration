@@ -1868,14 +1868,14 @@ async def test_ewelink_background(hass: HomeAssistant, monkeypatch) -> None:
     await _setup(hass)
     hub = get_hub(hass)
     hub.devices["ns"] = {"model": "NSPanelPro", "app": "hapanel", "network": {"ip": "192.0.2.17"}}
-    running = {"pid": ""}
+    running = {"boot": "b1"}
     shells: list[str] = []
 
     class Ch:
         async def async_shell(self, cmd):
             shells.append(cmd)
-            if cmd.startswith("pidof"):
-                return running["pid"]
+            if "boot_id" in cmd:
+                return running["boot"]
             if "query-activities" in cmd:
                 return "com.android.launcher3/.Launcher\ncom.eWeLinkControlPanel/com.coolkit.nspanelpro.ui.activity.MainActivity\n"
             return ""
@@ -1896,10 +1896,14 @@ async def test_ewelink_background(hass: HomeAssistant, monkeypatch) -> None:
     await switchover.async_original_background(hass, "ns")
     assert "am start -n com.eWeLinkControlPanel/com.coolkit.nspanelpro.ui.activity.MainActivity" in shells
     assert shells[-1] == "am start -n io.github.chochb.hapanel/.MainActivity"
+    # same boot: nothing more; a new boot: again (even if eWeLink's process already runs)
     shells.clear()
-    running["pid"] = "20488"
     await switchover.async_original_background(hass, "ns")
-    assert shells == ["pidof com.eWeLinkControlPanel"]
+    assert shells == ["cat /proc/sys/kernel/random/boot_id"]
+    running["boot"] = "b2"
+    shells.clear()
+    await switchover.async_original_background(hass, "ns")
+    assert shells[-1] == "am start -n io.github.chochb.hapanel/.MainActivity"
     # eWeLink mode or a tablet: nothing
     shells.clear()
     hub.devices["ns"]["app"] = "stargate"
