@@ -2,11 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
-## 2.2.1b2 (beta)
+## 2.2.2b1 (beta)
 
 - Dashboard repairs only count displays that are connected or were seen within the last hour. An old, no longer
   connected display entry (e.g. a replaced device or a test emulator) no longer keeps a repair with findings for its
   outdated app version.
+
+## 2.2.1 (2026-12-07)
+
+Stable release of 2.2.1b1: app updates show release notes that were added to a release later.
 
 ## 2.2.1b1 (beta)
 
