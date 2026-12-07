@@ -7,7 +7,7 @@
 ![Lizenz](https://img.shields.io/badge/Lizenz-MIT-blue)
 
 **Dein Home-Assistant-Dashboard, nativ auf deinem Wanddisplay.**
-Gebaut für Shelly Wall Displays – läuft auch auf Android-Tablets.
+Für Android-Tablets und Wanddisplays (Shelly X1/X2/XL, Sonoff NSPanel Pro, …).
 
 [English](README.md) · [Wiki](docs/wiki/Home.md) · [Android-App](https://github.com/chochb/HA-Panel)
 
