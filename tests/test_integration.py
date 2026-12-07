@@ -1833,6 +1833,12 @@ async def test_nspanel_gen2_relays_writable_on_connect(hass: HomeAssistant, monk
         cmds.append((dev_id, cmd))
 
     monkeypatch.setattr(hub, "_async_adb_cmd", adb_cmd)
+    bg: list[str] = []
+
+    async def background(dev_id):
+        bg.append(dev_id)
+
+    monkeypatch.setattr(hub, "_original_background", background)
     await hub.async_connected({"device_id": "ns2", "model": "NSPanelProGen2", "network": {"ip": "192.0.2.15"},
                                "hardware": {"relays": 0}}, lambda p: None)
     await hass.async_block_till_done()
@@ -1844,3 +1850,60 @@ async def test_nspanel_gen2_relays_writable_on_connect(hass: HomeAssistant, monk
     await hub.async_connected({"device_id": "ns1", "model": "NSPanelPro", "network": {"ip": "192.0.2.16"}}, lambda p: None)
     await hass.async_block_till_done()
     assert not [c for c in cmds if "st_relay" in c[1]]
+    assert bg == ["ns2", "ns2", "ns1"]   # ab 2.4.1b2: eWeLink background check on every NSPanel connect
+
+    # ab 2.4.1b2: Gen2 relays are switched as root via adb, not by the app
+    cmds.clear()
+    await hub.async_set_relay("ns2", 1, True)
+    assert cmds == [("ns2", "echo 1 > /sys/class/st_relay/relay2")]
+
+
+async def test_ewelink_background(hass: HomeAssistant, monkeypatch) -> None:
+    """ab 2.4.1b2 (HA-Panel#15): eWeLink launcher started once in the background when it isn't running."""
+    import contextlib
+
+    from custom_components.hapanel import installer, switchover
+    from custom_components.hapanel.devices import get_hub
+
+    await _setup(hass)
+    hub = get_hub(hass)
+    hub.devices["ns"] = {"model": "NSPanelPro", "app": "hapanel", "network": {"ip": "192.0.2.17"}}
+    running = {"pid": ""}
+    shells: list[str] = []
+
+    class Ch:
+        async def async_shell(self, cmd):
+            shells.append(cmd)
+            if cmd.startswith("pidof"):
+                return running["pid"]
+            if "query-activities" in cmd:
+                return "com.android.launcher3/.Launcher\ncom.eWeLinkControlPanel/com.coolkit.nspanelpro.ui.activity.MainActivity\n"
+            return ""
+
+    @contextlib.asynccontextmanager
+    async def adb_open(*a):
+        yield
+
+    async def channel(*a):
+        return Ch()
+
+    async def no_sleep(_):
+        return None
+
+    monkeypatch.setattr(installer, "adb_open", adb_open)
+    monkeypatch.setattr(installer, "async_channel", channel)
+    monkeypatch.setattr(switchover.asyncio, "sleep", no_sleep)
+    await switchover.async_original_background(hass, "ns")
+    assert "am start -n com.eWeLinkControlPanel/com.coolkit.nspanelpro.ui.activity.MainActivity" in shells
+    assert shells[-1] == "am start -n io.github.chochb.hapanel/.MainActivity"
+    shells.clear()
+    running["pid"] = "20488"
+    await switchover.async_original_background(hass, "ns")
+    assert shells == ["pidof com.eWeLinkControlPanel"]
+    # eWeLink mode or a tablet: nothing
+    shells.clear()
+    hub.devices["ns"]["app"] = "stargate"
+    hub.devices["tab"] = {"model": "Tablet", "network": {"ip": "192.0.2.18"}}
+    await switchover.async_original_background(hass, "ns")
+    await switchover.async_original_background(hass, "tab")
+    assert shells == []

@@ -23,7 +23,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_GESTURE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE,
-                    SIGNAL_PROVIDERS, STORAGE_VERSION, device_label, model_name)
+                    MODEL_VENDORS, SIGNAL_PROVIDERS, STORAGE_VERSION, device_label, model_name)
 
 _LOGGER = logging.getLogger(__name__)
 APP_PACKAGE = "io.github.chochb.hapanel"
@@ -380,6 +380,9 @@ class DeviceHub:
         # ab 2.4.0 (HP-118): Anwesenheit (nur wenn eingeschaltet)
         if getattr(self, "presence", None) is not None and (entry.get("presence") or {}).get("enabled"):
             self.presence.push(dev_id)
+        # ab 2.4.1b2 (HA-Panel#15): NSPanel Pro – eWeLink launcher in the background (Zigbee/Matter), once per boot
+        if MODEL_VENDORS.get(str(entry.get("model") or "")) == "Sonoff" and entry.get("app") != "stargate":
+            self.hass.async_create_task(self._original_background(dev_id))
         # ab 2.4.1 (HA-Panel#15): NSPanel Pro 86 Gen2 – relay nodes are root-only after every boot
         if entry.get("model") == "NSPanelProGen2" and not (entry.get("hardware") or {}).get("relays"):
             self.hass.async_create_task(self.async_nspanel_relays(dev_id))
@@ -535,7 +538,11 @@ class DeviceHub:
         """Relais des Displays schalten (ab 0.36.0, HP-040; relay ab 0). Zustand meldet die App danach per „hw“."""
         if dev_id not in self.online:
             raise DeviceError("device_offline", "Display is not connected")
-        res = await self.async_request(dev_id, {"type": "set_relay", "relay": relay, "on": on}, timeout=10)
+        if (self.devices.get(dev_id) or {}).get("model") == "NSPanelProGen2":
+            # ab 2.4.1b2 (HA-Panel#15): driver node written by root via adb; the app only reads the state
+            res = {"ok": await self._gen2_relay_adb(dev_id, relay, on)}
+        else:
+            res = await self.async_request(dev_id, {"type": "set_relay", "relay": relay, "on": on}, timeout=10)
         if not res.get("ok"):
             raise DeviceError("relay_failed", "Relay could not be switched")
         relays = list((self.hw.get(dev_id) or {}).get("relays") or [])
@@ -826,6 +833,28 @@ class DeviceHub:
             except (DeviceError, TimeoutError):
                 pass
         await self._async_adb_cmd(dev_id, "am start -a android.settings.SETTINGS")
+
+    async def _original_background(self, dev_id: str) -> None:
+        from . import switchover  # noqa: PLC0415
+
+        try:
+            await switchover.async_original_background(self.hass, dev_id)
+        except Exception as err:  # noqa: BLE001 – no adb: eWeLink stays as it is
+            _LOGGER.warning("eWeLink background start for %s failed: %s", dev_id, err)
+
+    async def _gen2_relay_adb(self, dev_id: str, relay: int, on: bool) -> bool:
+        """ab 2.4.1b2: NSPanel Pro 86 Gen2 – switch the relay as root via adb (the app may not write the driver node)."""
+        from .installer import NSPANEL_RELAY_NODES  # noqa: PLC0415
+
+        if not 0 <= relay < len(NSPANEL_RELAY_NODES):
+            return False
+        node = NSPANEL_RELAY_NODES[relay]
+        try:
+            await self._async_adb_cmd(dev_id, f"echo {1 if on else 0} > {node}")
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.warning("Relay %s of %s via adb failed: %s", relay + 1, dev_id, err)
+            return False
+        return True
 
     async def async_nspanel_relays(self, dev_id: str) -> None:
         """NSPanel Pro 86 Gen2 (ab 2.4.1): make the relay nodes writable for the app (adb, root). The app reports the
