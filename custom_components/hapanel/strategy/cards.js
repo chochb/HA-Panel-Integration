@@ -92,6 +92,8 @@
   function grafit(el, card, key) {
     el._hass = __hass;
     el._ctx = null;
+    // what the hass setter would start: calendars and the weather forecast (answered by the integration, see _settle)
+    if (typeof el._sync === 'function') { try { el._sync(); } catch (e) { console.warn('hp sync ' + card.type + ': ' + (e && e.message || e)); } }
     var room = card.type === 'custom:grafit-room';
     // a room renders every key: the app knows the card's width and fits the rows (4 at most) and the "+N" itself
     if (room) { el._size = null; el._size = Object.assign({}, el.size, { contentW: 100000, contentH: null }); }
