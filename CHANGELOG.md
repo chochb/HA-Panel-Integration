@@ -2,6 +2,10 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.2.1 (2026-12-07)
+
+Stable release of 2.2.1b1: app updates show release notes that were added to a release later.
+
 ## 2.2.1b1 (beta)
 
 - App updates: release notes that were added to a release later (same APK) now reach Home Assistant – the update
