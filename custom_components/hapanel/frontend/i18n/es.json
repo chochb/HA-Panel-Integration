@@ -725,5 +725,12 @@
   "nein (kein root)": "no (sin root)",
   "Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist": "Sin presencia, las actividades en vivo siguen invisibles (sin barra, sin badge, tampoco en el salvapantallas) y aparecen en cuanto hay alguien",
   "Laden am Gerät abschaltbar": "Carga desactivable en el dispositivo",
-  "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "Este dispositivo no permite detener la carga (requiere root). Elige un enchufe."
+  "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "Este dispositivo no permite detener la carga (requiere root). Elige un enchufe.",
+  "Anwesenheit unter System einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Activa la presencia en Sistema; así las actividades en vivo y los badges solo aparecen cuando hay alguien",
+  "Was der Bildschirm tut, wenn niemand mehr da ist bzw. wieder jemand kommt": "Qué hace la pantalla cuando ya no hay nadie o alguien vuelve",
+  "Anwesenheit unter System einschalten, dann kann der Bildschirm darauf reagieren.": "Activa la presencia en Sistema; así la pantalla puede reaccionar.",
+  "Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges (Funktionen) und unter Bildschirm ein.": "Sensores, personas, dispositivos o áreas indican a la pantalla si hay alguien. Qué hace entonces se ajusta en Live badges (Funciones) y Pantalla.",
+  "Bei Anwesenheit": "Presencia",
+  "Melder": "Sensores",
+  "Nur bei Anwesenheit": "Solo con presencia"
 }

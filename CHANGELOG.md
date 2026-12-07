@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.0b4 (beta)
+
+- Presence (HP-118): the card moved to *System*; "live activities and badges only when present" is now in the *Live
+  badges* card, the screen actions (absence/return) are under *Screen*. Sensors are picked with Home Assistant's own
+  target picker (like triggers/conditions in automations): search by name, device, area in any order; devices,
+  areas, floors and labels count with their presence/occupancy/motion sensors, and single sensors can be removed by
+  expanding them. Existing settings (entities + area) are taken over.
+
 ## 2.4.0b3 (beta)
 
 - Battery automation (HP-117): new "control charging via" Automatic / Device / Outlet. Device = the display stops and

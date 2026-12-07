@@ -11,8 +11,14 @@ from custom_components.hapanel import battery, notifications, presence  # noqa: 
 
 def test_presence_config_and_states():
     assert presence.config({}) == presence.DEFAULTS
-    cfg = presence.config({"presence": {"enabled": 1, "entities": ["binary_sensor.a", "x", 3], "delay": -5, "absent": "x", "live": 0}})
-    assert cfg["enabled"] is True and cfg["entities"] == ["binary_sensor.a"] and cfg["delay"] == 0
+    # alt (bis 2.4.0b3): entities + area → Ziel
+    cfg = presence.config({"presence": {"enabled": 1, "entities": ["binary_sensor.a", "x", 3], "area": "kueche", "delay": -5, "absent": "x", "live": 0}})
+    assert cfg["enabled"] is True and cfg["target"] == {"entity_id": ["binary_sensor.a"], "area_id": ["kueche"]} and cfg["delay"] == 0
+    assert "entities" not in cfg and "area" not in cfg
+    assert presence.norm_target({"entity_id": "person.c", "device_id": ["d1", "d1", ""], "foo": ["x"]}) == {"entity_id": ["person.c"], "device_id": ["d1"]}
+    assert presence.config({"presence": {"target": {"area_id": "bad"}, "entities": ["binary_sensor.old"]}})["target"] == {"area_id": ["bad"]}
+    with pytest.raises(ValueError):
+        presence.validate({"target": ["x"]})
     assert cfg["absent"] == "none" and cfg["present"] == "none" and cfg["live"] is False
     with pytest.raises(ValueError):
         presence.validate({"absent": "boom"})
@@ -79,3 +85,30 @@ def test_badge_modes():
     b = notifications.badge_config({"mode": "badge", "saver": 1, "saver_tap": "close"})
     assert b["mode"] == "badge" and b["saver"] is True and b["saver_tap"] == "close"
     assert notifications.badge_config({"mode": "x", "saver_tap": "y"})["mode"] == "bar"
+
+
+async def test_presence_resolve_target(hass):
+    from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    entry = MockConfigEntry(domain="demo")
+    entry.add_to_hass(hass)
+    kitchen = ar.async_get(hass).async_create("Kitchen")
+    hall = ar.async_get(hass).async_create("Hall")
+    dev = dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, identifiers={("demo", "fp2")})
+    dr.async_get(hass).async_update_device(dev.id, area_id=kitchen.id)
+    reg = er.async_get(hass)
+    occ = reg.async_get_or_create("binary_sensor", "demo", "occ", suggested_object_id="fp2_occ", device_id=dev.id,
+                                  original_device_class="occupancy")
+    lux = reg.async_get_or_create("sensor", "demo", "lux", suggested_object_id="fp2_lux", device_id=dev.id)
+    door = reg.async_get_or_create("binary_sensor", "demo", "door", suggested_object_id="door", device_id=dev.id,
+                                   original_device_class="door")
+    # eigener Bereich schlägt Gerätebereich
+    mov = reg.async_get_or_create("binary_sensor", "demo", "mov", suggested_object_id="hall_motion", device_id=dev.id,
+                                  original_device_class="motion")
+    reg.async_update_entity(mov.entity_id, area_id=hall.id)
+    assert presence.resolve(hass, {"area_id": [kitchen.id]}) == [occ.entity_id]
+    assert sorted(presence.resolve(hass, {"device_id": [dev.id]})) == sorted([occ.entity_id, mov.entity_id])
+    assert presence.resolve(hass, {"area_id": [hall.id], "entity_id": ["person.c"]}) == ["person.c", mov.entity_id]
+    assert lux.entity_id not in presence.resolve(hass, {"device_id": [dev.id]})
+    assert door.entity_id not in presence.resolve(hass, {"device_id": [dev.id]})

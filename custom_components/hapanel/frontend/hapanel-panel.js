@@ -234,7 +234,7 @@ const css = `
   .modal-body > button.t { margin-bottom: 8px; }
   /* ab 0.61.0b9: Schoner-Fenster wie der HA-Karteneditor */
   .modal .row > label { flex: 1 1 0; min-width: 0; }
-  .erow { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; } .erow > ha-entity-picker, .erow > select { flex: 1; min-width: 0; }
+  .erow { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; } .erow > ha-entity-picker, .erow > select { flex: 1; min-width: 0; } ha-selector.target { display: block; margin: 4px 0 10px; }
   .erow > .x { flex: 0 0 40px; }
   button.x { background: none; border: 0; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; color: var(--secondary-text-color); }
   button.x:hover { background: var(--secondary-background-color); } .row > button.x { flex: 0 0 40px; }
@@ -454,7 +454,7 @@ class HaPanelPanel extends HTMLElement {
     const previousLanguage = this._language;
     const first = !this._hass;
     this._hass = h;
-    for (const p of this.shadowRoot?.querySelectorAll("ha-entity-picker") || []) p.hass = h;
+    for (const p of this.shadowRoot?.querySelectorAll("ha-entity-picker, ha-selector") || []) p.hass = h;
     if (first) { this._loadPicker(); this._load(); return; }
     if (previousLanguage !== this._language) { this._ensureLanguage(); if (this._data) this._render(); return; }
     // ab 0.51.0: Entitäten des gewählten Displays geändert → neu zeichnen, außer während einer Eingabe
@@ -462,7 +462,7 @@ class HaPanelPanel extends HTMLElement {
     if (sig === this._lastSig) return;
     this._lastSig = sig;
     const a = this.shadowRoot.activeElement;
-    if (this._dragging || this._modal || (a && ["INPUT", "SELECT", "HA-ENTITY-PICKER"].includes(a.tagName))) { this._stale = true; return; }
+    if (this._dragging || this._modal || (a && ["INPUT", "SELECT", "HA-ENTITY-PICKER", "HA-SELECTOR"].includes(a.tagName))) { this._stale = true; return; }
     if (this._data) this._render();
   }
 
@@ -495,13 +495,27 @@ class HaPanelPanel extends HTMLElement {
   // ab 0.58.0 (HP-099): HA-eigene Entitätsauswahl (ha-entity-picker mit Suche). HA lädt sie erst mit einem Karteneditor;
   // ohne sie bleibt die einfache Auswahlliste.
   async _loadPicker() {
-    if (customElements.get("ha-entity-picker")) return;
+    if (customElements.get("ha-entity-picker")) { this._loadSelector(); return; }
     try {
       const h = await window.loadCardHelpers?.();
       const card = await h?.createCardElement({ type: "entities", entities: [] });
       await card?.constructor?.getConfigElement?.();
       await Promise.race([customElements.whenDefined("ha-entity-picker"), new Promise((r) => setTimeout(r, 5000))]);
       if (customElements.get("ha-entity-picker") && this._data) this._render();
+      this._loadSelector(h);
+    } catch (e) { /* einfache Auswahl */ }
+  }
+
+  // ab 2.4.0b4: ha-selector (Ziel-Auswahl wie in Automationen) kommt mit Karteneditoren, die ha-form nutzen (z. B. Kachel)
+  async _loadSelector(helpers) {
+    if (customElements.get("ha-selector") || this._selLoading) return;
+    this._selLoading = true;
+    try {
+      const h = helpers || await window.loadCardHelpers?.();
+      const card = await h?.createCardElement({ type: "tile", entity: "sun.sun" });
+      await card?.constructor?.getConfigElement?.();
+      await Promise.race([customElements.whenDefined("ha-selector"), new Promise((r) => setTimeout(r, 5000))]);
+      if (customElements.get("ha-selector") && this._data) this._render();
     } catch (e) { /* einfache Auswahl */ }
   }
 
@@ -535,7 +549,7 @@ class HaPanelPanel extends HTMLElement {
     if (this._timer) return;
     this._timer = setInterval(() => {
       const a = this.shadowRoot.activeElement;
-      if (this._data && document.visibilityState === "visible" && !(a && ["INPUT", "SELECT", "HA-ENTITY-PICKER"].includes(a.tagName)) && !this._pickOpen && !this._dragging) this._reload();
+      if (this._data && document.visibilityState === "visible" && !(a && ["INPUT", "SELECT", "HA-ENTITY-PICKER", "HA-SELECTOR"].includes(a.tagName)) && !this._pickOpen && !this._dragging) this._reload();
     }, 15000);
   }
 
@@ -1324,7 +1338,7 @@ class HaPanelPanel extends HTMLElement {
       ...(autoBr === false ? [] : [this._sub(this._r(d, "lux_dark")), this._sub(this._r(d, "lux_bright"))])]);
     // ab 0.64.0: Schoner-Karten rechts im selben Reiter
     const [[saverCard], [photos]] = this._areaSaver(d);
-    return [[timing, wake, this._presence(d), light], [saverCard, photos]];
+    return [[timing, wake, this._presenceScreen(d), light], [saverCard, photos]];
   }
 
   // --- Auswirkungen (HP-111): was die aktuellen Einstellungen bewirken, in einem Satz ---
@@ -1410,37 +1424,66 @@ class HaPanelPanel extends HTMLElement {
     const p = d.presence || {};
     const ps = d.presence_state || {};
     const save = (changes) => this._call({ type: "hapanel/config/presence", device_id: d.id, changes });
-    const card = this._card(this._t("Anwesenheit"), { help: this._t("Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display zeigt Live-Aktivitäten und Badges nur dann; Automationen schicken sie einfach an alle Displays. Optional steuert es auch den Bildschirm.") });
+    const card = this._card(this._t("Anwesenheit"), { help: this._t("Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges (Funktionen) und unter Bildschirm ein.") });
     const c = card.content;
     this._headToggle(card, !!p.enabled, (on) => save({ enabled: on }));
     if (!p.enabled) return card;
     c.append(this._effect(this._fxPresence(d)));
-    const ents = p.entities || [];
+    c.append(this._targetPicker(p.target || {}, (t) => save({ target: t })));
     const st = this._hass.states;
-    ents.forEach((e, i) => c.append(this._row(st[e]?.attributes?.friendly_name || e, { status: `${e} · ${st[e] ? this._fmt(st[e]) : this._t("fehlt")}` },
-      this._el("button", { class: "t", onclick: () => save({ entities: ents.filter((_, j) => j !== i) }) }, this._t("Entfernen")))));
-    c.append(this._row(this._t("Melder hinzufügen"), { help: this._t("Präsenz- oder Bewegungsmelder, Person, Schalter … Jemand ist da, wenn einer davon an bzw. zuhause ist.") },
-      this._entityBtn("", { domains: ["binary_sensor", "person", "device_tracker", "input_boolean", "switch", "zone", "sensor"], label: this._t("Entität wählen") },
-        (x) => { if (x && !ents.includes(x)) save({ entities: [...ents, x] }); })));
-    const areas = Object.values(this._hass.areas || {}).map((a) => [a.area_id, a.name]).sort((a, b) => a[1].localeCompare(b[1]));
-    c.append(this._row(this._t("Bereich"), { help: this._t("Alle Präsenz-, Belegungs- und Bewegungsmelder dieses Bereichs zählen mit") },
-      this._select(p.area || "", [["", this._t("– keiner –")], ...areas], (x) => save({ area: x }))));
-    if ((ps.watched || []).length && p.area) c.append(this._sub(this._el("div", { class: "muted" }, this._t("Beobachtet: {0}", ps.watched.map((e) => st[e]?.attributes?.friendly_name || e).join(", ")))));
-    c.append(this._row(this._t("Live-Aktivitäten und Badges nur bei Anwesenheit"), { help: this._t("Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist") },
-      this._toggle(p.live !== false, (on) => save({ live: on }))));
-    c.append(this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
-      this._pick(p.absent || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => save({ absent: x }))));
-    c.append(this._sub(this._row(this._t("Abwesend nach"), { help: this._t("So lange muss niemand erkannt werden (Bewegungsmelder fallen oft kurz ab)") },
-      this._num(Math.round((p.delay ?? 300) / 60), { min: 0, max: 1440, step: 1, unit: "min" }, (v) => save({ delay: Math.round(v * 60) })))));
-    c.append(this._row(this._t("Bei Rückkehr"), { help: this._t("Was das Display tut, wenn wieder jemand da ist") },
-      this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => save({ present: x }))));
+    const t = p.target || {};
+    if ((ps.watched || []).length && (t.area_id || t.device_id || t.floor_id || t.label_id))
+      c.append(this._sub(this._el("div", { class: "muted" }, this._t("Beobachtet: {0}", ps.watched.map((x) => st[x]?.attributes?.friendly_name || x).join(", ")))));
+    c.append(this._row(this._t("Abwesend nach"), { help: this._t("So lange muss niemand erkannt werden (Bewegungsmelder fallen oft kurz ab)") },
+      this._num(Math.round((p.delay ?? 300) / 60), { min: 0, max: 1440, step: 1, unit: "min" }, (v) => save({ delay: Math.round(v * 60) }))));
     return card;
+  }
+
+  // Anwesenheit: was der Bildschirm tut (Reiter Bildschirm); nur wenn Anwesenheit unter System an ist
+  _presenceScreen(d) {
+    const p = d.presence || {};
+    const save = (changes) => this._call({ type: "hapanel/config/presence", device_id: d.id, changes });
+    if (!p.enabled) return this._box(this._t("Bei Anwesenheit"), null, [this._el("div", { class: "muted" }, this._t("Anwesenheit unter System einschalten, dann kann der Bildschirm darauf reagieren."))]);
+    return this._box(this._t("Bei Anwesenheit"), this._t("Was der Bildschirm tut, wenn niemand mehr da ist bzw. wieder jemand kommt"), [
+      this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
+        this._pick(p.absent || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => save({ absent: x }))),
+      this._row(this._t("Bei Rückkehr"), { help: this._t("Was das Display tut, wenn wieder jemand da ist") },
+        this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => save({ present: x })))]);
+  }
+
+  // Ziel wie in Automationen (ab 2.4.0b4): HA-eigene Auswahl (ha-selector target: Suche nach Name, Gerät, Bereich;
+  // Bereiche/Geräte aufklappen und einzelne Melder abwählen). Ohne sie: einfache Liste + Bereich.
+  _targetPicker(target, onchange) {
+    const filter = [{ domain: "binary_sensor", device_class: ["occupancy", "presence", "motion"] },
+      { domain: ["person", "device_tracker", "input_boolean", "switch", "zone"] }];
+    if (customElements.get("ha-selector")) {
+      const sel = document.createElement("ha-selector");
+      sel.hass = this._hass;
+      sel.selector = { target: { entity: filter } };
+      sel.value = target;
+      sel.label = this._t("Melder");
+      sel.className = "target";
+      sel.addEventListener("value-changed", (ev) => { ev.stopPropagation(); onchange(ev.detail?.value || {}); });
+      return sel;
+    }
+    const st = this._hass.states;
+    const ents = target.entity_id || [];
+    const box = this._el("div", {});
+    ents.forEach((e, i) => box.append(this._row(st[e]?.attributes?.friendly_name || e, { status: `${e} · ${st[e] ? this._fmt(st[e]) : this._t("fehlt")}` },
+      this._el("button", { class: "t", onclick: () => onchange({ ...target, entity_id: ents.filter((_, j) => j !== i) }) }, this._t("Entfernen")))));
+    box.append(this._row(this._t("Melder hinzufügen"), { help: this._t("Präsenz- oder Bewegungsmelder, Person, Schalter … Jemand ist da, wenn einer davon an bzw. zuhause ist.") },
+      this._entityBtn("", { domains: ["binary_sensor", "person", "device_tracker", "input_boolean", "switch", "zone"], label: this._t("Entität wählen") },
+        (x) => { if (x && !ents.includes(x)) onchange({ ...target, entity_id: [...ents, x] }); })));
+    const areas = Object.values(this._hass.areas || {}).map((a) => [a.area_id, a.name]).sort((a, b) => a[1].localeCompare(b[1]));
+    box.append(this._row(this._t("Bereich"), { help: this._t("Alle Präsenz-, Belegungs- und Bewegungsmelder dieses Bereichs zählen mit") },
+      this._select((target.area_id || [])[0] || "", [["", this._t("– keiner –")], ...areas], (x) => onchange({ ...target, area_id: x ? [x] : [] }))));
+    return box;
   }
 
   _fxPresence(d) {
     const p = d.presence || {};
     const ps = d.presence_state || {};
-    if (!(p.entities || []).length && !(ps.watched || []).length) return this._t("Noch kein Melder gewählt.");
+    if (!(ps.watched || []).length) return this._t("Noch kein Melder gewählt.");
     const now = ps.present === true ? this._t("Jetzt: jemand da.") : ps.present === false ? this._t("Jetzt: niemand da.") : ps.waiting ? this._t("Jetzt: niemand erkannt, Wartezeit läuft.") : "";
     const abs = { saver: this._t("Schoner"), off: this._t("Bildschirm aus") }[p.absent || "none"];
     const live = p.live !== false ? this._t("Live-Aktivitäten und Badges nur bei Anwesenheit.") : "";
@@ -1496,7 +1539,7 @@ class HaPanelPanel extends HTMLElement {
       ...this._labels.DIAGNOSE.slice(1).map(([k, l]) => this._valRow(l, this._txt(d, k))),
       this._r(d, "problems"), this._autoFindings(d), this._r(d, "reset_ignored")]);
     const [remote, danger] = this._system(d);
-    return [[upd, diag], [remote, danger]];
+    return [[upd, this._presence(d), diag], [remote, danger]];
   }
 
   _entRow(d, key, label, help) {
@@ -2331,8 +2374,14 @@ class HaPanelPanel extends HTMLElement {
     const card = this._card(this._t("Live-Badges"), { help: this._t("Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht Aus: nur Leuchtbalken am Rand.") });
     const c = card.content;
     this._headToggle(card, b.enabled !== false, (on) => save({ enabled: on }));
-    if (b.enabled === false) return card;
+    // ab 2.4.0b4: Anwesenheit (System) entscheidet, ob Live-Aktivitäten und Badges erscheinen
+    const pr = d.presence || {};
+    const prRow = pr.enabled ? this._row(this._t("Live-Aktivitäten und Badges nur bei Anwesenheit"), { help: this._t("Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist") },
+      this._toggle(pr.live !== false, (on) => this._call({ type: "hapanel/config/presence", device_id: d.id, changes: { live: on } })))
+      : this._row(this._t("Nur bei Anwesenheit"), { help: this._t("Anwesenheit unter System einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist") }, this._el("span", { class: "val" }, this._t("aus")));
+    if (b.enabled === false) { c.append(prRow); return card; }
     c.append(this._effect(this._fxBadges(d)));
+    c.append(prRow);
     // ab 2.4.0 (HP-116): gleich als Badge statt Leiste; Live-Badges auch im Bildschirmschoner
     c.append(this._row(this._t("Live-Aktivität zeigen"), { help: this._t("Als Leiste: neue Aktivität erscheint groß oben, wegwischen macht sie zum Badge. Als Badge: sie erscheint gleich als Badge in der Badge-Leiste und verschwindet mit dem Ende der Aktivität. Tippen auf das Badge öffnet sie groß.") },
       this._pick(b.mode || "bar", [["bar", this._t("Als Leiste")], ["badge", this._t("Als Badge")]], (x) => save({ mode: x }))));
