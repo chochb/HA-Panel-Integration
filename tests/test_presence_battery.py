@@ -117,7 +117,11 @@ async def test_presence_resolve_target(hass):
     assert t["exclude"] == {"entity_id": [mov.entity_id]}
     assert presence.resolve(hass, t) == [occ.entity_id]
     assert presence.resolve(hass, {"device_id": [dev.id], "exclude": {"area_id": [hall.id]}}) == [occ.entity_id]
-    # Person im Bereich zählt wie in der Auswahl
-    p = reg.async_get_or_create("input_boolean", "demo", "gast", suggested_object_id="gast")
-    reg.async_update_entity(p.entity_id, area_id=kitchen.id)
-    assert presence.resolve(hass, {"area_id": [kitchen.id]}) == [occ.entity_id, p.entity_id]
+    # Router-Tracker und Helfer im Bereich zählen nicht (immer „home“), Personen schon
+    tr = reg.async_get_or_create("device_tracker", "demo", "ap", suggested_object_id="ap")
+    reg.async_update_entity(tr.entity_id, area_id=kitchen.id)
+    ib = reg.async_get_or_create("input_boolean", "demo", "gast", suggested_object_id="gast")
+    reg.async_update_entity(ib.entity_id, area_id=kitchen.id)
+    pe = reg.async_get_or_create("person", "demo", "c", suggested_object_id="c")
+    reg.async_update_entity(pe.entity_id, area_id=kitchen.id)
+    assert presence.resolve(hass, {"area_id": [kitchen.id]}) == [occ.entity_id, pe.entity_id]

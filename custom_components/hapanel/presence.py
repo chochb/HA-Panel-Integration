@@ -95,7 +95,8 @@ def is_present_state(entity_id: str, state: str | None) -> bool:
 
 
 # Auswahl in der Seitenleiste (ha-selector target) und Auflösung von Geräten/Bereichen/Etagen/Labels: dieselben Entitäten
-PICK_DOMAINS = ("person", "device_tracker", "input_boolean")
+# ab 2.4.0b6: keine device_tracker/input_boolean über Bereiche (Router-Tracker im Bereich sind immer „home“)
+PICK_DOMAINS = ("person",)
 
 
 def _matches(hass: HomeAssistant, e: Any) -> bool:

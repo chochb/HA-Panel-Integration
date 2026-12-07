@@ -734,5 +734,7 @@
   "Melder": "Sensori",
   "Nur bei Anwesenheit": "Solo con presenza",
   "Kartenstil": "Stile delle schede",
-  "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards.": "Standard come in Home Assistant. M3: badge con l'aspetto di m3-badge, più informazioni come foglio di dettaglio M3. Ciò che una scheda imposta da sé (detail_mode) resta valido. Solo con M3 Cards installato."
+  "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards.": "Standard come in Home Assistant. M3: badge con l'aspetto di m3-badge, più informazioni come foglio di dettaglio M3. Ciò che una scheda imposta da sé (detail_mode) resta valido. Solo con M3 Cards installato.",
+  "Solange jemand da ist": "Finché c'è qualcuno",
+  "Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus (App ab 2.47b4)": "Riattiva lo schermo e lo mantiene così finché c'è qualcuno: screensaver = non si spegne, dashboard = né screensaver né spento (app 2.47b4 o successiva)"
 }
