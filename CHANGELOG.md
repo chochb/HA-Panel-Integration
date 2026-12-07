@@ -2,6 +2,18 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.2.3 (2026-12-07)
+
+Stable release of 2.2.3b1–2.2.3b3:
+
+- New action **Android settings** per display (sidebar *Now*, optionally a button entity). ([HA-Panel#28](https://github.com/chochb/HA-Panel/issues/28))
+- Switch back to the original interface also outside Shelly: NSPanel Pro → eWeLink, Android tablets → previous home
+  screen / HA Companion (System › Remote maintenance). ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Findings of automatic dashboards are listed under *System › Diagnostics*; the *Issues* badge is no longer red for them.
+- Display tabs show the area only if it is unique. ([#22](https://github.com/chochb/HA-Panel-Integration/issues/22))
+- App source defaults to the official GitHub releases.
+- Sonoff NSPanel Pro 86 Gen2: name and manufacturer in the device registry.
+
 ## 2.2.3b3 (beta)
 
 - Automatic dashboards (Overview, strategies): their findings were only a number. The sidebar now lists them under
