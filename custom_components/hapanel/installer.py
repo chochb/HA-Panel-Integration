@@ -166,7 +166,8 @@ START_RIGHTS: tuple[str, ...] = (
 # so the app controls brightness and off via system settings (WRITE_SETTINGS); automatic brightness of Android off.
 # NSPanel Pro Tools (third-party app, if installed) also controls screen and proximity and would fight HA Panel:
 # disabled, not removed (re-enable: pm enable com.seaky.nspanelpro.tools).
-NSPANEL_MODELS = frozenset({"px30_evb"})
+# ab 2.2.3: 86 Gen2 (Build.MODEL PX30_Android11, backlight root-only as well, hardware report #15)
+NSPANEL_MODELS = frozenset({"px30_evb", "PX30_Android11"})
 NSPANEL_RIGHTS: tuple[str, ...] = (
     f"appops set {PANEL_PACKAGE} WRITE_SETTINGS allow",
     "settings put system screen_brightness_mode 0",

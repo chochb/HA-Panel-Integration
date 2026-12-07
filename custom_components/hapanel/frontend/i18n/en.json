@@ -647,5 +647,8 @@
   "App: Bildschirm an/aus": "App: Screen on/off",
   "Vorgeladene Seiten": "Preloaded pages",
   "Unteransichten, die im Leerlauf vorbereitet werden und dann sofort öffnen. Mehr Seiten brauchen mehr Speicher. Automatisch: nach Gerätespeicher 2, 4 oder 6.": "Subviews prepared while idle so they open instantly. More pages use more memory. Automatic: 2, 4 or 6 depending on device memory.",
-  "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Removes the app from the display and the display from HA Panel; Android then uses its own home screen again. Settings remain backed up and return when you set it up again."
+  "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Removes the app from the display and the display from HA Panel; Android then uses its own home screen again. Settings remain backed up and return when you set it up again.",
+  "Android-Einstellungen": "Android settings",
+  "Öffnet die Android-Einstellungen auf dem Display (WLAN, Ton, Datum …)": "Opens the Android settings on the display (Wi-Fi, sound, date …)",
+  "Öffnen": "Open"
 }

@@ -170,6 +170,9 @@
       },
       "reboot": {
         "name": "Riavvia display"
+      },
+      "android_settings": {
+        "name": "Impostazioni Android"
       }
     },
     "number": {

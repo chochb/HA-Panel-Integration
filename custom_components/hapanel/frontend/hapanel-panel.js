@@ -51,6 +51,7 @@ const ROWS = {
   update_channel: ["Update-Kanal", "Gilt für die App auf diesem Display. Stabil: nur freigegebene Versionen. Beta: auch Vorabversionen. Betas der Integration: in HACS „Beta-Versionen anzeigen“."],
   restart_app: ["App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
   reboot: ["Display neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
+  android_settings: ["Android-Einstellungen", "Öffnet die Android-Einstellungen auf dem Display (WLAN, Ton, Datum …)"],
   problems: ["Befunde", "Offene Befunde des Dashboards (Details unter Reparaturen)"],
   reset_ignored: ["Ignorierte Befunde zurücksetzen", "Als ignoriert markierte Befunde werden wieder gemeldet"],
   bt_proxy: ["Bluetooth-Proxy", "Display meldet sich als ESPHome-Gerät und leitet Bluetooth-Pakete an HA weiter (passiv). Danach in HA unter Einstellungen → Geräte & Dienste → Entdeckt „ESPHome“ hinzufügen."],
@@ -865,6 +866,14 @@ class HaPanelPanel extends HTMLElement {
     return a;
   }
 
+  // ab 2.2.3 (#22): short label = area; if several displays share the area, the device name (as set in HA) instead
+  _dname(d) {
+    if (!d) return "";
+    const ds = this._data?.displays || [];
+    if (d.area && ds.filter((y) => y.area === d.area).length < 2) return d.area;
+    return d.name || d.area || d.id;
+  }
+
   _render() {
     this.setAttribute("lang", this._language);
     const r = this.shadowRoot;
@@ -885,7 +894,7 @@ class HaPanelPanel extends HTMLElement {
         class: `tab${d.id === this._sel ? " on" : ""}`, title: this._t("{0} – ziehen zum Umsortieren", d.name), "data-id": d.id,
         onpointerdown: (ev) => this._dragStart(ev),
         onclick: () => { if (this._dragged) return; this._sel = d.id; this._resetDraft(); this._msg = ""; this._render(); },
-      }, d.area || d.name, d.online ? null : this._el("span", { class: "off" }, this._t("· getrennt"))))), this._languageControl(), this._help())));
+      }, this._dname(d), d.online ? null : this._el("span", { class: "off" }, this._t("· getrennt"))))), this._languageControl(), this._help())));
     const ui = this._uiOpt();
     const w = this._el("div", { class: `wrap${ui.help ? "" : " nohelp"}${ui.ents ? " ents" : ""}` });
     r.append(w);
@@ -1273,7 +1282,7 @@ class HaPanelPanel extends HTMLElement {
     const now = this._box(this._t("Jetzt"), this._t("Steuerung des Displays. Alles Einstellbare liegt in den Bereichen oben."), [
       this._r(d, "screen"),
       d.saver?.enabled ? this._setRow(d, "saver", this._t("Schoner jetzt"), this._t("An: Schoner sofort zeigen. Von HA (Automation) eingeschaltet wird er gehalten: kein automatisches Ausschalten, nach einer Berührung kehrt er nach „Zeit bis Schoner“ zurück. Aus: Dashboard. Als Entität: Schalter „Bildschirmschoner“ (Symbol rechts).")) : null,
-      this._r(d, "restart_app"), this._r(d, "reboot"),
+      this._r(d, "restart_app"), this._r(d, "reboot"), this._r(d, "android_settings"),
       this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
     // Kurzfassung je Bereich, Antippen öffnet ihn
     const sv = d.saver || {};
@@ -1447,7 +1456,7 @@ class HaPanelPanel extends HTMLElement {
 
   // Knopftext = Verb des Ergebnisses (ab 0.64.0, R6)
   _btnLabel(key) {
-    return { reset_ignored: this._t("Zurücksetzen"), reboot: this._t("Neu starten"), restart_app: this._t("Neu starten") }[key] || this._t("Ausführen");
+    return { reset_ignored: this._t("Zurücksetzen"), reboot: this._t("Neu starten"), restart_app: this._t("Neu starten"), android_settings: this._t("Öffnen") }[key] || this._t("Ausführen");
   }
 
   // HP-042: wer bei „Automatisch“ hell/dunkel umschaltet; ab 0.64.0 Zeilen eingerückt (_sub) mit Segment und Uhrzeitfeldern
@@ -1680,7 +1689,7 @@ class HaPanelPanel extends HTMLElement {
     const out = [];
     if (this._cardRes) out.push(this._el("div", { class: `effect${this._cardRes.err ? " bad" : ""}` }, this._cardRes.text));
     out.push(this._el("h3", {}, this._t("Auf Standard zurücksetzen")),
-      this._el("p", { class: "muted" }, this._t("Alle Einstellungen dieser Karte auf {0} wieder auf die Werte einer neuen Einrichtung.", d.area || d.name)),
+      this._el("p", { class: "muted" }, this._t("Alle Einstellungen dieser Karte auf {0} wieder auf die Werte einer neuen Einrichtung.", this._dname(d))),
       this._el("button", { class: "t", onclick: () => {
         if (!armed) { this._armed = `card:${card}`; this._render(); setTimeout(() => { if (this._armed === `card:${card}`) { this._armed = null; this._render(); } }, 4000); return; }
         this._armed = null; this._cardAction(d, title, "reset", []);
@@ -1690,7 +1699,7 @@ class HaPanelPanel extends HTMLElement {
         this._el("p", { class: "muted" }, this._t("Übernimmt die Einstellungen dieser Karte. Was ein Display nicht hat, wird übersprungen.")),
         this._el("div", { class: "checks" }, ...others.map((o) => this._el("label", {},
           this._el("input", { type: "checkbox", checked: this._cardSel.has(o.id), onchange: (ev) => { ev.target.checked ? this._cardSel.add(o.id) : this._cardSel.delete(o.id); this._render(); } }),
-          o.area || o.name, o.online ? null : this._el("span", { class: "muted" }, " " + this._t("· getrennt"))))),
+          this._dname(o), o.online ? null : this._el("span", { class: "muted" }, " " + this._t("· getrennt"))))),
         this._el("button", { class: "t", disabled: !this._cardSel.size, onclick: () => this._cardAction(d, title, "copy", [...this._cardSel]) }, this._t("Übernehmen")));
     }
     return out;
@@ -1702,7 +1711,7 @@ class HaPanelPanel extends HTMLElement {
       const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, card: this._labels.CARD_MENU[title], action, targets });
       if (action === "copy") this._data = await this._hass.callWS({ type: "hapanel/config/list" });
       else { const i = this._data.displays.findIndex((x) => x.id === res.id); if (i >= 0) this._data.displays[i] = res; }
-      const nameOf = (id) => { const x = this._data.displays.find((y) => y.id === id); return x ? x.area || x.name : id; };
+      const nameOf = (id) => { const x = this._data.displays.find((y) => y.id === id); return x ? this._dname(x) : id; };
       const skipped = Object.entries(res.skipped || {}).map(([id, keys]) => `${nameOf(id)}: ${keys.map((k) => this._labels.LABEL[k] || k).join(", ")}`);
       this._cardRes = { text: (action === "reset" ? this._t("Zurückgesetzt.") : this._t("Übernommen auf {0}.", targets.map(nameOf).join(", "))) + (skipped.length ? " " + this._t("Übersprungen (nicht vorhanden oder nicht verfügbar): {0}.", skipped.join("; ")) : "") };
       this._cardSel = new Set();
@@ -1846,7 +1855,7 @@ class HaPanelPanel extends HTMLElement {
     const pick = this._copyPick || (this._copyPick = { ids: new Set(), presets: true });
     pick.ids.delete(d.id);
     for (const x of others) {
-      box.append(this._row(x.area || x.name, { status: [x.name, x.thermostat?.enabled ? this._t("Thermostat an") : this._t("Thermostat aus"), x.online ? null : this._t("getrennt")].filter(Boolean).join(" · ") },
+      box.append(this._row(this._dname(x), { status: [x.name, x.thermostat?.enabled ? this._t("Thermostat an") : this._t("Thermostat aus"), x.online ? null : this._t("getrennt")].filter(Boolean).join(" · ") },
         this._toggle(pick.ids.has(x.id), (on) => { on ? pick.ids.add(x.id) : pick.ids.delete(x.id); this._render(); })));
     }
     box.append(this._row(this._t("Voreinstellungen mitnehmen"), this._t("Temperaturen für Komfort, Eco, Nacht und „Außerhalb der Blöcke“"),
@@ -1867,7 +1876,7 @@ class HaPanelPanel extends HTMLElement {
     for (const id of pick.ids) {
       const x = this._data.displays.find((y) => y.id === id);
       if (!(await this._call({ type: "hapanel/config/thermostat", device_id: id, changes }))) return;
-      names.push(x?.area || x?.name || id);
+      names.push(this._dname(x) || id);
     }
     pick.ids.clear();
     this._render();
@@ -1882,7 +1891,7 @@ class HaPanelPanel extends HTMLElement {
   async _away(away, ids) {
     try {
       const res = await this._hass.callWS({ type: "hapanel/config/away", away, ...(ids ? { device_ids: ids } : {}) });
-      const failed = Object.keys(res.failed || {}).map((id) => { const x = this._data.displays.find((y) => y.id === id); return x?.area || x?.name || id; });
+      const failed = Object.keys(res.failed || {}).map((id) => { const x = this._data.displays.find((y) => y.id === id); return this._dname(x) || id; });
       this._toast(failed.length ? this._t("Fehler: nicht erreicht: {0}", failed.join(", ")) : (away ? this._t("Abwesend gesetzt.") : this._t("Zurück auf Zeitplan.")), !!failed.length);
       // Zustand der Displays kommt mit ihrer nächsten Meldung; Liste kurz danach neu laden
       setTimeout(() => this._reload(), 1500);

@@ -59,7 +59,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         from . import dist
 
         entries = hass.config_entries.async_entries(DOMAIN)
-        source = entries[0].options.get(dist.CONF_APK_SOURCE) if entries else None
+        source = dist.apk_source(entries[0].options) if entries else None
         if not source:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="fetch_no_source")
         try:
@@ -223,13 +223,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     from . import dist
 
     async def _fetch(_now: Any = None) -> None:
-        source = entry.options.get(dist.CONF_APK_SOURCE)
-        if not source:
+        if not dist.apk_source(entry.options):
             return
         try:
             await dist.async_fetch_all(hass, entry.options)
         except dist.FetchError as err:
             _LOGGER.warning("Neue HA-Panel-Version nicht abrufbar: %s", err)
+        except Exception as err:  # noqa: BLE001 – ab 2.2.3 default source GitHub: never break setup over the network
+            _LOGGER.warning("Neue HA-Panel-Version nicht abrufbar: %s", err or type(err).__name__)
 
     entry.async_on_unload(async_track_time_interval(hass, _fetch, dist.INTERVAL))
 

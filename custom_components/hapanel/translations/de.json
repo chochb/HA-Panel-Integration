@@ -170,6 +170,9 @@
       },
       "reboot": {
         "name": "Display neu starten"
+      },
+      "android_settings": {
+        "name": "Android-Einstellungen"
       }
     },
     "number": {

@@ -170,6 +170,9 @@
       },
       "reboot": {
         "name": "Redémarrer l'écran"
+      },
+      "android_settings": {
+        "name": "Paramètres Android"
       }
     },
     "number": {

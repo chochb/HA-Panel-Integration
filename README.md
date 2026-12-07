@@ -47,7 +47,7 @@ The app itself is a normal Android app and also runs **on Android tablets** (har
 | Shelly Wall Display **XL** | ✅ tested, in daily use | 11 | relays, light and proximity sensor |
 | Shelly Wall Display **X1** | 🟡 first user report ([#15](https://github.com/chochb/HA-Panel-Integration/issues/15)), runs | – | expected like the X2 |
 | Shelly Wall Display **X1i** | ✅ user report ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)) | 11 | relay, light and proximity sensor (touch only, no buttons) |
-| Sonoff **NSPanel Pro** 86 and 120 (Gen1); 86 Gen2 as generic display | 🧪 experimental – [testers wanted](https://github.com/chochb/HA-Panel/issues/15) | 8.1 | light and proximity sensor (Gen1 has no relays) ([details](docs/wiki/NSPanel-Pro.md)) |
+| Sonoff **NSPanel Pro** 86 and 120 (Gen1), 86 Gen2 (relays not yet) | 🧪 experimental – [testers wanted](https://github.com/chochb/HA-Panel/issues/15) | 8.1 / 11 | light and proximity sensor (Gen1 has no relays) ([details](docs/wiki/NSPanel-Pro.md)) |
 | Android tablets, e.g. **Teclast T65** | ✅ reported working by users | 7.0 or newer | battery level and charging sensor (only on devices with a battery); camera as motion sensor (experimental, opt-in) |
 | Other Android wall panels | 🟡 should work – please report | 7.0 or newer | – |
 

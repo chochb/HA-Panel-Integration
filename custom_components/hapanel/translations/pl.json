@@ -170,6 +170,9 @@
       },
       "reboot": {
         "name": "Uruchom ponownie wyświetlacz"
+      },
+      "android_settings": {
+        "name": "Ustawienia Androida"
       }
     },
     "number": {

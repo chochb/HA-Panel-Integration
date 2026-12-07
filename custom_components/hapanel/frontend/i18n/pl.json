@@ -647,5 +647,8 @@
   "App: Bildschirm an/aus": "Aplikacja: ekran wł./wył.",
   "Vorgeladene Seiten": "Wstępnie ładowane strony",
   "Unteransichten, die im Leerlauf vorbereitet werden und dann sofort öffnen. Mehr Seiten brauchen mehr Speicher. Automatisch: nach Gerätespeicher 2, 4 oder 6.": "Podwidoki przygotowywane w bezczynności, aby otwierały się od razu. Więcej stron zużywa więcej pamięci. Automatycznie: 2, 4 lub 6 zależnie od pamięci urządzenia.",
-  "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Usuwa aplikację z wyświetlacza i wyświetlacz z HA Panel; Android używa potem znowu własnego ekranu głównego. Ustawienia pozostają zapisane i wracają przy ponownej konfiguracji."
+  "Entfernt die App vom Display und das Display aus HA Panel; Android nutzt danach wieder seinen eigenen Startbildschirm. Einstellungen bleiben gesichert und kommen beim erneuten Einrichten zurück.": "Usuwa aplikację z wyświetlacza i wyświetlacz z HA Panel; Android używa potem znowu własnego ekranu głównego. Ustawienia pozostają zapisane i wracają przy ponownej konfiguracji.",
+  "Android-Einstellungen": "Ustawienia Androida",
+  "Öffnet die Android-Einstellungen auf dem Display (WLAN, Ton, Datum …)": "Otwiera ustawienia Androida na wyświetlaczu (Wi-Fi, dźwięk, data …)",
+  "Öffnen": "Otwórz"
 }

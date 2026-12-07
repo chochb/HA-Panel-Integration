@@ -26,6 +26,7 @@ PANEL_ONLY = (
     # ab 0.59.0 (Bildschirmlogik neu): Automatisch ausschalten, Bei Mitteilung; Steuerung Display (Licht) und
     # Bildschirmschoner (Schalter) mit Entität als Vorgabe (DEFAULT_ON, abwählbar)
     "auto_off", "notification_action", "screen", "saver",
+    "android_settings",  # ab 2.2.3 (#28): Android-Einstellungen auf dem Display öffnen
 )
 # ab 0.59.0: Steuer-Entitäten, die ohne Abwahl im Gerät stehen (devices[id]["off_device"] = abgewählt)
 DEFAULT_ON = ("screen", "saver")
@@ -88,6 +89,8 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
         domain, ent = "button", button.RestartButton(hub, dev_id, key)
     elif key == "reset_ignored":
         domain, ent = "button", button.ResetIgnoredButton(hub, dev_id)
+    elif key == "android_settings":
+        domain, ent = "button", button.AndroidSettingsButton(hub, dev_id)
     elif key == "screen_saver_delay":
         domain, ent = "number", number.ScreenDelay(hub, dev_id)
     elif key in {d[1] for d in number.SETTINGS}:

@@ -17,7 +17,7 @@ from .entity import DisplayEntity, async_setup_display_platform
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
                                        lambda hub, dev_id: [ResetIgnoredButton(hub, dev_id), RestartButton(hub, dev_id, "restart_app"),
-                                                        RestartButton(hub, dev_id, "reboot")])
+                                                        RestartButton(hub, dev_id, "reboot"), AndroidSettingsButton(hub, dev_id)])
 
 
 class ResetIgnoredButton(DisplayEntity, ButtonEntity):
@@ -97,6 +97,24 @@ class RestartButton(DisplayEntity, ButtonEntity):
                 await self.hub.async_restart_app(self.dev_id)
             else:
                 await self.hub.async_reboot(self.dev_id)
+        except Exception as err:
+            key = err.key if isinstance(err, DeviceError) else "restart_failed"
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key=key,
+                                     translation_placeholders={"error": str(err)}) from err
+
+
+class AndroidSettingsButton(DisplayEntity, ButtonEntity):
+    """ab 2.2.3 (#28): standard Android settings on the display (via the app from 2.43, otherwise adb)."""
+
+    _attr_icon = "mdi:android"
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "android_settings")
+
+    async def async_press(self) -> None:
+        try:
+            await self.hub.async_open_android_settings(self.dev_id)
         except Exception as err:
             key = err.key if isinstance(err, DeviceError) else "restart_failed"
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key=key,

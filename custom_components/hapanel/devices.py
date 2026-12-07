@@ -778,6 +778,17 @@ class DeviceHub:
         await self._async_adb_cmd(dev_id, f"am force-stop {APP_PACKAGE}; sleep 1; "
                                           f"monkey -p {APP_PACKAGE} -c android.intent.category.LAUNCHER 1")
 
+    async def async_open_android_settings(self, dev_id: str) -> None:
+        """Android settings on the display (ab 2.2.3, #28): via the app (open_android_settings, ab App 2.43), else adb."""
+        if dev_id in self.online:
+            try:
+                res = await self.async_request(dev_id, {"type": "open_android_settings"}, timeout=5)
+                if res.get("ok"):
+                    return
+            except (DeviceError, TimeoutError):
+                pass
+        await self._async_adb_cmd(dev_id, "am start -a android.settings.SETTINGS")
+
     async def async_reboot(self, dev_id: str) -> None:
         """Display neu starten (per adb; schaltet adb über die App bei Bedarf kurz ein)."""
         await self._async_adb_cmd(dev_id, "reboot", wait=False)

@@ -9,7 +9,7 @@
 |---|---|
 | NSPanel Pro 86 (Gen1, 480×480, Android 8.1) | experimental profile (app 2.40b1): light sensor, proximity, brightness, screen off/on – no relays (Gen1 has none) |
 | NSPanel Pro 120 (Gen1, 750×1334) | experimental profile (app 2.40b1): like the 86, no relays; hardware report welcome |
-| NSPanel Pro 86 Gen2 (RK3326-S, 2 relays) | runs as a generic display; hardware report needed for the relays |
+| NSPanel Pro 86 Gen2 (RK3326-S, Android 11, 2 relays) | own profile from app 2.43; relays not yet (send a hardware report with one relay switched on in eWeLink) |
 
 Needs **integration 1.1.0b1** and **app 2.32b1** or newer (beta channel, see [Beta channel](Beta-Channel.md)).
 

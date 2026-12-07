@@ -2,6 +2,17 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.2.3b1 (beta)
+
+- New action **Android settings** per display (sidebar HA Panel › *Now*, optionally also as a button entity): opens the
+  standard Android settings on the display (via the app from 2.43b1, otherwise via adb). ([HA-Panel#28](https://github.com/chochb/HA-Panel/issues/28))
+- Configuration page: the display tabs show the area only if it is unique; with several displays in one area the
+  device name as set in Home Assistant. ([#22](https://github.com/chochb/HA-Panel-Integration/issues/22))
+- App source: without an own setting the app comes from the official GitHub releases, the options show that URL
+  prefilled. A source cleared on purpose still means "files by hand". ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Sonoff NSPanel Pro 86 Gen2: name and manufacturer in the device registry (app 2.43b1 profile), same setup rights
+  as Gen1. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+
 ## 2.2.2 (2026-12-07)
 
 Stable release of 2.2.2b1.

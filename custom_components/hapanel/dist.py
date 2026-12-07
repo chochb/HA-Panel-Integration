@@ -35,6 +35,15 @@ _LOGGER = logging.getLogger(__name__)
 
 CONF_APK_SOURCE = "apk_source"
 CONF_APK_SOURCE_BETA = "apk_source_beta"
+# ab 2.2.3 (#15): without an own source the app comes from the official GitHub releases (nothing to enter on setup)
+DEFAULT_APK_SOURCE = "https://github.com/chochb/HA-Panel/releases/latest/download"
+
+
+def apk_source(options: dict[str, Any]) -> str:
+    """App source from the options: never set = official GitHub releases; set empty on purpose = files by hand ("")."""
+    if CONF_APK_SOURCE not in options:
+        return DEFAULT_APK_SOURCE
+    return (options.get(CONF_APK_SOURCE) or "").strip()
 BETA_DIR = "beta"
 CHANNELS = ("stable", "beta")
 GITHUB_LATEST_RE = re.compile(r"https://github\.com/([\w.-]+)/([\w.-]+)/releases/latest/download")
@@ -149,7 +158,7 @@ async def async_fetch_beta(hass: HomeAssistant, source: str | None, beta_source:
 
 async def async_fetch_all(hass: HomeAssistant, options: dict[str, Any]) -> dict[str, Any]:
     """Stabil und Beta holen; Fehler der Beta beeinträchtigen den stabilen Kanal nicht."""
-    source = options.get(CONF_APK_SOURCE)
+    source = apk_source(options)
     result = await async_fetch(hass, source)
     try:
         result["beta"] = await async_fetch_beta(hass, source, options.get(CONF_APK_SOURCE_BETA))

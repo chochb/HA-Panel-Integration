@@ -30,6 +30,18 @@ def test_device_names() -> None:
     assert device_label("Tablet") == "Tablet"
     assert device_label("Cally") == "Shelly Wall Display X1i"
     assert model_name("Dayna") == "Wall Display X1"
+    # ab 2.2.3: 86 Gen2 (app 2.43 profile), standard proximity sensor
+    assert device_label("NSPanelProGen2") == "Sonoff NSPanel Pro 86 Gen2"
+    assert "NSPanelProGen2" not in REFLECTANCE_MODELS
+
+
+def test_apk_source_default() -> None:
+    """ab 2.2.3 (#15): never set = GitHub releases; cleared on purpose = files by hand."""
+    from custom_components.hapanel import dist
+
+    assert dist.apk_source({}) == dist.DEFAULT_APK_SOURCE
+    assert dist.apk_source({"apk_source": ""}) == ""
+    assert dist.apk_source({"apk_source": " http://x/dist "}) == "http://x/dist"
 
 
 class _FakeAdb:
@@ -49,6 +61,10 @@ async def test_install_rights_per_profile() -> None:
     await installer._async_start_rights(ns)
     assert "settings put system screen_brightness_mode 0" in ns.cmds
     assert any("WRITE_SETTINGS allow" in c for c in ns.cmds)
+
+    gen2 = _FakeAdb("PX30_Android11")
+    await installer._async_start_rights(gen2)
+    assert any("WRITE_SETTINGS allow" in c for c in gen2.cmds)
 
     shelly = _FakeAdb("Pegasus")
     await installer._async_start_rights(shelly)
