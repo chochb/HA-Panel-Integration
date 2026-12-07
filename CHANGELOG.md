@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.0b4 (beta)
+
+- Dashboard check: hashes of `custom:m3-popup-card` count as pop-up targets, so links to them are no longer reported
+  as missing.
+- App 2.47b3: HA frontend 2026.12 cards and options (timer-list, gas-sankey, gas-flow-sankey, combine_sources, gauge
+  color, bar-gauge segments/severity, fan-speed buttons) and clock-weather-card 3.2.0 (weather_animation).
+
 ## 2.4.0b3 (beta)
 
 - Battery automation (HP-117): new "control charging via" Automatic / Device / Outlet. Device = the display stops and
