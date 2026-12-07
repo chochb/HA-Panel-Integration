@@ -1817,3 +1817,30 @@ async def test_dashboard_issue_only_for_active_displays(hass: HomeAssistant, has
     hub.devices["old"]["last_seen"] = (dt_util.utcnow() - timedelta(hours=2)).isoformat()
     checker._sync_issues()
     assert found() == []
+
+
+async def test_nspanel_gen2_relays_writable_on_connect(hass: HomeAssistant, monkeypatch) -> None:
+    """ab 2.4.1 (HA-Panel#15): NSPanel Pro 86 Gen2 – relay nodes made writable via adb on every connect without relays."""
+    from custom_components.hapanel import devices as devmod
+    from custom_components.hapanel.devices import get_hub
+
+    await _setup(hass)
+    hub = get_hub(hass)
+    monkeypatch.setattr(devmod, "arp_mac", lambda host: "02:00:00:00:00:15")
+    cmds: list[tuple[str, str]] = []
+
+    async def adb_cmd(dev_id, cmd, wait=True):
+        cmds.append((dev_id, cmd))
+
+    monkeypatch.setattr(hub, "_async_adb_cmd", adb_cmd)
+    await hub.async_connected({"device_id": "ns2", "model": "NSPanelProGen2", "network": {"ip": "192.0.2.15"},
+                               "hardware": {"relays": 0}}, lambda p: None)
+    await hass.async_block_till_done()
+    assert ("ns2", "chmod 666 /sys/class/st_relay/relay1 /sys/class/st_relay/relay2") in cmds
+    cmds.clear()
+    # relays already reported, or another model: nothing
+    await hub.async_connected({"device_id": "ns2", "model": "NSPanelProGen2", "network": {"ip": "192.0.2.15"},
+                               "hardware": {"relays": 2}}, lambda p: None)
+    await hub.async_connected({"device_id": "ns1", "model": "NSPanelPro", "network": {"ip": "192.0.2.16"}}, lambda p: None)
+    await hass.async_block_till_done()
+    assert not [c for c in cmds if "st_relay" in c[1]]

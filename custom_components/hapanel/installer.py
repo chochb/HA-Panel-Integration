@@ -168,8 +168,14 @@ START_RIGHTS: tuple[str, ...] = (
 # disabled, not removed (re-enable: pm enable com.seaky.nspanelpro.tools).
 # ab 2.2.3: 86 Gen2 (Build.MODEL PX30_Android11, backlight root-only as well, hardware report #15)
 NSPANEL_MODELS = frozenset({"px30_evb", "PX30_Android11"})
+# ab 2.4.1: relays of the 86 Gen2 (HA-Panel#15): driver st_relay, nodes root-only (rw-r--r--) and reset on every boot →
+# made writable for the app here and again whenever the display connects (devices.async_nspanel_relays). Gen1: no nodes,
+# the command fails and is skipped.
+NSPANEL_RELAY_NODES = ("/sys/class/st_relay/relay1", "/sys/class/st_relay/relay2")
+NSPANEL_RELAY_CMD = "chmod 666 " + " ".join(NSPANEL_RELAY_NODES)
 NSPANEL_RIGHTS: tuple[str, ...] = (
     f"appops set {PANEL_PACKAGE} WRITE_SETTINGS allow",
+    NSPANEL_RELAY_CMD,
     "settings put system screen_brightness_mode 0",
     "pm disable-user --user 0 com.seaky.nspanelpro.tools",
 )

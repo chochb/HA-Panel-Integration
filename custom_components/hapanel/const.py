@@ -32,7 +32,7 @@ MODEL_NAMES = {"Pegasus": "Wall Display X2", "Jenna": "Wall Display X2i", "Blake
                # ab 1.1.0: device profile of the app (2.32) for the Sonoff NSPanel Pro 86 (board name px30_evb)
                # ab 2.2.0: Gen1 86 and 120 as own profiles (app 2.40, both without relays, GitHub HA-Panel#15)
                "NSPanelPro": "NSPanel Pro 86", "NSPanelPro120": "NSPanel Pro 120",
-               # ab 2.2.3: 86 Gen2 (app 2.43, Build.MODEL PX30_Android11, relays not yet known)
+               # ab 2.2.3: 86 Gen2 (app 2.43, Build.MODEL PX30_Android11); relays ab 2.4.1 / app 2.48b2 (st_relay)
                "NSPanelProGen2": "NSPanel Pro 86 Gen2"}
 # Manufacturer per model (ab 1.1.0); not listed = Shelly
 MODEL_VENDORS = {"NSPanelPro": "Sonoff", "NSPanelPro120": "Sonoff", "NSPanelProGen2": "Sonoff"}

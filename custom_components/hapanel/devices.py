@@ -380,6 +380,9 @@ class DeviceHub:
         # ab 2.4.0 (HP-118): Anwesenheit (nur wenn eingeschaltet)
         if getattr(self, "presence", None) is not None and (entry.get("presence") or {}).get("enabled"):
             self.presence.push(dev_id)
+        # ab 2.4.1 (HA-Panel#15): NSPanel Pro 86 Gen2 – relay nodes are root-only after every boot
+        if entry.get("model") == "NSPanelProGen2" and not (entry.get("hardware") or {}).get("relays"):
+            self.hass.async_create_task(self.async_nspanel_relays(dev_id))
         # ab 1.3.0 auch für die Tastenbelegung (Werkseinstellung Ein/Aus-Taste)
         if isinstance(entry.get("gesture_combos"), list) or isinstance(entry.get("key_actions"), list) or "power" in ((entry.get("hardware") or {}).get("buttons") or []):
             self.push_gestures(dev_id)
@@ -823,6 +826,16 @@ class DeviceHub:
             except (DeviceError, TimeoutError):
                 pass
         await self._async_adb_cmd(dev_id, "am start -a android.settings.SETTINGS")
+
+    async def async_nspanel_relays(self, dev_id: str) -> None:
+        """NSPanel Pro 86 Gen2 (ab 2.4.1): make the relay nodes writable for the app (adb, root). The app reports the
+        relays with its next state message; the switch entities follow from the changed hardware."""
+        from .installer import NSPANEL_RELAY_CMD  # noqa: PLC0415
+
+        try:
+            await self._async_adb_cmd(dev_id, NSPANEL_RELAY_CMD)
+        except Exception as err:  # noqa: BLE001 – no adb: relays stay hidden
+            _LOGGER.warning("NSPanel relays for %s not enabled: %s", dev_id, err)
 
     async def async_reboot(self, dev_id: str) -> None:
         """Display neu starten (per adb; schaltet adb über die App bei Bedarf kurz ein)."""

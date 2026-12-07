@@ -65,11 +65,13 @@ async def test_install_rights_per_profile() -> None:
     gen2 = _FakeAdb("PX30_Android11")
     await installer._async_start_rights(gen2)
     assert any("WRITE_SETTINGS allow" in c for c in gen2.cmds)
+    assert any(c.startswith("chmod 666 /sys/class/st_relay/relay1") for c in gen2.cmds)   # ab 2.4.1
 
     shelly = _FakeAdb("Pegasus")
     await installer._async_start_rights(shelly)
     assert not any("screen_brightness_mode" in c for c in shelly.cmds)
     assert not any("nspanelpro" in c for c in shelly.cmds)
+    assert not any("st_relay" in c for c in shelly.cmds)
 
 
 def test_is_shelly() -> None:
