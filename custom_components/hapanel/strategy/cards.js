@@ -60,6 +60,15 @@
     },
   };
 
+  // simon42 M3 fork (chochb/simon42-m3-dashboard-strategy): same cards under own element names, so it runs beside the
+  // original. The app knows them under the original type, the integration maps the type after computing "hp".
+  var ALIAS = {
+    'simon42-m3-summary-card': 'simon42-summary-card',
+    'simon42-m3-lights-group-card': 'simon42-lights-group-card',
+    'simon42-m3-covers-group-card': 'simon42-covers-group-card',
+  };
+  Object.keys(ALIAS).forEach(function (t) { HANDLERS[t] = HANDLERS[ALIAS[t]]; });
+
   // built-in cards whose entity list HA computes at render time from all states (not part of the subscribed config)
 
   // Grafit (dnlbbrg/grafit-cards): every card renders its regions as HTML from its own model. The card code runs here, the app
@@ -184,6 +193,7 @@
       } catch (e) {
         console.warn('hp card ' + t + ': ' + (e && e.message || e));
       }
+      if (ALIAS[t]) card.type = 'custom:' + ALIAS[t];
     }
     ['cards', 'sections', 'badges'].forEach(function (k) { if (Array.isArray(card[k])) card[k].forEach(enrich); });
     if (card.card) enrich(card.card);

@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.0b1 (beta)
+
+- Automatic dashboards: the *simon42 M3* strategy (simon42 dashboard rendered with M3 Cards) works on the display;
+  its summary cards are drawn like the original simon42 ones.
+
 ## 2.3.0 (2026-12-07)
 
 Stable release of 2.3.0b1 (with app 2.44):
