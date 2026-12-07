@@ -790,5 +790,6 @@
   "Live-Badges, Sprachassistent, Akkuautomatik, Gesten und Tasten, Hardware (Relais, Sensoren, Kamera, Bluetooth-Proxy)": "Live badges, voice assistant, battery automation, gestures and buttons, hardware (relays, sensors, camera, Bluetooth proxy)",
   "Updates, Anwesenheit, Diagnose, Fernwartung, Deinstallieren": "Updates, presence, diagnostics, remote maintenance, uninstall",
   "Aufgang": "Sunrise",
-  "Untergang": "Sunset"
+  "Untergang": "Sunset",
+  "Hilfe": "Help"
 }

@@ -790,5 +790,6 @@
   "Live-Badges, Sprachassistent, Akkuautomatik, Gesten und Tasten, Hardware (Relais, Sensoren, Kamera, Bluetooth-Proxy)": "Plakietki na żywo, asystent głosowy, automatyka akumulatora, gesty i przyciski, sprzęt (przekaźniki, czujniki, kamera, proxy Bluetooth)",
   "Updates, Anwesenheit, Diagnose, Fernwartung, Deinstallieren": "Aktualizacje, obecność, diagnostyka, zdalna obsługa, odinstalowanie",
   "Aufgang": "Wschód",
-  "Untergang": "Zachód"
+  "Untergang": "Zachód",
+  "Hilfe": "Pomoc"
 }

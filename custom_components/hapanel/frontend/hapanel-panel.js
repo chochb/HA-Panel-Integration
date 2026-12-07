@@ -380,6 +380,9 @@ const css = `
   .ico:hover, .ico:focus-visible { color: var(--primary-color); }
   .ico.lock { color: var(--warning-color, #ffa600); }
   .card-header .ico { vertical-align: middle; margin-left: 6px; }
+  .ico.more { color: var(--primary-color); cursor: pointer; --mdc-icon-size: 18px; }
+  .ico.more.chip { width: auto; height: 22px; border-radius: 11px; padding: 0 8px 0 6px; gap: 4px; font-size: 12px; font-weight: 500;
+                   border: 1px solid var(--primary-color); --mdc-icon-size: 14px; }
   .row.locked { cursor: not-allowed; }
   .row.locked > label { color: var(--secondary-text-color); }
   .row.locked > :not(label):not(.eye) { opacity: .45; pointer-events: none; }
@@ -703,10 +706,17 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _info(id, content, onopen) {
-    const e = this._icon("info", "mdi:information-outline", "ⓘ", id);
+    // ab 2.4.1b4: Hilfefenster (mit Grafik) eigenes Symbol, damit man sieht, dass mehr dahinter steckt als ein Tooltip
+    const e = onopen ? this._helpIcon(id) : this._icon("info", "mdi:information-outline", "ⓘ", id);
     this._tip(e, onopen ? this._t("{0} Antippen: ausführliche Hilfe.", content) : content, id, e);
     // Touch: Antippen zeigt/verbirgt; nicht an Klapp-Kopfzeilen weiterreichen. ab 0.60.0b5 (HP-111): mit onopen große Hilfe
     e.addEventListener("click", (ev) => { ev.stopPropagation(); ev.preventDefault(); if (onopen) { this._hideTip(); onopen(); } else this._tipId === id ? this._hideTip() : this._showTip(id); });
+    return e;
+  }
+
+  _helpIcon(id) {
+    const e = this._icon("info more chip", "mdi:book-open-page-variant-outline", "📖", id);
+    e.append(this._el("span", {}, this._t("Hilfe")));
     return e;
   }
 

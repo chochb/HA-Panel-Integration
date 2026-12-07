@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.1b4 (beta)
+
+- Sidebar: help dialogs with graphics now have their own button (book + "Help") so they are easy to tell apart from
+  simple info tooltips (ⓘ).
+
 ## 2.4.1b3 (beta)
 
 - Sonoff NSPanel Pro 86 Gen2: the relays are now switched as root via adb (in 2.4.1b1 the switches appeared but the

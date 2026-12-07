@@ -790,5 +790,6 @@
   "Live-Badges, Sprachassistent, Akkuautomatik, Gesten und Tasten, Hardware (Relais, Sensoren, Kamera, Bluetooth-Proxy)": "Badges en direct, assistant vocal, automatisme de batterie, gestes et touches, matériel (relais, capteurs, caméra, proxy Bluetooth)",
   "Updates, Anwesenheit, Diagnose, Fernwartung, Deinstallieren": "Mises à jour, présence, diagnostic, maintenance à distance, désinstallation",
   "Aufgang": "Lever",
-  "Untergang": "Coucher"
+  "Untergang": "Coucher",
+  "Hilfe": "Aide"
 }
