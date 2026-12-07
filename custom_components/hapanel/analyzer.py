@@ -173,10 +173,13 @@ class Analyzer:
 
         def walk(obj: Any) -> None:
             if isinstance(obj, dict):
-                if obj.get("type") == "custom:bubble-card" and obj.get("card_type") == "pop-up":
+                # Bubble pop-ups and, from 2.4.0, M3 popup cards (custom:m3-popup-card, same hash navigation)
+                if (obj.get("type") == "custom:bubble-card" and obj.get("card_type") == "pop-up") or obj.get(
+                    "type"
+                ) == "custom:m3-popup-card":
                     h = obj.get("hash")
-                    if isinstance(h, str):
-                        found.add(h)
+                    if isinstance(h, str) and h.strip("#"):
+                        found.add("#" + h.lstrip("#"))
                 for v in obj.values():
                     walk(v)
             elif isinstance(obj, list):
