@@ -149,6 +149,15 @@ def test_navigation_targets():
     assert f[f"{base}[4].tap_action"]["level"] == "unsupported"
 
 
+def test_m3_popup_hash_is_a_target():
+    cfg = {"views": [{"type": "sections", "path": "a", "sections": [{"cards": [
+        {"type": "custom:m3-popup-card", "hash": "#Einkaufsliste", "cards": []},
+        {"type": "button", "tap_action": {"action": "navigate", "navigation_path": "#Einkaufsliste"}},
+    ]}]}]}
+    f = _by_where(analyze_de(cfg, "db-test"))
+    assert "views[0].sections[0].cards[1].tap_action" not in f
+
+
 def test_supported_config_is_clean():
     cfg = {"views": [{"type": "sections", "title": "X", "sections": [{"type": "grid", "cards": [
         {"type": "tile", "entity": "light.a", "features": [{"type": "light-brightness"}], "features_position": "inline",
