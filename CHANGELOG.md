@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.3.0 (2026-12-07)
+
+Stable release of 2.3.0b1 (with app 2.44):
+
+- Automatic dashboards (Grafit): calendars, to-do lists and the weather forecast reach the cards on the display
+  (agenda, *Termine* view, home card); the media card lists every player.
+- The Grafit cards no longer show up as "cannot display" findings (app 2.44).
+
 ## 2.3.0b1 (beta)
 
 - Automatic dashboards (Grafit): calendars, to-do lists and the weather forecast now reach the cards while they
