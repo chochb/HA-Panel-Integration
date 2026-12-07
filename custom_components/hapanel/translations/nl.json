@@ -604,7 +604,7 @@
       },
       "add_display": {
         "title": "Display instellen",
-        "description": "IP-adres van het Shelly Wall Display (suggesties: Wall Displays uit de Shelly-integratie).",
+        "description": "IP-adres van het display: Shelly Wall Display, Sonoff NSPanel Pro of Android-tablet (suggesties: wanddisplays van de Shelly-integratie).",
         "data": {
           "host": "IP-adres",
           "name": "Naam (optioneel)"
@@ -612,7 +612,7 @@
       },
       "adb": {
         "title": "adb inschakelen op {display}",
-        "description": "HA Panel installeert via adb over wifi (poort 5555), maar {display} ({ip}) reageert daar niet.\n\nZet adb eenmalig aan op het display:\n1. Instellingen › Algemeen › Over het apparaat: tik op de rijen Firmware (F) en Hardware (H) – X2 vanaf firmware 2.8.4: H F H H F F F F, oudere firmware en andere modellen: F H F F H F H H. De Shelly-ontwikkelaarsopties openen; tik onderaan op “Android-instellingen openen”.\n2. Ontwikkelaarsopties: zet USB-foutopsporing aan.\n3. Sluit een computer aan via USB, voer `adb devices` uit, bevestig op het display en daarna `adb tcpip 5555`.\n\nEen origineel Wall Display (alleen Shelly-app Stargate) heeft eerst de jailbreak nodig. Verzend om opnieuw te controleren."
+        "description": "HA Panel installeert via adb over wifi (poort 5555), maar {display} ({ip}) antwoordt daar niet. Zet adb eenmalig aan op het display:\n\n**Shelly Wall Display:** Instellingen › Algemeen › Over het apparaat: tik op de regels Firmware (F) en Hardware (H) – X2 vanaf firmware 2.8.4: H F H H F F F F, oudere firmware en andere modellen: F H F F H F H H. Onderaan de Shelly-ontwikkelaarsopties „Open Android settings”, daar USB-foutopsporing aanzetten. Computer via USB aansluiten, `adb devices`, op het display bevestigen, dan `adb tcpip 5555`. Een origineel Wall Display (alleen Stargate) heeft eerst de jailbreak nodig.\n\n**Sonoff NSPanel Pro Gen1:** open in de eWeLink-app de instellingen van het paneel en tik 8× op de apparaat-ID (ontwikkelaarsmodus), zet dan ADB aan. Let op: Sonoff stopt daarmee garantie en firmware-updates; het paneel accepteert adb zonder bevestiging, gebruik het alleen in een vertrouwd netwerk.\n\n**Sonoff NSPanel Pro Gen2:** op het paneel Instellingen › Info, tik herhaaldelijk op de apparaatinfo tot „ADB inschakelen” verschijnt.\n\n**Android-tablet:** Instellingen › Over de tablet › 7× op buildnummer tikken, in de ontwikkelaarsopties USB-foutopsporing aanzetten. Via USB `adb devices`, op de tablet bevestigen, dan `adb tcpip 5555`. „Draadloze foutopsporing” alleen is niet genoeg (wisselende poort).\n\nVerzenden controleert opnieuw."
       },
       "pair_failed": {
         "title": "adb niet toegestaan op {display}",

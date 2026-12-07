@@ -2,13 +2,23 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
-## 2.4.1b2 (beta)
+## 2.4.1b3 (beta)
 
 - Sonoff NSPanel Pro 86 Gen2: the relays are now switched as root via adb (in 2.4.1b1 the switches appeared but the
   app could not switch the driver node). The app still reports their state.
 - Sonoff NSPanel Pro: after a boot, the eWeLink launcher (Zigbee/Matter, eWeLink app connection) is started once in
   the background when it isn't running, then HA Panel comes back to the front.
   ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+
+## 2.4.1b2 (beta)
+
+- Sidebar help: new help dialogs (with graphics) for Presence, When present, Battery automation, Dashboard/card style,
+  Gestures and buttons, Photos (time of day) and Remote maintenance; Hardware help covers the camera and which rows
+  each device type has; every hardware row has an info tooltip (NSPanel Pro Gen2: relays unlocked via adb).
+- Displays without a relay (NSPanel Pro Gen1, tablets): the thermostat card says so instead of offering a switch.
+- Page help lists presence, battery automation and the camera and explains that cards depend on the device.
+- Set up display: adb instructions for Shelly Wall Display, Sonoff NSPanel Pro Gen1/Gen2 and Android tablets.
+- All new texts in 7 languages.
 
 ## 2.4.1b1 (beta)
 

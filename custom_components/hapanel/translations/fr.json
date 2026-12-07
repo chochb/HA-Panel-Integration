@@ -604,7 +604,7 @@
       },
       "add_display": {
         "title": "Configurer un écran",
-        "description": "Adresse IP du Shelly Wall Display (suggestions : Wall Displays de l'intégration Shelly).",
+        "description": "Adresse IP de l'écran : Shelly Wall Display, Sonoff NSPanel Pro ou tablette Android (suggestions : Wall Displays de l'intégration Shelly).",
         "data": {
           "host": "Adresse IP",
           "name": "Nom (facultatif)"
@@ -612,7 +612,7 @@
       },
       "adb": {
         "title": "Activer adb sur {display}",
-        "description": "HA Panel s'installe via adb en Wi-Fi (port 5555), mais {display} ({ip}) n'y répond pas.\n\nActivez adb sur l'écran (une seule fois) :\n1. Paramètres › Général › À propos de l'appareil : appuyez sur les lignes Firmware (F) et Hardware (H) – X2 à partir du firmware 2.8.4 : H F H H F F F F, firmware plus ancien et autres modèles : F H F F H F H H. Les options développeur Shelly s'ouvrent ; en bas, appuyez sur « Open Android settings ».\n2. Options pour les développeurs : activez le débogage USB.\n3. Connectez un ordinateur en USB, exécutez `adb devices`, confirmez sur l'écran, puis `adb tcpip 5555`.\n\nUn Wall Display d'origine (uniquement l'application Shelly Stargate) nécessite d'abord le jailbreak. Validez pour vérifier à nouveau."
+        "description": "HA Panel s'installe via adb en Wi-Fi (port 5555), mais {display} ({ip}) n'y répond pas. Activez adb une seule fois sur l'écran :\n\n**Shelly Wall Display :** Paramètres › Général › À propos de l'appareil : appuyez sur les lignes Firmware (F) et Hardware (H) – X2 à partir du firmware 2.8.4 : H F H H F F F F, firmware plus ancien et autres modèles : F H F F H F H H. Tout en bas des options développeur Shelly, « Open Android settings », puis activez le débogage USB. Branchez un ordinateur en USB, `adb devices`, confirmez sur l'écran, puis `adb tcpip 5555`. Un Wall Display d'origine (Stargate seul) nécessite d'abord le jailbreak.\n\n**Sonoff NSPanel Pro Gen1 :** dans l'app eWeLink, ouvrez les paramètres du panneau et touchez 8 fois l'ID de l'appareil (mode développeur), puis activez ADB. Remarque : Sonoff met fin à la garantie et aux mises à jour ; le panneau accepte adb sans confirmation, à n'utiliser que sur un réseau de confiance.\n\n**Sonoff NSPanel Pro Gen2 :** sur le panneau, Paramètres › À propos, touchez plusieurs fois les infos de l'appareil jusqu'à voir « Activer ADB ».\n\n**Tablette Android :** Paramètres › À propos de la tablette › touchez 7 fois le numéro de build, activez le débogage USB dans les options développeur. En USB, `adb devices`, confirmez sur la tablette, puis `adb tcpip 5555`. Le « débogage sans fil » seul ne suffit pas (port changeant).\n\nEnvoyer vérifie à nouveau."
       },
       "pair_failed": {
         "title": "adb non autorisé sur {display}",

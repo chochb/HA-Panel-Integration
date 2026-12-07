@@ -604,7 +604,7 @@
       },
       "add_display": {
         "title": "Configurar pantalla",
-        "description": "Dirección IP de la Shelly Wall Display (sugerencias: Wall Displays de la integración Shelly).",
+        "description": "Dirección IP de la pantalla: Shelly Wall Display, Sonoff NSPanel Pro o tableta Android (sugerencias: pantallas de pared de la integración Shelly).",
         "data": {
           "host": "Dirección IP",
           "name": "Nombre (opcional)"
@@ -612,7 +612,7 @@
       },
       "adb": {
         "title": "Habilitar adb en {display}",
-        "description": "HA Panel instala mediante adb por Wi-Fi (puerto 5555), pero {display} ({ip}) no responde ahí.\n\nActiva adb en la pantalla (una sola vez):\n1. Ajustes › General › Acerca del dispositivo: toca las filas Firmware (F) y Hardware (H) – X2 desde el firmware 2.8.4: H F H H F F F F; firmware anterior y otros modelos: F H F F H F H H. Se abren las opciones de desarrollador de Shelly; abajo del todo toca «Abrir ajustes de Android».\n2. Opciones de desarrollador: activa la depuración USB.\n3. Conecta un ordenador por USB, ejecuta `adb devices`, confirma en la pantalla y después `adb tcpip 5555`.\n\nUna Wall Display original (solo con la app Shelly Stargate) necesita primero el jailbreak. Envía para comprobarlo de nuevo."
+        "description": "HA Panel se instala por adb vía wifi (puerto 5555), pero {display} ({ip}) no responde ahí. Activa adb una vez en la pantalla:\n\n**Shelly Wall Display:** Ajustes › General › Acerca del dispositivo: toca las filas Firmware (F) y Hardware (H) – X2 desde el firmware 2.8.4: H F H H F F F F, firmware anterior y otros modelos: F H F F H F H H. Al final de las opciones de desarrollador de Shelly, «Open Android settings», y allí activa la depuración USB. Conecta un ordenador por USB, `adb devices`, confirma en la pantalla y luego `adb tcpip 5555`. Un Wall Display original (solo Stargate) necesita primero el jailbreak.\n\n**Sonoff NSPanel Pro Gen1:** en la app eWeLink abre los ajustes del panel y toca 8 veces el ID del dispositivo (modo desarrollador), luego activa ADB. Nota: Sonoff termina así la garantía y las actualizaciones; el panel acepta adb sin confirmación, úsalo solo en una red de confianza.\n\n**Sonoff NSPanel Pro Gen2:** en el panel, Ajustes › Información, toca varias veces la información del dispositivo hasta que aparezca «Activar ADB».\n\n**Tableta Android:** Ajustes › Información de la tableta › toca 7 veces el número de compilación, activa la depuración USB en las opciones de desarrollador. Por USB `adb devices`, confirma en la tableta y luego `adb tcpip 5555`. La «depuración inalámbrica» sola no basta (puerto cambiante).\n\nEnviar vuelve a comprobar."
       },
       "pair_failed": {
         "title": "adb no permitido en {display}",
