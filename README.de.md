@@ -93,6 +93,11 @@ Wetter und zur Tageszeit:
 |---|---|---|
 | ![Seitenleiste HA Panel: Übersicht eines Displays](docs/images/screens/sidebar-overview.jpg) | ![Seitenleiste HA Panel: Bildschirm und Schoner](docs/images/screens/sidebar-screen.jpg) | ![Seitenleiste HA Panel: Live-Badges, Sprachassistent, Gesten, Hardware](docs/images/screens/sidebar-features.jpg) |
 
+**M3 Cards** – alle 65 Material-3-Karten von [M3 Cards](https://github.com/j0sp0r/m3-cards), nativ gezeichnet
+(Start, Energie, Status und Geräte; HA-Demodaten):
+
+![Vier Ansichten mit M3-Karten: Uhr, Wetter, Raum, Licht, Klima, Rollo und Medien; Stromübersicht, Balkonspeicher, Zähler und Tacho; Alarm, Schlösser, offene Fenster, Fortschritt, Status und Updates; Saugroboter, 3D-Drucker und E-Auto](docs/images/screens/m3-overview-light.jpg)
+
 **Karten, die HA Panel nativ zeichnet:**
 
 ![Übersicht der unterstützten Karten in farbigen Gruppen: Layout, Bedienung, Kachel-Funktionen, Medien, Information, Energie, Mushroom, Bubble Card und weitere Custom Cards](docs/images/screens/cards-overview.png)
@@ -161,6 +166,12 @@ Kompatibilitätsliste: [Automatische Dashboards](docs/wiki/Automatic-Dashboards.
 
 Mushroom (alle Karten und Chips), Bubble Card (Pop-ups, Schaltflächen, Medien, Kalender), button-card,
 clock-weather-card (mit animierten Symbolen), vacuum-card und berlin-transport-card sind nativ nachgebaut.
+
+**M3 Cards** (ab App 2.41): alle 65 Karten und das Badge von [j0sp0r/m3-cards](https://github.com/j0sp0r/m3-cards)
+– Material 3 Expressive für Licht, Klima, Wetter, Räume, Medien, Energie, Sicherheit, Anwesenheit, Saugroboter,
+Fernbedienung, 3D-Drucker, Auto, Navigationsleiste und mehr – zeichnet die App nativ aus demselben YAML. M3 Cards
+bleibt für den Browser in HA installiert; das Display braucht dessen JavaScript nicht. Details und bekannte Lücken:
+[M3 Cards](docs/wiki/M3-Cards.md) (Wiki, Englisch).
 button-card kann `custom_fields`, Sperre, PIN-Schutz, Tooltips, Spinner und Livebild als Hintergrund.
 
 **Kartenpakete** (ab App 2.27): Eine Karte, die die App nicht kennt, lässt sich **ohne App-Update** als kleines
