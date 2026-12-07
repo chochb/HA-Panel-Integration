@@ -1454,8 +1454,9 @@ class HaPanelPanel extends HTMLElement {
   // Ziel wie in Automationen (ab 2.4.0b4): HA-eigene Auswahl (ha-selector target: Suche nach Name, Gerät, Bereich;
   // Bereiche/Geräte aufklappen und einzelne Melder abwählen). Ohne sie: einfache Liste + Bereich.
   _targetPicker(target, onchange) {
+    // gleiche Auswahl wie presence.py (_matches): so stimmt die Zahl „n Entitäten“ je Bereich mit dem Beobachteten überein
     const filter = [{ domain: "binary_sensor", device_class: ["occupancy", "presence", "motion"] },
-      { domain: ["person", "device_tracker", "input_boolean", "switch", "zone"] }];
+      { domain: ["person", "device_tracker", "input_boolean"] }];
     if (customElements.get("ha-selector")) {
       const sel = document.createElement("ha-selector");
       sel.hass = this._hass;
@@ -1472,7 +1473,7 @@ class HaPanelPanel extends HTMLElement {
     ents.forEach((e, i) => box.append(this._row(st[e]?.attributes?.friendly_name || e, { status: `${e} · ${st[e] ? this._fmt(st[e]) : this._t("fehlt")}` },
       this._el("button", { class: "t", onclick: () => onchange({ ...target, entity_id: ents.filter((_, j) => j !== i) }) }, this._t("Entfernen")))));
     box.append(this._row(this._t("Melder hinzufügen"), { help: this._t("Präsenz- oder Bewegungsmelder, Person, Schalter … Jemand ist da, wenn einer davon an bzw. zuhause ist.") },
-      this._entityBtn("", { domains: ["binary_sensor", "person", "device_tracker", "input_boolean", "switch", "zone"], label: this._t("Entität wählen") },
+      this._entityBtn("", { domains: ["binary_sensor", "person", "device_tracker", "input_boolean"], label: this._t("Entität wählen") },
         (x) => { if (x && !ents.includes(x)) onchange({ ...target, entity_id: [...ents, x] }); })));
     const areas = Object.values(this._hass.areas || {}).map((a) => [a.area_id, a.name]).sort((a, b) => a[1].localeCompare(b[1]));
     box.append(this._row(this._t("Bereich"), { help: this._t("Alle Präsenz-, Belegungs- und Bewegungsmelder dieses Bereichs zählen mit") },

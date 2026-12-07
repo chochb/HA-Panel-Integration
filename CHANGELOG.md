@@ -8,7 +8,7 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
   badges* card, the screen actions (absence/return) are under *Screen*. Sensors are picked with Home Assistant's own
   target picker (like triggers/conditions in automations): search by name, device, area in any order; devices,
   areas, floors and labels count with their presence/occupancy/motion sensors, and single sensors can be removed by
-  expanding them. Existing settings (entities + area) are taken over.
+  excluding them ("Exclude target", HA 2026.12). Existing settings (entities + area) are taken over.
 
 ## 2.4.0b4 (beta)
 

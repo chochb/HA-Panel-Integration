@@ -49,11 +49,11 @@ def normalize(c: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def norm_target(t: Any) -> dict[str, list[str]]:
-    """Ziel wie im Target-Selector; Einzelwerte werden Listen, Leeres fällt weg."""
+def norm_target(t: Any, nested: bool = False) -> dict[str, Any]:
+    """Ziel wie im Target-Selector; Einzelwerte werden Listen, Leeres fällt weg. exclude (HA 2026.12) wie ein Ziel."""
     if not isinstance(t, dict):
         return {}
-    out: dict[str, list[str]] = {}
+    out: dict[str, Any] = {}
     for k in TARGET_KEYS:
         v = t.get(k)
         vals = [v] if isinstance(v, str) else v if isinstance(v, list) else []
@@ -62,6 +62,10 @@ def norm_target(t: Any) -> dict[str, list[str]]:
             vals = [x for x in vals if "." in x]
         if vals:
             out[k] = vals
+    if not nested and out:
+        ex = norm_target(t.get("exclude"), nested=True)
+        if ex:
+            out["exclude"] = ex
     return out
 
 
@@ -90,16 +94,23 @@ def is_present_state(entity_id: str, state: str | None) -> bool:
     return False
 
 
-def _is_sensor(hass: HomeAssistant, e: Any) -> bool:
-    if e.domain != "binary_sensor" or e.disabled_by:
+# Auswahl in der Seitenleiste (ha-selector target) und Auflösung von Geräten/Bereichen/Etagen/Labels: dieselben Entitäten
+PICK_DOMAINS = ("person", "device_tracker", "input_boolean")
+
+
+def _matches(hass: HomeAssistant, e: Any) -> bool:
+    if e.disabled_by:
+        return False
+    if e.domain in PICK_DOMAINS:
+        return True
+    if e.domain != "binary_sensor":
         return False
     st = hass.states.get(e.entity_id)
     dc = (st.attributes.get("device_class") if st else None) or e.device_class or e.original_device_class
     return dc in AREA_CLASSES
 
 
-def resolve(hass: HomeAssistant, target: dict[str, list[str]]) -> list[str]:
-    """Beobachtete Entitäten des Ziels: Entitäten direkt, sonst die Melder von Geräten/Bereichen/Etagen/Labels."""
+def _expand(hass: HomeAssistant, target: dict[str, Any]) -> list[str]:
     from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
 
     ids = list(target.get("entity_id", []))
@@ -114,16 +125,26 @@ def resolve(hass: HomeAssistant, target: dict[str, list[str]]) -> list[str]:
     if labels:
         devs |= {d.id for d in dreg.devices.values() if labels & set(d.labels or ())}
     for e in ereg.entities.values():
-        if labels and labels & set(e.labels or ()) and not e.disabled_by:
-            ids.append(e.entity_id)
+        if not _matches(hass, e):
             continue
-        if not _is_sensor(hass, e):
+        if labels and labels & set(e.labels or ()):
+            ids.append(e.entity_id)
             continue
         dev = dreg.async_get(e.device_id) if e.device_id else None
         area = e.area_id or (dev.area_id if dev else None)
         if (e.device_id and e.device_id in devs) or (area and area in areas):
             ids.append(e.entity_id)
     return list(dict.fromkeys(ids))
+
+
+def resolve(hass: HomeAssistant, target: dict[str, Any]) -> list[str]:
+    """Beobachtete Entitäten: Entitäten direkt, Geräte/Bereiche/Etagen/Labels über ihre Melder, minus exclude."""
+    ids = _expand(hass, target)
+    ex = target.get("exclude")
+    if isinstance(ex, dict) and ex:
+        drop = set(_expand(hass, ex))
+        ids = [i for i in ids if i not in drop]
+    return ids
 
 
 def watched(hass: HomeAssistant, cfg: dict[str, Any]) -> list[str]:

@@ -112,3 +112,12 @@ async def test_presence_resolve_target(hass):
     assert presence.resolve(hass, {"area_id": [hall.id], "entity_id": ["person.c"]}) == ["person.c", mov.entity_id]
     assert lux.entity_id not in presence.resolve(hass, {"device_id": [dev.id]})
     assert door.entity_id not in presence.resolve(hass, {"device_id": [dev.id]})
+    # ausschließen wie in HA 2026.12 (exclude im Ziel)
+    t = presence.norm_target({"device_id": dev.id, "exclude": {"entity_id": [mov.entity_id]}})
+    assert t["exclude"] == {"entity_id": [mov.entity_id]}
+    assert presence.resolve(hass, t) == [occ.entity_id]
+    assert presence.resolve(hass, {"device_id": [dev.id], "exclude": {"area_id": [hall.id]}}) == [occ.entity_id]
+    # Person im Bereich zählt wie in der Auswahl
+    p = reg.async_get_or_create("input_boolean", "demo", "gast", suggested_object_id="gast")
+    reg.async_update_entity(p.entity_id, area_id=kitchen.id)
+    assert presence.resolve(hass, {"area_id": [kitchen.id]}) == [occ.entity_id, p.entity_id]
