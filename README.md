@@ -91,6 +91,11 @@ real weather and the time of day:
 |---|---|---|
 | ![Sidebar page HA Panel: overview of a display](docs/images/screens/sidebar-overview.jpg) | ![Sidebar page HA Panel: screen and screensaver settings](docs/images/screens/sidebar-screen.jpg) | ![Sidebar page HA Panel: live badges, voice assistant, gestures and hardware](docs/images/screens/sidebar-features.jpg) |
 
+**M3 Cards** – all 65 Material 3 cards of [M3 Cards](https://github.com/j0sp0r/m3-cards), drawn natively
+(home, energy, status and devices; HA demo data):
+
+![Four views with M3 cards: clock, weather, room, light, climate, cover and media; power summary, balcony battery, meter and gauge; alarm, locks, open windows, progress, status and updates; robot vacuum, 3D printer and electric car](docs/images/screens/m3-overview-light.jpg)
+
 **Cards HA Panel draws natively:**
 
 ![Overview of the supported cards in coloured groups: layout, controls, tile features, media, information, energy, Mushroom, Bubble Card and more custom cards](docs/images/screens/cards-overview.png)
@@ -156,7 +161,12 @@ Compatibility list: [Automatic dashboards](docs/wiki/Automatic-Dashboards.md).
 ### <img src="docs/images/icons/cards.svg" width="28" align="top" alt=""> Popular custom cards
 
 Mushroom (all cards and chips), Bubble Card (pop-ups, buttons, media, calendar), button-card,
-clock-weather-card (with animated icons), vacuum-card and berlin-transport-card are rebuilt natively. button-card
+clock-weather-card (with animated icons), vacuum-card and berlin-transport-card are rebuilt natively.
+
+**M3 Cards** (since app 2.41): all 65 cards and the badge of [j0sp0r/m3-cards](https://github.com/j0sp0r/m3-cards)
+– Material 3 Expressive for lights, climate, weather, rooms, media, energy, security, presence, vacuum, remote,
+3D printer, vehicle, navigation bar and more – are drawn natively from the same YAML. Keep M3 Cards installed in
+HA for the browser; the display does not need its JavaScript. Details and known gaps: [M3 Cards](docs/wiki/M3-Cards.md). button-card
 supports `custom_fields`, lock, PIN protection, tooltips, spinner and live-stream backgrounds.
 
 **Card packages** (since app 2.27): a card the app does not know can be added **without an app update** as a
