@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.1b2 (beta)
+
+- Sidebar help: new help dialogs (with graphics) for Presence, When present, Battery automation, Dashboard/card style,
+  Gestures and buttons, Photos (time of day) and Remote maintenance; Hardware help covers the camera and which rows
+  each device type has; every hardware row has an info tooltip (NSPanel Pro Gen2: relays unlocked via adb).
+- Displays without a relay (NSPanel Pro Gen1, tablets): the thermostat card says so instead of offering a switch.
+- Page help lists presence, battery automation and the camera and explains that cards depend on the device.
+- Set up display: adb instructions for Shelly Wall Display, Sonoff NSPanel Pro Gen1/Gen2 and Android tablets.
+- All new texts in 7 languages.
+
 ## 2.4.1b1 (beta)
 
 - Sonoff NSPanel Pro 86 Gen2: both relays as switches (with app 2.48b2). Their nodes (`/sys/class/st_relay/relay1|2`)
