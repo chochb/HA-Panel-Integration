@@ -93,6 +93,12 @@ def _store(directory: Path, apk: bytes, info: dict[str, Any], keep_prev: bool,
     tmp.replace(info_p)
 
 
+def _store_info(directory: Path, info: dict[str, Any]) -> None:
+    tmp = directory / (installer.INFO_NAME + ".tmp")
+    tmp.write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(directory / installer.INFO_NAME)
+
+
 def channel_names(channel: str | None) -> tuple[str, str]:
     """(apk_name, info_name) relativ zu /config/hapanel/ für den Kanal."""
     if channel == "beta":
@@ -172,6 +178,11 @@ async def async_fetch(hass: HomeAssistant, source: str, subdir: str = "") -> dic
         info_name = f"{subdir}/{installer.INFO_NAME}" if subdir else installer.INFO_NAME
         local = await installer.async_apk_info(hass, info_name) or {}
         if str(local.get("sha256", "")).lower() == info["sha256"].lower():
+            # ab 2.2.1: gleiche APK, aber neue Angaben (z. B. nachgereichte Release-Notizen) → nur hapanel.json ersetzen
+            if any(local.get(k) != info.get(k) for k in ("summary", "notes")):
+                directory = installer.apk_path(hass).parent / subdir if subdir else installer.apk_path(hass).parent
+                await hass.async_add_executor_job(_store_info, directory, info)
+                return {"status": "notes", "version": info["version"]}
             return {"status": "current", "version": info["version"]}
         try:
             async with session.get(f"{base}/{installer.APK_NAME}", timeout=300) as r:

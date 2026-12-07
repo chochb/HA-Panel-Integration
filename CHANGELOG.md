@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.2.1b1 (beta)
+
+- App updates: release notes that were added to a release later (same APK) now reach Home Assistant – the update
+  dialog no longer stays without a changelog. App 2.43 and later fill the notes from the app CHANGELOG.
+
 ## 2.2.0 (2026-12-06)
 
 Stable release of 2.2.0b1 (app 2.40 recommended); docs: NSPanel Pro Gen1 without relays.
