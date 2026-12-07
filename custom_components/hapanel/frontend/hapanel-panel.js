@@ -1410,7 +1410,7 @@ class HaPanelPanel extends HTMLElement {
     const p = d.presence || {};
     const ps = d.presence_state || {};
     const save = (changes) => this._call({ type: "hapanel/config/presence", device_id: d.id, changes });
-    const card = this._card(this._t("Anwesenheit"), { help: this._t("Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display steuert danach Bildschirm und Live-Aktivitäten selbst; Automationen schicken Live-Aktivitäten einfach an alle Displays.") });
+    const card = this._card(this._t("Anwesenheit"), { help: this._t("Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display zeigt Live-Aktivitäten und Badges nur dann; Automationen schicken sie einfach an alle Displays. Optional steuert es auch den Bildschirm.") });
     const c = card.content;
     this._headToggle(card, !!p.enabled, (on) => save({ enabled: on }));
     if (!p.enabled) return card;
@@ -1426,14 +1426,14 @@ class HaPanelPanel extends HTMLElement {
     c.append(this._row(this._t("Bereich"), { help: this._t("Alle Präsenz-, Belegungs- und Bewegungsmelder dieses Bereichs zählen mit") },
       this._select(p.area || "", [["", this._t("– keiner –")], ...areas], (x) => save({ area: x }))));
     if ((ps.watched || []).length && p.area) c.append(this._sub(this._el("div", { class: "muted" }, this._t("Beobachtet: {0}", ps.watched.map((e) => st[e]?.attributes?.friendly_name || e).join(", ")))));
+    c.append(this._row(this._t("Live-Aktivitäten und Badges nur bei Anwesenheit"), { help: this._t("Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist") },
+      this._toggle(p.live !== false, (on) => save({ live: on }))));
     c.append(this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
-      this._pick(p.absent || "saver", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => save({ absent: x }))));
+      this._pick(p.absent || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => save({ absent: x }))));
     c.append(this._sub(this._row(this._t("Abwesend nach"), { help: this._t("So lange muss niemand erkannt werden (Bewegungsmelder fallen oft kurz ab)") },
       this._num(Math.round((p.delay ?? 300) / 60), { min: 0, max: 1440, step: 1, unit: "min" }, (v) => save({ delay: Math.round(v * 60) })))));
     c.append(this._row(this._t("Bei Rückkehr"), { help: this._t("Was das Display tut, wenn wieder jemand da ist") },
-      this._pick(p.present || "on", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => save({ present: x }))));
-    c.append(this._row(this._t("Live-Aktivitäten nur bei Anwesenheit"), { help: this._t("Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter und erscheinen, sobald jemand da ist") },
-      this._toggle(p.live !== false, (on) => save({ live: on }))));
+      this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => save({ present: x }))));
     return card;
   }
 
@@ -1442,8 +1442,9 @@ class HaPanelPanel extends HTMLElement {
     const ps = d.presence_state || {};
     if (!(p.entities || []).length && !(ps.watched || []).length) return this._t("Noch kein Melder gewählt.");
     const now = ps.present === true ? this._t("Jetzt: jemand da.") : ps.present === false ? this._t("Jetzt: niemand da.") : ps.waiting ? this._t("Jetzt: niemand erkannt, Wartezeit läuft.") : "";
-    const abs = { none: this._t("nichts"), saver: this._t("Schoner"), off: this._t("Bildschirm aus") }[p.absent || "saver"];
-    return `${now} ${this._t("Nach {0} ohne Anwesenheit: {1}.", this._dur(p.delay ?? 300), abs)}${p.live !== false ? ` ${this._t("Live-Aktivitäten nur bei Anwesenheit.")}` : ""}`.trim();
+    const abs = { saver: this._t("Schoner"), off: this._t("Bildschirm aus") }[p.absent || "none"];
+    const live = p.live !== false ? this._t("Live-Aktivitäten und Badges nur bei Anwesenheit.") : "";
+    return `${now} ${live}${abs ? ` ${this._t("Nach {0} ohne Anwesenheit: {1}.", this._dur(p.delay ?? 300), abs)}` : ""}`.trim();
   }
 
   // --- Akkuautomatik (ab 2.4.0, HP-117) ---
@@ -1452,20 +1453,29 @@ class HaPanelPanel extends HTMLElement {
     if (!(d.features || []).includes("battery") && bs.level == null) return null;
     const b = d.battery_auto || {};
     const save = (changes) => this._call({ type: "hapanel/config/battery", device_id: d.id, changes });
-    const card = this._card(this._t("Akkuautomatik"), { help: this._t("Android lässt das Laden nicht abschalten. HA Panel schaltet deshalb die Steckdose des Netzteils: ein, wenn der Akku leer wird, aus, wenn er voll genug ist. Schont den Akku bei Dauerbetrieb.") });
+    const card = this._card(this._t("Akkuautomatik"), { help: this._t("Hält den Akku im Dauerbetrieb zwischen zwei Grenzen: Laden ein, wenn er leer wird, aus, wenn er voll genug ist. Schont den Akku.") });
     const c = card.content;
     this._headToggle(card, !!b.enabled, (on) => save({ enabled: on }));
     const lvl = bs.level != null ? `${bs.level} %${bs.charging ? ` · ${this._t("lädt")}` : ""}` : "–";
     if (!b.enabled) { c.append(this._valRow(this._t("Akku"), lvl)); return card; }
-    c.append(this._effect(b.switch ? this._t("Lädt ab {0} % und hört bei {1} % auf.", b.start ?? 20, b.stop ?? 80) : this._t("Noch keine Steckdose gewählt.")));
+    const method = b.method || "auto";
+    const via = bs.via;
+    c.append(this._effect(via === "device" ? this._t("Das Display schaltet sein Laden selbst: bei {0} % an, bei {1} % aus.", b.start ?? 20, b.stop ?? 80)
+      : via === "switch" ? this._t("Die Steckdose schaltet: bei {0} % an, bei {1} % aus.", b.start ?? 20, b.stop ?? 80)
+      : bs.charge_ctl ? this._t("Noch keine Steckdose gewählt.") : this._t("Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.")));
     c.append(this._valRow(this._t("Akku"), lvl));
-    c.append(this._row(this._t("Steckdose"), { help: this._t("Schalter, an dem das Netzteil hängt (switch, input_boolean, light)") },
+    c.append(this._row(this._t("Laden steuern über"), { help: this._t("Gerät: HA Panel stoppt das Android-eigene Laden. Geht nur mit Kernel-Schalter, meist root. Steckdose: schaltet das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.") },
+      this._pick(method, [["auto", this._t("Automatisch")], ["device", this._t("Gerät")], ["switch", this._t("Steckdose")]], (x) => save({ method: x }))));
+    c.append(this._valRow(this._t("Laden am Gerät abschaltbar"), bs.charge_ctl ? this._t("ja") : this._t("nein (kein root)")));
+    if (method !== "device") c.append(this._row(this._t("Steckdose"), { help: this._t("Optional. Schalter, an dem das Netzteil hängt (switch, input_boolean, light)") },
       this._entityBtn(b.switch || "", { domains: ["switch", "input_boolean", "light", "fan"], label: this._t("Entität wählen") }, (x) => save({ switch: x }))));
     c.append(this._row(this._t("Laden ein bei"), null, this._num(b.start ?? 20, { min: 5, max: 95, step: 5, unit: "%" }, (v) => save({ start: v }))));
     c.append(this._row(this._t("Laden aus bei"), null, this._num(b.stop ?? 80, { min: 10, max: 100, step: 5, unit: "%" }, (v) => save({ stop: v }))));
-    c.append(this._row(this._t("Bei Trennung einschalten"), { help: this._t("Meldet sich das Display so lange nicht (Akku leer?), wird die Steckdose eingeschaltet") },
-      this._toggle(b.offline_on !== false, (on) => save({ offline_on: on }))));
-    if (b.offline_on !== false) c.append(this._sub(this._row(this._t("Nach"), null, this._num(b.offline_min ?? 10, { min: 1, max: 1440, step: 1, unit: "min" }, (v) => save({ offline_min: v })))));
+    if (via === "switch") {
+      c.append(this._row(this._t("Bei Trennung einschalten"), { help: this._t("Meldet sich das Display so lange nicht (Akku leer?), wird die Steckdose eingeschaltet") },
+        this._toggle(b.offline_on !== false, (on) => save({ offline_on: on }))));
+      if (b.offline_on !== false) c.append(this._sub(this._row(this._t("Nach"), null, this._num(b.offline_min ?? 10, { min: 1, max: 1440, step: 1, unit: "min" }, (v) => save({ offline_min: v })))));
+    }
     if (bs.last) c.append(this._el("div", { class: "muted" }, this._t("Zuletzt: {0} bei {1} %", bs.last.action === "on" ? this._t("eingeschaltet") : this._t("ausgeschaltet"), bs.last.level ?? "–")));
     return card;
   }

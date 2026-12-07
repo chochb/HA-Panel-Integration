@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.0b3 (beta)
+
+- Battery automation (HP-117): new "control charging via" Automatic / Device / Outlet. Device = the display stops and
+  starts Android's own charging (app 2.47b2; needs a kernel charging switch, usually root). The sidebar shows whether
+  the display can do it. The outlet is optional. Turning the automation off re-enables charging on the device.
+- Presence (HP-118): main purpose is now "live activities and badges only when someone is there"; screensaver/screen
+  actions on absence/return default to "nothing".
+
 ## 2.4.0b2 (beta)
 
 - Presence (HP-118): per display, pick presence/motion sensors, people or an area. When nobody is there the display

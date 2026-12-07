@@ -710,5 +710,20 @@
   "Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.": "Schermbeveiliging blijft: tikken op een live-badge toont de details erover. Beveiliging beëindigen: zoals elke aanraking, daarna de details in het dashboard.",
   "Schoner bleibt": "Blijft staan",
   "Schoner beenden": "Beëindigen",
-  "Im Schoner stehen sie oben.": "In de schermbeveiliging staan ze bovenaan."
+  "Im Schoner stehen sie oben.": "In de schermbeveiliging staan ze bovenaan.",
+  "Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display zeigt Live-Aktivitäten und Badges nur dann; Automationen schicken sie einfach an alle Displays. Optional steuert es auch den Bildschirm.": "Sensoren, personen of een ruimte vertellen het scherm of er iemand is. Alleen dan toont het live-activiteiten en badges; automatiseringen sturen ze gewoon naar alle schermen. Optioneel regelt het ook het scherm.",
+  "Optional. Schalter, an dem das Netzteil hängt (switch, input_boolean, light)": "Optioneel. Schakelaar waarop de voeding is aangesloten (switch, input_boolean, light)",
+  "Hält den Akku im Dauerbetrieb zwischen zwei Grenzen: Laden ein, wenn er leer wird, aus, wenn er voll genug ist. Schont den Akku.": "Houdt de accu bij continu gebruik tussen twee grenzen: laden aan als hij leeg raakt, uit als hij vol genoeg is. Spaart de accu.",
+  "Die Steckdose schaltet: bei {0} % an, bei {1} % aus.": "Het stopcontact schakelt: aan bij {0} %, uit bij {1} %.",
+  "Das Display schaltet sein Laden selbst: bei {0} % an, bei {1} % aus.": "Het scherm schakelt zelf het laden: aan bij {0} %, uit bij {1} %.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit.": "Live-activiteiten en badges alleen bij aanwezigheid.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit": "Live-activiteiten en badges alleen bij aanwezigheid",
+  "Laden steuern über": "Laden regelen via",
+  "Gerät: HA Panel stoppt das Android-eigene Laden. Geht nur mit Kernel-Schalter, meist root. Steckdose: schaltet das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.": "Apparaat: HA Panel stopt het eigen laden van Android. Vereist een kernelschakelaar, meestal root. Stopcontact: schakelt de voeding. Automatisch: apparaat indien mogelijk, anders stopcontact.",
+  "Gerät": "Apparaat",
+  "ja": "ja",
+  "nein (kein root)": "nee (geen root)",
+  "Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist": "Zonder aanwezigheid lopen live-activiteiten onzichtbaar door (geen balk, geen badge, ook niet in de schermbeveiliging) en verschijnen zodra er iemand is",
+  "Laden am Gerät abschaltbar": "Laden op apparaat uit te schakelen",
+  "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "Dit apparaat laat laden niet uitschakelen (root nodig). Kies een stopcontact."
 }

@@ -710,5 +710,20 @@
   "Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.": "Screensaver stays: tapping a live badge shows its details over the screensaver. End screensaver: like any touch, then the details on the dashboard.",
   "Schoner bleibt": "Saver stays",
   "Schoner beenden": "End saver",
-  "Im Schoner stehen sie oben.": "In the screensaver they appear at the top."
+  "Im Schoner stehen sie oben.": "In the screensaver they appear at the top.",
+  "Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display zeigt Live-Aktivitäten und Badges nur dann; Automationen schicken sie einfach an alle Displays. Optional steuert es auch den Bildschirm.": "Sensors, persons or an area tell the display whether someone is there. Only then does the display show live activities and badges; automations simply send them to all displays. Optionally it also controls the screen.",
+  "Optional. Schalter, an dem das Netzteil hängt (switch, input_boolean, light)": "Optional. Switch the power supply is plugged into (switch, input_boolean, light)",
+  "Hält den Akku im Dauerbetrieb zwischen zwei Grenzen: Laden ein, wenn er leer wird, aus, wenn er voll genug ist. Schont den Akku.": "Keeps the battery between two limits in continuous use: charging on when it runs low, off when it is full enough. Protects the battery.",
+  "Die Steckdose schaltet: bei {0} % an, bei {1} % aus.": "The outlet switches: on at {0} %, off at {1} %.",
+  "Das Display schaltet sein Laden selbst: bei {0} % an, bei {1} % aus.": "The display switches its own charging: on at {0} %, off at {1} %.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit.": "Live activities and badges only when someone is there.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit": "Live activities and badges only when someone is there",
+  "Laden steuern über": "Control charging via",
+  "Gerät: HA Panel stoppt das Android-eigene Laden. Geht nur mit Kernel-Schalter, meist root. Steckdose: schaltet das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.": "Device: HA Panel stops Android's own charging. Needs a kernel switch, usually root. Outlet: switches the power supply. Automatic: device if possible, otherwise outlet.",
+  "Gerät": "Device",
+  "ja": "yes",
+  "nein (kein root)": "no (no root)",
+  "Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist": "Without presence, live activities keep running invisibly (no bar, no badge, not in the screensaver either) and appear as soon as someone is there",
+  "Laden am Gerät abschaltbar": "Charging can be stopped on device",
+  "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "This device does not allow stopping charging (needs root). Choose an outlet."
 }

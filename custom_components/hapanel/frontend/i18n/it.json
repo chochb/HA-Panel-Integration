@@ -710,5 +710,20 @@
   "Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.": "Lo screensaver resta: toccare un badge mostra i dettagli sopra lo screensaver. Termina screensaver: come ogni tocco, poi i dettagli nella dashboard.",
   "Schoner bleibt": "Resta attivo",
   "Schoner beenden": "Termina",
-  "Im Schoner stehen sie oben.": "Nello screensaver compaiono in alto."
+  "Im Schoner stehen sie oben.": "Nello screensaver compaiono in alto.",
+  "Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display zeigt Live-Aktivitäten und Badges nur dann; Automationen schicken sie einfach an alle Displays. Optional steuert es auch den Bildschirm.": "Sensori, persone o un'area dicono al display se c'è qualcuno. Solo allora mostra attività live e badge; le automazioni li inviano semplicemente a tutti i display. Facoltativamente controlla anche lo schermo.",
+  "Optional. Schalter, an dem das Netzteil hängt (switch, input_boolean, light)": "Facoltativo. Interruttore a cui è collegato l'alimentatore (switch, input_boolean, light)",
+  "Hält den Akku im Dauerbetrieb zwischen zwei Grenzen: Laden ein, wenn er leer wird, aus, wenn er voll genug ist. Schont den Akku.": "Mantiene la batteria tra due limiti nell'uso continuo: ricarica attiva quando si scarica, spenta quando è abbastanza carica. Preserva la batteria.",
+  "Die Steckdose schaltet: bei {0} % an, bei {1} % aus.": "La presa commuta: accesa al {0} %, spenta al {1} %.",
+  "Das Display schaltet sein Laden selbst: bei {0} % an, bei {1} % aus.": "Il display gestisce la propria ricarica: attiva al {0} %, spenta al {1} %.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit.": "Attività live e badge solo con presenza.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit": "Attività live e badge solo con presenza",
+  "Laden steuern über": "Controlla la ricarica tramite",
+  "Gerät: HA Panel stoppt das Android-eigene Laden. Geht nur mit Kernel-Schalter, meist root. Steckdose: schaltet das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.": "Dispositivo: HA Panel ferma la ricarica di Android. Serve un interruttore del kernel, di solito root. Presa: commuta l'alimentatore. Automatico: dispositivo se possibile, altrimenti presa.",
+  "Gerät": "Dispositivo",
+  "ja": "sì",
+  "nein (kein root)": "no (niente root)",
+  "Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist": "Senza presenza le attività live continuano invisibili (niente barra, niente badge, nemmeno nello screensaver) e compaiono appena c'è qualcuno",
+  "Laden am Gerät abschaltbar": "Ricarica disattivabile sul dispositivo",
+  "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "Questo dispositivo non permette di fermare la ricarica (serve root). Scegli una presa."
 }

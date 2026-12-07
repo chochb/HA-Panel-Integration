@@ -710,5 +710,20 @@
   "Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.": "Wygaszacz zostaje: dotknięcie odznaki pokazuje szczegóły nad wygaszaczem. Zakończ wygaszacz: jak każdy dotyk, potem szczegóły na pulpicie.",
   "Schoner bleibt": "Zostaje",
   "Schoner beenden": "Zakończ",
-  "Im Schoner stehen sie oben.": "W wygaszaczu pojawiają się u góry."
+  "Im Schoner stehen sie oben.": "W wygaszaczu pojawiają się u góry.",
+  "Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display zeigt Live-Aktivitäten und Badges nur dann; Automationen schicken sie einfach an alle Displays. Optional steuert es auch den Bildschirm.": "Czujniki, osoby lub obszar mówią wyświetlaczowi, czy ktoś jest obecny. Tylko wtedy pokazuje aktywności na żywo i odznaki; automatyzacje po prostu wysyłają je do wszystkich wyświetlaczy. Opcjonalnie steruje też ekranem.",
+  "Optional. Schalter, an dem das Netzteil hängt (switch, input_boolean, light)": "Opcjonalnie. Przełącznik, do którego podłączony jest zasilacz (switch, input_boolean, light)",
+  "Hält den Akku im Dauerbetrieb zwischen zwei Grenzen: Laden ein, wenn er leer wird, aus, wenn er voll genug ist. Schont den Akku.": "Utrzymuje baterię między dwoma progami przy ciągłej pracy: ładowanie włączone, gdy się rozładowuje, wyłączone, gdy jest wystarczająco naładowana. Oszczędza baterię.",
+  "Die Steckdose schaltet: bei {0} % an, bei {1} % aus.": "Gniazdko przełącza: włącz przy {0} %, wyłącz przy {1} %.",
+  "Das Display schaltet sein Laden selbst: bei {0} % an, bei {1} % aus.": "Wyświetlacz sam przełącza ładowanie: włącz przy {0} %, wyłącz przy {1} %.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit.": "Aktywności na żywo i odznaki tylko przy obecności.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit": "Aktywności na żywo i odznaki tylko przy obecności",
+  "Laden steuern über": "Steruj ładowaniem przez",
+  "Gerät: HA Panel stoppt das Android-eigene Laden. Geht nur mit Kernel-Schalter, meist root. Steckdose: schaltet das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.": "Urządzenie: HA Panel zatrzymuje ładowanie Androida. Wymaga przełącznika jądra, zwykle root. Gniazdko: przełącza zasilacz. Automatycznie: urządzenie, jeśli się da, inaczej gniazdko.",
+  "Gerät": "Urządzenie",
+  "ja": "tak",
+  "nein (kein root)": "nie (brak roota)",
+  "Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist": "Bez obecności aktywności na żywo działają niewidocznie (bez paska, bez odznaki, także nie w wygaszaczu) i pojawiają się, gdy ktoś jest",
+  "Laden am Gerät abschaltbar": "Ładowanie wyłączalne na urządzeniu",
+  "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "To urządzenie nie pozwala wyłączyć ładowania (wymaga roota). Wybierz gniazdko."
 }

@@ -710,5 +710,20 @@
   "Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.": "El salvapantallas sigue: tocar una insignia muestra los detalles sobre él. Salir del salvapantallas: como cualquier toque, luego los detalles en el panel.",
   "Schoner bleibt": "Sigue activo",
   "Schoner beenden": "Salir",
-  "Im Schoner stehen sie oben.": "En el salvapantallas aparecen arriba."
+  "Im Schoner stehen sie oben.": "En el salvapantallas aparecen arriba.",
+  "Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display zeigt Live-Aktivitäten und Badges nur dann; Automationen schicken sie einfach an alle Displays. Optional steuert es auch den Bildschirm.": "Sensores, personas o un área indican a la pantalla si hay alguien. Solo entonces muestra actividades en vivo y badges; las automatizaciones simplemente las envían a todas las pantallas. Opcionalmente también controla la pantalla.",
+  "Optional. Schalter, an dem das Netzteil hängt (switch, input_boolean, light)": "Opcional. Interruptor al que está conectado el cargador (switch, input_boolean, light)",
+  "Hält den Akku im Dauerbetrieb zwischen zwei Grenzen: Laden ein, wenn er leer wird, aus, wenn er voll genug ist. Schont den Akku.": "Mantiene la batería entre dos límites en uso continuo: carga activada cuando se agota, desactivada cuando está suficientemente llena. Cuida la batería.",
+  "Die Steckdose schaltet: bei {0} % an, bei {1} % aus.": "El enchufe conmuta: encendido al {0} %, apagado al {1} %.",
+  "Das Display schaltet sein Laden selbst: bei {0} % an, bei {1} % aus.": "La pantalla conmuta su propia carga: activada al {0} %, desactivada al {1} %.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit.": "Actividades en vivo y badges solo con presencia.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit": "Actividades en vivo y badges solo con presencia",
+  "Laden steuern über": "Controlar la carga mediante",
+  "Gerät: HA Panel stoppt das Android-eigene Laden. Geht nur mit Kernel-Schalter, meist root. Steckdose: schaltet das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.": "Dispositivo: HA Panel detiene la carga propia de Android. Requiere un interruptor del kernel, normalmente root. Enchufe: conmuta el cargador. Automático: dispositivo si es posible, si no enchufe.",
+  "Gerät": "Dispositivo",
+  "ja": "sí",
+  "nein (kein root)": "no (sin root)",
+  "Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist": "Sin presencia, las actividades en vivo siguen invisibles (sin barra, sin badge, tampoco en el salvapantallas) y aparecen en cuanto hay alguien",
+  "Laden am Gerät abschaltbar": "Carga desactivable en el dispositivo",
+  "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "Este dispositivo no permite detener la carga (requiere root). Elige un enchufe."
 }

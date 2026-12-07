@@ -20,8 +20,8 @@ ABSENT = ("none", "saver", "off")
 PRESENT = ("none", "saver", "on")
 # Bereich: diese Melder zählen (binary_sensor mit passender Geräteklasse)
 AREA_CLASSES = ("occupancy", "presence", "motion")
-DEFAULTS: dict[str, Any] = {"enabled": False, "entities": [], "area": "", "delay": 300, "absent": "saver",
-                            "present": "on", "live": True}
+DEFAULTS: dict[str, Any] = {"enabled": False, "entities": [], "area": "", "delay": 300, "absent": "none",
+                            "present": "none", "live": True}
 PRESENT_STATES = ("on", "home", "occupied", "detected", "present", "true")
 
 

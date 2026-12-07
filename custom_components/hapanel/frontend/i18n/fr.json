@@ -710,5 +710,20 @@
   "Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.": "L'économiseur reste : toucher un badge affiche les détails par-dessus. Quitter l'économiseur : comme tout contact, puis les détails dans le tableau de bord.",
   "Schoner bleibt": "Économiseur reste",
   "Schoner beenden": "Le quitter",
-  "Im Schoner stehen sie oben.": "Dans l'économiseur, elles s'affichent en haut."
+  "Im Schoner stehen sie oben.": "Dans l'économiseur, elles s'affichent en haut.",
+  "Melder, Personen oder ein Bereich sagen dem Display, ob jemand da ist. Das Display zeigt Live-Aktivitäten und Badges nur dann; Automationen schicken sie einfach an alle Displays. Optional steuert es auch den Bildschirm.": "Des capteurs, des personnes ou une pièce indiquent à l'écran si quelqu'un est là. Ce n'est qu'alors qu'il affiche les activités en direct et les badges ; les automatisations les envoient simplement à tous les écrans. En option, il gère aussi l'écran.",
+  "Optional. Schalter, an dem das Netzteil hängt (switch, input_boolean, light)": "Facultatif. Interrupteur sur lequel est branché le chargeur (switch, input_boolean, light)",
+  "Hält den Akku im Dauerbetrieb zwischen zwei Grenzen: Laden ein, wenn er leer wird, aus, wenn er voll genug ist. Schont den Akku.": "Maintient la batterie entre deux limites en usage continu : charge activée quand elle se vide, coupée quand elle est assez pleine. Ménage la batterie.",
+  "Die Steckdose schaltet: bei {0} % an, bei {1} % aus.": "La prise commute : marche à {0} %, arrêt à {1} %.",
+  "Das Display schaltet sein Laden selbst: bei {0} % an, bei {1} % aus.": "L'écran gère sa propre charge : marche à {0} %, arrêt à {1} %.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit.": "Activités en direct et badges seulement en cas de présence.",
+  "Live-Aktivitäten und Badges nur bei Anwesenheit": "Activités en direct et badges seulement en cas de présence",
+  "Laden steuern über": "Piloter la charge via",
+  "Gerät: HA Panel stoppt das Android-eigene Laden. Geht nur mit Kernel-Schalter, meist root. Steckdose: schaltet das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.": "Appareil : HA Panel arrête la charge propre d'Android. Nécessite un commutateur noyau, souvent root. Prise : commute le chargeur. Automatique : appareil si possible, sinon prise.",
+  "Gerät": "Appareil",
+  "ja": "oui",
+  "nein (kein root)": "non (pas de root)",
+  "Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist": "Sans présence, les activités en direct continuent invisibles (ni barre, ni badge, pas non plus dans l'économiseur) et apparaissent dès que quelqu'un est là",
+  "Laden am Gerät abschaltbar": "Charge coupable sur l'appareil",
+  "Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.": "Cet appareil ne permet pas de couper la charge (root requis). Choisis une prise."
 }
