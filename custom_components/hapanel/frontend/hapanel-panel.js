@@ -940,7 +940,10 @@ class HaPanelPanel extends HTMLElement {
       if (st && !["unavailable", "unknown"].includes(st.state)) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, l), this._fmt(st)));
     }
     const pr = d.settings?.problems;
-    if (pr?.available && pr.value != null) box.append(this._el("div", { class: `badge${Number(pr.value) ? " bad" : ""}`, title: this._t("Details: System › Diagnose"),
+    // ab 2.2.3b3: automatische Dashboards erzeugen keine Reparatur – Befunde nicht rot, Liste unter System › Diagnose
+    const prAuto = !!pr?.attributes?.auto;
+    if (pr?.available && pr.value != null) box.append(this._el("div", { class: `badge${Number(pr.value) && !prAuto ? " bad" : ""}`,
+      title: prAuto ? this._t("Automatisches Dashboard: Karten, die HA Panel nur teilweise zeichnet. Keine Reparatur, Liste unter System › Diagnose") : this._t("Details: System › Diagnose"),
       onclick: () => this._go("system") }, this._el("span", { class: "k" }, this._t("Befunde")), String(pr.value)));
     if (d.ha_device) box.append(this._el("button", { class: "badge link", title: this._t("Geräteseite in Home Assistant öffnen"),
       onclick: () => { history.pushState(null, "", `/config/devices/device/${d.ha_device}`); window.dispatchEvent(new CustomEvent("location-changed")); } },
@@ -1400,12 +1403,21 @@ class HaPanelPanel extends HTMLElement {
   // ab 0.61.0b10: Live-Badges unter Funktionen
   _areaFeatures(d) { return [[this._liveBadges(d), this._voice(d)], [this._gestures(d), this._features(d)]]; }
 
+  // ab 2.2.3b3: Befunde automatischer Dashboards (keine Reparatur, weil nicht bearbeitbar) hier als Liste
+  _autoFindings(d) {
+    const a = d.settings?.problems?.attributes;
+    if (!a?.auto) return null;
+    const box = this._el("div", { class: "muted" }, this._t("Automatisches Dashboard: keine Reparatur, weil es sich nicht bearbeiten lässt. Diese Karten zeichnet HA Panel nur teilweise:"));
+    if (a.befunde) box.append(this._el("pre", { style: "white-space: pre-wrap; font: inherit; margin: 6px 0 0;" }, a.befunde));
+    return box;
+  }
+
   _areaSystem(d) {
     const upd = this._box(this._t("Updates"), null, [this._r(d, "app_update"), this._r(d, "update_channel"),
       this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
     const diag = this._box(this._t("Diagnose"), null, [
       ...this._labels.DIAGNOSE.slice(1).map(([k, l]) => this._valRow(l, this._txt(d, k))),
-      this._r(d, "problems"), this._r(d, "reset_ignored")]);
+      this._r(d, "problems"), this._autoFindings(d), this._r(d, "reset_ignored")]);
     const [remote, danger] = this._system(d);
     return [[upd, diag], [remote, danger]];
   }

@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .checker import get_checker
-from .issues import problem_entries
+from .issues import findings_markdown, problem_entries
 from .entity import DisplayEntity, HwEntity, async_setup_display_platform
 
 
@@ -135,6 +135,10 @@ class Problems(DisplayEntity, SensorEntity):
             "geprueft_gegen": a.get("app_version"),
             "geprueft": r.get("checked"),
             "fehler": r.get("error"),
+            # ab 2.2.3b3: automatic dashboards get no repair (not editable) → findings listed here for the sidebar
+            "auto": bool(r.get("auto")),
+            "befunde": findings_markdown(self._open(), self.hass.config.language, r.get("config"))
+            if r.get("auto") and self._open() else None,
         }
 
 

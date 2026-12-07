@@ -656,5 +656,7 @@
   "Zu {0} wechseln": "Passa a {0}",
   "HA Panel wieder als Startbildschirm": "HA Panel di nuovo come schermata iniziale",
   "Android-Startbildschirm wie vor HA Panel, danach startet die HA Companion App (falls installiert); adb bleibt an, damit HA Panel zurückschalten kann": "Schermata iniziale Android come prima di HA Panel, poi si avvia l’app HA Companion (se installata); adb resta attivo così HA Panel può tornare indietro",
-  "{0} als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann": "{0} come schermata iniziale; adb resta attivo così HA Panel può tornare indietro"
+  "{0} als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann": "{0} come schermata iniziale; adb resta attivo così HA Panel può tornare indietro",
+  "Automatisches Dashboard: Karten, die HA Panel nur teilweise zeichnet. Keine Reparatur, Liste unter System › Diagnose": "Dashboard automatica: schede che HA Panel disegna solo in parte. Nessuna riparazione, elenco in Sistema › Diagnostica",
+  "Automatisches Dashboard: keine Reparatur, weil es sich nicht bearbeiten lässt. Diese Karten zeichnet HA Panel nur teilweise:": "Dashboard automatica: nessuna riparazione, perché non è modificabile. HA Panel disegna queste schede solo in parte:"
 }

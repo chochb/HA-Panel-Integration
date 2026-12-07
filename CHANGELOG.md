@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.2.3b3 (beta)
+
+- Automatic dashboards (Overview, strategies): their findings were only a number. The sidebar now lists them under
+  *System › Diagnostics* and explains why there is no repair (the dashboard can't be edited); the *Issues* badge is no
+  longer red for them. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+
 ## 2.2.3b2 (beta)
 
 - Switch back to the original interface now also outside Shelly: **Sonoff NSPanel Pro** → eWeLink, **Android
