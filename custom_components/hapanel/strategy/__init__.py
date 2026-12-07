@@ -570,20 +570,28 @@ class StrategyEngine:
         scripts = await self._custom_scripts(bridge, raw) if stype.startswith("custom:") or _has_custom_views(raw) else []
         loop = self.hass.loop
 
-        def ws_sync(msg: dict[str, Any]) -> dict[str, Any]:
+        async def one(msg: dict[str, Any]) -> dict[str, Any]:
             msg = {k: v for k, v in msg.items() if k != "id"}
-            if msg.get("type") == "__sub":
-                coro = bridge.first_event(msg["msg"])
-            elif msg.get("type") == "__api":
-                coro = bridge.calendar_events(str(msg.get("path") or ""))
-            else:
-                coro = bridge.call(msg)
             try:
-                return {"ok": asyncio.run_coroutine_threadsafe(coro, loop).result(20)}
+                if msg.get("type") == "__sub":
+                    return {"ok": await bridge.first_event(msg["msg"])}
+                if msg.get("type") == "__api":
+                    return {"ok": await asyncio.wait_for(bridge.calendar_events(str(msg.get("path") or "")), 10)}
+                return {"ok": await bridge.call(msg)}
             except StrategyError as err:
                 return {"err": {"code": err.code, "message": str(err)}}
             except Exception as err:  # noqa: BLE001 - reported to the strategy
-                return {"err": {"code": "failed", "message": str(err)}}
+                return {"err": {"code": "failed", "message": str(err) or type(err).__name__}}
+
+        async def many(msgs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            return list(await asyncio.gather(*(one(m) for m in msgs)))
+
+        def ws_sync(msgs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            """Executor: answer the strategy's requests of one round together (calendars can take seconds each)."""
+            try:
+                return asyncio.run_coroutine_threadsafe(many(msgs), loop).result(25)
+            except Exception as err:  # noqa: BLE001
+                return [{"err": {"code": "failed", "message": str(err) or type(err).__name__}} for _ in msgs]
 
         kept: list[Any] = []
         config = await self.hass.async_add_executor_job(self._run, raw, data, scripts, ws_sync, stype, kept.append)
@@ -669,7 +677,7 @@ class StrategyEngine:
         return out
 
     def _run(self, raw: dict[str, Any], data: dict[str, Any], scripts: list[tuple[str, str]],
-             ws_sync: Callable[[dict[str, Any]], dict[str, Any]], stype: str,
+             ws_sync: Callable[[list[dict[str, Any]]], list[dict[str, Any]]], stype: str,
              keep: Callable[[Any], None] | None = None) -> dict[str, Any]:
         """Executor: run the strategy in V8. Retries with a fresh context when a module is missing.
 
@@ -755,9 +763,11 @@ class StrategyEngine:
                     for req in json.loads(ctx.eval("JSON.stringify(__fetchPending.splice(0))")):
                         busy = True
                         ctx.eval("__fetchDone(%d,%s)" % (req["id"], json.dumps(_static_file(fe.root, req["url"]))))
-                    for req in json.loads(ctx.eval("JSON.stringify(__wsPending.splice(0))")):
+                    reqs = json.loads(ctx.eval("JSON.stringify(__wsPending.splice(0))"))
+                    if reqs:
                         busy = True
-                        ctx.eval("__wsDone(%d,%s)" % (req["id"], json.dumps(ws_sync(req["msg"]))))
+                        for req, ans in zip(reqs, ws_sync([r["msg"] for r in reqs])):
+                            ctx.eval("__wsDone(%d,%s)" % (req["id"], json.dumps(ans)))
                     if ctx.eval("__res!==null||__err!==null"):
                         break
                     if not busy:
@@ -800,7 +810,7 @@ class StrategyEngine:
 
 
     @staticmethod
-    def _settle(ctx: Any, out: Any, ws_sync: Callable[[dict[str, Any]], dict[str, Any]], t0: float) -> None:
+    def _settle(ctx: Any, out: Any, ws_sync: Callable[[list[dict[str, Any]]], list[dict[str, Any]]], t0: float) -> None:
         """Live cards ask for data while they render (forecast, to-do items, calendars): answer, then render them again.
 
         Subscriptions get their first event only; the background refresh computes the dashboard again later."""
@@ -811,9 +821,9 @@ class StrategyEngine:
             reqs = json.loads(ctx.eval("JSON.stringify(__wsPending.splice(0))"))
             if not reqs:
                 break
-            for req in reqs:
-                ctx.eval("__wsDone(%d,%s)" % (req["id"], json.dumps(ws_sync(req["msg"]))))
-                got = True
+            for req, ans in zip(reqs, ws_sync([r["msg"] for r in reqs])):
+                ctx.eval("__wsDone(%d,%s)" % (req["id"], json.dumps(ans)))
+            got = True
         if got:
             _replace_live(out, json.loads(ctx.eval("__hpLive(__hass.states)")))
 
