@@ -3,6 +3,7 @@
 - [Security](Security.md)
 - [Display settings, zoom, gestures](Display-Settings.md)
 - [Automatic dashboards](Automatic-Dashboards.md)
+- [Supported cards](Cards.md)
 - [M3 Cards](M3-Cards.md)
 - [Notifications](Notifications.md)
 - [Screen control](Screen.md)

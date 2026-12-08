@@ -47,7 +47,7 @@ The app itself is a normal Android app and also runs **on Android tablets** (har
 | Shelly Wall Display **XL** | ✅ tested, in daily use | 11 | relays, light and proximity sensor |
 | Shelly Wall Display **X1** | 🟡 first user report ([#15](https://github.com/chochb/HA-Panel-Integration/issues/15)), runs | – | expected like the X2 |
 | Shelly Wall Display **X1i** | ✅ user report ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)) | 11 | relay, light and proximity sensor (touch only, no buttons) |
-| Sonoff **NSPanel Pro** 86 and 120 (Gen1), 86 Gen2 (relays not yet) | 🧪 experimental – [testers wanted](https://github.com/chochb/HA-Panel/issues/15) | 8.1 / 11 | light and proximity sensor (Gen1 has no relays) ([details](docs/wiki/NSPanel-Pro.md)) |
+| Sonoff **NSPanel Pro** 86 and 120 (Gen1), 86 Gen2 (relays experimental) | 🧪 experimental – [testers wanted](https://github.com/chochb/HA-Panel/issues/15) | 8.1 / 11 | light and proximity sensor (Gen1 has no relays) ([details](docs/wiki/NSPanel-Pro.md)) |
 | Android tablets, e.g. **Teclast T65** | ✅ reported working by users | 7.0 or newer | battery level and charging sensor (only on devices with a battery), [battery automation](#-android-tablets-battery-automation); camera as motion sensor (experimental, opt-in) |
 | Other Android wall panels | 🟡 should work – please report | 7.0 or newer | – |
 
@@ -162,12 +162,15 @@ Compatibility list: [Automatic dashboards](docs/wiki/Automatic-Dashboards.md).
 
 Mushroom (all cards and chips), Bubble Card (pop-ups, buttons, media, calendar), button-card,
 clock-weather-card (with animated icons), vacuum-card and berlin-transport-card are rebuilt natively.
+In beta (app 2.49b1): hourly-weather, atomic-calendar-revive, week-planner-card and advanced-camera-card/frigate-card
+(live view only).
 
 **M3 Cards** (since app 2.41): all 65 cards and the badge of [j0sp0r/m3-cards](https://github.com/j0sp0r/m3-cards)
 – Material 3 Expressive for lights, climate, weather, rooms, media, energy, security, presence, vacuum, remote,
 3D printer, vehicle, navigation bar and more – are drawn natively from the same YAML. Keep M3 Cards installed in
 HA for the browser; the display does not need its JavaScript. Details and known gaps: [M3 Cards](docs/wiki/M3-Cards.md). button-card
 supports `custom_fields`, lock, PIN protection, tooltips, spinner and live-stream backgrounds.
+Every supported card type with its options: [Supported cards](docs/wiki/Cards.md).
 
 **Card packages** (since app 2.27): a card the app does not know can be added **without an app update** as a
 small JSON package that builds it from supported cards (tile, entities, grid …).

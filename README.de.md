@@ -47,7 +47,7 @@ Die App selbst ist eine normale Android-App und läuft **auch auf Android-Tablet
 | Shelly Wall Display **XL** | ✅ getestet, täglich im Einsatz | 11 | Relais, Licht- und Näherungssensor |
 | Shelly Wall Display **X1** | 🟡 erste Nutzer-Rückmeldung ([#15](https://github.com/chochb/HA-Panel-Integration/issues/15)), läuft | – | voraussichtlich wie X2 |
 | Shelly Wall Display **X1i** | ✅ Nutzer-Rückmeldung ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)) | 11 | Relais, Licht- und Näherungssensor (nur Touch, keine Tasten) |
-| Sonoff **NSPanel Pro** 86 und 120 (Gen1), 86 Gen2 (Relais noch nicht) | 🧪 experimentell – [Tester gesucht](https://github.com/chochb/HA-Panel/issues/15) | 8.1 / 11 | Licht- und Näherungssensor (Gen1 hat keine Relais) ([Details](docs/wiki/NSPanel-Pro.md)) |
+| Sonoff **NSPanel Pro** 86 und 120 (Gen1), 86 Gen2 (Relais experimentell) | 🧪 experimentell – [Tester gesucht](https://github.com/chochb/HA-Panel/issues/15) | 8.1 / 11 | Licht- und Näherungssensor (Gen1 hat keine Relais) ([Details](docs/wiki/NSPanel-Pro.md)) |
 | Android-Tablets, z. B. **Teclast T65** | ✅ laut Nutzern funktionsfähig | ab 7.0 | Akkustand und Lade-Sensor (nur bei Geräten mit Akku), [Akkuautomatik](#-android-tablets-akkuautomatik); Kamera als Bewegungsmelder (experimentell, opt-in) |
 | Weitere Android-Wandpanels | 🟡 sollte laufen – bitte melden | ab 7.0 | – |
 
@@ -166,6 +166,8 @@ Kompatibilitätsliste: [Automatische Dashboards](docs/wiki/Automatic-Dashboards.
 
 Mushroom (alle Karten und Chips), Bubble Card (Pop-ups, Schaltflächen, Medien, Kalender), button-card,
 clock-weather-card (mit animierten Symbolen), vacuum-card und berlin-transport-card sind nativ nachgebaut.
+In der Beta (App 2.49b1): hourly-weather, atomic-calendar-revive, week-planner-card und advanced-camera-card/frigate-card
+(nur Live-Bild).
 
 **M3 Cards** (ab App 2.41): alle 65 Karten und das Badge von [j0sp0r/m3-cards](https://github.com/j0sp0r/m3-cards)
 – Material 3 Expressive für Licht, Klima, Wetter, Räume, Medien, Energie, Sicherheit, Anwesenheit, Saugroboter,
@@ -173,6 +175,7 @@ Fernbedienung, 3D-Drucker, Auto, Navigationsleiste und mehr – zeichnet die App
 bleibt für den Browser in HA installiert; das Display braucht dessen JavaScript nicht. Details und bekannte Lücken:
 [M3 Cards](docs/wiki/M3-Cards.md) (Wiki, Englisch).
 button-card kann `custom_fields`, Sperre, PIN-Schutz, Tooltips, Spinner und Livebild als Hintergrund.
+Alle unterstützten Kartentypen mit ihren Optionen: [Supported cards](docs/wiki/Cards.md) (Wiki, Englisch).
 
 **Kartenpakete** (ab App 2.27): Eine Karte, die die App nicht kennt, lässt sich **ohne App-Update** als kleines
 JSON-Paket ergänzen, das sie aus unterstützten Karten (Kachel, Entitäten, Raster …) zusammensetzt.
