@@ -553,3 +553,11 @@ def test_panel_view_with_one_card_is_clean():
     two = {"views": [{"path": "p", "type": "panel", "cards": [{"type": "markdown", "content": "x"}, {"type": "markdown", "content": "y"}]}]}
     assert "Ansichtstyp" not in json.dumps(analyze_de(one, "db"), ensure_ascii=False)
     assert "Ansichtstyp" in json.dumps(analyze_de(two, "db"), ensure_ascii=False)
+
+
+def test_starting_placeholder_ignored_on_auto_dashboards():
+    """HA-Panel#15: the "starting" placeholder of HA's strategies is no finding on automatic dashboards."""
+    caps = json.loads((Path(__file__).parent / "capabilities.json").read_text())
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [{"type": "starting"}]}]}]}
+    res = analyzer.analyze(cfg, "home", caps, auto=True)
+    assert res["summary"]["findings"] == 0 and res["summary"]["cards"] == 0

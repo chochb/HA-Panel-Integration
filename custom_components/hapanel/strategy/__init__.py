@@ -518,6 +518,9 @@ class StrategyEngine:
                 bridge.close()
             self._cache[key] = (time.monotonic(), res, (user, refresh_token))
             self._track(key, res)
+            # ab 2.4.2: resolved while HA was still starting (placeholder card "starting"): compute again shortly
+            if '"type": "starting"' in json.dumps(res.get("config")):
+                self.hass.loop.call_later(30, self._flush)
             return {**res, "cached": False}
 
     # -- internals

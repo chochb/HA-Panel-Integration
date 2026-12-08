@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.2b1 (beta)
+
+- Automatic dashboards: the placeholder card `starting` (Home Assistant was still starting when the dashboard was
+  computed) is no longer a finding, and the dashboard is computed again 30 s later. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Goes with app 2.49b1 (new cards, `masonry` not reported on narrow displays, `resources` accepted).
+
 ## 2.4.1 (2026-12-08)
 
 Stable release of 2.4.1b1–2.4.1b6 (goes with app 2.48):

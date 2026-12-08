@@ -471,8 +471,12 @@ class Analyzer:
             node.add(UNSUPPORTED, M("card_invalid"), path)
             return node
         node = _Node("card", path, self._label(card))
-        self.cards_total += 1
         ctype = card.get("type")
+        # ab 2.4.2: "starting" is the placeholder HA's strategies put in while Home Assistant is still starting – it
+        # goes away on the next refresh of the automatic dashboard, so it is no finding (HA-Panel#15)
+        if self.auto and ctype == "starting":
+            return node
+        self.cards_total += 1
         spec: dict[str, Any] | None
         if ctype == "custom:bubble-card":
             spec = self.caps["bubble"].get(card.get("card_type") or "button")
