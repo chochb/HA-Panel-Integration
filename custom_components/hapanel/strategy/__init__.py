@@ -308,6 +308,7 @@ class StrategyEngine:
         self._cache: dict[tuple[str, str, str], tuple[float, dict[str, Any], tuple[Any, Any]]] = {}
         self._lock = asyncio.Lock()
         self._unsubs: list[Callable[[], None]] = []
+        self._energy_hooked = False
         self._debounce: asyncio.TimerHandle | None = None
         self._refresh_task: asyncio.Task | None = None
 
@@ -554,6 +555,10 @@ class StrategyEngine:
                        key: tuple[str, str, str] | None = None) -> dict[str, Any]:
         t0 = time.monotonic()
         raw = await self._raw(bridge, url_path)
+        if url_path == "energy":
+            self._hook_energy()
+            if not await self._energy_configured(bridge):
+                return {"config": _energy_setup(language), "strategy": "energy", "ms": 0}
         if not isinstance(raw, dict):
             return {"config": raw, "strategy": None, "ms": 0}
         if isinstance(raw.get("strategy"), dict):
@@ -608,6 +613,34 @@ class StrategyEngine:
         ms = int((time.monotonic() - t0) * 1000)
         _LOGGER.debug("Strategy %s for %s resolved in %d ms", stype, url_path, ms)
         return {"config": config, "strategy": stype, "ms": ms}
+
+    async def _energy_configured(self, bridge: _Bridge) -> bool:
+        """ab 2.4.3b1: without energy sources HA's energy strategy fails (HA itself shows its setup page)."""
+        try:
+            prefs = await bridge.call({"type": "energy/get_prefs"})
+        except StrategyError:
+            return False
+        return bool(isinstance(prefs, dict) and (prefs.get("energy_sources") or prefs.get("device_consumption")))
+
+    @callback
+    def _hook_energy(self) -> None:
+        """ab 2.4.3b1: saving the energy settings recomputes cached dashboards (the energy strategy depends on them)."""
+        if self._energy_hooked or "energy" not in self.hass.config.components:
+            return
+        self._energy_hooked = True
+
+        async def hook() -> None:
+            try:
+                from homeassistant.components.energy.data import async_get_manager  # noqa: PLC0415
+
+                async def changed() -> None:
+                    self._changed(None)
+
+                (await async_get_manager(self.hass)).async_listen_updates(changed)
+            except Exception as err:  # noqa: BLE001 – only the periodic refresh then
+                _LOGGER.debug("energy listener: %s", err)
+
+        self.hass.async_create_task(hook())
 
     async def _hass_data(self, bridge: _Bridge, language: str) -> dict[str, Any]:
         async def get(t: str, **kw: Any) -> Any:
@@ -993,6 +1026,16 @@ def _custom_tags(raw: dict[str, Any]) -> list[str]:
                 if isinstance(s, dict):
                     add("section", (s.get("strategy") or {}).get("type"))
     return tags
+
+
+def _energy_setup(language: str) -> dict[str, Any]:
+    """ab 2.4.3b1: energy dashboard without sources – one hint card instead of a failing strategy."""
+    from ..i18n import text  # noqa: PLC0415
+
+    return {"views": [{"path": "energy", "type": "sections", "title": text(language, "energy_setup_title"), "sections": [
+        {"type": "grid", "cards": [{"type": "empty-state", "icon": "mdi:lightning-bolt",
+                                    "title": text(language, "energy_setup_title"),
+                                    "content": text(language, "energy_setup_text")}]}]}]}
 
 
 def _inner_strategies(raw: dict[str, Any]) -> bool:

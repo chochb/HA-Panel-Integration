@@ -83,6 +83,8 @@
   "theme_unused": "{n} variables de tema no tienen efecto en esta pantalla (la aplicación no las lee): {vars}",
   "style_outside": "Estilos ({src}) parcialmente fuera del estándar de estilos: la pantalla no los adopta: {items}",
   "style_nested": "card_mod con rutas anidadas ({paths}): fuera del estándar de estilos, la pantalla no lo adopta",
+  "energy_setup_title": "Energía no configurada",
+  "energy_setup_text": "Configura el panel de energía en Home Assistant en Ajustes › Paneles › Energía.",
   "dash_default": "Panel predeterminado",
   "dash_overview": "Resumen"
 }

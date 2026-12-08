@@ -83,6 +83,8 @@
   "theme_unused": "{n} Variablen des Themes wirken auf diesem Display nicht (von der App nicht gelesen): {vars}",
   "style_outside": "Stil ({src}) teils außerhalb des Stil-Standards – das Display übernimmt das nicht: {items}",
   "style_nested": "card_mod mit verschachtelten Pfaden ({paths}) – liegt außerhalb des Stil-Standards, das Display übernimmt das nicht",
+  "energy_setup_title": "Energie nicht eingerichtet",
+  "energy_setup_text": "Richte das Energie-Dashboard in Home Assistant unter Einstellungen › Dashboards › Energie ein.",
   "dash_default": "Standard-Dashboard",
   "dash_overview": "Übersicht"
 }

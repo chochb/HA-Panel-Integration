@@ -7,6 +7,10 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 - Displays without permission to sleep (e.g. Sonoff NSPanel Pro 120): when the screen is turned off by touch, the
   integration puts it to sleep right away via adb (if adb is on). Before, the picture stayed black with the backlight
   on until Android's own timeout (at least 10 s after the last touch). Goes with app 2.50b1. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Energy dashboard without any energy source: a hint card ("Energy not set up") instead of an error; Home Assistant
+  shows its setup page there.
+- Saving the energy settings recomputes the energy dashboard on the displays right away (before: only with the next
+  periodic refresh).
 
 ## 2.4.2 (2026-12-08)
 

@@ -1970,3 +1970,25 @@ async def test_sleep_via_adb(hass: HomeAssistant, hass_ws_client) -> None:
         await hass.async_block_till_done()
         assert cmd.await_count == 1
         assert cmd.await_args.args[1] == "input keyevent 223"
+
+
+async def test_energy_without_sources(hass: HomeAssistant) -> None:
+    """ab 2.4.3b1: Energie ohne Quellen → Hinweiskarte statt Strategie-Fehler (HA zeigt dann die Einrichtung)."""
+    from custom_components.hapanel import strategy as st
+
+    class B:
+        def __init__(self, res):
+            self.res = res
+
+        async def call(self, msg):
+            if isinstance(self.res, Exception):
+                raise self.res
+            return self.res
+
+    eng = st.StrategyEngine.__new__(st.StrategyEngine)
+    assert not await eng._energy_configured(B({"energy_sources": [], "device_consumption": []}))
+    assert not await eng._energy_configured(B(st.StrategyError("config_not_found", "x")))
+    assert await eng._energy_configured(B({"energy_sources": [{"type": "grid"}], "device_consumption": []}))
+    cfg = st._energy_setup("de")
+    card = cfg["views"][0]["sections"][0]["cards"][0]
+    assert card["type"] == "empty-state" and card["title"] == "Energie nicht eingerichtet"
