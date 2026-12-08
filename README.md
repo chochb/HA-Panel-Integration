@@ -47,8 +47,8 @@ The app itself is a normal Android app and also runs **on Android tablets** (har
 | Shelly Wall Display **XL** | ✅ tested, in daily use | 11 | relays, light and proximity sensor |
 | Shelly Wall Display **X1** | 🟡 first user report ([#15](https://github.com/chochb/HA-Panel-Integration/issues/15)), runs | – | expected like the X2 |
 | Shelly Wall Display **X1i** | ✅ user report ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)) | 11 | relay, light and proximity sensor (touch only, no buttons) |
-| Sonoff **NSPanel Pro** 86 and 120 (Gen1) | 🟡 user reports ([#15](https://github.com/chochb/HA-Panel/issues/15)), runs | 8.1 | light and proximity sensor, no relays; Android sleep off at setup, instant screen off by touch (beta) ([details](docs/wiki/NSPanel-Pro.md)) |
-| Sonoff **NSPanel Pro** 86 **Gen2** | 🧪 experimental – first user report ([#15](https://github.com/chochb/HA-Panel/issues/15)) | 11 | 2 relays (can be turned off under *Features*), light and proximity sensor; eWeLink stays available ([details](docs/wiki/NSPanel-Pro.md)) |
+| Sonoff **NSPanel Pro** 86 and 120 (Gen1) | ✅ supported (user-tested, [#15](https://github.com/chochb/HA-Panel/issues/15)) | 8.1 | light and proximity sensor, no relays; Android sleep off at setup, instant screen off and wake by touch ([details](docs/wiki/NSPanel-Pro.md)) |
+| Sonoff **NSPanel Pro** 86 **Gen2** | ✅ supported (user-tested, [#15](https://github.com/chochb/HA-Panel/issues/15)) | 11 | 2 relays (experimental, can be turned off under *Features*), light and proximity sensor; eWeLink stays available ([details](docs/wiki/NSPanel-Pro.md)) |
 | Android tablets, e.g. **Teclast T65** | ✅ reported working by users | 7.0 or newer | battery level and charging sensor (only on devices with a battery), [battery automation](#-android-tablets-battery-automation); camera as motion sensor (experimental, opt-in) |
 | Other Android wall panels | 🟡 should work – please report | 7.0 or newer | – |
 

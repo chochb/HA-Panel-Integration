@@ -28,9 +28,9 @@ MAX_FILES = 300
 URL = "/api/hapanel/pixabay"
 # ab 0.61.0b9: Suche = Wetter (je Tageszeit) + Motiv; kurze Begriffe, weil Pixabay alle Wörter verlangt
 QUERY = {
-    "sunny": "sunny", "clear-night": "starry night", "partlycloudy": "clouds sun", "cloudy": "overcast clouds", "fog": "fog",
+    "sunny": "sunny", "clear-night": "starry night", "partlycloudy": "clouds blue sky", "cloudy": "overcast clouds", "fog": "fog",
     "rainy": "rain", "pouring": "heavy rain", "lightning": "lightning", "lightning-rainy": "thunderstorm", "snowy": "snow",
-    "snowy-rainy": "sleet", "hail": "hail", "windy": "wind", "windy-variant": "wind clouds", "exceptional": "storm",
+    "snowy-rainy": "sleet", "hail": "storm clouds", "windy": "windy", "windy-variant": "windy clouds", "exceptional": "storm",
 }
 QUERY_NIGHT = {
     "clear-night": "starry night", "sunny": "starry night", "partlycloudy": "night clouds", "cloudy": "night clouds",
@@ -67,7 +67,7 @@ COND_WORDS = {
     "lightning-rainy": ("lightning", "thunderstorm", "thunder", "storm"),
     "snowy": ("snow", "snowy", "snowfall", "winter", "snowflakes"),
     "snowy-rainy": ("sleet", "snow", "rain", "winter"),
-    "hail": ("hail", "hailstorm", "storm"),
+    "hail": ("hail", "hailstorm", "storm", "storm clouds", "dark clouds", "thunderclouds"),
     "windy": ("wind", "windy", "storm", "clouds"),
     "windy-variant": ("wind", "windy", "storm", "clouds"),
     "exceptional": ("storm", "dramatic"),
@@ -94,7 +94,13 @@ BAN = ("space", "planet", "galaxy", "universe", "astronomy", "cosmos", "aurora",
        # ab 0.61.0b9: Montagen und Kitsch (vor allem bei Nachtbildern häufig)
        "surreal", "composing", "photoshop", "manipulation", "digital art", "dream", "fairy tale", "mystical", "magic",
        "romance", "romantic", "elephant", "horse", "carriage", "deer", "animals", "wildlife", "window", "frame",
-       "silhouette", "horror", "ghost", "witch", "colorful", "purple")
+       "silhouette", "horror", "ghost", "witch", "colorful", "purple",
+       # ab 2.4.4b1: Nahaufnahmen, Paare, Deko und Fehlgriffe aus der Sichtung 08.12. (Hochzeitspaar bei Regen, Sonnenblumen bei Sonne)
+       "windmill", "windmills", "wind turbine", "wind turbines", "wind power", "wind energy", "wind farm", "wind park",
+       "pinwheel", "pinwheels", "feet", "legs", "boots", "rubber boots", "shoes", "paper boat", "energy", "renewable", "hailstones", "hail damage", "ice cubes",
+       "wedding", "couple", "bride", "groom", "love", "sunflower", "sunflowers", "flower background", "flower wallpaper", "macro",
+       "close-up", "closeup", "dew", "droplet", "droplets", "drop", "drops", "water drops", "drop of water", "bokeh", "christmas",
+       "turtle", "ladybug", "insect", "butterfly", "bee", "toy", "texture", "pattern", "abstract", "illustration", "rendering", "3d")
 PHASE = {"night": "night", "dawn": "sunrise", "dusk": "sunset", "twilight_am": "twilight", "sunrise": "sunrise",
          "sunset": "sunset", "twilight_pm": "twilight"}
 _cache: dict[str, tuple[float, list[dict[str, str]]]] = {}
@@ -146,9 +152,18 @@ async def async_set_key(hass: HomeAssistant, key: str) -> None:
 
 def query(condition: str, phase: str, motif: str = "landscape") -> str:
     q = (QUERY_NIGHT if phase == "night" else QUERY).get(condition, "clouds")
+    # ab 2.4.4b3: „blue sky“ nur bei Tag – bei Sonnenauf-/-untergang wie bisher „clouds sun“
+    if condition == "partlycloudy" and phase not in ("day", "night"):
+        q = "clouds sun"
     m = MOTIF_Q.get(motif, "landscape")
     p = PHASE.get(phase) if phase != "night" else None
     return " ".join(x for x in (q, m if m not in q else None, p if p and p not in q else None) if x)
+
+
+# ab 2.4.4b1: Pixabay sortiert die Schlagworte nach Bedeutung – Wetter und Tageszeit müssen vorn stehen, sonst ist es
+# nur ein Nebenaspekt (z. B. „rainbow, …, rain“ oder „park, rain, wedding“)
+LEAD_COND = 5
+LEAD_PHASE = 8
 
 
 def fits(tags: str, condition: str, phase: str, motif: str = "landscape") -> bool:
@@ -156,7 +171,10 @@ def fits(tags: str, condition: str, phase: str, motif: str = "landscape") -> boo
     tl = [t.strip().lower() for t in tags.split(",") if t.strip()]
     words = set(tl) | {w for t in tl for w in t.split()}
 
-    def has(cands: tuple[str, ...]) -> bool:
+    def has(cands: tuple[str, ...], lead: int = 0) -> bool:
+        if lead:
+            head = tl[:lead]
+            return any(c in head or c in {w for t in head for w in t.split()} for c in cands)
         return any(c in words or c in tl for c in cands)
 
     if has(BAN):
@@ -173,10 +191,15 @@ def fits(tags: str, condition: str, phase: str, motif: str = "landscape") -> boo
     if motif in MOTIF_WORDS and not has(MOTIF_WORDS[motif]):
         return False
     cond_words = COND_WORDS.get(condition)
-    if cond_words and not has(cond_words):
+    if cond_words and not has(cond_words, LEAD_COND):
+        return False
+    if condition not in ("partlycloudy", "sunny") and has(("rainbow",)):
+        return False
+    # ab 2.4.4b1: Hagel sucht nach Sturmwolken – Blitze und Tornados passen dann nicht
+    if condition == "hail" and has(("lightning", "thunder", "thunderstorm", "tornado")):
         return False
     if phase in PHASE_WORDS:
-        return has(PHASE_WORDS[phase])
+        return has(PHASE_WORDS[phase], LEAD_PHASE)
     return not has(NIGHT_WORDS)
 
 
@@ -266,6 +289,9 @@ async def async_search(hass: HomeAssistant, condition: str, phase: str, orientat
     for page in (1, 2, 3):
         params = {"key": key, "q": q, "image_type": "photo", "orientation": orient, "safesearch": "true",
                   "per_page": "100", "min_width": "1280", "page": str(page)}
+        # ab 2.4.4b1: Natur-Kategorie (ohne Stadt) – weniger Deko, Produkte und Menschen
+        if motif != "city":
+            params["category"] = "nature"
         try:
             async with session.get(API, params=params, timeout=15, headers={"User-Agent": "HA-Panel"}) as resp:
                 if resp.status == 429:

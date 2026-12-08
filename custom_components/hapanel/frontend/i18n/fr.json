@@ -160,7 +160,7 @@
   "kein Schoner": "sans veille",
   "bleibt an": "reste allumé",
   "aus nach {0}": "extinction après {0}",
-  "Uhr und Infos": "Horloge et informations",
+  "Uhr und Infos": "Horloge et infos",
   "Fotos mit Uhr": "Photos avec horloge",
   "Dashboard-Seite": "Vue du tableau de bord",
   "Soll {0} °C": "Consigne {0} °C",
@@ -552,7 +552,6 @@
   "Eigene": "Personnelles",
   "Wetter-Entität fehlt: oben unter Wetter › Bearbeiten wählen.": "Entité météo manquante : choisissez-la plus haut sous Météo › Modifier.",
   "Bewegtes Wetter": "Météo animée",
-  "Regen, Schnee, Blitze, Nebel und Sterne über dem Foto": "Pluie, neige, éclairs, brouillard et étoiles sur la photo",
   "Fotos von Pixabay zu einem Thema, unabhängig vom Wetter. Menschen, Tiere und Montagen werden aussortiert.": "Photos Pixabay sur un thème, indépendamment de la météo. Les personnes, les animaux et les montages sont écartés.",
   "Natur": "Nature",
   "Berge": "Montagnes",
@@ -792,5 +791,12 @@
   "Updates, Anwesenheit, Diagnose, Fernwartung, Deinstallieren": "Mises à jour, présence, diagnostic, maintenance à distance, désinstallation",
   "Aufgang": "Lever",
   "Untergang": "Coucher",
-  "Hilfe": "Aide"
+  "Hilfe": "Aide",
+  "Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Ausprobieren: Erweitert › Wetter testen.": "La météo animée (source Météo) compose l'image en quatre couches : la photo à l'arrière, la météo en profondeur devant, puis une vitre claire avec gouttes, traînées ou poussière, et l'horloge et les infos au premier plan. La photo est teintée selon la météo. Essayer : Avancé › Tester la météo.",
+  "Das Wetter spielt hinter einer klaren Glasscheibe: Regen, Schnee, Hagel, Blitze, Nebel, Wind, Sonne und Sterne in der Tiefe, Tropfen und Staub auf dem Glas.": "La météo se joue derrière une vitre claire : pluie, neige, grêle, éclairs, brouillard, vent, soleil et étoiles en profondeur, gouttes et poussière sur la vitre.",
+  "Foto": "Photo",
+  "Wetter in der Tiefe": "Météo en profondeur",
+  "Glasscheibe": "Vitre",
+  "von hinten nach vorn": "de l'arrière vers l'avant",
+  "Ebenen": "Couches"
 }

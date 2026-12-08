@@ -21,7 +21,7 @@ from homeassistant.components.repairs import RepairsFlow
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.helpers import issue_registry as ir
 
-from .checker import dashboard_title, dashboard_urls
+from .checker import builtin_panels, dashboard_title, dashboard_urls
 from .const import DOMAIN
 from .i18n import text
 
@@ -89,7 +89,7 @@ class StandaloneSteps:
         # ab 1.4.0: Übersicht (automatisches Dashboard, von der Integration berechnet)
         names["home"] = text(self.hass.config.language, "dash_overview")
         choices["home"] = f"{names['home']} (home)"
-        for url in dashboard_urls(self.hass):
+        for url in [*builtin_panels(self.hass), *dashboard_urls(self.hass)]:
             names[url] = dashboard_title(self.hass, url)
             choices[url] = f"{names[url]} ({url})"
         if not choices:

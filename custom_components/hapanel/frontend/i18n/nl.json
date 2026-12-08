@@ -160,7 +160,7 @@
   "kein Schoner": "geen schermbeveiliging",
   "bleibt an": "blijft aan",
   "aus nach {0}": "uit na {0}",
-  "Uhr und Infos": "Klok en informatie",
+  "Uhr und Infos": "Klok en info",
   "Fotos mit Uhr": "Foto's met klok",
   "Dashboard-Seite": "Dashboardweergave",
   "Soll {0} °C": "Doel {0} °C",
@@ -552,7 +552,6 @@
   "Eigene": "Eigen",
   "Wetter-Entität fehlt: oben unter Wetter › Bearbeiten wählen.": "Weerentiteit ontbreekt: kies er hierboven een onder Weer › Bewerken.",
   "Bewegtes Wetter": "Bewegend weer",
-  "Regen, Schnee, Blitze, Nebel und Sterne über dem Foto": "Regen, sneeuw, bliksem, mist en sterren over de foto",
   "Fotos von Pixabay zu einem Thema, unabhängig vom Wetter. Menschen, Tiere und Montagen werden aussortiert.": "Pixabay-foto's over een thema, los van het weer. Mensen, dieren en montages worden eruit gefilterd.",
   "Natur": "Natuur",
   "Berge": "Bergen",
@@ -792,5 +791,12 @@
   "Updates, Anwesenheit, Diagnose, Fernwartung, Deinstallieren": "Updates, aanwezigheid, diagnose, beheer op afstand, verwijderen",
   "Aufgang": "Opkomst",
   "Untergang": "Ondergang",
-  "Hilfe": "Hulp"
+  "Hilfe": "Hulp",
+  "Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Ausprobieren: Erweitert › Wetter testen.": "Bewegend weer (bron Weer) bouwt het beeld in vier lagen: achteraan de foto, daarvoor het weer in de diepte, dan een heldere glasplaat met druppels, strepen of stof, vooraan klok en info. De foto krijgt een tint passend bij het weer. Uitproberen: Geavanceerd › Weer testen.",
+  "Das Wetter spielt hinter einer klaren Glasscheibe: Regen, Schnee, Hagel, Blitze, Nebel, Wind, Sonne und Sterne in der Tiefe, Tropfen und Staub auf dem Glas.": "Het weer speelt zich af achter een heldere glasplaat: regen, sneeuw, hagel, bliksem, mist, wind, zon en sterren in de diepte, druppels en stof op het glas.",
+  "Foto": "Foto",
+  "Wetter in der Tiefe": "Weer in de diepte",
+  "Glasscheibe": "Glasplaat",
+  "von hinten nach vorn": "van achter naar voor",
+  "Ebenen": "Lagen"
 }

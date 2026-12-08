@@ -10,7 +10,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .checker import dashboard_title, dashboard_urls
+from .checker import builtin_panels, dashboard_title, dashboard_urls
 from .const import DOMAIN, SIGNAL_DEVICE_UPDATE
 from .dist import CHANNELS
 from .devices import DeviceError
@@ -109,6 +109,10 @@ class DashboardSelect(DisplayEntity, SelectEntity):
 
         if app_version_key(self.dev.get("app_version")) >= app_version_key("2.35b1") or self.dev.get("target") == "home":
             out[text(self.hass.config.language, "dash_overview")] = "home"
+        # from 2.4.3b3: HA's built-in dashboards (Energy, Lights …); the app resolves them since 2.35b4
+        for url in builtin_panels(self.hass):
+            if app_version_key(self.dev.get("app_version")) >= app_version_key("2.35b4") or self.dev.get("target") == url:
+                out[dashboard_title(self.hass, url)] = url
         for url in dashboard_urls(self.hass):
             items.append((dashboard_title(self.hass, url), url))
         titles = [t for t, _ in items]

@@ -685,7 +685,14 @@ class Analyzer:
         spec = self.caps["dashboard"]
         if self.config.get("strategy"):
             root.add(UNSUPPORTED, M("strategy"))
-        self._keys(root, self.config, [], spec["keys"] + ["strategy"], spec.get("superfluous", []), what=M("what_dashboard"))
+        # from 2.4.3b3 (HA-Panel#15): a view's YAML at the top level (no "views") – HA itself shows an empty dashboard
+        view_keys = [k for k in ("type", "cards", "sections", "badges", "max_columns") if k in self.config]
+        if view_keys and not self.config.get("views") and not self.config.get("strategy"):
+            root.add(UNSUPPORTED, M("view_at_root"))
+            known = spec["keys"] + ["strategy"] + [k for k in self.config if k not in spec["keys"]]
+        else:
+            known = spec["keys"] + ["strategy"]
+        self._keys(root, self.config, [], known, spec.get("superfluous", []), what=M("what_dashboard"))
         for i, view in enumerate(self.views):
             if isinstance(view, dict):
                 root.children.append(self.view(view, i))

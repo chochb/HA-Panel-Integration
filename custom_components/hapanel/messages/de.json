@@ -86,5 +86,11 @@
   "energy_setup_title": "Energie nicht eingerichtet",
   "energy_setup_text": "Richte das Energie-Dashboard in Home Assistant unter Einstellungen › Dashboards › Energie ein.",
   "dash_default": "Standard-Dashboard",
-  "dash_overview": "Übersicht"
+  "dash_overview": "Übersicht",
+  "dash_energy": "Energie",
+  "dash_light": "Lichter",
+  "dash_climate": "Klima",
+  "dash_security": "Sicherheit",
+  "dash_maintenance": "Wartung",
+  "view_at_root": "Keine Ansichten: Die Konfiguration sieht aus wie eine einzelne Ansicht (type/cards/sections ganz oben). Home Assistant zeigt sie ebenfalls leer – unter „views:“ einrücken"
 }

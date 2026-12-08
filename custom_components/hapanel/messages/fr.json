@@ -86,5 +86,11 @@
   "energy_setup_title": "Énergie non configurée",
   "energy_setup_text": "Configurez le tableau de bord Énergie dans Home Assistant sous Paramètres › Tableaux de bord › Énergie.",
   "dash_default": "Tableau de bord par défaut",
-  "dash_overview": "Aperçu"
+  "dash_overview": "Aperçu",
+  "dash_energy": "Énergie",
+  "dash_light": "Lumières",
+  "dash_climate": "Climat",
+  "dash_security": "Sécurité",
+  "dash_maintenance": "Maintenance",
+  "view_at_root": "Aucune vue : la configuration ressemble à une seule vue (type/cards/sections au premier niveau). Home Assistant l'affiche vide aussi – la placer sous « views: »"
 }

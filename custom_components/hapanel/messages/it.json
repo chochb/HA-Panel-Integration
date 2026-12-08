@@ -86,5 +86,11 @@
   "energy_setup_title": "Energia non configurata",
   "energy_setup_text": "Configura la dashboard Energia in Home Assistant in Impostazioni › Dashboard › Energia.",
   "dash_default": "Dashboard predefinita",
-  "dash_overview": "Panoramica"
+  "dash_overview": "Panoramica",
+  "dash_energy": "Energia",
+  "dash_light": "Luci",
+  "dash_climate": "Clima",
+  "dash_security": "Sicurezza",
+  "dash_maintenance": "Manutenzione",
+  "view_at_root": "Nessuna vista: la configurazione sembra una singola vista (type/cards/sections al primo livello). Anche Home Assistant la mostra vuota – spostala sotto \"views:\""
 }
