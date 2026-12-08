@@ -1,6 +1,6 @@
 # Presence
 
-*Since app 2.47 / integration 2.4.0 (beta).* Each display can know whether someone is in the room. Its main use:
+*Since app 2.47 / integration 2.4.0.* Each display can know whether someone is in the room. Its main use:
 **show live activities and badges only when someone is there.** Automations simply send live activities to all
 displays; every display decides itself whether to show them.
 

@@ -3,7 +3,7 @@
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/chochb)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/chochb)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-41BDF5?logo=homeassistant)
-![Version](https://img.shields.io/badge/version-2.0-brightgreen)
+![Version](https://img.shields.io/badge/version-2.4-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 **Your Home Assistant dashboard, native on your wall display.**
@@ -167,7 +167,7 @@ Compatibility list: [Automatic dashboards](docs/wiki/Automatic-Dashboards.md).
 
 Mushroom (all cards and chips), Bubble Card (pop-ups, buttons, media, calendar), button-card,
 clock-weather-card (with animated icons), vacuum-card and berlin-transport-card are rebuilt natively.
-In beta (app 2.49b1): hourly-weather, atomic-calendar-revive, week-planner-card and advanced-camera-card/frigate-card
+Since app 2.49: hourly-weather, atomic-calendar-revive, week-planner-card and advanced-camera-card/frigate-card
 (live view only).
 
 **M3 Cards** (since app 2.41): all 65 cards and the badge of [j0sp0r/m3-cards](https://github.com/j0sp0r/m3-cards)
@@ -286,10 +286,10 @@ display is offline.
   badges, the row appears just for it. Tap the badge for the details of the related entity (`entity_id`),
   hold it to show the activity again. On the display: on/off, all views or start page only, position
   centre / left / right.
-- **As badge right away** (beta): per display a new live activity can appear directly as a badge (no bar to
+- **As badge right away**: per display a new live activity can appear directly as a badge (no bar to
   swipe away) and disappear when it ends; `data: badge: true/false` decides per notification. Optionally live
   badges also show **in the screensaver** – tapping one keeps the screensaver or ends it, as set.
-- **Presence** (beta): presence/motion sensors, people or an area tell each display whether someone is there –
+- **Presence**: presence/motion sensors, people or an area tell each display whether someone is there –
   live activities and badges are shown only then (automations simply send to all displays). Optionally the
   screen goes to the screensaver or off when nobody is there. [Wiki › Presence](docs/wiki/Presence.md)
 - With dynamic badges off, a **glow bar** at the top edge reminds you of hidden activities (pulse, glow,
@@ -306,7 +306,7 @@ More: [Wiki › Notifications](docs/wiki/Notifications.md).
 
 ### <img src="docs/images/icons/energy.svg" width="28" align="top" alt=""> Android tablets: battery automation
 
-Tablets on the charger around the clock wear out their battery. The **battery automation** (beta) keeps it
+Tablets on the charger around the clock wear out their battery. The **battery automation** keeps it
 between two limits – charging on at ≤ 20 %, off at ≥ 80 % (adjustable):
 
 - **On the device:** HA Panel stops and starts **Android's own charging** – no extra hardware. Android has no

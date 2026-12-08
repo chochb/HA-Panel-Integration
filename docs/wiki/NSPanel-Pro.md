@@ -28,7 +28,7 @@ Needs **integration 1.1.0b1** and **app 2.32b1** or newer (beta channel, see [Be
      adb connections **without confirmation** – keep the panel on a trusted network.
 2. In Home Assistant: **HA Panel › Configure › Set up display › IP address** of the panel. Pick a dashboard; the
    integration installs the app and makes it the home screen.
-3. Turn on the beta update channel for the display (sidebar › Maintenance › Update channel) so you get fixes quickly.
+3. Optional: the beta update channel (sidebar › Maintenance › Update channel) brings fixes earlier.
 
 ## Proximity
 

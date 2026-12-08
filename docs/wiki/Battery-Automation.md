@@ -1,6 +1,6 @@
 # Battery automation (Android tablets)
 
-*Since app 2.47 / integration 2.4.0 (beta).* Tablets that run around the clock on the charger age their battery
+*Since app 2.47 / integration 2.4.0.* Tablets that run around the clock on the charger age their battery
 fast. The battery automation keeps the battery between two limits: **charging on at ≤ 20 %, off at ≥ 80 %**
 (both adjustable). The card appears for every display that reports a battery (Shelly displays have none).
 

@@ -171,7 +171,7 @@ Kompatibilitätsliste: [Automatische Dashboards](docs/wiki/Automatic-Dashboards.
 
 Mushroom (alle Karten und Chips), Bubble Card (Pop-ups, Schaltflächen, Medien, Kalender), button-card,
 clock-weather-card (mit animierten Symbolen), vacuum-card und berlin-transport-card sind nativ nachgebaut.
-In der Beta (App 2.49b1): hourly-weather, atomic-calendar-revive, week-planner-card und advanced-camera-card/frigate-card
+Seit App 2.49: hourly-weather, atomic-calendar-revive, week-planner-card und advanced-camera-card/frigate-card
 (nur Live-Bild).
 
 **M3 Cards** (ab App 2.41): alle 65 Karten und das Badge von [j0sp0r/m3-cards](https://github.com/j0sp0r/m3-cards)
@@ -295,11 +295,11 @@ werden Mitteilungen gesammelt und nachgeliefert.
   Fortschritt in %. Hat die Ansicht keine Badges, wird die Leiste nur dafür eingeblendet. Tippen zeigt die
   Details der zugehörigen Entität (`entity_id`), Halten holt die Aktivität wieder hervor. Am Display
   einstellbar: an/aus, alle Seiten oder nur Startseite, Einsortierung mittig / links / rechts.
-- **Gleich als Badge** (Beta): je Display erscheint eine neue Live-Aktivität direkt als Badge (keine Leiste zum
+- **Gleich als Badge**: je Display erscheint eine neue Live-Aktivität direkt als Badge (keine Leiste zum
   Wegwischen) und verschwindet mit ihrem Ende; `data: badge: true/false` entscheidet je Mitteilung. Auf Wunsch
   stehen Live-Badges auch **im Bildschirmschoner** – Tippen lässt den Schoner stehen oder beendet ihn, wie
   eingestellt.
-- **Anwesenheit** (Beta): Präsenz-/Bewegungsmelder, Personen oder ein Bereich sagen jedem Display, ob jemand da
+- **Anwesenheit**: Präsenz-/Bewegungsmelder, Personen oder ein Bereich sagen jedem Display, ob jemand da
   ist – nur dann zeigt es Live-Aktivitäten und Badges (Automationen schicken einfach an alle Displays). Optional
   geht der Bildschirm bei Abwesenheit in den Schoner oder aus. [Wiki › Presence](docs/wiki/Presence.md)
 - Sind Dynamic Badges aus, erinnert ein **Leuchtbalken** am oberen Rand an ausgeblendete Aktivitäten
@@ -316,7 +316,7 @@ Mehr: [Wiki › Notifications](docs/wiki/Notifications.md).
 
 ### <img src="docs/images/icons/energy.svg" width="28" align="top" alt=""> Android-Tablets: Akkuautomatik
 
-Tablets, die rund um die Uhr am Netzteil hängen, verschleißen ihren Akku. Die **Akkuautomatik** (Beta) hält ihn
+Tablets, die rund um die Uhr am Netzteil hängen, verschleißen ihren Akku. Die **Akkuautomatik** hält ihn
 zwischen zwei Grenzen – Laden ein bei ≤ 20 %, aus bei ≥ 80 % (einstellbar):
 
 - **Am Gerät:** HA Panel stoppt und startet das **Android-eigene Laden** – ohne Zusatzhardware. Android hat dafür
