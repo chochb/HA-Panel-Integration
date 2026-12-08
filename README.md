@@ -77,10 +77,13 @@ keeps running as a pulsing badge in the badge row:
 
 ![Left: a Bubble Card pop-up with light tiles; right: the more-info dialog of a light](docs/images/screens/popups.jpg)
 
-**Screensaver** – clock, weather photos and moving weather (rain, snow, lightning, stars) that follows the
-real weather and the time of day:
+**Screensaver** – clock, weather photos and **weather behind glass**: rain, snow, hail, lightning, fog, wind, sun and
+stars move between the photo and a clear pane of glass with drops, following the real weather and the time of day
+([all weather conditions](docs/wiki/Screensaver.md#weather-behind-glass)):
 
-![Screensaver: digital clock, weather photo with analog clock, snow animation, thunderstorm with rain and lightning](docs/images/screens/screensaver.jpg)
+![Screensaver animation: rain behind glass, drops on the pane refract the photo](docs/images/weather/rainy.webp)
+
+![Overview of all weather conditions](docs/images/weather/overview.jpg)
 
 **Settings on the display** – swipe right from the first view; works even without HA:
 

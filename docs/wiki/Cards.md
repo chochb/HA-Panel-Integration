@@ -3,7 +3,7 @@ HA Panel draws **190 card types** natively (Bubble Card counted per `card_type`)
 
 Options not listed here are reported as findings on the HA Panel integration's diagnostics page, so you can see on each display what a dashboard uses that the app does not draw.
 
-Generated from the app source; latest stable app version: **2.49**. Cards marked *(beta)* are only in the beta channel so far.
+Generated from the app source; latest stable app version: **2.51**. Cards marked *(beta)* are only in the beta channel so far.
 
 - **Since:** first app version with a recorded change for this card (older cards: earlier than the change log).
 - **Options:** keys the app reads.
@@ -272,8 +272,8 @@ Generated from the app source; latest stable app version: **2.49**. Cards marked
 ### `history-graph`
 
 - **Since:** app 1.42
-- **Options:** `entities`, `title`, `hours_to_show`, `min_y_axis`, `max_y_axis`, `fit_y_data`, `hide_legend`
-- **Partly:** `logarithmic_scale` – Shown with a linear scale; `split_device_classes` – Charts are split by unit only; `label_position` – Labels always beside the chart
+- **Options:** `entities`, `title`, `hours_to_show`, `min_y_axis`, `max_y_axis`, `fit_y_data`, `hide_legend`, `logarithmic_scale`
+- **Partly:** `split_device_classes` – Charts are split by unit only; `label_position` – Labels always beside the chart
 - **Ignored:** `expand_legend`, `show_names`, `refresh_interval`
 
 ### `home-summary`
@@ -392,8 +392,8 @@ Generated from the app source; latest stable app version: **2.49**. Cards marked
 ### `statistics-graph`
 
 - **Since:** app 1.42
-- **Options:** `entities`, `title`, `days_to_show`, `period`, `chart_type`, `stat_types`, `min_y_axis`, `max_y_axis`, `fit_y_data`, `hide_legend`, `unit`
-- **Partly:** `logarithmic_scale` – Shown with a linear scale; `energy_date_selection` – Ignored: the display has no energy date selection
+- **Options:** `entities`, `title`, `days_to_show`, `period`, `chart_type`, `stat_types`, `min_y_axis`, `max_y_axis`, `fit_y_data`, `hide_legend`, `unit`, `logarithmic_scale`
+- **Partly:** `energy_date_selection` – Ignored: the display has no energy date selection
 - **`period` values:** `5minute`, `hour`, `day`, `week`, `month`
 - **`chart_type` values:** `line`, `bar`
 - **Ignored:** `expand_legend`, `collection_key`

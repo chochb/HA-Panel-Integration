@@ -79,10 +79,13 @@ weggewischt laufen sie als pulsierendes Badge in der Badge-Leiste weiter:
 
 ![Links: Bubble-Card-Pop-up mit Licht-Kacheln; rechts: Mehr-Info-Dialog einer Lampe](docs/images/screens/popups.jpg)
 
-**Bildschirmschoner** – Uhr, Wetterfotos und bewegtes Wetter (Regen, Schnee, Blitze, Sterne) passend zum echten
-Wetter und zur Tageszeit:
+**Bildschirmschoner** – Uhr, Wetterfotos und **Wetter hinter Glas**: Regen, Schnee, Hagel, Blitze, Nebel, Wind, Sonne
+und Sterne bewegen sich zwischen Foto und einer klaren Glasscheibe mit Tropfen, passend zum echten Wetter und zur
+Tageszeit ([alle Wetterlagen](docs/wiki/Screensaver.md#weather-behind-glass)):
 
-![Schoner: Digitaluhr, Wetterfoto mit Analoguhr, Schnee-Animation, Gewitter mit Regen und Blitz](docs/images/screens/screensaver.jpg)
+![Schoner-Animation: Regen hinter Glas, Tropfen auf der Scheibe brechen das Foto](docs/images/weather/rainy.webp)
+
+![Übersicht aller Wetterlagen](docs/images/weather/overview.jpg)
 
 **Einstellungen am Display** – vom ersten Reiter nach rechts wischen; geht auch ohne HA:
 
