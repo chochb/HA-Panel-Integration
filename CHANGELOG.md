@@ -2,6 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.3b3 (beta)
+
+- Automatic dashboards: nothing is downloaded or installed at runtime any more. On Home Assistant OS / container
+  (musl) the strategies now run in QuickJS (`quickjs-ng`, a regular requirement with musl wheels) instead of a
+  mini-racer build fetched from PyPI plus `libatomic` copied into the container. V8 (`mini-racer`) is still used where
+  it loads (glibc). Same results, the first computation takes a little longer; the old `/config/.hapanel_engine`
+  folder is removed. (HACS review)
+- All modules are imported with the package (in the executor), none on the event loop any more. (HACS review)
+
 ## 2.4.3b2 (beta)
 
 - Sonoff NSPanel Pro: HA Panel gets Android's "lock screen" right (device admin with only the force-lock policy) via adb,

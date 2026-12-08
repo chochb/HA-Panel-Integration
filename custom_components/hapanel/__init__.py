@@ -21,7 +21,13 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.typing import ConfigType
 
-from . import icons, websocket_api
+# Every module that is otherwise imported on demand is imported here: the package import runs in the executor,
+# an import inside an async function would run on the event loop (config_api reads manifest.json at import).
+from . import (  # noqa: F401 - preloaded
+    adb, analyzer, approval, assist_satellite, battery, config_api, daynight, dictate, display_config, dist, gestures,
+    icons, installer, layout, login, migrate, notifications, onboard, pixabay, presence, saver, setup_flow, strategy,
+    stylecheck, switchover, thermo_watch, thermostat, websocket_api,
+)
 from .checker import get_checker
 from . import providers as providers_mod
 from .const import DOMAIN, PLATFORMS, SIGNAL_DEVICE_UPDATE, SIGNAL_PROVIDERS
@@ -35,8 +41,6 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """WS-Befehle und Aktionen einmalig registrieren."""
     websocket_api.async_register(hass)
-    from . import config_api
-
     config_api.async_register(hass)
 
     async def _install(call: ServiceCall) -> ServiceResponse:
@@ -45,8 +49,6 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             user = await hass.auth.async_get_user(call.context.user_id)
             if user is None or not user.is_admin:
                 raise Unauthorized(context=call.context)
-        from . import installer
-
         return await installer.async_install(hass, call.data["host"], call.data.get("dashboard"), call.data.get("update_only", False),
                                              title=call.data.get("name"))
 
@@ -56,8 +58,6 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             user = await hass.auth.async_get_user(call.context.user_id)
             if user is None or not user.is_admin:
                 raise Unauthorized(context=call.context)
-        from . import dist
-
         entries = hass.config_entries.async_entries(DOMAIN)
         source = dist.apk_source(entries[0].options) if entries else None
         if not source:

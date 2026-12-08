@@ -145,7 +145,7 @@ Entitäten zurück. adb dient nur zum Installieren und Aktualisieren und ist son
 
 Die **Übersicht** von Home Assistant, Bereiche, Karte und Community-Dashboards wie **simon42** oder **Grafit** bestehen
 nur aus einer Strategie, die die Ansichten erst beim Öffnen erzeugt. Ab Integration 2.0 führt die Integration den
-Original-Code der Strategie selbst aus (eingebettetes V8, ohne Browser) und schickt die fertigen Ansichten ans Display;
+Original-Code der Strategie selbst aus (eingebettete JavaScript-Engine, ohne Browser) und schickt die fertigen Ansichten ans Display;
 bei Änderungen an Geräten, Bereichen oder Dashboards wird im Hintergrund neu berechnet, gesendet wird nur bei echten
 Änderungen.
 
@@ -158,7 +158,8 @@ bei Änderungen an Geräten, Bereichen oder Dashboards wird im Hintergrund neu b
 - **Schnelle Unterseiten:** In jeder Unterseite geht Wischen nach rechts zurück. Verlinkte Unterseiten baut das
   Display im Leerlauf vor, sie öffnen sofort; wie viele, ist je Display einstellbar (*Dashboard › Erweitert ›
   Vorgeladene Seiten*, automatisch oder 0–16; bei knappem App-Speicher hört die App früher auf).
-- Läuft auch unter Home Assistant OS (die Integration lädt beim ersten Mal eine passende V8-Engine).
+- Läuft auch unter Home Assistant OS (dort mit QuickJS, sonst V8; beide installiert Home Assistant aus den
+  Abhängigkeiten, zur Laufzeit wird nichts nachgeladen).
 
 Kompatibilitätsliste: [Automatische Dashboards](docs/wiki/Automatic-Dashboards.md).
 

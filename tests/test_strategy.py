@@ -1,9 +1,9 @@
-"""Automatic dashboards: strategies run in embedded V8 against a real HA (strategy/)."""
+"""Automatic dashboards: strategies run in the embedded JavaScript engine against a real HA (strategy/)."""
 
 import pytest
 
 pytest.importorskip("pytest_homeassistant_custom_component")
-pytest.importorskip("py_mini_racer")
+pytest.importorskip("quickjs")
 pytest.importorskip("hass_frontend")
 
 from homeassistant import config_entries  # noqa: E402

@@ -142,7 +142,7 @@ only to install and update the app and is switched off the rest of the time.
 
 The Home Assistant **Overview**, Areas, Map and community dashboards such as **simon42** or **Grafit** consist only of
 a strategy that builds the views when the dashboard opens. From integration 2.0 the integration runs the strategy's
-original code itself (embedded V8, no browser) and sends the finished views to the display; it computes them again in
+original code itself (embedded JavaScript engine, no browser) and sends the finished views to the display; it computes them again in
 the background when devices, areas or dashboards change, and only pushes real changes.
 
 - **Overview** can be chosen as the dashboard of a display. Its area tiles open the area pages, the summary tiles
@@ -154,7 +154,8 @@ the background when devices, areas or dashboards change, and only pushes real ch
 - **Fast sub pages:** swipe right in any sub page to go back. Sub pages the current view links to are built ahead
   while the display is idle and open instantly; how many is set per display (*Dashboard › Advanced › Preloaded
   pages*, automatic or 0–16; the app stops early when its memory gets tight).
-- Runs on Home Assistant OS too (the integration fetches a matching V8 engine on first use).
+- Runs on Home Assistant OS too (QuickJS engine there, V8 where it loads; both installed by Home Assistant from the
+  requirements, nothing is downloaded at runtime).
 
 Compatibility list: [Automatic dashboards](docs/wiki/Automatic-Dashboards.md).
 
