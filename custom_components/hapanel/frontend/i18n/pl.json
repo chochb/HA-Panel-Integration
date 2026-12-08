@@ -658,6 +658,7 @@
   "Android-Startbildschirm wie vor HA Panel, danach startet die HA Companion App (falls installiert); adb bleibt an, damit HA Panel zurückschalten kann": "Ekran główny Androida jak przed HA Panel, potem uruchamia się aplikacja HA Companion (jeśli zainstalowana); adb pozostaje włączone, aby HA Panel mógł przełączyć z powrotem",
   "{0} als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann": "{0} jako ekran główny; adb pozostaje włączone, aby HA Panel mógł przełączyć z powrotem",
   "Automatisches Dashboard: Karten, die HA Panel nur teilweise zeichnet. Keine Reparatur, Liste unter System › Diagnose": "Pulpit automatyczny: karty, które HA Panel rysuje tylko częściowo. Bez naprawy, lista w System › Diagnostyka",
+  "Diese Karten zeichnet HA Panel nur teilweise oder gar nicht. Beheben oder ignorieren unter Einstellungen › Reparaturen:": "HA Panel rysuje te karty tylko częściowo lub wcale. Napraw lub zignoruj w Ustawienia › Naprawy:",
   "Automatisches Dashboard: keine Reparatur, weil es sich nicht bearbeiten lässt. Diese Karten zeichnet HA Panel nur teilweise:": "Pulpit automatyczny: bez naprawy, bo nie można go edytować. Te karty HA Panel rysuje tylko częściowo:",
   "Live-Aktivitäten erscheinen gleich {0} in der Badge-Leiste, {1}{2}.": "Aktywności na żywo pojawiają się od razu {0} w pasku odznak, {1}{2}.",
   "Anwesenheit": "Obecność",

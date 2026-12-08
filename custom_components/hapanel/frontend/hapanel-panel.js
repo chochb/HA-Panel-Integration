@@ -1647,11 +1647,14 @@ class HaPanelPanel extends HTMLElement {
     return card;
   }
 
-  // ab 2.2.3b3: Befunde automatischer Dashboards (keine Reparatur, weil nicht bearbeitbar) hier als Liste
+  // ab 2.2.3b3: Befunde automatischer Dashboards (keine Reparatur, weil nicht bearbeitbar) hier als Liste, ab 2.4.2b3 für alle
   _autoFindings(d) {
     const a = d.settings?.problems?.attributes;
-    if (!a?.auto) return null;
-    const box = this._el("div", { class: "muted" }, this._t("Automatisches Dashboard: keine Reparatur, weil es sich nicht bearbeiten lässt. Diese Karten zeichnet HA Panel nur teilweise:"));
+    if (!a?.befunde) return null;
+    // ab 2.4.2b3: Liste für jedes Dashboard (#15); bei bearbeitbaren zusätzlich der Weg zu den Reparaturen
+    const box = this._el("div", { class: "muted" }, a.auto
+      ? this._t("Automatisches Dashboard: keine Reparatur, weil es sich nicht bearbeiten lässt. Diese Karten zeichnet HA Panel nur teilweise:")
+      : this._t("Diese Karten zeichnet HA Panel nur teilweise oder gar nicht. Beheben oder ignorieren unter Einstellungen › Reparaturen:"));
     if (a.befunde) box.append(this._el("pre", { style: "white-space: pre-wrap; font: inherit; margin: 6px 0 0;" }, a.befunde));
     return box;
   }

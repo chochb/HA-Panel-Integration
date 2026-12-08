@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.2b3 (beta)
+
+- Sidebar › System › Diagnostics: the findings are now listed for every dashboard, not only for automatic ones
+  ([#15](https://github.com/chochb/HA-Panel/issues/15)). Editable dashboards still get the repair with the fix; the
+  list is kept out of the recorder.
+
 ## 2.4.2b2 (beta)
 
 - Sidebar: card help hangs on the whole card title. Hovering the title shows the tooltip, tapping it opens the help

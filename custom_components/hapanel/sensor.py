@@ -97,6 +97,8 @@ class Stat(DisplayEntity, SensorEntity):
 class Problems(DisplayEntity, SensorEntity):
     _attr_icon = "mdi:alert-circle-check-outline"
     _attr_state_class = SensorStateClass.MEASUREMENT
+    # ab 2.4.2b3: Befundliste kann lang werden – nicht in den Recorder
+    _unrecorded_attributes = frozenset({"befunde"})
 
     def __init__(self, hub, dev_id: str) -> None:
         super().__init__(hub, dev_id, "problems")
@@ -135,10 +137,11 @@ class Problems(DisplayEntity, SensorEntity):
             "geprueft_gegen": a.get("app_version"),
             "geprueft": r.get("checked"),
             "fehler": r.get("error"),
-            # ab 2.2.3b3: automatic dashboards get no repair (not editable) → findings listed here for the sidebar
+            # ab 2.2.3b3: automatic dashboards get no repair (not editable) → findings listed here for the sidebar;
+            # ab 2.4.2b3 for every dashboard, so the sidebar shows the list too (#15), not only the count
             "auto": bool(r.get("auto")),
             "befunde": findings_markdown(self._open(), self.hass.config.language, r.get("config"))
-            if r.get("auto") and self._open() else None,
+            if self._open() else None,
         }
 
 
