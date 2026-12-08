@@ -2,6 +2,21 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.1 (2026-12-08)
+
+Stable release of 2.4.1b1–2.4.1b6 (goes with app 2.48):
+
+- The default dashboard (`/lovelace`) can be chosen as a display's dashboard. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Sidebar help: new help dialogs with graphics (own "Help" button) for presence, battery automation, card style,
+  gestures and buttons, photos and remote maintenance; info tooltips on every hardware row; adb instructions per device
+  type in "Set up display". All in 7 languages.
+- Displays without a relay (NSPanel Pro Gen1, tablets): the thermostat card says so instead of offering a switch.
+- Switch to the original interface (eWeLink, tablet launcher): HA Panel no longer comes back on its own.
+- Sonoff NSPanel Pro: installing or updating the app turns Android's own screen sleep off; after every boot eWeLink is
+  brought to the front once so Zigbee/Matter start. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Sonoff NSPanel Pro 86 Gen2 (**experimental**, not yet confirmed on real hardware): both relays as switches, switched
+  as root via adb; they can be turned off per display under *Features*. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+
 ## 2.4.1b6 (beta)
 
 - The default dashboard (`/lovelace`) can now be chosen as a display's dashboard (select, setup, findings). Until now
