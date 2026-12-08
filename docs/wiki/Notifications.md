@@ -104,7 +104,7 @@ Settings on the display (settings page › *Notifications*):
 | Position | centre (default) / left of the first badge / right of the last badge |
 
 Per display in Home Assistant (sidebar *HA Panel* › display › *Functions* › **Live badges**, *since app 2.47 /
-integration 2.4.0, beta*):
+integration 2.4.0*):
 
 | Setting | Options |
 |---|---|
