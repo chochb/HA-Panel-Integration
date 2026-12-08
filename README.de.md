@@ -47,7 +47,8 @@ Die App selbst ist eine normale Android-App und läuft **auch auf Android-Tablet
 | Shelly Wall Display **XL** | ✅ getestet, täglich im Einsatz | 11 | Relais, Licht- und Näherungssensor |
 | Shelly Wall Display **X1** | 🟡 erste Nutzer-Rückmeldung ([#15](https://github.com/chochb/HA-Panel-Integration/issues/15)), läuft | – | voraussichtlich wie X2 |
 | Shelly Wall Display **X1i** | ✅ Nutzer-Rückmeldung ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)) | 11 | Relais, Licht- und Näherungssensor (nur Touch, keine Tasten) |
-| Sonoff **NSPanel Pro** 86 und 120 (Gen1), 86 Gen2 (Relais experimentell) | 🧪 experimentell – [Tester gesucht](https://github.com/chochb/HA-Panel/issues/15) | 8.1 / 11 | Licht- und Näherungssensor (Gen1 hat keine Relais) ([Details](docs/wiki/NSPanel-Pro.md)) |
+| Sonoff **NSPanel Pro** 86 und 120 (Gen1) | 🟡 Nutzerberichte ([#15](https://github.com/chochb/HA-Panel/issues/15)), läuft | 8.1 | Licht- und Näherungssensor, keine Relais; Android-Bildschirmruhe beim Einrichten aus, sofort aus per Touch (Beta) ([Details](docs/wiki/NSPanel-Pro.md)) |
+| Sonoff **NSPanel Pro** 86 **Gen2** | 🧪 experimentell – erster Nutzerbericht ([#15](https://github.com/chochb/HA-Panel/issues/15)) | 11 | 2 Relais (unter *Funktionen* abwählbar), Licht- und Näherungssensor; eWeLink bleibt nutzbar ([Details](docs/wiki/NSPanel-Pro.md)) |
 | Android-Tablets, z. B. **Teclast T65** | ✅ laut Nutzern funktionsfähig | ab 7.0 | Akkustand und Lade-Sensor (nur bei Geräten mit Akku), [Akkuautomatik](#-android-tablets-akkuautomatik); Kamera als Bewegungsmelder (experimentell, opt-in) |
 | Weitere Android-Wandpanels | 🟡 sollte laufen – bitte melden | ab 7.0 | – |
 

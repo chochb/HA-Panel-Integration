@@ -1,15 +1,20 @@
-# Sonoff NSPanel Pro (experimental)
+# Sonoff NSPanel Pro
 
-> **Beta, not yet tested on a real unit.** The device profile is built from public reports of other projects.
-> If you own an NSPanel Pro, please test it and send a hardware report – see [Call for testers](https://github.com/chochb/HA-Panel/issues/15).
+> **Gen1 (86/120): runs, based on user reports. Gen2: experimental.** Testers use HA Panel on real units – feedback
+> and hardware reports are welcome in [#15](https://github.com/chochb/HA-Panel/issues/15).
 
 ## What is supported
 
 | Model | Status |
 |---|---|
-| NSPanel Pro 86 (Gen1, 480×480, Android 8.1) | experimental profile (app 2.40b1): light sensor, proximity, brightness, screen off/on – no relays (Gen1 has none) |
-| NSPanel Pro 120 (Gen1, 750×1334) | experimental profile (app 2.40b1): like the 86, no relays; hardware report welcome |
-| NSPanel Pro 86 Gen2 (RK3326-S, Android 11, 2 relays) | own profile from app 2.43; 2 relays from app 2.48 / integration 2.4.1 (the integration unlocks them via adb after every start of the panel) |
+| NSPanel Pro 86 (Gen1, 480×480, Android 8.1) | runs (user reports): light sensor, proximity, brightness, screen off/on – no relays (Gen1 has none) |
+| NSPanel Pro 120 (Gen1, 750×1334) | runs (user reports): like the 86; instant screen off by touch from app 2.50b2 / integration 2.4.3b2 (beta) |
+| NSPanel Pro 86 Gen2 (RK3326-S, Android 11, 2 relays) | experimental, first user report: own profile from app 2.43; 2 relays from app 2.48 / integration 2.4.1 (switched via adb; can be turned off under *Features* if eWeLink/MQTT should keep them) |
+
+**What the integration sets up on the panel (via adb):** Android's own screen sleep off (from integration 2.4.1 –
+a Gen1 cannot wake by touch once Android has turned the screen off), and from 2.4.3b2 the "lock screen" right
+(device admin, only *force-lock*) so HA Panel can switch the screen off at once. Uninstalling through the integration
+gives that right back first; by hand: *Android settings › Security › Device admin apps*.
 
 Needs **integration 1.1.0b1** and **app 2.32b1** or newer (beta channel, see [Beta channel](Beta-Channel.md)).
 
