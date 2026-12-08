@@ -1941,3 +1941,32 @@ async def test_default_dashboard_selectable(hass: HomeAssistant, monkeypatch) ->
     assert await checker_mod.async_load_dashboard(hass, "lovelace") == {"strategy": {"type": "home"}}
     assert await checker_mod.async_load_dashboard(hass, "db-kueche") == {"views": [{"title": "Start"}]}
     assert await checker_mod.async_load_dashboard(hass, "db-x") is None
+
+
+async def test_sleep_via_adb(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 2.4.3b1 (HA-Panel#15): App meldet sleep_adb → einmal KEYCODE_SLEEP per adb, nur wenn adb an ist."""
+    from unittest.mock import AsyncMock, patch
+
+    from custom_components.hapanel.devices import DeviceHub as Hub, get_hub
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "2.50b1"})
+    assert (await device.receive_json())["success"]
+    hub = get_hub(hass)
+    st = {"available": True, "enabled": True, "on": False, "brightness": 180, "sleep_adb": True}
+    with patch.object(Hub, "_async_adb_cmd", AsyncMock()) as cmd:
+        hub.adb["az"] = {"enabled": False, "control": True}
+        await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "az", "screen": st})
+        assert (await device.receive_json())["success"]
+        await hass.async_block_till_done()
+        assert cmd.await_count == 0  # adb aus: nur Androids Timeout
+        hub.screen["az"] = {}
+        hub.adb["az"] = {"enabled": True, "control": True}
+        await device.send_json({"id": 3, "type": "hapanel/device/state", "device_id": "az", "screen": st})
+        assert (await device.receive_json())["success"]
+        await device.send_json({"id": 4, "type": "hapanel/device/state", "device_id": "az", "screen": st})
+        assert (await device.receive_json())["success"]
+        await hass.async_block_till_done()
+        assert cmd.await_count == 1
+        assert cmd.await_args.args[1] == "input keyevent 223"

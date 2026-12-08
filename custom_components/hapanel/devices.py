@@ -870,6 +870,13 @@ class DeviceHub:
         """Display neu starten (per adb; schaltet adb über die App bei Bedarf kurz ein)."""
         await self._async_adb_cmd(dev_id, "reboot", wait=False)
 
+    async def _async_sleep_adb(self, dev_id: str) -> None:
+        """ab 2.4.3b1: display off right away via adb (KEYCODE_SLEEP) when the app may not call goToSleep."""
+        try:
+            await self._async_adb_cmd(dev_id, "input keyevent 223")
+        except Exception as err:  # noqa: BLE001 – falls back to Android's timeout
+            _LOGGER.debug("Sleep via adb for %s failed: %s", dev_id, err)
+
     async def _async_adb_cmd(self, dev_id: str, cmd: str, wait: bool = True) -> None:
         from . import adb as adb_mod  # noqa: PLC0415
         from .installer import adb_open  # noqa: PLC0415
@@ -1021,6 +1028,11 @@ class DeviceHub:
             if stats is not None:
                 self.stats[dev_id] = stats
             if screen is not None:
+                # ab 2.4.3b1 (HA-Panel#15): App could not put the display to sleep itself (no goToSleep) – Android's
+                # timeout counts at least 10 s from the last touch, so "off" by touch stayed black with backlight on
+                if screen.get("sleep_adb") and not (self.screen.get(dev_id) or {}).get("sleep_adb") \
+                        and (self.adb.get(dev_id) or {}).get("enabled"):
+                    self.hass.async_create_task(self._async_sleep_adb(dev_id))
                 self.screen[dev_id] = screen
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         for key, value in state.items():
