@@ -7,7 +7,8 @@ community dashboards such as simon42 or Grafit.
 From integration **2.0** and app **2.35**, HA Panel shows these dashboards too, without a browser:
 
 - The integration runs the dashboard's **own strategy code** in an embedded JavaScript engine
-  ([mini-racer](https://pypi.org/project/mini-racer/), V8) with the rights of the display's HA user, and sends the
+  ([QuickJS](https://pypi.org/project/quickjs-ng/), or V8 via [mini-racer](https://pypi.org/project/mini-racer/) where
+  it loads) with the rights of the display's HA user, and sends the
   finished views to the panel. Nothing is rebuilt or guessed: the result is the same as in your browser.
 - The result is kept. After changes to devices, areas, floors, labels, entities or dashboards (and every 15 minutes)
   it is computed again in the background; a panel only reloads when the result really changed. Opening the dashboard
@@ -49,6 +50,7 @@ Please [report](https://github.com/chochb/HA-Panel-Integration/issues/new) strat
 ## Requirements
 
 - Integration 2.0 or newer, app 2.35 or newer.
-- The `mini-racer` package is installed by Home Assistant automatically (x86-64 and ARM64). On Home Assistant OS
-  (musl) the integration downloads a matching build once on first use (from PyPI, plus `libatomic` from the
-  Alpine repository) into `/config/.hapanel_engine`; this needs internet access once. First computation of a large dashboard takes about 1–2 seconds, later ones come from the cache.
+- The engines (`quickjs-ng`, `mini-racer`) are requirements of the integration; Home Assistant installs them
+  (x86-64 and ARM64). Nothing is downloaded at runtime. On Home Assistant OS / container (musl) QuickJS runs, V8 only
+  loads on glibc systems. First computation of a large dashboard takes a few seconds with QuickJS, later ones come
+  from the cache.

@@ -2,6 +2,32 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.3b3 (beta)
+
+- Automatic dashboards: nothing is downloaded or installed at runtime any more. On Home Assistant OS / container
+  (musl) the strategies now run in QuickJS (`quickjs-ng`, a regular requirement with musl wheels) instead of a
+  mini-racer build fetched from PyPI plus `libatomic` copied into the container. V8 (`mini-racer`) is still used where
+  it loads (glibc). Same results, the first computation takes a little longer; the old `/config/.hapanel_engine`
+  folder is removed. (HACS review)
+- All modules are imported with the package (in the executor), none on the event loop any more. (HACS review)
+
+## 2.4.3b2 (beta)
+
+- Sonoff NSPanel Pro: HA Panel gets Android's "lock screen" right (device admin with only the force-lock policy) via adb,
+  so app 2.50b2 can turn the screen off instantly by touch. Before uninstalling, the app gives the right up again
+  (an active device admin would block the uninstall). Applied with the next app install/update on the panel.
+  ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+
+## 2.4.3b1 (beta)
+
+- Displays without permission to sleep (e.g. Sonoff NSPanel Pro 120): when the screen is turned off by touch, the
+  integration puts it to sleep right away via adb (if adb is on). Before, the picture stayed black with the backlight
+  on until Android's own timeout (at least 10 s after the last touch). Goes with app 2.50b1. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Energy dashboard without any energy source: a hint card ("Energy not set up") instead of an error; Home Assistant
+  shows its setup page there.
+- Saving the energy settings recomputes the energy dashboard on the displays right away (before: only with the next
+  periodic refresh).
+
 ## 2.4.2 (2026-12-08)
 
 Stable release of 2.4.2b1–2.4.2b3 (goes with app 2.49):
