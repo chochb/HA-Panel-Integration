@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.2b2 (beta)
+
+- Sidebar: card help hangs on the whole card title. Hovering the title shows the tooltip, tapping it opens the help
+  dialog (the "Help" chip stays as a hint).
+
 ## 2.4.2b1 (beta)
 
 - Automatic dashboards: the placeholder card `starting` (Home Assistant was still starting when the dashboard was

@@ -267,6 +267,7 @@ const css = `
   .checks label { display: flex; align-items: center; gap: 10px; padding: 8px 4px; cursor: pointer; }
   .checks label input { width: 18px; height: 18px; margin: 0; } .checks label.allrow { border-bottom: 1px solid var(--divider-color); }
   .nohelp .ico.info, .nohelp .effect { display: none; }
+  .nohelp .card-header .ct:not(:has(.more)) { pointer-events: none; cursor: auto; }
   .wrap:not(.ents) .eye { display: none; }
   .fold { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-height: 40px; }
   .fold h3 { margin: 0; flex: 1; }
@@ -380,6 +381,10 @@ const css = `
   .ico:hover, .ico:focus-visible { color: var(--primary-color); }
   .ico.lock { color: var(--warning-color, #ffa600); }
   .card-header .ico { vertical-align: middle; margin-left: 6px; }
+  .card-header .ct { cursor: help; outline: none; border-radius: 6px; }
+  .card-header .ct:has(.more) { cursor: pointer; }
+  .card-header .ct:hover .ico, .card-header .ct:focus-visible .ico { color: var(--primary-color); }
+  .card-header .ct:focus-visible { box-shadow: 0 0 0 2px var(--primary-color); }
   .ico.more { color: var(--primary-color); cursor: pointer; --mdc-icon-size: 18px; }
   .ico.more.chip { width: auto; height: 22px; border-radius: 11px; padding: 0 8px 0 6px; gap: 4px; font-size: 12px; font-weight: 500;
                    border: 1px solid var(--primary-color); --mdc-icon-size: 14px; }
@@ -649,7 +654,10 @@ class HaPanelPanel extends HTMLElement {
     const rich = this._labels.HELP_CARDS.has(title) ? () => this._openModal({ title, wide: true, body: () => this._cardHelp(title, this._dev) || [] }) : null;
     const menu = this._labels.CARD_MENU[title] && this._dev ? this._el("button", { class: "kmenu", title: this._t("Kartenmenü"), "aria-label": this._t("Kartenmenü"),
       onclick: (ev) => { ev.stopPropagation(); this._cardMenu(title); } }, "⋮") : null;
-    card.append(this._el("div", { class: `card-header${menu ? " head-sw" : ""}` }, title, help || rich ? this._info(`card:${title}`, help || title, rich) : null,
+    // ab 2.4.2b2: Tooltip/Hilfe hängt an der ganzen Überschrift (Titel + Symbol), nicht nur am Symbol
+    const ht = help || rich ? this._el("span", { class: "ct", tabindex: "0" }, title) : title;
+    if (ht !== title) this._info(`card:${title}`, help || title, rich, ht);
+    card.append(this._el("div", { class: `card-header${menu ? " head-sw" : ""}` }, ht,
       menu ? this._el("span", { style: "flex:1" }) : null, menu));
     if (sub) card.append(this._el("div", { class: "card-sub" }, sub));
     const content = this._el("div", { class: "card-content" }, ...kids);
@@ -705,9 +713,12 @@ class HaPanelPanel extends HTMLElement {
     return e;
   }
 
-  _info(id, content, onopen) {
+  // host (ab 2.4.2b2): Element, an dem Tooltip und Antippen hängen (z. B. Kartenüberschrift); Symbol wird angehängt
+  _info(id, content, onopen, host) {
     // ab 2.4.1b4: Hilfefenster (mit Grafik) eigenes Symbol, damit man sieht, dass mehr dahinter steckt als ein Tooltip
-    const e = onopen ? this._helpIcon(id) : this._icon("info", "mdi:information-outline", "ⓘ", id);
+    const ico = onopen ? this._helpIcon(id) : this._icon("info", "mdi:information-outline", "ⓘ", id);
+    const e = host || ico;
+    if (host) { ico.removeAttribute("tabindex"); host.append(ico); }
     this._tip(e, onopen ? this._t("{0} Antippen: ausführliche Hilfe.", content) : content, id, e);
     // Touch: Antippen zeigt/verbirgt; nicht an Klapp-Kopfzeilen weiterreichen. ab 0.60.0b5 (HP-111): mit onopen große Hilfe
     e.addEventListener("click", (ev) => { ev.stopPropagation(); ev.preventDefault(); if (onopen) { this._hideTip(); onopen(); } else this._tipId === id ? this._hideTip() : this._showTip(id); });
