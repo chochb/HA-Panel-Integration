@@ -160,7 +160,7 @@
   "kein Schoner": "nessun salvaschermo",
   "bleibt an": "resta acceso",
   "aus nach {0}": "spento dopo {0}",
-  "Uhr und Infos": "Orologio e informazioni",
+  "Uhr und Infos": "Orologio e info",
   "Fotos mit Uhr": "Foto con orologio",
   "Dashboard-Seite": "Vista della plancia",
   "Soll {0} °C": "Obiettivo {0} °C",
@@ -552,7 +552,6 @@
   "Eigene": "Personali",
   "Wetter-Entität fehlt: oben unter Wetter › Bearbeiten wählen.": "Entità meteo mancante: sceglila sopra in Meteo › Modifica.",
   "Bewegtes Wetter": "Meteo animato",
-  "Regen, Schnee, Blitze, Nebel und Sterne über dem Foto": "Pioggia, neve, fulmini, nebbia e stelle sopra la foto",
   "Fotos von Pixabay zu einem Thema, unabhängig vom Wetter. Menschen, Tiere und Montagen werden aussortiert.": "Foto Pixabay su un tema, indipendenti dal meteo. Persone, animali e fotomontaggi vengono esclusi.",
   "Natur": "Natura",
   "Berge": "Montagne",
@@ -792,5 +791,12 @@
   "Updates, Anwesenheit, Diagnose, Fernwartung, Deinstallieren": "Aggiornamenti, presenza, diagnostica, manutenzione remota, disinstalla",
   "Aufgang": "Alba",
   "Untergang": "Tramonto",
-  "Hilfe": "Guida"
+  "Hilfe": "Guida",
+  "Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Ausprobieren: Erweitert › Wetter testen.": "Il meteo animato (fonte Meteo) compone l'immagine in quattro livelli: la foto sullo sfondo, davanti il meteo in profondità, poi un vetro trasparente con gocce, scie o polvere, in primo piano orologio e informazioni. La foto è tinta in base al meteo. Provare: Avanzate › Prova meteo.",
+  "Das Wetter spielt hinter einer klaren Glasscheibe: Regen, Schnee, Hagel, Blitze, Nebel, Wind, Sonne und Sterne in der Tiefe, Tropfen und Staub auf dem Glas.": "Il meteo si svolge dietro un vetro trasparente: pioggia, neve, grandine, fulmini, nebbia, vento, sole e stelle in profondità, gocce e polvere sul vetro.",
+  "Foto": "Foto",
+  "Wetter in der Tiefe": "Meteo in profondità",
+  "Glasscheibe": "Vetro",
+  "von hinten nach vorn": "da dietro in avanti",
+  "Ebenen": "Livelli"
 }

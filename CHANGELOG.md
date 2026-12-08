@@ -2,6 +2,20 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.4 (2026-12-08)
+
+Stable release of 2.4.4b1–2.4.4b2:
+
+- Screensaver: help and graphic for the new **weather behind glass** of app 2.51 (card *Photos*, four layers: photo,
+  weather in depth, glass pane, clock and infos).
+- Weather photos from Pixabay fit the weather much better (new searches for partly cloudy, windy and hail; weather and
+  time of day must be among the leading tags; close-ups, drops, couples, wind turbines and similar are filtered out).
+- Config page: "Test weather" and "Test time of day" moved under "Advanced".
+- Dashboard selection: Home Assistant's built-in dashboards (Energy and, from HA 2026.12, Lights, Climate, Security,
+  Maintenance) can be chosen for a display ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15)).
+- Findings: a dashboard with a single view at the top level gets one clear finding.
+- Sonoff NSPanel Pro (Gen1 86/120, 86 Gen2) are now listed as supported; Gen2 relays stay experimental.
+
 ## 2.4.4b2 (beta)
 
 - Dashboard selection: Home Assistant's built-in dashboards (Energy and, from HA 2026.12, Lights, Climate, Security,

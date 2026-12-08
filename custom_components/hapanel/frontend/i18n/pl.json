@@ -552,7 +552,6 @@
   "Eigene": "Własne",
   "Wetter-Entität fehlt: oben unter Wetter › Bearbeiten wählen.": "Brak encji pogody: wybierz ją powyżej w Pogoda › Edytuj.",
   "Bewegtes Wetter": "Ruchoma pogoda",
-  "Regen, Schnee, Blitze, Nebel und Sterne über dem Foto": "Deszcz, śnieg, błyskawice, mgła i gwiazdy na zdjęciu",
   "Fotos von Pixabay zu einem Thema, unabhängig vom Wetter. Menschen, Tiere und Montagen werden aussortiert.": "Zdjęcia z Pixabay na wybrany temat, niezależnie od pogody. Ludzie, zwierzęta i fotomontaże są odfiltrowywane.",
   "Natur": "Natura",
   "Berge": "Góry",
@@ -792,5 +791,12 @@
   "Updates, Anwesenheit, Diagnose, Fernwartung, Deinstallieren": "Aktualizacje, obecność, diagnostyka, zdalna obsługa, odinstalowanie",
   "Aufgang": "Wschód",
   "Untergang": "Zachód",
-  "Hilfe": "Pomoc"
+  "Hilfe": "Pomoc",
+  "Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Ausprobieren: Erweitert › Wetter testen.": "Ruchoma pogoda (źródło Pogoda) buduje obraz z czterech warstw: z tyłu zdjęcie, przed nim pogoda w głębi, potem przezroczysta szyba z kroplami, smugami lub kurzem, a na wierzchu zegar i informacje. Zdjęcie jest barwione zgodnie z pogodą. Wypróbuj: Zaawansowane › Testuj pogodę.",
+  "Das Wetter spielt hinter einer klaren Glasscheibe: Regen, Schnee, Hagel, Blitze, Nebel, Wind, Sonne und Sterne in der Tiefe, Tropfen und Staub auf dem Glas.": "Pogoda rozgrywa się za przezroczystą szybą: deszcz, śnieg, grad, błyskawice, mgła, wiatr, słońce i gwiazdy w głębi, krople i kurz na szybie.",
+  "Foto": "Zdjęcie",
+  "Wetter in der Tiefe": "Pogoda w głębi",
+  "Glasscheibe": "Szyba",
+  "von hinten nach vorn": "od tyłu do przodu",
+  "Ebenen": "Warstwy"
 }

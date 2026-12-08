@@ -28,5 +28,5 @@
     "quickjs-ng==0.18.0.2"
   ],
   "single_config_entry": true,
-  "version": "2.4.4b2"
+  "version": "2.4.4"
 }

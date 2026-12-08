@@ -552,7 +552,6 @@
   "Eigene": "Propias",
   "Wetter-Entität fehlt: oben unter Wetter › Bearbeiten wählen.": "Falta la entidad del tiempo: elígela arriba en Tiempo › Editar.",
   "Bewegtes Wetter": "Tiempo animado",
-  "Regen, Schnee, Blitze, Nebel und Sterne über dem Foto": "Lluvia, nieve, rayos, niebla y estrellas sobre la foto",
   "Fotos von Pixabay zu einem Thema, unabhängig vom Wetter. Menschen, Tiere und Montagen werden aussortiert.": "Fotos de Pixabay sobre un tema, sin depender del tiempo. Se descartan personas, animales y montajes.",
   "Natur": "Naturaleza",
   "Berge": "Montañas",
@@ -792,5 +791,12 @@
   "Updates, Anwesenheit, Diagnose, Fernwartung, Deinstallieren": "Actualizaciones, presencia, diagnóstico, mantenimiento remoto, desinstalar",
   "Aufgang": "Amanecer",
   "Untergang": "Ocaso",
-  "Hilfe": "Ayuda"
+  "Hilfe": "Ayuda",
+  "Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Ausprobieren: Erweitert › Wetter testen.": "El tiempo animado (fuente Tiempo) compone la imagen en cuatro capas: la foto al fondo, delante el tiempo en profundidad, luego un cristal transparente con gotas, regueros o polvo, y delante el reloj y la información. La foto se tiñe según el tiempo. Probar: Avanzado › Probar el tiempo.",
+  "Das Wetter spielt hinter einer klaren Glasscheibe: Regen, Schnee, Hagel, Blitze, Nebel, Wind, Sonne und Sterne in der Tiefe, Tropfen und Staub auf dem Glas.": "El tiempo sucede detrás de un cristal transparente: lluvia, nieve, granizo, rayos, niebla, viento, sol y estrellas en profundidad, gotas y polvo sobre el cristal.",
+  "Foto": "Foto",
+  "Wetter in der Tiefe": "Tiempo en profundidad",
+  "Glasscheibe": "Cristal",
+  "von hinten nach vorn": "de atrás hacia delante",
+  "Ebenen": "Capas"
 }

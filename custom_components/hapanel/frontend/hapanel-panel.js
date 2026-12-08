@@ -1153,6 +1153,8 @@ class HaPanelPanel extends HTMLElement {
         P(this._t("Der Notfall-Neustart (5× Tippen, dann nach unten wischen) ist vorbelegt und startet die App neu, wenn sie hängt."))];
       case this._t("Fotos"): return [P(this._t("Fotos kommen aus einer Quelle: freie Wetterfotos (HA Panel oder Pixabay), eigene Ordner aus den Medien von HA oder Bild- und Kamera-Entitäten.")),
         this._svg(this._gfxPhases()),
+        P(this._t("Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Ausprobieren: Erweitert › Wetter testen.")),
+        this._svg(this._gfxGlass()),
         P(this._t("Bildwechsel nach Zeit, bei Tageszeit- und bei Wetterwechsel, beliebig kombinierbar. Die Tageszeit folgt dem Sonnenstand in 6 Stufen. Eigene Fotos ordnest du per Unterordner oder Dateiname zu: morgendaemmerung, sonnenaufgang (oder morgen), tag, sonnenuntergang (oder abend), abenddaemmerung, nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort."))];
       case this._t("Fernwartung"): return [P(this._t("adb ist der Wartungszugang über das Netzwerk. HA Panel schaltet es für Installation und Updates kurz selbst ein und danach wieder aus.")),
         P(d?.is_shelly !== false ? this._t("Umschalten auf Shelly Stargate: die Shelly-App wird wieder Startbildschirm, der Shelly-Eintrag in HA wird aktiv, übernommene Entitäts-IDs wandern zurück.")
@@ -1300,6 +1302,22 @@ class HaPanelPanel extends HTMLElement {
     out += `<text x="${40 + 20.5 * 20}" y="64" text-anchor="middle" font-size="10" fill="var(--secondary-text-color)">${this._svgText("Dämmerung")}</text>`;
     for (const hh of [0, 6, 12, 18, 24]) out += `<text x="${40 + hh * 20}" y="80" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${hh}:00</text>`;
     return `<svg viewBox="0 0 560 88" role="img" aria-label="${this._svgText("Tageszeit")}"><text x="40" y="14" font-size="11" fill="var(--secondary-text-color)">${this._svgText("Beispiel Sommertag: Stufen nach Sonnenstand")}</text>${out}</svg>`;
+  }
+
+  // ab 2.4.4: Ebenen des Glas-Wetters (Foto → Wetter → Glas → Uhr)
+  _gfxGlass() {
+    const L = [["Foto", "#7ec4f0", 0.55], ["Wetter in der Tiefe", "#5d7fa8", 0.35], ["Glasscheibe", "#ffffff", 0.18], ["Uhr und Infos", "var(--primary-color)", 0.22]];
+    let out = "";
+    L.forEach(([l, c, o], i) => {
+      const x = 30 + i * 70, y = 14 + i * 10;
+      out += `<path d="M${x} ${y + 20}L${x + 60} ${y}V${y + 90}L${x} ${y + 110}Z" fill="${c}" fill-opacity="${o}" stroke="var(--secondary-text-color)" stroke-opacity="0.6"/>`;
+      if (i === 1) for (let k = 0; k < 7; k++) out += `<path d="M${x + 10 + k * 7} ${y + 28 + (k % 3) * 18}l-3 12" stroke="#cfe3ff" stroke-width="1.5"/>`;
+      if (i === 2) for (const [dx, dy, r] of [[18, 40, 4], [38, 62, 3], [26, 84, 5], [46, 36, 2.5]]) out += `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="#fff" fill-opacity="0.7"/>`;
+      if (i === 3) out += `<text x="${x + 30}" y="${y + 64}" text-anchor="middle" font-size="15" fill="var(--primary-text-color)">12:30</text>`;
+      out += `<text x="${330}" y="${30 + i * 28}" font-size="13" fill="var(--primary-text-color)">${i + 1}. ${this._svgText(l)}</text>`;
+    });
+    out += `<text x="330" y="146" font-size="11" fill="var(--secondary-text-color)">${this._svgText("von hinten nach vorn")}</text>`;
+    return `<svg viewBox="0 0 560 160" role="img" aria-label="${this._svgText("Ebenen")}">${out}</svg>`;
   }
 
   _gfxPage() {
@@ -2271,7 +2289,7 @@ class HaPanelPanel extends HTMLElement {
         // ab 1.2.0b2: Vorhersage-Bild als eigener Schalter (vorher immer mit „Nach Zeit“)
         rows.push(this._row(this._t("Vorhersage-Bild"), { help: this._t("Im Wechsel auch ein Bild zur Vorhersage (heute, ab 18 Uhr morgen), immer als Tagbild. Nur mit Bildwechsel nach Zeit.") },
           this._toggle(!!v.forecast_photo, (on) => save({ forecast_photo: on }))));
-        rows.push(this._row(this._t("Bewegtes Wetter"), { help: this._t("Regen, Schnee, Blitze, Nebel und Sterne über dem Foto") }, this._toggle(v.weather_fx !== false, (on) => save({ weather_fx: on }))));
+        rows.push(this._row(this._t("Bewegtes Wetter"), { help: this._t("Das Wetter spielt hinter einer klaren Glasscheibe: Regen, Schnee, Hagel, Blitze, Nebel, Wind, Sonne und Sterne in der Tiefe, Tropfen und Staub auf dem Glas.") }, this._toggle(v.weather_fx !== false, (on) => save({ weather_fx: on }))));
         changeRow();
       } else if (src === "motif") {
         rows.push(this._row(this._t("Motiv"), { help: this._t("Fotos von Pixabay zu einem Thema, unabhängig vom Wetter. Menschen, Tiere und Montagen werden aussortiert.") },
