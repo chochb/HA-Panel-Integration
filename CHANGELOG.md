@@ -2,6 +2,17 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.3 (2026-12-08)
+
+Stable release of 2.4.3b1–2.4.3b3:
+
+- Automatic dashboards: nothing is downloaded or installed at runtime any more; on Home Assistant OS / container the
+  strategies run in QuickJS (`quickjs-ng` requirement), V8 (`mini-racer`) where it loads. (HACS review)
+- All modules are imported with the package, none on the event loop. (HACS review)
+- Sonoff NSPanel Pro: screen off by touch sleeps right away (adb, device admin with only force-lock, given up again
+  before uninstalling; needs app 2.50, in beta). ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Energy dashboard without energy sources shows a hint; saving the energy settings refreshes the dashboards.
+
 ## 2.4.3b3 (beta)
 
 - Automatic dashboards: nothing is downloaded or installed at runtime any more. On Home Assistant OS / container
