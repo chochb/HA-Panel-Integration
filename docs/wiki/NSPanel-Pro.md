@@ -1,15 +1,15 @@
 # Sonoff NSPanel Pro
 
-> **Gen1 (86/120): runs, based on user reports. Gen2: experimental.** Testers use HA Panel on real units – feedback
-> and hardware reports are welcome in [#15](https://github.com/chochb/HA-Panel/issues/15).
+> **Supported: Gen1 (86/120) and 86 Gen2** – tested by users on real units ([#15](https://github.com/chochb/HA-Panel/issues/15)).
+> The Gen2 relay switches in HA Panel are still experimental; eWeLink/MQTT stays the recommended way to switch them.
 
 ## What is supported
 
 | Model | Status |
 |---|---|
-| NSPanel Pro 86 (Gen1, 480×480, Android 8.1) | runs (user reports): light sensor, proximity, brightness, screen off/on – no relays (Gen1 has none) |
-| NSPanel Pro 120 (Gen1, 750×1334) | runs (user reports): like the 86; instant screen off by touch from app 2.50b2 / integration 2.4.3b2 (beta) |
-| NSPanel Pro 86 Gen2 (RK3326-S, Android 11, 2 relays) | experimental, first user report: own profile from app 2.43; 2 relays from app 2.48 / integration 2.4.1 (switched via adb; can be turned off under *Features* if eWeLink/MQTT should keep them) |
+| NSPanel Pro 86 (Gen1, 480×480, Android 8.1) | ✅ supported: light sensor, proximity, brightness, screen off/on – no relays (Gen1 has none) |
+| NSPanel Pro 120 (Gen1, 750×1334) | ✅ supported: like the 86; instant screen off and wake by touch from app 2.51 / integration 2.4.4 |
+| NSPanel Pro 86 Gen2 (RK3326-S, Android 11, 2 relays) | ✅ supported: own profile from app 2.43, eWeLink keeps running in the background (Zigbee/Matter); 2 relay switches experimental (switched via adb; can be turned off under *Features* if eWeLink/MQTT should keep them) |
 
 **What the integration sets up on the panel (via adb):** Android's own screen sleep off (from integration 2.4.1 –
 a Gen1 cannot wake by touch once Android has turned the screen off), and from 2.4.3b2 the "lock screen" right
