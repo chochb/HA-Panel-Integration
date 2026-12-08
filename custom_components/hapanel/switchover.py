@@ -234,13 +234,15 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
             f"appops set {STARGATE} SYSTEM_ALERT_WINDOW default",
             f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
             f"cmd package set-home-activity {STARGATE_HOME}",
+            installer.ADMIN_OFF_CMD,
             f"am force-stop {PANEL}",
             f"pm uninstall {PANEL}",
             f"am start -n {STARGATE_HOME}",
         ]
     else:
         # ab 1.4.0: no Stargate on Android tablets/NSPanel Pro – Android picks its own launcher again after uninstall
-        cmds = [f"am force-stop {PANEL}", f"pm uninstall {PANEL}"]
+        # ab 2.4.3b2: an active device admin (NSPanel Pro) blocks the uninstall – the app gives it up first
+        cmds = [installer.ADMIN_OFF_CMD, f"am force-stop {PANEL}", f"pm uninstall {PANEL}"]
     async with installer.adb_open(hass, dev_id, host):
         await _shell(hass, host, title, cmds)
     ch = await installer.async_channel(hass, host, title)

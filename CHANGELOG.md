@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.3b2 (beta)
+
+- Sonoff NSPanel Pro: HA Panel gets Android's "lock screen" right (device admin with only the force-lock policy) via adb,
+  so app 2.50b2 can turn the screen off instantly by touch. Before uninstalling, the app gives the right up again
+  (an active device admin would block the uninstall). Applied with the next app install/update on the panel.
+  ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+
 ## 2.4.3b1 (beta)
 
 - Displays without permission to sleep (e.g. Sonoff NSPanel Pro 120): when the screen is turned off by touch, the
