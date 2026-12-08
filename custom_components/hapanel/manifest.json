@@ -1,6 +1,9 @@
 {
   "domain": "hapanel",
   "name": "HA Panel",
+  "after_dependencies": [
+    "energy"
+  ],
   "codeowners": [
     "@chochb"
   ],
