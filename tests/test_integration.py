@@ -1943,6 +1943,17 @@ async def test_default_dashboard_selectable(hass: HomeAssistant, monkeypatch) ->
     assert await checker_mod.async_load_dashboard(hass, "db-x") is None
 
 
+
+async def test_builtin_panels_selectable(hass: HomeAssistant) -> None:
+    """HA-Panel#15: HA's built-in dashboards (Energy, Lights …) are offered when registered, with a title."""
+    from custom_components.hapanel import checker as checker_mod
+
+    hass.data["frontend_panels"] = {"energy": object(), "light": object(), "map": object()}
+    assert checker_mod.builtin_panels(hass) == ["energy", "light"]
+    assert checker_mod.dashboard_title(hass, "energy") in ("Energy", "Energie")
+    assert checker_mod.dashboard_title(hass, "home") in ("Overview", "Übersicht")
+    assert "energy" in checker_mod.AUTO_URLS and "map" not in checker_mod.AUTO_URLS
+
 async def test_sleep_via_adb(hass: HomeAssistant, hass_ws_client) -> None:
     """ab 2.4.3b1 (HA-Panel#15): App meldet sleep_adb → einmal KEYCODE_SLEEP per adb, nur wenn adb an ist."""
     from unittest.mock import AsyncMock, patch

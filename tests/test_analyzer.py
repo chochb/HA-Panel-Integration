@@ -561,3 +561,11 @@ def test_starting_placeholder_ignored_on_auto_dashboards():
     cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [{"type": "starting"}]}]}]}
     res = analyzer.analyze(cfg, "home", caps, auto=True)
     assert res["summary"]["findings"] == 0 and res["summary"]["cards"] == 0
+
+
+def test_view_at_root_one_finding():
+    """2.4.3b3 (HA-Panel#15): view YAML at the top level → one clear finding instead of "type/cards/sections unknown"."""
+    res = analyze_de({"type": "sections", "sections": [], "cards": []}, "db")
+    txt = json.dumps(res, ensure_ascii=False)
+    assert "Keine Ansichten" in txt and "kennt das Display nicht" not in txt
+    assert res["summary"]["findings"] == 1

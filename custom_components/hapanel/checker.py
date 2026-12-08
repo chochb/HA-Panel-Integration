@@ -55,6 +55,15 @@ def lovelace_dashboards(hass: HomeAssistant) -> dict[str | None, Any]:
 
 
 DEFAULT_DASHBOARD = "lovelace"
+# HA's built-in panels the display renders from their strategy (like the Overview "home"), from 2.4.3b3 selectable (HA-Panel#15)
+BUILTIN_PANELS = ("energy", "light", "climate", "security", "maintenance")
+AUTO_URLS = ("home", *BUILTIN_PANELS)
+
+
+def builtin_panels(hass: HomeAssistant) -> list[str]:
+    """Built-in panels registered in this HA (energy only with the energy integration, light/climate/… from HA 2026.12)."""
+    panels = hass.data.get("frontend_panels") or {}
+    return [u for u in BUILTIN_PANELS if u in panels]
 
 
 def dashboard_key(url_path: str | None) -> str | None:
@@ -68,6 +77,8 @@ def dashboard_urls(hass: HomeAssistant) -> list[str]:
 
 
 def dashboard_title(hass: HomeAssistant, url_path: str) -> str:
+    if url_path in AUTO_URLS:
+        return text(hass.config.language, "dash_overview" if url_path == "home" else f"dash_{url_path}")
     dash = lovelace_dashboards(hass).get(dashboard_key(url_path))
     cfg = getattr(dash, "config", None) or {}
     if not cfg.get("title") and dashboard_key(url_path) is None:
@@ -350,9 +361,9 @@ class Checker:
         }
         try:
             caps = self.caps_for(dev_id)
-            config = await async_load_dashboard(self.hass, url) if url and caps and url != "home" else None
+            config = await async_load_dashboard(self.hass, url) if url and caps and url not in AUTO_URLS else None
             # ab 1.4.0: automatische Dashboards (Übersicht, Strategien) wie das Display prüfen: die berechneten Ansichten
-            if caps and url and (url == "home" or _has_strategy(config)):
+            if caps and url and (url in AUTO_URLS or _has_strategy(config)):
                 config = await self._resolved(url)
                 result["auto"] = True   # ab 1.4.0b9: nicht editierbar → keine Reparatur, Befunde nur in der Seitenleiste
                 if config is not None and _has_strategy(config) and not config.get("views"):

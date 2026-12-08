@@ -86,5 +86,11 @@
   "energy_setup_title": "Energía no configurada",
   "energy_setup_text": "Configura el panel de energía en Home Assistant en Ajustes › Paneles › Energía.",
   "dash_default": "Panel predeterminado",
-  "dash_overview": "Resumen"
+  "dash_overview": "Resumen",
+  "dash_energy": "Energía",
+  "dash_light": "Luces",
+  "dash_climate": "Clima",
+  "dash_security": "Seguridad",
+  "dash_maintenance": "Mantenimiento",
+  "view_at_root": "Sin vistas: la configuración parece una sola vista (type/cards/sections en el nivel superior). Home Assistant también la muestra vacía – colócala bajo \"views:\""
 }

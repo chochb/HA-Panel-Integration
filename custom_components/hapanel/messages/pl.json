@@ -86,5 +86,11 @@
   "energy_setup_title": "Energia nieskonfigurowana",
   "energy_setup_text": "Skonfiguruj pulpit energii w Home Assistant w Ustawienia › Pulpity › Energia.",
   "dash_default": "Domyślny pulpit",
-  "dash_overview": "Przegląd"
+  "dash_overview": "Przegląd",
+  "dash_energy": "Energia",
+  "dash_light": "Światła",
+  "dash_climate": "Klimat",
+  "dash_security": "Bezpieczeństwo",
+  "dash_maintenance": "Konserwacja",
+  "view_at_root": "Brak widoków: konfiguracja wygląda jak pojedynczy widok (type/cards/sections na najwyższym poziomie). Home Assistant też pokazuje ją pustą – umieść ją pod \"views:\""
 }

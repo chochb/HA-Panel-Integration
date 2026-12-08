@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.4b2 (beta)
+
+- Dashboard selection: Home Assistant's built-in dashboards (Energy and, from HA 2026.12, Lights, Climate, Security,
+  Maintenance) can be chosen for a display, in the select entity and during setup. Needs app 2.35b4 or later (#15).
+- Findings: a dashboard whose configuration is a single view at the top level (type/cards/sections without "views")
+  now gets one clear finding instead of "option type/cards/sections unknown"; Home Assistant shows such a dashboard
+  empty as well (#15).
+
 ## 2.4.4b1 (beta)
 
 - Weather photos from Pixabay fit the weather much better: new searches for partly cloudy ("clouds blue sky"),
