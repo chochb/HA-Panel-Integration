@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.4b1 (beta)
+
+- Weather photos from Pixabay fit the weather much better: new searches for partly cloudy ("clouds blue sky"),
+  windy ("windy") and hail ("storm clouds"); weather and time of day must be among the leading tags; close-ups,
+  drops, couples, wind turbines, pinwheels, feet/boots and rainbows (except sun/partly cloudy) are filtered out;
+  nature category for all motifs except city.
+- Config page: "Test weather" and "Test time of day" moved under "Advanced".
+
 ## 2.4.3 (2026-12-08)
 
 Stable release of 2.4.3b1–2.4.3b3:

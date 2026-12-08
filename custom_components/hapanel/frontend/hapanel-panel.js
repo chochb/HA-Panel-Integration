@@ -2313,7 +2313,7 @@ class HaPanelPanel extends HTMLElement {
         const W = [["", this._t("Echtes Wetter")], ["sunny", this._t("Sonnig")], ["clear-night", this._t("Klare Nacht")], ["partlycloudy", this._t("Teilweise bewölkt")],
           ["cloudy", this._t("Bewölkt")], ["fog", this._t("Nebel")], ["windy", this._t("Windig")], ["rainy", this._t("Regen")], ["pouring", this._t("Starkregen")],
           ["lightning", this._t("Gewitter")], ["lightning-rainy", this._t("Gewitter mit Regen")], ["snowy", this._t("Schnee")], ["snowy-rainy", this._t("Schneeregen")], ["hail", this._t("Hagel")]];
-        rows.push(this._row(this._t("Wetter testen"), { help: this._t("Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.") },
+        adv.push(this._row(this._t("Wetter testen"), { help: this._t("Zeigt Foto und Wetteranimation für den gewählten Zustand, solange der Schoner läuft. Nach 2 Minuten wieder echtes Wetter.") },
           this._select(this._wxTest || "", W, (x) => { this._wxTest = x; this._call({ type: "hapanel/config/saver_next", device_id: d.id, weather: x }); })));
       }
       // ab 1.1.0b3: Tageszeit testen – Bilder wie zu Morgen, Tag, Abend oder Nacht (2 Minuten, nur bei laufendem Schoner)
@@ -2321,7 +2321,7 @@ class HaPanelPanel extends HTMLElement {
         // ab 1.1.0b4: 6 Stufen nach Sonnenstand
         const P = [["", this._t("Echte Tageszeit")], ["twilight_am", this._t("Morgendämmerung")], ["sunrise", this._t("Sonnenaufgang")], ["day", this._t("Tag")],
           ["sunset", this._t("Sonnenuntergang")], ["twilight_pm", this._t("Abenddämmerung")], ["night", this._t("Nacht")]];
-        rows.push(this._row(this._t("Tageszeit testen"), { help: this._t("Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.") },
+        adv.push(this._row(this._t("Tageszeit testen"), { help: this._t("Zeigt die Bilder für die gewählte Tageszeit, solange der Schoner läuft. Nach 2 Minuten wieder echte Tageszeit.") },
           this._select(this._phaseTest || "", P, (x) => { this._phaseTest = x; this._call({ type: "hapanel/config/saver_next", device_id: d.id, phase: x }); })));
       }
       if (!grid) {
