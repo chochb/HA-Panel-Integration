@@ -152,6 +152,9 @@ async def async_set_key(hass: HomeAssistant, key: str) -> None:
 
 def query(condition: str, phase: str, motif: str = "landscape") -> str:
     q = (QUERY_NIGHT if phase == "night" else QUERY).get(condition, "clouds")
+    # ab 2.4.4b3: „blue sky“ nur bei Tag – bei Sonnenauf-/-untergang wie bisher „clouds sun“
+    if condition == "partlycloudy" and phase not in ("day", "night"):
+        q = "clouds sun"
     m = MOTIF_Q.get(motif, "landscape")
     p = PHASE.get(phase) if phase != "night" else None
     return " ".join(x for x in (q, m if m not in q else None, p if p and p not in q else None) if x)
