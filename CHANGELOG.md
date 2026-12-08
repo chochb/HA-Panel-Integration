@@ -2,6 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.2 (2026-12-08)
+
+Stable release of 2.4.2b1–2.4.2b3 (goes with app 2.49):
+
+- Sidebar › System › Diagnostics: findings listed for every dashboard, not only as a count. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Automatic dashboards: the placeholder card `starting` is no longer a finding; the dashboard is computed again 30 s later.
+- Sidebar: card help hangs on the whole card title (tooltip on hover, help dialog on tap).
+- Wiki: [Supported cards](https://github.com/chochb/HA-Panel-Integration/wiki/Cards), generated from the app.
+
 ## 2.4.2b3 (beta)
 
 - Sidebar › System › Diagnostics: the findings are now listed for every dashboard, not only for automatic ones

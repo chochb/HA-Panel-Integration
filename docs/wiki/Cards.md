@@ -3,7 +3,7 @@ HA Panel draws **190 card types** natively (Bubble Card counted per `card_type`)
 
 Options not listed here are reported as findings on the HA Panel integration's diagnostics page, so you can see on each display what a dashboard uses that the app does not draw.
 
-Generated from the app source; latest stable app version: **2.48**. Cards marked *(beta)* are only in the beta channel so far.
+Generated from the app source; latest stable app version: **2.49**. Cards marked *(beta)* are only in the beta channel so far.
 
 - **Since:** first app version with a recorded change for this card (older cards: earlier than the change log).
 - **Options:** keys the app reads.
@@ -456,12 +456,12 @@ Generated from the app source; latest stable app version: **2.48**. Cards marked
 
 ### `custom:advanced-camera-card`
 
-- **Since:** next release (beta)
+- **Since:** app 2.49b1
 - **Options:** `color`, `double_tap_action`, `entity`, `hold_action`, `icon`, `layout`, `name`, `show_icon`, `show_name`, `show_state`, `states`, `tap_action`
 
 ### `custom:atomic-calendar-revive`
 
-- **Since:** next release (beta)
+- **Since:** app 2.49b1
 - **Options:** `entities`, `name`, `maxDaysToShow`, `maxEventCount`, `startDaysAhead`, `showLocation`, `showDescription`, `showNoEventsForToday`, `noEventsForTodayText`, `noEventText`, `hideFinishedEvents`, `dimFinishedEvents`, `showWeekDay`, `showMonth`, `hoursFormat`, `showMultiDayEventParts`, `defaultMode`, `showDate`, `titleLength`, `descLength`
 - **Partly:** `defaultMode` – Calendar mode is shown as the event list; `showProgressBar` – No progress bar; `showCurrentEventLine` – No current-time line; `showEventIcon` – No event icons; `showRelativeTime` – Absolute times only
 - **`defaultMode` values:** `Event`, `Calendar`
@@ -554,7 +554,7 @@ Generated from the app source; latest stable app version: **2.48**. Cards marked
 
 ### `custom:frigate-card`
 
-- **Since:** next release (beta)
+- **Since:** app 2.49b1
 - **Options:** `color`, `double_tap_action`, `entity`, `hold_action`, `icon`, `layout`, `name`, `show_icon`, `show_name`, `show_state`, `states`, `tap_action`
 
 ### `custom:grafit-card`
@@ -583,7 +583,7 @@ Generated from the app source; latest stable app version: **2.48**. Cards marked
 
 ### `custom:hourly-weather`
 
-- **Since:** next release (beta)
+- **Since:** app 2.49b1
 - **Options:** `entity`, `name`, `num_segments`, `offset`, `label_spacing`, `icons`, `colors`, `hide_hours`, `hide_temperatures`, `hide_bar`, `show_wind`, `show_precipitation_amounts`, `show_precipitation_probability`, `show_date`, `round_temperatures`, `forecast_type`, `tap_action`
 - **Partly:** `show_wind` – Wind is shown as speed and direction text, without barbs
 - **Ignored:** `language`, `hold_action`, `double_tap_action`, `dark_mode`, `segment_width`
@@ -691,7 +691,7 @@ Generated from the app source; latest stable app version: **2.48**. Cards marked
 
 ### `custom:week-planner-card`
 
-- **Since:** next release (beta)
+- **Since:** app 2.49b1
 - **Options:** `calendars`, `days`, `startingDay`, `startingDayOffset`, `hideWeekend`, `noCardBackground`, `compact`, `weather`, `showLocation`, `hidePastEvents`, `hideDaysWithoutEvents`, `hideTodayWithoutEvents`, `title`, `columns`, `texts`, `maxEvents`, `maxDayEvents`, `timeFormat`, `showTitle`, `locale`
 - **Partly:** `legend` – No legend; `actions` – Tapping an event opens the calendar; `dayFormat` – Day header in the default format; `showDescription` – Without description
 - **Ignored:** `updateInterval`, `dateFormat`, `showNavigation`, `eventBackground`, `combineSimilarEvents`, `showLegend`, `hideCalendars`, `language`
