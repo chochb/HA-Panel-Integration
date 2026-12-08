@@ -162,6 +162,8 @@ Compatibility list: [Automatic dashboards](docs/wiki/Automatic-Dashboards.md).
 
 Mushroom (all cards and chips), Bubble Card (pop-ups, buttons, media, calendar), button-card,
 clock-weather-card (with animated icons), vacuum-card and berlin-transport-card are rebuilt natively.
+In beta (app 2.49b1): hourly-weather, atomic-calendar-revive, week-planner-card and advanced-camera-card/frigate-card
+(live view only).
 
 **M3 Cards** (since app 2.41): all 65 cards and the badge of [j0sp0r/m3-cards](https://github.com/j0sp0r/m3-cards)
 – Material 3 Expressive for lights, climate, weather, rooms, media, energy, security, presence, vacuum, remote,
