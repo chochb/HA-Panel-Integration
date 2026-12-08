@@ -83,5 +83,6 @@
   "theme_unused": "{n} themavariabelen hebben geen effect op dit display (niet gelezen door de app): {vars}",
   "style_outside": "Styling ({src}) deels buiten de stijlstandaard – het display neemt dit niet over: {items}",
   "style_nested": "card_mod met geneste paden ({paths}) – buiten de stijlstandaard, het display neemt dit niet over",
+  "dash_default": "Standaarddashboard",
   "dash_overview": "Overzicht"
 }

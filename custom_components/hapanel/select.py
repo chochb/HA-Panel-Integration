@@ -10,7 +10,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .checker import lovelace_dashboards
+from .checker import dashboard_title, dashboard_urls
 from .const import DOMAIN, SIGNAL_DEVICE_UPDATE
 from .dist import CHANNELS
 from .devices import DeviceError
@@ -109,11 +109,8 @@ class DashboardSelect(DisplayEntity, SelectEntity):
 
         if app_version_key(self.dev.get("app_version")) >= app_version_key("2.35b1") or self.dev.get("target") == "home":
             out[text(self.hass.config.language, "dash_overview")] = "home"
-        for url, dash in lovelace_dashboards(self.hass).items():
-            if not url:
-                continue
-            cfg = getattr(dash, "config", None) or {}
-            items.append(((cfg.get("title") or url), url))
+        for url in dashboard_urls(self.hass):
+            items.append((dashboard_title(self.hass, url), url))
         titles = [t for t, _ in items]
         for title, url in sorted(items):
             out[f"{title} ({url})" if titles.count(title) > 1 else title] = url

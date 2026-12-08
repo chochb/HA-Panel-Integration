@@ -13,7 +13,7 @@ from homeassistant.helpers import config_validation as cv, issue_registry as ir
 
 from . import analyzer
 from .const import DOMAIN
-from .checker import async_load_dashboard, dashboard_title, get_checker, lovelace_dashboards
+from .checker import async_load_dashboard, dashboard_key, dashboard_title, get_checker, lovelace_dashboards
 from .issues import WHOLE_KINDS, dashboard_link, finding_key, findings_markdown, position, problem_entries
 
 
@@ -145,7 +145,7 @@ class DashboardFixFlow(RepairsFlow):
         if targets or repl:
             # ab 0.25.0 ohne eigene Sicherung (Entscheidung Maintainer): rückgängig über HA-Backup oder den Dashboard-Editor
             cleaned = analyzer.apply_removals(self.config, targets, repl)
-            await lovelace_dashboards(hass)[self.url_path].async_save(cleaned)
+            await lovelace_dashboards(hass)[dashboard_key(self.url_path)].async_save(cleaned)
         if ign:
             await checker.async_set_ignored(self.url_path, ign, True)
         return self.async_create_entry(data={})

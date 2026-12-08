@@ -177,6 +177,10 @@ NSPANEL_RIGHTS: tuple[str, ...] = (
     f"appops set {PANEL_PACKAGE} WRITE_SETTINGS allow",
     NSPANEL_RELAY_CMD,
     "settings put system screen_brightness_mode 0",
+    # ab 2.4.1b6 (HA-Panel#15): Android's own sleep off. Once Android has turned the screen off, a Gen1 does not wake on
+    # touch (restart needed); HA Panel switches the screen itself (light „Screen“, screensaver) and restores both values.
+    "settings put system screen_off_timeout 2147483647",
+    "settings put global stay_on_while_plugged_in 7",
     "pm disable-user --user 0 com.seaky.nspanelpro.tools",
 )
 

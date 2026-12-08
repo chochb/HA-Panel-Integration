@@ -994,7 +994,7 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
     from homeassistant.helpers import area_registry as ar, device_registry as dr, issue_registry as ir
     from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-    from custom_components.hapanel import adb as adb_mod, installer, login, onboard, setup_flow
+    from custom_components.hapanel import adb as adb_mod, checker as checker_mod, installer, login, onboard, setup_flow
 
     entry = await _setup(hass)
     user = await hass.auth.async_create_user("HA Panel", local_only=True)
@@ -1028,7 +1028,7 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
     monkeypatch.setattr(adb_mod, "async_port_open", _port)
     monkeypatch.setattr(adb_mod, "async_shell", _shell)
     monkeypatch.setattr(adb_mod, "async_install_apk", _apk)
-    monkeypatch.setattr(setup_flow, "lovelace_dashboards",
+    monkeypatch.setattr(checker_mod, "lovelace_dashboards",
                         lambda _h: {"db-buero": SimpleNamespace(config={"title": "Büro"}), "db-kueche": SimpleNamespace(config={"title": "Küche"})})
 
     # Kandidat: Wall Display der Integration „shelly“ → Reparatur
@@ -1911,3 +1911,33 @@ async def test_ewelink_background(hass: HomeAssistant, monkeypatch) -> None:
     await switchover.async_original_background(hass, "ns")
     await switchover.async_original_background(hass, "tab")
     assert shells == []
+
+
+async def test_default_dashboard_selectable(hass: HomeAssistant, monkeypatch) -> None:
+    """HA-Panel#15: the default dashboard (/lovelace, None in HA's table) is offered and loadable."""
+    from types import SimpleNamespace
+
+    from custom_components.hapanel import checker as checker_mod
+
+    class _Missing(Exception):
+        pass
+
+    _Missing.__name__ = "ConfigNotFound"
+
+    async def _load_missing(_force):
+        raise _Missing
+
+    async def _load_ok(_force):
+        return {"views": [{"title": "Start"}]}
+
+    dashes = {None: SimpleNamespace(config=None, async_load=_load_missing),
+              "db-kueche": SimpleNamespace(config={"title": "Küche"}, async_load=_load_ok)}
+    monkeypatch.setattr(checker_mod, "lovelace_dashboards", lambda _h: dashes)
+    assert checker_mod.dashboard_urls(hass) == ["lovelace", "db-kueche"]
+    assert checker_mod.dashboard_key("lovelace") is None and checker_mod.dashboard_key("db-kueche") == "db-kueche"
+    assert checker_mod.dashboard_title(hass, "lovelace") in ("Default dashboard", "Standard-Dashboard")
+    assert checker_mod.dashboard_title(hass, "db-kueche") == "Küche"
+    # default dashboard never taken over → Overview strategy (resolved like the display does)
+    assert await checker_mod.async_load_dashboard(hass, "lovelace") == {"strategy": {"type": "home"}}
+    assert await checker_mod.async_load_dashboard(hass, "db-kueche") == {"views": [{"title": "Start"}]}
+    assert await checker_mod.async_load_dashboard(hass, "db-x") is None

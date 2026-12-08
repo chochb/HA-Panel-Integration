@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.1b6 (beta)
+
+- The default dashboard (`/lovelace`) can now be chosen as a display's dashboard (select, setup, findings). Until now
+  only the Overview and dashboards with their own address were offered. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+- Sonoff NSPanel Pro: installing or updating the app turns Android's own screen sleep off (HA Panel switches the screen
+  itself) – a Gen1 could not be woken by touch once Android had turned the screen off. ([HA-Panel#15](https://github.com/chochb/HA-Panel/issues/15))
+
 ## 2.4.1b5 (beta)
 
 - Sonoff NSPanel Pro: eWeLink is brought to the front once after every boot, even if its process already runs – after

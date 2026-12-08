@@ -54,22 +54,39 @@ def lovelace_dashboards(hass: HomeAssistant) -> dict[str | None, Any]:
     return getattr(data, "dashboards", None) or (data.get("dashboards", {}) if isinstance(data, dict) else {})
 
 
+DEFAULT_DASHBOARD = "lovelace"
+
+
+def dashboard_key(url_path: str | None) -> str | None:
+    """Our key for a dashboard -> key in HA's dashboard table (the default dashboard is None there)."""
+    return None if url_path in (None, "", DEFAULT_DASHBOARD) else url_path
+
+
+def dashboard_urls(hass: HomeAssistant) -> list[str]:
+    """All storage/YAML dashboards incl. the default one (as "lovelace"), from 2.4.1b6 (HA-Panel#15)."""
+    return [u or DEFAULT_DASHBOARD for u in lovelace_dashboards(hass)]
+
+
 def dashboard_title(hass: HomeAssistant, url_path: str) -> str:
-    dash = lovelace_dashboards(hass).get(url_path)
+    dash = lovelace_dashboards(hass).get(dashboard_key(url_path))
     cfg = getattr(dash, "config", None) or {}
+    if not cfg.get("title") and dashboard_key(url_path) is None:
+        return text(hass.config.language, "dash_default")
     return cfg.get("title") or url_path
 
 
 async def async_load_dashboard(hass: HomeAssistant, url_path: str) -> dict[str, Any] | None:
     """Konfiguration eines Dashboards laden; None, wenn es das Dashboard nicht gibt."""
-    dash = lovelace_dashboards(hass).get(url_path)
+    key = dashboard_key(url_path)
+    dash = lovelace_dashboards(hass).get(key)
     if dash is None:
         return None
     try:
         return await dash.async_load(False)
     except Exception as err:  # noqa: BLE001 - ConfigNotFound u. a.: leeres Dashboard
         if type(err).__name__ == "ConfigNotFound":
-            return {"views": []}
+            # default dashboard never taken over: the frontend shows the Overview strategy (as strategy/_raw does)
+            return {"strategy": {"type": "home"}} if key is None else {"views": []}
         raise
 
 
@@ -164,7 +181,7 @@ class Checker:
 
     async def async_refresh_dashboards(self, url: str | None = None) -> None:
         """Konfiguration aller (bzw. eines) Dashboards für die Symbolsuche laden; Fehler einzelner Dashboards übergehen."""
-        urls = [url] if url else [u for u in lovelace_dashboards(self.hass) if u]
+        urls = [url] if url else dashboard_urls(self.hass)
         for u in urls:
             try:
                 cfg = await async_load_dashboard(self.hass, u)
@@ -274,7 +291,7 @@ class Checker:
 
     @callback
     def _on_lovelace_updated(self, event: Event) -> None:
-        url = event.data.get("url_path")
+        url = event.data.get("url_path") or DEFAULT_DASHBOARD
         checked = False
         for dev_id, dev in get_hub(self.hass).devices.items():
             if dev.get("target") == url:

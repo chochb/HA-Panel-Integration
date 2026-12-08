@@ -21,7 +21,7 @@ from homeassistant.components.repairs import RepairsFlow
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.helpers import issue_registry as ir
 
-from .checker import lovelace_dashboards
+from .checker import dashboard_title, dashboard_urls
 from .const import DOMAIN
 from .i18n import text
 
@@ -89,10 +89,9 @@ class StandaloneSteps:
         # ab 1.4.0: Übersicht (automatisches Dashboard, von der Integration berechnet)
         names["home"] = text(self.hass.config.language, "dash_overview")
         choices["home"] = f"{names['home']} (home)"
-        for url, dash in lovelace_dashboards(self.hass).items():
-            if url:
-                names[url] = str((getattr(dash, 'config', None) or {}).get('title') or url)
-                choices[url] = f"{names[url]} ({url})"
+        for url in dashboard_urls(self.hass):
+            names[url] = dashboard_title(self.hass, url)
+            choices[url] = f"{names[url]} ({url})"
         if not choices:
             return self.async_abort(reason="no_dashboard")
         if not user_input or "dashboard" not in user_input:  # auch weitergereichte Eingabe nach „progress_done“

@@ -83,5 +83,6 @@
   "theme_unused": "{n} variables de thème n'ont aucun effet sur cet écran (non lues par l'application) : {vars}",
   "style_outside": "Style ({src}) partiellement hors du standard de style – l'écran ne le reprend pas : {items}",
   "style_nested": "card_mod avec des chemins imbriqués ({paths}) – hors du standard de style, l'écran ne le reprend pas",
+  "dash_default": "Tableau de bord par défaut",
   "dash_overview": "Aperçu"
 }

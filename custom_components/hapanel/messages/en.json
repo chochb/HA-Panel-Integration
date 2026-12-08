@@ -83,5 +83,6 @@
   "theme_unused": "{n} theme variables have no effect on this display (not read by the app): {vars}",
   "style_outside": "Styling ({src}) partly outside the style standard – the display does not take this over: {items}",
   "style_nested": "card_mod with nested paths ({paths}) – outside the style standard, the display does not take this over",
+  "dash_default": "Default dashboard",
   "dash_overview": "Overview"
 }
