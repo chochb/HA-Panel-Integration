@@ -1,45 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" viewBox="0 0 900 490" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<rect width="900" height="490" rx="12" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="418" viewBox="0 0 900 418" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="900" height="418" rx="12" fill="#ffffff"/>
 <text x="32" y="46" font-size="22" font-weight="700" fill="#191919">HA Panel vs. WebView auf Low-/Mid-End-Wanddisplays</text>
 <text x="32" y="72" font-size="14" fill="#666666">Shelly Wall Display X2 / X2i / XL · Sonoff NSPanel Pro</text>
 <rect x="32" y="90" width="14" height="14" rx="3" fill="#b3b3b3"/><text x="54" y="102" font-size="13" fill="#191919">WebView-Lösungen (HA-Frontend)</text>
 <rect x="32" y="114" width="14" height="14" rx="3" fill="#257de0"/><text x="54" y="126" font-size="13" fill="#191919">HA Panel (nativ, inkl. Themes &amp; Extras)</text>
-<text x="32" y="176" font-size="15" font-weight="600" fill="#191919">Start bis bedienbar</text>
+<text x="32" y="176" font-size="15" font-weight="600" fill="#191919">Seitenwechsel</text>
 <text x="32" y="196" font-size="12" fill="#666666">weniger ist besser</text>
 <line x1="210" y1="154" x2="210" y2="212" stroke="#e6e6e6" stroke-width="1"/>
 <rect x="210" y="160" width="420.0" height="20" rx="4" fill="#b3b3b3"/>
-<text x="638.0" y="175" font-size="13" font-weight="400" fill="#666666">~14 s</text>
-<rect x="210" y="184" width="180.0" height="20" rx="4" fill="#257de0"/>
-<text x="398.0" y="199" font-size="13" font-weight="700" fill="#191919">~6 s</text>
+<text x="638.0" y="175" font-size="13" font-weight="400" fill="#666666">~1 s</text>
+<rect x="210" y="184" width="63.0" height="20" rx="4" fill="#257de0"/>
+<text x="281.0" y="199" font-size="13" font-weight="700" fill="#191919">~0,15 s</text>
 <rect x="750" y="168" width="118" height="28" rx="14" fill="#e8f1fc"/>
-<text x="809" y="187" font-size="14" font-weight="700" text-anchor="middle" fill="#1757ac">~2× schneller</text>
-<text x="32" y="248" font-size="15" font-weight="600" fill="#191919">Seitenwechsel</text>
+<text x="809" y="187" font-size="14" font-weight="700" text-anchor="middle" fill="#1757ac">~6× schneller</text>
+<text x="32" y="248" font-size="15" font-weight="600" fill="#191919">Speicher (RAM)</text>
 <text x="32" y="268" font-size="12" fill="#666666">weniger ist besser</text>
 <line x1="210" y1="226" x2="210" y2="284" stroke="#e6e6e6" stroke-width="1"/>
 <rect x="210" y="232" width="420.0" height="20" rx="4" fill="#b3b3b3"/>
-<text x="638.0" y="247" font-size="13" font-weight="400" fill="#666666">~1 s</text>
-<rect x="210" y="256" width="63.0" height="20" rx="4" fill="#257de0"/>
-<text x="281.0" y="271" font-size="13" font-weight="700" fill="#191919">~0,15 s</text>
+<text x="638.0" y="247" font-size="13" font-weight="400" fill="#666666">~350 MB</text>
+<rect x="210" y="256" width="132.0" height="20" rx="4" fill="#257de0"/>
+<text x="350.0" y="271" font-size="13" font-weight="700" fill="#191919">~110 MB</text>
 <rect x="750" y="240" width="118" height="28" rx="14" fill="#e8f1fc"/>
-<text x="809" y="259" font-size="14" font-weight="700" text-anchor="middle" fill="#1757ac">~6× schneller</text>
-<text x="32" y="320" font-size="15" font-weight="600" fill="#191919">Speicher (RAM)</text>
-<text x="32" y="340" font-size="12" fill="#666666">weniger ist besser</text>
+<text x="809" y="259" font-size="14" font-weight="700" text-anchor="middle" fill="#1757ac">~3× weniger</text>
+<text x="32" y="320" font-size="15" font-weight="600" fill="#191919">Flüssige Bilder</text>
+<text x="32" y="340" font-size="12" fill="#666666">mehr ist besser</text>
 <line x1="210" y1="298" x2="210" y2="356" stroke="#e6e6e6" stroke-width="1"/>
-<rect x="210" y="304" width="420.0" height="20" rx="4" fill="#b3b3b3"/>
-<text x="638.0" y="319" font-size="13" font-weight="400" fill="#666666">~350 MB</text>
-<rect x="210" y="328" width="132.0" height="20" rx="4" fill="#257de0"/>
-<text x="350.0" y="343" font-size="13" font-weight="700" fill="#191919">~110 MB</text>
+<rect x="210" y="304" width="280.0" height="20" rx="4" fill="#b3b3b3"/>
+<text x="498.0" y="319" font-size="13" font-weight="400" fill="#666666">~60 %</text>
+<rect x="210" y="328" width="420.0" height="20" rx="4" fill="#257de0"/>
+<text x="638.0" y="343" font-size="13" font-weight="700" fill="#191919">~90 %</text>
 <rect x="750" y="312" width="118" height="28" rx="14" fill="#e8f1fc"/>
-<text x="809" y="331" font-size="14" font-weight="700" text-anchor="middle" fill="#1757ac">~3× weniger</text>
-<text x="32" y="392" font-size="15" font-weight="600" fill="#191919">Flüssige Bilder</text>
-<text x="32" y="412" font-size="12" fill="#666666">mehr ist besser</text>
-<line x1="210" y1="370" x2="210" y2="428" stroke="#e6e6e6" stroke-width="1"/>
-<rect x="210" y="376" width="280.0" height="20" rx="4" fill="#b3b3b3"/>
-<text x="498.0" y="391" font-size="13" font-weight="400" fill="#666666">~60 %</text>
-<rect x="210" y="400" width="420.0" height="20" rx="4" fill="#257de0"/>
-<text x="638.0" y="415" font-size="13" font-weight="700" fill="#191919">~90 %</text>
-<rect x="750" y="384" width="118" height="28" rx="14" fill="#e8f1fc"/>
-<text x="809" y="403" font-size="14" font-weight="700" text-anchor="middle" fill="#1757ac">+50 %</text>
-<text x="32" y="458" font-size="12" font-weight="600" fill="#666666">Richtwerte, kein Labor-Benchmark.</text>
-<text x="32" y="476" font-size="12" fill="#666666">HA Panel gemessen auf Shelly Wall Display X2 (Android 8.1); WebView = typische Werte auf gleicher Hardwareklasse.</text>
+<text x="809" y="331" font-size="14" font-weight="700" text-anchor="middle" fill="#1757ac">+50 %</text>
+<text x="32" y="386" font-size="12" font-weight="600" fill="#666666">Richtwerte, kein Labor-Benchmark.</text>
+<text x="32" y="404" font-size="12" fill="#666666">HA Panel gemessen auf Shelly Wall Display X2 (Android 8.1); WebView = typische Werte auf gleicher Hardwareklasse.</text>
 </svg>
