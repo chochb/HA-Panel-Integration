@@ -33,11 +33,40 @@ data:
 | `chronometer`, `when`, `when_relative` | live activity with countdown |
 | `tap_action`, `hold_action` | like in the dashboard: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; or `clickAction` / `longClickAction` as text (path, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (or `clickAction: entityId:<id>`) | tap opens the view that shows the entity and its more-info dialog |
+| `card` | *Integration 2.4.7, app 2.54.* A card config like in the dashboard, or a list of cards: tapping the notification shows it as a pop-up |
+| `card_size` | size of that pop-up: `normal` (default), `wide`, `fullscreen` |
+| `popup` | `true` opens the card pop-up as soon as the notification arrives |
 
 Special messages: `clear_notification` (with `data.tag`), `command_screen_on`, `command_screen_off`.
 Swiping a notification away fires `mobile_app_notification_cleared`.
 
 While a display is offline, notifications are kept in HA and delivered when it reconnects.
+
+## Card pop-up example
+
+```yaml
+action: notify.hapanel_living_room_wall_display_xl
+data:
+  title: Front door
+  message: Someone is at the door
+  data:
+    tag: door
+    importance: high
+    popup: true
+    card:
+      type: picture-entity
+      entity: camera.front_door
+```
+
+## Action `hapanel.notify` and blueprint
+
+*Integration 2.4.7.* `hapanel.notify` takes displays or areas as target and the same `message`, `title` and `data`
+as `notify.hapanel_*` – handy for several displays at once.
+
+The integration also places the script blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** under
+*Settings › Automations & scenes › Blueprints*. Create a script from it, pick the displays and fill in title, text,
+icon, colour, live activity (progress from a sensor in %, countdown to a timestamp sensor), entity and card. Run the
+script again to update the notification; run it with the field *Beenden* to remove it. Text fields accept templates.
 
 ## Live activity example
 
@@ -91,8 +120,9 @@ badge** in the badge row at the top of the view, next to your normal badges:
 - The badge shows icon, title and progress in %; its border pulses softly in the notification `color`.
 - If the view has no badges, the badge row is shown just for the dynamic badges and hidden again when the
   activity ends.
-- **Tap:** opens the more-info dialog of `data.entity_id`; without an entity it shows the live activity again.
-  **Hold:** shows the live activity again.
+- **Tap:** shows the live activity again. **Hold**, or tapping the live activity itself, opens the more-info
+  dialog of `data.entity_id` as a pop-up. *Since app 2.54; in HA (badge settings, "Tapping a badge") you can switch
+  back to the previous behaviour: tap = entity, hold = activity.*
 - Updates with the same `tag` update the badge; `clear_notification` removes it.
 
 Settings on the display (settings page › *Notifications*):
