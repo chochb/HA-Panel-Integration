@@ -76,3 +76,88 @@ globalThis.__fetchDone = function (id, r) {
   var f = __fetchWait[id]; delete __fetchWait[id]; if (!f) return;
   f({ ok: r.status === 200, status: r.status, text: function () { return Promise.resolve(r.body); }, json: function () { return Promise.resolve(JSON.parse(r.body || 'null')); } });
 };
+
+// ab 2.4.6b1 (#36): QuickJS (HA OS / musl, since integration 2.4.3) has no Intl; V8 does. Strategies and section
+// strategies format numbers, dates and lists with it while building the config. Small stand-in, only when missing:
+// separators per language, ISO-like dates, English plural/list rules. Output text only ends up in card titles/labels.
+if (typeof globalThis.Intl === 'undefined') (function () {
+  function lang(l) { l = Array.isArray(l) ? l[0] : l; return String(l || (globalThis.__hassData && __hassData.language) || 'en'); }
+  function base(l) { return lang(l).split('-')[0].toLowerCase(); }
+  var COMMA = { de: 1, fr: 1, nl: 1, es: 1, it: 1, pl: 1, pt: 1, da: 1, sv: 1, nb: 1, fi: 1, cs: 1, ru: 1, tr: 1 };
+  var SPACE = { fr: 1, pl: 1, sv: 1, nb: 1, fi: 1, cs: 1, ru: 1 };
+  function tz() { var d = globalThis.__hassData; return (d && ((d.config && d.config.time_zone) || d.time_zone)) || 'UTC'; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function NumberFormat(l, o) {
+    if (!(this instanceof NumberFormat)) return new NumberFormat(l, o);
+    this._l = lang(l); o = o || {}; this._o = o; var b = base(l);
+    this._dec = COMMA[b] ? ',' : '.'; this._grp = SPACE[b] ? ' ' : (COMMA[b] ? '.' : ',');
+  }
+  NumberFormat.prototype.format = function (n) {
+    var o = this._o; n = Number(n); if (!isFinite(n)) return String(n);
+    if (o.style === 'percent') n = n * 100;
+    var max = o.maximumFractionDigits != null ? o.maximumFractionDigits : (o.minimumFractionDigits != null ? Math.max(o.minimumFractionDigits, 3) : 3);
+    var min = o.minimumFractionDigits != null ? o.minimumFractionDigits : 0;
+    var s = Math.abs(n).toFixed(max);
+    if (s.indexOf('.') >= 0) { s = s.replace(/0+$/, ''); var f = s.split('.')[1] || ''; while (f.length < min) f += '0'; s = s.split('.')[0] + (f ? '.' + f : ''); }
+    var p = s.split('.'); var i = p[0];
+    if (o.useGrouping !== false && i.length > 3) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, this._grp);
+    var r = (n < 0 ? '-' : '') + i + (p[1] ? this._dec + p[1] : '');
+    if (o.style === 'percent') r += COMMA[base(this._l)] ? ' %' : '%';
+    else if (o.style === 'unit' && o.unit) r += ' ' + o.unit;
+    else if (o.style === 'currency' && o.currency) r += ' ' + o.currency;
+    return r;
+  };
+  NumberFormat.prototype.formatToParts = function (n) { return [{ type: 'literal', value: this.format(n) }]; };
+  NumberFormat.prototype.resolvedOptions = function () { return Object.assign({ locale: this._l, numberingSystem: 'latn' }, this._o); };
+  function DateTimeFormat(l, o) { if (!(this instanceof DateTimeFormat)) return new DateTimeFormat(l, o); this._l = lang(l); this._o = o || {}; }
+  DateTimeFormat.prototype.format = function (d) {
+    d = d == null ? new Date() : new Date(d); var o = this._o, out = [];
+    var date = o.year || o.month || o.day || o.weekday || o.dateStyle, time = o.hour || o.minute || o.timeStyle;
+    if (!date && !time) date = true;
+    if (date) out.push(d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()));
+    if (time) out.push(pad(d.getHours()) + ':' + pad(d.getMinutes()) + (o.second ? ':' + pad(d.getSeconds()) : ''));
+    return out.join(' ');
+  };
+  DateTimeFormat.prototype.formatToParts = function (d) { return [{ type: 'literal', value: this.format(d) }]; };
+  DateTimeFormat.prototype.formatRange = function (a, b) { return this.format(a) + ' – ' + this.format(b); };
+  DateTimeFormat.prototype.resolvedOptions = function () { return Object.assign({ locale: this._l, calendar: 'gregory', numberingSystem: 'latn', timeZone: this._o.timeZone || tz(), hourCycle: 'h23' }, this._o); };
+  function Collator(l, o) { if (!(this instanceof Collator)) return new Collator(l, o); this._l = lang(l); this._o = o || {}; var self = this; this.compare = function (a, b) { return self._cmp(a, b); }; }
+  Collator.prototype._cmp = function (a, b) {
+    a = String(a); b = String(b);
+    if (this._o.sensitivity === 'base' || this._o.sensitivity === 'accent' || this._o.ignorePunctuation) { a = a.toLowerCase(); b = b.toLowerCase(); }
+    if (this._o.numeric) { var na = parseFloat(a), nb = parseFloat(b); if (!isNaN(na) && !isNaN(nb) && na !== nb) return na < nb ? -1 : 1; }
+    var la = a.toLowerCase(), lb = b.toLowerCase();
+    return la < lb ? -1 : la > lb ? 1 : a < b ? -1 : a > b ? 1 : 0;
+  };
+  Collator.prototype.resolvedOptions = function () { return Object.assign({ locale: this._l, usage: 'sort', sensitivity: 'variant' }, this._o); };
+  function PluralRules(l, o) { if (!(this instanceof PluralRules)) return new PluralRules(l, o); this._l = lang(l); this._o = o || {}; }
+  PluralRules.prototype.select = function (n) { return Math.abs(Number(n)) === 1 ? 'one' : 'other'; };
+  PluralRules.prototype.resolvedOptions = function () { return { locale: this._l, type: this._o.type || 'cardinal' }; };
+  function RelativeTimeFormat(l, o) { if (!(this instanceof RelativeTimeFormat)) return new RelativeTimeFormat(l, o); this._l = lang(l); this._o = o || {}; }
+  RelativeTimeFormat.prototype.format = function (v, u) { u = String(u).replace(/s$/, ''); var a = Math.abs(v); var t = a + ' ' + u + (a === 1 ? '' : 's'); return v < 0 ? t + ' ago' : 'in ' + t; };
+  RelativeTimeFormat.prototype.formatToParts = function (v, u) { return [{ type: 'literal', value: this.format(v, u) }]; };
+  RelativeTimeFormat.prototype.resolvedOptions = function () { return Object.assign({ locale: this._l }, this._o); };
+  function ListFormat(l, o) { if (!(this instanceof ListFormat)) return new ListFormat(l, o); this._l = lang(l); this._o = o || {}; }
+  ListFormat.prototype.format = function (list) {
+    list = Array.from(list || []); if (list.length < 2) return list.join('');
+    var and = this._o.type === 'disjunction' ? ' or ' : this._o.type === 'unit' ? ', ' : ' and ';
+    return list.slice(0, -1).join(', ') + and + list[list.length - 1];
+  };
+  ListFormat.prototype.formatToParts = function (list) { return [{ type: 'literal', value: this.format(list) }]; };
+  function DisplayNames(l, o) { if (!(this instanceof DisplayNames)) return new DisplayNames(l, o); this._l = lang(l); this._o = o || {}; }
+  DisplayNames.prototype.of = function (c) { return String(c); };
+  function Segmenter(l, o) { if (!(this instanceof Segmenter)) return new Segmenter(l, o); this._o = o || {}; }
+  Segmenter.prototype.segment = function (s) { s = String(s); var g = this._o.granularity === 'word' ? s.split(/(\s+)/) : Array.from(s), i = 0;
+    return g.map(function (x) { var r = { segment: x, index: i, input: s, isWordLike: /\S/.test(x) }; i += x.length; return r; }); };
+  globalThis.Intl = {
+    NumberFormat: NumberFormat, DateTimeFormat: DateTimeFormat, Collator: Collator, PluralRules: PluralRules,
+    RelativeTimeFormat: RelativeTimeFormat, ListFormat: ListFormat, DisplayNames: DisplayNames, Segmenter: Segmenter,
+    getCanonicalLocales: function (l) { return l == null ? [] : (Array.isArray(l) ? l : [l]).map(String); },
+    supportedValuesOf: function () { return []; },
+  };
+  [NumberFormat, DateTimeFormat, Collator, PluralRules, RelativeTimeFormat, ListFormat, DisplayNames, Segmenter].forEach(function (C) {
+    C.supportedLocalesOf = function (l) { return Intl.getCanonicalLocales(l); };
+  });
+  if (!Number.prototype.toLocaleString || (1234.5).toLocaleString('de') === '1234.5')
+    Number.prototype.toLocaleString = function (l, o) { return new NumberFormat(l, o).format(this); };
+})();

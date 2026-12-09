@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.6b2 (beta)
+
+- Automatic dashboards: strategies and section strategies that use `Intl` (number/date formatting, sorting) work
+  again on Home Assistant OS. Since 2.4.3 they run in QuickJS there, which has no `Intl`; a small stand-in fills the gap
+  ([#36](https://github.com/chochb/HA-Panel-Integration/issues/36)).
+
 ## 2.4.6b1 (beta)
 
 - Thermostat: new setting "Temperature correction" (−5 … +5 °C in 0.1 steps) for sensors that read too warm or too

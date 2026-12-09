@@ -131,3 +131,22 @@ def test_bridge_answers_become_plain_json() -> None:
     json.dumps(out)
     assert out["response"]["todo.x"]["items"][0]["due"] == "2026-12-09"
     assert out["at"].startswith("2026-12-09T06:00:00")
+
+
+def test_intl_stand_in_for_quickjs() -> None:
+    """ab 2.4.6b1 (#36): QuickJS has no Intl – the shim brings a small stand-in (V8 keeps its own)."""
+    import os
+
+    import pytest
+
+    quickjs = pytest.importorskip("quickjs")
+    from custom_components.hapanel import strategy
+
+    ctx = quickjs.Context()
+    with open(os.path.join(os.path.dirname(strategy.__file__), "shim.js"), encoding="utf-8") as f:
+        ctx.eval(f.read())
+    assert ctx.eval("typeof Intl") == "object"
+    assert ctx.eval("new Intl.NumberFormat('de', {maximumFractionDigits: 1}).format(12345.67)") == "12.345,7"
+    assert ctx.eval("new Intl.NumberFormat('en').format(1234.5)") == "1,234.5"
+    assert ctx.eval("['b','A','c'].sort(new Intl.Collator('de').compare).join()") == "A,b,c"
+    assert ctx.eval("typeof Intl.DateTimeFormat().resolvedOptions().timeZone") == "string"
