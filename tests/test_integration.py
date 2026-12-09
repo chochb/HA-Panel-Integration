@@ -2020,3 +2020,37 @@ async def test_x1i_relay_2_disabled_by_default(hass: HomeAssistant, hass_ws_clie
     r2 = reg.async_get(reg.async_get_entity_id("switch", "hapanel", "x1i_relay_2"))
     assert r1.disabled_by is None
     assert r2.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+
+
+async def test_shelly_android_sleep_off(hass: HomeAssistant, monkeypatch) -> None:
+    """ab 2.4.6b2 (Int#32): Shelly – Android's own screen timeout off (only with screen on and adb on, only if needed)."""
+    from custom_components.hapanel import devices as devmod
+    from custom_components.hapanel.devices import get_hub
+    from custom_components.hapanel.installer import ANDROID_SLEEP_CHECK, ANDROID_SLEEP_OFF_CMD
+
+    await _setup(hass)
+    hub = get_hub(hass)
+    cmds: list[str] = []
+    answer = {"v": "60000\n0\n"}
+
+    async def adb_cmd(dev_id, cmd, wait=True):
+        cmds.append(cmd)
+        return answer["v"] if cmd == ANDROID_SLEEP_CHECK else ""
+
+    monkeypatch.setattr(hub, "_async_adb_cmd", adb_cmd)
+    monkeypatch.setattr(devmod, "ANDROID_SLEEP_DELAY", 0)
+    hub.adb["sx"] = {"enabled": True}
+    hub.screen["sx"] = {"on": True}
+    await hub.async_android_sleep_off("sx")
+    assert cmds == [ANDROID_SLEEP_CHECK, ANDROID_SLEEP_OFF_CMD]
+    # already set: only the check
+    cmds.clear(); answer["v"] = "2147483647\n7\n"
+    await hub.async_android_sleep_off("sx")
+    assert cmds == [ANDROID_SLEEP_CHECK]
+    # screen off (app may be using the timeout itself) or adb off: nothing
+    cmds.clear(); answer["v"] = "60000\n0\n"
+    hub.screen["sx"] = {"on": False}
+    await hub.async_android_sleep_off("sx")
+    hub.screen["sx"] = {"on": True}; hub.adb["sx"] = {"enabled": False}
+    await hub.async_android_sleep_off("sx")
+    assert cmds == []

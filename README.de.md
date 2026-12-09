@@ -422,6 +422,9 @@ Integration › **Konfigurieren** › **Display einrichten** › IP-Adresse. Der
 Danach kann die Reparatur **„Wechsel von Shelly abschließen“** den Shelly-Eintrag deaktivieren und die
 Entitäts-IDs übergeben. Details: [Wiki › Installation](docs/wiki/Installation.md).
 
+**Shelly:** In den Display-Einstellungen von Shelly Stargate Abdunkeln und Bildschirm aus abschalten. Stargate läuft im
+Hintergrund weiter und würde den Bildschirm sonst neben HA Panel abdunkeln oder ausschalten ([#32](https://github.com/chochb/HA-Panel-Integration/issues/32)).
+
 ## <img src="docs/images/icons/security.svg" width="28" align="top" alt=""> Sicherheitsmodell
 
 ![Sicherheit: ein lokaler HA-Benutzer, Token und Schlüssel je Display, neue Displays brauchen Freigabe](docs/images/security.svg)

@@ -7,6 +7,10 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 - Thermostat: new setting "Temperature correction" (−5 … +5 °C in 0.1 steps) for sensors that read too warm or too
   cold; applied on the display, also while Home Assistant is offline (needs app 2.53b1 or later)
   ([#34](https://github.com/chochb/HA-Panel-Integration/issues/34)).
+- Shelly displays: HA Panel switches off Android's own screen timeout whenever the display connects (only while the
+  screen is on and adb is on), so only HA Panel dims or turns off the screen. Hint in Screen › Timing and in the README:
+  turn off the display settings in Shelly Stargate, which keeps running in the background
+  ([#32](https://github.com/chochb/HA-Panel-Integration/issues/32)).
 
 ## 2.4.5 (2026-12-09)
 

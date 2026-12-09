@@ -1470,7 +1470,9 @@ class HaPanelPanel extends HTMLElement {
       this._effect(this._fxTiming(d)),
 
       this._r(d, "auto_off"),
-      autoOff === false ? null : this._sub(this._r(d, "screen_saver_delay"))]);
+      autoOff === false ? null : this._sub(this._r(d, "screen_saver_delay")),
+      // ab 2.4.6b2 (Int#32): Stargate keeps running in the background and dims/turns off the screen on its own
+      d.is_shelly ? this._el("div", { class: "muted" }, this._t("Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.")) : null]);
     const wake = this._box(this._t("Aufwecken"), this._t("Was den Bildschirm aus dem dunklen Zustand oder dem Schoner holt"), [
       this._effect(this._fxWake(d)), this._r(d, "wake_on_touch"), this._r(d, "proximity_action"), this._r(d, "notification_action")]);
     // ab 0.63.0b2: abhängige Werte eingerückt direkt unter ihrem Schalter (statt unter „Erweitert“)

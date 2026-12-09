@@ -173,6 +173,11 @@ NSPANEL_MODELS = frozenset({"px30_evb", "PX30_Android11"})
 # the command fails and is skipped.
 NSPANEL_RELAY_NODES = ("/sys/class/st_relay/relay1", "/sys/class/st_relay/relay2")
 NSPANEL_RELAY_CMD = "chmod 666 " + " ".join(NSPANEL_RELAY_NODES)
+# ab 2.4.6b2 (Int#32): Shelly Wall Displays – Android's own sleep off whenever the display connects (devices.
+# async_android_sleep_off); HA Panel decides alone when the screen dims or turns off. Same values as for the NSPanel.
+ANDROID_TIMEOUT_MAX = 2147483647
+ANDROID_SLEEP_CHECK = "settings get system screen_off_timeout; settings get global stay_on_while_plugged_in"
+ANDROID_SLEEP_OFF_CMD = f"settings put system screen_off_timeout {ANDROID_TIMEOUT_MAX}; settings put global stay_on_while_plugged_in 7"
 NSPANEL_ADMIN = f"{PANEL_PACKAGE}/{PANEL_PACKAGE}.AdminReceiver"
 NSPANEL_ADMIN_CMD = f"dpm set-active-admin --user 0 {NSPANEL_ADMIN}"
 # the app gives the admin up itself (dpm remove-active-admin only works for test apps); harmless without admin/older apps

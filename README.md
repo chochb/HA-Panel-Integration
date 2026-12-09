@@ -411,6 +411,9 @@ integration › **Configure** › **Set up display** › IP address. The wizard 
 Afterwards the repair **“Finish switch from Shelly”** can disable the Shelly entry and hand the entity IDs
 over. Details: [Wiki › Installation](docs/wiki/Installation.md).
 
+**Shelly:** turn off dimming and screen off in the Shelly Stargate display settings before or after setup. Stargate keeps
+running in the background and would otherwise dim or turn off the screen next to HA Panel ([#32](https://github.com/chochb/HA-Panel-Integration/issues/32)).
+
 ## <img src="docs/images/icons/security.svg" width="28" align="top" alt=""> Security model
 
 ![Security: one local HA user, a token and a key per display; unknown displays need approval](docs/images/security.svg)

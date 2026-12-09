@@ -23,9 +23,11 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_GESTURE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE,
-                    MODEL_VENDORS, SIGNAL_PROVIDERS, STORAGE_VERSION, device_label, model_name)
+                    MODEL_VENDORS, SIGNAL_PROVIDERS, STORAGE_VERSION, device_label, is_shelly, model_name)
 
 _LOGGER = logging.getLogger(__name__)
+# ab 2.4.6b2: wait for the first state message (screen on/off) before touching Android's sleep settings
+ANDROID_SLEEP_DELAY = 5.0
 APP_PACKAGE = "io.github.chochb.hapanel"
 
 def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = None) -> str:
@@ -386,6 +388,9 @@ class DeviceHub:
         # ab 2.4.1 (HA-Panel#15): NSPanel Pro 86 Gen2 – relay nodes are root-only after every boot
         if entry.get("model") == "NSPanelProGen2" and not (entry.get("hardware") or {}).get("relays"):
             self.hass.async_create_task(self.async_nspanel_relays(dev_id))
+        # ab 2.4.6b2 (Int#32): Shelly – Android's own sleep must not compete with HA Panel (dimmed/black X1i)
+        if is_shelly(entry) and entry.get("app") != "stargate":
+            self.hass.async_create_background_task(self.async_android_sleep_off(dev_id), f"hapanel android sleep {dev_id}")
         # ab 1.3.0 auch für die Tastenbelegung (Werkseinstellung Ein/Aus-Taste)
         if isinstance(entry.get("gesture_combos"), list) or isinstance(entry.get("key_actions"), list) or "power" in ((entry.get("hardware") or {}).get("buttons") or []):
             self.push_gestures(dev_id)
@@ -868,6 +873,26 @@ class DeviceHub:
         except Exception as err:  # noqa: BLE001 – no adb: relays stay hidden
             _LOGGER.warning("NSPanel relays for %s not enabled: %s", dev_id, err)
 
+    async def async_android_sleep_off(self, dev_id: str) -> None:
+        """ab 2.4.6b2 (Int#32): Android's screen timeout to maximum and "stay awake while charging" back on, so only
+        HA Panel (light „Screen“, auto off, screensaver) turns the display off. Only while the screen is on: when the
+        app turned it off via the timeout (no goToSleep) it keeps the old values itself and restores them on wake-up.
+        Shelly Stargate's own display settings run in the background and can't be changed from here (README)."""
+        from .installer import ANDROID_SLEEP_CHECK, ANDROID_SLEEP_OFF_CMD, ANDROID_TIMEOUT_MAX  # noqa: PLC0415
+
+        await asyncio.sleep(ANDROID_SLEEP_DELAY)  # first state message of the app (screen on/off)
+        if not (self.screen.get(dev_id) or {}).get("on", True) or not (self.adb.get(dev_id) or {}).get("enabled"):
+            return
+        try:
+            out = await self._async_adb_cmd(dev_id, ANDROID_SLEEP_CHECK)
+            vals = [v.strip() for v in str(out or "").split()]
+            if len(vals) == 2 and vals[0] == str(ANDROID_TIMEOUT_MAX) and vals[1] not in ("0", "null"):
+                return
+            await self._async_adb_cmd(dev_id, ANDROID_SLEEP_OFF_CMD)
+            _LOGGER.info("Android sleep of %s off (was timeout %s, stay awake %s)", dev_id, *(vals + ["?", "?"])[:2])
+        except Exception as err:  # noqa: BLE001 – optional; the app still keeps the screen on while it is in front
+            _LOGGER.debug("Android sleep of %s not changed: %s", dev_id, err)
+
     async def async_reboot(self, dev_id: str) -> None:
         """Display neu starten (per adb; schaltet adb über die App bei Bedarf kurz ein)."""
         await self._async_adb_cmd(dev_id, "reboot", wait=False)
@@ -879,7 +904,7 @@ class DeviceHub:
         except Exception as err:  # noqa: BLE001 – falls back to Android's timeout
             _LOGGER.debug("Sleep via adb for %s failed: %s", dev_id, err)
 
-    async def _async_adb_cmd(self, dev_id: str, cmd: str, wait: bool = True) -> None:
+    async def _async_adb_cmd(self, dev_id: str, cmd: str, wait: bool = True) -> str | None:
         from . import adb as adb_mod  # noqa: PLC0415
         from .installer import adb_open  # noqa: PLC0415
 
@@ -890,11 +915,12 @@ class DeviceHub:
             if not await adb_mod.async_port_open(host):
                 raise DeviceError("adb_unreachable", "adb on the display is not reachable")
             try:
-                await adb_mod.async_shell(self.hass, host, cmd, timeout=15)
+                return await adb_mod.async_shell(self.hass, host, cmd, timeout=15)
             except adb_mod.AdbError:
                 if wait:
                     raise
                 # „reboot“ trennt die Verbindung, bevor eine Antwort kommt
+                return None
 
     def device_event(self, dev_id: str, user_id: str | None, source: str, press: str) -> None:
         """Tastendruck vom Display (ab 0.36.0, HP-040) an die Ereignis-Entitäten weitergeben."""

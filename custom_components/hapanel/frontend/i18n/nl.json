@@ -800,5 +800,6 @@
   "von hinten nach vorn": "van achter naar voor",
   "Ebenen": "Lagen",
   "Temperatur-Korrektur": "Temperatuurcorrectie",
-  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Wordt bij de sensorwaarde opgeteld, bijv. −0,8 °C als de sensor te warm meet; toegepast op het display, ook zonder HA"
+  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Wordt bij de sensorwaarde opgeteld, bijv. −0,8 °C als de sensor te warm meet; toegepast op het display, ook zonder HA",
+  "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly: schakel de scherminstellingen in Shelly Stargate uit (dimmen, scherm uit). Stargate blijft op de achtergrond draaien en zou anders ingrijpen. De eigen schermtime-out van Android schakelt HA Panel zelf uit."
 }
