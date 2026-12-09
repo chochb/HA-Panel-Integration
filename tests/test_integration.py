@@ -1384,6 +1384,19 @@ async def test_notifications(hass: HomeAssistant, hass_ws_client) -> None:
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
     assert hass.states.get(mute.entity_id).state == "off"
+    # ab 2.4.7 (HP-129): hapanel.notify mit Gerät als Ziel, Karte wird durchgereicht
+    from homeassistant.helpers import device_registry as dr
+
+    dev = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, "az")})
+    card = {"type": "tile", "entity": "light.x"}
+    await hass.services.async_call(DOMAIN, "notify", {"device_id": [dev.id], "title": "Licht", "message": "an",
+                                                      "data": {"tag": "lx", "card": card, "popup": True}}, blocking=True)
+    ev = (await device.receive_json())["event"]
+    assert ev["type"] == "notify" and ev["notification"]["data"]["card"] == card and ev["notification"]["data"]["popup"] is True
+    from homeassistant.exceptions import ServiceValidationError
+
+    with pytest.raises(ServiceValidationError):
+        await hass.services.async_call(DOMAIN, "notify", {"device_id": ["nicht-da"], "message": "x"}, blocking=True)
 
 
 def test_zoom_factor() -> None:

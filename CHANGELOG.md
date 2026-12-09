@@ -2,6 +2,18 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.7b2 (beta)
+
+- Notifications: `data.card` (a card config like in the dashboard, or a list of cards) is shown as a pop-up on the
+  display when the notification is tapped; `card_size` normal/wide/fullscreen, `popup: true` opens it right away
+  (HP-129, app 2.54b2).
+- New action `hapanel.notify` with displays or areas as target (same data as `notify.hapanel_*`).
+- Blueprint "HA Panel – notification, live activity or card": create notifications, live activities (progress from
+  a sensor, countdown to a timestamp) and card pop-ups from a form. It is placed under Blueprints automatically
+  (ex HP-076).
+- Live badges: new setting "Tapping a badge". Default now: tap opens the live activity, holding the badge or tapping
+  the activity shows the entity as a pop-up; "Open entity" keeps the previous behaviour (HP-130).
+
 ## 2.4.7b1 (beta)
 
 - Screensaver: new setting "Backdrop opacity" (automatic or 20–100 %) for the tiles, gradient and the disc behind the

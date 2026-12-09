@@ -545,6 +545,9 @@
     },
     "invalid_schedule": {
       "message": "Ungültiger Zeitplan: {error}"
+    },
+    "notify_no_display": {
+      "message": "Kein HA-Panel-Display ausgewählt"
     }
   },
   "services": {
@@ -581,6 +584,24 @@
         "device_id": {
           "name": "Display",
           "description": "Gerät von HA Panel"
+        }
+      }
+    },
+    "notify": {
+      "name": "Mitteilung senden",
+      "description": "Mitteilung, Live-Aktivität oder Karten-Pop-up an ein oder mehrere Displays (gleiche Daten wie notify.hapanel_*; dazu card, card_size, popup).",
+      "fields": {
+        "message": {
+          "name": "Text",
+          "description": "Text der Mitteilung; clear_notification entfernt die mit data.tag."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Überschrift."
+        },
+        "data": {
+          "name": "Daten",
+          "description": "Wie Companion App: tag, color, notification_icon, importance, live_update, progress, entity_id … dazu card (Karte oder Liste), card_size (normal/wide/fullscreen), popup (Karte sofort zeigen)."
         }
       }
     }

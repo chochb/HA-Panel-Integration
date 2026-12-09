@@ -545,6 +545,9 @@
     },
     "invalid_schedule": {
       "message": "Nieprawidłowy harmonogram: {error}"
+    },
+    "notify_no_display": {
+      "message": "Nie wybrano wyświetlacza HA Panel"
     }
   },
   "services": {
@@ -581,6 +584,24 @@
         "device_id": {
           "name": "Wyświetlacz",
           "description": "Urządzenie HA Panel"
+        }
+      }
+    },
+    "notify": {
+      "name": "Wyślij powiadomienie",
+      "description": "Powiadomienie, aktywność na żywo lub karta w oknie na jednym lub kilku wyświetlaczach (te same dane co notify.hapanel_*; plus card, card_size, popup).",
+      "fields": {
+        "message": {
+          "name": "Tekst",
+          "description": "Tekst powiadomienia; clear_notification usuwa to z data.tag."
+        },
+        "title": {
+          "name": "Tytuł",
+          "description": "Nagłówek."
+        },
+        "data": {
+          "name": "Dane",
+          "description": "Jak w aplikacji Companion: tag, color, notification_icon, importance, live_update, progress, entity_id … plus card (karta lub lista), card_size (normal/wide/fullscreen), popup (pokaż kartę od razu)."
         }
       }
     }

@@ -533,7 +533,7 @@
   "Vom oberen Rand": "Depuis le bord supérieur",
   "Vom unteren Rand": "Depuis le bord inférieur",
   "Nur Ereignis an HA (Automation)": "Événement seul vers HA (automatisation)",
-  "Entität öffnen": "Ouvrir l’entité",
+  "Entität öffnen": "Ouvrir l'entité",
   "Skript ausführen": "Exécuter un script",
   "App: Bildschirmschoner": "App: économiseur d’écran",
   "App: Bildschirm aus": "App: éteindre l’écran",
@@ -803,5 +803,8 @@
   "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Ajoutée à la valeur du capteur, p. ex. −0,8 °C si le capteur mesure trop chaud ; appliquée sur l'écran, même sans HA",
   "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly : désactivez les réglages d'écran dans Shelly Stargate (atténuation, extinction). Stargate continue de tourner en arrière-plan et interférerait sinon. HA Panel désactive lui-même la mise en veille d'Android.",
   "Deckkraft der Hinterlegung": "Opacité de l'arrière-plan",
-  "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Intensité d'assombrissement des tuiles, du dégradé et du disque derrière l'horloge. Automatique suit la luminosité de la photo."
+  "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Intensité d'assombrissement des tuiles, du dégradé et du disque derrière l'horloge. Automatique suit la luminosité de la photo.",
+  "Tippen auf ein Badge": "Toucher un badge",
+  "Aktivität öffnen": "Ouvrir l'activité",
+  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Activité : toucher déplie l'activité en direct ; un appui long ou un toucher sur l'activité affiche l'entité en pop-up. Entité : toucher affiche directement l'entité, un appui long déplie l'activité."
 }

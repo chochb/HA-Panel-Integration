@@ -545,6 +545,9 @@
     },
     "invalid_schedule": {
       "message": "Programmazione non valida: {error}"
+    },
+    "notify_no_display": {
+      "message": "Nessun display HA Panel selezionato"
     }
   },
   "services": {
@@ -581,6 +584,24 @@
         "device_id": {
           "name": "Display",
           "description": "Dispositivo HA Panel"
+        }
+      }
+    },
+    "notify": {
+      "name": "Invia notifica",
+      "description": "Notifica, attività live o scheda pop-up a uno o più display (stessi dati di notify.hapanel_*; in più card, card_size, popup).",
+      "fields": {
+        "message": {
+          "name": "Testo",
+          "description": "Testo della notifica; clear_notification rimuove quella con data.tag."
+        },
+        "title": {
+          "name": "Titolo",
+          "description": "Intestazione."
+        },
+        "data": {
+          "name": "Dati",
+          "description": "Come l'app Companion: tag, color, notification_icon, importance, live_update, progress, entity_id … in più card (scheda o elenco), card_size (normal/wide/fullscreen), popup (mostra subito la scheda)."
         }
       }
     }

@@ -30,3 +30,24 @@ adb_pair:
       selector:
         device:
           integration: hapanel
+
+notify:
+  target:
+    device:
+      integration: hapanel
+  fields:
+    message:
+      required: true
+      example: Es hat geklingelt
+      selector:
+        text:
+    title:
+      required: false
+      example: Haustür
+      selector:
+        text:
+    data:
+      required: false
+      example: '{"tag": "tuer", "entity_id": "camera.haustuer", "card": {"type": "picture-entity", "entity": "camera.haustuer"}, "popup": true}'
+      selector:
+        object:

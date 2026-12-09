@@ -545,6 +545,9 @@
     },
     "invalid_schedule": {
       "message": "Invalid schedule: {error}"
+    },
+    "notify_no_display": {
+      "message": "No HA Panel display selected"
     }
   },
   "services": {
@@ -581,6 +584,24 @@
         "device_id": {
           "name": "Display",
           "description": "HA Panel device"
+        }
+      }
+    },
+    "notify": {
+      "name": "Send notification",
+      "description": "Notification, live activity or card pop-up to one or more displays (same data as notify.hapanel_*; also card, card_size, popup).",
+      "fields": {
+        "message": {
+          "name": "Text",
+          "description": "Text of the notification; clear_notification removes the one with data.tag."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Heading."
+        },
+        "data": {
+          "name": "Data",
+          "description": "Like the Companion app: tag, color, notification_icon, importance, live_update, progress, entity_id … plus card (card config or list), card_size (normal/wide/fullscreen), popup (show card at once)."
         }
       }
     }

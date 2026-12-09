@@ -2543,6 +2543,9 @@ class HaPanelPanel extends HTMLElement {
     // ab 2.4.0 (HP-116): gleich als Badge statt Leiste; Live-Badges auch im Bildschirmschoner
     c.append(this._row(this._t("Live-Aktivität zeigen"), { help: this._t("Als Leiste: neue Aktivität erscheint groß oben, wegwischen macht sie zum Badge. Als Badge: sie erscheint gleich als Badge in der Badge-Leiste und verschwindet mit dem Ende der Aktivität. Tippen auf das Badge öffnet sie groß.") },
       this._pick(b.mode || "bar", [["bar", this._t("Als Leiste")], ["badge", this._t("Als Badge")]], (x) => save({ mode: x }))));
+    // ab 2.4.7 (HP-130): was Tippen auf ein Live-Badge öffnet
+    c.append(this._row(this._t("Tippen auf ein Badge"), { help: this._t("Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.") },
+      this._pick(b.badge_tap || "live", [["live", this._t("Aktivität öffnen")], ["entity", this._t("Entität öffnen")]], (x) => save({ badge_tap: x }))));
     c.append(this._row(this._t("Im Bildschirmschoner"), { help: this._t("Laufende Live-Aktivitäten als Badges auch im Bildschirmschoner zeigen") },
       this._toggle(!!b.saver, (on) => save({ saver: on }))));
     if (b.saver) c.append(this._sub(this._row(this._t("Tippen im Schoner"), { help: this._t("Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.") },

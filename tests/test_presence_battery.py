@@ -85,6 +85,10 @@ def test_badge_modes():
     b = notifications.badge_config({"mode": "badge", "saver": 1, "saver_tap": "close"})
     assert b["mode"] == "badge" and b["saver"] is True and b["saver_tap"] == "close"
     assert notifications.badge_config({"mode": "x", "saver_tap": "y"})["mode"] == "bar"
+    # ab 2.4.7 (HP-130): Tippen auf ein Badge
+    assert notifications.badge_config(None)["badge_tap"] == "live"
+    assert notifications.badge_config({"badge_tap": "entity"})["badge_tap"] == "entity"
+    assert notifications.badge_config({"badge_tap": "x"})["badge_tap"] == "live"
 
 
 async def test_presence_resolve_target(hass):

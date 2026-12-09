@@ -1,0 +1,199 @@
+blueprint:
+  name: HA Panel – Mitteilung, Live-Aktivität oder Karte
+  description: >-
+    Sendet eine Mitteilung an HA-Panel-Displays: als kurzer Hinweis, als Live-Aktivität mit Fortschritt oder
+    Countdown, auf Wunsch mit Karte als Pop-up. Den Text kannst du mit Vorlagen füllen, z. B. {{ states('sensor.x') }}.
+    Das Skript erneut ausführen aktualisiert die Mitteilung (gleiche Kennung). Mit dem Feld „Beenden“ verschwindet sie.
+  domain: script
+  source_url: https://github.com/chochb/HA-Panel-Integration/blob/main/custom_components/hapanel/blueprints/script/notify.yaml
+  input:
+    target_section:
+      name: Ziel
+      icon: mdi:tablet-dashboard
+      input:
+        displays:
+          name: Displays
+          description: Ein oder mehrere HA-Panel-Displays (oder Bereiche).
+          selector:
+            target:
+              device:
+                integration: hapanel
+        tag:
+          name: Kennung
+          description: Gleiche Kennung ersetzt die vorige Mitteilung statt eine neue anzulegen.
+          default: hapanel_blueprint
+          selector:
+            text:
+    content_section:
+      name: Inhalt
+      icon: mdi:message-text
+      input:
+        title:
+          name: Titel
+          default: ""
+          selector:
+            text:
+        message:
+          name: Text
+          default: ""
+          selector:
+            text:
+              multiline: true
+        icon:
+          name: Symbol
+          default: mdi:bell-outline
+          selector:
+            icon:
+        color:
+          name: Farbe
+          default: ""
+          selector:
+            text:
+        importance:
+          name: Wichtigkeit
+          description: Hoch weckt das Display immer, niedrig nie.
+          default: default
+          selector:
+            select:
+              options:
+                - label: Normal
+                  value: default
+                - label: Hoch
+                  value: high
+                - label: Niedrig
+                  value: low
+        sticky:
+          name: Bleibt stehen
+          default: false
+          selector:
+            boolean:
+        timeout:
+          name: Verschwindet nach (Sekunden)
+          description: 0 = bleibt in der Liste.
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 86400
+              unit_of_measurement: s
+    live_section:
+      name: Live-Aktivität
+      icon: mdi:progress-clock
+      collapsed: true
+      input:
+        live:
+          name: Als Live-Aktivität
+          default: false
+          selector:
+            boolean:
+        progress_entity:
+          name: Fortschritt aus Entität
+          description: Sensor mit Prozentwert (0–100), z. B. Restlaufzeit in %.
+          default: ""
+          selector:
+            entity:
+              filter:
+                domain: [sensor, number, input_number, counter]
+        end_entity:
+          name: Countdown bis
+          description: Sensor mit Endzeitpunkt (Gerätklasse Zeitstempel), z. B. Programmende.
+          default: ""
+          selector:
+            entity:
+              filter:
+                domain: [sensor, input_datetime]
+    tap_section:
+      name: Tippen
+      icon: mdi:gesture-tap
+      collapsed: true
+      input:
+        entity:
+          name: Entität
+          description: Tippen bzw. Halten auf Badge/Aktivität zeigt diese Entität als Pop-up.
+          default: ""
+          selector:
+            entity:
+        card:
+          name: Karte
+          description: >-
+            Karte wie im Dashboard (YAML), z. B. type: tile mit entity. Tippen auf die Mitteilung zeigt sie als Pop-up.
+          default: {}
+          selector:
+            object:
+        card_size:
+          name: Größe der Karte
+          default: normal
+          selector:
+            select:
+              options:
+                - label: Normal
+                  value: normal
+                - label: Breit
+                  value: wide
+                - label: Vollbild
+                  value: fullscreen
+        popup:
+          name: Karte sofort zeigen
+          description: Das Pop-up geht beim Eintreffen auf, ohne Tippen.
+          default: false
+          selector:
+            boolean:
+fields:
+  ende:
+    name: Beenden
+    description: Mitteilung bzw. Live-Aktivität entfernen statt senden.
+    default: false
+    selector:
+      boolean:
+mode: queued
+variables:
+  tag: !input tag
+  title: !input title
+  message: !input message
+  icon: !input icon
+  color: !input color
+  importance: !input importance
+  sticky: !input sticky
+  timeout: !input timeout
+  live: !input live
+  progress_entity: !input progress_entity
+  end_entity: !input end_entity
+  entity: !input entity
+  card: !input card
+  card_size: !input card_size
+  popup: !input popup
+  payload: >-
+    {% set d = {'tag': tag, 'notification_icon': icon, 'importance': importance} %}
+    {% if color %}{% set d = dict(d, color=color) %}{% endif %}
+    {% if sticky %}{% set d = dict(d, sticky=true) %}{% endif %}
+    {% if timeout | int(0) > 0 %}{% set d = dict(d, timeout=timeout | int) %}{% endif %}
+    {% if live %}{% set d = dict(d, live_update=true) %}{% endif %}
+    {% if live and progress_entity %}
+      {% set d = dict(d, progress=states(progress_entity) | float(0) | round(0) | int, progress_max=100) %}
+    {% endif %}
+    {% if live and end_entity %}
+      {% set t = states(end_entity) | as_datetime %}
+      {% if t %}{% set d = dict(d, chronometer=true, when=as_timestamp(t) | int) %}{% endif %}
+    {% endif %}
+    {% if entity %}{% set d = dict(d, entity_id=entity) %}{% endif %}
+    {% if card %}{% set d = dict(d, card=card, card_size=card_size) %}{% endif %}
+    {% if card and popup %}{% set d = dict(d, popup=true) %}{% endif %}
+    {{ d }}
+sequence:
+  - if:
+      - condition: template
+        value_template: "{{ ende | default(false) }}"
+    then:
+      - action: hapanel.notify
+        target: !input displays
+        data:
+          message: clear_notification
+          data:
+            tag: "{{ tag }}"
+    else:
+      - action: hapanel.notify
+        target: !input displays
+        data:
+          title: "{{ title }}"
+          message: "{{ message if message else title }}"
+          data: "{{ payload }}"

@@ -24,7 +24,7 @@ from homeassistant.helpers.typing import ConfigType
 # Every module that is otherwise imported on demand is imported here: the package import runs in the executor,
 # an import inside an async function would run on the event loop (config_api reads manifest.json at import).
 from . import (  # noqa: F401 - preloaded
-    adb, analyzer, approval, assist_satellite, battery, config_api, daynight, dictate, display_config, dist, gestures,
+    adb, analyzer, approval, assist_satellite, blueprints, battery, config_api, daynight, dictate, display_config, dist, gestures,
     icons, installer, layout, login, migrate, notifications, onboard, pixabay, presence, saver, setup_flow, strategy,
     stylecheck, switchover, thermo_watch, thermostat, websocket_api,
 )
@@ -69,6 +69,29 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                                      translation_placeholders={"error": str(err)}) from err
 
     hass.services.async_register(DOMAIN, "fetch_update", _fetch_update, supports_response=SupportsResponse.OPTIONAL)
+
+    async def _notify(call: ServiceCall) -> None:
+        """Mitteilung an ein oder mehrere Displays (ab 2.4.7, HP-129): Ziel Gerät/Bereich statt notify.hapanel_<name>;
+        Grundlage für den mitgelieferten Blueprint."""
+        from homeassistant.helpers import device_registry as dr
+        from homeassistant.helpers.service import async_extract_referenced_entity_ids
+
+        sel = async_extract_referenced_entity_ids(hass, call)
+        reg = dr.async_get(hass)
+        ids = {i[1] for d in set(sel.referenced_devices) | set(getattr(sel, "indirectly_referenced_devices", set()) or set())
+               if (dev := reg.async_get(d)) for i in dev.identifiers if i[0] == DOMAIN}
+        if not ids:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="notify_no_display")
+        notifier = notifications.get_notifier(hass)
+        for dev_id in sorted(ids):
+            await notifier.async_send(dev_id, call.data["message"], call.data.get("title"), call.data.get("data"))
+
+    hass.services.async_register(
+        DOMAIN, "notify", _notify,
+        schema=vol.Schema({vol.Required("message"): cv.string, vol.Optional("title"): cv.string,
+                           vol.Optional("data"): dict}, extra=vol.ALLOW_EXTRA),
+    )
+    blueprints.async_install(hass)
 
     async def _adb_pair(call: ServiceCall) -> ServiceResponse:
         """Eigenen adb-Zugang am Display freigeben lassen (ab 0.31.0): verbinden und bis zu 60 s auf „Zulassen“ warten."""

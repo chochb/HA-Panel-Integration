@@ -803,5 +803,8 @@
   "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Wordt bij de sensorwaarde opgeteld, bijv. −0,8 °C als de sensor te warm meet; toegepast op het display, ook zonder HA",
   "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly: schakel de scherminstellingen in Shelly Stargate uit (dimmen, scherm uit). Stargate blijft op de achtergrond draaien en zou anders ingrijpen. De eigen schermtime-out van Android schakelt HA Panel zelf uit.",
   "Deckkraft der Hinterlegung": "Dekking van de achtergrond",
-  "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Hoe sterk tegels, verloop en de schijf achter de klok verdonkeren. Automatisch volgt de helderheid van de foto."
+  "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Hoe sterk tegels, verloop en de schijf achter de klok verdonkeren. Automatisch volgt de helderheid van de foto.",
+  "Tippen auf ein Badge": "Tikken op een badge",
+  "Aktivität öffnen": "Activiteit openen",
+  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Activiteit: tikken klapt de live-activiteit open; vasthouden of tikken op de activiteit toont de entiteit als pop-up. Entiteit: tikken toont meteen de entiteit, vasthouden klapt de activiteit open."
 }

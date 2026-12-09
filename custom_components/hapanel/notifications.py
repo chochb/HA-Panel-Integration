@@ -72,7 +72,9 @@ SERVICE_FIELDS = {
         "name": "Daten",
         "description": "Wie Companion App: tag, color, notification_icon, importance, sticky, timeout, actions (action/title/uri), "
                        "live_update, progress, progress_max, chronometer, when, when_relative, tap_action, hold_action, "
-                       "entity_id bzw. clickAction/uri „entityId:<id>“ (Tippen öffnet die Ansicht mit der Entität und Mehr-Infos).",
+                       "entity_id bzw. clickAction/uri „entityId:<id>“ (Tippen öffnet die Ansicht mit der Entität und Mehr-Infos); "
+                       "ab 2.4.7: card (Karte oder Liste wie im Dashboard, Tippen zeigt sie als Pop-up), card_size "
+                       "(normal/wide/fullscreen), popup (Karte sofort zeigen).",
         "example": {"tag": "waschmaschine", "live_update": True, "progress": 40, "progress_max": 100,
                     "notification_icon": "mdi:washing-machine", "color": "#ff9800"},
         "selector": {"object": {}},
@@ -123,10 +125,13 @@ def build(message: str, title: str | None, data: dict[str, Any] | None, now: flo
 # ab 2.4.0 (HP-116): mode bar = Live-Aktivität als Leiste (wegwischen → Badge), badge = gleich als Badge;
 # saver = Live-Badges auch im Bildschirmschoner; saver_tap keep = Tippen darauf lässt den Schoner stehen, close beendet ihn
 BADGE_DEFAULTS: dict[str, Any] = {"enabled": True, "row": True, "views": [], "pos": "center", "mode": "bar", "saver": True,
-                                  "saver_tap": "keep"}
+                                  "saver_tap": "keep", "badge_tap": "live"}
 BADGE_POS = ("center", "start", "end")
 BADGE_MODES = ("bar", "badge")
 SAVER_TAPS = ("keep", "close")
+# ab 2.4.7 (HP-130): Tippen auf ein Live-Badge – live = Aktivität aufklappen (Halten/Tippen auf die Aktivität = Entität),
+# entity = Entität als Pop-up (Halten = Aktivität, Verhalten bis 2.4.6)
+BADGE_TAPS = ("live", "entity")
 
 
 def badge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
@@ -146,6 +151,8 @@ def badge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
         out["saver"] = bool(raw["saver"])
     if raw.get("saver_tap") in SAVER_TAPS:
         out["saver_tap"] = raw["saver_tap"]
+    if raw.get("badge_tap") in BADGE_TAPS:
+        out["badge_tap"] = raw["badge_tap"]
     return out
 
 

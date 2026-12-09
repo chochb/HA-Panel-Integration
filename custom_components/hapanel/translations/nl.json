@@ -545,6 +545,9 @@
     },
     "invalid_schedule": {
       "message": "Ongeldig schema: {error}"
+    },
+    "notify_no_display": {
+      "message": "Geen HA Panel-display gekozen"
     }
   },
   "services": {
@@ -581,6 +584,24 @@
         "device_id": {
           "name": "Display",
           "description": "HA Panel-apparaat"
+        }
+      }
+    },
+    "notify": {
+      "name": "Melding sturen",
+      "description": "Melding, live-activiteit of kaart-pop-up naar een of meer displays (zelfde data als notify.hapanel_*; plus card, card_size, popup).",
+      "fields": {
+        "message": {
+          "name": "Tekst",
+          "description": "Tekst van de melding; clear_notification verwijdert die met data.tag."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Kop."
+        },
+        "data": {
+          "name": "Data",
+          "description": "Zoals de Companion-app: tag, color, notification_icon, importance, live_update, progress, entity_id … plus card (kaart of lijst), card_size (normal/wide/fullscreen), popup (kaart meteen tonen)."
         }
       }
     }
