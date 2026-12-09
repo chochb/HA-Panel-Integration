@@ -29,6 +29,11 @@ in [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 > [Beta-Kanal](#beta-versionen-optional). Der Weg zurück zur Shelly-App ist jederzeit möglich, siehe
 > [Zurück zur Shelly-App](#-zurück-zur-shelly-app).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/performance/performance-de-dark.svg">
+  <img alt="Richtwerte-Vergleich auf Low-/Mid-End-Wanddisplays: WebView-Lösungen vs. HA Panel (Seitenwechsel, Detailansichten, Charts, Bilder, dynamische Inhalte, Speicher, Ruckler)" src="docs/images/performance/performance-de-light.svg" width="100%">
+</picture>
+
 ## Inhalt
 
 [Geräte](#unterstützte-geräte) · [Screenshots](#screenshots) · [Funktionen](#funktionen) ·
