@@ -607,6 +607,8 @@ class DeviceHub:
         for key in ("hysteresis", "min_temp", "max_temp"):
             if key in changes:
                 cfg[key] = float(changes[key])
+        if "temp_offset" in changes:
+            cfg["temp_offset"] = round(max(-5.0, min(5.0, float(changes["temp_offset"] or 0))), 1)
         if "presets" in changes:
             cfg["presets"] = {p: float((changes["presets"] or {}).get(p, cfg["presets"][p])) for p in thermostat.TEMPS}
         if changes.get("default") in thermostat.PRESETS:

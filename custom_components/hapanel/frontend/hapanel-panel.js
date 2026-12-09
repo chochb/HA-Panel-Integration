@@ -1944,6 +1944,8 @@ class HaPanelPanel extends HTMLElement {
     c.append(this._sensorPicker(d, t.sensor, (v) => set("sensor", v)));
     c.append(this._row(this._t("Schaltschwelle ±"), this._t("Abstand zur Soll-Temperatur, ab dem das Relais schaltet; größer = seltener schalten"),
       this._num(t.hysteresis, { step: 0.1, min: 0.1, max: 2, unit: "°C" }, (x) => set("hysteresis", x))));
+    c.append(this._row(this._t("Temperatur-Korrektur"), this._t("Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA"),
+      this._num(t.temp_offset ?? 0, { step: 0.1, min: -5, max: 5, unit: "°C" }, (x) => set("temp_offset", x))));
     c.append(this._adv("thermo-main", [this._row(this._t("Ohne HA eigenständig"), this._t("Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite"),
       this._toggle(t.offline_front, (on) => set("offline_front", on)))]));
     const temps = this._card(this._t("Temperaturen"), { help: this._t("Voreinstellungen, die der Zeitplan und „Abwesend“ verwenden") });
@@ -2200,7 +2202,7 @@ class HaPanelPanel extends HTMLElement {
 
   async _saveThermostat(d) {
     const t = this._draft;
-    const changes = { enabled: t.enabled, relay: t.relay, sensor: t.sensor, hysteresis: t.hysteresis, presets: t.presets,
+    const changes = { enabled: t.enabled, relay: t.relay, sensor: t.sensor, hysteresis: t.hysteresis, temp_offset: t.temp_offset ?? 0, presets: t.presets,
       default: t.default, offline_front: t.offline_front, schedule_source: t.schedule_source, helper: t.helper };
     if (t.schedule_source === "own") changes.schedule = t.schedule;
     if (t.enabled && !t.sensor) { this._toast(this._t("Fehler: bitte einen Sensor wählen."), true); return; }

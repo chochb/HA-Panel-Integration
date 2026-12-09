@@ -798,5 +798,7 @@
   "Wetter in der Tiefe": "Pogoda w głębi",
   "Glasscheibe": "Szyba",
   "von hinten nach vorn": "od tyłu do przodu",
-  "Ebenen": "Warstwy"
+  "Ebenen": "Warstwy",
+  "Temperatur-Korrektur": "Korekta temperatury",
+  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Dodawana do wartości czujnika, np. −0,8 °C, gdy czujnik zawyża odczyt; stosowana na wyświetlaczu, także bez HA"
 }

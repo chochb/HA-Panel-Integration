@@ -798,5 +798,7 @@
   "Wetter in der Tiefe": "Weer in de diepte",
   "Glasscheibe": "Glasplaat",
   "von hinten nach vorn": "van achter naar voor",
-  "Ebenen": "Lagen"
+  "Ebenen": "Lagen",
+  "Temperatur-Korrektur": "Temperatuurcorrectie",
+  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Wordt bij de sensorwaarde opgeteld, bijv. −0,8 °C als de sensor te warm meet; toegepast op het display, ook zonder HA"
 }

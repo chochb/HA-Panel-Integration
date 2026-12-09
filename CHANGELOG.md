@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.6b1 (beta)
+
+- Thermostat: new setting "Temperature correction" (−5 … +5 °C in 0.1 steps) for sensors that read too warm or too
+  cold; applied on the display, also while Home Assistant is offline (needs app 2.53b1 or later)
+  ([#34](https://github.com/chochb/HA-Panel-Integration/issues/34)).
+
 ## 2.4.5 (2026-12-09)
 
 Stable release of 2.4.5b1–2.4.5b2:
