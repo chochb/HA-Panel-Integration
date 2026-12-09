@@ -412,6 +412,7 @@ enthalten – nur auf einem Display nutzen, an das man gut herankommt. Details:
    Die Shelly-Entwickleroptionen öffnen sich; unten **Android-Einstellungen öffnen** tippen.
 2. Entwickleroptionen: **USB-Debugging** einschalten.
 3. Rechner per USB anschließen, `adb devices`, am Display bestätigen, dann `adb tcpip 5555`.
+   Ab Firmware 2.8.5 (X2i u. a.) reicht stattdessen **ADB über WLAN aktivieren** in den Entwickleroptionen – ohne Rechner ([#28](https://github.com/chochb/HA-Panel-Integration/issues/28)).
 
 ### 4. Display einrichten
 

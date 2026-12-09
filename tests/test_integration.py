@@ -2003,3 +2003,20 @@ async def test_energy_without_sources(hass: HomeAssistant) -> None:
     cfg = st._energy_setup("de")
     card = cfg["views"][0]["sections"][0]["cards"][0]
     assert card["type"] == "empty-state" and card["title"] == "Energie nicht eingerichtet"
+
+
+async def test_x1i_relay_2_disabled_by_default(hass: HomeAssistant, hass_ws_client) -> None:
+    """GitHub #16: X1i standard base has one output; relay 2 is registered but disabled (2-output base: enable it)."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    reg = er.async_get(hass)
+    device = await hass_ws_client(hass)
+    hw = {"provides": ["start", "relay"], "model": "Cally", "relays": 2}
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "x1i", "app_version": "2.49", "hardware": hw})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    r1 = reg.async_get(reg.async_get_entity_id("switch", "hapanel", "x1i_relay_1"))
+    r2 = reg.async_get(reg.async_get_entity_id("switch", "hapanel", "x1i_relay_2"))
+    assert r1.disabled_by is None
+    assert r2.disabled_by is er.RegistryEntryDisabler.INTEGRATION

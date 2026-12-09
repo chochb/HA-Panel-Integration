@@ -2,6 +2,19 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.5b2 (beta)
+
+- Setup: from firmware 2.8.5 (X2i and others) "Enable ADB over WiFi" in the developer options replaces the USB step
+  ([#28](https://github.com/chochb/HA-Panel-Integration/issues/28)).
+- Shelly Wall Display X1i: relay 2 starts disabled, because the standard base has only one output; enable it in HA for
+  the 2-output power base ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)).
+
+## 2.4.5b1 (beta)
+
+- Automatic dashboards: the Grafit dashboard failed with "Object of type datetime is not JSON serializable" when a live
+  card asked for data with dates (to-do items, calendars, forecasts). Answers are now converted like Home Assistant does
+  ([#29](https://github.com/chochb/HA-Panel-Integration/issues/29)).
+
 ## 2.4.4 (2026-12-08)
 
 Stable release of 2.4.4b1–2.4.4b2:

@@ -81,6 +81,11 @@ class Relay(HwEntity, SwitchEntity):
         self._index = index
         self._attr_translation_key = "relay"
         self._attr_translation_placeholders = {"n": str(index + 1)}
+        # ab 2.4.5b2 (#16): the X1i's standard base has one output, the optional power base two; the bases can't be
+        # told apart (same "relay detect" input), so relay 2 starts disabled there and can be enabled in HA
+        dev = hub.devices.get(dev_id) or {}
+        if index == 1 and "Cally" in (dev.get("model"), (dev.get("hardware") or {}).get("model")):
+            self._attr_entity_registry_enabled_default = False
 
     @property
     def available(self) -> bool:

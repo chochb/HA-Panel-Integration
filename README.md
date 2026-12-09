@@ -401,6 +401,7 @@ them on a display you can reach. Details: [wiki](https://github.com/chochb/HA-Pa
    The Shelly developer options open; at the bottom tap **Open Android settings**.
 2. Developer options: turn on **USB debugging**.
 3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`.
+   From firmware 2.8.5 (X2i and others) just turn on **Enable ADB over WiFi** in the developer options instead – no computer needed ([#28](https://github.com/chochb/HA-Panel-Integration/issues/28)).
 
 ### 4. Set up the display
 
