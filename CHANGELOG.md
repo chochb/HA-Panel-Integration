@@ -2,6 +2,17 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.6 (2026-12-09)
+
+Stable release of 2.4.6b1–2.4.6b2:
+
+- Thermostat: new setting "Temperature correction" (−5 … +5 °C) for sensors that read too warm or too cold
+  ([#34](https://github.com/chochb/HA-Panel-Integration/issues/34)).
+- Shelly displays: Android's own screen timeout is switched off when the display connects; hint to turn off Stargate's
+  display settings ([#32](https://github.com/chochb/HA-Panel-Integration/issues/32)).
+- Automatic dashboards: strategies and section strategies that use `Intl` work again on Home Assistant OS
+  ([#36](https://github.com/chochb/HA-Panel-Integration/issues/36)).
+
 ## 2.4.6b2 (beta)
 
 - Automatic dashboards: strategies and section strategies that use `Intl` (number/date formatting, sorting) work
