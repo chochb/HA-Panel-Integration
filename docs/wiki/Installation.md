@@ -49,6 +49,8 @@ The integration installs via adb over Wi-Fi on port 5555. This has to be switche
    ```
    Unplug the cable. Port 5555 stays open after reboots.
 
+   From firmware 2.8.5 (X2i and others) you can skip the computer: turn on **Enable ADB over WiFi** in the developer options.
+
 ## 4. Set up a display
 
 Two ways, same wizard:
