@@ -8,13 +8,14 @@ pytest.importorskip("homeassistant")
 def test_blueprints_install(tmp_path) -> None:
     """Mitgelieferte Blueprints (2.4.7): ablegen, unverändert lassen, eigene Änderungen nicht überschreiben."""
     from homeassistant.components.blueprint.models import Blueprint
+    from homeassistant.components.blueprint.schemas import BLUEPRINT_SCHEMA
     from homeassistant.util.yaml import load_yaml
 
     from custom_components.hapanel import blueprints
 
     assert blueprints.install(str(tmp_path)) == ["script/hapanel/notify.yaml"]
     dst = tmp_path / "blueprints" / "script" / "hapanel" / "notify.yaml"
-    bp = Blueprint(load_yaml(dst), expected_domain="script")
+    bp = Blueprint(load_yaml(dst), expected_domain="script", schema=BLUEPRINT_SCHEMA)
     assert {"displays", "card", "live", "entity"} <= set(bp.inputs)
     assert blueprints.install(str(tmp_path)) == []
     # alte, unveränderte Fassung wird ersetzt
