@@ -798,5 +798,7 @@
   "Wetter in der Tiefe": "Weather in depth",
   "Glasscheibe": "Pane of glass",
   "von hinten nach vorn": "from back to front",
-  "Ebenen": "Layers"
+  "Ebenen": "Layers",
+  "Temperatur-Korrektur": "Temperature correction",
+  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Added to the sensor value, e.g. −0.8 °C if the sensor reads too warm; applied on the display, also without HA"
 }

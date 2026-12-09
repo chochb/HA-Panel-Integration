@@ -798,5 +798,7 @@
   "Wetter in der Tiefe": "Tiempo en profundidad",
   "Glasscheibe": "Cristal",
   "von hinten nach vorn": "de atrás hacia delante",
-  "Ebenen": "Capas"
+  "Ebenen": "Capas",
+  "Temperatur-Korrektur": "Corrección de temperatura",
+  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Se suma al valor del sensor, p. ej. −0,8 °C si el sensor mide demasiado alto; se aplica en la pantalla, también sin HA"
 }

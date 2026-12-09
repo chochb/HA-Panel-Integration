@@ -4,7 +4,7 @@ Das Display regelt selbst: es liest einen Bluetooth-Sensor (BTHome oder SwitchBo
 schaltet ein Relais nach Zeitplan und Voreinstellungen. HA konfiguriert und zeigt an (climate.py); ohne HA regelt das
 Display weiter. Konfiguration je Display in devices[dev_id]["thermostat"]:
 
-- enabled, relay (0-basiert), sensor (Entitäts-ID in HA), mac/kind (aus dem Gerät des Sensors), hysteresis
+- enabled, relay (0-basiert), sensor (Entitäts-ID in HA), mac/kind (aus dem Gerät des Sensors), hysteresis, temp_offset
 - presets {comfort, eco, sleep, away} in °C, default (Voreinstellung außerhalb der Zeitplan-Blöcke)
 - schedule_source "own" (Zeitplan in der Integration) oder "helper" (Zeitplan-Helfer, nur lesen), helper
 - schedule {mon..sun: [[von, bis, preset], …]} – bei „helper“ aus dem Helfer abgeleitet
@@ -39,6 +39,8 @@ DEFAULTS: dict[str, Any] = {
     "mac": "",
     "kind": "",
     "hysteresis": 0.3,
+    # ab 2.4.5b3 (#34): Korrektur des Sensorwerts in °C, wird am Display angewendet (App ab 2.52b5)
+    "temp_offset": 0.0,
     "presets": {"comfort": 22.0, "eco": 19.0, "sleep": 18.0, "away": 16.0},
     "default": "sleep",
     "schedule_source": "own",

@@ -798,5 +798,7 @@
   "Wetter in der Tiefe": "Meteo in profondità",
   "Glasscheibe": "Vetro",
   "von hinten nach vorn": "da dietro in avanti",
-  "Ebenen": "Livelli"
+  "Ebenen": "Livelli",
+  "Temperatur-Korrektur": "Correzione temperatura",
+  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Viene sommata al valore del sensore, ad es. −0,8 °C se il sensore misura troppo caldo; applicata sul display, anche senza HA"
 }

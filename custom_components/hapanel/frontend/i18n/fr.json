@@ -798,5 +798,7 @@
   "Wetter in der Tiefe": "Météo en profondeur",
   "Glasscheibe": "Vitre",
   "von hinten nach vorn": "de l'arrière vers l'avant",
-  "Ebenen": "Couches"
+  "Ebenen": "Couches",
+  "Temperatur-Korrektur": "Correction de température",
+  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Ajoutée à la valeur du capteur, p. ex. −0,8 °C si le capteur mesure trop chaud ; appliquée sur l'écran, même sans HA"
 }

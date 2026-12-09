@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.5b3 (beta)
+
+- Thermostat: new setting "Temperature correction" (−5 … +5 °C in 0.1 steps) for sensors that read too warm or too
+  cold; applied on the display, also while Home Assistant is offline (needs app 2.52b5 or later)
+  ([#34](https://github.com/chochb/HA-Panel-Integration/issues/34)).
+
 ## 2.4.5b2 (beta)
 
 - Setup: from firmware 2.8.5 (X2i and others) "Enable ADB over WiFi" in the developer options replaces the USB step
