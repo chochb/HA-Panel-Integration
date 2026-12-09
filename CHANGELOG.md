@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.5 (2026-12-09)
+
+Stable release of 2.4.5b1–2.4.5b2:
+
+- Automatic dashboards: the Grafit dashboard loads again (dates in live cards, [#29](https://github.com/chochb/HA-Panel-Integration/issues/29)).
+- Setup: from firmware 2.8.5 "Enable ADB over WiFi" in the developer options replaces the USB step
+  ([#28](https://github.com/chochb/HA-Panel-Integration/issues/28)).
+- Shelly Wall Display X1i: relay 2 starts disabled (standard base has one output)
+  ([#16](https://github.com/chochb/HA-Panel-Integration/issues/16)).
+
 ## 2.4.5b2 (beta)
 
 - Setup: from firmware 2.8.5 (X2i and others) "Enable ADB over WiFi" in the developer options replaces the USB step
