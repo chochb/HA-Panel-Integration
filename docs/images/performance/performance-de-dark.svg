@@ -2,7 +2,7 @@
 <rect width="900" height="644" rx="12" fill="#0d1117"/>
 <text x="32" y="46" font-size="22" font-weight="700" fill="#efefef">HA Panel vs. WebView auf Low-/Mid-End-Wanddisplays</text>
 <text x="32" y="72" font-size="14" fill="#9c9c9c">Shelly Wall Display X2 / X2i / XL · Sonoff NSPanel Pro · <tspan font-weight="700" fill="#efefef">Alle Werte: weniger ist besser</tspan></text>
-<rect x="32" y="90" width="14" height="14" rx="3" fill="#5c5c5c"/><text x="54" y="102" font-size="13" fill="#efefef">WebView-Lösungen (HA-Frontend)</text>
+<rect x="32" y="90" width="14" height="14" rx="3" fill="#5c5c5c"/><text x="54" y="102" font-size="13" fill="#efefef">WebView-Lösungen (HA-Frontend, ohne Theme)</text>
 <rect x="32" y="114" width="14" height="14" rx="3" fill="#338ced"/><text x="54" y="126" font-size="13" fill="#efefef">HA Panel (nativ, inkl. Themes &amp; Extras)</text>
 <text x="32" y="187" font-size="15" font-weight="600" fill="#efefef">Seitenwechsel</text>
 <line x1="295" y1="154" x2="295" y2="212" stroke="#30363d" stroke-width="1"/>
