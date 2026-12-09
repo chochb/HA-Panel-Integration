@@ -2007,6 +2007,8 @@ async def test_energy_without_sources(hass: HomeAssistant) -> None:
 
 async def test_x1i_relay_2_disabled_by_default(hass: HomeAssistant, hass_ws_client) -> None:
     """GitHub #16: X1i standard base has one output; relay 2 is registered but disabled (2-output base: enable it)."""
+    from homeassistant.helpers import entity_registry as er
+
     await _setup(hass)
     reg = er.async_get(hass)
     device = await hass_ws_client(hass)
