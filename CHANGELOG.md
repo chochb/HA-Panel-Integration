@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.5b1 (beta)
+
+- Automatic dashboards: the Grafit dashboard failed with "Object of type datetime is not JSON serializable" when a live
+  card asked for data with dates (to-do items, calendars, forecasts). Answers are now converted like Home Assistant does
+  ([#29](https://github.com/chochb/HA-Panel-Integration/issues/29)).
+
 ## 2.4.4 (2026-12-08)
 
 Stable release of 2.4.4b1–2.4.4b2:

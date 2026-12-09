@@ -116,3 +116,18 @@ def test_live_card_helpers() -> None:
     assert _without_live(cfg) == before
     cfg["views"][0]["sections"][0]["cards"][1]["entity"] = "light.y"
     assert _without_live(cfg) != before
+
+
+def test_bridge_answers_become_plain_json() -> None:
+    """Service responses and events carry datetime/date objects: they must reach the JavaScript engine as ISO text."""
+    import json
+    from datetime import date, datetime, timezone
+
+    from custom_components.hapanel.strategy import _plain
+
+    ans = {"response": {"todo.x": {"items": [{"due": date(2026, 12, 9)}]}},
+           "at": datetime(2026, 12, 9, 6, 0, tzinfo=timezone.utc)}
+    out = _plain(ans)
+    json.dumps(out)
+    assert out["response"]["todo.x"]["items"][0]["due"] == "2026-12-09"
+    assert out["at"].startswith("2026-12-09T06:00:00")

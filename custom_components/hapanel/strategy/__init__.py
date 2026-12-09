@@ -263,7 +263,7 @@ class _Bridge:
         events = (((res or {}).get("response") or {}).get(entity) or {}).get("events") or []
 
         def when(v: Any) -> dict[str, str]:
-            v = str(v or "")
+            v = v.isoformat() if hasattr(v, "isoformat") else str(v or "")
             return {"date": v} if len(v) == 10 else {"dateTime": v}
 
         return [{**e, "start": when(e.get("start")), "end": when(e.get("end"))} for e in events]
@@ -273,6 +273,14 @@ class _Bridge:
             self.conn.async_handle_close()
         except Exception:  # noqa: BLE001 - only cleanup
             pass
+
+
+def _plain(value: Any) -> Any:
+    """Answers of the internal connection are Python objects (service responses, subscription events):
+    datetime, date, set … only become JSON in HA's own encoder, so convert them the same way before V8 gets them."""
+    from homeassistant.helpers.json import json_bytes  # noqa: PLC0415
+
+    return json.loads(json_bytes(value))
 
 
 # --- Engine --------------------------------------------------------------------------------
@@ -582,10 +590,10 @@ class StrategyEngine:
             msg = {k: v for k, v in msg.items() if k != "id"}
             try:
                 if msg.get("type") == "__sub":
-                    return {"ok": await bridge.first_event(msg["msg"])}
+                    return {"ok": _plain(await bridge.first_event(msg["msg"]))}
                 if msg.get("type") == "__api":
-                    return {"ok": await asyncio.wait_for(bridge.calendar_events(str(msg.get("path") or "")), 10)}
-                return {"ok": await bridge.call(msg)}
+                    return {"ok": _plain(await asyncio.wait_for(bridge.calendar_events(str(msg.get("path") or "")), 10))}
+                return {"ok": _plain(await bridge.call(msg))}
             except StrategyError as err:
                 return {"err": {"code": err.code, "message": str(err)}}
             except Exception as err:  # noqa: BLE001 - reported to the strategy
