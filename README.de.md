@@ -31,7 +31,7 @@ in [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/performance/performance-de-dark.svg">
-  <img alt="Richtwerte-Vergleich auf Low-/Mid-End-Wanddisplays: WebView-Lösungen vs. HA Panel (Seitenwechsel, Speicher, flüssige Bilder)" src="docs/images/performance/performance-de-light.svg" width="100%">
+  <img alt="Richtwerte-Vergleich auf Low-/Mid-End-Wanddisplays: WebView-Lösungen vs. HA Panel (Seitenwechsel, Detailansichten, Charts, Bilder, dynamische Inhalte, Speicher, Ruckler)" src="docs/images/performance/performance-de-light.svg" width="100%">
 </picture>
 
 ## Inhalt
