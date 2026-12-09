@@ -110,3 +110,11 @@ def test_pixabay_topic_filter():
     assert not pixabay.fits_topic("flowers, garden", "sea")
     assert pixabay.fits_topic("sea, beach, sunset", "sea", "dusk") and not pixabay.fits_topic("sea, beach", "sea", "dusk")
     assert not pixabay.fits_topic("sea, beach, night", "sea", "day") and pixabay.fits_topic("sea, beach", "sea", None)
+
+
+def test_backdrop_opacity():
+    """ab 2.4.7 (HP-120): Deckkraft 0–100, sonst automatisch (-1)."""
+    assert saver.normalize({})["backdrop_opacity"] == -1
+    assert saver.normalize({"backdrop_opacity": 40})["backdrop_opacity"] == 40
+    assert saver.normalize({"backdrop_opacity": 140})["backdrop_opacity"] == -1
+    assert saver.normalize({"backdrop_opacity": "x"})["backdrop_opacity"] == -1

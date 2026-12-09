@@ -801,5 +801,7 @@
   "Ebenen": "Layers",
   "Temperatur-Korrektur": "Temperature correction",
   "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Added to the sensor value, e.g. −0.8 °C if the sensor reads too warm; applied on the display, also without HA",
-  "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly: turn off the display settings in Shelly Stargate (dimming, screen off). Stargate keeps running in the background and would interfere otherwise. HA Panel turns off Android's own screen timeout itself."
+  "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly: turn off the display settings in Shelly Stargate (dimming, screen off). Stargate keeps running in the background and would interfere otherwise. HA Panel turns off Android's own screen timeout itself.",
+  "Deckkraft der Hinterlegung": "Backdrop opacity",
+  "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "How strongly tiles, gradient and the disc behind the clock darken the photo. Automatic follows the photo's brightness."
 }

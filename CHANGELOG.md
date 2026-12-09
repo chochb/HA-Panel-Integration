@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.7b1 (beta)
+
+- Screensaver: new setting "Backdrop opacity" (automatic or 20–100 %) for the tiles, gradient and the disc behind the
+  clock on photos (HP-120).
+- Live badges: "In the screensaver" is now on by default. Displays that never changed the setting show live badges
+  in the screensaver from now on (HP-132).
+
 ## 2.4.6 (2026-12-09)
 
 Stable release of 2.4.6b1–2.4.6b2:

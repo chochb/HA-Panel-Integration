@@ -801,5 +801,7 @@
   "Ebenen": "Livelli",
   "Temperatur-Korrektur": "Correzione temperatura",
   "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Viene sommata al valore del sensore, ad es. −0,8 °C se il sensore misura troppo caldo; applicata sul display, anche senza HA",
-  "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly: disattiva le impostazioni dello schermo in Shelly Stargate (attenuazione, spegnimento). Stargate continua a funzionare in background e altrimenti interferirebbe. Il timeout dello schermo di Android lo disattiva HA Panel stesso."
+  "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly: disattiva le impostazioni dello schermo in Shelly Stargate (attenuazione, spegnimento). Stargate continua a funzionare in background e altrimenti interferirebbe. Il timeout dello schermo di Android lo disattiva HA Panel stesso.",
+  "Deckkraft der Hinterlegung": "Opacità dello sfondo",
+  "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Quanto scuriscono riquadri, sfumatura e disco dietro l'orologio. Automatico segue la luminosità della foto."
 }

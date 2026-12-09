@@ -49,6 +49,7 @@ DEFAULTS: dict[str, Any] = {
     "transition_ms": 1500,        # Dauer des Übergangs
     "photo_motifs": ["landscape"],  # ab 0.63.0b3: Motive der Pixabay-Wetterfotos (Mehrfachauswahl): landscape | sky | city | forest
     "backdrop": "tiles",          # ab 0.61.0b8: Lesbarkeit auf Fotos: tiles (getönte Kacheln) | scrim (weicher Verlauf) | none
+    "backdrop_opacity": -1,       # ab 2.4.7 (HP-120): Deckkraft der Hinterlegung (auch Uhr-Scheibe) 0–100 %, -1 = automatisch nach Bildhelligkeit
     # ab 0.61.0 (HP-110): Lage und Größe je Inhalt (Raster 3×3; gleiche Stelle = untereinander, nie überlappend),
     # Uhr-Optionen wie die HA-Uhrkarte, Inhalte der Info-Entitäten wie die Kachelkarte
     "positions": {},              # element → tl|tc|tr|ml|c|mr|bl|bc|br (fehlt: Vorgabe je Inhalt)
@@ -184,6 +185,11 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     pm = [x for x in ("landscape", "sky", "city", "forest") if x in pm] if isinstance(pm, list) else []
     out["photo_motifs"] = pm or list(DEFAULTS["photo_motifs"])
     out["backdrop"] = cfg.get("backdrop") if cfg.get("backdrop") in ("tiles", "scrim", "none") else "tiles"
+    try:
+        bo = int(cfg.get("backdrop_opacity", -1))
+    except (TypeError, ValueError):
+        bo = -1
+    out["backdrop_opacity"] = bo if 0 <= bo <= 100 else -1
     pt = cfg.get("photo_transition")
     out["photo_transition"] = pt if pt in PHOTO_TRANSITIONS else DEFAULTS["photo_transition"]
     out["transition_ms"] = max(200, min(5000, int(cfg.get("transition_ms") or DEFAULTS["transition_ms"])))

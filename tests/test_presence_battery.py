@@ -81,7 +81,7 @@ def test_battery_bounds():
 
 
 def test_badge_modes():
-    assert notifications.badge_config(None)["mode"] == "bar" and notifications.badge_config(None)["saver"] is False
+    assert notifications.badge_config(None)["mode"] == "bar" and notifications.badge_config(None)["saver"] is True
     b = notifications.badge_config({"mode": "badge", "saver": 1, "saver_tap": "close"})
     assert b["mode"] == "badge" and b["saver"] is True and b["saver_tap"] == "close"
     assert notifications.badge_config({"mode": "x", "saver_tap": "y"})["mode"] == "bar"

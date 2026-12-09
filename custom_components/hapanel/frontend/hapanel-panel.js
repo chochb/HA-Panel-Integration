@@ -2325,6 +2325,9 @@ class HaPanelPanel extends HTMLElement {
       }
       rows.push(this._row(this._t("Hinterlegung"), { help: this._t("Damit Uhr und Texte auf hellen Fotos lesbar bleiben: getönte Kacheln hinter den Inhalten, ein weicher Verlauf (passt sich der Bildhelligkeit an) oder nichts") },
         this._pick(v.backdrop || "tiles", [["tiles", this._t("Kacheln")], ["scrim", this._t("Weicher Verlauf")], ["none", this._t("Keine")]], (x) => save({ backdrop: x }))));
+      // ab 2.4.7 (HP-120): Deckkraft fest wählbar (gilt auch für die Scheibe hinter der Analoguhr)
+      if ((v.backdrop || "tiles") !== "none" || v.clock_backdrop) rows.push(sub(this._row(this._t("Deckkraft der Hinterlegung"), { help: this._t("Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.") },
+        this._pick(String(v.backdrop_opacity ?? -1), [["-1", this._t("Automatisch")], ["20", "20 %"], ["40", "40 %"], ["60", "60 %"], ["80", "80 %"], ["100", "100 %"]], (x) => save({ backdrop_opacity: Number(x) })))));
       // Bild sofort wechseln; unpassendes Pixabay-Bild dauerhaft aussortieren (wirkt nur bei laufendem Schoner)
       const next = (ban) => this._call({ type: "hapanel/config/saver_next", device_id: d.id, ban });
       if (!grid) rows.push(this._row(this._t("Bild"), { help: this._t("Wirkt, während der Schoner läuft. „Passt nicht“ zeigt das aktuelle Pixabay-Bild nie wieder.") },
