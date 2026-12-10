@@ -1146,7 +1146,7 @@ class HaPanelPanel extends HTMLElement {
   // Inline: `code`, **fett**, *kursiv*, [Text](Ziel), ![Bild](Quelle) – als DOM, kein innerHTML
   _mdInline(text) {
     const out = [];
-    const re = /(!?)\[([^\]]*)\]\(([^)\s]+)[^)]*\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+    const re = /(!?)\[([^\]]*)\]\(([^)\s]+)[^)]*\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|(?<![\w\\])_([^_\s][^_]*)_(?!\w)/g;
     let last = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > last) out.push(text.slice(last, m.index));
@@ -1162,7 +1162,7 @@ class HaPanelPanel extends HTMLElement {
           : this._el("a", { href, target: "_blank", rel: "noopener noreferrer" }, ...this._mdInline(m[2])));
       } else if (m[4] !== undefined) out.push(this._el("code", {}, m[4]));
       else if (m[5] !== undefined) out.push(this._el("b", {}, ...this._mdInline(m[5])));
-      else if (m[6] !== undefined) out.push(this._el("i", {}, ...this._mdInline(m[6])));
+      else if (m[6] !== undefined || m[7] !== undefined) out.push(this._el("i", {}, ...this._mdInline(m[6] ?? m[7])));
       last = re.lastIndex;
     }
     if (last < text.length) out.push(text.slice(last));
