@@ -2,6 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0b1 (beta)
+
+- History of a display (HP-127, app 3.0b1): who or what switched the screen, the screensaver or the local thermostat
+  (touch, proximity, gesture, key, presence, camera motion, notification, timeout, schedule, temperature, Home
+  Assistant). Entries appear in the Home Assistant logbook of the entity, with the user or automation/script when the
+  change came from Home Assistant, and as a new "History" card under System in the sidebar (last 50 per display).
+- Wiki inside Home Assistant (HP-131): the help windows of the sidebar link to the matching wiki page, which opens in
+  the sidebar itself (no GitHub needed), with a link to GitHub. The wiki ships with the integration.
+
 ## 2.4.7b8 (beta)
 
 - Grafit dashboard: running sensor values update live cards at most once per second again (2.4.7b7 sent up to three
