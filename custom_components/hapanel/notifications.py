@@ -32,6 +32,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import slugify
 
 from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, STORAGE_VERSION
+from .ha_compat import display_device
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -84,9 +85,9 @@ SERVICE_FIELDS = {
 
 def notify_display_name(hass: HomeAssistant, dev_id: str, name: str) -> str:
     """Bereich + Gerätename (ab 0.42.2), damit der Dienst wie die Entitäten heißt (notify.hapanel_arbeitszimmer_…)."""
-    from homeassistant.helpers import area_registry as ar, device_registry as dr
+    from homeassistant.helpers import area_registry as ar
 
-    dev = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    dev = display_device(hass, dev_id)
     area = ar.async_get(hass).async_get_area(dev.area_id) if dev and dev.area_id else None
     if area is None or slugify(name).startswith(slugify(area.name)):
         return name
@@ -336,14 +337,12 @@ class Notifier:
     # --- Rückmeldungen vom Display -----------------------------------------------------------------------------
 
     def _event_data(self, dev_id: str, n: dict[str, Any] | None, tag: str) -> dict[str, Any]:
-        from homeassistant.helpers import device_registry as dr
-
         from .devices import display_name
 
         n = n or {}
         out: dict[str, Any] = {k: v for k, v in (n.get("data") or {}).items() if k != "actions" and isinstance(v, (str, int, float, bool))}
         out.update({"tag": tag, "title": n.get("title", ""), "message": n.get("message", "")})
-        dev = dr.async_get(self.hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+        dev = display_device(self.hass, dev_id)
         out["device_id"] = dev.id if dev else None
         out["display"] = display_name(self.hass, dev_id)
         out["service"] = self.services.get(dev_id)

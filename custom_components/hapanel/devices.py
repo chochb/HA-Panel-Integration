@@ -24,6 +24,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import (DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_GESTURE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE,
                     MODEL_VENDORS, SIGNAL_PROVIDERS, STORAGE_VERSION, device_label, is_shelly, model_name)
+from .ha_compat import add_connection, display_device
 
 _LOGGER = logging.getLogger(__name__)
 # ab 2.4.6b2: wait for the first state message (screen on/off) before touching Android's sleep settings
@@ -434,15 +435,14 @@ class DeviceHub:
         return mac
 
     def _apply_mac(self, dev_id: str, mac: str) -> None:
-        reg = dr.async_get(self.hass)
-        device = reg.async_get_device(identifiers={(DOMAIN, dev_id)})
+        device = display_device(self.hass, dev_id)
         if device is None:
             return
         conn = (dr.CONNECTION_NETWORK_MAC, dr.format_mac(mac))
         if conn in device.connections:
             return
         try:
-            reg.async_update_device(device.id, merge_connections={conn})
+            add_connection(self.hass, device, conn)
         except Exception as err:  # noqa: BLE001 - z. B. DeviceConnectionCollisionError (MAC an anderem Gerät)
             _LOGGER.warning("MAC %s für %s nicht eintragbar: %s", mac, dev_id, err)
 

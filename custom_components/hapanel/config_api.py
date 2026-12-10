@@ -21,6 +21,7 @@ from homeassistant.core import HomeAssistant, callback
 from . import assist_satellite, battery, cards, daynight, gestures, layout, presence, saver, thermostat
 from .const import DOMAIN, STATIC_URL, is_shelly
 from .devices import DeviceError, display_name, get_hub
+from .ha_compat import display_device
 
 PANEL_URL = "hapanel"
 _VERSION = json.loads((Path(__file__).parent / "manifest.json").read_text(encoding="utf-8")).get("version")
@@ -159,15 +160,13 @@ def ws_config_badges(hass: HomeAssistant, connection: websocket_api.ActiveConnec
 
 
 def _ha_device(hass: HomeAssistant, dev_id: str, dev: dict[str, Any]) -> str | None:
-    from homeassistant.helpers import device_registry as dr
-
     from . import migrate
 
     if (dev.get("app") or "hapanel") == "stargate":
         pair = migrate.shelly_counterpart(hass, dev.get("network") or {})
         if pair:
             return pair[1].id
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    device = display_device(hass, dev_id)
     return device.id if device else None
 
 
@@ -180,9 +179,9 @@ def _shelly_title(hass: HomeAssistant, dev: dict[str, Any]) -> str | None:
 
 def _area(hass: HomeAssistant, dev_id: str) -> str | None:
     """Bereich (Raum) des Displays laut Geräteregister (ab 0.46.1: Reiter der Seitenleiste)."""
-    from homeassistant.helpers import area_registry as ar, device_registry as dr
+    from homeassistant.helpers import area_registry as ar
 
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    device = display_device(hass, dev_id)
     if device is None or not device.area_id:
         return None
     area = ar.async_get(hass).async_get_area(device.area_id)
