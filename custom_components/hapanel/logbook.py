@@ -22,13 +22,22 @@ def message(data: dict[str, Any], lang: str) -> str:
 
 
 @callback
+def _display(hass: HomeAssistant, dev_id: Any) -> str:
+    """Name des Displays, wenn es keine Entität gibt (z. B. Schoner ohne Schalter)."""
+    if not dev_id:
+        return "HA Panel"
+    from .devices import display_name, get_hub  # noqa: PLC0415
+
+    return display_name(hass, dev_id, get_hub(hass).devices.get(dev_id))
+
+
 def async_describe_events(hass: HomeAssistant, async_describe_event: Callable[[str, str, Callable[[Event], dict[str, str]]], None]) -> None:
     @callback
     def describe(event: Event) -> dict[str, str]:
         data = event.data
         entity_id = data.get("entity_id")
         st = hass.states.get(entity_id) if entity_id else None
-        out = {LOGBOOK_ENTRY_NAME: st.name if st else "HA Panel", LOGBOOK_ENTRY_MESSAGE: message(dict(data), lang_of(hass.config.language))}
+        out = {LOGBOOK_ENTRY_NAME: st.name if st else _display(hass, data.get("device_id")), LOGBOOK_ENTRY_MESSAGE: message(dict(data), lang_of(hass.config.language))}
         if entity_id:
             out[LOGBOOK_ENTRY_ENTITY_ID] = entity_id
         return out
