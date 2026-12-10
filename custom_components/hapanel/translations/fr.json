@@ -266,7 +266,11 @@
               "from_left": "Depuis le bord gauche",
               "from_right": "Depuis le bord droit",
               "from_top": "Depuis le bord supérieur",
-              "from_bottom": "Depuis le bord inférieur"
+              "from_bottom": "Depuis le bord inférieur",
+              "saver_left": "Balayer à gauche dans l'économiseur",
+              "saver_right": "Balayer à droite dans l'économiseur",
+              "saver_up": "Balayer vers le haut dans l'économiseur",
+              "saver_down": "Balayer vers le bas dans l'économiseur"
             }
           }
         }
@@ -286,7 +290,8 @@
               "tap_3": "Toucher (3 doigts)",
               "double_3": "Double toucher (3 doigts)",
               "triple_3": "Triple toucher (3 doigts)",
-              "long_3": "Appui long (3 doigts)"
+              "long_3": "Appui long (3 doigts)",
+              "saver_double": "Double appui dans l'économiseur"
             }
           }
         }

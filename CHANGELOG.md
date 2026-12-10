@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.7b6 (beta)
+
+- Screensaver gestures (HP-115, app 2.54b5): new switch "Gestures in screensaver" (on by default). Swiping left/right
+  shows the next/previous photo, up goes to the dashboard, down turns the screen off, a double tap pauses the
+  slideshow; a single tap closes the screensaver as before. Each gesture can be reassigned under Advanced, including
+  "Send to HA" (new event types on the Swipe/Tap entities). Swiping down with two fingers now starts the
+  screensaver (added once to existing gesture lists if that sequence is free).
+- Screensaver info entities (HP-121): optional multi-line layout (name above, value below) and a name per entity
+  like the tile card (entity, device, area, floor or own text).
+
 ## 2.4.7b5 (beta)
 
 - `hapanel.notify`: displays and areas are now fields with a device/area picker instead of a filtered target, as

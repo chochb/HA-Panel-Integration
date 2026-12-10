@@ -806,5 +806,22 @@
   "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "How strongly tiles, gradient and the disc behind the clock darken the photo. Automatic follows the photo's brightness.",
   "Tippen auf ein Badge": "Tapping a badge",
   "Aktivität öffnen": "Open activity",
-  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Activity: tapping expands the live activity; holding, or tapping the activity, shows the entity as a pop-up. Entity: tapping shows the entity right away, holding expands the activity."
+  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Activity: tapping expands the live activity; holding, or tapping the activity, shows the entity as a pop-up. Entity: tapping shows the entity right away, holding expands the activity.",
+  "Gesten im Schoner": "Gestures in screensaver",
+  "Wischen und Doppeltippen steuern den Schoner, statt ihn zu beenden. Einfaches Tippen beendet ihn wie bisher. Belegung unter Erweitert.": "Swipes and double tap control the screensaver instead of closing it. A single tap closes it as before. Assignment under Advanced.",
+  "Nächstes Foto": "Next photo",
+  "Voriges Foto": "Previous photo",
+  "Diashow anhalten/fortsetzen": "Pause/resume slideshow",
+  "Zum Dashboard": "To dashboard",
+  "An HA senden": "Send to HA",
+  "„An HA senden“ löst die Ereignis-Entität Wischen bzw. Tippen aus (z. B. „Im Bildschirmschoner nach links wischen“).": "“Send to HA” fires the Swipe or Tap event entity (e.g. “Swipe left in screensaver”).",
+  "Nach links wischen": "Swipe left",
+  "Nach rechts wischen": "Swipe right",
+  "Nach oben wischen": "Swipe up",
+  "Nach unten wischen": "Swipe down",
+  "Doppelt tippen": "Double tap",
+  "Mehrzeilig": "Multi-line",
+  "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Name on top, value below, instead of “Name: value” on one line",
+  "Namen": "Names",
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "As in the tile card: entity, device, area, floor or own text. Empty = entity name."
 }

@@ -806,5 +806,22 @@
   "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Quanto scuriscono riquadri, sfumatura e disco dietro l'orologio. Automatico segue la luminosità della foto.",
   "Tippen auf ein Badge": "Tocco su un badge",
   "Aktivität öffnen": "Apri attività",
-  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Attività: il tocco espande l'attività live; tenere premuto o toccare l'attività mostra l'entità come pop-up. Entità: il tocco mostra subito l'entità, tenere premuto espande l'attività."
+  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Attività: il tocco espande l'attività live; tenere premuto o toccare l'attività mostra l'entità come pop-up. Entità: il tocco mostra subito l'entità, tenere premuto espande l'attività.",
+  "Gesten im Schoner": "Gesti nel salvaschermo",
+  "Wischen und Doppeltippen steuern den Schoner, statt ihn zu beenden. Einfaches Tippen beendet ihn wie bisher. Belegung unter Erweitert.": "Scorrimenti e doppio tocco controllano il salvaschermo invece di chiuderlo. Un tocco singolo lo chiude come prima. Assegnazione in Avanzate.",
+  "Nächstes Foto": "Foto successiva",
+  "Voriges Foto": "Foto precedente",
+  "Diashow anhalten/fortsetzen": "Pausa/riprendi presentazione",
+  "Zum Dashboard": "Alla dashboard",
+  "An HA senden": "Invia a HA",
+  "„An HA senden“ löst die Ereignis-Entität Wischen bzw. Tippen aus (z. B. „Im Bildschirmschoner nach links wischen“).": "«Invia a HA» attiva l'entità evento Scorrimento o Tocco (es. «Scorri a sinistra nel salvaschermo»).",
+  "Nach links wischen": "Scorri a sinistra",
+  "Nach rechts wischen": "Scorri a destra",
+  "Nach oben wischen": "Scorri in alto",
+  "Nach unten wischen": "Scorri in basso",
+  "Doppelt tippen": "Doppio tocco",
+  "Mehrzeilig": "Su più righe",
+  "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Nome sopra, valore sotto, invece di «Nome: valore» su una riga",
+  "Namen": "Nomi",
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Come nella scheda riquadro: entità, dispositivo, area, piano o testo proprio. Vuoto = nome dell'entità."
 }

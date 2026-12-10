@@ -266,7 +266,11 @@
               "from_left": "Vanaf linkerrand",
               "from_right": "Vanaf rechterrand",
               "from_top": "Vanaf bovenrand",
-              "from_bottom": "Vanaf onderrand"
+              "from_bottom": "Vanaf onderrand",
+              "saver_left": "Naar links vegen in schermbeveiliging",
+              "saver_right": "Naar rechts vegen in schermbeveiliging",
+              "saver_up": "Omhoog vegen in schermbeveiliging",
+              "saver_down": "Omlaag vegen in schermbeveiliging"
             }
           }
         }
@@ -286,7 +290,8 @@
               "tap_3": "Tikken (3 vingers)",
               "double_3": "Dubbeltikken (3 vingers)",
               "triple_3": "Driemaal tikken (3 vingers)",
-              "long_3": "Lang indrukken (3 vingers)"
+              "long_3": "Lang indrukken (3 vingers)",
+              "saver_double": "Dubbeltikken in schermbeveiliging"
             }
           }
         }

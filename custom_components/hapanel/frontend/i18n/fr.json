@@ -806,5 +806,22 @@
   "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Intensité d'assombrissement des tuiles, du dégradé et du disque derrière l'horloge. Automatique suit la luminosité de la photo.",
   "Tippen auf ein Badge": "Toucher un badge",
   "Aktivität öffnen": "Ouvrir l'activité",
-  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Activité : toucher déplie l'activité en direct ; un appui long ou un toucher sur l'activité affiche l'entité en pop-up. Entité : toucher affiche directement l'entité, un appui long déplie l'activité."
+  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Activité : toucher déplie l'activité en direct ; un appui long ou un toucher sur l'activité affiche l'entité en pop-up. Entité : toucher affiche directement l'entité, un appui long déplie l'activité.",
+  "Gesten im Schoner": "Gestes dans l'économiseur",
+  "Wischen und Doppeltippen steuern den Schoner, statt ihn zu beenden. Einfaches Tippen beendet ihn wie bisher. Belegung unter Erweitert.": "Les balayages et le double appui pilotent l'économiseur au lieu de le fermer. Un simple appui le ferme comme avant. Attribution sous Avancé.",
+  "Nächstes Foto": "Photo suivante",
+  "Voriges Foto": "Photo précédente",
+  "Diashow anhalten/fortsetzen": "Pause/reprise du diaporama",
+  "Zum Dashboard": "Vers le tableau de bord",
+  "An HA senden": "Envoyer à HA",
+  "„An HA senden“ löst die Ereignis-Entität Wischen bzw. Tippen aus (z. B. „Im Bildschirmschoner nach links wischen“).": "« Envoyer à HA » déclenche l'entité d'événement Balayage ou Appui (p. ex. « Balayer à gauche dans l'économiseur »).",
+  "Nach links wischen": "Balayer à gauche",
+  "Nach rechts wischen": "Balayer à droite",
+  "Nach oben wischen": "Balayer vers le haut",
+  "Nach unten wischen": "Balayer vers le bas",
+  "Doppelt tippen": "Double appui",
+  "Mehrzeilig": "Sur plusieurs lignes",
+  "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Nom en haut, valeur en dessous, au lieu de « Nom : valeur » sur une ligne",
+  "Namen": "Noms",
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Comme la carte tuile : entité, appareil, pièce, étage ou texte libre. Vide = nom de l'entité."
 }

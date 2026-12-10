@@ -266,7 +266,11 @@
               "from_left": "From left edge",
               "from_right": "From right edge",
               "from_top": "From top edge",
-              "from_bottom": "From bottom edge"
+              "from_bottom": "From bottom edge",
+              "saver_left": "Swipe left in screensaver",
+              "saver_right": "Swipe right in screensaver",
+              "saver_up": "Swipe up in screensaver",
+              "saver_down": "Swipe down in screensaver"
             }
           }
         }
@@ -286,7 +290,8 @@
               "tap_3": "Tap (3 fingers)",
               "double_3": "Double tap (3 fingers)",
               "triple_3": "Triple tap (3 fingers)",
-              "long_3": "Long press (3 fingers)"
+              "long_3": "Long press (3 fingers)",
+              "saver_double": "Double tap in screensaver"
             }
           }
         }

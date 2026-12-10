@@ -1593,6 +1593,25 @@ class HaPanelPanel extends HTMLElement {
         this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => save({ present: x })))]);
   }
 
+  // ab 2.4.7b6 (HP-121): Name einer Entität mit HA-eigener Auswahl (Selektor entity_name wie im Kachel-Editor),
+  // ohne sie ein Textfeld (eigener Name).
+  _nameSel(entity, value, onchange) {
+    const label = this._hass?.states?.[entity]?.attributes?.friendly_name || entity;
+    if (customElements.get("ha-selector")) {
+      const sel = document.createElement("ha-selector");
+      sel.hass = this._hass;
+      sel.selector = { entity_name: {} };
+      sel.context = { entity };
+      sel.value = value;
+      sel.label = label;
+      sel.className = "target";
+      sel.style.flex = "1";
+      sel.addEventListener("value-changed", (ev) => { ev.stopPropagation(); onchange(ev.detail?.value); });
+      return sel;
+    }
+    return this._row(label, null, this._text(typeof value === "string" ? value : "", { placeholder: label }, (x) => onchange(x)));
+  }
+
   // Ziel wie in Automationen (ab 2.4.0b4): HA-eigene Auswahl (ha-selector target: Suche nach Name, Gerät, Bereich;
   // Bereiche/Geräte aufklappen und einzelne Melder abwählen). Ohne sie: einfache Liste + Bereich.
   _targetPicker(target, onchange) {
@@ -2251,6 +2270,18 @@ class HaPanelPanel extends HTMLElement {
         ["media", this._t("Wiedergabe"), this._t("Mediaplayer (bis zu 4) erscheinen nur, während etwas spielt: Titel, Künstler, optional kleines Cover, ohne Tasten")]])
         main.push(this._row(l, h ? { help: h } : null, this._el("span", { class: "val svsum" }, sum[k]), this._svBtn(k)));
     }
+    // ab 2.4.7b6 (HP-115): Gesten im Schoner (App ab 2.54b5); Belegung je Geste unter Erweitert
+    main.push(this._row(this._t("Gesten im Schoner"), { help: this._t("Wischen und Doppeltippen steuern den Schoner, statt ihn zu beenden. Einfaches Tippen beendet ihn wie bisher. Belegung unter Erweitert.") },
+      this._toggle(v.gestures !== false, (on) => save({ gestures: on }))));
+    if (v.gestures !== false) {
+      const GA = [["none", this._t("Schoner beenden")], ["next", this._t("Nächstes Foto")], ["prev", this._t("Voriges Foto")], ["pause", this._t("Diashow anhalten/fortsetzen")],
+        ["close", this._t("Zum Dashboard")], ["screen_off", this._t("Bildschirm aus")], ["ha", this._t("An HA senden")]];
+      const ga = v.gesture_actions || {};
+      const GD = { left: "next", right: "prev", up: "close", down: "screen_off", double: "pause" };
+      mainAdv.push(this._group(this._t("Gesten im Schoner"), this._t("„An HA senden“ löst die Ereignis-Entität Wischen bzw. Tippen aus (z. B. „Im Bildschirmschoner nach links wischen“).")));
+      for (const [k, l] of [["left", this._t("Nach links wischen")], ["right", this._t("Nach rechts wischen")], ["up", this._t("Nach oben wischen")], ["down", this._t("Nach unten wischen")], ["double", this._t("Doppelt tippen")]])
+        mainAdv.push(this._row(l, null, this._select(ga[k] || GD[k], GA, (x) => save({ gesture_actions: { ...GD, ...ga, [k]: x } }))));
+    }
     mainAdv.push(this._row(this._t("Helligkeit im Schoner"), { help: this._t("0 = wie im Dashboard") }, num("dim", 0, 100, 5, "%")));
     if (v.content !== "dashboard") mainAdv.push(this._row(this._t("Anordnung"), { help: this._t("Lage und Größe aller Inhalte auf die Vorgabe zurücksetzen") },
       this._el("button", { class: "t", onclick: () => save({ positions: {}, sizes: {} }) }, this._t("Zurücksetzen"))));
@@ -2442,6 +2473,14 @@ class HaPanelPanel extends HTMLElement {
       const EC = ["icon", "name", "state", "last_changed"];
       out.push(this._exp("Inhalt", this._t("Inhalt"), "mdi:text-box-outline", [["icon", this._t("Symbol")], ["name", this._t("Name")], ["state", this._t("Zustand")], ["last_changed", this._t("Zuletzt geändert")]].map(([k, l]) =>
         this._row(l, null, this._toggle(flags("entity_content", ["name", "state"], k), (on) => flip("entity_content", ["name", "state"], k, on, EC))))));
+      // ab 2.4.7b6 (HP-121): Name je Entität wie bei der Kachelkarte; mehrzeilig
+      const names = v.entity_names || {};
+      const setName = (e, x) => { const nn = { ...names }; if (x === undefined || x === null || x === "" || (Array.isArray(x) && !x.length)) delete nn[e]; else nn[e] = x; save({ entity_names: nn }); };
+      const nameRows = list.map((e) => this._el("div", { class: "erow" }, this._nameSel(e, names[e], (x) => setName(e, x))));
+      out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [
+        this._row(this._t("Mehrzeilig"), { help: this._t("Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile") }, this._toggle(!!v.entity_multiline, (on) => save({ entity_multiline: on }))),
+        ...(list.length ? [this._group(this._t("Namen"), this._t("Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität."))] : []),
+        ...nameRows]));
       out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", place("entities")));
     } else if (kind === "media") {
       const list = [...(v.media || [])];

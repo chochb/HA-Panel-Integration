@@ -806,5 +806,22 @@
   "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Hoe sterk tegels, verloop en de schijf achter de klok verdonkeren. Automatisch volgt de helderheid van de foto.",
   "Tippen auf ein Badge": "Tikken op een badge",
   "Aktivität öffnen": "Activiteit openen",
-  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Activiteit: tikken klapt de live-activiteit open; vasthouden of tikken op de activiteit toont de entiteit als pop-up. Entiteit: tikken toont meteen de entiteit, vasthouden klapt de activiteit open."
+  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Activiteit: tikken klapt de live-activiteit open; vasthouden of tikken op de activiteit toont de entiteit als pop-up. Entiteit: tikken toont meteen de entiteit, vasthouden klapt de activiteit open.",
+  "Gesten im Schoner": "Gebaren in schermbeveiliging",
+  "Wischen und Doppeltippen steuern den Schoner, statt ihn zu beenden. Einfaches Tippen beendet ihn wie bisher. Belegung unter Erweitert.": "Vegen en dubbeltikken bedienen de schermbeveiliging in plaats van haar te sluiten. Eén tik sluit haar zoals voorheen. Toewijzing onder Geavanceerd.",
+  "Nächstes Foto": "Volgende foto",
+  "Voriges Foto": "Vorige foto",
+  "Diashow anhalten/fortsetzen": "Diavoorstelling pauzeren/hervatten",
+  "Zum Dashboard": "Naar dashboard",
+  "An HA senden": "Naar HA sturen",
+  "„An HA senden“ löst die Ereignis-Entität Wischen bzw. Tippen aus (z. B. „Im Bildschirmschoner nach links wischen“).": "„Naar HA sturen” activeert de gebeurtenisentiteit Vegen of Tikken (bijv. „Naar links vegen in schermbeveiliging”).",
+  "Nach links wischen": "Naar links vegen",
+  "Nach rechts wischen": "Naar rechts vegen",
+  "Nach oben wischen": "Omhoog vegen",
+  "Nach unten wischen": "Omlaag vegen",
+  "Doppelt tippen": "Dubbeltikken",
+  "Mehrzeilig": "Meerregelig",
+  "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Naam boven, waarde eronder, in plaats van „Naam: waarde” op één regel",
+  "Namen": "Namen",
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Zoals bij de tegelkaart: entiteit, apparaat, ruimte, verdieping of eigen tekst. Leeg = naam van de entiteit."
 }

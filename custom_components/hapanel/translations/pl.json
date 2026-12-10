@@ -266,7 +266,11 @@
               "from_left": "Od lewej krawędzi",
               "from_right": "Od prawej krawędzi",
               "from_top": "Od górnej krawędzi",
-              "from_bottom": "Od dolnej krawędzi"
+              "from_bottom": "Od dolnej krawędzi",
+              "saver_left": "Przesuń w lewo w wygaszaczu",
+              "saver_right": "Przesuń w prawo w wygaszaczu",
+              "saver_up": "Przesuń w górę w wygaszaczu",
+              "saver_down": "Przesuń w dół w wygaszaczu"
             }
           }
         }
@@ -286,7 +290,8 @@
               "tap_3": "Dotknięcie (3 palce)",
               "double_3": "Podwójne dotknięcie (3 palce)",
               "triple_3": "Potrójne dotknięcie (3 palce)",
-              "long_3": "Długie naciśnięcie (3 palce)"
+              "long_3": "Długie naciśnięcie (3 palce)",
+              "saver_double": "Podwójne dotknięcie w wygaszaczu"
             }
           }
         }

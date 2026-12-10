@@ -33,7 +33,22 @@ MAX_COMBOS = 30
 MAX_STEPS = 12
 DEFAULTS: list[dict[str, Any]] = [
     {"name": "Notfall-Neustart", "seq": "tap1,tap1,tap1,tap1,tap1,down1", "action": "restart"},
+    # ab 2.4.7b6 (HP-115): mit 2 Fingern nach unten wischen startet den Bildschirmschoner
+    {"name": "Bildschirmschoner", "seq": "down2", "action": "saver"},
 ]
+SAVER_DEFAULT = DEFAULTS[1]
+
+
+def add_saver_default(dev: dict[str, Any]) -> bool:
+    """Einmalig (Flag gesture_saver_default) die Schoner-Geste ergänzen, wenn die Folge noch frei ist. True = geändert."""
+    if dev.get("gesture_saver_default"):
+        return False
+    dev["gesture_saver_default"] = True
+    combos = config(dev)
+    if any(c["seq"] == SAVER_DEFAULT["seq"] for c in combos) or len(combos) >= MAX_COMBOS:
+        return True
+    dev["gesture_combos"] = normalize([*combos, dict(SAVER_DEFAULT)])
+    return True
 
 
 def _combo(c: Any) -> dict[str, Any] | None:

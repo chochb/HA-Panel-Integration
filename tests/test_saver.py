@@ -118,3 +118,33 @@ def test_backdrop_opacity():
     assert saver.normalize({"backdrop_opacity": 40})["backdrop_opacity"] == 40
     assert saver.normalize({"backdrop_opacity": 140})["backdrop_opacity"] == -1
     assert saver.normalize({"backdrop_opacity": "x"})["backdrop_opacity"] == -1
+
+
+def test_gestures_and_entity_names():
+    """ab 2.4.7b6 (HP-115/121): Gesten im Schoner, Namen und mehrzeilige Info-Entitäten."""
+    cfg = saver.normalize({})
+    assert cfg["gestures"] is True and cfg["gesture_actions"]["left"] == "next" and cfg["gesture_actions"]["double"] == "pause"
+    cfg = saver.normalize({"gestures": False, "gesture_actions": {"left": "ha", "up": "bogus", "x": "next"}})
+    assert cfg["gestures"] is False and cfg["gesture_actions"]["left"] == "ha" and cfg["gesture_actions"]["up"] == "close"
+    assert set(cfg["gesture_actions"]) == set(saver.GESTURE_KINDS)
+    cfg = saver.normalize({"entities": ["sensor.a", "sensor.b", "sensor.c"], "entity_multiline": 1, "entity_names": {
+        "sensor.a": " Küche ", "sensor.b": {"type": "area"}, "sensor.c": [{"type": "device"}, {"type": "text", "text": "x"}, {"type": "bad"}],
+        "sensor.gone": "weg"}})
+    assert cfg["entity_multiline"] is True
+    assert cfg["entity_names"] == {"sensor.a": "Küche", "sensor.b": {"type": "area"},
+                                   "sensor.c": [{"type": "device"}, {"type": "text", "text": "x"}]}
+    assert saver.normalize({"entities": ["sensor.a"], "entity_names": {"sensor.a": ""}})["entity_names"] == {}
+
+
+def test_saver_gesture_default_once():
+    """ab 2.4.7b6 (HP-115): Schoner-Geste (2 Finger nach unten) einmalig ergänzen, nicht über eigene Belegung."""
+    from custom_components.hapanel import gestures
+
+    dev: dict = {"hardware": {"gesture_combos": [{"name": "Notfall-Neustart", "seq": "tap1,tap1,tap1,tap1,tap1,down1", "action": "restart"}]}}
+    assert gestures.add_saver_default(dev) is True
+    assert [c["seq"] for c in dev["gesture_combos"]] == ["tap1,tap1,tap1,tap1,tap1,down1", "down2"]
+    dev["gesture_combos"] = dev["gesture_combos"][:1]
+    assert gestures.add_saver_default(dev) is False and len(dev["gesture_combos"]) == 1
+    assert [c["seq"] for c in gestures.config({})] == ["tap1,tap1,tap1,tap1,tap1,down1", "down2"]
+    taken = {"gesture_combos": [{"name": "Radio", "seq": "down2", "action": "ha"}]}
+    assert gestures.add_saver_default(taken) is True and taken["gesture_combos"] == [{"name": "Radio", "seq": "down2", "action": "ha"}]

@@ -806,5 +806,22 @@
   "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Cuánto oscurecen las fichas, el degradado y el disco detrás del reloj. Automático se adapta al brillo de la foto.",
   "Tippen auf ein Badge": "Tocar una insignia",
   "Aktivität öffnen": "Abrir actividad",
-  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Actividad: tocar despliega la actividad en vivo; mantener pulsado o tocar la actividad muestra la entidad como ventana emergente. Entidad: tocar muestra la entidad directamente, mantener pulsado despliega la actividad."
+  "Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.": "Actividad: tocar despliega la actividad en vivo; mantener pulsado o tocar la actividad muestra la entidad como ventana emergente. Entidad: tocar muestra la entidad directamente, mantener pulsado despliega la actividad.",
+  "Gesten im Schoner": "Gestos en el salvapantallas",
+  "Wischen und Doppeltippen steuern den Schoner, statt ihn zu beenden. Einfaches Tippen beendet ihn wie bisher. Belegung unter Erweitert.": "Deslizar y el doble toque controlan el salvapantallas en lugar de cerrarlo. Un toque simple lo cierra como antes. Asignación en Avanzado.",
+  "Nächstes Foto": "Foto siguiente",
+  "Voriges Foto": "Foto anterior",
+  "Diashow anhalten/fortsetzen": "Pausar/reanudar presentación",
+  "Zum Dashboard": "Al panel",
+  "An HA senden": "Enviar a HA",
+  "„An HA senden“ löst die Ereignis-Entität Wischen bzw. Tippen aus (z. B. „Im Bildschirmschoner nach links wischen“).": "«Enviar a HA» dispara la entidad de evento Deslizar o Tocar (p. ej. «Deslizar a la izquierda en el salvapantallas»).",
+  "Nach links wischen": "Deslizar a la izquierda",
+  "Nach rechts wischen": "Deslizar a la derecha",
+  "Nach oben wischen": "Deslizar hacia arriba",
+  "Nach unten wischen": "Deslizar hacia abajo",
+  "Doppelt tippen": "Doble toque",
+  "Mehrzeilig": "Varias líneas",
+  "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Nombre arriba, valor debajo, en lugar de «Nombre: valor» en una línea",
+  "Namen": "Nombres",
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Como en la tarjeta de mosaico: entidad, dispositivo, área, planta o texto propio. Vacío = nombre de la entidad."
 }

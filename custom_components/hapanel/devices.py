@@ -392,6 +392,8 @@ class DeviceHub:
         if is_shelly(entry) and entry.get("app") != "stargate":
             self.hass.async_create_background_task(self.async_android_sleep_off(dev_id), f"hapanel android sleep {dev_id}")
         # ab 1.3.0 auch für die Tastenbelegung (Werkseinstellung Ein/Aus-Taste)
+        # ab 2.4.7b6 (HP-115): push_gestures ergänzt einmalig die Schoner-Geste (2 Finger nach unten); ohne gespeicherte
+        # Liste bringt die App (ab 2.54b5) sie selbst mit
         if isinstance(entry.get("gesture_combos"), list) or isinstance(entry.get("key_actions"), list) or "power" in ((entry.get("hardware") or {}).get("buttons") or []):
             self.push_gestures(dev_id)
 
@@ -747,6 +749,8 @@ class DeviceHub:
 
         send = self.online.get(dev_id)
         dev = self.devices.get(dev_id)
+        if dev is not None and gestures.add_saver_default(dev):
+            self._save()
         if send is not None and dev is not None:
             send(gestures.payload(dev))
 
@@ -759,6 +763,8 @@ class DeviceHub:
         if dev is None:
             raise DeviceError("device_unknown", "Unknown display")
         dev["gesture_combos"] = gestures.normalize(combos)
+        # ab 2.4.7b6: selbst gesetzte Liste gilt, die Schoner-Geste wird danach nicht mehr ergänzt
+        dev["gesture_saver_default"] = True
         # Ereignistypen der Entität „Geste“ = Namen der Kombinationen mit Aktion „ha“
         hw = dict(dev.get("hardware") or {})
         hw["gestures"] = [c["name"] for c in dev["gesture_combos"] if c["action"] == "ha"]

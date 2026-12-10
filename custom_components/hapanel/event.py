@@ -20,8 +20,9 @@ from .entity import HwEntity, async_setup_display_platform, hw_buttons
 
 PRESS_TYPES = ["short", "double", "triple", "long"]
 SWIPE_TYPES = [f"{d}_{n}" for n in (2, 3) for d in ("left", "right", "up", "down")] + [
-    "from_left", "from_right", "from_top", "from_bottom"]  # ab 0.50.0: vom Rand (ein Finger)
-TAP_TYPES = ["double_1", "triple_1", "long_1"] + [f"{k}_{n}" for n in (2, 3) for k in ("tap", "double", "triple", "long")]
+    "from_left", "from_right", "from_top", "from_bottom"] + [  # ab 0.50.0: vom Rand (ein Finger)
+    "saver_left", "saver_right", "saver_up", "saver_down"]  # ab 2.4.7b6 (HP-115): Wischen im Bildschirmschoner (Aktion „An HA“)
+TAP_TYPES = ["double_1", "triple_1", "long_1"] + [f"{k}_{n}" for n in (2, 3) for k in ("tap", "double", "triple", "long")] + ["saver_double"]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:

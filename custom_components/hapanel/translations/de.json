@@ -266,7 +266,11 @@
               "from_left": "Vom linken Rand",
               "from_right": "Vom rechten Rand",
               "from_top": "Vom oberen Rand",
-              "from_bottom": "Vom unteren Rand"
+              "from_bottom": "Vom unteren Rand",
+              "saver_left": "Im Bildschirmschoner nach links wischen",
+              "saver_right": "Im Bildschirmschoner nach rechts wischen",
+              "saver_up": "Im Bildschirmschoner nach oben wischen",
+              "saver_down": "Im Bildschirmschoner nach unten wischen"
             }
           }
         }
@@ -286,7 +290,8 @@
               "tap_3": "Tippen (3 Finger)",
               "double_3": "Doppeltippen (3 Finger)",
               "triple_3": "Dreifachtippen (3 Finger)",
-              "long_3": "Lang drücken (3 Finger)"
+              "long_3": "Lang drücken (3 Finger)",
+              "saver_double": "Im Bildschirmschoner doppelt tippen"
             }
           }
         }

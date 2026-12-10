@@ -64,7 +64,17 @@ DEFAULTS: dict[str, Any] = {
     "forecast_photo": False,      # ab 1.2.0b2: Quelle weather – im Wechsel auch ein Vorhersage-Bild (heute, ab 18 Uhr morgen)
     "entity_content": ["name", "state"],  # icon, name, state, last_changed
     "media_content": ["title", "artist"],  # title, artist, album, app
+    # ab 2.4.7b6 (HP-115): Gesten im Schoner (App ab 2.54b5); ohne Belegung beendet die Berührung ihn wie bisher
+    "gestures": True,
+    "gesture_actions": {"left": "next", "right": "prev", "up": "close", "down": "screen_off", "double": "pause"},
+    # ab 2.4.7b6 (HP-121): Info-Entitäten mehrzeilig (Name oben, Wert darunter) und Name je Entität
+    # (Text oder wie die Kachelkarte: {"type": entity|device|area|floor|text, "text": …}, auch als Liste)
+    "entity_multiline": False,
+    "entity_names": {},
 }
+GESTURE_KINDS = ("left", "right", "up", "down", "double")
+GESTURE_ACTIONS = ("none", "next", "prev", "pause", "close", "screen_off", "ha")
+NAME_TYPES = ("entity", "device", "area", "floor", "text")
 ELEMENTS = ("clock", "date", "weather", "entities", "media")
 SLOTS = ("tl", "tc", "tr", "ml", "c", "mr", "bl", "bc", "br")
 SIZES = ("s", "m", "l")
@@ -85,6 +95,26 @@ PHOTO_SOURCES = ("weather", "motif", "own", "entities")
 TOPICS = ("nature", "landscape", "mountains", "sea", "forest", "flowers", "city", "sky")
 LEGACY = ("zufall", "random", "picsum", "wetter", "weather")
 PHOTO_TRANSITIONS = ("fade", "kenburns", "cut")
+
+
+def _name(v: Any) -> Any:
+    """Name einer Info-Entität wie bei der Kachelkarte: Text, {type, text} oder Liste davon; sonst None (Standard)."""
+    if isinstance(v, str):
+        return v.strip()[:100] or None
+    if isinstance(v, dict):
+        v = [v]
+    if not isinstance(v, list):
+        return None
+    parts = []
+    for p in v[:4]:
+        if isinstance(p, dict) and p.get("type") in NAME_TYPES:
+            q = {"type": p["type"]}
+            if p["type"] == "text":
+                q["text"] = str(p.get("text") or "")[:100]
+            parts.append(q)
+    if not parts:
+        return None
+    return parts[0] if len(parts) == 1 else parts
 
 
 def config(dev: dict[str, Any]) -> dict[str, Any]:
@@ -196,6 +226,12 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     pos = cfg.get("positions") if isinstance(cfg.get("positions"), dict) else {}
     # nur gewählte Stellen speichern; fehlende = Vorgabe je Inhalt (default_slot), damit ein Inhaltswechsel sie mitnimmt
     out["positions"] = {e: pos[e] for e in ELEMENTS if pos.get(e) in SLOTS}
+    out["gestures"] = bool(cfg.get("gestures", True))
+    ga = cfg.get("gesture_actions") if isinstance(cfg.get("gesture_actions"), dict) else {}
+    out["gesture_actions"] = {k: ga[k] if ga.get(k) in GESTURE_ACTIONS else DEFAULTS["gesture_actions"][k] for k in GESTURE_KINDS}
+    out["entity_multiline"] = bool(cfg.get("entity_multiline"))
+    names = cfg.get("entity_names") if isinstance(cfg.get("entity_names"), dict) else {}
+    out["entity_names"] = {e: n for e in out["entities"] if (n := _name(names.get(e))) is not None}
     siz = cfg.get("sizes") if isinstance(cfg.get("sizes"), dict) else {}
     out["sizes"] = {e: siz[e] for e in ELEMENTS if siz.get(e) in SIZES}
     tf = str(cfg.get("time_format") or "")
