@@ -58,6 +58,22 @@
       el._cachedFilteredIds = new Set(ids);
       return { entities: ids, tiles: tiles(el, ids), heading: el._buildHeadingConfig([PH]) };
     },
+    // simon42 >= 1.5.1 (#577): one status group (heating / cooling / idle / off) of the climate view. The card's own first
+    // update finds the thermostats and the area order; the cards are built for all of them, the app keeps the ones whose
+    // live state falls into group_type (simon42 getClimateGroup) and drops area headings without tiles.
+    'simon42-climate-group-card': function (el) {
+      el.hidden = false;
+      el.dispatchEvent = function () { return true; };
+      el.willUpdate(new Map([['hass', undefined]]));
+      var ids = Array.from(el._cachedClimateIds || []);
+      if (!ids.length) return { entities: [], cards: [] };
+      el._entities = ids;
+      var cards = el._buildCardConfigs();
+      // title heading "Label (N)": "(1)" like the other group cards, the app fills in the live count
+      var head = cards[0] && cards[0].heading_style === 'title' ? cards.shift() : null;
+      if (head) head.heading = String(head.heading).replace(/\(\d+\)\s*$/, '(1)');
+      return { entities: ids, heading: head, cards: cards };
+    },
   };
 
   // simon42 M3 fork (chochb/simon42-m3-dashboard-strategy): same cards under own element names, so it runs beside the
@@ -66,6 +82,7 @@
     'simon42-m3-summary-card': 'simon42-summary-card',
     'simon42-m3-lights-group-card': 'simon42-lights-group-card',
     'simon42-m3-covers-group-card': 'simon42-covers-group-card',
+    'simon42-m3-climate-group-card': 'simon42-climate-group-card',
   };
   Object.keys(ALIAS).forEach(function (t) { HANDLERS[t] = HANDLERS[ALIAS[t]]; });
 

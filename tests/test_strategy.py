@@ -150,3 +150,50 @@ def test_intl_stand_in_for_quickjs() -> None:
     assert ctx.eval("new Intl.NumberFormat('en').format(1234.5)") == "1,234.5"
     assert ctx.eval("['b','A','c'].sort(new Intl.Collator('de').compare).join()") == "A,b,c"
     assert ctx.eval("typeof Intl.DateTimeFormat().resolvedOptions().timeZone") == "string"
+
+
+async def test_simon42_climate_group_card(hass: HomeAssistant, hass_ws_client, tmp_path) -> None:
+    """simon42 >= 1.5.1: the climate view holds one climate group card per status; hp lists all thermostats + their cards.
+
+    Opt-in: HAPANEL_SIMON42_DIST = dist/ folder of a simon42-dashboard-strategy build (needs PR #577)."""
+    import os
+    import shutil
+
+    dist = os.environ.get("HAPANEL_SIMON42_DIST")
+    if not dist:
+        pytest.skip("HAPANEL_SIMON42_DIST not set")
+    await _setup(hass)
+    www = hass.config.path("www", "community", "simon42-dashboard-strategy")
+    os.makedirs(www, exist_ok=True)
+    for f in os.listdir(dist):
+        if f.endswith(".js"):
+            shutil.copy(os.path.join(dist, f), www)
+    reg = er.async_get(hass)
+    area = ar.async_get(hass).async_get_area_by_name("Kitchen")
+    for oid, state, action in (("k_heat", "heat", "heating"), ("k_idle", "heat", "idle"), ("k_off", "off", None)):
+        ent = reg.async_get_or_create("climate", "demo", oid, suggested_object_id=oid)
+        reg.async_update_entity(ent.entity_id, area_id=area.id)
+        hass.states.async_set(ent.entity_id, state, {"hvac_action": action, "hvac_modes": ["off", "heat"], "friendly_name": oid})
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "lovelace/resources/create", "res_type": "js",
+                        "url": "/hacsfiles/simon42-dashboard-strategy/simon42-dashboard-strategy.js"})
+    assert (await ws.receive_json())["success"]
+    for n, by_areas in ((3, False), (5, True)):
+        url = f"dash-s42-{n}"
+        await ws.send_json({"id": n, "type": "lovelace/dashboards/create", "url_path": url, "title": "s", "mode": "storage"})
+        assert (await ws.receive_json())["success"]
+        cfg = {"strategy": {"type": "custom:simon42-dashboard", "show_climate_summary": True, "group_climate_by_areas": by_areas}}
+        await ws.send_json({"id": n + 1, "type": "lovelace/config/save", "url_path": url, "config": cfg})
+        assert (await ws.receive_json())["success"]
+        msg = await _resolve(hass, hass_ws_client, url)
+        assert msg["success"], msg
+        groups = [c for v in msg["result"]["config"]["views"] for s in v.get("sections") or [] for c in s.get("cards") or []
+                  if c.get("type") == "custom:simon42-climate-group-card"]
+        assert [c["group_type"] for c in groups] == ["heating", "cooling", "idle", "off"], groups
+        hp = groups[0]["hp"]
+        assert sorted(hp["entities"]) == ["climate.k_heat", "climate.k_idle", "climate.k_off"]
+        assert hp["heading"]["heading"].endswith("(1)") and hp["heading"]["icon"] == "mdi:fire"
+        tiles = [c for c in hp["cards"] if c["type"] == "tile"]
+        assert len(tiles) == 3 and tiles[0]["features"] == [{"type": "climate-hvac-modes"}]
+        heads = [c["heading"] for c in hp["cards"] if c["type"] == "heading"]
+        assert heads == (["Kitchen"] if by_areas else []), hp["cards"]

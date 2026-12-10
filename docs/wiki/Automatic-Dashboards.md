@@ -39,7 +39,7 @@ Pick the dashboard of a display as usual (device page › *Dashboard*, or the si
 | Areas | `areas` | ✅ supported | |
 | Map | `map` | ✅ supported | |
 | Unused entities / original states | `original-states` | ✅ supported | |
-| [simon42 Dashboard Strategy](https://github.com/TheRealSimon42/simon42-dashboard-strategy) | `custom:simon42-dashboard` | ✅ supported | summary, lights group and covers group cards drawn natively |
+| [simon42 Dashboard Strategy](https://github.com/TheRealSimon42/simon42-dashboard-strategy) | `custom:simon42-dashboard` | ✅ supported | summary, lights, covers and climate group cards drawn natively |
 | [Grafit](https://github.com/dnlbbrg/grafit-cards) | `custom:grafit` | ✅ supported | room, glance, home, columns, media and key cards drawn natively with live updates; arranging keys, sheets and the wall mode are not available |
 | Automatic sections | `common-controls`, `device`, `entities` | ✅ supported | section strategies (and view strategies) inside normal dashboards |
 | Other custom strategies | `custom:…` | 🟡 usually | works when the strategy is loaded as a classic script resource; ES module resources are not supported yet |

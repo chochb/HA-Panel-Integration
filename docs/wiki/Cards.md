@@ -73,6 +73,11 @@ Generated from the app source; latest stable app version: **2.51**. Cards marked
 - **`layout` values:** `default`, `horizontal`, `vertical`
 - **Ignored:** `entity_id`
 
+### `custom:simon42-climate-group-card`
+
+- **Since:** app 2.54b3
+- **Options:** `hp`, `config`, `group_type`, `group_by_areas`, `hidden_areas`, `grid_options`, `visibility`
+
 ### `custom:simon42-covers-group-card`
 
 - **Since:** app 2.35b1

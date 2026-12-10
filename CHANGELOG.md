@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.7b4 (beta)
+
+- Automatic dashboards: the climate view of the next simon42 release (`custom:simon42-climate-group-card`, regroups
+  thermostats live by heating / cooling / idle / off) is drawn natively (app 2.54b3).
+
 ## 2.4.7b3 (beta)
 
 - `hapanel.notify` (and the blueprint) failed on Home Assistant 2026.12 ("cannot import name
