@@ -1,0 +1,69 @@
+"""Ablaufprotokoll (ab 2.4.7b8, HP-127): Meldungen der App, Logbuch-Text, Kontext von Dienstaufrufen, Verlauf."""
+
+from __future__ import annotations
+
+from homeassistant.core import Context, HomeAssistant
+
+from custom_components.hapanel import trace
+from custom_components.hapanel.logbook import message
+
+from test_integration import _auto_custom, _no_approval, _setup  # noqa: F401
+
+
+def test_message_texts() -> None:
+    assert message({"kind": "screen", "state": "on", "cause": "proximity"}, "de") == "eingeschaltet durch Annäherung"
+    assert message({"kind": "thermostat", "state": "set", "cause": "display", "detail": "21 °C"}, "en") == "changed (21 °C) by use on the display"
+    assert message({"kind": "saver", "state": "off", "cause": "gesture"}, "fr") == "économiseur d'écran désactivé par geste"
+
+
+async def test_trace_flow(hass: HomeAssistant, hass_ws_client) -> None:
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "tr", "app_version": "2.54b10"})
+    assert (await device.receive_json())["success"]
+    st = {"available": True, "enabled": True, "on": False, "brightness": 180, "saver": False}
+    await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "tr", "screen": st})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    light = er.async_get(hass).async_get_entity_id("light", "hapanel", "tr_screen")
+    assert light
+
+    events = []
+    hass.bus.async_listen(trace.EVENT, events.append)
+
+    async def send(i: int, ev: dict) -> dict:
+        await device.send_json({"id": i, "type": "hapanel/device/trace", "device_id": "tr", "event": ev})
+        while True:
+            msg = await device.receive_json()
+            if msg.get("id") == i:
+                return msg
+
+    # Auslöser am Display
+    assert (await send(3, {"kind": "screen", "state": "on", "cause": "proximity", "why": "Annäherung", "t": 1765360000000}))["success"]
+    await hass.async_block_till_done()
+    assert events[-1].data["entity_id"] == light and events[-1].data["cause"] == "proximity"
+    # Auslöser HA: Kontext des Dienstaufrufs hängt an
+    ctx = Context(user_id="u1")
+    trace.get(hass).note("tr", "screen", ctx)
+    await send(4, {"kind": "screen", "state": "off", "cause": "ha"})
+    await hass.async_block_till_done()
+    assert events[-1].context.id == ctx.id
+    # Unbekanntes wird verworfen
+    await send(5, {"kind": "door", "state": "on"})
+    await hass.async_block_till_done()
+    assert len(events) == 2
+    # Verlauf für die Seitenleiste, neueste zuerst
+    admin = await hass_ws_client(hass)
+    await admin.send_json({"id": 1, "type": "hapanel/config/trace", "device_id": "tr"})
+    res = (await admin.receive_json())["result"]
+    assert [e["cause"] for e in res] == ["ha", "proximity"]
+    assert res[1]["t"] == 1765360000.0
+    # fremdes Display
+    await device.send_json({"id": 6, "type": "hapanel/device/trace", "device_id": "nope", "event": {"kind": "screen", "state": "on"}})
+    while True:
+        msg = await device.receive_json()
+        if msg.get("id") == 6:
+            break
+    assert not msg["success"]

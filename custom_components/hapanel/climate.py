@@ -93,6 +93,9 @@ class Thermostat(HwEntity, ClimateEntity):
                 "sensor": thermostat.config(self.dev)["sensor"] or None}
 
     async def _send(self, **changes: Any) -> None:
+        from . import trace  # noqa: PLC0415
+
+        trace.get(self.hass).note(self.dev_id, "thermostat", self._context)
         try:
             await self.hub.async_set_thermostat(self.dev_id, **changes)
         except (DeviceError, TimeoutError) as err:

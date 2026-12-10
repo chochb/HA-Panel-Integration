@@ -1,0 +1,36 @@
+"""Logbuch-Zeilen für das Ablaufprotokoll (ab 2.4.7b8, HP-127): „Bildschirm eingeschaltet durch Annäherung“."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from homeassistant.components.logbook import LOGBOOK_ENTRY_ENTITY_ID, LOGBOOK_ENTRY_MESSAGE, LOGBOOK_ENTRY_NAME
+from homeassistant.core import Event, HomeAssistant, callback
+
+from .const import DOMAIN
+from .i18n import M, lang_of, render
+from .trace import EVENT
+
+
+def message(data: dict[str, Any], lang: str) -> str:
+    """Text der Zeile, z. B. „eingeschaltet durch Annäherung“ (Thermostat mit Detail: „geändert (21 °C) durch …“)."""
+    what = render(M(f"trace_{data.get('kind')}_{data.get('state')}"), lang)
+    if data.get("detail"):
+        what = f"{what} ({data['detail']})"
+    return render(M("trace_by", what=what, cause=render(M(f"trace_cause_{data.get('cause') or 'app'}"), lang)), lang)
+
+
+@callback
+def async_describe_events(hass: HomeAssistant, async_describe_event: Callable[[str, str, Callable[[Event], dict[str, str]]], None]) -> None:
+    @callback
+    def describe(event: Event) -> dict[str, str]:
+        data = event.data
+        entity_id = data.get("entity_id")
+        st = hass.states.get(entity_id) if entity_id else None
+        out = {LOGBOOK_ENTRY_NAME: st.name if st else "HA Panel", LOGBOOK_ENTRY_MESSAGE: message(dict(data), lang_of(hass.config.language))}
+        if entity_id:
+            out[LOGBOOK_ENTRY_ENTITY_ID] = entity_id
+        return out
+
+    async_describe_event(DOMAIN, EVENT, describe)

@@ -60,6 +60,10 @@ class ScreenEntity(DisplayEntity):
         return int(d) if d else None
 
     async def _send(self, **changes: Any) -> None:
+        # ab 2.4.7b8 (HP-127): Dienstaufruf als Auslöser der folgenden Meldung der App merken (Logbuch, Verlauf)
+        from . import trace  # noqa: PLC0415
+
+        trace.get(self.hass).note(self.dev_id, "saver" if "saver" in changes else "screen", self._context)
         try:
             await self.hub.async_set_screen(self.dev_id, changes)
         except (LookupError, TimeoutError) as err:

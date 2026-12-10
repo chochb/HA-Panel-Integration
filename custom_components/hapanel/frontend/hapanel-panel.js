@@ -20,6 +20,14 @@ try { setVersion(new URL(import.meta.url).searchParams.get("v")); } catch (e) { 
 // System. Seltene Einstellungen je Karte unter „Erweitert“ (_adv), Unwirksames ausgeblendet statt gesperrt.
 
 const HELP_URL = "https://github.com/chochb/HA-Panel-Integration/blob/main/docs/wiki/Home.md";
+// ab 2.4.7b10 (HP-131): Wiki liegt in der Integration (frontend/wiki = docs/wiki), Hilfe-Fenster verlinken die passende Seite
+const WIKI_URL = "/hapanel_static/wiki/";
+const WIKI_GH = "https://github.com/chochb/HA-Panel-Integration/wiki/";
+const WIKI_RAW = "https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/";
+const WIKI_PAGES = { "Zeitablauf": "Screen#rules", "Aufwecken": "Screen#rules", "Helligkeit": "Screen", "Bildschirmschoner": "Screensaver",
+  "Fotos": "Screensaver#photo-sources", "Live-Badges": "Notifications#dynamic-badges-live-badges", "Anwesenheit": "Presence", "Bei Anwesenheit": "Presence",
+  "Akkuautomatik": "Battery-Automation", "Dashboard": "Cards", "Gesten": "Display-Settings#gestures", "Gesten und Tasten": "Display-Settings#gestures",
+  "Fernwartung": "Troubleshooting" };
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
 // ab 0.47.0: Abwesend hat eine eigene Temperatur, ist aber kein Zeitplan-Block
@@ -652,7 +660,7 @@ class HaPanelPanel extends HTMLElement {
     let help = null;
     if (sub && typeof sub === "object" && !sub.nodeType) ({ sub, help } = sub);
     const card = this._el(customElements.get("ha-card") ? "ha-card" : "div", { class: customElements.get("ha-card") ? "" : "card" });
-    const rich = this._labels.HELP_CARDS.has(title) ? () => this._openModal({ title, wide: true, body: () => this._cardHelp(title, this._dev) || [] }) : null;
+    const rich = this._labels.HELP_CARDS.has(title) ? () => this._openModal({ title, wide: true, body: () => [...(this._cardHelp(title, this._dev) || []), this._wikiLink(title)] }) : null;
     const menu = this._labels.CARD_MENU[title] && this._dev ? this._el("button", { class: "kmenu", title: this._t("Kartenmenü"), "aria-label": this._t("Kartenmenü"),
       onclick: (ev) => { ev.stopPropagation(); this._cardMenu(title); } }, "⋮") : null;
     // ab 2.4.2b2: Tooltip/Hilfe hängt an der ganzen Überschrift (Titel + Symbol), nicht nur am Symbol
@@ -1097,8 +1105,122 @@ class HaPanelPanel extends HTMLElement {
         this._toggle(o.help, (v) => this._setUi("help", v))),
       this._row(this._t("Entitäts-Schalter"), { status: this._t("Symbol an den Einstellungen: auch als Entität in HA anlegen, z. B. für Automationen") },
         this._toggle(o.ents, (v) => this._setUi("ents", v))),
-      this._el("p", {}, this._el("a", { href: HELP_URL, target: "_blank", rel: "noopener noreferrer" }, this._t("Ausführliche Anleitung im Wiki (GitHub)"))),
+      this._el("p", {}, this._el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki("Home"); } }, this._t("Ausführliche Anleitung im Wiki"))),
     ] });
+  }
+
+  // --- Wiki in der Integration (ab 2.4.7b10, HP-131) ---
+
+  // Link unter einem Hilfe-Fenster: „Mehr im Wiki: Seite“ (Kartentitel in der Originalsprache als Schlüssel)
+  _wikiLink(title) {
+    const key = Object.keys(WIKI_PAGES).find((k) => this._t(k) === title);
+    if (!key) return null;
+    const ref = WIKI_PAGES[key];
+    return this._el("p", { class: "wiki-more" }, this._el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(ref); } },
+      this._t("Mehr im Wiki: {0}", ref.split("#")[0].replace(/-/g, " "))));
+  }
+
+  // Seite laden und als Fenster zeigen; Links auf andere Wiki-Seiten bleiben im Fenster
+  async _openWiki(ref) {
+    const [page, anchor] = ref.split("#");
+    this._wikiCache = this._wikiCache || {};
+    let md = this._wikiCache[page];
+    if (md === undefined) {
+      try {
+        const r = await fetch(WIKI_URL + encodeURIComponent(page) + ".md");
+        md = r.ok ? await r.text() : null;
+      } catch (e) { md = null; }
+      this._wikiCache[page] = md;
+    }
+    const back = this._modal && this._modal.wiki ? this._modal : null;
+    this._openModal({ title: this._t("Wiki: {0}", page.replace(/-/g, " ")), wide: true, wiki: page, body: () => [
+      ...(md === null ? [this._el("p", {}, this._t("Seite nicht gefunden"))] : this._md(md)),
+      this._el("p", { class: "muted" }, back ? this._el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(back.wiki); } }, "← " + back.wiki.replace(/-/g, " ")) : null,
+        back ? " · " : null, this._el("a", { href: WIKI_GH + page, target: "_blank", rel: "noopener noreferrer" }, this._t("Auf GitHub öffnen"))),
+    ] });
+    if (anchor) requestAnimationFrame(() => this.shadowRoot?.getElementById("wiki-" + anchor)?.scrollIntoView({ block: "start" }));
+  }
+
+  _slug(t) { return t.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s/g, "-"); }
+
+  // Inline: `code`, **fett**, *kursiv*, [Text](Ziel), ![Bild](Quelle) – als DOM, kein innerHTML
+  _mdInline(text) {
+    const out = [];
+    const re = /(!?)\[([^\]]*)\]\(([^)\s]+)[^)]*\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) out.push(text.slice(last, m.index));
+      if (m[3] !== undefined && m[1]) {
+        let src = m[3];
+        if (src.startsWith("../")) src = WIKI_RAW + src.slice(3);
+        out.push(this._el("img", { src, alt: m[2], style: "max-width:100%" }));
+      } else if (m[3] !== undefined) {
+        const href = m[3];
+        const wiki = /^([A-Za-z0-9-]+)\.md(#.*)?$/.exec(href) || (href.startsWith(WIKI_GH) ? /^([A-Za-z0-9-]+)(#.*)?$/.exec(href.slice(WIKI_GH.length)) : null);
+        out.push(wiki ? this._el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(wiki[1] + (wiki[2] || "")); } }, ...this._mdInline(m[2]))
+          : href.startsWith("#") ? this._el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); this.shadowRoot?.getElementById("wiki-" + href.slice(1))?.scrollIntoView(); } }, ...this._mdInline(m[2]))
+          : this._el("a", { href, target: "_blank", rel: "noopener noreferrer" }, ...this._mdInline(m[2])));
+      } else if (m[4] !== undefined) out.push(this._el("code", {}, m[4]));
+      else if (m[5] !== undefined) out.push(this._el("b", {}, ...this._mdInline(m[5])));
+      else if (m[6] !== undefined) out.push(this._el("i", {}, ...this._mdInline(m[6])));
+      last = re.lastIndex;
+    }
+    if (last < text.length) out.push(text.slice(last));
+    return out;
+  }
+
+  // Blöcke: Überschriften, Absätze, Listen (eine Ebene + eingerückt), Tabellen, Code, Zitate
+  _md(src) {
+    const lines = src.replace(/\r/g, "").split("\n");
+    const out = [];
+    let i = 0;
+    const isList = (l) => /^\s*([-*+]|\d+\.)\s+/.test(l);
+    while (i < lines.length) {
+      const l = lines[i];
+      if (!l.trim()) { i++; continue; }
+      let m;
+      if (l.startsWith("```")) {
+        const code = [];
+        for (i++; i < lines.length && !lines[i].startsWith("```"); i++) code.push(lines[i]);
+        i++;
+        out.push(this._el("pre", { class: "wiki-code" }, this._el("code", {}, code.join("\n"))));
+      } else if ((m = /^(#{1,6})\s+(.*)$/.exec(l))) {
+        const lvl = Math.min(6, m[1].length + 1);
+        out.push(this._el("h" + lvl, { id: "wiki-" + this._slug(m[2]) }, ...this._mdInline(m[2])));
+        i++;
+      } else if (/^\s*\|/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+        const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+        const head = cells(l);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(cells(lines[i++]));
+        out.push(this._el("table", { class: "htab" }, this._el("tr", {}, ...head.map((c) => this._el("th", {}, ...this._mdInline(c)))),
+          ...rows.map((r) => this._el("tr", {}, ...r.map((c) => this._el("td", {}, ...this._mdInline(c)))))));
+      } else if (isList(l)) {
+        const ordered = /^\s*\d+\./.test(l);
+        const list = this._el(ordered ? "ol" : "ul", {});
+        while (i < lines.length && (isList(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && list.lastChild))) {
+          const t = lines[i];
+          if (isList(t)) {
+            const sub = /^\s{2,}/.test(t) && list.lastChild;
+            const li = this._el("li", {}, ...this._mdInline(t.replace(/^\s*([-*+]|\d+\.)\s+/, "")));
+            if (sub) { let ul = list.lastChild.querySelector("ul"); if (!ul) { ul = this._el("ul", {}); list.lastChild.append(ul); } ul.append(li); }
+            else list.append(li);
+          } else list.lastChild.append(" ", ...this._mdInline(t.trim()));
+          i++;
+        }
+        out.push(list);
+      } else if (l.startsWith(">")) {
+        const q = [];
+        while (i < lines.length && lines[i].startsWith(">")) q.push(lines[i++].replace(/^>\s?/, ""));
+        out.push(this._el("blockquote", { class: "muted" }, ...this._mdInline(q.join(" "))));
+      } else {
+        const p = [];
+        while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|```|>|\s*\|)/.test(lines[i]) && !isList(lines[i])) p.push(lines[i++].trim());
+        out.push(this._el("p", {}, ...this._mdInline(p.join(" "))));
+      }
+    }
+    return out;
   }
 
   // Ausführliche Hilfe je Karte (Titel = Kartentitel); null = nur Tooltip
@@ -1699,6 +1821,38 @@ class HaPanelPanel extends HTMLElement {
     return box;
   }
 
+  // ab 2.4.7b8 (HP-127): Verlauf – wer oder was hat Bildschirm, Schoner oder Thermostat ausgelöst (auch im Logbuch)
+  _traceBox(d) {
+    this._traces = this._traces || {};
+    const list = this._traces[d.id];
+    if (list === undefined) {
+      this._traces[d.id] = null;
+      this._hass.callWS({ type: "hapanel/config/trace", device_id: d.id })
+        .then((r) => { this._traces[d.id] = r || []; this._render(); })
+        .catch(() => { this._traces[d.id] = []; this._render(); });
+    }
+    const what = { screen_on: this._t("Bildschirm an"), screen_off: this._t("Bildschirm aus"), saver_on: this._t("Schoner an"), saver_off: this._t("Schoner aus"),
+      thermostat_heating: this._t("Heizung ein"), thermostat_idle: this._t("Heizung aus"), thermostat_set: this._t("Thermostat geändert") };
+    const cause = { touch: this._t("Berührung"), proximity: this._t("Annäherung"), gesture: this._t("Geste"), key: this._t("Taste"),
+      presence: this._t("Anwesenheit"), motion: this._t("Kamera-Bewegung"), notification: this._t("Mitteilung"), voice: this._t("Sprachassistent"),
+      ha: this._t("Home Assistant"), timer: this._t("Wartezeit"), schedule: this._t("Zeitplan"), sensor: this._t("Temperatur"),
+      display: this._t("Bedienung am Display"), boot: this._t("Neustart"), app: this._t("App") };
+    const rows = (list || []).slice(0, 30).map((e) => {
+      const t = new Date(e.t * 1000);
+      const time = t.toLocaleTimeString(this._hass.locale?.language || undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      let by = cause[e.cause] || e.cause;
+      if (e.cause === "ha") by += e.automation ? " · " + this._t("Automation/Skript") : e.user ? " · " + e.user : "";
+      const label = (what[e.kind + "_" + e.state] || e.kind) + (e.detail ? " (" + e.detail + ")" : "");
+      return this._el("div", { class: "trace-row", style: "display:grid;grid-template-columns:5.5em 1fr auto;gap:8px;padding:2px 0" },
+        this._el("span", { class: "muted" }, time), this._el("span", {}, label), this._el("span", { class: "muted" }, by));
+    });
+    const body = list === null ? [this._el("div", { class: "muted" }, this._t("Wird geladen …"))]
+      : rows.length ? rows : [this._el("div", { class: "muted" }, this._t("Noch keine Einträge seit dem letzten Start von Home Assistant"))];
+    const reload = this._el("button", { class: "t", onclick: () => { delete this._traces[d.id]; this._render(); } }, this._t("Aktualisieren"));
+    return this._card(this._t("Verlauf"), { help: this._t("Wer oder was hat Bildschirm, Schoner oder Thermostat ausgelöst. Dieselben Einträge stehen im Logbuch von Home Assistant") },
+      ...body, this._el("div", { style: "margin-top:6px" }, reload));
+  }
+
   _areaSystem(d) {
     const upd = this._box(this._t("Updates"), null, [this._r(d, "app_update"), this._r(d, "update_channel"),
       this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
@@ -1706,7 +1860,7 @@ class HaPanelPanel extends HTMLElement {
       ...this._labels.DIAGNOSE.slice(1).map(([k, l]) => this._valRow(l, this._txt(d, k))),
       this._r(d, "problems"), this._autoFindings(d), this._r(d, "reset_ignored")]);
     const [remote, danger] = this._system(d);
-    return [[upd, this._presence(d), diag], [remote, danger]];
+    return [[upd, this._presence(d), diag, this._traceBox(d)], [remote, danger]];
   }
 
   _entRow(d, key, label, help) {

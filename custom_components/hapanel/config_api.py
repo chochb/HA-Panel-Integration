@@ -29,7 +29,7 @@ PANEL_JS = "hapanel-panel.js"
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
-    for handler in (ws_config_list, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
+    for handler in (ws_config_list, ws_config_trace, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban):
@@ -244,6 +244,29 @@ async def ws_config_order(hass: HomeAssistant, connection: websocket_api.ActiveC
 
 
 @websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/trace", vol.Required("device_id"): str})
+@websocket_api.async_response
+async def ws_config_trace(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Verlauf des Displays (ab 2.4.7b8, HP-127): neueste zuerst, mit Namen des auslösenden Benutzers bzw. Automation."""
+    from . import trace  # noqa: PLC0415
+
+    out = []
+    names: dict[str, str] = {}
+    for e in trace.get(hass).entries(msg["device_id"]):
+        e = dict(e)
+        uid = e.pop("user_id", None)
+        if uid:
+            if uid not in names:
+                user = await hass.auth.async_get_user(uid)
+                names[uid] = user.name if user and user.name else ""
+            if names[uid]:
+                e["user"] = names[uid]
+        if e.pop("parent_id", None):
+            e["automation"] = True
+        out.append(e)
+    connection.send_result(msg["id"], out)
+
+
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/list"})
 @websocket_api.async_response
 async def ws_config_list(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:

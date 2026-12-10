@@ -1,0 +1,89 @@
+"""Ablaufprotokoll (ab 2.4.7b8, HP-127): wer oder was hat Bildschirm, Schoner oder Thermostat ausgelöst.
+
+Die App meldet jede Änderung mit Auslöser („hapanel/device/trace“, ab App 2.54b10): Bildschirm an/aus, Schoner an/aus,
+Thermostat (Heizung ein/aus, Sollwert/Modus geändert). Die Integration
+- feuert das Ereignis ``hapanel_trace``; das Logbuch zeigt es als Zeile an der Entität (logbook.py),
+- hängt bei Auslöser „ha“ den Kontext des Dienstaufrufs an (Benutzer bzw. Automation/Skript, wie bei HA-eigenen Einträgen),
+- hält je Display die letzten [MAX] Einträge für die Seitenleiste (System › Diagnose › Verlauf).
+Echte HA-Traces gibt es nur für Automationen und Skripte; das hier ist das Gegenstück für das Display selbst.
+"""
+
+from __future__ import annotations
+
+import time
+from collections import deque
+from typing import Any
+
+from homeassistant.core import Context, HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
+
+from .const import DOMAIN
+
+EVENT = "hapanel_trace"
+MAX = 50
+CTX_TTL = 20.0  # s: so lange gilt ein Dienstaufruf als Auslöser der nächsten Meldung derselben Art
+# Art -> (Plattform, Schlüssel der Entität)
+KINDS: dict[str, tuple[str, str]] = {"screen": ("light", "screen"), "saver": ("switch", "saver"), "thermostat": ("climate", "thermostat")}
+CAUSES = ("touch", "proximity", "gesture", "key", "presence", "motion", "notification", "voice", "ha", "timer",
+          "schedule", "sensor", "display", "boot", "app")
+STATES = ("on", "off", "heating", "idle", "set")
+
+
+class Tracer:
+    def __init__(self, hass: HomeAssistant) -> None:
+        self.hass = hass
+        self.log: dict[str, deque[dict[str, Any]]] = {}
+        self._ctx: dict[tuple[str, str], tuple[float, Context]] = {}
+
+    @callback
+    def note(self, dev_id: str, kind: str, context: Context | None) -> None:
+        """Dienstaufruf an einer Entität des Displays: Kontext für die folgende Meldung merken."""
+        if context is not None and kind in KINDS:
+            self._ctx[(dev_id, kind)] = (time.monotonic(), context)
+
+    def _context(self, dev_id: str, kind: str) -> Context | None:
+        hit = self._ctx.pop((dev_id, kind), None)
+        if hit is None or time.monotonic() - hit[0] > CTX_TTL:
+            return None
+        return hit[1]
+
+    @callback
+    def add(self, dev_id: str, ev: dict[str, Any]) -> dict[str, Any] | None:
+        kind = str(ev.get("kind") or "")
+        if kind not in KINDS:
+            return None
+        state = str(ev.get("state") or "")
+        if state not in STATES:
+            return None
+        cause = str(ev.get("cause") or "app")
+        if cause not in CAUSES:
+            cause = "app"
+        platform, key = KINDS[kind]
+        entity_id = er.async_get(self.hass).async_get_entity_id(platform, DOMAIN, f"{dev_id}_{key}")
+        ctx = self._context(dev_id, kind) if cause == "ha" else None
+        entry: dict[str, Any] = {
+            "t": float(ev.get("t") or time.time() * 1000) / 1000.0,
+            "kind": kind, "state": state, "cause": cause,
+            "why": str(ev.get("why") or "")[:80], "detail": str(ev.get("detail") or "")[:80],
+            "entity_id": entity_id, "device_id": dev_id,
+        }
+        if ctx is not None:
+            # Benutzer bzw. Automation/Skript (parent_id); Namen löst die Seitenleiste auf, das Logbuch selbst
+            if ctx.user_id:
+                entry["user_id"] = ctx.user_id
+            if ctx.parent_id:
+                entry["parent_id"] = ctx.parent_id
+        self.log.setdefault(dev_id, deque(maxlen=MAX)).append(entry)
+        self.hass.bus.async_fire(EVENT, {k: v for k, v in entry.items() if k != "t"}, context=ctx)
+        return entry
+
+    def entries(self, dev_id: str) -> list[dict[str, Any]]:
+        return list(reversed(self.log.get(dev_id) or ()))
+
+
+def get(hass: HomeAssistant) -> Tracer:
+    data = hass.data.setdefault(DOMAIN, {})
+    tracer = data.get("trace")
+    if not isinstance(tracer, Tracer):
+        tracer = data["trace"] = Tracer(hass)
+    return tracer
