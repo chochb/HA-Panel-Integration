@@ -312,13 +312,14 @@ const css = `
   .gtile .gs { font-size: 12px; color: var(--secondary-text-color); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .gpanel { border: 1px solid var(--primary-color); border-radius: var(--ha-card-border-radius, 12px); padding: 0 12px 6px; margin: 4px 0 8px; }
   .gpanel-head { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; font-weight: 500; color: var(--primary-color); --mdc-icon-size: 18px; }
-  .gpanel-head > span { flex: 1; }
+  .gpanel-head > .gpt { flex: 1; }
   .gpanel-head button { background: none; border: none; color: var(--secondary-text-color); cursor: pointer; font-size: 16px; padding: 4px 6px; }
   .gpanel > .row:first-of-type { border-top: none; }
   .trybar { margin: 12px 0 4px; }
   .trybar .lbl { font-size: 12px; color: var(--secondary-text-color); margin-bottom: 6px; }
   .trybar .btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .trybar .btns select { width: auto; }
+  .trybar .tsel { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--secondary-text-color); }
   @media (max-width: 600px) { .gtiles { grid-template-columns: minmax(0, 1fr); } }
   .chev { color: var(--secondary-text-color); transition: transform .15s; font-size: 12px; }
   .chev.open { transform: rotate(90deg); }
@@ -1592,9 +1593,9 @@ class HaPanelPanel extends HTMLElement {
       class: `gtile${g === open ? " on" : ""}`, type: "button", "aria-expanded": String(g === open), onclick: () => this._tileToggle(key, g.id) },
     icon(g), this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, g.title), g.sum ? this._el("span", { class: "gs" }, g.sum) : null))));
     if (!open) return grid;
-    const ic = icon(open); ic.className = "";
+    const ic = icon(open); ic.className = "gph";
     const panel = this._el("div", { class: "gpanel", role: "region", "aria-label": open.title },
-      this._el("div", { class: "gpanel-head" }, ic, this._el("span", {}, open.title),
+      this._el("div", { class: "gpanel-head" }, ic, this._el("span", { class: "gpt" }, open.title),
         this._el("button", { type: "button", title: this._t("Schließen"), "aria-label": this._t("Schließen"), onclick: () => this._tileToggle(key, open.id) }, "✕")),
       ...open.rows.filter(Boolean));
     return this._el("div", {}, grid, panel);
@@ -2658,7 +2659,7 @@ class HaPanelPanel extends HTMLElement {
       const next = (ban) => this._call({ type: "hapanel/config/saver_next", device_id: d.id, ban });
       if (!grid) tries.push(this._el("button", { class: "t", onclick: () => next(false) }, this._t("Neues Bild")),
         pixabay ? this._el("button", { class: "t", title: this._t("Zeigt das aktuelle Pixabay-Bild nie wieder"), onclick: () => next(true) }, this._t("Passt nicht")) : null);
-      const trySel = (label, sel) => { sel.setAttribute("aria-label", label); return this._el("label", { class: "ctl pair" }, this._el("span", { class: "val" }, label), sel); };
+      const trySel = (label, sel) => { sel.setAttribute("aria-label", label); return this._el("label", { class: "tsel" }, label, sel); };
       // ab 0.63.0b7: Wetter testen – zeigt Foto und Wetteranimation für einen Zustand (2 Minuten, nur bei laufendem Schoner)
       if (src === "weather") {
         const W = [["", this._t("Echtes Wetter")], ["sunny", this._t("Sonnig")], ["clear-night", this._t("Klare Nacht")], ["partlycloudy", this._t("Teilweise bewölkt")],
