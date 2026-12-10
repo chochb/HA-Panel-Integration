@@ -249,6 +249,16 @@ const css = `
   .effect { margin: 4px 0 8px; padding: 8px 12px; border-left: 3px solid var(--info-color, var(--primary-color)); border-radius: 4px;
             background: color-mix(in srgb, var(--info-color, var(--primary-color)) 10%, transparent); font-size: 13px; line-height: 1.4; }
   .htab { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 14px; }
+  .wiki-call { border-left: 4px solid var(--primary-color); background: rgba(127,127,127,0.10); border-radius: 8px; padding: 8px 12px; margin: 8px 0 12px; }
+  .wiki-call.warning, .wiki-call.caution { border-left-color: var(--warning-color, #ffa600); }
+  .wiki-call.tip { border-left-color: var(--success-color, #43a047); }
+  .wiki-call > b { display: block; font-size: 13px; margin-bottom: 2px; }
+  details.wiki-more-box { border: 1px solid var(--divider-color); border-radius: 10px; padding: 4px 12px; margin: 8px 0; }
+  details.wiki-more-box > summary { cursor: pointer; font-weight: 500; padding: 6px 0; }
+  .wiki-steps { counter-reset: st; list-style: none; padding-left: 0; }
+  .wiki-steps > li { counter-increment: st; position: relative; padding: 4px 0 4px 36px; min-height: 28px; }
+  .wiki-steps > li::before { content: counter(st); position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--primary-color); color: var(--text-primary-color, #fff); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
   .htab td { padding: 6px 8px; border-bottom: 1px solid var(--divider-color); vertical-align: top; } .htab td:first-child { font-weight: 500; white-space: nowrap; }
   .selbtn { display: flex; align-items: center; gap: 6px; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 6px; cursor: pointer; font: inherit;
             border: 1px solid var(--divider-color); background: var(--card-background-color, transparent); color: var(--primary-text-color); text-align: left; }
@@ -1207,7 +1217,7 @@ class HaPanelPanel extends HTMLElement {
           ...rows.map((r) => this._el("tr", {}, ...r.map((c) => this._el("td", {}, ...this._mdInline(c)))))));
       } else if (isList(l)) {
         const ordered = /^\s*\d+\./.test(l);
-        const list = this._el(ordered ? "ol" : "ul", {});
+        const list = this._el(ordered ? "ol" : "ul", ordered ? { class: "wiki-steps" } : {});
         while (i < lines.length && (isList(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && list.lastChild))) {
           const t = lines[i];
           if (isList(t)) {
@@ -1219,13 +1229,33 @@ class HaPanelPanel extends HTMLElement {
           i++;
         }
         out.push(list);
+      } else if (/^<details>/i.test(l.trim())) {
+        // ab 3.0.0b6: zuklappbare Bereiche wie auf GitHub (<details><summary>Titel</summary> … </details>)
+        const sm = /<summary>(.*?)<\/summary>/i.exec(l) || (i + 1 < lines.length ? /<summary>(.*?)<\/summary>/i.exec(lines[i + 1]) : null);
+        if (!/<summary>/i.test(l) && sm) i++;
+        const inner = [];
+        let depth = 1;
+        for (i++; i < lines.length; i++) {
+          if (/^<details>/i.test(lines[i].trim())) depth++;
+          if (/^<\/details>/i.test(lines[i].trim()) && --depth === 0) break;
+          inner.push(lines[i]);
+        }
+        i++;
+        out.push(this._el("details", { class: "wiki-more-box" }, this._el("summary", {}, ...this._mdInline(sm ? sm[1] : "…")), ...this._md(inner.join("\n"))));
+      } else if (/^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/i.test(l)) {
+        // GitHub-Hinweiskästen (> [!TIP] …)
+        const kind = /\[!(\w+)\]/.exec(l)[1].toLowerCase();
+        const q = [];
+        for (i++; i < lines.length && lines[i].startsWith(">"); i++) q.push(lines[i].replace(/^>\s?/, ""));
+        const head = { note: this._t("Hinweis"), tip: this._t("Tipp"), important: this._t("Wichtig"), warning: this._t("Achtung"), caution: this._t("Vorsicht") }[kind];
+        out.push(this._el("div", { class: "wiki-call " + kind }, this._el("b", {}, head), ...this._md(q.join("\n"))));
       } else if (l.startsWith(">")) {
         const q = [];
         while (i < lines.length && lines[i].startsWith(">")) q.push(lines[i++].replace(/^>\s?/, ""));
         out.push(this._el("blockquote", { class: "muted" }, ...this._mdInline(q.join(" "))));
       } else {
         const p = [];
-        while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|```|>|\s*\|)/.test(lines[i]) && !isList(lines[i])) p.push(lines[i++].trim());
+        while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|```|>|\s*\||<\/?details)/i.test(lines[i]) && !isList(lines[i])) p.push(lines[i++].trim());
         out.push(this._el("p", {}, ...this._mdInline(p.join(" "))));
       }
     }
@@ -1620,7 +1650,7 @@ class HaPanelPanel extends HTMLElement {
     const sv = d.saver || {};
     const auto = this._val(d, "auto_off");
     const off = this._numVal(d, "screen_saver_delay");
-    if (sv.enabled && auto !== false) return this._t("Ohne Berührung: nach {0} Schoner, {1} Bildschirm aus.", this._dur(sv.after), off != null ? this._t("{0} später", this._dur(off)) : "danach");
+    if (sv.enabled && auto !== false) return this._t("Ohne Berührung: nach {0} Schoner, {1} Bildschirm aus.", this._dur(sv.after), off != null ? this._t("{0} später", this._dur(off)) : this._t("danach"));
     if (sv.enabled) return this._t("Ohne Berührung: nach {0} Schoner. Er bleibt, bis jemand das Display berührt oder eine Automation schaltet.", this._dur(sv.after));
     if (auto !== false) return this._t("Ohne Berührung: nach {0} Bildschirm aus.", off != null ? this._dur(off) : this._t("der Wartezeit"));
     return this._t("Der Bildschirm bleibt an, bis eine Automation ihn ausschaltet.");

@@ -859,5 +859,11 @@
   "Selbsttest": "Self-check",
   "Prüft, ob das Display richtig eingerichtet ist, mit Hinweis zum Beheben. Modell-Standard: Annäherung, Schoner, Akkuautomatik und Thermostat wie bei der Einrichtung": "Checks whether the display is set up correctly, with a hint how to fix it. Model default: proximity, screensaver, battery automation and thermostat as during setup",
   "Wiki": "Wiki",
-  "Einstellung geändert": "Setting changed"
+  "Einstellung geändert": "Setting changed",
+  "Hinweis": "Note",
+  "Tipp": "Tip",
+  "Wichtig": "Important",
+  "Achtung": "Warning",
+  "Vorsicht": "Caution",
+  "danach": "afterwards"
 }

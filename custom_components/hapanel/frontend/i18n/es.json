@@ -859,5 +859,11 @@
   "Selbsttest": "Autodiagnóstico",
   "Prüft, ob das Display richtig eingerichtet ist, mit Hinweis zum Beheben. Modell-Standard: Annäherung, Schoner, Akkuautomatik und Thermostat wie bei der Einrichtung": "Comprueba si la pantalla está bien configurada, con una indicación para corregirlo. Estándar del modelo: proximidad, salvapantallas, automatización de batería y termostato como en la configuración",
   "Wiki": "Wiki",
-  "Einstellung geändert": "Ajuste cambiado"
+  "Einstellung geändert": "Ajuste cambiado",
+  "Hinweis": "Nota",
+  "Tipp": "Consejo",
+  "Wichtig": "Importante",
+  "Achtung": "Atención",
+  "Vorsicht": "Precaución",
+  "danach": "después"
 }

@@ -859,5 +859,11 @@
   "Selbsttest": "Autotest",
   "Prüft, ob das Display richtig eingerichtet ist, mit Hinweis zum Beheben. Modell-Standard: Annäherung, Schoner, Akkuautomatik und Thermostat wie bei der Einrichtung": "Sprawdza, czy wyświetlacz jest poprawnie skonfigurowany, z podpowiedzią naprawy. Ustawienia modelu: zbliżenie, wygaszacz, automatyka baterii i termostat jak przy konfiguracji",
   "Wiki": "Wiki",
-  "Einstellung geändert": "Ustawienie zmienione"
+  "Einstellung geändert": "Ustawienie zmienione",
+  "Hinweis": "Uwaga",
+  "Tipp": "Wskazówka",
+  "Wichtig": "Ważne",
+  "Achtung": "Ostrzeżenie",
+  "Vorsicht": "Ostrożnie",
+  "danach": "potem"
 }

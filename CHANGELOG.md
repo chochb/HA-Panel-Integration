@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0b6 (beta)
+
+- Wiki: new compact page layout (picture first, numbered steps, "if … then" table, details folded away). The wiki
+  window in HA shows GitHub-style collapsible sections, tip/warning boxes and numbered step badges. *Screen control*
+  is the first page in this layout, with an annotated screenshot of the HA Panel page.
+- Fix: the timing summary on the HA Panel page showed the German word "danach" in other languages.
+
 ## 3.0.0b5 (beta)
 
 - History (HP-127): settings that have an entity and are changed on the display itself (app settings page) now
