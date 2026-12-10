@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.7b8 (beta)
+
+- Grafit dashboard: running sensor values update live cards at most once per second again (2.4.7b7 sent up to three
+  updates per second, which kept the displays busy); a change someone made, such as a tapped key, still answers
+  within a few tenths of a second.
+
 ## 2.4.7b7 (beta)
 
 - Grafit dashboard, faster response: live cards render again 0.1 s after a change (was 0.5 s, at most every 0.3 s

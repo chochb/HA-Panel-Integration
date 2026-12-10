@@ -35,8 +35,11 @@ TIMEOUT = 60.0
 MAX_ATTEMPTS = 400
 REFRESH_SECONDS = 15 * 60
 PANEL_VIEWS = ("light", "climate", "security", "maintenance")   # panels made of one view strategy (HA 2026.12)
-LIVE_DEBOUNCE = 0.1      # s after a watched state change before live cards render again (a tap should answer quickly)
-LIVE_MIN_GAP = 0.3       # s between two live renders of one dashboard
+# a change someone made (a tap, a service call with a user) answers quickly; running sensor values are throttled
+LIVE_DEBOUNCE_FAST = 0.1  # s after a user's change before live cards render again
+LIVE_GAP_FAST = 0.3       # s between two live renders of one dashboard while a user's change waits
+LIVE_DEBOUNCE = 0.5       # s after any other watched state change
+LIVE_MIN_GAP = 1.0        # s between two live renders of one dashboard otherwise
 LIVE_TICK_SECONDS = 60   # live cards also say "since 5 min." and follow the time of day
 
 _EXPORTS_RE = re.compile(r"export const (__rspack_esm_ids?|__webpack_modules__|__rspack_esm_runtime)=")
@@ -310,6 +313,8 @@ class StrategyEngine:
         self._live_timer: asyncio.TimerHandle | None = None
         self._live_task: asyncio.Task | None = None
         self._live_last: dict[tuple[str, str, str], float] = {}
+        self._live_fast: set[tuple[str, str, str]] = set()   # pending keys with a user's change (short gap)
+        self._live_due = 0.0                                  # loop time the live timer fires at
         self._live_ctx: dict[tuple[str, str, str], Any] = {}   # V8 context that keeps the live card elements
         # entities changed since a context last saw the states: a live render only sends these, not all states
         self._dirty: dict[tuple[str, str, str], set[str]] = {}
@@ -434,8 +439,12 @@ class StrategyEngine:
             return
         hit = [k for k, ids in self._watch.items() if eid in ids]
         if hit:
+            ctx = getattr(event, "context", None)
+            fast = ctx is not None and (getattr(ctx, "user_id", None) is not None or getattr(ctx, "parent_id", None) is not None)
             self._live_pending.update(hit)
-            self._live_schedule(LIVE_DEBOUNCE)
+            if fast:
+                self._live_fast.update(hit)
+            self._live_schedule(LIVE_DEBOUNCE_FAST if fast else LIVE_DEBOUNCE)
 
     @callback
     def _live_tick(self, _now: Any) -> None:
@@ -445,9 +454,14 @@ class StrategyEngine:
 
     @callback
     def _live_schedule(self, delay: float) -> None:
+        """Fire after delay, unless the timer already fires earlier (a slow change never delays a quick one)."""
+        at = self.hass.loop.time() + max(delay, 0)
         if self._live_timer:
+            if self._live_due <= at:
+                return
             self._live_timer.cancel()
-        self._live_timer = self.hass.loop.call_later(delay, self._live_flush)
+        self._live_due = at
+        self._live_timer = self.hass.loop.call_at(at, self._live_flush)
 
     @callback
     def _live_flush(self) -> None:
@@ -455,17 +469,22 @@ class StrategyEngine:
         if not self._live_pending:
             return
         if self._live_task is not None and not self._live_task.done():
-            self._live_schedule(LIVE_DEBOUNCE)   # one run at a time: the pending keys wait for the next
+            self._live_schedule(LIVE_DEBOUNCE_FAST if self._live_fast else LIVE_DEBOUNCE)   # one run at a time: the pending keys wait for the next
             return
         now = time.monotonic()
-        due = {k for k in self._live_pending if now - self._live_last.get(k, 0) >= LIVE_MIN_GAP}
+
+        def gap(k: tuple[str, str, str]) -> float:
+            return LIVE_GAP_FAST if k in self._live_fast else LIVE_MIN_GAP
+
+        due = {k for k in self._live_pending if now - self._live_last.get(k, 0) >= gap(k)}
         if not due:
-            self._live_schedule(LIVE_MIN_GAP - max(now - self._live_last.get(k, 0) for k in self._live_pending))
+            self._live_schedule(min(gap(k) - (now - self._live_last.get(k, 0)) for k in self._live_pending))
             return
         self._live_pending -= due
+        self._live_fast -= due
         self._live_task = self.hass.async_create_background_task(self._live(due), "hapanel live cards")
         if self._live_pending:
-            self._live_schedule(LIVE_MIN_GAP)
+            self._live_schedule(min(gap(k) for k in self._live_pending))
 
     @callback
     def _changed(self, event: Any) -> None:
