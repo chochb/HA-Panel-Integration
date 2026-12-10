@@ -865,5 +865,7 @@
   "Wichtig": "Important",
   "Achtung": "Attention",
   "Vorsicht": "Prudence",
-  "danach": "ensuite"
+  "danach": "ensuite",
+  "Sprache der HA-Panel-Seite": "Langue de la page HA Panel",
+  "Gilt für dein HA-Konto in diesem Browser. „Automatisch“ folgt der Sprache von Home Assistant.": "S’applique à votre compte HA dans ce navigateur. « Automatique » suit la langue de Home Assistant."
 }

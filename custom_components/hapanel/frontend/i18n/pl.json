@@ -865,5 +865,7 @@
   "Wichtig": "Ważne",
   "Achtung": "Ostrzeżenie",
   "Vorsicht": "Ostrożnie",
-  "danach": "potem"
+  "danach": "potem",
+  "Sprache der HA-Panel-Seite": "Język strony HA Panel",
+  "Gilt für dein HA-Konto in diesem Browser. „Automatisch“ folgt der Sprache von Home Assistant.": "Dotyczy Twojego konta HA w tej przeglądarce. „Automatycznie” podąża za językiem Home Assistant."
 }

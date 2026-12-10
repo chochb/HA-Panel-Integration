@@ -865,5 +865,7 @@
   "Wichtig": "Importante",
   "Achtung": "Attenzione",
   "Vorsicht": "Cautela",
-  "danach": "dopo"
+  "danach": "dopo",
+  "Sprache der HA-Panel-Seite": "Lingua della pagina HA Panel",
+  "Gilt für dein HA-Konto in diesem Browser. „Automatisch“ folgt der Sprache von Home Assistant.": "Vale per il tuo account HA in questo browser. «Automatico» segue la lingua di Home Assistant."
 }

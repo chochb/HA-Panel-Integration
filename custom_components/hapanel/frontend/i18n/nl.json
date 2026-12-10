@@ -865,5 +865,7 @@
   "Wichtig": "Belangrijk",
   "Achtung": "Let op",
   "Vorsicht": "Voorzichtig",
-  "danach": "daarna"
+  "danach": "daarna",
+  "Sprache der HA-Panel-Seite": "Taal van de HA Panel-pagina",
+  "Gilt für dein HA-Konto in diesem Browser. „Automatisch“ folgt der Sprache von Home Assistant.": "Geldt voor je HA-account in deze browser. ‘Automatisch’ volgt de taal van Home Assistant."
 }

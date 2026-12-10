@@ -133,6 +133,7 @@ const css = `
             color: var(--app-header-text-color, var(--text-primary-color, #fff)); border-bottom: var(--app-header-border-bottom, none); }
   .toolbar { display: flex; align-items: center; height: var(--header-height, 56px); padding: 0 12px; gap: 4px; }
   .toolbar .title { font-size: var(--ha-font-size-xl, 20px); font-weight: 400; margin-left: 12px; white-space: nowrap; }
+  .toolbar .spacer { margin-left: auto; }
   .language { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; }
   .language select { max-width: 180px; color: var(--primary-text-color); }
   @media (max-width: 600px) { .language > span { display: none; } .language select { max-width: 112px; } }
@@ -484,7 +485,13 @@ class HaPanelPanel extends HTMLElement {
       this._ensureLanguage();
     });
     select.setAttribute('aria-label', this._t('Sprache'));
-    return this._el('label', { class: 'language' }, this._el('span', {}, this._t('Sprache')), select);
+    return select;
+  }
+
+  // ab 3.0.0b7 (HP-134): Sprachwahl unter System; in der Kopfzeile nur, solange es noch kein Display gibt
+  _languageBox() {
+    return this._box(this._t("Sprache"), null, [this._row(this._t("Sprache der HA-Panel-Seite"),
+      this._t("Gilt für dein HA-Konto in diesem Browser. „Automatisch“ folgt der Sprache von Home Assistant."), this._languageControl())]);
   }
 
   // Katalog der gewählten Sprache nachladen (eine Datei je Sprache), danach neu zeichnen
@@ -970,7 +977,9 @@ class HaPanelPanel extends HTMLElement {
         class: `tab${d.id === this._sel ? " on" : ""}`, title: this._t("{0} – ziehen zum Umsortieren", d.name), "data-id": d.id,
         onpointerdown: (ev) => this._dragStart(ev),
         onclick: () => { if (this._dragged) return; this._sel = d.id; this._resetDraft(); this._msg = ""; this._render(); },
-      }, this._dname(d), d.online ? null : this._el("span", { class: "off" }, this._t("· getrennt"))))), this._languageControl(), this._wikiBtn(), this._help())));
+      }, this._dname(d), d.online ? null : this._el("span", { class: "off" }, this._t("· getrennt"))))),
+      ds.length ? this._el("div", { class: "spacer" }) : this._el("label", { class: "language" }, this._el("span", {}, this._t("Sprache")), this._languageControl()),
+      this._wikiBtn(), this._help())));
     const ui = this._uiOpt();
     const w = this._el("div", { class: `wrap${ui.help ? "" : " nohelp"}${ui.ents ? " ents" : ""}` });
     r.append(w);
@@ -1930,7 +1939,7 @@ class HaPanelPanel extends HTMLElement {
       ...this._labels.DIAGNOSE.slice(1).map(([k, l]) => this._valRow(l, this._txt(d, k))),
       this._r(d, "problems"), this._autoFindings(d), this._r(d, "reset_ignored")]);
     const [remote, danger] = this._system(d);
-    return [[upd, this._presence(d), diag, this._selfcheckBox(d), this._traceBox(d)], [remote, danger]];
+    return [[upd, this._presence(d), diag, this._selfcheckBox(d), this._traceBox(d)], [this._languageBox(), remote, danger]];
   }
 
   _entRow(d, key, label, help) {
