@@ -24,6 +24,21 @@ Hält einen Tablet-Akku zwischen **20 % und 80 %**, damit er durch Dauerladen ni
 | das Display 10 min getrennt ist (Steckdose) | wird die Steckdose eingeschaltet (Akku leer?) |
 | du die Automatik ausschaltest | wird das Laden wieder eingeschaltet |
 
+<!-- help:limits -->
+<a id="limits"></a>
+
+## Akkuautomatik
+
+![Akkuautomatik](../images/wiki/help/battery.de.svg)
+
+Für Displays mit Akku im Dauerbetrieb (Tablets). Der Akku pendelt zwischen zwei Grenzen, statt dauernd bei 100 % zu hängen. Unter 10 % lädt das Display immer.
+
+Gerät: HA Panel schaltet das Laden im Gerät selbst ab. Das erlaubt Android nur mit root (Vollzugriff auf das System); die meisten Tablets haben das nicht. Steckdose: eine schaltbare Steckdose trennt das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.
+
+Bei Trennung einschalten: meldet sich das Display nicht mehr (Akku leer?), schaltet HA die Steckdose nach der Wartezeit ein. Schaltest du die Automatik aus, wird das Laden wieder eingeschaltet.
+
+<!-- /help:limits -->
+
 <details>
 <summary>Steuerung über das Gerät: Voraussetzungen</summary>
 

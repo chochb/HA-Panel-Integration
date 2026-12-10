@@ -35,6 +35,19 @@ Send messages, progress bars, countdowns and cards to a display, like to the Hom
 | you swipe a live activity away | it keeps running as a badge; tap the badge to show it again |
 | you need quiet | hold a notification › mute (this one, all, or for a while) |
 
+<!-- help:live-badges -->
+<a id="live-badges"></a>
+
+## Live badges
+
+![Live badges](../images/wiki/help/badges.svg)
+
+Live activities such as laundry or playback appear as glowing bars at the edge. Swiping them away collapses them into badges in the view’s badge row.
+
+Placement controls where live badges appear among existing badges: before, centered or after. Choose all views or selected views. If enabled, a badge row is created on views without one and hidden when there is no live activity.
+
+<!-- /help:live-badges -->
+
 <details>
 <summary>All <code>data</code> fields</summary>
 

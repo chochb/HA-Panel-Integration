@@ -35,6 +35,19 @@ Wysyłaj wiadomości, paski postępu, odliczania i karty na wyświetlacz, jak do
 | zsuwasz aktywność na żywo | zostaje jako plakietka; stuknij ją, aby znów ją zobaczyć |
 | chcesz spokoju | przytrzymaj powiadomienie › wycisz (to, wszystkie lub na chwilę) |
 
+<!-- help:live-badges -->
+<a id="live-badges"></a>
+
+## Plakietki na żywo
+
+![Plakietki na żywo](../images/wiki/help/badges.pl.svg)
+
+Aktywności na żywo, takie jak pranie czy odtwarzanie, pojawiają się jako świecące paski przy krawędzi. Po przesunięciu zwijają się do plakietek w wierszu plakietek widoku.
+
+Rozmieszczenie określa, gdzie plakietki na żywo pojawiają się wśród istniejących plakietek: przed, pośrodku lub za. Wybierz wszystkie widoki lub wybrane widoki. Po włączeniu w widokach bez wiersza plakietek tworzony jest wiersz, ukrywany, gdy nie ma aktywności na żywo.
+
+<!-- /help:live-badges -->
+
 <details>
 <summary>Wszystkie pola <code>data</code></summary>
 

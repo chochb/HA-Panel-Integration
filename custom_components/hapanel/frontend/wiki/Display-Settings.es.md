@@ -21,6 +21,32 @@ La mayoría de los ajustes están en Home Assistant; la pantalla tiene su propia
 | deslizar dos dedos hacia arriba debe apagar la luz | automatización sobre el evento *Deslizar* `up_2` (ejemplo abajo) |
 | quieres un gesto secreto | página de ajustes › *Gestos* › grábalo y asígnalo |
 
+<!-- help:dashboard -->
+<a id="dashboard"></a>
+
+## Panel de control
+
+![Panel de control](../images/wiki/help/style.es.svg)
+
+El panel y la página de inicio definen lo que muestra la pantalla. El tema y el modo fijan los colores, como en HA.
+
+El estilo Estándar dibuja como Home Assistant. M3 dibuja insignias y ventanas de más información en el estilo Material 3 de M3 Cards; M3 Cards debe estar instalado en HACS. Si una tarjeta ajusta algo ella misma (detail_mode), lo conserva.
+
+<!-- /help:dashboard -->
+
+<!-- help:gestures -->
+<a id="gestures"></a>
+
+## Gestos y botones
+
+Los gestos se hacen en la pantalla: tocar, mantener pulsado, deslizar, desde el borde, con 1 a 3 dedos. Los botones son los del marco y la entrada de interruptor (SW).
+
+Cada asignación inicia una acción: función de la app, abrir vista o panel, abrir o conmutar entidad, script. «Solo evento a HA» informa el gesto a la entidad «Gesto» y decide una automatización. Los botones siempre informan su evento, aunque estén asignados.
+
+El reinicio de emergencia (tocar 5 veces y deslizar hacia abajo) viene asignado y reinicia la app si se cuelga.
+
+<!-- /help:gestures -->
+
 <details>
 <summary>Secciones de la página de ajustes</summary>
 

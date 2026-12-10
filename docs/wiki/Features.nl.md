@@ -1,0 +1,34 @@
+# Functies
+
+Wat het scherm naast het dashboard kan: hardware, spraakassistent, Bluetooth-proxy en camera.
+
+## Instellen
+
+1. Open **HA Panel** in de zijbalk, kies het scherm, sectie **Functies**.
+2. Zet uit wat je niet nodig hebt; de entiteiten verdwijnen.
+
+<!-- help:hardware -->
+<a id="hardware"></a>
+
+## Hardware
+
+Uitgeschakelde hardware wordt niet meer uitgelezen en de entiteiten verdwijnen uit HA, wat belasting en rommel vermindert.
+
+Een relais dat door de thermostaat wordt gebruikt, blijft vergrendeld. De Bluetooth-proxy stuurt pakketten via ESPHome door naar HA; voeg het daarna toe onder ontdekte apparaten.
+
+Camera (beweging): de frontcamera herkent beweging op het display zelf, zonder beelden op te slaan of te versturen. HA krijgt alleen beweging ja/nee; ze wekt zoals nadering.
+
+Welke regels verschijnen, hangt af van het apparaat: Shelly-displays hebben relais, ingang en sensoren; NSPanel Pro Gen1 alleen licht en nadering, Gen2 daarnaast 2 relais; tablets licht, nadering en camera.
+
+<!-- /help:hardware -->
+
+<!-- help:voice -->
+<a id="voice"></a>
+
+## Spraakassistent
+
+Het display luistert lokaal naar het activeringswoord en stuurt daarna spraak naar HA Assist (Instellingen › Spraakassistenten). De entiteit Assistent van het display bepaalt welke assistent antwoordt.
+
+Hogere gevoeligheid herkent zachtere of verdere spraak, maar kan vaker per ongeluk activeren.
+
+<!-- /help:voice -->

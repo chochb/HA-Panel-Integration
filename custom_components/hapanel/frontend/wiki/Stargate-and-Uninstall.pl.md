@@ -23,6 +23,17 @@ W każdej chwili możesz wrócić do oryginalnej aplikacji urządzenia, odinstal
 | wyświetlacz Shelly ma być jak nowy | **Przywróć ustawienia fabryczne**: odinstalowanie + reset Shelly, Wi-Fi znika |
 | automatyzacje używają encji HA Panel, gdy działa Shelly | naprawa *„&lt;wyświetlacz&gt; używa Shelly Stargate”* je wymienia |
 
+<!-- help:remote-maintenance -->
+<a id="remote-maintenance"></a>
+
+## Zdalna konserwacja
+
+adb to dostęp serwisowy przez sieć. HA Panel włącza go na chwilę do instalacji i aktualizacji, a potem wyłącza.
+
+HA Panel pozostaje zainstalowany i czeka. Powrót jest tu możliwy w każdej chwili; adb zostaje w tym celu włączony. Odinstaluj usuwa aplikację całkowicie (Strefa zagrożenia).
+
+<!-- /help:remote-maintenance -->
+
 <details>
 <summary>Oryginalna aplikacja według urządzenia</summary>
 

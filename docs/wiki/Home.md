@@ -15,6 +15,8 @@ HA Panel shows your Home Assistant dashboards **natively** on Android wall displ
 | change zoom, title bar, start page or swipes | [Display settings](Display-Settings.md) |
 | use Overview, Areas, simon42 or Grafit dashboards | [Automatic dashboards](Automatic-Dashboards.md) |
 | check whether my cards are supported | [Supported cards](Cards.md) · [M3 Cards](M3-Cards.md) |
+| let the display regulate the heating | [Thermostat](Thermostat.md) |
+| use voice, Bluetooth proxy or camera | [Features](Features.md) |
 | keep a tablet battery healthy | [Battery automation](Battery-Automation.md) |
 | use a Sonoff NSPanel Pro | [NSPanel Pro](NSPanel-Pro.md) |
 | try new versions first | [Beta channel](Beta-Channel.md) |

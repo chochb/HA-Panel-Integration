@@ -35,6 +35,19 @@ Envoyez des messages, barres de progression, comptes à rebours et cartes à un 
 | vous balayez une activité en direct | elle continue en badge ; touchez le badge pour la revoir |
 | vous voulez du calme | maintenez une notification › muet (celle-ci, toutes ou pour un temps) |
 
+<!-- help:live-badges -->
+<a id="live-badges"></a>
+
+## Badges en direct
+
+![Badges en direct](../images/wiki/help/badges.fr.svg)
+
+Les activités en direct, comme le lave-linge ou la lecture, apparaissent sous forme de barres lumineuses au bord. Un balayage les réduit en badges dans la barre de la vue.
+
+La position place les badges avant, au milieu ou après les badges existants. Choisir toutes les vues ou certaines vues. Si activée, une barre est créée sur les vues qui n’en ont pas et reste masquée sans activité en direct.
+
+<!-- /help:live-badges -->
+
 <details>
 <summary>Tous les champs <code>data</code></summary>
 

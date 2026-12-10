@@ -24,6 +24,21 @@ Utrzymuje baterię tabletu między **20 % a 80 %**, aby nie starzała się od ci
 | wyświetlacz jest offline 10 min (Gniazdko) | gniazdko się włącza (pusta bateria?) |
 | wyłączasz automatykę | ładowanie zostaje ponownie włączone |
 
+<!-- help:limits -->
+<a id="limits"></a>
+
+## Automatyka baterii
+
+![Automatyka baterii](../images/wiki/help/battery.pl.svg)
+
+Dla wyświetlaczy z akumulatorem w pracy ciągłej (tablety). Akumulator waha się między dwiema granicami zamiast stale wisieć na 100 %. Poniżej 10 % wyświetlacz zawsze się ładuje.
+
+Urządzenie: HA Panel sam wyłącza ładowanie w urządzeniu. Android pozwala na to tylko z rootem (pełny dostęp do systemu); większość tabletów go nie ma. Gniazdko: przełączane gniazdko odcina zasilacz. Automatycznie: urządzenie, jeśli się da, inaczej gniazdko.
+
+Włącz po rozłączeniu: jeśli wyświetlacz przestanie się zgłaszać (pusty akumulator?), HA włączy gniazdko po czasie oczekiwania. Wyłączenie automatyki ponownie włącza ładowanie.
+
+<!-- /help:limits -->
+
 <details>
 <summary>Sterowanie przez urządzenie: wymagania</summary>
 

@@ -23,6 +23,17 @@ Du kannst jederzeit zur Original-App des Geräts zurück, HA Panel deinstalliere
 | ein Shelly-Display wie neu sein soll | **Werkseinstellungen**: Deinstallation + Shelly-Reset, WLAN geht verloren |
 | Automationen HA-Panel-Entitäten nutzen, während Shelly läuft | Reparatur *„&lt;Display&gt; läuft mit Shelly Stargate“* listet sie |
 
+<!-- help:remote-maintenance -->
+<a id="remote-maintenance"></a>
+
+## Fernwartung
+
+adb ist der Wartungszugang über das Netzwerk. HA Panel schaltet es für Installation und Updates kurz selbst ein und danach wieder aus.
+
+HA Panel bleibt installiert und ruht. Zurückschalten geht jederzeit hier, adb bleibt dafür an. Deinstallieren entfernt die App ganz (Gefahrenzone).
+
+<!-- /help:remote-maintenance -->
+
 <details>
 <summary>Original-App je Gerät</summary>
 

@@ -27,6 +27,60 @@ Le panneau passe tout seul de **Tableau de bord** à **Écran de veille** à **�
 | on sonne | tableau de bord : automatisation avec `light.turn_on` |
 | la pièce est vide | écran éteint : automatisation avec `light.turn_off` |
 
+<!-- help:timing -->
+<a id="timing"></a>
+
+## Délais
+
+![Délais](../images/wiki/help/timeline.fr.svg)
+
+Lorsqu’il est inactif, le panneau passe par ces étapes. Le toucher, l’approche ou les notifications réinitialisent le délai selon les paramètres de réveil.
+
+Écran de veille : affiche une horloge, des photos ou une page du tableau de bord. Extinction automatique : éteint ensuite l’écran ; avec la veille, le délai commence à son activation.
+
+Les automatisations peuvent intervenir à tout moment : éteindre la lumière « Écran » éteint l’écran, l’allumer affiche le tableau de bord ; activer l’interrupteur « Écran de veille » démarre et maintient la veille.
+
+<!-- /help:timing -->
+
+<!-- help:wake -->
+<a id="wake"></a>
+
+## Réveil
+
+![Réveil](../images/wiki/help/wake.fr.svg)
+
+Ce qui réveille un écran éteint ou en veille. Un appui pour réveiller l’écran ne déclenche aucune action ; le balayage agit immédiatement.
+
+Approche et notifications : Écran de veille réveille un écran éteint en veille et conserve une veille active. Tableau de bord quitte aussi la veille. Les notifications importantes affichent toujours le tableau de bord ; celles de faible priorité ne réveillent jamais l’écran.
+
+<!-- /help:wake -->
+
+<!-- help:brightness -->
+<a id="brightness"></a>
+
+## Luminosité
+
+![Luminosité](../images/wiki/help/lux.fr.svg)
+
+La luminosité automatique suit le capteur : minimale sous le seuil sombre, maximale au-dessus du seuil lumineux et progressive entre les deux.
+
+Sans réglage automatique, la luminosité reste fixe. Réglez-la avec la lumière « Écran » dans Home Assistant ou sur l’écran.
+
+<!-- /help:brightness -->
+
+<!-- help:presence -->
+<a id="presence"></a>
+
+## Présence
+
+![Présence](../images/wiki/help/presencescreen.fr.svg)
+
+Ajoute la présence au déroulement (Système › Présence).
+
+En absence : rien, économiseur ou écran éteint. Tant que quelqu'un est là : « Économiseur » = l'écran ne s'éteint pas, « Tableau de bord » = ni économiseur ni extinction. Le toucher et les automatisations restent actifs.
+
+<!-- /help:presence -->
+
 <details>
 <summary>Automatisations : entités et exemple</summary>
 

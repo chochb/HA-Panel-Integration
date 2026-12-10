@@ -1198,7 +1198,11 @@ class HaPanelPanel extends HTMLElement {
       this._el("p", { class: "muted" }, back ? this._el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(back.wiki); } }, "← " + back.wiki.replace(/-/g, " ")) : null,
         back ? " · " : null, this._el("a", { href: WIKI_GH + page, target: "_blank", rel: "noopener noreferrer" }, this._t("Auf GitHub öffnen"))),
     ] });
-    if (anchor) requestAnimationFrame(() => this.shadowRoot?.getElementById("wiki-" + anchor)?.scrollIntoView({ block: "start" }));
+    if (anchor) requestAnimationFrame(() => {
+      const t = this.shadowRoot?.getElementById("wiki-" + anchor);
+      for (let e = t?.parentElement; e; e = e.parentElement) if (e.tagName === "DETAILS") e.open = true;
+      t?.scrollIntoView({ block: "start" });
+    });
   }
 
   _slug(t) { return t.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s/g, "-"); }
@@ -1215,7 +1219,13 @@ class HaPanelPanel extends HTMLElement {
         // ab 3.0.0b4: Wiki-Bilder liegen in der Integration (frontend/wiki/images), andere Doku-Bilder auf GitHub
         if (src.startsWith("../images/wiki/")) src = WIKI_URL + "images/" + src.slice(15);
         else if (src.startsWith("../")) src = WIKI_RAW + src.slice(3);
-        out.push(this._el("img", { src, alt: m[2], style: "max-width:100%" }));
+        if (src.startsWith(WIKI_URL) && src.endsWith(".svg")) {
+          // ab 3.0.0b9: eigene SVG-Grafiken inline, damit sie die Farben des HA-Themes nutzen
+          const box = this._el("span", { class: "gfx", style: "display:block", role: "img", "aria-label": m[2] });
+          fetch(src).then((r) => (r.ok ? r.text() : Promise.reject())).then((t) => { box.innerHTML = t; })
+            .catch(() => box.append(this._el("img", { src, alt: m[2], style: "max-width:100%" })));
+          out.push(box);
+        } else out.push(this._el("img", { src, alt: m[2], style: "max-width:100%" }));
       } else if (m[3] !== undefined) {
         const href = m[3];
         const wiki = /^([A-Za-z0-9-]+)\.md(#.*)?$/.exec(href) || (href.startsWith(WIKI_GH) ? /^([A-Za-z0-9-]+)(#.*)?$/.exec(href.slice(WIKI_GH.length)) : null);
@@ -1241,6 +1251,9 @@ class HaPanelPanel extends HTMLElement {
       const l = lines[i];
       if (!l.trim()) { i++; continue; }
       let m;
+      // ab 3.0.0b9: HTML-Kommentare überspringen, <a id="x"></a> = fester Anker (sprachunabhängig)
+      if (/^<!--.*-->\s*$/.test(l.trim())) { i++; continue; }
+      if ((m = /^<a id="([\w-]+)"><\/a>$/.exec(l.trim()))) { out.push(this._el("span", { id: "wiki-" + m[1] })); i++; continue; }
       if (l.startsWith("```")) {
         const code = [];
         for (i++; i < lines.length && !lines[i].startsWith("```"); i++) code.push(lines[i]);
@@ -1301,7 +1314,7 @@ class HaPanelPanel extends HTMLElement {
         out.push(this._el("blockquote", { class: "muted" }, ...this._mdInline(q.join(" "))));
       } else {
         const p = [];
-        while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|```|>|\s*\||<\/?details)/i.test(lines[i]) && !isList(lines[i])) p.push(lines[i++].trim());
+        while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|```|>|\s*\||<\/?details|<!--|<a id=)/i.test(lines[i]) && !isList(lines[i])) p.push(lines[i++].trim());
         const text = p.join(" ");
         const imgs = /^(\s*!\[[^\]]*\]\([^)\s]+\))+\s*$/.test(text) ? this._mdInline(text).filter((n) => n instanceof Element) : [];
         out.push(imgs.length > 1 ? this._wikiSlider(imgs) : this._el("p", {}, ...this._mdInline(text)));

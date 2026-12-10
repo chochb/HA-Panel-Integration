@@ -23,6 +23,17 @@ You can switch back to the device's original app at any time, uninstall HA Panel
 | a Shelly display should be like new | **Factory reset**: uninstall + Shelly reset, Wi-Fi is lost |
 | automations use HA Panel entities while Shelly runs | repair *“<display> runs Shelly Stargate”* lists them |
 
+<!-- help:remote-maintenance -->
+<a id="remote-maintenance"></a>
+
+## Remote maintenance
+
+adb is the maintenance access over the network. HA Panel turns it on briefly for installation and updates and off again afterwards.
+
+HA Panel stays installed and rests. You can switch back here at any time; adb stays on for that. Uninstall removes the app completely (Danger zone).
+
+<!-- /help:remote-maintenance -->
+
 <details>
 <summary>Original app per device</summary>
 

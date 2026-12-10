@@ -35,6 +35,19 @@ Invia messaggi, barre di avanzamento, conti alla rovescia e schede a un display,
 | scorri via un'attività live | resta come badge; tocca il badge per rivederla |
 | vuoi tranquillità | tieni premuta una notifica › silenzia (questa, tutte o per un po') |
 
+<!-- help:live-badges -->
+<a id="live-badges"></a>
+
+## Badge live
+
+![Badge live](../images/wiki/help/badges.it.svg)
+
+Le attività live, come il bucato o la riproduzione, appaiono come barre luminose sul bordo. Scorrendole via diventano badge nella riga dei badge della vista.
+
+Il posizionamento stabilisce dove appaiono i badge live tra quelli esistenti: prima, al centro o dopo. Scegli tutte le viste o solo quelle selezionate. Se attivo, viene creata una riga di badge nelle viste che non ne hanno, nascosta quando non c'è attività live.
+
+<!-- /help:live-badges -->
+
 <details>
 <summary>Tutti i campi <code>data</code></summary>
 

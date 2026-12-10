@@ -23,6 +23,21 @@ Un panneau peut savoir si quelqu’un est dans la pièce, et n’afficher alors 
 | personne pendant *Absent après* | écran de veille ou écran éteint (*En cas d'absence*) |
 | quelqu’un est là | l’écran reste allumé (*Présence* : écran de veille ou tableau de bord) |
 
+<!-- help:sensors -->
+<a id="sensors"></a>
+
+## Présence
+
+![Présence](../images/wiki/help/presence.fr.svg)
+
+Quelqu'un est présent dès qu'un des détecteurs choisis se déclenche : détecteur de mouvement, de présence ou d'occupation (activé) ou une personne (à la maison). Pièces, étages, appareils et étiquettes comptent avec tous les détecteurs correspondants ; on peut en exclure.
+
+Plus personne signifie : tous les détecteurs éteints pendant plus que « Absent après ». Les détecteurs de mouvement retombent souvent brièvement, d'où le délai.
+
+Ce qui se passe alors se règle à deux endroits : Fonctions › Badges en direct (« seulement en présence ») et Écran › En présence.
+
+<!-- /help:sensors -->
+
 <details>
 <summary>Tous les réglages</summary>
 

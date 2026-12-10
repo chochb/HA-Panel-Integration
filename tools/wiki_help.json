@@ -1,0 +1,874 @@
+{
+ "Zeitablauf": {
+  "en": {
+   "title": "Timing",
+   "paras": [
+    "When idle, the display progresses through these stages. Touch, approach or notifications reset the timer according to the wake-up settings.",
+    "Screensaver: shows a clock, photos or a dashboard page. Automatic power-off: turns the screen off afterwards; with a screensaver, the delay starts when the screensaver begins.",
+    "Automations can intervene at any time: turn the Screen light off to switch off the screen, or on to show the dashboard; turn the Screensaver switch on to start and hold the screensaver."
+   ]
+  },
+  "de": {
+   "title": "Zeitablauf",
+   "paras": [
+    "Ohne Berührung läuft das Display diese Stufen ab. Jede Berührung, Annäherung oder Mitteilung (je nach „Aufwecken“) setzt die Zeit zurück.",
+    "Bildschirmschoner: zeigt Uhr, Fotos oder eine Dashboard-Seite. Automatisch ausschalten: danach geht der Bildschirm aus; mit Schoner zählt die Zeit ab Beginn des Schoners.",
+    "Automationen können jederzeit eingreifen: Licht „Bildschirm“ aus = Bildschirm aus, an = Dashboard; Schalter „Bildschirmschoner“ an = Schoner sofort und gehalten."
+   ]
+  },
+  "fr": {
+   "title": "Délais",
+   "paras": [
+    "Lorsqu’il est inactif, le panneau passe par ces étapes. Le toucher, l’approche ou les notifications réinitialisent le délai selon les paramètres de réveil.",
+    "Écran de veille : affiche une horloge, des photos ou une page du tableau de bord. Extinction automatique : éteint ensuite l’écran ; avec la veille, le délai commence à son activation.",
+    "Les automatisations peuvent intervenir à tout moment : éteindre la lumière « Écran » éteint l’écran, l’allumer affiche le tableau de bord ; activer l’interrupteur « Écran de veille » démarre et maintient la veille."
+   ]
+  },
+  "nl": {
+   "title": "Timing",
+   "paras": [
+    "Bij inactiviteit doorloopt het display deze fasen. Aanraking, nadering of meldingen resetten de timer volgens de wekinstellingen.",
+    "Schermbeveiliging: toont een klok, foto's of een dashboardpagina. Automatisch uitschakelen: daarna gaat het scherm uit; met schermbeveiliging begint de tijd bij de start van de schermbeveiliging.",
+    "Automatiseringen kunnen altijd ingrijpen: zet het Scherm-licht uit om het scherm uit te schakelen of aan om het dashboard te tonen; zet de Schermbeveiliging-schakelaar aan om de schermbeveiliging direct te starten en vast te houden."
+   ]
+  },
+  "es": {
+   "title": "Temporización",
+   "paras": [
+    "En inactividad, la pantalla pasa por estas fases. El toque, el acercamiento o las notificaciones reinician el temporizador según los ajustes de activación.",
+    "Salvapantallas: muestra un reloj, fotos o una página del panel. Apagado automático: apaga la pantalla después; con salvapantallas, el tiempo empieza a contar cuando comienza el salvapantallas.",
+    "Las automatizaciones pueden intervenir en cualquier momento: apaga la luz Pantalla para apagar la pantalla o enciéndela para mostrar el panel; activa el interruptor Salvapantallas para iniciar y mantener el salvapantallas."
+   ]
+  },
+  "it": {
+   "title": "Tempistiche",
+   "paras": [
+    "In inattività, il display passa attraverso queste fasi. Tocco, avvicinamento o notifiche azzerano il timer in base alle impostazioni di riattivazione.",
+    "Screensaver: mostra un orologio, foto o una pagina della dashboard. Spegnimento automatico: spegne lo schermo dopo il ritardo; con uno screensaver, il ritardo parte all'avvio dello screensaver.",
+    "Le automazioni possono intervenire in qualsiasi momento: spegni la luce Schermo per spegnere lo schermo o accendila per mostrare la dashboard; attiva l'interruttore Screensaver per avviare e mantenere lo screensaver."
+   ]
+  },
+  "pl": {
+   "title": "Czasy",
+   "paras": [
+    "Podczas bezczynności wyświetlacz przechodzi przez te etapy. Dotyk, zbliżenie lub powiadomienia resetują licznik zgodnie z ustawieniami wybudzania.",
+    "Wygaszacz: pokazuje zegar, zdjęcia lub stronę dashboardu. Automatyczne wyłączanie: następnie wyłącza ekran; przy wygaszaczu czas liczony jest od jego uruchomienia.",
+    "Automatyzacje mogą ingerować w każdej chwili: wyłącz światło Ekran, aby wyłączyć ekran, lub włącz je, aby pokazać dashboard; włącz przełącznik Wygaszacz, aby uruchomić i utrzymać wygaszacz."
+   ]
+  }
+ },
+ "Aufwecken": {
+  "en": {
+   "title": "Wake-up",
+   "paras": [
+    "What wakes a dark screen or exits the screensaver. A tap used to wake the screen does not trigger an action; swipes work immediately.",
+    "Approach and notifications: Screensaver wakes a dark screen to the screensaver and leaves an active screensaver running. Dashboard also dismisses the screensaver. Important notifications always show the dashboard; low-priority notifications never wake the display."
+   ]
+  },
+  "de": {
+   "title": "Aufwecken",
+   "paras": [
+    "Was ein dunkles oder schonendes Display wieder holt. Ein Tippen beim Wecken löst nichts aus; Wischen wirkt sofort.",
+    "Annäherung und Mitteilung: „Bildschirmschoner“ holt den dunklen Bildschirm in den Schoner (ein laufender Schoner bleibt), „Dashboard“ beendet auch den Schoner. Wichtige Mitteilungen wecken immer ins Dashboard, unwichtige nie."
+   ]
+  },
+  "fr": {
+   "title": "Réveil",
+   "paras": [
+    "Ce qui réveille un écran éteint ou en veille. Un appui pour réveiller l’écran ne déclenche aucune action ; le balayage agit immédiatement.",
+    "Approche et notifications : Écran de veille réveille un écran éteint en veille et conserve une veille active. Tableau de bord quitte aussi la veille. Les notifications importantes affichent toujours le tableau de bord ; celles de faible priorité ne réveillent jamais l’écran."
+   ]
+  },
+  "nl": {
+   "title": "Wekken",
+   "paras": [
+    "Wat een donker scherm wekt of de schermbeveiliging beëindigt. Een tik om het scherm te wekken activeert geen actie; vegen werkt direct.",
+    "Nadering en meldingen: Schermbeveiliging wekt een donker scherm naar de schermbeveiliging en laat een actieve schermbeveiliging draaien. Dashboard sluit ook de schermbeveiliging. Belangrijke meldingen tonen altijd het dashboard; minder belangrijke meldingen wekken het display nooit."
+   ]
+  },
+  "es": {
+   "title": "Activación",
+   "paras": [
+    "Qué activa una pantalla apagada o sale del salvapantallas. Un toque para activar la pantalla no dispara ninguna acción; los deslizamientos funcionan de inmediato.",
+    "Acercamiento y notificaciones: Salvapantallas activa una pantalla oscura mostrando el salvapantallas y deja en marcha uno ya activo. Panel de control también cierra el salvapantallas. Las notificaciones importantes siempre muestran el panel de control; las de baja prioridad nunca activan la pantalla."
+   ]
+  },
+  "it": {
+   "title": "Riattivazione",
+   "paras": [
+    "Cosa riattiva uno schermo spento o esce dallo screensaver. Un tocco usato per riattivare lo schermo non attiva alcuna azione; gli scorrimenti funzionano subito.",
+    "Avvicinamento e notifiche: Salvaschermo riattiva lo schermo scuro sul salvaschermo e lascia attivo un salvaschermo in corso. Plancia chiude anche il salvaschermo. Le notifiche importanti mostrano sempre la plancia; quelle a bassa priorità non riattivano mai il display."
+   ]
+  },
+  "pl": {
+   "title": "Wybudzanie",
+   "paras": [
+    "Co wybudza ciemny ekran lub kończy wygaszacz. Dotknięcie wybudzające ekran nie wywołuje akcji; przesunięcia działają od razu.",
+    "Zbliżenie i powiadomienia: Wygaszacz ekranu wybudza ciemny ekran do wygaszacza i pozostawia działający wygaszacz. Dashboard zamyka również wygaszacz. Ważne powiadomienia zawsze pokazują dashboard; powiadomienia o niskim priorytecie nigdy nie wybudzają wyświetlacza."
+   ]
+  }
+ },
+ "Helligkeit": {
+  "en": {
+   "title": "Brightness",
+   "paras": [
+    "Automatic brightness follows the light sensor: minimum brightness below the dark threshold, full brightness above the bright threshold and gradual adjustment between them.",
+    "Without automatic control, brightness stays fixed. Adjust it using the Screen light in Home Assistant or on the display."
+   ]
+  },
+  "de": {
+   "title": "Helligkeit",
+   "paras": [
+    "Automatische Helligkeit folgt dem Lichtsensor des Displays: bis „Dunkel bis“ minimale Helligkeit, ab „Hell ab“ volle, dazwischen stufenlos.",
+    "Ohne Automatik bleibt die Helligkeit fest; einstellen über das Licht „Bildschirm“ in HA oder am Display."
+   ]
+  },
+  "fr": {
+   "title": "Luminosité",
+   "paras": [
+    "La luminosité automatique suit le capteur : minimale sous le seuil sombre, maximale au-dessus du seuil lumineux et progressive entre les deux.",
+    "Sans réglage automatique, la luminosité reste fixe. Réglez-la avec la lumière « Écran » dans Home Assistant ou sur l’écran."
+   ]
+  },
+  "nl": {
+   "title": "Helderheid",
+   "paras": [
+    "Automatische helderheid volgt de lichtsensor: minimale helderheid onder de donkerdrempel, volledige helderheid boven de lichtdrempel en geleidelijke aanpassing daartussen.",
+    "Zonder automatische regeling blijft de helderheid vast. Pas deze aan via het Scherm-licht in Home Assistant of op het display."
+   ]
+  },
+  "es": {
+   "title": "Brillo",
+   "paras": [
+    "El brillo automático sigue al sensor de luz: brillo mínimo por debajo del umbral de oscuridad, brillo máximo por encima del umbral de claridad y ajuste gradual entre ambos.",
+    "Sin control automático, el brillo permanece fijo. Ajústalo con la luz Pantalla en Home Assistant o en la pantalla."
+   ]
+  },
+  "it": {
+   "title": "Luminosità",
+   "paras": [
+    "La luminosità automatica segue il sensore di luminosità: minima sotto la soglia di buio, massima sopra la soglia di luce e regolazione graduale tra le due.",
+    "Senza controllo automatico, la luminosità resta fissa. Regolala con la luce Schermo in Home Assistant o sul display."
+   ]
+  },
+  "pl": {
+   "title": "Jasność",
+   "paras": [
+    "Automatyczna jasność podąża za czujnikiem światła: minimalna jasność poniżej progu ciemności, pełna powyżej progu jasności i płynna regulacja pomiędzy nimi.",
+    "Bez automatycznego sterowania jasność pozostaje stała. Zmień ją światłem Ekran w Home Assistant lub na wyświetlaczu."
+   ]
+  }
+ },
+ "Bildschirmschoner": {
+  "en": {
+   "title": "Screensaver",
+   "paras": [
+    "After the idle delay, the screensaver replaces the dashboard with a clock, photos or a dashboard view. Touch returns to the dashboard.",
+    "Screen › Timing controls when the screensaver starts and when the screen turns off. Info entities show items such as the next appointment, pending tasks or sensor readings; media players appear only during playback."
+   ]
+  },
+  "de": {
+   "title": "Bildschirmschoner",
+   "paras": [
+    "Der Schoner ersetzt nach der Wartezeit das Dashboard. Inhalt: Uhr mit Infos, Fotos mit Uhr oder eine eigene Dashboard-Seite. Eine Berührung führt zurück zum Dashboard.",
+    "Wann er kommt und wann der Bildschirm danach ausgeht, steht unter Bildschirm › Zeitablauf. Info-Entitäten zeigen z. B. den nächsten Termin, offene Aufgaben oder Sensorwerte; Mediaplayer erscheinen nur, während etwas spielt."
+   ]
+  },
+  "fr": {
+   "title": "Écran de veille",
+   "paras": [
+    "Après le délai d’inactivité, la veille remplace le tableau de bord par une horloge, des photos ou une vue du tableau de bord. Le toucher ramène au tableau de bord.",
+    "Écran › Délais définit le début de la veille et l’extinction de l’écran. Les entités d’information affichent par exemple le prochain rendez-vous, les tâches ou les mesures ; les lecteurs multimédias apparaissent uniquement pendant la lecture."
+   ]
+  },
+  "nl": {
+   "title": "Schermbeveiliging",
+   "paras": [
+    "Na de wachttijd vervangt de schermbeveiliging het dashboard door een klok, foto's of een dashboardweergave. Aanraking keert terug naar het dashboard.",
+    "Scherm › Timing bepaalt wanneer de schermbeveiliging start en wanneer het scherm daarna uitgaat. Info-entiteiten tonen bijvoorbeeld de volgende afspraak, openstaande taken of sensorwaarden; mediaspelers verschijnen alleen tijdens het afspelen."
+   ]
+  },
+  "es": {
+   "title": "Salvapantallas",
+   "paras": [
+    "Tras el tiempo de inactividad, el salvapantallas sustituye el panel de control por un reloj, fotos o una vista del panel de control. Al tocar se vuelve al panel de control.",
+    "Pantalla › Tiempos controla cuándo se inicia el salvapantallas y cuándo se apaga la pantalla. Las entidades de información muestran elementos como la próxima cita, tareas pendientes o lecturas de sensores; los reproductores multimedia solo aparecen durante la reproducción."
+   ]
+  },
+  "it": {
+   "title": "Salvaschermo",
+   "paras": [
+    "Dopo il ritardo di inattività, il salvaschermo sostituisce la plancia con un orologio, delle foto o una vista della plancia. Un tocco riporta alla plancia.",
+    "Schermo › Tempi controlla quando parte lo screensaver e quando si spegne lo schermo. Le entità informative mostrano ad esempio il prossimo appuntamento, le attività in sospeso o le letture dei sensori; i lettori multimediali appaiono solo durante la riproduzione."
+   ]
+  },
+  "pl": {
+   "title": "Wygaszacz ekranu",
+   "paras": [
+    "Po czasie bezczynności wygaszacz zastępuje dashboard zegarem, zdjęciami lub widokiem dashboardu. Dotyk przywraca dashboard.",
+    "Ekran › Czas określa, kiedy uruchamia się wygaszacz i kiedy ekran się wyłącza. Encje informacyjne pokazują np. następne spotkanie, zadania do wykonania lub odczyty czujników; odtwarzacze multimediów pojawiają się tylko podczas odtwarzania."
+   ]
+  }
+ },
+ "Thermostat": {
+  "en": {
+   "title": "Thermostat",
+   "paras": [
+    "The display regulates heating locally, even without HA, using the selected sensor and heating relay.",
+    "The switching threshold prevents frequent toggling: a larger value means fewer switches but wider temperature variation. Heating switches on at most once a minute and switches off immediately.",
+    "Away keeps the away temperature until cancelled. Standalone mode shows only the thermostat after one minute without HA."
+   ]
+  },
+  "de": {
+   "title": "Thermostat",
+   "paras": [
+    "Das Display regelt selbst, auch ohne HA: Es misst mit dem gewählten Sensor und schaltet das Relais der Heizung.",
+    "Die Schaltschwelle verhindert ständiges Schalten: Größer = seltener, aber größere Schwankung. Eingeschaltet wird höchstens einmal pro Minute, ausgeschaltet sofort.",
+    "Abwesend hält die Abwesend-Temperatur, bis es aufgehoben wird. „Ohne HA eigenständig“ zeigt nach 1 Minute ohne HA nur noch das Thermostat."
+   ]
+  },
+  "fr": {
+   "title": "Thermostat",
+   "paras": [
+    "Le panneau régule le chauffage localement, même sans HA, avec le capteur et le relais choisis.",
+    "Le seuil de commutation évite les changements fréquents : une valeur plus élevée réduit leur fréquence mais augmente les variations. Le chauffage s’active au plus une fois par minute et se coupe immédiatement.",
+    "Le mode Absent maintient la température d’absence jusqu’à son annulation. Le mode autonome affiche uniquement le thermostat après une minute sans HA."
+   ]
+  },
+  "nl": {
+   "title": "Thermostaat",
+   "paras": [
+    "Het display regelt de verwarming lokaal, ook zonder HA, met de gekozen sensor en het verwarmingsrelais.",
+    "De schakeldrempel voorkomt voortdurend schakelen: een grotere waarde betekent minder schakelen maar grotere temperatuurschommelingen. De verwarming schakelt hooguit één keer per minuut in en direct uit.",
+    "Afwezig houdt de afwezigheidstemperatuur aan tot dit wordt opgeheven. Zelfstandige modus toont na één minuut zonder HA alleen nog de thermostaat."
+   ]
+  },
+  "es": {
+   "title": "Termostato",
+   "paras": [
+    "La pantalla regula la calefacción localmente, incluso sin HA, usando el sensor y el relé de calefacción seleccionados.",
+    "El umbral de conmutación evita conmutaciones frecuentes: un valor mayor implica menos conmutaciones pero más variación de temperatura. La calefacción se enciende como máximo una vez por minuto y se apaga de inmediato.",
+    "Ausente mantiene la temperatura de ausencia hasta que se cancela. El modo autónomo muestra solo el termostato tras un minuto sin HA."
+   ]
+  },
+  "it": {
+   "title": "Termostato",
+   "paras": [
+    "Il display regola il riscaldamento localmente, anche senza HA, usando il sensore e il relè di riscaldamento selezionati.",
+    "La soglia di commutazione evita accensioni troppo frequenti: un valore più alto significa meno commutazioni ma maggiore variazione di temperatura. Il riscaldamento si accende al massimo una volta al minuto e si spegne immediatamente.",
+    "Fuori casa mantiene la temperatura di assenza finché non viene annullato. La modalità autonoma mostra solo il termostato dopo un minuto senza HA."
+   ]
+  },
+  "pl": {
+   "title": "Termostat",
+   "paras": [
+    "Wyświetlacz steruje ogrzewaniem lokalnie, nawet bez HA, korzystając z wybranego sensora i przekaźnika ogrzewania.",
+    "Próg przełączania zapobiega częstemu przełączaniu: większa wartość to rzadsze przełączanie, ale większe wahania temperatury. Ogrzewanie włącza się najwyżej raz na minutę, a wyłącza natychmiast.",
+    "Poza domem utrzymuje temperaturę nieobecności do czasu anulowania. Tryb samodzielny po minucie bez HA pokazuje tylko termostat."
+   ]
+  }
+ },
+ "Zeitplan": {
+  "en": {
+   "title": "Schedule",
+   "paras": [
+    "The schedule contains periods for each weekday (Comfort, Eco, Night). Outside these periods the selected default preset applies. Set preset temperatures under Temperatures.",
+    "Tap a day or bar to edit. Alternatively, use a HA schedule helper with extra data “preset: comfort, eco or sleep”."
+   ]
+  },
+  "de": {
+   "title": "Zeitplan",
+   "paras": [
+    "Der Zeitplan besteht aus Blöcken je Wochentag (Komfort, Eco, Nacht). Außerhalb der Blöcke gilt die gewählte Voreinstellung. Die Temperaturen der Voreinstellungen stehen unter „Temperaturen“.",
+    "Tag oder Balken antippen zum Bearbeiten. Alternativ liest das Display einen Zeitplan-Helfer aus HA (Zusatzdaten „preset: comfort|eco|sleep“)."
+   ]
+  },
+  "fr": {
+   "title": "Programme",
+   "paras": [
+    "Le programme contient des plages pour chaque jour (Confort, Éco, Nuit). En dehors des plages, le préréglage par défaut s’applique. Régler les températures dans Températures.",
+    "Toucher un jour ou une barre pour modifier. Il est aussi possible d’utiliser une entrée Programme HA avec les données supplémentaires « preset: comfort, eco ou sleep »."
+   ]
+  },
+  "nl": {
+   "title": "Schema",
+   "paras": [
+    "Het schema bevat periodes per weekdag (Comfort, Eco, Nacht). Buiten deze periodes geldt de gekozen standaardpreset. Stel presettemperaturen in onder Temperaturen.",
+    "Tik op een dag of balk om te bewerken. Je kunt ook een HA-schemahelper gebruiken met extra gegevens “preset: comfort|eco|sleep”."
+   ]
+  },
+  "es": {
+   "title": "Horario",
+   "paras": [
+    "El horario contiene periodos para cada día de la semana (Confort, Eco, Noche). Fuera de esos periodos se aplica el preajuste predeterminado seleccionado. Configura las temperaturas de los preajustes en Temperaturas.",
+    "Toca un día o una barra para editar. Como alternativa, usa un ayudante de horario de HA con los datos adicionales “preset: comfort, eco o sleep”."
+   ]
+  },
+  "it": {
+   "title": "Programma",
+   "paras": [
+    "Il programma contiene periodi per ogni giorno della settimana (Comfort, Eco, Notte). Al di fuori di questi periodi si applica la preimpostazione predefinita selezionata. Imposta le temperature delle preimpostazioni in Temperature.",
+    "Tocca un giorno o una barra per modificarli. In alternativa, usa un aiutante di programma di HA con dati aggiuntivi “preset: comfort, eco o sleep”."
+   ]
+  },
+  "pl": {
+   "title": "Harmonogram",
+   "paras": [
+    "Harmonogram zawiera okresy dla każdego dnia tygodnia (Komfort, Eko, Noc). Poza tymi okresami obowiązuje wybrane domyślne ustawienie wstępne. Temperatury ustawień wstępnych ustawisz w sekcji Temperatury.",
+    "Stuknij dzień lub pasek, aby edytować. Możesz też użyć pomocnika harmonogramu HA z dodatkowymi danymi „preset: comfort|eco|sleep”."
+   ]
+  }
+ },
+ "Live-Badges": {
+  "en": {
+   "title": "Live badges",
+   "paras": [
+    "Live activities such as laundry or playback appear as glowing bars at the edge. Swiping them away collapses them into badges in the view’s badge row.",
+    "Placement controls where live badges appear among existing badges: before, centered or after. Choose all views or selected views. If enabled, a badge row is created on views without one and hidden when there is no live activity."
+   ]
+  },
+  "de": {
+   "title": "Live-Badges",
+   "paras": [
+    "Live-Aktivitäten (z. B. Waschmaschine, Wiedergabe) erscheinen am Rand als Leuchtbalken. Weggewischt landen sie als leuchtendes Badge in der Badge-Leiste der Ansicht.",
+    "Einsortieren: wo das Live-Badge zwischen den vorhandenen Badges steht – links vor dem ersten, mittig oder rechts nach dem letzten. Anzeigen auf: alle Seiten oder nur ausgewählte. Badge-Leiste einblenden: hat eine Seite keine Badges, wird eine Leiste nur für Live-Badges eingeblendet (ohne Aktivität unsichtbar)."
+   ]
+  },
+  "fr": {
+   "title": "Badges en direct",
+   "paras": [
+    "Les activités en direct, comme le lave-linge ou la lecture, apparaissent sous forme de barres lumineuses au bord. Un balayage les réduit en badges dans la barre de la vue.",
+    "La position place les badges avant, au milieu ou après les badges existants. Choisir toutes les vues ou certaines vues. Si activée, une barre est créée sur les vues qui n’en ont pas et reste masquée sans activité en direct."
+   ]
+  },
+  "nl": {
+   "title": "Live-badges",
+   "paras": [
+    "Live-activiteiten zoals de was of afspelen verschijnen als gloeiende balken aan de rand. Weggeveegd worden ze badges in de badgerij van de weergave.",
+    "Plaatsing bepaalt waar live-badges tussen bestaande badges verschijnen: ervoor, gecentreerd of erna. Kies alle weergaven of geselecteerde weergaven. Indien ingeschakeld wordt op weergaven zonder badgerij er een aangemaakt, die verborgen is zonder live-activiteit."
+   ]
+  },
+  "es": {
+   "title": "Insignias en vivo",
+   "paras": [
+    "Las actividades en vivo, como la colada o la reproducción, aparecen como barras luminosas en el borde. Al deslizarlas para descartarlas, se convierten en insignias en la fila de insignias de la vista.",
+    "La ubicación determina dónde aparecen las insignias en vivo entre las existentes: antes, centradas o después. Elige todas las vistas o vistas seleccionadas. Si se activa, se crea una fila de insignias en las vistas que no tienen una y se oculta cuando no hay actividad en vivo."
+   ]
+  },
+  "it": {
+   "title": "Badge live",
+   "paras": [
+    "Le attività live, come il bucato o la riproduzione, appaiono come barre luminose sul bordo. Scorrendole via diventano badge nella riga dei badge della vista.",
+    "Il posizionamento stabilisce dove appaiono i badge live tra quelli esistenti: prima, al centro o dopo. Scegli tutte le viste o solo quelle selezionate. Se attivo, viene creata una riga di badge nelle viste che non ne hanno, nascosta quando non c'è attività live."
+   ]
+  },
+  "pl": {
+   "title": "Plakietki na żywo",
+   "paras": [
+    "Aktywności na żywo, takie jak pranie czy odtwarzanie, pojawiają się jako świecące paski przy krawędzi. Po przesunięciu zwijają się do plakietek w wierszu plakietek widoku.",
+    "Rozmieszczenie określa, gdzie plakietki na żywo pojawiają się wśród istniejących plakietek: przed, pośrodku lub za. Wybierz wszystkie widoki lub wybrane widoki. Po włączeniu w widokach bez wiersza plakietek tworzony jest wiersz, ukrywany, gdy nie ma aktywności na żywo."
+   ]
+  }
+ },
+ "Sprachassistent": {
+  "en": {
+   "title": "Voice assistant",
+   "paras": [
+    "The display listens locally for the wake word, then sends speech to HA Assist (Settings › Voice assistants). The display’s Assistant entity selects which assistant answers.",
+    "Higher sensitivity detects quieter or more distant speech but may trigger accidentally more often."
+   ]
+  },
+  "de": {
+   "title": "Sprachassistent",
+   "paras": [
+    "Das Display hört lokal auf das Aktivwort und schickt erst danach die Sprache an den Assistenten in HA (Einstellungen › Sprachassistenten). Welcher Assistent antwortet, legt die Entität „Assistent“ des Displays fest.",
+    "Empfindlichkeit: höher erkennt leiser und weiter weg, löst aber öfter versehentlich aus."
+   ]
+  },
+  "fr": {
+   "title": "Assistant vocal",
+   "paras": [
+    "Le panneau détecte localement le mot d’activation, puis transmet la parole à Assist dans HA (Paramètres › Assistants vocaux). L’entité Assistant du panneau choisit l’assistant qui répond.",
+    "Une sensibilité élevée détecte une voix plus faible ou plus éloignée, mais augmente les activations accidentelles."
+   ]
+  },
+  "nl": {
+   "title": "Spraakassistent",
+   "paras": [
+    "Het display luistert lokaal naar het activeringswoord en stuurt daarna spraak naar HA Assist (Instellingen › Spraakassistenten). De entiteit Assistent van het display bepaalt welke assistent antwoordt.",
+    "Hogere gevoeligheid herkent zachtere of verdere spraak, maar kan vaker per ongeluk activeren."
+   ]
+  },
+  "es": {
+   "title": "Asistente de voz",
+   "paras": [
+    "La pantalla escucha localmente la palabra de activación y luego envía la voz a Assist de HA (Ajustes › Asistentes de voz). La entidad Asistente de la pantalla selecciona qué asistente responde.",
+    "Una sensibilidad mayor detecta voz más baja o más lejana, pero puede activarse por error con más frecuencia."
+   ]
+  },
+  "it": {
+   "title": "Assistente vocale",
+   "paras": [
+    "Il display ascolta localmente la parola di attivazione, poi invia il parlato ad Assist di HA (Impostazioni › Assistenti vocali). L'entità Assistente del display seleziona quale assistente risponde.",
+    "Una sensibilità più alta rileva voci più deboli o più lontane, ma può attivarsi per errore più spesso."
+   ]
+  },
+  "pl": {
+   "title": "Asystent głosowy",
+   "paras": [
+    "Wyświetlacz lokalnie nasłuchuje słowa aktywującego, a następnie wysyła mowę do Asystenta HA (Ustawienia › Asystenci głosowi). Encja Asystent wyświetlacza określa, który asystent odpowiada.",
+    "Wyższa czułość wykrywa cichszą lub bardziej odległą mowę, ale może częściej wyzwalać się przypadkowo."
+   ]
+  }
+ },
+ "Hardware": {
+  "en": {
+   "title": "Hardware",
+   "paras": [
+    "Disabled hardware is no longer read and its entities disappear from HA, reducing load and clutter.",
+    "A relay used by the thermostat remains locked. The Bluetooth proxy forwards packets to HA via ESPHome; add it under discovered devices afterwards.",
+    "Camera (motion): the front camera detects motion on the display itself, without storing or sending images. HA only gets motion yes/no; it wakes like proximity.",
+    "Which rows appear depends on the device: Shelly displays have relays, input and sensors; NSPanel Pro Gen1 only light and proximity, Gen2 also 2 relays; tablets light, proximity and camera."
+   ]
+  },
+  "de": {
+   "title": "Hardware",
+   "paras": [
+    "Abgewählte Funktionen liest das Display nicht mehr, und ihre Entitäten verschwinden aus HA. Das spart Last und hält das Gerät übersichtlich.",
+    "Ein Relais, das das Thermostat schaltet, bleibt gesperrt. Bluetooth-Proxy: das Display leitet Bluetooth-Pakete an HA weiter (ESPHome), danach in HA unter Entdeckt hinzufügen.",
+    "Kamera (Bewegung): die Frontkamera erkennt Bewegung auf dem Display selbst, ohne Bilder zu speichern oder zu senden. HA bekommt nur Bewegung ja/nein, sie weckt wie die Annäherung.",
+    "Welche Zeilen erscheinen, hängt vom Gerät ab: Shelly-Displays haben Relais, Eingang und Sensoren; NSPanel Pro Gen1 nur Licht und Näherung, Gen2 zusätzlich 2 Relais; Tablets Licht, Näherung und Kamera."
+   ]
+  },
+  "fr": {
+   "title": "Matériel",
+   "paras": [
+    "Le matériel désactivé n’est plus lu et ses entités disparaissent de HA, ce qui réduit la charge et simplifie l’affichage.",
+    "Un relais utilisé par le thermostat reste verrouillé. Le proxy Bluetooth transmet les paquets à HA via ESPHome ; l’ajouter ensuite dans les appareils découverts.",
+    "Caméra (mouvement) : la caméra frontale détecte le mouvement sur l'écran lui-même, sans enregistrer ni envoyer d'images. HA reçoit seulement mouvement oui/non ; elle réveille comme la proximité.",
+    "Les lignes affichées dépendent de l'appareil : les écrans Shelly ont relais, entrée et capteurs ; NSPanel Pro Gen1 seulement lumière et proximité, Gen2 en plus 2 relais ; les tablettes lumière, proximité et caméra."
+   ]
+  },
+  "nl": {
+   "title": "Hardware",
+   "paras": [
+    "Uitgeschakelde hardware wordt niet meer uitgelezen en de entiteiten verdwijnen uit HA, wat belasting en rommel vermindert.",
+    "Een relais dat door de thermostaat wordt gebruikt, blijft vergrendeld. De Bluetooth-proxy stuurt pakketten via ESPHome door naar HA; voeg het daarna toe onder ontdekte apparaten.",
+    "Camera (beweging): de frontcamera herkent beweging op het display zelf, zonder beelden op te slaan of te versturen. HA krijgt alleen beweging ja/nee; ze wekt zoals nadering.",
+    "Welke regels verschijnen, hangt af van het apparaat: Shelly-displays hebben relais, ingang en sensoren; NSPanel Pro Gen1 alleen licht en nadering, Gen2 daarnaast 2 relais; tablets licht, nadering en camera."
+   ]
+  },
+  "es": {
+   "title": "Hardware",
+   "paras": [
+    "El hardware desactivado deja de leerse y sus entidades desaparecen de HA, lo que reduce la carga y el desorden.",
+    "Un relé usado por el termostato permanece bloqueado. El proxy Bluetooth reenvía paquetes a HA mediante ESPHome; después, añádelo en los dispositivos descubiertos.",
+    "Cámara (movimiento): la cámara frontal detecta movimiento en la propia pantalla, sin guardar ni enviar imágenes. HA solo recibe movimiento sí/no; despierta como la proximidad.",
+    "Las filas que aparecen dependen del dispositivo: las pantallas Shelly tienen relés, entrada y sensores; NSPanel Pro Gen1 solo luz y proximidad, Gen2 además 2 relés; las tabletas luz, proximidad y cámara."
+   ]
+  },
+  "it": {
+   "title": "Hardware",
+   "paras": [
+    "L'hardware disattivato non viene più letto e le sue entità scompaiono da HA, riducendo carico e disordine.",
+    "Un relè usato dal termostato resta bloccato. Il proxy Bluetooth inoltra i pacchetti a HA tramite ESPHome; aggiungilo poi tra i dispositivi rilevati.",
+    "Fotocamera (movimento): la fotocamera frontale rileva il movimento sul display stesso, senza salvare né inviare immagini. HA riceve solo movimento sì/no; risveglia come la prossimità.",
+    "Le righe visibili dipendono dal dispositivo: i display Shelly hanno relè, ingresso e sensori; NSPanel Pro Gen1 solo luce e prossimità, Gen2 anche 2 relè; i tablet luce, prossimità e fotocamera."
+   ]
+  },
+  "pl": {
+   "title": "Sprzęt",
+   "paras": [
+    "Wyłączony sprzęt nie jest już odczytywany, a jego encje znikają z HA, co zmniejsza obciążenie i porządkuje urządzenie.",
+    "Przekaźnik używany przez termostat pozostaje zablokowany. Proxy Bluetooth przekazuje pakiety do HA przez ESPHome; następnie dodaj je wśród wykrytych urządzeń.",
+    "Kamera (ruch): przednia kamera wykrywa ruch na samym wyświetlaczu, bez zapisywania i wysyłania obrazów. HA dostaje tylko ruch tak/nie; budzi jak zbliżenie.",
+    "To, które wiersze się pojawiają, zależy od urządzenia: wyświetlacze Shelly mają przekaźniki, wejście i czujniki; NSPanel Pro Gen1 tylko światło i zbliżenie, Gen2 dodatkowo 2 przekaźniki; tablety światło, zbliżenie i kamerę."
+   ]
+  }
+ },
+ "Anwesenheit": {
+  "en": {
+   "title": "Presence",
+   "paras": [
+    "Someone is present as soon as one of the selected sensors triggers: motion, presence or occupancy sensor (on) or a person (home). Areas, floors, devices and labels count with all matching sensors; single ones can be excluded.",
+    "Nobody present means: all sensors off for longer than “Absent after”. Motion sensors often drop out briefly, hence the delay.",
+    "What happens then is set in two places: Features › Live badges (“only when present”) and Screen › When present."
+   ]
+  },
+  "de": {
+   "title": "Anwesenheit",
+   "paras": [
+    "Jemand ist da, sobald einer der gewählten Melder anschlägt: Bewegungs-, Präsenz- oder Belegungsmelder (an) oder eine Person (zuhause). Bereiche, Etagen, Geräte und Labels zählen mit allen passenden Meldern; einzelne lassen sich abwählen.",
+    "Niemand mehr da heißt: alle Melder aus, und zwar länger als „Abwesend nach“. Bewegungsmelder fallen oft kurz ab, darum die Wartezeit.",
+    "Was dann passiert, stellst du an zwei Stellen ein: Funktionen › Live-Badges („nur bei Anwesenheit“) und Bildschirm › Bei Anwesenheit."
+   ]
+  },
+  "fr": {
+   "title": "Présence",
+   "paras": [
+    "Quelqu'un est présent dès qu'un des détecteurs choisis se déclenche : détecteur de mouvement, de présence ou d'occupation (activé) ou une personne (à la maison). Pièces, étages, appareils et étiquettes comptent avec tous les détecteurs correspondants ; on peut en exclure.",
+    "Plus personne signifie : tous les détecteurs éteints pendant plus que « Absent après ». Les détecteurs de mouvement retombent souvent brièvement, d'où le délai.",
+    "Ce qui se passe alors se règle à deux endroits : Fonctions › Badges en direct (« seulement en présence ») et Écran › En présence."
+   ]
+  },
+  "nl": {
+   "title": "Aanwezigheid",
+   "paras": [
+    "Er is iemand zodra een van de gekozen melders afgaat: bewegings-, aanwezigheids- of bezettingsmelder (aan) of een persoon (thuis). Ruimtes, verdiepingen, apparaten en labels tellen mee met alle passende melders; losse kun je uitsluiten.",
+    "Niemand meer aanwezig betekent: alle melders uit, langer dan „Afwezig na”. Bewegingsmelders vallen vaak even af, daarom de wachttijd.",
+    "Wat er dan gebeurt, stel je op twee plekken in: Functies › Live-badges („alleen bij aanwezigheid”) en Scherm › Bij aanwezigheid."
+   ]
+  },
+  "es": {
+   "title": "Presencia",
+   "paras": [
+    "Hay alguien en cuanto se activa uno de los sensores elegidos: sensor de movimiento, presencia u ocupación (activado) o una persona (en casa). Áreas, plantas, dispositivos y etiquetas cuentan con todos los sensores que encajan; se pueden excluir algunos.",
+    "Nadie significa: todos los sensores apagados durante más que «Ausente tras». Los sensores de movimiento a menudo caen brevemente, de ahí la espera.",
+    "Lo que ocurre entonces se ajusta en dos sitios: Funciones › Insignias en vivo («solo con presencia») y Pantalla › Con presencia."
+   ]
+  },
+  "it": {
+   "title": "Presenza",
+   "paras": [
+    "Qualcuno è presente appena scatta uno dei sensori scelti: sensore di movimento, presenza o occupazione (attivo) o una persona (a casa). Aree, piani, dispositivi ed etichette contano con tutti i sensori adatti; singoli si possono escludere.",
+    "Nessuno presente significa: tutti i sensori spenti per più di «Assente dopo». I sensori di movimento spesso si spengono brevemente, da qui l'attesa.",
+    "Cosa succede allora si imposta in due punti: Funzioni › Badge live («solo con presenza») e Schermo › Con presenza."
+   ]
+  },
+  "pl": {
+   "title": "Obecność",
+   "paras": [
+    "Ktoś jest obecny, gdy tylko zadziała jeden z wybranych czujników: ruchu, obecności lub zajętości (wł.) albo osoba (w domu). Obszary, piętra, urządzenia i etykiety liczą się ze wszystkimi pasującymi czujnikami; pojedyncze można wykluczyć.",
+    "Nikogo nie ma oznacza: wszystkie czujniki wyłączone dłużej niż „Nieobecność po”. Czujniki ruchu często krótko się wyłączają, stąd czas oczekiwania.",
+    "Co się wtedy dzieje, ustawiasz w dwóch miejscach: Funkcje › Plakietki na żywo („tylko przy obecności”) i Ekran › Przy obecności."
+   ]
+  }
+ },
+ "Bei Anwesenheit": {
+  "en": {
+   "title": "Presence",
+   "paras": [
+    "Adds presence to the timing (System › Presence).",
+    "When absent: nothing, screensaver or screen off. While someone is present: “Screensaver” = the screen does not turn off, “Dashboard” = neither screensaver nor off. Touch and automations keep working."
+   ]
+  },
+  "de": {
+   "title": "Bei Anwesenheit",
+   "paras": [
+    "Ergänzt den Zeitablauf um die Anwesenheit (System › Anwesenheit).",
+    "Bei Abwesenheit: nichts, Schoner oder Bildschirm aus. Solange jemand da ist: „Schoner“ = der Bildschirm geht nicht aus, „Dashboard“ = weder Schoner noch aus. Berührung und Automationen wirken weiter."
+   ]
+  },
+  "fr": {
+   "title": "Présence",
+   "paras": [
+    "Ajoute la présence au déroulement (Système › Présence).",
+    "En absence : rien, économiseur ou écran éteint. Tant que quelqu'un est là : « Économiseur » = l'écran ne s'éteint pas, « Tableau de bord » = ni économiseur ni extinction. Le toucher et les automatisations restent actifs."
+   ]
+  },
+  "nl": {
+   "title": "Aanwezigheid",
+   "paras": [
+    "Vult het tijdsverloop aan met aanwezigheid (Systeem › Aanwezigheid).",
+    "Bij afwezigheid: niets, screensaver of scherm uit. Zolang er iemand is: „Screensaver” = het scherm gaat niet uit, „Dashboard” = geen screensaver en niet uit. Aanraken en automatiseringen blijven werken."
+   ]
+  },
+  "es": {
+   "title": "Presencia",
+   "paras": [
+    "Añade la presencia a la secuencia (Sistema › Presencia).",
+    "En ausencia: nada, salvapantallas o pantalla apagada. Mientras haya alguien: «Salvapantallas» = la pantalla no se apaga, «Panel» = ni salvapantallas ni apagado. El toque y las automatizaciones siguen funcionando."
+   ]
+  },
+  "it": {
+   "title": "Presenza",
+   "paras": [
+    "Aggiunge la presenza alla sequenza (Sistema › Presenza).",
+    "In assenza: niente, salvaschermo o schermo spento. Finché c'è qualcuno: «Salvaschermo» = lo schermo non si spegne, «Dashboard» = né salvaschermo né spento. Tocco e automazioni continuano a funzionare."
+   ]
+  },
+  "pl": {
+   "title": "Obecność",
+   "paras": [
+    "Uzupełnia przebieg czasowy o obecność (System › Obecność).",
+    "Przy nieobecności: nic, wygaszacz lub ekran wył. Dopóki ktoś jest: „Wygaszacz” = ekran się nie wyłącza, „Pulpit” = ani wygaszacz, ani wyłączenie. Dotyk i automatyzacje działają dalej."
+   ]
+  }
+ },
+ "Akkuautomatik": {
+  "en": {
+   "title": "Battery automation",
+   "paras": [
+    "For displays with a battery in continuous use (tablets). The battery moves between two limits instead of sitting at 100 % all the time. Below 10 % the display always charges.",
+    "Device: HA Panel turns charging off in the device itself. Android only allows this with root (full system access); most tablets do not have it. Plug: a switchable plug cuts the power supply. Automatic: device if possible, otherwise plug.",
+    "Turn on when disconnected: if the display stops reporting (battery empty?), HA turns the plug on after the delay. Turning the automation off turns charging back on."
+   ]
+  },
+  "de": {
+   "title": "Akkuautomatik",
+   "paras": [
+    "Für Displays mit Akku im Dauerbetrieb (Tablets). Der Akku pendelt zwischen zwei Grenzen, statt dauernd bei 100 % zu hängen. Unter 10 % lädt das Display immer.",
+    "Gerät: HA Panel schaltet das Laden im Gerät selbst ab. Das erlaubt Android nur mit root (Vollzugriff auf das System); die meisten Tablets haben das nicht. Steckdose: eine schaltbare Steckdose trennt das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.",
+    "Bei Trennung einschalten: meldet sich das Display nicht mehr (Akku leer?), schaltet HA die Steckdose nach der Wartezeit ein. Schaltest du die Automatik aus, wird das Laden wieder eingeschaltet."
+   ]
+  },
+  "fr": {
+   "title": "Automatisme batterie",
+   "paras": [
+    "Pour les écrans avec batterie en service continu (tablettes). La batterie oscille entre deux limites au lieu de rester à 100 %. En dessous de 10 %, l'écran charge toujours.",
+    "Appareil : HA Panel coupe lui-même la charge dans l'appareil. Android ne le permet qu'avec root (accès complet au système) ; la plupart des tablettes ne l'ont pas. Prise : une prise commandée coupe l'alimentation. Automatique : appareil si possible, sinon prise.",
+    "Allumer en cas de déconnexion : si l'écran ne répond plus (batterie vide ?), HA allume la prise après le délai. Désactiver l'automatisme réactive la charge."
+   ]
+  },
+  "nl": {
+   "title": "Accu-automatisering",
+   "paras": [
+    "Voor displays met accu die altijd aan staan (tablets). De accu schommelt tussen twee grenzen in plaats van steeds op 100 % te staan. Onder 10 % laadt het display altijd.",
+    "Apparaat: HA Panel schakelt het laden in het apparaat zelf uit. Android staat dat alleen toe met root (volledige systeemtoegang); de meeste tablets hebben dat niet. Stopcontact: een schakelbare stekker onderbreekt de voeding. Automatisch: apparaat indien mogelijk, anders stopcontact.",
+    "Inschakelen bij verbreking: meldt het display zich niet meer (accu leeg?), dan schakelt HA het stopcontact na de wachttijd in. Zet je de automatisering uit, dan wordt het laden weer ingeschakeld."
+   ]
+  },
+  "es": {
+   "title": "Automatización de batería",
+   "paras": [
+    "Para pantallas con batería en uso continuo (tabletas). La batería oscila entre dos límites en lugar de estar siempre al 100 %. Por debajo del 10 % la pantalla siempre carga.",
+    "Dispositivo: HA Panel desactiva la carga en el propio dispositivo. Android solo lo permite con root (acceso total al sistema); la mayoría de tabletas no lo tienen. Enchufe: un enchufe conmutable corta la alimentación. Automático: dispositivo si es posible, si no enchufe.",
+    "Encender al desconectarse: si la pantalla deja de responder (¿batería vacía?), HA enciende el enchufe tras la espera. Al desactivar la automatización, la carga vuelve a activarse."
+   ]
+  },
+  "it": {
+   "title": "Automazione batteria",
+   "paras": [
+    "Per display con batteria in uso continuo (tablet). La batteria oscilla tra due limiti invece di restare sempre al 100 %. Sotto il 10 % il display carica sempre.",
+    "Dispositivo: HA Panel spegne la ricarica nel dispositivo stesso. Android lo consente solo con root (accesso completo al sistema); la maggior parte dei tablet non ce l'ha. Presa: una presa comandabile stacca l'alimentatore. Automatico: dispositivo se possibile, altrimenti presa.",
+    "Accendi alla disconnessione: se il display non risponde più (batteria scarica?), HA accende la presa dopo l'attesa. Disattivando l'automazione la ricarica viene riattivata."
+   ]
+  },
+  "pl": {
+   "title": "Automatyka baterii",
+   "paras": [
+    "Dla wyświetlaczy z akumulatorem w pracy ciągłej (tablety). Akumulator waha się między dwiema granicami zamiast stale wisieć na 100 %. Poniżej 10 % wyświetlacz zawsze się ładuje.",
+    "Urządzenie: HA Panel sam wyłącza ładowanie w urządzeniu. Android pozwala na to tylko z rootem (pełny dostęp do systemu); większość tabletów go nie ma. Gniazdko: przełączane gniazdko odcina zasilacz. Automatycznie: urządzenie, jeśli się da, inaczej gniazdko.",
+    "Włącz po rozłączeniu: jeśli wyświetlacz przestanie się zgłaszać (pusty akumulator?), HA włączy gniazdko po czasie oczekiwania. Wyłączenie automatyki ponownie włącza ładowanie."
+   ]
+  }
+ },
+ "Dashboard": {
+  "en": {
+   "title": "Dashboard",
+   "paras": [
+    "Dashboard and home page define what the display shows. Theme and mode set the colours, as in HA.",
+    "Card style Standard draws like Home Assistant. M3 draws badges and more-info dialogs in the Material 3 style of M3 Cards; M3 Cards must be installed in HACS. If a card sets something itself (detail_mode), it keeps it."
+   ]
+  },
+  "de": {
+   "title": "Dashboard",
+   "paras": [
+    "Dashboard und Startseite legen fest, was das Display zeigt. Theme und Modus bestimmen die Farben, wie in HA.",
+    "Kartenstil Standard zeichnet wie Home Assistant. M3 zeichnet Badges und Mehr-Infos-Fenster im Material-3-Stil der M3 Cards; dafür müssen die M3 Cards in HACS installiert sein. Stellt eine Karte selbst etwas ein (detail_mode), behält sie das."
+   ]
+  },
+  "fr": {
+   "title": "Tableau de bord",
+   "paras": [
+    "Le tableau de bord et la page d'accueil définissent ce que l'écran affiche. Le thème et le mode fixent les couleurs, comme dans HA.",
+    "Le style Standard dessine comme Home Assistant. M3 dessine badges et fenêtres d'infos dans le style Material 3 des M3 Cards ; les M3 Cards doivent être installées dans HACS. Si une carte règle elle-même quelque chose (detail_mode), elle le garde."
+   ]
+  },
+  "nl": {
+   "title": "Dashboard",
+   "paras": [
+    "Dashboard en startpagina bepalen wat het display toont. Thema en modus bepalen de kleuren, zoals in HA.",
+    "Kaartstijl Standaard tekent zoals Home Assistant. M3 tekent badges en meer-info-vensters in de Material 3-stijl van M3 Cards; daarvoor moeten M3 Cards in HACS geïnstalleerd zijn. Stelt een kaart zelf iets in (detail_mode), dan blijft dat."
+   ]
+  },
+  "es": {
+   "title": "Panel de control",
+   "paras": [
+    "El panel y la página de inicio definen lo que muestra la pantalla. El tema y el modo fijan los colores, como en HA.",
+    "El estilo Estándar dibuja como Home Assistant. M3 dibuja insignias y ventanas de más información en el estilo Material 3 de M3 Cards; M3 Cards debe estar instalado en HACS. Si una tarjeta ajusta algo ella misma (detail_mode), lo conserva."
+   ]
+  },
+  "it": {
+   "title": "Plancia",
+   "paras": [
+    "Dashboard e pagina iniziale stabiliscono cosa mostra il display. Tema e modalità definiscono i colori, come in HA.",
+    "Lo stile Standard disegna come Home Assistant. M3 disegna badge e finestre di dettaglio nello stile Material 3 delle M3 Cards; le M3 Cards devono essere installate in HACS. Se una scheda imposta qualcosa da sé (detail_mode), lo mantiene."
+   ]
+  },
+  "pl": {
+   "title": "Dashboard",
+   "paras": [
+    "Pulpit i strona startowa określają, co pokazuje wyświetlacz. Motyw i tryb ustalają kolory, jak w HA.",
+    "Styl Standard rysuje jak Home Assistant. M3 rysuje plakietki i okna szczegółów w stylu Material 3 z M3 Cards; M3 Cards muszą być zainstalowane w HACS. Jeśli karta sama coś ustawia (detail_mode), zachowuje to."
+   ]
+  }
+ },
+ "Gesten und Tasten": {
+  "en": {
+   "title": "Gestures and buttons",
+   "paras": [
+    "Gestures are made on the screen: tap, long press, swipe, from the edge, with 1 to 3 fingers. Buttons are the buttons on the frame and the switch input (SW).",
+    "Each assignment starts an action: app function, open view or dashboard, open or toggle entity, script. “Event to HA only” reports the gesture to the “Gesture” entity and an automation decides. Buttons always report their event, even when assigned.",
+    "The emergency restart (tap 5×, then swipe down) is preset and restarts the app when it hangs."
+   ]
+  },
+  "de": {
+   "title": "Gesten und Tasten",
+   "paras": [
+    "Gesten führst du auf dem Bildschirm aus: Tippen, lang drücken, Wischen, vom Rand, mit 1 bis 3 Fingern. Tasten sind die Tasten am Rahmen und der Schalteingang (SW).",
+    "Jede Belegung startet eine Aktion: App-Funktion, Ansicht oder Dashboard öffnen, Entität öffnen oder umschalten, Skript. „Nur Ereignis an HA“ meldet die Geste an die Entität „Geste“, eine Automation entscheidet. Tasten melden ihr Ereignis immer, auch wenn sie belegt sind.",
+    "Der Notfall-Neustart (5× Tippen, dann nach unten wischen) ist vorbelegt und startet die App neu, wenn sie hängt."
+   ]
+  },
+  "fr": {
+   "title": "Gestes et boutons",
+   "paras": [
+    "Les gestes se font sur l'écran : toucher, appui long, balayage, depuis le bord, avec 1 à 3 doigts. Les touches sont celles du cadre et l'entrée interrupteur (SW).",
+    "Chaque affectation lance une action : fonction de l'app, ouvrir une vue ou un tableau de bord, ouvrir ou basculer une entité, script. « Seulement un événement vers HA » signale le geste à l'entité « Geste », une automatisation décide. Les touches signalent toujours leur événement, même affectées.",
+    "Le redémarrage d'urgence (5 touchers puis balayage vers le bas) est préréglé et redémarre l'app si elle se bloque."
+   ]
+  },
+  "nl": {
+   "title": "Gebaren en knoppen",
+   "paras": [
+    "Gebaren maak je op het scherm: tikken, lang drukken, vegen, vanaf de rand, met 1 tot 3 vingers. Knoppen zijn de knoppen op de rand en de schakelingang (SW).",
+    "Elke toewijzing start een actie: app-functie, weergave of dashboard openen, entiteit openen of schakelen, script. „Alleen gebeurtenis naar HA” meldt het gebaar aan de entiteit „Gebaar”, een automatisering beslist. Knoppen melden hun gebeurtenis altijd, ook als ze toegewezen zijn.",
+    "De noodherstart (5× tikken, dan omlaag vegen) is vooraf ingesteld en herstart de app als die vastloopt."
+   ]
+  },
+  "es": {
+   "title": "Gestos y botones",
+   "paras": [
+    "Los gestos se hacen en la pantalla: tocar, mantener pulsado, deslizar, desde el borde, con 1 a 3 dedos. Los botones son los del marco y la entrada de interruptor (SW).",
+    "Cada asignación inicia una acción: función de la app, abrir vista o panel, abrir o conmutar entidad, script. «Solo evento a HA» informa el gesto a la entidad «Gesto» y decide una automatización. Los botones siempre informan su evento, aunque estén asignados.",
+    "El reinicio de emergencia (tocar 5 veces y deslizar hacia abajo) viene asignado y reinicia la app si se cuelga."
+   ]
+  },
+  "it": {
+   "title": "Gesti e tasti",
+   "paras": [
+    "I gesti si fanno sullo schermo: tocco, pressione lunga, scorrimento, dal bordo, con 1–3 dita. I tasti sono quelli sulla cornice e l'ingresso interruttore (SW).",
+    "Ogni assegnazione avvia un'azione: funzione dell'app, aprire vista o dashboard, aprire o commutare un'entità, script. «Solo evento a HA» segnala il gesto all'entità «Gesto», decide un'automazione. I tasti segnalano sempre il loro evento, anche se assegnati.",
+    "Il riavvio di emergenza (5 tocchi, poi scorrere verso il basso) è preimpostato e riavvia l'app se si blocca."
+   ]
+  },
+  "pl": {
+   "title": "Gesty i przyciski",
+   "paras": [
+    "Gesty wykonujesz na ekranie: dotknięcie, długie naciśnięcie, przesunięcie, od krawędzi, 1–3 palcami. Przyciski to przyciski na ramce i wejście przełącznika (SW).",
+    "Każde przypisanie uruchamia akcję: funkcja aplikacji, otwarcie widoku lub pulpitu, otwarcie lub przełączenie encji, skrypt. „Tylko zdarzenie do HA” zgłasza gest encji „Gest”, decyduje automatyzacja. Przyciski zawsze zgłaszają swoje zdarzenie, także przypisane.",
+    "Awaryjny restart (5× dotknij, potem przesuń w dół) jest przypisany domyślnie i restartuje aplikację, gdy się zawiesi."
+   ]
+  }
+ },
+ "Fotos": {
+  "en": {
+   "title": "Photos",
+   "paras": [
+    "Photos come from one source: free weather photos (HA Panel or Pixabay), your own folders from HA media, or image and camera entities.",
+    "Moving weather (source Weather) builds the picture in four layers: the photo at the back, the weather in depth in front of it, then a clear pane of glass with drops, streaks or dust, and the clock and infos in front. The photo is tinted to match the weather. Try it: Photos › Try it › Test weather.",
+    "Change photos by time, on time-of-day and on weather change, in any combination. Time of day follows the sun in 6 stages. Assign your own photos by subfolder or file name: morgendaemmerung, sonnenaufgang (or morgen), tag, sonnenuntergang (or abend), abenddaemmerung, nacht. If a stage is missing, the next coarser one is used, then photos without such a word."
+   ]
+  },
+  "de": {
+   "title": "Fotos",
+   "paras": [
+    "Fotos kommen aus einer Quelle: freie Wetterfotos (HA Panel oder Pixabay), eigene Ordner aus den Medien von HA oder Bild- und Kamera-Entitäten.",
+    "Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Ausprobieren: Fotos › Ausprobieren › Wetter testen.",
+    "Bildwechsel nach Zeit, bei Tageszeit- und bei Wetterwechsel, beliebig kombinierbar. Die Tageszeit folgt dem Sonnenstand in 6 Stufen. Eigene Fotos ordnest du per Unterordner oder Dateiname zu: morgendaemmerung, sonnenaufgang (oder morgen), tag, sonnenuntergang (oder abend), abenddaemmerung, nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort."
+   ]
+  },
+  "fr": {
+   "title": "Photos",
+   "paras": [
+    "Les photos viennent d'une source : photos météo libres (HA Panel ou Pixabay), vos dossiers des médias HA ou des entités image et caméra.",
+    "La météo animée (source Météo) compose l'image en quatre couches : la photo à l'arrière, la météo en profondeur devant, puis une vitre claire avec gouttes, traînées ou poussière, et l'horloge et les infos au premier plan. La photo est teintée selon la météo. Essayer : Photos › Essayer › Tester la météo.",
+    "Changement de photo selon le temps, au changement de moment de la journée et de météo, combinables. Le moment suit le soleil en 6 étapes. Classez vos photos par sous-dossier ou nom de fichier : morgendaemmerung, sonnenaufgang (ou morgen), tag, sonnenuntergang (ou abend), abenddaemmerung, nacht. Si une étape manque, la plus proche plus large est utilisée, puis les photos sans ce mot."
+   ]
+  },
+  "nl": {
+   "title": "Foto's",
+   "paras": [
+    "Foto's komen uit één bron: vrije weerfoto's (HA Panel of Pixabay), eigen mappen uit de media van HA of afbeeldings- en camera-entiteiten.",
+    "Bewegend weer (bron Weer) bouwt het beeld in vier lagen: achteraan de foto, daarvoor het weer in de diepte, dan een heldere glasplaat met druppels, strepen of stof, vooraan klok en info. De foto krijgt een tint passend bij het weer. Uitproberen: Foto's › Uitproberen › Weer testen.",
+    "Fotowissel na tijd, bij wisseling van dagdeel en van weer, vrij te combineren. Het dagdeel volgt de zon in 6 stappen. Eigen foto's wijs je toe via submap of bestandsnaam: morgendaemmerung, sonnenaufgang (of morgen), tag, sonnenuntergang (of abend), abenddaemmerung, nacht. Ontbreekt een stap, dan komt de grovere, daarna foto's zonder zo'n woord."
+   ]
+  },
+  "es": {
+   "title": "Fotos",
+   "paras": [
+    "Las fotos vienen de una fuente: fotos del tiempo libres (HA Panel o Pixabay), tus carpetas de medios de HA o entidades de imagen y cámara.",
+    "El tiempo animado (fuente Tiempo) compone la imagen en cuatro capas: la foto al fondo, delante el tiempo en profundidad, luego un cristal transparente con gotas, regueros o polvo, y delante el reloj y la información. La foto se tiñe según el tiempo. Probar: Fotos › Probar › Probar el tiempo.",
+    "Cambio de foto por tiempo, al cambiar la hora del día y el tiempo, combinables. La hora del día sigue al sol en 6 etapas. Asigna tus fotos por subcarpeta o nombre de archivo: morgendaemmerung, sonnenaufgang (o morgen), tag, sonnenuntergang (o abend), abenddaemmerung, nacht. Si falta una etapa, se usa la más general, luego fotos sin esa palabra."
+   ]
+  },
+  "it": {
+   "title": "Foto",
+   "paras": [
+    "Le foto arrivano da una fonte: foto meteo libere (HA Panel o Pixabay), cartelle proprie dai media di HA o entità immagine e fotocamera.",
+    "Il meteo animato (fonte Meteo) compone l'immagine in quattro livelli: la foto sullo sfondo, davanti il meteo in profondità, poi un vetro trasparente con gocce, scie o polvere, in primo piano orologio e informazioni. La foto è tinta in base al meteo. Provare: Foto › Provare › Prova meteo.",
+    "Cambio foto a tempo, al cambio di momento della giornata e di meteo, combinabili. Il momento segue il sole in 6 fasi. Assegna le tue foto per sottocartella o nome file: morgendaemmerung, sonnenaufgang (o morgen), tag, sonnenuntergang (o abend), abenddaemmerung, nacht. Se manca una fase, si usa quella più generale, poi foto senza tale parola."
+   ]
+  },
+  "pl": {
+   "title": "Zdjęcia",
+   "paras": [
+    "Zdjęcia pochodzą z jednego źródła: darmowe zdjęcia pogody (HA Panel lub Pixabay), własne foldery z mediów HA albo encje obrazu i kamery.",
+    "Ruchoma pogoda (źródło Pogoda) buduje obraz z czterech warstw: z tyłu zdjęcie, przed nim pogoda w głębi, potem przezroczysta szyba z kroplami, smugami lub kurzem, a na wierzchu zegar i informacje. Zdjęcie jest barwione zgodnie z pogodą. Wypróbuj: Zdjęcia › Wypróbuj › Testuj pogodę.",
+    "Zmiana zdjęć według czasu, przy zmianie pory dnia i pogody, dowolnie łączone. Pora dnia podąża za słońcem w 6 etapach. Własne zdjęcia przypisujesz podfolderem lub nazwą pliku: morgendaemmerung, sonnenaufgang (lub morgen), tag, sonnenuntergang (lub abend), abenddaemmerung, nacht. Gdy brakuje etapu, używany jest ogólniejszy, potem zdjęcia bez takiego słowa."
+   ]
+  }
+ },
+ "Fernwartung": {
+  "en": {
+   "title": "Remote maintenance",
+   "paras": [
+    "adb is the maintenance access over the network. HA Panel turns it on briefly for installation and updates and off again afterwards.",
+    "HA Panel stays installed and rests. You can switch back here at any time; adb stays on for that. Uninstall removes the app completely (Danger zone)."
+   ]
+  },
+  "de": {
+   "title": "Fernwartung",
+   "paras": [
+    "adb ist der Wartungszugang über das Netzwerk. HA Panel schaltet es für Installation und Updates kurz selbst ein und danach wieder aus.",
+    "HA Panel bleibt installiert und ruht. Zurückschalten geht jederzeit hier, adb bleibt dafür an. Deinstallieren entfernt die App ganz (Gefahrenzone)."
+   ]
+  },
+  "fr": {
+   "title": "Maintenance à distance",
+   "paras": [
+    "adb est l'accès de maintenance via le réseau. HA Panel l'active brièvement pour l'installation et les mises à jour, puis le désactive.",
+    "HA Panel reste installé et en veille. Le retour est possible ici à tout moment ; adb reste activé pour cela. Désinstaller supprime complètement l'app (Zone de danger)."
+   ]
+  },
+  "nl": {
+   "title": "Onderhoud op afstand",
+   "paras": [
+    "adb is de onderhoudstoegang via het netwerk. HA Panel zet het kort zelf aan voor installatie en updates en daarna weer uit.",
+    "HA Panel blijft geïnstalleerd en rust. Terugschakelen kan hier altijd; adb blijft daarvoor aan. Verwijderen haalt de app helemaal weg (Gevarenzone)."
+   ]
+  },
+  "es": {
+   "title": "Mantenimiento remoto",
+   "paras": [
+    "adb es el acceso de mantenimiento por red. HA Panel lo activa brevemente para la instalación y las actualizaciones y luego lo desactiva.",
+    "HA Panel sigue instalado y en reposo. Puedes volver aquí en cualquier momento; adb sigue activo para ello. Desinstalar elimina la app por completo (Zona de peligro)."
+   ]
+  },
+  "it": {
+   "title": "Manutenzione remota",
+   "paras": [
+    "adb è l'accesso di manutenzione via rete. HA Panel lo attiva brevemente per installazione e aggiornamenti e poi lo disattiva.",
+    "HA Panel resta installato e a riposo. Puoi tornare indietro qui in qualsiasi momento; adb resta attivo per questo. Disinstalla rimuove completamente l'app (Zona pericolosa)."
+   ]
+  },
+  "pl": {
+   "title": "Zdalna konserwacja",
+   "paras": [
+    "adb to dostęp serwisowy przez sieć. HA Panel włącza go na chwilę do instalacji i aktualizacji, a potem wyłącza.",
+    "HA Panel pozostaje zainstalowany i czeka. Powrót jest tu możliwy w każdej chwili; adb zostaje w tym celu włączony. Odinstaluj usuwa aplikację całkowicie (Strefa zagrożenia)."
+   ]
+  }
+ }
+}

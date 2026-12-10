@@ -23,6 +23,21 @@ A display can know whether someone is in the room, and then show **live activiti
 | nobody for *Away after* | screensaver or screen off (*When nobody is there*) |
 | someone is there | the screen stays on (*When someone is there*: screensaver or dashboard) |
 
+<!-- help:sensors -->
+<a id="sensors"></a>
+
+## Presence
+
+![Presence](../images/wiki/help/presence.svg)
+
+Someone is present as soon as one of the selected sensors triggers: motion, presence or occupancy sensor (on) or a person (home). Areas, floors, devices and labels count with all matching sensors; single ones can be excluded.
+
+Nobody present means: all sensors off for longer than “Absent after”. Motion sensors often drop out briefly, hence the delay.
+
+What happens then is set in two places: Features › Live badges (“only when present”) and Screen › When present.
+
+<!-- /help:sensors -->
+
 <details>
 <summary>All settings</summary>
 

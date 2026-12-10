@@ -2,6 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0b9 (beta)
+
+- Wiki: the contents of the help windows (texts and diagrams: timing, wake, brightness, presence, thermostat,
+  schedule, live badges, battery, card style, photos and weather layers, gestures, hardware, voice, remote
+  maintenance) are now sections of the wiki in all seven languages, each with a fixed anchor. New pages
+  *Thermostat* and *Features*. Diagrams are SVG files generated from the panel and follow the HA theme colours in the
+  wiki window (`tools/wiki_help.py`).
+- Wiki window: jumps to a section (and opens a folded one), ignores HTML comments.
+
 ## 3.0.0b8 (beta)
 
 - README (EN/DE) rewritten: much shorter, all device types on equal footing, screenshots as a slideshow instead of a

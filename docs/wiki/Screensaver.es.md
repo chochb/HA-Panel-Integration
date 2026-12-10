@@ -26,6 +26,36 @@ Cuando nadie toca la pantalla, muestra en su lugar un reloj, fotos, el tiempo an
 | una automatización debe mostrar el salvapantallas | `switch.<display>_screensaver` encendido (retenido, sin apagado auto; ver [Control de pantalla](Screen.md)) |
 | el texto se lee mal sobre una foto clara | el fondo tras el reloj y la información se adapta solo (*Fotos › Legibilidad*) |
 
+<!-- help:screensaver -->
+<a id="screensaver"></a>
+
+## Salvapantallas
+
+![Salvapantallas](../images/wiki/help/timeline.es.svg)
+
+Tras el tiempo de inactividad, el salvapantallas sustituye el panel de control por un reloj, fotos o una vista del panel de control. Al tocar se vuelve al panel de control.
+
+Pantalla › Tiempos controla cuándo se inicia el salvapantallas y cuándo se apaga la pantalla. Las entidades de información muestran elementos como la próxima cita, tareas pendientes o lecturas de sensores; los reproductores multimedia solo aparecen durante la reproducción.
+
+<!-- /help:screensaver -->
+
+<!-- help:photos -->
+<a id="photos"></a>
+
+## Fotos
+
+![Fotos](../images/wiki/help/phases.es.svg)
+
+![Fotos](../images/wiki/help/glass.es.svg)
+
+Las fotos vienen de una fuente: fotos del tiempo libres (HA Panel o Pixabay), tus carpetas de medios de HA o entidades de imagen y cámara.
+
+El tiempo animado (fuente Tiempo) compone la imagen en cuatro capas: la foto al fondo, delante el tiempo en profundidad, luego un cristal transparente con gotas, regueros o polvo, y delante el reloj y la información. La foto se tiñe según el tiempo. Probar: Fotos › Probar › Probar el tiempo.
+
+Cambio de foto por tiempo, al cambiar la hora del día y el tiempo, combinables. La hora del día sigue al sol en 6 etapas. Asigna tus fotos por subcarpeta o nombre de archivo: morgendaemmerung, sonnenaufgang (o morgen), tag, sonnenuntergang (o abend), abenddaemmerung, nacht. Si falta una etapa, se usa la más general, luego fotos sin esa palabra.
+
+<!-- /help:photos -->
+
 <details>
 <summary>Contenidos</summary>
 

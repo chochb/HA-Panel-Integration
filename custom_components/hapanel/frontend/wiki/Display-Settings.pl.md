@@ -21,6 +21,32 @@ Większość ustawień jest w Home Assistant; wyświetlacz ma własną stronę u
 | przesunięcie dwoma palcami w górę ma gasić światło | automatyzacja na zdarzeniu *Przesunięcie* `up_2` (przykład niżej) |
 | chcesz tajny gest | strona ustawień › *Gesty* › nagraj i przypisz |
 
+<!-- help:dashboard -->
+<a id="dashboard"></a>
+
+## Dashboard
+
+![Dashboard](../images/wiki/help/style.pl.svg)
+
+Pulpit i strona startowa określają, co pokazuje wyświetlacz. Motyw i tryb ustalają kolory, jak w HA.
+
+Styl Standard rysuje jak Home Assistant. M3 rysuje plakietki i okna szczegółów w stylu Material 3 z M3 Cards; M3 Cards muszą być zainstalowane w HACS. Jeśli karta sama coś ustawia (detail_mode), zachowuje to.
+
+<!-- /help:dashboard -->
+
+<!-- help:gestures -->
+<a id="gestures"></a>
+
+## Gesty i przyciski
+
+Gesty wykonujesz na ekranie: dotknięcie, długie naciśnięcie, przesunięcie, od krawędzi, 1–3 palcami. Przyciski to przyciski na ramce i wejście przełącznika (SW).
+
+Każde przypisanie uruchamia akcję: funkcja aplikacji, otwarcie widoku lub pulpitu, otwarcie lub przełączenie encji, skrypt. „Tylko zdarzenie do HA” zgłasza gest encji „Gest”, decyduje automatyzacja. Przyciski zawsze zgłaszają swoje zdarzenie, także przypisane.
+
+Awaryjny restart (5× dotknij, potem przesuń w dół) jest przypisany domyślnie i restartuje aplikację, gdy się zawiesi.
+
+<!-- /help:gestures -->
+
 <details>
 <summary>Sekcje strony ustawień</summary>
 

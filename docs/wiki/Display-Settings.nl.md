@@ -21,6 +21,32 @@ De meeste instellingen staan in Home Assistant; het display heeft een eigen inst
 | met twee vingers omhoog vegen het licht moet uitzetten | automatisering op de *Vegen*-gebeurtenis `up_2` (voorbeeld hieronder) |
 | je een geheim gebaar wilt | instellingenpagina › *Gebaren* › opnemen en toewijzen |
 
+<!-- help:dashboard -->
+<a id="dashboard"></a>
+
+## Dashboard
+
+![Dashboard](../images/wiki/help/style.nl.svg)
+
+Dashboard en startpagina bepalen wat het display toont. Thema en modus bepalen de kleuren, zoals in HA.
+
+Kaartstijl Standaard tekent zoals Home Assistant. M3 tekent badges en meer-info-vensters in de Material 3-stijl van M3 Cards; daarvoor moeten M3 Cards in HACS geïnstalleerd zijn. Stelt een kaart zelf iets in (detail_mode), dan blijft dat.
+
+<!-- /help:dashboard -->
+
+<!-- help:gestures -->
+<a id="gestures"></a>
+
+## Gebaren en knoppen
+
+Gebaren maak je op het scherm: tikken, lang drukken, vegen, vanaf de rand, met 1 tot 3 vingers. Knoppen zijn de knoppen op de rand en de schakelingang (SW).
+
+Elke toewijzing start een actie: app-functie, weergave of dashboard openen, entiteit openen of schakelen, script. „Alleen gebeurtenis naar HA” meldt het gebaar aan de entiteit „Gebaar”, een automatisering beslist. Knoppen melden hun gebeurtenis altijd, ook als ze toegewezen zijn.
+
+De noodherstart (5× tikken, dan omlaag vegen) is vooraf ingesteld en herstart de app als die vastloopt.
+
+<!-- /help:gestures -->
+
 <details>
 <summary>Secties van de instellingenpagina</summary>
 

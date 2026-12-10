@@ -23,6 +23,17 @@ Puoi tornare in qualsiasi momento all’app originale del dispositivo, disinstal
 | un display Shelly deve tornare come nuovo | **Ripristino impostazioni di fabbrica**: disinstalla + reset Shelly, il Wi-Fi si perde |
 | automazioni usano entità HA Panel mentre gira Shelly | la riparazione *«&lt;display&gt; usa Shelly Stargate»* le elenca |
 
+<!-- help:remote-maintenance -->
+<a id="remote-maintenance"></a>
+
+## Manutenzione remota
+
+adb è l'accesso di manutenzione via rete. HA Panel lo attiva brevemente per installazione e aggiornamenti e poi lo disattiva.
+
+HA Panel resta installato e a riposo. Puoi tornare indietro qui in qualsiasi momento; adb resta attivo per questo. Disinstalla rimuove completamente l'app (Zona pericolosa).
+
+<!-- /help:remote-maintenance -->
+
 <details>
 <summary>App originale per dispositivo</summary>
 

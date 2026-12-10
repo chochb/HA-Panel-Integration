@@ -23,6 +23,21 @@ Wyświetlacz może wiedzieć, czy ktoś jest w pokoju, i wtedy **pokazywać akty
 | nikogo nie ma przez *Nieobecność po* | wygaszacz lub ekran wyłączony (*Gdy nikogo nie ma*) |
 | ktoś jest | ekran pozostaje włączony (*Obecność*: wygaszacz lub panel) |
 
+<!-- help:sensors -->
+<a id="sensors"></a>
+
+## Obecność
+
+![Obecność](../images/wiki/help/presence.pl.svg)
+
+Ktoś jest obecny, gdy tylko zadziała jeden z wybranych czujników: ruchu, obecności lub zajętości (wł.) albo osoba (w domu). Obszary, piętra, urządzenia i etykiety liczą się ze wszystkimi pasującymi czujnikami; pojedyncze można wykluczyć.
+
+Nikogo nie ma oznacza: wszystkie czujniki wyłączone dłużej niż „Nieobecność po”. Czujniki ruchu często krótko się wyłączają, stąd czas oczekiwania.
+
+Co się wtedy dzieje, ustawiasz w dwóch miejscach: Funkcje › Plakietki na żywo („tylko przy obecności”) i Ekran › Przy obecności.
+
+<!-- /help:sensors -->
+
 <details>
 <summary>Wszystkie ustawienia</summary>
 

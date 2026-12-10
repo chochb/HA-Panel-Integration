@@ -23,6 +23,21 @@ Una pantalla puede saber si hay alguien en la habitación y entonces **mostrar a
 | no hay nadie durante *Ausente tras* | salvapantallas o pantalla apagada (*Si no hay nadie*) |
 | hay alguien | la pantalla sigue encendida (*Presencia*: salvapantallas o panel) |
 
+<!-- help:sensors -->
+<a id="sensors"></a>
+
+## Presencia
+
+![Presencia](../images/wiki/help/presence.es.svg)
+
+Hay alguien en cuanto se activa uno de los sensores elegidos: sensor de movimiento, presencia u ocupación (activado) o una persona (en casa). Áreas, plantas, dispositivos y etiquetas cuentan con todos los sensores que encajan; se pueden excluir algunos.
+
+Nadie significa: todos los sensores apagados durante más que «Ausente tras». Los sensores de movimiento a menudo caen brevemente, de ahí la espera.
+
+Lo que ocurre entonces se ajusta en dos sitios: Funciones › Insignias en vivo («solo con presencia») y Pantalla › Con presencia.
+
+<!-- /help:sensors -->
+
 <details>
 <summary>Todos los ajustes</summary>
 

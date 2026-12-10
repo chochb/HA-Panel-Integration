@@ -23,6 +23,21 @@ Een display kan weten of er iemand in de kamer is, en dan **live-activiteiten en
 | er *Afwezig na* lang niemand is | schermbeveiliging of scherm uit (*Bij afwezigheid*) |
 | er iemand is | blijft het scherm aan (*Aanwezigheid*: schermbeveiliging of dashboard) |
 
+<!-- help:sensors -->
+<a id="sensors"></a>
+
+## Aanwezigheid
+
+![Aanwezigheid](../images/wiki/help/presence.nl.svg)
+
+Er is iemand zodra een van de gekozen melders afgaat: bewegings-, aanwezigheids- of bezettingsmelder (aan) of een persoon (thuis). Ruimtes, verdiepingen, apparaten en labels tellen mee met alle passende melders; losse kun je uitsluiten.
+
+Niemand meer aanwezig betekent: alle melders uit, langer dan „Afwezig na”. Bewegingsmelders vallen vaak even af, daarom de wachttijd.
+
+Wat er dan gebeurt, stel je op twee plekken in: Functies › Live-badges („alleen bij aanwezigheid”) en Scherm › Bij aanwezigheid.
+
+<!-- /help:sensors -->
+
 <details>
 <summary>Alle instellingen</summary>
 

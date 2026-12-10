@@ -15,6 +15,8 @@ HA Panel zeigt deine Home-Assistant-Dashboards **nativ** auf Android-Wanddisplay
 | Zoom, Titelleiste, Startseite oder Wischen ändern | [Display-Einstellungen](Display-Settings.md) |
 | Übersicht, Bereiche, simon42 oder Grafit nutzen | [Automatische Dashboards](Automatic-Dashboards.md) |
 | prüfen, ob meine Karten unterstützt werden | [Unterstützte Karten](Cards.md) · [M3 Cards](M3-Cards.md) |
+| die Heizung vom Display regeln lassen | [Thermostat](Thermostat.md) |
+| Sprache, Bluetooth-Proxy oder Kamera nutzen | [Funktionen](Features.md) |
 | einen Tablet-Akku schonen | [Akkuautomatik](Battery-Automation.md) |
 | ein Sonoff NSPanel Pro nutzen | [NSPanel Pro](NSPanel-Pro.md) |
 | neue Versionen zuerst testen | [Beta-Kanal](Beta-Channel.md) |

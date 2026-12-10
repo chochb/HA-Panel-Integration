@@ -15,6 +15,8 @@ HA Panel toont je Home Assistant-dashboards **native** op Android-wanddisplays e
 | zoom, titelbalk, startweergave of vegen aanpassen | [Display-instellingen](Display-Settings.md) |
 | Overzicht, Ruimtes, simon42 of Grafit gebruiken | [Automatische dashboards](Automatic-Dashboards.md) |
 | controleren of mijn kaarten ondersteund worden | [Ondersteunde kaarten](Cards.md) · [M3 Cards](M3-Cards.md) |
+| de verwarming door het scherm laten regelen | [Thermostaat](Thermostat.md) |
+| spraak, Bluetooth-proxy of camera gebruiken | [Functies](Features.md) |
 | de accu van een tablet sparen | [Accu-automatisering](Battery-Automation.md) |
 | een Sonoff NSPanel Pro gebruiken | [NSPanel Pro](NSPanel-Pro.md) |
 | nieuwe versies als eerste testen | [Bètakanaal](Beta-Channel.md) |

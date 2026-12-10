@@ -27,6 +27,60 @@ Das Display geht von selbst von **Dashboard** zu **Schoner** zu **Aus** und wach
 | es klingelt | Dashboard: Automation mit `light.turn_on` |
 | der Raum leer ist | Bildschirm aus: Automation mit `light.turn_off` |
 
+<!-- help:timing -->
+<a id="timing"></a>
+
+## Zeitablauf
+
+![Zeitablauf](../images/wiki/help/timeline.de.svg)
+
+Ohne Berührung läuft das Display diese Stufen ab. Jede Berührung, Annäherung oder Mitteilung (je nach „Aufwecken“) setzt die Zeit zurück.
+
+Bildschirmschoner: zeigt Uhr, Fotos oder eine Dashboard-Seite. Automatisch ausschalten: danach geht der Bildschirm aus; mit Schoner zählt die Zeit ab Beginn des Schoners.
+
+Automationen können jederzeit eingreifen: Licht „Bildschirm“ aus = Bildschirm aus, an = Dashboard; Schalter „Bildschirmschoner“ an = Schoner sofort und gehalten.
+
+<!-- /help:timing -->
+
+<!-- help:wake -->
+<a id="wake"></a>
+
+## Aufwecken
+
+![Aufwecken](../images/wiki/help/wake.de.svg)
+
+Was ein dunkles oder schonendes Display wieder holt. Ein Tippen beim Wecken löst nichts aus; Wischen wirkt sofort.
+
+Annäherung und Mitteilung: „Bildschirmschoner“ holt den dunklen Bildschirm in den Schoner (ein laufender Schoner bleibt), „Dashboard“ beendet auch den Schoner. Wichtige Mitteilungen wecken immer ins Dashboard, unwichtige nie.
+
+<!-- /help:wake -->
+
+<!-- help:brightness -->
+<a id="brightness"></a>
+
+## Helligkeit
+
+![Helligkeit](../images/wiki/help/lux.de.svg)
+
+Automatische Helligkeit folgt dem Lichtsensor des Displays: bis „Dunkel bis“ minimale Helligkeit, ab „Hell ab“ volle, dazwischen stufenlos.
+
+Ohne Automatik bleibt die Helligkeit fest; einstellen über das Licht „Bildschirm“ in HA oder am Display.
+
+<!-- /help:brightness -->
+
+<!-- help:presence -->
+<a id="presence"></a>
+
+## Bei Anwesenheit
+
+![Bei Anwesenheit](../images/wiki/help/presencescreen.de.svg)
+
+Ergänzt den Zeitablauf um die Anwesenheit (System › Anwesenheit).
+
+Bei Abwesenheit: nichts, Schoner oder Bildschirm aus. Solange jemand da ist: „Schoner“ = der Bildschirm geht nicht aus, „Dashboard“ = weder Schoner noch aus. Berührung und Automationen wirken weiter.
+
+<!-- /help:presence -->
+
 <details>
 <summary>Automationen: Entitäten und ein Beispiel</summary>
 

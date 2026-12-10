@@ -27,6 +27,60 @@ Het display gaat vanzelf van **Dashboard** naar **Schermbeveiliging** naar **Uit
 | de deurbel gaat | dashboard: automatisering met `light.turn_on` |
 | de kamer leeg is | scherm uit: automatisering met `light.turn_off` |
 
+<!-- help:timing -->
+<a id="timing"></a>
+
+## Timing
+
+![Timing](../images/wiki/help/timeline.nl.svg)
+
+Bij inactiviteit doorloopt het display deze fasen. Aanraking, nadering of meldingen resetten de timer volgens de wekinstellingen.
+
+Schermbeveiliging: toont een klok, foto's of een dashboardpagina. Automatisch uitschakelen: daarna gaat het scherm uit; met schermbeveiliging begint de tijd bij de start van de schermbeveiliging.
+
+Automatiseringen kunnen altijd ingrijpen: zet het Scherm-licht uit om het scherm uit te schakelen of aan om het dashboard te tonen; zet de Schermbeveiliging-schakelaar aan om de schermbeveiliging direct te starten en vast te houden.
+
+<!-- /help:timing -->
+
+<!-- help:wake -->
+<a id="wake"></a>
+
+## Wekken
+
+![Wekken](../images/wiki/help/wake.nl.svg)
+
+Wat een donker scherm wekt of de schermbeveiliging beëindigt. Een tik om het scherm te wekken activeert geen actie; vegen werkt direct.
+
+Nadering en meldingen: Schermbeveiliging wekt een donker scherm naar de schermbeveiliging en laat een actieve schermbeveiliging draaien. Dashboard sluit ook de schermbeveiliging. Belangrijke meldingen tonen altijd het dashboard; minder belangrijke meldingen wekken het display nooit.
+
+<!-- /help:wake -->
+
+<!-- help:brightness -->
+<a id="brightness"></a>
+
+## Helderheid
+
+![Helderheid](../images/wiki/help/lux.nl.svg)
+
+Automatische helderheid volgt de lichtsensor: minimale helderheid onder de donkerdrempel, volledige helderheid boven de lichtdrempel en geleidelijke aanpassing daartussen.
+
+Zonder automatische regeling blijft de helderheid vast. Pas deze aan via het Scherm-licht in Home Assistant of op het display.
+
+<!-- /help:brightness -->
+
+<!-- help:presence -->
+<a id="presence"></a>
+
+## Aanwezigheid
+
+![Aanwezigheid](../images/wiki/help/presencescreen.nl.svg)
+
+Vult het tijdsverloop aan met aanwezigheid (Systeem › Aanwezigheid).
+
+Bij afwezigheid: niets, screensaver of scherm uit. Zolang er iemand is: „Screensaver” = het scherm gaat niet uit, „Dashboard” = geen screensaver en niet uit. Aanraken en automatiseringen blijven werken.
+
+<!-- /help:presence -->
+
 <details>
 <summary>Automatiseringen: entiteiten en een voorbeeld</summary>
 

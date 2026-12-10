@@ -26,6 +26,36 @@ When nobody touches the display, it shows a clock, photos, moving weather or a d
 | an automation should show the screensaver | `switch.<display>_screensaver` on (held, no auto-off; see [Screen control](Screen.md)) |
 | text is hard to read on a bright photo | the backdrop behind clock and infos adjusts by itself (*Photos › Readability*) |
 
+<!-- help:screensaver -->
+<a id="screensaver"></a>
+
+## Screensaver
+
+![Screensaver](../images/wiki/help/timeline.svg)
+
+After the idle delay, the screensaver replaces the dashboard with a clock, photos or a dashboard view. Touch returns to the dashboard.
+
+Screen › Timing controls when the screensaver starts and when the screen turns off. Info entities show items such as the next appointment, pending tasks or sensor readings; media players appear only during playback.
+
+<!-- /help:screensaver -->
+
+<!-- help:photos -->
+<a id="photos"></a>
+
+## Photos
+
+![Photos](../images/wiki/help/phases.svg)
+
+![Photos](../images/wiki/help/glass.svg)
+
+Photos come from one source: free weather photos (HA Panel or Pixabay), your own folders from HA media, or image and camera entities.
+
+Moving weather (source Weather) builds the picture in four layers: the photo at the back, the weather in depth in front of it, then a clear pane of glass with drops, streaks or dust, and the clock and infos in front. The photo is tinted to match the weather. Try it: Photos › Try it › Test weather.
+
+Change photos by time, on time-of-day and on weather change, in any combination. Time of day follows the sun in 6 stages. Assign your own photos by subfolder or file name: morgendaemmerung, sonnenaufgang (or morgen), tag, sonnenuntergang (or abend), abenddaemmerung, nacht. If a stage is missing, the next coarser one is used, then photos without such a word.
+
+<!-- /help:photos -->
+
 <details>
 <summary>Content modes</summary>
 

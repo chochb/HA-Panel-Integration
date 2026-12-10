@@ -21,6 +21,32 @@ Most settings live in Home Assistant; the display has its own settings page for 
 | two fingers swiping up should switch off the lights | automation on the *Swipe* event `up_2` (example below) |
 | you want a secret gesture | settings page › *Gestures* › record it and assign it |
 
+<!-- help:dashboard -->
+<a id="dashboard"></a>
+
+## Dashboard
+
+![Dashboard](../images/wiki/help/style.svg)
+
+Dashboard and home page define what the display shows. Theme and mode set the colours, as in HA.
+
+Card style Standard draws like Home Assistant. M3 draws badges and more-info dialogs in the Material 3 style of M3 Cards; M3 Cards must be installed in HACS. If a card sets something itself (detail_mode), it keeps it.
+
+<!-- /help:dashboard -->
+
+<!-- help:gestures -->
+<a id="gestures"></a>
+
+## Gestures and buttons
+
+Gestures are made on the screen: tap, long press, swipe, from the edge, with 1 to 3 fingers. Buttons are the buttons on the frame and the switch input (SW).
+
+Each assignment starts an action: app function, open view or dashboard, open or toggle entity, script. “Event to HA only” reports the gesture to the “Gesture” entity and an automation decides. Buttons always report their event, even when assigned.
+
+The emergency restart (tap 5×, then swipe down) is preset and restarts the app when it hangs.
+
+<!-- /help:gestures -->
+
 <details>
 <summary>Settings page sections</summary>
 

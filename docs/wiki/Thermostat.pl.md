@@ -1,0 +1,37 @@
+# Termostat
+
+Wyświetlacz sam steruje ogrzewaniem: mierzy czujnikiem i przełącza swój przekaźnik, także bez Home Assistant.
+
+## Konfiguracja
+
+1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **Termostat** i włącz go.
+2. Wybierz **czujnik** (Bluetooth lub wyświetlacza) i **przekaźnik** ogrzewania.
+3. Ustaw **temperatury** i **harmonogram**.
+
+<!-- help:thermostat -->
+<a id="thermostat"></a>
+
+## Termostat
+
+![Termostat](../images/wiki/help/thermo.pl.svg)
+
+Wyświetlacz steruje ogrzewaniem lokalnie, nawet bez HA, korzystając z wybranego sensora i przekaźnika ogrzewania.
+
+Próg przełączania zapobiega częstemu przełączaniu: większa wartość to rzadsze przełączanie, ale większe wahania temperatury. Ogrzewanie włącza się najwyżej raz na minutę, a wyłącza natychmiast.
+
+Poza domem utrzymuje temperaturę nieobecności do czasu anulowania. Tryb samodzielny po minucie bez HA pokazuje tylko termostat.
+
+<!-- /help:thermostat -->
+
+<!-- help:schedule -->
+<a id="schedule"></a>
+
+## Harmonogram
+
+![Harmonogram](../images/wiki/help/day.pl.svg)
+
+Harmonogram zawiera okresy dla każdego dnia tygodnia (Komfort, Eko, Noc). Poza tymi okresami obowiązuje wybrane domyślne ustawienie wstępne. Temperatury ustawień wstępnych ustawisz w sekcji Temperatury.
+
+Stuknij dzień lub pasek, aby edytować. Możesz też użyć pomocnika harmonogramu HA z dodatkowymi danymi „preset: comfort|eco|sleep”.
+
+<!-- /help:schedule -->

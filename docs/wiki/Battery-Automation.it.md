@@ -24,6 +24,21 @@ Tiene la batteria di un tablet tra **20 % e 80 %**, così non invecchia per la r
 | il display è scollegato per 10 min (Presa) | la presa viene accesa (batteria scarica?) |
 | disattivi l’automazione | la ricarica viene riattivata |
 
+<!-- help:limits -->
+<a id="limits"></a>
+
+## Automazione batteria
+
+![Automazione batteria](../images/wiki/help/battery.it.svg)
+
+Per display con batteria in uso continuo (tablet). La batteria oscilla tra due limiti invece di restare sempre al 100 %. Sotto il 10 % il display carica sempre.
+
+Dispositivo: HA Panel spegne la ricarica nel dispositivo stesso. Android lo consente solo con root (accesso completo al sistema); la maggior parte dei tablet non ce l'ha. Presa: una presa comandabile stacca l'alimentatore. Automatico: dispositivo se possibile, altrimenti presa.
+
+Accendi alla disconnessione: se il display non risponde più (batteria scarica?), HA accende la presa dopo l'attesa. Disattivando l'automazione la ricarica viene riattivata.
+
+<!-- /help:limits -->
+
 <details>
 <summary>Controllo dal dispositivo: requisiti</summary>
 

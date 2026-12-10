@@ -24,6 +24,21 @@ Garde la batterie d’une tablette entre **20 % et 80 %**, pour qu’elle ne vie
 | le panneau est déconnecté 10 min (Prise) | la prise est allumée (batterie vide ?) |
 | vous désactivez l’automatisme | la charge est réactivée |
 
+<!-- help:limits -->
+<a id="limits"></a>
+
+## Automatisme batterie
+
+![Automatisme batterie](../images/wiki/help/battery.fr.svg)
+
+Pour les écrans avec batterie en service continu (tablettes). La batterie oscille entre deux limites au lieu de rester à 100 %. En dessous de 10 %, l'écran charge toujours.
+
+Appareil : HA Panel coupe lui-même la charge dans l'appareil. Android ne le permet qu'avec root (accès complet au système) ; la plupart des tablettes ne l'ont pas. Prise : une prise commandée coupe l'alimentation. Automatique : appareil si possible, sinon prise.
+
+Allumer en cas de déconnexion : si l'écran ne répond plus (batterie vide ?), HA allume la prise après le délai. Désactiver l'automatisme réactive la charge.
+
+<!-- /help:limits -->
+
 <details>
 <summary>Pilotage par l’appareil : prérequis</summary>
 

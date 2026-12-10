@@ -23,6 +23,21 @@ Un display può sapere se c’è qualcuno nella stanza e allora **mostrare attiv
 | nessuno per *Assente dopo* | salvaschermo o schermo spento (*In assenza*) |
 | c’è qualcuno | lo schermo resta acceso (*Presenza*: salvaschermo o plancia) |
 
+<!-- help:sensors -->
+<a id="sensors"></a>
+
+## Presenza
+
+![Presenza](../images/wiki/help/presence.it.svg)
+
+Qualcuno è presente appena scatta uno dei sensori scelti: sensore di movimento, presenza o occupazione (attivo) o una persona (a casa). Aree, piani, dispositivi ed etichette contano con tutti i sensori adatti; singoli si possono escludere.
+
+Nessuno presente significa: tutti i sensori spenti per più di «Assente dopo». I sensori di movimento spesso si spengono brevemente, da qui l'attesa.
+
+Cosa succede allora si imposta in due punti: Funzioni › Badge live («solo con presenza») e Schermo › Con presenza.
+
+<!-- /help:sensors -->
+
 <details>
 <summary>Tutte le impostazioni</summary>
 

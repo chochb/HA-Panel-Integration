@@ -35,6 +35,19 @@ Nachrichten, Fortschrittsbalken, Countdowns und Karten an ein Display senden, wi
 | du eine Live-Aktivität wegwischst | läuft sie als Badge weiter; Badge tippen zeigt sie wieder |
 | du Ruhe brauchst | Mitteilung halten › stumm (diese, alle oder für eine Weile) |
 
+<!-- help:live-badges -->
+<a id="live-badges"></a>
+
+## Live-Badges
+
+![Live-Badges](../images/wiki/help/badges.de.svg)
+
+Live-Aktivitäten (z. B. Waschmaschine, Wiedergabe) erscheinen am Rand als Leuchtbalken. Weggewischt landen sie als leuchtendes Badge in der Badge-Leiste der Ansicht.
+
+Einsortieren: wo das Live-Badge zwischen den vorhandenen Badges steht – links vor dem ersten, mittig oder rechts nach dem letzten. Anzeigen auf: alle Seiten oder nur ausgewählte. Badge-Leiste einblenden: hat eine Seite keine Badges, wird eine Leiste nur für Live-Badges eingeblendet (ohne Aktivität unsichtbar).
+
+<!-- /help:live-badges -->
+
 <details>
 <summary>Alle <code>data</code>-Felder</summary>
 

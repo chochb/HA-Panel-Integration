@@ -27,6 +27,60 @@ The display goes from **Dashboard** to **Screensaver** to **Off** by itself, and
 | the doorbell rings | dashboard: automation with `light.turn_on` |
 | the room is empty | screen off: automation with `light.turn_off` |
 
+<!-- help:timing -->
+<a id="timing"></a>
+
+## Timing
+
+![Timing](../images/wiki/help/timeline.svg)
+
+When idle, the display progresses through these stages. Touch, approach or notifications reset the timer according to the wake-up settings.
+
+Screensaver: shows a clock, photos or a dashboard page. Automatic power-off: turns the screen off afterwards; with a screensaver, the delay starts when the screensaver begins.
+
+Automations can intervene at any time: turn the Screen light off to switch off the screen, or on to show the dashboard; turn the Screensaver switch on to start and hold the screensaver.
+
+<!-- /help:timing -->
+
+<!-- help:wake -->
+<a id="wake"></a>
+
+## Wake-up
+
+![Wake-up](../images/wiki/help/wake.svg)
+
+What wakes a dark screen or exits the screensaver. A tap used to wake the screen does not trigger an action; swipes work immediately.
+
+Approach and notifications: Screensaver wakes a dark screen to the screensaver and leaves an active screensaver running. Dashboard also dismisses the screensaver. Important notifications always show the dashboard; low-priority notifications never wake the display.
+
+<!-- /help:wake -->
+
+<!-- help:brightness -->
+<a id="brightness"></a>
+
+## Brightness
+
+![Brightness](../images/wiki/help/lux.svg)
+
+Automatic brightness follows the light sensor: minimum brightness below the dark threshold, full brightness above the bright threshold and gradual adjustment between them.
+
+Without automatic control, brightness stays fixed. Adjust it using the Screen light in Home Assistant or on the display.
+
+<!-- /help:brightness -->
+
+<!-- help:presence -->
+<a id="presence"></a>
+
+## Presence
+
+![Presence](../images/wiki/help/presencescreen.svg)
+
+Adds presence to the timing (System › Presence).
+
+When absent: nothing, screensaver or screen off. While someone is present: “Screensaver” = the screen does not turn off, “Dashboard” = neither screensaver nor off. Touch and automations keep working.
+
+<!-- /help:presence -->
+
 <details>
 <summary>Automations: entities and an example</summary>
 

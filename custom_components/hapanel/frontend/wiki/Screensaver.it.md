@@ -26,6 +26,36 @@ Quando nessuno tocca lo schermo, al suo posto mostra un orologio, foto, il meteo
 | un'automazione deve mostrare il salvaschermo | `switch.<display>_screensaver` acceso (trattenuto, senza spegnimento auto; vedi [Controllo dello schermo](Screen.md)) |
 | il testo si legge male su una foto chiara | lo sfondo dietro orologio e info si adatta da solo (*Foto › Leggibilità*) |
 
+<!-- help:screensaver -->
+<a id="screensaver"></a>
+
+## Salvaschermo
+
+![Salvaschermo](../images/wiki/help/timeline.it.svg)
+
+Dopo il ritardo di inattività, il salvaschermo sostituisce la plancia con un orologio, delle foto o una vista della plancia. Un tocco riporta alla plancia.
+
+Schermo › Tempi controlla quando parte lo screensaver e quando si spegne lo schermo. Le entità informative mostrano ad esempio il prossimo appuntamento, le attività in sospeso o le letture dei sensori; i lettori multimediali appaiono solo durante la riproduzione.
+
+<!-- /help:screensaver -->
+
+<!-- help:photos -->
+<a id="photos"></a>
+
+## Foto
+
+![Foto](../images/wiki/help/phases.it.svg)
+
+![Foto](../images/wiki/help/glass.it.svg)
+
+Le foto arrivano da una fonte: foto meteo libere (HA Panel o Pixabay), cartelle proprie dai media di HA o entità immagine e fotocamera.
+
+Il meteo animato (fonte Meteo) compone l'immagine in quattro livelli: la foto sullo sfondo, davanti il meteo in profondità, poi un vetro trasparente con gocce, scie o polvere, in primo piano orologio e informazioni. La foto è tinta in base al meteo. Provare: Foto › Provare › Prova meteo.
+
+Cambio foto a tempo, al cambio di momento della giornata e di meteo, combinabili. Il momento segue il sole in 6 fasi. Assegna le tue foto per sottocartella o nome file: morgendaemmerung, sonnenaufgang (o morgen), tag, sonnenuntergang (o abend), abenddaemmerung, nacht. Se manca una fase, si usa quella più generale, poi foto senza tale parola.
+
+<!-- /help:photos -->
+
 <details>
 <summary>Contenuti</summary>
 

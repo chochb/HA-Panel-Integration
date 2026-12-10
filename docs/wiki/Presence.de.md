@@ -23,6 +23,21 @@ Ein Display kann wissen, ob jemand im Raum ist, und dann **Live-Aktivitäten und
 | *Abwesend nach* lang niemand da ist | Schoner oder Bildschirm aus (*Bei Abwesenheit*) |
 | jemand da ist | bleibt der Bildschirm an (*Bei Anwesenheit*: Schoner oder Dashboard) |
 
+<!-- help:sensors -->
+<a id="sensors"></a>
+
+## Anwesenheit
+
+![Anwesenheit](../images/wiki/help/presence.de.svg)
+
+Jemand ist da, sobald einer der gewählten Melder anschlägt: Bewegungs-, Präsenz- oder Belegungsmelder (an) oder eine Person (zuhause). Bereiche, Etagen, Geräte und Labels zählen mit allen passenden Meldern; einzelne lassen sich abwählen.
+
+Niemand mehr da heißt: alle Melder aus, und zwar länger als „Abwesend nach“. Bewegungsmelder fallen oft kurz ab, darum die Wartezeit.
+
+Was dann passiert, stellst du an zwei Stellen ein: Funktionen › Live-Badges („nur bei Anwesenheit“) und Bildschirm › Bei Anwesenheit.
+
+<!-- /help:sensors -->
+
 <details>
 <summary>Alle Einstellungen</summary>
 

@@ -26,6 +26,36 @@ Quand personne ne touche le panneau, il affiche à la place une horloge, des pho
 | une automatisation doit afficher la veille | `switch.<display>_screensaver` activé (maintenu, pas d’extinction auto ; voir [Contrôle de l’écran](Screen.md)) |
 | le texte se lit mal sur une photo claire | l’arrière-plan derrière l’horloge et les infos s’adapte tout seul (*Photos › Lisibilité*) |
 
+<!-- help:screensaver -->
+<a id="screensaver"></a>
+
+## Écran de veille
+
+![Écran de veille](../images/wiki/help/timeline.fr.svg)
+
+Après le délai d’inactivité, la veille remplace le tableau de bord par une horloge, des photos ou une vue du tableau de bord. Le toucher ramène au tableau de bord.
+
+Écran › Délais définit le début de la veille et l’extinction de l’écran. Les entités d’information affichent par exemple le prochain rendez-vous, les tâches ou les mesures ; les lecteurs multimédias apparaissent uniquement pendant la lecture.
+
+<!-- /help:screensaver -->
+
+<!-- help:photos -->
+<a id="photos"></a>
+
+## Photos
+
+![Photos](../images/wiki/help/phases.fr.svg)
+
+![Photos](../images/wiki/help/glass.fr.svg)
+
+Les photos viennent d'une source : photos météo libres (HA Panel ou Pixabay), vos dossiers des médias HA ou des entités image et caméra.
+
+La météo animée (source Météo) compose l'image en quatre couches : la photo à l'arrière, la météo en profondeur devant, puis une vitre claire avec gouttes, traînées ou poussière, et l'horloge et les infos au premier plan. La photo est teintée selon la météo. Essayer : Photos › Essayer › Tester la météo.
+
+Changement de photo selon le temps, au changement de moment de la journée et de météo, combinables. Le moment suit le soleil en 6 étapes. Classez vos photos par sous-dossier ou nom de fichier : morgendaemmerung, sonnenaufgang (ou morgen), tag, sonnenuntergang (ou abend), abenddaemmerung, nacht. Si une étape manque, la plus proche plus large est utilisée, puis les photos sans ce mot.
+
+<!-- /help:photos -->
+
 <details>
 <summary>Contenus</summary>
 

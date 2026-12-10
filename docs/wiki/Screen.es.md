@@ -27,6 +27,60 @@ La pantalla pasa sola de **Panel** a **Salvapantallas** a **Apagada**, y se desp
 | suena el timbre | panel: automatización con `light.turn_on` |
 | la habitación está vacía | pantalla apagada: automatización con `light.turn_off` |
 
+<!-- help:timing -->
+<a id="timing"></a>
+
+## Temporización
+
+![Temporización](../images/wiki/help/timeline.es.svg)
+
+En inactividad, la pantalla pasa por estas fases. El toque, el acercamiento o las notificaciones reinician el temporizador según los ajustes de activación.
+
+Salvapantallas: muestra un reloj, fotos o una página del panel. Apagado automático: apaga la pantalla después; con salvapantallas, el tiempo empieza a contar cuando comienza el salvapantallas.
+
+Las automatizaciones pueden intervenir en cualquier momento: apaga la luz Pantalla para apagar la pantalla o enciéndela para mostrar el panel; activa el interruptor Salvapantallas para iniciar y mantener el salvapantallas.
+
+<!-- /help:timing -->
+
+<!-- help:wake -->
+<a id="wake"></a>
+
+## Activación
+
+![Activación](../images/wiki/help/wake.es.svg)
+
+Qué activa una pantalla apagada o sale del salvapantallas. Un toque para activar la pantalla no dispara ninguna acción; los deslizamientos funcionan de inmediato.
+
+Acercamiento y notificaciones: Salvapantallas activa una pantalla oscura mostrando el salvapantallas y deja en marcha uno ya activo. Panel de control también cierra el salvapantallas. Las notificaciones importantes siempre muestran el panel de control; las de baja prioridad nunca activan la pantalla.
+
+<!-- /help:wake -->
+
+<!-- help:brightness -->
+<a id="brightness"></a>
+
+## Brillo
+
+![Brillo](../images/wiki/help/lux.es.svg)
+
+El brillo automático sigue al sensor de luz: brillo mínimo por debajo del umbral de oscuridad, brillo máximo por encima del umbral de claridad y ajuste gradual entre ambos.
+
+Sin control automático, el brillo permanece fijo. Ajústalo con la luz Pantalla en Home Assistant o en la pantalla.
+
+<!-- /help:brightness -->
+
+<!-- help:presence -->
+<a id="presence"></a>
+
+## Presencia
+
+![Presencia](../images/wiki/help/presencescreen.es.svg)
+
+Añade la presencia a la secuencia (Sistema › Presencia).
+
+En ausencia: nada, salvapantallas o pantalla apagada. Mientras haya alguien: «Salvapantallas» = la pantalla no se apaga, «Panel» = ni salvapantallas ni apagado. El toque y las automatizaciones siguen funcionando.
+
+<!-- /help:presence -->
+
 <details>
 <summary>Automatizaciones: entidades y un ejemplo</summary>
 

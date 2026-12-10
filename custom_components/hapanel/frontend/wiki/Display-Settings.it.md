@@ -21,6 +21,32 @@ La maggior parte delle impostazioni sta in Home Assistant; il display ha una pro
 | scorrere con due dita in su deve spegnere la luce | automazione sull’evento *Scorrimento* `up_2` (esempio sotto) |
 | vuoi un gesto segreto | pagina impostazioni › *Gesti* › registralo e assegnalo |
 
+<!-- help:dashboard -->
+<a id="dashboard"></a>
+
+## Plancia
+
+![Plancia](../images/wiki/help/style.it.svg)
+
+Dashboard e pagina iniziale stabiliscono cosa mostra il display. Tema e modalità definiscono i colori, come in HA.
+
+Lo stile Standard disegna come Home Assistant. M3 disegna badge e finestre di dettaglio nello stile Material 3 delle M3 Cards; le M3 Cards devono essere installate in HACS. Se una scheda imposta qualcosa da sé (detail_mode), lo mantiene.
+
+<!-- /help:dashboard -->
+
+<!-- help:gestures -->
+<a id="gestures"></a>
+
+## Gesti e tasti
+
+I gesti si fanno sullo schermo: tocco, pressione lunga, scorrimento, dal bordo, con 1–3 dita. I tasti sono quelli sulla cornice e l'ingresso interruttore (SW).
+
+Ogni assegnazione avvia un'azione: funzione dell'app, aprire vista o dashboard, aprire o commutare un'entità, script. «Solo evento a HA» segnala il gesto all'entità «Gesto», decide un'automazione. I tasti segnalano sempre il loro evento, anche se assegnati.
+
+Il riavvio di emergenza (5 tocchi, poi scorrere verso il basso) è preimpostato e riavvia l'app se si blocca.
+
+<!-- /help:gestures -->
+
 <details>
 <summary>Sezioni della pagina impostazioni</summary>
 

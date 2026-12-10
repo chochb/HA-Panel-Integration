@@ -15,6 +15,8 @@ HA Panel muestra tus paneles de Home Assistant **de forma nativa** en pantallas 
 | cambiar zoom, barra de título, vista de inicio o deslizamientos | [Ajustes de la pantalla](Display-Settings.md) |
 | usar Resumen, Áreas, simon42 o Grafit | [Paneles automáticos](Automatic-Dashboards.md) |
 | comprobar si mis tarjetas son compatibles | [Tarjetas compatibles](Cards.md) · [M3 Cards](M3-Cards.md) |
+| que la pantalla regule la calefacción | [Termostato](Thermostat.md) |
+| usar voz, proxy Bluetooth o cámara | [Funciones](Features.md) |
 | cuidar la batería de una tableta | [Automatización de batería](Battery-Automation.md) |
 | usar un Sonoff NSPanel Pro | [NSPanel Pro](NSPanel-Pro.md) |
 | probar primero las versiones nuevas | [Canal beta](Beta-Channel.md) |

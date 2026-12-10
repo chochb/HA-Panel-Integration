@@ -26,6 +26,36 @@ Als niemand het display aanraakt, toont het in plaats daarvan een klok, foto’s
 | een automatisering de schermbeveiliging moet tonen | `switch.<display>_screensaver` aan (vastgehouden, geen auto-uit; zie [Schermbediening](Screen.md)) |
 | tekst slecht leesbaar is op een lichte foto | de achtergrond achter klok en info past zich vanzelf aan (*Foto's › Leesbaarheid*) |
 
+<!-- help:screensaver -->
+<a id="screensaver"></a>
+
+## Schermbeveiliging
+
+![Schermbeveiliging](../images/wiki/help/timeline.nl.svg)
+
+Na de wachttijd vervangt de schermbeveiliging het dashboard door een klok, foto's of een dashboardweergave. Aanraking keert terug naar het dashboard.
+
+Scherm › Timing bepaalt wanneer de schermbeveiliging start en wanneer het scherm daarna uitgaat. Info-entiteiten tonen bijvoorbeeld de volgende afspraak, openstaande taken of sensorwaarden; mediaspelers verschijnen alleen tijdens het afspelen.
+
+<!-- /help:screensaver -->
+
+<!-- help:photos -->
+<a id="photos"></a>
+
+## Foto's
+
+![Foto's](../images/wiki/help/phases.nl.svg)
+
+![Foto's](../images/wiki/help/glass.nl.svg)
+
+Foto's komen uit één bron: vrije weerfoto's (HA Panel of Pixabay), eigen mappen uit de media van HA of afbeeldings- en camera-entiteiten.
+
+Bewegend weer (bron Weer) bouwt het beeld in vier lagen: achteraan de foto, daarvoor het weer in de diepte, dan een heldere glasplaat met druppels, strepen of stof, vooraan klok en info. De foto krijgt een tint passend bij het weer. Uitproberen: Foto's › Uitproberen › Weer testen.
+
+Fotowissel na tijd, bij wisseling van dagdeel en van weer, vrij te combineren. Het dagdeel volgt de zon in 6 stappen. Eigen foto's wijs je toe via submap of bestandsnaam: morgendaemmerung, sonnenaufgang (of morgen), tag, sonnenuntergang (of abend), abenddaemmerung, nacht. Ontbreekt een stap, dan komt de grovere, daarna foto's zonder zo'n woord.
+
+<!-- /help:photos -->
+
 <details>
 <summary>Inhoud</summary>
 

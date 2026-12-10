@@ -26,6 +26,36 @@ Wenn niemand das Display berührt, zeigt es stattdessen eine Uhr, Fotos, bewegte
 | eine Automation den Schoner zeigen soll | `switch.<display>_screensaver` an (gehalten, kein Auto-Aus; siehe [Bildschirmsteuerung](Screen.md)) |
 | Text auf einem hellen Foto schwer lesbar ist | die Hinterlegung hinter Uhr und Infos passt sich selbst an (*Fotos › Lesbarkeit*) |
 
+<!-- help:screensaver -->
+<a id="screensaver"></a>
+
+## Bildschirmschoner
+
+![Bildschirmschoner](../images/wiki/help/timeline.de.svg)
+
+Der Schoner ersetzt nach der Wartezeit das Dashboard. Inhalt: Uhr mit Infos, Fotos mit Uhr oder eine eigene Dashboard-Seite. Eine Berührung führt zurück zum Dashboard.
+
+Wann er kommt und wann der Bildschirm danach ausgeht, steht unter Bildschirm › Zeitablauf. Info-Entitäten zeigen z. B. den nächsten Termin, offene Aufgaben oder Sensorwerte; Mediaplayer erscheinen nur, während etwas spielt.
+
+<!-- /help:screensaver -->
+
+<!-- help:photos -->
+<a id="photos"></a>
+
+## Fotos
+
+![Fotos](../images/wiki/help/phases.de.svg)
+
+![Fotos](../images/wiki/help/glass.de.svg)
+
+Fotos kommen aus einer Quelle: freie Wetterfotos (HA Panel oder Pixabay), eigene Ordner aus den Medien von HA oder Bild- und Kamera-Entitäten.
+
+Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Ausprobieren: Fotos › Ausprobieren › Wetter testen.
+
+Bildwechsel nach Zeit, bei Tageszeit- und bei Wetterwechsel, beliebig kombinierbar. Die Tageszeit folgt dem Sonnenstand in 6 Stufen. Eigene Fotos ordnest du per Unterordner oder Dateiname zu: morgendaemmerung, sonnenaufgang (oder morgen), tag, sonnenuntergang (oder abend), abenddaemmerung, nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort.
+
+<!-- /help:photos -->
+
 <details>
 <summary>Inhalte</summary>
 

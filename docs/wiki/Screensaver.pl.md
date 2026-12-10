@@ -26,6 +26,36 @@ Gdy nikt nie dotyka ekranu, zamiast panelu pokazuje zegar, zdjęcia, ruchomą po
 | automatyzacja ma pokazać wygaszacz | `switch.<display>_screensaver` włączony (przytrzymany, bez auto-wyłączenia; zob. [Sterowanie ekranem](Screen.md)) |
 | tekst słabo widać na jasnym zdjęciu | tło za zegarem i informacjami dopasowuje się samo (*Zdjęcia › Czytelność*) |
 
+<!-- help:screensaver -->
+<a id="screensaver"></a>
+
+## Wygaszacz ekranu
+
+![Wygaszacz ekranu](../images/wiki/help/timeline.pl.svg)
+
+Po czasie bezczynności wygaszacz zastępuje dashboard zegarem, zdjęciami lub widokiem dashboardu. Dotyk przywraca dashboard.
+
+Ekran › Czas określa, kiedy uruchamia się wygaszacz i kiedy ekran się wyłącza. Encje informacyjne pokazują np. następne spotkanie, zadania do wykonania lub odczyty czujników; odtwarzacze multimediów pojawiają się tylko podczas odtwarzania.
+
+<!-- /help:screensaver -->
+
+<!-- help:photos -->
+<a id="photos"></a>
+
+## Zdjęcia
+
+![Zdjęcia](../images/wiki/help/phases.pl.svg)
+
+![Zdjęcia](../images/wiki/help/glass.pl.svg)
+
+Zdjęcia pochodzą z jednego źródła: darmowe zdjęcia pogody (HA Panel lub Pixabay), własne foldery z mediów HA albo encje obrazu i kamery.
+
+Ruchoma pogoda (źródło Pogoda) buduje obraz z czterech warstw: z tyłu zdjęcie, przed nim pogoda w głębi, potem przezroczysta szyba z kroplami, smugami lub kurzem, a na wierzchu zegar i informacje. Zdjęcie jest barwione zgodnie z pogodą. Wypróbuj: Zdjęcia › Wypróbuj › Testuj pogodę.
+
+Zmiana zdjęć według czasu, przy zmianie pory dnia i pogody, dowolnie łączone. Pora dnia podąża za słońcem w 6 etapach. Własne zdjęcia przypisujesz podfolderem lub nazwą pliku: morgendaemmerung, sonnenaufgang (lub morgen), tag, sonnenuntergang (lub abend), abenddaemmerung, nacht. Gdy brakuje etapu, używany jest ogólniejszy, potem zdjęcia bez takiego słowa.
+
+<!-- /help:photos -->
+
 <details>
 <summary>Zawartość</summary>
 

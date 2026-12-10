@@ -15,6 +15,8 @@ HA Panel affiche vos tableaux de bord Home Assistant **en natif** sur des écran
 | changer le zoom, la barre de titre, la vue d’accueil ou les balayages | [Réglages du panneau](Display-Settings.md) |
 | utiliser Vue d’ensemble, Pièces, simon42 ou Grafit | [Tableaux de bord automatiques](Automatic-Dashboards.md) |
 | vérifier si mes cartes sont prises en charge | [Cartes prises en charge](Cards.md) · [M3 Cards](M3-Cards.md) |
+| faire réguler le chauffage par l'écran | [Thermostat](Thermostat.md) |
+| utiliser la voix, le proxy Bluetooth ou la caméra | [Fonctions](Features.md) |
 | ménager la batterie d’une tablette | [Automatisme batterie](Battery-Automation.md) |
 | utiliser un Sonoff NSPanel Pro | [NSPanel Pro](NSPanel-Pro.md) |
 | tester les nouvelles versions en premier | [Canal bêta](Beta-Channel.md) |

@@ -21,6 +21,32 @@ Die meisten Einstellungen liegen in Home Assistant; das Display hat eine eigene 
 | Wischen mit zwei Fingern nach oben das Licht ausschalten soll | Automation auf das *Wischen*-Ereignis `up_2` (Beispiel unten) |
 | du eine geheime Geste willst | Einstellungsseite › *Gesten* › aufnehmen und zuweisen |
 
+<!-- help:dashboard -->
+<a id="dashboard"></a>
+
+## Dashboard
+
+![Dashboard](../images/wiki/help/style.de.svg)
+
+Dashboard und Startseite legen fest, was das Display zeigt. Theme und Modus bestimmen die Farben, wie in HA.
+
+Kartenstil Standard zeichnet wie Home Assistant. M3 zeichnet Badges und Mehr-Infos-Fenster im Material-3-Stil der M3 Cards; dafür müssen die M3 Cards in HACS installiert sein. Stellt eine Karte selbst etwas ein (detail_mode), behält sie das.
+
+<!-- /help:dashboard -->
+
+<!-- help:gestures -->
+<a id="gestures"></a>
+
+## Gesten und Tasten
+
+Gesten führst du auf dem Bildschirm aus: Tippen, lang drücken, Wischen, vom Rand, mit 1 bis 3 Fingern. Tasten sind die Tasten am Rahmen und der Schalteingang (SW).
+
+Jede Belegung startet eine Aktion: App-Funktion, Ansicht oder Dashboard öffnen, Entität öffnen oder umschalten, Skript. „Nur Ereignis an HA“ meldet die Geste an die Entität „Geste“, eine Automation entscheidet. Tasten melden ihr Ereignis immer, auch wenn sie belegt sind.
+
+Der Notfall-Neustart (5× Tippen, dann nach unten wischen) ist vorbelegt und startet die App neu, wenn sie hängt.
+
+<!-- /help:gestures -->
+
 <details>
 <summary>Bereiche der Einstellungsseite</summary>
 

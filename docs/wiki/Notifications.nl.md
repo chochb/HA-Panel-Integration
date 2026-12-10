@@ -35,6 +35,19 @@ Stuur berichten, voortgangsbalken, aftellers en kaarten naar een display, zoals 
 | je een live-activiteit wegveegt | loopt ze door als badge; tik de badge om haar weer te tonen |
 | je rust wilt | houd een melding vast › dempen (deze, alle of een tijdje) |
 
+<!-- help:live-badges -->
+<a id="live-badges"></a>
+
+## Live-badges
+
+![Live-badges](../images/wiki/help/badges.nl.svg)
+
+Live-activiteiten zoals de was of afspelen verschijnen als gloeiende balken aan de rand. Weggeveegd worden ze badges in de badgerij van de weergave.
+
+Plaatsing bepaalt waar live-badges tussen bestaande badges verschijnen: ervoor, gecentreerd of erna. Kies alle weergaven of geselecteerde weergaven. Indien ingeschakeld wordt op weergaven zonder badgerij er een aangemaakt, die verborgen is zonder live-activiteit.
+
+<!-- /help:live-badges -->
+
 <details>
 <summary>Alle <code>data</code>-velden</summary>
 

@@ -1,0 +1,37 @@
+# Thermostat
+
+The display regulates the heating itself: it measures with a sensor and switches its relay, even without Home Assistant.
+
+## Set it up
+
+1. Open **HA Panel** in the sidebar, pick the display, section **Thermostat**, and turn it on.
+2. Pick the **sensor** (Bluetooth sensor or the display's own) and the **relay** of the heating.
+3. Set the **temperatures** and the **schedule**.
+
+<!-- help:thermostat -->
+<a id="thermostat"></a>
+
+## Thermostat
+
+![Thermostat](../images/wiki/help/thermo.svg)
+
+The display regulates heating locally, even without HA, using the selected sensor and heating relay.
+
+The switching threshold prevents frequent toggling: a larger value means fewer switches but wider temperature variation. Heating switches on at most once a minute and switches off immediately.
+
+Away keeps the away temperature until cancelled. Standalone mode shows only the thermostat after one minute without HA.
+
+<!-- /help:thermostat -->
+
+<!-- help:schedule -->
+<a id="schedule"></a>
+
+## Schedule
+
+![Schedule](../images/wiki/help/day.svg)
+
+The schedule contains periods for each weekday (Comfort, Eco, Night). Outside these periods the selected default preset applies. Set preset temperatures under Temperatures.
+
+Tap a day or bar to edit. Alternatively, use a HA schedule helper with extra data “preset: comfort, eco or sleep”.
+
+<!-- /help:schedule -->

@@ -21,6 +21,32 @@ La plupart des réglages se font dans Home Assistant ; le panneau a sa propre pa
 | un balayage à deux doigts vers le haut doit éteindre la lumière | automatisation sur l’événement *Balayage* `up_2` (exemple ci-dessous) |
 | vous voulez un geste secret | page de réglages › *Gestes* › l’enregistrer et l’attribuer |
 
+<!-- help:dashboard -->
+<a id="dashboard"></a>
+
+## Tableau de bord
+
+![Tableau de bord](../images/wiki/help/style.fr.svg)
+
+Le tableau de bord et la page d'accueil définissent ce que l'écran affiche. Le thème et le mode fixent les couleurs, comme dans HA.
+
+Le style Standard dessine comme Home Assistant. M3 dessine badges et fenêtres d'infos dans le style Material 3 des M3 Cards ; les M3 Cards doivent être installées dans HACS. Si une carte règle elle-même quelque chose (detail_mode), elle le garde.
+
+<!-- /help:dashboard -->
+
+<!-- help:gestures -->
+<a id="gestures"></a>
+
+## Gestes et boutons
+
+Les gestes se font sur l'écran : toucher, appui long, balayage, depuis le bord, avec 1 à 3 doigts. Les touches sont celles du cadre et l'entrée interrupteur (SW).
+
+Chaque affectation lance une action : fonction de l'app, ouvrir une vue ou un tableau de bord, ouvrir ou basculer une entité, script. « Seulement un événement vers HA » signale le geste à l'entité « Geste », une automatisation décide. Les touches signalent toujours leur événement, même affectées.
+
+Le redémarrage d'urgence (5 touchers puis balayage vers le bas) est préréglé et redémarre l'app si elle se bloque.
+
+<!-- /help:gestures -->
+
 <details>
 <summary>Sections de la page de réglages</summary>
 

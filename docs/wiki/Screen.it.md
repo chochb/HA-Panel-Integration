@@ -27,6 +27,60 @@ Lo schermo passa da solo da **Pannello** a **Salvaschermo** a **Spento** e si ri
 | suona il campanello | pannello: automazione con `light.turn_on` |
 | la stanza è vuota | schermo spento: automazione con `light.turn_off` |
 
+<!-- help:timing -->
+<a id="timing"></a>
+
+## Tempistiche
+
+![Tempistiche](../images/wiki/help/timeline.it.svg)
+
+In inattività, il display passa attraverso queste fasi. Tocco, avvicinamento o notifiche azzerano il timer in base alle impostazioni di riattivazione.
+
+Screensaver: mostra un orologio, foto o una pagina della dashboard. Spegnimento automatico: spegne lo schermo dopo il ritardo; con uno screensaver, il ritardo parte all'avvio dello screensaver.
+
+Le automazioni possono intervenire in qualsiasi momento: spegni la luce Schermo per spegnere lo schermo o accendila per mostrare la dashboard; attiva l'interruttore Screensaver per avviare e mantenere lo screensaver.
+
+<!-- /help:timing -->
+
+<!-- help:wake -->
+<a id="wake"></a>
+
+## Riattivazione
+
+![Riattivazione](../images/wiki/help/wake.it.svg)
+
+Cosa riattiva uno schermo spento o esce dallo screensaver. Un tocco usato per riattivare lo schermo non attiva alcuna azione; gli scorrimenti funzionano subito.
+
+Avvicinamento e notifiche: Salvaschermo riattiva lo schermo scuro sul salvaschermo e lascia attivo un salvaschermo in corso. Plancia chiude anche il salvaschermo. Le notifiche importanti mostrano sempre la plancia; quelle a bassa priorità non riattivano mai il display.
+
+<!-- /help:wake -->
+
+<!-- help:brightness -->
+<a id="brightness"></a>
+
+## Luminosità
+
+![Luminosità](../images/wiki/help/lux.it.svg)
+
+La luminosità automatica segue il sensore di luminosità: minima sotto la soglia di buio, massima sopra la soglia di luce e regolazione graduale tra le due.
+
+Senza controllo automatico, la luminosità resta fissa. Regolala con la luce Schermo in Home Assistant o sul display.
+
+<!-- /help:brightness -->
+
+<!-- help:presence -->
+<a id="presence"></a>
+
+## Presenza
+
+![Presenza](../images/wiki/help/presencescreen.it.svg)
+
+Aggiunge la presenza alla sequenza (Sistema › Presenza).
+
+In assenza: niente, salvaschermo o schermo spento. Finché c'è qualcuno: «Salvaschermo» = lo schermo non si spegne, «Dashboard» = né salvaschermo né spento. Tocco e automazioni continuano a funzionare.
+
+<!-- /help:presence -->
+
 <details>
 <summary>Automazioni: entità e un esempio</summary>
 

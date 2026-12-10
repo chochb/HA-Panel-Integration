@@ -24,6 +24,21 @@ Mantiene la batería de una tableta entre **20 % y 80 %**, para que no envejezca
 | la pantalla está desconectada 10 min (Enchufe) | se enciende el enchufe (¿batería vacía?) |
 | desactivas la automatización | la carga se vuelve a activar |
 
+<!-- help:limits -->
+<a id="limits"></a>
+
+## Automatización de batería
+
+![Automatización de batería](../images/wiki/help/battery.es.svg)
+
+Para pantallas con batería en uso continuo (tabletas). La batería oscila entre dos límites en lugar de estar siempre al 100 %. Por debajo del 10 % la pantalla siempre carga.
+
+Dispositivo: HA Panel desactiva la carga en el propio dispositivo. Android solo lo permite con root (acceso total al sistema); la mayoría de tabletas no lo tienen. Enchufe: un enchufe conmutable corta la alimentación. Automático: dispositivo si es posible, si no enchufe.
+
+Encender al desconectarse: si la pantalla deja de responder (¿batería vacía?), HA enciende el enchufe tras la espera. Al desactivar la automatización, la carga vuelve a activarse.
+
+<!-- /help:limits -->
+
 <details>
 <summary>Control por el dispositivo: requisitos</summary>
 

@@ -8,6 +8,8 @@
 - [Notifications](Notifications.md)
 - [Screen control](Screen.md)
 - [Screensaver](Screensaver.md)
+- [Thermostat](Thermostat.md)
+- [Features: hardware, voice, Bluetooth](Features.md)
 - [Presence](Presence.md)
 - [Battery automation (tablets)](Battery-Automation.md)
 - [Original app and uninstall](Stargate-and-Uninstall.md)

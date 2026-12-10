@@ -27,6 +27,60 @@ Ekran sam przechodzi z **Panelu** do **Wygaszacza** i do stanu **Wyłączony**, 
 | dzwoni dzwonek | panel: automatyzacja z `light.turn_on` |
 | pokój jest pusty | ekran wyłączony: automatyzacja z `light.turn_off` |
 
+<!-- help:timing -->
+<a id="timing"></a>
+
+## Czasy
+
+![Czasy](../images/wiki/help/timeline.pl.svg)
+
+Podczas bezczynności wyświetlacz przechodzi przez te etapy. Dotyk, zbliżenie lub powiadomienia resetują licznik zgodnie z ustawieniami wybudzania.
+
+Wygaszacz: pokazuje zegar, zdjęcia lub stronę dashboardu. Automatyczne wyłączanie: następnie wyłącza ekran; przy wygaszaczu czas liczony jest od jego uruchomienia.
+
+Automatyzacje mogą ingerować w każdej chwili: wyłącz światło Ekran, aby wyłączyć ekran, lub włącz je, aby pokazać dashboard; włącz przełącznik Wygaszacz, aby uruchomić i utrzymać wygaszacz.
+
+<!-- /help:timing -->
+
+<!-- help:wake -->
+<a id="wake"></a>
+
+## Wybudzanie
+
+![Wybudzanie](../images/wiki/help/wake.pl.svg)
+
+Co wybudza ciemny ekran lub kończy wygaszacz. Dotknięcie wybudzające ekran nie wywołuje akcji; przesunięcia działają od razu.
+
+Zbliżenie i powiadomienia: Wygaszacz ekranu wybudza ciemny ekran do wygaszacza i pozostawia działający wygaszacz. Dashboard zamyka również wygaszacz. Ważne powiadomienia zawsze pokazują dashboard; powiadomienia o niskim priorytecie nigdy nie wybudzają wyświetlacza.
+
+<!-- /help:wake -->
+
+<!-- help:brightness -->
+<a id="brightness"></a>
+
+## Jasność
+
+![Jasność](../images/wiki/help/lux.pl.svg)
+
+Automatyczna jasność podąża za czujnikiem światła: minimalna jasność poniżej progu ciemności, pełna powyżej progu jasności i płynna regulacja pomiędzy nimi.
+
+Bez automatycznego sterowania jasność pozostaje stała. Zmień ją światłem Ekran w Home Assistant lub na wyświetlaczu.
+
+<!-- /help:brightness -->
+
+<!-- help:presence -->
+<a id="presence"></a>
+
+## Obecność
+
+![Obecność](../images/wiki/help/presencescreen.pl.svg)
+
+Uzupełnia przebieg czasowy o obecność (System › Obecność).
+
+Przy nieobecności: nic, wygaszacz lub ekran wył. Dopóki ktoś jest: „Wygaszacz” = ekran się nie wyłącza, „Pulpit” = ani wygaszacz, ani wyłączenie. Dotyk i automatyzacje działają dalej.
+
+<!-- /help:presence -->
+
 <details>
 <summary>Automatyzacje: encje i przykład</summary>
 

@@ -35,6 +35,19 @@ Envía mensajes, barras de progreso, cuentas atrás y tarjetas a una pantalla, c
 | deslizas una actividad en directo | sigue como insignia; toca la insignia para verla otra vez |
 | quieres tranquilidad | mantén pulsada una notificación › silenciar (esta, todas o un rato) |
 
+<!-- help:live-badges -->
+<a id="live-badges"></a>
+
+## Insignias en vivo
+
+![Insignias en vivo](../images/wiki/help/badges.es.svg)
+
+Las actividades en vivo, como la colada o la reproducción, aparecen como barras luminosas en el borde. Al deslizarlas para descartarlas, se convierten en insignias en la fila de insignias de la vista.
+
+La ubicación determina dónde aparecen las insignias en vivo entre las existentes: antes, centradas o después. Elige todas las vistas o vistas seleccionadas. Si se activa, se crea una fila de insignias en las vistas que no tienen una y se oculta cuando no hay actividad en vivo.
+
+<!-- /help:live-badges -->
+
 <details>
 <summary>Todos los campos <code>data</code></summary>
 
