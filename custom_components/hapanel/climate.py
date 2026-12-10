@@ -26,6 +26,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
 class Thermostat(HwEntity, ClimateEntity):
     """Nur mit eingeschaltetem Thermostat (Konfiguration „HA Panel“ in der Seitenleiste) und Relais am Display."""
 
+    _trace_kind = "thermostat"
     _function = "relay"
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF]

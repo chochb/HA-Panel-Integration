@@ -163,6 +163,8 @@ class SaverSwitch(ScreenEntity, SwitchEntity):
     Nur bei eingeschaltetem Bildschirmschoner; Entität optional (Seitenleiste: „auch im Gerät“).
     """
 
+    _trace_kind = "saver"
+
     _attr_icon = "mdi:monitor-shimmer"
 
     def __init__(self, hub, dev_id: str) -> None:

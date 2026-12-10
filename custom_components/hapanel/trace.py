@@ -22,6 +22,7 @@ from .const import DOMAIN
 EVENT = "hapanel_trace"
 MAX = 50
 CTX_TTL = 20.0  # s: so lange gilt ein Dienstaufruf als Auslöser der nächsten Meldung derselben Art
+STATE_CTX_TTL = 4.0  # s: so lange schreibt die Entität ihren Zustand mit dem Kontext der Meldung (HA nimmt ihn bis 5 s)
 # Art -> (Plattform, Schlüssel der Entität)
 KINDS: dict[str, tuple[str, str]] = {"screen": ("light", "screen"), "saver": ("switch", "saver"), "thermostat": ("climate", "thermostat")}
 CAUSES = ("touch", "proximity", "gesture", "key", "presence", "motion", "notification", "voice", "ha", "timer",
@@ -34,6 +35,9 @@ class Tracer:
         self.hass = hass
         self.log: dict[str, deque[dict[str, Any]]] = {}
         self._ctx: dict[tuple[str, str], tuple[float, Context]] = {}
+        # ab 3.0.0b3: Kontext der letzten Meldung je Art – die Entität schreibt ihren neuen Zustand damit, so nennt die
+        # Aktivität in HA („Was ist passiert“) das Ereignis hapanel_trace als Ursache (logbook.py beschreibt es)
+        self._state_ctx: dict[tuple[str, str], tuple[float, Context]] = {}
 
     @callback
     def note(self, dev_id: str, kind: str, context: Context | None) -> None:
@@ -61,21 +65,34 @@ class Tracer:
         platform, key = KINDS[kind]
         entity_id = er.async_get(self.hass).async_get_entity_id(platform, DOMAIN, f"{dev_id}_{key}")
         ctx = self._context(dev_id, kind) if cause == "ha" else None
+        ha_ctx = ctx
         entry: dict[str, Any] = {
             "t": float(ev.get("t") or time.time() * 1000) / 1000.0,
             "kind": kind, "state": state, "cause": cause,
             "why": str(ev.get("why") or "")[:80], "detail": str(ev.get("detail") or "")[:80],
             "entity_id": entity_id, "device_id": dev_id,
         }
-        if ctx is not None:
+        if ha_ctx is not None:
             # Benutzer bzw. Automation/Skript (parent_id); Namen löst die Seitenleiste auf, das Logbuch selbst
             if ctx.user_id:
                 entry["user_id"] = ctx.user_id
             if ctx.parent_id:
                 entry["parent_id"] = ctx.parent_id
         self.log.setdefault(dev_id, deque(maxlen=MAX)).append(entry)
+        if ctx is None:
+            # Auslöser am Display: eigener Kontext, dessen erstes Ereignis diese Meldung ist
+            ctx = Context()
+            self._state_ctx[(dev_id, kind)] = (time.monotonic(), ctx)
         self.hass.bus.async_fire(EVENT, {k: v for k, v in entry.items() if k != "t"}, context=ctx)
         return entry
+
+    def state_context(self, dev_id: str, kind: str) -> Context | None:
+        """Kontext für den Zustand, den die Entität gleich schreibt (nur kurz nach der Meldung)."""
+        hit = self._state_ctx.get((dev_id, kind))
+        if hit is None or time.monotonic() - hit[0] > STATE_CTX_TTL:
+            self._state_ctx.pop((dev_id, kind), None)
+            return None
+        return hit[1]
 
     def entries(self, dev_id: str) -> list[dict[str, Any]]:
         return list(reversed(self.log.get(dev_id) or ()))

@@ -44,14 +44,20 @@ async def test_trace_flow(hass: HomeAssistant, hass_ws_client) -> None:
     assert (await send(3, {"kind": "screen", "state": "on", "cause": "proximity", "why": "Annäherung", "t": 1765360000000}))["success"]
     await hass.async_block_till_done()
     assert events[-1].data["entity_id"] == light and events[-1].data["cause"] == "proximity"
+    # ab 3.0.0b3: der folgende Zustand trägt den Kontext der Meldung (Aktivität in HA nennt sie als Ursache)
+    await device.send_json({"id": 4, "type": "hapanel/device/state", "device_id": "tr", "screen": {**st, "on": True}})
+    while (await device.receive_json()).get("id") != 4:
+        pass
+    await hass.async_block_till_done()
+    assert hass.states.get(light).state == "on" and hass.states.get(light).context.id == events[-1].context.id
     # Auslöser HA: Kontext des Dienstaufrufs hängt an
     ctx = Context(user_id="u1")
     trace.get(hass).note("tr", "screen", ctx)
-    await send(4, {"kind": "screen", "state": "off", "cause": "ha"})
+    await send(41, {"kind": "screen", "state": "off", "cause": "ha"})
     await hass.async_block_till_done()
     assert events[-1].context.id == ctx.id
     # Unbekanntes wird verworfen
-    await send(5, {"kind": "door", "state": "on"})
+    await send(51, {"kind": "door", "state": "on"})
     await hass.async_block_till_done()
     assert len(events) == 2
     # Verlauf für die Seitenleiste, neueste zuerst
@@ -61,9 +67,9 @@ async def test_trace_flow(hass: HomeAssistant, hass_ws_client) -> None:
     assert [e["cause"] for e in res] == ["ha", "proximity"]
     assert res[1]["t"] == 1765360000.0
     # fremdes Display
-    await device.send_json({"id": 6, "type": "hapanel/device/trace", "device_id": "nope", "event": {"kind": "screen", "state": "on"}})
+    await device.send_json({"id": 61, "type": "hapanel/device/trace", "device_id": "nope", "event": {"kind": "screen", "state": "on"}})
     while True:
         msg = await device.receive_json()
-        if msg.get("id") == 6:
+        if msg.get("id") == 61:
             break
     assert not msg["success"]

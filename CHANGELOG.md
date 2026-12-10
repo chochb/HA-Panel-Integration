@@ -7,6 +7,9 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 - A newly set up display takes the update channel of the other displays (beta when more of them are on beta than on
   stable) and the wizard installs that channel's app right away. Settings of a previously uninstalled display still
   win.
+- History (HP-127): the state change of screen, screensaver and thermostat now carries the context of the display's
+  report, so the Home Assistant activity details ("What happened") name the cause (e.g. "screensaver on by timeout")
+  instead of "No reason was recorded".
 
 ## 3.0.0b2 (beta)
 

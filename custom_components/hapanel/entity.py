@@ -61,9 +61,22 @@ class DisplayEntity(Entity):
         for signal in (SIGNAL_DEVICE_UPDATE, f"{SIGNAL_DEVICE_UPDATE}_result"):
             self.async_on_remove(async_dispatcher_connect(self.hass, signal, self._on_update))
 
+    # ab 3.0.0b3: Art im Ablaufprotokoll (trace.py), deren Kontext der Zustand übernimmt (screen | saver | thermostat)
+    _trace_kind: str | None = None
+
+    @callback
+    def _trace_context(self) -> None:
+        if self._trace_kind:
+            from . import trace  # noqa: PLC0415
+
+            ctx = trace.get(self.hass).state_context(self.dev_id, self._trace_kind)
+            if ctx is not None:
+                self.async_set_context(ctx)
+
     @callback
     def _on_update(self, dev_id: str) -> None:
         if dev_id == self.dev_id:
+            self._trace_context()
             self.async_write_ha_state()
 
 
