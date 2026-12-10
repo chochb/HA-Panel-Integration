@@ -15,12 +15,13 @@ import time
 from typing import Any
 
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
+from homeassistant.helpers import area_registry as ar, entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 
 from . import thermostat
 from .const import DOMAIN
 from .devices import display_name
+from .ha_compat import display_device, entity_area_id
 
 INTERVAL = timedelta(minutes=2)
 GRACE = 15 * 60  # s ohne Bluetooth-Messwert, bevor gemeldet wird
@@ -31,16 +32,11 @@ ISSUES = ("ble_missing", "sensor_area")
 
 def _area_of_entity(hass: HomeAssistant, entity_id: str) -> str | None:
     ent = er.async_get(hass).async_get(entity_id)
-    if ent is None:
-        return None
-    if ent.area_id:
-        return ent.area_id
-    device = dr.async_get(hass).async_get(ent.device_id) if ent.device_id else None
-    return device.area_id if device else None
+    return entity_area_id(hass, ent)
 
 
 def _area_of_display(hass: HomeAssistant, dev_id: str) -> str | None:
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    device = display_device(hass, dev_id)
     return device.area_id if device else None
 
 

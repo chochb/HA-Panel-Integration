@@ -109,7 +109,7 @@ async def test_presence_resolve_target(hass):
                                    original_device_class="door")
     # eigener Bereich schlägt Gerätebereich
     mov = reg.async_get_or_create("binary_sensor", "demo", "mov", suggested_object_id="hall_motion", device_id=dev.id,
-                                  original_device_class="motion")
+                                  original_device_class="motion", original_name="Hall motion")
     reg.async_update_entity(mov.entity_id, area_id=hall.id)
     assert presence.resolve(hass, {"area_id": [kitchen.id]}) == [occ.entity_id]
     assert sorted(presence.resolve(hass, {"device_id": [dev.id]})) == sorted([occ.entity_id, mov.entity_id])
@@ -129,3 +129,11 @@ async def test_presence_resolve_target(hass):
     pe = reg.async_get_or_create("person", "demo", "c", suggested_object_id="c")
     reg.async_update_entity(pe.entity_id, area_id=kitchen.id)
     assert presence.resolve(hass, {"area_id": [kitchen.id]}) == [occ.entity_id, pe.entity_id]
+    # HA 2026.9+: Kind-Gerät ohne eigenen Bereich erbt den Bereich des Elterngeräts
+    dreg = dr.async_get(hass)
+    if hasattr(dreg, "async_get_or_create_child"):
+        child = dreg.async_get_or_create_child(config_entry_id=entry.entry_id, identifiers={("demo", "fp2_zone")},
+                                               parent_device_id=dev.id)
+        zone = reg.async_get_or_create("binary_sensor", "demo", "zone", suggested_object_id="fp2_zone",
+                                       device_id=child.id, original_device_class="occupancy")
+        assert zone.entity_id in presence.resolve(hass, {"area_id": [kitchen.id]})

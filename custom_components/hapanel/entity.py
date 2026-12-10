@@ -17,6 +17,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN, SIGNAL_DEVICE_UPDATE, SIGNAL_NEW_DEVICE, SIGNAL_PROVIDERS, device_label, model_name
 from .devices import DeviceHub, get_hub
+from .ha_compat import display_device
 
 
 class DisplayEntity(Entity):
@@ -46,7 +47,7 @@ class DisplayEntity(Entity):
         }
         # Name nur beim ersten Anlegen setzen (ab 0.38.0): vorhandene Gerätenamen (früher vom ShellyElevate-Gerät
         # abgeleitet, „<Name> HA Panel“) bleiben so erhalten.
-        if dr.async_get(hub.hass).async_get_device(identifiers={(DOMAIN, dev_id)}) is None:
+        if display_device(hub.hass, dev_id) is None:
             info["name"] = device_label((dev.get("name") or dev_id).split(" · ")[0])
         # MAC des Displays (ab App 0.95)
         mac = ((dev.get("network") or {}).get("mac") or "").strip()
@@ -225,7 +226,7 @@ async def async_setup_display_platform(
         if not domain or not isinstance((hub.devices.get(dev_id) or {}).get("hardware"), dict):
             return
         reg = er.async_get(hass)
-        device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+        device = display_device(hass, dev_id)
         if device is None:
             return
         for e in er.async_entries_for_device(reg, device.id, include_disabled_entities=True):

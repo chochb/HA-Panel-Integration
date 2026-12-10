@@ -14,9 +14,10 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
+from .ha_compat import display_device
 
 PANEL_ONLY = (
     "adb", "restart_app", "reboot", "auto_brightness", "wake_on_touch", "screen_saver_delay",
@@ -59,7 +60,7 @@ def panel_only(hub: Any, dev_id: str, unique_id: str | None) -> bool:
 @callback
 def entities(hass: HomeAssistant, dev_id: str) -> dict[str, str]:
     """{Schlüssel: entity_id} der Entitäten dieses Displays (Relais/Eingänge mit Nummer: relay_1 …)."""
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    device = display_device(hass, dev_id)
     if device is None:
         return {}
     out: dict[str, str] = {}

@@ -16,6 +16,7 @@ from typing import Any, Callable
 from homeassistant.const import EVENT_STATE_CHANGED
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers.event import async_call_later
+from .ha_compat import device_area_id
 
 ABSENT = ("none", "saver", "off")
 PRESENT = ("none", "saver", "on")
@@ -132,7 +133,7 @@ def _expand(hass: HomeAssistant, target: dict[str, Any]) -> list[str]:
             ids.append(e.entity_id)
             continue
         dev = dreg.async_get(e.device_id) if e.device_id else None
-        area = e.area_id or (dev.area_id if dev else None)
+        area = e.area_id or device_area_id(hass, dev)
         if (e.device_id and e.device_id in devs) or (area and area in areas):
             ids.append(e.entity_id)
     return list(dict.fromkeys(ids))

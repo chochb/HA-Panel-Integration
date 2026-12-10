@@ -23,6 +23,7 @@ from typing import Any
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.event import async_track_state_change_event
+from .ha_compat import device_area_id, device_entry_ids
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -118,7 +119,7 @@ def sensor_source(hass: HomeAssistant, entity_id: str) -> tuple[str, str]:
         if kind == dr.CONNECTION_BLUETOOTH:
             mac = value
     if not mac:
-        for entry_id in (device.config_entries if device else set()):
+        for entry_id in device_entry_ids(device):
             entry = hass.config_entries.async_get_entry(entry_id)
             if entry and entry.domain == ent.platform:
                 mac = str(entry.data.get("address") or entry.unique_id or "")
@@ -145,7 +146,7 @@ def candidates(hass: HomeAssistant) -> list[dict[str, str]]:
         if mac:
             name = st.attributes.get("friendly_name") if st else None
             device = devs.async_get(ent.device_id) if ent.device_id else None
-            area_id = ent.area_id or (device.area_id if device else None)
+            area_id = ent.area_id or device_area_id(hass, device)
             area = areas.async_get_area(area_id) if area_id else None
             # ab 0.46.1: Bereich, Gerät, Messwert für die Suche in der Seitenleiste (wie die Auswahl in HA)
             out.append({"entity_id": ent.entity_id, "name": str(name or ent.entity_id), "mac": mac, "kind": kind,

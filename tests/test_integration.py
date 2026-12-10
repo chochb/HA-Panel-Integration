@@ -11,6 +11,23 @@ from homeassistant.setup import async_setup_component  # noqa: E402
 DOMAIN = "hapanel"
 
 
+async def _after_progress(hass, res):
+    """Fortschrittsschritt abschließen; ab HA 2026.12 kommt bei fertiger Aufgabe gleich der nächste Schritt."""
+    from homeassistant.data_entry_flow import FlowResultType
+
+    if res["type"] in (FlowResultType.SHOW_PROGRESS, FlowResultType.SHOW_PROGRESS_DONE):
+        await hass.async_block_till_done()
+        res = await hass.config_entries.options.async_configure(res["flow_id"])
+    return res
+
+
+def display_device(hass, dev_id):
+    """Geräteeintrag eines Displays (ohne das ab HA 2026.8 veraltete async_get_device)."""
+    from custom_components.hapanel.ha_compat import display_device as _get
+
+    return _get(hass, dev_id)
+
+
 @pytest.fixture(autouse=True)
 def _auto_custom(enable_custom_integrations):
     """Die Testumgebung bringt ein eigenes custom_components-Paket mit; unseres anhängen."""
@@ -481,12 +498,12 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
     # App-Version im Geräteregister; nach Update und neuer Anmeldung nachgezogen (0.22.1)
     from homeassistant.helpers import device_registry as dr
 
-    assert dr.async_get(hass).async_get_device(identifiers={("hapanel", "az")}).sw_version == "1.07"
+    assert display_device(hass, "az").sw_version == "1.07"
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07b"})
     assert (await device2.receive_json())["success"]
     await hass.async_block_till_done()
-    assert dr.async_get(hass).async_get_device(identifiers={("hapanel", "az")}).sw_version == "1.07b"
+    assert display_device(hass, "az").sw_version == "1.07b"
     await device2.send_json({"id": 2, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07",
                              "network": {"ip": "192.0.2.120"}})
     assert (await device2.receive_json())["success"]
@@ -1100,13 +1117,9 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
     res = await hass.config_entries.options.async_configure(res["flow_id"], {})
     assert res["step_id"] == "adb" and res["errors"] == {"base": "unreachable"}
     open_["v"] = True
-    res = await hass.config_entries.options.async_configure(res["flow_id"], {})
-    await hass.async_block_till_done()
-    res = await hass.config_entries.options.async_configure(res["flow_id"])
+    res = await _after_progress(hass, await hass.config_entries.options.async_configure(res["flow_id"], {}))
     assert res["step_id"] == "dashboard" and res["data_schema"]({})["dashboard"] == "db-kueche"
-    res = await hass.config_entries.options.async_configure(res["flow_id"], {"dashboard": "db-kueche"})
-    await hass.async_block_till_done()
-    res = await hass.config_entries.options.async_configure(res["flow_id"])
+    res = await _after_progress(hass, await hass.config_entries.options.async_configure(res["flow_id"], {"dashboard": "db-kueche"}))
     assert res["type"] == "create_entry"
     assert calls["apk"][-1] == "192.0.2.130"
 
@@ -1247,7 +1260,7 @@ async def test_mac_learn_and_keep(hass: HomeAssistant, monkeypatch) -> None:
     await hass.async_block_till_done()
     assert not hub._has_mac("xl")
     assert await hub.async_learn_mac("xl", via_adb=True) == "02:00:00:9c:f9:43"
-    device = dr.async_get(hass).async_get_device(identifiers={("hapanel", "xl")})
+    device = display_device(hass, "xl")
     assert (dr.CONNECTION_NETWORK_MAC, "02:00:00:9c:f9:43") in device.connections
     # erneute Anmeldung ohne MAC: gespeicherte bleibt
     await hub.async_connected({"device_id": "xl", "network": {"ip": "192.0.2.110"}}, lambda p: None)
@@ -1389,7 +1402,7 @@ async def test_notifications(hass: HomeAssistant, hass_ws_client) -> None:
     # ab 2.4.7 (HP-129): hapanel.notify mit Gerät als Ziel, Karte wird durchgereicht
     from homeassistant.helpers import device_registry as dr
 
-    dev = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, "az")})
+    dev = display_device(hass, "az")
     card = {"type": "tile", "entity": "light.x"}
     await hass.services.async_call(DOMAIN, "notify", {"device_id": [dev.id], "title": "Licht", "message": "an",
                                                       "data": {"tag": "lx", "card": card, "popup": True}}, blocking=True)
@@ -2089,7 +2102,7 @@ async def test_reonboard_after_forget(hass: HomeAssistant, hass_ws_client) -> No
     # „Gerät löschen“ in HA: Integration vergisst das Display, HA entfernt Gerät und Entitäten
     await switchover.async_forget(hass, "ro", remove_device=False)
     dreg = dr.async_get(hass)
-    dev = dreg.async_get_device(identifiers={("hapanel", "ro")})
+    dev = display_device(hass, "ro")
     if dev is not None:
         dreg.async_remove_device(dev.id)
     await hass.async_block_till_done()

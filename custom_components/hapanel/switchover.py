@@ -24,6 +24,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from . import installer, migrate
 from .const import DOMAIN, is_shelly
+from .ha_compat import display_device
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -125,7 +126,7 @@ async def _shelly_entry(hass: HomeAssistant, dev: dict[str, Any], enable: bool) 
 
 
 def _panel_device(hass: HomeAssistant, dev_id: str) -> dr.DeviceEntry | None:
-    return dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    return display_device(hass, dev_id)
 
 
 def _issue(hass: HomeAssistant, dev_id: str, title: str) -> None:
