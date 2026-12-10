@@ -251,6 +251,18 @@ async def async_install(hass: HomeAssistant, host: str, dashboard: str | None, u
 
     title = title or host
     adb = await async_channel(hass, host, title or "?")
+    if not update_only and apk_name == APK_NAME and info_name == INFO_NAME:
+        # ab 3.0.0b3: Ersteinrichtung im Kanal der übrigen Displays (Beta, wenn neuer als stabil bereitgestellt)
+        from . import dist  # noqa: PLC0415
+
+        hub_ = get_hub(hass)
+        known = next((k for k, d in hub_.devices.items() if (d.get("network") or {}).get("ip") == host), None)
+        want = (hub_.devices.get(known) or {}).get("update_channel") if known else dist.default_channel(hub_.devices)
+        if want == "beta":
+            stable_info = await async_apk_info(hass, INFO_NAME)
+            beta_info = await async_apk_info(hass, dist.channel_names("beta")[1])
+            if dist.pick(stable_info, beta_info, "beta")[1] == "beta":
+                apk_name, info_name = dist.channel_names("beta")
     path = apk_path(hass, apk_name)
     apk = await hass.async_add_executor_job(lambda: path.read_bytes() if path.is_file() else None)
     if not apk:

@@ -355,6 +355,11 @@ class DeviceHub:
                     entry = {**saved, **entry}
                     _LOGGER.info("Einstellungen von %s übernommen (%s)", saved.get("name") or "Display", k)
                     break
+        if is_new and "update_channel" not in entry:
+            # ab 3.0.0b3: neues Display übernimmt den Update-Kanal der übrigen (gespeicherte Einstellungen gehen vor)
+            from .dist import default_channel  # noqa: PLC0415
+
+            entry["update_channel"] = default_channel(self.devices)
         if dev_id in self.setup_targets:
             entry["target"] = self.setup_targets.pop(dev_id)
         # Soll-Dashboard liegt in der Integration; beim ersten Kontakt übernimmt sie das der App

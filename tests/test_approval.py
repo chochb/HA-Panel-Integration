@@ -112,6 +112,8 @@ async def test_new_display_approve(hass: HomeAssistant, hass_ws_client, monkeypa
     assert "Key and access" in step["description_placeholders"]["result"]
     done = await hass.config_entries.flow.async_configure(fid, {"again": False})
     assert done["type"] == "abort" and done["reason"] == "display_ready"
+    # ab 3.0.0b3: einziges Display ohne andere → Kanal stabil gesetzt
+    assert hub.devices["new1"]["update_channel"] == "stable"
     # kein eigener Eintrag je Display: nur der Hub
     assert [e.unique_id for e in hass.config_entries.async_entries(DOMAIN)] == ["hub"]
 
@@ -246,3 +248,13 @@ def test_profile_kinds() -> None:
         "proximity": True, "saver": True, "thermostat": False}
     assert profile.kind(hub("NSPanelProGen2"), "d") == "nspanel"
     assert profile.options(hub("SM-T510", {"battery": "hapanel"}), "d") == {"saver": True, "battery": True}
+
+
+def test_default_channel() -> None:
+    """Neues Display übernimmt den Update-Kanal der Mehrheit der übrigen (ohne Auswahl = stabil)."""
+    from custom_components.hapanel.dist import default_channel
+
+    assert default_channel({}) == "stable"
+    assert default_channel({"a": {"update_channel": "beta"}, "b": {"update_channel": "beta"}, "c": {}}) == "beta"
+    assert default_channel({"a": {"update_channel": "beta"}, "b": {}}) == "stable"
+    assert default_channel({"a": {"update_channel": "beta"}, "new": {}}, exclude="new") == "beta"

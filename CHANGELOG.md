@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0b3 (beta)
+
+- A newly set up display takes the update channel of the other displays (beta when more of them are on beta than on
+  stable) and the wizard installs that channel's app right away. Settings of a previously uninstalled display still
+  win.
+
 ## 3.0.0b2 (beta)
 
 - Setup wizard (HP-122): new displays appear in Home Assistant under Settings › Devices & services as "Discovered"

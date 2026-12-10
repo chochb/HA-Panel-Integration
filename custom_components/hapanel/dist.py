@@ -115,6 +115,13 @@ def channel_names(channel: str | None) -> tuple[str, str]:
     return installer.APK_NAME, installer.INFO_NAME
 
 
+def default_channel(devices: dict[str, dict[str, Any]], exclude: str | None = None) -> str:
+    """Update-Kanal für ein neues Display (ab 3.0.0b3): der der übrigen Displays – Beta, wenn mehr Displays auf Beta
+    als auf stabil stehen (ohne Auswahl gilt stabil), sonst stabil."""
+    chans = [d.get("update_channel") or "stable" for k, d in devices.items() if k != exclude]
+    return "beta" if chans.count("beta") > len(chans) - chans.count("beta") else "stable"
+
+
 def pick(stable: dict[str, Any] | None, beta: dict[str, Any] | None, channel: str | None) -> tuple[dict[str, Any] | None, str]:
     """Bereitgestellte Version für den Kanal: Beta nur, wenn neuer als stabil. Ergebnis (info, kanal der Dateien)."""
     if channel == "beta" and beta and int(beta.get("version_code") or 0) > int((stable or {}).get("version_code") or 0):
