@@ -1,11 +1,60 @@
 # Screen control
 
-*Since app 2.28 / integration 0.59.0.* The display has three states:
+*Since app 2.28 / integration 0.59.0.*
 
-**Off** < **Screensaver** < **Dashboard**
+## What it does
 
-The app keeps the state and its timers itself, so it also works without HA. HA sends commands and settings,
-and the app reports every change back.
+The display switches between three states on its own: **Dashboard**, **Screensaver** and **Off**. The app keeps
+the timers itself, so this also works when Home Assistant is not reachable. Home Assistant can switch the state
+at any time and sees every change (including *why* it happened in the logbook and in *Activity › What happened*).
+
+![Screen states](../images/wiki/screen-states.svg)
+
+## When do I need what?
+
+| You want … | Set this (sidebar › **HA Panel** › display › *Screen*) |
+|---|---|
+| a clock/photo frame when nobody uses the display | *Screensaver* on, *Time until screensaver* e.g. 30 s |
+| the display dark at night or in an empty room | *Turn off automatically* on, *Time until off* e.g. 10 min |
+| the display to light up when you walk past | *Proximity* → *Screensaver* or *Dashboard* |
+| it to wake for the doorbell or an alarm | send a notification with `importance: high`, or call `light.turn_on` |
+| HA (presence, time of day) to decide | automations with `light.<…>_screen` and `switch.<…>_screensaver` (see examples) |
+
+## How to set it up
+
+1. Open **HA Panel** in the sidebar and choose the display tab.
+2. Section *Screen*: switch on the card *Screensaver* and pick its time.
+3. Optional: *Turn off automatically* and *Time until off*.
+4. Choose what *Touch*, *Proximity* and *Notification* do.
+5. Watch the result in the card *History* (section *System*): each change shows what caused it.
+
+## Examples: if … then …
+
+| If … | then … | How |
+|---|---|---|
+| nobody touches the display for 30 s | screensaver with clock and photos | *Time until screensaver* 30 s |
+| the screensaver runs for 10 min | the display turns off | *Turn off automatically*, *Time until off* 10 min |
+| someone enters the bathroom | screensaver stays on (no turning off) | automation: `switch.turn_on` on the screensaver switch |
+| the bathroom is empty | display off | automation: `light.turn_off` on the screen light |
+| the doorbell rings | dashboard with the camera | automation: `light.turn_on`, then navigate or show a pop-up |
+| everybody leaves the house | all displays off | automation: `light.turn_off` on all screen lights |
+
+```yaml
+# Bathroom: screensaver while someone is there, off when the room is empty
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.bathroom_occupancy
+actions:
+  - if: "{{ trigger.to_state.state == 'on' }}"
+    then:
+      - action: switch.turn_on
+        target: { entity_id: switch.bathroom_shelly_wall_display_x2i_screensaver }
+    else:
+      - action: light.turn_off
+        target: { entity_id: light.bathroom_shelly_wall_display_x2i_screen }
+```
+
+# Details
 
 ## Rules
 
@@ -33,25 +82,6 @@ switch off or the light off. A screensaver started by the local timer does not h
 
 Attributes: `bildschirmschoner` (light: screensaver visible), `gehalten` (switch: held), `ausloeser` (both:
 what caused the last change: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
-
-### Examples
-
-```yaml
-# Bathroom: screensaver while someone is there, off when the room is empty
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.bathroom_occupancy
-actions:
-  - if: "{{ trigger.to_state.state == 'on' }}"
-    then:
-      - action: switch.turn_on
-        target: { entity_id: switch.bathroom_shelly_wall_display_x2i_screensaver }
-    else:
-      - action: light.turn_off
-        target: { entity_id: light.bathroom_shelly_wall_display_x2i_screen }
-```
-
-Doorbell → `light.turn_on` (dashboard). Away → `light.turn_off`.
 
 ## Settings (sidebar › *Screen*)
 

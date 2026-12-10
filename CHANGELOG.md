@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0b4 (beta)
+
+- Wiki (HP-131): book button in the title bar of the HA Panel page opens the wiki directly (same symbol as the card
+  help). Wiki pictures ship with the integration, so they show in Home Assistant without internet access.
+- Wiki page *Screen control* reworked as a template for the other pages: what it does, a state diagram, "when do I
+  need what", setup steps and "if … then …" examples, with the reference tables below.
+
 ## 3.0.0b3 (beta)
 
 - A newly set up display takes the update channel of the other displays (beta when more of them are on beta than on

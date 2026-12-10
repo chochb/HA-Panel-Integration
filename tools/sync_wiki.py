@@ -13,4 +13,13 @@ for old in DST.glob("*.md"):
         old.unlink()
 for f in SRC.glob("*.md"):
     shutil.copyfile(f, DST / f.name)
-print(f"{len(list(DST.glob('*.md')))} pages")
+# Bilder der Wiki-Seiten (docs/images/wiki) mitliefern: in HA ohne Internet und schon vor dem Merge sichtbar
+IMG_SRC = ROOT / "docs" / "images" / "wiki"
+IMG_DST = DST / "images"
+IMG_DST.mkdir(exist_ok=True)
+for old in IMG_DST.iterdir():
+    if not (IMG_SRC / old.name).exists():
+        old.unlink()
+for f in IMG_SRC.glob("*"):
+    shutil.copyfile(f, IMG_DST / f.name)
+print(f"{len(list(DST.glob('*.md')))} pages, {len(list(IMG_DST.iterdir()))} images")

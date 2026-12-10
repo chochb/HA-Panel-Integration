@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Screen states: dashboard, screensaver, off">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6b7a"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e88e5"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="250" rx="16" fill="#f4f6f9"/>
+  <!-- states -->
+  <g font-size="16" font-weight="600" text-anchor="middle">
+    <rect x="30" y="95" width="170" height="64" rx="14" fill="#ffffff" stroke="#1e88e5" stroke-width="2.5"/>
+    <text x="115" y="124" fill="#0d47a1">Dashboard</text>
+    <text x="115" y="145" font-size="12" font-weight="400" fill="#5f6b7a">full brightness</text>
+    <rect x="275" y="95" width="170" height="64" rx="14" fill="#ffffff" stroke="#8e24aa" stroke-width="2.5"/>
+    <text x="360" y="124" fill="#4a148c">Screensaver</text>
+    <text x="360" y="145" font-size="12" font-weight="400" fill="#5f6b7a">clock, photos, weather</text>
+    <rect x="520" y="95" width="170" height="64" rx="14" fill="#263238" stroke="#263238" stroke-width="2.5"/>
+    <text x="605" y="124" fill="#ffffff">Off</text>
+    <text x="605" y="145" font-size="12" font-weight="400" fill="#b0bec5">backlight off</text>
+  </g>
+  <!-- going down: timers -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <path d="M200 112 L273 112" stroke="#5f6b7a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="237" y="60">no touch for</text>
+    <text x="237" y="76" font-weight="600">Time until</text>
+    <text x="237" y="91" font-weight="600">screensaver</text>
+    <path d="M445 112 L518 112" stroke="#5f6b7a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="482" y="60">no touch for</text>
+    <text x="482" y="76" font-weight="600">Time until off</text>
+    <text x="482" y="91">(Turn off automatically)</text>
+  </g>
+  <!-- going up: touch / proximity -->
+  <g font-size="12" fill="#1e88e5" text-anchor="middle">
+    <path d="M275 146 L202 146" stroke="#1e88e5" stroke-width="2" fill="none" marker-end="url(#b)"/>
+    <path d="M605 160 C605 225, 115 225, 115 162" stroke="#1e88e5" stroke-width="2" fill="none" marker-end="url(#b)"/>
+    <text x="360" y="205" font-weight="600">Touch (Wake on touch)</text>
+    <text x="360" y="222">Proximity / notification: to screensaver or dashboard, as chosen</text>
+    <text x="237" y="175">touch</text>
+  </g>
+</svg>

@@ -925,6 +925,13 @@ class HaPanelPanel extends HTMLElement {
     return a;
   }
 
+  // ab 3.0.0b4: Wiki direkt aus der Titelleiste (gleiches Buch-Symbol wie die Hilfe an den Karten)
+  _wikiBtn() {
+    const a = this._el("button", { class: "help", title: this._t("Wiki"), "aria-label": this._t("Wiki"), onclick: () => this._openWiki("Home") });
+    if (customElements.get("ha-icon")) { const i = document.createElement("ha-icon"); i.icon = "mdi:book-open-page-variant-outline"; a.append(i); } else a.append("📖");
+    return a;
+  }
+
   // ab 2.2.3 (#22): short label = area; if several displays share the area, the device name (as set in HA) instead
   _dname(d) {
     if (!d) return "";
@@ -953,7 +960,7 @@ class HaPanelPanel extends HTMLElement {
         class: `tab${d.id === this._sel ? " on" : ""}`, title: this._t("{0} – ziehen zum Umsortieren", d.name), "data-id": d.id,
         onpointerdown: (ev) => this._dragStart(ev),
         onclick: () => { if (this._dragged) return; this._sel = d.id; this._resetDraft(); this._msg = ""; this._render(); },
-      }, this._dname(d), d.online ? null : this._el("span", { class: "off" }, this._t("· getrennt"))))), this._languageControl(), this._help())));
+      }, this._dname(d), d.online ? null : this._el("span", { class: "off" }, this._t("· getrennt"))))), this._languageControl(), this._wikiBtn(), this._help())));
     const ui = this._uiOpt();
     const w = this._el("div", { class: `wrap${ui.help ? "" : " nohelp"}${ui.ents ? " ents" : ""}` });
     r.append(w);
@@ -1152,7 +1159,9 @@ class HaPanelPanel extends HTMLElement {
       if (m.index > last) out.push(text.slice(last, m.index));
       if (m[3] !== undefined && m[1]) {
         let src = m[3];
-        if (src.startsWith("../")) src = WIKI_RAW + src.slice(3);
+        // ab 3.0.0b4: Wiki-Bilder liegen in der Integration (frontend/wiki/images), andere Doku-Bilder auf GitHub
+        if (src.startsWith("../images/wiki/")) src = WIKI_URL + "images/" + src.slice(15);
+        else if (src.startsWith("../")) src = WIKI_RAW + src.slice(3);
         out.push(this._el("img", { src, alt: m[2], style: "max-width:100%" }));
       } else if (m[3] !== undefined) {
         const href = m[3];
