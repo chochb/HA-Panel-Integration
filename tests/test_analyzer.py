@@ -569,3 +569,15 @@ def test_view_at_root_one_finding():
     txt = json.dumps(res, ensure_ascii=False)
     assert "Keine Ansichten" in txt and "kennt das Display nicht" not in txt
     assert res["summary"]["findings"] == 1
+
+
+def test_haptic_options_are_known():
+    """2.4.7b9: Haptik-/Vibrationsoptionen gelten bei allen Karten als bekannt (Display ohne Vibrationsmotor)."""
+    cfg = {"views": [{"title": "H", "cards": [
+        {"type": "tile", "entity": "light.a", "haptics": True, "hold_haptic": "heavy", "vibrate": 1,
+         "tap_action": {"action": "toggle", "haptic": "success"}, "foo_unknown": 1},
+    ]}]}
+    f = _by_where(analyze_de(cfg, "db-h"))
+    where = " ".join(f)
+    assert "haptic" not in where and "vibrat" not in where
+    assert f["views[0].cards[0].foo_unknown"]["level"] == "unsupported"

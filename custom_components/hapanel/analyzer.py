@@ -37,6 +37,9 @@ PARTIAL = "partial"
 UNSUPPORTED = "unsupported"
 
 _STYLE_KEYS = ("card_mod", "styles")
+# 2.4.7b9: haptic/vibration options (haptics, haptic, hold_haptic, vibrate …) – displays have no vibration motor,
+# so these options are known and simply have no effect on any card (no finding)
+_HAPTIC_RE = re.compile(r"haptic|vibrat", re.IGNORECASE)
 
 _RANK = {OK: 0, SUPERFLUOUS: 1, PARTIAL: 2, UNSUPPORTED: 3}
 
@@ -206,6 +209,8 @@ class Analyzer:
         good: list[str] = []
         for key in obj:
             if key == "hp":   # ab 1.4.0b9: Zusatzdaten der Integration für automatische Dashboards, keine Benutzeroption
+                continue
+            if isinstance(key, str) and _HAPTIC_RE.search(key):   # Haptik: Display ohne Vibrationsmotor, ohne Wirkung
                 continue
             if key in keys or (self.style is not None and key in _STYLE_KEYS and key in partial):
                 # mit Stil-Standard prüft _style die Stile selbst; der allgemeine „teilweise“-Text entfällt
