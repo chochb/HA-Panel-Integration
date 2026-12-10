@@ -1,0 +1,84 @@
+# Impostazioni del display, zoom e gesti
+
+La maggior parte delle impostazioni sta in Home Assistant; il display ha una propria pagina di impostazioni per ciò che vuoi cambiare direttamente a parete.
+
+## Configurazione
+
+1. Sul display scorri a destra dalla prima vista, o tocca la **scheda ingranaggio** nella barra del titolo.
+2. Scegli una sezione: *Schermo*, *Aspetto*, *Termostato*, *Notifiche*, *Gesti* o *Sistema*.
+3. Le modifiche vanno subito a Home Assistant (o al prossimo accesso, se offline).
+
+> [!TIP]
+> La pagina delle impostazioni funziona senza Home Assistant e prima della configurazione, es. per inserire l’indirizzo di HA.
+
+## Casi tipici
+
+| Se … | allora … |
+|---|---|
+| il testo è troppo piccolo o grande | **Zoom** a passi del 5 % (barra laterale *Plancia* › *Visualizzazione*, o sul display) |
+| non vuoi la barra delle schede | disattiva la **Barra del titolo**; scorri per cambiare vista |
+| il display deve tornare a una vista | **Vista iniziale**: ci torna dopo 10 s di schermo spento |
+| scorrere con due dita in su deve spegnere la luce | automazione sull’evento *Scorrimento* `up_2` (esempio sotto) |
+| vuoi un gesto segreto | pagina impostazioni › *Gesti* › registralo e assegnalo |
+
+<details>
+<summary>Sezioni della pagina impostazioni</summary>
+
+| Sezione | Contenuto |
+|---|---|
+| Schermo | luminosità, luminosità automatica, spegnimento automatico, tempo fino allo spegnimento, avvicinamento, risveglio al tocco, suono al tocco |
+| Aspetto | modalità chiara/scura, tema, zoom, barra del titolo |
+| Termostato | preimpostazioni, programma, sensore, modalità autonoma senza HA |
+| Notifiche | notifiche aperte, silenzioso, suono, posizione, direzioni di scorrimento, barra luminosa, badge live |
+| Gesti | registrare e assegnare gesti |
+| Sistema | connessione e indirizzo HA, aggiornamento, riavvia app, svuota cache, ripristina zoom/tema, adb, log |
+
+Le voci poco usate stanno in sottopagine con freccia indietro.
+
+</details>
+
+<details>
+<summary>Zoom</summary>
+
+Lo zoom è un fattore della densità di sistema Android a **passi del 5 %** (100 % = sistema). X2 e X2i arrivano a 170 %
+(circa un layout CSS largo 240 px). Si imposta con l’entità di selezione *Zoom*, la barra laterale (*Plancia* ›
+*Visualizzazione*) o la pagina impostazioni. Lo zoom cambia il numero di colonne delle viste a sezioni come una finestra
+del browser più stretta.
+
+</details>
+
+<details>
+<summary>Scorrere tra le viste</summary>
+
+La pagina segue il dito; le viste vicine vengono preparate in background. Rilascia dopo il 18 % della larghezza (o con un
+gesto rapido) per cambiare vista. Una tacca in alto mostra icona e titolo della vista di destinazione; l’icona prende il
+colore principale quando il rilascio cambierà vista.
+
+</details>
+
+<details>
+<summary>Eventi dei gesti e un esempio</summary>
+
+| Entità evento | Tipi di evento |
+|---|---|
+| *Scorrimento* | `from_left`, `from_right`, `from_top`, `from_bottom` (un dito dal bordo), `left_2` … `down_3` (2–3 dita) |
+| *Tocco* | `double_1`, `triple_1`, `long_1`, `tap_2` … `long_3` (2–3 dita) |
+| *Gesto* | i tuoi gesti registrati, per nome |
+| *Pulsante n*, *Tasto di accensione*, *Ingresso n pressione* | `short`, `double`, `triple`, `long` |
+
+I tuoi gesti possono anche avviare funzioni di sistema: riavvia app, apri impostazioni, vista iniziale, riconnetti.
+Predefinito: **tocca 5 volte poi scorri in giù = riavvia app**.
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: event.kitchen_shelly_wall_display_x2_swipe
+    attribute: event_type
+    to: up_2
+actions:
+  - action: light.turn_off
+    target:
+      area_id: kitchen
+```
+
+</details>

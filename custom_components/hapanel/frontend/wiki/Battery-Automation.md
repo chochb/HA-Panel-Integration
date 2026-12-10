@@ -1,37 +1,50 @@
-# Battery automation (Android tablets)
+# Battery automation (tablets)
 
-*Since app 2.47 / integration 2.4.0.* Tablets that run around the clock on the charger age their battery
-fast. The battery automation keeps the battery between two limits: **charging on at ≤ 20 %, off at ≥ 80 %**
-(both adjustable). The card appears for every display that reports a battery (Shelly displays have none).
+Keeps a tablet battery between **20 % and 80 %**, so it does not age from charging around the clock.
 
-Settings: sidebar *HA Panel* › display › *Functions* › **Battery automation** (switch on in the card header).
+![Battery range](../images/wiki/battery-range.svg)
 
-## Control charging via
+## Set it up
+
+1. Open **HA Panel** in the sidebar, pick the tablet, section **Features › Battery automation**, and switch it on.
+2. Adjust the limits if you like (charging on at ≤ 20 %, off at ≥ 80 %).
+3. Choose **Control charging via**: *Automatic*, *Device* or *Power plug*.
+4. With *Power plug*: pick the plug the power supply is plugged into.
+
+> [!NOTE]
+> The card appears only for displays that report a battery. Shelly displays have none.
+
+## Typical setups
+
+| If … | then … |
+|---|---|
+| the tablet is rooted | *Device*: HA Panel stops Android's charging itself, no extra hardware |
+| it is not rooted | *Power plug*: HA switches a smart plug |
+| the battery drops below 10 % (Device) | the app turns charging on, even without Home Assistant |
+| the display is disconnected for 10 min (Power plug) | the power plug is turned on (battery empty?) |
+| you turn the automation off | charging is turned back on |
+
+<details>
+<summary>Device control: requirements</summary>
+
+Android has **no public API** to stop charging. HA Panel uses a kernel charging switch under
+`/sys/class/power_supply` (e.g. `battery/charging_enabled`, `battery/input_suspend`, `battery/store_mode`), like
+*Advanced Charging Controller*. Writing it needs **root** on almost all devices (asked via `su`). Without root the card
+shows *no (no root)*: use a power plug or the maker's own charge limit (e.g. Samsung *Protect battery* 85 %, Pixel
+*Charging optimization* 80 %).
+
+</details>
+
+<details>
+<summary>Options and entities</summary>
 
 | Option | How |
 |---|---|
-| **Automatic** (default) | device if the display can do it, otherwise the outlet |
-| **Device** | HA Panel stops and starts **Android's own charging** on the tablet – no extra hardware |
-| **Outlet** (optional) | HA switches the plug the power supply is plugged into (`switch`, `input_boolean`, `light`, `fan`) |
+| **Automatic** (default) | device if possible, otherwise the power plug |
+| **Device** | Android's own charging is stopped and started |
+| **Power plug** | `switch`, `input_boolean`, `light` or `fan` |
 
-The card shows the battery level and whether *charging can be stopped on the device*.
+Entities for your own automations: `sensor.<display>_battery`, `binary_sensor.<display>_charging`.
+Since app 2.47 / integration 2.4.0.
 
-### Device: requirements
-
-Android has **no public API** to stop charging. HA Panel uses a kernel charging switch under
-`/sys/class/power_supply` (e.g. `battery/charging_enabled`, `battery/input_suspend`, `battery/store_mode`), the
-same switches tools like *Advanced Charging Controller* use. Writing them needs **root** on almost all devices
-(HA Panel asks via `su`). Without root the card shows *no (no root)* – use an outlet, or the charge limit some
-manufacturers build in (e.g. Samsung *Protect battery* 85 %, Pixel *Charging optimization* 80 %).
-
-Safety on the device: below **10 %** the app always turns charging back on, even if Home Assistant is
-unreachable. Turning the automation off (or switching to *Outlet*) turns charging back on.
-
-### Outlet: safety
-
-If the display stays disconnected for *after* minutes (default 10; battery empty?), the outlet is turned on.
-
-## Entities
-
-The battery level and charging state are available as sensors of the display (`sensor.<display>_battery`,
-`binary_sensor.<display>_charging`) for your own automations.
+</details>

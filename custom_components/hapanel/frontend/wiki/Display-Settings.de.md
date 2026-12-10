@@ -1,0 +1,83 @@
+# Display-Einstellungen, Zoom und Gesten
+
+Die meisten Einstellungen liegen in Home Assistant; das Display hat eine eigene Einstellungsseite für das, was du direkt an der Wand ändern willst.
+
+## Einrichten
+
+1. Am Display von der ersten Ansicht nach rechts wischen oder auf den **Zahnrad-Reiter** in der Titelleiste tippen.
+2. Einen Bereich wählen: *Bildschirm*, *Darstellung*, *Thermostat*, *Mitteilungen*, *Gesten* oder *System*.
+3. Änderungen gehen sofort an Home Assistant (oder bei der nächsten Anmeldung, wenn offline).
+
+> [!TIP]
+> Die Einstellungsseite funktioniert ohne Home Assistant und vor der Einrichtung, z. B. um die HA-Adresse einzutragen.
+
+## Typische Fälle
+
+| Wenn … | dann … |
+|---|---|
+| Text zu klein oder zu groß ist | **Zoom** in 5-%-Schritten (Seitenleiste *Dashboard* › *Anzeige*, oder am Display) |
+| du die Reiterleiste nicht willst | **Titelleiste** aus; zum Ansichtswechsel wischen |
+| das Display zu einer Ansicht zurückkehren soll | **Startseite**: dorthin, nachdem der Bildschirm 10 s aus war |
+| Wischen mit zwei Fingern nach oben das Licht ausschalten soll | Automation auf das *Wischen*-Ereignis `up_2` (Beispiel unten) |
+| du eine geheime Geste willst | Einstellungsseite › *Gesten* › aufnehmen und zuweisen |
+
+<details>
+<summary>Bereiche der Einstellungsseite</summary>
+
+| Bereich | Inhalt |
+|---|---|
+| Bildschirm | Helligkeit, automatische Helligkeit, automatisch ausschalten, Zeit bis aus, Annäherung, Wecken per Berührung, Tippton |
+| Darstellung | Hell/Dunkel, Theme, Zoom, Titelleiste |
+| Thermostat | Voreinstellungen, Zeitplan, Sensor, Standalone-Modus ohne HA |
+| Mitteilungen | offene Mitteilungen, stumm, Ton, Position, Wischrichtungen, Leuchtleiste, Live-Badges |
+| Gesten | Gesten aufnehmen und zuweisen |
+| System | Verbindung und HA-Adresse, Update, App neu starten, Cache leeren, Zoom/Theme zurücksetzen, adb, Log |
+
+Selten genutzte Punkte liegen auf Unterseiten mit Zurück-Pfeil.
+
+</details>
+
+<details>
+<summary>Zoom</summary>
+
+Zoom ist ein Faktor auf die Android-Systemdichte in **5-%-Schritten** (100 % = System). X2 und X2i gehen bis 170 %
+(etwa ein 240 px breites CSS-Layout). Einstellbar über die Auswahl-Entität *Zoom*, die Seitenleiste (*Dashboard* ›
+*Anzeige*) oder die Einstellungsseite. Zoom ändert die Spaltenzahl von Abschnitts-Ansichten wie ein schmaleres Browserfenster.
+
+</details>
+
+<details>
+<summary>Zwischen Ansichten wischen</summary>
+
+Die Seite folgt dem Finger; Nachbaransichten werden im Hintergrund vorbereitet. Nach 18 % der Breite (oder mit einem
+schnellen Wisch) loslassen, um die Ansicht zu wechseln. Eine Kerbe oben zeigt Symbol und Titel der Zielansicht; das
+Symbol wird in der Primärfarbe gezeigt, sobald Loslassen wechselt.
+
+</details>
+
+<details>
+<summary>Gesten-Ereignisse und ein Beispiel</summary>
+
+| Ereignis-Entität | Ereignistypen |
+|---|---|
+| *Wischen* | `from_left`, `from_right`, `from_top`, `from_bottom` (ein Finger vom Rand), `left_2` … `down_3` (2–3 Finger) |
+| *Tippen* | `double_1`, `triple_1`, `long_1`, `tap_2` … `long_3` (2–3 Finger) |
+| *Geste* | eigene aufgenommene Gesten, nach Name |
+| *Taste n*, *Ein/Aus-Taste*, *Eingang n Druck* | `short`, `double`, `triple`, `long` |
+
+Eigene Gesten können auch Systemfunktionen auslösen: App neu starten, Einstellungen öffnen, Startseite, neu verbinden.
+Standard: **5 × tippen, dann nach unten wischen = App neu starten**.
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: event.kitchen_shelly_wall_display_x2_swipe
+    attribute: event_type
+    to: up_2
+actions:
+  - action: light.turn_off
+    target:
+      area_id: kitchen
+```
+
+</details>

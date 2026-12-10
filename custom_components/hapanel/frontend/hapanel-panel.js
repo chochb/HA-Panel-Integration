@@ -298,7 +298,7 @@ const css = `
           opacity: .7; border-bottom: 2px solid transparent; user-select: none; -webkit-user-select: none; outline: none; }
   .area:hover, .area:focus-visible { opacity: 1; }
   .area.on { opacity: 1; border-bottom-color: var(--app-header-selection-bar-color, var(--app-header-text-color, #fff)); }
-  /* ab 3.0.0b8 (HP-135): Untermenüs als Kacheln (wie Tile-Karten) statt „Erweitert“; eins je Karte offen */
+  /* ab 3.0.0b7 (HP-135): Untermenüs als Kacheln (wie Tile-Karten) statt „Erweitert“; eins je Karte offen */
   .gtiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 12px 0 4px; }
   .gtile { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border-radius: var(--ha-card-border-radius, 12px);
            background: var(--secondary-background-color); border: 1px solid transparent; cursor: pointer; user-select: none; outline: none; text-align: left;
@@ -1167,13 +1167,19 @@ class HaPanelPanel extends HTMLElement {
   async _openWiki(ref) {
     const [page, anchor] = ref.split("#");
     this._wikiCache = this._wikiCache || {};
-    let md = this._wikiCache[page];
+    // ab 3.0.0b7: Seite in der Sprache der Oberfläche (Seite.<sprache>.md), sonst Englisch (Seite.md)
+    const lang = (this._language || "en").split("-")[0];
+    const key = page + "|" + lang;
+    let md = this._wikiCache[key];
     if (md === undefined) {
-      try {
-        const r = await fetch(WIKI_URL + encodeURIComponent(page) + ".md");
-        md = r.ok ? await r.text() : null;
-      } catch (e) { md = null; }
-      this._wikiCache[page] = md;
+      md = null;
+      for (const name of lang === "en" ? [page] : [page + "." + lang, page]) {
+        try {
+          const r = await fetch(WIKI_URL + encodeURIComponent(name) + ".md");
+          if (r.ok) { md = await r.text(); break; }
+        } catch (e) { /* nächste */ }
+      }
+      this._wikiCache[key] = md;
     }
     const back = this._modal && this._modal.wiki ? this._modal : null;
     this._openModal({ title: this._t("Wiki: {0}", page.replace(/-/g, " ")), wide: true, wiki: page, body: () => [
@@ -1580,7 +1586,7 @@ class HaPanelPanel extends HTMLElement {
     return this._card(title, help ? { help } : null, ...items, a);
   }
 
-  // ab 3.0.0b8 (HP-135): benannte Untermenüs als Kacheln (Symbol, Name, Kurzfassung der Werte); Antippen öffnet die Gruppe darunter.
+  // ab 3.0.0b7 (HP-135): benannte Untermenüs als Kacheln (Symbol, Name, Kurzfassung der Werte); Antippen öffnet die Gruppe darunter.
   // groups: [{ id, icon (mdi), color (CSS-Farbe), title, sum, rows }]; leere Gruppen fallen weg. Je Karte (key) höchstens eine offen, im Browser gemerkt.
   _tiles(key, groups) {
     const gs = (groups || []).filter((g) => g && (g.rows || []).filter(Boolean).length);
@@ -1635,7 +1641,7 @@ class HaPanelPanel extends HTMLElement {
     return st && !["unavailable", "unknown"].includes(st.state) ? String(this._fmt(st)) : null;
   }
 
-  // ab 3.0.0b8 (HP-135): Kurzfassung für Untermenü-Kacheln aus [Schlüssel, Bezeichnung?]-Paaren; fehlende Werte fallen weg
+  // ab 3.0.0b7 (HP-135): Kurzfassung für Untermenü-Kacheln aus [Schlüssel, Bezeichnung?]-Paaren; fehlende Werte fallen weg
   _sum(d, ...pairs) {
     return pairs.map(([k, l]) => { const x = this._txt(d, k); return x == null ? null : l ? `${l} ${x}` : x; }).filter(Boolean).join(" · ") || null;
   }
@@ -1663,7 +1669,7 @@ class HaPanelPanel extends HTMLElement {
       features: [this._t("Sprache {0}", on(d.voice?.enabled)), this._t("Bluetooth-Proxy {0}", this._txt(d, "bt_proxy") || "–")].join(" · "),
       system: [this._t("Kanal {0}", this._labels.CHANNEL_LABEL[d.settings?.update_channel?.value] || "–"), `adb ${this._txt(d, "adb") || "–"}`].join(" · "),
     };
-    // ab 3.0.0b8 (HP-135): Bereiche als Kacheln (wie Tile-Karten) mit Kurzfassung; Antippen öffnet den Bereich
+    // ab 3.0.0b7 (HP-135): Bereiche als Kacheln (wie Tile-Karten) mit Kurzfassung; Antippen öffnet den Bereich
     const AI = { screen: ["mdi:monitor", "var(--blue-color, #2196f3)"], thermostat: ["mdi:thermostat", "var(--orange-color, #ff9800)"],
       features: ["mdi:star-four-points-outline", "var(--green-color, #4caf50)"], system: ["mdi:cog-outline", "var(--grey-color, #9e9e9e)"] };
     const nav = this._card(this._t("Bereiche"), null, this._el("div", { class: "gtiles" }, this._labels.AREAS.slice(1).map(([k, l]) => {
@@ -1770,7 +1776,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _lookCard(d) {
-    // ab 3.0.0b8 (HP-135): Untermenüs Aussehen, Anzeige, Leistung, Bedienung statt „Erweitert“
+    // ab 3.0.0b7 (HP-135): Untermenüs Aussehen, Anzeige, Leistung, Bedienung statt „Erweitert“
     const pb = d.settings?.prebuild_pages;
     return this._box(this._t("Dashboard"), null, [this._r(d, "dashboard"), this._r(d, "home_on_wake")], ["look-dash", [
       { id: "look", icon: "mdi:palette-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Aussehen"),
@@ -2255,7 +2261,7 @@ class HaPanelPanel extends HTMLElement {
       this._num(t.hysteresis, { step: 0.1, min: 0.1, max: 2, unit: "°C" }, (x) => set("hysteresis", x))));
     c.append(this._row(this._t("Temperatur-Korrektur"), this._t("Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA"),
       this._num(t.temp_offset ?? 0, { step: 0.1, min: -5, max: 5, unit: "°C" }, (x) => set("temp_offset", x))));
-    // ab 3.0.0b8 (HP-135): Untermenü „Ohne HA“ statt „Erweitert“
+    // ab 3.0.0b7 (HP-135): Untermenü „Ohne HA“ statt „Erweitert“
     c.append(this._tiles("thermo-main", [{ id: "offline", icon: "mdi:lan-disconnect", color: "var(--orange-color, #ff9800)", title: this._t("Ohne HA"),
       sum: t.offline_front ? this._t("nur Thermostat") : this._t("Dashboard bleibt"), rows: [this._row(this._t("Ohne HA eigenständig"), this._t("Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite"),
       this._toggle(t.offline_front, (on) => set("offline_front", on)))] }]));
@@ -2559,7 +2565,7 @@ class HaPanelPanel extends HTMLElement {
         ["media", this._t("Wiedergabe"), this._t("Mediaplayer (bis zu 4) erscheinen nur, während etwas spielt: Titel, Künstler, optional kleines Cover, ohne Tasten")]])
         main.push(this._row(l, h ? { help: h } : null, this._el("span", { class: "val svsum" }, sum[k]), this._svBtn(k)));
     }
-    // ab 2.4.7b6 (HP-115): Gesten im Schoner (App ab 2.54b5); ab 3.0.0b8 (HP-135) als Untermenü-Kacheln statt „Erweitert“
+    // ab 2.4.7b6 (HP-115): Gesten im Schoner (App ab 2.54b5); ab 3.0.0b7 (HP-135) als Untermenü-Kacheln statt „Erweitert“
     const gRows = [this._row(this._t("Gesten im Schoner"), { help: this._t("Wischen und Doppeltippen steuern den Schoner, statt ihn zu beenden. Einfaches Tippen beendet ihn wie bisher.") },
       this._toggle(v.gestures !== false, (on) => save({ gestures: on })))];
     if (v.gestures !== false) {
@@ -2591,7 +2597,7 @@ class HaPanelPanel extends HTMLElement {
       const src = v.photo_source || "weather";
       const SRC = [["weather", this._t("Wetter")], ["motif", this._t("Motiv")], ["own", this._t("Eigene")], ["entities", this._t("Bildentitäten")]];
       const rows = [this._seg(src, SRC, (x) => save({ photo_source: x }))];
-      // ab 3.0.0b8 (HP-135): Untermenü-Kacheln Bildwechsel, Wetter-Darstellung, Lesbarkeit, Zugang; Testknöpfe unter „Ausprobieren“
+      // ab 3.0.0b7 (HP-135): Untermenü-Kacheln Bildwechsel, Wetter-Darstellung, Lesbarkeit, Zugang; Testknöpfe unter „Ausprobieren“
       const chg = [], wx = [], look = [], access = [], tries = [];
       const pixabay = (src === "weather" && v.weather_source === "pixabay") || src === "motif";
       const grid = src === "entities" && v.entity_layout === "grid";
@@ -2896,7 +2902,7 @@ class HaPanelPanel extends HTMLElement {
     const sel = (b.views || []).filter((p) => opts.some(([x]) => x === p));
     const multi = this._multi("badgeviews", sel.length ? sel : opts.map(([p]) => p), opts, (next) => save({ views: next.length >= opts.length ? [] : next }));
     if (!sel.length) multi.querySelector("summary").textContent = this._t("Alle Seiten");
-    // ab 3.0.0b8 (HP-135): Untermenü-Kacheln statt „Erweitert“
+    // ab 3.0.0b7 (HP-135): Untermenü-Kacheln statt „Erweitert“
     const POS = { start: this._t("Links"), center: this._t("Mittig"), end: this._t("Rechts") };
     c.append(this._tiles("look-badges", [
       { id: "saver", icon: "mdi:monitor-star", color: "var(--purple-color, #9c27b0)", title: this._t("Im Bildschirmschoner"),
@@ -3110,7 +3116,7 @@ class HaPanelPanel extends HTMLElement {
     this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }));
     if (!v.enabled) return card;
     c.append(this._row(this._t("Aktivwort"), { help: this._t("Den Assistenten wählt die Entität „Assistent“ des Displays") }, this._pick(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))));
-    // ab 3.0.0b8 (HP-135): Untermenü „Erkennung“ statt „Erweitert“
+    // ab 3.0.0b7 (HP-135): Untermenü „Erkennung“ statt „Erweitert“
     c.append(this._tiles("features-voice", [{ id: "detect", icon: "mdi:microphone-settings", color: "var(--blue-color, #2196f3)", title: this._t("Erkennung"),
       sum: [this._t("Empfindlichkeit {0} %", v.sensitivity ?? "–"), this._t("Ton {0}", v.sound ? this._t("an") : this._t("aus"))].join(" · "), rows: [
         this._row(this._t("Empfindlichkeit"), { help: this._t("Höher: erkennt leiser und weiter weg, aber öfter versehentlich") },

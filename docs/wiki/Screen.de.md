@@ -1,0 +1,115 @@
+# Bildschirmsteuerung
+
+Das Display geht von selbst von **Dashboard** zu **Schoner** zu **Aus** und wacht bei Berührung wieder auf.
+
+![Bildschirmzustände](../images/wiki/screen-states.svg)
+
+## Einrichten
+
+![Seite HA Panel, Bereich Bildschirm](../images/wiki/screen-setup.jpg)
+
+1. In der Seitenleiste **HA Panel** öffnen, Display und den Bereich **Bildschirm** wählen.
+2. Den **Bildschirmschoner** einschalten.
+3. **Zeit bis Schoner** einstellen, z. B. 60 s.
+4. Unter **Zeitablauf** den Bildschirm nach einer Weile **automatisch ausschalten** (optional).
+5. Unter **Aufwecken** festlegen, was Berührung, Annäherung und Mitteilungen tun.
+
+> [!TIP]
+> Unter **System › Verlauf** siehst du, was den Bildschirm ein- oder ausgeschaltet hat und warum.
+
+## Typische Fälle
+
+| Wenn … | dann … |
+|---|---|
+| niemand das Display berührt | Schoner nach der eingestellten Zeit |
+| der Schoner lange genug läuft | geht der Bildschirm aus (*Automatisch ausschalten*) |
+| jemand vorbeigeht | Schoner oder Dashboard (*Aufwecken › Annäherung*) |
+| es klingelt | Dashboard: Automation mit `light.turn_on` |
+| der Raum leer ist | Bildschirm aus: Automation mit `light.turn_off` |
+
+<details>
+<summary>Automationen: Entitäten und ein Beispiel</summary>
+
+Jedes Display hat zwei Steuerungen. In der Seitenleiste (**HA Panel** › Display) wählst du je Steuerung, ob sie auch
+eine **Entität** ist (Gerätesymbol rechts in der Zeile). Beide sind standardmäßig Entitäten.
+
+| Entität | Zustand | Einschalten | Ausschalten |
+|---|---|---|---|
+| Licht *Bildschirm* (`light.<raum>_shelly_wall_display_<modell>_screen`) | an = etwas ist sichtbar (Dashboard **oder** Schoner); Helligkeit = Dashboard-Helligkeit | von aus: Dashboard; ein laufender Schoner bleibt | Bildschirm aus |
+| Schalter *Bildschirmschoner* (`switch.<raum>_shelly_wall_display_<modell>_screensaver`), nur wenn der Schoner eingeschaltet ist | an = Schoner sichtbar | zeigt den Schoner jetzt und **hält** ihn | Dashboard |
+
+**Halten:** solange HA den Schoner eingeschaltet hat, geht der Bildschirm nicht automatisch aus. Eine Berührung zeigt das
+Dashboard, nach *Zeit bis Schoner* kommt der Schoner zurück. Das Halten endet, wenn HA den Schalter oder das Licht
+ausschaltet. Ein vom lokalen Timer gestarteter Schoner hält nicht.
+
+Attribute: `bildschirmschoner` (Licht: Schoner sichtbar), `gehalten` (Schalter: gehalten), `ausloeser` (beide: was die
+letzte Änderung ausgelöst hat: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
+
+```yaml
+# Bad: Schoner, solange jemand da ist, aus, wenn der Raum leer ist
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.bathroom_occupancy
+actions:
+  - if: "{{ trigger.to_state.state == 'on' }}"
+    then:
+      - action: switch.turn_on
+        target: { entity_id: switch.bathroom_shelly_wall_display_x2i_screensaver }
+    else:
+      - action: light.turn_off
+        target: { entity_id: light.bathroom_shelly_wall_display_x2i_screen }
+```
+
+Klingel → `light.turn_on` (Dashboard). Abwesend → `light.turn_off`.
+
+</details>
+
+<details>
+<summary>Alle Einstellungen</summary>
+
+*Display* und *Schoner jetzt* (die Steuerungen oben) liegen unter *Übersicht* › *Jetzt*.
+
+| Einstellung | Bedeutung |
+|---|---|
+| Zeit bis Schoner | Karte *Bildschirmschoner* (rechte Spalte), mit ihrem An/Aus-Schalter im Kartenkopf |
+| Automatisch ausschalten | schaltet den Bildschirm nach *Zeit bis aus* ohne Berührung aus |
+| Zeit bis aus | Wartezeit; mit Schoner ab dessen Start gezählt |
+| Wecken per Berührung | eine Berührung schaltet den dunklen Bildschirm ein |
+| Annäherung | nichts / Schoner / Dashboard |
+| Mitteilung | nichts / Schoner / Dashboard; wichtige immer Dashboard |
+| Automatische Helligkeit, Dunkel bis, Hell ab | Helligkeit aus dem Lichtsensor (unabhängig von *Automatisch ausschalten*) |
+
+Karte *Bildschirmschoner* im Bereich *Bildschirm* (An/Aus-Schalter im Kartenkopf; Einstellungen nur, wenn eingeschaltet):
+Inhalt, Uhr, Wetter, Fotoquellen, Info-Entitäten und Mediaplayer; Kacheln *Gesten im Schoner*, *Helligkeit im
+Schoner* (0 = wie Dashboard) und *Anordnung*. Karte *Fotos*: Kacheln *Bildwechsel*, *Lesbarkeit*, *Wetter-Darstellung* und die Leiste *Ausprobieren*.
+
+</details>
+
+<details>
+<summary>Regeln im Detail</summary>
+
+| Ereignis | Wirkung |
+|---|---|
+| Keine Berührung für *Zeit bis Schoner* | Dashboard → Schoner (wenn der Schoner an ist) |
+| Keine Berührung für *Zeit bis aus* | Schoner (oder Dashboard ohne Schoner) → aus, nur mit *Automatisch ausschalten*. Mit Schoner zählt die Zeit ab dessen Start |
+| Berührung | Dashboard (von aus nur mit *Wecken per Berührung*). Die weckende Berührung löst kein Tippen aus; Wischen wirkt sofort |
+| Annäherung / Mitteilung | weckt zum gewählten Ziel: nichts, Schoner oder Dashboard. Wecken hebt den Zustand nur an, senkt ihn nie, und startet die Timer neu |
+| Wichtige Mitteilung (`importance`/`priority` high oder max) | immer zum Dashboard; low/min wecken nie |
+
+</details>
+
+<details>
+<summary>Geändert in 0.59.0</summary>
+
+| Vorher | Jetzt |
+|---|---|
+| Auswahl *Bildschirmzustand* (aus/Schoner/an) | Licht *Bildschirm* + Schalter *Bildschirmschoner* |
+| Tasten *Bildschirm wecken* / *Bildschirm schlafen legen* | `light.turn_on` / `light.turn_off` |
+| Schalter *Bildschirmschoner aktiv* (war eigentlich Auto-Aus) | Seitenleisten-Einstellung *Automatisch ausschalten* |
+| Schalter *Bei Annäherung wecken* | Auswahl *Annäherung* |
+| Annäherung *Wecken* / *Wecken und Schoner beenden* | *Schoner* / *Dashboard* |
+| Mitteilung wecken *immer/wichtig/nie* (nur App) | *Mitteilung* nichts/Schoner/Dashboard (Seitenleiste und App) |
+
+Automationen, die die entfernten Entitäten nutzten, müssen angepasst werden.
+
+</details>

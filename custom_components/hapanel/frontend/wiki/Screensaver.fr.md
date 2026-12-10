@@ -1,0 +1,114 @@
+# Écran de veille
+
+Quand personne ne touche le panneau, il affiche à la place une horloge, des photos, une météo animée ou une vue du tableau de bord.
+
+![États de l’écran](../images/wiki/screen-states.svg)
+
+## Mise en place
+
+1. Ouvrez **HA Panel** dans la barre latérale, choisissez le panneau, section **Écran**, et activez l’**Écran de veille**.
+2. Réglez **Délai avant veille** (secondes sans toucher).
+3. Choisissez le contenu : **Horloge**, **Photos** ou **Vue du tableau de bord**.
+4. Avec *Photos* : choisissez la source (*Météo*, *Thème*, *Personnelles*, *Entités image*) et la fréquence de changement.
+
+> [!TIP]
+> Sur l’écran de veille : balayez à gauche/droite pour la photo suivante/précédente, vers le haut pour fermer, vers le bas pour éteindre, double-touchez pour mettre en pause.
+
+## Cas typiques
+
+| Si … | alors … |
+|---|---|
+| vous voulez voir la météo du dehors en image | *Photos* › source **Météo**, **Météo animée** activée |
+| vous aimez les photos de nature ou de ville | source **Thème** (clé Pixabay gratuite) |
+| vous avez vos photos dans HA, Immich ou Google Photos | source **Personnelles** › dossiers multimédias |
+| vous voulez voir des caméras au repos | source **Entités image** (jusqu’à 8, en rotation ou en grille) |
+| les photos doivent suivre le moment de la journée | changement **Au changement de moment de la journée** (photos perso : dossiers comme `Sunset`, `Night`) |
+| une automatisation doit afficher la veille | `switch.<display>_screensaver` activé (maintenu, pas d’extinction auto ; voir [Contrôle de l’écran](Screen.md)) |
+| le texte se lit mal sur une photo claire | l’arrière-plan derrière l’horloge et les infos s’adapte tout seul (*Photos › Lisibilité*) |
+
+<details>
+<summary>Contenus</summary>
+
+| Mode | Affiche |
+|---|---|
+| Horloge | horloge numérique ou analogique avec date, météo et entités d’info (agenda, tâches, valeurs de capteurs, en lecture) ; comme la carte horloge : date dans l’horloge, tous les styles de cadran, *Arrière-plan* = disque derrière le cadran |
+| Photos | photos avec horloge d’**une source** |
+| Vue du tableau de bord | une vue du tableau de bord attribué |
+
+Toucher la météo ou le bloc média ouvre la boîte de dialogue plus d’infos correspondante. Les activités en direct et
+badges peuvent s’afficher sur l’écran de veille ([Notifications](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Sources de photos et moment de la journée</summary>
+
+La carte **Photos** commence par la source ; seules ses options sont affichées.
+
+| Source | Affiche | Options |
+|---|---|---|
+| Météo | photos selon la météo actuelle (entité météo nécessaire, carte *Écran de veille* › Météo) | source HA-Panel ou Pixabay (+ motif), **Météo animée** (voir plus bas), **Image de prévision** (désactivée par défaut : une photo de jour pour la prévision d’aujourd’hui/demain en rotation) |
+| Thème | photos Pixabay sur un ou plusieurs thèmes, indépendamment de la météo : nature, paysage, montagnes, mer, forêt, fleurs, ville, ciel | thèmes (choix multiple) ; clé API Pixabay gratuite nécessaire |
+| Personnelles | dossiers multimédias HA (aussi Immich ou Google Photos via HA) ; URL d’image sous *Autres sources* | dossiers |
+| Entités image | jusqu’à 8 entités `image.` / `camera.` | rotation ou grille, intervalle d’actualisation (nouvelle image caméra), remplir ou afficher en entier |
+
+Les images météo suivent le **moment de la journée** selon la hauteur du soleil (aube, jour, crépuscule, nuit) : photos
+pour l’aube, le crépuscule et la nuit, photos de jour teintées au crépuscule. Les photos HA-Panel sont CC0 / domaine
+public et viennent du [dépôt de l’app](https://github.com/chochb/HA-Panel/tree/main/weather)
+([crédits](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Les photos Pixabay sont cherchées et servies
+par Home Assistant (la clé ne quitte jamais HA) ; **Ne convient pas** masque définitivement la photo Pixabay actuelle.
+
+**Moment de la journée en 6 étapes** selon la hauteur du soleil : nuit (sous −6°), aube (−6…0°, montant), lever (0…8°),
+jour, coucher (8…0°, descendant), crépuscule (0…−6°).
+
+**Photos personnelles selon le moment :** avec le déclencheur *Au changement de moment de la journée*, la veille n’affiche
+que les photos dont le sous-dossier ou le nom contient un mot de moment de la journée, p. ex. un dossier `Screensaver`
+avec les sous-dossiers `Dawn`, `Sunrise`, `Day`, `Sunset`, `Dusk`, `Night` (les mots dans les autres langues du panneau
+marchent aussi ; *Morning* compte comme lever, *Evening* comme coucher), ou des noms comme `lac_sunset.jpg`. Sans photo
+pour une étape, l’étape plus large (matin/soir) est utilisée, puis les photos sans mot, puis celles de jour. Un seul
+niveau de sous-dossier est lu. **Tester le moment de la journée** (Météo, Thème, Personnelles) affiche pendant 2 minutes
+les images d’un moment choisi pendant la veille.
+
+</details>
+
+<details>
+<summary>Météo derrière la vitre (animations)</summary>
+
+Avec la source *Météo* et **Météo animée** activée, la veille construit l’image en quatre couches, inspirées d’Apple Météo :
+
+1. **Photo** – teintée selon la météo (pluie plus sombre et désaturée, nuit plus bleue).
+2. **Météo en profondeur** – pluie, neige, grêle, éclairs, brouillard, vent, soleil et étoiles entre photo et vitre.
+3. **Vitre transparente** – gouttes, cristaux, buée ou poussière posées *sur* la vitre, qui réfractent la photo.
+4. **Horloge et infos** devant.
+
+| Météo | Ce qui bouge | |
+|---|---|---|
+| **Ensoleillé** | rayons, reflet d’objectif, poussière dans la lumière | ![Ensoleillé : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/sunny.webp) |
+| **Partiellement nuageux** | rayons plus doux, ombres de nuages, poussière | ![Partiellement nuageux : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/partlycloudy.webp) |
+| **Nuageux** | ombres de nuages, photo atténuée | ![Nuageux : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/cloudy.webp) |
+| **Pluvieux** | fines traînées sur trois profondeurs ; les gouttes sur la vitre glissent, fusionnent et réfractent la photo | ![Pluvieux : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/rainy.webp) |
+| **Averse** | pluie plus dense avec rideaux, gouttes plus nombreuses et plus grosses | ![Averse : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/pouring.webp) |
+| **Orage** | éclair ramifié qui illumine la scène, pluie | ![Orage : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/lightning-rainy.webp) |
+| **Neige** | flocons sur trois profondeurs, cristaux qui fondent sur la vitre, givre dans les coins | ![Neige : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/snowy.webp) |
+| **Grêle** | grêlons qui rebondissent sur la vitre | ![Grêle : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/hail.webp) |
+| **Brouillard** | vitre embuée, des rigoles tracent des chemins clairs | ![Brouillard : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/fog.webp) |
+| **Venteux** | rafales qui montent et retombent, lambeaux de nuages, poussière sur trois profondeurs | ![Venteux : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/windy.webp) |
+| **Nuit claire** | étoiles scintillantes seulement dans les zones sombres, étoiles filantes | ![Nuit claire : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/clear-night.webp) |
+
+Enregistré dans l’émulateur (profil Shelly Wall Display XL) avec les photos HA-Panel. Les appareils Android 8 (X2)
+dessinent moitié moins de particules à 20 i/s. **Essayer › Tester la météo** affiche n’importe quelle météo pendant
+2 minutes pendant la veille, **Tester le moment de la journée** n’importe quel moment. Les photos du dépôt qui montrent
+déjà des gouttes sur une vitre sont ignorées pendant l’animation.
+
+</details>
+
+<details>
+<summary>Changement de photo et transition</summary>
+
+| Réglage | Options |
+|---|---|
+| Changement de photo | déclencheurs, combinables : après un délai, au changement de moment de la journée (Météo, Thème, Personnelles : les photos correspondent alors au matin, jour, soir ou nuit), au changement de météo (Météo) ; aucun = la première image reste. Entités image : *Changer après* plus intervalle d’actualisation |
+| Transition | fondu, fondu avec zoom lent (Ken Burns), coupe directe |
+| Durée de transition | 200–5000 ms (pas pour *coupe directe*) |
+
+</details>

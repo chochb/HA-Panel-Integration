@@ -1,0 +1,114 @@
+# Salvapantallas
+
+Cuando nadie toca la pantalla, muestra en su lugar un reloj, fotos, el tiempo animado o una vista del panel.
+
+![Estados de la pantalla](../images/wiki/screen-states.svg)
+
+## Configuración
+
+1. Abre **HA Panel** en la barra lateral, elige la pantalla, sección **Pantalla**, y activa el **Salvapantallas**.
+2. Ajusta **Tiempo hasta el salvapantallas** (segundos sin tocar).
+3. Elige el contenido: **Reloj**, **Fotos** o **Vista del panel de control**.
+4. Con *Fotos*: elige la fuente (*Tiempo*, *Tema*, *Propias*, *Entidades de imagen*) y cada cuánto cambian.
+
+> [!TIP]
+> En el salvapantallas: desliza a izquierda/derecha para la foto siguiente/anterior, hacia arriba para cerrar, hacia abajo para apagar la pantalla, doble toque para pausar.
+
+## Casos típicos
+
+| Si … | entonces … |
+|---|---|
+| quieres ver el tiempo de fuera como imagen | *Fotos* › fuente **Tiempo**, **Tiempo animado** activado |
+| te gustan las fotos de naturaleza o ciudad | fuente **Tema** (clave gratuita de Pixabay) |
+| tienes tus fotos en HA, Immich o Google Fotos | fuente **Propias** › carpetas multimedia |
+| quieres ver cámaras en reposo | fuente **Entidades de imagen** (hasta 8, rotando o en cuadrícula) |
+| las fotos deben ir con la hora del día | cambio **Al cambiar la hora del día** (fotos propias: carpetas como `Sunset`, `Night`) |
+| una automatización debe mostrar el salvapantallas | `switch.<display>_screensaver` encendido (retenido, sin apagado auto; ver [Control de pantalla](Screen.md)) |
+| el texto se lee mal sobre una foto clara | el fondo tras el reloj y la información se adapta solo (*Fotos › Legibilidad*) |
+
+<details>
+<summary>Contenidos</summary>
+
+| Modo | Muestra |
+|---|---|
+| Reloj | reloj digital o analógico con fecha, tiempo y entidades de información (calendario, tareas, valores de sensores, reproduciendo); como la tarjeta de reloj: fecha en el reloj, todos los estilos de esfera, *Fondo* = disco tras la esfera |
+| Fotos | fotos con reloj de **una fuente** |
+| Vista del panel de control | una vista del panel asignado |
+
+Tocar el tiempo o el bloque multimedia abre el diálogo de más información correspondiente. Las actividades en directo e
+insignias pueden aparecer en el salvapantallas ([Notificaciones](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Fuentes de fotos y hora del día</summary>
+
+La tarjeta **Fotos** empieza por la fuente; solo se muestran sus opciones.
+
+| Fuente | Muestra | Opciones |
+|---|---|---|
+| Tiempo | fotos según el tiempo actual (requiere una entidad de tiempo, tarjeta *Salvapantallas* › Tiempo) | fuente HA-Panel o Pixabay (+ motivo), **Tiempo animado** (ver abajo), **Imagen de previsión** (desactivada por defecto: una foto de día para la previsión de hoy/mañana en la rotación) |
+| Tema | fotos de Pixabay sobre uno o varios temas, sin depender del tiempo: naturaleza, paisaje, montañas, mar, bosque, flores, ciudad, cielo | temas (selección múltiple); requiere clave API gratuita de Pixabay |
+| Propias | carpetas multimedia de HA (también Immich o Google Fotos vía HA); URL de imagen en *Más fuentes* | carpetas |
+| Entidades de imagen | hasta 8 entidades `image.` / `camera.` | rotación o cuadrícula, intervalo de actualización (nueva imagen de cámara), rellenar o mostrar entera |
+
+Las imágenes del tiempo siguen la **hora del día** según la altura del sol (amanecer, día, atardecer, noche): fotos para
+amanecer, atardecer y noche, fotos de día teñidas en el crepúsculo. Las fotos de HA-Panel son CC0 / dominio público y
+vienen del [repositorio de la app](https://github.com/chochb/HA-Panel/tree/main/weather)
+([créditos](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Home Assistant busca y sirve las fotos de
+Pixabay (la clave nunca sale de HA); **No encaja** oculta para siempre la foto de Pixabay actual.
+
+**Hora del día en 6 pasos** según la altura del sol: noche (bajo −6°), alba (−6…0°, subiendo), salida del sol (0…8°),
+día, puesta de sol (8…0°, bajando), anochecer (0…−6°).
+
+**Fotos propias por hora del día:** con el disparador *Al cambiar la hora del día*, el salvapantallas solo muestra fotos
+cuya subcarpeta o nombre contenga una palabra de hora del día, p. ej. una carpeta `Screensaver` con subcarpetas `Dawn`,
+`Sunrise`, `Day`, `Sunset`, `Dusk`, `Night` (las palabras en los demás idiomas del panel también valen; *Morning* cuenta
+como salida del sol, *Evening* como puesta), o nombres como `lago_sunset.jpg`. Si un paso no tiene fotos se usa el paso
+más amplio (mañana/tarde), luego fotos sin esa palabra y luego fotos de día. Solo se lee un nivel de subcarpetas.
+**Probar hora del día** (Tiempo, Tema, Propias) muestra durante 2 minutos las imágenes de la hora elegida mientras el
+salvapantallas está activo.
+
+</details>
+
+<details>
+<summary>El tiempo tras el cristal (animaciones)</summary>
+
+Con la fuente *Tiempo* y **Tiempo animado** activado, el salvapantallas construye la imagen en cuatro capas, inspiradas en Apple Tiempo:
+
+1. **Foto** – teñida según el tiempo (lluvia más oscura y desaturada, noche más azul).
+2. **Tiempo en profundidad** – lluvia, nieve, granizo, rayos, niebla, viento, sol y estrellas entre la foto y el cristal.
+3. **Cristal transparente** – gotas, cristales, vaho o polvo *sobre* el cristal que refractan la foto.
+4. **Reloj e información** delante.
+
+| Tiempo | Qué se mueve | |
+|---|---|---|
+| **Soleado** | rayos de sol, destello de lente, polvo en la luz | ![Soleado: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/sunny.webp) |
+| **Parcialmente nublado** | rayos más suaves, sombras de nubes, polvo | ![Parcialmente nublado: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/partlycloudy.webp) |
+| **Nublado** | sombras de nubes a la deriva, foto apagada | ![Nublado: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/cloudy.webp) |
+| **Lluvioso** | finas estelas en tres profundidades; las gotas del cristal resbalan, se unen y refractan la foto | ![Lluvioso: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/rainy.webp) |
+| **Aguacero** | lluvia más densa con cortinas, más gotas y más grandes | ![Aguacero: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/pouring.webp) |
+| **Tormenta** | rayo ramificado que ilumina la escena, lluvia | ![Tormenta: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/lightning-rainy.webp) |
+| **Nieve** | copos en tres profundidades, cristales que se funden en el cristal, escarcha en las esquinas | ![Nieve: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/snowy.webp) |
+| **Granizo** | granizo que rebota en el cristal | ![Granizo: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/hail.webp) |
+| **Niebla** | cristal empañado, regueros que dejan huellas limpias | ![Niebla: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/fog.webp) |
+| **Ventoso** | ráfagas que crecen y amainan, jirones de nubes, polvo en tres profundidades | ![Ventoso: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/windy.webp) |
+| **Noche despejada** | estrellas que titilan solo en zonas oscuras de la foto, estrellas fugaces | ![Noche despejada: animación](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/clear-night.webp) |
+
+Grabado en el emulador (perfil Shelly Wall Display XL) con las fotos de HA-Panel. Los dispositivos Android 8 (X2) dibujan
+la mitad de partículas a 20 fps. **Probar › Probar el tiempo** muestra cualquier tiempo durante 2 minutos mientras el
+salvapantallas está activo, **Probar hora del día** cualquier hora. Las fotos del repositorio que ya muestran gotas en un
+cristal se omiten mientras la animación está activa.
+
+</details>
+
+<details>
+<summary>Cambio de foto y transición</summary>
+
+| Ajuste | Opciones |
+|---|---|
+| Cambio de foto | disparadores combinables: tras un tiempo, al cambiar la hora del día (Tiempo, Tema, Propias: las fotos encajan con mañana, día, tarde o noche), al cambiar el tiempo (Tiempo); ninguno = se queda la primera imagen. Entidades de imagen: *Cambiar tras* más intervalo de actualización |
+| Transición | fundido, fundido con zoom lento (Ken Burns), corte |
+| Duración de la transición | 200–5000 ms (no con *corte*) |
+
+</details>

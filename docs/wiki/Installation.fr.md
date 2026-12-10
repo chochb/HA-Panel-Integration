@@ -1,0 +1,110 @@
+# Installation
+
+Installez l’intégration une fois ; chaque panneau est ensuite configuré par un assistant dans Home Assistant.
+
+![Assistant de configuration](../images/wiki/install-wizard.svg)
+
+## Mise en place
+
+1. Paramètres › **Marketplace** (HA 2026.11+) ou **HACS** › ajoutez le dépôt `https://github.com/chochb/HA-Panel-Integration`, installez **HA Panel**, redémarrez Home Assistant.
+2. Paramètres › Appareils et services › **Ajouter une intégration** › *HA Panel*. La page **HA Panel** apparaît dans la barre latérale.
+3. Activez une fois **adb par Wi-Fi** sur le panneau (voir plus bas).
+4. Le panneau apparaît sous Paramètres › Appareils et services › **Découverts**. Cliquez sur **Ajouter** (ou *Ajouter un appareil* › adresse IP).
+5. Suivez l’assistant : ce que HA Panel remplace → adb → tableau de bord → fonctions → entités Shelly → autotest.
+
+> [!TIP]
+> Les Shelly Wall Display déjà présents dans l’intégration Shelly sont découverts tout seuls. Choisissez **Reprendre** dans l’assistant : vos automatisations gardent les mêmes ID d’entité.
+
+## Cas typiques
+
+| Si … | alors … |
+|---|---|
+| c’est un Shelly Wall Display de l’intégration Shelly | il apparaît sous *Découverts* |
+| c’est un NSPanel Pro ou une tablette | *Ajouter un appareil* › adresse IP, ou installez l’app vous-même |
+| vous avez installé l’app et saisi l’adresse de HA | le panneau attend son approbation sous *Découverts* |
+| le port 5555 ne répond pas | l’assistant affiche le guide adb de ce modèle |
+| le panneau demande « Autoriser le débogage USB ? » | cochez **Toujours autoriser depuis cet ordinateur** et touchez **Autoriser** |
+| l’autotest montre des points rouges | corrigez-les et cliquez **Vérifier à nouveau** (aussi plus tard sous *Système › Diagnostic*) |
+
+<details>
+<summary>Prérequis</summary>
+
+- Home Assistant 2025.1 ou plus récent (Marketplace à partir de 2026.11, avant HACS)
+- Un appareil Android sur le même réseau : Shelly Wall Display (X1, X1i, X2, X2i, XL), Sonoff NSPanel Pro (Gen1, Gen2),
+  une tablette Android ou un autre panneau mural Android (Android 7.0 ou plus récent)
+- adb par Wi-Fi activé une fois ; sur certains appareils il faut un ordinateur avec `adb` et un câble USB
+
+</details>
+
+<details>
+<summary>adb sur un Shelly Wall Display</summary>
+
+1. Panneau : Paramètres › Général › À propos de l’appareil. Touchez les lignes **Firmware (F)** et **Hardware (H)** :
+   - X2 avec firmware 2.8.4 ou plus récent : `H F H H F F F F`
+   - firmware plus ancien et autres modèles : `F H F F H F H H`
+2. Les options développeur Shelly s’ouvrent. Touchez **Ouvrir les paramètres Android** › Options pour les développeurs › **Débogage USB** activé.
+3. À partir du firmware 2.8.5 : activez **Enable ADB over WiFi**. Firmware plus ancien : branchez un ordinateur en USB,
+   lancez `adb devices` (confirmez sur le panneau) et `adb tcpip 5555`, débranchez. Le port 5555 reste ouvert après redémarrage.
+
+</details>
+
+<details>
+<summary>adb sur un NSPanel Pro, une tablette ou un autre panneau</summary>
+
+- **NSPanel Pro :** voir [NSPanel Pro](NSPanel-Pro.md). Il accepte adb sans demande.
+- **Tablettes :** Paramètres Android › À propos › touchez 7 fois **Numéro de build** › Options pour les développeurs › **Débogage USB** activé.
+  Android 11+ : **Débogage sans fil** activé ; plus ancien : une fois en USB, `adb devices`, confirmer, `adb tcpip 5555`.
+  Certains panneaux ont déjà adb sur le port 5555.
+- **Sans adb :** installez `hapanel.apk` vous-même et saisissez l’adresse de Home Assistant dans l’app. Le panneau attend
+  alors son approbation sous *Découverts*. Les mises à jour et la maintenance à distance ont quand même besoin d’adb.
+
+</details>
+
+<details>
+<summary>Ce que fait l’assistant, étape par étape</summary>
+
+1. **Carte du modèle :** ce que HA Panel remplace sur ce modèle, ce qui reste, le retour en arrière.
+2. **adb :** vérifie le port 5555 et se connecte avec la clé adb propre à l’intégration (confirmer sur le panneau, jusqu’à 60 s).
+3. **Tableau de bord :** proposition = nom de la pièce du panneau.
+4. **Installation :** l’app devient l’écran d’accueil ; utilisateur HA, jeton et clé sont créés (pas d’approbation supplémentaire).
+5. **Fonctions :** réglages d’usine pour le type de modèle (approche, écran de veille, automatisme batterie, thermostat local).
+   Tout se modifie plus tard dans la barre latérale.
+6. **Entités Shelly** (Shelly seulement) : **Reprendre** (recommandé : les entités HA Panel prennent les anciens ID,
+   les entités Shelly reçoivent `_shelly`, l’entrée Shelly est désactivée), **En parallèle** ou **Seulement désactiver**.
+7. **Autotest :** connexion, version de l’app, accès, adb, écran d’accueil, tableau de bord, écran, horloge, température,
+   relais et présence. Les points rouges disent quoi faire.
+
+Le type d’appareil décide de ce qui est proposé : relais, boutons et Stargate sur Shelly, veille Android coupée et droit
+de verrouillage sur le NSPanel Pro, batterie et caméra sur les tablettes.
+
+</details>
+
+<details>
+<summary>La page HA Panel dans la barre latérale</summary>
+
+Un onglet par panneau, puis les sections *Vue d’ensemble*, *Écran*, *Thermostat*, *Fonctions* et *Système*. Les réglages
+rares s’ouvrent par des tuiles en bas de chaque carte (p. ex. *Apparence*, *Performance*). Une section peut être liée directement, p. ex. `/hapanel#screen`. Des
+pastilles d’état montrent la connexion, les versions et la charge. *?* explique la page ; l’icône de livre ouvre ce
+wiki ; l’icône d’info d’une carte ouvre l’aide détaillée. Le menu *⋮* d’une carte la réinitialise ou copie ses réglages
+vers d’autres panneaux.
+
+</details>
+
+<details>
+<summary>Source de l’app et mises à jour</summary>
+
+Intégration › **Configurer** › **Source des mises à jour de l’app** :
+
+```
+https://github.com/chochb/HA-Panel/releases/latest/download
+```
+
+Toutes les 15 minutes, l’intégration lit `hapanel.json` (version, SHA-256, notes) et télécharge `hapanel.apk` s’il est
+nouveau. La version précédente est conservée (`hapanel-prev.apk`) pour revenir en arrière. Les APK par architecture
+(`abis`) sont utilisés quand ils correspondent. Laissez le champ vide pour placer vous-même `hapanel.apk` et
+`hapanel.json` dans `/config/hapanel/`.
+
+Les nouvelles versions de l’app apparaissent comme `update.<display>_app` ; l’installation conserve accès, clé et
+réglages. Les mises à jour de l’intégration passent par le Marketplace (ou HACS). Voir aussi [Canal bêta](Beta-Channel.md).
+
+</details>

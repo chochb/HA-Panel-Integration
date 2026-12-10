@@ -1,31 +1,55 @@
 # Screensaver
 
-Sidebar **HA Panel** › display › **Screensaver** (switch in the card header).
+When nobody touches the display, it shows a clock, photos, moving weather or a dashboard page instead.
 
-- **Time until screensaver** _n_ seconds without touch. A touch shows the dashboard.
-- With **Turn off automatically** (card *Screen*) the screen goes off *Time until off* after the screensaver started.
-- **Screensaver now**: switch `switch.<display>_screensaver` for automations; turned on by HA it is held (no
-  auto-off). See [Screen control](Screen.md).
+![Screen states](../images/wiki/screen-states.svg)
 
-## Content
+## Set it up
+
+1. Open **HA Panel** in the sidebar, pick the display, section **Screen**, and switch on **Screensaver**.
+2. Set **Time until screensaver** (seconds without touch).
+3. Choose the content: **Clock**, **Photos** or **Dashboard page**.
+4. With *Photos*: pick the source (*Weather*, *Theme*, *Own*, *Image entities*) and how often photos change.
+
+> [!TIP]
+> On the screensaver: swipe left/right for the next/previous photo, up to close, down to turn the screen off, double-tap to pause.
+
+## Typical setups
+
+| If … | then … |
+|---|---|
+| you want the weather outside as a picture | *Photos* › source **Weather**, **Moving weather** on |
+| you like nature or city photos | source **Theme** (free Pixabay key) |
+| you have your own photos in HA, Immich or Google Photos | source **Own** › media folders |
+| you want cameras while idle | source **Image entities** (up to 8, rotating or grid) |
+| photos should fit the time of day | photo change **On time-of-day change** (own photos: folders like `Sunset`, `Night`) |
+| an automation should show the screensaver | `switch.<display>_screensaver` on (held, no auto-off; see [Screen control](Screen.md)) |
+| text is hard to read on a bright photo | the backdrop behind clock and infos adjusts by itself (*Photos › Readability*) |
+
+<details>
+<summary>Content modes</summary>
 
 | Mode | Shows |
 |---|---|
-| Clock | digital or analog clock with date, weather and info entities (calendar, to-dos, sensor values, now playing). From 1.2.0 like the clock card: **Date in the clock** (weekday, day, month, year; analog inside the dial, digital below the time), all dial styles; *Background* on an analog clock is a round disc behind the dial |
-| Photos | photos with clock from **one source** (see below) |
+| Clock | digital or analog clock with date, weather and info entities (calendar, to-dos, sensor values, now playing); like the clock card: date in the clock, all dial styles, *Background* = disc behind the dial |
+| Photos | photos with clock from **one source** |
 | Dashboard page | one view of the assigned dashboard |
 
-Tapping the weather or the media block opens the matching more-info dialog.
+Tapping the weather or the media block opens the matching more-info dialog. Live activities and badges can show on the
+screensaver ([Notifications](Notifications.md)).
 
-## Photo sources
+</details>
 
-*Since integration 0.63.0 / app 2.30.* The **Photos** card starts with the source; only its options are shown.
+<details>
+<summary>Photo sources and time of day</summary>
+
+The **Photos** card starts with the source; only its options are shown.
 
 | Source | Shows | Options |
 |---|---|---|
-| Weather | photos matching the current weather (needs a weather entity, card *Screensaver* › Weather) | photo source HA-Panel or Pixabay (+ motif), **Moving weather** ([weather behind glass](#weather-behind-glass)), **Forecast image** (from 1.2.0, off by default: a day photo for today's/tomorrow's forecast in rotation) |
+| Weather | photos matching the current weather (needs a weather entity, card *Screensaver* › Weather) | photo source HA-Panel or Pixabay (+ motif), **Moving weather** (see below), **Forecast image** (off by default: a day photo for today's/tomorrow's forecast in rotation) |
 | Theme | Pixabay photos on one or more topics, independent of the weather: nature, landscape, mountains, sea, forest, flowers, city, sky | topics (multi-select); needs a free Pixabay API key |
-| Own | HA media folders (also Immich or Google Photos via HA); image URL under *Advanced* | folders |
+| Own | HA media folders (also Immich or Google Photos via HA); image URL under *More sources* | folders |
 | Image entities | up to 8 `image.` / `camera.` entities | rotating or grid, refresh interval (new camera still), fill or show whole |
 
 The weather images follow the **time of day** by sun elevation (dawn, day, dusk, night): photos for dawn, dusk and
@@ -34,10 +58,10 @@ night, day photos tinted at twilight. HA-Panel photos are CC0 / public domain an
 ([credits](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Pixabay photos are searched and served
 by Home Assistant (the key never leaves HA); **Doesn't fit** hides the current Pixabay photo for good.
 
-**Time of day in 6 steps** (from 1.1.0b4 / app 2.32b4) by sun elevation: night (below −6°), dawn twilight (−6…0°,
+**Time of day in 6 steps** by sun elevation: night (below −6°), dawn twilight (−6…0°,
 rising), sunrise (0…8°), day, sunset (8…0°, setting), dusk twilight (0…−6°).
 
-**Own photos by time of day** (from 1.1.0b2 / app 2.32b2): with the trigger *On time-of-day change*, the
+**Own photos by time of day**: with the trigger *On time-of-day change*, the
 screensaver shows only photos whose subfolder or file name contains a time-of-day word, e.g. a media folder
 `Screensaver` with subfolders `Dawn`, `Sunrise`, `Day`, `Sunset`, `Dusk`, `Night` (German *Morgendämmerung,
 Sonnenaufgang, Tag, Sonnenuntergang, Abenddämmerung, Nacht*; *Morning/Morgen* counts as sunrise, *Evening/Abend* as
@@ -46,12 +70,12 @@ sunset; other panel languages too), or file names like `lake_sunset.jpg`. If a s
 Only one subfolder level below an added folder is read. **Test time of day** (Weather, Theme, Own) shows the images of
 a chosen time of day for 2 minutes while the screensaver runs.
 
-Changes in 0.63.0: "Random photos (Internet)" (picsum.photos) became **Theme**, the drawn **Animated** weather style
-was removed (now photos with moving weather). Existing settings are migrated automatically.
+</details>
 
-## Weather behind glass
+<details>
+<summary>Weather behind glass (animations)</summary>
 
-*App 2.51 / integration 2.4.4.* With source *Weather* and **Moving weather** on, the screensaver builds the picture in
+With source *Weather* and **Moving weather** on, the screensaver builds the picture in
 four layers, inspired by Apple Weather:
 
 1. **Photo** – tinted per weather (rain darker and desaturated, night bluer).
@@ -74,14 +98,19 @@ four layers, inspired by Apple Weather:
 | **Clear night** | twinkling stars only in dark parts of the photo, shooting stars | ![Clear night: screensaver animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/clear-night.webp) |
 
 Recorded in the emulator (Shelly Wall Display XL profile) with the HA-Panel photos. Android 8 devices (X2) draw half
-the particles at 20 fps. **Advanced › Test weather** shows any weather for 2 minutes while the screensaver runs,
+the particles at 20 fps. **Try it › Test weather** shows any weather for 2 minutes while the screensaver runs,
 **Test time of day** any time of day. Repository photos that already show drops on glass are skipped while the
 animation is on.
 
-## Photo change and transition
+</details>
+
+<details>
+<summary>Photo change and transition</summary>
 
 | Setting | Options |
 |---|---|
 | Photo change | triggers, combine freely: after a time, on a time-of-day change (Weather, Theme, Own: photos then match morning, day, evening or night), on a weather change (Weather); none = first image stays. Image entities: *Change after* plus refresh interval |
 | Transition | fade, fade with slow zoom (Ken Burns), cut |
 | Transition duration | 200–5000 ms (not for *cut*) |
+
+</details>

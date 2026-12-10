@@ -1,0 +1,116 @@
+# Controllo dello schermo
+
+Lo schermo passa da solo da **Pannello** a **Salvaschermo** a **Spento** e si riattiva al tocco.
+
+![Stati dello schermo](../images/wiki/screen-states.svg)
+
+## Configurazione
+
+![Pagina HA Panel, sezione Schermo](../images/wiki/screen-setup.jpg)
+
+1. Apri **HA Panel** nella barra laterale, scegli il display e la sezione **Schermo**.
+2. Attiva il **Salvaschermo**.
+3. Imposta **Tempo fino al salvaschermo**, ad es. 60 s.
+4. In **Tempistiche** spegni lo schermo **automaticamente** dopo un po' (facoltativo).
+5. In **Riattivazione** scegli cosa fanno tocco, avvicinamento e notifiche.
+
+> [!TIP]
+> In **Sistema › Cronologia** vedi cosa ha acceso o spento lo schermo e perché.
+
+## Casi tipici
+
+| Se … | allora … |
+|---|---|
+| nessuno tocca lo schermo | salvaschermo dopo il tempo impostato |
+| il salvaschermo è attivo da un po' | schermo spento (*Spegni automaticamente*) |
+| qualcuno passa vicino | salvaschermo o pannello (*Riattivazione › Avvicinamento*) |
+| suona il campanello | pannello: automazione con `light.turn_on` |
+| la stanza è vuota | schermo spento: automazione con `light.turn_off` |
+
+<details>
+<summary>Automazioni: entità e un esempio</summary>
+
+Ogni display ha due controlli. Nella barra laterale (**HA Panel** › display) scegli per ciascuno se è anche
+un'**entità** (icona dispositivo a destra della riga). Di default sono entrambi entità.
+
+| Entità | Stato | Accendi | Spegni |
+|---|---|---|---|
+| Luce *Schermo* (`light.<stanza>_shelly_wall_display_<modello>_screen`) | accesa = si vede qualcosa (pannello **o** salvaschermo); luminosità = luminosità del pannello | da spento: pannello; un salvaschermo attivo resta | schermo spento |
+| Interruttore *Salvaschermo* (`switch.<stanza>_shelly_wall_display_<modello>_screensaver`), solo con salvaschermo attivato | acceso = salvaschermo visibile | mostra subito il salvaschermo e lo **trattiene** | pannello |
+
+**Trattenere:** finché HA tiene acceso il salvaschermo, lo schermo non si spegne da solo. Un tocco mostra il pannello e dopo
+*Tempo fino al salvaschermo* torna il salvaschermo. Il trattenimento finisce quando HA spegne l'interruttore o la luce. Un
+salvaschermo avviato dal timer locale non viene trattenuto.
+
+Attributi: `bildschirmschoner` (luce: salvaschermo visibile), `gehalten` (interruttore: trattenuto), `ausloeser` (entrambi:
+causa dell'ultimo cambio: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
+
+```yaml
+# Bathroom: screensaver while someone is there, off when the room is empty
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.bathroom_occupancy
+actions:
+  - if: "{{ trigger.to_state.state == 'on' }}"
+    then:
+      - action: switch.turn_on
+        target: { entity_id: switch.bathroom_shelly_wall_display_x2i_screensaver }
+    else:
+      - action: light.turn_off
+        target: { entity_id: light.bathroom_shelly_wall_display_x2i_screen }
+```
+
+Campanello → `light.turn_on` (pannello). Assente → `light.turn_off`.
+
+</details>
+
+<details>
+<summary>Tutte le impostazioni</summary>
+
+*Schermo* e *Salvaschermo ora* (i controlli sopra) sono in *Panoramica* › *Attuale*.
+
+| Impostazione | Significato |
+|---|---|
+| Tempo fino al salvaschermo | scheda *Salvaschermo* (colonna destra), con il suo interruttore nell'intestazione |
+| Spegni automaticamente | spegne lo schermo dopo *Tempo fino allo spegnimento* senza tocchi |
+| Tempo fino allo spegnimento | attesa; con salvaschermo contata dal suo avvio |
+| Riattiva al tocco | un tocco accende lo schermo scuro |
+| Avvicinamento | niente / salvaschermo / pannello |
+| Notifica | niente / salvaschermo / pannello; quelle importanti sempre pannello |
+| Luminosità automatica, Scuro fino a, Chiaro da | luminosità secondo il sensore di luce (indipendente da *Spegni automaticamente*) |
+
+Scheda *Salvaschermo* nella sezione *Schermo* (interruttore nell'intestazione; impostazioni solo se attivo): contenuto,
+orologio, meteo, fonti foto, entità informative e lettori; riquadri *Gesti nel salvaschermo*,
+*Luminosità dello screensaver* (0 = come il pannello) e *Disposizione*. Scheda *Foto*: riquadri *Cambio immagine*,
+*Leggibilità*, *Visualizzazione meteo* e la barra *Provare*.
+
+</details>
+
+<details>
+<summary>Regole in dettaglio</summary>
+
+| Evento | Effetto |
+|---|---|
+| Nessun tocco per *Tempo fino al salvaschermo* | pannello → salvaschermo (se attivo) |
+| Nessun tocco per *Tempo fino allo spegnimento* | salvaschermo (o pannello senza) → spento, solo con *Spegni automaticamente*. Con salvaschermo il tempo parte dal suo avvio |
+| Tocco | pannello (da spento solo con *Riattiva al tocco*). Il tocco di risveglio non conta come pressione; lo scorrimento funziona subito |
+| Avvicinamento / notifica | riattiva verso la destinazione scelta: niente, salvaschermo o pannello. La riattivazione alza solo lo stato, non lo abbassa mai, e riavvia i timer |
+| Notifica importante (`importance`/`priority` high o max) | sempre pannello; low/min non riattivano mai |
+
+</details>
+
+<details>
+<summary>Cambiato in 0.59.0</summary>
+
+| Prima | Ora |
+|---|---|
+| Selettore *Stato schermo* (spento/salvaschermo/acceso) | luce *Schermo* + interruttore *Salvaschermo* |
+| Pulsanti *Riattiva schermo* / *Sospendi schermo* | `light.turn_on` / `light.turn_off` |
+| Interruttore *Salvaschermo attivo* (in realtà spegnimento auto) | impostazione *Spegni automaticamente* nella barra laterale |
+| Interruttore *Riattiva all'avvicinamento* | selettore *Avvicinamento* |
+| Avvicinamento *Riattiva* / *Riattiva e chiudi salvaschermo* | *Salvaschermo* / *Pannello* |
+| Riattivazione da notifica *sempre/importante/mai* (solo app) | *Notifica* niente/salvaschermo/pannello (barra laterale e app) |
+
+Le automazioni che usavano le entità rimosse vanno adattate.
+
+</details>

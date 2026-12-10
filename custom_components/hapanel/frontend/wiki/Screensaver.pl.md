@@ -1,0 +1,114 @@
+# Wygaszacz ekranu
+
+Gdy nikt nie dotyka ekranu, zamiast panelu pokazuje zegar, zdjęcia, ruchomą pogodę lub widok pulpitu.
+
+![Stany ekranu](../images/wiki/screen-states.svg)
+
+## Konfiguracja
+
+1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **Ekran** i włącz **Wygaszacz ekranu**.
+2. Ustaw **Czas do wygaszacza** (sekundy bez dotyku).
+3. Wybierz zawartość: **Zegar**, **Zdjęcia** lub **Widok pulpitu**.
+4. Przy *Zdjęciach*: wybierz źródło (*Pogoda*, *Temat*, *Własne*, *Encje obrazu*) i jak często się zmieniają.
+
+> [!TIP]
+> W wygaszaczu: przesuń w lewo/prawo po następne/poprzednie zdjęcie, w górę aby zamknąć, w dół aby wyłączyć ekran, stuknij dwukrotnie aby wstrzymać.
+
+## Typowe sytuacje
+
+| Jeśli … | to … |
+|---|---|
+| chcesz widzieć pogodę za oknem jako obraz | *Zdjęcia* › źródło **Pogoda**, **Ruchoma pogoda** włączona |
+| lubisz zdjęcia natury lub miasta | źródło **Temat** (darmowy klucz Pixabay) |
+| masz własne zdjęcia w HA, Immich lub Zdjęciach Google | źródło **Własne** › foldery multimediów |
+| chcesz widzieć kamery w spoczynku | źródło **Encje obrazu** (do 8, rotacja lub siatka) |
+| zdjęcia mają pasować do pory dnia | zmiana **Przy zmianie pory dnia** (własne zdjęcia: foldery jak `Sunset`, `Night`) |
+| automatyzacja ma pokazać wygaszacz | `switch.<display>_screensaver` włączony (przytrzymany, bez auto-wyłączenia; zob. [Sterowanie ekranem](Screen.md)) |
+| tekst słabo widać na jasnym zdjęciu | tło za zegarem i informacjami dopasowuje się samo (*Zdjęcia › Czytelność*) |
+
+<details>
+<summary>Zawartość</summary>
+
+| Tryb | Pokazuje |
+|---|---|
+| Zegar | zegar cyfrowy lub analogowy z datą, pogodą i encjami informacyjnymi (kalendarz, zadania, wartości czujników, odtwarzane); jak karta zegara: data w zegarze, wszystkie style tarczy, *Tło* = dysk za tarczą |
+| Zdjęcia | zdjęcia z zegarem z **jednego źródła** |
+| Widok pulpitu | jeden widok przypisanego pulpitu |
+
+Stuknięcie pogody lub bloku multimediów otwiera odpowiednie okno szczegółów. Aktywności na żywo i plakietki mogą
+pojawiać się w wygaszaczu ([Powiadomienia](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Źródła zdjęć i pora dnia</summary>
+
+Karta **Zdjęcia** zaczyna się od źródła; widać tylko jego opcje.
+
+| Źródło | Pokazuje | Opcje |
+|---|---|---|
+| Pogoda | zdjęcia według bieżącej pogody (wymaga encji pogody, karta *Wygaszacz ekranu* › Pogoda) | źródło HA-Panel lub Pixabay (+ motyw), **Ruchoma pogoda** (zob. niżej), **Obraz prognozy** (domyślnie wył.: zdjęcie dzienne dla prognozy na dziś/jutro w rotacji) |
+| Temat | zdjęcia Pixabay na jeden lub kilka tematów, niezależnie od pogody: natura, krajobraz, góry, morze, las, kwiaty, miasto, niebo | tematy (wielokrotny wybór); wymaga darmowego klucza API Pixabay |
+| Własne | foldery multimediów HA (także Immich lub Zdjęcia Google przez HA); URL obrazu w *Więcej źródeł* | foldery |
+| Encje obrazu | do 8 encji `image.` / `camera.` | rotacja lub siatka, interwał odświeżania (nowy obraz z kamery), wypełnij lub pokaż w całości |
+
+Obrazy pogody podążają za **porą dnia** według wysokości słońca (świt, dzień, zachód, noc): zdjęcia na
+wschód, zachód i noc, zdjęcia dzienne zabarwione o zmierzchu. Zdjęcia HA-Panel to CC0 / domena publiczna i
+pochodzą z [repozytorium aplikacji](https://github.com/chochb/HA-Panel/tree/main/weather)
+([autorzy](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Home Assistant wyszukuje i serwuje zdjęcia
+Pixabay (klucz nigdy nie opuszcza HA); **Nie pasuje** ukrywa na stałe bieżące zdjęcie Pixabay.
+
+**Pora dnia w 6 krokach** według wysokości słońca: noc (poniżej −6°), świt (−6…0°, rośnie), wschód słońca (0…8°),
+dzień, zachód słońca (8…0°, maleje), zmierzch (0…−6°).
+
+**Własne zdjęcia według pory dnia:** przy wyzwalaczu *Przy zmianie pory dnia* wygaszacz pokazuje tylko zdjęcia,
+których podfolder lub nazwa zawiera słowo pory dnia, np. folder `Screensaver` z podfolderami `Dawn`,
+`Sunrise`, `Day`, `Sunset`, `Dusk`, `Night` (słowa w innych językach panelu też działają; *Morning* liczy się
+jako wschód, *Evening* jako zachód), albo nazwy jak `jezioro_sunset.jpg`. Gdy krok nie ma zdjęć, używany jest
+szerszy krok (rano/wieczór), potem zdjęcia bez takiego słowa, potem zdjęcia dzienne. Czytany jest tylko jeden poziom podfolderów.
+**Wypróbuj porę dnia** (Pogoda, Temat, Własne) pokazuje przez 2 minuty obrazy wybranej pory, gdy
+wygaszacz jest aktywny.
+
+</details>
+
+<details>
+<summary>Pogoda za szybą (animacje)</summary>
+
+Przy źródle *Pogoda* i włączonej **Ruchomej pogodzie** wygaszacz składa obraz z czterech warstw, inspirowanych Apple Pogoda:
+
+1. **Zdjęcie** – zabarwione według pogody (deszcz ciemniejszy i mniej nasycony, noc bardziej niebieska).
+2. **Pogoda w głębi** – deszcz, śnieg, grad, błyskawice, mgła, wiatr, słońce i gwiazdy między zdjęciem a szybą.
+3. **Przezroczysta szyba** – krople, kryształki, para lub kurz *na* szybie, załamujące zdjęcie.
+4. **Zegar i informacje** z przodu.
+
+| Pogoda | Co się porusza | |
+|---|---|---|
+| **Słonecznie** | promienie słońca, odblask obiektywu, kurz w świetle | ![Słonecznie: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/sunny.webp) |
+| **Częściowe zachmurzenie** | łagodniejsze promienie, cienie chmur, kurz | ![Częściowe zachmurzenie: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/partlycloudy.webp) |
+| **Pochmurno** | dryfujące cienie chmur, przygaszone zdjęcie | ![Pochmurno: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/cloudy.webp) |
+| **Deszczowo** | cienkie smugi na trzech głębokościach; krople na szybie spływają, łączą się i załamują zdjęcie | ![Deszczowo: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/rainy.webp) |
+| **Ulewa** | gęstszy deszcz z kurtynami, więcej i większych kropli | ![Ulewa: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/pouring.webp) |
+| **Burza** | rozgałęziona błyskawica oświetlająca scenę, deszcz | ![Burza: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/lightning-rainy.webp) |
+| **Śnieg** | płatki na trzech głębokościach, topniejące kryształki na szybie, szron w rogach | ![Śnieg: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/snowy.webp) |
+| **Grad** | grad odbijający się od szyby | ![Grad: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/hail.webp) |
+| **Mgła** | zaparowana szyba, strużki zostawiające czyste ślady | ![Mgła: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/fog.webp) |
+| **Wietrznie** | narastające i słabnące porywy, strzępy chmur, kurz na trzech głębokościach | ![Wietrznie: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/windy.webp) |
+| **Pogodna noc** | gwiazdy migoczące tylko w ciemnych częściach zdjęcia, spadające gwiazdy | ![Pogodna noc: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/clear-night.webp) |
+
+Nagrane w emulatorze (profil Shelly Wall Display XL) ze zdjęciami HA-Panel. Urządzenia z Androidem 8 (X2) rysują
+połowę cząsteczek przy 20 fps. **Wypróbuj › Wypróbuj pogodę** pokazuje dowolną pogodę przez 2 minuty, gdy
+wygaszacz jest aktywny, **Wypróbuj porę dnia** dowolną porę. Zdjęcia z repozytorium, które już pokazują krople na
+szybie, są pomijane, gdy animacja jest włączona.
+
+</details>
+
+<details>
+<summary>Zmiana zdjęć i przejście</summary>
+
+| Ustawienie | Opcje |
+|---|---|
+| Zmiana obrazu | łączone wyzwalacze: po czasie, przy zmianie pory dnia (Pogoda, Temat, Własne: zdjęcia pasują do ranka, dnia, wieczoru lub nocy), przy zmianie pogody (Pogoda); brak = zostaje pierwszy obraz. Encje obrazu: *Zmień po* plus interwał odświeżania |
+| Przejście | przenikanie, przenikanie z powolnym zoomem (Ken Burns), cięcie |
+| Czas przejścia | 200–5000 ms (nie przy *cięciu*) |
+
+</details>

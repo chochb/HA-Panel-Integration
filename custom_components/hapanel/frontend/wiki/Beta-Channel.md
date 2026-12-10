@@ -1,35 +1,45 @@
 # Beta channel
 
-New versions are published as **beta** first. Stable releases follow once the beta has run without problems.
-App and integration have **separate** beta switches: one doesn't need the other.
+New versions come out as **beta** first. Choose per display whether it gets betas; the integration has its own switch.
 
-## Integration (Marketplace / HACS)
+![Beta and stable](../images/wiki/beta-flow.svg)
 
-- Betas are GitHub **pre-releases** with a version like `0.57.0b1`.
-- HACS/Marketplace only offers them if you enable **Show beta versions** for *HA Panel*
-  (repository ⋮ › Redownload › toggle *Show beta versions*). Without it you only get stable releases.
+## Set it up
 
-## App (per display)
+1. **App:** sidebar **HA Panel** › display › **System › Updates** › **Update channel** = *Beta*.
+2. **Integration:** Marketplace/HACS › *HA Panel* › ⋮ › Redownload › **Show beta versions**.
+3. New versions appear as updates in Home Assistant (`update.<display>_app`, `update.ha_panel`). Install them there.
 
-- Each display has the setting **Update channel** (sidebar page **HA Panel** › *System* › *Updates*; German *Update-Kanal*).
-  Like other sidebar settings it can also be shown on the device as an entity (`select.<display>_update_channel`).
-  - **Stable** – only stable releases.
-  - **Beta** – pre-releases too (e.g. `2.27b1`). If the newest stable version is newer than the beta, the
-    display gets the stable version.
-- Where the beta comes from:
-  - Source `https://github.com/chochb/HA-Panel/releases/latest/download`: betas are found automatically
-    (newest GitHub pre-release).
-  - Any other source: set **Source for beta versions** under Integration › Configure › Source for app updates
-    (base URL with `hapanel.json` and `hapanel.apk`). Empty = no betas.
-- Going back: install the stable version via the update entity (*Install* with the stable version number), or
-  switch the channel back to **Stable** and wait for the next stable release.
+> [!TIP]
+> Put one display on *Beta* and keep the others on *Stable*. New displays get the channel most of your displays use.
 
-## Release flow (maintainer)
+## Typical setups
 
-1. Build and tag a beta: integration `v0.57.0b1` (manifest `0.57.0b1`), app `v2.27b1` (`versionName = "2.27b1"`,
-   `versionCode` +1). The release workflows mark versions ending in `aN`, `bN` or `rcN` as pre-release.
-2. Install on the maintainer's displays (channel *Beta*), test.
-3. OK → tag the stable version (`v0.57.0`, `v2.27`, `versionCode` +1). Everyone gets it.
+| If … | then … |
+|---|---|
+| a display is on *Stable* | it gets only stable releases |
+| a display is on *Beta* | it gets pre-releases too (e.g. `3.0b6`) |
+| a stable version is newer than the beta | the beta display gets the stable version |
+| you want to go back | install the stable version via the update entity, or switch to *Stable* and wait for the next release |
 
-Version order: `2.26` < `2.27b1` < `2.27b2` < `2.27`. The app's `versionCode` must rise with every build, betas
-included.
+<details>
+<summary>Where betas come from</summary>
+
+- Source `https://github.com/chochb/HA-Panel/releases/latest/download`: betas are found automatically (newest GitHub pre-release).
+- Any other source: set **Source for beta versions** under Integration › Configure › Source for app updates
+  (base URL with `hapanel.json` and `hapanel.apk`). Empty = no betas.
+- The update channel can also be an entity on the device (`select.<display>_update_channel`).
+
+</details>
+
+<details>
+<summary>Version order and release flow (maintainer)</summary>
+
+Version order: `2.53` < `3.0b1` < `3.0b2` < `3.0`. Integration betas look like `3.0.0b1`.
+
+1. Build and tag a beta: integration `v3.0.0b1` (manifest), app `v3.0b1` (`versionName`, `versionCode` +1).
+   Versions ending in `aN`, `bN` or `rcN` become pre-releases.
+2. Install on displays with channel *Beta*, test.
+3. OK → tag the stable version. Everyone gets it. The app's `versionCode` rises with every build, betas included.
+
+</details>

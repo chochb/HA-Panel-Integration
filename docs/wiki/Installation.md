@@ -1,27 +1,95 @@
 # Installation
 
-## Requirements
+Install the integration once; every display is then set up by a wizard in Home Assistant.
+
+![Setup wizard](../images/wiki/install-wizard.svg)
+
+## Set it up
+
+1. Settings › **Marketplace** (HA 2026.11+) or **HACS** › add the repository `https://github.com/chochb/HA-Panel-Integration`, install **HA Panel**, restart Home Assistant.
+2. Settings › Devices & services › **Add integration** › *HA Panel*. This adds the **HA Panel** page to the sidebar.
+3. Switch on **adb over Wi-Fi** on the display once (see below).
+4. The display appears under Settings › Devices & services › **Discovered**. Click **Add** (or *Add device* › IP address).
+5. Follow the wizard: what HA Panel replaces → adb → dashboard → functions → Shelly entities → self-check.
+
+> [!TIP]
+> Shelly Wall Displays that are already in the Shelly integration are discovered by themselves. Choose **Take over** in the wizard and your automations keep working with the same entity IDs.
+
+## Typical setups
+
+| If … | then … |
+|---|---|
+| it is a Shelly Wall Display in the Shelly integration | it shows up under *Discovered* |
+| it is an NSPanel Pro or a tablet | *Add device* › IP address, or install the app yourself |
+| you installed the app yourself and entered the HA address | the display waits under *Discovered* for approval |
+| port 5555 does not answer | the wizard shows the adb guide for this model |
+| the display asks “Allow USB debugging?” | tick **Always allow from this computer** and tap **Allow** |
+| the self-check shows red items | fix them and click **Check again** (also later under *System › Diagnostics*) |
+
+<details>
+<summary>Requirements</summary>
 
 - Home Assistant 2025.1 or newer (Marketplace from 2026.11, before that HACS)
-- An Android device in the same network as Home Assistant: Shelly Wall Display (X1, X1i, X2, X2i, XL), Sonoff
-  NSPanel Pro (Gen1, Gen2), an Android tablet or another Android wall panel (Android 7.0 or newer)
-- adb over Wi-Fi switched on once (see step 3); on some devices this needs a computer with `adb` and a USB cable
+- An Android device in the same network: Shelly Wall Display (X1, X1i, X2, X2i, XL), Sonoff NSPanel Pro (Gen1, Gen2),
+  an Android tablet or another Android wall panel (Android 7.0 or newer)
+- adb over Wi-Fi switched on once; on some devices this needs a computer with `adb` and a USB cable
 
-## 1. Integration
+</details>
 
-1. Home Assistant 2026.11+: Settings › **Marketplace** › add a repository by link › `https://github.com/chochb/HA-Panel-Integration`.
-   Older versions: HACS › ⋮ › **Custom repositories** › same URL, category **Integration**.
-2. Install **HA Panel**, restart Home Assistant.
-3. Settings › Devices & services › **Add integration** › *HA Panel*. Only one entry is allowed; it serves all displays.
+<details>
+<summary>adb on a Shelly Wall Display</summary>
 
-The integration adds the sidebar page **HA Panel** (admins only) with all display settings: one tab per display, then the
-sections *Overview*, *Screen* (incl. screensaver), *Thermostat*, *Functions* and *System*. Rarely used settings sit under
-*Advanced* at the bottom of each card. A section can be linked directly, e.g. `/hapanel#screen`.
-Status pills above each section show connection, versions and load; *Open device* leads to the HA device page. *?* in the
-header explains the page and lets you hide help icons or entity switches; a card's info icon opens detailed help with diagrams.
-The *⋮* menu of a card resets it to defaults or copies its settings to other displays.
+1. Display: Settings › General › About device. Tap the rows **Firmware (F)** and **Hardware (H)**:
+   - X2 with firmware 2.8.4 or newer: `H F H H F F F F`
+   - older firmware and other models: `F H F F H F H H`
+2. The Shelly developer options open. Tap **Open Android settings** › Developer options › **USB debugging** on.
+3. From firmware 2.8.5: turn on **Enable ADB over WiFi**. Older firmware: connect a computer by USB, run
+   `adb devices` (confirm on the display) and `adb tcpip 5555`, unplug. Port 5555 stays open after reboots.
 
-## 2. App source
+</details>
+
+<details>
+<summary>adb on an NSPanel Pro, tablet or other panel</summary>
+
+- **NSPanel Pro:** see [NSPanel Pro](NSPanel-Pro.md). It accepts adb without a prompt.
+- **Tablets:** Android settings › About › tap **Build number** 7 times › Developer options › **USB debugging** on.
+  Android 11+: **Wireless debugging** on; older: USB once, `adb devices`, confirm, `adb tcpip 5555`.
+  Some panels ship with adb on port 5555 already.
+- **Without adb:** install `hapanel.apk` yourself and enter the Home Assistant address in the app. The display then waits
+  under *Discovered* for approval. Updates and remote maintenance still need adb.
+
+</details>
+
+<details>
+<summary>What the wizard does, step by step</summary>
+
+1. **Model card:** what HA Panel replaces on this model, what stays, the way back.
+2. **adb:** checks port 5555 and connects with the integration's own adb key (confirm on the display, up to 60 s).
+3. **Dashboard:** suggestion = area name of the display.
+4. **Install:** the app becomes the home screen; HA user, token and key are set up (no extra approval).
+5. **Functions:** factory settings for the model type (proximity, screensaver, battery automation, local thermostat).
+   Everything can be changed later in the sidebar.
+6. **Shelly entities** (Shelly only): **Take over** (recommended: HA Panel entities get the previous IDs, Shelly
+   entities get `_shelly`, the Shelly entry is disabled), **Parallel** or **Only disable**.
+7. **Self-check:** connection, app version, access, adb, home screen, dashboard, screen, clock, temperature, relays and presence. Red items say what to do.
+
+The device type decides what is offered: relays, buttons and Stargate on Shelly, Android sleep off and lock-screen
+right on the NSPanel Pro, battery and camera on tablets.
+
+</details>
+
+<details>
+<summary>The HA Panel page in the sidebar</summary>
+
+One tab per display, then the sections *Overview*, *Screen*, *Thermostat*, *Features* and *System*. Rarely used
+settings open from tiles at the bottom of each card (e.g. *Appearance*, *Performance*). A section can be linked directly, e.g. `/hapanel#screen`.
+Status pills show connection, versions and load. *?* explains the page; the book icon opens this wiki; a card's
+info icon opens detailed help. The card menu *⋮* resets a card or copies its settings to other displays.
+
+</details>
+
+<details>
+<summary>App source and updates</summary>
 
 Integration › **Configure** › **Source for app updates**:
 
@@ -29,70 +97,11 @@ Integration › **Configure** › **Source for app updates**:
 https://github.com/chochb/HA-Panel/releases/latest/download
 ```
 
-Every 15 minutes the integration reads `hapanel.json` (version, SHA-256, notes) from that URL and downloads
-`hapanel.apk` when it is new. The previous version is kept (`hapanel-prev.apk`) so you can roll back from the
-update entity. If `hapanel.json` lists per-architecture APKs (`abis`), the smaller `hapanel-<abi>.apk` is
-installed on matching displays, otherwise the universal `hapanel.apk`. Leave the field empty to place `hapanel.apk` and `hapanel.json` in `/config/hapanel/` yourself.
+Every 15 minutes the integration reads `hapanel.json` (version, SHA-256, notes) and downloads `hapanel.apk` when it
+is new. The previous version is kept (`hapanel-prev.apk`) for a rollback. Per-architecture APKs (`abis`) are used
+where they match. Leave the field empty to place `hapanel.apk` and `hapanel.json` in `/config/hapanel/` yourself.
 
-## 3. adb on the device
+New app versions appear as `update.<display>_app`; installing keeps access, key and settings. Integration updates
+come through the Marketplace (or HACS). See also [Beta channel](Beta-Channel.md).
 
-The integration installs via adb over Wi-Fi on port 5555. This has to be switched on once.
-
-### Shelly Wall Display
-
-1. Display: Settings › General › About device. Tap the rows **Firmware (F)** and **Hardware (H)**:
-   - X2 with firmware 2.8.4 or newer: `H F H H F F F F`
-   - older firmware and other models: `F H F F H F H H`
-2. The Shelly developer options open. At the bottom tap **Open Android settings** › Developer options ›
-   **USB debugging** on.
-3. Connect the computer by USB:
-   ```
-   adb devices        # confirm the prompt on the display
-   adb tcpip 5555
-   ```
-   Unplug the cable. Port 5555 stays open after reboots.
-
-   From firmware 2.8.5 (X2i and others) you can skip the computer: turn on **Enable ADB over WiFi** in the developer options.
-
-### Sonoff NSPanel Pro
-
-See [NSPanel Pro › Install](NSPanel-Pro.md#install). The panel accepts adb without a confirmation prompt.
-
-### Android tablets and other panels
-
-1. Android settings › About › tap **Build number** 7 times – the developer options appear.
-2. Developer options › **USB debugging** on.
-3. Android 11 and newer: **Wireless debugging** on; older: connect by USB once, `adb devices`, confirm, `adb tcpip 5555`.
-   Some panels ship with adb on port 5555 already.
-
-Alternatively install `hapanel.apk` yourself and enter the Home Assistant address in the app's settings: the device
-then shows up in Home Assistant as a new display to approve (repair *“<device> wants to connect”*). Updates and remote maintenance
-still need adb.
-
-## 4. Set up a device
-
-Two ways, same wizard for every device type:
-
-- Integration › **Configure** › **Set up display** › IP address (and optional name).
-- **Repair “Set up HA Panel”** – shown for every wall display of the Shelly integration without HA Panel.
-
-Steps of the wizard:
-
-1. checks port 5555 (shows the adb guide again if closed),
-2. connects with the integration's own adb key – confirm **“Allow USB debugging?”** with
-   **Always allow from this computer** on the display (wait up to 60 s),
-3. asks for the dashboard (suggestion: area name of the display),
-4. installs the app, makes it the home screen, sets up HA user, token and key,
-5. Shelly only: offers to disable the display's Shelly entry.
-
-The device type is recognised by the app (model) and decides what is offered: relays, buttons and Stargate on Shelly,
-Android sleep off and lock-screen right on the NSPanel Pro, battery and camera on tablets.
-
-Shelly only: after the app has signed in, the repair **“Finish switch from Shelly”** lists automations, scripts, scenes,
-groups and helpers that use the Shelly entities and can hand over the entity IDs: Shelly entities get the
-suffix `_shelly`, the HA Panel entities take their previous IDs. Nothing else needs to change.
-
-## Updates
-
-New app versions appear as `update.<display>_app`. Installing an update keeps access, key and settings.
-Integration updates come through the Marketplace (or HACS) as usual.
+</details>

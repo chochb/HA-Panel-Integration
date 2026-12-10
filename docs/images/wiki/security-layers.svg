@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Display, approval and key, Home Assistant">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6b7a"/></marker></defs>
+  <rect x="0" y="0" width="720" height="170" rx="16" fill="#f4f6f9"/>
+  <g font-size="15" font-weight="600" text-anchor="middle">
+    <rect x="25" y="50" width="180" height="70" rx="14" fill="#fff" stroke="#1e88e5" stroke-width="2.5"/>
+    <text x="115" y="80" fill="#0d47a1">Display</text><text x="115" y="101" font-size="12" font-weight="400" fill="#5f6b7a">token + key</text>
+    <rect x="270" y="50" width="180" height="70" rx="14" fill="#fff" stroke="#fb8c00" stroke-width="2.5"/>
+    <text x="360" y="80" fill="#e65100">Approval</text><text x="360" y="101" font-size="12" font-weight="400" fill="#5f6b7a">key checked (SHA-256)</text>
+    <rect x="515" y="50" width="180" height="70" rx="14" fill="#fff" stroke="#43a047" stroke-width="2.5"/>
+    <text x="605" y="80" fill="#1b5e20">Home Assistant</text><text x="605" y="101" font-size="12" font-weight="400" fill="#5f6b7a">user “HA Panel”, no admin</text>
+  </g>
+  <g stroke="#5f6b7a" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M205 85 L268 85"/><path d="M450 85 L513 85"/></g>
+  <text x="360" y="150" font-size="12" fill="#5f6b7a" text-anchor="middle">adb: off in normal operation, opened only for installs, updates and remote maintenance</text>
+</svg>

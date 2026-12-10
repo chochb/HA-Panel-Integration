@@ -1,0 +1,109 @@
+# Installazione
+
+Installa l’integrazione una volta; poi ogni display si configura con una procedura guidata in Home Assistant.
+
+![Procedura guidata](../images/wiki/install-wizard.svg)
+
+## Configurazione
+
+1. Impostazioni › **Marketplace** (HA 2026.11+) o **HACS** › aggiungi il repository `https://github.com/chochb/HA-Panel-Integration`, installa **HA Panel**, riavvia Home Assistant.
+2. Impostazioni › Dispositivi e servizi › **Aggiungi integrazione** › *HA Panel*. Nella barra laterale compare la pagina **HA Panel**.
+3. Attiva una volta **adb via Wi-Fi** sul display (vedi sotto).
+4. Il display compare in Impostazioni › Dispositivi e servizi › **Rilevati**. Clicca **Aggiungi** (o *Aggiungi dispositivo* › indirizzo IP).
+5. Segui la procedura: cosa sostituisce HA Panel → adb → plancia → funzioni → entità Shelly → autotest.
+
+> [!TIP]
+> Gli Shelly Wall Display già presenti nell’integrazione Shelly vengono rilevati da soli. Scegli **Adotta** nella procedura e le tue automazioni continuano con gli stessi ID entità.
+
+## Casi tipici
+
+| Se … | allora … |
+|---|---|
+| è uno Shelly Wall Display dell’integrazione Shelly | compare in *Rilevati* |
+| è un NSPanel Pro o un tablet | *Aggiungi dispositivo* › indirizzo IP, o installa l’app da te |
+| hai installato l’app e inserito l’indirizzo di HA | il display attende l’approvazione in *Rilevati* |
+| la porta 5555 non risponde | la procedura mostra la guida adb per quel modello |
+| il display chiede «Consentire il debug USB?» | spunta **Consenti sempre da questo computer** e tocca **Consenti** |
+| l’autotest mostra punti rossi | correggili e clicca **Controlla di nuovo** (anche dopo in *Sistema › Diagnostica*) |
+
+<details>
+<summary>Requisiti</summary>
+
+- Home Assistant 2025.1 o successivo (Marketplace da 2026.11, prima HACS)
+- Un dispositivo Android nella stessa rete: Shelly Wall Display (X1, X1i, X2, X2i, XL), Sonoff NSPanel Pro (Gen1, Gen2),
+  un tablet Android o un altro pannello a parete Android (Android 7.0 o successivo)
+- adb via Wi-Fi attivato una volta; su alcuni dispositivi servono un computer con `adb` e un cavo USB
+
+</details>
+
+<details>
+<summary>adb su uno Shelly Wall Display</summary>
+
+1. Display: Impostazioni › Generale › Info dispositivo. Tocca le righe **Firmware (F)** e **Hardware (H)**:
+   - X2 con firmware 2.8.4 o successivo: `H F H H F F F F`
+   - firmware precedente e altri modelli: `F H F F H F H H`
+2. Si aprono le opzioni sviluppatore Shelly. Tocca **Apri impostazioni Android** › Opzioni sviluppatore › **Debug USB** attivo.
+3. Dal firmware 2.8.5: attiva **Enable ADB over WiFi**. Firmware precedente: collega un computer via USB, esegui
+   `adb devices` (conferma sul display) e `adb tcpip 5555`, scollega. La porta 5555 resta aperta dopo i riavvii.
+
+</details>
+
+<details>
+<summary>adb su NSPanel Pro, tablet o altro pannello</summary>
+
+- **NSPanel Pro:** vedi [NSPanel Pro](NSPanel-Pro.md). Accetta adb senza richiesta.
+- **Tablet:** Impostazioni Android › Info › tocca 7 volte **Numero build** › Opzioni sviluppatore › **Debug USB** attivo.
+  Android 11+: **Debug wireless** attivo; più vecchi: una volta via USB, `adb devices`, conferma, `adb tcpip 5555`.
+  Alcuni pannelli hanno già adb sulla porta 5555.
+- **Senza adb:** installa `hapanel.apk` da te e inserisci l’indirizzo di Home Assistant nell’app. Il display attende poi
+  l’approvazione in *Rilevati*. Aggiornamenti e manutenzione remota richiedono comunque adb.
+
+</details>
+
+<details>
+<summary>Cosa fa la procedura, passo per passo</summary>
+
+1. **Scheda modello:** cosa sostituisce HA Panel su questo modello, cosa resta, come tornare indietro.
+2. **adb:** controlla la porta 5555 e si collega con la chiave adb propria dell’integrazione (conferma sul display, fino a 60 s).
+3. **Plancia:** proposta = nome dell’area del display.
+4. **Installazione:** l’app diventa la schermata iniziale; utente HA, token e chiave vengono creati (nessuna approvazione extra).
+5. **Funzioni:** impostazioni di fabbrica per il tipo di modello (avvicinamento, salvaschermo, automazione batteria,
+   termostato locale). Tutto si cambia poi nella barra laterale.
+6. **Entità Shelly** (solo Shelly): **Adotta** (consigliato: le entità HA Panel prendono gli ID precedenti, quelle Shelly
+   `_shelly`, la voce Shelly viene disattivata), **In parallelo** o **Solo disattiva**.
+7. **Autotest:** connessione, versione app, accesso, adb, schermata iniziale, plancia, schermo, orologio, temperatura,
+   relè e presenza. I punti rossi dicono cosa fare.
+
+Il tipo di dispositivo decide cosa viene offerto: relè, pulsanti e Stargate su Shelly, sospensione Android disattivata e
+diritto di blocco sull’NSPanel Pro, batteria e fotocamera sui tablet.
+
+</details>
+
+<details>
+<summary>La pagina HA Panel nella barra laterale</summary>
+
+Una scheda per display, poi le sezioni *Panoramica*, *Schermo*, *Termostato*, *Funzionalità* e *Sistema*. Le impostazioni
+poco usate si aprono con riquadri in fondo a ogni card (es. *Aspetto*, *Prestazioni*). Una sezione si può collegare
+direttamente, es. `/hapanel#screen`. I chip di stato mostrano connessione, versioni e carico. *?* spiega la pagina;
+l’icona del libro apre questa wiki; l’icona info di una card apre l’aiuto dettagliato. Il menu *⋮* di una card la
+ripristina o copia le sue impostazioni su altri display.
+
+</details>
+
+<details>
+<summary>Sorgente dell’app e aggiornamenti</summary>
+
+Integrazione › **Configura** › **Sorgente aggiornamenti app**:
+
+```
+https://github.com/chochb/HA-Panel/releases/latest/download
+```
+
+Ogni 15 minuti l’integrazione legge `hapanel.json` (versione, SHA-256, note) e scarica `hapanel.apk` se è nuovo. La
+versione precedente resta (`hapanel-prev.apk`) per tornare indietro. Gli APK per architettura (`abis`) vengono usati se
+corrispondono. Lascia il campo vuoto per mettere tu `hapanel.apk` e `hapanel.json` in `/config/hapanel/`.
+
+Le nuove versioni dell’app compaiono come `update.<display>_app`; l’installazione mantiene accesso, chiave e
+impostazioni. Gli aggiornamenti dell’integrazione arrivano dal Marketplace (o HACS). Vedi anche [Canale beta](Beta-Channel.md).
+
+</details>

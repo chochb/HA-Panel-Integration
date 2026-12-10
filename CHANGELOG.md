@@ -2,6 +2,19 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0b7 (beta)
+
+- Wiki: all pages in the compact layout (picture or diagram, numbered steps, tip box, "if … then" table, reference
+  folded away), with seven new diagrams (presence, setup wizard, security, switching back, battery range, beta
+  channel, automatic dashboards). The setup page describes the new 3.0 wizard (Discovered › Add, take over Shelly
+  entities, self-check).
+- Wiki in all seven languages (EN, DE, FR, NL, ES, IT, PL). The book button opens the page in the language of the HA
+  Panel page, English when a page is missing. *Supported cards* is generated per language with folded card groups.
+- Language selection moved from the title bar into *System* (card *Language*) (HP-134).
+- Settings: rarely used options open as sub-menu tiles at the foot of each card instead of one *Advanced* block
+  (e.g. *Dashboard › Appearance / Display / Performance / Interaction*, *Photos › Readability / More sources* with a
+  *Try it* bar); areas show as tiles in the overview (HP-135).
+
 ## 3.0.0b6 (beta)
 
 - Wiki: new compact page layout (picture first, numbered steps, "if … then" table, details folded away). The wiki

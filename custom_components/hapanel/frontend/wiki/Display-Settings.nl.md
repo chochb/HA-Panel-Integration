@@ -1,0 +1,83 @@
+# Display-instellingen, zoom en gebaren
+
+De meeste instellingen staan in Home Assistant; het display heeft een eigen instellingenpagina voor wat je direct aan de muur wilt wijzigen.
+
+## Instellen
+
+1. Veeg op het display vanaf de eerste weergave naar rechts, of tik op het **tandwieltabblad** in de titelbalk.
+2. Kies een sectie: *Scherm*, *Weergave*, *Thermostaat*, *Meldingen*, *Gebaren* of *Systeem*.
+3. Wijzigingen gaan meteen naar Home Assistant (of bij de volgende inlog, als je offline bent).
+
+> [!TIP]
+> De instellingenpagina werkt zonder Home Assistant en vóór de installatie, bijv. om het HA-adres in te vullen.
+
+## Typische situaties
+
+| Als … | dan … |
+|---|---|
+| tekst te klein of te groot is | **Zoom** in stappen van 5 % (zijbalk *Dashboard* › *Weergave*, of op het display) |
+| je de tabbalk niet wilt | zet de **Titelbalk** uit; veeg om van weergave te wisselen |
+| het display naar één weergave moet terugkeren | **Startweergave**: terug nadat het scherm 10 s uit was |
+| met twee vingers omhoog vegen het licht moet uitzetten | automatisering op de *Vegen*-gebeurtenis `up_2` (voorbeeld hieronder) |
+| je een geheim gebaar wilt | instellingenpagina › *Gebaren* › opnemen en toewijzen |
+
+<details>
+<summary>Secties van de instellingenpagina</summary>
+
+| Sectie | Inhoud |
+|---|---|
+| Scherm | helderheid, automatische helderheid, automatisch uitschakelen, tijd tot uit, nadering, wekken bij aanraking, aanraakgeluid |
+| Weergave | licht/donker, thema, zoom, titelbalk |
+| Thermostaat | voorinstellingen, schema, sensor, zelfstandige modus zonder HA |
+| Meldingen | open meldingen, dempen, geluid, positie, veegrichtingen, gloeibalk, live-badges |
+| Gebaren | gebaren opnemen en toewijzen |
+| Systeem | verbinding en HA-adres, update, app herstarten, cache wissen, zoom/thema terugzetten, adb, log |
+
+Zelden gebruikte items staan op subpagina’s met een terugpijl.
+
+</details>
+
+<details>
+<summary>Zoom</summary>
+
+Zoom is een factor op de Android-systeemdichtheid in **stappen van 5 %** (100 % = systeem). X2 en X2i gaan tot 170 %
+(ongeveer een 240 px brede CSS-lay-out). In te stellen via de selectie-entiteit *Zoom*, de zijbalk (*Dashboard* ›
+*Weergave*) of de instellingenpagina. Zoom verandert het aantal kolommen van sectieweergaven zoals een smaller browservenster.
+
+</details>
+
+<details>
+<summary>Vegen tussen weergaven</summary>
+
+De pagina volgt je vinger; aangrenzende weergaven worden op de achtergrond voorbereid. Laat los na 18 % van de breedte (of
+met een snelle veeg) om te wisselen. Een inkeping bovenaan toont pictogram en titel van de doelweergave; het pictogram
+krijgt de primaire kleur zodra loslaten wisselt.
+
+</details>
+
+<details>
+<summary>Gebaar-gebeurtenissen en een voorbeeld</summary>
+
+| Gebeurtenis-entiteit | Gebeurtenistypen |
+|---|---|
+| *Vegen* | `from_left`, `from_right`, `from_top`, `from_bottom` (één vinger vanaf de rand), `left_2` … `down_3` (2–3 vingers) |
+| *Tikken* | `double_1`, `triple_1`, `long_1`, `tap_2` … `long_3` (2–3 vingers) |
+| *Gebaar* | je eigen opgenomen gebaren, op naam |
+| *Knop n*, *Aan/uit-knop*, *Ingang n druk* | `short`, `double`, `triple`, `long` |
+
+Eigen gebaren kunnen ook systeemfuncties starten: app herstarten, instellingen openen, startweergave, opnieuw verbinden.
+Standaard: **5 × tikken, dan omlaag vegen = app herstarten**.
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: event.kitchen_shelly_wall_display_x2_swipe
+    attribute: event_type
+    to: up_2
+actions:
+  - action: light.turn_off
+    target:
+      area_id: kitchen
+```
+
+</details>

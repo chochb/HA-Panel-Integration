@@ -1,29 +1,98 @@
 # Troubleshooting
 
-| Problem | What to do |
-|---|---|
-| Wizard: display does not answer on port 5555 | Switch on adb as in [Installation](Installation.md#3-adb-on-the-display); after a factory reset it is off again. |
-| Repair “allow adb access on the display” | Confirm “Allow USB debugging?” with *Always allow*. No prompt shown: run the action **HA Panel: allow adb access**. |
-| Repair “<display> wants to connect” after reinstalling the app | Expected: the new installation has a new key. Approve it. |
-| Repair “Dashboard … not supported” | The dashboard uses cards or options the app does not render. Replace them by tiles, remove them or ignore the finding. See [Contributing cards](Contributing-Cards.md) to add support. |
-| Display shows the Shelly app after a reboot | Sidebar › System: check whether it is set to Stargate; *Switch to HA Panel*. Fixed for the stuck case in integration 0.56.2 / app 2.23. |
-| Thermostat repair “sensor not reachable via Bluetooth” | Sensor too far away or battery empty; the display uses the value from HA meanwhile. Since app 2.27 the display switches Bluetooth on by itself and restarts it when Android stops accepting scans (at most hourly). |
-| Repair names the display “Pegasus”, “Jenna” or “Blake” | Android codenames; integration 0.58.0 renames such devices to the Shelly model name. |
-| Live activity disappeared after swiping | Since app 2.27 it runs on as a dynamic badge in the view's badge row (or the glow bar, if dynamic badges are off; with *start page only* it shows only there). Hold the badge to show it again. |
-| Update to a newer beta is not offered | Fixed in integration 0.58.0 (beta versions are compared correctly). |
-| Shelly display dims after a few seconds or turns black on its own | Shelly Stargate keeps running in the background and still applies its own display settings. Turn off dimming and screen off in the Stargate display settings; HA Panel's *Automatically turn off* and the screensaver take over. Since integration 2.4.6b1 HA Panel also switches off Android's own screen timeout whenever the display connects ([#32](https://github.com/chochb/HA-Panel-Integration/issues/32)). |
-| App update fails | Check that adb can be switched on (sidebar › System); check the app source URL in the integration options. |
+Find your problem below. Each answer starts with what to do.
 
-## Logs
+> [!TIP]
+> First look at **HA Panel › display › System › Diagnostics › Self-check**, and at **System › History** for what the display did and why.
 
-- Home Assistant: Settings › System › Logs, filter `hapanel`. For more detail:
+<details>
+<summary>The wizard says the display does not answer on port 5555</summary>
+
+Switch on adb as in [Installation](Installation.md). After a factory reset it is off again.
+
+</details>
+
+<details>
+<summary>Repair “allow adb access on the display”</summary>
+
+Confirm “Allow USB debugging?” with *Always allow*. No prompt shown: run the action **HA Panel: allow adb access**.
+
+</details>
+
+<details>
+<summary>“<display> wants to connect” after reinstalling the app</summary>
+
+Expected: the new installation has a new key. Approve it.
+
+</details>
+
+<details>
+<summary>Repair “Dashboard … not supported”</summary>
+
+The dashboard uses cards or options the app does not draw. Replace them (e.g. by tiles), remove them or ignore the
+issue. See [Supported cards](Cards.md) and [Contributing cards](Contributing-Cards.md).
+
+</details>
+
+<details>
+<summary>The display shows the Shelly app after a reboot</summary>
+
+Sidebar › System: check whether it is set to Stargate, then *Switch to HA Panel*.
+
+</details>
+
+<details>
+<summary>A Shelly display dims after a few seconds or turns black on its own</summary>
+
+Shelly Stargate still applies its own display settings in the background. Turn off dimming and screen off in the
+Stargate display settings; HA Panel's *Turn off automatically* and the screensaver take over. HA Panel also switches
+off Android's own screen timeout whenever the display connects.
+
+</details>
+
+<details>
+<summary>Thermostat repair “sensor not reachable via Bluetooth”</summary>
+
+The sensor is too far away or its battery is empty; meanwhile the display uses the value from HA. The display switches
+Bluetooth on by itself and restarts it when Android stops scanning (at most hourly).
+
+</details>
+
+<details>
+<summary>A live activity disappeared after swiping</summary>
+
+It runs on as a badge in the badge row (or the glow bar if live badges are off). Hold the badge to show it again.
+See [Notifications](Notifications.md).
+
+</details>
+
+<details>
+<summary>An app update fails or is not offered</summary>
+
+Check that adb can be switched on (sidebar › System) and the app source URL in the integration options. Betas only
+come with update channel *Beta* ([Beta channel](Beta-Channel.md)).
+
+</details>
+
+<details>
+<summary>The display is called “Pegasus”, “Jenna” or “Blake”</summary>
+
+These are Android codenames. HA Panel renames such devices to the model name; update the integration.
+
+</details>
+
+<details>
+<summary>Collect logs for an issue</summary>
+
+- Home Assistant: Settings › System › Logs, filter `hapanel`. More detail:
   ```yaml
   logger:
     logs:
       custom_components.hapanel: debug
   ```
-- Display (adb on): `adb logcat -G 4M` (bigger buffer, the camera decoder fills the default one), then
-  `adb logcat | grep -i hapanel`.
+- Display (adb on): `adb logcat -G 4M`, then `adb logcat | grep -i hapanel`.
 
-When opening an [issue](https://github.com/chochb/HA-Panel-Integration/issues), include display model, app and
-integration version and the log lines.
+Open an [issue](https://github.com/chochb/HA-Panel-Integration/issues) with display model, app and integration
+version and the log lines.
+
+</details>

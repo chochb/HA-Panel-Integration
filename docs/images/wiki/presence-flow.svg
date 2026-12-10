@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Presence: sensors decide whether live activities are shown">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6b7a"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="230" rx="16" fill="#f4f6f9"/>
+  <g font-size="16" font-weight="600" text-anchor="middle">
+    <rect x="25" y="80" width="170" height="70" rx="14" fill="#fff" stroke="#43a047" stroke-width="2.5"/>
+    <text x="110" y="110" fill="#1b5e20">Sensors</text>
+    <text x="110" y="132" font-size="12" font-weight="400" fill="#5f6b7a">motion, presence, person</text>
+    <rect x="275" y="80" width="170" height="70" rx="14" fill="#fff" stroke="#1e88e5" stroke-width="2.5"/>
+    <text x="360" y="110" fill="#0d47a1">Display</text>
+    <text x="360" y="132" font-size="12" font-weight="400" fill="#5f6b7a">someone there?</text>
+    <rect x="525" y="25" width="170" height="70" rx="14" fill="#fff" stroke="#8e24aa" stroke-width="2.5"/>
+    <text x="610" y="55" fill="#4a148c">Present</text>
+    <text x="610" y="77" font-size="12" font-weight="400" fill="#5f6b7a">live activities + badges</text>
+    <rect x="525" y="135" width="170" height="70" rx="14" fill="#263238"/>
+    <text x="610" y="165" fill="#fff">Absent</text>
+    <text x="610" y="187" font-size="12" font-weight="400" fill="#b0bec5">run on invisibly</text>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <path d="M195 115 L273 115" stroke="#5f6b7a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="234" y="105">on / home</text>
+    <path d="M445 105 L523 65" stroke="#5f6b7a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="470" y="70">detected</text>
+    <path d="M445 125 L523 165" stroke="#5f6b7a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="470" y="175">nobody for</text>
+    <text x="470" y="190" font-weight="600">Absent after</text>
+  </g>
+</svg>

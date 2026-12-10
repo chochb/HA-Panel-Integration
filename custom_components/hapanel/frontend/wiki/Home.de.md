@@ -1,0 +1,47 @@
+# HA Panel Wiki
+
+HA Panel zeigt deine Home-Assistant-Dashboards **nativ** auf Android-Wanddisplays und Tablets: schnell und ohne Browser.
+
+| Ich möchte … | Seite |
+|---|---|
+| ein Display einrichten | [Installation](Installation.md) |
+| steuern, wann der Bildschirm an, gedimmt oder aus ist | [Bildschirmsteuerung](Screen.md) |
+| im Ruhezustand Uhr, Fotos oder Wetter zeigen | [Bildschirmschoner](Screensaver.md) |
+| Mitteilungen und Live-Aktivitäten an ein Display senden | [Mitteilungen](Notifications.md) |
+| Dinge nur zeigen, wenn jemand im Raum ist | [Anwesenheit](Presence.md) |
+| Zoom, Titelleiste, Startseite oder Wischen ändern | [Display-Einstellungen](Display-Settings.md) |
+| Übersicht, Bereiche, simon42 oder Grafit nutzen | [Automatische Dashboards](Automatic-Dashboards.md) |
+| prüfen, ob meine Karten unterstützt werden | [Unterstützte Karten](Cards.md) · [M3 Cards](M3-Cards.md) |
+| einen Tablet-Akku schonen | [Akkuautomatik](Battery-Automation.md) |
+| ein Sonoff NSPanel Pro nutzen | [NSPanel Pro](NSPanel-Pro.md) |
+| neue Versionen zuerst testen | [Beta-Kanal](Beta-Channel.md) |
+| zur Original-App zurück oder deinstallieren | [Original-App und Deinstallation](Stargate-and-Uninstall.md) |
+| ein Problem lösen | [Fehlersuche](Troubleshooting.md) |
+| Unterstützung für eine Karte beitragen | [Karten beitragen](Contributing-Cards.md) |
+| verstehen, was wie geschützt ist | [Sicherheit](Security.md) |
+
+> [!TIP]
+> In Home Assistant öffnet das Buch-Symbol in der Kopfzeile der Seite **HA Panel** dieses Wiki in deiner Sprache.
+
+<details>
+<summary>Unterstützte Geräte</summary>
+
+- **Shelly Wall Display** X2, X2i, XL (im Alltag im Einsatz), X1i (Nutzerbericht), X1 (erster Bericht)
+- **Sonoff NSPanel Pro** 86/120 Gen1 und 86 Gen2 (siehe [NSPanel Pro](NSPanel-Pro.md))
+- **Android-Tablets** ab Android 7.0 (z. B. Teclast T65) und andere Android-Wandpanels
+  ([bitte melden](https://github.com/chochb/HA-Panel-Integration/issues/new))
+
+</details>
+
+<details>
+<summary>Aufbau</summary>
+
+- Die **Android-App** ([chochb/HA-Panel](https://github.com/chochb/HA-Panel)) zeichnet Lovelace nativ.
+- Die **Home-Assistant-Integration** ([chochb/HA-Panel-Integration](https://github.com/chochb/HA-Panel-Integration))
+  installiert, konfiguriert und verbindet die App.
+- README: [English](https://github.com/chochb/HA-Panel-Integration/blob/main/README.md) ·
+  [Deutsch](https://github.com/chochb/HA-Panel-Integration/blob/main/README.de.md)
+- Changelog: [App](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md) ·
+  [Integration](https://github.com/chochb/HA-Panel-Integration/blob/main/CHANGELOG.md)
+
+</details>

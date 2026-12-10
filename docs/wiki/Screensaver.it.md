@@ -1,0 +1,114 @@
+# Salvaschermo
+
+Quando nessuno tocca lo schermo, al suo posto mostra un orologio, foto, il meteo animato o una vista della plancia.
+
+![Stati dello schermo](../images/wiki/screen-states.svg)
+
+## Configurazione
+
+1. Apri **HA Panel** nella barra laterale, scegli il display, sezione **Schermo**, e attiva il **Salvaschermo**.
+2. Imposta **Tempo fino al salvaschermo** (secondi senza tocchi).
+3. Scegli il contenuto: **Orologio**, **Foto** o **Vista della plancia**.
+4. Con *Foto*: scegli la fonte (*Meteo*, *Tema*, *Proprie*, *Entità immagine*) e ogni quanto cambiano.
+
+> [!TIP]
+> Nel salvaschermo: scorri a sinistra/destra per la foto successiva/precedente, in alto per chiudere, in basso per spegnere lo schermo, doppio tocco per mettere in pausa.
+
+## Casi tipici
+
+| Se … | allora … |
+|---|---|
+| vuoi vedere il meteo esterno come immagine | *Foto* › fonte **Meteo**, **Meteo animato** attivo |
+| ti piacciono foto di natura o città | fonte **Tema** (chiave Pixabay gratuita) |
+| hai le tue foto in HA, Immich o Google Foto | fonte **Proprie** › cartelle multimediali |
+| vuoi vedere le telecamere a riposo | fonte **Entità immagine** (fino a 8, a rotazione o in griglia) |
+| le foto devono seguire il momento della giornata | cambio **Al cambio del momento della giornata** (foto proprie: cartelle come `Sunset`, `Night`) |
+| un'automazione deve mostrare il salvaschermo | `switch.<display>_screensaver` acceso (trattenuto, senza spegnimento auto; vedi [Controllo dello schermo](Screen.md)) |
+| il testo si legge male su una foto chiara | lo sfondo dietro orologio e info si adatta da solo (*Foto › Leggibilità*) |
+
+<details>
+<summary>Contenuti</summary>
+
+| Modalità | Mostra |
+|---|---|
+| Orologio | orologio digitale o analogico con data, meteo ed entità informative (calendario, attività, valori di sensori, in riproduzione); come la scheda orologio: data nell'orologio, tutti gli stili di quadrante, *Sfondo* = disco dietro il quadrante |
+| Foto | foto con orologio da **una fonte** |
+| Vista della plancia | una vista della plancia assegnata |
+
+Toccare il meteo o il blocco multimediale apre la finestra di dettaglio corrispondente. Attività live e badge possono
+comparire nel salvaschermo ([Notifiche](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Fonti foto e momento della giornata</summary>
+
+La scheda **Foto** inizia dalla fonte; sono mostrate solo le sue opzioni.
+
+| Fonte | Mostra | Opzioni |
+|---|---|---|
+| Meteo | foto secondo il meteo attuale (serve un'entità meteo, scheda *Salvaschermo* › Meteo) | fonte HA-Panel o Pixabay (+ soggetto), **Meteo animato** (vedi sotto), **Immagine previsione** (disattiva di default: una foto diurna per la previsione di oggi/domani nella rotazione) |
+| Tema | foto Pixabay su uno o più temi, indipendenti dal meteo: natura, paesaggio, montagne, mare, bosco, fiori, città, cielo | temi (scelta multipla); serve una chiave API Pixabay gratuita |
+| Proprie | cartelle multimediali di HA (anche Immich o Google Foto via HA); URL immagine in *Altre fonti* | cartelle |
+| Entità immagine | fino a 8 entità `image.` / `camera.` | rotazione o griglia, intervallo di aggiornamento (nuova immagine telecamera), riempi o mostra intera |
+
+Le immagini meteo seguono il **momento della giornata** secondo l'altezza del sole (alba, giorno, tramonto, notte): foto per
+alba, tramonto e notte, foto diurne colorate nel crepuscolo. Le foto HA-Panel sono CC0 / pubblico dominio e
+vengono dal [repository dell'app](https://github.com/chochb/HA-Panel/tree/main/weather)
+([crediti](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Home Assistant cerca e serve le foto
+Pixabay (la chiave non lascia mai HA); **Non adatta** nasconde per sempre la foto Pixabay attuale.
+
+**Momento della giornata in 6 passi** secondo l'altezza del sole: notte (sotto −6°), aurora (−6…0°, in salita), alba (0…8°),
+giorno, tramonto (8…0°, in discesa), crepuscolo (0…−6°).
+
+**Foto proprie per momento della giornata:** con il cambio *Al cambio del momento della giornata* il salvaschermo mostra solo foto
+la cui sottocartella o nome contiene una parola del momento, ad es. una cartella `Screensaver` con sottocartelle `Dawn`,
+`Sunrise`, `Day`, `Sunset`, `Dusk`, `Night` (valgono anche le parole nelle altre lingue del pannello; *Morning* conta
+come alba, *Evening* come tramonto), o nomi come `lago_sunset.jpg`. Se un passo non ha foto si usa il passo
+più ampio (mattina/sera), poi foto senza tale parola e poi foto diurne. Viene letto un solo livello di sottocartelle.
+**Prova momento della giornata** (Meteo, Tema, Proprie) mostra per 2 minuti le immagini del momento scelto mentre il
+salvaschermo è attivo.
+
+</details>
+
+<details>
+<summary>Il meteo dietro il vetro (animazioni)</summary>
+
+Con la fonte *Meteo* e **Meteo animato** attivo, il salvaschermo compone l'immagine in quattro livelli, ispirati ad Apple Meteo:
+
+1. **Foto** – colorata secondo il meteo (pioggia più scura e desaturata, notte più blu).
+2. **Meteo in profondità** – pioggia, neve, grandine, fulmini, nebbia, vento, sole e stelle tra la foto e il vetro.
+3. **Vetro trasparente** – gocce, cristalli, condensa o polvere *sul* vetro che rifrangono la foto.
+4. **Orologio e info** davanti.
+
+| Meteo | Cosa si muove | |
+|---|---|---|
+| **Soleggiato** | raggi di sole, riflesso dell'obiettivo, polvere nella luce | ![Soleggiato: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/sunny.webp) |
+| **Parzialmente nuvoloso** | raggi più tenui, ombre di nuvole, polvere | ![Parzialmente nuvoloso: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/partlycloudy.webp) |
+| **Nuvoloso** | ombre di nuvole alla deriva, foto smorzata | ![Nuvoloso: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/cloudy.webp) |
+| **Piovoso** | strisce sottili su tre profondità; le gocce sul vetro scivolano, si uniscono e rifrangono la foto | ![Piovoso: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/rainy.webp) |
+| **Acquazzone** | pioggia più fitta a cortine, gocce più numerose e grandi | ![Acquazzone: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/pouring.webp) |
+| **Temporale** | fulmine ramificato che illumina la scena, pioggia | ![Temporale: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/lightning-rainy.webp) |
+| **Neve** | fiocchi su tre profondità, cristalli che si sciolgono sul vetro, brina negli angoli | ![Neve: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/snowy.webp) |
+| **Grandine** | chicchi che rimbalzano sul vetro | ![Grandine: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/hail.webp) |
+| **Nebbia** | vetro appannato, rivoli che lasciano tracce pulite | ![Nebbia: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/fog.webp) |
+| **Ventoso** | raffiche che crescono e calano, brandelli di nuvole, polvere su tre profondità | ![Ventoso: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/windy.webp) |
+| **Notte serena** | stelle che brillano solo nelle zone scure della foto, stelle cadenti | ![Notte serena: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/clear-night.webp) |
+
+Registrato nell'emulatore (profilo Shelly Wall Display XL) con le foto HA-Panel. I dispositivi Android 8 (X2) disegnano
+metà delle particelle a 20 fps. **Provare › Prova meteo** mostra qualsiasi meteo per 2 minuti mentre il
+salvaschermo è attivo, **Prova momento della giornata** qualsiasi momento. Le foto del repository che mostrano già gocce su un
+vetro vengono saltate mentre l'animazione è attiva.
+
+</details>
+
+<details>
+<summary>Cambio foto e transizione</summary>
+
+| Impostazione | Opzioni |
+|---|---|
+| Cambio immagine | attivatori combinabili: dopo un tempo, al cambio del momento della giornata (Meteo, Tema, Proprie: le foto seguono mattina, giorno, sera o notte), al cambio del meteo (Meteo); nessuno = resta la prima immagine. Entità immagine: *Cambia dopo* più intervallo di aggiornamento |
+| Transizione | dissolvenza, dissolvenza con zoom lento (Ken Burns), taglio |
+| Durata transizione | 200–5000 ms (non con *taglio*) |
+
+</details>

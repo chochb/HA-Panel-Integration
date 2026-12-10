@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Setup wizard steps">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6b7a"/></marker></defs>
+  <rect x="0" y="0" width="720" height="150" rx="16" fill="#f4f6f9"/>
+  <g font-size="13" font-weight="600" text-anchor="middle">
+    <rect x="14" y="45" width="96" height="60" rx="12" fill="#fff" stroke="#43a047" stroke-width="2.5"/>
+    <text x="62" y="72" fill="#1b5e20">Discovered</text><text x="62" y="90" font-size="11" font-weight="400" fill="#5f6b7a">or IP address</text>
+    <rect x="130" y="45" width="96" height="60" rx="12" fill="#fff" stroke="#1e88e5" stroke-width="2.5"/>
+    <text x="178" y="72" fill="#0d47a1">Model</text><text x="178" y="90" font-size="11" font-weight="400" fill="#5f6b7a">replaces / stays</text>
+    <rect x="246" y="45" width="96" height="60" rx="12" fill="#fff" stroke="#1e88e5" stroke-width="2.5"/>
+    <text x="294" y="72" fill="#0d47a1">adb</text><text x="294" y="90" font-size="11" font-weight="400" fill="#5f6b7a">allow once</text>
+    <rect x="362" y="45" width="96" height="60" rx="12" fill="#fff" stroke="#1e88e5" stroke-width="2.5"/>
+    <text x="410" y="72" fill="#0d47a1">Dashboard</text><text x="410" y="90" font-size="11" font-weight="400" fill="#5f6b7a">install app</text>
+    <rect x="478" y="45" width="96" height="60" rx="12" fill="#fff" stroke="#1e88e5" stroke-width="2.5"/>
+    <text x="526" y="72" fill="#0d47a1">Functions</text><text x="526" y="90" font-size="11" font-weight="400" fill="#5f6b7a">Shelly: take over</text>
+    <rect x="594" y="45" width="112" height="60" rx="12" fill="#fff" stroke="#8e24aa" stroke-width="2.5"/>
+    <text x="650" y="72" fill="#4a148c">Self-check</text><text x="650" y="90" font-size="11" font-weight="400" fill="#5f6b7a">all green = done</text>
+  </g>
+  <g stroke="#5f6b7a" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M110 75 L128 75"/><path d="M226 75 L244 75"/><path d="M342 75 L360 75"/><path d="M458 75 L476 75"/><path d="M574 75 L592 75"/>
+  </g>
+</svg>

@@ -1,0 +1,109 @@
+# Installation
+
+Die Integration einmal installieren; jedes Display richtest du danach mit einem Assistenten in Home Assistant ein.
+
+![Einrichtungsassistent](../images/wiki/install-wizard.svg)
+
+## Einrichten
+
+1. Einstellungen › **Marketplace** (HA 2026.11+) oder **HACS** › Repository `https://github.com/chochb/HA-Panel-Integration` hinzufügen, **HA Panel** installieren, Home Assistant neu starten.
+2. Einstellungen › Geräte & Dienste › **Integration hinzufügen** › *HA Panel*. Damit kommt die Seite **HA Panel** in die Seitenleiste.
+3. Am Display einmal **adb über WLAN** einschalten (siehe unten).
+4. Das Display erscheint unter Einstellungen › Geräte & Dienste › **Entdeckt**. **Hinzufügen** klicken (oder *Gerät hinzufügen* › IP-Adresse).
+5. Dem Assistenten folgen: was HA Panel ersetzt → adb → Dashboard → Funktionen → Shelly-Entitäten → Selbsttest.
+
+> [!TIP]
+> Shelly Wall Displays, die schon in der Shelly-Integration sind, werden von selbst entdeckt. Im Assistenten **Übernehmen** wählen, dann laufen deine Automationen mit denselben Entitäts-IDs weiter.
+
+## Typische Fälle
+
+| Wenn … | dann … |
+|---|---|
+| es ein Shelly Wall Display in der Shelly-Integration ist | erscheint es unter *Entdeckt* |
+| es ein NSPanel Pro oder Tablet ist | *Gerät hinzufügen* › IP-Adresse, oder die App selbst installieren |
+| du die App selbst installiert und die HA-Adresse eingetragen hast | wartet das Display unter *Entdeckt* auf Freigabe |
+| Port 5555 nicht antwortet | zeigt der Assistent die adb-Anleitung für dieses Modell |
+| das Display „USB-Debugging zulassen?“ fragt | **Von diesem Computer immer zulassen** ankreuzen und **Zulassen** tippen |
+| der Selbsttest rote Punkte zeigt | beheben und **Erneut prüfen** klicken (auch später unter *System › Diagnose*) |
+
+<details>
+<summary>Voraussetzungen</summary>
+
+- Home Assistant 2025.1 oder neuer (Marketplace ab 2026.11, davor HACS)
+- Ein Android-Gerät im selben Netz: Shelly Wall Display (X1, X1i, X2, X2i, XL), Sonoff NSPanel Pro (Gen1, Gen2),
+  ein Android-Tablet oder ein anderes Android-Wandpanel (Android 7.0 oder neuer)
+- adb über WLAN einmal eingeschaltet; bei manchen Geräten braucht das einen Computer mit `adb` und ein USB-Kabel
+
+</details>
+
+<details>
+<summary>adb an einem Shelly Wall Display</summary>
+
+1. Display: Einstellungen › Allgemein › Über das Gerät. Auf die Zeilen **Firmware (F)** und **Hardware (H)** tippen:
+   - X2 mit Firmware 2.8.4 oder neuer: `H F H H F F F F`
+   - ältere Firmware und andere Modelle: `F H F F H F H H`
+2. Die Shelly-Entwickleroptionen öffnen sich. **Android-Einstellungen öffnen** › Entwickleroptionen › **USB-Debugging** an.
+3. Ab Firmware 2.8.5: **ADB über WLAN aktivieren** einschalten. Ältere Firmware: Computer per USB anschließen,
+   `adb devices` (am Display bestätigen) und `adb tcpip 5555`, abstecken. Port 5555 bleibt nach Neustarts offen.
+
+</details>
+
+<details>
+<summary>adb an NSPanel Pro, Tablet oder anderem Panel</summary>
+
+- **NSPanel Pro:** siehe [NSPanel Pro](NSPanel-Pro.md). Es nimmt adb ohne Abfrage an.
+- **Tablets:** Android-Einstellungen › Über das Telefon › 7 × auf **Build-Nummer** tippen › Entwickleroptionen › **USB-Debugging** an.
+  Android 11+: **Debugging über WLAN** an; älter: einmal per USB, `adb devices`, bestätigen, `adb tcpip 5555`.
+  Manche Panels haben adb auf Port 5555 schon an.
+- **Ohne adb:** `hapanel.apk` selbst installieren und in der App die Home-Assistant-Adresse eintragen. Das Display wartet
+  dann unter *Entdeckt* auf Freigabe. Updates und Fernwartung brauchen trotzdem adb.
+
+</details>
+
+<details>
+<summary>Was der Assistent Schritt für Schritt tut</summary>
+
+1. **Modellkarte:** was HA Panel bei diesem Modell ersetzt, was bleibt, der Rückweg.
+2. **adb:** prüft Port 5555 und verbindet mit dem eigenen adb-Schlüssel der Integration (am Display bestätigen, bis 60 s).
+3. **Dashboard:** Vorschlag = Bereichsname des Displays.
+4. **Installieren:** die App wird Startbildschirm; HA-Benutzer, Token und Schlüssel werden eingerichtet (keine extra Freigabe).
+5. **Funktionen:** Werkseinstellungen für den Modelltyp (Annäherung, Schoner, Akkuautomatik, lokales Thermostat).
+   Alles lässt sich später in der Seitenleiste ändern.
+6. **Shelly-Entitäten** (nur Shelly): **Übernehmen** (empfohlen: HA-Panel-Entitäten bekommen die bisherigen IDs,
+   Shelly-Entitäten `_shelly`, der Shelly-Eintrag wird deaktiviert), **Parallel** oder **Nur deaktivieren**.
+7. **Selbsttest:** Verbindung, App-Version, Zugang, adb, Startbildschirm, Dashboard, Bildschirm, Uhr, Temperatur,
+   Relais und Anwesenheit. Rote Punkte sagen, was zu tun ist.
+
+Der Gerätetyp entscheidet, was angeboten wird: Relais, Tasten und Stargate bei Shelly, Android-Ruhezustand aus und
+Sperrbildschirm-Recht beim NSPanel Pro, Akku und Kamera bei Tablets.
+
+</details>
+
+<details>
+<summary>Die Seite HA Panel in der Seitenleiste</summary>
+
+Ein Reiter je Display, dann die Bereiche *Übersicht*, *Bildschirm*, *Thermostat*, *Funktionen* und *System*. Selten
+genutzte Einstellungen öffnen sich über Kacheln unten in jeder Karte (z. B. *Aussehen*, *Leistung*). Ein Bereich lässt sich direkt verlinken, z. B.
+`/hapanel#screen`. Status-Chips zeigen Verbindung, Versionen und Last. *?* erklärt die Seite; das Buch-Symbol öffnet
+dieses Wiki; das Info-Symbol einer Karte öffnet die ausführliche Hilfe. Das Kartenmenü *⋮* setzt eine Karte zurück
+oder kopiert ihre Einstellungen auf andere Displays.
+
+</details>
+
+<details>
+<summary>App-Quelle und Updates</summary>
+
+Integration › **Konfigurieren** › **Quelle für App-Updates**:
+
+```
+https://github.com/chochb/HA-Panel/releases/latest/download
+```
+
+Alle 15 Minuten liest die Integration `hapanel.json` (Version, SHA-256, Notizen) und lädt `hapanel.apk`, wenn sie neu
+ist. Die vorherige Version bleibt (`hapanel-prev.apk`) für ein Zurück. APKs je Architektur (`abis`) werden genutzt,
+wo sie passen. Feld leer lassen, um `hapanel.apk` und `hapanel.json` selbst in `/config/hapanel/` abzulegen.
+
+Neue App-Versionen erscheinen als `update.<display>_app`; die Installation behält Zugang, Schlüssel und Einstellungen.
+Integrations-Updates kommen über den Marketplace (oder HACS). Siehe auch [Beta-Kanal](Beta-Channel.md).
+
+</details>

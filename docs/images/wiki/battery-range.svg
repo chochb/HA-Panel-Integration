@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Battery kept between 20 and 80 percent">
+  <rect x="0" y="0" width="720" height="150" rx="16" fill="#f4f6f9"/>
+  <rect x="60" y="50" width="600" height="44" rx="10" fill="#fff" stroke="#5f6b7a" stroke-width="2"/>
+  <rect x="62" y="52" width="58" height="40" rx="8" fill="#e53935" opacity=".25"/>
+  <rect x="180" y="52" width="360" height="40" fill="#43a047" opacity=".25"/>
+  <line x1="180" y1="40" x2="180" y2="104" stroke="#1e88e5" stroke-width="3"/>
+  <line x1="540" y1="40" x2="540" y2="104" stroke="#1e88e5" stroke-width="3"/>
+  <g font-size="13" text-anchor="middle">
+    <text x="91" y="77" fill="#b71c1c" font-weight="600">&lt;10 %</text>
+    <text x="360" y="77" fill="#1b5e20" font-weight="600">kept here</text>
+    <text x="180" y="124" fill="#0d47a1" font-weight="600">20 %: charging on</text>
+    <text x="540" y="124" fill="#0d47a1" font-weight="600">80 %: charging off</text>
+    <text x="91" y="124" fill="#b71c1c">always charge</text>
+  </g>
+</svg>

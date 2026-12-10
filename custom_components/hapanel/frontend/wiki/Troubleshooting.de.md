@@ -1,0 +1,98 @@
+# Fehlersuche
+
+Such dein Problem unten. Jede Antwort beginnt mit dem, was zu tun ist.
+
+> [!TIP]
+> Schau zuerst in **HA Panel › Display › System › Diagnose › Selbsttest** und unter **System › Verlauf**, was das Display getan hat und warum.
+
+<details>
+<summary>Der Assistent sagt, das Display antwortet nicht auf Port 5555</summary>
+
+adb wie unter [Installation](Installation.md) einschalten. Nach einem Werksreset ist es wieder aus.
+
+</details>
+
+<details>
+<summary>Reparatur „adb-Zugriff am Display erlauben“</summary>
+
+„USB-Debugging zulassen?“ mit *Immer zulassen* bestätigen. Kommt keine Abfrage: Aktion **HA Panel: adb-Zugriff erlauben** ausführen.
+
+</details>
+
+<details>
+<summary>„&lt;Display&gt; möchte sich verbinden“ nach Neuinstallation der App</summary>
+
+Erwartet: die neue Installation hat einen neuen Schlüssel. Freigeben.
+
+</details>
+
+<details>
+<summary>Reparatur „Dashboard … nicht unterstützt“</summary>
+
+Das Dashboard nutzt Karten oder Optionen, die die App nicht zeichnet. Ersetzen (z. B. durch Kacheln), entfernen oder
+den Befund ignorieren. Siehe [Unterstützte Karten](Cards.md) und [Karten beitragen](Contributing-Cards.md).
+
+</details>
+
+<details>
+<summary>Das Display zeigt nach einem Neustart die Shelly-App</summary>
+
+Seitenleiste › System: prüfen, ob es auf Stargate steht, dann *Zu HA Panel wechseln*.
+
+</details>
+
+<details>
+<summary>Ein Shelly-Display dimmt nach wenigen Sekunden oder wird von selbst schwarz</summary>
+
+Shelly Stargate wendet im Hintergrund weiter seine eigenen Display-Einstellungen an. Dimmen und Ausschalten in den
+Stargate-Display-Einstellungen abschalten; *Automatisch ausschalten* und der Schoner von HA Panel übernehmen. HA Panel
+schaltet außerdem bei jeder Verbindung Androids eigenes Bildschirm-Timeout ab.
+
+</details>
+
+<details>
+<summary>Thermostat-Reparatur „Sensor per Bluetooth nicht erreichbar“</summary>
+
+Der Sensor ist zu weit weg oder sein Akku leer; bis dahin nutzt das Display den Wert aus HA. Das Display schaltet
+Bluetooth selbst ein und startet es neu, wenn Android nicht mehr scannt (höchstens stündlich).
+
+</details>
+
+<details>
+<summary>Eine Live-Aktivität ist nach dem Wischen verschwunden</summary>
+
+Sie läuft als Badge in der Badge-Reihe weiter (oder als Leuchtleiste, wenn Live-Badges aus sind). Badge halten, um sie
+wieder zu zeigen. Siehe [Mitteilungen](Notifications.md).
+
+</details>
+
+<details>
+<summary>Ein App-Update scheitert oder wird nicht angeboten</summary>
+
+Prüfen, ob adb eingeschaltet werden kann (Seitenleiste › System), und die App-Quelle in den Integrationsoptionen.
+Betas gibt es nur mit Update-Kanal *Beta* ([Beta-Kanal](Beta-Channel.md)).
+
+</details>
+
+<details>
+<summary>Das Display heißt „Pegasus“, „Jenna“ oder „Blake“</summary>
+
+Das sind Android-Codenamen. HA Panel benennt solche Geräte in den Modellnamen um; Integration aktualisieren.
+
+</details>
+
+<details>
+<summary>Logs für ein Issue sammeln</summary>
+
+- Home Assistant: Einstellungen › System › Protokolle, Filter `hapanel`. Mehr Details:
+  ```yaml
+  logger:
+    logs:
+      custom_components.hapanel: debug
+  ```
+- Display (adb an): `adb logcat -G 4M`, dann `adb logcat | grep -i hapanel`.
+
+Ein [Issue](https://github.com/chochb/HA-Panel-Integration/issues) mit Displaymodell, App- und Integrationsversion
+und den Logzeilen öffnen.
+
+</details>

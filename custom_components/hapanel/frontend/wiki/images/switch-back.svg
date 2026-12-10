@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Switch between HA Panel and the original app">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e88e5"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6b7a"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="170" rx="16" fill="#f4f6f9"/>
+  <g font-size="15" font-weight="600" text-anchor="middle">
+    <rect x="60" y="45" width="200" height="75" rx="14" fill="#fff" stroke="#1e88e5" stroke-width="2.5"/>
+    <text x="160" y="78" fill="#0d47a1">HA Panel</text><text x="160" y="99" font-size="12" font-weight="400" fill="#5f6b7a">home screen</text>
+    <rect x="460" y="45" width="200" height="75" rx="14" fill="#fff" stroke="#5f6b7a" stroke-width="2.5"/>
+    <text x="560" y="78" fill="#37474f">Original app</text><text x="560" y="99" font-size="12" font-weight="400" fill="#5f6b7a">Stargate, eWeLink, launcher</text>
+  </g>
+  <path d="M262 70 L458 70" stroke="#5f6b7a" stroke-width="2" fill="none" marker-end="url(#b)"/>
+  <path d="M458 100 L262 100" stroke="#1e88e5" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <g font-size="12" text-anchor="middle"><text x="360" y="62" fill="#5f6b7a">Switch to …</text><text x="360" y="118" fill="#1e88e5">Switch to HA Panel</text></g>
+  <text x="360" y="152" font-size="12" fill="#5f6b7a" text-anchor="middle">HA Panel stays installed and idles; settings are kept</text>
+</svg>

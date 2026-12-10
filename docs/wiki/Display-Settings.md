@@ -1,52 +1,62 @@
-# Settings on the display, zoom and gestures
+# Display settings, zoom and gestures
 
-## Settings page on the display
+Most settings live in Home Assistant; the display has its own settings page for what you want to change right at the wall.
 
-Swipe right from the first view, or tap the **gear tab** in the title bar. The page uses the theme of your
-dashboard and works without HA and before setup. Changes made offline reach the integration at the next
-sign-in.
+## Set it up
+
+1. On the display, swipe right from the first view, or tap the **gear tab** in the title bar.
+2. Pick a section: *Screen*, *Appearance*, *Thermostat*, *Notifications*, *Gestures* or *System*.
+3. Changes go to Home Assistant at once (or at the next sign-in, if offline).
+
+> [!TIP]
+> The settings page works without Home Assistant and before setup, e.g. to enter the HA address.
+
+## Typical setups
+
+| If … | then … |
+|---|---|
+| text is too small or too big | **Zoom** in 5 % steps (sidebar *Dashboard* › *Display*, or on the display) |
+| you do not want the tab bar | switch off **Title bar**; swipe to change views |
+| the display should return to one view | **Start page**: back there after the screen was off for 10 s |
+| two fingers swiping up should switch off the lights | automation on the *Swipe* event `up_2` (example below) |
+| you want a secret gesture | settings page › *Gestures* › record it and assign it |
+
+<details>
+<summary>Settings page sections</summary>
 
 | Section | Contents |
 |---|---|
-| Screen | brightness, auto brightness, turn off automatically, time until off, proximity, wake on touch |
+| Screen | brightness, auto brightness, turn off automatically, time until off, proximity, wake on touch, touch sound |
 | Appearance | light/dark mode, theme, zoom, title bar |
 | Thermostat | presets, schedule, sensor, stand-alone mode without HA |
-| Notifications | open notifications, mute, sound, position, swipe directions, glow bar, dynamic badges |
+| Notifications | open notifications, mute, sound, position, swipe directions, glow bar, live badges |
 | Gestures | record gestures and assign them |
-| System | connection and HA address, update, restart app (with confirmation), clear cache, reset zoom/theme, adb, log |
+| System | connection and HA address, update, restart app, clear cache, reset zoom/theme, adb, log |
 
-Rarely used items sit on sub-pages with a back arrow; the back button closes them.
+Rarely used items sit on sub-pages with a back arrow.
 
-## Proximity
+</details>
 
-Select *Proximity* (sidebar › display › *Screen*): nothing, screensaver or dashboard. See
-[Screen control](Screen.md).
+<details>
+<summary>Zoom</summary>
 
-## Zoom
+Zoom is a factor of the Android system density in **5 % steps** (100 % = system). The X2 and X2i go up to 170 %
+(about a 240 px wide CSS layout). Set it via the *Zoom* select entity, the sidebar (*Dashboard* › *Display*) or the
+settings page. Zoom changes the column count of sections views like a narrower browser window would.
 
-Zoom is a factor of the Android system density in **5 % steps** (100 % = system). The X2 and X2i go up to
-170 %, which is about a 240 px wide CSS layout. Set it
+</details>
 
-- in HA: the *Zoom* select entity of the display, or the sidebar **HA Panel** › display › *Appearance* (under *Advanced*), or
-- on the display: settings page › *Appearance*.
+<details>
+<summary>Swiping between views</summary>
 
-Zoom changes the column count of sections views the same way a narrower browser window would.
+The page follows your finger; neighbouring views are prepared in the background. Release after 18 % of the width (or
+with a quick flick) to change the view. A notch at the top shows icon and title of the target view; its icon turns to
+the primary colour once releasing will switch.
 
-## Title bar and start page
+</details>
 
-- The *Title bar* switch shows or hides the bar with the view tabs. Without it, swipe to change views.
-- **Start page** (*Home view* switch, view chosen in the sidebar): after the screen was off for
-  10 s, the display goes back to that view and closes open dialogs.
-
-## Swiping between views
-
-The page follows your finger; the neighbouring views are prepared in the background. Release after 18 % of
-the width (or with a quick flick) to change the view. A notch at the top shows icon and title of the target
-view; its icon turns to the primary colour once releasing will switch.
-
-## Gestures
-
-Entity IDs follow the Shelly scheme (`event.<room>_shelly_wall_display_<model>_…`).
+<details>
+<summary>Gesture events and an example</summary>
 
 | Event entity | Event types |
 |---|---|
@@ -55,11 +65,8 @@ Entity IDs follow the Shelly scheme (`event.<room>_shelly_wall_display_<model>_�
 | *Gesture* | your own recorded gestures, by name |
 | *Button n*, *Power button*, *Input n press* | `short`, `double`, `triple`, `long` |
 
-**Own gestures:** settings page › *Gestures* › record a combination of taps, holds and swipes (also with
-several fingers), then assign it to a system function – restart app, open settings, start page, reconnect –
-or send it to HA as an event. Default: **tap 5 × then swipe down = restart app**.
-
-Example automation:
+Own gestures can also trigger system functions: restart app, open settings, start page, reconnect.
+Default: **tap 5 × then swipe down = restart app**.
 
 ```yaml
 triggers:
@@ -72,3 +79,5 @@ actions:
     target:
       area_id: kitchen
 ```
+
+</details>

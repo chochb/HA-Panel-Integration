@@ -1,0 +1,113 @@
+# Schermbeveiliging
+
+Als niemand het display aanraakt, toont het in plaats daarvan een klok, foto’s, bewegend weer of een dashboardweergave.
+
+![Schermtoestanden](../images/wiki/screen-states.svg)
+
+## Instellen
+
+1. Open **HA Panel** in de zijbalk, kies het display, sectie **Scherm**, en zet de **Schermbeveiliging** aan.
+2. Stel **Tijd tot schermbeveiliging** in (seconden zonder aanraking).
+3. Kies de inhoud: **Klok**, **Foto's** of **Dashboardweergave**.
+4. Bij *Foto's*: kies de bron (*Weer*, *Thema*, *Eigen*, *Afbeeldingsentiteiten*) en hoe vaak de foto’s wisselen.
+
+> [!TIP]
+> Op de schermbeveiliging: veeg links/rechts voor volgende/vorige foto, omhoog om te sluiten, omlaag om het scherm uit te zetten, dubbeltik voor pauze.
+
+## Typische situaties
+
+| Als … | dan … |
+|---|---|
+| je het weer buiten als beeld wilt | *Foto's* › bron **Weer**, **Bewegend weer** aan |
+| je van natuur- of stadsfoto’s houdt | bron **Thema** (gratis Pixabay-sleutel) |
+| je eigen foto’s in HA, Immich of Google Foto’s hebt | bron **Eigen** › mediamappen |
+| je in rust camera’s wilt zien | bron **Afbeeldingsentiteiten** (tot 8, wisselend of raster) |
+| foto’s bij het tijdstip moeten passen | fotowissel **Bij wisseling van tijdstip** (eigen foto’s: mappen zoals `Sunset`, `Night`) |
+| een automatisering de schermbeveiliging moet tonen | `switch.<display>_screensaver` aan (vastgehouden, geen auto-uit; zie [Schermbediening](Screen.md)) |
+| tekst slecht leesbaar is op een lichte foto | de achtergrond achter klok en info past zich vanzelf aan (*Foto's › Leesbaarheid*) |
+
+<details>
+<summary>Inhoud</summary>
+
+| Modus | Toont |
+|---|---|
+| Klok | digitale of analoge klok met datum, weer en info-entiteiten (agenda, taken, sensorwaarden, nu aan het spelen); zoals de klokkaart: datum in de klok, alle wijzerplaatstijlen, *Achtergrond* = schijf achter de wijzerplaat |
+| Foto's | foto’s met klok uit **één bron** |
+| Dashboardweergave | één weergave van het toegewezen dashboard |
+
+Tikken op het weer of het mediablok opent het bijbehorende meer-info-venster. Live-activiteiten en badges kunnen op de
+schermbeveiliging verschijnen ([Meldingen](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Fotobronnen en tijdstip</summary>
+
+De kaart **Foto's** begint met de bron; alleen haar opties worden getoond.
+
+| Bron | Toont | Opties |
+|---|---|---|
+| Weer | foto’s passend bij het huidige weer (weerentiteit nodig, kaart *Schermbeveiliging* › Weer) | fotobron HA-Panel of Pixabay (+ motief), **Bewegend weer** (zie hieronder), **Verwachtingsbeeld** (standaard uit: een dagfoto voor de verwachting van vandaag/morgen in de wissel) |
+| Thema | Pixabay-foto’s over een of meer onderwerpen, los van het weer: natuur, landschap, bergen, zee, bos, bloemen, stad, lucht | onderwerpen (meervoudige keuze); gratis Pixabay-API-sleutel nodig |
+| Eigen | HA-mediamappen (ook Immich of Google Foto’s via HA); afbeeldings-URL onder *Meer bronnen* | mappen |
+| Afbeeldingsentiteiten | tot 8 `image.`- / `camera.`-entiteiten | wisselend of raster, vernieuwingsinterval (nieuw camerabeeld), vullen of geheel tonen |
+
+De weerbeelden volgen het **tijdstip** naar zonnestand (ochtendschemering, dag, avondschemering, nacht): foto’s voor
+schemering en nacht, dagfoto’s in de schemering gekleurd. HA-Panel-foto’s zijn CC0 / publiek domein en komen uit de
+[app-repository](https://github.com/chochb/HA-Panel/tree/main/weather)
+([bronvermelding](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Pixabay-foto’s worden door Home
+Assistant gezocht en geleverd (de sleutel verlaat HA nooit); **Past niet** verbergt de huidige Pixabay-foto voorgoed.
+
+**Tijdstip in 6 stappen** naar zonnestand: nacht (onder −6°), ochtendschemering (−6…0°, stijgend), zonsopkomst (0…8°),
+dag, zonsondergang (8…0°, dalend), avondschemering (0…−6°).
+
+**Eigen foto’s per tijdstip:** met de trigger *Bij wisseling van tijdstip* toont de schermbeveiliging alleen foto’s
+waarvan de submap of bestandsnaam een tijdstipwoord bevat, bijv. een mediamap `Screensaver` met submappen `Dawn`,
+`Sunrise`, `Day`, `Sunset`, `Dusk`, `Night` (woorden in de andere paneeltalen werken ook; *Morning* telt als zonsopkomst,
+*Evening* als zonsondergang), of bestandsnamen als `meer_sunset.jpg`. Heeft een stap geen foto’s, dan geldt de grovere
+stap (ochtend/avond), dan foto’s zonder zo’n woord, dan dagfoto’s. Er wordt maar één submapniveau gelezen. **Tijdstip
+testen** (Weer, Thema, Eigen) toont 2 minuten lang de beelden van een gekozen tijdstip terwijl de schermbeveiliging loopt.
+
+</details>
+
+<details>
+<summary>Weer achter glas (animaties)</summary>
+
+Met bron *Weer* en **Bewegend weer** aan bouwt de schermbeveiliging het beeld in vier lagen, geïnspireerd door Apple Weer:
+
+1. **Foto** – per weertype gekleurd (regen donkerder en minder verzadigd, nacht blauwer).
+2. **Weer in de diepte** – regen, sneeuw, hagel, bliksem, mist, wind, zon en sterren tussen foto en glas.
+3. **Helder glas** – druppels, kristallen, condens of stof die *op* het glas zitten en de foto breken.
+4. **Klok en info** vooraan.
+
+| Weer | Wat beweegt | |
+|---|---|---|
+| **Zonnig** | zonnestralen, lensreflectie, stof in het licht | ![Zonnig: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/sunny.webp) |
+| **Half bewolkt** | zachtere stralen, drijvende wolkenschaduwen, stof | ![Half bewolkt: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/partlycloudy.webp) |
+| **Bewolkt** | drijvende wolkenschaduwen, gedempte foto | ![Bewolkt: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/cloudy.webp) |
+| **Regen** | fijne strepen in drie dieptes; druppels op het glas glijden, smelten samen en breken de foto | ![Regen: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/rainy.webp) |
+| **Stortregen** | dichtere regen met gordijnen, meer en grotere druppels | ![Stortregen: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/pouring.webp) |
+| **Onweer** | vertakte bliksem die de scène verlicht, regen | ![Onweer: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/lightning-rainy.webp) |
+| **Sneeuw** | vlokken in drie dieptes, kristallen die op het glas smelten, rijp in de hoeken | ![Sneeuw: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/snowy.webp) |
+| **Hagel** | hagelstenen die van het glas stuiteren | ![Hagel: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/hail.webp) |
+| **Mist** | beslagen glas, straaltjes trekken heldere sporen | ![Mist: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/fog.webp) |
+| **Winderig** | aanzwellende en afnemende windstoten, wolkenflarden, stof in drie dieptes | ![Winderig: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/windy.webp) |
+| **Heldere nacht** | twinkelende sterren alleen in donkere delen van de foto, vallende sterren | ![Heldere nacht: animatie](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/clear-night.webp) |
+
+Opgenomen in de emulator (profiel Shelly Wall Display XL) met de HA-Panel-foto’s. Android 8-apparaten (X2) tekenen de
+helft van de deeltjes met 20 fps. **Uitproberen › Weer testen** toont 2 minuten lang elk weer terwijl de
+schermbeveiliging loopt, **Tijdstip testen** elk tijdstip. Repositoryfoto’s die al druppels op glas tonen, worden tijdens
+de animatie overgeslagen.
+
+</details>
+
+<details>
+<summary>Fotowissel en overgang</summary>
+
+| Instelling | Opties |
+|---|---|
+| Fotowissel | triggers, vrij te combineren: na een tijd, bij wisseling van tijdstip (Weer, Thema, Eigen: foto’s passen dan bij ochtend, dag, avond of nacht), bij weerwissel (Weer); geen = eerste beeld blijft. Afbeeldingsentiteiten: *Wisselen na* plus vernieuwingsinterval |
+| Overgang | overvloeien, overvloeien met trage zoom (Ken Burns), harde overgang |
+| Overgangsduur | 200–5000 ms (niet bij *harde overgang*) |
+
+</details>

@@ -23,7 +23,7 @@ The display goes from **Dashboard** to **Screensaver** to **Off** by itself, and
 |---|---|
 | nobody touches the display | screensaver after the set time |
 | the screensaver runs long enough | the screen turns off (*Turn off automatically*) |
-| someone walks past | screensaver or dashboard (*Wake-up › Proximity*) |
+| someone walks past | screensaver or dashboard (*Wake-up › Approach*) |
 | the doorbell rings | dashboard: automation with `light.turn_on` |
 | the room is empty | screen off: automation with `light.turn_off` |
 
@@ -67,7 +67,7 @@ Doorbell → `light.turn_on` (dashboard). Away → `light.turn_off`.
 <details>
 <summary>All settings</summary>
 
-*Display* and *Screensaver now* (the controls above) are under *Overview* › *Now*.
+*Display* and *Screensaver now* (the controls above) are under *Overview* › *Current*.
 
 | Setting | Meaning |
 |---|---|
@@ -75,12 +75,12 @@ Doorbell → `light.turn_on` (dashboard). Away → `light.turn_off`.
 | Turn off automatically | turns the screen off after *Time until off* without touch |
 | Time until off | waiting time; with screensaver counted from its start |
 | Wake on touch | a touch turns the dark screen on |
-| Proximity | nothing / screensaver / dashboard |
+| Approach | nothing / screensaver / dashboard |
 | Notification | nothing / screensaver / dashboard; important ones always dashboard |
 | Automatic brightness, Dark up to, Bright from | brightness from the light sensor (independent of *Turn off automatically*) |
 
 Card *Screensaver* in section *Screen* (on/off switch in the card header; settings only when enabled): content, clock, weather, photo sources, info entities and media
-players; transitions, seconds, date, cover and *Brightness in screensaver* (0 = as dashboard) under *Advanced*.
+players; tiles *Gestures in screensaver*, *Screensaver brightness* (0 = as dashboard) and *Layout*. Card *Photos*: tiles *Image rotation*, *Readability*, *Weather display* and the *Try it* bar.
 
 </details>
 
@@ -92,7 +92,7 @@ players; transitions, seconds, date, cover and *Brightness in screensaver* (0 = 
 | No touch for *Time until screensaver* | Dashboard → screensaver (if the screensaver is on) |
 | No touch for *Time until off* | screensaver (or dashboard without screensaver) → off, only with *Turn off automatically*. With screensaver the time counts from its start |
 | Touch | dashboard (from off only with *Wake on touch*). The waking touch does not trigger a tap; a swipe works right away |
-| Proximity / notification | wakes to the chosen target: nothing, screensaver or dashboard. Waking only raises the state, never lowers it, and restarts the timers |
+| Approach / notification | wakes to the chosen target: nothing, screensaver or dashboard. Waking only raises the state, never lowers it, and restarts the timers |
 | Important notification (`importance`/`priority` high or max) | always to the dashboard; low/min never wake |
 
 </details>
@@ -105,7 +105,7 @@ players; transitions, seconds, date, cover and *Brightness in screensaver* (0 = 
 | Select *Screen state* (off/saver/on) | light *Screen* + switch *Screensaver* |
 | Buttons *Wake screen* / *Put screen to sleep* | `light.turn_on` / `light.turn_off` |
 | Switch *Screen saver enabled* (was really auto-off) | sidebar setting *Turn off automatically* |
-| Switch *Wake on proximity* | select *Proximity* |
+| Switch *Wake on proximity* | select *Approach* |
 | Proximity *Wake* / *Wake and end screensaver* | *Screensaver* / *Dashboard* |
 | Notification wake *always/important/never* (app only) | *Notification* nothing/screensaver/dashboard (sidebar and app) |
 
