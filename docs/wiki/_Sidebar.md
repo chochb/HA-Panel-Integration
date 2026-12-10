@@ -10,7 +10,7 @@
 - [Screensaver](Screensaver.md)
 - [Presence](Presence.md)
 - [Battery automation (tablets)](Battery-Automation.md)
-- [Stargate and uninstall](Stargate-and-Uninstall.md)
+- [Original app and uninstall](Stargate-and-Uninstall.md)
 - [Sonoff NSPanel Pro](NSPanel-Pro.md)
 - [Beta channel](Beta-Channel.md)
 - [Troubleshooting](Troubleshooting.md)

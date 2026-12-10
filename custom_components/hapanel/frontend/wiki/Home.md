@@ -1,9 +1,13 @@
 # HA Panel Wiki
 
-HA Panel is a native Home Assistant dashboard, built for Shelly Wall Displays (tested: X2, X2i, XL; compatible but
-not tested yet: X1, X1i – [please report](https://github.com/chochb/HA-Panel-Integration/issues/new)). It also
-runs on Android tablets (reported working: Teclast T65, with battery sensor) and, experimentally, on the Sonoff
-NSPanel Pro. It consists of
+HA Panel is a native Home Assistant dashboard for Android wall displays and tablets:
+
+- **Shelly Wall Display** X2, X2i, XL (in daily use), X1i (user report), X1 (first report),
+- **Sonoff NSPanel Pro** 86/120 Gen1 and 86 Gen2 (user-tested, see [NSPanel Pro](NSPanel-Pro.md)),
+- **Android tablets** from Android 7.0 (e.g. Teclast T65) and other Android wall panels
+  ([please report](https://github.com/chochb/HA-Panel-Integration/issues/new)).
+
+It consists of
 
 - the **Android app** ([chochb/HA-Panel](https://github.com/chochb/HA-Panel)) that renders Lovelace natively, and
 - the **Home Assistant integration** ([chochb/HA-Panel-Integration](https://github.com/chochb/HA-Panel-Integration))
@@ -26,7 +30,7 @@ Start with the README ([English](https://github.com/chochb/HA-Panel-Integration/
 - [Screensaver](Screensaver.md) – clock, photos, weather images, photo change, dashboard page
 - [Presence](Presence.md) – live activities and badges only when someone is there; optional screen actions
 - [Battery automation](Battery-Automation.md) – Android tablets: keep the battery between 20 and 80 % (device or outlet)
-- [Stargate and uninstall](Stargate-and-Uninstall.md) – switch back to the Shelly app, uninstall, factory reset
+- [Original app and uninstall](Stargate-and-Uninstall.md) – switch back to Shelly Stargate, eWeLink or the previous home screen, uninstall, factory reset
 - [Troubleshooting](Troubleshooting.md)
 - [Contributing cards](Contributing-Cards.md) – card packages (JSON, no app update), AI prompt and pull request path for new cards
 - Changelog: [app](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md) · [integration](https://github.com/chochb/HA-Panel-Integration/blob/main/CHANGELOG.md)

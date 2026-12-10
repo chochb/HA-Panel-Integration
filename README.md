@@ -6,8 +6,9 @@
 ![Version](https://img.shields.io/badge/version-2.4-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**Your Home Assistant dashboard, native on your wall display.**
-For Android tablets and wall displays (Shelly X1/X2/XL, Sonoff NSPanel Pro, …).
+**Your Home Assistant dashboard, native on your wall display or tablet.**
+For Android wall displays and tablets: Shelly Wall Display X1/X2/XL, Sonoff NSPanel Pro, Android tablets and other
+Android wall panels.
 
 [Deutsch](README.de.md) · [Wiki](docs/wiki/Home.md) · [Android app](https://github.com/chochb/HA-Panel)
 
@@ -16,18 +17,18 @@ For Android tablets and wall displays (Shelly X1/X2/XL, Sonoff NSPanel Pro, …)
 ![HA Panel on a Shelly Wall Display XL: native dashboard with tiles, weather forecast, chips and media](docs/images/screens/hero-xl.jpg)
 <sub>Screenshot from a Shelly Wall Display XL (visionOS theme, dark).</sub>
 
-HA Panel replaces the Shelly app on a Shelly Wall Display with an Android app that draws your Lovelace
-dashboard **natively** – no WebView, no browser, no kiosk hacks. It starts fast, scrolls smoothly even on the
-small X2 and keeps running for weeks. (The Shelly app shows HA in a WebView; the HA Companion App can be installed on the
-X2i and XL but is quite sluggish there.) This repository holds the Home Assistant integration (`hapanel`) that
+HA Panel is an Android app that draws your Lovelace dashboard **natively** – no WebView, no browser, no kiosk
+hacks. It starts fast, scrolls smoothly even on small, slow panels and keeps running for weeks. On a wall display it
+takes the place of the maker's app (Shelly, Sonoff eWeLink), on a tablet the place of a kiosk browser or the HA
+Companion App; the original app stays installed and you can switch back at any time. It also uses the device's own
+hardware: relays, buttons, light, proximity and temperature sensors, battery. This repository holds the Home Assistant integration (`hapanel`) that
 installs, configures and connects the app; the app itself lives in
 [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 
-> **Status: 2.0 – stable on Shelly Wall Displays.** New in 2.0: [automatic dashboards](#automatic-dashboards)
-> (the HA Overview, simon42, Grafit and other strategy dashboards). HA Panel runs every day on four displays (X2, X2i, XL)
-> and is no longer a pre-release for these devices. New features still arrive on the optional
-> [beta channel](#beta-versions-optional) first. You can always switch back to the Shelly app – see
-> [Back to the Shelly app](#-back-to-the-shelly-app).
+> **Status: stable.** HA Panel runs every day on Shelly Wall Displays (X2, X2i, XL); users run it on the Sonoff
+> NSPanel Pro (Gen1 and Gen2), the X1i and Android tablets. New features arrive on the optional
+> [beta channel](#beta-versions-optional) first. You can always switch back to the original app – see
+> [Back to the original app](#-back-to-the-original-app).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/performance/performance-en-dark.svg">
@@ -37,13 +38,14 @@ installs, configures and connects the app; the app itself lives in
 ## Contents
 
 [Supported devices](#supported-devices) · [Screenshots](#screenshots) · [Features](#features) ·
-[Installation](#installation) · [Security](#-security-model) · [Back to the Shelly app](#-back-to-the-shelly-app) ·
+[Installation](#installation) · [Security](#-security-model) · [Back to the original app](#-back-to-the-original-app) ·
 [Troubleshooting](#troubleshooting) · [Contributing](#contributing) · [Support](#support)
 
 ## Supported devices
 
-HA Panel is **built for Shelly Wall Displays** and uses their hardware (relays, sensors, buttons) directly.
-The app itself is a normal Android app and also runs **on Android tablets** (hardware there: battery sensor, camera as motion sensor).
+HA Panel runs on **Android 7.0 or newer** and uses the hardware of each device directly. The integration recognises
+the device type and only offers what it has: relays and buttons on wall displays, battery and camera on tablets,
+switching back to the maker's app where there is one.
 
 | Device | Status | Android | Hardware HA Panel uses |
 |---|---|---|---|
@@ -63,7 +65,7 @@ The app itself is a normal Android app and also runs **on Android tablets** (har
 > *X1i*). Every report moves a device from 🟡 to ✅. Reports for other Android wall panels are welcome too.
 
 You need Home Assistant **2025.1** or newer, the display in the same network, and **adb over Wi-Fi** switched
-on once ([how](#3-enable-adb-on-the-display-once)).
+on once ([how](#3-enable-adb-on-the-device-once)).
 
 ## Screenshots
 
@@ -392,7 +394,11 @@ separate switches:
 The app beta needs the GitHub source from step 2; it is found automatically. Betas may contain bugs – use
 them on a display you can reach. Details: [wiki](https://github.com/chochb/HA-Panel-Integration/wiki/Beta-Channel).
 
-### 3. Enable adb on the display (once)
+### 3. Enable adb on the device (once)
+
+The integration installs and maintains the app over adb (Wi-Fi, port 5555). Switch it on once:
+
+**Shelly Wall Display**
 
 1. On the display: Settings › General › About device. Tap the **Firmware (F)** and **Hardware (H)** rows:
    - X2 from firmware 2.8.4: `H F H H F F F F`
@@ -403,16 +409,28 @@ them on a display you can reach. Details: [wiki](https://github.com/chochb/HA-Pa
 3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`.
    From firmware 2.8.5 (X2i and others) just turn on **Enable ADB over WiFi** in the developer options instead – no computer needed ([#28](https://github.com/chochb/HA-Panel-Integration/issues/28)).
 
-### 4. Set up the display
+**Sonoff NSPanel Pro:** turn on developer mode and ADB in the eWeLink app or on the panel – see
+[Wiki › NSPanel Pro](docs/wiki/NSPanel-Pro.md).
 
-Displays known to the **Shelly integration** get a repair **“Set up HA Panel”**; any other display:
-integration › **Configure** › **Set up display** › IP address. The wizard checks adb, asks you to confirm
-**“Allow USB debugging? – Always allow”** on the display, lets you pick a dashboard and installs the app.
-Afterwards the repair **“Finish switch from Shelly”** can disable the Shelly entry and hand the entity IDs
-over. Details: [Wiki › Installation](docs/wiki/Installation.md).
+**Android tablets and other panels:** Android settings › About › tap **Build number** 7 times, then Developer
+options › **USB debugging** (and **Wireless debugging** / `adb tcpip 5555` by USB once). Some panels ship with adb
+on port 5555 already.
 
-**Shelly:** turn off dimming and screen off in the Shelly Stargate display settings before or after setup. Stargate keeps
-running in the background and would otherwise dim or turn off the screen next to HA Panel ([#32](https://github.com/chochb/HA-Panel-Integration/issues/32)).
+### 4. Set up the device
+
+Integration › **Configure** › **Set up display** › IP address – the same wizard for every device type. Displays
+known to the **Shelly integration** also get a repair **“Set up HA Panel”**. The wizard checks adb, asks you to
+confirm **“Allow USB debugging? – Always allow”** on the device (the NSPanel Pro does not ask), lets you pick a
+dashboard and installs the app as the home screen. It recognises the device type and sets up what it needs, e.g.
+Android's own screen sleep off on the NSPanel Pro. Details: [Wiki › Installation](docs/wiki/Installation.md).
+
+**Shelly:** afterwards the repair **“Finish switch from Shelly”** can disable the Shelly entry and hand the entity
+IDs over. Turn off dimming and screen off in the Shelly Stargate display settings before or after setup. Stargate
+keeps running in the background and would otherwise dim or turn off the screen next to HA Panel
+([#32](https://github.com/chochb/HA-Panel-Integration/issues/32)).
+
+**Tablets:** you can also install the APK yourself and sign in from the app (Home Assistant URL); the display then
+appears in Home Assistant as a new display to approve.
 
 ## <img src="docs/images/icons/security.svg" width="28" align="top" alt=""> Security model
 
@@ -427,19 +445,18 @@ running in the background and would otherwise dim or turn off the screen next to
 
 More: [Wiki › Security](docs/wiki/Security.md).
 
-## <img src="docs/images/icons/switch.svg" width="28" align="top" alt=""> Back to the Shelly app
+## <img src="docs/images/icons/switch.svg" width="28" align="top" alt=""> Back to the original app
 
-![Switching between HA Panel and the Shelly app, uninstall and factory reset](docs/images/switchover.svg)
+![Switching between HA Panel and the original app, uninstall and factory reset](docs/images/switchover.svg)
 
 Sidebar **HA Panel** › display › **Advanced**:
 
-- **Switch to Shelly Stargate:** the Shelly app becomes the home screen again, HA Panel stays installed but
-  idle, the Shelly entry is enabled and entity IDs go back to Shelly. **Switch to HA Panel** reverses it.
+- **Switch to the original app:** the app the device came with becomes the home screen again – Shelly Stargate on
+  Shelly Wall Displays, eWeLink on the Sonoff NSPanel Pro, the HA Companion App or the previous launcher on
+  tablets. HA Panel stays installed but idle. On Shelly displays the Shelly entry is enabled again and the entity
+  IDs go back to Shelly. **Switch to HA Panel** reverses it.
 - **Uninstall HA Panel:** removes the app and the display; settings are kept for a later reinstall.
-- **Factory reset:** uninstall, then reset the display through Shelly (Wi-Fi and settings are lost).
-
-Switching to Stargate and the factory reset exist only on Shelly Wall Displays. On Android tablets and the NSPanel
-Pro they are hidden; uninstalling just removes the app and Android uses its own home screen again.
+- **Factory reset** (Shelly only): uninstall, then reset the display through Shelly (Wi-Fi and settings are lost).
 
 ## Troubleshooting
 
