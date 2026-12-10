@@ -190,16 +190,8 @@ bleibt für den Browser in HA installiert; das Display braucht dessen JavaScript
 button-card kann `custom_fields`, Sperre, PIN-Schutz, Tooltips, Spinner und Livebild als Hintergrund.
 Alle unterstützten Kartentypen mit ihren Optionen: [Supported cards](docs/wiki/Cards.md) (Wiki, Englisch).
 
-**Kartenpakete** (ab App 2.27): Eine Karte, die die App nicht kennt, lässt sich **ohne App-Update** als kleines
-JSON-Paket ergänzen, das sie aus unterstützten Karten (Kachel, Entitäten, Raster …) zusammensetzt.
-
-- **Katalog:** Pakete im App-Repository lädt jedes Display automatisch, z. B. die Home-Connect-Gerätekarten.
-  Liste und Format: [Kartenpakete](https://github.com/chochb/HA-Panel/blob/main/cards/README.md).
-- **Eigene:** Datei nach `/config/www/hapanel/cards/` legen und dort in `index.json` eintragen; die Displays laden
-  sie bei der nächsten Verbindung. Ein lokales Paket ersetzt ein Katalogpaket für denselben Kartentyp.
-- **Von einer KI schreiben lassen:** [PROMPT.md](https://github.com/chochb/HA-Panel/blob/main/cards/PROMPT.md); gute Pakete per Pull Request teilen.
-
-Stattdessen native Unterstützung für eine Karte: [Contributing cards](docs/wiki/Contributing-Cards.md).
+Home-Connect-Gerätekarten (Spülmaschine, Trockner, Waschmaschine, Backofen, Kaffee) sind eingebaut. Eine Karte, die die App noch nicht kennt:
+[Contributing cards](docs/wiki/Contributing-Cards.md) (anfragen oder nativ ergänzen).
 
 ### <img src="docs/images/icons/repair.svg" width="28" align="top" alt=""> Dashboard-Prüfung mit Reparaturen
 
