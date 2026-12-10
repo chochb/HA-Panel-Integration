@@ -84,7 +84,7 @@ async def async_run(hass: HomeAssistant, dev_id: str) -> list[dict[str, str]]:
     else:
         diff = abs(int(clock.get("ms") or 0) / 1000 - time.time())
         tz_ok = not clock.get("tz") or clock.get("tz") == hass.config.time_zone
-        detail = f"{int(diff)} s · {clock.get('tz') or '?'}"
+        detail = f"{int(diff)} s · {clock.get('tz') or '?'}" + ("" if tz_ok else f" ≠ {hass.config.time_zone}")
         out.append(_item("clock", OK if diff < CLOCK_TOLERANCE and tz_ok else WARN, detail))
 
     # 6. Bildschirm und Schoner melden ihren Zustand
@@ -105,7 +105,8 @@ async def async_run(hass: HomeAssistant, dev_id: str) -> list[dict[str, str]]:
     # 8. Funktionen: Relais lesbar, Temperatur kommt (nur lesen)
     hw = hub.hw.get(dev_id) or {}
     hardware = dev.get("hardware") if isinstance(dev.get("hardware"), dict) else {}
-    want_relays = int(hardware.get("relays") or 0) and "relay_1" not in (dev.get("off") or [])
+    n_relays = max(int(hardware.get("relays") or 0), len(hw.get("relays") or []) if isinstance(hw.get("relays"), list) else 0)
+    want_relays = n_relays and "relay_1" not in (dev.get("off") or [])
     if want_relays:
         out.append(_item("relays", OK if isinstance(hw.get("relays"), list) and hw["relays"] else WARN))
     if provided(hub, dev_id, "temperature") and isinstance(dev.get("providers"), dict) and "temperature" not in (dev.get("off") or []):

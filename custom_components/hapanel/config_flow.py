@@ -207,6 +207,8 @@ class HaPanelConfigFlow(StandaloneSteps, ConfigFlow, domain=DOMAIN):
         return None
 
     async def async_step_wait(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        from .devices import get_hub
+
         if self._wait_task is None:
             async def _run() -> None:
                 end = time.monotonic() + ONLINE_TIMEOUT
@@ -214,7 +216,11 @@ class HaPanelConfigFlow(StandaloneSteps, ConfigFlow, domain=DOMAIN):
                     found = self._find_device()
                     if found:
                         self.dev_id = found
+                        # Ausstattung und Anbieter (Funktionen, Selbstprüfung) kommen mit den ersten Meldungen der App
+                        settle = time.monotonic() + 4 * SETTLE
                         await asyncio.sleep(SETTLE)
+                        while time.monotonic() < settle and not isinstance((get_hub(self.hass).devices.get(found) or {}).get("providers"), dict):
+                            await asyncio.sleep(POLL)
                         return
                     await asyncio.sleep(POLL)
 
