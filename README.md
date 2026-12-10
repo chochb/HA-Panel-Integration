@@ -182,16 +182,8 @@ HA for the browser; the display does not need its JavaScript. Details and known 
 supports `custom_fields`, lock, PIN protection, tooltips, spinner and live-stream backgrounds.
 Every supported card type with its options: [Supported cards](docs/wiki/Cards.md).
 
-**Card packages** (since app 2.27): a card the app does not know can be added **without an app update** as a
-small JSON package that builds it from supported cards (tile, entities, grid …).
-
-- **Catalog:** packages in the app repository are loaded by every display automatically – e.g. the Home Connect
-  appliance cards. List and format: [Card packages](https://github.com/chochb/HA-Panel/blob/main/cards/README.md).
-- **Your own:** put the file into `/config/www/hapanel/cards/` and list it in `index.json` there; the displays
-  load it at the next connection. A local package overrides a catalog package of the same card type.
-- **Let an AI write it:** [PROMPT.md](https://github.com/chochb/HA-Panel/blob/main/cards/PROMPT.md); share good packages by pull request.
-
-Native support for a card instead: [Contributing cards](docs/wiki/Contributing-Cards.md).
+Home Connect appliance cards (dishwasher, dryer, washer, oven, coffee) are built in. A card the app does not know yet:
+[Contributing cards](docs/wiki/Contributing-Cards.md) (request it or add native support).
 
 ### <img src="docs/images/icons/repair.svg" width="28" align="top" alt=""> Dashboard check with repairs
 
