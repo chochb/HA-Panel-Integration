@@ -212,7 +212,9 @@ class Analyzer:
                 continue
             if isinstance(key, str) and _HAPTIC_RE.search(key):   # Haptik: Display ohne Vibrationsmotor, ohne Wirkung
                 continue
-            if key in keys or (self.style is not None and key in _STYLE_KEYS and key in partial):
+            # ab App 3.0b1 (HP-126): card_mod an jeder nativen Karte (Stil-Standard „card_mod_all“)
+            if key in keys or (self.style is not None and key in _STYLE_KEYS
+                               and (key in partial or (key == "card_mod" and self.style.get("card_mod_all")))):
                 # mit Stil-Standard prüft _style die Stile selbst; der allgemeine „teilweise“-Text entfällt
                 good.append(key)
             elif key in partial:

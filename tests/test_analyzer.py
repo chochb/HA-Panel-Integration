@@ -581,3 +581,17 @@ def test_haptic_options_are_known():
     where = " ".join(f)
     assert "haptic" not in where and "vibrat" not in where
     assert f["views[0].cards[0].foo_unknown"]["level"] == "unsupported"
+
+
+def test_card_mod_all_cards():
+    """App 3.0b1 (HP-126): mit „card_mod_all“ gilt card_mod an jeder Karte, nicht nur dort, wo die Karte es angibt."""
+    card = {"type": "tile", "entity": "light.x", "card_mod": {"style": "ha-card { border-radius: 4px }"}}
+    global STYLE
+    old = STYLE
+    try:
+        STYLE = {**old, "card_mod_all": True}
+        assert not any("card_mod" in m for m in _style_findings(card)), _style_findings(card)
+        STYLE = {**old, "card_mod_all": False}
+        assert any("card_mod" in m for m in _style_findings(card))
+    finally:
+        STYLE = old
