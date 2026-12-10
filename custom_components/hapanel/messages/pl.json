@@ -115,5 +115,8 @@
   "trace_cause_sensor": "temperatura",
   "trace_cause_display": "obsługa na wyświetlaczu",
   "trace_cause_boot": "restart",
-  "trace_cause_app": "aplikacja"
+  "trace_cause_app": "aplikacja",
+  "trace_setting_set": "ustawienie zmienione",
+  "trace_val_on": "wł.",
+  "trace_val_off": "wył."
 }

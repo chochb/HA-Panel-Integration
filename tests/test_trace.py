@@ -73,3 +73,42 @@ async def test_trace_flow(hass: HomeAssistant, hass_ws_client) -> None:
         if msg.get("id") == 61:
             break
     assert not msg["success"]
+
+
+async def test_setting_changed_on_display(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.0.0b5: Einstellung am Display geändert (ohne Dienstaufruf) → Verlauf „Bedienung am Display“ + Kontext."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "ts", "app_version": "3.0b5"})
+    assert (await device.receive_json())["success"]
+
+    async def state(i: int, screen: dict) -> None:
+        await device.send_json({"id": i, "type": "hapanel/device/state", "device_id": "ts", "screen": screen})
+        while (await device.receive_json()).get("id") != i:
+            pass
+        await hass.async_block_till_done()
+
+    st = {"available": True, "enabled": True, "on": True, "brightness": 180, "saver": False, "min_brightness": 10}
+    await state(2, st)
+    sw = er.async_get(hass).async_get_entity_id("number", "hapanel", "ts_min_brightness")
+    assert sw and float(hass.states.get(sw).state) == 10
+    events = []
+    hass.bus.async_listen(trace.EVENT, events.append)
+    # am Display geändert
+    await state(3, {**st, "min_brightness": 25})
+    assert float(hass.states.get(sw).state) == 25
+    assert len(events) == 1 and events[0].data["kind"] == "setting" and events[0].data["cause"] == "display"
+    assert events[0].data["detail"] == "10 → 25" and events[0].data["entity_id"] == sw
+    assert hass.states.get(sw).context.id == events[0].context.id
+    assert message(dict(events[0].data), "de") == "Einstellung geändert (10 → 25) durch Bedienung am Display"
+    # über HA geschaltet: kein Eintrag (HA kennt den Auslöser selbst)
+    # (wie HA es beim Dienstaufruf tut: Kontext an der Entität, die Antwort des Displays folgt gleich)
+    ent = next(e for e in hass.data["entity_components"]["number"].entities if e.entity_id == sw)
+    ent.async_set_context(Context(user_id="u1"))
+    await state(4, {**st, "min_brightness": 40})
+    assert float(hass.states.get(sw).state) == 40 and len(events) == 1
+    # unverändert (z. B. andere Meldung): kein Eintrag
+    await state(5, {**st, "min_brightness": 40, "brightness": 120})
+    assert len(events) == 1

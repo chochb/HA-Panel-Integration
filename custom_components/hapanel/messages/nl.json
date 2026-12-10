@@ -115,5 +115,8 @@
   "trace_cause_sensor": "temperatuur",
   "trace_cause_display": "bediening op het display",
   "trace_cause_boot": "herstart",
-  "trace_cause_app": "app"
+  "trace_cause_app": "app",
+  "trace_setting_set": "instelling gewijzigd",
+  "trace_val_on": "aan",
+  "trace_val_off": "uit"
 }

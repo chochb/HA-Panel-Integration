@@ -678,6 +678,9 @@ async def ws_config_setting(hass: HomeAssistant, connection: websocket_api.Activ
     if msg["device_id"] not in hub.devices:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
+    from . import trace  # noqa: PLC0415
+
+    trace.get(hass).note_panel(msg["device_id"], connection.context(msg))
     try:
         await layout.async_set(hass, hub, msg["device_id"], msg["key"], msg.get("value"))
     except (HomeAssistantError, LookupError, TimeoutError, ValueError) as err:

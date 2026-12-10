@@ -1841,7 +1841,7 @@ class HaPanelPanel extends HTMLElement {
         .catch(() => { this._traces[d.id] = []; this._render(); });
     }
     const what = { screen_on: this._t("Bildschirm an"), screen_off: this._t("Bildschirm aus"), saver_on: this._t("Schoner an"), saver_off: this._t("Schoner aus"),
-      thermostat_heating: this._t("Heizung ein"), thermostat_idle: this._t("Heizung aus"), thermostat_set: this._t("Thermostat geändert") };
+      thermostat_heating: this._t("Heizung ein"), thermostat_idle: this._t("Heizung aus"), thermostat_set: this._t("Thermostat geändert"), setting_set: this._t("Einstellung geändert") };
     const cause = { touch: this._t("Berührung"), proximity: this._t("Annäherung"), gesture: this._t("Geste"), key: this._t("Taste"),
       presence: this._t("Anwesenheit"), motion: this._t("Kamera-Bewegung"), notification: this._t("Mitteilung"), voice: this._t("Sprachassistent"),
       ha: this._t("Home Assistant"), timer: this._t("Wartezeit"), schedule: this._t("Zeitplan"), sensor: this._t("Temperatur"),
@@ -1851,7 +1851,10 @@ class HaPanelPanel extends HTMLElement {
       const time = t.toLocaleTimeString(this._hass.locale?.language || undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       let by = cause[e.cause] || e.cause;
       if (e.cause === "ha") by += e.automation ? " · " + this._t("Automation/Skript") : e.user ? " · " + e.user : "";
-      const label = (what[e.kind + "_" + e.state] || e.kind) + (e.detail ? " (" + e.detail + ")" : "");
+      // ab 3.0.0b5: Einstellung mit Namen der Entität, z. B. „Tippton: aus → an“
+      const ent = e.kind === "setting" && e.entity_id ? this._hass.states[e.entity_id]?.attributes?.friendly_name : null;
+      const label = ent ? ent + ": " + (e.detail || "").replace(/\bon\b/g, this._t("an")).replace(/\boff\b/g, this._t("aus"))
+        : (what[e.kind + "_" + e.state] || e.kind) + (e.detail ? " (" + e.detail + ")" : "");
       return this._el("div", { class: "trace-row", style: "display:grid;grid-template-columns:5.5em 1fr auto;gap:8px;padding:2px 0" },
         this._el("span", { class: "muted" }, time), this._el("span", {}, label), this._el("span", { class: "muted" }, by));
     });

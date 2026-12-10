@@ -115,5 +115,8 @@
   "trace_cause_sensor": "température",
   "trace_cause_display": "utilisation sur l'écran",
   "trace_cause_boot": "redémarrage",
-  "trace_cause_app": "application"
+  "trace_cause_app": "application",
+  "trace_setting_set": "réglage modifié",
+  "trace_val_on": "activé",
+  "trace_val_off": "désactivé"
 }

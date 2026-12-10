@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0b5 (beta)
+
+- History (HP-127): settings that have an entity and are changed on the display itself (app settings page) now
+  appear in the History card and the logbook ("Minimum brightness: 10 → 25 by use on the display"), and Home
+  Assistant's *Activity › What happened* names that cause. Changes from Home Assistant (services, automations) keep
+  their own cause; changes from the HA Panel page are shown as Home Assistant with the user.
+
 ## 3.0.0b4 (beta)
 
 - Wiki (HP-131): book button in the title bar of the HA Panel page opens the wiki directly (same symbol as the card

@@ -16,8 +16,12 @@ from .trace import EVENT
 def message(data: dict[str, Any], lang: str) -> str:
     """Text der Zeile, z. B. „eingeschaltet durch Annäherung“ (Thermostat mit Detail: „geändert (21 °C) durch …“)."""
     what = render(M(f"trace_{data.get('kind')}_{data.get('state')}"), lang)
-    if data.get("detail"):
-        what = f"{what} ({data['detail']})"
+    detail = data.get("detail")
+    if detail and data.get("kind") == "setting":
+        # „off → on“ in der Sprache von HA: an/aus
+        detail = " → ".join(render(M(f"trace_val_{v}"), lang) if v in ("on", "off") else v for v in str(detail).split(" → "))
+    if detail:
+        what = f"{what} ({detail})"
     return render(M("trace_by", what=what, cause=render(M(f"trace_cause_{data.get('cause') or 'app'}"), lang)), lang)
 
 

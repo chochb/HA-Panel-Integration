@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import Callable
 from typing import Any
 
@@ -10,6 +11,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.const import EntityCategory
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -74,9 +76,35 @@ class DisplayEntity(Entity):
                 self.async_set_context(ctx)
 
     @callback
+    def _trace_setting(self) -> None:
+        """ab 3.0.0b5: Einstellung (Entitätskategorie Konfiguration) ohne Dienstaufruf geändert → Verlauf + Kontext."""
+        if self._trace_kind or self.entity_category != EntityCategory.CONFIG or not self.entity_id or not self.available:
+            return
+        old = self.hass.states.get(self.entity_id)
+        if old is None or old.state in ("unavailable", "unknown"):
+            return
+        new = self.state
+        if new is None:
+            return
+        new_s = str(new)
+        try:
+            if float(new_s) == float(old.state):
+                return
+        except ValueError:
+            if new_s == old.state:
+                return
+        # Änderung durch einen Dienstaufruf (HA, Automation, Seitenleiste per Entität): HA kennt den Auslöser schon
+        if self._context is not None and self._context_set is not None and time.time() - self._context_set <= 5:
+            return
+        from . import trace  # noqa: PLC0415
+
+        self.async_set_context(trace.get(self.hass).setting(self.dev_id, self.entity_id, old.state, new_s))
+
+    @callback
     def _on_update(self, dev_id: str) -> None:
         if dev_id == self.dev_id:
             self._trace_context()
+            self._trace_setting()
             self.async_write_ha_state()
 
 

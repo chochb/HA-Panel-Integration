@@ -28,6 +28,7 @@ KINDS: dict[str, tuple[str, str]] = {"screen": ("light", "screen"), "saver": ("s
 CAUSES = ("touch", "proximity", "gesture", "key", "presence", "motion", "notification", "voice", "ha", "timer",
           "schedule", "sensor", "display", "boot", "app")
 STATES = ("on", "off", "heating", "idle", "set")
+PANEL_TTL = 20.0  # s: so lange gilt eine Änderung über die Seitenleiste als Auslöser der nächsten Einstellungsmeldung
 
 
 class Tracer:
@@ -38,6 +39,8 @@ class Tracer:
         # ab 3.0.0b3: Kontext der letzten Meldung je Art – die Entität schreibt ihren neuen Zustand damit, so nennt die
         # Aktivität in HA („Was ist passiert“) das Ereignis hapanel_trace als Ursache (logbook.py beschreibt es)
         self._state_ctx: dict[tuple[str, str], tuple[float, Context]] = {}
+        # ab 3.0.0b5: Einstellung über die Seitenleiste (ohne Dienstaufruf) – Benutzer für die folgende Meldung
+        self._panel: dict[str, tuple[float, Context]] = {}
 
     @callback
     def note(self, dev_id: str, kind: str, context: Context | None) -> None:
@@ -85,6 +88,31 @@ class Tracer:
             self._state_ctx[(dev_id, kind)] = (time.monotonic(), ctx)
         self.hass.bus.async_fire(EVENT, {k: v for k, v in entry.items() if k != "t"}, context=ctx)
         return entry
+
+    @callback
+    def note_panel(self, dev_id: str, context: Context | None) -> None:
+        """Einstellung über die Seitenleiste gesetzt: die nächste Einstellungsänderung kommt von dort, nicht vom Display."""
+        if context is not None:
+            self._panel[dev_id] = (time.monotonic(), context)
+
+    @callback
+    def setting(self, dev_id: str, entity_id: str, old: str, new: str) -> Context:
+        """Einstellungs-Entität hat sich ohne Dienstaufruf geändert (ab 3.0.0b5): am Display oder über die Seitenleiste.
+
+        Liefert den Kontext, mit dem die Entität ihren Zustand schreibt („Was ist passiert“ nennt dann diese Zeile).
+        """
+        hit = self._panel.get(dev_id)
+        panel = hit[1] if hit is not None and time.monotonic() - hit[0] <= PANEL_TTL else None
+        entry: dict[str, Any] = {
+            "t": time.time(), "kind": "setting", "state": "set", "cause": "ha" if panel else "display",
+            "why": "", "detail": f"{old} → {new}"[:80], "entity_id": entity_id, "device_id": dev_id,
+        }
+        if panel is not None and panel.user_id:
+            entry["user_id"] = panel.user_id
+        self.log.setdefault(dev_id, deque(maxlen=MAX)).append(entry)
+        ctx = Context(user_id=panel.user_id) if panel is not None else Context()
+        self.hass.bus.async_fire(EVENT, {k: v for k, v in entry.items() if k != "t"}, context=ctx)
+        return ctx
 
     def state_context(self, dev_id: str, kind: str) -> Context | None:
         """Kontext für den Zustand, den die Entität gleich schreibt (nur kurz nach der Meldung)."""
