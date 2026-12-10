@@ -32,10 +32,18 @@ adb_pair:
           integration: hapanel
 
 notify:
-  target:
-    device:
-      integration: hapanel
   fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: hapanel
+          multiple: true
+    area_id:
+      required: false
+      selector:
+        area:
+          multiple: true
     message:
       required: true
       example: Es hat geklingelt

@@ -591,6 +591,14 @@
       "name": "Enviar notificación",
       "description": "Notificación, actividad en vivo o tarjeta emergente a una o varias pantallas (mismos datos que notify.hapanel_*; además card, card_size, popup).",
       "fields": {
+        "device_id": {
+          "name": "Pantallas",
+          "description": "Pantallas HA Panel que reciben la notificación."
+        },
+        "area_id": {
+          "name": "Áreas",
+          "description": "Todas las pantallas HA Panel de estas áreas."
+        },
         "message": {
           "name": "Texto",
           "description": "Texto de la notificación; clear_notification elimina la de data.tag."

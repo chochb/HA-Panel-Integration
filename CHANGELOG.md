@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.7b5 (beta)
+
+- `hapanel.notify`: displays and areas are now fields with a device/area picker instead of a filtered target, as
+  hassfest requires (validation failed since 2.4.7b3). Calls with `target:` keep working.
+
 ## 2.4.7b4 (beta)
 
 - Automatic dashboards: the climate view of the next simon42 release (`custom:simon42-climate-group-card`, regroups

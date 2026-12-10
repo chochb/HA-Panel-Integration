@@ -591,6 +591,14 @@
       "name": "Wyślij powiadomienie",
       "description": "Powiadomienie, aktywność na żywo lub karta w oknie na jednym lub kilku wyświetlaczach (te same dane co notify.hapanel_*; plus card, card_size, popup).",
       "fields": {
+        "device_id": {
+          "name": "Wyświetlacze",
+          "description": "Wyświetlacze HA Panel, które dostaną powiadomienie."
+        },
+        "area_id": {
+          "name": "Obszary",
+          "description": "Wszystkie wyświetlacze HA Panel w tych obszarach."
+        },
         "message": {
           "name": "Tekst",
           "description": "Tekst powiadomienia; clear_notification usuwa to z data.tag."

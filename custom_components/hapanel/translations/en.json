@@ -591,6 +591,14 @@
       "name": "Send notification",
       "description": "Notification, live activity or card pop-up to one or more displays (same data as notify.hapanel_*; also card, card_size, popup).",
       "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays that get the notification."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All HA Panel displays in these areas."
+        },
         "message": {
           "name": "Text",
           "description": "Text of the notification; clear_notification removes the one with data.tag."

@@ -591,6 +591,14 @@
       "name": "Envoyer une notification",
       "description": "Notification, activité en direct ou carte en pop-up vers un ou plusieurs écrans (mêmes données que notify.hapanel_* ; en plus card, card_size, popup).",
       "fields": {
+        "device_id": {
+          "name": "Écrans",
+          "description": "Écrans HA Panel qui reçoivent la notification."
+        },
+        "area_id": {
+          "name": "Pièces",
+          "description": "Tous les écrans HA Panel de ces pièces."
+        },
         "message": {
           "name": "Texte",
           "description": "Texte de la notification ; clear_notification supprime celle avec data.tag."

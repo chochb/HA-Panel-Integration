@@ -591,6 +591,14 @@
       "name": "Melding sturen",
       "description": "Melding, live-activiteit of kaart-pop-up naar een of meer displays (zelfde data als notify.hapanel_*; plus card, card_size, popup).",
       "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel-displays die de melding krijgen."
+        },
+        "area_id": {
+          "name": "Ruimtes",
+          "description": "Alle HA Panel-displays in deze ruimtes."
+        },
         "message": {
           "name": "Tekst",
           "description": "Tekst van de melding; clear_notification verwijdert die met data.tag."

@@ -591,6 +591,14 @@
       "name": "Mitteilung senden",
       "description": "Mitteilung, Live-Aktivität oder Karten-Pop-up an ein oder mehrere Displays (gleiche Daten wie notify.hapanel_*; dazu card, card_size, popup).",
       "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA-Panel-Displays, die die Mitteilung bekommen."
+        },
+        "area_id": {
+          "name": "Bereiche",
+          "description": "Alle HA-Panel-Displays in diesen Bereichen."
+        },
         "message": {
           "name": "Text",
           "description": "Text der Mitteilung; clear_notification entfernt die mit data.tag."
