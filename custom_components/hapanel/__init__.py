@@ -74,12 +74,13 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         """Mitteilung an ein oder mehrere Displays (ab 2.4.7, HP-129): Ziel Gerät/Bereich statt notify.hapanel_<name>;
         Grundlage für den mitgelieferten Blueprint."""
         from homeassistant.helpers import device_registry as dr
-        from homeassistant.helpers.service import async_extract_referenced_entity_ids
 
-        sel = async_extract_referenced_entity_ids(hass, call)
+        # Ziel selbst auflösen (Geräte und Bereiche): der Service-Helfer dafür ist zwischen HA-Versionen umgezogen
         reg = dr.async_get(hass)
-        ids = {i[1] for d in set(sel.referenced_devices) | set(getattr(sel, "indirectly_referenced_devices", set()) or set())
-               if (dev := reg.async_get(d)) for i in dev.identifiers if i[0] == DOMAIN}
+        devs = [reg.async_get(d) for d in cv.ensure_list(call.data.get("device_id"))]
+        for area in cv.ensure_list(call.data.get("area_id")):
+            devs += dr.async_entries_for_area(reg, area)
+        ids = {i[1] for dev in devs if dev for i in dev.identifiers if i[0] == DOMAIN}
         if not ids:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="notify_no_display")
         notifier = notifications.get_notifier(hass)

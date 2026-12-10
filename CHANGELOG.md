@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.7b3 (beta)
+
+- `hapanel.notify` (and the blueprint) failed on Home Assistant 2026.12 ("cannot import name
+  async_extract_referenced_entity_ids"); the target (displays or areas) is now resolved by the integration itself.
+
 ## 2.4.7b2 (beta)
 
 - Notifications: `data.card` (a card config like in the dashboard, or a list of cards) is shown as a pop-up on the
