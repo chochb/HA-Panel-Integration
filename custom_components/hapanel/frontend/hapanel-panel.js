@@ -323,7 +323,7 @@ const css = `
   .gtile .gs { font-size: 12px; color: var(--secondary-text-color); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .gpanel { border: 1px solid var(--primary-color); border-radius: var(--ha-card-border-radius, 12px); padding: 0 12px 6px; margin: 4px 0 8px; }
   .gpanel-head { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; font-weight: 500; color: var(--primary-color); --mdc-icon-size: 18px; }
-  .gpanel-head > .gpt { flex: 1; }
+  .gpanel-head > .gpt { flex: 1; display: inline-flex; align-items: center; gap: 8px; }
   .gpanel-head button { background: none; border: none; color: var(--secondary-text-color); cursor: pointer; font-size: 16px; padding: 4px 6px; }
   .gpanel > .row:first-of-type { border-top: none; }
   .trybar { margin: 12px 0 4px; }
@@ -1647,8 +1647,8 @@ class HaPanelPanel extends HTMLElement {
     const ic = icon(open); ic.className = "gph";
     // ab 3.0.0b9: Hilfe (Fenster bzw. Wiki) einer früheren eigenen Karte hängt jetzt am Titel ihrer Kachel
     const ht = this._el("span", { class: "gpt" }, open.title);
-    const hk = open.help || open.title;
-    if (this._labels.HELP_CARDS.has(hk)) this._info(`card:${hk}`, hk, () => this._openModal({ title: hk, wide: true, body: () => [...(this._cardHelp(hk, this._dev) || []), this._wikiLink(hk)] }), ht);
+    const hk = open.help === false ? null : open.help || open.title;
+    if (hk && this._labels.HELP_CARDS.has(hk)) this._info(`card:${hk}`, hk, () => this._openModal({ title: hk, wide: true, body: () => [...(this._cardHelp(hk, this._dev) || []), this._wikiLink(hk)] }), ht);
     const panel = this._el("div", { class: "gpanel", role: "region", "aria-label": open.title },
       this._el("div", { class: "gpanel-head" }, ic, ht,
         this._el("button", { type: "button", title: this._t("Schließen"), "aria-label": this._t("Schließen"), onclick: () => this._tileToggle(key, open.id) }, "✕")),
@@ -3028,8 +3028,8 @@ class HaPanelPanel extends HTMLElement {
       this._el("button", { class: "t", onclick: () => this._kOpen(d, i) }, this._t("Bearbeiten")))),
       keys.length ? null : this._el("div", { class: "muted" }, this._t("Keine Taste belegt – alle melden nur ihr Ereignis an HA.")), add(() => this._kOpen(d, -1))];
     c.append(this._tiles("gestures", [
-      { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--blue-color, #2196f3)", title: this._t("Gesten"), sum: this._t("{0} belegt", list.length), rows: gRows },
-      { id: "keys", icon: "mdi:gesture-tap-button", color: "var(--purple-color, #9c27b0)", title: this._t("Tasten"), sum: this._t("{0} belegt", keys.length), rows: kRows }]));
+      { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--blue-color, #2196f3)", title: this._t("Gesten"), sum: this._t("{0} belegt", list.length), rows: gRows, help: false },
+      { id: "keys", icon: "mdi:gesture-tap-button", color: "var(--purple-color, #9c27b0)", title: this._t("Tasten"), sum: this._t("{0} belegt", keys.length), rows: kRows, help: false }]));
     return card;
   }
 
