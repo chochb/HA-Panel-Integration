@@ -253,6 +253,17 @@ const css = `
   .wiki-call { border-left: 4px solid var(--primary-color); background: rgba(127,127,127,0.10); border-radius: 8px; padding: 8px 12px; margin: 8px 0 12px; }
   .wiki-call.warning, .wiki-call.caution { border-left-color: var(--warning-color, #ffa600); }
   .wiki-call.tip { border-left-color: var(--success-color, #43a047); }
+  .wiki-slider { position: relative; margin: 8px 0 12px; }
+  .wiki-slider .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: 12px; background: rgba(127,127,127,0.10); }
+  .wiki-slider .track::-webkit-scrollbar { display: none; }
+  .wiki-slider figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; }
+  .wiki-slider figure img { max-width: 100%; max-height: 420px; object-fit: contain; border-radius: 8px; }
+  .wiki-slider figcaption { font-size: 0.9em; color: var(--secondary-text-color); text-align: center; padding: 0 44px; }
+  .wiki-slider .nav { position: absolute; top: 45%; transform: translateY(-50%); border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; background: var(--card-background-color); color: var(--primary-text-color); box-shadow: 0 1px 4px rgba(0,0,0,0.3); font-size: 20px; line-height: 36px; padding: 0; }
+  .wiki-slider .nav.prev { left: 6px; } .wiki-slider .nav.next { right: 6px; }
+  .wiki-slider .dots { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+  .wiki-slider .dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--disabled-text-color, #999); cursor: pointer; }
+  .wiki-slider .dots span.on { background: var(--primary-color); }
   .wiki-call > b { display: block; font-size: 13px; margin-bottom: 2px; }
   details.wiki-more-box { border: 1px solid var(--divider-color); border-radius: 10px; padding: 4px 12px; margin: 8px 0; }
   details.wiki-more-box > summary { cursor: pointer; font-weight: 500; padding: 6px 0; }
@@ -1245,6 +1256,9 @@ class HaPanelPanel extends HTMLElement {
         i += 2;
         const rows = [];
         while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(cells(lines[i++]));
+        // ab 3.0.0b8: Tabelle nur aus einer Bildzeile = Slider (auf GitHub eine Bildreihe)
+        const isImg = (c) => /^!\[[^\]]*\]\([^)\s]+\)$/.test(c);
+        if (!rows.length && head.length > 1 && head.every(isImg)) { out.push(this._wikiSlider(head.map((c) => this._mdInline(c)[0]))); continue; }
         out.push(this._el("table", { class: "htab" }, this._el("tr", {}, ...head.map((c) => this._el("th", {}, ...this._mdInline(c)))),
           ...rows.map((r) => this._el("tr", {}, ...r.map((c) => this._el("td", {}, ...this._mdInline(c)))))));
       } else if (isList(l)) {
@@ -1288,10 +1302,25 @@ class HaPanelPanel extends HTMLElement {
       } else {
         const p = [];
         while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|```|>|\s*\||<\/?details)/i.test(lines[i]) && !isList(lines[i])) p.push(lines[i++].trim());
-        out.push(this._el("p", {}, ...this._mdInline(p.join(" "))));
+        const text = p.join(" ");
+        const imgs = /^(\s*!\[[^\]]*\]\([^)\s]+\))+\s*$/.test(text) ? this._mdInline(text).filter((n) => n instanceof Element) : [];
+        out.push(imgs.length > 1 ? this._wikiSlider(imgs) : this._el("p", {}, ...this._mdInline(text)));
       }
     }
     return out;
+  }
+
+  // ab 3.0.0b8: mehrere Bilder in einem Absatz = Slider (auf GitHub stehen sie nebeneinander)
+  _wikiSlider(imgs) {
+    const track = this._el("div", { class: "track" }, ...imgs.map((img) => this._el("figure", {}, img, this._el("figcaption", {}, img.alt || ""))));
+    const dots = this._el("div", { class: "dots" });
+    const go = (n) => { const i = (n + imgs.length) % imgs.length; track.scrollTo({ left: i * track.clientWidth }); };
+    const cur = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    imgs.forEach((_, i) => dots.append(this._el("span", { class: i ? "" : "on", onclick: () => go(i) })));
+    track.addEventListener("scroll", () => { const c = cur(); [...dots.children].forEach((d, i) => d.classList.toggle("on", i === c)); });
+    return this._el("div", { class: "wiki-slider" }, track,
+      this._el("button", { class: "nav prev", "aria-label": "‹", onclick: () => go(cur() - 1) }, "‹"),
+      this._el("button", { class: "nav next", "aria-label": "›", onclick: () => go(cur() + 1) }, "›"), dots);
   }
 
   // Ausführliche Hilfe je Karte (Titel = Kartentitel); null = nur Tooltip

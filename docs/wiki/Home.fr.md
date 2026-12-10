@@ -2,6 +2,9 @@
 
 HA Panel affiche vos tableaux de bord Home Assistant **en natif** sur des écrans muraux et tablettes Android : rapide et sans navigateur.
 
+| ![Votre tableau de bord, dessiné en natif](../images/screens/hero-xl.jpg) | ![Votre thème, clair ou sombre](../images/screens/themes.jpg) | ![Activités en direct et badges en direct](../images/screens/live-activities.jpg) | ![Pop-ups et dialogues de détails](../images/screens/popups.jpg) | ![Économiseur : horloge, photos, météo derrière la vitre](../images/screens/screensaver.jpg) | ![M3 Cards et cartes personnalisées populaires](../images/screens/m3-overview-light.jpg) | ![Tous les réglages dans Home Assistant](../images/screens/sidebar-overview.jpg) | ![Réglages sur l'écran, même sans HA](../images/screens/settings-display.jpg) |
+|---|---|---|---|---|---|---|---|
+
 | Je veux … | Page |
 |---|---|
 | installer un panneau | [Installation](Installation.md) |

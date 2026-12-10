@@ -2,6 +2,9 @@
 
 HA Panel wyświetla pulpity Home Assistant **natywnie** na panelach ściennych i tabletach z Androidem: szybko i bez przeglądarki.
 
+| ![Twój pulpit, rysowany natywnie](../images/screens/hero-xl.jpg) | ![Twój motyw, jasny lub ciemny](../images/screens/themes.jpg) | ![Aktywności i plakietki na żywo](../images/screens/live-activities.jpg) | ![Pop-upy i okna szczegółów](../images/screens/popups.jpg) | ![Wygaszacz: zegar, zdjęcia, pogoda za szybą](../images/screens/screensaver.jpg) | ![M3 Cards i popularne karty niestandardowe](../images/screens/m3-overview-light.jpg) | ![Wszystkie ustawienia w Home Assistant](../images/screens/sidebar-overview.jpg) | ![Ustawienia na wyświetlaczu, także bez HA](../images/screens/settings-display.jpg) |
+|---|---|---|---|---|---|---|---|
+
 | Chcę … | Strona |
 |---|---|
 | skonfigurować wyświetlacz | [Instalacja](Installation.md) |

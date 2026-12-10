@@ -2,6 +2,13 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0b8 (beta)
+
+- README (EN/DE) rewritten: much shorter, all device types on equal footing, screenshots as a slideshow instead of a
+  long column of pictures (`tools/gallery.py` builds it).
+- Wiki in HA: a row of pictures (table with one image row) shows as a slider with arrows and dots; the wiki home page
+  starts with such a gallery. Screen control names entities neutrally (`light.<display>_screen`).
+
 ## 3.0.0b7 (beta)
 
 - Wiki: all pages in the compact layout (picture or diagram, numbered steps, tip box, "if … then" table, reference

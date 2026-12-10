@@ -35,8 +35,8 @@ Cada pantalla tiene dos controles. En la barra lateral (**HA Panel** › pantall
 
 | Entidad | Estado | Encender | Apagar |
 |---|---|---|---|
-| Luz *Pantalla* (`light.<sala>_shelly_wall_display_<modelo>_screen`) | encendida = se ve algo (panel **o** salvapantallas); brillo = brillo del panel | desde apagada: panel; un salvapantallas activo se mantiene | pantalla apagada |
-| Interruptor *Salvapantallas* (`switch.<sala>_shelly_wall_display_<modelo>_screensaver`), solo si el salvapantallas está activado | encendido = salvapantallas visible | muestra el salvapantallas ahora y lo **retiene** | panel |
+| Luz *Pantalla* (`light.<display>_screen`) | encendida = se ve algo (panel **o** salvapantallas); brillo = brillo del panel | desde apagada: panel; un salvapantallas activo se mantiene | pantalla apagada |
+| Interruptor *Salvapantallas* (`switch.<display>_screensaver`), solo si el salvapantallas está activado | encendido = salvapantallas visible | muestra el salvapantallas ahora y lo **retiene** | panel |
 
 **Retener:** mientras HA tenga el salvapantallas encendido, la pantalla no se apaga sola. Un toque muestra el panel y tras
 *Tiempo hasta el salvapantallas* vuelve el salvapantallas. Se deja de retener cuando HA apaga el interruptor o la luz. Un

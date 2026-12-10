@@ -35,8 +35,8 @@ un'**entità** (icona dispositivo a destra della riga). Di default sono entrambi
 
 | Entità | Stato | Accendi | Spegni |
 |---|---|---|---|
-| Luce *Schermo* (`light.<stanza>_shelly_wall_display_<modello>_screen`) | accesa = si vede qualcosa (pannello **o** salvaschermo); luminosità = luminosità del pannello | da spento: pannello; un salvaschermo attivo resta | schermo spento |
-| Interruttore *Salvaschermo* (`switch.<stanza>_shelly_wall_display_<modello>_screensaver`), solo con salvaschermo attivato | acceso = salvaschermo visibile | mostra subito il salvaschermo e lo **trattiene** | pannello |
+| Luce *Schermo* (`light.<display>_screen`) | accesa = si vede qualcosa (pannello **o** salvaschermo); luminosità = luminosità del pannello | da spento: pannello; un salvaschermo attivo resta | schermo spento |
+| Interruttore *Salvaschermo* (`switch.<display>_screensaver`), solo con salvaschermo attivato | acceso = salvaschermo visibile | mostra subito il salvaschermo e lo **trattiene** | pannello |
 
 **Trattenere:** finché HA tiene acceso il salvaschermo, lo schermo non si spegne da solo. Un tocco mostra il pannello e dopo
 *Tempo fino al salvaschermo* torna il salvaschermo. Il trattenimento finisce quando HA spegne l'interruttore o la luce. Un

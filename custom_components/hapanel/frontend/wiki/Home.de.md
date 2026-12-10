@@ -2,6 +2,9 @@
 
 HA Panel zeigt deine Home-Assistant-Dashboards **nativ** auf Android-Wanddisplays und Tablets: schnell und ohne Browser.
 
+| ![Dein Dashboard, nativ gezeichnet](../images/screens/hero-xl.jpg) | ![Dein Theme, hell oder dunkel](../images/screens/themes.jpg) | ![Live-Aktivitäten und Live-Badges](../images/screens/live-activities.jpg) | ![Pop-ups und Detaildialoge](../images/screens/popups.jpg) | ![Bildschirmschoner: Uhr, Fotos, Wetter hinter Glas](../images/screens/screensaver.jpg) | ![M3 Cards und beliebte Custom Cards](../images/screens/m3-overview-light.jpg) | ![Alle Einstellungen in Home Assistant](../images/screens/sidebar-overview.jpg) | ![Einstellungen am Display, auch ohne HA](../images/screens/settings-display.jpg) |
+|---|---|---|---|---|---|---|---|
+
 | Ich möchte … | Seite |
 |---|---|
 | ein Display einrichten | [Installation](Installation.md) |

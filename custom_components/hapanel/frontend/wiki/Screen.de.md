@@ -35,8 +35,8 @@ eine **Entit채t** ist (Ger채tesymbol rechts in der Zeile). Beide sind standardm�
 
 | Entit채t | Zustand | Einschalten | Ausschalten |
 |---|---|---|---|
-| Licht *Bildschirm* (`light.<raum>_shelly_wall_display_<modell>_screen`) | an = etwas ist sichtbar (Dashboard **oder** Schoner); Helligkeit = Dashboard-Helligkeit | von aus: Dashboard; ein laufender Schoner bleibt | Bildschirm aus |
-| Schalter *Bildschirmschoner* (`switch.<raum>_shelly_wall_display_<modell>_screensaver`), nur wenn der Schoner eingeschaltet ist | an = Schoner sichtbar | zeigt den Schoner jetzt und **h채lt** ihn | Dashboard |
+| Licht *Bildschirm* (`light.<display>_screen`) | an = etwas ist sichtbar (Dashboard **oder** Schoner); Helligkeit = Dashboard-Helligkeit | von aus: Dashboard; ein laufender Schoner bleibt | Bildschirm aus |
+| Schalter *Bildschirmschoner* (`switch.<display>_screensaver`), nur wenn der Schoner eingeschaltet ist | an = Schoner sichtbar | zeigt den Schoner jetzt und **h채lt** ihn | Dashboard |
 
 **Halten:** solange HA den Schoner eingeschaltet hat, geht der Bildschirm nicht automatisch aus. Eine Ber체hrung zeigt das
 Dashboard, nach *Zeit bis Schoner* kommt der Schoner zur체ck. Das Halten endet, wenn HA den Schalter oder das Licht

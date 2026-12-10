@@ -2,6 +2,9 @@
 
 HA Panel mostra le tue plance di Home Assistant **in modo nativo** su display a parete e tablet Android: veloce e senza browser.
 
+| ![La tua plancia, disegnata in modo nativo](../images/screens/hero-xl.jpg) | ![Il tuo tema, chiaro o scuro](../images/screens/themes.jpg) | ![Attività live e badge live](../images/screens/live-activities.jpg) | ![Pop-up e finestre di dettaglio](../images/screens/popups.jpg) | ![Salvaschermo: orologio, foto, meteo dietro il vetro](../images/screens/screensaver.jpg) | ![M3 Cards e schede personalizzate popolari](../images/screens/m3-overview-light.jpg) | ![Tutte le impostazioni in Home Assistant](../images/screens/sidebar-overview.jpg) | ![Impostazioni sul display, anche senza HA](../images/screens/settings-display.jpg) |
+|---|---|---|---|---|---|---|---|
+
 | Voglio … | Pagina |
 |---|---|
 | configurare un display | [Installazione](Installation.md) |

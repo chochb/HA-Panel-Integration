@@ -35,8 +35,8 @@ also an **entity** (device icon on the right of the row). Both are entities by d
 
 | Entity | State | Turn on | Turn off |
 |---|---|---|---|
-| Light *Screen* (`light.<room>_shelly_wall_display_<model>_screen`) | on = something is visible (dashboard **or** screensaver); brightness = dashboard brightness | from off: dashboard; a running screensaver stays | screen off |
-| Switch *Screensaver* (`switch.<room>_shelly_wall_display_<model>_screensaver`), only when the screensaver is enabled | on = screensaver visible | shows the screensaver now and **holds** it | dashboard |
+| Light *Screen* (`light.<display>_screen`) | on = something is visible (dashboard **or** screensaver); brightness = dashboard brightness | from off: dashboard; a running screensaver stays | screen off |
+| Switch *Screensaver* (`switch.<display>_screensaver`), only when the screensaver is enabled | on = screensaver visible | shows the screensaver now and **holds** it | dashboard |
 
 **Hold:** while HA has turned the screensaver on, the screen does not turn off automatically. A touch shows
 the dashboard, and after *Time until screensaver* the screensaver comes back. Holding ends when HA turns the

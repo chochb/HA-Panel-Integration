@@ -35,8 +35,8 @@ Elk display heeft twee bedieningen. In de zijbalk (**HA Panel** › display) kie
 
 | Entiteit | Toestand | Aanzetten | Uitzetten |
 |---|---|---|---|
-| Licht *Scherm* (`light.<ruimte>_shelly_wall_display_<model>_screen`) | aan = er is iets zichtbaar (dashboard **of** schermbeveiliging); helderheid = dashboardhelderheid | vanuit uit: dashboard; een lopende schermbeveiliging blijft | scherm uit |
-| Schakelaar *Schermbeveiliging* (`switch.<ruimte>_shelly_wall_display_<model>_screensaver`), alleen als de schermbeveiliging aan staat | aan = schermbeveiliging zichtbaar | toont de schermbeveiliging nu en **houdt** haar vast | dashboard |
+| Licht *Scherm* (`light.<display>_screen`) | aan = er is iets zichtbaar (dashboard **of** schermbeveiliging); helderheid = dashboardhelderheid | vanuit uit: dashboard; een lopende schermbeveiliging blijft | scherm uit |
+| Schakelaar *Schermbeveiliging* (`switch.<display>_screensaver`), alleen als de schermbeveiliging aan staat | aan = schermbeveiliging zichtbaar | toont de schermbeveiliging nu en **houdt** haar vast | dashboard |
 
 **Vasthouden:** zolang HA de schermbeveiliging heeft aangezet, gaat het scherm niet automatisch uit. Een aanraking toont
 het dashboard, na *Tijd tot schermbeveiliging* komt de schermbeveiliging terug. Vasthouden stopt als HA de schakelaar of

@@ -2,6 +2,9 @@
 
 HA Panel toont je Home Assistant-dashboards **native** op Android-wanddisplays en tablets: snel en zonder browser.
 
+| ![Je dashboard, native getekend](../images/screens/hero-xl.jpg) | ![Je thema, licht of donker](../images/screens/themes.jpg) | ![Live-activiteiten en live-badges](../images/screens/live-activities.jpg) | ![Pop-ups en detailvensters](../images/screens/popups.jpg) | ![Schermbeveiliging: klok, foto's, weer achter glas](../images/screens/screensaver.jpg) | ![M3 Cards en populaire custom cards](../images/screens/m3-overview-light.jpg) | ![Alle instellingen in Home Assistant](../images/screens/sidebar-overview.jpg) | ![Instellingen op het scherm, ook zonder HA](../images/screens/settings-display.jpg) |
+|---|---|---|---|---|---|---|---|
+
 | Ik wil … | Pagina |
 |---|---|
 | een display instellen | [Installatie](Installation.md) |

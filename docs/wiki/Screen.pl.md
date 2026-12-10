@@ -35,8 +35,8 @@ też **encją** (ikona urządzenia po prawej stronie wiersza). Domyślnie oba s�
 
 | Encja | Stan | Włącz | Wyłącz |
 |---|---|---|---|
-| Światło *Ekran* (`light.<pokój>_shelly_wall_display_<model>_screen`) | włączone = coś widać (panel **lub** wygaszacz); jasność = jasność panelu | z wyłączonego: panel; aktywny wygaszacz zostaje | ekran wyłączony |
-| Przełącznik *Wygaszacz* (`switch.<pokój>_shelly_wall_display_<model>_screensaver`), tylko gdy wygaszacz jest włączony | włączony = wygaszacz widoczny | pokazuje wygaszacz od razu i go **przytrzymuje** | panel |
+| Światło *Ekran* (`light.<display>_screen`) | włączone = coś widać (panel **lub** wygaszacz); jasność = jasność panelu | z wyłączonego: panel; aktywny wygaszacz zostaje | ekran wyłączony |
+| Przełącznik *Wygaszacz* (`switch.<display>_screensaver`), tylko gdy wygaszacz jest włączony | włączony = wygaszacz widoczny | pokazuje wygaszacz od razu i go **przytrzymuje** | panel |
 
 **Przytrzymanie:** dopóki HA trzyma wygaszacz włączony, ekran nie wyłącza się sam. Dotknięcie pokazuje panel, a po
 *Czasie do wygaszacza* wygaszacz wraca. Przytrzymanie kończy się, gdy HA wyłączy przełącznik lub światło. Wygaszacz

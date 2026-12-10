@@ -35,8 +35,8 @@ est aussi une **entité** (icône d’appareil à droite de la ligne). Les deux 
 
 | Entité | État | Allumer | Éteindre |
 |---|---|---|---|
-| Lumière *Écran* (`light.<pièce>_shelly_wall_display_<modèle>_screen`) | allumé = quelque chose est visible (tableau de bord **ou** veille) ; luminosité = luminosité du tableau de bord | depuis éteint : tableau de bord ; une veille en cours reste | écran éteint |
-| Interrupteur *Écran de veille* (`switch.<pièce>_shelly_wall_display_<modèle>_screensaver`), seulement si l’écran de veille est activé | allumé = veille visible | affiche la veille maintenant et la **maintient** | tableau de bord |
+| Lumière *Écran* (`light.<display>_screen`) | allumé = quelque chose est visible (tableau de bord **ou** veille) ; luminosité = luminosité du tableau de bord | depuis éteint : tableau de bord ; une veille en cours reste | écran éteint |
+| Interrupteur *Écran de veille* (`switch.<display>_screensaver`), seulement si l’écran de veille est activé | allumé = veille visible | affiche la veille maintenant et la **maintient** | tableau de bord |
 
 **Maintien :** tant que HA a activé l’écran de veille, l’écran ne s’éteint pas automatiquement. Un toucher affiche le
 tableau de bord, et après *Délai avant veille* la veille revient. Le maintien prend fin quand HA éteint l’interrupteur ou
