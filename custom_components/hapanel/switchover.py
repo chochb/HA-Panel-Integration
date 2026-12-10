@@ -272,6 +272,11 @@ async def async_forget(hass: HomeAssistant, dev_id: str, remove_device: bool = T
     hub.keys.pop(dev_id, None)
     hub.online.pop(dev_id, None)
     await hub.async_save_now()
+    from homeassistant.helpers.dispatcher import async_dispatcher_send
+
+    from .const import SIGNAL_NEW_DEVICE
+
+    async_dispatcher_send(hass, SIGNAL_NEW_DEVICE, dev_id)  # Plattformen vergessen das Display (entity._sync)
     for domain, iid in list(ir.async_get(hass).issues):
         if domain == DOMAIN and iid.endswith(dev_id):
             ir.async_delete_issue(hass, DOMAIN, iid)

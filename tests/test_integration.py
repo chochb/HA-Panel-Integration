@@ -2067,3 +2067,35 @@ async def test_shelly_android_sleep_off(hass: HomeAssistant, monkeypatch) -> Non
     hub.screen["sx"] = {"on": True}; hub.adb["sx"] = {"enabled": False}
     await hub.async_android_sleep_off("sx")
     assert cmds == []
+
+
+async def test_reonboard_after_forget(hass: HomeAssistant, hass_ws_client) -> None:
+    """3.0.0b1 (Onboarding-Simulation): Display entfernt und ohne HA-Neustart neu eingerichtet → Entitäten wieder da."""
+    from homeassistant.helpers import device_registry as dr, entity_registry as er
+
+    from custom_components.hapanel import switchover
+
+    await _setup(hass)
+    reg = er.async_get(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "ro", "app_version": "3.0"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("light", "hapanel", "ro_screen")
+    await device.close()
+    await hass.async_block_till_done()
+    # „Gerät löschen“ in HA: Integration vergisst das Display, HA entfernt Gerät und Entitäten
+    await switchover.async_forget(hass, "ro", remove_device=False)
+    dreg = dr.async_get(hass)
+    dev = dreg.async_get_device(identifiers={("hapanel", "ro")})
+    if dev is not None:
+        dreg.async_remove_device(dev.id)
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("light", "hapanel", "ro_screen") is None
+    # erneut angemeldet (gleiche Kennung)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "ro", "app_version": "3.0"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    light = reg.async_get_entity_id("light", "hapanel", "ro_screen")
+    assert light and hass.states.get(light) is not None

@@ -152,6 +152,12 @@ async def async_setup_display_platform(
 
     @callback
     def _sync(dev_id: str, initial: bool = False) -> None:
+        # ab 3.0.0b1: entferntes Display vergessen, sonst fehlen nach erneuter Einrichtung (gleiche Kennung, ohne
+        # HA-Neustart) alle Entitäten, die es vorher schon gab (Befund Onboarding-Simulation)
+        if dev_id not in hub.devices:
+            for uid in [u for u in added if u.startswith(f"{dev_id}_")]:
+                added.discard(uid)
+            return
         new: list[Entity] = []
         reg = er.async_get(hass)
         for ent in factory(hub, dev_id):

@@ -10,6 +10,10 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
   change came from Home Assistant, and as a new "History" card under System in the sidebar (last 50 per display).
 - Wiki inside Home Assistant (HP-131): the help windows of the sidebar link to the matching wiki page, which opens in
   the sidebar itself (no GitHub needed), with a link to GitHub. The wiki ships with the integration.
+- Fix: a display removed in Home Assistant and set up again without restarting Home Assistant got no screen,
+  screensaver and other entities until the next restart (found by an onboarding simulation of all device types).
+- The approval message for a new display shows the device name and model (e.g. "Shelly Wall Display XL") instead of
+  the Android codename ("Blake").
 
 ## 2.4.7b8 (beta)
 

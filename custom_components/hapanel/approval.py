@@ -56,6 +56,7 @@ def decide(known: bool, stored: str | None, key: str | None, rejected: bool) -> 
 @callback
 def async_sync(hass: HomeAssistant, hub: Any, dev_id: str) -> None:
     """Reparatur zur vorgemerkten Anmeldung eines Displays anlegen oder entfernen."""
+    from .const import device_label, model_name
     from .devices import display_name
 
     iid = f"{ISSUE_PREFIX}{dev_id}"
@@ -66,10 +67,11 @@ def async_sync(hass: HomeAssistant, hub: Any, dev_id: str) -> None:
     info = p["info"]
     net = info.get("network") or {}
     known = p["kind"] == DENIED
-    name = display_name(hass, dev_id, hub.devices.get(dev_id) or info) if known else (info.get("name") or dev_id).split(" · ")[0]
+    # Gerätename statt Android-Codename auch bei neuen Displays („Blake“ → „Shelly Wall Display XL“)
+    name = display_name(hass, dev_id, hub.devices.get(dev_id) or info) if known else device_label((info.get("name") or dev_id).split(" · ")[0])
     ph = {
         "display": name,
-        "model": info.get("model") or "?",
+        "model": model_name(info.get("model")) or "?",
         "ip": net.get("ip") or "?",
         "mac": net.get("mac") or "?",
         "user": info.get("user_name") or "?",
