@@ -60,9 +60,9 @@ async def test_setup_icons_and_backups(hass: HomeAssistant, hass_ws_client, hass
     assert "hapanel-builder" not in hass.data.get("frontend_panels", {})
     assert hass.data["hapanel_icons_url"].startswith("/hapanel_static/hapanel-icons.js?v=")
 
-    # zweiter Eintrag nicht möglich
+    # ab 3.0.0b2: kein zweiter Hub – „Integration hinzufügen“ startet den Assistenten für ein Display
     again = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
-    assert again["type"] == "abort"
+    assert again["type"] == "form" and again["step_id"] == "pick"
 
     ws = await hass_ws_client(hass)
     for i, cmd in enumerate(("hapanel/analyze", "hapanel/apply", "hapanel/preview", "hapanel/devices", "hapanel/report",
@@ -1044,41 +1044,43 @@ async def test_install_standalone(hass: HomeAssistant, monkeypatch) -> None:
     other.add_to_hass(hass)
     dr.async_get(hass).async_get_or_create(config_entry_id=other.entry_id, identifiers={("shelly", "plug")}, model="Plus Plug S")
     assert [c["host"] for c in onboard.candidates(hass)] == ["192.0.2.121"]
+    from custom_components.hapanel import config_flow
+
+    monkeypatch.setattr(config_flow, "ONLINE_TIMEOUT", 0.2)
+    monkeypatch.setattr(config_flow, "POLL", 0.05)
+    # ab 3.0.0b2 (Paket C): Kandidat als „Entdeckt“ statt Reparatur „HA Panel einrichten“
     onboard.async_sync(hass)
-    iid = f"setup_shelly_{sh.entry_id}"
-    assert ir.async_get(hass).async_get_issue(DOMAIN, iid) is not None
+    await hass.async_block_till_done()
+    assert ir.async_get(hass).async_get_issue(DOMAIN, f"setup_shelly_{sh.entry_id}") is None
+    flows = [f for f in hass.config_entries.flow.async_progress_by_handler(DOMAIN)
+             if f["context"].get("unique_id") == "display_aa:bb:cc:dd:ee:01"]
+    assert len(flows) == 1 and flows[0]["context"]["hp_kind"] == "shelly" and flows[0]["step_id"] == "card"
+    fid = flows[0]["flow_id"]
+    fm = hass.config_entries.flow
 
-    # Reparatur durchlaufen: adb ok → Freigabe → Dashboard (Vorschlag Bereich) → Installation
-    from custom_components.hapanel.repairs import async_create_fix_flow
+    async def _next(res, data=None):
+        while res["type"] in ("progress", "progress_done"):
+            await hass.async_block_till_done()
+            res = await fm.async_configure(fid)
+        return res
 
-    flow = await async_create_fix_flow(hass, iid, {"shelly_entry_id": sh.entry_id})
-    flow.hass, flow.flow_id, flow.handler = hass, "f1", DOMAIN
-    res = await flow.async_step_init()
-    if res["type"] == "progress":
-        assert res["step_id"] == "pair"
-        await flow._pair_task
-        res = await flow.async_step_pair()
-    assert res["type"] == "progress_done" and res["step_id"] == "dashboard"
-    res = await flow.async_step_dashboard()
-    assert res["type"] == "form" and res["data_schema"]({})["dashboard"] == "db-buero"
-    res = await flow.async_step_dashboard({"dashboard": "db-buero"})
-    if res["type"] == "progress":
-        await flow._task
-        res = await flow.async_step_install()
-    assert res["step_id"] == "done" and flow._error is None, flow._error
-    # ab 0.53.0 (HP-088): Abfrage, ob der Eintrag der Shelly-Integration deaktiviert wird (Standard ja)
-    res = await flow.async_step_done()
-    assert res["type"] == "form" and res["step_id"] == "done"
-    res = await flow.async_step_done({"disable_shelly": True})
-    assert res["type"] == "create_entry" and ir.async_get(hass).async_get_issue(DOMAIN, iid) is None
-    assert hass.config_entries.async_get_entry(sh.entry_id).disabled_by is not None
+    # Modellkarte → adb ok → Freigabe → Dashboard (Vorschlag Bereich) → Installation → warten (App meldet sich hier nicht)
+    res = await _next(await fm.async_configure(fid, {}))
+    assert res["type"] == "form" and res["step_id"] == "dashboard"
+    assert res["data_schema"]({})["dashboard"] == "db-buero"
+    res = await _next(await fm.async_configure(fid, {"dashboard": "db-buero"}))
+    assert res["type"] == "abort" and res["reason"] == "not_online"
     cmds = [c for h, c in calls["shell"] if h == "192.0.2.121"]
     assert calls["apk"] == ["192.0.2.121"] and "setprop persist.adb.tcp.port 5555" in cmds
     assert any(c.startswith("cmd package set-home-activity") for c in cmds)
     assert cmds[-1].startswith("am start -n io.github.chochb.hapanel/.MainActivity") and "--es dashboard db-buero" in cmds[-1]
-    # nach der Installation ruht die Meldung
+    # Shelly-Eintrag bleibt, bis die App verbunden ist (Übernahme im Assistenten)
+    assert hass.config_entries.async_get_entry(sh.entry_id).disabled_by is None
+    # nach der Installation ruht das Angebot
     onboard.async_sync(hass)
-    assert ir.async_get(hass).async_get_issue(DOMAIN, iid) is None
+    await hass.async_block_till_done()
+    assert not [f for f in hass.config_entries.flow.async_progress_by_handler(DOMAIN)
+                if f["context"].get("unique_id") == "display_aa:bb:cc:dd:ee:01"]
 
     # Optionen: Menü, Display per IP; ungültige IP, Port zu → Anleitung, dann ok
     res = await hass.config_entries.options.async_init(entry.entry_id)

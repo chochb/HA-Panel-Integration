@@ -850,5 +850,12 @@
   "Mehr im Wiki: {0}": "Więcej w wiki: {0}",
   "Wiki: {0}": "Wiki: {0}",
   "Seite nicht gefunden": "Nie znaleziono strony",
-  "Auf GitHub öffnen": "Otwórz w GitHub"
+  "Auf GitHub öffnen": "Otwórz w GitHub",
+  "Selbsttest starten": "Uruchom autotest",
+  "Wird geprüft …": "Sprawdzanie …",
+  "Prüft Verbindung, Zugang, Dashboard, Startbildschirm, adb, Uhrzeit, Bildschirm, Anwesenheit, Relais, Temperatur und App-Version. Schaltet nichts.": "Sprawdza połączenie, dostęp, pulpit, ekran główny, adb, czas, ekran, obecność, przekaźniki, temperaturę i wersję aplikacji. Niczego nie przełącza.",
+  "Auf Modell-Standard zurückgesetzt": "Przywrócono ustawienia modelu",
+  "Auf Modell-Standard zurücksetzen": "Przywróć ustawienia modelu",
+  "Selbsttest": "Autotest",
+  "Prüft, ob das Display richtig eingerichtet ist, mit Hinweis zum Beheben. Modell-Standard: Annäherung, Schoner, Akkuautomatik und Thermostat wie bei der Einrichtung": "Sprawdza, czy wyświetlacz jest poprawnie skonfigurowany, z podpowiedzią naprawy. Ustawienia modelu: zbliżenie, wygaszacz, automatyka baterii i termostat jak przy konfiguracji"
 }

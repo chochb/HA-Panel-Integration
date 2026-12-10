@@ -1853,6 +1853,34 @@ class HaPanelPanel extends HTMLElement {
       ...body, this._el("div", { style: "margin-top:6px" }, reload));
   }
 
+  // ab 3.0.0b2 (HP-128/HP-123): Selbsttest (nur lesend) und „Auf Modell-Standard zurücksetzen“ (Werkseinstellungen je Typ)
+  _selfcheckBox(d) {
+    this._checks = this._checks || {};
+    const r = this._checks[d.id];
+    const icon = { ok: "✅", warn: "⚠️", fail: "❌", skip: "➖" };
+    const run = this._el("button", { class: "t", onclick: () => {
+      this._checks[d.id] = null; this._render();
+      this._hass.callWS({ type: "hapanel/config/selfcheck", device_id: d.id })
+        .then((x) => { this._checks[d.id] = x; this._render(); })
+        .catch((e) => { delete this._checks[d.id]; this._toast(this._t("Fehler: {0}", e.message || e), true); this._render(); });
+    } }, this._t("Selbsttest starten"));
+    const body = r === null ? [this._el("div", { class: "muted" }, this._t("Wird geprüft …"))]
+      : r ? r.items.map((it) => this._el("div", { class: "check-row", style: "padding:2px 0" },
+        this._el("div", {}, icon[it.state] + " " + it.name + (it.detail ? " (" + it.detail + ")" : "")),
+        it.fix ? this._el("div", { class: "muted", style: "margin-left:1.6em" }, it.fix) : null))
+        : [this._el("div", { class: "muted" }, this._t("Prüft Verbindung, Zugang, Dashboard, Startbildschirm, adb, Uhrzeit, Bildschirm, Anwesenheit, Relais, Temperatur und App-Version. Schaltet nichts."))];
+    const armed = this._resetArmed === d.id;
+    const reset = this._el("button", { class: "t", onclick: () => {
+      if (!armed) { this._resetArmed = d.id; this._render(); setTimeout(() => { if (this._resetArmed === d.id) { this._resetArmed = null; this._render(); } }, 5000); return; }
+      this._resetArmed = null;
+      this._hass.callWS({ type: "hapanel/config/profile", device_id: d.id })
+        .then(() => { this._toast(this._t("Auf Modell-Standard zurückgesetzt")); this._reload && this._reload(); })
+        .catch((e) => this._toast(this._t("Fehler: {0}", e.message || e), true));
+    } }, armed ? this._t("Wirklich zurücksetzen?") : this._t("Auf Modell-Standard zurücksetzen"));
+    return this._card(this._t("Selbsttest"), { help: this._t("Prüft, ob das Display richtig eingerichtet ist, mit Hinweis zum Beheben. Modell-Standard: Annäherung, Schoner, Akkuautomatik und Thermostat wie bei der Einrichtung") },
+      ...body, this._el("div", { style: "margin-top:6px;display:flex;gap:8px;flex-wrap:wrap" }, run, reset));
+  }
+
   _areaSystem(d) {
     const upd = this._box(this._t("Updates"), null, [this._r(d, "app_update"), this._r(d, "update_channel"),
       this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
@@ -1860,7 +1888,7 @@ class HaPanelPanel extends HTMLElement {
       ...this._labels.DIAGNOSE.slice(1).map(([k, l]) => this._valRow(l, this._txt(d, k))),
       this._r(d, "problems"), this._autoFindings(d), this._r(d, "reset_ignored")]);
     const [remote, danger] = this._system(d);
-    return [[upd, this._presence(d), diag, this._traceBox(d)], [remote, danger]];
+    return [[upd, this._presence(d), diag, this._selfcheckBox(d), this._traceBox(d)], [remote, danger]];
   }
 
   _entRow(d, key, label, help) {

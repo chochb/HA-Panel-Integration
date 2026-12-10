@@ -29,7 +29,7 @@ PANEL_JS = "hapanel-panel.js"
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
-    for handler in (ws_config_list, ws_config_trace, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
+    for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban):
@@ -265,6 +265,41 @@ async def ws_config_trace(hass: HomeAssistant, connection: websocket_api.ActiveC
             e["automation"] = True
         out.append(e)
     connection.send_result(msg["id"], out)
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/selfcheck", vol.Required("device_id"): str})
+@websocket_api.async_response
+async def ws_config_selfcheck(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Selbstprüfung (ab 3.0.0b2, HP-128): Prüfpunkte mit Name und Hinweis in der Sprache von HA."""
+    from . import selfcheck  # noqa: PLC0415
+    from .i18n import text  # noqa: PLC0415
+
+    if msg["device_id"] not in get_hub(hass).devices:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    lang = hass.config.language
+    items = await selfcheck.async_run(hass, msg["device_id"])
+    for it in items:
+        it["name"] = text(lang, "sc_" + it["key"])
+        if it["state"] in (selfcheck.WARN, selfcheck.FAIL):
+            it["fix"] = text(lang, "sc_" + it["key"] + "_fix")
+    connection.send_result(msg["id"], {"state": selfcheck.summary(items), "items": items})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/profile", vol.Required("device_id"): str})
+@websocket_api.async_response
+async def ws_config_profile(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Auf Modell-Standard zurücksetzen (ab 3.0.0b2, HP-123, profile.py)."""
+    from . import profile  # noqa: PLC0415
+
+    hub = get_hub(hass)
+    if msg["device_id"] not in hub.devices:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    await profile.async_reset(hub, msg["device_id"])
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/list"})

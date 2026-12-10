@@ -850,5 +850,12 @@
   "Mehr im Wiki: {0}": "Meer in de wiki: {0}",
   "Wiki: {0}": "Wiki: {0}",
   "Seite nicht gefunden": "Pagina niet gevonden",
-  "Auf GitHub öffnen": "Openen op GitHub"
+  "Auf GitHub öffnen": "Openen op GitHub",
+  "Selbsttest starten": "Zelftest starten",
+  "Wird geprüft …": "Bezig met controleren …",
+  "Prüft Verbindung, Zugang, Dashboard, Startbildschirm, adb, Uhrzeit, Bildschirm, Anwesenheit, Relais, Temperatur und App-Version. Schaltet nichts.": "Controleert verbinding, toegang, dashboard, startscherm, adb, tijd, scherm, aanwezigheid, relais, temperatuur en app-versie. Schakelt niets.",
+  "Auf Modell-Standard zurückgesetzt": "Teruggezet naar modelstandaard",
+  "Auf Modell-Standard zurücksetzen": "Terugzetten naar modelstandaard",
+  "Selbsttest": "Zelftest",
+  "Prüft, ob das Display richtig eingerichtet ist, mit Hinweis zum Beheben. Modell-Standard: Annäherung, Schoner, Akkuautomatik und Thermostat wie bei der Einrichtung": "Controleert of het scherm goed is ingericht, met een tip om het op te lossen. Modelstandaard: nadering, schermbeveiliging, accu-automatiek en thermostaat zoals bij het instellen"
 }

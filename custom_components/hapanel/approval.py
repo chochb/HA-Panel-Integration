@@ -1,7 +1,8 @@
 """Freigabe neuer Displays und Schlüssel je Display (ab 0.15.0).
 
 Alle Displays melden sich mit demselben HA-Benutzer an; die Gerätekennung (ANDROID_ID) allein beweist nichts.
-- Unbekanntes Display: nur vorgemerkt (kein Gerät, keine Aufträge); Reparatur „Neues Display“ mit Freigeben/Ablehnen.
+- Unbekanntes Display: nur vorgemerkt (kein Gerät, keine Aufträge); ab 3.0.0b2 „Entdeckt“ mit Assistent (discovery.py),
+  vorher Reparatur „Neues Display“ mit Freigeben/Ablehnen.
 - Freigabe: ein zufälliger Schlüssel geht einmal an die App (Ereignis „approved“); gespeichert wird nur sein SHA-256.
 - Bekanntes Display: Anmeldung nur mit passendem Schlüssel. Sonst wird die Anmeldung vorgemerkt, das verbundene
   Display bleibt verbunden; Reparatur „Anmeldung ohne gültigen Schlüssel“ (Freigeben = neuer Schlüssel für diese Anmeldung).
@@ -59,10 +60,13 @@ def async_sync(hass: HomeAssistant, hub: Any, dev_id: str) -> None:
     from .const import device_label, model_name
     from .devices import display_name
 
+    from . import discovery
+
     iid = f"{ISSUE_PREFIX}{dev_id}"
     p = hub.pending.get(dev_id)
     if p is None:
         ir.async_delete_issue(hass, DOMAIN, iid)
+        discovery.async_withdraw(hass, dev_id)
         return
     info = p["info"]
     net = info.get("network") or {}
@@ -78,6 +82,12 @@ def async_sync(hass: HomeAssistant, hub: Any, dev_id: str) -> None:
         "app_version": info.get("app_version") or "?",
         "device_id": dev_id,
     }
+    if not known:
+        # ab 3.0.0b2 (Paket C): neues Display als „Entdeckt“ (Assistent mit Freigabe) statt Reparatur „Neues Display“
+        ir.async_delete_issue(hass, DOMAIN, iid)
+        discovery.async_offer(hass, dev_id, {"kind": "login", "device_id": dev_id, "title": name,
+                                             "model": info.get("model"), "host": net.get("ip") or "", "mac": net.get("mac") or ""})
+        return
     ir.async_create_issue(
         hass, DOMAIN, iid, is_fixable=True, is_persistent=False, severity=ir.IssueSeverity.WARNING,
         translation_key="device_key" if known else "device_new", translation_placeholders=ph, data={"device_id": dev_id},

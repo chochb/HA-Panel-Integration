@@ -850,5 +850,12 @@
   "Mehr im Wiki: {0}": "Altro nella wiki: {0}",
   "Wiki: {0}": "Wiki: {0}",
   "Seite nicht gefunden": "Pagina non trovata",
-  "Auf GitHub öffnen": "Apri su GitHub"
+  "Auf GitHub öffnen": "Apri su GitHub",
+  "Selbsttest starten": "Avvia autotest",
+  "Wird geprüft …": "Verifica in corso …",
+  "Prüft Verbindung, Zugang, Dashboard, Startbildschirm, adb, Uhrzeit, Bildschirm, Anwesenheit, Relais, Temperatur und App-Version. Schaltet nichts.": "Verifica connessione, accesso, dashboard, schermata iniziale, adb, ora, schermo, presenza, relè, temperatura e versione dell’app. Non commuta nulla.",
+  "Auf Modell-Standard zurückgesetzt": "Ripristinato lo standard del modello",
+  "Auf Modell-Standard zurücksetzen": "Ripristina lo standard del modello",
+  "Selbsttest": "Autotest",
+  "Prüft, ob das Display richtig eingerichtet ist, mit Hinweis zum Beheben. Modell-Standard: Annäherung, Schoner, Akkuautomatik und Thermostat wie bei der Einrichtung": "Verifica che il display sia configurato correttamente, con un suggerimento per correggere. Standard del modello: prossimità, salvaschermo, automazione batteria e termostato come all’installazione"
 }

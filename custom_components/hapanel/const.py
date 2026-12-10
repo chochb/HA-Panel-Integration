@@ -64,3 +64,11 @@ def device_label(name: str | None) -> str | None:
     if name and name.strip() in MODEL_NAMES:
         return f"{MODEL_VENDORS.get(name.strip(), 'Shelly')} {MODEL_NAMES[name.strip()]}"
     return name
+
+
+HUB_UNIQUE_ID = "hub"
+
+
+def hub_entries(hass) -> list:  # noqa: ANN001
+    """Einträge des Hubs (ab 3.0.0b2): ohne „ignorierte“ Discovery-Einträge einzelner Displays."""
+    return [e for e in hass.config_entries.async_entries(DOMAIN) if e.source != "ignore"]

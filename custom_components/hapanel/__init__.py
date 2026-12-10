@@ -30,7 +30,7 @@ from . import (  # noqa: F401 - preloaded
 )
 from .checker import get_checker
 from . import providers as providers_mod
-from .const import DOMAIN, PLATFORMS, SIGNAL_DEVICE_UPDATE, SIGNAL_PROVIDERS
+from .const import DOMAIN, HUB_UNIQUE_ID, PLATFORMS, SIGNAL_DEVICE_UPDATE, SIGNAL_PROVIDERS, hub_entries
 from .devices import get_hub
 
 _LOGGER = logging.getLogger(__name__)
@@ -58,7 +58,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             user = await hass.auth.async_get_user(call.context.user_id)
             if user is None or not user.is_admin:
                 raise Unauthorized(context=call.context)
-        entries = hass.config_entries.async_entries(DOMAIN)
+        entries = hub_entries(hass)
         source = dist.apk_source(entries[0].options) if entries else None
         if not source:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="fetch_no_source")
@@ -140,6 +140,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     from .const import OLD_BACKUPS_STORAGE_KEY, STORAGE_VERSION
 
     await Store(hass, STORAGE_VERSION, OLD_BACKUPS_STORAGE_KEY).async_remove()
+    # ab 3.0.0b2 (Paket C): Hub mit fester Kennung, damit Discovery-Abläufe je Display daneben laufen können
+    if entry.unique_id is None:
+        hass.config_entries.async_update_entry(entry, unique_id=HUB_UNIQUE_ID)
     await get_hub(hass).async_load()
     await icons.async_register(hass)
     # ab 0.45.0 (HP-084): Seitenleiste „HA Panel“ (Konfiguration je Display), Zeitplan-Helfer der Thermostate (HP-083)

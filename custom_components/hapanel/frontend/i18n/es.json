@@ -850,5 +850,12 @@
   "Mehr im Wiki: {0}": "Más en la wiki: {0}",
   "Wiki: {0}": "Wiki: {0}",
   "Seite nicht gefunden": "Página no encontrada",
-  "Auf GitHub öffnen": "Abrir en GitHub"
+  "Auf GitHub öffnen": "Abrir en GitHub",
+  "Selbsttest starten": "Iniciar autodiagnóstico",
+  "Wird geprüft …": "Comprobando …",
+  "Prüft Verbindung, Zugang, Dashboard, Startbildschirm, adb, Uhrzeit, Bildschirm, Anwesenheit, Relais, Temperatur und App-Version. Schaltet nichts.": "Comprueba conexión, acceso, panel, pantalla de inicio, adb, hora, pantalla, presencia, relés, temperatura y versión de la app. No conmuta nada.",
+  "Auf Modell-Standard zurückgesetzt": "Restablecido al estándar del modelo",
+  "Auf Modell-Standard zurücksetzen": "Restablecer al estándar del modelo",
+  "Selbsttest": "Autodiagnóstico",
+  "Prüft, ob das Display richtig eingerichtet ist, mit Hinweis zum Beheben. Modell-Standard: Annäherung, Schoner, Akkuautomatik und Thermostat wie bei der Einrichtung": "Comprueba si la pantalla está bien configurada, con una indicación para corregirlo. Estándar del modelo: proximidad, salvapantallas, automatización de batería y termostato como en la configuración"
 }

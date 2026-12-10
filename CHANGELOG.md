@@ -2,6 +2,25 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0b2 (beta)
+
+- Setup wizard (HP-122): new displays appear in Home Assistant under Settings › Devices & services as "Discovered"
+  (Shelly Wall Displays of the Shelly integration, and apps that signed in and wait for approval) instead of repairs.
+  "Add device" on the HA Panel integration starts the same wizard for any display (pick or type an IP). Steps: model
+  card (what HA Panel replaces on this model, what stays, the way back, limits) → adb guide for this model only →
+  approval on the display → dashboard → install (or approve a signed-in app) → wait until connected → functions →
+  Shelly takeover → self-check. The repairs "Set up HA Panel" and "New display" are gone; "Ignore" in Home Assistant
+  remembers a display.
+- Factory settings per model type (HP-123): the wizard suggests proximity wake, screensaver (photos, clock on NSPanel),
+  battery automation (tablets with battery) and the local thermostat (off by default, it switches relay 1), only for
+  functions the display has. "Reset to model default" in the sidebar under System › Self-check.
+- Shelly takeover in the wizard: take over the entity IDs (recommended, Shelly entry disabled), run both in parallel or
+  only disable the Shelly entry, with the list of affected automations, scripts and helpers.
+- Self-check (HP-128): connection and response time, key and access, dashboard findings, home screen, adb off, clock
+  and time zone (app 3.0b4), screen, presence sensors, relays, temperature and app version – each with a hint how to
+  fix it. At the end of the wizard and any time with the new "Self-check" card under System (reads only).
+- The integration can now have discovery flows: HA Panel itself stays a single entry (fixed ID "hub").
+
 ## 3.0.0b1 (beta)
 
 - History of a display (HP-127, app 3.0b1): who or what switched the screen, the screensaver or the local thermostat

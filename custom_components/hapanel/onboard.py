@@ -1,7 +1,7 @@
 """Neue Displays einrichten (ab 0.21.0; stand-alone ab 0.38.0).
 
-Wall Displays der HA-Integration „shelly“ (Kandidaten, nur IP/MAC) ohne HA Panel bekommen die Reparatur „HA Panel
-einrichten“ (setup_flow.py); weitere Displays per IP über die Optionen der Integration. Nach der Installation ruht die
+Wall Displays der HA-Integration „shelly“ (Kandidaten, nur IP/MAC) ohne HA Panel erscheinen ab 3.0.0b2 als „Entdeckt“
+(discovery.py, Assistent in config_flow.py); weitere Displays per IP über „Gerät hinzufügen“ bzw. die Optionen. Nach der Installation ruht die
 Meldung eine Stunde (SETUP_TTL); meldet sich die App an, entfällt sie.
 """
 
@@ -60,8 +60,15 @@ def candidates(hass: HomeAssistant) -> list[dict[str, Any]]:
         area = areas.async_get_area(dev.area_id) if dev.area_id else None
         name = dev.name_by_user or dev.name or entry.title
         out.append({"entry_id": entry.entry_id, "host": host, "mac": mac, "area": area.name if area else None,
+                    "model": dev.model,
                     "title": f"{name} ({area.name})" if area and area.name not in name else name})
     return out
+
+
+def _shelly_flow(hass: HomeAssistant, flow_uid: str) -> bool:
+    """Ablauf zu einem Shelly-Kandidaten (nicht zu einer App-Anmeldung)?"""
+    return any((f.get("context") or {}).get("unique_id") == flow_uid and (f.get("context") or {}).get("hp_kind") == "shelly"
+               for f in hass.config_entries.flow.async_progress_by_handler("hapanel"))
 
 
 def mark_installed(entry_id: str) -> None:
@@ -73,6 +80,8 @@ def async_sync(hass: HomeAssistant) -> None:
     """Meldungen „HA Panel einrichten“ an den Bestand anpassen."""
     from .devices import get_hub
 
+    from . import discovery
+
     hub = get_hub(hass)
     wanted: set[str] = set()
     for cand in candidates(hass):
@@ -80,16 +89,17 @@ def async_sync(hass: HomeAssistant) -> None:
             continue
         if any(time.monotonic() - _RECENT.get(k, -1e9) < SETUP_TTL for k in (cand["entry_id"], cand["host"])):
             continue
-        iid = f"{SHELLY_PREFIX}{cand['entry_id']}"
-        wanted.add(iid)
-        ir.async_create_issue(
-            hass, DOMAIN, iid, is_fixable=True, is_persistent=False, severity=ir.IssueSeverity.WARNING,
-            translation_key="setup_standalone",
-            translation_placeholders={"display": cand["title"], "ip": cand["host"]},
-            data={"shelly_entry_id": cand["entry_id"]},
-        )
+        # ab 3.0.0b2 (Paket C): als „Entdeckt“ anbieten statt Reparatur „HA Panel einrichten“
+        key = cand["mac"] or cand["host"]
+        wanted.add(discovery.uid(key))
+        discovery.async_offer(hass, key, {"kind": "shelly", "host": cand["host"], "mac": cand["mac"], "title": cand["title"],
+                                          "area": cand["area"], "shelly_entry_id": cand["entry_id"], "model": cand.get("model")})
+    for flow_uid in discovery.offered(hass):
+        if flow_uid not in wanted and _shelly_flow(hass, flow_uid):
+            discovery.async_withdraw(hass, flow_uid.removeprefix(discovery.PREFIX))
+    # alte Reparaturen „HA Panel einrichten“ (bis 3.0.0b1) entfernen
     for domain, iid in list(ir.async_get(hass).issues):
-        if domain == DOMAIN and iid.startswith(ISSUE_PREFIX) and iid not in wanted:
+        if domain == DOMAIN and iid.startswith(ISSUE_PREFIX):
             ir.async_delete_issue(hass, DOMAIN, iid)
     # ab 0.53.0 (HP-088): Wechsel von Shelly abschließen (migrate.py)
     from . import migrate

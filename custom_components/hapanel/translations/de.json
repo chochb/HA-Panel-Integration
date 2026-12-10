@@ -1,13 +1,91 @@
 {
   "config": {
+    "flow_title": "{name}",
     "step": {
       "user": {
         "title": "HA Panel einrichten",
-        "description": "Richtet den Panel-Builder in der Seitenleiste ein. Displays werden in einem späteren Schritt angebunden."
+        "description": "Richtet den Panel-Builder in der Seitenleiste ein. Displays erscheinen danach unter „Entdeckt“ oder kommen über „Gerät hinzufügen“ dazu."
+      },
+      "pick": {
+        "title": "Display einrichten",
+        "description": "Von Home Assistant gefundenes Display wählen oder IP-Adresse eintippen: Shelly Wall Display, Sonoff NSPanel Pro oder Android-Tablet.",
+        "data": {
+          "display": "Display oder IP-Adresse",
+          "name": "Name (optional)"
+        }
+      },
+      "card": {
+        "title": "HA Panel auf {display}",
+        "description": "**{model}**\n\n**HA Panel ersetzt:** {replaces}\n\n**Bleibt:** {stays}\n\n**Rückweg:** {back}\n\n**Gut zu wissen:** {limits}\n\nAbsenden, um fortzufahren."
+      },
+      "login": {
+        "title": "{display} möchte sich verbinden",
+        "description": "Die App HA Panel auf {display} ({ip}) hat sich angemeldet und wartet auf Freigabe. Nur Displays freigeben, die du selbst eingerichtet hast.",
+        "menu_options": {
+          "approve": "Freigeben",
+          "reject": "Ablehnen"
+        }
+      },
+      "adb": {
+        "title": "adb an {display} einschalten",
+        "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht. adb am Display einmalig einschalten:\n\n{guide}\n\nAbsenden prüft erneut."
+      },
+      "pair_failed": {
+        "title": "adb an {display} nicht freigegeben",
+        "description": "HA Panel konnte sich nicht per adb anmelden ({state}). Am Display bei „USB-Debugging zulassen?“ **Von diesem Computer immer zulassen** ankreuzen und **Zulassen** antippen. Absenden versucht es erneut."
+      },
+      "dashboard": {
+        "title": "Dashboard für {display}",
+        "description": "HA Panel wird auf dem Display ({ip}) installiert: Es wird Startbildschirm, hält Netzwerk-adb auf Port 5555 bereit und schaltet adb im Betrieb aus. Zugang und Schlüssel richtet die Integration ein.",
+        "data": {
+          "dashboard": "Dashboard"
+        }
+      },
+      "functions": {
+        "title": "Funktionen von {display}",
+        "description": "Werkseinstellungen für diesen Modelltyp. Abwählen, was du nicht willst; alles lässt sich später in der Seitenleiste (HA Panel › Display) ändern und dort auf den Modell-Standard zurücksetzen.",
+        "data": {
+          "proximity": "Bildschirm bei Annäherung wecken",
+          "saver": "Bildschirmschoner",
+          "battery": "Akkuautomatik (laden zwischen 20 und 80 %)",
+          "thermostat": "Thermostat lokal (schaltet Relais 1)"
+        }
+      },
+      "takeover": {
+        "title": "Shelly-Integration für {display}",
+        "description": "{display} ist auch in der Shelly-Integration eingerichtet ({shelly}).\n\n**Entitäten:**\n{map}\n\n**Genutzt von:**\n{users}\n\n**Übernehmen** (Empfehlung): HA-Panel-Entitäten bekommen die bisherigen IDs, die Shelly-Entitäten die Endung „_shelly“, der Shelly-Eintrag wird deaktiviert – Automationen, Skripte und Dashboards laufen unverändert weiter. **Parallel:** beide bleiben aktiv, HA Panel hat eigene IDs. **Nur deaktivieren:** Shelly-Eintrag aus, Automationen von Hand umstellen.",
+        "data": {
+          "mode": "Shelly-Entitäten"
+        }
+      },
+      "selfcheck": {
+        "title": "Selbstprüfung von {display}",
+        "description": "{result}\n\nDie Selbstprüfung lässt sich jederzeit unter HA Panel › Display › System › Diagnose wiederholen.",
+        "data": {
+          "again": "Erneut prüfen"
+        }
       }
     },
+    "progress": {
+      "pair": "Verbindung zu {display} per adb. Fragt das Display „USB-Debugging zulassen?“, „Immer zulassen“ ankreuzen und „Zulassen“ antippen (wartet bis zu 60 s).",
+      "install": "HA Panel wird auf {display} installiert (APK übertragen, Startbildschirm, Rechte) – das dauert bis zu zwei Minuten.",
+      "wait": "Warte, bis sich HA Panel auf {display} verbindet (bis zu drei Minuten)."
+    },
     "abort": {
-      "single_instance_allowed": "HA Panel ist bereits eingerichtet."
+      "single_instance_allowed": "HA Panel ist bereits eingerichtet.",
+      "already_configured": "Dieses Display ist schon erledigt.",
+      "no_hub": "Zuerst HA Panel einrichten (Integration hinzufügen › HA Panel).",
+      "missing": "Das Display ist nicht mehr in der Shelly-Integration.",
+      "missing_login": "{display} wartet nicht mehr auf Freigabe (getrennt?). Es erscheint wieder, sobald sich die App anmeldet.",
+      "rejected": "{display} wurde abgelehnt. Nach einem Neustart von Home Assistant kann es sich erneut anmelden.",
+      "no_dashboard": "Es gibt kein Dashboard mit eigener Adresse.",
+      "install_failed": "Installation auf {display} fehlgeschlagen: {error}",
+      "not_online": "HA Panel ist auf {display} eingerichtet, die App hat sich aber noch nicht verbunden. Display prüfen; es erscheint in der Seitenleiste, sobald es sich verbindet.",
+      "display_ready": "{display} ist bereit. Einstellungen: Seitenleiste HA Panel."
+    },
+    "error": {
+      "unreachable": "Port 5555 ist weiterhin nicht erreichbar.",
+      "invalid_host": "Keine gültige IP-Adresse."
     }
   },
   "entity": {
@@ -682,6 +760,15 @@
     "error": {
       "unreachable": "Port 5555 ist weiterhin nicht erreichbar.",
       "invalid_host": "Keine gültige IP-Adresse."
+    }
+  },
+  "selector": {
+    "takeover": {
+      "options": {
+        "take_over": "Übernehmen (Empfehlung)",
+        "parallel": "Parallel",
+        "disable": "Nur Shelly-Eintrag deaktivieren"
+      }
     }
   }
 }

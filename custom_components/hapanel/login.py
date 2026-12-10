@@ -20,7 +20,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 
-from .const import DOMAIN
+from .const import DOMAIN, hub_entries
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -42,7 +42,7 @@ async def async_user(hass: HomeAssistant) -> Any:
     from homeassistant.auth.const import GROUP_ID_USER
 
     async with _USER_LOCK:
-        entries = hass.config_entries.async_entries(DOMAIN)
+        entries = hub_entries(hass)
         if not entries:
             raise LoginError(translation_domain=DOMAIN, translation_key="login_no_entry")
         entry = entries[0]

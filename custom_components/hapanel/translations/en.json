@@ -1,13 +1,91 @@
 {
   "config": {
+    "flow_title": "{name}",
     "step": {
       "user": {
         "title": "Set up HA Panel",
-        "description": "Adds the Panel Builder to the sidebar. Displays will be connected in a later step."
+        "description": "Adds the Panel Builder to the sidebar. Displays appear afterwards under “Discovered” or are added with “Add device”."
+      },
+      "pick": {
+        "title": "Set up display",
+        "description": "Choose a display found by Home Assistant or type its IP address: Shelly Wall Display, Sonoff NSPanel Pro or Android tablet.",
+        "data": {
+          "display": "Display or IP address",
+          "name": "Name (optional)"
+        }
+      },
+      "card": {
+        "title": "HA Panel on {display}",
+        "description": "**{model}**\n\n**HA Panel replaces:** {replaces}\n\n**Stays:** {stays}\n\n**Way back:** {back}\n\n**Good to know:** {limits}\n\nSubmit to continue."
+      },
+      "login": {
+        "title": "{display} wants to connect",
+        "description": "The HA Panel app on {display} ({ip}) has signed in and waits for approval. Approve only displays you set up yourself.",
+        "menu_options": {
+          "approve": "Approve",
+          "reject": "Reject"
+        }
+      },
+      "adb": {
+        "title": "Enable adb on {display}",
+        "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there. Turn on adb on the display once:\n\n{guide}\n\nSubmit checks again."
+      },
+      "pair_failed": {
+        "title": "adb not allowed on {display}",
+        "description": "HA Panel could not log in via adb ({state}). On the display tick **Always allow from this computer** and tap **Allow** when “Allow USB debugging?” appears. Submit to try again."
+      },
+      "dashboard": {
+        "title": "Dashboard for {display}",
+        "description": "HA Panel will be installed on the display ({ip}): it becomes the home screen, keeps network adb on port 5555 and switches adb off in normal operation. The integration sets up access and key.",
+        "data": {
+          "dashboard": "Dashboard"
+        }
+      },
+      "functions": {
+        "title": "Functions of {display}",
+        "description": "Factory settings for this model type. Untick what you do not want; everything can be changed later in the sidebar (HA Panel › display) and reset there to the model default.",
+        "data": {
+          "proximity": "Wake screen on approach",
+          "saver": "Screensaver",
+          "battery": "Battery automation (charge between 20 and 80 %)",
+          "thermostat": "Local thermostat (switches relay 1)"
+        }
+      },
+      "takeover": {
+        "title": "Shelly integration for {display}",
+        "description": "{display} is also set up in the Shelly integration ({shelly}).\n\n**Entities:**\n{map}\n\n**Used by:**\n{users}\n\n**Take over** (recommended): HA Panel entities get the previous IDs, the Shelly entities the ending “_shelly”, the Shelly entry is disabled – automations, scripts and dashboards keep working. **Parallel:** both stay active, HA Panel has its own IDs. **Only disable:** Shelly entry off, adjust automations by hand.",
+        "data": {
+          "mode": "Shelly entities"
+        }
+      },
+      "selfcheck": {
+        "title": "Self-check of {display}",
+        "description": "{result}\n\nThe self-check can be run again any time under HA Panel › display › System › Diagnostics.",
+        "data": {
+          "again": "Check again"
+        }
       }
     },
+    "progress": {
+      "pair": "Connecting to {display} via adb. If the display asks “Allow USB debugging?”, tick “Always allow” and tap “Allow” (waits up to 60 s).",
+      "install": "Installing HA Panel on {display} (transfer APK, home screen, rights) – this takes up to two minutes.",
+      "wait": "Waiting for HA Panel on {display} to connect (up to three minutes)."
+    },
     "abort": {
-      "single_instance_allowed": "HA Panel is already set up."
+      "single_instance_allowed": "HA Panel is already set up.",
+      "already_configured": "This display is already handled.",
+      "no_hub": "Set up HA Panel first (Add integration › HA Panel).",
+      "missing": "The display is no longer in the Shelly integration.",
+      "missing_login": "{display} is no longer waiting for approval (disconnected?). It will show up again when the app signs in.",
+      "rejected": "{display} was rejected. It can sign in again after a restart of Home Assistant.",
+      "no_dashboard": "There is no dashboard with its own URL.",
+      "install_failed": "Installation on {display} failed: {error}",
+      "not_online": "HA Panel was set up on {display}, but the app has not connected yet. Check the display; it appears in the sidebar as soon as it connects.",
+      "display_ready": "{display} is ready. Settings: sidebar HA Panel."
+    },
+    "error": {
+      "unreachable": "Port 5555 is still not reachable.",
+      "invalid_host": "Not a valid IP address."
     }
   },
   "entity": {
@@ -682,6 +760,15 @@
     "error": {
       "unreachable": "Port 5555 is still not reachable.",
       "invalid_host": "Not a valid IP address."
+    }
+  },
+  "selector": {
+    "takeover": {
+      "options": {
+        "take_over": "Take over (recommended)",
+        "parallel": "Parallel",
+        "disable": "Only disable Shelly entry"
+      }
     }
   }
 }

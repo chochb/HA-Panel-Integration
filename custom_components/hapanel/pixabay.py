@@ -19,7 +19,7 @@ from homeassistant.components.http import HomeAssistantView
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .const import DOMAIN
+from .const import DOMAIN, hub_entries
 
 CONF_KEY = "pixabay_key"
 API = "https://pixabay.com/api/"
@@ -128,7 +128,7 @@ class PixabayError(Exception):
 
 
 def api_key(hass: HomeAssistant) -> str:
-    for entry in hass.config_entries.async_entries(DOMAIN):
+    for entry in hub_entries(hass):
         key = str((entry.options or {}).get(CONF_KEY) or "").strip()
         if key:
             return key
@@ -139,7 +139,7 @@ async def async_set_key(hass: HomeAssistant, key: str) -> None:
     key = key.strip()
     if key:
         await async_search(hass, "sunny", "day", "landscape", key=key, cache=False)
-    for entry in hass.config_entries.async_entries(DOMAIN):
+    for entry in hub_entries(hass):
         opts = {k: v for k, v in (entry.options or {}).items() if k != "pexels_key"}
         if key:
             opts[CONF_KEY] = key
