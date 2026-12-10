@@ -896,5 +896,20 @@
   "an · Schoner bleibt": "aan · schermbeveiliging blijft",
   "angepasst": "aangepast",
   "nur Thermostat": "alleen thermostaat",
-  "{0} Seiten": "{0} pagina's"
+  "{0} Seiten": "{0} pagina's",
+  "weg: {0}": "weg: {0}",
+  "da: {0}": "aanwezig: {0}",
+  "Anwesenheit aus": "Aanwezigheid uit",
+  "fest": "vast",
+  "automatisch · {0}–{1} lx": "automatisch · {0}–{1} lx",
+  "{0} von {1} an": "{0} van {1} aan",
+  "Relais und Eingänge": "Relais en ingangen",
+  "Sensoren": "Sensoren",
+  "Kamera": "Camera",
+  "Weitere": "Overig",
+  "Relais und Sensor": "Relais en sensor",
+  "Regelung": "Regeling",
+  "Korrektur {0} °C": "Correctie {0} °C",
+  "nach {0} min": "na {0} min",
+  "{0} belegt": "{0} toegewezen"
 }

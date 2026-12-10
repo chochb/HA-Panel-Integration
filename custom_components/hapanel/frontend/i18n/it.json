@@ -896,5 +896,20 @@
   "an · Schoner bleibt": "attivo · il salvaschermo resta",
   "angepasst": "personalizzato",
   "nur Thermostat": "solo termostato",
-  "{0} Seiten": "{0} pagine"
+  "{0} Seiten": "{0} pagine",
+  "weg: {0}": "fuori: {0}",
+  "da: {0}": "presente: {0}",
+  "Anwesenheit aus": "Presenza disattivata",
+  "fest": "fisso",
+  "automatisch · {0}–{1} lx": "automatico · {0}–{1} lx",
+  "{0} von {1} an": "{0} di {1} attivi",
+  "Relais und Eingänge": "Relè e ingressi",
+  "Sensoren": "Sensori",
+  "Kamera": "Fotocamera",
+  "Weitere": "Altro",
+  "Relais und Sensor": "Relè e sensore",
+  "Regelung": "Regolazione",
+  "Korrektur {0} °C": "Correzione {0} °C",
+  "nach {0} min": "dopo {0} min",
+  "{0} belegt": "{0} assegnati"
 }

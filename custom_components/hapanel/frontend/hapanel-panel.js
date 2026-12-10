@@ -24,7 +24,7 @@ const HELP_URL = "https://github.com/chochb/HA-Panel-Integration/blob/main/docs/
 const WIKI_URL = "/hapanel_static/wiki/";
 const WIKI_GH = "https://github.com/chochb/HA-Panel-Integration/wiki/";
 const WIKI_RAW = "https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/";
-const WIKI_PAGES = { "Zeitablauf": "Screen#rules", "Aufwecken": "Screen#rules", "Helligkeit": "Screen", "Bildschirmschoner": "Screensaver",
+const WIKI_PAGES = { "Bildschirm": "Screen", "Zeitablauf": "Screen#rules", "Aufwecken": "Screen#rules", "Helligkeit": "Screen", "Bildschirmschoner": "Screensaver",
   "Fotos": "Screensaver#photo-sources", "Live-Badges": "Notifications#dynamic-badges-live-badges", "Anwesenheit": "Presence", "Bei Anwesenheit": "Presence",
   "Akkuautomatik": "Battery-Automation", "Dashboard": "Cards", "Gesten": "Display-Settings#gestures", "Gesten und Tasten": "Display-Settings#gestures",
   "Fernwartung": "Troubleshooting" };
@@ -84,9 +84,9 @@ const ROWS = {
 const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["thermostat", "Thermostat"], ["features", "Funktionen"], ["system", "System"]];
 // Karten mit ausführlicher Hilfe (Overlay, _cardHelp)
 // ab 0.61.0: Kartenmenü ⋮ (Standard / Übernehmen); Titel → Karte im Backend (cards.py)
-const CARD_MENU = { "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light", "Bildschirmschoner": "saver", "Fotos": "photos",
+const CARD_MENU = { "Bildschirm": ["timing", "wake", "light"], "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light", "Bildschirmschoner": "saver", "Fotos": "photos",
   "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice", "Anordnung": "layout", "Gesten": "gestures", "Gesten und Tasten": "gestures" };
-const HELP_CARDS = new Set(["Zeitablauf", "Aufwecken", "Helligkeit", "Bildschirmschoner", "Thermostat", "Temperaturen", "Zeitplan", "Live-Badges", "Sprachassistent", "Hardware",
+const HELP_CARDS = new Set(["Bildschirm", "Zeitablauf", "Aufwecken", "Helligkeit", "Bildschirmschoner", "Thermostat", "Temperaturen", "Zeitplan", "Live-Badges", "Sprachassistent", "Hardware",
   "Anwesenheit", "Bei Anwesenheit", "Akkuautomatik", "Dashboard", "Gesten", "Gesten und Tasten", "Fotos", "Fernwartung"]);
 const AREA_HELP = {
   overview: "Update, Display jetzt ein/aus, Neustarts, Dashboard und Theme, Kurzfassung aller Bereiche",
@@ -1341,6 +1341,8 @@ class HaPanelPanel extends HTMLElement {
     const P = (t) => this._el("p", {}, t);
     const t = this._draft || d?.thermostat || {};
     switch (title) {
+      // ab 3.0.0b9: Karte „Bildschirm“ bündelt Zeitablauf, Aufwecken und Helligkeit
+      case this._t("Bildschirm"): return [this._t("Zeitablauf"), this._t("Aufwecken"), this._t("Helligkeit")].flatMap((x) => [this._el("h3", {}, x), ...(this._cardHelp(x, d) || [])]);
       case this._t("Zeitablauf"): return [P(this._t("Ohne Berührung läuft das Display diese Stufen ab. Jede Berührung, Annäherung oder Mitteilung (je nach „Aufwecken“) setzt die Zeit zurück.")),
         this._svg(this._gfxTimeline(d)),
         P(this._t("Bildschirmschoner: zeigt Uhr, Fotos oder eine Dashboard-Seite. Automatisch ausschalten: danach geht der Bildschirm aus; mit Schoner zählt die Zeit ab Beginn des Schoners.")),
@@ -1631,7 +1633,8 @@ class HaPanelPanel extends HTMLElement {
   // ab 3.0.0b7 (HP-135): benannte Untermenüs als Kacheln (Symbol, Name, Kurzfassung der Werte); Antippen öffnet die Gruppe darunter.
   // groups: [{ id, icon (mdi), color (CSS-Farbe), title, sum, rows }]; leere Gruppen fallen weg. Je Karte (key) höchstens eine offen, im Browser gemerkt.
   _tiles(key, groups) {
-    const gs = (groups || []).filter((g) => g && (g.rows || []).filter(Boolean).length);
+    // rows darf eine Funktion sein (erst beim Öffnen gebaut, z. B. Schoner-Inhalte mit Entitätsauswahl)
+    const gs = (groups || []).filter((g) => g && (typeof g.rows === "function" || (g.rows || []).filter(Boolean).length));
     if (!gs.length) return null;
     const openId = this._tileOpen().get(key);
     const open = gs.find((g) => g.id === openId);
@@ -1642,10 +1645,14 @@ class HaPanelPanel extends HTMLElement {
     icon(g), this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, g.title), g.sum ? this._el("span", { class: "gs" }, g.sum) : null))));
     if (!open) return grid;
     const ic = icon(open); ic.className = "gph";
+    // ab 3.0.0b9: Hilfe (Fenster bzw. Wiki) einer früheren eigenen Karte hängt jetzt am Titel ihrer Kachel
+    const ht = this._el("span", { class: "gpt" }, open.title);
+    const hk = open.help || open.title;
+    if (this._labels.HELP_CARDS.has(hk)) this._info(`card:${hk}`, hk, () => this._openModal({ title: hk, wide: true, body: () => [...(this._cardHelp(hk, this._dev) || []), this._wikiLink(hk)] }), ht);
     const panel = this._el("div", { class: "gpanel", role: "region", "aria-label": open.title },
-      this._el("div", { class: "gpanel-head" }, ic, this._el("span", { class: "gpt" }, open.title),
+      this._el("div", { class: "gpanel-head" }, ic, ht,
         this._el("button", { type: "button", title: this._t("Schließen"), "aria-label": this._t("Schließen"), onclick: () => this._tileToggle(key, open.id) }, "✕")),
-      ...open.rows.filter(Boolean));
+      ...(typeof open.rows === "function" ? open.rows() : open.rows).filter(Boolean));
     return this._el("div", {}, grid, panel);
   }
 
@@ -1729,22 +1736,32 @@ class HaPanelPanel extends HTMLElement {
     const saveSaver = (changes) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes });
     const autoOff = this._val(d, "auto_off");
     const autoBr = this._val(d, "auto_brightness");
-    // ab 0.64.0 (R9): Schoner ein/aus nur noch im Kopf der Schoner-Karte; hier nur die Wartezeit bzw. ein Sprung dorthin
-    const timing = this._box(this._t("Zeitablauf"), this._t("Ohne Berührung: erst Bildschirmschoner (falls an), dann Bildschirm aus (falls „Automatisch ausschalten“ an)."), [
-      this._effect(this._fxTiming(d)),
-
-      this._r(d, "auto_off"),
-      autoOff === false ? null : this._sub(this._r(d, "screen_saver_delay")),
-      // ab 2.4.6b2 (Int#32): Stargate keeps running in the background and dims/turns off the screen on its own
-      d.is_shelly ? this._el("div", { class: "muted" }, this._t("Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.")) : null]);
-    const wake = this._box(this._t("Aufwecken"), this._t("Was den Bildschirm aus dem dunklen Zustand oder dem Schoner holt"), [
-      this._effect(this._fxWake(d)), this._r(d, "wake_on_touch"), this._r(d, "proximity_action"), this._r(d, "notification_action")]);
-    // ab 0.63.0b2: abhängige Werte eingerückt direkt unter ihrem Schalter (statt unter „Erweitert“)
-    const light = this._box(this._t("Helligkeit"), null, [this._effect(this._fxLight(d)), this._r(d, "auto_brightness"),
-      ...(autoBr === false ? [] : [this._sub(this._r(d, "lux_dark")), this._sub(this._r(d, "lux_bright"))])]);
+    // ab 3.0.0b9 (HP-135): eine Karte „Bildschirm“ mit Kacheln statt vier kleiner Karten (Zeitablauf, Aufwecken, Bei Anwesenheit, Helligkeit)
+    const p = d.presence || {};
+    const savePr = (changes) => this._call({ type: "hapanel/config/presence", device_id: d.id, changes });
+    const PA = { none: this._t("nichts"), saver: this._t("Schoner"), off: this._t("Bildschirm aus"), on: this._t("Dashboard") };
+    const screen = this._box(this._t("Bildschirm"), null, [this._effect(this._fxTiming(d))], ["screen", [
+      { id: "timing", icon: "mdi:timer-outline", color: "var(--blue-color, #2196f3)", title: this._t("Zeitablauf"),
+        sum: autoOff === false ? this._t("bleibt an") : autoOff ? this._t("aus nach {0}", this._txt(d, "screen_saver_delay") || "–") : null,
+        rows: [this._r(d, "auto_off"), autoOff === false ? null : this._sub(this._r(d, "screen_saver_delay")),
+          d.is_shelly ? this._el("div", { class: "muted" }, this._t("Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.")) : null] },
+      { id: "wake", icon: "mdi:gesture-tap-button", color: "var(--green-color, #4caf50)", title: this._t("Aufwecken"),
+        sum: this._sum(d, ["wake_on_touch", this._t("Berührung")], ["proximity_action", this._t("Annäherung")], ["notification_action", this._t("Mitteilung")]),
+        rows: [this._effect(this._fxWake(d)), this._r(d, "wake_on_touch"), this._r(d, "proximity_action"), this._r(d, "notification_action")] },
+      { id: "presence", icon: "mdi:account-clock-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Bei Anwesenheit"),
+        sum: p.enabled ? [this._t("weg: {0}", PA[p.absent || "none"]), this._t("da: {0}", PA[p.present || "none"])].join(" · ") : this._t("Anwesenheit aus"),
+        rows: [p.enabled ? this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
+          this._pick(p.absent || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => savePr({ absent: x })))
+          : this._el("div", { class: "muted" }, this._t("Anwesenheit unter System einschalten, dann kann der Bildschirm darauf reagieren.")),
+        p.enabled ? this._row(this._t("Solange jemand da ist"), { help: this._t("Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus") },
+          this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => savePr({ present: x }))) : null] },
+      { id: "light", icon: "mdi:brightness-auto", color: "var(--amber-color, #ffc107)", title: this._t("Helligkeit"),
+        sum: autoBr === false ? this._t("fest") : autoBr ? this._t("automatisch · {0}–{1} lx", this._numVal(d, "lux_dark") ?? "–", this._numVal(d, "lux_bright") ?? "–") : null,
+        rows: [this._effect(this._fxLight(d)), this._r(d, "auto_brightness"),
+          ...(autoBr === false ? [] : [this._sub(this._r(d, "lux_dark")), this._sub(this._r(d, "lux_bright"))])] }]]);
     // ab 0.64.0: Schoner-Karten rechts im selben Reiter
     const [[saverCard], [photos]] = this._areaSaver(d);
-    return [[timing, wake, this._presenceScreen(d), light], [saverCard, photos]];
+    return [[screen], [saverCard, photos]];
   }
 
   // --- Auswirkungen (HP-111): was die aktuellen Einstellungen bewirken, in einem Satz ---
@@ -1854,18 +1871,6 @@ class HaPanelPanel extends HTMLElement {
     return card;
   }
 
-  // Anwesenheit: was der Bildschirm tut (Reiter Bildschirm); nur wenn Anwesenheit unter System an ist
-  _presenceScreen(d) {
-    const p = d.presence || {};
-    const save = (changes) => this._call({ type: "hapanel/config/presence", device_id: d.id, changes });
-    if (!p.enabled) return this._box(this._t("Bei Anwesenheit"), null, [this._el("div", { class: "muted" }, this._t("Anwesenheit unter System einschalten, dann kann der Bildschirm darauf reagieren."))]);
-    return this._box(this._t("Bei Anwesenheit"), this._t("Was der Bildschirm tut, wenn niemand mehr da ist bzw. wieder jemand kommt"), [
-      this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
-        this._pick(p.absent || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => save({ absent: x }))),
-      this._row(this._t("Solange jemand da ist"), { help: this._t("Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus") },
-        this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => save({ present: x })))]);
-  }
-
   // ab 2.4.7b6 (HP-121): Name einer Entität mit HA-eigener Auswahl (Selektor entity_name wie im Kachel-Editor),
   // ohne sie ein Textfeld (eigener Name).
   _nameSel(entity, value, onchange) {
@@ -1942,19 +1947,25 @@ class HaPanelPanel extends HTMLElement {
       : via === "switch" ? this._t("Die Steckdose schaltet: bei {0} % an, bei {1} % aus.", b.start ?? 20, b.stop ?? 80)
       : bs.charge_ctl ? this._t("Noch keine Steckdose gewählt.") : this._t("Dieses Gerät lässt das Laden nicht abschalten (braucht root). Wähle eine Steckdose.")));
     c.append(this._valRow(this._t("Akku"), lvl));
-    c.append(this._row(this._t("Laden steuern über"), { help: this._t("Gerät: HA Panel stoppt das Android-eigene Laden. Geht nur mit Kernel-Schalter, meist root. Steckdose: schaltet das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.") },
-      this._pick(method, [["auto", this._t("Automatisch")], ["device", this._t("Gerät")], ["switch", this._t("Steckdose")]], (x) => save({ method: x }))));
-    c.append(this._row(this._t("Laden am Gerät abschaltbar"), { help: this._t("Nein heißt: dieses Gerät hat kein root (Vollzugriff auf Android). Dann geht es nur über eine Steckdose.") },
-      this._el("span", { class: "val" }, bs.charge_ctl ? this._t("ja") : this._t("nein (kein root)"))));
-    if (method !== "device") c.append(this._row(this._t("Steckdose"), { help: this._t("Optional. Schalter, an dem das Netzteil hängt (switch, input_boolean, light)") },
-      this._entityBtn(b.switch || "", { domains: ["switch", "input_boolean", "light", "fan"], label: this._t("Entität wählen") }, (x) => save({ switch: x }))));
     c.append(this._row(this._t("Laden ein bei"), null, this._num(b.start ?? 20, { min: 5, max: 95, step: 5, unit: "%" }, (v) => save({ start: v }))));
     c.append(this._row(this._t("Laden aus bei"), null, this._num(b.stop ?? 80, { min: 10, max: 100, step: 5, unit: "%" }, (v) => save({ stop: v }))));
-    if (via === "switch") {
-      c.append(this._row(this._t("Bei Trennung einschalten"), { help: this._t("Meldet sich das Display so lange nicht (Akku leer?), wird die Steckdose eingeschaltet") },
-        this._toggle(b.offline_on !== false, (on) => save({ offline_on: on }))));
-      if (b.offline_on !== false) c.append(this._sub(this._row(this._t("Nach"), null, this._num(b.offline_min ?? 10, { min: 1, max: 1440, step: 1, unit: "min" }, (v) => save({ offline_min: v })))));
-    }
+    // ab 3.0.0b10 (HP-135): Weg des Ladens und Verhalten bei Trennung als Kacheln
+    const M = { auto: this._t("Automatisch"), device: this._t("Gerät"), switch: this._t("Steckdose") };
+    const sw = b.switch ? (this._hass.states[b.switch]?.attributes?.friendly_name || b.switch) : null;
+    c.append(this._tiles("battery", [
+      { id: "via", icon: "mdi:power-plug-battery-outline", color: "var(--green-color, #4caf50)", title: this._t("Laden steuern über"),
+        sum: [M[method], method !== "device" ? sw : null].filter(Boolean).join(" · "),
+        rows: [this._row(this._t("Laden steuern über"), { help: this._t("Gerät: HA Panel stoppt das Android-eigene Laden. Geht nur mit Kernel-Schalter, meist root. Steckdose: schaltet das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.") },
+          this._pick(method, [["auto", this._t("Automatisch")], ["device", this._t("Gerät")], ["switch", this._t("Steckdose")]], (x) => save({ method: x }))),
+        this._row(this._t("Laden am Gerät abschaltbar"), { help: this._t("Nein heißt: dieses Gerät hat kein root (Vollzugriff auf Android). Dann geht es nur über eine Steckdose.") },
+          this._el("span", { class: "val" }, bs.charge_ctl ? this._t("ja") : this._t("nein (kein root)"))),
+        method !== "device" ? this._row(this._t("Steckdose"), { help: this._t("Optional. Schalter, an dem das Netzteil hängt (switch, input_boolean, light)") },
+          this._entityBtn(b.switch || "", { domains: ["switch", "input_boolean", "light", "fan"], label: this._t("Entität wählen") }, (x) => save({ switch: x }))) : null] },
+      via === "switch" ? { id: "offline", icon: "mdi:lan-disconnect", color: "var(--orange-color, #ff9800)", title: this._t("Bei Trennung einschalten"),
+        sum: b.offline_on !== false ? this._t("nach {0} min", b.offline_min ?? 10) : this._t("aus"),
+        rows: [this._row(this._t("Bei Trennung einschalten"), { help: this._t("Meldet sich das Display so lange nicht (Akku leer?), wird die Steckdose eingeschaltet") },
+          this._toggle(b.offline_on !== false, (on) => save({ offline_on: on }))),
+        b.offline_on !== false ? this._sub(this._row(this._t("Nach"), null, this._num(b.offline_min ?? 10, { min: 1, max: 1440, step: 1, unit: "min" }, (v) => save({ offline_min: v })))) : null] } : null]));
     if (bs.last) c.append(this._el("div", { class: "muted" }, this._t("Zuletzt: {0} bei {1} %", bs.last.action === "on" ? this._t("eingeschaltet") : this._t("ausgeschaltet"), bs.last.level ?? "–")));
     return card;
   }
@@ -2246,11 +2257,14 @@ class HaPanelPanel extends HTMLElement {
     const extra = [this._r(d, "bt_proxy")].filter(Boolean);
     if (!d.features.length) { c.append(this._el("div", { class: "muted" }, this._t("Keine abwählbaren Funktionen gemeldet (Display noch nicht verbunden?).")), ...extra); return card; }
     const relay = d.thermostat.enabled ? `relay_${(d.thermostat.relay || 0) + 1}` : null;
+    // ab 3.0.0b9 (HP-135): Funktionen als Kacheln nach Art gruppiert
+    const grp = { relay_1: "io", relay_2: "io", input_1: "io", buttons: "io", lux: "sensors", proximity: "sensors", temperature: "sensors", humidity: "sensors", camera: "camera" };
+    const rows = { io: [], sensors: [], camera: [], other: [] };
     for (const f of d.features) {
       const used = f === relay;
       const fh = FEATURE_HELP[f] ? this._t(FEATURE_HELP[f]) : null;
       const nsp = d.model === "NSPanelProGen2" && f.startsWith("relay_") ? ` ${this._t("Beim NSPanel Pro Gen2 schaltet die Integration die Relais nach jedem Start des Panels per adb frei.")}` : "";
-      c.append(this._row(this._labels.FEATURE_NAMES[f] || f, used ? { help: fh ? fh + nsp : null, status: this._t("schaltet das Thermostat"),
+      rows[grp[f] || "other"].push(this._row(this._labels.FEATURE_NAMES[f] || f, used ? { help: fh ? fh + nsp : null, status: this._t("schaltet das Thermostat"),
         lock: this._t("Schaltet das Thermostat. Erst das Thermostat ausschalten oder ein anderes Relais wählen.") } : { help: fh ? fh + nsp : null },
         this._toggle(!d.off.includes(f), async (on) => {
           const off = new Set(d.off);
@@ -2258,7 +2272,14 @@ class HaPanelPanel extends HTMLElement {
           await this._call({ type: "hapanel/config/features", device_id: d.id, off: [...off] });
         }, used)));
     }
-    c.append(...extra);
+    rows.other.push(...extra);
+    const cnt = (k) => { const fs = d.features.filter((f) => (grp[f] || "other") === k); return fs.length ? this._t("{0} von {1} an", fs.filter((f) => !d.off.includes(f)).length, fs.length) : null; };
+    const other = [cnt("other"), extra.length ? this._t("Bluetooth-Proxy {0}", this._txt(d, "bt_proxy") || "–") : null].filter(Boolean).join(" · ");
+    c.append(this._tiles("hardware", [
+      { id: "io", icon: "mdi:electric-switch", color: "var(--orange-color, #ff9800)", title: this._t("Relais und Eingänge"), sum: cnt("io"), rows: rows.io },
+      { id: "sensors", icon: "mdi:motion-sensor", color: "var(--green-color, #4caf50)", title: this._t("Sensoren"), sum: cnt("sensors"), rows: rows.sensors },
+      { id: "camera", icon: "mdi:cctv", color: "var(--blue-color, #2196f3)", title: this._t("Kamera"), sum: cnt("camera"), rows: rows.camera },
+      { id: "other", icon: "mdi:bluetooth", color: "var(--grey-color, #9e9e9e)", title: this._t("Weitere"), sum: other, rows: rows.other }]));
     return card;
   }
 
@@ -2295,16 +2316,23 @@ class HaPanelPanel extends HTMLElement {
       this._toggle(st?.preset === "away", (on) => this._away(on, [d.id])),
       this._el("button", { class: "t", onclick: () => this._away(!this._allAway(), null) }, this._allAway() ? this._t("Alle zurück auf Zeitplan") : this._t("Alle Displays abwesend"))));
     if (!d.relays) c.append(this._el("div", { class: "err" }, this._t("Das Display meldet kein Relais.")));
-    c.append(this._row(this._t("Relais (Heizung)"), null,
-      this._pick(String(t.relay), Array.from({ length: Math.max(d.relays, 1) }, (_, i) => [String(i), this._t("Relais {0}", i + 1)]), (v) => set("relay", Number(v)))));
-    c.append(this._group(this._t("Temperatursensor"), this._t("Eingebauter Sensor des Displays oder BTHome-/SwitchBot-Gerät")));
-    c.append(this._sensorPicker(d, t.sensor, (v) => set("sensor", v)));
-    c.append(this._row(this._t("Schaltschwelle ±"), this._t("Abstand zur Soll-Temperatur, ab dem das Relais schaltet; größer = seltener schalten"),
-      this._num(t.hysteresis, { step: 0.1, min: 0.1, max: 2, unit: "°C" }, (x) => set("hysteresis", x))));
-    c.append(this._row(this._t("Temperatur-Korrektur"), this._t("Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA"),
-      this._num(t.temp_offset ?? 0, { step: 0.1, min: -5, max: 5, unit: "°C" }, (x) => set("temp_offset", x))));
-    // ab 3.0.0b7 (HP-135): Untermenü „Ohne HA“ statt „Erweitert“
-    c.append(this._tiles("thermo-main", [{ id: "offline", icon: "mdi:lan-disconnect", color: "var(--orange-color, #ff9800)", title: this._t("Ohne HA"),
+    const hw = [this._row(this._t("Relais (Heizung)"), null,
+      this._pick(String(t.relay), Array.from({ length: Math.max(d.relays, 1) }, (_, i) => [String(i), this._t("Relais {0}", i + 1)]), (v) => set("relay", Number(v)))),
+    this._group(this._t("Temperatursensor"), this._t("Eingebauter Sensor des Displays oder BTHome-/SwitchBot-Gerät")),
+    this._sensorPicker(d, t.sensor, (v) => set("sensor", v))];
+    const reg = [this._row(this._t("Schaltschwelle ±"), this._t("Abstand zur Soll-Temperatur, ab dem das Relais schaltet; größer = seltener schalten"),
+      this._num(t.hysteresis, { step: 0.1, min: 0.1, max: 2, unit: "°C" }, (x) => set("hysteresis", x))),
+    this._row(this._t("Temperatur-Korrektur"), this._t("Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA"),
+      this._num(t.temp_offset ?? 0, { step: 0.1, min: -5, max: 5, unit: "°C" }, (x) => set("temp_offset", x)))];
+    // Ersteinrichtung: Relais und Sensor sichtbar; danach (ab 3.0.0b9, HP-135) als Kacheln wie die übrigen Untermenüs
+    if (!d.thermostat.enabled) c.append(...hw);
+    const sensorName = t.sensor ? (this._hass.states[t.sensor]?.attributes?.friendly_name || t.sensor) : this._t("Display");
+    c.append(this._tiles("thermo-main", [
+      d.thermostat.enabled ? { id: "hw", icon: "mdi:radiator", color: "var(--red-color, #f44336)", title: this._t("Relais und Sensor"),
+        sum: [this._t("Relais {0}", (t.relay || 0) + 1), sensorName].join(" · "), rows: hw } : null,
+      { id: "reg", icon: "mdi:tune-vertical", color: "var(--blue-color, #2196f3)", title: this._t("Regelung"),
+        sum: [`± ${t.hysteresis ?? "–"} °C`, t.temp_offset ? this._t("Korrektur {0} °C", t.temp_offset) : null].filter(Boolean).join(" · "), rows: reg },
+      { id: "offline", icon: "mdi:lan-disconnect", color: "var(--orange-color, #ff9800)", title: this._t("Ohne HA"),
       sum: t.offline_front ? this._t("nur Thermostat") : this._t("Dashboard bleibt"), rows: [this._row(this._t("Ohne HA eigenständig"), this._t("Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite"),
       this._toggle(t.offline_front, (on) => set("offline_front", on)))] }]));
     const temps = this._card(this._t("Temperaturen"), { help: this._t("Voreinstellungen, die der Zeitplan und „Abwesend“ verwenden") });
@@ -2360,7 +2388,13 @@ class HaPanelPanel extends HTMLElement {
   async _cardAction(d, title, action, targets) {
     const w = this._wait(action === "reset" ? this._t("Wird zurückgesetzt …") : this._t("Wird übernommen …"));
     try {
-      const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, card: this._labels.CARD_MENU[title], action, targets });
+      // ab 3.0.0b9: eine Karte kann mehrere frühere Karten bündeln (Bildschirm = Zeitablauf, Aufwecken, Helligkeit)
+      let res = null; const skippedAll = {};
+      for (const card of [].concat(this._labels.CARD_MENU[title])) {
+        res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, card, action, targets });
+        for (const [id, keys] of Object.entries(res.skipped || {})) skippedAll[id] = [...(skippedAll[id] || []), ...keys];
+      }
+      res = { ...res, skipped: skippedAll };
       if (action === "copy") this._data = await this._hass.callWS({ type: "hapanel/config/list" });
       else { const i = this._data.displays.findIndex((x) => x.id === res.id); if (i >= 0) this._data.displays[i] = res; }
       const nameOf = (id) => { const x = this._data.displays.find((y) => y.id === id); return x ? this._dname(x) : id; };
@@ -2587,6 +2621,7 @@ class HaPanelPanel extends HTMLElement {
 
     // Inhalt; ab 0.64.0 Wartezeit als erste Zeile (vorher Bildschirm › Zeitablauf)
     const main = [this._effect(this._fxSaver(v)), this._row(this._t("Zeit bis Schoner"), { help: this._t("Zeit ohne Berührung bis zum Schoner") }, num("after", 5, 3600, 5, "s")), this._seg(v.content, [["clock", this._t("Uhr und Infos")], ["photos", this._t("Fotos mit Uhr")], ["dashboard", this._t("Dashboard-Seite")]], (x) => save({ content: x }))];
+    const widgets = [];
     if (v.content === "dashboard") {
       const views = (this._viewsOf(d) || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
       main.push(this._row(this._t("Seite"), { help: this._t("Seite des Dashboards (Pfad oder Nummer), die der Schoner zeigt") },
@@ -2602,10 +2637,11 @@ class HaPanelPanel extends HTMLElement {
         entities: n(v.entities, "", this._t("Entitäten"), this._t("Keine")),
         media: n(v.media, "", this._t("Mediaplayer"), this._t("Keine")),
       };
-      for (const [k, l, h] of [["clock", this._t("Uhr"), null], ["weather", this._t("Wetter"), this._t("Tippen auf das Wetter öffnet die Wetter-Details")],
-        ["entities", this._t("Info-Entitäten"), this._t("Bis zu 8: Kalender (nächster Termin), To-do-Listen (offene Einträge), Sensorwerte, Wiedergabe (Titel)")],
-        ["media", this._t("Wiedergabe"), this._t("Mediaplayer (bis zu 4) erscheinen nur, während etwas spielt: Titel, Künstler, optional kleines Cover, ohne Tasten")]])
-        main.push(this._row(l, h ? { help: h } : null, this._el("span", { class: "val svsum" }, sum[k]), this._svBtn(k)));
+      // ab 3.0.0b9 (HP-135): Inhalte als Kacheln; Einstellungen öffnen darunter statt im Fenster
+      const WI = { clock: ["mdi:clock-outline", "var(--blue-color, #2196f3)", this._t("Uhr")], weather: ["mdi:weather-partly-cloudy", "var(--amber-color, #ffc107)", this._t("Wetter")],
+        entities: ["mdi:information-outline", "var(--green-color, #4caf50)", this._t("Info-Entitäten")], media: ["mdi:music-note-outline", "var(--purple-color, #9c27b0)", this._t("Wiedergabe")] };
+      for (const k of ["clock", "weather", "entities", "media"])
+        widgets.push({ id: k, icon: WI[k][0], color: WI[k][1], title: WI[k][2], sum: sum[k], rows: () => this._svBody(k) });
     }
     // ab 2.4.7b6 (HP-115): Gesten im Schoner (App ab 2.54b5); ab 3.0.0b7 (HP-135) als Untermenü-Kacheln statt „Erweitert“
     const gRows = [this._row(this._t("Gesten im Schoner"), { help: this._t("Wischen und Doppeltippen steuern den Schoner, statt ihn zu beenden. Einfaches Tippen beendet ihn wie bisher.") },
@@ -2619,7 +2655,7 @@ class HaPanelPanel extends HTMLElement {
         gRows.push(this._sub(this._row(l, null, this._select(ga[k] || GD[k], GA, (x) => save({ gesture_actions: { ...GD, ...ga, [k]: x } })))));
       gRows.push(this._el("div", { class: "muted" }, this._t("„An HA senden“ löst die Ereignis-Entität Wischen bzw. Tippen aus (z. B. „Im Bildschirmschoner nach links wischen“).")));
     }
-    const mainAdv = [
+    const mainAdv = [...widgets,
       { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--green-color, #4caf50)", title: this._t("Gesten im Schoner"),
         sum: v.gestures !== false ? this._t("an") : this._t("aus"), rows: gRows },
       { id: "dim", icon: "mdi:brightness-6", color: "var(--amber-color, #ffc107)", title: this._t("Helligkeit im Schoner"),
@@ -2751,10 +2787,6 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // ab 0.61.0b8: Einstellungs-Knopf und Fenster je Schoner-Inhalt (ersetzt „Erweitert“ der Infos und die Karte „Anordnung“)
-  _svBtn(kind) {
-    const T = { clock: this._t("Uhr"), weather: this._t("Wetter"), entities: this._t("Info-Entitäten"), media: this._t("Wiedergabe") };
-    return this._el("button", { class: "t", onclick: () => this._openModal({ title: this._t("Schoner: {0}", T[kind]), wide: true, body: () => this._svBody(kind) }) }, this._t("Bearbeiten"));
-  }
 
   // Klappbereich wie im HA-Karteneditor (Symbol, Titel, Pfeil); offen/zu bleibt beim Neuzeichnen
   _exp(key, title, icon, rows) {
@@ -2984,22 +3016,20 @@ class HaPanelPanel extends HTMLElement {
     const srcs = d.key_sources || [];
     const card = this._card(srcs.length ? this._t("Gesten und Tasten") : this._t("Gesten"), { help: this._t("Gesten und Tasten am Display belegen: App-Funktion, Ansicht oder Dashboard öffnen, Entität öffnen oder umschalten, Skript. „Nur Ereignis“ meldet eine Geste an die Entität „Geste“ für Automationen; Tasten melden ihr Ereignis immer zusätzlich an die Entität „Taste“.") });
     const c = card.content;
-    const tab = srcs.length ? ((this._gTab || {})[d.id] || "gestures") : "gestures";
-    if (srcs.length) c.append(this._seg(tab, [["gestures", this._t("Gesten")], ["keys", this._t("Tasten")]], (x) => { this._gTab = { ...(this._gTab || {}), [d.id]: x }; this._render(); }));
-    if (tab === "keys") {
-      const keys = d.keys || [];
-      keys.forEach((k, i) => c.append(this._row(this._kSrc(k.source), { status: `${this._kPress(k.press)} · ${this._gAct(k)}` },
-        this._el("button", { class: "t", onclick: () => this._kOpen(d, i) }, this._t("Bearbeiten")))));
-      if (!keys.length) c.append(this._el("div", { class: "muted" }, this._t("Keine Taste belegt – alle melden nur ihr Ereignis an HA.")));
-      c.append(this._el("div", { class: "row" }, this._el("span", { style: "flex:1" }),
-        this._el("button", { class: "t", onclick: () => this._kOpen(d, -1) }, this._t("Hinzufügen"))));
-      return card;
-    }
-    list.forEach((g, i) => c.append(this._row(g.name, { status: `${this._gLabel(g.seq.split(","))} · ${this._gAct(g)}` },
-      this._el("button", { class: "t", onclick: () => this._gOpen(d, i) }, this._t("Bearbeiten")))));
-    if (!list.length) c.append(this._el("div", { class: "muted" }, this._t("Keine Gesten angelegt.")));
-    c.append(this._el("div", { class: "row" }, this._el("span", { style: "flex:1" }),
-      this._el("button", { class: "t", onclick: () => this._gOpen(d, -1) }, this._t("Hinzufügen"))));
+    // ab 3.0.0b10 (HP-135): Gesten und Tasten als Kacheln statt Umschalter
+    const keys = d.keys || [];
+    const add = (fn) => this._el("div", { class: "row" }, this._el("span", { style: "flex:1" }),
+      this._el("button", { class: "t", onclick: fn }, this._t("Hinzufügen")));
+    const gRows = () => [...list.map((g, i) => this._row(g.name, { status: `${this._gLabel(g.seq.split(","))} · ${this._gAct(g)}` },
+      this._el("button", { class: "t", onclick: () => this._gOpen(d, i) }, this._t("Bearbeiten")))),
+      list.length ? null : this._el("div", { class: "muted" }, this._t("Keine Gesten angelegt.")), add(() => this._gOpen(d, -1))];
+    if (!srcs.length) { c.append(...gRows().filter(Boolean)); return card; }
+    const kRows = () => [...keys.map((k, i) => this._row(this._kSrc(k.source), { status: `${this._kPress(k.press)} · ${this._gAct(k)}` },
+      this._el("button", { class: "t", onclick: () => this._kOpen(d, i) }, this._t("Bearbeiten")))),
+      keys.length ? null : this._el("div", { class: "muted" }, this._t("Keine Taste belegt – alle melden nur ihr Ereignis an HA.")), add(() => this._kOpen(d, -1))];
+    c.append(this._tiles("gestures", [
+      { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--blue-color, #2196f3)", title: this._t("Gesten"), sum: this._t("{0} belegt", list.length), rows: gRows },
+      { id: "keys", icon: "mdi:gesture-tap-button", color: "var(--purple-color, #9c27b0)", title: this._t("Tasten"), sum: this._t("{0} belegt", keys.length), rows: kRows }]));
     return card;
   }
 

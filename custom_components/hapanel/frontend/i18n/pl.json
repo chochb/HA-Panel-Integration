@@ -896,5 +896,20 @@
   "an · Schoner bleibt": "wł. · wygaszacz pozostaje",
   "angepasst": "dostosowane",
   "nur Thermostat": "tylko termostat",
-  "{0} Seiten": "{0} stron"
+  "{0} Seiten": "{0} stron",
+  "weg: {0}": "nieobecny: {0}",
+  "da: {0}": "obecny: {0}",
+  "Anwesenheit aus": "Obecność wyłączona",
+  "fest": "stała",
+  "automatisch · {0}–{1} lx": "automatycznie · {0}–{1} lx",
+  "{0} von {1} an": "{0} z {1} włączone",
+  "Relais und Eingänge": "Przekaźniki i wejścia",
+  "Sensoren": "Czujniki",
+  "Kamera": "Kamera",
+  "Weitere": "Inne",
+  "Relais und Sensor": "Przekaźnik i czujnik",
+  "Regelung": "Regulacja",
+  "Korrektur {0} °C": "Korekta {0} °C",
+  "nach {0} min": "po {0} min",
+  "{0} belegt": "przypisane: {0}"
 }

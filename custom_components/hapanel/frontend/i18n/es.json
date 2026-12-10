@@ -896,5 +896,20 @@
   "an · Schoner bleibt": "activado · el salvapantallas sigue",
   "angepasst": "personalizado",
   "nur Thermostat": "solo termostato",
-  "{0} Seiten": "{0} páginas"
+  "{0} Seiten": "{0} páginas",
+  "weg: {0}": "fuera: {0}",
+  "da: {0}": "presente: {0}",
+  "Anwesenheit aus": "Presencia desactivada",
+  "fest": "fijo",
+  "automatisch · {0}–{1} lx": "automático · {0}–{1} lx",
+  "{0} von {1} an": "{0} de {1} activos",
+  "Relais und Eingänge": "Relés y entradas",
+  "Sensoren": "Sensores",
+  "Kamera": "Cámara",
+  "Weitere": "Más",
+  "Relais und Sensor": "Relé y sensor",
+  "Regelung": "Regulación",
+  "Korrektur {0} °C": "Corrección {0} °C",
+  "nach {0} min": "tras {0} min",
+  "{0} belegt": "{0} asignados"
 }
