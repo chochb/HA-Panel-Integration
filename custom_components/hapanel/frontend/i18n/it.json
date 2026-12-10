@@ -823,5 +823,7 @@
   "Mehrzeilig": "Su più righe",
   "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Nome sopra, valore sotto, invece di «Nome: valore» su una riga",
   "Namen": "Nomi",
-  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Come nella scheda riquadro: entità, dispositivo, area, piano o testo proprio. Vuoto = nome dell'entità."
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Come nella scheda riquadro: entità, dispositivo, area, piano o testo proprio. Vuoto = nome dell'entità.",
+  "Tippton": "Suono al tocco",
+  "Kurzer Klick beim Tippen auf Tasten und Karten. Ersetzt die Haptik (Vibration) von Karten, da Displays keinen Vibrationsmotor haben.": "Breve clic toccando pulsanti e schede. Sostituisce l'aptica (vibrazione) delle schede, poiché i display non hanno un motore di vibrazione."
 }

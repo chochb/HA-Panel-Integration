@@ -823,5 +823,7 @@
   "Mehrzeilig": "Meerregelig",
   "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Naam boven, waarde eronder, in plaats van „Naam: waarde” op één regel",
   "Namen": "Namen",
-  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Zoals bij de tegelkaart: entiteit, apparaat, ruimte, verdieping of eigen tekst. Leeg = naam van de entiteit."
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Zoals bij de tegelkaart: entiteit, apparaat, ruimte, verdieping of eigen tekst. Leeg = naam van de entiteit.",
+  "Tippton": "Aanraakgeluid",
+  "Kurzer Klick beim Tippen auf Tasten und Karten. Ersetzt die Haptik (Vibration) von Karten, da Displays keinen Vibrationsmotor haben.": "Korte klik bij het tikken op knoppen en kaarten. Vervangt de haptiek (trilling) van kaarten, omdat displays geen trilmotor hebben."
 }

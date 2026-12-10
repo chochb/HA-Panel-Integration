@@ -823,5 +823,7 @@
   "Mehrzeilig": "Sur plusieurs lignes",
   "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Nom en haut, valeur en dessous, au lieu de « Nom : valeur » sur une ligne",
   "Namen": "Noms",
-  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Comme la carte tuile : entité, appareil, pièce, étage ou texte libre. Vide = nom de l'entité."
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Comme la carte tuile : entité, appareil, pièce, étage ou texte libre. Vide = nom de l'entité.",
+  "Tippton": "Son des touches",
+  "Kurzer Klick beim Tippen auf Tasten und Karten. Ersetzt die Haptik (Vibration) von Karten, da Displays keinen Vibrationsmotor haben.": "Petit clic en touchant les boutons et les cartes. Remplace l'haptique (vibration) des cartes, les écrans n'ayant pas de moteur de vibration."
 }

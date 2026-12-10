@@ -27,6 +27,7 @@ PANEL_ONLY = (
     # Bildschirmschoner (Schalter) mit Entität als Vorgabe (DEFAULT_ON, abwählbar)
     "auto_off", "notification_action", "screen", "saver",
     "android_settings",  # ab 2.2.3 (#28): Android-Einstellungen auf dem Display öffnen
+    "touch_sound",  # ab 2.4.7b9: Tippton (App ab 2.54b10)
     "card_style",  # ab 2.4.0: Kartenstil Standard/M3 (nur mit installierten M3 Cards)
 )
 # ab 0.59.0: Steuer-Entitäten, die ohne Abwahl im Gerät stehen (devices[id]["off_device"] = abgewählt)

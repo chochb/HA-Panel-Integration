@@ -138,6 +138,9 @@
       "auto_brightness": {
         "name": "Brillo automático"
       },
+      "touch_sound": {
+        "name": "Sonido al tocar"
+      },
       "home_on_wake": {
         "name": "Vista de inicio"
       },

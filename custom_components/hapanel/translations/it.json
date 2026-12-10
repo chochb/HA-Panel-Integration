@@ -138,6 +138,9 @@
       "auto_brightness": {
         "name": "Luminosità automatica"
       },
+      "touch_sound": {
+        "name": "Suono al tocco"
+      },
       "home_on_wake": {
         "name": "Vista iniziale"
       },

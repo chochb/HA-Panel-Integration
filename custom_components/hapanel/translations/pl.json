@@ -138,6 +138,9 @@
       "auto_brightness": {
         "name": "Automatyczna jasność"
       },
+      "touch_sound": {
+        "name": "Dźwięk dotyku"
+      },
       "home_on_wake": {
         "name": "Widok główny"
       },

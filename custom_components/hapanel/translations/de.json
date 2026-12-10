@@ -138,6 +138,9 @@
       "auto_brightness": {
         "name": "Automatische Helligkeit"
       },
+      "touch_sound": {
+        "name": "Tippton"
+      },
       "home_on_wake": {
         "name": "Startseite"
       },

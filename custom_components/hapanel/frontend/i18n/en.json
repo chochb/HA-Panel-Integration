@@ -823,5 +823,7 @@
   "Mehrzeilig": "Multi-line",
   "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Name on top, value below, instead of “Name: value” on one line",
   "Namen": "Names",
-  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "As in the tile card: entity, device, area, floor or own text. Empty = entity name."
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "As in the tile card: entity, device, area, floor or own text. Empty = entity name.",
+  "Tippton": "Touch sound",
+  "Kurzer Klick beim Tippen auf Tasten und Karten. Ersetzt die Haptik (Vibration) von Karten, da Displays keinen Vibrationsmotor haben.": "Short click when tapping buttons and cards. Replaces card haptics (vibration), as displays have no vibration motor."
 }

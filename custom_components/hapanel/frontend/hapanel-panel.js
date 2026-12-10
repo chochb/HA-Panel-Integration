@@ -45,6 +45,7 @@ const FEATURE_HELP = {
 // Welche Karte sie zeigt, legt _area* fest (Bereichs-Reiter).
 const ROWS = {
   dashboard: ["Dashboard", "Dashboard, das das Display zeigt"],
+  touch_sound: ["Tippton", "Kurzer Klick beim Tippen auf Tasten und Karten. Ersetzt die Haptik (Vibration) von Karten, da Displays keinen Vibrationsmotor haben."],
   home_on_wake: ["Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite"],
   theme: ["Theme"],
   theme_mode: ["Modus", "Hell, Dunkel oder Automatisch (nach Sonnenstand oder Uhrzeit). Nur bei Themes mit Hell- und Dunkel-Variante."],
@@ -1554,7 +1555,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _lookCard(d) {
-    return this._box(this._t("Dashboard"), null, [this._r(d, "dashboard"), this._r(d, "home_on_wake"), this._r(d, "theme"), this._r(d, "theme_mode"), this._r(d, "card_style")],
+    return this._box(this._t("Dashboard"), null, [this._r(d, "dashboard"), this._r(d, "home_on_wake"), this._r(d, "theme"), this._r(d, "theme_mode"), this._r(d, "card_style"), this._r(d, "touch_sound")],
       ["look-dash", [this._r(d, "header"), this._r(d, "zoom"), this._prebuild(d)]]);
   }
 

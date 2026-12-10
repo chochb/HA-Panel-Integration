@@ -138,6 +138,9 @@
       "auto_brightness": {
         "name": "Automatische helderheid"
       },
+      "touch_sound": {
+        "name": "Aanraakgeluid"
+      },
       "home_on_wake": {
         "name": "Startweergave"
       },

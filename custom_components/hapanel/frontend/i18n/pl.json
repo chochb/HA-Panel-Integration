@@ -823,5 +823,7 @@
   "Mehrzeilig": "Wielowierszowo",
   "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Nazwa u góry, wartość pod spodem, zamiast „Nazwa: wartość” w jednym wierszu",
   "Namen": "Nazwy",
-  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Jak w karcie kafelka: encja, urządzenie, obszar, piętro lub własny tekst. Puste = nazwa encji."
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Jak w karcie kafelka: encja, urządzenie, obszar, piętro lub własny tekst. Puste = nazwa encji.",
+  "Tippton": "Dźwięk dotyku",
+  "Kurzer Klick beim Tippen auf Tasten und Karten. Ersetzt die Haptik (Vibration) von Karten, da Displays keinen Vibrationsmotor haben.": "Krótkie kliknięcie przy dotknięciu przycisków i kart. Zastępuje haptykę (wibracje) kart, ponieważ wyświetlacze nie mają silnika wibracji."
 }

@@ -823,5 +823,7 @@
   "Mehrzeilig": "Varias líneas",
   "Name oben, Wert darunter, statt „Name: Wert“ in einer Zeile": "Nombre arriba, valor debajo, en lugar de «Nombre: valor» en una línea",
   "Namen": "Nombres",
-  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Como en la tarjeta de mosaico: entidad, dispositivo, área, planta o texto propio. Vacío = nombre de la entidad."
+  "Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität.": "Como en la tarjeta de mosaico: entidad, dispositivo, área, planta o texto propio. Vacío = nombre de la entidad.",
+  "Tippton": "Sonido al tocar",
+  "Kurzer Klick beim Tippen auf Tasten und Karten. Ersetzt die Haptik (Vibration) von Karten, da Displays keinen Vibrationsmotor haben.": "Clic breve al tocar botones y tarjetas. Sustituye la háptica (vibración) de las tarjetas, ya que las pantallas no tienen motor de vibración."
 }
