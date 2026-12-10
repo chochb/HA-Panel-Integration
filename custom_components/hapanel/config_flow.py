@@ -206,9 +206,15 @@ class HaPanelConfigFlow(StandaloneSteps, ConfigFlow, domain=DOMAIN):
                 return dev_id
         return None
 
-    async def async_step_wait(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+    def _settled(self, dev_id: str) -> bool:
+        from .checker import get_checker
         from .devices import get_hub
 
+        dev = get_hub(self.hass).devices.get(dev_id) or {}
+        res = get_checker(self.hass).results.get(dev_id) or {}
+        return isinstance(dev.get("providers"), dict) and ("analysis" in res or "error" in res)
+
+    async def async_step_wait(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if self._wait_task is None:
             async def _run() -> None:
                 end = time.monotonic() + ONLINE_TIMEOUT
@@ -217,9 +223,10 @@ class HaPanelConfigFlow(StandaloneSteps, ConfigFlow, domain=DOMAIN):
                     if found:
                         self.dev_id = found
                         # Ausstattung und Anbieter (Funktionen, Selbstprüfung) kommen mit den ersten Meldungen der App
-                        settle = time.monotonic() + 4 * SETTLE
+                        # und die Prüfung des Dashboards gegen dieses Display (bis zu 20 s)
+                        settle = time.monotonic() + 7 * SETTLE
                         await asyncio.sleep(SETTLE)
-                        while time.monotonic() < settle and not isinstance((get_hub(self.hass).devices.get(found) or {}).get("providers"), dict):
+                        while time.monotonic() < settle and not self._settled(found):
                             await asyncio.sleep(POLL)
                         return
                     await asyncio.sleep(POLL)
