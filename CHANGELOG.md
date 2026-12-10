@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 2.4.7b7 (beta)
+
+- Grafit dashboard, faster response: live cards render again 0.1 s after a change (was 0.5 s, at most every 0.3 s
+  instead of every 1 s) and only receive the states that changed instead of all states. Debug log shows the render
+  time per dashboard.
+
 ## 2.4.7b6 (beta)
 
 - Screensaver gestures (HP-115, app 2.54b5): new switch "Gestures in screensaver" (on by default). Swiping left/right

@@ -229,6 +229,13 @@
     return JSON.stringify(out);
   };
 
+  // only the changed states (a removed entity as null): a new states object, as HA's frontend hands out on every change
+  globalThis.__hpLiveDelta = function (changed) {
+    var states = Object.assign({}, __hass.states);
+    Object.keys(changed).forEach(function (id) { if (changed[id] === null) delete states[id]; else states[id] = changed[id]; });
+    return globalThis.__hpLive(states);
+  };
+
   globalThis.__hpEnrich = function (config) {
     gSeq = 0;
     gEls = {};

@@ -35,8 +35,8 @@ TIMEOUT = 60.0
 MAX_ATTEMPTS = 400
 REFRESH_SECONDS = 15 * 60
 PANEL_VIEWS = ("light", "climate", "security", "maintenance")   # panels made of one view strategy (HA 2026.12)
-LIVE_DEBOUNCE = 0.5      # s after a watched state change before live cards render again
-LIVE_MIN_GAP = 1.0       # s between two live renders of one dashboard
+LIVE_DEBOUNCE = 0.1      # s after a watched state change before live cards render again (a tap should answer quickly)
+LIVE_MIN_GAP = 0.3       # s between two live renders of one dashboard
 LIVE_TICK_SECONDS = 60   # live cards also say "since 5 min." and follow the time of day
 
 _EXPORTS_RE = re.compile(r"export const (__rspack_esm_ids?|__webpack_modules__|__rspack_esm_runtime)=")
@@ -311,6 +311,8 @@ class StrategyEngine:
         self._live_task: asyncio.Task | None = None
         self._live_last: dict[tuple[str, str, str], float] = {}
         self._live_ctx: dict[tuple[str, str, str], Any] = {}   # V8 context that keeps the live card elements
+        # entities changed since a context last saw the states: a live render only sends these, not all states
+        self._dirty: dict[tuple[str, str, str], set[str]] = {}
         self._fe: _Frontend | None = None
         self._tr: dict[str, dict[str, str]] = {}
         self._cache: dict[tuple[str, str, str], tuple[float, dict[str, Any], tuple[Any, Any]]] = {}
@@ -355,6 +357,7 @@ class StrategyEngine:
     # -- live cards
 
     def _drop_ctx(self, key: tuple[str, str, str]) -> None:
+        self._dirty.pop(key, None)
         ctx = self._live_ctx.pop(key, None)
         if ctx is not None:
             try:
@@ -366,16 +369,28 @@ class StrategyEngine:
         if key is None:
             ctx.close()
             return
+        dirty = self._dirty.pop(key, None)
         self._drop_ctx(key)
         self._live_ctx[key] = ctx
+        if dirty is not None:
+            self._dirty[key] = dirty   # changes since the resolve started, which the new context has not seen
+
+    def _states_json(self, ids: set[str] | None = None) -> str:
+        """All states, or only those of ids (a removed entity as null), as one JSON object."""
+        def one(st: Any) -> str:
+            raw = getattr(st, "as_dict_json", None)
+            return raw.decode() if isinstance(raw, (bytes, bytearray)) else json.dumps(st.as_dict(), default=str)
+        if ids is None:
+            return "{" + ",".join(json.dumps(st.entity_id) + ":" + one(st) for st in self.hass.states.async_all()) + "}"
+        parts = []
+        for eid in ids:
+            st = self.hass.states.get(eid)
+            parts.append(json.dumps(eid) + ":" + (one(st) if st is not None else "null"))
+        return "{" + ",".join(parts) + "}"
 
     async def _live(self, keys: set[tuple[str, str, str]]) -> None:
         """New states into the kept contexts: the live cards render their regions again, changed ones go to the displays."""
-        states = "{" + ",".join(
-            json.dumps(st.entity_id) + ":" + (st.as_dict_json.decode() if isinstance(getattr(st, "as_dict_json", None), (bytes, bytearray))
-                                              else json.dumps(st.as_dict(), default=str))
-            for st in self.hass.states.async_all()
-        ) + "}"
+        full: str | None = None
         for key in keys:
             self._live_last[key] = time.monotonic()
             hit = self._cache.get(key)
@@ -385,14 +400,24 @@ class StrategyEngine:
                 ctx = self._live_ctx.get(key)
                 if ctx is None:
                     continue
+                dirty = self._dirty.get(key)
+                if dirty is not None:
+                    self._dirty[key] = set()
+                    call = "__hpLiveDelta(" + self._states_json(dirty) + ")"
+                else:
+                    full = full if full is not None else self._states_json()
+                    call = "__hpLive(" + full + ")"
+                t0 = time.monotonic()
                 try:
-                    new = json.loads(await self.hass.async_add_executor_job(ctx.eval, "__hpLive(" + states + ")"))
+                    new = json.loads(await self.hass.async_add_executor_job(ctx.eval, call))
                 except Exception as err:  # noqa: BLE001 - context gone bad: the next full refresh builds a new one
                     _LOGGER.debug("Live cards of %s failed: %s", key[0], err)
                     self._drop_ctx(key)
                     continue
             old = _live_cards(hit[1].get("config"))
             diff = {k: v for k, v in new.items() if k in old and json.dumps(v, sort_keys=True) != json.dumps(old[k], sort_keys=True)}
+            _LOGGER.debug("Live cards of %s: %d rendered, %d changed, %d states sent, %d ms", key[0], len(new), len(diff),
+                          -1 if dirty is None else len(dirty), int((time.monotonic() - t0) * 1000))
             if not diff:
                 continue
             _replace_live(hit[1].get("config"), diff)
@@ -402,9 +427,11 @@ class StrategyEngine:
 
     @callback
     def _state_changed(self, event: Any) -> None:
+        eid = event.data.get("entity_id")
+        for d in self._dirty.values():
+            d.add(eid)
         if not self._watch:
             return
-        eid = event.data.get("entity_id")
         hit = [k for k, ids in self._watch.items() if eid in ids]
         if hit:
             self._live_pending.update(hit)
@@ -562,6 +589,8 @@ class StrategyEngine:
     async def _resolve(self, bridge: _Bridge, url_path: str, language: str,
                        key: tuple[str, str, str] | None = None) -> dict[str, Any]:
         t0 = time.monotonic()
+        if key is not None:
+            self._dirty.setdefault(key, set())   # from here on: changes the new context may not have seen
         raw = await self._raw(bridge, url_path)
         if url_path == "energy":
             self._hook_energy()
@@ -613,6 +642,8 @@ class StrategyEngine:
         config = await self.hass.async_add_executor_job(self._run, raw, data, scripts, ws_sync, stype, kept.append)
         if kept:
             self._keep_ctx(key, kept[0])
+        elif key is not None and key not in self._live_ctx:
+            self._dirty.pop(key, None)
         if url_path in PANEL_VIEWS and isinstance(config, dict) and config.get("views"):
             view = config["views"][0]
             view.setdefault("path", url_path)
