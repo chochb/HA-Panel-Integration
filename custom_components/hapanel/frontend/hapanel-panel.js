@@ -24,10 +24,12 @@ const HELP_URL = "https://github.com/chochb/HA-Panel-Integration/blob/main/docs/
 const WIKI_URL = "/hapanel_static/wiki/";
 const WIKI_GH = "https://github.com/chochb/HA-Panel-Integration/wiki/";
 const WIKI_RAW = "https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/";
-const WIKI_PAGES = { "Bildschirm": "Screen", "Zeitablauf": "Screen#rules", "Aufwecken": "Screen#rules", "Helligkeit": "Screen", "Bildschirmschoner": "Screensaver",
-  "Fotos": "Screensaver#photo-sources", "Live-Badges": "Notifications#dynamic-badges-live-badges", "Anwesenheit": "Presence", "Bei Anwesenheit": "Presence",
-  "Akkuautomatik": "Battery-Automation", "Dashboard": "Cards", "Gesten": "Display-Settings#gestures", "Gesten und Tasten": "Display-Settings#gestures",
-  "Fernwartung": "Troubleshooting" };
+// ab 3.0.0b10: Hilfe = Wiki-Abschnitt (feste Anker <a id="…">, sprachunabhängig; Inhalte aus tools/wiki_help.json)
+const WIKI_PAGES = { "Bildschirm": "Screen", "Zeitablauf": "Screen#timing", "Aufwecken": "Screen#wake", "Helligkeit": "Screen#brightness",
+  "Bei Anwesenheit": "Screen#presence", "Bildschirmschoner": "Screensaver", "Fotos": "Screensaver#photos", "Thermostat": "Thermostat",
+  "Temperaturen": "Thermostat#schedule", "Zeitplan": "Thermostat#schedule", "Live-Badges": "Notifications#live-badges", "Anwesenheit": "Presence",
+  "Akkuautomatik": "Battery-Automation", "Sprachassistent": "Features#voice", "Hardware": "Features#hardware", "Dashboard": "Display-Settings#dashboard",
+  "Gesten": "Display-Settings#gestures", "Gesten und Tasten": "Display-Settings#gestures", "Fernwartung": "Stargate-and-Uninstall#remote-maintenance" };
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
 // ab 0.47.0: Abwesend hat eine eigene Temperatur, ist aber kein Zeitplan-Block
@@ -82,12 +84,11 @@ const ROWS = {
 // ab 0.60.0: Bereiche als zweite Reiterzeile (URL-Anker #<bereich>, zuletzt gewählter je Browser gemerkt)
 // ab 0.64.0: Bildschirm und Schoner in einem Reiter (Schoner-Karten rechts)
 const AREAS = [["overview", "Übersicht"], ["screen", "Bildschirm"], ["thermostat", "Thermostat"], ["features", "Funktionen"], ["system", "System"]];
-// Karten mit ausführlicher Hilfe (Overlay, _cardHelp)
+// Karten mit Hilfe-Chip (öffnet den Wiki-Abschnitt)
 // ab 0.61.0: Kartenmenü ⋮ (Standard / Übernehmen); Titel → Karte im Backend (cards.py)
 const CARD_MENU = { "Bildschirm": ["timing", "wake", "light"], "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light", "Bildschirmschoner": "saver", "Fotos": "photos",
   "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice", "Anordnung": "layout", "Gesten": "gestures", "Gesten und Tasten": "gestures" };
-const HELP_CARDS = new Set(["Bildschirm", "Zeitablauf", "Aufwecken", "Helligkeit", "Bildschirmschoner", "Thermostat", "Temperaturen", "Zeitplan", "Live-Badges", "Sprachassistent", "Hardware",
-  "Anwesenheit", "Bei Anwesenheit", "Akkuautomatik", "Dashboard", "Gesten", "Gesten und Tasten", "Fotos", "Fernwartung"]);
+const HELP_CARDS = new Set(Object.keys(WIKI_PAGES));
 const AREA_HELP = {
   overview: "Update, Display jetzt ein/aus, Neustarts, Dashboard und Theme, Kurzfassung aller Bereiche",
   screen: "Bildschirm-Aus, Aufwecken, Helligkeit, Bei Anwesenheit und Bildschirmschoner (Wartezeit, Inhalt, Fotos)",
@@ -705,7 +706,8 @@ class HaPanelPanel extends HTMLElement {
     let help = null;
     if (sub && typeof sub === "object" && !sub.nodeType) ({ sub, help } = sub);
     const card = this._el(customElements.get("ha-card") ? "ha-card" : "div", { class: customElements.get("ha-card") ? "" : "card" });
-    const rich = this._labels.HELP_CARDS.has(title) ? () => this._openModal({ title, wide: true, body: () => [...(this._cardHelp(title, this._dev) || []), this._wikiLink(title)] }) : null;
+    const ref = this._wikiRef(title);
+    const rich = ref ? () => this._openWiki(ref) : null;
     const menu = this._labels.CARD_MENU[title] && this._dev ? this._el("button", { class: "kmenu", title: this._t("Kartenmenü"), "aria-label": this._t("Kartenmenü"),
       onclick: (ev) => { ev.stopPropagation(); this._cardMenu(title); } }, "⋮") : null;
     // ab 2.4.2b2: Tooltip/Hilfe hängt an der ganzen Überschrift (Titel + Symbol), nicht nur am Symbol
@@ -1165,13 +1167,10 @@ class HaPanelPanel extends HTMLElement {
 
   // --- Wiki in der Integration (ab 2.4.7b10, HP-131) ---
 
-  // Link unter einem Hilfe-Fenster: „Mehr im Wiki: Seite“ (Kartentitel in der Originalsprache als Schlüssel)
-  _wikiLink(title) {
+  // Wiki-Abschnitt zu einem (übersetzten) Kartentitel, Schlüssel ist der deutsche Titel
+  _wikiRef(title) {
     const key = Object.keys(WIKI_PAGES).find((k) => this._t(k) === title);
-    if (!key) return null;
-    const ref = WIKI_PAGES[key];
-    return this._el("p", { class: "wiki-more" }, this._el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(ref); } },
-      this._t("Mehr im Wiki: {0}", ref.split("#")[0].replace(/-/g, " "))));
+    return key ? WIKI_PAGES[key] : null;
   }
 
   // Seite laden und als Fenster zeigen; Links auf andere Wiki-Seiten bleiben im Fenster
@@ -1336,228 +1335,6 @@ class HaPanelPanel extends HTMLElement {
       this._el("button", { class: "nav next", "aria-label": "›", onclick: () => go(cur() + 1) }, "›"), dots);
   }
 
-  // Ausführliche Hilfe je Karte (Titel = Kartentitel); null = nur Tooltip
-  _cardHelp(title, d) {
-    const P = (t) => this._el("p", {}, t);
-    const t = this._draft || d?.thermostat || {};
-    switch (title) {
-      // ab 3.0.0b9: Karte „Bildschirm“ bündelt Zeitablauf, Aufwecken und Helligkeit
-      case this._t("Bildschirm"): return [this._t("Zeitablauf"), this._t("Aufwecken"), this._t("Helligkeit")].flatMap((x) => [this._el("h3", {}, x), ...(this._cardHelp(x, d) || [])]);
-      case this._t("Zeitablauf"): return [P(this._t("Ohne Berührung läuft das Display diese Stufen ab. Jede Berührung, Annäherung oder Mitteilung (je nach „Aufwecken“) setzt die Zeit zurück.")),
-        this._svg(this._gfxTimeline(d)),
-        P(this._t("Bildschirmschoner: zeigt Uhr, Fotos oder eine Dashboard-Seite. Automatisch ausschalten: danach geht der Bildschirm aus; mit Schoner zählt die Zeit ab Beginn des Schoners.")),
-        P(this._t("Automationen können jederzeit eingreifen: Licht „Bildschirm“ aus = Bildschirm aus, an = Dashboard; Schalter „Bildschirmschoner“ an = Schoner sofort und gehalten."))];
-      case this._t("Aufwecken"): return [P(this._t("Was ein dunkles oder schonendes Display wieder holt. Ein Tippen beim Wecken löst nichts aus; Wischen wirkt sofort.")),
-        this._svg(this._gfxWake()),
-        P(this._t("Annäherung und Mitteilung: „Bildschirmschoner“ holt den dunklen Bildschirm in den Schoner (ein laufender Schoner bleibt), „Dashboard“ beendet auch den Schoner. Wichtige Mitteilungen wecken immer ins Dashboard, unwichtige nie."))];
-      case this._t("Helligkeit"): return [P(this._t("Automatische Helligkeit folgt dem Lichtsensor des Displays: bis „Dunkel bis“ minimale Helligkeit, ab „Hell ab“ volle, dazwischen stufenlos.")),
-        this._svg(this._gfxLux(this._numVal(d, "lux_dark") ?? 5, this._numVal(d, "lux_bright") ?? 300)),
-        P(this._t("Ohne Automatik bleibt die Helligkeit fest; einstellen über das Licht „Bildschirm“ in HA oder am Display."))];
-      case this._t("Bildschirmschoner"): return [P(this._t("Der Schoner ersetzt nach der Wartezeit das Dashboard. Inhalt: Uhr mit Infos, Fotos mit Uhr oder eine eigene Dashboard-Seite. Eine Berührung führt zurück zum Dashboard.")),
-        this._svg(this._gfxTimeline(d)),
-        P(this._t("Wann er kommt und wann der Bildschirm danach ausgeht, steht unter Bildschirm › Zeitablauf. Info-Entitäten zeigen z. B. den nächsten Termin, offene Aufgaben oder Sensorwerte; Mediaplayer erscheinen nur, während etwas spielt."))];
-      case this._t("Thermostat"): return [P(this._t("Das Display regelt selbst, auch ohne HA: Es misst mit dem gewählten Sensor und schaltet das Relais der Heizung.")),
-        this._svg(this._gfxThermo(t)),
-        P(this._t("Die Schaltschwelle verhindert ständiges Schalten: Größer = seltener, aber größere Schwankung. Eingeschaltet wird höchstens einmal pro Minute, ausgeschaltet sofort.")),
-        P(this._t("Abwesend hält die Abwesend-Temperatur, bis es aufgehoben wird. „Ohne HA eigenständig“ zeigt nach 1 Minute ohne HA nur noch das Thermostat."))];
-      case this._t("Temperaturen"): case this._t("Zeitplan"): return [P(this._t("Der Zeitplan besteht aus Blöcken je Wochentag (Komfort, Eco, Nacht). Außerhalb der Blöcke gilt die gewählte Voreinstellung. Die Temperaturen der Voreinstellungen stehen unter „Temperaturen“.")),
-        this._svg(this._gfxDay(t)),
-        P(this._t("Tag oder Balken antippen zum Bearbeiten. Alternativ liest das Display einen Zeitplan-Helfer aus HA (Zusatzdaten „preset: comfort|eco|sleep“)."))];
-      case this._t("Live-Badges"): return [P(this._t("Live-Aktivitäten (z. B. Waschmaschine, Wiedergabe) erscheinen am Rand als Leuchtbalken. Weggewischt landen sie als leuchtendes Badge in der Badge-Leiste der Ansicht.")),
-        this._svg(this._gfxBadges(d?.badges?.pos || "center")),
-        P(this._t("Einsortieren: wo das Live-Badge zwischen den vorhandenen Badges steht – links vor dem ersten, mittig oder rechts nach dem letzten. Anzeigen auf: alle Seiten oder nur ausgewählte. Badge-Leiste einblenden: hat eine Seite keine Badges, wird eine Leiste nur für Live-Badges eingeblendet (ohne Aktivität unsichtbar)."))];
-      case this._t("Sprachassistent"): return [P(this._t("Das Display hört lokal auf das Aktivwort und schickt erst danach die Sprache an den Assistenten in HA (Einstellungen › Sprachassistenten). Welcher Assistent antwortet, legt die Entität „Assistent“ des Displays fest.")),
-        P(this._t("Empfindlichkeit: höher erkennt leiser und weiter weg, löst aber öfter versehentlich aus."))];
-      case this._t("Hardware"): return [P(this._t("Abgewählte Funktionen liest das Display nicht mehr, und ihre Entitäten verschwinden aus HA. Das spart Last und hält das Gerät übersichtlich.")),
-        P(this._t("Ein Relais, das das Thermostat schaltet, bleibt gesperrt. Bluetooth-Proxy: das Display leitet Bluetooth-Pakete an HA weiter (ESPHome), danach in HA unter Entdeckt hinzufügen.")),
-        P(this._t("Kamera (Bewegung): die Frontkamera erkennt Bewegung auf dem Display selbst, ohne Bilder zu speichern oder zu senden. HA bekommt nur Bewegung ja/nein, sie weckt wie die Annäherung.")),
-        P(this._t("Welche Zeilen erscheinen, hängt vom Gerät ab: Shelly-Displays haben Relais, Eingang und Sensoren; NSPanel Pro Gen1 nur Licht und Näherung, Gen2 zusätzlich 2 Relais; Tablets Licht, Näherung und Kamera."))];
-      case this._t("Anwesenheit"): return [P(this._t("Jemand ist da, sobald einer der gewählten Melder anschlägt: Bewegungs-, Präsenz- oder Belegungsmelder (an) oder eine Person (zuhause). Bereiche, Etagen, Geräte und Labels zählen mit allen passenden Meldern; einzelne lassen sich abwählen.")),
-        this._svg(this._gfxPresence(d)),
-        P(this._t("Niemand mehr da heißt: alle Melder aus, und zwar länger als „Abwesend nach“. Bewegungsmelder fallen oft kurz ab, darum die Wartezeit.")),
-        P(this._t("Was dann passiert, stellst du an zwei Stellen ein: Funktionen › Live-Badges („nur bei Anwesenheit“) und Bildschirm › Bei Anwesenheit."))];
-      case this._t("Bei Anwesenheit"): return [P(this._t("Ergänzt den Zeitablauf um die Anwesenheit (System › Anwesenheit).")),
-        this._svg(this._gfxPresenceScreen(d)),
-        P(this._t("Bei Abwesenheit: nichts, Schoner oder Bildschirm aus. Solange jemand da ist: „Schoner“ = der Bildschirm geht nicht aus, „Dashboard“ = weder Schoner noch aus. Berührung und Automationen wirken weiter."))];
-      case this._t("Akkuautomatik"): return [P(this._t("Für Displays mit Akku im Dauerbetrieb (Tablets). Der Akku pendelt zwischen zwei Grenzen, statt dauernd bei 100 % zu hängen. Unter 10 % lädt das Display immer.")),
-        this._svg(this._gfxBattery(d?.battery_auto?.start ?? 20, d?.battery_auto?.stop ?? 80)),
-        P(this._t("Gerät: HA Panel schaltet das Laden im Gerät selbst ab. Das erlaubt Android nur mit root (Vollzugriff auf das System); die meisten Tablets haben das nicht. Steckdose: eine schaltbare Steckdose trennt das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.")),
-        P(this._t("Bei Trennung einschalten: meldet sich das Display nicht mehr (Akku leer?), schaltet HA die Steckdose nach der Wartezeit ein. Schaltest du die Automatik aus, wird das Laden wieder eingeschaltet."))];
-      case this._t("Dashboard"): return [P(this._t("Dashboard und Startseite legen fest, was das Display zeigt. Theme und Modus bestimmen die Farben, wie in HA.")),
-        this._svg(this._gfxStyle()),
-        P(this._t("Kartenstil Standard zeichnet wie Home Assistant. M3 zeichnet Badges und Mehr-Infos-Fenster im Material-3-Stil der M3 Cards; dafür müssen die M3 Cards in HACS installiert sein. Stellt eine Karte selbst etwas ein (detail_mode), behält sie das."))];
-      case this._t("Gesten"): case this._t("Gesten und Tasten"): return [P(this._t("Gesten führst du auf dem Bildschirm aus: Tippen, lang drücken, Wischen, vom Rand, mit 1 bis 3 Fingern. Tasten sind die Tasten am Rahmen und der Schalteingang (SW).")),
-        P(this._t("Jede Belegung startet eine Aktion: App-Funktion, Ansicht oder Dashboard öffnen, Entität öffnen oder umschalten, Skript. „Nur Ereignis an HA“ meldet die Geste an die Entität „Geste“, eine Automation entscheidet. Tasten melden ihr Ereignis immer, auch wenn sie belegt sind.")),
-        P(this._t("Der Notfall-Neustart (5× Tippen, dann nach unten wischen) ist vorbelegt und startet die App neu, wenn sie hängt."))];
-      case this._t("Fotos"): return [P(this._t("Fotos kommen aus einer Quelle: freie Wetterfotos (HA Panel oder Pixabay), eigene Ordner aus den Medien von HA oder Bild- und Kamera-Entitäten.")),
-        this._svg(this._gfxPhases()),
-        P(this._t("Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Ausprobieren: Fotos › Ausprobieren › Wetter testen.")),
-        this._svg(this._gfxGlass()),
-        P(this._t("Bildwechsel nach Zeit, bei Tageszeit- und bei Wetterwechsel, beliebig kombinierbar. Die Tageszeit folgt dem Sonnenstand in 6 Stufen. Eigene Fotos ordnest du per Unterordner oder Dateiname zu: morgendaemmerung, sonnenaufgang (oder morgen), tag, sonnenuntergang (oder abend), abenddaemmerung, nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort."))];
-      case this._t("Fernwartung"): return [P(this._t("adb ist der Wartungszugang über das Netzwerk. HA Panel schaltet es für Installation und Updates kurz selbst ein und danach wieder aus.")),
-        P(d?.is_shelly !== false ? this._t("Umschalten auf Shelly Stargate: die Shelly-App wird wieder Startbildschirm, der Shelly-Eintrag in HA wird aktiv, übernommene Entitäts-IDs wandern zurück.")
-          : d?.original === "companion" ? this._t("Umschalten auf den Android-Startbildschirm: danach startet die HA Companion App, falls installiert.")
-          : this._t("Umschalten auf {0}: die Oberfläche des Herstellers wird wieder Startbildschirm.", d?.original_name || "")),
-        P(this._t("HA Panel bleibt installiert und ruht. Zurückschalten geht jederzeit hier, adb bleibt dafür an. Deinstallieren entfernt die App ganz (Gefahrenzone)."))];
-      default: return null;
-    }
-  }
-
-  // --- Grafiken (SVG, Farben aus dem HA-Theme) ---
-  _gfxTimeline(d) {
-    const sv = d?.saver || {};
-    const auto = this._val(d, "auto_off");
-    const off = this._numVal(d, "screen_saver_delay");
-    const segs = [[this._t("Dashboard"), "var(--primary-color)"]];
-    if (sv.enabled) segs.push([this._t("Schoner"), "var(--state-climate-auto-color, #8e44ad)"]);
-    if (auto !== false) segs.push([this._t("Aus"), "var(--secondary-text-color)"]);
-    const times = [];
-    if (sv.enabled) times.push(this._t("nach {0}", this._dur(sv.after)));
-    if (auto !== false && off != null) times.push(sv.enabled ? `+ ${this._dur(off)}` : this._t("nach {0}", this._dur(off)));
-    const w = 520 / segs.length;
-    let x = 20, out = "";
-    segs.forEach(([l, c], i) => {
-      out += `<rect x="${x}" y="20" width="${w - 8}" height="40" rx="8" fill="${c}" fill-opacity="${l === this._t("Aus") ? 0.25 : 0.18}" stroke="${c}"/>`
-        + `<text x="${x + (w - 8) / 2}" y="45" text-anchor="middle" font-size="14" fill="var(--primary-text-color)">${this._svgText(l)}</text>`;
-      if (i > 0) out += `<text x="${x - 4}" y="80" text-anchor="middle" font-size="12" fill="var(--secondary-text-color)">${this._svgText(times[i - 1] || "")}</text>`
-        + `<path d="M${x - 4} 62v6" stroke="var(--secondary-text-color)"/>`;
-      x += w;
-    });
-    if (segs.length === 1) out += `<text x="280" y="80" text-anchor="middle" font-size="12" fill="var(--secondary-text-color)">${this._svgText("bleibt an, bis eine Automation schaltet")}</text>`;
-    return `<svg viewBox="0 0 560 92" role="img" aria-label="${this._svgText("Ablauf ohne Berührung")}">${out}</svg>`;
-  }
-
-  _gfxWake() {
-    const box = (x, l) => `<rect x="${x}" y="18" width="140" height="36" rx="8" fill="none" stroke="var(--divider-color)"/><text x="${x + 70}" y="41" text-anchor="middle" font-size="13" fill="var(--primary-text-color)">${this._svgText(l)}</text>`;
-    return `<svg viewBox="0 0 560 110" role="img" aria-label="${this._svgText("Aufwecken")}"><defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--secondary-text-color)"/></marker></defs>`
-      + box(20, this._t("Bildschirm aus")) + box(210, this._t("Schoner")) + box(400, this._t("Dashboard"))
-      + `<path d="M160 36H206" stroke="var(--secondary-text-color)" marker-end="url(#wa)"/><path d="M350 36H396" stroke="var(--secondary-text-color)" marker-end="url(#wa)"/>`
-      + `<path d="M90 56V84H470V58" fill="none" stroke="var(--primary-color)" marker-end="url(#wa)"/>`
-      + `<text x="183" y="14" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${this._svgText("Annäherung: Schoner")}</text>`
-      + `<text x="373" y="14" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${this._svgText("Berührung")}</text>`
-      + `<text x="280" y="102" text-anchor="middle" font-size="11" fill="var(--primary-color)">${this._svgText("Berührung oder „Dashboard“: direkt ins Dashboard")}</text></svg>`;
-  }
-
-  _gfxLux(dark, bright) {
-    return `<svg viewBox="0 0 560 110" role="img" aria-label="${this._svgText("Helligkeit nach Licht")}">`
-      + `<path d="M40 80H520" stroke="var(--divider-color)"/><path d="M40 80V14" stroke="var(--divider-color)"/>`
-      + `<path d="M40 70H180L360 22H520" fill="none" stroke="var(--primary-color)" stroke-width="2.5"/>`
-      + `<text x="180" y="98" text-anchor="middle" font-size="12" fill="var(--secondary-text-color)">${Number(dark)} lx</text>`
-      + `<text x="360" y="98" text-anchor="middle" font-size="12" fill="var(--secondary-text-color)">${Number(bright)} lx</text>`
-      + `<text x="110" y="62" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${this._svgText("minimal")}</text>`
-      + `<text x="440" y="16" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${this._svgText("voll")}</text>`
-      + `<text x="530" y="84" font-size="11" text-anchor="end" fill="var(--secondary-text-color)">${this._svgText("Licht")}</text></svg>`;
-  }
-
-  _gfxThermo(t) {
-    const h = Number(t.hysteresis ?? 0.3);
-    const tgt = Number(t.presets?.comfort ?? 21);
-    const f = (v) => (Math.round(v * 10) / 10).toLocaleString(this._language);
-    return `<svg viewBox="0 0 560 150" role="img" aria-label="${this._svgText("Schaltschwelle")}">`
-      + `<rect x="40" y="55" width="480" height="40" fill="var(--primary-color)" fill-opacity="0.08"/>`
-      + `<path d="M40 75H520" stroke="var(--primary-color)" stroke-dasharray="5 4"/>`
-      + `<path d="M40 55H520M40 95H520" stroke="var(--divider-color)"/>`
-      + `<path d="M40 120C110 120 130 95 150 95S200 55 240 52S300 50 330 55S380 95 410 98S470 115 520 100" fill="none" stroke="var(--state-climate-heat-color, #ff8100)" stroke-width="2.5"/>`
-      + `<text x="44" y="71" font-size="12" fill="var(--primary-color)">${this._svgText("Soll (z. B. Komfort {0} °C)", f(tgt))}</text>`
-      + `<text x="516" y="50" text-anchor="end" font-size="12" fill="var(--secondary-text-color)">${this._svgText("Heizung aus ab {0} °C", f(tgt + h))}</text>`
-      + `<text x="516" y="112" text-anchor="end" font-size="12" fill="var(--secondary-text-color)">${this._svgText("Heizung ein ab {0} °C", f(tgt - h))}</text>`
-      + `<text x="44" y="144" font-size="11" fill="var(--secondary-text-color)">${this._svgText("Schaltschwelle ± {0} °C", f(h))}</text></svg>`;
-  }
-
-  _gfxDay(t) {
-    const c = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
-    const blocks = [[0, 6, "sleep"], [6, 8, "comfort"], [8, 17, t.default || "eco"], [17, 22, "comfort"], [22, 24, "sleep"]];
-    let out = "";
-    for (const [a, b, p] of blocks) out += `<rect x="${40 + a * 20}" y="30" width="${(b - a) * 20}" height="26" fill="${c[p] || c.eco}" fill-opacity="0.8"/>`;
-    for (const hh of [0, 6, 12, 18, 24]) out += `<text x="${40 + hh * 20}" y="74" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${hh}:00</text>`;
-    return `<svg viewBox="0 0 560 84" role="img" aria-label="${this._svgText("Beispieltag")}"><text x="40" y="20" font-size="12" fill="var(--secondary-text-color)">${this._svgText("Beispieltag")}</text>${out}</svg>`;
-  }
-
-  _gfxBadges(pos) {
-    const at = { start: 0, center: 2, end: 4 }[pos] ?? 2;
-    let x = 40, out = "";
-    for (let i = 0; i < 5; i++) {
-      const live = i === at;
-      out += `<rect x="${x}" y="24" width="${live ? 120 : 76}" height="32" rx="16" fill="${live ? "var(--primary-color)" : "var(--secondary-background-color, #e5e5e5)"}" fill-opacity="${live ? 0.25 : 1}" stroke="${live ? "var(--primary-color)" : "none"}" stroke-width="2"/>`
-        + `<text x="${x + (live ? 60 : 38)}" y="45" text-anchor="middle" font-size="12" fill="var(--primary-text-color)">${live ? this._t("Live: Wäsche") : "Badge"}</text>`;
-      x += (live ? 120 : 76) + 10;
-    }
-    return `<svg viewBox="0 0 560 72" role="img" aria-label="${this._svgText("Einsortieren")}">${out}</svg>`;
-  }
-
-  _gfxPresence(d) {
-    const box = (x, y, w, l, c) => `<rect x="${x}" y="${y}" width="${w}" height="34" rx="8" fill="${c || "none"}" fill-opacity="0.15" stroke="${c || "var(--divider-color)"}"/><text x="${x + w / 2}" y="${y + 22}" text-anchor="middle" font-size="12" fill="var(--primary-text-color)">${this._svgText(l)}</text>`;
-    const ar = (p) => `<path d="${p}" fill="none" stroke="var(--secondary-text-color)" marker-end="url(#pa)"/>`;
-    return `<svg viewBox="0 0 560 130" role="img" aria-label="${this._svgText("Anwesenheit")}"><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--secondary-text-color)"/></marker></defs>`
-      + box(10, 48, 130, this._t("Melder, Personen")) + box(190, 20, 150, this._t("jemand da"), "var(--primary-color)") + box(190, 76, 150, this._t("niemand da"))
-      + box(400, 20, 150, this._t("Live-Badges")) + box(400, 76, 150, this._t("Bildschirm"))
-      + ar("M140 65L186 40") + ar("M140 65L186 92") + ar("M340 37H396") + ar("M340 93H396") + ar("M340 40L396 88")
-      + `<text x="265" y="126" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${this._svgText("nach „Abwesend nach“ ({0})", this._dur(d?.presence?.delay ?? 300))}</text></svg>`;
-  }
-
-  _gfxPresenceScreen(d) {
-    const p = d?.presence || {};
-    const segs = [[this._t("Dashboard"), "var(--primary-color)"], [this._t("Schoner"), "var(--state-climate-auto-color, #8e44ad)"], [this._t("Aus"), "var(--secondary-text-color)"]];
-    let out = "";
-    segs.forEach(([l, c], i) => { out += `<rect x="${20 + i * 175}" y="44" width="165" height="34" rx="8" fill="${c}" fill-opacity="0.18" stroke="${c}"/><text x="${102 + i * 175}" y="66" text-anchor="middle" font-size="13" fill="var(--primary-text-color)">${this._svgText(l)}</text>`; });
-    const hold = p.present === "on" ? 1 : p.present === "saver" ? 2 : 0;
-    if (hold) out += `<rect x="20" y="14" width="${hold * 175 - 10}" height="20" rx="10" fill="var(--primary-color)" fill-opacity="0.3"/><text x="${20 + (hold * 175 - 10) / 2}" y="28" text-anchor="middle" font-size="11" fill="var(--primary-text-color)">${this._svgText("solange jemand da ist")}</text>`;
-    else out += `<text x="280" y="28" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${this._svgText("„Solange jemand da ist“: nichts")}</text>`;
-    const abs = { saver: this._t("Schoner"), off: this._t("Bildschirm aus") }[p.absent];
-    out += `<text x="280" y="100" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${this._svgText(abs ? "niemand da: sofort {0}" : "niemand da: normaler Zeitablauf", abs)}</text>`;
-    return `<svg viewBox="0 0 560 110" role="img" aria-label="${this._svgText("Bei Anwesenheit")}">${out}</svg>`;
-  }
-
-  _gfxBattery(start, stop) {
-    const y = (v) => 100 - v * 0.8;
-    const pts = [[40, stop - 5], [110, start], [170, stop], [250, start], [310, stop], [390, start], [450, stop], [520, start + 15]];
-    return `<svg viewBox="0 0 560 120" role="img" aria-label="${this._svgText("Akku")}">`
-      + `<path d="M40 ${y(stop)}H520M40 ${y(start)}H520" stroke="var(--divider-color)" stroke-dasharray="5 4"/>`
-      + `<path d="M${pts.map(([x, v]) => `${x} ${y(v) + 10}`).join("L")}" fill="none" stroke="var(--primary-color)" stroke-width="2.5"/>`
-      + `<text x="36" y="${y(stop) + 14}" text-anchor="end" font-size="12" fill="var(--secondary-text-color)">${Number(stop)} %</text>`
-      + `<text x="36" y="${y(start) + 14}" text-anchor="end" font-size="12" fill="var(--secondary-text-color)">${Number(start)} %</text>`
-      + `<text x="170" y="${y(stop) + 2}" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${this._svgText("Laden aus")}</text>`
-      + `<text x="250" y="${y(start) + 26}" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${this._svgText("Laden ein")}</text></svg>`;
-  }
-
-  _gfxStyle() {
-    const badge = (x, r, l, fill) => `<rect x="${x}" y="40" width="96" height="32" rx="${r}" fill="${fill}"/><text x="${x + 48}" y="61" text-anchor="middle" font-size="12" fill="var(--primary-text-color)">${this._svgText(l)}</text>`;
-    return `<svg viewBox="0 0 560 90" role="img" aria-label="${this._svgText("Kartenstil")}">`
-      + `<text x="125" y="24" text-anchor="middle" font-size="12" fill="var(--secondary-text-color)">Standard</text><text x="415" y="24" text-anchor="middle" font-size="12" fill="var(--secondary-text-color)">M3</text>`
-      + badge(20, 16, "21,5 °C", "var(--secondary-background-color, #e5e5e5)") + badge(126, 16, this._t("Licht an"), "var(--secondary-background-color, #e5e5e5)")
-      + badge(310, 10, "21,5 °C", "var(--primary-color)").replace("<rect", '<rect fill-opacity="0.22"') + badge(416, 10, this._t("Licht an"), "var(--primary-color)").replace("<rect", '<rect fill-opacity="0.22"')
-      + `<path d="M280 30V80" stroke="var(--divider-color)"/></svg>`;
-  }
-
-  _gfxPhases() {
-    const ph = [[0, 5, "Nacht", "#2c3e70"], [5, 6, "Morgendämmerung", "#8e6fb0"], [6, 8, "Sonnenaufgang", "#f2a65a"], [8, 18, "Tag", "#7ec4f0"], [18, 20, "Sonnenuntergang", "#f08a5d"], [20, 21, "Abenddämmerung", "#6c5b9e"], [21, 24, "Nacht", "#2c3e70"]];
-    let out = "";
-    for (const [a, b, l, c] of ph) {
-      out += `<rect x="${40 + a * 20}" y="22" width="${(b - a) * 20}" height="26" fill="${c}" fill-opacity="0.85"/>`;
-      if (b - a >= 2) out += `<text x="${40 + (a + b) * 10}" y="40" text-anchor="middle" font-size="10" fill="#fff">${this._svgText({ "Sonnenaufgang": "Aufgang", "Sonnenuntergang": "Untergang" }[l] || l)}</text>`;
-    }
-    out += `<text x="${40 + 5.5 * 20}" y="64" text-anchor="middle" font-size="10" fill="var(--secondary-text-color)">${this._svgText("Dämmerung")}</text>`;
-    out += `<text x="${40 + 20.5 * 20}" y="64" text-anchor="middle" font-size="10" fill="var(--secondary-text-color)">${this._svgText("Dämmerung")}</text>`;
-    for (const hh of [0, 6, 12, 18, 24]) out += `<text x="${40 + hh * 20}" y="80" text-anchor="middle" font-size="11" fill="var(--secondary-text-color)">${hh}:00</text>`;
-    return `<svg viewBox="0 0 560 88" role="img" aria-label="${this._svgText("Tageszeit")}"><text x="40" y="14" font-size="11" fill="var(--secondary-text-color)">${this._svgText("Beispiel Sommertag: Stufen nach Sonnenstand")}</text>${out}</svg>`;
-  }
-
-  // ab 2.4.4: Ebenen des Glas-Wetters (Foto → Wetter → Glas → Uhr)
-  _gfxGlass() {
-    const L = [["Foto", "#7ec4f0", 0.55], ["Wetter in der Tiefe", "#5d7fa8", 0.35], ["Glasscheibe", "#ffffff", 0.18], ["Uhr und Infos", "var(--primary-color)", 0.22]];
-    let out = "";
-    L.forEach(([l, c, o], i) => {
-      const x = 30 + i * 70, y = 14 + i * 10;
-      out += `<path d="M${x} ${y + 20}L${x + 60} ${y}V${y + 90}L${x} ${y + 110}Z" fill="${c}" fill-opacity="${o}" stroke="var(--secondary-text-color)" stroke-opacity="0.6"/>`;
-      if (i === 1) for (let k = 0; k < 7; k++) out += `<path d="M${x + 10 + k * 7} ${y + 28 + (k % 3) * 18}l-3 12" stroke="#cfe3ff" stroke-width="1.5"/>`;
-      if (i === 2) for (const [dx, dy, r] of [[18, 40, 4], [38, 62, 3], [26, 84, 5], [46, 36, 2.5]]) out += `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="#fff" fill-opacity="0.7"/>`;
-      if (i === 3) out += `<text x="${x + 30}" y="${y + 64}" text-anchor="middle" font-size="15" fill="var(--primary-text-color)">12:30</text>`;
-      out += `<text x="${330}" y="${30 + i * 28}" font-size="13" fill="var(--primary-text-color)">${i + 1}. ${this._svgText(l)}</text>`;
-    });
-    out += `<text x="330" y="146" font-size="11" fill="var(--secondary-text-color)">${this._svgText("von hinten nach vorn")}</text>`;
-    return `<svg viewBox="0 0 560 160" role="img" aria-label="${this._svgText("Ebenen")}">${out}</svg>`;
-  }
-
   _gfxPage() {
     let x = 10, out = "";
     for (const [, l] of this._labels.AREAS) {
@@ -1648,7 +1425,8 @@ class HaPanelPanel extends HTMLElement {
     // ab 3.0.0b9: Hilfe (Fenster bzw. Wiki) einer früheren eigenen Karte hängt jetzt am Titel ihrer Kachel
     const ht = this._el("span", { class: "gpt" }, open.title);
     const hk = open.help === false ? null : open.help || open.title;
-    if (hk && this._labels.HELP_CARDS.has(hk)) this._info(`card:${hk}`, hk, () => this._openModal({ title: hk, wide: true, body: () => [...(this._cardHelp(hk, this._dev) || []), this._wikiLink(hk)] }), ht);
+    const ref = hk && this._wikiRef(hk);
+    if (ref) this._info(`card:${hk}`, hk, () => this._openWiki(ref), ht);
     const panel = this._el("div", { class: "gpanel", role: "region", "aria-label": open.title },
       this._el("div", { class: "gpanel-head" }, ic, ht,
         this._el("button", { type: "button", title: this._t("Schließen"), "aria-label": this._t("Schließen"), onclick: () => this._tileToggle(key, open.id) }, "✕")),

@@ -84,7 +84,8 @@ test('language changes leave option IDs and entity values unchanged', () => {
     assert.deepEqual(en._labels[key].map(x => x[0]), fr._labels[key].map(x => x[0]));
   }
   assert.equal(fr._svgText('Fehler: {0}', '<b>"x" & y</b>'), 'Erreur : &lt;b&gt;&quot;x&quot; &amp; y&lt;/b&gt;');
-  assert.match(fr._gfxWake(), /Proximité : veille/);
+  assert.equal(fr._wikiRef(fr._t('Aufwecken')), 'Screen#wake');
+  assert.equal(en._wikiRef(en._t('Fernwartung')), 'Stargate-and-Uninstall#remote-maintenance');
 });
 
 test('unavailable storage still allows an in-memory language choice', () => {

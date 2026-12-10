@@ -2,6 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0b10 (beta)
+
+- Settings page: every card now uses the same sub-menu tiles (icon, name, short summary; tap opens the group below).
+  Screen is one card with the tiles Timing, Wake, When present and Brightness. Screensaver widgets (clock, weather,
+  info entities, media), Hardware (relays and inputs, sensors, camera, more), Thermostat (relay and sensor, control,
+  without HA), Battery automation (charging via, on disconnect) and Gestures/Keys follow the same pattern.
+- Help and wiki merged: the "Help" chip opens the matching wiki section directly (fixed anchors, in the page
+  language). The separate help windows are gone; their texts and diagrams live in the wiki since 3.0.0b9.
+
 ## 3.0.0b9 (beta)
 
 - Wiki: the contents of the help windows (texts and diagrams: timing, wake, brightness, presence, thermostat,
