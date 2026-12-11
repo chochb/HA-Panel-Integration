@@ -42,13 +42,19 @@ def async_describe_events(hass: HomeAssistant, async_describe_event: Callable[[s
     @callback
     def describe(event: Event) -> dict[str, str]:
         data = event.data
-        entity_id = data.get("entity_id")
-        st = hass.states.get(entity_id) if entity_id else None
-        if data.get("kind") == "action":
-            st = None
-        out = {LOGBOOK_ENTRY_NAME: st.name if st else _display(hass, data.get("device_id")), LOGBOOK_ENTRY_MESSAGE: message(dict(data), lang_of(hass.config.language))}
-        if st:
-            out[LOGBOOK_ENTRY_ENTITY_ID] = entity_id
-        return out
+        lang = lang_of(hass.config.language)
+        if "entity_id" in data:
+            # Ereignisse vor 3.0.0rc6 (in der Datenbank): Zeile an der Entität wie bisher
+            entity_id = data["entity_id"]
+            st = hass.states.get(entity_id) if entity_id and data.get("kind") != "action" else None
+            out = {LOGBOOK_ENTRY_NAME: st.name if st else _display(hass, data.get("device_id")), LOGBOOK_ENTRY_MESSAGE: message(dict(data), lang)}
+            if st:
+                out[LOGBOOK_ENTRY_ENTITY_ID] = entity_id
+            return out
+        # ab 3.0.0rc6: Name = Display und Auslöser, damit „Was ist passiert“ bei der Zustandsänderung beides nennt
+        name = _display(hass, data.get("device_id"))
+        if data.get("kind") != "action":
+            name = f"{name} · {render(M(f'trace_cause_{data.get('cause') or 'app'}'), lang)}"
+        return {LOGBOOK_ENTRY_NAME: name, LOGBOOK_ENTRY_MESSAGE: message(dict(data), lang)}
 
     async_describe_event(DOMAIN, EVENT, describe)

@@ -43,13 +43,21 @@ async def test_trace_flow(hass: HomeAssistant, hass_ws_client) -> None:
     # Auslöser am Display
     assert (await send(3, {"kind": "screen", "state": "on", "cause": "proximity", "why": "Annäherung", "t": 1765360000000}))["success"]
     await hass.async_block_till_done()
-    assert events[-1].data["entity_id"] == light and events[-1].data["cause"] == "proximity"
+    assert events[-1].data["entity"] == light and events[-1].data["cause"] == "proximity"
     # ab 3.0.0b3: der folgende Zustand trägt den Kontext der Meldung (Aktivität in HA nennt sie als Ursache)
     await device.send_json({"id": 4, "type": "hapanel/device/state", "device_id": "tr", "screen": {**st, "on": True}})
     while (await device.receive_json()).get("id") != 4:
         pass
     await hass.async_block_till_done()
     assert hass.states.get(light).state == "on" and hass.states.get(light).context.id == events[-1].context.id
+    # ab 3.0.0rc6: Logbuch-Name nennt Display und Auslöser (Aktivität „Was ist passiert“), keine eigene Zeile an der Entität
+    from homeassistant.components.logbook import LOGBOOK_ENTRY_ENTITY_ID, LOGBOOK_ENTRY_NAME
+    from custom_components.hapanel import logbook as lb
+
+    described = {}
+    lb.async_describe_events(hass, lambda d, e, fn: described.setdefault(e, fn))
+    out = described[trace.EVENT](events[-1])
+    assert out[LOGBOOK_ENTRY_NAME].endswith("· proximity") and LOGBOOK_ENTRY_ENTITY_ID not in out
     # Auslöser HA: Kontext des Dienstaufrufs hängt an
     ctx = Context(user_id="u1")
     trace.get(hass).note("tr", "screen", ctx)
@@ -100,7 +108,7 @@ async def test_setting_changed_on_display(hass: HomeAssistant, hass_ws_client) -
     await state(3, {**st, "min_brightness": 25})
     assert float(hass.states.get(sw).state) == 25
     assert len(events) == 1 and events[0].data["kind"] == "setting" and events[0].data["cause"] == "display"
-    assert events[0].data["detail"] == "10 → 25" and events[0].data["entity_id"] == sw
+    assert events[0].data["detail"] == "10 → 25" and events[0].data["entity"] == sw
     assert hass.states.get(sw).context.id == events[0].context.id
     assert message(dict(events[0].data), "de") == "Einstellung geändert (10 → 25) durch Bedienung am Display"
     # über HA geschaltet: kein Eintrag (HA kennt den Auslöser selbst)
@@ -175,3 +183,20 @@ async def test_unrestricted_for_display_context(hass: HomeAssistant, hass_admin_
     assert not _unrestricted(hass, user, "test", "admin_only")
     assert _unrestricted(hass, hass_admin_user, "test", "admin_only")
     assert not _unrestricted(hass, hass_read_only_user, "test", "plain")
+
+
+async def test_presence_cause_uses_sensor_context(hass: HomeAssistant) -> None:
+    """ab 3.0.0rc6: Schoner/Bildschirm durch Anwesenheit trägt den Kontext der Melder-Änderung (Kette in „Was ist passiert“)."""
+    events = []
+    hass.bus.async_listen(trace.EVENT, events.append)
+    t = trace.get(hass)
+    sensor_ctx = Context()
+    t.note_cause("tr", "presence", sensor_ctx)
+    t.add("tr", {"kind": "saver", "state": "off", "cause": "presence"})
+    await hass.async_block_till_done()
+    assert events[-1].context.id == sensor_ctx.id and "entity_id" not in events[-1].data
+    assert t.state_context("tr", "saver") is sensor_ctx
+    # andere Ursache: eigener Kontext
+    t.add("tr", {"kind": "saver", "state": "on", "cause": "timer"})
+    await hass.async_block_till_done()
+    assert events[-1].context.id != sensor_ctx.id

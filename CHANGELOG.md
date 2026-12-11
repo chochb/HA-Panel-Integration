@@ -6,6 +6,9 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 
 - "What happened" now names the display instead of the HA Panel user when an entity is switched on a display
   (unless the app user is restricted, e.g. read-only, or the action is admin-only; then HA keeps showing the user).
+- Screen and screensaver switched by presence: "What happened" shows the presence sensor that changed.
+- Display reports (screen, screensaver, thermostat, settings) no longer appear as an extra row without a cause in
+  the entity's activity; they show up as the cause of the state change instead.
 
 ## 3.0.0rc5 (beta)
 

@@ -177,6 +177,7 @@ class PresenceWatch:
         self._raw: dict[str, bool | None] = {}
         self._timers: dict[str, Callable[[], None]] = {}
         self._ids: dict[str, set[str]] = {}
+        self._ctx: dict[str, Any] = {}  # letzter Melder-Kontext je Display (ab 3.0.0rc6)
         self._unsub: Callable[[], None] | None = None
 
     def start(self) -> Callable[[], None]:
@@ -207,6 +208,7 @@ class PresenceWatch:
         eid = event.data.get("entity_id")
         for dev_id, ids in self._ids.items():
             if eid in ids:
+                self._ctx[dev_id] = event.context
                 self._check(dev_id)
 
     @callback
@@ -243,6 +245,11 @@ class PresenceWatch:
         if not force and not changed:
             return
         self.state[dev_id] = present
+        if changed:
+            # ab 3.0.0rc6: Melder-Änderung als Ursache für Bildschirm/Schoner („Was ist passiert“)
+            from . import trace  # noqa: PLC0415
+
+            trace.get(self.hass).note_cause(dev_id, "presence", self._ctx.get(dev_id))
         self.push(dev_id)
         if not changed:
             return

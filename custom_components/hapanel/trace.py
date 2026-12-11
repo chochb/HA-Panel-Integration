@@ -22,6 +22,7 @@ from .const import DOMAIN
 EVENT = "hapanel_trace"
 MAX = 50
 CTX_TTL = 20.0  # s: so lange gilt ein Dienstaufruf als Auslöser der nächsten Meldung derselben Art
+CAUSE_CTX_TTL = 600.0  # s: Zustandsänderung eines Anwesenheitsmelders gilt so lange als Ursache (ab 3.0.0rc6)
 STATE_CTX_TTL = 4.0  # s: so lange schreibt die Entität ihren Zustand mit dem Kontext der Meldung (HA nimmt ihn bis 5 s)
 # Art -> (Plattform, Schlüssel der Entität)
 KINDS: dict[str, tuple[str, str]] = {"screen": ("light", "screen"), "saver": ("switch", "saver"), "thermostat": ("climate", "thermostat")}
@@ -36,6 +37,8 @@ class Tracer:
         self.hass = hass
         self.log: dict[str, deque[dict[str, Any]]] = {}
         self._ctx: dict[tuple[str, str], tuple[float, Context]] = {}
+        # ab 3.0.0rc6: Kontext der Melder-Änderung, die die Anwesenheit umgeschaltet hat („Was ist passiert“ nennt den Melder)
+        self._cause_ctx: dict[tuple[str, str], tuple[float, Context]] = {}
         # ab 3.0.0b3: Kontext der letzten Meldung je Art – die Entität schreibt ihren neuen Zustand damit, so nennt die
         # Aktivität in HA („Was ist passiert“) das Ereignis hapanel_trace als Ursache (logbook.py beschreibt es)
         self._state_ctx: dict[tuple[str, str], tuple[float, Context]] = {}
@@ -47,6 +50,18 @@ class Tracer:
         """Dienstaufruf an einer Entität des Displays: Kontext für die folgende Meldung merken."""
         if context is not None and kind in KINDS:
             self._ctx[(dev_id, kind)] = (time.monotonic(), context)
+
+    @callback
+    def note_cause(self, dev_id: str, cause: str, context: Context | None) -> None:
+        """Zustandsänderung (z. B. Anwesenheitsmelder) hat eine Ursache am Display ausgelöst: Kontext merken."""
+        if context is not None:
+            self._cause_ctx[(dev_id, cause)] = (time.monotonic(), context)
+
+    def _cause_context(self, dev_id: str, cause: str) -> Context | None:
+        hit = self._cause_ctx.get((dev_id, cause))
+        if hit is None or time.monotonic() - hit[0] > CAUSE_CTX_TTL:
+            return None
+        return hit[1]
 
     def _context(self, dev_id: str, kind: str) -> Context | None:
         hit = self._ctx.pop((dev_id, kind), None)
@@ -69,6 +84,9 @@ class Tracer:
         entity_id = er.async_get(self.hass).async_get_entity_id(platform, DOMAIN, f"{dev_id}_{key}")
         ctx = self._context(dev_id, kind) if cause == "ha" else None
         ha_ctx = ctx
+        if cause == "presence":
+            # Kontext des Melders: HA nennt dann „durch Zustandsänderung von <Melder>“
+            ctx = self._cause_context(dev_id, cause)
         entry: dict[str, Any] = {
             "t": float(ev.get("t") or time.time() * 1000) / 1000.0,
             "kind": kind, "state": state, "cause": cause,
@@ -85,8 +103,9 @@ class Tracer:
         if ctx is None:
             # Auslöser am Display: eigener Kontext, dessen erstes Ereignis diese Meldung ist
             ctx = Context()
+        if ha_ctx is None:
             self._state_ctx[(dev_id, kind)] = (time.monotonic(), ctx)
-        self.hass.bus.async_fire(EVENT, {k: v for k, v in entry.items() if k != "t"}, context=ctx)
+        self.hass.bus.async_fire(EVENT, _event_data(entry), context=ctx)
         return entry
 
     @callback
@@ -111,7 +130,7 @@ class Tracer:
             entry["user_id"] = panel.user_id
         self.log.setdefault(dev_id, deque(maxlen=MAX)).append(entry)
         ctx = Context(user_id=panel.user_id) if panel is not None else Context()
-        self.hass.bus.async_fire(EVENT, {k: v for k, v in entry.items() if k != "t"}, context=ctx)
+        self.hass.bus.async_fire(EVENT, _event_data(entry), context=ctx)
         return ctx
 
     def state_context(self, dev_id: str, kind: str) -> Context | None:
@@ -132,3 +151,12 @@ def get(hass: HomeAssistant) -> Tracer:
     if not isinstance(tracer, Tracer):
         tracer = data["trace"] = Tracer(hass)
     return tracer
+
+
+def _event_data(entry: dict[str, Any]) -> dict[str, Any]:
+    """Ereignisdaten ohne „entity_id“ (ab 3.0.0rc6): sonst steht die Meldung als eigene Zeile in der Aktivität der
+    Entität, und HA zeigt dort „kein Grund festgehalten“. So erscheint sie nur als Ursache der Zustandsänderung."""
+    data = {k: v for k, v in entry.items() if k not in ("t", "entity_id")}
+    if entry.get("entity_id"):
+        data["entity"] = entry["entity_id"]
+    return data
