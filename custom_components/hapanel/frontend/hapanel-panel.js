@@ -534,7 +534,8 @@ class HaPanelPanel extends HTMLElement {
   // ab 3.0.0rc3: Ansicht (vorher im „?“-Fenster) + Entitäten je Display: alle im Gerät zeigen bzw. Standard wiederherstellen
   _viewBox(d) {
     const o = this._uiOpt();
-    const keys = (d.panel_only || []).filter((k) => d.settings?.[k]);
+    // Display und Schoner stehen ab Werk im Gerät; gezählt wird, was zusätzlich als Entität angelegt ist
+    const keys = (d.panel_only || []).filter((k) => d.settings?.[k] && !["screen", "saver"].includes(k));
     const shown = keys.filter((k) => (d.on_device || []).includes(k)).length;
     const all = (mode) => this._call({ type: "hapanel/config/on_device_all", device_id: d.id, mode });
     return this._box(this._t("Ansicht"), null, [
@@ -544,7 +545,7 @@ class HaPanelPanel extends HTMLElement {
         this._toggle(o.ents, (v) => this._setUi("ents", v))),
       this._row(this._t("Einstellungen im Gerät"), { status: this._t("{0} von {1} als Entität", shown, keys.length) },
         this._el("div", { class: "pair" }, this._el("button", { class: "t", disabled: shown === keys.length, onclick: () => all("all") }, this._t("Alle zeigen")),
-          this._el("button", { class: "t", onclick: () => all("default") }, this._t("Standard wiederherstellen")))),
+          this._el("button", { class: "t", title: this._t("Standard wiederherstellen"), onclick: () => all("default") }, this._t("Standard")))),
     ]);
   }
 
