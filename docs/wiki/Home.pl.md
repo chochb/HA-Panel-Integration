@@ -11,6 +11,7 @@ HA Panel wyświetla pulpity Home Assistant **natywnie** na panelach ściennych i
 | sterować, kiedy ekran jest włączony, przyciemniony lub wyłączony | [Sterowanie ekranem](Screen.md) |
 | pokazywać zegar, zdjęcia lub pogodę w spoczynku | [Wygaszacz ekranu](Screensaver.md) |
 | wysyłać powiadomienia i aktywności na żywo | [Powiadomienia](Notifications.md) |
+| tworzyć powiadomienia bez YAML | [Powiadomienia › Blueprint](Notifications.md#blueprint) |
 | pokazywać rzeczy tylko, gdy ktoś jest w pokoju | [Obecność](Presence.md) |
 | zmienić zoom, pasek tytułu, widok startowy lub przesunięcia | [Ustawienia wyświetlacza](Display-Settings.md) |
 | używać Przeglądu, Obszarów, simon42 lub Grafit | [Pulpity automatyczne](Automatic-Dashboards.md) |

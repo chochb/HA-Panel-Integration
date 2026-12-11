@@ -18,10 +18,25 @@ Stuur berichten, voortgangsbalken, aftellers en kaarten naar een display, zoals 
        notification_icon: mdi:doorbell
    ```
 3. Voor een **live-activiteit** voeg je `live_update: true` en `progress` (of een afteller) toe; stuur opnieuw met dezelfde `tag` om bij te werken.
-4. Geen YAML? Maak een script van de blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** (Instellingen › Blueprints).
+4. Geen YAML? Maak een script van de blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** ([Blueprint](Notifications.md#blueprint)).
 
 > [!TIP]
 > Automatiseringen voor `notify.mobile_app_*` werken met weinig of geen aanpassingen.
+
+<a id="blueprint"></a>
+## Blueprint: meldingen zonder YAML
+
+De integratie installeert de script-blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** zelf. Je vindt hem onder *Instellingen › Automatiseringen & scènes › Blueprints*.
+
+1. Blueprints openen: [Openen in Home Assistant](https://my.home-assistant.io/redirect/blueprints/)
+2. Kies de blueprint en tik op **Script maken**.
+3. Kies displays of ruimtes en vul titel, tekst, pictogram en kleur in. Optioneel: live-activiteit (voortgang uit een %-sensor of aftellen naar een tijdstip), een entiteit of een kaart als pop-up.
+4. Opslaan en het script uitvoeren. Opnieuw uitvoeren werkt de melding bij; met *Beenden* aan verdwijnt hij.
+
+Gebruik het script in automatiseringen zoals elke andere actie. Tekstvelden accepteren sjablonen, bijv. `{{ states('sensor.wasmachine_rest') }}`.
+
+> [!TIP]
+> Blueprint weg (bijv. verwijderd)? Herstart Home Assistant of [importeer hem hier](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
 ## Typische situaties
 

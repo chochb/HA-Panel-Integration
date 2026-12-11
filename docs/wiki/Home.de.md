@@ -11,6 +11,7 @@ HA Panel zeigt deine Home-Assistant-Dashboards **nativ** auf Android-Wanddisplay
 | steuern, wann der Bildschirm an, gedimmt oder aus ist | [Bildschirmsteuerung](Screen.md) |
 | im Ruhezustand Uhr, Fotos oder Wetter zeigen | [Bildschirmschoner](Screensaver.md) |
 | Mitteilungen und Live-Aktivitäten an ein Display senden | [Mitteilungen](Notifications.md) |
+| Mitteilungen ohne YAML anlegen | [Mitteilungen › Blueprint](Notifications.md#blueprint) |
 | Dinge nur zeigen, wenn jemand im Raum ist | [Anwesenheit](Presence.md) |
 | Zoom, Titelleiste, Startseite oder Wischen ändern | [Display-Einstellungen](Display-Settings.md) |
 | Übersicht, Bereiche, simon42 oder Grafit nutzen | [Automatische Dashboards](Automatic-Dashboards.md) |
