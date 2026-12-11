@@ -2,7 +2,9 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
-## 3.0.0b10 (beta)
+## 3.0.0rc1 (beta)
+
+Same content as 3.0.0b10 (the update list sorts b10 before b9, so it was renumbered).
 
 - Settings page: every card now uses the same sub-menu tiles (icon, name, short summary; tap opens the group below).
   Screen is one card with the tiles Timing, Wake, When present and Brightness. Screensaver widgets (clock, weather,
