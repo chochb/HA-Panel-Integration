@@ -46,7 +46,7 @@ Die Original-App (eWeLink, Shelly, Companion App oder Launcher) bleibt installie
 | **Automatische Dashboards** | Übersicht, Bereiche, [simon42](https://github.com/TheRealSimon42/simon42-dashboard-strategy), [Grafit](https://github.com/dnlbbrg/grafit-cards) und andere Strategien, in HA berechnet · [Wiki](docs/wiki/Automatic-Dashboards.de.md) |
 | **Custom Cards** | Mushroom, Bubble Card, button-card, alle 65 [M3 Cards](docs/wiki/M3-Cards.de.md), card_mod und mehr · [alle Karten](docs/wiki/Cards.de.md) |
 | **Bildschirm und Schoner** | aus / Schoner / Dashboard als Entitäten; Uhr, Fotos, Wetter hinter Glas · [Bildschirm](docs/wiki/Screen.de.md) · [Schoner](docs/wiki/Screensaver.de.md) |
-| **Mitteilungen** | Companion-App-Format, Live-Aktivitäten mit Fortschritt, Live-Badges, Karten-Pop-ups · [Wiki](docs/wiki/Notifications.de.md) |
+| **Mitteilungen** | Companion-App-Format, Live-Aktivitäten mit Fortschritt, Live-Badges, Karten-Pop-ups, [Blueprint](docs/wiki/Notifications.de.md#blueprint) für Mitteilungen ohne YAML · [Wiki](docs/wiki/Notifications.de.md) |
 | **Anwesenheit** | Live-Aktivitäten nur zeigen, wenn jemand im Raum ist · [Wiki](docs/wiki/Presence.de.md) |
 | **Thermostat** | das Display schaltet sein Relais nach Zeitplan, auch ohne HA oder WLAN |
 | **Sprache** | Wake-Word am Display, Assist-Satellit, Diktieren auf der Tastatur |
