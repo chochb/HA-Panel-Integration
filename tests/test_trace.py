@@ -157,3 +157,21 @@ async def test_call_service_names_display(hass: HomeAssistant, hass_ws_client) -
     # unbekannte Aktion / fremdes Display
     assert (await call(3, device_id="tr", domain="test", service="nope"))["error"]["code"] == "not_found"
     assert not (await call(4, device_id="xx", domain="test", service="turn_on"))["success"]
+
+
+async def test_unrestricted_for_display_context(hass: HomeAssistant, hass_admin_user, hass_read_only_user) -> None:
+    """ab 3.0.0rc6: Kontext ohne Benutzer nur, wenn HA nichts verbieten würde."""
+    from homeassistant.helpers.service import async_register_admin_service
+    from custom_components.hapanel.websocket_api import _unrestricted
+
+    async def h(call) -> None:
+        return None
+
+    hass.services.async_register("test", "plain", h)
+    async_register_admin_service(hass, "test", "admin_only", h)
+    user = await hass.auth.async_create_user("Panel", group_ids=["system-users"])
+    assert _unrestricted(hass, None, "test", "plain")
+    assert _unrestricted(hass, user, "test", "plain")
+    assert not _unrestricted(hass, user, "test", "admin_only")
+    assert _unrestricted(hass, hass_admin_user, "test", "admin_only")
+    assert not _unrestricted(hass, hass_read_only_user, "test", "plain")

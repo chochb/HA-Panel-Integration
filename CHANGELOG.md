@@ -5,7 +5,7 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 ## 3.0.0rc6 (beta)
 
 - "What happened" now names the display instead of the HA Panel user when an entity is switched on a display
-  (admin users; for other users HA keeps showing the user).
+  (unless the app user is restricted, e.g. read-only, or the action is admin-only; then HA keeps showing the user).
 
 ## 3.0.0rc5 (beta)
 

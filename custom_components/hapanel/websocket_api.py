@@ -308,9 +308,8 @@ async def ws_device_call_service(hass: HomeAssistant, connection: websocket_api.
     target = msg.get("target") or None
     data = msg.get("service_data") or {}
     # Ohne Benutzer: HA nennt sonst den App-Benutzer („HA Panel“) als Auslöser statt des Displays (Benutzer geht in
-    # „Was ist passiert“ vor). Nur bei Admins, denn ohne Benutzer entfallen Rechteprüfungen; andere behalten ihn.
-    user = connection.user
-    ctx = Context() if user is None or user.is_admin else connection.context(msg)
+    # „Was ist passiert“ vor). Ohne Benutzer entfallen HAs Rechteprüfungen, deshalb nur, wenn sie nichts verbieten würden.
+    ctx = Context() if _unrestricted(hass, connection.user, domain, service) else connection.context(msg)
     # ohne entity_id: der Eintrag hängt am Display, die Zustandsänderung der Entität verweist darauf
     ev = {"kind": "action", "state": "call", "device_id": msg["device_id"], "service": f"{domain}.{service}", "target": _first_entity(target, data)}
     hass.bus.async_fire(trace.EVENT, ev, context=ctx)
@@ -331,6 +330,20 @@ async def ws_device_call_service(hass: HomeAssistant, connection: websocket_api.
         connection.send_error(msg["id"], websocket_api.ERR_UNKNOWN_ERROR, str(err))
     else:
         connection.send_result(msg["id"], {"context": ctx})
+
+
+def _unrestricted(hass: HomeAssistant, user: Any, domain: str, service: str) -> bool:
+    """Darf der Benutzer diese Aktion ohne Einschränkung? (Admin, oder Steuerrecht für alle Entitäten und keine Admin-Aktion)."""
+    if user is None or user.is_admin:
+        return True
+    try:
+        if not user.permissions.access_all_entities("control"):
+            return False
+        job = hass.services.async_services_internal().get(domain, {}).get(service)
+        target = getattr(getattr(job, "job", None), "target", None)
+        return getattr(getattr(target, "func", None), "__name__", "") != "_async_admin_handler"
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def _first_entity(target: dict[str, Any] | None, data: dict[str, Any]) -> str | None:
