@@ -100,6 +100,7 @@
   "trace_thermostat_heating": "verwarming aan",
   "trace_thermostat_idle": "verwarming uit",
   "trace_thermostat_set": "gewijzigd",
+  "trace_action_call": "bediend op het display",
   "trace_by": "{what} door {cause}",
   "trace_cause_touch": "aanraking",
   "trace_cause_proximity": "nabijheid",

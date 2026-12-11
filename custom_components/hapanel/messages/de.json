@@ -100,6 +100,7 @@
   "trace_thermostat_heating": "Heizung ein",
   "trace_thermostat_idle": "Heizung aus",
   "trace_thermostat_set": "geändert",
+  "trace_action_call": "Bedienung am Display",
   "trace_by": "{what} durch {cause}",
   "trace_cause_touch": "Berührung",
   "trace_cause_proximity": "Annäherung",

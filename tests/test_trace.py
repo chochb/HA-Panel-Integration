@@ -112,3 +112,46 @@ async def test_setting_changed_on_display(hass: HomeAssistant, hass_ws_client) -
     # unverändert (z. B. andere Meldung): kein Eintrag
     await state(5, {**st, "min_brightness": 40, "brightness": 120})
     assert len(events) == 1
+
+
+async def test_call_service_names_display(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.0.0rc4: Aktion vom Display → hapanel_trace (kind action) zuerst, gleicher Kontext wie die Aktion."""
+    from homeassistant.components.logbook import LOGBOOK_ENTRY_ENTITY_ID, LOGBOOK_ENTRY_MESSAGE
+
+    await _setup(hass)
+    calls = []
+
+    async def handler(call) -> None:
+        calls.append(call)
+
+    hass.services.async_register("test", "turn_on", handler)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "tr", "app_version": "3.0rc1"})
+    assert (await device.receive_json())["success"]
+    events = []
+    hass.bus.async_listen(trace.EVENT, events.append)
+
+    async def call(i: int, **kw) -> dict:
+        await device.send_json({"id": i, "type": "hapanel/device/call_service", **kw})
+        while True:
+            msg = await device.receive_json()
+            if msg.get("id") == i:
+                return msg
+
+    res = await call(2, device_id="tr", domain="test", service="turn_on", target={"entity_id": ["light.a", "light.b"]}, service_data={"brightness": 9})
+    assert res["success"], res
+    await hass.async_block_till_done()
+    assert calls[0].data["brightness"] == 9 and calls[0].data["entity_id"] == ["light.a", "light.b"]
+    ev = events[-1]
+    assert ev.data["kind"] == "action" and ev.data["target"] == "light.a" and ev.context.id == calls[0].context.id == res["result"]["context"]["id"]
+    assert message(dict(ev.data), "de") == "Bedienung am Display"
+    # Logbuch: Name = Display, keine Entität (die Entität verweist über den Kontext darauf)
+    from custom_components.hapanel import logbook as lb
+
+    described = {}
+    lb.async_describe_events(hass, lambda d, e, fn: described.setdefault(e, fn))
+    out = described[trace.EVENT](ev)
+    assert out[LOGBOOK_ENTRY_MESSAGE] and LOGBOOK_ENTRY_ENTITY_ID not in out
+    # unbekannte Aktion / fremdes Display
+    assert (await call(3, device_id="tr", domain="test", service="nope"))["error"]["code"] == "not_found"
+    assert not (await call(4, device_id="xx", domain="test", service="turn_on"))["success"]

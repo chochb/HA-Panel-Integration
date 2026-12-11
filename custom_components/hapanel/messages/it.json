@@ -100,6 +100,7 @@
   "trace_thermostat_heating": "riscaldamento acceso",
   "trace_thermostat_idle": "riscaldamento spento",
   "trace_thermostat_set": "modificato",
+  "trace_action_call": "usato sul display",
   "trace_by": "{what} da {cause}",
   "trace_cause_touch": "tocco",
   "trace_cause_proximity": "prossimità",

@@ -27,7 +27,7 @@ _LOGGER = logging.getLogger(__name__)
 def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
-        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_trace, ws_device_settings, ws_device_notification,
+        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_trace, ws_device_call_service, ws_device_settings, ws_device_notification,
         ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets, ws_dashboard_resolve,
     ):
         websocket_api.async_register_command(hass, handler)
@@ -275,6 +275,70 @@ def ws_device_trace(hass: HomeAssistant, connection: websocket_api.ActiveConnect
 
     trace.get(hass).add(msg["device_id"], msg["event"])
     connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/call_service",
+        vol.Required("device_id"): str,
+        vol.Required("domain"): str,
+        vol.Required("service"): str,
+        vol.Optional("target"): dict,
+        vol.Optional("service_data"): dict,
+    }
+)
+@websocket_api.async_response
+async def ws_device_call_service(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Aktion im Namen eines Displays (ab 3.0.0rc4, HP-127): wie call_service, aber HA nennt das Display.
+
+    Zuerst geht das Ereignis hapanel_trace (kind „action“) mit demselben Kontext raus; HA nimmt das erste Ereignis
+    eines Kontexts als Ursprung, im Logbuch steht dann bei der Zustandsänderung „ausgelöst durch <Display> …“.
+    """
+    hub = get_hub(hass)
+    dev = hub.devices.get(msg["device_id"])
+    user_id = connection.user.id if connection.user else None
+    if dev is None or (dev.get("user_id") and user_id != dev.get("user_id")):
+        _device_error(connection, msg["id"], DeviceError("device_unknown", "Unknown display"))
+        return
+    from homeassistant.exceptions import HomeAssistantError, ServiceNotFound, ServiceValidationError, Unauthorized  # noqa: PLC0415
+
+    from . import trace  # noqa: PLC0415
+
+    domain, service = msg["domain"], msg["service"]
+    target = msg.get("target") or None
+    data = msg.get("service_data") or {}
+    ctx = connection.context(msg)
+    # ohne entity_id: der Eintrag hängt am Display, die Zustandsänderung der Entität verweist darauf
+    ev = {"kind": "action", "state": "call", "device_id": msg["device_id"], "service": f"{domain}.{service}", "target": _first_entity(target, data)}
+    hass.bus.async_fire(trace.EVENT, ev, context=ctx)
+    try:
+        await hass.services.async_call(domain, service, data, blocking=True, context=ctx, target=target)
+    except ServiceNotFound:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Service not found.")
+    except vol.Invalid as err:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, str(err))
+    except Unauthorized:
+        connection.send_error(msg["id"], websocket_api.ERR_UNAUTHORIZED, "Unauthorized")
+    except ServiceValidationError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_SERVICE_VALIDATION_ERROR, str(err))
+    except HomeAssistantError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_HOME_ASSISTANT_ERROR, str(err))
+    except Exception as err:  # noqa: BLE001
+        _LOGGER.exception("Fehler bei %s.%s vom Display", domain, service)
+        connection.send_error(msg["id"], websocket_api.ERR_UNKNOWN_ERROR, str(err))
+    else:
+        connection.send_result(msg["id"], {"context": ctx})
+
+
+def _first_entity(target: dict[str, Any] | None, data: dict[str, Any]) -> str | None:
+    """Erste Entität aus Ziel oder Daten (für den Logbuch-Eintrag)."""
+    for src in (target or {}, data):
+        ids = src.get("entity_id")
+        if isinstance(ids, str) and ids and ids != "all":
+            return ids.split(",")[0].strip()
+        if isinstance(ids, list) and ids and isinstance(ids[0], str):
+            return ids[0]
+    return None
 
 
 @websocket_api.websocket_command(

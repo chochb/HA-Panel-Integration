@@ -16,6 +16,9 @@ from .trace import EVENT
 def message(data: dict[str, Any], lang: str) -> str:
     """Text der Zeile, z. B. „eingeschaltet durch Annäherung“ (Thermostat mit Detail: „geändert (21 °C) durch …“)."""
     what = render(M(f"trace_{data.get('kind')}_{data.get('state')}"), lang)
+    if data.get("kind") == "action":
+        # „Bedienung am Display“; im Logbuch der Entität: „eingeschaltet ausgelöst durch <Display> Bedienung am Display“
+        return what
     detail = data.get("detail")
     if detail and data.get("kind") == "setting":
         # „off → on“ in der Sprache von HA: an/aus
@@ -41,8 +44,10 @@ def async_describe_events(hass: HomeAssistant, async_describe_event: Callable[[s
         data = event.data
         entity_id = data.get("entity_id")
         st = hass.states.get(entity_id) if entity_id else None
+        if data.get("kind") == "action":
+            st = None
         out = {LOGBOOK_ENTRY_NAME: st.name if st else _display(hass, data.get("device_id")), LOGBOOK_ENTRY_MESSAGE: message(dict(data), lang_of(hass.config.language))}
-        if entity_id:
+        if st:
             out[LOGBOOK_ENTRY_ENTITY_ID] = entity_id
         return out
 
