@@ -2,6 +2,50 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0
+
+Major release: everything since 2.4.6. Needs app 3.0 for the features marked *(app 3.0)*.
+
+### New features
+
+- **Setup wizard via discovery**: new displays appear under *Settings › Devices & services › Discovered* (Shelly Wall Displays from the Shelly integration, and apps waiting for approval) instead of repairs. *Add device* starts the same wizard for any display: model card, adb guide for this model, approval, dashboard, app install, functions, Shelly takeover, self-check.
+- **Shelly takeover**: take over the Shelly entity IDs (recommended), run both in parallel, or only disable the Shelly entry; lists the affected automations, scripts and helpers.
+- **Factory settings per model type**: the wizard suggests proximity wake, screensaver, battery automation and the local thermostat only where the display has them. *Reset to model default* under *System › Self-check*.
+- **Self-check**: connection, key and access, dashboard findings, home screen, adb, clock and time zone, screen, presence sensors, relays, temperature and app version, each with a hint how to fix it. Card *Self-check* under *System*.
+- **History of a display** *(app 3.0)*: what switched the screen, the screensaver, the local thermostat or a setting, and why (touch, proximity, gesture, key, presence, camera motion, notification, timeout, schedule, temperature, Home Assistant). Shown in the logbook and in the new card *History* (last 50 per display).
+- **The display is named in Home Assistant** *(app 3.0)*: an entity switched on a display shows "triggered by <display>" in the logbook and in *Activity › What happened*. Screen or screensaver switched by presence names the presence sensor.
+- **Settings as entities on the device**: screensaver (on, content, photo source, timing, brightness, animated weather), presence (on, delay, when present), battery automation (on, limits), voice assistant (on, wake word, sensitivity, sound) and the light/dark source. The eye icon next to a setting creates the entity; *System › View* has *Show all* / *Default*.
+- **Wiki inside Home Assistant**: book button in the title bar, every *Help* chip opens the matching wiki section. All pages in a compact layout with diagrams, in seven languages (EN, DE, FR, NL, ES, IT, PL), shown in the language of the HA Panel page. New pages *Thermostat* and *Features*.
+- **Cards in notifications**: `data.card` (one card or a list) opens as a pop-up when the notification is tapped; `card_size` normal/wide/fullscreen, `popup: true` opens it at once.
+- **Action `hapanel.notify`** with displays or areas as target, and the blueprint *HA Panel – notification, live activity or card* (placed under Blueprints automatically).
+- **Screensaver gestures** *(app 3.0)*: swipe left/right for the next/previous photo, up to the dashboard, down to turn the screen off, double tap pauses; each gesture can be reassigned, including *Send to HA*. Two-finger swipe down starts the screensaver.
+- **Touch sound** *(app 3.0)*: short click when tapping controls, switch in the *Dashboard* card.
+- **Automatic dashboards**: the simon42 climate group card is drawn natively.
+
+### Improvements
+
+- **Settings page reorganised**: every card uses the same sub-menu tiles instead of one *Advanced* block; areas as tiles in the overview; *Try it* as a tile of *Photos*; gentle fade for sub-menus, windows and wiki pages (off with *reduce motion*). Language selection moved into *System › Language*.
+- **Screensaver readability**: new setting *Backdrop opacity* (automatic or 20–100 %).
+- **Screensaver info entities**: optional multi-line layout and a name per entity like the tile card.
+- **Live badges**: *In the screensaver* is on by default; new setting *Tapping a badge* (default: expand the live activity).
+- A new display takes the update channel of the other displays.
+- The approval message names the device and model instead of the Android codename.
+- README (EN/DE) much shorter, all device types on equal footing, screenshots as a slideshow.
+- Card packages removed; Home Connect is built into the app.
+
+### Optimisations
+
+- Grafit dashboard: live cards answer faster (only changed states, shorter delay) while running sensor values update at most once per second.
+- Haptic/vibration options count as known on all cards (no findings; the displays have no vibration motor).
+- Ready for upcoming Home Assistant device registry changes (2027.8–2027.10), with fallback for older versions.
+
+### Bug fixes
+
+- `hapanel.notify` failed on Home Assistant 2026.12; fields now pass hassfest.
+- A display removed and set up again without restarting Home Assistant got no entities until the next restart.
+- Presence and thermostat sensors on child devices without an own area now use the parent device's area (HA 2026.9+).
+- The timing summary showed the German word "danach" in other languages.
+
 ## 3.0.0rc6 (beta)
 
 - "What happened" now names the display instead of the HA Panel user when an entity is switched on a display
