@@ -107,3 +107,20 @@ def test_original_interface() -> None:
     # a tablet running its original launcher is still no Shelly display
     assert not is_shelly({"model": "SM-X200", "app": "stargate", "original_home": tablet[1]})
     assert is_shelly({"app": "stargate"})
+
+
+def test_proximity_diagnostic_attributes() -> None:
+    """ab 3.0.1b4 (Int#38): raw value, range and learned levels as unrecorded attributes."""
+    from types import SimpleNamespace
+
+    from custom_components.hapanel.binary_sensor import Proximity
+
+    ent = Proximity.__new__(Proximity)
+    ent.dev_id = "d1"
+    ent.hub = SimpleNamespace(hw={"d1": {"proximity": True, "proximity_raw": 0.0, "proximity_range": 5.0,
+                                         "proximity_far": 1.0}})
+    assert ent.is_on is True
+    assert ent.extra_state_attributes == {"raw": 0.0, "range": 5.0, "far_level": 1.0}
+    assert {"raw", "range", "far_level", "resting_level", "threshold"} == Proximity._unrecorded_attributes
+    ent.hub.hw["d1"] = {"proximity": False}
+    assert ent.extra_state_attributes == {}

@@ -3,6 +3,10 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1b4 (beta)
+
+- Proximity sensor (Sonoff NSPanel Pro, #38): attributes `raw`, `range`, `far_level`, `resting_level`, `threshold` show what the panel measures (not recorded). Needs app 3.1b3, which also fixes the state in HA.
+
 ## 3.0.1b3 (beta)
 
 - Wiki: the notification blueprint has its own section on *Notifications* (steps, link to the blueprints page,

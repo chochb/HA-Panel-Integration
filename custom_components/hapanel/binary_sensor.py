@@ -34,6 +34,16 @@ class Proximity(HwEntity, BinarySensorEntity):
         v = self._hw.get("proximity")
         return None if v is None else bool(v)
 
+    # ab 3.0.1b4 (Int#38): sensor values for diagnosis (raw value, range, learned far level / resting level, threshold);
+    # not recorded, they change with every report.
+    _PROX_ATTRS = (("raw", "proximity_raw"), ("range", "proximity_range"), ("far_level", "proximity_far"),
+                   ("resting_level", "proximity_base"), ("threshold", "proximity_delta"))
+    _unrecorded_attributes = frozenset(k for k, _ in _PROX_ATTRS)
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        return {k: self._hw[src] for k, src in self._PROX_ATTRS if self._hw.get(src) is not None}
+
 
 class Motion(HwEntity, BinarySensorEntity):
     """Motion seen by the display's camera (ab 2.1.0, App 2.37b1); only with a camera, only while switched on."""
