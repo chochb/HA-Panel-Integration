@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0rc4 (beta)
+
+- Logbook and "What happened" name the display: when an entity is switched on a display (app 3.0rc1 or later),
+  HA shows "triggered by <display> used on the display" instead of only the user.
+
 ## 3.0.0rc2 (beta)
 
 - Settings page: "Try it" (new image, test weather, test time of day) is now a tile of the Photos card.
