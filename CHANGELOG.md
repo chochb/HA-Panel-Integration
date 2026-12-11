@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0rc6 (beta)
+
+- "What happened" now names the display instead of the HA Panel user when an entity is switched on a display
+  (admin users; for other users HA keeps showing the user).
+
 ## 3.0.0rc5 (beta)
 
 - "When present" (absent / while someone is present) can also be shown as entities on the device (eye icon).

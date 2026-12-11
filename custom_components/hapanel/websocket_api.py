@@ -13,7 +13,7 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.components import websocket_api
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import Context, HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 
 from . import approval
@@ -307,7 +307,10 @@ async def ws_device_call_service(hass: HomeAssistant, connection: websocket_api.
     domain, service = msg["domain"], msg["service"]
     target = msg.get("target") or None
     data = msg.get("service_data") or {}
-    ctx = connection.context(msg)
+    # Ohne Benutzer: HA nennt sonst den App-Benutzer („HA Panel“) als Auslöser statt des Displays (Benutzer geht in
+    # „Was ist passiert“ vor). Nur bei Admins, denn ohne Benutzer entfallen Rechteprüfungen; andere behalten ihn.
+    user = connection.user
+    ctx = Context() if user is None or user.is_admin else connection.context(msg)
     # ohne entity_id: der Eintrag hängt am Display, die Zustandsänderung der Entität verweist darauf
     ev = {"kind": "action", "state": "call", "device_id": msg["device_id"], "service": f"{domain}.{service}", "target": _first_entity(target, data)}
     hass.bus.async_fire(trace.EVENT, ev, context=ctx)

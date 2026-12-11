@@ -145,6 +145,8 @@ async def test_call_service_names_display(hass: HomeAssistant, hass_ws_client) -
     ev = events[-1]
     assert ev.data["kind"] == "action" and ev.data["target"] == "light.a" and ev.context.id == calls[0].context.id == res["result"]["context"]["id"]
     assert message(dict(ev.data), "de") == "Bedienung am Display"
+    # Admin: ohne Benutzer, sonst nennt „Was ist passiert“ den App-Benutzer statt des Displays
+    assert calls[0].context.user_id is None
     # Logbuch: Name = Display, keine Entität (die Entität verweist über den Kontext darauf)
     from custom_components.hapanel import logbook as lb
 
