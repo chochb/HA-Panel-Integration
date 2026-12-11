@@ -6,7 +6,7 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 ## 3.0.1b3 (beta)
 
 - Wiki: the notification blueprint has its own section on *Notifications* (steps, link to the blueprints page,
-  import link if it was deleted), linked from the home page, in all seven languages.
+  import link if it was deleted), linked from the home page and the README feature overview, in all seven languages.
 
 ## 3.0.1b2 (beta)
 

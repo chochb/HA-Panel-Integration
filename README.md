@@ -45,7 +45,7 @@ The original app (eWeLink, Shelly, Companion App or launcher) stays installed; y
 | **Automatic dashboards** | Overview, Areas, [simon42](https://github.com/TheRealSimon42/simon42-dashboard-strategy), [Grafit](https://github.com/dnlbbrg/grafit-cards) and other strategies, computed in HA · [wiki](docs/wiki/Automatic-Dashboards.md) |
 | **Custom cards** | Mushroom, Bubble Card, button-card, all 65 [M3 Cards](docs/wiki/M3-Cards.md), card_mod and more · [all cards](docs/wiki/Cards.md) |
 | **Screen and screensaver** | off / screensaver / dashboard as entities; clock, photos, weather behind glass · [screen](docs/wiki/Screen.md) · [screensaver](docs/wiki/Screensaver.md) |
-| **Notifications** | Companion App format, live activities with progress, live badges, pop-up cards · [wiki](docs/wiki/Notifications.md) |
+| **Notifications** | Companion App format, live activities with progress, live badges, pop-up cards, [blueprint](docs/wiki/Notifications.md#blueprint) for notifications without YAML · [wiki](docs/wiki/Notifications.md) |
 | **Presence** | show live activities only when someone is in the room · [wiki](docs/wiki/Presence.md) |
 | **Thermostat** | the display switches its relay by schedule, also without HA or Wi-Fi |
 | **Voice** | wake word on the display, Assist satellite, dictation on the keyboard |
