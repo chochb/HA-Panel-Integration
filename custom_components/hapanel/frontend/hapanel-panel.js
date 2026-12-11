@@ -322,6 +322,18 @@ const css = `
   .gtile .gt { display: flex; flex-direction: column; min-width: 0; }
   .gtile .gn { font-size: 14px; font-weight: 500; }
   .gtile .gs { font-size: 12px; color: var(--secondary-text-color); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  /* ab 3.0.0rc2: leichtes Ein-/Ausblenden von Untermenü, Fenster und Wiki-Seite */
+  @keyframes hpIn { from { opacity: 0; transform: translateY(-4px); } }
+  @keyframes hpOut { to { opacity: 0; transform: translateY(-4px); } }
+  @keyframes hpFadeIn { from { opacity: 0; } }
+  @keyframes hpFadeOut { to { opacity: 0; } }
+  .gpanel.in { animation: hpIn .18s ease-out; }
+  .gpanel.out { animation: hpOut .14s ease-in forwards; }
+  .modalbg.in { animation: hpFadeIn .18s ease-out; }
+  .modalbg.in .modal { animation: hpIn .2s ease-out; }
+  .modalbg.out { animation: hpFadeOut .15s ease-in forwards; pointer-events: none; }
+  .modal-body.in { animation: hpFadeIn .2s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .gpanel.in, .gpanel.out, .modalbg.in, .modalbg.in .modal, .modalbg.out, .modal-body.in { animation: none; } }
   .gpanel { border: 1px solid var(--primary-color); border-radius: var(--ha-card-border-radius, 12px); padding: 0 12px 6px; margin: 4px 0 8px; }
   .gpanel-head { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; font-weight: 500; color: var(--primary-color); --mdc-icon-size: 18px; }
   .gpanel-head > .gpt { flex: 1; display: inline-flex; align-items: center; gap: 8px; }
@@ -1014,7 +1026,7 @@ class HaPanelPanel extends HTMLElement {
     const w = this._el("div", { class: `wrap${ui.help ? "" : " nohelp"}${ui.ents ? " ents" : ""}` });
     r.append(w);
     queueMicrotask(() => {
-      r.querySelector(".modalbg")?.remove();  // ab 0.64.0: zwei Neuzeichnungen im selben Takt hängten das Fenster doppelt an
+      r.querySelectorAll(".modalbg:not(.out)").forEach((x) => x.remove());  // ab 0.64.0: zwei Neuzeichnungen im selben Takt hängten das Fenster doppelt an
       const m = this._modalEl();
       if (!m) return;
       r.append(m);
@@ -1112,9 +1124,17 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // Overlay-Fenster: { title, body: () => [Knoten], wide }. Schließen: ✕, Klick daneben, Escape.
-  _openModal(m) { this._modal = m; this._hideTip(); this._render(); }
+  _openModal(m) { this._modalAnim = this._modal ? "page" : "open"; this._modal = m; this._hideTip(); this._render(); }
 
-  _closeModal() { if (!this._modal) return; this._modal = null; if (this._media) { this._media = null; this._pickOpen = false; } this._render(); }
+  _closeModal() {
+    if (!this._modal) return;
+    // ab 3.0.0rc2: altes Fenster blendet aus, während schon neu gezeichnet wird
+    const old = this.shadowRoot?.querySelector(".modalbg:not(.out)");
+    this._modal = null; if (this._media) { this._media = null; this._pickOpen = false; } this._render();
+    if (old && !matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      old.classList.remove("in"); old.classList.add("out"); this.shadowRoot.append(old); setTimeout(() => old.remove(), 160);
+    }
+  }
 
   _modalEl() {
     const m = this._modal;
@@ -1123,8 +1143,10 @@ class HaPanelPanel extends HTMLElement {
       onclick: (ev) => ev.stopPropagation() },
     this._el("div", { class: "modal-head" }, this._el("span", { class: "modal-title" }, m.title),
       this._el("button", { class: "x", title: this._t("Schließen"), "aria-label": this._t("Schließen"), onclick: () => this._closeModal() }, "✕")),
-    this._el("div", { class: "modal-body" }, ...m.body()));
-    return this._el("div", { class: "modalbg", onclick: () => this._closeModal() }, box);
+    this._el("div", { class: `modal-body${this._modalAnim === "page" ? " in" : ""}` }, ...m.body()));
+    const bg = this._el("div", { class: `modalbg${this._modalAnim === "open" ? " in" : ""}`, onclick: () => this._closeModal() }, box);
+    this._modalAnim = null;
+    return bg;
   }
 
   // Grafik aus eigenem SVG-Text (nur Zahlen und feste Wörter, keine Benutzertexte)
@@ -1427,7 +1449,7 @@ class HaPanelPanel extends HTMLElement {
     const hk = open.help === false ? null : open.help || open.title;
     const ref = hk && this._wikiRef(hk);
     if (ref) this._info(`card:${hk}`, hk, () => this._openWiki(ref), ht);
-    const panel = this._el("div", { class: "gpanel", role: "region", "aria-label": open.title },
+    const panel = this._el("div", { class: `gpanel${this._tileAnim === key ? " in" : ""}`, role: "region", "aria-label": open.title, "data-tk": key },
       this._el("div", { class: "gpanel-head" }, ic, ht,
         this._el("button", { type: "button", title: this._t("Schließen"), "aria-label": this._t("Schließen"), onclick: () => this._tileToggle(key, open.id) }, "✕")),
       ...(typeof open.rows === "function" ? open.rows() : open.rows).filter(Boolean));
@@ -1445,9 +1467,17 @@ class HaPanelPanel extends HTMLElement {
 
   _tileToggle(key, id) {
     const m = this._tileOpen();
-    m.get(key) === id ? m.delete(key) : m.set(key, id);
-    try { localStorage.setItem("hapanel.tiles", JSON.stringify(Object.fromEntries(m))); } catch (e) { /* ohne Speicher */ }
-    this._render();
+    const closing = m.get(key) === id;
+    const done = () => {
+      closing ? m.delete(key) : m.set(key, id);
+      try { localStorage.setItem("hapanel.tiles", JSON.stringify(Object.fromEntries(m))); } catch (e) { /* ohne Speicher */ }
+      this._tileAnim = closing ? null : key;
+      this._render();
+      this._tileAnim = null;
+    };
+    // ab 3.0.0rc2: Untermenü blendet weich aus bzw. ein
+    const p = closing && !matchMedia?.("(prefers-reduced-motion: reduce)").matches ? [...this.shadowRoot.querySelectorAll(".gpanel")].find((x) => x.dataset.tk === key) : null;
+    if (p) { p.classList.add("out"); setTimeout(done, 140); } else done();
   }
 
   // „Ausprobieren“: Testknöpfe in einer Zeile (wirken nur, solange der Schoner läuft)
@@ -2556,9 +2586,11 @@ class HaPanelPanel extends HTMLElement {
           sum: [this._t("Bewegtes Wetter {0}", on(v.weather_fx !== false)), this._t("Vorhersage-Bild {0}", on(!!v.forecast_photo))].join(" · "), rows: wx },
         { id: "access", icon: "mdi:key-outline", color: "var(--grey-color, #9e9e9e)", title: src === "own" ? this._t("Weitere Quellen") : this._t("Zugang Pixabay"),
           sum: src === "own" ? this._t("Bild-URL") : this._pixabay ? this._t("Schlüssel hinterlegt") : null, rows: access }];
+      // ab 3.0.0rc2: „Ausprobieren“ als eigene Kachel
+      const tb = this._tryBar(this._t("Wirkt nur, solange der Schoner läuft."), tries);
+      if (tb) groups.push({ id: "try", icon: "mdi:play-circle-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Ausprobieren"),
+        sum: this._t("Bild, Wetter, Tageszeit"), rows: [tb] });
       photos = this._box(this._t("Fotos"), null, rows, ["saver-photos", groups]);
-      const tb = this._tryBar(this._t("Ausprobieren – wirkt nur, solange der Schoner läuft"), tries);
-      if (photos && tb) photos.content.append(tb);
     }
 
     return [[content], [photos]];

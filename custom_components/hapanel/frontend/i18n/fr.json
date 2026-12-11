@@ -911,5 +911,8 @@
   "Regelung": "Régulation",
   "Korrektur {0} °C": "Correction {0} °C",
   "nach {0} min": "après {0} min",
-  "{0} belegt": "{0} attribués"
+  "{0} belegt": "{0} attribués",
+  "Wirkt nur, solange der Schoner läuft.": "Ne fonctionne que pendant que l’économiseur est actif.",
+  "Ausprobieren": "Essayer",
+  "Bild, Wetter, Tageszeit": "Image, météo, moment de la journée"
 }

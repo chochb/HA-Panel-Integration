@@ -911,5 +911,8 @@
   "Regelung": "Regolazione",
   "Korrektur {0} °C": "Correzione {0} °C",
   "nach {0} min": "dopo {0} min",
-  "{0} belegt": "{0} assegnati"
+  "{0} belegt": "{0} assegnati",
+  "Wirkt nur, solange der Schoner läuft.": "Funziona solo mentre il salvaschermo è attivo.",
+  "Ausprobieren": "Prova",
+  "Bild, Wetter, Tageszeit": "Immagine, meteo, momento della giornata"
 }

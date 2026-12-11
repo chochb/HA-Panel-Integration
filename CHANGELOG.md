@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0rc2 (beta)
+
+- Settings page: "Try it" (new image, test weather, test time of day) is now a tile of the Photos card.
+- Sub-menus, windows and wiki pages fade in and out gently (off with the system setting "reduce motion").
+
 ## 3.0.0rc1 (beta)
 
 Same content as 3.0.0b10 (the update list sorts b10 before b9, so it was renumbered).

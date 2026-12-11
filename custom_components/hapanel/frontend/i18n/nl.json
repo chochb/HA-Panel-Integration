@@ -911,5 +911,8 @@
   "Regelung": "Regeling",
   "Korrektur {0} °C": "Correctie {0} °C",
   "nach {0} min": "na {0} min",
-  "{0} belegt": "{0} toegewezen"
+  "{0} belegt": "{0} toegewezen",
+  "Wirkt nur, solange der Schoner läuft.": "Werkt alleen terwijl de schermbeveiliging loopt.",
+  "Ausprobieren": "Uitproberen",
+  "Bild, Wetter, Tageszeit": "Afbeelding, weer, tijd van de dag"
 }

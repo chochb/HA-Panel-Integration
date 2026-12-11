@@ -911,5 +911,8 @@
   "Regelung": "Regulacja",
   "Korrektur {0} °C": "Korekta {0} °C",
   "nach {0} min": "po {0} min",
-  "{0} belegt": "przypisane: {0}"
+  "{0} belegt": "przypisane: {0}",
+  "Wirkt nur, solange der Schoner läuft.": "Działa tylko, gdy wygaszacz jest aktywny.",
+  "Ausprobieren": "Wypróbuj",
+  "Bild, Wetter, Tageszeit": "Obraz, pogoda, pora dnia"
 }

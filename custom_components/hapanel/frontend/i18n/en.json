@@ -911,5 +911,8 @@
   "Regelung": "Control",
   "Korrektur {0} °C": "Offset {0} °C",
   "nach {0} min": "after {0} min",
-  "{0} belegt": "{0} assigned"
+  "{0} belegt": "{0} assigned",
+  "Wirkt nur, solange der Schoner läuft.": "Only works while the screensaver is running.",
+  "Ausprobieren": "Try it",
+  "Bild, Wetter, Tageszeit": "Image, weather, time of day"
 }
