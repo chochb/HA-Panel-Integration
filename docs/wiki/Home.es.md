@@ -11,6 +11,7 @@ HA Panel muestra tus paneles de Home Assistant **de forma nativa** en pantallas 
 | controlar cuándo la pantalla está encendida, atenuada o apagada | [Control de pantalla](Screen.md) |
 | mostrar reloj, fotos o el tiempo en reposo | [Salvapantallas](Screensaver.md) |
 | enviar notificaciones y actividades en directo | [Notificaciones](Notifications.md) |
+| crear notificaciones sin YAML | [Notificaciones › Blueprint](Notifications.md#blueprint) |
 | mostrar cosas solo si hay alguien en la habitación | [Presencia](Presence.md) |
 | cambiar zoom, barra de título, vista de inicio o deslizamientos | [Ajustes de la pantalla](Display-Settings.md) |
 | usar Resumen, Áreas, simon42 o Grafit | [Paneles automáticos](Automatic-Dashboards.md) |

@@ -11,6 +11,7 @@ HA Panel mostra le tue plance di Home Assistant **in modo nativo** su display a 
 | decidere quando lo schermo è acceso, attenuato o spento | [Controllo dello schermo](Screen.md) |
 | mostrare orologio, foto o meteo a riposo | [Salvaschermo](Screensaver.md) |
 | inviare notifiche e attività live a un display | [Notifiche](Notifications.md) |
+| creare notifiche senza YAML | [Notifiche › Blueprint](Notifications.md#blueprint) |
 | mostrare cose solo se c’è qualcuno nella stanza | [Presenza](Presence.md) |
 | cambiare zoom, barra del titolo, vista iniziale o scorrimenti | [Impostazioni del display](Display-Settings.md) |
 | usare Panoramica, Aree, simon42 o Grafit | [Plance automatiche](Automatic-Dashboards.md) |

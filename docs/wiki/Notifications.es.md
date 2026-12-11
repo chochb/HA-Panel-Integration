@@ -18,10 +18,25 @@ Envía mensajes, barras de progreso, cuentas atrás y tarjetas a una pantalla, c
        notification_icon: mdi:doorbell
    ```
 3. Para una **actividad en directo** añade `live_update: true` y `progress` (o una cuenta atrás); reenvía con el mismo `tag` para actualizarla.
-4. ¿Sin YAML? Crea un script desde el blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** (Ajustes › Blueprints).
+4. ¿Sin YAML? Crea un script desde el blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** ([Blueprint](Notifications.md#blueprint)).
 
 > [!TIP]
 > Las automatizaciones escritas para `notify.mobile_app_*` funcionan con pocos o ningún cambio.
+
+<a id="blueprint"></a>
+## Blueprint: notificaciones sin YAML
+
+La integración instala por sí misma el blueprint de script **HA Panel – Mitteilung, Live-Aktivität oder Karte**. Está en *Ajustes › Automatizaciones y escenas › Blueprints*.
+
+1. Abrir los blueprints: [Abrir en Home Assistant](https://my.home-assistant.io/redirect/blueprints/)
+2. Elige el blueprint y pulsa **Crear script**.
+3. Selecciona pantallas o áreas y rellena título, texto, icono y color. Opcional: actividad en directo (progreso de un sensor en % o cuenta atrás hasta una marca de tiempo), una entidad o una tarjeta como ventana emergente.
+4. Guarda y ejecuta el script. Ejecutarlo de nuevo actualiza la notificación; con *Beenden* activado desaparece.
+
+Usa el script en automatizaciones como cualquier otra acción. Los campos de texto admiten plantillas, p. ej. `{{ states('sensor.lavadora_restante') }}`.
+
+> [!TIP]
+> ¿Falta el blueprint (p. ej. borrado)? Reinicia Home Assistant o [impórtalo aquí](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
 ## Casos típicos
 

@@ -11,6 +11,7 @@ HA Panel toont je Home Assistant-dashboards **native** op Android-wanddisplays e
 | regelen wanneer het scherm aan, gedimd of uit is | [Schermbediening](Screen.md) |
 | in rust een klok, foto’s of het weer tonen | [Schermbeveiliging](Screensaver.md) |
 | meldingen en live-activiteiten naar een display sturen | [Meldingen](Notifications.md) |
+| meldingen zonder YAML maken | [Meldingen › Blueprint](Notifications.md#blueprint) |
 | dingen alleen tonen als er iemand in de kamer is | [Aanwezigheid](Presence.md) |
 | zoom, titelbalk, startweergave of vegen aanpassen | [Display-instellingen](Display-Settings.md) |
 | Overzicht, Ruimtes, simon42 of Grafit gebruiken | [Automatische dashboards](Automatic-Dashboards.md) |
