@@ -919,5 +919,17 @@
   "Einstellungen im Gerät": "Settings on the device",
   "{0} von {1} als Entität": "{0} of {1} as entity",
   "Alle zeigen": "Show all",
-  "Standard wiederherstellen": "Restore defaults"
+  "Standard wiederherstellen": "Restore defaults",
+  "Legt {0} Einstellungen von {1} als Entitäten im Gerät an (Kategorie Konfiguration). Andere Displays bleiben unverändert.": "Creates {0} settings of {1} as entities on the device (category configuration). Other displays stay unchanged.",
+  "Entfernt {0} Entitäten von {1}; die Einstellungen bleiben in dieser Seite. Display und Bildschirmschoner kommen zurück, falls ausgeblendet. Andere Displays bleiben unverändert.": "Removes {0} entities of {1}; the settings stay on this page. Screen and screensaver come back if they were hidden. Other displays stay unchanged.",
+  "Entfernt": "Removed",
+  "Davon abhängig": "Depending on them",
+  "Prüfe Automationen, Skripte und Helfer …": "Checking automations, scripts and helpers …",
+  "Abhängigkeiten konnten nicht geprüft werden.": "Dependencies could not be checked.",
+  "Keine Automationen, Skripte, Szenen, Gruppen oder Helfer gefunden.": "No automations, scripts, scenes, groups or helpers found.",
+  "Diese funktionieren danach nicht mehr wie bisher:": "These will no longer work as before:",
+  "Automation": "Automation",
+  "Szene": "Scene",
+  "Gruppe": "Group",
+  "Helfer": "Helper"
 }

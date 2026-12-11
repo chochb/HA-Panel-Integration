@@ -919,5 +919,17 @@
   "Einstellungen im Gerät": "Impostazioni sul dispositivo",
   "{0} von {1} als Entität": "{0} di {1} come entità",
   "Alle zeigen": "Mostra tutto",
-  "Standard wiederherstellen": "Ripristina predefiniti"
+  "Standard wiederherstellen": "Ripristina predefiniti",
+  "Legt {0} Einstellungen von {1} als Entitäten im Gerät an (Kategorie Konfiguration). Andere Displays bleiben unverändert.": "Crea {0} impostazioni di {1} come entità sul dispositivo (categoria configurazione). Gli altri display restano invariati.",
+  "Entfernt {0} Entitäten von {1}; die Einstellungen bleiben in dieser Seite. Display und Bildschirmschoner kommen zurück, falls ausgeblendet. Andere Displays bleiben unverändert.": "Rimuove {0} entità di {1}; le impostazioni restano in questa pagina. Schermo e salvaschermo tornano se erano nascosti. Gli altri display restano invariati.",
+  "Entfernt": "Rimosse",
+  "Davon abhängig": "Dipendenze",
+  "Prüfe Automationen, Skripte und Helfer …": "Controllo di automazioni, script e aiutanti …",
+  "Abhängigkeiten konnten nicht geprüft werden.": "Impossibile controllare le dipendenze.",
+  "Keine Automationen, Skripte, Szenen, Gruppen oder Helfer gefunden.": "Nessuna automazione, script, scena, gruppo o aiutante trovato.",
+  "Diese funktionieren danach nicht mehr wie bisher:": "Questi non funzioneranno più come prima:",
+  "Automation": "Automazione",
+  "Szene": "Scena",
+  "Gruppe": "Gruppo",
+  "Helfer": "Aiutante"
 }

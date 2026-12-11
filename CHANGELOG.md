@@ -2,6 +2,11 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+
+## 3.0.1b2 (beta)
+
+- System › View: "Show all" and "Default" ask first. "Default" lists the entities it removes and the automations,
+  scripts, scenes, groups and helpers that use them. Both only change the selected display.
 ## 3.0.1b1 (beta)
 
 - Grafit Cards 0.1.2: the new camera card (`custom:grafit-cameras`, with `cameras: true` in the Grafit strategy) and the

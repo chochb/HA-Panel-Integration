@@ -919,5 +919,17 @@
   "Einstellungen im Gerät": "Ustawienia w urządzeniu",
   "{0} von {1} als Entität": "{0} z {1} jako encja",
   "Alle zeigen": "Pokaż wszystko",
-  "Standard wiederherstellen": "Przywróć domyślne"
+  "Standard wiederherstellen": "Przywróć domyślne",
+  "Legt {0} Einstellungen von {1} als Entitäten im Gerät an (Kategorie Konfiguration). Andere Displays bleiben unverändert.": "Tworzy {0} ustawień wyświetlacza {1} jako encje w urządzeniu (kategoria konfiguracja). Inne wyświetlacze bez zmian.",
+  "Entfernt {0} Entitäten von {1}; die Einstellungen bleiben in dieser Seite. Display und Bildschirmschoner kommen zurück, falls ausgeblendet. Andere Displays bleiben unverändert.": "Usuwa {0} encji wyświetlacza {1}; ustawienia zostają na tej stronie. Ekran i wygaszacz wracają, jeśli były ukryte. Inne wyświetlacze bez zmian.",
+  "Entfernt": "Usunięte",
+  "Davon abhängig": "Zależne od nich",
+  "Prüfe Automationen, Skripte und Helfer …": "Sprawdzanie automatyzacji, skryptów i pomocników …",
+  "Abhängigkeiten konnten nicht geprüft werden.": "Nie udało się sprawdzić zależności.",
+  "Keine Automationen, Skripte, Szenen, Gruppen oder Helfer gefunden.": "Nie znaleziono automatyzacji, skryptów, scen, grup ani pomocników.",
+  "Diese funktionieren danach nicht mehr wie bisher:": "Te nie będą już działać jak dotąd:",
+  "Automation": "Automatyzacja",
+  "Szene": "Scena",
+  "Gruppe": "Grupa",
+  "Helfer": "Pomocnik"
 }

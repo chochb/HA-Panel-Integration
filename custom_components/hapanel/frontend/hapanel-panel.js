@@ -537,7 +537,7 @@ class HaPanelPanel extends HTMLElement {
     // Display und Schoner stehen ab Werk im Gerät; gezählt wird, was zusätzlich als Entität angelegt ist
     const keys = (d.panel_only || []).filter((k) => d.settings?.[k] && !["screen", "saver"].includes(k));
     const shown = keys.filter((k) => (d.on_device || []).includes(k)).length;
-    const all = (mode) => this._call({ type: "hapanel/config/on_device_all", device_id: d.id, mode });
+    const all = (mode) => this._confirmView(d, mode, keys);
     return this._box(this._t("Ansicht"), null, [
       this._row(this._t("Hilfen anzeigen"), { status: this._t("Info-Symbole, ausführliche Hilfen mit Grafik und Hinweise, was eine Einstellung bewirkt") },
         this._toggle(o.help, (v) => this._setUi("help", v))),
@@ -547,6 +547,56 @@ class HaPanelPanel extends HTMLElement {
         this._el("div", { class: "pair" }, this._el("button", { class: "t", disabled: shown === keys.length, onclick: () => all("all") }, this._t("Alle zeigen")),
           this._el("button", { class: "t", title: this._t("Standard wiederherstellen"), onclick: () => all("default") }, this._t("Standard")))),
     ]);
+  }
+
+  // ab 3.0.1b2: Rückfrage vor „Alle zeigen“/„Standard“; bei „Standard“ mit Automationen, Skripten, Szenen, Gruppen
+  // und Helfern, die eine der dann entfernten Entitäten nutzen (HA-Suche search/related). Betrifft nur dieses Display.
+  _confirmView(d, mode, keys) {
+    const st = this._hass.states;
+    const nm = (id) => st[id]?.attributes?.friendly_name || id;
+    const ids = mode === "default" ? keys.filter((k) => (d.on_device || []).includes(k)).map((k) => d.entities?.[k]).filter(Boolean) : [];
+    const n = mode === "all" ? keys.filter((k) => !(d.on_device || []).includes(k)).length : ids.length;
+    const deps = { loading: mode === "default" && ids.length > 0, items: [] };
+    const go = async () => { if (await this._call({ type: "hapanel/config/on_device_all", device_id: d.id, mode })) this._closeModal(); };
+    if (deps.loading) this._viewDeps(ids).then((items) => { deps.loading = false; deps.items = items; if (this._modal) this._render(); })
+      .catch(() => { deps.loading = false; deps.failed = true; if (this._modal) this._render(); });
+    this._openModal({ title: mode === "all" ? this._t("Alle zeigen") : this._t("Standard wiederherstellen"), body: () => {
+      const out = [this._el("p", {}, mode === "all"
+        ? this._t("Legt {0} Einstellungen von {1} als Entitäten im Gerät an (Kategorie Konfiguration). Andere Displays bleiben unverändert.", n, this._dname(d))
+        : this._t("Entfernt {0} Entitäten von {1}; die Einstellungen bleiben in dieser Seite. Display und Bildschirmschoner kommen zurück, falls ausgeblendet. Andere Displays bleiben unverändert.", n, this._dname(d)))];
+      if (mode === "default" && ids.length) {
+        out.push(this._el("h3", {}, this._t("Entfernt")), this._el("ul", {}, ids.map((id) => this._el("li", {}, nm(id)))));
+        out.push(this._el("h3", {}, this._t("Davon abhängig")));
+        if (deps.loading) out.push(this._el("div", { class: "muted" }, this._t("Prüfe Automationen, Skripte und Helfer …")));
+        else if (deps.failed) out.push(this._el("div", { class: "warn" }, this._t("Abhängigkeiten konnten nicht geprüft werden.")));
+        else if (!deps.items.length) out.push(this._el("div", { class: "muted" }, this._t("Keine Automationen, Skripte, Szenen, Gruppen oder Helfer gefunden.")));
+        else {
+          out.push(this._el("div", { class: "warn" }, this._t("Diese funktionieren danach nicht mehr wie bisher:")));
+          out.push(this._el("ul", {}, deps.items.map(([kind, label, via]) => this._el("li", {}, `${kind}: ${label}`, this._el("span", { class: "muted" }, ` (${via.join(", ")})`)))));
+        }
+      }
+      out.push(this._el("div", { style: "display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:12px" },
+        this._el("button", { class: "t", onclick: () => this._closeModal() }, this._t("Abbrechen")),
+        this._el("button", { class: mode === "all" ? "b" : "t danger", disabled: deps.loading, onclick: go }, mode === "all" ? this._t("Alle zeigen") : this._t("Standard wiederherstellen"))));
+      return out;
+    } });
+  }
+
+  // [Art, Name, [genutzte Entitäten]] je Automation/Skript/Szene/Gruppe/Helfer, die eine der Entitäten verwenden
+  async _viewDeps(ids) {
+    const st = this._hass.states;
+    const nm = (id) => st[id]?.attributes?.friendly_name || id;
+    const helpers = new Map();
+    try { for (const e of await this._hass.callWS({ type: "config_entries/get", type_filter: ["helper"] })) helpers.set(e.entry_id, e.title); } catch (err) { /* ohne Helferliste */ }
+    const kinds = [["automation", this._t("Automation")], ["script", this._t("Skript")], ["scene", this._t("Szene")], ["group", this._t("Gruppe")]];
+    const found = new Map();
+    const add = (key, kind, label, via) => { const f = found.get(key) || [kind, label, []]; if (!f[2].includes(via)) f[2].push(via); found.set(key, f); };
+    for (const id of ids) {
+      const r = await this._hass.callWS({ type: "search/related", item_type: "entity", item_id: id });
+      for (const [k, kind] of kinds) for (const x of r[k] || []) if (x !== id) add(x, kind, nm(x), nm(id));
+      for (const e of r.config_entry || []) if (helpers.has(e)) add(e, this._t("Helfer"), helpers.get(e), nm(id));
+    }
+    return [...found.values()].sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
   }
 
   _languageBox() {

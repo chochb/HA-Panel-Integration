@@ -919,5 +919,17 @@
   "Einstellungen im Gerät": "Instellingen op het apparaat",
   "{0} von {1} als Entität": "{0} van {1} als entiteit",
   "Alle zeigen": "Alles tonen",
-  "Standard wiederherstellen": "Standaard herstellen"
+  "Standard wiederherstellen": "Standaard herstellen",
+  "Legt {0} Einstellungen von {1} als Entitäten im Gerät an (Kategorie Konfiguration). Andere Displays bleiben unverändert.": "Maakt {0} instellingen van {1} aan als entiteiten op het apparaat (categorie configuratie). Andere displays blijven ongewijzigd.",
+  "Entfernt {0} Entitäten von {1}; die Einstellungen bleiben in dieser Seite. Display und Bildschirmschoner kommen zurück, falls ausgeblendet. Andere Displays bleiben unverändert.": "Verwijdert {0} entiteiten van {1}; de instellingen blijven op deze pagina. Scherm en schermbeveiliging komen terug als ze verborgen waren. Andere displays blijven ongewijzigd.",
+  "Entfernt": "Verwijderd",
+  "Davon abhängig": "Afhankelijk daarvan",
+  "Prüfe Automationen, Skripte und Helfer …": "Automatiseringen, scripts en helpers controleren …",
+  "Abhängigkeiten konnten nicht geprüft werden.": "Afhankelijkheden konden niet worden gecontroleerd.",
+  "Keine Automationen, Skripte, Szenen, Gruppen oder Helfer gefunden.": "Geen automatiseringen, scripts, scènes, groepen of helpers gevonden.",
+  "Diese funktionieren danach nicht mehr wie bisher:": "Deze werken daarna niet meer zoals voorheen:",
+  "Automation": "Automatisering",
+  "Szene": "Scène",
+  "Gruppe": "Groep",
+  "Helfer": "Helper"
 }

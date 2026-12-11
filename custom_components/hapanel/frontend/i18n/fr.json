@@ -919,5 +919,17 @@
   "Einstellungen im Gerät": "Réglages sur l’appareil",
   "{0} von {1} als Entität": "{0} sur {1} comme entité",
   "Alle zeigen": "Tout afficher",
-  "Standard wiederherstellen": "Rétablir par défaut"
+  "Standard wiederherstellen": "Rétablir par défaut",
+  "Legt {0} Einstellungen von {1} als Entitäten im Gerät an (Kategorie Konfiguration). Andere Displays bleiben unverändert.": "Crée {0} réglages de {1} comme entités sur l’appareil (catégorie configuration). Les autres écrans restent inchangés.",
+  "Entfernt {0} Entitäten von {1}; die Einstellungen bleiben in dieser Seite. Display und Bildschirmschoner kommen zurück, falls ausgeblendet. Andere Displays bleiben unverändert.": "Supprime {0} entités de {1} ; les réglages restent sur cette page. Écran et économiseur reviennent s’ils étaient masqués. Les autres écrans restent inchangés.",
+  "Entfernt": "Supprimées",
+  "Davon abhängig": "Dépendances",
+  "Prüfe Automationen, Skripte und Helfer …": "Vérification des automatisations, scripts et entrées …",
+  "Abhängigkeiten konnten nicht geprüft werden.": "Impossible de vérifier les dépendances.",
+  "Keine Automationen, Skripte, Szenen, Gruppen oder Helfer gefunden.": "Aucune automatisation, script, scène, groupe ou entrée trouvé.",
+  "Diese funktionieren danach nicht mehr wie bisher:": "Ceux-ci ne fonctionneront plus comme avant :",
+  "Automation": "Automatisation",
+  "Szene": "Scène",
+  "Gruppe": "Groupe",
+  "Helfer": "Entrée"
 }

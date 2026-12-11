@@ -919,5 +919,17 @@
   "Einstellungen im Gerät": "Ajustes en el dispositivo",
   "{0} von {1} als Entität": "{0} de {1} como entidad",
   "Alle zeigen": "Mostrar todo",
-  "Standard wiederherstellen": "Restablecer predeterminados"
+  "Standard wiederherstellen": "Restablecer predeterminados",
+  "Legt {0} Einstellungen von {1} als Entitäten im Gerät an (Kategorie Konfiguration). Andere Displays bleiben unverändert.": "Crea {0} ajustes de {1} como entidades en el dispositivo (categoría configuración). Las demás pantallas no cambian.",
+  "Entfernt {0} Entitäten von {1}; die Einstellungen bleiben in dieser Seite. Display und Bildschirmschoner kommen zurück, falls ausgeblendet. Andere Displays bleiben unverändert.": "Elimina {0} entidades de {1}; los ajustes siguen en esta página. Pantalla y salvapantallas vuelven si estaban ocultos. Las demás pantallas no cambian.",
+  "Entfernt": "Eliminadas",
+  "Davon abhängig": "Dependen de ellas",
+  "Prüfe Automationen, Skripte und Helfer …": "Comprobando automatizaciones, scripts y ayudantes …",
+  "Abhängigkeiten konnten nicht geprüft werden.": "No se pudieron comprobar las dependencias.",
+  "Keine Automationen, Skripte, Szenen, Gruppen oder Helfer gefunden.": "No se encontraron automatizaciones, scripts, escenas, grupos ni ayudantes.",
+  "Diese funktionieren danach nicht mehr wie bisher:": "Estos dejarán de funcionar como antes:",
+  "Automation": "Automatización",
+  "Szene": "Escena",
+  "Gruppe": "Grupo",
+  "Helfer": "Ayudante"
 }

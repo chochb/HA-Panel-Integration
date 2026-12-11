@@ -2177,3 +2177,33 @@ async def test_config_entities(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     assert reg.async_get_entity_id("switch", "hapanel", "az_adb") is None and reg.async_get_entity_id("switch", "hapanel", "az_saver_enabled") is None
     assert reg.async_get_entity_id("switch", "hapanel", "az_saver")  # Schoner-Schalter bleibt (Standard)
+
+
+async def test_on_device_all_only_this_display(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.0.1b2: „Alle zeigen“/„Standard“ ändern nur das gewählte Display."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    for i, dev in enumerate(("az", "bz"), 1):
+        c = await hass_ws_client(hass)
+        await c.send_json({"id": i, "type": "hapanel/device/subscribe", "device_id": dev, "app_version": "2.02"})
+        assert (await c.receive_json())["success"]
+    await hass.async_block_till_done()
+    reg = er.async_get(hass)
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/config/on_device", "device_id": "bz", "key": "adb", "show": True})
+    assert (await ws.receive_json())["success"]
+    await ws.send_json({"id": 2, "type": "hapanel/config/on_device_all", "device_id": "az", "mode": "all"})
+    assert (await ws.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "az_saver_enabled")
+    assert reg.async_get_entity_id("switch", "hapanel", "bz_saver_enabled") is None
+    assert reg.async_get_entity_id("switch", "hapanel", "bz_adb")
+    await ws.send_json({"id": 3, "type": "hapanel/config/on_device_all", "device_id": "az", "mode": "default"})
+    assert (await ws.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "az_adb") is None
+    assert reg.async_get_entity_id("switch", "hapanel", "bz_adb")  # anderes Display unverändert
+    await ws.send_json({"id": 4, "type": "hapanel/config/list"})
+    ds = {d["id"]: d for d in (await ws.receive_json())["result"]["displays"]}
+    assert ds["bz"]["on_device"] == ["adb", "screen", "saver"] and ds["az"]["on_device"] == ["screen", "saver"]
