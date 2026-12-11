@@ -104,6 +104,22 @@
           "sun": "Sole",
           "times": "Orari"
         }
+      },
+      "presence_absent": {
+        "name": "In assenza",
+        "state": {
+          "none": "Niente",
+          "saver": "Salvaschermo",
+          "off": "Schermo spento"
+        }
+      },
+      "presence_present": {
+        "name": "Finché c'è qualcuno",
+        "state": {
+          "none": "Niente",
+          "saver": "Salvaschermo",
+          "on": "Dashboard"
+        }
       }
     },
     "sensor": {

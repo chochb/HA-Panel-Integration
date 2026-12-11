@@ -182,6 +182,22 @@
           "sun": "Sun",
           "times": "Times"
         }
+      },
+      "presence_absent": {
+        "name": "When absent",
+        "state": {
+          "none": "Nothing",
+          "saver": "Screensaver",
+          "off": "Screen off"
+        }
+      },
+      "presence_present": {
+        "name": "While someone is present",
+        "state": {
+          "none": "Nothing",
+          "saver": "Screensaver",
+          "on": "Dashboard"
+        }
       }
     },
     "sensor": {

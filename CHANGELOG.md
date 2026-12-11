@@ -2,6 +2,19 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.0rc5 (beta)
+
+- "When present" (absent / while someone is present) can also be shown as entities on the device (eye icon).
+
+## 3.0.0rc3 (beta)
+
+- Settings as optional entities on the device: screensaver (on, content, photo source, timing, brightness, animated
+  weather), presence (on, delay), battery automation (on, limits), voice assistant (on, wake word, sensitivity,
+  sound) and the light/dark source. Tap the eye icon next to a setting to create the entity (category
+  configuration) for automations and dashboards; values stay in sync with the settings page.
+- System › View: "Show help", "Entity switches" and, per display, "Show all" / "Default" for the entities.
+- The "?" help window is gone; its content is in the wiki ("View and entities").
+
 ## 3.0.0rc4 (beta)
 
 - Logbook and "What happened" name the display: when an entity is switched on a display (app 3.0rc1 or later),

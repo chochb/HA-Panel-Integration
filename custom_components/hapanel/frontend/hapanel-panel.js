@@ -1544,11 +1544,11 @@ class HaPanelPanel extends HTMLElement {
         rows: [this._effect(this._fxWake(d)), this._r(d, "wake_on_touch"), this._r(d, "proximity_action"), this._r(d, "notification_action")] },
       { id: "presence", icon: "mdi:account-clock-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Bei Anwesenheit"),
         sum: p.enabled ? [this._t("weg: {0}", PA[p.absent || "none"]), this._t("da: {0}", PA[p.present || "none"])].join(" · ") : this._t("Anwesenheit aus"),
-        rows: [p.enabled ? this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
-          this._pick(p.absent || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => savePr({ absent: x })))
+        rows: [p.enabled ? this._eyed(this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
+          this._pick(p.absent || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => savePr({ absent: x }))), d, "presence_absent")
           : this._el("div", { class: "muted" }, this._t("Anwesenheit unter System einschalten, dann kann der Bildschirm darauf reagieren.")),
-        p.enabled ? this._row(this._t("Solange jemand da ist"), { help: this._t("Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus") },
-          this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => savePr({ present: x }))) : null] },
+        p.enabled ? this._eyed(this._row(this._t("Solange jemand da ist"), { help: this._t("Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus") },
+          this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => savePr({ present: x }))), d, "presence_present") : null] },
       { id: "light", icon: "mdi:brightness-auto", color: "var(--amber-color, #ffc107)", title: this._t("Helligkeit"),
         sum: autoBr === false ? this._t("fest") : autoBr ? this._t("automatisch · {0}–{1} lx", this._numVal(d, "lux_dark") ?? "–", this._numVal(d, "lux_bright") ?? "–") : null,
         rows: [this._effect(this._fxLight(d)), this._r(d, "auto_brightness"),

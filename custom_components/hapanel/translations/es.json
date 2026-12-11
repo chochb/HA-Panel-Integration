@@ -104,6 +104,22 @@
           "sun": "Sol",
           "times": "Horas"
         }
+      },
+      "presence_absent": {
+        "name": "En ausencia",
+        "state": {
+          "none": "Nada",
+          "saver": "Salvapantallas",
+          "off": "Pantalla apagada"
+        }
+      },
+      "presence_present": {
+        "name": "Mientras haya alguien",
+        "state": {
+          "none": "Nada",
+          "saver": "Salvapantallas",
+          "on": "Panel"
+        }
       }
     },
     "sensor": {

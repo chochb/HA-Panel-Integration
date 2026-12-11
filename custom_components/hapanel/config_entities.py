@@ -60,6 +60,8 @@ SPECS: tuple[Spec, ...] = (
     Spec("presence_enabled", "switch", "presence", "enabled", "mdi:account-eye-outline"),
     Spec("presence_delay", "number", "presence", "delay", "mdi:timer-outline", min=0, max=1440, step=1,
          unit=UnitOfTime.MINUTES, scale=60),
+    Spec("presence_absent", "select", "presence", "absent", "mdi:account-off-outline", options=("none", "saver", "off")),
+    Spec("presence_present", "select", "presence", "present", "mdi:account-check-outline", options=("none", "saver", "on")),
     Spec("battery_auto", "switch", "battery", "enabled", "mdi:battery-sync-outline", function="battery"),
     Spec("battery_start", "number", "battery", "start", "mdi:battery-charging-20", min=5, max=95, step=5, unit=PERCENTAGE,
          function="battery"),

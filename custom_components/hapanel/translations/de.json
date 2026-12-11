@@ -182,6 +182,22 @@
           "sun": "Sonnenstand",
           "times": "Uhrzeit"
         }
+      },
+      "presence_absent": {
+        "name": "Bei Abwesenheit",
+        "state": {
+          "none": "Nichts",
+          "saver": "Schoner",
+          "off": "Bildschirm aus"
+        }
+      },
+      "presence_present": {
+        "name": "Solange jemand da ist",
+        "state": {
+          "none": "Nichts",
+          "saver": "Schoner",
+          "on": "Dashboard"
+        }
       }
     },
     "sensor": {

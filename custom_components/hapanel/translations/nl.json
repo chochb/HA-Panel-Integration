@@ -104,6 +104,22 @@
           "sun": "Zon",
           "times": "Tijden"
         }
+      },
+      "presence_absent": {
+        "name": "Bij afwezigheid",
+        "state": {
+          "none": "Niets",
+          "saver": "Schermbeveiliging",
+          "off": "Scherm uit"
+        }
+      },
+      "presence_present": {
+        "name": "Zolang iemand er is",
+        "state": {
+          "none": "Niets",
+          "saver": "Schermbeveiliging",
+          "on": "Dashboard"
+        }
       }
     },
     "sensor": {

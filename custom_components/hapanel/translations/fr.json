@@ -104,6 +104,22 @@
           "sun": "Soleil",
           "times": "Heures"
         }
+      },
+      "presence_absent": {
+        "name": "En cas d'absence",
+        "state": {
+          "none": "Rien",
+          "saver": "Économiseur",
+          "off": "Écran éteint"
+        }
+      },
+      "presence_present": {
+        "name": "Tant que quelqu'un est là",
+        "state": {
+          "none": "Rien",
+          "saver": "Économiseur",
+          "on": "Tableau de bord"
+        }
       }
     },
     "sensor": {

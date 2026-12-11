@@ -104,6 +104,22 @@
           "sun": "Słońca",
           "times": "Godzin"
         }
+      },
+      "presence_absent": {
+        "name": "Przy nieobecności",
+        "state": {
+          "none": "Nic",
+          "saver": "Wygaszacz",
+          "off": "Ekran wyłączony"
+        }
+      },
+      "presence_present": {
+        "name": "Dopóki ktoś jest",
+        "state": {
+          "none": "Nic",
+          "saver": "Wygaszacz",
+          "on": "Pulpit"
+        }
       }
     },
     "sensor": {
