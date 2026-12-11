@@ -914,5 +914,10 @@
   "{0} belegt": "{0} assegnati",
   "Wirkt nur, solange der Schoner läuft.": "Funziona solo mentre il salvaschermo è attivo.",
   "Ausprobieren": "Prova",
-  "Bild, Wetter, Tageszeit": "Immagine, meteo, momento della giornata"
+  "Bild, Wetter, Tageszeit": "Immagine, meteo, momento della giornata",
+  "Hilfen anzeigen": "Mostra aiuto",
+  "Einstellungen im Gerät": "Impostazioni sul dispositivo",
+  "{0} von {1} als Entität": "{0} di {1} come entità",
+  "Alle zeigen": "Mostra tutto",
+  "Standard wiederherstellen": "Ripristina predefiniti"
 }

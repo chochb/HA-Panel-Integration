@@ -30,7 +30,7 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_auto_mode,
+                    ws_config_voice, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban):
         websocket_api.async_register_command(hass, handler)
@@ -644,6 +644,21 @@ async def ws_config_on_device(hass: HomeAssistant, connection: websocket_api.Act
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
     layout.set_shown(hass, hub, msg["device_id"], msg["key"], msg["show"])
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/on_device_all", vol.Required("device_id"): str,
+                                  vol.Required("mode"): vol.In(["all", "default"])})
+@websocket_api.async_response
+async def ws_config_on_device_all(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.0.0rc3: alle Einstellungen im Gerät zeigen bzw. Standard wiederherstellen (Karte System › Ansicht)."""
+    hub = get_hub(hass)
+    await hub.async_load()
+    if msg["device_id"] not in hub.devices:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    layout.set_all(hass, hub, msg["device_id"], msg["mode"])
     connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
 
 

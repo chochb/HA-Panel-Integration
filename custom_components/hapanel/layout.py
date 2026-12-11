@@ -16,6 +16,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
+from . import config_entities
 from .const import DOMAIN
 
 PANEL_ONLY = (
@@ -29,6 +30,8 @@ PANEL_ONLY = (
     "android_settings",  # ab 2.2.3 (#28): Android-Einstellungen auf dem Display öffnen
     "touch_sound",  # ab 2.4.7b9: Tippton (App ab 2.54b10)
     "card_style",  # ab 2.4.0: Kartenstil Standard/M3 (nur mit installierten M3 Cards)
+    # ab 3.0.0rc3: Schoner, Anwesenheit, Akkuautomatik, Sprachassistent, Quelle „Automatisch“ (config_entities.py)
+    *config_entities.KEYS,
 )
 # ab 0.59.0: Steuer-Entitäten, die ohne Abwahl im Gerät stehen (devices[id]["off_device"] = abgewählt)
 DEFAULT_ON = ("screen", "saver")
@@ -112,6 +115,8 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
             domain, ent = "select", select.CardStyleSelect(hub, dev_id)
     elif key == "problems":
         domain, ent = "sensor", sensor.Problems(hub, dev_id)
+    elif key in config_entities.BY_KEY:
+        domain, ent = config_entities.entity(hub, dev_id, key)
     if ent is not None:
         ent.hass = hass
     return domain, ent
@@ -194,5 +199,20 @@ def set_shown(hass: HomeAssistant, hub: Any, dev_id: str, key: str, show: bool) 
         keys = set(dev.get("on_device") or []) - set(DEFAULT_ON)
         keys.add(key) if show else keys.discard(key)
         dev["on_device"] = sorted(keys)
+    hub._save()
+    async_dispatcher_send(hass, SIGNAL_PROVIDERS, dev_id)
+
+
+@callback
+def set_all(hass: HomeAssistant, hub: Any, dev_id: str, mode: str) -> None:
+    """ab 3.0.0rc3: alle Einstellungen auch im Gerät zeigen ("all") oder Auslieferungszustand ("default":
+    nur Display und Schoner als Entität, alles andere nur in der Konfigseite)."""
+    from homeassistant.helpers.dispatcher import async_dispatcher_send  # noqa: PLC0415
+
+    from .const import SIGNAL_PROVIDERS  # noqa: PLC0415
+
+    dev = hub.devices[dev_id]
+    dev["on_device"] = sorted(k for k in PANEL_ONLY if k not in DEFAULT_ON) if mode == "all" else []
+    dev["off_device"] = []
     hub._save()
     async_dispatcher_send(hass, SIGNAL_PROVIDERS, dev_id)

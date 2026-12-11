@@ -21,6 +21,21 @@ De meeste instellingen staan in Home Assistant; het display heeft een eigen inst
 | met twee vingers omhoog vegen het licht moet uitzetten | automatisering op de *Vegen*-gebeurtenis `up_2` (voorbeeld hieronder) |
 | je een geheim gebaar wilt | instellingenpagina › *Gebaren* › opnemen en toewijzen |
 
+<!-- help:view -->
+<a id="view"></a>
+
+## Weergave en entiteiten
+
+De pagina HA Panel stelt elk display apart in: kies bovenaan het display, daaronder het onderdeel (Overzicht, Scherm, Thermostaat, Functies, Systeem). Wijzigingen gelden direct; alleen de thermostaat wordt in één keer opgeslagen. Welke kaarten verschijnen, hangt af van het apparaat.
+
+Systeem › Weergave geldt voor deze browser: „Hulp tonen” toont of verbergt info-symbolen, hulpchips en aanwijzingen. „Entiteitsschakelaars” toont bij elke instelling het symbool „ook op het apparaat”.
+
+Ook op het apparaat: veel instellingen bestaan eerst alleen hier, zonder entiteit. Een tik op het symbool maakt ze aan als entiteit (categorie configuratie) op het apparaat, bijv. voor automatiseringen en dashboards; nog een tik verwijdert ze weer. De waarde is altijd dezelfde, waar je ze ook wijzigt.
+
+„Alles op het apparaat tonen” maakt ze allemaal aan voor dit display. „Standaard herstellen” houdt alleen Scherm en Schermbeveiliging als entiteit; de waarden blijven ongewijzigd.
+
+<!-- /help:view -->
+
 <!-- help:dashboard -->
 <a id="dashboard"></a>
 

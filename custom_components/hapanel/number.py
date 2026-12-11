@@ -10,6 +10,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from homeassistant.exceptions import HomeAssistantError
 
+from . import config_entities
 from .const import DOMAIN, REFLECTANCE_MODELS
 from .devices import DeviceError
 from .entity import HwEntity, async_setup_display_platform
@@ -22,6 +23,7 @@ def _entities(hub, dev_id: str) -> list:
     if (hub.devices.get(dev_id) or {}).get("model") in REFLECTANCE_MODELS:
         ents.append(ProximityThreshold(hub, dev_id))
     ents.append(MotionSensitivity(hub, dev_id))  # ab 2.1.0: only created with a camera (function „camera“)
+    ents += config_entities.entities(hub, dev_id, "number")  # ab 3.0.0rc3: nur per „auch im Gerät“
     return ents
 
 

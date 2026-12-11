@@ -21,6 +21,21 @@ La maggior parte delle impostazioni sta in Home Assistant; il display ha una pro
 | scorrere con due dita in su deve spegnere la luce | automazione sull’evento *Scorrimento* `up_2` (esempio sotto) |
 | vuoi un gesto segreto | pagina impostazioni › *Gesti* › registralo e assegnalo |
 
+<!-- help:view -->
+<a id="view"></a>
+
+## Vista ed entità
+
+La pagina HA Panel configura ogni display separatamente: scegli il display in alto, poi la sezione (Panoramica, Schermo, Termostato, Funzioni, Sistema). Le modifiche valgono subito; solo il termostato si salva tutto insieme. Le schede mostrate dipendono dal dispositivo.
+
+Sistema › Vista vale per questo browser: «Mostra aiuto» mostra o nasconde icone informative, chip di aiuto e suggerimenti. «Interruttori entità» mostra accanto a ogni impostazione l’icona «anche sul dispositivo».
+
+Anche sul dispositivo: molte impostazioni all’inizio esistono solo qui, senza entità. Un tocco sull’icona le crea come entità (categoria configurazione) sul dispositivo, ad es. per automazioni e dashboard; un altro tocco la rimuove. Il valore è sempre lo stesso, ovunque lo cambi.
+
+«Mostra tutto sul dispositivo» le crea tutte per questo display. «Ripristina predefiniti» lascia solo Schermo e Salvaschermo come entità; i valori restano invariati.
+
+<!-- /help:view -->
+
 <!-- help:dashboard -->
 <a id="dashboard"></a>
 

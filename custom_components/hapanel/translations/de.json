@@ -149,6 +149,39 @@
           "standard": "Standard",
           "m3": "M3"
         }
+      },
+      "saver_content": {
+        "name": "Schoner-Inhalt",
+        "state": {
+          "clock": "Uhr und Infos",
+          "photos": "Fotos mit Uhr",
+          "dashboard": "Dashboard-Seite"
+        }
+      },
+      "saver_photo_source": {
+        "name": "Schoner-Fotoquelle",
+        "state": {
+          "weather": "Wetter",
+          "motif": "Motiv",
+          "own": "Eigene Fotos",
+          "entities": "Bildentitäten"
+        }
+      },
+      "voice_wake_word": {
+        "name": "Aktivwort",
+        "state": {
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "auto_mode_source": {
+        "name": "Hell/Dunkel nach",
+        "state": {
+          "sun": "Sonnenstand",
+          "times": "Uhrzeit"
+        }
       }
     },
     "sensor": {
@@ -242,6 +275,24 @@
       },
       "camera_motion": {
         "name": "Kamera-Bewegung"
+      },
+      "saver_enabled": {
+        "name": "Bildschirmschoner aktiv"
+      },
+      "saver_weather_fx": {
+        "name": "Bewegtes Wetter"
+      },
+      "presence_enabled": {
+        "name": "Anwesenheit"
+      },
+      "battery_auto": {
+        "name": "Akkuautomatik"
+      },
+      "voice_assistant": {
+        "name": "Sprachassistent"
+      },
+      "voice_sound": {
+        "name": "Ton beim Aktivwort"
       }
     },
     "light": {
@@ -284,6 +335,27 @@
       },
       "motion_sensitivity": {
         "name": "Bewegungsempfindlichkeit"
+      },
+      "saver_after": {
+        "name": "Zeit bis Schoner"
+      },
+      "saver_dim": {
+        "name": "Schoner-Helligkeit"
+      },
+      "saver_photo_interval": {
+        "name": "Schoner-Fotowechsel"
+      },
+      "presence_delay": {
+        "name": "Anwesenheit Verzögerung"
+      },
+      "battery_start": {
+        "name": "Laden ein bei"
+      },
+      "battery_stop": {
+        "name": "Laden aus bei"
+      },
+      "voice_sensitivity": {
+        "name": "Aktivwort-Empfindlichkeit"
       }
     },
     "update": {

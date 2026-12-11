@@ -914,5 +914,10 @@
   "{0} belegt": "{0} toegewezen",
   "Wirkt nur, solange der Schoner läuft.": "Werkt alleen terwijl de schermbeveiliging loopt.",
   "Ausprobieren": "Uitproberen",
-  "Bild, Wetter, Tageszeit": "Afbeelding, weer, tijd van de dag"
+  "Bild, Wetter, Tageszeit": "Afbeelding, weer, tijd van de dag",
+  "Hilfen anzeigen": "Hulp tonen",
+  "Einstellungen im Gerät": "Instellingen op het apparaat",
+  "{0} von {1} als Entität": "{0} van {1} als entiteit",
+  "Alle zeigen": "Alles tonen",
+  "Standard wiederherstellen": "Standaard herstellen"
 }

@@ -22,7 +22,7 @@ PAGES = {
     "Presence": [("sensors", "Anwesenheit", ["presence"])],
     "Battery-Automation": [("limits", "Akkuautomatik", ["battery"])],
     "Features": [("hardware", "Hardware", []), ("voice", "Sprachassistent", [])],
-    "Display-Settings": [("dashboard", "Dashboard", ["style"]), ("gestures", "Gesten und Tasten", [])],
+    "Display-Settings": [("view", "Ansicht", []), ("dashboard", "Dashboard", ["style"]), ("gestures", "Gesten und Tasten", [])],
     "Stargate-and-Uninstall": [("remote-maintenance", "Fernwartung", [])],
 }
 

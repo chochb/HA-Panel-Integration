@@ -914,5 +914,10 @@
   "{0} belegt": "{0} assigned",
   "Wirkt nur, solange der Schoner läuft.": "Only works while the screensaver is running.",
   "Ausprobieren": "Try it",
-  "Bild, Wetter, Tageszeit": "Image, weather, time of day"
+  "Bild, Wetter, Tageszeit": "Image, weather, time of day",
+  "Hilfen anzeigen": "Show help",
+  "Einstellungen im Gerät": "Settings on the device",
+  "{0} von {1} als Entität": "{0} of {1} as entity",
+  "Alle zeigen": "Show all",
+  "Standard wiederherstellen": "Restore defaults"
 }

@@ -21,6 +21,21 @@ Die meisten Einstellungen liegen in Home Assistant; das Display hat eine eigene 
 | Wischen mit zwei Fingern nach oben das Licht ausschalten soll | Automation auf das *Wischen*-Ereignis `up_2` (Beispiel unten) |
 | du eine geheime Geste willst | Einstellungsseite › *Gesten* › aufnehmen und zuweisen |
 
+<!-- help:view -->
+<a id="view"></a>
+
+## Ansicht und Entitäten
+
+Die Seite HA Panel stellt jedes Display einzeln ein: oben das Display wählen, darunter den Bereich (Übersicht, Bildschirm, Thermostat, Funktionen, System). Änderungen gelten sofort, nur das Thermostat wird gesammelt gespeichert. Welche Karten erscheinen, hängt vom Gerät ab.
+
+System › Ansicht gilt für diesen Browser: „Hilfen anzeigen“ blendet Info-Symbole, Hilfe-Chips und Hinweise ein oder aus. „Entitäts-Schalter“ zeigt an jeder Einstellung das Symbol „auch im Gerät“.
+
+Auch im Gerät: Viele Einstellungen gibt es zunächst nur hier, ohne Entität. Ein Tipp auf das Symbol legt sie als Entität (Kategorie Konfiguration) am Gerät an, z. B. für Automationen und Dashboards; ein zweiter Tipp entfernt sie wieder. Der Wert ist immer derselbe, egal wo du ihn änderst.
+
+„Alle im Gerät zeigen“ legt für dieses Display alle an. „Standard wiederherstellen“ lässt nur Bildschirm und Bildschirmschoner als Entität; die Einstellungswerte bleiben unverändert.
+
+<!-- /help:view -->
+
 <!-- help:dashboard -->
 <a id="dashboard"></a>
 

@@ -2101,3 +2101,66 @@ async def test_reonboard_after_forget(hass: HomeAssistant, hass_ws_client) -> No
     await hass.async_block_till_done()
     light = reg.async_get_entity_id("light", "hapanel", "ro_screen")
     assert light and hass.states.get(light) is not None
+
+
+async def test_config_entities(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.0.0rc3: Schoner, Anwesenheit, Sprache, Automatik-Quelle als optionale Entitäten (Augen-Symbol),
+    Schreiben über die Entität = gleiche Konfiguration wie die Seitenleiste; alle zeigen / Standard."""
+    from homeassistant.helpers import entity_registry as er
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "2.02"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    reg = er.async_get(hass)
+    assert reg.async_get_entity_id("switch", "hapanel", "az_saver_enabled") is None
+
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/config/list"})
+    d = (await ws.receive_json())["result"]["displays"][0]
+    assert d["settings"]["saver_enabled"] == {"domain": "switch", "available": True, "value": False}
+    assert d["settings"]["presence_delay"]["value"] == 5 and d["settings"]["presence_delay"]["unit"] == "min"
+    assert d["settings"]["auto_mode_source"]["options"] == ["sun", "times"]
+    assert "battery_auto" not in d["settings"]  # ohne Akku keine Akkuautomatik
+
+    for i, key in enumerate(("saver_enabled", "saver_dim", "presence_delay", "auto_mode_source", "voice_wake_word"), 2):
+        await ws.send_json({"id": i, "type": "hapanel/config/on_device", "device_id": "az", "key": key, "show": True})
+        assert (await ws.receive_json())["success"]
+    await hass.async_block_till_done()
+    sw = reg.async_get_entity_id("switch", "hapanel", "az_saver_enabled")
+    dim = reg.async_get_entity_id("number", "hapanel", "az_saver_dim")
+    delay = reg.async_get_entity_id("number", "hapanel", "az_presence_delay")
+    src = reg.async_get_entity_id("select", "hapanel", "az_auto_mode_source")
+    word = reg.async_get_entity_id("select", "hapanel", "az_voice_wake_word")
+    assert all((sw, dim, delay, src, word)) and reg.async_get(sw).entity_category == "config"
+    assert hass.states.get(sw).state == "off" and hass.states.get(src).state == "sun"
+
+    await hass.services.async_call("switch", "turn_on", {"entity_id": sw}, blocking=True)
+    await hass.services.async_call("number", "set_value", {"entity_id": dim, "value": 40}, blocking=True)
+    await hass.services.async_call("number", "set_value", {"entity_id": delay, "value": 10}, blocking=True)
+    await hass.services.async_call("select", "select_option", {"entity_id": src, "option": "times"}, blocking=True)
+    await hass.services.async_call("select", "select_option", {"entity_id": word, "option": "alexa"}, blocking=True)
+    await hass.async_block_till_done()
+    await ws.send_json({"id": 10, "type": "hapanel/config/list"})
+    d = (await ws.receive_json())["result"]["displays"][0]
+    assert d["saver"]["enabled"] and d["saver"]["dim"] == 40 and d["presence"]["delay"] == 600
+    assert d["auto_mode"]["source"] == "times" and d["voice"]["wake_word"] == "alexa"
+    # Seitenleiste ändert → Entität folgt
+    await ws.send_json({"id": 11, "type": "hapanel/config/saver", "device_id": "az", "changes": {"dim": 70}})
+    assert (await ws.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert float(hass.states.get(dim).state) == 70 and hass.states.get(sw).state == "on"
+
+    # alle zeigen / Standard wiederherstellen
+    await ws.send_json({"id": 12, "type": "hapanel/config/on_device_all", "device_id": "az", "mode": "all"})
+    res = await ws.receive_json()
+    assert res["success"] and "adb" in res["result"]["on_device"] and "voice_sound" in res["result"]["on_device"]
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "az_adb") and reg.async_get_entity_id("switch", "hapanel", "az_voice_sound")
+    await ws.send_json({"id": 13, "type": "hapanel/config/on_device_all", "device_id": "az", "mode": "default"})
+    res = await ws.receive_json()
+    assert res["success"] and res["result"]["on_device"] == ["screen", "saver"]
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "az_adb") is None and reg.async_get_entity_id("switch", "hapanel", "az_saver_enabled") is None
+    assert reg.async_get_entity_id("switch", "hapanel", "az_saver")  # Schoner-Schalter bleibt (Standard)

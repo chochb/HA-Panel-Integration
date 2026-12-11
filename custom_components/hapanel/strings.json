@@ -149,6 +149,39 @@
           "standard": "Standard",
           "m3": "M3"
         }
+      },
+      "saver_content": {
+        "name": "Screensaver content",
+        "state": {
+          "clock": "Clock and info",
+          "photos": "Photos with clock",
+          "dashboard": "Dashboard page"
+        }
+      },
+      "saver_photo_source": {
+        "name": "Screensaver photo source",
+        "state": {
+          "weather": "Weather",
+          "motif": "Motif",
+          "own": "Own photos",
+          "entities": "Image entities"
+        }
+      },
+      "voice_wake_word": {
+        "name": "Wake word",
+        "state": {
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "auto_mode_source": {
+        "name": "Light/dark by",
+        "state": {
+          "sun": "Sun",
+          "times": "Times"
+        }
       }
     },
     "sensor": {
@@ -242,6 +275,24 @@
       },
       "camera_motion": {
         "name": "Camera motion"
+      },
+      "saver_enabled": {
+        "name": "Screensaver enabled"
+      },
+      "saver_weather_fx": {
+        "name": "Animated weather"
+      },
+      "presence_enabled": {
+        "name": "Presence"
+      },
+      "battery_auto": {
+        "name": "Battery automation"
+      },
+      "voice_assistant": {
+        "name": "Voice assistant"
+      },
+      "voice_sound": {
+        "name": "Wake word sound"
       }
     },
     "light": {
@@ -284,6 +335,27 @@
       },
       "motion_sensitivity": {
         "name": "Motion sensitivity"
+      },
+      "saver_after": {
+        "name": "Time until screensaver"
+      },
+      "saver_dim": {
+        "name": "Screensaver brightness"
+      },
+      "saver_photo_interval": {
+        "name": "Screensaver photo change"
+      },
+      "presence_delay": {
+        "name": "Presence delay"
+      },
+      "battery_start": {
+        "name": "Charge on at"
+      },
+      "battery_stop": {
+        "name": "Charge off at"
+      },
+      "voice_sensitivity": {
+        "name": "Wake word sensitivity"
       }
     },
     "update": {

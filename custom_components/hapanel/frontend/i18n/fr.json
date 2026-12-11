@@ -914,5 +914,10 @@
   "{0} belegt": "{0} attribués",
   "Wirkt nur, solange der Schoner läuft.": "Ne fonctionne que pendant que l’économiseur est actif.",
   "Ausprobieren": "Essayer",
-  "Bild, Wetter, Tageszeit": "Image, météo, moment de la journée"
+  "Bild, Wetter, Tageszeit": "Image, météo, moment de la journée",
+  "Hilfen anzeigen": "Afficher l’aide",
+  "Einstellungen im Gerät": "Réglages sur l’appareil",
+  "{0} von {1} als Entität": "{0} sur {1} comme entité",
+  "Alle zeigen": "Tout afficher",
+  "Standard wiederherstellen": "Rétablir par défaut"
 }

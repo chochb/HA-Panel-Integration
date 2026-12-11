@@ -71,6 +71,39 @@
           "standard": "Standard",
           "m3": "M3"
         }
+      },
+      "saver_content": {
+        "name": "Contenu de l'économiseur",
+        "state": {
+          "clock": "Horloge et infos",
+          "photos": "Photos avec horloge",
+          "dashboard": "Page du tableau de bord"
+        }
+      },
+      "saver_photo_source": {
+        "name": "Source des photos",
+        "state": {
+          "weather": "Météo",
+          "motif": "Motif",
+          "own": "Mes photos",
+          "entities": "Entités image"
+        }
+      },
+      "voice_wake_word": {
+        "name": "Mot d'activation",
+        "state": {
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "auto_mode_source": {
+        "name": "Clair/sombre selon",
+        "state": {
+          "sun": "Soleil",
+          "times": "Heures"
+        }
       }
     },
     "sensor": {
@@ -164,6 +197,24 @@
       },
       "camera_motion": {
         "name": "Mouvement caméra"
+      },
+      "saver_enabled": {
+        "name": "Économiseur d'écran activé"
+      },
+      "saver_weather_fx": {
+        "name": "Météo animée"
+      },
+      "presence_enabled": {
+        "name": "Présence"
+      },
+      "battery_auto": {
+        "name": "Automatisation batterie"
+      },
+      "voice_assistant": {
+        "name": "Assistant vocal"
+      },
+      "voice_sound": {
+        "name": "Son du mot d'activation"
       }
     },
     "light": {
@@ -206,6 +257,27 @@
       },
       "motion_sensitivity": {
         "name": "Sensibilité du mouvement"
+      },
+      "saver_after": {
+        "name": "Délai avant l'économiseur"
+      },
+      "saver_dim": {
+        "name": "Luminosité de l'économiseur"
+      },
+      "saver_photo_interval": {
+        "name": "Changement de photo"
+      },
+      "presence_delay": {
+        "name": "Délai de présence"
+      },
+      "battery_start": {
+        "name": "Charge activée à"
+      },
+      "battery_stop": {
+        "name": "Charge désactivée à"
+      },
+      "voice_sensitivity": {
+        "name": "Sensibilité du mot d'activation"
       }
     },
     "update": {

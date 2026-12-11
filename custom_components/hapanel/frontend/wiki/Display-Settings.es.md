@@ -21,6 +21,21 @@ La mayoría de los ajustes están en Home Assistant; la pantalla tiene su propia
 | deslizar dos dedos hacia arriba debe apagar la luz | automatización sobre el evento *Deslizar* `up_2` (ejemplo abajo) |
 | quieres un gesto secreto | página de ajustes › *Gestos* › grábalo y asígnalo |
 
+<!-- help:view -->
+<a id="view"></a>
+
+## Vista y entidades
+
+La página HA Panel configura cada pantalla por separado: elige la pantalla arriba y debajo la sección (Resumen, Pantalla, Termostato, Funciones, Sistema). Los cambios se aplican al momento; solo el termostato se guarda en conjunto. Las tarjetas que aparecen dependen del dispositivo.
+
+Sistema › Vista se aplica a este navegador: «Mostrar ayuda» muestra u oculta iconos de información, chips de ayuda y avisos. «Interruptores de entidad» muestra junto a cada ajuste el icono «también en el dispositivo».
+
+También en el dispositivo: muchos ajustes existen al principio solo aquí, sin entidad. Un toque en el icono los crea como entidad (categoría configuración) en el dispositivo, p. ej. para automatizaciones y paneles; otro toque la elimina. El valor es siempre el mismo, lo cambies donde lo cambies.
+
+«Mostrar todo en el dispositivo» los crea todos para esta pantalla. «Restablecer predeterminados» deja solo Pantalla y Salvapantallas como entidades; los valores no cambian.
+
+<!-- /help:view -->
+
 <!-- help:dashboard -->
 <a id="dashboard"></a>
 

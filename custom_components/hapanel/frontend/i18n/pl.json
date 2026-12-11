@@ -914,5 +914,10 @@
   "{0} belegt": "przypisane: {0}",
   "Wirkt nur, solange der Schoner läuft.": "Działa tylko, gdy wygaszacz jest aktywny.",
   "Ausprobieren": "Wypróbuj",
-  "Bild, Wetter, Tageszeit": "Obraz, pogoda, pora dnia"
+  "Bild, Wetter, Tageszeit": "Obraz, pogoda, pora dnia",
+  "Hilfen anzeigen": "Pokaż pomoc",
+  "Einstellungen im Gerät": "Ustawienia w urządzeniu",
+  "{0} von {1} als Entität": "{0} z {1} jako encja",
+  "Alle zeigen": "Pokaż wszystko",
+  "Standard wiederherstellen": "Przywróć domyślne"
 }

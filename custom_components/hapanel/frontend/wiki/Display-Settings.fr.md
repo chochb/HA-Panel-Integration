@@ -21,6 +21,21 @@ La plupart des réglages se font dans Home Assistant ; le panneau a sa propre pa
 | un balayage à deux doigts vers le haut doit éteindre la lumière | automatisation sur l’événement *Balayage* `up_2` (exemple ci-dessous) |
 | vous voulez un geste secret | page de réglages › *Gestes* › l’enregistrer et l’attribuer |
 
+<!-- help:view -->
+<a id="view"></a>
+
+## Affichage et entités
+
+La page HA Panel règle chaque écran séparément : choisissez l’écran en haut, puis la section (Aperçu, Écran, Thermostat, Fonctions, Système). Les modifications s’appliquent immédiatement ; seul le thermostat est enregistré en bloc. Les cartes affichées dépendent de l’appareil.
+
+Système › Affichage s’applique à ce navigateur : « Afficher l’aide » affiche ou masque les icônes d’info, les puces d’aide et les indications. « Interrupteurs d’entités » affiche l’icône « aussi sur l’appareil » à côté de chaque réglage.
+
+Aussi sur l’appareil : de nombreux réglages n’existent d’abord que sur cette page, sans entité. Un appui sur l’icône les crée comme entité (catégorie configuration) sur l’appareil, par ex. pour les automatisations et tableaux de bord ; un second appui la supprime. La valeur est toujours la même, où que vous la changiez.
+
+« Tout afficher sur l’appareil » les crée toutes pour cet écran. « Rétablir par défaut » ne garde que Écran et Économiseur d’écran comme entités ; les valeurs des réglages restent inchangées.
+
+<!-- /help:view -->
+
 <!-- help:dashboard -->
 <a id="dashboard"></a>
 

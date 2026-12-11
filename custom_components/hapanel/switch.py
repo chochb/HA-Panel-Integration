@@ -16,6 +16,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from . import config_entities
 from .const import DOMAIN
 from .devices import DeviceError
 from .entity import DisplayEntity, HwEntity, async_setup_display_platform, hw_relays
@@ -29,7 +30,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
                                        + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES]
                                        + ([SaverSwitch(hub, dev_id)] if saver_enabled(hub, dev_id) else [])
                                        + [Relay(hub, dev_id, i) for i in range(hw_relays(hub, dev_id))]
-                                       + [CameraMotion(hub, dev_id)])
+                                       + [CameraMotion(hub, dev_id)]
+                                       + config_entities.entities(hub, dev_id, "switch"))
 
 
 class CameraMotion(HwEntity, SwitchEntity):

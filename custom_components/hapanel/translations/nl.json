@@ -71,6 +71,39 @@
           "standard": "Standaard",
           "m3": "M3"
         }
+      },
+      "saver_content": {
+        "name": "Inhoud schermbeveiliging",
+        "state": {
+          "clock": "Klok en info",
+          "photos": "Foto's met klok",
+          "dashboard": "Dashboardpagina"
+        }
+      },
+      "saver_photo_source": {
+        "name": "Fotobron",
+        "state": {
+          "weather": "Weer",
+          "motif": "Motief",
+          "own": "Eigen foto's",
+          "entities": "Afbeeldingsentiteiten"
+        }
+      },
+      "voice_wake_word": {
+        "name": "Activeringswoord",
+        "state": {
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "auto_mode_source": {
+        "name": "Licht/donker volgens",
+        "state": {
+          "sun": "Zon",
+          "times": "Tijden"
+        }
       }
     },
     "sensor": {
@@ -164,6 +197,24 @@
       },
       "camera_motion": {
         "name": "Camerabeweging"
+      },
+      "saver_enabled": {
+        "name": "Schermbeveiliging aan"
+      },
+      "saver_weather_fx": {
+        "name": "Bewegend weer"
+      },
+      "presence_enabled": {
+        "name": "Aanwezigheid"
+      },
+      "battery_auto": {
+        "name": "Accuautomatisering"
+      },
+      "voice_assistant": {
+        "name": "Spraakassistent"
+      },
+      "voice_sound": {
+        "name": "Geluid bij activeringswoord"
       }
     },
     "light": {
@@ -206,6 +257,27 @@
       },
       "motion_sensitivity": {
         "name": "Bewegingsgevoeligheid"
+      },
+      "saver_after": {
+        "name": "Tijd tot schermbeveiliging"
+      },
+      "saver_dim": {
+        "name": "Helderheid schermbeveiliging"
+      },
+      "saver_photo_interval": {
+        "name": "Fotowissel"
+      },
+      "presence_delay": {
+        "name": "Vertraging aanwezigheid"
+      },
+      "battery_start": {
+        "name": "Laden aan bij"
+      },
+      "battery_stop": {
+        "name": "Laden uit bij"
+      },
+      "voice_sensitivity": {
+        "name": "Gevoeligheid activeringswoord"
       }
     },
     "update": {

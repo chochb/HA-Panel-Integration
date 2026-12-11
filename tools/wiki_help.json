@@ -870,5 +870,70 @@
     "HA Panel pozostaje zainstalowany i czeka. Powrót jest tu możliwy w każdej chwili; adb zostaje w tym celu włączony. Odinstaluj usuwa aplikację całkowicie (Strefa zagrożenia)."
    ]
   }
+ },
+ "Ansicht": {
+  "en": {
+   "title": "View and entities",
+   "paras": [
+    "The HA Panel page configures each display separately: choose the display at the top, then the area (Overview, Screen, Thermostat, Features, System). Changes apply immediately; only the thermostat is saved as a whole. Which cards appear depends on the device.",
+    "System › View applies to this browser: “Show help” shows or hides info icons, help chips and hints. “Entity switches” shows the “also on the device” icon next to each setting.",
+    "Also on the device: many settings exist only on this page at first, without an entity. Tapping the icon creates them as an entity (category configuration) on the device, e.g. for automations and dashboards; tapping again removes it. The value is always the same, wherever you change it.",
+    "“Show all on the device” creates all of them for this display. “Restore defaults” keeps only Screen and Screensaver as entities; the setting values stay unchanged."
+   ]
+  },
+  "de": {
+   "title": "Ansicht und Entitäten",
+   "paras": [
+    "Die Seite HA Panel stellt jedes Display einzeln ein: oben das Display wählen, darunter den Bereich (Übersicht, Bildschirm, Thermostat, Funktionen, System). Änderungen gelten sofort, nur das Thermostat wird gesammelt gespeichert. Welche Karten erscheinen, hängt vom Gerät ab.",
+    "System › Ansicht gilt für diesen Browser: „Hilfen anzeigen“ blendet Info-Symbole, Hilfe-Chips und Hinweise ein oder aus. „Entitäts-Schalter“ zeigt an jeder Einstellung das Symbol „auch im Gerät“.",
+    "Auch im Gerät: Viele Einstellungen gibt es zunächst nur hier, ohne Entität. Ein Tipp auf das Symbol legt sie als Entität (Kategorie Konfiguration) am Gerät an, z. B. für Automationen und Dashboards; ein zweiter Tipp entfernt sie wieder. Der Wert ist immer derselbe, egal wo du ihn änderst.",
+    "„Alle im Gerät zeigen“ legt für dieses Display alle an. „Standard wiederherstellen“ lässt nur Bildschirm und Bildschirmschoner als Entität; die Einstellungswerte bleiben unverändert."
+   ]
+  },
+  "fr": {
+   "title": "Affichage et entités",
+   "paras": [
+    "La page HA Panel règle chaque écran séparément : choisissez l’écran en haut, puis la section (Aperçu, Écran, Thermostat, Fonctions, Système). Les modifications s’appliquent immédiatement ; seul le thermostat est enregistré en bloc. Les cartes affichées dépendent de l’appareil.",
+    "Système › Affichage s’applique à ce navigateur : « Afficher l’aide » affiche ou masque les icônes d’info, les puces d’aide et les indications. « Interrupteurs d’entités » affiche l’icône « aussi sur l’appareil » à côté de chaque réglage.",
+    "Aussi sur l’appareil : de nombreux réglages n’existent d’abord que sur cette page, sans entité. Un appui sur l’icône les crée comme entité (catégorie configuration) sur l’appareil, par ex. pour les automatisations et tableaux de bord ; un second appui la supprime. La valeur est toujours la même, où que vous la changiez.",
+    "« Tout afficher sur l’appareil » les crée toutes pour cet écran. « Rétablir par défaut » ne garde que Écran et Économiseur d’écran comme entités ; les valeurs des réglages restent inchangées."
+   ]
+  },
+  "nl": {
+   "title": "Weergave en entiteiten",
+   "paras": [
+    "De pagina HA Panel stelt elk display apart in: kies bovenaan het display, daaronder het onderdeel (Overzicht, Scherm, Thermostaat, Functies, Systeem). Wijzigingen gelden direct; alleen de thermostaat wordt in één keer opgeslagen. Welke kaarten verschijnen, hangt af van het apparaat.",
+    "Systeem › Weergave geldt voor deze browser: „Hulp tonen” toont of verbergt info-symbolen, hulpchips en aanwijzingen. „Entiteitsschakelaars” toont bij elke instelling het symbool „ook op het apparaat”.",
+    "Ook op het apparaat: veel instellingen bestaan eerst alleen hier, zonder entiteit. Een tik op het symbool maakt ze aan als entiteit (categorie configuratie) op het apparaat, bijv. voor automatiseringen en dashboards; nog een tik verwijdert ze weer. De waarde is altijd dezelfde, waar je ze ook wijzigt.",
+    "„Alles op het apparaat tonen” maakt ze allemaal aan voor dit display. „Standaard herstellen” houdt alleen Scherm en Schermbeveiliging als entiteit; de waarden blijven ongewijzigd."
+   ]
+  },
+  "es": {
+   "title": "Vista y entidades",
+   "paras": [
+    "La página HA Panel configura cada pantalla por separado: elige la pantalla arriba y debajo la sección (Resumen, Pantalla, Termostato, Funciones, Sistema). Los cambios se aplican al momento; solo el termostato se guarda en conjunto. Las tarjetas que aparecen dependen del dispositivo.",
+    "Sistema › Vista se aplica a este navegador: «Mostrar ayuda» muestra u oculta iconos de información, chips de ayuda y avisos. «Interruptores de entidad» muestra junto a cada ajuste el icono «también en el dispositivo».",
+    "También en el dispositivo: muchos ajustes existen al principio solo aquí, sin entidad. Un toque en el icono los crea como entidad (categoría configuración) en el dispositivo, p. ej. para automatizaciones y paneles; otro toque la elimina. El valor es siempre el mismo, lo cambies donde lo cambies.",
+    "«Mostrar todo en el dispositivo» los crea todos para esta pantalla. «Restablecer predeterminados» deja solo Pantalla y Salvapantallas como entidades; los valores no cambian."
+   ]
+  },
+  "it": {
+   "title": "Vista ed entità",
+   "paras": [
+    "La pagina HA Panel configura ogni display separatamente: scegli il display in alto, poi la sezione (Panoramica, Schermo, Termostato, Funzioni, Sistema). Le modifiche valgono subito; solo il termostato si salva tutto insieme. Le schede mostrate dipendono dal dispositivo.",
+    "Sistema › Vista vale per questo browser: «Mostra aiuto» mostra o nasconde icone informative, chip di aiuto e suggerimenti. «Interruttori entità» mostra accanto a ogni impostazione l’icona «anche sul dispositivo».",
+    "Anche sul dispositivo: molte impostazioni all’inizio esistono solo qui, senza entità. Un tocco sull’icona le crea come entità (categoria configurazione) sul dispositivo, ad es. per automazioni e dashboard; un altro tocco la rimuove. Il valore è sempre lo stesso, ovunque lo cambi.",
+    "«Mostra tutto sul dispositivo» le crea tutte per questo display. «Ripristina predefiniti» lascia solo Schermo e Salvaschermo come entità; i valori restano invariati."
+   ]
+  },
+  "pl": {
+   "title": "Widok i encje",
+   "paras": [
+    "Strona HA Panel ustawia każdy wyświetlacz osobno: u góry wybierz wyświetlacz, poniżej sekcję (Przegląd, Ekran, Termostat, Funkcje, System). Zmiany działają od razu; tylko termostat zapisuje się w całości. Widoczne karty zależą od urządzenia.",
+    "System › Widok dotyczy tej przeglądarki: „Pokaż pomoc” pokazuje lub ukrywa ikony informacji, chipy pomocy i wskazówki. „Przełączniki encji” pokazuje przy każdym ustawieniu ikonę „także w urządzeniu”.",
+    "Także w urządzeniu: wiele ustawień istnieje najpierw tylko tutaj, bez encji. Dotknięcie ikony tworzy je jako encję (kategoria konfiguracja) w urządzeniu, np. do automatyzacji i pulpitów; kolejne dotknięcie ją usuwa. Wartość jest zawsze ta sama, niezależnie od miejsca zmiany.",
+    "„Pokaż wszystko w urządzeniu” tworzy wszystkie dla tego wyświetlacza. „Przywróć domyślne” zostawia jako encje tylko Ekran i Wygaszacz; wartości ustawień się nie zmieniają."
+   ]
+  }
  }
 }

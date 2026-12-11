@@ -914,5 +914,10 @@
   "{0} belegt": "{0} asignados",
   "Wirkt nur, solange der Schoner läuft.": "Solo funciona mientras el salvapantallas está activo.",
   "Ausprobieren": "Probar",
-  "Bild, Wetter, Tageszeit": "Imagen, tiempo, hora del día"
+  "Bild, Wetter, Tageszeit": "Imagen, tiempo, hora del día",
+  "Hilfen anzeigen": "Mostrar ayuda",
+  "Einstellungen im Gerät": "Ajustes en el dispositivo",
+  "{0} von {1} als Entität": "{0} de {1} como entidad",
+  "Alle zeigen": "Mostrar todo",
+  "Standard wiederherstellen": "Restablecer predeterminados"
 }

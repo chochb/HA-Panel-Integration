@@ -71,6 +71,39 @@
           "standard": "Estándar",
           "m3": "M3"
         }
+      },
+      "saver_content": {
+        "name": "Contenido del salvapantallas",
+        "state": {
+          "clock": "Reloj e info",
+          "photos": "Fotos con reloj",
+          "dashboard": "Página del panel"
+        }
+      },
+      "saver_photo_source": {
+        "name": "Fuente de fotos",
+        "state": {
+          "weather": "Tiempo",
+          "motif": "Motivo",
+          "own": "Fotos propias",
+          "entities": "Entidades de imagen"
+        }
+      },
+      "voice_wake_word": {
+        "name": "Palabra de activación",
+        "state": {
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "auto_mode_source": {
+        "name": "Claro/oscuro según",
+        "state": {
+          "sun": "Sol",
+          "times": "Horas"
+        }
       }
     },
     "sensor": {
@@ -164,6 +197,24 @@
       },
       "camera_motion": {
         "name": "Movimiento de cámara"
+      },
+      "saver_enabled": {
+        "name": "Salvapantallas activado"
+      },
+      "saver_weather_fx": {
+        "name": "Tiempo animado"
+      },
+      "presence_enabled": {
+        "name": "Presencia"
+      },
+      "battery_auto": {
+        "name": "Automatización de batería"
+      },
+      "voice_assistant": {
+        "name": "Asistente de voz"
+      },
+      "voice_sound": {
+        "name": "Sonido de activación"
       }
     },
     "light": {
@@ -206,6 +257,27 @@
       },
       "motion_sensitivity": {
         "name": "Sensibilidad de movimiento"
+      },
+      "saver_after": {
+        "name": "Tiempo hasta el salvapantallas"
+      },
+      "saver_dim": {
+        "name": "Brillo del salvapantallas"
+      },
+      "saver_photo_interval": {
+        "name": "Cambio de foto"
+      },
+      "presence_delay": {
+        "name": "Retardo de presencia"
+      },
+      "battery_start": {
+        "name": "Cargar desde"
+      },
+      "battery_stop": {
+        "name": "Dejar de cargar en"
+      },
+      "voice_sensitivity": {
+        "name": "Sensibilidad de activación"
       }
     },
     "update": {

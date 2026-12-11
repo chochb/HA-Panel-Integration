@@ -21,6 +21,21 @@ Większość ustawień jest w Home Assistant; wyświetlacz ma własną stronę u
 | przesunięcie dwoma palcami w górę ma gasić światło | automatyzacja na zdarzeniu *Przesunięcie* `up_2` (przykład niżej) |
 | chcesz tajny gest | strona ustawień › *Gesty* › nagraj i przypisz |
 
+<!-- help:view -->
+<a id="view"></a>
+
+## Widok i encje
+
+Strona HA Panel ustawia każdy wyświetlacz osobno: u góry wybierz wyświetlacz, poniżej sekcję (Przegląd, Ekran, Termostat, Funkcje, System). Zmiany działają od razu; tylko termostat zapisuje się w całości. Widoczne karty zależą od urządzenia.
+
+System › Widok dotyczy tej przeglądarki: „Pokaż pomoc” pokazuje lub ukrywa ikony informacji, chipy pomocy i wskazówki. „Przełączniki encji” pokazuje przy każdym ustawieniu ikonę „także w urządzeniu”.
+
+Także w urządzeniu: wiele ustawień istnieje najpierw tylko tutaj, bez encji. Dotknięcie ikony tworzy je jako encję (kategoria konfiguracja) w urządzeniu, np. do automatyzacji i pulpitów; kolejne dotknięcie ją usuwa. Wartość jest zawsze ta sama, niezależnie od miejsca zmiany.
+
+„Pokaż wszystko w urządzeniu” tworzy wszystkie dla tego wyświetlacza. „Przywróć domyślne” zostawia jako encje tylko Ekran i Wygaszacz; wartości ustawień się nie zmieniają.
+
+<!-- /help:view -->
+
 <!-- help:dashboard -->
 <a id="dashboard"></a>
 
