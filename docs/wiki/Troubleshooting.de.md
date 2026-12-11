@@ -44,9 +44,10 @@ Seitenleiste › System: prüfen, ob es auf Stargate steht, dann *Zu HA Panel we
 <details>
 <summary>Ein Shelly-Display dimmt nach wenigen Sekunden oder wird von selbst schwarz</summary>
 
-Shelly Stargate wendet im Hintergrund weiter seine eigenen Display-Einstellungen an. Dimmen und Ausschalten in den
-Stargate-Display-Einstellungen abschalten; *Automatisch ausschalten* und der Schoner von HA Panel übernehmen. HA Panel
-schaltet außerdem bei jeder Verbindung Androids eigenes Bildschirm-Timeout ab.
+Shelly Stargate läuft als geschützte System-App im Hintergrund weiter und wendet seine eigenen Display-Einstellungen an.
+Ab Integration 3.0.1 schaltet HA Panel bei jeder Verbindung Stargates automatische Helligkeit, das automatische Dimmen
+und das Wecken per Radar ab (Shelly-RPC) und stellt sie beim Zurückwechseln zu Stargate wieder her. Außerdem schaltet
+es Androids eigenes Bildschirm-Timeout ab. *Automatisch ausschalten* und der Schoner von HA Panel übernehmen.
 
 </details>
 

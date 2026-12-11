@@ -22,7 +22,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from . import installer, migrate
+from . import installer, migrate, stargate_ui
 from .const import DOMAIN, is_shelly
 from .ha_compat import display_device
 
@@ -184,6 +184,8 @@ async def async_to_stargate(hass: HomeAssistant, dev_id: str) -> None:
     if not is_shelly(dev):
         await _async_to_original(hass, dev_id)
         return
+    # ab 3.0.1b5: Stargate's own display automation back as it was before HA Panel
+    await stargate_ui.async_restore(hass, host, dev)
     async with installer.adb_open(hass, dev_id, host):
         await _shell(hass, host, title, [
             "settings put global adb_enabled 1",
@@ -218,6 +220,10 @@ async def async_to_hapanel(hass: HomeAssistant, dev_id: str) -> None:
         f"am start -n {PANEL_HOME}",
     ])
     dev["app"] = "hapanel"
+    try:
+        await stargate_ui.async_quiet(hass, host, dev)
+    except Exception as err:  # noqa: BLE001 – retried when the app connects
+        _LOGGER.debug("Stargate display settings of %s not changed: %s", title, err)
     hub._save()  # noqa: SLF001
     await _shelly_entry(hass, dev, enable=False)
     if (device := _panel_device(hass, dev_id)) is not None and device.disabled_by:
@@ -229,6 +235,7 @@ async def async_to_hapanel(hass: HomeAssistant, dev_id: str) -> None:
 async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
     hub, dev, host, title = _ctx(hass, dev_id)
     if is_shelly(dev):
+        await stargate_ui.async_restore(hass, host, dev)
         cmds = [
             "settings put global adb_enabled 1",
             f"pm enable {STARGATE}",

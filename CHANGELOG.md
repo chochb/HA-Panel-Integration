@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1b5 (beta)
+
+- Shelly Wall Displays: Shelly Stargate keeps running in the background as a protected system app and kept changing the
+  brightness with its own automation (by lux, dim after 5 s, radar wakes the screen) – the XL showed the dashboard
+  faintly while "off" and flashed. HA Panel now switches these Stargate settings off via Shelly RPC whenever the
+  display connects and restores them when switching back to Stargate or uninstalling. Pairs with app 3.1b4.
+
 ## 3.0.1b4 (beta)
 
 - Proximity sensor (Sonoff NSPanel Pro, #38): attributes `raw`, `range`, `far_level`, `resting_level`, `threshold` show what the panel measures (not recorded). Needs app 3.1b3, which also fixes the state in HA.

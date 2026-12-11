@@ -397,6 +397,8 @@ class DeviceHub:
         # ab 2.4.6b2 (Int#32): Shelly – Android's own sleep must not compete with HA Panel (dimmed/black X1i)
         if is_shelly(entry) and entry.get("app") != "stargate":
             self.hass.async_create_background_task(self.async_android_sleep_off(dev_id), f"hapanel android sleep {dev_id}")
+            # ab 3.0.1b5: Stargate's own brightness automation keeps running in the background – off while HA Panel runs
+            self.hass.async_create_background_task(self.async_stargate_quiet(dev_id), f"hapanel stargate ui {dev_id}")
         # ab 1.3.0 auch für die Tastenbelegung (Werkseinstellung Ein/Aus-Taste)
         # ab 2.4.7b6 (HP-115): push_gestures ergänzt einmalig die Schoner-Geste (2 Finger nach unten); ohne gespeicherte
         # Liste bringt die App (ab 2.54b5) sie selbst mit
@@ -888,7 +890,7 @@ class DeviceHub:
         """ab 2.4.6b2 (Int#32): Android's screen timeout to maximum and "stay awake while charging" back on, so only
         HA Panel (light „Screen“, auto off, screensaver) turns the display off. Only while the screen is on: when the
         app turned it off via the timeout (no goToSleep) it keeps the old values itself and restores them on wake-up.
-        Shelly Stargate's own display settings run in the background and can't be changed from here (README)."""
+        Shelly Stargate's own display automation is switched off separately (async_stargate_quiet, ab 3.0.1b5)."""
         from .installer import ANDROID_SLEEP_CHECK, ANDROID_SLEEP_OFF_CMD, ANDROID_TIMEOUT_MAX  # noqa: PLC0415
 
         await asyncio.sleep(ANDROID_SLEEP_DELAY)  # first state message of the app (screen on/off)
@@ -903,6 +905,20 @@ class DeviceHub:
             _LOGGER.info("Android sleep of %s off (was timeout %s, stay awake %s)", dev_id, *(vals + ["?", "?"])[:2])
         except Exception as err:  # noqa: BLE001 – optional; the app still keeps the screen on while it is in front
             _LOGGER.debug("Android sleep of %s not changed: %s", dev_id, err)
+
+    async def async_stargate_quiet(self, dev_id: str) -> None:
+        """ab 3.0.1b5: Shelly Stargate's display automation off (stargate_ui.py); optional, errors only logged."""
+        from . import stargate_ui  # noqa: PLC0415
+
+        dev = self.devices.get(dev_id) or {}
+        host = (dev.get("network") or {}).get("ip")
+        if not host:
+            return
+        try:
+            if await stargate_ui.async_quiet(self.hass, host, dev):
+                self._save()
+        except Exception as err:  # noqa: BLE001 – Stargate RPC not reachable (e.g. still starting)
+            _LOGGER.debug("Stargate display settings of %s not changed: %s", dev_id, err)
 
     async def async_reboot(self, dev_id: str) -> None:
         """Display neu starten (per adb; schaltet adb über die App bei Bedarf kurz ein)."""

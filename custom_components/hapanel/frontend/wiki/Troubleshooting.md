@@ -44,9 +44,10 @@ Sidebar › System: check whether it is set to Stargate, then *Switch to HA Pane
 <details>
 <summary>A Shelly display dims after a few seconds or turns black on its own</summary>
 
-Shelly Stargate still applies its own display settings in the background. Turn off dimming and screen off in the
-Stargate display settings; HA Panel's *Turn off automatically* and the screensaver take over. HA Panel also switches
-off Android's own screen timeout whenever the display connects.
+Shelly Stargate is a protected system app that keeps running in the background and applies its own display settings.
+From integration 3.0.1 HA Panel switches off Stargate's automatic brightness, auto-dim and radar wake-up whenever the
+display connects (Shelly RPC) and restores them when you switch back to Stargate. It also switches off Android's own
+screen timeout. HA Panel's *Turn off automatically* and the screensaver take over.
 
 </details>
 
