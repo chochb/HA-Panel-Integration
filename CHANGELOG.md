@@ -2,6 +2,12 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.0.1b1 (beta)
+
+- Grafit Cards 0.1.2: the new camera card (`custom:grafit-cameras`, with `cameras: true` in the Grafit strategy) and the
+  low-battery list behind "N batteries low" are prepared for the app (from app 3.1b1)
+  ([HA-Panel#45](https://github.com/chochb/HA-Panel/issues/45)).
+
 ## 3.0.0
 
 Major release: everything since 2.4.6. Needs app 3.0 for the features marked *(app 3.0)*.

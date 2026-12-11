@@ -135,9 +135,14 @@
     var re = /data-a="key" data-p="([^"]+)"/g, m;
     while ((m = re.exec(html))) if (!taps[m[1]]) taps[m[1]] = grafitTap(el, m[1]);
     out.taps = taps;
+    // Grafit 0.1.2: "N batteries low" opens the battery sheet; the app draws it from the sheet model of the card code
+    if (html.indexOf('data-a="batteries"') >= 0 && typeof batterySheet === 'function') {
+      try { var bs = batterySheet(ctx); out.batteries = { title: bs.title, cap: bs.cap, html: bs.html }; } catch (e) {}
+    }
     return out;
   }
-  ['grafit-room', 'grafit-card', 'grafit-glance', 'grafit-media', 'grafit-key'].forEach(function (t) { HANDLERS[t] = grafit; });
+  // grafit-cameras (Grafit 0.1.2): the camera images of the Security and room views
+  ['grafit-room', 'grafit-card', 'grafit-glance', 'grafit-media', 'grafit-key', 'grafit-cameras'].forEach(function (t) { HANDLERS[t] = grafit; });
 
   function maintenance() {
     var out = [];
