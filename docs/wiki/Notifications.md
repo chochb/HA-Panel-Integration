@@ -18,10 +18,25 @@ Send messages, progress bars, countdowns and cards to a display, like to the Hom
        notification_icon: mdi:doorbell
    ```
 3. For a **live activity** add `live_update: true` and `progress` (or a countdown); send again with the same `tag` to update it.
-4. No YAML? Create a script from the blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** (Settings › Blueprints).
+4. No YAML? Create a script from the blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** ([Blueprint](Notifications.md#blueprint)).
 
 > [!TIP]
 > Automations written for `notify.mobile_app_*` work with few or no changes.
+
+<a id="blueprint"></a>
+## Blueprint: notifications without YAML
+
+The integration installs the script blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** by itself. You find it under *Settings › Automations & scenes › Blueprints*.
+
+1. Open the blueprints: [Open in Home Assistant](https://my.home-assistant.io/redirect/blueprints/)
+2. Pick the blueprint and choose **Create script**.
+3. Select displays or areas, then fill in title, text, icon and colour. Optional: a live activity (progress from a % sensor or a countdown to a timestamp), an entity or a card as pop-up.
+4. Save and run the script. Run it again to update the notification; run it with *Beenden* switched on to remove it.
+
+Use the script in automations like any other action. Text fields accept templates, e.g. `{{ states('sensor.washer_remaining') }}`.
+
+> [!TIP]
+> Blueprint missing (e.g. deleted)? Restart Home Assistant, or [import it here](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
 ## Typical setups
 

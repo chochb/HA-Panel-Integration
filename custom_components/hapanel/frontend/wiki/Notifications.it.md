@@ -18,10 +18,25 @@ Invia messaggi, barre di avanzamento, conti alla rovescia e schede a un display,
        notification_icon: mdi:doorbell
    ```
 3. Per un'**attività live** aggiungi `live_update: true` e `progress` (o un conto alla rovescia); reinvia con lo stesso `tag` per aggiornarla.
-4. Niente YAML? Crea uno script dal blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** (Impostazioni › Blueprint).
+4. Niente YAML? Crea uno script dal blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** ([Blueprint](Notifications.md#blueprint)).
 
 > [!TIP]
 > Le automazioni scritte per `notify.mobile_app_*` funzionano con poche o nessuna modifica.
+
+<a id="blueprint"></a>
+## Blueprint: notifiche senza YAML
+
+L’integrazione installa da sola il blueprint di script **HA Panel – Mitteilung, Live-Aktivität oder Karte**. Si trova in *Impostazioni › Automazioni e scene › Blueprint*.
+
+1. Apri i blueprint: [Apri in Home Assistant](https://my.home-assistant.io/redirect/blueprints/)
+2. Scegli il blueprint e tocca **Crea script**.
+3. Seleziona display o aree, poi titolo, testo, icona e colore. Facoltativo: attività live (avanzamento da un sensore in % o conto alla rovescia verso un orario), un’entità o una scheda come pop-up.
+4. Salva ed esegui lo script. Eseguirlo di nuovo aggiorna la notifica; con *Beenden* attivo scompare.
+
+Usa lo script nelle automazioni come qualsiasi altra azione. I campi di testo accettano modelli, ad es. `{{ states('sensor.lavatrice_residuo') }}`.
+
+> [!TIP]
+> Blueprint mancante (ad es. eliminato)? Riavvia Home Assistant o [importalo qui](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
 ## Casi tipici
 

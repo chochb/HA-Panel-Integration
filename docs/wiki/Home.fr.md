@@ -11,6 +11,7 @@ HA Panel affiche vos tableaux de bord Home Assistant **en natif** sur des écran
 | régler quand l’écran est allumé, en veille ou éteint | [Contrôle de l’écran](Screen.md) |
 | afficher une horloge, des photos ou la météo au repos | [Écran de veille](Screensaver.md) |
 | envoyer des notifications et activités en direct | [Notifications](Notifications.md) |
+| créer des notifications sans YAML | [Notifications › Blueprint](Notifications.md#blueprint) |
 | n’afficher certaines choses que si quelqu’un est là | [Présence](Presence.md) |
 | changer le zoom, la barre de titre, la vue d’accueil ou les balayages | [Réglages du panneau](Display-Settings.md) |
 | utiliser Vue d’ensemble, Pièces, simon42 ou Grafit | [Tableaux de bord automatiques](Automatic-Dashboards.md) |
