@@ -31,6 +31,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
     await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [PanelUpdate(hub, dev_id)])
 
 
+def _info_name(info: Any) -> str | None:
+    """Gerätename aus DeviceInfo: ab HA 2026.12 Dataclass (get() veraltet), davor TypedDict."""
+    if not info:
+        return None
+    return info.get("name") if isinstance(info, dict) else getattr(info, "name", None)
+
+
 class PanelUpdate(DisplayEntity, UpdateEntity):
     """App HA Panel auf diesem Display: installiert (meldet die App) gegen bereitgestellt (hapanel.json)."""
 
@@ -111,7 +118,7 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
 
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
         # eigener adb-Zugang über die IP aus der Anmeldung (ab 0.31.0)
-        names: dict[str, Any] = {"host": (self.dev.get("network") or {}).get("ip"), "title": self.device_info.get("name") if self.device_info else None}
+        names: dict[str, Any] = {"host": (self.dev.get("network") or {}).get("ip"), "title": _info_name(self.device_info)}
         apk_name, info_name = dist.channel_names(dist.pick(self._stable, self._beta, self.channel)[1])
         names.update(apk_name=apk_name, info_name=info_name)
         if version and version != self.latest_version:
