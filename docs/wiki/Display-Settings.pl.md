@@ -107,6 +107,8 @@ główny, gdy puszczenie zmieni widok.
 | *Gest* | Twoje nagrane gesty, po nazwie |
 | *Przycisk n*, *Przycisk zasilania*, *Wejście n naciśnięcie* | `short`, `double`, `triple`, `long` |
 
+> **Które przesunięcia są zgłaszane?** Przesunięcie jednym palcem rozpoczęte na środku ekranu *nie* jest zgłaszane – to zwykłe przewijanie i obsługa suwaków. Zgłaszane są przesunięcia jednym palcem **rozpoczęte przy krawędzi ekranu** oraz przesunięcia **2 lub 3 palcami** w dowolnym miejscu i kierunku. Panele, których ekran dotykowy wykrywa tylko jeden palec (np. Sonoff NSPanel Pro), mają więc tylko przesunięcia od krawędzi.
+
 Twoje gesty mogą też uruchamiać funkcje systemowe: restart aplikacji, otwarcie ustawień, widok startowy, ponowne połączenie.
 Domyślnie: **stuknij 5 razy i przesuń w dół = restart aplikacji**.
 
