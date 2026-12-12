@@ -120,6 +120,35 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         ir.async_delete_issue(hass, DOMAIN, f"adb_unauthorized_{host}")
         return {"host": host, "state": state}
 
+    async def _set_mode(call: ServiceCall) -> None:
+        """Modus je Display umschalten (ab 3.1.0); optional für eine Dauer bzw. bis zu einem Zeitpunkt."""
+        from homeassistant.helpers import device_registry as dr
+
+        from . import modes
+
+        reg = dr.async_get(hass)
+        devs = [reg.async_get(d) for d in cv.ensure_list(call.data.get("device_id"))]
+        for area in cv.ensure_list(call.data.get("area_id")):
+            devs += dr.async_entries_for_area(reg, area)
+        ids = {i[1] for dev in devs if dev for i in dev.identifiers if i[0] == DOMAIN}
+        if not ids:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="notify_no_display")
+        await get_hub(hass).async_load()
+        manager = modes.get_manager(hass)
+        mode_id = manager.by_name(call.data["mode"])
+        if mode_id is None:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="mode_unknown",
+                                         translation_placeholders={"mode": call.data["mode"]})
+        until = manager.until_from(call.data.get("duration"), call.data.get("until"))
+        for dev_id in sorted(ids):
+            await manager.async_activate(dev_id, mode_id, "automation", until)
+
+    hass.services.async_register(
+        DOMAIN, "set_mode", _set_mode,
+        schema=vol.Schema({vol.Required("mode"): cv.string, vol.Optional("duration"): cv.positive_time_period,
+                           vol.Optional("until"): cv.datetime}, extra=vol.ALLOW_EXTRA),
+    )
+
     hass.services.async_register(DOMAIN, "adb_pair", _adb_pair, schema=vol.Schema({vol.Required("device_id"): cv.string}),
                                  supports_response=SupportsResponse.OPTIONAL)
 
@@ -157,6 +186,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     from . import debuglog
 
     entry.async_on_unload(debuglog.async_setup(hass, get_hub(hass)))
+    # ab 3.1.0: Modi – alte Auswahl Hell/Dunkel umbenennen (vor den Plattformen), Zeitpläne/Dauer nach dem Start
+    from homeassistant.helpers.start import async_at_started
+
+    from . import modes
+
+    await modes.async_migrate_theme_entity(hass)
+    manager = modes.get_manager(hass)
+    entry.async_on_unload(async_at_started(hass, lambda _h: manager.start()))
+    entry.async_on_unload(manager.stop)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     checker = get_checker(hass)
     checker.async_start()

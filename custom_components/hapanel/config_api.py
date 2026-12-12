@@ -33,7 +33,8 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
-                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban):
+                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban, ws_modes_get, ws_modes_save, ws_modes_delete,
+                    ws_modes_override, ws_modes_activate):
         websocket_api.async_register_command(hass, handler)
     if getattr(hass, "http", None) is not None:
         from .pixabay import PixabayImageView
@@ -823,3 +824,106 @@ async def ws_device_photo_ban(hass: HomeAssistant, connection: websocket_api.Act
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
     connection.send_result(msg["id"], {"banned": await pixabay.async_ban(hass, msg["url"])})
+
+
+# --- Modi (ab 3.1.0, modes.py) ------------------------------------------------------------------------------------
+
+
+def _modes_result(hass: HomeAssistant, device_id: str | None) -> dict[str, Any]:
+    from . import modes  # noqa: PLC0415
+
+    hub = get_hub(hass)
+    m = modes.get_manager(hass)
+    out: dict[str, Any] = {
+        "standard": m.name(modes.STANDARD),
+        "modes": m.modes,
+        "states": {dev_id: m.state(dev_id) for dev_id in hub.devices},
+    }
+    if device_id and device_id in hub.devices:
+        out["catalog"] = m.catalog(device_id)
+    return out
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/modes/get", vol.Optional("device_id"): str})
+@websocket_api.async_response
+async def ws_modes_get(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    await get_hub(hass).async_load()
+    connection.send_result(msg["id"], _modes_result(hass, msg.get("device_id")))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/modes/save", vol.Optional("device_id"): str,
+                                  vol.Optional("mode_id"): str, vol.Optional("name"): str, vol.Optional("icon"): str,
+                                  vol.Optional("color"): str, vol.Optional("schedule"): vol.Any(None, str),
+                                  vol.Optional("schedule_displays"): [str]})
+@websocket_api.async_response
+async def ws_modes_save(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    from . import modes  # noqa: PLC0415
+
+    await get_hub(hass).async_load()
+    data = {k: msg[k] for k in ("name", "icon", "color", "schedule", "schedule_displays") if k in msg}
+    if msg.get("mode_id"):
+        data["id"] = msg["mode_id"]
+    try:
+        await modes.get_manager(hass).async_save_mode(data)
+    except ValueError as err:
+        connection.send_error(msg["id"], "invalid", str(err))
+        return
+    connection.send_result(msg["id"], _modes_result(hass, msg.get("device_id")))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/modes/delete", vol.Required("mode_id"): str,
+                                  vol.Optional("device_id"): str})
+@websocket_api.async_response
+async def ws_modes_delete(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    from . import modes  # noqa: PLC0415
+
+    await get_hub(hass).async_load()
+    await modes.get_manager(hass).async_delete_mode(msg["mode_id"])
+    connection.send_result(msg["id"], _modes_result(hass, msg.get("device_id")))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/modes/override", vol.Required("mode_id"): str,
+                                  vol.Required("key"): str, vol.Optional("value"): vol.Any(None, bool, int, float, str),
+                                  vol.Optional("only_device"): str, vol.Optional("device_id"): str})
+@websocket_api.async_response
+async def ws_modes_override(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Abweichung eines Modus setzen (mode_id „standard“ = Standardwert des Displays device_id)."""
+    from . import modes  # noqa: PLC0415
+
+    await get_hub(hass).async_load()
+    m = modes.get_manager(hass)
+    try:
+        if msg["mode_id"] == modes.STANDARD:
+            if not msg.get("device_id"):
+                raise ValueError("device_id required")
+            await m.async_set_standard(msg["device_id"], msg["key"], msg.get("value"))
+        else:
+            await m.async_set_override(msg["mode_id"], msg["key"], msg.get("value"), msg.get("only_device"))
+    except (ValueError, LookupError, DeviceError) as err:
+        connection.send_error(msg["id"], "invalid", str(err) or type(err).__name__)
+        return
+    connection.send_result(msg["id"], _modes_result(hass, msg.get("device_id")))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/modes/activate", vol.Required("device_id"): str,
+                                  vol.Required("mode_id"): str, vol.Optional("minutes"): vol.Coerce(int)})
+@websocket_api.async_response
+async def ws_modes_activate(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    from datetime import timedelta  # noqa: PLC0415
+
+    from . import modes  # noqa: PLC0415
+
+    await get_hub(hass).async_load()
+    m = modes.get_manager(hass)
+    until = m.until_from(timedelta(minutes=msg["minutes"]), None) if msg.get("minutes") else None
+    try:
+        await m.async_activate(msg["device_id"], msg["mode_id"], "manual", until)
+    except (ValueError, LookupError) as err:
+        connection.send_error(msg["id"], "invalid", str(err))
+        return
+    connection.send_result(msg["id"], _modes_result(hass, msg["device_id"]))

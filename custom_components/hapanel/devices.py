@@ -94,6 +94,9 @@ class DeviceHub:
         # ab 0.53.6 (HP-088): Einstellungen deinstallierter Displays (gespeichert), Schlüssel MAC bzw. IP; beim erneuten
         # Einrichten desselben Displays werden sie übernommen (switchover.async_uninstall, async_connected)
         self.archive: dict[str, dict[str, Any]] = {}
+        # ab 3.1.0: Modi (modes.py) – Definitionen für alle Displays (gespeichert; None = Vorgaben beim ersten Zugriff)
+        self.modes: list[dict[str, Any]] | None = None
+        self.mode_manager: Any = None
         # Einmal-Einrichtungen aus hapanel.install (nur im Speicher): Hash des Schlüssels -> {login, target, at}
         self.setups: dict[str, dict[str, Any]] = {}
         self.setup_targets: dict[str, str] = {}
@@ -109,6 +112,7 @@ class DeviceHub:
         self.keys = data.get("keys", {})
         self.logins = data.get("logins", {})
         self.archive = data.get("archive", {})
+        self.modes = data.get("modes")
         # Aufräumen: Schlüssel/Zugänge ohne bekanntes Display (z. B. falsche Kennung aus hapanel.install 0.18.0)
         from . import login
 
@@ -134,11 +138,12 @@ class DeviceHub:
                 self.archive[k] = saved
 
     async def async_save_now(self) -> None:
-        await self._store.async_save({"devices": self.devices, "keys": self.keys, "logins": self.logins, "archive": self.archive})
+        await self._store.async_save({"devices": self.devices, "keys": self.keys, "logins": self.logins, "archive": self.archive,
+                                     "modes": self.modes})
 
     def _save(self) -> None:
         self._store.async_delay_save(lambda: {"devices": self.devices, "keys": self.keys, "logins": self.logins,
-                                              "archive": self.archive}, 5)
+                                              "archive": self.archive, "modes": self.modes}, 5)
 
     def set_login(self, dev_id: str, token_id: str) -> None:
         self.logins[dev_id] = token_id

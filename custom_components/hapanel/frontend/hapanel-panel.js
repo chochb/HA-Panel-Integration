@@ -59,7 +59,7 @@ const ROWS = {
   touch_sound: ["Tippton", "Kurzer Klick beim Tippen auf Tasten und Karten. Ersetzt die Haptik (Vibration) von Karten, da Displays keinen Vibrationsmotor haben."],
   home_on_wake: ["Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite"],
   theme: ["Theme"],
-  theme_mode: ["Modus", "Hell, Dunkel oder Automatisch (nach Sonnenstand oder Uhrzeit). Nur bei Themes mit Hell- und Dunkel-Variante."],
+  theme_mode: ["Hell/Dunkel", "Hell, Dunkel oder Automatisch (nach Sonnenstand oder Uhrzeit). Nur bei Themes mit Hell- und Dunkel-Variante."],
   card_style: ["Kartenstil", "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards."],
   header: ["Titelleiste"],
   zoom: ["Zoom", "Vergrößerung der Anzeige"],
@@ -114,6 +114,17 @@ const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
 const CHANNEL_LABEL = { stable: "Stabil", beta: "Beta" };
 const PROX_LABEL = { none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const STYLE_LABEL = { standard: "Standard", m3: "M3" };
+// ab 3.1.0: Modi – modusfähige Einstellungen (Schlüssel wie modes.CATALOG) und ihre Gruppen
+const MODE_GROUPS = { screen: "Bildschirm", saver: "Bildschirmschoner", notify: "Mitteilungen", sound: "Ton und Sprache", look: "Aussehen",
+  dashboard: "Dashboard", presence: "Anwesenheit" };
+const MODE_KEYS = { brightness: "Helligkeit", auto_brightness: "Automatische Helligkeit", auto_off: "Automatisch ausschalten", screen_saver_delay: "Zeit bis Aus",
+  wake_on_touch: "Berührung", proximity_action: "Annäherung", home_on_wake: "Startseite", saver_enabled: "Bildschirmschoner", saver_content: "Schoner-Inhalt",
+  saver_after: "Schoner nach", saver_dim: "Schoner-Helligkeit", saver_photo_interval: "Bildwechsel", saver_weather_fx: "Wetter-Effekte",
+  notification_action: "Mitteilung", notify_mute: "Mitteilungen stumm", live_badges: "Live-Badges", live_saver: "Live-Badges im Schoner",
+  touch_sound: "Tippton", voice_assistant: "Sprachassistent", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort",
+  theme_mode: "Hell/Dunkel", theme: "Theme", header: "Titelleiste", dashboard: "Dashboard", presence_absent: "Bei Abwesenheit", presence_present: "Bei Anwesenheit" };
+const MODE_OPT = { clock: "Uhr", photos: "Fotos", dashboard: "Dashboard", off: "Aus", none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
+const MODE_COLORS = ["#7e57c2", "#5e35b1", "#1e88e5", "#00897b", "#43a047", "#fb8c00", "#e53935", "#757575"];
 const PRESET_COLOR = { comfort: "var(--state-climate-heat-color, #ff8100)", eco: "var(--state-climate-auto-color, #008000)", sleep: "var(--state-climate-cool-color, #2b9af9)" };
 
 const css = `
@@ -453,6 +464,8 @@ const css = `
   .row.locked { cursor: not-allowed; }
   .row.locked > label { color: var(--secondary-text-color); }
   .row.locked > :not(label):not(.eye) { opacity: .45; pointer-events: none; }
+  .row.mode-ov > label .lt { color: var(--primary-color); }
+  .row.mode-ov > label .lt::before { content: "●"; font-size: 9px; margin-right: 6px; vertical-align: middle; }
   .tooltip { position: fixed; z-index: 20; display: none; max-width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 8px 12px;
              border-radius: 8px; font-size: 13px; line-height: 18px; pointer-events: none;
              background: var(--ha-tooltip-background-color, var(--primary-text-color, #212121)); color: var(--ha-tooltip-text-color, var(--primary-background-color, #fff));
@@ -506,7 +519,7 @@ class HaPanelPanel extends HTMLElement {
         DAYS: pairs(DAYS), PRESETS: pairs(PRESETS), TEMPS: pairs(TEMPS), AREAS: pairs(AREAS),
         DIAGNOSE: pairs(DIAGNOSE), AUTO_SOURCES: pairs(AUTO_SOURCES),
         FEATURE_NAMES: object(FEATURE_NAMES), AREA_HELP: object(AREA_HELP), LABEL: object(LABEL),
-        MODE_LABEL: object(MODE_LABEL), CHANNEL_LABEL: object(CHANNEL_LABEL), PROX_LABEL: object(PROX_LABEL), STYLE_LABEL: object(STYLE_LABEL),
+        MODE_LABEL: object(MODE_LABEL), MODE_GROUPS: object(MODE_GROUPS), MODE_KEYS: object(MODE_KEYS), MODE_OPT: object(MODE_OPT), CHANNEL_LABEL: object(CHANNEL_LABEL), PROX_LABEL: object(PROX_LABEL), STYLE_LABEL: object(STYLE_LABEL),
         ROWS: Object.fromEntries(Object.entries(ROWS).map(([key, values]) => [key, values.map(text)])),
         HELP_CARDS: new Set([...HELP_CARDS].map(text)),
         CARD_MENU: Object.fromEntries(Object.entries(CARD_MENU).map(([title, card]) => [text(title), card])),
@@ -1906,7 +1919,101 @@ class HaPanelPanel extends HTMLElement {
       ...this._labels.DIAGNOSE.slice(1).map(([k, l]) => this._valRow(l, this._txt(d, k))),
       this._r(d, "problems"), this._autoFindings(d), this._r(d, "reset_ignored")]);
     const [remote, danger] = this._system(d);
-    return [[upd, this._presence(d), diag, this._selfcheckBox(d), this._traceBox(d)], [this._languageBox(), this._viewBox(d), remote, danger]];
+    return [[this._modesCard(d), upd, this._presence(d), diag, this._selfcheckBox(d), this._traceBox(d)], [this._languageBox(), this._viewBox(d), remote, danger]];
+  }
+
+  // --- ab 3.1.0: Modi (modes.py) – Verwaltung, Abweichungen je Modus, Umschalten je Display ---
+  async _modesWS(msg) {
+    try {
+      this._modeData = { ...(await this._hass.callWS(msg)), dev: msg.device_id || this._modeData?.dev };
+      this._modeErr = "";
+    } catch (e) { this._modeErr = this._t("Fehler: {0}", e.message || e); }
+    this._render();
+  }
+
+  _modeVal(key, v) {
+    if (v == null || v === "") return "–";
+    if (typeof v === "boolean") return v ? this._t("an") : this._t("aus");
+    if (key === "brightness" || key === "saver_dim") return `${v} %`;
+    if (key === "theme_mode") return this._labels.MODE_LABEL[v] || v;
+    if (key === "theme") return this._optionLabel(key, v);
+    return this._labels.MODE_OPT[v] || String(v);
+  }
+
+  _modeCtl(it, value, set) {
+    if (it.domain === "switch" || it.domain === "light") return this._toggle(!!value, set);
+    if (it.domain === "number") return this._num(value, { min: it.min, max: it.max, step: it.step, unit: it.unit }, set);
+    if (it.domain === "select") return this._pick(value ?? "", (it.options || []).map((o) => [o, this._modeVal(it.key, o)]), set);
+    return this._el("span", { class: "val" }, this._modeVal(it.key, value));
+  }
+
+  _modesCard(d) {
+    const md = this._modeData;
+    if (!md || md.dev !== d.id) {
+      if (this._modeLoading !== d.id) { this._modeLoading = d.id; this._modesWS({ type: "hapanel/modes/get", device_id: d.id }).then(() => { this._modeLoading = null; }); }
+      return this._card(this._t("Modi"), null, this._el("div", { class: "sec" }, "…"));
+    }
+    const ws = (msg) => this._modesWS({ device_id: d.id, ...msg });
+    const st = md.states?.[d.id] || { id: "standard" };
+    const card = this._card(this._t("Modi"), { help: this._t("Ein Modus ändert nur die Einstellungen, die von Standard abweichen. Zurück zu Standard stellt alles wieder her.") });
+    const c = card.content;
+    const opts = [["standard", md.standard], ...md.modes.map((m) => [m.id, m.name])];
+    const src = { manual: this._t("manuell"), schedule: this._t("Zeitplan"), automation: this._t("Automation"), display: this._t("am Display") }[st.source];
+    const until = st.until ? new Date(st.until).toLocaleTimeString(this._hass.locale?.language, { hour: "2-digit", minute: "2-digit" }) : null;
+    c.append(this._row(this._t("Modus dieses Displays"), { status: [src, until ? this._t("bis {0}", until) : null].filter(Boolean).join(" · ") || null },
+      this._select(st.id, opts, (v) => ws({ type: "hapanel/modes/activate", mode_id: v }))));
+    if (st.id !== "standard") {
+      c.append(this._el("div", { class: "trybar" }, this._el("div", { class: "lbl" }, this._t("Für eine Zeit")), this._el("div", { class: "btns" },
+        [[60, this._t("1 Std.")], [180, this._t("3 Std.")], [480, this._t("8 Std.")]].map(([min, l]) => this._el("button", { class: "t",
+          onclick: () => ws({ type: "hapanel/modes/activate", mode_id: st.id, minutes: min }) }, l)))));
+    }
+    const cat = md.catalog || [];
+    const others = (this._data?.displays || []).map((x) => [x.id, this._dname(x)]);
+    const groups = md.modes.map((m) => ({ id: m.id, icon: m.icon || "mdi:tune-variant", color: m.color, title: m.name,
+      sum: [m.id === st.id ? this._t("aktiv") : null, this._t("{0} Abweichungen", Object.keys(m.overrides || {}).length + Object.keys(m.per_display?.[d.id] || {}).length)].filter(Boolean).join(" · "),
+      help: false, rows: () => this._modeRows(d, m, cat, others, ws) }));
+    c.append(this._tiles("system-modes", groups));
+    c.append(this._row(this._t("Neuer Modus"), null, this._text("", { placeholder: this._t("z. B. Party, Urlaub, Kinder"), add: true },
+      (name) => name && ws({ type: "hapanel/modes/save", name }))));
+    if (this._modeErr) c.append(this._el("div", { class: "err" }, this._modeErr));
+    return card;
+  }
+
+  _modeRows(d, m, cat, others, ws) {
+    const scopeKey = `mode-scope:${m.id}`;
+    const only = this._modeScope?.[scopeKey] === "display";
+    const own = only ? (m.per_display?.[d.id] || {}) : (m.overrides || {});
+    const eff = { ...(m.overrides || {}), ...(m.per_display?.[d.id] || {}) };
+    const rows = [
+      this._row(this._t("Name"), null, this._text(m.name, {}, (name) => name && ws({ type: "hapanel/modes/save", mode_id: m.id, name }))),
+      this._row(this._t("Symbol"), null, this._text(m.icon || "", { placeholder: "mdi:power-sleep" }, (icon) => icon && ws({ type: "hapanel/modes/save", mode_id: m.id, icon }))),
+      this._row(this._t("Farbe"), null, this._select(m.color, MODE_COLORS.map((x) => [x, x]), (color) => ws({ type: "hapanel/modes/save", mode_id: m.id, color }))),
+      this._row(this._t("Zeitplan"), { help: this._t("Zeitplan-Helfer (schedule): an = Modus an, aus = zurück zu Standard") },
+        this._entityBtn(m.schedule || "", { domains: ["schedule"], label: this._t("Zeitplan wählen"), clear: true }, (x) => ws({ type: "hapanel/modes/save", mode_id: m.id, schedule: x || null }))),
+      m.schedule ? this._sub(this._row(this._t("Zeitplan gilt für"), null, this._multi(`mode-disp:${m.id}`, m.schedule_displays || [], others,
+        (ids) => ws({ type: "hapanel/modes/save", mode_id: m.id, schedule_displays: ids })))) : null,
+      this._row(this._t("Abweichungen für"), null, this._seg(only ? "display" : "all", [["all", this._t("alle Displays")], ["display", this._t("nur dieses Display")]],
+        (v) => { this._modeScope = { ...(this._modeScope || {}), [scopeKey]: v }; this._render(); }, true)),
+    ];
+    let last = null;
+    for (const it of cat) {
+      if (it.group !== last) { last = it.group; rows.push(this._el("div", { class: "lbl", style: "margin-top:10px;font-weight:500" }, this._labels.MODE_GROUPS[it.group] || it.group)); }
+      const has = Object.prototype.hasOwnProperty.call(own, it.key);
+      const label = this._labels.MODE_KEYS[it.key] || it.key;
+      const set = (v) => ws({ type: "hapanel/modes/override", mode_id: m.id, key: it.key, value: v, ...(only ? { only_device: d.id } : {}) });
+      const status = has ? null : Object.prototype.hasOwnProperty.call(eff, it.key) ? this._t("vom Modus: {0}", this._modeVal(it.key, eff[it.key]))
+        : this._t("wie Standard: {0}", this._modeVal(it.key, it.standard));
+      const ctl = has ? this._modeCtl(it, own[it.key], set) : null;
+      const btn = this._el("button", { class: "t", title: has ? this._t("Wie Standard") : this._t("Abweichung festlegen"),
+        onclick: () => set(has ? null : (it.standard ?? (it.domain === "switch" ? false : it.options?.[0] ?? it.min ?? 0))) }, has ? "↺" : "＋");
+      const row = this._row(label, status ? { status } : null, ctl, btn);
+      if (has) row.classList.add("mode-ov");
+      rows.push(row);
+    }
+    rows.push(this._el("div", { class: "trybar" }, this._el("div", { class: "btns" }, this._el("button", { class: "t danger",
+      onclick: () => { if (this._modeDel === m.id) { this._modeDel = null; ws({ type: "hapanel/modes/delete", mode_id: m.id }); } else { this._modeDel = m.id; this._render(); } } },
+      this._modeDel === m.id ? this._t("Wirklich löschen?") : this._t("Modus löschen")))));
+    return rows;
   }
 
   _entRow(d, key, label, help) {

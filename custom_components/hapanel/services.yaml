@@ -59,3 +59,29 @@ notify:
       example: '{"tag": "tuer", "entity_id": "camera.haustuer", "card": {"type": "picture-entity", "entity": "camera.haustuer"}, "popup": true}'
       selector:
         object:
+set_mode:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: hapanel
+          multiple: true
+    area_id:
+      required: false
+      selector:
+        area:
+          multiple: true
+    mode:
+      required: true
+      example: Schlafen
+      selector:
+        text:
+    duration:
+      required: false
+      selector:
+        duration:
+    until:
+      required: false
+      selector:
+        datetime:

@@ -3,6 +3,21 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1b9 (beta)
+
+- **Modes** (new): sets of settings per display, like Focus on iOS. Presets *Do not disturb*, *Focus* and *Sleep*, plus
+  your own modes. A mode stores only what differs from *Standard*; switching back restores everything.
+  - Modes can change: screen (brightness, auto-off, touch/proximity wake, start page), screensaver (on/off, content,
+    timing, dimming, weather effects), notifications (action, mute, live badges), touch sound and voice assistant,
+    light/dark, theme, title bar, dashboard and presence actions. Keys and gestures follow later.
+  - Switch per display: new select **Mode** (`select.<display>_modus` / `_mode`), action `hapanel.set_mode` (displays
+    or areas, optional duration or end time), a schedule helper per mode, or the sidebar.
+  - Sidebar › System › **Modes**: active mode, temporary mode (1/3/8 h), create, rename, delete, schedule and the
+    deviations of each mode, for all displays or this display only.
+  - Changes made by entities or automations to a setting the active mode overrides last until the next mode change.
+- The former **Mode** select (light/dark/automatic) is now called **Light/Dark**; existing entities `…_modus` / `…_mode`
+  are renamed to `…_hell_dunkel` / `…_light_dark` and a repair lists automations and scripts that still use them.
+
 ## 3.0.1b8 (beta)
 
 - Verbose logging for bug reports: *Enable debug logging* on the HA Panel integration now also switches all displays

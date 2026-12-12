@@ -94,7 +94,7 @@
         "name": "Dashboard"
       },
       "theme_mode": {
-        "name": "Modus",
+        "name": "Hell/Dunkel",
         "state": {
           "auto": "Automatisch",
           "light": "Hell",
@@ -198,6 +198,9 @@
           "saver": "Schoner",
           "on": "Dashboard"
         }
+      },
+      "op_mode": {
+        "name": "Modus"
       }
     },
     "sensor": {
@@ -639,6 +642,10 @@
     "stargate_active": {
       "title": "{display} läuft mit Shelly Stargate",
       "description": "{display} wurde auf die Shelly-App Stargate umgeschaltet; HA Panel ist auf dem Display deaktiviert, das Gerät in HA ebenfalls. Zurück: Seitenleiste HA Panel › App › Zu HA Panel wechseln.\n\nDiese Automationen, Skripte und Helfer nutzen HA-Panel-Entitäten ohne Shelly-Gegenstück und funktionieren bis zum Zurückschalten nicht:\n{users}"
+    },
+    "theme_mode_renamed": {
+      "title": "Auswahl Hell/Dunkel umbenannt",
+      "description": "„Modus“ heißt in HA Panel jetzt der neue Modus (Standard, Nicht stören, Fokus, Schlafen). Die bisherige Auswahl Hell/Dunkel/Automatisch wurde umbenannt: {entities}. Bitte diese Automationen und Skripte anpassen: {references}"
     }
   },
   "exceptions": {
@@ -722,6 +729,9 @@
     },
     "notify_no_display": {
       "message": "Kein HA-Panel-Display ausgewählt"
+    },
+    "mode_unknown": {
+      "message": "Unbekannter Modus: {mode}"
     }
   },
   "services": {
@@ -784,6 +794,32 @@
         "data": {
           "name": "Daten",
           "description": "Wie Companion App: tag, color, notification_icon, importance, live_update, progress, entity_id … dazu card (Karte oder Liste), card_size (normal/wide/fullscreen), popup (Karte sofort zeigen)."
+        }
+      }
+    },
+    "set_mode": {
+      "name": "Modus setzen",
+      "description": "Schaltet den Modus eines oder mehrerer Displays um, optional für eine Dauer oder bis zu einem Zeitpunkt (danach zurück zum Zeitplan bzw. Standard).",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA-Panel-Displays."
+        },
+        "area_id": {
+          "name": "Bereiche",
+          "description": "Alle Displays in diesen Bereichen."
+        },
+        "mode": {
+          "name": "Modus",
+          "description": "Name des Modus, z. B. Schlafen oder Standard."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange der Modus gilt."
+        },
+        "until": {
+          "name": "Bis",
+          "description": "Zeitpunkt, bis zu dem der Modus gilt."
         }
       }
     }

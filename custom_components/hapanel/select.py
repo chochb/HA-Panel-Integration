@@ -22,7 +22,7 @@ from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, Scr
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ProximitySelect(hub, dev_id), NotificationSelect(hub, dev_id),
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), OpModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ProximitySelect(hub, dev_id), NotificationSelect(hub, dev_id),
                                                                                          VoicePipelineSelect(hub, dev_id), UpdateChannelSelect(hub, dev_id),
                                                                                          CardStyleSelect(hub, dev_id)]
                                        + config_entities.entities(hub, dev_id, "select"))
@@ -188,6 +188,54 @@ class ModeSelect(DisplayEntity, SelectEntity):
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
             ) from err
+
+
+class OpModeSelect(DisplayEntity, SelectEntity):
+    """Modus des Displays (ab 3.1.0, modes.py): Standard, Nicht stören, Fokus, Schlafen und eigene Modi.
+
+    Optionen sind die Namen der Modi; Attribute zeigen Quelle (manuell, Zeitplan, Automation, Display), seit und bis.
+    """
+
+    _attr_icon = "mdi:tune-variant"
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "op_mode")
+
+    @property
+    def options(self) -> list[str]:
+        from .modes import get_manager
+
+        return get_manager(self.hass).options()
+
+    @property
+    def current_option(self) -> str | None:
+        from .modes import get_manager
+
+        m = get_manager(self.hass)
+        return m.name(m.active(self.dev_id))
+
+    @property
+    def icon(self) -> str | None:
+        from .modes import get_manager
+
+        return get_manager(self.hass).state(self.dev_id)["icon"]
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        from .modes import get_manager
+
+        st = get_manager(self.hass).state(self.dev_id)
+        return {"modus_id": st["id"], "quelle": st["source"], "seit": st["since"], "bis": st["until"]}
+
+    async def async_select_option(self, option: str) -> None:
+        from .modes import get_manager
+
+        m = get_manager(self.hass)
+        mode_id = m.by_name(option)
+        if mode_id is None:
+            raise HomeAssistantError(f"Unbekannter Modus {option}")
+        source = "manual" if self._context and self._context.user_id else "automation"
+        await m.async_activate(self.dev_id, mode_id, source)
 
 
 class ZoomSelect(ScreenEntity, SelectEntity):

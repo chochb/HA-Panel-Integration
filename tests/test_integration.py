@@ -305,7 +305,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
     res = await device.receive_json()
-    assert res["success"] and {k: v for k, v in res["result"].items() if k != "bt_proxy"} == {"night": False, "screen": {}, "header": True, "theme": ""}
+    assert res["success"] and {k: v for k, v in res["result"].items() if k not in ("bt_proxy", "op_mode")} == {"night": False, "screen": {}, "header": True, "theme": ""}
     await hass.async_block_till_done()
     assert not [e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode")]
 
@@ -319,7 +319,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     # neue Anmeldung bekommt den gespeicherten Wert
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
-    assert {k: v for k, v in (await device2.receive_json())["result"].items() if k != "bt_proxy"} == {"night": True, "screen": {}, "header": True, "theme": ""}
+    assert {k: v for k, v in (await device2.receive_json())["result"].items() if k not in ("bt_proxy", "op_mode")} == {"night": True, "screen": {}, "header": True, "theme": ""}
 
 
 async def test_reset_ignored(hass: HomeAssistant, hass_ws_client) -> None:
@@ -2207,3 +2207,135 @@ async def test_on_device_all_only_this_display(hass: HomeAssistant, hass_ws_clie
     await ws.send_json({"id": 4, "type": "hapanel/config/list"})
     ds = {d["id"]: d for d in (await ws.receive_json())["result"]["displays"]}
     assert ds["bz"]["on_device"] == ["adb", "screen", "saver"] and ds["az"]["on_device"] == ["screen", "saver"]
+
+
+# --- Modi (ab 3.1.0): Vorgaben, Umschalten je Display, Rückkehr zu Standard, Dauer, Zeitplan, Migration Hell/Dunkel ---
+
+
+async def _connect_mode(hass, hass_ws_client, dev_id="az"):
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": dev_id, "app_version": "3.1"})
+    res = await device.receive_json()
+    assert res["success"]
+    await hass.async_block_till_done()
+    return device, res["result"]
+
+
+async def test_modes_activate_and_restore(hass: HomeAssistant, hass_ws_client) -> None:
+    from custom_components.hapanel.devices import get_hub
+    from custom_components.hapanel.modes import STANDARD, get_manager
+    from custom_components.hapanel.notifications import get_notifier
+
+    from homeassistant.helpers import entity_registry as er
+
+    hass.config.language = "de"
+    await _setup(hass)
+    _device, result = await _connect_mode(hass, hass_ws_client)
+    assert result["op_mode"]["id"] == STANDARD
+    assert [m["name"] for m in result["op_mode"]["modes"]] == ["Standard", "Nicht stören", "Fokus", "Schlafen"]
+
+    reg = er.async_get(hass)
+    ent = reg.async_get_entity_id("select", "hapanel", "az_op_mode")
+    assert ent and hass.states.get(ent).state == "Standard"
+    assert hass.states.get(ent).attributes["options"] == ["Standard", "Nicht stören", "Fokus", "Schlafen"]
+
+    hub = get_hub(hass)
+    m = get_manager(hass)
+    assert m.read("az", "notify_mute") is False
+    before_saver = m.read("az", "saver_content")
+
+    await hass.services.async_call("select", "select_option", {"entity_id": ent, "option": "Schlafen"}, blocking=True)
+    await hass.async_block_till_done()
+    assert hass.states.get(ent).state == "Schlafen"
+    assert hass.states.get(ent).attributes["quelle"] == "automation"
+    assert hub.devices["az"]["mode"] == "dark"  # Hell/Dunkel
+    assert get_notifier(hass).is_muted("az")
+    assert m.read("az", "saver_content") == "clock"
+    assert "theme_mode" in hub.devices["az"]["op_mode"]["base"]
+
+    # Abweichung im laufenden Modus ändern bzw. entfernen wirkt sofort
+    await m.async_set_override("sleep", "notify_mute", None)
+    assert not get_notifier(hass).is_muted("az")
+    await m.async_set_override("sleep", "notify_mute", True)
+    assert get_notifier(hass).is_muted("az")
+
+    # Wechsel zu Fokus: Schlafen-Werte, die Fokus nicht hat, zurück
+    await m.async_activate("az", "focus")
+    assert hub.devices["az"]["mode"] in (None, "auto")
+    assert not get_notifier(hass).is_muted("az")
+    assert get_notifier(hass).badge_settings("az")["enabled"] is False
+
+    await m.async_activate("az", STANDARD)
+    assert get_notifier(hass).badge_settings("az")["enabled"] is True
+    assert m.read("az", "saver_content") == before_saver
+    assert hub.devices["az"]["op_mode"]["base"] == {}
+
+
+async def test_modes_service_duration_and_ws(hass: HomeAssistant, hass_ws_client) -> None:
+    from datetime import timedelta
+
+    from homeassistant.util import dt as dt_util
+    from pytest_homeassistant_custom_component.common import async_fire_time_changed
+
+    from custom_components.hapanel.ha_compat import display_device
+    from custom_components.hapanel.modes import get_manager
+
+    hass.config.language = "en"
+    await _setup(hass)
+    await _connect_mode(hass, hass_ws_client)
+    device = display_device(hass, "az")
+    await hass.services.async_call("hapanel", "set_mode", {"device_id": [device.id], "mode": "sleep", "duration": {"minutes": 30}}, blocking=True)
+    m = get_manager(hass)
+    assert m.active("az") == "sleep" and m.state("az")["until"]
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(minutes=31))
+    await hass.async_block_till_done()
+    assert m.active("az") == "standard"
+
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/modes/save", "name": "Party", "device_id": "az"})
+    res = (await ws.receive_json())["result"]
+    party = next(x for x in res["modes"] if x["name"] == "Party")
+    assert any(i["key"] == "notify_mute" for i in res["catalog"])
+    await ws.send_json({"id": 2, "type": "hapanel/modes/override", "mode_id": party["id"], "key": "touch_sound", "value": True, "device_id": "az"})
+    assert (await ws.receive_json())["success"]
+    await ws.send_json({"id": 3, "type": "hapanel/modes/activate", "mode_id": party["id"], "device_id": "az"})
+    res = (await ws.receive_json())["result"]
+    assert res["states"]["az"]["id"] == party["id"] and res["states"]["az"]["overridden"] == ["touch_sound"]
+    await ws.send_json({"id": 4, "type": "hapanel/modes/save", "name": "party"})
+    assert not (await ws.receive_json())["success"]  # Name doppelt
+    await ws.send_json({"id": 5, "type": "hapanel/modes/delete", "mode_id": party["id"], "device_id": "az"})
+    res = (await ws.receive_json())["result"]
+    assert res["states"]["az"]["id"] == "standard" and all(x["name"] != "Party" for x in res["modes"])
+
+
+async def test_modes_schedule(hass: HomeAssistant, hass_ws_client) -> None:
+    from custom_components.hapanel.modes import get_manager
+
+    await _setup(hass)
+    await _connect_mode(hass, hass_ws_client)
+    m = get_manager(hass)
+    hass.states.async_set("schedule.night", "off")
+    await m.async_save_mode({"id": "sleep", "schedule": "schedule.night", "schedule_displays": ["az"]})
+    hass.states.async_set("schedule.night", "on")
+    await hass.async_block_till_done()
+    assert m.active("az") == "sleep" and m.state("az")["source"] == "schedule"
+    hass.states.async_set("schedule.night", "off")
+    await hass.async_block_till_done()
+    assert m.active("az") == "standard"
+
+
+async def test_theme_mode_entity_renamed(hass: HomeAssistant, hass_ws_client) -> None:
+    """Alte Auswahl Hell/Dunkel …_modus wird zu …_hell_dunkel, damit die neue Auswahl Modus …_modus heißen kann."""
+    from homeassistant.helpers import entity_registry as er
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    reg = er.async_get(hass)
+    old = MockConfigEntry(domain="other")
+    old.add_to_hass(hass)
+    reg.async_get_or_create("select", "hapanel", "az_theme_mode", suggested_object_id="wohnzimmer_display_modus")
+    await _setup(hass)
+    assert reg.async_get("select.wohnzimmer_display_hell_dunkel") is not None
+    assert reg.async_get("select.wohnzimmer_display_modus") is None
+    from homeassistant.helpers import issue_registry as ir
+
+    assert ir.async_get(hass).async_get_issue("hapanel", "theme_mode_renamed") is not None
