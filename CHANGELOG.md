@@ -3,6 +3,10 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1b10 (beta)
+
+- Modes: after a temporary mode runs out, the source is now *timer* (was *schedule*). App 3.1b10: "until HH:MM" in the settings, *Light/Dark* label.
+
 ## 3.0.1b9 (beta)
 
 - **Modes** (new): sets of settings per display, like Focus on iOS. Presets *Do not disturb*, *Focus* and *Sleep*, plus

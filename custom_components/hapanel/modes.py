@@ -27,7 +27,7 @@ from .const import DOMAIN, SIGNAL_DEVICE_UPDATE
 _LOGGER = logging.getLogger(__name__)
 
 STANDARD = "standard"
-SOURCES = ("manual", "schedule", "automation", "display")
+SOURCES = ("manual", "schedule", "automation", "display", "timer")
 SIGNAL_MODES = f"{DOMAIN}_modes"
 
 # (Gruppe, Einstellung) – Reihenfolge = Anzeige in der Seitenleiste. Gruppen: screen, saver, notify, sound, look,
@@ -250,7 +250,7 @@ class ModeManager:
         @callback
         def _run(_now: datetime) -> None:
             self._timers.pop(dev_id, None)
-            self.hass.async_create_task(self.async_activate(dev_id, self._fallback(dev_id), "schedule"))
+            self.hass.async_create_task(self.async_activate(dev_id, self._fallback(dev_id), "timer"))
 
         return _run
 
@@ -275,7 +275,7 @@ class ModeManager:
                 continue
             at = dt_util.parse_datetime(until)
             if at is None or at <= now:
-                self.hass.async_create_task(self.async_activate(dev_id, self._fallback(dev_id), "schedule"))
+                self.hass.async_create_task(self.async_activate(dev_id, self._fallback(dev_id), "timer"))
             else:
                 self._timers[dev_id] = async_track_point_in_utc_time(self.hass, self._expired(dev_id), at)
 
