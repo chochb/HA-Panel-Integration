@@ -101,6 +101,7 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "battery_state": hub.battery_auto.status(dev_id) if getattr(hub, "battery_auto", None) else {},
         "wake_words": assist_satellite.WAKE_WORDS,
         "voice_tones": list(assist_satellite.TONES),
+        "voice_colors": assist_satellite.COLORS,
         # ab 0.51.0 (HP-091): Entitäten des Displays für die Bereiche Anzeige, Bildschirm, Wartung, Diagnose
         "entities": layout.entities(hass, dev_id),
         # ab 0.51.1: Einstellungen nur der Seitenleiste (ohne Entität) mit Wert und Rahmen
@@ -473,7 +474,7 @@ async def ws_config_voice(hass: HomeAssistant, connection: websocket_api.ActiveC
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/voice_preview", vol.Required("device_id"): str,
                                   vol.Required("tone"): vol.In(assist_satellite.TONES),
-                                  vol.Optional("volume", default=70): vol.All(int, vol.Range(min=0, max=100))})
+                                  vol.Optional("volume", default=100): vol.All(int, vol.Range(min=0, max=100))})
 @callback
 def ws_config_voice_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """ab 3.0.2b1 (HA-Panel#48): Ton beim Aktivwort auf dem Display vorhören (App ab 3.2b1)."""

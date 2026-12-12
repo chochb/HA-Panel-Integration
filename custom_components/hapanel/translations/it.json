@@ -133,6 +133,28 @@
           "robot": "Robot",
           "click": "Clic"
         }
+      },
+      "voice_visual": {
+        "name": "Indicazione visiva dell'assistente",
+        "state": {
+          "off": "Spento",
+          "edge": "Bordo luminoso",
+          "bubble": "Bolla",
+          "both": "Bordo luminoso e bolla"
+        }
+      },
+      "voice_color": {
+        "name": "Colore della parola di attivazione",
+        "state": {
+          "blue": "Blu",
+          "violet": "Viola",
+          "green": "Verde",
+          "orange": "Arancione",
+          "red": "Rosso",
+          "cyan": "Turchese",
+          "pink": "Rosa",
+          "white": "Bianco"
+        }
       }
     },
     "sensor": {

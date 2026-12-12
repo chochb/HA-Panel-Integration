@@ -995,5 +995,19 @@
   "Zwei-Ton-Gong": "Carillon deux notes",
   "Computer": "Ordinateur",
   "Roboter": "Robot",
-  "Klick": "Clic"
+  "Klick": "Clic",
+  "Optischer Hinweis": "Indication visuelle",
+  "Leuchtrand: Bildschirmrand leuchtet beim Zuhören, Lichtbogen beim Verarbeiten, kurz grün bei der Antwort. Blase: Symbol unten mit erkanntem Satz und Antwort.": "Bord lumineux : le bord de l'écran s'illumine pendant l'écoute, un arc lumineux tourne pendant le traitement, brièvement vert pour la réponse. Bulle : icône en bas avec la phrase reconnue et la réponse.",
+  "Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde": "Couleur pendant l'écoute, pour voir quel mot d'activation a été reconnu",
+  "Leuchtrand": "Bord lumineux",
+  "Blase": "Bulle",
+  "Beides": "Les deux",
+  "Blau": "Bleu",
+  "Violett": "Violet",
+  "Grün": "Vert",
+  "Orange": "Orange",
+  "Rot": "Rouge",
+  "Türkis": "Turquoise",
+  "Pink": "Rose",
+  "Weiß": "Blanc"
 }

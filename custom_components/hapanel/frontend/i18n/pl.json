@@ -995,5 +995,19 @@
   "Zwei-Ton-Gong": "Dzwonek dwutonowy",
   "Computer": "Komputer",
   "Roboter": "Robot",
-  "Klick": "Klik"
+  "Klick": "Klik",
+  "Optischer Hinweis": "Wskazanie wizualne",
+  "Leuchtrand: Bildschirmrand leuchtet beim Zuhören, Lichtbogen beim Verarbeiten, kurz grün bei der Antwort. Blase: Symbol unten mit erkanntem Satz und Antwort.": "Świecąca krawędź: krawędź ekranu świeci podczas słuchania, łuk światła krąży podczas przetwarzania, krótko zielona przy odpowiedzi. Bąbel: ikona na dole z rozpoznanym zdaniem i odpowiedzią.",
+  "Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde": "Kolor podczas słuchania, by było widać, które słowo aktywujące rozpoznano",
+  "Leuchtrand": "Świecąca krawędź",
+  "Blase": "Bąbel",
+  "Beides": "Oba",
+  "Blau": "Niebieski",
+  "Violett": "Fioletowy",
+  "Grün": "Zielony",
+  "Orange": "Pomarańczowy",
+  "Rot": "Czerwony",
+  "Türkis": "Turkusowy",
+  "Pink": "Różowy",
+  "Weiß": "Biały"
 }

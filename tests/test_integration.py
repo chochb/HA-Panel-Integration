@@ -1609,7 +1609,7 @@ async def test_voice_tone_and_preview(hass: HomeAssistant, hass_ws_client) -> No
     await hass.async_block_till_done()
     ws = await hass_ws_client(hass)
     await ws.send_json({"id": 1, "type": "hapanel/config/voice", "device_id": "az",
-                        "changes": {"enabled": True, "tone": "robot", "tone_volume": 45}})
+                        "changes": {"enabled": True, "tone": "robot", "tone_volume": 45, "visual": "edge", "color": "green"}})
     res = await ws.receive_json()
     assert res["success"], res
     assert res["result"]["voice"]["tone"] == "robot" and res["result"]["voice"]["tone_volume"] == 45
@@ -1617,7 +1617,8 @@ async def test_voice_tone_and_preview(hass: HomeAssistant, hass_ws_client) -> No
     msg = await device.receive_json()
     while msg.get("event", {}).get("type") != "voice_config":
         msg = await device.receive_json()
-    assert msg["event"]["config"]["tone"] == "robot"
+    assert msg["event"]["config"]["tone"] == "robot" and msg["event"]["config"]["visual"] == "edge"
+    assert msg["event"]["config"]["color"] == "#43c463" and res["result"]["voice"]["color"] == "green"
     await ws.send_json({"id": 2, "type": "hapanel/config/voice_preview", "device_id": "az", "tone": "chime", "volume": 30})
     assert (await ws.receive_json())["success"]
     msg = await device.receive_json()

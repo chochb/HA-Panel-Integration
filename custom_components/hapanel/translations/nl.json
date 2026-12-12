@@ -133,6 +133,28 @@
           "robot": "Robot",
           "click": "Klik"
         }
+      },
+      "voice_visual": {
+        "name": "Visuele aanwijzing spraakassistent",
+        "state": {
+          "off": "Uit",
+          "edge": "Lichtrand",
+          "bubble": "Bel",
+          "both": "Lichtrand en bel"
+        }
+      },
+      "voice_color": {
+        "name": "Kleur activeringswoord",
+        "state": {
+          "blue": "Blauw",
+          "violet": "Violet",
+          "green": "Groen",
+          "orange": "Oranje",
+          "red": "Rood",
+          "cyan": "Turquoise",
+          "pink": "Roze",
+          "white": "Wit"
+        }
       }
     },
     "sensor": {

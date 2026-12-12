@@ -828,6 +828,11 @@ class DeviceHub:
             cfg["tone"] = changes["tone"]
         if "tone_volume" in changes:
             cfg["tone_volume"] = max(0, min(100, int(changes["tone_volume"])))
+        # ab 3.0.2b2: optischer Hinweis und Farbe
+        if changes.get("visual") in assist_satellite.VISUALS:
+            cfg["visual"] = changes["visual"]
+        if changes.get("color") in assist_satellite.COLORS:
+            cfg["color"] = changes["color"]
         dev["voice"] = cfg
         self._save()
         if cfg["enabled"] != old_enabled:

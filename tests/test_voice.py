@@ -27,7 +27,15 @@ def test_voice_feature_switched_off():
 def test_tone_defaults_and_bounds():
     """ab 3.0.2b1 (HA-Panel#48): Ton und Lautstärke beim Aktivwort."""
     cfg = assist_satellite.config({})
-    assert cfg["tone"] == "blip" and cfg["tone_volume"] == 70
+    assert cfg["tone"] == "blip" and cfg["tone_volume"] == 100
     cfg = assist_satellite.config({"voice": {"tone": "fanfare", "tone_volume": 180}})
     assert cfg["tone"] == "blip" and cfg["tone_volume"] == 100
     assert assist_satellite.payload({"voice": {"tone": "chime", "tone_volume": 40}})["config"]["tone"] == "chime"
+
+
+def test_visual_and_color():
+    """ab 3.0.2b2 (HA-Panel#48): optischer Hinweis und Farbe; die App bekommt Hex."""
+    cfg = assist_satellite.config({"voice": {"visual": "laser", "color": "gold"}})
+    assert cfg["visual"] == "off" and cfg["color"] == "blue"
+    pl = assist_satellite.payload({"voice": {"visual": "both", "color": "violet"}})["config"]
+    assert pl["visual"] == "both" and pl["color"] == "#a46bff"

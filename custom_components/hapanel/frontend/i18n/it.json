@@ -995,5 +995,19 @@
   "Zwei-Ton-Gong": "Carillon a due note",
   "Computer": "Computer",
   "Roboter": "Robot",
-  "Klick": "Clic"
+  "Klick": "Clic",
+  "Optischer Hinweis": "Indicazione visiva",
+  "Leuchtrand: Bildschirmrand leuchtet beim Zuhören, Lichtbogen beim Verarbeiten, kurz grün bei der Antwort. Blase: Symbol unten mit erkanntem Satz und Antwort.": "Bordo luminoso: il bordo dello schermo si illumina durante l'ascolto, un arco di luce gira durante l'elaborazione, verde per un attimo con la risposta. Bolla: icona in basso con la frase riconosciuta e la risposta.",
+  "Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde": "Colore durante l'ascolto, per vedere quale parola di attivazione è stata riconosciuta",
+  "Leuchtrand": "Bordo luminoso",
+  "Blase": "Bolla",
+  "Beides": "Entrambi",
+  "Blau": "Blu",
+  "Violett": "Viola",
+  "Grün": "Verde",
+  "Orange": "Arancione",
+  "Rot": "Rosso",
+  "Türkis": "Turchese",
+  "Pink": "Rosa",
+  "Weiß": "Bianco"
 }

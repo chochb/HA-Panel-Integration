@@ -75,6 +75,10 @@ SPECS: tuple[Spec, ...] = (
     # ab 3.0.2b1 (HA-Panel#48): welcher Ton und wie laut
     Spec("voice_tone", "select", "voice", "tone", "mdi:music-note-outline", options=("blip", "chime", "computer", "robot", "click")),
     Spec("voice_tone_volume", "number", "voice", "tone_volume", "mdi:volume-medium", min=0, max=100, step=5, unit=PERCENTAGE),
+    # ab 3.0.2b2: optischer Hinweis (Leuchtrand/Blase) und Farbe des Aktivworts
+    Spec("voice_visual", "select", "voice", "visual", "mdi:television-ambient-light", options=("off", "edge", "bubble", "both")),
+    Spec("voice_color", "select", "voice", "color", "mdi:palette-outline",
+         options=("blue", "violet", "green", "orange", "red", "cyan", "pink", "white")),
     Spec("auto_mode_source", "select", "auto_mode", "source", "mdi:theme-light-dark", options=("sun", "times")),
 )
 KEYS: tuple[str, ...] = tuple(s.key for s in SPECS)

@@ -7,7 +7,8 @@ Ansagen (assist_satellite.announce / start_conversation) gehen als ``voice_annou
 
 Konfiguration je Display in devices[dev_id]["voice"]: enabled, wake_word (okay_nabu, hey_jarvis, alexa, hey_mycroft),
 sensitivity (0–100, 50 = Vorgabe des Modells), sound (Ton beim Aktivwort), ab 3.0.2b1 (HA-Panel#48) tone (TONES) und
-tone_volume (0–100) – ältere Apps ignorieren beides und spielen ihren festen Ton.
+tone_volume (0–100) – ältere Apps ignorieren beides und spielen ihren festen Ton; ab 3.0.2b2 visual (VISUALS, optischer
+Hinweis: Leuchtrand/Blase, App ab 3.2b3) und color (COLORS, Farbe des Aktivworts).
 """
 
 from __future__ import annotations
@@ -35,8 +36,11 @@ _LOGGER = logging.getLogger(__name__)
 SIGNAL_VOICE = f"{DOMAIN}_voice"
 WAKE_WORDS = {"okay_nabu": "Okay Nabu", "hey_jarvis": "Hey Jarvis", "alexa": "Alexa", "hey_mycroft": "Hey Mycroft"}
 TONES = ("blip", "chime", "computer", "robot", "click")
+VISUALS = ("off", "edge", "bubble", "both")
+COLORS = {"blue": "#4fa3ff", "violet": "#a46bff", "green": "#43c463", "orange": "#ff9f1a", "red": "#e5484d",
+          "cyan": "#22c7d6", "pink": "#ff5fa2", "white": "#f2f2f2"}
 DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensitivity": 50, "sound": True,
-                            "tone": "blip", "tone_volume": 70}
+                            "tone": "blip", "tone_volume": 100, "visual": "off", "color": "blue"}
 ANNOUNCE_TIMEOUT = 120.0
 
 
@@ -48,11 +52,17 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     if cfg["tone"] not in TONES:
         cfg["tone"] = DEFAULTS["tone"]
     cfg["tone_volume"] = max(0, min(100, int(cfg.get("tone_volume") or 0)))
+    if cfg["visual"] not in VISUALS:
+        cfg["visual"] = DEFAULTS["visual"]
+    if cfg["color"] not in COLORS:
+        cfg["color"] = DEFAULTS["color"]
     return cfg
 
 
 def payload(dev: dict[str, Any]) -> dict[str, Any]:
-    return {"type": "voice_config", "config": config(dev)}
+    cfg = config(dev)
+    # App bekommt die Farbe als Hex (Namen nur in HA)
+    return {"type": "voice_config", "config": {**cfg, "color": COLORS[cfg["color"]]}}
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:

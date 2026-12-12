@@ -995,5 +995,19 @@
   "Zwei-Ton-Gong": "Twee-tonig belletje",
   "Computer": "Computer",
   "Roboter": "Robot",
-  "Klick": "Klik"
+  "Klick": "Klik",
+  "Optischer Hinweis": "Visuele aanwijzing",
+  "Leuchtrand: Bildschirmrand leuchtet beim Zuhören, Lichtbogen beim Verarbeiten, kurz grün bei der Antwort. Blase: Symbol unten mit erkanntem Satz und Antwort.": "Lichtrand: de schermrand licht op tijdens het luisteren, een lichtboog loopt rond tijdens het verwerken, kort groen bij het antwoord. Bel: pictogram onderaan met de herkende zin en het antwoord.",
+  "Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde": "Kleur tijdens het luisteren, zodat je ziet welk activeringswoord herkend is",
+  "Leuchtrand": "Lichtrand",
+  "Blase": "Bel",
+  "Beides": "Beide",
+  "Blau": "Blauw",
+  "Violett": "Violet",
+  "Grün": "Groen",
+  "Orange": "Oranje",
+  "Rot": "Rood",
+  "Türkis": "Turquoise",
+  "Pink": "Roze",
+  "Weiß": "Wit"
 }

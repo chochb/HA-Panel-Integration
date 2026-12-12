@@ -211,6 +211,28 @@
           "robot": "Robot",
           "click": "Click"
         }
+      },
+      "voice_visual": {
+        "name": "Voice visual cue",
+        "state": {
+          "off": "Off",
+          "edge": "Edge glow",
+          "bubble": "Bubble",
+          "both": "Edge glow and bubble"
+        }
+      },
+      "voice_color": {
+        "name": "Wake-word colour",
+        "state": {
+          "blue": "Blue",
+          "violet": "Violet",
+          "green": "Green",
+          "orange": "Orange",
+          "red": "Red",
+          "cyan": "Cyan",
+          "pink": "Pink",
+          "white": "White"
+        }
       }
     },
     "sensor": {

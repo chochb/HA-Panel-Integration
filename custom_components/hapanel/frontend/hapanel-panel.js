@@ -3184,7 +3184,11 @@ class HaPanelPanel extends HTMLElement {
     const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
     const tones = { blip: this._t("Blip"), chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick") };
     const toneName = (x) => tones[x] || x;
-    const preview = () => this._hass.callWS({ type: "hapanel/config/voice_preview", device_id: d.id, tone: v.tone || "blip", volume: v.tone_volume ?? 70 })
+    const visuals = { off: this._t("Aus"), edge: this._t("Leuchtrand"), bubble: this._t("Blase"), both: this._t("Beides") };
+    const colors = d.voice_colors || {};
+    const colorName = { blue: this._t("Blau"), violet: this._t("Violett"), green: this._t("Grün"), orange: this._t("Orange"), red: this._t("Rot"),
+      cyan: this._t("Türkis"), pink: this._t("Pink"), white: this._t("Weiß") };
+    const preview = () => this._hass.callWS({ type: "hapanel/config/voice_preview", device_id: d.id, tone: v.tone || "blip", volume: v.tone_volume ?? 100 })
       .catch((e) => { this._msg = this._t("Fehler: {0}", e.message || e); this._render(); });
     const card = this._card(this._t("Sprachassistent"), { help: this._t("Aktivwort auf dem Display, Antwort vom Assistenten in HA") });
     const c = card.content;
@@ -3202,7 +3206,14 @@ class HaPanelPanel extends HTMLElement {
           this._pick(v.tone || "blip", (d.voice_tones || []).map((x) => [x, toneName(x)]), (x) => save({ tone: x })),
           this._el("button", { class: "t", title: this._t("Auf dem Display abspielen"), onclick: () => preview() }, this._t("Anhören"))), d, "voice_tone") : null,
         v.sound ? this._eyed(this._row(this._t("Lautstärke"), null,
-          this._num(v.tone_volume ?? 70, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ tone_volume: x }))), d, "voice_tone_volume") : null] }]));
+          this._num(v.tone_volume ?? 100, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ tone_volume: x }))), d, "voice_tone_volume") : null] },
+      // ab 3.0.2b2 (HA-Panel#48): optischer Hinweis – Leuchtrand am Bildschirmrand und/oder Blase unten mit Text (App ab 3.2b3)
+      { id: "visual", icon: "mdi:television-ambient-light", color: colors[v.color] || "var(--blue-color, #2196f3)", title: this._t("Anzeige"),
+        sum: visuals[v.visual || "off"], rows: [
+          this._eyed(this._row(this._t("Optischer Hinweis"), { help: this._t("Leuchtrand: Bildschirmrand leuchtet beim Zuhören, Lichtbogen beim Verarbeiten, kurz grün bei der Antwort. Blase: Symbol unten mit erkanntem Satz und Antwort.") },
+            this._pick(v.visual || "off", Object.entries(visuals), (x) => save({ visual: x }))), d, "voice_visual"),
+          (v.visual || "off") !== "off" ? this._eyed(this._row(this._t("Farbe"), { help: this._t("Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde") },
+            this._pick(v.color || "blue", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color: x }))), d, "voice_color") : null] }]));
     return card;
   }
 

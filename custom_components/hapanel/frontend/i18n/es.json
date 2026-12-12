@@ -995,5 +995,19 @@
   "Zwei-Ton-Gong": "Campanilla de dos notas",
   "Computer": "Ordenador",
   "Roboter": "Robot",
-  "Klick": "Clic"
+  "Klick": "Clic",
+  "Optischer Hinweis": "Indicación visual",
+  "Leuchtrand: Bildschirmrand leuchtet beim Zuhören, Lichtbogen beim Verarbeiten, kurz grün bei der Antwort. Blase: Symbol unten mit erkanntem Satz und Antwort.": "Borde luminoso: el borde de la pantalla se ilumina al escuchar, un arco de luz gira al procesar, verde un momento con la respuesta. Burbuja: icono abajo con la frase reconocida y la respuesta.",
+  "Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde": "Color al escuchar, para ver qué palabra de activación se reconoció",
+  "Leuchtrand": "Borde luminoso",
+  "Blase": "Burbuja",
+  "Beides": "Ambos",
+  "Blau": "Azul",
+  "Violett": "Violeta",
+  "Grün": "Verde",
+  "Orange": "Naranja",
+  "Rot": "Rojo",
+  "Türkis": "Turquesa",
+  "Pink": "Rosa",
+  "Weiß": "Blanco"
 }

@@ -133,6 +133,28 @@
           "robot": "Robot",
           "click": "Klik"
         }
+      },
+      "voice_visual": {
+        "name": "Wskazanie wizualne asystenta",
+        "state": {
+          "off": "Wył.",
+          "edge": "Świecąca krawędź",
+          "bubble": "Bąbel",
+          "both": "Krawędź i bąbel"
+        }
+      },
+      "voice_color": {
+        "name": "Kolor słowa aktywującego",
+        "state": {
+          "blue": "Niebieski",
+          "violet": "Fioletowy",
+          "green": "Zielony",
+          "orange": "Pomarańczowy",
+          "red": "Czerwony",
+          "cyan": "Turkusowy",
+          "pink": "Różowy",
+          "white": "Biały"
+        }
       }
     },
     "sensor": {

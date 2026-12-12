@@ -211,6 +211,28 @@
           "robot": "Roboter",
           "click": "Klick"
         }
+      },
+      "voice_visual": {
+        "name": "Optischer Hinweis Sprachassistent",
+        "state": {
+          "off": "Aus",
+          "edge": "Leuchtrand",
+          "bubble": "Blase",
+          "both": "Leuchtrand und Blase"
+        }
+      },
+      "voice_color": {
+        "name": "Farbe Aktivwort",
+        "state": {
+          "blue": "Blau",
+          "violet": "Violett",
+          "green": "Grün",
+          "orange": "Orange",
+          "red": "Rot",
+          "cyan": "Türkis",
+          "pink": "Pink",
+          "white": "Weiß"
+        }
       }
     },
     "sensor": {

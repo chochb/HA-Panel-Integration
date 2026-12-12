@@ -995,5 +995,19 @@
   "Zwei-Ton-Gong": "Two-note chime",
   "Computer": "Computer",
   "Roboter": "Robot",
-  "Klick": "Click"
+  "Klick": "Click",
+  "Optischer Hinweis": "Visual cue",
+  "Leuchtrand: Bildschirmrand leuchtet beim Zuhören, Lichtbogen beim Verarbeiten, kurz grün bei der Antwort. Blase: Symbol unten mit erkanntem Satz und Antwort.": "Edge glow: the screen edge glows while listening, a light arc runs while processing, briefly green for the answer. Bubble: icon at the bottom with the recognised sentence and the answer.",
+  "Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde": "Colour while listening, so you can see which wake word was recognised",
+  "Leuchtrand": "Edge glow",
+  "Blase": "Bubble",
+  "Beides": "Both",
+  "Blau": "Blue",
+  "Violett": "Violet",
+  "Grün": "Green",
+  "Orange": "Orange",
+  "Rot": "Red",
+  "Türkis": "Cyan",
+  "Pink": "Pink",
+  "Weiß": "White"
 }

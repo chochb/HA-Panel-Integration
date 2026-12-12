@@ -28,7 +28,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "layout": {"saver": ("positions", "sizes")},
     "gestures": {"gestures": ("list", "keys")},
     "badges": {"badges": ("enabled", "row", "views", "pos")},
-    "voice": {"voice": ("enabled", "wake_word", "sensitivity", "sound", "tone", "tone_volume")},
+    "voice": {"voice": ("enabled", "wake_word", "sensitivity", "sound", "tone", "tone_volume", "visual", "color")},
 }
 
 
