@@ -1563,6 +1563,8 @@ class HaPanelPanel extends HTMLElement {
     const status = upd ? this._card(this._t("Update"), null, upd) : null;
     const now = this._box(this._t("Jetzt"), this._t("Steuerung des Displays. Alles Einstellbare liegt in den Bereichen oben."), [
       this._r(d, "screen"),
+      // ab 3.0.1rc2: Modus schnell umschalten (Bearbeiten unter System › Modi)
+      ...this._modeNowRows(d),
       d.saver?.enabled ? this._setRow(d, "saver", this._t("Schoner jetzt"), this._t("An: Schoner sofort zeigen. Von HA (Automation) eingeschaltet wird er gehalten: kein automatisches Ausschalten, nach einer Berührung kehrt er nach „Zeit bis Schoner“ zurück. Aus: Dashboard. Als Entität: Schalter „Bildschirmschoner“ (Symbol rechts).")) : null,
       this._r(d, "restart_app"), this._r(d, "reboot"), this._r(d, "android_settings"),
       this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
@@ -1950,34 +1952,51 @@ class HaPanelPanel extends HTMLElement {
     return this._el("span", { class: "val" }, this._modeVal(it.key, value));
   }
 
-  _modesCard(d) {
+  /** Modus-Daten laden (einmal je Display); null solange sie fehlen. */
+  _modeLoad(d) {
     const md = this._modeData;
-    if (!md || md.dev !== d.id) {
-      if (this._modeLoading !== d.id) { this._modeLoading = d.id; this._modesWS({ type: "hapanel/modes/get", device_id: d.id }).then(() => { this._modeLoading = null; }); }
-      return this._card(this._t("Modi"), null, this._el("div", { class: "sec" }, "…"));
-    }
+    if (md && md.dev === d.id) return md;
+    if (this._modeLoading !== d.id) { this._modeLoading = d.id; this._modesWS({ type: "hapanel/modes/get", device_id: d.id }).then(() => { this._modeLoading = null; }); }
+    return null;
+  }
+
+  /** ab 3.0.1rc2: Schnellauswahl in Übersicht › Jetzt – Modus wählen, optional für eine Zeit. */
+  _modeNowRows(d) {
+    const md = this._modeLoad(d);
+    if (!md) return [];
     const ws = (msg) => this._modesWS({ device_id: d.id, ...msg });
     const st = md.states?.[d.id] || { id: "standard" };
-    const card = this._card(this._t("Modi"), { help: this._t("Ein Modus ändert nur die Einstellungen, die von Standard abweichen. Zurück zu Standard stellt alles wieder her.") });
-    const c = card.content;
     const opts = [["standard", md.standard], ...md.modes.map((m) => [m.id, m.name])];
-    const src = { manual: this._t("manuell"), schedule: this._t("Zeitplan"), automation: this._t("Automation"), display: this._t("am Display") }[st.source];
+    const src = { manual: this._t("manuell"), schedule: this._t("Zeitplan"), automation: this._t("Automation"), display: this._t("am Display"), timer: this._t("Zeit abgelaufen") }[st.source];
     const until = st.until ? new Date(st.until).toLocaleTimeString(this._hass.locale?.language, { hour: "2-digit", minute: "2-digit" }) : null;
-    c.append(this._row(this._t("Modus dieses Displays"), { status: [src, until ? this._t("bis {0}", until) : null].filter(Boolean).join(" · ") || null },
-      this._select(st.id, opts, (v) => ws({ type: "hapanel/modes/activate", mode_id: v }))));
+    const rows = [this._row(this._t("Modus"), { help: this._t("Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“."),
+      status: [src, until ? this._t("bis {0}", until) : null].filter(Boolean).join(" · ") || null },
+      this._select(st.id, opts, (v) => ws({ type: "hapanel/modes/activate", mode_id: v })))];
     if (st.id !== "standard") {
-      c.append(this._el("div", { class: "trybar" }, this._el("div", { class: "lbl" }, this._t("Für eine Zeit")), this._el("div", { class: "btns" },
-        [[60, this._t("1 Std.")], [180, this._t("3 Std.")], [480, this._t("8 Std.")]].map(([min, l]) => this._el("button", { class: "t",
-          onclick: () => ws({ type: "hapanel/modes/activate", mode_id: st.id, minutes: min }) }, l)))));
+      rows.push(this._sub(this._row(this._t("Für eine Zeit"), { help: this._t("Danach zurück zu Standard (oder zum Modus eines laufenden Zeitplans)") },
+        this._el("span", { style: "display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end" },
+          [[60, this._t("1 Std.")], [180, this._t("3 Std.")], [480, this._t("8 Std.")]].map(([min, l]) => this._el("button", { class: "t",
+            onclick: () => ws({ type: "hapanel/modes/activate", mode_id: st.id, minutes: min }) }, l))))));
     }
+    return rows;
+  }
+
+  _modesCard(d) {
+    const md = this._modeLoad(d);
+    if (!md) return this._card(this._t("Modi"), null, this._el("div", { class: "sec" }, "…"));
+    const ws = (msg) => this._modesWS({ device_id: d.id, ...msg });
+    const st = md.states?.[d.id] || { id: "standard" };
+    const card = this._card(this._t("Modi"), { help: this._t("Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht; alles andere bleibt, wie es unter Bildschirm, Mitteilungen usw. eingestellt ist. Umschalten: Übersicht › Jetzt, am Display (Einstellungen › Bildschirm), per Auswahl „Modus“ oder Aktion hapanel.set_mode in Automationen.") });
+    const c = card.content;
+    c.append(this._el("div", { class: "muted" }, this._t("Modi gelten für alle Displays; umgeschaltet wird je Display. Antippen öffnet einen Modus: oben Name, Symbol, Farbe und Zeitplan, darunter alle Einstellungen. Mit ＋ legst du fest, dass der Modus eine Einstellung anders setzt, mit ↺ gilt wieder der Wert von Standard.")));
     const cat = md.catalog || [];
     const others = (this._data?.displays || []).map((x) => [x.id, this._dname(x)]);
     const groups = md.modes.map((m) => ({ id: m.id, icon: m.icon || "mdi:tune-variant", color: m.color, title: m.name,
       sum: [m.id === st.id ? this._t("aktiv") : null, this._t("{0} Abweichungen", Object.keys(m.overrides || {}).length + Object.keys(m.per_display?.[d.id] || {}).length)].filter(Boolean).join(" · "),
       help: false, rows: () => this._modeRows(d, m, cat, others, ws) }));
     c.append(this._tiles("system-modes", groups));
-    c.append(this._row(this._t("Neuer Modus"), null, this._text("", { placeholder: this._t("z. B. Party, Urlaub, Kinder"), add: true },
-      (name) => name && ws({ type: "hapanel/modes/save", name }))));
+    c.append(this._row(this._t("Neuer Modus"), { help: this._t("Name eingeben und mit ＋ anlegen. Ein neuer Modus weicht in nichts von Standard ab, bis du Einstellungen festlegst.") },
+      this._text("", { placeholder: this._t("z. B. Party, Urlaub, Kinder"), add: true }, (name) => name && ws({ type: "hapanel/modes/save", name }))));
     if (this._modeErr) c.append(this._el("div", { class: "err" }, this._modeErr));
     return card;
   }
@@ -1988,16 +2007,17 @@ class HaPanelPanel extends HTMLElement {
     const own = only ? (m.per_display?.[d.id] || {}) : (m.overrides || {});
     const eff = { ...(m.overrides || {}), ...(m.per_display?.[d.id] || {}) };
     const rows = [
-      this._row(this._t("Name"), null, this._text(m.name, {}, (name) => name && ws({ type: "hapanel/modes/save", mode_id: m.id, name }))),
-      this._row(this._t("Symbol"), null, this._text(m.icon || "", { placeholder: "mdi:power-sleep" }, (icon) => icon && ws({ type: "hapanel/modes/save", mode_id: m.id, icon }))),
-      this._row(this._t("Farbe"), null, this._select(m.color, MODE_COLORS.map((x) => [x, x]), (color) => ws({ type: "hapanel/modes/save", mode_id: m.id, color }))),
-      this._row(this._t("Zeitplan"), { help: this._t("Zeitplan-Helfer (schedule): an = Modus an, aus = zurück zu Standard") },
+      this._row(this._t("Name"), { help: this._t("So heißt der Modus in der Auswahl, am Display und in der Entität „Modus“") }, this._text(m.name, {}, (name) => name && ws({ type: "hapanel/modes/save", mode_id: m.id, name }))),
+      this._row(this._t("Symbol"), { help: this._t("MDI-Symbol, z. B. mdi:power-sleep. Erscheint in der Schnellwahl am Display und (Option) im Schoner.") }, this._text(m.icon || "", { placeholder: "mdi:power-sleep" }, (icon) => icon && ws({ type: "hapanel/modes/save", mode_id: m.id, icon }))),
+      this._row(this._t("Farbe"), { help: this._t("Farbe der Kachel hier und des Rings um das Modus-Symbol im Schoner") }, this._select(m.color, MODE_COLORS.map((x) => [x, x]), (color) => ws({ type: "hapanel/modes/save", mode_id: m.id, color }))),
+      this._row(this._t("Zeitplan"), { help: this._t("Zeitplan-Helfer (Einstellungen › Geräte & Dienste › Helfer › Zeitplan): Beginnt ein Block, schaltet der Modus ein; endet er, geht es zurück zu Standard. Von Hand umschalten geht trotzdem, der nächste Block schaltet wieder.") },
         this._entityBtn(m.schedule || "", { domains: ["schedule"], label: this._t("Zeitplan wählen"), clear: true }, (x) => ws({ type: "hapanel/modes/save", mode_id: m.id, schedule: x || null }))),
-      m.schedule ? this._sub(this._row(this._t("Zeitplan gilt für"), null, this._multi(`mode-disp:${m.id}`, m.schedule_displays || [], others,
+      m.schedule ? this._sub(this._row(this._t("Zeitplan gilt für"), { help: this._t("Displays, die der Zeitplan umschaltet. Keins gewählt = der Zeitplan schaltet nichts.") }, this._multi(`mode-disp:${m.id}`, m.schedule_displays || [], others,
         (ids) => ws({ type: "hapanel/modes/save", mode_id: m.id, schedule_displays: ids })))) : null,
-      this._row(this._t("Abweichungen für"), null, this._seg(only ? "display" : "all", [["all", this._t("alle Displays")], ["display", this._t("nur dieses Display")]],
+      this._row(this._t("Abweichungen für"), { help: this._t("Alle Displays: was du unten festlegst, gilt überall, wo dieser Modus aktiv ist. Nur dieses Display: zusätzliche Abweichungen nur hier, sie haben Vorrang.") }, this._seg(only ? "display" : "all", [["all", this._t("alle Displays")], ["display", this._t("nur dieses Display")]],
         (v) => { this._modeScope = { ...(this._modeScope || {}), [scopeKey]: v }; this._render(); }, true)),
     ];
+    rows.push(this._el("div", { class: "muted", style: "margin-top:8px" }, this._t("Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.")));
     let last = null;
     for (const it of cat) {
       if (it.group !== last) { last = it.group; rows.push(this._el("div", { class: "lbl", style: "margin-top:10px;font-weight:500" }, this._labels.MODE_GROUPS[it.group] || it.group)); }

@@ -3,6 +3,10 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1rc2 (beta)
+
+- Modes: quick selection moved to Overview › Now (mode plus 1/3/8 hours); System › Modes is for editing only and explains every field (what a mode is, ＋/↺, schedule, scope all displays vs. this display).
+
 ## 3.0.1rc1 (beta)
 
 - Modes: new option *Mode icon* (Notifications › Live badges › In the screensaver, default off): while a mode other than Standard is active, its icon sits on the left of the screensaver's badge bar. App 3.1rc2.
