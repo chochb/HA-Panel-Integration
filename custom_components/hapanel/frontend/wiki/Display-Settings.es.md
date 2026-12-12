@@ -107,6 +107,8 @@ principal cuando soltar cambiará de vista.
 | *Gesto* | tus gestos grabados, por nombre |
 | *Botón n*, *Botón de encendido*, *Entrada n pulsación* | `short`, `double`, `triple`, `long` |
 
+> **¿Qué deslizamientos se notifican?** Un deslizamiento con un dedo que empieza en el centro de la pantalla *no* se notifica: es el desplazamiento normal y el manejo de controles deslizantes. Se notifican los deslizamientos con un dedo que **empiezan en el borde de la pantalla** y los deslizamientos con **2 o 3 dedos** en cualquier lugar y dirección. Los paneles cuya pantalla táctil solo detecta un dedo (p. ej. Sonoff NSPanel Pro) solo tienen los deslizamientos desde el borde.
+
 Tus gestos también pueden lanzar funciones del sistema: reiniciar la app, abrir ajustes, vista de inicio, reconectar.
 Por defecto: **tocar 5 veces y deslizar hacia abajo = reiniciar la app**.
 

@@ -107,6 +107,8 @@ colore principale quando il rilascio cambierà vista.
 | *Gesto* | i tuoi gesti registrati, per nome |
 | *Pulsante n*, *Tasto di accensione*, *Ingresso n pressione* | `short`, `double`, `triple`, `long` |
 
+> **Quali scorrimenti vengono segnalati?** Uno scorrimento con un dito che inizia al centro dello schermo *non* viene segnalato: è il normale scorrimento e l'uso dei cursori. Vengono segnalati gli scorrimenti con un dito che **iniziano dal bordo dello schermo** e gli scorrimenti con **2 o 3 dita** ovunque, in qualsiasi direzione. I pannelli il cui touchscreen rileva un solo dito (ad es. Sonoff NSPanel Pro) hanno quindi solo gli scorrimenti dal bordo.
+
 I tuoi gesti possono anche avviare funzioni di sistema: riavvia app, apri impostazioni, vista iniziale, riconnetti.
 Predefinito: **tocca 5 volte poi scorri in giù = riavvia app**.
 

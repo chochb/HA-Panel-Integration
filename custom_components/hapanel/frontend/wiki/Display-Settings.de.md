@@ -106,6 +106,8 @@ Symbol wird in der Primärfarbe gezeigt, sobald Loslassen wechselt.
 | *Geste* | eigene aufgenommene Gesten, nach Name |
 | *Taste n*, *Ein/Aus-Taste*, *Eingang n Druck* | `short`, `double`, `triple`, `long` |
 
+> **Welche Wischgesten werden gemeldet?** Wischen mit einem Finger, das mitten auf dem Bildschirm beginnt, wird *nicht* gemeldet – das ist normales Scrollen und Schieben von Reglern. Gemeldet wird Wischen mit einem Finger, das **am Bildschirmrand beginnt**, und Wischen mit **2 oder 3 Fingern** überall und in jede Richtung. Panels, deren Touchscreen nur einen Finger erkennt (z. B. Sonoff NSPanel Pro), haben deshalb nur das Wischen vom Rand.
+
 Eigene Gesten können auch Systemfunktionen auslösen: App neu starten, Einstellungen öffnen, Startseite, neu verbinden.
 Standard: **5 × tippen, dann nach unten wischen = App neu starten**.
 

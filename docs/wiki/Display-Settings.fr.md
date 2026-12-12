@@ -107,6 +107,8 @@ couleur principale dès que relâcher changera de vue.
 | *Geste* | vos gestes enregistrés, par nom |
 | *Bouton n*, *Bouton marche/arrêt*, *Entrée n appui* | `short`, `double`, `triple`, `long` |
 
+> **Quels balayages sont signalés ?** Un balayage à un doigt qui commence au milieu de l'écran n'est *pas* signalé – c'est le défilement normal et le réglage des curseurs. Sont signalés les balayages à un doigt qui **commencent au bord de l'écran** et les balayages à **2 ou 3 doigts** partout, dans toutes les directions. Les panneaux dont l'écran tactile ne détecte qu'un doigt (p. ex. Sonoff NSPanel Pro) n'ont donc que les balayages depuis le bord.
+
 Vos gestes peuvent aussi déclencher des fonctions système : redémarrer l’app, ouvrir les réglages, vue d’accueil,
 reconnecter. Par défaut : **toucher 5 × puis balayer vers le bas = redémarrer l’app**.
 
