@@ -30,7 +30,7 @@ PANEL_JS = "hapanel-panel.js"
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
-    for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
+    for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban):
@@ -284,6 +284,40 @@ async def ws_config_selfcheck(hass: HomeAssistant, connection: websocket_api.Act
         if it["state"] in (selfcheck.WARN, selfcheck.FAIL):
             it["fix"] = text(lang, "sc_" + it["key"] + "_fix")
     connection.send_result(msg["id"], {"state": selfcheck.summary(items), "items": items})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/diagnostics", vol.Required("device_id"): str})
+@websocket_api.async_response
+async def ws_config_diagnostics(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Knöpfe „Diagnose herunterladen“ und „Fehler melden“ (ab 3.0.1b8, Debug-Strategie Stufe 2).
+
+    download: signierter Pfad des HA-Diagnose-Downloads dieses Displays (gilt 60 s), report: neues GitHub-Issue mit dem
+    Formular bug_report.yml, Versionen vorausgefüllt (nur Versionsnummern in der URL).
+    """
+    from datetime import timedelta  # noqa: PLC0415
+    from urllib.parse import urlencode  # noqa: PLC0415
+
+    from homeassistant.components.http.auth import async_sign_path  # noqa: PLC0415
+    from homeassistant.const import __version__ as ha_version  # noqa: PLC0415
+    from homeassistant.helpers import device_registry as dr  # noqa: PLC0415
+    from homeassistant.loader import async_get_integration  # noqa: PLC0415
+
+    hub = get_hub(hass)
+    dev = hub.devices.get(msg["device_id"])
+    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, msg["device_id"])})
+    entry_id = next((e.entry_id for e in hass.config_entries.async_entries(DOMAIN) if device and e.entry_id in device.config_entries), None)
+    if dev is None or device is None or entry_id is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    integration = await async_get_integration(hass, DOMAIN)
+    versions = f"{dev.get('app_version') or '?'} / {integration.version} / {ha_version}"
+    path = f"/api/diagnostics/config_entry/{entry_id}/device/{device.id}"
+    connection.send_result(msg["id"], {
+        "download": async_sign_path(hass, path, timedelta(seconds=60)),
+        "report": "https://github.com/chochb/HA-Panel-Integration/issues/new?" + urlencode({"template": "bug_report.yml", "versions": versions}),
+        "wiki": "Reporting-Issues",
+    })
 
 
 @websocket_api.require_admin

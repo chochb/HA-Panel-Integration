@@ -3,6 +3,16 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1b8 (beta)
+
+- Verbose logging for bug reports: *Enable debug logging* on the HA Panel integration now also switches all displays
+  (app 3.1b7) to verbose logging. Their anonymised log lines, sensor values and brightness changes appear in the Home
+  Assistant log under `custom_components.hapanel.app`; *Disable debug logging* downloads the file and switches the
+  displays back.
+- Sidebar › System › Self-check: buttons **Download diagnostics** and **Report a problem** (opens the GitHub form with
+  app, integration and Home Assistant version filled in).
+- Wiki *Reporting issues* updated.
+
 ## 3.0.1b7 (beta)
 
 - Diagnostics: the display's Android ID and the app's login user name are removed from the download as well.

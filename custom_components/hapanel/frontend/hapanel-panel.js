@@ -1885,8 +1885,18 @@ class HaPanelPanel extends HTMLElement {
         .then(() => { this._toast(this._t("Auf Modell-Standard zurückgesetzt")); this._reload && this._reload(); })
         .catch((e) => this._toast(this._t("Fehler: {0}", e.message || e), true));
     } }, armed ? this._t("Wirklich zurücksetzen?") : this._t("Auf Modell-Standard zurücksetzen"));
+    // ab 3.0.1b8 (Debug-Strategie Stufe 2): Diagnose-Download (anonymisiert) und GitHub-Formular mit Versionen
+    const diagUrls = () => this._hass.callWS({ type: "hapanel/config/diagnostics", device_id: d.id });
+    const fail = (e) => this._toast(this._t("Fehler: {0}", e.message || e), true);
+    const download = this._el("button", { class: "t", onclick: () => diagUrls().then((x) => {
+      const a = document.createElement("a"); a.href = x.download; a.download = ""; document.body.appendChild(a); a.click(); a.remove();
+    }).catch(fail) }, this._t("Diagnose herunterladen"));
+    const report = this._el("button", { class: "t", onclick: () => diagUrls().then((x) => window.open(x.report, "_blank", "noopener")).catch(fail) },
+      this._t("Fehler melden"));
     return this._card(this._t("Selbsttest"), { help: this._t("Prüft, ob das Display richtig eingerichtet ist, mit Hinweis zum Beheben. Modell-Standard: Annäherung, Schoner, Akkuautomatik und Thermostat wie bei der Einrichtung") },
-      ...body, this._el("div", { style: "margin-top:6px;display:flex;gap:8px;flex-wrap:wrap" }, run, reset));
+      ...body, this._el("div", { style: "margin-top:6px;display:flex;gap:8px;flex-wrap:wrap" }, run, reset),
+      this._el("div", { class: "muted", style: "margin-top:10px" }, this._t("Fehler melden: Diagnose herunterladen und im GitHub-Formular anhängen. Die Datei ist anonymisiert.")),
+      this._el("div", { style: "margin-top:6px;display:flex;gap:8px;flex-wrap:wrap" }, download, report));
   }
 
   _areaSystem(d) {

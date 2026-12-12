@@ -6,6 +6,8 @@
 
 Ajustes › Dispositivos y servicios › HA Panel › tu pantalla › ⋮ › **Descargar diagnósticos**.
 
+Atajo: barra lateral de HA Panel › pantalla › Sistema › Autoprueba › **Descargar diagnósticos** o **Informar de un problema** (abre el formulario con tus versiones).
+
 El archivo contiene versiones, los ajustes de la pantalla, la autoprueba, el historial (qué encendió o apagó la pantalla y por qué), los hallazgos del panel, el registro de la app (últimas 500 líneas), informes de fallos con traza (app 3.1 o posterior), el estado de la pantalla y del hardware y el informe de hardware.
 
 **No** contiene direcciones IP o MAC, correos electrónicos, nombres de host, claves, tokens ni el nombre de la pantalla. Échale un vistazo de todos modos antes de subirlo.
@@ -14,7 +16,7 @@ El archivo contiene versiones, los ajustes de la pantalla, la autoprueba, el his
 
 ## 2. Opcional: registro de depuración
 
-Solo si te lo pedimos, o para problemas de instalación o del lado de Home Assistant: Ajustes › Dispositivos y servicios › HA Panel › ⋮ › **Habilitar el registro de depuración**, reproduce el problema y luego **Deshabilitar el registro de depuración**. Home Assistant descarga el archivo de registro.
+Solo si te lo pedimos, o para problemas de instalación o del lado de Home Assistant: Ajustes › Dispositivos y servicios › HA Panel › ⋮ › **Habilitar el registro de depuración**, reproduce el problema y luego **Deshabilitar el registro de depuración**. Home Assistant descarga el archivo de registro. Con la integración 3.0.1b8 y la app 3.1b7 las pantallas pasan a la vez a registro detallado: su registro, los valores de los sensores y los cambios de brillo acaban en el mismo archivo.
 
 > [!WARNING]
 > Este registro viene de Home Assistant y **no** está anonimizado por HA Panel. Busca direcciones IP y nombres antes de subirlo.

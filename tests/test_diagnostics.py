@@ -106,3 +106,65 @@ async def test_old_app_and_entry(hass: HomeAssistant, hass_ws_client) -> None:
     assert "app too old" in out["app_report"]["error"]
     ent = await diagnostics.async_get_config_entry_diagnostics(hass, entry)
     assert ent["versions"]["integration"] and ent["displays"][0]["app_version"] == "3.0"
+
+
+async def _event(device, kind: str) -> dict:
+    while True:
+        msg = await asyncio.wait_for(device.receive_json(), 5)
+        ev = msg.get("event") or {}
+        if ev.get("type") == kind:
+            return ev
+
+
+async def test_debug_logging_switches_displays(hass: HomeAssistant, hass_ws_client, caplog) -> None:
+    """Ab 3.0.1b8: HAs „Debug-Protokollierung“ schaltet die Displays auf „ausführlich“, ihr Log landet anonymisiert im HA-Log."""
+    import logging
+
+    from homeassistant.const import EVENT_LOGGING_CHANGED
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "dl", "app_version": "3.1b7"})
+    while (msg := await device.receive_json()).get("id") != 1 or msg.get("type") != "result":
+        pass
+    assert msg["success"]
+    await hass.async_block_till_done()
+    root = logging.getLogger("custom_components.hapanel")
+    old = root.level
+    try:
+        # die Testumgebung startet mit Debug: erst aus, dann wieder an
+        root.setLevel(logging.INFO)
+        hass.bus.async_fire(EVENT_LOGGING_CHANGED)
+        assert (await _event(device, "set_debug"))["enabled"] is False
+        root.setLevel(logging.DEBUG)
+        hass.bus.async_fire(EVENT_LOGGING_CHANGED)
+        assert (await _event(device, "set_debug"))["enabled"] is True
+        caplog.set_level(logging.DEBUG, logger="custom_components.hapanel.app")
+        await device.send_json({"id": 2, "type": "hapanel/device/log", "device_id": "dl", "lines": ["2026-12-12 10:00:00  connect 192.168.1.20 ok"]})
+        while (msg := await device.receive_json()).get("id") != 2:
+            pass
+        assert msg["success"]
+        app = [r.getMessage() for r in caplog.records if r.name == "custom_components.hapanel.app"]
+        assert app == ["dl: 2026-12-12 10:00:00  connect <ip> ok"]
+    finally:
+        root.setLevel(old)
+
+
+async def test_config_diagnostics_links(hass: HomeAssistant, hass_ws_client) -> None:
+    """Ab 3.0.1b8: Knöpfe „Diagnose herunterladen“ (signierter Pfad) und „Fehler melden“ (GitHub-Formular mit Versionen)."""
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "dk", "app_version": "3.1b7"})
+    while (msg := await device.receive_json()).get("type") != "result":
+        pass
+    assert msg["success"]
+    await hass.async_block_till_done()
+    admin = await hass_ws_client(hass)
+    await admin.send_json({"id": 1, "type": "hapanel/config/diagnostics", "device_id": "dk"})
+    res = await admin.receive_json()
+    assert res["success"], res
+    r = res["result"]
+    assert r["download"].startswith("/api/diagnostics/config_entry/") and "/device/" in r["download"] and "authSig=" in r["download"]
+    assert r["report"].startswith("https://github.com/chochb/HA-Panel-Integration/issues/new?template=bug_report.yml&versions=3.1b7")
+    await admin.send_json({"id": 2, "type": "hapanel/config/diagnostics", "device_id": "nope"})
+    assert not (await admin.receive_json())["success"]

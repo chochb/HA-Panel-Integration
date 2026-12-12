@@ -17,7 +17,7 @@ from homeassistant.core import Context, HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 
 from . import approval
-from .devices import DeviceError, get_hub
+from .devices import DeviceError, display_name, get_hub
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -27,7 +27,7 @@ _LOGGER = logging.getLogger(__name__)
 def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
-        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_trace, ws_device_call_service, ws_device_settings, ws_device_notification,
+        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_trace, ws_device_log, ws_device_call_service, ws_device_settings, ws_device_notification,
         ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets, ws_dashboard_resolve,
     ):
         websocket_api.async_register_command(hass, handler)
@@ -252,6 +252,28 @@ def ws_device_gesture(hass: HomeAssistant, connection: websocket_api.ActiveConne
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/log",
+        vol.Required("device_id"): str,
+        vol.Required("lines"): [str],
+    }
+)
+@callback
+def ws_device_log(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Log-Zeilen der App im Modus „ausführlich“ (ab App 3.1b7, debuglog.py) ins HA-Log."""
+    hub = get_hub(hass)
+    dev = hub.devices.get(msg["device_id"])
+    user_id = connection.user.id if connection.user else None
+    if dev is None or (dev.get("user_id") and user_id != dev.get("user_id")):
+        _device_error(connection, msg["id"], DeviceError("device_unknown", "Unknown display"))
+        return
+    from . import debuglog  # noqa: PLC0415
+
+    debuglog.log_lines(display_name(hass, msg["device_id"], dev), msg["lines"])
     connection.send_result(msg["id"])
 
 

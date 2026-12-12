@@ -931,5 +931,8 @@
   "Automation": "Automatisation",
   "Szene": "Scène",
   "Gruppe": "Groupe",
-  "Helfer": "Entrée"
+  "Helfer": "Entrée",
+  "Diagnose herunterladen": "Télécharger les diagnostics",
+  "Fehler melden": "Signaler un problème",
+  "Fehler melden: Diagnose herunterladen und im GitHub-Formular anhängen. Die Datei ist anonymisiert.": "Signaler un problème : téléchargez les diagnostics et joignez-les au formulaire GitHub. Le fichier est anonymisé."
 }

@@ -399,6 +399,11 @@ class DeviceHub:
             self.hass.async_create_background_task(self.async_android_sleep_off(dev_id), f"hapanel android sleep {dev_id}")
             # ab 3.0.1b5: Stargate's own brightness automation keeps running in the background – off while HA Panel runs
             self.hass.async_create_background_task(self.async_stargate_quiet(dev_id), f"hapanel stargate ui {dev_id}")
+        # ab 3.0.1b8: Protokoll „ausführlich“, solange HAs Debug-Protokollierung für HA Panel an ist
+        from . import debuglog
+
+        if debuglog.enabled():
+            debuglog.push(self, dev_id)
         # ab 1.3.0 auch für die Tastenbelegung (Werkseinstellung Ein/Aus-Taste)
         # ab 2.4.7b6 (HP-115): push_gestures ergänzt einmalig die Schoner-Geste (2 Finger nach unten); ohne gespeicherte
         # Liste bringt die App (ab 2.54b5) sie selbst mit

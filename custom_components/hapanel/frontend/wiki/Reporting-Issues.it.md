@@ -6,6 +6,8 @@ Qualcosa non funziona? Un solo file ci dice quasi tutto. Allegalo a ogni segnala
 
 Impostazioni › Dispositivi e servizi › HA Panel › il tuo display › ⋮ › **Scarica diagnostica**.
 
+Scorciatoia: barra laterale di HA Panel › display › Sistema › Autotest › **Scarica diagnostica** o **Segnala un problema** (apre il modulo con le tue versioni).
+
 Il file contiene le versioni, le impostazioni del display, l'autotest, la cronologia (cosa ha acceso o spento lo schermo e perché), i rilievi della dashboard, il log dell'app (ultime 500 righe), i rapporti di crash con stack trace (app 3.1 o successiva), lo stato di schermo e hardware e il rapporto hardware.
 
 **Non** contiene indirizzi IP o MAC, indirizzi e-mail, nomi host, chiavi, token né il nome del display. Dagli comunque un'occhiata prima di caricarlo.
@@ -14,7 +16,7 @@ Display offline? Il file contiene comunque l'ultimo rapporto dell'app ricevuto d
 
 ## 2. Facoltativo: log di debug
 
-Solo se te lo chiediamo, o per problemi di installazione o lato Home Assistant: Impostazioni › Dispositivi e servizi › HA Panel › ⋮ › **Abilita il log di debug**, riproduci il problema, poi **Disabilita il log di debug**. Home Assistant scarica il file di log.
+Solo se te lo chiediamo, o per problemi di installazione o lato Home Assistant: Impostazioni › Dispositivi e servizi › HA Panel › ⋮ › **Abilita il log di debug**, riproduci il problema, poi **Disabilita il log di debug**. Home Assistant scarica il file di log. Con l'integrazione 3.0.1b8 e l'app 3.1b7 i display passano contemporaneamente al log dettagliato: il loro log, i valori dei sensori e le variazioni di luminosità finiscono nello stesso file.
 
 > [!WARNING]
 > Questo log viene da Home Assistant e **non** è anonimizzato da HA Panel. Cerca indirizzi IP e nomi prima di caricarlo.

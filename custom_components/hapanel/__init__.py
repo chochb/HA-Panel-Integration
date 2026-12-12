@@ -153,6 +153,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     helper_watch.sync()
     entry.async_on_unload(async_dispatcher_connect(hass, f"{DOMAIN}_thermostat_config", helper_watch.sync))
     entry.async_on_unload(helper_watch.stop)
+    # ab 3.0.1b8 (Debug-Strategie Stufe 2): HAs „Debug-Protokollierung“ schaltet die Displays auf „ausführlich“
+    from . import debuglog
+
+    entry.async_on_unload(debuglog.async_setup(hass, get_hub(hass)))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     checker = get_checker(hass)
     checker.async_start()
