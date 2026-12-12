@@ -23,6 +23,7 @@ HA Panel zeigt deine Home-Assistant-Dashboards **nativ** auf Android-Wanddisplay
 | neue Versionen zuerst testen | [Beta-Kanal](Beta-Channel.md) |
 | zur Original-App zurück oder deinstallieren | [Original-App und Deinstallation](Stargate-and-Uninstall.md) |
 | ein Problem lösen | [Fehlersuche](Troubleshooting.md) |
+| einen Fehler melden | [Fehler melden](Reporting-Issues.md) |
 | Unterstützung für eine Karte beitragen | [Karten beitragen](Contributing-Cards.md) |
 | verstehen, was wie geschützt ist | [Sicherheit](Security.md) |
 

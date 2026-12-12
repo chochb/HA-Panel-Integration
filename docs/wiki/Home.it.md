@@ -23,6 +23,7 @@ HA Panel mostra le tue plance di Home Assistant **in modo nativo** su display a 
 | provare per primo le nuove versioni | [Canale beta](Beta-Channel.md) |
 | tornare all’app originale o disinstallare | [App originale e disinstallazione](Stargate-and-Uninstall.md) |
 | risolvere un problema | [Risoluzione dei problemi](Troubleshooting.md) |
+| segnalare un problema | [Segnalare un problema](Reporting-Issues.md) |
 | contribuire al supporto di una card | [Contribuire card](Contributing-Cards.md) |
 | capire cosa è protetto e come | [Sicurezza](Security.md) |
 

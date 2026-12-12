@@ -83,17 +83,8 @@ These are Android codenames. HA Panel renames such devices to the model name; up
 </details>
 
 <details>
-<summary>Collect logs for an issue</summary>
+<summary>Report a problem</summary>
 
-- Home Assistant: Settings › System › Logs, filter `hapanel`. More detail:
-  ```yaml
-  logger:
-    logs:
-      custom_components.hapanel: debug
-  ```
-- Display (adb on): `adb logcat -G 4M`, then `adb logcat | grep -i hapanel`.
-
-Open an [issue](https://github.com/chochb/HA-Panel-Integration/issues) with display model, app and integration
-version and the log lines.
+Download the diagnostics of the display and open a bug report: [Reporting issues](Reporting-Issues.md).
 
 </details>

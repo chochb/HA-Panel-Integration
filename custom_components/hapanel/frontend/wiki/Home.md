@@ -23,6 +23,7 @@ HA Panel shows your Home Assistant dashboards **natively** on Android wall displ
 | try new versions first | [Beta channel](Beta-Channel.md) |
 | go back to the original app or uninstall | [Original app and uninstall](Stargate-and-Uninstall.md) |
 | fix a problem | [Troubleshooting](Troubleshooting.md) |
+| report a problem | [Reporting issues](Reporting-Issues.md) |
 | add support for a card | [Contributing cards](Contributing-Cards.md) |
 | understand what is protected how | [Security](Security.md) |
 

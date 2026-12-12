@@ -82,17 +82,8 @@ Sono nomi in codice Android. HA Panel rinomina questi dispositivi con il nome de
 </details>
 
 <details>
-<summary>Raccogliere i log per una segnalazione</summary>
+<summary>Segnalare un problema</summary>
 
-- Home Assistant: Impostazioni › Sistema › Registri, filtro `hapanel`. Più dettagli:
-  ```yaml
-  logger:
-    logs:
-      custom_components.hapanel: debug
-  ```
-- Display (adb attivo): `adb logcat -G 4M`, poi `adb logcat | grep -i hapanel`.
-
-Apri una [segnalazione](https://github.com/chochb/HA-Panel-Integration/issues) con modello del display, versioni di app
-e integrazione e le righe di log.
+Scarica la diagnostica del display e apri una segnalazione di bug: [Segnalare un problema](Reporting-Issues.md).
 
 </details>

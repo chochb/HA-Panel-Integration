@@ -83,17 +83,8 @@ Das sind Android-Codenamen. HA Panel benennt solche Geräte in den Modellnamen u
 </details>
 
 <details>
-<summary>Logs für ein Issue sammeln</summary>
+<summary>Fehler melden</summary>
 
-- Home Assistant: Einstellungen › System › Protokolle, Filter `hapanel`. Mehr Details:
-  ```yaml
-  logger:
-    logs:
-      custom_components.hapanel: debug
-  ```
-- Display (adb an): `adb logcat -G 4M`, dann `adb logcat | grep -i hapanel`.
-
-Ein [Issue](https://github.com/chochb/HA-Panel-Integration/issues) mit Displaymodell, App- und Integrationsversion
-und den Logzeilen öffnen.
+Diagnose des Displays herunterladen und eine Fehlermeldung anlegen: [Fehler melden](Reporting-Issues.md).
 
 </details>

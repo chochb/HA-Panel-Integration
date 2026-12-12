@@ -23,6 +23,7 @@ HA Panel toont je Home Assistant-dashboards **native** op Android-wanddisplays e
 | nieuwe versies als eerste testen | [Bètakanaal](Beta-Channel.md) |
 | terug naar de originele app of verwijderen | [Originele app en verwijderen](Stargate-and-Uninstall.md) |
 | een probleem oplossen | [Probleemoplossing](Troubleshooting.md) |
+| een probleem melden | [Een probleem melden](Reporting-Issues.md) |
 | ondersteuning voor een kaart bijdragen | [Kaarten bijdragen](Contributing-Cards.md) |
 | begrijpen wat hoe beschermd is | [Beveiliging](Security.md) |
 

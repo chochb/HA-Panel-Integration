@@ -23,6 +23,7 @@ HA Panel muestra tus paneles de Home Assistant **de forma nativa** en pantallas 
 | probar primero las versiones nuevas | [Canal beta](Beta-Channel.md) |
 | volver a la app original o desinstalar | [App original y desinstalación](Stargate-and-Uninstall.md) |
 | resolver un problema | [Solución de problemas](Troubleshooting.md) |
+| informar de un problema | [Informar de un problema](Reporting-Issues.md) |
 | aportar soporte para una tarjeta | [Contribuir tarjetas](Contributing-Cards.md) |
 | entender qué se protege y cómo | [Seguridad](Security.md) |
 

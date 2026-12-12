@@ -82,17 +82,8 @@ Son nombres en clave de Android. HA Panel renombra esos dispositivos con el nomb
 </details>
 
 <details>
-<summary>Recoger registros para una incidencia</summary>
+<summary>Informar de un problema</summary>
 
-- Home Assistant: Ajustes › Sistema › Registros, filtro `hapanel`. Más detalle:
-  ```yaml
-  logger:
-    logs:
-      custom_components.hapanel: debug
-  ```
-- Pantalla (adb activado): `adb logcat -G 4M`, luego `adb logcat | grep -i hapanel`.
-
-Abre una [incidencia](https://github.com/chochb/HA-Panel-Integration/issues) con el modelo de pantalla, las versiones de
-app e integración y las líneas del registro.
+Descarga los diagnósticos de la pantalla y abre un informe de error: [Informar de un problema](Reporting-Issues.md).
 
 </details>

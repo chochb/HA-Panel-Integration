@@ -3,6 +3,16 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1b6 (beta)
+
+- Diagnostics for bug reports: the display's **Download diagnostics** now holds everything needed for an issue in one
+  file – versions (integration, Home Assistant, app), display settings, self-check, history, dashboard findings, the
+  hardware report and, from app 3.1b6, the app log, crash reports with stack trace and screen/hardware state. If the
+  display is offline, the last app report received is included. Everything is anonymised (no IP/MAC addresses, e-mail
+  addresses, host names, keys, tokens or display names), so the file can be attached to a public GitHub issue.
+- GitHub: bug report form that asks for the diagnostics file; new wiki page *Reporting issues* (7 languages), linked
+  from Home and Troubleshooting.
+
 ## 3.0.1b5 (beta)
 
 - Shelly Wall Displays: Shelly Stargate keeps running in the background as a protected system app and kept changing the

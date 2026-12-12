@@ -1,0 +1,29 @@
+# Informar de un problema
+
+¿Algo no funciona? Un solo archivo nos lo dice casi todo. Adjúntalo a cada informe de error.
+
+## 1. Descargar los diagnósticos
+
+Ajustes › Dispositivos y servicios › HA Panel › tu pantalla › ⋮ › **Descargar diagnósticos**.
+
+El archivo contiene versiones, los ajustes de la pantalla, la autoprueba, el historial (qué encendió o apagó la pantalla y por qué), los hallazgos del panel, el registro de la app (últimas 500 líneas), informes de fallos con traza (app 3.1 o posterior), el estado de la pantalla y del hardware y el informe de hardware.
+
+**No** contiene direcciones IP o MAC, correos electrónicos, nombres de host, claves, tokens ni el nombre de la pantalla. Échale un vistazo de todos modos antes de subirlo.
+
+¿Pantalla desconectada? El archivo sigue conteniendo el último informe de la app que recibió Home Assistant.
+
+## 2. Opcional: registro de depuración
+
+Solo si te lo pedimos, o para problemas de instalación o del lado de Home Assistant: Ajustes › Dispositivos y servicios › HA Panel › ⋮ › **Habilitar el registro de depuración**, reproduce el problema y luego **Deshabilitar el registro de depuración**. Home Assistant descarga el archivo de registro.
+
+> [!WARNING]
+> Este registro viene de Home Assistant y **no** está anonimizado por HA Panel. Busca direcciones IP y nombres antes de subirlo.
+
+## 3. Abrir la incidencia
+
+[Nuevo informe de error](https://github.com/chochb/HA-Panel-Integration/issues/new?template=bug_report.yml): qué hiciste, qué esperabas, qué pasó, y arrastra los archivos.
+
+## Consejos
+
+- Anota la hora: el historial y el registro tienen marcas de tiempo.
+- Para problemas de pantalla, una foto o captura ayuda mucho.

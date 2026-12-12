@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Reporting issues – what to attach
+    url: https://github.com/chochb/HA-Panel-Integration/wiki/Reporting-Issues
+    about: How to download the diagnostics file and the debug log.

@@ -82,17 +82,8 @@ To nazwy kodowe Androida. HA Panel zmienia nazwy takich urządzeń na nazwę mod
 </details>
 
 <details>
-<summary>Zbieranie logów do zgłoszenia</summary>
+<summary>Zgłaszanie problemów</summary>
 
-- Home Assistant: Ustawienia › System › Logi, filtr `hapanel`. Więcej szczegółów:
-  ```yaml
-  logger:
-    logs:
-      custom_components.hapanel: debug
-  ```
-- Wyświetlacz (adb włączone): `adb logcat -G 4M`, potem `adb logcat | grep -i hapanel`.
-
-Otwórz [zgłoszenie](https://github.com/chochb/HA-Panel-Integration/issues) z modelem wyświetlacza, wersjami
-aplikacji i integracji oraz liniami logu.
+Pobierz diagnostykę wyświetlacza i utwórz zgłoszenie błędu: [Zgłaszanie problemów](Reporting-Issues.md).
 
 </details>

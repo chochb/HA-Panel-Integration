@@ -82,17 +82,8 @@ Ce sont des noms de code Android. HA Panel renomme ces appareils avec le nom du 
 </details>
 
 <details>
-<summary>Collecter des journaux pour un ticket</summary>
+<summary>Signaler un problème</summary>
 
-- Home Assistant : Paramètres › Système › Journaux, filtre `hapanel`. Plus de détails :
-  ```yaml
-  logger:
-    logs:
-      custom_components.hapanel: debug
-  ```
-- Panneau (adb activé) : `adb logcat -G 4M`, puis `adb logcat | grep -i hapanel`.
-
-Ouvrez un [ticket](https://github.com/chochb/HA-Panel-Integration/issues) avec le modèle du panneau, les versions de
-l’app et de l’intégration et les lignes de journal.
+Téléchargez les diagnostics de l'écran et ouvrez un rapport de bug : [Signaler un problème](Reporting-Issues.md).
 
 </details>

@@ -23,6 +23,7 @@ HA Panel affiche vos tableaux de bord Home Assistant **en natif** sur des écran
 | tester les nouvelles versions en premier | [Canal bêta](Beta-Channel.md) |
 | revenir à l’app d’origine ou désinstaller | [App d’origine et désinstallation](Stargate-and-Uninstall.md) |
 | résoudre un problème | [Dépannage](Troubleshooting.md) |
+| signaler un problème | [Signaler un problème](Reporting-Issues.md) |
 | ajouter la prise en charge d’une carte | [Contribuer des cartes](Contributing-Cards.md) |
 | comprendre ce qui est protégé et comment | [Sécurité](Security.md) |
 

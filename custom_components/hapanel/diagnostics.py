@@ -1,48 +1,119 @@
-"""Diagnostics (ab 1.1.0): hardware report of a display for new device profiles (e.g. Sonoff NSPanel Pro).
+"""Diagnose-Download (ab 1.1.0 Hardware-Bericht; ab 3.0.1b6 Debug-Strategie Stufe 1: vollständiges Diagnose-Paket).
 
-The device download asks the app (2.32+) for its hardware report: build data, sensors, sysfs and input nodes, home
-apps. Only fields without addresses, keys or tokens are included, so the file can be attached to a GitHub issue.
+Gerät › ⋮ › „Diagnose herunterladen“ liefert alles, was für eine Fehlermeldung nötig ist, in einer Datei:
+- Versionen (Integration, HA, App, Android, Profil, Update-Kanal) und Einstellungen des Displays,
+- Selbsttest, Verlauf (wer hat Bildschirm/Schoner/Thermostat ausgelöst), Dashboard-Befunde,
+- von der App (ab 3.1b6): App-Log, Absturzberichte mit Stacktrace, Zustand von Bildschirm und Hardware,
+- den Hardware-Bericht (Sensoren, sysfs) für neue Geräteprofile.
+Alles läuft durch redact.py (keine IP-/MAC-Adressen, E-Mail, Hostnamen, Schlüssel, Tokens, Gerätenamen), damit die
+Datei an ein öffentliches GitHub-Issue gehängt werden kann. Ist das Display offline, steht der zuletzt geholte
+App-Bericht drin.
 """
 
 from __future__ import annotations
 
+import time
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import __version__ as HA_VERSION
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntry
+from homeassistant.loader import async_get_integration
 
+from . import redact
 from .const import DOMAIN
-from .devices import get_hub
+from .devices import DeviceError, get_hub
+from .update import app_version_key
 
-# Fields of the stored device that are safe to share
-_SAFE = ("model", "app_version", "width", "height", "density", "hardware", "providers")
+DIAG_APP = "3.1b6"  # erste App mit „diag_report“
+TIMEOUT = 15
+MAX_FINDINGS = 50
+# Einträge des gespeicherten Displays, die nichts zur Fehlersuche beitragen oder persönlich sind
+_SKIP = frozenset({"name", "network", "user_id", "original_home"})
+# letzter App-Bericht je Display (für offline)
+_CACHE: dict[str, dict[str, Any]] = {}
 
 
-def _device(hub: Any, dev_id: str) -> dict[str, Any]:
+async def _versions(hass: HomeAssistant) -> dict[str, Any]:
+    integration = await async_get_integration(hass, DOMAIN)
+    return {"integration": str(integration.version), "home_assistant": HA_VERSION}
+
+
+async def _request(hub: Any, dev_id: str, kind: str) -> dict[str, Any]:
+    try:
+        res = await hub.async_request(dev_id, {"type": kind}, timeout=TIMEOUT)
+    except (DeviceError, LookupError, TimeoutError):
+        return {"error": "app did not answer"}
+    rep = res.get("report") if isinstance(res, dict) else None
+    return rep if isinstance(rep, dict) else {"error": "empty answer"}
+
+
+def _findings(hass: HomeAssistant, dev_id: str) -> dict[str, Any]:
+    from .checker import get_checker
+    from .issues import problem_entries
+
+    checker = get_checker(hass)
+    res = checker.results.get(dev_id) or {}
+    if res.get("error") or "analysis" not in res:
+        return {"error": res.get("error") or "no check yet"}
+    entries = problem_entries(res["analysis"], checker.ignored.get(res.get("dashboard")))
+    return {
+        "dashboard": res.get("dashboard"),
+        "count": len(entries),
+        "entries": [
+            {"node": {k: v for k, v in e["node"].items() if k not in ("children", "findings")}, "findings": e["findings"]}
+            for e in entries[:MAX_FINDINGS]
+        ],
+    }
+
+
+async def _display(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, Any]:
+    from . import selfcheck, trace
+
     dev = hub.devices.get(dev_id) or {}
-    return {k: dev.get(k) for k in _SAFE if k in dev} | {"online": dev_id in hub.online, "hw": hub.hw.get(dev_id)}
+    online = dev_id in hub.online
+    out: dict[str, Any] = {
+        "versions": await _versions(hass) | {"app": dev.get("app_version"), "update_channel": dev.get("update_channel")},
+        "online": online,
+        "last_seen": dev.get("last_seen"),
+        "settings": {k: v for k, v in dev.items() if k not in _SKIP},
+        "screen": hub.screen.get(dev_id),
+        "hw": hub.hw.get(dev_id),
+        "self_check": await selfcheck.async_run(hass, dev_id),
+        "history": trace.get(hass).entries(dev_id),
+        "dashboard_findings": _findings(hass, dev_id),
+    }
+    if not online:
+        out["app_report"] = _CACHE.get(dev_id) or {"error": "display not connected"}
+        out["hardware_report"] = {"error": "display not connected"}
+        return out
+    if app_version_key(dev.get("app_version")) >= app_version_key(DIAG_APP):
+        rep = await _request(hub, dev_id, "diag_report")
+        if "error" not in rep:
+            rep["fetched_at"] = int(time.time())
+            _CACHE[dev_id] = rep
+        out["app_report"] = rep
+    else:
+        out["app_report"] = {"error": f"app too old for the app report (needs {DIAG_APP})"}
+    out["hardware_report"] = await _request(hub, dev_id, "hw_report")
+    return out
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: ConfigEntry) -> dict[str, Any]:
     hub = get_hub(hass)
     await hub.async_load()
-    return {"displays": [_device(hub, dev_id) for dev_id in hub.devices]}
+    displays = [
+        {"model": d.get("model"), "app_version": d.get("app_version"), "online": i in hub.online, "update_channel": d.get("update_channel")}
+        for i, d in hub.devices.items()
+    ]
+    return redact.data({"versions": await _versions(hass), "options": dict(entry.options), "displays": displays})
 
 
 async def async_get_device_diagnostics(hass: HomeAssistant, entry: ConfigEntry, device: DeviceEntry) -> dict[str, Any]:
     hub = get_hub(hass)
     await hub.async_load()
     dev_id = next((i[1] for i in device.identifiers if i[0] == DOMAIN), None)
-    if dev_id is None:
+    if dev_id is None or dev_id not in hub.devices:
         return {"error": "not a HA Panel display"}
-    out: dict[str, Any] = {"display": _device(hub, dev_id)}
-    if dev_id not in hub.online:
-        out["report"] = {"error": "display not connected"}
-        return out
-    try:
-        res = await hub.async_request(dev_id, {"type": "hw_report"}, timeout=15)
-        out["report"] = res.get("report") or {"error": "app does not support the hardware report (needs 2.32)"}
-    except (LookupError, TimeoutError):
-        out["report"] = {"error": "app did not answer (needs 2.32)"}
-    return out
+    return redact.data(await _display(hass, hub, dev_id))

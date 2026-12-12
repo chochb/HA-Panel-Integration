@@ -23,6 +23,7 @@ HA Panel wyświetla pulpity Home Assistant **natywnie** na panelach ściennych i
 | testować nowe wersje jako pierwszy | [Kanał beta](Beta-Channel.md) |
 | wrócić do oryginalnej aplikacji lub odinstalować | [Oryginalna aplikacja i odinstalowanie](Stargate-and-Uninstall.md) |
 | rozwiązać problem | [Rozwiązywanie problemów](Troubleshooting.md) |
+| zgłosić problem | [Zgłaszanie problemów](Reporting-Issues.md) |
 | dodać obsługę karty | [Dodawanie kart](Contributing-Cards.md) |
 | zrozumieć, co i jak jest chronione | [Bezpieczeństwo](Security.md) |
 

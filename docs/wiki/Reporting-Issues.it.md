@@ -1,0 +1,29 @@
+# Segnalare un problema
+
+Qualcosa non funziona? Un solo file ci dice quasi tutto. Allegalo a ogni segnalazione di bug.
+
+## 1. Scaricare la diagnostica
+
+Impostazioni › Dispositivi e servizi › HA Panel › il tuo display › ⋮ › **Scarica diagnostica**.
+
+Il file contiene le versioni, le impostazioni del display, l'autotest, la cronologia (cosa ha acceso o spento lo schermo e perché), i rilievi della dashboard, il log dell'app (ultime 500 righe), i rapporti di crash con stack trace (app 3.1 o successiva), lo stato di schermo e hardware e il rapporto hardware.
+
+**Non** contiene indirizzi IP o MAC, indirizzi e-mail, nomi host, chiavi, token né il nome del display. Dagli comunque un'occhiata prima di caricarlo.
+
+Display offline? Il file contiene comunque l'ultimo rapporto dell'app ricevuto da Home Assistant.
+
+## 2. Facoltativo: log di debug
+
+Solo se te lo chiediamo, o per problemi di installazione o lato Home Assistant: Impostazioni › Dispositivi e servizi › HA Panel › ⋮ › **Abilita il log di debug**, riproduci il problema, poi **Disabilita il log di debug**. Home Assistant scarica il file di log.
+
+> [!WARNING]
+> Questo log viene da Home Assistant e **non** è anonimizzato da HA Panel. Cerca indirizzi IP e nomi prima di caricarlo.
+
+## 3. Aprire la segnalazione
+
+[Nuova segnalazione di bug](https://github.com/chochb/HA-Panel-Integration/issues/new?template=bug_report.yml): cosa hai fatto, cosa ti aspettavi, cosa è successo, poi trascina i file.
+
+## Suggerimenti
+
+- Annota l'ora: cronologia e log hanno l'orario.
+- Per problemi di visualizzazione una foto o uno screenshot aiuta molto.
