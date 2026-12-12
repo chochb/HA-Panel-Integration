@@ -106,6 +106,8 @@ krijgt de primaire kleur zodra loslaten wisselt.
 | *Gebaar* | je eigen opgenomen gebaren, op naam |
 | *Knop n*, *Aan/uit-knop*, *Ingang n druk* | `short`, `double`, `triple`, `long` |
 
+> **Welke veegbewegingen worden gemeld?** Vegen met één vinger dat midden op het scherm begint, wordt *niet* gemeld – dat is gewoon scrollen en schuifregelaars bedienen. Gemeld worden veegbewegingen met één vinger die **aan de schermrand beginnen** en vegen met **2 of 3 vingers** overal, in elke richting. Panelen waarvan het touchscreen maar één vinger herkent (bijv. Sonoff NSPanel Pro) hebben daarom alleen het vegen vanaf de rand.
+
 Eigen gebaren kunnen ook systeemfuncties starten: app herstarten, instellingen openen, startweergave, opnieuw verbinden.
 Standaard: **5 × tikken, dan omlaag vegen = app herstarten**.
 

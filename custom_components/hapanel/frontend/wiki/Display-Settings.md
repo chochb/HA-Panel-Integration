@@ -106,6 +106,8 @@ the primary colour once releasing will switch.
 | *Gesture* | your own recorded gestures, by name |
 | *Button n*, *Power button*, *Input n press* | `short`, `double`, `triple`, `long` |
 
+> **Which swipes are reported?** A one-finger swipe that starts in the middle of the screen is *not* reported – that is normal scrolling and moving sliders. Reported are one-finger swipes that **start at the screen edge** and swipes with **2 or 3 fingers** anywhere, in any direction. Panels whose touchscreen detects only one finger (e.g. Sonoff NSPanel Pro) therefore only have the edge swipes.
+
 Own gestures can also trigger system functions: restart app, open settings, start page, reconnect.
 Default: **tap 5 × then swipe down = restart app**.
 
