@@ -71,6 +71,7 @@ async def test_device_diagnostics(hass: HomeAssistant, hass_ws_client) -> None:
     assert "ws://<host>" in out["app_report"]["log"][0] and "<ip>" in out["app_report"]["log"][0]
     assert out["hardware_report"]["sensors"][0]["name"] == "LTR-578 Proximity"
     assert "network" not in out["settings"] and "name" not in out["settings"]
+    assert out["settings"]["device_id"] == redact.REDACTED
 
     # offline: zuletzt geholter App-Bericht bleibt
     await device.close()

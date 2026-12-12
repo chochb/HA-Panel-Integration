@@ -16,7 +16,7 @@ REDACTED = "**REDACTED**"
 # Felder, die nie im Download stehen (Adressen, Schlüssel, Konten); den Gerätenamen entfernt diagnostics.py
 KEYS = frozenset({
     "network", "mac", "ip", "host", "address", "ssid", "bssid", "token", "access_token", "refresh_token",
-    "password", "user_id", "serial", "android_id", "login", "pixabay_key", "api_key",
+    "password", "user_id", "user_name", "device_id", "serial", "android_id", "login", "pixabay_key", "api_key",
 })
 
 _RULES: tuple[tuple[re.Pattern[str], str], ...] = (

@@ -3,6 +3,10 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1b7 (beta)
+
+- Diagnostics: the display's Android ID and the app's login user name are removed from the download as well.
+
 ## 3.0.1b6 (beta)
 
 - Diagnostics for bug reports: the display's **Download diagnostics** now holds everything needed for an issue in one
