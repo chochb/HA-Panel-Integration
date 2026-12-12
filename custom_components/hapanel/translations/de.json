@@ -201,6 +201,16 @@
       },
       "op_mode": {
         "name": "Modus"
+      },
+      "voice_tone": {
+        "name": "Aktivwort-Ton",
+        "state": {
+          "blip": "Blip",
+          "chime": "Zwei-Ton-Gong",
+          "computer": "Computer",
+          "robot": "Roboter",
+          "click": "Klick"
+        }
       }
     },
     "sensor": {
@@ -375,6 +385,9 @@
       },
       "voice_sensitivity": {
         "name": "Aktivwort-Empfindlichkeit"
+      },
+      "voice_tone_volume": {
+        "name": "Lautstärke Aktivwort-Ton"
       }
     },
     "update": {

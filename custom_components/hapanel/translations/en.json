@@ -201,6 +201,16 @@
       },
       "op_mode": {
         "name": "Mode"
+      },
+      "voice_tone": {
+        "name": "Wake-word tone",
+        "state": {
+          "blip": "Blip",
+          "chime": "Two-note chime",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Click"
+        }
       }
     },
     "sensor": {
@@ -375,6 +385,9 @@
       },
       "voice_sensitivity": {
         "name": "Wake word sensitivity"
+      },
+      "voice_tone_volume": {
+        "name": "Wake-word tone volume"
       }
     },
     "update": {

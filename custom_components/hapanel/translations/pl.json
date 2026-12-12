@@ -123,6 +123,16 @@
       },
       "op_mode": {
         "name": "Tryb"
+      },
+      "voice_tone": {
+        "name": "Dźwięk słowa aktywującego",
+        "state": {
+          "blip": "Blip",
+          "chime": "Dzwonek dwutonowy",
+          "computer": "Komputer",
+          "robot": "Robot",
+          "click": "Klik"
+        }
       }
     },
     "sensor": {
@@ -297,6 +307,9 @@
       },
       "voice_sensitivity": {
         "name": "Czułość słowa aktywującego"
+      },
+      "voice_tone_volume": {
+        "name": "Głośność dźwięku aktywacji"
       }
     },
     "update": {

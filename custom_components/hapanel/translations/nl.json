@@ -123,6 +123,16 @@
       },
       "op_mode": {
         "name": "Modus"
+      },
+      "voice_tone": {
+        "name": "Activeringswoord-toon",
+        "state": {
+          "blip": "Blip",
+          "chime": "Twee-tonig belletje",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Klik"
+        }
       }
     },
     "sensor": {
@@ -297,6 +307,9 @@
       },
       "voice_sensitivity": {
         "name": "Gevoeligheid activeringswoord"
+      },
+      "voice_tone_volume": {
+        "name": "Volume activeringswoord-toon"
       }
     },
     "update": {

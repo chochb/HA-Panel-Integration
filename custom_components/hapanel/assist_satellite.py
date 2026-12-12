@@ -6,7 +6,8 @@ die Ereignisse (Spracherkennung, Antwort, TTS-Adresse) als ``voice_event`` ans D
 Ansagen (assist_satellite.announce / start_conversation) gehen als ``voice_announce``.
 
 Konfiguration je Display in devices[dev_id]["voice"]: enabled, wake_word (okay_nabu, hey_jarvis, alexa, hey_mycroft),
-sensitivity (0–100, 50 = Vorgabe des Modells), sound (Ton beim Aktivwort).
+sensitivity (0–100, 50 = Vorgabe des Modells), sound (Ton beim Aktivwort), ab 3.0.2b1 (HA-Panel#48) tone (TONES) und
+tone_volume (0–100) – ältere Apps ignorieren beides und spielen ihren festen Ton.
 """
 
 from __future__ import annotations
@@ -33,7 +34,9 @@ _LOGGER = logging.getLogger(__name__)
 
 SIGNAL_VOICE = f"{DOMAIN}_voice"
 WAKE_WORDS = {"okay_nabu": "Okay Nabu", "hey_jarvis": "Hey Jarvis", "alexa": "Alexa", "hey_mycroft": "Hey Mycroft"}
-DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensitivity": 50, "sound": True}
+TONES = ("blip", "chime", "computer", "robot", "click")
+DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensitivity": 50, "sound": True,
+                            "tone": "blip", "tone_volume": 70}
 ANNOUNCE_TIMEOUT = 120.0
 
 
@@ -42,6 +45,9 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     if cfg["wake_word"] not in WAKE_WORDS:
         cfg["wake_word"] = DEFAULTS["wake_word"]
     cfg["sensitivity"] = max(0, min(100, int(cfg.get("sensitivity") or 0)))
+    if cfg["tone"] not in TONES:
+        cfg["tone"] = DEFAULTS["tone"]
+    cfg["tone_volume"] = max(0, min(100, int(cfg.get("tone_volume") or 0)))
     return cfg
 
 

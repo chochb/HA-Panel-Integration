@@ -986,5 +986,14 @@
   "Zeitplan-Helfer (Einstellungen › Geräte & Dienste › Helfer › Zeitplan): Beginnt ein Block, schaltet der Modus ein; endet er, geht es zurück zu Standard. Von Hand umschalten geht trotzdem, der nächste Block schaltet wieder.": "Ayudante de horario (Ajustes › Dispositivos y servicios › Ayudantes › Horario): al empezar un bloque se activa el modo; al terminar, vuelve a Estándar. Cambiar a mano sigue siendo posible; el siguiente bloque vuelve a cambiar.",
   "Displays, die der Zeitplan umschaltet. Keins gewählt = der Zeitplan schaltet nichts.": "Pantallas que cambia el horario. Ninguna = el horario no cambia nada.",
   "Alle Displays: was du unten festlegst, gilt überall, wo dieser Modus aktiv ist. Nur dieses Display: zusätzliche Abweichungen nur hier, sie haben Vorrang.": "Todas las pantallas: lo que fijes abajo vale donde este modo esté activo. Solo esta pantalla: diferencias extra solo aquí, con prioridad.",
-  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Ajustes: gris = como Estándar (o del modo para todas las pantallas). ＋ fija un valor propio para este modo, ↺ lo quita."
+  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Ajustes: gris = como Estándar (o del modo para todas las pantallas). ＋ fija un valor propio para este modo, ↺ lo quita.",
+  "Ton": "Sonido",
+  "Anhören": "Escuchar",
+  "Auf dem Display abspielen": "Reproducir en la pantalla",
+  "Lautstärke": "Volumen",
+  "Blip": "Bip",
+  "Zwei-Ton-Gong": "Campanilla de dos notas",
+  "Computer": "Ordenador",
+  "Roboter": "Robot",
+  "Klick": "Clic"
 }

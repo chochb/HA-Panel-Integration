@@ -986,5 +986,14 @@
   "Zeitplan-Helfer (Einstellungen › Geräte & Dienste › Helfer › Zeitplan): Beginnt ein Block, schaltet der Modus ein; endet er, geht es zurück zu Standard. Von Hand umschalten geht trotzdem, der nächste Block schaltet wieder.": "Schedule helper (Settings › Devices & services › Helpers › Schedule): when a block starts, the mode turns on; when it ends, back to Standard. Switching by hand still works; the next block switches again.",
   "Displays, die der Zeitplan umschaltet. Keins gewählt = der Zeitplan schaltet nichts.": "Displays the schedule switches. None selected = the schedule switches nothing.",
   "Alle Displays: was du unten festlegst, gilt überall, wo dieser Modus aktiv ist. Nur dieses Display: zusätzliche Abweichungen nur hier, sie haben Vorrang.": "All displays: what you set below applies wherever this mode is active. Only this display: extra deviations just here; they take precedence.",
-  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Settings: grey = as Standard (or from the mode for all displays). ＋ sets an own value for this mode, ↺ removes it."
+  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Settings: grey = as Standard (or from the mode for all displays). ＋ sets an own value for this mode, ↺ removes it.",
+  "Ton": "Sound",
+  "Anhören": "Listen",
+  "Auf dem Display abspielen": "Play on the display",
+  "Lautstärke": "Volume",
+  "Blip": "Blip",
+  "Zwei-Ton-Gong": "Two-note chime",
+  "Computer": "Computer",
+  "Roboter": "Robot",
+  "Klick": "Click"
 }

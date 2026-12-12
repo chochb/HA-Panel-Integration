@@ -986,5 +986,14 @@
   "Zeitplan-Helfer (Einstellungen › Geräte & Dienste › Helfer › Zeitplan): Beginnt ein Block, schaltet der Modus ein; endet er, geht es zurück zu Standard. Von Hand umschalten geht trotzdem, der nächste Block schaltet wieder.": "Schema-helper (Instellingen › Apparaten & diensten › Helpers › Schema): begint een blok, dan gaat de modus aan; eindigt het, terug naar Standaard. Handmatig omschakelen blijft mogelijk; het volgende blok schakelt opnieuw.",
   "Displays, die der Zeitplan umschaltet. Keins gewählt = der Zeitplan schaltet nichts.": "Displays die het schema omschakelt. Geen gekozen = het schema schakelt niets.",
   "Alle Displays: was du unten festlegst, gilt überall, wo dieser Modus aktiv ist. Nur dieses Display: zusätzliche Abweichungen nur hier, sie haben Vorrang.": "Alle displays: wat je hieronder instelt geldt overal waar deze modus actief is. Alleen dit display: extra afwijkingen alleen hier, ze gaan voor.",
-  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Instellingen: grijs = zoals Standaard (of van de modus voor alle displays). ＋ legt een eigen waarde voor deze modus vast, ↺ haalt hem weg."
+  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Instellingen: grijs = zoals Standaard (of van de modus voor alle displays). ＋ legt een eigen waarde voor deze modus vast, ↺ haalt hem weg.",
+  "Ton": "Geluid",
+  "Anhören": "Beluisteren",
+  "Auf dem Display abspielen": "Afspelen op het display",
+  "Lautstärke": "Volume",
+  "Blip": "Blip",
+  "Zwei-Ton-Gong": "Twee-tonig belletje",
+  "Computer": "Computer",
+  "Roboter": "Robot",
+  "Klick": "Klik"
 }

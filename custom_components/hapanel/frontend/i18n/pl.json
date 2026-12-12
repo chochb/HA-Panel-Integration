@@ -986,5 +986,14 @@
   "Zeitplan-Helfer (Einstellungen › Geräte & Dienste › Helfer › Zeitplan): Beginnt ein Block, schaltet der Modus ein; endet er, geht es zurück zu Standard. Von Hand umschalten geht trotzdem, der nächste Block schaltet wieder.": "Pomocnik harmonogramu (Ustawienia › Urządzenia i usługi › Pomocnicy › Harmonogram): gdy zaczyna się blok, tryb się włącza; gdy się kończy, powrót do Standardowego. Ręczne przełączanie działa; następny blok przełączy znowu.",
   "Displays, die der Zeitplan umschaltet. Keins gewählt = der Zeitplan schaltet nichts.": "Wyświetlacze przełączane przez harmonogram. Brak = harmonogram nic nie przełącza.",
   "Alle Displays: was du unten festlegst, gilt überall, wo dieser Modus aktiv ist. Nur dieses Display: zusätzliche Abweichungen nur hier, sie haben Vorrang.": "Wszystkie wyświetlacze: to, co ustawisz poniżej, obowiązuje wszędzie, gdzie tryb jest aktywny. Tylko ten wyświetlacz: dodatkowe odstępstwa tylko tutaj, mają pierwszeństwo.",
-  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Ustawienia: szare = jak Standardowy (lub z trybu dla wszystkich wyświetlaczy). ＋ ustawia własną wartość dla tego trybu, ↺ ją usuwa."
+  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Ustawienia: szare = jak Standardowy (lub z trybu dla wszystkich wyświetlaczy). ＋ ustawia własną wartość dla tego trybu, ↺ ją usuwa.",
+  "Ton": "Dźwięk",
+  "Anhören": "Odsłuchaj",
+  "Auf dem Display abspielen": "Odtwórz na wyświetlaczu",
+  "Lautstärke": "Głośność",
+  "Blip": "Blip",
+  "Zwei-Ton-Gong": "Dzwonek dwutonowy",
+  "Computer": "Komputer",
+  "Roboter": "Robot",
+  "Klick": "Klik"
 }

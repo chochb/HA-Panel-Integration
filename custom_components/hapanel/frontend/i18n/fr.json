@@ -986,5 +986,14 @@
   "Zeitplan-Helfer (Einstellungen › Geräte & Dienste › Helfer › Zeitplan): Beginnt ein Block, schaltet der Modus ein; endet er, geht es zurück zu Standard. Von Hand umschalten geht trotzdem, der nächste Block schaltet wieder.": "Assistant planning (Paramètres › Appareils et services › Entrées › Planning) : au début d’un bloc le mode s’active ; à la fin, retour à Standard. Le changement manuel reste possible ; le bloc suivant rechange.",
   "Displays, die der Zeitplan umschaltet. Keins gewählt = der Zeitplan schaltet nichts.": "Écrans que le planning change. Aucun = le planning ne change rien.",
   "Alle Displays: was du unten festlegst, gilt überall, wo dieser Modus aktiv ist. Nur dieses Display: zusätzliche Abweichungen nur hier, sie haben Vorrang.": "Tous les écrans : ce que vous réglez ci-dessous vaut partout où ce mode est actif. Seulement cet écran : écarts supplémentaires ici seulement, prioritaires.",
-  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Réglages : gris = comme Standard (ou du mode pour tous les écrans). ＋ fixe une valeur propre à ce mode, ↺ l’enlève."
+  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Réglages : gris = comme Standard (ou du mode pour tous les écrans). ＋ fixe une valeur propre à ce mode, ↺ l’enlève.",
+  "Ton": "Son",
+  "Anhören": "Écouter",
+  "Auf dem Display abspielen": "Jouer sur l'écran",
+  "Lautstärke": "Volume",
+  "Blip": "Bip",
+  "Zwei-Ton-Gong": "Carillon deux notes",
+  "Computer": "Ordinateur",
+  "Roboter": "Robot",
+  "Klick": "Clic"
 }

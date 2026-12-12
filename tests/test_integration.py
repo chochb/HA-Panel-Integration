@@ -1600,6 +1600,36 @@ async def test_card_menu(hass: HomeAssistant, hass_ws_client) -> None:
     assert (await ws.receive_json())["success"]
 
 
+async def test_voice_tone_and_preview(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.0.2b1 (HA-Panel#48): Ton/Lautstärke speichern, ans Display schicken, Vorhören."""
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "3.2b1"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/config/voice", "device_id": "az",
+                        "changes": {"enabled": True, "tone": "robot", "tone_volume": 45}})
+    res = await ws.receive_json()
+    assert res["success"], res
+    assert res["result"]["voice"]["tone"] == "robot" and res["result"]["voice"]["tone_volume"] == 45
+    assert res["result"]["voice_tones"][0] == "blip"
+    msg = await device.receive_json()
+    while msg.get("event", {}).get("type") != "voice_config":
+        msg = await device.receive_json()
+    assert msg["event"]["config"]["tone"] == "robot"
+    await ws.send_json({"id": 2, "type": "hapanel/config/voice_preview", "device_id": "az", "tone": "chime", "volume": 30})
+    assert (await ws.receive_json())["success"]
+    msg = await device.receive_json()
+    while msg.get("event", {}).get("type") != "voice_preview":
+        msg = await device.receive_json()
+    assert msg["event"]["tone"] == "chime" and msg["event"]["volume"] == 30
+    await ws.send_json({"id": 3, "type": "hapanel/config/voice_preview", "device_id": "az", "tone": "fanfare"})
+    assert not (await ws.receive_json())["success"]
+    await ws.send_json({"id": 4, "type": "hapanel/config/voice_preview", "device_id": "wz", "tone": "chime"})
+    assert not (await ws.receive_json())["success"]
+
+
 async def test_gesture_builder(hass: HomeAssistant, hass_ws_client) -> None:
     """ab 0.61.0 (HP-108): Gesten-Builder – Liste setzen, ans Display schicken, App-Änderung ohne Rücksendung."""
     await _setup(hass)

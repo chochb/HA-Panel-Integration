@@ -72,6 +72,9 @@ SPECS: tuple[Spec, ...] = (
          options=("okay_nabu", "hey_jarvis", "alexa", "hey_mycroft")),
     Spec("voice_sensitivity", "number", "voice", "sensitivity", "mdi:tune-vertical", min=0, max=100, step=5, unit=PERCENTAGE),
     Spec("voice_sound", "switch", "voice", "sound", "mdi:bell-ring-outline"),
+    # ab 3.0.2b1 (HA-Panel#48): welcher Ton und wie laut
+    Spec("voice_tone", "select", "voice", "tone", "mdi:music-note-outline", options=("blip", "chime", "computer", "robot", "click")),
+    Spec("voice_tone_volume", "number", "voice", "tone_volume", "mdi:volume-medium", min=0, max=100, step=5, unit=PERCENTAGE),
     Spec("auto_mode_source", "select", "auto_mode", "source", "mdi:theme-light-dark", options=("sun", "times")),
 )
 KEYS: tuple[str, ...] = tuple(s.key for s in SPECS)

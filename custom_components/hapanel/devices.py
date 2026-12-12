@@ -807,7 +807,7 @@ class DeviceHub:
             send(assist_satellite.payload(dev))
 
     async def async_set_voice_config(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
-        """Sprachassistent ändern: enabled, wake_word, sensitivity (0–100), sound. Liefert den neuen Stand."""
+        """Sprachassistent ändern: enabled, wake_word, sensitivity (0–100), sound, tone, tone_volume. Liefert den neuen Stand."""
         from . import assist_satellite
 
         await self.async_load()
@@ -823,6 +823,11 @@ class DeviceHub:
             cfg["wake_word"] = changes["wake_word"]
         if "sensitivity" in changes:
             cfg["sensitivity"] = max(0, min(100, int(changes["sensitivity"])))
+        # ab 3.0.2b1 (HA-Panel#48): Ton und Lautstärke beim Aktivwort
+        if changes.get("tone") in assist_satellite.TONES:
+            cfg["tone"] = changes["tone"]
+        if "tone_volume" in changes:
+            cfg["tone_volume"] = max(0, min(100, int(changes["tone_volume"])))
         dev["voice"] = cfg
         self._save()
         if cfg["enabled"] != old_enabled:

@@ -123,6 +123,16 @@
       },
       "op_mode": {
         "name": "Modo"
+      },
+      "voice_tone": {
+        "name": "Tono de la palabra de activación",
+        "state": {
+          "blip": "Bip",
+          "chime": "Campanilla de dos notas",
+          "computer": "Ordenador",
+          "robot": "Robot",
+          "click": "Clic"
+        }
       }
     },
     "sensor": {
@@ -297,6 +307,9 @@
       },
       "voice_sensitivity": {
         "name": "Sensibilidad de activación"
+      },
+      "voice_tone_volume": {
+        "name": "Volumen del tono de activación"
       }
     },
     "update": {

@@ -3182,6 +3182,10 @@ class HaPanelPanel extends HTMLElement {
   _voice(d) {
     const v = d.voice || {};
     const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
+    const tones = { blip: this._t("Blip"), chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick") };
+    const toneName = (x) => tones[x] || x;
+    const preview = () => this._hass.callWS({ type: "hapanel/config/voice_preview", device_id: d.id, tone: v.tone || "blip", volume: v.tone_volume ?? 70 })
+      .catch((e) => { this._msg = this._t("Fehler: {0}", e.message || e); this._render(); });
     const card = this._card(this._t("Sprachassistent"), { help: this._t("Aktivwort auf dem Display, Antwort vom Assistenten in HA") });
     const c = card.content;
     this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }), this._eyeFor(d, "voice_assistant"));
@@ -3189,10 +3193,16 @@ class HaPanelPanel extends HTMLElement {
     c.append(this._eyed(this._row(this._t("Aktivwort"), { help: this._t("Den Assistenten wählt die Entität „Assistent“ des Displays") }, this._pick(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))), d, "voice_wake_word"));
     // ab 3.0.0b7 (HP-135): Untermenü „Erkennung“ statt „Erweitert“
     c.append(this._tiles("features-voice", [{ id: "detect", icon: "mdi:microphone-settings", color: "var(--blue-color, #2196f3)", title: this._t("Erkennung"),
-      sum: [this._t("Empfindlichkeit {0} %", v.sensitivity ?? "–"), this._t("Ton {0}", v.sound ? this._t("an") : this._t("aus"))].join(" · "), rows: [
+      sum: [this._t("Empfindlichkeit {0} %", v.sensitivity ?? "–"), v.sound ? toneName(v.tone) : this._t("Ton {0}", this._t("aus"))].join(" · "), rows: [
         this._eyed(this._row(this._t("Empfindlichkeit"), { help: this._t("Höher: erkennt leiser und weiter weg, aber öfter versehentlich") },
           this._num(v.sensitivity, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ sensitivity: x }))), d, "voice_sensitivity"),
-        this._eyed(this._row(this._t("Ton beim Aktivwort"), null, this._toggle(v.sound, (on) => save({ sound: on }))), d, "voice_sound")] }]));
+        this._eyed(this._row(this._t("Ton beim Aktivwort"), null, this._toggle(v.sound, (on) => save({ sound: on }))), d, "voice_sound"),
+        // ab 3.0.2b1 (HA-Panel#48): Ton und Lautstärke wählbar, Vorhören auf dem Display (App ab 3.2b1)
+        v.sound ? this._eyed(this._row(this._t("Ton"), null,
+          this._pick(v.tone || "blip", (d.voice_tones || []).map((x) => [x, toneName(x)]), (x) => save({ tone: x })),
+          this._el("button", { class: "t", title: this._t("Auf dem Display abspielen"), onclick: () => preview() }, this._t("Anhören"))), d, "voice_tone") : null,
+        v.sound ? this._eyed(this._row(this._t("Lautstärke"), null,
+          this._num(v.tone_volume ?? 70, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ tone_volume: x }))), d, "voice_tone_volume") : null] }]));
     return card;
   }
 

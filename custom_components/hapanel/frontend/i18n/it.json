@@ -986,5 +986,14 @@
   "Zeitplan-Helfer (Einstellungen › Geräte & Dienste › Helfer › Zeitplan): Beginnt ein Block, schaltet der Modus ein; endet er, geht es zurück zu Standard. Von Hand umschalten geht trotzdem, der nächste Block schaltet wieder.": "Helper pianificazione (Impostazioni › Dispositivi e servizi › Aiutanti › Pianificazione): all’inizio di un blocco la modalità si attiva; alla fine torna a Standard. Si può comunque cambiare a mano; il blocco successivo cambia di nuovo.",
   "Displays, die der Zeitplan umschaltet. Keins gewählt = der Zeitplan schaltet nichts.": "Display che la pianificazione cambia. Nessuno = la pianificazione non cambia nulla.",
   "Alle Displays: was du unten festlegst, gilt überall, wo dieser Modus aktiv ist. Nur dieses Display: zusätzliche Abweichungen nur hier, sie haben Vorrang.": "Tutti i display: ciò che imposti sotto vale ovunque questa modalità sia attiva. Solo questo display: differenze extra solo qui, con priorità.",
-  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Impostazioni: grigio = come Standard (o dalla modalità per tutti i display). ＋ imposta un valore proprio per questa modalità, ↺ lo toglie."
+  "Einstellungen: grau = wie Standard (oder vom Modus für alle Displays). ＋ legt einen eigenen Wert für diesen Modus fest, ↺ nimmt ihn zurück.": "Impostazioni: grigio = come Standard (o dalla modalità per tutti i display). ＋ imposta un valore proprio per questa modalità, ↺ lo toglie.",
+  "Ton": "Suono",
+  "Anhören": "Ascolta",
+  "Auf dem Display abspielen": "Riproduci sul display",
+  "Lautstärke": "Volume",
+  "Blip": "Bip",
+  "Zwei-Ton-Gong": "Carillon a due note",
+  "Computer": "Computer",
+  "Roboter": "Robot",
+  "Klick": "Clic"
 }
