@@ -3,6 +3,40 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1
+
+Stable release of 3.0.1b1–3.0.1rc3. Needs app 3.1 for the features marked *(app 3.1)*.
+
+### New features
+
+- **Modes** *(app 3.1)*: sets of settings per display, like Focus on iOS. Presets *Do not disturb*, *Focus* and *Sleep*, plus your own modes. A mode stores only what differs from *Standard*; switching back restores everything.
+  - A mode can change screen (brightness, auto-off, touch/proximity wake, start page), screensaver (on/off, content, timing, dimming, weather effects), notifications (action, mute, live badges), touch sound and voice assistant, light/dark, theme, title bar, dashboard and presence actions.
+  - Switch per display with the new select **Mode**, the action `hapanel.set_mode` (displays or areas, optional duration or end time), a schedule helper per mode, or the quick selection in Overview › Now (mode plus 1/3/8 hours). System › Modes is for editing and explains every field.
+  - Optional *Mode icon* in the screensaver's badge bar (Notifications › Live badges).
+- **Diagnostics for bug reports** *(app 3.1)*: *Download diagnostics* holds everything for an issue in one anonymised file (versions, settings, self-check, history, findings, hardware, app log, crash reports). Buttons *Download diagnostics* and *Report a problem* (GitHub form with versions filled in) under System › Self-check. New wiki page *Reporting issues*.
+- **Verbose logging** *(app 3.1)*: *Enable debug logging* on the integration also switches all displays to verbose logging; their lines appear in the Home Assistant log under `custom_components.hapanel.app`.
+- **Grafit Cards 0.1.2**: camera card and low-battery list prepared for the app ([HA-Panel#45](https://github.com/chochb/HA-Panel/issues/45)).
+
+### Improvements
+
+- System › View: *Show all* and *Default* ask first; *Default* lists the entities it removes and the automations, scripts, scenes, groups and helpers that use them.
+- Shelly Wall Displays: Stargate's own brightness automation (lux, dim after 5 s, radar wake) is switched off while HA Panel runs and restored when switching back or uninstalling – it made the XL flash and show the dashboard faintly while "off".
+- Sonoff NSPanel Pro proximity sensor: attributes `raw`, `range`, `far_level`, `resting_level`, `threshold` for diagnosis ([#38](https://github.com/chochb/HA-Panel-Integration/issues/38)).
+- The former *Mode* select (light/dark/automatic) is now called **Light/Dark**; entities are renamed and a repair lists automations and scripts that still use the old ID.
+- Wiki: notification blueprint section, which swipes are reported, *Reporting issues*, in all seven languages.
+
+### Optimizations
+
+- Ready for Home Assistant 2027.11: the thermostat uses the new `native_*` temperature properties (older HA keeps the old names).
+- Start-up jobs use Home Assistant's `async_at_started`; the modes start-up no longer runs outside the event loop.
+- App update: device name read the way Home Assistant now expects (no deprecation warning).
+
+### Bugfixes
+
+- A display approved via the repair got no HA device and no entities until the integration was reloaded, when its MAC was still registered on another HA Panel device (e.g. after a factory reset). Deleting a merged device now forgets every display on it, and a known display whose HA device is missing gets it back when it connects.
+- Reloading the integration logged "Unable to remove unknown job listener".
+- Diagnostics no longer contain the display's Android ID or the app's login user name.
+
 ## 3.0.1rc3 (beta)
 
 - Fix: a display approved via the repair (known display, new key) got no HA device and no entities until the
