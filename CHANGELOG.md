@@ -3,6 +3,10 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1rc1 (beta)
+
+- Modes: new option *Mode icon* (Notifications › Live badges › In the screensaver, default off): while a mode other than Standard is active, its icon sits on the left of the screensaver's badge bar. App 3.1rc2.
+
 ## 3.0.1b10 (beta)
 
 - Modes: after a temporary mode runs out, the source is now *timer* (was *schedule*). App 3.1b10: "until HH:MM" in the settings, *Light/Dark* label.

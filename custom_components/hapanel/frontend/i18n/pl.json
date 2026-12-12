@@ -971,5 +971,7 @@
   "wie Standard: {0}": "jak Standard: {0}",
   "z. B. Party, Urlaub, Kinder": "np. Impreza, Urlop, Dzieci",
   "{0} Abweichungen": "{0} odstępstw",
-  "App: Modus wählen": "Aplikacja: wybierz tryb"
+  "App: Modus wählen": "Aplikacja: wybierz tryb",
+  "Modus-Symbol": "Ikona trybu",
+  "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "Gdy aktywny jest tryb inny niż Standardowy (np. Nie przeszkadzać), jego ikona pojawia się po lewej na pasku plakietek wygaszacza"
 }

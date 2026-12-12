@@ -971,5 +971,7 @@
   "wie Standard: {0}": "comme Standard : {0}",
   "z. B. Party, Urlaub, Kinder": "p. ex. Fête, Vacances, Enfants",
   "{0} Abweichungen": "{0} écarts",
-  "App: Modus wählen": "App : choisir le mode"
+  "App: Modus wählen": "App : choisir le mode",
+  "Modus-Symbol": "Icône du mode",
+  "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "Si un mode autre que Standard est actif (p. ex. Ne pas déranger), son icône apparaît à gauche de la barre de badges de l'économiseur"
 }

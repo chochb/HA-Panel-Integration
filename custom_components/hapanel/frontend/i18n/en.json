@@ -971,5 +971,7 @@
   "wie Standard: {0}": "as Standard: {0}",
   "z. B. Party, Urlaub, Kinder": "e.g. Party, Holiday, Kids",
   "{0} Abweichungen": "{0} deviations",
-  "App: Modus wählen": "App: choose mode"
+  "App: Modus wählen": "App: choose mode",
+  "Modus-Symbol": "Mode icon",
+  "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "If a mode other than Standard is active (e.g. Do not disturb), its icon appears on the left of the screensaver's badge bar"
 }

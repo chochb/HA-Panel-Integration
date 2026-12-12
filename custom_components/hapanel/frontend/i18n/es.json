@@ -971,5 +971,7 @@
   "wie Standard: {0}": "como Estándar: {0}",
   "z. B. Party, Urlaub, Kinder": "p. ej. Fiesta, Vacaciones, Niños",
   "{0} Abweichungen": "{0} desviaciones",
-  "App: Modus wählen": "App: elegir modo"
+  "App: Modus wählen": "App: elegir modo",
+  "Modus-Symbol": "Icono del modo",
+  "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "Si hay activo un modo distinto de Estándar (p. ej. No molestar), su icono aparece a la izquierda de la barra de insignias del salvapantallas"
 }

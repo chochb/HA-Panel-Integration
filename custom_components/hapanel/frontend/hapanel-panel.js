@@ -2956,10 +2956,13 @@ class HaPanelPanel extends HTMLElement {
     const POS = { start: this._t("Links"), center: this._t("Mittig"), end: this._t("Rechts") };
     c.append(this._tiles("look-badges", [
       { id: "saver", icon: "mdi:monitor-star", color: "var(--purple-color, #9c27b0)", title: this._t("Im Bildschirmschoner"),
-        sum: b.saver ? (b.saver_tap === "close" ? this._t("an · Schoner beenden") : this._t("an · Schoner bleibt")) : this._t("aus"),
+        sum: [b.saver ? (b.saver_tap === "close" ? this._t("an · Schoner beenden") : this._t("an · Schoner bleibt")) : this._t("aus"), b.saver_mode ? this._t("Modus-Symbol") : null].filter(Boolean).join(" · "),
         rows: [this._row(this._t("Im Bildschirmschoner"), { help: this._t("Laufende Live-Aktivitäten als Badges auch im Bildschirmschoner zeigen") },
       this._toggle(!!b.saver, (on) => save({ saver: on }))), b.saver ? this._sub(this._row(this._t("Tippen im Schoner"), { help: this._t("Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.") },
-      this._pick(b.saver_tap || "keep", [["keep", this._t("Schoner bleibt")], ["close", this._t("Schoner beenden")]], (x) => save({ saver_tap: x })))) : null] },
+      this._pick(b.saver_tap || "keep", [["keep", this._t("Schoner bleibt")], ["close", this._t("Schoner beenden")]], (x) => save({ saver_tap: x })))) : null,
+      // ab 3.0.1rc1 (App ab 3.1rc2): Modus-Symbol links in der Badge-Leiste des Schoners
+      this._row(this._t("Modus-Symbol"), { help: this._t("Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners") },
+        this._toggle(!!b.saver_mode, (on) => save({ saver_mode: on })))] },
       { id: "row", icon: "mdi:dots-horizontal-circle-outline", color: "var(--blue-color, #2196f3)", title: this._t("Badge-Leiste"),
         sum: [sel.length && sel.length < opts.length ? this._t("{0} Seiten", sel.length) : this._t("Alle Seiten"), POS[b.pos || "center"]].join(" · "),
         rows: [this._row(this._t("Anzeigen auf"), { help: this._t("Auf welchen Seiten des Dashboards die Live-Badges erscheinen") }, opts.length > 1 ? multi : this._el("span", { class: "val" }, this._t("Alle Seiten"))),

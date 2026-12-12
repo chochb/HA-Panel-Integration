@@ -124,9 +124,9 @@ def build(message: str, title: str | None, data: dict[str, Any] | None, now: flo
 
 # ab 0.59.0: Dynamic Badges (App ab 2.28) – an/aus, Leiste anlegen, Seiten (Pfad oder Nummer; leer = alle), Einsortierung
 # ab 2.4.0 (HP-116): mode bar = Live-Aktivität als Leiste (wegwischen → Badge), badge = gleich als Badge;
-# saver = Live-Badges auch im Bildschirmschoner; saver_tap keep = Tippen darauf lässt den Schoner stehen, close beendet ihn
+# saver = Live-Badges auch im Bildschirmschoner; saver_mode = Modus-Symbol im Schoner; saver_tap keep = Tippen darauf lässt den Schoner stehen, close beendet ihn
 BADGE_DEFAULTS: dict[str, Any] = {"enabled": True, "row": True, "views": [], "pos": "center", "mode": "bar", "saver": True,
-                                  "saver_tap": "keep", "badge_tap": "live"}
+                                  "saver_tap": "keep", "badge_tap": "live", "saver_mode": False}
 BADGE_POS = ("center", "start", "end")
 BADGE_MODES = ("bar", "badge")
 SAVER_TAPS = ("keep", "close")
@@ -154,6 +154,9 @@ def badge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
         out["saver_tap"] = raw["saver_tap"]
     if raw.get("badge_tap") in BADGE_TAPS:
         out["badge_tap"] = raw["badge_tap"]
+    # ab 3.0.1rc1 (App ab 3.1rc2): Symbol des aktiven Modus links in der Badge-Leiste des Schoners
+    if "saver_mode" in raw:
+        out["saver_mode"] = bool(raw["saver_mode"])
     return out
 
 
