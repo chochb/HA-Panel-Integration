@@ -335,13 +335,15 @@ async def async_remove_config_entry_device(hass: HomeAssistant, entry: ConfigEnt
     """
     from . import switchover
 
-    dev_id = next((i for d, i in device.identifiers if d == DOMAIN), None)
-    if dev_id is None:
-        return True
+    # ab 3.0.1rc3 (HP-140): alle Kennungen des Geräts – ein (z. B. per gleicher MAC) zusammengelegtes Gerät trägt mehrere;
+    # bisher wurde nur das erste Display vergessen, das zweite blieb bekannt, aber ohne Gerät und Entitäten
+    dev_ids = sorted(i for d, i in device.identifiers if d == DOMAIN)
     hub = get_hub(hass)
-    if dev_id in hub.online and (hub.devices.get(dev_id) or {}).get("app") != "stargate":
-        raise HomeAssistantError("Display ist verbunden: bitte in der Seitenleiste HA Panel → App → „HA Panel deinstallieren“ verwenden")
-    await switchover.async_forget(hass, dev_id, remove_device=False)
+    for dev_id in dev_ids:
+        if dev_id in hub.online and (hub.devices.get(dev_id) or {}).get("app") != "stargate":
+            raise HomeAssistantError("Display ist verbunden: bitte in der Seitenleiste HA Panel → App → „HA Panel deinstallieren“ verwenden")
+    for dev_id in dev_ids:
+        await switchover.async_forget(hass, dev_id, remove_device=False)
     return True
 
 

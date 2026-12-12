@@ -209,7 +209,7 @@ async def async_setup_display_platform(
     from . import layout
 
     @callback
-    def _sync(dev_id: str, initial: bool = False) -> None:
+    def _sync(dev_id: str, readd: bool = False) -> None:
         # ab 3.0.0b1: entferntes Display vergessen, sonst fehlen nach erneuter Einrichtung (gleiche Kennung, ohne
         # HA-Neustart) alle Entitäten, die es vorher schon gab (Befund Onboarding-Simulation)
         if dev_id not in hub.devices:
@@ -218,6 +218,11 @@ async def async_setup_display_platform(
             return
         new: list[Entity] = []
         reg = er.async_get(hass)
+        if readd and domain:
+            # ab 3.0.1rc3 (HP-140): bekanntes Display ohne HA-Gerät (gelöscht) – Entitäten ohne Registereintrag neu anlegen
+            for uid in [u for u in added if u.startswith(f"{dev_id}_")]:
+                if reg.async_get_entity_id(domain, DOMAIN, uid) is None:
+                    added.discard(uid)
         for ent in factory(hub, dev_id):
             uid = ent.unique_id
             # ab 0.51.1 (HP-091): Einstellungen nur der Seitenleiste ohne Entität (außer „auch im Gerät zeigen“)
@@ -252,6 +257,6 @@ async def async_setup_display_platform(
                 reg.async_remove(e.entity_id)
 
     for dev_id in list(hub.devices):
-        _sync(dev_id, True)
+        _sync(dev_id)
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_NEW_DEVICE, _sync))
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_PROVIDERS, _sync))

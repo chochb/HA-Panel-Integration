@@ -8,7 +8,8 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 - Fix: a display approved via the repair (known display, new key) got no HA device and no entities until the
   integration was reloaded. Cause: its MAC was still registered on another HA Panel device (e.g. after a factory reset
   with a new device ID, or emulators sharing a MAC), so HA refused the device. The MAC is now only attached when no
-  other HA Panel device holds it.
+  other HA Panel device holds it. Deleting such a merged device in HA now forgets every display on it, and a known
+  display whose HA device is missing gets its device and entities back when it connects.
 - Fix: reloading the integration logged "Unable to remove unknown job listener" (start-up jobs now use HA's
   `async_at_started`). The modes start-up job also no longer runs outside the event loop.
 - HA 2026.12: the thermostat entity uses the new `native_*` temperature properties (old names stop working in HA

@@ -377,6 +377,9 @@ class DeviceHub:
         self._sync_sw_version(dev_id, entry.get("app_version"), entry.get("model"))
         if is_new:
             async_dispatcher_send(self.hass, SIGNAL_NEW_DEVICE, dev_id)
+        elif display_device(self.hass, dev_id) is None:
+            # ab 3.0.1rc3 (HP-140): bekannt, aber HA-Gerät fehlt (gelöscht) – Gerät und Entitäten neu anlegen
+            async_dispatcher_send(self.hass, SIGNAL_NEW_DEVICE, dev_id, True)
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if entry["target"] and entry["target"] != info.get("dashboard"):
             self.hass.async_create_task(self._push_target(dev_id))
