@@ -17,6 +17,8 @@ from .entity import HwEntity, async_setup_display_platform, hw_relays
 from . import thermostat
 
 PRESET_MODES = ["schedule", *thermostat.TEMPS]
+# ab 3.0.1rc3 (HP-139): HA 2026.12 erwartet native_* (alte Namen hören mit 2027.11 auf); ältere HA kennen nur die alten
+_NATIVE = hasattr(ClimateEntity, "native_current_temperature")
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
@@ -28,7 +30,10 @@ class Thermostat(HwEntity, ClimateEntity):
 
     _trace_kind = "thermostat"
     _function = "relay"
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    if _NATIVE:
+        _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
+    else:  # HA < 2026.12
+        _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF]
     _attr_preset_modes = PRESET_MODES
     _attr_target_temperature_step = 0.5
@@ -75,17 +80,32 @@ class Thermostat(HwEntity, ClimateEntity):
         p = self._t.get("preset")
         return p if p in PRESET_MODES else None
 
-    @property
-    def current_temperature(self) -> float | None:
+    def _current(self) -> float | None:
         return self._t.get("current")
+
+    def _target(self) -> float | None:
+        return self._t.get("target")
+
+    if _NATIVE:
+        @property
+        def native_current_temperature(self) -> float | None:
+            return self._current()
+
+        @property
+        def native_target_temperature(self) -> float | None:
+            return self._target()
+    else:  # HA < 2026.12
+        @property
+        def current_temperature(self) -> float | None:
+            return self._current()
+
+        @property
+        def target_temperature(self) -> float | None:
+            return self._target()
 
     @property
     def current_humidity(self) -> float | None:
         return self._t.get("humidity")
-
-    @property
-    def target_temperature(self) -> float | None:
-        return self._t.get("target")
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:

@@ -3,6 +3,17 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.1rc3 (beta)
+
+- Fix: a display approved via the repair (known display, new key) got no HA device and no entities until the
+  integration was reloaded. Cause: its MAC was still registered on another HA Panel device (e.g. after a factory reset
+  with a new device ID, or emulators sharing a MAC), so HA refused the device. The MAC is now only attached when no
+  other HA Panel device holds it.
+- Fix: reloading the integration logged "Unable to remove unknown job listener" (start-up jobs now use HA's
+  `async_at_started`). The modes start-up job also no longer runs outside the event loop.
+- HA 2026.12: the thermostat entity uses the new `native_*` temperature properties (old names stop working in HA
+  2027.11); older HA versions keep the previous names.
+
 ## 3.0.1rc2 (beta)
 
 - Modes: quick selection moved to Overview › Now (mode plus 1/3/8 hours); System › Modes is for editing only and explains every field (what a mode is, ＋/↺, schedule, scope all displays vs. this display).

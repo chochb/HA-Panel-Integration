@@ -11,7 +11,6 @@ import logging
 from typing import Any
 
 from homeassistant.config_entries import SIGNAL_CONFIG_ENTRY_CHANGED, ConfigEntry, ConfigEntryChange
-from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import CoreState, Event, HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError, Unauthorized
 import voluptuous as vol
@@ -193,7 +192,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     await modes.async_migrate_theme_entity(hass)
     manager = modes.get_manager(hass)
-    entry.async_on_unload(async_at_started(hass, lambda _h: manager.start()))
+    # callback: ein schlichtes lambda liefe als HassJob im Executor (fremder Thread)
+    entry.async_on_unload(async_at_started(hass, callback(lambda _h: manager.start())))
     entry.async_on_unload(manager.stop)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     checker = get_checker(hass)
@@ -317,12 +317,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(entry.add_update_listener(lambda h, e: _fetch()))
 
-    if hass.state is CoreState.running:
+    # ab 3.0.1rc3 (HP-141): async_at_started statt async_listen_once + async_on_unload – das Abmelden eines schon
+    # gefeuerten Einmal-Listeners meldete beim Neuladen „Unable to remove unknown job listener“
+    async def _started(_hass: HomeAssistant) -> None:
         hass.async_create_task(_first_check())
-        hass.async_create_task(_fetch())
-    else:
-        entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _first_check))
-        entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _fetch))
+        await _fetch()
+
+    entry.async_on_unload(async_at_started(hass, _started))
     return True
 
 

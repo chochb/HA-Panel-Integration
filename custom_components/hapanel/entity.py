@@ -20,6 +20,22 @@ from .devices import DeviceHub, get_hub
 from .ha_compat import display_device
 
 
+def _mac_free(hass: HomeAssistant, dev_id: str, conn: tuple[str, str]) -> bool:
+    """Ab 3.0.1rc3 (HP-140): MAC nur angeben, wenn kein anderes HA-Panel-Gerät sie schon trägt.
+
+    Sonst verweigert HA („identifiers or connections … already registered“) das Anlegen des Geräts samt aller Entitäten – z. B. nach Werkseinstellung
+    (neue Kennung, gleiche MAC, altes Gerät noch da) oder bei Emulatoren mit gleicher MAC. Freigabe über die Reparatur
+    ließ das Display dann ohne Gerät und Entitäten zurück, bis die Integration neu geladen wurde.
+    """
+    reg = dr.async_get(hass)
+    own = (DOMAIN, dev_id)
+    for e in hass.config_entries.async_entries(DOMAIN):
+        for d in dr.async_entries_for_config_entry(reg, e.entry_id):
+            if conn in d.connections and own not in d.identifiers:
+                return False
+    return True
+
+
 class DisplayEntity(Entity):
     """Entität eines Wanddisplays (HA Panel)."""
 
@@ -51,8 +67,8 @@ class DisplayEntity(Entity):
             info["name"] = device_label((dev.get("name") or dev_id).split(" · ")[0])
         # MAC des Displays (ab App 0.95)
         mac = ((dev.get("network") or {}).get("mac") or "").strip()
-        if mac:
-            info["connections"] = {(dr.CONNECTION_NETWORK_MAC, dr.format_mac(mac))}
+        if mac and _mac_free(hub.hass, dev_id, conn := (dr.CONNECTION_NETWORK_MAC, dr.format_mac(mac))):
+            info["connections"] = {conn}
         self._attr_device_info = DeviceInfo(**info)
 
     @property
