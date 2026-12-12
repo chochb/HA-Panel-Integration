@@ -22,7 +22,7 @@ import re
 from typing import Any
 
 # ab 0.61.0b3: „service“ entfällt (Christoph); vorhandene werden beim Laden verworfen
-ACTIONS = ("ha", "restart", "settings", "home", "reconnect", "saver", "screen_off", "screen", "script", "entity", "toggle", "view", "dashboard")
+ACTIONS = ("ha", "restart", "settings", "home", "reconnect", "saver", "screen_off", "screen", "mode", "script", "entity", "toggle", "view", "dashboard")
 TARGET_ACTIONS = ("script", "entity", "toggle", "view", "dashboard")
 PRESSES = ("short", "double", "triple", "long")
 SOURCE = re.compile(r"^(button_[1-4]|power|input_1)$")

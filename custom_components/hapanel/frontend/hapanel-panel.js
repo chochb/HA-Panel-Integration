@@ -102,7 +102,7 @@ const G_BASE = [["tap", "Tippen"], ["long", "Lang drücken"], ["left", "Wischen 
   ["fromleft", "Vom linken Rand"], ["fromright", "Vom rechten Rand"], ["fromtop", "Vom oberen Rand"], ["frombottom", "Vom unteren Rand"]];
 const G_ACTIONS = [["ha", "Nur Ereignis an HA (Automation)"], ["entity", "Entität öffnen"], ["toggle", "Entität umschalten"], ["script", "Skript ausführen"],
   ["view", "Ansicht öffnen"], ["dashboard", "Dashboard öffnen"],
-  ["saver", "App: Bildschirmschoner"], ["screen", "App: Bildschirm an/aus"], ["screen_off", "App: Bildschirm aus"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"],
+  ["saver", "App: Bildschirmschoner"], ["screen", "App: Bildschirm an/aus"], ["screen_off", "App: Bildschirm aus"], ["mode", "App: Modus wählen"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"],
   ["reconnect", "App: Neu verbinden"], ["restart", "App: Neu starten"]];
 // ab 1.3.0: Hardware-Tasten (Druckarten wie Ereignis „Taste“) und umschaltbare Bereiche für „Entität umschalten“
 const K_PRESS = [["short", "Kurz"], ["double", "Doppelt"], ["triple", "Dreifach"], ["long", "Lang"]];
@@ -465,6 +465,9 @@ const css = `
   .row.locked > label { color: var(--secondary-text-color); }
   .row.locked > :not(label):not(.eye) { opacity: .45; pointer-events: none; }
   .row.mode-ov > label .lt { color: var(--primary-color); }
+  .modebtn { font: inherit; font-size: 15px; width: 32px; height: 32px; padding: 0; margin-left: 8px; border-radius: 50%; flex: none; cursor: pointer;
+             border: 1px solid var(--divider-color); background: none; color: var(--secondary-text-color); }
+  .modebtn.on { color: var(--primary-color); border-color: var(--primary-color); }
   .row.mode-ov > label .lt::before { content: "●"; font-size: 9px; margin-right: 6px; vertical-align: middle; }
   .tooltip { position: fixed; z-index: 20; display: none; max-width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 8px 12px;
              border-radius: 8px; font-size: 13px; line-height: 18px; pointer-events: none;
@@ -1919,7 +1922,7 @@ class HaPanelPanel extends HTMLElement {
       ...this._labels.DIAGNOSE.slice(1).map(([k, l]) => this._valRow(l, this._txt(d, k))),
       this._r(d, "problems"), this._autoFindings(d), this._r(d, "reset_ignored")]);
     const [remote, danger] = this._system(d);
-    return [[this._modesCard(d), upd, this._presence(d), diag, this._selfcheckBox(d), this._traceBox(d)], [this._languageBox(), this._viewBox(d), remote, danger]];
+    return [[upd, this._presence(d), diag, this._selfcheckBox(d), this._traceBox(d)], [this._modesCard(d), this._languageBox(), this._viewBox(d), remote, danger]];
   }
 
   // --- ab 3.1.0: Modi (modes.py) – Verwaltung, Abweichungen je Modus, Umschalten je Display ---
@@ -2004,7 +2007,7 @@ class HaPanelPanel extends HTMLElement {
       const status = has ? null : Object.prototype.hasOwnProperty.call(eff, it.key) ? this._t("vom Modus: {0}", this._modeVal(it.key, eff[it.key]))
         : this._t("wie Standard: {0}", this._modeVal(it.key, it.standard));
       const ctl = has ? this._modeCtl(it, own[it.key], set) : null;
-      const btn = this._el("button", { class: "t", title: has ? this._t("Wie Standard") : this._t("Abweichung festlegen"),
+      const btn = this._el("button", { class: `modebtn${has ? " on" : ""}`, title: has ? this._t("Wie Standard") : this._t("Abweichung festlegen"),
         onclick: () => set(has ? null : (it.standard ?? (it.domain === "switch" ? false : it.options?.[0] ?? it.min ?? 0))) }, has ? "↺" : "＋");
       const row = this._row(label, status ? { status } : null, ctl, btn);
       if (has) row.classList.add("mode-ov");
