@@ -1029,5 +1029,7 @@
   "für alle Modi": "wszystkie tryby",
   "Diese Einstellung ändert kein Modus; sie gilt in allen Modi.": "Żaden tryb nie zmienia tego ustawienia; obowiązuje we wszystkich trybach.",
   "Weitere Einstellungen des Modus": "Więcej ustawień trybu",
-  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Ustawienia trybu bez własnego wiersza gdzie indziej"
+  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Ustawienia trybu bez własnego wiersza gdzie indziej",
+  "Infos": "Informacje",
+  "Versionen und Diagnose (Maus darüber oder antippen)": "Wersje i diagnostyka (najedź lub dotknij)"
 }

@@ -1029,5 +1029,7 @@
   "für alle Modi": "tutte le modalità",
   "Diese Einstellung ändert kein Modus; sie gilt in allen Modi.": "Nessuna modalità cambia questa impostazione; vale in tutte le modalità.",
   "Weitere Einstellungen des Modus": "Altre impostazioni della modalità",
-  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Impostazioni di modalità senza una propria riga altrove"
+  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Impostazioni di modalità senza una propria riga altrove",
+  "Infos": "Info",
+  "Versionen und Diagnose (Maus darüber oder antippen)": "Versioni e diagnostica (passa il mouse o tocca)"
 }

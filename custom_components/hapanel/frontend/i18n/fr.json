@@ -1029,5 +1029,7 @@
   "für alle Modi": "tous les modes",
   "Diese Einstellung ändert kein Modus; sie gilt in allen Modi.": "Aucun mode ne change ce réglage ; il vaut dans tous les modes.",
   "Weitere Einstellungen des Modus": "Autres réglages du mode",
-  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Réglages de mode sans ligne propre ailleurs"
+  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Réglages de mode sans ligne propre ailleurs",
+  "Infos": "Infos",
+  "Versionen und Diagnose (Maus darüber oder antippen)": "Versions et diagnostic (survoler ou toucher)"
 }

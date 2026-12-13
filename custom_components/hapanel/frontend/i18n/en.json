@@ -1029,5 +1029,7 @@
   "für alle Modi": "all modes",
   "Diese Einstellung ändert kein Modus; sie gilt in allen Modi.": "No mode changes this setting; it applies in all modes.",
   "Weitere Einstellungen des Modus": "More settings of this mode",
-  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Mode settings that have no row of their own elsewhere"
+  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Mode settings that have no row of their own elsewhere",
+  "Infos": "Info",
+  "Versionen und Diagnose (Maus darüber oder antippen)": "Versions and diagnostics (hover or tap)"
 }

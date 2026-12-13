@@ -242,6 +242,14 @@ const css = `
   .badge.bad { color: var(--error-color, #db4437); }
   button.badge.link { cursor: pointer; font: inherit; font-size: 13px; color: var(--primary-color); border-color: var(--primary-color); margin-left: auto; }
   .badge.bad[title] { cursor: pointer; }
+  .infowrap { display: flex; align-items: center; gap: 8px; }
+  .infowrap .infos { display: flex; gap: 8px; max-width: 0; overflow: hidden; opacity: 0; transition: max-width .3s ease, opacity .2s ease; }
+  .infowrap.open .infos { max-width: 1200px; opacity: 1; flex-wrap: wrap; }
+  @media (hover: hover) { .infowrap:hover .infos { max-width: 1200px; opacity: 1; flex-wrap: wrap; } .infowrap:hover .infotog .car { transform: rotate(180deg); } }
+  button.badge.infotog { cursor: pointer; font: inherit; font-size: 13px; color: inherit; }
+  .badge.infotog .car { transition: transform .2s ease; }
+  .infowrap.open .infotog .car { transform: rotate(180deg); }
+  .badge.infotog .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--error-color, #db4437); }
   /* ab 0.60.0b5 (HP-111): Overlay-Fenster, Grafiken, Wirkung, Auswahlknopf */
   button.help { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; }
   .modalbg { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
@@ -1154,10 +1162,13 @@ class HaPanelPanel extends HTMLElement {
 
   // Statuspillen über jedem Bereich (wieder ab 0.60.0b5), am Ende Knopf zur Geräteseite in HA
   _statusBar(d) {
-    const box = this._el("div", { class: "badges" });
+    let box = this._el("div", { class: "badges" });
     box.append(this._el("div", { class: `badge${d.online ? "" : " bad"}` }, this._el("span", { class: "k" }, d.name || this._t("Display")), d.online ? this._t("verbunden") : this._t("getrennt")));
-    const mp = this._modePill(d);
-    if (mp) box.append(mp);
+    // ab 3.0.2b4: Infos (Versionen, Diagnose, Befunde) eingeklappt; Maus darüber oder Antippen fächert sie auf
+    const info = this._el("div", { class: "infos" });
+    const wrap = this._el("div", { class: `infowrap${this._infoOpen ? " open" : ""}` });
+    const outer = box;
+    box = info;
     if (d.app_version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "App"), d.app_version));
     if (this._data?.version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "Integration"), this._data.version));
     for (const [k, l] of this._labels.DIAGNOSE.slice(1)) {
@@ -1170,6 +1181,15 @@ class HaPanelPanel extends HTMLElement {
     if (pr?.available && pr.value != null) box.append(this._el("div", { class: `badge${Number(pr.value) && !prAuto ? " bad" : ""}`,
       title: prAuto ? this._t("Automatisches Dashboard: Karten, die HA Panel nur teilweise zeichnet. Keine Reparatur, Liste unter System › Diagnose") : this._t("Details: System › Diagnose"),
       onclick: () => this._go("system") }, this._el("span", { class: "k" }, this._t("Befunde")), String(pr.value)));
+    box = outer;
+    const bad = !!info.querySelector(".badge.bad");
+    wrap.append(this._el("button", { class: `badge infotog${bad ? " bad" : ""}`, type: "button", "aria-expanded": this._infoOpen ? "true" : "false",
+      title: this._t("Versionen und Diagnose (Maus darüber oder antippen)"),
+      onclick: () => { this._infoOpen = !this._infoOpen; wrap.classList.toggle("open", this._infoOpen); } },
+    this._el("span", { class: "k" }, this._t("Infos")), bad ? this._el("span", { class: "dot" }) : null, this._el("span", { class: "car" }, "›")), info);
+    if (info.childElementCount) box.append(wrap);
+    const mp = this._modePill(d);
+    if (mp) box.append(mp);
     if (d.ha_device) box.append(this._el("button", { class: "badge link", title: this._t("Geräteseite in Home Assistant öffnen"),
       onclick: () => { history.pushState(null, "", `/config/devices/device/${d.ha_device}`); window.dispatchEvent(new CustomEvent("location-changed")); } },
     d.app === "stargate" && d.is_shelly !== false ? this._t("Shelly-Gerät öffnen") : this._t("Gerät öffnen"), this._el("span", { class: "car" }, "›")));
