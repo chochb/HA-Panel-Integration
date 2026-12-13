@@ -25,7 +25,7 @@ const WIKI_URL = "/hapanel_static/wiki/";
 const WIKI_GH = "https://github.com/chochb/HA-Panel-Integration/wiki/";
 const WIKI_RAW = "https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/";
 // ab 3.0.0b10: Hilfe = Wiki-Abschnitt (feste Anker <a id="…">, sprachunabhängig; Inhalte aus tools/wiki_help.json)
-const WIKI_PAGES = { "Bildschirm": "Screen", "Zeitablauf": "Screen#timing", "Aufwecken": "Screen#wake", "Helligkeit": "Screen#brightness",
+const WIKI_PAGES = { "Abweichungen": "Modes", "Weitere Einstellungen des Modus": "Modes#more", "Bildschirm": "Screen", "Zeitablauf": "Screen#timing", "Aufwecken": "Screen#wake", "Helligkeit": "Screen#brightness",
   "Bei Anwesenheit": "Screen#presence", "Bildschirmschoner": "Screensaver", "Fotos": "Screensaver#photos", "Thermostat": "Thermostat",
   "Temperaturen": "Thermostat#schedule", "Zeitplan": "Thermostat#schedule", "Live-Badges": "Notifications#live-badges", "Anwesenheit": "Presence",
   "Akkuautomatik": "Battery-Automation", "Sprachassistent": "Features#voice", "Hardware": "Features#hardware", "Dashboard": "Display-Settings#dashboard",
@@ -1607,7 +1607,7 @@ class HaPanelPanel extends HTMLElement {
     const status = upd ? this._card(this._t("Update"), null, upd) : null;
     const now = this._box(this._t("Jetzt"), this._t("Steuerung des Displays. Alles Einstellbare liegt in den Bereichen oben."), [
       this._r(d, "screen"),
-      // ab 3.0.1rc2: Modus schnell umschalten (Bearbeiten unter System › Modi)
+      // ab 3.0.1rc2: Modus schnell umschalten (Bearbeiten über die Modus-Pille, ab 3.0.2b3)
       ...this._modeBuild(() => this._modeNowRows(d)),
       d.saver?.enabled ? this._setRow(d, "saver", this._t("Schoner jetzt"), this._t("An: Schoner sofort zeigen. Von HA (Automation) eingeschaltet wird er gehalten: kein automatisches Ausschalten, nach einer Berührung kehrt er nach „Zeit bis Schoner“ zurück. Aus: Dashboard. Als Entität: Schalter „Bildschirmschoner“ (Symbol rechts).")) : null,
       this._r(d, "restart_app"), this._r(d, "reboot"), this._r(d, "android_settings"),

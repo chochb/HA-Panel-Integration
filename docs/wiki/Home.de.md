@@ -13,6 +13,7 @@ HA Panel zeigt deine Home-Assistant-Dashboards **nativ** auf Android-Wanddisplay
 | Mitteilungen und Live-Aktivitäten an ein Display senden | [Mitteilungen](Notifications.md) |
 | Mitteilungen ohne YAML anlegen | [Mitteilungen › Blueprint](Notifications.md#blueprint) |
 | Dinge nur zeigen, wenn jemand im Raum ist | [Anwesenheit](Presence.md) |
+| mehrere Einstellungen auf einmal umschalten (Nicht stören, Schlafen …) | [Modi](Modes.de.md) |
 | Zoom, Titelleiste, Startseite oder Wischen ändern | [Display-Einstellungen](Display-Settings.md) |
 | Übersicht, Bereiche, simon42 oder Grafit nutzen | [Automatische Dashboards](Automatic-Dashboards.md) |
 | prüfen, ob meine Karten unterstützt werden | [Unterstützte Karten](Cards.md) · [M3 Cards](M3-Cards.md) |

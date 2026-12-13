@@ -11,6 +11,7 @@
 - [Thermostat](Thermostat.md)
 - [Features: hardware, voice, Bluetooth](Features.md)
 - [Presence](Presence.md)
+- [Modes](Modes.md)
 - [Battery automation (tablets)](Battery-Automation.md)
 - [Original app and uninstall](Stargate-and-Uninstall.md)
 - [Sonoff NSPanel Pro](NSPanel-Pro.md)

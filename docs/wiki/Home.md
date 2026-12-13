@@ -13,6 +13,7 @@ HA Panel shows your Home Assistant dashboards **natively** on Android wall displ
 | send messages and live activities to a display | [Notifications](Notifications.md) |
 | create notifications without YAML | [Notifications › Blueprint](Notifications.md#blueprint) |
 | show things only when someone is in the room | [Presence](Presence.md) |
+| switch several settings at once (Do not disturb, Sleep …) | [Modes](Modes.md) |
 | change zoom, title bar, start page or swipes | [Display settings](Display-Settings.md) |
 | use Overview, Areas, simon42 or Grafit dashboards | [Automatic dashboards](Automatic-Dashboards.md) |
 | check whether my cards are supported | [Supported cards](Cards.md) · [M3 Cards](M3-Cards.md) |

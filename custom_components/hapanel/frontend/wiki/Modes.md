@@ -1,0 +1,63 @@
+# Modes
+
+A mode is a **set of settings** you switch with one tap, like Focus on iOS: *Do not disturb* mutes notifications and the touch sound, *Sleep* makes the display dark and quiet. A mode only stores what **differs from Standard**; switching back to Standard restores everything.
+
+Presets: **Do not disturb**, **Focus** and **Sleep**. You can change them, delete them and add your own. Modes are defined once for all displays; **each display switches on its own**.
+
+## Edit a mode
+
+![Status pills with the mode pill](../images/wiki/modes-pills.png)
+
+1. Open **HA Panel** in the sidebar and pick a display.
+2. Tap the **mode pill** in the status bar (icon and name, *Standard* at first) and pick a mode, or **＋ New mode**.
+3. All areas now show **that mode's settings**. A banner at the top names the mode.
+4. Change a value: it applies **only in this mode** (● marks a difference, ↺ goes back to Standard).
+5. Tap **Done** in the banner (or pick *Standard*) to leave the mode.
+
+Picking a mode in the pill does **not** switch it on; it only shows its settings.
+
+![Settings of the Sleep mode](../images/wiki/modes-layer.jpg)
+
+| Row shows | Meaning |
+|---|---|
+| ● and ↺ | this mode sets its own value |
+| *as Standard* | the mode leaves this setting alone |
+| *all modes* | no mode can change this setting; a change here applies everywhere |
+
+**Overview** holds the mode's name, icon, colour, schedule, *Delete mode* and a list of all its differences. The switch **all displays / only this display** in the banner decides whether a change applies to every display in this mode or only to the current one (it wins over *all displays*).
+
+<a id="more"></a>
+
+Mode settings without a row of their own in that area (e.g. *Notifications muted*, or the screensaver settings while the screensaver is off in Standard) are in the card **More settings of this mode**.
+
+## What a mode can change
+
+| Area | Settings |
+|---|---|
+| Screen | brightness, auto brightness, auto-off and delay, wake on touch/proximity, start page |
+| Screensaver | on/off, content, delay, dimming, photo interval, weather effects |
+| Notifications | action, mute, live badges, live badges in the screensaver |
+| Sound and voice | touch sound, voice assistant, wake word, wake-word tone |
+| Appearance | light/dark, theme, title bar, dashboard |
+| Presence | what the screen does when someone comes or goes |
+
+Buttons and gestures are the same in every mode.
+
+## Switch a mode
+
+- **Overview › Now**: select *Mode*, optionally *For a while* (1, 3 or 8 hours, then back to Standard).
+- **On the display**: Settings › Screen › Mode, or a button or gesture set to *Mode*.
+- **Entity**: select *Mode* of the display, e.g. in a dashboard.
+- **Automation**: action `hapanel.set_mode` (displays or areas, optional duration or end time).
+- **Schedule**: give the mode a schedule helper (Settings › Devices & services › Helpers › Schedule) and pick the displays. A block starting switches the mode on, its end switches back to Standard.
+
+```yaml
+action: hapanel.set_mode
+data:
+  area_id: bedroom
+  mode: Sleep          # name or id of the mode, "Standard" switches back
+  duration: "08:00:00" # optional; or until: "2026-12-14 07:00:00"
+```
+
+> [!TIP]
+> Under **Notifications › Live badges › In the screensaver** you can show the active mode's icon on the left of the screensaver's badge bar (*Mode icon*, off by default).
