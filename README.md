@@ -54,7 +54,7 @@ The original app (eWeLink, Shelly, Companion App or launcher) stays installed; y
 | **Updates and history** | app updates from HA with beta channel, history of what the display did and why · [beta](docs/wiki/Beta-Channel.md) |
 | **Bluetooth proxy** | every display can extend Bluetooth for HA |
 
-All settings live on the sidebar page **HA Panel** in Home Assistant, in 7 languages, with a wiki behind the book
+All settings live on the sidebar page **HA Panel** in Home Assistant, in 8 languages (EN, DE, FR, NL, ES, IT, PL, SK), with a wiki behind the book
 button. A settings page on the display works even without HA.
 
 ## Installation

@@ -67,14 +67,23 @@ The emergency restart (tap 5×, then swipe down) is preset and restarts the app 
 
 | Section | Contents |
 |---|---|
-| Screen | brightness, auto brightness, turn off automatically, time until off, proximity, wake on touch, touch sound |
+| Screen | brightness, auto brightness, turn off automatically, time until off, proximity, wake on touch, touch sound, animations |
 | Appearance | light/dark mode, theme, zoom, title bar |
 | Thermostat | presets, schedule, sensor, stand-alone mode without HA |
 | Notifications | open notifications, mute, sound, position, swipe directions, glow bar, live badges |
 | Gestures | record gestures and assign them |
-| System | connection and HA address, update, restart app, clear cache, reset zoom/theme, adb, log |
+| System | connection and HA address, update, restart app, clear cache, reset zoom/theme, adb, log, language (English, German, French, Dutch, Spanish, Italian, Polish, Slovak) |
 
 Rarely used items sit on sub-pages with a back arrow.
+
+</details>
+
+<details>
+<summary>Animations</summary>
+
+Cards can move like in the browser: card_mod `@keyframes` with `animation` on `ha-card` (shadow, border colour, background, opacity, transform) and on icons (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), button-card `spin`/`rotate` and animated GIF/WebP images. See [Cards](Cards) › card_mod.
+
+The **Animations** switch (Screen › View, entity `switch.…_animations`, default on) turns them off per display. They also pause while the screensaver runs, the screen is off, the app is in the background or Android's animation scale is 0 (developer options/accessibility). Off saves power on weak displays.
 
 </details>
 

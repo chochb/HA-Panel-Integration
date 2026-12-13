@@ -67,14 +67,23 @@ De noodherstart (5× tikken, dan omlaag vegen) is vooraf ingesteld en herstart d
 
 | Sectie | Inhoud |
 |---|---|
-| Scherm | helderheid, automatische helderheid, automatisch uitschakelen, tijd tot uit, nadering, wekken bij aanraking, aanraakgeluid |
+| Scherm | helderheid, automatische helderheid, automatisch uitschakelen, tijd tot uit, nadering, wekken bij aanraking, aanraakgeluid, animaties |
 | Weergave | licht/donker, thema, zoom, titelbalk |
 | Thermostaat | voorinstellingen, schema, sensor, zelfstandige modus zonder HA |
 | Meldingen | open meldingen, dempen, geluid, positie, veegrichtingen, gloeibalk, live-badges |
 | Gebaren | gebaren opnemen en toewijzen |
-| Systeem | verbinding en HA-adres, update, app herstarten, cache wissen, zoom/thema terugzetten, adb, log |
+| Systeem | verbinding en HA-adres, update, app herstarten, cache wissen, zoom/thema terugzetten, adb, log, taal (Engels, Duits, Frans, Nederlands, Spaans, Italiaans, Pools, Slowaaks) |
 
 Zelden gebruikte items staan op subpagina’s met een terugpijl.
+
+</details>
+
+<details>
+<summary>Animaties</summary>
+
+Kaarten kunnen bewegen zoals in de browser: card_mod-`@keyframes` met `animation` op `ha-card` (schaduw, randkleur, achtergrond, dekking, transform) en op pictogrammen (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), button-card `spin`/`rotate` en geanimeerde GIF/WebP-afbeeldingen. Zie [Kaarten](Cards.nl) › card_mod.
+
+De schakelaar **Animaties** (Scherm › Weergave, entiteit `switch.…_animaties`, standaard aan) zet ze per display uit. Ze pauzeren ook tijdens de schermbeveiliging, met het scherm uit, de app op de achtergrond of Androids animatieschaal op 0. Uit spaart rekenkracht op zwakke displays.
 
 </details>
 

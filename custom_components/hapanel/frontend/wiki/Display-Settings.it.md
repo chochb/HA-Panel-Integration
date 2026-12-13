@@ -67,14 +67,23 @@ Il riavvio di emergenza (5 tocchi, poi scorrere verso il basso) è preimpostato 
 
 | Sezione | Contenuto |
 |---|---|
-| Schermo | luminosità, luminosità automatica, spegnimento automatico, tempo fino allo spegnimento, avvicinamento, risveglio al tocco, suono al tocco |
+| Schermo | luminosità, luminosità automatica, spegnimento automatico, tempo fino allo spegnimento, avvicinamento, risveglio al tocco, suono al tocco, animazioni |
 | Aspetto | modalità chiara/scura, tema, zoom, barra del titolo |
 | Termostato | preimpostazioni, programma, sensore, modalità autonoma senza HA |
 | Notifiche | notifiche aperte, silenzioso, suono, posizione, direzioni di scorrimento, barra luminosa, badge live |
 | Gesti | registrare e assegnare gesti |
-| Sistema | connessione e indirizzo HA, aggiornamento, riavvia app, svuota cache, ripristina zoom/tema, adb, log |
+| Sistema | connessione e indirizzo HA, aggiornamento, riavvia app, svuota cache, ripristina zoom/tema, adb, log, lingua (inglese, tedesco, francese, olandese, spagnolo, italiano, polacco, slovacco) |
 
 Le voci poco usate stanno in sottopagine con freccia indietro.
+
+</details>
+
+<details>
+<summary>Animazioni</summary>
+
+Le schede possono muoversi come nel browser: `@keyframes` di card_mod con `animation` su `ha-card` (ombra, colore del bordo, sfondo, opacità, transform) e sulle icone (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` di button-card e immagini GIF/WebP animate. Vedi [Schede](Cards.it) › card_mod.
+
+L'interruttore **Animazioni** (Schermo › Visualizzazione, entità `switch.…_animazioni`, attivo di default) le disattiva per display. Si fermano anche durante lo screensaver, a schermo spento, con l'app in background o con la scala animazioni di Android a 0. Disattivato risparmia risorse sui display meno potenti.
 
 </details>
 

@@ -67,14 +67,23 @@ Awaryjny restart (5× dotknij, potem przesuń w dół) jest przypisany domyślni
 
 | Sekcja | Zawartość |
 |---|---|
-| Ekran | jasność, automatyczna jasność, automatyczne wyłączanie, czas do wyłączenia, zbliżenie, wybudzanie dotykiem, dźwięk dotyku |
+| Ekran | jasność, automatyczna jasność, automatyczne wyłączanie, czas do wyłączenia, zbliżenie, wybudzanie dotykiem, dźwięk dotyku, animacje |
 | Wygląd | tryb jasny/ciemny, motyw, zoom, pasek tytułu |
 | Termostat | presety, harmonogram, czujnik, tryb samodzielny bez HA |
 | Powiadomienia | otwarte powiadomienia, wyciszenie, dźwięk, pozycja, kierunki przesuwania, pasek świetlny, plakietki na żywo |
 | Gesty | nagrywanie i przypisywanie gestów |
-| System | połączenie i adres HA, aktualizacja, restart aplikacji, czyszczenie pamięci podręcznej, reset zoomu/motywu, adb, log |
+| System | połączenie i adres HA, aktualizacja, restart aplikacji, czyszczenie pamięci podręcznej, reset zoomu/motywu, adb, log, język (angielski, niemiecki, francuski, niderlandzki, hiszpański, włoski, polski, słowacki) |
 
 Rzadko używane elementy są na podstronach ze strzałką wstecz.
+
+</details>
+
+<details>
+<summary>Animacje</summary>
+
+Karty mogą się poruszać jak w przeglądarce: `@keyframes` card_mod z `animation` na `ha-card` (cień, kolor ramki, tło, krycie, transform) i na ikonach (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` z button-card oraz animowane obrazy GIF/WebP. Zobacz [Karty](Cards.pl) › card_mod.
+
+Przełącznik **Animacje** (Ekran › Wyświetlanie, encja `switch.…_animacje`, domyślnie włączony) wyłącza je dla danego wyświetlacza. Zatrzymują się też podczas wygaszacza, przy wyłączonym ekranie, gdy aplikacja działa w tle lub skala animacji Androida wynosi 0. Wyłączenie oszczędza zasoby na słabszych wyświetlaczach.
 
 </details>
 
