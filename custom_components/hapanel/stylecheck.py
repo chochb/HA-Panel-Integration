@@ -40,7 +40,7 @@ def _props(body: str, out: set[str]) -> None:
 
 
 def _strip_at_blocks(c: str) -> str:
-    """``@keyframes``/``@media`` & Co. samt verschachtelter Blöcke entfernen (ab 3.0.3, Int#40).
+    """``@keyframes``/``@media`` & Co. samt verschachtelter Blöcke entfernen (ab 3.0.3b1, Int#40).
 
     Keyframe-Schritte (``0%``, ``50%``) sind keine Selektoren; welche Eigenschaften darin animiert werden, entscheidet
     die App (nicht lesbare werden still übergangen), deshalb meldet die Prüfung sie nicht.
