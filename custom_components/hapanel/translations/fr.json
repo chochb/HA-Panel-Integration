@@ -155,6 +155,45 @@
           "pink": "Rose",
           "white": "Blanc"
         }
+      },
+      "voice_wake_word_2": {
+        "name": "Mot d'activation 2",
+        "state": {
+          "off": "Désactivé",
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "voice_tone_2": {
+        "name": "Son du mot d'activation 2",
+        "state": {
+          "blip": "Bip",
+          "chime": "Carillon deux notes",
+          "computer": "Ordinateur",
+          "robot": "Robot",
+          "click": "Clic"
+        }
+      },
+      "voice_color_2": {
+        "name": "Couleur du mot d'activation 2",
+        "state": {
+          "blue": "Bleu",
+          "violet": "Violet",
+          "green": "Vert",
+          "orange": "Orange",
+          "red": "Rouge",
+          "cyan": "Turquoise",
+          "pink": "Rose",
+          "white": "Blanc"
+        }
+      },
+      "pipeline_2": {
+        "name": "Assistant 2",
+        "state": {
+          "preferred": "Préféré"
+        }
       }
     },
     "sensor": {
@@ -332,6 +371,12 @@
       },
       "voice_tone_volume": {
         "name": "Volume du son du mot d'activation"
+      },
+      "voice_sensitivity_2": {
+        "name": "Sensibilité du mot d'activation 2"
+      },
+      "voice_tone_volume_2": {
+        "name": "Volume du son du mot d'activation 2"
       }
     },
     "update": {

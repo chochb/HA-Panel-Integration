@@ -1031,5 +1031,7 @@
   "Weitere Einstellungen des Modus": "Más ajustes del modo",
   "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Ajustes de modo sin fila propia en otro lugar",
   "Infos": "Info",
-  "Versionen und Diagnose (Maus darüber oder antippen)": "Versiones y diagnóstico (pasar el ratón o tocar)"
+  "Versionen und Diagnose (Maus darüber oder antippen)": "Versiones y diagnóstico (pasar el ratón o tocar)",
+  "Zweites Aktivwort": "Segunda palabra de activación",
+  "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Ambas palabras escuchan a la vez. El asistente se elige con la entidad «Asistente 2» de la pantalla"
 }

@@ -155,6 +155,45 @@
           "pink": "Rosa",
           "white": "Blanco"
         }
+      },
+      "voice_wake_word_2": {
+        "name": "Palabra de activación 2",
+        "state": {
+          "off": "Apagado",
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "voice_tone_2": {
+        "name": "Tono de la palabra de activación 2",
+        "state": {
+          "blip": "Bip",
+          "chime": "Campanilla de dos notas",
+          "computer": "Ordenador",
+          "robot": "Robot",
+          "click": "Clic"
+        }
+      },
+      "voice_color_2": {
+        "name": "Color de la palabra de activación 2",
+        "state": {
+          "blue": "Azul",
+          "violet": "Violeta",
+          "green": "Verde",
+          "orange": "Naranja",
+          "red": "Rojo",
+          "cyan": "Turquesa",
+          "pink": "Rosa",
+          "white": "Blanco"
+        }
+      },
+      "pipeline_2": {
+        "name": "Asistente 2",
+        "state": {
+          "preferred": "Preferido"
+        }
       }
     },
     "sensor": {
@@ -332,6 +371,12 @@
       },
       "voice_tone_volume": {
         "name": "Volumen del tono de activación"
+      },
+      "voice_sensitivity_2": {
+        "name": "Sensibilidad de activación 2"
+      },
+      "voice_tone_volume_2": {
+        "name": "Volumen del tono de activación 2"
       }
     },
     "update": {

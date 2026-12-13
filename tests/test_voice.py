@@ -39,3 +39,13 @@ def test_visual_and_color():
     assert cfg["visual"] == "off" and cfg["color"] == "blue"
     pl = assist_satellite.payload({"voice": {"visual": "both", "color": "violet"}})["config"]
     assert pl["visual"] == "both" and pl["color"] == "#a46bff"
+
+
+def test_second_wake_word_defaults_and_bounds():
+    """ab 3.0.2b5 (HA-Panel#48): zweites Aktivwort, nie gleich dem ersten."""
+    cfg = assist_satellite.config({})
+    assert cfg["wake_word_2"] == "off" and cfg["tone_2"] == "chime" and cfg["color_2"] == "violet"
+    cfg = assist_satellite.config({"voice": {"wake_word": "alexa", "wake_word_2": "alexa", "sensitivity_2": -5}})
+    assert cfg["wake_word_2"] == "off" and cfg["sensitivity_2"] == 0
+    pl = assist_satellite.payload({"voice": {"wake_word_2": "hey_jarvis", "color_2": "orange"}})["config"]
+    assert pl["wake_word_2"] == "hey_jarvis" and pl["color_2"] == "#ff9f1a"

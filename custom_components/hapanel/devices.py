@@ -829,6 +829,19 @@ class DeviceHub:
         if "tone_volume" in changes:
             cfg["tone_volume"] = max(0, min(100, int(changes["tone_volume"])))
         # ab 3.0.2b2: optischer Hinweis und Farbe
+        # ab 3.0.2b5: zweites Aktivwort (off = nur eines)
+        if changes.get("wake_word_2") in (*assist_satellite.WAKE_WORDS, "off"):
+            cfg["wake_word_2"] = changes["wake_word_2"]
+        if "sensitivity_2" in changes:
+            cfg["sensitivity_2"] = max(0, min(100, int(changes["sensitivity_2"])))
+        if changes.get("tone_2") in assist_satellite.TONES:
+            cfg["tone_2"] = changes["tone_2"]
+        if "tone_volume_2" in changes:
+            cfg["tone_volume_2"] = max(0, min(100, int(changes["tone_volume_2"])))
+        if changes.get("color_2") in assist_satellite.COLORS:
+            cfg["color_2"] = changes["color_2"]
+        if cfg["wake_word_2"] == cfg["wake_word"]:
+            cfg["wake_word_2"] = "off"
         if changes.get("visual") in assist_satellite.VISUALS:
             cfg["visual"] = changes["visual"]
         if changes.get("color") in assist_satellite.COLORS:

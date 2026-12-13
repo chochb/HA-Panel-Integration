@@ -233,6 +233,45 @@
           "pink": "Pink",
           "white": "White"
         }
+      },
+      "voice_wake_word_2": {
+        "name": "Wake word 2",
+        "state": {
+          "off": "Off",
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "voice_tone_2": {
+        "name": "Wake-word tone 2",
+        "state": {
+          "blip": "Blip",
+          "chime": "Two-note chime",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Click"
+        }
+      },
+      "voice_color_2": {
+        "name": "Wake-word colour 2",
+        "state": {
+          "blue": "Blue",
+          "violet": "Violet",
+          "green": "Green",
+          "orange": "Orange",
+          "red": "Red",
+          "cyan": "Cyan",
+          "pink": "Pink",
+          "white": "White"
+        }
+      },
+      "pipeline_2": {
+        "name": "Assistant 2",
+        "state": {
+          "preferred": "Preferred"
+        }
       }
     },
     "sensor": {
@@ -410,6 +449,12 @@
       },
       "voice_tone_volume": {
         "name": "Wake-word tone volume"
+      },
+      "voice_sensitivity_2": {
+        "name": "Wake word sensitivity 2"
+      },
+      "voice_tone_volume_2": {
+        "name": "Wake-word tone volume 2"
       }
     },
     "update": {

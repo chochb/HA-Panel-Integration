@@ -1625,6 +1625,24 @@ async def test_voice_tone_and_preview(hass: HomeAssistant, hass_ws_client) -> No
     while msg.get("event", {}).get("type") != "voice_preview":
         msg = await device.receive_json()
     assert msg["event"]["tone"] == "chime" and msg["event"]["volume"] == 30
+    # ab 3.0.2b5: zweites Aktivwort, Satellit nimmt den Assistenten des erkannten Worts
+    await ws.send_json({"id": 5, "type": "hapanel/config/voice", "device_id": "az",
+                        "changes": {"wake_word": "hey_jarvis", "wake_word_2": "alexa", "tone_2": "computer"}})
+    res = await ws.receive_json()
+    assert res["success"] and res["result"]["voice"]["wake_word_2"] == "alexa", res
+    from homeassistant.helpers import entity_registry as er
+
+    reg = er.async_get(hass)
+    sel2 = reg.async_get_entity_id("select", "hapanel", "az_2-pipeline")
+    sel1 = reg.async_get_entity_id("select", "hapanel", "az-pipeline")
+    assert sel1 and sel2 and sel1 != sel2
+    sat_id = reg.async_get_entity_id("assist_satellite", "hapanel", "az_voice")
+    sat = hass.data["entity_components"]["assist_satellite"].get_entity(sat_id)
+    assert sat.async_get_configuration().active_wake_words == ["hey_jarvis", "alexa"]
+    sat._slot = 1
+    assert sat.pipeline_entity_id == sel2
+    sat._slot = 0
+    assert sat.pipeline_entity_id == sel1
     await ws.send_json({"id": 3, "type": "hapanel/config/voice_preview", "device_id": "az", "tone": "fanfare"})
     assert not (await ws.receive_json())["success"]
     await ws.send_json({"id": 4, "type": "hapanel/config/voice_preview", "device_id": "wz", "tone": "chime"})

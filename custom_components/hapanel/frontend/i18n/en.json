@@ -1031,5 +1031,7 @@
   "Weitere Einstellungen des Modus": "More settings of this mode",
   "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Mode settings that have no row of their own elsewhere",
   "Infos": "Info",
-  "Versionen und Diagnose (Maus darüber oder antippen)": "Versions and diagnostics (hover or tap)"
+  "Versionen und Diagnose (Maus darüber oder antippen)": "Versions and diagnostics (hover or tap)",
+  "Zweites Aktivwort": "Second wake word",
+  "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Both words listen at the same time. The assistant for it is chosen by the display's “Assistant 2” entity"
 }

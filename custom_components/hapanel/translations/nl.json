@@ -155,6 +155,45 @@
           "pink": "Roze",
           "white": "Wit"
         }
+      },
+      "voice_wake_word_2": {
+        "name": "Activeringswoord 2",
+        "state": {
+          "off": "Uit",
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "voice_tone_2": {
+        "name": "Activeringswoord-toon 2",
+        "state": {
+          "blip": "Blip",
+          "chime": "Twee-tonig belletje",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
+      "voice_color_2": {
+        "name": "Kleur activeringswoord 2",
+        "state": {
+          "blue": "Blauw",
+          "violet": "Violet",
+          "green": "Groen",
+          "orange": "Oranje",
+          "red": "Rood",
+          "cyan": "Turquoise",
+          "pink": "Roze",
+          "white": "Wit"
+        }
+      },
+      "pipeline_2": {
+        "name": "Assistent 2",
+        "state": {
+          "preferred": "Voorkeur"
+        }
       }
     },
     "sensor": {
@@ -332,6 +371,12 @@
       },
       "voice_tone_volume": {
         "name": "Volume activeringswoord-toon"
+      },
+      "voice_sensitivity_2": {
+        "name": "Gevoeligheid activeringswoord 2"
+      },
+      "voice_tone_volume_2": {
+        "name": "Volume activeringswoord-toon 2"
       }
     },
     "update": {

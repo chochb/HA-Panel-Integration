@@ -233,6 +233,45 @@
           "pink": "Ružová",
           "white": "Biela"
         }
+      },
+      "voice_wake_word_2": {
+        "name": "Aktivačné slovo 2",
+        "state": {
+          "off": "Vypnuté",
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "voice_tone_2": {
+        "name": "Tón aktivačného slova 2",
+        "state": {
+          "blip": "Blip",
+          "chime": "Dvojtónový gong",
+          "computer": "Počítač",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
+      "voice_color_2": {
+        "name": "Farba aktivačného slova 2",
+        "state": {
+          "blue": "Modrá",
+          "violet": "Fialová",
+          "green": "Zelená",
+          "orange": "Oranžová",
+          "red": "Červená",
+          "cyan": "Tyrkysová",
+          "pink": "Ružová",
+          "white": "Biela"
+        }
+      },
+      "pipeline_2": {
+        "name": "Asistent 2",
+        "state": {
+          "preferred": "Preferovaný"
+        }
       }
     },
     "sensor": {
@@ -410,6 +449,12 @@
       },
       "voice_tone_volume": {
         "name": "Hlasitosť tónu aktivačného slova"
+      },
+      "voice_sensitivity_2": {
+        "name": "Citlivosť aktivačného slova 2"
+      },
+      "voice_tone_volume_2": {
+        "name": "Hlasitosť tónu aktivačného slova 2"
       }
     },
     "update": {

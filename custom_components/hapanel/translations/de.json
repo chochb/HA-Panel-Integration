@@ -233,6 +233,45 @@
           "pink": "Pink",
           "white": "Weiß"
         }
+      },
+      "voice_wake_word_2": {
+        "name": "Aktivwort 2",
+        "state": {
+          "off": "Aus",
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "voice_tone_2": {
+        "name": "Aktivwort-Ton 2",
+        "state": {
+          "blip": "Blip",
+          "chime": "Zwei-Ton-Gong",
+          "computer": "Computer",
+          "robot": "Roboter",
+          "click": "Klick"
+        }
+      },
+      "voice_color_2": {
+        "name": "Farbe Aktivwort 2",
+        "state": {
+          "blue": "Blau",
+          "violet": "Violett",
+          "green": "Grün",
+          "orange": "Orange",
+          "red": "Rot",
+          "cyan": "Türkis",
+          "pink": "Pink",
+          "white": "Weiß"
+        }
+      },
+      "pipeline_2": {
+        "name": "Assistent 2",
+        "state": {
+          "preferred": "Bevorzugt"
+        }
       }
     },
     "sensor": {
@@ -410,6 +449,12 @@
       },
       "voice_tone_volume": {
         "name": "Lautstärke Aktivwort-Ton"
+      },
+      "voice_sensitivity_2": {
+        "name": "Aktivwort-Empfindlichkeit 2"
+      },
+      "voice_tone_volume_2": {
+        "name": "Lautstärke Aktivwort-Ton 2"
       }
     },
     "update": {

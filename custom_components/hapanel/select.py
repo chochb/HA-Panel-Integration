@@ -15,7 +15,7 @@ from .checker import builtin_panels, dashboard_title, dashboard_urls
 from .const import DOMAIN, SIGNAL_DEVICE_UPDATE
 from .dist import CHANNELS
 from .devices import DeviceError
-from .assist_satellite import VoicePipelineSelect
+from .assist_satellite import VoicePipelineSelect, VoicePipelineSelect2
 from .entity import DisplayEntity, async_setup_display_platform
 from .i18n import text
 from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, ScreenEntity, css_width, sections_columns
@@ -23,7 +23,7 @@ from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, Scr
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), OpModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ProximitySelect(hub, dev_id), NotificationSelect(hub, dev_id),
-                                                                                         VoicePipelineSelect(hub, dev_id), UpdateChannelSelect(hub, dev_id),
+                                                                                         VoicePipelineSelect(hub, dev_id), VoicePipelineSelect2(hub, dev_id), UpdateChannelSelect(hub, dev_id),
                                                                                          CardStyleSelect(hub, dev_id)]
                                        + config_entities.entities(hub, dev_id, "select"))
 
