@@ -3,6 +3,20 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.3
+
+Stable release of 3.0.3b1–3.0.3b4. Pairs with app 3.2.1.
+
+### Improvements
+
+- Card check understands rules for sub-options (e.g. `show.points`), so mini-graph-card only reports *hover* when it is used ([#42](https://github.com/chochb/HA-Panel-Integration/issues/42)).
+- Wiki: Android tablets (turning the display really off), Card Style Studio support; the in-HA wiki copy is updated.
+
+### Bugfixes
+
+- Style check skips `@keyframes`/`@media` blocks, so card_mod animations no longer cause findings ([#40](https://github.com/chochb/HA-Panel-Integration/issues/40)).
+- Language list: the translation module is loaded with the panel version, so a cached copy can no longer hide new languages such as Slovak ([#39](https://github.com/chochb/HA-Panel-Integration/issues/39)).
+
 ## 3.0.2
 
 Stable release of 3.0.2b1–3.0.2b7. Needs app 3.2 for the features marked *(app 3.2)*.
