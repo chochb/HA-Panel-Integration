@@ -611,3 +611,23 @@ def test_card_mod_all_cards():
         assert any("card_mod" in m for m in _style_findings(card))
     finally:
         STYLE = old
+
+
+def test_nested_value_rules():
+    """ab 3.0.3b3: Wertregeln für Unterobjekte („show.points“) – nur gemeldet, wenn der Wert wirklich genutzt wird (Int#42)."""
+    caps = copy.deepcopy(CAPS)
+    caps["cards"]["custom:mini-graph-card"] = {
+        "keys": ["entities", "show"],
+        "values": {"show.points": {"allowed": [True, False], "partial": ["hover"], "message": {"en": "no hover", "de": "kein Hover"}}},
+    }
+
+    def levels(show):
+        card = {"type": "custom:mini-graph-card", "entities": ["sensor.a"], "show": show}
+        res = analyzer.analyze({"views": [{"cards": [card]}]}, "x", caps, None, "de")
+        return [(f["level"], f["message"]) for f in analyzer._flatten(res["tree"])
+                if f["level"] in ("partial", "unsupported") and "masonry" not in f["message"]]
+
+    assert levels({"points": False, "labels": True}) == []
+    hover = levels({"points": "hover"})
+    assert len(hover) == 1 and hover[0][0] == "partial" and "kein Hover" in hover[0][1]
+    assert [lv for lv, _ in levels({"points": "x"})] == ["unsupported"]

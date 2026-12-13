@@ -519,6 +519,11 @@ class Analyzer:
         for key, rule in spec.get("values", {}).items():
             if key in card:
                 self._value(node, key, card[key], rule, path + [key])
+            elif "." in key:   # ab 3.0.3b3: Wert in einem Unterobjekt, z. B. „show.points“ (Int#42)
+                head, _, tail = key.partition(".")
+                sub = card.get(head)
+                if isinstance(sub, dict) and tail in sub:
+                    self._value(node, key, sub[tail], rule, path + [head, tail])
         self._common_values(node, card, path, good)
         if "cards" in good and isinstance(card.get("cards"), list):
             for i, child in enumerate(card["cards"]):
