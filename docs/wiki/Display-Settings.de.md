@@ -62,19 +62,38 @@ Der Notfall-Neustart (5× Tippen, dann nach unten wischen) ist vorbelegt und sta
 
 <!-- /help:gestures -->
 
+## Display neu starten
+
+*Einstellungen › System › Wartung und Erweitert › Display neu starten* startet das ganze Gerät neu (ab App 3.2b6). Für Gesten und Tasten gibt es dazu die Aktion *Display neu starten*.
+
+Der Neustart läuft auf dem Display selbst über lokales adb und klappt deshalb auch, wenn das Display keine Verbindung zu Home Assistant hat. Ist adb aus, schaltet die App es kurz ein und nach dem Neustart wieder aus. Nur wenn das nicht klappt, fragt sie die Integration.
+
+> **Beim ersten Mal:** Android fragt am Display **„USB-Debugging zulassen?“**. Einmal den Haken **„Von diesem Computer immer zulassen“** setzen und **Zulassen** tippen – danach läuft jeder Neustart ohne Rückfrage.
+
+*App neu starten* (gleiche Seite) startet nur HA Panel neu, nicht das Gerät.
+
 <details>
 <summary>Bereiche der Einstellungsseite</summary>
 
 | Bereich | Inhalt |
 |---|---|
-| Bildschirm | Helligkeit, automatische Helligkeit, automatisch ausschalten, Zeit bis aus, Annäherung, Wecken per Berührung, Tippton |
+| Bildschirm | Helligkeit, automatische Helligkeit, automatisch ausschalten, Zeit bis aus, Annäherung, Wecken per Berührung, Tippton, Animationen |
 | Darstellung | Hell/Dunkel, Theme, Zoom, Titelleiste |
 | Thermostat | Voreinstellungen, Zeitplan, Sensor, Standalone-Modus ohne HA |
 | Mitteilungen | offene Mitteilungen, stumm, Ton, Position, Wischrichtungen, Leuchtleiste, Live-Badges |
 | Gesten | Gesten aufnehmen und zuweisen |
-| System | Verbindung und HA-Adresse, Update, App neu starten, Cache leeren, Zoom/Theme zurücksetzen, adb, Log |
+| System | Verbindung und HA-Adresse, Update, App neu starten, Cache leeren, Zoom/Theme zurücksetzen, adb, Log, Sprache (Englisch, Deutsch, Französisch, Niederländisch, Spanisch, Italienisch, Polnisch, Slowakisch) |
 
 Selten genutzte Punkte liegen auf Unterseiten mit Zurück-Pfeil.
+
+</details>
+
+<details>
+<summary>Animationen</summary>
+
+Karten können sich wie im Browser bewegen: card_mod-`@keyframes` mit `animation` an `ha-card` (Schatten, Rahmenfarbe, Hintergrund, Deckkraft, transform) und an Symbolen (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), button-card `spin`/`rotate` sowie animierte GIF-/WebP-Bilder. Siehe [Karten](Cards.de) › card_mod.
+
+Der Schalter **Animationen** (Bildschirm › Anzeige, Entität `switch.…_animationen`, Standard an) schaltet sie je Display ab. Sie ruhen außerdem, solange der Bildschirmschoner läuft, der Bildschirm aus ist, die App im Hintergrund ist oder Android die Animationsskala auf 0 setzt (Entwickleroptionen/Bedienungshilfen). Aus spart Leistung auf schwachen Displays.
 
 </details>
 

@@ -6,7 +6,12 @@ die Ereignisse (Spracherkennung, Antwort, TTS-Adresse) als ``voice_event`` ans D
 Ansagen (assist_satellite.announce / start_conversation) gehen als ``voice_announce``.
 
 Konfiguration je Display in devices[dev_id]["voice"]: enabled, wake_word (okay_nabu, hey_jarvis, alexa, hey_mycroft),
-sensitivity (0–100, 50 = Vorgabe des Modells), sound (Ton beim Aktivwort).
+sensitivity (0–100, 50 = Vorgabe des Modells), sound (Ton beim Aktivwort), ab 3.0.2b1 (HA-Panel#48) tone (TONES) und
+tone_volume (0–100) – ältere Apps ignorieren beides und spielen ihren festen Ton; ab 3.0.2b2 visual (VISUALS, optischer
+Hinweis: Leuchtrand/Blase, App ab 3.2b3) und color (COLORS, Farbe des Aktivworts). Ab 3.0.2b5 zweites Aktivwort wie bei
+ESPHome/Voice PE: wake_word_2 (off oder WAKE_WORDS), sensitivity_2, tone_2, tone_volume_2, color_2 und eigener Assistent
+(Select „Assistent 2“, unique_id „<dev_id>_2-pipeline“). Die App meldet beim Start das erkannte Wort, danach wählt
+pipeline_entity_id den Assistenten des passenden Platzes.
 """
 
 from __future__ import annotations
@@ -33,7 +38,13 @@ _LOGGER = logging.getLogger(__name__)
 
 SIGNAL_VOICE = f"{DOMAIN}_voice"
 WAKE_WORDS = {"okay_nabu": "Okay Nabu", "hey_jarvis": "Hey Jarvis", "alexa": "Alexa", "hey_mycroft": "Hey Mycroft"}
-DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensitivity": 50, "sound": True}
+TONES = ("blip", "chime", "computer", "robot", "click")
+VISUALS = ("off", "edge", "bubble", "both")
+COLORS = {"blue": "#4fa3ff", "violet": "#a46bff", "green": "#43c463", "orange": "#ff9f1a", "red": "#e5484d",
+          "cyan": "#22c7d6", "pink": "#ff5fa2", "white": "#f2f2f2"}
+DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensitivity": 50, "sound": True,
+                            "tone": "blip", "tone_volume": 100, "visual": "off", "color": "blue",
+                            "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet"}
 ANNOUNCE_TIMEOUT = 120.0
 
 
@@ -42,11 +53,28 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     if cfg["wake_word"] not in WAKE_WORDS:
         cfg["wake_word"] = DEFAULTS["wake_word"]
     cfg["sensitivity"] = max(0, min(100, int(cfg.get("sensitivity") or 0)))
+    if cfg["tone"] not in TONES:
+        cfg["tone"] = DEFAULTS["tone"]
+    cfg["tone_volume"] = max(0, min(100, int(cfg.get("tone_volume") or 0)))
+    if cfg["wake_word_2"] not in WAKE_WORDS or cfg["wake_word_2"] == cfg["wake_word"]:
+        cfg["wake_word_2"] = "off"
+    cfg["sensitivity_2"] = max(0, min(100, int(cfg.get("sensitivity_2") or 0)))
+    if cfg["tone_2"] not in TONES:
+        cfg["tone_2"] = DEFAULTS["tone_2"]
+    cfg["tone_volume_2"] = max(0, min(100, int(cfg.get("tone_volume_2") or 0)))
+    if cfg["color_2"] not in COLORS:
+        cfg["color_2"] = DEFAULTS["color_2"]
+    if cfg["visual"] not in VISUALS:
+        cfg["visual"] = DEFAULTS["visual"]
+    if cfg["color"] not in COLORS:
+        cfg["color"] = DEFAULTS["color"]
     return cfg
 
 
 def payload(dev: dict[str, Any]) -> dict[str, Any]:
-    return {"type": "voice_config", "config": config(dev)}
+    cfg = config(dev)
+    # App bekommt die Farbe als Hex (Namen nur in HA)
+    return {"type": "voice_config", "config": {**cfg, "color": COLORS[cfg["color"]], "color_2": COLORS[cfg["color_2"]]}}
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
@@ -65,6 +93,16 @@ class VoicePipelineSelect(DisplayEntity, AssistPipelineSelect):
         return None if config(self.dev)["enabled"] else "voice"
 
 
+class VoicePipelineSelect2(VoicePipelineSelect):
+    """ab 3.0.2b5 (HA-Panel#48): Assistent des zweiten Aktivworts (wie ESPHome „Assistent 2“).
+
+    Eigener unique_id-Präfix statt AssistPipelineSelect(index=…), das es erst in neueren HA-Versionen gibt."""
+
+    def __init__(self, hub, dev_id: str) -> None:
+        DisplayEntity.__init__(self, hub, dev_id, "pipeline_2")
+        AssistPipelineSelect.__init__(self, hub.hass, DOMAIN, f"{dev_id}_2")
+
+
 class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
     """Nur mit eingeschaltetem Sprachassistenten (Seitenleiste „HA Panel“)."""
 
@@ -77,6 +115,7 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
         self._queue: asyncio.Queue[bytes | None] | None = None
         self._task: asyncio.Task | None = None
         self._announce: asyncio.Future | None = None
+        self._slot = 0  # ab 3.0.2b5: Platz des zuletzt erkannten Aktivworts (0 = erstes, 1 = zweites)
 
     @property
     def feature(self) -> str | None:
@@ -88,7 +127,9 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
 
     @property
     def pipeline_entity_id(self) -> str | None:
-        return er.async_get(self.hass).async_get_entity_id("select", DOMAIN, f"{self.dev_id}-pipeline")
+        # ab 3.0.2b5: Assistent des Platzes, dessen Aktivwort die Sitzung gestartet hat
+        prefix = f"{self.dev_id}_2" if self._slot == 1 else self.dev_id
+        return er.async_get(self.hass).async_get_entity_id("select", DOMAIN, f"{prefix}-pipeline")
 
     @property
     def vad_sensitivity_entity_id(self) -> str | None:
@@ -110,12 +151,14 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
         return assist_satellite.AssistSatelliteConfiguration(
             available_wake_words=[assist_satellite.AssistSatelliteWakeWord(id=k, wake_word=v, trained_languages=["en"])
                                   for k, v in WAKE_WORDS.items()],
-            active_wake_words=[cfg["wake_word"]], max_active_wake_words=1)
+            active_wake_words=[cfg["wake_word"]] + ([cfg["wake_word_2"]] if cfg["wake_word_2"] != "off" else []),
+            max_active_wake_words=2)
 
     async def async_set_configuration(self, config_: assist_satellite.AssistSatelliteConfiguration) -> None:
         active = [w for w in config_.active_wake_words if w in WAKE_WORDS]
         if active:
-            await self.hub.async_set_voice_config(self.dev_id, {"wake_word": active[0]})
+            await self.hub.async_set_voice_config(self.dev_id, {"wake_word": active[0],
+                                                                "wake_word_2": active[1] if len(active) > 1 else "off"})
 
     # --- Sitzung vom Display ---
 
@@ -152,6 +195,8 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
         if self._task and not self._task.done():
             self._task.cancel()
         self._session = session
+        cfg = config(self.dev)
+        self._slot = 1 if wake_word and wake_word == cfg["wake_word_2"] else 0
         self._queue = asyncio.Queue(maxsize=600)
         queue = self._queue
 

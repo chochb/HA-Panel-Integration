@@ -1,0 +1,63 @@
+# Modalità
+
+Una modalità è un **insieme di impostazioni** che cambi con un tocco, come Full immersion su iPhone: *Do not disturb* silenzia notifiche e suono al tocco, *Sleep* rende il display scuro e silenzioso. Una modalità salva solo ciò che **differisce da Standard**; tornare a Standard ripristina tutto.
+
+Predefinite: **Do not disturb**, **Focus** e **Sleep** (nomi modificabili). Puoi cambiarle, eliminarle e crearne di tue. Le modalità valgono per tutti i display; **ogni display cambia modalità per conto suo**.
+
+## Modificare una modalità
+
+![Pillole di stato con la pillola della modalità](../images/wiki/modes-pills.png)
+
+1. Apri **HA Panel** nella barra laterale e scegli un display.
+2. Tocca la **pillola della modalità** nella barra di stato (icona e nome, all’inizio *Standard*) e scegli una modalità o **＋ Nuova modalità**.
+3. Tutte le aree mostrano ora **le impostazioni di quella modalità**. Un banner in alto indica la modalità.
+4. Cambia un valore: vale **solo in questa modalità** (● segna una differenza, ↺ torna a Standard).
+5. **Fatto** nel banner (o scegliere *Standard*) esce dalla modalità.
+
+Scegliere una modalità nella pillola **non** la attiva; ne mostra solo le impostazioni.
+
+![Impostazioni della modalità Sleep](../images/wiki/modes-layer.jpg)
+
+| La riga mostra | Significato |
+|---|---|
+| ● e ↺ | la modalità imposta un proprio valore |
+| *come Standard* | la modalità non tocca questa impostazione |
+| *tutte le modalità* | nessuna modalità può cambiarla; una modifica vale ovunque |
+
+**Panoramica** contiene nome, icona, colore, programma, *Elimina modalità* e l’elenco delle differenze. L’interruttore **tutti i display / solo questo display** nel banner decide se una modifica vale per ogni display in questa modalità o solo per quello attuale (ha la precedenza).
+
+<a id="more"></a>
+
+Le impostazioni di modalità senza una propria riga in quell’area (ad es. *Notifiche silenziate*, o lo screensaver finché è spento in Standard) sono nella scheda **Altre impostazioni della modalità**.
+
+## Cosa può cambiare una modalità
+
+| Area | Impostazioni |
+|---|---|
+| Schermo | luminosità, luminosità automatica, spegnimento automatico e tempo, risveglio al tocco/avvicinamento, pagina iniziale |
+| Screensaver | acceso/spento, contenuto, tempo, luminosità, cambio foto, effetti meteo |
+| Notifiche | azione, silenzioso, badge live, badge nello screensaver |
+| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono della parola |
+| Aspetto | chiaro/scuro, tema, barra del titolo, dashboard |
+| Presenza | cosa fa lo schermo quando qualcuno arriva o se ne va |
+
+Tasti e gesti sono uguali in ogni modalità.
+
+## Cambiare modalità
+
+- **Panoramica › Attuale**: selezione *Modalità*, facoltativo *Per un periodo* (1, 3 o 8 ore, poi torna a Standard).
+- **Sul display**: Impostazioni › Schermo › Modalità, o un tasto/gesto impostato su *Modalità*.
+- **Entità**: selezione *Modalità* del display, ad es. in una dashboard.
+- **Automazione**: azione `hapanel.set_mode` (display o aree, durata o fine facoltativa).
+- **Programma**: assegna alla modalità un aiutante Programma (Impostazioni › Dispositivi e servizi › Aiutanti › Programma) e scegli i display. All’inizio di un blocco la modalità si attiva, alla fine torna a Standard.
+
+```yaml
+action: hapanel.set_mode
+data:
+  area_id: camera
+  mode: Sleep          # nome o id della modalità, "Standard" torna indietro
+  duration: "08:00:00" # facoltativo; oppure until: "2026-12-14 07:00:00"
+```
+
+> [!TIP]
+> In **Notifiche › Badge live › Nello screensaver** l’icona della modalità attiva può comparire a sinistra nella barra dei badge dello screensaver (*Icona della modalità*, spenta di default).

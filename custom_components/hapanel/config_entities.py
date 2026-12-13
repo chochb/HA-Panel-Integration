@@ -72,6 +72,21 @@ SPECS: tuple[Spec, ...] = (
          options=("okay_nabu", "hey_jarvis", "alexa", "hey_mycroft")),
     Spec("voice_sensitivity", "number", "voice", "sensitivity", "mdi:tune-vertical", min=0, max=100, step=5, unit=PERCENTAGE),
     Spec("voice_sound", "switch", "voice", "sound", "mdi:bell-ring-outline"),
+    # ab 3.0.2b1 (HA-Panel#48): welcher Ton und wie laut
+    Spec("voice_tone", "select", "voice", "tone", "mdi:music-note-outline", options=("blip", "chime", "computer", "robot", "click")),
+    Spec("voice_tone_volume", "number", "voice", "tone_volume", "mdi:volume-medium", min=0, max=100, step=5, unit=PERCENTAGE),
+    # ab 3.0.2b2: optischer Hinweis (Leuchtrand/Blase) und Farbe des Aktivworts
+    # ab 3.0.2b5: zweites Aktivwort mit eigenem Ton/Farbe (Assistent 2 = VoicePipelineSelect2)
+    Spec("voice_wake_word_2", "select", "voice", "wake_word_2", "mdi:account-voice",
+         options=("off", "okay_nabu", "hey_jarvis", "alexa", "hey_mycroft")),
+    Spec("voice_sensitivity_2", "number", "voice", "sensitivity_2", "mdi:tune-vertical", min=0, max=100, step=5, unit=PERCENTAGE),
+    Spec("voice_tone_2", "select", "voice", "tone_2", "mdi:music-note-outline", options=("blip", "chime", "computer", "robot", "click")),
+    Spec("voice_tone_volume_2", "number", "voice", "tone_volume_2", "mdi:volume-medium", min=0, max=100, step=5, unit=PERCENTAGE),
+    Spec("voice_color_2", "select", "voice", "color_2", "mdi:palette-outline",
+         options=("blue", "violet", "green", "orange", "red", "cyan", "pink", "white")),
+    Spec("voice_visual", "select", "voice", "visual", "mdi:television-ambient-light", options=("off", "edge", "bubble", "both")),
+    Spec("voice_color", "select", "voice", "color", "mdi:palette-outline",
+         options=("blue", "violet", "green", "orange", "red", "cyan", "pink", "white")),
     Spec("auto_mode_source", "select", "auto_mode", "source", "mdi:theme-light-dark", options=("sun", "times")),
 )
 KEYS: tuple[str, ...] = tuple(s.key for s in SPECS)

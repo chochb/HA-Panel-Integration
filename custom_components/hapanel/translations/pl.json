@@ -123,6 +123,77 @@
       },
       "op_mode": {
         "name": "Tryb"
+      },
+      "voice_tone": {
+        "name": "Dźwięk słowa aktywującego",
+        "state": {
+          "blip": "Blip",
+          "chime": "Dzwonek dwutonowy",
+          "computer": "Komputer",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
+      "voice_visual": {
+        "name": "Wskazanie wizualne asystenta",
+        "state": {
+          "off": "Wył.",
+          "edge": "Świecąca krawędź",
+          "bubble": "Bąbel",
+          "both": "Krawędź i bąbel"
+        }
+      },
+      "voice_color": {
+        "name": "Kolor słowa aktywującego",
+        "state": {
+          "blue": "Niebieski",
+          "violet": "Fioletowy",
+          "green": "Zielony",
+          "orange": "Pomarańczowy",
+          "red": "Czerwony",
+          "cyan": "Turkusowy",
+          "pink": "Różowy",
+          "white": "Biały"
+        }
+      },
+      "voice_wake_word_2": {
+        "name": "Słowo aktywujące 2",
+        "state": {
+          "off": "Wył.",
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "voice_tone_2": {
+        "name": "Dźwięk słowa aktywującego 2",
+        "state": {
+          "blip": "Blip",
+          "chime": "Dzwonek dwutonowy",
+          "computer": "Komputer",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
+      "voice_color_2": {
+        "name": "Kolor słowa aktywującego 2",
+        "state": {
+          "blue": "Niebieski",
+          "violet": "Fioletowy",
+          "green": "Zielony",
+          "orange": "Pomarańczowy",
+          "red": "Czerwony",
+          "cyan": "Turkusowy",
+          "pink": "Różowy",
+          "white": "Biały"
+        }
+      },
+      "pipeline_2": {
+        "name": "Asystent 2",
+        "state": {
+          "preferred": "Preferowany"
+        }
       }
     },
     "sensor": {
@@ -192,6 +263,9 @@
       },
       "touch_sound": {
         "name": "Dźwięk dotyku"
+      },
+      "animations": {
+        "name": "Animacje"
       },
       "home_on_wake": {
         "name": "Widok główny"
@@ -297,6 +371,15 @@
       },
       "voice_sensitivity": {
         "name": "Czułość słowa aktywującego"
+      },
+      "voice_tone_volume": {
+        "name": "Głośność dźwięku aktywacji"
+      },
+      "voice_sensitivity_2": {
+        "name": "Czułość słowa aktywującego 2"
+      },
+      "voice_tone_volume_2": {
+        "name": "Głośność dźwięku aktywacji 2"
       }
     },
     "update": {

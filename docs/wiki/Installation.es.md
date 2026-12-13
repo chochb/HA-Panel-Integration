@@ -40,7 +40,7 @@ Instala la integración una vez; después cada pantalla se configura con un asis
 <summary>adb en una Shelly Wall Display</summary>
 
 1. Pantalla: Ajustes › General › Acerca del dispositivo. Toca las filas **Firmware (F)** y **Hardware (H)**:
-   - X2 con firmware 2.8.4 o posterior: `H F H H F F F F`
+   - X2/X2i con firmware 2.8.4 o posterior: `H F H H F F F F`
    - firmware anterior y otros modelos: `F H F F H F H H`
 2. Se abren las opciones de desarrollador de Shelly. Toca **Abrir ajustes de Android** › Opciones de desarrollador › **Depuración USB** activada.
 3. Desde el firmware 2.8.5: activa **Enable ADB over WiFi**. Firmware anterior: conecta un ordenador por USB, ejecuta

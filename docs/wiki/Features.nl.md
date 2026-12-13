@@ -31,4 +31,10 @@ Het display luistert lokaal naar het activeringswoord en stuurt daarna spraak na
 
 Hogere gevoeligheid herkent zachtere of verdere spraak, maar kan vaker per ongeluk activeren.
 
+**Geluid**: een korte toon wanneer het activeringswoord herkend is (meerdere tonen of geen) met eigen volume; **Beluisteren** speelt hem af op het display.
+
+**Visuele aanwijzing** (optioneel, standaard uit): **Lichtrand**, **Bel** of **Beide**, in een kleur naar keuze. Toont luisteren, nadenken, antwoord en fout, ook boven de schermbeveiliging.
+
+Tweede activeringswoord: kies onder **Tweede activeringswoord** een extra woord. Het heeft eigen gevoeligheid, geluid, volume en kleur, en de entiteit **Assistent 2** bepaalt zijn assistent (zoals bij Voice PE). Beide woorden zijn tegelijk actief; vervolgvragen blijven bij het woord waarmee het gesprek begon.
+
 <!-- /help:voice -->

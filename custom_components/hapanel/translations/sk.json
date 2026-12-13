@@ -1,0 +1,981 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Nastaviť HA Panel",
+        "description": "Pridá Panel Builder do bočného panela. Displeje sa potom zobrazia v časti „Objavené“ alebo sa pridajú cez „Pridať zariadenie“."
+      },
+      "pick": {
+        "title": "Nastaviť displej",
+        "description": "Vyberte displej nájdený Home Assistantom alebo zadajte jeho IP adresu: Shelly Wall Display, Sonoff NSPanel Pro alebo tablet s Androidom.",
+        "data": {
+          "display": "Displej alebo IP adresa",
+          "name": "Názov (voliteľné)"
+        }
+      },
+      "card": {
+        "title": "HA Panel na {display}",
+        "description": "**{model}**\n\n**HA Panel nahradí:** {replaces}\n\n**Zostáva:** {stays}\n\n**Cesta späť:** {back}\n\n**Dobré vedieť:** {limits}\n\nPokračujte odoslaním."
+      },
+      "login": {
+        "title": "{display} sa chce pripojiť",
+        "description": "Aplikácia HA Panel na {display} ({ip}) sa prihlásila a čaká na schválenie. Schvaľujte len displeje, ktoré ste sami nastavili.",
+        "menu_options": {
+          "approve": "Schváliť",
+          "reject": "Odmietnuť"
+        }
+      },
+      "adb": {
+        "title": "Zapnúť adb na {display}",
+        "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá. Raz zapnite adb na displeji:\n\n{guide}\n\nOdoslaním sa kontrola zopakuje."
+      },
+      "pair_failed": {
+        "title": "adb na {display} nie je povolené",
+        "description": "HA Panel sa nemohol prihlásiť cez adb ({state}). Keď sa na displeji zobrazí „Povoliť ladenie USB?“, zaškrtnite **Vždy povoliť z tohto počítača** a ťuknite na **Povoliť**. Odoslaním to skúsite znova."
+      },
+      "dashboard": {
+        "title": "Ovládací panel pre {display}",
+        "description": "HA Panel sa nainštaluje na displej ({ip}): stane sa domovskou obrazovkou, ponechá sieťové adb na porte 5555 a v bežnej prevádzke adb vypne. Integrácia nastaví prístup a kľúč.",
+        "data": {
+          "dashboard": "Ovládací panel"
+        }
+      },
+      "functions": {
+        "title": "Funkcie {display}",
+        "description": "Výrobné nastavenia pre tento typ modelu. Odškrtnite, čo nechcete; všetko sa dá neskôr zmeniť v bočnom paneli (HA Panel › displej) a tam aj obnoviť na predvolené hodnoty modelu.",
+        "data": {
+          "proximity": "Zobudiť obrazovku pri priblížení",
+          "saver": "Šetrič obrazovky",
+          "battery": "Automatizácia batérie (nabíjať medzi 20 a 80 %)",
+          "thermostat": "Lokálny termostat (spína relé 1)"
+        }
+      },
+      "takeover": {
+        "title": "Integrácia Shelly pre {display}",
+        "description": "{display} je nastavený aj v integrácii Shelly ({shelly}).\n\n**Entity:**\n{map}\n\n**Používajú:**\n{users}\n\n**Prevziať** (odporúčané): entity HA Panel dostanú doterajšie ID, entity Shelly koncovku „_shelly“, záznam Shelly sa zakáže – automatizácie, skripty a ovládacie panely fungujú ďalej. **Paralelne:** obe zostanú aktívne, HA Panel má vlastné ID. **Len zakázať:** záznam Shelly vypnutý, automatizácie upravte ručne.",
+        "data": {
+          "mode": "Entity Shelly"
+        }
+      },
+      "selfcheck": {
+        "title": "Autotest {display}",
+        "description": "{result}\n\nAutotest sa dá kedykoľvek zopakovať v HA Panel › displej › Systém › Diagnostika.",
+        "data": {
+          "again": "Skontrolovať znova"
+        }
+      }
+    },
+    "progress": {
+      "pair": "Pripája sa k {display} cez adb. Ak sa displej opýta „Povoliť ladenie USB?“, zaškrtnite „Vždy povoliť“ a ťuknite na „Povoliť“ (čaká sa až 60 s).",
+      "install": "Inštaluje sa HA Panel na {display} (prenos APK, domovská obrazovka, oprávnenia) – trvá to až dve minúty.",
+      "wait": "Čaká sa na pripojenie HA Panel na {display} (až tri minúty)."
+    },
+    "abort": {
+      "single_instance_allowed": "HA Panel je už nastavený.",
+      "already_configured": "Tento displej je už spracovaný.",
+      "no_hub": "Najprv nastavte HA Panel (Pridať integráciu › HA Panel).",
+      "missing": "Displej už nie je v integrácii Shelly.",
+      "missing_login": "{display} už nečaká na schválenie (odpojený?). Znova sa zobrazí, keď sa aplikácia prihlási.",
+      "rejected": "{display} bol odmietnutý. Znova sa môže prihlásiť po reštarte Home Assistant.",
+      "no_dashboard": "Neexistuje žiadny ovládací panel s vlastnou URL.",
+      "install_failed": "Inštalácia na {display} zlyhala: {error}",
+      "not_online": "HA Panel bol na {display} nastavený, ale aplikácia sa ešte nepripojila. Skontrolujte displej; v bočnom paneli sa zobrazí hneď po pripojení.",
+      "display_ready": "{display} je pripravený. Nastavenia: bočný panel HA Panel."
+    },
+    "error": {
+      "unreachable": "Port 5555 stále nie je dostupný.",
+      "invalid_host": "Neplatná IP adresa."
+    }
+  },
+  "entity": {
+    "select": {
+      "dashboard": {
+        "name": "Ovládací panel"
+      },
+      "theme_mode": {
+        "name": "Svetlý/Tmavý",
+        "state": {
+          "auto": "Automaticky",
+          "light": "Svetlý",
+          "dark": "Tmavý"
+        }
+      },
+      "theme": {
+        "name": "Téma",
+        "state": {
+          "system": "Predvolené Home Assistant",
+          "default": "Home Assistant"
+        }
+      },
+      "zoom": {
+        "name": "Priblíženie",
+        "state": {
+          "system": "100 % (systém)"
+        }
+      },
+      "pipeline": {
+        "name": "Asistent",
+        "state": {
+          "preferred": "Preferovaný"
+        }
+      },
+      "update_channel": {
+        "name": "Kanál aktualizácií",
+        "state": {
+          "stable": "Stabilný",
+          "beta": "Beta"
+        }
+      },
+      "proximity_action": {
+        "name": "Priblíženie osoby",
+        "state": {
+          "none": "Nič",
+          "saver": "Šetrič obrazovky",
+          "on": "Ovládací panel"
+        }
+      },
+      "notification_action": {
+        "name": "Upozornenie",
+        "state": {
+          "none": "Nič",
+          "saver": "Šetrič obrazovky",
+          "on": "Ovládací panel"
+        }
+      },
+      "card_style": {
+        "name": "Štýl kariet",
+        "state": {
+          "standard": "Štandardný",
+          "m3": "M3"
+        }
+      },
+      "saver_content": {
+        "name": "Obsah šetriča obrazovky",
+        "state": {
+          "clock": "Hodiny a informácie",
+          "photos": "Fotky s hodinami",
+          "dashboard": "Stránka ovládacieho panela"
+        }
+      },
+      "saver_photo_source": {
+        "name": "Zdroj fotiek šetriča obrazovky",
+        "state": {
+          "weather": "Počasie",
+          "motif": "Motív",
+          "own": "Vlastné fotky",
+          "entities": "Entity obrázkov"
+        }
+      },
+      "voice_wake_word": {
+        "name": "Aktivačné slovo",
+        "state": {
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "auto_mode_source": {
+        "name": "Svetlý/tmavý podľa",
+        "state": {
+          "sun": "Slnko",
+          "times": "Časy"
+        }
+      },
+      "presence_absent": {
+        "name": "Pri neprítomnosti",
+        "state": {
+          "none": "Nič",
+          "saver": "Šetrič obrazovky",
+          "off": "Obrazovka vypnutá"
+        }
+      },
+      "presence_present": {
+        "name": "Pri prítomnosti",
+        "state": {
+          "none": "Nič",
+          "saver": "Šetrič obrazovky",
+          "on": "Ovládací panel"
+        }
+      },
+      "op_mode": {
+        "name": "Režim"
+      },
+      "voice_tone": {
+        "name": "Tón aktivačného slova",
+        "state": {
+          "blip": "Blip",
+          "chime": "Dvojtónový gong",
+          "computer": "Počítač",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
+      "voice_visual": {
+        "name": "Vizuálna indikácia hlasu",
+        "state": {
+          "off": "Vypnuté",
+          "edge": "Svietiaci okraj",
+          "bubble": "Bublina",
+          "both": "Svietiaci okraj a bublina"
+        }
+      },
+      "voice_color": {
+        "name": "Farba aktivačného slova",
+        "state": {
+          "blue": "Modrá",
+          "violet": "Fialová",
+          "green": "Zelená",
+          "orange": "Oranžová",
+          "red": "Červená",
+          "cyan": "Tyrkysová",
+          "pink": "Ružová",
+          "white": "Biela"
+        }
+      },
+      "voice_wake_word_2": {
+        "name": "Aktivačné slovo 2",
+        "state": {
+          "off": "Vypnuté",
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "voice_tone_2": {
+        "name": "Tón aktivačného slova 2",
+        "state": {
+          "blip": "Blip",
+          "chime": "Dvojtónový gong",
+          "computer": "Počítač",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
+      "voice_color_2": {
+        "name": "Farba aktivačného slova 2",
+        "state": {
+          "blue": "Modrá",
+          "violet": "Fialová",
+          "green": "Zelená",
+          "orange": "Oranžová",
+          "red": "Červená",
+          "cyan": "Tyrkysová",
+          "pink": "Ružová",
+          "white": "Biela"
+        }
+      },
+      "pipeline_2": {
+        "name": "Asistent 2",
+        "state": {
+          "preferred": "Preferovaný"
+        }
+      }
+    },
+    "sensor": {
+      "problems": {
+        "name": "Problémy"
+      },
+      "ram": {
+        "name": "Využitá pamäť"
+      },
+      "app_cpu": {
+        "name": "CPU aplikácie"
+      },
+      "app_ram": {
+        "name": "Pamäť aplikácie"
+      },
+      "loadavg": {
+        "name": "Zaťaženie systému"
+      },
+      "illuminance": {
+        "name": "Osvetlenie"
+      },
+      "temperature": {
+        "name": "Teplota"
+      },
+      "humidity": {
+        "name": "Vlhkosť"
+      },
+      "notifications": {
+        "name": "Upozornenia"
+      },
+      "battery": {
+        "name": "Batéria"
+      },
+      "camera_illuminance": {
+        "name": "Osvetlenie (kamera)"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Pripojené"
+      },
+      "proximity": {
+        "name": "Priblíženie"
+      },
+      "input": {
+        "name": "Vstup {n}"
+      },
+      "charging": {
+        "name": "Nabíjanie"
+      },
+      "motion": {
+        "name": "Pohyb"
+      }
+    },
+    "switch": {
+      "notifications_muted": {
+        "name": "Stlmiť upozornenia"
+      },
+      "night_mode": {
+        "name": "Tmavý režim"
+      },
+      "wake_on_touch": {
+        "name": "Zobudiť dotykom"
+      },
+      "auto_brightness": {
+        "name": "Automatický jas"
+      },
+      "touch_sound": {
+        "name": "Zvuk dotyku"
+      },
+      "animations": {
+        "name": "Animácie"
+      },
+      "home_on_wake": {
+        "name": "Domovské zobrazenie"
+      },
+      "header": {
+        "name": "Záhlavie"
+      },
+      "adb": {
+        "name": "adb"
+      },
+      "bt_proxy": {
+        "name": "Bluetooth proxy"
+      },
+      "relay": {
+        "name": "Relé {n}"
+      },
+      "auto_off": {
+        "name": "Automaticky vypnúť"
+      },
+      "saver": {
+        "name": "Šetrič obrazovky"
+      },
+      "camera_motion": {
+        "name": "Pohyb kamerou"
+      },
+      "saver_enabled": {
+        "name": "Šetrič obrazovky povolený"
+      },
+      "saver_weather_fx": {
+        "name": "Animované počasie"
+      },
+      "presence_enabled": {
+        "name": "Prítomnosť"
+      },
+      "battery_auto": {
+        "name": "Automatizácia batérie"
+      },
+      "voice_assistant": {
+        "name": "Hlasový asistent"
+      },
+      "voice_sound": {
+        "name": "Zvuk aktivačného slova"
+      }
+    },
+    "light": {
+      "screen": {
+        "name": "Obrazovka"
+      }
+    },
+    "button": {
+      "reset_ignored": {
+        "name": "Obnoviť ignorované zistenia"
+      },
+      "restart_app": {
+        "name": "Reštartovať aplikáciu"
+      },
+      "reboot": {
+        "name": "Reštartovať displej"
+      },
+      "android_settings": {
+        "name": "Nastavenia Androidu"
+      }
+    },
+    "number": {
+      "proximity_threshold": {
+        "name": "Prah priblíženia"
+      },
+      "screen_saver_delay": {
+        "name": "Čas do vypnutia"
+      },
+      "min_brightness": {
+        "name": "Minimálny jas"
+      },
+      "lux_dark": {
+        "name": "Tma do"
+      },
+      "lux_bright": {
+        "name": "Svetlo od"
+      },
+      "density": {
+        "name": "Hustota zobrazenia"
+      },
+      "motion_sensitivity": {
+        "name": "Citlivosť na pohyb"
+      },
+      "saver_after": {
+        "name": "Čas do šetriča obrazovky"
+      },
+      "saver_dim": {
+        "name": "Jas šetriča obrazovky"
+      },
+      "saver_photo_interval": {
+        "name": "Zmena fotiek šetriča obrazovky"
+      },
+      "presence_delay": {
+        "name": "Oneskorenie prítomnosti"
+      },
+      "battery_start": {
+        "name": "Zapnúť nabíjanie pri"
+      },
+      "battery_stop": {
+        "name": "Vypnúť nabíjanie pri"
+      },
+      "voice_sensitivity": {
+        "name": "Citlivosť aktivačného slova"
+      },
+      "voice_tone_volume": {
+        "name": "Hlasitosť tónu aktivačného slova"
+      },
+      "voice_sensitivity_2": {
+        "name": "Citlivosť aktivačného slova 2"
+      },
+      "voice_tone_volume_2": {
+        "name": "Hlasitosť tónu aktivačného slova 2"
+      }
+    },
+    "update": {
+      "app_update": {
+        "name": "Aplikácia"
+      }
+    },
+    "event": {
+      "press_button": {
+        "name": "Tlačidlo {n}",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Krátke stlačenie",
+              "double": "Dvojité stlačenie",
+              "triple": "Trojité stlačenie",
+              "long": "Dlhé stlačenie"
+            }
+          }
+        }
+      },
+      "press_power": {
+        "name": "Tlačidlo napájania",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Krátke stlačenie",
+              "double": "Dvojité stlačenie",
+              "triple": "Trojité stlačenie",
+              "long": "Dlhé stlačenie"
+            }
+          }
+        }
+      },
+      "press_input": {
+        "name": "Stlačenie vstupu {n}",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short": "Krátke stlačenie",
+              "double": "Dvojité stlačenie",
+              "triple": "Trojité stlačenie",
+              "long": "Dlhé stlačenie"
+            }
+          }
+        }
+      },
+      "swipe": {
+        "name": "Potiahnutie",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "left_2": "Potiahnutie doľava (2 prsty)",
+              "right_2": "Potiahnutie doprava (2 prsty)",
+              "up_2": "Potiahnutie nahor (2 prsty)",
+              "down_2": "Potiahnutie nadol (2 prsty)",
+              "left_3": "Potiahnutie doľava (3 prsty)",
+              "right_3": "Potiahnutie doprava (3 prsty)",
+              "up_3": "Potiahnutie nahor (3 prsty)",
+              "down_3": "Potiahnutie nadol (3 prsty)",
+              "from_left": "Od ľavého okraja",
+              "from_right": "Od pravého okraja",
+              "from_top": "Od horného okraja",
+              "from_bottom": "Od dolného okraja",
+              "saver_left": "Potiahnutie doľava v šetriči obrazovky",
+              "saver_right": "Potiahnutie doprava v šetriči obrazovky",
+              "saver_up": "Potiahnutie nahor v šetriči obrazovky",
+              "saver_down": "Potiahnutie nadol v šetriči obrazovky"
+            }
+          }
+        }
+      },
+      "tap": {
+        "name": "Ťuknutie",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "double_1": "Dvojité ťuknutie",
+              "triple_1": "Trojité ťuknutie",
+              "long_1": "Dlhé stlačenie",
+              "tap_2": "Ťuknutie (2 prsty)",
+              "double_2": "Dvojité ťuknutie (2 prsty)",
+              "triple_2": "Trojité ťuknutie (2 prsty)",
+              "long_2": "Dlhé stlačenie (2 prsty)",
+              "tap_3": "Ťuknutie (3 prsty)",
+              "double_3": "Dvojité ťuknutie (3 prsty)",
+              "triple_3": "Trojité ťuknutie (3 prsty)",
+              "long_3": "Dlhé stlačenie (3 prsty)",
+              "saver_double": "Dvojité ťuknutie v šetriči obrazovky"
+            }
+          }
+        }
+      },
+      "gesture": {
+        "name": "Gesto"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "name": "Termostat",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Preč",
+              "comfort": "Komfort",
+              "eco": "Eko",
+              "sleep": "Noc",
+              "schedule": "Plán",
+              "manual": "Manuálne"
+            }
+          }
+        }
+      }
+    },
+    "assist_satellite": {
+      "voice": {
+        "name": "Hlasový asistent"
+      }
+    }
+  },
+  "issues": {
+    "dashboard_problems": {
+      "title": "Ovládací panel „{dashboard}“: nepodporované položky: {count}",
+      "fix_flow": {
+        "step": {
+          "select": {
+            "title": "Upraviť ovládací panel „{dashboard}“",
+            "description": "Displej(e): {displays}\nSkontrolované voči HA Panel {app_version}.\n\n{findings}\n\n[Upraviť ovládací panel]({link})",
+            "data": {
+              "replace": "Zobraziť ako dlaždicu",
+              "remove": "Odstrániť",
+              "ignore_items": "Ignorovať"
+            },
+            "data_description": {
+              "replace": "Zmení ovládací panel: karta sa nahradí dlaždicou s rovnakou entitou – aj v HA.",
+              "remove": "Zmení ovládací panel: prvok alebo možnosť sa vymaže – aj v HA. Bez samostatnej zálohy; vrátenie cez editor ovládacieho panela alebo zálohu HA.",
+              "ignore_items": "Ovládací panel zostane nezmenený; položka sa už nebude hlásiť, kým sa na stránke zariadenia nestlačí „Obnoviť ignorované zistenia“."
+            }
+          },
+          "manual": {
+            "title": "Ovládací panel „{dashboard}“",
+            "description": "Displej(e): {displays}\nSkontrolované voči HA Panel {app_version}.\n\n{findings}\n\nAutomatická oprava neexistuje: upravte ovládací panel v editore alebo nižšie zvoľte ignorovanie.\n\n[Upraviť ovládací panel]({link})",
+            "data": {
+              "ignore_items": "Ignorovať"
+            },
+            "data_description": {
+              "ignore_items": "Ovládací panel zostane nezmenený; položka sa už nebude hlásiť, kým sa na stránke zariadenia nestlačí „Obnoviť ignorované zistenia“."
+            }
+          }
+        },
+        "abort": {
+          "missing": "Ovládací panel už neexistuje.",
+          "nothing_selected": "Nič nevybrané – žiadna zmena.",
+          "resolved": "Nezostali žiadne otvorené zistenia – nie je čo robiť."
+        }
+      }
+    },
+    "device_new": {
+      "title": "{display} sa chce pripojiť",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Schváliť {display}?",
+            "description": "Displej sa prihlásil do HA Panel a čaká na schválenie. Dovtedy nedostane žiadne zariadenie, entity ani príkazy.\n\n- Model: {model}\n- IP: {ip}\n- MAC: {mac}\n- Používateľ HA: {user}\n- Aplikácia: {app_version}\n- ID zariadenia: {device_id}\n\nSchvaľujte len displeje, ktoré ste sami nastavili.",
+            "menu_options": {
+              "approve": "Schváliť",
+              "reject": "Odmietnuť (do reštartu Home Assistant)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "Displej už nečaká na schválenie (odpojený alebo už spracovaný)."
+        }
+      }
+    },
+    "device_key": {
+      "title": "{display}: prihlásenie bez platného kľúča",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Prihlásenie pre {display} bez platného kľúča",
+            "description": "Prihlásenie použilo ID známeho displeja „{display}“, ale nepredložilo jeho kľúč. Pripojený displej (ak existuje) zostáva pripojený.\n\n- Model: {model}\n- IP: {ip}\n- MAC: {mac}\n- Používateľ HA: {user}\n- Aplikácia: {app_version}\n\nStáva sa to, keď boli vymazané dáta aplikácie alebo bola aplikácia preinštalovaná. Schváľte len vtedy, ak ide o váš displej: dostane nový kľúč a starý prestane platiť.",
+            "menu_options": {
+              "approve": "Schváliť s novým kľúčom",
+              "reject": "Odmietnuť (do reštartu Home Assistant)"
+            }
+          }
+        },
+        "abort": {
+          "missing": "Prihlásenie už nečaká (odpojené alebo už spracované)."
+        }
+      }
+    },
+    "adb_unauthorized": {
+      "title": "{display}: povoľte prístup adb na displeji",
+      "description": "HA Panel používa vlastný prístup adb k displeju ({host}). Displej zobrazuje „Povoliť ladenie USB?“: zaškrtnite **Vždy povoliť z tohto počítača** a ťuknite na **Povoliť**. Ak sa výzva nezobrazí: spustite akciu **HA Panel: povoliť prístup adb** – opýta sa znova."
+    },
+    "setup_standalone": {
+      "title": "{display}: nastaviť HA Panel",
+      "fix_flow": {
+        "step": {
+          "adb": {
+            "title": "Zapnúť adb na {display}",
+            "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá.\n\nZapnite adb na displeji (raz):\n1. Nastavenia › Všeobecné › O zariadení: ťukajte na riadky Firmware (F) a Hardware (H) – X2 od firmvéru 2.8.4: H F H H F F F F, starší firmvér a iné modely: F H F F H F H H. Otvoria sa možnosti pre vývojárov Shelly; dole ťuknite na „Open Android settings“.\n2. Možnosti pre vývojárov: zapnite ladenie USB.\n3. Pripojte počítač cez USB, spustite `adb devices`, potvrďte na displeji, potom `adb tcpip 5555`. Od firmvéru 2.8.5 (X2i a ďalšie) namiesto toho stačí v možnostiach pre vývojárov zapnúť „Enable ADB over WiFi“ – bez počítača.\n\nOriginálny Wall Display (len aplikácia Shelly Stargate) najprv potrebuje jailbreak. Odoslaním sa kontrola zopakuje."
+          },
+          "pair_failed": {
+            "title": "adb na {display} nie je povolené",
+            "description": "HA Panel sa nemohol prihlásiť cez adb ({state}). Keď sa na displeji zobrazí „Povoliť ladenie USB?“, zaškrtnite **Vždy povoliť z tohto počítača** a ťuknite na **Povoliť**. Odoslaním to skúsite znova."
+          },
+          "dashboard": {
+            "title": "Nastaviť HA Panel na {display}",
+            "description": "HA Panel sa nainštaluje na displej ({ip}): stane sa domovskou obrazovkou, ponechá sieťové adb na porte 5555 a v bežnej prevádzke adb vypne. Integrácia nastaví prístup a kľúč.",
+            "data": {
+              "dashboard": "Ovládací panel"
+            }
+          },
+          "done": {
+            "title": "Integrácia Shelly pre {display}",
+            "description": "HA Panel je nainštalovaný na {display}. Displej je stále nastavený v integrácii Shelly ({shelly}).\n\nZakázanie zabráni duplicitným entitám. Keď sa HA Panel pripojí, oprava „Dokončiť prechod zo Shelly“ zobrazí dotknuté automatizácie, skripty a pomocníkov a môže prevziať doterajšie ID entít.",
+            "data": {
+              "disable_shelly": "Zakázať záznam Shelly"
+            }
+          }
+        },
+        "progress": {
+          "pair": "Pripája sa k {display} cez adb. Ak sa displej opýta „Povoliť ladenie USB?“, zaškrtnite „Vždy povoliť“ a ťuknite na „Povoliť“ (čaká sa až 60 s).",
+          "install": "Inštaluje sa HA Panel na {display} (prenos APK, domovská obrazovka, oprávnenia) – trvá to až dve minúty."
+        },
+        "abort": {
+          "missing": "Displej už nie je v integrácii Shelly.",
+          "no_dashboard": "Neexistuje žiadny ovládací panel s vlastnou URL.",
+          "install_failed": "Inštalácia na {display} zlyhala: {error}"
+        },
+        "error": {
+          "unreachable": "Port 5555 stále nie je dostupný."
+        }
+      }
+    },
+    "thermo_ble_missing": {
+      "title": "{display}: snímač termostatu nie je dostupný cez Bluetooth",
+      "description": "Displej neprijal z {sensor} ({mac}) žiadnu hodnotu cez Bluetooth už {minutes} minút. Reguluje podľa hodnoty z: {source}. Bez spojenia s HA nemá žiadnu hodnotu.\n\nSkontrolujte: je snímač v dosahu displeja? Batéria? Nešifrovaný (BTHome bez kľúča)? Toto upozornenie zmizne, keď hodnoty opäť prídu."
+    },
+    "thermo_sensor_area": {
+      "title": "{display}: snímač termostatu je v inej miestnosti",
+      "description": "Termostat {display} ({display_area}) používa {sensor}, ale snímač je priradený k oblasti {sensor_area}. Ak bol presunutý, vyberte snímač z {display_area} v bočnom paneli „HA Panel“. Ak je priradenie správne, upravte oblasť snímača alebo displeja; upozornenie potom zmizne."
+    },
+    "shelly_migrate": {
+      "title": "{display}: dokončiť prechod zo Shelly",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Dokončiť prechod zo Shelly: {display}",
+            "description": "Záznam Shelly: {shelly} ({state})\n\n**Priradenie Shelly → HA Panel**\n{map}\n\n**Používajú entity Shelly**\n{users}\n\n„Prevziať ID entít“ premenuje entity Shelly s príponou `_shelly` a entitám HA Panel dá ich doterajšie ID. Automatizácie, skripty, pomocníci a ovládacie panely fungujú ďalej bez zmeny.",
+            "data": {
+              "disable_shelly": "Zakázať záznam Shelly",
+              "take_ids": "Prevziať ID entít"
+            }
+          }
+        },
+        "abort": {
+          "missing": "Displej už nie je v integrácii Shelly."
+        }
+      }
+    },
+    "stargate_active": {
+      "title": "{display} používa Shelly Stargate",
+      "description": "{display} bol prepnutý na aplikáciu Shelly Stargate; HA Panel je na displeji a jeho zariadenie v HA zakázané. Prepnutie späť: bočný panel HA Panel › Aplikácia › Prepnúť na HA Panel.\n\nTieto automatizácie, skripty a pomocníci používajú entity HA Panel bez náprotivku v Shelly a nebudú fungovať, kým neprepnete späť:\n{users}"
+    },
+    "theme_mode_renamed": {
+      "title": "Výber Svetlý/Tmavý premenovaný",
+      "description": "V HA Panel je „Režim“ teraz nový režim displeja (Štandardný, Nerušiť, Sústredenie, Spánok). Doterajší výber Svetlý/Tmavý/Automaticky bol premenovaný: {entities}. Aktualizujte tieto automatizácie a skripty: {references}"
+    }
+  },
+  "exceptions": {
+    "request_unknown": {
+      "message": "Požiadavka neznáma alebo vypršala"
+    },
+    "device_unknown": {
+      "message": "Neznámy displej"
+    },
+    "device_offline": {
+      "message": "Displej nie je pripojený"
+    },
+    "device_timeout": {
+      "message": "Displej neodpovedal včas"
+    },
+    "device_error": {
+      "message": "Displej hlási chybu: {error}"
+    },
+    "device_rejected": {
+      "message": "Displej bol odmietnutý"
+    },
+    "device_app_too_old": {
+      "message": "Nové displeje potrebujú HA Panel 1.04 alebo novší"
+    },
+    "install_no_apk": {
+      "message": "V {path} nie je súbor aplikácie"
+    },
+    "install_failed": {
+      "message": "Inštalácia aplikácie zlyhala: {error}"
+    },
+    "install_no_id": {
+      "message": "Nepodarilo sa prečítať ID zariadenia displeja"
+    },
+    "install_no_dashboard": {
+      "message": "Vyberte ovládací panel, ktorý má displej zobrazovať"
+    },
+    "install_no_url": {
+      "message": "Nie je známa žiadna lokálna URL Home Assistant"
+    },
+    "install_apk_mismatch": {
+      "message": "APK nezodpovedá hapanel.json (sha256) – skopírujte oba súbory znova"
+    },
+    "install_version_unknown": {
+      "message": "Verzia {version} nie je dostupná (dostupné: {available})."
+    },
+    "fetch_no_source": {
+      "message": "V možnostiach HA Panel nie je nastavený zdroj aktualizácií aplikácie."
+    },
+    "fetch_failed": {
+      "message": "Nová verzia nie je dostupná: {error}"
+    },
+    "login_no_entry": {
+      "message": "HA Panel nie je nastavený."
+    },
+    "install_adb_unauthorized": {
+      "message": "{display}: prístup adb ešte nie je na displeji povolený ({host}) – potvrďte výzvu na displeji."
+    },
+    "install_adb_unreachable": {
+      "message": "{display}: adb nie je dostupné ({host}, port 5555)."
+    },
+    "adb_pair_failed": {
+      "message": "Prístup adb nie je povolený: {state}"
+    },
+    "adb_switch_failed": {
+      "message": "Displej neprepol adb"
+    },
+    "relay_failed": {
+      "message": "Relé sa nepodarilo prepnúť"
+    },
+    "adb_unreachable": {
+      "message": "adb na displeji nie je dostupné (zapnite na displeji adb alebo sieťové ladenie)"
+    },
+    "restart_failed": {
+      "message": "Reštart zlyhal: {error}"
+    },
+    "thermostat_failed": {
+      "message": "Termostat neprijal zmenu"
+    },
+    "invalid_schedule": {
+      "message": "Neplatný plán: {error}"
+    },
+    "notify_no_display": {
+      "message": "Nie je vybraný žiadny displej HA Panel"
+    },
+    "mode_unknown": {
+      "message": "Neznámy režim: {mode}"
+    }
+  },
+  "services": {
+    "install": {
+      "name": "Inštalovať HA Panel",
+      "description": "Nainštaluje alebo aktualizuje HA Panel na nástennom displeji Shelly cez adb (IP adresa displeja) a nastaví jeho prihlásenie (hneď schválené).",
+      "fields": {
+        "dashboard": {
+          "name": "Ovládací panel",
+          "description": "Cesta URL ovládacieho panela, ktorý displej zobrazuje (potrebné pre nový displej)."
+        },
+        "update_only": {
+          "name": "Len aktualizovať",
+          "description": "Nainštalovať len aplikáciu; ponechať prihlásenie, kľúč a nastavenia."
+        },
+        "host": {
+          "name": "IP adresa",
+          "description": "IP adresa displeja (adb po Wi-Fi na porte 5555 musí byť zapnuté)."
+        },
+        "name": {
+          "name": "Názov",
+          "description": "Zobrazovaný názov pre prihlásenie."
+        }
+      }
+    },
+    "fetch_update": {
+      "name": "Stiahnuť aktualizáciu aplikácie",
+      "description": "Stiahne najnovšiu verziu aplikácie z nastaveného zdroja (overený kontrolný súčet, predchádzajúca verzia sa ponechá)."
+    },
+    "adb_pair": {
+      "name": "Povoliť prístup adb",
+      "description": "Pripojí sa vlastným kľúčom adb a čaká až 60 s na schválenie na displeji („Povoliť ladenie USB?“ → Vždy povoliť).",
+      "fields": {
+        "device_id": {
+          "name": "Displej",
+          "description": "Zariadenie HA Panel"
+        }
+      }
+    },
+    "notify": {
+      "name": "Odoslať upozornenie",
+      "description": "Upozornenie, živá aktivita alebo vyskakovacie okno s kartou na jeden alebo viac displejov (rovnaké údaje ako notify.hapanel_*; navyše card, card_size, popup).",
+      "fields": {
+        "device_id": {
+          "name": "Displeje",
+          "description": "Displeje HA Panel, ktoré dostanú upozornenie."
+        },
+        "area_id": {
+          "name": "Oblasti",
+          "description": "Všetky displeje HA Panel v týchto oblastiach."
+        },
+        "message": {
+          "name": "Text",
+          "description": "Text upozornenia; clear_notification odstráni to s data.tag."
+        },
+        "title": {
+          "name": "Názov",
+          "description": "Nadpis."
+        },
+        "data": {
+          "name": "Údaje",
+          "description": "Ako v aplikácii Companion: tag, color, notification_icon, importance, live_update, progress, entity_id … plus card (konfigurácia karty alebo zoznam), card_size (normal/wide/fullscreen), popup (zobraziť kartu hneď)."
+        }
+      }
+    },
+    "set_mode": {
+      "name": "Nastaviť režim",
+      "description": "Prepne režim jedného alebo viacerých displejov, voliteľne na určitý čas alebo do určitého okamihu (potom späť na plán alebo Štandardný).",
+      "fields": {
+        "device_id": {
+          "name": "Displeje",
+          "description": "Displeje HA Panel."
+        },
+        "area_id": {
+          "name": "Oblasti",
+          "description": "Všetky displeje v týchto oblastiach."
+        },
+        "mode": {
+          "name": "Režim",
+          "description": "Názov režimu, napr. Spánok alebo Štandardný."
+        },
+        "duration": {
+          "name": "Trvanie",
+          "description": "Ako dlho režim platí."
+        },
+        "until": {
+          "name": "Do",
+          "description": "Okamih, do ktorého režim platí."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HA Panel – možnosti",
+        "menu_options": {
+          "source": "Zdroj aktualizácií aplikácie",
+          "add_display": "Nastaviť displej"
+        }
+      },
+      "source": {
+        "title": "HA Panel – možnosti",
+        "description": "Zdroj nových verzií aplikácie: základná URL, ktorá poskytuje hapanel.json a hapanel.apk (napr. {example_local}, neskôr {example_github}). Prázdne: súbory umiestnite ručne do /config/hapanel/. Beta verzie: displeje s kanálom aktualizácií „Beta“ dostávajú aj predbežné verzie. Ak je zdrojom GitHub, nechajte zdroj beta verzií prázdny a automaticky sa použijú predbežné verzie z GitHubu.",
+        "data": {
+          "apk_source": "Zdroj aktualizácií aplikácie",
+          "apk_source_beta": "Zdroj beta verzií (voliteľné)"
+        }
+      },
+      "add_display": {
+        "title": "Nastaviť displej",
+        "description": "IP adresa displeja: Shelly Wall Display, Sonoff NSPanel Pro alebo tablet s Androidom (návrhy: nástenné displeje z integrácie Shelly).",
+        "data": {
+          "host": "IP adresa",
+          "name": "Názov (voliteľné)"
+        }
+      },
+      "adb": {
+        "title": "Zapnúť adb na {display}",
+        "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá. Raz zapnite adb na displeji:\n\n**Shelly Wall Display:** Nastavenia › Všeobecné › O zariadení: ťukajte na riadky Firmware (F) a Hardware (H) – X2 od firmvéru 2.8.4: H F H H F F F F, starší firmvér a iné modely: F H F F H F H H. Dole v možnostiach pre vývojárov Shelly ťuknite na „Open Android settings“ a tam zapnite ladenie USB. Pripojte počítač cez USB, spustite `adb devices`, potvrďte na displeji, potom `adb tcpip 5555`. Od firmvéru 2.8.5 (X2i a ďalšie) namiesto toho stačí v možnostiach pre vývojárov zapnúť „Enable ADB over WiFi“ – bez počítača. Originálny Wall Display (len Stargate) najprv potrebuje jailbreak.\n\n**Sonoff NSPanel Pro Gen1:** v aplikácii eWeLink otvorte nastavenia panela a 8-krát ťuknite na ID zariadenia (režim vývojára), potom zapnite ADB. Upozornenie: Sonoff tým ukončí záručnú podporu a aktualizácie firmvéru; panel prijíma adb bez potvrdenia, preto ho používajte len v dôveryhodnej sieti.\n\n**Sonoff NSPanel Pro Gen2:** na paneli otvorte Nastavenia › Informácie a opakovane ťukajte na informácie o zariadení, kým sa nezobrazí „Enable ADB“.\n\n**Tablet s Androidom:** Nastavenia › Informácie o tablete › 7-krát ťuknite na Číslo zostavy, v možnostiach pre vývojárov zapnite ladenie USB. Cez USB spustite `adb devices`, potvrďte na tablete, potom `adb tcpip 5555`. Samotné „Bezdrôtové ladenie“ nestačí (mení port).\n\nOdoslaním sa kontrola zopakuje."
+      },
+      "pair_failed": {
+        "title": "adb na {display} nie je povolené",
+        "description": "HA Panel sa nemohol prihlásiť cez adb ({state}). Keď sa na displeji zobrazí „Povoliť ladenie USB?“, zaškrtnite **Vždy povoliť z tohto počítača** a ťuknite na **Povoliť**. Odoslaním to skúsite znova."
+      },
+      "dashboard": {
+        "title": "Nastaviť HA Panel na {display}",
+        "description": "HA Panel sa nainštaluje na displej ({ip}): stane sa domovskou obrazovkou, ponechá sieťové adb na porte 5555 a v bežnej prevádzke adb vypne. Integrácia nastaví prístup a kľúč.",
+        "data": {
+          "dashboard": "Ovládací panel"
+        }
+      },
+      "done": {
+        "title": "Integrácia Shelly pre {display}",
+        "description": "HA Panel je nainštalovaný na {display}. Displej je stále nastavený v integrácii Shelly ({shelly}).\n\nZakázanie zabráni duplicitným entitám. Keď sa HA Panel pripojí, oprava „Dokončiť prechod zo Shelly“ zobrazí dotknuté automatizácie, skripty a pomocníkov a môže prevziať doterajšie ID entít.",
+        "data": {
+          "disable_shelly": "Zakázať záznam Shelly"
+        }
+      }
+    },
+    "progress": {
+      "pair": "Pripája sa k {display} cez adb. Ak sa displej opýta „Povoliť ladenie USB?“, zaškrtnite „Vždy povoliť“ a ťuknite na „Povoliť“ (čaká sa až 60 s).",
+      "install": "Inštaluje sa HA Panel na {display} (prenos APK, domovská obrazovka, oprávnenia) – trvá to až dve minúty."
+    },
+    "abort": {
+      "missing": "Displej už nie je v integrácii Shelly.",
+      "no_dashboard": "Neexistuje žiadny ovládací panel s vlastnou URL.",
+      "install_failed": "Inštalácia na {display} zlyhala: {error}"
+    },
+    "error": {
+      "unreachable": "Port 5555 stále nie je dostupný.",
+      "invalid_host": "Neplatná IP adresa."
+    }
+  },
+  "selector": {
+    "takeover": {
+      "options": {
+        "take_over": "Prevziať (odporúčané)",
+        "parallel": "Paralelne",
+        "disable": "Len zakázať záznam Shelly"
+      }
+    }
+  }
+}

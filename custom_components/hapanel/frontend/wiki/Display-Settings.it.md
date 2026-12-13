@@ -62,19 +62,38 @@ Il riavvio di emergenza (5 tocchi, poi scorrere verso il basso) è preimpostato 
 
 <!-- /help:gestures -->
 
+## Riavvia display
+
+*Impostazioni › Sistema › Manutenzione e avanzate › Riavvia display* riavvia l'intero dispositivo (dall'app 3.2b6). È disponibile anche come azione *Riavvia display* per gesti e tasti.
+
+Il riavvio viene eseguito sul display stesso tramite adb locale, quindi funziona anche senza connessione a Home Assistant. Se adb è spento, l'app lo accende brevemente e lo spegne di nuovo dopo il riavvio. Solo se non riesce si rivolge all'integrazione.
+
+> **Primo utilizzo:** Android chiede sul display **«Consentire il debug USB?»**. Spunta una volta **«Consenti sempre da questo computer»** e tocca **Consenti**: da quel momento ogni riavvio avviene senza domande.
+
+*Riavvia app* (stessa pagina) riavvia solo HA Panel, non il dispositivo.
+
 <details>
 <summary>Sezioni della pagina impostazioni</summary>
 
 | Sezione | Contenuto |
 |---|---|
-| Schermo | luminosità, luminosità automatica, spegnimento automatico, tempo fino allo spegnimento, avvicinamento, risveglio al tocco, suono al tocco |
+| Schermo | luminosità, luminosità automatica, spegnimento automatico, tempo fino allo spegnimento, avvicinamento, risveglio al tocco, suono al tocco, animazioni |
 | Aspetto | modalità chiara/scura, tema, zoom, barra del titolo |
 | Termostato | preimpostazioni, programma, sensore, modalità autonoma senza HA |
 | Notifiche | notifiche aperte, silenzioso, suono, posizione, direzioni di scorrimento, barra luminosa, badge live |
 | Gesti | registrare e assegnare gesti |
-| Sistema | connessione e indirizzo HA, aggiornamento, riavvia app, svuota cache, ripristina zoom/tema, adb, log |
+| Sistema | connessione e indirizzo HA, aggiornamento, riavvia app, svuota cache, ripristina zoom/tema, adb, log, lingua (inglese, tedesco, francese, olandese, spagnolo, italiano, polacco, slovacco) |
 
 Le voci poco usate stanno in sottopagine con freccia indietro.
+
+</details>
+
+<details>
+<summary>Animazioni</summary>
+
+Le schede possono muoversi come nel browser: `@keyframes` di card_mod con `animation` su `ha-card` (ombra, colore del bordo, sfondo, opacità, transform) e sulle icone (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` di button-card e immagini GIF/WebP animate. Vedi [Schede](Cards.it) › card_mod.
+
+L'interruttore **Animazioni** (Schermo › Visualizzazione, entità `switch.…_animazioni`, attivo di default) le disattiva per display. Si fermano anche durante lo screensaver, a schermo spento, con l'app in background o con la scala animazioni di Android a 0. Disattivato risparmia risorse sui display meno potenti.
 
 </details>
 

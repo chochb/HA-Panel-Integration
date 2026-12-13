@@ -31,4 +31,10 @@ Le panneau détecte localement le mot d’activation, puis transmet la parole à
 
 Une sensibilité élevée détecte une voix plus faible ou plus éloignée, mais augmente les activations accidentelles.
 
+**Son** : un bref signal quand le mot d’activation est détecté (plusieurs sons ou aucun), avec son propre volume ; **Écouter** le joue sur le panneau.
+
+**Indication visuelle** (optionnelle, désactivée par défaut) : **Bord lumineux**, **Bulle** ou **Les deux**, dans la couleur de votre choix. Elle montre l’écoute, la réflexion, la réponse et les erreurs, aussi au-dessus de l’économiseur d’écran.
+
+Deuxième mot d’activation : choisissez un autre mot sous **Deuxième mot d'activation**. Il a sa propre sensibilité, son, volume et couleur, et l’entité **Assistant 2** choisit son assistant (comme Voice PE). Les deux mots sont actifs en même temps ; les questions de suivi restent liées au mot qui a lancé la conversation.
+
 <!-- /help:voice -->

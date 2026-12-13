@@ -40,7 +40,7 @@ Die Integration einmal installieren; jedes Display richtest du danach mit einem 
 <summary>adb an einem Shelly Wall Display</summary>
 
 1. Display: Einstellungen › Allgemein › Über das Gerät. Auf die Zeilen **Firmware (F)** und **Hardware (H)** tippen:
-   - X2 mit Firmware 2.8.4 oder neuer: `H F H H F F F F`
+   - X2/X2i mit Firmware 2.8.4 oder neuer: `H F H H F F F F`
    - ältere Firmware und andere Modelle: `F H F F H F H H`
 2. Die Shelly-Entwickleroptionen öffnen sich. **Android-Einstellungen öffnen** › Entwickleroptionen › **USB-Debugging** an.
 3. Ab Firmware 2.8.5: **ADB über WLAN aktivieren** einschalten. Ältere Firmware: Computer per USB anschließen,

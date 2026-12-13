@@ -1,0 +1,63 @@
+# Tryby
+
+Tryb to **zestaw ustawień** przełączany jednym dotknięciem, jak Skupienie na iPhonie: *Do not disturb* wycisza powiadomienia i dźwięk dotyku, *Sleep* przyciemnia i wycisza wyświetlacz. Tryb zapisuje tylko to, co **różni się od Standard**; powrót do Standard przywraca wszystko.
+
+Gotowe tryby: **Do not disturb**, **Focus** i **Sleep** (nazwy do zmiany). Możesz je zmieniać, usuwać i tworzyć własne. Tryby obowiązują dla wszystkich wyświetlaczy; **każdy wyświetlacz przełącza się osobno**.
+
+## Edycja trybu
+
+![Pigułki stanu z pigułką trybu](../images/wiki/modes-pills.png)
+
+1. Otwórz **HA Panel** na pasku bocznym i wybierz wyświetlacz.
+2. Dotknij **pigułki trybu** na pasku stanu (ikona i nazwa, na początku *Standard*) i wybierz tryb lub **＋ Nowy tryb**.
+3. Wszystkie obszary pokazują teraz **ustawienia tego trybu**. Baner u góry podaje nazwę trybu.
+4. Zmień wartość: obowiązuje **tylko w tym trybie** (● oznacza odstępstwo, ↺ wraca do Standard).
+5. **Gotowe** na banerze (lub wybór *Standard*) zamyka tryb.
+
+Wybór trybu w pigułce **nie** włącza go; pokazuje tylko jego ustawienia.
+
+![Ustawienia trybu Sleep](../images/wiki/modes-layer.jpg)
+
+| Wiersz pokazuje | Znaczenie |
+|---|---|
+| ● i ↺ | tryb ustawia własną wartość |
+| *jak Standard* | tryb nie zmienia tego ustawienia |
+| *wszystkie tryby* | żaden tryb tego nie zmienia; zmiana obowiązuje wszędzie |
+
+**Przegląd** zawiera nazwę, ikonę, kolor, harmonogram, *Usuń tryb* i listę odstępstw. Przełącznik **wszystkie wyświetlacze / tylko ten wyświetlacz** na banerze decyduje, czy zmiana w tym trybie obowiązuje dla każdego wyświetlacza, czy tylko dla bieżącego (ma pierwszeństwo).
+
+<a id="more"></a>
+
+Ustawienia trybu bez własnego wiersza w tym obszarze (np. *Wyciszone powiadomienia* albo wygaszacz, gdy w Standard jest wyłączony) są na karcie **Więcej ustawień trybu**.
+
+## Co może zmienić tryb
+
+| Obszar | Ustawienia |
+|---|---|
+| Ekran | jasność, jasność automatyczna, automatyczne wyłączanie i czas, budzenie dotykiem/zbliżeniem, strona startowa |
+| Wygaszacz | wł./wył., zawartość, czas, jasność, zmiana zdjęć, efekty pogody |
+| Powiadomienia | akcja, wyciszenie, plakietki na żywo, plakietki w wygaszaczu |
+| Dźwięk i głos | dźwięk dotyku, asystent głosowy, słowo aktywujące, dźwięk słowa |
+| Wygląd | jasny/ciemny, motyw, pasek tytułu, pulpit |
+| Obecność | co robi ekran, gdy ktoś przychodzi lub wychodzi |
+
+Przyciski i gesty są takie same w każdym trybie.
+
+## Przełączanie trybu
+
+- **Przegląd › Bieżąca**: wybór *Tryb*, opcjonalnie *Na pewien czas* (1, 3 lub 8 godzin, potem powrót do Standard).
+- **Na wyświetlaczu**: Ustawienia › Ekran › Tryb albo przycisk/gest z *Tryb*.
+- **Encja**: wybór *Tryb* wyświetlacza, np. na pulpicie.
+- **Automatyzacja**: akcja `hapanel.set_mode` (wyświetlacze lub obszary, opcjonalnie czas trwania lub koniec).
+- **Harmonogram**: przypisz trybowi pomocnika Harmonogram (Ustawienia › Urządzenia i usługi › Pomocnicy › Harmonogram) i wybierz wyświetlacze. Początek bloku włącza tryb, koniec wraca do Standard.
+
+```yaml
+action: hapanel.set_mode
+data:
+  area_id: sypialnia
+  mode: Sleep          # nazwa lub id trybu, "Standard" przełącza z powrotem
+  duration: "08:00:00" # opcjonalnie; lub until: "2026-12-14 07:00:00"
+```
+
+> [!TIP]
+> W **Powiadomienia › Plakietki na żywo › W wygaszaczu** ikona aktywnego trybu może stać po lewej na pasku plakietek wygaszacza (*Ikona trybu*, domyślnie wyłączona).

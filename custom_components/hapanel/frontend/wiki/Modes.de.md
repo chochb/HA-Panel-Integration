@@ -1,0 +1,63 @@
+# Modi
+
+Ein Modus ist ein **Satz von Einstellungen**, den du mit einem Tipp umschaltest, ähnlich wie Fokus auf dem iPhone: *Nicht stören* schaltet Mitteilungen und Tippton stumm, *Schlafen* macht das Display dunkel und leise. Ein Modus speichert nur, was **von Standard abweicht**; zurück zu Standard stellt alles wieder her.
+
+Vorgaben: **Nicht stören**, **Fokus** und **Schlafen**. Du kannst sie ändern, löschen und eigene anlegen. Modi gelten für alle Displays; **umgeschaltet wird je Display**.
+
+## Modus bearbeiten
+
+![Statuspillen mit Modus-Pille](../images/wiki/modes-pills.png)
+
+1. **HA Panel** in der Seitenleiste öffnen, Display wählen.
+2. Die **Modus-Pille** in der Statusleiste antippen (Symbol und Name, anfangs *Standard*) und einen Modus wählen oder **＋ Neuer Modus**.
+3. Alle Bereiche zeigen jetzt **die Einstellungen dieses Modus**. Ein Banner oben nennt den Modus.
+4. Wert ändern: Er gilt **nur in diesem Modus** (● markiert eine Abweichung, ↺ setzt auf Standard zurück).
+5. **Fertig** im Banner (oder *Standard* wählen) verlässt den Modus.
+
+Einen Modus in der Pille wählen schaltet ihn **nicht** ein, es zeigt nur seine Einstellungen.
+
+![Einstellungen des Modus Schlafen](../images/wiki/modes-layer.jpg)
+
+| Zeile zeigt | Bedeutung |
+|---|---|
+| ● und ↺ | der Modus setzt einen eigenen Wert |
+| *wie Standard* | der Modus lässt die Einstellung in Ruhe |
+| *für alle Modi* | kein Modus kann das ändern; eine Änderung gilt überall |
+
+Unter **Übersicht** stehen Name, Symbol, Farbe, Zeitplan, *Modus löschen* und eine Liste aller Abweichungen. Der Schalter **alle Displays / nur dieses Display** im Banner legt fest, ob eine Änderung in diesem Modus für jedes Display gilt oder nur für das aktuelle (das hat dann Vorrang).
+
+<a id="more"></a>
+
+Moduseinstellungen ohne eigene Zeile in diesem Bereich (z. B. *Mitteilungen stumm* oder die Schoner-Werte, solange der Schoner bei Standard aus ist) stehen in der Karte **Weitere Einstellungen des Modus**.
+
+## Was ein Modus ändern kann
+
+| Bereich | Einstellungen |
+|---|---|
+| Bildschirm | Helligkeit, automatische Helligkeit, automatisch aus und Zeit, Wecken per Berührung/Annäherung, Startseite |
+| Bildschirmschoner | an/aus, Inhalt, Zeit, Helligkeit, Bildwechsel, Wetter-Effekte |
+| Mitteilungen | Aktion, stumm, Live-Badges, Live-Badges im Schoner |
+| Ton und Sprache | Tippton, Sprachassistent, Aktivwort, Ton beim Aktivwort |
+| Aussehen | Hell/Dunkel, Theme, Titelleiste, Dashboard |
+| Anwesenheit | was der Bildschirm tut, wenn jemand kommt oder geht |
+
+Tasten und Gesten sind in jedem Modus gleich.
+
+## Modus umschalten
+
+- **Übersicht › Jetzt**: Auswahl *Modus*, optional *Für eine Zeit* (1, 3 oder 8 Stunden, danach zurück zu Standard).
+- **Am Display**: Einstellungen › Bildschirm › Modus oder eine Taste/Geste mit *Modus*.
+- **Entität**: Auswahl *Modus* des Displays, z. B. im Dashboard.
+- **Automation**: Aktion `hapanel.set_mode` (Displays oder Bereiche, optional Dauer oder Ende).
+- **Zeitplan**: dem Modus einen Zeitplan-Helfer geben (Einstellungen › Geräte & Dienste › Helfer › Zeitplan) und Displays wählen. Beginnt ein Block, schaltet der Modus ein; endet er, geht es zurück zu Standard.
+
+```yaml
+action: hapanel.set_mode
+data:
+  area_id: schlafzimmer
+  mode: Schlafen       # Name oder ID des Modus, "Standard" schaltet zurück
+  duration: "08:00:00" # optional; oder until: "2026-12-14 07:00:00"
+```
+
+> [!TIP]
+> Unter **Mitteilungen › Live-Badges › Im Bildschirmschoner** kann das Symbol des aktiven Modus links in der Badge-Leiste des Schoners stehen (*Modus-Symbol*, standardmäßig aus).

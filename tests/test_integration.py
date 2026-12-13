@@ -1312,6 +1312,36 @@ async def test_restart_buttons(hass: HomeAssistant, monkeypatch) -> None:
         assert err.key == "adb_unreachable"
 
 
+
+async def test_device_reboot_ws(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.0.2b6: the display asks for its own reboot; only a connected display, via adb."""
+    from unittest.mock import AsyncMock, patch
+
+    from custom_components.hapanel.devices import DeviceError, DeviceHub as Hub
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/reboot", "device_id": "rb"})
+    assert (await device.receive_json())["error"]["code"] == "not_found"
+    await device.send_json({"id": 2, "type": "hapanel/device/subscribe", "device_id": "rb", "app_version": "3.2", "hardware": {"provides": ["start"]}})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    with patch.object(Hub, "async_reboot", AsyncMock()) as reboot:
+        await device.send_json({"id": 3, "type": "hapanel/device/reboot", "device_id": "rb"})
+        for _ in range(20):
+            msg = await device.receive_json()
+            if msg.get("id") == 3:
+                break
+        assert msg["success"] and msg["result"] == {"rebooting": True}
+        reboot.assert_awaited_once_with("rb")
+    with patch.object(Hub, "async_reboot", AsyncMock(side_effect=DeviceError("adb_unreachable", "adb off"))):
+        await device.send_json({"id": 4, "type": "hapanel/device/reboot", "device_id": "rb"})
+        for _ in range(20):
+            msg = await device.receive_json()
+            if msg.get("id") == 4:
+                break
+        assert msg["error"]["code"] == "adb_unreachable"
+
 async def test_standalone_cleanup(hass: HomeAssistant) -> None:
     """Ab 0.38.0 stand-alone: alte ShellyElevate-Meldungen weg, Anbieter nur HA Panel oder keiner."""
     from homeassistant.helpers import issue_registry as ir
@@ -1598,6 +1628,55 @@ async def test_card_menu(hass: HomeAssistant, hass_ws_client) -> None:
     assert not (await ws.receive_json())["success"]
     await ws.send_json({"id": 6, "type": "hapanel/config/card", "device_id": "az", "card": "wake", "action": "copy", "targets": ["wz"]})
     assert (await ws.receive_json())["success"]
+
+
+async def test_voice_tone_and_preview(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.0.2b1 (HA-Panel#48): Ton/Lautstärke speichern, ans Display schicken, Vorhören."""
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "3.2b1"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "hapanel/config/voice", "device_id": "az",
+                        "changes": {"enabled": True, "tone": "robot", "tone_volume": 45, "visual": "edge", "color": "green"}})
+    res = await ws.receive_json()
+    assert res["success"], res
+    assert res["result"]["voice"]["tone"] == "robot" and res["result"]["voice"]["tone_volume"] == 45
+    assert res["result"]["voice_tones"][0] == "blip"
+    msg = await device.receive_json()
+    while msg.get("event", {}).get("type") != "voice_config":
+        msg = await device.receive_json()
+    assert msg["event"]["config"]["tone"] == "robot" and msg["event"]["config"]["visual"] == "edge"
+    assert msg["event"]["config"]["color"] == "#43c463" and res["result"]["voice"]["color"] == "green"
+    await ws.send_json({"id": 2, "type": "hapanel/config/voice_preview", "device_id": "az", "tone": "chime", "volume": 30})
+    assert (await ws.receive_json())["success"]
+    msg = await device.receive_json()
+    while msg.get("event", {}).get("type") != "voice_preview":
+        msg = await device.receive_json()
+    assert msg["event"]["tone"] == "chime" and msg["event"]["volume"] == 30
+    # ab 3.0.2b5: zweites Aktivwort, Satellit nimmt den Assistenten des erkannten Worts
+    await ws.send_json({"id": 5, "type": "hapanel/config/voice", "device_id": "az",
+                        "changes": {"wake_word": "hey_jarvis", "wake_word_2": "alexa", "tone_2": "computer"}})
+    res = await ws.receive_json()
+    assert res["success"] and res["result"]["voice"]["wake_word_2"] == "alexa", res
+    from homeassistant.helpers import entity_registry as er
+
+    reg = er.async_get(hass)
+    sel2 = reg.async_get_entity_id("select", "hapanel", "az_2-pipeline")
+    sel1 = reg.async_get_entity_id("select", "hapanel", "az-pipeline")
+    assert sel1 and sel2 and sel1 != sel2
+    sat_id = reg.async_get_entity_id("assist_satellite", "hapanel", "az_voice")
+    sat = hass.data["entity_components"]["assist_satellite"].get_entity(sat_id)
+    assert sat.async_get_configuration().active_wake_words == ["hey_jarvis", "alexa"]
+    sat._slot = 1
+    assert sat.pipeline_entity_id == sel2
+    sat._slot = 0
+    assert sat.pipeline_entity_id == sel1
+    await ws.send_json({"id": 3, "type": "hapanel/config/voice_preview", "device_id": "az", "tone": "fanfare"})
+    assert not (await ws.receive_json())["success"]
+    await ws.send_json({"id": 4, "type": "hapanel/config/voice_preview", "device_id": "wz", "tone": "chime"})
+    assert not (await ws.receive_json())["success"]
 
 
 async def test_gesture_builder(hass: HomeAssistant, hass_ws_client) -> None:

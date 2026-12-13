@@ -62,19 +62,38 @@ El reinicio de emergencia (tocar 5 veces y deslizar hacia abajo) viene asignado 
 
 <!-- /help:gestures -->
 
+## Reiniciar pantalla
+
+*Ajustes › Sistema › Mantenimiento y avanzado › Reiniciar pantalla* reinicia todo el dispositivo (desde la app 3.2b6). También está disponible como acción *Reiniciar pantalla* para gestos y botones.
+
+El reinicio se ejecuta en la propia pantalla mediante adb local, así que funciona también sin conexión con Home Assistant. Si adb está desactivado, la app lo activa brevemente y lo vuelve a desactivar tras el reinicio. Solo si eso falla recurre a la integración.
+
+> **Primer uso:** Android pregunta en la pantalla **«¿Permitir depuración USB?»**. Marca una vez **«Permitir siempre desde este ordenador»** y toca **Permitir**; después cada reinicio se ejecuta sin preguntar.
+
+*Reiniciar app* (misma página) solo reinicia HA Panel, no el dispositivo.
+
 <details>
 <summary>Secciones de la página de ajustes</summary>
 
 | Sección | Contenido |
 |---|---|
-| Pantalla | brillo, brillo automático, apagado automático, tiempo hasta apagar, acercamiento, despertar al tocar, sonido al tocar |
+| Pantalla | brillo, brillo automático, apagado automático, tiempo hasta apagar, acercamiento, despertar al tocar, sonido al tocar, animaciones |
 | Apariencia | modo claro/oscuro, tema, zoom, barra de título |
 | Termostato | preajustes, programa, sensor, modo autónomo sin HA |
 | Notificaciones | notificaciones abiertas, silencio, sonido, posición, direcciones de deslizamiento, barra luminosa, insignias en vivo |
 | Gestos | grabar y asignar gestos |
-| Sistema | conexión y dirección HA, actualización, reiniciar la app, vaciar caché, restablecer zoom/tema, adb, registro |
+| Sistema | conexión y dirección HA, actualización, reiniciar la app, vaciar caché, restablecer zoom/tema, adb, registro, idioma (inglés, alemán, francés, neerlandés, español, italiano, polaco, eslovaco) |
 
 Los elementos poco usados están en subpáginas con flecha atrás.
+
+</details>
+
+<details>
+<summary>Animaciones</summary>
+
+Las tarjetas pueden moverse como en el navegador: `@keyframes` de card_mod con `animation` en `ha-card` (sombra, color del borde, fondo, opacidad, transform) y en iconos (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` de button-card e imágenes GIF/WebP animadas. Ver [Tarjetas](Cards.es) › card_mod.
+
+El interruptor **Animaciones** (Pantalla › Visualización, entidad `switch.…_animaciones`, activado por defecto) las desactiva por pantalla. También se pausan con el salvapantallas, la pantalla apagada, la app en segundo plano o la escala de animación de Android en 0. Desactivado ahorra recursos en pantallas débiles.
 
 </details>
 

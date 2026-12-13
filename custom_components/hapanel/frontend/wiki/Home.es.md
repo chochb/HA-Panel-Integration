@@ -13,6 +13,7 @@ HA Panel muestra tus paneles de Home Assistant **de forma nativa** en pantallas 
 | enviar notificaciones y actividades en directo | [Notificaciones](Notifications.md) |
 | crear notificaciones sin YAML | [Notificaciones › Blueprint](Notifications.md#blueprint) |
 | mostrar cosas solo si hay alguien en la habitación | [Presencia](Presence.md) |
+| cambiar varios ajustes a la vez (No molestar, Dormir …) | [Modos](Modes.es.md) |
 | cambiar zoom, barra de título, vista de inicio o deslizamientos | [Ajustes de la pantalla](Display-Settings.md) |
 | usar Resumen, Áreas, simon42 o Grafit | [Paneles automáticos](Automatic-Dashboards.md) |
 | comprobar si mis tarjetas son compatibles | [Tarjetas compatibles](Cards.md) · [M3 Cards](M3-Cards.md) |

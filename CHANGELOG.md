@@ -3,6 +3,31 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.2
+
+Stable release of 3.0.2b1–3.0.2b7. Needs app 3.2 for the features marked *(app 3.2)*.
+
+### New features
+
+- **Second wake word** *(app 3.2)*: *Second wake word* on the voice page with its own sensitivity, sound, volume and colour, and the new select **Assistant 2** for its pipeline – the same pattern as Voice PE. The satellite reports both wake words to HA and starts the pipeline of the word that was heard ([#48](https://github.com/chochb/HA-Panel/issues/48)).
+- **Wake word sound** *(app 3.2)*: sound and volume per wake word, *Listen* plays it on the display. New entities for sound and volume (opt-in via the eye icon).
+- **Visual cue for the voice assistant** *(app 3.2)*: *Off*, *Edge glow*, *Bubble* or *Both*, with a colour per wake word (8 colours).
+- **Restart display** *(app 3.2)*: the display asks the integration to restart it when local adb is not available; new gesture/key action *Display: Restart*.
+- **Modes as a layer**: the *Settings for* pill in the status bar shows and edits a mode's settings directly in Screen and Features; rows that do not depend on the mode are marked *all modes*. The mode card has left System.
+- **Animations switch** per display for card_mod animations ([#40](https://github.com/chochb/HA-Panel-Integration/issues/40)).
+- **Slovak** (sidebar, entity names, messages) – 8 languages.
+
+### Improvements
+
+- Status pills: folded to one line, info pills fan out on hover/tap, the mode pill looks like the device link (icon and mode name).
+- Wiki: new page *Modes*; voice (sound, visual cue, second wake word), restart display, Alarmo, mini graph, card_mod animations, 8 languages; the in-HA wiki copy is updated.
+- X2i developer-mode sequence in the docs.
+
+### Bugfixes
+
+- Mode banner: scope switch no longer truncated.
+- Overview › Now: no "all modes" marker on the mode switch.
+
 ## 3.0.1
 
 Stable release of 3.0.1b1–3.0.1rc3. Needs app 3.1 for the features marked *(app 3.1)*.

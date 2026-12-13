@@ -123,6 +123,77 @@
       },
       "op_mode": {
         "name": "Modalità"
+      },
+      "voice_tone": {
+        "name": "Suono della parola di attivazione",
+        "state": {
+          "blip": "Bip",
+          "chime": "Carillon a due note",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Clic"
+        }
+      },
+      "voice_visual": {
+        "name": "Indicazione visiva dell'assistente",
+        "state": {
+          "off": "Spento",
+          "edge": "Bordo luminoso",
+          "bubble": "Bolla",
+          "both": "Bordo luminoso e bolla"
+        }
+      },
+      "voice_color": {
+        "name": "Colore della parola di attivazione",
+        "state": {
+          "blue": "Blu",
+          "violet": "Viola",
+          "green": "Verde",
+          "orange": "Arancione",
+          "red": "Rosso",
+          "cyan": "Turchese",
+          "pink": "Rosa",
+          "white": "Bianco"
+        }
+      },
+      "voice_wake_word_2": {
+        "name": "Parola di attivazione 2",
+        "state": {
+          "off": "Spento",
+          "okay_nabu": "Okay Nabu",
+          "hey_jarvis": "Hey Jarvis",
+          "alexa": "Alexa",
+          "hey_mycroft": "Hey Mycroft"
+        }
+      },
+      "voice_tone_2": {
+        "name": "Suono della parola di attivazione 2",
+        "state": {
+          "blip": "Bip",
+          "chime": "Carillon a due note",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Clic"
+        }
+      },
+      "voice_color_2": {
+        "name": "Colore della parola di attivazione 2",
+        "state": {
+          "blue": "Blu",
+          "violet": "Viola",
+          "green": "Verde",
+          "orange": "Arancione",
+          "red": "Rosso",
+          "cyan": "Turchese",
+          "pink": "Rosa",
+          "white": "Bianco"
+        }
+      },
+      "pipeline_2": {
+        "name": "Assistente 2",
+        "state": {
+          "preferred": "Preferito"
+        }
       }
     },
     "sensor": {
@@ -192,6 +263,9 @@
       },
       "touch_sound": {
         "name": "Suono al tocco"
+      },
+      "animations": {
+        "name": "Animazioni"
       },
       "home_on_wake": {
         "name": "Vista iniziale"
@@ -297,6 +371,15 @@
       },
       "voice_sensitivity": {
         "name": "Sensibilità attivazione"
+      },
+      "voice_tone_volume": {
+        "name": "Volume del suono di attivazione"
+      },
+      "voice_sensitivity_2": {
+        "name": "Sensibilità attivazione 2"
+      },
+      "voice_tone_volume_2": {
+        "name": "Volume del suono di attivazione 2"
       }
     },
     "update": {
