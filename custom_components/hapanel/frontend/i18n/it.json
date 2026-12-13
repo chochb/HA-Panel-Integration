@@ -1016,15 +1016,18 @@
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Scegli una modalità per vederne e modificarne le impostazioni. Non attiva la modalità; per cambiare: Panoramica › Ora o sul display.",
   "Modus „{0}“": "Modalità «{0}»",
   " · an diesem Display aktiv": " · attiva su questo display",
-  "Änderungen gelten nur, solange dieser Modus aktiv ist. ● = weicht von Standard ab, ↺ = wieder wie Standard. Bereiche ohne modusfähige Einstellungen bleiben leer.": "Le modifiche valgono solo finché questa modalità è attiva. ● = diverso da Standard, ↺ = di nuovo come Standard. Le aree senza impostazioni di modalità restano vuote.",
   "Fertig": "Fatto",
   "Abweichungen": "Differenze",
   "Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.": "Tutte le impostazioni che questa modalità imposta diversamente da Standard. Modificale in Schermo e Funzioni mentre questa modalità è scelta in alto.",
   "Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus.": "Ancora nessuna. Scegli Schermo o Funzioni in alto e modifica lì i valori per questa modalità.",
-  "Hier gibt es keine Einstellungen je Modus. Modusfähig sind Bildschirm, Schoner, Aussehen, Dashboard und Anwesenheit (Bereich Bildschirm) sowie Mitteilungen, Ton und Sprache (Bereich Funktionen).": "Qui non ci sono impostazioni per modalità. Le impostazioni di modalità sono schermo, salvaschermo, aspetto, dashboard e presenza (area Schermo) più notifiche, suono e voce (area Funzioni).",
   "Standard: {0}": "Standard: {0}",
   "vom Modus für alle Displays · Standard: {0}": "dalla modalità per tutti i display · Standard: {0}",
   "wie Standard": "come Standard",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht. Modi gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Una modalità è un insieme di impostazioni, ad es. Dormire: scuro, silenzioso, senza assistente vocale. Salva solo ciò che differisce da Standard. Le modalità valgono per tutti i display; si cambia per display: Panoramica › Ora, sul display, con la selezione «Modalità» o l’azione hapanel.set_mode.",
-  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Colore della pillola qui e dell’anello attorno al simbolo della modalità nel salvaschermo"
+  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Colore della pillola qui e dell’anello attorno al simbolo della modalità nel salvaschermo",
+  "Zeilen mit ● oder ↺ gelten nur in diesem Modus (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Le righe con ● o ↺ valgono solo in questa modalità (↺ = di nuovo come Standard). Le righe «tutte le modalità» non le cambia nessuna modalità; ciò che modifichi lì vale ovunque.",
+  "für alle Modi": "tutte le modalità",
+  "Diese Einstellung ändert kein Modus; sie gilt in allen Modi.": "Nessuna modalità cambia questa impostazione; vale in tutte le modalità.",
+  "Weitere Einstellungen des Modus": "Altre impostazioni della modalità",
+  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Impostazioni di modalità senza una propria riga altrove"
 }

@@ -1016,15 +1016,18 @@
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Vyberte režim, aby ste videli a zmenili jeho nastavenia. Režim sa tým nezapne; prepnutie: Prehľad › Teraz alebo na displeji.",
   "Modus „{0}“": "Režim „{0}“",
   " · an diesem Display aktiv": " · aktívny na tomto displeji",
-  "Änderungen gelten nur, solange dieser Modus aktiv ist. ● = weicht von Standard ab, ↺ = wieder wie Standard. Bereiche ohne modusfähige Einstellungen bleiben leer.": "Zmeny platia, len kým je tento režim aktívny. ● = líši sa od Štandardu, ↺ = znova ako Štandard. Oblasti bez nastavení režimu zostanú prázdne.",
   "Fertig": "Hotovo",
   "Abweichungen": "Odchýlky",
   "Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.": "Všetky nastavenia, ktoré tento režim nastavuje inak ako Štandard. Meňte ich v Obrazovka a Funkcie, kým je hore vybraný tento režim.",
   "Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus.": "Zatiaľ žiadne. Vyberte hore Obrazovka alebo Funkcie a tam zmeňte hodnoty pre tento režim.",
-  "Hier gibt es keine Einstellungen je Modus. Modusfähig sind Bildschirm, Schoner, Aussehen, Dashboard und Anwesenheit (Bereich Bildschirm) sowie Mitteilungen, Ton und Sprache (Bereich Funktionen).": "Tu nie sú nastavenia podľa režimu. Nastavenia režimu sú obrazovka, šetrič, vzhľad, dashboard a prítomnosť (oblasť Obrazovka) a upozornenia, zvuk a hlas (oblasť Funkcie).",
   "Standard: {0}": "Štandard: {0}",
   "vom Modus für alle Displays · Standard: {0}": "z režimu pre všetky displeje · Štandard: {0}",
   "wie Standard": "ako Štandard",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht. Modi gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Režim je súbor nastavení, napr. Spánok: tma, ticho, bez hlasového asistenta. Ukladá len to, čo sa líši od Štandardu. Režimy platia pre všetky displeje; prepína sa pre každý displej: Prehľad › Teraz, na displeji, cez výber „Režim“ alebo akciu hapanel.set_mode.",
-  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Farba pilulky tu a krúžku okolo symbolu režimu v šetriči"
+  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Farba pilulky tu a krúžku okolo symbolu režimu v šetriči",
+  "Zeilen mit ● oder ↺ gelten nur in diesem Modus (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Riadky s ● alebo ↺ platia len v tomto režime (↺ = znova ako Štandard). Riadky „všetky režimy“ nemení žiadny režim; čo tam zmeníte, platí všade.",
+  "für alle Modi": "všetky režimy",
+  "Diese Einstellung ändert kein Modus; sie gilt in allen Modi.": "Toto nastavenie nemení žiadny režim; platí vo všetkých režimoch.",
+  "Weitere Einstellungen des Modus": "Ďalšie nastavenia režimu",
+  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Nastavenia režimu bez vlastného riadku inde"
 }

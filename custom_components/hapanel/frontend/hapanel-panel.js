@@ -476,6 +476,7 @@ const css = `
   .modebanner { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px;
                 border: 1px solid var(--mc, var(--primary-color)); border-left-width: 6px; background: var(--ha-card-background, var(--card-background-color, #fff)); }
   .modebanner .mbt { flex: 1 1 260px; }
+  .row .allm { display: block; font-size: 11px; color: var(--secondary-text-color); opacity: .8; }
   .modebanner > :not(.mbt) { flex: none; white-space: nowrap; }
   .row.mode-ov > label .lt::before { content: "●"; font-size: 9px; margin-right: 6px; vertical-align: middle; }
   .tooltip { position: fixed; z-index: 20; display: none; max-width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 8px 12px;
@@ -829,7 +830,10 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // ab 0.56.2: Ein/Aus-Schalter in der Kartenüberschrift; aus = Karte zugeklappt (nur Überschrift)
-  _headToggle(card, on, onchange, eye = null) {
+  _headToggle(card, on, onchange, eye = null, modeKey = null) {
+    // ab 3.0.2b3: in der Modus-Ebene ersetzt die Moduszeile den Schalter (Karte bleibt offen)
+    const mr = modeKey ? this._modeHook(this._modeCtx?.d, modeKey) : null;
+    if (mr) { card.content.prepend(mr); return card; }
     const head = card.querySelector(".card-header");
     head.classList.add("head-sw");
     if (!head.querySelector(".kmenu")) head.append(this._el("span", { style: "flex:1" }));
@@ -857,8 +861,10 @@ class HaPanelPanel extends HTMLElement {
     const o = typeof opts === "string" || opts?.nodeType ? { help: opts } : (opts || {});
     const id = `row:${label}`;
     const lt = this._el("span", { class: "lt" }, label);
-    const row = this._el("div", { class: `row${o.lock ? " locked" : ""}` },
-      this._el("label", {}, lt, o.status ? this._el("span", { class: "sec" }, o.status) : null), ...controls);
+    // ab 3.0.2b3: Modus-Ebene – Einstellungen, die kein Modus ändert, gelten für alle Modi
+    const allm = this._modeCtx && !this._modeBuilding ? this._el("span", { class: "allm", title: this._t("Diese Einstellung ändert kein Modus; sie gilt in allen Modi.") }, this._t("für alle Modi")) : null;
+    const row = this._el("div", { class: `row${o.lock ? " locked" : ""}${allm ? " allmodes" : ""}` },
+      this._el("label", {}, lt, o.status ? this._el("span", { class: "sec" }, o.status) : null, allm), ...controls);
     if (!o.lock) { if (o.help) lt.append(this._info(id, o.help)); return row; }
     const content = this._el("div", {}, this._el("b", {}, this._t("Gesperrt")), o.lock);
     if (o.help) content.append(this._el("div", { style: "margin-top:6px;opacity:.85" }, o.help.nodeType ? o.help.cloneNode(true) : o.help));
@@ -1133,10 +1139,11 @@ class HaPanelPanel extends HTMLElement {
       onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); this._go(k); } } }, l))));
     // ab 3.0.2: Modus-Ebene (Pille „Einstellungen für“) – Bereiche zeigen dann die Einstellungen des gewählten Modus
     const ml = this._modeLayerOf(d);
-    const [left, right] = ml ? this._modeLayerArea(d, ml, area) : {
+    const build = {
       overview: () => this._areaOverview(d), screen: () => this._areaScreen(d),
       thermostat: () => this._thermostat(d), features: () => this._areaFeatures(d), system: () => this._areaSystem(d),
-    }[area]();
+    }[area];
+    const [left, right] = ml ? this._modeLayerArea(d, ml, area, build) : build();
     w.append(this._statusBar(d), ...(ml ? [this._modeBanner(d, ml)] : []), this._el("div", { class: "col" }, ...left.filter(Boolean)), this._el("div", { class: "col" }, ...right.filter(Boolean)));
     if (area === "thermostat" && !ml) { const bar = this._saveBar(d); if (bar) { r.append(bar); w.style.paddingBottom = "72px"; } }
     if (!this._focusOut) {
@@ -1484,7 +1491,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // Zeile einer Display-Einstellung nach Schlüssel (Bezeichnung und Hilfe aus ROWS)
-  _r(d, key, label) { const [l, h] = this._labels.ROWS[key] || [key]; return this._entRow(d, key, label || l, h); }
+  _r(d, key, label) { const mr = this._modeHook(d, key); if (mr) return mr; const [l, h] = this._labels.ROWS[key] || [key]; return this._entRow(d, key, label || l, h); }
 
   // Karte aus Zeilen; adv = [Schlüssel, Gruppen] für die Untermenü-Kacheln (_tiles). Ohne Zeilen keine Karte.
   _box(title, help, rows, adv) {
@@ -1632,7 +1639,7 @@ class HaPanelPanel extends HTMLElement {
           this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => savePr({ present: x }))), d, "presence_present") : null] },
       { id: "light", icon: "mdi:brightness-auto", color: "var(--amber-color, #ffc107)", title: this._t("Helligkeit"),
         sum: autoBr === false ? this._t("fest") : autoBr ? this._t("automatisch · {0}–{1} lx", this._numVal(d, "lux_dark") ?? "–", this._numVal(d, "lux_bright") ?? "–") : null,
-        rows: [this._effect(this._fxLight(d)), this._r(d, "auto_brightness"),
+        rows: [this._effect(this._fxLight(d)), this._modeHook(d, "brightness"), this._r(d, "auto_brightness"),
           ...(autoBr === false ? [] : [this._sub(this._r(d, "lux_dark")), this._sub(this._r(d, "lux_bright"))])] }]]);
     // ab 0.64.0: Schoner-Karten rechts im selben Reiter
     const [[saverCard], [photos]] = this._areaSaver(d);
@@ -1703,7 +1710,7 @@ class HaPanelPanel extends HTMLElement {
     const v = d.saver || {};
     if (!v.enabled) {
       const card = this._card(this._t("Bildschirmschoner"), { help: this._t("Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards.") });
-      this._headToggle(card, false, (on) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes: { enabled: on } }), this._eyeFor(d, "saver_enabled"));
+      this._headToggle(card, false, (on) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes: { enabled: on } }), this._eyeFor(d, "saver_enabled"), "saver_enabled");
       return [[card], []];
     }
     return this._saver(d);
@@ -2035,33 +2042,45 @@ class HaPanelPanel extends HTMLElement {
     const only = this._modeOnly(m);
     return this._el("div", { class: "modebanner", style: m.color ? `--mc:${m.color}` : null },
       this._el("div", { class: "mbt" }, this._el("b", {}, this._t("Modus „{0}“", m.name)), st.id === m.id ? this._t(" · an diesem Display aktiv") : "",
-        this._el("div", { class: "sec" }, this._t("Änderungen gelten nur, solange dieser Modus aktiv ist. ● = weicht von Standard ab, ↺ = wieder wie Standard. Bereiche ohne modusfähige Einstellungen bleiben leer."))),
+        this._el("div", { class: "sec" }, this._t("Zeilen mit ● oder ↺ gelten nur in diesem Modus (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall."))),
       this._seg(only ? "display" : "all", [["all", this._t("alle Displays")], ["display", this._t("nur dieses Display")]],
         (v) => { this._modeScope = { ...(this._modeScope || {}), [`mode-scope:${m.id}`]: v }; this._render(); }, true),
       this._el("button", { class: "t", onclick: () => { this._modeLayer = null; this._modeDel = null; this._render(); } }, this._t("Fertig")));
   }
 
-  /** Inhalt eines Bereichs in der Modus-Ebene: [links, rechts]. */
-  _modeLayerArea(d, m, area) {
+  /** Moduszeile statt der normalen Zeile, wenn eine Modus-Ebene gebaut wird und key modusfähig ist; sonst null. */
+  _modeHook(d, key) {
+    const c = this._modeCtx;
+    const it = c && d && c.d.id === d.id ? c.cat.get(key) : null;
+    if (!it) return null;
+    c.seen.add(key);
+    return this._modeBuild(() => this._modeItemRow(d, c.m, it, c.ws));
+  }
+
+  _modeBuild(fn) { this._modeBuilding = (this._modeBuilding || 0) + 1; try { return fn(); } finally { this._modeBuilding -= 1; } }
+
+  /** Inhalt eines Bereichs in der Modus-Ebene: normale Karten; modusfähige Zeilen werden Moduszeilen, die übrigen tragen „für alle Modi“. */
+  _modeLayerArea(d, m, area, build) {
     const md = this._modeData;
     const ws = this._modeWs(d);
     const cat = md.catalog || [];
-    const groups = { screen: ["screen", "saver", "look", "dashboard", "presence"], features: ["notify", "sound"] }[area];
+    const ctx = { d, m, ws, cat: new Map(cat.map((it) => [it.key, it])), seen: new Set() };
+    this._modeCtx = ctx;
+    let left, right;
+    try { [left, right] = build(); } finally { this._modeCtx = null; }
     const err = this._modeErr ? this._el("div", { class: "err" }, this._modeErr) : null;
     if (area === "overview") {
       const ov = cat.filter((it) => this._modeEff(d, m, it.key) !== undefined);
-      const list = this._card(this._t("Abweichungen"), { help: this._t("Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.") },
-        ...(ov.length ? ov.map((it) => this._modeItemRow(d, m, it, ws)) : [this._el("div", { class: "muted" }, this._t("Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus."))]));
-      return [[this._modeMetaCard(d, m, ws), err], [list]];
+      const list = this._modeBuild(() => this._card(this._t("Abweichungen"), { help: this._t("Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.") },
+        ...(ov.length ? ov.map((it) => this._modeItemRow(d, m, it, ws)) : [this._el("div", { class: "muted" }, this._t("Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus."))])));
+      return [[this._modeBuild(() => this._modeMetaCard(d, m, ws)), err, ...left], [list, ...right]];
     }
-    if (!groups) return [[this._card(this._t("Modus „{0}“", m.name), null, this._el("div", { class: "muted" },
-      this._t("Hier gibt es keine Einstellungen je Modus. Modusfähig sind Bildschirm, Schoner, Aussehen, Dashboard und Anwesenheit (Bereich Bildschirm) sowie Mitteilungen, Ton und Sprache (Bereich Funktionen).")))], []];
-    const cards = groups.map((g) => {
-      const items = cat.filter((it) => it.group === g);
-      return items.length ? this._card(this._labels.MODE_GROUPS[g] || g, null, ...items.map((it) => this._modeItemRow(d, m, it, ws))) : null;
-    }).filter(Boolean);
-    const half = Math.ceil(cards.length / 2);
-    return [[...cards.slice(0, half), err], cards.slice(half)];
+    // modusfähige Einstellungen dieses Bereichs, die keine eigene Zeile haben (z. B. Mitteilungen stumm), in einer Extra-Karte
+    const groups = { screen: ["screen", "saver", "look", "dashboard", "presence"], features: ["notify", "sound"] }[area] || [];
+    const rest = cat.filter((it) => groups.includes(it.group) && !ctx.seen.has(it.key));
+    const extra = rest.length ? this._modeBuild(() => this._card(this._t("Weitere Einstellungen des Modus"), { help: this._t("Modusfähige Einstellungen, die sonst keine eigene Zeile haben") },
+      ...rest.map((it) => this._modeItemRow(d, m, it, ws)))) : null;
+    return [[err, ...left], [...right, extra]];
   }
 
   /** Wert, den der Modus für key setzt (eigene Ebene zuerst), undefined = wie Standard. */
@@ -2198,6 +2217,8 @@ class HaPanelPanel extends HTMLElement {
 
   // ab 3.0.0rc3: Augen-Symbol an eigene Zeilen (Schoner, Anwesenheit, Akku, Sprache, Automatik) bzw. Segmente hängen
   _eyed(el, d, key) {
+    const mr = el ? this._modeHook(d, key) : null;
+    if (mr) return mr;
     if (!el || !(d.panel_only || []).includes(key)) return el;
     if (el.classList.contains("seg")) { el.style.flex = "1"; return this._el("div", { class: "segrow", style: "display:flex;align-items:center;gap:8px" }, el, this._deviceIcon(d, key)); }
     el.append(this._deviceIcon(d, key));
@@ -2725,7 +2746,7 @@ class HaPanelPanel extends HTMLElement {
     const content = this._box(this._t("Bildschirmschoner"), this._t("Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Wann er kommt: Bildschirm › Zeitablauf."),
       main, ["saver-main", mainAdv]);
     // ab 0.64.0 (R9): einziger Ein/Aus-Schalter des Schoners
-    this._headToggle(content, true, (on) => save({ enabled: on }), this._eyeFor(d, "saver_enabled"));
+    this._headToggle(content, true, (on) => save({ enabled: on }), this._eyeFor(d, "saver_enabled"), "saver_enabled");
 
     // ab 0.63.0: Fotos mit genau einer Quelle (Wetter, Motiv, Eigene, Bildentitäten); je Quelle nur ihre Optionen
     let photos = null;
@@ -3019,7 +3040,7 @@ class HaPanelPanel extends HTMLElement {
     const save = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
     const card = this._card(this._t("Live-Badges"), { help: this._t("Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht. Aus: nur Leuchtbalken am Rand.") });
     const c = card.content;
-    this._headToggle(card, b.enabled !== false, (on) => save({ enabled: on }));
+    this._headToggle(card, b.enabled !== false, (on) => save({ enabled: on }), null, "live_badges");
     // ab 2.4.0b4: Anwesenheit (System) entscheidet, ob Live-Aktivitäten und Badges erscheinen
     const pr = d.presence || {};
     const prRow = pr.enabled ? this._row(this._t("Live-Aktivitäten und Badges nur bei Anwesenheit"), { help: this._t("Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist") },
@@ -3041,8 +3062,8 @@ class HaPanelPanel extends HTMLElement {
     c.append(this._tiles("look-badges", [
       { id: "saver", icon: "mdi:monitor-star", color: "var(--purple-color, #9c27b0)", title: this._t("Im Bildschirmschoner"),
         sum: [b.saver ? (b.saver_tap === "close" ? this._t("an · Schoner beenden") : this._t("an · Schoner bleibt")) : this._t("aus"), b.saver_mode ? this._t("Modus-Symbol") : null].filter(Boolean).join(" · "),
-        rows: [this._row(this._t("Im Bildschirmschoner"), { help: this._t("Laufende Live-Aktivitäten als Badges auch im Bildschirmschoner zeigen") },
-      this._toggle(!!b.saver, (on) => save({ saver: on }))), b.saver ? this._sub(this._row(this._t("Tippen im Schoner"), { help: this._t("Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.") },
+        rows: [this._eyed(this._row(this._t("Im Bildschirmschoner"), { help: this._t("Laufende Live-Aktivitäten als Badges auch im Bildschirmschoner zeigen") },
+      this._toggle(!!b.saver, (on) => save({ saver: on }))), d, "live_saver"), b.saver ? this._sub(this._row(this._t("Tippen im Schoner"), { help: this._t("Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.") },
       this._pick(b.saver_tap || "keep", [["keep", this._t("Schoner bleibt")], ["close", this._t("Schoner beenden")]], (x) => save({ saver_tap: x })))) : null,
       // ab 3.0.1rc1 (App ab 3.1rc2): Modus-Symbol links in der Badge-Leiste des Schoners
       this._row(this._t("Modus-Symbol"), { help: this._t("Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners") },
@@ -3256,7 +3277,7 @@ class HaPanelPanel extends HTMLElement {
       .catch((e) => { this._msg = this._t("Fehler: {0}", e.message || e); this._render(); });
     const card = this._card(this._t("Sprachassistent"), { help: this._t("Aktivwort auf dem Display, Antwort vom Assistenten in HA") });
     const c = card.content;
-    this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }), this._eyeFor(d, "voice_assistant"));
+    this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }), this._eyeFor(d, "voice_assistant"), "voice_assistant");
     if (!v.enabled) return card;
     c.append(this._eyed(this._row(this._t("Aktivwort"), { help: this._t("Den Assistenten wählt die Entität „Assistent“ des Displays") }, this._pick(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))), d, "voice_wake_word"));
     // ab 3.0.0b7 (HP-135): Untermenü „Erkennung“ statt „Erweitert“

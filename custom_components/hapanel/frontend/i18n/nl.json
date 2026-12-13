@@ -1016,15 +1016,18 @@
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Kies een modus om zijn instellingen te zien en te wijzigen. Dit zet de modus niet aan; omschakelen: Overzicht › Nu of op het display.",
   "Modus „{0}“": "Modus „{0}”",
   " · an diesem Display aktiv": " · actief op dit display",
-  "Änderungen gelten nur, solange dieser Modus aktiv ist. ● = weicht von Standard ab, ↺ = wieder wie Standard. Bereiche ohne modusfähige Einstellungen bleiben leer.": "Wijzigingen gelden alleen zolang deze modus actief is. ● = wijkt af van Standaard, ↺ = weer zoals Standaard. Gebieden zonder modusinstellingen blijven leeg.",
   "Fertig": "Klaar",
   "Abweichungen": "Afwijkingen",
   "Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.": "Alle instellingen die deze modus anders zet dan Standaard. Wijzigen onder Scherm en Functies zolang deze modus bovenaan gekozen is.",
   "Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus.": "Nog geen. Kies bovenaan Scherm of Functies en wijzig daar waarden voor deze modus.",
-  "Hier gibt es keine Einstellungen je Modus. Modusfähig sind Bildschirm, Schoner, Aussehen, Dashboard und Anwesenheit (Bereich Bildschirm) sowie Mitteilungen, Ton und Sprache (Bereich Funktionen).": "Hier zijn geen instellingen per modus. Modusinstellingen zijn scherm, schermbeveiliging, uiterlijk, dashboard en aanwezigheid (gebied Scherm) plus meldingen, geluid en spraak (gebied Functies).",
   "Standard: {0}": "Standaard: {0}",
   "vom Modus für alle Displays · Standard: {0}": "van de modus voor alle displays · Standaard: {0}",
   "wie Standard": "zoals Standaard",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht. Modi gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Een modus is een set instellingen, bijv. Slapen: donker, stil, geen spraakassistent. Hij bewaart alleen wat afwijkt van Standaard. Modi gelden voor alle displays; omschakelen gaat per display: Overzicht › Nu, op het display, via de selectie „Modus” of de actie hapanel.set_mode.",
-  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Kleur van de pil hier en van de ring rond het modussymbool in de schermbeveiliging"
+  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Kleur van de pil hier en van de ring rond het modussymbool in de schermbeveiliging",
+  "Zeilen mit ● oder ↺ gelten nur in diesem Modus (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Rijen met ● of ↺ gelden alleen in deze modus (↺ = weer zoals Standaard). Rijen met „alle modi” wijzigt geen modus; wat je daar wijzigt, geldt overal.",
+  "für alle Modi": "alle modi",
+  "Diese Einstellung ändert kein Modus; sie gilt in allen Modi.": "Geen modus wijzigt deze instelling; ze geldt in alle modi.",
+  "Weitere Einstellungen des Modus": "Meer instellingen van de modus",
+  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Modusinstellingen zonder eigen rij elders"
 }

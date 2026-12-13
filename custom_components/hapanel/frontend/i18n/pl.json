@@ -1016,15 +1016,18 @@
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Wybierz tryb, aby zobaczyć i zmienić jego ustawienia. Nie włącza to trybu; przełączanie: Przegląd › Teraz lub na wyświetlaczu.",
   "Modus „{0}“": "Tryb „{0}”",
   " · an diesem Display aktiv": " · aktywny na tym wyświetlaczu",
-  "Änderungen gelten nur, solange dieser Modus aktiv ist. ● = weicht von Standard ab, ↺ = wieder wie Standard. Bereiche ohne modusfähige Einstellungen bleiben leer.": "Zmiany obowiązują tylko, gdy ten tryb jest aktywny. ● = różni się od Standard, ↺ = znów jak Standard. Obszary bez ustawień trybu pozostają puste.",
   "Fertig": "Gotowe",
   "Abweichungen": "Odstępstwa",
   "Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.": "Wszystkie ustawienia, które ten tryb ustawia inaczej niż Standard. Zmieniaj je w Ekran i Funkcje, gdy ten tryb jest wybrany u góry.",
   "Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus.": "Jeszcze brak. Wybierz u góry Ekran lub Funkcje i zmień tam wartości dla tego trybu.",
-  "Hier gibt es keine Einstellungen je Modus. Modusfähig sind Bildschirm, Schoner, Aussehen, Dashboard und Anwesenheit (Bereich Bildschirm) sowie Mitteilungen, Ton und Sprache (Bereich Funktionen).": "Tu nie ma ustawień dla trybu. Ustawienia trybu to ekran, wygaszacz, wygląd, pulpit i obecność (obszar Ekran) oraz powiadomienia, dźwięk i głos (obszar Funkcje).",
   "Standard: {0}": "Standard: {0}",
   "vom Modus für alle Displays · Standard: {0}": "z trybu dla wszystkich wyświetlaczy · Standard: {0}",
   "wie Standard": "jak Standard",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht. Modi gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Tryb to zestaw ustawień, np. Sen: ciemno, cicho, bez asystenta głosowego. Zapisuje tylko to, co różni się od Standard. Tryby obowiązują dla wszystkich wyświetlaczy; przełącza się je dla każdego wyświetlacza: Przegląd › Teraz, na wyświetlaczu, przez wybór „Tryb” lub akcję hapanel.set_mode.",
-  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Kolor pigułki tutaj i pierścienia wokół symbolu trybu w wygaszaczu"
+  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Kolor pigułki tutaj i pierścienia wokół symbolu trybu w wygaszaczu",
+  "Zeilen mit ● oder ↺ gelten nur in diesem Modus (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Wiersze z ● lub ↺ obowiązują tylko w tym trybie (↺ = znów jak Standard). Wierszy „wszystkie tryby” nie zmienia żaden tryb; to, co tam zmienisz, obowiązuje wszędzie.",
+  "für alle Modi": "wszystkie tryby",
+  "Diese Einstellung ändert kein Modus; sie gilt in allen Modi.": "Żaden tryb nie zmienia tego ustawienia; obowiązuje we wszystkich trybach.",
+  "Weitere Einstellungen des Modus": "Więcej ustawień trybu",
+  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Ustawienia trybu bez własnego wiersza gdzie indziej"
 }

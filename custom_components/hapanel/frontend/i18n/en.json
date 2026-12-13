@@ -1016,15 +1016,18 @@
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Pick a mode to see and change its settings. This does not switch the mode on; to switch: Overview › Now or on the display.",
   "Modus „{0}“": "Mode “{0}”",
   " · an diesem Display aktiv": " · active on this display",
-  "Änderungen gelten nur, solange dieser Modus aktiv ist. ● = weicht von Standard ab, ↺ = wieder wie Standard. Bereiche ohne modusfähige Einstellungen bleiben leer.": "Changes only apply while this mode is active. ● = differs from Standard, ↺ = back to Standard. Areas without mode settings stay empty.",
   "Fertig": "Done",
   "Abweichungen": "Differences",
   "Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.": "All settings this mode sets differently from Standard. Change them under Screen and Features while this mode is selected at the top.",
   "Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus.": "None yet. Pick Screen or Features at the top and change values for this mode there.",
-  "Hier gibt es keine Einstellungen je Modus. Modusfähig sind Bildschirm, Schoner, Aussehen, Dashboard und Anwesenheit (Bereich Bildschirm) sowie Mitteilungen, Ton und Sprache (Bereich Funktionen).": "There are no per-mode settings here. Mode settings are screen, screen saver, appearance, dashboard and presence (Screen area) plus notifications, sound and voice (Features area).",
   "Standard: {0}": "Standard: {0}",
   "vom Modus für alle Displays · Standard: {0}": "from the mode for all displays · Standard: {0}",
   "wie Standard": "as Standard",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht. Modi gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "A mode is a set of settings, e.g. Sleep: dark, quiet, no voice assistant. It only stores what differs from Standard. Modes apply to all displays; switching is per display: Overview › Now, on the display, via the “Mode” select or the hapanel.set_mode action.",
-  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Colour of the pill here and of the ring around the mode icon in the screen saver"
+  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Colour of the pill here and of the ring around the mode icon in the screen saver",
+  "Zeilen mit ● oder ↺ gelten nur in diesem Modus (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Rows with ● or ↺ apply only in this mode (↺ = back to Standard). Rows marked “all modes” are not changed by any mode; what you change there applies everywhere.",
+  "für alle Modi": "all modes",
+  "Diese Einstellung ändert kein Modus; sie gilt in allen Modi.": "No mode changes this setting; it applies in all modes.",
+  "Weitere Einstellungen des Modus": "More settings of this mode",
+  "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Mode settings that have no row of their own elsewhere"
 }
