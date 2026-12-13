@@ -55,7 +55,7 @@ Die Original-App (eWeLink, Shelly, Companion App oder Launcher) bleibt installie
 | **Updates und Verlauf** | App-Updates aus HA mit Beta-Kanal, Verlauf, was das Display tat und warum · [Beta](docs/wiki/Beta-Channel.de.md) |
 | **Bluetooth-Proxy** | jedes Display kann Bluetooth für HA erweitern |
 
-Alle Einstellungen liegen auf der Seitenleisten-Seite **HA Panel** in Home Assistant, in 7 Sprachen, mit einem Wiki
+Alle Einstellungen liegen auf der Seitenleisten-Seite **HA Panel** in Home Assistant, in 8 Sprachen (EN, DE, FR, NL, ES, IT, PL, SK), mit einem Wiki
 hinter dem Buch-Knopf. Eine Einstellungsseite am Display funktioniert auch ohne HA.
 
 ## Installation

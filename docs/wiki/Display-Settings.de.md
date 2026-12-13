@@ -67,14 +67,23 @@ Der Notfall-Neustart (5× Tippen, dann nach unten wischen) ist vorbelegt und sta
 
 | Bereich | Inhalt |
 |---|---|
-| Bildschirm | Helligkeit, automatische Helligkeit, automatisch ausschalten, Zeit bis aus, Annäherung, Wecken per Berührung, Tippton |
+| Bildschirm | Helligkeit, automatische Helligkeit, automatisch ausschalten, Zeit bis aus, Annäherung, Wecken per Berührung, Tippton, Animationen |
 | Darstellung | Hell/Dunkel, Theme, Zoom, Titelleiste |
 | Thermostat | Voreinstellungen, Zeitplan, Sensor, Standalone-Modus ohne HA |
 | Mitteilungen | offene Mitteilungen, stumm, Ton, Position, Wischrichtungen, Leuchtleiste, Live-Badges |
 | Gesten | Gesten aufnehmen und zuweisen |
-| System | Verbindung und HA-Adresse, Update, App neu starten, Cache leeren, Zoom/Theme zurücksetzen, adb, Log |
+| System | Verbindung und HA-Adresse, Update, App neu starten, Cache leeren, Zoom/Theme zurücksetzen, adb, Log, Sprache (Englisch, Deutsch, Französisch, Niederländisch, Spanisch, Italienisch, Polnisch, Slowakisch) |
 
 Selten genutzte Punkte liegen auf Unterseiten mit Zurück-Pfeil.
+
+</details>
+
+<details>
+<summary>Animationen</summary>
+
+Karten können sich wie im Browser bewegen: card_mod-`@keyframes` mit `animation` an `ha-card` (Schatten, Rahmenfarbe, Hintergrund, Deckkraft, transform) und an Symbolen (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), button-card `spin`/`rotate` sowie animierte GIF-/WebP-Bilder. Siehe [Karten](Cards.de) › card_mod.
+
+Der Schalter **Animationen** (Bildschirm › Anzeige, Entität `switch.…_animationen`, Standard an) schaltet sie je Display ab. Sie ruhen außerdem, solange der Bildschirmschoner läuft, der Bildschirm aus ist, die App im Hintergrund ist oder Android die Animationsskala auf 0 setzt (Entwickleroptionen/Bedienungshilfen). Aus spart Leistung auf schwachen Displays.
 
 </details>
 

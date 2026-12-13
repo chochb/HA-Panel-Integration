@@ -67,14 +67,23 @@ Le redémarrage d'urgence (5 touchers puis balayage vers le bas) est préréglé
 
 | Section | Contenu |
 |---|---|
-| Écran | luminosité, luminosité automatique, extinction automatique, délai avant extinction, approche, réveil au toucher, son des touches |
+| Écran | luminosité, luminosité automatique, extinction automatique, délai avant extinction, approche, réveil au toucher, son des touches, animations |
 | Apparence | mode clair/sombre, thème, zoom, barre de titre |
 | Thermostat | préréglages, programme, capteur, mode autonome sans HA |
 | Notifications | notifications ouvertes, muet, son, position, sens de balayage, barre lumineuse, badges en direct |
 | Gestes | enregistrer et attribuer des gestes |
-| Système | connexion et adresse HA, mise à jour, redémarrer l’app, vider le cache, réinitialiser zoom/thème, adb, journal |
+| Système | connexion et adresse HA, mise à jour, redémarrer l’app, vider le cache, réinitialiser zoom/thème, adb, journal, langue (anglais, allemand, français, néerlandais, espagnol, italien, polonais, slovaque) |
 
 Les éléments rares sont sur des sous-pages avec une flèche retour.
+
+</details>
+
+<details>
+<summary>Animations</summary>
+
+Les cartes peuvent bouger comme dans le navigateur : `@keyframes` card_mod avec `animation` sur `ha-card` (ombre, couleur de bordure, fond, opacité, transform) et sur les icônes (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` de button-card et images GIF/WebP animées. Voir [Cartes](Cards.fr) › card_mod.
+
+L'interrupteur **Animations** (Écran › Affichage, entité `switch.…_animations`, activé par défaut) les désactive par panneau. Elles s'arrêtent aussi pendant l'économiseur d'écran, écran éteint, application en arrière-plan ou échelle d'animation Android à 0. Désactivé, il économise des ressources sur les panneaux peu puissants.
 
 </details>
 
