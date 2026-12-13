@@ -62,6 +62,16 @@ De noodherstart (5× tikken, dan omlaag vegen) is vooraf ingesteld en herstart d
 
 <!-- /help:gestures -->
 
+## Display herstarten
+
+*Instellingen › Systeem › Onderhoud en geavanceerd › Display herstarten* herstart het hele apparaat (vanaf app 3.2b6). Ook beschikbaar als actie *Display herstarten* voor gebaren en knoppen.
+
+De herstart draait op het display zelf via lokale adb en werkt daardoor ook zonder verbinding met Home Assistant. Staat adb uit, dan zet de app het kort aan en na de herstart weer uit. Alleen als dat mislukt, vraagt ze het aan de integratie.
+
+> **Eerste keer:** Android vraagt op het display **„USB-foutopsporing toestaan?”**. Vink één keer **„Altijd toestaan vanaf deze computer”** aan en tik op **Toestaan** – daarna loopt elke herstart zonder vraag.
+
+*App herstarten* (zelfde pagina) herstart alleen HA Panel, niet het apparaat.
+
 <details>
 <summary>Secties van de instellingenpagina</summary>
 

@@ -31,4 +31,10 @@ Das Display hört lokal auf das Aktivwort und schickt erst danach die Sprache an
 
 Empfindlichkeit: höher erkennt leiser und weiter weg, löst aber öfter versehentlich aus.
 
+**Ton**: kurzer Ton, wenn das Aktivwort erkannt ist (mehrere Töne oder keiner), mit eigener Lautstärke; **Anhören** spielt ihn am Display.
+
+**Optischer Hinweis** (optional, Standard aus): **Leuchtrand**, **Blase** oder **Beides**, in wählbarer Farbe. Zeigt Zuhören, Denken, Antwort und Fehler, auch über dem Bildschirmschoner.
+
+Zweites Aktivwort: unter **Zweites Aktivwort** ein weiteres Wort wählen. Es hat eigene Empfindlichkeit, eigenen Ton, eigene Lautstärke und Farbe; die Entität **Assistent 2** legt seinen Assistenten fest (wie bei Voice PE). Beide Wörter sind gleichzeitig aktiv; Rückfragen bleiben beim Wort, mit dem das Gespräch begann.
+
 <!-- /help:voice -->

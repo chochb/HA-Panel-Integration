@@ -62,6 +62,16 @@ Der Notfall-Neustart (5× Tippen, dann nach unten wischen) ist vorbelegt und sta
 
 <!-- /help:gestures -->
 
+## Display neu starten
+
+*Einstellungen › System › Wartung und Erweitert › Display neu starten* startet das ganze Gerät neu (ab App 3.2b6). Für Gesten und Tasten gibt es dazu die Aktion *Display neu starten*.
+
+Der Neustart läuft auf dem Display selbst über lokales adb und klappt deshalb auch, wenn das Display keine Verbindung zu Home Assistant hat. Ist adb aus, schaltet die App es kurz ein und nach dem Neustart wieder aus. Nur wenn das nicht klappt, fragt sie die Integration.
+
+> **Beim ersten Mal:** Android fragt am Display **„USB-Debugging zulassen?“**. Einmal den Haken **„Von diesem Computer immer zulassen“** setzen und **Zulassen** tippen – danach läuft jeder Neustart ohne Rückfrage.
+
+*App neu starten* (gleiche Seite) startet nur HA Panel neu, nicht das Gerät.
+
 <details>
 <summary>Bereiche der Einstellungsseite</summary>
 

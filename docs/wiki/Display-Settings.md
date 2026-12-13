@@ -62,6 +62,16 @@ The emergency restart (tap 5×, then swipe down) is preset and restarts the app 
 
 <!-- /help:gestures -->
 
+## Restart display
+
+*Settings › System › Maintenance and advanced › Restart display* restarts the whole device (from app 3.2b6). It is also available as action *Restart display* for gestures and buttons.
+
+The restart runs on the display itself via local adb, so it also works when the display has no connection to Home Assistant. If adb is off, the app switches it on briefly and off again after the restart. Only if that fails does it ask the integration.
+
+> **First use:** Android asks **“Allow USB debugging?”** on the display. Tick **“Always allow from this computer”** and tap **Allow** once – after that every restart runs without asking.
+
+*Restart app* (same page) only restarts HA Panel, not the device.
+
 <details>
 <summary>Settings page sections</summary>
 

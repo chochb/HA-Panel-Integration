@@ -62,6 +62,16 @@ Awaryjny restart (5× dotknij, potem przesuń w dół) jest przypisany domyślni
 
 <!-- /help:gestures -->
 
+## Uruchom ponownie wyświetlacz
+
+*Ustawienia › System › Konserwacja i zaawansowane › Uruchom ponownie wyświetlacz* uruchamia ponownie całe urządzenie (od aplikacji 3.2b6). Dostępne też jako akcja *Uruchom ponownie wyświetlacz* dla gestów i przycisków.
+
+Restart działa na samym wyświetlaczu przez lokalne adb, więc działa także bez połączenia z Home Assistant. Jeśli adb jest wyłączone, aplikacja włącza je na chwilę i wyłącza po restarcie. Dopiero gdy to się nie uda, prosi integrację.
+
+> **Pierwsze użycie:** Android pyta na wyświetlaczu **„Zezwolić na debugowanie USB?”**. Raz zaznacz **„Zawsze zezwalaj z tego komputera”** i dotknij **Zezwól** – potem każdy restart działa bez pytania.
+
+*Restart aplikacji* (ta sama strona) uruchamia ponownie tylko HA Panel, nie urządzenie.
+
 <details>
 <summary>Sekcje strony ustawień</summary>
 

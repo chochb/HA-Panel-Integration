@@ -62,6 +62,16 @@ Il riavvio di emergenza (5 tocchi, poi scorrere verso il basso) è preimpostato 
 
 <!-- /help:gestures -->
 
+## Riavvia display
+
+*Impostazioni › Sistema › Manutenzione e avanzate › Riavvia display* riavvia l'intero dispositivo (dall'app 3.2b6). È disponibile anche come azione *Riavvia display* per gesti e tasti.
+
+Il riavvio viene eseguito sul display stesso tramite adb locale, quindi funziona anche senza connessione a Home Assistant. Se adb è spento, l'app lo accende brevemente e lo spegne di nuovo dopo il riavvio. Solo se non riesce si rivolge all'integrazione.
+
+> **Primo utilizzo:** Android chiede sul display **«Consentire il debug USB?»**. Spunta una volta **«Consenti sempre da questo computer»** e tocca **Consenti**: da quel momento ogni riavvio avviene senza domande.
+
+*Riavvia app* (stessa pagina) riavvia solo HA Panel, non il dispositivo.
+
 <details>
 <summary>Sezioni della pagina impostazioni</summary>
 

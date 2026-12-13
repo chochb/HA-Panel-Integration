@@ -62,6 +62,16 @@ El reinicio de emergencia (tocar 5 veces y deslizar hacia abajo) viene asignado 
 
 <!-- /help:gestures -->
 
+## Reiniciar pantalla
+
+*Ajustes › Sistema › Mantenimiento y avanzado › Reiniciar pantalla* reinicia todo el dispositivo (desde la app 3.2b6). También está disponible como acción *Reiniciar pantalla* para gestos y botones.
+
+El reinicio se ejecuta en la propia pantalla mediante adb local, así que funciona también sin conexión con Home Assistant. Si adb está desactivado, la app lo activa brevemente y lo vuelve a desactivar tras el reinicio. Solo si eso falla recurre a la integración.
+
+> **Primer uso:** Android pregunta en la pantalla **«¿Permitir depuración USB?»**. Marca una vez **«Permitir siempre desde este ordenador»** y toca **Permitir**; después cada reinicio se ejecuta sin preguntar.
+
+*Reiniciar app* (misma página) solo reinicia HA Panel, no el dispositivo.
+
 <details>
 <summary>Secciones de la página de ajustes</summary>
 

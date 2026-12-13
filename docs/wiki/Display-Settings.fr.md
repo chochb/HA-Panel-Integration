@@ -62,6 +62,16 @@ Le redémarrage d'urgence (5 touchers puis balayage vers le bas) est préréglé
 
 <!-- /help:gestures -->
 
+## Redémarrer l’écran
+
+*Réglages › Système › Maintenance et options avancées › Redémarrer l’écran* redémarre tout l’appareil (à partir de l’app 3.2b6). Disponible aussi comme action *Redémarrer l’écran* pour les gestes et les boutons.
+
+Le redémarrage s’exécute sur l’écran lui-même via adb local et fonctionne donc aussi sans connexion à Home Assistant. Si adb est désactivé, l’app l’active brièvement puis le désactive après le redémarrage. Seulement en cas d’échec, elle passe par l’intégration.
+
+> **Première utilisation :** Android demande sur l’écran **« Autoriser le débogage USB ? »**. Cochez une fois **« Toujours autoriser cet ordinateur »** et touchez **Autoriser** – ensuite chaque redémarrage se fait sans question.
+
+*Redémarrer l’app* (même page) ne redémarre que HA Panel, pas l’appareil.
+
 <details>
 <summary>Sections de la page de réglages</summary>
 

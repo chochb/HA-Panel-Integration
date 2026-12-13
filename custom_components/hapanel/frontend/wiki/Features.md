@@ -31,4 +31,10 @@ The display listens locally for the wake word, then sends speech to HA Assist (S
 
 Higher sensitivity detects quieter or more distant speech but may trigger accidentally more often.
 
+**Sound**: a short tone when the wake word is heard (several tones or none) with its own volume; **Listen** plays it on the display.
+
+**Visual cue** (optional, off by default): **Edge glow**, **Bubble** or **Both**, in a colour of your choice. It shows listening, thinking, answer and error, also above the screensaver.
+
+Second wake word: pick a second word under **Second wake word**. It has its own sensitivity, sound, volume and colour, and the entity **Assistant 2** selects its assistant (like Voice PE). Both words are active at the same time; follow-up questions stay with the word that started the conversation.
+
 <!-- /help:voice -->

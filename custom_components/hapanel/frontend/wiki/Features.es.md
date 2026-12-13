@@ -31,4 +31,10 @@ La pantalla escucha localmente la palabra de activación y luego envía la voz a
 
 Una sensibilidad mayor detecta voz más baja o más lejana, pero puede activarse por error con más frecuencia.
 
+**Sonido**: un tono breve al detectar la palabra de activación (varios tonos o ninguno) con su propio volumen; **Escuchar** lo reproduce en la pantalla.
+
+**Indicación visual** (opcional, desactivada por defecto): **Borde luminoso**, **Burbuja** o **Ambos**, en el color que elijas. Muestra escucha, procesamiento, respuesta y error, también sobre el salvapantallas.
+
+Segunda palabra de activación: elige otra palabra en **Segunda palabra de activación**. Tiene su propia sensibilidad, sonido, volumen y color, y la entidad **Asistente 2** selecciona su asistente (como Voice PE). Ambas palabras están activas a la vez; las preguntas de seguimiento se quedan con la palabra que inició la conversación.
+
 <!-- /help:voice -->

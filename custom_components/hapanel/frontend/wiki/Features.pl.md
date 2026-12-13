@@ -31,4 +31,10 @@ Wyświetlacz lokalnie nasłuchuje słowa aktywującego, a następnie wysyła mow
 
 Wyższa czułość wykrywa cichszą lub bardziej odległą mowę, ale może częściej wyzwalać się przypadkowo.
 
+**Dźwięk**: krótki sygnał po rozpoznaniu słowa aktywującego (kilka dźwięków lub brak) z własną głośnością; **Odsłuchaj** odtwarza go na wyświetlaczu.
+
+**Wskazanie wizualne** (opcjonalne, domyślnie wyłączone): **Świecąca krawędź**, **Bąbel** lub **Oba**, w wybranym kolorze. Pokazuje słuchanie, myślenie, odpowiedź i błąd, także nad wygaszaczem ekranu.
+
+Drugie słowo aktywujące: wybierz kolejne słowo w **Drugie słowo aktywujące**. Ma własną czułość, dźwięk, głośność i kolor, a encja **Asystent 2** określa jego asystenta (jak w Voice PE). Oba słowa działają jednocześnie; pytania uzupełniające zostają przy słowie, które rozpoczęło rozmowę.
+
 <!-- /help:voice -->
