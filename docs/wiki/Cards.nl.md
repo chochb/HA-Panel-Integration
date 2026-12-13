@@ -11,6 +11,8 @@ HA Panel tekent **194 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 
 > [!TIP]
 > `card_mod`-stijlen werken op alle native kaarten (ook Jinja-templates en icoonstijlen). Vanaf app 3.2 ook `@keyframes`/`animation` (dekking, transform, gloed, rand- en icoonkleur) – per display uit te schakelen onder Weergave › Animaties, in de schermbeveiliging altijd stil.
+>
+> **Card Style Studio** (visuele editor voor card_mod): achtergrond, verloop, rand, hoeken, icoonkleur en -grootte, accentkleur, drempelkleuren en kopstijl worden vanaf app 3.2.1b5 native getoond. Nog niet: filters (grijstinten, helderheid, vervaging) en tekstkleur/lettertype.
 
 ## Typische situaties
 

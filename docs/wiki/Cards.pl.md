@@ -11,6 +11,8 @@ HA Panel rysuje natywnie **194 typów kart**: karty Home Assistant, popularne ka
 
 > [!TIP]
 > Style `card_mod` działają na wszystkich natywnych kartach (także szablony Jinja i style ikon). Od aplikacji 3.2 także `@keyframes`/`animation` (krycie, transform, poświata, kolor ramki i ikony) – do wyłączenia dla każdego wyświetlacza w Wyświetlanie › Animacje, w wygaszaczu zawsze nieruchome.
+>
+> **Card Style Studio** (wizualny edytor card_mod): tło, gradient, obramowanie, narożniki, kolor i rozmiar ikony, kolor akcentu, kolory progowe i styl nagłówka są wyświetlane natywnie od aplikacji 3.2.1b5. Jeszcze nie: filtry (skala szarości, jasność, rozmycie) oraz kolor/krój czcionki.
 
 ## Typowe sytuacje
 

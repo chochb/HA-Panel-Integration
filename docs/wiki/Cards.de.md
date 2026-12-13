@@ -11,6 +11,8 @@ HA Panel zeichnet **194 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 
 > [!TIP]
 > `card_mod`-Stile wirken auf allen nativen Karten (auch Jinja-Templates und Symbolstile). Ab App 3.2 auch `@keyframes`/`animation` (Deckkraft, Transform, Leuchten, Rahmen- und Symbolfarbe) – je Display unter Anzeige › Animationen abschaltbar, im Bildschirmschoner immer still.
+>
+> **Card Style Studio** (visueller Editor für card_mod): Hintergrund, Verlauf, Rahmen, Ecken, Symbolfarbe und -größe, Akzentfarbe, Schwellenfarben und Überschrift-Stil erscheinen ab App 3.2.1b5 nativ. Noch nicht: Filter (Graustufen, Helligkeit, Unschärfe) sowie Schriftfarbe/-art.
 
 ## Typische Fälle
 

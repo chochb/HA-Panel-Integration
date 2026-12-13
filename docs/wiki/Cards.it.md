@@ -11,6 +11,8 @@ HA Panel disegna in modo nativo **194 tipi di card**: card di Home Assistant, ca
 
 > [!TIP]
 > Gli stili `card_mod` funzionano su tutte le card native (anche template Jinja e stili delle icone). Dall’app 3.2 anche `@keyframes`/`animation` (opacità, transform, bagliore, colore di bordo e icona) – disattivabile per display in Visualizzazione › Animazioni, sempre fermo nel salvaschermo.
+>
+> **Card Style Studio** (editor visuale per card_mod): sfondo, sfumatura, bordo, angoli, colore e dimensione dell'icona, colore d'accento, colori a soglia e stile dell'intestazione sono mostrati in modo nativo dall'app 3.2.1b5. Non ancora: filtri (scala di grigi, luminosità, sfocatura) e colore/carattere del testo.
 
 ## Casi tipici
 
