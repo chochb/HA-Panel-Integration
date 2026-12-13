@@ -13,6 +13,7 @@ HA Panel mostra le tue plance di Home Assistant **in modo nativo** su display a 
 | inviare notifiche e attività live a un display | [Notifiche](Notifications.md) |
 | creare notifiche senza YAML | [Notifiche › Blueprint](Notifications.md#blueprint) |
 | mostrare cose solo se c’è qualcuno nella stanza | [Presenza](Presence.md) |
+| cambiare più impostazioni insieme (Non disturbare, Dormire …) | [Modalità](Modes.it.md) |
 | cambiare zoom, barra del titolo, vista iniziale o scorrimenti | [Impostazioni del display](Display-Settings.md) |
 | usare Panoramica, Aree, simon42 o Grafit | [Plance automatiche](Automatic-Dashboards.md) |
 | controllare se le mie card sono supportate | [Card supportate](Cards.md) · [M3 Cards](M3-Cards.md) |

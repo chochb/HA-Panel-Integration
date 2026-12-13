@@ -13,6 +13,7 @@ HA Panel wyświetla pulpity Home Assistant **natywnie** na panelach ściennych i
 | wysyłać powiadomienia i aktywności na żywo | [Powiadomienia](Notifications.md) |
 | tworzyć powiadomienia bez YAML | [Powiadomienia › Blueprint](Notifications.md#blueprint) |
 | pokazywać rzeczy tylko, gdy ktoś jest w pokoju | [Obecność](Presence.md) |
+| przełączać kilka ustawień naraz (Nie przeszkadzać, Sen …) | [Tryby](Modes.pl.md) |
 | zmienić zoom, pasek tytułu, widok startowy lub przesunięcia | [Ustawienia wyświetlacza](Display-Settings.md) |
 | używać Przeglądu, Obszarów, simon42 lub Grafit | [Pulpity automatyczne](Automatic-Dashboards.md) |
 | sprawdzić, czy moje karty są obsługiwane | [Obsługiwane karty](Cards.md) · [M3 Cards](M3-Cards.md) |
