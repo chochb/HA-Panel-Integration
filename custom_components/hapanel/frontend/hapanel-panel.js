@@ -476,6 +476,7 @@ const css = `
   .modebanner { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px;
                 border: 1px solid var(--mc, var(--primary-color)); border-left-width: 6px; background: var(--ha-card-background, var(--card-background-color, #fff)); }
   .modebanner .mbt { flex: 1 1 260px; }
+  .modebanner > :not(.mbt) { flex: none; white-space: nowrap; }
   .row.mode-ov > label .lt::before { content: "●"; font-size: 9px; margin-right: 6px; vertical-align: middle; }
   .tooltip { position: fixed; z-index: 20; display: none; max-width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 8px 12px;
              border-radius: 8px; font-size: 13px; line-height: 18px; pointer-events: none;
