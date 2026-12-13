@@ -1034,5 +1034,7 @@
   "Infos": "Info",
   "Versionen und Diagnose (Maus darüber oder antippen)": "Versiones y diagnóstico (pasar el ratón o tocar)",
   "Zweites Aktivwort": "Segunda palabra de activación",
-  "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Ambas palabras escuchan a la vez. El asistente se elige con la entidad «Asistente 2» de la pantalla"
+  "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Ambas palabras escuchan a la vez. El asistente se elige con la entidad «Asistente 2» de la pantalla",
+  "Animationen": "Animaciones",
+  "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Efectos card_mod en movimiento (p. ej. pulso, parpadeo, brillo) e imágenes GIF animadas. Siempre quietos en el salvapantallas y con la pantalla apagada."
 }

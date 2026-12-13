@@ -342,6 +342,9 @@
       "touch_sound": {
         "name": "Touch sound"
       },
+      "animations": {
+        "name": "Animations"
+      },
       "home_on_wake": {
         "name": "Home view"
       },

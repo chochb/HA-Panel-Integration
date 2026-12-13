@@ -1034,5 +1034,7 @@
   "Infos": "Info",
   "Versionen und Diagnose (Maus darüber oder antippen)": "Versions and diagnostics (hover or tap)",
   "Zweites Aktivwort": "Second wake word",
-  "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Both words listen at the same time. The assistant for it is chosen by the display's “Assistant 2” entity"
+  "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Both words listen at the same time. The assistant for it is chosen by the display's “Assistant 2” entity",
+  "Animationen": "Animations",
+  "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Moving card_mod effects (e.g. pulse, blink, glow) and animated GIF images. Always still in the screensaver and with the screen off."
 }

@@ -10,7 +10,7 @@ HA Panel tekent **193 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 3. Zoek de kaart hieronder op; vervang hem (bijv. door een tegel) of negeer de bevinding.
 
 > [!TIP]
-> `card_mod`-stijlen werken op alle native kaarten (ook Jinja-templates en icoonstijlen).
+> `card_mod`-stijlen werken op alle native kaarten (ook Jinja-templates en icoonstijlen). Vanaf app 3.2 ook `@keyframes`/`animation` (dekking, transform, gloed, rand- en icoonkleur) – per display uit te schakelen onder Weergave › Animaties, in de schermbeveiliging altijd stil.
 
 ## Typische situaties
 
@@ -491,6 +491,12 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **2.53**. Kaarten met
 - **Since:** app 2.49b1
 - **Options:** `color`, `double_tap_action`, `entity`, `hold_action`, `icon`, `layout`, `name`, `show_icon`, `show_name`, `show_state`, `states`, `tap_action`
 
+#### `custom:alarmo-card`
+
+- **Since:** app 3.2
+- **Options:** `entity`, `name`, `keep_keypad_visible`, `button_scale_actions`, `button_scale_keypad`, `button_scale`, `states`, `show_messages`, `show_ready_indicator`, `show_bypassed_sensors`, `use_code_dialog`, `hide_keypad`
+- **Ignored:** `use_clear_icon`
+
 #### `custom:atomic-calendar-revive`
 
 - **Since:** app 2.49b1
@@ -644,6 +650,13 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **2.53**. Kaarten met
 - **Options:** `entity`, `name`, `num_segments`, `offset`, `label_spacing`, `icons`, `colors`, `hide_hours`, `hide_temperatures`, `hide_bar`, `show_wind`, `show_precipitation_amounts`, `show_precipitation_probability`, `show_date`, `round_temperatures`, `forecast_type`, `tap_action`
 - **Partly:** `show_wind` – Wind is shown as speed and direction text, without barbs
 - **Ignored:** `language`, `hold_action`, `double_tap_action`, `dark_mode`, `segment_width`
+
+#### `custom:mini-graph-card`
+
+- **Since:** app 3.2
+- **Options:** `entities`, `icon`, `icon_image`, `name`, `unit`, `group`, `hours_to_show`, `points_per_hour`, `aggregate_func`, `group_by`, `update_interval`, `height`, `bar_spacing`, `line_width`, `line_color`, `color_thresholds`, `color_thresholds_transition`, `decimals`, `hour24`, `font_size`, `font_size_header`, `align_header`, `align_icon`, `align_state`, `lower_bound`, `upper_bound`, `min_bound_range`, `lower_bound_secondary`, `upper_bound_secondary`, `min_bound_range_secondary`, `smoothing`, `state_map`, `value_factor`, `logarithmic`
+- **Partly:** `show` – Points/labels: hover are hidden (no hover on the display); no tooltip when tapping the graph; `tap_action` – Url and fire-dom-event have no effect
+- **Ignored:** `cache`, `animate`, `compress`, `hold_action`, `double_tap_action`
 
 #### `custom:mushroom-alarm-control-panel-card`
 

@@ -30,6 +30,7 @@ PANEL_ONLY = (
     "auto_off", "notification_action", "screen", "saver",
     "android_settings",  # ab 2.2.3 (#28): Android-Einstellungen auf dem Display öffnen
     "touch_sound",  # ab 2.4.7b9: Tippton (App ab 2.54b10)
+    "animations",  # ab 3.0.2b5 (Int#40): card_mod-Animationen (App ab 3.2)
     "card_style",  # ab 2.4.0: Kartenstil Standard/M3 (nur mit installierten M3 Cards)
     # ab 3.0.0rc3: Schoner, Anwesenheit, Akkuautomatik, Sprachassistent, Quelle „Automatisch“ (config_entities.py)
     *config_entities.KEYS,

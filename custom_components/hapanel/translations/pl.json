@@ -264,6 +264,9 @@
       "touch_sound": {
         "name": "Dźwięk dotyku"
       },
+      "animations": {
+        "name": "Animacje"
+      },
       "home_on_wake": {
         "name": "Widok główny"
       },
