@@ -40,7 +40,7 @@ Installa l’integrazione una volta; poi ogni display si configura con una proce
 <summary>adb su uno Shelly Wall Display</summary>
 
 1. Display: Impostazioni › Generale › Info dispositivo. Tocca le righe **Firmware (F)** e **Hardware (H)**:
-   - X2 con firmware 2.8.4 o successivo: `H F H H F F F F`
+   - X2/X2i con firmware 2.8.4 o successivo: `H F H H F F F F`
    - firmware precedente e altri modelli: `F H F F H F H H`
 2. Si aprono le opzioni sviluppatore Shelly. Tocca **Apri impostazioni Android** › Opzioni sviluppatore › **Debug USB** attivo.
 3. Dal firmware 2.8.5: attiva **Enable ADB over WiFi**. Firmware precedente: collega un computer via USB, esegui

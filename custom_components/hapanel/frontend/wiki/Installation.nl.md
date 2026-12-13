@@ -40,7 +40,7 @@ Installeer de integratie één keer; daarna stel je elk display in met een wizar
 <summary>adb op een Shelly Wall Display</summary>
 
 1. Display: Instellingen › Algemeen › Over het apparaat. Tik op de regels **Firmware (F)** en **Hardware (H)**:
-   - X2 met firmware 2.8.4 of nieuwer: `H F H H F F F F`
+   - X2/X2i met firmware 2.8.4 of nieuwer: `H F H H F F F F`
    - oudere firmware en andere modellen: `F H F F H F H H`
 2. De Shelly-ontwikkelaarsopties openen. Tik **Android-instellingen openen** › Ontwikkelaarsopties › **USB-foutopsporing** aan.
 3. Vanaf firmware 2.8.5: zet **Enable ADB over WiFi** aan. Oudere firmware: sluit een computer via USB aan, voer

@@ -12,6 +12,7 @@ export const LANGUAGES = [
   ['es', 'Español'],
   ['it', 'Italiano'],
   ['pl', 'Polski'],
+  ['sk', 'Slovenčina'],
 ];
 
 const catalogs = { [SOURCE]: {} };

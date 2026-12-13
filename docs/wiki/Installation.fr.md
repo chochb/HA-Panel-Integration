@@ -40,7 +40,7 @@ Installez l’intégration une fois ; chaque panneau est ensuite configuré par 
 <summary>adb sur un Shelly Wall Display</summary>
 
 1. Panneau : Paramètres › Général › À propos de l’appareil. Touchez les lignes **Firmware (F)** et **Hardware (H)** :
-   - X2 avec firmware 2.8.4 ou plus récent : `H F H H F F F F`
+   - X2/X2i avec firmware 2.8.4 ou plus récent : `H F H H F F F F`
    - firmware plus ancien et autres modèles : `F H F F H F H H`
 2. Les options développeur Shelly s’ouvrent. Touchez **Ouvrir les paramètres Android** › Options pour les développeurs › **Débogage USB** activé.
 3. À partir du firmware 2.8.5 : activez **Enable ADB over WiFi**. Firmware plus ancien : branchez un ordinateur en USB,
