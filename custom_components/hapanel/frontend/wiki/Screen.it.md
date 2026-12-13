@@ -17,6 +17,16 @@ Lo schermo passa da solo da **Pannello** a **Salvaschermo** a **Spento** e si ri
 > [!TIP]
 > In **Sistema › Cronologia** vedi cosa ha acceso o spento lo schermo e perché.
 
+
+## Tablet Android: spegnere davvero il display
+
+Dall’app 3.2.1b4. I display Shelly e il NSPanel Pro spengono il display da soli. Sugli altri tablet Android HA Panel lo oscura soltanto, finché non lo consenti una volta sul tablet:
+
+1. Sul tablet: **Impostazioni HA Panel › Avanzate › Spegni davvero il display** → conferma la finestra di Android (autorizzazione *Blocca lo schermo*, senza adb né root).
+2. **Ottimizzazione batteria** nello stesso punto → *Senza restrizioni*, così la connessione a Home Assistant resta attiva a display spento.
+
+Risveglio: tasto di accensione, Home Assistant (luce *Schermo*, notifiche, automazioni) e il sensore di prossimità se presente. Senza PIN/sequenza la schermata di blocco viene saltata. Il rilevamento del movimento con la fotocamera si sospende a display spento (Android non consente la fotocamera).
+
 ## Casi tipici
 
 | Se … | allora … |

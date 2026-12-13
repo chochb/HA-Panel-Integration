@@ -17,6 +17,16 @@ Le panneau passe tout seul de **Tableau de bord** à **Écran de veille** à **�
 > [!TIP]
 > Sous **Système › Historique** vous voyez ce qui a allumé ou éteint l’écran, et pourquoi.
 
+
+## Tablettes Android : éteindre vraiment l’écran
+
+Depuis l’app 3.2.1b4. Les écrans Shelly et le NSPanel Pro éteignent l’écran eux-mêmes. Sur les autres tablettes Android, HA Panel ne fait qu’assombrir, jusqu’à ce que vous l’autorisiez une fois sur la tablette :
+
+1. Sur la tablette : **Réglages HA Panel › Avancé › Éteindre vraiment l’écran** → confirmer la boîte de dialogue Android (autorisation *Verrouiller l’écran*, sans adb ni root).
+2. **Optimisation de la batterie** au même endroit → *Sans restriction*, pour garder la connexion à Home Assistant écran éteint.
+
+Réveil : bouton marche/arrêt, Home Assistant (lumière *Écran*, notifications, automatisations) et le capteur de proximité s’il existe. Sans code/schéma, l’écran de verrouillage est sauté. La détection de mouvement par caméra est en pause écran éteint (Android n’autorise pas la caméra).
+
 ## Cas typiques
 
 | Si … | alors … |

@@ -17,6 +17,16 @@ Het display gaat vanzelf van **Dashboard** naar **Schermbeveiliging** naar **Uit
 > [!TIP]
 > Onder **Systeem › Geschiedenis** zie je wat het scherm aan- of uitzette en waarom.
 
+
+## Android-tablets: scherm echt uit
+
+Vanaf app 3.2.1b4. Shelly-displays en de NSPanel Pro schakelen het scherm zelf uit. Op andere Android-tablets verduistert HA Panel alleen, tot je het één keer op de tablet toestaat:
+
+1. Op de tablet: **HA Panel-instellingen › Geavanceerd › Scherm echt uitschakelen** → Android-dialoog bevestigen (machtiging *Scherm vergrendelen*, zonder adb of root).
+2. **Batterijoptimalisatie** op dezelfde plek → *Onbeperkt*, zodat de verbinding met Home Assistant blijft als het scherm uit is.
+
+Wekken: aan/uit-knop, Home Assistant (lamp *Scherm*, meldingen, automatiseringen) en de nabijheidssensor als die er is. Zonder pincode/patroon wordt het vergrendelscherm overgeslagen. Bewegingsdetectie via de camera pauzeert als het scherm uit is (Android staat de camera dan niet toe).
+
 ## Typische situaties
 
 | Als … | dan … |

@@ -17,6 +17,16 @@ The display goes from **Dashboard** to **Screensaver** to **Off** by itself, and
 > [!TIP]
 > Under **System › History** you can see what turned the screen on or off and why.
 
+
+## Android tablets: turn the display off
+
+Since app 3.2.1b4. Shelly displays and the NSPanel Pro switch the display off by themselves. On other Android tablets HA Panel only darkens the screen, until you allow it once on the tablet:
+
+1. On the tablet: **HA Panel settings › Advanced › Turn the display off** → confirm Android's dialog (permission *Lock the screen*, no adb or root).
+2. **Battery optimisation** in the same place → *Unrestricted*, so the connection to Home Assistant stays while the display is off.
+
+Wake-up: power button, Home Assistant (*Screen* light, notifications, automations) and the proximity sensor if the tablet has one. Without PIN/pattern the lock screen is skipped. Camera motion detection pauses while the display is off (Android doesn't allow the camera then).
+
 ## Typical setups
 
 | If … | then … |

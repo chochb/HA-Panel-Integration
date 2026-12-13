@@ -17,6 +17,16 @@ La pantalla pasa sola de **Panel** a **Salvapantallas** a **Apagada**, y se desp
 > [!TIP]
 > En **Sistema › Historial** ves qué encendió o apagó la pantalla y por qué.
 
+
+## Tabletas Android: apagar la pantalla de verdad
+
+Desde la app 3.2.1b4. Las pantallas Shelly y el NSPanel Pro apagan la pantalla por sí mismas. En otras tabletas Android, HA Panel solo la oscurece hasta que lo permitas una vez en la tableta:
+
+1. En la tableta: **Ajustes de HA Panel › Avanzado › Apagar la pantalla de verdad** → confirmar el diálogo de Android (permiso *Bloquear la pantalla*, sin adb ni root).
+2. **Optimización de batería** en el mismo sitio → *Sin restricciones*, para que la conexión con Home Assistant siga con la pantalla apagada.
+
+Despertar: botón de encendido, Home Assistant (luz *Pantalla*, notificaciones, automatizaciones) y el sensor de proximidad si lo hay. Sin PIN/patrón se omite el bloqueo. La detección de movimiento por cámara se pausa con la pantalla apagada (Android no permite la cámara).
+
 ## Casos típicos
 
 | Si … | entonces … |

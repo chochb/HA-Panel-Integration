@@ -17,6 +17,16 @@ Ekran sam przechodzi z **Panelu** do **Wygaszacza** i do stanu **Wyłączony**, 
 > [!TIP]
 > W **System › Historia** widać, co włączyło lub wyłączyło ekran i dlaczego.
 
+
+## Tablety z Androidem: naprawdę wyłączony ekran
+
+Od aplikacji 3.2.1b4. Wyświetlacze Shelly i NSPanel Pro same wyłączają ekran. Na innych tabletach z Androidem HA Panel tylko go przyciemnia, dopóki raz na to nie zezwolisz na tablecie:
+
+1. Na tablecie: **Ustawienia HA Panel › Zaawansowane › Naprawdę wyłączaj ekran** → potwierdź okno Androida (uprawnienie *Blokowanie ekranu*, bez adb i roota).
+2. **Optymalizacja baterii** w tym samym miejscu → *Bez ograniczeń*, aby połączenie z Home Assistant trwało przy wyłączonym ekranie.
+
+Wybudzanie: przycisk zasilania, Home Assistant (światło *Ekran*, powiadomienia, automatyzacje) i czujnik zbliżeniowy, jeśli jest. Bez PIN-u/wzoru blokada jest pomijana. Wykrywanie ruchu kamerą jest wstrzymane przy wyłączonym ekranie (Android nie pozwala wtedy na kamerę).
+
 ## Typowe sytuacje
 
 | Jeśli … | to … |

@@ -17,6 +17,16 @@ Das Display geht von selbst von **Dashboard** zu **Schoner** zu **Aus** und wach
 > [!TIP]
 > Unter **System › Verlauf** siehst du, was den Bildschirm ein- oder ausgeschaltet hat und warum.
 
+
+## Android-Tablets: Display wirklich aus
+
+Ab App 3.2.1b4. Shelly-Displays und das NSPanel Pro schalten das Display selbst ab. Auf anderen Android-Tablets dunkelt HA Panel nur ab, bis du es einmal am Tablet erlaubst:
+
+1. Am Tablet: **HA-Panel-Einstellungen › Erweitert › Display wirklich ausschalten** → Android-Dialog bestätigen (Berechtigung *Bildschirm sperren*, ohne adb oder Root).
+2. **Akku-Optimierung** an gleicher Stelle → *Uneingeschränkt*, damit die Verbindung zu Home Assistant bei Display aus bleibt.
+
+Wecken: Ein/Aus-Taste, Home Assistant (Licht *Bildschirm*, Mitteilungen, Automationen) und der Näherungssensor, falls vorhanden. Ohne PIN/Muster entfällt die Sperre. Die Kamera-Bewegungserkennung pausiert bei Display aus (Android erlaubt die Kamera dann nicht).
+
 ## Typische Fälle
 
 | Wenn … | dann … |
