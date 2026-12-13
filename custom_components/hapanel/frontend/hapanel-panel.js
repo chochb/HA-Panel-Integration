@@ -1584,7 +1584,7 @@ class HaPanelPanel extends HTMLElement {
     const now = this._box(this._t("Jetzt"), this._t("Steuerung des Displays. Alles Einstellbare liegt in den Bereichen oben."), [
       this._r(d, "screen"),
       // ab 3.0.1rc2: Modus schnell umschalten (Bearbeiten unter System › Modi)
-      ...this._modeNowRows(d),
+      ...this._modeBuild(() => this._modeNowRows(d)),
       d.saver?.enabled ? this._setRow(d, "saver", this._t("Schoner jetzt"), this._t("An: Schoner sofort zeigen. Von HA (Automation) eingeschaltet wird er gehalten: kein automatisches Ausschalten, nach einer Berührung kehrt er nach „Zeit bis Schoner“ zurück. Aus: Dashboard. Als Entität: Schalter „Bildschirmschoner“ (Symbol rechts).")) : null,
       this._r(d, "restart_app"), this._r(d, "reboot"), this._r(d, "android_settings"),
       this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
