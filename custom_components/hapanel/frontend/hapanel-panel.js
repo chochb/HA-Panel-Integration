@@ -1,4 +1,7 @@
-import { LANGUAGES, hasCatalog, loadCatalog, resolveLanguage, setVersion, translate } from './hapanel-i18n.js';
+// ab 3.0.3b2 (Int#39): Übersetzungsmodul mit der Version des Panels laden (?v=…). Ein statischer Import ohne Version
+// blieb im Browser-Cache – nach dem Update fehlte Slowakisch in der Sprachwahl, obwohl das Panel neu war.
+const { LANGUAGES, hasCatalog, loadCatalog, resolveLanguage, setVersion, translate } =
+  await import(`./hapanel-i18n.js${new URL(import.meta.url).search}`);
 
 try { setVersion(new URL(import.meta.url).searchParams.get("v")); } catch (e) { /* ohne Version */ }
 
