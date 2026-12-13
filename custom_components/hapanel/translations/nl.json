@@ -225,6 +225,9 @@
       "touch_sound": {
         "name": "Aanraakgeluid"
       },
+      "animations": {
+        "name": "Animaties"
+      },
       "home_on_wake": {
         "name": "Startweergave"
       },

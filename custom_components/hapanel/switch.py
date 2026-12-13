@@ -126,6 +126,8 @@ SCREEN_SWITCHES = (
     ("home_on_wake", "home_on_wake", "mdi:home-import-outline"),
     # ab 2.4.7b9 (App ab 2.54b10): Tippton statt Haptik (Displays ohne Vibrationsmotor)
     ("touch_sound", "touch_sound", "mdi:volume-high"),
+    # ab 3.0.2b5 (Int#40, App ab 3.2): card_mod-Animationen und animierte Bilder (aus = still, im Schoner immer still)
+    ("animations", "animations", "mdi:animation-play-outline"),
 )
 
 

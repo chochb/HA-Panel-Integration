@@ -303,6 +303,9 @@
       "touch_sound": {
         "name": "Tippton"
       },
+      "animations": {
+        "name": "Animationen"
+      },
       "home_on_wake": {
         "name": "Startseite"
       },

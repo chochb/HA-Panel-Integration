@@ -1031,5 +1031,7 @@
   "Weitere Einstellungen des Modus": "More settings of this mode",
   "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Mode settings that have no row of their own elsewhere",
   "Infos": "Info",
-  "Versionen und Diagnose (Maus darüber oder antippen)": "Versions and diagnostics (hover or tap)"
+  "Versionen und Diagnose (Maus darüber oder antippen)": "Versions and diagnostics (hover or tap)",
+  "Animationen": "Animations",
+  "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Moving card_mod effects (e.g. pulse, blink, glow) and animated GIF images. Always still in the screensaver and with the screen off."
 }

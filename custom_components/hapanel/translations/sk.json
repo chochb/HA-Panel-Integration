@@ -303,6 +303,9 @@
       "touch_sound": {
         "name": "Zvuk dotyku"
       },
+      "animations": {
+        "name": "Animácie"
+      },
       "home_on_wake": {
         "name": "Domovské zobrazenie"
       },
