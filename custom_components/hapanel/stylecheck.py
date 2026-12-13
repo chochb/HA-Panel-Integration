@@ -39,6 +39,40 @@ def _props(body: str, out: set[str]) -> None:
                 out.add("--*" if p.startswith("--") else p)
 
 
+def _strip_at_blocks(c: str) -> str:
+    """``@keyframes``/``@media`` & Co. samt verschachtelter Blöcke entfernen (ab 3.0.3, Int#40).
+
+    Keyframe-Schritte (``0%``, ``50%``) sind keine Selektoren; welche Eigenschaften darin animiert werden, entscheidet
+    die App (nicht lesbare werden still übergangen), deshalb meldet die Prüfung sie nicht.
+    """
+    out: list[str] = []
+    i = 0
+    while i < len(c):
+        at = c.find("@", i)
+        if at < 0:
+            out.append(c[i:])
+            break
+        brace = c.find("{", at)
+        semi = c.find(";", at)
+        if brace < 0 or (0 <= semi < brace):  # @import …; o. ä.
+            end = semi + 1 if semi >= 0 else len(c)
+            out.append(c[i:at])
+            i = end
+            continue
+        out.append(c[i:at])
+        lvl, k = 0, brace
+        while k < len(c):
+            if c[k] == "{":
+                lvl += 1
+            elif c[k] == "}":
+                lvl -= 1
+                if lvl == 0:
+                    break
+            k += 1
+        i = k + 1
+    return "".join(out)
+
+
 def analyze(css: str) -> dict[str, set[str]]:
     """CSS-Text → Selektoren, Eigenschaften, Vorlagen (jinja, js-einfach, js-komplex)."""
     found: dict[str, set[str]] = {"sel": set(), "prop": set(), "tpl": set(), "pattern": set()}
@@ -50,6 +84,7 @@ def analyze(css: str) -> dict[str, set[str]]:
     c = re.sub(r"\{%.*?%\}", "", c, flags=re.S)
     c = re.sub(r"\{\{.*?\}\}", "X", c, flags=re.S)
     c = re.sub(r"\$\{[^{}]*\}", "X", c)
+    c = _strip_at_blocks(c)
     if POPUP_TOP.search(c) and "translate" in c:
         found["pattern"].add("popup-top")
     if "{" not in c:  # card_mod ohne Selektor: Deklarationen gelten für ha-card

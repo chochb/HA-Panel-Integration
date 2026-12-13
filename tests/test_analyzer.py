@@ -462,8 +462,8 @@ def test_findings_markdown_positions():
 STYLE = json.loads((Path(__file__).parents[2] / "hapanel" / "app" / "src" / "main" / "assets" / "style-standard.json").read_text(encoding="utf-8")) \
     if (Path(__file__).parents[2] / "hapanel" / "app" / "src" / "main" / "assets" / "style-standard.json").exists() else {
     "properties": ["--*", "background", "background-color", "color", "border", "border-radius", "opacity", "box-shadow",
-                   "font-size", "font-weight", "backdrop-filter", "content"],
-    "selectors": {"card_mod": {"ha-card": "", ":host": "", "ha-state-icon": "", "ha-card::before": ""},
+                   "font-size", "font-weight", "backdrop-filter", "content", "animation", "animation-name"],
+    "selectors": {"card_mod": {"ha-card": "", ":host": "", "ha-state-icon": "", "ha-card::before": "", "mushroom-shape-icon": ""},
                   "bubble": {".bubble-button-card-container": "", ".bubble-name": "", ".bubble-icon": "", ".bubble-pop-up": "",
                              ".bubble-sub-button-N": ""}},
     "templates": {"jinja": "", "js-einfach": ""},
@@ -494,6 +494,22 @@ def test_style_standard_card_mod():
     assert any("verschachtelten" in m for m in _style_findings(nested))
     # ohne Stil-Standard (ältere App): weiter der allgemeine Text der Fähigkeiten
     assert any("Hintergrundfarbe" in m for m in _style_findings(out, with_style=False))
+
+
+stylecheck = analyzer.stylecheck
+
+
+def test_style_standard_keyframes():
+    """Int#40: @keyframes-Schritte sind keine Selektoren, ihre Eigenschaften (transform …) werden nicht gemeldet."""
+    css = ("{% if is_state('switch.x', 'on') %}@keyframes hp-lade { 0% { opacity: 1; transform: scale(1); } "
+           "50% { opacity: 0.55; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }\n"
+           "mushroom-shape-icon { animation: hp-lade 3s ease-in-out infinite; }{% endif %}")
+    card = {"type": "custom:mushroom-template-card", "primary": "x", "card_mod": {"style": css}}
+    found = stylecheck.analyze(css)
+    assert found["sel"] == {"mushroom-shape-icon"} and found["prop"] == {"animation"}, found
+    assert stylecheck.outside(STYLE, "card_mod", card["card_mod"]) == {"prop": [], "sel": [], "tpl": [], "nested": []}
+    # @media wird ebenso übersprungen, Regeln daneben bleiben
+    assert stylecheck.analyze("@media (max-width: 600px) { ha-card { padding: 0 } } ha-card { color: red }")["prop"] == {"color"}
 
 
 def test_style_standard_bubble_js():
