@@ -103,7 +103,7 @@ const G_BASE = [["tap", "Tippen"], ["long", "Lang drücken"], ["left", "Wischen 
 const G_ACTIONS = [["ha", "Nur Ereignis an HA (Automation)"], ["entity", "Entität öffnen"], ["toggle", "Entität umschalten"], ["script", "Skript ausführen"],
   ["view", "Ansicht öffnen"], ["dashboard", "Dashboard öffnen"],
   ["saver", "App: Bildschirmschoner"], ["screen", "App: Bildschirm an/aus"], ["screen_off", "App: Bildschirm aus"], ["mode", "App: Modus wählen"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"],
-  ["reconnect", "App: Neu verbinden"], ["restart", "App: Neu starten"]];
+  ["reconnect", "App: Neu verbinden"], ["restart", "App: Neu starten"], ["reboot", "Display: Neu starten"]];
 // ab 1.3.0: Hardware-Tasten (Druckarten wie Ereignis „Taste“) und umschaltbare Bereiche für „Entität umschalten“
 const K_PRESS = [["short", "Kurz"], ["double", "Doppelt"], ["triple", "Dreifach"], ["long", "Lang"]];
 const TOGGLE_DOMAINS = ["light", "switch", "fan", "input_boolean", "cover", "media_player", "automation", "siren", "humidifier", "lock", "climate", "valve", "group"];

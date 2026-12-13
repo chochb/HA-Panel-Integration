@@ -1312,6 +1312,36 @@ async def test_restart_buttons(hass: HomeAssistant, monkeypatch) -> None:
         assert err.key == "adb_unreachable"
 
 
+
+async def test_device_reboot_ws(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.0.2b6: the display asks for its own reboot; only a connected display, via adb."""
+    from unittest.mock import AsyncMock, patch
+
+    from custom_components.hapanel.devices import DeviceError, DeviceHub as Hub
+
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/reboot", "device_id": "rb"})
+    assert (await device.receive_json())["error"]["code"] == "not_found"
+    await device.send_json({"id": 2, "type": "hapanel/device/subscribe", "device_id": "rb", "app_version": "3.2", "hardware": {"provides": ["start"]}})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    with patch.object(Hub, "async_reboot", AsyncMock()) as reboot:
+        await device.send_json({"id": 3, "type": "hapanel/device/reboot", "device_id": "rb"})
+        for _ in range(20):
+            msg = await device.receive_json()
+            if msg.get("id") == 3:
+                break
+        assert msg["success"] and msg["result"] == {"rebooting": True}
+        reboot.assert_awaited_once_with("rb")
+    with patch.object(Hub, "async_reboot", AsyncMock(side_effect=DeviceError("adb_unreachable", "adb off"))):
+        await device.send_json({"id": 4, "type": "hapanel/device/reboot", "device_id": "rb"})
+        for _ in range(20):
+            msg = await device.receive_json()
+            if msg.get("id") == 4:
+                break
+        assert msg["error"]["code"] == "adb_unreachable"
+
 async def test_standalone_cleanup(hass: HomeAssistant) -> None:
     """Ab 0.38.0 stand-alone: alte ShellyElevate-Meldungen weg, Anbieter nur HA Panel oder keiner."""
     from homeassistant.helpers import issue_registry as ir

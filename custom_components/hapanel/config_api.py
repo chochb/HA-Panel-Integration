@@ -33,7 +33,7 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_voice_preview, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
-                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban, ws_modes_get, ws_modes_save, ws_modes_delete,
+                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
                     ws_modes_override, ws_modes_activate):
         websocket_api.async_register_command(hass, handler)
     if getattr(hass, "http", None) is not None:
@@ -842,6 +842,24 @@ async def ws_device_photo_ban(hass: HomeAssistant, connection: websocket_api.Act
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
     connection.send_result(msg["id"], {"banned": await pixabay.async_ban(hass, msg["url"])})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/reboot", vol.Required("device_id"): str})
+@websocket_api.async_response
+async def ws_device_reboot(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.0.2b6: the display asks for its own reboot (settings, gesture, key); Android only allows it via adb."""
+    if _own_display(hass, connection, msg["device_id"]) is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    try:
+        await get_hub(hass).async_reboot(msg["device_id"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], err.key, str(err))
+        return
+    except Exception as err:  # noqa: BLE001 – adb errors are shown on the display
+        connection.send_error(msg["id"], websocket_api.ERR_UNKNOWN_ERROR, str(err) or type(err).__name__)
+        return
+    connection.send_result(msg["id"], {"rebooting": True})
 
 
 # --- Modi (ab 3.1.0, modes.py) ------------------------------------------------------------------------------------
