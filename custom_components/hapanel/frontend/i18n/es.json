@@ -1009,5 +1009,22 @@
   "Rot": "Rojo",
   "Türkis": "Turquesa",
   "Pink": "Rosa",
-  "Weiß": "Blanco"
+  "Weiß": "Blanco",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Un modo cambia varios ajustes a la vez, p. ej. No molestar: notificaciones silenciadas, sin sonido táctil. Volver a Estándar lo restablece todo. Editar modos: la píldora «Ajustes para» arriba. Como entidad: selección «Modo».",
+  "＋ Neuer Modus": "＋ Nuevo modo",
+  "Einstellungen für": "Ajustes para",
+  "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Elige un modo para ver y cambiar sus ajustes. Esto no activa el modo; para cambiar: Resumen › Ahora o en la pantalla.",
+  "Modus „{0}“": "Modo «{0}»",
+  " · an diesem Display aktiv": " · activo en esta pantalla",
+  "Änderungen gelten nur, solange dieser Modus aktiv ist. ● = weicht von Standard ab, ↺ = wieder wie Standard. Bereiche ohne modusfähige Einstellungen bleiben leer.": "Los cambios solo se aplican mientras este modo está activo. ● = difiere de Estándar, ↺ = volver a Estándar. Las áreas sin ajustes de modo quedan vacías.",
+  "Fertig": "Listo",
+  "Abweichungen": "Diferencias",
+  "Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.": "Todos los ajustes que este modo pone distinto de Estándar. Cámbialos en Pantalla y Funciones mientras este modo esté elegido arriba.",
+  "Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus.": "Ninguno aún. Elige Pantalla o Funciones arriba y cambia allí los valores para este modo.",
+  "Hier gibt es keine Einstellungen je Modus. Modusfähig sind Bildschirm, Schoner, Aussehen, Dashboard und Anwesenheit (Bereich Bildschirm) sowie Mitteilungen, Ton und Sprache (Bereich Funktionen).": "Aquí no hay ajustes por modo. Los ajustes de modo son pantalla, salvapantallas, apariencia, panel y presencia (área Pantalla) y notificaciones, sonido y voz (área Funciones).",
+  "Standard: {0}": "Estándar: {0}",
+  "vom Modus für alle Displays · Standard: {0}": "del modo para todas las pantallas · Estándar: {0}",
+  "wie Standard": "como Estándar",
+  "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht. Modi gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Un modo es un conjunto de ajustes, p. ej. Dormir: oscuro, silencioso, sin asistente de voz. Solo guarda lo que difiere de Estándar. Los modos valen para todas las pantallas; se cambia por pantalla: Resumen › Ahora, en la pantalla, con la selección «Modo» o la acción hapanel.set_mode.",
+  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Color de la píldora aquí y del anillo alrededor del símbolo del modo en el salvapantallas"
 }

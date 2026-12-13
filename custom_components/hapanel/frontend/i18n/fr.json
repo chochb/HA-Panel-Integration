@@ -1009,5 +1009,22 @@
   "Rot": "Rouge",
   "Türkis": "Turquoise",
   "Pink": "Rose",
-  "Weiß": "Blanc"
+  "Weiß": "Blanc",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Un mode modifie plusieurs réglages à la fois, p. ex. Ne pas déranger : notifications muettes, pas de son de toucher. Revenir à Standard rétablit tout. Modifier les modes : la pastille « Réglages pour » en haut. Comme entité : sélection « Mode ».",
+  "＋ Neuer Modus": "＋ Nouveau mode",
+  "Einstellungen für": "Réglages pour",
+  "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Choisissez un mode pour voir et modifier ses réglages. Cela n’active pas le mode ; pour changer : Vue d’ensemble › Maintenant ou sur l’écran.",
+  "Modus „{0}“": "Mode « {0} »",
+  " · an diesem Display aktiv": " · actif sur cet écran",
+  "Änderungen gelten nur, solange dieser Modus aktiv ist. ● = weicht von Standard ab, ↺ = wieder wie Standard. Bereiche ohne modusfähige Einstellungen bleiben leer.": "Les modifications ne s’appliquent que lorsque ce mode est actif. ● = diffère de Standard, ↺ = revenir à Standard. Les zones sans réglages de mode restent vides.",
+  "Fertig": "Terminé",
+  "Abweichungen": "Écarts",
+  "Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.": "Tous les réglages que ce mode définit autrement que Standard. Modifiez-les sous Écran et Fonctions tant que ce mode est choisi en haut.",
+  "Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus.": "Aucun pour l’instant. Choisissez Écran ou Fonctions en haut et modifiez-y les valeurs pour ce mode.",
+  "Hier gibt es keine Einstellungen je Modus. Modusfähig sind Bildschirm, Schoner, Aussehen, Dashboard und Anwesenheit (Bereich Bildschirm) sowie Mitteilungen, Ton und Sprache (Bereich Funktionen).": "Pas de réglages par mode ici. Réglages de mode : écran, économiseur, apparence, tableau de bord et présence (zone Écran) ainsi que notifications, son et voix (zone Fonctions).",
+  "Standard: {0}": "Standard : {0}",
+  "vom Modus für alle Displays · Standard: {0}": "du mode pour tous les écrans · Standard : {0}",
+  "wie Standard": "comme Standard",
+  "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht. Modi gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Un mode est un ensemble de réglages, p. ex. Dormir : sombre, silencieux, sans assistant vocal. Il ne stocke que ce qui diffère de Standard. Les modes valent pour tous les écrans ; on change par écran : Vue d’ensemble › Maintenant, sur l’écran, via la sélection « Mode » ou l’action hapanel.set_mode.",
+  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Couleur de la pastille ici et de l’anneau autour du symbole du mode dans l’économiseur"
 }

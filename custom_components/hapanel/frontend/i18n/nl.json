@@ -1009,5 +1009,22 @@
   "Rot": "Rood",
   "Türkis": "Turquoise",
   "Pink": "Roze",
-  "Weiß": "Wit"
+  "Weiß": "Wit",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Een modus wijzigt meerdere instellingen tegelijk, bijv. Niet storen: meldingen stil, geen aanraakgeluid. Terug naar Standaard herstelt alles. Modi bewerken: de pil „Instellingen voor” bovenaan. Als entiteit: selectie „Modus”.",
+  "＋ Neuer Modus": "＋ Nieuwe modus",
+  "Einstellungen für": "Instellingen voor",
+  "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Kies een modus om zijn instellingen te zien en te wijzigen. Dit zet de modus niet aan; omschakelen: Overzicht › Nu of op het display.",
+  "Modus „{0}“": "Modus „{0}”",
+  " · an diesem Display aktiv": " · actief op dit display",
+  "Änderungen gelten nur, solange dieser Modus aktiv ist. ● = weicht von Standard ab, ↺ = wieder wie Standard. Bereiche ohne modusfähige Einstellungen bleiben leer.": "Wijzigingen gelden alleen zolang deze modus actief is. ● = wijkt af van Standaard, ↺ = weer zoals Standaard. Gebieden zonder modusinstellingen blijven leeg.",
+  "Fertig": "Klaar",
+  "Abweichungen": "Afwijkingen",
+  "Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.": "Alle instellingen die deze modus anders zet dan Standaard. Wijzigen onder Scherm en Functies zolang deze modus bovenaan gekozen is.",
+  "Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus.": "Nog geen. Kies bovenaan Scherm of Functies en wijzig daar waarden voor deze modus.",
+  "Hier gibt es keine Einstellungen je Modus. Modusfähig sind Bildschirm, Schoner, Aussehen, Dashboard und Anwesenheit (Bereich Bildschirm) sowie Mitteilungen, Ton und Sprache (Bereich Funktionen).": "Hier zijn geen instellingen per modus. Modusinstellingen zijn scherm, schermbeveiliging, uiterlijk, dashboard en aanwezigheid (gebied Scherm) plus meldingen, geluid en spraak (gebied Functies).",
+  "Standard: {0}": "Standaard: {0}",
+  "vom Modus für alle Displays · Standard: {0}": "van de modus voor alle displays · Standaard: {0}",
+  "wie Standard": "zoals Standaard",
+  "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht. Modi gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Een modus is een set instellingen, bijv. Slapen: donker, stil, geen spraakassistent. Hij bewaart alleen wat afwijkt van Standaard. Modi gelden voor alle displays; omschakelen gaat per display: Overzicht › Nu, op het display, via de selectie „Modus” of de actie hapanel.set_mode.",
+  "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Kleur van de pil hier en van de ring rond het modussymbool in de schermbeveiliging"
 }
