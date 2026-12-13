@@ -476,11 +476,10 @@ const css = `
   .modebtn { font: inherit; font-size: 15px; width: 32px; height: 32px; padding: 0; margin-left: 8px; border-radius: 50%; flex: none; cursor: pointer;
              border: 1px solid var(--divider-color); background: none; color: var(--secondary-text-color); }
   .modebtn.on { color: var(--primary-color); border-color: var(--primary-color); }
-  .badge.modepill { gap: 4px; padding-right: 4px; }
-  .badge.modepill select { font: inherit; font-size: 13px; border: none; background: none; color: inherit; padding: 0 2px; cursor: pointer; max-width: 160px; }
-  .badge.modepill.on { color: #fff; background: var(--mc, var(--primary-color)); border-color: var(--mc, var(--primary-color)); }
-  .badge.modepill.on .k { color: rgba(255,255,255,.85); }
-  .badge.modepill.on select option { color: var(--primary-text-color); background: var(--card-background-color, #fff); }
+  .badge.modepill { position: relative; cursor: pointer; font-size: 13px; color: var(--primary-color); border-color: var(--primary-color); --mdc-icon-size: 18px; }
+  .badge.modepill select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  .badge.modepill.on { color: var(--mc, var(--primary-color)); border-color: var(--mc, var(--primary-color)); border-width: 2px; }
+  .badge.modepill:focus-within { box-shadow: 0 0 0 2px var(--primary-color); }
   .modebanner { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px;
                 border: 1px solid var(--mc, var(--primary-color)); border-left-width: 6px; background: var(--ha-card-background, var(--card-background-color, #fff)); }
   .modebanner .mbt { flex: 1 1 260px; }
@@ -2047,9 +2046,12 @@ class HaPanelPanel extends HTMLElement {
       this._render();
     });
     sel.setAttribute("aria-label", this._t("Einstellungen für"));
-    return this._el("label", { class: `badge modepill${m ? " on" : ""}`, style: m?.color ? `--mc:${m.color}` : null,
+    // ab 3.0.2b4: Optik wie „Gerät öffnen“, nur Symbol + Name; die Auswahl liegt unsichtbar darüber
+    const icon = m ? (m.icon || "mdi:tune-variant") : "mdi:tune-variant";
+    const ico = customElements.get("ha-icon") ? Object.assign(document.createElement("ha-icon"), { icon }) : null;
+    return this._el("label", { class: `badge link modepill${m ? " on" : ""}`, style: m?.color ? `--mc:${m.color}` : null,
       title: this._t("Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.") },
-    this._el("span", { class: "k" }, this._t("Einstellungen für")), sel);
+    ico, this._el("span", {}, m ? m.name : md.standard), this._el("span", { class: "car" }, "▾"), sel);
   }
 
   _modeWs(d) { return (msg) => this._modesWS({ device_id: d.id, ...msg }); }
