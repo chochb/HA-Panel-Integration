@@ -242,10 +242,15 @@ const css = `
   .badge.bad { color: var(--error-color, #db4437); }
   button.badge.link { cursor: pointer; font: inherit; font-size: 13px; color: var(--primary-color); border-color: var(--primary-color); margin-left: auto; }
   .badge.bad[title] { cursor: pointer; }
+  /* ab 3.0.2b4: Leiste bleibt einzeilig; aufgefächerte Infos scrollen seitlich */
+  .badges:has(.infowrap) { flex-wrap: nowrap; min-width: 0; }
+  .badges:has(.infowrap) > * { flex: none; white-space: nowrap; }
+  .badges > .infowrap { flex: 0 1 auto; min-width: 0; }
   .infowrap { display: flex; align-items: center; gap: 8px; }
-  .infowrap .infos { display: flex; gap: 8px; max-width: 0; overflow: hidden; opacity: 0; transition: max-width .3s ease, opacity .2s ease; }
-  .infowrap.open .infos { max-width: 1200px; opacity: 1; flex-wrap: wrap; }
-  @media (hover: hover) { .infowrap:hover .infos { max-width: 1200px; opacity: 1; flex-wrap: wrap; } .infowrap:hover .infotog .car { transform: rotate(180deg); } }
+  .infowrap .infos { display: flex; flex-wrap: nowrap; gap: 8px; max-width: 0; min-width: 0; overflow: hidden; opacity: 0; transition: max-width .3s ease, opacity .2s ease; scrollbar-width: none; }
+  .infowrap .infos > * { flex: none; white-space: nowrap; }
+  .infowrap.open .infos { max-width: 1200px; opacity: 1; overflow-x: auto; }
+  @media (hover: hover) { .infowrap:hover .infos { max-width: 1200px; opacity: 1; overflow-x: auto; } .infowrap:hover .infotog .car { transform: rotate(180deg); } }
   button.badge.infotog { cursor: pointer; font: inherit; font-size: 13px; color: inherit; }
   .badge.infotog .car { transition: transform .2s ease; }
   .infowrap.open .infotog .car { transform: rotate(180deg); }
