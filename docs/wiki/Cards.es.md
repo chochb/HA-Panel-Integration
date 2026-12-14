@@ -13,6 +13,8 @@ HA Panel dibuja **196 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 > Los estilos `card_mod` funcionan en todas las tarjetas nativas (también plantillas Jinja y estilos de icono). Desde la app 3.2 también `@keyframes`/`animation` (opacidad, transform, brillo, color de borde e icono) – desactivable por pantalla en Panel y apariencia › Visualización › Animaciones, siempre quieto en el salvapantallas.
 >
 > **Card Style Studio** (editor visual para card_mod): fondo, degradado, borde, esquinas, color y tamaño del icono, color de acento, colores por umbral y estilo de encabezado se muestran de forma nativa desde la app 3.2.1b5. Aún no: filtros (escala de grises, brillo, desenfoque) ni color/tipo de letra.
+>
+> **UIX** (sucesor de card-mod): `uix:` funciona como `card_mod:` (`uix:` prevalece si ambos están definidos), los estilos de tema `uix-card`, `uix-badge` y `uix-root` como sus equivalentes `card-mod-*` – desde la app 3.3.1 / integración 3.1.0.
 
 ## Casos típicos
 

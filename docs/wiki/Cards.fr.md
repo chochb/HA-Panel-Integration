@@ -13,6 +13,8 @@ HA Panel dessine **196 types de cartes** en natif : cartes Home Assistant, carte
 > Les styles `card_mod` fonctionnent sur toutes les cartes natives (y compris modèles Jinja et styles d’icône). Depuis l’app 3.2 aussi `@keyframes`/`animation` (opacité, transform, lueur, couleur de bordure et d’icône) – désactivable par écran sous Tableau de bord et apparence › Affichage › Animations, toujours immobile dans l’économiseur.
 >
 > **Card Style Studio** (éditeur visuel pour card_mod) : fond, dégradé, bordure, coins, couleur et taille d'icône, couleur d'accent, couleurs de seuil et style de titre s'affichent nativement dès l'app 3.2.1b5. Pas encore : filtres (niveaux de gris, luminosité, flou) et couleur/police du texte.
+>
+> **UIX** (successeur de card-mod) : `uix:` fonctionne comme `card_mod:` (`uix:` l’emporte si les deux sont définis), les styles de thème `uix-card`, `uix-badge` et `uix-root` comme leurs équivalents `card-mod-*` – dès l’app 3.3.1 / intégration 3.1.0.
 
 ## Cas typiques
 
