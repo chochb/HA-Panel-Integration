@@ -1057,5 +1057,9 @@
   "Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist.": "Tant que quelqu’un est présent, le tableau de bord reste affiché. L’économiseur ne démarre que lorsqu’il n’y a plus personne.",
   "Trotzdem ändern": "Modifier quand même",
   "Wirklich ändern?": "Vraiment modifier ?",
-  "die normalen Einstellungen aller Bereiche": "les réglages normaux de toutes les sections"
+  "die normalen Einstellungen aller Bereiche": "les réglages normaux de toutes les sections",
+  "Verbindung": "Connexion",
+  "Display wählen": "Choisir l’écran",
+  "Nach oben": "Monter",
+  "Nach unten": "Descendre"
 }

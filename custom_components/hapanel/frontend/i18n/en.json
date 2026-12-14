@@ -1057,5 +1057,9 @@
   "Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist.": "While someone is present, the dashboard stays on. The screensaver only starts once nobody is there.",
   "Trotzdem ändern": "Change anyway",
   "Wirklich ändern?": "Really change?",
-  "die normalen Einstellungen aller Bereiche": "the normal settings of all sections"
+  "die normalen Einstellungen aller Bereiche": "the normal settings of all sections",
+  "Verbindung": "Connection",
+  "Display wählen": "Choose display",
+  "Nach oben": "Move up",
+  "Nach unten": "Move down"
 }

@@ -3,6 +3,18 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.0b3
+
+Beta. Settings page, look and layout as in the design draft; settings, entities and storage are unchanged.
+
+### Improvements
+
+- One header bar: the display is chosen from a pill with a connection dot (tap for the list, arrows change the order) instead of a row of tabs; the search field sits in the header on wide screens.
+- One centred column with a page title; section headings are small and coloured, rows are separated by lines.
+- Small groups (e.g. Timing, Wake-up, Brightness) are shown directly as their own cards on the page; only large groups remain subpages.
+- The status chips above every section are gone: connection, versions, diagnostics and findings are a status card in the Overview, together with the link to the device page. The mode pill sits next to the page title.
+
+
 ## 3.1.0b2
 
 Beta. Settings page, second step; settings, entities and storage are unchanged.

@@ -175,14 +175,14 @@ const css = `
   .tab.on { opacity: 1; border-bottom-color: var(--app-header-selection-bar-color, var(--app-header-text-color, #fff)); }
   .tab.drag { opacity: 1; background: rgba(255, 255, 255, .15); cursor: grabbing; }
   .tab .off { font-weight: 400; opacity: .8; margin-left: 4px; }
-  .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
-  .col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 12px 16px 96px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
+  .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   @media (max-width: 870px) { .wrap { grid-template-columns: minmax(0, 1fr); } .tabs { margin-left: 8px; } }
   /* ab 3.1.0: Liste + Detail. Breit: Bereichsliste links, Bereich rechts. Schmal (HP-147): eine Ebene je Bildschirm. */
   .shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; max-width: 1700px; margin: 0 auto; }
   .side { position: sticky; top: var(--header-height, 56px); max-height: calc(100vh - var(--header-height, 56px)); overflow-y: auto; padding: 8px; box-sizing: border-box; }
   .main { min-width: 0; }
-  .main.one .wrap { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin: 0; }
+  .main.one .wrap { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin: 0 auto; }
   .navg { font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--secondary-text-color); padding: 14px 12px 6px; }
   .navi { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; border: 0; border-radius: var(--ha-card-border-radius, 12px);
           background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; box-sizing: border-box; }
@@ -197,7 +197,9 @@ const css = `
   .navi .nb { flex: none; font-size: 12px; font-weight: 500; padding: 1px 8px; border-radius: 10px; color: var(--primary-text-color);
               background: color-mix(in srgb, var(--warning-color, #ffa600) 30%, transparent); }
   .navi .car { display: none; flex: none; color: var(--secondary-text-color); font-size: 20px; }
-  .pagehead { display: none; align-items: center; gap: 4px; padding: 4px 8px 0; font-size: 20px; }
+  .pagehead { display: flex; align-items: center; gap: 8px; min-height: 48px; max-width: 760px; margin: 0 auto; box-sizing: border-box; padding: 16px 16px 0; font-size: 22px; }
+  .pagehead .back { display: none; margin-left: -12px; }
+  .pagehead.deep .back { display: block; }
   .pagehead .back { background: none; border: 0; color: inherit; width: 48px; height: 48px; border-radius: 50%; font-size: 22px; cursor: pointer; }
   .devsel { display: none; min-width: 0; margin-left: 8px; }
   .devsel select { max-width: 100%; color: var(--primary-text-color); }
@@ -211,7 +213,6 @@ const css = `
   .sublist .navi { border-radius: 8px; }
   .sublist .navi .car { display: block; }
   .sublist .navi:disabled { cursor: default; color: inherit; } .sublist .navi:disabled:hover { background: none; }
-  .pagehead.deep { display: flex; }
   .crumb { display: inline-flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
   .crumb button { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--secondary-text-color); cursor: pointer; }
   .crumb button:hover, .crumb button:focus-visible { color: var(--primary-color); outline: none; }
@@ -233,16 +234,37 @@ const css = `
     .side .navi.on { background: var(--ha-card-background, var(--card-background-color, #fff)); } .navi.on .gn { color: inherit; }
     .side .navi.first { border-top-left-radius: 12px; border-top-right-radius: 12px; } .side .navi.last { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
     .navi .car { display: block; }
-    .pagehead { display: flex; }
-    .main.one .wrap { max-width: none; }
-    .toolbar .tabs, .toolbar .title { display: none; } .devsel { display: block; }
+    .pagehead { padding: 4px 12px 0; } .pagehead .back { display: block; }
+    .main.one .wrap { max-width: none; padding: 8px 12px 96px; }
+    .toolbar .title, .toolbar .hsearch { display: none; } .toolbar .devpill { margin-left: 4px; }
+    .toolbar .help { margin-left: auto; }
     .row { min-height: 56px; }
   }
   ha-card, .card { display: block; }
   .card { background: var(--ha-card-background, var(--card-background-color, #fff)); border-radius: var(--ha-card-border-radius, 12px);
           box-shadow: var(--ha-card-box-shadow, none); border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color, #e0e0e0)); }
-  .card-header { font-size: var(--ha-card-header-font-size, 24px); color: var(--ha-card-header-color, var(--primary-text-color));
-                 letter-spacing: -0.012em; line-height: 48px; padding: 12px 16px 0; }
+  /* ab 3.1.0b3: Abschnittsüberschrift klein und in Akzentfarbe, Zeilen mit Trennlinie (wie im Entwurf) */
+  .card-header { font-size: 13px; font-weight: 500; color: var(--primary-color); letter-spacing: .02em; line-height: 20px; min-height: 20px; padding: 14px 16px 2px; }
+  .card-content > .row:not(.sub) + .row:not(.sub), .card-content > .row.sub + .row:not(.sub) { border-top: 1px solid var(--divider-color); }
+  .card-content > .row { padding: 2px 0; }
+  .stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; margin: 4px -16px 0; background: var(--divider-color); border-top: 1px solid var(--divider-color); border-bottom: 1px solid var(--divider-color); }
+  .stat .cell { background: var(--ha-card-background, var(--card-background-color, #fff)); padding: 10px 16px; border: 0; text-align: left; font: inherit; color: inherit; min-width: 0; }
+  .stat button.cell { cursor: pointer; } .stat button.cell:hover, .stat button.cell:focus-visible { background: color-mix(in srgb, var(--primary-color) 8%, var(--ha-card-background, var(--card-background-color, #fff))); outline: none; }
+  .stat small { display: block; font-size: 12px; color: var(--secondary-text-color); } .stat strong { font-weight: 500; font-size: 15px; overflow-wrap: anywhere; }
+  .stat .cell.bad strong { color: var(--error-color, #db4437); }
+  .devpill { display: flex; align-items: center; gap: 8px; min-width: 0; height: 36px; margin-left: 16px; padding: 0 10px 0 12px; border: 0; border-radius: 18px; font: inherit; font-size: 14px; font-weight: 500;
+             color: inherit; background: color-mix(in srgb, currentColor 14%, transparent); cursor: pointer; }
+  .devpill:hover, .devpill:focus-visible { background: color-mix(in srgb, currentColor 22%, transparent); outline: none; }
+  .devpill .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--success-color, #43a047); } .dot.off { background: var(--error-color, #db4437); }
+  .toolbar .hsearch { flex: 0 1 320px; min-width: 0; margin-left: auto; } .toolbar .hsearch .searchbox { padding: 0; } .toolbar .hsearch input.search { height: 40px; }
+  .picklist { display: flex; flex-direction: column; gap: 2px; }
+  .pick { display: flex; align-items: center; gap: 4px; border-radius: 10px; } .pick.on { background: color-mix(in srgb, var(--primary-color) 14%, transparent); }
+  .pick .pmain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 10px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .pick .pmain:hover, .pick .pmain:focus-visible { background: color-mix(in srgb, var(--primary-color) 8%, transparent); outline: none; }
+  .pick .gt { display: flex; flex-direction: column; min-width: 0; } .pick .gn { font-weight: 500; } .pick .gs { font-size: 12px; color: var(--secondary-text-color); }
+  .pick .pmove { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: none; color: var(--secondary-text-color); font-size: 18px; cursor: pointer; }
+  .pick .pmove:disabled { opacity: .3; cursor: default; }
   .card-sub { color: var(--secondary-text-color); font-size: 14px; padding: 0 16px; margin-top: -8px; }
   .card-content { padding: 8px 16px 16px; }
   h3 { margin: 16px 0 4px; font-size: 16px; font-weight: 500; }
@@ -535,7 +557,7 @@ const css = `
   .toast .tm { color: var(--success-color, #43a047); font-weight: 700; } .toast.err .tm { color: var(--error-color, #db4437); }
   .toast .tt { flex: 1; } .toast .x { border: 0; background: none; color: inherit; opacity: .7; cursor: pointer; font-size: 14px; padding: 4px 8px; }
   .guide { background: none; border-left: 2px solid var(--info-color, var(--primary-color)); border-radius: 0; padding: 2px 0 2px 12px; }
-  @media (max-width: 600px) { :host { --ctl: 168px; } .row > label { flex-basis: 120px; } }
+  @media (max-width: 600px) { :host { --ctl: 168px; } .row > label { flex-basis: 96px; } }
   /* ab 0.52.0: Info-Symbol, Schloss, Tooltip */
   .lt { display: inline-flex; align-items: center; gap: 4px; }
   .ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; flex: none;
@@ -1209,14 +1231,8 @@ class HaPanelPanel extends HTMLElement {
       onclick: () => this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true })) }, "☰") : null;
     const ds = this._data?.displays || [];
     r.append(this._el("div", { class: "header" }, this._el("div", { class: "toolbar" }, menu, this._el("div", { class: "title" }, "HA Panel"),
-      this._el("div", { class: "tabs" }, ds.map((d) => this._el("div", {
-        class: `tab${d.id === this._sel ? " on" : ""}`, title: this._t("{0} – ziehen zum Umsortieren", d.name), "data-id": d.id,
-        onpointerdown: (ev) => this._dragStart(ev),
-        onclick: () => { if (this._dragged) return; this._sel = d.id; this._resetDraft(); this._msg = ""; this._render(); },
-      }, this._dname(d), d.online ? null : this._el("span", { class: "off" }, this._t("· getrennt"))))),
-      ds.length ? this._el("div", { class: "devsel" }, this._select(this._sel, ds.map((x) => [x.id, `${this._dname(x)}${x.online ? "" : ` ${this._t("· getrennt")}`}`]),
-        (v) => { this._sel = v; this._resetDraft(); this._msg = ""; this._render(); })) : null,
-      ds.length ? this._el("div", { class: "spacer" }) : this._el("label", { class: "language" }, this._el("span", {}, this._t("Sprache")), this._languageControl()),
+      ds.length ? this._devPill(ds) : null,
+      ds.length ? this._el("div", { class: "hsearch" }) : this._el("label", { class: "language" }, this._el("span", {}, this._t("Sprache")), this._languageControl()),
       this._wikiBtn())));
     const ui = this._uiOpt();
     const w = this._el("div", { class: `wrap${ui.help ? "" : " nohelp"}${ui.ents ? " ents" : ""}` });
@@ -1248,15 +1264,20 @@ class HaPanelPanel extends HTMLElement {
     const cap = this._subp ? this._subCap : null;
     this._subCap = null;
     if (this._subp && !cap) this._subp = null;  // Gruppe gibt es (auf diesem Gerät) nicht → Bereich zeigen
-    const lc = cap ? [this._card(cap.g.title, null, ...cap.rows)] : left.filter(Boolean), rc = cap ? [] : right.filter(Boolean);
-    w.append(this._statusBar(d), ...(ml ? [this._modeBanner(d, ml)] : []), this._el("div", { class: "col" }, ...lc), ...(rc.length ? [this._el("div", { class: "col" }, ...rc)] : []));
+    // ab 3.1.0b3: eine Spalte wie im Entwurf; kleine Gruppen stehen als eigene Karten auf der Seite, große bleiben Unterseiten
+    const lc = cap ? [this._card(cap.g.title, null, ...cap.rows)] : this._hoist([...left, ...right].filter(Boolean));
+    w.append(...(ml ? [this._modeBanner(d, ml)] : []), this._el("div", { class: "col" }, ...lc));
     const aname = this._labels.AREAS.find(([k]) => k === area)?.[1] || "";
-    const main = this._el("div", { class: `main${rc.length ? "" : " one"}` }, this._el("div", { class: `pagehead${cap ? " deep" : ""}` },
+    const main = this._el("div", { class: "main one" }, this._el("div", { class: `pagehead${cap ? " deep" : ""}` },
       this._el("button", { class: "back", type: "button", title: this._t("Zurück"), "aria-label": this._t("Zurück"),
         onclick: () => { if (this._subp) { this._closeSub(); return; } this._view = "nav"; this._modal = null; this._hideTip(); this._render(); } }, "←"),
       cap ? this._el("span", { class: "crumb" }, this._el("button", { type: "button", onclick: () => this._closeSub() }, aname), this._el("span", { class: "sep" }, "›"), this._el("span", {}, cap.g.title))
-        : this._el("span", {}, aname)), w);
+        : this._el("span", { class: "ptitle" }, aname), this._el("span", { style: "flex:1" }), this._modePill(d)), w);
     r.append(this._el("div", { class: `shell v-${this._view === "page" ? "page" : "nav"}` }, this._nav(d, areas, area), main));
+    // Suche: breit in der Kopfzeile, schmal über der Bereichsliste
+    if (!this._mq) { this._mq = matchMedia("(max-width: 870px)"); this._mq.addEventListener("change", () => this._render()); }
+    const slot = r.querySelector(".hsearch"), sb = r.querySelector(".side .searchbox");
+    if (slot && sb && !this._mq.matches) slot.append(sb);
     if (this._hit) {
       const hit = this._hit; this._hit = null;
       queueMicrotask(() => {
@@ -1281,40 +1302,61 @@ class HaPanelPanel extends HTMLElement {
     }[area];
   }
 
-  // Statuspillen über jedem Bereich (wieder ab 0.60.0b5), am Ende Knopf zur Geräteseite in HA
-  _statusBar(d) {
-    let box = this._el("div", { class: "badges" });
-    box.append(this._el("div", { class: `badge${d.online ? "" : " bad"}` }, this._el("span", { class: "k" }, d.name || this._t("Display")), d.online ? this._t("verbunden") : this._t("getrennt")));
-    // ab 3.0.2b4: Infos (Versionen, Diagnose, Befunde) eingeklappt; Maus darüber oder Antippen fächert sie auf
-    const info = this._el("div", { class: "infos" });
-    const wrap = this._el("div", { class: `infowrap${this._infoOpen ? " open" : ""}` });
-    const outer = box;
-    box = info;
-    if (d.app_version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "App"), d.app_version));
-    if (this._data?.version) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, "Integration"), this._data.version));
+  // ab 3.1.0b3: Status als Karte in der Übersicht (vorher Pillen über jedem Bereich): Verbindung, Versionen, Diagnose, Befunde, Geräteseite
+  _statCard(d) {
+    const cell = (k, v, o = {}) => this._el(o.onclick ? "button" : "div", { class: `cell${o.bad ? " bad" : ""}`, type: o.onclick ? "button" : null, title: o.title || null, onclick: o.onclick || null },
+      this._el("small", {}, k), this._el("strong", {}, v));
+    const box = this._el("div", { class: "stat" });
+    box.append(cell(this._t("Verbindung"), d.online ? this._t("verbunden") : this._t("getrennt"), { bad: !d.online }));
+    if (d.app_version) box.append(cell("App", d.app_version));
+    if (this._data?.version) box.append(cell("Integration", this._data.version));
     for (const [k, l] of this._labels.DIAGNOSE.slice(1)) {
       const st = this._st(d, k);
-      if (st && !["unavailable", "unknown"].includes(st.state)) box.append(this._el("div", { class: "badge" }, this._el("span", { class: "k" }, l), this._fmt(st)));
+      if (st && !["unavailable", "unknown"].includes(st.state)) box.append(cell(l, this._fmt(st)));
     }
     const pr = d.settings?.problems;
     // ab 2.2.3b3: automatische Dashboards erzeugen keine Reparatur – Befunde nicht rot, Liste unter System › Diagnose
     const prAuto = !!pr?.attributes?.auto;
-    if (pr?.available && pr.value != null) box.append(this._el("div", { class: `badge${Number(pr.value) && !prAuto ? " bad" : ""}`,
+    if (pr?.available && pr.value != null) box.append(cell(this._t("Befunde"), String(pr.value), { bad: !!Number(pr.value) && !prAuto,
       title: prAuto ? this._t("Automatisches Dashboard: Karten, die HA Panel nur teilweise zeichnet. Keine Reparatur, Liste unter System › Diagnose") : this._t("Details: System › Diagnose"),
-      onclick: () => this._go("system") }, this._el("span", { class: "k" }, this._t("Befunde")), String(pr.value)));
-    box = outer;
-    const bad = !!info.querySelector(".badge.bad");
-    wrap.append(this._el("button", { class: `badge infotog${bad ? " bad" : ""}`, type: "button", "aria-expanded": this._infoOpen ? "true" : "false",
-      title: this._t("Versionen und Diagnose (Maus darüber oder antippen)"),
-      onclick: () => { this._infoOpen = !this._infoOpen; wrap.classList.toggle("open", this._infoOpen); } },
-    this._el("span", { class: "k" }, this._t("Infos")), bad ? this._el("span", { class: "dot" }) : null, this._el("span", { class: "car" }, "›")), info);
-    if (info.childElementCount) box.append(wrap);
-    const mp = this._modePill(d);
-    if (mp) box.append(mp);
-    if (d.ha_device) box.append(this._el("button", { class: "badge link", title: this._t("Geräteseite in Home Assistant öffnen"),
-      onclick: () => { history.pushState(null, "", `/config/devices/device/${d.ha_device}`); window.dispatchEvent(new CustomEvent("location-changed")); } },
-    d.app === "stargate" && d.is_shelly !== false ? this._t("Shelly-Gerät öffnen") : this._t("Gerät öffnen"), this._el("span", { class: "car" }, "›")));
-    return box;
+      onclick: () => this._goTo("system") }));
+    const card = this._card(d.name || this._t("Display"), null, box);
+    if (d.ha_device) card.content.append(this._row(d.app === "stargate" && d.is_shelly !== false ? this._t("Shelly-Gerät öffnen") : this._t("Gerät öffnen"), null,
+      this._el("button", { class: "t", type: "button", title: this._t("Geräteseite in Home Assistant öffnen"),
+        onclick: () => { history.pushState(null, "", `/config/devices/device/${d.ha_device}`); window.dispatchEvent(new CustomEvent("location-changed")); } }, this._t("Öffnen"))));
+    return card;
+  }
+
+  // Display-Auswahl in der Kopfzeile (ab 3.1.0b3, vorher Reiter): Pille mit Verbindungspunkt, Antippen öffnet die Liste
+  _devPill(ds) {
+    const d = ds.find((x) => x.id === this._sel) || ds[0];
+    return this._el("button", { class: "devpill", type: "button", title: this._t("Display wählen"), "aria-label": this._t("Display wählen"), onclick: () => this._devPicker() },
+      this._el("span", { class: `dot${d.online ? "" : " off"}` }), this._el("span", { class: "n" }, this._dname(d)), this._el("span", { class: "car" }, "▾"));
+  }
+
+  _devPicker() {
+    const pick = (id) => { this._modal = null; this._sel = id; this._resetDraft(); this._msg = ""; this._render(); };
+    const move = (i, by) => { const ids = this._data.displays.map((x) => x.id); const [x] = ids.splice(i, 1); ids.splice(i + by, 0, x); this._saveOrder(ids); };
+    this._openModal({ title: this._t("Display wählen"), body: () => { const ds = this._data?.displays || []; return [this._el("div", { class: "picklist" }, ds.map((x, i) => this._el("div", { class: `pick${x.id === this._sel ? " on" : ""}` },
+      this._el("button", { class: "pmain", type: "button", onclick: () => pick(x.id) }, this._el("span", { class: `dot${x.online ? "" : " off"}` }),
+        this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, this._dname(x)), this._el("span", { class: "gs" }, [x.name !== this._dname(x) ? x.name : null, x.online ? this._t("verbunden") : this._t("getrennt")].filter(Boolean).join(" · ")))),
+      ds.length > 1 ? this._el("button", { class: "pmove", type: "button", disabled: i === 0, title: this._t("Nach oben"), "aria-label": this._t("Nach oben"), onclick: () => move(i, -1) }, "↑") : null,
+      ds.length > 1 ? this._el("button", { class: "pmove", type: "button", disabled: i === ds.length - 1, title: this._t("Nach unten"), "aria-label": this._t("Nach unten"), onclick: () => move(i, 1) }, "↓") : null)))]; } });
+  }
+
+  // Gruppenkarten aus _tiles (.ginl) hinter ihre Karte stellen; eine Karte, die nur Gruppen enthielt, fällt weg (ihr Name steht im Seitenkopf)
+  _hoist(nodes) {
+    const out = [];
+    for (const c of nodes) {
+      const gs = c.querySelectorAll ? [...c.querySelectorAll(".ginl")] : [];
+      for (const g of gs) g.remove();
+      const sl = gs.length ? c.querySelector(".sublist") : null;
+      if (sl && !sl.childElementCount) sl.remove();
+      const empty = gs.length && c.content && c.contains(c.content) && !c.content.childElementCount && !c.querySelector(".card-header ha-switch, .card-header input.sw, .card-header .kmenu");
+      if (!empty) out.push(c);
+      for (const g of gs) { g.classList.remove("ginl"); out.push(g); }
+    }
+    return out;
   }
 
   // --- Entitäten des Displays (HP-091) ---
@@ -1780,9 +1822,11 @@ class HaPanelPanel extends HTMLElement {
     const gs = (groups || []).filter((g) => g && (typeof g.rows === "function" || (g.rows || []).filter(Boolean).length));
     if (!gs.length) return null;
     const rowsOf = (g) => (typeof g.rows === "function" ? g.rows() : g.rows).filter(Boolean);
+    // ab 3.1.0b3: kleine Gruppen stehen direkt als Karte auf der Seite (wie im Entwurf); große oder erst beim Öffnen gebaute bleiben Unterseiten
+    const inl = (g) => Array.isArray(g.rows) && g.rows.filter(Boolean).length <= 8;
     if (this._idx) {
       for (const g of gs) {
-        const sub = { key, id: g.id, title: g.title };
+        const sub = inl(g) ? null : { key, id: g.id, title: g.title };
         this._idx.out.push({ t: g.title, area: this._idx.area, sub, head: true });
         try { this._idxAdd(rowsOf(g), sub); } catch (e) { /* Gruppe ohne Suchtreffer */ }
       }
@@ -1792,6 +1836,7 @@ class HaPanelPanel extends HTMLElement {
       if (open) this._subCap = { g: open, rows: rowsOf(open) };
     }
     return this._el("div", { class: "sublist" }, gs.map((g) => {
+      if (inl(g) && !(this._subp && this._subp.key === key)) { const c = this._card(g.title, null, ...rowsOf(g)); c.classList.add("ginl"); return c; }
       const gi = this._el("span", { class: "gi" }); if (g.color) gi.style.setProperty("--gc", g.color);
       if (customElements.get("ha-icon")) { const i = document.createElement("ha-icon"); i.icon = g.icon || "mdi:tune-variant"; gi.append(i); } else gi.append("•");
       return this._el("button", { class: "navi", type: "button", onclick: () => this._openSub(key, g.id) }, gi,
@@ -1942,7 +1987,7 @@ class HaPanelPanel extends HTMLElement {
       this._r(d, "restart_app"), this._r(d, "reboot"), this._r(d, "android_settings"),
       this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
     // ab 3.1.0: Bereiche stehen in der Liste links; hier Hinweise zu gesperrten Einstellungen (HP-146)
-    return [[status, now], [this._hintsCard(d)]];
+    return [[this._statCard(d), this._hintsCard(d), now, status], []];
   }
 
   _areaScreen(d) {
