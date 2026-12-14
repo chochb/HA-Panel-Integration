@@ -3,6 +3,16 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.0.4
+
+Stable release, docs and help only. Pairs with app 3.3.
+
+### Improvements
+
+- Wiki: new page **HOMEii Music Flow** (what works natively, which extras are missing and cause a finding), Weather Forecast Card listed as native; the in-HA wiki copy is updated.
+- Help link in the panel opens the wiki home page; wiki page links work on GitHub without `.md` (published with `tools/publish_wiki.py`).
+- README and wiki home/installation: any Android device can be a wall panel, not only Shelly.
+
 ## 3.0.3
 
 Stable release of 3.0.3b1–3.0.3b4. Pairs with app 3.2.1.
