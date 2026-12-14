@@ -3,6 +3,18 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.0b5
+
+Beta. Pairs with app 3.3.1b1.
+
+### Improvements
+
+- **UIX** (successor of card-mod, #45): the dashboard check treats `uix:` like `card_mod:` when the app reads it (app 3.3.1b1 and later) instead of reporting an unknown option. Wiki › Cards describes UIX support.
+
+### Bugfixes
+
+- Settings page could stay black on some page loads (#44) – fixed since 3.1.0b1, listed here for completeness.
+
 ## 3.1.0b4
 
 Beta. Settings page polish; settings, entities and storage are unchanged.
