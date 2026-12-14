@@ -36,7 +36,10 @@ SUPERFLUOUS = "superfluous"
 PARTIAL = "partial"
 UNSUPPORTED = "unsupported"
 
-_STYLE_KEYS = ("card_mod", "styles")
+# ab 3.1.0b5 (Int#45): „uix“ = card_mod unter UIX (Nachfolger von card-mod), gleiche Prüfung – nur wenn die App es
+# liest (Stil-Standard „uix“, App ab 3.3.1), sonst bleibt „uix“ ein unbekannter Schlüssel
+_STYLE_KEYS = ("card_mod", "uix", "styles")
+_CARD_MOD_KEYS = ("card_mod", "uix")
 # 2.4.7b9: haptic/vibration options (haptics, haptic, hold_haptic, vibrate …) – displays have no vibration motor,
 # so these options are known and simply have no effect on any card (no finding)
 _HAPTIC_RE = re.compile(r"haptic|vibrat", re.IGNORECASE)
@@ -214,7 +217,7 @@ class Analyzer:
                 continue
             # ab App 3.0b1 (HP-126): card_mod an jeder nativen Karte (Stil-Standard „card_mod_all“)
             if key in keys or (self.style is not None and key in _STYLE_KEYS
-                               and (key in partial or (key == "card_mod" and self.style.get("card_mod_all")))):
+                               and (key in partial or ((key == "card_mod" or (key == "uix" and self.style.get("uix"))) and self.style.get("card_mod_all")))):
                 # mit Stil-Standard prüft _style die Stile selbst; der allgemeine „teilweise“-Text entfällt
                 good.append(key)
             elif key in partial:
@@ -433,7 +436,7 @@ class Analyzer:
             # button-card: styles als Objekt je Teil (card, name, custom_fields …) – Umfang regelt die Kartenspezifikation
             # („partial“), kein CSS-Text für den Stil-Standard (0.61.0b6)
             return
-        source = "card_mod" if key == "card_mod" else "bubble"
+        source = "card_mod" if key in _CARD_MOD_KEYS else "bubble"
         out = stylecheck.outside(self.style or {}, source, val)
         items = [*out["prop"], *out["sel"], *out["tpl"]]
         if items:

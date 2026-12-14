@@ -496,6 +496,28 @@ def test_style_standard_card_mod():
     assert any("Hintergrundfarbe" in m for m in _style_findings(out, with_style=False))
 
 
+
+def test_style_standard_uix():
+    """Int#45: „uix“ (UIX, Nachfolger von card-mod) wird wie card_mod geprüft, kein „unbekannter Schlüssel“ (App ab 3.3.1)."""
+    global STYLE
+    old_app = {k: v for k, v in STYLE.items() if k != "uix"}
+    saved, STYLE = STYLE, {**old_app, "card_mod_all": True}
+    try:
+        assert any("„uix“" in m for m in _style_findings({"type": "markdown", "content": "x", "uix": {"style": "ha-card { color: red }"}}))
+        STYLE = {**STYLE, "uix": True}
+        _test_uix_supported()
+    finally:
+        STYLE = saved
+
+
+def _test_uix_supported():
+    inside = {"type": "markdown", "content": "x", "uix": {"style": "ha-card { background: red; border-radius: 4px }"}}
+    msgs = _style_findings(inside)
+    assert not any("uix" in m or "Stil" in m for m in msgs), msgs
+    out = {"type": "markdown", "content": "x", "uix": {"style": "ha-card { padding: 4px }"}}
+    hit = [m for m in _style_findings(out) if "außerhalb des Stil-Standards" in m]
+    assert hit and "padding" in hit[0], hit
+
 stylecheck = analyzer.stylecheck
 
 
