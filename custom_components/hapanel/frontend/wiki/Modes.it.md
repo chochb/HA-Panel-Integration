@@ -9,7 +9,7 @@ Predefinite: **Do not disturb**, **Focus** e **Sleep** (nomi modificabili). Puoi
 ![Pillole di stato con la pillola della modalità](../images/wiki/modes-pills.png)
 
 1. Apri **HA Panel** nella barra laterale e scegli un display.
-2. Apri la sezione **Modalità** e tocca una modalità nell’elenco, oppure **＋ Nuova modalità**. La **pillola della modalità** nella barra di stato (icona e nome, all’inizio *Standard*) fa lo stesso da qualsiasi sezione.
+2. Apri la sezione **Modalità** e tocca una modalità nell’elenco, oppure **＋ Nuova modalità**. La **pillola della modalità** accanto al titolo della pagina (icona e nome, all’inizio *Standard*) fa lo stesso da qualsiasi sezione.
 3. Tutte le aree mostrano ora **le impostazioni di quella modalità**. Un banner in alto indica la modalità.
 4. Cambia un valore: vale **solo in questa modalità** (● segna una differenza, ↺ torna a Standard).
 5. **Fatto** nel banner (o scegliere *Standard*) esce dalla modalità.

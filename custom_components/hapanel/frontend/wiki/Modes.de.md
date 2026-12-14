@@ -9,7 +9,7 @@ Vorgaben: **Nicht stören**, **Fokus** und **Schlafen**. Du kannst sie ändern, 
 ![Statuspillen mit Modus-Pille](../images/wiki/modes-pills.png)
 
 1. **HA Panel** in der Seitenleiste öffnen, Display wählen.
-2. Den Bereich **Modi** öffnen und in der Liste einen Modus antippen oder **＋ Neuer Modus**. Die **Modus-Pille** in der Statusleiste (Symbol und Name, anfangs *Standard*) macht dasselbe aus jedem Bereich.
+2. Den Bereich **Modi** öffnen und in der Liste einen Modus antippen oder **＋ Neuer Modus**. Die **Modus-Pille** neben dem Seitentitel (Symbol und Name, anfangs *Standard*) macht dasselbe aus jedem Bereich.
 3. Alle Bereiche zeigen jetzt **die Einstellungen dieses Modus**. Ein Banner oben nennt den Modus.
 4. Wert ändern: Er gilt **nur in diesem Modus** (● markiert eine Abweichung, ↺ setzt auf Standard zurück).
 5. **Fertig** im Banner (oder *Standard* wählen) verlässt den Modus.

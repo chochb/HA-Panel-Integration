@@ -9,7 +9,7 @@ Préréglages : **Do not disturb**, **Focus** et **Sleep** (noms modifiables). V
 ![Pastilles d’état avec la pastille du mode](../images/wiki/modes-pills.png)
 
 1. Ouvrez **HA Panel** dans la barre latérale et choisissez un écran.
-2. Ouvrez la rubrique **Modes** et touchez un mode dans la liste, ou **＋ Nouveau mode**. La **pastille du mode** dans la barre d’état (icône et nom, d’abord *Standard*) fait la même chose depuis n’importe quelle rubrique.
+2. Ouvrez la rubrique **Modes** et touchez un mode dans la liste, ou **＋ Nouveau mode**. La **pastille du mode** à côté du titre de la page (icône et nom, d’abord *Standard*) fait la même chose depuis n’importe quelle rubrique.
 3. Toutes les zones affichent alors **les réglages de ce mode**. Un bandeau en haut indique le mode.
 4. Modifiez une valeur : elle ne vaut **que dans ce mode** (● marque un écart, ↺ revient à Standard).
 5. **Terminé** dans le bandeau (ou *Standard*) quitte le mode.
