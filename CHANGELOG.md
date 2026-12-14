@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.1b1
+
+Beta. Pairs with app 3.3.2b1.
+
+### Bug fixes
+
+- Settings page › Thermostat › weekly schedule: the ✕ that deletes a time block now sits at the end of the block's row instead of a full-width button on its own line.
+- Wiki › Cards: Bubble Card horizontal-buttons-stack (`width_desktop`, `rise_animation`, `hide_gradient`) and the clock-weather-card v2 options (`forecast_rows`, `hourly_forecast`, `hide_forecast_section`) are listed as supported (app 3.3.2b1).
+
 ## 3.1.0
 
 Stable release of 3.1.0b1–3.1.0b5. Pairs with app 3.3.1. Settings, entities and storage are unchanged.

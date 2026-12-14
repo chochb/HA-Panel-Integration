@@ -543,8 +543,8 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **2.53**. Kaarten met
 
 #### `custom:bubble-card/horizontal-buttons-stack`
 
-- **Options:** `card_type`, `styles`, `1_link`, `1_name`, `1_icon`, `1_entity`, `2_link`, `2_name`, `2_icon`, `2_entity`, `3_link`, `3_name`, `3_icon`, `3_entity`, `4_link`, `4_name`, `4_icon`, `4_entity`, `5_link`, `5_name`, `5_icon`, `5_entity`, `6_link`, `6_name`, `6_icon`, `6_entity`, `7_link`, `7_name`, `7_icon`, `7_entity`, `8_link`, `8_name`, `8_icon`, `8_entity`, `9_link`, `9_name`, `9_icon`, `9_entity`, `10_link`, `10_name`, `10_icon`, `10_entity`
-- **Ignored:** `auto_order`, `margin`, `width_desktop`, `is_sidebar_hidden`, `rise_animation`, `highlight_current_view`, `hide_gradient`, `1_pir_sensor`, `2_pir_sensor`, `3_pir_sensor`, `4_pir_sensor`, `5_pir_sensor`, `6_pir_sensor`, `7_pir_sensor`, `8_pir_sensor`, `9_pir_sensor`, `10_pir_sensor`
+- **Options:** `card_type`, `styles`, `1_link`, `1_name`, `1_icon`, `1_entity`, `2_link`, `2_name`, `2_icon`, `2_entity`, `3_link`, `3_name`, `3_icon`, `3_entity`, `4_link`, `4_name`, `4_icon`, `4_entity`, `5_link`, `5_name`, `5_icon`, `5_entity`, `6_link`, `6_name`, `6_icon`, `6_entity`, `7_link`, `7_name`, `7_icon`, `7_entity`, `8_link`, `8_name`, `8_icon`, `8_entity`, `9_link`, `9_name`, `9_icon`, `9_entity`, `10_link`, `10_name`, `10_icon`, `10_entity`, `width_desktop`, `rise_animation`, `hide_gradient`
+- **Ignored:** `auto_order`, `margin`, `is_sidebar_hidden`, `highlight_current_view`, `1_pir_sensor`, `2_pir_sensor`, `3_pir_sensor`, `4_pir_sensor`, `5_pir_sensor`, `6_pir_sensor`, `7_pir_sensor`, `8_pir_sensor`, `9_pir_sensor`, `10_pir_sensor`
 
 #### `custom:bubble-card/media-player`
 
@@ -592,7 +592,7 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **2.53**. Kaarten met
 #### `custom:clock-weather-card`
 
 - **Since:** app 1.55
-- **Options:** `entity`, `title`, `sun_entity`, `weather_icon_type`, `animated_icons`, `time_zone`, `locale`, `temperature_unit`, `round_temperatures`, `tap_action`, `additional_sensors`, `sections`, `weather_animation`
+- **Options:** `entity`, `title`, `sun_entity`, `weather_icon_type`, `animated_icons`, `time_zone`, `locale`, `temperature_unit`, `round_temperatures`, `tap_action`, `additional_sensors`, `sections`, `weather_animation`, `forecast_rows`, `hourly_forecast`, `hide_forecast_section`
 
 #### `custom:frigate-card`
 

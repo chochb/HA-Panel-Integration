@@ -3038,7 +3038,7 @@ class HaPanelPanel extends HTMLElement {
         "–",
         this._el("input", { type: "time", step: "900", value: blk[1] === "24:00" ? "23:59" : blk[1], onchange: (ev) => { blk[1] = ev.target.value === "23:59" ? "24:00" : ev.target.value; this._dirty = true; this._render(); } }),
         this._select(blk[2], this._labels.PRESETS, (v) => { blk[2] = v; this._dirty = true; this._render(); }),
-        this._el("button", { class: "t", title: this._t("Block löschen"), onclick: () => { blocks.splice(i, 1); this._dirty = true; this._render(); } }, "✕"))));
+        this._el("button", { class: "x", title: this._t("Block löschen"), "aria-label": this._t("Block löschen"), onclick: () => { blocks.splice(i, 1); this._dirty = true; this._render(); } }, "✕"))));
       list.append(this._el("div", { class: "row" },
         this._el("button", { class: "t", onclick: () => {
           const last = blocks[blocks.length - 1];
