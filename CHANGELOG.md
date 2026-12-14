@@ -3,79 +3,36 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
-## 3.1.0b5
+## 3.1.0
 
-Beta. Pairs with app 3.3.1b1.
+Stable release of 3.1.0b1–3.1.0b5. Pairs with app 3.3.1. Settings, entities and storage are unchanged.
+
+### New features
+
+- **Settings page restructured** as list + detail: sections on the left in the groups Display, Features and Device, each with a short status, the chosen section on the right. Twelve sections instead of five tabs: Dashboard and appearance, Screen, Screensaver, Live badges, Voice assistant, Gestures and buttons, Thermostat, Hardware, Presence, Battery automation, System, plus the Overview. Sections a device cannot use are not shown.
+- **One header bar**: the display is chosen from a pill with a connection dot (arrows change the order); the search field sits in the header on wide screens. One centred column with a page title; small groups are cards on the page, large groups are subpages with a path line (Section › Group). Links such as `/hapanel#screen/screen.wake` and the browser's back button work.
+- **Search** finds every setting of the display and shows its section and subpage; a hit opens the page and highlights the row.
+- **Section Modes**: active mode, all modes with their overrides and schedule, New mode. A row whose value the active mode overrides says so and leads to the mode.
+- **Conflict rules**: one rule table for settings that need or exclude each other. A locked row shows its reason and “Change” leads to the cause; the Overview lists active conflicts and notices (e.g. nothing wakes the display, screensaver does not start while presence keeps the dashboard on). Confirmation before changes with side effects (approach to Dashboard with screensaver gestures, switching off the last way to wake, deselecting hardware that something depends on).
+- **Mobile layout**: on narrow screens the section list comes first, then one section per screen with a back arrow.
+- **UIX** (successor of card-mod, #45): the dashboard check treats `uix:` like `card_mod:` when the app reads it (app 3.3.1 and later) instead of reporting an unknown option.
 
 ### Improvements
 
-- **UIX** (successor of card-mod, #45): the dashboard check treats `uix:` like `card_mod:` when the app reads it (app 3.3.1b1 and later) instead of reporting an unknown option. Wiki › Cards describes UIX support.
+- The page title carries the help link, card menu and main switch of a section (e.g. Screensaver, Voice assistant, Thermostat); a switched-off section shows a short note.
+- Status card in the Overview (connection, versions, diagnostics, findings, device page link) instead of status chips above every section; the mode pill sits next to the page title.
+- Gestures and Buttons are two cards on one page. Thermostat: “Standalone without HA” is in the first card, the temperature sensor is a normal row. Screensaver photos: “Try out” uses rows.
+- Controls line up: rows without an entity symbol keep its space when other rows in the card have one.
+
+### Optimisations
+
+- Wiki (7 languages) and the in-HA wiki copy use the new section names, paths and screenshots; Wiki › Cards describes UIX support.
 
 ### Bugfixes
 
-- Settings page could stay black on some page loads (#44) – fixed since 3.1.0b1, listed here for completeness.
-
-## 3.1.0b4
-
-Beta. Settings page polish; settings, entities and storage are unchanged.
-
-### Improvements
-
-- The page title now carries the help link, card menu and main switch of a section (e.g. Screensaver, Voice assistant, Thermostat) instead of a card repeating the title; a switched-off section shows a short note.
-- Gestures and Buttons are two cards on one page instead of two subpages.
-- Thermostat: “Standalone without HA” moved into the first card (Relay and sensor); the temperature sensor is a normal row with the picker in the control column. Screensaver photos: “Try out” uses rows instead of a button bar.
-- Controls line up: rows without an entity symbol keep its space when other rows in the card have one.
-- Conflicts: confirmation before deselecting the proximity sensor, the light sensor or buttons in Hardware while something depends on them; notices for approach, notification or presence set to screensaver while the screensaver is off, and for assigned buttons whose hardware is deselected.
-
-
-## 3.1.0b3
-
-Beta. Settings page, look and layout as in the design draft; settings, entities and storage are unchanged.
-
-### Improvements
-
-- One header bar: the display is chosen from a pill with a connection dot (tap for the list, arrows change the order) instead of a row of tabs; the search field sits in the header on wide screens.
-- One centred column with a page title; section headings are small and coloured, rows are separated by lines.
-- Small groups (e.g. Timing, Wake-up, Brightness) are shown directly as their own cards on the page; only large groups remain subpages.
-- The status chips above every section are gone: connection, versions, diagnostics and findings are a status card in the Overview, together with the link to the device page. The mode pill sits next to the page title.
-
-
-## 3.1.0b2
-
-Beta. Settings page, second step; settings, entities and storage are unchanged.
-
-### New features
-
-- Subpages instead of tiles: the groups inside a card (e.g. Timing, Wake-up, Appearance) are a list with a short status; tapping one opens it as its own page with a path line (Section › Group). The browser's back button and links such as `/hapanel#screen/screen.wake` work.
-- Search: the field above the section list finds every setting of the display and shows its section and subpage; tapping a hit opens the page and highlights the row.
-- Section Modes: the active mode, the list of all modes with their number of overrides and schedule, and New mode. Tapping a mode shows its name, schedule and overrides; the mode pill stays as a shortcut.
-- Confirmation before a change with side effects: setting approach to Dashboard while screensaver gestures are on, and switching off the last way to wake the display on the device.
-- More notices in the Overview: screensaver does not start while presence keeps the dashboard on; nothing wakes the display. A row whose value the active mode overrides says so and leads to the mode.
-
-### Bug fixes
-
-- Locks for approach and automatic brightness also show their reason and "Change" on displays where these are panel settings.
-
-## 3.1.0b1
-
-Beta. Settings page restructured; settings, entities and storage are unchanged.
-
-### New features
-
-- Settings page as list + detail: sections on the left in the groups Display, Features and Device, each with a short status, the chosen section on the right. Replaces the second tab row.
-- Twelve sections instead of five: Dashboard and appearance, Screen, Screensaver, Live badges, Voice assistant, Gestures and buttons, Thermostat, Hardware, Presence, Battery automation, System, plus the Overview. Sections a device cannot use (Thermostat without relay, Battery automation without battery) are not shown.
-- Mobile layout: on narrow screens the section list comes first, then one section per screen with a back arrow; the display is chosen from a dropdown.
-- Conflicting settings: one rule table for settings that need or exclude each other. A locked row shows its reason below the row, "Change" leads to the cause, and the Overview lists active conflicts under Notices. New rules: gestures in the screensaver are locked while approach wakes straight to the dashboard; live badges in the screensaver are locked while the screensaver is off.
-
-### Improvements
-
-- Wiki and in-HA wiki copy use the new section names.
-
-### Bug fixes
-
-- Settings page could stay empty when Home Assistant handed over its data before the page module had loaded.
-- A link to a section (#screen …) now opens that section on narrow screens too.
-- Status chips wrap on narrow screens instead of being cut off.
+- Settings page could stay black or empty on some page loads when Home Assistant handed over its data before the page module had loaded (#44).
+- Locks for approach and automatic brightness show their reason and “Change” also where these are panel settings.
+- A link to a section opens it on narrow screens too.
 
 ## 3.0.4
 
