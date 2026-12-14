@@ -85,7 +85,7 @@ Senza controllo automatico, la luminosità resta fissa. Regolala con la luce Sch
 
 ![Presenza](../images/wiki/help/presencescreen.it.svg)
 
-Aggiunge la presenza alla sequenza (Sistema › Presenza).
+Aggiunge la presenza alla sequenza (Presenza).
 
 In assenza: niente, salvaschermo o schermo spento. Finché c'è qualcuno: «Salvaschermo» = lo schermo non si spegne, «Dashboard» = né salvaschermo né spento. Tocco e automazioni continuano a funzionare.
 

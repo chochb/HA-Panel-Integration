@@ -81,7 +81,7 @@ right on the NSPanel Pro, battery and camera on tablets.
 <details>
 <summary>The HA Panel page in the sidebar</summary>
 
-One tab per display, then the sections *Overview*, *Screen*, *Thermostat*, *Features* and *System*. Rarely used
+Pick the display at the top. On the left is the list of sections in the groups *Display*, *Features* and *Device*, each with a short status; the chosen section is on the right. On a phone the list comes first, then the section with a back arrow. Locked settings show their reason and lead to the cause with *Change*; the *Overview* collects them under *Notices*. Rarely used
 settings open from tiles at the bottom of each card (e.g. *Appearance*, *Performance*). A section can be linked directly, e.g. `/hapanel#screen`.
 Status pills show connection, versions and load. *?* explains the page; the book icon opens this wiki; a card's
 info icon opens detailed help. The card menu *⋮* resets a card or copies its settings to other displays.

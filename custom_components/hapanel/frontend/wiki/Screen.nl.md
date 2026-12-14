@@ -85,7 +85,7 @@ Zonder automatische regeling blijft de helderheid vast. Pas deze aan via het Sch
 
 ![Aanwezigheid](../images/wiki/help/presencescreen.nl.svg)
 
-Vult het tijdsverloop aan met aanwezigheid (Systeem › Aanwezigheid).
+Vult het tijdsverloop aan met aanwezigheid (Aanwezigheid).
 
 Bij afwezigheid: niets, screensaver of scherm uit. Zolang er iemand is: „Screensaver” = het scherm gaat niet uit, „Dashboard” = geen screensaver en niet uit. Aanraken en automatiseringen blijven werken.
 

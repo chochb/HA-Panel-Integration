@@ -6,7 +6,7 @@ Tiene la batteria di un tablet tra **20 % e 80 %**, così non invecchia per la r
 
 ## Configurazione
 
-1. Apri **HA Panel** nella barra laterale, scegli il tablet, sezione **Funzionalità › Automazione batteria**, e attivala.
+1. Apri **HA Panel** nella barra laterale, scegli il tablet, sezione **Automazione batteria**, e attivala.
 2. Regola i limiti se vuoi (ricarica attiva a ≤ 20 %, spenta a ≥ 80 %).
 3. Scegli **Controlla la ricarica tramite**: *Automatico*, *Dispositivo* o *Presa*.
 4. Con *Presa*: scegli la presa a cui è collegato l’alimentatore.

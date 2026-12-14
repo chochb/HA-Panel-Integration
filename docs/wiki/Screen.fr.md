@@ -85,7 +85,7 @@ Sans réglage automatique, la luminosité reste fixe. Réglez-la avec la lumièr
 
 ![Présence](../images/wiki/help/presencescreen.fr.svg)
 
-Ajoute la présence au déroulement (Système › Présence).
+Ajoute la présence au déroulement (Présence).
 
 En absence : rien, économiseur ou écran éteint. Tant que quelqu'un est là : « Économiseur » = l'écran ne s'éteint pas, « Tableau de bord » = ni économiseur ni extinction. Le toucher et les automatisations restent actifs.
 

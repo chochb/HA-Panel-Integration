@@ -6,7 +6,7 @@ Keeps a tablet battery between **20 % and 80 %**, so it does not age from chargi
 
 ## Set it up
 
-1. Open **HA Panel** in the sidebar, pick the tablet, section **Features › Battery automation**, and switch it on.
+1. Open **HA Panel** in the sidebar, pick the tablet, section **Battery automation**, and switch it on.
 2. Adjust the limits if you like (charging on at ≤ 20 %, off at ≥ 80 %).
 3. Choose **Control charging via**: *Automatic*, *Device* or *Power plug*.
 4. With *Power plug*: pick the plug the power supply is plugged into.

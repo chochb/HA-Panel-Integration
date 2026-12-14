@@ -188,7 +188,7 @@ Am Display (Einstellungsseite › *Mitteilungen*):
 | Zeigen auf | allen Ansichten (Standard) / nur Startseite |
 | Position | Mitte (Standard) / links vom ersten Badge / rechts vom letzten Badge |
 
-Je Display in Home Assistant (Seitenleiste *HA Panel* › Display › *Funktionen* › **Live-Badges**):
+Je Display in Home Assistant (Seitenleiste *HA Panel* › Display › **Live-Badges**):
 
 | Einstellung | Optionen |
 |---|---|

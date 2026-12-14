@@ -188,7 +188,7 @@ Na wyświetlaczu (strona ustawień › *Powiadomienia*):
 | Pokaż w | wszystkich widokach (domyślnie) / tylko widoku startowym |
 | Pozycja | środek (domyślnie) / na lewo od pierwszej plakietki / na prawo od ostatniej |
 
-Dla każdego wyświetlacza w Home Assistant (pasek boczny *HA Panel* › wyświetlacz › *Funkcje* › **Plakietki na żywo**):
+Dla każdego wyświetlacza w Home Assistant (pasek boczny *HA Panel* › wyświetlacz › **Plakietki na żywo**):
 
 | Ustawienie | Opcje |
 |---|---|

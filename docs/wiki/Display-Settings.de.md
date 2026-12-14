@@ -26,7 +26,7 @@ Die meisten Einstellungen liegen in Home Assistant; das Display hat eine eigene 
 
 ## Ansicht und Entitäten
 
-Die Seite HA Panel stellt jedes Display einzeln ein: oben das Display wählen, darunter den Bereich (Übersicht, Bildschirm, Thermostat, Funktionen, System). Änderungen gelten sofort, nur das Thermostat wird gesammelt gespeichert. Welche Karten erscheinen, hängt vom Gerät ab.
+Die Seite HA Panel stellt jedes Display einzeln ein: oben das Display wählen, darunter den Bereich (Übersicht, Dashboard und Aussehen, Bildschirm, Bildschirmschoner, Live-Badges, Sprachassistent, Gesten und Tasten, Thermostat, Hardware, Anwesenheit, Akkuautomatik, System). Änderungen gelten sofort, nur das Thermostat wird gesammelt gespeichert. Welche Karten erscheinen, hängt vom Gerät ab.
 
 System › Ansicht gilt für diesen Browser: „Hilfen anzeigen“ blendet Info-Symbole, Hilfe-Chips und Hinweise ein oder aus. „Entitäts-Schalter“ zeigt an jeder Einstellung das Symbol „auch im Gerät“.
 

@@ -188,7 +188,7 @@ Settings on the display (settings page › *Notifications*):
 | Show on | all views (default) / start page only |
 | Position | centre (default) / left of the first badge / right of the last badge |
 
-Per display in Home Assistant (sidebar *HA Panel* › display › *Features* › **Live badges**):
+Per display in Home Assistant (sidebar *HA Panel* › display › **Live badges**):
 
 | Setting | Options |
 |---|---|

@@ -188,7 +188,7 @@ Sul display (pagina impostazioni › *Notifiche*):
 | Mostra in | tutte le viste (predefinito) / solo vista iniziale |
 | Posizione | centro (predefinito) / a sinistra del primo badge / a destra dell'ultimo |
 
-Per display in Home Assistant (barra laterale *HA Panel* › display › *Funzioni* › **Badge live**):
+Per display in Home Assistant (barra laterale *HA Panel* › display › **Badge live**):
 
 | Impostazione | Opzioni |
 |---|---|

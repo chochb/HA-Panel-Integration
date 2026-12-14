@@ -82,7 +82,7 @@ diritto di blocco sull’NSPanel Pro, batteria e fotocamera sui tablet.
 <details>
 <summary>La pagina HA Panel nella barra laterale</summary>
 
-Una scheda per display, poi le sezioni *Panoramica*, *Schermo*, *Termostato*, *Funzionalità* e *Sistema*. Le impostazioni
+Scegli il display in alto. A sinistra c’è l’elenco delle sezioni nei gruppi *Visualizzazione*, *Funzionalità* e *Dispositivo*, ognuna con uno stato breve; a destra la sezione scelta. Sul telefono compare prima l’elenco, poi la sezione con una freccia indietro. Le impostazioni bloccate mostrano il motivo e portano alla causa con *Modifica*; la *Panoramica* le raccoglie in *Avvisi*. Le impostazioni
 poco usate si aprono con riquadri in fondo a ogni card (es. *Aspetto*, *Prestazioni*). Una sezione si può collegare
 direttamente, es. `/hapanel#screen`. I chip di stato mostrano connessione, versioni e carico. *?* spiega la pagina;
 l’icona del libro apre questa wiki; l’icona info di una card apre l’aiuto dettagliato. Il menu *⋮* di una card la

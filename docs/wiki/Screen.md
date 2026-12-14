@@ -85,7 +85,7 @@ Without automatic control, brightness stays fixed. Adjust it using the Screen li
 
 ![Presence](../images/wiki/help/presencescreen.svg)
 
-Adds presence to the timing (System › Presence).
+Adds presence to the timing (Presence).
 
 When absent: nothing, screensaver or screen off. While someone is present: “Screensaver” = the screen does not turn off, “Dashboard” = neither screensaver nor off. Touch and automations keep working.
 

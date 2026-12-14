@@ -6,7 +6,7 @@ Un display può sapere se c’è qualcuno nella stanza e allora **mostrare attiv
 
 ## Configurazione
 
-1. Apri **HA Panel** nella barra laterale, scegli il display, sezione **Sistema › Presenza**, e attivala.
+1. Apri **HA Panel** nella barra laterale, scegli il display, sezione **Presenza**, e attivala.
 2. In **Sensori** scegli sensori di presenza o movimento, persone, dispositivi o un’intera area.
 3. Imposta **Assente dopo** (5 min predefiniti; i sensori di movimento spesso cadono per un attimo).
 4. Facoltativo: in **Schermo › Presenza** scegli cosa fa lo schermo quando qualcuno arriva o se ne va.
@@ -34,7 +34,7 @@ Qualcuno è presente appena scatta uno dei sensori scelti: sensore di movimento,
 
 Nessuno presente significa: tutti i sensori spenti per più di «Assente dopo». I sensori di movimento spesso si spengono brevemente, da qui l'attesa.
 
-Cosa succede allora si imposta in due punti: Funzioni › Badge live («solo con presenza») e Schermo › Con presenza.
+Cosa succede allora si imposta in due punti: Badge live («solo con presenza») e Schermo › Con presenza.
 
 <!-- /help:sensors -->
 
@@ -43,10 +43,10 @@ Cosa succede allora si imposta in due punti: Funzioni › Badge live («solo con
 
 | Dove (barra laterale *HA Panel* › display) | Impostazione | Significato |
 |---|---|---|
-| *Sistema* › **Presenza** | on/off | interruttore nell’intestazione della card |
+| **Presenza** | on/off | interruttore nell’intestazione della card |
 | | Sensori | il selettore di obiettivi di Home Assistant: entità (`binary_sensor` di presenza/movimento/occupazione, `person`, `device_tracker`, `input_boolean`, `switch`, `zone`), dispositivi, aree, piani o etichette. Dispositivi, aree, piani ed etichette contano con i loro sensori di presenza, occupazione e movimento (e le persone lì; tracker di rete e aiutanti di un’area non contano). **Escludi obiettivo** toglie sensori. C’è qualcuno se uno di essi è `on` / `home` / `occupied` / `detected` / maggiore di 0 |
 | | Assente dopo | per quanto non deve essere rilevato nessuno (5 min predefiniti) |
-| *Funzionalità* › **Badge live** | Attività live e badge solo con presenza | attivo (predefinito): senza presenza le attività continuano invisibili e compaiono appena c’è qualcuno |
+| **Badge live** | Attività live e badge solo con presenza | attivo (predefinito): senza presenza le attività continuano invisibili e compaiono appena c’è qualcuno |
 | *Schermo* › **Presenza** | In assenza | niente (predefinito) / salvaschermo / schermo spento (dopo *Assente dopo*) |
 | | Presenza | niente (predefinito) / salvaschermo / plancia: sveglia lo schermo e lo tiene lì finché c’è qualcuno |
 

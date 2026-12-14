@@ -6,7 +6,7 @@ Wyświetlacz może wiedzieć, czy ktoś jest w pokoju, i wtedy **pokazywać akty
 
 ## Konfiguracja
 
-1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **System › Obecność** i włącz ją.
+1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **Obecność** i włącz ją.
 2. W **Czujniki** wybierz czujniki obecności lub ruchu, osoby, urządzenia albo cały obszar.
 3. Ustaw **Nieobecność po** (domyślnie 5 min; czujniki ruchu często na chwilę spadają).
 4. Opcjonalnie: w **Ekran › Obecność** wybierz, co robi ekran, gdy ktoś przychodzi lub wychodzi.
@@ -34,7 +34,7 @@ Ktoś jest obecny, gdy tylko zadziała jeden z wybranych czujników: ruchu, obec
 
 Nikogo nie ma oznacza: wszystkie czujniki wyłączone dłużej niż „Nieobecność po”. Czujniki ruchu często krótko się wyłączają, stąd czas oczekiwania.
 
-Co się wtedy dzieje, ustawiasz w dwóch miejscach: Funkcje › Plakietki na żywo („tylko przy obecności”) i Ekran › Przy obecności.
+Co się wtedy dzieje, ustawiasz w dwóch miejscach: Plakietki na żywo („tylko przy obecności”) i Ekran › Przy obecności.
 
 <!-- /help:sensors -->
 
@@ -43,10 +43,10 @@ Co się wtedy dzieje, ustawiasz w dwóch miejscach: Funkcje › Plakietki na ży
 
 | Gdzie (pasek boczny *HA Panel* › wyświetlacz) | Ustawienie | Znaczenie |
 |---|---|---|
-| *System* › **Obecność** | tak/nie | przełącznik w nagłówku karty |
+| **Obecność** | tak/nie | przełącznik w nagłówku karty |
 | | Czujniki | selektor celów Home Assistant: encje (`binary_sensor` obecności/ruchu/zajętości, `person`, `device_tracker`, `input_boolean`, `switch`, `zone`), urządzenia, obszary, piętra lub etykiety. Urządzenia, obszary, piętra i etykiety liczą się przez swoje czujniki obecności, zajętości i ruchu (oraz osoby tam; trackery sieciowe i pomocniki obszaru się nie liczą). **Wyklucz cel** usuwa czujniki. Ktoś jest, gdy jeden ma `on` / `home` / `occupied` / `detected` / więcej niż 0 |
 | | Nieobecność po | jak długo bez wykrycia (domyślnie 5 min) |
-| *Funkcje* › **Plakietki na żywo** | Aktywności i plakietki tylko przy obecności | wł. (domyślnie): bez obecności aktywności trwają niewidocznie i pojawiają się, gdy ktoś jest |
+| **Plakietki na żywo** | Aktywności i plakietki tylko przy obecności | wł. (domyślnie): bez obecności aktywności trwają niewidocznie i pojawiają się, gdy ktoś jest |
 | *Ekran* › **Obecność** | Gdy nikogo nie ma | nic (domyślnie) / wygaszacz / ekran wyłączony (po *Nieobecność po*) |
 | | Obecność | nic (domyślnie) / wygaszacz / panel: budzi ekran i trzyma go tam, dopóki ktoś jest |
 

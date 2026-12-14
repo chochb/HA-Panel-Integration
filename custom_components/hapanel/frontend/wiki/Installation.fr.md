@@ -82,7 +82,7 @@ de verrouillage sur le NSPanel Pro, batterie et caméra sur les tablettes.
 <details>
 <summary>La page HA Panel dans la barre latérale</summary>
 
-Un onglet par panneau, puis les sections *Vue d’ensemble*, *Écran*, *Thermostat*, *Fonctions* et *Système*. Les réglages
+Choisissez le panneau en haut. À gauche se trouve la liste des rubriques dans les groupes *Affichage*, *Fonctions* et *Appareil*, chacune avec un état court ; à droite, la rubrique choisie. Sur téléphone, la liste apparaît d’abord, puis la rubrique avec une flèche de retour. Les réglages verrouillés affichent leur raison et mènent à la cause avec *Modifier* ; la *Vue d’ensemble* les rassemble sous *Remarques*. Les réglages
 rares s’ouvrent par des tuiles en bas de chaque carte (p. ex. *Apparence*, *Performance*). Une section peut être liée directement, p. ex. `/hapanel#screen`. Des
 pastilles d’état montrent la connexion, les versions et la charge. *?* explique la page ; l’icône de livre ouvre ce
 wiki ; l’icône d’info d’une carte ouvre l’aide détaillée. Le menu *⋮* d’une carte la réinitialise ou copie ses réglages

@@ -85,7 +85,7 @@ Ohne Automatik bleibt die Helligkeit fest; einstellen über das Licht „Bildsch
 
 ![Bei Anwesenheit](../images/wiki/help/presencescreen.de.svg)
 
-Ergänzt den Zeitablauf um die Anwesenheit (System › Anwesenheit).
+Ergänzt den Zeitablauf um die Anwesenheit (Anwesenheit).
 
 Bei Abwesenheit: nichts, Schoner oder Bildschirm aus. Solange jemand da ist: „Schoner“ = der Bildschirm geht nicht aus, „Dashboard“ = weder Schoner noch aus. Berührung und Automationen wirken weiter.
 

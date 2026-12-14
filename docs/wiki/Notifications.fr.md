@@ -188,7 +188,7 @@ Sur le panneau (page de réglages › *Notifications*) :
 | Afficher sur | toutes les vues (par défaut) / vue d’accueil seulement |
 | Position | centre (par défaut) / à gauche du premier badge / à droite du dernier |
 
-Par panneau dans Home Assistant (barre latérale *HA Panel* › panneau › *Fonctions* › **Badges en direct**) :
+Par panneau dans Home Assistant (barre latérale *HA Panel* › panneau › **Badges en direct**) :
 
 | Réglage | Options |
 |---|---|

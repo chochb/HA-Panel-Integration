@@ -3,6 +3,21 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.0b1
+
+Beta. Settings page restructured; settings, entities and storage are unchanged.
+
+### New features
+
+- Settings page as list + detail: sections on the left in the groups Display, Features and Device, each with a short status, the chosen section on the right. Replaces the second tab row.
+- Twelve sections instead of five: Dashboard and appearance, Screen, Screensaver, Live badges, Voice assistant, Gestures and buttons, Thermostat, Hardware, Presence, Battery automation, System, plus the Overview. Sections a device cannot use (Thermostat without relay, Battery automation without battery) are not shown.
+- Mobile layout: on narrow screens the section list comes first, then one section per screen with a back arrow; the display is chosen from a dropdown.
+- Conflicting settings: one rule table for settings that need or exclude each other. A locked row shows its reason below the row, "Change" leads to the cause, and the Overview lists active conflicts under Notices. New rules: gestures in the screensaver are locked while approach wakes straight to the dashboard; live badges in the screensaver are locked while the screensaver is off.
+
+### Improvements
+
+- Wiki and in-HA wiki copy use the new section names.
+
 ## 3.0.4
 
 Stable release, docs and help only. Pairs with app 3.3.

@@ -26,7 +26,7 @@ Większość ustawień jest w Home Assistant; wyświetlacz ma własną stronę u
 
 ## Widok i encje
 
-Strona HA Panel ustawia każdy wyświetlacz osobno: u góry wybierz wyświetlacz, poniżej sekcję (Przegląd, Ekran, Termostat, Funkcje, System). Zmiany działają od razu; tylko termostat zapisuje się w całości. Widoczne karty zależą od urządzenia.
+Strona HA Panel ustawia każdy wyświetlacz osobno: u góry wybierz wyświetlacz, poniżej sekcję (Przegląd, Dashboard i wygląd, Ekran, Wygaszacz ekranu, Plakietki na żywo, Asystent głosowy, Gesty i przyciski, Termostat, Sprzęt, Obecność, Automatyka baterii, System). Zmiany działają od razu; tylko termostat zapisuje się w całości. Widoczne karty zależą od urządzenia.
 
 System › Widok dotyczy tej przeglądarki: „Pokaż pomoc” pokazuje lub ukrywa ikony informacji, chipy pomocy i wskazówki. „Przełączniki encji” pokazuje przy każdym ustawieniu ikonę „także w urządzeniu”.
 

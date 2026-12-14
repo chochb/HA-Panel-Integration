@@ -82,7 +82,7 @@ prawo blokady na NSPanel Pro, bateria i kamera na tabletach.
 <details>
 <summary>Strona HA Panel na pasku bocznym</summary>
 
-Jedna karta na wyświetlacz, potem sekcje *Przegląd*, *Ekran*, *Termostat*, *Funkcje* i *System*. Rzadko używane
+Wybierz wyświetlacz u góry. Po lewej jest lista sekcji w grupach *Wyświetlanie*, *Funkcje* i *Urządzenie*, każda z krótkim stanem; po prawej wybrana sekcja. Na telefonie najpierw pojawia się lista, potem sekcja ze strzałką wstecz. Zablokowane ustawienia pokazują powód i prowadzą do przyczyny przez *Zmień*; *Przegląd* zbiera je w *Wskazówki*. Rzadko używane
 ustawienia otwierają się kafelkami na dole każdej karty (np. *Wygląd*, *Wydajność*). Do sekcji można linkować
 bezpośrednio, np. `/hapanel#screen`. Pigułki stanu pokazują połączenie, wersje i ładowanie. *?* objaśnia
 stronę; ikona książki otwiera tę wiki; ikona informacji karty otwiera szczegółową pomoc. Menu *⋮*

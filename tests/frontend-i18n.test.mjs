@@ -68,11 +68,11 @@ test('choice is persisted, isolated by user, and translated caches refresh', () 
   p._languageControl();
   changed('fr');
   assert.equal(storage.get('hapanel.language.alice'), 'fr');
-  assert.equal(p._labels.AREAS[1][1], 'Écran');
+  assert.equal(p._labels.AREAS[2][1], 'Écran');
   assert.equal(panel()._language, 'fr');
   assert.equal(panel('bob')._language, 'en');
   p._hass.user.id = 'bob';
-  assert.equal(p._labels.AREAS[1][1], 'Screen');
+  assert.equal(p._labels.AREAS[2][1], 'Screen');
   p._hass.locale.language = 'de';
   assert.equal(p._language, 'de');
 });

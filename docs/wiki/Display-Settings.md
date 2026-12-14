@@ -26,7 +26,7 @@ Most settings live in Home Assistant; the display has its own settings page for 
 
 ## View and entities
 
-The HA Panel page configures each display separately: choose the display at the top, then the area (Overview, Screen, Thermostat, Features, System). Changes apply immediately; only the thermostat is saved as a whole. Which cards appear depends on the device.
+The HA Panel page configures each display separately: choose the display at the top, then the area (Overview, Dashboard and appearance, Screen, Screensaver, Live badges, Voice assistant, Gestures and buttons, Thermostat, Hardware, Presence, Battery automation, System). Changes apply immediately; only the thermostat is saved as a whole. Which cards appear depends on the device.
 
 System › View applies to this browser: “Show help” shows or hides info icons, help chips and hints. “Entity switches” shows the “also on the device” icon next to each setting.
 

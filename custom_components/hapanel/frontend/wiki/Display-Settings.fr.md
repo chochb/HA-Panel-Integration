@@ -26,7 +26,7 @@ La plupart des réglages se font dans Home Assistant ; le panneau a sa propre pa
 
 ## Affichage et entités
 
-La page HA Panel règle chaque écran séparément : choisissez l’écran en haut, puis la section (Aperçu, Écran, Thermostat, Fonctions, Système). Les modifications s’appliquent immédiatement ; seul le thermostat est enregistré en bloc. Les cartes affichées dépendent de l’appareil.
+La page HA Panel règle chaque écran séparément : choisissez l’écran en haut, puis la section (Vue d’ensemble, Tableau de bord et apparence, Écran, Écran de veille, Badges en direct, Assistant vocal, Gestes et boutons, Thermostat, Matériel, Présence, Automatisme batterie, Système). Les modifications s’appliquent immédiatement ; seul le thermostat est enregistré en bloc. Les cartes affichées dépendent de l’appareil.
 
 Système › Affichage s’applique à ce navigateur : « Afficher l’aide » affiche ou masque les icônes d’info, les puces d’aide et les indications. « Interrupteurs d’entités » affiche l’icône « aussi sur l’appareil » à côté de chaque réglage.
 

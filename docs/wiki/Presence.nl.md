@@ -6,7 +6,7 @@ Een display kan weten of er iemand in de kamer is, en dan **live-activiteiten en
 
 ## Instellen
 
-1. Open **HA Panel** in de zijbalk, kies het display, sectie **Systeem › Aanwezigheid**, en zet het aan.
+1. Open **HA Panel** in de zijbalk, kies het display, sectie **Aanwezigheid**, en zet het aan.
 2. Kies onder **Sensoren** aanwezigheids- of bewegingssensoren, personen, apparaten of een hele ruimte.
 3. Stel **Afwezig na** in (standaard 5 min; bewegingssensoren vallen vaak even weg).
 4. Optioneel: kies onder **Scherm › Aanwezigheid** wat het scherm doet als iemand komt of gaat.
@@ -34,7 +34,7 @@ Er is iemand zodra een van de gekozen melders afgaat: bewegings-, aanwezigheids-
 
 Niemand meer aanwezig betekent: alle melders uit, langer dan „Afwezig na”. Bewegingsmelders vallen vaak even af, daarom de wachttijd.
 
-Wat er dan gebeurt, stel je op twee plekken in: Functies › Live-badges („alleen bij aanwezigheid”) en Scherm › Bij aanwezigheid.
+Wat er dan gebeurt, stel je op twee plekken in: Live-badges („alleen bij aanwezigheid”) en Scherm › Bij aanwezigheid.
 
 <!-- /help:sensors -->
 
@@ -43,10 +43,10 @@ Wat er dan gebeurt, stel je op twee plekken in: Functies › Live-badges („all
 
 | Waar (zijbalk *HA Panel* › display) | Instelling | Betekenis |
 |---|---|---|
-| *Systeem* › **Aanwezigheid** | aan/uit | schakelaar in de kaartkop |
+| **Aanwezigheid** | aan/uit | schakelaar in de kaartkop |
 | | Sensoren | de doelkiezer van Home Assistant: entiteiten (aanwezigheids-/bewegings-/bezettings-`binary_sensor`, `person`, `device_tracker`, `input_boolean`, `switch`, `zone`), apparaten, ruimtes, verdiepingen of labels. Apparaten, ruimtes, verdiepingen en labels tellen met hun aanwezigheids-, bezettings- en bewegingssensoren (en personen daar; netwerktrackers en helpers in een ruimte tellen niet). **Doel uitsluiten** haalt sensoren er weer uit. Er is iemand als een ervan `on` / `home` / `occupied` / `detected` / boven 0 is |
 | | Afwezig na | hoe lang niemand gedetecteerd mag zijn (standaard 5 min) |
-| *Functies* › **Live-badges** | Live-activiteiten en badges alleen bij aanwezigheid | aan (standaard): zonder aanwezigheid lopen live-activiteiten onzichtbaar door en verschijnen zodra er iemand is |
+| **Live-badges** | Live-activiteiten en badges alleen bij aanwezigheid | aan (standaard): zonder aanwezigheid lopen live-activiteiten onzichtbaar door en verschijnen zodra er iemand is |
 | *Scherm* › **Aanwezigheid** | Bij afwezigheid | niets (standaard) / schermbeveiliging / scherm uit (na *Afwezig na*) |
 | | Aanwezigheid | niets (standaard) / schermbeveiliging / dashboard: wekt het scherm en houdt het daar zolang er iemand is |
 

@@ -6,7 +6,7 @@ Houdt de accu van een tablet tussen **20 % en 80 %**, zodat hij niet veroudert d
 
 ## Instellen
 
-1. Open **HA Panel** in de zijbalk, kies de tablet, sectie **Functies › Accu-automatisering**, en zet hem aan.
+1. Open **HA Panel** in de zijbalk, kies de tablet, sectie **Accu-automatisering**, en zet hem aan.
 2. Pas de grenzen naar wens aan (laden aan bij ≤ 20 %, uit bij ≥ 80 %).
 3. Kies **Laden regelen via**: *Automatisch*, *Apparaat* of *Stekker*.
 4. Met *Stekker*: kies de stekker waarin de voeding zit.

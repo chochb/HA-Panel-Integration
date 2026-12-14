@@ -6,7 +6,7 @@ A display can know whether someone is in the room, and then show **live activiti
 
 ## Set it up
 
-1. Open **HA Panel** in the sidebar, pick the display, section **System › Presence**, and switch it on.
+1. Open **HA Panel** in the sidebar, pick the display, section **Presence**, and switch it on.
 2. Under **Sensors**, pick presence or motion sensors, persons, devices or a whole area.
 3. Set **Away after** (default 5 min; motion sensors often drop out briefly).
 4. Optional: under **Screen › Presence**, choose what the screen does when someone comes or goes.
@@ -34,7 +34,7 @@ Someone is present as soon as one of the selected sensors triggers: motion, pres
 
 Nobody present means: all sensors off for longer than “Absent after”. Motion sensors often drop out briefly, hence the delay.
 
-What happens then is set in two places: Features › Live badges (“only when present”) and Screen › When present.
+What happens then is set in two places: Live badges (“only when present”) and Screen › When present.
 
 <!-- /help:sensors -->
 
@@ -43,10 +43,10 @@ What happens then is set in two places: Features › Live badges (“only when p
 
 | Where (sidebar *HA Panel* › display) | Setting | Meaning |
 |---|---|---|
-| *System* › **Presence** | on/off | switch in the card header |
+| **Presence** | on/off | switch in the card header |
 | | Sensors | Home Assistant's own target picker: entities (presence/motion/occupancy `binary_sensor`, `person`, `device_tracker`, `input_boolean`, `switch`, `zone`), devices, areas, floors or labels. Devices, areas, floors and labels count with their presence, occupancy and motion sensors (and people placed there; network device trackers and helpers in an area do not count). **Exclude target** takes single sensors out again. Someone is there when one of them is `on` / `home` / `occupied` / `detected` / above 0 |
 | | Away after | how long nobody must be detected (default 5 min) |
-| *Features* › **Live badges** | Live activities and badges only when present | on (default): without presence, live activities keep running invisibly and appear as soon as someone is there |
+| **Live badges** | Live activities and badges only when present | on (default): without presence, live activities keep running invisibly and appear as soon as someone is there |
 | *Screen* › **Presence** | When nobody is there | nothing (default) / screensaver / screen off (after *Away after*) |
 | | When someone is there | nothing (default) / screensaver / dashboard: wakes the screen and keeps it there while someone is present |
 

@@ -26,7 +26,7 @@ La maggior parte delle impostazioni sta in Home Assistant; il display ha una pro
 
 ## Vista ed entità
 
-La pagina HA Panel configura ogni display separatamente: scegli il display in alto, poi la sezione (Panoramica, Schermo, Termostato, Funzioni, Sistema). Le modifiche valgono subito; solo il termostato si salva tutto insieme. Le schede mostrate dipendono dal dispositivo.
+La pagina HA Panel configura ogni display separatamente: scegli il display in alto, poi la sezione (Panoramica, Dashboard e aspetto, Schermo, Salvaschermo, Badge live, Assistente vocale, Gesti e tasti, Termostato, Hardware, Presenza, Automazione batteria, Sistema). Le modifiche valgono subito; solo il termostato si salva tutto insieme. Le schede mostrate dipendono dal dispositivo.
 
 Sistema › Vista vale per questo browser: «Mostra aiuto» mostra o nasconde icone informative, chip di aiuto e suggerimenti. «Interruttori entità» mostra accanto a ogni impostazione l’icona «anche sul dispositivo».
 

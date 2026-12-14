@@ -188,7 +188,7 @@ En la pantalla (página de ajustes › *Notificaciones*):
 | Mostrar en | todas las vistas (por defecto) / solo vista de inicio |
 | Posición | centro (por defecto) / a la izquierda de la primera insignia / a la derecha de la última |
 
-Por pantalla en Home Assistant (barra lateral *HA Panel* › pantalla › *Funciones* › **Insignias en vivo**):
+Por pantalla en Home Assistant (barra lateral *HA Panel* › pantalla › **Insignias en vivo**):
 
 | Ajuste | Opciones |
 |---|---|

@@ -26,7 +26,7 @@ De meeste instellingen staan in Home Assistant; het display heeft een eigen inst
 
 ## Weergave en entiteiten
 
-De pagina HA Panel stelt elk display apart in: kies bovenaan het display, daaronder het onderdeel (Overzicht, Scherm, Thermostaat, Functies, Systeem). Wijzigingen gelden direct; alleen de thermostaat wordt in één keer opgeslagen. Welke kaarten verschijnen, hangt af van het apparaat.
+De pagina HA Panel stelt elk display apart in: kies bovenaan het display, daaronder het onderdeel (Overzicht, Dashboard en uiterlijk, Scherm, Schermbeveiliging, Live-badges, Spraakassistent, Gebaren en knoppen, Thermostaat, Hardware, Aanwezigheid, Accu-automatisering, Systeem). Wijzigingen gelden direct; alleen de thermostaat wordt in één keer opgeslagen. Welke kaarten verschijnen, hangt af van het apparaat.
 
 Systeem › Weergave geldt voor deze browser: „Hulp tonen” toont of verbergt info-symbolen, hulpchips en aanwijzingen. „Entiteitsschakelaars” toont bij elke instelling het symbool „ook op het apparaat”.
 

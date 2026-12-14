@@ -6,7 +6,7 @@ Mantiene la batería de una tableta entre **20 % y 80 %**, para que no envejezca
 
 ## Configuración
 
-1. Abre **HA Panel** en la barra lateral, elige la tableta, sección **Funciones › Automatización de batería**, y actívala.
+1. Abre **HA Panel** en la barra lateral, elige la tableta, sección **Automatización de batería**, y actívala.
 2. Ajusta los límites si quieres (carga activada en ≤ 20 %, desactivada en ≥ 80 %).
 3. Elige **Controlar la carga mediante**: *Automático*, *Dispositivo* o *Enchufe*.
 4. Con *Enchufe*: elige el enchufe donde está conectado el cargador.

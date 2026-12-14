@@ -187,7 +187,7 @@ Op het display (instellingenpagina › *Meldingen*):
 | Tonen op | alle weergaven (standaard) / alleen startweergave |
 | Positie | midden (standaard) / links van de eerste badge / rechts van de laatste |
 
-Per display in Home Assistant (zijbalk *HA Panel* › display › *Functies* › **Live-badges**):
+Per display in Home Assistant (zijbalk *HA Panel* › display › **Live-badges**):
 
 | Instelling | Opties |
 |---|---|

@@ -85,7 +85,7 @@ Sin control automático, el brillo permanece fijo. Ajústalo con la luz Pantalla
 
 ![Presencia](../images/wiki/help/presencescreen.es.svg)
 
-Añade la presencia a la secuencia (Sistema › Presencia).
+Añade la presencia a la secuencia (Presencia).
 
 En ausencia: nada, salvapantallas o pantalla apagada. Mientras haya alguien: «Salvapantallas» = la pantalla no se apaga, «Panel» = ni salvapantallas ni apagado. El toque y las automatizaciones siguen funcionando.
 

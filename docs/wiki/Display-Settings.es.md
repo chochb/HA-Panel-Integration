@@ -26,7 +26,7 @@ La mayoría de los ajustes están en Home Assistant; la pantalla tiene su propia
 
 ## Vista y entidades
 
-La página HA Panel configura cada pantalla por separado: elige la pantalla arriba y debajo la sección (Resumen, Pantalla, Termostato, Funciones, Sistema). Los cambios se aplican al momento; solo el termostato se guarda en conjunto. Las tarjetas que aparecen dependen del dispositivo.
+La página HA Panel configura cada pantalla por separado: elige la pantalla arriba y debajo la sección (Resumen, Panel y apariencia, Pantalla, Salvapantallas, Insignias en vivo, Asistente de voz, Gestos y botones, Termostato, Hardware, Presencia, Automatización de batería, Sistema). Los cambios se aplican al momento; solo el termostato se guarda en conjunto. Las tarjetas que aparecen dependen del dispositivo.
 
 Sistema › Vista se aplica a este navegador: «Mostrar ayuda» muestra u oculta iconos de información, chips de ayuda y avisos. «Interruptores de entidad» muestra junto a cada ajuste el icono «también en el dispositivo».
 

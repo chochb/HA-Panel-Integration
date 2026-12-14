@@ -82,7 +82,7 @@ Sperrbildschirm-Recht beim NSPanel Pro, Akku und Kamera bei Tablets.
 <details>
 <summary>Die Seite HA Panel in der Seitenleiste</summary>
 
-Ein Reiter je Display, dann die Bereiche *Übersicht*, *Bildschirm*, *Thermostat*, *Funktionen* und *System*. Selten
+Oben das Display wählen. Links steht die Bereichsliste in den Gruppen *Anzeige*, *Funktionen* und *Gerät*, jeder Bereich mit Kurzstatus; rechts der gewählte Bereich. Auf dem Handy erscheint erst die Liste, dann der Bereich mit Zurück-Pfeil. Gesperrte Einstellungen zeigen ihren Grund und führen mit *Ändern* zur Ursache; die *Übersicht* sammelt sie unter *Hinweise*. Selten
 genutzte Einstellungen öffnen sich über Kacheln unten in jeder Karte (z. B. *Aussehen*, *Leistung*). Ein Bereich lässt sich direkt verlinken, z. B.
 `/hapanel#screen`. Status-Chips zeigen Verbindung, Versionen und Last. *?* erklärt die Seite; das Buch-Symbol öffnet
 dieses Wiki; das Info-Symbol einer Karte öffnet die ausführliche Hilfe. Das Kartenmenü *⋮* setzt eine Karte zurück

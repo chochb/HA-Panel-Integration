@@ -85,7 +85,7 @@ Bez automatycznego sterowania jasność pozostaje stała. Zmień ją światłem 
 
 ![Obecność](../images/wiki/help/presencescreen.pl.svg)
 
-Uzupełnia przebieg czasowy o obecność (System › Obecność).
+Uzupełnia przebieg czasowy o obecność (Obecność).
 
 Przy nieobecności: nic, wygaszacz lub ekran wył. Dopóki ktoś jest: „Wygaszacz” = ekran się nie wyłącza, „Pulpit” = ani wygaszacz, ani wyłączenie. Dotyk i automatyzacje działają dalej.
 
