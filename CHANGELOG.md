@@ -18,6 +18,12 @@ Beta. Settings page restructured; settings, entities and storage are unchanged.
 
 - Wiki and in-HA wiki copy use the new section names.
 
+### Bug fixes
+
+- Settings page could stay empty when Home Assistant handed over its data before the page module had loaded.
+- A link to a section (#screen …) now opens that section on narrow screens too.
+- Status chips wrap on narrow screens instead of being cut off.
+
 ## 3.0.4
 
 Stable release, docs and help only. Pairs with app 3.3.

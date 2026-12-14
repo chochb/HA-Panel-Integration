@@ -301,6 +301,7 @@ const css = `
   .badges:has(.infowrap) { flex-wrap: nowrap; min-width: 0; }
   .badges:has(.infowrap) > * { flex: none; white-space: nowrap; }
   .badges > .infowrap { flex: 0 1 auto; min-width: 0; }
+  @media (max-width: 870px) { .badges:has(.infowrap) { flex-wrap: wrap; } }
   .infowrap { display: flex; align-items: center; gap: 8px; }
   .infowrap .infos { display: flex; flex-wrap: nowrap; gap: 8px; max-width: 0; min-width: 0; overflow: hidden; opacity: 0; transition: max-width .3s ease, opacity .2s ease; scrollbar-width: none; }
   .infowrap .infos > * { flex: none; white-space: nowrap; }
@@ -795,8 +796,12 @@ class HaPanelPanel extends HTMLElement {
   }
 
   connectedCallback() {
+    // Eigenschaften, die HA vor dem Laden dieses Moduls gesetzt hat, liegen am Element statt am Setter → nachreichen
+    for (const k of ["panel", "route", "narrow", "hass"]) {
+      if (Object.prototype.hasOwnProperty.call(this, k)) { const v = this[k]; delete this[k]; this[k] = v; }
+    }
     // ab 0.60.0: Bereich per URL-Anker (#screen …), z. B. aus dem Wiki verlinkt
-    this._onHash = this._onHash || (() => { const h = (location.hash || "").slice(1); if (this._labels.AREAS.some(([a]) => a === h) && h !== this._area && this._data) { this._area = h; this._render(); } });
+    this._onHash = this._onHash || (() => { const h = (location.hash || "").slice(1); if (this._labels.AREAS.some(([a]) => a === h) && this._data && (h !== this._area || this._view !== "page")) { this._area = h; this._view = "page"; this._render(); } });
     window.addEventListener("hashchange", this._onHash);
     if (this._timer) return;
     this._timer = setInterval(() => {
