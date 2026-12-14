@@ -1043,5 +1043,19 @@
   "Steuerung des Displays. Alles Einstellbare liegt in den Bereichen.": "Bedien het display hier. Configureer instellingen in de secties.",
   "Anwesenheit im Bereich Anwesenheit einschalten, dann kann der Bildschirm darauf reagieren.": "Zet aanwezigheid aan in de sectie Aanwezigheid; dan kan het scherm erop reageren.",
   "Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges und unter Bildschirm ein.": "Sensoren, personen, apparaten of ruimtes vertellen het scherm of er iemand is. Wat het dan doet, stel je in bij Live-badges en Scherm.",
-  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Zet aanwezigheid aan in de sectie Aanwezigheid; dan verschijnen live-activiteiten en badges alleen als er iemand is"
+  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Zet aanwezigheid aan in de sectie Aanwezigheid; dan verschijnen live-activiteiten en badges alleen als er iemand is",
+  "Abweichungen: {0}": "Afwijkingen: {0}",
+  "Aktiver Modus": "Actieve modus",
+  "Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten.": "Aanraking, nadering en melding wekken het display niet. Het kan alleen nog vanuit Home Assistant worden ingeschakeld.",
+  "Danach weckt nichts mehr das Display am Gerät. Es lässt sich nur noch aus Home Assistant einschalten.": "Daarna wekt niets het display nog op het apparaat zelf. Het kan alleen nog vanuit Home Assistant worden ingeschakeld.",
+  "Der aktive Modus „{0}“ setzt hier: {1}. Der Wert dieser Zeile gilt wieder in Standard.": "De actieve modus “{0}” zet dit op: {1}. De waarde van deze regel geldt weer in Standaard.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Een modus wijzigt meerdere instellingen tegelijk. Tik erop om de instellingen te zien: naam, schema en alles wat hij anders instelt dan Standaard. Wijzig daarna in elk onderdeel de waarden voor deze modus.",
+  "Einstellung suchen": "Instelling zoeken",
+  "Gesten im Schoner werden gesperrt: Annäherung weckt dann direkt ins Dashboard, der Schoner endet, bevor eine Geste ankommt.": "Gebaren in de schermbeveiliging worden vergrendeld: nadering wekt dan direct het dashboard en de schermbeveiliging eindigt voordat een gebaar aankomt.",
+  "Nichts gefunden.": "Niets gevonden.",
+  "Noch keine. Wähle einen Bereich und ändere dort Werte für diesen Modus.": "Nog geen. Kies een onderdeel en wijzig daar waarden voor deze modus.",
+  "Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist.": "Zolang er iemand is, blijft het dashboard aan. De schermbeveiliging start pas als er niemand meer is.",
+  "Trotzdem ändern": "Toch wijzigen",
+  "Wirklich ändern?": "Echt wijzigen?",
+  "die normalen Einstellungen aller Bereiche": "de normale instellingen van alle onderdelen"
 }

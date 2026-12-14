@@ -144,8 +144,8 @@ Klingel → `light.turn_on` (Dashboard). Abwesend → `light.turn_off`.
 | Automatische Helligkeit, Dunkel bis, Hell ab | Helligkeit aus dem Lichtsensor (unabhängig von *Automatisch ausschalten*) |
 
 Karte *Bildschirmschoner* im Bereich *Bildschirm* (An/Aus-Schalter im Kartenkopf; Einstellungen nur, wenn eingeschaltet):
-Inhalt, Uhr, Wetter, Fotoquellen, Info-Entitäten und Mediaplayer; Kacheln *Gesten im Schoner*, *Helligkeit im
-Schoner* (0 = wie Dashboard) und *Anordnung*. Karte *Fotos*: Kacheln *Bildwechsel*, *Lesbarkeit*, *Wetter-Darstellung* und die Leiste *Ausprobieren*.
+Inhalt, Uhr, Wetter, Fotoquellen, Info-Entitäten und Mediaplayer; Unterseiten *Gesten im Schoner*, *Helligkeit im
+Schoner* (0 = wie Dashboard) und *Anordnung*. Karte *Fotos*: Unterseiten *Bildwechsel*, *Lesbarkeit*, *Wetter-Darstellung* und die Leiste *Ausprobieren*.
 
 </details>
 

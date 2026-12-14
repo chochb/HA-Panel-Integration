@@ -9,7 +9,7 @@ Presets: **Do not disturb**, **Focus** and **Sleep**. You can change them, delet
 ![Status pills with the mode pill](../images/wiki/modes-pills.png)
 
 1. Open **HA Panel** in the sidebar and pick a display.
-2. Tap the **mode pill** in the status bar (icon and name, *Standard* at first) and pick a mode, or **＋ New mode**.
+2. Open the section **Modes** and tap a mode in the list, or **＋ New mode**. The **mode pill** in the status bar (icon and name, *Standard* at first) does the same from any section.
 3. All areas now show **that mode's settings**. A banner at the top names the mode.
 4. Change a value: it applies **only in this mode** (● marks a difference, ↺ goes back to Standard).
 5. Tap **Done** in the banner (or pick *Standard*) to leave the mode.

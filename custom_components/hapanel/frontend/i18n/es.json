@@ -1043,5 +1043,19 @@
   "Steuerung des Displays. Alles Einstellbare liegt in den Bereichen.": "Controla la pantalla desde aquí. Configura los ajustes en las secciones.",
   "Anwesenheit im Bereich Anwesenheit einschalten, dann kann der Bildschirm darauf reagieren.": "Activa la presencia en la sección Presencia; así la pantalla puede reaccionar.",
   "Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges und unter Bildschirm ein.": "Sensores, personas, dispositivos o áreas indican a la pantalla si hay alguien. Qué hace entonces se ajusta en Live badges y Pantalla.",
-  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Activa la presencia en la sección Presencia; así las actividades en vivo y los badges solo aparecen cuando hay alguien"
+  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Activa la presencia en la sección Presencia; así las actividades en vivo y los badges solo aparecen cuando hay alguien",
+  "Abweichungen: {0}": "Diferencias: {0}",
+  "Aktiver Modus": "Modo activo",
+  "Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten.": "El toque, la aproximación y las notificaciones no activan la pantalla. Solo se puede encender desde Home Assistant.",
+  "Danach weckt nichts mehr das Display am Gerät. Es lässt sich nur noch aus Home Assistant einschalten.": "Después, nada activará la pantalla en el propio dispositivo. Solo se podrá encender desde Home Assistant.",
+  "Der aktive Modus „{0}“ setzt hier: {1}. Der Wert dieser Zeile gilt wieder in Standard.": "El modo activo «{0}» establece aquí: {1}. El valor de esta fila vuelve a aplicarse en Estándar.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Un modo cambia varios ajustes a la vez. Tócalo para ver sus ajustes: nombre, horario y todo lo que establece de forma distinta a Estándar. Después cambia los valores de este modo en cada sección.",
+  "Einstellung suchen": "Buscar ajuste",
+  "Gesten im Schoner werden gesperrt: Annäherung weckt dann direkt ins Dashboard, der Schoner endet, bevor eine Geste ankommt.": "Los gestos en el salvapantallas quedarán bloqueados: la aproximación activa entonces directamente el panel y el salvapantallas termina antes de que llegue un gesto.",
+  "Nichts gefunden.": "No se encontró nada.",
+  "Noch keine. Wähle einen Bereich und ändere dort Werte für diesen Modus.": "Ninguna todavía. Elige una sección y cambia allí los valores de este modo.",
+  "Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist.": "Mientras haya alguien, el panel permanece encendido. El salvapantallas solo empieza cuando no queda nadie.",
+  "Trotzdem ändern": "Cambiar de todos modos",
+  "Wirklich ändern?": "¿Cambiar de verdad?",
+  "die normalen Einstellungen aller Bereiche": "los ajustes normales de todas las secciones"
 }

@@ -144,8 +144,8 @@ Campanello → `light.turn_on` (pannello). Assente → `light.turn_off`.
 | Luminosità automatica, Scuro fino a, Chiaro da | luminosità secondo il sensore di luce (indipendente da *Spegni automaticamente*) |
 
 Scheda *Salvaschermo* nella sezione *Schermo* (interruttore nell'intestazione; impostazioni solo se attivo): contenuto,
-orologio, meteo, fonti foto, entità informative e lettori; riquadri *Gesti nel salvaschermo*,
-*Luminosità dello screensaver* (0 = come il pannello) e *Disposizione*. Scheda *Foto*: riquadri *Cambio immagine*,
+orologio, meteo, fonti foto, entità informative e lettori; sottopagine *Gesti nel salvaschermo*,
+*Luminosità dello screensaver* (0 = come il pannello) e *Disposizione*. Scheda *Foto*: sottopagine *Cambio immagine*,
 *Leggibilità*, *Visualizzazione meteo* e la barra *Provare*.
 
 </details>

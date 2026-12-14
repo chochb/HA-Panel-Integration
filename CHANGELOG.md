@@ -3,6 +3,22 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.0b2
+
+Beta. Settings page, second step; settings, entities and storage are unchanged.
+
+### New features
+
+- Subpages instead of tiles: the groups inside a card (e.g. Timing, Wake-up, Appearance) are a list with a short status; tapping one opens it as its own page with a path line (Section › Group). The browser's back button and links such as `/hapanel#screen/screen.wake` work.
+- Search: the field above the section list finds every setting of the display and shows its section and subpage; tapping a hit opens the page and highlights the row.
+- Section Modes: the active mode, the list of all modes with their number of overrides and schedule, and New mode. Tapping a mode shows its name, schedule and overrides; the mode pill stays as a shortcut.
+- Confirmation before a change with side effects: setting approach to Dashboard while screensaver gestures are on, and switching off the last way to wake the display on the device.
+- More notices in the Overview: screensaver does not start while presence keeps the dashboard on; nothing wakes the display. A row whose value the active mode overrides says so and leads to the mode.
+
+### Bug fixes
+
+- Locks for approach and automatic brightness also show their reason and "Change" on displays where these are panel settings.
+
 ## 3.1.0b1
 
 Beta. Settings page restructured; settings, entities and storage are unchanged.

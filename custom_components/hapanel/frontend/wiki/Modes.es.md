@@ -9,7 +9,7 @@ Predefinidos: **Do not disturb**, **Focus** y **Sleep** (nombres editables). Pue
 ![Píldoras de estado con la píldora del modo](../images/wiki/modes-pills.png)
 
 1. Abre **HA Panel** en la barra lateral y elige una pantalla.
-2. Toca la **píldora del modo** en la barra de estado (icono y nombre, al principio *Estándar*) y elige un modo o **＋ Nuevo modo**.
+2. Abre la sección **Modos** y toca un modo de la lista, o **＋ Nuevo modo**. La **píldora del modo** en la barra de estado (icono y nombre, al principio *Estándar*) hace lo mismo desde cualquier sección.
 3. Todas las áreas muestran ahora **los ajustes de ese modo**. Un aviso arriba indica el modo.
 4. Cambia un valor: vale **solo en este modo** (● marca una diferencia, ↺ vuelve a Estándar).
 5. **Listo** en el aviso (o elegir *Estándar*) sale del modo.

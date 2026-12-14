@@ -1043,5 +1043,19 @@
   "Steuerung des Displays. Alles Einstellbare liegt in den Bereichen.": "Contrôler le panneau ici. Configurer les paramètres dans les rubriques.",
   "Anwesenheit im Bereich Anwesenheit einschalten, dann kann der Bildschirm darauf reagieren.": "Active la présence dans la rubrique Présence ; l'écran pourra alors réagir.",
   "Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges und unter Bildschirm ein.": "Capteurs, personnes, appareils ou pièces indiquent à l'écran si quelqu'un est là. Ce qu'il fait alors se règle sous Badges live et Écran.",
-  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Active la présence dans la rubrique Présence ; les activités en direct et badges n'apparaissent alors que si quelqu'un est là"
+  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Active la présence dans la rubrique Présence ; les activités en direct et badges n'apparaissent alors que si quelqu'un est là",
+  "Abweichungen: {0}": "Écarts : {0}",
+  "Aktiver Modus": "Mode actif",
+  "Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten.": "Le toucher, l’approche et les notifications ne réveillent pas l’écran. Il ne peut plus être allumé que depuis Home Assistant.",
+  "Danach weckt nichts mehr das Display am Gerät. Es lässt sich nur noch aus Home Assistant einschalten.": "Ensuite, plus rien ne réveille l’écran sur l’appareil. Il ne peut plus être allumé que depuis Home Assistant.",
+  "Der aktive Modus „{0}“ setzt hier: {1}. Der Wert dieser Zeile gilt wieder in Standard.": "Le mode actif « {0} » règle ici : {1}. La valeur de cette ligne s’applique de nouveau en Standard.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Un mode change plusieurs réglages à la fois. Touchez-le pour voir ses réglages : nom, planning et tout ce qu’il règle autrement que Standard. Modifiez ensuite les valeurs de ce mode dans chaque section.",
+  "Einstellung suchen": "Rechercher un réglage",
+  "Gesten im Schoner werden gesperrt: Annäherung weckt dann direkt ins Dashboard, der Schoner endet, bevor eine Geste ankommt.": "Les gestes dans l’économiseur seront verrouillés : l’approche réveille alors directement le tableau de bord et l’économiseur se termine avant qu’un geste n’arrive.",
+  "Nichts gefunden.": "Aucun résultat.",
+  "Noch keine. Wähle einen Bereich und ändere dort Werte für diesen Modus.": "Aucun pour l’instant. Choisissez une section et modifiez-y les valeurs de ce mode.",
+  "Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist.": "Tant que quelqu’un est présent, le tableau de bord reste affiché. L’économiseur ne démarre que lorsqu’il n’y a plus personne.",
+  "Trotzdem ändern": "Modifier quand même",
+  "Wirklich ändern?": "Vraiment modifier ?",
+  "die normalen Einstellungen aller Bereiche": "les réglages normaux de toutes les sections"
 }

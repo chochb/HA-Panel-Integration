@@ -1043,5 +1043,19 @@
   "Steuerung des Displays. Alles Einstellbare liegt in den Bereichen.": "Tutaj sterujesz wyświetlaczem. Ustawienia skonfigurujesz w sekcjach.",
   "Anwesenheit im Bereich Anwesenheit einschalten, dann kann der Bildschirm darauf reagieren.": "Włącz obecność w sekcji Obecność; wtedy ekran może na nią reagować.",
   "Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges und unter Bildschirm ein.": "Czujniki, osoby, urządzenia lub obszary mówią wyświetlaczowi, czy ktoś jest. Co wtedy robi, ustawiasz w Odznaki na żywo i Ekran.",
-  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Włącz obecność w sekcji Obecność; wtedy aktywności na żywo i odznaki pojawiają się tylko, gdy ktoś jest"
+  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Włącz obecność w sekcji Obecność; wtedy aktywności na żywo i odznaki pojawiają się tylko, gdy ktoś jest",
+  "Abweichungen: {0}": "Różnice: {0}",
+  "Aktiver Modus": "Aktywny tryb",
+  "Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten.": "Dotyk, zbliżenie i powiadomienia nie wybudzają wyświetlacza. Można go włączyć tylko z Home Assistant.",
+  "Danach weckt nichts mehr das Display am Gerät. Es lässt sich nur noch aus Home Assistant einschalten.": "Po tej zmianie nic nie wybudzi wyświetlacza na samym urządzeniu. Będzie można go włączyć tylko z Home Assistant.",
+  "Der aktive Modus „{0}“ setzt hier: {1}. Der Wert dieser Zeile gilt wieder in Standard.": "Aktywny tryb „{0}” ustawia tutaj: {1}. Wartość tego wiersza obowiązuje ponownie w trybie Standard.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Tryb zmienia kilka ustawień naraz. Dotknij go, aby zobaczyć jego ustawienia: nazwę, harmonogram i wszystko, co ustawia inaczej niż Standard. Następnie zmieniaj wartości dla tego trybu w każdej sekcji.",
+  "Einstellung suchen": "Szukaj ustawienia",
+  "Gesten im Schoner werden gesperrt: Annäherung weckt dann direkt ins Dashboard, der Schoner endet, bevor eine Geste ankommt.": "Gesty na wygaszaczu zostaną zablokowane: zbliżenie wybudza wtedy od razu pulpit, a wygaszacz kończy się, zanim dotrze gest.",
+  "Nichts gefunden.": "Nic nie znaleziono.",
+  "Noch keine. Wähle einen Bereich und ändere dort Werte für diesen Modus.": "Jeszcze brak. Wybierz sekcję i zmień tam wartości dla tego trybu.",
+  "Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist.": "Dopóki ktoś jest obecny, pulpit pozostaje włączony. Wygaszacz uruchamia się dopiero, gdy nikogo nie ma.",
+  "Trotzdem ändern": "Zmień mimo to",
+  "Wirklich ändern?": "Na pewno zmienić?",
+  "die normalen Einstellungen aller Bereiche": "zwykłe ustawienia wszystkich sekcji"
 }

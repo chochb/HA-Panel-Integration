@@ -144,8 +144,8 @@ Sonnette → `light.turn_on` (tableau de bord). Absent → `light.turn_off`.
 | Luminosité automatique, Sombre jusqu’à, Clair dès | luminosité selon le capteur de lumière (indépendant de *Extinction automatique*) |
 
 Carte *Écran de veille* dans la section *Écran* (interrupteur dans l’en-tête ; réglages seulement si activée) : contenu,
-horloge, météo, sources de photos, entités d’info et lecteurs média ; tuiles *Gestes dans l'économiseur*, *Luminosité en veille*
-(0 = comme le tableau de bord) et *Disposition*. Carte *Photos* : tuiles *Changement d’image*, *Lisibilité*, *Affichage météo* et la barre *Essayer*.
+horloge, météo, sources de photos, entités d’info et lecteurs média ; sous-pages *Gestes dans l'économiseur*, *Luminosité en veille*
+(0 = comme le tableau de bord) et *Disposition*. Carte *Photos* : sous-pages *Changement d’image*, *Lisibilité*, *Affichage météo* et la barre *Essayer*.
 
 </details>
 

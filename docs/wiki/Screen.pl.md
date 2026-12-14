@@ -144,8 +144,8 @@ Dzwonek → `light.turn_on` (panel). Nieobecność → `light.turn_off`.
 | Automatyczna jasność, Ciemno do, Jasno od | jasność według czujnika światła (niezależnie od *Wyłączaj automatycznie*) |
 
 Karta *Wygaszacz ekranu* w sekcji *Ekran* (przełącznik w nagłówku; ustawienia tylko gdy włączony): zawartość,
-zegar, pogoda, źródła zdjęć, encje informacyjne i odtwarzacze; kafelki *Gesty w wygaszaczu*,
-*Jasność wygaszacza* (0 = jak panel) i *Układ*. Karta *Zdjęcia*: kafelki *Zmiana obrazu*,
+zegar, pogoda, źródła zdjęć, encje informacyjne i odtwarzacze; podstrony *Gesty w wygaszaczu*,
+*Jasność wygaszacza* (0 = jak panel) i *Układ*. Karta *Zdjęcia*: podstrony *Zmiana obrazu*,
 *Czytelność*, *Wyświetlanie pogody* i pasek *Wypróbuj*.
 
 </details>

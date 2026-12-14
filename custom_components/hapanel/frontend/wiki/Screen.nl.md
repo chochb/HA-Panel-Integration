@@ -144,8 +144,8 @@ Deurbel → `light.turn_on` (dashboard). Afwezig → `light.turn_off`.
 | Automatische helderheid, Donker tot, Licht vanaf | helderheid uit de lichtsensor (los van *Automatisch uitschakelen*) |
 
 Kaart *Schermbeveiliging* in sectie *Scherm* (aan/uit-schakelaar in de kaartkop; instellingen alleen als aan): inhoud,
-klok, weer, fotobronnen, info-entiteiten en mediaspelers; tegels *Gebaren in schermbeveiliging*, *Helderheid
-schermbeveiliging* (0 = zoals dashboard) en *Indeling*. Kaart *Foto's*: tegels *Afbeeldingswissel*, *Leesbaarheid*, *Weerweergave* en de balk *Uitproberen*.
+klok, weer, fotobronnen, info-entiteiten en mediaspelers; subpagina’s *Gebaren in schermbeveiliging*, *Helderheid
+schermbeveiliging* (0 = zoals dashboard) en *Indeling*. Kaart *Foto's*: subpagina’s *Afbeeldingswissel*, *Leesbaarheid*, *Weerweergave* en de balk *Uitproberen*.
 
 </details>
 

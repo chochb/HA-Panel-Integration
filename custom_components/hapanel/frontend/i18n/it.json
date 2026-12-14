@@ -1043,5 +1043,19 @@
   "Steuerung des Displays. Alles Einstellbare liegt in den Bereichen.": "Controlla il display da qui. Configura le impostazioni nelle sezioni.",
   "Anwesenheit im Bereich Anwesenheit einschalten, dann kann der Bildschirm darauf reagieren.": "Attiva la presenza nella sezione Presenza; così lo schermo può reagire.",
   "Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges und unter Bildschirm ein.": "Sensori, persone, dispositivi o aree dicono al display se c'è qualcuno. Cosa fa poi si imposta in Badge live e Schermo.",
-  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Attiva la presenza nella sezione Presenza; così attività live e badge compaiono solo quando c'è qualcuno"
+  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Attiva la presenza nella sezione Presenza; così attività live e badge compaiono solo quando c'è qualcuno",
+  "Abweichungen: {0}": "Differenze: {0}",
+  "Aktiver Modus": "Modalità attiva",
+  "Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten.": "Tocco, avvicinamento e notifiche non riattivano il display. Può essere acceso solo da Home Assistant.",
+  "Danach weckt nichts mehr das Display am Gerät. Es lässt sich nur noch aus Home Assistant einschalten.": "Dopo questa modifica nulla riattiverà il display dal dispositivo. Potrà essere acceso solo da Home Assistant.",
+  "Der aktive Modus „{0}“ setzt hier: {1}. Der Wert dieser Zeile gilt wieder in Standard.": "La modalità attiva «{0}» imposta qui: {1}. Il valore di questa riga vale di nuovo in Standard.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Una modalità cambia più impostazioni insieme. Toccala per vederne le impostazioni: nome, pianificazione e tutto ciò che imposta diversamente da Standard. Poi modifica in ogni sezione i valori per questa modalità.",
+  "Einstellung suchen": "Cerca impostazione",
+  "Gesten im Schoner werden gesperrt: Annäherung weckt dann direkt ins Dashboard, der Schoner endet, bevor eine Geste ankommt.": "I gesti nel salvaschermo verranno bloccati: l’avvicinamento riattiva direttamente la dashboard e il salvaschermo termina prima che arrivi un gesto.",
+  "Nichts gefunden.": "Nessun risultato.",
+  "Noch keine. Wähle einen Bereich und ändere dort Werte für diesen Modus.": "Ancora nessuna. Scegli una sezione e modifica lì i valori per questa modalità.",
+  "Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist.": "Finché c’è qualcuno, la dashboard resta accesa. Il salvaschermo parte solo quando non c’è più nessuno.",
+  "Trotzdem ändern": "Modifica comunque",
+  "Wirklich ändern?": "Modificare davvero?",
+  "die normalen Einstellungen aller Bereiche": "le impostazioni normali di tutte le sezioni"
 }

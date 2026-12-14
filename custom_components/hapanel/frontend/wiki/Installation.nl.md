@@ -82,8 +82,7 @@ vergrendelrecht bij de NSPanel Pro, accu en camera bij tablets.
 <details>
 <summary>De pagina HA Panel in de zijbalk</summary>
 
-Kies bovenaan het display. Links staat de lijst met secties in de groepen *Weergave*, *Functies* en *Apparaat*, elk met een korte status; rechts de gekozen sectie. Op een telefoon verschijnt eerst de lijst, dan de sectie met een terugpijl. Vergrendelde instellingen tonen hun reden en leiden met *Wijzigen* naar de oorzaak; het *Overzicht* verzamelt ze onder *Meldingen*. Zelden gebruikte
-instellingen openen via tegels onderaan elke kaart (bijv. *Uiterlijk*, *Prestaties*). Een sectie kan direct gelinkt worden, bijv. `/hapanel#screen`.
+Kies bovenaan het display. Links staat de lijst met secties in de groepen *Weergave*, *Functies* en *Apparaat*, elk met een korte status; rechts de gekozen sectie. Op een telefoon verschijnt eerst de lijst, dan de sectie met een terugpijl. Vergrendelde instellingen tonen hun reden en leiden met *Wijzigen* naar de oorzaak; het *Overzicht* verzamelt ze onder *Meldingen*. Groepen instellingen openen als subpagina vanuit de lijst in elke kaart (bijv. *Uiterlijk*, *Prestaties*); de padregel erboven leidt terug. Het zoekveld boven de lijst met secties vindt elke instelling met haar sectie. De sectie *Modi* toont alle modi. Een sectie kan direct gelinkt worden, bijv. `/hapanel#screen`.
 Statuschips tonen verbinding, versies en belasting. *?* legt de pagina uit; het boekpictogram opent deze wiki; het
 info-pictogram van een kaart opent uitgebreide hulp. Het kaartmenu *⋮* zet een kaart terug of kopieert de instellingen
 naar andere displays.

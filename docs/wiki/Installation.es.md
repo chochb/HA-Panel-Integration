@@ -82,8 +82,7 @@ derecho de bloqueo en el NSPanel Pro, batería y cámara en tabletas.
 <details>
 <summary>La página HA Panel en la barra lateral</summary>
 
-Elige la pantalla arriba. A la izquierda está la lista de secciones en los grupos *Visualización*, *Funciones* y *Dispositivo*, cada una con un estado breve; a la derecha, la sección elegida. En el móvil aparece primero la lista y luego la sección con una flecha atrás. Los ajustes bloqueados muestran el motivo y llevan a la causa con *Cambiar*; el *Resumen* los reúne en *Avisos*. Los ajustes
-poco usados se abren con mosaicos al pie de cada tarjeta (p. ej. *Apariencia*, *Rendimiento*). Una sección se puede
+Elige la pantalla arriba. A la izquierda está la lista de secciones en los grupos *Visualización*, *Funciones* y *Dispositivo*, cada una con un estado breve; a la derecha, la sección elegida. En el móvil aparece primero la lista y luego la sección con una flecha atrás. Los ajustes bloqueados muestran el motivo y llevan a la causa con *Cambiar*; el *Resumen* los reúne en *Avisos*. Los grupos de ajustes se abren como subpágina desde la lista de cada tarjeta (p. ej. *Apariencia*, *Rendimiento*); la línea de ruta de arriba lleva de vuelta. El campo de búsqueda sobre la lista de secciones encuentra cada ajuste con su sección. La sección *Modos* muestra todos los modos. Una sección se puede
 enlazar directamente, p. ej. `/hapanel#screen`. Las pastillas de estado muestran conexión, versiones y carga. *?* explica
 la página; el icono de libro abre esta wiki; el icono de información de una tarjeta abre la ayuda detallada. El menú *⋮*
 de una tarjeta la restablece o copia sus ajustes a otras pantallas.

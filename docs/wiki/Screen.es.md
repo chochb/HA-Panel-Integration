@@ -144,8 +144,8 @@ Timbre → `light.turn_on` (panel). Ausente → `light.turn_off`.
 | Brillo automático, Oscuro hasta, Claro desde | brillo según el sensor de luz (independiente de *Apagar automáticamente*) |
 
 Tarjeta *Salvapantallas* en la sección *Pantalla* (interruptor en la cabecera; ajustes solo si está activada): contenido,
-reloj, tiempo, fuentes de fotos, entidades de información y reproductores; mosaicos *Gestos en el salvapantallas*,
-*Brillo del salvapantallas* (0 = como el panel) y *Diseño*. Tarjeta *Fotos*: mosaicos *Rotación de imágenes*,
+reloj, tiempo, fuentes de fotos, entidades de información y reproductores; subpáginas *Gestos en el salvapantallas*,
+*Brillo del salvapantallas* (0 = como el panel) y *Diseño*. Tarjeta *Fotos*: subpáginas *Rotación de imágenes*,
 *Legibilidad*, *Visualización del tiempo* y la barra *Probar*.
 
 </details>

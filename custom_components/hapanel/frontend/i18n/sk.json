@@ -1043,5 +1043,19 @@
   "Steuerung des Displays. Alles Einstellbare liegt in den Bereichen.": "Tu ovládate displej. Nastavenia konfigurujte v sekciách.",
   "Anwesenheit im Bereich Anwesenheit einschalten, dann kann der Bildschirm darauf reagieren.": "Zapnite prítomnosť v časti Prítomnosť; potom na ňu obrazovka môže reagovať.",
   "Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges und unter Bildschirm ein.": "Senzory, osoby, zariadenia alebo oblasti oznamujú displeju, či je niekto prítomný. Čo potom urobí, sa nastavuje v častiach Živé odznaky a Obrazovka.",
-  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Zapnite prítomnosť v časti Prítomnosť; potom sa živé aktivity a odznaky zobrazia len pri prítomnosti"
+  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Zapnite prítomnosť v časti Prítomnosť; potom sa živé aktivity a odznaky zobrazia len pri prítomnosti",
+  "Abweichungen: {0}": "Odchýlky: {0}",
+  "Aktiver Modus": "Aktívny režim",
+  "Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten.": "Dotyk, priblíženie ani oznámenie displej neprebudia. Dá sa zapnúť už len z Home Assistant.",
+  "Danach weckt nichts mehr das Display am Gerät. Es lässt sich nur noch aus Home Assistant einschalten.": "Potom už displej na samotnom zariadení nič neprebudí. Dá sa zapnúť už len z Home Assistant.",
+  "Der aktive Modus „{0}“ setzt hier: {1}. Der Wert dieser Zeile gilt wieder in Standard.": "Aktívny režim „{0}“ tu nastavuje: {1}. Hodnota tohto riadka platí znova v režime Štandard.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Režim mení viac nastavení naraz. Ťuknutím zobrazíte jeho nastavenia: názov, rozvrh a všetko, čo nastavuje inak ako Štandard. Potom v každej sekcii zmeňte hodnoty pre tento režim.",
+  "Einstellung suchen": "Hľadať nastavenie",
+  "Gesten im Schoner werden gesperrt: Annäherung weckt dann direkt ins Dashboard, der Schoner endet, bevor eine Geste ankommt.": "Gestá v šetriči budú uzamknuté: priblíženie potom prebudí priamo dashboard a šetrič sa skončí skôr, než gesto dorazí.",
+  "Nichts gefunden.": "Nič sa nenašlo.",
+  "Noch keine. Wähle einen Bereich und ändere dort Werte für diesen Modus.": "Zatiaľ žiadne. Vyberte sekciu a zmeňte tam hodnoty pre tento režim.",
+  "Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist.": "Kým je niekto prítomný, dashboard zostáva zapnutý. Šetrič sa spustí až vtedy, keď tam nikto nie je.",
+  "Trotzdem ändern": "Napriek tomu zmeniť",
+  "Wirklich ändern?": "Naozaj zmeniť?",
+  "die normalen Einstellungen aller Bereiche": "bežné nastavenia všetkých sekcií"
 }

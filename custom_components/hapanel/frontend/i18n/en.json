@@ -1043,5 +1043,19 @@
   "Steuerung des Displays. Alles Einstellbare liegt in den Bereichen.": "Control the display here. Configure settings in the sections.",
   "Anwesenheit im Bereich Anwesenheit einschalten, dann kann der Bildschirm darauf reagieren.": "Turn on presence in the Presence section; then the screen can react to it.",
   "Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges und unter Bildschirm ein.": "Sensors, persons, devices or areas tell the display whether someone is there. What it does then is set under Live badges and Screen.",
-  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Turn on presence in the Presence section; then live activities and badges only appear when someone is there"
+  "Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist": "Turn on presence in the Presence section; then live activities and badges only appear when someone is there",
+  "Abweichungen: {0}": "Overrides: {0}",
+  "Aktiver Modus": "Active mode",
+  "Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten.": "Touch, approach and notification do not wake the display. It can only be switched on from Home Assistant.",
+  "Danach weckt nichts mehr das Display am Gerät. Es lässt sich nur noch aus Home Assistant einschalten.": "After this, nothing wakes the display on the device itself. It can only be switched on from Home Assistant.",
+  "Der aktive Modus „{0}“ setzt hier: {1}. Der Wert dieser Zeile gilt wieder in Standard.": "The active mode “{0}” sets this to: {1}. The value of this row applies again in Standard.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "A mode changes several settings at once. Tap one to see its settings: name, schedule and everything it sets differently from Standard. Then change the values for this mode in any section.",
+  "Einstellung suchen": "Search settings",
+  "Gesten im Schoner werden gesperrt: Annäherung weckt dann direkt ins Dashboard, der Schoner endet, bevor eine Geste ankommt.": "Gestures in the screensaver will be locked: approach then wakes straight to the dashboard, and the screensaver ends before a gesture arrives.",
+  "Nichts gefunden.": "Nothing found.",
+  "Noch keine. Wähle einen Bereich und ändere dort Werte für diesen Modus.": "None yet. Pick a section and change values for this mode there.",
+  "Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist.": "While someone is present, the dashboard stays on. The screensaver only starts once nobody is there.",
+  "Trotzdem ändern": "Change anyway",
+  "Wirklich ändern?": "Really change?",
+  "die normalen Einstellungen aller Bereiche": "the normal settings of all sections"
 }

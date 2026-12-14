@@ -89,13 +89,13 @@ const ROWS = {
 // ab 0.60.0: Bereiche als zweite Reiterzeile (URL-Anker #<bereich>, zuletzt gewählter je Browser gemerkt)
 // ab 0.64.0: Bildschirm und Schoner in einem Reiter (Schoner-Karten rechts)
 // ab 3.1.0: Liste + Detail statt Reiterzeile; 12 Bereiche in Gruppen (AREA_GROUPS), Symbol je Bereich (AREA_ICON)
-const AREAS = [["overview", "Übersicht"], ["dash", "Dashboard und Aussehen"], ["screen", "Bildschirm"], ["saver", "Bildschirmschoner"],
+const AREAS = [["overview", "Übersicht"], ["dash", "Dashboard und Aussehen"], ["screen", "Bildschirm"], ["saver", "Bildschirmschoner"], ["modes", "Modi"],
   ["badges", "Live-Badges"], ["voice", "Sprachassistent"], ["gestures", "Gesten und Tasten"], ["thermostat", "Thermostat"],
   ["hardware", "Hardware"], ["presence", "Anwesenheit"], ["battery", "Akkuautomatik"], ["system", "System"]];
-const AREA_GROUPS = [["", ["overview"]], ["Anzeige", ["dash", "screen", "saver"]], ["Funktionen", ["badges", "voice", "gestures", "thermostat"]],
+const AREA_GROUPS = [["", ["overview"]], ["Anzeige", ["dash", "screen", "saver", "modes"]], ["Funktionen", ["badges", "voice", "gestures", "thermostat"]],
   ["Gerät", ["hardware", "presence", "battery", "system"]]];
 const AREA_ICON = { overview: ["mdi:home-variant-outline", "var(--blue-grey-color, #607d8b)"], dash: ["mdi:view-dashboard-outline", "var(--indigo-color, #3f51b5)"],
-  screen: ["mdi:monitor", "var(--blue-color, #2196f3)"], saver: ["mdi:image-filter-hdr", "var(--purple-color, #9c27b0)"],
+  screen: ["mdi:monitor", "var(--blue-color, #2196f3)"], saver: ["mdi:image-filter-hdr", "var(--purple-color, #9c27b0)"], modes: ["mdi:tune-variant", "var(--deep-purple-color, #673ab7)"],
   badges: ["mdi:bell-badge-outline", "var(--amber-color, #ffc107)"], voice: ["mdi:microphone-outline", "var(--pink-color, #e91e63)"],
   gestures: ["mdi:gesture-tap", "var(--green-color, #4caf50)"], thermostat: ["mdi:thermostat", "var(--orange-color, #ff9800)"],
   hardware: ["mdi:chip", "var(--teal-color, #009688)"], presence: ["mdi:motion-sensor", "var(--cyan-color, #00bcd4)"],
@@ -204,14 +204,34 @@ const css = `
   .lockwhy { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 6px 6px 6px 10px; border-radius: 8px; cursor: default;
              background: color-mix(in srgb, var(--warning-color, #ffa600) 16%, transparent); color: var(--primary-text-color); }
   .lockwhy > span { flex: 1; min-width: 0; }
+  .lockwhy.solo { margin: 8px 0; }
+  .lockwhy.info { background: color-mix(in srgb, var(--primary-color) 12%, transparent); }
+  /* ab 3.1.0b2: Unterseiten statt Kacheln, Suche über der Bereichsliste */
+  .sublist { margin: 12px -12px 0; }
+  .sublist .navi { border-radius: 8px; }
+  .sublist .navi .car { display: block; }
+  .sublist .navi:disabled { cursor: default; color: inherit; } .sublist .navi:disabled:hover { background: none; }
+  .pagehead.deep { display: flex; }
+  .crumb { display: inline-flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+  .crumb button { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--secondary-text-color); cursor: pointer; }
+  .crumb button:hover, .crumb button:focus-visible { color: var(--primary-color); outline: none; }
+  .crumb .sep { color: var(--secondary-text-color); }
+  .searchbox { padding: 4px 4px 8px; }
+  .searchbox input.search { width: 100%; box-sizing: border-box; height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--divider-color); background: var(--ha-card-background, var(--card-background-color, #fff));
+            color: var(--primary-text-color); font: inherit; outline: none; }
+  .searchbox input.search:focus { border-color: var(--primary-color); }
+  .nores { padding: 16px 12px; }
+  @keyframes hpHit { 0%, 60% { background: color-mix(in srgb, var(--primary-color) 22%, transparent); } 100% { background: transparent; } }
+  .row.hit { animation: hpHit 2.4s ease-out; border-radius: 8px; }
+  @media (prefers-reduced-motion: reduce) { .row.hit { animation: none; outline: 2px solid var(--primary-color); } }
   .lockwhy > button { background: none; border: 0; color: var(--primary-color); font: inherit; font-weight: 500; cursor: pointer; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
   @media (max-width: 870px) {
     .shell { grid-template-columns: minmax(0, 1fr); }
     .shell.v-nav .main, .shell.v-page .side { display: none; }
     .side { position: static; max-height: none; }
-    .navi { background: var(--ha-card-background, var(--card-background-color, #fff)); margin-bottom: 2px; border-radius: 4px; }
-    .navi.on { background: var(--ha-card-background, var(--card-background-color, #fff)); } .navi.on .gn { color: inherit; }
-    .navi.first { border-top-left-radius: 12px; border-top-right-radius: 12px; } .navi.last { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+    .side .navi { background: var(--ha-card-background, var(--card-background-color, #fff)); margin-bottom: 2px; border-radius: 4px; }
+    .side .navi.on { background: var(--ha-card-background, var(--card-background-color, #fff)); } .navi.on .gn { color: inherit; }
+    .side .navi.first { border-top-left-radius: 12px; border-top-right-radius: 12px; } .side .navi.last { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
     .navi .car { display: block; }
     .pagehead { display: flex; }
     .main.one .wrap { max-width: none; }
@@ -801,7 +821,13 @@ class HaPanelPanel extends HTMLElement {
       if (Object.prototype.hasOwnProperty.call(this, k)) { const v = this[k]; delete this[k]; this[k] = v; }
     }
     // ab 0.60.0: Bereich per URL-Anker (#screen …), z. B. aus dem Wiki verlinkt
-    this._onHash = this._onHash || (() => { const h = (location.hash || "").slice(1); if (this._labels.AREAS.some(([a]) => a === h) && this._data && (h !== this._area || this._view !== "page")) { this._area = h; this._view = "page"; this._render(); } });
+    this._onHash = this._onHash || (() => {
+      const [h, hs] = (location.hash || "").slice(1).split("/");
+      if (!this._labels.AREAS.some(([a]) => a === h) || !this._data) return;
+      const sub = this._subOf(h, hs), cur = this._subp;
+      if (h === this._area && this._view === "page" && (sub?.key || "") === (cur?.key || "") && (sub?.id || "") === (cur?.id || "")) return;
+      this._area = h; this._subp = sub; this._view = "page"; this._modal = null; this._render();
+    });
     window.addEventListener("hashchange", this._onHash);
     if (this._timer) return;
     this._timer = setInterval(() => {
@@ -1215,24 +1241,44 @@ class HaPanelPanel extends HTMLElement {
     if (!areas.includes(area)) area = this._area = "overview";
     // ab 3.0.2: Modus-Ebene (Pille „Einstellungen für“) – Bereiche zeigen dann die Einstellungen des gewählten Modus
     const ml = this._modeLayerOf(d);
-    const build = {
-      overview: () => this._areaOverview(d), dash: () => [[this._lookCard(d)], []], screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
-      badges: () => [[this._liveBadges(d)], []], voice: () => [[this._voice(d)], []], gestures: () => [[this._gestures(d)], []],
-      thermostat: () => this._thermostat(d), hardware: () => [[this._features(d)], []], presence: () => [[this._presence(d)], []],
-      battery: () => [[this._battery(d)], []], system: () => this._areaSystem(d),
-    }[area];
+    const build = this._areaBuild(d, area);
+    if (this._subp && this._subp.area !== area) this._subp = null;
+    this._subCap = null;
     const [left, right] = ml ? this._modeLayerArea(d, ml, area, build) : build();
-    const lc = left.filter(Boolean), rc = right.filter(Boolean);
+    const cap = this._subp ? this._subCap : null;
+    this._subCap = null;
+    if (this._subp && !cap) this._subp = null;  // Gruppe gibt es (auf diesem Gerät) nicht → Bereich zeigen
+    const lc = cap ? [this._card(cap.g.title, null, ...cap.rows)] : left.filter(Boolean), rc = cap ? [] : right.filter(Boolean);
     w.append(this._statusBar(d), ...(ml ? [this._modeBanner(d, ml)] : []), this._el("div", { class: "col" }, ...lc), ...(rc.length ? [this._el("div", { class: "col" }, ...rc)] : []));
-    const main = this._el("div", { class: `main${rc.length ? "" : " one"}` }, this._el("div", { class: "pagehead" },
-      this._el("button", { class: "back", type: "button", title: this._t("Zurück"), "aria-label": this._t("Zurück"), onclick: () => { this._view = "nav"; this._modal = null; this._hideTip(); this._render(); } }, "←"),
-      this._el("span", {}, this._labels.AREAS.find(([k]) => k === area)?.[1] || "")), w);
+    const aname = this._labels.AREAS.find(([k]) => k === area)?.[1] || "";
+    const main = this._el("div", { class: `main${rc.length ? "" : " one"}` }, this._el("div", { class: `pagehead${cap ? " deep" : ""}` },
+      this._el("button", { class: "back", type: "button", title: this._t("Zurück"), "aria-label": this._t("Zurück"),
+        onclick: () => { if (this._subp) { this._closeSub(); return; } this._view = "nav"; this._modal = null; this._hideTip(); this._render(); } }, "←"),
+      cap ? this._el("span", { class: "crumb" }, this._el("button", { type: "button", onclick: () => this._closeSub() }, aname), this._el("span", { class: "sep" }, "›"), this._el("span", {}, cap.g.title))
+        : this._el("span", {}, aname)), w);
     r.append(this._el("div", { class: `shell v-${this._view === "page" ? "page" : "nav"}` }, this._nav(d, areas, area), main));
+    if (this._hit) {
+      const hit = this._hit; this._hit = null;
+      queueMicrotask(() => {
+        const row = [...r.querySelectorAll(".main .row")].find((x) => x.querySelector(":scope > label > .lt")?.childNodes[0]?.textContent?.trim() === hit);
+        if (row) { row.classList.add("hit"); try { row.scrollIntoView({ block: "center" }); } catch (e) { /* egal */ } }
+      });
+    }
     if (area === "thermostat" && !ml) { const bar = this._saveBar(d); if (bar) { r.append(bar); w.style.paddingBottom = "72px"; } }
     if (!this._focusOut) {
       this._focusOut = true;
       this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
     }
+  }
+
+  // Bauer je Bereich: liefert [linke Spalte, rechte Spalte]
+  _areaBuild(d, area) {
+    return {
+      overview: () => this._areaOverview(d), dash: () => [[this._lookCard(d)], []], screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
+      badges: () => [[this._liveBadges(d)], []], voice: () => [[this._voice(d)], []], gestures: () => [[this._gestures(d)], []],
+      thermostat: () => this._thermostat(d), hardware: () => [[this._features(d)], []], presence: () => [[this._presence(d)], []],
+      battery: () => [[this._battery(d)], []], system: () => this._areaSystem(d), modes: () => this._areaModes(d),
+    }[area];
   }
 
   // Statuspillen über jedem Bereich (wieder ab 0.60.0b5), am Ende Knopf zur Geräteseite in HA
@@ -1565,12 +1611,13 @@ class HaPanelPanel extends HTMLElement {
   // --- Bereiche (ab 0.60.0) ---
   _areaKey() {
     if (!this._area) {
-      const h = (location.hash || "").slice(1);
+      const [h, hs] = (location.hash || "").slice(1).split("/");
       let s = null;
       try { s = localStorage.getItem("hapanel.area"); } catch (e) { /* ohne Speicher */ }
       const ok = (k) => this._labels.AREAS.some(([a]) => a === k);
       const old = (k) => (k === "features" ? "hardware" : k);  // „features“ (bis 3.0.x) ist aufgeteilt; Hardware ist der Rest davon
       if (!this._view) this._view = ok(old(h)) ? "page" : "nav";  // schmal: mit Anker direkt in den Bereich, sonst zur Liste
+      if (hs && ok(old(h))) this._subp = this._subOf(old(h), hs);
       this._area = ok(old(h)) ? old(h) : ok(old(s)) ? old(s) : "overview";  // „look“ (bis 0.61.0b9) gibt es nicht mehr → Übersicht
     }
     return this._area;
@@ -1579,6 +1626,7 @@ class HaPanelPanel extends HTMLElement {
   _go(area) {
     if (area === this._area) return;
     this._area = area;
+    this._subp = null;
     this._modal = null;
     try { localStorage.setItem("hapanel.area", area); } catch (e) { /* ohne Speicher */ }
     try { history.replaceState(history.state, "", `${location.pathname}${location.search}#${area}`); } catch (e) { /* egal */ }
@@ -1589,7 +1637,11 @@ class HaPanelPanel extends HTMLElement {
   // Bereich öffnen, auch den gerade gewählten (schmal: von der Liste in den Bereich)
   _goTo(area) {
     this._view = "page";
-    if (area === this._area) { this._modal = null; this._render(); } else this._go(area);
+    if (area === this._area) {
+      this._modal = null;
+      if (this._subp) { this._closeSub(); return; }
+      this._render();
+    } else this._go(area);
     try { this.scrollIntoView({ block: "start" }); } catch (e) { /* egal */ }
   }
 
@@ -1598,6 +1650,8 @@ class HaPanelPanel extends HTMLElement {
     const no = new Set();
     if (!d.relays && !d.thermostat?.enabled) no.add("thermostat");
     if (!(d.features || []).includes("battery") && d.battery_state?.level == null) no.add("battery");
+    if (!this._idx && !this._modeLoad(d)) no.add("modes");  // Modi erst zeigen, wenn sie geladen sind
+    if (this._idx && !this._modeData) no.add("modes");
     return AREAS.map(([k]) => k).filter((k) => !no.has(k));
   }
 
@@ -1615,28 +1669,20 @@ class HaPanelPanel extends HTMLElement {
       thermostat: d.thermostat?.enabled ? [d.thermo_state?.current != null ? `${d.thermo_state.current} °C` : null, d.thermo_state?.target != null ? this._t("Soll {0} °C", d.thermo_state.target) : null].filter(Boolean).join(" · ") || this._t("an") : this._t("aus"),
       hardware: this._t("Bluetooth-Proxy {0}", this._txt(d, "bt_proxy") || "–"),
       presence: on(d.presence?.enabled), battery: on(d.battery_auto?.enabled),
+      modes: ((md) => (md && md.dev === d.id ? (md.modes.find((m) => m.id === md.states?.[d.id]?.id)?.name || md.standard) : null))(this._modeData),
       system: [this._t("Kanal {0}", this._labels.CHANNEL_LABEL[d.settings?.update_channel?.value] || "–"), `adb ${this._txt(d, "adb") || "–"}`].join(" · "),
     };
   }
 
   // Bereichsliste (links bzw. schmal als Startseite), nach Gruppen
   _nav(d, areas, area) {
-    const sum = this._areaSum(d);
-    const hints = this._conflicts(d).length;
     const nav = this._el("nav", { class: "side", "aria-label": this._t("Bereiche") });
-    for (const [g, keys] of AREA_GROUPS) {
-      const ks = keys.filter((k) => areas.includes(k));
-      if (!ks.length) continue;
-      if (g) nav.append(this._el("div", { class: "navg" }, this._t(g)));
-      ks.forEach((k, i) => {
-        const gi = this._el("span", { class: "gi" }); gi.style.setProperty("--gc", AREA_ICON[k][1]);
-        if (customElements.get("ha-icon")) { const ic = document.createElement("ha-icon"); ic.icon = AREA_ICON[k][0]; gi.append(ic); } else gi.append("•");
-        nav.append(this._el("button", { class: `navi${k === area ? " on" : ""}${i ? "" : " first"}${i === ks.length - 1 ? " last" : ""}`, type: "button",
-          "aria-current": k === area ? "page" : null, onclick: () => this._goTo(k) }, gi,
-        this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, this._labels.AREAS.find(([x]) => x === k)[1]), sum[k] ? this._el("span", { class: "gs" }, sum[k]) : null),
-        k === "overview" && hints ? this._el("span", { class: "nb" }, String(hints)) : null, this._el("span", { class: "car" }, "›")));
-      });
-    }
+    const box = this._el("div", { class: "navlist" });
+    const inp = this._el("input", { class: "search", type: "search", placeholder: this._t("Einstellung suchen"), "aria-label": this._t("Einstellung suchen"), value: this._q || "",
+      oninput: (ev) => { const was = (this._q || "").trim(); this._q = ev.target.value; if (!was) this._sidx = null; this._navFill(box, d, areas, area); },
+      onkeydown: (ev) => { if (ev.key === "Escape" && this._q) { ev.stopPropagation(); this._q = ""; ev.target.value = ""; this._navFill(box, d, areas, area); } } });
+    nav.append(this._el("div", { class: "searchbox" }, inp), box);
+    this._navFill(box, d, areas, area);
     return nav;
   }
 
@@ -1644,7 +1690,7 @@ class HaPanelPanel extends HTMLElement {
   // Jede Regel: Schlüssel, Bereich der gesperrten Zeile, Bezeichnung, Grund, Bereich der Ursache (Knopf „Ändern“).
   _rules(d) {
     const sv = d.saver || {};
-    const feat = (key, f) => { const why = this._lock(d, key); return why && d.entities?.[key] ? { key, area: "screen", label: this._labels.LABEL[key], why, go: "hardware" } : null; };
+    const feat = (key, f) => { const why = this._lock(d, key); return why && (d.entities?.[key] || d.settings?.[key]) ? { key, area: "screen", label: this._labels.LABEL[key], why, go: "hardware" } : null; };
     const relay = d.thermostat?.enabled ? `relay_${(d.thermostat.relay || 0) + 1}` : null;
     return [
       feat("proximity_action"), feat("auto_brightness"),
@@ -1654,7 +1700,53 @@ class HaPanelPanel extends HTMLElement {
         ? { key: "badges_saver", area: "badges", label: this._t("Im Bildschirmschoner"), why: this._t("Der Bildschirmschoner ist aus."), go: "saver", active: !!d.badges?.saver } : null,
       relay && (d.features || []).includes(relay)
         ? { key: relay, area: "hardware", label: this._labels.FEATURE_NAMES[relay] || relay, why: this._t("Schaltet das Thermostat. Erst das Thermostat ausschalten oder ein anderes Relais wählen."), go: "thermostat", active: false } : null,
+      // Hinweise ohne Sperre: Einstellungen, die zusammen etwas anderes bewirken als erwartet
+      sv.enabled && d.presence?.enabled && d.presence.present === "on"
+        ? { key: "hint:saver_presence", area: "saver", label: this._t("Bildschirmschoner"), why: this._t("Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist."), go: "screen" } : null,
+      this._noWake(d) ? { key: "hint:no_wake", area: "screen", label: this._t("Aufwecken"), why: this._t("Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten."), go: "screen" } : null,
     ].filter(Boolean);
+  }
+
+  // Nichts weckt das Display am Gerät (changes: geplante Änderung { Schlüssel: Wert } für die Rückfrage)
+  _noWake(d, changes = {}) {
+    const v = (k) => (k in changes ? changes[k] : this._val(d, k));
+    const has = (k) => !!(d.entities?.[k] || d.settings?.[k]);
+    if (!has("wake_on_touch") || v("wake_on_touch") !== false) return false;
+    const none = (k) => !has(k) || !!this._lock(d, k) || v(k) === "none";
+    return none("proximity_action") && none("notification_action");
+  }
+
+  // ab 3.1.0b2 (HP-146): Folgen einer Änderung, die eine Rückfrage verdienen (leer = einfach ändern)
+  _ask(d, key, value) {
+    const out = [];
+    const sv = d.saver || {};
+    if (key === "proximity_action" && value === "on" && sv.enabled && sv.gestures !== false)
+      out.push(this._t("Gesten im Schoner werden gesperrt: Annäherung weckt dann direkt ins Dashboard, der Schoner endet, bevor eine Geste ankommt."));
+    if (["wake_on_touch", "proximity_action", "notification_action"].includes(key) && !this._noWake(d) && this._noWake(d, { [key]: value }))
+      out.push(this._t("Danach weckt nichts mehr das Display am Gerät. Es lässt sich nur noch aus Home Assistant einschalten."));
+    return out;
+  }
+
+  _guard(d, key, value, run) {
+    const q = this._ask(d, key, value);
+    if (!q.length) { run(); return; }
+    this._openModal({ title: this._t("Wirklich ändern?"), body: () => [...q.map((x) => this._el("p", {}, x)),
+      this._el("div", { class: "trybar" }, this._el("div", { class: "btns" },
+        this._el("button", { class: "t", type: "button", "data-autofocus": "", onclick: () => this._closeModal() }, this._t("Abbrechen")),
+        this._el("button", { class: "t danger", type: "button", onclick: () => { this._closeModal(); run(); } }, this._t("Trotzdem ändern"))))] });
+  }
+
+  // Zeile, deren Wert der gerade aktive Modus überschreibt: Hinweis darunter, „Ändern“ öffnet den Modus
+  _modeNote(d, key, row) {
+    const md = this._modeData;
+    if (!row || !md || md.dev !== d.id || this._modeCtx) return row;
+    const id = md.states?.[d.id]?.id;
+    const m = id && id !== "standard" ? md.modes.find((x) => x.id === id) : null;
+    const v = m ? this._modeEff(d, m, key) : undefined;
+    if (v === undefined) return row;
+    row.append(this._el("div", { class: "lockwhy info" }, this._el("span", {}, this._t("Der aktive Modus „{0}“ setzt hier: {1}. Der Wert dieser Zeile gilt wieder in Standard.", m.name, this._modeVal(key, v))),
+      this._el("button", { type: "button", onclick: () => { this._modeLayer = m.id; this._render(); } }, this._t("Ändern"))));
+    return row;
   }
 
   _rule(d, key) { return this._rules(d).find((x) => x.key === key) || null; }
@@ -1670,7 +1762,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // Zeile einer Display-Einstellung nach Schlüssel (Bezeichnung und Hilfe aus ROWS)
-  _r(d, key, label) { const mr = this._modeHook(d, key); if (mr) return mr; const [l, h] = this._labels.ROWS[key] || [key]; return this._entRow(d, key, label || l, h); }
+  _r(d, key, label) { const mr = this._modeHook(d, key); if (mr) return mr; const [l, h] = this._labels.ROWS[key] || [key]; return this._modeNote(d, key, this._entRow(d, key, label || l, h)); }
 
   // Karte aus Zeilen; adv = [Schlüssel, Gruppen] für die Untermenü-Kacheln (_tiles). Ohne Zeilen keine Karte.
   _box(title, help, rows, adv) {
@@ -1684,51 +1776,133 @@ class HaPanelPanel extends HTMLElement {
   // groups: [{ id, icon (mdi), color (CSS-Farbe), title, sum, rows }]; leere Gruppen fallen weg. Je Karte (key) höchstens eine offen, im Browser gemerkt.
   _tiles(key, groups) {
     // rows darf eine Funktion sein (erst beim Öffnen gebaut, z. B. Schoner-Inhalte mit Entitätsauswahl)
+    // ab 3.1.0b2: Liste mit Kurzfassung; Antippen öffnet die Gruppe als Unterseite (statt Kachel + Feld darunter)
     const gs = (groups || []).filter((g) => g && (typeof g.rows === "function" || (g.rows || []).filter(Boolean).length));
     if (!gs.length) return null;
-    const openId = this._tileOpen().get(key);
-    const open = gs.find((g) => g.id === openId);
-    const icon = (g) => { const e = this._el("span", { class: "gi" }); if (g.color) e.style.setProperty("--gc", g.color);
-      if (customElements.get("ha-icon")) { const i = document.createElement("ha-icon"); i.icon = g.icon || "mdi:tune-variant"; e.append(i); } else e.append("•"); return e; };
-    const grid = this._el("div", { class: "gtiles", role: "group" }, gs.map((g) => this._el("button", {
-      class: `gtile${g === open ? " on" : ""}`, type: "button", "aria-expanded": String(g === open), onclick: () => this._tileToggle(key, g.id) },
-    icon(g), this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, g.title), g.sum ? this._el("span", { class: "gs" }, g.sum) : null))));
-    if (!open) return grid;
-    const ic = icon(open); ic.className = "gph";
-    // ab 3.0.0b9: Hilfe (Fenster bzw. Wiki) einer früheren eigenen Karte hängt jetzt am Titel ihrer Kachel
-    const ht = this._el("span", { class: "gpt" }, open.title);
-    const hk = open.help === false ? null : open.help || open.title;
-    const ref = hk && this._wikiRef(hk);
-    if (ref) this._info(`card:${hk}`, hk, () => this._openWiki(ref), ht);
-    const panel = this._el("div", { class: `gpanel${this._tileAnim === key ? " in" : ""}`, role: "region", "aria-label": open.title, "data-tk": key },
-      this._el("div", { class: "gpanel-head" }, ic, ht,
-        this._el("button", { type: "button", title: this._t("Schließen"), "aria-label": this._t("Schließen"), onclick: () => this._tileToggle(key, open.id) }, "✕")),
-      ...(typeof open.rows === "function" ? open.rows() : open.rows).filter(Boolean));
-    return this._el("div", {}, grid, panel);
-  }
-
-  _tileOpen() {
-    if (!this._tileMap) {
-      let a = {};
-      try { a = JSON.parse(localStorage.getItem("hapanel.tiles") || "{}"); } catch (e) { /* ohne Speicher */ }
-      this._tileMap = new Map(Object.entries(a && typeof a === "object" ? a : {}));
+    const rowsOf = (g) => (typeof g.rows === "function" ? g.rows() : g.rows).filter(Boolean);
+    if (this._idx) {
+      for (const g of gs) {
+        const sub = { key, id: g.id, title: g.title };
+        this._idx.out.push({ t: g.title, area: this._idx.area, sub, head: true });
+        try { this._idxAdd(rowsOf(g), sub); } catch (e) { /* Gruppe ohne Suchtreffer */ }
+      }
+    } else {
+      const sp = this._subp;
+      const open = sp && sp.key === key ? gs.find((g) => g.id === sp.id) : null;
+      if (open) this._subCap = { g: open, rows: rowsOf(open) };
     }
-    return this._tileMap;
+    return this._el("div", { class: "sublist" }, gs.map((g) => {
+      const gi = this._el("span", { class: "gi" }); if (g.color) gi.style.setProperty("--gc", g.color);
+      if (customElements.get("ha-icon")) { const i = document.createElement("ha-icon"); i.icon = g.icon || "mdi:tune-variant"; gi.append(i); } else gi.append("•");
+      return this._el("button", { class: "navi", type: "button", onclick: () => this._openSub(key, g.id) }, gi,
+        this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, g.title), g.sum ? this._el("span", { class: "gs" }, g.sum) : null),
+        this._el("span", { class: "car" }, "›"));
+    }));
   }
 
-  _tileToggle(key, id) {
-    const m = this._tileOpen();
-    const closing = m.get(key) === id;
-    const done = () => {
-      closing ? m.delete(key) : m.set(key, id);
-      try { localStorage.setItem("hapanel.tiles", JSON.stringify(Object.fromEntries(m))); } catch (e) { /* ohne Speicher */ }
-      this._tileAnim = closing ? null : key;
-      this._render();
-      this._tileAnim = null;
-    };
-    // ab 3.0.0rc2: Untermenü blendet weich aus bzw. ein
-    const p = closing && !matchMedia?.("(prefers-reduced-motion: reduce)").matches ? [...this.shadowRoot.querySelectorAll(".gpanel")].find((x) => x.dataset.tk === key) : null;
-    if (p) { p.classList.add("out"); setTimeout(done, 140); } else done();
+  // Unterseite eines Bereichs öffnen bzw. schließen; der Anker (#bereich/gruppe.id) macht „Zurück“ im Browser und Links möglich
+  _openSub(key, id) {
+    this._subp = { area: this._area, key, id };
+    this._modal = null; this._hideTip();
+    try { history.pushState(history.state, "", `${location.pathname}${location.search}#${this._area}/${key}.${id}`); } catch (e) { /* egal */ }
+    this._render();
+    try { this.scrollIntoView({ block: "start" }); } catch (e) { /* egal */ }
+  }
+
+  _closeSub() {
+    this._subp = null;
+    this._modal = null; this._hideTip();
+    try { history.replaceState(history.state, "", `${location.pathname}${location.search}#${this._area}`); } catch (e) { /* egal */ }
+    this._render();
+  }
+
+  _subOf(area, s) {
+    const i = (s || "").indexOf(".");
+    return i > 0 ? { area, key: s.slice(0, i), id: s.slice(i + 1) } : null;
+  }
+
+  // --- Suche (ab 3.1.0b2): alle Einstellungen des Displays mit Bereich und Unterseite ---
+  _idxAdd(nodes, sub) {
+    for (const n of [].concat(nodes).flat().filter((x) => x && x.querySelectorAll)) {
+      const rows = [...(n.matches?.(".row") ? [n] : []), ...n.querySelectorAll(".row")];
+      for (const r of rows) {
+        if (this._idx.seen.has(r)) continue;
+        this._idx.seen.add(r);
+        const t = r.querySelector(":scope > label > .lt")?.childNodes[0]?.textContent?.trim();
+        if (t) this._idx.out.push({ t, area: this._idx.area, sub });
+      }
+    }
+  }
+
+  _searchIndex(d) {
+    const keep = { tips: this._tips, cap: this._subCap, ctx: this._modeCtx };
+    const idx = this._idx = { out: [], seen: new WeakSet(), area: null };
+    for (const a of this._areasFor(d)) {
+      idx.area = a;
+      idx.out.push({ t: this._labels.AREAS.find(([k]) => k === a)[1], area: a, sub: null, head: true });
+      try { this._idxAdd(this._areaBuild(d, a)().flat().filter(Boolean), null); } catch (e) { /* Bereich ohne Suchtreffer */ }
+    }
+    this._idx = null;
+    this._tips = keep.tips; this._subCap = keep.cap; this._modeCtx = keep.ctx;
+    return idx.out;
+  }
+
+  _searchHits(d, q) {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    if (!this._sidx || this._sidx.dev !== d.id) this._sidx = { dev: d.id, list: this._searchIndex(d) };
+    const an = (a) => this._labels.AREAS.find(([k]) => k === a)[1];
+    const seen = new Set();
+    const hits = [];
+    for (const e of this._sidx.list) {
+      const own = e.t.toLowerCase();
+      const all = `${own} ${an(e.area)} ${e.sub?.title || ""}`.toLowerCase();
+      if (!words.every((w) => all.includes(w))) continue;
+      const id = `${e.area}|${e.sub?.key || ""}|${e.sub?.id || ""}|${e.t}`;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      hits.push({ ...e, rank: words.every((w) => own.includes(w)) ? (e.head ? 1 : 0) : 2 });
+    }
+    return hits.sort((x, y) => x.rank - y.rank).slice(0, 40);
+  }
+
+  _searchGo(e) {
+    this._subp = e.sub ? { area: e.area, key: e.sub.key, id: e.sub.id } : null;
+    this._hit = e.head ? null : e.t;
+    this._view = "page"; this._modal = null; this._hideTip();
+    this._area = e.area;
+    try { localStorage.setItem("hapanel.area", e.area); } catch (err) { /* ohne Speicher */ }
+    try { history.replaceState(history.state, "", `${location.pathname}${location.search}#${e.area}${e.sub ? `/${e.sub.key}.${e.sub.id}` : ""}`); } catch (err) { /* egal */ }
+    this._render();
+  }
+
+  // Liste links: Bereiche oder, solange gesucht wird, die Treffer
+  _navFill(box, d, areas, area) {
+    box.replaceChildren();
+    const q = (this._q || "").trim();
+    const an = (a) => this._labels.AREAS.find(([k]) => k === a)[1];
+    const icon = (k) => { const gi = this._el("span", { class: "gi" }); gi.style.setProperty("--gc", AREA_ICON[k][1]);
+      if (customElements.get("ha-icon")) { const ic = document.createElement("ha-icon"); ic.icon = AREA_ICON[k][0]; gi.append(ic); } else gi.append("•"); return gi; };
+    if (q) {
+      const hits = this._searchHits(d, q);
+      if (!hits.length) { box.append(this._el("div", { class: "muted nores" }, this._t("Nichts gefunden."))); return; }
+      hits.forEach((e, i) => box.append(this._el("button", { class: `navi${i ? "" : " first"}${i === hits.length - 1 ? " last" : ""}`, type: "button", onclick: () => this._searchGo(e) }, icon(e.area),
+        this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, e.t),
+          this._el("span", { class: "gs" }, [an(e.area), e.sub && e.sub.title !== e.t ? e.sub.title : null].filter((x) => x && x !== e.t).join(" › ") || this._t("Bereich"))),
+        this._el("span", { class: "car" }, "›"))));
+      return;
+    }
+    const sum = this._areaSum(d);
+    const hints = this._conflicts(d).length;
+    for (const [g, keys] of AREA_GROUPS) {
+      const ks = keys.filter((k) => areas.includes(k));
+      if (!ks.length) continue;
+      if (g) box.append(this._el("div", { class: "navg" }, this._t(g)));
+      ks.forEach((k, i) => box.append(this._el("button", { class: `navi${k === area ? " on" : ""}${i ? "" : " first"}${i === ks.length - 1 ? " last" : ""}`, type: "button",
+        "aria-current": k === area ? "page" : null, onclick: () => this._goTo(k) }, icon(k),
+      this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, an(k)), sum[k] ? this._el("span", { class: "gs" }, sum[k]) : null),
+      k === "overview" && hints ? this._el("span", { class: "nb" }, String(hints)) : null, this._el("span", { class: "car" }, "›"))));
+    }
   }
 
   // „Ausprobieren“: Testknöpfe in einer Zeile (wirken nur, solange der Schoner läuft)
@@ -1792,7 +1966,8 @@ class HaPanelPanel extends HTMLElement {
         sum: p.enabled ? [this._t("weg: {0}", PA[p.absent || "none"]), this._t("da: {0}", PA[p.present || "none"])].join(" · ") : this._t("Anwesenheit aus"),
         rows: [p.enabled ? this._eyed(this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
           this._pick(p.absent || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => savePr({ absent: x }))), d, "presence_absent")
-          : this._el("div", { class: "muted" }, this._t("Anwesenheit im Bereich Anwesenheit einschalten, dann kann der Bildschirm darauf reagieren.")),
+          : this._el("div", { class: "lockwhy solo" }, this._el("span", {}, this._t("Anwesenheit im Bereich Anwesenheit einschalten, dann kann der Bildschirm darauf reagieren.")),
+            this._el("button", { type: "button", onclick: () => this._goTo("presence") }, this._t("Ändern"))),
         p.enabled ? this._eyed(this._row(this._t("Solange jemand da ist"), { help: this._t("Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus") },
           this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => savePr({ present: x }))), d, "presence_present") : null] },
       { id: "light", icon: "mdi:brightness-auto", color: "var(--amber-color, #ffc107)", title: this._t("Helligkeit"),
@@ -2180,6 +2355,7 @@ class HaPanelPanel extends HTMLElement {
         const before = new Set(md.modes.map((x) => x.id));
         await this._modesWS({ device_id: d.id, type: "hapanel/modes/save", name: this._t("Neuer Modus") });
         this._modeLayer = (this._modeData?.modes || []).find((x) => !before.has(x.id))?.id || null;
+        if (this._modeLayer) { this._area = "modes"; this._subp = null; this._view = "page"; }  // Name, Zeitplan und Abweichungen des neuen Modus stehen im Bereich Modi
       } else this._modeLayer = v === "standard" ? null : v;
       this._render();
     });
@@ -2190,6 +2366,34 @@ class HaPanelPanel extends HTMLElement {
     return this._el("label", { class: `badge link modepill${m ? " on" : ""}`, style: m?.color ? `--mc:${m.color}` : null,
       title: this._t("Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.") },
     ico, this._el("span", {}, m ? m.name : md.standard), this._el("span", { class: "car" }, "▾"), sel);
+  }
+
+  /** ab 3.1.0b2: Bereich „Modi“ – aktiver Modus, Liste aller Modi (Antippen zeigt und ändert seine Einstellungen), neuer Modus. */
+  _areaModes(d) {
+    const md = this._modeLoad(d);
+    if (!md) return [[], []];
+    const st = md.states?.[d.id] || { id: "standard" };
+    const open = (id) => { this._modeDel = null; this._modeLayer = id; this._render(); try { this.scrollIntoView({ block: "start" }); } catch (e) { /* egal */ } };
+    const item = (id, name, icon, color, sum) => {
+      const gi = this._el("span", { class: "gi" }); if (color) gi.style.setProperty("--gc", color);
+      if (customElements.get("ha-icon")) gi.append(Object.assign(document.createElement("ha-icon"), { icon: icon || "mdi:tune-variant" })); else gi.append("•");
+      return this._el("button", { class: "navi", type: "button", disabled: id ? null : true, onclick: () => id && open(id) }, gi,
+        this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, name), sum ? this._el("span", { class: "gs" }, sum) : null),
+        id ? this._el("span", { class: "car" }, "›") : null);
+    };
+    const act = (id) => (st.id === id ? this._t("aktiv") : null);
+    const list = this._el("div", { class: "sublist" },
+      item(null, md.standard, "mdi:home-outline", null, [act("standard"), this._t("die normalen Einstellungen aller Bereiche")].filter(Boolean).join(" · ")),
+      md.modes.map((m) => item(m.id, m.name, m.icon, m.color, [act(m.id), this._t("Abweichungen: {0}", Object.keys({ ...(m.overrides || {}), ...(m.per_display?.[d.id] || {}) }).length),
+        m.schedule ? this._t("Zeitplan") : null].filter(Boolean).join(" · "))));
+    const add = this._el("div", { class: "trybar" }, this._el("div", { class: "btns" }, this._el("button", { class: "t", onclick: async () => {
+      const before = new Set(md.modes.map((x) => x.id));
+      await this._modesWS({ device_id: d.id, type: "hapanel/modes/save", name: this._t("Neuer Modus") });
+      this._modeLayer = (this._modeData?.modes || []).find((x) => !before.has(x.id))?.id || null;
+      this._render();
+    } }, this._t("＋ Neuer Modus"))));
+    return [[this._card(this._t("Aktiver Modus"), null, ...this._modeNowRows(d))],
+      [this._card(this._t("Modi"), { help: this._t("Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.") }, list, add)]];
   }
 
   _modeWs(d) { return (msg) => this._modesWS({ device_id: d.id, ...msg }); }
@@ -2229,11 +2433,11 @@ class HaPanelPanel extends HTMLElement {
     let left, right;
     try { [left, right] = build(); } finally { this._modeCtx = null; }
     const err = this._modeErr ? this._el("div", { class: "err" }, this._modeErr) : null;
-    if (area === "overview") {
+    if (area === "modes") {
       const ov = cat.filter((it) => this._modeEff(d, m, it.key) !== undefined);
       const list = this._modeBuild(() => this._card(this._t("Abweichungen"), { help: this._t("Alle Einstellungen, die dieser Modus anders setzt als Standard. Ändern unter Bildschirm und Funktionen, solange oben dieser Modus gewählt ist.") },
-        ...(ov.length ? ov.map((it) => this._modeItemRow(d, m, it, ws)) : [this._el("div", { class: "muted" }, this._t("Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus."))])));
-      return [[this._modeBuild(() => this._modeMetaCard(d, m, ws)), err, ...left], [list, ...right]];
+        ...(ov.length ? ov.map((it) => this._modeItemRow(d, m, it, ws)) : [this._el("div", { class: "muted" }, this._t("Noch keine. Wähle einen Bereich und ändere dort Werte für diesen Modus."))])));
+      return [[this._modeBuild(() => this._modeMetaCard(d, m, ws)), err], [list]];
     }
     // modusfähige Einstellungen dieses Bereichs, die keine eigene Zeile haben (z. B. Mitteilungen stumm), in einer Extra-Karte
     const groups = { screen: ["screen", "presence"], saver: ["saver"], dash: ["look", "dashboard"], badges: ["notify"], voice: ["sound"] }[area] || [];
@@ -2290,9 +2494,9 @@ class HaPanelPanel extends HTMLElement {
     const off = st.state === "unavailable";
     const dom = id.split(".")[0];
     let ctl, status = null;
-    if (dom === "switch") ctl = this._toggle(st.state === "on", (on) => this._svc("switch", on ? "turn_on" : "turn_off", id), off);
+    if (dom === "switch") ctl = this._toggle(st.state === "on", (on) => this._guard(d, key, on, () => this._svc("switch", on ? "turn_on" : "turn_off", id)), off);
     else if (dom === "select") {
-      ctl = this._choose(key, st.state, (st.attributes.options || []).map((o) => [o, this._optionLabel(key, o, st)]), (v) => this._svc("select", "select_option", id, { option: v }), off);
+      ctl = this._choose(key, st.state, (st.attributes.options || []).map((o) => [o, this._optionLabel(key, o, st)]), (v) => this._guard(d, key, v, () => this._svc("select", "select_option", id, { option: v })), off);
     } else if (dom === "number") {
       const a = st.attributes;
       ctl = this._num(off ? "" : st.state, { min: a.min, max: a.max, step: a.step, unit: a.unit_of_measurement, disabled: off },
@@ -2352,10 +2556,10 @@ class HaPanelPanel extends HTMLElement {
     const off = !v.available;
     const set = (value) => this._call({ type: "hapanel/config/setting", device_id: d.id, key, ...(value === undefined ? {} : { value }) });
     let ctl;
-    if (v.domain === "switch" || v.domain === "light") ctl = this._toggle(v.value, (on) => set(on), off);
+    if (v.domain === "switch" || v.domain === "light") ctl = this._toggle(v.value, (on) => this._guard(d, key, on, () => set(on)), off);
     else if (v.domain === "number") ctl = this._num(v.value, { min: v.min, max: v.max, step: v.step, unit: v.unit, disabled: off }, (x) => set(x));
     else if (v.domain === "select") {
-      ctl = this._choose(key, v.value, v.options.map((o) => [o, key === "theme_mode" ? (o === "auto" ? this._t("Auto") : this._labels.MODE_LABEL[o] || o) : key === "update_channel" ? this._labels.CHANNEL_LABEL[o] || o : ["proximity_action", "notification_action"].includes(key) ? this._labels.PROX_LABEL[o] || o : key === "card_style" ? this._labels.STYLE_LABEL[o] || o : o]), (o) => set(o), off);
+      ctl = this._choose(key, v.value, v.options.map((o) => [o, key === "theme_mode" ? (o === "auto" ? this._t("Auto") : this._labels.MODE_LABEL[o] || o) : key === "update_channel" ? this._labels.CHANNEL_LABEL[o] || o : ["proximity_action", "notification_action"].includes(key) ? this._labels.PROX_LABEL[o] || o : key === "card_style" ? this._labels.STYLE_LABEL[o] || o : o]), (o) => this._guard(d, key, o, () => set(o)), off);
     }
     else if (v.domain === "button") {
       const danger = key === "reboot" || key === "restart_app";

@@ -9,7 +9,7 @@ Gotowe tryby: **Do not disturb**, **Focus** i **Sleep** (nazwy do zmiany). Może
 ![Pigułki stanu z pigułką trybu](../images/wiki/modes-pills.png)
 
 1. Otwórz **HA Panel** na pasku bocznym i wybierz wyświetlacz.
-2. Dotknij **pigułki trybu** na pasku stanu (ikona i nazwa, na początku *Standard*) i wybierz tryb lub **＋ Nowy tryb**.
+2. Otwórz sekcję **Tryby** i dotknij trybu na liście albo **＋ Nowy tryb**. **Pigułka trybu** na pasku stanu (ikona i nazwa, na początku *Standard*) robi to samo z każdej sekcji.
 3. Wszystkie obszary pokazują teraz **ustawienia tego trybu**. Baner u góry podaje nazwę trybu.
 4. Zmień wartość: obowiązuje **tylko w tym trybie** (● oznacza odstępstwo, ↺ wraca do Standard).
 5. **Gotowe** na banerze (lub wybór *Standard*) zamyka tryb.

@@ -144,7 +144,7 @@ Doorbell → `light.turn_on` (dashboard). Away → `light.turn_off`.
 | Automatic brightness, Dark up to, Bright from | brightness from the light sensor (independent of *Turn off automatically*) |
 
 Card *Screensaver* in section *Screen* (on/off switch in the card header; settings only when enabled): content, clock, weather, photo sources, info entities and media
-players; tiles *Gestures in screensaver*, *Screensaver brightness* (0 = as dashboard) and *Layout*. Card *Photos*: tiles *Image rotation*, *Readability*, *Weather display* and the *Try it* bar.
+players; subpages *Gestures in screensaver*, *Screensaver brightness* (0 = as dashboard) and *Layout*. Card *Photos*: subpages *Image rotation*, *Readability*, *Weather display* and the *Try it* bar.
 
 </details>
 
