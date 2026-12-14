@@ -91,7 +91,7 @@ Selten genutzte Punkte liegen auf Unterseiten mit Zurück-Pfeil.
 <details>
 <summary>Animationen</summary>
 
-Karten können sich wie im Browser bewegen: card_mod-`@keyframes` mit `animation` an `ha-card` (Schatten, Rahmenfarbe, Hintergrund, Deckkraft, transform) und an Symbolen (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), button-card `spin`/`rotate` sowie animierte GIF-/WebP-Bilder. Siehe [Karten](Cards.de) › card_mod.
+Karten können sich wie im Browser bewegen: card_mod-`@keyframes` mit `animation` an `ha-card` (Schatten, Rahmenfarbe, Hintergrund, Deckkraft, transform) und an Symbolen (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), button-card `spin`/`rotate` sowie animierte GIF-/WebP-Bilder. Siehe [Karten](Cards.de.md) › card_mod.
 
 Der Schalter **Animationen** (Bildschirm › Anzeige, Entität `switch.…_animationen`, Standard an) schaltet sie je Display ab. Sie ruhen außerdem, solange der Bildschirmschoner läuft, der Bildschirm aus ist, die App im Hintergrund ist oder Android die Animationsskala auf 0 setzt (Entwickleroptionen/Bedienungshilfen). Aus spart Leistung auf schwachen Displays.
 

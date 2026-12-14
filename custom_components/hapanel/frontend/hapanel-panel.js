@@ -22,7 +22,7 @@ try { setVersion(new URL(import.meta.url).searchParams.get("v")); } catch (e) { 
 // Ab 0.60.0: Bereichs-Reiter (AREAS) unter den Display-Reitern: Übersicht, Bildschirm, Schoner, Darstellung, Funktionen,
 // System. Seltene Einstellungen je Karte in benannten Untermenü-Kacheln (_tiles, ab 3.0.0b8), Unwirksames ausgeblendet statt gesperrt.
 
-const HELP_URL = "https://github.com/chochb/HA-Panel-Integration/blob/main/docs/wiki/Home.md";
+const HELP_URL = "https://github.com/chochb/HA-Panel-Integration/wiki/Home";
 // ab 2.4.7b10 (HP-131): Wiki liegt in der Integration (frontend/wiki = docs/wiki), Hilfe-Fenster verlinken die passende Seite
 const WIKI_URL = "/hapanel_static/wiki/";
 const WIKI_GH = "https://github.com/chochb/HA-Panel-Integration/wiki/";
