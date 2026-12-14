@@ -5,6 +5,7 @@
 - [Automatic dashboards](Automatic-Dashboards.md)
 - [Supported cards](Cards.md)
 - [M3 Cards](M3-Cards.md)
+- [HOMEii Music Flow](HOMEii-Music-Flow.md)
 - [Notifications](Notifications.md)
 - [Screen control](Screen.md)
 - [Screensaver](Screensaver.md)
