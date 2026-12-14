@@ -30,8 +30,8 @@ Installa l’integrazione una volta; poi ogni display si configura con una proce
 <summary>Requisiti</summary>
 
 - Home Assistant 2025.1 o successivo (Marketplace da 2026.11, prima HACS)
-- Un dispositivo Android nella stessa rete: Shelly Wall Display (X1, X1i, X2, X2i, XL), Sonoff NSPanel Pro (Gen1, Gen2),
-  un tablet Android o un altro pannello a parete Android (Android 7.0 o successivo)
+- Qualsiasi dispositivo con Android 7.0 o successivo nella stessa rete, ad es. un tablet o un pannello a parete.
+  Supporto hardware aggiuntivo per Shelly Wall Display (X1, X1i, X2, X2i, XL) e Sonoff NSPanel Pro (Gen1, Gen2)
 - adb via Wi-Fi attivato una volta; su alcuni dispositivi servono un computer con `adb` e un cavo USB
 
 </details>

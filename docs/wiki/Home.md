@@ -1,6 +1,6 @@
 # HA Panel Wiki
 
-HA Panel shows your Home Assistant dashboards **natively** on Android wall displays and tablets: fast, without a browser.
+HA Panel shows your Home Assistant dashboards **natively** on any Android device – tablet or wall panel: fast, without a browser.
 
 | ![Your dashboard, drawn natively](../images/screens/hero-xl.jpg) | ![Your theme, light or dark](../images/screens/themes.jpg) | ![Live activities and live badges](../images/screens/live-activities.jpg) | ![Pop-ups and more-info dialogs](../images/screens/popups.jpg) | ![Screensaver: clock, photos, weather behind glass](../images/screens/screensaver.jpg) | ![M3 Cards and popular custom cards](../images/screens/m3-overview-light.jpg) | ![Every setting in Home Assistant](../images/screens/sidebar-overview.jpg) | ![Settings on the display, even without HA](../images/screens/settings-display.jpg) |
 |---|---|---|---|---|---|---|---|

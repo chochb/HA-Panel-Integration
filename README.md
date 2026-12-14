@@ -5,7 +5,7 @@
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-41BDF5?logo=homeassistant)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**Your Home Assistant dashboard, native on Android wall panels and tablets.**
+**Turn any Android device into a native Home Assistant wall panel – tablet or dedicated panel.**
 
 [Deutsch](README.de.md) · [Wiki](docs/wiki/Home.md) · [Android app](https://github.com/chochb/HA-Panel)
 
@@ -20,7 +20,7 @@ updates the app; the app itself lives in [chochb/HA-Panel](https://github.com/ch
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/performance/performance-en-dark.svg">
-  <img alt="Indicative performance comparison on low/mid-range wall panels: WebView solutions vs. HA Panel" src="docs/images/performance/performance-en-light.svg" width="100%">
+  <img alt="Indicative performance comparison on low/mid-range Android devices: WebView solutions vs. HA Panel" src="docs/images/performance/performance-en-light.svg" width="100%">
 </picture>
 
 ## Devices
@@ -29,10 +29,11 @@ Any device with **Android 7.0 or newer**. The integration recognises the device 
 
 | Device | Status | Hardware HA Panel uses |
 |---|---|---|
+| Any Android device 7.0+ (tablet, panel, …) | ✅ | dashboard, screensaver, notifications, voice (with microphone), battery if present |
 | Android tablets (e.g. Teclast T65) | ✅ | battery and charging, [battery automation](docs/wiki/Battery-Automation.md), camera as motion sensor (opt-in) |
 | Sonoff NSPanel Pro 86/120 (Gen1), 86 Gen2 | ✅ | light and proximity sensor; Gen2: 2 relays (experimental) · [details](docs/wiki/NSPanel-Pro.md) |
 | Shelly Wall Display X2, X2i, XL, X1i | ✅ | relays, buttons, temperature, humidity, light and proximity sensor |
-| Shelly Wall Display X1, other Android wall panels | 🟡 should work, [please report](https://github.com/chochb/HA-Panel-Integration/issues/new) | – |
+| Shelly Wall Display X1 | 🟡 should work, [please report](https://github.com/chochb/HA-Panel-Integration/issues/new) | – |
 
 The original app (eWeLink, Shelly, Companion App or launcher) stays installed; you can
 [switch back](docs/wiki/Stargate-and-Uninstall.md) at any time.
