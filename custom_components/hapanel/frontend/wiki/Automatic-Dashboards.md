@@ -7,11 +7,11 @@ Dashboards that build themselves (the HA **Overview**, Areas, simon42, Grafit an
 ## Set it up
 
 1. Install the strategy dashboard in Home Assistant as usual (e.g. simon42 via HACS).
-2. Open **HA Panel** › display › **Overview** › card **Dashboard** and pick it. **Overview** is in the list.
+2. Open **HA Panel** › display › **Dashboard and appearance** › card **Dashboard** and pick it. **Overview** is in the list.
 3. Done. The integration computes the views and sends them to the display.
 
 > [!TIP]
-> Sub pages linked from the current view are built ahead and open instantly. Adjust under *Dashboard › Performance*.
+> Sub pages linked from the current view are built ahead and open instantly. Adjust under *Dashboard and appearance › Performance*.
 
 ## Typical situations
 

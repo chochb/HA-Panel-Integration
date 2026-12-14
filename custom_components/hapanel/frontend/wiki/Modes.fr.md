@@ -6,7 +6,7 @@ Préréglages : **Do not disturb**, **Focus** et **Sleep** (noms modifiables). V
 
 ## Modifier un mode
 
-![Pastilles d’état avec la pastille du mode](../images/wiki/modes-pills.png)
+![Titre de la page avec la pastille du mode](../images/wiki/modes-pills.png)
 
 1. Ouvrez **HA Panel** dans la barre latérale et choisissez un écran.
 2. Ouvrez la rubrique **Modes** et touchez un mode dans la liste, ou **＋ Nouveau mode**. La **pastille du mode** à côté du titre de la page (icône et nom, d’abord *Standard*) fait la même chose depuis n’importe quelle rubrique.
@@ -60,4 +60,4 @@ data:
 ```
 
 > [!TIP]
-> Sous **Notifications › Badges en direct › Dans l'économiseur**, l’icône du mode actif peut s’afficher à gauche de la barre de badges de l’économiseur (*Icône du mode*, désactivé par défaut).
+> Sous **Badges en direct › Dans l'économiseur**, l’icône du mode actif peut s’afficher à gauche de la barre de badges de l’économiseur (*Icône du mode*, désactivé par défaut).

@@ -4,7 +4,7 @@ Lo que la pantalla aporta además del panel: hardware, asistente de voz, proxy B
 
 ## Configuración
 
-1. Abre **HA Panel** en la barra lateral, elige la pantalla, sección **Funciones**.
+1. Abre **HA Panel** en la barra lateral, elige la pantalla, sección **Hardware**.
 2. Desactiva lo que no necesites; sus entidades desaparecen.
 
 <!-- help:hardware -->

@@ -4,7 +4,7 @@ Cosa offre il display oltre alla plancia: hardware, assistente vocale, proxy Blu
 
 ## Configurazione
 
-1. Apri **HA Panel** nella barra laterale, scegli il display, sezione **Funzioni**.
+1. Apri **HA Panel** nella barra laterale, scegli il display, sezione **Hardware**.
 2. Disattiva ciò che non ti serve; le sue entità spariscono.
 
 <!-- help:hardware -->

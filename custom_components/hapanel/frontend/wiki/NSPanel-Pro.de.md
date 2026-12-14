@@ -21,7 +21,7 @@ HA Panel läuft auf dem NSPanel Pro 86 und 120 (Gen1) und dem 86 Gen2. eWeLink l
 | es zu oft von selbst aufwacht | **Annäherungsschwelle** erhöhen (Zahlen-Entität, Standard 20, 5–500) |
 | es beim Herangehen nicht aufwacht | **Annäherungsschwelle** senken |
 | du eWeLink zurück willst | *System › Fernwartung* › **Zu eWeLink wechseln** |
-| eWeLink/MQTT die Gen2-Relais behalten soll | Relais unter *Funktionen* abwählen |
+| eWeLink/MQTT die Gen2-Relais behalten soll | Relais unter *Hardware* abwählen |
 | du ein Problem meldest | Geräteseite › ⋮ › **Diagnose herunterladen** und die Datei anhängen |
 
 <details>

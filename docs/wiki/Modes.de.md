@@ -6,7 +6,7 @@ Vorgaben: **Nicht stören**, **Fokus** und **Schlafen**. Du kannst sie ändern, 
 
 ## Modus bearbeiten
 
-![Statuspillen mit Modus-Pille](../images/wiki/modes-pills.png)
+![Seitentitel mit Modus-Pille](../images/wiki/modes-pills.png)
 
 1. **HA Panel** in der Seitenleiste öffnen, Display wählen.
 2. Den Bereich **Modi** öffnen und in der Liste einen Modus antippen oder **＋ Neuer Modus**. Die **Modus-Pille** neben dem Seitentitel (Symbol und Name, anfangs *Standard*) macht dasselbe aus jedem Bereich.
@@ -60,4 +60,4 @@ data:
 ```
 
 > [!TIP]
-> Unter **Mitteilungen › Live-Badges › Im Bildschirmschoner** kann das Symbol des aktiven Modus links in der Badge-Leiste des Schoners stehen (*Modus-Symbol*, standardmäßig aus).
+> Unter **Live-Badges › Im Bildschirmschoner** kann das Symbol des aktiven Modus links in der Badge-Leiste des Schoners stehen (*Modus-Symbol*, standardmäßig aus).

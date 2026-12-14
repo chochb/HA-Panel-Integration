@@ -4,7 +4,7 @@ Ce que l'écran apporte en plus du tableau de bord : matériel, assistant vocal,
 
 ## Configuration
 
-1. Ouvrez **HA Panel** dans la barre latérale, choisissez l'écran, section **Fonctions**.
+1. Ouvrez **HA Panel** dans la barre latérale, choisissez l'écran, section **Matériel**.
 2. Désactivez ce dont vous n'avez pas besoin ; ses entités disparaissent.
 
 <!-- help:hardware -->

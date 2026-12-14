@@ -15,7 +15,7 @@ Most settings live in Home Assistant; the display has its own settings page for 
 
 | If … | then … |
 |---|---|
-| text is too small or too big | **Zoom** in 5 % steps (sidebar *Dashboard* › *Display*, or on the display) |
+| text is too small or too big | **Zoom** in 5 % steps (sidebar *Dashboard and appearance* › *Display*, or on the display) |
 | you do not want the tab bar | switch off **Title bar**; swipe to change views |
 | the display should return to one view | **Start page**: back there after the screen was off for 10 s |
 | two fingers swiping up should switch off the lights | automation on the *Swipe* event `up_2` (example below) |
@@ -93,7 +93,7 @@ Rarely used items sit on sub-pages with a back arrow.
 
 Cards can move like in the browser: card_mod `@keyframes` with `animation` on `ha-card` (shadow, border colour, background, opacity, transform) and on icons (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), button-card `spin`/`rotate` and animated GIF/WebP images. See [Cards](Cards.md) › card_mod.
 
-The **Animations** switch (Screen › View, entity `switch.…_animations`, default on) turns them off per display. They also pause while the screensaver runs, the screen is off, the app is in the background or Android's animation scale is 0 (developer options/accessibility). Off saves power on weak displays.
+The **Animations** switch (Dashboard and appearance › Display, entity `switch.…_animations`, default on) turns them off per display. They also pause while the screensaver runs, the screen is off, the app is in the background or Android's animation scale is 0 (developer options/accessibility). Off saves power on weak displays.
 
 </details>
 
@@ -101,7 +101,7 @@ The **Animations** switch (Screen › View, entity `switch.…_animations`, defa
 <summary>Zoom</summary>
 
 Zoom is a factor of the Android system density in **5 % steps** (100 % = system). The X2 and X2i go up to 170 %
-(about a 240 px wide CSS layout). Set it via the *Zoom* select entity, the sidebar (*Dashboard* › *Display*) or the
+(about a 240 px wide CSS layout). Set it via the *Zoom* select entity, the sidebar (*Dashboard and appearance* › *Display*) or the
 settings page. Zoom changes the column count of sections views like a narrower browser window would.
 
 </details>

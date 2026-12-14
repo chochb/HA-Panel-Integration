@@ -9,10 +9,10 @@ La pantalla pasa sola de **Panel** a **Salvapantallas** a **Apagada**, y se desp
 ![Página HA Panel, sección Pantalla](../images/wiki/screen-setup.jpg)
 
 1. Abre **HA Panel** en la barra lateral, elige la pantalla y la sección **Pantalla**.
-2. Activa el **Salvapantallas**.
-3. Ajusta **Tiempo hasta el salvapantallas**, p. ej. 60 s.
-4. En **Temporización**, apaga la pantalla **automáticamente** al cabo de un rato (opcional).
-5. En **Activación**, elige qué hacen el toque, el acercamiento y las notificaciones.
+2. En **Temporización**, apaga la pantalla **automáticamente** al cabo de un rato (opcional).
+3. En **Activación**, elige qué hacen el toque, el acercamiento y las notificaciones.
+4. Abre la sección **Salvapantallas** y actívala con el interruptor junto al título de la página.
+5. Ajusta **Tiempo hasta el salvapantallas**, p. ej. 60 s.
 
 > [!TIP]
 > En **Sistema › Historial** ves qué encendió o apagó la pantalla y por qué.
@@ -144,9 +144,7 @@ Timbre → `light.turn_on` (panel). Ausente → `light.turn_off`.
 | Brillo automático, Oscuro hasta, Claro desde | brillo según el sensor de luz (independiente de *Apagar automáticamente*) |
 
 Tarjeta *Salvapantallas* en la sección *Pantalla* (interruptor en la cabecera; ajustes solo si está activada): contenido,
-reloj, tiempo, fuentes de fotos, entidades de información y reproductores; subpáginas *Gestos en el salvapantallas*,
-*Brillo del salvapantallas* (0 = como el panel) y *Diseño*. Tarjeta *Fotos*: subpáginas *Rotación de imágenes*,
-*Legibilidad*, *Visualización del tiempo* y la barra *Probar*.
+reloj, tiempo, fuentes de fotos, entidades de información y reproductores; subpáginas *Reloj*, *Tiempo*, *Entidades de información* y *Reproducción*; tarjetas *Gestos en el salvapantallas*, *Brillo del salvapantallas* (0 = como el panel) y *Diseño*. Con fotos como contenido: tarjetas *Rotación de imágenes*, *Legibilidad*, *Visualización del tiempo* y *Probar*.
 
 </details>
 

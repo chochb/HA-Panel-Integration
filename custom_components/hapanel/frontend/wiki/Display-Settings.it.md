@@ -15,7 +15,7 @@ La maggior parte delle impostazioni sta in Home Assistant; il display ha una pro
 
 | Se … | allora … |
 |---|---|
-| il testo è troppo piccolo o grande | **Zoom** a passi del 5 % (barra laterale *Plancia* › *Visualizzazione*, o sul display) |
+| il testo è troppo piccolo o grande | **Zoom** a passi del 5 % (barra laterale *Dashboard e aspetto* › *Visualizzazione*, o sul display) |
 | non vuoi la barra delle schede | disattiva la **Barra del titolo**; scorri per cambiare vista |
 | il display deve tornare a una vista | **Vista iniziale**: ci torna dopo 10 s di schermo spento |
 | scorrere con due dita in su deve spegnere la luce | automazione sull’evento *Scorrimento* `up_2` (esempio sotto) |
@@ -93,7 +93,7 @@ Le voci poco usate stanno in sottopagine con freccia indietro.
 
 Le schede possono muoversi come nel browser: `@keyframes` di card_mod con `animation` su `ha-card` (ombra, colore del bordo, sfondo, opacità, transform) e sulle icone (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` di button-card e immagini GIF/WebP animate. Vedi [Schede](Cards.it.md) › card_mod.
 
-L'interruttore **Animazioni** (Schermo › Visualizzazione, entità `switch.…_animazioni`, attivo di default) le disattiva per display. Si fermano anche durante lo screensaver, a schermo spento, con l'app in background o con la scala animazioni di Android a 0. Disattivato risparmia risorse sui display meno potenti.
+L'interruttore **Animazioni** (Dashboard e aspetto › Visualizzazione, entità `switch.…_animazioni`, attivo di default) le disattiva per display. Si fermano anche durante lo screensaver, a schermo spento, con l'app in background o con la scala animazioni di Android a 0. Disattivato risparmia risorse sui display meno potenti.
 
 </details>
 
@@ -101,7 +101,7 @@ L'interruttore **Animazioni** (Schermo › Visualizzazione, entità `switch.…_
 <summary>Zoom</summary>
 
 Lo zoom è un fattore della densità di sistema Android a **passi del 5 %** (100 % = sistema). X2 e X2i arrivano a 170 %
-(circa un layout CSS largo 240 px). Si imposta con l’entità di selezione *Zoom*, la barra laterale (*Plancia* ›
+(circa un layout CSS largo 240 px). Si imposta con l’entità di selezione *Zoom*, la barra laterale (*Dashboard e aspetto* ›
 *Visualizzazione*) o la pagina impostazioni. Lo zoom cambia il numero di colonne delle viste a sezioni come una finestra
 del browser più stretta.
 

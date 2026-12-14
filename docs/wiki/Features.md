@@ -4,7 +4,7 @@ What the display brings beyond the dashboard: hardware, voice assistant, Bluetoo
 
 ## Set it up
 
-1. Open **HA Panel** in the sidebar, pick the display, section **Features**.
+1. Open **HA Panel** in the sidebar, pick the display, section **Hardware**.
 2. Turn off what you do not need; its entities disappear.
 
 <!-- help:hardware -->

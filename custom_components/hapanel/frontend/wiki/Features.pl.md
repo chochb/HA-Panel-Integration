@@ -4,7 +4,7 @@ Co wyświetlacz potrafi poza pulpitem: sprzęt, asystent głosowy, proxy Bluetoo
 
 ## Konfiguracja
 
-1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **Funkcje**.
+1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **Sprzęt**.
 2. Wyłącz to, czego nie potrzebujesz; jego encje znikają.
 
 <!-- help:hardware -->

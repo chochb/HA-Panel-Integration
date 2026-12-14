@@ -9,10 +9,10 @@ Ekran sam przechodzi z **Panelu** do **Wygaszacza** i do stanu **Wyłączony**, 
 ![Strona HA Panel, sekcja Ekran](../images/wiki/screen-setup.jpg)
 
 1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz i sekcję **Ekran**.
-2. Włącz **Wygaszacz ekranu**.
-3. Ustaw **Czas do wygaszacza**, np. 60 s.
-4. W **Czasy** wyłączaj ekran **automatycznie** po pewnym czasie (opcjonalnie).
-5. W **Wybudzanie** wybierz, co robią dotyk, zbliżenie i powiadomienia.
+2. W **Czasy** wyłączaj ekran **automatycznie** po pewnym czasie (opcjonalnie).
+3. W **Wybudzanie** wybierz, co robią dotyk, zbliżenie i powiadomienia.
+4. Otwórz sekcję **Wygaszacz ekranu** i włącz ją przełącznikiem obok tytułu strony.
+5. Ustaw **Czas do wygaszacza**, np. 60 s.
 
 > [!TIP]
 > W **System › Historia** widać, co włączyło lub wyłączyło ekran i dlaczego.
@@ -144,9 +144,7 @@ Dzwonek → `light.turn_on` (panel). Nieobecność → `light.turn_off`.
 | Automatyczna jasność, Ciemno do, Jasno od | jasność według czujnika światła (niezależnie od *Wyłączaj automatycznie*) |
 
 Karta *Wygaszacz ekranu* w sekcji *Ekran* (przełącznik w nagłówku; ustawienia tylko gdy włączony): zawartość,
-zegar, pogoda, źródła zdjęć, encje informacyjne i odtwarzacze; podstrony *Gesty w wygaszaczu*,
-*Jasność wygaszacza* (0 = jak panel) i *Układ*. Karta *Zdjęcia*: podstrony *Zmiana obrazu*,
-*Czytelność*, *Wyświetlanie pogody* i pasek *Wypróbuj*.
+zegar, pogoda, źródła zdjęć, encje informacyjne i odtwarzacze; podstrony *Zegar*, *Pogoda*, *Encje informacyjne* i *Odtwarzanie*; karty *Gesty w wygaszaczu*, *Jasność wygaszacza* (0 = jak panel) i *Układ*. Ze zdjęciami jako treścią: karty *Zmiana obrazu*, *Czytelność*, *Wyświetlanie pogody* i *Wypróbuj*.
 
 </details>
 

@@ -7,11 +7,11 @@ Les tableaux de bord qui se construisent seuls (la **Vue d’ensemble** de HA, P
 ## Mise en place
 
 1. Installez le tableau de bord à stratégie comme d’habitude dans Home Assistant (p. ex. simon42 via HACS).
-2. Ouvrez **HA Panel** › panneau › **Vue d’ensemble** › carte **Tableau de bord** et choisissez-le. La **Vue d’ensemble** est dans la liste.
+2. Ouvrez **HA Panel** › panneau › **Tableau de bord et apparence** › carte **Tableau de bord** et choisissez-le. La **Vue d’ensemble** est dans la liste.
 3. C’est tout. L’intégration calcule les vues et les envoie au panneau.
 
 > [!TIP]
-> Les sous-pages liées à la vue actuelle sont construites à l’avance et s’ouvrent instantanément. Réglage sous *Tableau de bord › Performance*.
+> Les sous-pages liées à la vue actuelle sont construites à l’avance et s’ouvrent instantanément. Réglage sous *Tableau de bord et apparence › Performance*.
 
 ## Cas typiques
 

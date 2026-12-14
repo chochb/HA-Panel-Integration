@@ -21,7 +21,7 @@ HA Panel funciona en el NSPanel Pro 86 y 120 (Gen1) y en el 86 Gen2. eWeLink sig
 | se despierta solo demasiado a menudo | sube el **umbral de acercamiento** (entidad numérica, 20 por defecto, 5–500) |
 | no se despierta cuando te acercas | baja el **umbral de acercamiento** |
 | quieres volver a eWeLink | *Sistema › Mantenimiento remoto* › **Cambiar a eWeLink** |
-| eWeLink/MQTT debe quedarse con los relés del Gen2 | desmarca los relés en *Funciones* |
+| eWeLink/MQTT debe quedarse con los relés del Gen2 | desmarca los relés en *Hardware* |
 | informas de un problema | página del dispositivo › ⋮ › **Descargar diagnósticos** y adjunta el archivo |
 
 <details>

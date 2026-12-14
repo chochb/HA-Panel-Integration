@@ -15,7 +15,7 @@ De meeste instellingen staan in Home Assistant; het display heeft een eigen inst
 
 | Als … | dan … |
 |---|---|
-| tekst te klein of te groot is | **Zoom** in stappen van 5 % (zijbalk *Dashboard* › *Weergave*, of op het display) |
+| tekst te klein of te groot is | **Zoom** in stappen van 5 % (zijbalk *Dashboard en uiterlijk* › *Weergave*, of op het display) |
 | je de tabbalk niet wilt | zet de **Titelbalk** uit; veeg om van weergave te wisselen |
 | het display naar één weergave moet terugkeren | **Startweergave**: terug nadat het scherm 10 s uit was |
 | met twee vingers omhoog vegen het licht moet uitzetten | automatisering op de *Vegen*-gebeurtenis `up_2` (voorbeeld hieronder) |
@@ -93,7 +93,7 @@ Zelden gebruikte items staan op subpagina’s met een terugpijl.
 
 Kaarten kunnen bewegen zoals in de browser: card_mod-`@keyframes` met `animation` op `ha-card` (schaduw, randkleur, achtergrond, dekking, transform) en op pictogrammen (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), button-card `spin`/`rotate` en geanimeerde GIF/WebP-afbeeldingen. Zie [Kaarten](Cards.nl.md) › card_mod.
 
-De schakelaar **Animaties** (Scherm › Weergave, entiteit `switch.…_animaties`, standaard aan) zet ze per display uit. Ze pauzeren ook tijdens de schermbeveiliging, met het scherm uit, de app op de achtergrond of Androids animatieschaal op 0. Uit spaart rekenkracht op zwakke displays.
+De schakelaar **Animaties** (Dashboard en uiterlijk › Weergave, entiteit `switch.…_animaties`, standaard aan) zet ze per display uit. Ze pauzeren ook tijdens de schermbeveiliging, met het scherm uit, de app op de achtergrond of Androids animatieschaal op 0. Uit spaart rekenkracht op zwakke displays.
 
 </details>
 
@@ -101,7 +101,7 @@ De schakelaar **Animaties** (Scherm › Weergave, entiteit `switch.…_animaties
 <summary>Zoom</summary>
 
 Zoom is een factor op de Android-systeemdichtheid in **stappen van 5 %** (100 % = systeem). X2 en X2i gaan tot 170 %
-(ongeveer een 240 px brede CSS-lay-out). In te stellen via de selectie-entiteit *Zoom*, de zijbalk (*Dashboard* ›
+(ongeveer een 240 px brede CSS-lay-out). In te stellen via de selectie-entiteit *Zoom*, de zijbalk (*Dashboard en uiterlijk* ›
 *Weergave*) of de instellingenpagina. Zoom verandert het aantal kolommen van sectieweergaven zoals een smaller browservenster.
 
 </details>

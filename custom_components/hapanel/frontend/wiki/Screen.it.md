@@ -9,10 +9,10 @@ Lo schermo passa da solo da **Pannello** a **Salvaschermo** a **Spento** e si ri
 ![Pagina HA Panel, sezione Schermo](../images/wiki/screen-setup.jpg)
 
 1. Apri **HA Panel** nella barra laterale, scegli il display e la sezione **Schermo**.
-2. Attiva il **Salvaschermo**.
-3. Imposta **Tempo fino al salvaschermo**, ad es. 60 s.
-4. In **Tempistiche** spegni lo schermo **automaticamente** dopo un po' (facoltativo).
-5. In **Riattivazione** scegli cosa fanno tocco, avvicinamento e notifiche.
+2. In **Tempistiche** spegni lo schermo **automaticamente** dopo un po' (facoltativo).
+3. In **Riattivazione** scegli cosa fanno tocco, avvicinamento e notifiche.
+4. Apri la sezione **Salvaschermo** e attivala con l'interruttore accanto al titolo della pagina.
+5. Imposta **Tempo fino al salvaschermo**, ad es. 60 s.
 
 > [!TIP]
 > In **Sistema › Cronologia** vedi cosa ha acceso o spento lo schermo e perché.
@@ -144,9 +144,7 @@ Campanello → `light.turn_on` (pannello). Assente → `light.turn_off`.
 | Luminosità automatica, Scuro fino a, Chiaro da | luminosità secondo il sensore di luce (indipendente da *Spegni automaticamente*) |
 
 Scheda *Salvaschermo* nella sezione *Schermo* (interruttore nell'intestazione; impostazioni solo se attivo): contenuto,
-orologio, meteo, fonti foto, entità informative e lettori; sottopagine *Gesti nel salvaschermo*,
-*Luminosità dello screensaver* (0 = come il pannello) e *Disposizione*. Scheda *Foto*: sottopagine *Cambio immagine*,
-*Leggibilità*, *Visualizzazione meteo* e la barra *Provare*.
+orologio, meteo, fonti foto, entità informative e lettori; sottopagine *Orologio*, *Meteo*, *Entità informative* e *Riproduzione*; card *Gesti nel salvaschermo*, *Luminosità dello screensaver* (0 = come il pannello) e *Disposizione*. Con le foto come contenuto: card *Cambio immagine*, *Leggibilità*, *Visualizzazione meteo* e *Prova*.
 
 </details>
 

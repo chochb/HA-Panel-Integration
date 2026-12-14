@@ -21,7 +21,7 @@ HA Panel draait op de NSPanel Pro 86 en 120 (Gen1) en de 86 Gen2. eWeLink blijft
 | het te vaak vanzelf wakker wordt | verhoog de **naderingsdrempel** (getal-entiteit, standaard 20, 5–500) |
 | het niet wakker wordt als je aankomt | verlaag de **naderingsdrempel** |
 | je eWeLink terug wilt | *Systeem › Onderhoud op afstand* › **Overschakelen naar eWeLink** |
-| eWeLink/MQTT de Gen2-relais moet houden | vink de relais uit onder *Functies* |
+| eWeLink/MQTT de Gen2-relais moet houden | vink de relais uit onder *Hardware* |
 | je een probleem meldt | apparaatpagina › ⋮ › **Diagnostiek downloaden** en het bestand bijvoegen |
 
 <details>

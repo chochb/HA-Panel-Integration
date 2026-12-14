@@ -15,7 +15,7 @@ La plupart des réglages se font dans Home Assistant ; le panneau a sa propre pa
 
 | Si … | alors … |
 |---|---|
-| le texte est trop petit ou trop grand | **Zoom** par pas de 5 % (barre latérale *Tableau de bord* › *Affichage*, ou sur le panneau) |
+| le texte est trop petit ou trop grand | **Zoom** par pas de 5 % (barre latérale *Tableau de bord et apparence* › *Affichage*, ou sur le panneau) |
 | vous ne voulez pas la barre d’onglets | désactivez la **Barre de titre** ; balayez pour changer de vue |
 | le panneau doit revenir à une vue | **Vue d’accueil** : retour après 10 s d’écran éteint |
 | un balayage à deux doigts vers le haut doit éteindre la lumière | automatisation sur l’événement *Balayage* `up_2` (exemple ci-dessous) |
@@ -93,7 +93,7 @@ Les éléments rares sont sur des sous-pages avec une flèche retour.
 
 Les cartes peuvent bouger comme dans le navigateur : `@keyframes` card_mod avec `animation` sur `ha-card` (ombre, couleur de bordure, fond, opacité, transform) et sur les icônes (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` de button-card et images GIF/WebP animées. Voir [Cartes](Cards.fr.md) › card_mod.
 
-L'interrupteur **Animations** (Écran › Affichage, entité `switch.…_animations`, activé par défaut) les désactive par panneau. Elles s'arrêtent aussi pendant l'économiseur d'écran, écran éteint, application en arrière-plan ou échelle d'animation Android à 0. Désactivé, il économise des ressources sur les panneaux peu puissants.
+L'interrupteur **Animations** (Tableau de bord et apparence › Affichage, entité `switch.…_animations`, activé par défaut) les désactive par panneau. Elles s'arrêtent aussi pendant l'économiseur d'écran, écran éteint, application en arrière-plan ou échelle d'animation Android à 0. Désactivé, il économise des ressources sur les panneaux peu puissants.
 
 </details>
 
@@ -102,7 +102,7 @@ L'interrupteur **Animations** (Écran › Affichage, entité `switch.…_animati
 
 Le zoom est un facteur de la densité système Android par **pas de 5 %** (100 % = système). Les X2 et X2i vont jusqu’à
 170 % (environ une mise en page CSS de 240 px de large). Réglage via l’entité de sélection *Zoom*, la barre latérale
-(*Tableau de bord* › *Affichage*) ou la page de réglages. Le zoom change le nombre de colonnes des vues à sections comme une
+(*Tableau de bord et apparence* › *Affichage*) ou la page de réglages. Le zoom change le nombre de colonnes des vues à sections comme une
 fenêtre de navigateur plus étroite.
 
 </details>

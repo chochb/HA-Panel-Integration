@@ -9,7 +9,7 @@ Ein Display kann wissen, ob jemand im Raum ist, und dann **Live-Aktivitäten und
 1. In der Seitenleiste **HA Panel** öffnen, Display wählen, Bereich **Anwesenheit** und einschalten.
 2. Unter **Melder** Präsenz- oder Bewegungsmelder, Personen, Geräte oder einen ganzen Bereich wählen.
 3. **Abwesend nach** einstellen (Standard 5 min; Bewegungsmelder fallen oft kurz ab).
-4. Optional: unter **Bildschirm › Anwesenheit** festlegen, was der Bildschirm tut, wenn jemand kommt oder geht.
+4. Optional: unter **Bildschirm › Bei Anwesenheit** festlegen, was der Bildschirm tut, wenn jemand kommt oder geht.
 
 > [!TIP]
 > Automationen können Live-Aktivitäten einfach an **alle** Displays senden. Jedes Display entscheidet selbst, ob es sie zeigt.
@@ -47,7 +47,7 @@ Was dann passiert, stellst du an zwei Stellen ein: Live-Badges („nur bei Anwes
 | | Melder | die Zielauswahl von Home Assistant: Entitäten (Präsenz-/Bewegungs-/Belegungs-`binary_sensor`, `person`, `device_tracker`, `input_boolean`, `switch`, `zone`), Geräte, Bereiche, Etagen oder Labels. Geräte, Bereiche, Etagen und Labels zählen mit ihren Präsenz-, Belegungs- und Bewegungsmeldern (und dort zugeordneten Personen; Netzwerk-Tracker und Helfer im Bereich zählen nicht). **Ziel ausschließen** nimmt einzelne Melder wieder heraus. Jemand ist da, wenn einer davon `on` / `home` / `occupied` / `detected` / über 0 ist |
 | | Abwesend nach | wie lange niemand erkannt sein muss (Standard 5 min) |
 | **Live-Badges** | Live-Aktivitäten und Badges nur bei Anwesenheit | an (Standard): ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter und erscheinen, sobald jemand da ist |
-| *Bildschirm* › **Anwesenheit** | Bei Abwesenheit | nichts (Standard) / Schoner / Bildschirm aus (nach *Abwesend nach*) |
+| *Bildschirm* › **Bei Anwesenheit** | Bei Abwesenheit | nichts (Standard) / Schoner / Bildschirm aus (nach *Abwesend nach*) |
 | | Bei Anwesenheit | nichts (Standard) / Schoner / Dashboard: weckt den Bildschirm und hält ihn dort, solange jemand da ist |
 
 </details>

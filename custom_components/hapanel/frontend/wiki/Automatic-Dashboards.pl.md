@@ -7,11 +7,11 @@ Pulpity, które budują się same (**Przegląd** HA, Obszary, simon42, Grafit i 
 ## Konfiguracja
 
 1. Zainstaluj pulpit strategii jak zwykle w Home Assistant (np. simon42 z HACS).
-2. Otwórz **HA Panel** › wyświetlacz › **Przegląd** › karta **Dashboard** i wybierz go. **Przegląd** jest na liście.
+2. Otwórz **HA Panel** › wyświetlacz › **Dashboard i wygląd** › karta **Dashboard** i wybierz go. **Przegląd** jest na liście.
 3. Gotowe. Integracja oblicza widoki i wysyła je na wyświetlacz.
 
 > [!TIP]
-> Podstrony linkowane z bieżącego widoku są przygotowywane wcześniej i otwierają się od razu. Ustawienie w *Dashboard › Wydajność*.
+> Podstrony linkowane z bieżącego widoku są przygotowywane wcześniej i otwierają się od razu. Ustawienie w *Dashboard i wygląd › Wydajność*.
 
 ## Typowe sytuacje
 

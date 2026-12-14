@@ -10,7 +10,7 @@ HA Panel draws **196 card types** natively: Home Assistant cards, popular HACS c
 3. Look the card up below; replace it (e.g. by a tile) or ignore the finding.
 
 > [!TIP]
-> `card_mod` styles work on all native cards (also Jinja templates and icon styles). Since app 3.2 also `@keyframes`/`animation` (opacity, transform, glow, border and icon colour) – switchable per display under Display › Animations, always still in the screensaver.
+> `card_mod` styles work on all native cards (also Jinja templates and icon styles). Since app 3.2 also `@keyframes`/`animation` (opacity, transform, glow, border and icon colour) – switchable per display under Dashboard and appearance › Display › Animations, always still in the screensaver.
 >
 > **Card Style Studio** (visual editor for card_mod): its background, gradient, border, corners, icon colour and size, accent colour, threshold colours and heading style show natively from app 3.2.1b5. Not yet: visual filters (grayscale, brightness, blur) and font colour/family.
 

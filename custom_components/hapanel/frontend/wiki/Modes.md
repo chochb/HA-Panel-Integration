@@ -6,7 +6,7 @@ Presets: **Do not disturb**, **Focus** and **Sleep**. You can change them, delet
 
 ## Edit a mode
 
-![Status pills with the mode pill](../images/wiki/modes-pills.png)
+![Page title with the mode pill](../images/wiki/modes-pills.png)
 
 1. Open **HA Panel** in the sidebar and pick a display.
 2. Open the section **Modes** and tap a mode in the list, or **＋ New mode**. The **mode pill** next to the page title (icon and name, *Standard* at first) does the same from any section.
@@ -60,4 +60,4 @@ data:
 ```
 
 > [!TIP]
-> Under **Notifications › Live badges › In the screensaver** you can show the active mode's icon on the left of the screensaver's badge bar (*Mode icon*, off by default).
+> Under **Live badges › In the screensaver** you can show the active mode's icon on the left of the screensaver's badge bar (*Mode icon*, off by default).

@@ -15,7 +15,7 @@ La mayoría de los ajustes están en Home Assistant; la pantalla tiene su propia
 
 | Si … | entonces … |
 |---|---|
-| el texto es demasiado pequeño o grande | **Zoom** en pasos del 5 % (barra lateral *Panel de control* › *Visualización*, o en la pantalla) |
+| el texto es demasiado pequeño o grande | **Zoom** en pasos del 5 % (barra lateral *Panel y apariencia* › *Visualización*, o en la pantalla) |
 | no quieres la barra de pestañas | desactiva la **Barra de título**; desliza para cambiar de vista |
 | la pantalla debe volver a una vista | **Vista de inicio**: vuelve tras 10 s con la pantalla apagada |
 | deslizar dos dedos hacia arriba debe apagar la luz | automatización sobre el evento *Deslizar* `up_2` (ejemplo abajo) |
@@ -93,7 +93,7 @@ Los elementos poco usados están en subpáginas con flecha atrás.
 
 Las tarjetas pueden moverse como en el navegador: `@keyframes` de card_mod con `animation` en `ha-card` (sombra, color del borde, fondo, opacidad, transform) y en iconos (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` de button-card e imágenes GIF/WebP animadas. Ver [Tarjetas](Cards.es.md) › card_mod.
 
-El interruptor **Animaciones** (Pantalla › Visualización, entidad `switch.…_animaciones`, activado por defecto) las desactiva por pantalla. También se pausan con el salvapantallas, la pantalla apagada, la app en segundo plano o la escala de animación de Android en 0. Desactivado ahorra recursos en pantallas débiles.
+El interruptor **Animaciones** (Panel y apariencia › Visualización, entidad `switch.…_animaciones`, activado por defecto) las desactiva por pantalla. También se pausan con el salvapantallas, la pantalla apagada, la app en segundo plano o la escala de animación de Android en 0. Desactivado ahorra recursos en pantallas débiles.
 
 </details>
 
@@ -102,7 +102,7 @@ El interruptor **Animaciones** (Pantalla › Visualización, entidad `switch.…
 
 El zoom es un factor sobre la densidad del sistema Android en **pasos del 5 %** (100 % = sistema). X2 y X2i llegan a
 170 % (aprox. un diseño CSS de 240 px de ancho). Se ajusta con la entidad de selección *Zoom*, la barra lateral
-(*Panel de control* › *Visualización*) o la página de ajustes. El zoom cambia el número de columnas de las vistas de
+(*Panel y apariencia* › *Visualización*) o la página de ajustes. El zoom cambia el número de columnas de las vistas de
 secciones como una ventana de navegador más estrecha.
 
 </details>

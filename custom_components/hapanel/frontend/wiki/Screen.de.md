@@ -9,10 +9,10 @@ Das Display geht von selbst von **Dashboard** zu **Schoner** zu **Aus** und wach
 ![Seite HA Panel, Bereich Bildschirm](../images/wiki/screen-setup.jpg)
 
 1. In der Seitenleiste **HA Panel** öffnen, Display und den Bereich **Bildschirm** wählen.
-2. Den **Bildschirmschoner** einschalten.
-3. **Zeit bis Schoner** einstellen, z. B. 60 s.
-4. Unter **Zeitablauf** den Bildschirm nach einer Weile **automatisch ausschalten** (optional).
-5. Unter **Aufwecken** festlegen, was Berührung, Annäherung und Mitteilungen tun.
+2. Unter **Zeitablauf** den Bildschirm nach einer Weile **automatisch ausschalten** (optional).
+3. Unter **Aufwecken** festlegen, was Berührung, Annäherung und Mitteilungen tun.
+4. Den Bereich **Bildschirmschoner** öffnen und mit dem Schalter neben dem Seitentitel einschalten.
+5. **Zeit bis Schoner** einstellen, z. B. 60 s.
 
 > [!TIP]
 > Unter **System › Verlauf** siehst du, was den Bildschirm ein- oder ausgeschaltet hat und warum.
@@ -144,8 +144,7 @@ Klingel → `light.turn_on` (Dashboard). Abwesend → `light.turn_off`.
 | Automatische Helligkeit, Dunkel bis, Hell ab | Helligkeit aus dem Lichtsensor (unabhängig von *Automatisch ausschalten*) |
 
 Karte *Bildschirmschoner* im Bereich *Bildschirm* (An/Aus-Schalter im Kartenkopf; Einstellungen nur, wenn eingeschaltet):
-Inhalt, Uhr, Wetter, Fotoquellen, Info-Entitäten und Mediaplayer; Unterseiten *Gesten im Schoner*, *Helligkeit im
-Schoner* (0 = wie Dashboard) und *Anordnung*. Karte *Fotos*: Unterseiten *Bildwechsel*, *Lesbarkeit*, *Wetter-Darstellung* und die Leiste *Ausprobieren*.
+Inhalt, Uhr, Wetter, Fotoquellen, Info-Entitäten und Mediaplayer; Unterseiten *Uhr*, *Wetter*, *Info-Entitäten* und *Wiedergabe*; Karten *Gesten im Schoner*, *Helligkeit im Schoner* (0 = wie Dashboard) und *Anordnung*. Mit Fotos als Inhalt: Karten *Bildwechsel*, *Lesbarkeit*, *Wetter-Darstellung* und *Ausprobieren*.
 
 </details>
 

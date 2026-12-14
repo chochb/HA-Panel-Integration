@@ -7,11 +7,11 @@ Dashboards, die sich selbst bauen (die HA-**Übersicht**, Bereiche, simon42, Gra
 ## Einrichten
 
 1. Das Strategie-Dashboard wie gewohnt in Home Assistant installieren (z. B. simon42 über HACS).
-2. **HA Panel** › Display › **Übersicht** › Karte **Dashboard** öffnen und es wählen. Die **Übersicht** steht in der Liste.
+2. **HA Panel** › Display › **Dashboard und Aussehen** › Karte **Dashboard** öffnen und es wählen. Die **Übersicht** steht in der Liste.
 3. Fertig. Die Integration berechnet die Ansichten und schickt sie ans Display.
 
 > [!TIP]
-> Unterseiten, die die aktuelle Ansicht verlinkt, werden vorab gebaut und öffnen sofort. Einstellbar unter *Dashboard › Leistung*.
+> Unterseiten, die die aktuelle Ansicht verlinkt, werden vorab gebaut und öffnen sofort. Einstellbar unter *Dashboard und Aussehen › Leistung*.
 
 ## Typische Fälle
 

@@ -7,11 +7,11 @@ Dashboards die zichzelf bouwen (het HA-**Overzicht**, Ruimtes, simon42, Grafit e
 ## Instellen
 
 1. Installeer het strategiedashboard zoals gewoonlijk in Home Assistant (bijv. simon42 via HACS).
-2. Open **HA Panel** › display › **Overzicht** › kaart **Dashboard** en kies het. Het **Overzicht** staat in de lijst.
+2. Open **HA Panel** › display › **Dashboard en uiterlijk** › kaart **Dashboard** en kies het. Het **Overzicht** staat in de lijst.
 3. Klaar. De integratie berekent de weergaven en stuurt ze naar het display.
 
 > [!TIP]
-> Subpagina’s die de huidige weergave linkt, worden vooraf gebouwd en openen meteen. Instelbaar onder *Dashboard › Prestaties*.
+> Subpagina’s die de huidige weergave linkt, worden vooraf gebouwd en openen meteen. Instelbaar onder *Dashboard en uiterlijk › Prestaties*.
 
 ## Typische situaties
 

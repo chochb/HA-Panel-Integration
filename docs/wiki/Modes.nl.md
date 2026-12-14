@@ -6,7 +6,7 @@ Standaardmodi: **Do not disturb**, **Focus** en **Sleep** (namen aanpasbaar). Je
 
 ## Modus bewerken
 
-![Statuspillen met de moduspil](../images/wiki/modes-pills.png)
+![Paginatitel met de moduspil](../images/wiki/modes-pills.png)
 
 1. Open **HA Panel** in de zijbalk en kies een display.
 2. Open de sectie **Modi** en tik op een modus in de lijst, of op **＋ Nieuwe modus**. De **moduspil** naast de paginatitel (pictogram en naam, eerst *Standaard*) doet hetzelfde vanuit elke sectie.
@@ -60,4 +60,4 @@ data:
 ```
 
 > [!TIP]
-> Onder **Meldingen › Live-badges › In de schermbeveiliging** kan het pictogram van de actieve modus links in de badgebalk van de schermbeveiliging staan (*Modus-pictogram*, standaard uit).
+> Onder **Live-badges › In de schermbeveiliging** kan het pictogram van de actieve modus links in de badgebalk van de schermbeveiliging staan (*Modus-pictogram*, standaard uit).

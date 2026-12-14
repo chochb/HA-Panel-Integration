@@ -15,7 +15,7 @@ Die meisten Einstellungen liegen in Home Assistant; das Display hat eine eigene 
 
 | Wenn … | dann … |
 |---|---|
-| Text zu klein oder zu groß ist | **Zoom** in 5-%-Schritten (Seitenleiste *Dashboard* › *Anzeige*, oder am Display) |
+| Text zu klein oder zu groß ist | **Zoom** in 5-%-Schritten (Seitenleiste *Dashboard und Aussehen* › *Anzeige*, oder am Display) |
 | du die Reiterleiste nicht willst | **Titelleiste** aus; zum Ansichtswechsel wischen |
 | das Display zu einer Ansicht zurückkehren soll | **Startseite**: dorthin, nachdem der Bildschirm 10 s aus war |
 | Wischen mit zwei Fingern nach oben das Licht ausschalten soll | Automation auf das *Wischen*-Ereignis `up_2` (Beispiel unten) |
@@ -93,7 +93,7 @@ Selten genutzte Punkte liegen auf Unterseiten mit Zurück-Pfeil.
 
 Karten können sich wie im Browser bewegen: card_mod-`@keyframes` mit `animation` an `ha-card` (Schatten, Rahmenfarbe, Hintergrund, Deckkraft, transform) und an Symbolen (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), button-card `spin`/`rotate` sowie animierte GIF-/WebP-Bilder. Siehe [Karten](Cards.de.md) › card_mod.
 
-Der Schalter **Animationen** (Bildschirm › Anzeige, Entität `switch.…_animationen`, Standard an) schaltet sie je Display ab. Sie ruhen außerdem, solange der Bildschirmschoner läuft, der Bildschirm aus ist, die App im Hintergrund ist oder Android die Animationsskala auf 0 setzt (Entwickleroptionen/Bedienungshilfen). Aus spart Leistung auf schwachen Displays.
+Der Schalter **Animationen** (Dashboard und Aussehen › Anzeige, Entität `switch.…_animationen`, Standard an) schaltet sie je Display ab. Sie ruhen außerdem, solange der Bildschirmschoner läuft, der Bildschirm aus ist, die App im Hintergrund ist oder Android die Animationsskala auf 0 setzt (Entwickleroptionen/Bedienungshilfen). Aus spart Leistung auf schwachen Displays.
 
 </details>
 
@@ -101,7 +101,7 @@ Der Schalter **Animationen** (Bildschirm › Anzeige, Entität `switch.…_anima
 <summary>Zoom</summary>
 
 Zoom ist ein Faktor auf die Android-Systemdichte in **5-%-Schritten** (100 % = System). X2 und X2i gehen bis 170 %
-(etwa ein 240 px breites CSS-Layout). Einstellbar über die Auswahl-Entität *Zoom*, die Seitenleiste (*Dashboard* ›
+(etwa ein 240 px breites CSS-Layout). Einstellbar über die Auswahl-Entität *Zoom*, die Seitenleiste (*Dashboard und Aussehen* ›
 *Anzeige*) oder die Einstellungsseite. Zoom ändert die Spaltenzahl von Abschnitts-Ansichten wie ein schmaleres Browserfenster.
 
 </details>

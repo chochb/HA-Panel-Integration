@@ -15,7 +15,7 @@ Większość ustawień jest w Home Assistant; wyświetlacz ma własną stronę u
 
 | Jeśli … | to … |
 |---|---|
-| tekst jest za mały lub za duży | **Zoom** w krokach 5 % (pasek boczny *Dashboard* › *Wyświetlanie* lub na wyświetlaczu) |
+| tekst jest za mały lub za duży | **Zoom** w krokach 5 % (pasek boczny *Dashboard i wygląd* › *Wyświetlanie* lub na wyświetlaczu) |
 | nie chcesz paska kart | wyłącz **Pasek tytułu**; przesuwaj, aby zmieniać widoki |
 | wyświetlacz ma wracać do widoku | **Widok startowy**: powrót po 10 s przy wyłączonym ekranie |
 | przesunięcie dwoma palcami w górę ma gasić światło | automatyzacja na zdarzeniu *Przesunięcie* `up_2` (przykład niżej) |
@@ -93,7 +93,7 @@ Rzadko używane elementy są na podstronach ze strzałką wstecz.
 
 Karty mogą się poruszać jak w przeglądarce: `@keyframes` card_mod z `animation` na `ha-card` (cień, kolor ramki, tło, krycie, transform) i na ikonach (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` z button-card oraz animowane obrazy GIF/WebP. Zobacz [Karty](Cards.pl.md) › card_mod.
 
-Przełącznik **Animacje** (Ekran › Wyświetlanie, encja `switch.…_animacje`, domyślnie włączony) wyłącza je dla danego wyświetlacza. Zatrzymują się też podczas wygaszacza, przy wyłączonym ekranie, gdy aplikacja działa w tle lub skala animacji Androida wynosi 0. Wyłączenie oszczędza zasoby na słabszych wyświetlaczach.
+Przełącznik **Animacje** (Dashboard i wygląd › Wyświetlanie, encja `switch.…_animacje`, domyślnie włączony) wyłącza je dla danego wyświetlacza. Zatrzymują się też podczas wygaszacza, przy wyłączonym ekranie, gdy aplikacja działa w tle lub skala animacji Androida wynosi 0. Wyłączenie oszczędza zasoby na słabszych wyświetlaczach.
 
 </details>
 
@@ -102,7 +102,7 @@ Przełącznik **Animacje** (Ekran › Wyświetlanie, encja `switch.…_animacje`
 
 Zoom to mnożnik gęstości systemu Android w **krokach 5 %** (100 % = system). X2 i X2i sięgają
 170 % (ok. układ CSS o szerokości 240 px). Ustawia się go encją wyboru *Zoom*, na pasku bocznym
-(*Dashboard* › *Wyświetlanie*) lub na stronie ustawień. Zoom zmienia liczbę kolumn widoków
+(*Dashboard i wygląd* › *Wyświetlanie*) lub na stronie ustawień. Zoom zmienia liczbę kolumn widoków
 sekcji jak węższe okno przeglądarki.
 
 </details>

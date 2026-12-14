@@ -7,11 +7,11 @@ Los paneles que se construyen solos (el **Resumen** de HA, Áreas, simon42, Graf
 ## Configuración
 
 1. Instala el panel de estrategia como siempre en Home Assistant (p. ej. simon42 desde HACS).
-2. Abre **HA Panel** › pantalla › **Resumen** › tarjeta **Panel de control** y elígelo. El **Resumen** está en la lista.
+2. Abre **HA Panel** › pantalla › **Panel y apariencia** › tarjeta **Panel de control** y elígelo. El **Resumen** está en la lista.
 3. Listo. La integración calcula las vistas y las envía a la pantalla.
 
 > [!TIP]
-> Las subpáginas enlazadas desde la vista actual se preparan antes y se abren al instante. Ajuste en *Panel de control › Rendimiento*.
+> Las subpáginas enlazadas desde la vista actual se preparan antes y se abren al instante. Ajuste en *Panel y apariencia › Rendimiento*.
 
 ## Casos típicos
 

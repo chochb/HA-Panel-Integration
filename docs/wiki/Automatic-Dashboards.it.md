@@ -7,11 +7,11 @@ Le plance che si costruiscono da sole (la **Panoramica** di HA, Aree, simon42, G
 ## Configurazione
 
 1. Installa la plancia a strategia come al solito in Home Assistant (es. simon42 da HACS).
-2. Apri **HA Panel** › display › **Panoramica** › card **Plancia** e sceglila. La **Panoramica** è nell’elenco.
+2. Apri **HA Panel** › display › **Dashboard e aspetto** › card **Plancia** e sceglila. La **Panoramica** è nell’elenco.
 3. Fatto. L’integrazione calcola le viste e le invia al display.
 
 > [!TIP]
-> Le sottopagine collegate alla vista attuale vengono preparate in anticipo e si aprono subito. Regolazione in *Plancia › Prestazioni*.
+> Le sottopagine collegate alla vista attuale vengono preparate in anticipo e si aprono subito. Regolazione in *Dashboard e aspetto › Prestazioni*.
 
 ## Casi tipici
 

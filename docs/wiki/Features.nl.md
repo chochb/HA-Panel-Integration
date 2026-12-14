@@ -4,7 +4,7 @@ Wat het scherm naast het dashboard kan: hardware, spraakassistent, Bluetooth-pro
 
 ## Instellen
 
-1. Open **HA Panel** in de zijbalk, kies het scherm, sectie **Functies**.
+1. Open **HA Panel** in de zijbalk, kies het scherm, sectie **Hardware**.
 2. Zet uit wat je niet nodig hebt; de entiteiten verdwijnen.
 
 <!-- help:hardware -->

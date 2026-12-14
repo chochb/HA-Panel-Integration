@@ -21,7 +21,7 @@ HA Panel runs on the NSPanel Pro 86 and 120 (Gen1) and the 86 Gen2. eWeLink keep
 | it wakes too often by itself | raise **Proximity threshold** (number entity, default 20, 5–500) |
 | it does not wake when you walk up | lower **Proximity threshold** |
 | you want eWeLink back | *System › Remote maintenance* › **Switch to eWeLink** |
-| eWeLink/MQTT should keep the Gen2 relays | untick the relays under *Features* |
+| eWeLink/MQTT should keep the Gen2 relays | untick the relays under *Hardware* |
 | you report a problem | device page › ⋮ › **Download diagnostics** and attach the file |
 
 <details>

@@ -6,7 +6,7 @@ Predefinidos: **Do not disturb**, **Focus** y **Sleep** (nombres editables). Pue
 
 ## Editar un modo
 
-![Píldoras de estado con la píldora del modo](../images/wiki/modes-pills.png)
+![Título de la página con la píldora de modo](../images/wiki/modes-pills.png)
 
 1. Abre **HA Panel** en la barra lateral y elige una pantalla.
 2. Abre la sección **Modos** y toca un modo de la lista, o **＋ Nuevo modo**. La **píldora del modo** junto al título de la página (icono y nombre, al principio *Estándar*) hace lo mismo desde cualquier sección.
@@ -60,4 +60,4 @@ data:
 ```
 
 > [!TIP]
-> En **Notificaciones › Insignias en vivo › En el salvapantallas** puede verse el icono del modo activo a la izquierda de la barra de insignias del salvapantallas (*Icono del modo*, desactivado por defecto).
+> En **Insignias en vivo › En el salvapantallas** puede verse el icono del modo activo a la izquierda de la barra de insignias del salvapantallas (*Icono del modo*, desactivado por defecto).

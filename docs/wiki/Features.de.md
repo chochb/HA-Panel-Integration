@@ -4,7 +4,7 @@ Was das Display über das Dashboard hinaus kann: Hardware, Sprachassistent, Blue
 
 ## Einrichten
 
-1. Öffne **HA Panel** in der Seitenleiste, wähle das Display, Bereich **Funktionen**.
+1. Öffne **HA Panel** in der Seitenleiste, wähle das Display, Bereich **Hardware**.
 2. Schalte ab, was du nicht brauchst; die Entitäten verschwinden.
 
 <!-- help:hardware -->

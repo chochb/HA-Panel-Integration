@@ -9,10 +9,10 @@ Het display gaat vanzelf van **Dashboard** naar **Schermbeveiliging** naar **Uit
 ![Pagina HA Panel, sectie Scherm](../images/wiki/screen-setup.jpg)
 
 1. Open **HA Panel** in de zijbalk, kies het display en de sectie **Scherm**.
-2. Zet de **Schermbeveiliging** aan.
-3. Stel **Tijd tot schermbeveiliging** in, bijv. 60 s.
-4. Zet onder **Timing** het scherm na een tijdje **automatisch uit** (optioneel).
-5. Kies onder **Wekken** wat aanraking, nadering en meldingen doen.
+2. Zet onder **Timing** het scherm na een tijdje **automatisch uit** (optioneel).
+3. Kies onder **Wekken** wat aanraking, nadering en meldingen doen.
+4. Open de sectie **Schermbeveiliging** en zet die aan met de schakelaar naast de paginatitel.
+5. Stel **Tijd tot schermbeveiliging** in, bijv. 60 s.
 
 > [!TIP]
 > Onder **Systeem › Geschiedenis** zie je wat het scherm aan- of uitzette en waarom.
@@ -144,8 +144,7 @@ Deurbel → `light.turn_on` (dashboard). Afwezig → `light.turn_off`.
 | Automatische helderheid, Donker tot, Licht vanaf | helderheid uit de lichtsensor (los van *Automatisch uitschakelen*) |
 
 Kaart *Schermbeveiliging* in sectie *Scherm* (aan/uit-schakelaar in de kaartkop; instellingen alleen als aan): inhoud,
-klok, weer, fotobronnen, info-entiteiten en mediaspelers; subpagina’s *Gebaren in schermbeveiliging*, *Helderheid
-schermbeveiliging* (0 = zoals dashboard) en *Indeling*. Kaart *Foto's*: subpagina’s *Afbeeldingswissel*, *Leesbaarheid*, *Weerweergave* en de balk *Uitproberen*.
+klok, weer, fotobronnen, info-entiteiten en mediaspelers; subpagina’s *Klok*, *Weer*, *Informatie-entiteiten* en *Afspelen*; kaarten *Gebaren in schermbeveiliging*, *Helderheid schermbeveiliging* (0 = zoals dashboard) en *Indeling*. Met foto's als inhoud: kaarten *Afbeeldingswissel*, *Leesbaarheid*, *Weerweergave* en *Uitproberen*.
 
 </details>
 

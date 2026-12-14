@@ -21,7 +21,7 @@ HA Panel fonctionne sur les NSPanel Pro 86 et 120 (Gen1) et le 86 Gen2. eWeLink 
 | il se réveille trop souvent tout seul | augmentez le **seuil d’approche** (entité nombre, 20 par défaut, 5–500) |
 | il ne se réveille pas quand vous approchez | baissez le **seuil d’approche** |
 | vous voulez retrouver eWeLink | *Système › Maintenance à distance* › **Passer à eWeLink** |
-| eWeLink/MQTT doit garder les relais Gen2 | décochez les relais sous *Fonctions* |
+| eWeLink/MQTT doit garder les relais Gen2 | décochez les relais sous *Matériel* |
 | vous signalez un problème | page de l’appareil › ⋮ › **Télécharger les diagnostics** et joignez le fichier |
 
 <details>

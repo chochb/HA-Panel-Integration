@@ -9,10 +9,10 @@ Le panneau passe tout seul de **Tableau de bord** à **Écran de veille** à **�
 ![Page HA Panel, section Écran](../images/wiki/screen-setup.jpg)
 
 1. Ouvrez **HA Panel** dans la barre latérale, choisissez le panneau et la section **Écran**.
-2. Activez l’**Écran de veille**.
-3. Réglez **Délai avant veille**, p. ex. 60 s.
-4. Sous **Délais**, éteignez l’écran **automatiquement** au bout d’un moment (facultatif).
-5. Sous **Réveil**, choisissez ce que font le toucher, l’approche et les notifications.
+2. Sous **Délais**, éteignez l’écran **automatiquement** au bout d’un moment (facultatif).
+3. Sous **Réveil**, choisissez ce que font le toucher, l’approche et les notifications.
+4. Ouvrez la section **Écran de veille** et activez-la avec l’interrupteur à côté du titre de la page.
+5. Réglez **Délai avant veille**, p. ex. 60 s.
 
 > [!TIP]
 > Sous **Système › Historique** vous voyez ce qui a allumé ou éteint l’écran, et pourquoi.
@@ -144,8 +144,7 @@ Sonnette → `light.turn_on` (tableau de bord). Absent → `light.turn_off`.
 | Luminosité automatique, Sombre jusqu’à, Clair dès | luminosité selon le capteur de lumière (indépendant de *Extinction automatique*) |
 
 Carte *Écran de veille* dans la section *Écran* (interrupteur dans l’en-tête ; réglages seulement si activée) : contenu,
-horloge, météo, sources de photos, entités d’info et lecteurs média ; sous-pages *Gestes dans l'économiseur*, *Luminosité en veille*
-(0 = comme le tableau de bord) et *Disposition*. Carte *Photos* : sous-pages *Changement d’image*, *Lisibilité*, *Affichage météo* et la barre *Essayer*.
+horloge, météo, sources de photos, entités d’info et lecteurs média ; sous-pages *Horloge*, *Météo*, *Entités d’information* et *Lecture* ; cartes *Gestes dans l'économiseur*, *Luminosité en veille* (0 = comme le tableau de bord) et *Disposition*. Avec des photos comme contenu : cartes *Changement d’image*, *Lisibilité*, *Affichage météo* et *Essayer*.
 
 </details>
 

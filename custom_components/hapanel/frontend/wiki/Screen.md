@@ -9,10 +9,10 @@ The display goes from **Dashboard** to **Screensaver** to **Off** by itself, and
 ![HA Panel page, section Screen](../images/wiki/screen-setup.jpg)
 
 1. Open **HA Panel** in the sidebar, pick the display and the section **Screen**.
-2. Switch the **Screensaver** on.
-3. Set **Time until screensaver**, e.g. 60 s.
-4. Under **Timing**, turn the screen **off automatically** after a while (optional).
-5. Under **Wake-up**, choose what touch, proximity and notifications do.
+2. Under **Timing**, turn the screen **off automatically** after a while (optional).
+3. Under **Wake-up**, choose what touch, proximity and notifications do.
+4. Open the section **Screensaver** and switch it on with the switch next to the page title.
+5. Set **Time until screensaver**, e.g. 60 s.
 
 > [!TIP]
 > Under **System › History** you can see what turned the screen on or off and why.
@@ -144,7 +144,7 @@ Doorbell → `light.turn_on` (dashboard). Away → `light.turn_off`.
 | Automatic brightness, Dark up to, Bright from | brightness from the light sensor (independent of *Turn off automatically*) |
 
 Card *Screensaver* in section *Screen* (on/off switch in the card header; settings only when enabled): content, clock, weather, photo sources, info entities and media
-players; subpages *Gestures in screensaver*, *Screensaver brightness* (0 = as dashboard) and *Layout*. Card *Photos*: subpages *Image rotation*, *Readability*, *Weather display* and the *Try it* bar.
+players; subpages *Clock*, *Weather*, *Information entities* and *Playback*; cards *Gestures in screensaver*, *Screensaver brightness* (0 = as dashboard) and *Layout*. With photos as content: cards *Image rotation*, *Readability*, *Weather display* and *Try it*.
 
 </details>
 
