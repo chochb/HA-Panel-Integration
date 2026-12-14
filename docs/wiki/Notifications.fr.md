@@ -81,7 +81,7 @@ La position place les badges avant, au milieu ou après les badges existants. Ch
 | `entity_id` (ou `clickAction: entityId:<id>`) | le toucher ouvre la vue qui montre l’entité et sa boîte plus d’infos |
 | `card` | une configuration de carte comme dans le tableau de bord, ou une liste de cartes : toucher la notification l’affiche en pop-up |
 | `card_size` | taille de ce pop-up : `normal` (par défaut), `wide`, `fullscreen` |
-| `popup` | `true` ouvre le pop-up de carte dès l’arrivée de la notification |
+| `popup` | `true` ouvre le pop-up de carte dès l’arrivée de la notification – avec `timeout`, il se ferme avec la notification (app 3.3.2b2+) |
 
 Messages spéciaux : `clear_notification` (avec `data.tag`), `command_screen_on`, `command_screen_off`.
 Balayer une notification déclenche `mobile_app_notification_cleared`.

@@ -1070,5 +1070,6 @@
   "Belegte Tasten wirken nicht mehr: {0}.": "Assigned buttons no longer work: {0}.",
   "Wechseln": "Change",
   "Aktuelles Bild passt nicht": "Current picture does not fit",
-  "Nie wieder zeigen": "Never show again"
+  "Nie wieder zeigen": "Never show again",
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} notice(s): settings that do not take effect right now. Details under Overview › Notices."
 }

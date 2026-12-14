@@ -81,7 +81,7 @@ Placement controls where live badges appear among existing badges: before, cente
 | `entity_id` (or `clickAction: entityId:<id>`) | tap opens the view that shows the entity and its more-info dialog |
 | `card` | A card config like in the dashboard, or a list of cards: tapping the notification shows it as a pop-up |
 | `card_size` | size of that pop-up: `normal` (default), `wide`, `fullscreen` |
-| `popup` | `true` opens the card pop-up as soon as the notification arrives |
+| `popup` | `true` opens the card pop-up as soon as the notification arrives – with `timeout` it closes together with the notification (app 3.3.2b2+) |
 
 Special messages: `clear_notification` (with `data.tag`), `command_screen_on`, `command_screen_off`.
 Swiping a notification away fires `mobile_app_notification_cleared`.

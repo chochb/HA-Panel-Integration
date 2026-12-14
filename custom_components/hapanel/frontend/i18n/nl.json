@@ -1070,5 +1070,6 @@
   "Belegte Tasten wirken nicht mehr: {0}.": "Toegewezen knoppen werken niet meer: {0}.",
   "Wechseln": "Wisselen",
   "Aktuelles Bild passt nicht": "Huidige afbeelding past niet",
-  "Nie wieder zeigen": "Nooit meer tonen"
+  "Nie wieder zeigen": "Nooit meer tonen",
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} melding(en): instellingen die nu niet werken. Details onder Overzicht › Meldingen."
 }

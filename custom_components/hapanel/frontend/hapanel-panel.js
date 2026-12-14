@@ -1978,6 +1978,8 @@ class HaPanelPanel extends HTMLElement {
     }
     const sum = this._areaSum(d);
     const hints = this._conflicts(d).length;
+    // ab 3.1.1b2 (Int#48): Zahl an „Übersicht“ = Einstellungen, die gerade nicht wirken (Karte „Hinweise“); Tooltip erklärt sie
+    const hintTip = this._t("{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.", hints);
     for (const [g, keys] of AREA_GROUPS) {
       const ks = keys.filter((k) => areas.includes(k));
       if (!ks.length) continue;
@@ -1985,7 +1987,7 @@ class HaPanelPanel extends HTMLElement {
       ks.forEach((k, i) => box.append(this._el("button", { class: `navi${k === area ? " on" : ""}${i ? "" : " first"}${i === ks.length - 1 ? " last" : ""}`, type: "button",
         "aria-current": k === area ? "page" : null, onclick: () => this._goTo(k) }, icon(k),
       this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, an(k)), sum[k] ? this._el("span", { class: "gs" }, sum[k]) : null),
-      k === "overview" && hints ? this._el("span", { class: "nb" }, String(hints)) : null, this._el("span", { class: "car" }, "›"))));
+      k === "overview" && hints ? this._el("span", { class: "nb", title: hintTip, "aria-label": hintTip }, String(hints)) : null, this._el("span", { class: "car" }, "›"))));
     }
   }
 

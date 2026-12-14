@@ -1070,5 +1070,6 @@
   "Belegte Tasten wirken nicht mehr: {0}.": "Los botones asignados dejan de funcionar: {0}.",
   "Wechseln": "Cambiar",
   "Aktuelles Bild passt nicht": "La imagen actual no encaja",
-  "Nie wieder zeigen": "No mostrar nunca más"
+  "Nie wieder zeigen": "No mostrar nunca más",
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} aviso(s): ajustes que ahora no tienen efecto. Detalles en Resumen › Avisos."
 }

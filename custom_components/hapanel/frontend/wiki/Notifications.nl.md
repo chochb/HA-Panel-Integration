@@ -81,7 +81,7 @@ Plaatsing bepaalt waar live-badges tussen bestaande badges verschijnen: ervoor, 
 | `entity_id` (of `clickAction: entityId:<id>`) | tikken opent de weergave met de entiteit en haar meer-info-venster |
 | `card` | een kaartconfiguratie zoals in het dashboard, of een lijst kaarten: tikken op de melding toont ze als pop-up |
 | `card_size` | grootte van die pop-up: `normal` (standaard), `wide`, `fullscreen` |
-| `popup` | `true` opent de kaart-pop-up zodra de melding binnenkomt |
+| `popup` | `true` opent de kaart-pop-up zodra de melding binnenkomt – met `timeout` sluit hij samen met de melding (app 3.3.2b2+) |
 
 Speciale berichten: `clear_notification` (met `data.tag`), `command_screen_on`, `command_screen_off`.
 Een melding wegvegen vuurt `mobile_app_notification_cleared` af.

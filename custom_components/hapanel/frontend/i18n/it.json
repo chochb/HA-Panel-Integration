@@ -1070,5 +1070,6 @@
   "Belegte Tasten wirken nicht mehr: {0}.": "I tasti assegnati non funzionano più: {0}.",
   "Wechseln": "Cambia",
   "Aktuelles Bild passt nicht": "L’immagine attuale non va bene",
-  "Nie wieder zeigen": "Non mostrare più"
+  "Nie wieder zeigen": "Non mostrare più",
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} avviso/i: impostazioni che al momento non hanno effetto. Dettagli in Panoramica › Avvisi."
 }

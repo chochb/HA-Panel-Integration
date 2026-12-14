@@ -81,7 +81,7 @@ La ubicación determina dónde aparecen las insignias en vivo entre las existent
 | `entity_id` (o `clickAction: entityId:<id>`) | tocar abre la vista con la entidad y su diálogo de más información |
 | `card` | una configuración de tarjeta como en el panel, o una lista: tocar la notificación la muestra como pop-up |
 | `card_size` | tamaño de ese pop-up: `normal` (por defecto), `wide`, `fullscreen` |
-| `popup` | `true` abre el pop-up de tarjeta en cuanto llega la notificación |
+| `popup` | `true` abre el pop-up de tarjeta en cuanto llega la notificación – con `timeout` se cierra junto con la notificación (app 3.3.2b2+) |
 
 Mensajes especiales: `clear_notification` (con `data.tag`), `command_screen_on`, `command_screen_off`.
 Deslizar una notificación lanza `mobile_app_notification_cleared`.

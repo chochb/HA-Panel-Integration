@@ -81,7 +81,7 @@ Il posizionamento stabilisce dove appaiono i badge live tra quelli esistenti: pr
 | `entity_id` (o `clickAction: entityId:<id>`) | il tocco apre la vista con l'entità e la sua finestra di dettaglio |
 | `card` | una configurazione di scheda come nella plancia, o una lista: il tocco sulla notifica la mostra come pop-up |
 | `card_size` | dimensione del pop-up: `normal` (predefinito), `wide`, `fullscreen` |
-| `popup` | `true` apre il pop-up della scheda appena arriva la notifica |
+| `popup` | `true` apre il pop-up della scheda appena arriva la notifica – con `timeout` si chiude insieme alla notifica (app 3.3.2b2+) |
 
 Messaggi speciali: `clear_notification` (con `data.tag`), `command_screen_on`, `command_screen_off`.
 Scorrere via una notifica genera `mobile_app_notification_cleared`.

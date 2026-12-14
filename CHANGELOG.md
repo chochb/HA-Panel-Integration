@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.1b2
+
+Beta. Pairs with app 3.3.2b2.
+
+### Bug fixes
+
+- Settings page: the number next to **Overview** in the section list now explains itself on hover (number of notices: settings that do not take effect right now, listed under Overview › Notices) (#48).
+- Wiki › Notifications: `popup` with `timeout` – the card pop-up closes together with the notification (app 3.3.2b2, #47).
+
 ## 3.1.1b1
 
 Beta. Pairs with app 3.3.2b1.

@@ -1070,5 +1070,6 @@
   "Belegte Tasten wirken nicht mehr: {0}.": "Priradené tlačidlá prestanú fungovať: {0}.",
   "Wechseln": "Zmeniť",
   "Aktuelles Bild passt nicht": "Aktuálny obrázok nevyhovuje",
-  "Nie wieder zeigen": "Už nikdy nezobrazovať"
+  "Nie wieder zeigen": "Už nikdy nezobrazovať",
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} upozornenie(a): nastavenia, ktoré práve neplatia. Podrobnosti v Prehľad › Upozornenia."
 }

@@ -81,7 +81,7 @@ Einsortieren: wo das Live-Badge zwischen den vorhandenen Badges steht – links 
 | `entity_id` (oder `clickAction: entityId:<id>`) | Tippen öffnet die Ansicht mit der Entität und ihren Mehr-Infos-Dialog |
 | `card` | eine Kartenkonfiguration wie im Dashboard, oder eine Liste von Karten: Tippen auf die Mitteilung zeigt sie als Pop-up |
 | `card_size` | Größe dieses Pop-ups: `normal` (Standard), `wide`, `fullscreen` |
-| `popup` | `true` öffnet das Karten-Pop-up sofort beim Eintreffen |
+| `popup` | `true` öffnet das Karten-Pop-up sofort beim Eintreffen – mit `timeout` schließt es zusammen mit der Mitteilung (App ab 3.3.2b2) |
 
 Sondernachrichten: `clear_notification` (mit `data.tag`), `command_screen_on`, `command_screen_off`.
 Wegwischen einer Mitteilung löst `mobile_app_notification_cleared` aus.

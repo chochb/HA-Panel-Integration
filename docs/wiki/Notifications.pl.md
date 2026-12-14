@@ -81,7 +81,7 @@ Rozmieszczenie określa, gdzie plakietki na żywo pojawiają się wśród istnie
 | `entity_id` (lub `clickAction: entityId:<id>`) | stuknięcie otwiera widok z encją i jej oknem szczegółów |
 | `card` | konfiguracja karty jak na pulpicie lub lista: stuknięcie powiadomienia pokazuje ją jako pop-up |
 | `card_size` | rozmiar pop-upu: `normal` (domyślnie), `wide`, `fullscreen` |
-| `popup` | `true` otwiera pop-up karty od razu po nadejściu powiadomienia |
+| `popup` | `true` otwiera pop-up karty od razu po nadejściu powiadomienia – z `timeout` zamyka się razem z powiadomieniem (aplikacja 3.3.2b2+) |
 
 Specjalne wiadomości: `clear_notification` (z `data.tag`), `command_screen_on`, `command_screen_off`.
 Zsunięcie powiadomienia wywołuje `mobile_app_notification_cleared`.
