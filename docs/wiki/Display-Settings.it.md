@@ -91,7 +91,7 @@ Le voci poco usate stanno in sottopagine con freccia indietro.
 <details>
 <summary>Animazioni</summary>
 
-Le schede possono muoversi come nel browser: `@keyframes` di card_mod con `animation` su `ha-card` (ombra, colore del bordo, sfondo, opacità, transform) e sulle icone (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` di button-card e immagini GIF/WebP animate. Vedi [Schede](Cards.it) › card_mod.
+Le schede possono muoversi come nel browser: `@keyframes` di card_mod con `animation` su `ha-card` (ombra, colore del bordo, sfondo, opacità, transform) e sulle icone (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` di button-card e immagini GIF/WebP animate. Vedi [Schede](Cards.it.md) › card_mod.
 
 L'interruttore **Animazioni** (Schermo › Visualizzazione, entità `switch.…_animazioni`, attivo di default) le disattiva per display. Si fermano anche durante lo screensaver, a schermo spento, con l'app in background o con la scala animazioni di Android a 0. Disattivato risparmia risorse sui display meno potenti.
 

@@ -30,8 +30,8 @@ Installeer de integratie één keer; daarna stel je elk display in met een wizar
 <summary>Vereisten</summary>
 
 - Home Assistant 2025.1 of nieuwer (Marketplace vanaf 2026.11, daarvoor HACS)
-- Een Android-apparaat in hetzelfde netwerk: Shelly Wall Display (X1, X1i, X2, X2i, XL), Sonoff NSPanel Pro (Gen1, Gen2),
-  een Android-tablet of een ander Android-wandpaneel (Android 7.0 of nieuwer)
+- Elk apparaat met Android 7.0 of nieuwer in hetzelfde netwerk, bijv. een tablet of een wandpaneel. Extra
+  hardware-ondersteuning voor Shelly Wall Display (X1, X1i, X2, X2i, XL) en Sonoff NSPanel Pro (Gen1, Gen2)
 - adb via wifi één keer aangezet; op sommige apparaten heb je daarvoor een computer met `adb` en een USB-kabel nodig
 
 </details>

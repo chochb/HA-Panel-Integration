@@ -48,6 +48,6 @@ Stand 29.11.2026. ✓ = erfüllt, ○ = offen (Maintainer / Release-Thread).
 - `docs/wiki/*.md` sind die Wiki-Seiten (Quelle). `python tools/sync_wiki.py` kopiert sie samt `docs/images/wiki`
   in die Integration (Wiki in HA, Test `test_wiki`).
 - **Bei jedem Stable** (nicht bei Betas, das Wiki ist öffentlich): GitHub-Wiki aus `main` nachziehen –
-  `git clone https://github.com/chochb/HA-Panel-Integration.wiki.git`, `docs/wiki/*.md` hineinkopieren,
-  Bildpfade `../images/` durch `https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/`
-  ersetzen, committen (Autor chochb noreply) und pushen. Danach prüfen, dass keine Seite mehr von `main` abweicht.
+  `git clone https://github.com/chochb/HA-Panel-Integration.wiki.git w`, dann `python tools/publish_wiki.py w`
+  (kopiert `docs/wiki/*.md`, entfernt `.md` aus Seitenlinks – sonst zeigt GitHub Rohtext – und setzt Bildpfade
+  auf raw.githubusercontent.com), committen (Autor chochb noreply) und pushen. NICHT von Hand kopieren. Danach prüfen, dass keine Seite mehr von `main` abweicht.

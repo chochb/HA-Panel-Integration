@@ -91,7 +91,7 @@ Rzadko używane elementy są na podstronach ze strzałką wstecz.
 <details>
 <summary>Animacje</summary>
 
-Karty mogą się poruszać jak w przeglądarce: `@keyframes` card_mod z `animation` na `ha-card` (cień, kolor ramki, tło, krycie, transform) i na ikonach (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` z button-card oraz animowane obrazy GIF/WebP. Zobacz [Karty](Cards.pl) › card_mod.
+Karty mogą się poruszać jak w przeglądarce: `@keyframes` card_mod z `animation` na `ha-card` (cień, kolor ramki, tło, krycie, transform) i na ikonach (`ha-tile-icon`, `ha-state-icon`, `ha-icon`, `mushroom-shape-icon`), `spin`/`rotate` z button-card oraz animowane obrazy GIF/WebP. Zobacz [Karty](Cards.pl.md) › card_mod.
 
 Przełącznik **Animacje** (Ekran › Wyświetlanie, encja `switch.…_animacje`, domyślnie włączony) wyłącza je dla danego wyświetlacza. Zatrzymują się też podczas wygaszacza, przy wyłączonym ekranie, gdy aplikacja działa w tle lub skala animacji Androida wynosi 0. Wyłączenie oszczędza zasoby na słabszych wyświetlaczach.
 

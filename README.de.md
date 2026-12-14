@@ -5,7 +5,7 @@
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-41BDF5?logo=homeassistant)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**Dein Home-Assistant-Dashboard, nativ auf Android-Wandpanels und -Tablets.**
+**Mach jedes Android-Gerät zum nativen Home-Assistant-Wandpanel – Tablet oder fertiges Panel.**
 
 [English](README.md) · [Wiki](docs/wiki/Home.de.md) · [Android-App](https://github.com/chochb/HA-Panel)
 
@@ -21,7 +21,7 @@ die die App installiert, einrichtet und aktualisiert; die App selbst liegt in
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/performance/performance-de-dark.svg">
-  <img alt="Richtwerte auf einfachen Wandpanels: WebView-Lösungen gegenüber HA Panel" src="docs/images/performance/performance-de-light.svg" width="100%">
+  <img alt="Richtwerte auf einfachen Android-Geräten: WebView-Lösungen gegenüber HA Panel" src="docs/images/performance/performance-de-light.svg" width="100%">
 </picture>
 
 ## Geräte
@@ -30,10 +30,11 @@ Jedes Gerät mit **Android 7.0 oder neuer**. Die Integration erkennt das Gerät 
 
 | Gerät | Stand | Hardware, die HA Panel nutzt |
 |---|---|---|
+| Jedes Android-Gerät ab 7.0 (Tablet, Panel, …) | ✅ | Dashboard, Schoner, Mitteilungen, Sprache (mit Mikrofon), Akku falls vorhanden |
 | Android-Tablets (z. B. Teclast T65) | ✅ | Akku und Laden, [Akkuautomatik](docs/wiki/Battery-Automation.de.md), Kamera als Bewegungsmelder (optional) |
 | Sonoff NSPanel Pro 86/120 (Gen1), 86 Gen2 | ✅ | Licht- und Annäherungssensor; Gen2: 2 Relais (experimentell) · [Details](docs/wiki/NSPanel-Pro.de.md) |
 | Shelly Wall Display X2, X2i, XL, X1i | ✅ | Relais, Tasten, Temperatur, Feuchte, Licht- und Annäherungssensor |
-| Shelly Wall Display X1, andere Android-Wandpanels | 🟡 sollte laufen, [bitte melden](https://github.com/chochb/HA-Panel-Integration/issues/new) | – |
+| Shelly Wall Display X1 | 🟡 sollte laufen, [bitte melden](https://github.com/chochb/HA-Panel-Integration/issues/new) | – |
 
 Die Original-App (eWeLink, Shelly, Companion App oder Launcher) bleibt installiert; du kannst jederzeit
 [zurückwechseln](docs/wiki/Stargate-and-Uninstall.de.md).

@@ -1,6 +1,6 @@
 # Wiki de HA Panel
 
-HA Panel muestra tus paneles de Home Assistant **de forma nativa** en pantallas de pared y tabletas Android: rápido y sin navegador.
+HA Panel muestra tus paneles de Home Assistant **de forma nativa** en cualquier dispositivo Android, tableta o panel de pared: rápido y sin navegador.
 
 | ![Tu panel, dibujado de forma nativa](../images/screens/hero-xl.jpg) | ![Tu tema, claro u oscuro](../images/screens/themes.jpg) | ![Actividades en directo e insignias en vivo](../images/screens/live-activities.jpg) | ![Pop-ups y diálogos de más información](../images/screens/popups.jpg) | ![Salvapantallas: reloj, fotos, el tiempo tras el cristal](../images/screens/screensaver.jpg) | ![M3 Cards y tarjetas personalizadas populares](../images/screens/m3-overview-light.jpg) | ![Todos los ajustes en Home Assistant](../images/screens/sidebar-overview.jpg) | ![Ajustes en la pantalla, incluso sin HA](../images/screens/settings-display.jpg) |
 |---|---|---|---|---|---|---|---|
