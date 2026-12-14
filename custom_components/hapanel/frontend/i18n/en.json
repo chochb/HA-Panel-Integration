@@ -1061,5 +1061,11 @@
   "Verbindung": "Connection",
   "Display wählen": "Choose display",
   "Nach oben": "Move up",
-  "Nach unten": "Move down"
+  "Nach unten": "Move down",
+  "{0} ist aus. Die Einstellungen bleiben erhalten.": "{0} is off. The settings are kept.",
+  "Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.": "Deselected in the Hardware section, the assignment has no effect: {0}.",
+  "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Set to screensaver, but the screensaver is off.",
+  "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "“Wake on approach” will be locked and no longer works.",
+  "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "Automatic brightness will be locked; brightness stays at the fixed value.",
+  "Belegte Tasten wirken nicht mehr: {0}.": "Assigned buttons no longer work: {0}."
 }

@@ -3,6 +3,18 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.0b4
+
+Beta. Settings page polish; settings, entities and storage are unchanged.
+
+### Improvements
+
+- The page title now carries the help link, card menu and main switch of a section (e.g. Screensaver, Voice assistant, Thermostat) instead of a card repeating the title; a switched-off section shows a short note.
+- Gestures and Buttons are two cards on one page instead of two subpages.
+- Controls line up: rows without an entity symbol keep its space when other rows in the card have one.
+- Conflicts: confirmation before deselecting the proximity sensor, the light sensor or buttons in Hardware while something depends on them; notices for approach, notification or presence set to screensaver while the screensaver is off, and for assigned buttons whose hardware is deselected.
+
+
 ## 3.1.0b3
 
 Beta. Settings page, look and layout as in the design draft; settings, entities and storage are unchanged.

@@ -1061,5 +1061,11 @@
   "Verbindung": "Connexion",
   "Display wählen": "Choisir l’écran",
   "Nach oben": "Monter",
-  "Nach unten": "Descendre"
+  "Nach unten": "Descendre",
+  "{0} ist aus. Die Einstellungen bleiben erhalten.": "{0} est désactivé. Les réglages sont conservés.",
+  "Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.": "Désélectionné dans la rubrique Matériel, l’affectation est sans effet : {0}.",
+  "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Réglé sur économiseur, mais l’économiseur d’écran est désactivé.",
+  "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "« Réveil à l’approche » sera verrouillé et ne fonctionnera plus.",
+  "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "La luminosité automatique sera verrouillée ; la luminosité reste à la valeur fixe.",
+  "Belegte Tasten wirken nicht mehr: {0}.": "Les touches affectées ne fonctionnent plus : {0}."
 }

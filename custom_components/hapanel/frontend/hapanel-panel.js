@@ -234,7 +234,8 @@ const css = `
     .side .navi.on { background: var(--ha-card-background, var(--card-background-color, #fff)); } .navi.on .gn { color: inherit; }
     .side .navi.first { border-top-left-radius: 12px; border-top-right-radius: 12px; } .side .navi.last { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
     .navi .car { display: block; }
-    .pagehead { padding: 4px 12px 0; } .pagehead .back { display: block; }
+    .pagehead { padding: 4px 12px 0; flex-wrap: wrap; row-gap: 0; } .pagehead .back { display: block; }
+    .pagehead .phd > .ct, .pagehead .ptitle { min-width: 0; overflow-wrap: anywhere; }
     .main.one .wrap { max-width: none; padding: 8px 12px 96px; }
     .toolbar .title, .toolbar .hsearch { display: none; } .toolbar .devpill { margin-left: 4px; }
     .toolbar .help { margin-left: auto; }
@@ -265,7 +266,14 @@ const css = `
   .pick .gt { display: flex; flex-direction: column; min-width: 0; } .pick .gn { font-weight: 500; } .pick .gs { font-size: 12px; color: var(--secondary-text-color); }
   .pick .pmove { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: none; color: var(--secondary-text-color); font-size: 18px; cursor: pointer; }
   .pick .pmove:disabled { opacity: .3; cursor: default; }
-  .card-sub { color: var(--secondary-text-color); font-size: 14px; padding: 0 16px; margin-top: -8px; }
+  .card-sub { color: var(--secondary-text-color); font-size: 13px; padding: 2px 16px 0; }
+  /* ab 3.1.0b4: Bedienelemente bündig – Zeilen ohne Entitäts-Symbol halten dessen Platz frei, wenn die Karte welche hat */
+  .wrap.ents .card-content:has(> .row > .eye) > .row:not(:has(> .eye)):not(:has(> .lockwhy:only-child)) { padding-right: 44px; }
+  .nohead > .card-content { padding-top: 12px; }
+  .pagehead .card-header.phd { display: contents; font-size: inherit; color: inherit; letter-spacing: normal; }
+  .pagehead .phd > .ct, .pagehead .phd { line-height: 28px; }
+  .pagehead .modepill { order: 1; } .pagehead .phd > .kmenu, .pagehead .phd > .eye, .pagehead .phd > ha-switch, .pagehead .phd > input.sw { order: 2; }
+  .offnote { padding: 14px 16px; border: 1px dashed var(--divider-color); border-radius: var(--ha-card-border-radius, 12px); color: var(--secondary-text-color); font-size: 14px; }
   .card-content { padding: 8px 16px 16px; }
   h3 { margin: 16px 0 4px; font-size: 16px; font-weight: 500; }
   .row { display: flex; align-items: center; gap: 12px; min-height: 48px; flex-wrap: wrap; }
@@ -1266,13 +1274,25 @@ class HaPanelPanel extends HTMLElement {
     if (this._subp && !cap) this._subp = null;  // Gruppe gibt es (auf diesem Gerät) nicht → Bereich zeigen
     // ab 3.1.0b3: eine Spalte wie im Entwurf; kleine Gruppen stehen als eigene Karten auf der Seite, große bleiben Unterseiten
     const lc = cap ? [this._card(cap.g.title, null, ...cap.rows)] : this._hoist([...left, ...right].filter(Boolean));
-    w.append(...(ml ? [this._modeBanner(d, ml)] : []), this._el("div", { class: "col" }, ...lc));
     const aname = this._labels.AREAS.find(([k]) => k === area)?.[1] || "";
+    // ab 3.1.0b4: heißt die erste Karte wie der Bereich, wandert ihr Kopf (Hilfe, Menü, Hauptschalter) in den Seitenkopf; aus = Hinweis statt leerer Karte
+    let phead = null;
+    const c0 = cap ? null : lc[0];
+    const h0 = c0?.querySelector?.(":scope > .card-header");
+    if (h0 && (h0.querySelector(".ct")?.childNodes[0]?.textContent ?? h0.childNodes[0]?.textContent)?.trim() === aname) {
+      phead = h0; h0.remove(); h0.classList.add("phd");
+      const body = c0.content && c0.contains(c0.content) ? c0.content : null;
+      if (!body) lc[0] = this._el("div", { class: "offnote" }, this._t("{0} ist aus. Die Einstellungen bleiben erhalten.", aname));
+      else if (!body.childElementCount) lc.shift();
+      else c0.classList.add("nohead");
+    }
+    if (cap) lc[0].classList.add("nohead");
+    w.append(...(ml ? [this._modeBanner(d, ml)] : []), this._el("div", { class: "col" }, ...lc));
     const main = this._el("div", { class: "main one" }, this._el("div", { class: `pagehead${cap ? " deep" : ""}` },
       this._el("button", { class: "back", type: "button", title: this._t("Zurück"), "aria-label": this._t("Zurück"),
         onclick: () => { if (this._subp) { this._closeSub(); return; } this._view = "nav"; this._modal = null; this._hideTip(); this._render(); } }, "←"),
       cap ? this._el("span", { class: "crumb" }, this._el("button", { type: "button", onclick: () => this._closeSub() }, aname), this._el("span", { class: "sep" }, "›"), this._el("span", {}, cap.g.title))
-        : this._el("span", { class: "ptitle" }, aname), this._el("span", { style: "flex:1" }), this._modePill(d)), w);
+        : (phead || this._el("span", { class: "ptitle" }, aname)), cap || phead?.querySelector(":scope > span[style]") ? null : this._el("span", { style: "flex:1" }), this._modePill(d)), w);
     r.append(this._el("div", { class: `shell v-${this._view === "page" ? "page" : "nav"}` }, this._nav(d, areas, area), main));
     // Suche: breit in der Kopfzeile, schmal über der Bereichsliste
     if (!this._mq) { this._mq = matchMedia("(max-width: 870px)"); this._mq.addEventListener("change", () => this._render()); }
@@ -1745,6 +1765,11 @@ class HaPanelPanel extends HTMLElement {
       // Hinweise ohne Sperre: Einstellungen, die zusammen etwas anderes bewirken als erwartet
       sv.enabled && d.presence?.enabled && d.presence.present === "on"
         ? { key: "hint:saver_presence", area: "saver", label: this._t("Bildschirmschoner"), why: this._t("Solange jemand da ist, bleibt das Dashboard an. Der Schoner startet erst, wenn niemand mehr da ist."), go: "screen" } : null,
+      ...["proximity_action", "notification_action"].map((k) => (!sv.enabled && this._val(d, k) === "saver" && !this._lock(d, k)
+        ? { key: `hint:${k}_saver`, area: "screen", label: this._labels.LABEL[k] || k, why: this._t("Steht auf Schoner, der Bildschirmschoner ist aber aus."), go: "saver" } : null)),
+      !sv.enabled && d.presence?.enabled && (d.presence.absent === "saver" || d.presence.present === "saver")
+        ? { key: "hint:presence_saver", area: "screen", label: this._t("Bei Anwesenheit"), why: this._t("Steht auf Schoner, der Bildschirmschoner ist aber aus."), go: "saver" } : null,
+      this._keysOff(d).length ? { key: "hint:keys_off", area: "gestures", label: this._t("Tasten"), why: this._t("Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.", this._keysOff(d).join(", ")), go: "hardware" } : null,
       this._noWake(d) ? { key: "hint:no_wake", area: "screen", label: this._t("Aufwecken"), why: this._t("Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten."), go: "screen" } : null,
     ].filter(Boolean);
   }
@@ -1769,8 +1794,21 @@ class HaPanelPanel extends HTMLElement {
     return out;
   }
 
-  _guard(d, key, value, run) {
-    const q = this._ask(d, key, value);
+  // Hardware-Funktion abwählen (Regel 13): was dadurch nicht mehr wirkt
+  _askFeature(d, f) {
+    const out = [];
+    const set = (k) => !!(d.entities?.[k] || d.settings?.[k]);
+    if (f === "proximity" && set("proximity_action") && !["none", undefined, null].includes(this._val(d, "proximity_action")))
+      out.push(this._t("„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr."));
+    if (f === "lux" && set("auto_brightness") && this._val(d, "auto_brightness"))
+      out.push(this._t("Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert."));
+    const ks = (d.keys || []).filter((k) => (k.source === "input_1" ? "input_1" : "buttons") === f);
+    if (ks.length) out.push(this._t("Belegte Tasten wirken nicht mehr: {0}.", [...new Set(ks.map((k) => this._kSrc(k.source)))].join(", ")));
+    return out;
+  }
+
+  _guard(d, key, value, run, q0) {
+    const q = q0 || this._ask(d, key, value);
     if (!q.length) { run(); return; }
     this._openModal({ title: this._t("Wirklich ändern?"), body: () => [...q.map((x) => this._el("p", {}, x)),
       this._el("div", { class: "trybar" }, this._el("div", { class: "btns" },
@@ -2754,10 +2792,12 @@ class HaPanelPanel extends HTMLElement {
       const nsp = d.model === "NSPanelProGen2" && f.startsWith("relay_") ? ` ${this._t("Beim NSPanel Pro Gen2 schaltet die Integration die Relais nach jedem Start des Panels per adb frei.")}` : "";
       rows[grp[f] || "other"].push(this._row(this._labels.FEATURE_NAMES[f] || f, used ? { help: fh ? fh + nsp : null, status: this._t("schaltet das Thermostat"),
         lock: this._t("Schaltet das Thermostat. Erst das Thermostat ausschalten oder ein anderes Relais wählen."), lockGo: "thermostat" } : { help: fh ? fh + nsp : null },
-        this._toggle(!d.off.includes(f), async (on) => {
+        this._toggle(!d.off.includes(f), (on) => {
           const off = new Set(d.off);
           if (on) off.delete(f); else off.add(f);
-          await this._call({ type: "hapanel/config/features", device_id: d.id, off: [...off] });
+          const run = () => this._call({ type: "hapanel/config/features", device_id: d.id, off: [...off] });
+          const q = on ? [] : this._askFeature(d, f);
+          if (q.length) { this._render(); this._guard(d, f, false, run, q); } else run();
         }, used)));
     }
     rows.other.push(...extra);
@@ -3523,9 +3563,22 @@ class HaPanelPanel extends HTMLElement {
       this._el("button", { class: "t", onclick: () => this._kOpen(d, i) }, this._t("Bearbeiten")))),
       keys.length ? null : this._el("div", { class: "muted" }, this._t("Keine Taste belegt – alle melden nur ihr Ereignis an HA.")), add(() => this._kOpen(d, -1))];
     c.append(this._tiles("gestures", [
-      { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--blue-color, #2196f3)", title: this._t("Gesten"), sum: this._t("{0} belegt", list.length), rows: gRows, help: false },
-      { id: "keys", icon: "mdi:gesture-tap-button", color: "var(--purple-color, #9c27b0)", title: this._t("Tasten"), sum: this._t("{0} belegt", keys.length), rows: kRows, help: false }]));
+      { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--blue-color, #2196f3)", title: this._t("Gesten"), sum: this._t("{0} belegt", list.length), rows: gRows(), help: false },
+      { id: "keys", icon: "mdi:gesture-tap-button", color: "var(--purple-color, #9c27b0)", title: this._t("Tasten"), sum: this._t("{0} belegt", keys.length), rows: [this._keysNote(d), ...kRows()], help: false }]));
     return card;
+  }
+
+  // Belegte Tasten, deren Hardware im Bereich Hardware abgewählt ist (HP-146): Funktion → Namen der Quellen
+  _keysOff(d) {
+    const off = d.off || [];
+    const feat = (src) => (src === "input_1" ? "input_1" : "buttons");
+    return [...new Set((d.keys || []).filter((k) => off.includes(feat(k.source))).map((k) => this._kSrc(k.source)))];
+  }
+
+  _keysNote(d) {
+    const ks = this._keysOff(d);
+    return ks.length ? this._el("div", { class: "lockwhy solo" }, this._el("span", {}, this._t("Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.", ks.join(", "))),
+      this._el("button", { type: "button", onclick: () => this._goTo("hardware") }, this._t("Ändern"))) : null;
   }
 
   // Aktion lesbar (ohne „App:“) mit Ziel

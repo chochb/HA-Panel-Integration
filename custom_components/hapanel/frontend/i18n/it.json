@@ -1061,5 +1061,11 @@
   "Verbindung": "Connessione",
   "Display wählen": "Scegli display",
   "Nach oben": "Sposta su",
-  "Nach unten": "Sposta giù"
+  "Nach unten": "Sposta giù",
+  "{0} ist aus. Die Einstellungen bleiben erhalten.": "{0} è disattivato. Le impostazioni restano salvate.",
+  "Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.": "Deselezionato nella sezione Hardware, l’assegnazione non ha effetto: {0}.",
+  "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Impostato su salvaschermo, ma il salvaschermo è disattivato.",
+  "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "«Risveglio all’avvicinamento» verrà bloccato e non funzionerà più.",
+  "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "La luminosità automatica verrà bloccata; la luminosità resta al valore fisso.",
+  "Belegte Tasten wirken nicht mehr: {0}.": "I tasti assegnati non funzionano più: {0}."
 }

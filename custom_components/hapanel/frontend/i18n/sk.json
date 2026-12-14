@@ -1061,5 +1061,11 @@
   "Verbindung": "Pripojenie",
   "Display wählen": "Vybrať displej",
   "Nach oben": "Nahor",
-  "Nach unten": "Nadol"
+  "Nach unten": "Nadol",
+  "{0} ist aus. Die Einstellungen bleiben erhalten.": "{0} je vypnuté. Nastavenia zostávajú zachované.",
+  "Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.": "Odznačené v sekcii Hardvér, priradenie nefunguje: {0}.",
+  "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Nastavené na šetrič, ale šetrič obrazovky je vypnutý.",
+  "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "„Prebudenie pri priblížení“ sa uzamkne a prestane fungovať.",
+  "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "Automatický jas sa uzamkne; jas zostáva na pevnej hodnote.",
+  "Belegte Tasten wirken nicht mehr: {0}.": "Priradené tlačidlá prestanú fungovať: {0}."
 }

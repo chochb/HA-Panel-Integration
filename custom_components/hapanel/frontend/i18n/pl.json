@@ -1061,5 +1061,11 @@
   "Verbindung": "Połączenie",
   "Display wählen": "Wybierz wyświetlacz",
   "Nach oben": "W górę",
-  "Nach unten": "W dół"
+  "Nach unten": "W dół",
+  "{0} ist aus. Die Einstellungen bleiben erhalten.": "{0} jest wyłączone. Ustawienia zostają zachowane.",
+  "Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.": "Odznaczone w sekcji Sprzęt, przypisanie nie działa: {0}.",
+  "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Ustawione na wygaszacz, ale wygaszacz ekranu jest wyłączony.",
+  "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "„Wybudzanie przy zbliżeniu” zostanie zablokowane i przestanie działać.",
+  "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "Automatyczna jasność zostanie zablokowana; jasność pozostaje na stałej wartości.",
+  "Belegte Tasten wirken nicht mehr: {0}.": "Przypisane przyciski przestają działać: {0}."
 }

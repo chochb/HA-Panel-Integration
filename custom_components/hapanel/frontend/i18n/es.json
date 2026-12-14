@@ -1061,5 +1061,11 @@
   "Verbindung": "Conexión",
   "Display wählen": "Elegir pantalla",
   "Nach oben": "Subir",
-  "Nach unten": "Bajar"
+  "Nach unten": "Bajar",
+  "{0} ist aus. Die Einstellungen bleiben erhalten.": "{0} está desactivado. Los ajustes se conservan.",
+  "Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.": "Desactivado en la sección Hardware, la asignación no tiene efecto: {0}.",
+  "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Está en salvapantallas, pero el salvapantallas está desactivado.",
+  "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "«Despertar por proximidad» se bloqueará y dejará de funcionar.",
+  "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "El brillo automático se bloqueará; el brillo se queda en el valor fijo.",
+  "Belegte Tasten wirken nicht mehr: {0}.": "Los botones asignados dejan de funcionar: {0}."
 }

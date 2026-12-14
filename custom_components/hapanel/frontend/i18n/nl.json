@@ -1061,5 +1061,11 @@
   "Verbindung": "Verbinding",
   "Display wählen": "Display kiezen",
   "Nach oben": "Omhoog",
-  "Nach unten": "Omlaag"
+  "Nach unten": "Omlaag",
+  "{0} ist aus. Die Einstellungen bleiben erhalten.": "{0} staat uit. De instellingen blijven bewaard.",
+  "Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.": "Uitgeschakeld in de sectie Hardware, de toewijzing werkt niet: {0}.",
+  "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Staat op schermbeveiliging, maar de schermbeveiliging is uit.",
+  "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "“Wekken bij nadering” wordt vergrendeld en werkt niet meer.",
+  "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "De automatische helderheid wordt vergrendeld; de helderheid blijft op de vaste waarde.",
+  "Belegte Tasten wirken nicht mehr: {0}.": "Toegewezen knoppen werken niet meer: {0}."
 }
