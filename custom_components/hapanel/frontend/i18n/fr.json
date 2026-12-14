@@ -1067,5 +1067,8 @@
   "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Réglé sur économiseur, mais l’économiseur d’écran est désactivé.",
   "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "« Réveil à l’approche » sera verrouillé et ne fonctionnera plus.",
   "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "La luminosité automatique sera verrouillée ; la luminosité reste à la valeur fixe.",
-  "Belegte Tasten wirken nicht mehr: {0}.": "Les touches affectées ne fonctionnent plus : {0}."
+  "Belegte Tasten wirken nicht mehr: {0}.": "Les touches affectées ne fonctionnent plus : {0}.",
+  "Wechseln": "Changer",
+  "Aktuelles Bild passt nicht": "L’image actuelle ne convient pas",
+  "Nie wieder zeigen": "Ne plus jamais afficher"
 }

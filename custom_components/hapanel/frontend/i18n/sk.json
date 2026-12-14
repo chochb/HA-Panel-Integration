@@ -1067,5 +1067,8 @@
   "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Nastavené na šetrič, ale šetrič obrazovky je vypnutý.",
   "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "„Prebudenie pri priblížení“ sa uzamkne a prestane fungovať.",
   "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "Automatický jas sa uzamkne; jas zostáva na pevnej hodnote.",
-  "Belegte Tasten wirken nicht mehr: {0}.": "Priradené tlačidlá prestanú fungovať: {0}."
+  "Belegte Tasten wirken nicht mehr: {0}.": "Priradené tlačidlá prestanú fungovať: {0}.",
+  "Wechseln": "Zmeniť",
+  "Aktuelles Bild passt nicht": "Aktuálny obrázok nevyhovuje",
+  "Nie wieder zeigen": "Už nikdy nezobrazovať"
 }

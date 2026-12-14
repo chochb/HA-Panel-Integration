@@ -11,6 +11,7 @@ Beta. Settings page polish; settings, entities and storage are unchanged.
 
 - The page title now carries the help link, card menu and main switch of a section (e.g. Screensaver, Voice assistant, Thermostat) instead of a card repeating the title; a switched-off section shows a short note.
 - Gestures and Buttons are two cards on one page instead of two subpages.
+- Thermostat: “Standalone without HA” moved into the first card (Relay and sensor); the temperature sensor is a normal row with the picker in the control column. Screensaver photos: “Try out” uses rows instead of a button bar.
 - Controls line up: rows without an entity symbol keep its space when other rows in the card have one.
 - Conflicts: confirmation before deselecting the proximity sensor, the light sensor or buttons in Hardware while something depends on them; notices for approach, notification or presence set to screensaver while the screensaver is off, and for assigned buttons whose hardware is deselected.
 

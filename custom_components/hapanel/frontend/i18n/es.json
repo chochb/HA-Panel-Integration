@@ -1067,5 +1067,8 @@
   "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Está en salvapantallas, pero el salvapantallas está desactivado.",
   "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "«Despertar por proximidad» se bloqueará y dejará de funcionar.",
   "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "El brillo automático se bloqueará; el brillo se queda en el valor fijo.",
-  "Belegte Tasten wirken nicht mehr: {0}.": "Los botones asignados dejan de funcionar: {0}."
+  "Belegte Tasten wirken nicht mehr: {0}.": "Los botones asignados dejan de funcionar: {0}.",
+  "Wechseln": "Cambiar",
+  "Aktuelles Bild passt nicht": "La imagen actual no encaja",
+  "Nie wieder zeigen": "No mostrar nunca más"
 }

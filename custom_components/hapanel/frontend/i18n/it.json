@@ -1067,5 +1067,8 @@
   "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Impostato su salvaschermo, ma il salvaschermo è disattivato.",
   "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "«Risveglio all’avvicinamento» verrà bloccato e non funzionerà più.",
   "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "La luminosità automatica verrà bloccata; la luminosità resta al valore fisso.",
-  "Belegte Tasten wirken nicht mehr: {0}.": "I tasti assegnati non funzionano più: {0}."
+  "Belegte Tasten wirken nicht mehr: {0}.": "I tasti assegnati non funzionano più: {0}.",
+  "Wechseln": "Cambia",
+  "Aktuelles Bild passt nicht": "L’immagine attuale non va bene",
+  "Nie wieder zeigen": "Non mostrare più"
 }

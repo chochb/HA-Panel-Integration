@@ -1067,5 +1067,8 @@
   "Steht auf Schoner, der Bildschirmschoner ist aber aus.": "Ustawione na wygaszacz, ale wygaszacz ekranu jest wyłączony.",
   "„Aufwecken bei Annäherung“ wird gesperrt und wirkt nicht mehr.": "„Wybudzanie przy zbliżeniu” zostanie zablokowane i przestanie działać.",
   "Die automatische Helligkeit wird gesperrt; die Helligkeit bleibt auf dem festen Wert.": "Automatyczna jasność zostanie zablokowana; jasność pozostaje na stałej wartości.",
-  "Belegte Tasten wirken nicht mehr: {0}.": "Przypisane przyciski przestają działać: {0}."
+  "Belegte Tasten wirken nicht mehr: {0}.": "Przypisane przyciski przestają działać: {0}.",
+  "Wechseln": "Zmień",
+  "Aktuelles Bild passt nicht": "Bieżący obraz nie pasuje",
+  "Nie wieder zeigen": "Nigdy więcej nie pokazuj"
 }

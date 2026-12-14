@@ -267,6 +267,7 @@ const css = `
   .pick .pmove { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: none; color: var(--secondary-text-color); font-size: 18px; cursor: pointer; }
   .pick .pmove:disabled { opacity: .3; cursor: default; }
   .card-sub { color: var(--secondary-text-color); font-size: 13px; padding: 2px 16px 0; }
+  .row.widectl { --ctl: 300px; }
   /* ab 3.1.0b4: Bedienelemente bündig – Zeilen ohne Entitäts-Symbol halten dessen Platz frei, wenn die Karte welche hat */
   .wrap.ents .card-content:has(> .row > .eye) > .row:not(:has(> .eye)):not(:has(> .lockwhy:only-child)) { padding-right: 44px; }
   .nohead > .card-content { padding-top: 12px; }
@@ -1989,11 +1990,6 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // „Ausprobieren“: Testknöpfe in einer Zeile (wirken nur, solange der Schoner läuft)
-  _tryBar(label, ...ctls) {
-    const c = ctls.flat().filter(Boolean);
-    return c.length ? this._el("div", { class: "trybar" }, this._el("div", { class: "lbl" }, label), this._el("div", { class: "btns" }, ...c)) : null;
-  }
-
   // Wert als Text (für Übersicht/Diagnose)
   _txt(d, key) {
     if ((d.panel_only || []).includes(key)) {
@@ -2846,8 +2842,9 @@ class HaPanelPanel extends HTMLElement {
     if (!d.relays) c.append(this._el("div", { class: "err" }, this._t("Das Display meldet kein Relais.")));
     const hw = [this._row(this._t("Relais (Heizung)"), null,
       this._pick(String(t.relay), Array.from({ length: Math.max(d.relays, 1) }, (_, i) => [String(i), this._t("Relais {0}", i + 1)]), (v) => set("relay", Number(v)))),
-    this._group(this._t("Temperatursensor"), this._t("Eingebauter Sensor des Displays oder BTHome-/SwitchBot-Gerät")),
-    this._sensorPicker(d, t.sensor, (v) => set("sensor", v))];
+    ...[].concat(this._sensorPicker(d, t.sensor, (v) => set("sensor", v))),
+    this._row(this._t("Ohne HA eigenständig"), this._t("Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite"),
+      this._toggle(t.offline_front, (on) => set("offline_front", on)))];
     const reg = [this._row(this._t("Schaltschwelle ±"), this._t("Abstand zur Soll-Temperatur, ab dem das Relais schaltet; größer = seltener schalten"),
       this._num(t.hysteresis, { step: 0.1, min: 0.1, max: 2, unit: "°C" }, (x) => set("hysteresis", x))),
     this._row(this._t("Temperatur-Korrektur"), this._t("Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA"),
@@ -2857,12 +2854,9 @@ class HaPanelPanel extends HTMLElement {
     const sensorName = t.sensor ? (this._hass.states[t.sensor]?.attributes?.friendly_name || t.sensor) : this._t("Display");
     c.append(this._tiles("thermo-main", [
       d.thermostat.enabled ? { id: "hw", icon: "mdi:radiator", color: "var(--red-color, #f44336)", title: this._t("Relais und Sensor"),
-        sum: [this._t("Relais {0}", (t.relay || 0) + 1), sensorName].join(" · "), rows: hw } : null,
+        sum: [this._t("Relais {0}", (t.relay || 0) + 1), sensorName, t.offline_front ? this._t("nur Thermostat") : null].filter(Boolean).join(" · "), rows: hw } : null,
       { id: "reg", icon: "mdi:tune-vertical", color: "var(--blue-color, #2196f3)", title: this._t("Regelung"),
-        sum: [`± ${t.hysteresis ?? "–"} °C`, t.temp_offset ? this._t("Korrektur {0} °C", t.temp_offset) : null].filter(Boolean).join(" · "), rows: reg },
-      { id: "offline", icon: "mdi:lan-disconnect", color: "var(--orange-color, #ff9800)", title: this._t("Ohne HA"),
-      sum: t.offline_front ? this._t("nur Thermostat") : this._t("Dashboard bleibt"), rows: [this._row(this._t("Ohne HA eigenständig"), this._t("Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite"),
-      this._toggle(t.offline_front, (on) => set("offline_front", on)))] }]));
+        sum: [`± ${t.hysteresis ?? "–"} °C`, t.temp_offset ? this._t("Korrektur {0} °C", t.temp_offset) : null].filter(Boolean).join(" · "), rows: reg }]));
     const temps = this._card(this._t("Temperaturen"), { help: this._t("Voreinstellungen, die der Zeitplan und „Abwesend“ verwenden") });
     for (const [k, l] of this._labels.TEMPS) temps.content.append(this._row(l, null, this._num(t.presets[k], { step: 0.5, min: t.min_temp, max: t.max_temp, unit: "°C" },
       (x) => { t.presets[k] = x; const first = !this._dirty; this._dirty = true; if (first) this._render(); })));
@@ -2966,15 +2960,18 @@ class HaPanelPanel extends HTMLElement {
     if (customElements.get("ha-entity-picker")) {
       const ok = new Set(this._data.sensors.map((x) => x.entity_id));
       const own = d.features.includes("temperature");
-      const box = this._el("div", { class: "pick-bar" });
-      if (value !== "display") box.append(this._entityPicker(value, { domains: ["sensor"], filter: (e) => ok.has(e), label: this._t("Temperatursensor (Bluetooth)") }, (v) => { if (v) onpick(v); }));
-      else box.append(this._el("div", { class: "pick-item" }, this._t("Eingebauter Temperatursensor")));
-      if (own) box.append(this._el("button", { class: "t", onclick: () => onpick(value === "display" ? "" : "display") },
-        value === "display" ? this._t("Bluetooth-Sensor wählen") : this._t("Eingebauten Sensor nutzen")));
+      // ab 3.1.0b4: als Zeilen (Auswahl rechts in der Bedienspalte) statt eines Blocks unter einer Zwischenüberschrift
       const cur = this._data.sensors.find((x) => x.entity_id === value);
-      const wrap = this._el("div", {}, box);
-      if (cur) wrap.append(this._el("div", { class: "muted" }, [cur.kind, cur.mac, cur.state].filter(Boolean).join(" · ")));
-      return wrap;
+      const help = this._t("Eingebauter Sensor des Displays oder BTHome-/SwitchBot-Gerät");
+      const rows = [];
+      if (own) rows.push(this._row(this._t("Eingebauter Temperatursensor"), help, this._toggle(value === "display", (on) => onpick(on ? "display" : ""))));
+      if (value !== "display") {
+        const r = this._row(this._t("Temperatursensor (Bluetooth)"), { help: own ? null : help, status: cur ? [cur.kind, cur.mac, cur.state].filter(Boolean).join(" · ") : null },
+          this._entityPicker(value, { domains: ["sensor"], filter: (e) => ok.has(e) }, (v) => { if (v) onpick(v); }));
+        r.classList.add("widectl");
+        rows.push(own ? this._sub(r) : r);
+      }
+      return rows;
     }
     // ab 0.46.2: eingebauter Sensor („display“), wenn das Display einen meldet (App ab 1.95)
     const own = d.features.includes("temperature") ? [{ entity_id: "display", kind: "display", entity_name: this._t("Eingebauter Temperatursensor"),
@@ -3270,9 +3267,10 @@ class HaPanelPanel extends HTMLElement {
         this._pick(String(v.backdrop_opacity ?? -1), [["-1", this._t("Automatisch")], ["20", "20 %"], ["40", "40 %"], ["60", "60 %"], ["80", "80 %"], ["100", "100 %"]], (x) => save({ backdrop_opacity: Number(x) })))));
       // Bild sofort wechseln; unpassendes Pixabay-Bild dauerhaft aussortieren (wirkt nur bei laufendem Schoner)
       const next = (ban) => this._call({ type: "hapanel/config/saver_next", device_id: d.id, ban });
-      if (!grid) tries.push(this._el("button", { class: "t", onclick: () => next(false) }, this._t("Neues Bild")),
-        pixabay ? this._el("button", { class: "t", title: this._t("Zeigt das aktuelle Pixabay-Bild nie wieder"), onclick: () => next(true) }, this._t("Passt nicht")) : null);
-      const trySel = (label, sel) => { sel.setAttribute("aria-label", label); return this._el("label", { class: "tsel" }, label, sel); };
+      // ab 3.1.0b4: Zeilen wie überall (Bezeichnung links, Bedienelement rechts) statt einer Knopfleiste
+      if (!grid) tries.push(this._row(this._t("Neues Bild"), null, this._el("button", { class: "t", onclick: () => next(false) }, this._t("Wechseln"))),
+        pixabay ? this._row(this._t("Aktuelles Bild passt nicht"), this._t("Zeigt das aktuelle Pixabay-Bild nie wieder"), this._el("button", { class: "t", onclick: () => next(true) }, this._t("Nie wieder zeigen"))) : null);
+      const trySel = (label, sel) => { sel.setAttribute("aria-label", label); return this._row(label, null, sel); };
       // ab 0.63.0b7: Wetter testen – zeigt Foto und Wetteranimation für einen Zustand (2 Minuten, nur bei laufendem Schoner)
       if (src === "weather") {
         const W = [["", this._t("Echtes Wetter")], ["sunny", this._t("Sonnig")], ["clear-night", this._t("Klare Nacht")], ["partlycloudy", this._t("Teilweise bewölkt")],
@@ -3308,9 +3306,9 @@ class HaPanelPanel extends HTMLElement {
         { id: "access", icon: "mdi:key-outline", color: "var(--grey-color, #9e9e9e)", title: src === "own" ? this._t("Weitere Quellen") : this._t("Zugang Pixabay"),
           sum: src === "own" ? this._t("Bild-URL") : this._pixabay ? this._t("Schlüssel hinterlegt") : null, rows: access }];
       // ab 3.0.0rc2: „Ausprobieren“ als eigene Kachel
-      const tb = this._tryBar(this._t("Wirkt nur, solange der Schoner läuft."), tries);
-      if (tb) groups.push({ id: "try", icon: "mdi:play-circle-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Ausprobieren"),
-        sum: this._t("Bild, Wetter, Tageszeit"), rows: [tb] });
+      const tb = tries.filter(Boolean);
+      if (tb.length) groups.push({ id: "try", icon: "mdi:play-circle-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Ausprobieren"),
+        sum: this._t("Bild, Wetter, Tageszeit"), rows: [this._el("div", { class: "muted" }, this._t("Wirkt nur, solange der Schoner läuft.")), ...tb] });
       photos = this._box(this._t("Fotos"), null, rows, ["saver-photos", groups]);
     }
 
