@@ -34,7 +34,7 @@ HA Panel mostra le tue plance di Home Assistant **in modo nativo** su qualsiasi 
 <details>
 <summary>Dispositivi supportati</summary>
 
-- **Shelly Wall Display** X2, X2i, XL (in uso quotidiano), X1i (segnalazione utente), X1 (prima segnalazione)
+- **Shelly Wall Display** X2, X2i, XL (in uso quotidiano), X1i, X1 (segnalazioni degli utenti; l'X1 non ha il sensore di prossimità)
 - **Sonoff NSPanel Pro** 86/120 Gen1 e 86 Gen2 (vedi [NSPanel Pro](NSPanel-Pro.md))
 - **Tablet Android** da Android 7.0 (es. Teclast T65) e altri pannelli a parete Android
   ([segnalaci](https://github.com/chochb/HA-Panel-Integration/issues/new))

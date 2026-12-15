@@ -34,7 +34,7 @@ HA Panel shows your Home Assistant dashboards **natively** on any Android device
 <details>
 <summary>Supported devices</summary>
 
-- **Shelly Wall Display** X2, X2i, XL (in daily use), X1i (user report), X1 (first report)
+- **Shelly Wall Display** X2, X2i, XL (in daily use), X1i, X1 (user reports; the X1 has no proximity sensor)
 - **Sonoff NSPanel Pro** 86/120 Gen1 and 86 Gen2 (see [NSPanel Pro](NSPanel-Pro.md))
 - **Android tablets** from Android 7.0 (e.g. Teclast T65) and other Android wall panels
   ([please report](https://github.com/chochb/HA-Panel-Integration/issues/new))

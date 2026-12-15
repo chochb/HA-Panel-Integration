@@ -34,7 +34,7 @@ Jedes Gerät mit **Android 7.0 oder neuer**. Die Integration erkennt das Gerät 
 | Android-Tablets (z. B. Teclast T65) | ✅ | Akku und Laden, [Akkuautomatik](docs/wiki/Battery-Automation.de.md), Kamera als Bewegungsmelder (optional) |
 | Sonoff NSPanel Pro 86/120 (Gen1), 86 Gen2 | ✅ | Licht- und Annäherungssensor; Gen2: 2 Relais (experimentell) · [Details](docs/wiki/NSPanel-Pro.de.md) |
 | Shelly Wall Display X2, X2i, XL, X1i | ✅ | Relais, Tasten, Temperatur, Feuchte, Licht- und Annäherungssensor |
-| Shelly Wall Display X1 | 🟡 sollte laufen, [bitte melden](https://github.com/chochb/HA-Panel-Integration/issues/new) | – |
+| Shelly Wall Display X1 | ✅ | Relais, Eingang, Temperatur, Feuchte, Lichtsensor (das X1 hat keinen Annäherungssensor) |
 
 Die Original-App (eWeLink, Shelly, Companion App oder Launcher) bleibt installiert; du kannst jederzeit
 [zurückwechseln](docs/wiki/Stargate-and-Uninstall.de.md).
