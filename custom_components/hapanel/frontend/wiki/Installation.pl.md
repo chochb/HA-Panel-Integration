@@ -55,6 +55,18 @@ na tym firmware lub aktualizuj najwyżej do 2.8.5; nie wiadomo jeszcze, czy adb 
 </details>
 
 <details>
+<summary>Firmware 2.8.6 i adb</summary>
+
+- Do firmware **2.8.5** odblokowanie powyżej działa. Od **2.8.6** Shelly je usunęło: stukanie nic nie daje.
+- Dlatego **włącz adb przed każdą aktualizacją firmware**. adb pozostawało włączone po aktualizacjach do 2.8.5; nie wiadomo
+  jeszcze, czy przetrwa aktualizację do 2.8.6, więc na razie najwyżej 2.8.5.
+- Kreator konfiguracji odczytuje firmware wyświetlacza i odpowiednio ostrzega. Dopóki HA Panel nie jest zainstalowany,
+  ostrzega też zgłoszenie naprawy, gdy integracja Shelly oferuje aktualizację powyżej 2.8.5.
+- Już na 2.8.6: zobacz drogę powrotu powyżej.
+
+</details>
+
+<details>
 <summary>adb na NSPanel Pro, tablecie lub innym panelu</summary>
 
 - **NSPanel Pro:** zob. [NSPanel Pro](NSPanel-Pro.md). Akceptuje adb bez pytania.

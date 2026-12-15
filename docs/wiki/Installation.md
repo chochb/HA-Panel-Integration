@@ -55,6 +55,18 @@ that firmware or update only to 2.8.5 at most; whether adb survives an update to
 </details>
 
 <details>
+<summary>Firmware 2.8.6 and adb</summary>
+
+- Up to firmware **2.8.5** the unlock above works. From **2.8.6** Shelly removed it: the taps do nothing.
+- So **switch on adb before any firmware update**. adb stayed on through updates up to 2.8.5; whether it survives an
+  update to 2.8.6 is not known yet, so stay on 2.8.5 at most for now.
+- The setup wizard reads the firmware of the display and warns accordingly. As long as HA Panel is not installed,
+  a repair notice also warns when the Shelly integration offers an update past 2.8.5.
+- Already on 2.8.6: see the way back above.
+
+</details>
+
+<details>
 <summary>adb on an NSPanel Pro, tablet or other panel</summary>
 
 - **NSPanel Pro:** see [NSPanel Pro](NSPanel-Pro.md). It accepts adb without a prompt.

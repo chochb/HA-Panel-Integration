@@ -654,6 +654,10 @@
     "theme_mode_renamed": {
       "title": "Light/Dark select renamed",
       "description": "In HA Panel, “Mode” is now the new display mode (Standard, Do not disturb, Focus, Sleep). The former Light/Dark/Automatic select was renamed: {entities}. Please update these automations and scripts: {references}"
+    },
+    "fw_adb": {
+      "title": "{display}: nie instaluj firmware {latest} przed włączeniem adb",
+      "description": "Integracja Shelly oferuje firmware {latest} dla {display} (zainstalowane: {installed}). Od firmware 2.8.6 Shelly nie pozwala już włączyć adb na wyświetlaczu, więc HA Panel nie dałoby się zainstalować.\n\nNajpierw skonfiguruj HA Panel albo na razie pomiń tę aktualizację. Jeśli jest już zainstalowana: zobacz wiki, sekcja *adb na Shelly Wall Display*."
     }
   },
   "exceptions": {
@@ -859,7 +863,7 @@
       },
       "adb": {
         "title": "Włącz adb na {display}",
-        "description": "HA Panel instaluje się przez adb w Wi-Fi (port 5555), ale {display} ({ip}) tam nie odpowiada. Włącz adb jednorazowo na wyświetlaczu:\n\n**Shelly Wall Display:** Ustawienia › Ogólne › O urządzeniu: dotykaj wierszy Firmware (F) i Hardware (H) – X2 od firmware 2.8.4: H F H H F F F F, starsze firmware i inne modele: F H F F H F H H. Na dole opcji programisty Shelly „Open Android settings”, tam włącz debugowanie USB. Podłącz komputer przez USB, `adb devices`, potwierdź na wyświetlaczu, potem `adb tcpip 5555`. Od firmware 2.8.5 (X2i i inne) wystarczy włączyć „Enable ADB over WiFi” w opcjach programisty – bez komputera. Oryginalny Wall Display (tylko Stargate) wymaga najpierw jailbreaku.\n\n**Sonoff NSPanel Pro Gen1:** w aplikacji eWeLink otwórz ustawienia panelu i dotknij 8× ID urządzenia (tryb programisty), potem włącz ADB. Uwaga: Sonoff kończy wtedy gwarancję i aktualizacje; panel przyjmuje adb bez potwierdzenia, używaj go tylko w zaufanej sieci.\n\n**Sonoff NSPanel Pro Gen2:** na panelu Ustawienia › Informacje, dotykaj informacji o urządzeniu, aż pojawi się „Włącz ADB”.\n\n**Tablet z Androidem:** Ustawienia › Informacje o tablecie › dotknij 7× numer kompilacji, w opcjach programisty włącz debugowanie USB. Przez USB `adb devices`, potwierdź na tablecie, potem `adb tcpip 5555`. Samo „debugowanie bezprzewodowe” nie wystarczy (zmienny port).\n\nWyślij sprawdza ponownie."
+        "description": "HA Panel instaluje się przez adb w Wi-Fi (port 5555), ale {display} ({ip}) tam nie odpowiada. Włącz adb jednorazowo na wyświetlaczu:\n\n**Shelly Wall Display:** Ustawienia › Ogólne › O urządzeniu: dotykaj wierszy Firmware (F) i Hardware (H) – X2 od firmware 2.8.4: H F H H F F F F, starsze firmware i inne modele: F H F F H F H H. Na dole opcji programisty Shelly „Open Android settings”, tam włącz debugowanie USB. Podłącz komputer przez USB, `adb devices`, potwierdź na wyświetlaczu, potem `adb tcpip 5555`. Od firmware 2.8.5 (X2i i inne) wystarczy włączyć „Enable ADB over WiFi” w opcjach programisty – bez komputera. Oryginalny Wall Display (tylko Stargate) wymaga najpierw jailbreaku.\n\n**Sonoff NSPanel Pro Gen1:** w aplikacji eWeLink otwórz ustawienia panelu i dotknij 8× ID urządzenia (tryb programisty), potem włącz ADB. Uwaga: Sonoff kończy wtedy gwarancję i aktualizacje; panel przyjmuje adb bez potwierdzenia, używaj go tylko w zaufanej sieci.\n\n**Sonoff NSPanel Pro Gen2:** na panelu Ustawienia › Informacje, dotykaj informacji o urządzeniu, aż pojawi się „Włącz ADB”.\n\n**Tablet z Androidem:** Ustawienia › Informacje o tablecie › dotknij 7× numer kompilacji, w opcjach programisty włącz debugowanie USB. Przez USB `adb devices`, potwierdź na tablecie, potem `adb tcpip 5555`. Samo „debugowanie bezprzewodowe” nie wystarczy (zmienny port).{fw_note}\n\nWyślij sprawdza ponownie."
       },
       "pair_failed": {
         "title": "adb niedozwolone na {display}",

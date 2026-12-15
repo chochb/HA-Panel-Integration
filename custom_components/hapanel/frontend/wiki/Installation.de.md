@@ -56,6 +56,18 @@ noch nicht bekannt.
 </details>
 
 <details>
+<summary>Firmware 2.8.6 und adb</summary>
+
+- Bis Firmware **2.8.5** klappt die Freischaltung oben. Ab **2.8.6** hat Shelly sie entfernt: Das Tippen bewirkt nichts.
+- Deshalb **adb vor jedem Firmware-Update einschalten**. Bei Updates bis 2.8.5 blieb adb an; ob es ein Update auf 2.8.6
+  übersteht, ist noch nicht bekannt, vorerst also höchstens 2.8.5.
+- Der Einrichtungsassistent liest die Firmware des Displays und warnt passend. Solange HA Panel nicht installiert ist,
+  warnt außerdem eine Reparaturmeldung, wenn die Shelly-Integration ein Update über 2.8.5 anbietet.
+- Schon auf 2.8.6: siehe Rückweg oben.
+
+</details>
+
+<details>
 <summary>adb an NSPanel Pro, Tablet oder anderem Panel</summary>
 
 - **NSPanel Pro:** siehe [NSPanel Pro](NSPanel-Pro.md). Es nimmt adb ohne Abfrage an.

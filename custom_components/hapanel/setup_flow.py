@@ -40,9 +40,10 @@ class StandaloneSteps:
     _error: str | None = None
     _adb_error: str | None = None
     _pair_failed_shown = False
+    _fw_note: str | None = None  # ab 3.1.1b8: Hinweis zur Shelly-Firmware (fw_guard.py), einmal je Ablauf gelesen
 
     def _ph(self) -> dict[str, str]:
-        return {"display": self.title or self.host, "ip": self.host}
+        return {"display": self.title or self.host, "ip": self.host, "fw_note": self._fw_note or ""}
 
     def _finish(self) -> FlowResult:  # pragma: no cover – je Flow
         raise NotImplementedError
@@ -52,6 +53,10 @@ class StandaloneSteps:
         from . import adb
 
         if not await adb.async_port_open(self.host):
+            if self._fw_note is None:
+                from . import fw_guard
+
+                self._fw_note = fw_guard.setup_note(self.hass.config.language, await fw_guard.async_firmware(self.hass, self.host))
             errors = {"base": "unreachable"} if user_input is not None else {}
             return self.async_show_form(step_id="adb", data_schema=vol.Schema({}), errors=errors, description_placeholders=self._ph())
         self._pair_task = None

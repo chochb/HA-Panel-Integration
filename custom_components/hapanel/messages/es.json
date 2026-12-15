@@ -119,5 +119,7 @@
   "trace_cause_app": "app",
   "trace_setting_set": "ajuste cambiado",
   "trace_val_on": "encendido",
-  "trace_val_off": "apagado"
+  "trace_val_off": "apagado",
+  "onb_fw_ok": "Firmware {version}: adb aún se puede activar. **No** actualices por encima de 2.8.5 antes de activar adb: desde 2.8.6 Shelly eliminó el desbloqueo (aún no se sabe si adb sobrevive a esa actualización).",
+  "onb_fw_locked": "Firmware {version}: desde 2.8.6 Shelly eliminó el desbloqueo de adb en Acerca del dispositivo. Vuelta atrás (firmware de fábrica con `Shelly.UninstallAllUpdates`, restablecimiento de fábrica, activar adb, actualizar como máximo a 2.8.5): {wiki}"
 }

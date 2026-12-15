@@ -119,5 +119,7 @@
   "trace_cause_app": "aplikacja",
   "trace_setting_set": "ustawienie zmienione",
   "trace_val_on": "wł.",
-  "trace_val_off": "wył."
+  "trace_val_off": "wył.",
+  "onb_fw_ok": "Firmware {version}: adb można jeszcze włączyć. **Nie** aktualizuj powyżej 2.8.5 przed włączeniem adb – od 2.8.6 Shelly usunęło odblokowanie (nie wiadomo jeszcze, czy adb przetrwa tę aktualizację).",
+  "onb_fw_locked": "Firmware {version}: od 2.8.6 Shelly usunęło odblokowanie adb w O urządzeniu. Droga powrotna (fabryczny firmware przez `Shelly.UninstallAllUpdates`, reset fabryczny, włącz adb, aktualizuj najwyżej do 2.8.5): {wiki}"
 }

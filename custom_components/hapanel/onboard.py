@@ -101,6 +101,10 @@ def async_sync(hass: HomeAssistant) -> None:
     for domain, iid in list(ir.async_get(hass).issues):
         if domain == DOMAIN and iid.startswith(ISSUE_PREFIX):
             ir.async_delete_issue(hass, DOMAIN, iid)
+    # ab 3.1.1b8: Hinweis, wenn die Integration „shelly“ ein Firmware-Update anbietet, das die adb-Freischaltung kostet
+    from . import fw_guard
+
+    fw_guard.async_sync(hass)
     # ab 0.53.0 (HP-088): Wechsel von Shelly abschließen (migrate.py)
     from . import migrate
 

@@ -3,6 +3,17 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.1b8
+
+Beta. Pairs with app 3.3.2b8 (any app works).
+
+### New
+
+- **Shelly firmware and adb** (HA-Panel-Integration#49): from Shelly firmware 2.8.6 the adb unlock under *About device* no longer works; up to 2.8.5 it does.
+  - Setup wizard, step *adb*: reads the firmware of the display over the Shelly API (no adb needed). Up to 2.8.5 it warns not to update past 2.8.5 before adb is on; from 2.8.6 it points to the way back in the wiki.
+  - Repair notice (warning only) for Wall Displays without HA Panel when the Shelly integration offers a firmware update past 2.8.5.
+  - Wiki › Installation: new section *Firmware 2.8.6 and adb*.
+
 ## 3.1.1b7
 
 Beta. Pairs with app 3.3.2b8 (any app works).

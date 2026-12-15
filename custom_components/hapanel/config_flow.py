@@ -135,7 +135,8 @@ class HaPanelConfigFlow(StandaloneSteps, ConfigFlow, domain=DOMAIN):
     def _ph(self) -> dict[str, str]:
         from .i18n import text
 
-        return {"display": self.title or self.host, "ip": self.host or "?", "guide": text(self._lang(), f"onb_adb_{self.kind}")}
+        return {"display": self.title or self.host, "ip": self.host or "?", "guide": text(self._lang(), f"onb_adb_{self.kind}"),
+                "fw_note": self._fw_note or ""}
 
     # --- Modellkarte ---
 

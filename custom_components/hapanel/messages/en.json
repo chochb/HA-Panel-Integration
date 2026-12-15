@@ -157,5 +157,7 @@
   "sc_temperature": "Temperature sensor",
   "sc_temperature_fix": "No temperature value yet: wait a minute; otherwise restart the app.",
   "sc_app": "App version",
-  "sc_app_fix": "An update is available: install it under System › Updates."
+  "sc_app_fix": "An update is available: install it under System › Updates.",
+  "onb_fw_ok": "Firmware {version}: adb can still be switched on. Do **not** update past 2.8.5 before adb is on – from 2.8.6 Shelly removed the unlock (whether adb survives that update is not known yet).",
+  "onb_fw_locked": "Firmware {version}: Shelly removed the adb unlock under About device from 2.8.6. Way back (factory firmware via `Shelly.UninstallAllUpdates`, factory reset, then adb on, update to 2.8.5 at most): {wiki}"
 }

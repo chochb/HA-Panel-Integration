@@ -295,6 +295,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _onboard))
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_CONFIG_ENTRY_CHANGED, _entry_changed))
+    # ab 3.1.1b8: Firmware-Updates der Wall Displays ohne HA Panel beobachten (fw_guard.py)
+    from . import fw_guard
+
+    entry.async_on_unload(fw_guard.async_setup(hass))
 
     async def _first_check(_event: Event | None = None) -> None:
         onboard.async_sync(hass)

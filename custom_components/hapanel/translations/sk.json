@@ -28,7 +28,7 @@
       },
       "adb": {
         "title": "Zapnúť adb na {display}",
-        "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá. Raz zapnite adb na displeji:\n\n{guide}\n\nOdoslaním sa kontrola zopakuje."
+        "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá. Raz zapnite adb na displeji:\n\n{guide}{fw_note}\n\nOdoslaním sa kontrola zopakuje."
       },
       "pair_failed": {
         "title": "adb na {display} nie je povolené",
@@ -732,6 +732,10 @@
     "theme_mode_renamed": {
       "title": "Výber Svetlý/Tmavý premenovaný",
       "description": "V HA Panel je „Režim“ teraz nový režim displeja (Štandardný, Nerušiť, Sústredenie, Spánok). Doterajší výber Svetlý/Tmavý/Automaticky bol premenovaný: {entities}. Aktualizujte tieto automatizácie a skripty: {references}"
+    },
+    "fw_adb": {
+      "title": "{display}: firmvér {latest} neinštalujte pred zapnutím adb",
+      "description": "Integrácia Shelly ponúka pre {display} firmvér {latest} (nainštalovaný: {installed}). Od firmvéru 2.8.6 Shelly už nedovolí zapnúť adb na displeji, HA Panel by sa potom nedal nainštalovať.\n\nNajprv nastavte HA Panel alebo túto aktualizáciu zatiaľ preskočte. Ak už je nainštalovaná: pozrite wiki, časť *adb na Shelly Wall Display*."
     }
   },
   "exceptions": {
@@ -937,7 +941,7 @@
       },
       "adb": {
         "title": "Zapnúť adb na {display}",
-        "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá. Raz zapnite adb na displeji:\n\n**Shelly Wall Display:** Nastavenia › Všeobecné › O zariadení: ťukajte na riadky Firmware (F) a Hardware (H) – X2 od firmvéru 2.8.4: H F H H F F F F, starší firmvér a iné modely: F H F F H F H H. Dole v možnostiach pre vývojárov Shelly ťuknite na „Open Android settings“ a tam zapnite ladenie USB. Pripojte počítač cez USB, spustite `adb devices`, potvrďte na displeji, potom `adb tcpip 5555`. Od firmvéru 2.8.5 (X2i a ďalšie) namiesto toho stačí v možnostiach pre vývojárov zapnúť „Enable ADB over WiFi“ – bez počítača. Originálny Wall Display (len Stargate) najprv potrebuje jailbreak.\n\n**Sonoff NSPanel Pro Gen1:** v aplikácii eWeLink otvorte nastavenia panela a 8-krát ťuknite na ID zariadenia (režim vývojára), potom zapnite ADB. Upozornenie: Sonoff tým ukončí záručnú podporu a aktualizácie firmvéru; panel prijíma adb bez potvrdenia, preto ho používajte len v dôveryhodnej sieti.\n\n**Sonoff NSPanel Pro Gen2:** na paneli otvorte Nastavenia › Informácie a opakovane ťukajte na informácie o zariadení, kým sa nezobrazí „Enable ADB“.\n\n**Tablet s Androidom:** Nastavenia › Informácie o tablete › 7-krát ťuknite na Číslo zostavy, v možnostiach pre vývojárov zapnite ladenie USB. Cez USB spustite `adb devices`, potvrďte na tablete, potom `adb tcpip 5555`. Samotné „Bezdrôtové ladenie“ nestačí (mení port).\n\nOdoslaním sa kontrola zopakuje."
+        "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá. Raz zapnite adb na displeji:\n\n**Shelly Wall Display:** Nastavenia › Všeobecné › O zariadení: ťukajte na riadky Firmware (F) a Hardware (H) – X2 od firmvéru 2.8.4: H F H H F F F F, starší firmvér a iné modely: F H F F H F H H. Dole v možnostiach pre vývojárov Shelly ťuknite na „Open Android settings“ a tam zapnite ladenie USB. Pripojte počítač cez USB, spustite `adb devices`, potvrďte na displeji, potom `adb tcpip 5555`. Od firmvéru 2.8.5 (X2i a ďalšie) namiesto toho stačí v možnostiach pre vývojárov zapnúť „Enable ADB over WiFi“ – bez počítača. Originálny Wall Display (len Stargate) najprv potrebuje jailbreak.\n\n**Sonoff NSPanel Pro Gen1:** v aplikácii eWeLink otvorte nastavenia panela a 8-krát ťuknite na ID zariadenia (režim vývojára), potom zapnite ADB. Upozornenie: Sonoff tým ukončí záručnú podporu a aktualizácie firmvéru; panel prijíma adb bez potvrdenia, preto ho používajte len v dôveryhodnej sieti.\n\n**Sonoff NSPanel Pro Gen2:** na paneli otvorte Nastavenia › Informácie a opakovane ťukajte na informácie o zariadení, kým sa nezobrazí „Enable ADB“.\n\n**Tablet s Androidom:** Nastavenia › Informácie o tablete › 7-krát ťuknite na Číslo zostavy, v možnostiach pre vývojárov zapnite ladenie USB. Cez USB spustite `adb devices`, potvrďte na tablete, potom `adb tcpip 5555`. Samotné „Bezdrôtové ladenie“ nestačí (mení port).{fw_note}\n\nOdoslaním sa kontrola zopakuje."
       },
       "pair_failed": {
         "title": "adb na {display} nie je povolené",

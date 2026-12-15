@@ -157,5 +157,7 @@
   "sc_temperature": "Snímač teploty",
   "sc_temperature_fix": "Zatiaľ žiadna hodnota teploty: počkajte minútu; inak reštartujte aplikáciu.",
   "sc_app": "Verzia aplikácie",
-  "sc_app_fix": "Je dostupná aktualizácia: nainštalujte ju v Systém › Aktualizácie."
+  "sc_app_fix": "Je dostupná aktualizácia: nainštalujte ju v Systém › Aktualizácie.",
+  "onb_fw_ok": "Firmvér {version}: adb sa ešte dá zapnúť. **Neaktualizujte** nad 2.8.5, kým nie je adb zapnuté – od 2.8.6 Shelly odomknutie odstránil (či adb túto aktualizáciu prežije, zatiaľ nie je známe).",
+  "onb_fw_locked": "Firmvér {version}: od 2.8.6 Shelly odstránil odomknutie adb v časti O zariadení. Cesta späť (továrenský firmvér cez `Shelly.UninstallAllUpdates`, obnovenie továrenských nastavení, zapnúť adb, aktualizovať najviac na 2.8.5): {wiki}"
 }

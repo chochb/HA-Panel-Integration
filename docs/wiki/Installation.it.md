@@ -55,6 +55,18 @@ quel firmware o aggiorna al massimo alla 2.8.5; non è ancora noto se adb soprav
 </details>
 
 <details>
+<summary>Firmware 2.8.6 e adb</summary>
+
+- Fino al firmware **2.8.5** lo sblocco sopra funziona. Dalla **2.8.6** Shelly lo ha rimosso: i tocchi non fanno nulla.
+- Quindi **attiva adb prima di ogni aggiornamento firmware**. adb è rimasto attivo con gli aggiornamenti fino alla 2.8.5; non si sa
+  ancora se sopravvive a un aggiornamento alla 2.8.6, per ora quindi al massimo 2.8.5.
+- La procedura guidata legge il firmware del display e avvisa di conseguenza. Finché HA Panel non è installato, un
+  avviso di riparazione segnala anche quando l’integrazione Shelly offre un aggiornamento oltre la 2.8.5.
+- Già sulla 2.8.6: vedi la via d’uscita sopra.
+
+</details>
+
+<details>
 <summary>adb su NSPanel Pro, tablet o altro pannello</summary>
 
 - **NSPanel Pro:** vedi [NSPanel Pro](NSPanel-Pro.md). Accetta adb senza richiesta.

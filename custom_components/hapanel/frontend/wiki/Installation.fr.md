@@ -56,6 +56,18 @@ vers 2.8.6.
 </details>
 
 <details>
+<summary>Firmware 2.8.6 et adb</summary>
+
+- Jusqu’au firmware **2.8.5**, le déverrouillage ci-dessus fonctionne. À partir de **2.8.6**, Shelly l’a supprimé : les appuis n’ont aucun effet.
+- Donc **activez adb avant toute mise à jour du firmware**. adb est resté actif après les mises à jour jusqu’à 2.8.5 ; on ne sait
+  pas encore s’il survit à une mise à jour vers 2.8.6, restez donc en 2.8.5 au maximum pour l’instant.
+- L’assistant lit le firmware de l’écran et avertit en conséquence. Tant que HA Panel n’est pas installé, une
+  réparation avertit aussi lorsque l’intégration Shelly propose une mise à jour au-delà de 2.8.5.
+- Déjà en 2.8.6 : voir le retour ci-dessus.
+
+</details>
+
+<details>
 <summary>adb sur un NSPanel Pro, une tablette ou un autre panneau</summary>
 
 - **NSPanel Pro :** voir [NSPanel Pro](NSPanel-Pro.md). Il accepte adb sans demande.

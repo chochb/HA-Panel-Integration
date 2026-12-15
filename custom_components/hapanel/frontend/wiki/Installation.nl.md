@@ -56,6 +56,18 @@ niet bekend.
 </details>
 
 <details>
+<summary>Firmware 2.8.6 en adb</summary>
+
+- Tot firmware **2.8.5** werkt de ontgrendeling hierboven. Vanaf **2.8.6** heeft Shelly die verwijderd: tikken doet niets.
+- Zet daarom **adb aan vóór elke firmware-update**. adb bleef aan bij updates tot 2.8.5; of het een update naar 2.8.6
+  overleeft, is nog niet bekend, dus voorlopig hoogstens 2.8.5.
+- De installatiewizard leest de firmware van het display en waarschuwt passend. Zolang HA Panel niet is geïnstalleerd,
+  waarschuwt ook een reparatiemelding wanneer de Shelly-integratie een update na 2.8.5 aanbiedt.
+- Al op 2.8.6: zie de terugweg hierboven.
+
+</details>
+
+<details>
 <summary>adb op een NSPanel Pro, tablet of ander paneel</summary>
 
 - **NSPanel Pro:** zie [NSPanel Pro](NSPanel-Pro.md). Het accepteert adb zonder vraag.
