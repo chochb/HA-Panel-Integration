@@ -76,7 +76,7 @@ Le redémarrage d'urgence (5 touchers puis balayage vers le bas) est préréglé
 
 Cela vaut pour chaque accès : balayage depuis la première vue, roue dentée de la barre de titre, gestes et boutons avec *Paramètres* et donc aussi les paramètres Android. Le balayage entre les vues reste possible. L’option est stockée sur l’écran et s’applique aussi après un redémarrage ou une coupure de courant sans Home Assistant. Des paramètres ouverts se ferment, et les paramètres Android sont quittés, dès que l’option ne les autorise plus, par exemple au retour de la connexion. La gestion depuis la page HA Panel reste toujours possible.
 
-Le code PIN (4 à 8 chiffres) se définit dans la même carte. L’écran ne stocke qu’un hachage salé. Si vous choisissez une option *avec code PIN* avant qu’un code existe, le champ du code apparaît et l’option s’applique dès que le code est enregistré. Supprimer le code transforme « Toujours, avec code PIN » en « Toujours » et « Seulement sans connexion, avec code PIN » en « Seulement sans connexion ». « Toujours, avec code PIN » nécessite l’intégration 3.1.2 et l’app 3.3.3.
+Le code PIN (4 à 8 chiffres) se définit dans la même carte. L’écran ne stocke qu’un hachage salé. Si vous choisissez une option *avec code PIN* avant qu’un code existe, le champ du code apparaît et l’option s’applique dès que le code est enregistré. Supprimer le code transforme « Toujours, avec code PIN » en « Toujours » et « Seulement sans connexion, avec code PIN » en « Seulement sans connexion ». « Toujours, avec code PIN » nécessite l’intégration 3.1.2 et l’app 3.3.3. Sur l’écran, saisissez le code PIN sur le pavé numérique de la fenêtre PIN ; le clavier Android ne s’ouvre pas (app 3.3.4).
 
 ## Redémarrer l’écran
 

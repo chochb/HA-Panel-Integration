@@ -76,7 +76,7 @@ Il riavvio di emergenza (5 tocchi, poi scorrere verso il basso) è preimpostato 
 
 Vale per ogni accesso: scorrimento dalla prima vista, ingranaggio nella barra del titolo, gesti e tasti con *Impostazioni* e quindi anche le impostazioni Android. Lo scorrimento tra le viste resta. L’opzione è salvata sul display e vale anche dopo un riavvio o un’interruzione di corrente senza Home Assistant. Le impostazioni aperte si chiudono, e si escono dalle impostazioni Android, appena l’opzione non le consente più, ad es. quando torna la connessione. La gestione dalla pagina HA Panel resta sempre possibile.
 
-Il PIN (da 4 a 8 cifre) si imposta nella stessa scheda. Sul display è salvato solo un hash con sale. Se scegli un’opzione *con PIN* prima che esista un PIN, compare il campo del PIN e l’opzione vale appena il PIN è salvato. Eliminando il PIN, «Sempre, con PIN» diventa «Sempre» e «Solo senza connessione, con PIN» diventa «Solo senza connessione». «Sempre, con PIN» richiede l’integrazione 3.1.2 e l’app 3.3.3.
+Il PIN (da 4 a 8 cifre) si imposta nella stessa scheda. Sul display è salvato solo un hash con sale. Se scegli un’opzione *con PIN* prima che esista un PIN, compare il campo del PIN e l’opzione vale appena il PIN è salvato. Eliminando il PIN, «Sempre, con PIN» diventa «Sempre» e «Solo senza connessione, con PIN» diventa «Solo senza connessione». «Sempre, con PIN» richiede l’integrazione 3.1.2 e l’app 3.3.3. Sul display il PIN si digita sul tastierino numerico della finestra PIN; la tastiera Android non si apre (app 3.3.4).
 
 ## Riavvia display
 

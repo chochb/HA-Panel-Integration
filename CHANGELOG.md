@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.3b1
+
+Pairs with app 3.3.4b1.
+
+- Fix: the PIN field under *System › Settings on the display* showed a stray line before “PIN” (browser and phone) ([#54](https://github.com/chochb/HA-Panel-Integration/issues/54)).
+- Wiki *Display settings*: the PIN is typed on the number pad of the PIN window on the display (app 3.3.4b1).
+
 ## 3.1.2
 
 Stable release of 3.1.2b1. Pairs with app 3.3.3.

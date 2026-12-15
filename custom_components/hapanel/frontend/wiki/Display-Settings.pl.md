@@ -76,7 +76,7 @@ Awaryjny restart (5× dotknij, potem przesuń w dół) jest przypisany domyślni
 
 Dotyczy to każdej drogi: przesunięcia z pierwszego widoku, koła zębatego na pasku tytułu, gestów i przycisków z akcją *Ustawienia*, a przez nie także ustawień Androida. Przesuwanie między widokami działa dalej. Opcja jest zapisana na wyświetlaczu i działa też po restarcie lub zaniku zasilania bez Home Assistant. Otwarte ustawienia zamykają się, a ustawienia Androida są opuszczane, gdy opcja przestaje na nie pozwalać, np. gdy wraca połączenie. Zarządzanie ze strony HA Panel jest zawsze możliwe.
 
-PIN (od 4 do 8 cyfr) ustawiasz na tej samej karcie. Na wyświetlaczu zapisany jest tylko skrót z solą. Jeśli wybierzesz opcję *z PIN-em*, zanim PIN istnieje, pojawi się pole PIN-u, a opcja zacznie działać po zapisaniu PIN-u. Usunięcie PIN-u zmienia „Zawsze, z PIN-em” na „Zawsze”, a „Tylko bez połączenia, z PIN-em” na „Tylko bez połączenia”. „Zawsze, z PIN-em” wymaga integracji 3.1.2 i aplikacji 3.3.3.
+PIN (od 4 do 8 cyfr) ustawiasz na tej samej karcie. Na wyświetlaczu zapisany jest tylko skrót z solą. Jeśli wybierzesz opcję *z PIN-em*, zanim PIN istnieje, pojawi się pole PIN-u, a opcja zacznie działać po zapisaniu PIN-u. Usunięcie PIN-u zmienia „Zawsze, z PIN-em” na „Zawsze”, a „Tylko bez połączenia, z PIN-em” na „Tylko bez połączenia”. „Zawsze, z PIN-em” wymaga integracji 3.1.2 i aplikacji 3.3.3. Na wyświetlaczu PIN wpisuje się na klawiaturze numerycznej okna PIN; klawiatura Androida się nie otwiera (aplikacja 3.3.4).
 
 ## Uruchom ponownie wyświetlacz
 

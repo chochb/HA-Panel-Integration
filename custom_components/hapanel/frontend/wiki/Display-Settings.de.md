@@ -76,7 +76,7 @@ Der Notfall-Neustart (5× Tippen, dann nach unten wischen) ist vorbelegt und sta
 
 Das gilt für jeden Weg hinein: Wischen von der ersten Ansicht, Zahnrad in der Titelleiste, Gesten und Tasten mit *Einstellungen* und damit auch die Android-Einstellungen. Wischen zwischen den Ansichten bleibt. Die Option liegt auf dem Display und gilt auch nach einem Neustart oder Stromausfall ohne Home Assistant. Eine offene Einstellungsseite schließt sich, und die Android-Einstellungen werden verlassen, sobald die Option sie nicht mehr erlaubt, etwa wenn die Verbindung zurückkommt. Die Verwaltung über die HA-Panel-Seite bleibt immer möglich.
 
-Die PIN (4 bis 8 Ziffern) legst du in derselben Karte fest. Auf dem Display liegt nur ein Hash mit Salz. Wählst du eine Option *mit PIN*, bevor es eine PIN gibt, erscheint das PIN-Feld; die Option gilt, sobald die PIN gespeichert ist. Löschst du die PIN, wird aus „Immer, mit PIN“ „Immer“ und aus „Nur ohne Verbindung, mit PIN“ „Nur ohne Verbindung“. „Immer, mit PIN“ braucht Integration 3.1.2 und App 3.3.3.
+Die PIN (4 bis 8 Ziffern) legst du in derselben Karte fest. Auf dem Display liegt nur ein Hash mit Salz. Wählst du eine Option *mit PIN*, bevor es eine PIN gibt, erscheint das PIN-Feld; die Option gilt, sobald die PIN gespeichert ist. Löschst du die PIN, wird aus „Immer, mit PIN“ „Immer“ und aus „Nur ohne Verbindung, mit PIN“ „Nur ohne Verbindung“. „Immer, mit PIN“ braucht Integration 3.1.2 und App 3.3.3. Am Display tippst du die PIN auf dem Ziffernblock im PIN-Fenster ein; die Android-Tastatur öffnet sich nicht (App 3.3.4).
 
 ## Display neu starten
 

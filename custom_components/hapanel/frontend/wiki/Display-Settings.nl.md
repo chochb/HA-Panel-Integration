@@ -76,7 +76,7 @@ De noodherstart (5× tikken, dan omlaag vegen) is vooraf ingesteld en herstart d
 
 Dit geldt voor elke weg naar binnen: vegen vanaf de eerste weergave, het tandwiel in de titelbalk, gebaren en knoppen met *Instellingen* en daarmee ook de Android-instellingen. Vegen tussen weergaven blijft werken. De optie staat op het scherm en geldt ook na een herstart of stroomuitval zonder Home Assistant. Geopende instellingen sluiten, en de Android-instellingen worden verlaten, zodra de optie ze niet meer toestaat, bijvoorbeeld als de verbinding terugkomt. Beheer via de HA Panel-pagina blijft altijd mogelijk.
 
-De pincode (4 tot 8 cijfers) stel je in dezelfde kaart in. Op het scherm staat alleen een gezouten hash. Kies je een optie *met pincode* voordat er een pincode is, dan verschijnt het pincodeveld en geldt de optie zodra de pincode is opgeslagen. Verwijder je de pincode, dan wordt „Altijd, met pincode” „Altijd” en „Alleen zonder verbinding, met pincode” „Alleen zonder verbinding”. „Altijd, met pincode” heeft integratie 3.1.2 en app 3.3.3 nodig.
+De pincode (4 tot 8 cijfers) stel je in dezelfde kaart in. Op het scherm staat alleen een gezouten hash. Kies je een optie *met pincode* voordat er een pincode is, dan verschijnt het pincodeveld en geldt de optie zodra de pincode is opgeslagen. Verwijder je de pincode, dan wordt „Altijd, met pincode” „Altijd” en „Alleen zonder verbinding, met pincode” „Alleen zonder verbinding”. „Altijd, met pincode” heeft integratie 3.1.2 en app 3.3.3 nodig. Op het display voer je de pincode in op het cijferblok van het pincodevenster; het Android-toetsenbord gaat niet open (app 3.3.4).
 
 ## Display herstarten
 
