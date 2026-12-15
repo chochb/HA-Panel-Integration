@@ -15,6 +15,8 @@ HA Panel dibuja **196 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 > **Card Style Studio** (editor visual para card_mod): fondo, degradado, borde, esquinas, color y tamaño del icono, color de acento, colores por umbral y estilo de encabezado se muestran de forma nativa desde la app 3.2.1b5. Aún no: filtros (escala de grises, brillo, desenfoque) ni color/tipo de letra.
 >
 > **UIX** (sucesor de card-mod): `uix:` funciona como `card_mod:` (`uix:` prevalece si ambos están definidos), los estilos de tema `uix-card`, `uix-badge` y `uix-root` como sus equivalentes `card-mod-*` – desde la app 3.3.1 / integración 3.1.0.
+>
+> **Fechas y horas** siguen tu perfil de Home Assistant como el navegador (desde la app 3.3.2b9): idioma, formato de hora (12/24 h), formato de fecha (orden o personalizado), primer día de la semana y zona horaria (servidor o local). Los tiempos relativos («hace 3 minutos», «ayer») usan los mismos umbrales que HA; las marcas de tiempo se leen en todas las variantes de HA (espacio o `T`, con o sin zona, solo fecha). Las tarjetas HACS y M3 mantienen el aspecto de su tarjeta original.
 
 ## Casos típicos
 

@@ -15,6 +15,8 @@ HA Panel zeichnet **196 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 > **Card Style Studio** (visueller Editor für card_mod): Hintergrund, Verlauf, Rahmen, Ecken, Symbolfarbe und -größe, Akzentfarbe, Schwellenfarben und Überschrift-Stil erscheinen ab App 3.2.1b5 nativ. Noch nicht: Filter (Graustufen, Helligkeit, Unschärfe) sowie Schriftfarbe/-art.
 >
 > **UIX** (Nachfolger von card-mod): `uix:` wirkt wie `card_mod:` (`uix:` gewinnt, wenn beides gesetzt ist), Theme-Stile `uix-card`, `uix-badge` und `uix-root` wie ihre `card-mod-*`-Gegenstücke – ab App 3.3.1 / Integration 3.1.0.
+>
+> **Datum und Uhrzeit** folgen deinem Home-Assistant-Profil wie im Browser (ab App 3.3.2b9): Sprache, Zeitformat (12/24 h), Datumsformat (Reihenfolge oder eigenes), erster Wochentag und Zeitzone (Server oder lokal). Relative Zeiten („vor 3 Minuten“, „gestern“) nutzen dieselben Schwellen wie HA; Zeitstempel werden in jeder HA-Schreibweise gelesen (mit Leerzeichen oder `T`, mit oder ohne Zone, nur Datum). HACS- und M3-Karten behalten das Aussehen ihrer Originalkarte.
 
 ## Typische Fälle
 
