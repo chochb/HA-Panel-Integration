@@ -1075,5 +1075,8 @@
   "Ignorieren": "Ignore",
   "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Stop counting this notice for this display. The setting stays as it is.",
   "Ignoriert: {0}": "Ignored: {0}",
-  "Wieder zeigen": "Show again"
+  "Wieder zeigen": "Show again",
+  "Weitere ({0})": "More ({0})",
+  "Weitere Displays": "More displays",
+  "Reihenfolge ändern …": "Change order …"
 }

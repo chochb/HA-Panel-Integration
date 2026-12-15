@@ -1075,5 +1075,8 @@
   "Ignorieren": "Negeren",
   "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Deze melding voor dit display niet meer tellen. De instelling blijft.",
   "Ignoriert: {0}": "Genegeerd: {0}",
-  "Wieder zeigen": "Weer tonen"
+  "Wieder zeigen": "Weer tonen",
+  "Weitere ({0})": "Meer ({0})",
+  "Weitere Displays": "Meer displays",
+  "Reihenfolge ändern …": "Volgorde wijzigen …"
 }

@@ -1075,5 +1075,8 @@
   "Ignorieren": "Ignorer",
   "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Ne plus compter cette remarque pour cet écran. Le réglage reste inchangé.",
   "Ignoriert: {0}": "Ignorées : {0}",
-  "Wieder zeigen": "Afficher à nouveau"
+  "Wieder zeigen": "Afficher à nouveau",
+  "Weitere ({0})": "Plus ({0})",
+  "Weitere Displays": "Autres écrans",
+  "Reihenfolge ändern …": "Modifier l’ordre …"
 }

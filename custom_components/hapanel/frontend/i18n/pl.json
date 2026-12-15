@@ -1075,5 +1075,8 @@
   "Ignorieren": "Ignoruj",
   "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Nie licz już tej wskazówki dla tego wyświetlacza. Ustawienie pozostaje bez zmian.",
   "Ignoriert: {0}": "Zignorowane: {0}",
-  "Wieder zeigen": "Pokaż ponownie"
+  "Wieder zeigen": "Pokaż ponownie",
+  "Weitere ({0})": "Więcej ({0})",
+  "Weitere Displays": "Więcej wyświetlaczy",
+  "Reihenfolge ändern …": "Zmień kolejność …"
 }

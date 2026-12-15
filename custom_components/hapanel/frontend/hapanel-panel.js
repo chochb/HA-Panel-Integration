@@ -175,6 +175,14 @@ const css = `
   .tab.on { opacity: 1; border-bottom-color: var(--app-header-selection-bar-color, var(--app-header-text-color, #fff)); }
   .tab.drag { opacity: 1; background: rgba(255, 255, 255, .15); cursor: grabbing; }
   .tab .off { font-weight: 400; opacity: .8; margin-left: 4px; }
+  /* ab 3.1.1b4: Display-Reiter in der Kopfzeile (Desktop/Tablet), was nicht passt, kommt von rechts in die Auswahl „Weitere“ */
+  .toolbar .tabs.devtabs { flex: 1 1 0; min-width: 0; margin-left: 16px; overflow: hidden; }
+  .devtabs .tab { flex: none; } .devtabs .tab[hidden] { display: none; } .tab .dot { margin-right: 8px; }
+  .tab.more { position: relative; padding-right: 28px; }
+  .tab.more select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+  .tab.more .car { position: absolute; right: 10px; }
+  .tab.more .n { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+  .toolbar .devtabs ~ .hsearch { flex: 0 1 280px; min-width: 180px; margin-left: 8px; }
   .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 12px 16px 96px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
   .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   @media (max-width: 870px) { .wrap { grid-template-columns: minmax(0, 1fr); } .tabs { margin-left: 8px; } }
@@ -867,7 +875,7 @@ class HaPanelPanel extends HTMLElement {
     }, 15000);
   }
 
-  disconnectedCallback() { clearInterval(this._timer); this._timer = null; window.removeEventListener("hashchange", this._onHash); }
+  disconnectedCallback() { clearInterval(this._timer); this._timer = null; this._tabsRO?.disconnect(); window.removeEventListener("hashchange", this._onHash); }
 
   // ab 0.53.8: Reiter-Reihenfolge per Ziehen (Maus: sofort nach 6 px, Touch: langes Drücken 400 ms), gespeichert in HA
   _dragStart(ev) {
@@ -887,7 +895,7 @@ class HaPanelPanel extends HTMLElement {
         if (touch) { clearTimeout(timer); return end(); }
         begin();
       }
-      const over = [...bar.children].find((t) => t !== tab && (() => { const r = t.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right; })());
+      const over = [...bar.querySelectorAll(".tab[data-id]:not([hidden])")].find((t) => t !== tab && (() => { const r = t.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right; })());
       if (!over) return;
       const r = over.getBoundingClientRect();
       bar.insertBefore(tab, e.clientX < r.left + r.width / 2 ? over : over.nextSibling);
@@ -901,7 +909,8 @@ class HaPanelPanel extends HTMLElement {
       tab.classList.remove("drag");
       this._dragging = false;
       if (!on && this._stale) this._render();
-      if (on) this._saveOrder([...bar.children].map((t) => t.dataset.id));
+      if (on) { const vis = [...bar.querySelectorAll(".tab[data-id]:not([hidden])")].map((t) => t.dataset.id);
+        this._saveOrder(vis.concat(this._data.displays.map((x) => x.id).filter((i) => !vis.includes(i)))); }
       setTimeout(() => { this._dragged = false; }, 0);
     };
     if (touch) timer = setTimeout(begin, 400);
@@ -1240,7 +1249,7 @@ class HaPanelPanel extends HTMLElement {
       onclick: () => this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true })) }, "☰") : null;
     const ds = this._data?.displays || [];
     r.append(this._el("div", { class: "header" }, this._el("div", { class: "toolbar" }, menu, this._el("div", { class: "title" }, "HA Panel"),
-      ds.length ? this._devPill(ds) : null,
+      ds.length ? (ds.length > 1 && !this._phone() ? this._devTabs(ds) : this._devPill(ds)) : null,
       ds.length ? this._el("div", { class: "hsearch" }) : this._el("label", { class: "language" }, this._el("span", {}, this._t("Sprache")), this._languageControl()),
       this._wikiBtn())));
     const ui = this._uiOpt();
@@ -1353,6 +1362,55 @@ class HaPanelPanel extends HTMLElement {
     const d = ds.find((x) => x.id === this._sel) || ds[0];
     return this._el("button", { class: "devpill", type: "button", title: this._t("Display wählen"), "aria-label": this._t("Display wählen"), onclick: () => this._devPicker() },
       this._el("span", { class: `dot${d.online ? "" : " off"}` }), this._el("span", { class: "n" }, this._dname(d)), this._el("span", { class: "car" }, "▾"));
+  }
+
+  // ab 3.1.1b4: Handy (≤ 600 px) behält die Pille; Desktop/Tablet zeigen Reiter
+  _phone() {
+    if (!this._mqPhone) { this._mqPhone = matchMedia("(max-width: 600px)"); this._mqPhone.addEventListener("change", () => this._render()); }
+    return this._mqPhone.matches;
+  }
+
+  // Display-Reiter mit Überlauf: alle Reiter zeichnen, dann von rechts nach links einzeln in die Auswahl „Weitere“ legen, bis es passt
+  _devTabs(ds) {
+    const pick = (id) => { if (this._dragged || id === this._sel) return; this._sel = id; this._resetDraft(); this._msg = ""; this._render(); };
+    const bar = this._el("div", { class: "tabs devtabs", role: "tablist" });
+    for (const x of ds) {
+      const t = this._el("div", { class: `tab${x.id === this._sel ? " on" : ""}`, role: "tab", tabindex: "0", "data-id": x.id,
+        title: [x.name !== this._dname(x) ? x.name : null, x.online ? this._t("verbunden") : this._t("getrennt")].filter(Boolean).join(" · "),
+        onclick: () => pick(x.id), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(x.id); } }, onpointerdown: (e) => this._dragStart(e) },
+        this._el("span", { class: `dot${x.online ? "" : " off"}` }), this._el("span", {}, this._dname(x)));
+      bar.append(t);
+    }
+    const more = this._el("div", { class: "tab more", hidden: true });
+    bar.append(more);
+    const fit = () => {
+      if (!bar.isConnected || this._dragging) return;
+      const tabs = [...bar.querySelectorAll(".tab[data-id]")];
+      tabs.forEach((t) => { t.hidden = false; }); more.hidden = true;
+      if (bar.scrollWidth <= bar.clientWidth + 1) return;
+      more.hidden = false;
+      let n = tabs.length;
+      const fill = () => {
+        const rest = ds.slice(n);
+        const cur = rest.find((x) => x.id === this._sel);
+        more.className = `tab more${cur ? " on" : ""}`;
+        const sel = this._el("select", { "aria-label": this._t("Weitere Displays"), onchange: (e) => {
+          const v = e.target.value;
+          if (v === "\u0000order") { e.target.value = cur ? cur.id : ""; this._devPicker(); } else pick(v);
+        } },
+          cur ? null : this._el("option", { value: "", disabled: true, hidden: true }, this._t("Weitere ({0})", rest.length)),
+          rest.map((x) => this._el("option", { value: x.id }, `${this._dname(x)}${x.online ? "" : ` (${this._t("getrennt")})`}`)),
+          this._el("option", { value: "\u0000order" }, this._t("Reihenfolge ändern …")));
+        sel.value = cur ? cur.id : "";
+        more.replaceChildren(...[cur ? this._el("span", { class: `dot${cur.online ? "" : " off"}` }) : null,
+          this._el("span", { class: "n" }, cur ? this._dname(cur) : this._t("Weitere ({0})", rest.length)), this._el("span", { class: "car" }, "▾"), sel].filter(Boolean));
+      };
+      while (n > 0) { n -= 1; tabs[n].hidden = true; fill(); if (bar.scrollWidth <= bar.clientWidth + 1) break; }
+    };
+    requestAnimationFrame(fit);
+    if (!this._tabsRO) this._tabsRO = new ResizeObserver(() => { const f = this._tabsFit; if (f) f(); });
+    this._tabsRO.disconnect(); this._tabsRO.observe(bar); this._tabsFit = fit;
+    return bar;
   }
 
   _devPicker() {

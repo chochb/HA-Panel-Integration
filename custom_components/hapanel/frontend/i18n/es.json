@@ -1075,5 +1075,8 @@
   "Ignorieren": "Ignorar",
   "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Dejar de contar este aviso para esta pantalla. El ajuste no cambia.",
   "Ignoriert: {0}": "Ignorados: {0}",
-  "Wieder zeigen": "Mostrar de nuevo"
+  "Wieder zeigen": "Mostrar de nuevo",
+  "Weitere ({0})": "Más ({0})",
+  "Weitere Displays": "Más pantallas",
+  "Reihenfolge ändern …": "Cambiar orden …"
 }
