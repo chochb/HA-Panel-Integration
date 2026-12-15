@@ -21,6 +21,8 @@ The switching threshold prevents frequent toggling: a larger value means fewer s
 
 Away keeps the away temperature until cancelled. Standalone mode shows only the thermostat after one minute without HA.
 
+**Temperature correction** (−10 to +10 °C) applies to the selected sensor and only within the thermostat. For the built-in sensor, prefer the [temperature correction under Hardware › Sensors](Features.md#hardware): it also applies to the sensor in HA. Both together add up.
+
 <!-- /help:thermostat -->
 
 <!-- help:schedule -->

@@ -420,6 +420,9 @@
       "lux_bright": {
         "name": "Bright from"
       },
+      "temp_offset": {
+        "name": "Temperature correction"
+      },
       "density": {
         "name": "Display density"
       },

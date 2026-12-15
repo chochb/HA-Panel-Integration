@@ -21,6 +21,8 @@ Die Schaltschwelle verhindert ständiges Schalten: Größer = seltener, aber gr�
 
 Abwesend hält die Abwesend-Temperatur, bis es aufgehoben wird. „Ohne HA eigenständig“ zeigt nach 1 Minute ohne HA nur noch das Thermostat.
 
+**Temperatur-Korrektur** (−10 bis +10 °C) gilt für den gewählten Sensor und nur im Thermostat. Für den eingebauten Sensor besser die [Temperaturkorrektur unter Hardware › Sensoren](Features.md#hardware) nutzen: sie gilt auch für den Sensor in HA. Beide zusammen addieren sich.
+
 <!-- /help:thermostat -->
 
 <!-- help:schedule -->

@@ -31,6 +31,7 @@ PANEL_ONLY = (
     "android_settings",  # ab 2.2.3 (#28): Android-Einstellungen auf dem Display öffnen
     "touch_sound",  # ab 2.4.7b9: Tippton (App ab 2.54b10)
     "animations",  # ab 3.0.2b5 (Int#40): card_mod-Animationen (App ab 3.2)
+    "temp_offset",  # ab 3.1.1b6 (HA-Panel#53): Korrektur des Display-Temperatursensors (App ab 3.3.2b7)
     "card_style",  # ab 2.4.0: Kartenstil Standard/M3 (nur mit installierten M3 Cards)
     # ab 3.0.0rc3: Schoner, Anwesenheit, Akkuautomatik, Sprachassistent, Quelle „Automatisch“ (config_entities.py)
     *config_entities.KEYS,
@@ -104,6 +105,8 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
         domain, ent = "button", button.AndroidSettingsButton(hub, dev_id)
     elif key == "screen_saver_delay":
         domain, ent = "number", number.ScreenDelay(hub, dev_id)
+    elif key == "temp_offset":
+        domain, ent = "number", number.TempOffset(hub, dev_id)
     elif key in {d[1] for d in number.SETTINGS}:
         domain, ent = "number", number.ScreenSetting(hub, dev_id, *next(d for d in number.SETTINGS if d[1] == key))
     elif key == "theme_mode":  # ab 0.51.2: Modus optional im Gerät (für eigene Automationen)

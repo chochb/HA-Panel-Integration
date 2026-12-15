@@ -21,6 +21,8 @@ Le seuil de commutation évite les changements fréquents : une valeur plus éle
 
 Le mode Absent maintient la température d’absence jusqu’à son annulation. Le mode autonome affiche uniquement le thermostat après une minute sans HA.
 
+La **correction de température** (−10 à +10 °C) s'applique au capteur choisi et seulement dans le thermostat. Pour le capteur intégré, préférez la [correction de température sous Matériel › Capteurs](Features.md#hardware) : elle s'applique aussi au capteur dans HA. Les deux s'additionnent.
+
 <!-- /help:thermostat -->
 
 <!-- help:schedule -->

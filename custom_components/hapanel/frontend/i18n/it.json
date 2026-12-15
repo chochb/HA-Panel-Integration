@@ -796,7 +796,7 @@
   "von hinten nach vorn": "da dietro in avanti",
   "Ebenen": "Livelli",
   "Temperatur-Korrektur": "Correzione temperatura",
-  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Viene sommata al valore del sensore, ad es. −0,8 °C se il sensore misura troppo caldo; applicata sul display, anche senza HA",
+  "Wird zum Messwert des gewählten Sensors addiert, z. B. −0,8 °C, wenn er zu warm misst; gilt am Display auch ohne HA. Für den eingebauten Sensor besser die Temperaturkorrektur unter Hardware › Sensoren nutzen: sie gilt auch für den Sensor in HA. Beide zusammen addieren sich.": "Viene sommata alla misura del sensore scelto, ad es. −0,8 °C se misura troppo caldo; applicata sul display, anche senza HA. Per il sensore integrato è meglio usare la correzione temperatura in Hardware › Sensori: vale anche per il sensore in HA. Le due si sommano.",
   "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly: disattiva le impostazioni dello schermo in Shelly Stargate (attenuazione, spegnimento). Stargate continua a funzionare in background e altrimenti interferirebbe. Il timeout dello schermo di Android lo disattiva HA Panel stesso.",
   "Deckkraft der Hinterlegung": "Opacità dello sfondo",
   "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Quanto scuriscono riquadri, sfumatura e disco dietro l'orologio. Automatico segue la luminosità della foto.",
@@ -1092,5 +1092,7 @@
   "PIN entfernt": "PIN rimosso",
   "PIN": "PIN",
   "Für „Nur ohne Verbindung, mit PIN“: ohne Verbindung fragt das Display nach dieser PIN, bevor es die Einstellungen zeigt. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; die Regel wird dann „Nur ohne Verbindung“.": "Per «Solo senza connessione, con PIN»: senza connessione il display chiede questo PIN prima di mostrare le impostazioni. Sul display è salvato solo un hash. «Elimina» rimuove il PIN; la regola diventa «Solo senza connessione».",
-  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Protegge le impostazioni locali, ad es. per display kiosk o di allarme."
+  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Protegge le impostazioni locali, ad es. per display kiosk o di allarme.",
+  "Temperaturkorrektur": "Correzione temperatura",
+  "Wird am Display auf den eingebauten Temperatursensor addiert, z. B. −3,5 °C, wenn das Display durch die eigene Wärme zu warm misst. Gilt für den Sensor in HA, die Anzeige am Display und ein Thermostat mit dem Display-Sensor, auch ohne HA. Braucht App 3.3.2b7.": "Viene sommata sul display al sensore di temperatura integrato, ad es. −3,5 °C se il display misura troppo caldo per il proprio calore. Vale per il sensore in HA, per il display stesso e per un termostato con il sensore del display, anche senza HA. Richiede l'app 3.3.2b7."
 }

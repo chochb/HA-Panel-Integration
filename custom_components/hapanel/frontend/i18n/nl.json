@@ -796,7 +796,7 @@
   "von hinten nach vorn": "van achter naar voor",
   "Ebenen": "Lagen",
   "Temperatur-Korrektur": "Temperatuurcorrectie",
-  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Wordt bij de sensorwaarde opgeteld, bijv. −0,8 °C als de sensor te warm meet; toegepast op het display, ook zonder HA",
+  "Wird zum Messwert des gewählten Sensors addiert, z. B. −0,8 °C, wenn er zu warm misst; gilt am Display auch ohne HA. Für den eingebauten Sensor besser die Temperaturkorrektur unter Hardware › Sensoren nutzen: sie gilt auch für den Sensor in HA. Beide zusammen addieren sich.": "Wordt opgeteld bij de meting van de gekozen sensor, bijv. −0,8 °C als die te warm meet; geldt op het display, ook zonder HA. Gebruik voor de ingebouwde sensor liever de temperatuurcorrectie onder Hardware › Sensoren: die geldt ook voor de sensor in HA. Beide tellen op.",
   "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly: schakel de scherminstellingen in Shelly Stargate uit (dimmen, scherm uit). Stargate blijft op de achtergrond draaien en zou anders ingrijpen. De eigen schermtime-out van Android schakelt HA Panel zelf uit.",
   "Deckkraft der Hinterlegung": "Dekking van de achtergrond",
   "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Hoe sterk tegels, verloop en de schijf achter de klok verdonkeren. Automatisch volgt de helderheid van de foto.",
@@ -1092,5 +1092,7 @@
   "PIN entfernt": "Pincode verwijderd",
   "PIN": "Pincode",
   "Für „Nur ohne Verbindung, mit PIN“: ohne Verbindung fragt das Display nach dieser PIN, bevor es die Einstellungen zeigt. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; die Regel wird dann „Nur ohne Verbindung“.": "Voor „Alleen zonder verbinding, met pincode”: zonder verbinding vraagt het scherm om deze pincode voordat het de instellingen toont. Op het scherm staat alleen een hash. „Verwijderen” wist de pincode; de regel wordt dan „Alleen zonder verbinding”.",
-  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Beschermt de lokale instellingen, bijv. voor kiosk- of alarmschermen."
+  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Beschermt de lokale instellingen, bijv. voor kiosk- of alarmschermen.",
+  "Temperaturkorrektur": "Temperatuurcorrectie",
+  "Wird am Display auf den eingebauten Temperatursensor addiert, z. B. −3,5 °C, wenn das Display durch die eigene Wärme zu warm misst. Gilt für den Sensor in HA, die Anzeige am Display und ein Thermostat mit dem Display-Sensor, auch ohne HA. Braucht App 3.3.2b7.": "Wordt op het display opgeteld bij de ingebouwde temperatuursensor, bijv. −3,5 °C als het display door eigen warmte te warm meet. Geldt voor de sensor in HA, het display zelf en een thermostaat met de displaysensor, ook zonder HA. Vereist app 3.3.2b7."
 }

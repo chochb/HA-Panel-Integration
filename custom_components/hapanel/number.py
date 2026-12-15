@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import EntityCategory, UnitOfTime
+from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -13,7 +13,7 @@ from homeassistant.exceptions import HomeAssistantError
 from . import config_entities
 from .const import DOMAIN, REFLECTANCE_MODELS
 from .devices import DeviceError
-from .entity import HwEntity, async_setup_display_platform
+from .entity import DisplayEntity, HwEntity, async_setup_display_platform
 from .screen import ScreenEntity
 
 
@@ -22,6 +22,7 @@ def _entities(hub, dev_id: str) -> list:
     # ab 1.1.0: threshold of a reflectance proximity sensor (NSPanel Pro)
     if (hub.devices.get(dev_id) or {}).get("model") in REFLECTANCE_MODELS:
         ents.append(ProximityThreshold(hub, dev_id))
+    ents.append(TempOffset(hub, dev_id))  # ab 3.1.1b6 (HA-Panel#53): nur per „auch im Gerät“
     ents.append(MotionSensitivity(hub, dev_id))  # ab 2.1.0: only created with a camera (function „camera“)
     ents += config_entities.entities(hub, dev_id, "number")  # ab 3.0.0rc3: nur per „auch im Gerät“
     return ents
@@ -60,6 +61,52 @@ class ScreenSetting(ScreenEntity, NumberEntity):
 
     async def async_set_native_value(self, value: float) -> None:
         await self._send(**{self._setting: int(value) if self._setting == "min_brightness" else float(value)})
+
+
+# ab 3.1.1b6 (HA-Panel#53): Korrektur des eingebauten Temperatursensors in °C
+TEMP_OFFSET_MAX = 10.0
+
+
+def clamp_temp_offset(value: float | None) -> float:
+    """−10 … +10 °C, auf 0,1 °C gerundet."""
+    return round(max(-TEMP_OFFSET_MAX, min(TEMP_OFFSET_MAX, float(value or 0))), 1)
+
+
+class TempOffset(DisplayEntity, NumberEntity):
+    """Korrektur des eingebauten Temperatursensors (HA-Panel#53, App ab 3.3.2b7).
+
+    Die App addiert sie am Display auf den Messwert: der Sensor in HA, die Anzeige am Display und ein Thermostat mit
+    dem Display-Sensor als Quelle sehen denselben korrigierten Wert, auch ohne HA. Gespeichert in den
+    Bildschirmeinstellungen (gehen bei jedem Verbinden mit), daher auch ohne Verbindung änderbar.
+    """
+
+    _function = "temperature"
+    _attr_icon = "mdi:thermometer-plus"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_native_min_value = -TEMP_OFFSET_MAX
+    _attr_native_max_value = TEMP_OFFSET_MAX
+    _attr_native_step = 0.1
+    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+    _attr_mode = NumberMode.BOX
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "temp_offset")
+
+    @property
+    def available(self) -> bool:
+        return True
+
+    @property
+    def native_value(self) -> float:
+        return clamp_temp_offset((self.dev.get("screen") or {}).get("temp_offset"))
+
+    async def async_set_native_value(self, value: float) -> None:
+        try:
+            await self.hub.async_set_screen(self.dev_id, {"temp_offset": clamp_temp_offset(value)})
+        except (DeviceError, TimeoutError) as err:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="device_offline") from err
+        if self.hass is not None and self.entity_id:
+            self.async_write_ha_state()
 
 
 class ProximityThreshold(HwEntity, NumberEntity):

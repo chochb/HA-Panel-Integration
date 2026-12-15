@@ -796,7 +796,7 @@
   "von hinten nach vorn": "odzadu dopredu",
   "Ebenen": "Vrstvy",
   "Temperatur-Korrektur": "Korekcia teploty",
-  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Pripočíta sa k hodnote senzora, napr. −0,8 °C, ak senzor meria príliš teplo; uplatňuje sa na displeji, aj bez HA",
+  "Wird zum Messwert des gewählten Sensors addiert, z. B. −0,8 °C, wenn er zu warm misst; gilt am Display auch ohne HA. Für den eingebauten Sensor besser die Temperaturkorrektur unter Hardware › Sensoren nutzen: sie gilt auch für den Sensor in HA. Beide zusammen addieren sich.": "Pripočíta sa k meraniu zvoleného senzora, napr. −0,8 °C, ak meria príliš teplo; platí na displeji aj bez HA. Pre vstavaný senzor radšej použite korekciu teploty v Hardvér › Senzory: platí aj pre senzor v HA. Obe sa sčítajú.",
   "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly: vypnite nastavenia displeja v Shelly Stargate (stmievanie, vypnutie obrazovky). Stargate beží ďalej na pozadí a inak by rušil. HA Panel si vlastný časový limit obrazovky Androidu vypne sám.",
   "Deckkraft der Hinterlegung": "Krytie pozadia",
   "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "Ako silno dlaždice, prechod a kotúč za hodinami stmavujú fotku. Automaticky sa riadi jasom fotky.",
@@ -1092,5 +1092,7 @@
   "PIN entfernt": "PIN odstránený",
   "PIN": "PIN",
   "Für „Nur ohne Verbindung, mit PIN“: ohne Verbindung fragt das Display nach dieser PIN, bevor es die Einstellungen zeigt. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; die Regel wird dann „Nur ohne Verbindung“.": "Pre „Len bez pripojenia, s PIN“: bez pripojenia displej pred zobrazením nastavení požiada o tento PIN. Na displeji je uložený len hash. „Odstrániť“ vymaže PIN; pravidlo sa potom zmení na „Len bez pripojenia“.",
-  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Chráni lokálne nastavenia, napr. na kioskových alebo alarmových displejoch."
+  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Chráni lokálne nastavenia, napr. na kioskových alebo alarmových displejoch.",
+  "Temperaturkorrektur": "Korekcia teploty",
+  "Wird am Display auf den eingebauten Temperatursensor addiert, z. B. −3,5 °C, wenn das Display durch die eigene Wärme zu warm misst. Gilt für den Sensor in HA, die Anzeige am Display und ein Thermostat mit dem Display-Sensor, auch ohne HA. Braucht App 3.3.2b7.": "Pripočíta sa na displeji k vstavanému senzoru teploty, napr. −3,5 °C, ak displej meria príliš teplo vlastným teplom. Platí pre senzor v HA, samotný displej a termostat so senzorom displeja, aj bez HA. Vyžaduje aplikáciu 3.3.2b7."
 }

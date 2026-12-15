@@ -21,6 +21,8 @@ La soglia di commutazione evita accensioni troppo frequenti: un valore più alto
 
 Fuori casa mantiene la temperatura di assenza finché non viene annullato. La modalità autonoma mostra solo il termostato dopo un minuto senza HA.
 
+La **correzione temperatura** (da −10 a +10 °C) vale per il sensore scelto e solo nel termostato. Per il sensore integrato è meglio usare la [correzione temperatura in Hardware › Sensori](Features.md#hardware): vale anche per il sensore in HA. Le due si sommano.
+
 <!-- /help:thermostat -->
 
 <!-- help:schedule -->

@@ -796,7 +796,7 @@
   "von hinten nach vorn": "from back to front",
   "Ebenen": "Layers",
   "Temperatur-Korrektur": "Temperature correction",
-  "Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA": "Added to the sensor value, e.g. −0.8 °C if the sensor reads too warm; applied on the display, also without HA",
+  "Wird zum Messwert des gewählten Sensors addiert, z. B. −0,8 °C, wenn er zu warm misst; gilt am Display auch ohne HA. Für den eingebauten Sensor besser die Temperaturkorrektur unter Hardware › Sensoren nutzen: sie gilt auch für den Sensor in HA. Beide zusammen addieren sich.": "Added to the reading of the selected sensor, e.g. −0.8 °C if it reads too warm; applied on the display, also without HA. For the built-in sensor, prefer the temperature correction under Hardware › Sensors: it also applies to the sensor in HA. Both together add up.",
   "Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.": "Shelly: turn off the display settings in Shelly Stargate (dimming, screen off). Stargate keeps running in the background and would interfere otherwise. HA Panel turns off Android's own screen timeout itself.",
   "Deckkraft der Hinterlegung": "Backdrop opacity",
   "Wie stark Kacheln, Verlauf und die Scheibe hinter der Uhr abdunkeln. Automatisch richtet sich nach der Helligkeit des Fotos.": "How strongly tiles, gradient and the disc behind the clock darken the photo. Automatic follows the photo's brightness.",
@@ -1092,5 +1092,7 @@
   "PIN entfernt": "PIN removed",
   "PIN": "PIN",
   "Für „Nur ohne Verbindung, mit PIN“: ohne Verbindung fragt das Display nach dieser PIN, bevor es die Einstellungen zeigt. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; die Regel wird dann „Nur ohne Verbindung“.": "For “Only without connection, with PIN”: without a connection the display asks for this PIN before it shows the settings. Only a hash is stored on the display. “Delete” removes the PIN; the rule then becomes “Only without connection”.",
-  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Protects the local settings, e.g. for kiosk or alarm panel displays."
+  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Protects the local settings, e.g. for kiosk or alarm panel displays.",
+  "Temperaturkorrektur": "Temperature correction",
+  "Wird am Display auf den eingebauten Temperatursensor addiert, z. B. −3,5 °C, wenn das Display durch die eigene Wärme zu warm misst. Gilt für den Sensor in HA, die Anzeige am Display und ein Thermostat mit dem Display-Sensor, auch ohne HA. Braucht App 3.3.2b7.": "Added on the display to the built-in temperature sensor, e.g. −3.5 °C if the display reads too warm from its own heat. Applies to the sensor in HA, the display itself and a thermostat using the display sensor, also without HA. Needs app 3.3.2b7."
 }

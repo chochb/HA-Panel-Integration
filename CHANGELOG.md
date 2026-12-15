@@ -3,6 +3,18 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.1b6
+
+Beta. Pairs with app 3.3.2b7.
+
+### New
+
+- Settings page › Hardware › Sensors › **Temperature correction** (HA-Panel#53): a static offset for the display's built-in temperature sensor, −10 to +10 °C in 0.1 °C steps (the X2 typically reads 3 to 4 °C too warm from its own heat). The display applies it itself, so the temperature sensor in HA, the display and a thermostat using the display sensor all see the same corrected value, also without HA. Stored with the screen settings and sent on every connect; can be shown as a number entity in the device via the eye icon. Needs app 3.3.2b7; older apps ignore it.
+
+### Improvements
+
+- Thermostat › **Temperature correction**: range widened to −10 to +10 °C (was ±5). It still applies only within the thermostat; both corrections add up.
+
 ## 3.1.1b5
 
 Beta. Pairs with app 3.3.2b6.

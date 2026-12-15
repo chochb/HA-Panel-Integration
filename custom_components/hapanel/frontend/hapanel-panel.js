@@ -76,6 +76,7 @@ const ROWS = {
   auto_brightness: ["Automatische Helligkeit", "Helligkeit nach dem Lichtsensor zwischen „Dunkel bis“ und „Hell ab“"],
   lux_dark: ["Dunkel bis", "Lichtwert für die minimale Helligkeit"],
   lux_bright: ["Hell ab", "Lichtwert für volle Helligkeit"],
+  temp_offset: ["Temperaturkorrektur", "Wird am Display auf den eingebauten Temperatursensor addiert, z. B. −3,5 °C, wenn das Display durch die eigene Wärme zu warm misst. Gilt für den Sensor in HA, die Anzeige am Display und ein Thermostat mit dem Display-Sensor, auch ohne HA. Braucht App 3.3.2b7."],
   app_update: ["Softwareupdate"],
   update_channel: ["Update-Kanal", "Gilt für die App auf diesem Display. Stabil: nur freigegebene Versionen. Beta: auch Vorabversionen. Betas der Integration: in HACS „Beta-Versionen anzeigen“."],
   restart_app: ["App neu starten", "Zweimal antippen (Sicherheitsabfrage)"],
@@ -2902,6 +2903,11 @@ class HaPanelPanel extends HTMLElement {
           if (q.length) { this._render(); this._guard(d, f, false, run, q); } else run();
         }, used)));
     }
+    // ab 3.1.1b6 (HA-Panel#53): Korrektur des eingebauten Temperatursensors direkt unter seinem Schalter
+    if (d.features.includes("temperature") && !d.off.includes("temperature")) {
+      const tr = this._r(d, "temp_offset");
+      if (tr) rows.sensors.splice(d.features.filter((f) => grp[f] === "sensors").indexOf("temperature") + 1, 0, tr);
+    }
     rows.other.push(...extra);
     const cnt = (k) => { const fs = d.features.filter((f) => (grp[f] || "other") === k); return fs.length ? this._t("{0} von {1} an", fs.filter((f) => !d.off.includes(f)).length, fs.length) : null; };
     const other = [cnt("other"), extra.length ? this._t("Bluetooth-Proxy {0}", this._txt(d, "bt_proxy") || "–") : null].filter(Boolean).join(" · ");
@@ -2953,8 +2959,8 @@ class HaPanelPanel extends HTMLElement {
       this._toggle(t.offline_front, (on) => set("offline_front", on)))];
     const reg = [this._row(this._t("Schaltschwelle ±"), this._t("Abstand zur Soll-Temperatur, ab dem das Relais schaltet; größer = seltener schalten"),
       this._num(t.hysteresis, { step: 0.1, min: 0.1, max: 2, unit: "°C" }, (x) => set("hysteresis", x))),
-    this._row(this._t("Temperatur-Korrektur"), this._t("Wird zum Sensorwert addiert, z. B. −0,8 °C, wenn der Sensor zu warm misst; gilt am Display auch ohne HA"),
-      this._num(t.temp_offset ?? 0, { step: 0.1, min: -5, max: 5, unit: "°C" }, (x) => set("temp_offset", x)))];
+    this._row(this._t("Temperatur-Korrektur"), this._t("Wird zum Messwert des gewählten Sensors addiert, z. B. −0,8 °C, wenn er zu warm misst; gilt am Display auch ohne HA. Für den eingebauten Sensor besser die Temperaturkorrektur unter Hardware › Sensoren nutzen: sie gilt auch für den Sensor in HA. Beide zusammen addieren sich."),
+      this._num(t.temp_offset ?? 0, { step: 0.1, min: -10, max: 10, unit: "°C" }, (x) => set("temp_offset", x)))];
     // Ersteinrichtung: Relais und Sensor sichtbar; danach (ab 3.0.0b9, HP-135) als Kacheln wie die übrigen Untermenüs
     if (!d.thermostat.enabled) c.append(...hw);
     const sensorName = t.sensor ? (this._hass.states[t.sensor]?.attributes?.friendly_name || t.sensor) : this._t("Display");

@@ -21,6 +21,8 @@ El umbral de conmutación evita conmutaciones frecuentes: un valor mayor implica
 
 Ausente mantiene la temperatura de ausencia hasta que se cancela. El modo autónomo muestra solo el termostato tras un minuto sin HA.
 
+La **corrección de temperatura** (−10 a +10 °C) se aplica al sensor elegido y solo en el termostato. Para el sensor integrado es mejor usar la [corrección de temperatura en Hardware › Sensores](Features.md#hardware): también se aplica al sensor en HA. Ambas se suman.
+
 <!-- /help:thermostat -->
 
 <!-- help:schedule -->

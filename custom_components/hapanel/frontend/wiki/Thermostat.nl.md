@@ -21,6 +21,8 @@ De schakeldrempel voorkomt voortdurend schakelen: een grotere waarde betekent mi
 
 Afwezig houdt de afwezigheidstemperatuur aan tot dit wordt opgeheven. Zelfstandige modus toont na één minuut zonder HA alleen nog de thermostaat.
 
+De **temperatuurcorrectie** (−10 tot +10 °C) geldt voor de gekozen sensor en alleen in de thermostaat. Gebruik voor de ingebouwde sensor liever de [temperatuurcorrectie onder Hardware › Sensoren](Features.md#hardware): die geldt ook voor de sensor in HA. Beide tellen op.
+
 <!-- /help:thermostat -->
 
 <!-- help:schedule -->

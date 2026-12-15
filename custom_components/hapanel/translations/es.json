@@ -345,6 +345,9 @@
       "lux_bright": {
         "name": "Claro desde"
       },
+      "temp_offset": {
+        "name": "Corrección de temperatura"
+      },
       "density": {
         "name": "Densidad de pantalla"
       },

@@ -21,6 +21,8 @@ Próg przełączania zapobiega częstemu przełączaniu: większa wartość to r
 
 Poza domem utrzymuje temperaturę nieobecności do czasu anulowania. Tryb samodzielny po minucie bez HA pokazuje tylko termostat.
 
+**Korekta temperatury** (od −10 do +10 °C) dotyczy wybranego czujnika i tylko termostatu. Dla wbudowanego czujnika lepiej użyć [korekty temperatury w Sprzęt › Czujniki](Features.md#hardware): działa też dla czujnika w HA. Obie się sumują.
+
 <!-- /help:thermostat -->
 
 <!-- help:schedule -->

@@ -423,6 +423,9 @@
       "lux_bright": {
         "name": "Hell ab"
       },
+      "temp_offset": {
+        "name": "Temperaturkorrektur"
+      },
       "density": {
         "name": "Anzeigedichte"
       },
