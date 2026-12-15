@@ -1071,5 +1071,9 @@
   "Wechseln": "Changer",
   "Aktuelles Bild passt nicht": "L’image actuelle ne convient pas",
   "Nie wieder zeigen": "Ne plus jamais afficher",
-  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} remarque(s) : réglages qui ne s’appliquent pas actuellement. Détails dans Vue d’ensemble › Remarques."
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} remarque(s) : réglages qui ne s’appliquent pas actuellement. Détails dans Vue d’ensemble › Remarques.",
+  "Ignorieren": "Ignorer",
+  "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Ne plus compter cette remarque pour cet écran. Le réglage reste inchangé.",
+  "Ignoriert: {0}": "Ignorées : {0}",
+  "Wieder zeigen": "Afficher à nouveau"
 }

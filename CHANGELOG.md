@@ -3,6 +3,18 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.1b3
+
+Beta. Pairs with app 3.3.2b2.
+
+### Improvements
+
+- Settings page › Overview › **Notices**: each notice has an **Ignore** button. An ignored notice no longer counts towards the number next to Overview; the setting itself stays as it is. Stored per display (survives restarts); **Show again** in the same card brings ignored notices back (HA-Panel#57).
+
+### Bug fixes
+
+- A switched-off screensaver no longer shows up as a notice (“The screensaver is off” for Live badges › In the screensaver). The row stays locked with its reason, but turning the screensaver off is a choice, not a conflict (#48, HA-Panel#57).
+
 ## 3.1.1b2
 
 Beta. Pairs with app 3.3.2b2.

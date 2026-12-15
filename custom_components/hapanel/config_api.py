@@ -31,7 +31,7 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_config_voice_preview, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_auto_mode,
+                    ws_config_voice, ws_config_voice_preview, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
                     ws_modes_override, ws_modes_activate):
@@ -109,6 +109,8 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "target": dev.get("target"),
         "panel_only": list(layout.PANEL_ONLY),
         "on_device": layout.on_device(dev),
+        # ab 3.1.1b3 (#48, App#57): Hinweise der Übersicht, die der Nutzer für dieses Display ignoriert
+        "ignored_notices": [str(k) for k in dev.get("ignored_notices") or []],
         "mode": dev.get("mode"),
         # ab 0.51.0 (HP-042): Quelle für Hell/Dunkel „Automatisch“
         "auto_mode": daynight.config(dev),
@@ -696,6 +698,30 @@ async def ws_config_on_device(hass: HomeAssistant, connection: websocket_api.Act
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
     layout.set_shown(hass, hub, msg["device_id"], msg["key"], msg["show"])
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/notice_ignore", vol.Required("device_id"): str,
+                                  vol.Required("key"): vol.All(str, vol.Length(min=1, max=80)), vol.Required("ignore"): bool})
+@websocket_api.async_response
+async def ws_config_notice_ignore(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.1.1b3 (#48, App#57): Hinweis der Übersicht für ein Display ignorieren bzw. wieder zeigen (key "*" = alle)."""
+    hub = get_hub(hass)
+    await hub.async_load()
+    dev = hub.devices.get(msg["device_id"])
+    if dev is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    keys = set(dev.get("ignored_notices") or [])
+    if msg["key"] == "*":
+        keys = set() if not msg["ignore"] else keys
+    elif msg["ignore"]:
+        keys.add(msg["key"])
+    else:
+        keys.discard(msg["key"])
+    dev["ignored_notices"] = sorted(keys)[:50]
+    hub._save()
     connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
 
 

@@ -1071,5 +1071,9 @@
   "Wechseln": "Zmień",
   "Aktuelles Bild passt nicht": "Bieżący obraz nie pasuje",
   "Nie wieder zeigen": "Nigdy więcej nie pokazuj",
-  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} wskazówka(i): ustawienia, które teraz nie działają. Szczegóły w Przegląd › Wskazówki."
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} wskazówka(i): ustawienia, które teraz nie działają. Szczegóły w Przegląd › Wskazówki.",
+  "Ignorieren": "Ignoruj",
+  "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Nie licz już tej wskazówki dla tego wyświetlacza. Ustawienie pozostaje bez zmian.",
+  "Ignoriert: {0}": "Zignorowane: {0}",
+  "Wieder zeigen": "Pokaż ponownie"
 }

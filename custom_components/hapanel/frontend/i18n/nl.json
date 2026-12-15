@@ -1071,5 +1071,9 @@
   "Wechseln": "Wisselen",
   "Aktuelles Bild passt nicht": "Huidige afbeelding past niet",
   "Nie wieder zeigen": "Nooit meer tonen",
-  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} melding(en): instellingen die nu niet werken. Details onder Overzicht › Meldingen."
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} melding(en): instellingen die nu niet werken. Details onder Overzicht › Meldingen.",
+  "Ignorieren": "Negeren",
+  "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Deze melding voor dit display niet meer tellen. De instelling blijft.",
+  "Ignoriert: {0}": "Genegeerd: {0}",
+  "Wieder zeigen": "Weer tonen"
 }

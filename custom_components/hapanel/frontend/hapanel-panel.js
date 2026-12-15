@@ -1760,7 +1760,7 @@ class HaPanelPanel extends HTMLElement {
       sv.enabled && this._val(d, "proximity_action") === "on" && !this._lock(d, "proximity_action")
         ? { key: "saver_gestures", area: "saver", label: this._t("Gesten im Schoner"), why: this._t("Annäherung weckt direkt ins Dashboard. Der Schoner endet, bevor eine Geste ankommt."), go: "screen", active: sv.gestures !== false } : null,
       !sv.enabled && d.badges?.enabled !== false
-        ? { key: "badges_saver", area: "badges", label: this._t("Im Bildschirmschoner"), why: this._t("Der Bildschirmschoner ist aus."), go: "saver", active: !!d.badges?.saver } : null,
+        ? { key: "badges_saver", area: "badges", label: this._t("Im Bildschirmschoner"), why: this._t("Der Bildschirmschoner ist aus."), go: "saver", active: false } : null,
       relay && (d.features || []).includes(relay)
         ? { key: relay, area: "hardware", label: this._labels.FEATURE_NAMES[relay] || relay, why: this._t("Schaltet das Thermostat. Erst das Thermostat ausschalten oder ein anderes Relais wählen."), go: "thermostat", active: false } : null,
       // Hinweise ohne Sperre: Einstellungen, die zusammen etwas anderes bewirken als erwartet
@@ -1833,13 +1833,21 @@ class HaPanelPanel extends HTMLElement {
   _rule(d, key) { return this._rules(d).find((x) => x.key === key) || null; }
 
   // Regeln, die gerade etwas Eingeschaltetes blockieren (Übersicht › Hinweise)
-  _conflicts(d) { return this._rules(d).filter((x) => x.active !== false); }
+  // ab 3.1.1b3 (#48, App#57): Schoner aus ist eine Entscheidung, kein Konflikt – „Im Bildschirmschoner“ ist nur gesperrt (active: false).
+  // Ignorierte Hinweise (je Display gespeichert, ignored_notices) zählen nicht; „Wieder zeigen“ in der Karte Hinweise.
+  _conflicts(d) { const ign = d.ignored_notices || []; return this._rules(d).filter((x) => x.active !== false && !ign.includes(x.key)); }
 
   _hintsCard(d) {
     const list = this._conflicts(d);
+    const ign = (d.ignored_notices || []).filter((k) => this._rules(d).some((x) => x.key === k && x.active !== false));
+    const setIgn = (key, ignore) => this._call({ type: "hapanel/config/notice_ignore", device_id: d.id, key, ignore });
     return this._card(this._t("Hinweise"), null, ...(list.length
-      ? list.map((x) => this._row(x.label, { status: x.why }, this._el("button", { class: "t", type: "button", onclick: () => this._goTo(x.go) }, this._t("Ändern"))))
-      : [this._el("div", { class: "muted" }, this._t("Keine Konflikte. Alle Einstellungen wirken."))]));
+      ? list.map((x) => this._row(x.label, { status: x.why },
+        this._el("button", { class: "t", type: "button", title: this._t("Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt."), onclick: () => setIgn(x.key, true) }, this._t("Ignorieren")),
+        this._el("button", { class: "t", type: "button", onclick: () => this._goTo(x.go) }, this._t("Ändern"))))
+      : [this._el("div", { class: "muted" }, this._t("Keine Konflikte. Alle Einstellungen wirken."))]),
+    ign.length ? this._row(this._t("Ignoriert: {0}", ign.length), { status: ign.map((k) => this._rule(d, k)?.label).filter(Boolean).join(", ") },
+      this._el("button", { class: "t", type: "button", onclick: () => setIgn("*", false) }, this._t("Wieder zeigen"))) : null);
   }
 
   // Zeile einer Display-Einstellung nach Schlüssel (Bezeichnung und Hilfe aus ROWS)

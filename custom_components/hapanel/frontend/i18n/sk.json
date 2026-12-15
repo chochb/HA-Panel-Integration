@@ -1071,5 +1071,9 @@
   "Wechseln": "Zmeniť",
   "Aktuelles Bild passt nicht": "Aktuálny obrázok nevyhovuje",
   "Nie wieder zeigen": "Už nikdy nezobrazovať",
-  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} upozornenie(a): nastavenia, ktoré práve neplatia. Podrobnosti v Prehľad › Upozornenia."
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} upozornenie(a): nastavenia, ktoré práve neplatia. Podrobnosti v Prehľad › Upozornenia.",
+  "Ignorieren": "Ignorovať",
+  "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Toto upozornenie pre tento displej už nepočítať. Nastavenie zostane.",
+  "Ignoriert: {0}": "Ignorované: {0}",
+  "Wieder zeigen": "Znova zobraziť"
 }

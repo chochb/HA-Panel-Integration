@@ -1071,5 +1071,9 @@
   "Wechseln": "Change",
   "Aktuelles Bild passt nicht": "Current picture does not fit",
   "Nie wieder zeigen": "Never show again",
-  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} notice(s): settings that do not take effect right now. Details under Overview › Notices."
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} notice(s): settings that do not take effect right now. Details under Overview › Notices.",
+  "Ignorieren": "Ignore",
+  "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Stop counting this notice for this display. The setting stays as it is.",
+  "Ignoriert: {0}": "Ignored: {0}",
+  "Wieder zeigen": "Show again"
 }

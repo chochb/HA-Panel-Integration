@@ -1071,5 +1071,9 @@
   "Wechseln": "Cambia",
   "Aktuelles Bild passt nicht": "L’immagine attuale non va bene",
   "Nie wieder zeigen": "Non mostrare più",
-  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} avviso/i: impostazioni che al momento non hanno effetto. Dettagli in Panoramica › Avvisi."
+  "{0} Hinweis(e): Einstellungen, die gerade nicht wirken. Details unter Übersicht › Hinweise.": "{0} avviso/i: impostazioni che al momento non hanno effetto. Dettagli in Panoramica › Avvisi.",
+  "Ignorieren": "Ignora",
+  "Hinweis für dieses Display nicht mehr zählen. Die Einstellung bleibt.": "Non contare più questo avviso per questo display. L’impostazione resta invariata.",
+  "Ignoriert: {0}": "Ignorati: {0}",
+  "Wieder zeigen": "Mostra di nuovo"
 }
