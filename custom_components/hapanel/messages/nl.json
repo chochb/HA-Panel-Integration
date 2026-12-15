@@ -120,6 +120,5 @@
   "trace_setting_set": "instelling gewijzigd",
   "trace_val_on": "aan",
   "trace_val_off": "uit",
-  "onb_fw_ok": "Firmware {version}: adb kan nog worden ingeschakeld. Werk **niet** bij voorbij 2.8.5 voordat adb aan staat – vanaf 2.8.6 heeft Shelly de ontgrendeling verwijderd (of adb die update overleeft, is nog niet bekend).",
-  "onb_fw_locked": "Firmware {version}: vanaf 2.8.6 heeft Shelly de adb-ontgrendeling onder Over het apparaat verwijderd. Terugweg (fabrieksfirmware via `Shelly.UninstallAllUpdates`, fabrieksreset, adb aan, hoogstens bijwerken naar 2.8.5): {wiki}"
+  "onb_fw_locked": "Firmware {version}: bij 2.8.6 is gemeld dat de tikreeks onder „Over het apparaat” niet werkt. In 2.8.7 is hij ongewijzigd – werk bij naar 2.8.7 en zet dan adb aan. Meer: {wiki}"
 }

@@ -40,29 +40,23 @@ Installa l’integrazione una volta; poi ogni display si configura con una proce
 <summary>adb su uno Shelly Wall Display</summary>
 
 1. Display: Impostazioni › Generale › Info dispositivo. Tocca le righe **Firmware (F)** e **Hardware (H)**:
-   - firmware 2.8.4 e 2.8.5, tutti i modelli: `H F H H F F F F`
+   - dal firmware 2.8.4, tutti i modelli (anche 2.8.7): `H F H H F F F F`, max 2 s tra i tocchi. Se il debug è già attivo, la stessa sequenza lo disattiva.
    - firmware fino a 2.8.3: `F H F F H F H H`
 2. Si aprono le opzioni sviluppatore Shelly. Tocca **Apri impostazioni Android** › Opzioni sviluppatore › **Debug USB** attivo.
 3. Dal firmware 2.8.5: attiva **Enable ADB over WiFi**. Firmware precedente: collega un computer via USB, esegui
    `adb devices` (conferma sul display) e `adb tcpip 5555`, scollega. La porta 5555 resta aperta dopo i riavvii.
 
-**Firmware 2.8.6:** la sequenza di tocchi non apre più le opzioni sviluppatore ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Via
-d’uscita senza aprire il display: invia `curl -X POST http://<IP>/rpc/Shelly.UninstallAllUpdates` da un computer nella stessa rete (con password del dispositivo aggiungi
-`--digest -u admin:<password>`). Il display torna al firmware di fabbrica. **Viene ripristinato alle impostazioni di
-fabbrica**: il Wi-Fi resta, impostazioni e scene Shelly vanno perse. Poi attiva adb come sopra e installa HA Panel. Resta su
-quel firmware o aggiorna al massimo alla 2.8.5; non è ancora noto se adb sopravvive a un aggiornamento alla 2.8.6.
+**Firmware 2.8.6:** è stato segnalato che la sequenza non apriva le opzioni sviluppatore ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Nella 2.8.7 lo sblocco è uguale alla 2.8.5: aggiorna alla 2.8.7 e tocca la sequenza sopra.
 
 </details>
 
 <details>
-<summary>Firmware 2.8.6 e adb</summary>
+<summary>Firmware 2.8.6, 2.8.7 e adb</summary>
 
-- Fino al firmware **2.8.5** lo sblocco sopra funziona. Dalla **2.8.6** Shelly lo ha rimosso: i tocchi non fanno nulla.
-- Quindi **attiva adb prima di ogni aggiornamento firmware**. adb è rimasto attivo con gli aggiornamenti fino alla 2.8.5; non si sa
-  ancora se sopravvive a un aggiornamento alla 2.8.6, per ora quindi al massimo 2.8.5.
-- La procedura guidata legge il firmware del display e avvisa di conseguenza. Finché HA Panel non è installato, un
-  avviso di riparazione segnala anche quando l’integrazione Shelly offre un aggiornamento oltre la 2.8.5.
-- Già sulla 2.8.6: vedi la via d’uscita sopra.
+- Dal firmware 2.8.4 alla 2.8.7 lo sblocco sopra funziona su tutti i modelli; la 2.8.7 contiene la stessa sequenza della 2.8.5.
+- Per la **2.8.6** è stata segnalata una sequenza che non funziona. Sulla 2.8.6: aggiorna alla 2.8.7.
+- adb è rimasto attivo con gli aggiornamenti fino alla 2.8.5 (non ancora confermato per i successivi). La procedura guidata legge il firmware e avvisa solo sulla 2.8.6;
+  finché HA Panel non è installato, un avviso di riparazione segnala quando l’integrazione Shelly offre la 2.8.6.
 
 </details>
 

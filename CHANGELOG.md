@@ -10,6 +10,7 @@ Pairs with app 3.3.3b2.
 - **Settings on the display**: new option *Always, with PIN* – the display asks for the PIN before it opens the settings, connected or not. Needs app 3.3.3b2 ([#54](https://github.com/chochb/HA-Panel-Integration/issues/54)).
 - Fix: choosing *Only without connection, with PIN* (or *Always, with PIN*) before a PIN existed only showed “Set a PIN first” and no PIN field. Now the PIN field appears and the option applies once the PIN is saved. Without a PIN-based option and without a PIN, the PIN field is hidden ([#54](https://github.com/chochb/HA-Panel-Integration/issues/54)).
 - Deleting the PIN turns *Always, with PIN* into *Always* (and, as before, *Only without connection, with PIN* into *Only without connection*).
+- **Shelly firmware and adb** corrected for firmware 2.8.7: 2.8.7 contains the same adb unlock as 2.8.5 (`H F H H F F F F` under *About device*, all models, at most 2 s between taps; if debug mode is already on, the sequence switches it off). The setup step *adb* now only gives a hint on 2.8.6 (update to 2.8.7), and the repair notice only warns when the Shelly integration offers 2.8.6. The adb guides in setup and wiki name the sequence for all models from 2.8.4 ([#46](https://github.com/chochb/HA-Panel-Integration/issues/46), [#49](https://github.com/chochb/HA-Panel-Integration/issues/49)).
 
 ## 3.1.1
 

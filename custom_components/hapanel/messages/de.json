@@ -121,7 +121,7 @@
   "trace_val_on": "an",
   "trace_val_off": "aus",
   "onb_model_unknown": "Modell noch unbekannt (wird nach der Installation erkannt)",
-  "onb_adb_shelly": "**Shelly Wall Display:** Einstellungen › Allgemein › Über das Gerät: Zeilen Firmware (F) und Hardware (H) antippen – X2 ab Firmware 2.8.4: H F H H F F F F, ältere Firmware und andere Modelle: F H F F H F H H. Ab Firmware 2.8.5 (X2i und andere) in den Shelly-Entwickleroptionen einfach „Enable ADB over WiFi“ einschalten – ohne Computer. Sonst dort „Open Android settings“ antippen, USB-Debugging einschalten, Computer per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`. Ein originales Wall Display (nur Stargate) braucht vorher den Jailbreak.",
+  "onb_adb_shelly": "**Shelly Wall Display:** Einstellungen › Allgemein › Über das Gerät: Zeilen Firmware (F) und Hardware (H) antippen – ab Firmware 2.8.4, alle Modelle: H F H H F F F F (höchstens 2 s Pause), ältere Firmware: F H F F H F H H. Ist der Debug-Modus schon an, schaltet die Folge ihn wieder aus. Ab Firmware 2.8.5 (X2i und andere) in den Shelly-Entwickleroptionen einfach „Enable ADB over WiFi“ einschalten – ohne Computer. Sonst dort „Open Android settings“ antippen, USB-Debugging einschalten, Computer per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`. Ein originales Wall Display (nur Stargate) braucht vorher den Jailbreak.",
   "onb_adb_nspanel": "**Sonoff NSPanel Pro Gen1:** in der eWeLink-App die Panel-Einstellungen öffnen und 8-mal auf die Geräte-ID tippen (Entwicklermodus), dann ADB einschalten. Hinweis: Sonoff beendet dafür Garantie-Support und Firmware-Updates; das Panel nimmt adb ohne Bestätigung an, nur im vertrauenswürdigen Netz nutzen.\n\n**Sonoff NSPanel Pro Gen2:** am Panel Einstellungen › Über öffnen und wiederholt auf die Geräteinfo tippen, bis „ADB aktivieren“ erscheint.",
   "onb_adb_tablet": "**Android-Tablet:** Einstellungen › Über das Tablet › 7-mal auf Build-Nummer tippen, in den Entwickleroptionen USB-Debugging einschalten. Per USB `adb devices` ausführen, am Tablet bestätigen, dann `adb tcpip 5555`. „Kabelloses Debugging“ allein reicht nicht (wechselnder Port). Alternative ohne adb: App von GitHub von Hand installieren und anmelden – das Display erscheint dann hier als „möchte sich verbinden“.",
   "onb_card_shelly_replaces": "die Shelly-Oberfläche (Stargate) als Startbildschirm.",
@@ -158,6 +158,5 @@
   "sc_temperature_fix": "Noch kein Temperaturwert: eine Minute warten, sonst App neu starten.",
   "sc_app": "App-Version",
   "sc_app_fix": "Ein Update ist verfügbar: unter System › Updates installieren.",
-  "onb_fw_ok": "Firmware {version}: adb lässt sich noch einschalten. **Nicht** über 2.8.5 aktualisieren, bevor adb an ist – ab 2.8.6 hat Shelly die Freischaltung entfernt (ob adb dieses Update übersteht, ist noch nicht bekannt).",
-  "onb_fw_locked": "Firmware {version}: Ab 2.8.6 hat Shelly die adb-Freischaltung unter „Über das Gerät“ entfernt. Rückweg (Auslieferungs-Firmware über `Shelly.UninstallAllUpdates`, Werkseinstellungen, dann adb an, höchstens auf 2.8.5 aktualisieren): {wiki}"
+  "onb_fw_locked": "Firmware {version}: Mit 2.8.6 wurde gemeldet, dass die Tippfolge unter „Über das Gerät“ nicht wirkt. In 2.8.7 ist sie unverändert vorhanden – auf 2.8.7 aktualisieren und dann adb einschalten. Mehr: {wiki}"
 }

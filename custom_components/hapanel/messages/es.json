@@ -120,6 +120,5 @@
   "trace_setting_set": "ajuste cambiado",
   "trace_val_on": "encendido",
   "trace_val_off": "apagado",
-  "onb_fw_ok": "Firmware {version}: adb aún se puede activar. **No** actualices por encima de 2.8.5 antes de activar adb: desde 2.8.6 Shelly eliminó el desbloqueo (aún no se sabe si adb sobrevive a esa actualización).",
-  "onb_fw_locked": "Firmware {version}: desde 2.8.6 Shelly eliminó el desbloqueo de adb en Acerca del dispositivo. Vuelta atrás (firmware de fábrica con `Shelly.UninstallAllUpdates`, restablecimiento de fábrica, activar adb, actualizar como máximo a 2.8.5): {wiki}"
+  "onb_fw_locked": "Firmware {version}: con 2.8.6 se informó de que la secuencia de toques en «Acerca del dispositivo» no funciona. En 2.8.7 sigue igual: actualiza a 2.8.7 y después activa adb. Más: {wiki}"
 }

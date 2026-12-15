@@ -1,13 +1,13 @@
-"""Shelly-Firmware und adb (ab 3.1.1b8).
+"""Shelly-Firmware und adb (ab 3.1.1b8, ab 3.1.2b1 nur noch 2.8.6).
 
-Ab Shelly-Firmware 2.8.6 lässt sich adb am Wall Display nicht mehr über „Über das Gerät“ freischalten (Tippfolge
-wirkungslos, ShellyElevate#125, Int#49). Bis 2.8.5 geht es. Ist adb einmal an, übersteht es spätere Updates.
-Gefährlich ist also nur ein Update über 2.8.5, solange adb noch nicht eingerichtet ist:
+Mit Shelly-Firmware 2.8.6 wurde gemeldet, dass sich adb am Wall Display nicht über „Über das Gerät“ freischalten
+lässt (Tippfolge wirkungslos, ShellyElevate#125, Int#49). In 2.8.7 ist die Freischaltung (Stargate
+PageSettings.checkSequence, H F H H F F F F, alle Modelle) gegenüber 2.8.5 unverändert (Code-Vergleich). Ob 2.8.6
+wirklich anders war, ist offen; gewarnt wird daher nur noch vor 2.8.6:
 
-- Einrichtung, Schritt adb: Firmware per Shelly-RPC (``Shelly.GetDeviceInfo``, ohne adb) lesen und je nach Stand
-  „nicht aktualisieren“ bzw. den Rückweg nennen.
-- Reparaturmeldung (nur Hinweis): Die Integration „shelly“ bietet für ein Wall Display ohne HA Panel ein Update über
-  2.8.5 an.
+- Einrichtung, Schritt adb: Firmware per Shelly-RPC (``Shelly.GetDeviceInfo``, ohne adb) lesen; auf 2.8.6 zu 2.8.7
+  raten, sonst kein Hinweis.
+- Reparaturmeldung (nur Hinweis): Die Integration „shelly“ bietet für ein Wall Display ohne HA Panel 2.8.6 an.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
-LAST_UNLOCK = (2, 8, 5)  # letzte Firmware mit Tippfolge-Freischaltung
+REPORTED_LOCKED = {(2, 8, 6)}  # Firmware, für die eine wirkungslose Tippfolge gemeldet wurde
 ISSUE_PREFIX = "fw_adb_"
 WIKI_URL = "https://github.com/chochb/HA-Panel-Integration/wiki/Installation"
 _FW_SUFFIX = "-sys-fwupdate"  # unique_id der Firmware-Update-Entität der Integration „shelly“ (stabil, nicht Beta)
@@ -46,8 +46,8 @@ def fmt(ver: tuple[int, int, int] | None) -> str:
 
 
 def locked(ver: tuple[int, int, int] | None) -> bool:
-    """Firmware ohne Tippfolge-Freischaltung (ab 2.8.6)?"""
-    return ver is not None and ver > LAST_UNLOCK
+    """Firmware, auf der die Tippfolge-Freischaltung als wirkungslos gemeldet wurde (2.8.6)?"""
+    return ver is not None and ver in REPORTED_LOCKED
 
 
 async def async_firmware(hass: HomeAssistant, host: str) -> tuple[int, int, int] | None:
@@ -71,10 +71,9 @@ def setup_note(lang: str, ver: tuple[int, int, int] | None) -> str:
     """Hinweis für den Einrichtungsschritt adb (leer, wenn Firmware unbekannt)."""
     from .i18n import text
 
-    if ver is None:
+    if ver is None or not locked(ver):
         return ""
-    key = "onb_fw_locked" if locked(ver) else "onb_fw_ok"
-    return "\n\n" + text(lang, key, version=fmt(ver), last=fmt(LAST_UNLOCK), wiki=WIKI_URL)
+    return "\n\n" + text(lang, "onb_fw_locked", version=fmt(ver), wiki=WIKI_URL)
 
 
 def _update_entities(hass: HomeAssistant, device_id: str) -> list[str]:
@@ -112,7 +111,7 @@ def async_sync(hass: HomeAssistant) -> None:
                 if risky:
                     key = (cand["mac"] or cand["host"]).replace(":", "").replace(".", "_")
                     wanted[ISSUE_PREFIX + key] = {"display": cand["title"], "installed": risky[0], "latest": risky[1],
-                                                  "last": fmt(LAST_UNLOCK), "entity": entity_id}
+                                                  "entity": entity_id}
     for issue_id, ph in wanted.items():
         ir.async_create_issue(hass, DOMAIN, issue_id, is_fixable=False, is_persistent=False,
                               severity=ir.IssueSeverity.WARNING, translation_key="fw_adb",

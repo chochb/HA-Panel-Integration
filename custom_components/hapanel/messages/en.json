@@ -121,7 +121,7 @@
   "trace_val_on": "on",
   "trace_val_off": "off",
   "onb_model_unknown": "Model not known yet (detected after installation)",
-  "onb_adb_shelly": "**Shelly Wall Display:** Settings › General › About device: tap the Firmware (F) and Hardware (H) rows – X2 from firmware 2.8.4: H F H H F F F F, older firmware and other models: F H F F H F H H. From firmware 2.8.5 (X2i and others) simply turn on “Enable ADB over WiFi” in the Shelly developer options – no computer needed. Otherwise tap “Open Android settings” there, turn on USB debugging, connect a computer via USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`. An original Wall Display (Stargate only) needs the jailbreak first.",
+  "onb_adb_shelly": "**Shelly Wall Display:** Settings › General › About device: tap the Firmware (F) and Hardware (H) rows – from firmware 2.8.4, all models: H F H H F F F F (at most 2 s between taps), older firmware: F H F F H F H H. If debug mode is already on, the sequence switches it off again. From firmware 2.8.5 (X2i and others) simply turn on “Enable ADB over WiFi” in the Shelly developer options – no computer needed. Otherwise tap “Open Android settings” there, turn on USB debugging, connect a computer via USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`. An original Wall Display (Stargate only) needs the jailbreak first.",
   "onb_adb_nspanel": "**Sonoff NSPanel Pro Gen1:** in the eWeLink app open the panel settings and tap the device ID 8 times (developer mode), then turn on ADB. Note: Sonoff ends warranty support and firmware updates for this; the panel accepts adb without confirmation, so only use it on a trusted network.\n\n**Sonoff NSPanel Pro Gen2:** on the panel open Settings › About and tap the device info repeatedly until “Enable ADB” appears.",
   "onb_adb_tablet": "**Android tablet:** Settings › About tablet › tap Build number 7 times, turn on USB debugging in the developer options. Via USB run `adb devices`, confirm on the tablet, then `adb tcpip 5555`. “Wireless debugging” alone is not enough (changing port). Alternative without adb: install the app from GitHub by hand and sign in – the display then shows up here as “wants to connect”.",
   "onb_card_shelly_replaces": "the Shelly interface (Stargate) as home screen.",
@@ -158,6 +158,5 @@
   "sc_temperature_fix": "No temperature value yet: wait a minute; otherwise restart the app.",
   "sc_app": "App version",
   "sc_app_fix": "An update is available: install it under System › Updates.",
-  "onb_fw_ok": "Firmware {version}: adb can still be switched on. Do **not** update past 2.8.5 before adb is on – from 2.8.6 Shelly removed the unlock (whether adb survives that update is not known yet).",
-  "onb_fw_locked": "Firmware {version}: Shelly removed the adb unlock under About device from 2.8.6. Way back (factory firmware via `Shelly.UninstallAllUpdates`, factory reset, then adb on, update to 2.8.5 at most): {wiki}"
+  "onb_fw_locked": "Firmware {version}: with 2.8.6 the tap sequence under “About device” was reported not to work. In 2.8.7 it is unchanged – update to 2.8.7, then switch on adb. More: {wiki}"
 }

@@ -40,29 +40,23 @@ Zainstaluj integrację raz; potem każdy wyświetlacz konfiguruje się kreatorem
 <summary>adb na Shelly Wall Display</summary>
 
 1. Wyświetlacz: Ustawienia › Ogólne › O urządzeniu. Stukaj wiersze **Firmware (F)** i **Hardware (H)**:
-   - firmware 2.8.4 i 2.8.5, wszystkie modele: `H F H H F F F F`
+   - od firmware 2.8.4, wszystkie modele (także 2.8.7): `H F H H F F F F`, maks. 2 s między dotknięciami. Jeśli tryb debugowania jest już włączony, ta sama sekwencja go wyłącza.
    - firmware do 2.8.3: `F H F F H F H H`
 2. Otwierają się opcje programisty Shelly. Stuknij **Otwórz ustawienia Androida** › Opcje programisty › **Debugowanie USB** wł.
 3. Od firmware 2.8.5: włącz **Enable ADB over WiFi**. Starszy firmware: podłącz komputer przez USB, uruchom
    `adb devices` (potwierdź na wyświetlaczu) i `adb tcpip 5555`, odłącz. Port 5555 zostaje otwarty po restarcie.
 
-**Firmware 2.8.6:** sekwencja stuknięć nie otwiera już opcji programisty ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Droga powrotu
-bez otwierania wyświetlacza: wyślij `curl -X POST http://<IP>/rpc/Shelly.UninstallAllUpdates` z komputera w tej samej sieci (z hasłem urządzenia dodaj
-`--digest -u admin:<hasło>`). Wyświetlacz wraca do fabrycznego firmware. **Zostaje przy tym przywrócony do ustawień
-fabrycznych**: Wi-Fi zostaje, ustawienia i sceny Shelly przepadają. Potem włącz adb jak wyżej i zainstaluj HA Panel. Zostań
-na tym firmware lub aktualizuj najwyżej do 2.8.5; nie wiadomo jeszcze, czy adb przetrwa aktualizację do 2.8.6.
+**Firmware 2.8.6:** zgłaszano, że sekwencja nie otwierała opcji programisty ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). W 2.8.7 odblokowanie jest takie samo jak w 2.8.5: zaktualizuj do 2.8.7 i wykonaj sekwencję powyżej.
 
 </details>
 
 <details>
-<summary>Firmware 2.8.6 i adb</summary>
+<summary>Firmware 2.8.6, 2.8.7 i adb</summary>
 
-- Do firmware **2.8.5** odblokowanie powyżej działa. Od **2.8.6** Shelly je usunęło: stukanie nic nie daje.
-- Dlatego **włącz adb przed każdą aktualizacją firmware**. adb pozostawało włączone po aktualizacjach do 2.8.5; nie wiadomo
-  jeszcze, czy przetrwa aktualizację do 2.8.6, więc na razie najwyżej 2.8.5.
-- Kreator konfiguracji odczytuje firmware wyświetlacza i odpowiednio ostrzega. Dopóki HA Panel nie jest zainstalowany,
-  ostrzega też zgłoszenie naprawy, gdy integracja Shelly oferuje aktualizację powyżej 2.8.5.
-- Już na 2.8.6: zobacz drogę powrotu powyżej.
+- Od firmware 2.8.4 do 2.8.7 odblokowanie powyżej działa na wszystkich modelach; 2.8.7 zawiera tę samą sekwencję co 2.8.5.
+- Dla **2.8.6** zgłoszono niedziałającą sekwencję. Na 2.8.6: zaktualizuj do 2.8.7.
+- adb pozostawało włączone po aktualizacjach do 2.8.5 (dla późniejszych jeszcze niepotwierdzone). Kreator odczytuje firmware i podpowiada tylko na 2.8.6; dopóki
+  HA Panel nie jest zainstalowany, powiadomienie o naprawie ostrzega, gdy integracja Shelly oferuje 2.8.6.
 
 </details>
 

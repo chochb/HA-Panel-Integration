@@ -40,30 +40,23 @@ Die Integration einmal installieren; jedes Display richtest du danach mit einem 
 <summary>adb an einem Shelly Wall Display</summary>
 
 1. Display: Einstellungen › Allgemein › Über das Gerät. Auf die Zeilen **Firmware (F)** und **Hardware (H)** tippen:
-   - Firmware 2.8.4 und 2.8.5, alle Modelle: `H F H H F F F F`
+   - ab Firmware 2.8.4, alle Modelle (auch 2.8.7): `H F H H F F F F`, höchstens 2 s zwischen den Tipps. Ist der Debug-Modus schon an, schaltet dieselbe Folge ihn wieder aus.
    - Firmware bis 2.8.3: `F H F F H F H H`
 2. Die Shelly-Entwickleroptionen öffnen sich. **Android-Einstellungen öffnen** › Entwickleroptionen › **USB-Debugging** an.
 3. Ab Firmware 2.8.5: **ADB über WLAN aktivieren** einschalten. Ältere Firmware: Computer per USB anschließen,
    `adb devices` (am Display bestätigen) und `adb tcpip 5555`, abstecken. Port 5555 bleibt nach Neustarts offen.
 
-**Firmware 2.8.6:** Die Tippfolge öffnet die Entwickleroptionen nicht mehr ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Rückweg ohne
-das Display zu öffnen: von einem Computer im selben Netz `curl -X POST http://<IP>/rpc/Shelly.UninstallAllUpdates` senden (mit Gerätepasswort zusätzlich
-`--digest -u admin:<Passwort>`). Das Display kehrt zur Auslieferungs-Firmware zurück. **Dabei wird es auf Werkseinstellungen
-zurückgesetzt**: WLAN bleibt, Shelly-Einstellungen und Szenen gehen verloren. Danach adb wie oben einschalten und HA Panel
-installieren. Auf dieser Firmware bleiben oder höchstens auf 2.8.5 aktualisieren; ob adb ein Update auf 2.8.6 übersteht, ist
-noch nicht bekannt.
+**Firmware 2.8.6:** Hier wurde gemeldet, dass die Tippfolge die Entwickleroptionen nicht öffnet ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). In 2.8.7 ist die Freischaltung gegenüber 2.8.5 unverändert: auf 2.8.7 aktualisieren und die Folge oben tippen.
 
 </details>
 
 <details>
-<summary>Firmware 2.8.6 und adb</summary>
+<summary>Firmware 2.8.6, 2.8.7 und adb</summary>
 
-- Bis Firmware **2.8.5** klappt die Freischaltung oben. Ab **2.8.6** hat Shelly sie entfernt: Das Tippen bewirkt nichts.
-- Deshalb **adb vor jedem Firmware-Update einschalten**. Bei Updates bis 2.8.5 blieb adb an; ob es ein Update auf 2.8.6
-  übersteht, ist noch nicht bekannt, vorerst also höchstens 2.8.5.
-- Der Einrichtungsassistent liest die Firmware des Displays und warnt passend. Solange HA Panel nicht installiert ist,
-  warnt außerdem eine Reparaturmeldung, wenn die Shelly-Integration ein Update über 2.8.5 anbietet.
-- Schon auf 2.8.6: siehe Rückweg oben.
+- Ab Firmware 2.8.4 bis 2.8.7 klappt die Freischaltung oben auf allen Modellen; 2.8.7 enthält dieselbe Folge wie 2.8.5.
+- Für **2.8.6** wurde eine wirkungslose Folge gemeldet. Auf 2.8.6: auf 2.8.7 aktualisieren.
+- adb blieb bei Updates bis 2.8.5 an (für spätere noch nicht bestätigt). Der Einrichtungsassistent liest die Firmware und gibt nur auf 2.8.6 einen
+  Hinweis; solange HA Panel nicht installiert ist, warnt eine Reparaturmeldung, wenn die Shelly-Integration 2.8.6 anbietet.
 
 </details>
 

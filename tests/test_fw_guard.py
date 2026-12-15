@@ -16,7 +16,7 @@ def test_parse_and_locked() -> None:
     assert fw_guard.parse("20261108-215335/2.8.5-b566114e7") == (2, 8, 5)
     assert fw_guard.parse("20261208-101010/2.10.0-abc") == (2, 10, 0)
     assert fw_guard.parse(None) is None and fw_guard.parse("beta") is None
-    assert not fw_guard.locked((2, 8, 5)) and fw_guard.locked((2, 8, 6)) and fw_guard.locked((2, 9, 0))
+    assert not fw_guard.locked((2, 8, 5)) and fw_guard.locked((2, 8, 6)) and not fw_guard.locked((2, 8, 7))
     assert not fw_guard.locked(None)
 
 
@@ -49,8 +49,9 @@ async def test_setup_note_in_adb_step(hass: HomeAssistant, monkeypatch) -> None:
         assert res["errors"] == {"base": "unreachable"} and res["description_placeholders"]["fw_note"] == notes[host]
         hass.config_entries.options.async_abort(res["flow_id"])
     assert seen == ["192.0.2.5", "192.0.2.6", "192.0.2.7"]
-    assert "2.8.5" in notes["192.0.2.5"] and "**Nicht**" in notes["192.0.2.5"]
-    assert "2.8.6" in notes["192.0.2.6"] and fw_guard.WIKI_URL in notes["192.0.2.6"]
+    # ab 3.1.2b1: nur 2.8.6 bekommt einen Hinweis (auf 2.8.7 aktualisieren)
+    assert notes["192.0.2.5"] == ""
+    assert "2.8.6" in notes["192.0.2.6"] and "2.8.7" in notes["192.0.2.6"] and fw_guard.WIKI_URL in notes["192.0.2.6"]
     assert notes["192.0.2.7"] == ""
 
 
@@ -83,7 +84,11 @@ async def test_repair_for_risky_shelly_update(hass: HomeAssistant) -> None:
     _state("2.8.4", "2.8.5")
     await hass.async_block_till_done()
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
-    # schon auf 2.8.6 (Update 2.8.7): nichts mehr zu verlieren, kein Hinweis
+    # Update auf 2.8.7: Tippfolge unverändert, kein Hinweis (ab 3.1.2b1)
+    _state("2.8.5", "2.8.7")
+    await hass.async_block_till_done()
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
+    # schon auf 2.8.6 (Update 2.8.7): kein Hinweis
     _state("2.8.6", "2.8.7")
     await hass.async_block_till_done()
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None

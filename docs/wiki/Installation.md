@@ -40,29 +40,23 @@ Install the integration once; every display is then set up by a wizard in Home A
 <summary>adb on a Shelly Wall Display</summary>
 
 1. Display: Settings › General › About device. Tap the rows **Firmware (F)** and **Hardware (H)**:
-   - firmware 2.8.4 and 2.8.5, all models: `H F H H F F F F`
+   - from firmware 2.8.4, all models (also 2.8.7): `H F H H F F F F`, at most 2 s between taps. If debug mode is already on, the same sequence switches it off again.
    - firmware up to 2.8.3: `F H F F H F H H`
 2. The Shelly developer options open. Tap **Open Android settings** › Developer options › **USB debugging** on.
 3. From firmware 2.8.5: turn on **Enable ADB over WiFi**. Older firmware: connect a computer by USB, run
    `adb devices` (confirm on the display) and `adb tcpip 5555`, unplug. Port 5555 stays open after reboots.
 
-**Firmware 2.8.6:** the tap sequence no longer opens the developer options ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Way back
-without opening the display: send `curl -X POST http://<IP>/rpc/Shelly.UninstallAllUpdates` from a computer on the same network (with a device password add
-`--digest -u admin:<password>`). The display goes back to the firmware it shipped with. **This resets it to factory
-settings**: Wi-Fi stays, Shelly settings and scenes are lost. Then switch on adb as above and install HA Panel. Stay on
-that firmware or update only to 2.8.5 at most; whether adb survives an update to 2.8.6 is not known yet.
+**Firmware 2.8.6:** users reported that the tap sequence did not open the developer options there ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). In 2.8.7 the unlock is unchanged from 2.8.5: update to 2.8.7 and tap the sequence above.
 
 </details>
 
 <details>
-<summary>Firmware 2.8.6 and adb</summary>
+<summary>Firmware 2.8.6, 2.8.7 and adb</summary>
 
-- Up to firmware **2.8.5** the unlock above works. From **2.8.6** Shelly removed it: the taps do nothing.
-- So **switch on adb before any firmware update**. adb stayed on through updates up to 2.8.5; whether it survives an
-  update to 2.8.6 is not known yet, so stay on 2.8.5 at most for now.
-- The setup wizard reads the firmware of the display and warns accordingly. As long as HA Panel is not installed,
-  a repair notice also warns when the Shelly integration offers an update past 2.8.5.
-- Already on 2.8.6: see the way back above.
+- From firmware 2.8.4 up to 2.8.7 the unlock above works on all models; 2.8.7 contains the same sequence as 2.8.5.
+- For **2.8.6** a non-working sequence was reported. On 2.8.6: update to 2.8.7.
+- adb stayed on through updates up to 2.8.5 (not yet confirmed for later ones). The setup wizard reads the firmware and only gives a hint on 2.8.6; as long
+  as HA Panel is not installed, a repair notice warns when the Shelly integration offers 2.8.6.
 
 </details>
 

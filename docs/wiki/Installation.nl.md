@@ -40,30 +40,23 @@ Installeer de integratie één keer; daarna stel je elk display in met een wizar
 <summary>adb op een Shelly Wall Display</summary>
 
 1. Display: Instellingen › Algemeen › Over het apparaat. Tik op de regels **Firmware (F)** en **Hardware (H)**:
-   - firmware 2.8.4 en 2.8.5, alle modellen: `H F H H F F F F`
+   - vanaf firmware 2.8.4, alle modellen (ook 2.8.7): `H F H H F F F F`, hooguit 2 s tussen tikken. Staat debugmodus al aan, dan zet dezelfde reeks hem weer uit.
    - firmware t/m 2.8.3: `F H F F H F H H`
 2. De Shelly-ontwikkelaarsopties openen. Tik **Android-instellingen openen** › Ontwikkelaarsopties › **USB-foutopsporing** aan.
 3. Vanaf firmware 2.8.5: zet **Enable ADB over WiFi** aan. Oudere firmware: sluit een computer via USB aan, voer
    `adb devices` uit (bevestig op het display) en `adb tcpip 5555`, koppel los. Poort 5555 blijft open na herstarts.
 
-**Firmware 2.8.6:** de tikvolgorde opent de ontwikkelaarsopties niet meer ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Terugweg
-zonder het display te openen: stuur `curl -X POST http://<IP>/rpc/Shelly.UninstallAllUpdates` vanaf een computer in hetzelfde netwerk (met apparaatwachtwoord voeg
-`--digest -u admin:<wachtwoord>` toe). Het display gaat terug naar de fabrieksfirmware. **Het wordt daarbij teruggezet naar
-fabrieksinstellingen**: wifi blijft, Shelly-instellingen en scènes gaan verloren. Zet daarna adb aan zoals hierboven en
-installeer HA Panel. Blijf op die firmware of werk hooguit bij naar 2.8.5; of adb een update naar 2.8.6 overleeft, is nog
-niet bekend.
+**Firmware 2.8.6:** er is gemeld dat de tikreeks de ontwikkelaarsopties niet opende ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). In 2.8.7 is de ontgrendeling gelijk aan 2.8.5: werk bij naar 2.8.7 en tik de reeks hierboven.
 
 </details>
 
 <details>
-<summary>Firmware 2.8.6 en adb</summary>
+<summary>Firmware 2.8.6, 2.8.7 en adb</summary>
 
-- Tot firmware **2.8.5** werkt de ontgrendeling hierboven. Vanaf **2.8.6** heeft Shelly die verwijderd: tikken doet niets.
-- Zet daarom **adb aan vóór elke firmware-update**. adb bleef aan bij updates tot 2.8.5; of het een update naar 2.8.6
-  overleeft, is nog niet bekend, dus voorlopig hoogstens 2.8.5.
-- De installatiewizard leest de firmware van het display en waarschuwt passend. Zolang HA Panel niet is geïnstalleerd,
-  waarschuwt ook een reparatiemelding wanneer de Shelly-integratie een update na 2.8.5 aanbiedt.
-- Al op 2.8.6: zie de terugweg hierboven.
+- Van firmware 2.8.4 tot 2.8.7 werkt de ontgrendeling hierboven op alle modellen; 2.8.7 bevat dezelfde reeks als 2.8.5.
+- Voor **2.8.6** is een niet-werkende reeks gemeld. Op 2.8.6: werk bij naar 2.8.7.
+- adb bleef aan bij updates tot 2.8.5 (voor latere nog niet bevestigd). De installatiewizard leest de firmware en geeft alleen op 2.8.6 een tip; zolang
+  HA Panel niet geïnstalleerd is, waarschuwt een reparatiemelding als de Shelly-integratie 2.8.6 aanbiedt.
 
 </details>
 

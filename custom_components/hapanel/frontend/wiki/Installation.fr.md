@@ -40,30 +40,23 @@ Installez l’intégration une fois ; chaque panneau est ensuite configuré par 
 <summary>adb sur un Shelly Wall Display</summary>
 
 1. Panneau : Paramètres › Général › À propos de l’appareil. Touchez les lignes **Firmware (F)** et **Hardware (H)** :
-   - firmware 2.8.4 et 2.8.5, tous les modèles : `H F H H F F F F`
+   - à partir du firmware 2.8.4, tous les modèles (y compris 2.8.7) : `H F H H F F F F`, 2 s max. entre les appuis. Si le mode débogage est déjà actif, la même séquence le désactive.
    - firmware jusqu’à 2.8.3 : `F H F F H F H H`
 2. Les options développeur Shelly s’ouvrent. Touchez **Ouvrir les paramètres Android** › Options pour les développeurs › **Débogage USB** activé.
 3. À partir du firmware 2.8.5 : activez **Enable ADB over WiFi**. Firmware plus ancien : branchez un ordinateur en USB,
    lancez `adb devices` (confirmez sur le panneau) et `adb tcpip 5555`, débranchez. Le port 5555 reste ouvert après redémarrage.
 
-**Firmware 2.8.6 :** la séquence de touches n’ouvre plus les options développeur ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Retour
-sans ouvrir le panneau : envoyez `curl -X POST http://<IP>/rpc/Shelly.UninstallAllUpdates` depuis un ordinateur du même réseau (avec un mot de passe d’appareil, ajoutez
-`--digest -u admin:<mot de passe>`). Le panneau revient au firmware d’origine. **Il est alors réinitialisé aux réglages
-d’usine** : le Wi-Fi reste, les réglages et scènes Shelly sont perdus. Activez ensuite adb comme ci-dessus et installez
-HA Panel. Restez sur ce firmware ou mettez à jour au plus vers 2.8.5 ; on ne sait pas encore si adb survit à une mise à jour
-vers 2.8.6.
+**Firmware 2.8.6 :** des utilisateurs ont signalé que la séquence n’ouvrait pas les options développeur ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Dans 2.8.7, le déverrouillage est identique à 2.8.5 : mettez à jour vers 2.8.7 et tapez la séquence ci-dessus.
 
 </details>
 
 <details>
-<summary>Firmware 2.8.6 et adb</summary>
+<summary>Firmware 2.8.6, 2.8.7 et adb</summary>
 
-- Jusqu’au firmware **2.8.5**, le déverrouillage ci-dessus fonctionne. À partir de **2.8.6**, Shelly l’a supprimé : les appuis n’ont aucun effet.
-- Donc **activez adb avant toute mise à jour du firmware**. adb est resté actif après les mises à jour jusqu’à 2.8.5 ; on ne sait
-  pas encore s’il survit à une mise à jour vers 2.8.6, restez donc en 2.8.5 au maximum pour l’instant.
-- L’assistant lit le firmware de l’écran et avertit en conséquence. Tant que HA Panel n’est pas installé, une
-  réparation avertit aussi lorsque l’intégration Shelly propose une mise à jour au-delà de 2.8.5.
-- Déjà en 2.8.6 : voir le retour ci-dessus.
+- Du firmware 2.8.4 à 2.8.7, le déverrouillage ci-dessus fonctionne sur tous les modèles ; 2.8.7 contient la même séquence que 2.8.5.
+- Pour **2.8.6**, une séquence inopérante a été signalée. En 2.8.6 : mettez à jour vers 2.8.7.
+- adb est resté actif lors des mises à jour jusqu’à 2.8.5 (pas encore confirmé pour les suivantes). L’assistant lit le firmware et n’affiche un conseil qu’en 2.8.6 ;
+  tant que HA Panel n’est pas installé, un avis de réparation prévient quand l’intégration Shelly propose 2.8.6.
 
 </details>
 
