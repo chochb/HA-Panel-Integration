@@ -18,7 +18,7 @@ A relay used by the thermostat remains locked. The Bluetooth proxy forwards pack
 
 Camera (motion): the front camera detects motion on the display itself, without storing or sending images. HA only gets motion yes/no; it wakes like proximity.
 
-Which rows appear depends on the device: Shelly displays have relays, input and sensors; NSPanel Pro Gen1 only light and proximity, Gen2 also 2 relays; tablets light, proximity and camera.
+Which rows appear depends on the device: Shelly displays have relays, input and sensors (the X1 without proximity); NSPanel Pro Gen1 only light and proximity, Gen2 also 2 relays; tablets light, proximity and camera.
 
 **Temperature correction** (under Sensors, from integration 3.1.1b6 and app 3.3.2b7): the display warms itself (electronics, backlight), so the built-in sensor often reads too warm, on the X2 by about 3 to 4 °C. Enter the difference to a reference thermometer, e.g. −3.5 °C (−10 to +10 °C, steps of 0.1). The display applies it itself: the temperature sensor in HA, the display and a thermostat using the display sensor all see the same value, also without HA. Available as an entity in the device via the eye icon.
 

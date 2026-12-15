@@ -18,7 +18,7 @@ Een relais dat door de thermostaat wordt gebruikt, blijft vergrendeld. De Blueto
 
 Camera (beweging): de frontcamera herkent beweging op het display zelf, zonder beelden op te slaan of te versturen. HA krijgt alleen beweging ja/nee; ze wekt zoals nadering.
 
-Welke regels verschijnen, hangt af van het apparaat: Shelly-displays hebben relais, ingang en sensoren; NSPanel Pro Gen1 alleen licht en nadering, Gen2 daarnaast 2 relais; tablets licht, nadering en camera.
+Welke regels verschijnen, hangt af van het apparaat: Shelly-displays hebben relais, ingang en sensoren (de X1 zonder nadering); NSPanel Pro Gen1 alleen licht en nadering, Gen2 daarnaast 2 relais; tablets licht, nadering en camera.
 
 **Temperatuurcorrectie** (onder Sensoren, vanaf integratie 3.1.1b6 en app 3.3.2b7): het display warmt zichzelf op (elektronica, achtergrondverlichting), daardoor meet de ingebouwde sensor vaak te warm, bij de X2 zo'n 3 tot 4 °C. Vul het verschil met een referentiethermometer in, bijv. −3,5 °C (−10 tot +10 °C, stappen van 0,1). Het display past het zelf toe: de temperatuursensor in HA, het display en een thermostaat met de displaysensor zien dezelfde waarde, ook zonder HA. Als entiteit in het apparaat via het oog-symbool.
 

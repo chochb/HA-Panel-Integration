@@ -3,74 +3,31 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
-## 3.1.1b8
+## 3.1.1
 
-Beta. Pairs with app 3.3.2b8 (any app works).
+Stable release of 3.1.1b1–3.1.1b8. Pairs with app 3.3.2.
 
-### New
+### New features
 
-- **Shelly firmware and adb** (HA-Panel-Integration#49): from Shelly firmware 2.8.6 the adb unlock under *About device* no longer works; up to 2.8.5 it does.
-  - Setup wizard, step *adb*: reads the firmware of the display over the Shelly API (no adb needed). Up to 2.8.5 it warns not to update past 2.8.5 before adb is on; from 2.8.6 it points to the way back in the wiki.
-  - Repair notice (warning only) for Wall Displays without HA Panel when the Shelly integration offers a firmware update past 2.8.5.
-  - Wiki › Installation: new section *Firmware 2.8.6 and adb*.
-
-## 3.1.1b7
-
-Beta. Pairs with app 3.3.2b8 (any app works).
-
-### Docs
-
-- Installation › adb on a Shelly Wall Display (HA-Panel-Integration#49): the tap sequence `H F H H F F F F` applies to all models on firmware 2.8.4 and 2.8.5; on firmware 2.8.6 it no longer opens the developer options. New note on the way back (`Shelly.UninstallAllUpdates` returns to the factory firmware, factory reset, Wi-Fi kept), source ShellyElevate #125. All languages, also in the panel's built-in wiki.
-
-## 3.1.1b6
-
-Beta. Pairs with app 3.3.2b7.
-
-### New
-
-- Settings page › Hardware › Sensors › **Temperature correction** (HA-Panel#53): a static offset for the display's built-in temperature sensor, −10 to +10 °C in 0.1 °C steps (the X2 typically reads 3 to 4 °C too warm from its own heat). The display applies it itself, so the temperature sensor in HA, the display and a thermostat using the display sensor all see the same corrected value, also without HA. Stored with the screen settings and sent on every connect; can be shown as a number entity in the device via the eye icon. Needs app 3.3.2b7; older apps ignore it.
+- **Settings on the display** (System): decides when the settings can be opened on the display itself: *Always* (default), *Only without connection*, *Only without connection, with PIN* or *Never*. Enforced and stored on the display, sent again on every connect; managing the display from the HA Panel page always stays possible. The PIN (4–8 digits) is stored only as a salted SHA-256 hash and left out of diagnostics. Needs app 3.3.2 ([HA-Panel#56](https://github.com/chochb/HA-Panel/issues/56)).
+- **Temperature correction** (Hardware › Sensors): static offset for the built-in temperature sensor, −10 to +10 °C in 0.1 °C steps (the X2 typically reads 3 to 4 °C too warm). Applied on the display, so the sensor in HA, the display and the thermostat see the same value; available as a number entity via the eye icon. Needs app 3.3.2 ([HA-Panel#53](https://github.com/chochb/HA-Panel/issues/53)).
+- **Shelly firmware and adb** ([#49](https://github.com/chochb/HA-Panel-Integration/issues/49)): from firmware 2.8.6 the adb unlock under *About device* no longer works. The setup step *adb* reads the firmware over the Shelly API and warns before updating past 2.8.5; a repair notice warns when the Shelly integration offers such an update for a Wall Display without HA Panel.
+- **Ignore notices** (Overview › Notices): each notice has an *Ignore* button, stored per display; *Show again* brings them back ([HA-Panel#57](https://github.com/chochb/HA-Panel/issues/57)).
 
 ### Improvements
 
-- Thermostat › **Temperature correction**: range widened to −10 to +10 °C (was ±5). It still applies only within the thermostat; both corrections add up.
+- **Display tabs**: on desktop and tablet the displays are tabs in the header again; tabs that do not fit move into *More* from the right. Reorder by dragging a tab or with *Change order …* (arrows). Phones keep the drop-down.
+- Thermostat › **Temperature correction**: range widened to −10 to +10 °C (was ±5); it adds to the sensor correction.
+- The number next to **Overview** explains itself on hover ([#48](https://github.com/chochb/HA-Panel-Integration/issues/48)).
+- Wiki: dates and times follow the HA profile (Cards), Installation › adb on firmware 2.8.4/2.8.5 (`H F H H F F F F`) and the way back from 2.8.6, Notifications › `popup` with `timeout`, Cards: Bubble horizontal-buttons-stack and clock-weather v2 options, M3 Pet card and M3 2.18 options. All languages, also in the built-in wiki.
 
-## 3.1.1b5
+### Optimisations
 
-Beta. Pairs with app 3.3.2b6.
-
-### New
-
-- Settings page › System › **Settings on the display** (HA-Panel#56): decides when the settings can be opened on the display itself: *Always* (default), *Only without connection*, *Only without connection, with PIN* or *Never*. It covers every way in (swipe from the first view, title bar, gestures and buttons, the Android settings opened from there). The option is enforced on the display, stored there and sent again on every connect; managing the display from this page always stays possible. The PIN (4 to 8 digits) is stored as a salted SHA-256 hash only, it is left out of diagnostics, and deleting it turns *with PIN* into *Only without connection*. Needs app 3.3.2b6; older apps ignore the option.
-
-## 3.1.1b3
-
-Beta. Pairs with app 3.3.2b2.
-
-### Improvements
-
-- Settings page › Overview › **Notices**: each notice has an **Ignore** button. An ignored notice no longer counts towards the number next to Overview; the setting itself stays as it is. Stored per display (survives restarts); **Show again** in the same card brings ignored notices back (HA-Panel#57).
+- Weekly schedule: the ✕ that deletes a time block sits at the end of its row instead of a full-width button.
 
 ### Bug fixes
 
-- A switched-off screensaver no longer shows up as a notice (“The screensaver is off” for Live badges › In the screensaver). The row stays locked with its reason, but turning the screensaver off is a choice, not a conflict (#48, HA-Panel#57).
-
-## 3.1.1b2
-
-Beta. Pairs with app 3.3.2b2.
-
-### Bug fixes
-
-- Settings page: the number next to **Overview** in the section list now explains itself on hover (number of notices: settings that do not take effect right now, listed under Overview › Notices) (#48).
-- Wiki › Notifications: `popup` with `timeout` – the card pop-up closes together with the notification (app 3.3.2b2, #47).
-
-## 3.1.1b1
-
-Beta. Pairs with app 3.3.2b1.
-
-### Bug fixes
-
-- Settings page › Thermostat › weekly schedule: the ✕ that deletes a time block now sits at the end of the block's row instead of a full-width button on its own line.
-- Wiki › Cards: Bubble Card horizontal-buttons-stack (`width_desktop`, `rise_animation`, `hide_gradient`) and the clock-weather-card v2 options (`forecast_rows`, `hourly_forecast`, `hide_forecast_section`) are listed as supported (app 3.3.2b1).
+- A switched-off screensaver no longer counts as a notice ("The screensaver is off") ([#48](https://github.com/chochb/HA-Panel-Integration/issues/48), [HA-Panel#57](https://github.com/chochb/HA-Panel/issues/57)).
 
 ## 3.1.0
 

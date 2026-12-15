@@ -18,7 +18,7 @@ Ein Relais, das das Thermostat schaltet, bleibt gesperrt. Bluetooth-Proxy: das D
 
 Kamera (Bewegung): die Frontkamera erkennt Bewegung auf dem Display selbst, ohne Bilder zu speichern oder zu senden. HA bekommt nur Bewegung ja/nein, sie weckt wie die Annäherung.
 
-Welche Zeilen erscheinen, hängt vom Gerät ab: Shelly-Displays haben Relais, Eingang und Sensoren; NSPanel Pro Gen1 nur Licht und Näherung, Gen2 zusätzlich 2 Relais; Tablets Licht, Näherung und Kamera.
+Welche Zeilen erscheinen, hängt vom Gerät ab: Shelly-Displays haben Relais, Eingang und Sensoren (das X1 ohne Näherung); NSPanel Pro Gen1 nur Licht und Näherung, Gen2 zusätzlich 2 Relais; Tablets Licht, Näherung und Kamera.
 
 **Temperaturkorrektur** (unter Sensoren, ab Integration 3.1.1b6 und App 3.3.2b7): Das Display erwärmt sich selbst (Elektronik, Hintergrundbeleuchtung), der eingebaute Sensor misst deshalb oft zu warm, beim X2 etwa 3 bis 4 °C. Trage den Unterschied zu einem Vergleichsthermometer ein, z. B. −3,5 °C (−10 bis +10 °C, Schritt 0,1). Das Display rechnet ihn selbst ein: der Temperatursensor in HA, die Anzeige am Display und ein Thermostat mit dem Display-Sensor sehen denselben Wert, auch ohne HA. Als Entität im Gerät über das Augen-Symbol.
 

@@ -18,7 +18,7 @@ Un relé usado por el termostato permanece bloqueado. El proxy Bluetooth reenví
 
 Cámara (movimiento): la cámara frontal detecta movimiento en la propia pantalla, sin guardar ni enviar imágenes. HA solo recibe movimiento sí/no; despierta como la proximidad.
 
-Las filas que aparecen dependen del dispositivo: las pantallas Shelly tienen relés, entrada y sensores; NSPanel Pro Gen1 solo luz y proximidad, Gen2 además 2 relés; las tabletas luz, proximidad y cámara.
+Las filas que aparecen dependen del dispositivo: las pantallas Shelly tienen relés, entrada y sensores (la X1 sin proximidad); NSPanel Pro Gen1 solo luz y proximidad, Gen2 además 2 relés; las tabletas luz, proximidad y cámara.
 
 **Corrección de temperatura** (en Sensores, desde la integración 3.1.1b6 y la app 3.3.2b7): la pantalla se calienta sola (electrónica, retroiluminación), por eso el sensor integrado suele medir demasiado caliente, en el X2 unos 3 a 4 °C. Introduce la diferencia con un termómetro de referencia, p. ej. −3,5 °C (−10 a +10 °C, pasos de 0,1). La pantalla la aplica ella misma: el sensor de temperatura en HA, la pantalla y un termostato con el sensor de la pantalla ven el mismo valor, también sin HA. Como entidad en el dispositivo mediante el icono del ojo.
 
