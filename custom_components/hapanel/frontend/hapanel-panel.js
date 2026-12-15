@@ -2433,20 +2433,39 @@ class HaPanelPanel extends HTMLElement {
     if (!a) return null;
     const pinSet = !!d.settings?.settings_pin?.value;
     const set = (key, value) => this._call({ type: "hapanel/config/setting", device_id: d.id, key, value });
-    const opts = [["always", this._t("Immer")], ["offline", this._t("Nur ohne Verbindung")], ["offline_pin", this._t("Nur ohne Verbindung, mit PIN")], ["never", this._t("Nie")]];
+    // ab 3.1.2b1 (Int#54): „Immer, mit PIN“; eine Regel „… mit PIN“ ohne gespeicherte PIN wird vorgemerkt, das PIN-Feld
+    // erscheint, und die Regel gilt, sobald die PIN gespeichert ist (vorher: nur Hinweis, kein PIN-Feld)
+    const PIN_MODES = ["always_pin", "offline_pin"];
+    this._pinWant ??= {};
+    if (pinSet || PIN_MODES.includes(a.value)) delete this._pinWant[d.id];
+    const want = this._pinWant[d.id];
+    const shown = want || a.value || "always";
+    const opts = [["always", this._t("Immer")], ["always_pin", this._t("Immer, mit PIN")], ["offline", this._t("Nur ohne Verbindung")],
+      ["offline_pin", this._t("Nur ohne Verbindung, mit PIN")], ["never", this._t("Nie")]];
     const rows = [this._row(this._t("Einstellungen am Display"), { help: this._t("Wann man am Display die Einstellungen öffnen kann: Wischen von der ersten Ansicht, Zahnrad in der Titelleiste, Gesten und Tasten mit „Einstellungen“ und damit auch die Android-Einstellungen. „Ohne Verbindung“ heißt: das Display erreicht Home Assistant nicht. Ein offenes Einstellungsfenster schließt sich, sobald es nicht mehr erlaubt ist. Die Verwaltung hier bleibt immer möglich. Braucht App 3.3.2b6.") },
-      this._select(a.value || "always", opts, (v) => {
-        if (v === "offline_pin" && !pinSet) { this._toast(this._t("Zuerst eine PIN festlegen"), true); this._render(); return; }
+      this._select(shown, opts, (v) => {
+        if (PIN_MODES.includes(v) && !pinSet) {
+          this._pinWant[d.id] = v;
+          this._toast(this._t("PIN eingeben und speichern – dann gilt die Regel"));
+          this._render();
+          return;
+        }
+        delete this._pinWant[d.id];
+        if (v === a.value) { this._render(); return; }
         set("settings_access", v);
       }))];
-    if (a.value === "offline_pin" || a.value === "offline" || pinSet) {
+    if (PIN_MODES.includes(shown) || pinSet) {
       const input = this._el("input", { type: "password", inputmode: "numeric", maxlength: "8", autocomplete: "off",
         placeholder: pinSet ? this._t("gespeichert – neu eingeben zum Ändern") : this._t("4 bis 8 Ziffern") });
       const btn = this._el("button", { class: "t", onclick: async () => {
         const pin = input.value.trim();
         if (pin && !/^[0-9]{4,8}$/.test(pin)) { this._toast(this._t("Die PIN braucht 4 bis 8 Ziffern"), true); return; }
         btn.disabled = true;
-        if (await set("settings_pin", pin)) this._toast(pin ? this._t("PIN gespeichert") : this._t("PIN entfernt"));
+        const pending = this._pinWant[d.id];
+        if (await set("settings_pin", pin)) {
+          if (pin && pending) { delete this._pinWant[d.id]; await set("settings_access", pending); }
+          this._toast(pin ? this._t("PIN gespeichert") : this._t("PIN entfernt"));
+        }
         btn.disabled = false;
       } });
       const mode = () => {
@@ -2457,7 +2476,7 @@ class HaPanelPanel extends HTMLElement {
       };
       input.addEventListener("input", mode);
       mode();
-      const sub = this._row(this._t("PIN"), { help: this._t("Für „Nur ohne Verbindung, mit PIN“: ohne Verbindung fragt das Display nach dieser PIN, bevor es die Einstellungen zeigt. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; die Regel wird dann „Nur ohne Verbindung“.") },
+      const sub = this._row(this._t("PIN"), { help: this._t("Für die Regeln „… mit PIN“: Das Display fragt nach dieser PIN, bevor es die Einstellungen zeigt, bei „Nur ohne Verbindung, mit PIN“ nur ohne Verbindung. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; aus „… mit PIN“ wird dann dieselbe Regel ohne PIN. „Immer, mit PIN“ braucht App 3.3.3b2.") },
         this._el("div", { class: "pxk" }, input, btn));
       sub.classList.add("sub");
       rows.push(sub);

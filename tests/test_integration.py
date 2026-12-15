@@ -469,6 +469,20 @@ async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
     await answer({"settings_access": "offline", "settings_pin_hash": ""})
     res = await sa.receive_json()
     assert res["success"] and res["result"]["settings"]["settings_pin"]["value"] is False
+    # ab 3.1.2b1 (Int#54): „Immer, mit PIN“ – erst mit PIN, PIN entfernen → „Immer“
+    await sa.send_json({"id": 6, "type": "hapanel/config/setting", "device_id": "az", "key": "settings_access", "value": "always_pin"})
+    assert not (await sa.receive_json())["success"]
+    await sa.send_json({"id": 7, "type": "hapanel/config/setting", "device_id": "az", "key": "settings_pin", "value": "0815"})
+    await answer({})
+    assert (await sa.receive_json())["success"]
+    await sa.send_json({"id": 8, "type": "hapanel/config/setting", "device_id": "az", "key": "settings_access", "value": "always_pin"})
+    await answer({"settings_access": "always_pin"})
+    res = await sa.receive_json()
+    assert res["success"] and res["result"]["settings"]["settings_access"]["options"][1] == "always_pin"
+    await sa.send_json({"id": 9, "type": "hapanel/config/setting", "device_id": "az", "key": "settings_pin", "value": ""})
+    await answer({"settings_access": "always", "settings_pin_hash": ""})
+    res = await sa.receive_json()
+    assert res["success"] and res["result"]["settings"]["settings_access"]["value"] == "always"
     # Schoner einschalten → Schalter „Bildschirmschoner“ entsteht
     await admin.send_json({"id": 3, "type": "hapanel/config/saver", "device_id": "az", "changes": {"enabled": True}})
     assert (await admin.receive_json())["success"]

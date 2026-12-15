@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.2b1
+
+Pairs with app 3.3.3b2.
+
+- **Settings on the display**: new option *Always, with PIN* – the display asks for the PIN before it opens the settings, connected or not. Needs app 3.3.3b2 ([#54](https://github.com/chochb/HA-Panel-Integration/issues/54)).
+- Fix: choosing *Only without connection, with PIN* (or *Always, with PIN*) before a PIN existed only showed “Set a PIN first” and no PIN field. Now the PIN field appears and the option applies once the PIN is saved. Without a PIN-based option and without a PIN, the PIN field is hidden ([#54](https://github.com/chochb/HA-Panel-Integration/issues/54)).
+- Deleting the PIN turns *Always, with PIN* into *Always* (and, as before, *Only without connection, with PIN* into *Only without connection*).
+
 ## 3.1.1
 
 Stable release of 3.1.1b1–3.1.1b8. Pairs with app 3.3.2.

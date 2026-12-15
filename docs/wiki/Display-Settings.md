@@ -69,13 +69,14 @@ The emergency restart (tap 5×, then swipe down) is preset and restarts the app 
 | Option | Connected to HA | Without connection |
 |---|---|---|
 | Always (default) | open | open |
+| Always, with PIN | after the PIN | after the PIN |
 | Only without connection | locked | open |
 | Only without connection, with PIN | locked | after the PIN |
 | Never | locked | locked |
 
 It applies to every way in: the swipe from the first view, the cog in the title bar, gestures and buttons with *Settings*, and with them the Android settings. Swiping between views keeps working. The option is stored on the display, so it also holds after a restart or power cut without Home Assistant. An open settings page closes, and the Android settings are left, as soon as the option no longer allows them, for example when the connection comes back. Managing the display from the HA Panel page always stays possible.
 
-The PIN (4 to 8 digits) is set in the same card. The display only stores a salted hash. Deleting the PIN turns *with PIN* into *Only without connection*.
+The PIN (4 to 8 digits) is set in the same card. The display only stores a salted hash. If you pick a *with PIN* option before a PIN exists, the PIN field appears and the option applies once the PIN is saved. Deleting the PIN turns *Always, with PIN* into *Always* and *Only without connection, with PIN* into *Only without connection*. *Always, with PIN* needs integration 3.1.2b1 and app 3.3.3b2.
 
 ## Restart display
 

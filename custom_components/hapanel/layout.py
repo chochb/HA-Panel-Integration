@@ -43,7 +43,9 @@ DEFAULT_ON = ("screen", "saver")
 EXTRA = ("home_view", "prebuild_pages", "settings_access", "settings_pin")
 # ab 3.1.1b5 (HA-Panel#56): Zugriff auf die lokalen Einstellungen des Displays (App ab 3.3.2b6). Gespeichert in den
 # Bildschirmeinstellungen (gehen bei jedem Verbinden mit); die PIN nur als Hash mit Salz (SHA-256), nie im Klartext.
-SETTINGS_ACCESS = ("always", "offline", "offline_pin", "never")
+# ab 3.1.2b1 (Int#54): „Immer, mit PIN“ (always_pin)
+SETTINGS_ACCESS = ("always", "always_pin", "offline", "offline_pin", "never")
+PIN_MODES = {"always_pin": "always", "offline_pin": "offline"}
 PIN_MIN, PIN_MAX = 4, 8
 PREBUILD_MAX = 16
 BOTH = ("app_update", "theme", "header", "zoom")
@@ -192,18 +194,18 @@ async def async_set(hass: HomeAssistant, hub: Any, dev_id: str, key: str, value:
         if mode not in SETTINGS_ACCESS:
             raise ValueError(f"unknown policy {mode}")
         stored = (hub.devices.get(dev_id) or {}).get("screen") or {}
-        if mode == "offline_pin" and not stored.get("settings_pin_hash"):
+        if mode in PIN_MODES and not stored.get("settings_pin_hash"):
             raise ValueError("Set a PIN first")
         await hub.async_set_screen(dev_id, {"settings_access": mode})
         return
     if key == "settings_pin":
         pin = str(value or "").strip()
         if not pin:
-            # PIN entfernen: „nur offline, mit PIN“ wird zu „nur offline“ (ohne PIN gäbe es sonst keinen Schutz mehr)
+            # PIN entfernen: „… mit PIN“ wird zur Regel ohne PIN („Immer“ bzw. „Nur ohne Verbindung“)
             stored = (hub.devices.get(dev_id) or {}).get("screen") or {}
             changes: dict[str, Any] = {"settings_pin_hash": "", "settings_pin_salt": ""}
-            if stored.get("settings_access") == "offline_pin":
-                changes["settings_access"] = "offline"
+            if stored.get("settings_access") in PIN_MODES:
+                changes["settings_access"] = PIN_MODES[stored["settings_access"]]
             await hub.async_set_screen(dev_id, changes)
             return
         if not pin.isdigit() or not PIN_MIN <= len(pin) <= PIN_MAX:
