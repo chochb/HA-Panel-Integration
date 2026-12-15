@@ -34,7 +34,7 @@ HA Panel wyświetla pulpity Home Assistant **natywnie** na dowolnym urządzeniu 
 <details>
 <summary>Obsługiwane urządzenia</summary>
 
-- **Shelly Wall Display** X2, X2i, XL (w codziennym użyciu), X1i (raport użytkownika), X1 (pierwszy raport)
+- **Shelly Wall Display** X2, X2i, XL (w codziennym użyciu), X1i, X1 (raporty użytkowników; X1 nie ma czujnika zbliżenia)
 - **Sonoff NSPanel Pro** 86/120 Gen1 i 86 Gen2 (zob. [NSPanel Pro](NSPanel-Pro.md))
 - **Tablety z Androidem** od Androida 7.0 (np. Teclast T65) i inne panele ścienne z Androidem
   ([daj nam znać](https://github.com/chochb/HA-Panel-Integration/issues/new))

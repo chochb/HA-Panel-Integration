@@ -34,7 +34,7 @@ HA Panel affiche vos tableaux de bord Home Assistant **en natif** sur n'importe 
 <details>
 <summary>Appareils pris en charge</summary>
 
-- **Shelly Wall Display** X2, X2i, XL (en usage quotidien), X1i (retour utilisateur), X1 (premier retour)
+- **Shelly Wall Display** X2, X2i, XL (en usage quotidien), X1i, X1 (retours d'utilisateurs ; le X1 n'a pas de capteur de proximité)
 - **Sonoff NSPanel Pro** 86/120 Gen1 et 86 Gen2 (voir [NSPanel Pro](NSPanel-Pro.md))
 - **Tablettes Android** à partir d’Android 7.0 (p. ex. Teclast T65) et autres panneaux muraux Android
   ([signalez-le](https://github.com/chochb/HA-Panel-Integration/issues/new))
