@@ -15,6 +15,8 @@ HA Panel tekent **196 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 > **Card Style Studio** (visuele editor voor card_mod): achtergrond, verloop, rand, hoeken, icoonkleur en -grootte, accentkleur, drempelkleuren en kopstijl worden vanaf app 3.2.1b5 native getoond. Nog niet: filters (grijstinten, helderheid, vervaging) en tekstkleur/lettertype.
 >
 > **UIX** (opvolger van card-mod): `uix:` werkt als `card_mod:` (`uix:` wint als beide zijn ingesteld), themastijlen `uix-card`, `uix-badge` en `uix-root` als hun `card-mod-*`-tegenhangers – vanaf app 3.3.1 / integratie 3.1.0.
+>
+> **Datum en tijd** volgen je Home Assistant-profiel zoals de browser (vanaf app 3.3.2b9): taal, tijdnotatie (12/24 u), datumnotatie (volgorde of eigen), eerste weekdag en tijdzone (server of lokaal). Relatieve tijden ("3 minuten geleden", "gisteren") gebruiken dezelfde drempels als HA; tijdstempels worden in elke HA-schrijfwijze gelezen (spatie of `T`, met of zonder zone, alleen datum). HACS- en M3-kaarten houden het uiterlijk van hun originele kaart.
 
 ## Typische situaties
 

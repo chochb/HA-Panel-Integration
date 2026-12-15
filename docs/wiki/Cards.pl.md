@@ -15,6 +15,8 @@ HA Panel rysuje natywnie **196 typów kart**: karty Home Assistant, popularne ka
 > **Card Style Studio** (wizualny edytor card_mod): tło, gradient, obramowanie, narożniki, kolor i rozmiar ikony, kolor akcentu, kolory progowe i styl nagłówka są wyświetlane natywnie od aplikacji 3.2.1b5. Jeszcze nie: filtry (skala szarości, jasność, rozmycie) oraz kolor/krój czcionki.
 >
 > **UIX** (następca card-mod): `uix:` działa jak `card_mod:` (`uix:` ma pierwszeństwo, gdy ustawione są oba), style motywu `uix-card`, `uix-badge` i `uix-root` jak ich odpowiedniki `card-mod-*` – od aplikacji 3.3.1 / integracji 3.1.0.
+>
+> **Daty i godziny** są zgodne z profilem Home Assistant jak w przeglądarce (od aplikacji 3.3.2b9): język, format godziny (12/24 h), format daty (kolejność lub własny), pierwszy dzień tygodnia i strefa czasowa (serwer lub lokalna). Czasy względne („3 minuty temu”, „wczoraj”) używają tych samych progów co HA; znaczniki czasu są odczytywane w każdym wariancie HA (spacja lub `T`, ze strefą lub bez, sama data). Karty HACS i M3 zachowują wygląd oryginalnej karty.
 
 ## Typowe sytuacje
 

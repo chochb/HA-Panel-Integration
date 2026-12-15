@@ -15,6 +15,8 @@ HA Panel draws **196 card types** natively: Home Assistant cards, popular HACS c
 > **Card Style Studio** (visual editor for card_mod): its background, gradient, border, corners, icon colour and size, accent colour, threshold colours and heading style show natively from app 3.2.1b5. Not yet: visual filters (grayscale, brightness, blur) and font colour/family.
 >
 > **UIX** (successor of card-mod): `uix:` works like `card_mod:` (`uix:` wins if both are set), theme styles `uix-card`, `uix-badge` and `uix-root` like their `card-mod-*` counterparts – from app 3.3.1 / integration 3.1.0.
+>
+> **Dates and times** follow your Home Assistant profile like the browser (from app 3.3.2b9): language, time format (12/24 h), date format (order or custom), first weekday and time zone (server or local). Relative times ("3 minutes ago", "yesterday") use the same thresholds as HA; timestamps are read in every HA variant (with space or `T`, with or without zone, date only). HACS and M3 cards keep the look of their original card.
 
 ## Typical situations
 
