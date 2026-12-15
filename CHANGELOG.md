@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.1b7
+
+Beta. Pairs with app 3.3.2b8 (any app works).
+
+### Docs
+
+- Installation › adb on a Shelly Wall Display (HA-Panel-Integration#49): the tap sequence `H F H H F F F F` applies to all models on firmware 2.8.4 and 2.8.5; on firmware 2.8.6 it no longer opens the developer options. New note on the way back (`Shelly.UninstallAllUpdates` returns to the factory firmware, factory reset, Wi-Fi kept), source ShellyElevate #125. All languages, also in the panel's built-in wiki.
+
 ## 3.1.1b6
 
 Beta. Pairs with app 3.3.2b7.

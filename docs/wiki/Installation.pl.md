@@ -40,11 +40,17 @@ Zainstaluj integrację raz; potem każdy wyświetlacz konfiguruje się kreatorem
 <summary>adb na Shelly Wall Display</summary>
 
 1. Wyświetlacz: Ustawienia › Ogólne › O urządzeniu. Stukaj wiersze **Firmware (F)** i **Hardware (H)**:
-   - X2/X2i z firmware 2.8.4 lub nowszym: `H F H H F F F F`
-   - starszy firmware i inne modele: `F H F F H F H H`
+   - firmware 2.8.4 i 2.8.5, wszystkie modele: `H F H H F F F F`
+   - firmware do 2.8.3: `F H F F H F H H`
 2. Otwierają się opcje programisty Shelly. Stuknij **Otwórz ustawienia Androida** › Opcje programisty › **Debugowanie USB** wł.
 3. Od firmware 2.8.5: włącz **Enable ADB over WiFi**. Starszy firmware: podłącz komputer przez USB, uruchom
    `adb devices` (potwierdź na wyświetlaczu) i `adb tcpip 5555`, odłącz. Port 5555 zostaje otwarty po restarcie.
+
+**Firmware 2.8.6:** sekwencja stuknięć nie otwiera już opcji programisty ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Droga powrotu
+bez otwierania wyświetlacza: wyślij `curl -X POST http://<IP>/rpc/Shelly.UninstallAllUpdates` z komputera w tej samej sieci (z hasłem urządzenia dodaj
+`--digest -u admin:<hasło>`). Wyświetlacz wraca do fabrycznego firmware. **Zostaje przy tym przywrócony do ustawień
+fabrycznych**: Wi-Fi zostaje, ustawienia i sceny Shelly przepadają. Potem włącz adb jak wyżej i zainstaluj HA Panel. Zostań
+na tym firmware lub aktualizuj najwyżej do 2.8.5; nie wiadomo jeszcze, czy adb przetrwa aktualizację do 2.8.6.
 
 </details>
 

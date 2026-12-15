@@ -40,11 +40,18 @@ Installez l’intégration une fois ; chaque panneau est ensuite configuré par 
 <summary>adb sur un Shelly Wall Display</summary>
 
 1. Panneau : Paramètres › Général › À propos de l’appareil. Touchez les lignes **Firmware (F)** et **Hardware (H)** :
-   - X2/X2i avec firmware 2.8.4 ou plus récent : `H F H H F F F F`
-   - firmware plus ancien et autres modèles : `F H F F H F H H`
+   - firmware 2.8.4 et 2.8.5, tous les modèles : `H F H H F F F F`
+   - firmware jusqu’à 2.8.3 : `F H F F H F H H`
 2. Les options développeur Shelly s’ouvrent. Touchez **Ouvrir les paramètres Android** › Options pour les développeurs › **Débogage USB** activé.
 3. À partir du firmware 2.8.5 : activez **Enable ADB over WiFi**. Firmware plus ancien : branchez un ordinateur en USB,
    lancez `adb devices` (confirmez sur le panneau) et `adb tcpip 5555`, débranchez. Le port 5555 reste ouvert après redémarrage.
+
+**Firmware 2.8.6 :** la séquence de touches n’ouvre plus les options développeur ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Retour
+sans ouvrir le panneau : envoyez `curl -X POST http://<IP>/rpc/Shelly.UninstallAllUpdates` depuis un ordinateur du même réseau (avec un mot de passe d’appareil, ajoutez
+`--digest -u admin:<mot de passe>`). Le panneau revient au firmware d’origine. **Il est alors réinitialisé aux réglages
+d’usine** : le Wi-Fi reste, les réglages et scènes Shelly sont perdus. Activez ensuite adb comme ci-dessus et installez
+HA Panel. Restez sur ce firmware ou mettez à jour au plus vers 2.8.5 ; on ne sait pas encore si adb survit à une mise à jour
+vers 2.8.6.
 
 </details>
 

@@ -40,11 +40,18 @@ Die Integration einmal installieren; jedes Display richtest du danach mit einem 
 <summary>adb an einem Shelly Wall Display</summary>
 
 1. Display: Einstellungen › Allgemein › Über das Gerät. Auf die Zeilen **Firmware (F)** und **Hardware (H)** tippen:
-   - X2/X2i mit Firmware 2.8.4 oder neuer: `H F H H F F F F`
-   - ältere Firmware und andere Modelle: `F H F F H F H H`
+   - Firmware 2.8.4 und 2.8.5, alle Modelle: `H F H H F F F F`
+   - Firmware bis 2.8.3: `F H F F H F H H`
 2. Die Shelly-Entwickleroptionen öffnen sich. **Android-Einstellungen öffnen** › Entwickleroptionen › **USB-Debugging** an.
 3. Ab Firmware 2.8.5: **ADB über WLAN aktivieren** einschalten. Ältere Firmware: Computer per USB anschließen,
    `adb devices` (am Display bestätigen) und `adb tcpip 5555`, abstecken. Port 5555 bleibt nach Neustarts offen.
+
+**Firmware 2.8.6:** Die Tippfolge öffnet die Entwickleroptionen nicht mehr ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Rückweg ohne
+das Display zu öffnen: von einem Computer im selben Netz `curl -X POST http://<IP>/rpc/Shelly.UninstallAllUpdates` senden (mit Gerätepasswort zusätzlich
+`--digest -u admin:<Passwort>`). Das Display kehrt zur Auslieferungs-Firmware zurück. **Dabei wird es auf Werkseinstellungen
+zurückgesetzt**: WLAN bleibt, Shelly-Einstellungen und Szenen gehen verloren. Danach adb wie oben einschalten und HA Panel
+installieren. Auf dieser Firmware bleiben oder höchstens auf 2.8.5 aktualisieren; ob adb ein Update auf 2.8.6 übersteht, ist
+noch nicht bekannt.
 
 </details>
 

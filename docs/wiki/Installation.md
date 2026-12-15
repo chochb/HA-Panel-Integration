@@ -40,11 +40,17 @@ Install the integration once; every display is then set up by a wizard in Home A
 <summary>adb on a Shelly Wall Display</summary>
 
 1. Display: Settings › General › About device. Tap the rows **Firmware (F)** and **Hardware (H)**:
-   - X2/X2i with firmware 2.8.4 or newer: `H F H H F F F F`
-   - older firmware and other models: `F H F F H F H H`
+   - firmware 2.8.4 and 2.8.5, all models: `H F H H F F F F`
+   - firmware up to 2.8.3: `F H F F H F H H`
 2. The Shelly developer options open. Tap **Open Android settings** › Developer options › **USB debugging** on.
 3. From firmware 2.8.5: turn on **Enable ADB over WiFi**. Older firmware: connect a computer by USB, run
    `adb devices` (confirm on the display) and `adb tcpip 5555`, unplug. Port 5555 stays open after reboots.
+
+**Firmware 2.8.6:** the tap sequence no longer opens the developer options ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Way back
+without opening the display: send `curl -X POST http://<IP>/rpc/Shelly.UninstallAllUpdates` from a computer on the same network (with a device password add
+`--digest -u admin:<password>`). The display goes back to the firmware it shipped with. **This resets it to factory
+settings**: Wi-Fi stays, Shelly settings and scenes are lost. Then switch on adb as above and install HA Panel. Stay on
+that firmware or update only to 2.8.5 at most; whether adb survives an update to 2.8.6 is not known yet.
 
 </details>
 
