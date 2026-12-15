@@ -1078,5 +1078,19 @@
   "Wieder zeigen": "Znova zobraziť",
   "Weitere ({0})": "Ďalšie ({0})",
   "Weitere Displays": "Ďalšie displeje",
-  "Reihenfolge ändern …": "Zmeniť poradie …"
+  "Reihenfolge ändern …": "Zmeniť poradie …",
+  "Immer": "Vždy",
+  "Nur ohne Verbindung": "Len bez pripojenia",
+  "Nur ohne Verbindung, mit PIN": "Len bez pripojenia, s PIN",
+  "Nie": "Nikdy",
+  "Einstellungen am Display": "Nastavenia na displeji",
+  "Wann man am Display die Einstellungen öffnen kann: Wischen von der ersten Ansicht, Zahnrad in der Titelleiste, Gesten und Tasten mit „Einstellungen“ und damit auch die Android-Einstellungen. „Ohne Verbindung“ heißt: das Display erreicht Home Assistant nicht. Ein offenes Einstellungsfenster schließt sich, sobald es nicht mehr erlaubt ist. Die Verwaltung hier bleibt immer möglich. Braucht App 3.3.2b6.": "Kedy sa dajú na displeji otvoriť nastavenia: potiahnutie z prvého zobrazenia, ozubené koliesko v záhlaví, gestá a tlačidlá s akciou „Nastavenia“ a tým aj nastavenia Androidu. „Bez pripojenia“ znamená, že displej nedosiahne Home Assistant. Otvorené nastavenia sa zatvoria, hneď ako už nie sú povolené. Správa z tejto stránky zostáva vždy možná. Vyžaduje aplikáciu 3.3.2b6.",
+  "Zuerst eine PIN festlegen": "Najprv nastavte PIN",
+  "4 bis 8 Ziffern": "4 až 8 číslic",
+  "Die PIN braucht 4 bis 8 Ziffern": "PIN musí mať 4 až 8 číslic",
+  "PIN gespeichert": "PIN uložený",
+  "PIN entfernt": "PIN odstránený",
+  "PIN": "PIN",
+  "Für „Nur ohne Verbindung, mit PIN“: ohne Verbindung fragt das Display nach dieser PIN, bevor es die Einstellungen zeigt. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; die Regel wird dann „Nur ohne Verbindung“.": "Pre „Len bez pripojenia, s PIN“: bez pripojenia displej pred zobrazením nastavení požiada o tento PIN. Na displeji je uložený len hash. „Odstrániť“ vymaže PIN; pravidlo sa potom zmení na „Len bez pripojenia“.",
+  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Chráni lokálne nastavenia, napr. na kioskových alebo alarmových displejoch."
 }

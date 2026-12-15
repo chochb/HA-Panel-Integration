@@ -62,6 +62,21 @@ Il riavvio di emergenza (5 tocchi, poi scorrere verso il basso) è preimpostato 
 
 <!-- /help:gestures -->
 
+## Accesso alle impostazioni sul display
+
+*Pagina HA Panel › Sistema › Impostazioni sul display* stabilisce quando si possono aprire le impostazioni sul display stesso (dall’integrazione 3.1.1b5 e dall’app 3.3.2b6):
+
+| Opzione | Connesso a HA | Senza connessione |
+|---|---|---|
+| Sempre (predefinito) | aperte | aperte |
+| Solo senza connessione | bloccate | aperte |
+| Solo senza connessione, con PIN | bloccate | dopo il PIN |
+| Mai | bloccate | bloccate |
+
+Vale per ogni accesso: scorrimento dalla prima vista, ingranaggio nella barra del titolo, gesti e tasti con *Impostazioni* e quindi anche le impostazioni Android. Lo scorrimento tra le viste resta. L’opzione è salvata sul display e vale anche dopo un riavvio o un’interruzione di corrente senza Home Assistant. Le impostazioni aperte si chiudono, e si escono dalle impostazioni Android, appena l’opzione non le consente più, ad es. quando torna la connessione. La gestione dalla pagina HA Panel resta sempre possibile.
+
+Il PIN (da 4 a 8 cifre) si imposta nella stessa scheda. Sul display è salvato solo un hash con sale. Eliminando il PIN, *con PIN* diventa «Solo senza connessione».
+
 ## Riavvia display
 
 *Impostazioni › Sistema › Manutenzione e avanzate › Riavvia display* riavvia l'intero dispositivo (dall'app 3.2b6). È disponibile anche come azione *Riavvia display* per gesti e tasti.

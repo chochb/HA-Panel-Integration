@@ -2423,7 +2423,45 @@ class HaPanelPanel extends HTMLElement {
       ...this._labels.DIAGNOSE.slice(1).map(([k, l]) => this._valRow(l, this._txt(d, k))),
       this._r(d, "problems"), this._autoFindings(d), this._r(d, "reset_ignored")]);
     const [remote, danger] = this._system(d);
-    return [[upd, diag, this._selfcheckBox(d), this._traceBox(d)], [this._languageBox(), this._viewBox(d), remote, danger]];
+    return [[upd, diag, this._selfcheckBox(d), this._traceBox(d)], [this._languageBox(), this._viewBox(d), this._settingsAccessBox(d), remote, danger]];
+  }
+
+  // ab 3.1.1b5 (HA-Panel#56): Zugriff auf die lokalen Einstellungen am Display (App ab 3.3.2b6)
+  _settingsAccessBox(d) {
+    const a = d.settings?.settings_access;
+    if (!a) return null;
+    const pinSet = !!d.settings?.settings_pin?.value;
+    const set = (key, value) => this._call({ type: "hapanel/config/setting", device_id: d.id, key, value });
+    const opts = [["always", this._t("Immer")], ["offline", this._t("Nur ohne Verbindung")], ["offline_pin", this._t("Nur ohne Verbindung, mit PIN")], ["never", this._t("Nie")]];
+    const rows = [this._row(this._t("Einstellungen am Display"), { help: this._t("Wann man am Display die Einstellungen öffnen kann: Wischen von der ersten Ansicht, Zahnrad in der Titelleiste, Gesten und Tasten mit „Einstellungen“ und damit auch die Android-Einstellungen. „Ohne Verbindung“ heißt: das Display erreicht Home Assistant nicht. Ein offenes Einstellungsfenster schließt sich, sobald es nicht mehr erlaubt ist. Die Verwaltung hier bleibt immer möglich. Braucht App 3.3.2b6.") },
+      this._select(a.value || "always", opts, (v) => {
+        if (v === "offline_pin" && !pinSet) { this._toast(this._t("Zuerst eine PIN festlegen"), true); this._render(); return; }
+        set("settings_access", v);
+      }))];
+    if (a.value === "offline_pin" || a.value === "offline" || pinSet) {
+      const input = this._el("input", { type: "password", inputmode: "numeric", maxlength: "8", autocomplete: "off",
+        placeholder: pinSet ? this._t("gespeichert – neu eingeben zum Ändern") : this._t("4 bis 8 Ziffern") });
+      const btn = this._el("button", { class: "t", onclick: async () => {
+        const pin = input.value.trim();
+        if (pin && !/^[0-9]{4,8}$/.test(pin)) { this._toast(this._t("Die PIN braucht 4 bis 8 Ziffern"), true); return; }
+        btn.disabled = true;
+        if (await set("settings_pin", pin)) this._toast(pin ? this._t("PIN gespeichert") : this._t("PIN entfernt"));
+        btn.disabled = false;
+      } });
+      const mode = () => {
+        const typed = !!input.value.trim();
+        btn.textContent = typed || !pinSet ? this._t("Speichern") : this._t("Löschen");
+        btn.classList.toggle("danger", !typed && pinSet);
+        btn.disabled = !typed && !pinSet;
+      };
+      input.addEventListener("input", mode);
+      mode();
+      const sub = this._row(this._t("PIN"), { help: this._t("Für „Nur ohne Verbindung, mit PIN“: ohne Verbindung fragt das Display nach dieser PIN, bevor es die Einstellungen zeigt. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; die Regel wird dann „Nur ohne Verbindung“.") },
+        this._el("div", { class: "pxk" }, input, btn));
+      sub.classList.add("sub");
+      rows.push(sub);
+    }
+    return this._box(this._t("Einstellungen am Display"), this._t("Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays."), rows);
   }
 
   // --- ab 3.1.0: Modi (modes.py) – Verwaltung, Abweichungen je Modus, Umschalten je Display ---

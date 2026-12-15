@@ -446,6 +446,29 @@ async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
     await admin.send_json({"id": 2, "type": "hapanel/config/setting", "device_id": "az", "key": "proximity_action", "value": "saver"})
     ev = await answer({"proximity_target": "saver", "proximity_action": "wake", "wake_proximity": True})
     assert (await admin.receive_json())["success"]
+    # ab 3.1.1b5 (HA-Panel#56): Zugriff auf die lokalen Einstellungen; PIN nur als Hash mit Salz, „mit PIN“ erst mit PIN
+    import hashlib  # noqa: PLC0415
+
+    sa = await hass_ws_client(hass)
+    await sa.send_json({"id": 1, "type": "hapanel/config/setting", "device_id": "az", "key": "settings_access", "value": "offline_pin"})
+    assert not (await sa.receive_json())["success"]
+    await sa.send_json({"id": 2, "type": "hapanel/config/setting", "device_id": "az", "key": "settings_pin", "value": "12a4"})
+    assert not (await sa.receive_json())["success"]
+    await sa.send_json({"id": 3, "type": "hapanel/config/setting", "device_id": "az", "key": "settings_pin", "value": "4711"})
+    ev = await answer({})
+    assert "4711" not in str(ev) and hashlib.sha256((ev["settings_pin_salt"] + "4711").encode()).hexdigest() == ev["settings_pin_hash"]
+    res = await sa.receive_json()
+    assert res["success"] and res["result"]["settings"]["settings_pin"]["value"] is True
+    assert res["result"]["settings"]["settings_access"]["value"] == "always"
+    await sa.send_json({"id": 4, "type": "hapanel/config/setting", "device_id": "az", "key": "settings_access", "value": "offline_pin"})
+    await answer({"settings_access": "offline_pin"})
+    res = await sa.receive_json()
+    assert res["success"] and res["result"]["settings"]["settings_access"]["value"] == "offline_pin"
+    # PIN entfernen → „nur ohne Verbindung“
+    await sa.send_json({"id": 5, "type": "hapanel/config/setting", "device_id": "az", "key": "settings_pin", "value": ""})
+    await answer({"settings_access": "offline", "settings_pin_hash": ""})
+    res = await sa.receive_json()
+    assert res["success"] and res["result"]["settings"]["settings_pin"]["value"] is False
     # Schoner einschalten → Schalter „Bildschirmschoner“ entsteht
     await admin.send_json({"id": 3, "type": "hapanel/config/saver", "device_id": "az", "changes": {"enabled": True}})
     assert (await admin.receive_json())["success"]

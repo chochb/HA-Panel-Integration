@@ -11,6 +11,7 @@ HA Panel usa un proprio utente Home Assistant con permessi limitati, una chiave 
 3. **Chiave:** ogni display approvato riceve una chiave casuale; Home Assistant ne conserva solo lo SHA-256.
 4. **adb:** spento nell’uso normale; aperto solo per installazioni, aggiornamenti e manutenzione remota.
 5. **Rete:** l’app parla solo con il tuo Home Assistant. Internet solo per le funzioni foto e meteo che attivi.
+6. **Impostazioni locali:** bloccabili sul display (solo senza connessione, con PIN o mai), vedi [Impostazioni del display](Display-Settings.it.md#accesso-alle-impostazioni-sul-display).
 
 > [!IMPORTANT]
 > Approva solo display che hai configurato tu. Un display che si collega con un ID noto ma senza la chiave giusta viene trattenuto e segnalato.

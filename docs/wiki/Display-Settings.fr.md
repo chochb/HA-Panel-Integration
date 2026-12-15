@@ -62,6 +62,21 @@ Le redémarrage d'urgence (5 touchers puis balayage vers le bas) est préréglé
 
 <!-- /help:gestures -->
 
+## Accès aux paramètres sur l’écran
+
+*Page HA Panel › Système › Paramètres sur l'écran* décide quand les paramètres peuvent être ouverts sur l’écran lui-même (à partir de l’intégration 3.1.1b5 et de l’app 3.3.2b6) :
+
+| Option | Connecté à HA | Sans connexion |
+|---|---|---|
+| Toujours (par défaut) | ouverts | ouverts |
+| Seulement sans connexion | verrouillés | ouverts |
+| Seulement sans connexion, avec code PIN | verrouillés | après le code |
+| Jamais | verrouillés | verrouillés |
+
+Cela vaut pour chaque accès : balayage depuis la première vue, roue dentée de la barre de titre, gestes et boutons avec *Paramètres* et donc aussi les paramètres Android. Le balayage entre les vues reste possible. L’option est stockée sur l’écran et s’applique aussi après un redémarrage ou une coupure de courant sans Home Assistant. Des paramètres ouverts se ferment, et les paramètres Android sont quittés, dès que l’option ne les autorise plus, par exemple au retour de la connexion. La gestion depuis la page HA Panel reste toujours possible.
+
+Le code PIN (4 à 8 chiffres) se définit dans la même carte. L’écran ne stocke qu’un hachage salé. Supprimer le code transforme *avec code PIN* en « Seulement sans connexion ».
+
 ## Redémarrer l’écran
 
 *Réglages › Système › Maintenance et options avancées › Redémarrer l’écran* redémarre tout l’appareil (à partir de l’app 3.2b6). Disponible aussi comme action *Redémarrer l’écran* pour les gestes et les boutons.

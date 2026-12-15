@@ -62,6 +62,21 @@ Awaryjny restart (5× dotknij, potem przesuń w dół) jest przypisany domyślni
 
 <!-- /help:gestures -->
 
+## Dostęp do ustawień na wyświetlaczu
+
+*Strona HA Panel › System › Ustawienia na wyświetlaczu* określa, kiedy można otworzyć ustawienia na samym wyświetlaczu (od integracji 3.1.1b5 i aplikacji 3.3.2b6):
+
+| Opcja | Połączony z HA | Bez połączenia |
+|---|---|---|
+| Zawsze (domyślnie) | otwarte | otwarte |
+| Tylko bez połączenia | zablokowane | otwarte |
+| Tylko bez połączenia, z PIN-em | zablokowane | po PIN-ie |
+| Nigdy | zablokowane | zablokowane |
+
+Dotyczy to każdej drogi: przesunięcia z pierwszego widoku, koła zębatego na pasku tytułu, gestów i przycisków z akcją *Ustawienia*, a przez nie także ustawień Androida. Przesuwanie między widokami działa dalej. Opcja jest zapisana na wyświetlaczu i działa też po restarcie lub zaniku zasilania bez Home Assistant. Otwarte ustawienia zamykają się, a ustawienia Androida są opuszczane, gdy opcja przestaje na nie pozwalać, np. gdy wraca połączenie. Zarządzanie ze strony HA Panel jest zawsze możliwe.
+
+PIN (od 4 do 8 cyfr) ustawiasz na tej samej karcie. Na wyświetlaczu zapisany jest tylko skrót z solą. Usunięcie PIN-u zmienia *z PIN-em* na „Tylko bez połączenia”.
+
 ## Uruchom ponownie wyświetlacz
 
 *Ustawienia › System › Konserwacja i zaawansowane › Uruchom ponownie wyświetlacz* uruchamia ponownie całe urządzenie (od aplikacji 3.2b6). Dostępne też jako akcja *Uruchom ponownie wyświetlacz* dla gestów i przycisków.

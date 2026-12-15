@@ -1078,5 +1078,19 @@
   "Wieder zeigen": "Show again",
   "Weitere ({0})": "More ({0})",
   "Weitere Displays": "More displays",
-  "Reihenfolge ändern …": "Change order …"
+  "Reihenfolge ändern …": "Change order …",
+  "Immer": "Always",
+  "Nur ohne Verbindung": "Only without connection",
+  "Nur ohne Verbindung, mit PIN": "Only without connection, with PIN",
+  "Nie": "Never",
+  "Einstellungen am Display": "Settings on the display",
+  "Wann man am Display die Einstellungen öffnen kann: Wischen von der ersten Ansicht, Zahnrad in der Titelleiste, Gesten und Tasten mit „Einstellungen“ und damit auch die Android-Einstellungen. „Ohne Verbindung“ heißt: das Display erreicht Home Assistant nicht. Ein offenes Einstellungsfenster schließt sich, sobald es nicht mehr erlaubt ist. Die Verwaltung hier bleibt immer möglich. Braucht App 3.3.2b6.": "When the settings can be opened on the display: swipe from the first view, cog in the title bar, gestures and buttons with “Settings”, and with them the Android settings. “Without connection” means the display cannot reach Home Assistant. An open settings page closes as soon as it is no longer allowed. Managing the display here always stays possible. Needs app 3.3.2b6.",
+  "Zuerst eine PIN festlegen": "Set a PIN first",
+  "4 bis 8 Ziffern": "4 to 8 digits",
+  "Die PIN braucht 4 bis 8 Ziffern": "The PIN needs 4 to 8 digits",
+  "PIN gespeichert": "PIN saved",
+  "PIN entfernt": "PIN removed",
+  "PIN": "PIN",
+  "Für „Nur ohne Verbindung, mit PIN“: ohne Verbindung fragt das Display nach dieser PIN, bevor es die Einstellungen zeigt. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; die Regel wird dann „Nur ohne Verbindung“.": "For “Only without connection, with PIN”: without a connection the display asks for this PIN before it shows the settings. Only a hash is stored on the display. “Delete” removes the PIN; the rule then becomes “Only without connection”.",
+  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Protects the local settings, e.g. for kiosk or alarm panel displays."
 }

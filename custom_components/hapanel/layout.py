@@ -39,7 +39,11 @@ PANEL_ONLY = (
 DEFAULT_ON = ("screen", "saver")
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
-EXTRA = ("home_view", "prebuild_pages")
+EXTRA = ("home_view", "prebuild_pages", "settings_access", "settings_pin")
+# ab 3.1.1b5 (HA-Panel#56): Zugriff auf die lokalen Einstellungen des Displays (App ab 3.3.2b6). Gespeichert in den
+# Bildschirmeinstellungen (gehen bei jedem Verbinden mit); die PIN nur als Hash mit Salz (SHA-256), nie im Klartext.
+SETTINGS_ACCESS = ("always", "offline", "offline_pin", "never")
+PIN_MIN, PIN_MAX = 4, 8
 PREBUILD_MAX = 16
 BOTH = ("app_update", "theme", "header", "zoom")
 DIAGNOSE = ("connected", "ram", "app_ram", "app_cpu", "loadavg")
@@ -159,12 +163,50 @@ def describe(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, dict[str, 
     pb = scr.get("prebuild_pages")
     out["prebuild_pages"] = {"domain": "count", "available": True, "value": "auto" if pb is None or pb == "" or int(pb) < 0 else str(int(pb)),
                              "options": ["auto"] + [str(i) for i in range(PREBUILD_MAX + 1)]}
+    # ab 3.1.1b5 (HA-Panel#56)
+    stored = (hub.devices.get(dev_id) or {}).get("screen") or {}
+    out["settings_access"] = {"domain": "select", "available": True, "value": stored.get("settings_access") or "always",
+                              "options": list(SETTINGS_ACCESS)}
+    out["settings_pin"] = {"domain": "pin", "available": True, "value": bool(stored.get("settings_pin_hash"))}
     return out
+
+
+def pin_hash(pin: str) -> tuple[str, str]:
+    """(Hash, Salz) einer PIN: SHA-256 aus Salz + PIN, wie die App sie prüft."""
+    import hashlib  # noqa: PLC0415
+    import secrets  # noqa: PLC0415
+
+    salt = secrets.token_hex(8)
+    return hashlib.sha256((salt + pin).encode()).hexdigest(), salt
 
 
 async def async_set(hass: HomeAssistant, hub: Any, dev_id: str, key: str, value: Any) -> None:
     if key == "home_view":
         await hub.async_set_screen(dev_id, {"home_view": str(value or "")})
+        return
+    if key == "settings_access":
+        mode = str(value or "always")
+        if mode not in SETTINGS_ACCESS:
+            raise ValueError(f"unknown policy {mode}")
+        stored = (hub.devices.get(dev_id) or {}).get("screen") or {}
+        if mode == "offline_pin" and not stored.get("settings_pin_hash"):
+            raise ValueError("Set a PIN first")
+        await hub.async_set_screen(dev_id, {"settings_access": mode})
+        return
+    if key == "settings_pin":
+        pin = str(value or "").strip()
+        if not pin:
+            # PIN entfernen: „nur offline, mit PIN“ wird zu „nur offline“ (ohne PIN gäbe es sonst keinen Schutz mehr)
+            stored = (hub.devices.get(dev_id) or {}).get("screen") or {}
+            changes: dict[str, Any] = {"settings_pin_hash": "", "settings_pin_salt": ""}
+            if stored.get("settings_access") == "offline_pin":
+                changes["settings_access"] = "offline"
+            await hub.async_set_screen(dev_id, changes)
+            return
+        if not pin.isdigit() or not PIN_MIN <= len(pin) <= PIN_MAX:
+            raise ValueError(f"PIN must be {PIN_MIN} to {PIN_MAX} digits")
+        h, salt = pin_hash(pin)
+        await hub.async_set_screen(dev_id, {"settings_pin_hash": h, "settings_pin_salt": salt})
         return
     if key == "prebuild_pages":
         n = -1 if value in (None, "", "auto") else max(-1, min(PREBUILD_MAX, int(float(value))))

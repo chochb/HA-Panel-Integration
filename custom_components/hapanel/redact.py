@@ -17,6 +17,7 @@ REDACTED = "**REDACTED**"
 KEYS = frozenset({
     "network", "mac", "ip", "host", "address", "ssid", "bssid", "token", "access_token", "refresh_token",
     "password", "user_id", "user_name", "device_id", "serial", "android_id", "login", "pixabay_key", "api_key",
+    "settings_pin_hash", "settings_pin_salt",  # ab 3.1.1b5 (HA-Panel#56)
 })
 
 _RULES: tuple[tuple[re.Pattern[str], str], ...] = (

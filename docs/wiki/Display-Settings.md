@@ -62,6 +62,21 @@ The emergency restart (tap 5×, then swipe down) is preset and restarts the app 
 
 <!-- /help:gestures -->
 
+## Local settings access
+
+*HA Panel page › System › Settings on the display* decides when the settings can be opened on the display itself (from integration 3.1.1b5 and app 3.3.2b6):
+
+| Option | Connected to HA | Without connection |
+|---|---|---|
+| Always (default) | open | open |
+| Only without connection | locked | open |
+| Only without connection, with PIN | locked | after the PIN |
+| Never | locked | locked |
+
+It applies to every way in: the swipe from the first view, the cog in the title bar, gestures and buttons with *Settings*, and with them the Android settings. Swiping between views keeps working. The option is stored on the display, so it also holds after a restart or power cut without Home Assistant. An open settings page closes, and the Android settings are left, as soon as the option no longer allows them, for example when the connection comes back. Managing the display from the HA Panel page always stays possible.
+
+The PIN (4 to 8 digits) is set in the same card. The display only stores a salted hash. Deleting the PIN turns *with PIN* into *Only without connection*.
+
 ## Restart display
 
 *Settings › System › Maintenance and advanced › Restart display* restarts the whole device (from app 3.2b6). It is also available as action *Restart display* for gestures and buttons.

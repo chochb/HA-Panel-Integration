@@ -11,6 +11,7 @@ HA Panel uses its own restricted Home Assistant user, a key per display, and adb
 3. **Key:** every approved display gets a random key; Home Assistant stores only its SHA-256.
 4. **adb:** off in normal operation; opened only for installs, updates and remote maintenance.
 5. **Network:** the app talks only to your Home Assistant. Internet only for photo and weather functions you enable.
+6. **Local settings:** optionally locked on the display (only without connection, with PIN, or never), see [Display settings](Display-Settings.md#local-settings-access).
 
 > [!IMPORTANT]
 > Approve only displays you set up yourself. A display signing in with a known ID but without the right key is held back and reported.

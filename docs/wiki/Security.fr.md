@@ -11,6 +11,7 @@ HA Panel utilise son propre utilisateur Home Assistant restreint, une clé par p
 3. **Clé :** chaque panneau approuvé reçoit une clé aléatoire ; Home Assistant n’en stocke que le SHA-256.
 4. **adb :** désactivé en fonctionnement normal ; ouvert seulement pour installations, mises à jour et maintenance à distance.
 5. **Réseau :** l’app ne parle qu’à votre Home Assistant. Internet seulement pour les fonctions photo et météo que vous activez.
+6. **Paramètres locaux :** verrouillables sur l’écran (seulement sans connexion, avec code PIN ou jamais), voir [Paramètres de l’écran](Display-Settings.fr.md#accès-aux-paramètres-sur-lécran).
 
 > [!IMPORTANT]
 > N’approuvez que les panneaux que vous avez installés vous-même. Un panneau qui se connecte avec un ID connu mais sans la bonne clé est retenu et signalé.

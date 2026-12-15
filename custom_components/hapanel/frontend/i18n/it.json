@@ -1078,5 +1078,19 @@
   "Wieder zeigen": "Mostra di nuovo",
   "Weitere ({0})": "Altri ({0})",
   "Weitere Displays": "Altri display",
-  "Reihenfolge ändern …": "Cambia ordine …"
+  "Reihenfolge ändern …": "Cambia ordine …",
+  "Immer": "Sempre",
+  "Nur ohne Verbindung": "Solo senza connessione",
+  "Nur ohne Verbindung, mit PIN": "Solo senza connessione, con PIN",
+  "Nie": "Mai",
+  "Einstellungen am Display": "Impostazioni sul display",
+  "Wann man am Display die Einstellungen öffnen kann: Wischen von der ersten Ansicht, Zahnrad in der Titelleiste, Gesten und Tasten mit „Einstellungen“ und damit auch die Android-Einstellungen. „Ohne Verbindung“ heißt: das Display erreicht Home Assistant nicht. Ein offenes Einstellungsfenster schließt sich, sobald es nicht mehr erlaubt ist. Die Verwaltung hier bleibt immer möglich. Braucht App 3.3.2b6.": "Quando si possono aprire le impostazioni sul display: scorrimento dalla prima vista, ingranaggio nella barra del titolo, gesti e tasti con «Impostazioni» e quindi anche le impostazioni Android. «Senza connessione» significa che il display non raggiunge Home Assistant. Le impostazioni aperte si chiudono appena non sono più consentite. La gestione da qui resta sempre possibile. Richiede l'app 3.3.2b6.",
+  "Zuerst eine PIN festlegen": "Imposta prima un PIN",
+  "4 bis 8 Ziffern": "Da 4 a 8 cifre",
+  "Die PIN braucht 4 bis 8 Ziffern": "Il PIN deve avere da 4 a 8 cifre",
+  "PIN gespeichert": "PIN salvato",
+  "PIN entfernt": "PIN rimosso",
+  "PIN": "PIN",
+  "Für „Nur ohne Verbindung, mit PIN“: ohne Verbindung fragt das Display nach dieser PIN, bevor es die Einstellungen zeigt. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; die Regel wird dann „Nur ohne Verbindung“.": "Per «Solo senza connessione, con PIN»: senza connessione il display chiede questo PIN prima di mostrare le impostazioni. Sul display è salvato solo un hash. «Elimina» rimuove il PIN; la regola diventa «Solo senza connessione».",
+  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Protegge le impostazioni locali, ad es. per display kiosk o di allarme."
 }

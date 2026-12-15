@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.1b5
+
+Beta. Pairs with app 3.3.2b6.
+
+### New
+
+- Settings page › System › **Settings on the display** (HA-Panel#56): decides when the settings can be opened on the display itself: *Always* (default), *Only without connection*, *Only without connection, with PIN* or *Never*. It covers every way in (swipe from the first view, title bar, gestures and buttons, the Android settings opened from there). The option is enforced on the display, stored there and sent again on every connect; managing the display from this page always stays possible. The PIN (4 to 8 digits) is stored as a salted SHA-256 hash only, it is left out of diagnostics, and deleting it turns *with PIN* into *Only without connection*. Needs app 3.3.2b6; older apps ignore the option.
+
 ## 3.1.1b3
 
 Beta. Pairs with app 3.3.2b2.

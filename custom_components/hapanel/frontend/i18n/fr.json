@@ -1078,5 +1078,19 @@
   "Wieder zeigen": "Afficher à nouveau",
   "Weitere ({0})": "Plus ({0})",
   "Weitere Displays": "Autres écrans",
-  "Reihenfolge ändern …": "Modifier l’ordre …"
+  "Reihenfolge ändern …": "Modifier l’ordre …",
+  "Immer": "Toujours",
+  "Nur ohne Verbindung": "Seulement sans connexion",
+  "Nur ohne Verbindung, mit PIN": "Seulement sans connexion, avec code PIN",
+  "Nie": "Jamais",
+  "Einstellungen am Display": "Paramètres sur l'écran",
+  "Wann man am Display die Einstellungen öffnen kann: Wischen von der ersten Ansicht, Zahnrad in der Titelleiste, Gesten und Tasten mit „Einstellungen“ und damit auch die Android-Einstellungen. „Ohne Verbindung“ heißt: das Display erreicht Home Assistant nicht. Ein offenes Einstellungsfenster schließt sich, sobald es nicht mehr erlaubt ist. Die Verwaltung hier bleibt immer möglich. Braucht App 3.3.2b6.": "Quand les paramètres peuvent être ouverts sur l'écran : balayage depuis la première vue, roue dentée dans la barre de titre, gestes et boutons avec « Paramètres », et donc aussi les paramètres Android. « Sans connexion » signifie que l'écran n'atteint pas Home Assistant. Des paramètres ouverts se ferment dès qu'ils ne sont plus autorisés. La gestion depuis cette page reste toujours possible. Nécessite l'app 3.3.2b6.",
+  "Zuerst eine PIN festlegen": "Définissez d'abord un code PIN",
+  "4 bis 8 Ziffern": "4 à 8 chiffres",
+  "Die PIN braucht 4 bis 8 Ziffern": "Le code PIN doit comporter 4 à 8 chiffres",
+  "PIN gespeichert": "Code PIN enregistré",
+  "PIN entfernt": "Code PIN supprimé",
+  "PIN": "Code PIN",
+  "Für „Nur ohne Verbindung, mit PIN“: ohne Verbindung fragt das Display nach dieser PIN, bevor es die Einstellungen zeigt. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; die Regel wird dann „Nur ohne Verbindung“.": "Pour « Seulement sans connexion, avec code PIN » : sans connexion, l'écran demande ce code avant d'afficher les paramètres. Seul un hachage est stocké sur l'écran. « Supprimer » retire le code ; la règle devient alors « Seulement sans connexion ».",
+  "Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays.": "Protège les paramètres locaux, p. ex. pour les écrans de kiosque ou d'alarme."
 }

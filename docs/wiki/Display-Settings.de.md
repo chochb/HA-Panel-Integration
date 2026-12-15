@@ -62,6 +62,21 @@ Der Notfall-Neustart (5× Tippen, dann nach unten wischen) ist vorbelegt und sta
 
 <!-- /help:gestures -->
 
+## Zugriff auf die Einstellungen am Display
+
+*HA-Panel-Seite › System › Einstellungen am Display* legt fest, wann man die Einstellungen am Display selbst öffnen kann (ab Integration 3.1.1b5 und App 3.3.2b6):
+
+| Option | Mit HA verbunden | Ohne Verbindung |
+|---|---|---|
+| Immer (Standard) | offen | offen |
+| Nur ohne Verbindung | gesperrt | offen |
+| Nur ohne Verbindung, mit PIN | gesperrt | nach der PIN |
+| Nie | gesperrt | gesperrt |
+
+Das gilt für jeden Weg hinein: Wischen von der ersten Ansicht, Zahnrad in der Titelleiste, Gesten und Tasten mit *Einstellungen* und damit auch die Android-Einstellungen. Wischen zwischen den Ansichten bleibt. Die Option liegt auf dem Display und gilt auch nach einem Neustart oder Stromausfall ohne Home Assistant. Eine offene Einstellungsseite schließt sich, und die Android-Einstellungen werden verlassen, sobald die Option sie nicht mehr erlaubt, etwa wenn die Verbindung zurückkommt. Die Verwaltung über die HA-Panel-Seite bleibt immer möglich.
+
+Die PIN (4 bis 8 Ziffern) legst du in derselben Karte fest. Auf dem Display liegt nur ein Hash mit Salz. Löschst du die PIN, wird aus *mit PIN* „Nur ohne Verbindung“.
+
 ## Display neu starten
 
 *Einstellungen › System › Wartung und Erweitert › Display neu starten* startet das ganze Gerät neu (ab App 3.2b6). Für Gesten und Tasten gibt es dazu die Aktion *Display neu starten*.

@@ -11,6 +11,7 @@ HA Panel używa własnego ograniczonego użytkownika Home Assistant, klucza na k
 3. **Klucz:** każdy zatwierdzony wyświetlacz dostaje losowy klucz; Home Assistant przechowuje tylko jego SHA-256.
 4. **adb:** wyłączone w normalnym użyciu; otwierane tylko do instalacji, aktualizacji i zdalnej konserwacji.
 5. **Sieć:** aplikacja rozmawia tylko z Twoim Home Assistant. Internet tylko dla włączonych funkcji zdjęć i pogody.
+6. **Ustawienia lokalne:** można je zablokować na wyświetlaczu (tylko bez połączenia, z PIN-em lub nigdy), zobacz [Ustawienia wyświetlacza](Display-Settings.pl.md#dostęp-do-ustawień-na-wyświetlaczu).
 
 > [!IMPORTANT]
 > Zatwierdzaj tylko wyświetlacze, które sam skonfigurowałeś. Wyświetlacz łączący się ze znanym ID, ale bez właściwego klucza, jest wstrzymywany i zgłaszany.

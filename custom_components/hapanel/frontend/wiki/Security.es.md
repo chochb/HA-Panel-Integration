@@ -11,6 +11,7 @@ HA Panel usa su propio usuario restringido de Home Assistant, una clave por pant
 3. **Clave:** cada pantalla aprobada recibe una clave aleatoria; Home Assistant solo guarda su SHA-256.
 4. **adb:** apagado en uso normal; abierto solo para instalaciones, actualizaciones y mantenimiento remoto.
 5. **Red:** la app solo habla con tu Home Assistant. Internet solo para las funciones de fotos y tiempo que actives.
+6. **Ajustes locales:** bloqueables en la pantalla (solo sin conexión, con PIN o nunca), ver [Ajustes de la pantalla](Display-Settings.es.md#acceso-a-los-ajustes-en-la-pantalla).
 
 > [!IMPORTANT]
 > Aprueba solo pantallas que hayas configurado tú. Una pantalla que se conecta con un ID conocido pero sin la clave correcta se retiene y se notifica.
