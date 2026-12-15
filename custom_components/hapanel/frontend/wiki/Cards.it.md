@@ -37,7 +37,7 @@ L’elenco viene direttamente dal codice dell’app, quindi è in inglese.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Generato dal codice dell’app; ultima versione stabile: **3.3.2**. Le card con *(beta)* sono per ora solo nel canale beta.
+Generato dal codice dell’app; ultima versione stabile: **3.3.3**. Le card con *(beta)* sono per ora solo nel canale beta.
 
 </details>
 

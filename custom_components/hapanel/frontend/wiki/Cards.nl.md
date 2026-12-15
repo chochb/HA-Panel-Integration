@@ -37,7 +37,7 @@ De lijst komt rechtstreeks uit de app-code en is daarom in het Engels.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.2**. Kaarten met *(beta)* zitten voorlopig alleen in het bètakanaal.
+Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.3**. Kaarten met *(beta)* zitten voorlopig alleen in het bètakanaal.
 
 </details>
 

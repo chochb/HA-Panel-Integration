@@ -35,7 +35,7 @@ HA Panel draws **201 card types** natively: Home Assistant cards, popular HACS c
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Generated from the app source; latest stable app version: **3.3.2**. Cards marked *(beta)* are only in the beta channel so far.
+Generated from the app source; latest stable app version: **3.3.3**. Cards marked *(beta)* are only in the beta channel so far.
 
 </details>
 

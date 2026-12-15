@@ -2433,7 +2433,7 @@ class HaPanelPanel extends HTMLElement {
     if (!a) return null;
     const pinSet = !!d.settings?.settings_pin?.value;
     const set = (key, value) => this._call({ type: "hapanel/config/setting", device_id: d.id, key, value });
-    // ab 3.1.2b1 (Int#54): „Immer, mit PIN“; eine Regel „… mit PIN“ ohne gespeicherte PIN wird vorgemerkt, das PIN-Feld
+    // ab 3.1.2 (Int#54): „Immer, mit PIN“; eine Regel „… mit PIN“ ohne gespeicherte PIN wird vorgemerkt, das PIN-Feld
     // erscheint, und die Regel gilt, sobald die PIN gespeichert ist (vorher: nur Hinweis, kein PIN-Feld)
     const PIN_MODES = ["always_pin", "offline_pin"];
     this._pinWant ??= {};
@@ -2476,7 +2476,7 @@ class HaPanelPanel extends HTMLElement {
       };
       input.addEventListener("input", mode);
       mode();
-      const sub = this._row(this._t("PIN"), { help: this._t("Für die Regeln „… mit PIN“: Das Display fragt nach dieser PIN, bevor es die Einstellungen zeigt, bei „Nur ohne Verbindung, mit PIN“ nur ohne Verbindung. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; aus „… mit PIN“ wird dann dieselbe Regel ohne PIN. „Immer, mit PIN“ braucht App 3.3.3b2.") },
+      const sub = this._row(this._t("PIN"), { help: this._t("Für die Regeln „… mit PIN“: Das Display fragt nach dieser PIN, bevor es die Einstellungen zeigt, bei „Nur ohne Verbindung, mit PIN“ nur ohne Verbindung. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; aus „… mit PIN“ wird dann dieselbe Regel ohne PIN. „Immer, mit PIN“ braucht App 3.3.3.") },
         this._el("div", { class: "pxk" }, input, btn));
       sub.classList.add("sub");
       rows.push(sub);

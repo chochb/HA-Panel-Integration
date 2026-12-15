@@ -76,7 +76,7 @@ El reinicio de emergencia (tocar 5 veces y deslizar hacia abajo) viene asignado 
 
 Se aplica a todas las vías de entrada: deslizar desde la primera vista, el engranaje de la barra de título, gestos y botones con *Ajustes* y, con ellos, los ajustes de Android. Deslizar entre vistas sigue funcionando. La opción se guarda en la pantalla, así que también vale tras un reinicio o un corte de luz sin Home Assistant. Unos ajustes abiertos se cierran, y se sale de los ajustes de Android, en cuanto la opción deja de permitirlos, por ejemplo cuando vuelve la conexión. La gestión desde la página de HA Panel siempre es posible.
 
-El PIN (de 4 a 8 cifras) se define en la misma tarjeta. La pantalla solo guarda un hash con sal. Si eliges una opción *con PIN* antes de que exista un PIN, aparece el campo del PIN y la opción se aplica en cuanto se guarda. Al eliminar el PIN, «Siempre, con PIN» pasa a «Siempre» y «Solo sin conexión, con PIN» a «Solo sin conexión». «Siempre, con PIN» necesita la integración 3.1.2b1 y la app 3.3.3b2.
+El PIN (de 4 a 8 cifras) se define en la misma tarjeta. La pantalla solo guarda un hash con sal. Si eliges una opción *con PIN* antes de que exista un PIN, aparece el campo del PIN y la opción se aplica en cuanto se guarda. Al eliminar el PIN, «Siempre, con PIN» pasa a «Siempre» y «Solo sin conexión, con PIN» a «Solo sin conexión». «Siempre, con PIN» necesita la integración 3.1.2 y la app 3.3.3.
 
 ## Reiniciar pantalla
 
