@@ -31,8 +31,6 @@ Si l'un de ces extras est **activé** dans la carte, le panneau affiche un probl
 | `ambient_light_enabled` | lumière d'ambiance selon la pochette |
 | `voice_assistant_enabled` | assistant vocal et dictée dans la carte |
 | `radio_shortcuts_enabled` | raccourcis radio (utiliser l'onglet radio de la bibliothèque) |
-| `mobile_studio_shortcut` | raccourci studio (éditeur de carte) |
-| `show_theme_toggle` | bascule clair/sombre (le thème suit HA Panel) |
 | `volume_wheel` | molette de volume (un curseur est affiché) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | bouton marche/arrêt et boutons supplémentaires |
 | `hotel_mode`, `night_mode` | mode hôtel, mode nuit |

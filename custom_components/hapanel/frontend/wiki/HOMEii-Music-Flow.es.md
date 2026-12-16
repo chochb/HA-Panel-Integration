@@ -31,8 +31,6 @@ Si uno de estos extras está **activado** en la tarjeta, el display muestra un a
 | `ambient_light_enabled` | luz ambiental según la carátula |
 | `voice_assistant_enabled` | asistente de voz y dictado en la tarjeta |
 | `radio_shortcuts_enabled` | accesos rápidos de radio (usa la pestaña radio de la biblioteca) |
-| `mobile_studio_shortcut` | acceso directo al estudio (editor de la tarjeta) |
-| `show_theme_toggle` | interruptor claro/oscuro (el tema sigue a HA Panel) |
 | `volume_wheel` | rueda de volumen (se muestra un control deslizante) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | botón de encendido y botones adicionales |
 | `hotel_mode`, `night_mode` | modo hotel, modo noche |

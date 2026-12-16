@@ -43,6 +43,9 @@ _CARD_MOD_KEYS = ("card_mod", "uix")
 # 2.4.7b9: haptic/vibration options (haptics, haptic, hold_haptic, vibrate …) – displays have no vibration motor,
 # so these options are known and simply have no effect on any card (no finding)
 _HAPTIC_RE = re.compile(r"haptic|vibrat", re.IGNORECASE)
+# ab 3.1.3b3: Optionen fremder Erweiterungen ohne Wirkung auf die Darstellung der Karten – kein Befund.
+# kiosk-mode blendet im Browser Kopfzeile/Seitenleiste aus; das Display hat dafür eigene Schalter (hide_header liest die App).
+_FOREIGN_KEYS = frozenset({"kiosk_mode"})
 
 _RANK = {OK: 0, SUPERFLUOUS: 1, PARTIAL: 2, UNSUPPORTED: 3}
 
@@ -214,6 +217,8 @@ class Analyzer:
             if key == "hp":   # ab 1.4.0b9: Zusatzdaten der Integration für automatische Dashboards, keine Benutzeroption
                 continue
             if isinstance(key, str) and _HAPTIC_RE.search(key):   # Haptik: Display ohne Vibrationsmotor, ohne Wirkung
+                continue
+            if key in _FOREIGN_KEYS:
                 continue
             # ab App 3.0b1 (HP-126): card_mod an jeder nativen Karte (Stil-Standard „card_mod_all“)
             if key in keys or (self.style is not None and key in _STYLE_KEYS
@@ -430,14 +435,14 @@ class Analyzer:
         if bad:
             node.add(PARTIAL, M("name_parts", parts=", ".join(map(str, bad))))
 
-    def _style(self, node: _Node, key: str, val: Any) -> None:
+    def _style(self, node: _Node, key: str, val: Any, cspec: dict[str, Any] | None = None) -> None:
         """card_mod bzw. Bubble-styles gegen den Stil-Standard: nur melden, was außerhalb liegt."""
         if key == "styles" and isinstance(val, dict):
             # button-card: styles als Objekt je Teil (card, name, custom_fields …) – Umfang regelt die Kartenspezifikation
             # („partial“), kein CSS-Text für den Stil-Standard (0.61.0b6)
             return
         source = "card_mod" if key in _CARD_MOD_KEYS else "bubble"
-        out = stylecheck.outside(self.style or {}, source, val)
+        out = stylecheck.outside(stylecheck.extend(self.style or {}, source, (cspec or {}).get("style")), source, val)
         items = [*out["prop"], *out["sel"], *out["tpl"]]
         if items:
             shown = ", ".join(items[:6]) + (f" … (+{len(items) - 6})" if len(items) > 6 else "")
@@ -470,7 +475,7 @@ class Analyzer:
             elif key == "sub_button":
                 self._sub_buttons(node, val, kpath)
             elif key in _STYLE_KEYS and self.style is not None:
-                self._style(node, key, val)
+                self._style(node, key, val, cspec)
             elif key == "button_action" and isinstance(val, dict):
                 for akey in self._keys(node, val, kpath, ["tap_action", "hold_action", "double_tap_action"], what=M("what_button_action")):
                     self._action(node, val[akey], kpath + [akey])
@@ -697,17 +702,14 @@ class Analyzer:
 
     def run(self) -> dict[str, Any]:
         root = _Node("dashboard", [], M("label_dashboard"))
-        spec = self.caps["dashboard"]
         if self.config.get("strategy"):
             root.add(UNSUPPORTED, M("strategy"))
         # from 2.4.3b3 (HA-Panel#15): a view's YAML at the top level (no "views") – HA itself shows an empty dashboard
         view_keys = [k for k in ("type", "cards", "sections", "badges", "max_columns") if k in self.config]
         if view_keys and not self.config.get("views") and not self.config.get("strategy"):
             root.add(UNSUPPORTED, M("view_at_root"))
-            known = spec["keys"] + ["strategy"] + [k for k in self.config if k not in spec["keys"]]
-        else:
-            known = spec["keys"] + ["strategy"]
-        self._keys(root, self.config, [], known, spec.get("superfluous", []), what=M("what_dashboard"))
+        # ab 3.1.3b3: weitere Schlüssel auf Dashboard-Ebene wertet HA selbst nicht aus (z. B. eigene Sicherungen,
+        # Optionen von Erweiterungen) – das Display zeigt dasselbe wie der Browser, daher kein Befund
         for i, view in enumerate(self.views):
             if isinstance(view, dict):
                 root.children.append(self.view(view, i))

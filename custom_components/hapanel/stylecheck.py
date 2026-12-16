@@ -28,6 +28,7 @@ def _norm_sel(s: str) -> str:
     s = re.sub(r":not\([^)]*\)", "", s)
     s = re.sub(r"\.(is|has)-[\w-]+", "", s)
     s = re.sub(r"\.bubble-sub-button-\d+\b", ".bubble-sub-button-N", s)
+    s = re.sub(r":nth-child\(\s*\d+\s*\)", ":nth-child(N)", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -99,6 +100,19 @@ def analyze(css: str) -> dict[str, set[str]]:
                 found["sel"].add(_norm_sel(s))
         _props(body, found["prop"])
     return found
+
+
+def extend(standard: dict[str, Any], source: str, ext: Any) -> dict[str, Any]:
+    """Stil-Standard um die Angaben einer Kartenspezifikation erweitern (ab 3.1.3b3, App-Spec ``style``:
+    ``selectors``/``properties``, die nur diese Karte nachbildet, z. B. m3-nav-card ``.item:last-child``)."""
+    if not isinstance(ext, dict):
+        return standard
+    sels = {**((standard.get("selectors") or {}).get(source) or {}), **{s: "" for s in ext.get("selectors") or [] if isinstance(s, str)}}
+    return {
+        **standard,
+        "properties": [*(standard.get("properties") or []), *(p for p in ext.get("properties") or [] if isinstance(p, str))],
+        "selectors": {**(standard.get("selectors") or {}), source: sels},
+    }
 
 
 def outside(standard: dict[str, Any], source: str, value: Any) -> dict[str, list[str]]:

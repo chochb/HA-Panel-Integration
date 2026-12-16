@@ -31,8 +31,6 @@ Se uno di questi extra è **attivato** nella scheda, il display mostra un avviso
 | `ambient_light_enabled` | luce ambientale dai colori della copertina |
 | `voice_assistant_enabled` | assistente vocale e dettatura nella scheda |
 | `radio_shortcuts_enabled` | scorciatoie radio (usa la scheda radio della libreria) |
-| `mobile_studio_shortcut` | scorciatoia studio (editor della scheda) |
-| `show_theme_toggle` | interruttore chiaro/scuro (il tema segue HA Panel) |
 | `volume_wheel` | rotella del volume (viene mostrato un cursore) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | pulsante di accensione e pulsanti aggiuntivi |
 | `hotel_mode`, `night_mode` | modalità hotel, modalità notte |

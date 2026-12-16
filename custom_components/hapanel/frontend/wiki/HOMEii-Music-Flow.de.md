@@ -31,8 +31,6 @@ Ist eines dieser Extras in der Karte **eingeschaltet**, zeigt das Display einen 
 | `ambient_light_enabled` | Ambient-Licht nach Cover-Farbe |
 | `voice_assistant_enabled` | Sprachassistent und Diktat in der Karte |
 | `radio_shortcuts_enabled` | Radio-Schnellwahl (Radio-Reiter der Bibliothek nutzen) |
-| `mobile_studio_shortcut` | Studio-Abkürzung (Karteneditor) |
-| `show_theme_toggle` | Hell/Dunkel-Schalter (Design folgt HA Panel) |
 | `volume_wheel` | Lautstärkerad (Schieberegler statt Rad) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | Ein/Aus- und Zusatztasten |
 | `hotel_mode`, `night_mode` | Hotelmodus, Nachtmodus |

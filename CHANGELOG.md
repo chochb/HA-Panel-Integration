@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.3b3
+
+Pairs with app 3.3.4b3.
+
+- Dashboard check without false findings for options the display cannot differ on: `kiosk_mode` (kiosk-mode, on the dashboard and on views) is no longer reported – on the dashboard it was even marked as removable, although the app reads `kiosk_mode.hide_header`. Other keys at dashboard level (for example a backup copy of views kept in the config) are no longer reported either: Home Assistant itself ignores them, so the display shows the same as the browser.
+
 ## 3.1.3b2
 
 Pairs with app 3.3.4b3.

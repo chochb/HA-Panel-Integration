@@ -98,7 +98,7 @@ def test_summary_and_levels():
 def test_card_and_option_findings():
     f = _by_where(analyze_de(CONFIG, "db-test"))
     sec = "views[0].sections[0]"
-    assert f["kiosk_mode"]["level"] == "superfluous"
+    assert "kiosk_mode" not in f  # ab 3.1.3b3: Option von kiosk-mode, kein Befund
     assert f["views[0].background"]["level"] == "superfluous"
     assert f[f"{sec}.column_span"]["level"] == "unsupported"
     assert f"{sec}.cards[0].color" not in f  # Kachelfarbe seit App 0.11 unterstützt
@@ -176,7 +176,7 @@ def test_apply_removals_default_targets():
     original = copy.deepcopy(CONFIG)
     cleaned = analyzer.apply_removals(CONFIG, targets)
     assert CONFIG == original  # Original unverändert
-    assert "kiosk_mode" not in cleaned
+    assert cleaned["kiosk_mode"] == {"hide_sidebar": True}  # bleibt (App liest hide_header)
     cards = cleaned["views"][0]["sections"][0]["cards"]
     assert [c["type"] for c in cards] == ["tile", "thermostat", "custom:bubble-card", "custom:bubble-card", "clock"]
     assert "color" in cards[0] and "tap_action" in cards[0]  # Farbe unterstützt, Aktion bleibt (default False)
@@ -653,3 +653,35 @@ def test_nested_value_rules():
     hover = levels({"points": "hover"})
     assert len(hover) == 1 and hover[0][0] == "partial" and "kein Hover" in hover[0][1]
     assert [lv for lv, _ in levels({"points": "x"})] == ["unsupported"]
+
+
+def test_foreign_and_root_keys_without_findings():
+    """ab 3.1.3b3: kiosk_mode (Dashboard + Ansicht) und unbekannte Dashboard-Schlüssel erzeugen keinen Befund."""
+    cfg = {"kiosk_mode": {"hide_header": True}, "backup_2026_12_15_views": [{"title": "alt"}],
+           "views": [{"type": "sections", "title": "S", "kiosk_mode": {"user_settings": []}, "sections": []}]}
+    res = analyze_de(cfg, "db")
+    f = _by_where(res)
+    assert "kiosk_mode" not in f and "backup_2026_12_15_views" not in f and "views[0].kiosk_mode" not in f
+    # unbekannte Ansichts-Optionen werden weiter gemeldet
+    f2 = _by_where(analyze_de({"views": [{"type": "sections", "kiosk": 1, "sections": []}]}, "db"))
+    assert "views[0].kiosk" in f2
+
+
+def test_card_spec_style_extension():
+    """ab 3.1.3b3: eine Kartenspezifikation kann den Stil-Standard erweitern (m3-nav-card: Trenner an .item:last-child)."""
+    caps = copy.deepcopy(CAPS)
+    caps["style"] = {"card_mod_all": True, "properties": ["background", "color"], "selectors": {"card_mod": {"ha-card": ""}},
+                     "templates": {}, "patterns": {}}
+    caps["cards"]["custom:nav-x"] = {"keys": ["items"], "style": {"selectors": [".item", ".item:last-child", ".item:nth-child(N)"],
+                                                         "properties": ["background-image", "background-size"]}}
+    css = ".item:last-child { background-image: linear-gradient(red, red); background-size: 1px 60%; }\n.item:nth-child(2) { background-size: 2px }"
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [
+        {"type": "custom:nav-x", "items": [], "card_mod": {"style": css}},
+        {"type": "custom:other-x", "card_mod": {"style": css}}]}]}]}
+    caps["cards"]["custom:other-x"] = {"keys": []}
+    f = _by_where(analyze_de(cfg, "db", caps=caps))
+    sec = "views[0].sections[0]"
+    assert not [w for w in f if w.startswith(f"{sec}.cards[0]")]
+    other = [x for w, x in f.items() if w.startswith(f"{sec}.cards[1]")]
+    assert len(other) == 1 and other[0]["level"] == "partial"
+    assert "background-image" in other[0]["message"] and ".item:last-child" in other[0]["message"]

@@ -31,8 +31,6 @@ If one of these extras is **switched on** in the card, the display shows a *part
 | `ambient_light_enabled` | ambient light from cover colours |
 | `voice_assistant_enabled` | voice assistant and dictation in the card |
 | `radio_shortcuts_enabled` | radio shortcuts (use the library radio tab) |
-| `mobile_studio_shortcut` | studio shortcut (card editor) |
-| `show_theme_toggle` | light/dark toggle (the theme follows HA Panel) |
 | `volume_wheel` | volume wheel (a slider is shown) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | power and extra buttons |
 | `hotel_mode`, `night_mode` | hotel mode, night mode |

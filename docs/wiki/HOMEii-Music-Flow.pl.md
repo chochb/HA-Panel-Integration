@@ -31,8 +31,6 @@ Jeśli któryś z tych dodatków jest **włączony** w karcie, wyświetlacz poka
 | `ambient_light_enabled` | światło otoczenia według kolorów okładki |
 | `voice_assistant_enabled` | asystent głosowy i dyktowanie w karcie |
 | `radio_shortcuts_enabled` | skróty radia (użyj zakładki radia w bibliotece) |
-| `mobile_studio_shortcut` | skrót do studia (edytor karty) |
-| `show_theme_toggle` | przełącznik jasny/ciemny (motyw zgodny z HA Panel) |
 | `volume_wheel` | pokrętło głośności (wyświetlany jest suwak) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | przycisk zasilania i przyciski dodatkowe |
 | `hotel_mode`, `night_mode` | tryb hotelowy, tryb nocny |

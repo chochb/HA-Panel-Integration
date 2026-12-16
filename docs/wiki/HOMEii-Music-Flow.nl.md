@@ -31,8 +31,6 @@ Staat een van deze extra's in de kaart **aan**, dan toont het display een meldin
 | `ambient_light_enabled` | sfeerlicht op basis van de hoeskleuren |
 | `voice_assistant_enabled` | spraakassistent en dicteren in de kaart |
 | `radio_shortcuts_enabled` | radiosnelkeuze (gebruik het radiotabblad van de bibliotheek) |
-| `mobile_studio_shortcut` | studio-snelkoppeling (kaarteditor) |
-| `show_theme_toggle` | licht/donker-schakelaar (het thema volgt HA Panel) |
 | `volume_wheel` | volumewiel (er wordt een schuifregelaar getoond) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | aan/uit-knop en extra knoppen |
 | `hotel_mode`, `night_mode` | hotelmodus, nachtmodus |
