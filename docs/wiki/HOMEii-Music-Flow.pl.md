@@ -13,6 +13,7 @@ HA Panel rysuje kartę [HOMEii Music Flow](https://github.com/r11a/homeii-music-
 | Obszar | Natywnie |
 |---|---|
 | Odtwarzacz | okładka, tytuł, postęp, poprzedni/odtwórz/następny, głośność, wyciszenie, przyciski ± (`mobile_volume_step_buttons`), pokrętło głośności (dotknij procentu, `volume_wheel`) |
+| Skróty radia | do 5 ulubionych stacji z Music Assistant nad dolnym paskiem (`radio_shortcuts_enabled`, domyślnie włączone); karta trzyma przypięte stacje w przeglądarce, której wyświetlacz ścienny nie odczyta |
 | Wachlarz akcji | losowo, powtarzanie, ulubione, kolejka, odtwarzacze, grupa, przeniesienie; z `mobile_quick_actions` także wyłącznik czasowy, tekst (Music Assistant, z `lrclib_lyrics_enabled` także lrclib.net), Queue Flow (okładki kolejki, dotknięcie przeskakuje), radio utworu, historia |
 | Kolejka | odtwórz, odtwórz następne, w górę/w dół, usuń, wyczyść |
 | Odtwarzacze | wybór odtwarzacza, głośność, wyciszenie, przeniesienie kolejki tutaj, dołączanie/opuszczanie/rozwiązywanie grup |
@@ -29,7 +30,6 @@ Jeśli któryś z tych dodatków jest **włączony** w karcie, wyświetlacz poka
 | `screensaver_enabled` | własny wygaszacz karty (użyj [wygaszacza HA Panel](Screensaver.pl.md)) |
 | `ambient_light_enabled` | światło otoczenia według kolorów okładki |
 | `voice_assistant_enabled` | asystent głosowy i dyktowanie w karcie |
-| `radio_shortcuts_enabled` | skróty radia (użyj zakładki radia w bibliotece) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | przycisk zasilania i przyciski dodatkowe |
 | `hotel_mode`, `night_mode` | tryb hotelowy, tryb nocny |
 | `mobile_home_shortcut`, `mobile_show_up_next`, `mobile_cover_flow` | skrót do strony głównej, podgląd „następne”, cover flow |

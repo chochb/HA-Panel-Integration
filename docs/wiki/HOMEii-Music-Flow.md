@@ -13,6 +13,7 @@ HA Panel draws the [HOMEii Music Flow](https://github.com/r11a/homeii-music-flow
 | Area | Native |
 |---|---|
 | Player | cover, title, progress, previous/play/next, volume, mute, ± buttons (`mobile_volume_step_buttons`), volume wheel (tap the percentage, `volume_wheel`) |
+| Radio shortcuts | up to 5 radio favourites from Music Assistant above the bottom bar (`radio_shortcuts_enabled`, on by default); each display keeps its own pins (long-press a shortcut or the menu of a radio station, up to 5) – the card itself keeps them in the browser, which a wall display cannot read |
 | Actions fan | shuffle, repeat, favourite, queue, players, group, transfer; with `mobile_quick_actions` also sleep timer, lyrics (Music Assistant, with `lrclib_lyrics_enabled` also lrclib.net), Queue Flow (queue covers, tap to jump), track radio, history |
 | Queue | play, play next, move up/down, remove, clear |
 | Players | choose player, volume, mute, move queue here, join/leave/dissolve groups |
@@ -29,7 +30,6 @@ If one of these extras is **switched on** in the card, the display shows a *part
 | `screensaver_enabled` | the card's own screensaver (use the [HA Panel screensaver](Screensaver.md)) |
 | `ambient_light_enabled` | ambient light from cover colours |
 | `voice_assistant_enabled` | voice assistant and dictation in the card |
-| `radio_shortcuts_enabled` | radio shortcuts (use the library radio tab) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | power and extra buttons |
 | `hotel_mode`, `night_mode` | hotel mode, night mode |
 | `mobile_home_shortcut`, `mobile_show_up_next`, `mobile_cover_flow` | home shortcut, up-next preview, cover flow |

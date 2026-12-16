@@ -13,6 +13,7 @@ HA Panel dessine la carte [HOMEii Music Flow](https://github.com/r11a/homeii-mus
 | Domaine | Natif |
 |---|---|
 | Lecteur | pochette, titre, progression, précédent/lecture/suivant, volume, muet, boutons ± (`mobile_volume_step_buttons`), molette de volume (toucher le pourcentage, `volume_wheel`) |
+| Raccourcis radio | jusqu'à 5 radios favorites de Music Assistant au-dessus de la barre du bas (`radio_shortcuts_enabled`, activé par défaut) ; la carte garde ses stations épinglées dans le navigateur, illisible pour un écran mural |
 | Éventail d'actions | aléatoire, répétition, favori, file d'attente, lecteurs, groupe, transfert; avec `mobile_quick_actions` aussi minuterie, paroles (Music Assistant, avec `lrclib_lyrics_enabled` aussi lrclib.net), Queue Flow (pochettes de la file, toucher pour y aller), radio du titre, historique |
 | File d'attente | lire, lire ensuite, monter/descendre, retirer, vider |
 | Lecteurs | choisir un lecteur, volume, muet, déplacer la file ici, rejoindre/quitter/dissoudre un groupe |
@@ -29,7 +30,6 @@ Si l'un de ces extras est **activé** dans la carte, le panneau affiche un probl
 | `screensaver_enabled` | écran de veille propre à la carte (utiliser [l'écran de veille HA Panel](Screensaver.fr.md)) |
 | `ambient_light_enabled` | lumière d'ambiance selon la pochette |
 | `voice_assistant_enabled` | assistant vocal et dictée dans la carte |
-| `radio_shortcuts_enabled` | raccourcis radio (utiliser l'onglet radio de la bibliothèque) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | bouton marche/arrêt et boutons supplémentaires |
 | `hotel_mode`, `night_mode` | mode hôtel, mode nuit |
 | `mobile_home_shortcut`, `mobile_show_up_next`, `mobile_cover_flow` | raccourci accueil, aperçu « à suivre », cover flow |

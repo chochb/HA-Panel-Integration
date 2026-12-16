@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.3b5
+
+Pairs with app 3.3.4b6.
+
+- Wiki *HOMEii Music Flow* and *Supported cards*: radio shortcuts are native from app 3.3.4b6 (pins per display, otherwise radio favourites from Music Assistant), so `radio_shortcuts_enabled` is no longer listed as unsupported.
+
 ## 3.1.3b4
 
 Pairs with app 3.3.4b5.

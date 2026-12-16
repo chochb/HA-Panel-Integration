@@ -665,7 +665,6 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.3**. Kaarten me
 - **`screensaver_enabled` values:** `false`
 - **`ambient_light_enabled` values:** `false`
 - **`voice_assistant_enabled` values:** `false`
-- **`radio_shortcuts_enabled` values:** `false`
 - **`power_button_enabled` values:** `false`
 - **`aux_button_2_enabled` values:** `false`
 - **`aux_button_3_enabled` values:** `false`
@@ -685,7 +684,6 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.3**. Kaarten me
 - **`screensaver_enabled` values:** `false`
 - **`ambient_light_enabled` values:** `false`
 - **`voice_assistant_enabled` values:** `false`
-- **`radio_shortcuts_enabled` values:** `false`
 - **`power_button_enabled` values:** `false`
 - **`aux_button_2_enabled` values:** `false`
 - **`aux_button_3_enabled` values:** `false`

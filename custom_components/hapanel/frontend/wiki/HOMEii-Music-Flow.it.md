@@ -13,6 +13,7 @@ HA Panel disegna la scheda [HOMEii Music Flow](https://github.com/r11a/homeii-mu
 | Area | Nativo |
 |---|---|
 | Lettore | copertina, titolo, avanzamento, precedente/play/successivo, volume, muto, pulsanti ± (`mobile_volume_step_buttons`), rotella del volume (tocca la percentuale, `volume_wheel`) |
+| Scorciatoie radio | fino a 5 radio preferite di Music Assistant sopra la barra inferiore (`radio_shortcuts_enabled`, attivo per impostazione predefinita); la scheda salva le stazioni fissate nel browser, che un display a parete non può leggere |
 | Ventaglio azioni | casuale, ripeti, preferito, coda, lettori, gruppo, trasferisci; con `mobile_quick_actions` anche timer di spegnimento, testo (Music Assistant, con `lrclib_lyrics_enabled` anche lrclib.net), Queue Flow (copertine della coda, tocca per saltare), radio del brano, cronologia |
 | Coda | riproduci, riproduci dopo, su/giù, rimuovi, svuota |
 | Lettori | scegli lettore, volume, muto, sposta la coda qui, unisci/lascia/sciogli gruppi |
@@ -29,7 +30,6 @@ Se uno di questi extra è **attivato** nella scheda, il display mostra un avviso
 | `screensaver_enabled` | salvaschermo proprio della scheda (usa il [salvaschermo di HA Panel](Screensaver.it.md)) |
 | `ambient_light_enabled` | luce ambientale dai colori della copertina |
 | `voice_assistant_enabled` | assistente vocale e dettatura nella scheda |
-| `radio_shortcuts_enabled` | scorciatoie radio (usa la scheda radio della libreria) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | pulsante di accensione e pulsanti aggiuntivi |
 | `hotel_mode`, `night_mode` | modalità hotel, modalità notte |
 | `mobile_home_shortcut`, `mobile_show_up_next`, `mobile_cover_flow` | scorciatoia home, anteprima «a seguire», cover flow |
