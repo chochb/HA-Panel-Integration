@@ -14,6 +14,16 @@ Il file contiene le versioni, le impostazioni del display, l'autotest, la cronol
 
 Display offline? Il file contiene comunque l'ultimo rapporto dell'app ricevuto da Home Assistant.
 
+## Chiusure dell’app, modalità provvisoria, schede di errore
+
+Dall’app 3.3.4b7 con l’integrazione 3.1.3b6 i problemi del display compaiono in *Impostazioni › Riparazioni*:
+
+- **HA Panel si è chiuso** – l’app si è chiusa inaspettatamente. La riparazione indica l’errore e la riga di codice.
+- **HA Panel in modalità provvisoria** – l’app si è chiusa tre volte in cinque minuti mostrando la dashboard e ora si avvia senza, così il display resta connesso. Appena modifichi la dashboard in Home Assistant o ne scegli un’altra per il display, viene ricaricata; *Ricarica la dashboard* sul display fa lo stesso.
+- **Scheda/e non visualizzabile/i** – una scheda non è riuscita; mostra una scheda di errore, il resto della dashboard funziona.
+
+Per tutti e tre: allega la diagnostica e lo **YAML della dashboard** (dashboard › ⋮ › Modifica › ⋮ › Editor di configurazione grezza; togli i dati privati): così possiamo riprodurre la chiusura sui nostri display di prova.
+
 ## 2. Facoltativo: log di debug
 
 Solo se te lo chiediamo, o per problemi di installazione o lato Home Assistant: Impostazioni › Dispositivi e servizi › HA Panel › ⋮ › **Abilita il log di debug**, riproduci il problema, poi **Disabilita il log di debug**. Home Assistant scarica il file di log. Con l'integrazione 3.0.1b8 e l'app 3.1b7 i display passano contemporaneamente al log dettagliato: il loro log, i valori dei sensori e le variazioni di luminosità finiscono nello stesso file.

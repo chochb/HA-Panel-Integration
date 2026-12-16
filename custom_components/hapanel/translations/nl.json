@@ -658,6 +658,18 @@
     "fw_adb": {
       "title": "{display}: firmware {latest} overslaan",
       "description": "De Shelly-integratie biedt firmware {latest} aan voor {display} (geïnstalleerd: {installed}). Bij 2.8.6 is gemeld dat adb niet meer aan te zetten is op het scherm; in 2.8.7 werkt het weer.\n\nRicht eerst HA Panel in of wacht op 2.8.7. Al op 2.8.6: werk bij naar 2.8.7, zie de wiki, sectie *adb op een Shelly Wall Display*."
+    },
+    "app_crash": {
+      "title": "{display}: HA Panel gecrasht",
+      "description": "HA Panel op {display} is gecrasht ({when}, app {version}):\n\n`{error}`\n\nCode: `{where}`\n\nGebeurt dit vaker, meld het dan met de diagnose van het scherm (zie *Meer informatie*). Negeer deze reparatie zodra je hem gezien hebt."
+    },
+    "app_safe_mode": {
+      "title": "{display}: HA Panel in veilige modus",
+      "description": "HA Panel op {display} is meerdere keren gecrasht bij het tonen van het dashboard en draait nu zonder, zodat het scherm verbonden blijft. Laatste fout:\n\n`{error}`\n\nCorrigeer het dashboard of kies een ander voor dit scherm – HA Panel laadt het dan vanzelf opnieuw. Meld de fout met de diagnose van het scherm (zie *Meer informatie*)."
+    },
+    "card_error": {
+      "title": "{display}: {count} kaart(en) niet weer te geven",
+      "description": "Op {display} zijn deze kaarten mislukt en tonen een foutkaart:\n\n{cards}\n\nDe rest van het dashboard werkt. Meld het met de diagnose van het scherm (zie *Meer informatie*) zodat de kaart gerepareerd kan worden."
     }
   },
   "exceptions": {

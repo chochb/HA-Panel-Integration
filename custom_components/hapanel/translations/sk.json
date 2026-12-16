@@ -736,6 +736,18 @@
     "fw_adb": {
       "title": "{display}: preskočiť firmvér {latest}",
       "description": "Integrácia Shelly ponúka pre {display} firmvér {latest} (nainštalovaný: {installed}). Pri 2.8.6 bolo hlásené, že adb sa na displeji už nedá zapnúť; v 2.8.7 to opäť funguje.\n\nNajprv nastavte HA Panel alebo počkajte na 2.8.7. Ak už máte 2.8.6: aktualizujte na 2.8.7, pozrite wiki, časť *adb na Shelly Wall Display*."
+    },
+    "app_crash": {
+      "title": "{display}: HA Panel spadol",
+      "description": "HA Panel na {display} spadol ({when}, aplikácia {version}):\n\n`{error}`\n\nKód: `{where}`\n\nAk sa to opakuje, nahláste to s diagnostikou displeja (pozri *Ďalšie informácie*). Po prečítaní túto opravu ignorujte."
+    },
+    "app_safe_mode": {
+      "title": "{display}: HA Panel v núdzovom režime",
+      "description": "HA Panel na {display} pri zobrazení dashboardu viackrát spadol a teraz beží bez neho, aby displej zostal pripojený. Posledná chyba:\n\n`{error}`\n\nOpravte dashboard alebo pre tento displej zvoľte iný – HA Panel ho potom načíta sám. Chybu nahláste s diagnostikou displeja (pozri *Ďalšie informácie*)."
+    },
+    "card_error": {
+      "title": "{display}: {count} kartu/karty nemožno zobraziť",
+      "description": "Na {display} tieto karty zlyhali a namiesto nich sa zobrazuje chybová karta:\n\n{cards}\n\nZvyšok dashboardu funguje. Nahláste to s diagnostikou displeja (pozri *Ďalšie informácie*), aby sa karta dala opraviť."
     }
   },
   "exceptions": {

@@ -205,6 +205,8 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Optional("hw"): dict,
         # ab App 2.13 (HP-095): Bluetooth-Proxy {enabled, status, port, ads, client, name}
         vol.Optional("bt_proxy"): dict,
+        # ab 3.1.3b6 (Int#56, App 3.3.4b7): Absturz, sicherer Modus, fehlerhafte Karten → Reparaturen
+        vol.Optional("health"): dict,
     }
 )
 @websocket_api.async_response
@@ -215,7 +217,8 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
                                                theme=msg.get("theme"),
                                                stats=msg.get("stats"), screen=msg.get("screen"),
                                                takes_over=msg.get("takes_over"), hardware=msg.get("hardware"),
-                                               adb=msg.get("adb"), hw=msg.get("hw"), bt_proxy=msg.get("bt_proxy"))
+                                               adb=msg.get("adb"), hw=msg.get("hw"), bt_proxy=msg.get("bt_proxy"),
+                                               health=msg.get("health"))
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return

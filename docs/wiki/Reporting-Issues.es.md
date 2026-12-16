@@ -14,6 +14,16 @@ El archivo contiene versiones, los ajustes de la pantalla, la autoprueba, el his
 
 ¿Pantalla desconectada? El archivo sigue conteniendo el último informe de la app que recibió Home Assistant.
 
+## Cierres de la app, modo seguro, tarjetas de error
+
+Desde la app 3.3.4b7 con la integración 3.1.3b6, los problemas de la pantalla aparecen en *Ajustes › Reparaciones*:
+
+- **HA Panel se cerró** – la app se cerró inesperadamente. La reparación indica el error y la línea de código.
+- **HA Panel en modo seguro** – la app se cerró tres veces en cinco minutos al mostrar el panel y ahora arranca sin él, así la pantalla sigue conectada. En cuanto cambies el panel en Home Assistant o elijas otro para la pantalla, se vuelve a cargar; *Volver a cargar el panel* en la pantalla hace lo mismo.
+- **No se pudieron mostrar tarjetas** – una tarjeta falló; muestra una tarjeta de error y el resto del panel funciona.
+
+Para los tres: adjunta los diagnósticos y el **YAML del panel** (panel › ⋮ › Editar › ⋮ › Editor de configuración en bruto; quita lo privado); con él podemos reproducir el cierre en nuestras pantallas de prueba.
+
 ## 2. Opcional: registro de depuración
 
 Solo si te lo pedimos, o para problemas de instalación o del lado de Home Assistant: Ajustes › Dispositivos y servicios › HA Panel › ⋮ › **Habilitar el registro de depuración**, reproduce el problema y luego **Deshabilitar el registro de depuración**. Home Assistant descarga el archivo de registro. Con la integración 3.0.1b8 y la app 3.1b7 las pantallas pasan a la vez a registro detallado: su registro, los valores de los sensores y los cambios de brillo acaban en el mismo archivo.

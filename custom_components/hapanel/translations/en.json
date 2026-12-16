@@ -736,6 +736,18 @@
     "fw_adb": {
       "title": "{display}: skip firmware {latest}",
       "description": "The Shelly integration offers firmware {latest} for {display} (installed: {installed}). With 2.8.6, adb was reported not to switch on any more on the display; in 2.8.7 it works again.\n\nSet up HA Panel first, or wait for 2.8.7. Already on 2.8.6: update to 2.8.7, see the wiki, section *adb on a Shelly Wall Display*."
+    },
+    "app_crash": {
+      "title": "{display}: HA Panel crashed",
+      "description": "HA Panel on {display} crashed ({when}, app {version}):\n\n`{error}`\n\nCode: `{where}`\n\nIf this keeps happening, please report it with the diagnostics of the display (see *Learn more*). Ignore this repair once you have seen it."
+    },
+    "app_safe_mode": {
+      "title": "{display}: HA Panel in safe mode",
+      "description": "HA Panel on {display} crashed several times while showing its dashboard and now runs without it, so the display stays connected. Last error:\n\n`{error}`\n\nFix the dashboard or choose another one for this display – HA Panel then loads it again by itself. Please report the error with the diagnostics of the display (see *Learn more*)."
+    },
+    "card_error": {
+      "title": "{display}: {count} card(s) could not be shown",
+      "description": "On {display}, these cards failed and show an error card instead:\n\n{cards}\n\nThe rest of the dashboard works. Please report it with the diagnostics of the display (see *Learn more*) so the card can be fixed."
     }
   },
   "exceptions": {

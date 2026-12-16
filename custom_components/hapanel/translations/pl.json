@@ -658,6 +658,18 @@
     "fw_adb": {
       "title": "{display}: pomiń firmware {latest}",
       "description": "Integracja Shelly oferuje firmware {latest} dla {display} (zainstalowane: {installed}). Przy 2.8.6 zgłaszano, że adb nie da się już włączyć na wyświetlaczu; w 2.8.7 znów działa.\n\nNajpierw skonfiguruj HA Panel albo poczekaj na 2.8.7. Jeśli 2.8.6 jest już zainstalowane: zaktualizuj do 2.8.7, zobacz wiki, sekcja *adb na Shelly Wall Display*."
+    },
+    "app_crash": {
+      "title": "{display}: awaria HA Panel",
+      "description": "HA Panel na {display} uległ awarii ({when}, aplikacja {version}):\n\n`{error}`\n\nKod: `{where}`\n\nJeśli to się powtarza, zgłoś to z diagnostyką wyświetlacza (zob. *Dowiedz się więcej*). Po przeczytaniu zignoruj tę naprawę."
+    },
+    "app_safe_mode": {
+      "title": "{display}: HA Panel w trybie awaryjnym",
+      "description": "HA Panel na {display} kilka razy uległ awarii podczas wyświetlania pulpitu i działa teraz bez niego, aby wyświetlacz pozostał połączony. Ostatni błąd:\n\n`{error}`\n\nPopraw pulpit lub wybierz inny dla tego wyświetlacza – HA Panel wczyta go wtedy sam. Zgłoś błąd z diagnostyką wyświetlacza (zob. *Dowiedz się więcej*)."
+    },
+    "card_error": {
+      "title": "{display}: nie można wyświetlić kart ({count})",
+      "description": "Na {display} te karty zawiodły i zamiast nich widać kartę błędu:\n\n{cards}\n\nReszta pulpitu działa. Zgłoś to z diagnostyką wyświetlacza (zob. *Dowiedz się więcej*), aby można było naprawić kartę."
     }
   },
   "exceptions": {

@@ -14,6 +14,16 @@ Sie enthält **keine** IP- oder MAC-Adressen, E-Mail-Adressen, Hostnamen, Schlü
 
 Display offline? Die Datei enthält trotzdem den letzten App-Bericht, den Home Assistant bekommen hat.
 
+## App-Absturz, sicherer Modus, Fehlerkarten
+
+Ab App 3.3.4b7 mit Integration 3.1.3b6 erscheinen Probleme am Display unter *Einstellungen › Reparaturen*:
+
+- **HA Panel abgestürzt** – die App wurde unerwartet beendet. Die Reparatur nennt Fehler und Code-Zeile.
+- **HA Panel im sicheren Modus** – die App ist beim Anzeigen des Dashboards dreimal in fünf Minuten abgestürzt und startet jetzt ohne Dashboard, damit das Display verbunden bleibt. Sobald du das Dashboard in Home Assistant änderst oder für das Display ein anderes wählst, wird es wieder geladen; *Dashboard erneut laden* am Display tut dasselbe.
+- **Karte(n) nicht darstellbar** – eine Karte ist gescheitert; sie zeigt eine Fehlerkarte, der Rest des Dashboards funktioniert.
+
+Für alle drei: Diagnose und das **YAML des Dashboards** anhängen (Dashboard › ⋮ › Bearbeiten › ⋮ › Raw-Konfigurationseditor; Privates entfernen) – damit können wir den Absturz auf unseren Testdisplays nachstellen.
+
 ## 2. Optional: Debug-Protokoll
 
 Nur wenn wir darum bitten oder bei Problemen mit der Installation bzw. auf Home-Assistant-Seite: Einstellungen › Geräte & Dienste › HA Panel › ⋮ › **Debug-Protokollierung aktivieren**, Problem nachstellen, dann **Debug-Protokollierung deaktivieren**. Home Assistant lädt die Protokolldatei herunter. Ab Integration 3.0.1b8 und App 3.1b7 schalten die Displays dabei auf ausführliches Protokoll: ihr Log, Sensorwerte und Helligkeitsänderungen landen in derselben Datei.

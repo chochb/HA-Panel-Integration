@@ -82,6 +82,8 @@ class DeviceHub:
         self.adb: dict[str, dict[str, Any]] = {}
         # ab 0.54.0 (HP-095): Zustand des Bluetooth-Proxys je Display (Meldung der App ab 2.13)
         self.bt_proxy: dict[str, dict[str, Any]] = {}
+        # ab 3.1.3b6 (Int#56): letzte „health“-Meldung je Display (sicherer Modus, Kartenfehler), für Diagnose
+        self.health: dict[str, dict[str, Any]] = {}
         self.adb_hold: set[str] = set()
         self._adb_sent: dict[str, float] = {}
         self._adb_diff: dict[str, int] = {}
@@ -1104,6 +1106,11 @@ class DeviceHub:
         hw = state.pop("hw", None)
         adb = state.pop("adb", None)
         btp = state.pop("bt_proxy", None)
+        health = state.pop("health", None)
+        if isinstance(health, dict):
+            from . import health as health_mod
+            self.health[dev_id] = health
+            health_mod.async_apply(self.hass, dev_id, display_name(self.hass, dev_id, dev), health)
         if isinstance(btp, dict):
             self.bt_proxy[dev_id] = btp
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)

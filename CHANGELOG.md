@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.3b6
+
+Pairs with app 3.3.4b7.
+
+- **Crashes, safe mode and broken cards show up as repairs** ([Int#56](https://github.com/chochb/HA-Panel-Integration/issues/56)): app 3.3.4b7 reports when it crashed, when it runs in safe mode (no dashboard after repeated crashes, display stays connected) and which cards failed and show an error card instead. Each appears under *Settings › Repairs* with the error, and in the display's diagnostics (`health`). Until now a crash was invisible in Home Assistant: the display was simply disconnected.
+- Wiki *Reporting issues*: what the new repairs mean and what to attach.
+
 ## 3.1.3b5
 
 Pairs with app 3.3.4b6.

@@ -279,6 +279,9 @@ async def async_forget(hass: HomeAssistant, dev_id: str, remove_device: bool = T
     hub.devices.pop(dev_id, None)
     hub.keys.pop(dev_id, None)
     hub.online.pop(dev_id, None)
+    hub.health.pop(dev_id, None)
+    from . import health
+    health.async_clear(hass, dev_id)
     await hub.async_save_now()
     from homeassistant.helpers.dispatcher import async_dispatcher_send
 

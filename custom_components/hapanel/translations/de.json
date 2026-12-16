@@ -736,6 +736,18 @@
     "fw_adb": {
       "title": "{display}: Firmware {latest} überspringen",
       "description": "Die Shelly-Integration bietet für {display} Firmware {latest} an (installiert: {installed}). Mit 2.8.6 wurde gemeldet, dass sich adb am Display nicht mehr einschalten lässt; in 2.8.7 geht es wieder.\n\nErst HA Panel einrichten oder auf 2.8.7 warten. Ist 2.8.6 schon drauf: auf 2.8.7 aktualisieren, siehe Wiki, Abschnitt *adb an einem Shelly Wall Display*."
+    },
+    "app_crash": {
+      "title": "{display}: HA Panel abgestürzt",
+      "description": "HA Panel auf {display} ist abgestürzt ({when}, App {version}):\n\n`{error}`\n\nCode: `{where}`\n\nWenn das öfter passiert, bitte mit der Diagnose des Displays melden (siehe *Mehr erfahren*). Nach dem Lesen diese Reparatur ignorieren."
+    },
+    "app_safe_mode": {
+      "title": "{display}: HA Panel im sicheren Modus",
+      "description": "HA Panel auf {display} ist beim Anzeigen des Dashboards mehrfach abgestürzt und läuft jetzt ohne Dashboard, damit das Display verbunden bleibt. Letzter Fehler:\n\n`{error}`\n\nDashboard korrigieren oder für dieses Display ein anderes wählen – HA Panel lädt es dann von selbst neu. Bitte den Fehler mit der Diagnose des Displays melden (siehe *Mehr erfahren*)."
+    },
+    "card_error": {
+      "title": "{display}: {count} Karte(n) nicht darstellbar",
+      "description": "Auf {display} sind diese Karten gescheitert und zeigen stattdessen eine Fehlerkarte:\n\n{cards}\n\nDer Rest des Dashboards funktioniert. Bitte mit der Diagnose des Displays melden (siehe *Mehr erfahren*), damit die Karte behoben werden kann."
     }
   },
   "exceptions": {

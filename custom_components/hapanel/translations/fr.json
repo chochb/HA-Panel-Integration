@@ -658,6 +658,18 @@
     "fw_adb": {
       "title": "{display} : ignorer le firmware {latest}",
       "description": "L’intégration Shelly propose le firmware {latest} pour {display} (installé : {installed}). Avec 2.8.6, il a été signalé qu’adb ne peut plus être activé sur l’écran ; avec 2.8.7, cela fonctionne à nouveau.\n\nConfigurez d’abord HA Panel ou attendez 2.8.7. Déjà en 2.8.6 : mettez à jour vers 2.8.7, voir le wiki, section *adb sur un Shelly Wall Display*."
+    },
+    "app_crash": {
+      "title": "{display} : HA Panel a planté",
+      "description": "HA Panel sur {display} a planté ({when}, app {version}) :\n\n`{error}`\n\nCode : `{where}`\n\nSi cela se répète, signalez-le avec les diagnostics de l’écran (voir *En savoir plus*). Ignorez cette réparation une fois lue."
+    },
+    "app_safe_mode": {
+      "title": "{display} : HA Panel en mode sans échec",
+      "description": "HA Panel sur {display} a planté plusieurs fois en affichant son tableau de bord et fonctionne maintenant sans lui, l’écran reste donc connecté. Dernière erreur :\n\n`{error}`\n\nCorrigez le tableau de bord ou choisissez-en un autre pour cet écran – HA Panel le recharge alors de lui-même. Signalez l’erreur avec les diagnostics de l’écran (voir *En savoir plus*)."
+    },
+    "card_error": {
+      "title": "{display} : {count} carte(s) non affichable(s)",
+      "description": "Sur {display}, ces cartes ont échoué et affichent une carte d’erreur à la place :\n\n{cards}\n\nLe reste du tableau de bord fonctionne. Signalez-le avec les diagnostics de l’écran (voir *En savoir plus*) pour que la carte soit corrigée."
     }
   },
   "exceptions": {

@@ -14,6 +14,16 @@ Il ne contient **aucune** adresse IP ou MAC, adresse e-mail, nom d'hôte, clé, 
 
 Écran hors ligne ? Le fichier contient quand même le dernier rapport de l'app reçu par Home Assistant.
 
+## Plantage, mode sans échec, cartes d’erreur
+
+À partir de l’app 3.3.4b7 avec l’intégration 3.1.3b6, les problèmes de l’écran apparaissent sous *Paramètres › Réparations* :
+
+- **HA Panel a planté** – l’app s’est fermée de façon inattendue. La réparation indique l’erreur et la ligne de code.
+- **HA Panel en mode sans échec** – l’app a planté trois fois en cinq minutes en affichant le tableau de bord et démarre maintenant sans lui, l’écran reste connecté. Dès que vous modifiez le tableau de bord dans Home Assistant ou en choisissez un autre pour l’écran, il est rechargé ; *Recharger le tableau de bord* sur l’écran fait de même.
+- **Carte(s) non affichable(s)** – une carte a échoué ; elle affiche une carte d’erreur, le reste du tableau de bord fonctionne.
+
+Pour les trois : joignez les diagnostics et le **YAML du tableau de bord** (tableau de bord › ⋮ › Modifier › ⋮ › Éditeur de configuration brute ; retirez ce qui est privé) – cela nous permet de reproduire le plantage sur nos écrans de test.
+
 ## 2. Facultatif : journal de débogage
 
 Seulement si nous le demandons, ou pour un problème d'installation ou côté Home Assistant : Paramètres › Appareils et services › HA Panel › ⋮ › **Activer la journalisation de débogage**, reproduire le problème, puis **Désactiver la journalisation de débogage**. Home Assistant télécharge le journal. Avec l'intégration 3.0.1b8 et l'app 3.1b7, les écrans passent en même temps en journalisation détaillée : leur journal, les valeurs des capteurs et les changements de luminosité arrivent dans le même fichier.

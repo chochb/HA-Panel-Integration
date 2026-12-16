@@ -83,6 +83,8 @@ async def _display(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, Any]
         "self_check": await selfcheck.async_run(hass, dev_id),
         "history": trace.get(hass).entries(dev_id),
         "dashboard_findings": _findings(hass, dev_id),
+        # ab 3.1.3b6 (Int#56): letzte Meldung zu Absturz/sicherem Modus/Kartenfehlern – bleibt auch offline erhalten
+        "health": hub.health.get(dev_id),
     }
     if not online:
         out["app_report"] = _CACHE.get(dev_id) or {"error": "display not connected"}
