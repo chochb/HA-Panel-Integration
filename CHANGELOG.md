@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.3b2
+
+Pairs with app 3.3.4b3.
+
+- Grafit cards placed by hand in a normal dashboard are drawn on the display ([#55](https://github.com/chochb/HA-Panel-Integration/issues/55)): `hapanel/dashboard/resolve` now also computes the `hp` of Grafit cards (`grafit-room`, `-card`, `-glance`, `-media`, `-key`, `-cameras`, at any depth) in a dashboard without strategies, with the card code from the Grafit resource and live updates like in the Grafit dashboard. Without the resource, or if the cards cannot be computed, the stored config is returned unchanged. App 3.3.4b3 asks for this; older apps keep loading such dashboards directly.
+- Wiki *Automatic dashboards*: Grafit cards in normal dashboards.
+
 ## 3.1.3b1
 
 Pairs with app 3.3.4b1.

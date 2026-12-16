@@ -622,6 +622,10 @@ class StrategyEngine:
         elif _inner_strategies(raw):
             # a normal dashboard with view or section strategies (automatic sections): the frontend expands them the same way
             stype = "inner"
+        elif _hp_card_tags(raw):
+            # ab 3.1.3b2 (Int#55): a normal dashboard with Grafit cards placed by hand. Nothing to expand, but the cards need
+            # their "hp" like in an automatic dashboard; without the card resource (or on any error) the config stays as stored
+            stype = "cards"
         else:
             return {"config": raw, "strategy": None, "ms": 0}
         if self._fe is None:
@@ -631,7 +635,14 @@ class StrategyEngine:
         if language not in self._tr:
             self._tr[language] = await self.hass.async_add_executor_job(_translations, self._fe.root, language)
         data = await self._hass_data(bridge, language)
-        scripts = await self._custom_scripts(bridge, raw) if stype.startswith("custom:") or _has_custom_views(raw) else []
+        if stype == "cards":
+            try:
+                scripts = await self._custom_scripts(bridge, raw, _hp_card_tags(raw))
+            except StrategyError as err:
+                _LOGGER.debug("Cards of %s without hp: %s", url_path, err)
+                return {"config": raw, "strategy": None, "ms": 0}
+        else:
+            scripts = await self._custom_scripts(bridge, raw) if stype.startswith("custom:") or _has_custom_views(raw) else []
         loop = self.hass.loop
 
         async def one(msg: dict[str, Any]) -> dict[str, Any]:
@@ -658,7 +669,13 @@ class StrategyEngine:
                 return [{"err": {"code": "failed", "message": str(err) or type(err).__name__}} for _ in msgs]
 
         kept: list[Any] = []
-        config = await self.hass.async_add_executor_job(self._run, raw, data, scripts, ws_sync, stype, kept.append)
+        try:
+            config = await self.hass.async_add_executor_job(self._run, raw, data, scripts, ws_sync, stype, kept.append)
+        except StrategyError as err:
+            if stype != "cards":
+                raise
+            _LOGGER.warning("Grafit cards of dashboard %s not computed: %s", url_path, err)
+            return {"config": raw, "strategy": None, "ms": 0}
         if kept:
             self._keep_ctx(key, kept[0])
         elif key is not None and key not in self._live_ctx:
@@ -731,9 +748,11 @@ class StrategyEngine:
             "state_translations": {**((tr_comp or {}).get("resources") or {}), **((tr_ent or {}).get("resources") or {})},
         }
 
-    async def _custom_scripts(self, bridge: _Bridge, raw: dict[str, Any]) -> list[tuple[str, str]]:
-        """Resource files (url, text) that define the custom strategy tags used in the config."""
-        tags = _custom_tags(raw)
+    async def _custom_scripts(self, bridge: _Bridge, raw: dict[str, Any],
+                              tags: list[str] | None = None) -> list[tuple[str, str]]:
+        """Resource files (url, text) that define the custom strategy tags used in the config (or the given card tags)."""
+        if tags is None:
+            tags = _custom_tags(raw)
         try:
             resources = await bridge.call({"type": "lovelace/resources"}) or []
         except StrategyError:
@@ -1065,6 +1084,29 @@ def _custom_tags(raw: dict[str, Any]) -> list[str]:
             for s in v.get("sections") or []:
                 if isinstance(s, dict):
                     add("section", (s.get("strategy") or {}).get("type"))
+    return tags
+
+
+# card elements whose "hp" the integration computes (strategy/cards.js); in a normal dashboard only Grafit for now (Int#55)
+_HP_CARD_RE = re.compile(r"^custom:(grafit-(?:room|card|glance|media|key|cameras))$")
+
+
+def _hp_card_tags(raw: Any) -> list[str]:
+    """Element names of cards with "hp" in a stored config (any depth: sections, stacks, grafit-columns)."""
+    tags: list[str] = []
+
+    def walk(o: Any) -> None:
+        if isinstance(o, dict):
+            m = _HP_CARD_RE.match(o["type"]) if isinstance(o.get("type"), str) else None
+            if m and m.group(1) not in tags:
+                tags.append(m.group(1))
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(raw.get("views") if isinstance(raw, dict) else None)
     return tags
 
 

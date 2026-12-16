@@ -51,6 +51,8 @@ Merci de [signaler](https://github.com/chochb/HA-Panel-Integration/issues/new) l
 - Le résultat est mis en cache et recalculé après des changements de registre ou de tableau de bord et toutes les 15 minutes.
 - Les cartes personnalisées d’une stratégie sont dessinées en natif quand HA Panel les connaît ; entités, tuiles, titres et
   textes viennent du code de la carte, l’app applique les états en direct.
+- Les cartes Grafit placées à la main dans un tableau de bord normal (pièce, accueil, glance, média, touche, caméras) sont
+  calculées de la même façon (intégration 3.1.3b2 et app 3.3.4b3 ou plus récentes) ; le reste du tableau reste tel qu’enregistré.
 - Pages préchargées : *Automatique* (2, 4 ou 6 selon la mémoire) ou 0–16. Une page coûte environ 5 Mo ; le préchargement
   s’arrête à 60 % de mémoire de l’app.
 

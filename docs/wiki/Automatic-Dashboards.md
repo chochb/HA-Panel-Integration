@@ -51,6 +51,8 @@ Please [report](https://github.com/chochb/HA-Panel-Integration/issues/new) strat
 - The result is cached and recomputed after registry or dashboard changes and every 15 minutes.
 - Custom cards of a strategy are drawn natively where HA Panel knows them; the integration takes their entities,
   tiles, headings and texts from the card's own code, the app applies the live states.
+- Grafit cards placed by hand in a normal dashboard (room, home, glance, media, key, cameras) are computed the same way
+  (integration 3.1.3b2 and app 3.3.4b3 or later); the rest of such a dashboard stays as stored.
 - Preloaded pages: *Automatic* (2, 4 or 6 by device memory) or 0–16. A page costs about 5 MB; pre-building stops at 60 % app memory.
 
 </details>

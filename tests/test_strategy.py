@@ -99,6 +99,89 @@ async def test_view_strategy_in_normal_dashboard(hass: HomeAssistant, hass_ws_cl
     assert "light.kitchen_ceiling" in str(views[1])
 
 
+def test_hp_card_tags() -> None:
+    """Int#55: Grafit cards placed by hand are found at any depth; other custom cards and strategies are not."""
+    from custom_components.hapanel.strategy import _hp_card_tags
+
+    cfg = {"views": [
+        {"cards": [{"type": "custom:grafit-key", "entity": "lock.x"}, {"type": "custom:mushroom-light-card"}]},
+        {"sections": [{"cards": [{"type": "custom:grafit-columns", "cards": [
+            {"type": "custom:grafit-glance", "topic": "lights"}, {"type": "custom:grafit-glance", "topic": "climate"}]}]}]},
+        {"strategy": {"type": "custom:grafit"}},
+    ]}
+    assert _hp_card_tags(cfg) == ["grafit-key", "grafit-glance"]
+    assert _hp_card_tags({"views": [{"cards": [{"type": "tile", "entity": "light.x"}]}]}) == []
+    assert _hp_card_tags({"strategy": {"type": "home"}}) == []
+
+
+async def _grafit_dashboard(hass, hass_ws_client, url, cfg):
+    ws = await hass_ws_client(hass)
+    await ws.send_json({"id": 1, "type": "lovelace/dashboards/create", "url_path": url, "title": "g", "mode": "storage"})
+    assert (await ws.receive_json())["success"]
+    await ws.send_json({"id": 2, "type": "lovelace/config/save", "url_path": url, "config": cfg})
+    assert (await ws.receive_json())["success"]
+    return ws
+
+
+_GRAFIT_CFG = {"views": [{"title": "Own", "type": "sections", "sections": [{"type": "grid", "cards": [
+    {"type": "heading", "heading": "Rooms"},
+    {"type": "custom:grafit-room", "area": "kitchen"},
+    {"type": "custom:grafit-columns", "cards": [{"type": "custom:grafit-glance", "topic": "lights"}]},
+]}]}]}
+
+
+async def test_grafit_cards_without_resource_stay_unchanged(hass: HomeAssistant, hass_ws_client) -> None:
+    """Int#55: without the Grafit resource the stored config comes back unchanged (no error, no strategy)."""
+    await _setup(hass)
+    await _grafit_dashboard(hass, hass_ws_client, "dash-grafit-none", _GRAFIT_CFG)
+    msg = await _resolve(hass, hass_ws_client, "dash-grafit-none")
+    assert msg["success"], msg
+    assert msg["result"]["strategy"] is None
+    assert msg["result"]["config"] == _GRAFIT_CFG
+
+
+async def test_grafit_cards_in_normal_dashboard(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None:
+    """Int#55: Grafit cards placed by hand in a normal dashboard get their hp (regions, key, live) like in the strategy.
+
+    Opt-in: HAPANEL_GRAFIT_JS = path of grafit-card.js (dnlbbrg/grafit-cards build). Runs on QuickJS, the engine of
+    Home Assistant OS (the live context stays open until unload)."""
+    import os
+    import shutil
+
+    from custom_components.hapanel import strategy
+
+    js = os.environ.get("HAPANEL_GRAFIT_JS")
+    if not js:
+        pytest.skip("HAPANEL_GRAFIT_JS not set")
+    pytest.importorskip("quickjs")
+    monkeypatch.setattr(strategy, "_engine_cls", strategy._QuickJS)
+    await _setup(hass)
+    www = hass.config.path("www", "community", "grafit-cards")
+    os.makedirs(www, exist_ok=True)
+    shutil.copy(js, os.path.join(www, "grafit-card.js"))
+    ws = await _grafit_dashboard(hass, hass_ws_client, "dash-grafit", _GRAFIT_CFG)
+    await ws.send_json({"id": 3, "type": "lovelace/resources/create", "res_type": "module",
+                        "url": "/local/community/grafit-cards/grafit-card.js?v=1"})
+    assert (await ws.receive_json())["success"]
+    msg = await _resolve(hass, hass_ws_client, "dash-grafit")
+    # the QuickJS worker thread is global: close the kept live context and stop the worker (HA's thread check after the test)
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    if strategy._JS_POOL is not None:
+        await hass.async_add_executor_job(strategy._JS_POOL.shutdown, True)
+        strategy._JS_POOL = None
+    assert msg["success"], msg
+    assert msg["result"]["strategy"] == "cards"
+    cards = msg["result"]["config"]["views"][0]["sections"][0]["cards"]
+    assert cards[0] == {"type": "heading", "heading": "Rooms"}
+    room, glance = cards[1], cards[2]["cards"][0]
+    for card, kind in ((room, "grafit-room"), (glance, "grafit-glance")):
+        hp = card.get("hp")
+        assert hp and hp["grafit"] == kind and hp["live"] and hp["key"], card
+        assert hp["regions"], hp
+
+
 def test_live_card_helpers() -> None:
     """Live cards (Grafit): found by key, replaced in place, ignored when comparing the rest of the config."""
     from custom_components.hapanel.strategy import _live_cards, _replace_live, _without_live
