@@ -12,8 +12,8 @@ HA Panel dessine la carte [HOMEii Music Flow](https://github.com/r11a/homeii-mus
 
 | Domaine | Natif |
 |---|---|
-| Lecteur | pochette, titre, progression, précédent/lecture/suivant, volume, muet, boutons ± (`mobile_volume_step_buttons`) |
-| Éventail d'actions | aléatoire, répétition, favori, file d'attente, lecteurs, groupe, transfert |
+| Lecteur | pochette, titre, progression, précédent/lecture/suivant, volume, muet, boutons ± (`mobile_volume_step_buttons`), molette de volume (toucher le pourcentage, `volume_wheel`) |
+| Éventail d'actions | aléatoire, répétition, favori, file d'attente, lecteurs, groupe, transfert; avec `mobile_quick_actions` aussi minuterie, paroles (Music Assistant, avec `lrclib_lyrics_enabled` aussi lrclib.net), Queue Flow (pochettes de la file, toucher pour y aller), radio du titre, historique |
 | File d'attente | lire, lire ensuite, monter/descendre, retirer, vider |
 | Lecteurs | choisir un lecteur, volume, muet, déplacer la file ici, rejoindre/quitter/dissoudre un groupe |
 | Bibliothèque | playlists, artistes, albums, titres, radio, podcasts, filtre favoris (`mobile_library_tabs`) ; ouvrir album, playlist, artiste |
@@ -27,15 +27,12 @@ Si l'un de ces extras est **activé** dans la carte, le panneau affiche un probl
 | Option | Extra |
 |---|---|
 | `screensaver_enabled` | écran de veille propre à la carte (utiliser [l'écran de veille HA Panel](Screensaver.fr.md)) |
-| `lrclib_lyrics_enabled` | paroles |
 | `ambient_light_enabled` | lumière d'ambiance selon la pochette |
 | `voice_assistant_enabled` | assistant vocal et dictée dans la carte |
 | `radio_shortcuts_enabled` | raccourcis radio (utiliser l'onglet radio de la bibliothèque) |
-| `volume_wheel` | molette de volume (un curseur est affiché) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | bouton marche/arrêt et boutons supplémentaires |
 | `hotel_mode`, `night_mode` | mode hôtel, mode nuit |
 | `mobile_home_shortcut`, `mobile_show_up_next`, `mobile_cover_flow` | raccourci accueil, aperçu « à suivre », cover flow |
-| `mobile_quick_actions` | actions rapides autres que *like* et *queue* (minuterie, paroles, queue flow, radio, historique) |
 
 Non prévu : annonces (TTS) et Sendspin (navigateur comme lecteur). Toutes les autres options de l'original fonctionnent ou n'ont aucun effet sur un panneau mural ; la liste complète se trouve dans [Cartes prises en charge](Cards.fr.md).
 

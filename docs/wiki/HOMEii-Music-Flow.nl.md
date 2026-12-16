@@ -12,8 +12,8 @@ HA Panel tekent de kaart [HOMEii Music Flow](https://github.com/r11a/homeii-musi
 
 | Onderdeel | Native |
 |---|---|
-| Speler | hoes, titel, voortgang, vorige/afspelen/volgende, volume, dempen, ±-knoppen (`mobile_volume_step_buttons`) |
-| Actiewaaier | shuffle, herhalen, favoriet, wachtrij, spelers, groep, overdragen |
+| Speler | hoes, titel, voortgang, vorige/afspelen/volgende, volume, dempen, ±-knoppen (`mobile_volume_step_buttons`), volumewiel (tik op het percentage, `volume_wheel`) |
+| Actiewaaier | shuffle, herhalen, favoriet, wachtrij, spelers, groep, overdragen; met `mobile_quick_actions` ook slaaptimer, songtekst (Music Assistant, met `lrclib_lyrics_enabled` ook lrclib.net), Queue Flow (hoezen van de wachtrij, tikken springt erheen), nummerradio, geschiedenis |
 | Wachtrij | afspelen, hierna afspelen, omhoog/omlaag, verwijderen, leegmaken |
 | Spelers | speler kiezen, volume, dempen, wachtrij hierheen verplaatsen, groep vormen/verlaten/opheffen |
 | Bibliotheek | afspeellijsten, artiesten, albums, nummers, radio, podcasts, favorietenfilter (`mobile_library_tabs`); album, afspeellijst, artiest openen |
@@ -27,15 +27,12 @@ Staat een van deze extra's in de kaart **aan**, dan toont het display een meldin
 | Optie | Extra |
 |---|---|
 | `screensaver_enabled` | eigen schermbeveiliging van de kaart (gebruik de [HA Panel-schermbeveiliging](Screensaver.nl.md)) |
-| `lrclib_lyrics_enabled` | songteksten |
 | `ambient_light_enabled` | sfeerlicht op basis van de hoeskleuren |
 | `voice_assistant_enabled` | spraakassistent en dicteren in de kaart |
 | `radio_shortcuts_enabled` | radiosnelkeuze (gebruik het radiotabblad van de bibliotheek) |
-| `volume_wheel` | volumewiel (er wordt een schuifregelaar getoond) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | aan/uit-knop en extra knoppen |
 | `hotel_mode`, `night_mode` | hotelmodus, nachtmodus |
 | `mobile_home_shortcut`, `mobile_show_up_next`, `mobile_cover_flow` | home-snelkoppeling, voorvertoning „hierna”, cover flow |
-| `mobile_quick_actions` | snelacties anders dan *like* en *queue* (timer, songteksten, queue flow, radio, geschiedenis) |
 
 Niet gepland: omroepen (TTS) en Sendspin (browser als speler). Alle andere opties van het origineel werken of hebben op een wanddisplay geen effect; de volledige lijst staat bij [Ondersteunde kaarten](Cards.nl.md).
 

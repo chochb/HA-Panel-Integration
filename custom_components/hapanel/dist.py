@@ -134,6 +134,19 @@ def _clear(directory: Path) -> None:
         f.unlink(missing_ok=True)
 
 
+def _release_key(rel: dict[str, Any]) -> tuple[Any, ...]:
+    """ab 3.1.3b4: nach Version sortieren (v3.3.4b4 vor v3.3.4b3), auch wenn GitHub b3 nach b4 veröffentlicht hat
+    (gleichzeitig gepushte Tags); ohne lesbare Version nach Veröffentlichung wie bisher."""
+    when = str(rel.get("published_at") or rel.get("created_at") or "")
+    tag = str(rel.get("tag_name") or "")
+    m = re.fullmatch(r"v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:(a|b|rc)(\d+))?", tag)
+    if not m:
+        return (0, (), when)
+    nums = tuple(int(x or 0) for x in m.group(1, 2, 3))
+    pre = ({"a": 0, "b": 1, "rc": 2}[m[4]], int(m[5])) if m[4] else (3, 0)
+    return (1, nums + pre, when)
+
+
 async def async_fetch_beta(hass: HomeAssistant, source: str | None, beta_source: str | None) -> dict[str, Any]:
     """Beta holen (ab 0.57.0). Ohne Beta-Quelle oder wenn das neueste Release keine Beta ist: Beta-Ordner leeren."""
     directory = installer.apk_path(hass).parent / BETA_DIR
@@ -153,7 +166,7 @@ async def async_fetch_beta(hass: HomeAssistant, source: str | None, beta_source:
             # ab 0.59.0b2: GitHub listet das als „latest“ markierte Release zuerst → nach Veröffentlichung sortieren
             cand = [x for x in releases if isinstance(x, dict) and not x.get("draft")
                     and any(a.get("name") == installer.INFO_NAME for a in x.get("assets") or [])]
-            cand.sort(key=lambda x: str(x.get("published_at") or x.get("created_at") or ""), reverse=True)
+            cand.sort(key=_release_key, reverse=True)
             rel = cand[0] if cand else None
             if rel and rel.get("prerelease") and isinstance(rel.get("tag_name"), str):
                 base = f"https://github.com/{m[1]}/{m[2]}/releases/download/{rel['tag_name']}"

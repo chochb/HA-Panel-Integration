@@ -12,8 +12,8 @@ HA Panel dibuja la tarjeta [HOMEii Music Flow](https://github.com/r11a/homeii-mu
 
 | Área | Nativo |
 |---|---|
-| Reproductor | carátula, título, progreso, anterior/reproducir/siguiente, volumen, silencio, botones ± (`mobile_volume_step_buttons`) |
-| Abanico de acciones | aleatorio, repetir, favorito, cola, reproductores, grupo, transferir |
+| Reproductor | carátula, título, progreso, anterior/reproducir/siguiente, volumen, silencio, botones ± (`mobile_volume_step_buttons`), rueda de volumen (tocar el porcentaje, `volume_wheel`) |
+| Abanico de acciones | aleatorio, repetir, favorito, cola, reproductores, grupo, transferir; con `mobile_quick_actions` también temporizador, letra (Music Assistant, con `lrclib_lyrics_enabled` también lrclib.net), Queue Flow (portadas de la cola, tocar para saltar), radio de la canción, historial |
 | Cola | reproducir, reproducir a continuación, subir/bajar, quitar, vaciar |
 | Reproductores | elegir reproductor, volumen, silencio, mover la cola aquí, unirse/salir/disolver grupos |
 | Biblioteca | listas, artistas, álbumes, canciones, radio, podcasts, filtro de favoritos (`mobile_library_tabs`); abrir álbum, lista, artista |
@@ -27,15 +27,12 @@ Si uno de estos extras está **activado** en la tarjeta, el display muestra un a
 | Opción | Extra |
 |---|---|
 | `screensaver_enabled` | salvapantallas propio de la tarjeta (usa el [salvapantallas de HA Panel](Screensaver.es.md)) |
-| `lrclib_lyrics_enabled` | letras |
 | `ambient_light_enabled` | luz ambiental según la carátula |
 | `voice_assistant_enabled` | asistente de voz y dictado en la tarjeta |
 | `radio_shortcuts_enabled` | accesos rápidos de radio (usa la pestaña radio de la biblioteca) |
-| `volume_wheel` | rueda de volumen (se muestra un control deslizante) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | botón de encendido y botones adicionales |
 | `hotel_mode`, `night_mode` | modo hotel, modo noche |
 | `mobile_home_shortcut`, `mobile_show_up_next`, `mobile_cover_flow` | acceso directo a inicio, vista previa «a continuación», cover flow |
-| `mobile_quick_actions` | acciones rápidas distintas de *like* y *queue* (temporizador, letras, queue flow, radio, historial) |
 
 No previsto: anuncios (TTS) y Sendspin (navegador como reproductor). Todas las demás opciones del original funcionan o no tienen efecto en un display de pared; la lista completa está en [Tarjetas compatibles](Cards.es.md).
 

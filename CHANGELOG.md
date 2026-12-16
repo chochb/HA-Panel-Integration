@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.3b4
+
+Pairs with app 3.3.4b5.
+
+- Wiki *HOMEii Music Flow* and *Supported cards*: sleep timer, lyrics, Queue Flow, track radio, history and the volume wheel are native from app 3.3.4b5; the rows for `volume_wheel`, `lrclib_lyrics_enabled` and the quick actions are gone from the „not native“ list. The studio shortcut and theme toggle (no effect on a wall display) are no longer listed either.
+- Fix: on the beta channel the newest version is now picked by version number, not by publish time – before, HA offered app 3.3.4b3 instead of 3.3.4b4 because 3.3.4b3 was published a few seconds later.
+
 ## 3.1.3b3
 
 Pairs with app 3.3.4b3.

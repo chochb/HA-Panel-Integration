@@ -12,8 +12,8 @@ HA Panel disegna la scheda [HOMEii Music Flow](https://github.com/r11a/homeii-mu
 
 | Area | Nativo |
 |---|---|
-| Lettore | copertina, titolo, avanzamento, precedente/play/successivo, volume, muto, pulsanti ± (`mobile_volume_step_buttons`) |
-| Ventaglio azioni | casuale, ripeti, preferito, coda, lettori, gruppo, trasferisci |
+| Lettore | copertina, titolo, avanzamento, precedente/play/successivo, volume, muto, pulsanti ± (`mobile_volume_step_buttons`), rotella del volume (tocca la percentuale, `volume_wheel`) |
+| Ventaglio azioni | casuale, ripeti, preferito, coda, lettori, gruppo, trasferisci; con `mobile_quick_actions` anche timer di spegnimento, testo (Music Assistant, con `lrclib_lyrics_enabled` anche lrclib.net), Queue Flow (copertine della coda, tocca per saltare), radio del brano, cronologia |
 | Coda | riproduci, riproduci dopo, su/giù, rimuovi, svuota |
 | Lettori | scegli lettore, volume, muto, sposta la coda qui, unisci/lascia/sciogli gruppi |
 | Libreria | playlist, artisti, album, brani, radio, podcast, filtro preferiti (`mobile_library_tabs`); apri album, playlist, artista |
@@ -27,15 +27,12 @@ Se uno di questi extra è **attivato** nella scheda, il display mostra un avviso
 | Opzione | Extra |
 |---|---|
 | `screensaver_enabled` | salvaschermo proprio della scheda (usa il [salvaschermo di HA Panel](Screensaver.it.md)) |
-| `lrclib_lyrics_enabled` | testi |
 | `ambient_light_enabled` | luce ambientale dai colori della copertina |
 | `voice_assistant_enabled` | assistente vocale e dettatura nella scheda |
 | `radio_shortcuts_enabled` | scorciatoie radio (usa la scheda radio della libreria) |
-| `volume_wheel` | rotella del volume (viene mostrato un cursore) |
 | `power_button_enabled`, `aux_button_2…4_enabled` | pulsante di accensione e pulsanti aggiuntivi |
 | `hotel_mode`, `night_mode` | modalità hotel, modalità notte |
 | `mobile_home_shortcut`, `mobile_show_up_next`, `mobile_cover_flow` | scorciatoia home, anteprima «a seguire», cover flow |
-| `mobile_quick_actions` | azioni rapide diverse da *like* e *queue* (timer, testi, queue flow, radio, cronologia) |
 
 Non previsto: annunci (TTS) e Sendspin (browser come lettore). Tutte le altre opzioni dell'originale funzionano o non hanno effetto su un display a parete; l'elenco completo è in [Schede supportate](Cards.it.md).
 
