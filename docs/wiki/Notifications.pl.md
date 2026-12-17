@@ -77,6 +77,7 @@ Rozmieszczenie określa, gdzie plakietki na żywo pojawiają się wśród istnie
 | `sound` | `true` / `false` dla powiadomienia |
 | `live_update`, `progress`, `progress_max` | aktywność na żywo z paskiem postępu |
 | `chronometer`, `when`, `when_relative` | aktywność na żywo z odliczaniem |
+| `end_when` | `{entity_id: sensor.pralka, state: [off, idle]}` kończy aktywność na żywo samoczynnie, gdy encja osiągnie jeden z tych stanów lub przestanie istnieć – także po restarcie Home Assistant, gdy automatyzacja, która miała wysłać `clear_notification`, została przerwana (integracja 3.1.4b2+). Bez `timeout` i bez `end_when` aktywność na żywo kończy się 8 godzin po ostatniej aktualizacji |
 | `tap_action`, `hold_action` | jak na pulpicie: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; lub `clickAction` / `longClickAction` jako tekst (ścieżka, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (lub `clickAction: entityId:<id>`) | stuknięcie otwiera widok z encją i jej oknem szczegółów |
 | `card` | konfiguracja karty jak na pulpicie lub lista: stuknięcie powiadomienia pokazuje ją jako pop-up |

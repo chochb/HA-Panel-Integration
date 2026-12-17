@@ -77,6 +77,7 @@ Einsortieren: wo das Live-Badge zwischen den vorhandenen Badges steht – links 
 | `sound` | `true` / `false` je Mitteilung |
 | `live_update`, `progress`, `progress_max` | Live-Aktivität mit Fortschrittsbalken |
 | `chronometer`, `when`, `when_relative` | Live-Aktivität mit Countdown |
+| `end_when` | `{entity_id: sensor.waschmaschine, state: [off, idle]}` beendet die Live-Aktivität von selbst, sobald die Entität einen dieser Zustände erreicht oder nicht mehr existiert – auch nach einem Home-Assistant-Neustart, wenn die Automation mit dem `clear_notification` abgebrochen wurde (Integration ab 3.1.4b2). Ohne `timeout` und ohne `end_when` endet eine Live-Aktivität 8 Stunden nach ihrer letzten Aktualisierung |
 | `tap_action`, `hold_action` | wie im Dashboard: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; oder `clickAction` / `longClickAction` als Text (Pfad, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (oder `clickAction: entityId:<id>`) | Tippen öffnet die Ansicht mit der Entität und ihren Mehr-Infos-Dialog |
 | `card` | eine Kartenkonfiguration wie im Dashboard, oder eine Liste von Karten: Tippen auf die Mitteilung zeigt sie als Pop-up |

@@ -23,10 +23,11 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.core import HomeAssistant, ServiceCall, callback
+from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
+from homeassistant.core import CoreState, Event, HomeAssistant, ServiceCall, callback
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.dispatcher import async_dispatcher_send
-from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers.event import async_track_state_change_event, async_track_time_interval
 from homeassistant.helpers.service import async_set_service_schema
 from homeassistant.helpers.storage import Store
 from homeassistant.util import slugify
@@ -43,6 +44,9 @@ MAX_PER_DEVICE = 50
 MUTE_FOREVER = -1
 # ohne timeout: wie lange eine (nicht wegegewischte) Mitteilung höchstens gepuffert wird
 MAX_AGE = 7 * 24 * 3600
+# ab 3.1.4b2: Live-Aktivität ohne timeout und ohne end_when endet 8 h nach der letzten Aktualisierung (wie iOS),
+# damit sie nicht tagelang stehen bleibt, wenn das clear_notification ausbleibt (z. B. HA-Neustart mitten in der Automation)
+LIVE_MAX_AGE = 8 * 3600
 PURGE_INTERVAL = timedelta(seconds=30)
 
 EVENT_ACTION = "mobile_app_notification_action"
@@ -75,7 +79,10 @@ SERVICE_FIELDS = {
                        "live_update, progress, progress_max, chronometer, when, when_relative, tap_action, hold_action, "
                        "entity_id bzw. clickAction/uri „entityId:<id>“ (Tippen öffnet die Ansicht mit der Entität und Mehr-Infos); "
                        "ab 2.4.7: card (Karte oder Liste wie im Dashboard, Tippen zeigt sie als Pop-up), card_size "
-                       "(normal/wide/fullscreen), popup (Karte sofort zeigen).",
+                       "(normal/wide/fullscreen), popup (Karte sofort zeigen); ab 3.1.4b2: end_when {entity_id, state} "
+                       "(Live-Aktivität endet von selbst, wenn die Entität einen dieser Zustände erreicht oder nicht mehr "
+                       "existiert, auch nach einem HA-Neustart). Live-Aktivitäten ohne timeout und ohne end_when enden "
+                       "8 h nach der letzten Aktualisierung.",
         "example": {"tag": "waschmaschine", "live_update": True, "progress": 40, "progress_max": 100,
                     "notification_icon": "mdi:washing-machine", "color": "#ff9800"},
         "selector": {"object": {}},
@@ -106,6 +113,21 @@ def _num(v: Any) -> float | None:
         return None
 
 
+def end_when(data: dict[str, Any] | None) -> tuple[str, set[str]] | None:
+    """data.end_when → (entity_id, Zielzustände) oder None (ab 3.1.4b2)."""
+    raw = (data or {}).get("end_when")
+    if not isinstance(raw, dict):
+        return None
+    ent = str(raw.get("entity_id") or "").strip()
+    states = raw.get("state")
+    if isinstance(states, (str, int, float, bool)):
+        states = [states]
+    if not ent or "." not in ent or not isinstance(states, list):
+        return None
+    targets = {str(x).lower() if isinstance(x, bool) else str(x) for x in states if str(x).strip()}
+    return (ent, targets) if targets else None
+
+
 def build(message: str, title: str | None, data: dict[str, Any] | None, now: float | None = None) -> dict[str, Any]:
     """Mitteilung für das Display aus den Dienstdaten (Companion-Format); Zeiten absolut in ms."""
     now = time.time() if now is None else now
@@ -115,6 +137,8 @@ def build(message: str, title: str | None, data: dict[str, Any] | None, now: flo
     timeout = _num(data.get("timeout"))
     if timeout and timeout > 0:
         n["expires"] = int((now + timeout) * 1000)
+    elif _true(data.get("live_update")) and end_when(data) is None:
+        n["expires"] = int((now + LIVE_MAX_AGE) * 1000)
     when = _num(data.get("when"))
     if when is not None:
         rel = data.get("when_relative") in (True, "true", "True", 1)
@@ -171,6 +195,9 @@ class Notifier:
         self.mute: dict[str, int] = {}  # dev_id -> bis (ms) bzw. MUTE_FOREVER
         self.badges: dict[str, dict[str, Any]] = {}  # dev_id -> Dynamic-Badge-Einstellungen
         self._unsub = None
+        self._unsub_end = None  # Beobachtung der end_when-Entitäten
+        self._end_entities: frozenset[str] = frozenset()
+        self._unsub_started = None
 
     async def async_load(self) -> None:
         data = await self._store.async_load() or {}
@@ -178,11 +205,24 @@ class Notifier:
         self.mute = {k: int(v) for k, v in (data.get("mute") or {}).items() if isinstance(v, (int, float))}
         self.badges = {k: badge_config(v) for k, v in (data.get("badges") or {}).items() if isinstance(v, dict)}
         self._unsub = async_track_time_interval(self.hass, self._purge, PURGE_INTERVAL)
+        self._watch_end()
+        # nach einem HA-Neustart: erst prüfen, wenn alle Integrationen ihre Entitäten angelegt haben
+        if self.hass.state is CoreState.running:
+            self._check_end()
+        elif self._unsub_started is None:
+            self._unsub_started = self.hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, self._on_started)
 
     def async_unload(self) -> None:
         if self._unsub:
             self._unsub()
             self._unsub = None
+        if self._unsub_end:
+            self._unsub_end()
+            self._unsub_end = None
+        self._end_entities = frozenset()
+        if self._unsub_started:
+            self._unsub_started()
+            self._unsub_started = None
         for name in self.services.values():
             self.hass.services.async_remove(NOTIFY_DOMAIN, name)
         self.services.clear()
@@ -192,7 +232,56 @@ class Notifier:
 
     def _changed(self, dev_id: str) -> None:
         self._save()
+        self._watch_end()
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
+    # --- Ende an Entität gebunden (end_when, ab 3.1.4b2) -------------------------------------------------------
+
+    def _bound(self) -> list[tuple[str, str, str, set[str]]]:
+        """(dev_id, tag, entity_id, Zielzustände) aller offenen Mitteilungen mit end_when."""
+        out = []
+        for dev_id, lst in self.items.items():
+            for n in lst:
+                ew = end_when(n.get("data"))
+                if ew:
+                    out.append((dev_id, n.get("tag", ""), ew[0], ew[1]))
+        return out
+
+    @callback
+    def _watch_end(self) -> None:
+        ents = frozenset(e for _d, _t, e, _s in self._bound())
+        if ents == self._end_entities:
+            return
+        if self._unsub_end:
+            self._unsub_end()
+            self._unsub_end = None
+        self._end_entities = ents
+        if ents:
+            self._unsub_end = async_track_state_change_event(self.hass, list(ents), self._on_state)
+
+    @callback
+    def _on_started(self, _event: Event) -> None:
+        self._unsub_started = None
+        self._check_end()
+
+    @callback
+    def _on_state(self, event: Event) -> None:
+        self._check_end(event.data.get("entity_id"))
+
+    @callback
+    def _check_end(self, only: str | None = None) -> None:
+        """Gebundene Mitteilungen beenden, deren Entität im Zielzustand ist oder nicht mehr existiert."""
+        for dev_id, tag, ent, targets in self._bound():
+            if only is not None and ent != only:
+                continue
+            st = self.hass.states.get(ent)
+            # fehlt die Entität während HA läuft, wird sie meist nur neu geladen (Integration neu laden) → abwarten;
+            # fehlt sie nach dem Start, gibt es sie nicht mehr
+            if st is None and only is not None:
+                continue
+            if st is None or st.state in targets:
+                _LOGGER.debug("Mitteilung %s an %s beendet (end_when %s = %s)", tag, dev_id, ent, st.state if st else None)
+                self.clear(dev_id, tag)
 
     # --- Dienste -----------------------------------------------------------------------------------------------
 

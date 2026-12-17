@@ -77,6 +77,7 @@ Plaatsing bepaalt waar live-badges tussen bestaande badges verschijnen: ervoor, 
 | `sound` | `true` / `false` per melding |
 | `live_update`, `progress`, `progress_max` | live-activiteit met voortgangsbalk |
 | `chronometer`, `when`, `when_relative` | live-activiteit met afteller |
+| `end_when` | `{entity_id: sensor.wasmachine, state: [off, idle]}` beëindigt de live-activiteit vanzelf zodra de entiteit een van deze toestanden bereikt of niet meer bestaat – ook na een herstart van Home Assistant, als de automatisering die `clear_notification` zou sturen werd afgebroken (integratie 3.1.4b2+). Zonder `timeout` en zonder `end_when` eindigt een live-activiteit 8 uur na de laatste update |
 | `tap_action`, `hold_action` | zoals in het dashboard: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; of `clickAction` / `longClickAction` als tekst (pad, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (of `clickAction: entityId:<id>`) | tikken opent de weergave met de entiteit en haar meer-info-venster |
 | `card` | een kaartconfiguratie zoals in het dashboard, of een lijst kaarten: tikken op de melding toont ze als pop-up |

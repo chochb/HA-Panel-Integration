@@ -77,6 +77,7 @@ Placement controls where live badges appear among existing badges: before, cente
 | `sound` | `true` / `false` per notification |
 | `live_update`, `progress`, `progress_max` | live activity with progress bar |
 | `chronometer`, `when`, `when_relative` | live activity with countdown |
+| `end_when` | `{entity_id: sensor.washer, state: [off, idle]}` ends the live activity by itself as soon as the entity reaches one of these states, or no longer exists – also after a Home Assistant restart, when the automation that would have sent `clear_notification` was aborted (integration 3.1.4b2+). Without `timeout` and without `end_when`, a live activity ends 8 hours after its last update |
 | `tap_action`, `hold_action` | like in the dashboard: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; or `clickAction` / `longClickAction` as text (path, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (or `clickAction: entityId:<id>`) | tap opens the view that shows the entity and its more-info dialog |
 | `card` | A card config like in the dashboard, or a list of cards: tapping the notification shows it as a pop-up |

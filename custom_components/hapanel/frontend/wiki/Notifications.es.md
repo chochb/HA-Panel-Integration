@@ -77,6 +77,7 @@ La ubicación determina dónde aparecen las insignias en vivo entre las existent
 | `sound` | `true` / `false` por notificación |
 | `live_update`, `progress`, `progress_max` | actividad en directo con barra de progreso |
 | `chronometer`, `when`, `when_relative` | actividad en directo con cuenta atrás |
+| `end_when` | `{entity_id: sensor.lavadora, state: [off, idle]}` termina la actividad en directo por sí sola en cuanto la entidad alcanza uno de estos estados o deja de existir – también tras reiniciar Home Assistant, si la automatización que iba a enviar `clear_notification` se interrumpió (integración 3.1.4b2+). Sin `timeout` ni `end_when`, una actividad en directo termina 8 horas después de su última actualización |
 | `tap_action`, `hold_action` | como en el panel: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; o `clickAction` / `longClickAction` como texto (ruta, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (o `clickAction: entityId:<id>`) | tocar abre la vista con la entidad y su diálogo de más información |
 | `card` | una configuración de tarjeta como en el panel, o una lista: tocar la notificación la muestra como pop-up |

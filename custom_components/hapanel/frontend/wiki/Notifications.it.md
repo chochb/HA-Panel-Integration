@@ -77,6 +77,7 @@ Il posizionamento stabilisce dove appaiono i badge live tra quelli esistenti: pr
 | `sound` | `true` / `false` per notifica |
 | `live_update`, `progress`, `progress_max` | attività live con barra di avanzamento |
 | `chronometer`, `when`, `when_relative` | attività live con conto alla rovescia |
+| `end_when` | `{entity_id: sensor.lavatrice, state: [off, idle]}` termina da sola l’attività live appena l’entità raggiunge uno di questi stati o non esiste più – anche dopo un riavvio di Home Assistant, se l’automazione che doveva inviare `clear_notification` è stata interrotta (integrazione 3.1.4b2+). Senza `timeout` né `end_when`, un’attività live termina 8 ore dopo l’ultimo aggiornamento |
 | `tap_action`, `hold_action` | come nella plancia: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; oppure `clickAction` / `longClickAction` come testo (percorso, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (o `clickAction: entityId:<id>`) | il tocco apre la vista con l'entità e la sua finestra di dettaglio |
 | `card` | una configurazione di scheda come nella plancia, o una lista: il tocco sulla notifica la mostra come pop-up |

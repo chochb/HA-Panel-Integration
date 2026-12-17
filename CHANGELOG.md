@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4b2
+
+Beta on top of 3.1.4b1. Pairs with app 3.3.5b1 (no app change needed).
+
+- **Live activities no longer get stuck** when the `clear_notification` never comes, for example because Home Assistant restarted while the automation was waiting:
+  - New `data.end_when` (`entity_id` + `state`, one value or a list): the activity ends by itself as soon as the entity reaches one of these states. The integration also checks it right after Home Assistant has started, so an activity whose washing machine finished during a restart is gone too. If the entity no longer exists after the start, the activity ends as well.
+  - A live activity without `timeout` and without `end_when` now ends 8 hours after its last update (like live activities on iOS), instead of staying up to 7 days. Normal notifications keep the 7 days.
+
 ## 3.1.4b1
 
 Beta on top of stable 3.1.3 (continues the former beta 3.1.3b7). Pairs with app 3.3.5b1.
