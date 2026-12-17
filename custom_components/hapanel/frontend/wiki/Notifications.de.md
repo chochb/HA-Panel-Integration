@@ -179,6 +179,11 @@ Ansicht weiter, neben deinen normalen Badges:
 - **Tippen:** zeigt die Live-Aktivität wieder. **Halten**, oder Tippen auf die Live-Aktivität selbst, öffnet den
   Mehr-Infos-Dialog von `data.entity_id` als Pop-up. In HA (*Live-Badges* › *Tippen auf ein Badge*) lässt sich das
   tauschen: Tippen = Entität, Halten = Aktivität.
+- **Musik** (ab App 3.3.5b2 / Integration 3.1.4b3): Ist `data.entity_id` ein Mediaplayer, öffnet Tippen (bzw. die
+  Entität-Geste) nach *Live-Badges* › *Tippen auf Musik*: **HOMEii-Pop-up** (Standard) – [HOMEii Music Flow](HOMEii-Music-Flow.de.md)
+  mit dem angetippten Player, Einstellungen von der HOMEii-Karte des Dashboards (ohne HOMEii Flow Engine: Mehr-Infos);
+  **Seite öffnen** – gewählte Ansicht (auch Unteransicht) eines Dashboards; **Mehr-Infos** – wie bisher. Gilt auch für
+  Musik im Bildschirmschoner. `data.card` oder `clickAction` in der Mitteilung haben Vorrang.
 - Updates mit demselben `tag` aktualisieren das Badge; `clear_notification` entfernt es.
 
 Am Display (Einstellungsseite › *Mitteilungen*):

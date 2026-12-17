@@ -179,6 +179,11 @@ badge** in the badge row at the top of the view, next to your normal badges:
   activity ends.
 - **Tap:** shows the live activity again. **Hold**, or tapping the live activity itself, opens the more-info
   dialog of `data.entity_id` as a pop-up. In HA (*Live badges* › *Tapping a badge*) you can swap this: tap = entity, hold = activity.
+- **Music** (from app 3.3.5b2 / integration 3.1.4b3): if `data.entity_id` is a media player, tapping (or the entity
+  gesture) follows *Live badges* › *Tap on music*: **HOMEii pop-up** (default) – [HOMEii Music Flow](HOMEii-Music-Flow.md)
+  with the tapped player, settings taken from the dashboard's HOMEii card (without HOMEii Flow Engine: more info);
+  **Open page** – the chosen view (subviews too) of a dashboard; **More info** – as before. Also applies to music in
+  the screensaver. `data.card` or `clickAction` in the notification take precedence.
 - Updates with the same `tag` update the badge; `clear_notification` removes it.
 
 Settings on the display (settings page › *Notifications*):

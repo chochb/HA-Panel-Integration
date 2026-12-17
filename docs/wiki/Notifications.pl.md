@@ -179,6 +179,11 @@ widoku, obok zwykłych plakietek:
 - **Stuknięcie:** znów pokazuje aktywność. **Przytrzymanie** lub stuknięcie samej aktywności otwiera okno szczegółów
   `data.entity_id` jako pop-up. W HA (*Plakietki na żywo* › *Dotknięcie plakietki*) można to odwrócić: stuknięcie = encja,
   przytrzymanie = aktywność.
+- **Muzyka** (od aplikacji 3.3.5b2 / integracji 3.1.4b3): jeśli `data.entity_id` to odtwarzacz, dotknięcie (lub gest
+  encji) działa wg *Plakietki na żywo* › *Dotknięcie muzyki*: **Okno HOMEii** (domyślnie) –
+  [HOMEii Music Flow](HOMEii-Music-Flow.pl.md) z dotkniętym odtwarzaczem, ustawienia z karty HOMEii pulpitu (bez
+  HOMEii Flow Engine: więcej informacji); **Otwórz stronę** – wybrany widok (także podwidoki); **Więcej informacji** –
+  jak dotąd. Dotyczy też muzyki w wygaszaczu. `data.card` lub `clickAction` mają pierwszeństwo.
 - Aktualizacje z tym samym `tag` odświeżają plakietkę; `clear_notification` ją usuwa.
 
 Na wyświetlaczu (strona ustawień › *Powiadomienia*):

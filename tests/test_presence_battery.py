@@ -91,6 +91,12 @@ def test_badge_modes():
     assert notifications.badge_config(None)["badge_tap"] == "live"
     assert notifications.badge_config({"badge_tap": "entity"})["badge_tap"] == "entity"
     assert notifications.badge_config({"badge_tap": "x"})["badge_tap"] == "live"
+    # ab 3.1.4b3: Tippen auf Musik
+    assert notifications.badge_config(None)["music_tap"] == "homeii"
+    assert notifications.badge_config(None)["music_path"] == ""
+    assert notifications.badge_config({"music_tap": "page", "music_path": " /db-wohnzimmer/homeii "})["music_path"] == "/db-wohnzimmer/homeii"
+    assert notifications.badge_config({"music_tap": "page"})["music_tap"] == "page"
+    assert notifications.badge_config({"music_tap": "x", "music_path": 3})["music_tap"] == "homeii"
 
 
 async def test_presence_resolve_target(hass):

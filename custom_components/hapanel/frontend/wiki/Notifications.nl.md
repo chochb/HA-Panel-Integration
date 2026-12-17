@@ -178,6 +178,11 @@ naast je gewone badges:
 - **Tikken:** toont de live-activiteit opnieuw. **Vasthouden**, of tikken op de activiteit zelf, opent het meer-info-venster
   van `data.entity_id` als pop-up. In HA (*Live-badges* › *Tikken op een badge*) kun je dit omdraaien: tikken = entiteit,
   vasthouden = activiteit.
+- **Muziek** (vanaf app 3.3.5b2 / integratie 3.1.4b3): is `data.entity_id` een mediaspeler, dan volgt tikken (of het
+  entiteitgebaar) *Live-badges* › *Tikken op muziek*: **HOMEii-pop-up** (standaard) –
+  [HOMEii Music Flow](HOMEii-Music-Flow.nl.md) met de aangetikte speler, instellingen van de HOMEii-kaart van het
+  dashboard (zonder HOMEii Flow Engine: meer info); **Pagina openen** – de gekozen weergave (ook subweergaven); **Meer
+  info** – zoals voorheen. Geldt ook voor muziek in de schermbeveiliging. `data.card` of `clickAction` gaan voor.
 - Updates met dezelfde `tag` werken de badge bij; `clear_notification` verwijdert hem.
 
 Op het display (instellingenpagina › *Meldingen*):

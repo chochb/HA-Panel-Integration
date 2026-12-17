@@ -3656,8 +3656,32 @@ class HaPanelPanel extends HTMLElement {
       this._row(this._t("Einsortieren"), { help: this._t("Wo die Live-Badges in der Badge-Leiste stehen: links vor den vorhandenen Badges, mittig dazwischen oder rechts dahinter. Gilt nur für Ansichten mit Badge-Leiste.") }, this._pick(b.pos || "center", [["start", this._t("Links vom ersten Badge")], ["center", this._t("Mittig")], ["end", this._t("Rechts vom letzten Badge")]], (x) => save({ pos: x })))] },
       { id: "tap", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Tippen auf ein Badge"),
         sum: b.badge_tap === "entity" ? this._t("Entität öffnen") : this._t("Aktivität öffnen"), rows: [this._row(this._t("Tippen auf ein Badge"), { help: this._t("Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.") },
-      this._pick(b.badge_tap || "live", [["live", this._t("Aktivität öffnen")], ["entity", this._t("Entität öffnen")]], (x) => save({ badge_tap: x })))] }]));
+      this._pick(b.badge_tap || "live", [["live", this._t("Aktivität öffnen")], ["entity", this._t("Entität öffnen")]], (x) => save({ badge_tap: x })))] },
+      // ab 3.1.4b3 (App ab 3.3.5b2): Tippen auf Musik – HOMEii-Pop-up, Seite oder Mehr-Infos
+      this._musicTile(d, b, save)]));
     return card;
+  }
+
+  // ab 3.1.4b3: Kachel „Tippen auf Musik“ (Live-Badge/-Aktivität eines Mediaplayers, Medien im Bildschirmschoner)
+  _musicTile(d, b, save) {
+    const mode = b.music_tap || "homeii";
+    const [, dash = d.target || "", view = ""] = (b.music_path || "").split("/");
+    const MODES = { homeii: this._t("HOMEii-Pop-up"), page: this._t("Seite öffnen"), more_info: this._t("Mehr-Infos") };
+    const rows = [this._row(this._t("Tippen auf Musik"), { help: this._t("Gilt für Live-Badges und Live-Aktivitäten eines Mediaplayers sowie für Musik im Bildschirmschoner. HOMEii-Pop-up: HOMEii Music Flow mit dem angetippten Player, Einstellungen von der HOMEii-Karte des Dashboards (ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht. Eine Karte oder ein Ziel in der Mitteilung hat Vorrang.") },
+      this._pick(mode, [["homeii", MODES.homeii], ["page", MODES.page], ["more_info", MODES.more_info]], (x) => save({ music_tap: x })))];
+    if (mode === "page") {
+      const dl = this._dashList();
+      const set = (a, v) => save({ music_path: a ? `/${a}/${v || ""}`.replace(/\/$/, "") : "" });
+      rows.push(this._sub(this._row(this._t("Dashboard"), null,
+        dl ? this._select(dash, [["", this._t("– bitte wählen –")], ...dl], (x) => set(x, "")) : this._el("span", { class: "val" }, this._t("Lädt …")))));
+      if (dash) {
+        const views = (this._viewsOf({ target: dash }) || []).map(([p, t]) => [p, t]);
+        rows.push(this._sub(this._row(this._t("Ansicht"), { help: this._t("Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii") },
+          this._select(view, [["", this._t("Erste Ansicht")], ...views], (x) => set(dash, x)))));
+      }
+    }
+    const sum = mode === "page" ? (b.music_path ? `${MODES.page} · ${b.music_path}` : this._t("Seite fehlt")) : MODES[mode];
+    return { id: "music", icon: "mdi:music-circle-outline", color: "var(--deep-orange-color, #ff6f22)", title: this._t("Tippen auf Musik"), sum, rows };
   }
 
   // --- Sprachassistent (HP-085) ---

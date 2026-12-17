@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4b3
+
+Beta on top of 3.1.4b2. Pairs with app 3.3.5b2.
+
+- **Tap on music** (*Live badges* › *Tap on music*): when a live badge or live activity belongs to a media player, or music is shown in the screensaver, a tap opens **HOMEii Music Flow as a pop-up** with that player (default; settings come from the HOMEii card on the dashboard, so the same card ID and shared radio shortcuts apply; without the HOMEii Flow Engine it falls back to more info), **a page** of any dashboard (subviews too), or **more info** as before. `data.card` or `clickAction` in the notification still take precedence. Wiki *Notifications* updated, 7 languages.
+
 ## 3.1.4b2
 
 Beta on top of 3.1.4b1. Pairs with app 3.3.5b1 (no app change needed).

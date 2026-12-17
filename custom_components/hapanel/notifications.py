@@ -150,13 +150,17 @@ def build(message: str, title: str | None, data: dict[str, Any] | None, now: flo
 # ab 2.4.0 (HP-116): mode bar = Live-Aktivität als Leiste (wegwischen → Badge), badge = gleich als Badge;
 # saver = Live-Badges auch im Bildschirmschoner; saver_mode = Modus-Symbol im Schoner; saver_tap keep = Tippen darauf lässt den Schoner stehen, close beendet ihn
 BADGE_DEFAULTS: dict[str, Any] = {"enabled": True, "row": True, "views": [], "pos": "center", "mode": "bar", "saver": True,
-                                  "saver_tap": "keep", "badge_tap": "live", "saver_mode": False}
+                                  "saver_tap": "keep", "badge_tap": "live", "saver_mode": False,
+                                  "music_tap": "homeii", "music_path": ""}
 BADGE_POS = ("center", "start", "end")
 BADGE_MODES = ("bar", "badge")
 SAVER_TAPS = ("keep", "close")
 # ab 2.4.7 (HP-130): Tippen auf ein Live-Badge – live = Aktivität aufklappen (Halten/Tippen auf die Aktivität = Entität),
 # entity = Entität als Pop-up (Halten = Aktivität, Verhalten bis 2.4.6)
 BADGE_TAPS = ("live", "entity")
+# ab 3.1.4b3 (App ab 3.3.5b2): Tippen auf Musik (Live-Badge/-Aktivität mit media_player, Medien im Schoner) –
+# homeii = HOMEii Music Flow als Pop-up (ohne Engine Mehr-Infos), page = Seite music_path, more_info = Mehr-Infos
+MUSIC_TAPS = ("homeii", "page", "more_info")
 
 
 def badge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
@@ -181,6 +185,10 @@ def badge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
     # ab 3.0.1rc1 (App ab 3.1rc2): Symbol des aktiven Modus links in der Badge-Leiste des Schoners
     if "saver_mode" in raw:
         out["saver_mode"] = bool(raw["saver_mode"])
+    if raw.get("music_tap") in MUSIC_TAPS:
+        out["music_tap"] = raw["music_tap"]
+    if isinstance(raw.get("music_path"), str):
+        out["music_path"] = raw["music_path"].strip()[:200]
     return out
 
 
