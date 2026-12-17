@@ -13,7 +13,7 @@ HA Panel disegna la scheda [HOMEii Music Flow](https://github.com/r11a/homeii-mu
 | Area | Nativo |
 |---|---|
 | Lettore | copertina, titolo, avanzamento, precedente/play/successivo, volume, muto, pulsanti ± (`mobile_volume_step_buttons`), rotella del volume (tocca la percentuale, `volume_wheel`) |
-| Scorciatoie radio | fino a 5 radio preferite di Music Assistant sopra la barra inferiore (`radio_shortcuts_enabled`, attivo per impostazione predefinita); la scheda salva le stazioni fissate nel browser, che un display a parete non può leggere |
+| Scorciatoie radio | fino a 5 radio preferite di Music Assistant sopra la barra inferiore (`radio_shortcuts_enabled`, attivo per impostazione predefinita); la scheda salva le stazioni fissate nel browser, che un display a parete non può leggere Con `shortcut_scope: user` o `global` (scheda 6.3.1, Engine 1.3.1) il display usa lo stesso elenco fissato della scheda nel browser; le stazioni condivise richiedono un account amministratore. |
 | Ventaglio azioni | casuale, ripeti, preferito, coda, lettori, gruppo, trasferisci; con `mobile_quick_actions` anche timer di spegnimento, testo (Music Assistant, con `lrclib_lyrics_enabled` anche lrclib.net), Queue Flow (copertine della coda, tocca per saltare), radio del brano, cronologia |
 | Coda | riproduci, riproduci dopo, su/giù, rimuovi, svuota |
 | Lettori | scegli lettore, volume, muto, sposta la coda qui, unisci/lascia/sciogli gruppi |

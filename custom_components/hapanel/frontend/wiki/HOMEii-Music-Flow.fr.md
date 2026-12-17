@@ -13,7 +13,7 @@ HA Panel dessine la carte [HOMEii Music Flow](https://github.com/r11a/homeii-mus
 | Domaine | Natif |
 |---|---|
 | Lecteur | pochette, titre, progression, précédent/lecture/suivant, volume, muet, boutons ± (`mobile_volume_step_buttons`), molette de volume (toucher le pourcentage, `volume_wheel`) |
-| Raccourcis radio | jusqu'à 5 radios favorites de Music Assistant au-dessus de la barre du bas (`radio_shortcuts_enabled`, activé par défaut) ; la carte garde ses stations épinglées dans le navigateur, illisible pour un écran mural |
+| Raccourcis radio | jusqu'à 5 radios favorites de Music Assistant au-dessus de la barre du bas (`radio_shortcuts_enabled`, activé par défaut) ; la carte garde ses stations épinglées dans le navigateur, illisible pour un écran mural Avec `shortcut_scope: user` ou `global` (carte 6.3.1, Engine 1.3.1), l'écran utilise la même liste épinglée que la carte dans le navigateur ; les épingles partagées exigent un compte administrateur. |
 | Éventail d'actions | aléatoire, répétition, favori, file d'attente, lecteurs, groupe, transfert; avec `mobile_quick_actions` aussi minuterie, paroles (Music Assistant, avec `lrclib_lyrics_enabled` aussi lrclib.net), Queue Flow (pochettes de la file, toucher pour y aller), radio du titre, historique |
 | File d'attente | lire, lire ensuite, monter/descendre, retirer, vider |
 | Lecteurs | choisir un lecteur, volume, muet, déplacer la file ici, rejoindre/quitter/dissoudre un groupe |

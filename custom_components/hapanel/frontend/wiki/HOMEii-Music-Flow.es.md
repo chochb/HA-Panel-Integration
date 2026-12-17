@@ -13,7 +13,7 @@ HA Panel dibuja la tarjeta [HOMEii Music Flow](https://github.com/r11a/homeii-mu
 | Área | Nativo |
 |---|---|
 | Reproductor | carátula, título, progreso, anterior/reproducir/siguiente, volumen, silencio, botones ± (`mobile_volume_step_buttons`), rueda de volumen (tocar el porcentaje, `volume_wheel`) |
-| Accesos rápidos de radio | hasta 5 radios favoritas de Music Assistant sobre la barra inferior (`radio_shortcuts_enabled`, activado por defecto); la tarjeta guarda sus emisoras fijadas en el navegador, que una pantalla de pared no puede leer |
+| Accesos rápidos de radio | hasta 5 radios favoritas de Music Assistant sobre la barra inferior (`radio_shortcuts_enabled`, activado por defecto); la tarjeta guarda sus emisoras fijadas en el navegador, que una pantalla de pared no puede leer Con `shortcut_scope: user` o `global` (tarjeta 6.3.1, Engine 1.3.1) la pantalla usa la misma lista fijada que la tarjeta en el navegador; las emisoras compartidas requieren una cuenta de administrador. |
 | Abanico de acciones | aleatorio, repetir, favorito, cola, reproductores, grupo, transferir; con `mobile_quick_actions` también temporizador, letra (Music Assistant, con `lrclib_lyrics_enabled` también lrclib.net), Queue Flow (portadas de la cola, tocar para saltar), radio de la canción, historial |
 | Cola | reproducir, reproducir a continuación, subir/bajar, quitar, vaciar |
 | Reproductores | elegir reproductor, volumen, silencio, mover la cola aquí, unirse/salir/disolver grupos |

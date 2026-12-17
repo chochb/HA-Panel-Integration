@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4b1
+
+Beta on top of stable 3.1.3 (continues the former beta 3.1.3b7). Pairs with app 3.3.5b1.
+
+- Wiki *HOMEii Music Flow* and *Supported cards*: `shortcut_scope` (card 6.3.1, Engine 1.3.1) – the display shares the pinned radio stations with the card in the browser.
+
 ## 3.1.3
 
 Stable release of 3.1.3b1–3.1.3b6. Pairs with app 3.3.4; with app 3.3.3 everything works except the new repairs and Grafit cards in normal dashboards.

@@ -13,7 +13,7 @@ HA Panel zeichnet die Karte [HOMEii Music Flow](https://github.com/r11a/homeii-m
 | Bereich | Nativ |
 |---|---|
 | Player | Cover, Titel, Fortschritt, Zurück/Play/Weiter, Lautstärke, Stumm, ±-Tasten (`mobile_volume_step_buttons`), Lautstärkerad (Prozentzahl antippen, `volume_wheel`) |
-| Radio-Schnellwahl | bis zu 5 Radio-Favoriten aus Music Assistant über der unteren Leiste (`radio_shortcuts_enabled`, Standard an); jedes Display hat eigene angeheftete Sender (Schnellwahl lange drücken oder Menü eines Radiosenders, bis zu 5) – die Karte selbst speichert ihre angehefteten Sender im Browser, den ein Wanddisplay nicht lesen kann |
+| Radio-Schnellwahl | bis zu 5 Radio-Favoriten aus Music Assistant über der unteren Leiste (`radio_shortcuts_enabled`, Standard an); jedes Display hat eigene angeheftete Sender (Schnellwahl lange drücken oder Menü eines Radiosenders, bis zu 5) – die Karte selbst speichert ihre angehefteten Sender im Browser, den ein Wanddisplay nicht lesen kann Mit `shortcut_scope: user` oder `global` (Karte 6.3.1, Engine 1.3.1) nutzt das Display dieselbe angeheftete Liste wie die Karte im Browser; gemeinsame Sender brauchen ein Administratorkonto. |
 | Aktionen-Fächer | Zufall, Wiederholen, Favorit, Warteschlange, Player, Gruppe, Übertragen; mit `mobile_quick_actions` auch Schlaf-Timer, Liedtext (Music Assistant, mit `lrclib_lyrics_enabled` auch lrclib.net), Queue Flow (Cover der Warteschlange, Antippen springt hin), Track-Radio, Verlauf |
 | Warteschlange | abspielen, als Nächstes, hoch/runter, entfernen, leeren |
 | Player | Player wählen, Lautstärke, Stumm, Warteschlange hierher verschieben, Gruppen bilden/verlassen/auflösen |
