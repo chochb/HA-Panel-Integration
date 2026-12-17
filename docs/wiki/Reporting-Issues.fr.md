@@ -16,7 +16,7 @@ Il ne contient **aucune** adresse IP ou MAC, adresse e-mail, nom d'hôte, clé, 
 
 ## Plantage, mode sans échec, cartes d’erreur
 
-À partir de l’app 3.3.4b7 avec l’intégration 3.1.3b6, les problèmes de l’écran apparaissent sous *Paramètres › Réparations* :
+À partir de l’app 3.3.4 avec l’intégration 3.1.3, les problèmes de l’écran apparaissent sous *Paramètres › Réparations* :
 
 - **HA Panel a planté** – l’app s’est fermée de façon inattendue. La réparation indique l’erreur et la ligne de code.
 - **HA Panel en mode sans échec** – l’app a planté trois fois en cinq minutes en affichant le tableau de bord et démarre maintenant sans lui, l’écran reste connecté. Dès que vous modifiez le tableau de bord dans Home Assistant ou en choisissez un autre pour l’écran, il est rechargé ; *Recharger le tableau de bord* sur l’écran fait de même.

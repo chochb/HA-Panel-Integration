@@ -17,6 +17,8 @@ HA Panel zeichnet **201 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 > **UIX** (Nachfolger von card-mod): `uix:` wirkt wie `card_mod:` (`uix:` gewinnt, wenn beides gesetzt ist), Theme-Stile `uix-card`, `uix-badge` und `uix-root` wie ihre `card-mod-*`-Gegenstücke – ab App 3.3.1 / Integration 3.1.0.
 >
 > **Datum und Uhrzeit** folgen deinem Home-Assistant-Profil wie im Browser (ab App 3.3.2): Sprache, Zeitformat (12/24 h), Datumsformat (Reihenfolge oder eigenes), erster Wochentag und Zeitzone (Server oder lokal). Relative Zeiten („vor 3 Minuten“, „gestern“) nutzen dieselben Schwellen wie HA; Zeitstempel werden in jeder HA-Schreibweise gelesen (mit Leerzeichen oder `T`, mit oder ohne Zone, nur Datum). HACS- und M3-Karten behalten das Aussehen ihrer Originalkarte.
+>
+> **m3-nav-card und card_mod auf den Einträgen** (ab App 3.3.4): Regeln für `.item`, `.item:first-child`, `.item:last-child` und `.item:nth-child(n)` mit `background-image: linear-gradient(…)` sowie `background-size`, `background-position` und `background-repeat` werden wie im Browser gezeichnet, z. B. ein dünner Trenner vor dem letzten Eintrag. Andere Bilder (`url(…)`, radiale Verläufe) werden nicht gelesen.
 
 ## Typische Fälle
 
@@ -37,7 +39,7 @@ Die Liste kommt direkt aus dem App-Code und ist daher auf Englisch.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Aus dem App-Code erzeugt; neueste stabile App-Version: **3.3.3**. Mit *(beta)* markierte Karten gibt es bisher nur im Beta-Kanal.
+Aus dem App-Code erzeugt; neueste stabile App-Version: **3.3.4**. Mit *(beta)* markierte Karten gibt es bisher nur im Beta-Kanal.
 
 </details>
 

@@ -2478,7 +2478,7 @@ class HaPanelPanel extends HTMLElement {
       mode();
       const sub = this._row(this._t("PIN"), { help: this._t("Für die Regeln „… mit PIN“: Das Display fragt nach dieser PIN, bevor es die Einstellungen zeigt, bei „Nur ohne Verbindung, mit PIN“ nur ohne Verbindung. Auf dem Display liegt nur ein Hash. „Löschen“ entfernt die PIN; aus „… mit PIN“ wird dann dieselbe Regel ohne PIN. „Immer, mit PIN“ braucht App 3.3.3.") },
         this._el("div", { class: "pxk" }, input, btn));
-      // ab 3.1.3b1 (Int#54): normale Zeile statt .sub – die Einrückungslinie (border-left) stand allein als Strich vor „PIN“
+      // ab 3.1.3 (Int#54): normale Zeile statt .sub – die Einrückungslinie (border-left) stand allein als Strich vor „PIN“
       rows.push(sub);
     }
     return this._box(this._t("Einstellungen am Display"), this._t("Schützt die lokalen Einstellungen, z. B. für Kiosk- oder Alarmanlagen-Displays."), rows);

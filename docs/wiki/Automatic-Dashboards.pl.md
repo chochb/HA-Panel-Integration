@@ -52,7 +52,7 @@ Prosimy [zgłaszać](https://github.com/chochb/HA-Panel-Integration/issues/new) 
 - Własne karty strategii są rysowane natywnie, gdy HA Panel je zna; encje, kafelki,
   nagłówki i teksty pochodzą z kodu karty, a aplikacja nakłada stany na żywo.
 - Karty Grafit wstawione ręcznie do zwykłego dashboardu (pokój, home, glance, media, przycisk, kamery) są obliczane
-  tak samo (integracja 3.1.3b2 i aplikacja 3.3.4b3 lub nowsze); reszta takiego dashboardu pozostaje jak zapisana.
+  tak samo (integracja 3.1.3 i aplikacja 3.3.4 lub nowsze); reszta takiego dashboardu pozostaje jak zapisana.
 - Wstępnie ładowane strony: *Automatycznie* (2, 4 lub 6 według pamięci) lub 0–16. Strona kosztuje ok. 5 MB; wstępne
   ładowanie zatrzymuje się przy 60 % pamięci aplikacji.
 

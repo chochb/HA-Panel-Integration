@@ -3,45 +3,37 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
-## 3.1.3b6
+## 3.1.3
 
-Pairs with app 3.3.4b7.
+Stable release of 3.1.3b1–3.1.3b6. Pairs with app 3.3.4; with app 3.3.3 everything works except the new repairs and Grafit cards in normal dashboards.
 
-- **Crashes, safe mode and broken cards show up as repairs** ([Int#56](https://github.com/chochb/HA-Panel-Integration/issues/56)): app 3.3.4b7 reports when it crashed, when it runs in safe mode (no dashboard after repeated crashes, display stays connected) and which cards failed and show an error card instead. Each appears under *Settings › Repairs* with the error, and in the display's diagnostics (`health`). Until now a crash was invisible in Home Assistant: the display was simply disconnected.
-- Wiki *Reporting issues*: what the new repairs mean and what to attach.
+### New features
 
-## 3.1.3b5
+- **Crashes, safe mode and broken cards show up as repairs** ([#56](https://github.com/chochb/HA-Panel-Integration/issues/56)): app 3.3.4 reports when it crashed, when it runs in safe mode (no dashboard after three crashes within five minutes, display stays connected) and which cards failed and show an error card instead. Each appears under *Settings › Repairs* with the error, and in the display's diagnostics (`health`). Until now a crash was invisible in Home Assistant: the display was simply disconnected.
+- **Grafit cards placed by hand in a normal dashboard are drawn on the display** ([#55](https://github.com/chochb/HA-Panel-Integration/issues/55)): `hapanel/dashboard/resolve` now also computes the content of Grafit cards (`grafit-room`, `-card`, `-glance`, `-media`, `-key`, `-cameras`, at any depth, also in stacks and `grafit-columns`) in a dashboard without strategies, with the card code from the Grafit resource and live updates like in the Grafit dashboard. Without the resource, or if the cards cannot be computed, the stored config is returned unchanged. Needs app 3.3.4; older apps keep loading such dashboards directly.
 
-Pairs with app 3.3.4b6.
+### Improvements
 
-- Wiki *HOMEii Music Flow* and *Supported cards*: radio shortcuts are native from app 3.3.4b6 (pins per display, otherwise radio favourites from Music Assistant), so `radio_shortcuts_enabled` is no longer listed as unsupported.
+- **Dashboard check without false findings** for things the display does not differ on: `kiosk_mode` (on the dashboard and on views) is no longer reported – on the dashboard it was even marked as removable, although the app reads `kiosk_mode.hide_header`. Other keys at dashboard level (for example a backup copy of views kept in the config) are no longer reported either: Home Assistant ignores them, so the display shows the same as the browser.
+- **Card styles the app draws are no longer reported**: card specs can now extend the style standard, so `card_mod` rules on the entries of the m3-nav-card (`.item`, `:first-child`, `:last-child`, `:nth-child(n)` with linear gradients) count as supported (app 3.3.4).
+- **HOMEii Music Flow** options that the app now draws natively (sleep timer, lyrics incl. `lrclib_lyrics_enabled`, Queue Flow, track radio, history, `volume_wheel`, `radio_shortcuts_enabled`) are no longer listed as unsupported; the studio shortcut and theme toggle (no effect on a wall display) are not reported either.
 
-## 3.1.3b4
+### Optimizations
 
-Pairs with app 3.3.4b5.
+- **Beta channel picks the newest version by version number**, not by publish time. Before, HA offered app 3.3.4b3 instead of 3.3.4b4 because 3.3.4b3 was published a few seconds later.
 
-- Wiki *HOMEii Music Flow* and *Supported cards*: sleep timer, lyrics, Queue Flow, track radio, history and the volume wheel are native from app 3.3.4b5; the rows for `volume_wheel`, `lrclib_lyrics_enabled` and the quick actions are gone from the „not native“ list. The studio shortcut and theme toggle (no effect on a wall display) are no longer listed either.
-- Fix: on the beta channel the newest version is now picked by version number, not by publish time – before, HA offered app 3.3.4b3 instead of 3.3.4b4 because 3.3.4b3 was published a few seconds later.
+### Bug fixes
 
-## 3.1.3b3
+- The PIN field under *System › Settings on the display* showed a stray line before “PIN” (browser and phone) ([#54](https://github.com/chochb/HA-Panel-Integration/issues/54)).
 
-Pairs with app 3.3.4b3.
+### Wiki
 
-- Dashboard check without false findings for options the display cannot differ on: `kiosk_mode` (kiosk-mode, on the dashboard and on views) is no longer reported – on the dashboard it was even marked as removable, although the app reads `kiosk_mode.hide_header`. Other keys at dashboard level (for example a backup copy of views kept in the config) are no longer reported either: Home Assistant itself ignores them, so the display shows the same as the browser.
-
-## 3.1.3b2
-
-Pairs with app 3.3.4b3.
-
-- Grafit cards placed by hand in a normal dashboard are drawn on the display ([#55](https://github.com/chochb/HA-Panel-Integration/issues/55)): `hapanel/dashboard/resolve` now also computes the `hp` of Grafit cards (`grafit-room`, `-card`, `-glance`, `-media`, `-key`, `-cameras`, at any depth) in a dashboard without strategies, with the card code from the Grafit resource and live updates like in the Grafit dashboard. Without the resource, or if the cards cannot be computed, the stored config is returned unchanged. App 3.3.4b3 asks for this; older apps keep loading such dashboards directly.
-- Wiki *Automatic dashboards*: Grafit cards in normal dashboards.
-
-## 3.1.3b1
-
-Pairs with app 3.3.4b1.
-
-- Fix: the PIN field under *System › Settings on the display* showed a stray line before “PIN” (browser and phone) ([#54](https://github.com/chochb/HA-Panel-Integration/issues/54)).
-- Wiki *Display settings*: the PIN is typed on the number pad of the PIN window on the display, and while the settings are locked other apps are locked too (app 3.3.4b1).
+- *Display settings*: the PIN is typed on the number pad of the PIN window on the display; while the settings are locked, other apps are locked too.
+- *HOMEii Music Flow* and *Supported cards*: sleep timer, lyrics, Queue Flow, track radio, history, volume wheel and radio shortcuts are native.
+- *Automatic dashboards*: Grafit cards in normal dashboards.
+- *Supported cards*: m3-nav-card with `card_mod` on its entries.
+- *Reporting issues*: what the new repairs mean and what to attach.
+- All languages, also in the built-in wiki.
 
 ## 3.1.2
 

@@ -16,7 +16,7 @@ Wyświetlacz offline? Plik i tak zawiera ostatni raport aplikacji, który otrzym
 
 ## Awaria aplikacji, tryb awaryjny, karty błędu
 
-Od aplikacji 3.3.4b7 z integracją 3.1.3b6 problemy wyświetlacza pojawiają się w *Ustawienia › Naprawy*:
+Od aplikacji 3.3.4 z integracją 3.1.3 problemy wyświetlacza pojawiają się w *Ustawienia › Naprawy*:
 
 - **Awaria HA Panel** – aplikacja nieoczekiwanie się zamknęła. Naprawa podaje błąd i linię kodu.
 - **HA Panel w trybie awaryjnym** – aplikacja trzy razy w ciągu pięciu minut uległa awarii podczas wyświetlania pulpitu i uruchamia się teraz bez niego, aby wyświetlacz pozostał połączony. Gdy tylko zmienisz pulpit w Home Assistant lub wybierzesz inny dla wyświetlacza, zostanie wczytany ponownie; *Wczytaj pulpit ponownie* na wyświetlaczu działa tak samo.

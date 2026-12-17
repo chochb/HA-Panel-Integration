@@ -16,7 +16,7 @@ Display offline? Die Datei enthält trotzdem den letzten App-Bericht, den Home A
 
 ## App-Absturz, sicherer Modus, Fehlerkarten
 
-Ab App 3.3.4b7 mit Integration 3.1.3b6 erscheinen Probleme am Display unter *Einstellungen › Reparaturen*:
+Ab App 3.3.4 mit Integration 3.1.3 erscheinen Probleme am Display unter *Einstellungen › Reparaturen*:
 
 - **HA Panel abgestürzt** – die App wurde unerwartet beendet. Die Reparatur nennt Fehler und Code-Zeile.
 - **HA Panel im sicheren Modus** – die App ist beim Anzeigen des Dashboards dreimal in fünf Minuten abgestürzt und startet jetzt ohne Dashboard, damit das Display verbunden bleibt. Sobald du das Dashboard in Home Assistant änderst oder für das Display ein anderes wählst, wird es wieder geladen; *Dashboard erneut laden* am Display tut dasselbe.

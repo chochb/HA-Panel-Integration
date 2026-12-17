@@ -16,7 +16,7 @@ Display offline? The file still contains the last app report Home Assistant rece
 
 ## App crashes, safe mode, error cards
 
-From app 3.3.4b7 with integration 3.1.3b6, problems on the display show up under *Settings › Repairs*:
+From app 3.3.4 with integration 3.1.3, problems on the display show up under *Settings › Repairs*:
 
 - **HA Panel crashed** – the app closed unexpectedly. The repair names the error and the code line.
 - **HA Panel in safe mode** – the app crashed three times within five minutes while showing the dashboard and now starts without it, so the display stays connected. As soon as you change the dashboard in Home Assistant or choose another one for the display, it is loaded again; *Load dashboard again* on the display does the same.

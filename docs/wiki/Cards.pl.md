@@ -17,6 +17,8 @@ HA Panel rysuje natywnie **201 typów kart**: karty Home Assistant, popularne ka
 > **UIX** (następca card-mod): `uix:` działa jak `card_mod:` (`uix:` ma pierwszeństwo, gdy ustawione są oba), style motywu `uix-card`, `uix-badge` i `uix-root` jak ich odpowiedniki `card-mod-*` – od aplikacji 3.3.1 / integracji 3.1.0.
 >
 > **Daty i godziny** są zgodne z profilem Home Assistant jak w przeglądarce (od aplikacji 3.3.2): język, format godziny (12/24 h), format daty (kolejność lub własny), pierwszy dzień tygodnia i strefa czasowa (serwer lub lokalna). Czasy względne („3 minuty temu”, „wczoraj”) używają tych samych progów co HA; znaczniki czasu są odczytywane w każdym wariancie HA (spacja lub `T`, ze strefą lub bez, sama data). Karty HACS i M3 zachowują wygląd oryginalnej karty.
+>
+> **m3-nav-card i card_mod na pozycjach** (od aplikacji 3.3.4): reguły dla `.item`, `.item:first-child`, `.item:last-child` i `.item:nth-child(n)` z `background-image: linear-gradient(…)` oraz `background-size`, `background-position` i `background-repeat` są rysowane jak w przeglądarce, np. cienki separator przed ostatnią pozycją. Inne obrazy (`url(…)`, gradienty radialne) nie są odczytywane.
 
 ## Typowe sytuacje
 
@@ -37,7 +39,7 @@ Lista pochodzi wprost z kodu aplikacji, dlatego jest po angielsku.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.3.3**. Karty oznaczone *(beta)* są na razie tylko w kanale beta.
+Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.3.4**. Karty oznaczone *(beta)* są na razie tylko w kanale beta.
 
 </details>
 

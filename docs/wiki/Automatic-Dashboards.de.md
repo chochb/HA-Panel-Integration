@@ -52,7 +52,7 @@ Bitte Strategien, die nicht laufen, [melden](https://github.com/chochb/HA-Panel-
 - Eigene Karten einer Strategie werden nativ gezeichnet, wo HA Panel sie kennt; Entitäten, Kacheln, Überschriften und
   Texte kommen aus dem Code der Karte, die App setzt die Live-Zustände ein.
 - Grafit-Karten, die von Hand in ein normales Dashboard gesetzt sind (Raum, Home, Glance, Medien, Taste, Kameras), werden
-  genauso berechnet (ab Integration 3.1.3b2 und App 3.3.4b3); der Rest eines solchen Dashboards bleibt wie gespeichert.
+  genauso berechnet (ab Integration 3.1.3 und App 3.3.4); der Rest eines solchen Dashboards bleibt wie gespeichert.
 - Vorgeladene Seiten: *Automatisch* (2, 4 oder 6 je nach Gerätespeicher) oder 0–16. Eine Seite kostet etwa 5 MB;
   ab 60 % App-Speicher wird nicht mehr vorgebaut.
 

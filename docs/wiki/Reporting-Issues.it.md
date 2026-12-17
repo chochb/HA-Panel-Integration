@@ -16,7 +16,7 @@ Display offline? Il file contiene comunque l'ultimo rapporto dell'app ricevuto d
 
 ## Chiusure dell’app, modalità provvisoria, schede di errore
 
-Dall’app 3.3.4b7 con l’integrazione 3.1.3b6 i problemi del display compaiono in *Impostazioni › Riparazioni*:
+Dall’app 3.3.4 con l’integrazione 3.1.3 i problemi del display compaiono in *Impostazioni › Riparazioni*:
 
 - **HA Panel si è chiuso** – l’app si è chiusa inaspettatamente. La riparazione indica l’errore e la riga di codice.
 - **HA Panel in modalità provvisoria** – l’app si è chiusa tre volte in cinque minuti mostrando la dashboard e ora si avvia senza, così il display resta connesso. Appena modifichi la dashboard in Home Assistant o ne scegli un’altra per il display, viene ricaricata; *Ricarica la dashboard* sul display fa lo stesso.

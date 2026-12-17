@@ -17,6 +17,8 @@ HA Panel tekent **201 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 > **UIX** (opvolger van card-mod): `uix:` werkt als `card_mod:` (`uix:` wint als beide zijn ingesteld), themastijlen `uix-card`, `uix-badge` en `uix-root` als hun `card-mod-*`-tegenhangers – vanaf app 3.3.1 / integratie 3.1.0.
 >
 > **Datum en tijd** volgen je Home Assistant-profiel zoals de browser (vanaf app 3.3.2): taal, tijdnotatie (12/24 u), datumnotatie (volgorde of eigen), eerste weekdag en tijdzone (server of lokaal). Relatieve tijden ("3 minuten geleden", "gisteren") gebruiken dezelfde drempels als HA; tijdstempels worden in elke HA-schrijfwijze gelezen (spatie of `T`, met of zonder zone, alleen datum). HACS- en M3-kaarten houden het uiterlijk van hun originele kaart.
+>
+> **m3-nav-card en card_mod op de items** (vanaf app 3.3.4): regels voor `.item`, `.item:first-child`, `.item:last-child` en `.item:nth-child(n)` met `background-image: linear-gradient(…)` plus `background-size`, `background-position` en `background-repeat` worden getekend zoals in de browser, bijv. een dunne scheidingslijn voor het laatste item. Andere afbeeldingen (`url(…)`, radiale verlopen) worden niet gelezen.
 
 ## Typische situaties
 
@@ -37,7 +39,7 @@ De lijst komt rechtstreeks uit de app-code en is daarom in het Engels.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.3**. Kaarten met *(beta)* zitten voorlopig alleen in het bètakanaal.
+Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.4**. Kaarten met *(beta)* zitten voorlopig alleen in het bètakanaal.
 
 </details>
 

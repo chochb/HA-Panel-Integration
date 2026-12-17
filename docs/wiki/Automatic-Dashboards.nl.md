@@ -52,7 +52,7 @@ Dashboards die zichzelf bouwen (het HA-**Overzicht**, Ruimtes, simon42, Grafit e
 - Eigen kaarten van een strategie worden native getekend als HA Panel ze kent; entiteiten, tegels, koppen en teksten
   komen uit de code van de kaart, de app vult de live-toestanden in.
 - Grafit-kaarten die met de hand in een normaal dashboard staan (ruimte, home, glance, media, toets, camera’s) worden
-  op dezelfde manier berekend (integratie 3.1.3b2 en app 3.3.4b3 of nieuwer); de rest van zo’n dashboard blijft zoals opgeslagen.
+  op dezelfde manier berekend (integratie 3.1.3 en app 3.3.4 of nieuwer); de rest van zo’n dashboard blijft zoals opgeslagen.
 - Vooraf geladen pagina’s: *Automatisch* (2, 4 of 6 naar apparaatgeheugen) of 0–16. Een pagina kost ongeveer 5 MB; bij
   60 % app-geheugen stopt het vooraf bouwen.
 

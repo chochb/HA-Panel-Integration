@@ -16,7 +16,7 @@ Display offline? Het bestand bevat toch het laatste app-rapport dat Home Assista
 
 ## App-crash, veilige modus, foutkaarten
 
-Vanaf app 3.3.4b7 met integratie 3.1.3b6 verschijnen problemen op het scherm onder *Instellingen › Reparaties*:
+Vanaf app 3.3.4 met integratie 3.1.3 verschijnen problemen op het scherm onder *Instellingen › Reparaties*:
 
 - **HA Panel gecrasht** – de app is onverwacht gesloten. De reparatie noemt de fout en de coderegel.
 - **HA Panel in veilige modus** – de app is drie keer in vijf minuten gecrasht bij het tonen van het dashboard en start nu zonder, zodat het scherm verbonden blijft. Zodra je het dashboard in Home Assistant wijzigt of een ander kiest voor het scherm, wordt het opnieuw geladen; *Dashboard opnieuw laden* op het scherm doet hetzelfde.

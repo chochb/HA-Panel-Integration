@@ -16,7 +16,7 @@ El archivo contiene versiones, los ajustes de la pantalla, la autoprueba, el his
 
 ## Cierres de la app, modo seguro, tarjetas de error
 
-Desde la app 3.3.4b7 con la integración 3.1.3b6, los problemas de la pantalla aparecen en *Ajustes › Reparaciones*:
+Desde la app 3.3.4 con la integración 3.1.3, los problemas de la pantalla aparecen en *Ajustes › Reparaciones*:
 
 - **HA Panel se cerró** – la app se cerró inesperadamente. La reparación indica el error y la línea de código.
 - **HA Panel en modo seguro** – la app se cerró tres veces en cinco minutos al mostrar el panel y ahora arranca sin él, así la pantalla sigue conectada. En cuanto cambies el panel en Home Assistant o elijas otro para la pantalla, se vuelve a cargar; *Volver a cargar el panel* en la pantalla hace lo mismo.

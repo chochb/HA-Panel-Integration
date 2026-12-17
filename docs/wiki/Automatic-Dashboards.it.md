@@ -52,7 +52,7 @@ Le plance che si costruiscono da sole (la **Panoramica** di HA, Aree, simon42, G
 - Le card personalizzate di una strategia vengono disegnate in modo nativo se HA Panel le conosce; entità, riquadri,
   titoli e testi vengono dal codice della card, l’app applica gli stati live.
 - Le card Grafit inserite a mano in una dashboard normale (stanza, home, glance, media, tasto, telecamere) vengono
-  calcolate allo stesso modo (integrazione 3.1.3b2 e app 3.3.4b3 o successive); il resto della dashboard resta come salvato.
+  calcolate allo stesso modo (integrazione 3.1.3 e app 3.3.4 o successive); il resto della dashboard resta come salvato.
 - Pagine precaricate: *Automatico* (2, 4 o 6 secondo la memoria) o 0–16. Una pagina costa circa 5 MB; il precaricamento
   si ferma al 60 % della memoria dell’app.
 
