@@ -1102,5 +1102,9 @@
   "Tippen auf Musik": "Dotknięcie muzyki",
   "Seite fehlt": "Brak strony",
   "Gilt für Live-Badges und Live-Aktivitäten eines Mediaplayers sowie für Musik im Bildschirmschoner. HOMEii-Pop-up: HOMEii Music Flow mit dem angetippten Player, Einstellungen von der HOMEii-Karte des Dashboards (ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht. Eine Karte oder ein Ziel in der Mitteilung hat Vorrang.": "Dotyczy plakietek i aktywności na żywo odtwarzacza multimediów oraz muzyki w wygaszaczu. Okno HOMEii: HOMEii Music Flow z dotkniętym odtwarzaczem, ustawienia z karty HOMEii pulpitu (bez HOMEii Flow Engine: więcej informacji). Strona: przechodzi do wybranego widoku. Karta lub cel w powiadomieniu mają pierwszeństwo.",
-  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Także podwidoki, np. widok panelu tylko z HOMEii"
+  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Także podwidoki, np. widok panelu tylko z HOMEii",
+  "Wetterstation": "Stacja pogodowa",
+  "Eigene Sensoren": "Własne czujniki",
+  "Luftfeuchte": "Wilgotność",
+  "Optional: Werte deiner Wetterstation statt des Wetterdienstes. Meldet der Regensensor trocken, zeigt der Schoner kein Regenwetter (und umgekehrt). Zustand, Vorhersage und Fotos kommen weiter von der Wetter-Entität.": "Opcjonalnie: odczyty z twojej stacji pogodowej zamiast serwisu pogodowego. Jeśli czujnik deszczu zgłasza sucho, wygaszacz nie pokazuje deszczu (i odwrotnie). Stan, prognoza i zdjęcia nadal pochodzą z encji pogody."
 }

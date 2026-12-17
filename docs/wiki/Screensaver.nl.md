@@ -19,6 +19,7 @@ Als niemand het display aanraakt, toont het in plaats daarvan een klok, foto’s
 | Als … | dan … |
 |---|---|
 | je het weer buiten als beeld wilt | *Foto's* › bron **Weer**, **Bewegend weer** aan |
+| je een eigen weerstation hebt | kaart *Schermbeveiliging* › Weer › **Weerstation**: temperatuur, luchtvochtigheid, regensensor |
 | je van natuur- of stadsfoto’s houdt | bron **Thema** (gratis Pixabay-sleutel) |
 | je eigen foto’s in HA, Immich of Google Foto’s hebt | bron **Eigen** › mediamappen |
 | je in rust camera’s wilt zien | bron **Afbeeldingsentiteiten** (tot 8, wisselend of raster) |
@@ -67,6 +68,21 @@ Fotowissel na tijd, bij wisseling van dagdeel en van weer, vrij te combineren. H
 
 Tikken op het weer of het mediablok opent het bijbehorende meer-info-venster. Live-activiteiten en badges kunnen op de
 schermbeveiliging verschijnen ([Meldingen](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Lokaal weerstation</summary>
+
+Naast de weerentiteit kun je per display sensoren van je eigen weerstation kiezen: kaart *Schermbeveiliging* › Weer › **Weerstation**.
+
+| Sensor | Effect |
+|---|---|
+| Temperatuur | getoond in plaats van de temperatuur van de weerdienst |
+| Luchtvochtigheid | staat naast de temperatuur (alleen met sensor) |
+| Regen | corrigeert de toestand: meldt droog terwijl de dienst regen zegt → wolken in plaats van regen (onweer blijft onweer, natte sneeuw wordt sneeuw); meldt regen terwijl de dienst droog zegt → regen. Geldt voor foto, bewegend weer en symbool |
+
+Toestand, verwachting en weerfoto's komen nog steeds van de weerentiteit. Een regensensor kan een binaire sensor zijn (aan = regen) of een sensor met regenintensiteit, bijv. mm/h (boven 0 = regen); een dagtotaal is niet geschikt. Zolang een sensor niet beschikbaar is, geldt de waarde van de weerentiteit. Vereist app 3.3.5b7 of nieuwer.
 
 </details>
 

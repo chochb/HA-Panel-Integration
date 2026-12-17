@@ -19,6 +19,7 @@ When nobody touches the display, it shows a clock, photos, moving weather or a d
 | If … | then … |
 |---|---|
 | you want the weather outside as a picture | *Photos* › source **Weather**, **Moving weather** on |
+| you have your own weather station | card *Screensaver* › Weather › **Weather station**: temperature, humidity, rain sensor |
 | you like nature or city photos | source **Theme** (free Pixabay key) |
 | you have your own photos in HA, Immich or Google Photos | source **Own** › media folders |
 | you want cameras while idle | source **Image entities** (up to 8, rotating or grid) |
@@ -67,6 +68,21 @@ Change photos by time, on time-of-day and on weather change, in any combination.
 
 Tapping the weather or the media block opens the matching more-info dialog. Live activities and badges can show on the
 screensaver ([Notifications](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Local weather station</summary>
+
+Next to the weather entity you can pick sensors of your own weather station, per display: card *Screensaver* › Weather › **Weather station**.
+
+| Sensor | Effect |
+|---|---|
+| Temperature | shown instead of the weather service's temperature |
+| Humidity | shown next to the temperature (only with a sensor) |
+| Rain | corrects the condition: reports dry while the service says rain → clouds instead of rain (thunderstorm stays a thunderstorm, sleet becomes snow); reports rain while the service says dry → rain. Applies to the photo, the moving weather and the icon |
+
+The condition, the forecast and the weather photos still come from the weather entity. A rain sensor can be a binary sensor (on = rain) or a sensor with a rain rate such as mm/h (above 0 = rain); a daily rain total is not suitable. While a sensor is unavailable, the weather entity's value applies. Needs app 3.3.5b7 or later.
 
 </details>
 

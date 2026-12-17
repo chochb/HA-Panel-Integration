@@ -1102,5 +1102,9 @@
   "Tippen auf Musik": "Ťuknutie na hudbu",
   "Seite fehlt": "Chýba stránka",
   "Gilt für Live-Badges und Live-Aktivitäten eines Mediaplayers sowie für Musik im Bildschirmschoner. HOMEii-Pop-up: HOMEii Music Flow mit dem angetippten Player, Einstellungen von der HOMEii-Karte des Dashboards (ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht. Eine Karte oder ein Ziel in der Mitteilung hat Vorrang.": "Platí pre živé odznaky a živé aktivity prehrávača médií a pre hudbu v šetriči obrazovky. Okno HOMEii: HOMEii Music Flow s ťuknutým prehrávačom, nastavenia z karty HOMEii dashboardu (bez HOMEii Flow Engine: viac informácií). Stránka: prepne na zvolené zobrazenie. Karta alebo cieľ v upozornení má prednosť.",
-  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Aj podzobrazenia, napr. panelové zobrazenie len s HOMEii"
+  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Aj podzobrazenia, napr. panelové zobrazenie len s HOMEii",
+  "Wetterstation": "Meteostanica",
+  "Eigene Sensoren": "Vlastné senzory",
+  "Luftfeuchte": "Vlhkosť",
+  "Optional: Werte deiner Wetterstation statt des Wetterdienstes. Meldet der Regensensor trocken, zeigt der Schoner kein Regenwetter (und umgekehrt). Zustand, Vorhersage und Fotos kommen weiter von der Wetter-Entität.": "Voliteľné: hodnoty z tvojej meteostanice namiesto meteorologickej služby. Ak senzor dažďa hlási sucho, šetrič nezobrazí dážď (a naopak). Stav, predpoveď a fotky stále pochádzajú z entity počasia."
 }

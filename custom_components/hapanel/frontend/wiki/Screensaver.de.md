@@ -19,6 +19,7 @@ Wenn niemand das Display berührt, zeigt es stattdessen eine Uhr, Fotos, bewegte
 | Wenn … | dann … |
 |---|---|
 | du das Wetter draußen als Bild willst | *Fotos* › Quelle **Wetter**, **Bewegtes Wetter** an |
+| du eine eigene Wetterstation hast | Karte *Bildschirmschoner* › Wetter › **Wetterstation**: Temperatur, Luftfeuchte, Regensensor |
 | du Natur- oder Stadtfotos magst | Quelle **Theme** (kostenloser Pixabay-Schlüssel) |
 | du eigene Fotos in HA, Immich oder Google Fotos hast | Quelle **Eigene** › Medienordner |
 | du im Ruhezustand Kameras sehen willst | Quelle **Bildentitäten** (bis 8, wechselnd oder Raster) |
@@ -67,6 +68,21 @@ Bildwechsel nach Zeit, bei Tageszeit- und bei Wetterwechsel, beliebig kombinierb
 
 Tippen auf das Wetter oder den Medienblock öffnet den passenden Mehr-Infos-Dialog. Live-Aktivitäten und Badges können
 im Schoner erscheinen ([Mitteilungen](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Lokale Wetterstation</summary>
+
+Neben der Wetter-Entität kannst du je Display Sensoren deiner eigenen Wetterstation wählen: Karte *Bildschirmschoner* › Wetter › **Wetterstation**.
+
+| Sensor | Wirkung |
+|---|---|
+| Temperatur | wird statt der Temperatur des Wetterdienstes angezeigt |
+| Luftfeuchte | steht neben der Temperatur (nur mit Sensor) |
+| Regen | gleicht den Zustand ab: meldet trocken, der Dienst aber Regen → Wolken statt Regen (Gewitter bleibt Gewitter, Schneeregen wird Schnee); meldet Regen, der Dienst aber trocken → Regen. Gilt für Foto, bewegtes Wetter und Symbol |
+
+Zustand, Vorhersage und Wetterfotos kommen weiter von der Wetter-Entität. Ein Regensensor kann ein binärer Sensor sein (an = Regen) oder ein Sensor mit Regenrate, z. B. mm/h (über 0 = Regen); eine Tagessumme passt nicht. Solange ein Sensor nicht verfügbar ist, gilt der Wert der Wetter-Entität. Braucht App 3.3.5b7 oder neuer.
 
 </details>
 

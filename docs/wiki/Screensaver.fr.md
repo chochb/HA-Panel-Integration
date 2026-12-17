@@ -19,6 +19,7 @@ Quand personne ne touche le panneau, il affiche à la place une horloge, des pho
 | Si … | alors … |
 |---|---|
 | vous voulez voir la météo du dehors en image | *Photos* › source **Météo**, **Météo animée** activée |
+| vous avez votre propre station météo | carte *Écran de veille* › Météo › **Station météo** : température, humidité, capteur de pluie |
 | vous aimez les photos de nature ou de ville | source **Thème** (clé Pixabay gratuite) |
 | vous avez vos photos dans HA, Immich ou Google Photos | source **Personnelles** › dossiers multimédias |
 | vous voulez voir des caméras au repos | source **Entités image** (jusqu’à 8, en rotation ou en grille) |
@@ -67,6 +68,21 @@ Changement de photo selon le temps, au changement de moment de la journée et de
 
 Toucher la météo ou le bloc média ouvre la boîte de dialogue plus d’infos correspondante. Les activités en direct et
 badges peuvent s’afficher sur l’écran de veille ([Notifications](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Station météo locale</summary>
+
+En plus de l'entité météo, vous pouvez choisir par écran des capteurs de votre propre station météo : carte *Écran de veille* › Météo › **Station météo**.
+
+| Capteur | Effet |
+|---|---|
+| Température | affichée à la place de la température du service météo |
+| Humidité | affichée à côté de la température (seulement avec un capteur) |
+| Pluie | corrige l'état : indique sec alors que le service annonce de la pluie → nuages au lieu de pluie (l'orage reste un orage, la neige fondue devient neige) ; indique de la pluie alors que le service annonce sec → pluie. Vaut pour la photo, la météo animée et l'icône |
+
+L'état, les prévisions et les photos météo viennent toujours de l'entité météo. Un capteur de pluie peut être un capteur binaire (activé = pluie) ou un capteur d'intensité de pluie, p. ex. mm/h (au-dessus de 0 = pluie) ; un cumul journalier ne convient pas. Tant qu'un capteur est indisponible, la valeur de l'entité météo s'applique. Nécessite l'app 3.3.5b7 ou plus récente.
 
 </details>
 

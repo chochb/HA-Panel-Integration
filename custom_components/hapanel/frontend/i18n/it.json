@@ -1102,5 +1102,9 @@
   "Tippen auf Musik": "Tocco sulla musica",
   "Seite fehlt": "Pagina mancante",
   "Gilt für Live-Badges und Live-Aktivitäten eines Mediaplayers sowie für Musik im Bildschirmschoner. HOMEii-Pop-up: HOMEii Music Flow mit dem angetippten Player, Einstellungen von der HOMEii-Karte des Dashboards (ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht. Eine Karte oder ein Ziel in der Mitteilung hat Vorrang.": "Vale per badge e attività live di un lettore multimediale e per la musica nel salvaschermo. Pop-up HOMEii: HOMEii Music Flow con il lettore toccato, impostazioni dalla scheda HOMEii della dashboard (senza HOMEii Flow Engine: più informazioni). Pagina: passa alla vista scelta. Una scheda o una destinazione nella notifica ha la precedenza.",
-  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Anche sottoviste, ad es. una vista pannello con solo HOMEii"
+  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Anche sottoviste, ad es. una vista pannello con solo HOMEii",
+  "Wetterstation": "Stazione meteo",
+  "Eigene Sensoren": "Sensori propri",
+  "Luftfeuchte": "Umidità",
+  "Optional: Werte deiner Wetterstation statt des Wetterdienstes. Meldet der Regensensor trocken, zeigt der Schoner kein Regenwetter (und umgekehrt). Zustand, Vorhersage und Fotos kommen weiter von der Wetter-Entität.": "Facoltativo: valori della tua stazione meteo invece del servizio meteo. Se il sensore di pioggia segnala asciutto, il salvaschermo non mostra pioggia (e viceversa). Stato, previsioni e foto arrivano sempre dall'entità meteo."
 }

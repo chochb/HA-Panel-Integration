@@ -1102,5 +1102,9 @@
   "Tippen auf Musik": "Tap on music",
   "Seite fehlt": "Page missing",
   "Gilt für Live-Badges und Live-Aktivitäten eines Mediaplayers sowie für Musik im Bildschirmschoner. HOMEii-Pop-up: HOMEii Music Flow mit dem angetippten Player, Einstellungen von der HOMEii-Karte des Dashboards (ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht. Eine Karte oder ein Ziel in der Mitteilung hat Vorrang.": "Applies to live badges and live activities of a media player and to music in the screensaver. HOMEii pop-up: HOMEii Music Flow with the tapped player, settings taken from the dashboard's HOMEii card (without HOMEii Flow Engine: more info). Page: switches to the chosen view. A card or target in the notification takes precedence.",
-  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Subviews too, e.g. a panel view with only HOMEii"
+  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Subviews too, e.g. a panel view with only HOMEii",
+  "Wetterstation": "Weather station",
+  "Eigene Sensoren": "Own sensors",
+  "Luftfeuchte": "Humidity",
+  "Optional: Werte deiner Wetterstation statt des Wetterdienstes. Meldet der Regensensor trocken, zeigt der Schoner kein Regenwetter (und umgekehrt). Zustand, Vorhersage und Fotos kommen weiter von der Wetter-Entität.": "Optional: readings from your weather station instead of the weather service. If the rain sensor reports dry, the screensaver shows no rain (and vice versa). Condition, forecast and photos still come from the weather entity."
 }

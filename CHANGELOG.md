@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4b6
+
+Beta on top of 3.1.4b5. Pairs with app 3.3.5b7 (weather station in the screensaver); works with app 3.3.4 and later (older apps ignore the new settings).
+
+- **Local weather station in the screensaver** ([#58](https://github.com/chochb/HA-Panel-Integration/issues/58)): card *Screensaver* › Weather › **Weather station** – pick your own sensors for temperature, humidity and rain, per display. Where a sensor is set, the screensaver shows its value instead of the weather service's; the weather entity still provides the condition, forecast and photos. If the rain sensor reports dry while the service says rain, the screensaver shows clouds instead of rain, and vice versa. Rain sensor: binary sensor (on = rain) or a rain rate such as mm/h (above 0 = rain).
+- Wiki *Screensaver*: local weather station.
+
 ## 3.1.4b5
 
 Beta on top of 3.1.4b4. Pairs with app 3.3.5b4 (more-info date/time fields and controls, #66); works with app 3.3.4 and later.

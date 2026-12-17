@@ -3514,7 +3514,23 @@ class HaPanelPanel extends HTMLElement {
       out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", [...place("clock", this._t("Uhr")), ...(v.date !== false ? place("date", this._t("Datum")) : [])]));
     } else if (kind === "weather") {
       out.push(this._el("div", { class: "erow" }, this._entityPicker(v.weather || "", { domains: ["weather"], label: this._t("Wetter") }, (x) => save({ weather: x }))));
-      if (v.weather) out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", place("weather")));
+      // ab 3.1.4b6 (#58): lokale Wetterstation – eigene Sensoren haben Vorrang, die Wetter-Entität liefert weiter Zustand, Vorhersage und Fotos
+      if (v.weather) {
+        const st = this._hass.states;
+        const dc = (e) => st[e]?.attributes?.device_class;
+        const unit = (e) => String(st[e]?.attributes?.unit_of_measurement || "");
+        const isTemp = (e) => dc(e) === "temperature" || /^°[CF]$/.test(unit(e));
+        const isHum = (e) => dc(e) === "humidity" || (unit(e) === "%" && /humid|feucht/i.test(e));
+        const isRain = (e) => e.startsWith("binary_sensor.") || dc(e) === "precipitation_intensity" || /\/h$/.test(unit(e));
+        const stPick = (key, domains, filter, label) => this._el("div", { class: "erow" },
+          this._entityPicker(v[key] || "", { domains, filter, label }, (x) => save({ [key]: x })));
+        out.push(this._exp("Wetterstation", this._t("Wetterstation"), "mdi:home-thermometer-outline", [
+          this._group(this._t("Eigene Sensoren"), this._t("Optional: Werte deiner Wetterstation statt des Wetterdienstes. Meldet der Regensensor trocken, zeigt der Schoner kein Regenwetter (und umgekehrt). Zustand, Vorhersage und Fotos kommen weiter von der Wetter-Entität.")),
+          stPick("station_temperature", ["sensor"], isTemp, this._t("Temperatur")),
+          stPick("station_humidity", ["sensor"], isHum, this._t("Luftfeuchte")),
+          stPick("station_rain", ["binary_sensor", "sensor"], isRain, this._t("Regen"))]));
+        out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", place("weather")));
+      }
     } else if (kind === "entities") {
       const doms = ["calendar", "todo", "sensor", "binary_sensor", "media_player", "climate", "input_number", "input_boolean", "input_select", "input_text", "switch", "light", "cover", "lock", "person"];
       const list = [...(v.entities || [])];

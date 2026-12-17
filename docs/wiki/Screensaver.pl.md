@@ -19,6 +19,7 @@ Gdy nikt nie dotyka ekranu, zamiast panelu pokazuje zegar, zdjęcia, ruchomą po
 | Jeśli … | to … |
 |---|---|
 | chcesz widzieć pogodę za oknem jako obraz | *Zdjęcia* › źródło **Pogoda**, **Ruchoma pogoda** włączona |
+| masz własną stację pogodową | karta *Wygaszacz ekranu* › Pogoda › **Stacja pogodowa**: temperatura, wilgotność, czujnik deszczu |
 | lubisz zdjęcia natury lub miasta | źródło **Temat** (darmowy klucz Pixabay) |
 | masz własne zdjęcia w HA, Immich lub Zdjęciach Google | źródło **Własne** › foldery multimediów |
 | chcesz widzieć kamery w spoczynku | źródło **Encje obrazu** (do 8, rotacja lub siatka) |
@@ -67,6 +68,21 @@ Zmiana zdjęć według czasu, przy zmianie pory dnia i pogody, dowolnie łączon
 
 Stuknięcie pogody lub bloku multimediów otwiera odpowiednie okno szczegółów. Aktywności na żywo i plakietki mogą
 pojawiać się w wygaszaczu ([Powiadomienia](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Lokalna stacja pogodowa</summary>
+
+Obok encji pogody możesz dla każdego wyświetlacza wybrać czujniki własnej stacji pogodowej: karta *Wygaszacz ekranu* › Pogoda › **Stacja pogodowa**.
+
+| Czujnik | Działanie |
+|---|---|
+| Temperatura | pokazywana zamiast temperatury z serwisu pogodowego |
+| Wilgotność | pokazywana obok temperatury (tylko z czujnikiem) |
+| Deszcz | koryguje stan: zgłasza sucho, a serwis podaje deszcz → chmury zamiast deszczu (burza zostaje burzą, deszcz ze śniegiem staje się śniegiem); zgłasza deszcz, a serwis podaje sucho → deszcz. Dotyczy zdjęcia, ruchomej pogody i ikony |
+
+Stan, prognoza i zdjęcia pogody nadal pochodzą z encji pogody. Czujnik deszczu może być czujnikiem binarnym (włączony = deszcz) albo czujnikiem natężenia opadu, np. mm/h (powyżej 0 = deszcz); suma dzienna się nie nadaje. Dopóki czujnik jest niedostępny, obowiązuje wartość encji pogody. Wymaga aplikacji 3.3.5b7 lub nowszej.
 
 </details>
 

@@ -26,6 +26,9 @@ DEFAULTS: dict[str, Any] = {
     "seconds": False,
     "date": True,
     "weather": "",           # weather.* (leer: ohne)
+    "station_temperature": "",   # ab 3.1.4b6 (#58): Wetterstation – sensor.* statt Temperatur der Wetter-Entität
+    "station_humidity": "",      # sensor.* Luftfeuchte (leer: keine)
+    "station_rain": "",          # binary_sensor.* (an = Regen) oder sensor.* (Regenmenge > 0 = Regen); gleicht den Zustand ab
     "photo_source": "weather",   # ab 0.63.0: weather | motif | own | entities
     "photos": "",            # Quelle own: je Zeile media-source://… oder Bild-URL
     "photo_entities": [],    # ab 0.63.0, Quelle entities: image.* / camera.* (bis 8)
@@ -176,6 +179,10 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["clock"] = cfg.get("clock") if cfg.get("clock") in CLOCKS else DEFAULTS["clock"]
     w = str(cfg.get("weather") or "")
     out["weather"] = w if w.startswith("weather.") else ""
+    # ab 3.1.4b6 (#58): lokale Wetterstation neben der Wetter-Entität
+    for key, doms in (("station_temperature", ("sensor.",)), ("station_humidity", ("sensor.",)), ("station_rain", ("binary_sensor.", "sensor."))):
+        e = str(cfg.get(key) or "").strip()
+        out[key] = e if e.startswith(doms) else ""
     out["photo_source"] = cfg.get("photo_source") if cfg.get("photo_source") in PHOTO_SOURCES else DEFAULTS["photo_source"]
     # nur Medienordner und Bild-URLs; Schlüsselwörter und Entitäten haben eigene Quellen
     out["photos"] = "\n".join(x for x in (y.strip() for y in str(cfg.get("photos") or "").split("\n"))

@@ -1102,5 +1102,9 @@
   "Tippen auf Musik": "Tikken op muziek",
   "Seite fehlt": "Pagina ontbreekt",
   "Gilt für Live-Badges und Live-Aktivitäten eines Mediaplayers sowie für Musik im Bildschirmschoner. HOMEii-Pop-up: HOMEii Music Flow mit dem angetippten Player, Einstellungen von der HOMEii-Karte des Dashboards (ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht. Eine Karte oder ein Ziel in der Mitteilung hat Vorrang.": "Geldt voor live-badges en live-activiteiten van een mediaspeler en voor muziek in de schermbeveiliging. HOMEii-pop-up: HOMEii Music Flow met de aangetikte speler, instellingen van de HOMEii-kaart van het dashboard (zonder HOMEii Flow Engine: meer info). Pagina: wisselt naar de gekozen weergave. Een kaart of doel in de melding gaat voor.",
-  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Ook subweergaven, bv. een paneelweergave met alleen HOMEii"
+  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Ook subweergaven, bv. een paneelweergave met alleen HOMEii",
+  "Wetterstation": "Weerstation",
+  "Eigene Sensoren": "Eigen sensoren",
+  "Luftfeuchte": "Luchtvochtigheid",
+  "Optional: Werte deiner Wetterstation statt des Wetterdienstes. Meldet der Regensensor trocken, zeigt der Schoner kein Regenwetter (und umgekehrt). Zustand, Vorhersage und Fotos kommen weiter von der Wetter-Entität.": "Optioneel: waarden van je weerstation in plaats van de weerdienst. Meldt de regensensor droog, dan toont de schermbeveiliging geen regen (en omgekeerd). Toestand, verwachting en foto's komen nog steeds van de weerentiteit."
 }

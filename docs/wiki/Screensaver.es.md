@@ -19,6 +19,7 @@ Cuando nadie toca la pantalla, muestra en su lugar un reloj, fotos, el tiempo an
 | Si … | entonces … |
 |---|---|
 | quieres ver el tiempo de fuera como imagen | *Fotos* › fuente **Tiempo**, **Tiempo animado** activado |
+| tienes tu propia estación meteorológica | tarjeta *Salvapantallas* › Tiempo › **Estación meteorológica**: temperatura, humedad, sensor de lluvia |
 | te gustan las fotos de naturaleza o ciudad | fuente **Tema** (clave gratuita de Pixabay) |
 | tienes tus fotos en HA, Immich o Google Fotos | fuente **Propias** › carpetas multimedia |
 | quieres ver cámaras en reposo | fuente **Entidades de imagen** (hasta 8, rotando o en cuadrícula) |
@@ -67,6 +68,21 @@ Cambio de foto por tiempo, al cambiar la hora del día y el tiempo, combinables.
 
 Tocar el tiempo o el bloque multimedia abre el diálogo de más información correspondiente. Las actividades en directo e
 insignias pueden aparecer en el salvapantallas ([Notificaciones](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Estación meteorológica local</summary>
+
+Junto a la entidad del tiempo puedes elegir, por pantalla, sensores de tu propia estación meteorológica: tarjeta *Salvapantallas* › Tiempo › **Estación meteorológica**.
+
+| Sensor | Efecto |
+|---|---|
+| Temperatura | se muestra en lugar de la temperatura del servicio meteorológico |
+| Humedad | aparece junto a la temperatura (solo con sensor) |
+| Lluvia | corrige el estado: indica seco pero el servicio dice lluvia → nubes en vez de lluvia (la tormenta sigue siendo tormenta, el aguanieve pasa a nieve); indica lluvia pero el servicio dice seco → lluvia. Vale para la foto, el tiempo animado y el icono |
+
+El estado, la previsión y las fotos del tiempo siguen viniendo de la entidad del tiempo. Un sensor de lluvia puede ser un sensor binario (encendido = lluvia) o un sensor con intensidad de lluvia, p. ej. mm/h (por encima de 0 = lluvia); un total diario no sirve. Mientras un sensor no está disponible, vale el valor de la entidad del tiempo. Requiere la app 3.3.5b7 o posterior.
 
 </details>
 

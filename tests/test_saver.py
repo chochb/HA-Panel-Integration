@@ -148,3 +148,14 @@ def test_saver_gesture_default_once():
     assert [c["seq"] for c in gestures.config({})] == ["tap1,tap1,tap1,tap1,tap1,down1", "down2"]
     taken = {"gesture_combos": [{"name": "Radio", "seq": "down2", "action": "ha"}]}
     assert gestures.add_saver_default(taken) is True and taken["gesture_combos"] == [{"name": "Radio", "seq": "down2", "action": "ha"}]
+
+
+def test_weather_station():
+    """ab 3.1.4b6 (#58): Sensoren der Wetterstation, nur passende Domänen."""
+    from custom_components.hapanel import saver
+    assert saver.config({})["station_rain"] == ""
+    cfg = saver.normalize({"station_temperature": "sensor.aussen_temp", "station_humidity": "weather.x",
+                           "station_rain": "binary_sensor.regen"})
+    assert cfg["station_temperature"] == "sensor.aussen_temp" and cfg["station_humidity"] == "" and cfg["station_rain"] == "binary_sensor.regen"
+    assert saver.normalize({"station_rain": "sensor.regen_rate"})["station_rain"] == "sensor.regen_rate"
+    assert saver.normalize({"station_rain": "switch.x"})["station_rain"] == ""

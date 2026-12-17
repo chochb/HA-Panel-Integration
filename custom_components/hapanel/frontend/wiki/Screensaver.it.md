@@ -19,6 +19,7 @@ Quando nessuno tocca lo schermo, al suo posto mostra un orologio, foto, il meteo
 | Se … | allora … |
 |---|---|
 | vuoi vedere il meteo esterno come immagine | *Foto* › fonte **Meteo**, **Meteo animato** attivo |
+| hai una tua stazione meteo | scheda *Salvaschermo* › Meteo › **Stazione meteo**: temperatura, umidità, sensore di pioggia |
 | ti piacciono foto di natura o città | fonte **Tema** (chiave Pixabay gratuita) |
 | hai le tue foto in HA, Immich o Google Foto | fonte **Proprie** › cartelle multimediali |
 | vuoi vedere le telecamere a riposo | fonte **Entità immagine** (fino a 8, a rotazione o in griglia) |
@@ -67,6 +68,21 @@ Cambio foto a tempo, al cambio di momento della giornata e di meteo, combinabili
 
 Toccare il meteo o il blocco multimediale apre la finestra di dettaglio corrispondente. Attività live e badge possono
 comparire nel salvaschermo ([Notifiche](Notifications.md)).
+
+</details>
+
+<details>
+<summary>Stazione meteo locale</summary>
+
+Accanto all'entità meteo puoi scegliere, per ogni display, i sensori della tua stazione meteo: scheda *Salvaschermo* › Meteo › **Stazione meteo**.
+
+| Sensore | Effetto |
+|---|---|
+| Temperatura | mostrata al posto della temperatura del servizio meteo |
+| Umidità | mostrata accanto alla temperatura (solo con un sensore) |
+| Pioggia | corregge lo stato: segnala asciutto mentre il servizio dice pioggia → nuvole invece di pioggia (il temporale resta temporale, il nevischio diventa neve); segnala pioggia mentre il servizio dice asciutto → pioggia. Vale per foto, meteo animato e icona |
+
+Stato, previsioni e foto meteo arrivano sempre dall'entità meteo. Un sensore di pioggia può essere un sensore binario (acceso = pioggia) o un sensore con intensità di pioggia, ad es. mm/h (sopra 0 = pioggia); un totale giornaliero non va bene. Finché un sensore non è disponibile vale il valore dell'entità meteo. Richiede l'app 3.3.5b7 o successiva.
 
 </details>
 

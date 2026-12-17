@@ -1102,5 +1102,9 @@
   "Tippen auf Musik": "Toucher la musique",
   "Seite fehlt": "Page manquante",
   "Gilt für Live-Badges und Live-Aktivitäten eines Mediaplayers sowie für Musik im Bildschirmschoner. HOMEii-Pop-up: HOMEii Music Flow mit dem angetippten Player, Einstellungen von der HOMEii-Karte des Dashboards (ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht. Eine Karte oder ein Ziel in der Mitteilung hat Vorrang.": "S'applique aux badges et activités en direct d'un lecteur multimédia ainsi qu'à la musique dans l'économiseur d'écran. Pop-up HOMEii : HOMEii Music Flow avec le lecteur touché, réglages repris de la carte HOMEii du tableau de bord (sans HOMEii Flow Engine : plus d'infos). Page : passe à la vue choisie. Une carte ou une cible dans la notification est prioritaire.",
-  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Sous-vues aussi, p. ex. une vue panneau avec seulement HOMEii"
+  "Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii": "Sous-vues aussi, p. ex. une vue panneau avec seulement HOMEii",
+  "Wetterstation": "Station météo",
+  "Eigene Sensoren": "Capteurs personnels",
+  "Luftfeuchte": "Humidité",
+  "Optional: Werte deiner Wetterstation statt des Wetterdienstes. Meldet der Regensensor trocken, zeigt der Schoner kein Regenwetter (und umgekehrt). Zustand, Vorhersage und Fotos kommen weiter von der Wetter-Entität.": "Facultatif : valeurs de ta station météo au lieu du service météo. Si le capteur de pluie indique sec, l'économiseur n'affiche pas de pluie (et inversement). L'état, les prévisions et les photos viennent toujours de l'entité météo."
 }
