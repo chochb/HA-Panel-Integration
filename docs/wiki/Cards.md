@@ -20,6 +20,8 @@ HA Panel draws **201 card types** natively: Home Assistant cards, popular HACS c
 >
 > **m3-nav-card and card_mod on its entries** (from app 3.3.4): rules for `.item`, `.item:first-child`, `.item:last-child` and `.item:nth-child(n)` with `background-image: linear-gradient(…)` plus `background-size`, `background-position` and `background-repeat` are drawn like in the browser, e.g. a thin divider before the last entry. Other images (`url(…)`, radial gradients) are not read.
 >
+> **More-info dialog and confirmations** (from app 3.3.5b4, beta): `input_datetime`, `date`, `time` and `datetime` entities get the date and time fields like in HA (depending on `has_date`/`has_time`), a tap opens the picker; alarm panels, humidifiers, water heaters, lawn mowers, timers and updates show their mode and command buttons. `confirmation` in actions reads `title`, `text`, `confirm_text` and `dismiss_text`.
+>
 > **Masonry views** (from app 3.3.5b3): views of the classic type *Masonry* (cards without sections) are laid out in columns like in the browser from 600 dp width – one column per 300 px step (up to 4), each at most 500 px, cards sorted by height. Below 600 dp one column, like HA.
 >
 > **Findings that a newer app solves** (from integration 3.1.4b4): if another display already runs a newer app (e.g. a beta) that draws the option, the finding says so – an app update fixes it.

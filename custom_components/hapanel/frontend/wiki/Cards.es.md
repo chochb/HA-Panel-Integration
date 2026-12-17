@@ -20,6 +20,8 @@ HA Panel dibuja **201 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 >
 > **m3-nav-card y card_mod en sus entradas** (desde la app 3.3.4): las reglas para `.item`, `.item:first-child`, `.item:last-child` y `.item:nth-child(n)` con `background-image: linear-gradient(…)` y `background-size`, `background-position` y `background-repeat` se dibujan como en el navegador, p. ej. un separador fino antes de la última entrada. Otras imágenes (`url(…)`, degradados radiales) no se leen.
 >
+> **Diálogo de más información y confirmaciones** (desde la app 3.3.5b4, beta): las entidades `input_datetime`, `date`, `time` y `datetime` tienen los campos de fecha y hora como en HA (según `has_date`/`has_time`), un toque abre el selector; alarmas, humidificadores, calentadores de agua, cortacéspedes, temporizadores y actualizaciones muestran sus botones de modo y de órdenes. `confirmation` en las acciones lee `title`, `text`, `confirm_text` y `dismiss_text`.
+>
 > **Vistas Masonry** (desde la app 3.3.5b3): las vistas del tipo clásico *Masonry* (tarjetas sin secciones) se reparten en columnas como en el navegador a partir de 600 dp – una columna por cada 300 px (hasta 4), cada una de 500 px como máximo, tarjetas según su altura. Por debajo de 600 dp una columna, como en HA.
 >
 > **Avisos que resuelve una app más nueva** (desde la integración 3.1.4b4): si otra pantalla ya usa una app más nueva (p. ej. una beta) que dibuja la opción, el aviso lo indica – una actualización de la app lo soluciona.

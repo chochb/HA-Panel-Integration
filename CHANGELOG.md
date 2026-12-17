@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4b5
+
+Beta on top of 3.1.4b4. Pairs with app 3.3.5b4 (more-info date/time fields and controls, #66); works with app 3.3.4 and later.
+
+- **Confirmation labels**: `confirm_text` and `dismiss_text` in an action's `confirmation` are no longer reported as unknown options when the display runs app 3.3.5b4 or later ([HA-Panel#66](https://github.com/chochb/HA-Panel/issues/66)).
+- Wiki *Supported cards*: more-info dialog (date/time fields, controls) and confirmation labels.
+
 ## 3.1.4b4
 
 Beta on top of 3.1.4b3. Pairs with app 3.3.5b3 (masonry views in columns, Grafit 0.2.0 options); works with app 3.3.4 and later.

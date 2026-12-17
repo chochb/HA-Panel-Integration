@@ -20,6 +20,8 @@ HA Panel zeichnet **201 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 >
 > **m3-nav-card und card_mod auf den Einträgen** (ab App 3.3.4): Regeln für `.item`, `.item:first-child`, `.item:last-child` und `.item:nth-child(n)` mit `background-image: linear-gradient(…)` sowie `background-size`, `background-position` und `background-repeat` werden wie im Browser gezeichnet, z. B. ein dünner Trenner vor dem letzten Eintrag. Andere Bilder (`url(…)`, radiale Verläufe) werden nicht gelesen.
 >
+> **Mehr-Infos-Dialog und Bestätigungen** (ab App 3.3.5b4, Beta): `input_datetime`-, `date`-, `time`- und `datetime`-Entitäten bekommen die Datums- und Uhrzeitfelder wie in HA (je nach `has_date`/`has_time`), Antippen öffnet die Auswahl; Alarmanlagen, Luftbefeuchter, Warmwasserbereiter, Mähroboter, Timer und Updates zeigen ihre Modus- und Befehlstasten. `confirmation` in Aktionen liest `title`, `text`, `confirm_text` und `dismiss_text`.
+>
 > **Masonry-Ansichten** (ab App 3.3.5b3): Ansichten vom klassischen Typ *Masonry* (Karten ohne Abschnitte) stehen ab 600 dp Breite in Spalten wie im Browser – je 300 px eine Spalte (bis 4), jede höchstens 500 px, Karten nach Höhe verteilt. Unter 600 dp eine Spalte, wie in HA.
 >
 > **Befunde, die eine neuere App löst** (ab Integration 3.1.4b4): Läuft an einem anderen Display schon eine neuere App (z. B. eine Beta), die die Option kann, steht das am Befund – ein App-Update behebt ihn.

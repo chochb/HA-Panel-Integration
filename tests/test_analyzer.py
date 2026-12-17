@@ -738,3 +738,17 @@ def test_newer_app_note():
     msgs = _msgs(res)
     assert any("shortcut_scope" in m and "3.3.5b1" in m and "Beta" in m for m in msgs), msgs
     assert any("„foo“" in m and "3.3.5b1" not in m for m in msgs), msgs
+def test_confirmation_button_texts_by_app_version():
+    """confirm_text/dismiss_text liest die App ab 3.3.5b4 (HA-Panel#66), ältere melden sie."""
+    cfg = {"views": [{"cards": [{"type": "tile", "entity": "light.a", "tap_action": {
+        "action": "toggle", "confirmation": {"text": "Sicher?", "confirm_text": "Ja", "dismiss_text": "Nein"}}}]}]}
+
+    def msgs(version):
+        caps = copy.deepcopy(CAPS)
+        caps["app_version"] = version
+        return [f["message"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", caps, lang="en")["tree"])
+                if "confirm_text" in f["message"] or "dismiss_text" in f["message"]]
+
+    assert len(msgs("3.3.5b3")) == 2
+    assert msgs("3.3.5b4") == []
+    assert msgs("3.4") == []

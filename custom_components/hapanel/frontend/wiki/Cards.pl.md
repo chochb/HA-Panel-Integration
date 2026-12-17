@@ -20,6 +20,8 @@ HA Panel rysuje natywnie **201 typów kart**: karty Home Assistant, popularne ka
 >
 > **m3-nav-card i card_mod na pozycjach** (od aplikacji 3.3.4): reguły dla `.item`, `.item:first-child`, `.item:last-child` i `.item:nth-child(n)` z `background-image: linear-gradient(…)` oraz `background-size`, `background-position` i `background-repeat` są rysowane jak w przeglądarce, np. cienki separator przed ostatnią pozycją. Inne obrazy (`url(…)`, gradienty radialne) nie są odczytywane.
 >
+> **Okno więcej informacji i potwierdzenia** (od aplikacji 3.3.5b4, beta): encje `input_datetime`, `date`, `time` i `datetime` mają pola daty i godziny jak w HA (zależnie od `has_date`/`has_time`), dotknięcie otwiera wybór; alarmy, nawilżacze, podgrzewacze wody, kosiarki, minutniki i aktualizacje pokazują przyciski trybów i poleceń. `confirmation` w akcjach czyta `title`, `text`, `confirm_text` i `dismiss_text`.
+>
 > **Widoki Masonry** (od aplikacji 3.3.5b3): widoki klasycznego typu *Masonry* (karty bez sekcji) są układane w kolumnach jak w przeglądarce od 600 dp szerokości – jedna kolumna na każde 300 px (do 4), każda najwyżej 500 px, karty według wysokości. Poniżej 600 dp jedna kolumna, jak w HA.
 >
 > **Uwagi, które rozwiązuje nowsza aplikacja** (od integracji 3.1.4b4): jeśli inny wyświetlacz ma już nowszą aplikację (np. betę), która rysuje opcję, uwaga to podaje – aktualizacja aplikacji ją usuwa.

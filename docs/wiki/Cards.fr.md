@@ -20,6 +20,8 @@ HA Panel dessine **201 types de cartes** en natif : cartes Home Assistant, carte
 >
 > **m3-nav-card et card_mod sur ses entrées** (depuis l’app 3.3.4) : les règles pour `.item`, `.item:first-child`, `.item:last-child` et `.item:nth-child(n)` avec `background-image: linear-gradient(…)` ainsi que `background-size`, `background-position` et `background-repeat` sont dessinées comme dans le navigateur, p. ex. un fin séparateur avant la dernière entrée. Les autres images (`url(…)`, dégradés radiaux) ne sont pas lues.
 >
+> **Dialogue plus d’infos et confirmations** (depuis l’app 3.3.5b4, bêta) : les entités `input_datetime`, `date`, `time` et `datetime` ont les champs de date et d’heure comme dans HA (selon `has_date`/`has_time`), un appui ouvre le sélecteur ; alarmes, humidificateurs, chauffe-eau, tondeuses, minuteurs et mises à jour affichent leurs boutons de mode et de commande. `confirmation` dans les actions lit `title`, `text`, `confirm_text` et `dismiss_text`.
+>
 > **Vues Masonry** (depuis l’app 3.3.5b3) : les vues du type classique *Masonry* (cartes sans sections) sont disposées en colonnes comme dans le navigateur à partir de 600 dp – une colonne par palier de 300 px (jusqu’à 4), chacune 500 px au plus, cartes réparties selon leur hauteur. En dessous de 600 dp une colonne, comme dans HA.
 >
 > **Constats résolus par une app plus récente** (depuis l’intégration 3.1.4b4) : si un autre écran utilise déjà une app plus récente (p. ex. une bêta) qui dessine l’option, le constat l’indique – une mise à jour de l’app le corrige.

@@ -20,6 +20,8 @@ HA Panel tekent **201 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 >
 > **m3-nav-card en card_mod op de items** (vanaf app 3.3.4): regels voor `.item`, `.item:first-child`, `.item:last-child` en `.item:nth-child(n)` met `background-image: linear-gradient(…)` plus `background-size`, `background-position` en `background-repeat` worden getekend zoals in de browser, bijv. een dunne scheidingslijn voor het laatste item. Andere afbeeldingen (`url(…)`, radiale verlopen) worden niet gelezen.
 >
+> **Meer-info-venster en bevestigingen** (vanaf app 3.3.5b4, bèta): `input_datetime`-, `date`-, `time`- en `datetime`-entiteiten krijgen de datum- en tijdvelden zoals in HA (volgens `has_date`/`has_time`), tikken opent de kiezer; alarmpanelen, luchtbevochtigers, boilers, maaiers, timers en updates tonen hun modus- en opdrachtknoppen. `confirmation` in acties leest `title`, `text`, `confirm_text` en `dismiss_text`.
+>
 > **Masonry-weergaven** (vanaf app 3.3.5b3): weergaven van het klassieke type *Masonry* (kaarten zonder secties) staan vanaf 600 dp breedte in kolommen zoals in de browser – één kolom per 300 px (tot 4), elk hoogstens 500 px, kaarten verdeeld op hoogte. Onder 600 dp één kolom, zoals in HA.
 >
 > **Bevindingen die een nieuwere app oplost** (vanaf integratie 3.1.4b4): draait op een ander display al een nieuwere app (bijv. een bèta) die de optie tekent, dan staat dat bij de bevinding – een app-update lost het op.
