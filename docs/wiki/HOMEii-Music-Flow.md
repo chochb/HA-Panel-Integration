@@ -13,7 +13,7 @@ HA Panel draws the [HOMEii Music Flow](https://github.com/r11a/homeii-music-flow
 | Area | Native |
 |---|---|
 | Player | cover, title, progress, previous/play/next, volume, mute, ± buttons (`mobile_volume_step_buttons`), volume wheel (tap the percentage, `volume_wheel`) |
-| Radio shortcuts | up to 5 radio favourites from Music Assistant above the bottom bar (`radio_shortcuts_enabled`, on by default); each display keeps its own pins (long-press a shortcut or the menu of a radio station, up to 5) – the card itself keeps them in the browser, which a wall display cannot read |
+| Radio shortcuts | up to 5 radio favourites from Music Assistant above the bottom bar (`radio_shortcuts_enabled`, on by default); each display keeps its own pins (long-press a shortcut or the menu of a radio station, up to 5) – the card itself keeps them in the browser, which a wall display cannot read With `shortcut_scope: user` or `global` (card 6.3.1, Engine 1.3.1) the display uses the same pinned list as the card in the browser; shared pins need an administrator account. |
 | Actions fan | shuffle, repeat, favourite, queue, players, group, transfer; with `mobile_quick_actions` also sleep timer, lyrics (Music Assistant, with `lrclib_lyrics_enabled` also lrclib.net), Queue Flow (queue covers, tap to jump), track radio, history |
 | Queue | play, play next, move up/down, remove, clear |
 | Players | choose player, volume, mute, move queue here, join/leave/dissolve groups |
