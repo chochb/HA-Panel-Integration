@@ -120,5 +120,7 @@
   "trace_setting_set": "ustawienie zmienione",
   "trace_val_on": "wł.",
   "trace_val_off": "wył.",
-  "onb_fw_locked": "Firmware {version}: przy 2.8.6 zgłaszano, że sekwencja dotknięć w „O urządzeniu” nie działa. W 2.8.7 jest bez zmian – zaktualizuj do 2.8.7, potem włącz adb. Więcej: {wiki}"
+  "onb_fw_locked": "Firmware {version}: przy 2.8.6 zgłaszano, że sekwencja dotknięć w „O urządzeniu” nie działa. W 2.8.7 jest bez zmian – zaktualizuj do 2.8.7, potem włącz adb. Więcej: {wiki}",
+  "newer_app": "– HA Panel {ver} już to obsługuje, aktualizacja aplikacji to naprawi",
+  "newer_app_beta": "– HA Panel {ver} (beta) już to obsługuje"
 }

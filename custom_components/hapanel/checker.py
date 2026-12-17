@@ -379,6 +379,15 @@ class Checker:
             else:
                 analysis = analyzer.analyze(config, url, caps, set(self.icons), self.hass.config.language, self.theme_info(dev.get("theme")),
                                             auto=bool(result.get("auto")))
+                # ab 3.1.4b3: kann eine neuere App (anderes Display, z. B. im Beta-Kanal) den Befund schon, steht es dabei
+                newer = analyzer.newer_caps(hub.devices, caps.get("app_version") or dev.get("app_version"))
+                if newer is not None:
+                    try:
+                        later = analyzer.analyze(config, url, newer[1], set(self.icons), self.hass.config.language,
+                                                 self.theme_info(dev.get("theme")), auto=bool(result.get("auto")))
+                        analyzer.mark_newer(analysis, later, newer[0], self.hass.config.language)
+                    except Exception as err:  # noqa: BLE001 - nur Zusatzhinweis
+                        _LOGGER.debug("Vergleich mit App %s fehlgeschlagen: %s", newer[0], err)
                 await self._migrate_ignored(url, analysis)
                 result["analysis"] = analysis
                 result["config"] = config

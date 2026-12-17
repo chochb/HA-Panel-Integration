@@ -19,6 +19,10 @@ HA Panel zeichnet **201 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 > **Datum und Uhrzeit** folgen deinem Home-Assistant-Profil wie im Browser (ab App 3.3.2): Sprache, Zeitformat (12/24 h), Datumsformat (Reihenfolge oder eigenes), erster Wochentag und Zeitzone (Server oder lokal). Relative Zeiten („vor 3 Minuten“, „gestern“) nutzen dieselben Schwellen wie HA; Zeitstempel werden in jeder HA-Schreibweise gelesen (mit Leerzeichen oder `T`, mit oder ohne Zone, nur Datum). HACS- und M3-Karten behalten das Aussehen ihrer Originalkarte.
 >
 > **m3-nav-card und card_mod auf den Einträgen** (ab App 3.3.4): Regeln für `.item`, `.item:first-child`, `.item:last-child` und `.item:nth-child(n)` mit `background-image: linear-gradient(…)` sowie `background-size`, `background-position` und `background-repeat` werden wie im Browser gezeichnet, z. B. ein dünner Trenner vor dem letzten Eintrag. Andere Bilder (`url(…)`, radiale Verläufe) werden nicht gelesen.
+>
+> **Masonry-Ansichten** (ab App 3.3.5b3): Ansichten vom klassischen Typ *Masonry* (Karten ohne Abschnitte) stehen ab 600 dp Breite in Spalten wie im Browser – je 300 px eine Spalte (bis 4), jede höchstens 500 px, Karten nach Höhe verteilt. Unter 600 dp eine Spalte, wie in HA.
+>
+> **Befunde, die eine neuere App löst** (ab Integration 3.1.4b4): Läuft an einem anderen Display schon eine neuere App (z. B. eine Beta), die die Option kann, steht das am Befund – ein App-Update behebt ihn.
 
 ## Typische Fälle
 
@@ -612,11 +616,11 @@ Aus dem App-Code erzeugt; neueste stabile App-Version: **3.3.4**. Mit *(beta)* m
 #### `custom:grafit-cameras`
 
 - **Since:** app 3.1b1
-- **Options:** `area`, `floor`, `hide`, `cameras`, `include`, `exclude`, `switches`, `areas`, `layout`, `favorites_auto`, `screen`, `language`, `palette`, `font`
+- **Options:** `area`, `floor`, `hide`, `include`, `exclude`, `switches`, `cameras`, `areas`, `layout`, `favorites_auto`, `plan_favorites`, `plan_views`, `screen`, `language`, `palette`, `font`
 
 #### `custom:grafit-card`
 
-- **Options:** `display`, `parts`, `view`
+- **Options:** `weather`, `temperature_outside`, `temperature_inside`, `door`, `door_name`, `calendars`, `holiday_calendar`, `scenes`, `lights`, `cover`, `media_player`, `media_name`, `favorites`, `volume_start`, `volume_step`, `phase_entity`, `phase_times`, `night_entity`, `alarm`, `wake_time`, `night`, `warnings`, `energy`, `aspect`, `display`, `demo`, `auto`, `view`, `views`, `motion`, `parts`, `include`, `exclude`, `switches`, `cameras`, `areas`, `layout`, `favorites_auto`, `plan_favorites`, `plan_views`, `screen`, `language`, `palette`, `font`
 
 #### `custom:grafit-columns`
 
@@ -624,19 +628,19 @@ Aus dem App-Code erzeugt; neueste stabile App-Version: **3.3.4**. Mit *(beta)* m
 
 #### `custom:grafit-glance`
 
-- **Options:** `topic`
+- **Options:** `topic`, `floor`, `area`, `include`, `exclude`, `switches`, `cameras`, `areas`, `layout`, `favorites_auto`, `plan_favorites`, `plan_views`, `screen`, `language`, `palette`, `font`
 
 #### `custom:grafit-key`
 
-- **Options:** `entity`, `name`, `icon`, `tap`
+- **Options:** `entity`, `name`, `icon`, `tap`, `hold`, `confirm`, `screen`, `language`, `palette`, `font`
 
 #### `custom:grafit-media`
 
-- **Options:** `entity`, `entities`
+- **Options:** `players`, `favorites`, `volume_start`, `volume_step`, `entity`, `entities`, `screen`, `language`, `palette`, `font`
 
 #### `custom:grafit-room`
 
-- **Options:** `area`, `climate`, `kinds`, `sentence`
+- **Options:** `area`, `show`, `kinds`, `hide`, `sentence`, `climate`, `more`, `include`, `exclude`, `switches`, `cameras`, `areas`, `layout`, `favorites_auto`, `plan_favorites`, `plan_views`, `screen`, `language`, `palette`, `font`
 
 #### `custom:home-connect-coffee-card`
 

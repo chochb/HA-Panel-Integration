@@ -158,5 +158,7 @@
   "sc_temperature_fix": "Noch kein Temperaturwert: eine Minute warten, sonst App neu starten.",
   "sc_app": "App-Version",
   "sc_app_fix": "Ein Update ist verfügbar: unter System › Updates installieren.",
-  "onb_fw_locked": "Firmware {version}: Mit 2.8.6 wurde gemeldet, dass die Tippfolge unter „Über das Gerät“ nicht wirkt. In 2.8.7 ist sie unverändert vorhanden – auf 2.8.7 aktualisieren und dann adb einschalten. Mehr: {wiki}"
+  "onb_fw_locked": "Firmware {version}: Mit 2.8.6 wurde gemeldet, dass die Tippfolge unter „Über das Gerät“ nicht wirkt. In 2.8.7 ist sie unverändert vorhanden – auf 2.8.7 aktualisieren und dann adb einschalten. Mehr: {wiki}",
+  "newer_app": "– HA Panel {ver} kann das bereits, ein App-Update behebt es",
+  "newer_app_beta": "– HA Panel {ver} (Beta) kann das bereits"
 }

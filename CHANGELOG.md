@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4b4
+
+Beta on top of 3.1.4b3. Pairs with app 3.3.5b3 (masonry views in columns, Grafit 0.2.0 options); works with app 3.3.4 and later.
+
+- **Findings say when a newer app already solves them**: if another display already runs a newer app (for example a beta) that knows the option, card or value, the finding ends with "HA Panel 3.3.5b1 already supports this" – under *Repairs* and in the diagnostics. Example: `shortcut_scope` of HOMEii Music Flow on a display with stable 3.3.4.
+- **Fix: false finding for entity-filter conditions** – `conditions: [{state: "on"}]` on an `entity-filter` badge or card was reported as "visibility condition in the old format, always visible". Home Assistant applies these conditions to each listed entity (the short form without `entity` is correct), and so does the display.
+- **Fix: false finding for button-card icon templates** – `icon: "[[[ return … ? 'mdi:counter' : 'mdi:alert'; ]]]"` was reported as an icon set "not yet transferred". The app evaluates the template (JavaScript from app 3.3.5b1).
+- Wiki *Supported cards*: all Grafit 0.2.0 options, masonry views, findings with "newer app".
+
 ## 3.1.4b3
 
 Beta on top of 3.1.4b2. Pairs with app 3.3.5b2.

@@ -270,8 +270,10 @@ class Analyzer:
             return
         if value == "":
             node.add(SUPERFLUOUS, M("icon_empty"), path, hint=HINT_REMOVE)
-        elif "{" in value:
-            return  # Vorlage (mushroom-template), wird live gerendert
+        elif "{" in value or value.lstrip().startswith("[[["):
+            # Vorlage (mushroom-template) bzw. ab 3.1.4b3 JavaScript-Vorlage der button-card [[[ … ]]] – die App rechnet
+            # sie live aus (QuickJS ab App 3.3.4b8, davor einfache Ausdrücke); das Ergebnis ist kein fester Symbolsatz
+            return
         elif not value.startswith("mdi:") and value not in self.known_icons:
             prefix = value.split(":", 1)[0]
             node.add(
@@ -348,7 +350,9 @@ class Analyzer:
         if not ok:
             node.add(UNSUPPORTED, M("nav_view_missing", act=act_name(path[-1]), key=key), path, default=False)
 
-    def _conditions(self, node: _Node, conds: Any, path: PathT) -> None:
+    def _conditions(self, node: _Node, conds: Any, path: PathT, implied_entity: bool = False) -> None:
+        """implied_entity: Filterbedingungen von entity-filter (Karte und Badge) – HA setzt die geprüfte Entität selbst
+        ein (addEntityToCondition), „{state: on}“ ohne entity ist dort die übliche Kurzform, kein altes Format."""
         if not isinstance(conds, list):
             return
         spec = self.caps["conditions"]
@@ -357,7 +361,7 @@ class Analyzer:
                 continue
             cpath = path + [i]
             ctype = cond.get("condition")
-            if ctype is None and "" in spec and ("entity" in cond or "entity_id" in cond):
+            if ctype is None and "" in spec and ("entity" in cond or "entity_id" in cond or implied_entity):
                 # altes Format (entity + state/state_not), ab App 0.17 als Zustandsbedingung ausgewertet
                 self._keys(node, cond, cpath, spec[""], what=M("what_condition"))
                 continue
@@ -461,7 +465,8 @@ class Analyzer:
             if key.endswith("tap_action") or key.endswith("hold_action"):
                 self._action(node, val, kpath, extra)
             elif key in ("visibility", "conditions"):
-                self._conditions(node, val, kpath)
+                # ab 3.1.4b3: entity-filter-Bedingungen gelten je Entität (App setzt sie wie HA ein)
+                self._conditions(node, val, kpath, implied_entity=key == "conditions" and obj.get("type") == "entity-filter")
             elif key == "icon":
                 self._icon(node, val, kpath)
             elif key == "name" and val is not None and not isinstance(val, str):
@@ -768,6 +773,45 @@ def analyze(
     """Konfiguration prüfen. url_path: Dashboard, zu dem die Konfiguration gehört; lang: Sprache der Meldungen;
     theme: Theme-Stand des Displays (für den Abschnitt „Theme“); caps: Fähigkeiten, die das Display meldet."""
     return Analyzer(caps, config, url_path, known_icons, lang, theme, auto).run()
+
+
+# ab 3.1.4b3: Befunde, die eine neuere App (an einem anderen Display gemeldet) nicht mehr hätte. Nur Befunde, die an der
+# App-Version hängen (unbekannte Option/Wert/Karte …) – Befunde nach Bildschirmbreite (z. B. Ansichtstypen) nicht, sonst
+# „kann“ ein schmales Display mit neuer App scheinbar, was am breiten fehlt.
+_NEWER_CODES = frozenset({"key_unknown", "value_unknown", "card_unsupported", "badge_unsupported", "feature_unsupported",
+                          "cond_unsupported", "action_unsupported", "name_parts", "key_partial", "value_partial",
+                          "value_item", "card_note"})
+
+
+def mark_newer(analysis: dict[str, Any], newer: dict[str, Any], version: str, lang: str | None) -> int:
+    """Befunde aus ``analysis``, die ``newer`` (gleiche Konfiguration, Fähigkeiten der App ``version``) nicht hat, mit
+    „App {version} kann das“ ergänzen (Text und Feld ``newer_app``). Liefert die Anzahl markierter Befunde."""
+    keep = {f["key"] for f in _flatten(newer["tree"])}
+    beta = bool(re.search(r"(a|b|rc)\d*$", version or ""))
+    note = render(M("newer_app_beta" if beta else "newer_app", ver=version), lang_of(lang))
+    n = 0
+    for f in _flatten(analysis["tree"]):
+        msg = f.get("msg")
+        code = msg.get("t") if isinstance(msg, dict) else None
+        if code not in _NEWER_CODES or f["key"] in keep or f["level"] not in (PARTIAL, UNSUPPORTED):
+            continue
+        f["newer_app"] = version
+        f["message"] = f"{f['message']} {note}"
+        n += 1
+    return n
+
+
+def newer_caps(devices: dict[str, Any], current: Any) -> tuple[str, dict[str, Any]] | None:
+    """Fähigkeiten der neuesten App unter den bekannten Displays, wenn sie neuer ist als ``current``."""
+    best: tuple[str, dict[str, Any]] | None = None
+    for dev in devices.values():
+        caps = dev.get("capabilities") if isinstance(dev, dict) else None
+        ver = (caps or {}).get("app_version") or (dev.get("app_version") if isinstance(dev, dict) else None)
+        if not isinstance(caps, dict) or not isinstance(caps.get("cards"), dict) or not isinstance(ver, str):
+            continue
+        if _app_key(ver) > _app_key(current) and (best is None or _app_key(ver) > _app_key(best[0])):
+            best = (ver, caps)
+    return best
 
 
 def custom_icons(config: Any) -> set[str]:

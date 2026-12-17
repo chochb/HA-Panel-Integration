@@ -158,5 +158,7 @@
   "sc_temperature_fix": "No temperature value yet: wait a minute; otherwise restart the app.",
   "sc_app": "App version",
   "sc_app_fix": "An update is available: install it under System › Updates.",
-  "onb_fw_locked": "Firmware {version}: with 2.8.6 the tap sequence under “About device” was reported not to work. In 2.8.7 it is unchanged – update to 2.8.7, then switch on adb. More: {wiki}"
+  "onb_fw_locked": "Firmware {version}: with 2.8.6 the tap sequence under “About device” was reported not to work. In 2.8.7 it is unchanged – update to 2.8.7, then switch on adb. More: {wiki}",
+  "newer_app": "– HA Panel {ver} already supports this, an app update fixes it",
+  "newer_app_beta": "– HA Panel {ver} (beta) already supports this"
 }

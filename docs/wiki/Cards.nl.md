@@ -19,6 +19,10 @@ HA Panel tekent **201 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 > **Datum en tijd** volgen je Home Assistant-profiel zoals de browser (vanaf app 3.3.2): taal, tijdnotatie (12/24 u), datumnotatie (volgorde of eigen), eerste weekdag en tijdzone (server of lokaal). Relatieve tijden ("3 minuten geleden", "gisteren") gebruiken dezelfde drempels als HA; tijdstempels worden in elke HA-schrijfwijze gelezen (spatie of `T`, met of zonder zone, alleen datum). HACS- en M3-kaarten houden het uiterlijk van hun originele kaart.
 >
 > **m3-nav-card en card_mod op de items** (vanaf app 3.3.4): regels voor `.item`, `.item:first-child`, `.item:last-child` en `.item:nth-child(n)` met `background-image: linear-gradient(…)` plus `background-size`, `background-position` en `background-repeat` worden getekend zoals in de browser, bijv. een dunne scheidingslijn voor het laatste item. Andere afbeeldingen (`url(…)`, radiale verlopen) worden niet gelezen.
+>
+> **Masonry-weergaven** (vanaf app 3.3.5b3): weergaven van het klassieke type *Masonry* (kaarten zonder secties) staan vanaf 600 dp breedte in kolommen zoals in de browser – één kolom per 300 px (tot 4), elk hoogstens 500 px, kaarten verdeeld op hoogte. Onder 600 dp één kolom, zoals in HA.
+>
+> **Bevindingen die een nieuwere app oplost** (vanaf integratie 3.1.4b4): draait op een ander display al een nieuwere app (bijv. een bèta) die de optie tekent, dan staat dat bij de bevinding – een app-update lost het op.
 
 ## Typische situaties
 
@@ -612,11 +616,11 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.4**. Kaarten me
 #### `custom:grafit-cameras`
 
 - **Since:** app 3.1b1
-- **Options:** `area`, `floor`, `hide`, `cameras`, `include`, `exclude`, `switches`, `areas`, `layout`, `favorites_auto`, `screen`, `language`, `palette`, `font`
+- **Options:** `area`, `floor`, `hide`, `include`, `exclude`, `switches`, `cameras`, `areas`, `layout`, `favorites_auto`, `plan_favorites`, `plan_views`, `screen`, `language`, `palette`, `font`
 
 #### `custom:grafit-card`
 
-- **Options:** `display`, `parts`, `view`
+- **Options:** `weather`, `temperature_outside`, `temperature_inside`, `door`, `door_name`, `calendars`, `holiday_calendar`, `scenes`, `lights`, `cover`, `media_player`, `media_name`, `favorites`, `volume_start`, `volume_step`, `phase_entity`, `phase_times`, `night_entity`, `alarm`, `wake_time`, `night`, `warnings`, `energy`, `aspect`, `display`, `demo`, `auto`, `view`, `views`, `motion`, `parts`, `include`, `exclude`, `switches`, `cameras`, `areas`, `layout`, `favorites_auto`, `plan_favorites`, `plan_views`, `screen`, `language`, `palette`, `font`
 
 #### `custom:grafit-columns`
 
@@ -624,19 +628,19 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.4**. Kaarten me
 
 #### `custom:grafit-glance`
 
-- **Options:** `topic`
+- **Options:** `topic`, `floor`, `area`, `include`, `exclude`, `switches`, `cameras`, `areas`, `layout`, `favorites_auto`, `plan_favorites`, `plan_views`, `screen`, `language`, `palette`, `font`
 
 #### `custom:grafit-key`
 
-- **Options:** `entity`, `name`, `icon`, `tap`
+- **Options:** `entity`, `name`, `icon`, `tap`, `hold`, `confirm`, `screen`, `language`, `palette`, `font`
 
 #### `custom:grafit-media`
 
-- **Options:** `entity`, `entities`
+- **Options:** `players`, `favorites`, `volume_start`, `volume_step`, `entity`, `entities`, `screen`, `language`, `palette`, `font`
 
 #### `custom:grafit-room`
 
-- **Options:** `area`, `climate`, `kinds`, `sentence`
+- **Options:** `area`, `show`, `kinds`, `hide`, `sentence`, `climate`, `more`, `include`, `exclude`, `switches`, `cameras`, `areas`, `layout`, `favorites_auto`, `plan_favorites`, `plan_views`, `screen`, `language`, `palette`, `font`
 
 #### `custom:home-connect-coffee-card`
 

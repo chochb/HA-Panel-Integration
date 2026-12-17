@@ -120,5 +120,7 @@
   "trace_setting_set": "réglage modifié",
   "trace_val_on": "activé",
   "trace_val_off": "désactivé",
-  "onb_fw_locked": "Firmware {version} : avec 2.8.6, la séquence d’appuis dans « À propos de l’appareil » a été signalée comme inopérante. Elle est inchangée dans 2.8.7 – mettez à jour vers 2.8.7, puis activez adb. Plus : {wiki}"
+  "onb_fw_locked": "Firmware {version} : avec 2.8.6, la séquence d’appuis dans « À propos de l’appareil » a été signalée comme inopérante. Elle est inchangée dans 2.8.7 – mettez à jour vers 2.8.7, puis activez adb. Plus : {wiki}",
+  "newer_app": "– HA Panel {ver} le prend déjà en charge, une mise à jour de l’app corrige cela",
+  "newer_app_beta": "– HA Panel {ver} (bêta) le prend déjà en charge"
 }

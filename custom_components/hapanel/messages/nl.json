@@ -120,5 +120,7 @@
   "trace_setting_set": "instelling gewijzigd",
   "trace_val_on": "aan",
   "trace_val_off": "uit",
-  "onb_fw_locked": "Firmware {version}: bij 2.8.6 is gemeld dat de tikreeks onder „Over het apparaat” niet werkt. In 2.8.7 is hij ongewijzigd – werk bij naar 2.8.7 en zet dan adb aan. Meer: {wiki}"
+  "onb_fw_locked": "Firmware {version}: bij 2.8.6 is gemeld dat de tikreeks onder „Over het apparaat” niet werkt. In 2.8.7 is hij ongewijzigd – werk bij naar 2.8.7 en zet dan adb aan. Meer: {wiki}",
+  "newer_app": "– HA Panel {ver} ondersteunt dit al, een app-update lost het op",
+  "newer_app_beta": "– HA Panel {ver} (bèta) ondersteunt dit al"
 }

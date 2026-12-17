@@ -120,5 +120,7 @@
   "trace_setting_set": "ajuste cambiado",
   "trace_val_on": "encendido",
   "trace_val_off": "apagado",
-  "onb_fw_locked": "Firmware {version}: con 2.8.6 se informó de que la secuencia de toques en «Acerca del dispositivo» no funciona. En 2.8.7 sigue igual: actualiza a 2.8.7 y después activa adb. Más: {wiki}"
+  "onb_fw_locked": "Firmware {version}: con 2.8.6 se informó de que la secuencia de toques en «Acerca del dispositivo» no funciona. En 2.8.7 sigue igual: actualiza a 2.8.7 y después activa adb. Más: {wiki}",
+  "newer_app": "– HA Panel {ver} ya lo admite, una actualización de la app lo soluciona",
+  "newer_app_beta": "– HA Panel {ver} (beta) ya lo admite"
 }

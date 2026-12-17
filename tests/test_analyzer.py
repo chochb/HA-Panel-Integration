@@ -685,3 +685,56 @@ def test_card_spec_style_extension():
     other = [x for w, x in f.items() if w.startswith(f"{sec}.cards[1]")]
     assert len(other) == 1 and other[0]["level"] == "partial"
     assert "background-image" in other[0]["message"] and ".item:last-child" in other[0]["message"]
+
+
+def _msgs(res):
+    return [f["message"] for f in analyzer._flatten(res["tree"])]
+
+
+def test_entity_filter_conditions_short_form_is_no_old_format():
+    """3.1.4b3: „{state: on}“ in entity-filter (Badge und Karte) gilt je Entität – kein „altes Format“."""
+    caps = copy.deepcopy(CAPS)
+    caps["conditions"][""] = ["entity", "entity_id", "state", "state_not"]
+    caps["cards"]["entity-filter"] = {"keys": ["entities", "conditions", "state_filter", "card", "show_empty"]}
+    caps["badges"]["entity-filter"] = {"keys": ["entities", "conditions", "state_filter"]}
+    caps["cards"]["conditional"] = {"keys": ["conditions", "card"]}
+    caps["cards"]["entities"] = {"keys": ["entities"]}
+    cfg = {"views": [{"type": "sections", "badges": [
+        {"type": "entity-filter", "entities": ["light.a"], "conditions": [{"state": "on"}]}],
+        "sections": [{"type": "grid", "cards": [
+            {"type": "entity-filter", "entities": ["light.a"], "conditions": [{"state_not": "off"}], "card": {"type": "entities"}},
+            {"type": "conditional", "conditions": [{"state": "on"}], "card": {"type": "entities"}}]}]}]}
+    msgs = _msgs(analyze_de(cfg, "dash", caps))
+    old = [m for m in msgs if "alten Format" in m]
+    assert len(old) == 1, msgs   # nur die conditional-Karte ohne Entität
+
+
+def test_button_card_js_icon_template_no_foreign_icon():
+    caps = copy.deepcopy(CAPS)
+    caps["cards"]["custom:button-card"] = {"keys": ["icon", "name"]}
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [
+        {"type": "custom:button-card", "icon": "[[[return x > 0 ? 'mdi:counter' : 'mdi:alert';]]]"}]}]}]}
+    assert not any("Symbol" in m for m in _msgs(analyze_de(cfg, "dash", caps)))
+
+
+def test_newer_app_note():
+    """3.1.4b3: kennt eine neuere App (anderes Display) die Option, steht das am Befund."""
+    old = copy.deepcopy(CAPS)
+    old["app_version"] = "3.3.4"
+    old["cards"]["custom:x"] = {"keys": ["entity"]}
+    new = copy.deepcopy(old)
+    new["app_version"] = "3.3.5b1"
+    new["cards"]["custom:x"] = {"keys": ["entity", "shortcut_scope"]}
+    cfg = {"views": [{"type": "sections", "sections": [{"type": "grid", "cards": [
+        {"type": "custom:x", "entity": "media_player.a", "shortcut_scope": "user", "foo": 1}]}]}]}
+    res = analyze_de(cfg, "dash", old)
+    devs = {"a": {"capabilities": old, "app_version": "3.3.4"}, "b": {"capabilities": new, "app_version": "3.3.5b1"},
+            "c": {"capabilities": None, "app_version": "9.0"}}
+    ver, caps = analyzer.newer_caps(devs, "3.3.4")
+    assert ver == "3.3.5b1"
+    assert analyzer.newer_caps(devs, "3.3.5b1") is None
+    n = analyzer.mark_newer(res, analyzer.analyze(cfg, "dash", caps, lang="de"), ver, "de")
+    assert n == 1
+    msgs = _msgs(res)
+    assert any("shortcut_scope" in m and "3.3.5b1" in m and "Beta" in m for m in msgs), msgs
+    assert any("„foo“" in m and "3.3.5b1" not in m for m in msgs), msgs
