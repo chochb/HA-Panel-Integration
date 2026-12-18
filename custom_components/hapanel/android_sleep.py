@@ -34,6 +34,11 @@ def parse(out: Any) -> list[str] | None:
     return vals
 
 
+def app_sleeping(vals: list[str]) -> bool:
+    """A timeout of a few seconds is the app's own (it turns some displays off via the timeout), not Android's."""
+    return vals[0].lstrip("-").isdigit() and 0 <= int(vals[0]) < 5000
+
+
 def is_off(vals: list[str]) -> bool:
     return vals == [str(TIMEOUT_MAX), str(STAY_ON_ALL)]
 

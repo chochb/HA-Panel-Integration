@@ -2185,14 +2185,16 @@ async def test_shelly_android_sleep_off(hass: HomeAssistant, monkeypatch) -> Non
 
     monkeypatch.setattr(hub, "_async_adb_cmd", adb_cmd)
     monkeypatch.setattr(devmod, "ANDROID_SLEEP_DELAY", 0)
-    # screen off (app may be using the timeout itself) or adb off: nothing
-    hub.adb["sx"] = {"enabled": True}
+    # screen off (app may be using the timeout itself): nothing
     hub.screen["sx"] = {"on": False}
     await hub.async_android_sleep_off("sx")
-    hub.screen["sx"] = {"on": True}; hub.adb["sx"] = {"enabled": False}
-    await hub.async_android_sleep_off("sx")
     assert cmds == []
-    hub.adb["sx"] = {"enabled": True}
+    # a timeout of a few seconds is the app's own: read, not saved
+    hub.screen["sx"] = {"on": True}
+    answer["v"] = "1000\n0\n"
+    await hub.async_android_sleep_off("sx")
+    assert cmds == [android_sleep.CHECK_CMD] and android_sleep.KEY not in hub.devices["sx"]
+    cmds.clear(); answer["v"] = "60000\nnull\n"
     await hub.async_android_sleep_off("sx")
     assert cmds == [android_sleep.CHECK_CMD, android_sleep.OFF_CMD]
     assert hub.devices["sx"][android_sleep.KEY] == ["60000", "null"]

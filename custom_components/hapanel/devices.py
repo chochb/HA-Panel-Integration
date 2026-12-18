@@ -81,6 +81,7 @@ class DeviceHub:
         # adb am Display (ab 0.32.0, HP-047): Zustand von der App {enabled, control}, gehaltene Displays (Installation),
         # letzter Auftrag (gegen Pendeln)
         self.adb: dict[str, dict[str, Any]] = {}
+        self._sleep_pending: set[str] = set()   # android_sleep_off_later running (ab 3.1.4b8)
         # ab 0.54.0 (HP-095): Zustand des Bluetooth-Proxys je Display (Meldung der App ab 2.13)
         self.bt_proxy: dict[str, dict[str, Any]] = {}
         # ab 3.1.3b6 (Int#56): letzte „health“-Meldung je Display (sicherer Modus, Kartenfehler), für Diagnose
@@ -931,7 +932,9 @@ class DeviceHub:
         """Shelly Wall Displays and NSPanel Pro: Android's sleep off, unless already done (values saved)."""
         entry = self.devices.get(dev_id) or {}
         sonoff = MODEL_VENDORS.get(str(entry.get("model") or "")) == "Sonoff"
-        if (is_shelly(entry) or sonoff) and entry.get("app") != "stargate" and android_sleep.KEY not in entry:
+        if (is_shelly(entry) or sonoff) and entry.get("app") != "stargate" and android_sleep.KEY not in entry \
+                and dev_id not in self._sleep_pending:
+            self._sleep_pending.add(dev_id)
             self.hass.async_create_background_task(self.async_android_sleep_off(dev_id), f"hapanel android sleep {dev_id}")
 
     async def async_android_sleep_off(self, dev_id: str) -> None:
@@ -941,15 +944,24 @@ class DeviceHub:
         away or uninstalling (android_sleep.py). Only while the screen is on: when the app turned it off via the
         timeout (no goToSleep) the current values are the app's own. Shelly Stargate's own display automation is
         switched off separately (async_stargate_quiet, ab 3.0.1b5)."""
+        try:
+            await self._async_android_sleep_off(dev_id)
+        finally:
+            self._sleep_pending.discard(dev_id)
+
+    async def _async_android_sleep_off(self, dev_id: str) -> None:
         await asyncio.sleep(ANDROID_SLEEP_DELAY)  # first state message of the app (screen on/off)
         dev = self.devices.get(dev_id)
         if dev is None or android_sleep.KEY in dev:
             return
-        if not (self.screen.get(dev_id) or {}).get("on", True) or not (self.adb.get(dev_id) or {}).get("enabled"):
+        if not (self.screen.get(dev_id) or {}).get("on", True):
+            _LOGGER.info("Android sleep of %s: screen off, retried with the next connect", dev_id)
             return
         try:
+            # adb_open switches adb on for the command if the app may (once per install/switch)
             vals = android_sleep.parse(await self._async_adb_cmd(dev_id, android_sleep.CHECK_CMD))
-            if vals is None:
+            if vals is None or android_sleep.app_sleeping(vals):
+                _LOGGER.info("Android sleep of %s not read (%s), retried with the next connect", dev_id, vals)
                 return
             if not android_sleep.is_off(vals):
                 await self._async_adb_cmd(dev_id, android_sleep.OFF_CMD)
@@ -957,7 +969,7 @@ class DeviceHub:
                 self._save()
             _LOGGER.info("Android sleep of %s off (saved timeout %s, stay awake %s)", dev_id, *dev[android_sleep.KEY])
         except Exception as err:  # noqa: BLE001 – optional; the app still keeps the screen on while it is in front
-            _LOGGER.debug("Android sleep of %s not changed: %s", dev_id, err)
+            _LOGGER.info("Android sleep of %s not changed: %s", dev_id, err)
 
     async def async_stargate_quiet(self, dev_id: str) -> None:
         """ab 3.0.1b5: Shelly Stargate's display automation off (stargate_ui.py); optional, errors only logged."""
@@ -1137,6 +1149,8 @@ class DeviceHub:
             st = self.adb.setdefault(dev_id, {})
             st.update(enabled=bool(adb.get("enabled")), control=bool(adb.get("control")))
             self.hass.async_create_task(self.async_adb_refresh(dev_id))
+            if st["enabled"]:
+                self.android_sleep_off_later(dev_id)   # ab 3.1.4b8: adb state arrives after the connect
         if stats is not None or screen is not None:
             if stats is not None:
                 self.stats[dev_id] = stats
