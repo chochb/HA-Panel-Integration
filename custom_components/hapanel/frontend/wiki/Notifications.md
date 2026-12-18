@@ -179,11 +179,14 @@ badge** in the badge row at the top of the view, next to your normal badges:
   activity ends.
 - **Tap:** shows the live activity again. **Hold**, or tapping the live activity itself, opens the more-info
   dialog of `data.entity_id` as a pop-up. In HA (*Live badges* › *Tapping a badge*) you can swap this: tap = entity, hold = activity.
-- **Music** (from app 3.3.5b2 / integration 3.1.4): if `data.entity_id` is a media player, tapping (or the entity
-  gesture) follows *Live badges* › *Tap on music*: **HOMEii pop-up** (default) – [HOMEii Music Flow](HOMEii-Music-Flow.md)
-  with the tapped player, settings taken from the dashboard's HOMEii card (without HOMEii Flow Engine: more info);
-  **Open page** – the chosen view (subviews too) of a dashboard; **More info** – as before. Also applies to music in
-  the screensaver. `data.card` or `clickAction` in the notification take precedence.
+- **Music and weather** (music from app 3.3.5b2 / integration 3.1.4, weather and any card from app 3.3.6b1 / integration
+  3.1.5): if `data.entity_id` is a media player or a weather entity, tapping (or the entity gesture) follows *Live badges* ›
+  *Tap on music* or *Tap on weather*: **Card as pop-up** – the chosen card with the tapped entity; it takes the settings of
+  the first card of this type in the dashboard (for music the default is [HOMEii Music Flow](HOMEii-Music-Flow.md), without
+  HOMEii Flow Engine: more info; the list offers the cards of the dashboard with a media player or weather entity plus
+  `media-control` / `weather-forecast`; a card the display does not know opens more info); **Open page** – the chosen view
+  (subviews too) of a dashboard; **More info** – default for weather. Also applies to music and weather in the screensaver.
+  `data.card` or `clickAction` in the notification take precedence.
 - Updates with the same `tag` update the badge; `clear_notification` removes it.
 
 Settings on the display (settings page › *Notifications*):

@@ -2877,10 +2877,27 @@ class HaPanelPanel extends HTMLElement {
       this._views = this._views || {};
       this._views[d.target] = null;
       this._hass.callWS({ type: "lovelace/config", url_path: d.target })
-        .then((cfg) => { this._views[d.target] = (cfg.views || []).map((x, i) => [x.path || String(i), x.title || x.path || this._t("Ansicht {0}", i + 1), x.subview]); this._render(); })
+        .then((cfg) => { this._views[d.target] = (cfg.views || []).map((x, i) => [x.path || String(i), x.title || x.path || this._t("Ansicht {0}", i + 1), x.subview]); this._cardTypes(d.target, cfg); this._render(); })
         .catch(() => { this._views[d.target] = []; this._render(); });
     }
     return this._views?.[d.target];
+  }
+
+  // ab 3.1.5b1: Kartentypen des Dashboards je Entitäts-Domäne (für „Tippen öffnet“ – Karte als Pop-up)
+  _cardTypes(target, cfg) {
+    const out = {};
+    const walk = (o) => {
+      if (Array.isArray(o)) { o.forEach(walk); return; }
+      if (!o || typeof o !== "object") return;
+      if (typeof o.type === "string" && typeof o.entity === "string" && o.entity.includes(".")) {
+        const dom = o.entity.split(".")[0];
+        (out[dom] = out[dom] || new Set()).add(o.type);
+      }
+      Object.values(o).forEach(walk);
+    };
+    walk(cfg);
+    this._dashCards = this._dashCards || {};
+    this._dashCards[target] = out;
   }
 
   _fold(key, title, extra) {
@@ -3716,31 +3733,53 @@ class HaPanelPanel extends HTMLElement {
       { id: "tap", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Tippen auf ein Badge"),
         sum: b.badge_tap === "entity" ? this._t("Entität öffnen") : this._t("Aktivität öffnen"), rows: [this._row(this._t("Tippen auf ein Badge"), { help: this._t("Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.") },
       this._pick(b.badge_tap || "live", [["live", this._t("Aktivität öffnen")], ["entity", this._t("Entität öffnen")]], (x) => save({ badge_tap: x })))] },
-      // ab 3.1.4b3 (App ab 3.3.5b2): Tippen auf Musik – HOMEii-Pop-up, Seite oder Mehr-Infos
-      this._musicTile(d, b, save)]));
+      // ab 3.1.4b3 (App ab 3.3.5b2): Tippen auf Musik; ab 3.1.5b1 (App ab 3.3.6b1) auch Wetter, beliebige Karte
+      this._tapTile("music", d, b, save), this._tapTile("weather", d, b, save)]));
     return card;
   }
 
-  // ab 3.1.4b3: Kachel „Tippen auf Musik“ (Live-Badge/-Aktivität eines Mediaplayers, Medien im Bildschirmschoner)
-  _musicTile(d, b, save) {
-    const mode = b.music_tap || "homeii";
-    const [, dash = d.target || "", view = ""] = (b.music_path || "").split("/");
-    const MODES = { homeii: this._t("HOMEii-Pop-up"), page: this._t("Seite öffnen"), more_info: this._t("Mehr-Infos") };
-    const rows = [this._row(this._t("Tippen auf Musik"), { help: this._t("Gilt für Live-Badges und Live-Aktivitäten eines Mediaplayers sowie für Musik im Bildschirmschoner. HOMEii-Pop-up: HOMEii Music Flow mit dem angetippten Player, Einstellungen von der HOMEii-Karte des Dashboards (ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht. Eine Karte oder ein Ziel in der Mitteilung hat Vorrang.") },
-      this._pick(mode, [["homeii", MODES.homeii], ["page", MODES.page], ["more_info", MODES.more_info]], (x) => save({ music_tap: x })))];
+  // ab 3.1.4b3: Kachel „Tippen auf Musik“ (Live-Badge/-Aktivität eines Mediaplayers, Medien im Bildschirmschoner);
+  // ab 3.1.5b1 (App ab 3.3.6b1) auch „Tippen auf Wetter“ und beliebige Karte als Pop-up
+  _tapTile(kind, d, b, save) {
+    const HOMEII = "custom:homeii-music-flow";
+    const music = kind === "music";
+    const tap = b[`${kind}_tap`] || (music ? "homeii" : "more_info");
+    const mode = tap === "homeii" ? "card" : tap;
+    const card = tap === "homeii" ? HOMEII : (b[`${kind}_card`] || "");
+    const [, dash = d.target || "", view = ""] = (b[`${kind}_path`] || "").split("/");
+    const MODES = { card: this._t("Karte als Pop-up"), page: this._t("Seite öffnen"), more_info: this._t("Mehr-Infos") };
+    const title = music ? this._t("Tippen auf Musik") : this._t("Tippen auf Wetter");
+    const help = music
+      ? this._t("Gilt für Live-Badges und Live-Aktivitäten eines Mediaplayers sowie für Musik im Bildschirmschoner. Karte: die gewählte Karte mit dem angetippten Player als Pop-up, Einstellungen von der ersten Karte dieses Typs im Dashboard (HOMEii ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht. Eine Karte oder ein Ziel in der Mitteilung hat Vorrang.")
+      : this._t("Gilt für Live-Badges und Live-Aktivitäten einer Wetter-Entität sowie für das Wetter im Bildschirmschoner. Karte: die gewählte Karte mit der angetippten Wetter-Entität als Pop-up, Einstellungen von der ersten Karte dieses Typs im Dashboard. Seite: wechselt auf die gewählte Ansicht. Eine Karte oder ein Ziel in der Mitteilung hat Vorrang.");
+    const setCard = (t) => save(music && t === HOMEII ? { music_tap: "homeii", music_card: "" } : { [`${kind}_tap`]: "card", [`${kind}_card`]: t });
+    const rows = [this._row(title, { help }, this._pick(mode, [["card", MODES.card], ["page", MODES.page], ["more_info", MODES.more_info]],
+      (x) => (x === "card" ? setCard(card || (music ? HOMEII : "weather-forecast")) : save({ [`${kind}_tap`]: x }))))];
+    if (mode === "card") {
+      this._viewsOf(d);  // lädt das Dashboard und damit seine Kartentypen
+      const found = [...(this._dashCards?.[d.target]?.[music ? "media_player" : "weather"] || [])];
+      const types = [...new Set([...(music ? [HOMEII, "media-control"] : ["weather-forecast"]), ...found, ...(card ? [card] : [])])];
+      const name = (t) => (t === HOMEII ? "HOMEii Music Flow" : t.replace(/^custom:/, ""));
+      rows.push(this._sub(this._row(this._t("Karte"), { help: this._t("Karten dieses Dashboards mit passender Entität und die Standardkarte. Gibt es die Karte im Dashboard, übernimmt das Pop-up ihre Einstellungen. Kennt das Display die Karte nicht: Mehr-Infos.") },
+        this._select(card, types.map((t) => [t, name(t)]), (x) => setCard(x)))));
+    }
     if (mode === "page") {
       const dl = this._dashList();
-      const set = (a, v) => save({ music_path: a ? `/${a}/${v || ""}`.replace(/\/$/, "") : "" });
+      const set = (a, v) => save({ [`${kind}_path`]: a ? `/${a}/${v || ""}`.replace(/\/$/, "") : "" });
       rows.push(this._sub(this._row(this._t("Dashboard"), null,
         dl ? this._select(dash, [["", this._t("– bitte wählen –")], ...dl], (x) => set(x, "")) : this._el("span", { class: "val" }, this._t("Lädt …")))));
       if (dash) {
         const views = (this._viewsOf({ target: dash }) || []).map(([p, t]) => [p, t]);
-        rows.push(this._sub(this._row(this._t("Ansicht"), { help: this._t("Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii") },
+        rows.push(this._sub(this._row(this._t("Ansicht"), { help: music ? this._t("Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii") : this._t("Auch Unteransichten, z. B. eine Panel-Ansicht nur mit dem Wetter") },
           this._select(view, [["", this._t("Erste Ansicht")], ...views], (x) => set(dash, x)))));
       }
     }
-    const sum = mode === "page" ? (b.music_path ? `${MODES.page} · ${b.music_path}` : this._t("Seite fehlt")) : MODES[mode];
-    return { id: "music", icon: "mdi:music-circle-outline", color: "var(--deep-orange-color, #ff6f22)", title: this._t("Tippen auf Musik"), sum, rows };
+    const path = b[`${kind}_path`];
+    const sum = mode === "page" ? (path ? `${MODES.page} · ${path}` : this._t("Seite fehlt"))
+      : mode === "card" ? `${MODES.card} · ${card === HOMEII ? "HOMEii" : card.replace(/^custom:/, "")}` : MODES[mode];
+    return music
+      ? { id: "music", icon: "mdi:music-circle-outline", color: "var(--deep-orange-color, #ff6f22)", title, sum, rows }
+      : { id: "weather", icon: "mdi:weather-partly-cloudy", color: "var(--light-blue-color, #03a9f4)", title, sum, rows };
   }
 
   // --- Sprachassistent (HP-085) ---

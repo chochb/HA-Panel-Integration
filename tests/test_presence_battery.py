@@ -97,6 +97,13 @@ def test_badge_modes():
     assert notifications.badge_config({"music_tap": "page", "music_path": " /db-wohnzimmer/homeii "})["music_path"] == "/db-wohnzimmer/homeii"
     assert notifications.badge_config({"music_tap": "page"})["music_tap"] == "page"
     assert notifications.badge_config({"music_tap": "x", "music_path": 3})["music_tap"] == "homeii"
+    # ab 3.1.5b1: beliebige Karte, auch Wetter
+    c = notifications.badge_config({"music_tap": "card", "music_card": "media-control", "weather_tap": "card", "weather_card": " custom:clock-weather-card "})
+    assert (c["music_tap"], c["music_card"], c["weather_tap"], c["weather_card"]) == ("card", "media-control", "card", "custom:clock-weather-card")
+    c = notifications.badge_config({"music_tap": "card", "music_card": "custom:homeii-music-flow", "weather_tap": "card"})
+    assert (c["music_tap"], c["music_card"], c["weather_tap"]) == ("homeii", "", "more_info")
+    assert notifications.badge_config(None)["weather_tap"] == "more_info"
+    assert notifications.badge_config({"music_tap": "page", "music_card": "x"})["music_card"] == ""
 
 
 async def test_presence_resolve_target(hass):

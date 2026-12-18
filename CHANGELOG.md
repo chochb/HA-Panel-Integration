@@ -3,6 +3,10 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.5b1
+
+- **Tap on music and weather opens any card** (needs app 3.3.6b1): card *Live badges* › *Tap on music* and new *Tap on weather* – **Card as pop-up**, **Open page** or **More info**. For the card you pick from the cards of the display's dashboard that show a media player or weather entity, plus `media-control` / `weather-forecast`; the pop-up takes the settings of the first card of this type in the dashboard and shows the tapped entity. Music stays HOMEii Music Flow by default, weather stays more info. Wiki *Notifications*.
+
 ## 3.1.4
 
 Stable release of 3.1.4b1–3.1.4rc1. Works with app 3.3.4 and later; some features need app 3.3.5 (currently in beta) and are noted below – older apps ignore the new settings.
