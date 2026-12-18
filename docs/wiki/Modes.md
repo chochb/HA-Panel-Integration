@@ -2,7 +2,7 @@
 
 A mode is a **set of settings** you switch with one tap, like Focus on iOS: *Do not disturb* mutes notifications and the touch sound, *Sleep* makes the display dark and quiet. A mode only stores what **differs from Standard**; switching back to Standard restores everything.
 
-Presets: **Do not disturb**, **Focus** and **Sleep**. You can change them, delete them and add your own. Modes are defined once for all displays; **each display switches on its own**.
+Presets: **Do not disturb**, **Focus** and **Sleep**. You can change them, delete them and add your own. Name, icon, colour and schedule are shared by all displays; **what a mode changes and the switching are per display**.
 
 ## Edit a mode
 
@@ -24,7 +24,7 @@ Picking a mode in the pill does **not** switch it on; it only shows its settings
 | *as Standard* | the mode leaves this setting alone |
 | *all modes* | no mode can change this setting; a change here applies everywhere |
 
-**Overview** holds the mode's name, icon, colour, schedule, *Delete mode* and a list of all its differences. The switch **all displays / only this display** in the banner decides whether a change applies to every display in this mode or only to the current one (it wins over *all displays*).
+**Overview** holds the mode's name, icon, colour, schedule, *Delete mode* and a list of all its differences. Every difference applies only to the selected display. To transfer a mode to other displays use the copy button in the banner (one mode) or in the *Modes* card (several modes). New displays start with the mode's presets.
 
 <a id="more"></a>
 

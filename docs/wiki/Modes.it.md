@@ -2,7 +2,7 @@
 
 Una modalità è un **insieme di impostazioni** che cambi con un tocco, come Full immersion su iPhone: *Do not disturb* silenzia notifiche e suono al tocco, *Sleep* rende il display scuro e silenzioso. Una modalità salva solo ciò che **differisce da Standard**; tornare a Standard ripristina tutto.
 
-Predefinite: **Do not disturb**, **Focus** e **Sleep** (nomi modificabili). Puoi cambiarle, eliminarle e crearne di tue. Le modalità valgono per tutti i display; **ogni display cambia modalità per conto suo**.
+Predefinite: **Do not disturb**, **Focus** e **Sleep** (nomi modificabili). Puoi cambiarle, eliminarle e crearne di tue. Nome, icona, colore e programma valgono per tutti i display; **ciò che una modalità cambia e il cambio di modalità sono per display**.
 
 ## Modificare una modalità
 
@@ -24,7 +24,7 @@ Scegliere una modalità nella pillola **non** la attiva; ne mostra solo le impos
 | *come Standard* | la modalità non tocca questa impostazione |
 | *tutte le modalità* | nessuna modalità può cambiarla; una modifica vale ovunque |
 
-**Panoramica** contiene nome, icona, colore, programma, *Elimina modalità* e l’elenco delle differenze. L’interruttore **tutti i display / solo questo display** nel banner decide se una modifica vale per ogni display in questa modalità o solo per quello attuale (ha la precedenza).
+**Panoramica** contiene nome, icona, colore, programma, *Elimina modalità* e l’elenco delle differenze. Ogni differenza vale solo per il display scelto. Per trasferire una modalità ad altri display usa il pulsante copia nel banner (una modalità) o nella scheda *Modalità* (più modalità). I nuovi display partono con i valori predefiniti della modalità.
 
 <a id="more"></a>
 

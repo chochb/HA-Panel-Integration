@@ -67,6 +67,16 @@ UNDO_SECONDS = 600
 _UNDO: dict[str, tuple[float, dict[str, dict[str, Any]]]] = {}
 
 
+def mode_ids(hass: HomeAssistant) -> list[str]:
+    """ab 3.1.5b5: Modi sind je Display; jeder Modus ist eine übertragbare Id „modes.<id>“ (dynamisch, nicht in universe)."""
+    from .modes import get_manager  # noqa: PLC0415
+
+    try:
+        return [f"modes.{m['id']}" for m in get_manager(hass).modes]
+    except Exception:  # noqa: BLE001 - ohne Modi nichts zu übertragen
+        return []
+
+
 def universe() -> list[str]:
     """ab 3.1.5b4: alle übertragbaren Ids ("gruppe.schlüssel"); jede steht in einem Abschnitt der Seitenleiste (ids: [...])."""
     from . import assist_satellite, battery, config_entities, daynight, layout, presence, saver  # noqa: PLC0415
@@ -159,6 +169,12 @@ def _values(hass: HomeAssistant, hub: Any, dev_id: str, cards: list[str], ids: l
 
             both = {"list": gestures.config(dev), "keys": gestures.keys_config(dev)}
             out.setdefault("gestures", {}).update({k: both[k] for k in spec["gestures"] if k in both})
+        if "modes" in spec:
+            # ab 3.1.5b5: „modes.<id>“ = alle Abweichungen dieses Modus an diesem Display
+            from .modes import get_manager  # noqa: PLC0415
+
+            mm = getattr(hub, "mode_manager", None) or get_manager(hass)
+            out.setdefault("modes", {}).update({k: mm.overrides(k, dev_id) for k in spec["modes"] if mm.get(k)})
     return out
 
 
@@ -346,6 +362,15 @@ async def _apply(hass: HomeAssistant, hub: Any, dev_id: str, values: dict[str, d
         await hub.async_set_battery_config(dev_id, values["battery"])
     if values.get("auto_mode"):
         await hub.async_set_auto_mode(dev_id, values["auto_mode"])
+    if values.get("modes"):
+        from .modes import get_manager  # noqa: PLC0415
+
+        mm = getattr(hub, "mode_manager", None) or get_manager(hass)
+        for mode_id, ov in values["modes"].items():
+            try:
+                await mm.async_set_display(mode_id, dev_id, ov)
+            except ValueError:
+                failed.append(mode_id)
     return failed
 
 

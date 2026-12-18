@@ -1152,5 +1152,8 @@
   "Wähle mindestens eine Einstellung.": "Vyber aspoň jedno nastavenie.",
   "dort ist Anwesenheit aus; gilt, sobald sie an ist": "prítomnosť je tam vypnutá; platí, keď sa zapne",
   "{0} übertragen": "Preniesť: {0}",
-  "Übersprungen: {0}.": "Preskočené: {0}."
+  "Übersprungen: {0}.": "Preskočené: {0}.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er an diesem Display anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Režim mení viac nastavení naraz. Ťuknutím zobrazíte jeho nastavenia: názov, rozvrh a všetko, čo na tomto displeji nastavuje inak ako Štandard. Potom v každej sekcii zmeňte hodnoty pre tento režim.",
+  "Zeilen mit ● oder ↺ gelten nur in diesem Modus und nur an diesem Display (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Riadky s ● alebo ↺ platia len v tomto režime a len na tomto displeji (↺ = znova ako Štandard). Riadky „všetky režimy“ nemení žiadny režim; čo tam zmeníte, platí všade.",
+  "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht, und zwar je Display (übertragen: Kopierknopf oben). Name, Symbol, Farbe und Zeitplan gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Režim je súbor nastavení, napr. Spánok: tma, ticho, bez hlasového asistenta. Ukladá len to, čo sa líši od Štandardu, pre každý displej zvlášť (prenos: tlačidlo kopírovania hore). Názov, ikona, farba a rozvrh platia pre všetky displeje; prepína sa pre každý displej: Prehľad › Teraz, na displeji, cez výber „Režim“ alebo akciu hapanel.set_mode."
 }

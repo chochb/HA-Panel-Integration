@@ -1152,5 +1152,8 @@
   "Wähle mindestens eine Einstellung.": "Kies minstens één instelling.",
   "dort ist Anwesenheit aus; gilt, sobald sie an ist": "aanwezigheid staat daar uit; geldt zodra die aan staat",
   "{0} übertragen": "{0} kopiëren",
-  "Übersprungen: {0}.": "Overgeslagen: {0}."
+  "Übersprungen: {0}.": "Overgeslagen: {0}.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er an diesem Display anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Een modus wijzigt meerdere instellingen tegelijk. Tik erop om de instellingen te zien: naam, schema en alles wat hij op dit display anders instelt dan Standaard. Wijzig daarna in elk onderdeel de waarden voor deze modus.",
+  "Zeilen mit ● oder ↺ gelten nur in diesem Modus und nur an diesem Display (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Rijen met ● of ↺ gelden alleen in deze modus en alleen op dit display (↺ = weer zoals Standaard). Rijen met „alle modi” wijzigt geen modus; wat je daar wijzigt, geldt overal.",
+  "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht, und zwar je Display (übertragen: Kopierknopf oben). Name, Symbol, Farbe und Zeitplan gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Een modus is een set instellingen, bijv. Slapen: donker, stil, geen spraakassistent. Hij bewaart alleen wat afwijkt van Standaard, per display (overzetten: kopieerknop bovenaan). Naam, symbool, kleur en schema gelden voor alle displays; omschakelen gaat per display: Overzicht › Nu, op het display, via de selectie „Modus” of de actie hapanel.set_mode."
 }

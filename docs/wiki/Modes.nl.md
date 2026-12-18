@@ -2,7 +2,7 @@
 
 Een modus is een **set instellingen** die je met één tik omschakelt, zoals Focus op de iPhone: *Do not disturb* zet meldingen en het aanraakgeluid stil, *Sleep* maakt het display donker en stil. Een modus bewaart alleen wat **afwijkt van Standaard**; terug naar Standaard herstelt alles.
 
-Standaardmodi: **Do not disturb**, **Focus** en **Sleep** (namen aanpasbaar). Je kunt ze wijzigen, verwijderen en eigen modi toevoegen. Modi gelden voor alle displays; **elk display schakelt apart**.
+Standaardmodi: **Do not disturb**, **Focus** en **Sleep** (namen aanpasbaar). Je kunt ze wijzigen, verwijderen en eigen modi toevoegen. Naam, pictogram, kleur en schema gelden voor alle displays; **wat een modus wijzigt en het omschakelen gelden per display**.
 
 ## Modus bewerken
 
@@ -24,7 +24,7 @@ Een modus kiezen in de pil zet hem **niet** aan; je ziet alleen zijn instellinge
 | *zoals Standaard* | de modus laat deze instelling met rust |
 | *alle modi* | geen modus kan dit wijzigen; een wijziging geldt overal |
 
-**Overzicht** bevat naam, pictogram, kleur, schema, *Modus verwijderen* en een lijst van alle afwijkingen. De schakelaar **alle displays / alleen dit display** in de banner bepaalt of een wijziging in deze modus voor elk display geldt of alleen voor het huidige (dat gaat dan voor).
+**Overzicht** bevat naam, pictogram, kleur, schema, *Modus verwijderen* en een lijst van alle afwijkingen. Elke afwijking geldt alleen voor het gekozen display. Een modus zet je over naar andere displays met de kopieerknop in de banner (één modus) of in de kaart *Modi* (meerdere modi). Nieuwe displays starten met de standaardwaarden van de modus.
 
 <a id="more"></a>
 

@@ -2,7 +2,7 @@
 
 Ein Modus ist ein **Satz von Einstellungen**, den du mit einem Tipp umschaltest, ähnlich wie Fokus auf dem iPhone: *Nicht stören* schaltet Mitteilungen und Tippton stumm, *Schlafen* macht das Display dunkel und leise. Ein Modus speichert nur, was **von Standard abweicht**; zurück zu Standard stellt alles wieder her.
 
-Vorgaben: **Nicht stören**, **Fokus** und **Schlafen**. Du kannst sie ändern, löschen und eigene anlegen. Modi gelten für alle Displays; **umgeschaltet wird je Display**.
+Vorgaben: **Nicht stören**, **Fokus** und **Schlafen**. Du kannst sie ändern, löschen und eigene anlegen. Name, Symbol, Farbe und Zeitplan gelten für alle Displays; **was ein Modus umstellt und das Umschalten gelten je Display**.
 
 ## Modus bearbeiten
 
@@ -24,7 +24,7 @@ Einen Modus in der Pille wählen schaltet ihn **nicht** ein, es zeigt nur seine 
 | *wie Standard* | der Modus lässt die Einstellung in Ruhe |
 | *für alle Modi* | kein Modus kann das ändern; eine Änderung gilt überall |
 
-Unter **Übersicht** stehen Name, Symbol, Farbe, Zeitplan, *Modus löschen* und eine Liste aller Abweichungen. Der Schalter **alle Displays / nur dieses Display** im Banner legt fest, ob eine Änderung in diesem Modus für jedes Display gilt oder nur für das aktuelle (das hat dann Vorrang).
+Unter **Übersicht** stehen Name, Symbol, Farbe, Zeitplan, *Modus löschen* und eine Liste aller Abweichungen. Jede Abweichung gilt nur für das gewählte Display. Auf andere Displays überträgst du einen Modus mit dem Kopierknopf im Banner (ein Modus) oder in der Karte *Modi* (mehrere Modi). Neue Displays starten mit den Vorgaben des Modus.
 
 <a id="more"></a>
 

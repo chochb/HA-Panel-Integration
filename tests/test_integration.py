@@ -2455,6 +2455,38 @@ async def test_modes_schedule(hass: HomeAssistant, hass_ws_client) -> None:
     assert m.active("az") == "standard"
 
 
+async def test_modes_per_display(hass: HomeAssistant) -> None:
+    """ab 3.1.5b5: Abweichungen je Display; alte gemeinsame Werte werden verteilt, Kopieren über cards ersetzt sie am Ziel."""
+    from custom_components.hapanel import cards
+    from custom_components.hapanel.modes import ModeManager
+
+    class Hub:
+        def __init__(self) -> None:
+            self.devices = {"a": {}, "b": {}}
+            self.online: dict = {}
+            self.modes = [{"id": "sleep", "name": "Sleep", "overrides": {"brightness": 5}, "per_display": {"b": {"touch_sound": False}},
+                           "schedule": None, "schedule_displays": []}]
+
+        def _save(self) -> None:
+            pass
+
+    hub = Hub()
+    m = ModeManager(hass, hub)
+    hub.mode_manager = m
+    assert m.overrides("sleep", "a") == {"brightness": 5}
+    assert m.overrides("sleep", "b") == {"brightness": 5, "touch_sound": False}  # Migration: nichts geht verloren
+    await m.async_set_override("sleep", "brightness", 20, "a")
+    assert m.overrides("sleep", "a") == {"brightness": 20} and m.overrides("sleep", "b")["brightness"] == 5
+    await m.async_set_override("sleep", "brightness", None, "a")
+    assert m.overrides("sleep", "a") == {}  # leer bleibt leer, nicht wieder Vorlage
+    hub.devices["c"] = {}
+    assert m.overrides("sleep", "c") == {"brightness": 5}  # neues Display: Vorlage
+    vals = cards._values(hass, hub, "b", [], ["modes.sleep"])
+    assert vals == {"modes": {"sleep": {"brightness": 5, "touch_sound": False}}}
+    await cards._apply(hass, hub, "a", vals)
+    assert m.overrides("sleep", "a") == {"brightness": 5, "touch_sound": False}
+
+
 async def test_theme_mode_entity_renamed(hass: HomeAssistant, hass_ws_client) -> None:
     """Alte Auswahl Hell/Dunkel …_modus wird zu …_hell_dunkel, damit die neue Auswahl Modus …_modus heißen kann."""
     from homeassistant.helpers import entity_registry as er

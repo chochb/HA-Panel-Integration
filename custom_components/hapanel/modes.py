@@ -1,8 +1,10 @@
 """Modi (ab 3.1.0): Einstellungssätze, die je Display umgeschaltet werden (Standard, Nicht stören, Fokus, Schlafen, eigene).
 
 Ein Modus speichert nur Abweichungen vom Standard ({Einstellung: Wert}, Schlüssel wie layout.PANEL_ONLY plus einige
-Sonderfälle, siehe CATALOG). Die Modi sind für alle Displays gleich; je Display kann ein Modus eigene Werte haben
-(per_display). Umgeschaltet wird je Display (select …_modus, Aktion hapanel.set_mode, Zeitplan, Schnellwahl am Display).
+Sonderfälle, siehe CATALOG). Name, Symbol, Farbe und Zeitplan sind für alle Displays gleich; die Abweichungen gelten ab
+3.1.5b5 je Display (per_display[dev_id]). overrides ist nur noch die Vorlage für Displays ohne eigene Werte (neue Displays,
+Vorgaben der mitgelieferten Modi); übertragen wird über das Kopieren je Abschnitt (cards.py, Id „modes.<mode_id>“).
+Umgeschaltet wird je Display (select …_modus, Aktion hapanel.set_mode, Zeitplan, Schnellwahl am Display).
 
 Beim Einschalten merkt sich die Integration den bisherigen Wert jeder überschriebenen Einstellung (base) und setzt die
 Werte des Modus über dieselben Wege wie die Seitenleiste. Zurück zu Standard schreibt base zurück. Was Entitäten und
@@ -71,7 +73,7 @@ def preset_name(lang: str | None, mode_id: str) -> str:
 
 def defaults(lang: str | None) -> list[dict[str, Any]]:
     return [{**p, "name": preset_name(lang, p["id"]), "overrides": dict(p["overrides"]), "per_display": {},
-             "schedule": None, "schedule_displays": []} for p in PRESETS]
+             "schedule": None, "schedule_displays": [], "pd": 2} for p in PRESETS]
 
 
 def normalize_value(key: str, value: Any) -> Any:
@@ -104,7 +106,21 @@ class ModeManager:
     def modes(self) -> list[dict[str, Any]]:
         if not isinstance(self.hub.modes, list):
             self.hub.modes = defaults(self.hass.config.language)
+        self._migrate()
         return self.hub.modes
+
+    def _migrate(self) -> None:
+        """Bis 3.1.5b4 galten Abweichungen für alle Displays (overrides) plus eigene je Display. Ab b5 je Display:
+        jedes vorhandene Display bekommt die bisher wirksamen Werte als eigene, overrides bleibt Vorlage für neue."""
+        todo = [m for m in self.hub.modes if m.get("pd") != 2]
+        if not todo:
+            return
+        for m in todo:
+            pd = m.setdefault("per_display", {})
+            for dev_id in set(self.hub.devices) | set(pd):
+                pd[dev_id] = {**(m.get("overrides") or {}), **(pd.get(dev_id) or {})}
+            m["pd"] = 2
+        self.hub._save()
 
     def get(self, mode_id: str | None) -> dict[str, Any] | None:
         return next((m for m in self.modes if m["id"] == mode_id), None)
@@ -130,7 +146,8 @@ class ModeManager:
         m = self.get(mode_id)
         if m is None:
             return {}
-        return {**m.get("overrides", {}), **(m.get("per_display", {}).get(dev_id) or {})}
+        pd = m.get("per_display") or {}
+        return dict(pd[dev_id]) if dev_id in pd else dict(m.get("overrides") or {})
 
     async def async_save_mode(self, data: dict[str, Any]) -> dict[str, Any]:
         """Modus anlegen (ohne id) oder Name/Symbol/Farbe/Zeitplan ändern."""
@@ -141,7 +158,7 @@ class ModeManager:
             if not name:
                 raise ValueError("name required")
             m = {"id": mode_id if mode_id and mode_id != STANDARD else uuid.uuid4().hex[:8], "name": name, "icon": "mdi:star-outline",
-                 "color": "#00897b", "overrides": {}, "per_display": {}, "schedule": None, "schedule_displays": []}
+                 "color": "#00897b", "overrides": {}, "per_display": {}, "schedule": None, "schedule_displays": [], "pd": 2}
             self.modes.append(m)
         for k in ("name", "icon", "color"):
             if data.get(k):
@@ -168,31 +185,51 @@ class ModeManager:
         self.watch_schedules()
 
     async def async_set_override(self, mode_id: str, key: str, value: Any, dev_id: str | None = None) -> None:
-        """Abweichung setzen (value None = wieder wie Standard); für ein Display (dev_id) oder alle. Wirkt sofort."""
+        """Abweichung setzen (value None = wieder wie Standard); ab 3.1.5b5 je Display (dev_id). Ohne dev_id: Vorlage und
+        alle Displays (nur noch für Aktionen/Altaufrufe). Wirkt sofort."""
         m = self.get(mode_id)
         if m is None or key not in KEYS:
             raise ValueError("unknown mode or setting")
         value = normalize_value(key, value)
-        target = m.setdefault("per_display", {}).setdefault(dev_id, {}) if dev_id else m.setdefault("overrides", {})
-        if value is None:
-            target.pop(key, None)
+        pd = m.setdefault("per_display", {})
+        if dev_id:
+            targets = [pd.setdefault(dev_id, dict(m.get("overrides") or {}))]
         else:
-            target[key] = value
-        if dev_id and not target:
-            m["per_display"].pop(dev_id, None)
+            targets = [m.setdefault("overrides", {}), *pd.values()]
+        for target in targets:
+            if value is None:
+                target.pop(key, None)
+            else:
+                target[key] = value
         self._changed()
-        for did, dev in self.hub.devices.items():
+        await self._reapply(mode_id, [dev_id] if dev_id else list(self.hub.devices), {key})
+
+    async def async_set_display(self, mode_id: str, dev_id: str, values: dict[str, Any]) -> None:
+        """Alle Abweichungen eines Modus für ein Display ersetzen (Kopieren auf andere Displays)."""
+        m = self.get(mode_id)
+        if m is None or dev_id not in self.hub.devices:
+            raise ValueError("unknown mode or display")
+        old = self.overrides(mode_id, dev_id)
+        m.setdefault("per_display", {})[dev_id] = {k: normalize_value(k, v) for k, v in values.items() if k in KEYS}
+        self._changed()
+        await self._reapply(mode_id, [dev_id], set(old) | set(values))
+
+    async def _reapply(self, mode_id: str, dev_ids: list[str], keys: set[str]) -> None:
+        """Läuft der Modus an diesen Displays, geänderte Einstellungen sofort setzen bzw. zurückstellen."""
+        for did in dev_ids:
+            dev = self.hub.devices.get(did) or {}
             state = dev.get("op_mode") or {}
-            if state.get("id") != mode_id or (dev_id and did != dev_id):
+            if state.get("id") != mode_id:
                 continue
             eff = self.overrides(mode_id, did)
             base = state.setdefault("base", {})
-            if key in eff:
-                if key not in base:
-                    base[key] = self.read(did, key)
-                await self.write(did, key, eff[key])
-            elif key in base:
-                await self.write(did, key, base.pop(key))
+            for key in keys:
+                if key in eff:
+                    if key not in base:
+                        base[key] = self.read(did, key)
+                    await self.write(did, key, eff[key])
+                elif key in base:
+                    await self.write(did, key, base.pop(key))
             self.hub._save()
 
     async def async_set_standard(self, dev_id: str, key: str, value: Any) -> None:

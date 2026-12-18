@@ -1152,5 +1152,8 @@
   "Wähle mindestens eine Einstellung.": "Sélectionnez au moins un réglage.",
   "dort ist Anwesenheit aus; gilt, sobald sie an ist": "la présence y est désactivée ; s'applique dès qu'elle est activée",
   "{0} übertragen": "Copier {0}",
-  "Übersprungen: {0}.": "Ignoré : {0}."
+  "Übersprungen: {0}.": "Ignoré : {0}.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er an diesem Display anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Un mode change plusieurs réglages à la fois. Touchez-le pour voir ses réglages : nom, planning et tout ce qu’il règle autrement que Standard sur cet écran. Modifiez ensuite les valeurs de ce mode dans chaque section.",
+  "Zeilen mit ● oder ↺ gelten nur in diesem Modus und nur an diesem Display (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Les lignes avec ● ou ↺ ne valent que dans ce mode et que sur cet écran (↺ = revenir à Standard). Les lignes « tous les modes » ne sont changées par aucun mode ; ce que vous y modifiez vaut partout.",
+  "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht, und zwar je Display (übertragen: Kopierknopf oben). Name, Symbol, Farbe und Zeitplan gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Un mode est un ensemble de réglages, p. ex. Dormir : sombre, silencieux, sans assistant vocal. Il ne stocke que ce qui diffère de Standard, par écran (pour transférer : bouton copier en haut). Nom, icône, couleur et planning valent pour tous les écrans ; on change par écran : Vue d’ensemble › Maintenant, sur l’écran, via la sélection « Mode » ou l’action hapanel.set_mode."
 }

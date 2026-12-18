@@ -2657,7 +2657,7 @@ class HaPanelPanel extends HTMLElement {
     const act = (id) => (st.id === id ? this._t("aktiv") : null);
     const list = this._el("div", { class: "sublist" },
       item(null, md.standard, "mdi:home-outline", null, [act("standard"), this._t("die normalen Einstellungen aller Bereiche")].filter(Boolean).join(" · ")),
-      md.modes.map((m) => item(m.id, m.name, m.icon, m.color, [act(m.id), this._t("Abweichungen: {0}", Object.keys({ ...(m.overrides || {}), ...(m.per_display?.[d.id] || {}) }).length),
+      md.modes.map((m) => item(m.id, m.name, m.icon, m.color, [act(m.id), this._t("Abweichungen: {0}", Object.keys(this._modeOwn(d, m)).length),
         m.schedule ? this._t("Zeitplan") : null].filter(Boolean).join(" · "))));
     const add = this._el("div", { class: "trybar" }, this._el("div", { class: "btns" }, this._el("button", { class: "t", onclick: async () => {
       const before = new Set(md.modes.map((x) => x.id));
@@ -2666,22 +2666,25 @@ class HaPanelPanel extends HTMLElement {
       this._render();
     } }, this._t("＋ Neuer Modus"))));
     return [[this._card(this._t("Aktiver Modus"), null, ...this._modeNowRows(d))],
-      [this._card(this._t("Modi"), { help: this._t("Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.") }, list, add)]];
+      [this._sec(this._card(this._t("Modi"), { help: this._t("Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er an diesem Display anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.") }, list, add),
+        md.modes.map((m) => `modes.${m.id}`), this._t("Modi"))]];
   }
 
   _modeWs(d) { return (msg) => this._modesWS({ device_id: d.id, ...msg }); }
 
-  _modeOnly(m) { return this._modeScope?.[`mode-scope:${m.id}`] === "display"; }
+  /** ab 3.1.5b5: Abweichungen eines Modus an diesem Display (ohne eigene: Vorlage des Modus). */
+  _modeOwn(d, m) {
+    const pd = m.per_display || {};
+    return (Object.prototype.hasOwnProperty.call(pd, d.id) ? pd[d.id] : m.overrides) || {};
+  }
 
   /** Hinweisleiste unter den Pillen, solange ein Modus gewählt ist. */
   _modeBanner(d, m) {
     const st = this._modeData?.states?.[d.id] || { id: "standard" };
-    const only = this._modeOnly(m);
     return this._el("div", { class: "modebanner", style: m.color ? `--mc:${m.color}` : null },
       this._el("div", { class: "mbt" }, this._el("b", {}, this._t("Modus „{0}“", m.name)), st.id === m.id ? this._t(" · an diesem Display aktiv") : "",
-        this._el("div", { class: "sec" }, this._t("Zeilen mit ● oder ↺ gelten nur in diesem Modus (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall."))),
-      this._seg(only ? "display" : "all", [["all", this._t("alle Displays")], ["display", this._t("nur dieses Display")]],
-        (v) => { this._modeScope = { ...(this._modeScope || {}), [`mode-scope:${m.id}`]: v }; this._render(); }, true),
+        this._el("div", { class: "sec" }, this._t("Zeilen mit ● oder ↺ gelten nur in diesem Modus und nur an diesem Display (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall."))),
+      this._secBtn([`modes.${m.id}`], this._t("Modus „{0}“", m.name), true),
       this._el("button", { class: "t", onclick: () => { this._modeLayer = null; this._modeDel = null; this._render(); } }, this._t("Fertig")));
   }
 
@@ -2722,31 +2725,27 @@ class HaPanelPanel extends HTMLElement {
 
   /** Wert, den der Modus für key setzt (eigene Ebene zuerst), undefined = wie Standard. */
   _modeEff(d, m, key) {
-    const has = (o) => o && Object.prototype.hasOwnProperty.call(o, key);
-    const pd = m.per_display?.[d.id];
-    return has(pd) ? pd[key] : has(m.overrides) ? m.overrides[key] : undefined;
+    const own = this._modeOwn(d, m);
+    return Object.prototype.hasOwnProperty.call(own, key) ? own[key] : undefined;
   }
 
-  /** Zeile einer modusfähigen Einstellung: Bedienelement zeigt den Wert im Modus; ändern = Abweichung, ↺ = wie Standard. */
+  /** Zeile einer modusfähigen Einstellung: Bedienelement zeigt den Wert im Modus; ändern = Abweichung an diesem Display, ↺ = wie Standard. */
   _modeItemRow(d, m, it, ws) {
-    const only = this._modeOnly(m);
-    const own = only ? m.per_display?.[d.id] : m.overrides;
-    const has = !!own && Object.prototype.hasOwnProperty.call(own, it.key);
     const eff = this._modeEff(d, m, it.key);
-    const value = has ? own[it.key] : eff !== undefined ? eff : it.standard;
-    const set = (v) => ws({ type: "hapanel/modes/override", mode_id: m.id, key: it.key, value: v, ...(only ? { only_device: d.id } : {}) });
-    const status = has ? this._t("Standard: {0}", this._modeVal(it.key, it.standard))
-      : eff !== undefined ? this._t("vom Modus für alle Displays · Standard: {0}", this._modeVal(it.key, it.standard)) : this._t("wie Standard");
+    const has = eff !== undefined;
+    const value = has ? eff : it.standard;
+    const set = (v) => { this._mark(d.id, [`modes.${m.id}`]); return ws({ type: "hapanel/modes/override", mode_id: m.id, key: it.key, value: v, only_device: d.id }); };
+    const status = has ? this._t("Standard: {0}", this._modeVal(it.key, it.standard)) : this._t("wie Standard");
     const btn = has ? this._el("button", { class: "modebtn on", title: this._t("Wie Standard"), onclick: () => set(null) }, "↺") : null;
     const row = this._row(this._labels.MODE_KEYS[it.key] || it.key, { status }, this._modeCtl(it, value, set), btn);
-    if (eff !== undefined) row.classList.add("mode-ov");
+    if (has) row.classList.add("mode-ov");
     return row;
   }
 
   /** Name, Symbol, Farbe, Zeitplan und Löschen eines Modus (Übersicht in der Modus-Ebene). */
   _modeMetaCard(d, m, ws) {
     const others = (this._data?.displays || []).map((x) => [x.id, this._dname(x)]);
-    return this._card(this._t("Modus „{0}“", m.name), { help: this._t("Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht. Modi gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.") },
+    return this._card(this._t("Modus „{0}“", m.name), { help: this._t("Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht, und zwar je Display (übertragen: Kopierknopf oben). Name, Symbol, Farbe und Zeitplan gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.") },
       this._row(this._t("Name"), { help: this._t("So heißt der Modus in der Auswahl, am Display und in der Entität „Modus“") }, this._text(m.name, {}, (name) => name && ws({ type: "hapanel/modes/save", mode_id: m.id, name }))),
       this._row(this._t("Symbol"), { help: this._t("MDI-Symbol, z. B. mdi:power-sleep. Erscheint in der Schnellwahl am Display und (Option) im Schoner.") }, this._text(m.icon || "", { placeholder: "mdi:power-sleep" }, (icon) => icon && ws({ type: "hapanel/modes/save", mode_id: m.id, icon }))),
       this._row(this._t("Farbe"), { help: this._t("Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner") }, this._select(m.color, MODE_COLORS.map((x) => [x, x]), (color) => ws({ type: "hapanel/modes/save", mode_id: m.id, color }))),
@@ -3096,8 +3095,8 @@ class HaPanelPanel extends HTMLElement {
   // Jeder Abschnitt (Karte, Kachel, Unterseite) nennt seine Einstellungen (ids "gruppe.schlüssel"). Der Knopf im Kopf öffnet
   // ein Fenster: in dieser Sitzung Geändertes vorgewählt, der Rest des Abschnitts zuwählbar, Prüfung je Ziel wie im Kartenmenü.
   // tests/test_cards.py prüft, dass jede übertragbare Einstellung (cards.universe) hier in einem Abschnitt steht.
-  _secBtn(ids, title) {
-    if (!ids?.length || !this._dev || this._modeLayerOf(this._dev) || this._others(this._dev).length === 0) return null;
+  _secBtn(ids, title, inMode = false) {
+    if (!ids?.length || !this._dev || (!inMode && this._modeLayerOf(this._dev)) || this._others(this._dev).length === 0) return null;
     const label = this._t("Auf andere Displays übertragen");
     const icon = customElements.get("ha-icon") ? this._el("ha-icon", { icon: "mdi:content-copy" }) : "⧉";
     return this._el("button", { class: "kmenu kcopy", type: "button", title: label, "aria-label": label,
@@ -3183,6 +3182,7 @@ class HaPanelPanel extends HTMLElement {
       const exclude = Object.fromEntries(targets.map((t) => [t, [...(s.excl[t] || [])]]));
       const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, action: "copy", only: [...s.sel], targets, exclude });
       this._data = await this._hass.callWS({ type: "hapanel/config/list" });
+      if ([...s.sel].some((i) => i.startsWith("modes."))) await this._modesWS({ type: "hapanel/modes/get", device_id: d.id });
       const nameOf = (id) => { const x = this._data.displays.find((y) => y.id === id); return x ? this._dname(x) : id; };
       const skipped = Object.entries(res.skipped || {}).map(([id, keys]) => `${nameOf(id)}: ${keys.map((k) => this._labels.LABEL[k] || k).join(", ")}`);
       const excluded = Object.entries(res.excluded || {}).map(([id, list]) => `${nameOf(id)}: ${list.map((f) => this._idLabel(f.id)).join(", ")}`);
@@ -3243,6 +3243,10 @@ class HaPanelPanel extends HTMLElement {
 
   _idLabel(id) {
     const k = id.split(".")[1];
+    if (id.startsWith("modes.")) {  // ab 3.1.5b5: Modus je Display
+      const m = (this._modeData?.modes || []).find((x) => x.id === k);
+      return `${this._t("Modus")}: ${m ? m.name : k}`;
+    }
     const t = (x) => this._t(x), c = (a, b) => `${this._t(a)}: ${this._t(b)}`;
     // ab 3.1.5b4: alle übertragbaren Einstellungen (Bezeichnungen wie an ihren Zeilen; Teile mit „: “ verbunden)
     const own = {

@@ -1152,5 +1152,8 @@
   "Wähle mindestens eine Einstellung.": "Selecciona al menos un ajuste.",
   "dort ist Anwesenheit aus; gilt, sobald sie an ist": "allí la presencia está desactivada; se aplica en cuanto se active",
   "{0} übertragen": "Copiar {0}",
-  "Übersprungen: {0}.": "Omitido: {0}."
+  "Übersprungen: {0}.": "Omitido: {0}.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er an diesem Display anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Un modo cambia varios ajustes a la vez. Tócalo para ver sus ajustes: nombre, horario y todo lo que establece de forma distinta a Estándar en esta pantalla. Después cambia los valores de este modo en cada sección.",
+  "Zeilen mit ● oder ↺ gelten nur in diesem Modus und nur an diesem Display (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Las filas con ● o ↺ solo valen en este modo y solo en esta pantalla (↺ = volver a Estándar). Las filas «todos los modos» no las cambia ningún modo; lo que cambies ahí vale en todas partes.",
+  "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht, und zwar je Display (übertragen: Kopierknopf oben). Name, Symbol, Farbe und Zeitplan gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Un modo es un conjunto de ajustes, p. ej. Dormir: oscuro, silencioso, sin asistente de voz. Solo guarda lo que difiere de Estándar, por pantalla (para transferir: botón de copiar arriba). Nombre, icono, color y horario valen para todas las pantallas; se cambia por pantalla: Resumen › Ahora, en la pantalla, con la selección «Modo» o la acción hapanel.set_mode."
 }

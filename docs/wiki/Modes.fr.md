@@ -2,7 +2,7 @@
 
 Un mode est un **ensemble de réglages** que vous changez d’un geste, comme Concentration sur iPhone : *Do not disturb* coupe les notifications et le son du toucher, *Sleep* rend l’écran sombre et silencieux. Un mode ne stocke que ce qui **diffère de Standard** ; revenir à Standard rétablit tout.
 
-Préréglages : **Do not disturb**, **Focus** et **Sleep** (noms modifiables). Vous pouvez les changer, les supprimer et créer les vôtres. Les modes valent pour tous les écrans ; **chaque écran change de mode séparément**.
+Préréglages : **Do not disturb**, **Focus** et **Sleep** (noms modifiables). Vous pouvez les changer, les supprimer et créer les vôtres. Nom, icône, couleur et programme valent pour tous les écrans ; **ce qu’un mode change et le changement de mode sont par écran**.
 
 ## Modifier un mode
 
@@ -24,7 +24,7 @@ Choisir un mode dans la pastille ne l’**active pas** ; cela affiche seulement 
 | *comme Standard* | le mode ne touche pas ce réglage |
 | *tous les modes* | aucun mode ne peut le changer ; une modification vaut partout |
 
-**Vue d’ensemble** contient le nom, l’icône, la couleur, le programme, *Supprimer le mode* et la liste des écarts. Le commutateur **tous les écrans / cet écran uniquement** du bandeau décide si une modification vaut pour chaque écran dans ce mode ou seulement pour l’écran actuel (prioritaire).
+**Vue d’ensemble** contient le nom, l’icône, la couleur, le programme, *Supprimer le mode* et la liste des écarts. Chaque écart ne vaut que pour l’écran choisi. Pour transférer un mode vers d’autres écrans, utilisez le bouton copier du bandeau (un mode) ou de la carte *Modes* (plusieurs modes). Les nouveaux écrans démarrent avec les préréglages du mode.
 
 <a id="more"></a>
 

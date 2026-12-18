@@ -357,7 +357,7 @@ async def ws_config_list(hass: HomeAssistant, connection: websocket_api.ActiveCo
         # ab 0.53.5: Version der Integration (Badge in der Seitenleiste)
         "version": _VERSION,
         # ab 3.1.5b3: übertragbare Einstellungen ("gruppe.schlüssel"); ab 3.1.5b4 alle außer NEVER (cards.universe)
-        "copy_ids": cards.universe(),
+        "copy_ids": cards.universe() + cards.mode_ids(hass),
     })
 
 

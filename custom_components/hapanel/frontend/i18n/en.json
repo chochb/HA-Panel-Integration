@@ -1152,5 +1152,8 @@
   "Wähle mindestens eine Einstellung.": "Select at least one setting.",
   "dort ist Anwesenheit aus; gilt, sobald sie an ist": "presence is off there; applies once it is on",
   "{0} übertragen": "Copy {0}",
-  "Übersprungen: {0}.": "Skipped: {0}."
+  "Übersprungen: {0}.": "Skipped: {0}.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er an diesem Display anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "A mode changes several settings at once. Tap one to see its settings: name, schedule and everything it sets differently from Standard on this display. Then change the values for this mode in any section.",
+  "Zeilen mit ● oder ↺ gelten nur in diesem Modus und nur an diesem Display (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Rows with ● or ↺ apply only in this mode and only on this display (↺ = back to Standard). Rows marked “all modes” are not changed by any mode; what you change there applies everywhere.",
+  "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht, und zwar je Display (übertragen: Kopierknopf oben). Name, Symbol, Farbe und Zeitplan gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "A mode is a set of settings, e.g. Sleep: dark, quiet, no voice assistant. It only stores what differs from Standard, per display (to transfer: copy button at the top). Name, icon, colour and schedule apply to all displays; switching is per display: Overview › Now, on the display, via the “Mode” select or the hapanel.set_mode action."
 }

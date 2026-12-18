@@ -2,7 +2,7 @@
 
 Tryb to **zestaw ustawień** przełączany jednym dotknięciem, jak Skupienie na iPhonie: *Do not disturb* wycisza powiadomienia i dźwięk dotyku, *Sleep* przyciemnia i wycisza wyświetlacz. Tryb zapisuje tylko to, co **różni się od Standard**; powrót do Standard przywraca wszystko.
 
-Gotowe tryby: **Do not disturb**, **Focus** i **Sleep** (nazwy do zmiany). Możesz je zmieniać, usuwać i tworzyć własne. Tryby obowiązują dla wszystkich wyświetlaczy; **każdy wyświetlacz przełącza się osobno**.
+Gotowe tryby: **Do not disturb**, **Focus** i **Sleep** (nazwy do zmiany). Możesz je zmieniać, usuwać i tworzyć własne. Nazwa, ikona, kolor i harmonogram są wspólne dla wszystkich wyświetlaczy; **to, co tryb zmienia, i przełączanie są osobne dla każdego wyświetlacza**.
 
 ## Edycja trybu
 
@@ -24,7 +24,7 @@ Wybór trybu w pigułce **nie** włącza go; pokazuje tylko jego ustawienia.
 | *jak Standard* | tryb nie zmienia tego ustawienia |
 | *wszystkie tryby* | żaden tryb tego nie zmienia; zmiana obowiązuje wszędzie |
 
-**Przegląd** zawiera nazwę, ikonę, kolor, harmonogram, *Usuń tryb* i listę odstępstw. Przełącznik **wszystkie wyświetlacze / tylko ten wyświetlacz** na banerze decyduje, czy zmiana w tym trybie obowiązuje dla każdego wyświetlacza, czy tylko dla bieżącego (ma pierwszeństwo).
+**Przegląd** zawiera nazwę, ikonę, kolor, harmonogram, *Usuń tryb* i listę odstępstw. Każde odstępstwo obowiązuje tylko dla wybranego wyświetlacza. Tryb przeniesiesz na inne wyświetlacze przyciskiem kopiowania na banerze (jeden tryb) lub w karcie *Tryby* (kilka trybów). Nowe wyświetlacze startują z ustawieniami domyślnymi trybu.
 
 <a id="more"></a>
 

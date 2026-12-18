@@ -2,7 +2,7 @@
 
 Un modo es un **conjunto de ajustes** que cambias con un toque, como Concentración en el iPhone: *Do not disturb* silencia notificaciones y sonido táctil, *Sleep* deja la pantalla oscura y en silencio. Un modo solo guarda lo que **difiere de Estándar**; volver a Estándar lo restablece todo.
 
-Predefinidos: **Do not disturb**, **Focus** y **Sleep** (nombres editables). Puedes cambiarlos, borrarlos y crear los tuyos. Los modos valen para todas las pantallas; **cada pantalla cambia de modo por separado**.
+Predefinidos: **Do not disturb**, **Focus** y **Sleep** (nombres editables). Puedes cambiarlos, borrarlos y crear los tuyos. Nombre, icono, color y horario valen para todas las pantallas; **lo que cambia un modo y el cambio de modo son por pantalla**.
 
 ## Editar un modo
 
@@ -24,7 +24,7 @@ Elegir un modo en la píldora **no** lo activa; solo muestra sus ajustes.
 | *como Estándar* | el modo no toca este ajuste |
 | *todos los modos* | ningún modo puede cambiarlo; un cambio vale en todas partes |
 
-**Resumen** contiene nombre, icono, color, horario, *Eliminar modo* y la lista de diferencias. El interruptor **todas las pantallas / solo esta pantalla** del aviso decide si un cambio vale para cada pantalla en este modo o solo para la actual (tiene prioridad).
+**Resumen** contiene nombre, icono, color, horario, *Eliminar modo* y la lista de diferencias. Cada diferencia vale solo para la pantalla elegida. Para pasar un modo a otras pantallas usa el botón de copiar del aviso (un modo) o de la tarjeta *Modos* (varios modos). Las pantallas nuevas empiezan con los valores predefinidos del modo.
 
 <a id="more"></a>
 
