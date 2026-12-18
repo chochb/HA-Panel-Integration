@@ -103,7 +103,9 @@ const AREA_ICON = { overview: ["mdi:home-variant-outline", "var(--blue-grey-colo
   battery: ["mdi:battery-charging-70", "var(--light-green-color, #8bc34a)"], system: ["mdi:cog-outline", "var(--grey-color, #9e9e9e)"] };
 // Karten mit Hilfe-Chip (öffnet den Wiki-Abschnitt)
 // ab 0.61.0: Kartenmenü ⋮ (Standard / Übernehmen); Titel → Karte im Backend (cards.py)
-const CARD_MENU = { "Bildschirm": ["timing", "wake", "light"], "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light", "Bildschirmschoner": "saver", "Fotos": "photos",
+// ab 3.1.5b1: Fotos, Infos und Anordnung sind seit 3.1.0 Unterseiten ohne eigenes Menü → das Schoner-Menü übernimmt sie mit
+const CARD_MENU = { "Bildschirm": ["timing", "wake", "light"], "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light",
+  "Bildschirmschoner": ["saver", "photos", "infos", "layout"], "Fotos": "photos",
   "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice", "Anordnung": "layout", "Gesten": "gestures", "Gesten und Tasten": "gestures" };
 const HELP_CARDS = new Set(Object.keys(WIKI_PAGES));
 const AREA_HELP = {
