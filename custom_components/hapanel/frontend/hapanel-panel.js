@@ -414,6 +414,31 @@ const css = `
   .wiki-steps > li::before { content: counter(st); position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%;
     background: var(--primary-color); color: var(--text-primary-color, #fff); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
   .htab td { padding: 6px 8px; border-bottom: 1px solid var(--divider-color); vertical-align: top; } .htab td:first-child { font-weight: 500; white-space: nowrap; }
+  /* ab 3.1.4b9: Wiki-Links als Knöpfe, Linktabellen als Kachelliste, Handy = Vollbild */
+  .modal-body a { color: var(--primary-color); text-decoration: none; font-weight: 500; }
+  .modal-body a:hover { text-decoration: underline; }
+  .modal-body a.wl { display: inline-block; padding: 0 8px; margin: 1px 0; border-radius: 12px; line-height: 1.6;
+    background: color-mix(in srgb, var(--primary-color) 14%, transparent); }
+  .modal-body a.wl:hover { text-decoration: none; background: color-mix(in srgb, var(--primary-color) 24%, transparent); }
+  .modal-body a.ext::after { content: " ↗"; font-size: .85em; }
+  .tscroll { overflow-x: auto; margin: 6px 0 12px; } .tscroll > .htab { margin: 0; }
+  .wiki-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 8px 0 14px; }
+  .wiki-nav .wn { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; cursor: pointer; text-align: left; font: inherit; font-size: 14px;
+    border: 1px solid var(--divider-color, rgba(127,127,127,.3)); background: var(--card-background-color, transparent); color: var(--primary-text-color); min-height: 52px; box-sizing: border-box; }
+  .wiki-nav .wn:hover, .wiki-nav .wn:focus-visible { border-color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 8%, transparent); }
+  .wiki-nav .wn .wt { flex: 1; min-width: 0; } .wiki-nav .wn .ws { display: block; font-size: 12px; font-weight: 500; color: var(--primary-color); margin-top: 2px; }
+  .wiki-nav .wn .car { color: var(--secondary-text-color); font-size: 18px; }
+  .wiki-nav .wn.multi { cursor: default; flex-direction: column; align-items: stretch; } .wiki-nav .wn.multi .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .wiki-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--divider-color, rgba(127,127,127,.3)); }
+  .wiki-foot button.t, .wiki-foot a.t { border: 1px solid var(--divider-color, rgba(127,127,127,.3)); height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 18px; box-sizing: border-box; font-size: 14px; }
+  .wiki-foot a.t:hover { text-decoration: none; filter: brightness(1.1); }
+  @media (max-width: 600px) {
+    .modalbg.wikibg { padding: 0; } .modalbg.wikibg .modal { width: 100%; height: 100%; max-height: 100dvh; border-radius: 0; }
+    .modalbg.wikibg .modal-body { padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); }
+    .modalbg.wikibg .htab td:first-child { white-space: normal; }
+    .wiki-nav { grid-template-columns: minmax(0, 1fr); }
+    .wiki-foot > * { flex: 1 1 auto; justify-content: center; }
+  }
   .selbtn { display: flex; align-items: center; gap: 6px; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 6px; cursor: pointer; font: inherit;
             border: 1px solid var(--divider-color); background: var(--card-background-color, transparent); color: var(--primary-text-color); text-align: left; }
   .selbtn .sl { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .selbtn .car { color: var(--secondary-text-color); }
@@ -1505,7 +1530,7 @@ class HaPanelPanel extends HTMLElement {
     this._el("div", { class: "modal-head" }, this._el("span", { class: "modal-title" }, m.title),
       this._el("button", { class: "x", title: this._t("Schließen"), "aria-label": this._t("Schließen"), onclick: () => this._closeModal() }, "✕")),
     this._el("div", { class: `modal-body${this._modalAnim === "page" ? " in" : ""}` }, ...m.body()));
-    const bg = this._el("div", { class: `modalbg${this._modalAnim === "open" ? " in" : ""}`, onclick: () => this._closeModal() }, box);
+    const bg = this._el("div", { class: `modalbg${m.wiki ? " wikibg" : ""}${this._modalAnim === "open" ? " in" : ""}`, onclick: () => this._closeModal() }, box);
     this._modalAnim = null;
     return bg;
   }
@@ -1561,8 +1586,10 @@ class HaPanelPanel extends HTMLElement {
     const back = this._modal && this._modal.wiki ? this._modal : null;
     this._openModal({ title: this._t("Wiki: {0}", page.replace(/-/g, " ")), wide: true, wiki: page, body: () => [
       ...(md === null ? [this._el("p", {}, this._t("Seite nicht gefunden"))] : this._md(md)),
-      this._el("p", { class: "muted" }, back ? this._el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(back.wiki); } }, "← " + back.wiki.replace(/-/g, " ")) : null,
-        back ? " · " : null, this._el("a", { href: WIKI_GH + page, target: "_blank", rel: "noopener noreferrer" }, this._t("Auf GitHub öffnen"))),
+      this._el("div", { class: "wiki-foot" },
+        back ? this._el("button", { class: "t", onclick: () => this._openWiki(back.wiki) }, "← " + back.wiki.replace(/-/g, " ")) : null,
+        page !== "Home" ? this._el("button", { class: "t", onclick: () => this._openWiki("Home") }, this._t("Übersicht")) : null,
+        this._el("a", { class: "t ext", href: WIKI_GH + page, target: "_blank", rel: "noopener noreferrer" }, this._t("Auf GitHub öffnen"))),
     ] });
     if (anchor) requestAnimationFrame(() => {
       const t = this.shadowRoot?.getElementById("wiki-" + anchor);
@@ -1594,10 +1621,10 @@ class HaPanelPanel extends HTMLElement {
         } else out.push(this._el("img", { src, alt: m[2], style: "max-width:100%" }));
       } else if (m[3] !== undefined) {
         const href = m[3];
-        const wiki = /^([A-Za-z0-9-]+)\.md(#.*)?$/.exec(href) || (href.startsWith(WIKI_GH) ? /^([A-Za-z0-9-]+)(#.*)?$/.exec(href.slice(WIKI_GH.length)) : null);
-        out.push(wiki ? this._el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(wiki[1] + (wiki[2] || "")); } }, ...this._mdInline(m[2]))
+        const wiki = /^([A-Za-z0-9-]+)(?:\.[a-z]{2})?\.md(#.*)?$/.exec(href) || (href.startsWith(WIKI_GH) ? /^([A-Za-z0-9-]+)(#.*)?$/.exec(href.slice(WIKI_GH.length)) : null);
+        out.push(wiki ? this._el("a", { class: "wl", href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(wiki[1] + (wiki[2] || "")); } }, ...this._mdInline(m[2]))
           : href.startsWith("#") ? this._el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); this.shadowRoot?.getElementById("wiki-" + href.slice(1))?.scrollIntoView(); } }, ...this._mdInline(m[2]))
-          : this._el("a", { href, target: "_blank", rel: "noopener noreferrer" }, ...this._mdInline(m[2])));
+          : this._el("a", { class: "ext", href, target: "_blank", rel: "noopener noreferrer" }, ...this._mdInline(m[2])));
       } else if (m[4] !== undefined) out.push(this._el("code", {}, m[4]));
       else if (m[5] !== undefined) out.push(this._el("b", {}, ...this._mdInline(m[5])));
       else if (m[6] !== undefined || m[7] !== undefined) out.push(this._el("i", {}, ...this._mdInline(m[6] ?? m[7])));
@@ -1638,8 +1665,11 @@ class HaPanelPanel extends HTMLElement {
         // ab 3.0.0b8: Tabelle nur aus einer Bildzeile = Slider (auf GitHub eine Bildreihe)
         const isImg = (c) => /^!\[[^\]]*\]\([^)\s]+\)$/.test(c);
         if (!rows.length && head.length > 1 && head.every(isImg)) { out.push(this._wikiSlider(head.map((c) => this._mdInline(c)[0]))); continue; }
-        out.push(this._el("table", { class: "htab" }, this._el("tr", {}, ...head.map((c) => this._el("th", {}, ...this._mdInline(c)))),
-          ...rows.map((r) => this._el("tr", {}, ...r.map((c) => this._el("td", {}, ...this._mdInline(c)))))));
+        // ab 3.1.4b9: Tabelle, deren letzte Spalte nur Wiki-Links enthält (z. B. „Ich möchte … | Seite“) = Kachelliste
+        const onlyLinks = (c) => /^(\s*\[[^\]]+\]\([A-Za-z0-9-]+(\.[a-z]{2})?\.md(#[\w-]*)?\)\s*[·,]?)+\s*$/.test(c);
+        if (rows.length > 1 && head.length === 2 && rows.every((r) => r.length === 2 && onlyLinks(r[1]))) { out.push(this._wikiNav(rows)); continue; }
+        out.push(this._el("div", { class: "tscroll" }, this._el("table", { class: "htab" }, this._el("tr", {}, ...head.map((c) => this._el("th", {}, ...this._mdInline(c)))),
+          ...rows.map((r) => this._el("tr", {}, ...r.map((c) => this._el("td", {}, ...this._mdInline(c))))))));
       } else if (isList(l)) {
         const ordered = /^\s*\d+\./.test(l);
         const list = this._el(ordered ? "ol" : "ul", ordered ? { class: "wiki-steps" } : {});
@@ -1687,6 +1717,19 @@ class HaPanelPanel extends HTMLElement {
       }
     }
     return out;
+  }
+
+  // ab 3.1.4b9: Linktabelle als Knöpfe; eine Seite = ganze Kachel tippbar, mehrere Seiten = Chips in der Kachel
+  _wikiNav(rows) {
+    return this._el("div", { class: "wiki-nav" }, ...rows.map(([text, cell]) => {
+      const links = this._mdInline(cell).filter((n) => n instanceof Element && n.tagName === "A");
+      if (links.length === 1) {
+        const a = links[0];
+        return this._el("button", { class: "wn", onclick: () => a.click() },
+          this._el("span", { class: "wt" }, ...this._mdInline(text), this._el("span", { class: "ws" }, a.textContent)), this._el("span", { class: "car" }, "›"));
+      }
+      return this._el("div", { class: "wn multi" }, this._el("span", { class: "wt" }, ...this._mdInline(text)), this._el("span", { class: "chips" }, ...links));
+    }));
   }
 
   // ab 3.0.0b8: mehrere Bilder in einem Absatz = Slider (auf GitHub stehen sie nebeneinander)

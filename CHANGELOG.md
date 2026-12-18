@@ -3,6 +3,16 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4b9
+
+Beta on top of 3.1.4b8. No app update needed.
+
+- **Wiki window looks better, also on phones**: links to other wiki pages are buttons, the "I want to …" table on the
+  start page is a list of tappable tiles (two columns on wide screens), external links carry ↗. On phones the wiki
+  opens full screen, wide tables scroll sideways instead of overflowing, and the footer has buttons for back,
+  overview and "Open on GitHub".
+- Wiki links that name a translated page (e.g. `Modes.de.md`) now open inside the wiki window instead of a broken link.
+
 ## 3.1.4b8
 
 Beta on top of 3.1.4b7. No app update needed.

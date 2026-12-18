@@ -47,7 +47,8 @@ Sidebar › System: check whether it is set to Stargate, then *Switch to HA Pane
 Shelly Stargate is a protected system app that keeps running in the background and applies its own display settings.
 From integration 3.0.1 HA Panel switches off Stargate's automatic brightness, auto-dim and radar wake-up whenever the
 display connects (Shelly RPC) and restores them when you switch back to Stargate. It also switches off Android's own
-screen timeout. HA Panel's *Turn off automatically* and the screensaver take over.
+screen timeout once after installing or switching to HA Panel (the previous values are kept and written back when you
+switch back to Stargate or uninstall). HA Panel's *Turn off automatically* and the screensaver take over.
 
 </details>
 
