@@ -115,6 +115,12 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
         domain, ent = "select", select.ModeSelect(hub, dev_id)
     elif key == "dashboard":
         domain, ent = "select", select.DashboardSelect(hub, dev_id)
+    elif key == "theme":  # ab 3.1.5b3: für das Übertragen (cards.py); eigene Entität, nicht in describe
+        domain, ent = "select", select.ThemeSelect(hub, dev_id)
+    elif key == "zoom":
+        domain, ent = "select", select.ZoomSelect(hub, dev_id)
+    elif key == "header":
+        domain, ent = "switch", switch.HeaderSwitch(hub, dev_id)
     elif key == "update_channel":
         domain, ent = "select", select.UpdateChannelSelect(hub, dev_id)
     elif key == "proximity_action":

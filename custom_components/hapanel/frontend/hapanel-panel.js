@@ -105,7 +105,7 @@ const AREA_ICON = { overview: ["mdi:home-variant-outline", "var(--blue-grey-colo
 // ab 0.61.0: Kartenmenü ⋮ (Standard / Übernehmen); Titel → Karte im Backend (cards.py)
 // ab 3.1.5b1: Fotos, Infos und Anordnung sind seit 3.1.0 Unterseiten ohne eigenes Menü → das Schoner-Menü übernimmt sie mit
 const CARD_MENU = { "Bildschirm": ["timing", "wake", "light"], "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light",
-  "Bildschirmschoner": ["saver", "photos", "infos", "layout"], "Fotos": "photos",
+  "Bildschirmschoner": ["saver", "photos", "infos", "layout"], "Fotos": "photos", "Dashboard": ["dash", "look"],
   "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice", "Anordnung": "layout", "Gesten": "gestures", "Gesten und Tasten": "gestures" };
 const HELP_CARDS = new Set(Object.keys(WIKI_PAGES));
 const AREA_HELP = {
@@ -465,7 +465,8 @@ const css = `
   .eitem:hover, .eitem:focus { background: var(--secondary-background-color); outline: none; } .eitem.sel { color: var(--primary-color); }
   .eid { font-size: 12px; color: var(--secondary-text-color); overflow-wrap: anywhere; }
   .checks label { display: flex; align-items: center; gap: 10px; padding: 8px 4px; cursor: pointer; }
-  .checks label input { width: 18px; height: 18px; margin: 0; } .checks label.allrow { border-bottom: 1px solid var(--divider-color); }
+  .checks label input { width: 18px; height: 18px; margin: 0; } .checks .find { margin: 0 0 8px 32px; font-size: 13px; display: grid; gap: 2px; }
+  .checks .find label { padding: 2px 0; gap: 8px; } .checks .find .bad { color: var(--error-color, #db4437); } .checks label.allrow { border-bottom: 1px solid var(--divider-color); }
   .nohelp .ico.info, .nohelp .effect { display: none; }
   .nohelp .card-header .ct:not(:has(.more)) { pointer-events: none; cursor: auto; }
   .wrap:not(.ents) .eye { display: none; }
@@ -724,6 +725,9 @@ class HaPanelPanel extends HTMLElement {
         this._toggle(o.help, (v) => this._setUi("help", v))),
       this._row(this._t("Entitäts-Schalter"), { status: this._t("Symbol an den Einstellungen: auch als Entität in HA anlegen, z. B. für Automationen") },
         this._toggle(o.ents, (v) => this._setUi("ents", v))),
+      // ab 3.1.5b3: nach einer Änderung anbieten, sie auf andere Displays mit bisher gleichem Wert zu übernehmen
+      this._row(this._t("Übernehmen anbieten"), { status: this._t("Nach einer Änderung fragen, ob sie auch auf Displays mit bisher gleichem Wert soll (vorher geprüft)") },
+        this._toggle(o.offer, (v) => this._setUi("offer", v))),
       this._row(this._t("Einstellungen im Gerät"), { status: this._t("{0} von {1} als Entität", shown, keys.length) },
         this._el("div", { class: "pair" }, this._el("button", { class: "t", disabled: shown === keys.length, onclick: () => all("all") }, this._t("Alle zeigen")),
           this._el("button", { class: "t", title: this._t("Standard wiederherstellen"), onclick: () => all("default") }, this._t("Standard")))),
@@ -1344,6 +1348,7 @@ class HaPanelPanel extends HTMLElement {
       });
     }
     if (area === "thermostat" && !ml) { const bar = this._saveBar(d); if (bar) { r.append(bar); w.style.paddingBottom = "72px"; } }
+    else { const bar = this._offerBar(d); if (bar) { r.append(bar); w.style.paddingBottom = "72px"; } }
     if (!this._focusOut) {
       this._focusOut = true;
       this.shadowRoot.addEventListener("focusout", () => setTimeout(() => { if (this._stale && !this.shadowRoot.activeElement) this._render(); }, 0));
@@ -1489,7 +1494,11 @@ class HaPanelPanel extends HTMLElement {
   async _svc(domain, service, entity_id, data = {}) {
     const w = entity_id && entity_id.startsWith("button.") && /neu|restart|reboot/.test(entity_id) ? this._wait(this._t("Befehl wird gesendet …"))
       : this._wait(null);
-    try { await this._hass.callService(domain, service, { entity_id, ...data }); this._msgEnt = ""; w.ok(); }
+    // ab 3.1.5b3: Einstellungen mit eigener Entität (Theme, Kopfzeile, Zoom …) ebenfalls anbieten; alter Wert vor dem Aufruf
+    const old = this._dev && !["button", "update"].includes(domain) ? this._dev : null;
+    const ids = old ? this._copyIds({ entity_id }, old) : [];
+    const before = Object.fromEntries(ids.map((id) => [id, this._copyVal(old, id)]));
+    try { await this._hass.callService(domain, service, { entity_id, ...data }); this._msgEnt = ""; w.ok(); if (ids.length) this._offerAfter(old, ids, before); }
     catch (e) { w.fail(e.message || e); this._msgEnt = this._t("Fehler: {0}", e.message || e); this._render(); }
   }
 
@@ -1499,7 +1508,7 @@ class HaPanelPanel extends HTMLElement {
     if (!this._uiState) {
       let o = {};
       try { o = JSON.parse(localStorage.getItem("hapanel.ui") || "{}") || {}; } catch (e) { /* ohne Speicher */ }
-      this._uiState = { help: o.help !== false, ents: o.ents !== false };
+      this._uiState = { help: o.help !== false, ents: o.ents !== false, offer: o.offer !== false };
     }
     return this._uiState;
   }
@@ -3071,7 +3080,7 @@ class HaPanelPanel extends HTMLElement {
   // ab 0.61.0: Kartenmenü im kleinen Overlay
   _cardMenu(title) {
     this._cardRes = null;
-    this._cardSel = new Set();
+    this._cardSel = new Set(); this._cardPrev = {}; this._cardExcl = {};
     this._openModal({ title, body: () => this._cardMenuBody(title) });
   }
 
@@ -3082,7 +3091,8 @@ class HaPanelPanel extends HTMLElement {
     const others = this._others(d);
     const armed = this._armed === `card:${card}`;
     const out = [];
-    if (this._cardRes) out.push(this._el("div", { class: `effect${this._cardRes.err ? " bad" : ""}` }, this._cardRes.text));
+    if (this._cardRes) out.push(this._el("div", { class: `effect${this._cardRes.err ? " bad" : ""}` }, this._cardRes.text,
+      this._cardRes.undo && this._undoLeft(this._cardRes.undo) ? this._el("button", { class: "t", style: "margin-left:8px", onclick: () => this._undo(d, this._cardRes.undo) }, this._t("Rückgängig")) : null));
     out.push(this._el("h3", {}, this._t("Auf Standard zurücksetzen")),
       this._el("p", { class: "muted" }, this._t("Alle Einstellungen dieser Karte auf {0} wieder auf die Werte einer neuen Einrichtung.", this._dname(d))),
       this._el("button", { class: "t", onclick: () => {
@@ -3090,38 +3100,178 @@ class HaPanelPanel extends HTMLElement {
         this._armed = null; this._cardAction(d, title, "reset", []);
       } }, armed ? this._t("Wirklich zurücksetzen?") : this._t("Zurücksetzen")));
     if (others.length) {
+      // ab 3.1.5b3: je Ziel geprüft – was dort nicht wirkt oder etwas bricht, steht unter dem Display
+      const pick = (o, on) => { on ? this._cardSel.add(o.id) : this._cardSel.delete(o.id); this._cardPreview(d, title); };
       out.push(this._el("h3", {}, this._t("Auf andere Displays übernehmen")),
-        this._el("p", { class: "muted" }, this._t("Übernimmt die Einstellungen dieser Karte. Was ein Display nicht hat, wird übersprungen.")),
-        this._el("div", { class: "checks" }, ...others.map((o) => this._el("label", {},
-          this._el("input", { type: "checkbox", checked: this._cardSel.has(o.id), onchange: (ev) => { ev.target.checked ? this._cardSel.add(o.id) : this._cardSel.delete(o.id); this._render(); } }),
-          this._dname(o), o.online ? null : this._el("span", { class: "muted" }, " " + this._t("· getrennt"))))),
-        this._el("button", { class: "t", disabled: !this._cardSel.size, onclick: () => this._cardAction(d, title, "copy", [...this._cardSel]) }, this._t("Übernehmen")));
+        this._el("p", { class: "muted" }, this._t("Übernimmt die Einstellungen dieser Karte. Vorher wird je Display geprüft, was dort nicht wirkt oder etwas kaputt machen würde.")),
+        this._el("div", { class: "checks" }, ...others.map((o) => this._el("div", {},
+          this._el("label", {},
+            this._el("input", { type: "checkbox", checked: this._cardSel.has(o.id), onchange: (ev) => pick(o, ev.target.checked) }),
+            this._dname(o), o.online ? null : this._el("span", { class: "muted" }, " " + this._t("· getrennt"))),
+          this._cardSel.has(o.id) ? this._findings(o.id) : null))),
+        this._el("button", { class: "t", disabled: !this._cardSel.size || this._cardBusy, onclick: () => this._cardAction(d, title, "copy", [...this._cardSel]) }, this._t("Übernehmen")));
     }
     return out;
   }
 
+  // Ergebnis der Prüfung für ein Ziel: Sperren/Übersprungenes als Text, Hinweise mit Haken „übernehmen“
+  _findings(target) {
+    const list = this._cardPrev?.[target];
+    if (!list) return this._el("div", { class: "muted find" }, this._t("Wird geprüft …"));
+    if (!list.length) return this._el("div", { class: "muted find" }, this._t("Passt, alles wird übernommen."));
+    const ex = this._cardExcl[target] || (this._cardExcl[target] = new Set(list.filter((f) => f.level === "hint" && f.exclude).map((f) => f.id)));
+    return this._el("div", { class: "find" }, ...list.map((f) => {
+      const text = `${this._idLabel(f.id)}: ${this._reason(f)}`;
+      if (f.level === "hint" && !f.id.endsWith(".*"))
+        return this._el("label", {}, this._el("input", { type: "checkbox", checked: !ex.has(f.id),
+          onchange: (ev) => { ev.target.checked ? ex.delete(f.id) : ex.add(f.id); this._render(); } }), text);
+      return this._el("div", { class: f.level === "block" ? "bad" : "muted" }, (f.level === "block" ? "✕ " : f.level === "skip" ? "– " : "ⓘ ") + text);
+    }));
+  }
+
+  async _cardPreview(d, title) {
+    this._cardExcl = this._cardExcl || {};
+    const targets = [...this._cardSel].filter((id) => !this._cardPrev?.[id]);
+    this._render();
+    if (!targets.length) return;
+    try {
+      const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, card: [].concat(this._labels.CARD_MENU[title]), action: "preview", targets });
+      this._cardPrev = { ...(this._cardPrev || {}), ...res.preview };
+    } catch (e) { this._cardRes = { err: true, text: this._t("Fehler: {0}", e.message || e) }; }
+    this._render();
+  }
+
+  _idLabel(id) {
+    const k = id.split(".")[1];
+    const own = { "saver.view": this._t("Ansicht im Schoner"), "saver.media": this._t("Medien"), "saver.entities": this._t("Info-Entitäten"),
+      "saver.photo_entities": this._t("Foto-Entitäten"), "saver.entity_names": this._t("Namen der Info-Entitäten"), "saver.gestures": this._t("Gesten im Schoner"),
+      "saver.*": this._t("Bildschirmschoner"), "badges.views": this._t("Ansichten mit Badge-Leiste"), "badges.saver": this._t("Im Bildschirmschoner"),
+      "badges.music_path": this._t("Seite bei Musik"), "badges.weather_path": this._t("Seite bei Wetter"), "gestures.keys": this._t("Tasten"),
+      "settings.home_view": this._t("Startseite"), "settings.zoom": this._t("Zoom") };
+    return own[id] || this._labels.LABEL[k] || k;
+  }
+
+  _reason(f) {
+    switch (f.reason) {
+      case "missing": return this._t("fehlt an diesem Display");
+      case "feature_off": return this._t("Sensor ist dort im Bereich Hardware abgewählt");
+      case "no_wake": return this._t("danach würde nichts mehr das Display am Gerät wecken");
+      case "other_dashboard": return this._t("gehört zu einem anderen Dashboard");
+      case "gestures_proximity": return this._t("wirkt dort nicht, Annäherung weckt direkt ins Dashboard");
+      case "gestures_proximity_target": return this._t("sperrt dort die Gesten im Schoner");
+      case "saver_off": return this._t("der Bildschirmschoner ist dort aus");
+      case "saver_off_ready": return this._t("dort aus; die Einstellungen gelten, sobald er an ist");
+      case "saver_presence": return this._t("startet dort erst, wenn niemand mehr da ist");
+      case "keys_missing": return this._t("diese Tasten fehlen dort: {0}", (f.detail || []).map((s) => this._kSrc(s)).join(", "));
+      case "model": return this._t("anderes Modell, die Stufe passt dort evtl. nicht");
+      case "room": return this._t("gehört meist zum Raum");
+      default: return f.reason;
+    }
+  }
+
+  _undoLeft(u) { return u && Date.now() < u.until; }
+
+  async _undo(d, u) {
+    const w = this._wait(this._t("Wird zurückgestellt …"));
+    try {
+      await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, action: "undo", targets: u.targets });
+      this._data = await this._hass.callWS({ type: "hapanel/config/list" });
+      this._cardRes = { text: this._t("Rückgängig gemacht.") };
+      if (this._offerRes) this._offerRes = { text: this._t("Rückgängig gemacht."), until: Date.now() + 5000 };
+      w.ok(null);
+    } catch (e) { w.fail(e.message || e); }
+    this._render();
+  }
+
   async _cardAction(d, title, action, targets) {
     const w = this._wait(action === "reset" ? this._t("Wird zurückgesetzt …") : this._t("Wird übernommen …"));
+    this._cardBusy = true;
     try {
-      // ab 3.0.0b9: eine Karte kann mehrere frühere Karten bündeln (Bildschirm = Zeitablauf, Aufwecken, Helligkeit)
-      let res = null; const skippedAll = {};
-      for (const card of [].concat(this._labels.CARD_MENU[title])) {
-        res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, card, action, targets });
-        for (const [id, keys] of Object.entries(res.skipped || {})) skippedAll[id] = [...(skippedAll[id] || []), ...keys];
-      }
-      res = { ...res, skipped: skippedAll };
+      // ab 3.1.5b3: alle Karten des Menüs in einem Aufruf (die Prüfung sieht z. B. Zeitablauf, Aufwecken und Helligkeit zusammen)
+      const card = [].concat(this._labels.CARD_MENU[title]);
+      const exclude = action === "copy" ? Object.fromEntries(targets.map((t) => [t, [...(this._cardExcl?.[t] || [])]])) : undefined;
+      const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, card, action, targets, ...(exclude ? { exclude } : {}) });
       if (action === "copy") this._data = await this._hass.callWS({ type: "hapanel/config/list" });
       else { const i = this._data.displays.findIndex((x) => x.id === res.id); if (i >= 0) this._data.displays[i] = res; }
       const nameOf = (id) => { const x = this._data.displays.find((y) => y.id === id); return x ? this._dname(x) : id; };
       const skipped = Object.entries(res.skipped || {}).map(([id, keys]) => `${nameOf(id)}: ${keys.map((k) => this._labels.LABEL[k] || k).join(", ")}`);
-      this._cardRes = { text: (action === "reset" ? this._t("Zurückgesetzt.") : this._t("Übernommen auf {0}.", targets.map(nameOf).join(", "))) + (skipped.length ? " " + this._t("Übersprungen (nicht vorhanden oder nicht verfügbar): {0}.", skipped.join("; ")) : "") };
-      this._cardSel = new Set();
+      const excluded = Object.entries(res.excluded || {}).map(([id, list]) => `${nameOf(id)}: ${list.map((f) => this._idLabel(f.id)).join(", ")}`);
+      const undo = { targets: action === "copy" ? targets : [d.id], until: Date.now() + 600000 };
+      this._cardRes = { undo, text: (action === "reset" ? this._t("Zurückgesetzt.") : this._t("Übernommen auf {0}.", targets.map(nameOf).join(", ")))
+        + (excluded.length ? " " + this._t("Ausgelassen: {0}.", excluded.join("; ")) : "")
+        + (skipped.length ? " " + this._t("Übersprungen (nicht vorhanden oder nicht verfügbar): {0}.", skipped.join("; ")) : "") };
+      this._cardSel = new Set(); this._cardPrev = {}; this._cardExcl = {};
       w.ok(null);
     } catch (e) {
       w.fail(e.message || e);
       this._cardRes = { err: true, text: this._t("Fehler: {0}", e.message || e) };
     }
+    this._cardBusy = false;
     this._render();
+  }
+
+  // ab 3.1.5b3 (Stufe 4): nach einer Änderung von Hand anbieten, sie auf Displays mit bisher gleichem Wert zu übernehmen
+  _copyVal(d, id) {
+    const [g, k] = id.split(".");
+    if (g === "settings") return this._val(d, k);
+    if (g === "saver") return d.saver?.[k];
+    if (g === "badges") return d.badges?.[k];
+    if (g === "voice") return d.voice?.[k];
+    if (g === "gestures") return k === "list" ? d.gestures : d.keys;
+    return undefined;
+  }
+
+  _copyIds(msg, d) {
+    const ok = new Set(this._data?.copy_ids || []);
+    let ids = [];
+    if (msg.type === "hapanel/config/setting" && "value" in msg) ids = [`settings.${msg.key}`];
+    else if (msg.type === "hapanel/config/saver") ids = Object.keys(msg.changes || {}).map((k) => `saver.${k}`);
+    else if (msg.type === "hapanel/config/badges") ids = Object.keys(msg.changes || {}).map((k) => `badges.${k}`);
+    else if (msg.type === "hapanel/config/voice") ids = Object.keys(msg.changes || {}).map((k) => `voice.${k}`);
+    else if (msg.type === "hapanel/config/gestures") ids = ["gestures.list"];
+    else if (msg.type === "hapanel/config/keys") ids = ["gestures.keys"];
+    else if (msg.entity_id && d) { const k = Object.entries(d.entities || {}).find(([, e]) => e === msg.entity_id)?.[0]; if (k) ids = [`settings.${k}`]; }
+    return ids.filter((id) => ok.has(id));
+  }
+
+  async _offerAfter(old, ids, before = null) {
+    if (!old || !ids.length || this._uiOpt().offer === false) return;
+    const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+    const cands = this._others(old).filter((o) => ids.every((id) => same(this._copyVal(o, id), before ? before[id] : this._copyVal(old, id))));
+    if (!cands.length) return;
+    let pv;
+    try { pv = (await this._hass.callWS({ type: "hapanel/config/card", device_id: old.id, action: "preview", only: ids, targets: cands.map((c) => c.id) })).preview; }
+    catch (e) { return; }
+    const ok = cands.filter((c) => !(pv[c.id] || []).some((f) => ids.includes(f.id) && (f.level !== "hint" || f.exclude)));
+    if (!ok.length) return;
+    this._offer = { src: old.id, ids, targets: ok.map((c) => c.id) };
+    this._offerRes = null;
+    this._render();
+  }
+
+  _offerBar(d) {
+    const nameOf = (id) => { const x = this._data.displays.find((y) => y.id === id); return x ? this._dname(x) : id; };
+    if (this._offerRes && this._offerRes.src === d.id && Date.now() < this._offerRes.until) {
+      return this._el("div", { class: "savebar" }, this._el("span", { class: "msg" }, this._offerRes.text),
+        this._undoLeft(this._offerRes.undo) ? this._el("button", { class: "t", onclick: () => this._undo(d, this._offerRes.undo) }, this._t("Rückgängig")) : null,
+        this._el("button", { class: "t", onclick: () => { this._offerRes = null; this._render(); } }, this._t("Schließen")));
+    }
+    const o = this._offer;
+    if (!o || o.src !== d.id) return null;
+    return this._el("div", { class: "savebar" },
+      this._el("span", { class: "msg" }, this._t("Auch auf {0} übernehmen?", o.targets.map(nameOf).join(", "))),
+      this._el("button", { class: "t", onclick: () => { this._offer = null; this._render(); } }, this._t("Nein")),
+      this._el("button", { class: "b", onclick: async () => {
+        this._offer = null;
+        const w = this._wait(this._t("Wird übernommen …"));
+        try {
+          await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, action: "copy", only: o.ids, targets: o.targets, exclude: {} });
+          this._data = await this._hass.callWS({ type: "hapanel/config/list" });
+          this._offerRes = { src: d.id, text: this._t("Übernommen auf {0}.", o.targets.map(nameOf).join(", ")), undo: { targets: o.targets, until: Date.now() + 600000 }, until: Date.now() + 600000 };
+          w.ok(null);
+        } catch (e) { w.fail(e.message || e); }
+        this._render();
+      } }, this._t("Übernehmen")));
   }
 
   _others(d) { return (this._data?.displays || []).filter((x) => x.id !== d.id); }
@@ -4074,8 +4224,12 @@ class HaPanelPanel extends HTMLElement {
 
   async _call(msg) {
     const w = msg.type === "hapanel/config/on_device" ? null : this._wait(this._waitLabel(msg));
+    // ab 3.1.5b3: Stand vor der Änderung, für das Angebot „Auch auf … übernehmen?“
+    const old = this._data?.displays.find((x) => x.id === msg.device_id);
+    const ids = old ? this._copyIds(msg, old) : [];
     try {
       const res = await this._hass.callWS(msg);
+      if (ids.length) this._offerAfter(old, ids);
       w?.ok(msg.key === "reboot" || msg.key === "restart_app" ? this._t("Befehl angenommen") : null);
       const i = this._data.displays.findIndex((x) => x.id === res.id);
       if (i >= 0) this._data.displays[i] = res;

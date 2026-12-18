@@ -1,12 +1,20 @@
 """Kartenmenü der Seitenleiste (ab 0.61.0): Karte auf Standard zurücksetzen bzw. auf andere Displays übernehmen.
 
-Je Karte sind die Einstellungen festgelegt: Seitenleisten-Einstellungen (layout.PANEL_ONLY, Standard wie in der App),
+Je Karte sind die Einstellungen festgelegt: Seitenleisten-Einstellungen (layout, Standard wie in der App),
 Bildschirmschoner (saver.DEFAULTS), Live-Badges (notifications.BADGE_DEFAULTS) und Sprachassistent
 (assist_satellite.DEFAULTS). Pro Display und Einstellung gilt: nicht vorhanden oder nicht verfügbar → übersprungen.
+
+ab 3.1.5b3: Vor dem Übertragen wird je Ziel geprüft (check), was dort nicht wirkt oder etwas bricht:
+- block: würde das Ziel kaputt machen (nichts weckt mehr, Ansicht eines anderen Dashboards) → nie übertragen
+- skip: Einstellung fehlt am Ziel oder ihr Sensor ist abgewählt → übersprungen
+- hint: wirkt am Ziel anders oder ist raum-/modellbezogen → Vorschau zeigt sie, exclude sagt, ob sie standardmäßig fehlt
+Ids der Einstellungen in Prüfung und Ausschluss: "<gruppe>.<schlüssel>" (z. B. "saver.view", "settings.zoom").
+Vor dem Schreiben wird der alte Stand je Ziel gesichert; „Rückgängig“ stellt ihn UNDO_SECONDS lang wieder her.
 """
 
 from __future__ import annotations
 
+import time
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -15,63 +23,240 @@ from homeassistant.core import HomeAssistant
 SETTING_DEFAULTS: dict[str, Any] = {
     "auto_off": False, "screen_saver_delay": 15, "wake_on_touch": True, "proximity_action": "saver",
     "notification_action": "on", "auto_brightness": False, "lux_dark": 1, "lux_bright": 15,
+    # ab 3.1.5b3: Dashboard und Aussehen
+    "home_on_wake": False, "home_view": "", "prebuild_pages": "auto", "theme": "system", "theme_mode": "auto",
+    "header": True, "zoom": "system", "animations": True, "touch_sound": False,
 }
+
+BADGE_KEYS = ("enabled", "row", "views", "pos", "mode", "saver", "saver_tap", "badge_tap", "saver_mode",
+              "music_tap", "music_path", "music_card", "weather_tap", "weather_path", "weather_card")
 
 CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "timing": {"settings": ("auto_off", "screen_saver_delay")},
     "wake": {"settings": ("wake_on_touch", "proximity_action", "notification_action")},
     "light": {"settings": ("auto_brightness", "lux_dark", "lux_bright")},
-    "saver": {"saver": ("after", "content", "clock", "seconds", "date", "weather", "station_temperature", "station_humidity", "station_rain", "view", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion", "clock_backdrop", "clock_date")},
+    "saver": {"saver": ("after", "content", "clock", "seconds", "date", "weather", "station_temperature", "station_humidity", "station_rain", "view", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion", "clock_backdrop", "clock_date",
+                        "gestures", "gesture_actions")},
     "photos": {"saver": ("photo_source", "photos", "photo_entities", "entity_layout", "entity_refresh", "photo_fit", "motif_topics", "photo_interval",
                          "change_timer", "change_phase", "change_weather", "photo_transition", "transition_ms", "weather_fx", "weather_source", "backdrop", "backdrop_opacity", "photo_motifs", "forecast_photo")},
-    "infos": {"saver": ("entities", "media", "media_cover", "entity_content", "media_content")},
+    "infos": {"saver": ("entities", "media", "media_cover", "entity_content", "media_content", "entity_multiline", "entity_names")},
     "layout": {"saver": ("positions", "sizes")},
     "gestures": {"gestures": ("list", "keys")},
-    "badges": {"badges": ("enabled", "row", "views", "pos")},
+    "badges": {"badges": BADGE_KEYS},
     "voice": {"voice": ("enabled", "wake_word", "sensitivity", "sound", "tone", "tone_volume", "visual", "color",
                         "wake_word_2", "sensitivity_2", "tone_2", "tone_volume_2", "color_2")},
+    # ab 3.1.5b3: Bereich Dashboard und Aussehen
+    "dash": {"settings": ("dashboard", "home_on_wake", "home_view", "prebuild_pages")},
+    "look": {"settings": ("theme", "theme_mode", "card_style", "header", "zoom", "animations", "touch_sound")},
 }
 
+# Bewusst nie übertragen (Gerät, Raum, Sicherheit, Hauptschalter, Befehle). tests/test_cards.py prüft, dass jede
+# Einstellung entweder in CARDS oder hier steht – neue Einstellungen müssen sich für eine Seite entscheiden.
+NEVER: dict[str, tuple[str, ...]] = {
+    "settings": ("adb", "restart_app", "reboot", "reset_ignored", "problems", "bt_proxy", "update_channel", "screen", "saver",
+                 "android_settings", "temp_offset", "settings_access", "settings_pin", "app_update", "auto_mode_source"),
+    "saver": ("enabled",),
+}
 
-def _values(hass: HomeAssistant, hub: Any, dev_id: str, card: str) -> dict[str, dict[str, Any]]:
-    """Aktuelle Werte der Karte eines Displays, gruppiert wie CARDS."""
-    from . import assist_satellite, layout, saver  # noqa: PLC0415
-    from .notifications import badge_config, get_notifier  # noqa: PLC0415
+# Raumbezogen (Entitäten des Raums, Lichtverhältnisse): standardmäßig ausgelassen, in der Vorschau wählbar
+ROOM = {"saver.photo_entities", "saver.entities", "saver.media", "saver.entity_names", "settings.lux_dark", "settings.lux_bright"}
+UNDO_SECONDS = 600
+_UNDO: dict[str, tuple[float, dict[str, dict[str, Any]]]] = {}
 
-    dev = hub.devices[dev_id]
-    spec = CARDS[card]
-    out: dict[str, dict[str, Any]] = {}
-    if "settings" in spec:
-        desc = layout.describe(hass, hub, dev_id)
-        out["settings"] = {k: desc[k]["value"] for k in spec["settings"] if k in desc and desc[k].get("available") and desc[k].get("value") is not None}
-    if "saver" in spec:
-        cfg = saver.config(dev)
-        out["saver"] = {k: cfg[k] for k in spec["saver"]}
-    if "badges" in spec:
-        try:
-            cfg = get_notifier(hass).badge_settings(dev_id)
-        except (KeyError, LookupError):
-            cfg = badge_config(None)
-        out["badges"] = {k: cfg[k] for k in spec["badges"]}
-    if "voice" in spec:
-        cfg = assist_satellite.config(dev)
-        out["voice"] = {k: cfg[k] for k in spec["voice"]}
-    if "gestures" in spec:
-        from . import gestures  # noqa: PLC0415
 
-        out["gestures"] = {"list": gestures.config(dev), "keys": gestures.keys_config(dev)}
+def cards_of(keys: list[str]) -> list[str]:
+    """Karten, die diese Ids ("gruppe.schlüssel") enthalten."""
+    out = []
+    for card, spec in CARDS.items():
+        if any(f"{g}.{k}" in keys for g, ks in spec.items() for k in ks) and card not in out:
+            out.append(card)
     return out
 
 
-def _defaults(card: str) -> dict[str, dict[str, Any]]:
-    from . import assist_satellite, saver  # noqa: PLC0415
-    from .notifications import BADGE_DEFAULTS  # noqa: PLC0415
+def _settings(hass: HomeAssistant, hub: Any, dev_id: str, keys: tuple[str, ...] | list[str]) -> dict[str, dict[str, Any]]:
+    """{Schlüssel: {available, value}} – wie layout.describe, auch für Einstellungen mit eigener Entität (theme, header, zoom)."""
+    from . import layout  # noqa: PLC0415
+    from .entity import provided  # noqa: PLC0415
 
-    from . import gestures  # noqa: PLC0415
+    desc = layout.describe(hass, hub, dev_id)
+    out: dict[str, dict[str, Any]] = {}
+    for key in keys:
+        if key in desc:
+            out[key] = desc[key]
+            continue
+        try:
+            domain, ent = layout._entity(hass, hub, dev_id, key)  # noqa: SLF001
+        except Exception:  # noqa: BLE001 - eine Einstellung darf den Rest nicht verhindern
+            continue
+        if ent is None or not provided(hub, dev_id, getattr(ent, "_function", None)):
+            continue
+        try:
+            value = bool(ent.is_on) if domain in ("switch", "light") else ent.current_option if domain == "select" else ent.native_value
+            out[key] = {"available": bool(ent.available), "value": value}
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+def _values(hass: HomeAssistant, hub: Any, dev_id: str, cards: list[str]) -> dict[str, dict[str, Any]]:
+    """Aktuelle Werte der Karten eines Displays, gruppiert wie CARDS."""
+    from . import assist_satellite, saver  # noqa: PLC0415
+    from .notifications import badge_config, get_notifier  # noqa: PLC0415
+
+    dev = hub.devices[dev_id]
+    out: dict[str, dict[str, Any]] = {}
+    for card in cards:
+        spec = CARDS[card]
+        if "settings" in spec:
+            desc = _settings(hass, hub, dev_id, spec["settings"])
+            out.setdefault("settings", {}).update(
+                {k: desc[k]["value"] for k in spec["settings"] if k in desc and desc[k].get("available") and desc[k].get("value") is not None})
+        if "saver" in spec:
+            cfg = saver.config(dev)
+            out.setdefault("saver", {}).update({k: cfg[k] for k in spec["saver"]})
+        if "badges" in spec:
+            try:
+                cfg = get_notifier(hass).badge_settings(dev_id)
+            except (KeyError, LookupError):
+                cfg = badge_config(None)
+            out.setdefault("badges", {}).update({k: cfg[k] for k in spec["badges"] if k in cfg})
+        if "voice" in spec:
+            cfg = assist_satellite.config(dev)
+            out.setdefault("voice", {}).update({k: cfg[k] for k in spec["voice"]})
+        if "gestures" in spec:
+            from . import gestures  # noqa: PLC0415
+
+            out.setdefault("gestures", {}).update({"list": gestures.config(dev), "keys": gestures.keys_config(dev)})
+    return out
+
+
+def _defaults(cards: list[str]) -> dict[str, dict[str, Any]]:
+    from . import assist_satellite, gestures, saver  # noqa: PLC0415
+    from .notifications import BADGE_DEFAULTS  # noqa: PLC0415
 
     src = {"settings": SETTING_DEFAULTS, "saver": saver.DEFAULTS, "badges": BADGE_DEFAULTS, "voice": assist_satellite.DEFAULTS,
            "gestures": {"list": gestures.normalize(gestures.DEFAULTS), "keys": gestures.normalize_keys(gestures.KEY_DEFAULTS)}}
-    return {group: {k: src[group][k] for k in keys} for group, keys in CARDS[card].items()}
+    out: dict[str, dict[str, Any]] = {}
+    for card in cards:
+        for group, keys in CARDS[card].items():
+            # Dashboard (Auswahl aus HA) hat keinen festen Standard: beim Zurücksetzen bleibt es
+            out.setdefault(group, {}).update({k: src[group][k] for k in keys if k in src[group]})
+    return out
+
+
+def _filter(values: dict[str, dict[str, Any]], drop: set[str]) -> dict[str, dict[str, Any]]:
+    return {g: {k: v for k, v in kv.items() if f"{g}.{k}" not in drop} for g, kv in values.items()}
+
+
+def _ids(values: dict[str, dict[str, Any]]) -> list[str]:
+    return [f"{g}.{k}" for g, kv in values.items() for k in kv]
+
+
+def check(hass: HomeAssistant, hub: Any, src_id: str, target: str, values: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Was das Übertragen von values auf target bewirkt: [{id, level: block|skip|hint, reason, exclude, detail?}]."""
+    from . import gestures, saver  # noqa: PLC0415
+
+    tdev = hub.devices.get(target) or {}
+    sdev = hub.devices.get(src_id) or {}
+    off = set(tdev.get("off") or [])
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+
+    def add(id_: str, level: str, reason: str, exclude: bool, **extra: Any) -> None:
+        if id_ in seen:
+            return
+        seen.add(id_)
+        out.append({"id": id_, "level": level, "reason": reason, "exclude": exclude, **extra})
+
+    sv = values.get("settings", {})
+    wake_keys = ("wake_on_touch", "proximity_action", "notification_action")
+    tset = _settings(hass, hub, target, list({*sv, *wake_keys, "dashboard"}))
+    # 1. fehlt am Ziel oder Sensor abgewählt
+    for key in sv:
+        if key not in tset or not tset[key].get("available"):
+            add(f"settings.{key}", "skip", "missing", True)
+    for key, feat in (("proximity_action", "proximity"), ("auto_brightness", "lux"), ("lux_dark", "lux"), ("lux_bright", "lux")):
+        if key in sv and feat in off:
+            add(f"settings.{key}", "skip", "feature_off", True)
+    copied = {k: v for k, v in sv.items() if f"settings.{k}" not in seen}
+
+    # 2. nichts weckt mehr (Regel „Aufwecken“): nur, wenn die Übertragung es verursacht
+    def wakes(src: dict[str, Any]) -> bool:
+        if "wake_on_touch" not in tset:
+            return True
+        def val(k: str) -> Any:
+            return src[k] if k in src else (tset.get(k) or {}).get("value")
+        if val("wake_on_touch") is not False:
+            return True
+        prox = "proximity_action" in tset and "proximity" not in off and val("proximity_action") not in (None, "none")
+        notif = "notification_action" in tset and val("notification_action") not in (None, "none")
+        return bool(prox or notif)
+
+    if wakes({}) and not wakes(copied):
+        for key in wake_keys:
+            if key in copied and copied[key] in (False, "none"):
+                add(f"settings.{key}", "block", "no_wake", True)
+        copied = {k: v for k, v in copied.items() if f"settings.{k}" not in seen}
+
+    tsaver = saver.config(tdev)
+    vs = values.get("saver", {})
+    prox_eff = copied.get("proximity_action", (tset.get("proximity_action") or {}).get("value"))
+    prox_on = prox_eff == "on" and "proximity" not in off and "proximity_action" in tset
+    # 3. Gesten im Schoner vs. Annäherung weckt ins Dashboard
+    if tsaver["enabled"] and prox_on:
+        if vs.get("gestures"):
+            add("saver.gestures", "hint", "gestures_proximity", True)
+        elif "proximity_action" in copied and tsaver.get("gestures") and "gestures" not in vs:
+            add("settings.proximity_action", "hint", "gestures_proximity_target", False)
+    # 4. Schoner am Ziel aus
+    if not tsaver["enabled"]:
+        for key in ("proximity_action", "notification_action"):
+            if copied.get(key) == "saver":
+                add(f"settings.{key}", "hint", "saver_off", False)
+        if values.get("badges", {}).get("saver"):
+            add("badges.saver", "hint", "saver_off", False)
+        if vs:
+            add("saver.*", "hint", "saver_off_ready", False)
+    elif vs and (tdev.get("presence") or {}).get("enabled") and (tdev.get("presence") or {}).get("present") == "on":
+        add("saver.*", "hint", "saver_presence", False)
+    # 5. Tasten, die das Ziel nicht hat
+    keys = values.get("gestures", {}).get("keys")
+    if keys:
+        have = set(gestures.sources(tdev))
+        missing = sorted({k["source"] for k in keys if k.get("source") not in have})
+        if missing:
+            add("gestures.keys", "hint", "keys_missing", False, detail=missing)
+    # 6. Ansichten/Seiten eines anderen Dashboards
+    src_dash = (_settings(hass, hub, src_id, ["dashboard"]).get("dashboard") or {}).get("value")
+    tgt_dash = copied.get("dashboard", (tset.get("dashboard") or {}).get("value"))
+    if src_dash != tgt_dash:
+        paths = [("saver.view", vs.get("view")), ("badges.views", values.get("badges", {}).get("views")),
+                 ("settings.home_view", sv.get("home_view")), ("badges.music_path", values.get("badges", {}).get("music_path")),
+                 ("badges.weather_path", values.get("badges", {}).get("weather_path"))]
+        for id_, val in paths:
+            if val:
+                add(id_, "block", "other_dashboard", True)
+    # 7. Zoom nur zwischen gleichen Modellen
+    if "zoom" in copied and sdev.get("model") != tdev.get("model"):
+        add("settings.zoom", "hint", "model", True)
+    # 8. raumbezogen: nur nennen, wenn der Wert am Ziel ein anderer wäre
+    tvals: dict[str, dict[str, Any]] | None = None
+    for id_ in ROOM:
+        g, k = id_.split(".")
+        if k not in values.get(g, {}) or id_ in seen:
+            continue
+        if tvals is None:
+            tvals = {"saver": tsaver, "settings": {kk: (vv or {}).get("value") for kk, vv in tset.items()}}
+        if values[g][k] != tvals.get(g, {}).get(k) and values[g][k] not in ("", [], {}, None):
+            add(id_, "hint", "room", True)
+    return out
+
+
+def preview(hass: HomeAssistant, hub: Any, dev_id: str, cards: list[str], targets: list[str], only: list[str] | None = None) -> dict[str, list[dict[str, Any]]]:
+    values = _values(hass, hub, dev_id, cards)
+    if only:
+        values = _filter(values, set(_ids(values)) - set(only))
+    return {t: check(hass, hub, dev_id, t, values) for t in targets if t != dev_id and t in hub.devices}
 
 
 async def _apply(hass: HomeAssistant, hub: Any, dev_id: str, values: dict[str, dict[str, Any]]) -> list[str]:
@@ -81,7 +266,7 @@ async def _apply(hass: HomeAssistant, hub: Any, dev_id: str, values: dict[str, d
 
     failed: list[str] = []
     if values.get("settings"):
-        desc = layout.describe(hass, hub, dev_id)
+        desc = _settings(hass, hub, dev_id, list(values["settings"]))
         for key, value in values["settings"].items():
             if key not in desc or not desc[key].get("available"):
                 failed.append(key)
@@ -106,16 +291,60 @@ async def _apply(hass: HomeAssistant, hub: Any, dev_id: str, values: dict[str, d
     return failed
 
 
-async def async_reset(hass: HomeAssistant, hub: Any, dev_id: str, card: str) -> list[str]:
-    return await _apply(hass, hub, dev_id, _defaults(card))
+async def async_reset(hass: HomeAssistant, hub: Any, dev_id: str, card: str | list[str]) -> list[str]:
+    cards = [card] if isinstance(card, str) else list(card)
+    _UNDO[dev_id] = (time.monotonic(), _values(hass, hub, dev_id, cards))
+    return await _apply(hass, hub, dev_id, _defaults(cards))
 
 
-async def async_copy(hass: HomeAssistant, hub: Any, dev_id: str, card: str, targets: list[str]) -> dict[str, list[str]]:
-    """Werte der Karte auf andere Displays übernehmen; je Ziel die übersprungenen Einstellungen."""
-    values = _values(hass, hub, dev_id, card)
-    out: dict[str, list[str]] = {}
+async def async_copy(hass: HomeAssistant, hub: Any, dev_id: str, card: str | list[str], targets: list[str],
+                     exclude: dict[str, list[str]] | None = None, only: list[str] | None = None) -> dict[str, dict[str, Any]]:
+    """Werte der Karten auf andere Displays übernehmen.
+
+    exclude: je Ziel die Ids, die der Nutzer auslässt (fehlt ein Ziel: Standard der Prüfung). only: nur diese Ids.
+    Liefert je Ziel {skipped: [schlüssel], excluded: [{id, reason}], written: n}.
+    """
+    cards = [card] if isinstance(card, str) else list(card)
+    values = _values(hass, hub, dev_id, cards)
+    if only:
+        values = _filter(values, set(_ids(values)) - set(only))
+    out: dict[str, dict[str, Any]] = {}
     for target in targets:
         if target == dev_id or target not in hub.devices:
             continue
-        out[target] = await _apply(hass, hub, target, values)
+        findings = check(hass, hub, dev_id, target, values)
+        user = None if exclude is None else exclude.get(target)
+        drop: set[str] = set()
+        excluded: list[dict[str, Any]] = []
+        for f in findings:
+            gone = f["level"] in ("block", "skip") or (f["exclude"] if user is None else f["id"] in user)
+            if gone and f["level"] != "skip" and not f["id"].endswith(".*"):
+                excluded.append({"id": f["id"], "reason": f["reason"]})
+            if gone and not f["id"].endswith(".*"):
+                drop.add(f["id"])
+        if user:
+            drop |= {i for i in user if not i.endswith(".*")}
+        vals = _filter(values, drop)
+        now = _values(hass, hub, target, cards)
+        before = _filter(now, set(_ids(now)) - set(_ids(vals)))
+        _UNDO[target] = (time.monotonic(), before)
+        skipped = [f["id"].split(".", 1)[1] for f in findings if f["level"] == "skip"]
+        skipped += [k for k in await _apply(hass, hub, target, vals) if k not in skipped]
+        out[target] = {"skipped": skipped, "excluded": excluded, "written": len(_ids(vals))}
     return out
+
+
+def undo_available(dev_id: str) -> bool:
+    entry = _UNDO.get(dev_id)
+    return bool(entry and time.monotonic() - entry[0] < UNDO_SECONDS)
+
+
+async def async_undo(hass: HomeAssistant, hub: Any, targets: list[str]) -> list[str]:
+    """Letzte Übertragung/Zurücksetzung je Ziel rückgängig (innerhalb UNDO_SECONDS). Liefert die zurückgestellten Ziele."""
+    done = []
+    for target in targets:
+        if target in hub.devices and undo_available(target):
+            _, before = _UNDO.pop(target)
+            await _apply(hass, hub, target, before)
+            done.append(target)
+    return done

@@ -356,6 +356,8 @@ async def ws_config_list(hass: HomeAssistant, connection: websocket_api.ActiveCo
         "helpers": [{"entity_id": h, "name": (hass.states.get(h).attributes.get("friendly_name") or h)} for h in helpers],
         # ab 0.53.5: Version der Integration (Badge in der Seitenleiste)
         "version": _VERSION,
+        # ab 3.1.5b3: übertragbare Einstellungen ("gruppe.schlüssel") für das Angebot nach einer Änderung
+        "copy_ids": sorted({f"{g}.{k}" for spec in cards.CARDS.values() for g, ks in spec.items() for k in ks}),
     })
 
 
@@ -784,25 +786,45 @@ async def ws_config_setting(hass: HomeAssistant, connection: websocket_api.Activ
 
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/card", vol.Required("device_id"): str,
-                                  vol.Required("card"): vol.In(list(cards.CARDS)), vol.Required("action"): vol.In(["reset", "copy"]),
-                                  vol.Optional("targets", default=[]): [str]})
+                                  vol.Optional("card"): vol.Any(vol.In(list(cards.CARDS)), [vol.In(list(cards.CARDS))]),
+                                  vol.Required("action"): vol.In(["reset", "copy", "preview", "undo"]),
+                                  vol.Optional("targets", default=[]): [str],
+                                  # ab 3.1.5b3: Ids "gruppe.schlüssel" – only: nur diese übertragen; exclude: je Ziel auslassen
+                                  vol.Optional("only"): [str], vol.Optional("exclude"): {str: [str]}})
 @websocket_api.async_response
 async def ws_config_card(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """ab 0.61.0: Kartenmenü – Karte auf Standard zurücksetzen bzw. auf andere Displays übernehmen."""
+    """ab 0.61.0: Kartenmenü – Karte auf Standard zurücksetzen bzw. auf andere Displays übernehmen.
+
+    ab 3.1.5b3: preview (Prüfung je Ziel, schreibt nichts), copy mit Ausschlüssen, undo (letzte Änderung je Ziel).
+    """
     hub = get_hub(hass)
     await hub.async_load()
     if msg["device_id"] not in hub.devices:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
+    card = msg.get("card") or cards.cards_of(msg.get("only") or [])
+    if not card and msg["action"] != "undo":
+        connection.send_error(msg["id"], "invalid_format", "card or only required")
+        return
     try:
+        if msg["action"] == "preview":
+            connection.send_result(msg["id"], {"preview": cards.preview(hass, hub, msg["device_id"], [card] if isinstance(card, str) else card,
+                                                                        msg["targets"], msg.get("only"))})
+            return
+        result: dict[str, Any] = {}
         if msg["action"] == "reset":
-            skipped = {msg["device_id"]: await cards.async_reset(hass, hub, msg["device_id"], msg["card"])}
+            skipped = {msg["device_id"]: await cards.async_reset(hass, hub, msg["device_id"], card)}
+        elif msg["action"] == "undo":
+            result["undone"] = await cards.async_undo(hass, hub, msg["targets"] or [msg["device_id"]])
+            skipped = {}
         else:
-            skipped = await cards.async_copy(hass, hub, msg["device_id"], msg["card"], msg["targets"])
+            res = await cards.async_copy(hass, hub, msg["device_id"], card, msg["targets"], msg.get("exclude"), msg.get("only"))
+            skipped = {t: r["skipped"] for t, r in res.items()}
+            result["excluded"] = {t: r["excluded"] for t, r in res.items() if r["excluded"]}
     except (DeviceError, TypeError, ValueError) as err:
         connection.send_error(msg["id"], "failed", str(err) or type(err).__name__)
         return
-    connection.send_result(msg["id"], {**_display(hass, hub, msg["device_id"]), "skipped": {k: v for k, v in skipped.items() if v}})
+    connection.send_result(msg["id"], {**_display(hass, hub, msg["device_id"]), **result, "skipped": {k: v for k, v in skipped.items() if v}})
 
 
 @websocket_api.require_admin

@@ -1,0 +1,97 @@
+"""Kartenmenü: Übertragen auf andere Displays (ab 3.1.5b3: Prüfung je Ziel, Kopier- und Nie-Liste)."""
+
+import pytest
+
+pytest.importorskip("homeassistant")
+
+from custom_components.hapanel import assist_satellite, cards, config_entities, layout, saver  # noqa: E402
+from custom_components.hapanel.notifications import BADGE_DEFAULTS  # noqa: E402
+
+
+def _covered(group: str) -> set[str]:
+    keys = {k for spec in cards.CARDS.values() for k in spec.get(group, ())}
+    return keys | set(cards.NEVER.get(group, ()))
+
+
+def test_every_setting_has_a_side() -> None:
+    """Jede Einstellung steht in einer Kopierliste oder bewusst in NEVER – neue dürfen nicht stillschweigend fehlen."""
+    settings = (set(layout.PANEL_ONLY) | set(layout.EXTRA) | set(layout.BOTH)) - set(config_entities.KEYS) - {"auto_mode_source"}
+    assert settings - _covered("settings") == set()
+    assert set(saver.DEFAULTS) - _covered("saver") == set()
+    assert set(BADGE_DEFAULTS) - _covered("badges") == set()
+    assert set(assist_satellite.DEFAULTS) - _covered("voice") == set()
+    # nichts gleichzeitig in Kopier- und Nie-Liste
+    for group, never in cards.NEVER.items():
+        copied = {k for spec in cards.CARDS.values() for k in spec.get(group, ())}
+        assert copied & set(never) == set()
+
+
+class _Hub:
+    def __init__(self, devices):
+        self.devices = devices
+
+
+def _fake_settings(table):
+    def fn(hass, hub, dev_id, keys):
+        return {k: {"available": True, "value": v} for k, v in table[dev_id].items() if k in keys}
+    return fn
+
+
+def _ids(findings, level=None):
+    return {f["id"] for f in findings if level is None or f["level"] == level}
+
+
+def test_no_wake_is_blocked(monkeypatch) -> None:
+    """Berührung aus + Annäherung an → Ziel ohne Näherungssensor: nichts würde mehr wecken."""
+    table = {"a": {"wake_on_touch": False, "proximity_action": "on", "notification_action": "none", "dashboard": "d"},
+             "b": {"wake_on_touch": True, "notification_action": "none", "dashboard": "d"}}
+    monkeypatch.setattr(cards, "_settings", _fake_settings(table))
+    hub = _Hub({"a": {}, "b": {}})
+    values = {"settings": {"wake_on_touch": False, "proximity_action": "on", "notification_action": "none"}}
+    f = cards.check(None, hub, "a", "b", values)
+    assert "settings.proximity_action" in _ids(f, "skip")
+    assert "settings.wake_on_touch" in _ids(f, "block")
+    # Ziel mit Sensor: kein Bruch
+    table["b"]["proximity_action"] = "none"
+    assert "settings.wake_on_touch" not in _ids(cards.check(None, hub, "a", "b", values), "block")
+    # Sensor abgewählt zählt wie fehlend
+    hub.devices["b"] = {"off": ["proximity"]}
+    f = cards.check(None, hub, "a", "b", values)
+    assert "settings.proximity_action" in _ids(f, "skip") and "settings.wake_on_touch" in _ids(f, "block")
+
+
+def test_other_dashboard_and_room(monkeypatch) -> None:
+    table = {"a": {"dashboard": "wz"}, "b": {"dashboard": "bad"}}
+    monkeypatch.setattr(cards, "_settings", _fake_settings(table))
+    hub = _Hub({"a": {"model": "XL"}, "b": {"model": "X2", "saver": {"enabled": True}}})
+    values = {"saver": {"view": "lights", "media": ["media_player.wz"], "clock": "analog"}, "badges": {"views": ["home"]}}
+    f = cards.check(None, hub, "a", "b", values)
+    assert {"saver.view", "badges.views"} <= _ids(f, "block")
+    assert "saver.media" in _ids(f, "hint") and "saver.clock" not in _ids(f)
+    # gleiches Dashboard: Ansichten passen
+    table["b"]["dashboard"] = "wz"
+    assert "saver.view" not in _ids(cards.check(None, hub, "a", "b", values))
+
+
+def test_saver_gestures_vs_proximity(monkeypatch) -> None:
+    table = {"a": {"dashboard": "d", "proximity_action": "on"}, "b": {"dashboard": "d", "proximity_action": "on"}}
+    monkeypatch.setattr(cards, "_settings", _fake_settings(table))
+    hub = _Hub({"a": {}, "b": {"saver": {"enabled": True}}})
+    f = cards.check(None, hub, "a", "b", {"saver": {"gestures": True}})
+    assert any(x["id"] == "saver.gestures" and x["exclude"] for x in f)
+
+
+def test_saver_off_hint_and_keys(monkeypatch) -> None:
+    table = {"a": {"dashboard": "d"}, "b": {"dashboard": "d", "proximity_action": "none"}}
+    monkeypatch.setattr(cards, "_settings", _fake_settings(table))
+    hub = _Hub({"a": {}, "b": {"hardware": {"buttons": ["power"]}}})
+    values = {"settings": {"proximity_action": "saver"}, "gestures": {"keys": [{"source": "input_1"}, {"source": "power"}]}}
+    f = cards.check(None, hub, "a", "b", values)
+    assert "settings.proximity_action" in _ids(f, "hint")
+    keys = next(x for x in f if x["id"] == "gestures.keys")
+    assert keys["detail"] == ["input_1"] and not keys["exclude"]
+
+
+def test_cards_of() -> None:
+    assert cards.cards_of(["saver.view"]) == ["saver"]
+    assert cards.cards_of(["settings.theme", "badges.pos"]) == ["badges", "look"]
