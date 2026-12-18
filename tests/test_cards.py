@@ -107,8 +107,37 @@ def test_every_copy_id_has_a_section() -> None:
     for fn in ("_idLabel(id) {", "_copyIds(msg, d) {"):
         i = js.index(fn)
         js = js[:i] + js[js.index("\n  }\n", i):]
-    sections = set(re.findall(r'"((?:settings|saver|badges|voice|gestures|presence|battery|auto_mode)\.[a-z_0-9]+)"', js))
+    sections = set(re.findall(r'"((?:settings|saver|badges|voice|gestures|presence|battery|auto_mode|thermostat)\.[a-z_0-9]+)"', js))
     missing = set(cards.universe()) - sections
     assert missing == set(), f"ohne Abschnitt: {sorted(missing)}"
     unknown = {i for i in sections if not i.endswith(".*")} - set(cards.universe())
     assert unknown == set(), f"nicht übertragbar: {sorted(unknown)}"
+
+
+def test_thermostat_copy(monkeypatch) -> None:
+    """ab 3.1.5b6: Thermostat über das Kopierfenster – Zeitplan/Temperaturen ja, Relais/Sensor nie; Ziel aus → Hinweis."""
+    import asyncio
+
+    sched = {"mon": [["06:00", "08:00", "comfort"]]}
+    src = {"thermostat": {"enabled": True, "relay": 1, "sensor": "sensor.a", "schedule": sched, "presets": {"comfort": 23.0}, "hysteresis": 0.5}}
+    tgt = {"thermostat": {"enabled": False, "relay": 0, "sensor": "sensor.b"}}
+
+    class Hub(_Hub):
+        async def async_set_thermostat_config(self, dev_id, changes):
+            self.got = (dev_id, changes)
+
+    hub = Hub({"a": src, "b": tgt})
+    vals = cards._values(None, hub, "a", [], ["thermostat.schedule", "thermostat.presets", "thermostat.hysteresis"])
+    th = vals["thermostat"]
+    assert th["schedule"]["schedule"]["mon"] == sched["mon"] and th["presets"]["comfort"] == 23.0 and th["hysteresis"] == 0.5
+    assert {"relay", "sensor", "enabled", "temp_offset"}.isdisjoint(th)
+    assert not {"thermostat.relay", "thermostat.sensor", "thermostat.enabled"} & set(cards.universe())
+    monkeypatch.setattr(cards, "_settings", lambda *a: {})
+    assert "thermostat.*" in _ids(cards.check(None, hub, "a", "b", vals), "hint")
+    loop = asyncio.new_event_loop()
+    try:
+        loop.run_until_complete(cards._apply(None, hub, "b", vals))
+    finally:
+        loop.close()
+    dev, changes = hub.got
+    assert dev == "b" and changes["schedule"]["mon"] == sched["mon"] and changes["schedule_source"] == "own" and "relay" not in changes

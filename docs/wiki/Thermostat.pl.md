@@ -37,3 +37,5 @@ Harmonogram zawiera okresy dla każdego dnia tygodnia (Komfort, Eko, Noc). Poza 
 Stuknij dzień lub pasek, aby edytować. Możesz też użyć pomocnika harmonogramu HA z dodatkowymi danymi „preset: comfort|eco|sleep”.
 
 <!-- /help:schedule -->
+
+Ikona kopiowania każdej karty kopiuje harmonogram, temperatury i regulację na inne wyświetlacze (zapisany stan); przekaźnik, czujnik i korekta temperatury zostają przy urządzeniu.

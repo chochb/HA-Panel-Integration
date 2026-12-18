@@ -37,3 +37,5 @@ Il programma contiene periodi per ogni giorno della settimana (Comfort, Eco, Not
 Tocca un giorno o una barra per modificarli. In alternativa, usa un aiutante di programma di HA con dati aggiuntivi “preset: comfort, eco o sleep”.
 
 <!-- /help:schedule -->
+
+L’icona di copia di ogni card copia programma, temperature e regolazione su altri display (stato salvato); relè, sensore e correzione della temperatura restano sul dispositivo.

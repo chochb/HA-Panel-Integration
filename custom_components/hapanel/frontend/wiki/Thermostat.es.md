@@ -37,3 +37,5 @@ El horario contiene periodos para cada día de la semana (Confort, Eco, Noche). 
 Toca un día o una barra para editar. Como alternativa, usa un ayudante de horario de HA con los datos adicionales “preset: comfort, eco o sleep”.
 
 <!-- /help:schedule -->
+
+El icono de copiar de cada tarjeta copia el horario, las temperaturas y la regulación a otras pantallas (estado guardado); relé, sensor y corrección de temperatura se quedan en el dispositivo.

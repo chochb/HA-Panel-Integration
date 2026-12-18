@@ -58,7 +58,9 @@ NEVER: dict[str, tuple[str, ...]] = {
     "saver": ("enabled",),
 }
 # ab 3.1.5b4: weitere Gruppen, die nur je Abschnitt (ids) übertragen werden – Schlüssel wie im jeweiligen Modul
-EXTRA_GROUPS = ("presence", "battery", "auto_mode")
+EXTRA_GROUPS = ("presence", "battery", "auto_mode", "thermostat")
+# ab 3.1.5b6: Thermostat über das Kopierfenster; Relais, Sensor, Korrektur und Ein/Aus gehören zum Gerät und bleiben
+THERMO_KEYS = ("schedule", "presets", "default", "hysteresis", "offline_front")
 
 # Raumbezogen (Entitäten des Raums, Lichtverhältnisse): standardmäßig ausgelassen, in der Vorschau wählbar
 ROOM = {"saver.photo_entities", "saver.entities", "saver.media", "saver.entity_names", "settings.lux_dark", "settings.lux_bright",
@@ -87,7 +89,7 @@ def universe() -> list[str]:
                      | {k for spec in CARDS.values() for k in spec.get("settings", ())}) - set(config_entities.KEYS),
         "saver": set(saver.DEFAULTS), "badges": set(BADGE_DEFAULTS), "voice": set(assist_satellite.DEFAULTS),
         "gestures": {"list", "keys"}, "presence": set(presence.DEFAULTS), "battery": set(battery.DEFAULTS),
-        "auto_mode": set(daynight.DEFAULT),
+        "auto_mode": set(daynight.DEFAULT), "thermostat": set(THERMO_KEYS),
     }
     return sorted(f"{g}.{k}" for g, ks in groups.items() for k in ks if k not in NEVER.get(g, ()))
 
@@ -169,6 +171,13 @@ def _values(hass: HomeAssistant, hub: Any, dev_id: str, cards: list[str], ids: l
 
             both = {"list": gestures.config(dev), "keys": gestures.keys_config(dev)}
             out.setdefault("gestures", {}).update({k: both[k] for k in spec["gestures"] if k in both})
+        if "thermostat" in spec:
+            from . import thermostat  # noqa: PLC0415
+
+            cfg = thermostat.config(dev)
+            both = {**{k: cfg[k] for k in THERMO_KEYS if k in cfg},
+                    "schedule": {"schedule_source": cfg["schedule_source"], "helper": cfg["helper"], "schedule": cfg["schedule"]}}
+            out.setdefault("thermostat", {}).update({k: both[k] for k in spec["thermostat"] if k in both})
         if "modes" in spec:
             # ab 3.1.5b5: „modes.<id>“ = alle Abweichungen dieses Modus an diesem Display
             from .modes import get_manager  # noqa: PLC0415
@@ -291,6 +300,9 @@ def check(hass: HomeAssistant, hub: Any, src_id: str, target: str, values: dict[
     vp = values.get("presence", {})
     if any(k in vp for k in ("absent", "present", "live")) and not vp.get("enabled") and not (tdev.get("presence") or {}).get("enabled"):
         add("presence.*", "hint", "presence_off", False)
+    # 6c. Thermostat am Ziel aus: Werte werden gespeichert und gelten, sobald es an ist
+    if values.get("thermostat") and not (tdev.get("thermostat") or {}).get("enabled"):
+        add("thermostat.*", "hint", "thermo_off", False)
     # 7. Zoom nur zwischen gleichen Modellen
     if "zoom" in copied and sdev.get("model") != tdev.get("model"):
         add("settings.zoom", "hint", "model", True)
@@ -362,6 +374,17 @@ async def _apply(hass: HomeAssistant, hub: Any, dev_id: str, values: dict[str, d
         await hub.async_set_battery_config(dev_id, values["battery"])
     if values.get("auto_mode"):
         await hub.async_set_auto_mode(dev_id, values["auto_mode"])
+    if values.get("thermostat"):
+        changes = {k: v for k, v in values["thermostat"].items() if k != "schedule"}
+        sched = values["thermostat"].get("schedule")
+        if isinstance(sched, dict):
+            changes.update({k: sched[k] for k in ("schedule_source", "helper") if k in sched})
+            if sched.get("schedule_source", "own") == "own" and "schedule" in sched:
+                changes["schedule"] = sched["schedule"]
+        try:
+            await hub.async_set_thermostat_config(dev_id, changes)
+        except (TypeError, ValueError):
+            failed.extend(values["thermostat"])
     if values.get("modes"):
         from .modes import get_manager  # noqa: PLC0415
 

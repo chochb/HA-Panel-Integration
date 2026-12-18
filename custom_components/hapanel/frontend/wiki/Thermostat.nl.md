@@ -37,3 +37,5 @@ Het schema bevat periodes per weekdag (Comfort, Eco, Nacht). Buiten deze periode
 Tik op een dag of balk om te bewerken. Je kunt ook een HA-schemahelper gebruiken met extra gegevens “preset: comfort|eco|sleep”.
 
 <!-- /help:schedule -->
+
+Het kopieersymbool van elke kaart kopieert schema, temperaturen en regeling naar andere displays (opgeslagen stand); relais, sensor en temperatuurcorrectie blijven bij het apparaat.

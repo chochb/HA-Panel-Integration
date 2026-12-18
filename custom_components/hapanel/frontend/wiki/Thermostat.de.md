@@ -37,3 +37,5 @@ Der Zeitplan besteht aus Blöcken je Wochentag (Komfort, Eco, Nacht). Außerhalb
 Tag oder Balken antippen zum Bearbeiten. Alternativ liest das Display einen Zeitplan-Helfer aus HA (Zusatzdaten „preset: comfort|eco|sleep“).
 
 <!-- /help:schedule -->
+
+Zeitplan, Temperaturen und Regelung überträgt das Kopiersymbol der jeweiligen Karte auf andere Displays (gespeicherter Stand); Relais, Sensor und Temperatur-Korrektur bleiben am Gerät.

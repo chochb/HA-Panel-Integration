@@ -37,3 +37,5 @@ Le programme contient des plages pour chaque jour (Confort, Éco, Nuit). En deho
 Toucher un jour ou une barre pour modifier. Il est aussi possible d’utiliser une entrée Programme HA avec les données supplémentaires « preset: comfort, eco ou sleep ».
 
 <!-- /help:schedule -->
+
+L’icône de copie de chaque carte copie le programme, les températures et la régulation vers d’autres écrans (état enregistré) ; relais, capteur et correction de température restent propres à l’appareil.

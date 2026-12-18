@@ -37,3 +37,5 @@ The schedule contains periods for each weekday (Comfort, Eco, Night). Outside th
 Tap a day or bar to edit. Alternatively, use a HA schedule helper with extra data “preset: comfort, eco or sleep”.
 
 <!-- /help:schedule -->
+
+The copy icon of each card copies schedule, temperatures and control to other displays (saved state); relay, sensor and temperature correction stay with the device.

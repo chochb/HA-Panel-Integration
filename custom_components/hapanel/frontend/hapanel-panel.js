@@ -284,7 +284,7 @@ const css = `
   .nohead > .card-content { padding-top: 12px; }
   .pagehead .card-header.phd { display: contents; font-size: inherit; color: inherit; letter-spacing: normal; }
   .pagehead .phd > .ct, .pagehead .phd { line-height: 28px; }
-  .pagehead .modepill { order: 1; } .pagehead .phd > .kmenu, .pagehead .phd > .eye, .pagehead .phd > ha-switch, .pagehead .phd > input.sw { order: 2; }
+  .pagehead .modepill { font-size: 14px; }
   .offnote { padding: 14px 16px; border: 1px dashed var(--divider-color); border-radius: var(--ha-card-border-radius, 12px); color: var(--secondary-text-color); font-size: 14px; }
   .card-content { padding: 8px 16px 16px; }
   h3 { margin: 16px 0 4px; font-size: 16px; font-weight: 500; }
@@ -997,9 +997,9 @@ class HaPanelPanel extends HTMLElement {
     const card = this._el(customElements.get("ha-card") ? "ha-card" : "div", { class: customElements.get("ha-card") ? "" : "card" });
     const ref = this._wikiRef(title);
     const rich = ref ? () => this._openWiki(ref) : null;
-    // ab 3.1.5b5: im Kopf nur noch Hilfe und Zurücksetzen (Symbol statt Menü ⋮)
-    const menu = this._labels.CARD_MENU[title] && this._dev ? this._el("button", { class: "kmenu kreset", title: this._t("Auf Standard zurücksetzen"), "aria-label": this._t("Auf Standard zurücksetzen"),
-      onclick: (ev) => { ev.stopPropagation(); this._cardMenu(title); } }, customElements.get("ha-icon") ? this._el("ha-icon", { icon: "mdi:restore" }) : "↺") : null;
+    // ab 3.1.5b6: Zurücksetzen nicht mehr je Karte, sondern einmal im Seitenkopf (Fenster mit Auswahl der Karten)
+    if (this._labels.CARD_MENU[title] && this._dev && this._resetTitles && !this._resetTitles.includes(title)) this._resetTitles.push(title);
+    const menu = null;
     // ab 2.4.2b2: Tooltip/Hilfe hängt an der ganzen Überschrift (Titel + Symbol), nicht nur am Symbol
     const ht = help || rich ? this._el("span", { class: "ct", tabindex: "0" }, title) : title;
     if (ht !== title) this._info(`card:${title}`, help || title, rich, ht);
@@ -1324,6 +1324,7 @@ class HaPanelPanel extends HTMLElement {
     const build = this._areaBuild(d, area);
     if (this._subp && this._subp.area !== area) this._subp = null;
     this._subCap = null;
+    this._resetTitles = [];
     const [left, right] = ml ? this._modeLayerArea(d, ml, area, build) : build();
     const cap = this._subp ? this._subCap : null;
     this._subCap = null;
@@ -1347,18 +1348,21 @@ class HaPanelPanel extends HTMLElement {
       else c0.classList.add("nohead");
     }
     if (cap) lc[0].classList.add("nohead");
-    // ab 3.1.5b5: Modus-Auswahl nicht mehr im Seitenkopf, sondern als eigene Zeile darüber
+    // ab 3.1.5b6: Seitenkopf = Titel, Hilfe, Modus-Auswahl | rechts Kopieren (Unterseite) und Zurücksetzen (Fenster mit Kartenauswahl)
     const mp = cap ? null : this._modePill(d);
-    w.append(...(mp ? [this._el("div", { class: "modebar" }, this._el("span", { class: "muted" }, this._t("Einstellungen für")), mp)] : []),
-      ...(ml ? [this._modeBanner(d, ml)] : []), this._el("div", { class: "col" }, ...lc));
+    const rt = ml ? [] : this._resetTitles.slice();
+    this._resetTitles = null;
+    const rbtn = rt.length ? this._el("button", { class: "kmenu kreset", type: "button", title: this._t("Auf Standard zurücksetzen"), "aria-label": this._t("Auf Standard zurücksetzen"),
+      onclick: (ev) => { ev.stopPropagation(); this._resetOpen(rt); } }, customElements.get("ha-icon") ? this._el("ha-icon", { icon: "mdi:restore" }) : "↺") : null;
+    if (phead) phead.querySelectorAll(":scope > span[style]").forEach((x) => x.remove());
+    w.append(...(ml ? [this._modeBanner(d, ml)] : []), this._el("div", { class: "col" }, ...lc));
     const main = this._el("div", { class: "main one" }, this._el("div", { class: `pagehead${cap ? " deep" : ""}` },
       this._el("button", { class: "back", type: "button", title: this._t("Zurück"), "aria-label": this._t("Zurück"),
         onclick: () => { if (this._subp) { this._closeSub(); return; } this._view = "nav"; this._modal = null; this._hideTip(); this._render(); } }, "←"),
       cap ? this._el("span", { class: "crumb" }, this._el("button", { type: "button", onclick: () => this._closeSub() }, aname), this._el("span", { class: "sep" }, "›"), this._el("span", {}, cap.g.title))
         : (phead || this._el("span", { class: "ptitle" }, aname)),
-      // ab 3.1.5b4: Unterseite mit eigenen Einstellungen → Kopierknopf rechts im Seitenkopf
-      cap ? (cap.g.ids ? [this._el("span", { style: "flex:1" }), this._secBtn(cap.g.ids, cap.g.title)] : null)
-        : phead?.querySelector(":scope > span[style]") ? null : this._el("span", { style: "flex:1" })), w);
+      mp, this._el("span", { class: "phsp", style: "flex:1" }),
+      cap && cap.g.ids ? this._secBtn(cap.g.ids, cap.g.title) : null, rbtn), w);
     r.append(this._el("div", { class: `shell v-${this._view === "page" ? "page" : "nav"}` }, this._nav(d, areas, area), main));
     // Suche: breit in der Kopfzeile, schmal über der Bereichsliste
     if (!this._mq) { this._mq = matchMedia("(max-width: 870px)"); this._mq.addEventListener("change", () => this._render()); }
@@ -3085,9 +3089,9 @@ class HaPanelPanel extends HTMLElement {
     const sensorName = t.sensor ? (this._hass.states[t.sensor]?.attributes?.friendly_name || t.sensor) : this._t("Display");
     c.append(this._tiles("thermo-main", [
       d.thermostat.enabled ? { id: "hw", icon: "mdi:radiator", color: "var(--red-color, #f44336)", title: this._t("Relais und Sensor"),
-        sum: [this._t("Relais {0}", (t.relay || 0) + 1), sensorName, t.offline_front ? this._t("nur Thermostat") : null].filter(Boolean).join(" · "), rows: hw } : null,
+        sum: [this._t("Relais {0}", (t.relay || 0) + 1), sensorName, t.offline_front ? this._t("nur Thermostat") : null].filter(Boolean).join(" · "), rows: hw, ids: ["thermostat.offline_front"] } : null,
       { id: "reg", icon: "mdi:tune-vertical", color: "var(--blue-color, #2196f3)", title: this._t("Regelung"),
-        sum: [`± ${t.hysteresis ?? "–"} °C`, t.temp_offset ? this._t("Korrektur {0} °C", t.temp_offset) : null].filter(Boolean).join(" · "), rows: reg }]));
+        sum: [`± ${t.hysteresis ?? "–"} °C`, t.temp_offset ? this._t("Korrektur {0} °C", t.temp_offset) : null].filter(Boolean).join(" · "), rows: reg, ids: ["thermostat.hysteresis"] }]));
     const temps = this._card(this._t("Temperaturen"), { help: this._t("Voreinstellungen, die der Zeitplan und „Abwesend“ verwenden") });
     for (const [k, l] of this._labels.TEMPS) temps.content.append(this._row(l, null, this._num(t.presets[k], { step: 0.5, min: t.min_temp, max: t.max_temp, unit: "°C" },
       (x) => { t.presets[k] = x; const first = !this._dirty; this._dirty = true; if (first) this._render(); })));
@@ -3102,8 +3106,13 @@ class HaPanelPanel extends HTMLElement {
     } else {
       sc.append(this._schedule(t));
     }
-    const copy = this._others(d).length ? this._card(this._t("Auf andere Displays übernehmen"), null, this._copyTo(d, t)) : null;
-    return [[card, temps], [sched, copy]];
+    // ab 3.1.5b6: Übertragen wie überall über den Kopierknopf je Abschnitt (gespeicherter Stand; Relais, Sensor und Korrektur bleiben am Gerät)
+    if (d.thermostat.enabled) {
+      this._sec(card, ["thermostat.schedule", "thermostat.presets", "thermostat.default", "thermostat.hysteresis", "thermostat.offline_front"], this._t("Thermostat"));
+      this._sec(temps, ["thermostat.presets", "thermostat.default"], this._t("Temperaturen"));
+      this._sec(sched, ["thermostat.schedule"], this._t("Zeitplan"));
+    }
+    return [[card, temps], [sched]];
   }
 
   // ab 0.61.0: Kartenmenü im kleinen Overlay
@@ -3148,7 +3157,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _secBody() {
-    // ab 3.1.5b5: oben die Ziele (Chips), darunter eine Liste; in dieser Sitzung Geändertes steht vorn, markiert und vorgewählt
+    // ab 3.1.5b6: erst was (eine Liste; in dieser Sitzung Geändertes vorn, markiert, vorgewählt), dann wohin (Chips), dann Prüfung
     const d = this._dev, s = this._secSt;
     if (!d || !s || s.dev !== d.id) return [];
     const changed = this._sess?.[d.id] || new Set();
@@ -3157,10 +3166,7 @@ class HaPanelPanel extends HTMLElement {
     if (s.res) out.push(this._el("div", { class: `effect${s.res.err ? " bad" : ""}` }, s.res.text,
       s.res.undo && this._undoLeft(s.res.undo) ? this._el("button", { class: "t", style: "margin-left:8px", onclick: () => this._secUndo(d, s.res.undo) }, this._t("Rückgängig")) : null));
     const reprev = () => { s.prev = {}; s.excl = {}; this._secPreview(); };
-    out.push(this._el("div", { class: "seclbl" }, this._t("Auf diese Displays")),
-      this._el("div", { class: "chips" }, ...others.map((o) => this._el("button", { type: "button", class: `chip${s.tg.has(o.id) ? " on" : ""}`, "aria-pressed": String(s.tg.has(o.id)),
-        onclick: () => { s.tg.has(o.id) ? s.tg.delete(o.id) : s.tg.add(o.id); this._secPreview(); } },
-        this._dname(o), o.online ? null : this._el("span", { class: "muted" }, " · " + this._t("getrennt"))))));
+    if (this._dirty && s.ids.some((i) => i.startsWith("thermostat."))) out.push(this._el("div", { class: "warn" }, this._t("Übertragen wird der gespeicherte Stand. Erst speichern, dann übertragen.")));
     const ordered = [...s.ids.filter((i) => changed.has(i)), ...s.ids.filter((i) => !changed.has(i))];
     const all = ordered.length && ordered.every((i) => s.sel.has(i));
     out.push(this._el("div", { class: "seclbl" }, this._t("Einstellungen"), this._el("span", { style: "flex:1" }),
@@ -3169,6 +3175,10 @@ class HaPanelPanel extends HTMLElement {
       this._el("div", { class: "checks seclist" }, ...ordered.map((id) => this._el("label", {}, this._el("input", { type: "checkbox", checked: s.sel.has(id), onchange: (ev) => {
         ev.target.checked ? s.sel.add(id) : s.sel.delete(id); reprev();
       } }), this._idLabel(id), changed.has(id) ? this._el("span", { class: "tag" }, this._t("geändert")) : null))));
+    out.push(this._el("div", { class: "seclbl" }, this._t("Auf diese Displays")),
+      this._el("div", { class: "chips" }, ...others.map((o) => this._el("button", { type: "button", class: `chip${s.tg.has(o.id) ? " on" : ""}`, "aria-pressed": String(s.tg.has(o.id)),
+        onclick: () => { s.tg.has(o.id) ? s.tg.delete(o.id) : s.tg.add(o.id); this._secPreview(); } },
+        this._dname(o), o.online ? null : this._el("span", { class: "muted" }, " · " + this._t("getrennt"))))));
     if (s.tg.size && s.sel.size) out.push(this._el("div", { class: "seclbl" }, this._t("Prüfung")),
       ...others.filter((o) => s.tg.has(o.id)).map((o) => this._el("div", { class: "secfind" }, this._el("b", {}, this._dname(o)), this._findings(o.id, { prev: s.prev, excl: s.excl }))));
     const n = s.tg.size;
@@ -3223,28 +3233,53 @@ class HaPanelPanel extends HTMLElement {
     this._render();
   }
 
-  _cardMenu(title) {
+  // ab 3.1.5b6: Zurücksetzen einmal im Seitenkopf; das Fenster listet die Karten der Seite zum Auswählen
+  _resetOpen(titles) {
     this._cardRes = null;
-    this._cardSel = new Set(); this._cardPrev = {}; this._cardExcl = {};
-    this._openModal({ title, body: () => this._cardMenuBody(title) });
+    this._rst = { titles, sel: new Set() };
+    this._armed = null;
+    this._openModal({ title: this._t("Auf Standard zurücksetzen"), body: () => this._resetBody() });
   }
 
-  _cardMenuBody(title) {
-    const d = this._dev;
-    if (!d) return [];
-    const card = this._labels.CARD_MENU[title];
-    const armed = this._armed === `card:${card}`;
+  _resetBody() {
+    const d = this._dev, st = this._rst;
+    if (!d || !st) return [];
     const out = [];
     if (this._cardRes) out.push(this._el("div", { class: `effect${this._cardRes.err ? " bad" : ""}` }, this._cardRes.text,
       this._cardRes.undo && this._undoLeft(this._cardRes.undo) ? this._el("button", { class: "t", style: "margin-left:8px", onclick: () => this._undo(d, this._cardRes.undo) }, this._t("Rückgängig")) : null));
-    out.push(this._el("h3", {}, this._t("Auf Standard zurücksetzen")),
-      this._el("p", { class: "muted" }, this._t("Alle Einstellungen dieser Karte auf {0} wieder auf die Werte einer neuen Einrichtung.", this._dname(d))),
-      this._el("button", { class: "t", onclick: () => {
-        if (!armed) { this._armed = `card:${card}`; this._render(); setTimeout(() => { if (this._armed === `card:${card}`) { this._armed = null; this._render(); } }, 4000); return; }
-        this._armed = null; this._cardAction(d, title, "reset", []);
-      } }, armed ? this._t("Wirklich zurücksetzen?") : this._t("Zurücksetzen")));
-    // ab 3.1.5b4: Übertragen steht als Knopf an jedem Abschnitt (_secBtn), das Menü setzt nur noch zurück
+    const all = st.titles.every((t) => st.sel.has(t));
+    out.push(this._el("p", { class: "muted" }, this._t("Die gewählten Karten auf {0} wieder auf die Werte einer neuen Einrichtung.", this._dname(d))),
+      this._el("div", { class: "seclbl" }, this._t("Karten"), this._el("span", { style: "flex:1" }),
+        this._el("button", { type: "button", class: "lnk", onclick: () => { st.sel = all ? new Set() : new Set(st.titles); this._armed = null; this._render(); } }, all ? this._t("Keine") : this._t("Alle"))),
+      this._el("div", { class: "checks seclist" }, ...st.titles.map((t) => this._el("label", {}, this._el("input", { type: "checkbox", checked: st.sel.has(t),
+        onchange: (ev) => { ev.target.checked ? st.sel.add(t) : st.sel.delete(t); this._armed = null; this._render(); } }), t))));
+    const armed = this._armed === "reset";
+    out.push(this._el("div", { class: "secfoot" }, this._el("button", { class: "t", disabled: !st.sel.size || this._cardBusy, onclick: () => {
+      if (!armed) { this._armed = "reset"; this._render(); setTimeout(() => { if (this._armed === "reset") { this._armed = null; this._render(); } }, 4000); return; }
+      this._armed = null; this._resetDo(d, [...st.sel]);
+    } }, armed ? this._t("Wirklich zurücksetzen?") : this._t("Zurücksetzen")),
+      !st.sel.size ? this._el("span", { class: "muted" }, this._t("Wähle mindestens eine Karte.")) : null));
     return out;
+  }
+
+  async _resetDo(d, titles) {
+    const w = this._wait(this._t("Wird zurückgesetzt …"));
+    this._cardBusy = true;
+    try {
+      const card = [...new Set(titles.flatMap((t) => [].concat(this._labels.CARD_MENU[t])))];
+      const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, card, action: "reset", targets: [] });
+      const i = this._data.displays.findIndex((x) => x.id === res.id); if (i >= 0) this._data.displays[i] = res;
+      const skipped = Object.values(res.skipped || {}).flat().map((k) => this._labels.LABEL[k] || k);
+      this._cardRes = { undo: { targets: [d.id], until: Date.now() + 600000 }, text: this._t("Zurückgesetzt.")
+        + (skipped.length ? " " + this._t("Übersprungen (nicht vorhanden oder nicht verfügbar): {0}.", skipped.join(", ")) : "") };
+      this._rst.sel = new Set();
+      w.ok(null);
+    } catch (e) {
+      w.fail(e.message || e);
+      this._cardRes = { err: true, text: this._t("Fehler: {0}", e.message || e) };
+    }
+    this._cardBusy = false;
+    this._render();
   }
 
   // Ergebnis der Prüfung für ein Ziel: Sperren/Übersprungenes als Text, Hinweise mit Haken „übernehmen“
@@ -3277,6 +3312,8 @@ class HaPanelPanel extends HTMLElement {
       "badges.badge_tap": t("Tippen auf ein Badge"), "badges.music_tap": t("Tippen auf Musik"), "badges.music_card": c("Tippen auf Musik", "Karte"),
       "badges.music_path": c("Tippen auf Musik", "Seite"), "badges.weather_tap": t("Tippen auf Wetter"), "badges.weather_card": c("Tippen auf Wetter", "Karte"),
       "badges.weather_path": c("Tippen auf Wetter", "Seite"),
+      "thermostat.schedule": t("Zeitplan"), "thermostat.presets": t("Temperaturen"), "thermostat.default": t("Außerhalb der Zeitplan-Blöcke"),
+      "thermostat.hysteresis": t("Schaltschwelle ±"), "thermostat.offline_front": t("Ohne HA eigenständig"), "thermostat.*": t("Thermostat"),
       "battery.enabled": t("Akkuautomatik"), "battery.start": t("Laden ein bei"), "battery.stop": t("Laden aus bei"), "battery.method": t("Laden steuern über"),
       "battery.switch": t("Steckdose"), "battery.offline_on": t("Bei Trennung einschalten"), "battery.offline_min": c("Bei Trennung einschalten", "Nach"),
       "gestures.list": t("Gesten"), "gestures.keys": t("Tasten"),
@@ -3319,6 +3356,7 @@ class HaPanelPanel extends HTMLElement {
       case "model": return this._t("anderes Modell, die Stufe passt dort evtl. nicht");
       case "room": return this._t("gehört meist zum Raum");
       case "presence_off": return this._t("dort ist Anwesenheit aus; gilt, sobald sie an ist");
+      case "thermo_off": return this._t("dort ist das Thermostat aus; gilt, sobald es an ist");
       default: return f.reason;
     }
   }
@@ -3337,33 +3375,6 @@ class HaPanelPanel extends HTMLElement {
     this._render();
   }
 
-  async _cardAction(d, title, action, targets) {
-    const w = this._wait(action === "reset" ? this._t("Wird zurückgesetzt …") : this._t("Wird übernommen …"));
-    this._cardBusy = true;
-    try {
-      // ab 3.1.5b3: alle Karten des Menüs in einem Aufruf (die Prüfung sieht z. B. Zeitablauf, Aufwecken und Helligkeit zusammen)
-      const card = [].concat(this._labels.CARD_MENU[title]);
-      const exclude = action === "copy" ? Object.fromEntries(targets.map((t) => [t, [...(this._cardExcl?.[t] || [])]])) : undefined;
-      const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, card, action, targets, ...(exclude ? { exclude } : {}) });
-      if (action === "copy") this._data = await this._hass.callWS({ type: "hapanel/config/list" });
-      else { const i = this._data.displays.findIndex((x) => x.id === res.id); if (i >= 0) this._data.displays[i] = res; }
-      const nameOf = (id) => { const x = this._data.displays.find((y) => y.id === id); return x ? this._dname(x) : id; };
-      const skipped = Object.entries(res.skipped || {}).map(([id, keys]) => `${nameOf(id)}: ${keys.map((k) => this._labels.LABEL[k] || k).join(", ")}`);
-      const excluded = Object.entries(res.excluded || {}).map(([id, list]) => `${nameOf(id)}: ${list.map((f) => this._idLabel(f.id)).join(", ")}`);
-      const undo = { targets: action === "copy" ? targets : [d.id], until: Date.now() + 600000 };
-      this._cardRes = { undo, text: (action === "reset" ? this._t("Zurückgesetzt.") : this._t("Übernommen auf {0}.", targets.map(nameOf).join(", ")))
-        + (excluded.length ? " " + this._t("Ausgelassen: {0}.", excluded.join("; ")) : "")
-        + (skipped.length ? " " + this._t("Übersprungen (nicht vorhanden oder nicht verfügbar): {0}.", skipped.join("; ")) : "") };
-      this._cardSel = new Set(); this._cardPrev = {}; this._cardExcl = {};
-      w.ok(null);
-    } catch (e) {
-      w.fail(e.message || e);
-      this._cardRes = { err: true, text: this._t("Fehler: {0}", e.message || e) };
-    }
-    this._cardBusy = false;
-    this._render();
-  }
-
   // ab 3.1.5b3 (Stufe 4): nach einer Änderung von Hand anbieten, sie auf Displays mit bisher gleichem Wert zu übernehmen
   _copyVal(d, id) {
     const [g, k] = id.split(".");
@@ -3375,6 +3386,7 @@ class HaPanelPanel extends HTMLElement {
     if (g === "presence") return d.presence?.[k];
     if (g === "battery") return d.battery_auto?.[k];
     if (g === "auto_mode") return d.auto_mode?.[k];
+    if (g === "thermostat") return k === "schedule" ? { schedule_source: d.thermostat?.schedule_source, helper: d.thermostat?.helper, schedule: d.thermostat?.schedule } : d.thermostat?.[k];
     return undefined;
   }
 
@@ -3559,42 +3571,6 @@ class HaPanelPanel extends HTMLElement {
     return box;
   }
 
-  // Zeitplan (und auf Wunsch Voreinstellungen) auf andere Displays übernehmen; Ziel-Thermostat bleibt sonst unverändert
-  _copyTo(d, t) {
-    const others = this._data.displays.filter((x) => x.id !== d.id);
-    const box = this._el("div", {});
-    if (!others.length) { box.append(this._el("div", { class: "muted" }, this._t("Keine weiteren Displays."))); return box; }
-    const pick = this._copyPick || (this._copyPick = { ids: new Set(), presets: true });
-    pick.ids.delete(d.id);
-    for (const x of others) {
-      box.append(this._row(this._dname(x), { status: [x.name, x.thermostat?.enabled ? this._t("Thermostat an") : this._t("Thermostat aus"), x.online ? null : this._t("getrennt")].filter(Boolean).join(" · ") },
-        this._toggle(pick.ids.has(x.id), (on) => { on ? pick.ids.add(x.id) : pick.ids.delete(x.id); this._render(); })));
-    }
-    box.append(this._row(this._t("Voreinstellungen mitnehmen"), this._t("Temperaturen für Komfort, Eco, Nacht und „Außerhalb der Blöcke“"),
-      this._toggle(pick.presets, (on) => { pick.presets = on; this._render(); })));
-    box.append(this._el("div", { class: "actions" },
-      this._el("button", { class: "t", disabled: !pick.ids.size, onclick: () => this._copySchedule(d, t) },
-        pick.ids.size ? this._t("Zeitplan übernehmen ({0} Displays)", pick.ids.size) : this._t("Zeitplan übernehmen")),
-      this._dirty ? this._el("span", { class: "muted" }, this._t("Übernommen wird der angezeigte Stand, auch ungespeichert.")) : null));
-    return box;
-  }
-
-  async _copySchedule(d, t) {
-    const pick = this._copyPick;
-    const changes = { schedule_source: t.schedule_source, helper: t.helper };
-    if (t.schedule_source === "own") changes.schedule = t.schedule;
-    if (pick.presets) { changes.presets = t.presets; changes.default = t.default; }
-    const names = [];
-    for (const id of pick.ids) {
-      const x = this._data.displays.find((y) => y.id === id);
-      if (!(await this._call({ type: "hapanel/config/thermostat", device_id: id, changes }))) return;
-      names.push(this._dname(x) || id);
-    }
-    pick.ids.clear();
-    this._render();
-    this._toast(this._t("Zeitplan übernommen: {0}.", names.join(", ")));
-  }
-
   _allAway() {
     const on = this._data.displays.filter((x) => x.thermostat?.enabled);
     return on.length > 0 && on.every((x) => x.thermo_state?.preset === "away");
@@ -3625,7 +3601,12 @@ class HaPanelPanel extends HTMLElement {
       default: t.default, offline_front: t.offline_front, schedule_source: t.schedule_source, helper: t.helper };
     if (t.schedule_source === "own") changes.schedule = t.schedule;
     if (t.enabled && !t.sensor) { this._toast(this._t("Fehler: bitte einen Sensor wählen."), true); return; }
+    // ab 3.1.5b6: Geändertes für das Kopierfenster merken (vorgewählt)
+    const was = d.thermostat || {}, same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const chg = [["schedule", !same([was.schedule_source, was.helper, was.schedule], [t.schedule_source, t.helper, t.schedule])], ["presets", !same(was.presets, t.presets)],
+      ["default", was.default !== t.default], ["hysteresis", was.hysteresis !== t.hysteresis], ["offline_front", was.offline_front !== t.offline_front]].filter(([, x]) => x).map(([k]) => `thermostat.${k}`);
     if (await this._call({ type: "hapanel/config/thermostat", device_id: d.id, changes })) {
+      this._mark(d.id, chg);
       this._dirty = false;
       this._resetDraft();
       this._msg = "";
