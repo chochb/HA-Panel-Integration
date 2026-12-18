@@ -24,7 +24,7 @@ HA Panel draws **201 card types** natively: Home Assistant cards, popular HACS c
 >
 > **Masonry views** (from app 3.3.5b3): views of the classic type *Masonry* (cards without sections) are laid out in columns like in the browser from 600 dp width – one column per 300 px step (up to 4), each at most 500 px, cards sorted by height. Below 600 dp one column, like HA.
 >
-> **Findings that a newer app solves** (from integration 3.1.4b4): if another display already runs a newer app (e.g. a beta) that draws the option, the finding says so – an app update fixes it.
+> **Findings that a newer app solves** (from integration 3.1.4): if another display already runs a newer app (e.g. a beta) that draws the option, the finding says so – an app update fixes it.
 
 ## Typical situations
 

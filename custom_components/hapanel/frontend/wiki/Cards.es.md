@@ -24,7 +24,7 @@ HA Panel dibuja **201 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 >
 > **Vistas Masonry** (desde la app 3.3.5b3): las vistas del tipo clásico *Masonry* (tarjetas sin secciones) se reparten en columnas como en el navegador a partir de 600 dp – una columna por cada 300 px (hasta 4), cada una de 500 px como máximo, tarjetas según su altura. Por debajo de 600 dp una columna, como en HA.
 >
-> **Avisos que resuelve una app más nueva** (desde la integración 3.1.4b4): si otra pantalla ya usa una app más nueva (p. ej. una beta) que dibuja la opción, el aviso lo indica – una actualización de la app lo soluciona.
+> **Avisos que resuelve una app más nueva** (desde la integración 3.1.4): si otra pantalla ya usa una app más nueva (p. ej. una beta) que dibuja la opción, el aviso lo indica – una actualización de la app lo soluciona.
 
 ## Casos típicos
 

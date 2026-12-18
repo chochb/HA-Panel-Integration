@@ -77,7 +77,7 @@ La position place les badges avant, au milieu ou après les badges existants. Ch
 | `sound` | `true` / `false` par notification |
 | `live_update`, `progress`, `progress_max` | activité en direct avec barre de progression |
 | `chronometer`, `when`, `when_relative` | activité en direct avec compte à rebours |
-| `end_when` | `{entity_id: sensor.lave_linge, state: [off, idle]}` termine l’activité en direct d’elle-même dès que l’entité atteint l’un de ces états ou n’existe plus – aussi après un redémarrage de Home Assistant, si l’automatisation qui devait envoyer `clear_notification` a été interrompue (intégration 3.1.4b2+). Sans `timeout` ni `end_when`, une activité en direct se termine 8 heures après sa dernière mise à jour |
+| `end_when` | `{entity_id: sensor.lave_linge, state: [off, idle]}` termine l’activité en direct d’elle-même dès que l’entité atteint l’un de ces états ou n’existe plus – aussi après un redémarrage de Home Assistant, si l’automatisation qui devait envoyer `clear_notification` a été interrompue (intégration 3.1.4+). Sans `timeout` ni `end_when`, une activité en direct se termine 8 heures après sa dernière mise à jour |
 | `tap_action`, `hold_action` | comme dans le tableau de bord : `navigate`, `more-info`, `toggle`, `perform-action`, `url` ; ou `clickAction` / `longClickAction` en texte (chemin, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (ou `clickAction: entityId:<id>`) | le toucher ouvre la vue qui montre l’entité et sa boîte plus d’infos |
 | `card` | une configuration de carte comme dans le tableau de bord, ou une liste de cartes : toucher la notification l’affiche en pop-up |
@@ -179,7 +179,7 @@ haut de la vue, à côté de vos badges normaux :
 - **Toucher :** réaffiche l’activité. **Maintenir**, ou toucher l’activité elle-même, ouvre la boîte plus d’infos de
   `data.entity_id` en pop-up. Dans HA (*Badges en direct* › *Toucher un badge*), vous pouvez inverser : toucher = entité,
   maintenir = activité.
-- **Musique** (à partir de l'app 3.3.5b2 / intégration 3.1.4b3) : si `data.entity_id` est un lecteur multimédia, le
+- **Musique** (à partir de l'app 3.3.5b2 / intégration 3.1.4) : si `data.entity_id` est un lecteur multimédia, le
   toucher (ou le geste entité) suit *Badges en direct* › *Toucher la musique* : **Pop-up HOMEii** (par défaut) –
   [HOMEii Music Flow](HOMEii-Music-Flow.fr.md) avec le lecteur touché, réglages repris de la carte HOMEii du tableau de
   bord (sans HOMEii Flow Engine : plus d'infos) ; **Ouvrir une page** – la vue choisie (sous-vues aussi) ; **Plus

@@ -24,7 +24,7 @@ HA Panel disegna in modo nativo **201 tipi di card**: card di Home Assistant, ca
 >
 > **Viste Masonry** (dall’app 3.3.5b3): le viste del tipo classico *Masonry* (card senza sezioni) sono disposte in colonne come nel browser da 600 dp di larghezza – una colonna ogni 300 px (fino a 4), ciascuna al massimo 500 px, card distribuite per altezza. Sotto 600 dp una colonna, come in HA.
 >
-> **Segnalazioni risolte da un’app più recente** (dall’integrazione 3.1.4b4): se un altro display usa già un’app più recente (ad es. una beta) che disegna l’opzione, la segnalazione lo indica – un aggiornamento dell’app la risolve.
+> **Segnalazioni risolte da un’app più recente** (dall’integrazione 3.1.4): se un altro display usa già un’app più recente (ad es. una beta) che disegna l’opzione, la segnalazione lo indica – un aggiornamento dell’app la risolve.
 
 ## Casi tipici
 

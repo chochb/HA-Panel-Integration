@@ -77,7 +77,7 @@ Il posizionamento stabilisce dove appaiono i badge live tra quelli esistenti: pr
 | `sound` | `true` / `false` per notifica |
 | `live_update`, `progress`, `progress_max` | attività live con barra di avanzamento |
 | `chronometer`, `when`, `when_relative` | attività live con conto alla rovescia |
-| `end_when` | `{entity_id: sensor.lavatrice, state: [off, idle]}` termina da sola l’attività live appena l’entità raggiunge uno di questi stati o non esiste più – anche dopo un riavvio di Home Assistant, se l’automazione che doveva inviare `clear_notification` è stata interrotta (integrazione 3.1.4b2+). Senza `timeout` né `end_when`, un’attività live termina 8 ore dopo l’ultimo aggiornamento |
+| `end_when` | `{entity_id: sensor.lavatrice, state: [off, idle]}` termina da sola l’attività live appena l’entità raggiunge uno di questi stati o non esiste più – anche dopo un riavvio di Home Assistant, se l’automazione che doveva inviare `clear_notification` è stata interrotta (integrazione 3.1.4+). Senza `timeout` né `end_when`, un’attività live termina 8 ore dopo l’ultimo aggiornamento |
 | `tap_action`, `hold_action` | come nella plancia: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; oppure `clickAction` / `longClickAction` come testo (percorso, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (o `clickAction: entityId:<id>`) | il tocco apre la vista con l'entità e la sua finestra di dettaglio |
 | `card` | una configurazione di scheda come nella plancia, o una lista: il tocco sulla notifica la mostra come pop-up |
@@ -179,7 +179,7 @@ vista, accanto ai tuoi badge normali:
 - **Tocco:** mostra di nuovo l'attività. **Pressione prolungata**, o tocco sull'attività stessa, apre la finestra di dettaglio
   di `data.entity_id` come pop-up. In HA (*Badge live* › *Tocco su un badge*) puoi invertirlo: tocco = entità,
   pressione = attività.
-- **Musica** (dall'app 3.3.5b2 / integrazione 3.1.4b3): se `data.entity_id` è un lettore multimediale, il tocco (o il
+- **Musica** (dall'app 3.3.5b2 / integrazione 3.1.4): se `data.entity_id` è un lettore multimediale, il tocco (o il
   gesto entità) segue *Badge live* › *Tocco sulla musica*: **Pop-up HOMEii** (predefinito) –
   [HOMEii Music Flow](HOMEii-Music-Flow.it.md) con il lettore toccato, impostazioni dalla scheda HOMEii della dashboard
   (senza HOMEii Flow Engine: più informazioni); **Apri pagina** – la vista scelta (anche sottoviste); **Più

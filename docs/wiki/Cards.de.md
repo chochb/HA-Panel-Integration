@@ -24,7 +24,7 @@ HA Panel zeichnet **201 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 >
 > **Masonry-Ansichten** (ab App 3.3.5b3): Ansichten vom klassischen Typ *Masonry* (Karten ohne Abschnitte) stehen ab 600 dp Breite in Spalten wie im Browser – je 300 px eine Spalte (bis 4), jede höchstens 500 px, Karten nach Höhe verteilt. Unter 600 dp eine Spalte, wie in HA.
 >
-> **Befunde, die eine neuere App löst** (ab Integration 3.1.4b4): Läuft an einem anderen Display schon eine neuere App (z. B. eine Beta), die die Option kann, steht das am Befund – ein App-Update behebt ihn.
+> **Befunde, die eine neuere App löst** (ab Integration 3.1.4): Läuft an einem anderen Display schon eine neuere App (z. B. eine Beta), die die Option kann, steht das am Befund – ein App-Update behebt ihn.
 
 ## Typische Fälle
 

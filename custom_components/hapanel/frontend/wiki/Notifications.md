@@ -77,7 +77,7 @@ Placement controls where live badges appear among existing badges: before, cente
 | `sound` | `true` / `false` per notification |
 | `live_update`, `progress`, `progress_max` | live activity with progress bar |
 | `chronometer`, `when`, `when_relative` | live activity with countdown |
-| `end_when` | `{entity_id: sensor.washer, state: [off, idle]}` ends the live activity by itself as soon as the entity reaches one of these states, or no longer exists – also after a Home Assistant restart, when the automation that would have sent `clear_notification` was aborted (integration 3.1.4b2+). Without `timeout` and without `end_when`, a live activity ends 8 hours after its last update |
+| `end_when` | `{entity_id: sensor.washer, state: [off, idle]}` ends the live activity by itself as soon as the entity reaches one of these states, or no longer exists – also after a Home Assistant restart, when the automation that would have sent `clear_notification` was aborted (integration 3.1.4+). Without `timeout` and without `end_when`, a live activity ends 8 hours after its last update |
 | `tap_action`, `hold_action` | like in the dashboard: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; or `clickAction` / `longClickAction` as text (path, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (or `clickAction: entityId:<id>`) | tap opens the view that shows the entity and its more-info dialog |
 | `card` | A card config like in the dashboard, or a list of cards: tapping the notification shows it as a pop-up |
@@ -179,7 +179,7 @@ badge** in the badge row at the top of the view, next to your normal badges:
   activity ends.
 - **Tap:** shows the live activity again. **Hold**, or tapping the live activity itself, opens the more-info
   dialog of `data.entity_id` as a pop-up. In HA (*Live badges* › *Tapping a badge*) you can swap this: tap = entity, hold = activity.
-- **Music** (from app 3.3.5b2 / integration 3.1.4b3): if `data.entity_id` is a media player, tapping (or the entity
+- **Music** (from app 3.3.5b2 / integration 3.1.4): if `data.entity_id` is a media player, tapping (or the entity
   gesture) follows *Live badges* › *Tap on music*: **HOMEii pop-up** (default) – [HOMEii Music Flow](HOMEii-Music-Flow.md)
   with the tapped player, settings taken from the dashboard's HOMEii card (without HOMEii Flow Engine: more info);
   **Open page** – the chosen view (subviews too) of a dashboard; **More info** – as before. Also applies to music in

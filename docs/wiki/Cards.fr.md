@@ -24,7 +24,7 @@ HA Panel dessine **201 types de cartes** en natif : cartes Home Assistant, carte
 >
 > **Vues Masonry** (depuis l’app 3.3.5b3) : les vues du type classique *Masonry* (cartes sans sections) sont disposées en colonnes comme dans le navigateur à partir de 600 dp – une colonne par palier de 300 px (jusqu’à 4), chacune 500 px au plus, cartes réparties selon leur hauteur. En dessous de 600 dp une colonne, comme dans HA.
 >
-> **Constats résolus par une app plus récente** (depuis l’intégration 3.1.4b4) : si un autre écran utilise déjà une app plus récente (p. ex. une bêta) qui dessine l’option, le constat l’indique – une mise à jour de l’app le corrige.
+> **Constats résolus par une app plus récente** (depuis l’intégration 3.1.4) : si un autre écran utilise déjà une app plus récente (p. ex. une bêta) qui dessine l’option, le constat l’indique – une mise à jour de l’app le corrige.
 
 ## Cas typiques
 

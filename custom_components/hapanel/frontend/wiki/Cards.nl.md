@@ -24,7 +24,7 @@ HA Panel tekent **201 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 >
 > **Masonry-weergaven** (vanaf app 3.3.5b3): weergaven van het klassieke type *Masonry* (kaarten zonder secties) staan vanaf 600 dp breedte in kolommen zoals in de browser – één kolom per 300 px (tot 4), elk hoogstens 500 px, kaarten verdeeld op hoogte. Onder 600 dp één kolom, zoals in HA.
 >
-> **Bevindingen die een nieuwere app oplost** (vanaf integratie 3.1.4b4): draait op een ander display al een nieuwere app (bijv. een bèta) die de optie tekent, dan staat dat bij de bevinding – een app-update lost het op.
+> **Bevindingen die een nieuwere app oplost** (vanaf integratie 3.1.4): draait op een ander display al een nieuwere app (bijv. een bèta) die de optie tekent, dan staat dat bij de bevinding – een app-update lost het op.
 
 ## Typische situaties
 

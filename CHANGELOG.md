@@ -3,6 +3,42 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4
+
+Stable release of 3.1.4b1–3.1.4rc1. Works with app 3.3.4 and later; some features need app 3.3.5 (currently in beta) and are noted below – older apps ignore the new settings.
+
+### New features
+
+- **Local weather station in the screensaver** ([#58](https://github.com/chochb/HA-Panel-Integration/issues/58)): card *Screensaver* › Weather › **Weather station** – pick your own sensors for temperature, humidity and rain, per display. Where a sensor is set, the screensaver shows its value instead of the weather service's; the weather entity still provides the condition, forecast and photos. If the rain sensor reports dry while the service says rain, the screensaver shows clouds instead of rain, and vice versa. Rain sensor: binary sensor (on = rain) or a rain rate such as mm/h (above 0 = rain). Needs app 3.3.5.
+- **Tap on music** (*Live badges* › *Tap on music*): when a live badge or live activity belongs to a media player, or music is shown in the screensaver, a tap opens **HOMEii Music Flow as a pop-up** with that player (default; settings come from the HOMEii card on the dashboard, without the HOMEii Flow Engine it falls back to more info), **a page** of any dashboard (subviews too), or **more info** as before. `data.card` or `clickAction` in the notification still take precedence. Needs app 3.3.5.
+- **Live activities end by themselves**: new `data.end_when` (`entity_id` + `state`, one value or a list) ends the activity as soon as the entity reaches one of these states – also checked right after Home Assistant has started, so an activity whose washing machine finished during a restart is gone too.
+
+### Improvements
+
+- **Android's screen timeout is changed only once** (HACS review): Shelly Wall Displays and NSPanel Pro get `screen_off_timeout` and `stay_on_while_plugged_in` set once – on install and when switching to HA Panel – instead of on every connect. The previous values are kept with the display and written back when switching back to Stargate / the original launcher or uninstalling. Displays set up before keep their current values as the ones to restore.
+- **Findings say when a newer app already solves them**: if another display already runs a newer app (for example a beta) that knows the option, card or value, the finding ends with "HA Panel 3.3.5 already supports this" – under *Repairs* and in the diagnostics.
+- **Confirmation options known**: `confirm_text`, `dismiss_text` ([HA-Panel#66](https://github.com/chochb/HA-Panel/issues/66)) and `exemptions` in an action's `confirmation` are no longer reported as unknown options on displays with app 3.3.5.
+- **Wiki window looks better, also on phones**: links to other wiki pages are buttons, the "I want to …" table on the start page is a list of tappable tiles, external links carry ↗. On phones the wiki opens full screen, wide tables scroll sideways, and the footer has buttons for back, overview and "Open on GitHub".
+
+### Optimizations
+
+- A live activity without `timeout` and without `end_when` now ends 8 hours after its last update (like live activities on iOS), instead of staying up to 7 days. Normal notifications keep the 7 days.
+
+### Bug fixes
+
+- False finding for entity-filter conditions: `conditions: [{state: "on"}]` on an `entity-filter` badge or card was reported as "visibility condition in the old format". Home Assistant applies these conditions to each listed entity, and so does the display.
+- False finding for button-card icon templates: `icon: "[[[ … ]]]"` was reported as an icon set "not yet transferred". The app evaluates the template (app 3.3.5).
+- Wiki links that name a translated page (e.g. `Modes.de.md`) open inside the wiki window instead of a broken link.
+
+### Wiki
+
+- *Screensaver*: local weather station.
+- *Notifications*: tap on music, `end_when`, 8 h default for live activities.
+- *Supported cards*: Grafit 0.2.0 options, masonry views, more-info dialog (date/time fields, controls), confirmation labels and exemptions, `timer_list` more info, tile features `time-set` and `timer-progress`, findings with "newer app".
+- *HOMEii Music Flow*: `shortcut_scope` (card 6.3.1, Engine 1.3.1) – the display shares the pinned radio stations with the card.
+- *Troubleshooting*: Android's screen timeout.
+- All languages, also in the built-in wiki.
+
 ## 3.1.4rc1
 
 Release candidate on top of 3.1.4b9. No app update needed.

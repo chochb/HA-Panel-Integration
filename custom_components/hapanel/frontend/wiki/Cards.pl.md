@@ -24,7 +24,7 @@ HA Panel rysuje natywnie **201 typów kart**: karty Home Assistant, popularne ka
 >
 > **Widoki Masonry** (od aplikacji 3.3.5b3): widoki klasycznego typu *Masonry* (karty bez sekcji) są układane w kolumnach jak w przeglądarce od 600 dp szerokości – jedna kolumna na każde 300 px (do 4), każda najwyżej 500 px, karty według wysokości. Poniżej 600 dp jedna kolumna, jak w HA.
 >
-> **Uwagi, które rozwiązuje nowsza aplikacja** (od integracji 3.1.4b4): jeśli inny wyświetlacz ma już nowszą aplikację (np. betę), która rysuje opcję, uwaga to podaje – aktualizacja aplikacji ją usuwa.
+> **Uwagi, które rozwiązuje nowsza aplikacja** (od integracji 3.1.4): jeśli inny wyświetlacz ma już nowszą aplikację (np. betę), która rysuje opcję, uwaga to podaje – aktualizacja aplikacji ją usuwa.
 
 ## Typowe sytuacje
 
