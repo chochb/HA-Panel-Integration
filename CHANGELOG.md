@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4rc1
+
+Release candidate on top of 3.1.4b9. No app update needed.
+
+- Android's screen timeout (3.1.4b8): the previous values were not saved on displays where the app reports its adb
+  state only after connecting. Now read via the integration's own adb access, also when the adb state arrives; a
+  timeout of a few seconds (the app's own while the screen is off) is never taken as the value to restore.
+
 ## 3.1.4b9
 
 Beta on top of 3.1.4b8. No app update needed.
