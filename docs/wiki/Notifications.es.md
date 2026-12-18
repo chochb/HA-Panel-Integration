@@ -179,11 +179,7 @@ vista, junto a tus insignias normales:
 - **Tocar:** muestra de nuevo la actividad. **Mantener**, o tocar la propia actividad, abre el diálogo de más información
   de `data.entity_id` como pop-up. En HA (*Insignias en vivo* › *Tocar una insignia*) puedes invertirlo: tocar = entidad,
   mantener = actividad.
-- **Música** (desde la app 3.3.5b2 / integración 3.1.4): si `data.entity_id` es un reproductor, tocar (o el gesto de
-  entidad) sigue *Salvapantallas* › *Tocar música*: **Ventana HOMEii** (predeterminado) –
-  [HOMEii Music Flow](HOMEii-Music-Flow.es.md) con el reproductor tocado, ajustes de la tarjeta HOMEii del panel (sin
-  HOMEii Flow Engine: más información); **Abrir página** – la vista elegida (también subvistas); **Más información** –
-  como antes. También vale para la música en el salvapantallas. `data.card` o `clickAction` tienen prioridad.
+- **Música y tiempo** (app 3.3.6b1 / integración 3.1.5): si `data.entity_id` es un reproductor o una entidad meteorológica, `data.card` (con `popup`) o `clickAction` en la notificación deciden qué abre el toque; sin ellos se abre Más información. *Tocar música* y *Tocar el tiempo* (*Salvapantallas* › *Reproducción* / *Tiempo*: tarjeta emergente, página o Más información) solo valen en el salvapantallas.
 - Las actualizaciones con el mismo `tag` actualizan la insignia; `clear_notification` la quita.
 
 En la pantalla (página de ajustes › *Notificaciones*):

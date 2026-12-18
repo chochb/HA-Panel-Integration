@@ -179,14 +179,7 @@ Ansicht weiter, neben deinen normalen Badges:
 - **Tippen:** zeigt die Live-Aktivität wieder. **Halten**, oder Tippen auf die Live-Aktivität selbst, öffnet den
   Mehr-Infos-Dialog von `data.entity_id` als Pop-up. In HA (*Live-Badges* › *Tippen auf ein Badge*) lässt sich das
   tauschen: Tippen = Entität, Halten = Aktivität.
-- **Musik und Wetter** (Musik ab App 3.3.5b2 / Integration 3.1.4, Wetter und beliebige Karte ab App 3.3.6b1 / Integration
-  3.1.5): Ist `data.entity_id` ein Mediaplayer oder eine Wetter-Entität, folgt Tippen (bzw. die Entität-Geste) *Bildschirmschoner* ›
-  *Tippen auf Musik* bzw. *Tippen auf Wetter*: **Karte als Pop-up** – die gewählte Karte mit der angetippten Entität,
-  Einstellungen von der ersten Karte dieses Typs im Dashboard (Musik standardmäßig [HOMEii Music Flow](HOMEii-Music-Flow.de.md),
-  ohne HOMEii Flow Engine: Mehr-Infos; zur Wahl stehen die Karten des Dashboards mit Mediaplayer bzw. Wetter-Entität sowie
-  `media-control` / `weather-forecast`; kennt das Display die Karte nicht: Mehr-Infos); **Seite öffnen** – gewählte Ansicht
-  (auch Unteransicht) eines Dashboards; **Mehr-Infos** – Standard bei Wetter. Gilt auch für Musik und Wetter im
-  Bildschirmschoner. `data.card` oder `clickAction` in der Mitteilung haben Vorrang.
+- **Musik und Wetter** (App 3.3.6b1 / Integration 3.1.5): Ist `data.entity_id` ein Mediaplayer oder eine Wetter-Entität, bestimmen `data.card` (mit `popup`) oder `clickAction` in der Mitteilung, was Tippen öffnet; ohne sie öffnet Tippen Mehr-Infos. *Tippen auf Musik* und *Tippen auf Wetter* (*Bildschirmschoner* › *Wiedergabe* / *Wetter*: Karte als Pop-up, Seite oder Mehr-Infos) gelten nur im Bildschirmschoner.
 - Updates mit demselben `tag` aktualisieren das Badge; `clear_notification` entfernt es.
 
 Am Display (Einstellungsseite › *Mitteilungen*):

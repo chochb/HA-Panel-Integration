@@ -179,11 +179,7 @@ haut de la vue, à côté de vos badges normaux :
 - **Toucher :** réaffiche l’activité. **Maintenir**, ou toucher l’activité elle-même, ouvre la boîte plus d’infos de
   `data.entity_id` en pop-up. Dans HA (*Badges en direct* › *Toucher un badge*), vous pouvez inverser : toucher = entité,
   maintenir = activité.
-- **Musique** (à partir de l'app 3.3.5b2 / intégration 3.1.4) : si `data.entity_id` est un lecteur multimédia, le
-  toucher (ou le geste entité) suit *Écran de veille* › *Toucher la musique* : **Pop-up HOMEii** (par défaut) –
-  [HOMEii Music Flow](HOMEii-Music-Flow.fr.md) avec le lecteur touché, réglages repris de la carte HOMEii du tableau de
-  bord (sans HOMEii Flow Engine : plus d'infos) ; **Ouvrir une page** – la vue choisie (sous-vues aussi) ; **Plus
-  d'infos** – comme avant. S'applique aussi à la musique dans l'économiseur. `data.card` ou `clickAction` sont prioritaires.
+- **Musique et météo** (app 3.3.6b1 / intégration 3.1.5) : si `data.entity_id` est un lecteur ou une entité météo, `data.card` (avec `popup`) ou `clickAction` dans la notification décident de ce qu’ouvre un appui ; sans eux, Plus d’infos s’ouvre. *Toucher la musique* et *Appui sur la météo* (*Écran de veille* › *Lecture* / *Météo* : carte en pop-up, page ou Plus d’infos) ne valent que dans l’écran de veille.
 - Les mises à jour avec le même `tag` actualisent le badge ; `clear_notification` le retire.
 
 Sur le panneau (page de réglages › *Notifications*) :
