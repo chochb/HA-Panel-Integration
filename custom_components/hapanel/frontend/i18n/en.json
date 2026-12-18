@@ -1169,5 +1169,6 @@
   "dort ist das Thermostat aus; gilt, sobald es an ist": "the thermostat is off there; applies once it is on",
   "Karten": "Cards",
   "Die gewählten Karten auf {0} wieder auf die Werte einer neuen Einrichtung.": "Sets the selected cards on {0} back to the values of a new setup.",
-  "Wähle mindestens eine Karte.": "Select at least one card."
+  "Wähle mindestens eine Karte.": "Select at least one card.",
+  "Auch übernehmen auf:": "Also apply to:"
 }

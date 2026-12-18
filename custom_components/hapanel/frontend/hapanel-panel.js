@@ -593,7 +593,7 @@ const css = `
   .savebar { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
              padding: 8px 16px; background: var(--ha-card-background, var(--card-background-color, #fff)); border-top: 1px solid var(--divider-color);
              box-shadow: 0 -2px 8px rgba(0, 0, 0, .12); }
-  .savebar .msg { flex: 1; font-size: 14px; color: var(--secondary-text-color); }
+  .savebar .msg { flex: 1; font-size: 14px; color: var(--secondary-text-color); } .savebar .chips { flex: 1 1 auto; }
   .savebar button.t { min-width: 112px; }
   .sub { margin: 0 0 4px 8px; padding-left: 12px; border-left: 2px solid var(--divider-color); }
   details.multi summary { height: 40px; box-sizing: border-box; display: flex; align-items: center; padding: 0 32px 0 12px; border: 0;
@@ -3414,7 +3414,7 @@ class HaPanelPanel extends HTMLElement {
     catch (e) { return; }
     const ok = cands.filter((c) => !(pv[c.id] || []).some((f) => ids.includes(f.id) && (f.level !== "hint" || f.exclude)));
     if (!ok.length) return;
-    this._offer = { src: old.id, ids, targets: ok.map((c) => c.id) };
+    this._offer = { src: old.id, ids, targets: ok.map((c) => c.id), sel: new Set(ok.map((c) => c.id)) };
     this._offerRes = null;
     this._render();
   }
@@ -3428,16 +3428,20 @@ class HaPanelPanel extends HTMLElement {
     }
     const o = this._offer;
     if (!o || o.src !== d.id) return null;
+    // ab 3.1.5b7: Ziele als Pillen zum An-/Abwählen (vorgewählt: alle mit bisher gleichem Wert)
+    const sel = o.targets.filter((t) => o.sel.has(t));
     return this._el("div", { class: "savebar" },
-      this._el("span", { class: "msg" }, this._t("Auch auf {0} übernehmen?", o.targets.map(nameOf).join(", "))),
+      this._el("span", { class: "msg" }, this._t("Auch übernehmen auf:")),
+      this._el("div", { class: "chips" }, ...o.targets.map((t) => this._el("button", { type: "button", class: `chip${o.sel.has(t) ? " on" : ""}`, "aria-pressed": String(o.sel.has(t)),
+        onclick: () => { o.sel.has(t) ? o.sel.delete(t) : o.sel.add(t); this._render(); } }, nameOf(t)))),
       this._el("button", { class: "t", onclick: () => { this._offer = null; this._render(); } }, this._t("Nein")),
-      this._el("button", { class: "b", onclick: async () => {
+      this._el("button", { class: "b", disabled: !sel.length, onclick: async () => {
         this._offer = null;
         const w = this._wait(this._t("Wird übernommen …"));
         try {
-          await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, action: "copy", only: o.ids, targets: o.targets, exclude: {} });
+          await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, action: "copy", only: o.ids, targets: sel, exclude: {} });
           this._data = await this._hass.callWS({ type: "hapanel/config/list" });
-          this._offerRes = { src: d.id, text: this._t("Übernommen auf {0}.", o.targets.map(nameOf).join(", ")), undo: { targets: o.targets, until: Date.now() + 600000 }, until: Date.now() + 600000 };
+          this._offerRes = { src: d.id, text: this._t("Übernommen auf {0}.", sel.map(nameOf).join(", ")), undo: { targets: sel, until: Date.now() + 600000 }, until: Date.now() + 600000 };
           w.ok(null);
         } catch (e) { w.fail(e.message || e); }
         this._render();
