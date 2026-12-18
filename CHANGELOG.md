@@ -3,6 +3,17 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4b8
+
+Beta on top of 3.1.4b7. No app update needed.
+
+- **Android's screen timeout is changed only once** (HACS review): Shelly Wall Displays and NSPanel Pro get
+  `screen_off_timeout` and `stay_on_while_plugged_in` set once – on install and when switching to HA Panel – instead
+  of on every connect. The previous values are kept with the display and written back when switching back to
+  Stargate / the original launcher or uninstalling (like Stargate's own display settings since 3.0.1). Displays set
+  up before keep their current values as the ones to restore.
+- Wiki *Troubleshooting*: wording.
+
 ## 3.1.4b7
 
 Beta on top of 3.1.4b6. Pairs with app 3.3.5b8 (Spotify in the M3 media library, confirmation exemptions, timer_list more info, tile features time-set and timer-progress); works with app 3.3.4 and later.

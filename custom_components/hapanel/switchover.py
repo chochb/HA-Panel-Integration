@@ -22,7 +22,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from . import installer, migrate, stargate_ui
+from . import android_sleep, installer, migrate, stargate_ui
 from .const import DOMAIN, is_shelly
 from .ha_compat import display_device
 
@@ -167,6 +167,8 @@ async def _async_to_original(hass: HomeAssistant, dev_id: str) -> None:
                 start = f"monkey -p {app} -c android.intent.category.LAUNCHER 1"
         await _shell(hass, host, title, [
             "settings put global adb_enabled 1",
+            # ab 3.1.4b8: Android's sleep values as before HA Panel (android_sleep.py)
+            *android_sleep.restore_cmds(dev),
             f"pm enable {home.split('/')[0]}",
             f"cmd package set-home-activity {home}",
             # ab 2.4.1b1: the app (2.48b2) keeps the original home and hands a HOME start over to it (HA-Panel#15)
@@ -176,6 +178,7 @@ async def _async_to_original(hass: HomeAssistant, dev_id: str) -> None:
         ])
     dev["app"] = "stargate"
     dev["original_home"] = home
+    android_sleep.forget(dev)
     hub._save()  # noqa: SLF001
 
 
@@ -189,6 +192,7 @@ async def async_to_stargate(hass: HomeAssistant, dev_id: str) -> None:
     async with installer.adb_open(hass, dev_id, host):
         await _shell(hass, host, title, [
             "settings put global adb_enabled 1",
+            *android_sleep.restore_cmds(dev),   # ab 3.1.4b8: Android's sleep values as before HA Panel
             f"cmd package set-home-activity {STARGATE_HOME}",
             f"pm enable {STARGATE}",
             f"appops set {STARGATE} SYSTEM_ALERT_WINDOW default",
@@ -200,6 +204,7 @@ async def async_to_stargate(hass: HomeAssistant, dev_id: str) -> None:
             f"am start -n {STARGATE_HOME}",
         ])
     dev["app"] = "stargate"
+    android_sleep.forget(dev)
     hub._save()  # noqa: SLF001
     _swap(hass, dev, to_shelly=True)
     await _shelly_entry(hass, dev, enable=True)
@@ -225,6 +230,7 @@ async def async_to_hapanel(hass: HomeAssistant, dev_id: str) -> None:
     except Exception as err:  # noqa: BLE001 – retried when the app connects
         _LOGGER.debug("Stargate display settings of %s not changed: %s", title, err)
     hub._save()  # noqa: SLF001
+    hub.android_sleep_off_later(dev_id)   # ab 3.1.4b8: saves Android's sleep values, then off
     await _shelly_entry(hass, dev, enable=False)
     if (device := _panel_device(hass, dev_id)) is not None and device.disabled_by:
         dr.async_get(hass).async_update_device(device.id, disabled_by=None)
@@ -238,6 +244,7 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
         await stargate_ui.async_restore(hass, host, dev)
         cmds = [
             "settings put global adb_enabled 1",
+            *android_sleep.restore_cmds(dev),   # ab 3.1.4b8: Android's sleep values as before HA Panel
             f"pm enable {STARGATE}",
             f"appops set {STARGATE} SYSTEM_ALERT_WINDOW default",
             f"pm disable-user --user 0 {installer.JAILBREAK_LAUNCHER}",
@@ -250,7 +257,7 @@ async def async_uninstall(hass: HomeAssistant, dev_id: str) -> None:
     else:
         # ab 1.4.0: no Stargate on Android tablets/NSPanel Pro – Android picks its own launcher again after uninstall
         # ab 2.4.3b2: an active device admin (NSPanel Pro) blocks the uninstall – the app gives it up first
-        cmds = [installer.ADMIN_OFF_CMD, f"am force-stop {PANEL}", f"pm uninstall {PANEL}"]
+        cmds = [*android_sleep.restore_cmds(dev), installer.ADMIN_OFF_CMD, f"am force-stop {PANEL}", f"pm uninstall {PANEL}"]
     async with installer.adb_open(hass, dev_id, host):
         await _shell(hass, host, title, cmds)
     ch = await installer.async_channel(hass, host, title)

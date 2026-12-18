@@ -28,7 +28,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 
-from . import adb as adb_mod, login
+from . import adb as adb_mod, android_sleep, login
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -173,11 +173,7 @@ NSPANEL_MODELS = frozenset({"px30_evb", "PX30_Android11"})
 # the command fails and is skipped.
 NSPANEL_RELAY_NODES = ("/sys/class/st_relay/relay1", "/sys/class/st_relay/relay2")
 NSPANEL_RELAY_CMD = "chmod 666 " + " ".join(NSPANEL_RELAY_NODES)
-# ab 2.4.6b2 (Int#32): Shelly Wall Displays – Android's own sleep off whenever the display connects (devices.
-# async_android_sleep_off); HA Panel decides alone when the screen dims or turns off. Same values as for the NSPanel.
-ANDROID_TIMEOUT_MAX = 2147483647
-ANDROID_SLEEP_CHECK = "settings get system screen_off_timeout; settings get global stay_on_while_plugged_in"
-ANDROID_SLEEP_OFF_CMD = f"settings put system screen_off_timeout {ANDROID_TIMEOUT_MAX}; settings put global stay_on_while_plugged_in 7"
+# ab 2.4.6b2 (Int#32) / 3.1.4b8: Android's own sleep off – once, previous values saved and restored (android_sleep.py)
 NSPANEL_ADMIN = f"{PANEL_PACKAGE}/{PANEL_PACKAGE}.AdminReceiver"
 NSPANEL_ADMIN_CMD = f"dpm set-active-admin --user 0 {NSPANEL_ADMIN}"
 # the app gives the admin up itself (dpm remove-active-admin only works for test apps); harmless without admin/older apps
@@ -186,10 +182,6 @@ NSPANEL_RIGHTS: tuple[str, ...] = (
     f"appops set {PANEL_PACKAGE} WRITE_SETTINGS allow",
     NSPANEL_RELAY_CMD,
     "settings put system screen_brightness_mode 0",
-    # ab 2.4.1b6 (HA-Panel#15): Android's own sleep off. Once Android has turned the screen off, a Gen1 does not wake on
-    # touch (restart needed); HA Panel switches the screen itself (light „Screen“, screensaver) and restores both values.
-    "settings put system screen_off_timeout 2147483647",
-    "settings put global stay_on_while_plugged_in 7",
     "pm disable-user --user 0 com.seaky.nspanelpro.tools",
     # ab 2.4.3b2 (HA-Panel#15): device admin with only "force-lock" – the app turns the screen off at once (lockNow)
     # instead of Android's 10 s minimum timeout after a touch; removed again before uninstalling (switchover)
@@ -204,6 +196,19 @@ async def _async_device_rights(adb: Any) -> tuple[str, ...]:
     except Exception:  # noqa: BLE001
         return ()
     return NSPANEL_RIGHTS if model in NSPANEL_MODELS else ()
+
+
+async def _async_android_sleep_off(adb: Any, host: str) -> None:
+    """Install: keep Android's sleep values for the device entry (android_sleep.py). NSPanel Pro: off right away
+    (ab 2.4.1b6, HA-Panel#15) – once Android has turned the screen off, a Gen1 does not wake on touch; the Shelly
+    displays get it with the first connect."""
+    try:
+        vals = android_sleep.parse(await adb.async_shell(android_sleep.CHECK_CMD))
+        android_sleep.remember(host, vals)
+        if vals is not None and not android_sleep.is_off(vals) and await _async_device_rights(adb):
+            await adb.async_shell(android_sleep.OFF_CMD)
+    except Exception:  # noqa: BLE001 – optional, like the other rights
+        _LOGGER.debug("Android sleep on %s not changed", host, exc_info=True)
 
 
 async def _async_start_rights(adb: Any) -> None:
@@ -285,6 +290,8 @@ async def async_install(hass: HomeAssistant, host: str, dashboard: str | None, u
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_failed",
                                      translation_placeholders={"error": str(err) or type(err).__name__}) from err
     await _async_start_rights(adb)
+    if not update_only:
+        await _async_android_sleep_off(adb, host)
     channel = "own"
     _LOGGER.info("HA Panel auf %s installiert über den eigenen adb-Zugang", host)
     if update_only:

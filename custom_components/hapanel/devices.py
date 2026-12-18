@@ -24,6 +24,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import (DATA_DEVICES, DOMAIN, DEVICES_STORAGE_KEY, SIGNAL_DEVICE_UPDATE, SIGNAL_GESTURE, SIGNAL_HW_EVENT, SIGNAL_NEW_DEVICE,
                     MODEL_VENDORS, SIGNAL_PROVIDERS, STORAGE_VERSION, device_label, is_shelly, model_name)
+from . import android_sleep
 from .ha_compat import add_connection, display_device
 
 _LOGGER = logging.getLogger(__name__)
@@ -405,8 +406,9 @@ class DeviceHub:
         if entry.get("model") == "NSPanelProGen2" and not (entry.get("hardware") or {}).get("relays"):
             self.hass.async_create_task(self.async_nspanel_relays(dev_id))
         # ab 2.4.6b2 (Int#32): Shelly – Android's own sleep must not compete with HA Panel (dimmed/black X1i)
+        # ab 3.1.4b8: only once after install / switching to HA Panel, previous values saved (android_sleep.py)
+        self.android_sleep_off_later(dev_id)
         if is_shelly(entry) and entry.get("app") != "stargate":
-            self.hass.async_create_background_task(self.async_android_sleep_off(dev_id), f"hapanel android sleep {dev_id}")
             # ab 3.0.1b5: Stargate's own brightness automation keeps running in the background – off while HA Panel runs
             self.hass.async_create_background_task(self.async_stargate_quiet(dev_id), f"hapanel stargate ui {dev_id}")
         # ab 3.0.1b8: Protokoll „ausführlich“, solange HAs Debug-Protokollierung für HA Panel an ist
@@ -924,23 +926,36 @@ class DeviceHub:
         except Exception as err:  # noqa: BLE001 – no adb: relays stay hidden
             _LOGGER.warning("NSPanel relays for %s not enabled: %s", dev_id, err)
 
-    async def async_android_sleep_off(self, dev_id: str) -> None:
-        """ab 2.4.6b2 (Int#32): Android's screen timeout to maximum and "stay awake while charging" back on, so only
-        HA Panel (light „Screen“, auto off, screensaver) turns the display off. Only while the screen is on: when the
-        app turned it off via the timeout (no goToSleep) it keeps the old values itself and restores them on wake-up.
-        Shelly Stargate's own display automation is switched off separately (async_stargate_quiet, ab 3.0.1b5)."""
-        from .installer import ANDROID_SLEEP_CHECK, ANDROID_SLEEP_OFF_CMD, ANDROID_TIMEOUT_MAX  # noqa: PLC0415
+    @callback
+    def android_sleep_off_later(self, dev_id: str) -> None:
+        """Shelly Wall Displays and NSPanel Pro: Android's sleep off, unless already done (values saved)."""
+        entry = self.devices.get(dev_id) or {}
+        sonoff = MODEL_VENDORS.get(str(entry.get("model") or "")) == "Sonoff"
+        if (is_shelly(entry) or sonoff) and entry.get("app") != "stargate" and android_sleep.KEY not in entry:
+            self.hass.async_create_background_task(self.async_android_sleep_off(dev_id), f"hapanel android sleep {dev_id}")
 
+    async def async_android_sleep_off(self, dev_id: str) -> None:
+        """ab 2.4.6b2 (Int#32): Android's screen timeout to maximum and "stay awake while charging" on, so only
+        HA Panel (light „Screen“, auto off, screensaver) turns the display off. ab 3.1.4b8: once after install or
+        switching to HA Panel; the previous values are saved in the device entry and written back when switching
+        away or uninstalling (android_sleep.py). Only while the screen is on: when the app turned it off via the
+        timeout (no goToSleep) the current values are the app's own. Shelly Stargate's own display automation is
+        switched off separately (async_stargate_quiet, ab 3.0.1b5)."""
         await asyncio.sleep(ANDROID_SLEEP_DELAY)  # first state message of the app (screen on/off)
+        dev = self.devices.get(dev_id)
+        if dev is None or android_sleep.KEY in dev:
+            return
         if not (self.screen.get(dev_id) or {}).get("on", True) or not (self.adb.get(dev_id) or {}).get("enabled"):
             return
         try:
-            out = await self._async_adb_cmd(dev_id, ANDROID_SLEEP_CHECK)
-            vals = [v.strip() for v in str(out or "").split()]
-            if len(vals) == 2 and vals[0] == str(ANDROID_TIMEOUT_MAX) and vals[1] not in ("0", "null"):
+            vals = android_sleep.parse(await self._async_adb_cmd(dev_id, android_sleep.CHECK_CMD))
+            if vals is None:
                 return
-            await self._async_adb_cmd(dev_id, ANDROID_SLEEP_OFF_CMD)
-            _LOGGER.info("Android sleep of %s off (was timeout %s, stay awake %s)", dev_id, *(vals + ["?", "?"])[:2])
+            if not android_sleep.is_off(vals):
+                await self._async_adb_cmd(dev_id, android_sleep.OFF_CMD)
+            if android_sleep.save(dev, (dev.get("network") or {}).get("ip"), vals):
+                self._save()
+            _LOGGER.info("Android sleep of %s off (saved timeout %s, stay awake %s)", dev_id, *dev[android_sleep.KEY])
         except Exception as err:  # noqa: BLE001 – optional; the app still keeps the screen on while it is in front
             _LOGGER.debug("Android sleep of %s not changed: %s", dev_id, err)
 

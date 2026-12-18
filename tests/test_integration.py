@@ -2167,37 +2167,50 @@ async def test_x1i_relay_2_disabled_by_default(hass: HomeAssistant, hass_ws_clie
 
 
 async def test_shelly_android_sleep_off(hass: HomeAssistant, monkeypatch) -> None:
-    """ab 2.4.6b2 (Int#32): Shelly – Android's own screen timeout off (only with screen on and adb on, only if needed)."""
+    """ab 2.4.6b2 (Int#32) / 3.1.4b7: Android's own screen timeout off once (screen and adb on), previous values saved
+    in the device entry and written back on switch/uninstall."""
+    from custom_components.hapanel import android_sleep
     from custom_components.hapanel import devices as devmod
     from custom_components.hapanel.devices import get_hub
-    from custom_components.hapanel.installer import ANDROID_SLEEP_CHECK, ANDROID_SLEEP_OFF_CMD
 
     await _setup(hass)
     hub = get_hub(hass)
+    hub.devices["sx"] = {"network": {"ip": "192.0.2.7"}}
     cmds: list[str] = []
-    answer = {"v": "60000\n0\n"}
+    answer = {"v": "60000\nnull\n"}
 
     async def adb_cmd(dev_id, cmd, wait=True):
         cmds.append(cmd)
-        return answer["v"] if cmd == ANDROID_SLEEP_CHECK else ""
+        return answer["v"] if cmd == android_sleep.CHECK_CMD else ""
 
     monkeypatch.setattr(hub, "_async_adb_cmd", adb_cmd)
     monkeypatch.setattr(devmod, "ANDROID_SLEEP_DELAY", 0)
-    hub.adb["sx"] = {"enabled": True}
-    hub.screen["sx"] = {"on": True}
-    await hub.async_android_sleep_off("sx")
-    assert cmds == [ANDROID_SLEEP_CHECK, ANDROID_SLEEP_OFF_CMD]
-    # already set: only the check
-    cmds.clear(); answer["v"] = "2147483647\n7\n"
-    await hub.async_android_sleep_off("sx")
-    assert cmds == [ANDROID_SLEEP_CHECK]
     # screen off (app may be using the timeout itself) or adb off: nothing
-    cmds.clear(); answer["v"] = "60000\n0\n"
+    hub.adb["sx"] = {"enabled": True}
     hub.screen["sx"] = {"on": False}
     await hub.async_android_sleep_off("sx")
     hub.screen["sx"] = {"on": True}; hub.adb["sx"] = {"enabled": False}
     await hub.async_android_sleep_off("sx")
     assert cmds == []
+    hub.adb["sx"] = {"enabled": True}
+    await hub.async_android_sleep_off("sx")
+    assert cmds == [android_sleep.CHECK_CMD, android_sleep.OFF_CMD]
+    assert hub.devices["sx"][android_sleep.KEY] == ["60000", "null"]
+    # saved: later connects change nothing
+    cmds.clear()
+    await hub.async_android_sleep_off("sx")
+    assert cmds == []
+    # switch away / uninstall: previous values back, then forgotten
+    assert android_sleep.restore_cmds(hub.devices["sx"]) == [
+        "settings put system screen_off_timeout 60000", "settings delete global stay_on_while_plugged_in"]
+    android_sleep.forget(hub.devices["sx"])
+    assert android_sleep.KEY not in hub.devices["sx"]
+    # values read on install win over the ones the first connect sees (already off)
+    android_sleep.remember("192.0.2.7", ["30000", "0"])
+    answer["v"] = "2147483647\n7\n"
+    await hub.async_android_sleep_off("sx")
+    assert cmds == [android_sleep.CHECK_CMD]
+    assert hub.devices["sx"][android_sleep.KEY] == ["30000", "0"]
 
 
 async def test_reonboard_after_forget(hass: HomeAssistant, hass_ws_client) -> None:
