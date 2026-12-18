@@ -752,3 +752,18 @@ def test_confirmation_button_texts_by_app_version():
     assert len(msgs("3.3.5b3")) == 2
     assert msgs("3.3.5b4") == []
     assert msgs("3.4") == []
+
+
+def test_confirmation_exemptions_by_app_version():
+    """exemptions liest die App ab 3.3.5b8, ältere melden sie."""
+    cfg = {"views": [{"cards": [{"type": "tile", "entity": "light.a", "tap_action": {
+        "action": "toggle", "confirmation": {"text": "Sicher?", "exemptions": [{"user": "abc"}]}}}]}]}
+
+    def msgs(version):
+        caps = copy.deepcopy(CAPS)
+        caps["app_version"] = version
+        return [f["message"] for f in analyzer._flatten(analyzer.analyze(cfg, "x", caps, lang="en")["tree"])
+                if "exemptions" in f["message"]]
+
+    assert len(msgs("3.3.5b5")) == 1
+    assert msgs("3.3.5b8") == []

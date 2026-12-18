@@ -307,6 +307,9 @@ class Analyzer:
             keys = ["title", "text"]
             if _app_key(self.caps.get("app_version")) >= _app_key("3.3.5b4"):
                 keys += ["confirm_text", "dismiss_text"]
+            # ab App 3.3.5b8: exemptions (Benutzer ohne Rückfrage, hui-action-handler)
+            if _app_key(self.caps.get("app_version")) >= _app_key("3.3.5b8"):
+                keys += ["exemptions"]
             self._keys(node, conf, path + ["confirmation"], keys, what=M("what_confirmation"))
 
     def _navigation(self, node: _Node, target: Any, path: PathT) -> None:

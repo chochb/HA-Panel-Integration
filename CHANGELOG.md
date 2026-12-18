@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.4b7
+
+Beta on top of 3.1.4b6. Pairs with app 3.3.5b8 (Spotify in the M3 media library, confirmation exemptions, timer_list more info, tile features time-set and timer-progress); works with app 3.3.4 and later.
+
+- **Confirmation exemptions**: `exemptions` in an action's `confirmation` is no longer reported as an unknown option when the display runs app 3.3.5b8 or later.
+- Wiki *Supported cards*: confirmation exemptions, `timer_list` more info, tile features `time-set` and `timer-progress`.
+
 ## 3.1.4b6
 
 Beta on top of 3.1.4b5. Pairs with app 3.3.5b7 (weather station in the screensaver); works with app 3.3.4 and later (older apps ignore the new settings).
