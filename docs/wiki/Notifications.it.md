@@ -180,7 +180,7 @@ vista, accanto ai tuoi badge normali:
   di `data.entity_id` come pop-up. In HA (*Badge live* › *Tocco su un badge*) puoi invertirlo: tocco = entità,
   pressione = attività.
 - **Musica** (dall'app 3.3.5b2 / integrazione 3.1.4): se `data.entity_id` è un lettore multimediale, il tocco (o il
-  gesto entità) segue *Badge live* › *Tocco sulla musica*: **Pop-up HOMEii** (predefinito) –
+  gesto entità) segue *Salvaschermo* › *Tocco sulla musica*: **Pop-up HOMEii** (predefinito) –
   [HOMEii Music Flow](HOMEii-Music-Flow.it.md) con il lettore toccato, impostazioni dalla scheda HOMEii della dashboard
   (senza HOMEii Flow Engine: più informazioni); **Apri pagina** – la vista scelta (anche sottoviste); **Più
   informazioni** – come prima. Vale anche per la musica nel salvaschermo. `data.card` o `clickAction` hanno la precedenza.

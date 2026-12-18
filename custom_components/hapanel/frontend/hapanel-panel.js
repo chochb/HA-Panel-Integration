@@ -526,6 +526,7 @@ const css = `
   .card-header.head-sw { display: flex; align-items: center; gap: 4px; padding-right: 16px; }
   .kmenu { background: none; border: 0; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 20px; line-height: 1;
            color: var(--secondary-text-color); flex: none; } .kmenu:hover { background: var(--secondary-background-color); }
+  .kcopy { display: inline-flex; align-items: center; justify-content: center; --mdc-icon-size: 20px; }
   .effect.bad { border-left-color: var(--error-color, #db4437); background: color-mix(in srgb, var(--error-color, #db4437) 10%, transparent); }
   .collapsed .card-header { padding-bottom: 12px; }
   .card-header.fold { min-height: 48px; padding-right: 16px; }
@@ -1324,8 +1325,12 @@ class HaPanelPanel extends HTMLElement {
     if (h0 && (h0.querySelector(".ct")?.childNodes[0]?.textContent ?? h0.childNodes[0]?.textContent)?.trim() === aname) {
       phead = h0; h0.remove(); h0.classList.add("phd");
       const body = c0.content && c0.contains(c0.content) ? c0.content : null;
+      // ab 3.1.5b4: der Kopierknopf bleibt beim ersten Abschnitt, der dafür die Überschrift „Allgemein“ bekommt
+      const cp = h0.querySelector(":scope > .kcopy");
+      if (cp) cp.remove();
       if (!body) lc[0] = this._el("div", { class: "offnote" }, this._t("{0} ist aus. Die Einstellungen bleiben erhalten.", aname));
       else if (!body.childElementCount) lc.shift();
+      else if (cp) c0.prepend(this._el("div", { class: "card-header head-sw" }, this._t("Allgemein"), this._el("span", { style: "flex:1" }), cp));
       else c0.classList.add("nohead");
     }
     if (cap) lc[0].classList.add("nohead");
@@ -1334,7 +1339,10 @@ class HaPanelPanel extends HTMLElement {
       this._el("button", { class: "back", type: "button", title: this._t("Zurück"), "aria-label": this._t("Zurück"),
         onclick: () => { if (this._subp) { this._closeSub(); return; } this._view = "nav"; this._modal = null; this._hideTip(); this._render(); } }, "←"),
       cap ? this._el("span", { class: "crumb" }, this._el("button", { type: "button", onclick: () => this._closeSub() }, aname), this._el("span", { class: "sep" }, "›"), this._el("span", {}, cap.g.title))
-        : (phead || this._el("span", { class: "ptitle" }, aname)), cap || phead?.querySelector(":scope > span[style]") ? null : this._el("span", { style: "flex:1" }), this._modePill(d)), w);
+        : (phead || this._el("span", { class: "ptitle" }, aname)),
+      // ab 3.1.5b4: Unterseite mit eigenen Einstellungen → Kopierknopf rechts im Seitenkopf
+      cap ? (cap.g.ids ? [this._el("span", { style: "flex:1" }), this._secBtn(cap.g.ids, cap.g.title)] : null)
+        : phead?.querySelector(":scope > span[style]") ? null : this._el("span", { style: "flex:1" }), this._modePill(d)), w);
     r.append(this._el("div", { class: `shell v-${this._view === "page" ? "page" : "nav"}` }, this._nav(d, areas, area), main));
     // Suche: breit in der Kopfzeile, schmal über der Bereichsliste
     if (!this._mq) { this._mq = matchMedia("(max-width: 870px)"); this._mq.addEventListener("change", () => this._render()); }
@@ -1498,7 +1506,7 @@ class HaPanelPanel extends HTMLElement {
     const old = this._dev && !["button", "update"].includes(domain) ? this._dev : null;
     const ids = old ? this._copyIds({ entity_id }, old) : [];
     const before = Object.fromEntries(ids.map((id) => [id, this._copyVal(old, id)]));
-    try { await this._hass.callService(domain, service, { entity_id, ...data }); this._msgEnt = ""; w.ok(); if (ids.length) this._offerAfter(old, ids, before); }
+    try { await this._hass.callService(domain, service, { entity_id, ...data }); this._msgEnt = ""; w.ok(); if (ids.length) { this._mark(old.id, ids); this._offerAfter(old, ids, before); } }
     catch (e) { w.fail(e.message || e); this._msgEnt = this._t("Fehler: {0}", e.message || e); this._render(); }
   }
 
@@ -1996,7 +2004,7 @@ class HaPanelPanel extends HTMLElement {
       if (open) this._subCap = { g: open, rows: rowsOf(open) };
     }
     return this._el("div", { class: "sublist" }, gs.map((g) => {
-      if (inl(g) && !(this._subp && this._subp.key === key)) { const c = this._card(g.title, null, ...rowsOf(g)); c.classList.add("ginl"); return c; }
+      if (inl(g) && !(this._subp && this._subp.key === key)) { const c = this._sec(this._card(g.title, null, ...rowsOf(g)), g.ids, g.title); c.classList.add("ginl"); return c; }
       const gi = this._el("span", { class: "gi" }); if (g.color) gi.style.setProperty("--gc", g.color);
       if (customElements.get("ha-icon")) { const i = document.createElement("ha-icon"); i.icon = g.icon || "mdi:tune-variant"; gi.append(i); } else gi.append("•");
       return this._el("button", { class: "navi", type: "button", onclick: () => this._openSub(key, g.id) }, gi,
@@ -2157,14 +2165,15 @@ class HaPanelPanel extends HTMLElement {
     const savePr = (changes) => this._call({ type: "hapanel/config/presence", device_id: d.id, changes });
     const PA = { none: this._t("nichts"), saver: this._t("Schoner"), off: this._t("Bildschirm aus"), on: this._t("Dashboard") };
     const screen = this._box(this._t("Bildschirm"), null, [this._effect(this._fxTiming(d))], ["screen", [
-      { id: "timing", icon: "mdi:timer-outline", color: "var(--blue-color, #2196f3)", title: this._t("Zeitablauf"),
+      { id: "timing", icon: "mdi:timer-outline", color: "var(--blue-color, #2196f3)", title: this._t("Zeitablauf"), ids: ["settings.auto_off", "settings.screen_saver_delay"],
         sum: autoOff === false ? this._t("bleibt an") : autoOff ? this._t("aus nach {0}", this._txt(d, "screen_saver_delay") || "–") : null,
         rows: [this._r(d, "auto_off"), autoOff === false ? null : this._sub(this._r(d, "screen_saver_delay")),
           d.is_shelly ? this._el("div", { class: "muted" }, this._t("Shelly: Bildschirm-Einstellungen in Shelly Stargate (Abdunkeln, Bildschirm aus) ausschalten. Stargate läuft im Hintergrund weiter und würde sonst eingreifen. Androids eigenen Bildschirm-Timeout schaltet HA Panel selbst ab.")) : null] },
       { id: "wake", icon: "mdi:gesture-tap-button", color: "var(--green-color, #4caf50)", title: this._t("Aufwecken"),
+        ids: ["settings.wake_on_touch", "settings.proximity_action", "settings.notification_action"],
         sum: this._sum(d, ["wake_on_touch", this._t("Berührung")], ["proximity_action", this._t("Annäherung")], ["notification_action", this._t("Mitteilung")]),
         rows: [this._effect(this._fxWake(d)), this._r(d, "wake_on_touch"), this._r(d, "proximity_action"), this._r(d, "notification_action")] },
-      { id: "presence", icon: "mdi:account-clock-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Bei Anwesenheit"),
+      { id: "presence", icon: "mdi:account-clock-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Bei Anwesenheit"), ids: ["presence.absent", "presence.present"],
         sum: p.enabled ? [this._t("weg: {0}", PA[p.absent || "none"]), this._t("da: {0}", PA[p.present || "none"])].join(" · ") : this._t("Anwesenheit aus"),
         rows: [p.enabled ? this._eyed(this._row(this._t("Bei Abwesenheit"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
           this._pick(p.absent || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["off", this._t("Bildschirm aus")]], (x) => savePr({ absent: x }))), d, "presence_absent")
@@ -2172,7 +2181,7 @@ class HaPanelPanel extends HTMLElement {
             this._el("button", { type: "button", onclick: () => this._goTo("presence") }, this._t("Ändern"))),
         p.enabled ? this._eyed(this._row(this._t("Solange jemand da ist"), { help: this._t("Weckt den Bildschirm und hält ihn dort, solange jemand da ist: Schoner = geht nicht aus, Dashboard = weder Schoner noch aus") },
           this._pick(p.present || "none", [["none", this._t("nichts")], ["saver", this._t("Schoner")], ["on", this._t("Dashboard")]], (x) => savePr({ present: x }))), d, "presence_present") : null] },
-      { id: "light", icon: "mdi:brightness-auto", color: "var(--amber-color, #ffc107)", title: this._t("Helligkeit"),
+      { id: "light", icon: "mdi:brightness-auto", color: "var(--amber-color, #ffc107)", title: this._t("Helligkeit"), ids: ["settings.auto_brightness", "settings.lux_dark", "settings.lux_bright"],
         sum: autoBr === false ? this._t("fest") : autoBr ? this._t("automatisch · {0}–{1} lx", this._numVal(d, "lux_dark") ?? "–", this._numVal(d, "lux_bright") ?? "–") : null,
         rows: [this._effect(this._fxLight(d)), this._modeHook(d, "brightness"), this._r(d, "auto_brightness"),
           ...(autoBr === false ? [] : [this._sub(this._r(d, "lux_dark")), this._sub(this._r(d, "lux_bright"))])] }]]);
@@ -2253,15 +2262,18 @@ class HaPanelPanel extends HTMLElement {
   _lookCard(d) {
     // ab 3.0.0b7 (HP-135): Untermenüs Aussehen, Anzeige, Leistung, Bedienung statt „Erweitert“
     const pb = d.settings?.prebuild_pages;
-    return this._box(this._t("Dashboard"), null, [this._r(d, "dashboard"), this._r(d, "home_on_wake")], ["look-dash", [
+    // ab 3.1.5b4: ids je Abschnitt für „Auf andere Displays übertragen“
+    return this._sec(this._box(this._t("Dashboard"), null, [this._r(d, "dashboard"), this._r(d, "home_on_wake")], ["look-dash", [
       { id: "look", icon: "mdi:palette-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Aussehen"),
+        ids: ["settings.theme", "settings.theme_mode", "settings.card_style", "auto_mode.source", "auto_mode.dark", "auto_mode.light"],
         sum: this._sum(d, ["theme"], ["theme_mode"], ["card_style"]), rows: [this._r(d, "theme"), this._r(d, "theme_mode"), this._r(d, "card_style")] },
-      { id: "view", icon: "mdi:arrow-expand", color: "var(--blue-color, #2196f3)", title: this._t("Anzeige"),
+      { id: "view", icon: "mdi:arrow-expand", color: "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["settings.header", "settings.zoom", "settings.animations"],
         sum: this._sum(d, ["header", this._t("Kopfzeile")], ["zoom", this._t("Zoom")], ["animations", this._t("Animationen")]), rows: [this._r(d, "header"), this._r(d, "zoom"), this._r(d, "animations")] },
-      { id: "perf", icon: "mdi:lightning-bolt-outline", color: "var(--orange-color, #ff9800)", title: this._t("Leistung"),
+      { id: "perf", icon: "mdi:lightning-bolt-outline", color: "var(--orange-color, #ff9800)", title: this._t("Leistung"), ids: ["settings.prebuild_pages"],
         sum: pb ? this._t("Vorladen: {0}", pb.value === "auto" ? this._t("Automatisch") : pb.value) : null, rows: [this._prebuild(d)] },
-      { id: "touch", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Bedienung"),
-        sum: this._sum(d, ["touch_sound", this._t("Tippton")]), rows: [this._r(d, "touch_sound")] }]]);
+      { id: "touch", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Bedienung"), ids: ["settings.touch_sound"],
+        sum: this._sum(d, ["touch_sound", this._t("Tippton")]), rows: [this._r(d, "touch_sound")] }]]),
+    ["settings.dashboard", "settings.home_on_wake", "settings.home_view"], this._t("Dashboard"));
   }
 
   // ab 0.61.0b10: Live-Badges unter Funktionen; ab 2.4.0 Akkuautomatik (nur Displays mit Akku)
@@ -2275,6 +2287,7 @@ class HaPanelPanel extends HTMLElement {
     const card = this._card(this._t("Anwesenheit"), { help: this._t("Melder, Personen, Geräte oder Bereiche sagen dem Display, ob jemand da ist. Was es dann tut, stellst du bei Live-Badges und unter Bildschirm ein.") });
     const c = card.content;
     this._headToggle(card, !!p.enabled, (on) => save({ enabled: on }), this._eyeFor(d, "presence_enabled"));
+    this._sec(card, ["presence.enabled", "presence.target", "presence.delay"], this._t("Anwesenheit"));
     if (!p.enabled) return card;
     c.append(this._effect(this._fxPresence(d)));
     c.append(this._targetPicker(p.target || {}, (t) => save({ target: t })));
@@ -2355,6 +2368,7 @@ class HaPanelPanel extends HTMLElement {
     const card = this._card(this._t("Akkuautomatik"), { help: this._t("Hält den Akku im Dauerbetrieb zwischen zwei Grenzen: Laden ein, wenn er leer wird, aus, wenn er voll genug ist. Schont den Akku.") });
     const c = card.content;
     this._headToggle(card, !!b.enabled, (on) => save({ enabled: on }), this._eyeFor(d, "battery_auto"));
+    this._sec(card, ["battery.enabled", "battery.start", "battery.stop"], this._t("Akkuautomatik"));
     const lvl = bs.level != null ? `${bs.level} %${bs.charging ? ` · ${this._t("lädt")}` : ""}` : "–";
     if (!b.enabled) { c.append(this._valRow(this._t("Akku"), lvl)); return card; }
     const method = b.method || "auto";
@@ -2369,7 +2383,7 @@ class HaPanelPanel extends HTMLElement {
     const M = { auto: this._t("Automatisch"), device: this._t("Gerät"), switch: this._t("Steckdose") };
     const sw = b.switch ? (this._hass.states[b.switch]?.attributes?.friendly_name || b.switch) : null;
     c.append(this._tiles("battery", [
-      { id: "via", icon: "mdi:power-plug-battery-outline", color: "var(--green-color, #4caf50)", title: this._t("Laden steuern über"),
+      { id: "via", icon: "mdi:power-plug-battery-outline", color: "var(--green-color, #4caf50)", title: this._t("Laden steuern über"), ids: ["battery.method", "battery.switch"],
         sum: [M[method], method !== "device" ? sw : null].filter(Boolean).join(" · "),
         rows: [this._row(this._t("Laden steuern über"), { help: this._t("Gerät: HA Panel stoppt das Android-eigene Laden. Geht nur mit Kernel-Schalter, meist root. Steckdose: schaltet das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.") },
           this._pick(method, [["auto", this._t("Automatisch")], ["device", this._t("Gerät")], ["switch", this._t("Steckdose")]], (x) => save({ method: x }))),
@@ -2377,7 +2391,7 @@ class HaPanelPanel extends HTMLElement {
           this._el("span", { class: "val" }, bs.charge_ctl ? this._t("ja") : this._t("nein (kein root)"))),
         method !== "device" ? this._row(this._t("Steckdose"), { help: this._t("Optional. Schalter, an dem das Netzteil hängt (switch, input_boolean, light)") },
           this._entityBtn(b.switch || "", { domains: ["switch", "input_boolean", "light", "fan"], label: this._t("Entität wählen") }, (x) => save({ switch: x }))) : null] },
-      via === "switch" ? { id: "offline", icon: "mdi:lan-disconnect", color: "var(--orange-color, #ff9800)", title: this._t("Bei Trennung einschalten"),
+      via === "switch" ? { id: "offline", icon: "mdi:lan-disconnect", color: "var(--orange-color, #ff9800)", title: this._t("Bei Trennung einschalten"), ids: ["battery.offline_on", "battery.offline_min"],
         sum: b.offline_on !== false ? this._t("nach {0} min", b.offline_min ?? 10) : this._t("aus"),
         rows: [this._row(this._t("Bei Trennung einschalten"), { help: this._t("Meldet sich das Display so lange nicht (Akku leer?), wird die Steckdose eingeschaltet") },
           this._toggle(b.offline_on !== false, (on) => save({ offline_on: on }))),
@@ -3078,6 +3092,116 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // ab 0.61.0: Kartenmenü im kleinen Overlay
+  // --- ab 3.1.5b4: Kopieren je Abschnitt ---
+  // Jeder Abschnitt (Karte, Kachel, Unterseite) nennt seine Einstellungen (ids "gruppe.schlüssel"). Der Knopf im Kopf öffnet
+  // ein Fenster: in dieser Sitzung Geändertes vorgewählt, der Rest des Abschnitts zuwählbar, Prüfung je Ziel wie im Kartenmenü.
+  // tests/test_cards.py prüft, dass jede übertragbare Einstellung (cards.universe) hier in einem Abschnitt steht.
+  _secBtn(ids, title) {
+    if (!ids?.length || !this._dev || this._modeLayerOf(this._dev) || this._others(this._dev).length === 0) return null;
+    const label = this._t("Auf andere Displays übertragen");
+    const icon = customElements.get("ha-icon") ? this._el("ha-icon", { icon: "mdi:content-copy" }) : "⧉";
+    return this._el("button", { class: "kmenu kcopy", type: "button", title: label, "aria-label": label,
+      onclick: (ev) => { ev.stopPropagation(); this._secOpen(ids, title); } }, icon);
+  }
+
+  _sec(card, ids, title) {
+    if (!card) return card;
+    card._ids = ids; card._secTitle = title;
+    const btn = this._secBtn(ids, title);
+    const head = card.querySelector(":scope > .card-header");
+    if (!btn || !head) return card;
+    head.classList.add("head-sw");
+    const sp = head.querySelector(":scope > span[style]");
+    if (sp) sp.after(btn); else head.append(this._el("span", { style: "flex:1" }), btn);
+    return card;
+  }
+
+  _mark(devId, ids) {
+    if (!devId || !ids?.length) return;
+    const s = (this._sess || (this._sess = {}))[devId] || (this._sess[devId] = new Set());
+    ids.forEach((i) => s.add(i));
+  }
+
+  _secOpen(ids, title) {
+    const d = this._dev;
+    if (!d) return;
+    const ok = new Set(this._data?.copy_ids || []);
+    const list = [...new Set(ids)].filter((i) => ok.has(i));
+    const changed = this._sess?.[d.id] || new Set();
+    this._secSt = { dev: d.id, ids: list, title, sel: new Set(list.filter((i) => changed.has(i))), tg: new Set(), prev: {}, excl: {}, res: null, busy: false };
+    this._openModal({ title: this._t("{0} übertragen", title), body: () => this._secBody() });
+  }
+
+  _secBody() {
+    const d = this._dev, s = this._secSt;
+    if (!d || !s || s.dev !== d.id) return [];
+    const changed = this._sess?.[d.id] || new Set();
+    const others = this._others(d);
+    const out = [];
+    if (s.res) out.push(this._el("div", { class: `effect${s.res.err ? " bad" : ""}` }, s.res.text,
+      s.res.undo && this._undoLeft(s.res.undo) ? this._el("button", { class: "t", style: "margin-left:8px", onclick: () => this._secUndo(d, s.res.undo) }, this._t("Rückgängig")) : null));
+    const item = (id) => this._el("label", {}, this._el("input", { type: "checkbox", checked: s.sel.has(id), onchange: (ev) => {
+      ev.target.checked ? s.sel.add(id) : s.sel.delete(id); s.prev = {}; s.excl = {}; this._secPreview();
+    } }), this._idLabel(id));
+    const ch = s.ids.filter((i) => changed.has(i)), rest = s.ids.filter((i) => !changed.has(i));
+    out.push(this._el("h3", {}, this._t("In dieser Sitzung geändert")),
+      ch.length ? this._el("div", { class: "checks" }, ...ch.map(item)) : this._el("p", { class: "muted" }, this._t("Hier hast du in dieser Sitzung nichts geändert.")));
+    if (rest.length) out.push(this._el("h3", {}, this._t("Weitere Einstellungen dieses Abschnitts")), this._el("div", { class: "checks" }, ...rest.map(item)));
+    out.push(this._el("h3", {}, this._t("Auf diese Displays")),
+      this._el("div", { class: "checks" }, ...others.map((o) => this._el("div", {},
+        this._el("label", {}, this._el("input", { type: "checkbox", checked: s.tg.has(o.id), onchange: (ev) => {
+          ev.target.checked ? s.tg.add(o.id) : s.tg.delete(o.id); this._secPreview();
+        } }), this._dname(o), o.online ? null : this._el("span", { class: "muted" }, " " + this._t("· getrennt"))),
+        s.tg.has(o.id) && s.sel.size ? this._findings(o.id, { prev: s.prev, excl: s.excl }) : null))));
+    out.push(this._el("button", { class: "t", disabled: !s.tg.size || !s.sel.size || s.busy, onclick: () => this._secCopy(d) }, this._t("Übernehmen")));
+    if (!s.sel.size) out.push(this._el("p", { class: "muted" }, this._t("Wähle mindestens eine Einstellung.")));
+    return out;
+  }
+
+  async _secPreview() {
+    const s = this._secSt, d = this._dev;
+    this._render();
+    if (!s || !d || !s.sel.size) return;
+    const targets = [...s.tg].filter((id) => !s.prev[id]);
+    if (!targets.length) return;
+    const sel = [...s.sel];
+    try {
+      const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, action: "preview", only: sel, targets });
+      if (this._secSt !== s || sel.join() !== [...s.sel].join()) return;  // inzwischen anders gewählt
+      Object.assign(s.prev, res.preview);
+    } catch (e) { s.res = { err: true, text: this._t("Fehler: {0}", e.message || e) }; }
+    this._render();
+  }
+
+  async _secCopy(d) {
+    const s = this._secSt;
+    if (!s) return;
+    const targets = [...s.tg];
+    const w = this._wait(this._t("Wird übernommen …"));
+    s.busy = true;
+    try {
+      const exclude = Object.fromEntries(targets.map((t) => [t, [...(s.excl[t] || [])]]));
+      const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, action: "copy", only: [...s.sel], targets, exclude });
+      this._data = await this._hass.callWS({ type: "hapanel/config/list" });
+      const nameOf = (id) => { const x = this._data.displays.find((y) => y.id === id); return x ? this._dname(x) : id; };
+      const skipped = Object.entries(res.skipped || {}).map(([id, keys]) => `${nameOf(id)}: ${keys.map((k) => this._labels.LABEL[k] || k).join(", ")}`);
+      const excluded = Object.entries(res.excluded || {}).map(([id, list]) => `${nameOf(id)}: ${list.map((f) => this._idLabel(f.id)).join(", ")}`);
+      s.res = { undo: { targets, until: Date.now() + 600000 }, text: this._t("Übernommen auf {0}.", targets.map(nameOf).join(", "))
+        + (excluded.length ? " " + this._t("Ausgelassen: {0}.", excluded.join("; ")) : "") + (skipped.length ? " " + this._t("Übersprungen: {0}.", skipped.join("; ")) : "") };
+      s.tg = new Set(); s.prev = {}; s.excl = {};
+      w.ok(null);
+    } catch (e) { s.res = { err: true, text: this._t("Fehler: {0}", e.message || e) }; w.fail(e.message || e); }
+    s.busy = false;
+    this._render();
+  }
+
+  async _secUndo(d, u) {
+    const s = this._secSt;
+    await this._undo(d, u);
+    if (s) s.res = { text: this._t("Rückgängig gemacht.") };
+    this._render();
+  }
+
   _cardMenu(title) {
     this._cardRes = null;
     this._cardSel = new Set(); this._cardPrev = {}; this._cardExcl = {};
@@ -3088,7 +3212,6 @@ class HaPanelPanel extends HTMLElement {
     const d = this._dev;
     if (!d) return [];
     const card = this._labels.CARD_MENU[title];
-    const others = this._others(d);
     const armed = this._armed === `card:${card}`;
     const out = [];
     if (this._cardRes) out.push(this._el("div", { class: `effect${this._cardRes.err ? " bad" : ""}` }, this._cardRes.text,
@@ -3099,27 +3222,16 @@ class HaPanelPanel extends HTMLElement {
         if (!armed) { this._armed = `card:${card}`; this._render(); setTimeout(() => { if (this._armed === `card:${card}`) { this._armed = null; this._render(); } }, 4000); return; }
         this._armed = null; this._cardAction(d, title, "reset", []);
       } }, armed ? this._t("Wirklich zurücksetzen?") : this._t("Zurücksetzen")));
-    if (others.length) {
-      // ab 3.1.5b3: je Ziel geprüft – was dort nicht wirkt oder etwas bricht, steht unter dem Display
-      const pick = (o, on) => { on ? this._cardSel.add(o.id) : this._cardSel.delete(o.id); this._cardPreview(d, title); };
-      out.push(this._el("h3", {}, this._t("Auf andere Displays übernehmen")),
-        this._el("p", { class: "muted" }, this._t("Übernimmt die Einstellungen dieser Karte. Vorher wird je Display geprüft, was dort nicht wirkt oder etwas kaputt machen würde.")),
-        this._el("div", { class: "checks" }, ...others.map((o) => this._el("div", {},
-          this._el("label", {},
-            this._el("input", { type: "checkbox", checked: this._cardSel.has(o.id), onchange: (ev) => pick(o, ev.target.checked) }),
-            this._dname(o), o.online ? null : this._el("span", { class: "muted" }, " " + this._t("· getrennt"))),
-          this._cardSel.has(o.id) ? this._findings(o.id) : null))),
-        this._el("button", { class: "t", disabled: !this._cardSel.size || this._cardBusy, onclick: () => this._cardAction(d, title, "copy", [...this._cardSel]) }, this._t("Übernehmen")));
-    }
+    // ab 3.1.5b4: Übertragen steht als Knopf an jedem Abschnitt (_secBtn), das Menü setzt nur noch zurück
     return out;
   }
 
   // Ergebnis der Prüfung für ein Ziel: Sperren/Übersprungenes als Text, Hinweise mit Haken „übernehmen“
-  _findings(target) {
-    const list = this._cardPrev?.[target];
+  _findings(target, st = { prev: this._cardPrev, excl: this._cardExcl }) {
+    const list = st.prev?.[target];
     if (!list) return this._el("div", { class: "muted find" }, this._t("Wird geprüft …"));
     if (!list.length) return this._el("div", { class: "muted find" }, this._t("Passt, alles wird übernommen."));
-    const ex = this._cardExcl[target] || (this._cardExcl[target] = new Set(list.filter((f) => f.level === "hint" && f.exclude).map((f) => f.id)));
+    const ex = st.excl[target] || (st.excl[target] = new Set(list.filter((f) => f.level === "hint" && f.exclude).map((f) => f.id)));
     return this._el("div", { class: "find" }, ...list.map((f) => {
       const text = `${this._idLabel(f.id)}: ${this._reason(f)}`;
       if (f.level === "hint" && !f.id.endsWith(".*"))
@@ -3129,27 +3241,43 @@ class HaPanelPanel extends HTMLElement {
     }));
   }
 
-  async _cardPreview(d, title) {
-    this._cardExcl = this._cardExcl || {};
-    const targets = [...this._cardSel].filter((id) => !this._cardPrev?.[id]);
-    this._render();
-    if (!targets.length) return;
-    try {
-      const res = await this._hass.callWS({ type: "hapanel/config/card", device_id: d.id, card: [].concat(this._labels.CARD_MENU[title]), action: "preview", targets });
-      this._cardPrev = { ...(this._cardPrev || {}), ...res.preview };
-    } catch (e) { this._cardRes = { err: true, text: this._t("Fehler: {0}", e.message || e) }; }
-    this._render();
-  }
-
   _idLabel(id) {
     const k = id.split(".")[1];
-    const own = { "saver.view": this._t("Ansicht im Schoner"), "saver.media": this._t("Medien"), "saver.entities": this._t("Info-Entitäten"),
-      "saver.photo_entities": this._t("Foto-Entitäten"), "saver.entity_names": this._t("Namen der Info-Entitäten"), "saver.gestures": this._t("Gesten im Schoner"),
-      "saver.*": this._t("Bildschirmschoner"), "badges.views": this._t("Ansichten mit Badge-Leiste"), "badges.saver": this._t("Im Bildschirmschoner"),
-      "badges.music_path": this._t("Seite bei Musik"), "badges.weather_path": this._t("Seite bei Wetter"), "gestures.keys": this._t("Tasten"),
-      "settings.home_view": this._t("Startseite"), "settings.zoom": this._t("Zoom") };
+    const t = (x) => this._t(x), c = (a, b) => `${this._t(a)}: ${this._t(b)}`;
+    // ab 3.1.5b4: alle übertragbaren Einstellungen (Bezeichnungen wie an ihren Zeilen; Teile mit „: “ verbunden)
+    const own = {
+      "auto_mode.source": t("Hell/Dunkel nach"), "auto_mode.dark": t("Dunkel ab"), "auto_mode.light": t("Hell ab"),
+      "badges.enabled": t("Live-Badges"), "badges.mode": t("Live-Aktivität zeigen"), "badges.views": t("Anzeigen auf"), "badges.row": t("Badge-Leiste einblenden"),
+      "badges.pos": t("Einsortieren"), "badges.saver": t("Im Bildschirmschoner"), "badges.saver_tap": t("Tippen im Schoner"), "badges.saver_mode": t("Modus-Symbol"),
+      "badges.badge_tap": t("Tippen auf ein Badge"), "badges.music_tap": t("Tippen auf Musik"), "badges.music_card": c("Tippen auf Musik", "Karte"),
+      "badges.music_path": c("Tippen auf Musik", "Seite"), "badges.weather_tap": t("Tippen auf Wetter"), "badges.weather_card": c("Tippen auf Wetter", "Karte"),
+      "badges.weather_path": c("Tippen auf Wetter", "Seite"),
+      "battery.enabled": t("Akkuautomatik"), "battery.start": t("Laden ein bei"), "battery.stop": t("Laden aus bei"), "battery.method": t("Laden steuern über"),
+      "battery.switch": t("Steckdose"), "battery.offline_on": t("Bei Trennung einschalten"), "battery.offline_min": c("Bei Trennung einschalten", "Nach"),
+      "gestures.list": t("Gesten"), "gestures.keys": t("Tasten"),
+      "presence.enabled": t("Anwesenheit"), "presence.target": c("Anwesenheit", "Melder"), "presence.delay": t("Abwesend nach"), "presence.absent": t("Bei Abwesenheit"),
+      "presence.present": t("Solange jemand da ist"), "presence.live": t("Nur bei Anwesenheit"), "presence.*": t("Anwesenheit"),
+      "saver.after": t("Zeit bis Schoner"), "saver.content": t("Inhalt"), "saver.view": t("Ansicht im Schoner"), "saver.clock": c("Uhr", "Art"), "saver.seconds": t("Sekunden"),
+      "saver.date": t("Datum"), "saver.time_format": t("Zeitformat"), "saver.face_style": t("Zifferblatt"), "saver.ticks": t("Markierungen"), "saver.border": t("Rand"),
+      "saver.seconds_motion": t("Sekundenzeiger"), "saver.clock_backdrop": c("Uhr", "Hintergrund"), "saver.clock_date": t("Datum in der Uhr"),
+      "saver.weather": t("Wetter"), "saver.station_temperature": c("Wetterstation", "Temperatur"), "saver.station_humidity": c("Wetterstation", "Luftfeuchte"),
+      "saver.station_rain": c("Wetterstation", "Regen"), "saver.entities": t("Info-Entitäten"), "saver.entity_content": c("Info-Entitäten", "Inhalt"),
+      "saver.entity_multiline": t("Mehrzeilig"), "saver.entity_names": t("Namen der Info-Entitäten"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
+      "saver.media_cover": t("Cover anzeigen"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
+      "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
+      "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
+      "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"),
+      "saver.motif_topics": t("Motiv"), "saver.change_timer": t("Nach Zeit"), "saver.photo_interval": t("Wechsel nach"), "saver.change_phase": t("Bei Tageszeitwechsel"),
+      "saver.change_weather": t("Bei Wetterwechsel"), "saver.photo_transition": t("Übergang"), "saver.transition_ms": t("Übergangsdauer"), "saver.backdrop": t("Hinterlegung"),
+      "saver.backdrop_opacity": t("Deckkraft der Hinterlegung"), "saver.forecast_photo": t("Vorhersage-Bild"), "saver.weather_fx": t("Bewegtes Wetter"), "saver.*": t("Bildschirmschoner"),
+      "voice.enabled": t("Sprachassistent"), "voice.wake_word": t("Aktivwort"), "voice.wake_word_2": t("Zweites Aktivwort"), "voice.sensitivity": t("Empfindlichkeit"),
+      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.color": t("Farbe"),
+      "voice.sensitivity_2": c("Zweites Aktivwort", "Empfindlichkeit"), "voice.tone_2": c("Zweites Aktivwort", "Ton"), "voice.tone_volume_2": c("Zweites Aktivwort", "Lautstärke"),
+      "voice.color_2": c("Zweites Aktivwort", "Farbe"),
+      "settings.home_view": t("Startseite"), "settings.zoom": t("Zoom") };
     return own[id] || this._labels.LABEL[k] || k;
   }
+
 
   _reason(f) {
     switch (f.reason) {
@@ -3165,6 +3293,7 @@ class HaPanelPanel extends HTMLElement {
       case "keys_missing": return this._t("diese Tasten fehlen dort: {0}", (f.detail || []).map((s) => this._kSrc(s)).join(", "));
       case "model": return this._t("anderes Modell, die Stufe passt dort evtl. nicht");
       case "room": return this._t("gehört meist zum Raum");
+      case "presence_off": return this._t("dort ist Anwesenheit aus; gilt, sobald sie an ist");
       default: return f.reason;
     }
   }
@@ -3218,6 +3347,9 @@ class HaPanelPanel extends HTMLElement {
     if (g === "badges") return d.badges?.[k];
     if (g === "voice") return d.voice?.[k];
     if (g === "gestures") return k === "list" ? d.gestures : d.keys;
+    if (g === "presence") return d.presence?.[k];
+    if (g === "battery") return d.battery_auto?.[k];
+    if (g === "auto_mode") return d.auto_mode?.[k];
     return undefined;
   }
 
@@ -3230,6 +3362,7 @@ class HaPanelPanel extends HTMLElement {
     else if (msg.type === "hapanel/config/voice") ids = Object.keys(msg.changes || {}).map((k) => `voice.${k}`);
     else if (msg.type === "hapanel/config/gestures") ids = ["gestures.list"];
     else if (msg.type === "hapanel/config/keys") ids = ["gestures.keys"];
+    else if (["presence", "battery", "auto_mode"].some((g) => msg.type === `hapanel/config/${g}`)) ids = Object.keys(msg.changes || {}).map((k) => `${msg.type.split("/")[2]}.${k}`);
     else if (msg.entity_id && d) { const k = Object.entries(d.entities || {}).find(([, e]) => e === msg.entity_id)?.[0]; if (k) ids = [`settings.${k}`]; }
     return ids.filter((id) => ok.has(id));
   }
@@ -3508,8 +3641,11 @@ class HaPanelPanel extends HTMLElement {
       // ab 3.0.0b9 (HP-135): Inhalte als Kacheln; Einstellungen öffnen darunter statt im Fenster
       const WI = { clock: ["mdi:clock-outline", "var(--blue-color, #2196f3)", this._t("Uhr")], weather: ["mdi:weather-partly-cloudy", "var(--amber-color, #ffc107)", this._t("Wetter")],
         entities: ["mdi:information-outline", "var(--green-color, #4caf50)", this._t("Info-Entitäten")], media: ["mdi:music-note-outline", "var(--purple-color, #9c27b0)", this._t("Wiedergabe")] };
+      const WIDS = { clock: ["saver.clock", "saver.seconds", "saver.date", "saver.time_format", "saver.face_style", "saver.ticks", "saver.border", "saver.seconds_motion",
+        "saver.clock_backdrop", "saver.clock_date"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
+        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover"] };
       for (const k of ["clock", "weather", "entities", "media"])
-        widgets.push({ id: k, icon: WI[k][0], color: WI[k][1], title: WI[k][2], sum: sum[k], rows: () => this._svBody(k) });
+        widgets.push({ id: k, icon: WI[k][0], color: WI[k][1], title: WI[k][2], sum: sum[k], rows: () => this._svBody(k), ids: WIDS[k] });
     }
     // ab 2.4.7b6 (HP-115): Gesten im Schoner (App ab 2.54b5); ab 3.0.0b7 (HP-135) als Untermenü-Kacheln statt „Erweitert“
     const gLock = this._rule(d, "saver_gestures");
@@ -3524,17 +3660,21 @@ class HaPanelPanel extends HTMLElement {
         gRows.push(this._sub(this._row(l, null, this._select(ga[k] || GD[k], GA, (x) => save({ gesture_actions: { ...GD, ...ga, [k]: x } })))));
       gRows.push(this._el("div", { class: "muted" }, this._t("„An HA senden“ löst die Ereignis-Entität Wischen bzw. Tippen aus (z. B. „Im Bildschirmschoner nach links wischen“).")));
     }
+    // ab 3.1.5b4: „Tippen auf Musik/Wetter“ hier (gilt vor allem im Schoner), gespeichert weiter bei den Live-Badges
+    const saveB = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
+    const taps = v.content !== "dashboard" ? [this._tapTile("music", d, d.badges || {}, saveB), this._tapTile("weather", d, d.badges || {}, saveB)] : [];
     const mainAdv = [...widgets,
-      { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--green-color, #4caf50)", title: this._t("Gesten im Schoner"),
+      { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--green-color, #4caf50)", title: this._t("Gesten im Schoner"), ids: ["saver.gestures", "saver.gesture_actions"],
         sum: gLock ? this._t("Gesperrt") : v.gestures !== false ? this._t("an") : this._t("aus"), rows: gRows },
-      { id: "dim", icon: "mdi:brightness-6", color: "var(--amber-color, #ffc107)", title: this._t("Helligkeit im Schoner"),
+      { id: "dim", icon: "mdi:brightness-6", color: "var(--amber-color, #ffc107)", title: this._t("Helligkeit im Schoner"), ids: ["saver.dim"],
         sum: v.dim ? `${v.dim} %` : this._t("wie im Dashboard"), rows: [this._eyed(this._row(this._t("Helligkeit im Schoner"), { help: this._t("0 = wie im Dashboard") }, num("dim", 0, 100, 5, "%")), d, "saver_dim")] },
-      v.content !== "dashboard" ? { id: "layout", icon: "mdi:view-dashboard-edit-outline", color: "var(--blue-color, #2196f3)", title: this._t("Anordnung"),
+      v.content !== "dashboard" ? { id: "layout", icon: "mdi:view-dashboard-edit-outline", color: "var(--blue-color, #2196f3)", title: this._t("Anordnung"), ids: ["saver.positions", "saver.sizes"],
         sum: Object.keys(v.positions || {}).length || Object.keys(v.sizes || {}).length ? this._t("angepasst") : this._t("Vorgabe"),
         rows: [this._row(this._t("Anordnung"), { help: this._t("Lage und Größe aller Inhalte auf die Vorgabe zurücksetzen") },
-          this._el("button", { class: "t", onclick: () => save({ positions: {}, sizes: {} }) }, this._t("Zurücksetzen")))] } : null];
+          this._el("button", { class: "t", onclick: () => save({ positions: {}, sizes: {} }) }, this._t("Zurücksetzen")))] } : null, ...taps];
     const content = this._box(this._t("Bildschirmschoner"), this._t("Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Wann er kommt: Bildschirm › Zeitablauf."),
       main, ["saver-main", mainAdv]);
+    this._sec(content, ["saver.after", "saver.content", "saver.view"], this._t("Bildschirmschoner"));
     // ab 0.64.0 (R9): einziger Ein/Aus-Schalter des Schoners
     this._headToggle(content, true, (on) => save({ enabled: on }), this._eyeFor(d, "saver_enabled"), "saver_enabled");
 
@@ -3641,10 +3781,11 @@ class HaPanelPanel extends HTMLElement {
       const BD = { tiles: this._t("Kacheln"), scrim: this._t("Weicher Verlauf"), none: this._t("Keine") };
       const groups = [
         { id: "change", icon: "mdi:image-sync-outline", color: "var(--blue-color, #2196f3)", title: this._t("Bildwechsel"),
+          ids: ["saver.change_timer", "saver.photo_interval", "saver.change_phase", "saver.change_weather", "saver.photo_transition", "saver.transition_ms"],
           sum: [trig.join(" · ") || null, grid ? null : ({ fade: this._t("Überblenden"), kenburns: this._t("Überblenden + langsamer Zoom"), cut: this._t("Harter Schnitt") }[v.photo_transition || "fade"])].filter(Boolean).join(" · "), rows: chg },
-        { id: "look", icon: "mdi:contrast-circle", color: "var(--amber-color, #ffc107)", title: this._t("Lesbarkeit"),
+        { id: "look", icon: "mdi:contrast-circle", color: "var(--amber-color, #ffc107)", title: this._t("Lesbarkeit"), ids: ["saver.backdrop", "saver.backdrop_opacity"],
           sum: [BD[v.backdrop || "tiles"], (v.backdrop_opacity ?? -1) < 0 ? this._t("Automatisch") : `${v.backdrop_opacity} %`].join(" · "), rows: look },
-        { id: "weather", icon: "mdi:weather-partly-rainy", color: "var(--green-color, #4caf50)", title: this._t("Wetter-Darstellung"),
+        { id: "weather", icon: "mdi:weather-partly-rainy", color: "var(--green-color, #4caf50)", title: this._t("Wetter-Darstellung"), ids: ["saver.forecast_photo", "saver.weather_fx"],
           sum: [this._t("Bewegtes Wetter {0}", on(v.weather_fx !== false)), this._t("Vorhersage-Bild {0}", on(!!v.forecast_photo))].join(" · "), rows: wx },
         { id: "access", icon: "mdi:key-outline", color: "var(--grey-color, #9e9e9e)", title: src === "own" ? this._t("Weitere Quellen") : this._t("Zugang Pixabay"),
           sum: src === "own" ? this._t("Bild-URL") : this._pixabay ? this._t("Schlüssel hinterlegt") : null, rows: access }];
@@ -3652,7 +3793,8 @@ class HaPanelPanel extends HTMLElement {
       const tb = tries.filter(Boolean);
       if (tb.length) groups.push({ id: "try", icon: "mdi:play-circle-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Ausprobieren"),
         sum: this._t("Bild, Wetter, Tageszeit"), rows: [this._el("div", { class: "muted" }, this._t("Wirkt nur, solange der Schoner läuft.")), ...tb] });
-      photos = this._box(this._t("Fotos"), null, rows, ["saver-photos", groups]);
+      photos = this._sec(this._box(this._t("Fotos"), null, rows, ["saver-photos", groups]), ["saver.photo_source", "saver.photos", "saver.photo_entities", "saver.entity_layout",
+        "saver.entity_refresh", "saver.photo_fit", "saver.weather_source", "saver.photo_motifs", "saver.motif_topics"], this._t("Fotos"));
     }
 
     return [[content], [photos]];
@@ -3853,7 +3995,7 @@ class HaPanelPanel extends HTMLElement {
     const prRow = pr.enabled ? this._row(this._t("Live-Aktivitäten und Badges nur bei Anwesenheit"), { help: this._t("Ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter (keine Leiste, kein Badge, auch nicht im Schoner) und erscheinen, sobald jemand da ist") },
       this._toggle(pr.live !== false, (on) => this._call({ type: "hapanel/config/presence", device_id: d.id, changes: { live: on } })))
       : this._row(this._t("Nur bei Anwesenheit"), { help: this._t("Anwesenheit im Bereich Anwesenheit einschalten, dann erscheinen Live-Aktivitäten und Badges nur, wenn jemand da ist") }, this._el("span", { class: "val" }, this._t("aus")));
-    if (b.enabled === false) { c.append(prRow); return card; }
+    if (b.enabled === false) { c.append(prRow); return this._sec(card, ["badges.enabled", "presence.live"], this._t("Live-Badges")); }
     c.append(this._effect(this._fxBadges(d)));
     c.append(prRow);
     // ab 2.4.0 (HP-116): gleich als Badge statt Leiste; Live-Badges auch im Bildschirmschoner
@@ -3868,7 +4010,7 @@ class HaPanelPanel extends HTMLElement {
     const POS = { start: this._t("Links"), center: this._t("Mittig"), end: this._t("Rechts") };
     const bLock = this._rule(d, "badges_saver");  // ab 3.1.0 (HP-146): ohne Schoner gesperrt
     c.append(this._tiles("look-badges", [
-      { id: "saver", icon: "mdi:monitor-star", color: "var(--purple-color, #9c27b0)", title: this._t("Im Bildschirmschoner"),
+      { id: "saver", icon: "mdi:monitor-star", color: "var(--purple-color, #9c27b0)", title: this._t("Im Bildschirmschoner"), ids: ["badges.saver", "badges.saver_tap", "badges.saver_mode"],
         sum: [b.saver ? (b.saver_tap === "close" ? this._t("an · Schoner beenden") : this._t("an · Schoner bleibt")) : this._t("aus"), b.saver_mode ? this._t("Modus-Symbol") : null].filter(Boolean).join(" · "),
         rows: [this._eyed(this._row(this._t("Im Bildschirmschoner"), { help: this._t("Laufende Live-Aktivitäten als Badges auch im Bildschirmschoner zeigen"), lock: bLock?.why, lockGo: bLock?.go },
       this._toggle(!!b.saver && !bLock, (on) => save({ saver: on }))), d, "live_saver"), b.saver && !bLock ? this._sub(this._row(this._t("Tippen im Schoner"), { help: this._t("Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.") },
@@ -3876,18 +4018,17 @@ class HaPanelPanel extends HTMLElement {
       // ab 3.0.1rc1 (App ab 3.1rc2): Modus-Symbol links in der Badge-Leiste des Schoners
       this._row(this._t("Modus-Symbol"), { help: this._t("Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners") },
         this._toggle(!!b.saver_mode, (on) => save({ saver_mode: on })))] },
-      { id: "row", icon: "mdi:dots-horizontal-circle-outline", color: "var(--blue-color, #2196f3)", title: this._t("Badge-Leiste"),
+      { id: "row", icon: "mdi:dots-horizontal-circle-outline", color: "var(--blue-color, #2196f3)", title: this._t("Badge-Leiste"), ids: ["badges.views", "badges.row", "badges.pos"],
         sum: [sel.length && sel.length < opts.length ? this._t("{0} Seiten", sel.length) : this._t("Alle Seiten"), POS[b.pos || "center"]].join(" · "),
         rows: [this._row(this._t("Anzeigen auf"), { help: this._t("Auf welchen Seiten des Dashboards die Live-Badges erscheinen") }, opts.length > 1 ? multi : this._el("span", { class: "val" }, this._t("Alle Seiten"))),
       this._row(this._t("Badge-Leiste einblenden"), { help: this._t("Hat eine Ansicht keine Badges, wird für die Live-Badges eine Leiste eingeblendet (ohne laufende Aktivität unsichtbar)") },
         this._toggle(b.row !== false, (on) => save({ row: on }))),
       this._row(this._t("Einsortieren"), { help: this._t("Wo die Live-Badges in der Badge-Leiste stehen: links vor den vorhandenen Badges, mittig dazwischen oder rechts dahinter. Gilt nur für Ansichten mit Badge-Leiste.") }, this._pick(b.pos || "center", [["start", this._t("Links vom ersten Badge")], ["center", this._t("Mittig")], ["end", this._t("Rechts vom letzten Badge")]], (x) => save({ pos: x })))] },
-      { id: "tap", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Tippen auf ein Badge"),
+      { id: "tap", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Tippen auf ein Badge"), ids: ["badges.badge_tap"],
         sum: b.badge_tap === "entity" ? this._t("Entität öffnen") : this._t("Aktivität öffnen"), rows: [this._row(this._t("Tippen auf ein Badge"), { help: this._t("Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.") },
-      this._pick(b.badge_tap || "live", [["live", this._t("Aktivität öffnen")], ["entity", this._t("Entität öffnen")]], (x) => save({ badge_tap: x })))] },
-      // ab 3.1.4b3 (App ab 3.3.5b2): Tippen auf Musik; ab 3.1.5b1 (App ab 3.3.6b1) auch Wetter, beliebige Karte
-      this._tapTile("music", d, b, save), this._tapTile("weather", d, b, save)]));
-    return card;
+      this._pick(b.badge_tap || "live", [["live", this._t("Aktivität öffnen")], ["entity", this._t("Entität öffnen")]], (x) => save({ badge_tap: x })))] }]));
+    // ab 3.1.4b3/3.1.5b1: Tippen auf Musik/Wetter; ab 3.1.5b4 in der Schoner-Karte (_saver)
+    return this._sec(card, ["badges.enabled", "badges.mode", "presence.live"], this._t("Live-Badges"));
   }
 
   // ab 3.1.4b3: Kachel „Tippen auf Musik“ (Live-Badge/-Aktivität eines Mediaplayers, Medien im Bildschirmschoner);
@@ -3929,9 +4070,10 @@ class HaPanelPanel extends HTMLElement {
     const path = b[`${kind}_path`];
     const sum = mode === "page" ? (path ? `${MODES.page} · ${path}` : this._t("Seite fehlt"))
       : mode === "card" ? `${MODES.card} · ${card === HOMEII ? "HOMEii" : card.replace(/^custom:/, "")}` : MODES[mode];
+    const ids = music ? ["badges.music_tap", "badges.music_card", "badges.music_path"] : ["badges.weather_tap", "badges.weather_card", "badges.weather_path"];
     return music
-      ? { id: "music", icon: "mdi:music-circle-outline", color: "var(--deep-orange-color, #ff6f22)", title, sum, rows }
-      : { id: "weather", icon: "mdi:weather-partly-cloudy", color: "var(--light-blue-color, #03a9f4)", title, sum, rows };
+      ? { id: "music", icon: "mdi:music-circle-outline", color: "var(--deep-orange-color, #ff6f22)", title, sum, rows, ids }
+      : { id: "weatherTap", icon: "mdi:weather-partly-cloudy", color: "var(--light-blue-color, #03a9f4)", title, sum, rows, ids };
   }
 
   // --- Sprachassistent (HP-085) ---
@@ -3961,13 +4103,13 @@ class HaPanelPanel extends HTMLElement {
     const gRows = () => [...list.map((g, i) => this._row(g.name, { status: `${this._gLabel(g.seq.split(","))} · ${this._gAct(g)}` },
       this._el("button", { class: "t", onclick: () => this._gOpen(d, i) }, this._t("Bearbeiten")))),
       list.length ? null : this._el("div", { class: "muted" }, this._t("Keine Gesten angelegt.")), add(() => this._gOpen(d, -1))];
-    if (!srcs.length) { c.append(...gRows().filter(Boolean)); return card; }
+    if (!srcs.length) { c.append(...gRows().filter(Boolean)); return this._sec(card, ["gestures.list"], this._t("Gesten")); }
     const kRows = () => [...keys.map((k, i) => this._row(this._kSrc(k.source), { status: `${this._kPress(k.press)} · ${this._gAct(k)}` },
       this._el("button", { class: "t", onclick: () => this._kOpen(d, i) }, this._t("Bearbeiten")))),
       keys.length ? null : this._el("div", { class: "muted" }, this._t("Keine Taste belegt – alle melden nur ihr Ereignis an HA.")), add(() => this._kOpen(d, -1))];
     c.append(this._tiles("gestures", [
-      { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--blue-color, #2196f3)", title: this._t("Gesten"), sum: this._t("{0} belegt", list.length), rows: gRows(), help: false },
-      { id: "keys", icon: "mdi:gesture-tap-button", color: "var(--purple-color, #9c27b0)", title: this._t("Tasten"), sum: this._t("{0} belegt", keys.length), rows: [this._keysNote(d), ...kRows()], help: false }]));
+      { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--blue-color, #2196f3)", title: this._t("Gesten"), sum: this._t("{0} belegt", list.length), rows: gRows(), help: false, ids: ["gestures.list"] },
+      { id: "keys", icon: "mdi:gesture-tap-button", color: "var(--purple-color, #9c27b0)", title: this._t("Tasten"), sum: this._t("{0} belegt", keys.length), rows: [this._keysNote(d), ...kRows()], help: false, ids: ["gestures.keys"] }]));
     return card;
   }
 
@@ -4145,6 +4287,7 @@ class HaPanelPanel extends HTMLElement {
     const card = this._card(this._t("Sprachassistent"), { help: this._t("Aktivwort auf dem Display, Antwort vom Assistenten in HA") });
     const c = card.content;
     this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }), this._eyeFor(d, "voice_assistant"), "voice_assistant");
+    this._sec(card, ["voice.enabled", "voice.wake_word", "voice.wake_word_2"], this._t("Sprachassistent"));
     if (!v.enabled) return card;
     c.append(this._eyed(this._row(this._t("Aktivwort"), { help: this._t("Den Assistenten wählt die Entität „Assistent“ des Displays") }, this._pick(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))), d, "voice_wake_word"));
     // ab 3.0.2b5 (HA-Panel#48): zweites Aktivwort mit eigenem Assistenten (wie Voice PE)
@@ -4153,6 +4296,7 @@ class HaPanelPanel extends HTMLElement {
       this._pick(ww2, [["off", this._t("Aus")], ...Object.entries(d.wake_words || {}).filter(([k]) => k !== v.wake_word)], (w) => save({ wake_word_2: w }))), d, "voice_wake_word_2"));
     // ab 3.0.0b7 (HP-135): Untermenü „Erkennung“ statt „Erweitert“
     c.append(this._tiles("features-voice", [{ id: "detect", icon: "mdi:microphone-settings", color: "var(--blue-color, #2196f3)", title: this._t("Erkennung"),
+      ids: ["voice.sensitivity", "voice.sound", "voice.tone", "voice.tone_volume"],
       sum: [this._t("Empfindlichkeit {0} %", v.sensitivity ?? "–"), v.sound ? toneName(v.tone) : this._t("Ton {0}", this._t("aus"))].join(" · "), rows: [
         this._eyed(this._row(this._t("Empfindlichkeit"), { help: this._t("Höher: erkennt leiser und weiter weg, aber öfter versehentlich") },
           this._num(v.sensitivity, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ sensitivity: x }))), d, "voice_sensitivity"),
@@ -4164,13 +4308,14 @@ class HaPanelPanel extends HTMLElement {
         v.sound ? this._eyed(this._row(this._t("Lautstärke"), null,
           this._num(v.tone_volume ?? 100, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ tone_volume: x }))), d, "voice_tone_volume") : null] },
       // ab 3.0.2b2 (HA-Panel#48): optischer Hinweis – Leuchtrand am Bildschirmrand und/oder Blase unten mit Text (App ab 3.2b3)
-      { id: "visual", icon: "mdi:television-ambient-light", color: colors[v.color] || "var(--blue-color, #2196f3)", title: this._t("Anzeige"),
+      { id: "visual", icon: "mdi:television-ambient-light", color: colors[v.color] || "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["voice.visual", "voice.color"],
         sum: visuals[v.visual || "off"], rows: [
           this._eyed(this._row(this._t("Optischer Hinweis"), { help: this._t("Leuchtrand: Bildschirmrand leuchtet beim Zuhören, Lichtbogen beim Verarbeiten, kurz grün bei der Antwort. Blase: Symbol unten mit erkanntem Satz und Antwort.") },
             this._pick(v.visual || "off", Object.entries(visuals), (x) => save({ visual: x }))), d, "voice_visual"),
           (v.visual || "off") !== "off" ? this._eyed(this._row(this._t("Farbe"), { help: this._t("Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde") },
             this._pick(v.color || "blue", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color: x }))), d, "voice_color") : null] },
       ww2 !== "off" ? { id: "ww2", icon: "mdi:account-voice", color: colors[v.color_2] || "var(--purple-color, #926bc7)", title: (d.wake_words || {})[ww2] || this._t("Zweites Aktivwort"),
+        ids: ["voice.sensitivity_2", "voice.tone_2", "voice.tone_volume_2", "voice.color_2"],
         sum: [this._t("Empfindlichkeit {0} %", v.sensitivity_2 ?? "–"), v.sound ? toneName(v.tone_2) : this._t("Ton {0}", this._t("aus"))].join(" · "), rows: [
           this._eyed(this._row(this._t("Empfindlichkeit"), null,
             this._num(v.sensitivity_2 ?? 50, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ sensitivity_2: x }))), d, "voice_sensitivity_2"),
@@ -4229,7 +4374,7 @@ class HaPanelPanel extends HTMLElement {
     const ids = old ? this._copyIds(msg, old) : [];
     try {
       const res = await this._hass.callWS(msg);
-      if (ids.length) this._offerAfter(old, ids);
+      if (ids.length) { this._mark(old.id, ids); this._offerAfter(old, ids); }
       w?.ok(msg.key === "reboot" || msg.key === "restart_app" ? this._t("Befehl angenommen") : null);
       const i = this._data.displays.findIndex((x) => x.id === res.id);
       if (i >= 0) this._data.displays[i] = res;

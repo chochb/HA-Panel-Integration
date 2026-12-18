@@ -1141,5 +1141,16 @@
   "Rückgängig gemacht.": "Vrátené späť.",
   "Ausgelassen: {0}.": "Vynechané: {0}.",
   "Auch auf {0} übernehmen?": "Použiť aj na {0}?",
-  "Nein": "Nie"
+  "Nein": "Nie",
+  "Allgemein": "Všeobecné",
+  "Auf andere Displays übertragen": "Preniesť na iné displeje",
+  "Auf diese Displays": "Na tieto displeje",
+  "Hier hast du in dieser Sitzung nichts geändert.": "V tejto relácii si tu nič nezmenil.",
+  "In dieser Sitzung geändert": "Zmenené v tejto relácii",
+  "Ordner": "Priečinky",
+  "Weitere Einstellungen dieses Abschnitts": "Ďalšie nastavenia tejto sekcie",
+  "Wähle mindestens eine Einstellung.": "Vyber aspoň jedno nastavenie.",
+  "dort ist Anwesenheit aus; gilt, sobald sie an ist": "prítomnosť je tam vypnutá; platí, keď sa zapne",
+  "{0} übertragen": "Preniesť: {0}",
+  "Übersprungen: {0}.": "Preskočené: {0}."
 }

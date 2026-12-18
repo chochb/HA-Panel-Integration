@@ -180,7 +180,7 @@ haut de la vue, à côté de vos badges normaux :
   `data.entity_id` en pop-up. Dans HA (*Badges en direct* › *Toucher un badge*), vous pouvez inverser : toucher = entité,
   maintenir = activité.
 - **Musique** (à partir de l'app 3.3.5b2 / intégration 3.1.4) : si `data.entity_id` est un lecteur multimédia, le
-  toucher (ou le geste entité) suit *Badges en direct* › *Toucher la musique* : **Pop-up HOMEii** (par défaut) –
+  toucher (ou le geste entité) suit *Écran de veille* › *Toucher la musique* : **Pop-up HOMEii** (par défaut) –
   [HOMEii Music Flow](HOMEii-Music-Flow.fr.md) avec le lecteur touché, réglages repris de la carte HOMEii du tableau de
   bord (sans HOMEii Flow Engine : plus d'infos) ; **Ouvrir une page** – la vue choisie (sous-vues aussi) ; **Plus
   d'infos** – comme avant. S'applique aussi à la musique dans l'économiseur. `data.card` ou `clickAction` sont prioritaires.

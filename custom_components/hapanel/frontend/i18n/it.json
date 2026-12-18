@@ -1141,5 +1141,16 @@
   "Rückgängig gemacht.": "Annullato.",
   "Ausgelassen: {0}.": "Escluso: {0}.",
   "Auch auf {0} übernehmen?": "Applicare anche a {0}?",
-  "Nein": "No"
+  "Nein": "No",
+  "Allgemein": "Generale",
+  "Auf andere Displays übertragen": "Copia su altri display",
+  "Auf diese Displays": "Su questi display",
+  "Hier hast du in dieser Sitzung nichts geändert.": "In questa sessione non hai modificato nulla qui.",
+  "In dieser Sitzung geändert": "Modificato in questa sessione",
+  "Ordner": "Cartelle",
+  "Weitere Einstellungen dieses Abschnitts": "Altre impostazioni di questa sezione",
+  "Wähle mindestens eine Einstellung.": "Seleziona almeno un'impostazione.",
+  "dort ist Anwesenheit aus; gilt, sobald sie an ist": "lì la presenza è spenta; vale appena viene attivata",
+  "{0} übertragen": "Copia {0}",
+  "Übersprungen: {0}.": "Saltato: {0}."
 }

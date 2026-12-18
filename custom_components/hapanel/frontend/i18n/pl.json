@@ -1141,5 +1141,16 @@
   "Rückgängig gemacht.": "Cofnięto.",
   "Ausgelassen: {0}.": "Pominięto: {0}.",
   "Auch auf {0} übernehmen?": "Zastosować też na {0}?",
-  "Nein": "Nie"
+  "Nein": "Nie",
+  "Allgemein": "Ogólne",
+  "Auf andere Displays übertragen": "Skopiuj na inne wyświetlacze",
+  "Auf diese Displays": "Na te wyświetlacze",
+  "Hier hast du in dieser Sitzung nichts geändert.": "W tej sesji nic tu nie zmieniono.",
+  "In dieser Sitzung geändert": "Zmienione w tej sesji",
+  "Ordner": "Foldery",
+  "Weitere Einstellungen dieses Abschnitts": "Pozostałe ustawienia tej sekcji",
+  "Wähle mindestens eine Einstellung.": "Wybierz co najmniej jedno ustawienie.",
+  "dort ist Anwesenheit aus; gilt, sobald sie an ist": "obecność jest tam wyłączona; zadziała po jej włączeniu",
+  "{0} übertragen": "Skopiuj: {0}",
+  "Übersprungen: {0}.": "Pominięto: {0}."
 }

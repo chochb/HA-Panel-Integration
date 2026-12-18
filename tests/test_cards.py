@@ -95,3 +95,20 @@ def test_saver_off_hint_and_keys(monkeypatch) -> None:
 def test_cards_of() -> None:
     assert cards.cards_of(["saver.view"]) == ["saver"]
     assert cards.cards_of(["settings.theme", "badges.pos"]) == ["badges", "look"]
+
+
+def test_every_copy_id_has_a_section() -> None:
+    """ab 3.1.5b4: jede übertragbare Einstellung steht in einem Abschnitt der Seitenleiste (ids: [...]) – sonst fehlt sie beim Kopieren."""
+    import pathlib
+    import re
+
+    js = (pathlib.Path(cards.__file__).parent / "frontend" / "hapanel-panel.js").read_text(encoding="utf-8")
+    # Bezeichnungen (_idLabel) und Zuordnung von Nachrichten (_copyIds) nennen alle Ids – sie zählen nicht als Abschnitt
+    for fn in ("_idLabel(id) {", "_copyIds(msg, d) {"):
+        i = js.index(fn)
+        js = js[:i] + js[js.index("\n  }\n", i):]
+    sections = set(re.findall(r'"((?:settings|saver|badges|voice|gestures|presence|battery|auto_mode)\.[a-z_0-9]+)"', js))
+    missing = set(cards.universe()) - sections
+    assert missing == set(), f"ohne Abschnitt: {sorted(missing)}"
+    unknown = {i for i in sections if not i.endswith(".*")} - set(cards.universe())
+    assert unknown == set(), f"nicht übertragbar: {sorted(unknown)}"

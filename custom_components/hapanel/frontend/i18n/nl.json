@@ -1141,5 +1141,16 @@
   "Rückgängig gemacht.": "Ongedaan gemaakt.",
   "Ausgelassen: {0}.": "Weggelaten: {0}.",
   "Auch auf {0} übernehmen?": "Ook toepassen op {0}?",
-  "Nein": "Nee"
+  "Nein": "Nee",
+  "Allgemein": "Algemeen",
+  "Auf andere Displays übertragen": "Naar andere displays kopiëren",
+  "Auf diese Displays": "Naar deze displays",
+  "Hier hast du in dieser Sitzung nichts geändert.": "Je hebt hier in deze sessie niets gewijzigd.",
+  "In dieser Sitzung geändert": "Gewijzigd in deze sessie",
+  "Ordner": "Mappen",
+  "Weitere Einstellungen dieses Abschnitts": "Overige instellingen van dit onderdeel",
+  "Wähle mindestens eine Einstellung.": "Kies minstens één instelling.",
+  "dort ist Anwesenheit aus; gilt, sobald sie an ist": "aanwezigheid staat daar uit; geldt zodra die aan staat",
+  "{0} übertragen": "{0} kopiëren",
+  "Übersprungen: {0}.": "Overgeslagen: {0}."
 }

@@ -57,11 +57,29 @@ NEVER: dict[str, tuple[str, ...]] = {
                  "android_settings", "temp_offset", "settings_access", "settings_pin", "app_update", "auto_mode_source"),
     "saver": ("enabled",),
 }
+# ab 3.1.5b4: weitere Gruppen, die nur je Abschnitt (ids) übertragen werden – Schlüssel wie im jeweiligen Modul
+EXTRA_GROUPS = ("presence", "battery", "auto_mode")
 
 # Raumbezogen (Entitäten des Raums, Lichtverhältnisse): standardmäßig ausgelassen, in der Vorschau wählbar
-ROOM = {"saver.photo_entities", "saver.entities", "saver.media", "saver.entity_names", "settings.lux_dark", "settings.lux_bright"}
+ROOM = {"saver.photo_entities", "saver.entities", "saver.media", "saver.entity_names", "settings.lux_dark", "settings.lux_bright",
+        "presence.target", "battery.switch"}
 UNDO_SECONDS = 600
 _UNDO: dict[str, tuple[float, dict[str, dict[str, Any]]]] = {}
+
+
+def universe() -> list[str]:
+    """ab 3.1.5b4: alle übertragbaren Ids ("gruppe.schlüssel"); jede steht in einem Abschnitt der Seitenleiste (ids: [...])."""
+    from . import assist_satellite, battery, config_entities, daynight, layout, presence, saver  # noqa: PLC0415
+    from .notifications import BADGE_DEFAULTS  # noqa: PLC0415
+
+    groups = {
+        "settings": (set(layout.PANEL_ONLY) | set(layout.EXTRA) | set(layout.BOTH) | set(SETTING_DEFAULTS)
+                     | {k for spec in CARDS.values() for k in spec.get("settings", ())}) - set(config_entities.KEYS),
+        "saver": set(saver.DEFAULTS), "badges": set(BADGE_DEFAULTS), "voice": set(assist_satellite.DEFAULTS),
+        "gestures": {"list", "keys"}, "presence": set(presence.DEFAULTS), "battery": set(battery.DEFAULTS),
+        "auto_mode": set(daynight.DEFAULT),
+    }
+    return sorted(f"{g}.{k}" for g, ks in groups.items() for k in ks if k not in NEVER.get(g, ()))
 
 
 def cards_of(keys: list[str]) -> list[str]:
@@ -98,22 +116,35 @@ def _settings(hass: HomeAssistant, hub: Any, dev_id: str, keys: tuple[str, ...] 
     return out
 
 
-def _values(hass: HomeAssistant, hub: Any, dev_id: str, cards: list[str]) -> dict[str, dict[str, Any]]:
-    """Aktuelle Werte der Karten eines Displays, gruppiert wie CARDS."""
-    from . import assist_satellite, saver  # noqa: PLC0415
+def _spec_of(ids: list[str]) -> dict[str, tuple[str, ...]]:
+    spec: dict[str, list[str]] = {}
+    for i in ids:
+        g, _, k = i.partition(".")
+        if k and k not in NEVER.get(g, ()) and k not in spec.setdefault(g, []):
+            spec[g].append(k)
+    return {g: tuple(ks) for g, ks in spec.items()}
+
+
+def _values(hass: HomeAssistant, hub: Any, dev_id: str, cards: list[str], ids: list[str] | None = None) -> dict[str, dict[str, Any]]:
+    """Aktuelle Werte der Karten eines Displays, gruppiert wie CARDS; ab 3.1.5b4 statt Karten auch einzelne Ids."""
+    from . import assist_satellite, battery, daynight, presence, saver  # noqa: PLC0415
     from .notifications import badge_config, get_notifier  # noqa: PLC0415
 
     dev = hub.devices[dev_id]
     out: dict[str, dict[str, Any]] = {}
-    for card in cards:
-        spec = CARDS[card]
+    specs = [CARDS[card] for card in cards] + ([_spec_of(ids)] if ids else [])
+    for spec in specs:
+        for group, mod in (("presence", presence), ("battery", battery), ("auto_mode", daynight)):
+            if group in spec:
+                cfg = mod.config(dev)
+                out.setdefault(group, {}).update({k: cfg[k] for k in spec[group] if k in cfg})
         if "settings" in spec:
             desc = _settings(hass, hub, dev_id, spec["settings"])
             out.setdefault("settings", {}).update(
                 {k: desc[k]["value"] for k in spec["settings"] if k in desc and desc[k].get("available") and desc[k].get("value") is not None})
         if "saver" in spec:
             cfg = saver.config(dev)
-            out.setdefault("saver", {}).update({k: cfg[k] for k in spec["saver"]})
+            out.setdefault("saver", {}).update({k: cfg[k] for k in spec["saver"] if k in cfg})
         if "badges" in spec:
             try:
                 cfg = get_notifier(hass).badge_settings(dev_id)
@@ -122,11 +153,12 @@ def _values(hass: HomeAssistant, hub: Any, dev_id: str, cards: list[str]) -> dic
             out.setdefault("badges", {}).update({k: cfg[k] for k in spec["badges"] if k in cfg})
         if "voice" in spec:
             cfg = assist_satellite.config(dev)
-            out.setdefault("voice", {}).update({k: cfg[k] for k in spec["voice"]})
+            out.setdefault("voice", {}).update({k: cfg[k] for k in spec["voice"] if k in cfg})
         if "gestures" in spec:
             from . import gestures  # noqa: PLC0415
 
-            out.setdefault("gestures", {}).update({"list": gestures.config(dev), "keys": gestures.keys_config(dev)})
+            both = {"list": gestures.config(dev), "keys": gestures.keys_config(dev)}
+            out.setdefault("gestures", {}).update({k: both[k] for k in spec["gestures"] if k in both})
     return out
 
 
@@ -236,6 +268,13 @@ def check(hass: HomeAssistant, hub: Any, src_id: str, target: str, values: dict[
         for id_, val in paths:
             if val:
                 add(id_, "block", "other_dashboard", True)
+    # 6b. Akkuautomatik nur auf Displays mit Akku; Anwesenheits-Reaktionen wirken nur mit Anwesenheit am Ziel
+    if values.get("battery") and not _has_battery(hub, target):
+        for k in values["battery"]:
+            add(f"battery.{k}", "skip", "missing", True)
+    vp = values.get("presence", {})
+    if any(k in vp for k in ("absent", "present", "live")) and not vp.get("enabled") and not (tdev.get("presence") or {}).get("enabled"):
+        add("presence.*", "hint", "presence_off", False)
     # 7. Zoom nur zwischen gleichen Modellen
     if "zoom" in copied and sdev.get("model") != tdev.get("model"):
         add("settings.zoom", "hint", "model", True)
@@ -246,14 +285,27 @@ def check(hass: HomeAssistant, hub: Any, src_id: str, target: str, values: dict[
         if k not in values.get(g, {}) or id_ in seen:
             continue
         if tvals is None:
-            tvals = {"saver": tsaver, "settings": {kk: (vv or {}).get("value") for kk, vv in tset.items()}}
+            from . import battery, presence  # noqa: PLC0415
+
+            tvals = {"saver": tsaver, "settings": {kk: (vv or {}).get("value") for kk, vv in tset.items()},
+                     "presence": presence.config(tdev), "battery": battery.config(tdev)}
         if values[g][k] != tvals.get(g, {}).get(k) and values[g][k] not in ("", [], {}, None):
             add(id_, "hint", "room", True)
     return out
 
 
+def _has_battery(hub: Any, dev_id: str) -> bool:
+    from .display_config import features  # noqa: PLC0415
+
+    try:
+        return "battery" in features(hub, dev_id)
+    except Exception:  # noqa: BLE001 - im Zweifel übertragen (Akkuautomatik wirkt ohne Akku einfach nicht)
+        return True
+
+
 def preview(hass: HomeAssistant, hub: Any, dev_id: str, cards: list[str], targets: list[str], only: list[str] | None = None) -> dict[str, list[dict[str, Any]]]:
-    values = _values(hass, hub, dev_id, cards)
+    # ab 3.1.5b4: ohne Karten gelten nur die Ids (Kopieren je Abschnitt)
+    values = _values(hass, hub, dev_id, cards, None if cards else only)
     if only:
         values = _filter(values, set(_ids(values)) - set(only))
     return {t: check(hass, hub, dev_id, t, values) for t in targets if t != dev_id and t in hub.devices}
@@ -288,6 +340,12 @@ async def _apply(hass: HomeAssistant, hub: Any, dev_id: str, values: dict[str, d
             await hub.async_set_gestures(dev_id, values["gestures"]["list"])
         if "keys" in values["gestures"]:
             await hub.async_set_keys(dev_id, values["gestures"]["keys"])
+    if values.get("presence"):
+        await hub.async_set_presence_config(dev_id, values["presence"])
+    if values.get("battery"):
+        await hub.async_set_battery_config(dev_id, values["battery"])
+    if values.get("auto_mode"):
+        await hub.async_set_auto_mode(dev_id, values["auto_mode"])
     return failed
 
 
@@ -304,8 +362,9 @@ async def async_copy(hass: HomeAssistant, hub: Any, dev_id: str, card: str | lis
     exclude: je Ziel die Ids, die der Nutzer auslässt (fehlt ein Ziel: Standard der Prüfung). only: nur diese Ids.
     Liefert je Ziel {skipped: [schlüssel], excluded: [{id, reason}], written: n}.
     """
-    cards = [card] if isinstance(card, str) else list(card)
-    values = _values(hass, hub, dev_id, cards)
+    cards = [card] if isinstance(card, str) else list(card or [])
+    ids = None if cards else only
+    values = _values(hass, hub, dev_id, cards, ids)
     if only:
         values = _filter(values, set(_ids(values)) - set(only))
     out: dict[str, dict[str, Any]] = {}
@@ -325,7 +384,7 @@ async def async_copy(hass: HomeAssistant, hub: Any, dev_id: str, card: str | lis
         if user:
             drop |= {i for i in user if not i.endswith(".*")}
         vals = _filter(values, drop)
-        now = _values(hass, hub, target, cards)
+        now = _values(hass, hub, target, cards, ids)
         before = _filter(now, set(_ids(now)) - set(_ids(vals)))
         _UNDO[target] = (time.monotonic(), before)
         skipped = [f["id"].split(".", 1)[1] for f in findings if f["level"] == "skip"]

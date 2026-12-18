@@ -180,7 +180,7 @@ badge** in the badge row at the top of the view, next to your normal badges:
 - **Tap:** shows the live activity again. **Hold**, or tapping the live activity itself, opens the more-info
   dialog of `data.entity_id` as a pop-up. In HA (*Live badges* › *Tapping a badge*) you can swap this: tap = entity, hold = activity.
 - **Music and weather** (music from app 3.3.5b2 / integration 3.1.4, weather and any card from app 3.3.6b1 / integration
-  3.1.5): if `data.entity_id` is a media player or a weather entity, tapping (or the entity gesture) follows *Live badges* ›
+  3.1.5): if `data.entity_id` is a media player or a weather entity, tapping (or the entity gesture) follows *Screensaver* ›
   *Tap on music* or *Tap on weather*: **Card as pop-up** – the chosen card with the tapped entity; it takes the settings of
   the first card of this type in the dashboard (for music the default is [HOMEii Music Flow](HOMEii-Music-Flow.md), without
   HOMEii Flow Engine: more info; the list offers the cards of the dashboard with a media player or weather entity plus

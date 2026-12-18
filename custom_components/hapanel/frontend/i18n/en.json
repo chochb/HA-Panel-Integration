@@ -1141,5 +1141,16 @@
   "Rückgängig gemacht.": "Undone.",
   "Ausgelassen: {0}.": "Left out: {0}.",
   "Auch auf {0} übernehmen?": "Also apply to {0}?",
-  "Nein": "No"
+  "Nein": "No",
+  "Allgemein": "General",
+  "Auf andere Displays übertragen": "Copy to other displays",
+  "Auf diese Displays": "To these displays",
+  "Hier hast du in dieser Sitzung nichts geändert.": "You haven't changed anything here in this session.",
+  "In dieser Sitzung geändert": "Changed in this session",
+  "Ordner": "Folders",
+  "Weitere Einstellungen dieses Abschnitts": "Other settings in this section",
+  "Wähle mindestens eine Einstellung.": "Select at least one setting.",
+  "dort ist Anwesenheit aus; gilt, sobald sie an ist": "presence is off there; applies once it is on",
+  "{0} übertragen": "Copy {0}",
+  "Übersprungen: {0}.": "Skipped: {0}."
 }

@@ -356,8 +356,8 @@ async def ws_config_list(hass: HomeAssistant, connection: websocket_api.ActiveCo
         "helpers": [{"entity_id": h, "name": (hass.states.get(h).attributes.get("friendly_name") or h)} for h in helpers],
         # ab 0.53.5: Version der Integration (Badge in der Seitenleiste)
         "version": _VERSION,
-        # ab 3.1.5b3: übertragbare Einstellungen ("gruppe.schlüssel") für das Angebot nach einer Änderung
-        "copy_ids": sorted({f"{g}.{k}" for spec in cards.CARDS.values() for g, ks in spec.items() for k in ks}),
+        # ab 3.1.5b3: übertragbare Einstellungen ("gruppe.schlüssel"); ab 3.1.5b4 alle außer NEVER (cards.universe)
+        "copy_ids": cards.universe(),
     })
 
 
@@ -802,8 +802,9 @@ async def ws_config_card(hass: HomeAssistant, connection: websocket_api.ActiveCo
     if msg["device_id"] not in hub.devices:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
-    card = msg.get("card") or cards.cards_of(msg.get("only") or [])
-    if not card and msg["action"] != "undo":
+    # ab 3.1.5b4: ohne Karte gelten die Ids aus only (Kopieren je Abschnitt, Angebot nach einer Änderung)
+    card = msg.get("card") or []
+    if not card and not (msg.get("only") and msg["action"] in ("preview", "copy")) and msg["action"] != "undo":
         connection.send_error(msg["id"], "invalid_format", "card or only required")
         return
     try:

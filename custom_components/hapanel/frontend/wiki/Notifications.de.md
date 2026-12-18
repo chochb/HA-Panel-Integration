@@ -180,7 +180,7 @@ Ansicht weiter, neben deinen normalen Badges:
   Mehr-Infos-Dialog von `data.entity_id` als Pop-up. In HA (*Live-Badges* › *Tippen auf ein Badge*) lässt sich das
   tauschen: Tippen = Entität, Halten = Aktivität.
 - **Musik und Wetter** (Musik ab App 3.3.5b2 / Integration 3.1.4, Wetter und beliebige Karte ab App 3.3.6b1 / Integration
-  3.1.5): Ist `data.entity_id` ein Mediaplayer oder eine Wetter-Entität, folgt Tippen (bzw. die Entität-Geste) *Live-Badges* ›
+  3.1.5): Ist `data.entity_id` ein Mediaplayer oder eine Wetter-Entität, folgt Tippen (bzw. die Entität-Geste) *Bildschirmschoner* ›
   *Tippen auf Musik* bzw. *Tippen auf Wetter*: **Karte als Pop-up** – die gewählte Karte mit der angetippten Entität,
   Einstellungen von der ersten Karte dieses Typs im Dashboard (Musik standardmäßig [HOMEii Music Flow](HOMEii-Music-Flow.de.md),
   ohne HOMEii Flow Engine: Mehr-Infos; zur Wahl stehen die Karten des Dashboards mit Mediaplayer bzw. Wetter-Entität sowie

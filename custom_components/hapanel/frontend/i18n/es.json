@@ -1141,5 +1141,16 @@
   "Rückgängig gemacht.": "Deshecho.",
   "Ausgelassen: {0}.": "Omitido: {0}.",
   "Auch auf {0} übernehmen?": "¿Aplicar también a {0}?",
-  "Nein": "No"
+  "Nein": "No",
+  "Allgemein": "General",
+  "Auf andere Displays übertragen": "Copiar a otras pantallas",
+  "Auf diese Displays": "A estas pantallas",
+  "Hier hast du in dieser Sitzung nichts geändert.": "No has cambiado nada aquí en esta sesión.",
+  "In dieser Sitzung geändert": "Cambiado en esta sesión",
+  "Ordner": "Carpetas",
+  "Weitere Einstellungen dieses Abschnitts": "Otros ajustes de esta sección",
+  "Wähle mindestens eine Einstellung.": "Selecciona al menos un ajuste.",
+  "dort ist Anwesenheit aus; gilt, sobald sie an ist": "allí la presencia está desactivada; se aplica en cuanto se active",
+  "{0} übertragen": "Copiar {0}",
+  "Übersprungen: {0}.": "Omitido: {0}."
 }

@@ -1141,5 +1141,16 @@
   "Rückgängig gemacht.": "Annulé.",
   "Ausgelassen: {0}.": "Omis : {0}.",
   "Auch auf {0} übernehmen?": "Appliquer aussi à {0} ?",
-  "Nein": "Non"
+  "Nein": "Non",
+  "Allgemein": "Général",
+  "Auf andere Displays übertragen": "Copier vers d'autres écrans",
+  "Auf diese Displays": "Vers ces écrans",
+  "Hier hast du in dieser Sitzung nichts geändert.": "Vous n'avez rien modifié ici pendant cette session.",
+  "In dieser Sitzung geändert": "Modifié pendant cette session",
+  "Ordner": "Dossiers",
+  "Weitere Einstellungen dieses Abschnitts": "Autres réglages de cette section",
+  "Wähle mindestens eine Einstellung.": "Sélectionnez au moins un réglage.",
+  "dort ist Anwesenheit aus; gilt, sobald sie an ist": "la présence y est désactivée ; s'applique dès qu'elle est activée",
+  "{0} übertragen": "Copier {0}",
+  "Übersprungen: {0}.": "Ignoré : {0}."
 }
