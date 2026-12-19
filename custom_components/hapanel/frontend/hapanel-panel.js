@@ -4401,4 +4401,5 @@ class HaPanelPanel extends HTMLElement {
   }
 }
 
-customElements.define("hapanel-panel", HaPanelPanel);
+// Neu geladenes Modul (andere Cache-Kennung nach Neuladen der Integration) im selben Fenster: nicht erneut definieren
+if (!customElements.get("hapanel-panel")) customElements.define("hapanel-panel", HaPanelPanel);

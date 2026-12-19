@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.5b8
+
+- **No browser error after reloading the integration**: the HA Panel page in the sidebar no longer tries to register itself a second time when the integration was reloaded while a browser tab stayed open. Home Assistant logged this as *the name "hapanel-panel" has already been used*.
+- **Repairs ready for Home Assistant 2027.12**: repair flows keep their issue id themselves instead of setting `RepairsFlow.issue_id` (deprecated since HA 2026.12).
+- **Wiki**: *Cards* lists power-flow-card-plus (native since app 3.3.5b6, [#67](https://github.com/chochb/HA-Panel/issues/67)).
+
 ## 3.1.5b1
 
 - **Tap on music and weather opens any card** (needs app 3.3.6b1): card *Live badges* › *Tap on music* and new *Tap on weather* – **Card as pop-up**, **Open page** or **More info**. For the card you pick from the cards of the display's dashboard that show a media player or weather entity, plus `media-control` / `weather-forecast`; the pop-up takes the settings of the first card of this type in the dashboard and shows the tapped entity. Music stays HOMEii Music Flow by default, weather stays more info. Wiki *Notifications*.

@@ -48,7 +48,7 @@ test('interpolation preserves user values, including replacement syntax and mark
 
 let Panel;
 globalThis.HTMLElement = class { addEventListener() {} attachShadow() { this.shadowRoot = { querySelectorAll: () => [], addEventListener() {} }; } };
-globalThis.customElements = { define: (_name, cls) => { Panel = cls; } };
+globalThis.customElements = { get: () => undefined, define: (_name, cls) => { Panel = cls; } };
 const storage = new Map();
 globalThis.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
 await import('../custom_components/hapanel/frontend/hapanel-panel.js');
