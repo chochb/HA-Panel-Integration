@@ -1188,5 +1188,10 @@
   "Vorübergehend gezeigte Dashboards": "Dočasne zobrazené dashboardy",
   "In Home Assistant einrichten": "Nastaviť v Home Assistant",
   "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Sprievodca Home Assistant pre hlasové satelity: otestovať aktivačné slovo, vybrať asistenta a hlas.",
-  "Einrichten …": "Nastaviť …"
+  "Einrichten …": "Nastaviť …",
+  "Ansicht „Musik läuft“": "Zobrazenie „Práve hrá“",
+  "Während der Wiedergabe zeigt der Schoner großes Cover, Titel, Fortschritt und Tasten statt Foto. Uhr und Wetter bleiben klein oben.": "Počas prehrávania šetrič ukazuje veľký obal, názov, priebeh a tlačidlá namiesto fotky. Hodiny a počasie zostanú malé hore.",
+  "Erst oben eine Wiedergabe-Entität wählen.": "Najprv vyberte vyššie prehrávač.",
+  "Bei Wiedergabe automatisch einschalten": "Pri prehrávaní zapnúť automaticky",
+  "Startet der Schoner, sobald die Wiedergabe beginnt – nur wenn das Display mindestens 10 s nicht berührt wurde und eingeschaltet ist.": "Spustí šetrič hneď, ako začne prehrávanie – len ak je displej zapnutý a nebol dotknutý aspoň 10 s."
 }

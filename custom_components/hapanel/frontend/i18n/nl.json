@@ -1188,5 +1188,10 @@
   "Vorübergehend gezeigte Dashboards": "Tijdelijk getoonde dashboards",
   "In Home Assistant einrichten": "Instellen in Home Assistant",
   "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Assistent van Home Assistant voor spraaksatellieten: activeringswoord testen, assistent en stem kiezen.",
-  "Einrichten …": "Instellen …"
+  "Einrichten …": "Instellen …",
+  "Ansicht „Musik läuft“": "Weergave ‘Nu speelt’",
+  "Während der Wiedergabe zeigt der Schoner großes Cover, Titel, Fortschritt und Tasten statt Foto. Uhr und Wetter bleiben klein oben.": "Tijdens het afspelen toont de schermbeveiliging een grote hoes, titel, voortgang en knoppen in plaats van de foto. Klok en weer blijven klein bovenaan.",
+  "Erst oben eine Wiedergabe-Entität wählen.": "Kies eerst hierboven een mediaspeler.",
+  "Bei Wiedergabe automatisch einschalten": "Automatisch inschakelen bij afspelen",
+  "Startet der Schoner, sobald die Wiedergabe beginnt – nur wenn das Display mindestens 10 s nicht berührt wurde und eingeschaltet ist.": "Start de schermbeveiliging zodra het afspelen begint – alleen als het scherm aan is en minstens 10 s niet is aangeraakt."
 }

@@ -69,6 +69,11 @@ Changement de photo selon le temps, au changement de moment de la journée et de
 Toucher la météo ou le bloc média ouvre la boîte de dialogue plus d’infos correspondante. Les activités en direct et
 badges peuvent s’afficher sur l’écran de veille ([Notifications](Notifications.md)).
 
+**Lecture en cours** (Média › Apparence) : tant qu’un lecteur choisi joue, l’écran de veille affiche une grande
+pochette, la pochette en fond flouté, titre, artiste, progression et boutons précédent/lecture/suivant ; horloge et météo
+restent petites en haut. En option, il s’active seul au début de la lecture (écran allumé et non touché depuis 10 s) ;
+désactivé par défaut.
+
 </details>
 
 <details>

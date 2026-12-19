@@ -42,6 +42,9 @@ DEFAULTS: dict[str, Any] = {
     "dim": 0,                # Helligkeit im Schoner in % (0: unverändert)
     "media": [],             # ab 0.56.1: media_player.*, nur sichtbar während Wiedergabe (Titel, Künstler)
     "media_cover": True,     # kleines Cover dazu
+    # ab 3.1.5rc2 (HP-149): Ansicht „Musik läuft“ (großes Cover, Titel, Fortschritt, Tasten) statt Foto, solange gespielt wird
+    "music_view": False,
+    "music_auto": False,     # Schoner startet von selbst, wenn die Wiedergabe beginnt (nur nach Ruhe am Display)
     "weather_fx": True,           # ab 0.63.0: bewegtes Wetter über dem Foto (ersetzt weather_style; „animated“ entfällt)
     # ab 0.63.0b2: Bildwechsel-Auslöser, kombinierbar (ersetzt photo_change interval|weather|off)
     "change_timer": True,         # nach photo_interval Sekunden
@@ -213,6 +216,8 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
             med.append(e)
     out["media"] = med[:4]
     out["media_cover"] = bool(cfg.get("media_cover", True))
+    out["music_view"] = bool(cfg.get("music_view")) and bool(med)
+    out["music_auto"] = out["music_view"] and bool(cfg.get("music_auto"))
     out["weather_fx"] = bool(cfg.get("weather_fx", True))
     out["change_timer"] = bool(cfg.get("change_timer", True))
     out["change_phase"] = bool(cfg.get("change_phase")) and out["photo_source"] in ("weather", "motif", "own")

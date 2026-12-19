@@ -3,6 +3,10 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.5rc2
+
+- **Screensaver “Now playing”** (needs app 3.3.6b9, HP-149): Media › Appearance › *“Now playing” view* shows a large cover, the cover as soft background, title, artist, progress and previous/play/next buttons while a chosen media player plays; clock and weather stay small at the top. *Turn on automatically when playback starts* (default off) starts the screensaver when playback begins and the display is on and untouched for 10 s. Copyable with the screensaver settings. Wiki *Screensaver*.
+
 ## 3.1.5rc1
 
 - **Voice satellite setup right away** (HP-148): turning on the voice assistant of a display opens Home Assistant's own setup for voice satellites (test the wake word, choose assistant and voice), like *Set up voice assistant* on the device page. Later via *Set up …* in the voice card. Wiki *Features*.

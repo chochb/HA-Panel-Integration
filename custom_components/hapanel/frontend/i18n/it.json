@@ -1188,5 +1188,10 @@
   "Vorübergehend gezeigte Dashboards": "Dashboard mostrate temporaneamente",
   "In Home Assistant einrichten": "Configura in Home Assistant",
   "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Procedura di Home Assistant per satelliti vocali: prova la parola di attivazione, scegli assistente e voce.",
-  "Einrichten …": "Configura …"
+  "Einrichten …": "Configura …",
+  "Ansicht „Musik läuft“": "Vista «In riproduzione»",
+  "Während der Wiedergabe zeigt der Schoner großes Cover, Titel, Fortschritt und Tasten statt Foto. Uhr und Wetter bleiben klein oben.": "Durante la riproduzione, il salvaschermo mostra copertina grande, titolo, avanzamento e pulsanti al posto della foto. Orologio e meteo restano piccoli in alto.",
+  "Erst oben eine Wiedergabe-Entität wählen.": "Prima scegli un lettore multimediale sopra.",
+  "Bei Wiedergabe automatisch einschalten": "Attiva automaticamente alla riproduzione",
+  "Startet der Schoner, sobald die Wiedergabe beginnt – nur wenn das Display mindestens 10 s nicht berührt wurde und eingeschaltet ist.": "Avvia il salvaschermo appena inizia la riproduzione, solo se il display è acceso e non è stato toccato da almeno 10 s."
 }

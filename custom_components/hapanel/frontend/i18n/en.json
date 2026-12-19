@@ -1188,5 +1188,10 @@
   "Vorübergehend gezeigte Dashboards": "Dashboards shown for now",
   "In Home Assistant einrichten": "Set up in Home Assistant",
   "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Home Assistant's assistant for voice satellites: test the wake word, choose assistant and voice.",
-  "Einrichten …": "Set up …"
+  "Einrichten …": "Set up …",
+  "Ansicht „Musik läuft“": "“Now playing” view",
+  "Während der Wiedergabe zeigt der Schoner großes Cover, Titel, Fortschritt und Tasten statt Foto. Uhr und Wetter bleiben klein oben.": "While media plays, the screensaver shows a large cover, title, progress and buttons instead of the photo. Clock and weather stay small at the top.",
+  "Erst oben eine Wiedergabe-Entität wählen.": "First pick a media player above.",
+  "Bei Wiedergabe automatisch einschalten": "Turn on automatically when playback starts",
+  "Startet der Schoner, sobald die Wiedergabe beginnt – nur wenn das Display mindestens 10 s nicht berührt wurde und eingeschaltet ist.": "Starts the screensaver as soon as playback begins – only if the display is on and has not been touched for at least 10 s."
 }

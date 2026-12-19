@@ -69,6 +69,10 @@ Fotowissel na tijd, bij wisseling van dagdeel en van weer, vrij te combineren. H
 Tikken op het weer of het mediablok opent het bijbehorende meer-info-venster. Live-activiteiten en badges kunnen op de
 schermbeveiliging verschijnen ([Meldingen](Notifications.md)).
 
+**Nu speelt** (Media › Weergave): zolang een gekozen speler speelt, toont de schermbeveiliging een grote hoes met de
+hoes als vage achtergrond, titel, artiest, voortgang en knoppen vorige/afspelen/volgende; klok en weer blijven klein
+bovenaan. Optioneel start hij vanzelf zodra het afspelen begint (scherm aan en 10 s niet aangeraakt); standaard uit.
+
 </details>
 
 <details>

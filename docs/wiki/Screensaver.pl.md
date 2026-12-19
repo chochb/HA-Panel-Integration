@@ -69,6 +69,10 @@ Zmiana zdjęć według czasu, przy zmianie pory dnia i pogody, dowolnie łączon
 Stuknięcie pogody lub bloku multimediów otwiera odpowiednie okno szczegółów. Aktywności na żywo i plakietki mogą
 pojawiać się w wygaszaczu ([Powiadomienia](Notifications.md)).
 
+**Teraz gra** (Multimedia › Wygląd): gdy wybrany odtwarzacz gra, wygaszacz pokazuje dużą okładkę z rozmytą okładką w
+tle, tytuł, wykonawcę, postęp i przyciski poprzedni/odtwórz/następny; zegar i pogoda zostają małe u góry. Opcjonalnie
+włącza się sam, gdy zaczyna się odtwarzanie (ekran włączony i nietknięty 10 s); domyślnie wyłączone.
+
 </details>
 
 <details>

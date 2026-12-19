@@ -69,6 +69,11 @@ Cambio de foto por tiempo, al cambiar la hora del día y el tiempo, combinables.
 Tocar el tiempo o el bloque multimedia abre el diálogo de más información correspondiente. Las actividades en directo e
 insignias pueden aparecer en el salvapantallas ([Notificaciones](Notifications.md)).
 
+**Reproduciendo** (Multimedia › Apariencia): mientras suena un reproductor elegido, el salvapantallas muestra una
+carátula grande con la carátula como fondo difuminado, título, artista, progreso y botones anterior/reproducir/siguiente;
+reloj y tiempo quedan pequeños arriba. Opcionalmente se activa solo al empezar la reproducción (pantalla encendida y sin
+tocar 10 s); desactivado de fábrica.
+
 </details>
 
 <details>

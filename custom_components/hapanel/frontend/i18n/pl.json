@@ -1188,5 +1188,10 @@
   "Vorübergehend gezeigte Dashboards": "Tymczasowo pokazane pulpity",
   "In Home Assistant einrichten": "Skonfiguruj w Home Assistant",
   "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Kreator Home Assistant dla satelitów głosowych: test słowa aktywującego, wybór asystenta i głosu.",
-  "Einrichten …": "Skonfiguruj …"
+  "Einrichten …": "Skonfiguruj …",
+  "Ansicht „Musik läuft“": "Widok „Teraz gra”",
+  "Während der Wiedergabe zeigt der Schoner großes Cover, Titel, Fortschritt und Tasten statt Foto. Uhr und Wetter bleiben klein oben.": "Podczas odtwarzania wygaszacz pokazuje dużą okładkę, tytuł, postęp i przyciski zamiast zdjęcia. Zegar i pogoda zostają małe u góry.",
+  "Erst oben eine Wiedergabe-Entität wählen.": "Najpierw wybierz powyżej odtwarzacz.",
+  "Bei Wiedergabe automatisch einschalten": "Włącz automatycznie przy odtwarzaniu",
+  "Startet der Schoner, sobald die Wiedergabe beginnt – nur wenn das Display mindestens 10 s nicht berührt wurde und eingeschaltet ist.": "Uruchamia wygaszacz, gdy zaczyna się odtwarzanie – tylko gdy ekran jest włączony i nie był dotykany od co najmniej 10 s."
 }

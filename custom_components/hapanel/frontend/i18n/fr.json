@@ -1188,5 +1188,10 @@
   "Vorübergehend gezeigte Dashboards": "Tableaux de bord affichés temporairement",
   "In Home Assistant einrichten": "Configurer dans Home Assistant",
   "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Assistant de Home Assistant pour satellites vocaux : tester le mot d’activation, choisir l’assistant et la voix.",
-  "Einrichten …": "Configurer …"
+  "Einrichten …": "Configurer …",
+  "Ansicht „Musik läuft“": "Vue « Lecture en cours »",
+  "Während der Wiedergabe zeigt der Schoner großes Cover, Titel, Fortschritt und Tasten statt Foto. Uhr und Wetter bleiben klein oben.": "Pendant la lecture, l’économiseur affiche une grande pochette, le titre, la progression et des boutons au lieu de la photo. L’horloge et la météo restent petites en haut.",
+  "Erst oben eine Wiedergabe-Entität wählen.": "Choisissez d’abord un lecteur multimédia ci-dessus.",
+  "Bei Wiedergabe automatisch einschalten": "Activer automatiquement à la lecture",
+  "Startet der Schoner, sobald die Wiedergabe beginnt – nur wenn das Display mindestens 10 s nicht berührt wurde und eingeschaltet ist.": "Lance l’économiseur dès que la lecture commence – seulement si l’écran est allumé et n’a pas été touché depuis au moins 10 s."
 }

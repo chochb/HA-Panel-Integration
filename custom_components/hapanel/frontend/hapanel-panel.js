@@ -3381,7 +3381,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.weather": t("Wetter"), "saver.station_temperature": c("Wetterstation", "Temperatur"), "saver.station_humidity": c("Wetterstation", "Luftfeuchte"),
       "saver.station_rain": c("Wetterstation", "Regen"), "saver.entities": t("Info-Entitäten"), "saver.entity_content": c("Info-Entitäten", "Inhalt"),
       "saver.entity_multiline": t("Mehrzeilig"), "saver.entity_names": t("Namen der Info-Entitäten"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
-      "saver.media_cover": t("Cover anzeigen"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
+      "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Musik läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
       "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
       "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"),
@@ -3709,7 +3709,7 @@ class HaPanelPanel extends HTMLElement {
         entities: ["mdi:information-outline", "var(--green-color, #4caf50)", this._t("Info-Entitäten")], media: ["mdi:music-note-outline", "var(--purple-color, #9c27b0)", this._t("Wiedergabe")] };
       const WIDS = { clock: ["saver.clock", "saver.seconds", "saver.date", "saver.time_format", "saver.face_style", "saver.ticks", "saver.border", "saver.seconds_motion",
         "saver.clock_backdrop", "saver.clock_date"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
-        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover"] };
+        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto"] };
       // ab 3.1.5b5: „Tippen auf Wetter/Musik“ steht in der Einstellung des Inhalts (gilt nur im Schoner)
       const saveB = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
       const tap = { weather: this._tapTile("weather", d, d.badges || {}, saveB), media: this._tapTile("music", d, d.badges || {}, saveB) };
@@ -3974,7 +3974,12 @@ class HaPanelPanel extends HTMLElement {
       const MC = ["title", "artist", "album", "app"];
       out.push(this._exp("Inhalt", this._t("Inhalt"), "mdi:text-box-outline", [["title", this._t("Titel")], ["artist", this._t("Künstler")], ["album", this._t("Album")], ["app", this._t("App / Quelle")]].map(([k, l]) =>
         this._row(l, null, this._toggle(flags("media_content", ["title", "artist"], k), (on) => flip("media_content", ["title", "artist"], k, on, MC))))));
-      out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [this._row(this._t("Cover anzeigen"), null, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on })))]));
+      // ab 3.1.5rc2 (HP-149): Ansicht „Musik läuft“ (großes Cover, Fortschritt, Tasten) und Auto-Ein bei Wiedergabe
+      const music = [this._row(this._t("Ansicht „Musik läuft“"), { help: list.length ? this._t("Während der Wiedergabe zeigt der Schoner großes Cover, Titel, Fortschritt und Tasten statt Foto. Uhr und Wetter bleiben klein oben.") : this._t("Erst oben eine Wiedergabe-Entität wählen.") },
+        this._toggle(!!v.music_view && list.length > 0, (on) => save({ music_view: on })))];
+      if (v.music_view && list.length) music.push(this._row(this._t("Bei Wiedergabe automatisch einschalten"), { help: this._t("Startet der Schoner, sobald die Wiedergabe beginnt – nur wenn das Display mindestens 10 s nicht berührt wurde und eingeschaltet ist.") },
+        this._toggle(!!v.music_auto, (on) => save({ music_auto: on }))));
+      out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [this._row(this._t("Cover anzeigen"), null, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))), ...music]));
       out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", place("media")));
     }
     return out;

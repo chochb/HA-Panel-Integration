@@ -69,6 +69,10 @@ Change photos by time, on time-of-day and on weather change, in any combination.
 Tapping the weather or the media block opens the matching more-info dialog. Live activities and badges can show on the
 screensaver ([Notifications](Notifications.md)).
 
+**Now playing** (Media › Appearance): while a chosen media player plays, the screensaver shows a large cover with the
+cover as blurred background, title, artist, progress and previous/play/next buttons; clock and weather stay small at the
+top. Optionally it turns on by itself when playback starts (display on and untouched for 10 s); off by default.
+
 </details>
 
 <details>

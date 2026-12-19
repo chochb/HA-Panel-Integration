@@ -141,3 +141,13 @@ def test_thermostat_copy(monkeypatch) -> None:
         loop.close()
     dev, changes = hub.got
     assert dev == "b" and changes["schedule"]["mon"] == sched["mon"] and changes["schedule_source"] == "own" and "relay" not in changes
+
+
+def test_saver_music_view_needs_media() -> None:
+    """ab 3.1.5rc2 (HP-149): „Musik läuft“ nur mit Wiedergabe-Entität, Auto-Ein nur mit Ansicht."""
+    assert saver.normalize({})["music_view"] is False
+    assert saver.normalize({"music_view": True, "music_auto": True})["music_auto"] is False
+    n = saver.normalize({"media": ["media_player.wz"], "music_view": True, "music_auto": True})
+    assert (n["music_view"], n["music_auto"]) == (True, True)
+    assert saver.normalize({"media": ["media_player.wz"], "music_auto": True})["music_auto"] is False
+    assert "saver.music_auto" in cards.universe()
