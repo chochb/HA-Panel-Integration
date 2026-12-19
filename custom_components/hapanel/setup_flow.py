@@ -151,7 +151,8 @@ class StandaloneFixFlow(StandaloneSteps, RepairsFlow):
     """Reparatur „HA Panel einrichten“ zu einem Wall Display der Integration „shelly“."""
 
     def __init__(self, issue_id: str, shelly_entry_id: str) -> None:
-        self.issue_id = issue_id
+        # eigenes Attribut: HA setzt issue_id selbst, direktes Setzen ist ab 2026.12 veraltet (HP-142)
+        self._issue = issue_id
         self.shelly_entry_id = shelly_entry_id
         self.host = ""
         self.title = ""
@@ -166,5 +167,5 @@ class StandaloneFixFlow(StandaloneSteps, RepairsFlow):
         return await self.async_step_adb()
 
     def _finish(self) -> FlowResult:
-        ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
+        ir.async_delete_issue(self.hass, DOMAIN, self._issue)
         return self.async_create_entry(data={})

@@ -2502,3 +2502,18 @@ async def test_theme_mode_entity_renamed(hass: HomeAssistant, hass_ws_client) ->
     from homeassistant.helpers import issue_registry as ir
 
     assert ir.async_get(hass).async_get_issue("hapanel", "theme_mode_renamed") is not None
+
+
+def test_repair_flows_do_not_set_issue_id() -> None:
+    """HP-142: HA setzt issue_id selbst; direktes Setzen meldet HA ab 2026.12 (bricht 2027.12)."""
+    from custom_components.hapanel import migrate, repairs, setup_flow
+
+    flows = [
+        repairs.DashboardFixFlow("dashboard_x", "db-x", "az"),
+        repairs.ApprovalFixFlow("pending_x", "az"),
+        migrate.MigrateFixFlow("migrate_x", "az"),
+        setup_flow.StandaloneFixFlow("setup_shelly_x", "e1"),
+    ]
+    for flow in flows:
+        assert flow._issue.endswith("_x")
+        assert "issue_id" not in vars(flow) and "_deprecated_issue_id" not in vars(flow)

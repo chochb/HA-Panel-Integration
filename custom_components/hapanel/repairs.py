@@ -43,7 +43,8 @@ class DashboardFixFlow(RepairsFlow):
     """
 
     def __init__(self, issue_id: str, url_path: str, device_id: str | None = None) -> None:
-        self.issue_id = issue_id
+        # eigenes Attribut: HA setzt issue_id selbst, direktes Setzen ist ab 2026.12 veraltet (HP-142)
+        self._issue = issue_id
         self.device_id = device_id
         self.url_path = url_path
         self.config: dict[str, Any] | None = None
@@ -116,7 +117,7 @@ class DashboardFixFlow(RepairsFlow):
             if opt_remove:
                 schema[vol.Optional("remove", default=[])] = cv.multi_select(opt_remove)
             schema[vol.Optional("ignore_items", default=[])] = cv.multi_select(self.ignore_opts)
-            issue = ir.async_get(hass).async_get_issue(DOMAIN, self.issue_id)
+            issue = ir.async_get(hass).async_get_issue(DOMAIN, self._issue)
             ph = dict(issue.translation_placeholders or {}) if issue else {}
             return self.async_show_form(
                 step_id="select" if (opt_replace or opt_remove) else "manual",
@@ -155,7 +156,8 @@ class ApprovalFixFlow(RepairsFlow):
     """Vorgemerkte Anmeldung eines Displays freigeben oder ablehnen (approval.py)."""
 
     def __init__(self, issue_id: str, device_id: str) -> None:
-        self.issue_id = issue_id
+        # eigenes Attribut: HA setzt issue_id selbst, direktes Setzen ist ab 2026.12 veraltet (HP-142)
+        self._issue = issue_id
         self.device_id = device_id
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
@@ -163,7 +165,7 @@ class ApprovalFixFlow(RepairsFlow):
 
         if self.device_id not in get_hub(self.hass).pending:
             return self.async_abort(reason="missing")
-        issue = ir.async_get(self.hass).async_get_issue(DOMAIN, self.issue_id)
+        issue = ir.async_get(self.hass).async_get_issue(DOMAIN, self._issue)
         ph = dict(issue.translation_placeholders or {}) if issue else {}
         return self.async_show_menu(step_id="init", menu_options=["approve", "reject"], description_placeholders=ph)
 

@@ -167,7 +167,8 @@ class MigrateFixFlow(RepairsFlow):
     """Beheben: Zuordnung und Nutzer zeigen; Shelly-Eintrag deaktivieren und/oder Entitäts-IDs übernehmen."""
 
     def __init__(self, issue_id: str, dev_id: str) -> None:
-        self.issue_id = issue_id
+        # eigenes Attribut: HA setzt issue_id selbst, direktes Setzen ist ab 2026.12 veraltet (HP-142)
+        self._issue = issue_id
         self.dev_id = dev_id
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
@@ -177,7 +178,7 @@ class MigrateFixFlow(RepairsFlow):
         dev = hub.devices.get(self.dev_id)
         pair = shelly_counterpart(self.hass, (dev or {}).get("network") or {}) if dev else None
         if pair is None:
-            ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
+            ir.async_delete_issue(self.hass, DOMAIN, self._issue)
             return self.async_abort(reason="missing")
         entry, sdev = pair
         mapping = entity_map(self.hass, sdev.id, self.dev_id)
@@ -188,7 +189,7 @@ class MigrateFixFlow(RepairsFlow):
                 dev["id_swap"] = [*(dev.get("id_swap") or []), *take_over_ids(self.hass, mapping)]
             dev["shelly_done"] = True
             hub._save()  # noqa: SLF001 – Gerätedaten wie in devices.py
-            ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
+            ir.async_delete_issue(self.hass, DOMAIN, self._issue)
             return self.async_create_entry(data={})
         rows = "\n".join(f"- `{s}` → `{p}`" for s, p in mapping.items()) or "- (keine)"
         users = "\n".join(f"- {c}" for c in consumers(self.hass, list(mapping))) or "- (keine)"
