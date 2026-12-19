@@ -65,13 +65,6 @@
           "on": "Panel"
         }
       },
-      "card_style": {
-        "name": "Estilo de tarjetas",
-        "state": {
-          "standard": "Estándar",
-          "m3": "M3"
-        }
-      },
       "saver_content": {
         "name": "Contenido del salvapantallas",
         "state": {

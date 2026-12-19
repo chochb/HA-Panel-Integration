@@ -45,7 +45,7 @@ Także w urządzeniu: wiele ustawień istnieje najpierw tylko tutaj, bez encji. 
 
 Pulpit i strona startowa określają, co pokazuje wyświetlacz. Motyw i tryb ustalają kolory, jak w HA.
 
-Styl Standard rysuje jak Home Assistant. M3 rysuje plakietki i okna szczegółów w stylu Material 3 z M3 Cards; M3 Cards muszą być zainstalowane w HACS. Jeśli karta sama coś ustawia (detail_mode), zachowuje to.
+**Wyskakujące okna** (Dashboard › Pop-upy): jak HA Panel pokazuje kartę jako okno (stuknięcie w wygaszaczu, karta powiadomienia). Pozycja na środku lub arkusz od dołu, szerokość i wysokość w % (0 = automatycznie), narożniki, rozmycie tła (Android 12+), przyciemnienie, krycie, kolor z karty (kolor karty lub encji, światła w swoim kolorze), z motywu lub stały, zamykanie po stuknięciu obok i automatyczne zamykanie po kilku sekundach bez dotyku. Dla karty w jej YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Szczegóły zawsze pokazują zawartość Home Assistant; plakietki podążają za motywem.
 
 <!-- /help:dashboard -->
 

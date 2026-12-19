@@ -33,7 +33,6 @@ PANEL_ONLY = (
     "animations",  # ab 3.0.2b5 (Int#40): card_mod-Animationen (App ab 3.2)
     "sub_back",  # ab 3.1.5b9 (HP-150): Zurück-Knopf auf Unterseiten (App ab 3.3.6b6)
     "temp_offset",  # ab 3.1.1b6 (HA-Panel#53): Korrektur des Display-Temperatursensors (App ab 3.3.2b7)
-    "card_style",  # ab 2.4.0: Kartenstil Standard/M3 (nur mit installierten M3 Cards)
     # ab 3.0.0rc3: Schoner, Anwesenheit, Akkuautomatik, Sprachassistent, Quelle „Automatisch“ (config_entities.py)
     *config_entities.KEYS,
 )
@@ -41,7 +40,7 @@ PANEL_ONLY = (
 DEFAULT_ON = ("screen", "saver")
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
-EXTRA = ("home_view", "prebuild_pages", "settings_access", "settings_pin", "sub_back_views")
+EXTRA = ("home_view", "prebuild_pages", "settings_access", "settings_pin", "sub_back_views", "popup")
 # ab 3.1.1b5 (HA-Panel#56): Zugriff auf die lokalen Einstellungen des Displays (App ab 3.3.2b6). Gespeichert in den
 # Bildschirmeinstellungen (gehen bei jedem Verbinden mit); die PIN nur als Hash mit Salz (SHA-256), nie im Klartext.
 # ab 3.1.2b1 (Int#54): „Immer, mit PIN“ (always_pin)
@@ -67,6 +66,39 @@ def sub_back_views(value: Any) -> dict[str, bool]:
     if len(out) > SUB_BACK_MAX:
         raise ValueError(f"at most {SUB_BACK_MAX} subviews")
     return out
+# ab 3.1.5rc3 (HP-151): Aussehen der Pop-ups von HA Panel je Display (App ab 3.3.6b9 PopupStyle); ersetzt den
+# Kartenstil Standard/M3. Je Karte abweichend über `hapanel_popup:` im YAML der Karte.
+POPUP_DEFAULTS: dict[str, Any] = {"position": "center", "width": 0, "height": 0, "radius": 28, "blur": 0, "dim": 50,
+                                  "opacity": 100, "color": "card", "close_outside": True, "auto_close": 0}
+POPUP_RANGES = {"width": (0, 100), "height": (0, 100), "radius": (0, 60), "blur": (0, 40), "dim": (0, 90),
+                "opacity": (20, 100), "auto_close": (0, 3600)}
+
+
+def popup_style(value: Any) -> dict[str, Any]:
+    """Pop-up-Einstellungen prüfen (JSON-Text oder Objekt); gespeichert werden nur Abweichungen von der Vorgabe."""
+    import json  # noqa: PLC0415
+    import re  # noqa: PLC0415
+
+    if value in (None, ""):
+        return {}
+    if isinstance(value, str):
+        value = json.loads(value)
+    if not isinstance(value, dict):
+        raise ValueError("popup must be an object")
+    out: dict[str, Any] = {}
+    for k, v in value.items():
+        if k == "position" and v in ("center", "sheet"):
+            out[k] = v
+        elif k == "color" and isinstance(v, str) and (v in ("card", "theme") or re.fullmatch(r"#[0-9a-fA-F]{6}", v)):
+            out[k] = v
+        elif k == "close_outside" and isinstance(v, bool):
+            out[k] = v
+        elif k in POPUP_RANGES and isinstance(v, (int, float)) and not isinstance(v, bool):
+            lo, hi = POPUP_RANGES[k]
+            out[k] = int(max(lo, min(hi, v)))
+    return {k: v for k, v in out.items() if v != POPUP_DEFAULTS[k]}
+
+
 PREBUILD_MAX = 16
 BOTH = ("app_update", "theme", "header", "zoom")
 DIAGNOSE = ("connected", "ram", "app_ram", "app_cpu", "loadavg")
@@ -147,9 +179,6 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
         domain, ent = "select", select.ProximitySelect(hub, dev_id)
     elif key == "notification_action":
         domain, ent = "select", select.NotificationSelect(hub, dev_id)
-    elif key == "card_style":  # ab 2.4.0: nur, wenn M3 Cards als Ressource installiert sind
-        if select.m3_installed(hass):
-            domain, ent = "select", select.CardStyleSelect(hub, dev_id)
     elif key == "problems":
         domain, ent = "sensor", sensor.Problems(hub, dev_id)
     elif key in config_entities.BY_KEY:
@@ -191,6 +220,7 @@ def describe(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, dict[str, 
     scr = {**((hub.devices.get(dev_id) or {}).get("screen") or {}), **(hub.screen.get(dev_id) or {})}
     out["home_view"] = {"domain": "view", "available": True, "value": str(scr.get("home_view") or "")}
     out["sub_back_views"] = {"domain": "subviews", "available": True, "value": dict(scr.get("sub_back_views") or {})}
+    out["popup"] = {"domain": "popup", "available": True, "value": {**POPUP_DEFAULTS, **(scr.get("popup") or {})}}
     # ab 1.4.0b8: vorgebaute Seiten (Unteransichten im Leerlauf); "auto" = nach Gerätespeicher (2/4/6)
     pb = scr.get("prebuild_pages")
     out["prebuild_pages"] = {"domain": "count", "available": True, "value": "auto" if pb is None or pb == "" or int(pb) < 0 else str(int(pb)),
@@ -242,6 +272,9 @@ async def async_set(hass: HomeAssistant, hub: Any, dev_id: str, key: str, value:
         return
     if key == "sub_back_views":
         await hub.async_set_screen(dev_id, {"sub_back_views": sub_back_views(value)})
+        return
+    if key == "popup":
+        await hub.async_set_screen(dev_id, {"popup": popup_style(value)})
         return
     if key == "prebuild_pages":
         n = -1 if value in (None, "", "auto") else max(-1, min(PREBUILD_MAX, int(float(value))))

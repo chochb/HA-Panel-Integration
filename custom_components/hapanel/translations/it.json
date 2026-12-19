@@ -65,13 +65,6 @@
           "on": "Dashboard"
         }
       },
-      "card_style": {
-        "name": "Stile delle schede",
-        "state": {
-          "standard": "Standard",
-          "m3": "M3"
-        }
-      },
       "saver_content": {
         "name": "Contenuto salvaschermo",
         "state": {

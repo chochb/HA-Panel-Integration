@@ -65,7 +65,6 @@ const ROWS = {
   home_on_wake: ["Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite"],
   theme: ["Theme"],
   theme_mode: ["Hell/Dunkel", "Hell, Dunkel oder Automatisch (nach Sonnenstand oder Uhrzeit). Nur bei Themes mit Hell- und Dunkel-Variante."],
-  card_style: ["Kartenstil", "Standard wie Home Assistant. M3: Badges im Look von m3-badge, Mehr-Infos als M3-Detailblatt. Was eine Karte selbst einstellt (detail_mode), gilt weiter. Nur mit installierten M3 Cards."],
   header: ["Titelleiste"],
   zoom: ["Zoom", "Vergrößerung der Anzeige"],
   screen: ["Display", "An, solange etwas zu sehen ist (Dashboard oder Bildschirmschoner). Aus = Bildschirm aus, An = Dashboard. Als Entität: Licht „Bildschirm“ mit Helligkeit, für Automationen."],
@@ -132,7 +131,6 @@ const AUTO_SOURCES = [["sun", "Sonnenstand"], ["times", "Uhrzeit"]];
 const MODE_LABEL = { auto: "Automatisch", light: "Hell", dark: "Dunkel" };
 const CHANNEL_LABEL = { stable: "Stabil", beta: "Beta" };
 const PROX_LABEL = { none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
-const STYLE_LABEL = { standard: "Standard", m3: "M3" };
 // ab 3.1.0: Modi – modusfähige Einstellungen (Schlüssel wie modes.CATALOG) und ihre Gruppen
 const MODE_GROUPS = { screen: "Bildschirm", saver: "Bildschirmschoner", notify: "Mitteilungen", sound: "Ton und Sprache", look: "Aussehen",
   dashboard: "Dashboard", presence: "Anwesenheit" };
@@ -140,7 +138,7 @@ const MODE_KEYS = { brightness: "Helligkeit", auto_brightness: "Automatische Hel
   wake_on_touch: "Berührung", proximity_action: "Annäherung", home_on_wake: "Startseite", saver_enabled: "Bildschirmschoner", saver_content: "Schoner-Inhalt",
   saver_after: "Schoner nach", saver_dim: "Schoner-Helligkeit", saver_photo_interval: "Bildwechsel", saver_weather_fx: "Wetter-Effekte",
   notification_action: "Mitteilung", notify_mute: "Mitteilungen stumm", live_badges: "Live-Badges", live_saver: "Live-Badges im Schoner",
-  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", voice_assistant: "Sprachassistent", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort",
+  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort",
   theme_mode: "Hell/Dunkel", theme: "Theme", header: "Titelleiste", dashboard: "Dashboard", presence_absent: "Bei Abwesenheit", presence_present: "Bei Anwesenheit" };
 const MODE_OPT = { clock: "Uhr", photos: "Fotos", dashboard: "Dashboard", off: "Aus", none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const MODE_COLORS = ["#7e57c2", "#5e35b1", "#1e88e5", "#00897b", "#43a047", "#fb8c00", "#e53935", "#757575"];
@@ -701,7 +699,7 @@ class HaPanelPanel extends HTMLElement {
         DAYS: pairs(DAYS), PRESETS: pairs(PRESETS), TEMPS: pairs(TEMPS), AREAS: pairs(AREAS),
         DIAGNOSE: pairs(DIAGNOSE), AUTO_SOURCES: pairs(AUTO_SOURCES),
         FEATURE_NAMES: object(FEATURE_NAMES), AREA_HELP: object(AREA_HELP), LABEL: object(LABEL),
-        MODE_LABEL: object(MODE_LABEL), MODE_GROUPS: object(MODE_GROUPS), MODE_KEYS: object(MODE_KEYS), MODE_OPT: object(MODE_OPT), CHANNEL_LABEL: object(CHANNEL_LABEL), PROX_LABEL: object(PROX_LABEL), STYLE_LABEL: object(STYLE_LABEL),
+        MODE_LABEL: object(MODE_LABEL), MODE_GROUPS: object(MODE_GROUPS), MODE_KEYS: object(MODE_KEYS), MODE_OPT: object(MODE_OPT), CHANNEL_LABEL: object(CHANNEL_LABEL), PROX_LABEL: object(PROX_LABEL),
         ROWS: Object.fromEntries(Object.entries(ROWS).map(([key, values]) => [key, values.map(text)])),
         HELP_CARDS: new Set([...HELP_CARDS].map(text)),
         CARD_MENU: Object.fromEntries(Object.entries(CARD_MENU).map(([title, card]) => [text(title), card])),
@@ -1510,7 +1508,7 @@ class HaPanelPanel extends HTMLElement {
     const labels = key === "theme_mode" ? this._labels.MODE_LABEL
       : key === "update_channel" ? this._labels.CHANNEL_LABEL
       : ["proximity_action", "notification_action"].includes(key) ? this._labels.PROX_LABEL
-      : key === "card_style" ? this._labels.STYLE_LABEL : null;
+      : null;
     if (labels?.[value]) return labels[value];
     if (key === "theme" && value === "system") return this._t("Vom Backend gewählt");
     if (key === "theme" && value === "default") return this._t("Standard");
@@ -2289,8 +2287,11 @@ class HaPanelPanel extends HTMLElement {
     // ab 3.1.5b4: ids je Abschnitt für „Auf andere Displays übertragen“
     return this._sec(this._box(this._t("Dashboard"), null, [this._r(d, "dashboard"), this._r(d, "home_on_wake")], ["look-dash", [
       { id: "look", icon: "mdi:palette-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Aussehen"),
-        ids: ["settings.theme", "settings.theme_mode", "settings.card_style", "auto_mode.source", "auto_mode.dark", "auto_mode.light"],
-        sum: this._sum(d, ["theme"], ["theme_mode"], ["card_style"]), rows: [this._r(d, "theme"), this._r(d, "theme_mode"), this._r(d, "card_style")] },
+        ids: ["settings.theme", "settings.theme_mode", "auto_mode.source", "auto_mode.dark", "auto_mode.light"],
+        sum: this._sum(d, ["theme"], ["theme_mode"]), rows: [this._r(d, "theme"), this._r(d, "theme_mode")] },
+      // ab 3.1.5rc3 (HP-151): Pop-ups von HA Panel (Karte beim Tippen im Schoner, Karte einer Mitteilung) – Vorgabe je Display
+      { id: "popup", icon: "mdi:card-outline", color: "var(--teal-color, #009688)", title: this._t("Pop-ups"), ids: ["settings.popup"],
+        sum: this._popupSum(d), rows: this._popupRows(d) },
       { id: "view", icon: "mdi:arrow-expand", color: "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["settings.header", "settings.sub_back", "settings.sub_back_views", "settings.zoom", "settings.animations"],
         sum: this._sum(d, ["header", this._t("Kopfzeile")], ["zoom", this._t("Zoom")], ["animations", this._t("Animationen")]), rows: [this._r(d, "header"), this._r(d, "sub_back"), this._subBackRow(d), this._r(d, "zoom"), this._r(d, "animations")] },
       { id: "perf", icon: "mdi:lightning-bolt-outline", color: "var(--orange-color, #ff9800)", title: this._t("Leistung"), ids: ["settings.prebuild_pages"],
@@ -2822,7 +2823,7 @@ class HaPanelPanel extends HTMLElement {
 
   // Feste Wertelisten dürfen Segment werden; Listen aus Benutzerdaten (Dashboards, Themes) bleiben Auswahlfeld
   _choose(key, value, options, onchange, disabled) {
-    if (["theme_mode", "update_channel", "proximity_action", "notification_action", "card_style"].includes(key)) return this._pick(value, options, onchange, disabled);
+    if (["theme_mode", "update_channel", "proximity_action", "notification_action"].includes(key)) return this._pick(value, options, onchange, disabled);
     const s = this._select(value, options, onchange); s.disabled = !!disabled; return s;
   }
 
@@ -2855,7 +2856,7 @@ class HaPanelPanel extends HTMLElement {
     if (v.domain === "switch" || v.domain === "light") ctl = this._toggle(v.value, (on) => this._guard(d, key, on, () => set(on)), off);
     else if (v.domain === "number") ctl = this._num(v.value, { min: v.min, max: v.max, step: v.step, unit: v.unit, disabled: off }, (x) => set(x));
     else if (v.domain === "select") {
-      ctl = this._choose(key, v.value, v.options.map((o) => [o, key === "theme_mode" ? (o === "auto" ? this._t("Auto") : this._labels.MODE_LABEL[o] || o) : key === "update_channel" ? this._labels.CHANNEL_LABEL[o] || o : ["proximity_action", "notification_action"].includes(key) ? this._labels.PROX_LABEL[o] || o : key === "card_style" ? this._labels.STYLE_LABEL[o] || o : o]), (o) => this._guard(d, key, o, () => set(o)), off);
+      ctl = this._choose(key, v.value, v.options.map((o) => [o, key === "theme_mode" ? (o === "auto" ? this._t("Auto") : this._labels.MODE_LABEL[o] || o) : key === "update_channel" ? this._labels.CHANNEL_LABEL[o] || o : ["proximity_action", "notification_action"].includes(key) ? this._labels.PROX_LABEL[o] || o : o]), (o) => this._guard(d, key, o, () => set(o)), off);
     }
     else if (v.domain === "button") {
       const danger = key === "reboot" || key === "restart_app";
@@ -2935,6 +2936,42 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // ab 3.1.5b9 (HP-150): Zurück-Knopf je Unterseite – Zeile unter der Vorgabe, Fenster mit den Unterseiten
+  /** ab 3.1.5rc3 (HP-151): Kurzfassung der Pop-up-Vorgabe für die Kachel. */
+  _popupSum(d) {
+    const v = d.settings?.popup?.value;
+    if (!v) return null;
+    const col = v.color === "card" ? this._t("Farbe der Karte") : v.color === "theme" ? this._t("Theme") : v.color;
+    return `${v.position === "sheet" ? this._t("Blatt von unten") : this._t("Mittig")} · ${col}`;
+  }
+
+  /** ab 3.1.5rc3 (HP-151): Aussehen der Pop-ups wie bei Bubble Card; je Karte abweichend mit hapanel_popup im YAML. */
+  _popupRows(d) {
+    const p = d.settings?.popup;
+    if (!p) return [];
+    const v = p.value || {};
+    const lock = this._lock(d, "popup");
+    const save = (ch) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "popup", value: JSON.stringify({ ...v, ...ch }) });
+    const num = (k, min, max, step, unit) => this._num(v[k], { min, max, step, unit, disabled: !!lock }, (x) => save({ [k]: x }));
+    const fixed = typeof v.color === "string" && v.color.startsWith("#");
+    const rows = [
+      this._row(this._t("Position"), { lock }, this._pick(v.position || "center", [["center", this._t("Mittig")], ["sheet", this._t("Blatt von unten")]], (x) => save({ position: x }), !!lock)),
+      this._row(this._t("Breite"), { help: this._t("In % der Bildschirmbreite, 0 = automatisch") }, num("width", 0, 100, 5, "%")),
+      this._row(this._t("Höhe"), { help: this._t("In % der Bildschirmhöhe, 0 = nach Inhalt") }, num("height", 0, 100, 5, "%")),
+      this._row(this._t("Ecken"), null, num("radius", 0, 60, 2, "dp")),
+      this._row(this._t("Hintergrund-Unschärfe"), { help: this._t("Ab Android 12; ältere Displays dunkeln nur ab.") }, num("blur", 0, 40, 2, "dp")),
+      this._row(this._t("Abdunkeln"), null, num("dim", 0, 90, 5, "%")),
+      this._row(this._t("Deckkraft Pop-up"), null, num("opacity", 20, 100, 5, "%")),
+      this._row(this._t("Farbe"), { help: this._t("Von der Karte: Farbe der Karte oder der Entität (Licht = Lichtfarbe), mit dem Theme gemischt.") },
+        this._pick(fixed ? "fixed" : (v.color || "card"), [["card", this._t("Von der Karte")], ["theme", this._t("Theme")], ["fixed", this._t("Fest")]],
+          (x) => save({ color: x === "fixed" ? "#3f51b5" : x }), !!lock),
+        fixed ? this._el("input", { type: "color", value: v.color, disabled: !!lock, style: "margin-left:8px", onchange: (ev) => save({ color: ev.target.value }) }) : null),
+      this._row(this._t("Schließen bei Tipp daneben"), null, this._toggle(v.close_outside !== false, (on) => save({ close_outside: on }), !!lock)),
+      this._row(this._t("Automatisch schließen"), { help: this._t("Nach so vielen Sekunden ohne Berührung, 0 = aus") }, num("auto_close", 0, 3600, 5, "s")),
+      this._el("p", { class: "muted" }, this._t("Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.")),
+    ];
+    return rows;
+  }
+
   _subBackRow(d) {
     if (!d.settings?.sub_back_views || !d.settings?.sub_back) return null;
     const lock = this._lock(d, "sub_back_views");

@@ -45,7 +45,7 @@ Aussi sur l’appareil : de nombreux réglages n’existent d’abord que sur ce
 
 Le tableau de bord et la page d'accueil définissent ce que l'écran affiche. Le thème et le mode fixent les couleurs, comme dans HA.
 
-Le style Standard dessine comme Home Assistant. M3 dessine badges et fenêtres d'infos dans le style Material 3 des M3 Cards ; les M3 Cards doivent être installées dans HACS. Si une carte règle elle-même quelque chose (detail_mode), elle le garde.
+**Pop-ups** (Dashboard › Pop-ups) : comment HA Panel affiche une carte en pop-up (toucher dans l’écran de veille, carte d’une notification). Position centrée ou feuille depuis le bas, largeur et hauteur en % (0 = automatique), coins, flou d’arrière-plan (Android 12+), assombrissement, opacité, couleur de la carte (couleur de la carte ou de l’entité, lumières dans leur couleur), du thème ou fixe, fermeture au toucher à côté et fermeture automatique après quelques secondes sans toucher. Par carte dans son YAML : `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Plus d’infos montre toujours le contenu de Home Assistant ; les badges suivent le thème.
 
 <!-- /help:dashboard -->
 

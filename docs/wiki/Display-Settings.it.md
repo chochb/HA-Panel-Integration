@@ -45,7 +45,7 @@ Anche sul dispositivo: molte impostazioni all’inizio esistono solo qui, senza 
 
 Dashboard e pagina iniziale stabiliscono cosa mostra il display. Tema e modalità definiscono i colori, come in HA.
 
-Lo stile Standard disegna come Home Assistant. M3 disegna badge e finestre di dettaglio nello stile Material 3 delle M3 Cards; le M3 Cards devono essere installate in HACS. Se una scheda imposta qualcosa da sé (detail_mode), lo mantiene.
+**Pop-up** (Dashboard › Pop-up): come HA Panel mostra una scheda come pop-up (tocco nel salvaschermo, scheda di una notifica). Posizione centrata o foglio dal basso, larghezza e altezza in % (0 = automatico), angoli, sfocatura dello sfondo (Android 12+), oscuramento, opacità, colore dalla scheda (colore della scheda o dell’entità, luci nel loro colore), dal tema o fisso, chiusura toccando fuori e chiusura automatica dopo alcuni secondi senza tocco. Per scheda nel suo YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Il dettaglio mostra sempre il contenuto di Home Assistant; i badge seguono il tema.
 
 <!-- /help:dashboard -->
 

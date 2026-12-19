@@ -143,13 +143,6 @@
           "on": "Ovládací panel"
         }
       },
-      "card_style": {
-        "name": "Štýl kariet",
-        "state": {
-          "standard": "Štandardný",
-          "m3": "M3"
-        }
-      },
       "saver_content": {
         "name": "Obsah šetriča obrazovky",
         "state": {

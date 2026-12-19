@@ -65,13 +65,6 @@
           "on": "Tableau de bord"
         }
       },
-      "card_style": {
-        "name": "Style des cartes",
-        "state": {
-          "standard": "Standard",
-          "m3": "M3"
-        }
-      },
       "saver_content": {
         "name": "Contenu de l'économiseur",
         "state": {

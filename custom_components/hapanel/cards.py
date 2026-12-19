@@ -25,7 +25,7 @@ SETTING_DEFAULTS: dict[str, Any] = {
     "notification_action": "on", "auto_brightness": False, "lux_dark": 1, "lux_bright": 15,
     # ab 3.1.5b3: Dashboard und Aussehen
     "home_on_wake": False, "home_view": "", "prebuild_pages": "auto", "theme": "system", "theme_mode": "auto",
-    "header": True, "zoom": "system", "animations": True, "sub_back": True, "sub_back_views": {}, "touch_sound": False,
+    "header": True, "zoom": "system", "animations": True, "sub_back": True, "sub_back_views": {}, "popup": {}, "touch_sound": False,
 }
 
 BADGE_KEYS = ("enabled", "row", "views", "pos", "mode", "saver", "saver_tap", "badge_tap", "saver_mode",
@@ -47,7 +47,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
                         "wake_word_2", "sensitivity_2", "tone_2", "tone_volume_2", "color_2")},
     # ab 3.1.5b3: Bereich Dashboard und Aussehen
     "dash": {"settings": ("dashboard", "home_on_wake", "home_view", "prebuild_pages")},
-    "look": {"settings": ("theme", "theme_mode", "card_style", "header", "sub_back", "sub_back_views", "zoom", "animations", "touch_sound")},
+    "look": {"settings": ("theme", "theme_mode", "popup", "header", "sub_back", "sub_back_views", "zoom", "animations", "touch_sound")},
 }
 
 # Bewusst nie übertragen (Gerät, Raum, Sicherheit, Hauptschalter, Befehle). tests/test_cards.py prüft, dass jede

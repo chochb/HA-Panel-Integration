@@ -3,6 +3,11 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.5rc3
+
+- **Pop-ups in one look, set per display** (needs app 3.3.6b9, HP-151): new section *Dashboard › Pop-ups* for cards HA Panel shows as pop-up (tap in the screensaver, card of a notification): position centred or sheet from the bottom, width/height, corners, background blur (Android 12+), dimming, opacity, colour from the card (card or entity colour, lights in their light colour), the theme or fixed, close on tap outside, close automatically. Per card via `hapanel_popup:` in the card YAML. Copyable with the dashboard settings.
+- **Card style Standard/M3 removed**: more-info always shows Home Assistant's content and badges follow the theme; what a card sets itself (e.g. `detail_mode: sheet` of M3 Cards) still applies. The select entity *Card style* disappears. Wiki *Display settings*.
+
 ## 3.1.5rc2
 
 - **Screensaver “Now playing”** (needs app 3.3.6b9, HP-149): Media › Appearance › *“Now playing” view* shows a large cover, the cover as soft background, title, artist, progress and previous/play/next buttons while a chosen media player plays; clock and weather stay small at the top. *Turn on automatically when playback starts* (default off) starts the screensaver when playback begins and the display is on and untouched for 10 s. Copyable with the screensaver settings. Wiki *Screensaver*.

@@ -45,7 +45,7 @@ También en el dispositivo: muchos ajustes existen al principio solo aquí, sin 
 
 El panel y la página de inicio definen lo que muestra la pantalla. El tema y el modo fijan los colores, como en HA.
 
-El estilo Estándar dibuja como Home Assistant. M3 dibuja insignias y ventanas de más información en el estilo Material 3 de M3 Cards; M3 Cards debe estar instalado en HACS. Si una tarjeta ajusta algo ella misma (detail_mode), lo conserva.
+**Ventanas emergentes** (Dashboard › Pop-ups): cómo HA Panel muestra una tarjeta como ventana (toque en el salvapantallas, tarjeta de una notificación). Posición centrada u hoja desde abajo, ancho y alto en % (0 = automático), esquinas, desenfoque del fondo (Android 12+), oscurecer, opacidad, color de la tarjeta (color de la tarjeta o de la entidad, luces en su color), del tema o fijo, cerrar al tocar fuera y cerrar solo tras unos segundos sin tocar. Por tarjeta en su YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Más información muestra siempre el contenido de Home Assistant; las insignias siguen el tema.
 
 <!-- /help:dashboard -->
 
