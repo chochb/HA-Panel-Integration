@@ -264,6 +264,9 @@
       "touch_sound": {
         "name": "Suono al tocco"
       },
+      "sub_back": {
+        "name": "Pulsante indietro nelle sottoviste"
+      },
       "animations": {
         "name": "Animazioni"
       },

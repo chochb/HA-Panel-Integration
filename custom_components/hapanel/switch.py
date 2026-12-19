@@ -128,6 +128,8 @@ SCREEN_SWITCHES = (
     ("touch_sound", "touch_sound", "mdi:volume-high"),
     # ab 3.0.2b5 (Int#40, App ab 3.2): card_mod-Animationen und animierte Bilder (aus = still, im Schoner immer still)
     ("animations", "animations", "mdi:animation-play-outline"),
+    # ab 3.1.5b9 (HP-150, App ab 3.3.6b6): runder Zurück-Knopf auf Unterseiten ohne Kopfzeile abschaltbar
+    ("sub_back", "sub_back", "mdi:arrow-left-circle-outline"),
 )
 
 

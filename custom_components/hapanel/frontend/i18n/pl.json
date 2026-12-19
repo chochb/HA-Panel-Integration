@@ -1030,6 +1030,8 @@
   "Versionen und Diagnose (Maus darüber oder antippen)": "Wersje i diagnostyka (najedź lub dotknij)",
   "Zweites Aktivwort": "Drugie słowo aktywujące",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Oba słowa nasłuchują jednocześnie. Asystenta wybiera encja „Asystent 2” wyświetlacza",
+  "Zurück-Knopf auf Unterseiten": "Przycisk wstecz w podwidokach",
+  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Okrągły przycisk wstecz w lewym górnym rogu w podwidokach i tymczasowo pokazanych dashboardach, gdy nagłówek jest wyłączony. Wyłącz, jeśli dashboard ma własne przyciski wstecz. Powrót gestem lub klawiszem nadal działa.",
   "Animationen": "Animacje",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Ruchome efekty card_mod (np. pulsowanie, miganie, poświata) i animowane obrazy GIF. W wygaszaczu ekranu i przy wyłączonym ekranie zawsze nieruchome.",
   "Dashboard und Aussehen": "Dashboard i wygląd",

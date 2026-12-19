@@ -114,6 +114,13 @@ De schakelaar **Animaties** (Dashboard en uiterlijk › Weergave, entiteit `swit
 </details>
 
 <details>
+<summary>Terugknop op subweergaven</summary>
+
+Zonder kopregel krijgen subweergaven en tijdelijk getoonde dashboards linksboven een ronde terugknop. Heeft je dashboard eigen terugknoppen (bijv. Bubble Card, M3-navigatie), zet dan **Terugknop op subweergaven** (standaard aan) per display uit. Terug via gebaar of toets blijft werken. Met kopregel blijft de terugpijl daarvan.
+
+</details>
+
+<details>
 <summary>Zoom</summary>
 
 Zoom is een factor op de Android-systeemdichtheid in **stappen van 5 %** (100 % = systeem). X2 en X2i gaan tot 170 %

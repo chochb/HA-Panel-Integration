@@ -1030,6 +1030,8 @@
   "Versionen und Diagnose (Maus darüber oder antippen)": "Versioni e diagnostica (passa il mouse o tocca)",
   "Zweites Aktivwort": "Seconda parola di attivazione",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Entrambe le parole ascoltano contemporaneamente. L'assistente si sceglie con l'entità «Assistente 2» del display",
+  "Zurück-Knopf auf Unterseiten": "Pulsante indietro nelle sottoviste",
+  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Pulsante indietro rotondo in alto a sinistra nelle sottoviste e nelle dashboard mostrate temporaneamente, quando l'intestazione è disattivata. Disattivalo se la dashboard ha i propri pulsanti indietro. Tornare indietro con gesto o tasto continua a funzionare.",
   "Animationen": "Animazioni",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Effetti card_mod in movimento (ad es. pulsazione, lampeggio, bagliore) e immagini GIF animate. Sempre fermi nel salvaschermo e a schermo spento.",
   "Dashboard und Aussehen": "Dashboard e aspetto",

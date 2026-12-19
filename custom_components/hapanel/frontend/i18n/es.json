@@ -1030,6 +1030,8 @@
   "Versionen und Diagnose (Maus darüber oder antippen)": "Versiones y diagnóstico (pasar el ratón o tocar)",
   "Zweites Aktivwort": "Segunda palabra de activación",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Ambas palabras escuchan a la vez. El asistente se elige con la entidad «Asistente 2» de la pantalla",
+  "Zurück-Knopf auf Unterseiten": "Botón atrás en subvistas",
+  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Botón atrás redondo arriba a la izquierda en subvistas y paneles mostrados temporalmente, cuando el encabezado está desactivado. Desactívalo si el panel tiene sus propios botones atrás. Volver con gesto o tecla sigue funcionando.",
   "Animationen": "Animaciones",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Efectos card_mod en movimiento (p. ej. pulso, parpadeo, brillo) e imágenes GIF animadas. Siempre quietos en el salvapantallas y con la pantalla apagada.",
   "Dashboard und Aussehen": "Panel y apariencia",

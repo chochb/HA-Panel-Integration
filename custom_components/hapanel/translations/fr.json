@@ -264,6 +264,9 @@
       "touch_sound": {
         "name": "Son des touches"
       },
+      "sub_back": {
+        "name": "Bouton retour sur les sous-vues"
+      },
       "animations": {
         "name": "Animations"
       },

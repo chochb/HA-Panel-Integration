@@ -114,6 +114,13 @@ L'interrupteur **Animations** (Tableau de bord et apparence › Affichage, entit
 </details>
 
 <details>
+<summary>Bouton retour sur les sous-vues</summary>
+
+Sans en-tête, les sous-vues et les tableaux de bord affichés temporairement ont un bouton retour rond en haut à gauche. Si votre tableau de bord a ses propres boutons retour (p. ex. Bubble Card, navigation M3), désactivez **Bouton retour sur les sous-vues** (Tableau de bord et apparence › Affichage, par défaut activé) par écran. Le retour par geste ou touche reste possible. Avec l'en-tête, sa flèche retour reste.
+
+</details>
+
+<details>
 <summary>Zoom</summary>
 
 Le zoom est un facteur de la densité système Android par **pas de 5 %** (100 % = système). Les X2 et X2i vont jusqu’à

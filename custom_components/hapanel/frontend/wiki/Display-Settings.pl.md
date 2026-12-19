@@ -114,6 +114,13 @@ Przełącznik **Animacje** (Dashboard i wygląd › Wyświetlanie, encja `switch
 </details>
 
 <details>
+<summary>Przycisk wstecz w podwidokach</summary>
+
+Bez nagłówka podwidoki i tymczasowo pokazane dashboardy mają okrągły przycisk wstecz w lewym górnym rogu. Jeśli dashboard ma własne przyciski wstecz (np. Bubble Card, nawigacja M3), wyłącz **Przycisk wstecz w podwidokach** (domyślnie włączony) dla danego wyświetlacza. Powrót gestem lub klawiszem nadal działa. Z nagłówkiem zostaje jego strzałka wstecz.
+
+</details>
+
+<details>
 <summary>Zoom</summary>
 
 Zoom to mnożnik gęstości systemu Android w **krokach 5 %** (100 % = system). X2 i X2i sięgają

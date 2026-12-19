@@ -114,6 +114,13 @@ Der Schalter **Animationen** (Dashboard und Aussehen › Anzeige, Entität `swit
 </details>
 
 <details>
+<summary>Zurück-Knopf auf Unterseiten</summary>
+
+Ohne Kopfzeile bekommen Unterseiten und vorübergehend gezeigte Dashboards oben links einen runden Zurück-Knopf. Hat dein Dashboard eigene Zurück-Knöpfe (z. B. Bubble Card, M3-Navigation), schalte **Zurück-Knopf auf Unterseiten** (Dashboard und Aussehen › Anzeige, Entität `switch.…_zuruck_knopf_auf_unterseiten`, Standard an) je Display ab. Zurück per Geste oder Taste geht weiter. Mit Kopfzeile bleibt deren Zurück-Pfeil.
+
+</details>
+
+<details>
 <summary>Zoom</summary>
 
 Zoom ist ein Faktor auf die Android-Systemdichte in **5-%-Schritten** (100 % = System). X2 und X2i gehen bis 170 %

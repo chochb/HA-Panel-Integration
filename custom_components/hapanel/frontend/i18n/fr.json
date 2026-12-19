@@ -1030,6 +1030,8 @@
   "Versionen und Diagnose (Maus darüber oder antippen)": "Versions et diagnostic (survoler ou toucher)",
   "Zweites Aktivwort": "Deuxième mot d'activation",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Les deux mots écoutent en même temps. L'assistant correspondant se choisit avec l'entité « Assistant 2 » de l'écran",
+  "Zurück-Knopf auf Unterseiten": "Bouton retour sur les sous-vues",
+  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Bouton retour rond en haut à gauche sur les sous-vues et les tableaux de bord affichés temporairement, quand l'en-tête est masqué. À désactiver si le tableau de bord a ses propres boutons retour. Le retour par geste ou touche reste possible.",
   "Animationen": "Animations",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Effets card_mod animés (p. ex. pulsation, clignotement, lueur) et images GIF animées. Toujours immobiles dans l’économiseur d’écran et écran éteint.",
   "Dashboard und Aussehen": "Tableau de bord et apparence",

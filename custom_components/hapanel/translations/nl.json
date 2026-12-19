@@ -264,6 +264,9 @@
       "touch_sound": {
         "name": "Aanraakgeluid"
       },
+      "sub_back": {
+        "name": "Terugknop op subweergaven"
+      },
       "animations": {
         "name": "Animaties"
       },

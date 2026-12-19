@@ -1030,6 +1030,8 @@
   "Versionen und Diagnose (Maus darüber oder antippen)": "Versions and diagnostics (hover or tap)",
   "Zweites Aktivwort": "Second wake word",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Both words listen at the same time. The assistant for it is chosen by the display's “Assistant 2” entity",
+  "Zurück-Knopf auf Unterseiten": "Back button on subviews",
+  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Round back button top left on subviews and dashboards shown for now, when the title bar is off. Turn it off if your dashboard has its own back buttons. Going back by gesture or key still works.",
   "Animationen": "Animations",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Moving card_mod effects (e.g. pulse, blink, glow) and animated GIF images. Always still in the screensaver and with the screen off.",
   "Dashboard und Aussehen": "Dashboard and appearance",

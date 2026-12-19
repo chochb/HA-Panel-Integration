@@ -342,6 +342,9 @@
       "touch_sound": {
         "name": "Touch sound"
       },
+      "sub_back": {
+        "name": "Back button on subviews"
+      },
       "animations": {
         "name": "Animations"
       },

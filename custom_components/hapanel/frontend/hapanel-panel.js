@@ -59,6 +59,7 @@ const FEATURE_HELP = {
 // Welche Karte sie zeigt, legt _area* fest (Bereichs-Reiter).
 const ROWS = {
   dashboard: ["Dashboard", "Dashboard, das das Display zeigt"],
+  sub_back: ["Zurück-Knopf auf Unterseiten", "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt."],
   animations: ["Animationen", "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still."],
   touch_sound: ["Tippton", "Kurzer Klick beim Tippen auf Tasten und Karten. Ersetzt die Haptik (Vibration) von Karten, da Displays keinen Vibrationsmotor haben."],
   home_on_wake: ["Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite"],
@@ -139,7 +140,7 @@ const MODE_KEYS = { brightness: "Helligkeit", auto_brightness: "Automatische Hel
   wake_on_touch: "Berührung", proximity_action: "Annäherung", home_on_wake: "Startseite", saver_enabled: "Bildschirmschoner", saver_content: "Schoner-Inhalt",
   saver_after: "Schoner nach", saver_dim: "Schoner-Helligkeit", saver_photo_interval: "Bildwechsel", saver_weather_fx: "Wetter-Effekte",
   notification_action: "Mitteilung", notify_mute: "Mitteilungen stumm", live_badges: "Live-Badges", live_saver: "Live-Badges im Schoner",
-  touch_sound: "Tippton", animations: "Animationen", voice_assistant: "Sprachassistent", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort",
+  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", voice_assistant: "Sprachassistent", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort",
   theme_mode: "Hell/Dunkel", theme: "Theme", header: "Titelleiste", dashboard: "Dashboard", presence_absent: "Bei Abwesenheit", presence_present: "Bei Anwesenheit" };
 const MODE_OPT = { clock: "Uhr", photos: "Fotos", dashboard: "Dashboard", off: "Aus", none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const MODE_COLORS = ["#7e57c2", "#5e35b1", "#1e88e5", "#00897b", "#43a047", "#fb8c00", "#e53935", "#757575"];
@@ -2287,8 +2288,8 @@ class HaPanelPanel extends HTMLElement {
       { id: "look", icon: "mdi:palette-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Aussehen"),
         ids: ["settings.theme", "settings.theme_mode", "settings.card_style", "auto_mode.source", "auto_mode.dark", "auto_mode.light"],
         sum: this._sum(d, ["theme"], ["theme_mode"], ["card_style"]), rows: [this._r(d, "theme"), this._r(d, "theme_mode"), this._r(d, "card_style")] },
-      { id: "view", icon: "mdi:arrow-expand", color: "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["settings.header", "settings.zoom", "settings.animations"],
-        sum: this._sum(d, ["header", this._t("Kopfzeile")], ["zoom", this._t("Zoom")], ["animations", this._t("Animationen")]), rows: [this._r(d, "header"), this._r(d, "zoom"), this._r(d, "animations")] },
+      { id: "view", icon: "mdi:arrow-expand", color: "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["settings.header", "settings.sub_back", "settings.zoom", "settings.animations"],
+        sum: this._sum(d, ["header", this._t("Kopfzeile")], ["zoom", this._t("Zoom")], ["animations", this._t("Animationen")]), rows: [this._r(d, "header"), this._r(d, "sub_back"), this._r(d, "zoom"), this._r(d, "animations")] },
       { id: "perf", icon: "mdi:lightning-bolt-outline", color: "var(--orange-color, #ff9800)", title: this._t("Leistung"), ids: ["settings.prebuild_pages"],
         sum: pb ? this._t("Vorladen: {0}", pb.value === "auto" ? this._t("Automatisch") : pb.value) : null, rows: [this._prebuild(d)] },
       { id: "touch", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Bedienung"), ids: ["settings.touch_sound"],

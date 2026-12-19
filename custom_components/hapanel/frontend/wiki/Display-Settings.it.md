@@ -114,6 +114,13 @@ L'interruttore **Animazioni** (Dashboard e aspetto › Visualizzazione, entità 
 </details>
 
 <details>
+<summary>Pulsante indietro nelle sottoviste</summary>
+
+Senza intestazione, le sottoviste e le dashboard mostrate temporaneamente hanno un pulsante indietro rotondo in alto a sinistra. Se la tua dashboard ha i propri pulsanti indietro (ad es. Bubble Card, navigazione M3), disattiva **Pulsante indietro nelle sottoviste** (attivo di default) per display. Tornare indietro con gesto o tasto continua a funzionare. Con l'intestazione resta la sua freccia indietro.
+
+</details>
+
+<details>
 <summary>Zoom</summary>
 
 Lo zoom è un fattore della densità di sistema Android a **passi del 5 %** (100 % = sistema). X2 e X2i arrivano a 170 %

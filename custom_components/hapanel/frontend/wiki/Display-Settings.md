@@ -114,6 +114,13 @@ The **Animations** switch (Dashboard and appearance › Display, entity `switch.
 </details>
 
 <details>
+<summary>Back button on subviews</summary>
+
+Without a title bar, subviews and dashboards shown for now get a round back button top left. If your dashboard brings its own back buttons (e.g. Bubble Card, M3 navigation), turn off **Back button on subviews** (Dashboard and appearance › Display, entity `switch.…_back_button_on_subviews`, default on) per display. Going back by gesture or key still works. With the title bar on, its back arrow stays.
+
+</details>
+
+<details>
 <summary>Zoom</summary>
 
 Zoom is a factor of the Android system density in **5 % steps** (100 % = system). The X2 and X2i go up to 170 %

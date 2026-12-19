@@ -342,6 +342,9 @@
       "touch_sound": {
         "name": "Tippton"
       },
+      "sub_back": {
+        "name": "Zurück-Knopf auf Unterseiten"
+      },
       "animations": {
         "name": "Animationen"
       },

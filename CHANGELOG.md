@@ -3,6 +3,10 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.5b9
+
+- **Back button on subviews can be turned off** (needs app 3.3.6b6, HP-150): new switch *Back button on subviews* per display (Dashboard and appearance › Display, default on). Without a title bar, subviews and dashboards shown for now get a round back button top left; turn it off if your dashboard has its own back buttons. Going back by gesture or key still works. Wiki *Display settings*.
+
 ## 3.1.5b8
 
 - **No browser error after reloading the integration**: the HA Panel page in the sidebar no longer tries to register itself a second time when the integration was reloaded while a browser tab stayed open. Home Assistant logged this as *the name "hapanel-panel" has already been used*.

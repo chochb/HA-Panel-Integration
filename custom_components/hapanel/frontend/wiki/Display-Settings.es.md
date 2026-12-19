@@ -114,6 +114,13 @@ El interruptor **Animaciones** (Panel y apariencia › Visualización, entidad `
 </details>
 
 <details>
+<summary>Botón atrás en subvistas</summary>
+
+Sin encabezado, las subvistas y los paneles mostrados temporalmente tienen un botón atrás redondo arriba a la izquierda. Si tu panel tiene sus propios botones atrás (p. ej. Bubble Card, navegación M3), desactiva **Botón atrás en subvistas** (activado por defecto) por pantalla. Volver con gesto o tecla sigue funcionando. Con encabezado se mantiene su flecha atrás.
+
+</details>
+
+<details>
 <summary>Zoom</summary>
 
 El zoom es un factor sobre la densidad del sistema Android en **pasos del 5 %** (100 % = sistema). X2 y X2i llegan a

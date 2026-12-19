@@ -342,6 +342,9 @@
       "touch_sound": {
         "name": "Zvuk dotyku"
       },
+      "sub_back": {
+        "name": "Tlačidlo späť na podzobrazeniach"
+      },
       "animations": {
         "name": "Animácie"
       },

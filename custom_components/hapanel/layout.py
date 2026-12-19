@@ -31,6 +31,7 @@ PANEL_ONLY = (
     "android_settings",  # ab 2.2.3 (#28): Android-Einstellungen auf dem Display öffnen
     "touch_sound",  # ab 2.4.7b9: Tippton (App ab 2.54b10)
     "animations",  # ab 3.0.2b5 (Int#40): card_mod-Animationen (App ab 3.2)
+    "sub_back",  # ab 3.1.5b9 (HP-150): Zurück-Knopf auf Unterseiten (App ab 3.3.6b6)
     "temp_offset",  # ab 3.1.1b6 (HA-Panel#53): Korrektur des Display-Temperatursensors (App ab 3.3.2b7)
     "card_style",  # ab 2.4.0: Kartenstil Standard/M3 (nur mit installierten M3 Cards)
     # ab 3.0.0rc3: Schoner, Anwesenheit, Akkuautomatik, Sprachassistent, Quelle „Automatisch“ (config_entities.py)
