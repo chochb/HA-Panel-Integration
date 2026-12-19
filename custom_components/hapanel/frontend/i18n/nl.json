@@ -1209,5 +1209,20 @@
   "Schließen bei Tipp daneben": "Sluiten bij tikken ernaast",
   "Automatisch schließen": "Automatisch sluiten",
   "Nach so vielen Sekunden ohne Berührung, 0 = aus": "Na zoveel seconden zonder aanraking, 0 = uit",
-  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Per kaart in de kaart-YAML met hapanel_popup, bijv. position: center en blur: 10."
+  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Per kaart in de kaart-YAML met hapanel_popup, bijv. position: center en blur: 10.",
+  "Gerundet": "Afgerond",
+  "Serifen": "Schreef",
+  "Für Clock-Weather unter Wetter eine Wetter-Entität wählen.": "Kies voor Clock-Weather een weerentiteit onder Weer.",
+  "Clock-Weather": "Clock-Weather",
+  "Leicht": "Licht",
+  "Schmal": "Smal",
+  "Schrift": "Lettertype",
+  "Monospace": "Monospace",
+  "Wortuhr": "Woordklok",
+  "Automatisch: Farbverlauf aus dem Foto.": "Automatisch: kleurverloop uit de foto.",
+  "Wanduhr": "Wandklok",
+  "M3-Uhr": "M3-klok",
+  "Klappuhr": "Flipklok",
+  "Groß fett mit Farbverlauf": "Groot vet met kleurverloop",
+  "Minimal gestapelt": "Minimaal gestapeld"
 }

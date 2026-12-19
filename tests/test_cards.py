@@ -151,3 +151,12 @@ def test_saver_music_view_needs_media() -> None:
     assert (n["music_view"], n["music_auto"]) == (True, True)
     assert saver.normalize({"media": ["media_player.wz"], "music_auto": True})["music_auto"] is False
     assert "saver.music_auto" in cards.universe()
+
+
+def test_saver_clock_styles() -> None:
+    """ab 3.1.5rc4 (HP-152): Uhren, Schrift und Farbe."""
+    n = saver.normalize({"clock": "word", "clock_font": "serif", "clock_color": "#AABBCC"})
+    assert (n["clock"], n["clock_font"], n["clock_color"]) == ("word", "serif", "#AABBCC")
+    n = saver.normalize({"clock": "cuckoo", "clock_font": "comic", "clock_color": "red"})
+    assert (n["clock"], n["clock_font"], n["clock_color"]) == ("digital", "system", "")
+    assert "saver.clock_font" in cards.universe()

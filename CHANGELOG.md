@@ -3,6 +3,10 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.5rc4
+
+- **New screensaver clocks** (needs app 3.3.6rc2, HP-152): Clock › Style now offers flip clock, wall clock, word clock, M3 clock, Clock-Weather, big bold with a gradient from the photo and minimal stacked besides digital and analog; Appearance adds font and colour. Copyable with the screensaver settings. Wiki *Screensaver*.
+
 ## 3.1.5rc3
 
 - **Pop-ups in one look, set per display** (needs app 3.3.6b9, HP-151): new section *Dashboard › Pop-ups* for cards HA Panel shows as pop-up (tap in the screensaver, card of a notification): position centred or sheet from the bottom, width/height, corners, background blur (Android 12+), dimming, opacity, colour from the card (card or entity colour, lights in their light colour), the theme or fixed, close on tap outside, close automatically. Per card via `hapanel_popup:` in the card YAML. Copyable with the dashboard settings.

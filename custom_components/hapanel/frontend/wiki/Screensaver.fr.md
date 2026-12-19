@@ -74,6 +74,8 @@ pochette, la pochette en fond flouté, titre, artiste, progression et boutons pr
 restent petites en haut. En option, il s’active seul au début de la lecture (écran allumé et non touché depuis 10 s) ;
 désactivé par défaut.
 
+**Styles d’horloge** (Horloge › Contenu › Type) : numérique, analogique, horloge à volets, horloge murale, horloge à mots (grille allemande ou anglaise, minutes en points dans les coins), horloge M3, Clock-Weather (symbole et état météo à côté de l’heure, nécessite une entité météo), grande en gras avec dégradé tiré de la photo, minimal empilé. Sous Apparence : police et couleur (automatique ou fixe).
+
 </details>
 
 <details>

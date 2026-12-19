@@ -1209,5 +1209,20 @@
   "Schließen bei Tipp daneben": "Cerrar al tocar fuera",
   "Automatisch schließen": "Cerrar automáticamente",
   "Nach so vielen Sekunden ohne Berührung, 0 = aus": "Tras estos segundos sin tocar, 0 = desactivado",
-  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Por tarjeta en su YAML con hapanel_popup, p. ej. position: center y blur: 10."
+  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Por tarjeta en su YAML con hapanel_popup, p. ej. position: center y blur: 10.",
+  "Gerundet": "Redondeada",
+  "Serifen": "Con serifa",
+  "Für Clock-Weather unter Wetter eine Wetter-Entität wählen.": "Para Clock-Weather elige una entidad de tiempo en Tiempo.",
+  "Clock-Weather": "Clock-Weather",
+  "Leicht": "Ligera",
+  "Schmal": "Estrecha",
+  "Schrift": "Fuente",
+  "Monospace": "Monoespaciada",
+  "Wortuhr": "Reloj de palabras",
+  "Automatisch: Farbverlauf aus dem Foto.": "Automático: degradado a partir de la foto.",
+  "Wanduhr": "Reloj de pared",
+  "M3-Uhr": "Reloj M3",
+  "Klappuhr": "Reloj de paletas",
+  "Groß fett mit Farbverlauf": "Grande en negrita con degradado",
+  "Minimal gestapelt": "Mínimo apilado"
 }

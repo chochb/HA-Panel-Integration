@@ -1209,5 +1209,20 @@
   "Schließen bei Tipp daneben": "Zamknij po stuknięciu obok",
   "Automatisch schließen": "Zamykaj automatycznie",
   "Nach so vielen Sekunden ohne Berührung, 0 = aus": "Po tylu sekundach bez dotyku, 0 = wyłączone",
-  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Dla karty w jej YAML przez hapanel_popup, np. position: center i blur: 10."
+  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Dla karty w jej YAML przez hapanel_popup, np. position: center i blur: 10.",
+  "Gerundet": "Zaokrąglona",
+  "Serifen": "Szeryfowa",
+  "Für Clock-Weather unter Wetter eine Wetter-Entität wählen.": "Dla Clock-Weather wybierz encję pogody w sekcji Pogoda.",
+  "Clock-Weather": "Clock-Weather",
+  "Leicht": "Lekka",
+  "Schmal": "Wąska",
+  "Schrift": "Czcionka",
+  "Monospace": "Monospace",
+  "Wortuhr": "Zegar słowny",
+  "Automatisch: Farbverlauf aus dem Foto.": "Automatycznie: gradient ze zdjęcia.",
+  "Wanduhr": "Zegar ścienny",
+  "M3-Uhr": "Zegar M3",
+  "Klappuhr": "Zegar klapkowy",
+  "Groß fett mit Farbverlauf": "Duży pogrubiony z gradientem",
+  "Minimal gestapelt": "Minimalny w stosie"
 }

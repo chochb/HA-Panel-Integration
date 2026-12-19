@@ -11,10 +11,14 @@ Gespeichert in devices[id]["saver"], ans Display als Auftrag saver_config (beim 
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 CONTENTS = ("clock", "photos", "dashboard")
-CLOCKS = ("digital", "analog")
+# ab 3.1.5rc4 (HP-152): Uhren im Schoner – Klappuhr, Wanduhr, Wortuhr, M3, Clock-Weather, groß fett (Verlauf aus dem Foto),
+# minimal gestapelt (App ab 3.3.6rc2); Schrift und Farbe für die gezeichneten Uhren
+CLOCKS = ("digital", "analog", "flip", "wall", "word", "m3", "clock_weather", "bold", "stacked")
+CLOCK_FONTS = ("system", "light", "serif", "mono", "condensed", "rounded")
 INFO_DOMAINS = ("sensor", "binary_sensor", "calendar", "todo", "media_player", "weather", "input_number", "input_boolean",
                 "input_select", "input_text", "climate", "switch", "light", "cover", "lock", "person", "device_tracker")
 MAX_ENTITIES = 8
@@ -23,6 +27,8 @@ DEFAULTS: dict[str, Any] = {
     "after": 60,             # s ohne Berührung bis zum Schoner
     "content": "clock",
     "clock": "digital",
+    "clock_font": "system",   # ab 3.1.5rc4 (HP-152): Schrift der Uhr (nicht analog/Wanduhr)
+    "clock_color": "",        # ab 3.1.5rc4: Farbe der Uhr (#rrggbb), leer = automatisch
     "seconds": False,
     "date": True,
     "weather": "",           # weather.* (leer: ohne)
@@ -180,6 +186,9 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["dim"] = max(0, min(100, int(cfg.get("dim") or 0)))
     out["content"] = cfg.get("content") if cfg.get("content") in CONTENTS else DEFAULTS["content"]
     out["clock"] = cfg.get("clock") if cfg.get("clock") in CLOCKS else DEFAULTS["clock"]
+    out["clock_font"] = cfg.get("clock_font") if cfg.get("clock_font") in CLOCK_FONTS else DEFAULTS["clock_font"]
+    cc = str(cfg.get("clock_color") or "").strip()
+    out["clock_color"] = cc if re.fullmatch(r"#[0-9a-fA-F]{6}", cc) else ""
     w = str(cfg.get("weather") or "")
     out["weather"] = w if w.startswith("weather.") else ""
     # ab 3.1.4b6 (#58): lokale Wetterstation neben der Wetter-Entität

@@ -2936,6 +2936,12 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // ab 3.1.5b9 (HP-150): Zurück-Knopf je Unterseite – Zeile unter der Vorgabe, Fenster mit den Unterseiten
+  /** ab 3.1.5rc4 (HP-152): Uhren im Schoner. */
+  _clockStyles() {
+    return [["digital", this._t("Digital")], ["analog", this._t("Analog")], ["flip", this._t("Klappuhr")], ["wall", this._t("Wanduhr")], ["word", this._t("Wortuhr")],
+      ["m3", this._t("M3-Uhr")], ["clock_weather", this._t("Clock-Weather")], ["bold", this._t("Groß fett mit Farbverlauf")], ["stacked", this._t("Minimal gestapelt")]];
+  }
+
   /** ab 3.1.5rc3 (HP-151): Kurzfassung der Pop-up-Vorgabe für die Kachel. */
   _popupSum(d) {
     const v = d.settings?.popup?.value;
@@ -3414,7 +3420,7 @@ class HaPanelPanel extends HTMLElement {
       "presence.present": t("Solange jemand da ist"), "presence.live": t("Nur bei Anwesenheit"), "presence.*": t("Anwesenheit"),
       "saver.after": t("Zeit bis Schoner"), "saver.content": t("Inhalt"), "saver.view": t("Ansicht im Schoner"), "saver.clock": c("Uhr", "Art"), "saver.seconds": t("Sekunden"),
       "saver.date": t("Datum"), "saver.time_format": t("Zeitformat"), "saver.face_style": t("Zifferblatt"), "saver.ticks": t("Markierungen"), "saver.border": t("Rand"),
-      "saver.seconds_motion": t("Sekundenzeiger"), "saver.clock_backdrop": c("Uhr", "Hintergrund"), "saver.clock_date": t("Datum in der Uhr"),
+      "saver.seconds_motion": t("Sekundenzeiger"), "saver.clock_backdrop": c("Uhr", "Hintergrund"), "saver.clock_font": c("Uhr", "Schrift"), "saver.clock_color": c("Uhr", "Farbe"), "saver.clock_date": t("Datum in der Uhr"),
       "saver.weather": t("Wetter"), "saver.station_temperature": c("Wetterstation", "Temperatur"), "saver.station_humidity": c("Wetterstation", "Luftfeuchte"),
       "saver.station_rain": c("Wetterstation", "Regen"), "saver.entities": t("Info-Entitäten"), "saver.entity_content": c("Info-Entitäten", "Inhalt"),
       "saver.entity_multiline": t("Mehrzeilig"), "saver.entity_names": t("Namen der Info-Entitäten"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
@@ -3736,7 +3742,7 @@ class HaPanelPanel extends HTMLElement {
       // ab 0.61.0b9: je Inhalt eine Zeile mit Kurzfassung; alles Weitere im Fenster (Entitätsauswahl von HA, Klappbereiche)
       const n = (a, one, many, none) => (a || []).length ? ((a || []).length === 1 ? name(a[0]) : `${a.length} ${many}`) : none;
       const sum = {
-        clock: [v.clock === "analog" ? this._t("Analog") : this._t("Digital"), v.seconds ? this._t("Sekunden") : null, v.date !== false ? this._t("Datum") : null].filter(Boolean).join(" · "),
+        clock: [this._clockStyles().find(([k]) => k === (v.clock || "digital"))?.[1] || this._t("Digital"), v.seconds ? this._t("Sekunden") : null, v.date !== false ? this._t("Datum") : null].filter(Boolean).join(" · "),
         weather: v.weather ? name(v.weather) : this._t("Kein Wetter"),
         entities: n(v.entities, "", this._t("Entitäten"), this._t("Keine")),
         media: n(v.media, "", this._t("Mediaplayer"), this._t("Keine")),
@@ -3745,7 +3751,7 @@ class HaPanelPanel extends HTMLElement {
       const WI = { clock: ["mdi:clock-outline", "var(--blue-color, #2196f3)", this._t("Uhr")], weather: ["mdi:weather-partly-cloudy", "var(--amber-color, #ffc107)", this._t("Wetter")],
         entities: ["mdi:information-outline", "var(--green-color, #4caf50)", this._t("Info-Entitäten")], media: ["mdi:music-note-outline", "var(--purple-color, #9c27b0)", this._t("Wiedergabe")] };
       const WIDS = { clock: ["saver.clock", "saver.seconds", "saver.date", "saver.time_format", "saver.face_style", "saver.ticks", "saver.border", "saver.seconds_motion",
-        "saver.clock_backdrop", "saver.clock_date"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
+        "saver.clock_backdrop", "saver.clock_date", "saver.clock_font", "saver.clock_color"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
         entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto"] };
       // ab 3.1.5b5: „Tippen auf Wetter/Musik“ steht in der Einstellung des Inhalts (gilt nur im Schoner)
       const saveB = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
@@ -3955,18 +3961,27 @@ class HaPanelPanel extends HTMLElement {
     };
     if (kind === "clock") {
       out.push(this._exp("Inhalt", this._t("Inhalt"), "mdi:text-box-outline", [
-        this._row(this._t("Art"), null, this._pick(v.clock || "digital", [["digital", this._t("Digital")], ["analog", this._t("Analog")]], (x) => save({ clock: x }))),
+        this._row(this._t("Art"), { help: v.clock === "clock_weather" && !v.weather ? this._t("Für Clock-Weather unter Wetter eine Wetter-Entität wählen.") : null },
+          this._pick(v.clock || "digital", this._clockStyles(), (x) => save({ clock: x }))),
         this._row(this._t("Sekunden"), null, this._toggle(v.seconds, (on) => save({ seconds: on }))),
         this._row(this._t("Datum"), null, this._toggle(v.date !== false, (on) => save({ date: on }))),
         // ab 1.2.0b2: Datum in der Uhr wie bei der Uhr-Karte (Teile, Reihenfolge nach Sprache)
         ...clockDateRows()]));
       // ab 0.64.0: concat gehört an die Zeilenliste, nicht an den Klappbereich (seit 0.63.0b5 öffnete sich das Uhr-Fenster nicht)
+      // ab 3.1.5rc4 (HP-152): Schrift und Farbe der gezeichneten Uhren
+      const ck = v.clock || "digital";
+      const fixedCol = /^#[0-9a-fA-F]{6}$/.test(v.clock_color || "");
+      const look = [
+        !["analog", "wall", "word"].includes(ck) ? this._row(this._t("Schrift"), null, this._select(v.clock_font || "system", [["system", this._t("System")], ["light", this._t("Leicht")], ["serif", this._t("Serifen")], ["mono", this._t("Monospace")], ["condensed", this._t("Schmal")], ["rounded", this._t("Gerundet")]], (x) => save({ clock_font: x }))) : null,
+        this._row(this._t("Farbe"), { help: ck === "bold" ? this._t("Automatisch: Farbverlauf aus dem Foto.") : null },
+          this._pick(fixedCol ? "fixed" : "", [["", this._t("Automatisch")], ["fixed", this._t("Fest")]], (x) => save({ clock_color: x === "fixed" ? "#ffffff" : "" })),
+          fixedCol ? this._el("input", { type: "color", value: v.clock_color, style: "margin-left:8px", onchange: (ev) => save({ clock_color: ev.target.value }) }) : null)];
       out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", (v.clock !== "analog"
-        ? [this._row(this._t("Zeitformat"), null, this._pick(v.time_format || "language", [["language", this._t("Wie Sprache")], ["24", this._t("24 Stunden")], ["12", this._t("12 Stunden")]], (x) => save({ time_format: x })))]
+        ? [["word", "wall"].includes(ck) ? null : this._row(this._t("Zeitformat"), null, this._pick(v.time_format || "language", [["language", this._t("Wie Sprache")], ["24", this._t("24 Stunden")], ["12", this._t("12 Stunden")]], (x) => save({ time_format: x }))), ...look]
         : [this._row(this._t("Zifferblatt"), null, this._pick(v.face_style || "numbers_upright", [["markers", this._t("Striche")], ["numbers_upright", this._t("Zahlen")], ["numbers", this._t("Zahlen (gedreht)")], ["roman", this._t("Römische Zahlen")], ["roman_upright", this._t("Römische Zahlen (aufrecht)")]], (x) => save({ face_style: x }))),
           this._row(this._t("Markierungen"), null, this._pick(v.ticks || "minute", [["none", this._t("Keine")], ["quarter", this._t("Viertelstunden")], ["hour", this._t("Stunden")], ["minute", this._t("Minuten")]], (x) => save({ ticks: x }))),
           this._row(this._t("Rand"), null, this._toggle(v.border !== false, (on) => save({ border: on }))),
-          v.seconds ? this._row(this._t("Sekundenzeiger"), null, this._pick(v.seconds_motion || "continuous", [["continuous", this._t("Gleitend")], ["tick", this._t("Springend")]], (x) => save({ seconds_motion: x }))) : null]
+          v.seconds ? this._row(this._t("Sekundenzeiger"), null, this._pick(v.seconds_motion || "continuous", [["continuous", this._t("Gleitend")], ["tick", this._t("Springend")]], (x) => save({ seconds_motion: x }))) : null, ...look]
         ).concat(v.content === "photos" ? [this._row(this._t("Hintergrund"), { help: this._t("Nur auf Fotos: analog eine runde Scheibe nur hinter dem Zifferblatt, digital eine getönte Fläche. Aus: Uhr frei mit Schatten.") },
           this._toggle(!!v.clock_backdrop, (on) => save({ clock_backdrop: on })))] : [])));
       out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", [...place("clock", this._t("Uhr")), ...(v.date !== false ? place("date", this._t("Datum")) : [])]));

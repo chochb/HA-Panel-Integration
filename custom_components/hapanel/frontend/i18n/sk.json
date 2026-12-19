@@ -1209,5 +1209,20 @@
   "Schließen bei Tipp daneben": "Zavrieť ťuknutím vedľa",
   "Automatisch schließen": "Zavrieť automaticky",
   "Nach so vielen Sekunden ohne Berührung, 0 = aus": "Po toľkých sekundách bez dotyku, 0 = vypnuté",
-  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Pre kartu v jej YAML cez hapanel_popup, napr. position: center a blur: 10."
+  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Pre kartu v jej YAML cez hapanel_popup, napr. position: center a blur: 10.",
+  "Gerundet": "Zaoblené",
+  "Serifen": "Pätkové",
+  "Für Clock-Weather unter Wetter eine Wetter-Entität wählen.": "Pre Clock-Weather vyberte v časti Počasie entitu počasia.",
+  "Clock-Weather": "Clock-Weather",
+  "Leicht": "Ľahké",
+  "Schmal": "Úzke",
+  "Schrift": "Písmo",
+  "Monospace": "Neproporcionálne",
+  "Wortuhr": "Slovné hodiny",
+  "Automatisch: Farbverlauf aus dem Foto.": "Automaticky: farebný prechod z fotky.",
+  "Wanduhr": "Nástenné hodiny",
+  "M3-Uhr": "Hodiny M3",
+  "Klappuhr": "Preklápacie hodiny",
+  "Groß fett mit Farbverlauf": "Veľké tučné s prechodom",
+  "Minimal gestapelt": "Minimálne pod sebou"
 }

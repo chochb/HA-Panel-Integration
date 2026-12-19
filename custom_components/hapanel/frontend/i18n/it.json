@@ -1209,5 +1209,20 @@
   "Schließen bei Tipp daneben": "Chiudi toccando fuori",
   "Automatisch schließen": "Chiudi automaticamente",
   "Nach so vielen Sekunden ohne Berührung, 0 = aus": "Dopo questi secondi senza tocco, 0 = spento",
-  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Per scheda nel suo YAML con hapanel_popup, ad es. position: center e blur: 10."
+  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Per scheda nel suo YAML con hapanel_popup, ad es. position: center e blur: 10.",
+  "Gerundet": "Arrotondato",
+  "Serifen": "Con grazie",
+  "Für Clock-Weather unter Wetter eine Wetter-Entität wählen.": "Per Clock-Weather scegli un’entità meteo in Meteo.",
+  "Clock-Weather": "Clock-Weather",
+  "Leicht": "Leggero",
+  "Schmal": "Stretto",
+  "Schrift": "Carattere",
+  "Monospace": "Monospazio",
+  "Wortuhr": "Orologio a parole",
+  "Automatisch: Farbverlauf aus dem Foto.": "Automatico: sfumatura dalla foto.",
+  "Wanduhr": "Orologio da parete",
+  "M3-Uhr": "Orologio M3",
+  "Klappuhr": "Orologio a palette",
+  "Groß fett mit Farbverlauf": "Grande in grassetto con sfumatura",
+  "Minimal gestapelt": "Minimale impilato"
 }

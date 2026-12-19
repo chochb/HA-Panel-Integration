@@ -73,6 +73,8 @@ screensaver ([Notifications](Notifications.md)).
 cover as blurred background, title, artist, progress and previous/play/next buttons; clock and weather stay small at the
 top. Optionally it turns on by itself when playback starts (display on and untouched for 10 s); off by default.
 
+**Clock styles** (Clock › Content › Style): digital, analog, flip clock, wall clock, word clock (German or English grid, minutes as dots in the corners), M3 clock, Clock-Weather (weather symbol and condition next to the time, needs a weather entity), big bold with a colour gradient taken from the photo, minimal stacked. Under Appearance: font (system, light, serif, monospace, condensed, rounded) and colour (automatic or fixed).
+
 </details>
 
 <details>

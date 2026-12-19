@@ -73,6 +73,8 @@ schermbeveiliging verschijnen ([Meldingen](Notifications.md)).
 hoes als vage achtergrond, titel, artiest, voortgang en knoppen vorige/afspelen/volgende; klok en weer blijven klein
 bovenaan. Optioneel start hij vanzelf zodra het afspelen begint (scherm aan en 10 s niet aangeraakt); standaard uit.
 
+**Klokstijlen** (Klok › Inhoud › Soort): digitaal, analoog, flipklok, wandklok, woordklok (Duits of Engels raster, minuten als stippen in de hoeken), M3-klok, Clock-Weather (weersymbool en toestand naast de tijd, vereist een weerentiteit), groot vet met kleurverloop uit de foto, minimaal gestapeld. Onder Weergave: lettertype en kleur (automatisch of vast).
+
 </details>
 
 <details>

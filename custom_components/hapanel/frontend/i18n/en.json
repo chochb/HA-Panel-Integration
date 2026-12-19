@@ -1209,5 +1209,20 @@
   "Schließen bei Tipp daneben": "Close on tap outside",
   "Automatisch schließen": "Close automatically",
   "Nach so vielen Sekunden ohne Berührung, 0 = aus": "After this many seconds without touch, 0 = off",
-  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Per card in the card YAML with hapanel_popup, e.g. position: center and blur: 10."
+  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Per card in the card YAML with hapanel_popup, e.g. position: center and blur: 10.",
+  "Gerundet": "Rounded",
+  "Serifen": "Serif",
+  "Für Clock-Weather unter Wetter eine Wetter-Entität wählen.": "For Clock-Weather pick a weather entity under Weather.",
+  "Clock-Weather": "Clock-Weather",
+  "Leicht": "Light",
+  "Schmal": "Condensed",
+  "Schrift": "Font",
+  "Monospace": "Monospace",
+  "Wortuhr": "Word clock",
+  "Automatisch: Farbverlauf aus dem Foto.": "Automatic: colour gradient from the photo.",
+  "Wanduhr": "Wall clock",
+  "M3-Uhr": "M3 clock",
+  "Klappuhr": "Flip clock",
+  "Groß fett mit Farbverlauf": "Big bold with gradient",
+  "Minimal gestapelt": "Minimal stacked"
 }

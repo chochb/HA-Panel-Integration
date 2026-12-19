@@ -74,6 +74,8 @@ dem Cover als weichem Hintergrund, Titel, Künstler, Fortschritt und Tasten zur�
 bleiben klein oben. Auf Wunsch startet er von selbst, wenn die Wiedergabe beginnt (Display an und 10 s unberührt);
 ab Werk aus.
 
+**Uhren** (Uhr › Inhalt › Art): Digital, Analog, Klappuhr, Wanduhr, Wortuhr (deutsches oder englisches Raster, Minuten als Punkte in den Ecken), M3-Uhr, Clock-Weather (Wettersymbol und Zustand neben der Uhrzeit, braucht eine Wetter-Entität), groß fett mit Farbverlauf aus dem Foto, minimal gestapelt. Unter Darstellung: Schrift (System, Leicht, Serifen, Monospace, Schmal, Gerundet) und Farbe (automatisch oder fest).
+
 </details>
 
 <details>

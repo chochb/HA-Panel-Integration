@@ -1209,5 +1209,20 @@
   "Schließen bei Tipp daneben": "Fermer au toucher à côté",
   "Automatisch schließen": "Fermer automatiquement",
   "Nach so vielen Sekunden ohne Berührung, 0 = aus": "Après ce nombre de secondes sans toucher, 0 = désactivé",
-  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Par carte dans son YAML avec hapanel_popup, p. ex. position: center et blur: 10."
+  "Je Karte abweichend im YAML der Karte mit hapanel_popup, z. B. position: center und blur: 10.": "Par carte dans son YAML avec hapanel_popup, p. ex. position: center et blur: 10.",
+  "Gerundet": "Arrondie",
+  "Serifen": "Avec empattements",
+  "Für Clock-Weather unter Wetter eine Wetter-Entität wählen.": "Pour Clock-Weather, choisissez une entité météo sous Météo.",
+  "Clock-Weather": "Clock-Weather",
+  "Leicht": "Légère",
+  "Schmal": "Étroite",
+  "Schrift": "Police",
+  "Monospace": "Monospace",
+  "Wortuhr": "Horloge à mots",
+  "Automatisch: Farbverlauf aus dem Foto.": "Automatique : dégradé tiré de la photo.",
+  "Wanduhr": "Horloge murale",
+  "M3-Uhr": "Horloge M3",
+  "Klappuhr": "Horloge à volets",
+  "Groß fett mit Farbverlauf": "Grande en gras avec dégradé",
+  "Minimal gestapelt": "Minimal empilé"
 }
