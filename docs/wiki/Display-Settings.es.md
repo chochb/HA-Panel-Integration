@@ -118,6 +118,8 @@ El interruptor **Animaciones** (Panel y apariencia › Visualización, entidad `
 
 Sin encabezado, las subvistas y los paneles mostrados temporalmente tienen un botón atrás redondo arriba a la izquierda. Si tu panel tiene sus propios botones atrás (p. ej. Bubble Card, navegación M3), desactiva **Botón atrás en subvistas** (activado por defecto) por pantalla. Volver con gesto o tecla sigue funcionando. Con encabezado se mantiene su flecha atrás.
 
+El interruptor es el valor predeterminado. **Subvistas › Elegir …** muestra las subvistas del panel de la pantalla (también paneles automáticos); marca o desmarca cada página, o usa *Todas activadas/desactivadas*. Solo se guardan las diferencias; las subvistas nuevas siguen el predeterminado y las eliminadas desaparecen. *Paneles mostrados temporalmente* se aplica a los que abre un gesto o una tecla. Con la barra de título, ambos aparecen en gris.
+
 </details>
 
 <details>

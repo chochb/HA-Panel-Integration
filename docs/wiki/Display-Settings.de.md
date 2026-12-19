@@ -118,6 +118,8 @@ Der Schalter **Animationen** (Dashboard und Aussehen › Anzeige, Entität `swit
 
 Ohne Kopfzeile bekommen Unterseiten und vorübergehend gezeigte Dashboards oben links einen runden Zurück-Knopf. Hat dein Dashboard eigene Zurück-Knöpfe (z. B. Bubble Card, M3-Navigation), schalte **Zurück-Knopf auf Unterseiten** (Dashboard und Aussehen › Anzeige, Entität `switch.…_zuruck_knopf_auf_unterseiten`, Standard an) je Display ab. Zurück per Geste oder Taste geht weiter. Mit Kopfzeile bleibt deren Zurück-Pfeil.
 
+Der Schalter ist die Vorgabe. **Unterseiten › Auswählen …** listet die Unterseiten des Dashboards des Displays (auch automatische Dashboards); je Seite Haken setzen oder entfernen, oder *Alle ein/aus*. Gespeichert werden nur Abweichungen; neue Unterseiten folgen der Vorgabe, entfernte fallen weg. *Vorübergehend gezeigte Dashboards* gilt für Dashboards, die eine Geste oder Taste öffnet. Mit Kopfzeile ist beides ausgegraut.
+
 </details>
 
 <details>

@@ -1031,7 +1031,6 @@
   "Zweites Aktivwort": "Second wake word",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Both words listen at the same time. The assistant for it is chosen by the display's “Assistant 2” entity",
   "Zurück-Knopf auf Unterseiten": "Back button on subviews",
-  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Round back button top left on subviews and dashboards shown for now, when the title bar is off. Turn it off if your dashboard has its own back buttons. Going back by gesture or key still works.",
   "Animationen": "Animations",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Moving card_mod effects (e.g. pulse, blink, glow) and animated GIF images. Always still in the screensaver and with the screen off.",
   "Dashboard und Aussehen": "Dashboard and appearance",
@@ -1172,5 +1171,19 @@
   "Karten": "Cards",
   "Die gewählten Karten auf {0} wieder auf die Werte einer neuen Einrichtung.": "Sets the selected cards on {0} back to the values of a new setup.",
   "Wähle mindestens eine Karte.": "Select at least one card.",
-  "Auch übernehmen auf:": "Also apply to:"
+  "Auch übernehmen auf:": "Also apply to:",
+  "Vorgabe für den runden Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Unter „Unterseiten“ je Seite abweichend ein- oder ausschalten, etwa wenn eine Seite eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Default for the round back button top left on subviews and dashboards shown for now, when the title bar is off. Under “Subviews” turn it on or off per page, for example when a page has its own back buttons. Going back by gesture or key still works.",
+  "Zurück-Knopf je Unterseite": "Back button per subview",
+  "Die Kopfzeile ist an: Zurück geht über den Pfeil in der Kopfzeile.": "The title bar is on: going back uses the arrow in the title bar.",
+  "Unterseiten": "Subviews",
+  "Für einzelne Unterseiten dieses Dashboards abweichend von der Vorgabe festlegen. Neue Unterseiten folgen der Vorgabe.": "Set individual subviews of this dashboard differently from the default. New subviews follow the default.",
+  "{0} abweichend": "{0} differ",
+  "alle wie Vorgabe": "all as default",
+  "Auswählen …": "Choose …",
+  "Haken = runder Zurück-Knopf oben links, wenn die Kopfzeile aus ist. Vorgabe: {0}. Neue Unterseiten folgen der Vorgabe.": "Checked = round back button top left when the title bar is off. Default: {0}. New subviews follow the default.",
+  "Unterseiten von {0}": "Subviews of {0}",
+  "Alle aus": "All off",
+  "Alle ein": "All on",
+  "Dieses Dashboard hat keine Unterseiten.": "This dashboard has no subviews.",
+  "Vorübergehend gezeigte Dashboards": "Dashboards shown for now"
 }

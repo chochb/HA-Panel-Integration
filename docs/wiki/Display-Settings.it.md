@@ -118,6 +118,8 @@ L'interruttore **Animazioni** (Dashboard e aspetto › Visualizzazione, entità 
 
 Senza intestazione, le sottoviste e le dashboard mostrate temporaneamente hanno un pulsante indietro rotondo in alto a sinistra. Se la tua dashboard ha i propri pulsanti indietro (ad es. Bubble Card, navigazione M3), disattiva **Pulsante indietro nelle sottoviste** (attivo di default) per display. Tornare indietro con gesto o tasto continua a funzionare. Con l'intestazione resta la sua freccia indietro.
 
+L’interruttore è il predefinito. **Sottoviste › Scegli …** elenca le sottoviste della dashboard del display (anche dashboard automatiche); spunta o togli la spunta per pagina, oppure *Tutte attivate/disattivate*. Si salvano solo le differenze; le nuove sottoviste seguono il predefinito, quelle rimosse spariscono. *Dashboard mostrate temporaneamente* vale per quelle aperte da gesto o tasto. Con la barra del titolo entrambi sono in grigio.
+
 </details>
 
 <details>

@@ -118,6 +118,8 @@ The **Animations** switch (Dashboard and appearance › Display, entity `switch.
 
 Without a title bar, subviews and dashboards shown for now get a round back button top left. If your dashboard brings its own back buttons (e.g. Bubble Card, M3 navigation), turn off **Back button on subviews** (Dashboard and appearance › Display, entity `switch.…_back_button_on_subviews`, default on) per display. Going back by gesture or key still works. With the title bar on, its back arrow stays.
 
+The switch is the default. **Subviews › Choose …** lists the subviews of the display's dashboard (automatic dashboards included); tick or untick each page, or use *All on/off*. Only differences are saved; new subviews follow the default, removed ones drop out. *Dashboards shown for now* sets the button for dashboards opened by a gesture or key. With the title bar on, both are greyed out.
+
 </details>
 
 <details>

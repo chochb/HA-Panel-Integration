@@ -1031,7 +1031,6 @@
   "Zweites Aktivwort": "Seconda parola di attivazione",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Entrambe le parole ascoltano contemporaneamente. L'assistente si sceglie con l'entità «Assistente 2» del display",
   "Zurück-Knopf auf Unterseiten": "Pulsante indietro nelle sottoviste",
-  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Pulsante indietro rotondo in alto a sinistra nelle sottoviste e nelle dashboard mostrate temporaneamente, quando l'intestazione è disattivata. Disattivalo se la dashboard ha i propri pulsanti indietro. Tornare indietro con gesto o tasto continua a funzionare.",
   "Animationen": "Animazioni",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Effetti card_mod in movimento (ad es. pulsazione, lampeggio, bagliore) e immagini GIF animate. Sempre fermi nel salvaschermo e a schermo spento.",
   "Dashboard und Aussehen": "Dashboard e aspetto",
@@ -1172,5 +1171,19 @@
   "Karten": "Schede",
   "Die gewählten Karten auf {0} wieder auf die Werte einer neuen Einrichtung.": "Riporta le schede scelte su {0} ai valori di una nuova configurazione.",
   "Wähle mindestens eine Karte.": "Scegli almeno una scheda.",
-  "Auch übernehmen auf:": "Applica anche a:"
+  "Auch übernehmen auf:": "Applica anche a:",
+  "Vorgabe für den runden Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Unter „Unterseiten“ je Seite abweichend ein- oder ausschalten, etwa wenn eine Seite eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Impostazione predefinita del pulsante indietro rotondo in alto a sinistra nelle sottoviste e nelle dashboard mostrate temporaneamente, quando la barra del titolo è nascosta. In «Sottoviste» attivalo o disattivalo per pagina, ad esempio se una pagina ha propri pulsanti indietro. Tornare indietro con gesto o tasto resta possibile.",
+  "Zurück-Knopf je Unterseite": "Pulsante indietro per sottovista",
+  "Die Kopfzeile ist an: Zurück geht über den Pfeil in der Kopfzeile.": "La barra del titolo è attiva: si torna indietro con la freccia nella barra del titolo.",
+  "Unterseiten": "Sottoviste",
+  "Für einzelne Unterseiten dieses Dashboards abweichend von der Vorgabe festlegen. Neue Unterseiten folgen der Vorgabe.": "Imposta singole sottoviste di questa dashboard in modo diverso dal predefinito. Le nuove sottoviste seguono il predefinito.",
+  "{0} abweichend": "{0} diverse",
+  "alle wie Vorgabe": "tutte come predefinito",
+  "Auswählen …": "Scegli …",
+  "Haken = runder Zurück-Knopf oben links, wenn die Kopfzeile aus ist. Vorgabe: {0}. Neue Unterseiten folgen der Vorgabe.": "Spuntato = pulsante indietro rotondo in alto a sinistra quando la barra del titolo è nascosta. Predefinito: {0}. Le nuove sottoviste seguono il predefinito.",
+  "Unterseiten von {0}": "Sottoviste di {0}",
+  "Alle aus": "Tutte disattivate",
+  "Alle ein": "Tutte attivate",
+  "Dieses Dashboard hat keine Unterseiten.": "Questa dashboard non ha sottoviste.",
+  "Vorübergehend gezeigte Dashboards": "Dashboard mostrate temporaneamente"
 }

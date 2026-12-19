@@ -1031,7 +1031,6 @@
   "Zweites Aktivwort": "Segunda palabra de activación",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Ambas palabras escuchan a la vez. El asistente se elige con la entidad «Asistente 2» de la pantalla",
   "Zurück-Knopf auf Unterseiten": "Botón atrás en subvistas",
-  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Botón atrás redondo arriba a la izquierda en subvistas y paneles mostrados temporalmente, cuando el encabezado está desactivado. Desactívalo si el panel tiene sus propios botones atrás. Volver con gesto o tecla sigue funcionando.",
   "Animationen": "Animaciones",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Efectos card_mod en movimiento (p. ej. pulso, parpadeo, brillo) e imágenes GIF animadas. Siempre quietos en el salvapantallas y con la pantalla apagada.",
   "Dashboard und Aussehen": "Panel y apariencia",
@@ -1172,5 +1171,19 @@
   "Karten": "Tarjetas",
   "Die gewählten Karten auf {0} wieder auf die Werte einer neuen Einrichtung.": "Devuelve las tarjetas elegidas de {0} a los valores de una instalación nueva.",
   "Wähle mindestens eine Karte.": "Elige al menos una tarjeta.",
-  "Auch übernehmen auf:": "Aplicar también a:"
+  "Auch übernehmen auf:": "Aplicar también a:",
+  "Vorgabe für den runden Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Unter „Unterseiten“ je Seite abweichend ein- oder ausschalten, etwa wenn eine Seite eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Valor predeterminado del botón atrás redondo arriba a la izquierda en subvistas y paneles mostrados temporalmente, cuando la barra de título está oculta. En «Subvistas» actívalo o desactívalo por página, por ejemplo si una página tiene sus propios botones atrás. Volver con gesto o tecla sigue funcionando.",
+  "Zurück-Knopf je Unterseite": "Botón atrás por subvista",
+  "Die Kopfzeile ist an: Zurück geht über den Pfeil in der Kopfzeile.": "La barra de título está visible: se vuelve con la flecha de la barra de título.",
+  "Unterseiten": "Subvistas",
+  "Für einzelne Unterseiten dieses Dashboards abweichend von der Vorgabe festlegen. Neue Unterseiten folgen der Vorgabe.": "Configura subvistas concretas de este panel de forma distinta al valor predeterminado. Las subvistas nuevas siguen el valor predeterminado.",
+  "{0} abweichend": "{0} distintas",
+  "alle wie Vorgabe": "todas como predeterminado",
+  "Auswählen …": "Elegir …",
+  "Haken = runder Zurück-Knopf oben links, wenn die Kopfzeile aus ist. Vorgabe: {0}. Neue Unterseiten folgen der Vorgabe.": "Marcado = botón atrás redondo arriba a la izquierda cuando la barra de título está oculta. Predeterminado: {0}. Las subvistas nuevas siguen el valor predeterminado.",
+  "Unterseiten von {0}": "Subvistas de {0}",
+  "Alle aus": "Todas desactivadas",
+  "Alle ein": "Todas activadas",
+  "Dieses Dashboard hat keine Unterseiten.": "Este panel no tiene subvistas.",
+  "Vorübergehend gezeigte Dashboards": "Paneles mostrados temporalmente"
 }

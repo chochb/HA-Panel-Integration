@@ -118,6 +118,8 @@ L'interrupteur **Animations** (Tableau de bord et apparence › Affichage, entit
 
 Sans en-tête, les sous-vues et les tableaux de bord affichés temporairement ont un bouton retour rond en haut à gauche. Si votre tableau de bord a ses propres boutons retour (p. ex. Bubble Card, navigation M3), désactivez **Bouton retour sur les sous-vues** (Tableau de bord et apparence › Affichage, par défaut activé) par écran. Le retour par geste ou touche reste possible. Avec l'en-tête, sa flèche retour reste.
 
+L’interrupteur est la valeur par défaut. **Sous-vues › Choisir …** liste les sous-vues du tableau de bord de l’écran (tableaux de bord automatiques inclus) ; cochez ou décochez chaque page, ou utilisez *Tout activer/désactiver*. Seules les différences sont enregistrées ; les nouvelles sous-vues suivent la valeur par défaut, celles supprimées disparaissent. *Tableaux de bord affichés temporairement* concerne ceux ouverts par un geste ou une touche. Avec la barre de titre, les deux sont grisés.
+
 </details>
 
 <details>

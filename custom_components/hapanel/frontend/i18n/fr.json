@@ -1031,7 +1031,6 @@
   "Zweites Aktivwort": "Deuxième mot d'activation",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Les deux mots écoutent en même temps. L'assistant correspondant se choisit avec l'entité « Assistant 2 » de l'écran",
   "Zurück-Knopf auf Unterseiten": "Bouton retour sur les sous-vues",
-  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Bouton retour rond en haut à gauche sur les sous-vues et les tableaux de bord affichés temporairement, quand l'en-tête est masqué. À désactiver si le tableau de bord a ses propres boutons retour. Le retour par geste ou touche reste possible.",
   "Animationen": "Animations",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Effets card_mod animés (p. ex. pulsation, clignotement, lueur) et images GIF animées. Toujours immobiles dans l’économiseur d’écran et écran éteint.",
   "Dashboard und Aussehen": "Tableau de bord et apparence",
@@ -1172,5 +1171,19 @@
   "Karten": "Cartes",
   "Die gewählten Karten auf {0} wieder auf die Werte einer neuen Einrichtung.": "Remet les cartes choisies de {0} aux valeurs d’une nouvelle installation.",
   "Wähle mindestens eine Karte.": "Choisissez au moins une carte.",
-  "Auch übernehmen auf:": "Appliquer aussi à :"
+  "Auch übernehmen auf:": "Appliquer aussi à :",
+  "Vorgabe für den runden Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Unter „Unterseiten“ je Seite abweichend ein- oder ausschalten, etwa wenn eine Seite eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Valeur par défaut du bouton retour rond en haut à gauche sur les sous-vues et les tableaux de bord affichés temporairement, lorsque la barre de titre est masquée. Sous « Sous-vues », l’activer ou le désactiver par page, par exemple si une page a ses propres boutons retour. Le retour par geste ou touche reste possible.",
+  "Zurück-Knopf je Unterseite": "Bouton retour par sous-vue",
+  "Die Kopfzeile ist an: Zurück geht über den Pfeil in der Kopfzeile.": "La barre de titre est affichée : le retour passe par la flèche de la barre de titre.",
+  "Unterseiten": "Sous-vues",
+  "Für einzelne Unterseiten dieses Dashboards abweichend von der Vorgabe festlegen. Neue Unterseiten folgen der Vorgabe.": "Régler certaines sous-vues de ce tableau de bord autrement que la valeur par défaut. Les nouvelles sous-vues suivent la valeur par défaut.",
+  "{0} abweichend": "{0} différentes",
+  "alle wie Vorgabe": "toutes par défaut",
+  "Auswählen …": "Choisir …",
+  "Haken = runder Zurück-Knopf oben links, wenn die Kopfzeile aus ist. Vorgabe: {0}. Neue Unterseiten folgen der Vorgabe.": "Coché = bouton retour rond en haut à gauche lorsque la barre de titre est masquée. Par défaut : {0}. Les nouvelles sous-vues suivent la valeur par défaut.",
+  "Unterseiten von {0}": "Sous-vues de {0}",
+  "Alle aus": "Tout désactiver",
+  "Alle ein": "Tout activer",
+  "Dieses Dashboard hat keine Unterseiten.": "Ce tableau de bord n’a pas de sous-vues.",
+  "Vorübergehend gezeigte Dashboards": "Tableaux de bord affichés temporairement"
 }

@@ -1031,7 +1031,6 @@
   "Zweites Aktivwort": "Drugie słowo aktywujące",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Oba słowa nasłuchują jednocześnie. Asystenta wybiera encja „Asystent 2” wyświetlacza",
   "Zurück-Knopf auf Unterseiten": "Przycisk wstecz w podwidokach",
-  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Okrągły przycisk wstecz w lewym górnym rogu w podwidokach i tymczasowo pokazanych dashboardach, gdy nagłówek jest wyłączony. Wyłącz, jeśli dashboard ma własne przyciski wstecz. Powrót gestem lub klawiszem nadal działa.",
   "Animationen": "Animacje",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Ruchome efekty card_mod (np. pulsowanie, miganie, poświata) i animowane obrazy GIF. W wygaszaczu ekranu i przy wyłączonym ekranie zawsze nieruchome.",
   "Dashboard und Aussehen": "Dashboard i wygląd",
@@ -1172,5 +1171,19 @@
   "Karten": "Karty",
   "Die gewählten Karten auf {0} wieder auf die Werte einer neuen Einrichtung.": "Przywraca wybrane karty na {0} do wartości nowej konfiguracji.",
   "Wähle mindestens eine Karte.": "Wybierz co najmniej jedną kartę.",
-  "Auch übernehmen auf:": "Zastosuj też do:"
+  "Auch übernehmen auf:": "Zastosuj też do:",
+  "Vorgabe für den runden Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Unter „Unterseiten“ je Seite abweichend ein- oder ausschalten, etwa wenn eine Seite eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Domyślne ustawienie okrągłego przycisku wstecz w lewym górnym rogu na podwidokach i tymczasowo pokazanych pulpitach, gdy pasek tytułu jest wyłączony. W „Podwidokach” włącz lub wyłącz go dla każdej strony, np. gdy strona ma własne przyciski wstecz. Powrót gestem lub klawiszem nadal działa.",
+  "Zurück-Knopf je Unterseite": "Przycisk wstecz dla każdego podwidoku",
+  "Die Kopfzeile ist an: Zurück geht über den Pfeil in der Kopfzeile.": "Pasek tytułu jest włączony: powrót odbywa się strzałką na pasku tytułu.",
+  "Unterseiten": "Podwidoki",
+  "Für einzelne Unterseiten dieses Dashboards abweichend von der Vorgabe festlegen. Neue Unterseiten folgen der Vorgabe.": "Ustaw wybrane podwidoki tego pulpitu inaczej niż domyślnie. Nowe podwidoki stosują ustawienie domyślne.",
+  "{0} abweichend": "{0} inaczej",
+  "alle wie Vorgabe": "wszystkie domyślnie",
+  "Auswählen …": "Wybierz …",
+  "Haken = runder Zurück-Knopf oben links, wenn die Kopfzeile aus ist. Vorgabe: {0}. Neue Unterseiten folgen der Vorgabe.": "Zaznaczone = okrągły przycisk wstecz w lewym górnym rogu, gdy pasek tytułu jest wyłączony. Domyślnie: {0}. Nowe podwidoki stosują ustawienie domyślne.",
+  "Unterseiten von {0}": "Podwidoki pulpitu {0}",
+  "Alle aus": "Wszystkie wył.",
+  "Alle ein": "Wszystkie wł.",
+  "Dieses Dashboard hat keine Unterseiten.": "Ten pulpit nie ma podwidoków.",
+  "Vorübergehend gezeigte Dashboards": "Tymczasowo pokazane pulpity"
 }

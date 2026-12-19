@@ -1031,7 +1031,6 @@
   "Zweites Aktivwort": "Druhé aktivačné slovo",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Obe slová počúvajú súčasne. Asistenta vyberá entita „Asistent 2“ displeja",
   "Zurück-Knopf auf Unterseiten": "Tlačidlo späť na podzobrazeniach",
-  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Okrúhle tlačidlo späť vľavo hore na podzobrazeniach a dočasne zobrazených dashboardoch, keď je hlavička vypnutá. Vypni, ak má dashboard vlastné tlačidlá späť. Späť gestom alebo tlačidlom funguje ďalej.",
   "Animationen": "Animácie",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Pohyblivé efekty card_mod (napr. pulzovanie, blikanie, žiara) a animované obrázky GIF. V šetriči obrazovky a pri vypnutej obrazovke vždy nehybné.",
   "Dashboard und Aussehen": "Dashboard a vzhľad",
@@ -1172,5 +1171,19 @@
   "Karten": "Karty",
   "Die gewählten Karten auf {0} wieder auf die Werte einer neuen Einrichtung.": "Vráti vybrané karty na {0} na hodnoty novej inštalácie.",
   "Wähle mindestens eine Karte.": "Vyberte aspoň jednu kartu.",
-  "Auch übernehmen auf:": "Použiť aj na:"
+  "Auch übernehmen auf:": "Použiť aj na:",
+  "Vorgabe für den runden Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Unter „Unterseiten“ je Seite abweichend ein- oder ausschalten, etwa wenn eine Seite eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Predvolené nastavenie okrúhleho tlačidla späť vľavo hore na podzobrazeniach a dočasne zobrazených dashboardoch, keď je titulná lišta vypnutá. V časti „Podzobrazenia“ ho zapnite alebo vypnite pre každú stránku, napríklad ak má stránka vlastné tlačidlá späť. Návrat gestom alebo tlačidlom zostáva.",
+  "Zurück-Knopf je Unterseite": "Tlačidlo späť pre každé podzobrazenie",
+  "Die Kopfzeile ist an: Zurück geht über den Pfeil in der Kopfzeile.": "Titulná lišta je zapnutá: späť sa ide šípkou v titulnej lište.",
+  "Unterseiten": "Podzobrazenia",
+  "Für einzelne Unterseiten dieses Dashboards abweichend von der Vorgabe festlegen. Neue Unterseiten folgen der Vorgabe.": "Nastavte jednotlivé podzobrazenia tohto dashboardu inak než predvolené. Nové podzobrazenia sa riadia predvoleným nastavením.",
+  "{0} abweichend": "{0} inak",
+  "alle wie Vorgabe": "všetky predvolené",
+  "Auswählen …": "Vybrať …",
+  "Haken = runder Zurück-Knopf oben links, wenn die Kopfzeile aus ist. Vorgabe: {0}. Neue Unterseiten folgen der Vorgabe.": "Zaškrtnuté = okrúhle tlačidlo späť vľavo hore, keď je titulná lišta vypnutá. Predvolené: {0}. Nové podzobrazenia sa riadia predvoleným nastavením.",
+  "Unterseiten von {0}": "Podzobrazenia {0}",
+  "Alle aus": "Všetky vyp.",
+  "Alle ein": "Všetky zap.",
+  "Dieses Dashboard hat keine Unterseiten.": "Tento dashboard nemá podzobrazenia.",
+  "Vorübergehend gezeigte Dashboards": "Dočasne zobrazené dashboardy"
 }

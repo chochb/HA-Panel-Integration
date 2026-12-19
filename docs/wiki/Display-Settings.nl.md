@@ -118,6 +118,8 @@ De schakelaar **Animaties** (Dashboard en uiterlijk › Weergave, entiteit `swit
 
 Zonder kopregel krijgen subweergaven en tijdelijk getoonde dashboards linksboven een ronde terugknop. Heeft je dashboard eigen terugknoppen (bijv. Bubble Card, M3-navigatie), zet dan **Terugknop op subweergaven** (standaard aan) per display uit. Terug via gebaar of toets blijft werken. Met kopregel blijft de terugpijl daarvan.
 
+De schakelaar is de standaard. **Subweergaven › Kiezen …** toont de subweergaven van het dashboard van het display (ook automatische dashboards); per pagina aan- of uitvinken, of *Alle aan/uit*. Alleen afwijkingen worden opgeslagen; nieuwe subweergaven volgen de standaard, verwijderde vervallen. *Tijdelijk getoonde dashboards* geldt voor dashboards die een gebaar of toets opent. Met titelbalk zijn beide grijs.
+
 </details>
 
 <details>

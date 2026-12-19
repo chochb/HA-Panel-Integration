@@ -2517,3 +2517,19 @@ def test_repair_flows_do_not_set_issue_id() -> None:
     for flow in flows:
         assert flow._issue.endswith("_x")
         assert "issue_id" not in vars(flow) and "_deprecated_issue_id" not in vars(flow)
+
+
+def test_sub_back_views_validation():
+    """HP-150: Abweichungen je Unterseite – JSON-Text oder Objekt, nur bool-Werte, begrenzt."""
+    from custom_components.hapanel import layout
+
+    assert layout.sub_back_views("") == {}
+    assert layout.sub_back_views('{"db-x/licht": false, "~temp": true, "db-x/bad": 1}') == {"db-x/licht": False, "~temp": True}
+    assert layout.sub_back_views({"db-x/a": True}) == {"db-x/a": True}
+    import pytest
+
+    with pytest.raises(ValueError):
+        layout.sub_back_views("[1]")
+    with pytest.raises(ValueError):
+        layout.sub_back_views({f"db/{i}": True for i in range(layout.SUB_BACK_MAX + 1)})
+    assert "sub_back_views" in layout.EXTRA

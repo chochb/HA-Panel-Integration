@@ -5,7 +5,7 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 
 ## 3.1.5b9
 
-- **Back button on subviews can be turned off** (needs app 3.3.6b6, HP-150): new switch *Back button on subviews* per display (Dashboard and appearance › Display, default on). Without a title bar, subviews and dashboards shown for now get a round back button top left; turn it off if your dashboard has its own back buttons. Going back by gesture or key still works. Wiki *Display settings*.
+- **Back button on subviews can be turned off** (needs app 3.3.6b6, HP-150): new switch *Back button on subviews* per display (Dashboard and appearance › Display, default on). Without a title bar, subviews and dashboards shown for now get a round back button top left; turn it off if your dashboard has its own back buttons. Going back by gesture or key still works. **Per subview**: the switch is the default; *Subviews › Choose …* lists the subviews of the display's dashboard (automatic dashboards too) with a tick per page, *All on/off* and a line for dashboards shown for now. Only differences are stored, new subviews follow the default. Greyed out while the title bar is on. Wiki *Display settings*.
 
 ## 3.1.5b8
 

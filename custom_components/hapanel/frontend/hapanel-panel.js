@@ -59,7 +59,7 @@ const FEATURE_HELP = {
 // Welche Karte sie zeigt, legt _area* fest (Bereichs-Reiter).
 const ROWS = {
   dashboard: ["Dashboard", "Dashboard, das das Display zeigt"],
-  sub_back: ["Zurück-Knopf auf Unterseiten", "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt."],
+  sub_back: ["Zurück-Knopf auf Unterseiten", "Vorgabe für den runden Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Unter „Unterseiten“ je Seite abweichend ein- oder ausschalten, etwa wenn eine Seite eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt."],
   animations: ["Animationen", "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still."],
   touch_sound: ["Tippton", "Kurzer Klick beim Tippen auf Tasten und Karten. Ersetzt die Haptik (Vibration) von Karten, da Displays keinen Vibrationsmotor haben."],
   home_on_wake: ["Startseite", "Nach 10 s Bildschirm aus zurück auf die gewählte Dashboard-Seite"],
@@ -140,7 +140,7 @@ const MODE_KEYS = { brightness: "Helligkeit", auto_brightness: "Automatische Hel
   wake_on_touch: "Berührung", proximity_action: "Annäherung", home_on_wake: "Startseite", saver_enabled: "Bildschirmschoner", saver_content: "Schoner-Inhalt",
   saver_after: "Schoner nach", saver_dim: "Schoner-Helligkeit", saver_photo_interval: "Bildwechsel", saver_weather_fx: "Wetter-Effekte",
   notification_action: "Mitteilung", notify_mute: "Mitteilungen stumm", live_badges: "Live-Badges", live_saver: "Live-Badges im Schoner",
-  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", voice_assistant: "Sprachassistent", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort",
+  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", voice_assistant: "Sprachassistent", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort",
   theme_mode: "Hell/Dunkel", theme: "Theme", header: "Titelleiste", dashboard: "Dashboard", presence_absent: "Bei Abwesenheit", presence_present: "Bei Anwesenheit" };
 const MODE_OPT = { clock: "Uhr", photos: "Fotos", dashboard: "Dashboard", off: "Aus", none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const MODE_COLORS = ["#7e57c2", "#5e35b1", "#1e88e5", "#00897b", "#43a047", "#fb8c00", "#e53935", "#757575"];
@@ -1146,6 +1146,9 @@ class HaPanelPanel extends HTMLElement {
     switch (key) {
       case "proximity_action": return feat("proximity", this._t("Der Näherungssensor"));
       case "auto_brightness": return feat("lux", this._t("Der Lichtsensor"));
+      // ab 3.1.5b9 (HP-150): mit Kopfzeile führt deren Pfeil zurück, der runde Knopf erscheint nie
+      case "sub_back": case "sub_back_views":
+        return this._val(d, "header") === true ? this._t("Die Kopfzeile ist an: Zurück geht über den Pfeil in der Kopfzeile.") : null;
       case "lux_dark": case "lux_bright":
         return this._lock(d, "auto_brightness");  // ab 0.64.0 (R3): ohne Auto-Helligkeit ausgeblendet statt gesperrt
       default: return null;
@@ -2288,8 +2291,8 @@ class HaPanelPanel extends HTMLElement {
       { id: "look", icon: "mdi:palette-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Aussehen"),
         ids: ["settings.theme", "settings.theme_mode", "settings.card_style", "auto_mode.source", "auto_mode.dark", "auto_mode.light"],
         sum: this._sum(d, ["theme"], ["theme_mode"], ["card_style"]), rows: [this._r(d, "theme"), this._r(d, "theme_mode"), this._r(d, "card_style")] },
-      { id: "view", icon: "mdi:arrow-expand", color: "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["settings.header", "settings.sub_back", "settings.zoom", "settings.animations"],
-        sum: this._sum(d, ["header", this._t("Kopfzeile")], ["zoom", this._t("Zoom")], ["animations", this._t("Animationen")]), rows: [this._r(d, "header"), this._r(d, "sub_back"), this._r(d, "zoom"), this._r(d, "animations")] },
+      { id: "view", icon: "mdi:arrow-expand", color: "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["settings.header", "settings.sub_back", "settings.sub_back_views", "settings.zoom", "settings.animations"],
+        sum: this._sum(d, ["header", this._t("Kopfzeile")], ["zoom", this._t("Zoom")], ["animations", this._t("Animationen")]), rows: [this._r(d, "header"), this._r(d, "sub_back"), this._subBackRow(d), this._r(d, "zoom"), this._r(d, "animations")] },
       { id: "perf", icon: "mdi:lightning-bolt-outline", color: "var(--orange-color, #ff9800)", title: this._t("Leistung"), ids: ["settings.prebuild_pages"],
         sum: pb ? this._t("Vorladen: {0}", pb.value === "auto" ? this._t("Automatisch") : pb.value) : null, rows: [this._prebuild(d)] },
       { id: "touch", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Bedienung"), ids: ["settings.touch_sound"],
@@ -2921,11 +2924,63 @@ class HaPanelPanel extends HTMLElement {
     if (views === undefined && d.target) {
       this._views = this._views || {};
       this._views[d.target] = null;
+      // ab 3.1.5b9 (HP-150): automatische Dashboards (Strategie) wie die App über die Integration auflösen
+      const resolve = () => this._hass.callWS({ type: "hapanel/dashboard/resolve", url_path: d.target, language: this._language || "" }).then((r) => r.config || {});
       this._hass.callWS({ type: "lovelace/config", url_path: d.target })
+        .then((cfg) => (cfg.strategy || (cfg.views || []).some((x) => x.strategy) ? resolve().catch(() => cfg) : cfg), () => resolve())
         .then((cfg) => { this._views[d.target] = (cfg.views || []).map((x, i) => [x.path || String(i), x.title || x.path || this._t("Ansicht {0}", i + 1), x.subview]); this._cardTypes(d.target, cfg); this._render(); })
         .catch(() => { this._views[d.target] = []; this._render(); });
     }
     return this._views?.[d.target];
+  }
+
+  // ab 3.1.5b9 (HP-150): Zurück-Knopf je Unterseite – Zeile unter der Vorgabe, Fenster mit den Unterseiten
+  _subBackRow(d) {
+    if (!d.settings?.sub_back_views || !d.settings?.sub_back) return null;
+    const lock = this._lock(d, "sub_back_views");
+    const dev = Object.keys(d.settings.sub_back_views.value || {}).filter((k) => k === "~temp" || k.startsWith(`${d.target}/`)).length;
+    const row = this._row(this._t("Unterseiten"), { help: this._t("Für einzelne Unterseiten dieses Dashboards abweichend von der Vorgabe festlegen. Neue Unterseiten folgen der Vorgabe."), lock },
+      this._el("span", { class: "muted", style: "margin-right:8px" }, dev ? this._t("{0} abweichend", dev) : this._t("alle wie Vorgabe")),
+      this._el("button", { class: "t", onclick: () => this._subBackOpen(d) }, this._t("Auswählen …")));
+    return this._sub(row);
+  }
+
+  _subBackOpen(d) {
+    this._openModal({ title: this._t("Zurück-Knopf je Unterseite"), body: () => this._subBackBody() });
+  }
+
+  _subBackBody() {
+    const d = this._dev;
+    if (!d?.settings?.sub_back_views) return [];
+    const def = d.settings.sub_back?.value !== false;
+    const map = { ...(d.settings.sub_back_views.value || {}) };
+    const views = this._viewsOf(d);
+    const out = [this._el("p", { class: "muted" }, this._t("Haken = runder Zurück-Knopf oben links, wenn die Kopfzeile aus ist. Vorgabe: {0}. Neue Unterseiten folgen der Vorgabe.", def ? this._t("an") : this._t("aus")))];
+    const lock = this._lock(d, "sub_back_views");
+    if (lock) out.push(this._el("div", { class: "effect" }, lock));
+    if (views == null) { out.push(this._el("div", { class: "muted" }, this._t("Wird geladen …"))); return out; }
+    const subs = views.filter((x) => x[2]);
+    const key = (p) => `${d.target}/${p}`;
+    const eff = (k) => (k in map ? map[k] : def);
+    const save = (changes) => {
+      const next = {};
+      // Einträge verschwundener Unterseiten dieses Dashboards fallen weg, andere Dashboards bleiben unberührt
+      const alive = new Set(subs.map(([p]) => key(p)));
+      for (const [k, v] of Object.entries(map)) if (!k.startsWith(`${d.target}/`) || alive.has(k)) next[k] = v;
+      for (const [k, v] of Object.entries(changes)) { if (v === def) delete next[k]; else next[k] = v; }
+      this._call({ type: "hapanel/config/setting", device_id: d.id, key: "sub_back_views", value: JSON.stringify(next) });
+    };
+    const all = subs.length && subs.every(([p]) => eff(key(p)));
+    out.push(this._el("div", { class: "seclbl" }, this._t("Unterseiten von {0}", d.target), this._el("span", { style: "flex:1" }),
+      subs.length ? this._el("button", { type: "button", class: "lnk", disabled: !!lock, onclick: () => save(Object.fromEntries(subs.map(([p]) => [key(p), !all]))) }, all ? this._t("Alle aus") : this._t("Alle ein")) : null));
+    out.push(subs.length
+      ? this._el("div", { class: "checks seclist" }, ...subs.map(([p, t]) => this._el("label", {}, this._el("input", { type: "checkbox", checked: eff(key(p)), disabled: !!lock,
+        onchange: (ev) => save({ [key(p)]: ev.target.checked }) }), t, this._el("span", { class: "muted", style: "margin-left:6px" }, p))))
+      : this._el("div", { class: "muted" }, this._t("Dieses Dashboard hat keine Unterseiten.")));
+    out.push(this._el("div", { class: "seclbl" }, this._t("Weitere")),
+      this._el("div", { class: "checks seclist" }, this._el("label", {}, this._el("input", { type: "checkbox", checked: eff("~temp"), disabled: !!lock,
+        onchange: (ev) => save({ "~temp": ev.target.checked }) }), this._t("Vorübergehend gezeigte Dashboards"))));
+    return out;
   }
 
   // ab 3.1.5b1: Kartentypen des Dashboards je Entitäts-Domäne (für „Tippen öffnet“ – Karte als Pop-up)

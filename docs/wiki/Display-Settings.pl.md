@@ -118,6 +118,8 @@ Przełącznik **Animacje** (Dashboard i wygląd › Wyświetlanie, encja `switch
 
 Bez nagłówka podwidoki i tymczasowo pokazane dashboardy mają okrągły przycisk wstecz w lewym górnym rogu. Jeśli dashboard ma własne przyciski wstecz (np. Bubble Card, nawigacja M3), wyłącz **Przycisk wstecz w podwidokach** (domyślnie włączony) dla danego wyświetlacza. Powrót gestem lub klawiszem nadal działa. Z nagłówkiem zostaje jego strzałka wstecz.
 
+Przełącznik to ustawienie domyślne. **Podwidoki › Wybierz …** pokazuje podwidoki pulpitu wyświetlacza (także pulpitów automatycznych); zaznacz lub odznacz każdą stronę albo użyj *Wszystkie wł./wył.*. Zapisywane są tylko różnice; nowe podwidoki stosują ustawienie domyślne, usunięte znikają. *Tymczasowo pokazane pulpity* dotyczy pulpitów otwieranych gestem lub klawiszem. Przy włączonym pasku tytułu oba są wyszarzone.
+
 </details>
 
 <details>

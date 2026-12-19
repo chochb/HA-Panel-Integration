@@ -1031,7 +1031,6 @@
   "Zweites Aktivwort": "Tweede activeringswoord",
   "Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays": "Beide woorden luisteren tegelijk. De assistent kies je met de entiteit ‘Assistent 2’ van het display",
   "Zurück-Knopf auf Unterseiten": "Terugknop op subweergaven",
-  "Runder Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Ausschalten, wenn das Dashboard eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Ronde terugknop linksboven op subweergaven en tijdelijk getoonde dashboards, als de kopregel uit staat. Uitzetten als het dashboard eigen terugknoppen heeft. Terug via gebaar of toets blijft werken.",
   "Animationen": "Animaties",
   "Bewegte card_mod-Effekte (z. B. Pulsieren, Blinken, Leuchten) und animierte GIF-Bilder. Im Bildschirmschoner und bei Bildschirm aus immer still.": "Bewegende card_mod-effecten (bijv. pulseren, knipperen, gloeien) en geanimeerde GIF-afbeeldingen. In de schermbeveiliging en bij scherm uit altijd stil.",
   "Dashboard und Aussehen": "Dashboard en uiterlijk",
@@ -1172,5 +1171,19 @@
   "Karten": "Kaarten",
   "Die gewählten Karten auf {0} wieder auf die Werte einer neuen Einrichtung.": "Zet de gekozen kaarten op {0} terug naar de waarden van een nieuwe installatie.",
   "Wähle mindestens eine Karte.": "Kies minstens één kaart.",
-  "Auch übernehmen auf:": "Ook toepassen op:"
+  "Auch übernehmen auf:": "Ook toepassen op:",
+  "Vorgabe für den runden Zurück-Knopf oben links auf Unterseiten und vorübergehend gezeigten Dashboards, wenn die Kopfzeile aus ist. Unter „Unterseiten“ je Seite abweichend ein- oder ausschalten, etwa wenn eine Seite eigene Zurück-Knöpfe hat. Zurück per Geste oder Taste bleibt.": "Standaard voor de ronde terugknop linksboven op subweergaven en tijdelijk getoonde dashboards, als de titelbalk uit staat. Onder ‘Subweergaven’ per pagina aan- of uitzetten, bijvoorbeeld als een pagina eigen terugknoppen heeft. Terug via gebaar of toets blijft werken.",
+  "Zurück-Knopf je Unterseite": "Terugknop per subweergave",
+  "Die Kopfzeile ist an: Zurück geht über den Pfeil in der Kopfzeile.": "De titelbalk staat aan: terug gaat via de pijl in de titelbalk.",
+  "Unterseiten": "Subweergaven",
+  "Für einzelne Unterseiten dieses Dashboards abweichend von der Vorgabe festlegen. Neue Unterseiten folgen der Vorgabe.": "Afzonderlijke subweergaven van dit dashboard anders instellen dan de standaard. Nieuwe subweergaven volgen de standaard.",
+  "{0} abweichend": "{0} afwijkend",
+  "alle wie Vorgabe": "alle als standaard",
+  "Auswählen …": "Kiezen …",
+  "Haken = runder Zurück-Knopf oben links, wenn die Kopfzeile aus ist. Vorgabe: {0}. Neue Unterseiten folgen der Vorgabe.": "Aangevinkt = ronde terugknop linksboven als de titelbalk uit staat. Standaard: {0}. Nieuwe subweergaven volgen de standaard.",
+  "Unterseiten von {0}": "Subweergaven van {0}",
+  "Alle aus": "Alle uit",
+  "Alle ein": "Alle aan",
+  "Dieses Dashboard hat keine Unterseiten.": "Dit dashboard heeft geen subweergaven.",
+  "Vorübergehend gezeigte Dashboards": "Tijdelijk getoonde dashboards"
 }

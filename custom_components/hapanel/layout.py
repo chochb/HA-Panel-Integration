@@ -41,13 +41,32 @@ PANEL_ONLY = (
 DEFAULT_ON = ("screen", "saver")
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
-EXTRA = ("home_view", "prebuild_pages", "settings_access", "settings_pin")
+EXTRA = ("home_view", "prebuild_pages", "settings_access", "settings_pin", "sub_back_views")
 # ab 3.1.1b5 (HA-Panel#56): Zugriff auf die lokalen Einstellungen des Displays (App ab 3.3.2b6). Gespeichert in den
 # Bildschirmeinstellungen (gehen bei jedem Verbinden mit); die PIN nur als Hash mit Salz (SHA-256), nie im Klartext.
 # ab 3.1.2b1 (Int#54): „Immer, mit PIN“ (always_pin)
 SETTINGS_ACCESS = ("always", "always_pin", "offline", "offline_pin", "never")
 PIN_MODES = {"always_pin": "always", "offline_pin": "offline"}
 PIN_MIN, PIN_MAX = 4, 8
+# ab 3.1.5b9 (HP-150): Zurück-Knopf je Unterseite – Abweichungen von der Vorgabe `sub_back`, Schlüssel
+# "<dashboard>/<pfad oder nummer>" bzw. "~temp" (vorübergehend gezeigte Dashboards); App ab 3.3.6b6
+SUB_BACK_MAX, SUB_BACK_KEY_MAX = 500, 300
+
+
+def sub_back_views(value: Any) -> dict[str, bool]:
+    """Abweichungen prüfen: JSON-Text oder Objekt {schlüssel: bool}."""
+    import json  # noqa: PLC0415
+
+    if value in (None, ""):
+        return {}
+    if isinstance(value, str):
+        value = json.loads(value)
+    if not isinstance(value, dict):
+        raise ValueError("sub_back_views must be an object")
+    out = {str(k): bool(v) for k, v in value.items() if isinstance(v, bool) and 0 < len(str(k)) <= SUB_BACK_KEY_MAX}
+    if len(out) > SUB_BACK_MAX:
+        raise ValueError(f"at most {SUB_BACK_MAX} subviews")
+    return out
 PREBUILD_MAX = 16
 BOTH = ("app_update", "theme", "header", "zoom")
 DIAGNOSE = ("connected", "ram", "app_ram", "app_cpu", "loadavg")
@@ -171,6 +190,7 @@ def describe(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, dict[str, 
         out[key] = d
     scr = {**((hub.devices.get(dev_id) or {}).get("screen") or {}), **(hub.screen.get(dev_id) or {})}
     out["home_view"] = {"domain": "view", "available": True, "value": str(scr.get("home_view") or "")}
+    out["sub_back_views"] = {"domain": "subviews", "available": True, "value": dict(scr.get("sub_back_views") or {})}
     # ab 1.4.0b8: vorgebaute Seiten (Unteransichten im Leerlauf); "auto" = nach Gerätespeicher (2/4/6)
     pb = scr.get("prebuild_pages")
     out["prebuild_pages"] = {"domain": "count", "available": True, "value": "auto" if pb is None or pb == "" or int(pb) < 0 else str(int(pb)),
@@ -219,6 +239,9 @@ async def async_set(hass: HomeAssistant, hub: Any, dev_id: str, key: str, value:
             raise ValueError(f"PIN must be {PIN_MIN} to {PIN_MAX} digits")
         h, salt = pin_hash(pin)
         await hub.async_set_screen(dev_id, {"settings_pin_hash": h, "settings_pin_salt": salt})
+        return
+    if key == "sub_back_views":
+        await hub.async_set_screen(dev_id, {"sub_back_views": sub_back_views(value)})
         return
     if key == "prebuild_pages":
         n = -1 if value in (None, "", "auto") else max(-1, min(PREBUILD_MAX, int(float(value))))
