@@ -602,10 +602,12 @@ async def ws_device_weather_photos(hass: HomeAssistant, connection: websocket_ap
         return
     # ab 0.63.0b3: mehrere Motive (Treffer gemischt)
     motifs = msg.get("motifs") or ([msg["motif"]] if msg.get("motif") else None) or list((dev.get("saver") or {}).get("photo_motifs") or ["landscape"])
+    # ab 3.1.5rc5 (HP-144): Jahreszeit und Region des HA-Standorts beachten (Schalter je Display, Standard an)
+    local = (dev.get("saver") or {}).get("photo_season", True) is not False
     try:
         photos = []
         for motif in motifs[:4]:
-            photos += await pixabay.async_search(hass, msg["condition"], msg["phase"], msg["orientation"], motif=motif)
+            photos += await pixabay.async_search(hass, msg["condition"], msg["phase"], msg["orientation"], motif=motif, local=local)
     except pixabay.PixabayError as err:
         connection.send_error(msg["id"], "pixabay", str(err))
         return
@@ -626,10 +628,11 @@ async def ws_device_motif_photos(hass: HomeAssistant, connection: websocket_api.
         return
     # ab 0.63.0b2: mehrere Themen (Treffer gemischt), optional passend zur Tageszeit
     topics = msg.get("topics") or ([msg["topic"]] if msg.get("topic") else None) or list((dev.get("saver") or {}).get("motif_topics") or ["nature"])
+    local = (dev.get("saver") or {}).get("photo_season", True) is not False
     try:
         photos = []
         for topic in topics[:8]:
-            photos += await pixabay.async_search_topic(hass, topic, msg["orientation"], msg.get("phase"))
+            photos += await pixabay.async_search_topic(hass, topic, msg["orientation"], msg.get("phase"), local)
     except pixabay.PixabayError as err:
         connection.send_error(msg["id"], "pixabay", str(err))
         return

@@ -1224,5 +1224,7 @@
   "M3-Uhr": "M3-klok",
   "Klappuhr": "Flipklok",
   "Groß fett mit Farbverlauf": "Groot vet met kleurverloop",
-  "Minimal gestapelt": "Minimaal gestapeld"
+  "Minimal gestapelt": "Minimaal gestapeld",
+  "Jahreszeit und Region": "Seizoen en regio",
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Foto’s die passen bij het huidige seizoen en de klimaatzone van de Home Assistant-locatie: geen sneeuw in de zomer, geen palmbomen in Midden-Europa. Op het zuidelijk halfrond zijn de seizoenen gespiegeld; in de tropen telt alleen de regio."
 }

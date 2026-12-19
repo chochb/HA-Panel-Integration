@@ -1224,5 +1224,7 @@
   "M3-Uhr": "Orologio M3",
   "Klappuhr": "Orologio a palette",
   "Groß fett mit Farbverlauf": "Grande in grassetto con sfumatura",
-  "Minimal gestapelt": "Minimale impilato"
+  "Minimal gestapelt": "Minimale impilato",
+  "Jahreszeit und Region": "Stagione e regione",
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Foto adatte alla stagione attuale e alla zona climatica della posizione di Home Assistant: niente neve d’estate, niente palme in Europa centrale. Nell’emisfero sud le stagioni sono invertite; ai tropici conta solo la regione."
 }

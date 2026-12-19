@@ -123,6 +123,66 @@ TOPIC_WORDS = {
 }
 
 
+# ab 3.1.5rc5 (HP-144): Jahreszeit und Klimazone aus dem Standort von HA (Breitengrad, Hemisphäre). Die Suche fragt zuerst
+# mit der Jahreszeit („snow landscape winter“), sonst ohne; Treffer, die einer anderen Jahreszeit oder Klimazone
+# widersprechen (Schnee im Sommer, Palmen in Mitteleuropa), fallen in beiden Fällen heraus.
+SEASONS = ("spring", "summer", "autumn", "winter")
+SEASON_Q = {"spring": "spring", "summer": "summer", "autumn": "autumn", "winter": "winter"}
+SEASON_WORDS = {
+    "spring": ("spring", "springtime", "blossom", "blossoms", "cherry blossom", "blooming", "fresh green"),
+    "summer": ("summer", "summertime", "midsummer"),
+    "autumn": ("autumn", "fall", "fall foliage", "autumn leaves", "autumn colors", "autumnal", "fall colors", "october", "november"),
+    "winter": ("winter", "wintry", "snow", "snowy", "frost", "frosty", "hoarfrost", "ice", "icy", "snowfall", "winter landscape"),
+}
+# Wörter, die eine Jahreszeit ausschließen (Schnee-Wörter nur, wenn es gerade nicht schneit)
+SNOW_WORDS = ("snow", "snowy", "snowfall", "frost", "frosty", "hoarfrost", "ice", "icy", "winter landscape", "snowflakes")
+SEASON_BAN = {
+    "spring": SEASON_WORDS["autumn"] + ("winter", "wintry") + SNOW_WORDS,
+    "summer": SEASON_WORDS["autumn"] + SEASON_WORDS["spring"][:2] + ("winter", "wintry") + SNOW_WORDS,
+    "autumn": SEASON_WORDS["spring"] + ("summer", "summertime", "winter", "wintry") + SNOW_WORDS,
+    "winter": SEASON_WORDS["spring"] + SEASON_WORDS["summer"] + SEASON_WORDS["autumn"][:8],
+}
+TROPIC_WORDS = ("palm", "palms", "palm tree", "palm trees", "tropical", "tropics", "jungle", "rainforest", "savanna", "savannah",
+                "safari", "desert", "dunes", "sand dunes", "cactus", "cacti", "baobab", "acacia", "lagoon", "atoll")
+ZONES = ("tropical", "subtropical", "temperate", "polar")
+ZONE_BAN = {"temperate": TROPIC_WORDS, "polar": TROPIC_WORDS, "subtropical": ("jungle", "rainforest", "atoll"),
+            "tropical": ("winter", "wintry") + SNOW_WORDS}
+
+
+def _tags(tags: str) -> list[str]:
+    """Schlagworte klein, Bindestriche wie Leerzeichen (Pixabay schreibt neuerdings „blue-sky“, „winter-landscape“)."""
+    return [t.strip().lower().replace("-", " ") for t in tags.split(",") if t.strip()]
+
+
+def local_context(hass: HomeAssistant, now: Any = None) -> tuple[str | None, str]:
+    """Jahreszeit (meteorologisch, Südhalbkugel gespiegelt; in den Tropen keine) und Klimazone nach Breitengrad."""
+    from homeassistant.util import dt as dt_util
+
+    lat = float(getattr(hass.config, "latitude", 0) or 0)
+    alat = abs(lat)
+    zone = "tropical" if alat < 23.5 else "subtropical" if alat < 35 else "temperate" if alat < 60 else "polar"
+    if zone == "tropical":
+        return None, zone
+    month = (now or dt_util.now()).month
+    if lat < 0:
+        month = (month + 5) % 12 + 1
+    season = SEASONS[((month % 12) // 3 + 3) % 4]
+    return season, zone
+
+
+def fits_local(tags: str, condition: str, season: str | None, zone: str | None) -> bool:
+    """Widerspricht ein Treffer der Jahreszeit oder Klimazone? Schnee ist bei Schneewetter immer erlaubt."""
+    if not season and not zone:
+        return True
+    tl = _tags(tags)
+    words = set(tl) | {w for t in tl for w in t.split()}
+    snowing = condition in ("snowy", "snowy-rainy", "hail")
+    ban = tuple(SEASON_BAN.get(season or "", ())) + tuple(ZONE_BAN.get(zone or "", ()))
+    if snowing:
+        ban = tuple(w for w in ban if w not in SNOW_WORDS and w not in ("winter", "wintry"))
+    return not any(c in words or c in tl for c in ban)
+
+
 class PixabayError(Exception):
     """Abfrage fehlgeschlagen (Schlüssel, Netz, Limit)."""
 
@@ -166,9 +226,9 @@ LEAD_COND = 5
 LEAD_PHASE = 8
 
 
-def fits(tags: str, condition: str, phase: str, motif: str = "landscape") -> bool:
+def fits(tags: str, condition: str, phase: str, motif: str = "landscape", lead_cond: int = LEAD_COND) -> bool:
     """Passt ein Treffer nach seinen Schlagworten zu Wetter, Tageszeit und Motiv? (ab 0.61.0b7, Motiv ab 0.61.0b9)"""
-    tl = [t.strip().lower() for t in tags.split(",") if t.strip()]
+    tl = _tags(tags)
     words = set(tl) | {w for t in tl for w in t.split()}
 
     def has(cands: tuple[str, ...], lead: int = 0) -> bool:
@@ -191,7 +251,7 @@ def fits(tags: str, condition: str, phase: str, motif: str = "landscape") -> boo
     if motif in MOTIF_WORDS and not has(MOTIF_WORDS[motif]):
         return False
     cond_words = COND_WORDS.get(condition)
-    if cond_words and not has(cond_words, LEAD_COND):
+    if cond_words and not has(cond_words, lead_cond):
         return False
     if condition not in ("partlycloudy", "sunny") and has(("rainbow",)):
         return False
@@ -205,7 +265,7 @@ def fits(tags: str, condition: str, phase: str, motif: str = "landscape") -> boo
 
 def fits_topic(tags: str, topic: str, phase: str | None = None) -> bool:
     """Passt ein Treffer zum Thema (und ab 0.63.0b2 zur Tageszeit)? Sperrliste wie bei den Wetterfotos, Gebäude nur bei „Stadt“."""
-    tl = [t.strip().lower() for t in tags.split(",") if t.strip()]
+    tl = _tags(tags)
     words = set(tl) | {w for t in tl for w in t.split()}
 
     def has(cands: tuple[str, ...]) -> bool:
@@ -222,7 +282,8 @@ def fits_topic(tags: str, topic: str, phase: str | None = None) -> bool:
     return True
 
 
-async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str = "landscape", phase: str | None = None) -> list[dict[str, str]]:
+async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str = "landscape", phase: str | None = None,
+                             local: bool = False) -> list[dict[str, str]]:
     """ab 0.63.0: Fotos zu einem Thema (Quelle „Motiv“), 24 h zwischengespeichert, Sperrliste wie bei den Wetterfotos."""
     key = api_key(hass)
     if not key:
@@ -230,7 +291,8 @@ async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str =
     topic = topic if topic in TOPIC_Q else "nature"
     orient = "vertical" if orientation == "portrait" else "horizontal"
     phase = phase if phase in PHASES else None
-    ck = f"topic|{topic}|{orient}|{phase}"
+    season, zone = local_context(hass) if local else (None, None)
+    ck = f"topic|{topic}|{orient}|{phase}|{season}|{zone}"
     q = TOPIC_Q[topic] + (f" {PHASE[phase]}" if phase in PHASE else "")
     hit = _cache.get(ck)
     if hit and time.time() - hit[0] < TTL:
@@ -258,27 +320,35 @@ async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str =
         hits = data.get("hits") or []
         for h in hits:
             pid, src = str(h.get("id") or ""), h.get("largeImageURL") or h.get("webformatURL")
-            if pid.isdigit() and pid not in banned and src and fits_topic(str(h.get("tags") or ""), topic, phase):
+            tags = str(h.get("tags") or "")
+            if pid.isdigit() and pid not in banned and src and fits_topic(tags, topic, phase) and fits_local(tags, "", season, zone):
                 _src[pid] = src
                 out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
         if len(out) >= 40 or len(hits) < 100:
             break
     # ab 1.1.0b4: feine Stufe ohne genug Treffer → grobe Stufe (Morgen/Abend)
     if len(out) < 5 and phase in COARSE:
-        out += [x for x in await async_search_topic(hass, topic, orientation, COARSE[phase]) if x not in out]
+        out += [x for x in await async_search_topic(hass, topic, orientation, COARSE[phase], local) if x not in out]
     _cache[ck] = (time.time(), out)
     return out
 
 
 async def async_search(hass: HomeAssistant, condition: str, phase: str, orientation: str = "landscape",
-                       key: str | None = None, cache: bool = True, motif: str = "landscape") -> list[dict[str, str]]:
+                       key: str | None = None, cache: bool = True, motif: str = "landscape", local: bool = False,
+                       _season: bool = True) -> list[dict[str, str]]:
     key = key if key is not None else api_key(hass)
     if not key:
         raise PixabayError("no_key")
     orient = "vertical" if orientation == "portrait" else "horizontal"
     motif = motif if motif in MOTIFS else "landscape"
+    season, zone = local_context(hass) if local else (None, None)
     q = query(condition, phase, motif)
-    ck = f"{q}|{orient}|{motif}|{condition}|{phase}"
+    # ab 3.1.5rc5 (HP-144): erst mit Jahreszeit suchen; ohne genug Treffer dieselbe Suche ohne (Filter bleibt)
+    if season and _season and SEASON_Q[season] not in q:
+        q = f"{q} {SEASON_Q[season]}"
+    # Jahreszeit-Treffer nennen die Jahreszeit zuerst – das Wetter darf dann weiter hinten stehen
+    lead = LEAD_COND + 7 if season and _season else LEAD_COND
+    ck = f"{q}|{orient}|{motif}|{condition}|{phase}|{season}|{zone}"
     hit = _cache.get(ck)
     if cache and hit and time.time() - hit[0] < TTL:
         return hit[1]
@@ -309,14 +379,18 @@ async def async_search(hass: HomeAssistant, condition: str, phase: str, orientat
         hits = data.get("hits") or []
         for h in hits:
             pid, src = str(h.get("id") or ""), h.get("largeImageURL") or h.get("webformatURL")
-            if pid.isdigit() and pid not in banned and src and fits(str(h.get("tags") or ""), condition, phase, motif):
+            tags = str(h.get("tags") or "")
+            if (pid.isdigit() and pid not in banned and src and fits(tags, condition, phase, motif, lead)
+                    and fits_local(tags, condition, season, zone)):
                 _src[pid] = src
                 out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
         # ab 1.2.0b1: bis zu 60 statt 20 Treffer je Suche (weniger Wiederholungen)
         if len(out) >= 60 or len(hits) < 100 or not key or not cache and page == 1:
             break
+    if len(out) < 10 and season and _season:
+        out += [x for x in await async_search(hass, condition, phase, orientation, key, cache, motif, local, False) if x not in out]
     if len(out) < 5 and phase in COARSE:
-        out += [x for x in await async_search(hass, condition, COARSE[phase], orientation, key, cache, motif) if x not in out]
+        out += [x for x in await async_search(hass, condition, COARSE[phase], orientation, key, cache, motif, local, _season) if x not in out]
     if cache:
         _cache[ck] = (time.time(), out)
     return out

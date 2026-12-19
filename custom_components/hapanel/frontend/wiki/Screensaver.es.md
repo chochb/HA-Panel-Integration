@@ -109,7 +109,7 @@ Las imágenes del tiempo siguen la **hora del día** según la altura del sol (a
 amanecer, atardecer y noche, fotos de día teñidas en el crepúsculo. Las fotos de HA-Panel son CC0 / dominio público y
 vienen del [repositorio de la app](https://github.com/chochb/HA-Panel/tree/main/weather)
 ([créditos](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Home Assistant busca y sirve las fotos de
-Pixabay (la clave nunca sale de HA); **No encaja** oculta para siempre la foto de Pixabay actual.
+Pixabay (la clave nunca sale de HA); **No encaja** oculta para siempre la foto de Pixabay actual. **Estación y región** (activado por defecto) adapta las fotos de Pixabay a la estación actual y a la zona climática de la ubicación de HA: sin nieve en verano ni palmeras en Europa central; en el hemisferio sur las estaciones se invierten.
 
 **Hora del día en 6 pasos** según la altura del sol: noche (bajo −6°), alba (−6…0°, subiendo), salida del sol (0…8°),
 día, puesta de sol (8…0°, bajando), anochecer (0…−6°).

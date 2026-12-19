@@ -109,7 +109,7 @@ Die Wetterbilder folgen der **Tageszeit** nach Sonnenstand (Morgendämmerung, Ta
 Dämmerung und Nacht, Tagesfotos in der Dämmerung eingefärbt. HA-Panel-Fotos sind CC0 / gemeinfrei und kommen aus dem
 [App-Repository](https://github.com/chochb/HA-Panel/tree/main/weather)
 ([Bildnachweise](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Pixabay-Fotos sucht und liefert
-Home Assistant (der Schlüssel verlässt HA nie); **Passt nicht** blendet das aktuelle Pixabay-Foto dauerhaft aus.
+Home Assistant (der Schlüssel verlässt HA nie); **Passt nicht** blendet das aktuelle Pixabay-Foto dauerhaft aus. **Jahreszeit und Region** (Standard an) hält Pixabay-Fotos passend zur aktuellen Jahreszeit und zur Klimazone des HA-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa; auf der Südhalbkugel sind die Jahreszeiten gespiegelt.
 
 **Tageszeit in 6 Stufen** nach Sonnenstand: Nacht (unter −6°), Morgendämmerung (−6…0°, steigend), Sonnenaufgang
 (0…8°), Tag, Sonnenuntergang (8…0°, sinkend), Abenddämmerung (0…−6°).

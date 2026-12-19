@@ -1224,5 +1224,7 @@
   "M3-Uhr": "Zegar M3",
   "Klappuhr": "Zegar klapkowy",
   "Groß fett mit Farbverlauf": "Duży pogrubiony z gradientem",
-  "Minimal gestapelt": "Minimalny w stosie"
+  "Minimal gestapelt": "Minimalny w stosie",
+  "Jahreszeit und Region": "Pora roku i region",
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Zdjęcia pasujące do bieżącej pory roku i strefy klimatycznej lokalizacji Home Assistant: bez śniegu latem i bez palm w Europie Środkowej. Na półkuli południowej pory roku są odwrócone; w tropikach liczy się tylko region."
 }

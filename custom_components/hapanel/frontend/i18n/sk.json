@@ -1224,5 +1224,7 @@
   "M3-Uhr": "Hodiny M3",
   "Klappuhr": "Preklápacie hodiny",
   "Groß fett mit Farbverlauf": "Veľké tučné s prechodom",
-  "Minimal gestapelt": "Minimálne pod sebou"
+  "Minimal gestapelt": "Minimálne pod sebou",
+  "Jahreszeit und Region": "Ročné obdobie a región",
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Fotky podľa aktuálneho ročného obdobia a klimatického pásma polohy Home Assistantu: žiadny sneh v lete, žiadne palmy v strednej Európe. Na južnej pologuli sú ročné obdobia opačne; v trópoch rozhoduje len región."
 }

@@ -1224,5 +1224,7 @@
   "M3-Uhr": "M3 clock",
   "Klappuhr": "Flip clock",
   "Groß fett mit Farbverlauf": "Big bold with gradient",
-  "Minimal gestapelt": "Minimal stacked"
+  "Minimal gestapelt": "Minimal stacked",
+  "Jahreszeit und Region": "Season and region",
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Photos that match the current season and the climate zone of your Home Assistant location: no snow in summer, no palm trees in Central Europe. Seasons are mirrored in the southern hemisphere; in the tropics only the region counts."
 }

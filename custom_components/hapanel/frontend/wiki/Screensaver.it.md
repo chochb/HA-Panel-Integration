@@ -109,7 +109,7 @@ Le immagini meteo seguono il **momento della giornata** secondo l'altezza del so
 alba, tramonto e notte, foto diurne colorate nel crepuscolo. Le foto HA-Panel sono CC0 / pubblico dominio e
 vengono dal [repository dell'app](https://github.com/chochb/HA-Panel/tree/main/weather)
 ([crediti](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Home Assistant cerca e serve le foto
-Pixabay (la chiave non lascia mai HA); **Non adatta** nasconde per sempre la foto Pixabay attuale.
+Pixabay (la chiave non lascia mai HA); **Non adatta** nasconde per sempre la foto Pixabay attuale. **Stagione e regione** (attivo di default) adatta le foto Pixabay alla stagione attuale e alla zona climatica della posizione di HA: niente neve d’estate, niente palme in Europa centrale; nell’emisfero sud le stagioni sono invertite.
 
 **Momento della giornata in 6 passi** secondo l'altezza del sole: notte (sotto −6°), aurora (−6…0°, in salita), alba (0…8°),
 giorno, tramonto (8…0°, in discesa), crepuscolo (0…−6°).

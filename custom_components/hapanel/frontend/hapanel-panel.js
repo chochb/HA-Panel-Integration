@@ -3427,7 +3427,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Musik läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
       "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
-      "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"),
+      "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"), "saver.photo_season": t("Jahreszeit und Region"),
       "saver.motif_topics": t("Motiv"), "saver.change_timer": t("Nach Zeit"), "saver.photo_interval": t("Wechsel nach"), "saver.change_phase": t("Bei Tageszeitwechsel"),
       "saver.change_weather": t("Bei Wetterwechsel"), "saver.photo_transition": t("Übergang"), "saver.transition_ms": t("Übergangsdauer"), "saver.backdrop": t("Hinterlegung"),
       "saver.backdrop_opacity": t("Deckkraft der Hinterlegung"), "saver.forecast_photo": t("Vorhersage-Bild"), "saver.weather_fx": t("Bewegtes Wetter"), "saver.*": t("Bildschirmschoner"),
@@ -3814,12 +3814,16 @@ class HaPanelPanel extends HTMLElement {
           this._toggle(!!v.change_phase, (on) => save({ change_phase: on })))));
         if (src === "weather") chg.push(this._row(this._t("Bei Wetterwechsel"), null, this._toggle(!!v.change_weather, (on) => save({ change_weather: on }))));
       };
+        // ab 3.1.5rc5 (HP-144): Jahreszeit und Region des HA-Standorts
+        const seasonRow = () => this._row(this._t("Jahreszeit und Region"), { help: this._t("Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.") },
+          this._toggle(v.photo_season !== false, (on) => save({ photo_season: on })));
       if (src === "weather") {
         if (!v.weather) rows.push(this._el("div", { class: "muted" }, this._t("Wetter-Entität fehlt: oben unter Wetter › Bearbeiten wählen.")));
         rows.push(this._row(this._t("Fotoquelle"), { help: this._t("HA-Panel: freie Wetterfotos aus dem App-Repository. Pixabay: große Auswahl je Wetter und Tageszeit, braucht einen kostenlosen API-Schlüssel (pixabay.com/api/docs, nach Anmeldung). HA lädt die Bilder selbst und speichert bis zu 300 lokal. Ohne gültigen Schlüssel werden die HA-Panel-Fotos genutzt.") },
           this._pick(v.weather_source || "repo", [["repo", "HA-Panel"], ["pixabay", "Pixabay"]], (x) => save({ weather_source: x }))));
         if (v.weather_source === "pixabay") rows.push(sub(this._row(this._t("Motiv"), { help: this._t("Was auf den Wetterfotos zu sehen ist. Wetter und Tageszeit kommen immer dazu; Montagen, Menschen und Tiere werden aussortiert.") },
           this._multi("wxmotif", v.photo_motifs || ["landscape"], [["landscape", this._t("Landschaft")], ["sky", this._t("Himmel")], ["city", this._t("Stadt")], ["forest", this._t("Wald")]], (x) => save({ photo_motifs: x })))));
+        if (v.weather_source === "pixabay") rows.push(sub(seasonRow()));
         // ab 1.2.0b2: Vorhersage-Bild als eigener Schalter (vorher immer mit „Nach Zeit“)
         wx.push(this._row(this._t("Vorhersage-Bild"), { help: this._t("Im Wechsel auch ein Bild zur Vorhersage (heute, ab 18 Uhr morgen), immer als Tagbild. Nur mit Bildwechsel nach Zeit.") },
           this._toggle(!!v.forecast_photo, (on) => save({ forecast_photo: on }))));
@@ -3829,6 +3833,7 @@ class HaPanelPanel extends HTMLElement {
         rows.push(this._row(this._t("Motiv"), { help: this._t("Fotos von Pixabay zu einem Thema, unabhängig vom Wetter. Menschen, Tiere und Montagen werden aussortiert.") },
           this._multi("motif", v.motif_topics || ["nature"], [["nature", this._t("Natur")], ["landscape", this._t("Landschaft")], ["mountains", this._t("Berge")], ["sea", this._t("Meer")],
             ["forest", this._t("Wald")], ["flowers", this._t("Blumen")], ["city", this._t("Stadt")], ["sky", this._t("Himmel")]], (x) => save({ motif_topics: x }))));
+        rows.push(seasonRow());
         changeRow();
       } else if (src === "own") {
         const lines = (v.photos || "").split("\n").map((l) => l.trim()).filter(Boolean);
@@ -3904,7 +3909,7 @@ class HaPanelPanel extends HTMLElement {
       if (tb.length) groups.push({ id: "try", icon: "mdi:play-circle-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Ausprobieren"),
         sum: this._t("Bild, Wetter, Tageszeit"), rows: [this._el("div", { class: "muted" }, this._t("Wirkt nur, solange der Schoner läuft.")), ...tb] });
       photos = this._sec(this._box(this._t("Fotos"), null, rows, ["saver-photos", groups]), ["saver.photo_source", "saver.photos", "saver.photo_entities", "saver.entity_layout",
-        "saver.entity_refresh", "saver.photo_fit", "saver.weather_source", "saver.photo_motifs", "saver.motif_topics"], this._t("Fotos"));
+        "saver.entity_refresh", "saver.photo_fit", "saver.weather_source", "saver.photo_motifs", "saver.photo_season", "saver.motif_topics"], this._t("Fotos"));
     }
 
     return [[content], [photos]];

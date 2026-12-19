@@ -59,6 +59,7 @@ DEFAULTS: dict[str, Any] = {
     "photo_transition": "fade",   # ab 0.58.0b5: fade | kenburns (überblenden + langsamer Zoom) | cut
     "weather_source": "repo",     # ab 0.61.0b5: repo (HA-Panel-Fotos) | pixabay (Schlüssel in der Integration)
     "transition_ms": 1500,        # Dauer des Übergangs
+    "photo_season": True,         # ab 3.1.5rc5 (HP-144): Pixabay-Fotos passend zu Jahreszeit und Klimazone des HA-Standorts
     "photo_motifs": ["landscape"],  # ab 0.63.0b3: Motive der Pixabay-Wetterfotos (Mehrfachauswahl): landscape | sky | city | forest
     "backdrop": "tiles",          # ab 0.61.0b8: Lesbarkeit auf Fotos: tiles (getönte Kacheln) | scrim (weicher Verlauf) | none
     "backdrop_opacity": -1,       # ab 2.4.7 (HP-120): Deckkraft der Hinterlegung (auch Uhr-Scheibe) 0–100 %, -1 = automatisch nach Bildhelligkeit
@@ -232,6 +233,7 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["change_phase"] = bool(cfg.get("change_phase")) and out["photo_source"] in ("weather", "motif", "own")
     out["change_weather"] = bool(cfg.get("change_weather")) and out["photo_source"] == "weather"
     out["weather_source"] = "pixabay" if cfg.get("weather_source") in ("pixabay", "pexels") else "repo"
+    out["photo_season"] = cfg.get("photo_season", True) is not False
     pm = cfg.get("photo_motifs")
     pm = [x for x in ("landscape", "sky", "city", "forest") if x in pm] if isinstance(pm, list) else []
     out["photo_motifs"] = pm or list(DEFAULTS["photo_motifs"])

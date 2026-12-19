@@ -108,7 +108,7 @@ The weather images follow the **time of day** by sun elevation (dawn, day, dusk,
 night, day photos tinted at twilight. HA-Panel photos are CC0 / public domain and are loaded from the
 [app repository](https://github.com/chochb/HA-Panel/tree/main/weather)
 ([credits](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Pixabay photos are searched and served
-by Home Assistant (the key never leaves HA); **Doesn't fit** hides the current Pixabay photo for good.
+by Home Assistant (the key never leaves HA); **Doesn't fit** hides the current Pixabay photo for good. **Season and region** (on by default) keeps Pixabay photos in step with the current season and the climate zone of your HA location: no snow in summer, no palm trees in Central Europe; seasons are mirrored in the southern hemisphere.
 
 **Time of day in 6 steps** by sun elevation: night (below −6°), dawn twilight (−6…0°,
 rising), sunrise (0…8°), day, sunset (8…0°, setting), dusk twilight (0…−6°).

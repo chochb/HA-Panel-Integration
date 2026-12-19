@@ -108,7 +108,7 @@ De weerbeelden volgen het **tijdstip** naar zonnestand (ochtendschemering, dag, 
 schemering en nacht, dagfoto’s in de schemering gekleurd. HA-Panel-foto’s zijn CC0 / publiek domein en komen uit de
 [app-repository](https://github.com/chochb/HA-Panel/tree/main/weather)
 ([bronvermelding](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Pixabay-foto’s worden door Home
-Assistant gezocht en geleverd (de sleutel verlaat HA nooit); **Past niet** verbergt de huidige Pixabay-foto voorgoed.
+Assistant gezocht en geleverd (de sleutel verlaat HA nooit); **Past niet** verbergt de huidige Pixabay-foto voorgoed. **Seizoen en regio** (standaard aan) stemt Pixabay-foto’s af op het huidige seizoen en de klimaatzone van de HA-locatie: geen sneeuw in de zomer, geen palmbomen in Midden-Europa; op het zuidelijk halfrond zijn de seizoenen gespiegeld.
 
 **Tijdstip in 6 stappen** naar zonnestand: nacht (onder −6°), ochtendschemering (−6…0°, stijgend), zonsopkomst (0…8°),
 dag, zonsondergang (8…0°, dalend), avondschemering (0…−6°).

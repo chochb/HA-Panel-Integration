@@ -108,7 +108,7 @@ Obrazy pogody podążają za **porą dnia** według wysokości słońca (świt, 
 wschód, zachód i noc, zdjęcia dzienne zabarwione o zmierzchu. Zdjęcia HA-Panel to CC0 / domena publiczna i
 pochodzą z [repozytorium aplikacji](https://github.com/chochb/HA-Panel/tree/main/weather)
 ([autorzy](https://github.com/chochb/HA-Panel/blob/main/weather/CREDITS.md)). Home Assistant wyszukuje i serwuje zdjęcia
-Pixabay (klucz nigdy nie opuszcza HA); **Nie pasuje** ukrywa na stałe bieżące zdjęcie Pixabay.
+Pixabay (klucz nigdy nie opuszcza HA); **Nie pasuje** ukrywa na stałe bieżące zdjęcie Pixabay. **Pora roku i region** (domyślnie włączone) dopasowuje zdjęcia Pixabay do bieżącej pory roku i strefy klimatycznej lokalizacji HA: bez śniegu latem, bez palm w Europie Środkowej; na półkuli południowej pory roku są odwrócone.
 
 **Pora dnia w 6 krokach** według wysokości słońca: noc (poniżej −6°), świt (−6…0°, rośnie), wschód słońca (0…8°),
 dzień, zachód słońca (8…0°, maleje), zmierzch (0…−6°).

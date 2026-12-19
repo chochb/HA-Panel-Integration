@@ -3,6 +3,10 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.5rc5
+
+- **Weather and theme photos by season and region** (HP-144, no app update needed): Pixabay photos now follow the current season and the climate zone of the HA location (latitude; seasons mirrored in the southern hemisphere, none in the tropics). The search asks for the season first and falls back to the plain search; photos tagged with another season (snow in summer, blossoms in autumn) or a foreign climate (palm trees, desert in Central Europe) are left out. Snow stays allowed while it snows. Switch *Season and region* per display (on by default), copyable with the screensaver settings. Wiki *Screensaver*.
+
 ## 3.1.5rc4
 
 - **New screensaver clocks** (needs app 3.3.6rc2, HP-152): Clock › Style now offers flip clock, wall clock, word clock, M3 clock, Clock-Weather, big bold with a gradient from the photo and minimal stacked besides digital and analog; Appearance adds font and colour. Copyable with the screensaver settings. Wiki *Screensaver*.

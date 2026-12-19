@@ -159,3 +159,39 @@ def test_weather_station():
     assert cfg["station_temperature"] == "sensor.aussen_temp" and cfg["station_humidity"] == "" and cfg["station_rain"] == "binary_sensor.regen"
     assert saver.normalize({"station_rain": "sensor.regen_rate"})["station_rain"] == "sensor.regen_rate"
     assert saver.normalize({"station_rain": "switch.x"})["station_rain"] == ""
+
+
+def test_pixabay_season_and_region():
+    """ab 3.1.5rc5 (HP-144): Jahreszeit nach Monat/Hemisphäre, Klimazone nach Breitengrad, Filter ohne Widersprüche."""
+    from datetime import datetime
+    from types import SimpleNamespace
+    from custom_components.hapanel import pixabay
+
+    def ctx(lat, month):
+        return pixabay.local_context(SimpleNamespace(config=SimpleNamespace(latitude=lat)), datetime(2026, month, 15))
+
+    assert ctx(48.1, 12) == ("winter", "temperate")
+    assert ctx(48.1, 7) == ("summer", "temperate")
+    assert ctx(48.1, 10) == ("autumn", "temperate")
+    assert ctx(48.1, 4) == ("spring", "temperate")
+    assert ctx(-33.9, 12) == ("summer", "subtropical")
+    assert ctx(-37.8, 7) == ("winter", "temperate")
+    assert ctx(1.3, 12) == (None, "tropical")
+    assert ctx(64.1, 1) == ("winter", "polar")
+    # Sommer: kein Schnee, kein Herbstlaub; Schneewetter darf Schnee zeigen
+    assert not pixabay.fits_local("landscape, snow, sunny", "sunny", "summer", "temperate")
+    assert not pixabay.fits_local("autumn, forest, sunny", "sunny", "summer", "temperate")
+    assert pixabay.fits_local("meadow, summer, sunny", "sunny", "summer", "temperate")
+    assert pixabay.fits_local("snow, landscape, winter", "snowy", "summer", "temperate")
+    # Winter: kein Frühling/Sommer
+    assert not pixabay.fits_local("cherry blossom, sunny, sky", "sunny", "winter", "temperate")
+    assert pixabay.fits_local("winter, snow, sunny, mountains", "sunny", "winter", "temperate")
+    # Klimazone: Palmen nur in warmen Zonen, kein Schnee in den Tropen
+    assert not pixabay.fits_local("beach, palm trees, sunny", "sunny", "summer", "temperate")
+    assert pixabay.fits_local("beach, palm trees, sunny", "sunny", None, "tropical")
+    assert not pixabay.fits_local("snow, mountains", "cloudy", None, "tropical")
+    assert pixabay.fits_local("anything", "sunny", None, None)
+    # Jahreszeit-Suche: Wetter darf weiter hinten stehen, Bindestriche zählen wie Leerzeichen
+    t = "winter, snow, mountain, alpine, forest, fir, evergreen, snowy, landscape, nature, blue-sky, peak"
+    assert not pixabay.fits(t, "sunny", "day", "landscape")
+    assert pixabay.fits(t, "sunny", "day", "landscape", 12)
