@@ -1185,5 +1185,8 @@
   "Alle aus": "Todas desactivadas",
   "Alle ein": "Todas activadas",
   "Dieses Dashboard hat keine Unterseiten.": "Este panel no tiene subvistas.",
-  "Vorübergehend gezeigte Dashboards": "Paneles mostrados temporalmente"
+  "Vorübergehend gezeigte Dashboards": "Paneles mostrados temporalmente",
+  "In Home Assistant einrichten": "Configurar en Home Assistant",
+  "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Asistente de Home Assistant para satélites de voz: probar la palabra de activación, elegir asistente y voz.",
+  "Einrichten …": "Configurar …"
 }

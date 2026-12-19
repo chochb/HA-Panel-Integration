@@ -1185,5 +1185,8 @@
   "Alle aus": "All off",
   "Alle ein": "All on",
   "Dieses Dashboard hat keine Unterseiten.": "This dashboard has no subviews.",
-  "Vorübergehend gezeigte Dashboards": "Dashboards shown for now"
+  "Vorübergehend gezeigte Dashboards": "Dashboards shown for now",
+  "In Home Assistant einrichten": "Set up in Home Assistant",
+  "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Home Assistant's assistant for voice satellites: test the wake word, choose assistant and voice.",
+  "Einrichten …": "Set up …"
 }

@@ -1185,5 +1185,8 @@
   "Alle aus": "Alle uit",
   "Alle ein": "Alle aan",
   "Dieses Dashboard hat keine Unterseiten.": "Dit dashboard heeft geen subweergaven.",
-  "Vorübergehend gezeigte Dashboards": "Tijdelijk getoonde dashboards"
+  "Vorübergehend gezeigte Dashboards": "Tijdelijk getoonde dashboards",
+  "In Home Assistant einrichten": "Instellen in Home Assistant",
+  "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Assistent van Home Assistant voor spraaksatellieten: activeringswoord testen, assistent en stem kiezen.",
+  "Einrichten …": "Instellen …"
 }

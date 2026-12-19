@@ -1185,5 +1185,8 @@
   "Alle aus": "Všetky vyp.",
   "Alle ein": "Všetky zap.",
   "Dieses Dashboard hat keine Unterseiten.": "Tento dashboard nemá podzobrazenia.",
-  "Vorübergehend gezeigte Dashboards": "Dočasne zobrazené dashboardy"
+  "Vorübergehend gezeigte Dashboards": "Dočasne zobrazené dashboardy",
+  "In Home Assistant einrichten": "Nastaviť v Home Assistant",
+  "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Sprievodca Home Assistant pre hlasové satelity: otestovať aktivačné slovo, vybrať asistenta a hlas.",
+  "Einrichten …": "Nastaviť …"
 }

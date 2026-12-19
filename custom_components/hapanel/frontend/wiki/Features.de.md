@@ -31,6 +31,8 @@ Welche Zeilen erscheinen, hängt vom Gerät ab: Shelly-Displays haben Relais, Ei
 
 Das Display hört lokal auf das Aktivwort und schickt erst danach die Sprache an den Assistenten in HA (Einstellungen › Sprachassistenten). Welcher Assistent antwortet, legt die Entität „Assistent“ des Displays fest.
 
+**In Home Assistant einrichten**: Direkt nach dem Einschalten öffnet sich die Einrichtung von Home Assistant für Sprach-Satelliten (Aktivwort testen, Assistent und Stimme wählen), wie *Sprachassistent einrichten* auf der Geräteseite. Später über **Einrichten …** in der Karte. Ist der Dialog noch nicht geladen, öffnet sich stattdessen die Geräteseite.
+
 Empfindlichkeit: höher erkennt leiser und weiter weg, löst aber öfter versehentlich aus.
 
 **Ton**: kurzer Ton, wenn das Aktivwort erkannt ist (mehrere Töne oder keiner), mit eigener Lautstärke; **Anhören** spielt ihn am Display.

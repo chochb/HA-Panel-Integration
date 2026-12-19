@@ -31,6 +31,8 @@ Which rows appear depends on the device: Shelly displays have relays, input and 
 
 The display listens locally for the wake word, then sends speech to HA Assist (Settings › Voice assistants). The display’s Assistant entity selects which assistant answers.
 
+**Set up in Home Assistant**: right after turning the voice assistant on, Home Assistant's own setup for voice satellites opens (test the wake word, choose assistant and voice), the same as *Set up voice assistant* on the device page. Later via **Set up …** in the card. If the dialog is not loaded yet, the device page opens instead.
+
 Higher sensitivity detects quieter or more distant speech but may trigger accidentally more often.
 
 **Sound**: a short tone when the wake word is heard (several tones or none) with its own volume; **Listen** plays it on the display.

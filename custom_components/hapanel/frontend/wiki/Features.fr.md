@@ -31,6 +31,8 @@ Les lignes affichées dépendent de l'appareil : les écrans Shelly ont relais, 
 
 Le panneau détecte localement le mot d’activation, puis transmet la parole à Assist dans HA (Paramètres › Assistants vocaux). L’entité Assistant du panneau choisit l’assistant qui répond.
 
+**Configurer dans Home Assistant** : juste après l’activation, l’assistant de configuration de Home Assistant pour satellites vocaux s’ouvre (tester le mot d’activation, choisir l’assistant et la voix), comme *Configurer l’assistant vocal* sur la page de l’appareil. Plus tard via **Configurer …** dans la carte. Si la boîte de dialogue n’est pas encore chargée, la page de l’appareil s’ouvre.
+
 Une sensibilité élevée détecte une voix plus faible ou plus éloignée, mais augmente les activations accidentelles.
 
 **Son** : un bref signal quand le mot d’activation est détecté (plusieurs sons ou aucun), avec son propre volume ; **Écouter** le joue sur le panneau.

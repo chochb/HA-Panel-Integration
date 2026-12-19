@@ -31,6 +31,8 @@ Welke regels verschijnen, hangt af van het apparaat: Shelly-displays hebben rela
 
 Het display luistert lokaal naar het activeringswoord en stuurt daarna spraak naar HA Assist (Instellingen › Spraakassistenten). De entiteit Assistent van het display bepaalt welke assistent antwoordt.
 
+**Instellen in Home Assistant**: direct na het inschakelen opent de installatie van Home Assistant voor spraaksatellieten (activeringswoord testen, assistent en stem kiezen), zoals *Spraakassistent instellen* op de apparaatpagina. Later via **Instellen …** in de kaart. Is het venster nog niet geladen, dan opent de apparaatpagina.
+
 Hogere gevoeligheid herkent zachtere of verdere spraak, maar kan vaker per ongeluk activeren.
 
 **Geluid**: een korte toon wanneer het activeringswoord herkend is (meerdere tonen of geen) met eigen volume; **Beluisteren** speelt hem af op het display.

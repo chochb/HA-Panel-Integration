@@ -31,6 +31,8 @@ Le righe visibili dipendono dal dispositivo: i display Shelly hanno relè, ingre
 
 Il display ascolta localmente la parola di attivazione, poi invia il parlato ad Assist di HA (Impostazioni › Assistenti vocali). L'entità Assistente del display seleziona quale assistente risponde.
 
+**Configura in Home Assistant**: subito dopo l’attivazione si apre la procedura di Home Assistant per satelliti vocali (prova la parola di attivazione, scegli assistente e voce), come *Configura assistente vocale* nella pagina del dispositivo. In seguito con **Configura …** nella scheda. Se la finestra non è ancora caricata, si apre la pagina del dispositivo.
+
 Una sensibilità più alta rileva voci più deboli o più lontane, ma può attivarsi per errore più spesso.
 
 **Suono**: un breve tono quando viene riconosciuta la parola di attivazione (diversi toni o nessuno) con volume proprio; **Ascolta** lo riproduce sul display.

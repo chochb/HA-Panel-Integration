@@ -1185,5 +1185,8 @@
   "Alle aus": "Tout désactiver",
   "Alle ein": "Tout activer",
   "Dieses Dashboard hat keine Unterseiten.": "Ce tableau de bord n’a pas de sous-vues.",
-  "Vorübergehend gezeigte Dashboards": "Tableaux de bord affichés temporairement"
+  "Vorübergehend gezeigte Dashboards": "Tableaux de bord affichés temporairement",
+  "In Home Assistant einrichten": "Configurer dans Home Assistant",
+  "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Assistant de Home Assistant pour satellites vocaux : tester le mot d’activation, choisir l’assistant et la voix.",
+  "Einrichten …": "Configurer …"
 }

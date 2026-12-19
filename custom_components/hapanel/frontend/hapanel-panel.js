@@ -4340,6 +4340,35 @@ class HaPanelPanel extends HTMLElement {
     return out;
   }
 
+  // HP-148: Dialog „Sprachassistent einrichten“ von HA (wie auf der Geräteseite); ist er noch nicht geladen, die Geräteseite
+  // öffnen – dort steht derselbe Eintrag
+  _voiceSetup(d) {
+    if (!d.ha_device) return;
+    const tag = "ha-voice-assistant-setup-dialog";
+    if (customElements.get(tag)) {
+      this.dispatchEvent(new CustomEvent("show-dialog", { bubbles: true, composed: true,
+        detail: { dialogTag: tag, dialogImport: () => Promise.resolve(), dialogParams: { deviceId: d.ha_device } } }));
+      return;
+    }
+    history.pushState(null, "", `/config/devices/device/${d.ha_device}`);
+    window.dispatchEvent(new CustomEvent("location-changed"));
+    // die Geräteseite öffnet den Dialog selbst (_voiceAssistantSetup, HA ≥ 2024.12); fehlt die Methode, bleibt die Seite offen
+    const find = (root, depth = 0) => {
+      if (!root || depth > 12) return null;
+      const hit = root.querySelector?.("ha-config-device-page");
+      if (hit) return hit;
+      for (const el of root.querySelectorAll?.("*") || []) { const r = el.shadowRoot && find(el.shadowRoot, depth + 1); if (r) return r; }
+      return null;
+    };
+    let tries = 0;
+    const poll = () => {
+      const page = find(document.querySelector("home-assistant")?.shadowRoot);
+      if (page?.deviceId === d.ha_device && typeof page._voiceAssistantSetup === "function") { page._voiceAssistantSetup(); return; }
+      if (++tries < 20) setTimeout(poll, 400);
+    };
+    setTimeout(poll, 400);
+  }
+
   _voice(d) {
     const v = d.voice || {};
     const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
@@ -4353,9 +4382,12 @@ class HaPanelPanel extends HTMLElement {
       .catch((e) => { this._msg = this._t("Fehler: {0}", e.message || e); this._render(); });
     const card = this._card(this._t("Sprachassistent"), { help: this._t("Aktivwort auf dem Display, Antwort vom Assistenten in HA") });
     const c = card.content;
-    this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }), this._eyeFor(d, "voice_assistant"), "voice_assistant");
+    // ab 3.1.5rc1 (HP-148): nach dem Einschalten gleich die Einrichtung des Sprachassistenten von HA öffnen
+    this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }).then(() => { if (on && !v.enabled) setTimeout(() => this._voiceSetup(d), 1500); }), this._eyeFor(d, "voice_assistant"), "voice_assistant");
     this._sec(card, ["voice.enabled", "voice.wake_word", "voice.wake_word_2"], this._t("Sprachassistent"));
     if (!v.enabled) return card;
+    if (d.ha_device) c.append(this._row(this._t("In Home Assistant einrichten"), { help: this._t("Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.") },
+      this._el("button", { class: "t", onclick: () => this._voiceSetup(d) }, this._t("Einrichten …"))));
     c.append(this._eyed(this._row(this._t("Aktivwort"), { help: this._t("Den Assistenten wählt die Entität „Assistent“ des Displays") }, this._pick(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))), d, "voice_wake_word"));
     // ab 3.0.2b5 (HA-Panel#48): zweites Aktivwort mit eigenem Assistenten (wie Voice PE)
     const ww2 = v.wake_word_2 || "off";

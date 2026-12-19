@@ -31,6 +31,8 @@ To, które wiersze się pojawiają, zależy od urządzenia: wyświetlacze Shelly
 
 Wyświetlacz lokalnie nasłuchuje słowa aktywującego, a następnie wysyła mowę do Asystenta HA (Ustawienia › Asystenci głosowi). Encja Asystent wyświetlacza określa, który asystent odpowiada.
 
+**Skonfiguruj w Home Assistant**: zaraz po włączeniu otwiera się kreator Home Assistant dla satelitów głosowych (test słowa aktywującego, wybór asystenta i głosu), jak *Skonfiguruj asystenta głosowego* na stronie urządzenia. Później przez **Skonfiguruj …** w karcie. Jeśli okno nie jest jeszcze wczytane, otwiera się strona urządzenia.
+
 Wyższa czułość wykrywa cichszą lub bardziej odległą mowę, ale może częściej wyzwalać się przypadkowo.
 
 **Dźwięk**: krótki sygnał po rozpoznaniu słowa aktywującego (kilka dźwięków lub brak) z własną głośnością; **Odsłuchaj** odtwarza go na wyświetlaczu.

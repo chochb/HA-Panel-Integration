@@ -31,6 +31,8 @@ Las filas que aparecen dependen del dispositivo: las pantallas Shelly tienen rel
 
 La pantalla escucha localmente la palabra de activación y luego envía la voz a Assist de HA (Ajustes › Asistentes de voz). La entidad Asistente de la pantalla selecciona qué asistente responde.
 
+**Configurar en Home Assistant**: justo después de activarlo se abre la configuración de Home Assistant para satélites de voz (probar la palabra de activación, elegir asistente y voz), igual que *Configurar asistente de voz* en la página del dispositivo. Más tarde con **Configurar …** en la tarjeta. Si el diálogo aún no está cargado, se abre la página del dispositivo.
+
 Una sensibilidad mayor detecta voz más baja o más lejana, pero puede activarse por error con más frecuencia.
 
 **Sonido**: un tono breve al detectar la palabra de activación (varios tonos o ninguno) con su propio volumen; **Escuchar** lo reproduce en la pantalla.

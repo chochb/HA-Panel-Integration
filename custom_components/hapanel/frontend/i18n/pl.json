@@ -1185,5 +1185,8 @@
   "Alle aus": "Wszystkie wył.",
   "Alle ein": "Wszystkie wł.",
   "Dieses Dashboard hat keine Unterseiten.": "Ten pulpit nie ma podwidoków.",
-  "Vorübergehend gezeigte Dashboards": "Tymczasowo pokazane pulpity"
+  "Vorübergehend gezeigte Dashboards": "Tymczasowo pokazane pulpity",
+  "In Home Assistant einrichten": "Skonfiguruj w Home Assistant",
+  "Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.": "Kreator Home Assistant dla satelitów głosowych: test słowa aktywującego, wybór asystenta i głosu.",
+  "Einrichten …": "Skonfiguruj …"
 }
