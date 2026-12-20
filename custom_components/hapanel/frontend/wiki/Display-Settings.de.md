@@ -54,7 +54,7 @@ Dashboard und Startseite legen fest, was das Display zeigt. Theme und Modus best
 
 ## Gesten und Tasten
 
-Gesten führst du auf dem Bildschirm aus: Tippen, lang drücken, Wischen, vom Rand, mit 1 bis 3 Fingern. Tasten sind die Tasten am Rahmen und der Schalteingang (SW).
+Gesten führst du auf dem Bildschirm aus: Tippen, lang drücken, Wischen, vom Rand, mit 1 bis 3 Fingern. Tasten sind die Tasten am Rahmen und der Schalteingang (SW). Der Eingang schaltet kein Relais von selbst: belege ihn hier, z. B. *Entität umschalten* mit Relais 1. In HA gibt es ihn außerdem als Sensor *Eingang 1* und als Ereignis *Eingang 1 Druck*.
 
 Jede Belegung startet eine Aktion: App-Funktion, Ansicht oder Dashboard öffnen, Entität öffnen oder umschalten, Skript. „Nur Ereignis an HA“ meldet die Geste an die Entität „Geste“, eine Automation entscheidet. Tasten melden ihr Ereignis immer, auch wenn sie belegt sind.
 

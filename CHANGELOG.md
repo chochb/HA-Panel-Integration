@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.6b1
+
+### Function improvements
+
+- **Switch input explained**: the help for *Input 1* under Functions and the wiki (Display settings › Gestures and buttons) now say that the input is reported as the sensor *Input 1* plus the event *Input 1 press* and does not switch a relay by itself – assign it under *Gestures and buttons* (e.g. *Toggle entity* with relay 1). Refs #60.
+
+
 ## 3.1.5
 
 Stable release of 3.1.5b1–3.1.5rc6. Works with app 3.3.4 and later; the new screensaver, pop-up and back-button features need app 3.3.6 – older apps ignore the new settings.

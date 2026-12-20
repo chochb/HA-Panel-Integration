@@ -54,7 +54,7 @@ Pulpit i strona startowa określają, co pokazuje wyświetlacz. Motyw i tryb ust
 
 ## Gesty i przyciski
 
-Gesty wykonujesz na ekranie: dotknięcie, długie naciśnięcie, przesunięcie, od krawędzi, 1–3 palcami. Przyciski to przyciski na ramce i wejście przełącznika (SW).
+Gesty wykonujesz na ekranie: dotknięcie, długie naciśnięcie, przesunięcie, od krawędzi, 1–3 palcami. Przyciski to przyciski na ramce i wejście przełącznika (SW). Wejście samo nie przełącza przekaźnika: przypisz je tutaj, np. *Przełącz encję* z przekaźnikiem 1. W HA pojawia się też jako czujnik *Wejście 1* i zdarzenie *Naciśnięcie wejścia 1*.
 
 Każde przypisanie uruchamia akcję: funkcja aplikacji, otwarcie widoku lub pulpitu, otwarcie lub przełączenie encji, skrypt. „Tylko zdarzenie do HA” zgłasza gest encji „Gest”, decyduje automatyzacja. Przyciski zawsze zgłaszają swoje zdarzenie, także przypisane.
 

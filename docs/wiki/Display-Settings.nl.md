@@ -54,7 +54,7 @@ Dashboard en startpagina bepalen wat het display toont. Thema en modus bepalen d
 
 ## Gebaren en knoppen
 
-Gebaren maak je op het scherm: tikken, lang drukken, vegen, vanaf de rand, met 1 tot 3 vingers. Knoppen zijn de knoppen op de rand en de schakelingang (SW).
+Gebaren maak je op het scherm: tikken, lang drukken, vegen, vanaf de rand, met 1 tot 3 vingers. Knoppen zijn de knoppen op de rand en de schakelingang (SW). De ingang schakelt zelf geen relais: wijs hem hier toe, bijv. *Entiteit schakelen* met relais 1. In HA verschijnt hij ook als sensor *Ingang 1* en als gebeurtenis *Ingang 1 ingedrukt*.
 
 Elke toewijzing start een actie: app-functie, weergave of dashboard openen, entiteit openen of schakelen, script. „Alleen gebeurtenis naar HA” meldt het gebaar aan de entiteit „Gebaar”, een automatisering beslist. Knoppen melden hun gebeurtenis altijd, ook als ze toegewezen zijn.
 

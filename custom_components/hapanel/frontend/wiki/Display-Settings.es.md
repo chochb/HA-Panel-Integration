@@ -54,7 +54,7 @@ El panel y la página de inicio definen lo que muestra la pantalla. El tema y el
 
 ## Gestos y botones
 
-Los gestos se hacen en la pantalla: tocar, mantener pulsado, deslizar, desde el borde, con 1 a 3 dedos. Los botones son los del marco y la entrada de interruptor (SW).
+Los gestos se hacen en la pantalla: tocar, mantener pulsado, deslizar, desde el borde, con 1 a 3 dedos. Los botones son los del marco y la entrada de interruptor (SW). La entrada no conmuta ningún relé por sí sola: asígnala aquí, p. ej. *Alternar entidad* con el relé 1. En HA aparece además como sensor *Entrada 1* y como evento *Pulsación de entrada 1*.
 
 Cada asignación inicia una acción: función de la app, abrir vista o panel, abrir o conmutar entidad, script. «Solo evento a HA» informa el gesto a la entidad «Gesto» y decide una automatización. Los botones siempre informan su evento, aunque estén asignados.
 

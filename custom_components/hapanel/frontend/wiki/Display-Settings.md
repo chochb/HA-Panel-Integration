@@ -54,7 +54,7 @@ Dashboard and home page define what the display shows. Theme and mode set the co
 
 ## Gestures and buttons
 
-Gestures are made on the screen: tap, long press, swipe, from the edge, with 1 to 3 fingers. Buttons are the buttons on the frame and the switch input (SW).
+Gestures are made on the screen: tap, long press, swipe, from the edge, with 1 to 3 fingers. Buttons are the buttons on the frame and the switch input (SW). The input does not switch a relay by itself: assign it here, e.g. *Toggle entity* with relay 1. In HA it also appears as the sensor *Input 1* and the event *Input 1 press*.
 
 Each assignment starts an action: app function, open view or dashboard, open or toggle entity, script. “Event to HA only” reports the gesture to the “Gesture” entity and an automation decides. Buttons always report their event, even when assigned.
 

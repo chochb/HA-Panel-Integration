@@ -772,7 +772,7 @@
   "Dieses Display hat kein Relais. Das Thermostat braucht ein Relais im Display, das die Heizung schaltet.": "Tento displej nemá relé. Termostat potrebuje relé v displeji, ktoré spína kúrenie.",
   "Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht. Aus: nur Leuchtbalken am Rand.": "Odsunuté živé aktivity sa zobrazia ako žiariace odznaky v riadku odznakov zobrazenia. Vyp.: len žiariaca lišta na okraji.",
   "Schaltet den angeschlossenen Verbraucher, in HA als Schalter. Das Thermostat kann ein Relais belegen.": "Spína pripojenú záťaž, ako spínač v HA. Termostat môže použiť relé.",
-  "Meldet Taster oder Schalter an der SW-Klemme als Ereignis. Belegen: Gesten und Tasten.": "Hlási tlačidlo alebo spínač na svorke SW ako udalosť. Priradenie: Gestá a tlačidlá.",
+  "Meldet Taster oder Schalter an der SW-Klemme als Sensor „Eingang 1“ und als Ereignis. Schaltet kein Relais von selbst: dafür unter Gesten und Tasten den Eingang belegen (z. B. Relais 1 umschalten).": "Hlási tlačidlo alebo spínač na svorke SW ako senzor „Vstup 1“ a ako udalosť. Sám neprepína žiadne relé: na to priraďte vstup v Gestá a tlačidlá (napr. prepnúť relé 1).",
   "Tasten am Rahmen. Melden ihr Ereignis an HA, belegen: Gesten und Tasten.": "Tlačidlá na ráme. Hlásia svoju udalosť do HA; priradenie: Gestá a tlačidlá.",
   "Für die automatische Helligkeit (Bildschirm › Helligkeit)": "Pre automatický jas (Obrazovka › Jas)",
   "Weckt bei Annäherung (Bildschirm › Aufwecken)": "Prebudí pri priblížení (Obrazovka › Prebudenie)",

@@ -54,7 +54,7 @@ Dashboard e pagina iniziale stabiliscono cosa mostra il display. Tema e modalit�
 
 ## Gesti e tasti
 
-I gesti si fanno sullo schermo: tocco, pressione lunga, scorrimento, dal bordo, con 1–3 dita. I tasti sono quelli sulla cornice e l'ingresso interruttore (SW).
+I gesti si fanno sullo schermo: tocco, pressione lunga, scorrimento, dal bordo, con 1–3 dita. I tasti sono quelli sulla cornice e l'ingresso interruttore (SW). L'ingresso non commuta da solo alcun relè: assegnalo qui, ad es. *Commuta entità* con il relè 1. In HA compare anche come sensore *Ingresso 1* e come evento *Pressione ingresso 1*.
 
 Ogni assegnazione avvia un'azione: funzione dell'app, aprire vista o dashboard, aprire o commutare un'entità, script. «Solo evento a HA» segnala il gesto all'entità «Gesto», decide un'automazione. I tasti segnalano sempre il loro evento, anche se assegnati.
 

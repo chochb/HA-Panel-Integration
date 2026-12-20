@@ -47,7 +47,7 @@ const FEATURE_NAMES = {
 const FEATURE_HELP = {
   relay_1: "Schaltet den angeschlossenen Verbraucher, in HA als Schalter. Das Thermostat kann ein Relais belegen.",
   relay_2: "Schaltet den angeschlossenen Verbraucher, in HA als Schalter. Das Thermostat kann ein Relais belegen.",
-  input_1: "Meldet Taster oder Schalter an der SW-Klemme als Ereignis. Belegen: Gesten und Tasten.",
+  input_1: "Meldet Taster oder Schalter an der SW-Klemme als Sensor „Eingang 1“ und als Ereignis. Schaltet kein Relais von selbst: dafür unter Gesten und Tasten den Eingang belegen (z. B. Relais 1 umschalten).",
   buttons: "Tasten am Rahmen. Melden ihr Ereignis an HA, belegen: Gesten und Tasten.",
   lux: "Für die automatische Helligkeit (Bildschirm › Helligkeit)",
   proximity: "Weckt bei Annäherung (Bildschirm › Aufwecken)",

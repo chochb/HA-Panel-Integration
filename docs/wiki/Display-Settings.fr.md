@@ -54,7 +54,7 @@ Le tableau de bord et la page d'accueil définissent ce que l'écran affiche. Le
 
 ## Gestes et boutons
 
-Les gestes se font sur l'écran : toucher, appui long, balayage, depuis le bord, avec 1 à 3 doigts. Les touches sont celles du cadre et l'entrée interrupteur (SW).
+Les gestes se font sur l'écran : toucher, appui long, balayage, depuis le bord, avec 1 à 3 doigts. Les touches sont celles du cadre et l'entrée interrupteur (SW). L'entrée ne commute aucun relais toute seule : affectez-la ici, p. ex. *Basculer l’entité* avec le relais 1. Dans HA, elle apparaît aussi comme capteur *Entrée 1* et comme événement *Appui entrée 1*.
 
 Chaque affectation lance une action : fonction de l'app, ouvrir une vue ou un tableau de bord, ouvrir ou basculer une entité, script. « Seulement un événement vers HA » signale le geste à l'entité « Geste », une automatisation décide. Les touches signalent toujours leur événement, même affectées.
 

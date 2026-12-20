@@ -772,7 +772,7 @@
   "Dieses Display hat kein Relais. Das Thermostat braucht ein Relais im Display, das die Heizung schaltet.": "Ten wyświetlacz nie ma przekaźnika. Termostat potrzebuje przekaźnika w wyświetlaczu, który włącza ogrzewanie.",
   "Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht. Aus: nur Leuchtbalken am Rand.": "Odsunięte aktywności na żywo pojawiają się jako świecące plakietki w pasku plakietek widoku. Wył.: tylko świecący pasek przy krawędzi.",
   "Schaltet den angeschlossenen Verbraucher, in HA als Schalter. Das Thermostat kann ein Relais belegen.": "Przełącza podłączone urządzenie, w HA jako przełącznik. Termostat może zająć przekaźnik.",
-  "Meldet Taster oder Schalter an der SW-Klemme als Ereignis. Belegen: Gesten und Tasten.": "Zgłasza przycisk lub przełącznik na zacisku SW jako zdarzenie. Przypisz: Gesty i przyciski.",
+  "Meldet Taster oder Schalter an der SW-Klemme als Sensor „Eingang 1“ und als Ereignis. Schaltet kein Relais von selbst: dafür unter Gesten und Tasten den Eingang belegen (z. B. Relais 1 umschalten).": "Zgłasza przycisk lub przełącznik na zacisku SW jako czujnik „Wejście 1” i jako zdarzenie. Sam nie przełącza przekaźnika: w tym celu przypisz wejście w Gesty i przyciski (np. przełącz przekaźnik 1).",
   "Tasten am Rahmen. Melden ihr Ereignis an HA, belegen: Gesten und Tasten.": "Przyciski na ramce. Zgłaszają zdarzenie do HA; przypisz: Gesty i przyciski.",
   "Für die automatische Helligkeit (Bildschirm › Helligkeit)": "Do automatycznej jasności (Ekran › Jasność)",
   "Weckt bei Annäherung (Bildschirm › Aufwecken)": "Budzi przy zbliżeniu (Ekran › Budzenie)",

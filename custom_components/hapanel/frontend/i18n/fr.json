@@ -772,7 +772,7 @@
   "Dieses Display hat kein Relais. Das Thermostat braucht ein Relais im Display, das die Heizung schaltet.": "Cet écran n'a pas de relais. Le thermostat a besoin d'un relais dans l'écran qui commande le chauffage.",
   "Weggewischte Live-Aktivitäten erscheinen als leuchtende Badges in der Badge-Leiste der Ansicht. Aus: nur Leuchtbalken am Rand.": "Les activités live balayées apparaissent comme badges lumineux dans la barre de badges de la vue. Désactivé : seulement la barre lumineuse au bord.",
   "Schaltet den angeschlossenen Verbraucher, in HA als Schalter. Das Thermostat kann ein Relais belegen.": "Commande l'appareil branché, comme interrupteur dans HA. Le thermostat peut utiliser un relais.",
-  "Meldet Taster oder Schalter an der SW-Klemme als Ereignis. Belegen: Gesten und Tasten.": "Signale un bouton ou interrupteur sur la borne SW comme événement. Affecter : Gestes et touches.",
+  "Meldet Taster oder Schalter an der SW-Klemme als Sensor „Eingang 1“ und als Ereignis. Schaltet kein Relais von selbst: dafür unter Gesten und Tasten den Eingang belegen (z. B. Relais 1 umschalten).": "Signale un bouton ou interrupteur sur la borne SW comme capteur « Entrée 1 » et comme événement. Il ne commute aucun relais tout seul : pour cela, affectez l’entrée dans Gestes et touches (p. ex. basculer le relais 1).",
   "Tasten am Rahmen. Melden ihr Ereignis an HA, belegen: Gesten und Tasten.": "Touches du cadre. Elles signalent leur événement à HA ; affecter : Gestes et touches.",
   "Für die automatische Helligkeit (Bildschirm › Helligkeit)": "Pour la luminosité automatique (Écran › Luminosité)",
   "Weckt bei Annäherung (Bildschirm › Aufwecken)": "Réveille à l'approche (Écran › Réveil)",
