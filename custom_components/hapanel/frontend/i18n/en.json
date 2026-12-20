@@ -1273,7 +1273,7 @@
   "Bild vom Display, mit dessen Einstellungen. Die Auswahl hier gilt nur für die Vorschau und wird nicht gespeichert.": "Image from the display, with its settings. The choices here only apply to the preview and are not saved.",
   "Echtes Wetter": "Real weather",
   "Neu zeichnen": "Redraw",
-  "Der Schoner läuft gerade am Display – das Bild zeigt ihn so, wie er ist; die Auswahl wirkt erst, wenn er nicht läuft.": "The screensaver is running on the display right now – the image shows it as it is; the choices apply once it is not running.",
+  "Der Schoner läuft gerade am Display. Diese App-Version schickt dann nur ein Bild vom Bildschirm, die Auswahl wirkt nicht – ab App 3.3.8b3 wirkt sie auch bei laufendem Schoner.": "The screensaver is running on the display right now. This app version then only sends a screenshot and the choices have no effect – from app 3.3.8b3 they apply while it runs, too.",
   "Das Foto war nach 15 Sekunden noch nicht geladen – das Bild zeigt den Stand bis dahin.": "The photo had not loaded after 15 seconds – the image shows the state up to then.",
   "Keine Antwort vom Display. Die Vorschau braucht App 3.3.8b1 oder neuer.": "No answer from the display. The preview needs app 3.3.8b1 or newer.",
   "Display zeichnet …": "Display is drawing …",

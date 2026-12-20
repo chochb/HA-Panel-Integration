@@ -1273,7 +1273,7 @@
   "Bild vom Display, mit dessen Einstellungen. Die Auswahl hier gilt nur für die Vorschau und wird nicht gespeichert.": "Immagine dal display, con le sue impostazioni. Le scelte qui valgono solo per l’anteprima e non vengono salvate.",
   "Echtes Wetter": "Meteo reale",
   "Neu zeichnen": "Ridisegna",
-  "Der Schoner läuft gerade am Display – das Bild zeigt ihn so, wie er ist; die Auswahl wirkt erst, wenn er nicht läuft.": "Il salvaschermo è attivo ora sul display: l’immagine lo mostra così com’è; le scelte valgono quando non è attivo.",
+  "Der Schoner läuft gerade am Display. Diese App-Version schickt dann nur ein Bild vom Bildschirm, die Auswahl wirkt nicht – ab App 3.3.8b3 wirkt sie auch bei laufendem Schoner.": "Il salvaschermo è in esecuzione sul display. Questa versione dell’app invia allora solo una schermata e le scelte non hanno effetto – dall’app 3.3.8b3 valgono anche mentre è attivo.",
   "Das Foto war nach 15 Sekunden noch nicht geladen – das Bild zeigt den Stand bis dahin.": "La foto non era caricata dopo 15 secondi: l’immagine mostra lo stato fino ad allora.",
   "Keine Antwort vom Display. Die Vorschau braucht App 3.3.8b1 oder neuer.": "Nessuna risposta dal display. L’anteprima richiede l’app 3.3.8b1 o più recente.",
   "Display zeichnet …": "Il display sta disegnando …",

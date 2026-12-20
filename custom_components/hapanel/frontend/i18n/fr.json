@@ -1273,7 +1273,7 @@
   "Bild vom Display, mit dessen Einstellungen. Die Auswahl hier gilt nur für die Vorschau und wird nicht gespeichert.": "Image de l’écran, avec ses réglages. Les choix ici ne valent que pour l’aperçu et ne sont pas enregistrés.",
   "Echtes Wetter": "Météo réelle",
   "Neu zeichnen": "Redessiner",
-  "Der Schoner läuft gerade am Display – das Bild zeigt ihn so, wie er ist; die Auswahl wirkt erst, wenn er nicht läuft.": "L’économiseur tourne en ce moment sur l’écran – l’image le montre tel quel ; les choix s’appliquent quand il ne tourne pas.",
+  "Der Schoner läuft gerade am Display. Diese App-Version schickt dann nur ein Bild vom Bildschirm, die Auswahl wirkt nicht – ab App 3.3.8b3 wirkt sie auch bei laufendem Schoner.": "L’économiseur est en cours sur l’écran. Cette version de l’app n’envoie alors qu’une capture et les choix sont sans effet – à partir de l’app 3.3.8b3, ils s’appliquent aussi pendant qu’il tourne.",
   "Das Foto war nach 15 Sekunden noch nicht geladen – das Bild zeigt den Stand bis dahin.": "La photo n’était pas chargée après 15 secondes – l’image montre l’état à ce moment.",
   "Keine Antwort vom Display. Die Vorschau braucht App 3.3.8b1 oder neuer.": "Pas de réponse de l’écran. L’aperçu nécessite l’app 3.3.8b1 ou plus récente.",
   "Display zeichnet …": "L’écran dessine …",

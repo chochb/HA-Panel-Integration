@@ -1273,7 +1273,7 @@
   "Bild vom Display, mit dessen Einstellungen. Die Auswahl hier gilt nur für die Vorschau und wird nicht gespeichert.": "Obraz z wyświetlacza z jego ustawieniami. Wybór tutaj dotyczy tylko podglądu i nie jest zapisywany.",
   "Echtes Wetter": "Prawdziwa pogoda",
   "Neu zeichnen": "Narysuj ponownie",
-  "Der Schoner läuft gerade am Display – das Bild zeigt ihn so, wie er ist; die Auswahl wirkt erst, wenn er nicht läuft.": "Wygaszacz działa teraz na wyświetlaczu – obraz pokazuje go takim, jaki jest; wybór zadziała, gdy nie będzie działał.",
+  "Der Schoner läuft gerade am Display. Diese App-Version schickt dann nur ein Bild vom Bildschirm, die Auswahl wirkt nicht – ab App 3.3.8b3 wirkt sie auch bei laufendem Schoner.": "Wygaszacz działa teraz na wyświetlaczu. Ta wersja aplikacji wysyła wtedy tylko zrzut ekranu, a wybór nie działa – od aplikacji 3.3.8b3 działa także podczas pracy wygaszacza.",
   "Das Foto war nach 15 Sekunden noch nicht geladen – das Bild zeigt den Stand bis dahin.": "Zdjęcie nie wczytało się po 15 sekundach – obraz pokazuje stan do tej chwili.",
   "Keine Antwort vom Display. Die Vorschau braucht App 3.3.8b1 oder neuer.": "Brak odpowiedzi wyświetlacza. Podgląd wymaga aplikacji 3.3.8b1 lub nowszej.",
   "Display zeichnet …": "Wyświetlacz rysuje …",

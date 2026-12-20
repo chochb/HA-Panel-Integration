@@ -1273,7 +1273,7 @@
   "Bild vom Display, mit dessen Einstellungen. Die Auswahl hier gilt nur für die Vorschau und wird nicht gespeichert.": "Imagen de la pantalla, con sus ajustes. La selección aquí solo vale para la vista previa y no se guarda.",
   "Echtes Wetter": "Tiempo real",
   "Neu zeichnen": "Volver a dibujar",
-  "Der Schoner läuft gerade am Display – das Bild zeigt ihn so, wie er ist; die Auswahl wirkt erst, wenn er nicht läuft.": "El salvapantallas está activo ahora en la pantalla: la imagen lo muestra tal cual; la selección se aplica cuando no esté activo.",
+  "Der Schoner läuft gerade am Display. Diese App-Version schickt dann nur ein Bild vom Bildschirm, die Auswahl wirkt nicht – ab App 3.3.8b3 wirkt sie auch bei laufendem Schoner.": "El salvapantallas se está mostrando en la pantalla. Esta versión de la app solo envía entonces una captura y la selección no tiene efecto; desde la app 3.3.8b3 también se aplica mientras está activo.",
   "Das Foto war nach 15 Sekunden noch nicht geladen – das Bild zeigt den Stand bis dahin.": "La foto no se había cargado tras 15 segundos: la imagen muestra el estado hasta entonces.",
   "Keine Antwort vom Display. Die Vorschau braucht App 3.3.8b1 oder neuer.": "Sin respuesta de la pantalla. La vista previa necesita la app 3.3.8b1 o posterior.",
   "Display zeichnet …": "La pantalla está dibujando …",
