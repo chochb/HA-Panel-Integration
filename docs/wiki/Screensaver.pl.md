@@ -88,7 +88,7 @@ Obok encji pogody możesz dla każdego wyświetlacza wybrać czujniki własnej s
 | Wilgotność | pokazywana obok temperatury (tylko z czujnikiem) |
 | Deszcz | koryguje stan: zgłasza sucho, a serwis podaje deszcz → chmury zamiast deszczu (burza zostaje burzą, deszcz ze śniegiem staje się śniegiem); zgłasza deszcz, a serwis podaje sucho → deszcz. Dotyczy zdjęcia, ruchomej pogody i ikony |
 
-Stan, prognoza i zdjęcia pogody nadal pochodzą z encji pogody. Czujnik deszczu może być czujnikiem binarnym (włączony = deszcz) albo czujnikiem natężenia opadu, np. mm/h (powyżej 0 = deszcz); suma dzienna się nie nadaje. Dopóki czujnik jest niedostępny, obowiązuje wartość encji pogody. Wymaga aplikacji 3.3.5b7 lub nowszej.
+Stan, prognoza i zdjęcia pogody nadal pochodzą z encji pogody. Czujnik deszczu może być czujnikiem binarnym (włączony = deszcz) albo czujnikiem natężenia opadu, np. mm/h (powyżej 0 = deszcz); suma dzienna się nie nadaje. Dopóki czujnik jest niedostępny, obowiązuje wartość encji pogody. Wymaga aplikacji 3.3.5 lub nowszej.
 
 </details>
 

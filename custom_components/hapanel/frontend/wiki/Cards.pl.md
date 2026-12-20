@@ -20,9 +20,9 @@ HA Panel rysuje natywnie **202 typów kart**: karty Home Assistant, popularne ka
 >
 > **m3-nav-card i card_mod na pozycjach** (od aplikacji 3.3.4): reguły dla `.item`, `.item:first-child`, `.item:last-child` i `.item:nth-child(n)` z `background-image: linear-gradient(…)` oraz `background-size`, `background-position` i `background-repeat` są rysowane jak w przeglądarce, np. cienki separator przed ostatnią pozycją. Inne obrazy (`url(…)`, gradienty radialne) nie są odczytywane.
 >
-> **Okno więcej informacji i potwierdzenia** (od aplikacji 3.3.5b4, beta): encje `input_datetime`, `date`, `time` i `datetime` mają pola daty i godziny jak w HA (zależnie od `has_date`/`has_time`), dotknięcie otwiera wybór; alarmy, nawilżacze, podgrzewacze wody, kosiarki, minutniki i aktualizacje pokazują przyciski trybów i poleceń. `confirmation` w akcjach czyta `title`, `text`, `confirm_text` i `dismiss_text`; od aplikacji 3.3.5b8 także `exemptions` (wymienieni użytkownicy bez pytania). Od aplikacji 3.3.5b8: encje `timer_list` pokazują listę minutników w więcej informacji, oraz nowe funkcje kafelka `time-set` (menu godzin/minut dla `time`, `datetime`, `input_datetime`) i `timer-progress` (pasek pozostałego czasu) z nadchodzącego frontendu HA.
+> **Okno więcej informacji i potwierdzenia** (od aplikacji 3.3.5): encje `input_datetime`, `date`, `time` i `datetime` mają pola daty i godziny jak w HA (zależnie od `has_date`/`has_time`), dotknięcie otwiera wybór; alarmy, nawilżacze, podgrzewacze wody, kosiarki, minutniki i aktualizacje pokazują przyciski trybów i poleceń. `confirmation` w akcjach czyta `title`, `text`, `confirm_text` i `dismiss_text`; od aplikacji 3.3.5 także `exemptions` (wymienieni użytkownicy bez pytania). Od aplikacji 3.3.5: encje `timer_list` pokazują listę minutników w więcej informacji, oraz nowe funkcje kafelka `time-set` (menu godzin/minut dla `time`, `datetime`, `input_datetime`) i `timer-progress` (pasek pozostałego czasu) z nadchodzącego frontendu HA.
 >
-> **Widoki Masonry** (od aplikacji 3.3.5b3): widoki klasycznego typu *Masonry* (karty bez sekcji) są układane w kolumnach jak w przeglądarce od 600 dp szerokości – jedna kolumna na każde 300 px (do 4), każda najwyżej 500 px, karty według wysokości. Poniżej 600 dp jedna kolumna, jak w HA.
+> **Widoki Masonry** (od aplikacji 3.3.5): widoki klasycznego typu *Masonry* (karty bez sekcji) są układane w kolumnach jak w przeglądarce od 600 dp szerokości – jedna kolumna na każde 300 px (do 4), każda najwyżej 500 px, karty według wysokości. Poniżej 600 dp jedna kolumna, jak w HA.
 >
 > **Uwagi, które rozwiązuje nowsza aplikacja** (od integracji 3.1.4): jeśli inny wyświetlacz ma już nowszą aplikację (np. betę), która rysuje opcję, uwaga to podaje – aktualizacja aplikacji ją usuwa.
 
@@ -45,7 +45,7 @@ Lista pochodzi wprost z kodu aplikacji, dlatego jest po angielsku.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.3.4**. Karty oznaczone *(beta)* są na razie tylko w kanale beta.
+Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.3.6**. Karty oznaczone *(beta)* są na razie tylko w kanale beta.
 
 </details>
 
@@ -824,7 +824,7 @@ Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.3.4**. Karty oznac
 
 #### `custom:power-flow-card-plus`
 
-- **Since:** app 3.3.5b6 (beta)
+- **Since:** app 3.3.5
 - **Options:** `entities`, `title`, `dashboard_link`, `dashboard_link_label`, `second_dashboard_link`, `second_dashboard_link_label`, `buttons`, `min_flow_rate`, `max_flow_rate`, `clickable_entities`, `max_expected_power`, `min_expected_power`, `flow_rate_model`, `use_new_flow_rate_model`, `base_decimals`, `kilo_decimals`, `kilo_threshold`, `mega_decimals`, `mega_threshold`, `keep_trailing_zeros`, `disable_dots`, `no_labels`, `display_zero_lines`, `sort_individual_devices`, `allow_layout_break`, `topology`, `full_size`, `style_ha_card`, `style_card_content`
 - **Partly:** `full_size` – Shown in normal size; `style_ha_card` – CSS styles are not applied; `style_card_content` – CSS styles are not applied
 - **`topology` values:** `standard`, `battery_hub`, `isolated_battery`

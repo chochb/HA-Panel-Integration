@@ -89,7 +89,7 @@ En plus de l'entité météo, vous pouvez choisir par écran des capteurs de vot
 | Humidité | affichée à côté de la température (seulement avec un capteur) |
 | Pluie | corrige l'état : indique sec alors que le service annonce de la pluie → nuages au lieu de pluie (l'orage reste un orage, la neige fondue devient neige) ; indique de la pluie alors que le service annonce sec → pluie. Vaut pour la photo, la météo animée et l'icône |
 
-L'état, les prévisions et les photos météo viennent toujours de l'entité météo. Un capteur de pluie peut être un capteur binaire (activé = pluie) ou un capteur d'intensité de pluie, p. ex. mm/h (au-dessus de 0 = pluie) ; un cumul journalier ne convient pas. Tant qu'un capteur est indisponible, la valeur de l'entité météo s'applique. Nécessite l'app 3.3.5b7 ou plus récente.
+L'état, les prévisions et les photos météo viennent toujours de l'entité météo. Un capteur de pluie peut être un capteur binaire (activé = pluie) ou un capteur d'intensité de pluie, p. ex. mm/h (au-dessus de 0 = pluie) ; un cumul journalier ne convient pas. Tant qu'un capteur est indisponible, la valeur de l'entité météo s'applique. Nécessite l'app 3.3.5 ou plus récente.
 
 </details>
 

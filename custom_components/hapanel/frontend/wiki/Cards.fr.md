@@ -20,9 +20,9 @@ HA Panel dessine **202 types de cartes** en natif : cartes Home Assistant, carte
 >
 > **m3-nav-card et card_mod sur ses entrées** (depuis l’app 3.3.4) : les règles pour `.item`, `.item:first-child`, `.item:last-child` et `.item:nth-child(n)` avec `background-image: linear-gradient(…)` ainsi que `background-size`, `background-position` et `background-repeat` sont dessinées comme dans le navigateur, p. ex. un fin séparateur avant la dernière entrée. Les autres images (`url(…)`, dégradés radiaux) ne sont pas lues.
 >
-> **Dialogue plus d’infos et confirmations** (depuis l’app 3.3.5b4, bêta) : les entités `input_datetime`, `date`, `time` et `datetime` ont les champs de date et d’heure comme dans HA (selon `has_date`/`has_time`), un appui ouvre le sélecteur ; alarmes, humidificateurs, chauffe-eau, tondeuses, minuteurs et mises à jour affichent leurs boutons de mode et de commande. `confirmation` dans les actions lit `title`, `text`, `confirm_text` et `dismiss_text` ; depuis l’app 3.3.5b8 aussi `exemptions` (les utilisateurs listés n’ont pas la question). Depuis l’app 3.3.5b8 : les entités `timer_list` affichent la liste des minuteurs dans plus d’infos, et les nouvelles fonctions de tuile `time-set` (menus heure/minute pour `time`, `datetime`, `input_datetime`) et `timer-progress` (barre du temps restant) du prochain frontend HA.
+> **Dialogue plus d’infos et confirmations** (depuis l’app 3.3.5, bêta) : les entités `input_datetime`, `date`, `time` et `datetime` ont les champs de date et d’heure comme dans HA (selon `has_date`/`has_time`), un appui ouvre le sélecteur ; alarmes, humidificateurs, chauffe-eau, tondeuses, minuteurs et mises à jour affichent leurs boutons de mode et de commande. `confirmation` dans les actions lit `title`, `text`, `confirm_text` et `dismiss_text` ; depuis l’app 3.3.5 aussi `exemptions` (les utilisateurs listés n’ont pas la question). Depuis l’app 3.3.5 : les entités `timer_list` affichent la liste des minuteurs dans plus d’infos, et les nouvelles fonctions de tuile `time-set` (menus heure/minute pour `time`, `datetime`, `input_datetime`) et `timer-progress` (barre du temps restant) du prochain frontend HA.
 >
-> **Vues Masonry** (depuis l’app 3.3.5b3) : les vues du type classique *Masonry* (cartes sans sections) sont disposées en colonnes comme dans le navigateur à partir de 600 dp – une colonne par palier de 300 px (jusqu’à 4), chacune 500 px au plus, cartes réparties selon leur hauteur. En dessous de 600 dp une colonne, comme dans HA.
+> **Vues Masonry** (depuis l’app 3.3.5) : les vues du type classique *Masonry* (cartes sans sections) sont disposées en colonnes comme dans le navigateur à partir de 600 dp – une colonne par palier de 300 px (jusqu’à 4), chacune 500 px au plus, cartes réparties selon leur hauteur. En dessous de 600 dp une colonne, comme dans HA.
 >
 > **Constats résolus par une app plus récente** (depuis l’intégration 3.1.4) : si un autre écran utilise déjà une app plus récente (p. ex. une bêta) qui dessine l’option, le constat l’indique – une mise à jour de l’app le corrige.
 
@@ -45,7 +45,7 @@ La liste vient directement du code de l’app ; elle est donc en anglais.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Généré depuis le code de l’app ; dernière version stable : **3.3.4**. Les cartes marquées *(beta)* ne sont pour l’instant que dans le canal bêta.
+Généré depuis le code de l’app ; dernière version stable : **3.3.6**. Les cartes marquées *(beta)* ne sont pour l’instant que dans le canal bêta.
 
 </details>
 
@@ -824,7 +824,7 @@ Généré depuis le code de l’app ; dernière version stable : **3.3.4**. Les 
 
 #### `custom:power-flow-card-plus`
 
-- **Since:** app 3.3.5b6 (beta)
+- **Since:** app 3.3.5
 - **Options:** `entities`, `title`, `dashboard_link`, `dashboard_link_label`, `second_dashboard_link`, `second_dashboard_link_label`, `buttons`, `min_flow_rate`, `max_flow_rate`, `clickable_entities`, `max_expected_power`, `min_expected_power`, `flow_rate_model`, `use_new_flow_rate_model`, `base_decimals`, `kilo_decimals`, `kilo_threshold`, `mega_decimals`, `mega_threshold`, `keep_trailing_zeros`, `disable_dots`, `no_labels`, `display_zero_lines`, `sort_individual_devices`, `allow_layout_break`, `topology`, `full_size`, `style_ha_card`, `style_card_content`
 - **Partly:** `full_size` – Shown in normal size; `style_ha_card` – CSS styles are not applied; `style_card_content` – CSS styles are not applied
 - **`topology` values:** `standard`, `battery_hub`, `isolated_battery`

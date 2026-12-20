@@ -20,9 +20,9 @@ HA Panel draws **202 card types** natively: Home Assistant cards, popular HACS c
 >
 > **m3-nav-card and card_mod on its entries** (from app 3.3.4): rules for `.item`, `.item:first-child`, `.item:last-child` and `.item:nth-child(n)` with `background-image: linear-gradient(…)` plus `background-size`, `background-position` and `background-repeat` are drawn like in the browser, e.g. a thin divider before the last entry. Other images (`url(…)`, radial gradients) are not read.
 >
-> **More-info dialog and confirmations** (from app 3.3.5b4, beta): `input_datetime`, `date`, `time` and `datetime` entities get the date and time fields like in HA (depending on `has_date`/`has_time`), a tap opens the picker; alarm panels, humidifiers, water heaters, lawn mowers, timers and updates show their mode and command buttons. `confirmation` in actions reads `title`, `text`, `confirm_text` and `dismiss_text`; from app 3.3.5b8 also `exemptions` (listed users get no question). From app 3.3.5b8: `timer_list` entities show the timer list in more info, and the new tile features `time-set` (hour/minute menus for `time`, `datetime`, `input_datetime`) and `timer-progress` (bar with the time left) from the coming HA frontend.
+> **More-info dialog and confirmations** (from app 3.3.5): `input_datetime`, `date`, `time` and `datetime` entities get the date and time fields like in HA (depending on `has_date`/`has_time`), a tap opens the picker; alarm panels, humidifiers, water heaters, lawn mowers, timers and updates show their mode and command buttons. `confirmation` in actions reads `title`, `text`, `confirm_text` and `dismiss_text`; from app 3.3.5 also `exemptions` (listed users get no question). From app 3.3.5: `timer_list` entities show the timer list in more info, and the new tile features `time-set` (hour/minute menus for `time`, `datetime`, `input_datetime`) and `timer-progress` (bar with the time left) from the coming HA frontend.
 >
-> **Masonry views** (from app 3.3.5b3): views of the classic type *Masonry* (cards without sections) are laid out in columns like in the browser from 600 dp width – one column per 300 px step (up to 4), each at most 500 px, cards sorted by height. Below 600 dp one column, like HA.
+> **Masonry views** (from app 3.3.5): views of the classic type *Masonry* (cards without sections) are laid out in columns like in the browser from 600 dp width – one column per 300 px step (up to 4), each at most 500 px, cards sorted by height. Below 600 dp one column, like HA.
 >
 > **Findings that a newer app solves** (from integration 3.1.4): if another display already runs a newer app (e.g. a beta) that draws the option, the finding says so – an app update fixes it.
 
@@ -43,7 +43,7 @@ HA Panel draws **202 card types** natively: Home Assistant cards, popular HACS c
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Generated from the app source; latest stable app version: **3.3.4**. Cards marked *(beta)* are only in the beta channel so far.
+Generated from the app source; latest stable app version: **3.3.6**. Cards marked *(beta)* are only in the beta channel so far.
 
 </details>
 
@@ -822,7 +822,7 @@ Generated from the app source; latest stable app version: **3.3.4**. Cards marke
 
 #### `custom:power-flow-card-plus`
 
-- **Since:** app 3.3.5b6 (beta)
+- **Since:** app 3.3.5
 - **Options:** `entities`, `title`, `dashboard_link`, `dashboard_link_label`, `second_dashboard_link`, `second_dashboard_link_label`, `buttons`, `min_flow_rate`, `max_flow_rate`, `clickable_entities`, `max_expected_power`, `min_expected_power`, `flow_rate_model`, `use_new_flow_rate_model`, `base_decimals`, `kilo_decimals`, `kilo_threshold`, `mega_decimals`, `mega_threshold`, `keep_trailing_zeros`, `disable_dots`, `no_labels`, `display_zero_lines`, `sort_individual_devices`, `allow_layout_break`, `topology`, `full_size`, `style_ha_card`, `style_card_content`
 - **Partly:** `full_size` – Shown in normal size; `style_ha_card` – CSS styles are not applied; `style_card_content` – CSS styles are not applied
 - **`topology` values:** `standard`, `battery_hub`, `isolated_battery`

@@ -88,7 +88,7 @@ Next to the weather entity you can pick sensors of your own weather station, per
 | Humidity | shown next to the temperature (only with a sensor) |
 | Rain | corrects the condition: reports dry while the service says rain → clouds instead of rain (thunderstorm stays a thunderstorm, sleet becomes snow); reports rain while the service says dry → rain. Applies to the photo, the moving weather and the icon |
 
-The condition, the forecast and the weather photos still come from the weather entity. A rain sensor can be a binary sensor (on = rain) or a sensor with a rain rate such as mm/h (above 0 = rain); a daily rain total is not suitable. While a sensor is unavailable, the weather entity's value applies. Needs app 3.3.5b7 or later.
+The condition, the forecast and the weather photos still come from the weather entity. A rain sensor can be a binary sensor (on = rain) or a sensor with a rain rate such as mm/h (above 0 = rain); a daily rain total is not suitable. While a sensor is unavailable, the weather entity's value applies. Needs app 3.3.5 or later.
 
 </details>
 

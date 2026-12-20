@@ -89,7 +89,7 @@ Junto a la entidad del tiempo puedes elegir, por pantalla, sensores de tu propia
 | Humedad | aparece junto a la temperatura (solo con sensor) |
 | Lluvia | corrige el estado: indica seco pero el servicio dice lluvia → nubes en vez de lluvia (la tormenta sigue siendo tormenta, el aguanieve pasa a nieve); indica lluvia pero el servicio dice seco → lluvia. Vale para la foto, el tiempo animado y el icono |
 
-El estado, la previsión y las fotos del tiempo siguen viniendo de la entidad del tiempo. Un sensor de lluvia puede ser un sensor binario (encendido = lluvia) o un sensor con intensidad de lluvia, p. ej. mm/h (por encima de 0 = lluvia); un total diario no sirve. Mientras un sensor no está disponible, vale el valor de la entidad del tiempo. Requiere la app 3.3.5b7 o posterior.
+El estado, la previsión y las fotos del tiempo siguen viniendo de la entidad del tiempo. Un sensor de lluvia puede ser un sensor binario (encendido = lluvia) o un sensor con intensidad de lluvia, p. ej. mm/h (por encima de 0 = lluvia); un total diario no sirve. Mientras un sensor no está disponible, vale el valor de la entidad del tiempo. Requiere la app 3.3.5 o posterior.
 
 </details>
 

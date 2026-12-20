@@ -179,7 +179,7 @@ vista, accanto ai tuoi badge normali:
 - **Tocco:** mostra di nuovo l'attività. **Pressione prolungata**, o tocco sull'attività stessa, apre la finestra di dettaglio
   di `data.entity_id` come pop-up. In HA (*Badge live* › *Tocco su un badge*) puoi invertirlo: tocco = entità,
   pressione = attività.
-- **Musica e meteo** (app 3.3.6b1 / integrazione 3.1.5): se `data.entity_id` è un lettore o un’entità meteo, `data.card` (con `popup`) o `clickAction` nella notifica decidono cosa apre il tocco; senza, si apre Altre info. *Tocco sulla musica* e *Tocco sul meteo* (*Salvaschermo* › *Riproduzione* / *Meteo*: scheda pop-up, pagina o Altre info) valgono solo nel salvaschermo.
+- **Musica e meteo** (app 3.3.6 / integrazione 3.1.5): se `data.entity_id` è un lettore o un’entità meteo, `data.card` (con `popup`) o `clickAction` nella notifica decidono cosa apre il tocco; senza, si apre Altre info. *Tocco sulla musica* e *Tocco sul meteo* (*Salvaschermo* › *Riproduzione* / *Meteo*: scheda pop-up, pagina o Altre info) valgono solo nel salvaschermo.
 - Gli aggiornamenti con lo stesso `tag` aggiornano il badge; `clear_notification` lo rimuove.
 
 Sul display (pagina impostazioni › *Notifiche*):

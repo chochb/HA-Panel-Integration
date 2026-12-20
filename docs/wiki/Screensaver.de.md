@@ -89,7 +89,7 @@ Neben der Wetter-Entität kannst du je Display Sensoren deiner eigenen Wettersta
 | Luftfeuchte | steht neben der Temperatur (nur mit Sensor) |
 | Regen | gleicht den Zustand ab: meldet trocken, der Dienst aber Regen → Wolken statt Regen (Gewitter bleibt Gewitter, Schneeregen wird Schnee); meldet Regen, der Dienst aber trocken → Regen. Gilt für Foto, bewegtes Wetter und Symbol |
 
-Zustand, Vorhersage und Wetterfotos kommen weiter von der Wetter-Entität. Ein Regensensor kann ein binärer Sensor sein (an = Regen) oder ein Sensor mit Regenrate, z. B. mm/h (über 0 = Regen); eine Tagessumme passt nicht. Solange ein Sensor nicht verfügbar ist, gilt der Wert der Wetter-Entität. Braucht App 3.3.5b7 oder neuer.
+Zustand, Vorhersage und Wetterfotos kommen weiter von der Wetter-Entität. Ein Regensensor kann ein binärer Sensor sein (an = Regen) oder ein Sensor mit Regenrate, z. B. mm/h (über 0 = Regen); eine Tagessumme passt nicht. Solange ein Sensor nicht verfügbar ist, gilt der Wert der Wetter-Entität. Braucht App 3.3.5 oder neuer.
 
 </details>
 

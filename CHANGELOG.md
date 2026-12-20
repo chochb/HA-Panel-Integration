@@ -3,6 +3,38 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.5
+
+Stable release of 3.1.5b1–3.1.5rc6. Works with app 3.3.4 and later; the new screensaver, pop-up and back-button features need app 3.3.6 – older apps ignore the new settings.
+
+### New features
+
+- **Copy settings to other displays, per section**: every card, tile and sub-page has a copy button; the window shows what is copied first (settings changed in this session preselected, the rest of the section selectable), then the target displays. A check per target never breaks waking or dashboard views and hints at room and model differences; undo for 10 minutes. Dashboard and appearance, presence, battery, day/night and all screensaver and badge settings are copyable. After a manual change HA Panel offers to apply it to displays with the same value (target displays as pills, can be turned off).
+- **Modes per display**: modes can differ per display (only differences are stored) and are copied per mode; the mode picker sits in the page title.
+- **Screensaver clocks** (HP-152): flip, wall, word, M3, Clock-Weather, big bold and stacked besides digital and analog, plus font and colour.
+- **Screensaver “Now playing”** (HP-149): large cover, title, progress and buttons while a chosen media player plays; with several players *Triggered by* picks which ones show it; optionally turns on by itself when playback starts.
+- **Pop-ups in one look, set per display** (HP-151): *Dashboard › Pop-ups* – position, size, corners, blur, dimming, opacity, colour from the card, close on tap outside or automatically; per card via `hapanel_popup:`.
+- **Back button on subviews** (HP-150): switch per display, and per subview in *Subviews › Choose …* (automatic dashboards too, line for dashboards shown for now).
+- **Voice satellite setup right away** (HP-148): turning on the voice assistant opens Home Assistant's own setup for voice satellites; later via *Set up …* in the voice card.
+- **Photos by season and region** (HP-144): Pixabay weather and theme photos follow the season and the climate zone of the HA location, with fallback to the plain search; switch *Season and region* per display.
+- **Tap on music and weather in the screensaver**: card as pop-up, page or more info (screensaver card).
+
+### Improvements
+
+- **Reset once in the page title** with a choice of cards, instead of a menu per card; the thermostat uses the copy window too (schedule, presets, default, hysteresis – never relay, sensor or correction).
+- **Clock › Date off hides every date**, also the date in the clock; *Media › Arrangement* is hidden while “Now playing” covers all players.
+- **Card style Standard/M3 removed**: more-info always shows Home Assistant's content, badges follow the theme; the select entity *Card style* disappears.
+- **Wiki**: *Cards* lists power-flow-card-plus; *Screensaver*, *Display settings*, *Features* and *Notifications* describe the new settings in 7 languages.
+
+### Optimizations
+
+- **Repairs ready for Home Assistant 2027.12** (HP-142): repair flows keep their issue id themselves instead of setting the deprecated `RepairsFlow.issue_id`.
+
+### Bug fixes
+
+- **No browser error after reloading the integration**: the HA Panel page no longer registers itself twice (*the name "hapanel-panel" has already been used*).
+- **Screensaver card menu copies the whole screensaver again** (photos, infos, layout were left out since 3.1.0).
+
 ## 3.1.5rc6
 
 - **Now playing: choose the trigger players** (needs app 3.3.6rc4): with several media players on the screensaver, Media › Appearance lists them with a switch each; only the ticked ones show *Now playing* and start the screensaver automatically (all ticked = all, as before). Copyable with the screensaver settings.

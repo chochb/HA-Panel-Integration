@@ -89,7 +89,7 @@ Accanto all'entità meteo puoi scegliere, per ogni display, i sensori della tua 
 | Umidità | mostrata accanto alla temperatura (solo con un sensore) |
 | Pioggia | corregge lo stato: segnala asciutto mentre il servizio dice pioggia → nuvole invece di pioggia (il temporale resta temporale, il nevischio diventa neve); segnala pioggia mentre il servizio dice asciutto → pioggia. Vale per foto, meteo animato e icona |
 
-Stato, previsioni e foto meteo arrivano sempre dall'entità meteo. Un sensore di pioggia può essere un sensore binario (acceso = pioggia) o un sensore con intensità di pioggia, ad es. mm/h (sopra 0 = pioggia); un totale giornaliero non va bene. Finché un sensore non è disponibile vale il valore dell'entità meteo. Richiede l'app 3.3.5b7 o successiva.
+Stato, previsioni e foto meteo arrivano sempre dall'entità meteo. Un sensore di pioggia può essere un sensore binario (acceso = pioggia) o un sensore con intensità di pioggia, ad es. mm/h (sopra 0 = pioggia); un totale giornaliero non va bene. Finché un sensore non è disponibile vale il valore dell'entità meteo. Richiede l'app 3.3.5 o successiva.
 
 </details>
 

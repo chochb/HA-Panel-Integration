@@ -88,7 +88,7 @@ Naast de weerentiteit kun je per display sensoren van je eigen weerstation kieze
 | Luchtvochtigheid | staat naast de temperatuur (alleen met sensor) |
 | Regen | corrigeert de toestand: meldt droog terwijl de dienst regen zegt → wolken in plaats van regen (onweer blijft onweer, natte sneeuw wordt sneeuw); meldt regen terwijl de dienst droog zegt → regen. Geldt voor foto, bewegend weer en symbool |
 
-Toestand, verwachting en weerfoto's komen nog steeds van de weerentiteit. Een regensensor kan een binaire sensor zijn (aan = regen) of een sensor met regenintensiteit, bijv. mm/h (boven 0 = regen); een dagtotaal is niet geschikt. Zolang een sensor niet beschikbaar is, geldt de waarde van de weerentiteit. Vereist app 3.3.5b7 of nieuwer.
+Toestand, verwachting en weerfoto's komen nog steeds van de weerentiteit. Een regensensor kan een binaire sensor zijn (aan = regen) of een sensor met regenintensiteit, bijv. mm/h (boven 0 = regen); een dagtotaal is niet geschikt. Zolang een sensor niet beschikbaar is, geldt de waarde van de weerentiteit. Vereist app 3.3.5 of nieuwer.
 
 </details>
 

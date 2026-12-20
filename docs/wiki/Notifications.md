@@ -179,7 +179,7 @@ badge** in the badge row at the top of the view, next to your normal badges:
   activity ends.
 - **Tap:** shows the live activity again. **Hold**, or tapping the live activity itself, opens the more-info
   dialog of `data.entity_id` as a pop-up. In HA (*Live badges* › *Tapping a badge*) you can swap this: tap = entity, hold = activity.
-- **Music and weather** (app 3.3.6b1 / integration 3.1.5): if `data.entity_id` is a media player or a weather entity, `data.card` (with `popup`) or `clickAction` in the notification decide what tapping opens; without them tapping opens more info. *Tap on music* and *Tap on weather* (*Screensaver* › *Playback* / *Weather*: card as pop-up, page or more info) apply only to the screensaver.
+- **Music and weather** (app 3.3.6 / integration 3.1.5): if `data.entity_id` is a media player or a weather entity, `data.card` (with `popup`) or `clickAction` in the notification decide what tapping opens; without them tapping opens more info. *Tap on music* and *Tap on weather* (*Screensaver* › *Playback* / *Weather*: card as pop-up, page or more info) apply only to the screensaver.
 - Updates with the same `tag` update the badge; `clear_notification` removes it.
 
 Settings on the display (settings page › *Notifications*):
