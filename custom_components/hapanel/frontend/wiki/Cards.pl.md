@@ -22,7 +22,7 @@ HA Panel rysuje natywnie **202 typów kart**: karty Home Assistant, popularne ka
 >
 > **Okno więcej informacji i potwierdzenia** (od aplikacji 3.3.5): encje `input_datetime`, `date`, `time` i `datetime` mają pola daty i godziny jak w HA (zależnie od `has_date`/`has_time`), dotknięcie otwiera wybór; alarmy, nawilżacze, podgrzewacze wody, kosiarki, minutniki i aktualizacje pokazują przyciski trybów i poleceń. `confirmation` w akcjach czyta `title`, `text`, `confirm_text` i `dismiss_text`; od aplikacji 3.3.5 także `exemptions` (wymienieni użytkownicy bez pytania). Od aplikacji 3.3.5: encje `timer_list` pokazują listę minutników w więcej informacji, oraz nowe funkcje kafelka `time-set` (menu godzin/minut dla `time`, `datetime`, `input_datetime`) i `timer-progress` (pasek pozostałego czasu) z nadchodzącego frontendu HA.
 >
-> **Przyciski akcji Spook** (od aplikacji 3.3.7b3): funkcja kafelka `custom:spook-action-buttons-feature` ze [Spook](https://github.com/frenck/spook) jest rysowana natywnie – rząd przycisków z `icon` i/lub `label`, każdy z własną `tap_action` (wszystkie akcje jak w kartach) i `confirmation` (ma pierwszeństwo przed tą z akcji). Przycisk z `entity` świeci w kolorze stanu tej encji, dopóki jest włączona/otwarta; przełączanie i więcej informacji działają na nią, w przeciwnym razie na encję karty. Działa na kartach kafelka, obszaru i termostatu; na wąskich przyciskach tekst ustępuje ikonie.
+> **Przyciski akcji Spook** (od aplikacji 3.3.7): funkcja kafelka `custom:spook-action-buttons-feature` ze [Spook](https://github.com/frenck/spook) jest rysowana natywnie – rząd przycisków z `icon` i/lub `label`, każdy z własną `tap_action` (wszystkie akcje jak w kartach) i `confirmation` (ma pierwszeństwo przed tą z akcji). Przycisk z `entity` świeci w kolorze stanu tej encji, dopóki jest włączona/otwarta; przełączanie i więcej informacji działają na nią, w przeciwnym razie na encję karty. Działa na kartach kafelka, obszaru i termostatu; na wąskich przyciskach tekst ustępuje ikonie.
 >
 > **Widoki Masonry** (od aplikacji 3.3.5): widoki klasycznego typu *Masonry* (karty bez sekcji) są układane w kolumnach jak w przeglądarce od 600 dp szerokości – jedna kolumna na każde 300 px (do 4), każda najwyżej 500 px, karty według wysokości. Poniżej 600 dp jedna kolumna, jak w HA.
 >
@@ -47,7 +47,7 @@ Lista pochodzi wprost z kodu aplikacji, dlatego jest po angielsku.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.3.6**. Karty oznaczone *(beta)* są na razie tylko w kanale beta.
+Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.3.7**. Karty oznaczone *(beta)* są na razie tylko w kanale beta.
 
 </details>
 

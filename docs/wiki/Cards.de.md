@@ -22,7 +22,7 @@ HA Panel zeichnet **202 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 >
 > **Mehr-Infos-Dialog und Bestätigungen** (ab App 3.3.5, Beta): `input_datetime`-, `date`-, `time`- und `datetime`-Entitäten bekommen die Datums- und Uhrzeitfelder wie in HA (je nach `has_date`/`has_time`), Antippen öffnet die Auswahl; Alarmanlagen, Luftbefeuchter, Warmwasserbereiter, Mähroboter, Timer und Updates zeigen ihre Modus- und Befehlstasten. `confirmation` in Aktionen liest `title`, `text`, `confirm_text` und `dismiss_text`; ab App 3.3.5 auch `exemptions` (genannte Benutzer ohne Rückfrage). Ab App 3.3.5: `timer_list`-Entitäten zeigen in Mehr-Infos die Timer-Liste, dazu die neuen Kachel-Funktionen `time-set` (Stunden-/Minutenmenü für `time`, `datetime`, `input_datetime`) und `timer-progress` (Balken mit der Restzeit) aus dem kommenden HA-Frontend.
 >
-> **Spook-Aktionsknöpfe** (ab App 3.3.7b3): die Kachelfunktion `custom:spook-action-buttons-feature` aus [Spook](https://github.com/frenck/spook) wird nativ gezeichnet – eine Reihe Knöpfe mit `icon` und/oder `label`, jeder mit eigener `tap_action` (alle Aktionen wie bei Karten) und `confirmation` (gewinnt über die der Aktion). Ein Knopf mit `entity` leuchtet in deren Zustandsfarbe, solange sie an/offen ist; Umschalten und Mehr-Infos wirken auf sie, sonst auf die Entität der Karte. Geht in Kachel-, Bereichs- und Thermostatkarte; auf schmalen Knöpfen weicht der Text dem Symbol.
+> **Spook-Aktionsknöpfe** (ab App 3.3.7): die Kachelfunktion `custom:spook-action-buttons-feature` aus [Spook](https://github.com/frenck/spook) wird nativ gezeichnet – eine Reihe Knöpfe mit `icon` und/oder `label`, jeder mit eigener `tap_action` (alle Aktionen wie bei Karten) und `confirmation` (gewinnt über die der Aktion). Ein Knopf mit `entity` leuchtet in deren Zustandsfarbe, solange sie an/offen ist; Umschalten und Mehr-Infos wirken auf sie, sonst auf die Entität der Karte. Geht in Kachel-, Bereichs- und Thermostatkarte; auf schmalen Knöpfen weicht der Text dem Symbol.
 >
 > **Masonry-Ansichten** (ab App 3.3.5): Ansichten vom klassischen Typ *Masonry* (Karten ohne Abschnitte) stehen ab 600 dp Breite in Spalten wie im Browser – je 300 px eine Spalte (bis 4), jede höchstens 500 px, Karten nach Höhe verteilt. Unter 600 dp eine Spalte, wie in HA.
 >
@@ -47,7 +47,7 @@ Die Liste kommt direkt aus dem App-Code und ist daher auf Englisch.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Aus dem App-Code erzeugt; neueste stabile App-Version: **3.3.6**. Mit *(beta)* markierte Karten gibt es bisher nur im Beta-Kanal.
+Aus dem App-Code erzeugt; neueste stabile App-Version: **3.3.7**. Mit *(beta)* markierte Karten gibt es bisher nur im Beta-Kanal.
 
 </details>
 

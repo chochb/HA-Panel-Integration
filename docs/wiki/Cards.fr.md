@@ -22,7 +22,7 @@ HA Panel dessine **202 types de cartes** en natif : cartes Home Assistant, carte
 >
 > **Dialogue plus d’infos et confirmations** (depuis l’app 3.3.5, bêta) : les entités `input_datetime`, `date`, `time` et `datetime` ont les champs de date et d’heure comme dans HA (selon `has_date`/`has_time`), un appui ouvre le sélecteur ; alarmes, humidificateurs, chauffe-eau, tondeuses, minuteurs et mises à jour affichent leurs boutons de mode et de commande. `confirmation` dans les actions lit `title`, `text`, `confirm_text` et `dismiss_text` ; depuis l’app 3.3.5 aussi `exemptions` (les utilisateurs listés n’ont pas la question). Depuis l’app 3.3.5 : les entités `timer_list` affichent la liste des minuteurs dans plus d’infos, et les nouvelles fonctions de tuile `time-set` (menus heure/minute pour `time`, `datetime`, `input_datetime`) et `timer-progress` (barre du temps restant) du prochain frontend HA.
 >
-> **Boutons d’action Spook** (depuis l’app 3.3.7b3) : la fonction de tuile `custom:spook-action-buttons-feature` de [Spook](https://github.com/frenck/spook) est dessinée nativement – une rangée de boutons avec `icon` et/ou `label`, chacun avec sa propre `tap_action` (toutes les actions comme sur les cartes) et `confirmation` (prime sur celle de l’action). Un bouton avec `entity` s’allume dans la couleur d’état de cette entité tant qu’elle est allumée/ouverte ; basculer et plus d’infos agissent sur elle, sinon sur l’entité de la carte. Fonctionne sur les cartes tuile, pièce et thermostat ; sur les boutons étroits, le texte cède la place à l’icône.
+> **Boutons d’action Spook** (depuis l’app 3.3.7) : la fonction de tuile `custom:spook-action-buttons-feature` de [Spook](https://github.com/frenck/spook) est dessinée nativement – une rangée de boutons avec `icon` et/ou `label`, chacun avec sa propre `tap_action` (toutes les actions comme sur les cartes) et `confirmation` (prime sur celle de l’action). Un bouton avec `entity` s’allume dans la couleur d’état de cette entité tant qu’elle est allumée/ouverte ; basculer et plus d’infos agissent sur elle, sinon sur l’entité de la carte. Fonctionne sur les cartes tuile, pièce et thermostat ; sur les boutons étroits, le texte cède la place à l’icône.
 >
 > **Vues Masonry** (depuis l’app 3.3.5) : les vues du type classique *Masonry* (cartes sans sections) sont disposées en colonnes comme dans le navigateur à partir de 600 dp – une colonne par palier de 300 px (jusqu’à 4), chacune 500 px au plus, cartes réparties selon leur hauteur. En dessous de 600 dp une colonne, comme dans HA.
 >
@@ -47,7 +47,7 @@ La liste vient directement du code de l’app ; elle est donc en anglais.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Généré depuis le code de l’app ; dernière version stable : **3.3.6**. Les cartes marquées *(beta)* ne sont pour l’instant que dans le canal bêta.
+Généré depuis le code de l’app ; dernière version stable : **3.3.7**. Les cartes marquées *(beta)* ne sont pour l’instant que dans le canal bêta.
 
 </details>
 

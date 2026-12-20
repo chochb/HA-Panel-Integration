@@ -22,7 +22,7 @@ HA Panel dibuja **202 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 >
 > **Diálogo de más información y confirmaciones** (desde la app 3.3.5): las entidades `input_datetime`, `date`, `time` y `datetime` tienen los campos de fecha y hora como en HA (según `has_date`/`has_time`), un toque abre el selector; alarmas, humidificadores, calentadores de agua, cortacéspedes, temporizadores y actualizaciones muestran sus botones de modo y de órdenes. `confirmation` en las acciones lee `title`, `text`, `confirm_text` y `dismiss_text`; desde la app 3.3.5 también `exemptions` (los usuarios indicados no reciben la pregunta). Desde la app 3.3.5: las entidades `timer_list` muestran la lista de temporizadores en más información, y las nuevas funciones de tarjeta `time-set` (menús de hora/minuto para `time`, `datetime`, `input_datetime`) y `timer-progress` (barra con el tiempo restante) del próximo frontend de HA.
 >
-> **Botones de acción de Spook** (desde la app 3.3.7b3): la función de mosaico `custom:spook-action-buttons-feature` de [Spook](https://github.com/frenck/spook) se dibuja de forma nativa – una fila de botones con `icon` y/o `label`, cada uno con su propia `tap_action` (todas las acciones como en las tarjetas) y `confirmation` (prevalece sobre la de la acción). Un botón con `entity` se ilumina en el color de estado de esa entidad mientras está encendida/abierta; alternar y más información actúan sobre ella, si no sobre la entidad de la tarjeta. Funciona en tarjetas de mosaico, área y termostato; en botones estrechos el texto cede ante el icono.
+> **Botones de acción de Spook** (desde la app 3.3.7): la función de mosaico `custom:spook-action-buttons-feature` de [Spook](https://github.com/frenck/spook) se dibuja de forma nativa – una fila de botones con `icon` y/o `label`, cada uno con su propia `tap_action` (todas las acciones como en las tarjetas) y `confirmation` (prevalece sobre la de la acción). Un botón con `entity` se ilumina en el color de estado de esa entidad mientras está encendida/abierta; alternar y más información actúan sobre ella, si no sobre la entidad de la tarjeta. Funciona en tarjetas de mosaico, área y termostato; en botones estrechos el texto cede ante el icono.
 >
 > **Vistas Masonry** (desde la app 3.3.5): las vistas del tipo clásico *Masonry* (tarjetas sin secciones) se reparten en columnas como en el navegador a partir de 600 dp – una columna por cada 300 px (hasta 4), cada una de 500 px como máximo, tarjetas según su altura. Por debajo de 600 dp una columna, como en HA.
 >
@@ -47,7 +47,7 @@ La lista sale directamente del código de la app, por eso está en inglés.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Generado a partir del código de la app; última versión estable: **3.3.6**. Las tarjetas marcadas *(beta)* solo están por ahora en el canal beta.
+Generado a partir del código de la app; última versión estable: **3.3.7**. Las tarjetas marcadas *(beta)* solo están por ahora en el canal beta.
 
 </details>
 

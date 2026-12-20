@@ -3,6 +3,24 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.6
+
+Stable release of 3.1.6b1–3.1.6b5. Works with app 3.3.4 and later; the new “Now playing” settings need app 3.3.7 – older apps ignore them.
+
+### New features
+
+- **“Now playing” background** (Media › Appearance): *Cover colour* (calm gradient from the cover, default) or *Screensaver photo* – the screensaver's photo and weather animation behind glass, with *Darken glass* 0–90 %. With *Cover colour*, *Without cover: screensaver photo* uses the photo whenever the playback has no cover.
+- **“Now playing” clock and weather position**: *Clock position* and *Weather position* place each of them top or bottom, left, centre or right; the same position stacks them.
+
+### Improvements
+
+- **Switch input explained** ([#60](https://github.com/chochb/HA-Panel-Integration/issues/60)): the help for *Input 1* under Functions and the wiki say that the input is reported as the sensor *Input 1* plus the event *Input 1 press* and does not switch a relay by itself – assign it under *Gestures and buttons*.
+- **Wiki**: *Cards* describes the Spook action buttons tile feature ([HA-Panel#73](https://github.com/chochb/HA-Panel/issues/73)); *Screensaver* describes the new “Now playing” settings in 7 languages.
+
+### Bug fixes
+
+- **Settings page background**: the HA Panel settings page no longer shows the theme's dashboard background (`lovelace-background`, e.g. a wallpaper); it uses the normal page background like the other HA settings pages.
+
 ## 3.1.6b5
 
 Needs app 3.3.7b5 for the new options (older apps ignore them).

@@ -22,7 +22,7 @@ HA Panel tekent **202 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 >
 > **Meer-info-venster en bevestigingen** (vanaf app 3.3.5, bèta): `input_datetime`-, `date`-, `time`- en `datetime`-entiteiten krijgen de datum- en tijdvelden zoals in HA (volgens `has_date`/`has_time`), tikken opent de kiezer; alarmpanelen, luchtbevochtigers, boilers, maaiers, timers en updates tonen hun modus- en opdrachtknoppen. `confirmation` in acties leest `title`, `text`, `confirm_text` en `dismiss_text`; vanaf app 3.3.5 ook `exemptions` (genoemde gebruikers krijgen geen vraag). Vanaf app 3.3.5: `timer_list`-entiteiten tonen de timerlijst in meer info, en de nieuwe tegelfuncties `time-set` (uur-/minuutmenu voor `time`, `datetime`, `input_datetime`) en `timer-progress` (balk met de resterende tijd) uit de komende HA-frontend.
 >
-> **Spook-actieknoppen** (vanaf app 3.3.7b3): de tegelfunctie `custom:spook-action-buttons-feature` uit [Spook](https://github.com/frenck/spook) wordt native getekend – een rij knoppen met `icon` en/of `label`, elk met een eigen `tap_action` (alle acties zoals bij kaarten) en `confirmation` (gaat voor die van de actie). Een knop met `entity` licht op in de statuskleur van die entiteit zolang ze aan/open is; schakelen en meer info werken op haar, anders op de entiteit van de kaart. Werkt op tegel-, ruimte- en thermostaatkaarten; op smalle knoppen wijkt de tekst voor het pictogram.
+> **Spook-actieknoppen** (vanaf app 3.3.7): de tegelfunctie `custom:spook-action-buttons-feature` uit [Spook](https://github.com/frenck/spook) wordt native getekend – een rij knoppen met `icon` en/of `label`, elk met een eigen `tap_action` (alle acties zoals bij kaarten) en `confirmation` (gaat voor die van de actie). Een knop met `entity` licht op in de statuskleur van die entiteit zolang ze aan/open is; schakelen en meer info werken op haar, anders op de entiteit van de kaart. Werkt op tegel-, ruimte- en thermostaatkaarten; op smalle knoppen wijkt de tekst voor het pictogram.
 >
 > **Masonry-weergaven** (vanaf app 3.3.5): weergaven van het klassieke type *Masonry* (kaarten zonder secties) staan vanaf 600 dp breedte in kolommen zoals in de browser – één kolom per 300 px (tot 4), elk hoogstens 500 px, kaarten verdeeld op hoogte. Onder 600 dp één kolom, zoals in HA.
 >
@@ -47,7 +47,7 @@ De lijst komt rechtstreeks uit de app-code en is daarom in het Engels.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.6**. Kaarten met *(beta)* zitten voorlopig alleen in het bètakanaal.
+Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.7**. Kaarten met *(beta)* zitten voorlopig alleen in het bètakanaal.
 
 </details>
 

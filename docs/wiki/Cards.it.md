@@ -22,7 +22,7 @@ HA Panel disegna in modo nativo **202 tipi di card**: card di Home Assistant, ca
 >
 > **Finestra altre informazioni e conferme** (dall’app 3.3.5): le entità `input_datetime`, `date`, `time` e `datetime` hanno i campi di data e ora come in HA (secondo `has_date`/`has_time`), un tocco apre il selettore; allarmi, umidificatori, scaldacqua, tosaerba, timer e aggiornamenti mostrano i pulsanti di modalità e comando. `confirmation` nelle azioni legge `title`, `text`, `confirm_text` e `dismiss_text`; dall’app 3.3.5 anche `exemptions` (gli utenti elencati non ricevono la domanda). Dall’app 3.3.5: le entità `timer_list` mostrano l’elenco dei timer in altre informazioni, e le nuove funzioni riquadro `time-set` (menu ora/minuti per `time`, `datetime`, `input_datetime`) e `timer-progress` (barra del tempo rimanente) dal prossimo frontend di HA.
 >
-> **Pulsanti azione di Spook** (dall’app 3.3.7b3): la funzione riquadro `custom:spook-action-buttons-feature` di [Spook](https://github.com/frenck/spook) è disegnata in modo nativo – una fila di pulsanti con `icon` e/o `label`, ognuno con la propria `tap_action` (tutte le azioni come nelle card) e `confirmation` (prevale su quella dell’azione). Un pulsante con `entity` si illumina nel colore di stato di quell’entità finché è accesa/aperta; commuta e più info agiscono su di essa, altrimenti sull’entità della card. Funziona su card riquadro, area e termostato; sui pulsanti stretti il testo lascia il posto all’icona.
+> **Pulsanti azione di Spook** (dall’app 3.3.7): la funzione riquadro `custom:spook-action-buttons-feature` di [Spook](https://github.com/frenck/spook) è disegnata in modo nativo – una fila di pulsanti con `icon` e/o `label`, ognuno con la propria `tap_action` (tutte le azioni come nelle card) e `confirmation` (prevale su quella dell’azione). Un pulsante con `entity` si illumina nel colore di stato di quell’entità finché è accesa/aperta; commuta e più info agiscono su di essa, altrimenti sull’entità della card. Funziona su card riquadro, area e termostato; sui pulsanti stretti il testo lascia il posto all’icona.
 >
 > **Viste Masonry** (dall’app 3.3.5): le viste del tipo classico *Masonry* (card senza sezioni) sono disposte in colonne come nel browser da 600 dp di larghezza – una colonna ogni 300 px (fino a 4), ciascuna al massimo 500 px, card distribuite per altezza. Sotto 600 dp una colonna, come in HA.
 >
@@ -47,7 +47,7 @@ L’elenco viene direttamente dal codice dell’app, quindi è in inglese.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Generato dal codice dell’app; ultima versione stabile: **3.3.6**. Le card con *(beta)* sono per ora solo nel canale beta.
+Generato dal codice dell’app; ultima versione stabile: **3.3.7**. Le card con *(beta)* sono per ora solo nel canale beta.
 
 </details>
 

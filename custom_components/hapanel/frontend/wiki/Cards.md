@@ -22,7 +22,7 @@ HA Panel draws **202 card types** natively: Home Assistant cards, popular HACS c
 >
 > **More-info dialog and confirmations** (from app 3.3.5): `input_datetime`, `date`, `time` and `datetime` entities get the date and time fields like in HA (depending on `has_date`/`has_time`), a tap opens the picker; alarm panels, humidifiers, water heaters, lawn mowers, timers and updates show their mode and command buttons. `confirmation` in actions reads `title`, `text`, `confirm_text` and `dismiss_text`; from app 3.3.5 also `exemptions` (listed users get no question). From app 3.3.5: `timer_list` entities show the timer list in more info, and the new tile features `time-set` (hour/minute menus for `time`, `datetime`, `input_datetime`) and `timer-progress` (bar with the time left) from the coming HA frontend.
 >
-> **Spook action buttons** (from app 3.3.7b3): the tile feature `custom:spook-action-buttons-feature` from [Spook](https://github.com/frenck/spook) is drawn natively – a row of buttons with `icon` and/or `label`, each with its own `tap_action` (every action like on cards) and `confirmation` (wins over the one in the action). A button with `entity` lights up in that entity's state colour while it is on/open; toggle and more info act on it, otherwise on the card's entity. Works on tile, area and thermostat cards; the label gives way to the icon on narrow buttons.
+> **Spook action buttons** (from app 3.3.7): the tile feature `custom:spook-action-buttons-feature` from [Spook](https://github.com/frenck/spook) is drawn natively – a row of buttons with `icon` and/or `label`, each with its own `tap_action` (every action like on cards) and `confirmation` (wins over the one in the action). A button with `entity` lights up in that entity's state colour while it is on/open; toggle and more info act on it, otherwise on the card's entity. Works on tile, area and thermostat cards; the label gives way to the icon on narrow buttons.
 >
 > **Masonry views** (from app 3.3.5): views of the classic type *Masonry* (cards without sections) are laid out in columns like in the browser from 600 dp width – one column per 300 px step (up to 4), each at most 500 px, cards sorted by height. Below 600 dp one column, like HA.
 >
@@ -45,7 +45,7 @@ HA Panel draws **202 card types** natively: Home Assistant cards, popular HACS c
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Generated from the app source; latest stable app version: **3.3.6**. Cards marked *(beta)* are only in the beta channel so far.
+Generated from the app source; latest stable app version: **3.3.7**. Cards marked *(beta)* are only in the beta channel so far.
 
 </details>
 
