@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.6b4
+
+### Documentation
+
+- **Spook action buttons** (HA-Panel#73): wiki *Supported cards* describes the tile feature `custom:spook-action-buttons-feature`, drawn natively from app 3.3.7b3.
+
 ## 3.1.6b3
 
 ### Bugfixes
