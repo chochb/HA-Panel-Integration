@@ -1280,5 +1280,8 @@
   "Das Display baut den Schoner unsichtbar mit seinen Einstellungen auf und schickt ein Bild. Inhalt, Fotoquelle, Wetter und Tageszeit lassen sich zum Ausprobieren wechseln, ohne etwas zu speichern.": "L’écran construit l’économiseur de façon invisible avec ses réglages et envoie une image. Contenu, source des photos, météo et moment peuvent être changés pour essayer, sans rien enregistrer.",
   "Schoner ansehen": "Voir l’économiseur",
   "Musik läuft": "En lecture",
-  "Ausblenden": "Masquer"
+  "Ausblenden": "Masquer",
+  "Nur bei Apps": "Seulement pour des applis",
+  "Apps": "Applis",
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "« Lecture en cours » n'apparaît que si l'une de ces applis tourne sur le lecteur (p. ex. Apple TV : Musique, Spotify). Désactivé = pour toute lecture."
 }

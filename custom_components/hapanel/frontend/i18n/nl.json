@@ -1280,5 +1280,8 @@
   "Das Display baut den Schoner unsichtbar mit seinen Einstellungen auf und schickt ein Bild. Inhalt, Fotoquelle, Wetter und Tageszeit lassen sich zum Ausprobieren wechseln, ohne etwas zu speichern.": "Het display bouwt de schermbeveiliging onzichtbaar op met zijn instellingen en stuurt een beeld. Inhoud, fotobron, weer en tijd van de dag kun je wisselen om te proberen, zonder iets op te slaan.",
   "Schoner ansehen": "Schermbeveiliging bekijken",
   "Musik läuft": "Nu speelt",
-  "Ausblenden": "Verbergen"
+  "Ausblenden": "Verbergen",
+  "Nur bei Apps": "Alleen bij apps",
+  "Apps": "Apps",
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "„Nu aan het afspelen” verschijnt alleen als een van deze apps op de speler draait (bijv. Apple TV: Muziek, Spotify). Uit = bij elke weergave."
 }

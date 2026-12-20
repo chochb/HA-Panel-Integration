@@ -1280,5 +1280,8 @@
   "Das Display baut den Schoner unsichtbar mit seinen Einstellungen auf und schickt ein Bild. Inhalt, Fotoquelle, Wetter und Tageszeit lassen sich zum Ausprobieren wechseln, ohne etwas zu speichern.": "La pantalla construye el salvapantallas de forma invisible con sus ajustes y envía una imagen. Contenido, fuente de fotos, tiempo y hora del día se pueden cambiar para probar, sin guardar nada.",
   "Schoner ansehen": "Ver salvapantallas",
   "Musik läuft": "Reproduciendo",
-  "Ausblenden": "Ocultar"
+  "Ausblenden": "Ocultar",
+  "Nur bei Apps": "Solo con apps",
+  "Apps": "Apps",
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "«Reproduciendo» solo aparece si en el reproductor se ejecuta una de estas apps (p. ej. Apple TV: Música, Spotify). Desactivado = con cualquier reproducción."
 }

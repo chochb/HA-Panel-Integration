@@ -1280,5 +1280,8 @@
   "Das Display baut den Schoner unsichtbar mit seinen Einstellungen auf und schickt ein Bild. Inhalt, Fotoquelle, Wetter und Tageszeit lassen sich zum Ausprobieren wechseln, ohne etwas zu speichern.": "Displej neviditeľne zostaví šetrič so svojimi nastaveniami a pošle obrázok. Obsah, zdroj fotiek, počasie a dennú dobu možno na skúšku meniť bez ukladania.",
   "Schoner ansehen": "Zobraziť šetrič",
   "Musik läuft": "Práve hrá",
-  "Ausblenden": "Skryť"
+  "Ausblenden": "Skryť",
+  "Nur bei Apps": "Len pri aplikáciách",
+  "Apps": "Aplikácie",
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "„Práve hrá“ sa zobrazí len vtedy, keď na prehrávači beží jedna z týchto aplikácií (napr. Apple TV: Hudba, Spotify). Vyp. = pri každom prehrávaní."
 }

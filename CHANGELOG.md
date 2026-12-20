@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.7b2
+
+Needs app 3.3.8b2 for the new option (older apps ignore it).
+
+### Function improvements
+
+- **“Now playing” only for certain apps** (Media › Appearance, *Only for apps*): the view appears only while one of the chosen apps runs on the player – e.g. Apple Music or Spotify on an Apple TV, not YouTube. The choice lists the apps and sources the players report (`app_name`, `source`, `source_list`); off = any playback, as before.
+
 ## 3.1.6
 
 Stable release of 3.1.6b1–3.1.6b5. Works with app 3.3.4 and later; the new “Now playing” settings need app 3.3.7 – older apps ignore them.

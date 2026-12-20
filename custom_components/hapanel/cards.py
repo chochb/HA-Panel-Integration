@@ -39,7 +39,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
                         "gestures", "gesture_actions")},
     "photos": {"saver": ("photo_source", "photos", "photo_entities", "entity_layout", "entity_refresh", "photo_fit", "motif_topics", "photo_interval",
                          "change_timer", "change_phase", "change_weather", "photo_transition", "transition_ms", "weather_fx", "weather_source", "backdrop", "backdrop_opacity", "photo_motifs", "photo_season", "forecast_photo")},
-    "infos": {"saver": ("entities", "media", "media_cover", "music_view", "music_auto", "music_entities", "music_bg", "music_glass", "music_no_cover_photo", "music_clock_pos", "music_weather_pos", "entity_content", "media_content", "entity_multiline", "entity_names")},
+    "infos": {"saver": ("entities", "media", "media_cover", "music_view", "music_auto", "music_entities", "music_apps", "music_bg", "music_glass", "music_no_cover_photo", "music_clock_pos", "music_weather_pos", "entity_content", "media_content", "entity_multiline", "entity_names")},
     "layout": {"saver": ("positions", "sizes")},
     "gestures": {"gestures": ("list", "keys")},
     "badges": {"badges": BADGE_KEYS},

@@ -52,6 +52,8 @@ DEFAULTS: dict[str, Any] = {
     "music_view": False,
     "music_auto": False,     # Schoner startet von selbst, wenn die Wiedergabe beginnt (nur nach Ruhe am Display)
     "music_entities": [],    # ab 3.1.5rc6: welche der Wiedergabe-Entitäten „Musik läuft“ auslösen (leer = alle)
+    # ab 3.1.7b2: nur wenn eine dieser Apps läuft (app_name, source oder app_id des Players; leer = jede Wiedergabe)
+    "music_apps": [],
     # ab 3.1.6b1: Hintergrund von „Musik läuft“: cover (Farbverlauf aus dem Cover) | photo (Foto/Wetteranimation des Schoners)
     "music_bg": "cover",
     "music_glass": 40,       # ab 3.1.6b1: Abdunkelung der Glasscheibe über dem Foto in % (0–90), nur bei music_bg photo
@@ -242,6 +244,13 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["music_auto"] = out["music_view"] and bool(cfg.get("music_auto"))
     me = cfg.get("music_entities")
     out["music_entities"] = [e for e in med if isinstance(me, list) and e in me]
+    ma = cfg.get("music_apps")
+    apps: list[str] = []
+    for a in ma if isinstance(ma, list) else []:
+        a = str(a).strip()[:80]
+        if a and a.casefold() not in {x.casefold() for x in apps}:
+            apps.append(a)
+    out["music_apps"] = apps[:30]
     out["music_bg"] = "photo" if cfg.get("music_bg") == "photo" else "cover"
     try:
         out["music_glass"] = max(0, min(90, int(cfg.get("music_glass", 40))))

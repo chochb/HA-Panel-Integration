@@ -1280,5 +1280,8 @@
   "Das Display baut den Schoner unsichtbar mit seinen Einstellungen auf und schickt ein Bild. Inhalt, Fotoquelle, Wetter und Tageszeit lassen sich zum Ausprobieren wechseln, ohne etwas zu speichern.": "Wyświetlacz buduje wygaszacz niewidocznie ze swoimi ustawieniami i wysyła obraz. Treść, źródło zdjęć, pogodę i porę dnia można zmieniać na próbę, bez zapisywania.",
   "Schoner ansehen": "Pokaż wygaszacz",
   "Musik läuft": "Teraz odtwarzane",
-  "Ausblenden": "Ukryj"
+  "Ausblenden": "Ukryj",
+  "Nur bei Apps": "Tylko dla aplikacji",
+  "Apps": "Aplikacje",
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "„Teraz odtwarzane” pojawia się tylko, gdy na odtwarzaczu działa jedna z tych aplikacji (np. Apple TV: Muzyka, Spotify). Wył. = przy każdym odtwarzaniu."
 }

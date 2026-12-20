@@ -171,6 +171,11 @@ def test_music_background():
     assert saver.normalize({"music_weather_pos": "bottom_end"})["music_weather_pos"] == "bottom_end"
     assert saver.normalize({"music_clock_pos": "middle"})["music_clock_pos"] == "top_center"
     assert saver.normalize({})["music_no_cover_photo"] is False
+    # ab 3.1.7b2: nur bei Apps
+    assert saver.normalize({})["music_apps"] == []
+    assert saver.normalize({"music_apps": [" Musik ", "musik", "Spotify", ""]})["music_apps"] == ["Musik", "Spotify"]
+    assert saver.normalize({"music_apps": "Spotify"})["music_apps"] == []
+    assert "saver.music_apps" in cards.universe()
     assert saver.normalize({"music_no_cover_photo": 1})["music_no_cover_photo"] is True
     assert "saver.music_clock_pos" in cards.universe() and "saver.music_weather_pos" in cards.universe()
 

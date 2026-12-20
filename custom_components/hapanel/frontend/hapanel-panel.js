@@ -3441,7 +3441,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.weather": t("Wetter"), "saver.station_temperature": c("Wetterstation", "Temperatur"), "saver.station_humidity": c("Wetterstation", "Luftfeuchte"),
       "saver.station_rain": c("Wetterstation", "Regen"), "saver.entities": t("Info-Entitäten"), "saver.entity_content": c("Info-Entitäten", "Inhalt"),
       "saver.entity_multiline": t("Mehrzeilig"), "saver.entity_names": t("Namen der Info-Entitäten"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
-      "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Musik läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Musik läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
+      "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Musik läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Musik läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
       "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
       "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"), "saver.photo_season": t("Jahreszeit und Region"),
@@ -3772,7 +3772,7 @@ class HaPanelPanel extends HTMLElement {
         entities: ["mdi:information-outline", "var(--green-color, #4caf50)", this._t("Info-Entitäten")], media: ["mdi:music-note-outline", "var(--purple-color, #9c27b0)", this._t("Wiedergabe")] };
       const WIDS = { clock: ["saver.clock", "saver.seconds", "saver.date", "saver.time_format", "saver.face_style", "saver.ticks", "saver.border", "saver.seconds_motion",
         "saver.clock_backdrop", "saver.clock_date", "saver.clock_font", "saver.clock_color"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
-        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_no_cover_photo", "saver.music_clock_pos", "saver.music_weather_pos"] };
+        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_clock_pos", "saver.music_weather_pos"] };
       // ab 3.1.5b5: „Tippen auf Wetter/Musik“ steht in der Einstellung des Inhalts (gilt nur im Schoner)
       const saveB = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
       const tap = { weather: this._tapTile("weather", d, d.badges || {}, saveB), media: this._tapTile("music", d, d.badges || {}, saveB) };
@@ -4066,6 +4066,26 @@ class HaPanelPanel extends HTMLElement {
             save({ music_entities: next.length === list.length ? [] : next });
           }, on && trig.length === 1)));
         }
+      }
+      // ab 3.1.7b2: nur bei bestimmten Apps (z. B. Apple TV: Musik, Spotify) – Auswahl aus app_name/source/source_list der Player
+      if (v.music_view && list.length) {
+        const apps = v.music_apps || [];
+        const seen = new Map();
+        const add = (a) => { const t = String(a || "").trim(); if (t && !seen.has(t.toLowerCase())) seen.set(t.toLowerCase(), t); };
+        apps.forEach(add);
+        for (const e of trig) {
+          const at = this._hass?.states?.[e]?.attributes || {};
+          add(at.app_name); add(at.source); (Array.isArray(at.source_list) ? at.source_list : []).forEach(add);
+        }
+        const opts = [...seen.values()].sort((a, b) => a.localeCompare(b)).map((a) => [a, a]);
+        music.push(this._row(this._t("Nur bei Apps"), { help: this._t("„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.") },
+          this._toggle(apps.length > 0, (on) => {
+            if (!on) { save({ music_apps: [] }); return; }
+            const now = trig.map((e) => this._hass?.states?.[e]?.attributes?.app_name || this._hass?.states?.[e]?.attributes?.source).filter(Boolean);
+            const first = now.length ? now : opts.slice(0, 1).map(([a]) => a);
+            if (first.length) save({ music_apps: [...new Set(first)] });
+          }, !apps.length && !opts.length)));
+        if (apps.length) music.push(this._sub(this._row(this._t("Apps"), null, this._multi("music-apps", apps, opts, (x) => save({ music_apps: x })))));
       }
       // ab 3.1.6b1: Hintergrund Farbverlauf aus dem Cover oder Foto/Wetteranimation des Schoners hinter Glas
       if (v.music_view && list.length) {

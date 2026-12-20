@@ -1280,5 +1280,8 @@
   "Das Display baut den Schoner unsichtbar mit seinen Einstellungen auf und schickt ein Bild. Inhalt, Fotoquelle, Wetter und Tageszeit lassen sich zum Ausprobieren wechseln, ohne etwas zu speichern.": "Il display costruisce il salvaschermo in modo invisibile con le sue impostazioni e invia un’immagine. Contenuto, fonte foto, meteo e ora del giorno si possono cambiare per provare, senza salvare nulla.",
   "Schoner ansehen": "Vedi salvaschermo",
   "Musik läuft": "In riproduzione",
-  "Ausblenden": "Nascondi"
+  "Ausblenden": "Nascondi",
+  "Nur bei Apps": "Solo con app",
+  "Apps": "App",
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "«In riproduzione» appare solo se sul lettore è in esecuzione una di queste app (ad es. Apple TV: Musica, Spotify). Spento = con qualsiasi riproduzione."
 }

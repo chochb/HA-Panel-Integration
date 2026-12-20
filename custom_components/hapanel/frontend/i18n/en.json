@@ -1280,5 +1280,8 @@
   "Das Display baut den Schoner unsichtbar mit seinen Einstellungen auf und schickt ein Bild. Inhalt, Fotoquelle, Wetter und Tageszeit lassen sich zum Ausprobieren wechseln, ohne etwas zu speichern.": "The display builds the screensaver invisibly with its settings and sends an image. Content, photo source, weather and time of day can be switched to try them out, without saving anything.",
   "Schoner ansehen": "View screensaver",
   "Musik läuft": "Now playing",
-  "Ausblenden": "Hide"
+  "Ausblenden": "Hide",
+  "Nur bei Apps": "Only for apps",
+  "Apps": "Apps",
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "“Now playing” only appears while one of these apps runs on the player (e.g. Apple TV: Music, Spotify). Off = for any playback."
 }
