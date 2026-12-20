@@ -1235,5 +1235,10 @@
   "Schoner-Foto": "Zdjęcie wygaszacza",
   "Glas abdunkeln": "Przyciemnij szkło",
   "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Kolor okładki: spokojny gradient z koloru okładki. Zdjęcie wygaszacza: zdjęcie i animacja pogody wygaszacza za szybą.",
-  "Höher = Schrift besser lesbar, Foto dunkler": "Wyżej = tekst czytelniejszy, zdjęcie ciemniejsze"
+  "Höher = Schrift besser lesbar, Foto dunkler": "Wyżej = tekst czytelniejszy, zdjęcie ciemniejsze",
+  "Position Uhr": "Pozycja zegara",
+  "Position Wetter": "Pozycja pogody",
+  "Gleiche Position wie das Wetter: Uhr und Wetter stehen untereinander.": "Ta sama pozycja co pogoda: zegar i pogoda jedno pod drugim.",
+  "Ohne Cover: Schoner-Foto": "Bez okładki: zdjęcie wygaszacza",
+  "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "Jeśli odtwarzanie nie ma okładki, zamiast ciemnego tła za szybą widać zdjęcie i animację pogody wygaszacza."
 }

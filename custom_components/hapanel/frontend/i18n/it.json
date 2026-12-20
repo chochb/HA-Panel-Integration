@@ -1235,5 +1235,10 @@
   "Schoner-Foto": "Foto del salvaschermo",
   "Glas abdunkeln": "Scurisci vetro",
   "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Colore della copertina: sfumatura tranquilla dal colore della copertina. Foto del salvaschermo: foto e animazione meteo del salvaschermo dietro un vetro.",
-  "Höher = Schrift besser lesbar, Foto dunkler": "Più alto = testo più leggibile, foto più scura"
+  "Höher = Schrift besser lesbar, Foto dunkler": "Più alto = testo più leggibile, foto più scura",
+  "Position Uhr": "Posizione orologio",
+  "Position Wetter": "Posizione meteo",
+  "Gleiche Position wie das Wetter: Uhr und Wetter stehen untereinander.": "Stessa posizione del meteo: orologio e meteo uno sotto l'altro.",
+  "Ohne Cover: Schoner-Foto": "Senza copertina: foto del salvaschermo",
+  "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "Se la riproduzione non ha copertina, foto e animazione meteo del salvaschermo si vedono dietro un vetro invece dello sfondo scuro."
 }

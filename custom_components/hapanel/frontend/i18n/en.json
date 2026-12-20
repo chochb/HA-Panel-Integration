@@ -1235,5 +1235,10 @@
   "Schoner-Foto": "Screensaver photo",
   "Glas abdunkeln": "Darken glass",
   "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Cover colour: calm gradient from the cover's colour. Screensaver photo: the screensaver's photo and weather animation behind a pane of glass.",
-  "Höher = Schrift besser lesbar, Foto dunkler": "Higher = text easier to read, photo darker"
+  "Höher = Schrift besser lesbar, Foto dunkler": "Higher = text easier to read, photo darker",
+  "Position Uhr": "Clock position",
+  "Position Wetter": "Weather position",
+  "Gleiche Position wie das Wetter: Uhr und Wetter stehen untereinander.": "Same position as the weather: clock and weather are stacked.",
+  "Ohne Cover: Schoner-Foto": "Without cover: screensaver photo",
+  "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "If the playback has no cover, the screensaver's photo and weather animation show behind glass instead of the dark background."
 }

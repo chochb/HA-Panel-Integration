@@ -1235,5 +1235,10 @@
   "Schoner-Foto": "Schermbeveiligingsfoto",
   "Glas abdunkeln": "Glas verdonkeren",
   "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Hoeskleur: rustig verloop uit de kleur van de hoes. Schermbeveiligingsfoto: foto en weeranimatie van de schermbeveiliging achter een glasplaat.",
-  "Höher = Schrift besser lesbar, Foto dunkler": "Hoger = tekst beter leesbaar, foto donkerder"
+  "Höher = Schrift besser lesbar, Foto dunkler": "Hoger = tekst beter leesbaar, foto donkerder",
+  "Position Uhr": "Positie klok",
+  "Position Wetter": "Positie weer",
+  "Gleiche Position wie das Wetter: Uhr und Wetter stehen untereinander.": "Zelfde positie als het weer: klok en weer onder elkaar.",
+  "Ohne Cover: Schoner-Foto": "Zonder hoes: schermbeveiligingsfoto",
+  "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "Heeft het afspelen geen hoes, dan schijnen foto en weeranimatie van de schermbeveiliging achter glas door in plaats van de donkere achtergrond."
 }

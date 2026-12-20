@@ -71,7 +71,7 @@ schermbeveiliging verschijnen ([Meldingen](Notifications.md)).
 
 **Nu speelt** (Media › Weergave): zolang een gekozen speler speelt, toont de schermbeveiliging een grote hoes,
 titel, artiest, voortgang en knoppen vorige/afspelen/volgende; klok en weer staan
-bovenaan. *Achtergrond*: *Hoeskleur* (rustig verloop) of *Schermbeveiligingsfoto* (foto en weeranimatie achter glas, *Glas verdonkeren* 0–90 %). Optioneel start hij vanzelf zodra het afspelen begint (scherm aan en 10 s niet aangeraakt); standaard uit. Met meerdere spelers kiest *Geactiveerd door* welke het tonen (de andere blijven klein). Inhoud (titel, artiest, album, app) en *Albumhoes tonen* gelden hier ook. *Datum* uit verbergt elke datum, ook in de klok.
+bovenaan. *Achtergrond*: *Hoeskleur* (rustig verloop) of *Schermbeveiligingsfoto* (foto en weeranimatie achter glas, *Glas verdonkeren* 0–90 %). Met *Hoeskleur* toont *Zonder hoes: schermbeveiligingsfoto* foto en weer achter glas als het afspelen geen hoes heeft. *Positie klok* en *Positie weer*: boven of onder, links, midden of rechts (zelfde positie = onder elkaar). Optioneel start hij vanzelf zodra het afspelen begint (scherm aan en 10 s niet aangeraakt); standaard uit. Met meerdere spelers kiest *Geactiveerd door* welke het tonen (de andere blijven klein). Inhoud (titel, artiest, album, app) en *Albumhoes tonen* gelden hier ook. *Datum* uit verbergt elke datum, ook in de klok.
 
 **Klokstijlen** (Klok › Inhoud › Soort): digitaal, analoog, flipklok, wandklok, woordklok (Duits of Engels raster, minuten als stippen in de hoeken), M3-klok, Clock-Weather (weersymbool en toestand naast de tijd, vereist een weerentiteit), groot vet met kleurverloop uit de foto, minimaal gestapeld. Onder Weergave: lettertype en kleur (automatisch of vast).
 

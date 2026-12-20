@@ -166,6 +166,13 @@ def test_music_background():
     assert saver.normalize({"music_glass": 150})["music_glass"] == 90
     assert saver.normalize({"music_glass": "x"})["music_glass"] == 40
     assert "saver.music_bg" in cards.universe() and "saver.music_glass" in cards.universe()
+    # ab 3.1.6b5: Position Uhr/Wetter
+    assert saver.normalize({})["music_clock_pos"] == "top_center"
+    assert saver.normalize({"music_weather_pos": "bottom_end"})["music_weather_pos"] == "bottom_end"
+    assert saver.normalize({"music_clock_pos": "middle"})["music_clock_pos"] == "top_center"
+    assert saver.normalize({})["music_no_cover_photo"] is False
+    assert saver.normalize({"music_no_cover_photo": 1})["music_no_cover_photo"] is True
+    assert "saver.music_clock_pos" in cards.universe() and "saver.music_weather_pos" in cards.universe()
 
 
 def test_saver_clock_styles() -> None:

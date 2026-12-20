@@ -55,6 +55,10 @@ DEFAULTS: dict[str, Any] = {
     # ab 3.1.6b1: Hintergrund von „Musik läuft“: cover (Farbverlauf aus dem Cover) | photo (Foto/Wetteranimation des Schoners)
     "music_bg": "cover",
     "music_glass": 40,       # ab 3.1.6b1: Abdunkelung der Glasscheibe über dem Foto in % (0–90), nur bei music_bg photo
+    # ab 3.1.6b5: Position von Uhr und Wetter in „Musik läuft“ (oben/unten × links/mitte/rechts; gleich = untereinander)
+    "music_no_cover_photo": False,  # ab 3.1.6b5: ohne Cover Schoner-Foto hinter Glas statt dunklem Grund (bei music_bg cover)
+    "music_clock_pos": "top_center",
+    "music_weather_pos": "top_center",
     "weather_fx": True,           # ab 0.63.0: bewegtes Wetter über dem Foto (ersetzt weather_style; „animated“ entfällt)
     # ab 0.63.0b2: Bildwechsel-Auslöser, kombinierbar (ersetzt photo_change interval|weather|off)
     "change_timer": True,         # nach photo_interval Sekunden
@@ -104,6 +108,10 @@ SECONDS_MOTIONS = ("continuous", "tick")
 ENTITY_CONTENT = ("icon", "name", "state", "last_changed")
 MEDIA_CONTENT = ("title", "artist", "album", "app")
 
+
+
+# ab 3.1.6b5: Positionen für Uhr/Wetter in „Musik läuft“
+MUSIC_POSITIONS = ("top_start", "top_center", "top_end", "bottom_start", "bottom_center", "bottom_end")
 
 def default_slot(content: str) -> str:
     """Bisherige Anordnung: Uhrmodus mittig, auf Fotos unten links."""
@@ -239,6 +247,9 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
         out["music_glass"] = max(0, min(90, int(cfg.get("music_glass", 40))))
     except (TypeError, ValueError):
         out["music_glass"] = 40
+    out["music_no_cover_photo"] = bool(cfg.get("music_no_cover_photo"))
+    for k in ("music_clock_pos", "music_weather_pos"):
+        out[k] = cfg.get(k) if cfg.get(k) in MUSIC_POSITIONS else "top_center"
     out["weather_fx"] = bool(cfg.get("weather_fx", True))
     out["change_timer"] = bool(cfg.get("change_timer", True))
     out["change_phase"] = bool(cfg.get("change_phase")) and out["photo_source"] in ("weather", "motif", "own")

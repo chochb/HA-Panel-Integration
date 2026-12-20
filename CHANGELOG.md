@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.6b5
+
+Needs app 3.3.7b5 for the new options (older apps ignore them).
+
+### Function improvements
+
+- **Screensaver “Now playing” clock and weather**: *Clock position* and *Weather position* (Media › Appearance) place each of them top or bottom, left, centre or right; the same position stacks them. In German with 24 h the time reads “11:15 Uhr”.
+- **“Now playing” without cover**: with *Cover colour*, the new switch *Without cover: screensaver photo* shows the screensaver's photo and weather animation behind glass (with *Darken glass*) when the playback has no cover.
+
 ## 3.1.6b4
 
 ### Documentation

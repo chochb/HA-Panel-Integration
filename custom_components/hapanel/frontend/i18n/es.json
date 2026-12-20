@@ -1235,5 +1235,10 @@
   "Schoner-Foto": "Foto del salvapantallas",
   "Glas abdunkeln": "Oscurecer cristal",
   "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Color de la portada: degradado suave a partir del color de la portada. Foto del salvapantallas: la foto y la animación del tiempo del salvapantallas detrás de un cristal.",
-  "Höher = Schrift besser lesbar, Foto dunkler": "Más alto = texto más legible, foto más oscura"
+  "Höher = Schrift besser lesbar, Foto dunkler": "Más alto = texto más legible, foto más oscura",
+  "Position Uhr": "Posición del reloj",
+  "Position Wetter": "Posición del tiempo",
+  "Gleiche Position wie das Wetter: Uhr und Wetter stehen untereinander.": "Misma posición que el tiempo: reloj y tiempo uno debajo del otro.",
+  "Ohne Cover: Schoner-Foto": "Sin portada: foto del salvapantallas",
+  "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "Si la reproducción no tiene portada, la foto y la animación del tiempo del salvapantallas se ven tras un cristal en lugar del fondo oscuro."
 }

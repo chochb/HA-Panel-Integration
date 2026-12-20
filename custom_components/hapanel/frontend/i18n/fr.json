@@ -1235,5 +1235,10 @@
   "Schoner-Foto": "Photo de l'écran de veille",
   "Glas abdunkeln": "Assombrir le verre",
   "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Couleur de la pochette : dégradé doux tiré de la couleur de la pochette. Photo de l'écran de veille : photo et animation météo de l'écran de veille derrière une vitre.",
-  "Höher = Schrift besser lesbar, Foto dunkler": "Plus haut = texte plus lisible, photo plus sombre"
+  "Höher = Schrift besser lesbar, Foto dunkler": "Plus haut = texte plus lisible, photo plus sombre",
+  "Position Uhr": "Position de l'horloge",
+  "Position Wetter": "Position de la météo",
+  "Gleiche Position wie das Wetter: Uhr und Wetter stehen untereinander.": "Même position que la météo : horloge et météo l'une sous l'autre.",
+  "Ohne Cover: Schoner-Foto": "Sans pochette : photo de l'écran de veille",
+  "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "Si la lecture n'a pas de pochette, la photo et l'animation météo de l'écran de veille apparaissent derrière une vitre au lieu du fond sombre."
 }
