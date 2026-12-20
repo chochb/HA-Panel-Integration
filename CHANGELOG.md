@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.7b6
+
+Beta. Works with app 3.3.8b5.
+
+- **Wiki – M3 Cards 2.20 (HA-Panel#74)**: new native cards `custom:m3-dynamic-tariff-card` and `custom:m3-plant-card`, power list option `energy_untracked`, room card `categories[].add_entities`; M3 Cards page now lists 67 cards. 7 languages.
+
 ## 3.1.7b5
 
 Beta. Works with app 3.3.8b4 (no app change).

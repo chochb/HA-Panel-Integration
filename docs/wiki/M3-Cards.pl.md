@@ -1,6 +1,6 @@
 # M3 Cards
 
-HA Panel rysuje natywnie **65 kart i plakietkę** z [M3 Cards](https://github.com/j0sp0r/m3-cards): ten sam YAML co w przeglądarce, bez WebView.
+HA Panel rysuje natywnie **67 kart i plakietkę** z [M3 Cards](https://github.com/j0sp0r/m3-cards): ten sam YAML co w przeglądarce, bez WebView.
 
 ![Cztery widoki z kartami M3 na Shelly Wall Display XL: start, energia, stan i urządzenia](../images/screens/m3-overview-light.jpg)
 
@@ -32,10 +32,10 @@ HA Panel rysuje natywnie **65 kart i plakietkę** z [M3 Cards](https://github.co
 | Czas i pogoda | clock (tiles, shapes, lockscreen, scallop, ring), time (presets, compact, wheel), weather |
 | Pokój i multimedia | room, media (full, compact, mini, volume only) |
 | Stan i pomocniki | gauge, group, progress, battery, counter, status, timer, availability, popup, search |
-| Energia | power list, top consumers, power summary, tariff, cost, energy, energy flow, energy usage, solar battery, supply, multi graph |
+| Energia | power list, top consumers, power summary, tariff, dynamic tariff, cost, energy, energy flow, energy usage, solar battery, supply, multi graph |
 | Bezpieczeństwo i obecność | alarm, lock, openings, leak, occupancy, presence, check-in |
 | Klimat i światło | heating, humidifier, climate overview, lights overview |
-| Dom i urządzenia | updates, to-do, calendar, waste collection, NAS / system monitor, router, router diagnostics, network devices, vacuum, vacuum maintenance, camera, doorbell, appliance, remote, 3D printer, vehicle, aquarium |
+| Dom i urządzenia | updates, to-do, calendar, waste collection, NAS / system monitor, router, router diagnostics, network devices, vacuum, vacuum maintenance, camera, doorbell, appliance, remote, 3D printer, vehicle, aquarium, plants |
 | Szczegóły i nawigacja | detail view, navigation bar (footer, floating, segmented, sheet, header) |
 
 </details>

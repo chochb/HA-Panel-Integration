@@ -1,6 +1,6 @@
 # M3 Cards
 
-HA Panel tekent alle **65 kaarten en de badge** van [M3 Cards](https://github.com/j0sp0r/m3-cards) native: dezelfde YAML als in de browser, zonder WebView.
+HA Panel tekent alle **67 kaarten en de badge** van [M3 Cards](https://github.com/j0sp0r/m3-cards) native: dezelfde YAML als in de browser, zonder WebView.
 
 ![Vier weergaven met M3-kaarten op een Shelly Wall Display XL: home, energie, status en apparaten](../images/screens/m3-overview-light.jpg)
 
@@ -32,10 +32,10 @@ HA Panel tekent alle **65 kaarten en de badge** van [M3 Cards](https://github.co
 | Tijd en weer | clock (tiles, shapes, lockscreen, scallop, ring), time (presets, compact, wheel), weather |
 | Ruimte en media | room, media (full, compact, mini, volume only) |
 | Status en hulpmiddelen | gauge, group, progress, battery, counter, status, timer, availability, popup, search |
-| Energie | power list, top consumers, power summary, tariff, cost, energy, energy flow, energy usage, solar battery, supply, multi graph |
+| Energie | power list, top consumers, power summary, tariff, dynamic tariff, cost, energy, energy flow, energy usage, solar battery, supply, multi graph |
 | Beveiliging en aanwezigheid | alarm, lock, openings, leak, occupancy, presence, check-in |
 | Klimaat en licht | heating, humidifier, climate overview, lights overview |
-| Huis en apparaten | updates, to-do, calendar, waste collection, NAS / system monitor, router, router diagnostics, network devices, vacuum, vacuum maintenance, camera, doorbell, appliance, remote, 3D printer, vehicle, aquarium |
+| Huis en apparaten | updates, to-do, calendar, waste collection, NAS / system monitor, router, router diagnostics, network devices, vacuum, vacuum maintenance, camera, doorbell, appliance, remote, 3D printer, vehicle, aquarium, plants |
 | Detail en navigatie | detail view, navigation bar (footer, floating, segmented, sheet, header) |
 
 </details>

@@ -974,6 +974,11 @@ Généré depuis le code de l’app ; dernière version stable : **3.3.7**. Les 
 
 - **Options:** `accent_color`, `actions`, `active_fill`, `animation`, `auto_live_on_motion`, `battery`, `camera`, `cameras`, `card_background`, `card_version`, `collapse_memory`, `collapse_state_entity`, `collapsible`, `corners`, `default_camera`, `default_collapsed`, `detail_mode`, `detail_options`, `door`, `door_action`, `door_confirmation`, `door_style`, `doorbell`, `events`, `events_all_action`, `events_hours`, `glass_background`, `icon`, `live_audio`, `live_button_color`, `live_idle_timeout`, `max_events`, `motion`, `name`, `notify_*`, `notify_automation_id`, `notify_cooldown`, `notify_detections`, `notify_enabled`, `notify_message`, `notify_mode`, `notify_service`, `notify_snapshot`, `notify_time`, `notify_title`, `notify_weekday`, `package`, `person`, `power_entity`, `radius`, `ring_overlay`, `ring_timeout`, `scroll_duration`, `scroll_on_expand`, `secondary_text_color`, `shape_by_state`, `show_events`, `show_header`, `show_still_time`, `snapshot_refresh`, `talk_action`, `text_color`
 
+#### `custom:m3-dynamic-tariff-card`
+
+- **Since:** app 3.3.8b5
+- **Options:** `accent_color`, `animation`, `average_color`, `card_background`, `card_version`, `cheap_below`, `cheap_color`, `cheapest_window`, `corners`, `decimals`, `default_view`, `detail_mode`, `detail_options`, `entity`, `expand_on_tap`, `expensive_above`, `expensive_color`, `glass_background`, `icon`, `layout`, `level_percent`, `levels`, `name`, `negative_color`, `notify_advance`, `notify_automation_id`, `notify_enabled`, `notify_message`, `notify_mode`, `notify_service`, `notify_time`, `notify_title`, `notify_weekday`, `price_factor`, `price_key`, `radius`, `secondary_text_color`, `service`, `service_data`, `show_average`, `show_legend`, `show_peak`, `start_key`, `tap_action`, `text_color`, `today_attribute`, `tomorrow_attribute`, `unit`
+
 #### `custom:m3-energy-card`
 
 - **Since:** app 2.41b5
@@ -1074,6 +1079,11 @@ Généré depuis le code de l’app ; dernière version stable : **3.3.7**. Les 
 - **Since:** app 3.3.2b3
 - **Options:** `card_background`, `card_version`, `color`, `corners`, `day_start`, `detail_mode`, `detail_options`, `feeding_entity`, `feeding_slots`, `feedings_entity`, `feedings_per_day`, `food`, `glass_background`, `icon`, `name`, `pet_type`, `pets`, `radius`, `secondary_text_color`, `show_header`, `show_hint`, `tasks`, `text_color`
 
+#### `custom:m3-plant-card`
+
+- **Since:** app 3.3.8b5
+- **Options:** `animation`, `areas`, `auto_discover`, `card_background`, `card_version`, `confirm_watering`, `corners`, `detail_mode`, `detail_options`, `dry_color`, `exclude_area`, `exclude_entities`, `exclude_floor`, `exclude_label`, `expand_on_tap`, `glass_background`, `group_by`, `icon`, `include_area`, `include_floor`, `include_label`, `layout`, `max_visible`, `moisture_max`, `moisture_threshold`, `name`, `notify_automation_id`, `notify_enabled`, `notify_message`, `notify_mode`, `notify_service`, `notify_time`, `notify_title`, `notify_weekday`, `ok_color`, `overdue_after`, `overdue_color`, `plants`, `radius`, `secondary_text_color`, `show_environment`, `sort`, `tap_action`, `text_color`, `wet_color`
+
 #### `custom:m3-popup-card`
 
 - **Since:** app 2.41b4
@@ -1082,7 +1092,7 @@ Généré depuis le code de l’app ; dernière version stable : **3.3.7**. Les 
 #### `custom:m3-power-list-card`
 
 - **Since:** app 2.41b5
-- **Options:** `accent_color`, `accent_opacity`, `animation`, `auto_discover`, `bar_tint_color`, `card_background`, `card_version`, `corners`, `detail_mode`, `detail_options`, `entities`, `exclude_area`, `exclude_entities`, `exclude_floor`, `exclude_label`, `glass_background`, `icon`, `include_area`, `include_floor`, `include_label`, `max_visible`, `name`, `notify_automation_id`, `notify_duration_hours`, `notify_enabled`, `notify_exclude_entities`, `notify_message`, `notify_mode`, `notify_power_threshold`, `notify_service`, `notify_time`, `notify_title`, `notify_weekday`, `producer_color`, `producer_opacity`, `radius`, `secondary_text_color`, `show_idle`, `show_idle_toggle`, `sort`, `source`, `subtitle`, `text_color`, `threshold`
+- **Options:** `accent_color`, `accent_opacity`, `animation`, `auto_discover`, `bar_tint_color`, `card_background`, `card_version`, `corners`, `detail_mode`, `detail_options`, `energy_untracked`, `entities`, `exclude_area`, `exclude_entities`, `exclude_floor`, `exclude_label`, `glass_background`, `icon`, `include_area`, `include_floor`, `include_label`, `max_visible`, `name`, `notify_automation_id`, `notify_duration_hours`, `notify_enabled`, `notify_exclude_entities`, `notify_message`, `notify_mode`, `notify_power_threshold`, `notify_service`, `notify_time`, `notify_title`, `notify_weekday`, `producer_color`, `producer_opacity`, `radius`, `secondary_text_color`, `show_idle`, `show_idle_toggle`, `sort`, `source`, `subtitle`, `text_color`, `threshold`
 
 #### `custom:m3-power-summary-card`
 
@@ -1112,7 +1122,7 @@ Généré depuis le code de l’app ; dernière version stable : **3.3.7**. Les 
 #### `custom:m3-room-card`
 
 - **Since:** app 2.41b3
-- **Options:** `accent_color`, `animation`, `area`, `area_picture`, `card_background`, `card_version`, `cards`, `cards_columns`, `categories`, `categories[].active_color`, `categories[].active_entity`, `categories[].active_icon`, `categories[].active_style`, `category_order`, `category_picker_mode`, `category_tap`, `collapse_memory`, `collapse_state_entity`, `collapsible`, `corners`, `default_collapsed`, `detail_mode`, `detail_options`, `detail_path`, `door_entities`, `exclude_labels`, `excluded_entities`, `extra_domains`, `extra_sensors`, `folded_sensors`, `glass_background`, `hidden_categories`, `humidity_entity`, `icon`, `icon_tap_action`, `include_labels`, `mode`, `name`, `power_entities`, `power_entity`, `power_threshold`, `presence_entity`, `presence_style`, `radius`, `scroll_duration`, `scroll_on_expand`, `secondary_text_color`, `shape_by_state`, `show_active_names`, `show_sensors`, `show_windows`, `strip_area_name`, `tap_action`, `temperature_entity`, `text_color`, `window_entities`
+- **Options:** `accent_color`, `animation`, `area`, `area_picture`, `card_background`, `card_version`, `cards`, `cards_columns`, `categories`, `categories[].active_color`, `categories[].active_entity`, `categories[].active_icon`, `categories[].active_style`, `categories[].add_entities`, `category_order`, `category_picker_mode`, `category_tap`, `collapse_memory`, `collapse_state_entity`, `collapsible`, `corners`, `default_collapsed`, `detail_mode`, `detail_options`, `detail_path`, `door_entities`, `exclude_labels`, `excluded_entities`, `extra_domains`, `extra_sensors`, `folded_sensors`, `glass_background`, `hidden_categories`, `humidity_entity`, `icon`, `icon_tap_action`, `include_labels`, `mode`, `name`, `power_entities`, `power_entity`, `power_threshold`, `presence_entity`, `presence_style`, `radius`, `scroll_duration`, `scroll_on_expand`, `secondary_text_color`, `shape_by_state`, `show_active_names`, `show_sensors`, `show_windows`, `strip_area_name`, `tap_action`, `temperature_entity`, `text_color`, `window_entities`
 
 #### `custom:m3-router-card`
 
