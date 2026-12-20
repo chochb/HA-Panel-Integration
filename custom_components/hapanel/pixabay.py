@@ -183,6 +183,66 @@ def fits_local(tags: str, condition: str, season: str | None, zone: str | None) 
     return not any(c in words or c in tl for c in ban)
 
 
+def _hit(pid: str, h: dict[str, Any], tags: str) -> dict[str, str]:
+    """Treffer für Display und Vorschau. ab 3.1.7b1: Schlagworte + kleines Vorschaubild (Pixabay-CDN, nicht gespeichert)."""
+    return {"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or ""),
+            "tags": tags, "thumb": str(h.get("webformatURL") or h.get("previewURL") or "")}
+
+
+def tag_kinds(tags: str, condition: str | None, phase: str | None, season: str | None = None, zone: str | None = None,
+              motif: str | None = None, topic: str | None = None) -> list[list[str]]:
+    """ab 3.1.7b1 (Vorschau in der Konfigseite): Schlagworte eines Treffers mit dem Grund, warum es zählt –
+    weather, phase, season, zone, motif oder other (in Pixabay-Reihenfolge = nach Bedeutung)."""
+    cond = COND_WORDS.get(condition or "", ())
+    ph = PHASE_WORDS.get(phase or "", ()) if phase in PHASE_WORDS else ()
+    se = SEASON_WORDS.get(season or "", ())
+    zo = TROPIC_WORDS if zone in ("tropical", "subtropical") else ()
+    mo = TOPIC_WORDS.get(topic or "", ()) if topic else MOTIF_WORDS.get(motif or "", ())
+    out: list[list[str]] = []
+    for t in _tags(tags):
+        parts = {t, *t.split()}
+        kind = next((k for k, ws in (("weather", cond), ("phase", ph), ("season", se), ("zone", zo), ("motif", mo))
+                     if any(w in parts for w in ws)), "other")
+        out.append([t, kind])
+    return out
+
+
+REPO = "https://raw.githubusercontent.com/chochb/HA-Panel/main/weather/"
+# Fotos mit Tropfen auf Glas – die App lässt sie bei bewegtem Wetter weg (Saver.GLASS_PHOTOS)
+GLASS_PHOTOS = ("rainy-3.jpg", "rainy-4.jpg")
+_repo: tuple[float, dict[str, list[str]]] | None = None
+
+
+async def async_repo_photos(hass: HomeAssistant) -> list[dict[str, Any]]:
+    """ab 3.1.7b1: HA-Panel-Wetterfotos (weather/index.json im App-Repo, dieselbe Quelle wie die App), je Bild alle
+    Schlüssel, unter denen es kommt („rainy“, „rainy@night“, „any@dawn“). Eine Stunde zwischengespeichert."""
+    global _repo
+    if _repo is None or time.time() - _repo[0] > 3600:
+        try:
+            async with async_get_clientsession(hass).get(REPO + "index.json", timeout=15) as resp:
+                if resp.status != 200:
+                    raise PixabayError(f"http_{resp.status}")
+                data: dict[str, Any] = await resp.json(content_type=None)
+        except PixabayError:
+            raise
+        except Exception as err:  # noqa: BLE001 – Netzfehler
+            raise PixabayError(f"network: {err}") from err
+        photo = data.get("photo") if isinstance(data.get("photo"), dict) else {}
+        _repo = (time.time(), {str(k): [str(x) for x in v] for k, v in photo.items() if isinstance(v, list)})
+    by_file: dict[str, list[str]] = {}
+    for key, files in _repo[1].items():
+        for f in files:
+            by_file.setdefault(f, []).append(key)
+    out = []
+    for f, keys in by_file.items():
+        conds = sorted({k.split("@")[0] for k in keys if not k.startswith("any")})
+        phases = sorted({k.split("@")[1] for k in keys if "@" in k})
+        out.append({"url": REPO + f, "thumb": REPO + f, "name": f.rsplit("/", 1)[-1], "keys": keys,
+                    "glass": f.rsplit("/", 1)[-1] in GLASS_PHOTOS,
+                    "conditions": conds, "phases": phases or (["night"] if conds == ["clear-night"] else ["day"])})
+    return out
+
+
 class PixabayError(Exception):
     """Abfrage fehlgeschlagen (Schlüssel, Netz, Limit)."""
 
@@ -323,7 +383,7 @@ async def async_search_topic(hass: HomeAssistant, topic: str, orientation: str =
             tags = str(h.get("tags") or "")
             if pid.isdigit() and pid not in banned and src and fits_topic(tags, topic, phase) and fits_local(tags, "", season, zone):
                 _src[pid] = src
-                out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
+                out.append(_hit(pid, h, tags))
         if len(out) >= 40 or len(hits) < 100:
             break
     # ab 1.1.0b4: feine Stufe ohne genug Treffer → grobe Stufe (Morgen/Abend)
@@ -383,7 +443,7 @@ async def async_search(hass: HomeAssistant, condition: str, phase: str, orientat
             if (pid.isdigit() and pid not in banned and src and fits(tags, condition, phase, motif, lead)
                     and fits_local(tags, condition, season, zone)):
                 _src[pid] = src
-                out.append({"url": f"{URL}/{pid}.jpg", "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or "")})
+                out.append(_hit(pid, h, tags))
         # ab 1.2.0b1: bis zu 60 statt 20 Treffer je Suche (weniger Wiederholungen)
         if len(out) >= 60 or len(hits) < 100 or not key or not cache and page == 1:
             break

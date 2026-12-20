@@ -51,7 +51,7 @@ Schermo › Tempi controlla quando parte lo screensaver e quando si spegne lo sc
 
 Le foto arrivano da una fonte: foto meteo libere (HA Panel o Pixabay), cartelle proprie dai media di HA o entità immagine e fotocamera.
 
-Il meteo animato (fonte Meteo) compone l'immagine in quattro livelli: la foto sullo sfondo, davanti il meteo in profondità, poi un vetro trasparente con gocce, scie o polvere, in primo piano orologio e informazioni. La foto è tinta in base al meteo. Provare: Foto › Provare › Prova meteo.
+Il meteo animato (fonte Meteo) compone l'immagine in quattro livelli: la foto sullo sfondo, davanti il meteo in profondità, poi un vetro trasparente con gocce, scie o polvere, in primo piano orologio e informazioni. La foto è tinta in base al meteo. Anteprima: Foto › Anteprima › Vedi foto.
 
 Cambio foto a tempo, al cambio di momento della giornata e di meteo, combinabili. Il momento segue il sole in 6 fasi. Assegna le tue foto per sottocartella o nome file: morgendaemmerung, sonnenaufgang (o morgen), tag, sonnenuntergang (o abend), abenddaemmerung, nacht. Se manca una fase, si usa quella più generale, poi foto senza tale parola.
 
@@ -148,10 +148,7 @@ Con la fonte *Meteo* e **Meteo animato** attivo, il salvaschermo compone l'immag
 | **Ventoso** | raffiche che crescono e calano, brandelli di nuvole, polvere su tre profondità | ![Ventoso: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/windy.webp) |
 | **Notte serena** | stelle che brillano solo nelle zone scure della foto, stelle cadenti | ![Notte serena: animazione](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/clear-night.webp) |
 
-Registrato nell'emulatore (profilo Shelly Wall Display XL) con le foto HA-Panel. I dispositivi Android 8 (X2) disegnano
-metà delle particelle a 20 fps. **Provare › Prova meteo** mostra qualsiasi meteo per 2 minuti mentre il
-salvaschermo è attivo, **Prova momento della giornata** qualsiasi momento. Le foto del repository che mostrano già gocce su un
-vetro vengono saltate mentre l'animazione è attiva.
+Registrato nell'emulatore (profilo Shelly Wall Display XL) con le foto HA-Panel. I dispositivi Android 8 (X2) disegnano metà delle particelle a 20 fps. **Salvaschermo › Anteprima › Vedi salvaschermo** (dall’app 3.3.8b1) fa costruire al display il salvaschermo in modo invisibile con le sue impostazioni e inviare un’immagine; contenuto, fonte foto, meteo e ora del giorno si possono cambiare solo per l’anteprima, non viene salvato nulla. **Foto › Anteprima** mostra, per display e con le sue impostazioni, le foto tra cui sceglie il salvaschermo, ognuna con i suoi tag colorati per motivo (meteo, momento, stagione, regione, soggetto), più l'animazione del meteo scelto; le foto Pixabay non adatte si possono scartare subito. Il display non deve essere attivo. **Provare › Prova momento della giornata** mostra qualsiasi momento per 2 minuti mentre il salvaschermo è attivo. Le foto del repository che mostrano già gocce su un vetro vengono saltate mentre l'animazione è attiva.
 
 </details>
 

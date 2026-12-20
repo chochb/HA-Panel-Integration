@@ -51,7 +51,7 @@ Ekran › Czas określa, kiedy uruchamia się wygaszacz i kiedy ekran się wył�
 
 Zdjęcia pochodzą z jednego źródła: darmowe zdjęcia pogody (HA Panel lub Pixabay), własne foldery z mediów HA albo encje obrazu i kamery.
 
-Ruchoma pogoda (źródło Pogoda) buduje obraz z czterech warstw: z tyłu zdjęcie, przed nim pogoda w głębi, potem przezroczysta szyba z kroplami, smugami lub kurzem, a na wierzchu zegar i informacje. Zdjęcie jest barwione zgodnie z pogodą. Wypróbuj: Zdjęcia › Wypróbuj › Testuj pogodę.
+Ruchoma pogoda (źródło Pogoda) buduje obraz z czterech warstw: z tyłu zdjęcie, przed nim pogoda w głębi, potem przezroczysta szyba z kroplami, smugami lub kurzem, a na wierzchu zegar i informacje. Zdjęcie jest barwione zgodnie z pogodą. Podgląd: Zdjęcia › Podgląd › Pokaż zdjęcia.
 
 Zmiana zdjęć według czasu, przy zmianie pory dnia i pogody, dowolnie łączone. Pora dnia podąża za słońcem w 6 etapach. Własne zdjęcia przypisujesz podfolderem lub nazwą pliku: morgendaemmerung, sonnenaufgang (lub morgen), tag, sonnenuntergang (lub abend), abenddaemmerung, nacht. Gdy brakuje etapu, używany jest ogólniejszy, potem zdjęcia bez takiego słowa.
 
@@ -147,10 +147,7 @@ Przy źródle *Pogoda* i włączonej **Ruchomej pogodzie** wygaszacz składa obr
 | **Wietrznie** | narastające i słabnące porywy, strzępy chmur, kurz na trzech głębokościach | ![Wietrznie: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/windy.webp) |
 | **Pogodna noc** | gwiazdy migoczące tylko w ciemnych częściach zdjęcia, spadające gwiazdy | ![Pogodna noc: animacja](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/clear-night.webp) |
 
-Nagrane w emulatorze (profil Shelly Wall Display XL) ze zdjęciami HA-Panel. Urządzenia z Androidem 8 (X2) rysują
-połowę cząsteczek przy 20 fps. **Wypróbuj › Wypróbuj pogodę** pokazuje dowolną pogodę przez 2 minuty, gdy
-wygaszacz jest aktywny, **Wypróbuj porę dnia** dowolną porę. Zdjęcia z repozytorium, które już pokazują krople na
-szybie, są pomijane, gdy animacja jest włączona.
+Nagrane w emulatorze (profil Shelly Wall Display XL) ze zdjęciami HA-Panel. Urządzenia z Androidem 8 (X2) rysują połowę cząsteczek przy 20 fps. **Wygaszacz › Podgląd › Pokaż wygaszacz** (od aplikacji 3.3.8b1) sprawia, że wyświetlacz buduje wygaszacz niewidocznie z własnymi ustawieniami i wysyła obraz; treść, źródło zdjęć, pogodę i porę dnia można zmienić tylko na potrzeby podglądu, nic nie jest zapisywane. **Zdjęcia › Podgląd** pokazuje dla każdego wyświetlacza i z jego ustawieniami zdjęcia, z których wybiera wygaszacz, każde z tagami pokolorowanymi według powodu (pogoda, pora dnia, pora roku, region, motyw), oraz animację wybranej pogody; niepasujące zdjęcia z Pixabay można od razu odrzucić. Wyświetlacz nie musi działać. **Wypróbuj › Wypróbuj porę dnia** pokazuje dowolną porę przez 2 minuty, gdy wygaszacz jest aktywny. Zdjęcia z repozytorium, które już pokazują krople na szybie, są pomijane, gdy animacja jest włączona.
 
 </details>
 

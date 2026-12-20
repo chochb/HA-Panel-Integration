@@ -195,3 +195,14 @@ def test_pixabay_season_and_region():
     t = "winter, snow, mountain, alpine, forest, fir, evergreen, snowy, landscape, nature, blue-sky, peak"
     assert not pixabay.fits(t, "sunny", "day", "landscape")
     assert pixabay.fits(t, "sunny", "day", "landscape", 12)
+
+
+def test_preview_tag_kinds():
+    """ab 3.1.7b1: Vorschau ordnet Schlagworte dem Grund zu (Wetter, Tageszeit, Jahreszeit, Region, Motiv)."""
+    from custom_components.hapanel import pixabay
+    kinds = dict(map(tuple, pixabay.tag_kinds("rain, Night, winter-landscape, forest, palm, bench", "rainy", "night", "winter", "subtropical", "forest")))
+    assert kinds == {"rain": "weather", "night": "phase", "winter landscape": "season", "forest": "motif", "palm": "zone", "bench": "other"}
+    topic = dict(map(tuple, pixabay.tag_kinds("sea, beach, summer", None, None, "summer", "temperate", topic="sea")))
+    assert topic == {"sea": "motif", "beach": "motif", "summer": "season"}
+    hit = pixabay._hit("123", {"user": "a", "pageURL": "p", "webformatURL": "w"}, "rain, sky")
+    assert hit["url"].endswith("/123.jpg") and hit["thumb"] == "w" and hit["tags"] == "rain, sky"

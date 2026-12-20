@@ -51,7 +51,7 @@ Wann er kommt und wann der Bildschirm danach ausgeht, steht unter Bildschirm ›
 
 Fotos kommen aus einer Quelle: freie Wetterfotos (HA Panel oder Pixabay), eigene Ordner aus den Medien von HA oder Bild- und Kamera-Entitäten.
 
-Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Ausprobieren: Fotos › Ausprobieren › Wetter testen.
+Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, davor das Wetter in der Tiefe, dann eine klare Glasscheibe mit Tropfen, Schlieren oder Staub, ganz vorn Uhr und Infos. Das Foto wird passend zum Wetter getönt. Vorschau: Fotos › Vorschau › Fotos ansehen.
 
 Bildwechsel nach Zeit, bei Tageszeit- und bei Wetterwechsel, beliebig kombinierbar. Die Tageszeit folgt dem Sonnenstand in 6 Stufen. Eigene Fotos ordnest du per Unterordner oder Dateiname zu: morgendaemmerung, sonnenaufgang (oder morgen), tag, sonnenuntergang (oder abend), abenddaemmerung, nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort.
 
@@ -148,10 +148,7 @@ Mit Quelle *Wetter* und **Bewegtes Wetter** an baut der Schoner das Bild in vier
 | **Windig** | anschwellende und abflauende Böen, Wolkenfetzen, Staub in drei Tiefen | ![Windig: Schoner-Animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/windy.webp) |
 | **Klare Nacht** | funkelnde Sterne nur in dunklen Teilen des Fotos, Sternschnuppen | ![Klare Nacht: Schoner-Animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/clear-night.webp) |
 
-Aufgenommen im Emulator (Profil Shelly Wall Display XL) mit den HA-Panel-Fotos. Android-8-Geräte (X2) zeichnen halb so
-viele Partikel mit 20 fps. **Ausprobieren › Wetter testen** zeigt 2 Minuten lang ein beliebiges Wetter, während der Schoner
-läuft, **Tageszeit testen** eine beliebige Tageszeit. Repository-Fotos, die schon Tropfen auf Glas zeigen, werden bei
-laufender Animation übersprungen.
+Aufgenommen im Emulator (Profil Shelly Wall Display XL) mit den HA-Panel-Fotos. Android-8-Geräte (X2) zeichnen halb so viele Partikel mit 20 fps. **Bildschirmschoner › Vorschau › Schoner ansehen** (ab App 3.3.8b1) lässt das Display den Schoner unsichtbar mit seinen eigenen Einstellungen aufbauen und ein Bild schicken; Inhalt, Fotoquelle, Wetter und Tageszeit lassen sich nur für die Vorschau wechseln, gespeichert wird nichts. **Fotos › Vorschau** zeigt je Display und mit dessen Einstellungen die Fotos, aus denen der Schoner wählt, jedes mit seinen Schlagworten farbig nach Grund (Wetter, Tageszeit, Jahreszeit, Region, Motiv), dazu die Animation zum gewählten Wetter; unpassende Pixabay-Fotos lassen sich direkt aussortieren. Das Display muss dafür nicht laufen. **Ausprobieren › Tageszeit testen** zeigt 2 Minuten lang eine beliebige Tageszeit, während der Schoner läuft. Repository-Fotos, die schon Tropfen auf Glas zeigen, werden bei laufender Animation übersprungen.
 
 </details>
 

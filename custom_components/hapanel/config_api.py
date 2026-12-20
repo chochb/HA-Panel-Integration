@@ -33,7 +33,7 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_voice_preview, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
-                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
+                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
                     ws_modes_override, ws_modes_activate):
         websocket_api.async_register_command(hass, handler)
     if getattr(hass, "http", None) is not None:
@@ -893,6 +893,84 @@ async def ws_device_photo_ban(hass: HomeAssistant, connection: websocket_api.Act
     if _own_display(hass, connection, msg["device_id"]) is None:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return
+    connection.send_result(msg["id"], {"banned": await pixabay.async_ban(hass, msg["url"])})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/photo_preview", vol.Required("device_id"): str,
+                                  vol.Required("source"): vol.In(["repo", "pixabay", "motif"]),
+                                  vol.Optional("condition", default="sunny"): str, vol.Optional("phase", default="day"): str,
+                                  vol.Optional("orientation", default="landscape"): str})
+@websocket_api.async_response
+async def ws_config_photo_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.1.7b1: Vorschau der Schonerfotos in der Konfigseite – dieselbe Auswahl wie am Display (Wetter, Tageszeit,
+    Motiv, Jahreszeit/Region), je Bild die Schlagworte mit Grund. Display muss nicht verbunden sein."""
+    from . import pixabay
+
+    dev = get_hub(hass).devices.get(msg["device_id"])
+    if dev is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    cfg = dev.get("saver") or {}
+    local = cfg.get("photo_season", True) is not False
+    season, zone = pixabay.local_context(hass)
+    cond, phase = msg["condition"], msg["phase"]
+    try:
+        if msg["source"] == "repo":
+            photos = await pixabay.async_repo_photos(hass)
+        elif msg["source"] == "pixabay":
+            photos = []
+            for motif in list(cfg.get("photo_motifs") or ["landscape"])[:4]:
+                for p in await pixabay.async_search(hass, cond, phase, msg["orientation"], motif=motif, local=local):
+                    photos.append({**p, "motif": motif, "tags": pixabay.tag_kinds(p.get("tags", ""), cond, phase,
+                                                                              season if local else None, zone if local else None, motif)})
+        else:
+            photos = []
+            for topic in list(cfg.get("motif_topics") or ["nature"])[:8]:
+                for p in await pixabay.async_search_topic(hass, topic, msg["orientation"], phase if cfg.get("change_phase") else None, local):
+                    photos.append({**p, "motif": topic, "tags": pixabay.tag_kinds(p.get("tags", ""), None, phase if cfg.get("change_phase") else None,
+                                                                              season if local else None, zone if local else None, topic=topic)})
+    except pixabay.PixabayError as err:
+        connection.send_error(msg["id"], "pixabay", str(err))
+        return
+    connection.send_result(msg["id"], {"photos": photos, "season": season if local else None, "zone": zone if local else None,
+                                       "local": local})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/saver_preview", vol.Required("device_id"): str,
+                                  vol.Optional("content"): vol.In(list(saver.CONTENTS)),
+                                  vol.Optional("photo_source"): vol.In(["weather", "motif", "own", "entities"]),
+                                  vol.Optional("weather_source"): vol.In(["repo", "pixabay"]),
+                                  vol.Optional("music_view"): bool, vol.Optional("weather"): str, vol.Optional("phase"): str})
+@websocket_api.async_response
+async def ws_config_saver_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.1.7b1: Schoner-Vorschau als Bild vom Display (App ab 3.3.8b1). Die App baut den Schoner unsichtbar mit ihren
+    Einstellungen und den Abweichungen (Inhalt, Fotoquelle, Wetter, Tageszeit) auf und schickt ein JPEG zurück."""
+    over = {k: msg[k] for k in ("content", "photo_source", "weather_source", "music_view") if k in msg}
+    payload: dict[str, Any] = {"type": "saver_preview", "config": over}
+    for k in ("weather", "phase"):
+        if msg.get(k):
+            payload[k] = msg[k]
+    try:
+        res = await get_hub(hass).async_request(msg["device_id"], payload, timeout=20.0)
+    except DeviceError as err:
+        connection.send_error(msg["id"], "offline", str(err))
+        return
+    except TimeoutError:
+        connection.send_error(msg["id"], "timeout", "No answer from the display (app 3.3.8b1 or newer needed)")
+        return
+    img = res.get("image")
+    connection.send_result(msg["id"], {"image": f"data:image/jpeg;base64,{img}" if img else None, "note": res.get("error_key")})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/photo_ban", vol.Required("url"): str})
+@websocket_api.async_response
+async def ws_config_photo_ban(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.1.7b1: Pixabay-Bild aus der Vorschau nie wieder zeigen (wie „Nie wieder zeigen“ am laufenden Schoner)."""
+    from . import pixabay
+
     connection.send_result(msg["id"], {"banned": await pixabay.async_ban(hass, msg["url"])})
 
 

@@ -51,7 +51,7 @@ Après le délai d’inactivité, la veille remplace le tableau de bord par une 
 
 Les photos viennent d'une source : photos météo libres (HA Panel ou Pixabay), vos dossiers des médias HA ou des entités image et caméra.
 
-La météo animée (source Météo) compose l'image en quatre couches : la photo à l'arrière, la météo en profondeur devant, puis une vitre claire avec gouttes, traînées ou poussière, et l'horloge et les infos au premier plan. La photo est teintée selon la météo. Essayer : Photos › Essayer › Tester la météo.
+La météo animée (source Météo) compose l'image en quatre couches : la photo à l'arrière, la météo en profondeur devant, puis une vitre claire avec gouttes, traînées ou poussière, et l'horloge et les infos au premier plan. La photo est teintée selon la météo. Aperçu : Photos › Aperçu › Voir les photos.
 
 Changement de photo selon le temps, au changement de moment de la journée et de météo, combinables. Le moment suit le soleil en 6 étapes. Classez vos photos par sous-dossier ou nom de fichier : morgendaemmerung, sonnenaufgang (ou morgen), tag, sonnenuntergang (ou abend), abenddaemmerung, nacht. Si une étape manque, la plus proche plus large est utilisée, puis les photos sans ce mot.
 
@@ -148,10 +148,7 @@ Avec la source *Météo* et **Météo animée** activée, la veille construit l�
 | **Venteux** | rafales qui montent et retombent, lambeaux de nuages, poussière sur trois profondeurs | ![Venteux : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/windy.webp) |
 | **Nuit claire** | étoiles scintillantes seulement dans les zones sombres, étoiles filantes | ![Nuit claire : animation](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/weather/clear-night.webp) |
 
-Enregistré dans l’émulateur (profil Shelly Wall Display XL) avec les photos HA-Panel. Les appareils Android 8 (X2)
-dessinent moitié moins de particules à 20 i/s. **Essayer › Tester la météo** affiche n’importe quelle météo pendant
-2 minutes pendant la veille, **Tester le moment de la journée** n’importe quel moment. Les photos du dépôt qui montrent
-déjà des gouttes sur une vitre sont ignorées pendant l’animation.
+Enregistré dans l’émulateur (profil Shelly Wall Display XL) avec les photos HA-Panel. Les appareils Android 8 (X2) dessinent moitié moins de particules à 20 i/s. **Économiseur › Aperçu › Voir l’économiseur** (dès l’app 3.3.8b1) fait construire l’économiseur de façon invisible par l’écran avec ses propres réglages et envoyer une image ; contenu, source des photos, météo et moment peuvent être changés pour l’aperçu seulement, rien n’est enregistré. **Photos › Aperçu** montre, par écran et avec ses réglages, les photos parmi lesquelles l’économiseur choisit, chacune avec ses mots-clés colorés selon la raison (météo, moment, saison, région, sujet), ainsi que l’animation de la météo choisie ; les photos Pixabay inadaptées peuvent être écartées directement. L’écran n’a pas besoin d’être actif. **Essayer › Tester le moment de la journée** affiche n’importe quel moment pendant 2 minutes pendant la veille. Les photos du dépôt qui montrent déjà des gouttes sur une vitre sont ignorées pendant l’animation.
 
 </details>
 

@@ -525,6 +525,23 @@ const css = `
   .card-header.head-sw { display: flex; align-items: center; gap: 4px; padding-right: 16px; }
   .seclbl { display: flex; align-items: center; gap: 8px; font-weight: 500; margin: 14px 0 6px; } .seclbl:first-child { margin-top: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sp-frame { position: relative; margin-top: 8px; border-radius: 12px; overflow: hidden; background: #000; min-height: 160px; display: flex; align-items: center; justify-content: center; }
+  .sp-frame img { width: 100%; display: block; } .sp-frame.busy img { opacity: .55; }
+  .sp-frame > .muted { color: #bbb; padding: 40px; }
+  .sp-busy { position: absolute; inset: auto 0 0 0; padding: 8px; text-align: center; color: #fff; background: rgba(0,0,0,.45); font-size: 13px; }
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 8px; }
+  .pv-card { border: 1px solid var(--divider-color); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .pv-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--secondary-background-color); }
+  .pv-tags, .pv-legend, .pv-ctx { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 8px 0; }
+  .pv-legend, .pv-ctx { padding: 4px 0; }
+  .pv-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px 8px; margin-top: auto; font-size: 12px; }
+  .pv-foot a { color: inherit; } .pv-foot button.t { font-size: 12px; padding: 2px 10px; white-space: nowrap; }
+  .pv-tag { font-size: 12px; line-height: 18px; padding: 0 8px; border-radius: 9px; background: var(--secondary-background-color); color: var(--primary-text-color); }
+  .pv-tag.k-weather { background: rgba(33, 150, 243, .22); } .pv-tag.k-phase { background: rgba(156, 39, 176, .22); }
+  .pv-tag.k-season { background: rgba(76, 175, 80, .25); } .pv-tag.k-zone { background: rgba(0, 150, 136, .25); }
+  .pv-tag.k-motif { background: rgba(255, 152, 0, .25); } .pv-tag.k-other { opacity: .75; }
+  .pv-fx { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
+  .pv-fx img { width: 220px; max-width: 45%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #000; }
   .chip { border: 1px solid var(--divider-color); background: none; color: var(--primary-text-color); border-radius: 16px; padding: 6px 12px; cursor: pointer; font: inherit; }
   .chip.on { background: var(--primary-color); border-color: var(--primary-color); color: var(--text-primary-color, #fff); } .chip.on .muted { color: inherit; opacity: .8; }
   .lnk { background: none; border: 0; color: var(--primary-color); cursor: pointer; font: inherit; padding: 2px 4px; }
@@ -3731,6 +3748,9 @@ class HaPanelPanel extends HTMLElement {
 
     // Inhalt; ab 0.64.0 Wartezeit als erste Zeile (vorher Bildschirm › Zeitablauf)
     const main = [this._effect(this._fxSaver(v)), this._eyed(this._row(this._t("Zeit bis Schoner"), { help: this._t("Zeit ohne Berührung bis zum Schoner") }, num("after", 5, 3600, 5, "s")), d, "saver_after"), this._eyed(this._seg(v.content, [["clock", this._t("Uhr und Infos")], ["photos", this._t("Fotos mit Uhr")], ["dashboard", this._t("Dashboard-Seite")]], (x) => save({ content: x })), d, "saver_content")];
+    // ab 3.1.7b1: Schoner-Vorschau als Bild vom Display (App ab 3.3.8b1), auch für andere Inhalte, Quellen, Wetter und Tageszeit
+    if (v.content !== "dashboard") main.push(this._row(this._t("Vorschau"), { help: this._t("Das Display baut den Schoner unsichtbar mit seinen Einstellungen auf und schickt ein Bild. Inhalt, Fotoquelle, Wetter und Tageszeit lassen sich zum Ausprobieren wechseln, ohne etwas zu speichern.") },
+      this._el("button", { class: "t", disabled: !d.online, title: d.online ? "" : this._t("Nicht verfügbar: Display getrennt."), onclick: () => this._saverPreview(d) }, this._t("Schoner ansehen"))));
     const widgets = [];
     if (v.content === "dashboard") {
       const views = (this._viewsOf(d) || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
@@ -3858,6 +3878,10 @@ class HaPanelPanel extends HTMLElement {
         rows.push(this._row(this._t("Bildausschnitt"), { help: this._t("Füllen: Bild füllt die Fläche, Ränder werden abgeschnitten. Ganz zeigen: ganzes Bild, ggf. mit Rand.") },
           this._pick(v.photo_fit || "cover", [["cover", this._t("Füllen")], ["contain", this._t("Ganz zeigen")]], (x) => save({ photo_fit: x }))));
       }
+      // ab 3.1.7b1: Vorschau der Fotos mit Schlagworten und der Wetteranimation (ohne laufenden Schoner)
+      if (src === "weather" || src === "motif") rows.push(this._row(this._t("Vorschau"),
+        { help: this._t("Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv) und die Wetteranimation. Das Display muss dafür nicht laufen.") },
+        this._el("button", { class: "t", onclick: () => this._photoPreview(d) }, this._t("Fotos ansehen"))));
       look.push(this._row(this._t("Hinterlegung"), { help: this._t("Damit Uhr und Texte auf hellen Fotos lesbar bleiben: getönte Kacheln hinter den Inhalten, ein weicher Verlauf (passt sich der Bildhelligkeit an) oder nichts") },
         this._pick(v.backdrop || "tiles", [["tiles", this._t("Kacheln")], ["scrim", this._t("Weicher Verlauf")], ["none", this._t("Keine")]], (x) => save({ backdrop: x }))));
       // ab 2.4.7 (HP-120): Deckkraft fest wählbar (gilt auch für die Scheibe hinter der Analoguhr)
@@ -3869,13 +3893,7 @@ class HaPanelPanel extends HTMLElement {
       if (!grid) tries.push(this._row(this._t("Neues Bild"), null, this._el("button", { class: "t", onclick: () => next(false) }, this._t("Wechseln"))),
         pixabay ? this._row(this._t("Aktuelles Bild passt nicht"), this._t("Zeigt das aktuelle Pixabay-Bild nie wieder"), this._el("button", { class: "t", onclick: () => next(true) }, this._t("Nie wieder zeigen"))) : null);
       const trySel = (label, sel) => { sel.setAttribute("aria-label", label); return this._row(label, null, sel); };
-      // ab 0.63.0b7: Wetter testen – zeigt Foto und Wetteranimation für einen Zustand (2 Minuten, nur bei laufendem Schoner)
-      if (src === "weather") {
-        const W = [["", this._t("Echtes Wetter")], ["sunny", this._t("Sonnig")], ["clear-night", this._t("Klare Nacht")], ["partlycloudy", this._t("Teilweise bewölkt")],
-          ["cloudy", this._t("Bewölkt")], ["fog", this._t("Nebel")], ["windy", this._t("Windig")], ["rainy", this._t("Regen")], ["pouring", this._t("Starkregen")],
-          ["lightning", this._t("Gewitter")], ["lightning-rainy", this._t("Gewitter mit Regen")], ["snowy", this._t("Schnee")], ["snowy-rainy", this._t("Schneeregen")], ["hail", this._t("Hagel")]];
-        tries.push(trySel(this._t("Wetter testen"), this._select(this._wxTest || "", W, (x) => { this._wxTest = x; this._call({ type: "hapanel/config/saver_next", device_id: d.id, weather: x }); })));
-      }
+      // ab 3.1.7b1: „Wetter testen“ am Display entfällt – Wetter wird in der Vorschau (Fotos › Vorschau) geprüft
       // ab 1.1.0b3: Tageszeit testen – Bilder wie zu Morgen, Tag, Abend oder Nacht (2 Minuten, nur bei laufendem Schoner)
       if (src === "weather" || src === "motif" || src === "own") {
         // ab 1.1.0b4: 6 Stufen nach Sonnenstand
@@ -3907,7 +3925,7 @@ class HaPanelPanel extends HTMLElement {
       // ab 3.0.0rc2: „Ausprobieren“ als eigene Kachel
       const tb = tries.filter(Boolean);
       if (tb.length) groups.push({ id: "try", icon: "mdi:play-circle-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Ausprobieren"),
-        sum: this._t("Bild, Wetter, Tageszeit"), rows: [this._el("div", { class: "muted" }, this._t("Wirkt nur, solange der Schoner läuft.")), ...tb] });
+        sum: this._t("Bild, Tageszeit"), rows: [this._el("div", { class: "muted" }, this._t("Wirkt nur, solange der Schoner läuft.")), ...tb] });
       photos = this._sec(this._box(this._t("Fotos"), null, rows, ["saver-photos", groups]), ["saver.photo_source", "saver.photos", "saver.photo_entities", "saver.entity_layout",
         "saver.entity_refresh", "saver.photo_fit", "saver.weather_source", "saver.photo_motifs", "saver.photo_season", "saver.motif_topics"], this._t("Fotos"));
     }
@@ -4075,6 +4093,148 @@ class HaPanelPanel extends HTMLElement {
   }
 
   /** ab 0.61.0b5: Pixabay-Schlüssel (für alle Displays), Prüfung beim Speichern. */
+  // ab 3.1.7b1: Schoner-Vorschau – Bild vom Display mit dessen Werten, Varianten nur für die Vorschau
+  _saverPreview(d) {
+    this._sp = { dev: d.id, content: "", music: "", photo_source: "", weather_source: "", weather: "", phase: "", img: null, note: null, err: null, loading: false, seq: 0 };
+    this._openModal({ title: this._t("Vorschau des Schoners"), wide: true, body: () => this._spBody() });
+    this._spLoad();
+  }
+
+  async _spLoad() {
+    const sp = this._sp;
+    if (!sp) return;
+    const seq = ++sp.seq;
+    sp.loading = true; sp.err = null; this._render();
+    const msg = { type: "hapanel/config/saver_preview", device_id: sp.dev };
+    for (const k of ["content", "photo_source", "weather_source", "weather", "phase"]) if (sp[k]) msg[k] = sp[k];
+    if (sp.music) msg.music_view = sp.music === "on";
+    try { const r = await this._hass.callWS(msg); if (seq !== sp.seq) return; sp.img = r.image; sp.note = r.note; }
+    catch (e) { if (seq !== sp.seq) return; sp.err = e.message || String(e); sp.img = null; }
+    if (this._sp === sp) { sp.loading = false; this._render(); }
+  }
+
+  _spBody() {
+    const sp = this._sp;
+    if (!sp) return [];
+    const d = this._data?.displays.find((x) => x.id === sp.dev);
+    const v = d?.saver || {};
+    const set = (k, x) => { sp[k] = x; this._spLoad(); };
+    const asSet = (cur) => [["", this._t("Wie eingestellt ({0})", cur)]];
+    const CN = { clock: this._t("Uhr und Infos"), photos: this._t("Fotos mit Uhr") };
+    const SN = { weather: this._t("Wetter"), motif: this._t("Motiv"), own: this._t("Eigene"), entities: this._t("Bildentitäten") };
+    const content = sp.content || v.content || "clock";
+    const src = sp.photo_source || v.photo_source || "weather";
+    const rows = [this._el("div", { class: "muted" }, this._t("Bild vom Display, mit dessen Einstellungen. Die Auswahl hier gilt nur für die Vorschau und wird nicht gespeichert."))];
+    rows.push(this._row(this._t("Inhalt"), null, this._select(sp.content, [...asSet(CN[v.content] || v.content), ["clock", CN.clock], ["photos", CN.photos]], (x) => set("content", x))));
+    // „Musik läuft“ deckt alles ab, solange etwas spielt – für die Vorschau abschaltbar
+    if (v.music_view) rows.push(this._row(this._t("Musik läuft"), null, this._select(sp.music, [["", this._t("Wie eingestellt ({0})", this._t("an"))], ["off", this._t("Ausblenden")]], (x) => set("music", x))));
+    if (content === "photos") {
+      rows.push(this._row(this._t("Fotoquelle"), null, this._select(sp.photo_source, [...asSet(SN[v.photo_source || "weather"]), ...Object.entries(SN)], (x) => set("photo_source", x))));
+      if (src === "weather") rows.push(this._row(this._t("Wetterfotos"), null, this._select(sp.weather_source, [...asSet(v.weather_source === "pixabay" ? "Pixabay" : "HA-Panel"), ["repo", "HA-Panel"], ["pixabay", "Pixabay"]], (x) => set("weather_source", x))));
+    }
+    const W = [["", this._t("Echtes Wetter")], ["sunny", this._t("Sonnig")], ["clear-night", this._t("Klare Nacht")], ["partlycloudy", this._t("Teilweise bewölkt")],
+      ["cloudy", this._t("Bewölkt")], ["fog", this._t("Nebel")], ["windy", this._t("Windig")], ["rainy", this._t("Regen")], ["pouring", this._t("Starkregen")],
+      ["lightning", this._t("Gewitter")], ["lightning-rainy", this._t("Gewitter mit Regen")], ["snowy", this._t("Schnee")], ["snowy-rainy", this._t("Schneeregen")], ["hail", this._t("Hagel")]];
+    const P = [["", this._t("Echte Tageszeit")], ["twilight_am", this._t("Morgendämmerung")], ["sunrise", this._t("Sonnenaufgang")], ["day", this._t("Tag")],
+      ["sunset", this._t("Sonnenuntergang")], ["twilight_pm", this._t("Abenddämmerung")], ["night", this._t("Nacht")]];
+    if (content === "photos" && src === "weather") rows.push(this._row(this._t("Wetter"), null, this._select(sp.weather, W, (x) => set("weather", x))));
+    if (content === "photos" && src !== "entities") rows.push(this._row(this._t("Tageszeit der Fotos"), null, this._select(sp.phase, P, (x) => set("phase", x))));
+    rows.push(this._row(this._t("Neu zeichnen"), null, this._el("button", { class: "t", disabled: sp.loading, onclick: () => this._spLoad() }, this._t("Aktualisieren"))));
+    if (sp.note === "running") rows.push(this._el("div", { class: "muted" }, this._t("Der Schoner läuft gerade am Display – das Bild zeigt ihn so, wie er ist; die Auswahl wirkt erst, wenn er nicht läuft.")));
+    if (sp.note === "timeout") rows.push(this._el("div", { class: "muted" }, this._t("Das Foto war nach 15 Sekunden noch nicht geladen – das Bild zeigt den Stand bis dahin.")));
+    if (sp.err) rows.push(this._el("div", { class: "err" }, /timeout|No answer/i.test(sp.err) ? this._t("Keine Antwort vom Display. Die Vorschau braucht App 3.3.8b1 oder neuer.") : this._t("Fehler: {0}", sp.err)));
+    const frame = this._el("div", { class: `sp-frame${sp.loading ? " busy" : ""}` },
+      sp.img ? this._el("img", { src: sp.img, alt: this._t("Vorschau des Schoners") }) : this._el("div", { class: "muted" }, sp.loading ? this._t("Display zeichnet …") : "–"),
+      sp.loading && sp.img ? this._el("div", { class: "sp-busy" }, this._t("Display zeichnet …")) : null);
+    rows.push(frame);
+    return rows;
+  }
+
+  // ab 3.1.7b1: Vorschau der Schonerfotos (Quelle wie am Display) mit Schlagworten und Wetteranimation
+  _photoPreview(d) {
+    const v = d.saver || {};
+    const src = v.photo_source === "motif" ? "motif" : v.weather_source === "pixabay" ? "pixabay" : "repo";
+    const real = v.weather ? this._hass.states[v.weather]?.state : null;
+    const sun = this._hass.states["sun.sun"]?.state;
+    // Startwert: echtes Wetter und Tageszeit am Display
+    this._pv = { dev: d.id, src, cond: real && real !== "unavailable" && real !== "unknown" ? real : src === "repo" ? "" : "sunny",
+      phase: sun === "below_horizon" ? "night" : "day", res: null, err: null, loading: false };
+    this._openModal({ title: this._t("Vorschau der Fotos"), wide: true, body: () => this._pvBody() });
+    this._pvLoad();
+  }
+
+  async _pvLoad() {
+    const pv = this._pv;
+    if (!pv) return;
+    const key = `${pv.src}|${pv.cond}|${pv.phase}`;
+    if (pv.loaded === key) return;
+    pv.loading = true; pv.err = null; pv.loaded = key; this._render();
+    try {
+      pv.res = await this._hass.callWS({ type: "hapanel/config/photo_preview", device_id: pv.dev, source: pv.src,
+        condition: pv.cond || "sunny", phase: pv.phase });
+    } catch (e) { pv.err = e.message || String(e); pv.res = null; }
+    if (this._pv === pv) { pv.loading = false; this._render(); }
+  }
+
+  _pvBody() {
+    const pv = this._pv;
+    if (!pv) return [];
+    const d = this._data?.displays.find((x) => x.id === pv.dev);
+    const v = d?.saver || {};
+    const W = [["sunny", this._t("Sonnig")], ["clear-night", this._t("Klare Nacht")], ["partlycloudy", this._t("Teilweise bewölkt")],
+      ["cloudy", this._t("Bewölkt")], ["fog", this._t("Nebel")], ["windy", this._t("Windig")], ["rainy", this._t("Regen")], ["pouring", this._t("Starkregen")],
+      ["lightning", this._t("Gewitter")], ["lightning-rainy", this._t("Gewitter mit Regen")], ["snowy", this._t("Schnee")], ["snowy-rainy", this._t("Schneeregen")], ["hail", this._t("Hagel")]];
+    const P = [["twilight_am", this._t("Morgendämmerung")], ["sunrise", this._t("Sonnenaufgang")], ["day", this._t("Tag")],
+      ["sunset", this._t("Sonnenuntergang")], ["twilight_pm", this._t("Abenddämmerung")], ["night", this._t("Nacht")]];
+    const WN = Object.fromEntries(W), PN = { ...Object.fromEntries(P), dawn: this._t("Morgen"), dusk: this._t("Abend") };
+    const set = (k, x) => { pv[k] = x; this._pvLoad(); };
+    const filters = [];
+    if (pv.src !== "motif") filters.push(this._row(this._t("Wetter"), null, this._select(pv.cond, [...(pv.src === "repo" ? [["", this._t("Alle")]] : []), ...W], (x) => set("cond", x))));
+    if (pv.src !== "repo" && (pv.src === "pixabay" || v.change_phase)) filters.push(this._row(this._t("Tageszeit der Fotos"), null, this._select(pv.phase, P, (x) => set("phase", x))));
+    const KIND = { weather: this._t("Wetter"), phase: this._t("Tageszeit der Fotos"), season: this._t("Jahreszeit"), zone: this._t("Region"), motif: this._t("Motiv") };
+    const SEASON = { spring: this._t("Frühling"), summer: this._t("Sommer"), autumn: this._t("Herbst"), winter: this._t("Winter") };
+    const ZONE = { tropical: this._t("Tropen"), subtropical: this._t("Subtropen"), temperate: this._t("Gemäßigte Zone"), polar: this._t("Polargebiet") };
+    const SRCN = { repo: this._t("HA-Panel-Fotos"), pixabay: "Pixabay", motif: this._t("Motiv") + " (Pixabay)" };
+    const out = [this._el("div", { class: "muted" }, this._t("Quelle: {0}. Dieselbe Auswahl wie am Display; Schlagworte farbig nach dem Grund, warum das Foto passt.", SRCN[pv.src])), ...filters];
+    const res = pv.res;
+    if (pv.src !== "repo" && res?.local && (res.season || res.zone)) out.push(this._el("div", { class: "pv-ctx" },
+      this._el("span", { class: "pv-tag k-season" }, `${this._t("Jahreszeit")}: ${res.season ? SEASON[res.season] : "–"}`),
+      this._el("span", { class: "pv-tag k-zone" }, `${this._t("Region")}: ${ZONE[res.zone] || res.zone}`)));
+    // Wetteranimation: Aufnahme vom Display (Wiki-Bilder), so wie sie hinter der Glasscheibe läuft
+    const FX = { sunny: "sunny", "clear-night": "clear-night", partlycloudy: "partlycloudy", cloudy: "cloudy", fog: "fog", windy: "windy", rainy: "rainy",
+      pouring: "pouring", lightning: "lightning-rainy", "lightning-rainy": "lightning-rainy", snowy: "snowy", "snowy-rainy": "snowy", hail: "hail" };
+    if (pv.src !== "motif" && FX[pv.cond]) out.push(this._el("div", { class: "pv-fx" },
+      this._el("img", { src: `${WIKI_RAW}images/weather/${FX[pv.cond]}.webp`, alt: WN[pv.cond], loading: "lazy" }),
+      this._el("div", {}, this._el("b", {}, this._t("Bewegtes Wetter: {0}", WN[pv.cond])),
+        this._el("div", { class: "muted" }, v.weather_fx === false ? this._t("Am Display ausgeschaltet (Wetter-Darstellung › Bewegtes Wetter).")
+          : this._t("Läuft am Display hinter der Glasscheibe über dem Foto. Aufnahme vom Display.")))));
+    if (pv.loading) out.push(this._el("div", { class: "muted" }, this._t("Lädt …")));
+    else if (pv.err) out.push(this._el("div", { class: "err" }, this._t("Fehler: {0}", pv.err)));
+    if (!res || pv.loading) return out;
+    let photos = res.photos || [];
+    if (pv.src === "repo" && pv.cond) photos = photos.filter((p) => p.conditions.includes(pv.cond) || (!p.conditions.length));
+    out.push(this._el("div", { class: "muted" }, this._t("{0} Fotos", String(photos.length))));
+    if (!photos.length) out.push(this._el("div", { class: "muted" }, this._t("Keine passenden Fotos. Am Display kommt dann die nächstgröbere Auswahl.")));
+    const tag = (text, kind) => this._el("span", { class: `pv-tag k-${kind}`, title: KIND[kind] || "" }, text);
+    const cards = photos.map((p) => {
+      let tags;
+      if (pv.src === "repo") tags = [...(p.conditions.length ? p.conditions.filter((c) => WN[c]).map((c) => tag(WN[c], "weather")) : [tag(this._t("Jedes Wetter"), "weather")]),
+        ...p.phases.map((x) => tag(PN[x] || x, "phase")), ...(p.glass ? [tag(v.weather_fx === false ? this._t("Tropfen auf Glas") : this._t("Nur ohne bewegtes Wetter"), "other")] : [])];
+      else tags = (p.tags || []).slice(0, 10).map(([t, k]) => tag(t, k));
+      const foot = pv.src === "repo" ? this._el("span", { class: "muted" }, p.name)
+        : this._el("span", { class: "muted" }, this._el("a", { href: p.link, target: "_blank", rel: "noopener noreferrer" }, `© ${p.by}`));
+      const ban = pv.src === "repo" ? null : this._el("button", { class: "t", title: this._t("Zeigt das Foto nie wieder"), onclick: async () => {
+        await this._hass.callWS({ type: "hapanel/config/photo_ban", url: p.url });
+        pv.res.photos = pv.res.photos.filter((x) => x.url !== p.url); this._render(); } }, this._t("Nie wieder"));
+      return this._el("div", { class: "pv-card" }, this._el("img", { src: p.thumb || p.url, loading: "lazy", alt: "" }),
+        this._el("div", { class: "pv-tags" }, ...tags), this._el("div", { class: "pv-foot" }, foot, ban));
+    });
+    out.push(this._el("div", { class: "pv-legend" }, ...Object.entries(KIND).filter(([k]) => pv.src !== "repo" || k === "weather" || k === "phase")
+      .map(([k, l]) => tag(l, k))));
+    out.push(this._el("div", { class: "pv-grid" }, ...cards));
+    return out;
+  }
+
   _pixabayRow() {
     if (this._pixabay === undefined) {
       this._pixabay = null;
