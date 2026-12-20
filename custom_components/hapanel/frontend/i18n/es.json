@@ -1283,5 +1283,7 @@
   "Ausblenden": "Ocultar",
   "Nur bei Apps": "Solo con apps",
   "Apps": "Apps",
-  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "«Reproduciendo» solo aparece si en el reproductor se ejecuta una de estas apps (p. ej. Apple TV: Música, Spotify). Desactivado = con cualquier reproducción."
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "«Reproduciendo» solo aparece si en el reproductor se ejecuta una de estas apps (p. ej. Apple TV: Música, Spotify). Desactivado = con cualquier reproducción.",
+  "Cover-Verlauf": "Degradado de la portada",
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Degradado de color de la portada sobre la foto. 0 % = desactivado."
 }

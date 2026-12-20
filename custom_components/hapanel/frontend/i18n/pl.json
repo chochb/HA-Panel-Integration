@@ -1283,5 +1283,7 @@
   "Ausblenden": "Ukryj",
   "Nur bei Apps": "Tylko dla aplikacji",
   "Apps": "Aplikacje",
-  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "„Teraz odtwarzane” pojawia się tylko, gdy na odtwarzaczu działa jedna z tych aplikacji (np. Apple TV: Muzyka, Spotify). Wył. = przy każdym odtwarzaniu."
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "„Teraz odtwarzane” pojawia się tylko, gdy na odtwarzaczu działa jedna z tych aplikacji (np. Apple TV: Muzyka, Spotify). Wył. = przy każdym odtwarzaniu.",
+  "Cover-Verlauf": "Gradient okładki",
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Gradient kolorów z okładki nałożony na zdjęcie. 0 % = wyłączone."
 }

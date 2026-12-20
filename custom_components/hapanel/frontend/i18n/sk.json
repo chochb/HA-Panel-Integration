@@ -1283,5 +1283,7 @@
   "Ausblenden": "Skryť",
   "Nur bei Apps": "Len pri aplikáciách",
   "Apps": "Aplikácie",
-  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "„Práve hrá“ sa zobrazí len vtedy, keď na prehrávači beží jedna z týchto aplikácií (napr. Apple TV: Hudba, Spotify). Vyp. = pri každom prehrávaní."
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "„Práve hrá“ sa zobrazí len vtedy, keď na prehrávači beží jedna z týchto aplikácií (napr. Apple TV: Hudba, Spotify). Vyp. = pri každom prehrávaní.",
+  "Cover-Verlauf": "Prechod z obalu",
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Farebný prechod z obalu cez fotku. 0 % = vypnuté."
 }

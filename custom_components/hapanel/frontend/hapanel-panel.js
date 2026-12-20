@@ -3441,7 +3441,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.weather": t("Wetter"), "saver.station_temperature": c("Wetterstation", "Temperatur"), "saver.station_humidity": c("Wetterstation", "Luftfeuchte"),
       "saver.station_rain": c("Wetterstation", "Regen"), "saver.entities": t("Info-Entitäten"), "saver.entity_content": c("Info-Entitäten", "Inhalt"),
       "saver.entity_multiline": t("Mehrzeilig"), "saver.entity_names": t("Namen der Info-Entitäten"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
-      "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Musik läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Musik läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
+      "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Musik läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Musik läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_photo_tint": t("Cover-Verlauf"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
       "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
       "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"), "saver.photo_season": t("Jahreszeit und Region"),
@@ -3772,7 +3772,7 @@ class HaPanelPanel extends HTMLElement {
         entities: ["mdi:information-outline", "var(--green-color, #4caf50)", this._t("Info-Entitäten")], media: ["mdi:music-note-outline", "var(--purple-color, #9c27b0)", this._t("Wiedergabe")] };
       const WIDS = { clock: ["saver.clock", "saver.seconds", "saver.date", "saver.time_format", "saver.face_style", "saver.ticks", "saver.border", "saver.seconds_motion",
         "saver.clock_backdrop", "saver.clock_date", "saver.clock_font", "saver.clock_color"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
-        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_clock_pos", "saver.music_weather_pos"] };
+        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_photo_tint", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_clock_pos", "saver.music_weather_pos"] };
       // ab 3.1.5b5: „Tippen auf Wetter/Musik“ steht in der Einstellung des Inhalts (gilt nur im Schoner)
       const saveB = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
       const tap = { weather: this._tapTile("weather", d, d.badges || {}, saveB), media: this._tapTile("music", d, d.badges || {}, saveB) };
@@ -4097,6 +4097,9 @@ class HaPanelPanel extends HTMLElement {
           this._toggle(!!v.music_no_cover_photo, (on) => save({ music_no_cover_photo: on })))));
         if (bg === "photo" || v.music_no_cover_photo) music.push(this._sub(this._row(this._t("Glas abdunkeln"), { help: this._t("Höher = Schrift besser lesbar, Foto dunkler") },
           this._num(v.music_glass ?? 40, { min: 0, max: 90, step: 10, unit: "%" }, (x) => save({ music_glass: x })))));
+        // ab 3.1.7b3: Cover-Farbverlauf zusätzlich über dem Foto
+        if (bg === "photo") music.push(this._sub(this._row(this._t("Cover-Verlauf"), { help: this._t("Farbverlauf aus dem Cover über dem Foto. 0 % = aus.") },
+          this._num(v.music_photo_tint ?? 0, { min: 0, max: 100, step: 10, unit: "%" }, (x) => save({ music_photo_tint: x })))));
         // ab 3.1.6b5: Uhr und Wetter je an eigener Position (gleiche Position = untereinander)
         const pos = [["top_start", this._t("Oben links")], ["top_center", this._t("Oben Mitte")], ["top_end", this._t("Oben rechts")],
           ["bottom_start", this._t("Unten links")], ["bottom_center", this._t("Unten Mitte")], ["bottom_end", this._t("Unten rechts")]];

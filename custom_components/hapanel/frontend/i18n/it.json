@@ -1283,5 +1283,7 @@
   "Ausblenden": "Nascondi",
   "Nur bei Apps": "Solo con app",
   "Apps": "App",
-  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "«In riproduzione» appare solo se sul lettore è in esecuzione una di queste app (ad es. Apple TV: Musica, Spotify). Spento = con qualsiasi riproduzione."
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "«In riproduzione» appare solo se sul lettore è in esecuzione una di queste app (ad es. Apple TV: Musica, Spotify). Spento = con qualsiasi riproduzione.",
+  "Cover-Verlauf": "Sfumatura della copertina",
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Sfumatura di colore della copertina sopra la foto. 0 % = disattivata."
 }

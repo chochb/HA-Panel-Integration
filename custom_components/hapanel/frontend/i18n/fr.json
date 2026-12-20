@@ -1283,5 +1283,7 @@
   "Ausblenden": "Masquer",
   "Nur bei Apps": "Seulement pour des applis",
   "Apps": "Applis",
-  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "« Lecture en cours » n'apparaît que si l'une de ces applis tourne sur le lecteur (p. ex. Apple TV : Musique, Spotify). Désactivé = pour toute lecture."
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "« Lecture en cours » n'apparaît que si l'une de ces applis tourne sur le lecteur (p. ex. Apple TV : Musique, Spotify). Désactivé = pour toute lecture.",
+  "Cover-Verlauf": "Dégradé de la pochette",
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Dégradé de couleur de la pochette posé sur la photo. 0 % = désactivé."
 }

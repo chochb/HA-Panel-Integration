@@ -3,6 +3,19 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.7b4
+
+Beta. Needs app 3.3.8b4 for the new behaviour.
+
+- **Now playing – cover gradient over the photo**: with the *Screensaver photo* background, *Cover gradient* (0–100 %, 0 = off) also lays the colour gradient from the cover over the photo (Media › Appearance).
+- **Wiki**: Screensaver page describes the gradient, tapping cover/title to open the player and the smooth cover change (app 3.3.8b4).
+
+## 3.1.7b3
+
+Beta. Needs app 3.3.8b3.
+
+- **Screensaver preview while the screensaver runs**: the preview text explains that the display builds the preview invisibly next to a running screensaver, so the choices apply then too (app 3.3.8b3). Wiki updated in 7 languages.
+
 ## 3.1.7b2
 
 Needs app 3.3.8b2 for the new option (older apps ignore it).
@@ -10,6 +23,14 @@ Needs app 3.3.8b2 for the new option (older apps ignore it).
 ### Function improvements
 
 - **“Now playing” only for certain apps** (Media › Appearance, *Only for apps*): the view appears only while one of the chosen apps runs on the player – e.g. Apple Music or Spotify on an Apple TV, not YouTube. The choice lists the apps and sources the players report (`app_name`, `source`, `source_list`); off = any playback, as before.
+
+## 3.1.7b1
+
+Beta. The screensaver preview needs app 3.3.8b1.
+
+- **Screensaver › Preview › View screensaver**: the display builds the screensaver invisibly with its own settings and sends an image; content, photo source, weather and time of day can be switched just for the preview, nothing is saved.
+- **Photos › Preview**: per display and with its settings, the photos the screensaver picks from, each with its tags coloured by reason (weather, time of day, season, region, subject), plus the weather animation for the chosen weather.
+- **Removed**: *Test weather* / *Test time of day* buttons on the display – testing now happens in the preview.
 
 ## 3.1.6
 

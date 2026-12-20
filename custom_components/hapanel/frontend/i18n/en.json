@@ -1283,5 +1283,7 @@
   "Ausblenden": "Hide",
   "Nur bei Apps": "Only for apps",
   "Apps": "Apps",
-  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "“Now playing” only appears while one of these apps runs on the player (e.g. Apple TV: Music, Spotify). Off = for any playback."
+  "„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "“Now playing” only appears while one of these apps runs on the player (e.g. Apple TV: Music, Spotify). Off = for any playback.",
+  "Cover-Verlauf": "Cover gradient",
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Colour gradient from the cover laid over the photo. 0 % = off."
 }

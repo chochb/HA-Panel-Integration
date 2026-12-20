@@ -165,6 +165,10 @@ def test_music_background():
     assert saver.normalize({"music_bg": "x"})["music_bg"] == "cover"
     assert saver.normalize({"music_glass": 150})["music_glass"] == 90
     assert saver.normalize({"music_glass": "x"})["music_glass"] == 40
+    assert saver.normalize({})["music_photo_tint"] == 0
+    assert saver.normalize({"music_photo_tint": 250})["music_photo_tint"] == 100
+    assert saver.normalize({"music_photo_tint": "x"})["music_photo_tint"] == 0
+    assert "saver.music_photo_tint" in cards.universe()
     assert "saver.music_bg" in cards.universe() and "saver.music_glass" in cards.universe()
     # ab 3.1.6b5: Position Uhr/Wetter
     assert saver.normalize({})["music_clock_pos"] == "top_center"

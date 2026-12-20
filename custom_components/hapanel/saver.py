@@ -56,6 +56,7 @@ DEFAULTS: dict[str, Any] = {
     "music_apps": [],
     # ab 3.1.6b1: Hintergrund von „Musik läuft“: cover (Farbverlauf aus dem Cover) | photo (Foto/Wetteranimation des Schoners)
     "music_bg": "cover",
+    "music_photo_tint": 0,   # ab 3.1.7b3: Cover-Farbverlauf über dem Foto in % (0–100, 0 = aus), nur bei music_bg photo
     "music_glass": 40,       # ab 3.1.6b1: Abdunkelung der Glasscheibe über dem Foto in % (0–90), nur bei music_bg photo
     # ab 3.1.6b5: Position von Uhr und Wetter in „Musik läuft“ (oben/unten × links/mitte/rechts; gleich = untereinander)
     "music_no_cover_photo": False,  # ab 3.1.6b5: ohne Cover Schoner-Foto hinter Glas statt dunklem Grund (bei music_bg cover)
@@ -256,6 +257,10 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
         out["music_glass"] = max(0, min(90, int(cfg.get("music_glass", 40))))
     except (TypeError, ValueError):
         out["music_glass"] = 40
+    try:
+        out["music_photo_tint"] = max(0, min(100, int(cfg.get("music_photo_tint", 0))))
+    except (TypeError, ValueError):
+        out["music_photo_tint"] = 0
     out["music_no_cover_photo"] = bool(cfg.get("music_no_cover_photo"))
     for k in ("music_clock_pos", "music_weather_pos"):
         out[k] = cfg.get(k) if cfg.get(k) in MUSIC_POSITIONS else "top_center"
