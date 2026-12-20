@@ -72,7 +72,7 @@ comparire nel salvaschermo ([Notifiche](Notifications.md)).
 **In riproduzione** (Multimedia › Aspetto): mentre un lettore scelto suona, il salvaschermo mostra una copertina grande
 con la copertina come sfondo sfocato, titolo, artista, avanzamento e pulsanti precedente/play/successivo; orologio e meteo
 restano piccoli in alto. Su richiesta si attiva da solo all’avvio della riproduzione (display acceso e non toccato da
-10 s); spento di fabbrica.
+10 s); spento di fabbrica. Con più lettori, *Attivato da* sceglie quali la mostrano (gli altri restano piccoli). Contenuto (titolo, artista, album, app) e *Mostra copertina* valgono anche qui. *Data* spenta nasconde ogni data, anche nell’orologio.
 
 **Stili di orologio** (Orologio › Contenuto › Tipo): digitale, analogico, orologio a palette, orologio da parete, orologio a parole (griglia tedesca o inglese, minuti come punti negli angoli), orologio M3, Clock-Weather (simbolo e stato del meteo accanto all’ora, richiede un’entità meteo), grande in grassetto con sfumatura dalla foto, minimale impilato. In Aspetto: carattere e colore (automatico o fisso).
 

@@ -1226,5 +1226,9 @@
   "Groß fett mit Farbverlauf": "Big bold with gradient",
   "Minimal gestapelt": "Minimal stacked",
   "Jahreszeit und Region": "Season and region",
-  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Photos that match the current season and the climate zone of your Home Assistant location: no snow in summer, no palm trees in Central Europe. Seasons are mirrored in the southern hemisphere; in the tropics only the region counts."
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Photos that match the current season and the climate zone of your Home Assistant location: no snow in summer, no palm trees in Central Europe. Seasons are mirrored in the southern hemisphere; in the tropics only the region counts.",
+  "Aus: kein Datum, auch nicht in der Uhr.": "Off: no date at all, not even in the clock.",
+  "Auslösen durch": "Triggered by",
+  "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Only these media players show “Now playing” and turn the screensaver on automatically. The others still appear small in the screensaver.",
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Also applies to “Now playing”, as does the selection under Content."
 }

@@ -1226,5 +1226,9 @@
   "Groß fett mit Farbverlauf": "Veľké tučné s prechodom",
   "Minimal gestapelt": "Minimálne pod sebou",
   "Jahreszeit und Region": "Ročné obdobie a región",
-  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Fotky podľa aktuálneho ročného obdobia a klimatického pásma polohy Home Assistantu: žiadny sneh v lete, žiadne palmy v strednej Európe. Na južnej pologuli sú ročné obdobia opačne; v trópoch rozhoduje len región."
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Fotky podľa aktuálneho ročného obdobia a klimatického pásma polohy Home Assistantu: žiadny sneh v lete, žiadne palmy v strednej Európe. Na južnej pologuli sú ročné obdobia opačne; v trópoch rozhoduje len región.",
+  "Aus: kein Datum, auch nicht in der Uhr.": "Vyp.: žiadny dátum, ani v hodinách.",
+  "Auslösen durch": "Spúšťa",
+  "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Len tieto prehrávače zobrazia „Práve hrá“ a automaticky zapnú šetrič. Ostatné sa naďalej zobrazujú malé.",
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Platí aj pre „Práve hrá“, rovnako ako výber v Obsahu."
 }

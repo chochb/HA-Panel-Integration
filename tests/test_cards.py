@@ -151,6 +151,11 @@ def test_saver_music_view_needs_media() -> None:
     assert (n["music_view"], n["music_auto"]) == (True, True)
     assert saver.normalize({"media": ["media_player.wz"], "music_auto": True})["music_auto"] is False
     assert "saver.music_auto" in cards.universe()
+    # ab 3.1.5rc6: Auslöser für „Musik läuft“ nur aus den Wiedergabe-Entitäten, Reihenfolge wie media
+    n = saver.normalize({"media": ["media_player.a", "media_player.b"], "music_view": True, "music_entities": ["media_player.b", "media_player.x"]})
+    assert n["music_entities"] == ["media_player.b"]
+    assert saver.normalize({"media": ["media_player.a"], "music_entities": "x"})["music_entities"] == []
+    assert "saver.music_entities" in cards.universe()
 
 
 def test_saver_clock_styles() -> None:

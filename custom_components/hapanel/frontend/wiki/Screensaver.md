@@ -71,7 +71,7 @@ screensaver ([Notifications](Notifications.md)).
 
 **Now playing** (Media › Appearance): while a chosen media player plays, the screensaver shows a large cover with the
 cover as blurred background, title, artist, progress and previous/play/next buttons; clock and weather stay small at the
-top. Optionally it turns on by itself when playback starts (display on and untouched for 10 s); off by default.
+top. Optionally it turns on by itself when playback starts (display on and untouched for 10 s); off by default. With several players, *Triggered by* picks which of them show it (the others stay small in the screensaver). Content (title, artist, album, app) and *Show cover* apply here too. *Date* off hides every date, also inside the clock.
 
 **Clock styles** (Clock › Content › Style): digital, analog, flip clock, wall clock, word clock (German or English grid, minutes as dots in the corners), M3 clock, Clock-Weather (weather symbol and condition next to the time, needs a weather entity), big bold with a colour gradient taken from the photo, minimal stacked. Under Appearance: font (system, light, serif, monospace, condensed, rounded) and colour (automatic or fixed).
 

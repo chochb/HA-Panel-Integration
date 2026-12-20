@@ -1226,5 +1226,9 @@
   "Groß fett mit Farbverlauf": "Grande en negrita con degradado",
   "Minimal gestapelt": "Mínimo apilado",
   "Jahreszeit und Region": "Estación y región",
-  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Fotos acordes con la estación actual y la zona climática de la ubicación de Home Assistant: sin nieve en verano ni palmeras en Europa central. En el hemisferio sur las estaciones se invierten; en los trópicos solo cuenta la región."
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Fotos acordes con la estación actual y la zona climática de la ubicación de Home Assistant: sin nieve en verano ni palmeras en Europa central. En el hemisferio sur las estaciones se invierten; en los trópicos solo cuenta la región.",
+  "Aus: kein Datum, auch nicht in der Uhr.": "Desactivado: sin fecha, ni siquiera en el reloj.",
+  "Auslösen durch": "Activado por",
+  "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Solo estos reproductores muestran «Reproduciendo» y encienden el salvapantallas automáticamente. Los demás siguen apareciendo en pequeño.",
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "También se aplica a «Reproduciendo», igual que la selección en Contenido."
 }

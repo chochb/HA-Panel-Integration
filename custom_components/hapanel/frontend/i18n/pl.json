@@ -1226,5 +1226,9 @@
   "Groß fett mit Farbverlauf": "Duży pogrubiony z gradientem",
   "Minimal gestapelt": "Minimalny w stosie",
   "Jahreszeit und Region": "Pora roku i region",
-  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Zdjęcia pasujące do bieżącej pory roku i strefy klimatycznej lokalizacji Home Assistant: bez śniegu latem i bez palm w Europie Środkowej. Na półkuli południowej pory roku są odwrócone; w tropikach liczy się tylko region."
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Zdjęcia pasujące do bieżącej pory roku i strefy klimatycznej lokalizacji Home Assistant: bez śniegu latem i bez palm w Europie Środkowej. Na półkuli południowej pory roku są odwrócone; w tropikach liczy się tylko region.",
+  "Aus: kein Datum, auch nicht in der Uhr.": "Wył.: brak daty, także w zegarze.",
+  "Auslösen durch": "Uruchamiane przez",
+  "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Tylko te odtwarzacze pokazują „Teraz odtwarzane” i automatycznie włączają wygaszacz. Pozostałe nadal widać w małym rozmiarze.",
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Dotyczy też „Teraz odtwarzane”, podobnie jak wybór w Zawartości."
 }

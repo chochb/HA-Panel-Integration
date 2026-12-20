@@ -1226,5 +1226,9 @@
   "Groß fett mit Farbverlauf": "Groot vet met kleurverloop",
   "Minimal gestapelt": "Minimaal gestapeld",
   "Jahreszeit und Region": "Seizoen en regio",
-  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Foto’s die passen bij het huidige seizoen en de klimaatzone van de Home Assistant-locatie: geen sneeuw in de zomer, geen palmbomen in Midden-Europa. Op het zuidelijk halfrond zijn de seizoenen gespiegeld; in de tropen telt alleen de regio."
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Foto’s die passen bij het huidige seizoen en de klimaatzone van de Home Assistant-locatie: geen sneeuw in de zomer, geen palmbomen in Midden-Europa. Op het zuidelijk halfrond zijn de seizoenen gespiegeld; in de tropen telt alleen de regio.",
+  "Aus: kein Datum, auch nicht in der Uhr.": "Uit: geen datum, ook niet in de klok.",
+  "Auslösen durch": "Geactiveerd door",
+  "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Alleen deze mediaspelers tonen „Nu speelt” en zetten de schermbeveiliging automatisch aan. De andere blijven klein zichtbaar.",
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Geldt ook voor „Nu speelt”, net als de keuze onder Inhoud."
 }

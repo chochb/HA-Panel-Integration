@@ -72,7 +72,7 @@ insignias pueden aparecer en el salvapantallas ([Notificaciones](Notifications.m
 **Reproduciendo** (Multimedia › Apariencia): mientras suena un reproductor elegido, el salvapantallas muestra una
 carátula grande con la carátula como fondo difuminado, título, artista, progreso y botones anterior/reproducir/siguiente;
 reloj y tiempo quedan pequeños arriba. Opcionalmente se activa solo al empezar la reproducción (pantalla encendida y sin
-tocar 10 s); desactivado de fábrica.
+tocar 10 s); desactivado de fábrica. Con varios reproductores, *Activado por* elige cuáles lo muestran (los demás siguen en pequeño). El contenido (título, artista, álbum, app) y *Mostrar carátula* también se aplican aquí. *Fecha* desactivada oculta cualquier fecha, también en el reloj.
 
 **Estilos de reloj** (Reloj › Contenido › Tipo): digital, analógico, reloj de paletas, reloj de pared, reloj de palabras (rejilla alemana o inglesa, minutos como puntos en las esquinas), reloj M3, Clock-Weather (símbolo y estado del tiempo junto a la hora, requiere una entidad de tiempo), grande en negrita con degradado de la foto, mínimo apilado. En Apariencia: fuente y color (automático o fijo).
 

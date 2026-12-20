@@ -72,7 +72,7 @@ im Schoner erscheinen ([Mitteilungen](Notifications.md)).
 **Musik läuft** (Wiedergabe › Darstellung): Solange ein gewählter Player spielt, zeigt der Schoner ein großes Cover mit
 dem Cover als weichem Hintergrund, Titel, Künstler, Fortschritt und Tasten zurück/Wiedergabe/weiter; Uhr und Wetter
 bleiben klein oben. Auf Wunsch startet er von selbst, wenn die Wiedergabe beginnt (Display an und 10 s unberührt);
-ab Werk aus.
+ab Werk aus. Bei mehreren Playern legt *Auslösen durch* fest, welche die Ansicht zeigen (die übrigen bleiben klein im Schoner). Inhalt (Titel, Künstler, Album, App) und *Cover anzeigen* gelten auch hier. *Datum* aus blendet jedes Datum aus, auch in der Uhr.
 
 **Uhren** (Uhr › Inhalt › Art): Digital, Analog, Klappuhr, Wanduhr, Wortuhr (deutsches oder englisches Raster, Minuten als Punkte in den Ecken), M3-Uhr, Clock-Weather (Wettersymbol und Zustand neben der Uhrzeit, braucht eine Wetter-Entität), groß fett mit Farbverlauf aus dem Foto, minimal gestapelt. Unter Darstellung: Schrift (System, Leicht, Serifen, Monospace, Schmal, Gerundet) und Farbe (automatisch oder fest).
 

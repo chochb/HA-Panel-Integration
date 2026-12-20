@@ -1226,5 +1226,9 @@
   "Groß fett mit Farbverlauf": "Grande en gras avec dégradé",
   "Minimal gestapelt": "Minimal empilé",
   "Jahreszeit und Region": "Saison et région",
-  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Photos adaptées à la saison actuelle et à la zone climatique de l’emplacement de Home Assistant : pas de neige en été, pas de palmiers en Europe centrale. Dans l’hémisphère sud, les saisons sont inversées ; sous les tropiques, seule la région compte."
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Photos adaptées à la saison actuelle et à la zone climatique de l’emplacement de Home Assistant : pas de neige en été, pas de palmiers en Europe centrale. Dans l’hémisphère sud, les saisons sont inversées ; sous les tropiques, seule la région compte.",
+  "Aus: kein Datum, auch nicht in der Uhr.": "Désactivé : aucune date, même pas dans l’horloge.",
+  "Auslösen durch": "Déclenché par",
+  "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Seuls ces lecteurs affichent « Lecture en cours » et activent automatiquement l’économiseur. Les autres restent affichés en petit.",
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "S’applique aussi à « Lecture en cours », tout comme la sélection sous Contenu."
 }

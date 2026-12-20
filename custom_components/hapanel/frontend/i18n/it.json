@@ -1226,5 +1226,9 @@
   "Groß fett mit Farbverlauf": "Grande in grassetto con sfumatura",
   "Minimal gestapelt": "Minimale impilato",
   "Jahreszeit und Region": "Stagione e regione",
-  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Foto adatte alla stagione attuale e alla zona climatica della posizione di Home Assistant: niente neve d’estate, niente palme in Europa centrale. Nell’emisfero sud le stagioni sono invertite; ai tropici conta solo la regione."
+  "Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.": "Foto adatte alla stagione attuale e alla zona climatica della posizione di Home Assistant: niente neve d’estate, niente palme in Europa centrale. Nell’emisfero sud le stagioni sono invertite; ai tropici conta solo la regione.",
+  "Aus: kein Datum, auch nicht in der Uhr.": "Disattivato: nessuna data, nemmeno nell’orologio.",
+  "Auslösen durch": "Attivato da",
+  "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Solo questi lettori mostrano «In riproduzione» e accendono automaticamente lo screensaver. Gli altri restano visibili in piccolo.",
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Vale anche per «In riproduzione», come la selezione in Contenuto."
 }

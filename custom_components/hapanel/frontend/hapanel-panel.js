@@ -3424,7 +3424,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.weather": t("Wetter"), "saver.station_temperature": c("Wetterstation", "Temperatur"), "saver.station_humidity": c("Wetterstation", "Luftfeuchte"),
       "saver.station_rain": c("Wetterstation", "Regen"), "saver.entities": t("Info-Entitäten"), "saver.entity_content": c("Info-Entitäten", "Inhalt"),
       "saver.entity_multiline": t("Mehrzeilig"), "saver.entity_names": t("Namen der Info-Entitäten"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
-      "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Musik läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
+      "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Musik läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
       "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
       "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"), "saver.photo_season": t("Jahreszeit und Region"),
@@ -3752,7 +3752,7 @@ class HaPanelPanel extends HTMLElement {
         entities: ["mdi:information-outline", "var(--green-color, #4caf50)", this._t("Info-Entitäten")], media: ["mdi:music-note-outline", "var(--purple-color, #9c27b0)", this._t("Wiedergabe")] };
       const WIDS = { clock: ["saver.clock", "saver.seconds", "saver.date", "saver.time_format", "saver.face_style", "saver.ticks", "saver.border", "saver.seconds_motion",
         "saver.clock_backdrop", "saver.clock_date", "saver.clock_font", "saver.clock_color"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
-        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto"] };
+        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities"] };
       // ab 3.1.5b5: „Tippen auf Wetter/Musik“ steht in der Einstellung des Inhalts (gilt nur im Schoner)
       const saveB = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
       const tap = { weather: this._tapTile("weather", d, d.badges || {}, saveB), media: this._tapTile("music", d, d.badges || {}, saveB) };
@@ -3969,9 +3969,9 @@ class HaPanelPanel extends HTMLElement {
         this._row(this._t("Art"), { help: v.clock === "clock_weather" && !v.weather ? this._t("Für Clock-Weather unter Wetter eine Wetter-Entität wählen.") : null },
           this._pick(v.clock || "digital", this._clockStyles(), (x) => save({ clock: x }))),
         this._row(this._t("Sekunden"), null, this._toggle(v.seconds, (on) => save({ seconds: on }))),
-        this._row(this._t("Datum"), null, this._toggle(v.date !== false, (on) => save({ date: on }))),
-        // ab 1.2.0b2: Datum in der Uhr wie bei der Uhr-Karte (Teile, Reihenfolge nach Sprache)
-        ...clockDateRows()]));
+        this._row(this._t("Datum"), { help: this._t("Aus: kein Datum, auch nicht in der Uhr.") }, this._toggle(v.date !== false, (on) => save({ date: on }))),
+        // ab 1.2.0b2: Datum in der Uhr wie bei der Uhr-Karte (Teile, Reihenfolge nach Sprache); ab 3.1.5rc6 nur mit Datum an
+        ...(v.date !== false ? clockDateRows() : [])]));
       // ab 0.64.0: concat gehört an die Zeilenliste, nicht an den Klappbereich (seit 0.63.0b5 öffnete sich das Uhr-Fenster nicht)
       // ab 3.1.5rc4 (HP-152): Schrift und Farbe der gezeichneten Uhren
       const ck = v.clock || "digital";
@@ -4036,8 +4036,22 @@ class HaPanelPanel extends HTMLElement {
         this._toggle(!!v.music_view && list.length > 0, (on) => save({ music_view: on })))];
       if (v.music_view && list.length) music.push(this._row(this._t("Bei Wiedergabe automatisch einschalten"), { help: this._t("Startet der Schoner, sobald die Wiedergabe beginnt – nur wenn das Display mindestens 10 s nicht berührt wurde und eingeschaltet ist.") },
         this._toggle(!!v.music_auto, (on) => save({ music_auto: on }))));
-      out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [this._row(this._t("Cover anzeigen"), null, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))), ...music]));
-      out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", place("media")));
+      // ab 3.1.5rc6: welche Wiedergabe-Entitäten „Musik läuft“ auslösen (leer = alle); die letzte bleibt an
+      const me = (v.music_entities || []).filter((e) => list.includes(e));
+      const trig = me.length ? me : list;
+      if (v.music_view && list.length > 1) {
+        music.push(this._group(this._t("Auslösen durch"), this._t("Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.")));
+        for (const e of list) {
+          const on = trig.includes(e);
+          music.push(this._row(this._hass?.states?.[e]?.attributes?.friendly_name || e, null, this._toggle(on, (x) => {
+            const next = list.filter((y) => (y === e ? x : trig.includes(y)));
+            save({ music_entities: next.length === list.length ? [] : next });
+          }, on && trig.length === 1)));
+        }
+      }
+      out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [this._row(this._t("Cover anzeigen"), { help: v.music_view ? this._t("Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.") : null }, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))), ...music]));
+      // ab 3.1.5rc6: „Musik läuft“ deckt den ganzen Schoner ab – Position nur, solange eine Wiedergabe-Entität klein erscheint
+      if (!(v.music_view && trig.length === list.length)) out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", place("media")));
     }
     return out;
   }

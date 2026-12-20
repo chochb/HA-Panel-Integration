@@ -71,7 +71,7 @@ pojawiać się w wygaszaczu ([Powiadomienia](Notifications.md)).
 
 **Teraz gra** (Multimedia › Wygląd): gdy wybrany odtwarzacz gra, wygaszacz pokazuje dużą okładkę z rozmytą okładką w
 tle, tytuł, wykonawcę, postęp i przyciski poprzedni/odtwórz/następny; zegar i pogoda zostają małe u góry. Opcjonalnie
-włącza się sam, gdy zaczyna się odtwarzanie (ekran włączony i nietknięty 10 s); domyślnie wyłączone.
+włącza się sam, gdy zaczyna się odtwarzanie (ekran włączony i nietknięty 10 s); domyślnie wyłączone. Przy kilku odtwarzaczach *Uruchamiane przez* wybiera, które ją pokazują (pozostałe zostają małe). Zawartość (tytuł, wykonawca, album, aplikacja) i *Pokaż okładkę* działają też tutaj. Wyłączona *Data* ukrywa każdą datę, także w zegarze.
 
 **Style zegara** (Zegar › Zawartość › Rodzaj): cyfrowy, analogowy, zegar klapkowy, zegar ścienny, zegar słowny (siatka niemiecka lub angielska, minuty jako kropki w rogach), zegar M3, Clock-Weather (symbol i stan pogody obok godziny, wymaga encji pogody), duży pogrubiony z gradientem ze zdjęcia, minimalny w stosie. W Wyglądzie: czcionka i kolor (automatyczny lub stały).
 
