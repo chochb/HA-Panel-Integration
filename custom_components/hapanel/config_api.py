@@ -958,7 +958,7 @@ async def ws_config_saver_preview(hass: HomeAssistant, connection: websocket_api
         connection.send_error(msg["id"], "offline", str(err))
         return
     except TimeoutError:
-        connection.send_error(msg["id"], "timeout", "No answer from the display (app 3.3.8b1 or newer needed)")
+        connection.send_error(msg["id"], "timeout", "No answer from the display (app 3.3.8 or newer needed)")
         return
     img = res.get("image")
     connection.send_result(msg["id"], {"image": f"data:image/jpeg;base64,{img}" if img else None, "note": res.get("error_key")})

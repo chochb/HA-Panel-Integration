@@ -3,6 +3,26 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.7
+
+Stable release of 3.1.7b1–3.1.7b6. Works with app 3.3.4 and later; the screensaver preview and the new “Now playing” settings need app 3.3.8 – older apps ignore them.
+
+### New features
+
+- **Screensaver preview** (*Screensaver › Preview › View screensaver*): the display builds the screensaver invisibly with its own settings and sends an image; content, photo source, weather, time of day and “Now playing” can be switched just for the preview, nothing is saved. Works while the screensaver is running, too.
+- **Photo preview** (*Photos › Preview*): per display and with its settings, the photos the screensaver picks from, each with its tags coloured by reason (weather, time of day, season, region, subject), plus the weather animation for the chosen weather; unsuitable Pixabay photos can be sorted out right there. The display does not need to be running.
+- **“Now playing” only for certain apps** (*Media › Only for apps*): the view and turning the screensaver on by itself only react while one of the chosen apps runs on the player (e.g. Apple TV: Music, Spotify); the list is taken from the players' apps and sources. Off = any playback.
+- **Cover gradient over the photo** (*Media › Appearance › Cover gradient*, only with the *Screensaver photo* background): lays the colour gradient from the cover over the photo, 0–100 %, default 0 (off).
+
+### Improvements
+
+- **“Now playing” wording**: the screensaver shows any playing media player (music, TV, podcasts, video), so the labels say *Now playing* / *Tap on media* instead of *music* (German *Wiedergabe läuft* / *Tippen auf Wiedergabe*). Settings keys are unchanged.
+- **Wiki** (7 languages): Screensaver describes the screensaver and photo previews, *Only for apps*, the cover gradient, tapping cover/title to open the player and the smooth cover change; Notifications uses the new wording. Cards and M3 Cards list the new M3 Cards 2.20 options and cards (dynamic tariff, plant, `energy_untracked`, `add_entities`; 67 M3 cards).
+
+### Optimizations
+
+- **Testing moved into the preview**: the *Test weather* / *Test time of day* buttons on the display are gone – weather and time of day are tried out in the preview instead, per display and without touching the running screensaver.
+
 ## 3.1.7b6
 
 Beta. Works with app 3.3.8b5.

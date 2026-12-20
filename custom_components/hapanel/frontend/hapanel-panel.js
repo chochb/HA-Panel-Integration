@@ -4163,9 +4163,9 @@ class HaPanelPanel extends HTMLElement {
     if (content === "photos" && src === "weather") rows.push(this._row(this._t("Wetter"), null, this._select(sp.weather, W, (x) => set("weather", x))));
     if (content === "photos" && src !== "entities") rows.push(this._row(this._t("Tageszeit der Fotos"), null, this._select(sp.phase, P, (x) => set("phase", x))));
     rows.push(this._row(this._t("Neu zeichnen"), null, this._el("button", { class: "t", disabled: sp.loading, onclick: () => this._spLoad() }, this._t("Aktualisieren"))));
-    if (sp.note === "running") rows.push(this._el("div", { class: "muted" }, this._t("Der Schoner läuft gerade am Display. Diese App-Version schickt dann nur ein Bild vom Bildschirm, die Auswahl wirkt nicht – ab App 3.3.8b3 wirkt sie auch bei laufendem Schoner.")));
+    if (sp.note === "running") rows.push(this._el("div", { class: "muted" }, this._t("Der Schoner läuft gerade am Display. Diese App-Version schickt dann nur ein Bild vom Bildschirm, die Auswahl wirkt nicht – ab App 3.3.8 wirkt sie auch bei laufendem Schoner.")));
     if (sp.note === "timeout") rows.push(this._el("div", { class: "muted" }, this._t("Das Foto war nach 15 Sekunden noch nicht geladen – das Bild zeigt den Stand bis dahin.")));
-    if (sp.err) rows.push(this._el("div", { class: "err" }, /timeout|No answer/i.test(sp.err) ? this._t("Keine Antwort vom Display. Die Vorschau braucht App 3.3.8b1 oder neuer.") : this._t("Fehler: {0}", sp.err)));
+    if (sp.err) rows.push(this._el("div", { class: "err" }, /timeout|No answer/i.test(sp.err) ? this._t("Keine Antwort vom Display. Die Vorschau braucht App 3.3.8 oder neuer.") : this._t("Fehler: {0}", sp.err)));
     const frame = this._el("div", { class: `sp-frame${sp.loading ? " busy" : ""}` },
       sp.img ? this._el("img", { src: sp.img, alt: this._t("Vorschau des Schoners") }) : this._el("div", { class: "muted" }, sp.loading ? this._t("Display zeichnet …") : "–"),
       sp.loading && sp.img ? this._el("div", { class: "sp-busy" }, this._t("Display zeichnet …")) : null);

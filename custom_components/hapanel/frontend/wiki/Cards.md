@@ -974,7 +974,7 @@ Generated from the app source; latest stable app version: **3.3.7**. Cards marke
 
 #### `custom:m3-dynamic-tariff-card`
 
-- **Since:** app 3.3.8b5
+- **Since:** app 3.3.8
 - **Options:** `accent_color`, `animation`, `average_color`, `card_background`, `card_version`, `cheap_below`, `cheap_color`, `cheapest_window`, `corners`, `decimals`, `default_view`, `detail_mode`, `detail_options`, `entity`, `expand_on_tap`, `expensive_above`, `expensive_color`, `glass_background`, `icon`, `layout`, `level_percent`, `levels`, `name`, `negative_color`, `notify_advance`, `notify_automation_id`, `notify_enabled`, `notify_message`, `notify_mode`, `notify_service`, `notify_time`, `notify_title`, `notify_weekday`, `price_factor`, `price_key`, `radius`, `secondary_text_color`, `service`, `service_data`, `show_average`, `show_legend`, `show_peak`, `start_key`, `tap_action`, `text_color`, `today_attribute`, `tomorrow_attribute`, `unit`
 
 #### `custom:m3-energy-card`
@@ -1079,7 +1079,7 @@ Generated from the app source; latest stable app version: **3.3.7**. Cards marke
 
 #### `custom:m3-plant-card`
 
-- **Since:** app 3.3.8b5
+- **Since:** app 3.3.8
 - **Options:** `animation`, `areas`, `auto_discover`, `card_background`, `card_version`, `confirm_watering`, `corners`, `detail_mode`, `detail_options`, `dry_color`, `exclude_area`, `exclude_entities`, `exclude_floor`, `exclude_label`, `expand_on_tap`, `glass_background`, `group_by`, `icon`, `include_area`, `include_floor`, `include_label`, `layout`, `max_visible`, `moisture_max`, `moisture_threshold`, `name`, `notify_automation_id`, `notify_enabled`, `notify_message`, `notify_mode`, `notify_service`, `notify_time`, `notify_title`, `notify_weekday`, `ok_color`, `overdue_after`, `overdue_color`, `plants`, `radius`, `secondary_text_color`, `show_environment`, `sort`, `tap_action`, `text_color`, `wet_color`
 
 #### `custom:m3-popup-card`
