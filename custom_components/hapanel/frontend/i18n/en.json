@@ -1230,5 +1230,10 @@
   "Aus: kein Datum, auch nicht in der Uhr.": "Off: no date at all, not even in the clock.",
   "Auslösen durch": "Triggered by",
   "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Only these media players show “Now playing” and turn the screensaver on automatically. The others still appear small in the screensaver.",
-  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Also applies to “Now playing”, as does the selection under Content."
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Also applies to “Now playing”, as does the selection under Content.",
+  "Cover-Farbe": "Cover colour",
+  "Schoner-Foto": "Screensaver photo",
+  "Glas abdunkeln": "Darken glass",
+  "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Cover colour: calm gradient from the cover's colour. Screensaver photo: the screensaver's photo and weather animation behind a pane of glass.",
+  "Höher = Schrift besser lesbar, Foto dunkler": "Higher = text easier to read, photo darker"
 }

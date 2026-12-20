@@ -1230,5 +1230,10 @@
   "Aus: kein Datum, auch nicht in der Uhr.": "Wył.: brak daty, także w zegarze.",
   "Auslösen durch": "Uruchamiane przez",
   "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Tylko te odtwarzacze pokazują „Teraz odtwarzane” i automatycznie włączają wygaszacz. Pozostałe nadal widać w małym rozmiarze.",
-  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Dotyczy też „Teraz odtwarzane”, podobnie jak wybór w Zawartości."
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Dotyczy też „Teraz odtwarzane”, podobnie jak wybór w Zawartości.",
+  "Cover-Farbe": "Kolor okładki",
+  "Schoner-Foto": "Zdjęcie wygaszacza",
+  "Glas abdunkeln": "Przyciemnij szkło",
+  "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Kolor okładki: spokojny gradient z koloru okładki. Zdjęcie wygaszacza: zdjęcie i animacja pogody wygaszacza za szybą.",
+  "Höher = Schrift besser lesbar, Foto dunkler": "Wyżej = tekst czytelniejszy, zdjęcie ciemniejsze"
 }

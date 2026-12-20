@@ -1230,5 +1230,10 @@
   "Aus: kein Datum, auch nicht in der Uhr.": "Vyp.: žiadny dátum, ani v hodinách.",
   "Auslösen durch": "Spúšťa",
   "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Len tieto prehrávače zobrazia „Práve hrá“ a automaticky zapnú šetrič. Ostatné sa naďalej zobrazujú malé.",
-  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Platí aj pre „Práve hrá“, rovnako ako výber v Obsahu."
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Platí aj pre „Práve hrá“, rovnako ako výber v Obsahu.",
+  "Cover-Farbe": "Farba obalu",
+  "Schoner-Foto": "Fotka šetriča",
+  "Glas abdunkeln": "Stmaviť sklo",
+  "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Farba obalu: pokojný prechod z farby obalu. Fotka šetriča: fotka a animácia počasia šetriča za sklom.",
+  "Höher = Schrift besser lesbar, Foto dunkler": "Vyššie = text čitateľnejší, fotka tmavšia"
 }

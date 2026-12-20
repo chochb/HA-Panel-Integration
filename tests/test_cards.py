@@ -158,6 +158,16 @@ def test_saver_music_view_needs_media() -> None:
     assert "saver.music_entities" in cards.universe()
 
 
+def test_music_background():
+    """ab 3.1.6b1: Hintergrund von „Musik läuft“ und Glas-Abdunkelung werden begrenzt."""
+    assert saver.normalize({})["music_bg"] == "cover"
+    assert saver.normalize({"music_bg": "photo"})["music_bg"] == "photo"
+    assert saver.normalize({"music_bg": "x"})["music_bg"] == "cover"
+    assert saver.normalize({"music_glass": 150})["music_glass"] == 90
+    assert saver.normalize({"music_glass": "x"})["music_glass"] == 40
+    assert "saver.music_bg" in cards.universe() and "saver.music_glass" in cards.universe()
+
+
 def test_saver_clock_styles() -> None:
     """ab 3.1.5rc4 (HP-152): Uhren, Schrift und Farbe."""
     n = saver.normalize({"clock": "word", "clock_font": "serif", "clock_color": "#AABBCC"})

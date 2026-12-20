@@ -1230,5 +1230,10 @@
   "Aus: kein Datum, auch nicht in der Uhr.": "Désactivé : aucune date, même pas dans l’horloge.",
   "Auslösen durch": "Déclenché par",
   "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Seuls ces lecteurs affichent « Lecture en cours » et activent automatiquement l’économiseur. Les autres restent affichés en petit.",
-  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "S’applique aussi à « Lecture en cours », tout comme la sélection sous Contenu."
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "S’applique aussi à « Lecture en cours », tout comme la sélection sous Contenu.",
+  "Cover-Farbe": "Couleur de la pochette",
+  "Schoner-Foto": "Photo de l'écran de veille",
+  "Glas abdunkeln": "Assombrir le verre",
+  "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Couleur de la pochette : dégradé doux tiré de la couleur de la pochette. Photo de l'écran de veille : photo et animation météo de l'écran de veille derrière une vitre.",
+  "Höher = Schrift besser lesbar, Foto dunkler": "Plus haut = texte plus lisible, photo plus sombre"
 }

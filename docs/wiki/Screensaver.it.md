@@ -69,9 +69,9 @@ Cambio foto a tempo, al cambio di momento della giornata e di meteo, combinabili
 Toccare il meteo o il blocco multimediale apre la finestra di dettaglio corrispondente. Attività live e badge possono
 comparire nel salvaschermo ([Notifiche](Notifications.md)).
 
-**In riproduzione** (Multimedia › Aspetto): mentre un lettore scelto suona, il salvaschermo mostra una copertina grande
-con la copertina come sfondo sfocato, titolo, artista, avanzamento e pulsanti precedente/play/successivo; orologio e meteo
-restano piccoli in alto. Su richiesta si attiva da solo all’avvio della riproduzione (display acceso e non toccato da
+**In riproduzione** (Multimedia › Aspetto): mentre un lettore scelto suona, il salvaschermo mostra una copertina grande,
+titolo, artista, avanzamento e pulsanti precedente/play/successivo; orologio e meteo
+in alto. *Sfondo*: *Colore della copertina* (sfumatura tranquilla) o *Foto del salvaschermo* (foto e animazione meteo dietro un vetro, *Scurisci vetro* 0–90 %). Su richiesta si attiva da solo all’avvio della riproduzione (display acceso e non toccato da
 10 s); spento di fabbrica. Con più lettori, *Attivato da* sceglie quali la mostrano (gli altri restano piccoli). Contenuto (titolo, artista, album, app) e *Mostra copertina* valgono anche qui. *Data* spenta nasconde ogni data, anche nell’orologio.
 
 **Stili di orologio** (Orologio › Contenuto › Tipo): digitale, analogico, orologio a palette, orologio da parete, orologio a parole (griglia tedesca o inglese, minuti come punti negli angoli), orologio M3, Clock-Weather (simbolo e stato del meteo accanto all’ora, richiede un’entità meteo), grande in grassetto con sfumatura dalla foto, minimale impilato. In Aspetto: carattere e colore (automatico o fisso).

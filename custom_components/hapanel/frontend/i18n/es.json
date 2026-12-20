@@ -1230,5 +1230,10 @@
   "Aus: kein Datum, auch nicht in der Uhr.": "Desactivado: sin fecha, ni siquiera en el reloj.",
   "Auslösen durch": "Activado por",
   "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Solo estos reproductores muestran «Reproduciendo» y encienden el salvapantallas automáticamente. Los demás siguen apareciendo en pequeño.",
-  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "También se aplica a «Reproduciendo», igual que la selección en Contenido."
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "También se aplica a «Reproduciendo», igual que la selección en Contenido.",
+  "Cover-Farbe": "Color de la portada",
+  "Schoner-Foto": "Foto del salvapantallas",
+  "Glas abdunkeln": "Oscurecer cristal",
+  "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Color de la portada: degradado suave a partir del color de la portada. Foto del salvapantallas: la foto y la animación del tiempo del salvapantallas detrás de un cristal.",
+  "Höher = Schrift besser lesbar, Foto dunkler": "Más alto = texto más legible, foto más oscura"
 }

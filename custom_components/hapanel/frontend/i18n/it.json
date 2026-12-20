@@ -1230,5 +1230,10 @@
   "Aus: kein Datum, auch nicht in der Uhr.": "Disattivato: nessuna data, nemmeno nell’orologio.",
   "Auslösen durch": "Attivato da",
   "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Solo questi lettori mostrano «In riproduzione» e accendono automaticamente lo screensaver. Gli altri restano visibili in piccolo.",
-  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Vale anche per «In riproduzione», come la selezione in Contenuto."
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Vale anche per «In riproduzione», come la selezione in Contenuto.",
+  "Cover-Farbe": "Colore della copertina",
+  "Schoner-Foto": "Foto del salvaschermo",
+  "Glas abdunkeln": "Scurisci vetro",
+  "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Colore della copertina: sfumatura tranquilla dal colore della copertina. Foto del salvaschermo: foto e animazione meteo del salvaschermo dietro un vetro.",
+  "Höher = Schrift besser lesbar, Foto dunkler": "Più alto = testo più leggibile, foto più scura"
 }

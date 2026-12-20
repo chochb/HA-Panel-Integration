@@ -1230,5 +1230,10 @@
   "Aus: kein Datum, auch nicht in der Uhr.": "Uit: geen datum, ook niet in de klok.",
   "Auslösen durch": "Geactiveerd door",
   "Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.": "Alleen deze mediaspelers tonen „Nu speelt” en zetten de schermbeveiliging automatisch aan. De andere blijven klein zichtbaar.",
-  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Geldt ook voor „Nu speelt”, net als de keuze onder Inhoud."
+  "Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.": "Geldt ook voor „Nu speelt”, net als de keuze onder Inhoud.",
+  "Cover-Farbe": "Hoeskleur",
+  "Schoner-Foto": "Schermbeveiligingsfoto",
+  "Glas abdunkeln": "Glas verdonkeren",
+  "Cover-Farbe: ruhiger Verlauf aus der Farbe des Covers. Schoner-Foto: Foto und Wetteranimation des Schoners hinter einer Glasscheibe.": "Hoeskleur: rustig verloop uit de kleur van de hoes. Schermbeveiligingsfoto: foto en weeranimatie van de schermbeveiliging achter een glasplaat.",
+  "Höher = Schrift besser lesbar, Foto dunkler": "Hoger = tekst beter leesbaar, foto donkerder"
 }

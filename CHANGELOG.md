@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.6b2
+
+Needs app 3.3.7b2 for the new options (older apps ignore them).
+
+### Function improvements
+
+- **Screensaver “Now playing” background**: *Cover colour* (calm gradient from the cover, default) or *Screensaver photo* – the screensaver's photo and weather animation behind glass, with *Darken glass* 0–90 % (Media › Appearance).
+
 ## 3.1.6b1
 
 ### Function improvements

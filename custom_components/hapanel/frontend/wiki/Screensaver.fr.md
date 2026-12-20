@@ -70,8 +70,8 @@ Toucher la météo ou le bloc média ouvre la boîte de dialogue plus d’infos 
 badges peuvent s’afficher sur l’écran de veille ([Notifications](Notifications.md)).
 
 **Lecture en cours** (Média › Apparence) : tant qu’un lecteur choisi joue, l’écran de veille affiche une grande
-pochette, la pochette en fond flouté, titre, artiste, progression et boutons précédent/lecture/suivant ; horloge et météo
-restent petites en haut. En option, il s’active seul au début de la lecture (écran allumé et non touché depuis 10 s) ;
+pochette, titre, artiste, progression et boutons précédent/lecture/suivant ; horloge et météo
+en haut. *Arrière-plan* : *Couleur de la pochette* (dégradé doux) ou *Photo de l'écran de veille* (photo et animation météo derrière une vitre, *Assombrir le verre* 0–90 %). En option, il s’active seul au début de la lecture (écran allumé et non touché depuis 10 s) ;
 désactivé par défaut. Avec plusieurs lecteurs, *Déclenché par* choisit lesquels l’affichent (les autres restent en petit). Le contenu (titre, artiste, album, app) et *Afficher la pochette* s’appliquent aussi ici. *Date* désactivée masque toute date, y compris dans l’horloge.
 
 **Styles d’horloge** (Horloge › Contenu › Type) : numérique, analogique, horloge à volets, horloge murale, horloge à mots (grille allemande ou anglaise, minutes en points dans les coins), horloge M3, Clock-Weather (symbole et état météo à côté de l’heure, nécessite une entité météo), grande en gras avec dégradé tiré de la photo, minimal empilé. Sous Apparence : police et couleur (automatique ou fixe).
