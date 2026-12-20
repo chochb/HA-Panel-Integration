@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.6b3
+
+### Bugfixes
+
+- **Settings page background**: the HA Panel settings page no longer shows the theme's dashboard background (`lovelace-background`, e.g. a wallpaper). It uses the normal page background like the other HA settings pages.
+
 ## 3.1.6b2
 
 Needs app 3.3.7b2 for the new options (older apps ignore them).

@@ -157,7 +157,7 @@ const css = `
   .okmark, .errmark { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;
                       color: #fff; background: var(--success-color, #43a047); }
   .errmark { background: var(--error-color, #db4437); }
-  :host { display: block; background: var(--lovelace-background, var(--primary-background-color)); color: var(--primary-text-color);
+  :host { display: block; background: var(--primary-background-color); color: var(--primary-text-color);
           min-height: 100vh; font-family: var(--ha-font-family-body, var(--paper-font-body1_-_font-family, Roboto, sans-serif)); }
   .header { position: sticky; top: 0; z-index: 4; background: var(--app-header-background-color, var(--primary-color));
             color: var(--app-header-text-color, var(--text-primary-color, #fff)); border-bottom: var(--app-header-border-bottom, none); }
