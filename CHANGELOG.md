@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.7b5
+
+Beta. Works with app 3.3.8b4 (no app change).
+
+- **“Now playing” instead of “music”**: the screensaver shows any playing media player (music, TV, podcasts, video), so the German labels now say *Wiedergabe läuft* and *Tippen auf Wiedergabe* instead of *Musik läuft* / *Tippen auf Musik*; the other languages say *media*/*playback* instead of *music* (e.g. *Tap on media*). Settings keys are unchanged, existing settings stay. Wiki (Screensaver, Notifications) updated in 7 languages.
+
 ## 3.1.7b4
 
 Beta. Needs app 3.3.8b4 for the new behaviour.

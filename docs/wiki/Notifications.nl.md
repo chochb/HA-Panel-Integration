@@ -178,7 +178,7 @@ naast je gewone badges:
 - **Tikken:** toont de live-activiteit opnieuw. **Vasthouden**, of tikken op de activiteit zelf, opent het meer-info-venster
   van `data.entity_id` als pop-up. In HA (*Live-badges* › *Tikken op een badge*) kun je dit omdraaien: tikken = entiteit,
   vasthouden = activiteit.
-- **Muziek en weer** (app 3.3.6 / integratie 3.1.5): is `data.entity_id` een mediaspeler of weerentiteit, dan bepalen `data.card` (met `popup`) of `clickAction` in de melding wat tikken opent; zonder opent tikken Meer info. *Tikken op muziek* en *Tikken op weer* (*Schermbeveiliging* › *Afspelen* / *Weer*: kaart als pop-up, pagina of Meer info) gelden alleen in de schermbeveiliging.
+- **Media en weer** (app 3.3.6 / integratie 3.1.5): is `data.entity_id` een mediaspeler of weerentiteit, dan bepalen `data.card` (met `popup`) of `clickAction` in de melding wat tikken opent; zonder opent tikken Meer info. *Tikken op media* en *Tikken op weer* (*Schermbeveiliging* › *Afspelen* / *Weer*: kaart als pop-up, pagina of Meer info) gelden alleen in de schermbeveiliging.
 - Updates met dezelfde `tag` werken de badge bij; `clear_notification` verwijdert hem.
 
 Op het display (instellingenpagina › *Meldingen*):

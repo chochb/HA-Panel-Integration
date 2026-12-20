@@ -179,7 +179,7 @@ haut de la vue, à côté de vos badges normaux :
 - **Toucher :** réaffiche l’activité. **Maintenir**, ou toucher l’activité elle-même, ouvre la boîte plus d’infos de
   `data.entity_id` en pop-up. Dans HA (*Badges en direct* › *Toucher un badge*), vous pouvez inverser : toucher = entité,
   maintenir = activité.
-- **Musique et météo** (app 3.3.6 / intégration 3.1.5) : si `data.entity_id` est un lecteur ou une entité météo, `data.card` (avec `popup`) ou `clickAction` dans la notification décident de ce qu’ouvre un appui ; sans eux, Plus d’infos s’ouvre. *Toucher la musique* et *Appui sur la météo* (*Écran de veille* › *Lecture* / *Météo* : carte en pop-up, page ou Plus d’infos) ne valent que dans l’écran de veille.
+- **Lecture et météo** (app 3.3.6 / intégration 3.1.5) : si `data.entity_id` est un lecteur ou une entité météo, `data.card` (avec `popup`) ou `clickAction` dans la notification décident de ce qu’ouvre un appui ; sans eux, Plus d’infos s’ouvre. *Toucher la lecture* et *Appui sur la météo* (*Écran de veille* › *Lecture* / *Météo* : carte en pop-up, page ou Plus d’infos) ne valent que dans l’écran de veille.
 - Les mises à jour avec le même `tag` actualisent le badge ; `clear_notification` le retire.
 
 Sur le panneau (page de réglages › *Notifications*) :

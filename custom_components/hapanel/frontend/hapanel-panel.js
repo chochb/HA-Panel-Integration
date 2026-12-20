@@ -3425,8 +3425,8 @@ class HaPanelPanel extends HTMLElement {
       "auto_mode.source": t("Hell/Dunkel nach"), "auto_mode.dark": t("Dunkel ab"), "auto_mode.light": t("Hell ab"),
       "badges.enabled": t("Live-Badges"), "badges.mode": t("Live-Aktivität zeigen"), "badges.views": t("Anzeigen auf"), "badges.row": t("Badge-Leiste einblenden"),
       "badges.pos": t("Einsortieren"), "badges.saver": t("Im Bildschirmschoner"), "badges.saver_tap": t("Tippen im Schoner"), "badges.saver_mode": t("Modus-Symbol"),
-      "badges.badge_tap": t("Tippen auf ein Badge"), "badges.music_tap": t("Tippen auf Musik"), "badges.music_card": c("Tippen auf Musik", "Karte"),
-      "badges.music_path": c("Tippen auf Musik", "Seite"), "badges.weather_tap": t("Tippen auf Wetter"), "badges.weather_card": c("Tippen auf Wetter", "Karte"),
+      "badges.badge_tap": t("Tippen auf ein Badge"), "badges.music_tap": t("Tippen auf Wiedergabe"), "badges.music_card": c("Tippen auf Wiedergabe", "Karte"),
+      "badges.music_path": c("Tippen auf Wiedergabe", "Seite"), "badges.weather_tap": t("Tippen auf Wetter"), "badges.weather_card": c("Tippen auf Wetter", "Karte"),
       "badges.weather_path": c("Tippen auf Wetter", "Seite"),
       "thermostat.schedule": t("Zeitplan"), "thermostat.presets": t("Temperaturen"), "thermostat.default": t("Außerhalb der Zeitplan-Blöcke"),
       "thermostat.hysteresis": t("Schaltschwelle ±"), "thermostat.offline_front": t("Ohne HA eigenständig"), "thermostat.*": t("Thermostat"),
@@ -3441,7 +3441,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.weather": t("Wetter"), "saver.station_temperature": c("Wetterstation", "Temperatur"), "saver.station_humidity": c("Wetterstation", "Luftfeuchte"),
       "saver.station_rain": c("Wetterstation", "Regen"), "saver.entities": t("Info-Entitäten"), "saver.entity_content": c("Info-Entitäten", "Inhalt"),
       "saver.entity_multiline": t("Mehrzeilig"), "saver.entity_names": t("Namen der Info-Entitäten"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
-      "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Musik läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Musik läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_photo_tint": t("Cover-Verlauf"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
+      "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Wiedergabe läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Wiedergabe läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_photo_tint": t("Cover-Verlauf"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
       "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
       "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"), "saver.photo_season": t("Jahreszeit und Region"),
@@ -4049,16 +4049,16 @@ class HaPanelPanel extends HTMLElement {
       const MC = ["title", "artist", "album", "app"];
       out.push(this._exp("Inhalt", this._t("Inhalt"), "mdi:text-box-outline", [["title", this._t("Titel")], ["artist", this._t("Künstler")], ["album", this._t("Album")], ["app", this._t("App / Quelle")]].map(([k, l]) =>
         this._row(l, null, this._toggle(flags("media_content", ["title", "artist"], k), (on) => flip("media_content", ["title", "artist"], k, on, MC))))));
-      // ab 3.1.5rc2 (HP-149): Ansicht „Musik läuft“ (großes Cover, Fortschritt, Tasten) und Auto-Ein bei Wiedergabe
-      const music = [this._row(this._t("Ansicht „Musik läuft“"), { help: list.length ? this._t("Während der Wiedergabe zeigt der Schoner großes Cover, Titel, Fortschritt und Tasten statt Foto. Uhr und Wetter bleiben klein oben.") : this._t("Erst oben eine Wiedergabe-Entität wählen.") },
+      // ab 3.1.5rc2 (HP-149): Ansicht „Wiedergabe läuft“ (großes Cover, Fortschritt, Tasten) und Auto-Ein bei Wiedergabe
+      const music = [this._row(this._t("Ansicht „Wiedergabe läuft“"), { help: list.length ? this._t("Während der Wiedergabe zeigt der Schoner großes Cover, Titel, Fortschritt und Tasten statt Foto. Uhr und Wetter bleiben klein oben.") : this._t("Erst oben eine Wiedergabe-Entität wählen.") },
         this._toggle(!!v.music_view && list.length > 0, (on) => save({ music_view: on })))];
       if (v.music_view && list.length) music.push(this._row(this._t("Bei Wiedergabe automatisch einschalten"), { help: this._t("Startet der Schoner, sobald die Wiedergabe beginnt – nur wenn das Display mindestens 10 s nicht berührt wurde und eingeschaltet ist.") },
         this._toggle(!!v.music_auto, (on) => save({ music_auto: on }))));
-      // ab 3.1.5rc6: welche Wiedergabe-Entitäten „Musik läuft“ auslösen (leer = alle); die letzte bleibt an
+      // ab 3.1.5rc6: welche Wiedergabe-Entitäten „Wiedergabe läuft“ auslösen (leer = alle); die letzte bleibt an
       const me = (v.music_entities || []).filter((e) => list.includes(e));
       const trig = me.length ? me : list;
       if (v.music_view && list.length > 1) {
-        music.push(this._group(this._t("Auslösen durch"), this._t("Nur diese Wiedergabe-Entitäten zeigen „Musik läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.")));
+        music.push(this._group(this._t("Auslösen durch"), this._t("Nur diese Wiedergabe-Entitäten zeigen „Wiedergabe läuft“ und schalten den Schoner automatisch ein. Die übrigen erscheinen weiter klein im Schoner.")));
         for (const e of list) {
           const on = trig.includes(e);
           music.push(this._row(this._hass?.states?.[e]?.attributes?.friendly_name || e, null, this._toggle(on, (x) => {
@@ -4078,7 +4078,7 @@ class HaPanelPanel extends HTMLElement {
           add(at.app_name); add(at.source); (Array.isArray(at.source_list) ? at.source_list : []).forEach(add);
         }
         const opts = [...seen.values()].sort((a, b) => a.localeCompare(b)).map((a) => [a, a]);
-        music.push(this._row(this._t("Nur bei Apps"), { help: this._t("„Musik läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.") },
+        music.push(this._row(this._t("Nur bei Apps"), { help: this._t("„Wiedergabe läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.") },
           this._toggle(apps.length > 0, (on) => {
             if (!on) { save({ music_apps: [] }); return; }
             const now = trig.map((e) => this._hass?.states?.[e]?.attributes?.app_name || this._hass?.states?.[e]?.attributes?.source).filter(Boolean);
@@ -4108,8 +4108,8 @@ class HaPanelPanel extends HTMLElement {
         if (v.weather) music.push(this._row(this._t("Position Wetter"), null,
           this._select(v.music_weather_pos || "top_center", pos, (x) => save({ music_weather_pos: x }))));
       }
-      out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [this._row(this._t("Cover anzeigen"), { help: v.music_view ? this._t("Gilt auch für „Musik läuft“, ebenso die Auswahl unter Inhalt.") : null }, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))), ...music]));
-      // ab 3.1.5rc6: „Musik läuft“ deckt den ganzen Schoner ab – Position nur, solange eine Wiedergabe-Entität klein erscheint
+      out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [this._row(this._t("Cover anzeigen"), { help: v.music_view ? this._t("Gilt auch für „Wiedergabe läuft“, ebenso die Auswahl unter Inhalt.") : null }, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))), ...music]));
+      // ab 3.1.5rc6: „Wiedergabe läuft“ deckt den ganzen Schoner ab – Position nur, solange eine Wiedergabe-Entität klein erscheint
       if (!(v.music_view && trig.length === list.length)) out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", place("media")));
     }
     return out;
@@ -4149,8 +4149,8 @@ class HaPanelPanel extends HTMLElement {
     const src = sp.photo_source || v.photo_source || "weather";
     const rows = [this._el("div", { class: "muted" }, this._t("Bild vom Display, mit dessen Einstellungen. Die Auswahl hier gilt nur für die Vorschau und wird nicht gespeichert."))];
     rows.push(this._row(this._t("Inhalt"), null, this._select(sp.content, [...asSet(CN[v.content] || v.content), ["clock", CN.clock], ["photos", CN.photos]], (x) => set("content", x))));
-    // „Musik läuft“ deckt alles ab, solange etwas spielt – für die Vorschau abschaltbar
-    if (v.music_view) rows.push(this._row(this._t("Musik läuft"), null, this._select(sp.music, [["", this._t("Wie eingestellt ({0})", this._t("an"))], ["off", this._t("Ausblenden")]], (x) => set("music", x))));
+    // „Wiedergabe läuft“ deckt alles ab, solange etwas spielt – für die Vorschau abschaltbar
+    if (v.music_view) rows.push(this._row(this._t("Wiedergabe läuft"), null, this._select(sp.music, [["", this._t("Wie eingestellt ({0})", this._t("an"))], ["off", this._t("Ausblenden")]], (x) => set("music", x))));
     if (content === "photos") {
       rows.push(this._row(this._t("Fotoquelle"), null, this._select(sp.photo_source, [...asSet(SN[v.photo_source || "weather"]), ...Object.entries(SN)], (x) => set("photo_source", x))));
       if (src === "weather") rows.push(this._row(this._t("Wetterfotos"), null, this._select(sp.weather_source, [...asSet(v.weather_source === "pixabay" ? "Pixabay" : "HA-Panel"), ["repo", "HA-Panel"], ["pixabay", "Pixabay"]], (x) => set("weather_source", x))));
@@ -4371,11 +4371,11 @@ class HaPanelPanel extends HTMLElement {
       { id: "tap", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Tippen auf ein Badge"), ids: ["badges.badge_tap"],
         sum: b.badge_tap === "entity" ? this._t("Entität öffnen") : this._t("Aktivität öffnen"), rows: [this._row(this._t("Tippen auf ein Badge"), { help: this._t("Aktivität: Tippen klappt die Live-Aktivität auf, Halten oder Tippen auf die Aktivität zeigt die Entität als Pop-up. Entität: Tippen zeigt gleich die Entität, Halten klappt die Aktivität auf.") },
       this._pick(b.badge_tap || "live", [["live", this._t("Aktivität öffnen")], ["entity", this._t("Entität öffnen")]], (x) => save({ badge_tap: x })))] }]));
-    // ab 3.1.4b3/3.1.5b1: Tippen auf Musik/Wetter; ab 3.1.5b4 in der Schoner-Karte (_saver)
+    // ab 3.1.4b3/3.1.5b1: Tippen auf Wiedergabe/Wetter; ab 3.1.5b4 in der Schoner-Karte (_saver)
     return this._sec(card, ["badges.enabled", "badges.mode", "presence.live"], this._t("Live-Badges"));
   }
 
-  // ab 3.1.4b3: Kachel „Tippen auf Musik“ (Live-Badge/-Aktivität eines Mediaplayers, Medien im Bildschirmschoner);
+  // ab 3.1.4b3: Kachel „Tippen auf Wiedergabe“ (Live-Badge/-Aktivität eines Mediaplayers, Medien im Bildschirmschoner);
   // ab 3.1.5b1 (App ab 3.3.6b1) auch „Tippen auf Wetter“ und beliebige Karte als Pop-up
   _tapTile(kind, d, b, save) {
     const HOMEII = "custom:homeii-music-flow";
@@ -4385,7 +4385,7 @@ class HaPanelPanel extends HTMLElement {
     const card = tap === "homeii" ? HOMEII : (b[`${kind}_card`] || "");
     const [, dash = d.target || "", view = ""] = (b[`${kind}_path`] || "").split("/");
     const MODES = { card: this._t("Karte als Pop-up"), page: this._t("Seite öffnen"), more_info: this._t("Mehr-Infos") };
-    const title = music ? this._t("Tippen auf Musik") : this._t("Tippen auf Wetter");
+    const title = music ? this._t("Tippen auf Wiedergabe") : this._t("Tippen auf Wetter");
     const help = music
       ? this._t("Gilt nur für die Wiedergabe im Bildschirmschoner (Live-Badges und Live-Aktivitäten öffnen die Karte aus der Mitteilung, sonst Mehr-Infos). Karte: die gewählte Karte mit dem angetippten Player als Pop-up, Einstellungen von der ersten Karte dieses Typs im Dashboard (HOMEii ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht.")
       : this._t("Gilt nur für das Wetter im Bildschirmschoner (Live-Badges und Live-Aktivitäten öffnen die Karte aus der Mitteilung, sonst Mehr-Infos). Karte: die gewählte Karte mit der angetippten Wetter-Entität als Pop-up, Einstellungen von der ersten Karte dieses Typs im Dashboard. Seite: wechselt auf die gewählte Ansicht.");
