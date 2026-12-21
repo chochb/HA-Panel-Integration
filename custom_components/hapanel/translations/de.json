@@ -28,7 +28,13 @@
       },
       "adb": {
         "title": "adb an {display} einschalten",
-        "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht. adb am Display einmalig einschalten:\n\n{guide}{fw_note}\n\nAbsenden prüft erneut."
+        "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht. adb am Display einmalig einschalten:\n\n{guide}{fw_note}\n\nAbsenden prüft erneut.",
+        "data": {
+          "port": "adb-Port"
+        },
+        "data_description": {
+          "port": "Meist 5555. Nur ändern, wenn eine andere App Netzwerk-adb auf einem anderen Port anbietet (z. B. Glassworks: 5556)."
+        }
       },
       "pair_failed": {
         "title": "adb an {display} nicht freigegeben",
@@ -84,8 +90,9 @@
       "display_ready": "{display} ist bereit. Einstellungen: Seitenleiste HA Panel."
     },
     "error": {
-      "unreachable": "Port 5555 ist weiterhin nicht erreichbar.",
-      "invalid_host": "Keine gültige IP-Adresse."
+      "unreachable": "Der adb-Port ist weiterhin nicht erreichbar.",
+      "invalid_host": "Keine gültige IP-Adresse.",
+      "invalid_port": "Port von 1024 bis 65535 eingeben."
     }
   },
   "entity": {
@@ -662,7 +669,13 @@
         "step": {
           "adb": {
             "title": "adb an {display} einschalten",
-            "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht.\n\nadb am Display einschalten (einmalig):\n1. Einstellungen › Allgemein › Über das Gerät: Zeilen Firmware (F) und Hardware (H) antippen – ab Firmware 2.8.4, alle Modelle: H F H H F F F F (höchstens 2 s Pause), ältere Firmware: F H F F H F H H. Ist der Debug-Modus schon an, schaltet die Folge ihn wieder aus. Es öffnen sich die Shelly-Entwickleroptionen; ganz unten „Open Android settings“.\n2. Entwickleroptionen: USB-Debugging einschalten.\n3. Rechner per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`. Ab Firmware 2.8.5 (X2i u. a.) reicht stattdessen „ADB über WLAN aktivieren“ in den Entwickleroptionen – ohne Rechner.\n\nEin Original-Wall-Display (nur Shelly-App Stargate) braucht zuerst den Jailbreak. Absenden prüft erneut."
+            "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht.\n\nadb am Display einschalten (einmalig):\n1. Einstellungen › Allgemein › Über das Gerät: Zeilen Firmware (F) und Hardware (H) antippen – ab Firmware 2.8.4, alle Modelle: H F H H F F F F (höchstens 2 s Pause), ältere Firmware: F H F F H F H H. Ist der Debug-Modus schon an, schaltet die Folge ihn wieder aus. Es öffnen sich die Shelly-Entwickleroptionen; ganz unten „Open Android settings“.\n2. Entwickleroptionen: USB-Debugging einschalten.\n3. Rechner per USB anschließen, `adb devices` ausführen, am Display bestätigen, dann `adb tcpip 5555`. Ab Firmware 2.8.5 (X2i u. a.) reicht stattdessen „ADB über WLAN aktivieren“ in den Entwickleroptionen – ohne Rechner.\n\nEin Original-Wall-Display (nur Shelly-App Stargate) braucht zuerst den Jailbreak. Absenden prüft erneut.",
+            "data": {
+              "port": "adb-Port"
+            },
+            "data_description": {
+              "port": "Meist 5555. Nur ändern, wenn eine andere App Netzwerk-adb auf einem anderen Port anbietet (z. B. Glassworks: 5556)."
+            }
           },
           "pair_failed": {
             "title": "adb an {display} nicht freigegeben",
@@ -693,7 +706,8 @@
           "install_failed": "Installation auf {display} fehlgeschlagen: {error}"
         },
         "error": {
-          "unreachable": "Port 5555 ist weiterhin nicht erreichbar."
+          "unreachable": "Der adb-Port ist weiterhin nicht erreichbar.",
+          "invalid_port": "Port von 1024 bis 65535 eingeben."
         }
       }
     },
@@ -955,7 +969,13 @@
       },
       "adb": {
         "title": "adb an {display} einschalten",
-        "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht. adb am Display einmalig einschalten:\n\n**Shelly Wall Display:** Einstellungen › Allgemein › Über das Gerät: Zeilen Firmware (F) und Hardware (H) antippen – ab Firmware 2.8.4, alle Modelle: H F H H F F F F (höchstens 2 s Pause), ältere Firmware: F H F F H F H H. Ist der Debug-Modus schon an, schaltet die Folge ihn wieder aus. In den Shelly-Entwickleroptionen ganz unten „Open Android settings“, dort USB-Debugging einschalten. Rechner per USB anschließen, `adb devices`, am Display bestätigen, dann `adb tcpip 5555`. Ab Firmware 2.8.5 (X2i u. a.) reicht stattdessen „ADB über WLAN aktivieren“ in den Entwickleroptionen – ohne Rechner. Ein Original-Wall-Display (nur Stargate) braucht zuerst den Jailbreak.\n\n**Sonoff NSPanel Pro Gen1:** in der eWeLink-App in den Einstellungen des Panels die Geräte-ID 8× antippen (Entwicklermodus), dann ADB einschalten. Hinweis: Sonoff beendet damit Garantie und Firmware-Updates; das Panel nimmt adb ohne Rückfrage an, nur im vertrauten Netz betreiben.\n\n**Sonoff NSPanel Pro Gen2:** am Panel Einstellungen › Info, die Geräteinfo mehrfach antippen, bis „ADB aktivieren“ erscheint.\n\n**Android-Tablet:** Einstellungen › Über das Tablet › 7× auf Build-Nummer tippen, in den Entwickleroptionen USB-Debugging einschalten. Per USB `adb devices`, am Tablet bestätigen, dann `adb tcpip 5555`. „Debugging über WLAN“ allein reicht nicht (wechselnder Port).{fw_note}\n\nAbsenden prüft erneut."
+        "description": "HA Panel installiert über adb im WLAN (Port 5555), aber {display} ({ip}) antwortet dort nicht. adb am Display einmalig einschalten:\n\n**Shelly Wall Display:** Einstellungen › Allgemein › Über das Gerät: Zeilen Firmware (F) und Hardware (H) antippen – ab Firmware 2.8.4, alle Modelle: H F H H F F F F (höchstens 2 s Pause), ältere Firmware: F H F F H F H H. Ist der Debug-Modus schon an, schaltet die Folge ihn wieder aus. In den Shelly-Entwickleroptionen ganz unten „Open Android settings“, dort USB-Debugging einschalten. Rechner per USB anschließen, `adb devices`, am Display bestätigen, dann `adb tcpip 5555`. Ab Firmware 2.8.5 (X2i u. a.) reicht stattdessen „ADB über WLAN aktivieren“ in den Entwickleroptionen – ohne Rechner. Ein Original-Wall-Display (nur Stargate) braucht zuerst den Jailbreak.\n\n**Sonoff NSPanel Pro Gen1:** in der eWeLink-App in den Einstellungen des Panels die Geräte-ID 8× antippen (Entwicklermodus), dann ADB einschalten. Hinweis: Sonoff beendet damit Garantie und Firmware-Updates; das Panel nimmt adb ohne Rückfrage an, nur im vertrauten Netz betreiben.\n\n**Sonoff NSPanel Pro Gen2:** am Panel Einstellungen › Info, die Geräteinfo mehrfach antippen, bis „ADB aktivieren“ erscheint.\n\n**Android-Tablet:** Einstellungen › Über das Tablet › 7× auf Build-Nummer tippen, in den Entwickleroptionen USB-Debugging einschalten. Per USB `adb devices`, am Tablet bestätigen, dann `adb tcpip 5555`. „Debugging über WLAN“ allein reicht nicht (wechselnder Port).{fw_note}\n\nAbsenden prüft erneut.",
+        "data": {
+          "port": "adb-Port"
+        },
+        "data_description": {
+          "port": "Meist 5555. Nur ändern, wenn eine andere App Netzwerk-adb auf einem anderen Port anbietet (z. B. Glassworks: 5556)."
+        }
       },
       "pair_failed": {
         "title": "adb an {display} nicht freigegeben",
@@ -986,8 +1006,9 @@
       "install_failed": "Installation auf {display} fehlgeschlagen: {error}"
     },
     "error": {
-      "unreachable": "Port 5555 ist weiterhin nicht erreichbar.",
-      "invalid_host": "Keine gültige IP-Adresse."
+      "unreachable": "Der adb-Port ist weiterhin nicht erreichbar.",
+      "invalid_host": "Keine gültige IP-Adresse.",
+      "invalid_port": "Port von 1024 bis 65535 eingeben."
     }
   },
   "selector": {

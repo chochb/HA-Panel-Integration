@@ -13,6 +13,13 @@ Activez adb comme décrit dans [Installation](Installation.md). Après une réin
 </details>
 
 <details>
+<summary>Une autre app utilise un autre port adb (p. ex. Glassworks : 5556)</summary>
+
+Saisissez le port dans **HA Panel › écran › Système › Maintenance à distance › Port adb** (par défaut 5555). Installation, mises à jour et redémarrage l’utilisent ensuite. Pour un nouvel écran, saisissez-le à l’étape adb de l’assistant. Glassworks bloque 5555 ; activez l’adb réseau sur sa page de gestion (port 8099) sous *Security*, puis confirmez une fois « Autoriser le débogage USB ? » avec *Toujours autoriser*.
+
+</details>
+
+<details>
 <summary>Réparation « autoriser l’accès adb sur le panneau »</summary>
 
 Confirmez « Autoriser le débogage USB ? » avec *Toujours autoriser*. Pas de demande : lancez l’action **HA Panel: allow adb access**.

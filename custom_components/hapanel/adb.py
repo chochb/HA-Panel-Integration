@@ -1,7 +1,7 @@
 """Eigener adb-Zugang der Integration (ab 0.31.0, HP-037, Entscheidung 22.11.2026).
 
 Installation, Update, Rechte und Einstellungen über eine eigene adb-Verbindung (Bibliothek adb-shell) zum Display
-(Port 5555, IP aus der Anmeldung der App bzw. dem Kandidaten). Der Schlüssel liegt in /config/.storage/hapanel_adbkey(.pub)
+(Port 5555, ab 3.1.8b3 je Display einstellbar; IP aus der Anmeldung der App bzw. dem Kandidaten). Der Schlüssel liegt in /config/.storage/hapanel_adbkey(.pub)
 und wird beim ersten Bedarf erzeugt. Ein neuer Schlüssel muss am Display einmal bestätigt werden („USB-Debugging
 zulassen?“ → „Immer zulassen“); bis dahin weist die Reparatur „adb freigeben“ darauf hin.
 """
@@ -20,12 +20,55 @@ from homeassistant.core import HomeAssistant
 _LOGGER = logging.getLogger(__name__)
 
 KEY_FILE = ".storage/hapanel_adbkey"
-PORT = 5555
+PORT = 5555  # Vorgabe; ab 3.1.8b3 je Display einstellbar (devices[id]["adb_port"], port_for)
+PORT_MIN, PORT_MAX = 1024, 65535
 INSTALL_TRANSPORT_TIMEOUT = 30.0  # je Versuch (bis 0.43.0: 60 s, ein Versuch)
 INSTALL_ATTEMPTS = 3  # ab 0.56.6: XL bleibt gelegentlich zweimal hintereinander hängen (29.11.2026)
 REMOTE_APK = "/data/local/tmp/hapanel.apk"
 _KEY_LOCK = asyncio.Lock()
 _INSTALL_LOCK = asyncio.Lock()
+
+
+# ab 3.1.8b3: abweichender adb-Port je IP. Andere Apps können 5555 belegen (z. B. Glassworks: Netz-adb nur auf 5556).
+# _DEVICE_PORTS spiegelt devices[id]["adb_port"] (DeviceHub.sync_adb_ports), _SETUP_PORTS kommt aus dem
+# Einrichtungsassistenten, solange das Display noch kein Gerät ist.
+_DEVICE_PORTS: dict[str, int] = {}
+_SETUP_PORTS: dict[str, int] = {}
+
+
+def valid_port(value: Any) -> int | None:
+    """Port aus einer Eingabe; None = leer bzw. Vorgabe 5555. ValueError außerhalb 1024–65535."""
+    if value in (None, ""):
+        return None
+    port = int(float(value))
+    if not PORT_MIN <= port <= PORT_MAX:
+        raise ValueError(f"adb port must be {PORT_MIN} to {PORT_MAX}")
+    return None if port == PORT else port
+
+
+def set_device_ports(ports: dict[str, int]) -> None:
+    """Ports aller bekannten Displays (IP → Port) übernehmen."""
+    _DEVICE_PORTS.clear()
+    _DEVICE_PORTS.update({h: p for h, p in ports.items() if h and p and p != PORT})
+
+
+def set_setup_port(host: str, port: int | None) -> None:
+    """Port für ein Display im Einrichtungsassistenten (noch ohne Gerät)."""
+    if not host:
+        return
+    if port and port != PORT:
+        _SETUP_PORTS[host] = port
+    else:
+        _SETUP_PORTS.pop(host, None)
+
+
+def setup_port(host: str | None) -> int | None:
+    return _SETUP_PORTS.get(host or "")
+
+
+def port_for(host: str | None) -> int:
+    """adb-Port eines Displays: eingestellt am Gerät, sonst aus der Einrichtung, sonst 5555."""
+    return _DEVICE_PORTS.get(host or "") or _SETUP_PORTS.get(host or "") or PORT
 
 
 class AdbError(Exception):
@@ -76,7 +119,7 @@ async def _async_connect(hass: HomeAssistant, host: str, auth_timeout: float) ->
         raise AdbError("unreachable", "adb-shell fehlt") from err
 
     signer = await async_signer(hass)  # AdbError, falls adb-shell fehlt
-    device = AdbDeviceTcpAsync(host, PORT, default_transport_timeout_s=10.0)
+    device = AdbDeviceTcpAsync(host, port_for(host), default_transport_timeout_s=10.0)
     try:
         ok = await device.connect(rsa_keys=[signer], auth_timeout_s=auth_timeout)
     except DeviceAuthError as err:
@@ -96,9 +139,9 @@ async def _async_connect(hass: HomeAssistant, host: str, auth_timeout: float) ->
 
 
 async def async_port_open(host: str, timeout: float = 5.0) -> bool:
-    """Lauscht adb am Display auf 5555 (nur TCP-Verbindung, ohne adb-Anmeldung)."""
+    """Lauscht adb am Display auf seinem Port (Vorgabe 5555; nur TCP-Verbindung, ohne adb-Anmeldung)."""
     try:
-        _reader, writer = await asyncio.wait_for(asyncio.open_connection(host, PORT), timeout)
+        _reader, writer = await asyncio.wait_for(asyncio.open_connection(host, port_for(host)), timeout)
     except (OSError, asyncio.TimeoutError):
         return False
     writer.close()

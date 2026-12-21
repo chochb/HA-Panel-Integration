@@ -13,6 +13,13 @@ Switch on adb as in [Installation](Installation.md). After a factory reset it is
 </details>
 
 <details>
+<summary>Another app uses a different adb port (e.g. Glassworks: 5556)</summary>
+
+Enter the port in **HA Panel › display › System › Remote maintenance › adb port** (default 5555). Installation, updates and restart then use it. When setting up a new display, enter it in the wizard's adb step. Glassworks blocks 5555; turn on network adb in its manage page (port 8099) under *Security*, then confirm “Allow USB debugging?” once with *Always allow*.
+
+</details>
+
+<details>
 <summary>Repair “allow adb access on the display”</summary>
 
 Confirm “Allow USB debugging?” with *Always allow*. No prompt shown: run the action **HA Panel: allow adb access**.

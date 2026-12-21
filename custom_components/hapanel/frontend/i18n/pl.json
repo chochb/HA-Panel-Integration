@@ -1292,5 +1292,7 @@
   "Geladen: {0}": "Wczytane: {0}",
   "Lädt nicht: {0}": "Nie wczytuje się: {0}",
   "Wird vom Display geladen …": "Wyświetlacz je wczytuje …",
-  "Bei Aktivwort 1 oder 2 wählen": "Wybierz je jako słowo aktywujące 1 lub 2"
+  "Bei Aktivwort 1 oder 2 wählen": "Wybierz je jako słowo aktywujące 1 lub 2",
+  "adb-Port": "Port adb",
+  "Meist 5555. Nur ändern, wenn eine andere App Netzwerk-adb auf einem anderen Port anbietet (z. B. Glassworks: 5556).": "Zwykle 5555. Zmień tylko, jeśli inna aplikacja udostępnia sieciowe adb na innym porcie (np. Glassworks: 5556)."
 }

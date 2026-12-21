@@ -584,7 +584,13 @@
         "step": {
           "adb": {
             "title": "Attiva adb su {display}",
-            "description": "HA Panel si installa tramite adb su Wi-Fi (porta 5555), ma {display} ({ip}) non risponde lì.\n\nAttiva adb sul display (una sola volta):\n1. Impostazioni › Generale › Info dispositivo: tocca le righe Firmware (F) e Hardware (H) – dal firmware 2.8.4, tutti i modelli: H F H H F F F F (max 2 s tra i tocchi), firmware precedente: F H F F H F H H. Se il debug è già attivo, la sequenza lo disattiva. Si aprono le opzioni sviluppatore Shelly; in fondo tocca “Apri impostazioni Android”.\n2. Opzioni sviluppatore: attiva Debug USB.\n3. Collega un computer via USB, esegui `adb devices`, conferma sul display, poi `adb tcpip 5555`. Dal firmware 2.8.5 (X2i e altri) basta attivare “Enable ADB over WiFi” nelle opzioni sviluppatore, senza computer.\n\nUn Wall Display originale (solo app Shelly Stargate) richiede prima il jailbreak. Invia per verificare di nuovo."
+            "description": "HA Panel si installa tramite adb su Wi-Fi (porta 5555), ma {display} ({ip}) non risponde lì.\n\nAttiva adb sul display (una sola volta):\n1. Impostazioni › Generale › Info dispositivo: tocca le righe Firmware (F) e Hardware (H) – dal firmware 2.8.4, tutti i modelli: H F H H F F F F (max 2 s tra i tocchi), firmware precedente: F H F F H F H H. Se il debug è già attivo, la sequenza lo disattiva. Si aprono le opzioni sviluppatore Shelly; in fondo tocca “Apri impostazioni Android”.\n2. Opzioni sviluppatore: attiva Debug USB.\n3. Collega un computer via USB, esegui `adb devices`, conferma sul display, poi `adb tcpip 5555`. Dal firmware 2.8.5 (X2i e altri) basta attivare “Enable ADB over WiFi” nelle opzioni sviluppatore, senza computer.\n\nUn Wall Display originale (solo app Shelly Stargate) richiede prima il jailbreak. Invia per verificare di nuovo.",
+            "data": {
+              "port": "Porta adb"
+            },
+            "data_description": {
+              "port": "Di solito 5555. Cambiala solo se un’altra app offre adb di rete su un’altra porta (ad es. Glassworks: 5556)."
+            }
           },
           "pair_failed": {
             "title": "adb non consentito su {display}",
@@ -615,7 +621,8 @@
           "install_failed": "Installazione su {display} non riuscita: {error}"
         },
         "error": {
-          "unreachable": "La porta 5555 non è ancora raggiungibile."
+          "unreachable": "La porta adb non è ancora raggiungibile.",
+          "invalid_port": "Inserisci una porta da 1024 a 65535."
         }
       }
     },
@@ -877,7 +884,13 @@
       },
       "adb": {
         "title": "Attiva adb su {display}",
-        "description": "HA Panel si installa tramite adb via Wi-Fi (porta 5555), ma {display} ({ip}) non risponde lì. Attiva adb una volta sul display:\n\n**Shelly Wall Display:** Impostazioni › Generale › Info dispositivo: tocca le righe Firmware (F) e Hardware (H) – dal firmware 2.8.4, tutti i modelli: H F H H F F F F (max 2 s tra i tocchi), firmware precedente: F H F F H F H H. Se il debug è già attivo, la sequenza lo disattiva. In fondo alle opzioni sviluppatore Shelly, «Open Android settings», poi attiva il debug USB. Collega un computer via USB, `adb devices`, conferma sul display, poi `adb tcpip 5555`. Dal firmware 2.8.5 (X2i e altri) basta attivare “Enable ADB over WiFi” nelle opzioni sviluppatore, senza computer. Un Wall Display originale (solo Stargate) richiede prima il jailbreak.\n\n**Sonoff NSPanel Pro Gen1:** nell'app eWeLink apri le impostazioni del pannello e tocca 8 volte l'ID dispositivo (modalità sviluppatore), poi attiva ADB. Nota: Sonoff termina così garanzia e aggiornamenti firmware; il pannello accetta adb senza conferma, usalo solo in una rete fidata.\n\n**Sonoff NSPanel Pro Gen2:** sul pannello Impostazioni › Info, tocca più volte le info del dispositivo finché compare «Attiva ADB».\n\n**Tablet Android:** Impostazioni › Info tablet › tocca 7 volte il numero build, attiva il debug USB nelle opzioni sviluppatore. Via USB `adb devices`, conferma sul tablet, poi `adb tcpip 5555`. Il «debug wireless» da solo non basta (porta variabile).{fw_note}\n\nInvia controlla di nuovo."
+        "description": "HA Panel si installa tramite adb via Wi-Fi (porta 5555), ma {display} ({ip}) non risponde lì. Attiva adb una volta sul display:\n\n**Shelly Wall Display:** Impostazioni › Generale › Info dispositivo: tocca le righe Firmware (F) e Hardware (H) – dal firmware 2.8.4, tutti i modelli: H F H H F F F F (max 2 s tra i tocchi), firmware precedente: F H F F H F H H. Se il debug è già attivo, la sequenza lo disattiva. In fondo alle opzioni sviluppatore Shelly, «Open Android settings», poi attiva il debug USB. Collega un computer via USB, `adb devices`, conferma sul display, poi `adb tcpip 5555`. Dal firmware 2.8.5 (X2i e altri) basta attivare “Enable ADB over WiFi” nelle opzioni sviluppatore, senza computer. Un Wall Display originale (solo Stargate) richiede prima il jailbreak.\n\n**Sonoff NSPanel Pro Gen1:** nell'app eWeLink apri le impostazioni del pannello e tocca 8 volte l'ID dispositivo (modalità sviluppatore), poi attiva ADB. Nota: Sonoff termina così garanzia e aggiornamenti firmware; il pannello accetta adb senza conferma, usalo solo in una rete fidata.\n\n**Sonoff NSPanel Pro Gen2:** sul pannello Impostazioni › Info, tocca più volte le info del dispositivo finché compare «Attiva ADB».\n\n**Tablet Android:** Impostazioni › Info tablet › tocca 7 volte il numero build, attiva il debug USB nelle opzioni sviluppatore. Via USB `adb devices`, conferma sul tablet, poi `adb tcpip 5555`. Il «debug wireless» da solo non basta (porta variabile).{fw_note}\n\nInvia controlla di nuovo.",
+        "data": {
+          "port": "Porta adb"
+        },
+        "data_description": {
+          "port": "Di solito 5555. Cambiala solo se un’altra app offre adb di rete su un’altra porta (ad es. Glassworks: 5556)."
+        }
       },
       "pair_failed": {
         "title": "adb non consentito su {display}",
@@ -908,8 +921,9 @@
       "install_failed": "Installazione su {display} non riuscita: {error}"
     },
     "error": {
-      "unreachable": "La porta 5555 non è ancora raggiungibile.",
-      "invalid_host": "Indirizzo IP non valido."
+      "unreachable": "La porta adb non è ancora raggiungibile.",
+      "invalid_host": "Indirizzo IP non valido.",
+      "invalid_port": "Inserisci una porta da 1024 a 65535."
     }
   }
 }

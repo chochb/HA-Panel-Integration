@@ -1292,5 +1292,7 @@
   "Geladen: {0}": "Načítané: {0}",
   "Lädt nicht: {0}": "Nenačíta sa: {0}",
   "Wird vom Display geladen …": "Displej ho načítava …",
-  "Bei Aktivwort 1 oder 2 wählen": "Zvoľte ho ako aktivačné slovo 1 alebo 2"
+  "Bei Aktivwort 1 oder 2 wählen": "Zvoľte ho ako aktivačné slovo 1 alebo 2",
+  "adb-Port": "Port adb",
+  "Meist 5555. Nur ändern, wenn eine andere App Netzwerk-adb auf einem anderen Port anbietet (z. B. Glassworks: 5556).": "Zvyčajne 5555. Zmeňte len vtedy, ak iná aplikácia ponúka sieťové adb na inom porte (napr. Glassworks: 5556)."
 }

@@ -13,6 +13,13 @@ adb wie unter [Installation](Installation.md) einschalten. Nach einem Werksreset
 </details>
 
 <details>
+<summary>Eine andere App nutzt einen anderen adb-Port (z. B. Glassworks: 5556)</summary>
+
+Port unter **HA Panel › Display › System › Fernwartung › adb-Port** eintragen (Standard 5555). Installation, Updates und Neustart nutzen ihn dann. Beim Einrichten eines neuen Displays im adb-Schritt des Assistenten eintragen. Glassworks sperrt 5555; Netzwerk-adb auf seiner Verwaltungsseite (Port 8099) unter *Security* einschalten, dann „USB-Debugging zulassen?“ einmal mit *Immer zulassen* bestätigen.
+
+</details>
+
+<details>
 <summary>Reparatur „adb-Zugriff am Display erlauben“</summary>
 
 „USB-Debugging zulassen?“ mit *Immer zulassen* bestätigen. Kommt keine Abfrage: Aktion **HA Panel: adb-Zugriff erlauben** ausführen.

@@ -128,10 +128,45 @@ class DeviceHub:
             dev.pop("debug", None)
             dev.pop("debug_result", None)
         self._loaded = True
+        self.sync_adb_ports()
+
+    # --- adb-Port je Display (ab 3.1.8b3) ---
+    # Andere Apps können 5555 belegen (Glassworks gibt Netz-adb nur auf 5556 frei). devices[id]["adb_port"] fehlt = 5555.
+
+    def adb_port(self, dev_id: str) -> int:
+        from . import adb as adb_mod  # noqa: PLC0415
+
+        return int((self.devices.get(dev_id) or {}).get("adb_port") or adb_mod.PORT)
+
+    @callback
+    def sync_adb_ports(self) -> None:
+        """Ports aller Displays an adb.py geben (Schlüssel IP; nach Laden, Anmelden und Ändern)."""
+        from . import adb as adb_mod  # noqa: PLC0415
+
+        adb_mod.set_device_ports({((d.get("network") or {}).get("ip") or ""): int(d.get("adb_port") or 0)
+                                  for d in self.devices.values() if d.get("adb_port")})
+
+    async def async_set_adb_port(self, dev_id: str, value: object) -> None:
+        """Einstellung „adb-Port“: leer bzw. 5555 = Vorgabe; danach Zustand neu prüfen."""
+        from . import adb as adb_mod  # noqa: PLC0415
+
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        port = adb_mod.valid_port(value)
+        if port:
+            dev["adb_port"] = port
+        else:
+            dev.pop("adb_port", None)
+        self._save()
+        self.sync_adb_ports()
+        self.hass.async_create_task(self.async_adb_refresh(dev_id))
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "saver", "density", "screen", "adb_wanted", "order", "on_device", "off_device")
+                    "saver", "density", "screen", "adb_wanted", "adb_port", "order", "on_device", "off_device")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -372,12 +407,18 @@ class DeviceHub:
             entry["update_channel"] = default_channel(self.devices)
         if dev_id in self.setup_targets:
             entry["target"] = self.setup_targets.pop(dev_id)
+        # ab 3.1.8b3: im Einrichtungsassistenten gewählter adb-Port (z. B. 5556 neben Glassworks)
+        from . import adb as adb_mod  # noqa: PLC0415
+
+        if not entry.get("adb_port") and adb_mod.setup_port(net.get("ip")):
+            entry["adb_port"] = adb_mod.setup_port(net.get("ip"))
         # Soll-Dashboard liegt in der Integration; beim ersten Kontakt übernimmt sie das der App
         if not entry.get("target"):
             entry["target"] = info.get("dashboard") or ""
         self.devices[dev_id] = entry
         self.online[dev_id] = send
         self._save()
+        self.sync_adb_ports()
         self._sync_sw_version(dev_id, entry.get("app_version"), entry.get("model"))
         if is_new:
             async_dispatcher_send(self.hass, SIGNAL_NEW_DEVICE, dev_id)
@@ -1041,7 +1082,7 @@ class DeviceHub:
         async_dispatcher_send(self.hass, SIGNAL_GESTURE, dev_id, kind, gesture)
 
     # --- adb am Display (ab 0.32.0, HP-047) ---
-    # Die App schaltet adb (adb_enabled, Port bleibt 5555). Maßgeblich ist, ob Port 5555 lauscht.
+    # Die App schaltet adb (adb_enabled, Port bleibt). Maßgeblich ist, ob der adb-Port (Vorgabe 5555, adb_port) lauscht.
 
     def adb_via(self, dev_id: str) -> str | None:
         return "app" if (self.adb.get(dev_id) or {}).get("control") else None

@@ -3094,6 +3094,10 @@ class HaPanelPanel extends HTMLElement {
     const c = remote.content;
     const adb = this._r(d, "adb");
     if (adb) c.append(adb);
+    // ab 3.1.8b3: adb-Port je Display (Vorgabe 5555; andere Apps wie Glassworks geben Netz-adb nur auf 5556 frei)
+    const ap = d.settings?.adb_port;
+    if (ap) c.append(this._row(this._t("adb-Port"), { help: this._t("Meist 5555. Nur ändern, wenn eine andere App Netzwerk-adb auf einem anderen Port anbietet (z. B. Glassworks: 5556).") },
+      this._num(ap.value, { min: ap.min, max: ap.max, step: 1 }, (v) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "adb_port", value: v }))));
     if (shelly) c.append(this._row(stargate ? this._t("Zu HA Panel wechseln") : this._t("Zu Shelly Stargate wechseln"),
       { help: stargate ? this._t("HA Panel wieder als Startbildschirm, Shelly-Eintrag wird deaktiviert") : this._t("Shelly-App als Startbildschirm; adb bleibt an, damit HA Panel zurückschalten kann") },
       act(stargate ? "hapanel" : "stargate", this._t("Umschalten"))));

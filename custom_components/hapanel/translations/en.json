@@ -28,7 +28,13 @@
       },
       "adb": {
         "title": "Enable adb on {display}",
-        "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there. Turn on adb on the display once:\n\n{guide}{fw_note}\n\nSubmit checks again."
+        "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there. Turn on adb on the display once:\n\n{guide}{fw_note}\n\nSubmit checks again.",
+        "data": {
+          "port": "adb port"
+        },
+        "data_description": {
+          "port": "Usually 5555. Change it only if another app uses a different port for network adb (e.g. Glassworks: 5556)."
+        }
       },
       "pair_failed": {
         "title": "adb not allowed on {display}",
@@ -84,8 +90,9 @@
       "display_ready": "{display} is ready. Settings: sidebar HA Panel."
     },
     "error": {
-      "unreachable": "Port 5555 is still not reachable.",
-      "invalid_host": "Not a valid IP address."
+      "unreachable": "The adb port is still not reachable.",
+      "invalid_host": "Not a valid IP address.",
+      "invalid_port": "Enter a port from 1024 to 65535."
     }
   },
   "entity": {
@@ -662,7 +669,13 @@
         "step": {
           "adb": {
             "title": "Enable adb on {display}",
-            "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there.\n\nTurn on adb on the display (once):\n1. Settings › General › About device: tap the Firmware (F) and Hardware (H) rows – from firmware 2.8.4, all models: H F H H F F F F (at most 2 s between taps), older firmware: F H F F H F H H. If debug mode is already on, the sequence switches it off again. The Shelly developer options open; at the bottom tap “Open Android settings”.\n2. Developer options: turn on USB debugging.\n3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`. From firmware 2.8.5 (X2i and others) simply turn on “Enable ADB over WiFi” in the developer options instead – no computer needed.\n\nAn original Wall Display (Shelly app Stargate only) needs the jailbreak first. Submit to check again."
+            "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there.\n\nTurn on adb on the display (once):\n1. Settings › General › About device: tap the Firmware (F) and Hardware (H) rows – from firmware 2.8.4, all models: H F H H F F F F (at most 2 s between taps), older firmware: F H F F H F H H. If debug mode is already on, the sequence switches it off again. The Shelly developer options open; at the bottom tap “Open Android settings”.\n2. Developer options: turn on USB debugging.\n3. Connect a computer by USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`. From firmware 2.8.5 (X2i and others) simply turn on “Enable ADB over WiFi” in the developer options instead – no computer needed.\n\nAn original Wall Display (Shelly app Stargate only) needs the jailbreak first. Submit to check again.",
+            "data": {
+              "port": "adb port"
+            },
+            "data_description": {
+              "port": "Usually 5555. Change it only if another app uses a different port for network adb (e.g. Glassworks: 5556)."
+            }
           },
           "pair_failed": {
             "title": "adb not allowed on {display}",
@@ -693,7 +706,8 @@
           "install_failed": "Installation on {display} failed: {error}"
         },
         "error": {
-          "unreachable": "Port 5555 is still not reachable."
+          "unreachable": "The adb port is still not reachable.",
+          "invalid_port": "Enter a port from 1024 to 65535."
         }
       }
     },
@@ -955,7 +969,13 @@
       },
       "adb": {
         "title": "Enable adb on {display}",
-        "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there. Turn on adb on the display once:\n\n**Shelly Wall Display:** Settings › General › About device: tap the Firmware (F) and Hardware (H) rows – from firmware 2.8.4, all models: H F H H F F F F (at most 2 s between taps), older firmware: F H F F H F H H. If debug mode is already on, the sequence switches it off again. At the bottom of the Shelly developer options tap “Open Android settings” and turn on USB debugging there. Connect a computer via USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`. From firmware 2.8.5 (X2i and others) simply turn on “Enable ADB over WiFi” in the developer options instead – no computer needed. An original Wall Display (Stargate only) needs the jailbreak first.\n\n**Sonoff NSPanel Pro Gen1:** in the eWeLink app, open the panel settings and tap the device ID 8 times (developer mode), then turn on ADB. Note: Sonoff ends warranty support and firmware updates for this; the panel accepts adb without confirmation, so only use it on a trusted network.\n\n**Sonoff NSPanel Pro Gen2:** on the panel open Settings › About and tap the device info repeatedly until “Enable ADB” appears.\n\n**Android tablet:** Settings › About tablet › tap Build number 7 times, turn on USB debugging in the developer options. Via USB run `adb devices`, confirm on the tablet, then `adb tcpip 5555`. “Wireless debugging” alone is not enough (changing port).{fw_note}\n\nSubmit checks again."
+        "description": "HA Panel installs via adb over Wi-Fi (port 5555), but {display} ({ip}) does not answer there. Turn on adb on the display once:\n\n**Shelly Wall Display:** Settings › General › About device: tap the Firmware (F) and Hardware (H) rows – from firmware 2.8.4, all models: H F H H F F F F (at most 2 s between taps), older firmware: F H F F H F H H. If debug mode is already on, the sequence switches it off again. At the bottom of the Shelly developer options tap “Open Android settings” and turn on USB debugging there. Connect a computer via USB, run `adb devices`, confirm on the display, then `adb tcpip 5555`. From firmware 2.8.5 (X2i and others) simply turn on “Enable ADB over WiFi” in the developer options instead – no computer needed. An original Wall Display (Stargate only) needs the jailbreak first.\n\n**Sonoff NSPanel Pro Gen1:** in the eWeLink app, open the panel settings and tap the device ID 8 times (developer mode), then turn on ADB. Note: Sonoff ends warranty support and firmware updates for this; the panel accepts adb without confirmation, so only use it on a trusted network.\n\n**Sonoff NSPanel Pro Gen2:** on the panel open Settings › About and tap the device info repeatedly until “Enable ADB” appears.\n\n**Android tablet:** Settings › About tablet › tap Build number 7 times, turn on USB debugging in the developer options. Via USB run `adb devices`, confirm on the tablet, then `adb tcpip 5555`. “Wireless debugging” alone is not enough (changing port).{fw_note}\n\nSubmit checks again.",
+        "data": {
+          "port": "adb port"
+        },
+        "data_description": {
+          "port": "Usually 5555. Change it only if another app uses a different port for network adb (e.g. Glassworks: 5556)."
+        }
       },
       "pair_failed": {
         "title": "adb not allowed on {display}",
@@ -986,8 +1006,9 @@
       "install_failed": "Installation on {display} failed: {error}"
     },
     "error": {
-      "unreachable": "Port 5555 is still not reachable.",
-      "invalid_host": "Not a valid IP address."
+      "unreachable": "The adb port is still not reachable.",
+      "invalid_host": "Not a valid IP address.",
+      "invalid_port": "Enter a port from 1024 to 65535."
     }
   },
   "selector": {

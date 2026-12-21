@@ -28,7 +28,13 @@
       },
       "adb": {
         "title": "Zapnúť adb na {display}",
-        "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá. Raz zapnite adb na displeji:\n\n{guide}{fw_note}\n\nOdoslaním sa kontrola zopakuje."
+        "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá. Raz zapnite adb na displeji:\n\n{guide}{fw_note}\n\nOdoslaním sa kontrola zopakuje.",
+        "data": {
+          "port": "Port adb"
+        },
+        "data_description": {
+          "port": "Zvyčajne 5555. Zmeňte len vtedy, ak iná aplikácia ponúka sieťové adb na inom porte (napr. Glassworks: 5556)."
+        }
       },
       "pair_failed": {
         "title": "adb na {display} nie je povolené",
@@ -84,8 +90,9 @@
       "display_ready": "{display} je pripravený. Nastavenia: bočný panel HA Panel."
     },
     "error": {
-      "unreachable": "Port 5555 stále nie je dostupný.",
-      "invalid_host": "Neplatná IP adresa."
+      "unreachable": "Port adb stále nie je dostupný.",
+      "invalid_host": "Neplatná IP adresa.",
+      "invalid_port": "Zadajte port od 1024 do 65535."
     }
   },
   "entity": {
@@ -662,7 +669,13 @@
         "step": {
           "adb": {
             "title": "Zapnúť adb na {display}",
-            "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá.\n\nZapnite adb na displeji (raz):\n1. Nastavenia › Všeobecné › O zariadení: ťukajte na riadky Firmware (F) a Hardware (H) – od firmvéru 2.8.4, všetky modely: H F H H F F F F (najviac 2 s medzi ťuknutiami), starší firmvér: F H F F H F H H. Ak je režim ladenia už zapnutý, postupnosť ho opäť vypne. Otvoria sa možnosti pre vývojárov Shelly; dole ťuknite na „Open Android settings“.\n2. Možnosti pre vývojárov: zapnite ladenie USB.\n3. Pripojte počítač cez USB, spustite `adb devices`, potvrďte na displeji, potom `adb tcpip 5555`. Od firmvéru 2.8.5 (X2i a ďalšie) namiesto toho stačí v možnostiach pre vývojárov zapnúť „Enable ADB over WiFi“ – bez počítača.\n\nOriginálny Wall Display (len aplikácia Shelly Stargate) najprv potrebuje jailbreak. Odoslaním sa kontrola zopakuje."
+            "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá.\n\nZapnite adb na displeji (raz):\n1. Nastavenia › Všeobecné › O zariadení: ťukajte na riadky Firmware (F) a Hardware (H) – od firmvéru 2.8.4, všetky modely: H F H H F F F F (najviac 2 s medzi ťuknutiami), starší firmvér: F H F F H F H H. Ak je režim ladenia už zapnutý, postupnosť ho opäť vypne. Otvoria sa možnosti pre vývojárov Shelly; dole ťuknite na „Open Android settings“.\n2. Možnosti pre vývojárov: zapnite ladenie USB.\n3. Pripojte počítač cez USB, spustite `adb devices`, potvrďte na displeji, potom `adb tcpip 5555`. Od firmvéru 2.8.5 (X2i a ďalšie) namiesto toho stačí v možnostiach pre vývojárov zapnúť „Enable ADB over WiFi“ – bez počítača.\n\nOriginálny Wall Display (len aplikácia Shelly Stargate) najprv potrebuje jailbreak. Odoslaním sa kontrola zopakuje.",
+            "data": {
+              "port": "Port adb"
+            },
+            "data_description": {
+              "port": "Zvyčajne 5555. Zmeňte len vtedy, ak iná aplikácia ponúka sieťové adb na inom porte (napr. Glassworks: 5556)."
+            }
           },
           "pair_failed": {
             "title": "adb na {display} nie je povolené",
@@ -693,7 +706,8 @@
           "install_failed": "Inštalácia na {display} zlyhala: {error}"
         },
         "error": {
-          "unreachable": "Port 5555 stále nie je dostupný."
+          "unreachable": "Port adb stále nie je dostupný.",
+          "invalid_port": "Zadajte port od 1024 do 65535."
         }
       }
     },
@@ -955,7 +969,13 @@
       },
       "adb": {
         "title": "Zapnúť adb na {display}",
-        "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá. Raz zapnite adb na displeji:\n\n**Shelly Wall Display:** Nastavenia › Všeobecné › O zariadení: ťukajte na riadky Firmware (F) a Hardware (H) – od firmvéru 2.8.4, všetky modely: H F H H F F F F (najviac 2 s medzi ťuknutiami), starší firmvér: F H F F H F H H. Ak je režim ladenia už zapnutý, postupnosť ho opäť vypne. Dole v možnostiach pre vývojárov Shelly ťuknite na „Open Android settings“ a tam zapnite ladenie USB. Pripojte počítač cez USB, spustite `adb devices`, potvrďte na displeji, potom `adb tcpip 5555`. Od firmvéru 2.8.5 (X2i a ďalšie) namiesto toho stačí v možnostiach pre vývojárov zapnúť „Enable ADB over WiFi“ – bez počítača. Originálny Wall Display (len Stargate) najprv potrebuje jailbreak.\n\n**Sonoff NSPanel Pro Gen1:** v aplikácii eWeLink otvorte nastavenia panela a 8-krát ťuknite na ID zariadenia (režim vývojára), potom zapnite ADB. Upozornenie: Sonoff tým ukončí záručnú podporu a aktualizácie firmvéru; panel prijíma adb bez potvrdenia, preto ho používajte len v dôveryhodnej sieti.\n\n**Sonoff NSPanel Pro Gen2:** na paneli otvorte Nastavenia › Informácie a opakovane ťukajte na informácie o zariadení, kým sa nezobrazí „Enable ADB“.\n\n**Tablet s Androidom:** Nastavenia › Informácie o tablete › 7-krát ťuknite na Číslo zostavy, v možnostiach pre vývojárov zapnite ladenie USB. Cez USB spustite `adb devices`, potvrďte na tablete, potom `adb tcpip 5555`. Samotné „Bezdrôtové ladenie“ nestačí (mení port).{fw_note}\n\nOdoslaním sa kontrola zopakuje."
+        "description": "HA Panel sa inštaluje cez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam neodpovedá. Raz zapnite adb na displeji:\n\n**Shelly Wall Display:** Nastavenia › Všeobecné › O zariadení: ťukajte na riadky Firmware (F) a Hardware (H) – od firmvéru 2.8.4, všetky modely: H F H H F F F F (najviac 2 s medzi ťuknutiami), starší firmvér: F H F F H F H H. Ak je režim ladenia už zapnutý, postupnosť ho opäť vypne. Dole v možnostiach pre vývojárov Shelly ťuknite na „Open Android settings“ a tam zapnite ladenie USB. Pripojte počítač cez USB, spustite `adb devices`, potvrďte na displeji, potom `adb tcpip 5555`. Od firmvéru 2.8.5 (X2i a ďalšie) namiesto toho stačí v možnostiach pre vývojárov zapnúť „Enable ADB over WiFi“ – bez počítača. Originálny Wall Display (len Stargate) najprv potrebuje jailbreak.\n\n**Sonoff NSPanel Pro Gen1:** v aplikácii eWeLink otvorte nastavenia panela a 8-krát ťuknite na ID zariadenia (režim vývojára), potom zapnite ADB. Upozornenie: Sonoff tým ukončí záručnú podporu a aktualizácie firmvéru; panel prijíma adb bez potvrdenia, preto ho používajte len v dôveryhodnej sieti.\n\n**Sonoff NSPanel Pro Gen2:** na paneli otvorte Nastavenia › Informácie a opakovane ťukajte na informácie o zariadení, kým sa nezobrazí „Enable ADB“.\n\n**Tablet s Androidom:** Nastavenia › Informácie o tablete › 7-krát ťuknite na Číslo zostavy, v možnostiach pre vývojárov zapnite ladenie USB. Cez USB spustite `adb devices`, potvrďte na tablete, potom `adb tcpip 5555`. Samotné „Bezdrôtové ladenie“ nestačí (mení port).{fw_note}\n\nOdoslaním sa kontrola zopakuje.",
+        "data": {
+          "port": "Port adb"
+        },
+        "data_description": {
+          "port": "Zvyčajne 5555. Zmeňte len vtedy, ak iná aplikácia ponúka sieťové adb na inom porte (napr. Glassworks: 5556)."
+        }
       },
       "pair_failed": {
         "title": "adb na {display} nie je povolené",
@@ -986,8 +1006,9 @@
       "install_failed": "Inštalácia na {display} zlyhala: {error}"
     },
     "error": {
-      "unreachable": "Port 5555 stále nie je dostupný.",
-      "invalid_host": "Neplatná IP adresa."
+      "unreachable": "Port adb stále nie je dostupný.",
+      "invalid_host": "Neplatná IP adresa.",
+      "invalid_port": "Zadajte port od 1024 do 65535."
     }
   },
   "selector": {

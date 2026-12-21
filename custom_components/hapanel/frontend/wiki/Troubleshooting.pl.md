@@ -13,6 +13,13 @@ Włącz adb jak w [Instalacji](Installation.md). Po przywróceniu ustawień fabr
 </details>
 
 <details>
+<summary>Inna aplikacja używa innego portu adb (np. Glassworks: 5556)</summary>
+
+Wpisz port w **HA Panel › wyświetlacz › System › Zdalna konserwacja › Port adb** (domyślnie 5555). Instalacja, aktualizacje i restart używają go wtedy. Przy konfiguracji nowego wyświetlacza wpisz go w kroku adb kreatora. Glassworks blokuje 5555; włącz sieciowe adb na jego stronie zarządzania (port 8099) w *Security* i raz potwierdź „Zezwolić na debugowanie USB?” przyciskiem *Zawsze zezwalaj*.
+
+</details>
+
+<details>
 <summary>Naprawa „zezwól na dostęp adb na wyświetlaczu”</summary>
 
 Potwierdź „Zezwolić na debugowanie USB?” opcją *Zawsze zezwalaj*. Jeśli się nie pojawia: uruchom akcję **HA Panel: allow adb access**.

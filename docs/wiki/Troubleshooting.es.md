@@ -13,6 +13,13 @@ Activa adb como en [Instalación](Installation.md). Tras un restablecimiento de 
 </details>
 
 <details>
+<summary>Otra app usa otro puerto adb (p. ej. Glassworks: 5556)</summary>
+
+Introduce el puerto en **HA Panel › pantalla › Sistema › Mantenimiento remoto › Puerto adb** (por defecto 5555). Instalación, actualizaciones y reinicio lo usan entonces. Al configurar una pantalla nueva, introdúcelo en el paso adb del asistente. Glassworks bloquea 5555; activa adb por red en su página de gestión (puerto 8099) en *Security* y confirma una vez «¿Permitir depuración USB?» con *Permitir siempre*.
+
+</details>
+
+<details>
 <summary>Reparación «permitir acceso adb en la pantalla»</summary>
 
 Confirma «¿Permitir depuración USB?» con *Permitir siempre*. Si no aparece: ejecuta la acción **HA Panel: allow adb access**.

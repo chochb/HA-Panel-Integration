@@ -2,7 +2,8 @@
 
 Gemeinsame Schritte für die Reparatur „HA Panel einrichten“ (Kandidat aus der Integration „shelly“,
 onboard.py) und die Optionen der Integration („Display einrichten“ per IP):
-1. adb: Port 5555 erreichbar? Sonst Anleitung (adb über die Shelly-Firmware einschalten) und erneut prüfen.
+1. adb: Port 5555 erreichbar? Sonst Anleitung (adb über die Shelly-Firmware einschalten) und erneut prüfen. Ab 3.1.8b3
+   ist der Port im Formular wählbar (z. B. 5556 neben Glassworks); das Display übernimmt ihn als Einstellung „adb-Port“.
 2. Freigabe: Verbindung mit dem eigenen Schlüssel, bis zu 60 s auf „Immer zulassen“ am Display warten.
 3. Dashboard wählen (Vorschlag: Name des Bereichs bzw. Displays).
 4. Installieren (installer.async_install mit host): APK, Startbildschirm und Rechte, Port 5555 dauerhaft, Zugang und
@@ -48,17 +49,31 @@ class StandaloneSteps:
     def _finish(self) -> FlowResult:  # pragma: no cover – je Flow
         raise NotImplementedError
 
+    def _adb_schema(self) -> vol.Schema:
+        from homeassistant.helpers.selector import NumberSelector, NumberSelectorConfig, NumberSelectorMode  # noqa: PLC0415
+
+        from . import adb  # noqa: PLC0415
+
+        return vol.Schema({vol.Optional("port", default=adb.port_for(self.host)): NumberSelector(
+            NumberSelectorConfig(min=adb.PORT_MIN, max=adb.PORT_MAX, step=1, mode=NumberSelectorMode.BOX))})
+
     async def async_step_adb(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         """Port prüfen; nicht erreichbar → Anleitung zeigen, Absenden prüft erneut."""
         from . import adb
 
+        if user_input is not None and "port" in user_input:
+            try:
+                adb.set_setup_port(self.host, adb.valid_port(user_input.get("port")))
+            except (TypeError, ValueError):
+                return self.async_show_form(step_id="adb", data_schema=self._adb_schema(), errors={"port": "invalid_port"},
+                                            description_placeholders=self._ph())
         if not await adb.async_port_open(self.host):
             if self._fw_note is None:
                 from . import fw_guard
 
                 self._fw_note = fw_guard.setup_note(self.hass.config.language, await fw_guard.async_firmware(self.hass, self.host))
             errors = {"base": "unreachable"} if user_input is not None else {}
-            return self.async_show_form(step_id="adb", data_schema=vol.Schema({}), errors=errors, description_placeholders=self._ph())
+            return self.async_show_form(step_id="adb", data_schema=self._adb_schema(), errors=errors, description_placeholders=self._ph())
         self._pair_task = None
         return await self.async_step_pair()
 

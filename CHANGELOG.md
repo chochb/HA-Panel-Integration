@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.8b3
+
+Beta. Works with app 3.3.4 and later.
+
+- **adb port per display**: under *System › Remote maintenance › adb port* (default 5555). Needed when another app blocks 5555 and offers network adb on a different port, e.g. Glassworks (5556, switch on under *Security* on its manage page). Installation, updates, restart and the adb switch use the port; installing keeps it after reboots. The setup wizard asks for it in the adb step.
+
 ## 3.1.8b2
 
 Beta. Works with app 3.3.4 and later; the custom wake word needs app 3.3.9b3 – older apps keep listening for the built-in word.

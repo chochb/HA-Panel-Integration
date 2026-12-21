@@ -13,6 +13,13 @@ Zet adb aan zoals in [Installatie](Installation.md). Na een fabrieksreset staat 
 </details>
 
 <details>
+<summary>Een andere app gebruikt een andere adb-poort (bijv. Glassworks: 5556)</summary>
+
+Vul de poort in bij **HA Panel › display › Systeem › Onderhoud op afstand › adb-poort** (standaard 5555). Installatie, updates en herstart gebruiken hem dan. Bij een nieuw display vul je hem in bij de adb-stap van de wizard. Glassworks blokkeert 5555; zet netwerk-adb aan op de beheerpagina (poort 8099) onder *Security* en bevestig „USB-foutopsporing toestaan?” één keer met *Altijd toestaan*.
+
+</details>
+
+<details>
 <summary>Reparatie „adb-toegang op het display toestaan”</summary>
 
 Bevestig „USB-foutopsporing toestaan?” met *Altijd toestaan*. Geen vraag: voer de actie **HA Panel: allow adb access** uit.

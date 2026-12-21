@@ -1292,5 +1292,7 @@
   "Geladen: {0}": "Caricata: {0}",
   "Lädt nicht: {0}": "Non si carica: {0}",
   "Wird vom Display geladen …": "Il display la sta caricando …",
-  "Bei Aktivwort 1 oder 2 wählen": "Sceglila come parola di attivazione 1 o 2"
+  "Bei Aktivwort 1 oder 2 wählen": "Sceglila come parola di attivazione 1 o 2",
+  "adb-Port": "Porta adb",
+  "Meist 5555. Nur ändern, wenn eine andere App Netzwerk-adb auf einem anderen Port anbietet (z. B. Glassworks: 5556).": "Di solito 5555. Cambiala solo se un’altra app offre adb di rete su un’altra porta (ad es. Glassworks: 5556)."
 }

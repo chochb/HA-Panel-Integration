@@ -1292,5 +1292,7 @@
   "Geladen: {0}": "Chargé : {0}",
   "Lädt nicht: {0}": "Ne se charge pas : {0}",
   "Wird vom Display geladen …": "L'écran le charge …",
-  "Bei Aktivwort 1 oder 2 wählen": "Choisissez-le comme mot d'activation 1 ou 2"
+  "Bei Aktivwort 1 oder 2 wählen": "Choisissez-le comme mot d'activation 1 ou 2",
+  "adb-Port": "Port adb",
+  "Meist 5555. Nur ändern, wenn eine andere App Netzwerk-adb auf einem anderen Port anbietet (z. B. Glassworks: 5556).": "Généralement 5555. À modifier seulement si une autre app propose l’adb réseau sur un autre port (p. ex. Glassworks : 5556)."
 }

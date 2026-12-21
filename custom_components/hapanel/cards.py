@@ -54,7 +54,8 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
 # Einstellung entweder in CARDS oder hier steht – neue Einstellungen müssen sich für eine Seite entscheiden.
 NEVER: dict[str, tuple[str, ...]] = {
     "settings": ("adb", "restart_app", "reboot", "reset_ignored", "problems", "bt_proxy", "update_channel", "screen", "saver",
-                 "android_settings", "temp_offset", "settings_access", "settings_pin", "app_update", "auto_mode_source"),
+                 "android_settings", "temp_offset", "settings_access", "settings_pin", "app_update", "auto_mode_source",
+                 "adb_port"),
     "saver": ("enabled",),
 }
 # ab 3.1.5b4: weitere Gruppen, die nur je Abschnitt (ids) übertragen werden – Schlüssel wie im jeweiligen Modul

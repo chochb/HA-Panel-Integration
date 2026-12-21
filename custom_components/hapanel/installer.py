@@ -76,7 +76,7 @@ class _OwnAdb:
 async def adb_open(hass: HomeAssistant, dev_id: str | None, host: str | None) -> AsyncIterator[None]:
     """adb für die Dauer einer Installation offen halten (ab 0.32.0, HP-047).
 
-    Solange gilt der Sollwert nicht; lauscht Port 5555 nicht, schaltet die Integration adb über die App ein und wartet
+    Solange gilt der Sollwert nicht; lauscht der adb-Port (Vorgabe 5555) nicht, schaltet die Integration adb über die App ein und wartet
     bis zu 120 s. Danach gilt wieder der Sollwert.
     """
     from .devices import get_hub
@@ -211,8 +211,14 @@ async def _async_android_sleep_off(adb: Any, host: str) -> None:
         _LOGGER.debug("Android sleep on %s not changed", host, exc_info=True)
 
 
+def _port_rights(host: str | None) -> tuple[str, ...]:
+    """ab 3.1.8b3: Netz-adb bleibt auf dem Port des Displays (eingestellt, z. B. 5556 neben Glassworks; Vorgabe 5555)."""
+    port = adb_mod.port_for(host)
+    return tuple(f"setprop persist.adb.tcp.port {port}" if c == START_RIGHTS[-1] else c for c in START_RIGHTS)
+
+
 async def _async_start_rights(adb: Any) -> None:
-    for cmd in START_RIGHTS + await _async_device_rights(adb):
+    for cmd in _port_rights(getattr(adb, "host", None)) + await _async_device_rights(adb):
         try:
             await adb.async_shell(cmd)
         except Exception:  # noqa: BLE001 – Rechte sind Zusatz; Fehler einzeln übergehen

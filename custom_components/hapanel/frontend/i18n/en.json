@@ -1292,5 +1292,7 @@
   "Geladen: {0}": "Loaded: {0}",
   "Lädt nicht: {0}": "Does not load: {0}",
   "Wird vom Display geladen …": "Display is loading it …",
-  "Bei Aktivwort 1 oder 2 wählen": "Choose it as wake word 1 or 2"
+  "Bei Aktivwort 1 oder 2 wählen": "Choose it as wake word 1 or 2",
+  "adb-Port": "adb port",
+  "Meist 5555. Nur ändern, wenn eine andere App Netzwerk-adb auf einem anderen Port anbietet (z. B. Glassworks: 5556).": "Usually 5555. Change it only if another app uses a different port for network adb (e.g. Glassworks: 5556)."
 }

@@ -40,7 +40,8 @@ PANEL_ONLY = (
 DEFAULT_ON = ("screen", "saver")
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
-EXTRA = ("home_view", "prebuild_pages", "settings_access", "settings_pin", "sub_back_views", "popup")
+EXTRA = ("home_view", "prebuild_pages", "settings_access", "settings_pin", "sub_back_views", "popup",
+         "adb_port")  # ab 3.1.8b3: adb-Port je Display (Vorgabe 5555, z. B. 5556 neben Glassworks)
 # ab 3.1.1b5 (HA-Panel#56): Zugriff auf die lokalen Einstellungen des Displays (App ab 3.3.2b6). Gespeichert in den
 # Bildschirmeinstellungen (gehen bei jedem Verbinden mit); die PIN nur als Hash mit Salz (SHA-256), nie im Klartext.
 # ab 3.1.2b1 (Int#54): „Immer, mit PIN“ (always_pin)
@@ -230,6 +231,10 @@ def describe(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, dict[str, 
     out["settings_access"] = {"domain": "select", "available": True, "value": stored.get("settings_access") or "always",
                               "options": list(SETTINGS_ACCESS)}
     out["settings_pin"] = {"domain": "pin", "available": True, "value": bool(stored.get("settings_pin_hash"))}
+    from . import adb as adb_mod  # noqa: PLC0415
+
+    out["adb_port"] = {"domain": "port", "available": True, "value": hub.adb_port(dev_id), "default": adb_mod.PORT,
+                       "min": adb_mod.PORT_MIN, "max": adb_mod.PORT_MAX}
     return out
 
 
@@ -275,6 +280,9 @@ async def async_set(hass: HomeAssistant, hub: Any, dev_id: str, key: str, value:
         return
     if key == "popup":
         await hub.async_set_screen(dev_id, {"popup": popup_style(value)})
+        return
+    if key == "adb_port":
+        await hub.async_set_adb_port(dev_id, value)
         return
     if key == "prebuild_pages":
         n = -1 if value in (None, "", "auto") else max(-1, min(PREBUILD_MAX, int(float(value))))

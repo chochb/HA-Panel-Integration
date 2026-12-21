@@ -13,6 +13,13 @@ Attiva adb come in [Installazione](Installation.md). Dopo un ripristino di fabbr
 </details>
 
 <details>
+<summary>Un’altra app usa un’altra porta adb (ad es. Glassworks: 5556)</summary>
+
+Inserisci la porta in **HA Panel › display › Sistema › Manutenzione remota › Porta adb** (predefinita 5555). Installazione, aggiornamenti e riavvio la usano poi. Per un nuovo display inseriscila nel passo adb della procedura. Glassworks blocca 5555; attiva adb di rete nella sua pagina di gestione (porta 8099) in *Security*, poi conferma una volta «Consentire il debug USB?» con *Consenti sempre*.
+
+</details>
+
+<details>
 <summary>Riparazione «consenti l’accesso adb sul display»</summary>
 
 Conferma «Consentire il debug USB?» con *Consenti sempre*. Nessuna richiesta: esegui l’azione **HA Panel: allow adb access**.
