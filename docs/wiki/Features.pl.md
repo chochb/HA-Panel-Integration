@@ -41,4 +41,6 @@ Wyższa czułość wykrywa cichszą lub bardziej odległą mowę, ale może czę
 
 Drugie słowo aktywujące: wybierz kolejne słowo w **Drugie słowo aktywujące**. Ma własną czułość, dźwięk, głośność i kolor, a encja **Asystent 2** określa jego asystenta (jak w Voice PE). Oba słowa działają jednocześnie; pytania uzupełniające zostają przy słowie, które rozpoczęło rozmowę.
 
+Szybkie odpowiedzi: jeśli asystent przesyła odpowiedź strumieniowo (agent konwersacji LLM z silnikiem TTS obsługującym streaming, np. Home Assistant Cloud lub Piper), wyświetlacz zaczyna mówić już po pierwszym zdaniu, zamiast czekać na całą odpowiedź. Pozostali asystenci działają jak dotąd.
+
 <!-- /help:voice -->

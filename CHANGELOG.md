@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.8b1
+
+Beta. Works with app 3.3.4 and later; fast voice answers need app 3.3.9b2 – older apps play the answer at the end as before.
+
+- **Voice assistant**: streamed answers start right away (Int#62). If the assistant streams its answer (LLM conversation agent with a streaming TTS engine), the TTS address known at the start of the run is sent to the display as soon as Home Assistant signals that audio is ready (usually after the first sentence); the later address is skipped. Partial text updates are no longer forwarded to the display.
+
 ## 3.1.7
 
 Stable release of 3.1.7b1–3.1.7b6. Works with app 3.3.4 and later; the screensaver preview and the new “Now playing” settings need app 3.3.8 – older apps ignore them.

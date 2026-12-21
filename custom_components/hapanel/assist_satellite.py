@@ -116,6 +116,8 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
         self._task: asyncio.Task | None = None
         self._announce: asyncio.Future | None = None
         self._slot = 0  # ab 3.0.2b5: Platz des zuletzt erkannten Aktivworts (0 = erstes, 1 = zweites)
+        self._tts_url: str | None = None  # ab 3.1.8b1 (Int#62): TTS-Adresse aus run-start
+        self._tts_streamed = False
 
     @property
     def feature(self) -> str | None:
@@ -225,7 +227,18 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
         if event.type == PipelineEventType.STT_VAD_END or event.type == PipelineEventType.STT_END:
             self._end_stream()
         out: dict[str, Any] = {}
-        if event.type == PipelineEventType.STT_END:
+        if event.type == PipelineEventType.RUN_START:
+            # ab 3.1.8b1 (Int#62): TTS-Adresse steht schon beim Start fest; mit Streaming wird sie früh gebraucht
+            self._tts_url = (data.get("tts_output") or {}).get("url")
+            self._tts_streamed = False
+        elif event.type == PipelineEventType.INTENT_PROGRESS:
+            # nur das Startsignal fürs Streaming ans Display, nicht jedes Textstück (chat_log_delta)
+            if not data.get("tts_start_streaming") or not self._tts_url or self._tts_streamed:
+                return
+            self._tts_streamed = True
+            out["url"] = self._tts_url
+            out["streaming"] = True
+        elif event.type == PipelineEventType.STT_END:
             out["text"] = ((data.get("stt_output") or {}).get("text"))
         elif event.type == PipelineEventType.INTENT_END:
             resp = ((data.get("intent_output") or {}).get("response") or {})
@@ -233,6 +246,8 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
             out["continue"] = bool((data.get("intent_output") or {}).get("continue_conversation"))
         elif event.type == PipelineEventType.TTS_END:
             out["url"] = ((data.get("tts_output") or {}).get("url"))
+            if self._tts_streamed:
+                out["streamed"] = True  # Wiedergabe läuft schon (App ab 3.3.9b2 überspringt die Adresse)
         elif event.type == PipelineEventType.ERROR:
             out["message"] = data.get("message")
             out["code"] = data.get("code")

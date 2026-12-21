@@ -49,3 +49,47 @@ def test_second_wake_word_defaults_and_bounds():
     assert cfg["wake_word_2"] == "off" and cfg["sensitivity_2"] == 0
     pl = assist_satellite.payload({"voice": {"wake_word_2": "hey_jarvis", "color_2": "orange"}})["config"]
     assert pl["wake_word_2"] == "hey_jarvis" and pl["color_2"] == "#ff9f1a"
+
+
+def _sat():
+    """Satellit ohne HA-Aufbau: nur on_pipeline_event + _send (Int#62)."""
+    sat = assist_satellite.VoiceSatellite.__new__(assist_satellite.VoiceSatellite)
+    sat._session = "s1"
+    sat._queue = None
+    sat._tts_url = None
+    sat._tts_streamed = False
+    sent = []
+    sat._send = sent.append
+    return sat, sent
+
+
+def test_tts_streaming_sends_url_early():
+    from homeassistant.components.assist_pipeline import PipelineEvent, PipelineEventType as T
+
+    sat, sent = _sat()
+    sat.on_pipeline_event(PipelineEvent(T.RUN_START, {"tts_output": {"url": "/api/tts_proxy/abc.mp3"}}))
+    sat.on_pipeline_event(PipelineEvent(T.INTENT_PROGRESS, {"chat_log_delta": {"content": "Hal"}}))
+    sat.on_pipeline_event(PipelineEvent(T.INTENT_PROGRESS, {"tts_start_streaming": True}))
+    sat.on_pipeline_event(PipelineEvent(T.INTENT_PROGRESS, {"chat_log_delta": {"content": "lo"}}))
+    sat.on_pipeline_event(PipelineEvent(T.TTS_END, {"tts_output": {"url": "/api/tts_proxy/abc.mp3"}}))
+    events = [(m["event"], m["data"]) for m in sent]
+    progress = [d for e, d in events if e == "intent-progress"]
+    assert progress == [{"url": "/api/tts_proxy/abc.mp3", "streaming": True}]  # Textstücke nicht ans Display
+    assert ("tts-end", {"url": "/api/tts_proxy/abc.mp3", "streamed": True}) in events
+
+
+def test_tts_without_streaming_unchanged():
+    from homeassistant.components.assist_pipeline import PipelineEvent, PipelineEventType as T
+
+    sat, sent = _sat()
+    sat.on_pipeline_event(PipelineEvent(T.RUN_START, {"tts_output": {"url": "/u.mp3"}}))
+    sat.on_pipeline_event(PipelineEvent(T.INTENT_END, {"intent_output": {"continue_conversation": True}}))
+    sat.on_pipeline_event(PipelineEvent(T.TTS_END, {"tts_output": {"url": "/u.mp3"}}))
+    events = {m["event"]: m["data"] for m in sent}
+    assert "intent-progress" not in events
+    assert events["intent-end"]["continue"] is True
+    assert events["tts-end"] == {"url": "/u.mp3"}
+    # neue Sitzung setzt den Merker zurück
+    sat.on_pipeline_event(PipelineEvent(T.RUN_START, {}))
+    sat.on_pipeline_event(PipelineEvent(T.INTENT_PROGRESS, {"tts_start_streaming": True}))
+    assert sent[-1]["event"] == "run-start"

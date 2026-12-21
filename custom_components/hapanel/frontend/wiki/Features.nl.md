@@ -41,4 +41,6 @@ Hogere gevoeligheid herkent zachtere of verdere spraak, maar kan vaker per ongel
 
 Tweede activeringswoord: kies onder **Tweede activeringswoord** een extra woord. Het heeft eigen gevoeligheid, geluid, volume en kleur, en de entiteit **Assistent 2** bepaalt zijn assistent (zoals bij Voice PE). Beide woorden zijn tegelijk actief; vervolgvragen blijven bij het woord waarmee het gesprek begon.
 
+Snelle antwoorden: als de assistent zijn antwoord streamt (LLM-gespreksagent met een TTS-engine die streaming ondersteunt, bijv. Home Assistant Cloud of Piper), begint het display al na de eerste zin te spreken in plaats van op het hele antwoord te wachten. Andere assistenten werken zoals voorheen.
+
 <!-- /help:voice -->

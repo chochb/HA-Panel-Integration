@@ -41,4 +41,6 @@ Higher sensitivity detects quieter or more distant speech but may trigger accide
 
 Second wake word: pick a second word under **Second wake word**. It has its own sensitivity, sound, volume and colour, and the entity **Assistant 2** selects its assistant (like Voice PE). Both words are active at the same time; follow-up questions stay with the word that started the conversation.
 
+Fast answers: if the assistant streams its answer (an LLM conversation agent with a TTS engine that supports streaming, e.g. Home Assistant Cloud or Piper), the display starts speaking after the first sentence instead of waiting for the whole answer. Other assistants work as before.
+
 <!-- /help:voice -->

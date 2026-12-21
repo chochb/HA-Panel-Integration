@@ -41,4 +41,6 @@ Una sensibilità più alta rileva voci più deboli o più lontane, ma può attiv
 
 Seconda parola di attivazione: scegli un'altra parola in **Seconda parola di attivazione**. Ha sensibilità, suono, volume e colore propri, e l'entità **Assistente 2** seleziona il suo assistente (come Voice PE). Entrambe le parole sono attive insieme; le domande successive restano legate alla parola che ha avviato la conversazione.
 
+Risposte rapide: se l’assistente trasmette la risposta in streaming (agente di conversazione LLM con un motore TTS che supporta lo streaming, ad es. Home Assistant Cloud o Piper), il display inizia a parlare dopo la prima frase invece di attendere l’intera risposta. Gli altri assistenti funzionano come prima.
+
 <!-- /help:voice -->
