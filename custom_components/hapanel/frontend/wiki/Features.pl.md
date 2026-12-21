@@ -43,4 +43,6 @@ Drugie słowo aktywujące: wybierz kolejne słowo w **Drugie słowo aktywujące*
 
 Szybkie odpowiedzi: jeśli asystent przesyła odpowiedź strumieniowo (agent konwersacji LLM z silnikiem TTS obsługującym streaming, np. Home Assistant Cloud lub Piper), wyświetlacz zaczyna mówić już po pierwszym zdaniu, zamiast czekać na całą odpowiedź. Pozostali asystenci działają jak dotąd.
 
+Własne słowo aktywujące: w **Własne słowo aktywujące** wpisz adres modelu microWakeWord v2, w tym samym formacie co ESPHome: manifest (.json) z modelem .tflite obok. Umieść oba pliki np. w `/config/www/wakewords/` i wpisz `/local/wakewords/hey_aether.json` (pełny adres http(s) też działa). Wyświetlacz raz pobiera i sprawdza model; potem jest on do wyboru pod nazwą z manifestu jako słowo 1 lub 2. Jeśli nie da się go wczytać, wyświetlacz nasłuchuje wbudowanego słowa (*Okay Nabu*, słowo 2 wyłączone), a Home Assistant pokazuje naprawę z przyczyną. Wymaga aplikacji 3.3.9b3 lub nowszej.
+
 <!-- /help:voice -->

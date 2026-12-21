@@ -88,7 +88,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Eigen activeringswoord"
         }
       },
       "auto_mode_source": {
@@ -156,7 +157,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Eigen activeringswoord"
         }
       },
       "voice_tone_2": {
@@ -666,6 +668,10 @@
     "card_error": {
       "title": "{display}: {count} kaart(en) niet weer te geven",
       "description": "Op {display} zijn deze kaarten mislukt en tonen een foutkaart:\n\n{cards}\n\nDe rest van het dashboard werkt. Meld het met de diagnose van het scherm (zie *Meer informatie*) zodat de kaart gerepareerd kan worden."
+    },
+    "custom_wake_word": {
+      "title": "{display}: eigen activeringswoord laadt niet",
+      "description": "HA Panel op {display} kon het eigen activeringswoord van `{url}` niet laden:\n\n`{error}`\n\nTot het laadt, luistert het display naar het ingebouwde woord ({fallback}) (woord 2: uit). Controleer of de URL naar een microWakeWord-v2-manifest (.json) wijst met het .tflite-model ernaast, bijv. in /config/www/wakewords/ als `/local/wakewords/<naam>.json`. De reparatie verdwijnt zodra het model laadt."
     }
   },
   "exceptions": {

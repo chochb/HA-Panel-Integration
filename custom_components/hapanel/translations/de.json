@@ -166,7 +166,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Eigenes Aktivwort"
         }
       },
       "auto_mode_source": {
@@ -234,7 +235,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Eigenes Aktivwort"
         }
       },
       "voice_tone_2": {
@@ -744,6 +746,10 @@
     "card_error": {
       "title": "{display}: {count} Karte(n) nicht darstellbar",
       "description": "Auf {display} sind diese Karten gescheitert und zeigen stattdessen eine Fehlerkarte:\n\n{cards}\n\nDer Rest des Dashboards funktioniert. Bitte mit der Diagnose des Displays melden (siehe *Mehr erfahren*), damit die Karte behoben werden kann."
+    },
+    "custom_wake_word": {
+      "title": "{display}: eigenes Aktivwort lädt nicht",
+      "description": "HA Panel auf {display} konnte das eigene Aktivwort von `{url}` nicht laden:\n\n`{error}`\n\nBis es lädt, hört das Display stattdessen auf das eingebaute Wort ({fallback}) (Aktivwort 2: aus). Prüfe, ob die Adresse auf ein microWakeWord-v2-Manifest (.json) zeigt und das .tflite-Modell daneben liegt, z. B. in /config/www/wakewords/ als `/local/wakewords/<name>.json`. Die Reparatur verschwindet, sobald das Modell lädt."
     }
   },
   "exceptions": {

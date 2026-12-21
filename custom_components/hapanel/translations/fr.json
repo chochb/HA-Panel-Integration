@@ -88,7 +88,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Mot d'activation personnalisé"
         }
       },
       "auto_mode_source": {
@@ -156,7 +157,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Mot d'activation personnalisé"
         }
       },
       "voice_tone_2": {
@@ -666,6 +668,10 @@
     "card_error": {
       "title": "{display} : {count} carte(s) non affichable(s)",
       "description": "Sur {display}, ces cartes ont échoué et affichent une carte d’erreur à la place :\n\n{cards}\n\nLe reste du tableau de bord fonctionne. Signalez-le avec les diagnostics de l’écran (voir *En savoir plus*) pour que la carte soit corrigée."
+    },
+    "custom_wake_word": {
+      "title": "{display} : le mot d'activation personnalisé ne se charge pas",
+      "description": "HA Panel sur {display} n'a pas pu charger le mot d'activation personnalisé depuis `{url}` :\n\n`{error}`\n\nEn attendant, l'écran écoute le mot intégré ({fallback}) (mot 2 : désactivé). Vérifiez que l'URL pointe vers un manifeste microWakeWord v2 (.json) avec son modèle .tflite à côté, p. ex. dans /config/www/wakewords/ sous `/local/wakewords/<nom>.json`. La réparation disparaît dès que le modèle se charge."
     }
   },
   "exceptions": {

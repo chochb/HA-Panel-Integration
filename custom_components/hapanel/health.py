@@ -74,5 +74,6 @@ def async_apply(hass: HomeAssistant, dev_id: str, name: str, health: dict[str, A
 @callback
 def async_clear(hass: HomeAssistant, dev_id: str) -> None:
     """Display entfernt: alle seine Reparaturen weg."""
-    for prefix in (CRASH, SAFE, CARDS):
+    # ab 3.1.8b1: auch die Reparatur „eigenes Aktivwort“ (assist_satellite.REPAIR)
+    for prefix in (CRASH, SAFE, CARDS, "custom_wake_word_"):
         ir.async_delete_issue(hass, DOMAIN, prefix + dev_id)

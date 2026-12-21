@@ -43,4 +43,6 @@ Tweede activeringswoord: kies onder **Tweede activeringswoord** een extra woord.
 
 Snelle antwoorden: als de assistent zijn antwoord streamt (LLM-gespreksagent met een TTS-engine die streaming ondersteunt, bijv. Home Assistant Cloud of Piper), begint het display al na de eerste zin te spreken in plaats van op het hele antwoord te wachten. Andere assistenten werken zoals voorheen.
 
+Eigen activeringswoord: vul onder **Eigen activeringswoord** het adres in van een microWakeWord-v2-model, in hetzelfde formaat als ESPHome: het manifest (.json) met het .tflite-model ernaast. Zet beide bestanden bijv. in `/config/www/wakewords/` en vul `/local/wakewords/hey_aether.json` in (een volledig http(s)-adres werkt ook). Het display downloadt en controleert het model één keer; daarna staat het onder de naam uit het manifest bij woord 1 of 2. Laadt het niet, dan luistert het display naar het ingebouwde woord (*Okay Nabu*, woord 2 uit) en toont Home Assistant een reparatie met de reden. Vereist app 3.3.9b3 of nieuwer.
+
 <!-- /help:voice -->

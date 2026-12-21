@@ -812,7 +812,7 @@ class DeviceHub:
             send(assist_satellite.payload(dev))
 
     async def async_set_voice_config(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
-        """Sprachassistent ändern: enabled, wake_word, sensitivity (0–100), sound, tone, tone_volume. Liefert den neuen Stand."""
+        """Sprachassistent ändern: enabled, wake_word, sensitivity (0–100), sound, tone, tone_volume, custom_url, … Liefert den neuen Stand."""
         from . import assist_satellite
 
         await self.async_load()
@@ -824,7 +824,13 @@ class DeviceHub:
         for key in ("enabled", "sound"):
             if key in changes:
                 cfg[key] = bool(changes[key])
-        if changes.get("wake_word") in assist_satellite.WAKE_WORDS:
+        # ab 3.1.8b1 (Int#59): eigenes Aktivwort per Manifest-URL (leer = aus); erst die URL, dann die Wahl
+        if "custom_url" in changes:
+            cfg["custom_url"] = assist_satellite.clean_url(changes["custom_url"])
+            if changes["custom_url"] and not cfg["custom_url"]:
+                raise ValueError("Wake word URL must start with / or http(s)://")
+        words = assist_satellite.wake_words(dev, cfg["custom_url"])
+        if changes.get("wake_word") in words:
             cfg["wake_word"] = changes["wake_word"]
         if "sensitivity" in changes:
             cfg["sensitivity"] = max(0, min(100, int(changes["sensitivity"])))
@@ -835,7 +841,7 @@ class DeviceHub:
             cfg["tone_volume"] = max(0, min(100, int(changes["tone_volume"])))
         # ab 3.0.2b2: optischer Hinweis und Farbe
         # ab 3.0.2b5: zweites Aktivwort (off = nur eines)
-        if changes.get("wake_word_2") in (*assist_satellite.WAKE_WORDS, "off"):
+        if changes.get("wake_word_2") in (*words, "off"):
             cfg["wake_word_2"] = changes["wake_word_2"]
         if "sensitivity_2" in changes:
             cfg["sensitivity_2"] = max(0, min(100, int(changes["sensitivity_2"])))
@@ -847,12 +853,18 @@ class DeviceHub:
             cfg["color_2"] = changes["color_2"]
         if cfg["wake_word_2"] == cfg["wake_word"]:
             cfg["wake_word_2"] = "off"
+        # URL gelöscht: eigenes Wort fällt auf das eingebaute bzw. „aus“ zurück
+        if cfg["wake_word"] not in words:
+            cfg["wake_word"] = assist_satellite.DEFAULTS["wake_word"]
+        if cfg["wake_word_2"] not in (*words, "off"):
+            cfg["wake_word_2"] = "off"
         if changes.get("visual") in assist_satellite.VISUALS:
             cfg["visual"] = changes["visual"]
         if changes.get("color") in assist_satellite.COLORS:
             cfg["color"] = changes["color"]
         dev["voice"] = cfg
         self._save()
+        assist_satellite.async_custom_repair(self.hass, dev_id, display_name(self.hass, dev_id, dev), dev)
         if cfg["enabled"] != old_enabled:
             async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
@@ -1134,6 +1146,17 @@ class DeviceHub:
         adb = state.pop("adb", None)
         btp = state.pop("bt_proxy", None)
         health = state.pop("health", None)
+        # ab 3.1.8b1 (Int#59, App 3.3.9b2): eigenes Aktivwort geladen? {url, ok, name, error}
+        custom = state.pop("voice_custom", None)
+        if isinstance(custom, dict):
+            from . import assist_satellite
+            st = {"url": str(custom.get("url") or "")[:assist_satellite.MAX_URL], "ok": bool(custom.get("ok")),
+                  "name": str(custom.get("name") or "")[:60], "error": str(custom.get("error") or "")[:300]}
+            if dev.get("voice_custom") != st:
+                dev["voice_custom"] = st
+                self._save()
+                async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+            assist_satellite.async_custom_repair(self.hass, dev_id, display_name(self.hass, dev_id, dev), dev)
         if isinstance(health, dict):
             from . import health as health_mod
             self.health[dev_id] = health

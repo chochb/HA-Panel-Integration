@@ -166,7 +166,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Custom wake word"
         }
       },
       "auto_mode_source": {
@@ -234,7 +235,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Custom wake word"
         }
       },
       "voice_tone_2": {
@@ -741,6 +743,10 @@
     "card_error": {
       "title": "{display}: {count} card(s) could not be shown",
       "description": "On {display}, these cards failed and show an error card instead:\n\n{cards}\n\nThe rest of the dashboard works. Please report it with the diagnostics of the display (see *Learn more*) so the card can be fixed."
+    },
+    "custom_wake_word": {
+      "title": "{display}: custom wake word could not be loaded",
+      "description": "HA Panel on {display} could not load the custom wake word from `{url}`:\n\n`{error}`\n\nUntil it loads, the display listens for the built-in word ({fallback}) instead (wake word 2: off). Check that the URL points to a microWakeWord v2 manifest (.json) with its .tflite model next to it, e.g. in /config/www/wakewords/ as `/local/wakewords/<name>.json`. The repair disappears once the model loads."
     }
   },
   "exceptions": {

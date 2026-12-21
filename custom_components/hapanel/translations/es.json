@@ -88,7 +88,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Palabra de activación propia"
         }
       },
       "auto_mode_source": {
@@ -156,7 +157,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Palabra de activación propia"
         }
       },
       "voice_tone_2": {
@@ -666,6 +668,10 @@
     "card_error": {
       "title": "{display}: no se pudieron mostrar {count} tarjeta(s)",
       "description": "En {display} estas tarjetas fallaron y muestran una tarjeta de error:\n\n{cards}\n\nEl resto del panel funciona. Infórmalo con los diagnósticos de la pantalla (ver *Más información*) para poder corregir la tarjeta."
+    },
+    "custom_wake_word": {
+      "title": "{display}: no se pudo cargar la palabra de activación propia",
+      "description": "HA Panel en {display} no pudo cargar la palabra de activación propia desde `{url}`:\n\n`{error}`\n\nHasta que cargue, la pantalla escucha la palabra integrada ({fallback}) (palabra 2: desactivada). Comprueba que la URL apunta a un manifiesto microWakeWord v2 (.json) con su modelo .tflite al lado, p. ej. en /config/www/wakewords/ como `/local/wakewords/<nombre>.json`. La reparación desaparece en cuanto el modelo carga."
     }
   },
   "exceptions": {

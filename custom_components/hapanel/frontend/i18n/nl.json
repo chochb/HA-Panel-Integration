@@ -1285,5 +1285,12 @@
   "Apps": "Apps",
   "„Wiedergabe läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "„Nu aan het afspelen” verschijnt alleen als een van deze apps op de speler draait (bijv. Apple TV: Muziek, Spotify). Uit = bij elke weergave.",
   "Cover-Verlauf": "Hoesverloop",
-  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Kleurverloop uit de hoes over de foto. 0 % = uit."
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Kleurverloop uit de hoes over de foto. 0 % = uit.",
+  "Eigenes Aktivwort": "Eigen activeringswoord",
+  "Manifest-URL": "Manifest-URL",
+  "microWakeWord-v2-Manifest (.json, wie bei ESPHome); das .tflite-Modell liegt daneben. Dateien z. B. nach /config/www/wakewords/ legen und /local/wakewords/name.json eintragen. Danach ist das Wort bei Aktivwort 1 oder 2 wählbar.": "microWakeWord-v2-manifest (.json, zoals bij ESPHome) met het .tflite-model ernaast. Zet de bestanden bijv. in /config/www/wakewords/ en vul /local/wakewords/naam.json in. Daarna is het woord te kiezen als woord 1 of 2.",
+  "Geladen: {0}": "Geladen: {0}",
+  "Lädt nicht: {0}": "Laadt niet: {0}",
+  "Wird vom Display geladen …": "Display laadt het …",
+  "Bei Aktivwort 1 oder 2 wählen": "Kies het als activeringswoord 1 of 2"
 }

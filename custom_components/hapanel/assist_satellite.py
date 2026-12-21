@@ -12,6 +12,11 @@ Hinweis: Leuchtrand/Blase, App ab 3.2b3) und color (COLORS, Farbe des Aktivworts
 ESPHome/Voice PE: wake_word_2 (off oder WAKE_WORDS), sensitivity_2, tone_2, tone_volume_2, color_2 und eigener Assistent
 (Select „Assistent 2“, unique_id „<dev_id>_2-pipeline“). Die App meldet beim Start das erkannte Wort, danach wählt
 pipeline_entity_id den Assistenten des passenden Platzes.
+
+Ab 3.1.8b1 (Int#59) eigenes Aktivwort wie bei ESPHome: custom_url zeigt auf ein microWakeWord-v2-Manifest (JSON, das
+.tflite daneben; relativ wie „/local/wakewords/hey_aether.json“ oder absolut). Das Display lädt und prüft es selbst
+(App ab 3.3.9b2) und meldet per device/state ``voice_custom`` {url, ok, name, error}. Mit custom_url ist „custom“ für
+Wort 1 und 2 wählbar; lädt das Modell nicht, hört das Display auf das eingebaute Wort und HA zeigt eine Reparatur.
 """
 
 from __future__ import annotations
@@ -44,19 +49,82 @@ COLORS = {"blue": "#4fa3ff", "violet": "#a46bff", "green": "#43c463", "orange": 
           "cyan": "#22c7d6", "pink": "#ff5fa2", "white": "#f2f2f2"}
 DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensitivity": 50, "sound": True,
                             "tone": "blip", "tone_volume": 100, "visual": "off", "color": "blue",
-                            "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet"}
+                            "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet",
+                            "custom_url": ""}
 ANNOUNCE_TIMEOUT = 120.0
+# ab 3.1.8b1 (Int#59): eigenes Aktivwort per Manifest-URL
+CUSTOM = "custom"
+CUSTOM_NAME = "Custom wake word"
+MAX_URL = 500
+
+
+def clean_url(value: Any) -> str:
+    """Manifest-Adresse: relativ zu HA („/local/…“) oder http(s)://…, sonst leer."""
+    url = str(value or "").strip()
+    if len(url) > MAX_URL or any(c.isspace() for c in url):
+        return ""
+    if url.startswith("/") and not url.startswith("//"):
+        return url
+    return url if url.lower().startswith(("http://", "https://")) else ""
+
+
+def custom_name(dev: dict[str, Any], url: str | None = None) -> str:
+    """Name des eigenen Worts aus dem Manifest (meldet das Display), sonst „Custom wake word“."""
+    url = clean_url((dev.get("voice") or {}).get("custom_url")) if url is None else url
+    st = dev.get("voice_custom") if isinstance(dev.get("voice_custom"), dict) else {}
+    if url and st.get("url") == url and st.get("ok") and str(st.get("name") or "").strip():
+        return str(st["name"]).strip()[:60]
+    return CUSTOM_NAME
+
+
+def wake_words(dev: dict[str, Any], url: str | None = None) -> dict[str, str]:
+    """Wählbare Aktivwörter des Displays: eingebaute und, mit custom_url, das eigene."""
+    url = clean_url((dev.get("voice") or {}).get("custom_url")) if url is None else url
+    return {**WAKE_WORDS, CUSTOM: custom_name(dev, url)} if url else dict(WAKE_WORDS)
+
+
+def custom_state(dev: dict[str, Any]) -> str:
+    """Stand des eigenen Worts: off (keine URL oder nicht gewählt), pending, ok, error."""
+    cfg = config(dev)
+    if not cfg["custom_url"] or CUSTOM not in (cfg["wake_word"], cfg["wake_word_2"]):
+        return "off"
+    st = dev.get("voice_custom") if isinstance(dev.get("voice_custom"), dict) else {}
+    if st.get("url") != cfg["custom_url"]:
+        return "pending"
+    return "ok" if st.get("ok") else "error"
+
+
+REPAIR = "custom_wake_word_"
+
+
+@callback
+def async_custom_repair(hass: HomeAssistant, dev_id: str, display: str, dev: dict[str, Any]) -> None:
+    """Reparatur, solange das gewählte eigene Aktivwort auf dem Display nicht lädt (ab 3.1.8b1, Int#59)."""
+    from homeassistant.helpers import issue_registry as ir
+
+    if custom_state(dev) != "error":
+        ir.async_delete_issue(hass, DOMAIN, REPAIR + dev_id)
+        return
+    st = dev.get("voice_custom") or {}
+    ir.async_create_issue(hass, DOMAIN, REPAIR + dev_id, is_fixable=False, is_persistent=False,
+                          severity=ir.IssueSeverity.WARNING, translation_key="custom_wake_word",
+                          learn_more_url="https://github.com/chochb/HA-Panel-Integration/wiki/Features",
+                          translation_placeholders={"display": display, "url": str(st.get("url") or "")[:MAX_URL],
+                                                    "error": str(st.get("error") or "?")[:300],
+                                                    "fallback": WAKE_WORDS[DEFAULTS["wake_word"]]})
 
 
 def config(dev: dict[str, Any]) -> dict[str, Any]:
     cfg = {**DEFAULTS, **(dev.get("voice") or {})}
-    if cfg["wake_word"] not in WAKE_WORDS:
+    cfg["custom_url"] = clean_url(cfg.get("custom_url"))
+    words = wake_words(dev, cfg["custom_url"])
+    if cfg["wake_word"] not in words:
         cfg["wake_word"] = DEFAULTS["wake_word"]
     cfg["sensitivity"] = max(0, min(100, int(cfg.get("sensitivity") or 0)))
     if cfg["tone"] not in TONES:
         cfg["tone"] = DEFAULTS["tone"]
     cfg["tone_volume"] = max(0, min(100, int(cfg.get("tone_volume") or 0)))
-    if cfg["wake_word_2"] not in WAKE_WORDS or cfg["wake_word_2"] == cfg["wake_word"]:
+    if cfg["wake_word_2"] not in words or cfg["wake_word_2"] == cfg["wake_word"]:
         cfg["wake_word_2"] = "off"
     cfg["sensitivity_2"] = max(0, min(100, int(cfg.get("sensitivity_2") or 0)))
     if cfg["tone_2"] not in TONES:
@@ -152,12 +220,13 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
         cfg = config(self.dev)
         return assist_satellite.AssistSatelliteConfiguration(
             available_wake_words=[assist_satellite.AssistSatelliteWakeWord(id=k, wake_word=v, trained_languages=["en"])
-                                  for k, v in WAKE_WORDS.items()],
+                                  for k, v in wake_words(self.dev).items()],
             active_wake_words=[cfg["wake_word"]] + ([cfg["wake_word_2"]] if cfg["wake_word_2"] != "off" else []),
             max_active_wake_words=2)
 
     async def async_set_configuration(self, config_: assist_satellite.AssistSatelliteConfiguration) -> None:
-        active = [w for w in config_.active_wake_words if w in WAKE_WORDS]
+        words = wake_words(self.dev)
+        active = [w for w in config_.active_wake_words if w in words]
         if active:
             await self.hub.async_set_voice_config(self.dev_id, {"wake_word": active[0],
                                                                 "wake_word_2": active[1] if len(active) > 1 else "off"})
@@ -213,7 +282,7 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
             try:
                 await self.async_accept_pipeline_from_satellite(
                     _audio(), start_stage=PipelineStage.STT, end_stage=PipelineStage.TTS,
-                    wake_word_phrase=WAKE_WORDS.get(wake_word or "") if wake_word else None)
+                    wake_word_phrase=wake_words(self.dev).get(wake_word or "") if wake_word else None)
             except asyncio.CancelledError:
                 raise
             except Exception as err:  # noqa: BLE001 – Pipeline-Fehler ans Display, nicht in den Ereignisbus

@@ -69,7 +69,7 @@ SPECS: tuple[Spec, ...] = (
          function="battery"),
     Spec("voice_assistant", "switch", "voice", "enabled", "mdi:microphone-message"),
     Spec("voice_wake_word", "select", "voice", "wake_word", "mdi:account-voice",
-         options=("okay_nabu", "hey_jarvis", "alexa", "hey_mycroft")),
+         options=("okay_nabu", "hey_jarvis", "alexa", "hey_mycroft", "custom")),
     Spec("voice_sensitivity", "number", "voice", "sensitivity", "mdi:tune-vertical", min=0, max=100, step=5, unit=PERCENTAGE),
     Spec("voice_sound", "switch", "voice", "sound", "mdi:bell-ring-outline"),
     # ab 3.0.2b1 (HA-Panel#48): welcher Ton und wie laut
@@ -78,7 +78,7 @@ SPECS: tuple[Spec, ...] = (
     # ab 3.0.2b2: optischer Hinweis (Leuchtrand/Blase) und Farbe des Aktivworts
     # ab 3.0.2b5: zweites Aktivwort mit eigenem Ton/Farbe (Assistent 2 = VoicePipelineSelect2)
     Spec("voice_wake_word_2", "select", "voice", "wake_word_2", "mdi:account-voice",
-         options=("off", "okay_nabu", "hey_jarvis", "alexa", "hey_mycroft")),
+         options=("off", "okay_nabu", "hey_jarvis", "alexa", "hey_mycroft", "custom")),
     Spec("voice_sensitivity_2", "number", "voice", "sensitivity_2", "mdi:tune-vertical", min=0, max=100, step=5, unit=PERCENTAGE),
     Spec("voice_tone_2", "select", "voice", "tone_2", "mdi:music-note-outline", options=("blip", "chime", "computer", "robot", "click")),
     Spec("voice_tone_volume_2", "number", "voice", "tone_volume_2", "mdi:volume-medium", min=0, max=100, step=5, unit=PERCENTAGE),

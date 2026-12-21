@@ -93,3 +93,36 @@ def test_tts_without_streaming_unchanged():
     sat.on_pipeline_event(PipelineEvent(T.RUN_START, {}))
     sat.on_pipeline_event(PipelineEvent(T.INTENT_PROGRESS, {"tts_start_streaming": True}))
     assert sent[-1]["event"] == "run-start"
+
+
+def test_custom_wake_word_url_and_choice():
+    """ab 3.1.8b1 (Int#59): eigenes Aktivwort per Manifest-URL, nur mit gültiger URL wählbar."""
+    assert assist_satellite.clean_url(" /local/wakewords/hey_aether.json ") == "/local/wakewords/hey_aether.json"
+    assert assist_satellite.clean_url("https://example.org/a.json") == "https://example.org/a.json"
+    for bad in ("//evil/a.json", "ftp://x/a.json", "local/a.json", "/a b.json", "/" + "x" * 600):
+        assert assist_satellite.clean_url(bad) == ""
+    # ohne URL fällt „custom“ auf die Vorgabe zurück, Wort 2 auf „aus“
+    cfg = assist_satellite.config({"voice": {"wake_word": "custom", "wake_word_2": "custom"}})
+    assert cfg["wake_word"] == "okay_nabu" and cfg["wake_word_2"] == "off"
+    assert "custom" not in assist_satellite.wake_words({})
+    dev = {"voice": {"custom_url": "/local/ww/hey_aether.json", "wake_word": "alexa", "wake_word_2": "custom"}}
+    cfg = assist_satellite.config(dev)
+    assert cfg["wake_word_2"] == "custom" and cfg["custom_url"] == "/local/ww/hey_aether.json"
+    assert assist_satellite.payload(dev)["config"]["custom_url"] == "/local/ww/hey_aether.json"
+    assert assist_satellite.wake_words(dev)["custom"] == assist_satellite.CUSTOM_NAME
+    assert assist_satellite.custom_state(dev) == "pending"
+
+
+def test_custom_wake_word_state_from_display():
+    """Name aus dem Manifest nur für die aktuelle URL; Fehler → Zustand error (Reparatur)."""
+    dev = {"voice": {"custom_url": "/local/ww/a.json", "wake_word": "custom"},
+           "voice_custom": {"url": "/local/ww/a.json", "ok": True, "name": "Hey Aether", "error": ""}}
+    assert assist_satellite.wake_words(dev)["custom"] == "Hey Aether"
+    assert assist_satellite.custom_state(dev) == "ok"
+    dev["voice_custom"] = {"url": "/local/ww/a.json", "ok": False, "name": "", "error": "404"}
+    assert assist_satellite.custom_state(dev) == "error"
+    assert assist_satellite.wake_words(dev)["custom"] == assist_satellite.CUSTOM_NAME
+    dev["voice_custom"]["url"] = "/local/ww/old.json"
+    assert assist_satellite.custom_state(dev) == "pending"
+    dev["voice"]["wake_word"] = "alexa"
+    assert assist_satellite.custom_state(dev) == "off"

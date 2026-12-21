@@ -1285,5 +1285,12 @@
   "Apps": "Aplikácie",
   "„Wiedergabe läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "„Práve hrá“ sa zobrazí len vtedy, keď na prehrávači beží jedna z týchto aplikácií (napr. Apple TV: Hudba, Spotify). Vyp. = pri každom prehrávaní.",
   "Cover-Verlauf": "Prechod z obalu",
-  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Farebný prechod z obalu cez fotku. 0 % = vypnuté."
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Farebný prechod z obalu cez fotku. 0 % = vypnuté.",
+  "Eigenes Aktivwort": "Vlastné aktivačné slovo",
+  "Manifest-URL": "Adresa manifestu",
+  "microWakeWord-v2-Manifest (.json, wie bei ESPHome); das .tflite-Modell liegt daneben. Dateien z. B. nach /config/www/wakewords/ legen und /local/wakewords/name.json eintragen. Danach ist das Wort bei Aktivwort 1 oder 2 wählbar.": "Manifest microWakeWord v2 (.json, ako v ESPHome) s modelom .tflite vedľa neho. Súbory dajte napr. do /config/www/wakewords/ a zadajte /local/wakewords/nazov.json. Potom sa slovo dá zvoliť ako slovo 1 alebo 2.",
+  "Geladen: {0}": "Načítané: {0}",
+  "Lädt nicht: {0}": "Nenačíta sa: {0}",
+  "Wird vom Display geladen …": "Displej ho načítava …",
+  "Bei Aktivwort 1 oder 2 wählen": "Zvoľte ho ako aktivačné slovo 1 alebo 2"
 }

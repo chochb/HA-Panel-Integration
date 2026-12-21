@@ -1285,5 +1285,12 @@
   "Apps": "App",
   "„Wiedergabe läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "«In riproduzione» appare solo se sul lettore è in esecuzione una di queste app (ad es. Apple TV: Musica, Spotify). Spento = con qualsiasi riproduzione.",
   "Cover-Verlauf": "Sfumatura della copertina",
-  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Sfumatura di colore della copertina sopra la foto. 0 % = disattivata."
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Sfumatura di colore della copertina sopra la foto. 0 % = disattivata.",
+  "Eigenes Aktivwort": "Parola di attivazione personalizzata",
+  "Manifest-URL": "URL del manifest",
+  "microWakeWord-v2-Manifest (.json, wie bei ESPHome); das .tflite-Modell liegt daneben. Dateien z. B. nach /config/www/wakewords/ legen und /local/wakewords/name.json eintragen. Danach ist das Wort bei Aktivwort 1 oder 2 wählbar.": "Manifest microWakeWord v2 (.json, come in ESPHome) con il modello .tflite accanto. Metti i file ad es. in /config/www/wakewords/ e inserisci /local/wakewords/nome.json. Poi la parola si può scegliere come parola 1 o 2.",
+  "Geladen: {0}": "Caricata: {0}",
+  "Lädt nicht: {0}": "Non si carica: {0}",
+  "Wird vom Display geladen …": "Il display la sta caricando …",
+  "Bei Aktivwort 1 oder 2 wählen": "Sceglila come parola di attivazione 1 o 2"
 }

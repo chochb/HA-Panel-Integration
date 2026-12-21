@@ -207,6 +207,8 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Optional("bt_proxy"): dict,
         # ab 3.1.3b6 (Int#56, App 3.3.4b7): Absturz, sicherer Modus, fehlerhafte Karten → Reparaturen
         vol.Optional("health"): dict,
+        # ab 3.1.8b1 (Int#59, App 3.3.9b2): eigenes Aktivwort {url, ok, name, error}
+        vol.Optional("voice_custom"): dict,
     }
 )
 @websocket_api.async_response
@@ -218,7 +220,7 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
                                                stats=msg.get("stats"), screen=msg.get("screen"),
                                                takes_over=msg.get("takes_over"), hardware=msg.get("hardware"),
                                                adb=msg.get("adb"), hw=msg.get("hw"), bt_proxy=msg.get("bt_proxy"),
-                                               health=msg.get("health"))
+                                               health=msg.get("health"), voice_custom=msg.get("voice_custom"))
     except LookupError as err:
         _device_error(connection, msg["id"], err)
         return

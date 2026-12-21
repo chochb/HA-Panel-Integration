@@ -166,7 +166,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Vlastné aktivačné slovo"
         }
       },
       "auto_mode_source": {
@@ -234,7 +235,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Vlastné aktivačné slovo"
         }
       },
       "voice_tone_2": {
@@ -744,6 +746,10 @@
     "card_error": {
       "title": "{display}: {count} kartu/karty nemožno zobraziť",
       "description": "Na {display} tieto karty zlyhali a namiesto nich sa zobrazuje chybová karta:\n\n{cards}\n\nZvyšok dashboardu funguje. Nahláste to s diagnostikou displeja (pozri *Ďalšie informácie*), aby sa karta dala opraviť."
+    },
+    "custom_wake_word": {
+      "title": "{display}: vlastné aktivačné slovo sa nenačítalo",
+      "description": "HA Panel na {display} nedokázal načítať vlastné aktivačné slovo z `{url}`:\n\n`{error}`\n\nKým sa nenačíta, displej počúva vstavané slovo ({fallback}) (slovo 2: vypnuté). Skontrolujte, či adresa vedie na manifest microWakeWord v2 (.json) s modelom .tflite vedľa neho, napr. v /config/www/wakewords/ ako `/local/wakewords/<názov>.json`. Oprava zmizne, keď sa model načíta."
     }
   },
   "exceptions": {

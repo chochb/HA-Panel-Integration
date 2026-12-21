@@ -88,7 +88,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Własne słowo aktywujące"
         }
       },
       "auto_mode_source": {
@@ -156,7 +157,8 @@
           "okay_nabu": "Okay Nabu",
           "hey_jarvis": "Hey Jarvis",
           "alexa": "Alexa",
-          "hey_mycroft": "Hey Mycroft"
+          "hey_mycroft": "Hey Mycroft",
+          "custom": "Własne słowo aktywujące"
         }
       },
       "voice_tone_2": {
@@ -666,6 +668,10 @@
     "card_error": {
       "title": "{display}: nie można wyświetlić kart ({count})",
       "description": "Na {display} te karty zawiodły i zamiast nich widać kartę błędu:\n\n{cards}\n\nReszta pulpitu działa. Zgłoś to z diagnostyką wyświetlacza (zob. *Dowiedz się więcej*), aby można było naprawić kartę."
+    },
+    "custom_wake_word": {
+      "title": "{display}: nie można wczytać własnego słowa aktywującego",
+      "description": "HA Panel na {display} nie mógł wczytać własnego słowa aktywującego z `{url}`:\n\n`{error}`\n\nDo czasu wczytania wyświetlacz nasłuchuje wbudowanego słowa ({fallback}) (słowo 2: wyłączone). Sprawdź, czy adres wskazuje manifest microWakeWord v2 (.json), a model .tflite leży obok, np. w /config/www/wakewords/ jako `/local/wakewords/<nazwa>.json`. Naprawa zniknie po wczytaniu modelu."
     }
   },
   "exceptions": {

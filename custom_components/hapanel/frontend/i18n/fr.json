@@ -1285,5 +1285,12 @@
   "Apps": "Applis",
   "„Wiedergabe läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "« Lecture en cours » n'apparaît que si l'une de ces applis tourne sur le lecteur (p. ex. Apple TV : Musique, Spotify). Désactivé = pour toute lecture.",
   "Cover-Verlauf": "Dégradé de la pochette",
-  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Dégradé de couleur de la pochette posé sur la photo. 0 % = désactivé."
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Dégradé de couleur de la pochette posé sur la photo. 0 % = désactivé.",
+  "Eigenes Aktivwort": "Mot d'activation personnalisé",
+  "Manifest-URL": "URL du manifeste",
+  "microWakeWord-v2-Manifest (.json, wie bei ESPHome); das .tflite-Modell liegt daneben. Dateien z. B. nach /config/www/wakewords/ legen und /local/wakewords/name.json eintragen. Danach ist das Wort bei Aktivwort 1 oder 2 wählbar.": "Manifeste microWakeWord v2 (.json, comme dans ESPHome) avec le modèle .tflite à côté. Placez les fichiers p. ex. dans /config/www/wakewords/ et saisissez /local/wakewords/nom.json. Le mot peut ensuite être choisi comme mot 1 ou 2.",
+  "Geladen: {0}": "Chargé : {0}",
+  "Lädt nicht: {0}": "Ne se charge pas : {0}",
+  "Wird vom Display geladen …": "L'écran le charge …",
+  "Bei Aktivwort 1 oder 2 wählen": "Choisissez-le comme mot d'activation 1 ou 2"
 }

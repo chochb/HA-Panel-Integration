@@ -43,4 +43,6 @@ Segunda palabra de activación: elige otra palabra en **Segunda palabra de activ
 
 Respuestas rápidas: si el asistente transmite su respuesta en streaming (agente de conversación LLM con un motor TTS compatible con streaming, p. ej. Home Assistant Cloud o Piper), la pantalla empieza a hablar tras la primera frase en lugar de esperar la respuesta completa. Los demás asistentes funcionan como antes.
 
+Palabra de activación propia: en **Palabra de activación propia** introduce la dirección de un modelo microWakeWord v2, el mismo formato que usa ESPHome: el manifiesto (.json) con el modelo .tflite al lado. Coloca ambos archivos p. ej. en `/config/www/wakewords/` e introduce `/local/wakewords/hey_aether.json` (también vale una dirección http(s) completa). La pantalla descarga y comprueba el modelo una vez; después aparece con el nombre del manifiesto como palabra 1 o 2. Si no se puede cargar, la pantalla escucha la palabra integrada (*Okay Nabu*, palabra 2 desactivada) y Home Assistant muestra una reparación con el motivo. Requiere la app 3.3.9b3 o posterior.
+
 <!-- /help:voice -->

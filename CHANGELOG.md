@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.8b2
+
+Beta. Works with app 3.3.4 and later; the custom wake word needs app 3.3.9b3 – older apps keep listening for the built-in word.
+
+- **Voice assistant**: custom wake word per display (Int#59). Under *Voice assistant › Custom wake word* enter the address of a microWakeWord v2 manifest (.json with the .tflite model next to it, the same format as ESPHome), e.g. `/local/wakewords/hey_aether.json`. The display downloads and checks the model and reports its name; it can then be chosen as wake word 1 or 2 (also in Home Assistant's voice settings and the *Wake word* entities). If the model does not load, the display falls back to the built-in word and a repair shows the reason.
+
 ## 3.1.8b1
 
 Beta. Works with app 3.3.4 and later; fast voice answers need app 3.3.9b2 – older apps play the answer at the end as before.

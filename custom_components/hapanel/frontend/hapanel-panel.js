@@ -3451,7 +3451,7 @@ class HaPanelPanel extends HTMLElement {
       "voice.enabled": t("Sprachassistent"), "voice.wake_word": t("Aktivwort"), "voice.wake_word_2": t("Zweites Aktivwort"), "voice.sensitivity": t("Empfindlichkeit"),
       "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.color": t("Farbe"),
       "voice.sensitivity_2": c("Zweites Aktivwort", "Empfindlichkeit"), "voice.tone_2": c("Zweites Aktivwort", "Ton"), "voice.tone_volume_2": c("Zweites Aktivwort", "Lautstärke"),
-      "voice.color_2": c("Zweites Aktivwort", "Farbe"),
+      "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "settings.home_view": t("Startseite"), "settings.zoom": t("Zoom") };
     return own[id] || this._labels.LABEL[k] || k;
   }
@@ -4657,6 +4657,14 @@ class HaPanelPanel extends HTMLElement {
       cyan: this._t("Türkis"), pink: this._t("Pink"), white: this._t("Weiß") };
     const preview = (tone, volume) => this._hass.callWS({ type: "hapanel/config/voice_preview", device_id: d.id, tone: tone || "blip", volume: volume ?? 100 })
       .catch((e) => { this._msg = this._t("Fehler: {0}", e.message || e); this._render(); });
+    // ab 3.1.8b1 (Int#59): Ladestand des eigenen Aktivworts (meldet das Display)
+    const vc = d.voice_custom || {};
+    const customStatus = !v.custom_url ? null
+      : vc.state === "ok" ? this._t("Geladen: {0}", vc.name || this._t("Eigenes Aktivwort"))
+      : vc.state === "error" ? this._t("Lädt nicht: {0}", vc.error || "?")
+      : vc.state === "pending" ? this._t("Wird vom Display geladen …")
+      : this._t("Bei Aktivwort 1 oder 2 wählen");
+    const customSum = v.custom_url ? customStatus : this._t("Aus");
     const card = this._card(this._t("Sprachassistent"), { help: this._t("Aktivwort auf dem Display, Antwort vom Assistenten in HA") });
     const c = card.content;
     // ab 3.1.5rc1 (HP-148): nach dem Einschalten gleich die Einrichtung des Sprachassistenten von HA öffnen
@@ -4701,7 +4709,12 @@ class HaPanelPanel extends HTMLElement {
           v.sound ? this._eyed(this._row(this._t("Lautstärke"), null,
             this._num(v.tone_volume_2 ?? 100, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ tone_volume_2: x }))), d, "voice_tone_volume_2") : null,
           (v.visual || "off") !== "off" ? this._eyed(this._row(this._t("Farbe"), null,
-            this._pick(v.color_2 || "violet", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color_2: x }))), d, "voice_color_2") : null] } : null]));
+            this._pick(v.color_2 || "violet", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color_2: x }))), d, "voice_color_2") : null] } : null,
+      // ab 3.1.8b1 (Int#59): eigenes Aktivwort per microWakeWord-Manifest (App ab 3.3.9b2 lädt und prüft es)
+      { id: "custom", icon: "mdi:account-voice-outline", color: "var(--teal-color, #009688)", title: this._t("Eigenes Aktivwort"), ids: ["voice.custom_url"],
+        sum: customSum, rows: [
+          this._row(this._t("Manifest-URL"), { help: this._t("microWakeWord-v2-Manifest (.json, wie bei ESPHome); das .tflite-Modell liegt daneben. Dateien z. B. nach /config/www/wakewords/ legen und /local/wakewords/name.json eintragen. Danach ist das Wort bei Aktivwort 1 oder 2 wählbar."), status: customStatus },
+            this._text(v.custom_url || "", { placeholder: "/local/wakewords/hey_aether.json" }, (x) => save({ custom_url: x })))] }]));
     return card;
   }
 

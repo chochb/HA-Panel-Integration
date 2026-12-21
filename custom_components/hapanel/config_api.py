@@ -99,7 +99,9 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "presence_state": hub.presence.status(dev_id) if getattr(hub, "presence", None) else {},
         "battery_auto": battery.config(dev),
         "battery_state": hub.battery_auto.status(dev_id) if getattr(hub, "battery_auto", None) else {},
-        "wake_words": assist_satellite.WAKE_WORDS,
+        # ab 3.1.8b1 (Int#59): mit eigener URL auch „custom“ (Name aus dem Manifest) und Ladestand
+        "wake_words": assist_satellite.wake_words(dev),
+        "voice_custom": {**(dev.get("voice_custom") or {}), "state": assist_satellite.custom_state(dev)},
         "voice_tones": list(assist_satellite.TONES),
         "voice_colors": assist_satellite.COLORS,
         # ab 0.51.0 (HP-091): Entitäten des Displays für die Bereiche Anzeige, Bildschirm, Wartung, Diagnose

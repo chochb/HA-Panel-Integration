@@ -1285,5 +1285,12 @@
   "Apps": "Apps",
   "„Wiedergabe läuft“ erscheint nur, wenn auf dem Player eine dieser Apps läuft (z. B. Apple TV: Musik, Spotify). Aus = bei jeder Wiedergabe.": "«Reproduciendo» solo aparece si en el reproductor se ejecuta una de estas apps (p. ej. Apple TV: Música, Spotify). Desactivado = con cualquier reproducción.",
   "Cover-Verlauf": "Degradado de la portada",
-  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Degradado de color de la portada sobre la foto. 0 % = desactivado."
+  "Farbverlauf aus dem Cover über dem Foto. 0 % = aus.": "Degradado de color de la portada sobre la foto. 0 % = desactivado.",
+  "Eigenes Aktivwort": "Palabra de activación propia",
+  "Manifest-URL": "URL del manifiesto",
+  "microWakeWord-v2-Manifest (.json, wie bei ESPHome); das .tflite-Modell liegt daneben. Dateien z. B. nach /config/www/wakewords/ legen und /local/wakewords/name.json eintragen. Danach ist das Wort bei Aktivwort 1 oder 2 wählbar.": "Manifiesto microWakeWord v2 (.json, como en ESPHome) con el modelo .tflite al lado. Coloca los archivos p. ej. en /config/www/wakewords/ e introduce /local/wakewords/nombre.json. Después la palabra se puede elegir como palabra 1 o 2.",
+  "Geladen: {0}": "Cargada: {0}",
+  "Lädt nicht: {0}": "No carga: {0}",
+  "Wird vom Display geladen …": "La pantalla la está cargando …",
+  "Bei Aktivwort 1 oder 2 wählen": "Elígela como palabra de activación 1 o 2"
 }
