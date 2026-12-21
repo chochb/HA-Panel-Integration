@@ -286,6 +286,12 @@
       "app_cpu": {
         "name": "App CPU"
       },
+      "storage_free": {
+        "name": "Storage free"
+      },
+      "cpu_temp": {
+        "name": "CPU temperature"
+      },
       "app_ram": {
         "name": "App memory"
       },
@@ -365,6 +371,9 @@
       "relay": {
         "name": "Relay {n}"
       },
+      "button_led": {
+        "name": "Button {n} LED"
+      },
       "auto_off": {
         "name": "Turn off automatically"
       },
@@ -430,6 +439,9 @@
       },
       "temp_offset": {
         "name": "Temperature correction"
+      },
+      "adb_minutes": {
+        "name": "adb closes after"
       },
       "density": {
         "name": "Display density"
@@ -832,6 +844,9 @@
     },
     "relay_failed": {
       "message": "Relay could not be switched"
+    },
+    "led_failed": {
+      "message": "LED could not be switched"
     },
     "adb_unreachable": {
       "message": "adb on the display is not reachable (switch on adb or network debugging on the display)"

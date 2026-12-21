@@ -38,6 +38,13 @@ Le script s’utilise dans les automatisations comme toute autre action. Les cha
 > [!TIP]
 > Blueprint absent (p. ex. supprimé) ? Redémarrez Home Assistant ou [importez-le ici](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
+## Blueprints : sonnette et question aux écrans
+
+À partir de l’intégration 3.2.0b1, deux blueprints d’automatisation sont fournis (même endroit, *Créer une automatisation*) :
+
+- **HA Panel – Türklingel auf den Displays** (sonnette) : quand on sonne, les écrans choisis s’allument, sonnent et affichent la caméra de la porte en pop-up avec **Öffnen** (ouvrir, lance un script) et **Fertig** (terminé). Une réponse sur un écran le ferme partout.
+- **HA Panel – Frage an die Displays** (question) : sur n’importe quel déclencheur, une question avec jusqu’à trois réponses ; chaque réponse lance son script. La première réponse la ferme sur tous les écrans.
+
 ## Cas typiques
 
 | Si … | alors … |

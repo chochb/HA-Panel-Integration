@@ -201,6 +201,12 @@
       "app_cpu": {
         "name": "CPU de l'application"
       },
+      "storage_free": {
+        "name": "Stockage libre"
+      },
+      "cpu_temp": {
+        "name": "Température CPU"
+      },
       "app_ram": {
         "name": "Mémoire de l'application"
       },
@@ -280,6 +286,9 @@
       "relay": {
         "name": "Relais {n}"
       },
+      "button_led": {
+        "name": "LED du bouton {n}"
+      },
       "auto_off": {
         "name": "Éteindre automatiquement"
       },
@@ -345,6 +354,9 @@
       },
       "temp_offset": {
         "name": "Correction de température"
+      },
+      "adb_minutes": {
+        "name": "adb se ferme après"
       },
       "density": {
         "name": "Densité d'affichage"
@@ -747,6 +759,9 @@
     },
     "relay_failed": {
       "message": "Le relais n'a pas pu être commuté"
+    },
+    "led_failed": {
+      "message": "Impossible de commuter la LED"
     },
     "adb_unreachable": {
       "message": "adb n'est pas joignable sur l'écran (activez adb ou le débogage réseau sur l'écran)"

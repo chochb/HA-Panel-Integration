@@ -201,6 +201,12 @@
       "app_cpu": {
         "name": "CPU aplikacji"
       },
+      "storage_free": {
+        "name": "Wolna pamięć"
+      },
+      "cpu_temp": {
+        "name": "Temperatura CPU"
+      },
       "app_ram": {
         "name": "Pamięć aplikacji"
       },
@@ -280,6 +286,9 @@
       "relay": {
         "name": "Przekaźnik {n}"
       },
+      "button_led": {
+        "name": "Dioda przycisku {n}"
+      },
       "auto_off": {
         "name": "Wyłączaj automatycznie"
       },
@@ -345,6 +354,9 @@
       },
       "temp_offset": {
         "name": "Korekta temperatury"
+      },
+      "adb_minutes": {
+        "name": "adb zamyka się po"
       },
       "density": {
         "name": "Gęstość wyświetlania"
@@ -747,6 +759,9 @@
     },
     "relay_failed": {
       "message": "Nie można przełączyć przekaźnika"
+    },
+    "led_failed": {
+      "message": "Nie można przełączyć diody"
     },
     "adb_unreachable": {
       "message": "adb na wyświetlaczu jest nieosiągalne (włącz adb lub debugowanie sieciowe na wyświetlaczu)"

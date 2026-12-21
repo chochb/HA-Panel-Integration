@@ -5,6 +5,9 @@ Cherchez votre problème ci-dessous. Chaque réponse commence par ce qu’il fau
 > [!TIP]
 > Regardez d’abord **HA Panel › panneau › Système › Diagnostic › Autotest**, et **Système › Historique** pour voir ce que le panneau a fait et pourquoi.
 
+> [!NOTE]
+> Capteurs de diagnostic de l’écran : à partir de l’intégration 3.2.0b1 avec l’app 3.4b1 aussi **Stockage libre** et **Température CPU** (attribut *thermal_status* d’Android).
+
 <details>
 <summary>L’assistant dit que le panneau ne répond pas sur le port 5555</summary>
 

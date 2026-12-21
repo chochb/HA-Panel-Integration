@@ -5,6 +5,9 @@ Find your problem below. Each answer starts with what to do.
 > [!TIP]
 > First look at **HA Panel › display › System › Diagnostics › Self-check**, and at **System › History** for what the display did and why.
 
+> [!NOTE]
+> Diagnostic sensors of the display (device page › Diagnostic): system load, memory, app CPU/RAM and, from integration 3.2.0b1 with app 3.4b1, **Storage free** and **CPU temperature** (attribute *thermal_status*: none, light, moderate, severe … from Android). A full storage or a hot CPU explains many slow or crashing displays.
+
 <details>
 <summary>The wizard says the display does not answer on port 5555</summary>
 

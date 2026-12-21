@@ -43,6 +43,7 @@ HA Panel uses its own restricted Home Assistant user, a key per display, and adb
 - In normal operation the **app switches adb off**. The integration opens it only when needed and the app closes it
   again (fallback after 30 minutes without Home Assistant).
 - The adb state can be seen and switched under **System › Remote maintenance**.
+- From integration 3.2.0b1, adb switched on by hand closes again by itself after **adb closes after** (default 60 minutes, 0 = stays on). The switch shows the time in the attribute *off_at*. Installs and updates are not affected. Displays with their own adb port (set by another app such as Glassworks) have no limit.
 
 </details>
 

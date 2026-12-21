@@ -22,6 +22,7 @@ def _entities(hub, dev_id: str) -> list:
     # ab 1.1.0: threshold of a reflectance proximity sensor (NSPanel Pro)
     if (hub.devices.get(dev_id) or {}).get("model") in REFLECTANCE_MODELS:
         ents.append(ProximityThreshold(hub, dev_id))
+    ents.append(AdbMinutes(hub, dev_id))  # ab 3.2.0b1: network adb closes itself after N minutes
     ents.append(TempOffset(hub, dev_id))  # ab 3.1.1b6 (HA-Panel#53): nur per „auch im Gerät“
     ents.append(MotionSensitivity(hub, dev_id))  # ab 2.1.0: only created with a camera (function „camera“)
     ents += config_entities.entities(hub, dev_id, "number")  # ab 3.0.0rc3: nur per „auch im Gerät“
@@ -70,6 +71,37 @@ TEMP_OFFSET_MAX = 10.0
 def clamp_temp_offset(value: float | None) -> float:
     """−10 … +10 °C, auf 0,1 °C gerundet."""
     return round(max(-TEMP_OFFSET_MAX, min(TEMP_OFFSET_MAX, float(value or 0))), 1)
+
+
+class AdbMinutes(DisplayEntity, NumberEntity):
+    """Minuten, nach denen ein von Hand eingeschaltetes adb wieder schließt (ab 3.2.0b1; 0 = bleibt an)."""
+
+    _attr_icon = "mdi:timer-lock-outline"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_native_min_value = 0
+    _attr_native_max_value = 1440
+    _attr_native_step = 5
+    _attr_native_unit_of_measurement = UnitOfTime.MINUTES
+    _attr_mode = NumberMode.BOX
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "adb_minutes")
+
+    @property
+    def available(self) -> bool:
+        return True
+
+    @property
+    def native_value(self) -> int:
+        return self.hub.adb_minutes(self.dev_id)
+
+    async def async_set_native_value(self, value: float) -> None:
+        try:
+            await self.hub.async_set_adb_minutes(self.dev_id, int(value))
+        except DeviceError as err:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key=err.key) from err
+        if self.hass is not None and self.entity_id:
+            self.async_write_ha_state()
 
 
 class TempOffset(DisplayEntity, NumberEntity):

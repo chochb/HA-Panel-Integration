@@ -157,6 +157,7 @@ class DeviceHub:
         port = adb_mod.valid_port(value)
         if port:
             dev["adb_port"] = port
+            dev.pop("adb_until", None)  # ab 3.2.0b1: no time limit on a port another app controls
         else:
             dev.pop("adb_port", None)
         self._save()
@@ -166,7 +167,7 @@ class DeviceHub:
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "saver", "density", "screen", "adb_wanted", "adb_port", "order", "on_device", "off_device")
+                    "saver", "density", "screen", "adb_wanted", "adb_port", "adb_minutes", "order", "on_device", "off_device")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -622,6 +623,19 @@ class DeviceHub:
         if 0 <= relay < len(relays):
             relays[relay] = on
             self.hw.setdefault(dev_id, {})["relays"] = relays
+            async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
+    async def async_set_led(self, dev_id: str, led: int, on: bool) -> None:
+        """Tasten-LED des XL schalten (ab 3.2.0b1, App ab 3.4b1; led ab 0). Zustand meldet die App per „hw“."""
+        if dev_id not in self.online:
+            raise DeviceError("device_offline", "Display is not connected")
+        res = await self.async_request(dev_id, {"type": "set_led", "led": led, "on": on}, timeout=10)
+        if not res.get("ok"):
+            raise DeviceError("led_failed", "LED could not be switched")
+        leds = list((self.hw.get(dev_id) or {}).get("leds") or [])
+        if 0 <= led < len(leds):
+            leds[led] = on
+            self.hw.setdefault(dev_id, {})["leds"] = leds
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     # --- Konfiguration (ab 0.45.0, HP-084/HP-086) ---
@@ -1109,6 +1123,7 @@ class DeviceHub:
                 dev = self.devices.get(dev_id) or {}
                 if dev.get("adb_wanted", False) != listening:
                     dev["adb_wanted"] = listening
+                    self._adb_set_until(dev_id, listening)   # ab 3.2.0b1: also switched on from outside → time limit
                     self._save()
                     _LOGGER.info("adb an %s von außen %s – als Sollwert übernommen", dev_id, "eingeschaltet" if listening else "ausgeschaltet")
             else:
@@ -1127,6 +1142,7 @@ class DeviceHub:
         st = self.adb.get(dev_id) or {}
         if not st.get("via") or st.get("listening") is None or dev_id in self.adb_hold or dev_id not in self.online:
             return
+        self.adb_expire(dev_id)
         want = bool((self.devices.get(dev_id) or {}).get("adb_wanted", False))
         if st.get("listening") == want:
             return
@@ -1155,12 +1171,70 @@ class DeviceHub:
         async_call_later(self.hass, 15, _later)
         return ok
 
+    # ab 3.2.0b1: network adb switched on by hand closes itself again after adb_minutes (0 = stays on). Installation
+    # and updates hold adb on their own (adb_hold) and are not affected.
+    ADB_MINUTES_DEFAULT = 60
+
+    def adb_minutes(self, dev_id: str) -> int:
+        v = (self.devices.get(dev_id) or {}).get("adb_minutes")
+        return self.ADB_MINUTES_DEFAULT if not isinstance(v, (int, float)) else max(0, int(v))
+
+    def _adb_set_until(self, dev_id: str, on: bool) -> None:
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            return
+        from . import adb as adb_mod  # noqa: PLC0415
+
+        minutes = self.adb_minutes(dev_id)
+        # another app (e.g. Glassworks, port 5556) owns network adb there: leave its port alone
+        if not on or minutes <= 0 or self.adb_port(dev_id) != adb_mod.PORT:
+            dev.pop("adb_until", None)
+            return
+        dev["adb_until"] = time.time() + minutes * 60
+        from homeassistant.helpers.event import async_call_later
+
+        @callback
+        def _expire(_now: Any) -> None:
+            self.adb_expire(dev_id)
+
+        async_call_later(self.hass, minutes * 60 + 1, _expire)
+
+    @callback
+    def adb_expire(self, dev_id: str) -> None:
+        """adb switched on by hand and its time is up → switch it off (target off, applied right away)."""
+        dev = self.devices.get(dev_id)
+        until = (dev or {}).get("adb_until")
+        if not dev or not isinstance(until, (int, float)) or time.time() < until:
+            return
+        dev.pop("adb_until", None)
+        if not dev.get("adb_wanted", False):
+            return
+        dev["adb_wanted"] = False
+        self._save()
+        _LOGGER.info("adb an %s: Zeit abgelaufen, wird ausgeschaltet", dev_id)
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        if dev_id in self.online and dev_id not in self.adb_hold:
+            self._adb_sent[dev_id] = time.monotonic()
+            self.hass.async_create_task(self.async_apply_adb(dev_id, False))
+
+    async def async_set_adb_minutes(self, dev_id: str, minutes: int) -> None:
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        dev["adb_minutes"] = max(0, int(minutes))
+        if dev.get("adb_wanted"):
+            self._adb_set_until(dev_id, True)   # new limit counts from now
+        self._save()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
     async def async_set_adb_wanted(self, dev_id: str, on: bool) -> None:
         """Schalter „adb“: Sollwert merken und sofort anwenden."""
         await self.async_load()
         if dev_id not in self.devices:
             raise DeviceError("device_unknown", "Unknown display")
         self.devices[dev_id]["adb_wanted"] = on
+        self._adb_set_until(dev_id, on)
         self._save()
         if dev_id not in self.online:
             raise DeviceError("device_offline", "Display is not connected")

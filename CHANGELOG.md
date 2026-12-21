@@ -3,6 +3,16 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.0b1
+
+Beta. Works with app 3.3.4 and later; voice timers, button LEDs and the new diagnostic sensors need app 3.4b1 – older apps ignore them.
+
+- **Voice timers**: the display registers as a timer device, so “Set a timer for 10 minutes” works with its voice assistant; start, pause, add time, cancel and end go to the display, running timers again after a reconnect.
+- **Button LEDs** (Wall Display XL): new switches *Button 1 LED* … *Button 4 LED*.
+- **Blueprints**: *HA Panel – Türklingel auf den Displays* (doorbell with camera pop-up, “Öffnen” runs a script, an answer closes it on all displays) and *HA Panel – Frage an die Displays* (question with up to three answers, each runs a script, first answer closes it everywhere). Installed automatically next to the notification blueprint.
+- **adb with a time limit**: adb switched on by hand (or from outside) closes again after *adb closes after* (number entity, default 60 minutes, 0 = stays on). Installs and updates are not affected. Displays with their own adb port (another app such as Glassworks controls it) have no limit. The adb switch shows the time in the attribute *off_at*.
+- **Diagnostics**: sensors *Storage free* (GB, total as attribute) and *CPU temperature* (thermal status as attribute).
+
 ## 3.1.8
 
 Stable release of 3.1.8b1–3.1.8b3. Works with app 3.3.4 and later; streamed answers and the custom wake word need app 3.3.9 – older apps keep the previous behaviour.

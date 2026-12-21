@@ -13,7 +13,11 @@ def test_blueprints_install(tmp_path) -> None:
 
     from custom_components.hapanel import blueprints
 
-    assert blueprints.install(str(tmp_path)) == ["script/hapanel/notify.yaml"]
+    assert blueprints.install(str(tmp_path)) == ["automation/hapanel/ask.yaml", "automation/hapanel/doorbell.yaml",
+                                                 "script/hapanel/notify.yaml"]
+    for name in ("ask", "doorbell"):
+        Blueprint(load_yaml(tmp_path / "blueprints" / "automation" / "hapanel" / f"{name}.yaml"),
+                  expected_domain="automation", schema=BLUEPRINT_SCHEMA)
     dst = tmp_path / "blueprints" / "script" / "hapanel" / "notify.yaml"
     bp = Blueprint(load_yaml(dst), expected_domain="script", schema=BLUEPRINT_SCHEMA)
     assert {"displays", "card", "live", "entity"} <= set(bp.inputs)
@@ -27,3 +31,75 @@ def test_blueprints_install(tmp_path) -> None:
     dst.write_text(text + "# eigen\n")
     assert blueprints.install(str(tmp_path)) == [] and dst.read_text().endswith("# eigen\n")
 
+
+
+async def _settle() -> None:
+    import asyncio
+
+    for _ in range(30):
+        await asyncio.sleep(0)
+
+
+async def _blueprint_env(hass):
+    """Blueprints into the test config, fake hapanel.notify recording calls, a script that counts runs."""
+    from homeassistant.core import ServiceCall
+    from homeassistant.setup import async_setup_component
+
+    from custom_components.hapanel import blueprints
+
+    await hass.async_add_executor_job(blueprints.install, hass.config.config_dir)
+    calls: list[dict] = []
+
+    async def _notify(call: ServiceCall) -> None:
+        calls.append(dict(call.data))
+
+    hass.services.async_register("hapanel", "notify", _notify)
+    assert await async_setup_component(hass, "script", {"script": {"opened": {"sequence": [{"event": "opened_ran"}]}}})
+    return calls
+
+
+async def test_doorbell_blueprint(hass) -> None:
+    """Klingel (3.2.0b1): Mitteilung mit Kamera-Pop-up, „Öffnen“ schließt überall und startet das Skript."""
+    from homeassistant.setup import async_setup_component
+    from pytest_homeassistant_custom_component.common import async_capture_events
+
+    calls = await _blueprint_env(hass)
+    hass.states.async_set("binary_sensor.klingel", "off")
+    assert await async_setup_component(hass, "automation", {"automation": {"use_blueprint": {
+        "path": "hapanel/doorbell.yaml",
+        "input": {"doorbell": "binary_sensor.klingel", "camera": "camera.tuer", "displays": {"device_id": ["dev1"]},
+                  "open_script": "script.opened", "timeout": 30}}}})
+    ran = async_capture_events(hass, "opened_ran")
+    hass.states.async_set("binary_sensor.klingel", "on")
+    await _settle()   # not async_block_till_done: in the test harness it lets wait_for_trigger time out at once
+    assert len(calls) == 1, calls
+    data = calls[0]["data"]
+    assert data["tag"] == "hapanel_doorbell" and data["popup"] is True and data["card"]["entity"] == "camera.tuer"
+    acts = [a["action"] for a in data["actions"]]
+    assert len(acts) == 2 and acts[0].startswith("HP_DOOR_OPEN_")
+    hass.bus.async_fire("mobile_app_notification_action", {"action": acts[0]})
+    await hass.async_block_till_done()
+    assert calls[1]["message"] == "clear_notification" and calls[1]["data"]["tag"] == "hapanel_doorbell"
+    assert len(ran) == 1
+
+
+async def test_ask_blueprint(hass) -> None:
+    """Frage (3.2.0b1): bis zu 3 Antworten, die gewählte startet ihr Skript, die Frage verschwindet überall."""
+    from homeassistant.setup import async_setup_component
+    from pytest_homeassistant_custom_component.common import async_capture_events
+
+    calls = await _blueprint_env(hass)
+    assert await async_setup_component(hass, "automation", {"automation": {"use_blueprint": {
+        "path": "hapanel/ask.yaml",
+        "input": {"when": [{"trigger": "event", "event_type": "ask_now"}], "displays": {"device_id": ["dev1"]},
+                  "message": "Garage schließen?", "answer_1": "Ja", "script_1": "", "answer_2": "Später",
+                  "script_2": "script.opened", "timeout": 30}}}})
+    ran = async_capture_events(hass, "opened_ran")
+    hass.bus.async_fire("ask_now")
+    await _settle()
+    data = calls[0]["data"]
+    assert calls[0]["message"] == "Garage schließen?" and [a["title"] for a in data["actions"]] == ["Ja", "Später"]
+    hass.bus.async_fire("mobile_app_notification_action", {"action": data["actions"][1]["action"]})
+    await hass.async_block_till_done()
+    assert calls[1]["message"] == "clear_notification" and calls[1]["data"]["tag"] == data["tag"]
+    assert len(ran) == 1

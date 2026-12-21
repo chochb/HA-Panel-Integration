@@ -144,6 +144,12 @@ def hw_relays(hub: DeviceHub, dev_id: str) -> int:
     return int(hw.get("relays") or 0) if isinstance(hw, dict) else 0
 
 
+def hw_leds(hub: DeviceHub, dev_id: str) -> int:
+    """Anzahl Tasten-LEDs laut App (hardware.leds, ab App 3.4b1, XL)."""
+    hw = (hub.devices.get(dev_id) or {}).get("hardware")
+    return int(hw.get("leds") or 0) if isinstance(hw, dict) else 0
+
+
 def hw_buttons(hub: DeviceHub, dev_id: str) -> list[str]:
     """Ereignisquellen laut App (hardware.buttons): button_1…button_4, power, input_1."""
     hw = (hub.devices.get(dev_id) or {}).get("hardware")

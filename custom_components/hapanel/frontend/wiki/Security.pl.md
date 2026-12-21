@@ -43,6 +43,7 @@ HA Panel używa własnego ograniczonego użytkownika Home Assistant, klucza na k
 - W normalnym użyciu **aplikacja wyłącza adb**. Integracja otwiera je tylko w razie potrzeby, a aplikacja zamyka je ponownie
   (zabezpieczenie po 30 minutach bez Home Assistant).
 - Stan adb widać i zmienia się w **System › Zdalna konserwacja**.
+- Od integracji 3.2.0b1 adb włączone ręcznie samo się zamyka po **adb zamyka się po** (domyślnie 60 minut, 0 = zostaje włączone). Instalacje i aktualizacje nie są objęte. Wyświetlacze z własnym portem adb (inna aplikacja, np. Glassworks) nie mają limitu.
 
 </details>
 

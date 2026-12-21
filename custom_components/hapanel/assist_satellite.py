@@ -13,6 +13,10 @@ ESPHome/Voice PE: wake_word_2 (off oder WAKE_WORDS), sensitivity_2, tone_2, tone
 (Select „Assistent 2“, unique_id „<dev_id>_2-pipeline“). Die App meldet beim Start das erkannte Wort, danach wählt
 pipeline_entity_id den Assistenten des passenden Platzes.
 
+Ab 3.2.0b1 Sprach-Timer wie bei ESPHome: der Satellit meldet sich als Timer-Gerät an (intent.async_register_timer_handler),
+damit „Stell einen Timer auf 10 Minuten“ am Display geht. Jede Änderung geht als ``voice_timer`` {event, timer} ans
+Display (App ab 3.4b1 zeigt Countdown-Pille, Ende mit Ton und Wecken); laufende Timer gehen beim Verbinden erneut mit.
+
 Ab 3.1.8b1 (Int#59) eigenes Aktivwort wie bei ESPHome: custom_url zeigt auf ein microWakeWord-v2-Manifest (JSON, das
 .tflite daneben; relativ wie „/local/wakewords/hey_aether.json“ oder absolut). Das Display lädt und prüft es selbst
 (App ab 3.3.9b2) und meldet per device/state ``voice_custom`` {url, ok, name, error}. Mit custom_url ist „custom“ für
@@ -27,7 +31,7 @@ import logging
 from collections.abc import AsyncIterable
 from typing import Any
 
-from homeassistant.components import assist_satellite
+from homeassistant.components import assist_satellite, intent
 from homeassistant.components.assist_pipeline import PipelineEvent, PipelineEventType, PipelineStage
 from homeassistant.components.assist_pipeline.select import AssistPipelineSelect
 from homeassistant.config_entries import ConfigEntry
@@ -36,7 +40,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN
+from .const import DOMAIN, SIGNAL_DEVICE_UPDATE
 from .entity import DisplayEntity, async_setup_display_platform
 
 _LOGGER = logging.getLogger(__name__)
@@ -186,6 +190,8 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
         self._slot = 0  # ab 3.0.2b5: Platz des zuletzt erkannten Aktivworts (0 = erstes, 1 = zweites)
         self._tts_url: str | None = None  # ab 3.1.8b1 (Int#62): TTS-Adresse aus run-start
         self._tts_streamed = False
+        self._timers: dict[str, intent.TimerInfo] = {}  # ab 3.2.0b1: laufende Sprach-Timer dieses Displays
+        self._was_online = False
 
     @property
     def feature(self) -> str | None:
@@ -208,6 +214,11 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
         self.async_on_remove(async_dispatcher_connect(self.hass, SIGNAL_VOICE, self._on_voice))
+        # ab 3.2.0b1: Sprach-Timer (HassStartTimer braucht ein Gerät mit Timer-Anzeige)
+        if self.device_entry is not None:
+            self.async_on_remove(intent.async_register_timer_handler(self.hass, self.device_entry.id, self._on_timer))
+        self._was_online = self.dev_id in self.hub.online
+        self.async_on_remove(async_dispatcher_connect(self.hass, SIGNAL_DEVICE_UPDATE, self._on_device_update))
 
     async def async_will_remove_from_hass(self) -> None:
         self._end_stream()
@@ -321,6 +332,32 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
             out["message"] = data.get("message")
             out["code"] = data.get("code")
         self._send({"type": "voice_event", "session": self._session, "event": str(event.type), "data": out})
+
+    # --- Sprach-Timer (ab 3.2.0b1) ---
+
+    @staticmethod
+    def _timer_json(t: intent.TimerInfo) -> dict[str, Any]:
+        return {"id": t.id, "name": t.name or "", "total": int(t.seconds), "left": max(0, int(t.seconds_left)),
+                "active": bool(t.is_active)}
+
+    @callback
+    def _on_timer(self, event_type: intent.TimerEventType, timer: intent.TimerInfo) -> None:
+        if event_type in (intent.TimerEventType.CANCELLED, intent.TimerEventType.FINISHED):
+            self._timers.pop(timer.id, None)
+        else:
+            self._timers[timer.id] = timer
+        self._send({"type": "voice_timer", "event": str(event_type.value), "timer": self._timer_json(timer)})
+
+    @callback
+    def _on_device_update(self, dev_id: str) -> None:
+        if dev_id != self.dev_id:
+            return
+        online = dev_id in self.hub.online
+        if online and not self._was_online and self._timers:
+            # Display war getrennt: laufende Timer erneut schicken (die App ersetzt sie anhand der Kennung)
+            for t in list(self._timers.values()):
+                self._send({"type": "voice_timer", "event": "updated", "timer": self._timer_json(t)})
+        self._was_online = online
 
     # --- Ansagen ---
 

@@ -22,6 +22,8 @@ Welche Zeilen erscheinen, hängt vom Gerät ab: Shelly-Displays haben Relais, Ei
 
 **Temperaturkorrektur** (unter Sensoren, ab Integration 3.1.1b6 und App 3.3.2b7): Das Display erwärmt sich selbst (Elektronik, Hintergrundbeleuchtung), der eingebaute Sensor misst deshalb oft zu warm, beim X2 etwa 3 bis 4 °C. Trage den Unterschied zu einem Vergleichsthermometer ein, z. B. −3,5 °C (−10 bis +10 °C, Schritt 0,1). Das Display rechnet ihn selbst ein: der Temperatursensor in HA, die Anzeige am Display und ein Thermostat mit dem Display-Sensor sehen denselben Wert, auch ohne HA. Als Entität im Gerät über das Augen-Symbol.
 
+**Tasten-LEDs** (Wall Display XL, ab Integration 3.2.0b1 und App 3.4b1): jede der vier Tasten hat eine LED, von oben nach unten *Tasten-LED 1* … *Tasten-LED 4*, als Schalter in HA. Damit zeigst du z. B., dass ein Licht oder die Alarmanlage an ist.
+
 <!-- /help:hardware -->
 
 <!-- help:voice -->
@@ -44,5 +46,7 @@ Zweites Aktivwort: unter **Zweites Aktivwort** ein weiteres Wort wählen. Es hat
 Schnelle Antworten: Streamt der Assistent seine Antwort (LLM-Gesprächsagent mit einer TTS-Engine, die Streaming kann, z. B. Home Assistant Cloud oder Piper), spricht das Display schon nach dem ersten Satz, statt auf die ganze Antwort zu warten. Andere Assistenten funktionieren wie bisher.
 
 Eigenes Aktivwort: unter **Eigenes Aktivwort** die Adresse eines microWakeWord-v2-Modells eintragen, im selben Format wie bei ESPHome: das Manifest (.json) mit dem .tflite-Modell daneben. Beide Dateien z. B. nach `/config/www/wakewords/` legen und `/local/wakewords/hey_aether.json` eintragen (eine volle http(s)-Adresse geht auch). Das Display lädt und prüft das Modell einmal; danach steht es unter dem Namen aus dem Manifest bei Aktivwort 1 oder 2 zur Wahl. Lädt es nicht, hört das Display auf das eingebaute Wort (*Okay Nabu*, Aktivwort 2 aus) und Home Assistant zeigt eine Reparatur mit dem Grund. Braucht App 3.3.9 oder neuer.
+
+**Sprach-Timer** (ab Integration 3.2.0b1 und App 3.4b1): sag z. B. *„Stell einen Timer auf 10 Minuten“* oder *„Stell einen Nudel-Timer auf 8 Minuten“*. Laufende Timer erscheinen als kleine Pillen oben am Bildschirm (auch über dem Bildschirmschoner) mit Name, Restzeit und Balken; Pausieren, Zeit dazu und Abbrechen gehen auch per Sprache. Läuft ein Timer ab, wacht der Bildschirm auf, ein Ton spielt dreimal und eine Meldung bleibt stehen, bis du sie antippst (oder eine Minute lang).
 
 <!-- /help:voice -->

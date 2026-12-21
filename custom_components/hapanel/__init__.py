@@ -257,7 +257,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             ir.async_delete_issue(hass, DOMAIN, iid)
 
     hw_sig: dict[str, tuple] = {
-        d: (tuple(v["hardware"].get("buttons") or []), v["hardware"].get("relays"))
+        d: (tuple(v["hardware"].get("buttons") or []), v["hardware"].get("relays"), v["hardware"].get("leds"))
         for d, v in hub.devices.items() if isinstance(v.get("hardware"), dict)
     }
 
@@ -270,7 +270,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         result = providers_mod.providers(dev)
         # ab 0.43.0 (HP-082): auch geänderte Ausstattung (Tasten, Relais) gleicht die Entitäten ab
         hw = dev["hardware"]
-        sig = (tuple(hw.get("buttons") or []), hw.get("relays"))
+        sig = (tuple(hw.get("buttons") or []), hw.get("relays"), hw.get("leds"))
         if dev.get("providers") != result or hw_sig.get(dev_id, sig) != sig:
             dev["providers"] = result
             hub._save()

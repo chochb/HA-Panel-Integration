@@ -58,6 +58,9 @@ STATS = (
     ("ram", PERCENTAGE, "mdi:memory", ("ram_total_mb", "ram_free_mb", "low_memory")),
     ("app_cpu", PERCENTAGE, "mdi:chip", ()),
     ("app_ram", UnitOfInformation.MEGABYTES, "mdi:memory", ("app_heap_mb",)),
+    # ab 3.2.0b1 (App ab 3.4b1): free storage and CPU temperature with Android's thermal status
+    ("storage_free", UnitOfInformation.GIGABYTES, "mdi:harddisk", ("storage_total_gb",)),
+    ("cpu_temp", UnitOfTemperature.CELSIUS, "mdi:thermometer", ("thermal_status",)),
 )
 
 
@@ -73,8 +76,10 @@ class Stat(DisplayEntity, SensorEntity):
         self._attrs = attrs
         self._attr_native_unit_of_measurement = unit
         self._attr_icon = icon
-        if unit == UnitOfInformation.MEGABYTES:
+        if unit in (UnitOfInformation.MEGABYTES, UnitOfInformation.GIGABYTES):
             self._attr_device_class = SensorDeviceClass.DATA_SIZE
+        elif unit == UnitOfTemperature.CELSIUS:
+            self._attr_device_class = SensorDeviceClass.TEMPERATURE
         self._attr_suggested_display_precision = 0 if unit == UnitOfInformation.MEGABYTES else (2 if unit is None else 1)
 
     @property
@@ -91,7 +96,14 @@ class Stat(DisplayEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict | None:
-        return {a: self._stats.get(a) for a in self._attrs} or None
+        out = {a: self._stats.get(a) for a in self._attrs}
+        if "thermal_status" in out:   # ab 3.2.0b1: Android PowerManager.THERMAL_STATUS_* as text
+            v = out["thermal_status"]
+            out["thermal_status"] = THERMAL.get(int(v), "unknown") if isinstance(v, (int, float)) else None
+        return out or None
+
+
+THERMAL = {0: "none", 1: "light", 2: "moderate", 3: "severe", 4: "critical", 5: "emergency", 6: "shutdown"}
 
 
 class Problems(DisplayEntity, SensorEntity):

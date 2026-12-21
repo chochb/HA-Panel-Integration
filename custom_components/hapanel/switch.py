@@ -15,11 +15,12 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util import dt as dt_util
 
 from . import config_entities
 from .const import DOMAIN
 from .devices import DeviceError
-from .entity import DisplayEntity, HwEntity, async_setup_display_platform, hw_relays
+from .entity import DisplayEntity, HwEntity, async_setup_display_platform, hw_leds, hw_relays
 from .screen import ScreenEntity
 
 
@@ -30,6 +31,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
                                        + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES]
                                        + ([SaverSwitch(hub, dev_id)] if saver_enabled(hub, dev_id) else [])
                                        + [Relay(hub, dev_id, i) for i in range(hw_relays(hub, dev_id))]
+                                       + [ButtonLed(hub, dev_id, i) for i in range(hw_leds(hub, dev_id))]
                                        + [CameraMotion(hub, dev_id)]
                                        + config_entities.entities(hub, dev_id, "switch"))
 
@@ -102,6 +104,43 @@ class Relay(HwEntity, SwitchEntity):
     async def _set(self, on: bool) -> None:
         try:
             await self.hub.async_set_relay(self.dev_id, self._index, on)
+        except (LookupError, TimeoutError) as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key=err.key if isinstance(err, DeviceError) else "device_timeout" if isinstance(err, TimeoutError) else "device_unknown",
+            ) from err
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._set(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._set(False)
+
+
+class ButtonLed(HwEntity, SwitchEntity):
+    """LED einer Taste am XL (ab 3.2.0b1, App ab 3.4b1), von oben nach unten 1…4."""
+
+    _attr_icon = "mdi:led-on"
+
+    def __init__(self, hub, dev_id: str, index: int) -> None:
+        super().__init__(hub, dev_id, f"button_{index + 1}_led")
+        self._index = index
+        self._attr_translation_key = "button_led"
+        self._attr_translation_placeholders = {"n": str(index + 1)}
+
+    @property
+    def available(self) -> bool:
+        leds = self._hw.get("leds") or []
+        return self.dev_id in self.hub.online and len(leds) > self._index and leds[self._index] is not None
+
+    @property
+    def is_on(self) -> bool | None:
+        leds = self._hw.get("leds") or []
+        return bool(leds[self._index]) if len(leds) > self._index and leds[self._index] is not None else None
+
+    async def _set(self, on: bool) -> None:
+        try:
+            await self.hub.async_set_led(self.dev_id, self._index, on)
         except (LookupError, TimeoutError) as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
@@ -280,8 +319,11 @@ class AdbSwitch(DisplayEntity, SwitchEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         st = self.hub.adb.get(self.dev_id) or {}
+        until = self.dev.get("adb_until")
         return {"wanted": bool(self.dev.get("adb_wanted", False)), "held": self.dev_id in self.hub.adb_hold,
-                "via": st.get("via"), "adb_enabled": st.get("enabled")}
+                "via": st.get("via"), "adb_enabled": st.get("enabled"),
+                # ab 3.2.0b1: switched on by hand → closes itself at this time (None = no limit)
+                "off_at": dt_util.utc_from_timestamp(until).isoformat() if isinstance(until, (int, float)) else None}
 
     async def _set(self, on: bool) -> None:
         try:

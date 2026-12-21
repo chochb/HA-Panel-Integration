@@ -1,0 +1,109 @@
+blueprint:
+  name: HA Panel – Türklingel auf den Displays
+  description: >-
+    Wenn es klingelt: alle gewählten Displays wachen auf, spielen den Mitteilungston und zeigen die Türkamera
+    als Pop-up mit den Tasten „Öffnen“ (optional) und „Fertig“. Eine Antwort an einem Display schließt das
+    Pop-up auf allen; ohne Antwort verschwindet es nach der eingestellten Zeit.
+  domain: automation
+  source_url: https://github.com/chochb/HA-Panel-Integration/blob/main/custom_components/hapanel/blueprints/automation/doorbell.yaml
+  input:
+    doorbell:
+      name: Klingel
+      description: Klingeltaste (binärer Sensor, Ereignis oder Taste). Ein binärer Sensor löst beim Wechsel auf „an“ aus.
+      selector:
+        entity:
+          filter:
+            domain: [binary_sensor, event, button, input_button]
+    camera:
+      name: Türkamera
+      default: ""
+      selector:
+        entity:
+          filter:
+            domain: camera
+    displays:
+      name: Displays
+      selector:
+        target:
+          device:
+            integration: hapanel
+    title:
+      name: Titel
+      default: Es hat geklingelt
+      selector:
+        text:
+    open_script:
+      name: Skript für „Öffnen“
+      description: z. B. Türöffner oder Schloss. Leer = keine Taste „Öffnen“.
+      default: ""
+      selector:
+        entity:
+          filter:
+            domain: script
+    timeout:
+      name: Verschwindet nach
+      default: 60
+      selector:
+        number:
+          min: 10
+          max: 600
+          unit_of_measurement: s
+mode: single
+max_exceeded: silent
+triggers:
+  - trigger: state
+    entity_id: !input doorbell
+    not_from: [unavailable, unknown]
+    not_to: [unavailable, unknown]
+conditions:
+  - condition: template
+    value_template: "{{ trigger.to_state.domain != 'binary_sensor' or trigger.to_state.state == 'on' }}"
+variables:
+  run_id: "{{ (as_timestamp(now()) * 1000) | int }}"
+  camera: !input camera
+  open_script: !input open_script
+  title: !input title
+  timeout: !input timeout
+  tag: hapanel_doorbell
+  act_open: "{{ 'HP_DOOR_OPEN_' ~ run_id }}"
+  act_done: "{{ 'HP_DOOR_DONE_' ~ run_id }}"
+  payload: >-
+    {% set acts = ([{'action': act_open, 'title': 'Öffnen'}] if open_script else []) + [{'action': act_done, 'title': 'Fertig'}] %}
+    {% set d = {'tag': tag, 'importance': 'high', 'sticky': true, 'timeout': timeout | int,
+                'notification_icon': 'mdi:doorbell', 'actions': acts} %}
+    {% if camera %}
+      {% set d = dict(d, entity_id=camera, popup=true, card_size='wide',
+                      card={'type': 'picture-entity', 'entity': camera, 'camera_view': 'live', 'show_name': false, 'show_state': false}) %}
+    {% endif %}
+    {{ d }}
+actions:
+  - action: hapanel.notify
+    target: !input displays
+    data:
+      title: "{{ title }}"
+      message: "{{ title }}"
+      data: "{{ payload }}"
+  - wait_for_trigger:
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data:
+          action: "{{ act_open }}"
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data:
+          action: "{{ act_done }}"
+    timeout:
+      seconds: "{{ timeout | int }}"
+  - action: hapanel.notify
+    target: !input displays
+    data:
+      message: clear_notification
+      data:
+        tag: "{{ tag }}"
+  - if:
+      - condition: template
+        value_template: "{{ wait.trigger is not none and wait.trigger.event.data.action == act_open and open_script != '' }}"
+    then:
+      - action: script.turn_on
+        target:
+          entity_id: "{{ open_script }}"

@@ -286,6 +286,12 @@
       "app_cpu": {
         "name": "App-CPU"
       },
+      "storage_free": {
+        "name": "Speicher frei"
+      },
+      "cpu_temp": {
+        "name": "CPU-Temperatur"
+      },
       "app_ram": {
         "name": "App-Speicher"
       },
@@ -365,6 +371,9 @@
       "relay": {
         "name": "Relais {n}"
       },
+      "button_led": {
+        "name": "Tasten-LED {n}"
+      },
       "auto_off": {
         "name": "Automatisch ausschalten"
       },
@@ -430,6 +439,9 @@
       },
       "temp_offset": {
         "name": "Temperaturkorrektur"
+      },
+      "adb_minutes": {
+        "name": "adb schließt nach"
       },
       "density": {
         "name": "Anzeigedichte"
@@ -832,6 +844,9 @@
     },
     "relay_failed": {
       "message": "Relais konnte nicht geschaltet werden"
+    },
+    "led_failed": {
+      "message": "LED konnte nicht geschaltet werden"
     },
     "adb_unreachable": {
       "message": "adb am Display nicht erreichbar (adb bzw. Netzwerk-Debugging am Display einschalten)"

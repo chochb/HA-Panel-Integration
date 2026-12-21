@@ -5,6 +5,9 @@ Busca tu problema abajo. Cada respuesta empieza por lo que hay que hacer.
 > [!TIP]
 > Mira primero **HA Panel › pantalla › Sistema › Diagnóstico › Autodiagnóstico**, y en **Sistema › Historial** qué hizo la pantalla y por qué.
 
+> [!NOTE]
+> Sensores de diagnóstico de la pantalla: desde la integración 3.2.0b1 con la app 3.4b1 también **Almacenamiento libre** y **Temperatura de CPU** (atributo *thermal_status* de Android).
+
 <details>
 <summary>El asistente dice que la pantalla no responde en el puerto 5555</summary>
 

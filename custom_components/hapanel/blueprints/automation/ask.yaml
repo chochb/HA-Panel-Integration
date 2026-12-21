@@ -1,0 +1,139 @@
+blueprint:
+  name: HA Panel – Frage an die Displays
+  description: >-
+    Stellt bei einem beliebigen Auslöser eine Frage mit bis zu drei Antworten auf den gewählten Displays,
+    z. B. „Garagentor ist seit 10 Minuten offen – schließen?“. Jede Antwort startet ein Skript. Die erste
+    Antwort an einem Display schließt die Frage auf allen; ohne Antwort verschwindet sie nach der eingestellten Zeit.
+  domain: automation
+  source_url: https://github.com/chochb/HA-Panel-Integration/blob/main/custom_components/hapanel/blueprints/automation/ask.yaml
+  input:
+    when:
+      name: Auslöser
+      selector:
+        trigger:
+    displays:
+      name: Displays
+      selector:
+        target:
+          device:
+            integration: hapanel
+    title:
+      name: Titel
+      default: Frage
+      selector:
+        text:
+    message:
+      name: Frage
+      selector:
+        text:
+          multiline: true
+    icon:
+      name: Symbol
+      default: mdi:help-circle-outline
+      selector:
+        icon:
+    answer_1:
+      name: Antwort 1
+      default: Ja
+      selector:
+        text:
+    script_1:
+      name: Skript zu Antwort 1
+      default: ""
+      selector:
+        entity:
+          filter:
+            domain: script
+    answer_2:
+      name: Antwort 2
+      description: Leer = keine zweite Antwort.
+      default: Nein
+      selector:
+        text:
+    script_2:
+      name: Skript zu Antwort 2
+      default: ""
+      selector:
+        entity:
+          filter:
+            domain: script
+    answer_3:
+      name: Antwort 3
+      description: Leer = keine dritte Antwort.
+      default: ""
+      selector:
+        text:
+    script_3:
+      name: Skript zu Antwort 3
+      default: ""
+      selector:
+        entity:
+          filter:
+            domain: script
+    timeout:
+      name: Verschwindet nach
+      default: 300
+      selector:
+        number:
+          min: 10
+          max: 86400
+          unit_of_measurement: s
+mode: parallel
+triggers: !input when
+variables:
+  run_id: "{{ (as_timestamp(now()) * 1000) | int }}"
+  title: !input title
+  message: !input message
+  icon: !input icon
+  timeout: !input timeout
+  a1: !input answer_1
+  a2: !input answer_2
+  a3: !input answer_3
+  s1: !input script_1
+  s2: !input script_2
+  s3: !input script_3
+  tag: "{{ 'hapanel_ask_' ~ run_id }}"
+  prefix: "{{ 'HP_ASK_' ~ run_id ~ '_' }}"
+  payload: >-
+    {% set ns = namespace(acts=[]) %}
+    {% for t in [a1, a2, a3] %}{% if t %}{% set ns.acts = ns.acts + [{'action': prefix ~ loop.index, 'title': t}] %}{% endif %}{% endfor %}
+    {{ {'tag': tag, 'importance': 'high', 'sticky': true, 'timeout': timeout | int,
+        'notification_icon': icon, 'actions': ns.acts} }}
+actions:
+  - action: hapanel.notify
+    target: !input displays
+    data:
+      title: "{{ title }}"
+      message: "{{ message }}"
+      data: "{{ payload }}"
+  - wait_for_trigger:
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data:
+          action: "{{ prefix }}1"
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data:
+          action: "{{ prefix }}2"
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data:
+          action: "{{ prefix }}3"
+    timeout:
+      seconds: "{{ timeout | int }}"
+  - action: hapanel.notify
+    target: !input displays
+    data:
+      message: clear_notification
+      data:
+        tag: "{{ tag }}"
+  - variables:
+      chosen: >-
+        {% if wait.trigger is none %}{% else %}{{ {prefix ~ '1': s1, prefix ~ '2': s2, prefix ~ '3': s3}.get(wait.trigger.event.data.action, '') }}{% endif %}
+  - if:
+      - condition: template
+        value_template: "{{ chosen != '' }}"
+    then:
+      - action: script.turn_on
+        target:
+          entity_id: "{{ chosen }}"

@@ -38,6 +38,13 @@ Gebruik het script in automatiseringen zoals elke andere actie. Tekstvelden acce
 > [!TIP]
 > Blueprint weg (bijv. verwijderd)? Herstart Home Assistant of [importeer hem hier](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
+## Blueprints: deurbel en vraag aan de displays
+
+Vanaf integratie 3.2.0b1 komen twee automatiseringsblueprints mee (zelfde plek, *Automatisering maken*):
+
+- **HA Panel – Türklingel auf den Displays** (deurbel): als er wordt aangebeld, gaan de gekozen displays aan, spelen een toon en tonen de deurcamera als pop-up met **Öffnen** (openen, start een script) en **Fertig** (klaar). Een antwoord op één display sluit het op alle.
+- **HA Panel – Frage an die Displays** (vraag): bij elke trigger een vraag met tot drie antwoorden; elk antwoord start zijn script. Het eerste antwoord sluit de vraag overal.
+
 ## Typische situaties
 
 | Als … | dan … |

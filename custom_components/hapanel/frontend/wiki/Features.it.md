@@ -22,6 +22,8 @@ Le righe visibili dipendono dal dispositivo: i display Shelly hanno relè, ingre
 
 **Correzione temperatura** (in Sensori, dall'integrazione 3.1.1b6 e dall'app 3.3.2b7): il display si scalda da solo (elettronica, retroilluminazione), quindi il sensore integrato spesso misura troppo caldo, sull'X2 di circa 3–4 °C. Inserisci la differenza rispetto a un termometro di riferimento, ad es. −3,5 °C (da −10 a +10 °C, passi di 0,1). Il display la applica da sé: il sensore di temperatura in HA, il display e un termostato con il sensore del display vedono lo stesso valore, anche senza HA. Come entità nel dispositivo tramite l'icona a forma di occhio.
 
+**LED dei pulsanti** (Wall Display XL, dall’integrazione 3.2.0b1 e dall’app 3.4b1): ognuno dei quattro pulsanti ha un LED, dall’alto in basso *LED pulsante 1* … *LED pulsante 4*, come interruttori in HA. Ad esempio per mostrare che una luce o l’allarme è acceso.
+
 <!-- /help:hardware -->
 
 <!-- help:voice -->
@@ -44,5 +46,7 @@ Seconda parola di attivazione: scegli un'altra parola in **Seconda parola di att
 Risposte rapide: se l’assistente trasmette la risposta in streaming (agente di conversazione LLM con un motore TTS che supporta lo streaming, ad es. Home Assistant Cloud o Piper), il display inizia a parlare dopo la prima frase invece di attendere l’intera risposta. Gli altri assistenti funzionano come prima.
 
 Parola di attivazione personalizzata: in **Parola di attivazione personalizzata** inserisci l'indirizzo di un modello microWakeWord v2, nello stesso formato di ESPHome: il manifest (.json) con il modello .tflite accanto. Metti entrambi i file ad es. in `/config/www/wakewords/` e inserisci `/local/wakewords/hey_aether.json` (va bene anche un indirizzo http(s) completo). Il display scarica e verifica il modello una volta; poi compare con il nome del manifest come parola 1 o 2. Se non si carica, il display ascolta la parola integrata (*Okay Nabu*, parola 2 spenta) e Home Assistant mostra una riparazione con il motivo. Richiede l'app 3.3.9 o successiva.
+
+**Timer vocali** (dall’integrazione 3.2.0b1 e dall’app 3.4b1): di’ ad es. *«Imposta un timer di 10 minuti»*. I timer attivi appaiono come piccole pillole in alto sullo schermo (anche sopra lo screensaver) con nome, tempo rimanente e barra. Alla fine lo schermo si accende, un suono suona tre volte e un messaggio resta finché lo tocchi (o per un minuto).
 
 <!-- /help:voice -->

@@ -43,6 +43,7 @@ HA Panel utilise son propre utilisateur Home Assistant restreint, une clé par p
 - En fonctionnement normal, **l’app désactive adb**. L’intégration ne l’ouvre que si besoin et l’app le referme
   (secours après 30 minutes sans Home Assistant).
 - L’état d’adb se voit et se règle sous **Système › Maintenance à distance**.
+- À partir de l’intégration 3.2.0b1, adb activé à la main se referme seul après **adb se ferme après** (60 minutes par défaut, 0 = reste actif). Installations et mises à jour ne sont pas concernées. Les écrans avec leur propre port adb (autre app, p. ex. Glassworks) n’ont pas de limite.
 
 </details>
 

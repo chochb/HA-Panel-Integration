@@ -286,6 +286,12 @@
       "app_cpu": {
         "name": "CPU aplikácie"
       },
+      "storage_free": {
+        "name": "Voľné úložisko"
+      },
+      "cpu_temp": {
+        "name": "Teplota CPU"
+      },
       "app_ram": {
         "name": "Pamäť aplikácie"
       },
@@ -365,6 +371,9 @@
       "relay": {
         "name": "Relé {n}"
       },
+      "button_led": {
+        "name": "LED tlačidla {n}"
+      },
       "auto_off": {
         "name": "Automaticky vypnúť"
       },
@@ -430,6 +439,9 @@
       },
       "temp_offset": {
         "name": "Korekcia teploty"
+      },
+      "adb_minutes": {
+        "name": "adb sa zavrie po"
       },
       "density": {
         "name": "Hustota zobrazenia"
@@ -832,6 +844,9 @@
     },
     "relay_failed": {
       "message": "Relé sa nepodarilo prepnúť"
+    },
+    "led_failed": {
+      "message": "LED sa nepodarilo prepnúť"
     },
     "adb_unreachable": {
       "message": "adb na displeji nie je dostupné (zapnite na displeji adb alebo sieťové ladenie)"

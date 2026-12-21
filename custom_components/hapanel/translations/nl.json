@@ -201,6 +201,12 @@
       "app_cpu": {
         "name": "App-CPU"
       },
+      "storage_free": {
+        "name": "Vrije opslag"
+      },
+      "cpu_temp": {
+        "name": "CPU-temperatuur"
+      },
       "app_ram": {
         "name": "App-geheugen"
       },
@@ -280,6 +286,9 @@
       "relay": {
         "name": "Relais {n}"
       },
+      "button_led": {
+        "name": "Knop-LED {n}"
+      },
       "auto_off": {
         "name": "Automatisch uitschakelen"
       },
@@ -345,6 +354,9 @@
       },
       "temp_offset": {
         "name": "Temperatuurcorrectie"
+      },
+      "adb_minutes": {
+        "name": "adb sluit na"
       },
       "density": {
         "name": "Weergavedichtheid"
@@ -747,6 +759,9 @@
     },
     "relay_failed": {
       "message": "Relais kon niet worden geschakeld"
+    },
+    "led_failed": {
+      "message": "LED kon niet worden geschakeld"
     },
     "adb_unreachable": {
       "message": "adb op het display is niet bereikbaar (zet adb of netwerkfoutopsporing aan op het display)"

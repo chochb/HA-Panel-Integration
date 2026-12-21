@@ -38,6 +38,13 @@ Use the script in automations like any other action. Text fields accept template
 > [!TIP]
 > Blueprint missing (e.g. deleted)? Restart Home Assistant, or [import it here](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
+## Blueprints: doorbell and question to the displays
+
+From integration 3.2.0b1 two automation blueprints come along (same place, *Create automation*):
+
+- **HA Panel – Türklingel auf den Displays** (doorbell): when the doorbell rings, the chosen displays wake, play the notification sound and show the door camera as a pop-up with **Öffnen** (open, runs a script of your choice, e.g. door opener) and **Fertig** (done). An answer on one display closes it on all; without an answer it disappears after the time you set.
+- **HA Panel – Frage an die Displays** (question): on any trigger, ask a question with up to three answers, e.g. *“The garage has been open for 10 minutes – close it?”*. Each answer runs its own script. The first answer on any display closes the question everywhere.
+
 ## Typical setups
 
 | If … | then … |

@@ -43,6 +43,7 @@ HA Panel gebruikt een eigen beperkte Home Assistant-gebruiker, een sleutel per d
 - Tijdens normaal gebruik **zet de app adb uit**. De integratie opent het alleen als het nodig is en de app sluit het weer
   (terugval na 30 minuten zonder Home Assistant).
 - De adb-status zie en schakel je onder **Systeem › Onderhoud op afstand**.
+- Vanaf integratie 3.2.0b1 sluit adb dat met de hand is aangezet vanzelf weer na **adb sluit na** (standaard 60 minuten, 0 = blijft aan). Installaties en updates worden niet beïnvloed. Voor displays met een eigen adb-poort (andere app, bijv. Glassworks) geldt geen limiet.
 
 </details>
 
