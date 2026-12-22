@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.0b3
+
+Beta, contains 3.2.0b2. Works with app 3.3.4 and later.
+
+- **Screensaver – order of info entities** (Int#63): ↑/↓ next to each info entity changes the order in which the screensaver shows them. The same buttons are there for photo entities and media players.
+- **Wiki** (7 languages): *Screensaver* mentions the new buttons; *Features* notes that the X2 has one relay (Int#60, app 3.4b2 shows only relay 1).
+
 ## 3.2.0b2
 
 Beta, contains 3.2.0b1. Works with app 3.3.4 and later. ESP displays need the HA Panel ESPHome firmware (repository HA-Panel-ESP, first version 0.1.0b1).
