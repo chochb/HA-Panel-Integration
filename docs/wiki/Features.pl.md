@@ -18,7 +18,7 @@ Przekaźnik używany przez termostat pozostaje zablokowany. Proxy Bluetooth prze
 
 Kamera (ruch): przednia kamera wykrywa ruch na samym wyświetlaczu, bez zapisywania i wysyłania obrazów. HA dostaje tylko ruch tak/nie; budzi jak zbliżenie.
 
-To, które wiersze się pojawiają, zależy od urządzenia: wyświetlacze Shelly mają przekaźniki, wejście i czujniki (X1 bez czujnika zbliżenia); NSPanel Pro Gen1 tylko światło i zbliżenie, Gen2 dodatkowo 2 przekaźniki; tablety światło, zbliżenie i kamerę.
+To, które wiersze się pojawiają, zależy od urządzenia: wyświetlacze Shelly mają przekaźniki, wejście i czujniki (X1 bez czujnika zbliżenia; X2 ma jeden przekaźnik, od aplikacji 3.4b2 widoczny jest tylko przekaźnik 1); NSPanel Pro Gen1 tylko światło i zbliżenie, Gen2 dodatkowo 2 przekaźniki; tablety światło, zbliżenie i kamerę.
 
 **Korekta temperatury** (w Czujniki, od integracji 3.1.1b6 i aplikacji 3.3.2b7): wyświetlacz sam się nagrzewa (elektronika, podświetlenie), więc wbudowany czujnik często mierzy za ciepło, w X2 o około 3–4 °C. Wpisz różnicę względem termometru odniesienia, np. −3,5 °C (od −10 do +10 °C, krok 0,1). Wyświetlacz sam ją uwzględnia: czujnik temperatury w HA, wyświetlacz i termostat z czujnikiem wyświetlacza widzą tę samą wartość, także bez HA. Jako encja w urządzeniu przez ikonę oka.
 
@@ -43,6 +43,6 @@ Drugie słowo aktywujące: wybierz kolejne słowo w **Drugie słowo aktywujące*
 
 Szybkie odpowiedzi: jeśli asystent przesyła odpowiedź strumieniowo (agent konwersacji LLM z silnikiem TTS obsługującym streaming, np. Home Assistant Cloud lub Piper), wyświetlacz zaczyna mówić już po pierwszym zdaniu, zamiast czekać na całą odpowiedź. Pozostali asystenci działają jak dotąd.
 
-Własne słowo aktywujące: w **Własne słowo aktywujące** wpisz adres modelu microWakeWord v2, w tym samym formacie co ESPHome: manifest (.json) z modelem .tflite obok. Umieść oba pliki np. w `/config/www/wakewords/` i wpisz `/local/wakewords/hey_aether.json` (pełny adres http(s) też działa). Wyświetlacz raz pobiera i sprawdza model; potem jest on do wyboru pod nazwą z manifestu jako słowo 1 lub 2. Jeśli nie da się go wczytać, wyświetlacz nasłuchuje wbudowanego słowa (*Okay Nabu*, słowo 2 wyłączone), a Home Assistant pokazuje naprawę z przyczyną. Wymaga aplikacji 3.3.9b3 lub nowszej.
+Własne słowo aktywujące: w **Własne słowo aktywujące** wpisz adres modelu microWakeWord v2, w tym samym formacie co ESPHome: manifest (.json) z modelem .tflite obok. Umieść oba pliki np. w `/config/www/wakewords/` i wpisz `/local/wakewords/hey_aether.json` (pełny adres http(s) też działa). Wyświetlacz raz pobiera i sprawdza model; potem jest on do wyboru pod nazwą z manifestu jako słowo 1 lub 2. Jeśli nie da się go wczytać, wyświetlacz nasłuchuje wbudowanego słowa (*Okay Nabu*, słowo 2 wyłączone), a Home Assistant pokazuje naprawę z przyczyną. Wymaga aplikacji 3.3.9 lub nowszej.
 
 <!-- /help:voice -->

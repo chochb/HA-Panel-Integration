@@ -1267,6 +1267,21 @@ async def test_hw_entities(hass: HomeAssistant, hass_ws_client) -> None:
     assert reg.async_get_entity_id("event", "hapanel", "hw_press_power") is None
     assert reg.async_get_entity_id("event", "hapanel", "hw_press_input_1")
 
+    # Int#60 (app 3.4b2): the X2 reports one relay instead of two – relay 2 is removed, relay 1 stays
+    assert reg.async_get_entity_id("switch", "hapanel", "hw_relay_2")
+    await device.send_json({"id": 8, "type": "hapanel/device/state", "device_id": "hw", "hardware": {**hw, "relays": 1}})
+    for _ in range(20):
+        if (await device.receive_json()).get("id") == 8:
+            break
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("switch", "hapanel", "hw_relay_2") is None
+    assert reg.async_get_entity_id("switch", "hapanel", "hw_relay_1")
+    await device.send_json({"id": 9, "type": "hapanel/device/state", "device_id": "hw", "hardware": hw})
+    for _ in range(20):
+        if (await device.receive_json()).get("id") == 9:
+            break
+    await hass.async_block_till_done()
+
     # Int#60: input_1 switched off and on again in the display settings – the input entities come back without a
     # reload or restart, and the input reports its state again once the app sends it
     from custom_components.hapanel.devices import get_hub as _get_hub
@@ -1275,18 +1290,18 @@ async def test_hw_entities(hass: HomeAssistant, hass_ws_client) -> None:
     await hass.async_block_till_done()
     assert reg.async_get_entity_id("binary_sensor", "hapanel", "hw_input_1") is None
     assert reg.async_get_entity_id("event", "hapanel", "hw_press_input_1") is None
-    await device.send_json({"id": 8, "type": "hapanel/device/state", "device_id": "hw", "hw": {"inputs": [None]}})
+    await device.send_json({"id": 10, "type": "hapanel/device/state", "device_id": "hw", "hw": {"inputs": [None]}})
     for _ in range(20):
-        if (await device.receive_json()).get("id") == 8:
+        if (await device.receive_json()).get("id") == 10:
             break
     await hub.async_set_off("hw", [])
     await hass.async_block_till_done()
     input_id = reg.async_get_entity_id("binary_sensor", "hapanel", "hw_input_1")
     assert input_id
     assert reg.async_get_entity_id("event", "hapanel", "hw_press_input_1")
-    await device.send_json({"id": 9, "type": "hapanel/device/state", "device_id": "hw", "hw": {"inputs": [True]}})
+    await device.send_json({"id": 11, "type": "hapanel/device/state", "device_id": "hw", "hw": {"inputs": [True]}})
     for _ in range(20):
-        if (await device.receive_json()).get("id") == 9:
+        if (await device.receive_json()).get("id") == 11:
             break
     await hass.async_block_till_done()
     assert hass.states.get(input_id).state == "on"

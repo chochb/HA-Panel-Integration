@@ -18,7 +18,7 @@ A relay used by the thermostat remains locked. The Bluetooth proxy forwards pack
 
 Camera (motion): the front camera detects motion on the display itself, without storing or sending images. HA only gets motion yes/no; it wakes like proximity.
 
-Which rows appear depends on the device: Shelly displays have relays, input and sensors (the X1 without proximity); NSPanel Pro Gen1 only light and proximity, Gen2 also 2 relays; tablets light, proximity and camera.
+Which rows appear depends on the device: Shelly displays have relays, input and sensors (the X1 without proximity; the X2 has one relay, from app 3.4b2 it only shows relay 1); NSPanel Pro Gen1 only light and proximity, Gen2 also 2 relays; tablets light, proximity and camera.
 
 **Temperature correction** (under Sensors, from integration 3.1.1b6 and app 3.3.2b7): the display warms itself (electronics, backlight), so the built-in sensor often reads too warm, on the X2 by about 3 to 4 °C. Enter the difference to a reference thermometer, e.g. −3.5 °C (−10 to +10 °C, steps of 0.1). The display applies it itself: the temperature sensor in HA, the display and a thermostat using the display sensor all see the same value, also without HA. Available as an entity in the device via the eye icon.
 
@@ -43,6 +43,6 @@ Second wake word: pick a second word under **Second wake word**. It has its own 
 
 Fast answers: if the assistant streams its answer (an LLM conversation agent with a TTS engine that supports streaming, e.g. Home Assistant Cloud or Piper), the display starts speaking after the first sentence instead of waiting for the whole answer. Other assistants work as before.
 
-Custom wake word: under **Custom wake word** enter the address of a microWakeWord v2 model, the same format as ESPHome uses: the manifest (.json) with the .tflite model next to it. Put both files e.g. in `/config/www/wakewords/` and enter `/local/wakewords/hey_aether.json` (a full http(s) address works too). The display downloads and checks the model once; it then appears under the name from the manifest as wake word 1 or 2. If it cannot be loaded, the display listens for the built-in word (*Okay Nabu*, wake word 2 off) and Home Assistant shows a repair with the reason. Needs app 3.3.9b3 or later.
+Custom wake word: under **Custom wake word** enter the address of a microWakeWord v2 model, the same format as ESPHome uses: the manifest (.json) with the .tflite model next to it. Put both files e.g. in `/config/www/wakewords/` and enter `/local/wakewords/hey_aether.json` (a full http(s) address works too). The display downloads and checks the model once; it then appears under the name from the manifest as wake word 1 or 2. If it cannot be loaded, the display listens for the built-in word (*Okay Nabu*, wake word 2 off) and Home Assistant shows a repair with the reason. Needs app 3.3.9 or later.
 
 <!-- /help:voice -->
