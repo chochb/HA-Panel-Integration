@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.0b2
+
+Beta, contains 3.2.0b1. Works with app 3.3.4 and later. ESP displays need the HA Panel ESPHome firmware (repository HA-Panel-ESP, first version 0.1.0b1).
+
+- **ESP displays (experimental)**: ESP32 touch displays with the HA Panel ESPHome firmware (first board: Guition ESP32-S3-4848S040) are found automatically. On the HA Panel page, *ESP displays* lets you pick an existing dashboard and view. The integration turns its cards into tiles and sends them to the display at runtime, so changes to the dashboard show up without rebuilding the firmware. *Adjust tiles* changes width and name or hides a tile on the ESP display only; *Not transferred* lists cards the display can't show, with the reason. After a restart of the display the layout is sent again. The ESPHome entry needs *Allow the device to perform Home Assistant actions*.
+- **Wiki** (7 languages): new page *ESP displays*.
+- **hassfest**: `intent` added to the dependencies in the manifest (needed by the voice timers of 3.2.0b1).
+
 ## 3.2.0b1
 
 Beta. Works with app 3.3.4 and later; voice timers, button LEDs and the new diagnostic sensors need app 3.4b1 – older apps ignore them.
