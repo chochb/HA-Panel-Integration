@@ -13,6 +13,7 @@
     "assist_satellite",
     "frontend",
     "http",
+    "intent",
     "lovelace",
     "websocket_api",
     "repairs",
