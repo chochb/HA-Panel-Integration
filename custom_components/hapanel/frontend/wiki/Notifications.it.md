@@ -40,7 +40,7 @@ Usa lo script nelle automazioni come qualsiasi altra azione. I campi di testo ac
 
 ## Blueprint: campanello e domanda ai display
 
-Dall’integrazione 3.2.0b1 sono inclusi due blueprint di automazione (stesso posto, *Crea automazione*):
+Dall’integrazione 3.2.0 sono inclusi due blueprint di automazione (stesso posto, *Crea automazione*):
 
 - **HA Panel – Türklingel auf den Displays** (campanello): quando suonano, i display scelti si accendono, suonano e mostrano la telecamera della porta come pop-up con **Öffnen** (apri, avvia uno script) e **Fertig** (fatto). Una risposta su un display lo chiude su tutti.
 - **HA Panel – Frage an die Displays** (domanda): con qualsiasi attivatore, una domanda con fino a tre risposte; ogni risposta avvia il suo script. La prima risposta la chiude su tutti i display.

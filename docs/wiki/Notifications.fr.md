@@ -40,7 +40,7 @@ Le script s’utilise dans les automatisations comme toute autre action. Les cha
 
 ## Blueprints : sonnette et question aux écrans
 
-À partir de l’intégration 3.2.0b1, deux blueprints d’automatisation sont fournis (même endroit, *Créer une automatisation*) :
+À partir de l’intégration 3.2.0, deux blueprints d’automatisation sont fournis (même endroit, *Créer une automatisation*) :
 
 - **HA Panel – Türklingel auf den Displays** (sonnette) : quand on sonne, les écrans choisis s’allument, sonnent et affichent la caméra de la porte en pop-up avec **Öffnen** (ouvrir, lance un script) et **Fertig** (terminé). Une réponse sur un écran le ferme partout.
 - **HA Panel – Frage an die Displays** (question) : sur n’importe quel déclencheur, une question avec jusqu’à trois réponses ; chaque réponse lance son script. La première réponse la ferme sur tous les écrans.

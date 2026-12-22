@@ -6,7 +6,7 @@ Such dein Problem unten. Jede Antwort beginnt mit dem, was zu tun ist.
 > Schau zuerst in **HA Panel › Display › System › Diagnose › Selbsttest** und unter **System › Verlauf**, was das Display getan hat und warum.
 
 > [!NOTE]
-> Diagnose-Sensoren des Displays (Geräteseite › Diagnose): Systemlast, Speicher, App-CPU/-RAM und ab Integration 3.2.0b1 mit App 3.4b1 **Speicher frei** und **CPU-Temperatur** (Attribut *thermal_status*: none, light, moderate, severe … von Android). Ein voller Speicher oder eine heiße CPU erklären viele langsame oder abstürzende Displays.
+> Diagnose-Sensoren des Displays (Geräteseite › Diagnose): Systemlast, Speicher, App-CPU/-RAM und ab Integration 3.2.0 mit App 3.4 **Speicher frei** und **CPU-Temperatur** (Attribut *thermal_status*: none, light, moderate, severe … von Android). Ein voller Speicher oder eine heiße CPU erklären viele langsame oder abstürzende Displays.
 
 <details>
 <summary>Der Assistent sagt, das Display antwortet nicht auf Port 5555</summary>

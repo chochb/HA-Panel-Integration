@@ -18,11 +18,11 @@ Een relais dat door de thermostaat wordt gebruikt, blijft vergrendeld. De Blueto
 
 Camera (beweging): de frontcamera herkent beweging op het display zelf, zonder beelden op te slaan of te versturen. HA krijgt alleen beweging ja/nee; ze wekt zoals nadering.
 
-Welke regels verschijnen, hangt af van het apparaat: Shelly-displays hebben relais, ingang en sensoren (de X1 zonder nadering; de X2 heeft één relais, vanaf app 3.4b2 verschijnt alleen relais 1); NSPanel Pro Gen1 alleen licht en nadering, Gen2 daarnaast 2 relais; tablets licht, nadering en camera.
+Welke regels verschijnen, hangt af van het apparaat: Shelly-displays hebben relais, ingang en sensoren (de X1 zonder nadering; de X2 heeft één relais, vanaf app 3.4 verschijnt alleen relais 1); NSPanel Pro Gen1 alleen licht en nadering, Gen2 daarnaast 2 relais; tablets licht, nadering en camera.
 
 **Temperatuurcorrectie** (onder Sensoren, vanaf integratie 3.1.1b6 en app 3.3.2b7): het display warmt zichzelf op (elektronica, achtergrondverlichting), daardoor meet de ingebouwde sensor vaak te warm, bij de X2 zo'n 3 tot 4 °C. Vul het verschil met een referentiethermometer in, bijv. −3,5 °C (−10 tot +10 °C, stappen van 0,1). Het display past het zelf toe: de temperatuursensor in HA, het display en een thermostaat met de displaysensor zien dezelfde waarde, ook zonder HA. Als entiteit in het apparaat via het oog-symbool.
 
-**Knop-LED’s** (Wall Display XL, vanaf integratie 3.2.0b1 en app 3.4b1): elk van de vier knoppen heeft een LED, van boven naar beneden *Knop-LED 1* … *Knop-LED 4*, als schakelaars in HA. Bijvoorbeeld om te tonen dat een lamp of het alarm aan staat.
+**Knop-LED’s** (Wall Display XL, vanaf integratie 3.2.0 en app 3.4): elk van de vier knoppen heeft een LED, van boven naar beneden *Knop-LED 1* … *Knop-LED 4*, als schakelaars in HA. Bijvoorbeeld om te tonen dat een lamp of het alarm aan staat.
 
 <!-- /help:hardware -->
 
@@ -47,6 +47,6 @@ Snelle antwoorden: als de assistent zijn antwoord streamt (LLM-gespreksagent met
 
 Eigen activeringswoord: vul onder **Eigen activeringswoord** het adres in van een microWakeWord-v2-model, in hetzelfde formaat als ESPHome: het manifest (.json) met het .tflite-model ernaast. Zet beide bestanden bijv. in `/config/www/wakewords/` en vul `/local/wakewords/hey_aether.json` in (een volledig http(s)-adres werkt ook). Het display downloadt en controleert het model één keer; daarna staat het onder de naam uit het manifest bij woord 1 of 2. Laadt het niet, dan luistert het display naar het ingebouwde woord (*Okay Nabu*, woord 2 uit) en toont Home Assistant een reparatie met de reden. Vereist app 3.3.9 of nieuwer.
 
-**Spraaktimers** (vanaf integratie 3.2.0b1 en app 3.4b1): zeg bijv. *„Zet een timer op 10 minuten”*. Lopende timers verschijnen als kleine pillen bovenaan het scherm (ook over de schermbeveiliging) met naam, resterende tijd en balk. Als een timer afloopt, gaat het scherm aan, klinkt drie keer een toon en blijft een melding staan tot je erop tikt (of een minuut).
+**Spraaktimers** (vanaf integratie 3.2.0 en app 3.4): zeg bijv. *„Zet een timer op 10 minuten”*. Lopende timers verschijnen als kleine pillen bovenaan het scherm (ook over de schermbeveiliging) met naam, resterende tijd en balk. Als een timer afloopt, gaat het scherm aan, klinkt drie keer een toon en blijft een melding staan tot je erop tikt (of een minuut).
 
 <!-- /help:voice -->

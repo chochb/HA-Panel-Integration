@@ -43,7 +43,7 @@ HA Panel usa su propio usuario restringido de Home Assistant, una clave por pant
 - En uso normal **la app apaga adb**. La integración lo abre solo cuando hace falta y la app lo vuelve a cerrar
   (respaldo tras 30 minutos sin Home Assistant).
 - El estado de adb se ve y se cambia en **Sistema › Mantenimiento remoto**.
-- Desde la integración 3.2.0b1, adb activado a mano se cierra solo tras **adb se cierra tras** (60 minutos por defecto, 0 = sigue activo). Instalaciones y actualizaciones no se ven afectadas. Las pantallas con un puerto adb propio (otra app, p. ej. Glassworks) no tienen límite.
+- Desde la integración 3.2.0, adb activado a mano se cierra solo tras **adb se cierra tras** (60 minutos por defecto, 0 = sigue activo). Instalaciones y actualizaciones no se ven afectadas. Las pantallas con un puerto adb propio (otra app, p. ej. Glassworks) no tienen límite.
 
 </details>
 

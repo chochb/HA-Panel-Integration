@@ -40,7 +40,7 @@ Używaj skryptu w automatyzacjach jak każdej innej akcji. Pola tekstowe przyjmu
 
 ## Blueprinty: dzwonek i pytanie do wyświetlaczy
 
-Od integracji 3.2.0b1 dołączone są dwa blueprinty automatyzacji (to samo miejsce, *Utwórz automatyzację*):
+Od integracji 3.2.0 dołączone są dwa blueprinty automatyzacji (to samo miejsce, *Utwórz automatyzację*):
 
 - **HA Panel – Türklingel auf den Displays** (dzwonek): gdy ktoś dzwoni, wybrane wyświetlacze się włączają, grają dźwięk i pokazują kamerę drzwi jako okno z **Öffnen** (otwórz, uruchamia skrypt) i **Fertig** (gotowe). Odpowiedź na jednym wyświetlaczu zamyka je na wszystkich.
 - **HA Panel – Frage an die Displays** (pytanie): przy dowolnym wyzwalaczu pytanie z maks. trzema odpowiedziami; każda uruchamia swój skrypt. Pierwsza odpowiedź zamyka pytanie wszędzie.

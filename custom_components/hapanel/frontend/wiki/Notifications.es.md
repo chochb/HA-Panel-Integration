@@ -40,7 +40,7 @@ Usa el script en automatizaciones como cualquier otra acción. Los campos de tex
 
 ## Blueprints: timbre y pregunta a las pantallas
 
-Desde la integración 3.2.0b1 se incluyen dos blueprints de automatización (mismo lugar, *Crear automatización*):
+Desde la integración 3.2.0 se incluyen dos blueprints de automatización (mismo lugar, *Crear automatización*):
 
 - **HA Panel – Türklingel auf den Displays** (timbre): al sonar, las pantallas elegidas se encienden, suenan y muestran la cámara de la puerta como ventana con **Öffnen** (abrir, ejecuta un script) y **Fertig** (listo). Una respuesta en una pantalla lo cierra en todas.
 - **HA Panel – Frage an die Displays** (pregunta): con cualquier disparador, una pregunta con hasta tres respuestas; cada respuesta ejecuta su script. La primera respuesta la cierra en todas las pantallas.

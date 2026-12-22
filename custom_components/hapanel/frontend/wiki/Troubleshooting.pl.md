@@ -6,7 +6,7 @@ Znajdź swój problem poniżej. Każda odpowiedź zaczyna się od tego, co zrobi
 > Najpierw sprawdź **HA Panel › wyświetlacz › System › Diagnostyka › Autotest**, a w **System › Historia** co i dlaczego zrobił wyświetlacz.
 
 > [!NOTE]
-> Czujniki diagnostyczne wyświetlacza: od integracji 3.2.0b1 z aplikacją 3.4b1 także **Wolna pamięć** i **Temperatura CPU** (atrybut *thermal_status* z Androida).
+> Czujniki diagnostyczne wyświetlacza: od integracji 3.2.0 z aplikacją 3.4 także **Wolna pamięć** i **Temperatura CPU** (atrybut *thermal_status* z Androida).
 
 <details>
 <summary>Kreator mówi, że wyświetlacz nie odpowiada na porcie 5555</summary>

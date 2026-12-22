@@ -18,11 +18,11 @@ Un relais utilisé par le thermostat reste verrouillé. Le proxy Bluetooth trans
 
 Caméra (mouvement) : la caméra frontale détecte le mouvement sur l'écran lui-même, sans enregistrer ni envoyer d'images. HA reçoit seulement mouvement oui/non ; elle réveille comme la proximité.
 
-Les lignes affichées dépendent de l'appareil : les écrans Shelly ont relais, entrée et capteurs (le X1 sans proximité ; le X2 a un relais, à partir de l'app 3.4b2 seul le relais 1 apparaît) ; NSPanel Pro Gen1 seulement lumière et proximité, Gen2 en plus 2 relais ; les tablettes lumière, proximité et caméra.
+Les lignes affichées dépendent de l'appareil : les écrans Shelly ont relais, entrée et capteurs (le X1 sans proximité ; le X2 a un relais, à partir de l'app 3.4 seul le relais 1 apparaît) ; NSPanel Pro Gen1 seulement lumière et proximité, Gen2 en plus 2 relais ; les tablettes lumière, proximité et caméra.
 
 **Correction de température** (sous Capteurs, à partir de l'intégration 3.1.1b6 et de l'app 3.3.2b7) : l'écran chauffe lui-même (électronique, rétroéclairage), le capteur intégré mesure donc souvent trop chaud, sur le X2 d'environ 3 à 4 °C. Saisissez l'écart avec un thermomètre de référence, p. ex. −3,5 °C (−10 à +10 °C, pas de 0,1). L'écran l'applique lui-même : le capteur de température dans HA, l'écran et un thermostat utilisant le capteur de l'écran voient la même valeur, aussi sans HA. Disponible comme entité de l'appareil via l'icône en forme d'œil.
 
-**LED des boutons** (Wall Display XL, à partir de l’intégration 3.2.0b1 et de l’app 3.4b1) : chacun des quatre boutons a une LED, de haut en bas *LED du bouton 1* … *LED du bouton 4*, comme interrupteurs dans HA. Par exemple pour montrer qu’une lumière ou l’alarme est allumée.
+**LED des boutons** (Wall Display XL, à partir de l’intégration 3.2.0 et de l’app 3.4) : chacun des quatre boutons a une LED, de haut en bas *LED du bouton 1* … *LED du bouton 4*, comme interrupteurs dans HA. Par exemple pour montrer qu’une lumière ou l’alarme est allumée.
 
 <!-- /help:hardware -->
 
@@ -47,6 +47,6 @@ Réponses rapides : si l’assistant diffuse sa réponse en continu (agent de co
 
 Mot d'activation personnalisé : sous **Mot d'activation personnalisé**, saisissez l'adresse d'un modèle microWakeWord v2, au même format qu'ESPHome : le manifeste (.json) avec le modèle .tflite à côté. Placez les deux fichiers p. ex. dans `/config/www/wakewords/` et saisissez `/local/wakewords/hey_aether.json` (une adresse http(s) complète fonctionne aussi). L'écran télécharge et vérifie le modèle une fois ; il apparaît ensuite sous le nom du manifeste comme mot 1 ou 2. S'il ne se charge pas, l'écran écoute le mot intégré (*Okay Nabu*, mot 2 désactivé) et Home Assistant affiche une réparation avec la raison. Nécessite l'app 3.3.9 ou plus récente.
 
-**Minuteurs vocaux** (à partir de l’intégration 3.2.0b1 et de l’app 3.4b1) : dites p. ex. *« Mets un minuteur de 10 minutes »*. Les minuteurs en cours apparaissent en petites pastilles en haut de l’écran (aussi par-dessus l’économiseur) avec nom, temps restant et barre. À la fin, l’écran s’allume, un son retentit trois fois et un message reste jusqu’à ce que vous le touchiez (ou une minute).
+**Minuteurs vocaux** (à partir de l’intégration 3.2.0 et de l’app 3.4) : dites p. ex. *« Mets un minuteur de 10 minutes »*. Les minuteurs en cours apparaissent en petites pastilles en haut de l’écran (aussi par-dessus l’économiseur) avec nom, temps restant et barre. À la fin, l’écran s’allume, un son retentit trois fois et un message reste jusqu’à ce que vous le touchiez (ou une minute).
 
 <!-- /help:voice -->

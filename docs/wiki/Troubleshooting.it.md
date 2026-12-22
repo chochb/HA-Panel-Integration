@@ -6,7 +6,7 @@ Cerca il tuo problema qui sotto. Ogni risposta inizia con cosa fare.
 > Guarda prima **HA Panel › display › Sistema › Diagnostica › Autotest**, e in **Sistema › Cronologia** cosa ha fatto il display e perché.
 
 > [!NOTE]
-> Sensori diagnostici del display: dall’integrazione 3.2.0b1 con l’app 3.4b1 anche **Memoria libera** e **Temperatura CPU** (attributo *thermal_status* di Android).
+> Sensori diagnostici del display: dall’integrazione 3.2.0 con l’app 3.4 anche **Memoria libera** e **Temperatura CPU** (attributo *thermal_status* di Android).
 
 <details>
 <summary>La procedura dice che il display non risponde sulla porta 5555</summary>

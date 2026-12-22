@@ -18,11 +18,11 @@ Un relè usato dal termostato resta bloccato. Il proxy Bluetooth inoltra i pacch
 
 Fotocamera (movimento): la fotocamera frontale rileva il movimento sul display stesso, senza salvare né inviare immagini. HA riceve solo movimento sì/no; risveglia come la prossimità.
 
-Le righe visibili dipendono dal dispositivo: i display Shelly hanno relè, ingresso e sensori (l'X1 senza prossimità; l'X2 ha un relè, dall'app 3.4b2 compare solo il relè 1); NSPanel Pro Gen1 solo luce e prossimità, Gen2 anche 2 relè; i tablet luce, prossimità e fotocamera.
+Le righe visibili dipendono dal dispositivo: i display Shelly hanno relè, ingresso e sensori (l'X1 senza prossimità; l'X2 ha un relè, dall'app 3.4 compare solo il relè 1); NSPanel Pro Gen1 solo luce e prossimità, Gen2 anche 2 relè; i tablet luce, prossimità e fotocamera.
 
 **Correzione temperatura** (in Sensori, dall'integrazione 3.1.1b6 e dall'app 3.3.2b7): il display si scalda da solo (elettronica, retroilluminazione), quindi il sensore integrato spesso misura troppo caldo, sull'X2 di circa 3–4 °C. Inserisci la differenza rispetto a un termometro di riferimento, ad es. −3,5 °C (da −10 a +10 °C, passi di 0,1). Il display la applica da sé: il sensore di temperatura in HA, il display e un termostato con il sensore del display vedono lo stesso valore, anche senza HA. Come entità nel dispositivo tramite l'icona a forma di occhio.
 
-**LED dei pulsanti** (Wall Display XL, dall’integrazione 3.2.0b1 e dall’app 3.4b1): ognuno dei quattro pulsanti ha un LED, dall’alto in basso *LED pulsante 1* … *LED pulsante 4*, come interruttori in HA. Ad esempio per mostrare che una luce o l’allarme è acceso.
+**LED dei pulsanti** (Wall Display XL, dall’integrazione 3.2.0 e dall’app 3.4): ognuno dei quattro pulsanti ha un LED, dall’alto in basso *LED pulsante 1* … *LED pulsante 4*, come interruttori in HA. Ad esempio per mostrare che una luce o l’allarme è acceso.
 
 <!-- /help:hardware -->
 
@@ -47,6 +47,6 @@ Risposte rapide: se l’assistente trasmette la risposta in streaming (agente di
 
 Parola di attivazione personalizzata: in **Parola di attivazione personalizzata** inserisci l'indirizzo di un modello microWakeWord v2, nello stesso formato di ESPHome: il manifest (.json) con il modello .tflite accanto. Metti entrambi i file ad es. in `/config/www/wakewords/` e inserisci `/local/wakewords/hey_aether.json` (va bene anche un indirizzo http(s) completo). Il display scarica e verifica il modello una volta; poi compare con il nome del manifest come parola 1 o 2. Se non si carica, il display ascolta la parola integrata (*Okay Nabu*, parola 2 spenta) e Home Assistant mostra una riparazione con il motivo. Richiede l'app 3.3.9 o successiva.
 
-**Timer vocali** (dall’integrazione 3.2.0b1 e dall’app 3.4b1): di’ ad es. *«Imposta un timer di 10 minuti»*. I timer attivi appaiono come piccole pillole in alto sullo schermo (anche sopra lo screensaver) con nome, tempo rimanente e barra. Alla fine lo schermo si accende, un suono suona tre volte e un messaggio resta finché lo tocchi (o per un minuto).
+**Timer vocali** (dall’integrazione 3.2.0 e dall’app 3.4): di’ ad es. *«Imposta un timer di 10 minuti»*. I timer attivi appaiono come piccole pillole in alto sullo schermo (anche sopra lo screensaver) con nome, tempo rimanente e barra. Alla fine lo schermo si accende, un suono suona tre volte e un messaggio resta finché lo tocchi (o per un minuto).
 
 <!-- /help:voice -->

@@ -18,11 +18,11 @@ Un relé usado por el termostato permanece bloqueado. El proxy Bluetooth reenví
 
 Cámara (movimiento): la cámara frontal detecta movimiento en la propia pantalla, sin guardar ni enviar imágenes. HA solo recibe movimiento sí/no; despierta como la proximidad.
 
-Las filas que aparecen dependen del dispositivo: las pantallas Shelly tienen relés, entrada y sensores (la X1 sin proximidad; la X2 tiene un relé, desde la app 3.4b2 solo aparece el relé 1); NSPanel Pro Gen1 solo luz y proximidad, Gen2 además 2 relés; las tabletas luz, proximidad y cámara.
+Las filas que aparecen dependen del dispositivo: las pantallas Shelly tienen relés, entrada y sensores (la X1 sin proximidad; la X2 tiene un relé, desde la app 3.4 solo aparece el relé 1); NSPanel Pro Gen1 solo luz y proximidad, Gen2 además 2 relés; las tabletas luz, proximidad y cámara.
 
 **Corrección de temperatura** (en Sensores, desde la integración 3.1.1b6 y la app 3.3.2b7): la pantalla se calienta sola (electrónica, retroiluminación), por eso el sensor integrado suele medir demasiado caliente, en el X2 unos 3 a 4 °C. Introduce la diferencia con un termómetro de referencia, p. ej. −3,5 °C (−10 a +10 °C, pasos de 0,1). La pantalla la aplica ella misma: el sensor de temperatura en HA, la pantalla y un termostato con el sensor de la pantalla ven el mismo valor, también sin HA. Como entidad en el dispositivo mediante el icono del ojo.
 
-**LED de los botones** (Wall Display XL, desde la integración 3.2.0b1 y la app 3.4b1): cada uno de los cuatro botones tiene un LED, de arriba abajo *LED del botón 1* … *LED del botón 4*, como interruptores en HA. Úsalos p. ej. para mostrar que una luz o la alarma está encendida.
+**LED de los botones** (Wall Display XL, desde la integración 3.2.0 y la app 3.4): cada uno de los cuatro botones tiene un LED, de arriba abajo *LED del botón 1* … *LED del botón 4*, como interruptores en HA. Úsalos p. ej. para mostrar que una luz o la alarma está encendida.
 
 <!-- /help:hardware -->
 
@@ -47,6 +47,6 @@ Respuestas rápidas: si el asistente transmite su respuesta en streaming (agente
 
 Palabra de activación propia: en **Palabra de activación propia** introduce la dirección de un modelo microWakeWord v2, el mismo formato que usa ESPHome: el manifiesto (.json) con el modelo .tflite al lado. Coloca ambos archivos p. ej. en `/config/www/wakewords/` e introduce `/local/wakewords/hey_aether.json` (también vale una dirección http(s) completa). La pantalla descarga y comprueba el modelo una vez; después aparece con el nombre del manifiesto como palabra 1 o 2. Si no se puede cargar, la pantalla escucha la palabra integrada (*Okay Nabu*, palabra 2 desactivada) y Home Assistant muestra una reparación con el motivo. Requiere la app 3.3.9 o posterior.
 
-**Temporizadores por voz** (desde la integración 3.2.0b1 y la app 3.4b1): di p. ej. *«Pon un temporizador de 10 minutos»*. Los temporizadores en marcha aparecen como pequeñas píldoras arriba en la pantalla (también sobre el salvapantallas) con nombre, tiempo restante y barra. Al terminar, la pantalla se enciende, suena un tono tres veces y un mensaje queda hasta que lo tocas (o un minuto).
+**Temporizadores por voz** (desde la integración 3.2.0 y la app 3.4): di p. ej. *«Pon un temporizador de 10 minutos»*. Los temporizadores en marcha aparecen como pequeñas píldoras arriba en la pantalla (también sobre el salvapantallas) con nombre, tiempo restante y barra. Al terminar, la pantalla se enciende, suena un tono tres veces y un mensaje queda hasta que lo tocas (o un minuto).
 
 <!-- /help:voice -->

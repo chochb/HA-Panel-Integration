@@ -3,6 +3,28 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.0
+
+Stable release of 3.2.0b1–3.2.0b3. Works with app 3.3.4 and later; voice timers, button LEDs and the new diagnostic sensors need app 3.4 – older apps ignore them.
+
+### New features
+
+- **Voice timers**: the display registers as a timer device, so “Set a timer for 10 minutes” works with its voice assistant; start, pause, add time, cancel and end go to the display, running timers are sent again after a reconnect.
+- **Button LEDs** (Wall Display XL): new switches *Button 1 LED* … *Button 4 LED*.
+- **Blueprints**: *HA Panel – Türklingel auf den Displays* (doorbell with camera pop-up, “Öffnen” runs a script, an answer closes it on all displays) and *HA Panel – Frage an die Displays* (question with up to three answers, each runs a script, the first answer closes it everywhere). Installed automatically next to the notification blueprint.
+- **ESP displays (experimental, not yet tested on real hardware)**: ESP32 touch displays with the HA Panel ESPHome firmware ([HA-Panel-ESP](https://github.com/chochb/HA-Panel-ESP), first board Guition ESP32-S3-4848S040) are found automatically. On the HA Panel page, *ESP displays* lets you pick an existing dashboard and view; the integration turns its cards into tiles and sends them to the display at runtime, so dashboard changes show up without rebuilding the firmware. *Adjust tiles* changes width and name or hides a tile on the ESP display only; *Not transferred* lists cards the display can't show, with the reason. The ESPHome entry needs *Allow the device to perform Home Assistant actions*. Testers with this board are welcome.
+
+### Improvements
+
+- **Screensaver – order of info entities** (Int#63): ↑/↓ next to each info entity changes the order in which the screensaver shows them; the same buttons are there for photo entities and media players.
+- **adb with a time limit**: adb switched on by hand (or from outside) closes again after *adb closes after* (number entity, default 60 minutes, 0 = stays on). Installs and updates are not affected; displays with their own adb port (another app such as Glassworks controls it) have no limit. The adb switch shows the time in the attribute *off_at*.
+- **Diagnostics**: sensors *Storage free* (GB, total as attribute) and *CPU temperature* (thermal status as attribute).
+- **Wiki** (7 languages): new page *ESP displays*; voice timers, button LEDs, blueprints, screensaver order; *Features* notes that the X2 has one relay (Int#60).
+
+### Bug fixes
+
+- **hassfest**: `intent` added to the dependencies in the manifest (needed by the voice timers).
+
 ## 3.2.0b3
 
 Beta, contains 3.2.0b2. Works with app 3.3.4 and later.

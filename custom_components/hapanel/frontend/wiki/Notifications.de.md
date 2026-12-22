@@ -40,7 +40,7 @@ Das Skript lässt sich in Automationen wie jede andere Aktion nutzen. Textfelder
 
 ## Blueprints: Türklingel und Frage an die Displays
 
-Ab Integration 3.2.0b1 kommen zwei Automations-Blueprints mit (gleiche Stelle, *Automation erstellen*):
+Ab Integration 3.2.0 kommen zwei Automations-Blueprints mit (gleiche Stelle, *Automation erstellen*):
 
 - **HA Panel – Türklingel auf den Displays**: Klingelt es, wachen die gewählten Displays auf, spielen den Mitteilungston und zeigen die Türkamera als Pop-up mit **Öffnen** (startet ein Skript deiner Wahl, z. B. Türöffner) und **Fertig**. Eine Antwort an einem Display schließt es auf allen; ohne Antwort verschwindet es nach der eingestellten Zeit.
 - **HA Panel – Frage an die Displays**: bei einem beliebigen Auslöser eine Frage mit bis zu drei Antworten, z. B. *„Garage ist seit 10 Minuten offen – schließen?“*. Jede Antwort startet ihr eigenes Skript. Die erste Antwort an einem Display schließt die Frage überall.

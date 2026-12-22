@@ -43,7 +43,7 @@ HA Panel nutzt einen eigenen eingeschränkten Home-Assistant-Benutzer, einen Sch
 - Im Normalbetrieb **schaltet die App adb aus**. Die Integration öffnet es nur bei Bedarf, die App schließt es wieder
   (Rückfall nach 30 Minuten ohne Home Assistant).
 - Den adb-Zustand siehst und schaltest du unter **System › Fernwartung**.
-- Ab Integration 3.2.0b1 schließt ein von Hand eingeschaltetes adb nach **adb schließt nach** von selbst wieder (Standard 60 Minuten, 0 = bleibt an). Der Schalter zeigt die Zeit im Attribut *off_at*. Installationen und Updates sind davon nicht betroffen. Für Displays mit eigenem adb-Port (andere App, z. B. Glassworks) gilt keine Frist.
+- Ab Integration 3.2.0 schließt ein von Hand eingeschaltetes adb nach **adb schließt nach** von selbst wieder (Standard 60 Minuten, 0 = bleibt an). Der Schalter zeigt die Zeit im Attribut *off_at*. Installationen und Updates sind davon nicht betroffen. Für Displays mit eigenem adb-Port (andere App, z. B. Glassworks) gilt keine Frist.
 
 </details>
 

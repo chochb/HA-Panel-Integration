@@ -6,7 +6,7 @@ Zoek je probleem hieronder. Elk antwoord begint met wat je moet doen.
 > Kijk eerst in **HA Panel › display › Systeem › Diagnose › Zelftest**, en onder **Systeem › Geschiedenis** wat het display deed en waarom.
 
 > [!NOTE]
-> Diagnosesensoren van het display: vanaf integratie 3.2.0b1 met app 3.4b1 ook **Vrije opslag** en **CPU-temperatuur** (attribuut *thermal_status* van Android).
+> Diagnosesensoren van het display: vanaf integratie 3.2.0 met app 3.4 ook **Vrije opslag** en **CPU-temperatuur** (attribuut *thermal_status* van Android).
 
 <details>
 <summary>De wizard zegt dat het display niet antwoordt op poort 5555</summary>
