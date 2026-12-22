@@ -3,6 +3,13 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.1b1
+
+Beta, based on 3.2.0. Works with app 3.3.4 and later (any app version for the new microphone settings).
+
+- **Voice assistant – microphone** (Int#64): if many commands end in “No text recognized”, the new *Microphone* tile under *Voice assistant* lets Home Assistant process the display's audio before speech-to-text, like ESPHome voice satellites: *Auto gain* (0–31 dB), *Noise suppression* (off to maximum) and *Microphone volume* (100–1000 %). Off by default, applies to both wake words, also available as entities of the display.
+- **Wiki** (7 languages): *Features* explains the microphone settings.
+
 ## 3.2.0
 
 Stable release of 3.2.0b1–3.2.0b3. Works with app 3.3.4 and later; voice timers, button LEDs and the new diagnostic sensors need app 3.4 – older apps ignore them.
