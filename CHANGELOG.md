@@ -3,6 +3,24 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.1.8
+
+Stable release of 3.1.8b1–3.1.8b3. Works with app 3.3.4 and later; streamed answers and the custom wake word need app 3.3.9 – older apps keep the previous behaviour.
+
+### New features
+
+- **Voice assistant – custom wake word per display** (Int#59): under *Voice assistant › Custom wake word* enter the address of a microWakeWord v2 manifest (.json + .tflite, the same format as ESPHome), e.g. `/local/wakewords/hey_aether.json`. The display downloads and checks the model and reports its name; it can then be chosen as wake word 1 or 2 (also in Home Assistant's voice settings). If it does not load, the display falls back to the built-in word and a repair shows the reason.
+- **adb port per display** (*System › Remote maintenance › adb port*, default 5555): for apps that block 5555 and offer network adb on another port, e.g. Glassworks (5556). Installation, updates, restart and the adb switch use it; the setup wizard asks for it.
+
+### Improvements
+
+- **Voice assistant – streamed answers** (Int#62): with an LLM agent and a streaming TTS engine the display gets the audio address as soon as the first sentence is ready and starts speaking about 1–1.5 s earlier. Partial text updates are no longer forwarded to the display.
+- **Wiki** (7 languages): custom wake word, streamed answers and the adb port.
+
+### Bug fixes
+
+- **hassfest**: repair text of the custom wake word without an HTML-like placeholder.
+
 ## 3.1.8b3
 
 Beta. Works with app 3.3.4 and later.
