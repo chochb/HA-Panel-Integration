@@ -21,6 +21,7 @@ HA Panel wyświetla pulpity Home Assistant **natywnie** na dowolnym urządzeniu 
 | używać głosu, proxy Bluetooth lub kamery | [Funkcje](Features.md) |
 | dbać o baterię tabletu | [Automatyka baterii](Battery-Automation.md) |
 | używać Sonoff NSPanel Pro | [NSPanel Pro](NSPanel-Pro.md) |
+| użyć dotykowego wyświetlacza ESP32 (eksperymentalne) | [Wyświetlacze ESP](ESP-Displays.md) |
 | testować nowe wersje jako pierwszy | [Kanał beta](Beta-Channel.md) |
 | wrócić do oryginalnej aplikacji lub odinstalować | [Oryginalna aplikacja i odinstalowanie](Stargate-and-Uninstall.md) |
 | rozwiązać problem | [Rozwiązywanie problemów](Troubleshooting.md) |

@@ -669,6 +669,19 @@ const css = `
              box-shadow: 0 2px 8px rgba(0,0,0,.3); }
   .tooltip b { display: block; margin-bottom: 2px; }
   .tooltip ol { padding-left: 18px; }
+  .esppages { display: flex; flex-wrap: wrap; gap: 16px; }
+  .esppage { flex: 0 0 auto; }
+  .esppage .ept { font-size: 13px; color: var(--secondary-text-color); margin-bottom: 6px; }
+  .espscreen { width: 240px; height: 240px; box-sizing: border-box; padding: 6px; border-radius: 10px; background: #111318; display: grid; gap: 5px; }
+  .espscreen .et { min-width: 0; overflow: hidden; border: 0; border-radius: 8px; padding: 5px 7px; text-align: left; font: inherit; font-size: 11px; line-height: 14px;
+                   background: #1c2028; color: #eef0f4; cursor: pointer; }
+  .espscreen .et.on { background: #f2b94b; color: #111318; }
+  .espscreen .et.k-heading { background: transparent; color: #9aa0a8; cursor: default; align-self: end; padding-bottom: 0; }
+  .espscreen .et .ev { display: block; font-size: 13px; font-weight: 500; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .espscreen .et .en { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .espbtn { margin-left: 16px; }
+  .espctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: flex-end; }
+  .espctl select { width: auto; } .espctl .pxk input { width: 150px; }
 `;
 
 class HaPanelPanel extends HTMLElement {
@@ -853,7 +866,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   async _load() {
-    await Promise.all([this._ensureHa(), loadCatalog(this._language)]);
+    await Promise.all([this._ensureHa(), loadCatalog(this._language), this._espLoad()]);
     try {
       this._data = await this._hass.callWS({ type: "hapanel/config/list" });
       const ids = this._data.displays.map((d) => d.id);
@@ -1298,6 +1311,123 @@ class HaPanelPanel extends HTMLElement {
     return d.name || d.area || d.id;
   }
 
+  // ab 3.2.0: ESP-Displays (Firmware HA Panel ESP). Eigene Seite statt der Android-Bereiche: Dashboard, Vorschau,
+  // Anpassungen je Entität (nur fürs ESP-Display, das Dashboard bleibt unverändert) und was nicht übertragen wird.
+  async _espLoad() {
+    try { this._esp = await this._hass.callWS({ type: "hapanel/esp/list" }); } catch (e) { this._esp = []; }
+    if (this._esp.length && !this._esp.some((x) => x.device_id === this._espSel)) this._espSel = this._esp[0].device_id;
+    if (!this._esp.length) this._espView = false;
+  }
+
+  _espBtn(ds) {
+    if (!this._esp?.length || !ds.length) return null;
+    const on = !!this._espView;
+    return this._el("button", { class: "devpill espbtn", type: "button", title: on ? this._t("Zurück zu den Displays") : this._t("ESP-Displays"),
+      onclick: () => { this._espView = !on; this._render(); } }, on ? `← ${this._t("Displays")}` : this._t("ESP-Displays ({0})", this._esp.length));
+  }
+
+  _espDashboards() {
+    if (this._espDash) return this._espDash;
+    this._espDash = [["lovelace", this._t("Übersicht (Standard)")]];
+    this._hass.callWS({ type: "lovelace/dashboards/list" }).then((list) => {
+      for (const x of list) this._espDash.push([x.url_path, x.title || x.url_path]);
+      this._render();
+    }).catch(() => { /* nur Standard */ });
+    return this._espDash;
+  }
+
+  _espViews(dash) {
+    this._espViewCache ||= {};
+    if (this._espViewCache[dash]) return this._espViewCache[dash];
+    this._espViewCache[dash] = [];
+    this._hass.callWS({ type: "lovelace/config", url_path: dash === "lovelace" ? null : dash }).then((cfg) => {
+      // Kennung wie in der Integration: path, sonst Position
+      this._espViewCache[dash] = (cfg.views || []).map((v, i) => [String(v.path || i), v.title || v.path || String(i + 1)]);
+      this._render();
+    }).catch(() => { /* Strategie-Dashboard o. Ä.: nur „Alle Ansichten“ */ });
+    return this._espViewCache[dash];
+  }
+
+  async _espCall(msg) {
+    try { await this._hass.callWS(msg); await this._espLoad(); } catch (e) { this._toast(this._t("Fehler: {0}", e.message || e), true); }
+    this._render();
+  }
+
+  _espReason(r) {
+    return { unsupported: this._t("Kartentyp wird nicht übertragen"), no_entity: this._t("Karte ohne Entität"),
+      strategy_view: this._t("Automatisch erzeugte Ansicht (Strategie)"), too_many_pages: this._t("Mehr als 8 Seiten") }[r] || r;
+  }
+
+  _espTileValue(t) {
+    const st = this._hass.states[t.e];
+    if (!st) return "–";
+    if (t.k === "light" && st.state === "on" && st.attributes.brightness != null) return `${Math.round(st.attributes.brightness / 2.55)} %`;
+    if (t.k === "light" || t.k === "switch") return st.state === "on" ? this._t("An") : st.state === "off" ? this._t("Aus") : st.state;
+    if (t.k === "scene") return "";
+    return st.attributes.unit_of_measurement ? `${st.state} ${st.attributes.unit_of_measurement}` : st.state;
+  }
+
+  _espPage() {
+    const e = this._esp.find((x) => x.device_id === this._espSel) || this._esp[0];
+    const dash = this._espDashboards();
+    const dashOpts = dash.some(([v]) => v === e.dashboard) ? dash : [...dash, [e.dashboard, e.dashboard]];
+    const views = this._espViews(e.dashboard);
+    const set = (dashboard, view) => this._espCall({ type: "hapanel/esp/set", device_id: e.device_id, dashboard, view });
+    const ov = e.overrides || {};
+    const adjust = (entity, change) => {
+      const next = { ...(ov[entity] || {}), ...change };
+      for (const k of Object.keys(next)) if (next[k] == null || next[k] === false || next[k] === "") delete next[k];
+      return this._espCall({ type: "hapanel/esp/override", device_id: e.device_id, entity, value: Object.keys(next).length ? next : null });
+    };
+    const lay = e.layout || {};
+    const cols = lay.cols || 3, rows = lay.rows || 3;
+    const out = [];
+    out.push(this._card(this._t("ESP-Display"), { sub: e.online ? this._t("verbunden") : this._t("getrennt – das Layout geht raus, sobald es sich meldet"),
+      help: this._t("Das Display zeigt ein bestehendes Dashboard. Änderungen am Dashboard kommen von selbst aufs Display. Anpassungen unten gelten nur für das ESP-Display.") },
+      this._esp.length > 1 ? this._row(this._t("Display"), null, this._select(e.device_id, this._esp.map((x) => [x.device_id, x.name]), (v) => { this._espSel = v; this._espHit = null; this._render(); })) : null,
+      this._row(this._t("Dashboard"), null, this._select(e.dashboard, dashOpts, (v) => set(v, null))),
+      this._row(this._t("Ansicht"), this._t("Jede Ansicht wird zu eigenen Seiten, zwischen denen man am Display wischt."),
+        this._select(e.view ?? "", [["", this._t("Alle Ansichten")], ...views], (v) => set(e.dashboard, v || null)))));
+    const pages = (lay.pages || []).map((p, i) => this._el("div", { class: "esppage" },
+      this._el("div", { class: "ept" }, `${i + 1} · ${p.title}`),
+      this._el("div", { class: "espscreen", style: `grid-template-columns: repeat(${cols}, 1fr); grid-template-rows: repeat(${rows}, 1fr);` },
+        p.tiles.map((t) => this._el("button", { type: "button", class: `et k-${t.k}${(t.k === "light" || t.k === "switch") && this._hass.states[t.e]?.state === "on" ? " on" : ""}`,
+          style: `grid-column: ${t.c + 1} / span ${t.w}; grid-row: ${t.r + 1} / span ${t.h};`, title: t.e || t.n, disabled: !t.e,
+          onclick: () => { this._espHit = t.e; this._render(); } },
+          this._el("span", { class: "en" }, t.n), t.e ? this._el("span", { class: "ev" }, this._espTileValue(t)) : null)))));
+    out.push(this._card(this._t("Vorschau"), { help: this._t("So ordnet das Display die Kacheln an. Antippen springt zur Anpassung der Kachel.") },
+      pages.length ? this._el("div", { class: "esppages" }, pages) : this._el("div", { class: "muted" }, this._t("Nichts zu zeigen – im gewählten Dashboard gibt es keine übertragbaren Karten."))));
+    const tiles = [];
+    for (const p of lay.pages || []) for (const t of p.tiles) if (t.e && !tiles.some((x) => x.e === t.e)) tiles.push(t);
+    const tileRows = tiles.map((t) => {
+      const o = ov[t.e] || {};
+      const row = this._row(t.n, { status: t.e }, this._el("div", { class: "espctl" },
+        this._select(String(o.w || ""), [["", this._t("Breite automatisch")], ...Array.from({ length: cols }, (_, i) => [String(i + 1), this._t("{0} Spalten", i + 1)])],
+          (v) => adjust(t.e, { w: v ? Number(v) : null })),
+        this._text(o.n || "", { placeholder: this._t("Name wie im Dashboard") }, (n) => adjust(t.e, { n })),
+        this._el("button", { class: "t", type: "button", onclick: () => adjust(t.e, { hide: true }) }, this._t("Ausblenden"))));
+      row.dataset.ent = t.e;
+      return row;
+    });
+    out.push(this._card(this._t("Kacheln anpassen"), { help: this._t("Nur für dieses ESP-Display: Breite, Name oder ausblenden. Das Dashboard selbst bleibt unverändert.") },
+      ...(tileRows.length ? tileRows : [this._el("div", { class: "muted" }, this._t("Keine Kacheln."))])));
+    if ((e.hidden || []).length) {
+      out.push(this._card(this._t("Ausgeblendet"), null, ...e.hidden.map((h) => this._row(h.n, { status: `${h.e} · ${h.view}` },
+        this._el("button", { class: "t", type: "button", onclick: () => adjust(h.e, { hide: null }) }, this._t("Wieder zeigen"))))));
+    }
+    out.push(this._card(this._t("Nicht übertragen"), { help: this._t("Diese Karten des Dashboards kann das ESP-Display nicht zeigen. Am Dashboard ändert sich dadurch nichts.") },
+      ...((e.skipped || []).length ? e.skipped.map((x) => this._row(x.card, { status: x.view }, this._el("span", { class: "muted" }, this._espReason(x.reason))))
+        : [this._el("div", { class: "muted" }, this._t("Alles wird übertragen."))])));
+    if (this._espHit) {
+      const hit = this._espHit; this._espHit = null;
+      queueMicrotask(() => {
+        const row = [...this.shadowRoot.querySelectorAll(".row")].find((x) => x.dataset.ent === hit);
+        if (row) { row.classList.add("hit"); try { row.scrollIntoView({ block: "center" }); } catch (err) { /* egal */ } }
+      });
+    }
+    return out;
+  }
+
   _render() {
     this.setAttribute("lang", this._language);
     const r = this.shadowRoot;
@@ -1314,7 +1444,8 @@ class HaPanelPanel extends HTMLElement {
       onclick: () => this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true })) }, "☰") : null;
     const ds = this._data?.displays || [];
     r.append(this._el("div", { class: "header" }, this._el("div", { class: "toolbar" }, menu, this._el("div", { class: "title" }, "HA Panel"),
-      ds.length ? (ds.length > 1 && !this._phone() ? this._devTabs(ds) : this._devPill(ds)) : null,
+      ds.length && !this._espView ? (ds.length > 1 && !this._phone() ? this._devTabs(ds) : this._devPill(ds)) : null,
+      this._espBtn(ds),
       ds.length ? this._el("div", { class: "hsearch" }) : this._el("label", { class: "language" }, this._el("span", {}, this._t("Sprache")), this._languageControl()),
       this._wikiBtn())));
     const ui = this._uiOpt();
@@ -1330,6 +1461,7 @@ class HaPanelPanel extends HTMLElement {
     });
     if (!this._modal) this._modalFocused = false;
     if (!this._data) { w.append(this._card("HA Panel", null, this._el("div", { class: "muted" }, this._msg || this._t("Lädt …")))); return; }
+    if (this._espView || (!ds.length && this._esp?.length)) { w.append(this._el("div", { class: "col" }, ...this._espPage())); return; }
     if (!ds.length) { w.append(this._card("HA Panel", null, this._t("Noch kein Display eingerichtet."))); return; }
     const d = this._dev;
     this._lastSig = this._sig();
@@ -3716,6 +3848,7 @@ class HaPanelPanel extends HTMLElement {
       const data = await this._hass.callWS({ type: "hapanel/config/list" });
       this._data.displays = data.displays;
     } catch (e) { /* nächster Versuch beim Neuladen */ }
+    await this._espLoad();
     this._render();
   }
 

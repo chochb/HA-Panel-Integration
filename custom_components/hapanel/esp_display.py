@@ -57,6 +57,21 @@ class Translation:
     layout: dict[str, Any]
     entities: set[str] = field(default_factory=set)
     skipped: list[Skipped] = field(default_factory=list)
+    hidden: list[dict[str, str]] = field(default_factory=list)  # tiles the user took off the display: {"e", "n", "view"}
+
+
+def clean_override(value: Any) -> dict[str, Any] | None:
+    """Per-entity ESP adjustment as stored: hide (bool), w (tile width 1–4), n (name); None = nothing left."""
+    if not isinstance(value, dict):
+        return None
+    out: dict[str, Any] = {}
+    if value.get("hide") is True:
+        out["hide"] = True
+    if isinstance(value.get("w"), int) and not isinstance(value.get("w"), bool) and 1 <= value["w"] <= 4:
+        out["w"] = value["w"]
+    if isinstance(value.get("n"), str) and value["n"].strip():
+        out["n"] = value["n"].strip()[:40]
+    return out or None
 
 
 def _kind(entity_id: str, light_dimmable: bool) -> str:
@@ -126,12 +141,15 @@ def _view_cards(view: dict[str, Any]) -> list[Any]:
 
 
 def translate(config: dict[str, Any], states: dict[str, Any], grid: tuple[int, int] = DEFAULT_GRID,
-              view_path: str | None = None) -> Translation:
-    """Dashboard config -> tile layout. `states`: entity_id -> State (for names and light features); pure otherwise."""
+              view_path: str | None = None, overrides: dict[str, dict[str, Any]] | None = None) -> Translation:
+    """Dashboard config -> tile layout. `states`: entity_id -> State (for names and light features); pure otherwise.
+    `overrides`: entity_id -> ESP adjustment (see clean_override); the dashboard itself stays as it is."""
     cols, rows = grid
+    overrides = overrides or {}
     pages: list[dict[str, Any]] = []
     entities: set[str] = set()
     skipped: list[Skipped] = []
+    hidden: list[dict[str, str]] = []
     views = [v for v in config.get("views") or [] if isinstance(v, dict)]
     if view_path:
         views = [v for i, v in enumerate(views) if str(v.get("path") or i) == view_path] or views
@@ -170,8 +188,14 @@ def translate(config: dict[str, Any], states: dict[str, Any], grid: tuple[int, i
                 modes = attrs.get("supported_color_modes") or []
                 dimmable = any(m != "onoff" for m in modes)
                 kind = _kind(entity, dimmable)
-                name = item.get("n") or attrs.get("friendly_name") or entity
+                adjust = overrides.get(entity) or {}
+                name = adjust.get("n") or item.get("n") or attrs.get("friendly_name") or entity
+                if adjust.get("hide"):
+                    if not any(h["e"] == entity for h in hidden):
+                        hidden.append({"e": entity, "n": name, "view": title})
+                    continue
                 width = 2 if kind == "light" and dimmable and cols >= 2 else 1
+                width = max(1, min(cols, int(adjust.get("w") or width)))
                 tile = {"e": entity, "k": kind, "n": name}
                 entities.add(entity)
             spot = place(width)
@@ -194,7 +218,7 @@ def translate(config: dict[str, Any], states: dict[str, Any], grid: tuple[int, i
     digest = hashlib.sha1(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
     body["id"] = digest
     entities = {t["e"] for p in pages for t in p["tiles"] if "e" in t}
-    return Translation(body, entities, skipped)
+    return Translation(body, entities, skipped, hidden)
 
 
 def _devices(hass: HomeAssistant) -> list[dr.DeviceEntry]:
@@ -221,7 +245,9 @@ class EspDisplay:
     entities: set[str] = field(default_factory=set)
     layout_id: str = ""
     skipped: list[Skipped] = field(default_factory=list)
-    report: str | None = None  # the display's "Layout" sensor: the layout id it shows ("none" after a restart)
+    report: str | None = None
+    layout: dict[str, Any] = field(default_factory=dict)
+    hidden: list[dict[str, str]] = field(default_factory=list)  # the display's "Layout" sensor: the layout id it shows ("none" after a restart)
 
 
 class EspDisplayManager:
@@ -266,7 +292,7 @@ class EspDisplayManager:
                 device.id, node, device.name_by_user or device.name or node,
                 settings.get("dashboard", DEFAULT_DASHBOARD), settings.get("view"),
                 old.entities if old else set(), old.layout_id if old else "", old.skipped if old else [],
-                self._report_of(device.id))
+                self._report_of(device.id), old.layout if old else {}, old.hidden if old else [])
         return found
 
     def _report_of(self, device_id: str) -> str | None:
@@ -292,17 +318,39 @@ class EspDisplayManager:
                 await self._async_send_layout(display, force)
 
     async def async_set(self, device_id: str, dashboard: str, view: str | None) -> None:
-        self._settings[device_id] = {"dashboard": dashboard, "view": view}
+        self._settings[device_id] = {**self._settings.get(device_id, {}), "dashboard": dashboard, "view": view}
         await self._store.async_save(self._settings)
         await self.async_refresh(device_id, force=True)
 
+    def overrides(self, device_id: str) -> dict[str, dict[str, Any]]:
+        return dict(self._settings.get(device_id, {}).get("overrides") or {})
+
+    async def async_override(self, device_id: str, entity: str, value: Any) -> None:
+        """Set (or with None/empty clear) the ESP adjustment of one entity on one display."""
+        settings = dict(self._settings.get(device_id, {}))
+        overrides = dict(settings.get("overrides") or {})
+        clean = clean_override(value)
+        if clean is None:
+            overrides.pop(entity, None)
+        else:
+            overrides[entity] = clean
+        settings["overrides"] = overrides
+        self._settings[device_id] = settings
+        await self._store.async_save(self._settings)
+        await self.async_refresh(device_id, force=True)
+
+    def online(self, display: EspDisplay) -> bool:
+        return self.hass.services.has_service("esphome", f"{display.node}_layout")
+
     async def _async_send_layout(self, display: EspDisplay, force: bool) -> None:
-        if not self.hass.services.has_service("esphome", f"{display.node}_layout"):
-            return  # offline, or not yet registered: sent when its actions appear
+        # translated also while offline: the config page shows the preview either way
         config = await async_load_dashboard(self.hass, display.dashboard) or {}
         states = {s.entity_id: s for s in self.hass.states.async_all()}
-        result = translate(config, states, DEFAULT_GRID, display.view)
-        display.entities, display.skipped = result.entities, result.skipped
+        result = translate(config, states, DEFAULT_GRID, display.view, self.overrides(display.device_id))
+        display.entities, display.skipped, display.hidden = result.entities, result.skipped, result.hidden
+        display.layout = result.layout
+        if not self.online(display):
+            return  # offline, or not yet registered: sent when its actions appear
         if result.layout["id"] == display.layout_id and not force:
             return
         text = json.dumps(result.layout, ensure_ascii=False, separators=(",", ":"))

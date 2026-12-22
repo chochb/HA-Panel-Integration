@@ -21,6 +21,7 @@ HA Panel shows your Home Assistant dashboards **natively** on any Android device
 | use voice, Bluetooth proxy or camera | [Features](Features.md) |
 | keep a tablet battery healthy | [Battery automation](Battery-Automation.md) |
 | use a Sonoff NSPanel Pro | [NSPanel Pro](NSPanel-Pro.md) |
+| use an ESP32 touch display (experimental) | [ESP displays](ESP-Displays.md) |
 | try new versions first | [Beta channel](Beta-Channel.md) |
 | go back to the original app or uninstall | [Original app and uninstall](Stargate-and-Uninstall.md) |
 | fix a problem | [Troubleshooting](Troubleshooting.md) |

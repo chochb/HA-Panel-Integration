@@ -2,7 +2,7 @@
 
 from types import SimpleNamespace
 
-from custom_components.hapanel.esp_display import action_call, translate
+from custom_components.hapanel.esp_display import action_call, clean_override, translate
 
 
 def _state(**attrs):
@@ -67,3 +67,26 @@ def test_action_call_fits_entity():
     assert action_call("button.klingel", "activate", 0) == ("button", "press", {"entity_id": "button.klingel"})
     assert action_call("sensor.temp", "toggle", 0) is None  # a sensor is never switched
     assert action_call("lock.tuer", "toggle", 0) is None
+
+
+def test_overrides_hide_widen_rename_without_touching_the_dashboard():
+    config = {"views": [{"title": "Wohnzimmer", "cards": [
+        {"type": "tile", "entity": "light.decke"},
+        {"type": "tile", "entity": "switch.tv"},
+        {"type": "tile", "entity": "sensor.temp"},
+    ]}]}
+    overrides = {"light.decke": {"hide": True}, "switch.tv": {"w": 3, "n": "Fernseher"}}
+    result = translate(config, STATES, (3, 3), overrides=overrides)
+    tiles = result.layout["pages"][0]["tiles"]
+    assert [t["e"] for t in tiles] == ["switch.tv", "sensor.temp"]
+    assert tiles[0]["w"] == 3 and tiles[0]["n"] == "Fernseher"
+    assert result.hidden == [{"e": "light.decke", "n": "Decke", "view": "Wohnzimmer"}]
+    assert "light.decke" not in result.entities  # a hidden tile cannot be switched from the display
+    assert translate(config, STATES, (3, 3), overrides={"switch.tv": {"w": 9}}).layout["pages"][0]["tiles"][1]["w"] == 3
+
+
+def test_clean_override_keeps_only_known_values():
+    assert clean_override({"hide": True, "w": 2, "n": "  TV ", "x": 1}) == {"hide": True, "w": 2, "n": "TV"}
+    assert clean_override({"hide": False, "w": 0, "n": ""}) is None
+    assert clean_override({"w": True}) is None
+    assert clean_override(None) is None

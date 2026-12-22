@@ -21,6 +21,7 @@ HA Panel toont je Home Assistant-dashboards **native** op elk Android-apparaat, 
 | spraak, Bluetooth-proxy of camera gebruiken | [Functies](Features.md) |
 | de accu van een tablet sparen | [Accu-automatisering](Battery-Automation.md) |
 | een Sonoff NSPanel Pro gebruiken | [NSPanel Pro](NSPanel-Pro.md) |
+| een ESP32-touchdisplay gebruiken (experimenteel) | [ESP-displays](ESP-Displays.md) |
 | nieuwe versies als eerste testen | [Bètakanaal](Beta-Channel.md) |
 | terug naar de originele app of verwijderen | [Originele app en verwijderen](Stargate-and-Uninstall.md) |
 | een probleem oplossen | [Probleemoplossing](Troubleshooting.md) |

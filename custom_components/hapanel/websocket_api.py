@@ -28,7 +28,7 @@ def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
         ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_trace, ws_device_log, ws_device_call_service, ws_device_settings, ws_device_notification, ws_device_mode,
-        ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets, ws_dashboard_resolve, ws_esp_list, ws_esp_set,
+        ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets, ws_dashboard_resolve, ws_esp_list, ws_esp_set, ws_esp_override,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -577,11 +577,13 @@ def ws_esp_list(hass: HomeAssistant, connection: websocket_api.ActiveConnection,
     """ESP-Displays mit Dashboard, Ansicht, Layout-Kennung und ausgelassenen Karten."""
     from .esp_display import get_manager
 
+    manager = get_manager(hass)
     connection.send_result(msg["id"], [
         {"device_id": d.device_id, "name": d.name, "node": d.node, "dashboard": d.dashboard, "view": d.view,
-         "layout_id": d.layout_id, "entities": sorted(d.entities),
+         "online": manager.online(d), "layout_id": d.layout_id, "entities": sorted(d.entities),
+         "layout": d.layout, "hidden": d.hidden, "overrides": manager.overrides(d.device_id),
          "skipped": [{"view": s.view, "card": s.card, "reason": s.reason} for s in d.skipped]}
-        for d in get_manager(hass).displays.values()
+        for d in manager.displays.values()
     ])
 
 
@@ -600,4 +602,27 @@ async def ws_esp_set(hass: HomeAssistant, connection: websocket_api.ActiveConnec
     from .esp_display import get_manager
 
     await get_manager(hass).async_set(msg["device_id"], msg["dashboard"], msg.get("view"))
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/esp/override",
+        vol.Required("device_id"): str,
+        vol.Required("entity"): str,
+        # {"hide": bool, "w": 1–4, "n": name}; null or {} = back to what the dashboard says
+        vol.Required("value"): vol.Any(dict, None),
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_esp_override(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ESP-Anpassung einer Entität (ausblenden, Breite, Name) – nur fürs ESP-Display, das Dashboard bleibt unverändert."""
+    from .esp_display import get_manager
+
+    manager = get_manager(hass)
+    if msg["device_id"] not in manager.displays:
+        connection.send_error(msg["id"], "not_found", "ESP display not found")
+        return
+    await manager.async_override(msg["device_id"], msg["entity"], msg["value"])
     connection.send_result(msg["id"])

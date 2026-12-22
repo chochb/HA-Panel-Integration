@@ -21,6 +21,7 @@ HA Panel zeigt deine Home-Assistant-Dashboards **nativ** auf jedem Android-Gerä
 | Sprache, Bluetooth-Proxy oder Kamera nutzen | [Funktionen](Features.md) |
 | einen Tablet-Akku schonen | [Akkuautomatik](Battery-Automation.md) |
 | ein Sonoff NSPanel Pro nutzen | [NSPanel Pro](NSPanel-Pro.md) |
+| ein ESP32-Touch-Display nutzen (experimentell) | [ESP-Displays](ESP-Displays.md) |
 | neue Versionen zuerst testen | [Beta-Kanal](Beta-Channel.md) |
 | zur Original-App zurück oder deinstallieren | [Original-App und Deinstallation](Stargate-and-Uninstall.md) |
 | ein Problem lösen | [Fehlersuche](Troubleshooting.md) |

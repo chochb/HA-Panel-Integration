@@ -21,6 +21,7 @@ HA Panel affiche vos tableaux de bord Home Assistant **en natif** sur n'importe 
 | utiliser la voix, le proxy Bluetooth ou la caméra | [Fonctions](Features.md) |
 | ménager la batterie d’une tablette | [Automatisme batterie](Battery-Automation.md) |
 | utiliser un Sonoff NSPanel Pro | [NSPanel Pro](NSPanel-Pro.md) |
+| utiliser un écran tactile ESP32 (expérimental) | [Écrans ESP](ESP-Displays.md) |
 | tester les nouvelles versions en premier | [Canal bêta](Beta-Channel.md) |
 | revenir à l’app d’origine ou désinstaller | [App d’origine et désinstallation](Stargate-and-Uninstall.md) |
 | résoudre un problème | [Dépannage](Troubleshooting.md) |
