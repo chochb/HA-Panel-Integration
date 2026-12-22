@@ -23,7 +23,7 @@ from homeassistant.helpers.typing import ConfigType
 # Every module that is otherwise imported on demand is imported here: the package import runs in the executor,
 # an import inside an async function would run on the event loop (config_api reads manifest.json at import).
 from . import (  # noqa: F401 - preloaded
-    adb, analyzer, approval, assist_satellite, blueprints, battery, config_api, daynight, dictate, display_config, dist, gestures,
+    adb, analyzer, approval, esp_display, assist_satellite, blueprints, battery, config_api, daynight, dictate, display_config, dist, gestures,
     icons, installer, layout, login, migrate, notifications, onboard, pixabay, presence, saver, setup_flow, strategy,
     stylecheck, switchover, thermo_watch, thermostat, websocket_api,
 )
@@ -195,6 +195,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # callback: ein schlichtes lambda liefe als HassJob im Executor (fremder Thread)
     entry.async_on_unload(async_at_started(hass, callback(lambda _h: manager.start())))
     entry.async_on_unload(manager.stop)
+    # ab 3.2.0: ESP-Displays (ESPHome-Firmware HA Panel ESP) – Layout, Zustände, Tipps
+    esp = esp_display.get_manager(hass)
+    entry.async_on_unload(async_at_started(hass, callback(lambda _h: hass.async_create_task(esp.async_start()))))
+    entry.async_on_unload(esp.stop)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     checker = get_checker(hass)
     checker.async_start()
