@@ -36,7 +36,7 @@ Als niemand het display aanraakt, toont het in plaats daarvan een klok, foto’s
 
 Na de wachttijd vervangt de schermbeveiliging het dashboard door een klok, foto's of een dashboardweergave. Aanraking keert terug naar het dashboard.
 
-Scherm › Timing bepaalt wanneer de schermbeveiliging start en wanneer het scherm daarna uitgaat. Info-entiteiten tonen bijvoorbeeld de volgende afspraak, openstaande taken of sensorwaarden; mediaspelers verschijnen alleen tijdens het afspelen.
+Scherm › Timing bepaalt wanneer de schermbeveiliging start en wanneer het scherm daarna uitgaat. Info-entiteiten tonen bijvoorbeeld de volgende afspraak, openstaande taken of sensorwaarden; mediaspelers verschijnen alleen tijdens het afspelen. Met ↑/↓ naast een entiteit wijzig je de volgorde waarin ze verschijnen.
 
 <!-- /help:screensaver -->
 

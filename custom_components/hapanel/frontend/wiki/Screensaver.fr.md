@@ -36,7 +36,7 @@ Quand personne ne touche le panneau, il affiche à la place une horloge, des pho
 
 Après le délai d’inactivité, la veille remplace le tableau de bord par une horloge, des photos ou une vue du tableau de bord. Le toucher ramène au tableau de bord.
 
-Écran › Délais définit le début de la veille et l’extinction de l’écran. Les entités d’information affichent par exemple le prochain rendez-vous, les tâches ou les mesures ; les lecteurs multimédias apparaissent uniquement pendant la lecture.
+Écran › Délais définit le début de la veille et l’extinction de l’écran. Les entités d’information affichent par exemple le prochain rendez-vous, les tâches ou les mesures ; les lecteurs multimédias apparaissent uniquement pendant la lecture. Les flèches ↑/↓ à côté d’une entité changent l’ordre d’affichage.
 
 <!-- /help:screensaver -->
 

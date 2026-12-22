@@ -36,7 +36,7 @@ Gdy nikt nie dotyka ekranu, zamiast panelu pokazuje zegar, zdjęcia, ruchomą po
 
 Po czasie bezczynności wygaszacz zastępuje dashboard zegarem, zdjęciami lub widokiem dashboardu. Dotyk przywraca dashboard.
 
-Ekran › Czas określa, kiedy uruchamia się wygaszacz i kiedy ekran się wyłącza. Encje informacyjne pokazują np. następne spotkanie, zadania do wykonania lub odczyty czujników; odtwarzacze multimediów pojawiają się tylko podczas odtwarzania.
+Ekran › Czas określa, kiedy uruchamia się wygaszacz i kiedy ekran się wyłącza. Encje informacyjne pokazują np. następne spotkanie, zadania do wykonania lub odczyty czujników; odtwarzacze multimediów pojawiają się tylko podczas odtwarzania. Strzałkami ↑/↓ obok encji zmieniasz kolejność ich wyświetlania.
 
 <!-- /help:screensaver -->
 

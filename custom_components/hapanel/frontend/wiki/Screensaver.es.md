@@ -36,7 +36,7 @@ Cuando nadie toca la pantalla, muestra en su lugar un reloj, fotos, el tiempo an
 
 Tras el tiempo de inactividad, el salvapantallas sustituye el panel de control por un reloj, fotos o una vista del panel de control. Al tocar se vuelve al panel de control.
 
-Pantalla › Tiempos controla cuándo se inicia el salvapantallas y cuándo se apaga la pantalla. Las entidades de información muestran elementos como la próxima cita, tareas pendientes o lecturas de sensores; los reproductores multimedia solo aparecen durante la reproducción.
+Pantalla › Tiempos controla cuándo se inicia el salvapantallas y cuándo se apaga la pantalla. Las entidades de información muestran elementos como la próxima cita, tareas pendientes o lecturas de sensores; los reproductores multimedia solo aparecen durante la reproducción. Con ↑/↓ junto a una entidad cambias el orden en que aparecen.
 
 <!-- /help:screensaver -->
 

@@ -449,9 +449,9 @@ const css = `
   /* ab 0.61.0b9: Schoner-Fenster wie der HA-Karteneditor */
   .modal .row > label { flex: 1 1 0; min-width: 0; }
   .erow { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; } .erow > ha-entity-picker, .erow > select { flex: 1; min-width: 0; } ha-selector.target { display: block; margin: 4px 0 10px; }
-  .erow > .x { flex: 0 0 40px; }
+  .erow > .x { flex: 0 0 40px; } .erow > .x.mv { flex-basis: 32px; width: 32px; }
   button.x { background: none; border: 0; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; color: var(--secondary-text-color); }
-  button.x:hover { background: var(--secondary-background-color); } .row > button.x { flex: 0 0 40px; }
+  button.x:hover { background: var(--secondary-background-color); } button.x:disabled { opacity: .3; cursor: default; background: none; } .row > button.x { flex: 0 0 40px; }
   details.exp { border: 1px solid var(--divider-color); border-radius: 12px; margin: 12px 0 0; }
   details.exp > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; min-height: 48px; cursor: pointer; font-weight: 500; }
   details.exp > summary::-webkit-details-marker { display: none; }
@@ -4084,8 +4084,13 @@ class HaPanelPanel extends HTMLElement {
 
   // Liste von Entitäten mit HA-Auswahl je Eintrag (ändern/entfernen) und leerer Auswahl zum Hinzufügen
   _entList(list, max, domains, onset) {
+    // ab 3.2.0b3 (Int#63): Reihenfolge per ↑/↓ – die App zeigt die Liste in dieser Reihenfolge
+    const move = (i, dir) => { const n = [...list]; [n[i], n[i + dir]] = [n[i + dir], n[i]]; onset(n); };
+    const mv = (i, dir, label, sym) => list.length > 1 ? this._el("button", { class: "x mv", type: "button", disabled: i + dir < 0 || i + dir >= list.length,
+      title: this._t(label), "aria-label": this._t(label), onclick: () => move(i, dir) }, sym) : null;
     const out = list.map((id, i) => this._el("div", { class: "erow" },
       this._entityPicker(id, { domains }, (x) => onset(x ? list.map((y, j) => (j === i ? x : y)) : list.filter((_, j) => j !== i))),
+      mv(i, -1, "Nach oben", "↑"), mv(i, 1, "Nach unten", "↓"),
       this._el("button", { class: "x", title: this._t("Entfernen"), "aria-label": this._t("Entfernen"), onclick: () => onset(list.filter((_, j) => j !== i)) }, "✕")));
     if (list.length < max) out.push(this._el("div", { class: "erow" },
       this._entityPicker("", { domains, filter: (e) => !list.includes(e), label: this._t("Entität hinzufügen") }, (x) => { if (x) onset([...list, x]); })));

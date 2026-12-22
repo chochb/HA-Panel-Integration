@@ -16,6 +16,12 @@ def test_defaults_and_bounds():
     assert saver.payload({"saver": {"content": "photos"}}) == {"type": "saver_config", "config": {**saver.DEFAULTS, "content": "photos"}}
 
 
+def test_entity_order_kept() -> None:
+    """ab 3.2.0b3 (Int#63): Info-Entitäten umsortiert – die Reihenfolge bleibt erhalten."""
+    cfg = saver.config({"saver": {"entities": ["todo.b", "sensor.c", "calendar.a"]}})
+    assert cfg["entities"] == ["todo.b", "sensor.c", "calendar.a"]
+
+
 def test_layout_options() -> None:
     """ab 0.61.0 (HP-110): Lage, Größe, Uhr- und Inhaltsoptionen."""
     from custom_components.hapanel import saver

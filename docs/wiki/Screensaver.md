@@ -36,7 +36,7 @@ When nobody touches the display, it shows a clock, photos, moving weather or a d
 
 After the idle delay, the screensaver replaces the dashboard with a clock, photos or a dashboard view. Touch returns to the dashboard.
 
-Screen › Timing controls when the screensaver starts and when the screen turns off. Info entities show items such as the next appointment, pending tasks or sensor readings; media players appear only during playback.
+Screen › Timing controls when the screensaver starts and when the screen turns off. Info entities show items such as the next appointment, pending tasks or sensor readings; media players appear only during playback. Use ↑/↓ next to an entity to change the order in which they appear.
 
 <!-- /help:screensaver -->
 

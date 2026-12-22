@@ -36,7 +36,7 @@ Quando nessuno tocca lo schermo, al suo posto mostra un orologio, foto, il meteo
 
 Dopo il ritardo di inattività, il salvaschermo sostituisce la plancia con un orologio, delle foto o una vista della plancia. Un tocco riporta alla plancia.
 
-Schermo › Tempi controlla quando parte lo screensaver e quando si spegne lo schermo. Le entità informative mostrano ad esempio il prossimo appuntamento, le attività in sospeso o le letture dei sensori; i lettori multimediali appaiono solo durante la riproduzione.
+Schermo › Tempi controlla quando parte lo screensaver e quando si spegne lo schermo. Le entità informative mostrano ad esempio il prossimo appuntamento, le attività in sospeso o le letture dei sensori; i lettori multimediali appaiono solo durante la riproduzione. Con ↑/↓ accanto a un’entità cambi l’ordine in cui appaiono.
 
 <!-- /help:screensaver -->
 
