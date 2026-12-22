@@ -274,6 +274,16 @@
         "state": {
           "preferred": "Bevorzugt"
         }
+      },
+      "voice_noise_suppression": {
+        "name": "Rauschunterdrückung",
+        "state": {
+          "off": "Aus",
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch",
+          "max": "Maximal"
+        }
       }
     },
     "sensor": {
@@ -478,6 +488,12 @@
       },
       "voice_tone_volume_2": {
         "name": "Lautstärke Aktivwort-Ton 2"
+      },
+      "voice_auto_gain": {
+        "name": "Automatische Mikrofonverstärkung"
+      },
+      "voice_mic_volume": {
+        "name": "Mikrofonlautstärke"
       }
     },
     "update": {

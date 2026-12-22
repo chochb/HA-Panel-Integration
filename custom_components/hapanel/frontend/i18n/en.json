@@ -1321,5 +1321,19 @@
   "Zurück zu den Displays": "Back to the displays",
   "getrennt – das Layout geht raus, sobald es sich meldet": "disconnected – the layout is sent as soon as it reports back",
   "{0} Spalten": "{0} columns",
-  "Übersicht (Standard)": "Overview (default)"
+  "Übersicht (Standard)": "Overview (default)",
+  "Mikrofon": "Microphone",
+  "Automatische Verstärkung": "Auto gain",
+  "Rauschunterdrückung": "Noise suppression",
+  "Mikrofonlautstärke": "Microphone volume",
+  "Niedrig": "Low",
+  "Hoch": "High",
+  "Maximal": "Maximum",
+  "Verstärkung {0} dB": "Gain {0} dB",
+  "Rauschunterdrückung {0}": "Noise suppression {0}",
+  "Lautstärke {0} %": "Volume {0} %",
+  "Unverändert": "Unchanged",
+  "Hebt leise Sprache an, bevor sie zur Spracherkennung geht (0 = aus, bis 31 dB). Hilft, wenn oft „Kein Text erkannt“ kommt.": "Boosts quiet speech before it goes to speech-to-text (0 = off, up to 31 dB). Helps if you often get “No text recognized”.",
+  "Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.": "Filters steady noise such as fans or hum. High levels can colour the voice.",
+  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Amplifies the microphone by a fixed factor (100 % = unchanged). Too high clips and makes recognition worse."
 }

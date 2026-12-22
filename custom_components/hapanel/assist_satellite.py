@@ -21,6 +21,10 @@ Ab 3.1.8b1 (Int#59) eigenes Aktivwort wie bei ESPHome: custom_url zeigt auf ein 
 .tflite daneben; relativ wie „/local/wakewords/hey_aether.json“ oder absolut). Das Display lädt und prüft es selbst
 (App ab 3.3.9b2) und meldet per device/state ``voice_custom`` {url, ok, name, error}. Mit custom_url ist „custom“ für
 Wort 1 und 2 wählbar; lädt das Modell nicht, hört das Display auf das eingebaute Wort und HA zeigt eine Reparatur.
+
+Ab 3.2.1b1 (Int#64) Mikrofon wie bei ESPHome: auto_gain (0–31 dBFS), noise_suppression (NOISE, 0–4) und mic_volume
+(100–1000 %, Faktor auf die PCM-Werte) gehen als AudioSettings an die Pipeline; HA verarbeitet sie selbst (speex,
+volume_multiplier). Vorgabe aus (0 / off / 100 %) = Verhalten wie bisher. Gilt für beide Aktivwörter.
 """
 
 from __future__ import annotations
@@ -32,7 +36,7 @@ from collections.abc import AsyncIterable
 from typing import Any
 
 from homeassistant.components import assist_satellite, intent
-from homeassistant.components.assist_pipeline import PipelineEvent, PipelineEventType, PipelineStage
+from homeassistant.components.assist_pipeline import AudioSettings, PipelineEvent, PipelineEventType, PipelineStage
 from homeassistant.components.assist_pipeline.select import AssistPipelineSelect
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
@@ -54,8 +58,12 @@ COLORS = {"blue": "#4fa3ff", "violet": "#a46bff", "green": "#43c463", "orange": 
 DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensitivity": 50, "sound": True,
                             "tone": "blip", "tone_volume": 100, "visual": "off", "color": "blue",
                             "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet",
-                            "custom_url": ""}
+                            "custom_url": "", "auto_gain": 0, "noise_suppression": "off", "mic_volume": 100}
 ANNOUNCE_TIMEOUT = 120.0
+# ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (AudioSettings), Stufe = Index
+NOISE = ("off", "low", "medium", "high", "max")
+AUTO_GAIN_MAX = 31
+MIC_VOLUME_MIN, MIC_VOLUME_MAX = 100, 1000
 # ab 3.1.8b1 (Int#59): eigenes Aktivwort per Manifest-URL
 CUSTOM = "custom"
 CUSTOM_NAME = "Custom wake word"
@@ -140,7 +148,25 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
         cfg["visual"] = DEFAULTS["visual"]
     if cfg["color"] not in COLORS:
         cfg["color"] = DEFAULTS["color"]
+    cfg["auto_gain"] = clamp_int(cfg.get("auto_gain"), 0, AUTO_GAIN_MAX)
+    if cfg["noise_suppression"] not in NOISE:
+        cfg["noise_suppression"] = DEFAULTS["noise_suppression"]
+    cfg["mic_volume"] = clamp_int(cfg.get("mic_volume"), MIC_VOLUME_MIN, MIC_VOLUME_MAX)
     return cfg
+
+
+def clamp_int(value: Any, low: int, high: int) -> int:
+    try:
+        return max(low, min(high, int(value)))
+    except (TypeError, ValueError):
+        return low
+
+
+def audio_settings(dev: dict[str, Any]) -> AudioSettings:
+    """ab 3.2.1b1 (Int#64): Mikrofon-Einstellungen des Displays für die Pipeline (wie ESPHome-Satelliten)."""
+    cfg = config(dev)
+    return AudioSettings(noise_suppression_level=NOISE.index(cfg["noise_suppression"]),
+                         auto_gain_dbfs=cfg["auto_gain"], volume_multiplier=cfg["mic_volume"] / 100)
 
 
 def payload(dev: dict[str, Any]) -> dict[str, Any]:
@@ -293,6 +319,7 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
             try:
                 await self.async_accept_pipeline_from_satellite(
                     _audio(), start_stage=PipelineStage.STT, end_stage=PipelineStage.TTS,
+                    audio_settings=audio_settings(self.dev),
                     wake_word_phrase=wake_words(self.dev).get(wake_word or "") if wake_word else None)
             except asyncio.CancelledError:
                 raise

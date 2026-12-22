@@ -189,6 +189,16 @@
         "state": {
           "preferred": "Preferito"
         }
+      },
+      "voice_noise_suppression": {
+        "name": "Soppressione del rumore",
+        "state": {
+          "off": "Disattivata",
+          "low": "Bassa",
+          "medium": "Media",
+          "high": "Alta",
+          "max": "Massima"
+        }
       }
     },
     "sensor": {
@@ -393,6 +403,12 @@
       },
       "voice_tone_volume_2": {
         "name": "Volume del suono di attivazione 2"
+      },
+      "voice_auto_gain": {
+        "name": "Guadagno automatico del microfono"
+      },
+      "voice_mic_volume": {
+        "name": "Volume del microfono"
       }
     },
     "update": {

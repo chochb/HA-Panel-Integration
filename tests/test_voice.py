@@ -126,3 +126,39 @@ def test_custom_wake_word_state_from_display():
     assert assist_satellite.custom_state(dev) == "pending"
     dev["voice"]["wake_word"] = "alexa"
     assert assist_satellite.custom_state(dev) == "off"
+
+
+def test_mic_audio_settings_defaults_and_bounds():
+    """ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung als AudioSettings; Vorgabe = unverändert."""
+    cfg = assist_satellite.config({})
+    assert cfg["auto_gain"] == 0 and cfg["noise_suppression"] == "off" and cfg["mic_volume"] == 100
+    off = assist_satellite.audio_settings({})
+    assert off.auto_gain_dbfs == 0 and off.noise_suppression_level == 0 and off.volume_multiplier == 1.0
+    cfg = assist_satellite.config({"voice": {"auto_gain": 99, "noise_suppression": "loud", "mic_volume": 20}})
+    assert cfg["auto_gain"] == 31 and cfg["noise_suppression"] == "off" and cfg["mic_volume"] == 100
+    assert assist_satellite.config({"voice": {"auto_gain": "x", "mic_volume": None}})["auto_gain"] == 0
+    st = assist_satellite.audio_settings({"voice": {"auto_gain": 20, "noise_suppression": "medium", "mic_volume": 250}})
+    assert st.auto_gain_dbfs == 20 and st.noise_suppression_level == 2 and st.volume_multiplier == 2.5
+    assert assist_satellite.audio_settings({"voice": {"noise_suppression": "max"}}).noise_suppression_level == 4
+
+
+async def test_mic_audio_settings_reach_pipeline(hass):
+    """Der Satellit gibt die Einstellungen beim Start der Pipeline mit (beide Aktivwörter)."""
+    seen = {}
+
+    async def accept(audio, **kwargs):
+        seen.update(kwargs)
+
+    sat, _ = _sat()
+    sat.hass = hass
+    sat.dev_id = "d"
+    sat._task = None
+    sat._slot = 0
+    sat.hub = _Hub({"voice": {"auto_gain": 12, "noise_suppression": "low", "mic_volume": 300, "wake_word_2": "alexa"}})
+    sat.hub.online = {}
+    sat.async_accept_pipeline_from_satellite = accept
+    sat._start("s2", "alexa")
+    await sat._task
+    st = seen["audio_settings"]
+    assert st.auto_gain_dbfs == 12 and st.noise_suppression_level == 1 and st.volume_multiplier == 3.0
+    assert sat._slot == 1

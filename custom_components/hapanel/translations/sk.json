@@ -274,6 +274,16 @@
         "state": {
           "preferred": "Preferovaný"
         }
+      },
+      "voice_noise_suppression": {
+        "name": "Potlačenie šumu",
+        "state": {
+          "off": "Vypnuté",
+          "low": "Nízke",
+          "medium": "Stredné",
+          "high": "Vysoké",
+          "max": "Maximálne"
+        }
       }
     },
     "sensor": {
@@ -478,6 +488,12 @@
       },
       "voice_tone_volume_2": {
         "name": "Hlasitosť tónu aktivačného slova 2"
+      },
+      "voice_auto_gain": {
+        "name": "Automatické zosilnenie mikrofónu"
+      },
+      "voice_mic_volume": {
+        "name": "Hlasitosť mikrofónu"
       }
     },
     "update": {

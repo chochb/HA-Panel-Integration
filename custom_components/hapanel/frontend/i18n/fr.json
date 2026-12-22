@@ -1321,5 +1321,19 @@
   "Zurück zu den Displays": "Retour aux écrans",
   "getrennt – das Layout geht raus, sobald es sich meldet": "déconnecté – la disposition est envoyée dès qu'il se reconnecte",
   "{0} Spalten": "{0} colonnes",
-  "Übersicht (Standard)": "Aperçu (par défaut)"
+  "Übersicht (Standard)": "Aperçu (par défaut)",
+  "Mikrofon": "Microphone",
+  "Automatische Verstärkung": "Gain automatique",
+  "Rauschunterdrückung": "Suppression du bruit",
+  "Mikrofonlautstärke": "Volume du micro",
+  "Niedrig": "Faible",
+  "Hoch": "Élevée",
+  "Maximal": "Maximale",
+  "Verstärkung {0} dB": "Gain {0} dB",
+  "Rauschunterdrückung {0}": "Suppression du bruit {0}",
+  "Lautstärke {0} %": "Volume {0} %",
+  "Unverändert": "Inchangé",
+  "Hebt leise Sprache an, bevor sie zur Spracherkennung geht (0 = aus, bis 31 dB). Hilft, wenn oft „Kein Text erkannt“ kommt.": "Amplifie la voix faible avant la reconnaissance vocale (0 = désactivé, jusqu’à 31 dB). Utile si « Aucun texte reconnu » apparaît souvent.",
+  "Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.": "Filtre les bruits constants comme un ventilateur ou un bourdonnement. Les niveaux élevés peuvent altérer la voix.",
+  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Amplifie le micro d’un facteur fixe (100 % = inchangé). Trop élevé, le son sature et la reconnaissance se dégrade."
 }

@@ -44,7 +44,8 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "gestures": {"gestures": ("list", "keys")},
     "badges": {"badges": BADGE_KEYS},
     "voice": {"voice": ("enabled", "wake_word", "sensitivity", "sound", "tone", "tone_volume", "visual", "color",
-                        "wake_word_2", "sensitivity_2", "tone_2", "tone_volume_2", "color_2", "custom_url")},
+                        "wake_word_2", "sensitivity_2", "tone_2", "tone_volume_2", "color_2", "custom_url",
+                        "auto_gain", "noise_suppression", "mic_volume")},
     # ab 3.1.5b3: Bereich Dashboard und Aussehen
     "dash": {"settings": ("dashboard", "home_on_wake", "home_view", "prebuild_pages")},
     "look": {"settings": ("theme", "theme_mode", "popup", "header", "sub_back", "sub_back_views", "zoom", "animations", "touch_sound")},

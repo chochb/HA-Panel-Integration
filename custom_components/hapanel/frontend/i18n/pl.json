@@ -1321,5 +1321,19 @@
   "Zurück zu den Displays": "Wróć do wyświetlaczy",
   "getrennt – das Layout geht raus, sobald es sich meldet": "rozłączony – układ zostanie wysłany, gdy tylko się zgłosi",
   "{0} Spalten": "Kolumny: {0}",
-  "Übersicht (Standard)": "Przegląd (domyślny)"
+  "Übersicht (Standard)": "Przegląd (domyślny)",
+  "Mikrofon": "Mikrofon",
+  "Automatische Verstärkung": "Automatyczne wzmocnienie",
+  "Rauschunterdrückung": "Redukcja szumów",
+  "Mikrofonlautstärke": "Głośność mikrofonu",
+  "Niedrig": "Niska",
+  "Hoch": "Wysoka",
+  "Maximal": "Maksymalna",
+  "Verstärkung {0} dB": "Wzmocnienie {0} dB",
+  "Rauschunterdrückung {0}": "Redukcja szumów {0}",
+  "Lautstärke {0} %": "Głośność {0} %",
+  "Unverändert": "Bez zmian",
+  "Hebt leise Sprache an, bevor sie zur Spracherkennung geht (0 = aus, bis 31 dB). Hilft, wenn oft „Kein Text erkannt“ kommt.": "Podbija cichą mowę, zanim trafi do rozpoznawania mowy (0 = wył., do 31 dB). Pomaga, gdy często pojawia się „Nie rozpoznano tekstu”.",
+  "Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.": "Filtruje stałe dźwięki, np. wentylator lub buczenie. Wysokie poziomy mogą zniekształcać głos.",
+  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Wzmacnia mikrofon o stały współczynnik (100 % = bez zmian). Za wysoko przesterowuje i pogarsza rozpoznawanie."
 }

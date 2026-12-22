@@ -189,6 +189,16 @@
         "state": {
           "preferred": "Voorkeur"
         }
+      },
+      "voice_noise_suppression": {
+        "name": "Ruisonderdrukking",
+        "state": {
+          "off": "Uit",
+          "low": "Laag",
+          "medium": "Gemiddeld",
+          "high": "Hoog",
+          "max": "Maximaal"
+        }
       }
     },
     "sensor": {
@@ -393,6 +403,12 @@
       },
       "voice_tone_volume_2": {
         "name": "Volume activeringswoord-toon 2"
+      },
+      "voice_auto_gain": {
+        "name": "Automatische microfoonversterking"
+      },
+      "voice_mic_volume": {
+        "name": "Microfoonvolume"
       }
     },
     "update": {

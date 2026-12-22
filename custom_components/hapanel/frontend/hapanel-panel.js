@@ -3588,6 +3588,8 @@ class HaPanelPanel extends HTMLElement {
       "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.color": t("Farbe"),
       "voice.sensitivity_2": c("Zweites Aktivwort", "Empfindlichkeit"), "voice.tone_2": c("Zweites Aktivwort", "Ton"), "voice.tone_volume_2": c("Zweites Aktivwort", "Lautstärke"),
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
+      "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
+      "voice.mic_volume": t("Mikrofonlautstärke"),
       "settings.home_view": t("Startseite"), "settings.zoom": t("Zoom") };
     return own[id] || this._labels.LABEL[k] || k;
   }
@@ -4807,6 +4809,12 @@ class HaPanelPanel extends HTMLElement {
       : vc.state === "pending" ? this._t("Wird vom Display geladen …")
       : this._t("Bei Aktivwort 1 oder 2 wählen");
     const customSum = v.custom_url ? customStatus : this._t("Aus");
+    // ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung
+    const noise = { off: this._t("Aus"), low: this._t("Niedrig"), medium: this._t("Mittel"), high: this._t("Hoch"), max: this._t("Maximal") };
+    const micParts = [(v.auto_gain || 0) > 0 ? this._t("Verstärkung {0} dB", v.auto_gain) : null,
+      (v.noise_suppression || "off") !== "off" ? this._t("Rauschunterdrückung {0}", noise[v.noise_suppression] || v.noise_suppression) : null,
+      (v.mic_volume ?? 100) !== 100 ? this._t("Lautstärke {0} %", v.mic_volume) : null].filter(Boolean);
+    const micSum = micParts.length ? micParts.join(" · ") : this._t("Unverändert");
     const card = this._card(this._t("Sprachassistent"), { help: this._t("Aktivwort auf dem Display, Antwort vom Assistenten in HA") });
     const c = card.content;
     // ab 3.1.5rc1 (HP-148): nach dem Einschalten gleich die Einrichtung des Sprachassistenten von HA öffnen
@@ -4833,6 +4841,16 @@ class HaPanelPanel extends HTMLElement {
           this._el("button", { class: "t", title: this._t("Auf dem Display abspielen"), onclick: () => preview(v.tone, v.tone_volume) }, this._t("Anhören"))), d, "voice_tone") : null,
         v.sound ? this._eyed(this._row(this._t("Lautstärke"), null,
           this._num(v.tone_volume ?? 100, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ tone_volume: x }))), d, "voice_tone_volume") : null] },
+      // ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (AudioSettings wie bei ESPHome-Satelliten), für beide Aktivwörter
+      { id: "mic", icon: "mdi:microphone", color: "var(--orange-color, #ff9800)", title: this._t("Mikrofon"),
+        ids: ["voice.auto_gain", "voice.noise_suppression", "voice.mic_volume"],
+        sum: micSum, rows: [
+          this._eyed(this._row(this._t("Automatische Verstärkung"), { help: this._t("Hebt leise Sprache an, bevor sie zur Spracherkennung geht (0 = aus, bis 31 dB). Hilft, wenn oft „Kein Text erkannt“ kommt.") },
+            this._num(v.auto_gain ?? 0, { min: 0, max: 31, step: 1, unit: "dB" }, (x) => save({ auto_gain: x }))), d, "voice_auto_gain"),
+          this._eyed(this._row(this._t("Rauschunterdrückung"), { help: this._t("Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.") },
+            this._pick(v.noise_suppression || "off", Object.entries(noise), (x) => save({ noise_suppression: x }))), d, "voice_noise_suppression"),
+          this._eyed(this._row(this._t("Mikrofonlautstärke"), { help: this._t("Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.") },
+            this._num(v.mic_volume ?? 100, { min: 100, max: 1000, step: 25, unit: "%" }, (x) => save({ mic_volume: x }))), d, "voice_mic_volume")] },
       // ab 3.0.2b2 (HA-Panel#48): optischer Hinweis – Leuchtrand am Bildschirmrand und/oder Blase unten mit Text (App ab 3.2b3)
       { id: "visual", icon: "mdi:television-ambient-light", color: colors[v.color] || "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["voice.visual", "voice.color"],
         sum: visuals[v.visual || "off"], rows: [

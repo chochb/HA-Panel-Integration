@@ -917,6 +917,14 @@ class DeviceHub:
             cfg["visual"] = changes["visual"]
         if changes.get("color") in assist_satellite.COLORS:
             cfg["color"] = changes["color"]
+        # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (Verstärkung, Rauschunterdrückung, Lautstärke)
+        if "auto_gain" in changes:
+            cfg["auto_gain"] = assist_satellite.clamp_int(changes["auto_gain"], 0, assist_satellite.AUTO_GAIN_MAX)
+        if changes.get("noise_suppression") in assist_satellite.NOISE:
+            cfg["noise_suppression"] = changes["noise_suppression"]
+        if "mic_volume" in changes:
+            cfg["mic_volume"] = assist_satellite.clamp_int(changes["mic_volume"], assist_satellite.MIC_VOLUME_MIN,
+                                                           assist_satellite.MIC_VOLUME_MAX)
         dev["voice"] = cfg
         self._save()
         assist_satellite.async_custom_repair(self.hass, dev_id, display_name(self.hass, dev_id, dev), dev)

@@ -189,6 +189,16 @@
         "state": {
           "preferred": "Preferowany"
         }
+      },
+      "voice_noise_suppression": {
+        "name": "Redukcja szumów",
+        "state": {
+          "off": "Wyłączona",
+          "low": "Niska",
+          "medium": "Średnia",
+          "high": "Wysoka",
+          "max": "Maksymalna"
+        }
       }
     },
     "sensor": {
@@ -393,6 +403,12 @@
       },
       "voice_tone_volume_2": {
         "name": "Głośność dźwięku aktywacji 2"
+      },
+      "voice_auto_gain": {
+        "name": "Automatyczne wzmocnienie mikrofonu"
+      },
+      "voice_mic_volume": {
+        "name": "Głośność mikrofonu"
       }
     },
     "update": {

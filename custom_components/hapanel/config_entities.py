@@ -87,6 +87,11 @@ SPECS: tuple[Spec, ...] = (
     Spec("voice_visual", "select", "voice", "visual", "mdi:television-ambient-light", options=("off", "edge", "bubble", "both")),
     Spec("voice_color", "select", "voice", "color", "mdi:palette-outline",
          options=("blue", "violet", "green", "orange", "red", "cyan", "pink", "white")),
+    # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA wie bei ESPHome-Satelliten
+    Spec("voice_auto_gain", "number", "voice", "auto_gain", "mdi:microphone-plus", min=0, max=31, step=1, unit="dBFS"),
+    Spec("voice_noise_suppression", "select", "voice", "noise_suppression", "mdi:waveform",
+         options=("off", "low", "medium", "high", "max")),
+    Spec("voice_mic_volume", "number", "voice", "mic_volume", "mdi:volume-plus", min=100, max=1000, step=25, unit=PERCENTAGE),
     Spec("auto_mode_source", "select", "auto_mode", "source", "mdi:theme-light-dark", options=("sun", "times")),
 )
 KEYS: tuple[str, ...] = tuple(s.key for s in SPECS)

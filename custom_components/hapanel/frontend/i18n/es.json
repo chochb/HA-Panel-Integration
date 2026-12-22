@@ -1321,5 +1321,19 @@
   "Zurück zu den Displays": "Volver a las pantallas",
   "getrennt – das Layout geht raus, sobald es sich meldet": "desconectada: el diseño se envía en cuanto vuelva a conectarse",
   "{0} Spalten": "{0} columnas",
-  "Übersicht (Standard)": "Resumen (predeterminado)"
+  "Übersicht (Standard)": "Resumen (predeterminado)",
+  "Mikrofon": "Micrófono",
+  "Automatische Verstärkung": "Ganancia automática",
+  "Rauschunterdrückung": "Supresión de ruido",
+  "Mikrofonlautstärke": "Volumen del micrófono",
+  "Niedrig": "Baja",
+  "Hoch": "Alta",
+  "Maximal": "Máxima",
+  "Verstärkung {0} dB": "Ganancia {0} dB",
+  "Rauschunterdrückung {0}": "Supresión de ruido {0}",
+  "Lautstärke {0} %": "Volumen {0} %",
+  "Unverändert": "Sin cambios",
+  "Hebt leise Sprache an, bevor sie zur Spracherkennung geht (0 = aus, bis 31 dB). Hilft, wenn oft „Kein Text erkannt“ kommt.": "Realza la voz baja antes del reconocimiento de voz (0 = desactivado, hasta 31 dB). Ayuda si aparece a menudo «No se reconoció texto».",
+  "Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.": "Filtra ruidos constantes como ventiladores o zumbidos. Los niveles altos pueden alterar la voz.",
+  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Amplifica el micrófono por un factor fijo (100 % = sin cambios). Demasiado alto satura y empeora el reconocimiento."
 }

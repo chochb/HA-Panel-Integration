@@ -1321,5 +1321,19 @@
   "Zurück zu den Displays": "Terug naar de displays",
   "getrennt – das Layout geht raus, sobald es sich meldet": "verbroken – de indeling wordt verstuurd zodra het zich weer meldt",
   "{0} Spalten": "{0} kolommen",
-  "Übersicht (Standard)": "Overzicht (standaard)"
+  "Übersicht (Standard)": "Overzicht (standaard)",
+  "Mikrofon": "Microfoon",
+  "Automatische Verstärkung": "Automatische versterking",
+  "Rauschunterdrückung": "Ruisonderdrukking",
+  "Mikrofonlautstärke": "Microfoonvolume",
+  "Niedrig": "Laag",
+  "Hoch": "Hoog",
+  "Maximal": "Maximaal",
+  "Verstärkung {0} dB": "Versterking {0} dB",
+  "Rauschunterdrückung {0}": "Ruisonderdrukking {0}",
+  "Lautstärke {0} %": "Volume {0} %",
+  "Unverändert": "Ongewijzigd",
+  "Hebt leise Sprache an, bevor sie zur Spracherkennung geht (0 = aus, bis 31 dB). Hilft, wenn oft „Kein Text erkannt“ kommt.": "Versterkt zachte spraak voordat die naar spraakherkenning gaat (0 = uit, tot 31 dB). Helpt als je vaak „Geen tekst herkend” krijgt.",
+  "Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.": "Filtert constante geluiden zoals ventilatoren of brom. Hoge niveaus kunnen de stem vervormen.",
+  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Versterkt de microfoon met een vaste factor (100 % = ongewijzigd). Te hoog vervormt en verslechtert de herkenning."
 }

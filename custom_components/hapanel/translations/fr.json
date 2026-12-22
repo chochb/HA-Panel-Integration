@@ -189,6 +189,16 @@
         "state": {
           "preferred": "Préféré"
         }
+      },
+      "voice_noise_suppression": {
+        "name": "Suppression du bruit",
+        "state": {
+          "off": "Désactivée",
+          "low": "Faible",
+          "medium": "Moyenne",
+          "high": "Élevée",
+          "max": "Maximale"
+        }
       }
     },
     "sensor": {
@@ -393,6 +403,12 @@
       },
       "voice_tone_volume_2": {
         "name": "Volume du son du mot d'activation 2"
+      },
+      "voice_auto_gain": {
+        "name": "Gain automatique du micro"
+      },
+      "voice_mic_volume": {
+        "name": "Volume du micro"
       }
     },
     "update": {

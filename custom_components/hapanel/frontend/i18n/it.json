@@ -1321,5 +1321,19 @@
   "Zurück zu den Displays": "Torna ai display",
   "getrennt – das Layout geht raus, sobald es sich meldet": "disconnesso: il layout viene inviato appena si ricollega",
   "{0} Spalten": "{0} colonne",
-  "Übersicht (Standard)": "Panoramica (predefinita)"
+  "Übersicht (Standard)": "Panoramica (predefinita)",
+  "Mikrofon": "Microfono",
+  "Automatische Verstärkung": "Guadagno automatico",
+  "Rauschunterdrückung": "Soppressione del rumore",
+  "Mikrofonlautstärke": "Volume del microfono",
+  "Niedrig": "Bassa",
+  "Hoch": "Alta",
+  "Maximal": "Massima",
+  "Verstärkung {0} dB": "Guadagno {0} dB",
+  "Rauschunterdrückung {0}": "Soppressione del rumore {0}",
+  "Lautstärke {0} %": "Volume {0} %",
+  "Unverändert": "Invariato",
+  "Hebt leise Sprache an, bevor sie zur Spracherkennung geht (0 = aus, bis 31 dB). Hilft, wenn oft „Kein Text erkannt“ kommt.": "Amplifica la voce debole prima del riconoscimento vocale (0 = disattivato, fino a 31 dB). Utile se compare spesso «Nessun testo riconosciuto».",
+  "Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.": "Filtra rumori costanti come ventole o ronzii. Livelli alti possono alterare la voce.",
+  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Amplifica il microfono di un fattore fisso (100 % = invariato). Troppo alto satura e peggiora il riconoscimento."
 }

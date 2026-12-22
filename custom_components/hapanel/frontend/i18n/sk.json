@@ -1321,5 +1321,19 @@
   "Zurück zu den Displays": "Späť na displeje",
   "getrennt – das Layout geht raus, sobald es sich meldet": "odpojený – rozloženie sa odošle, len čo sa ozve",
   "{0} Spalten": "Stĺpce: {0}",
-  "Übersicht (Standard)": "Prehľad (predvolený)"
+  "Übersicht (Standard)": "Prehľad (predvolený)",
+  "Mikrofon": "Mikrofón",
+  "Automatische Verstärkung": "Automatické zosilnenie",
+  "Rauschunterdrückung": "Potlačenie šumu",
+  "Mikrofonlautstärke": "Hlasitosť mikrofónu",
+  "Niedrig": "Nízke",
+  "Hoch": "Vysoké",
+  "Maximal": "Maximálne",
+  "Verstärkung {0} dB": "Zosilnenie {0} dB",
+  "Rauschunterdrückung {0}": "Potlačenie šumu {0}",
+  "Lautstärke {0} %": "Hlasitosť {0} %",
+  "Unverändert": "Nezmenené",
+  "Hebt leise Sprache an, bevor sie zur Spracherkennung geht (0 = aus, bis 31 dB). Hilft, wenn oft „Kein Text erkannt“ kommt.": "Zosilní tichú reč pred rozpoznávaním reči (0 = vypnuté, až 31 dB). Pomáha, keď sa často zobrazí „Nerozpoznaný žiadny text“.",
+  "Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.": "Filtruje rovnomerné zvuky ako ventilátor alebo brum. Vysoké úrovne môžu skresliť hlas.",
+  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Zosilní mikrofón pevným faktorom (100 % = nezmenené). Príliš vysoko skresľuje a zhoršuje rozpoznávanie."
 }
