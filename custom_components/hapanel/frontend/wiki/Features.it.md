@@ -18,7 +18,7 @@ Un relè usato dal termostato resta bloccato. Il proxy Bluetooth inoltra i pacch
 
 Fotocamera (movimento): la fotocamera frontale rileva il movimento sul display stesso, senza salvare né inviare immagini. HA riceve solo movimento sì/no; risveglia come la prossimità.
 
-Le righe visibili dipendono dal dispositivo: i display Shelly hanno relè, ingresso e sensori (l'X1 senza prossimità); NSPanel Pro Gen1 solo luce e prossimità, Gen2 anche 2 relè; i tablet luce, prossimità e fotocamera.
+Le righe visibili dipendono dal dispositivo: i display Shelly hanno relè, ingresso e sensori (l'X1 senza prossimità; l'X2 ha un relè, dall'app 3.4b2 compare solo il relè 1); NSPanel Pro Gen1 solo luce e prossimità, Gen2 anche 2 relè; i tablet luce, prossimità e fotocamera.
 
 **Correzione temperatura** (in Sensori, dall'integrazione 3.1.1b6 e dall'app 3.3.2b7): il display si scalda da solo (elettronica, retroilluminazione), quindi il sensore integrato spesso misura troppo caldo, sull'X2 di circa 3–4 °C. Inserisci la differenza rispetto a un termometro di riferimento, ad es. −3,5 °C (da −10 a +10 °C, passi di 0,1). Il display la applica da sé: il sensore di temperatura in HA, il display e un termostato con il sensore del display vedono lo stesso valore, anche senza HA. Come entità nel dispositivo tramite l'icona a forma di occhio.
 

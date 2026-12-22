@@ -18,7 +18,7 @@ Un relais utilisé par le thermostat reste verrouillé. Le proxy Bluetooth trans
 
 Caméra (mouvement) : la caméra frontale détecte le mouvement sur l'écran lui-même, sans enregistrer ni envoyer d'images. HA reçoit seulement mouvement oui/non ; elle réveille comme la proximité.
 
-Les lignes affichées dépendent de l'appareil : les écrans Shelly ont relais, entrée et capteurs (le X1 sans proximité) ; NSPanel Pro Gen1 seulement lumière et proximité, Gen2 en plus 2 relais ; les tablettes lumière, proximité et caméra.
+Les lignes affichées dépendent de l'appareil : les écrans Shelly ont relais, entrée et capteurs (le X1 sans proximité ; le X2 a un relais, à partir de l'app 3.4b2 seul le relais 1 apparaît) ; NSPanel Pro Gen1 seulement lumière et proximité, Gen2 en plus 2 relais ; les tablettes lumière, proximité et caméra.
 
 **Correction de température** (sous Capteurs, à partir de l'intégration 3.1.1b6 et de l'app 3.3.2b7) : l'écran chauffe lui-même (électronique, rétroéclairage), le capteur intégré mesure donc souvent trop chaud, sur le X2 d'environ 3 à 4 °C. Saisissez l'écart avec un thermomètre de référence, p. ex. −3,5 °C (−10 à +10 °C, pas de 0,1). L'écran l'applique lui-même : le capteur de température dans HA, l'écran et un thermostat utilisant le capteur de l'écran voient la même valeur, aussi sans HA. Disponible comme entité de l'appareil via l'icône en forme d'œil.
 
