@@ -201,6 +201,12 @@ def async_check(hass: HomeAssistant, hub: Any, dev_id: str, report: dict[str, An
             st["old"] = own  # die ursprünglichen IDs bleiben maßgeblich (auch nach Aus/An)
         st["pipelines"] = {k: _state(hass, eid) for k, eid in own.items() if k.startswith("pipeline")}
         hub._save()
+    if not st.get("old") and (gone := _own_ids(reg, dev_id, deleted=True)):
+        # beim HA-Start entfernt die Plattform die eigenen Entitäten schon vor dieser Prüfung – alte IDs dann aus
+        # den gelöschten Registry-Einträgen (heilt auch Umzüge von 3.2.2b1, die ohne IDs liefen)
+        st["old"] = gone
+        st.pop("renamed", None)
+        hub._save()
     ents = _esp_entities(hass, device)
     if not st.get("renamed") and "satellite" in ents:
         if _rename(hass, reg, st.get("old") or {}, ents):
@@ -295,11 +301,17 @@ def _restore(hass: HomeAssistant, reg: er.EntityRegistry, dev_id: str, old: dict
     return done
 
 
-def _own_ids(reg: er.EntityRegistry, dev_id: str) -> dict[str, str]:
+def _own_ids(reg: er.EntityRegistry, dev_id: str, deleted: bool = False) -> dict[str, str]:
+    """Eigene Satellit-/Assistenten-Entitäten nach Rolle; deleted=True: aus den gelöschten Registry-Einträgen."""
     out: dict[str, str] = {}
     for key, domain, uid in (("satellite", "assist_satellite", f"{dev_id}_voice"), ("pipeline", "select", f"{dev_id}-pipeline"),
                              ("pipeline_2", "select", f"{dev_id}_2-pipeline")):
-        if eid := reg.async_get_entity_id(domain, DOMAIN, uid):
+        if deleted:
+            gone = reg.deleted_entities.get((domain, DOMAIN, uid))
+            eid = gone.entity_id if gone is not None else None
+        else:
+            eid = reg.async_get_entity_id(domain, DOMAIN, uid)
+        if eid:
             out[key] = eid
     return out
 

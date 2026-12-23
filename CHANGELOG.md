@@ -3,6 +3,12 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.2b2
+
+### Bugfixes
+
+- **Voice via ESPHome kept new entity IDs**: when the switch to ESPHome happened during a Home Assistant start, HA Panel removed its own satellite and assistant entities before it could note their entity IDs, so the ESPHome entities kept names like `…_assist_satellit` and `…_assistant_3`. The old entity IDs are now taken from Home Assistant's record of removed entities, and displays already switched by 3.2.2b1 get their old entity IDs on the next start.
+
 ## 3.2.2b1
 
 Needs app 3.4.2b3 for the new voice path; older apps keep working as before.

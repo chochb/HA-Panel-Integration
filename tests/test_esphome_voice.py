@@ -182,3 +182,27 @@ def test_only_one_owner_per_mac():
     assert esphome_voice.is_owner(hub, "other")
     hub.online = {"old": print}  # verbunden schlägt zuletzt gesehen
     assert esphome_voice.is_owner(hub, "old") and not esphome_voice.is_owner(hub, "new")
+
+
+async def test_old_ids_from_deleted_entries_after_start(hass):
+    """HA-Start: Plattform entfernt die eigenen Entitäten vor der Prüfung → alte IDs aus deleted_entities."""
+    esp_entry = MockConfigEntry(domain="esphome", data={})
+    esp_entry.add_to_hass(hass)
+    own_entry = MockConfigEntry(domain="hapanel", data={})
+    own_entry.add_to_hass(hass)
+    devreg, entreg = dr.async_get(hass), er.async_get(hass)
+    own_dev = devreg.async_get_or_create(config_entry_id=own_entry.entry_id, identifiers={("hapanel", "d1")})
+    esp_dev = devreg.async_get_or_create(config_entry_id=esp_entry.entry_id, connections={(dr.CONNECTION_NETWORK_MAC, MAC)})
+    old = entreg.async_get_or_create("assist_satellite", "hapanel", "d1_voice", device_id=own_dev.id,
+                                     config_entry=own_entry, suggested_object_id="bad_sprachassistent")
+    sat = entreg.async_get_or_create("assist_satellite", "esphome", f"{MAC}-assist_satellite", device_id=esp_dev.id,
+                                     config_entry=esp_entry, suggested_object_id="bad_assist_satellit")
+    entreg.async_remove(old.entity_id)
+    hass.states.async_set(sat.entity_id, "idle")
+    # Stand von 3.2.2b1: Umzug lief ohne alte IDs
+    dev = {"network": {"mac": MAC}, "voice": {"enabled": True}, "esp_voice": {"mode": True, "renamed": True}}
+    hub = _Hub(hass, dev)
+    esphome_voice.async_check(hass, hub, "d1")
+    assert dev["esp_voice"]["old"] == {"satellite": old.entity_id}
+    assert entreg.async_get(old.entity_id).platform == "esphome" and dev["esp_voice"]["renamed"]
+    await hass.async_block_till_done()
