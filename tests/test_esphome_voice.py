@@ -206,3 +206,65 @@ async def test_old_ids_from_deleted_entries_after_start(hass):
     assert dev["esp_voice"]["old"] == {"satellite": old.entity_id}
     assert entreg.async_get(old.entity_id).platform == "esphome" and dev["esp_voice"]["renamed"]
     await hass.async_block_till_done()
+
+
+def test_common_prefix():
+    p = esphome_voice._prefix
+    assert p(["az_az_x2_aktivierungswort", "az_az_x2_aktivierungswort_2", "az_az_x2_bluetooth_proxy"]) == "az_az_x2_"
+    assert p(["wz_xl_bildschirm", "wz_xl_helligkeit"]) == "wz_xl_"
+    assert p(["a_b", "c_d"]) == "" and p(["only_one"]) == ""
+
+
+async def test_migration_uses_ha_panel_words_not_esphome_default(hass):
+    """Erstes Verbinden: ESPHome schickt „kein Aktivwort“ für Wort 2, App meldet nur Wort 1 → HA-Panel-Wahl gilt."""
+    esp_entry = MockConfigEntry(domain="esphome", data={})
+    esp_entry.add_to_hass(hass)
+    esp_dev = dr.async_get(hass).async_get_or_create(config_entry_id=esp_entry.entry_id,
+                                                     connections={(dr.CONNECTION_NETWORK_MAC, MAC)})
+    entreg = er.async_get(hass)
+    ents = {}
+    for key in ("wake_word", "wake_word_2"):
+        ents[key] = entreg.async_get_or_create("select", "esphome", f"{MAC}-{key}", device_id=esp_dev.id,
+                                               config_entry=esp_entry, suggested_object_id=f"xl_{key}")
+        hass.states.async_set(ents[key].entity_id, "Hey Jarvis" if key == "wake_word" else "No wake word",
+                              {"options": ["No wake word", "Hey Jarvis", "Hey Niles", "Okay Nabu"]})
+    dev = {"network": {"mac": MAC}, "voice": {"enabled": True, "wake_word": "hey_jarvis", "wake_word_2": "custom",
+                                              "custom_url": "/local/wakewords/hey_niles.json"},
+           "voice_custom": {"name": "Hey Niles", "ok": True},
+           "esp_voice": {"mode": True, "app": {"connected": True, "active": ["hey_jarvis"],
+                                               "words": {"hey_jarvis": "Hey Jarvis"}}}}
+    hub = _Hub(hass, dev)
+    assert esphome_voice._wanted(hass, hub, "d1", ents) == {"wake_word_2": "Hey Niles"}
+    # nach dem Umzug (z. B. HA-Neustart): was die App hört
+    dev["esp_voice"]["selected"] = True
+    dev["esp_voice"]["app"]["active"] = ["hey_jarvis", "hey_niles"]
+    dev["esp_voice"]["app"]["words"]["hey_niles"] = "Hey Niles"
+    assert esphome_voice._wanted(hass, hub, "d1", ents) == {"wake_word_2": "Hey Niles"}
+
+
+async def test_rest_of_esphome_entities_get_ha_panel_prefix(hass):
+    esp_entry = MockConfigEntry(domain="esphome", data={})
+    esp_entry.add_to_hass(hass)
+    own_entry = MockConfigEntry(domain="hapanel", data={})
+    own_entry.add_to_hass(hass)
+    devreg, entreg = dr.async_get(hass), er.async_get(hass)
+    own_dev = devreg.async_get_or_create(config_entry_id=own_entry.entry_id, identifiers={("hapanel", "d1")})
+    esp_dev = devreg.async_get_or_create(config_entry_id=esp_entry.entry_id, connections={(dr.CONNECTION_NETWORK_MAC, MAC)})
+    for uid, obj in (("screen", "wz_xl_bildschirm"), ("bright", "wz_xl_helligkeit")):
+        entreg.async_get_or_create("light", "hapanel", f"d1-{uid}", device_id=own_dev.id, config_entry=own_entry,
+                                   suggested_object_id=obj)
+    sat = entreg.async_get_or_create("assist_satellite", "esphome", f"{MAC}-assist_satellite", device_id=esp_dev.id,
+                                     config_entry=esp_entry, suggested_object_id="wz_xl_sprachassistent")
+    made = {}
+    for dom, key, obj in (("select", "wake_word", "xl_aktivierungswort"), ("select", "wake_word_2", "xl_aktivierungswort_2"),
+                          ("switch", "bluetooth_proxy", "xl_bluetooth_proxy"), ("timer_list", "timer", "xl_timer")):
+        made[obj] = entreg.async_get_or_create(dom, "esphome", f"{MAC}-{key}", device_id=esp_dev.id,
+                                               config_entry=esp_entry, suggested_object_id=obj)
+    taken = entreg.async_get_or_create("timer_list", "other", "x", suggested_object_id="wz_xl_timer")
+    esphome_voice._name_rest(hass, entreg, "d1", esp_dev, {"satellite": sat.entity_id})
+    assert entreg.async_get("select.wz_xl_aktivierungswort").unique_id == f"{MAC}-wake_word"
+    assert entreg.async_get("select.wz_xl_aktivierungswort_2").unique_id == f"{MAC}-wake_word_2"
+    assert entreg.async_get("switch.wz_xl_bluetooth_proxy").platform == "esphome"
+    assert entreg.async_get(taken.entity_id).platform == "other"  # belegt → bleibt
+    assert entreg.async_get("timer_list.xl_timer") is not None
+    assert entreg.async_get(sat.entity_id) is not None  # alte IDs bleiben

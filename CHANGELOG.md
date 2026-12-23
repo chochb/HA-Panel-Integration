@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.2b3
+
+Use with app 3.4.2b4.
+
+### Bugfixes
+
+- **Voice via ESPHome dropped the second wake word**: when the ESPHome entry was added, ESPHome sent its default selection (*No wake word* for wake word 2) to the display before HA Panel could set its own. HA Panel then kept that and the second wake word was lost. The wake words set in HA Panel now win while switching over; afterwards the selection follows what the display hears, as before.
+- **Voice via ESPHome: uneven entity IDs**: ESPHome builds the IDs of its other entities (wake words, finished speaking detection, Bluetooth proxy, timer list) from the device name and area, so they came out without the room or with the room twice. They now get the same prefix as the HA Panel entities when switching over (IDs that are already taken are left alone).
+
 ## 3.2.2b2
 
 ### Bugfixes

@@ -165,6 +165,7 @@ def async_check(hass: HomeAssistant, hub: Any, dev_id: str, report: dict[str, An
             # zurück auf HA-Panel-Entitäten: alte IDs von den (deaktivierten) ESPHome-Entitäten lösen
             st["mode"] = False
             st.pop("renamed", None)
+            st.pop("named", None)
             st.pop("selected", None)
             st.pop("copied", None)
             st.pop("app", None)  # Stand der App gilt erst wieder nach der nächsten Meldung
@@ -215,6 +216,10 @@ def async_check(hass: HomeAssistant, hub: Any, dev_id: str, report: dict[str, An
             hub._save()
         else:
             _retry(hass, hub, dev_id)
+    if st.get("renamed") and not st.get("named"):
+        st["named"] = True
+        _name_rest(hass, reg, dev_id, device, st.get("old") or {})
+        hub._save()
     if "wake_word" in ents and not st.get("selecting"):
         # erst wenn der ESPHome-Satellit verbunden ist – vorher kommt eine Auswahl nie beim Display an
         if not _ready(hass, ents):
@@ -351,11 +356,53 @@ def _rename(hass: HomeAssistant, reg: er.EntityRegistry, old: dict[str, str], en
     return done
 
 
+def _prefix(object_ids: list[str]) -> str:
+    """Gemeinsamer Anfang der Objekt-IDs bis einschließlich „_“ (leer, wenn es keinen gibt)."""
+    if len(object_ids) < 2:
+        return ""
+    first, last = min(object_ids), max(object_ids)
+    n = 0
+    while n < min(len(first), len(last)) and first[n] == last[n]:
+        n += 1
+    return first[: first.rfind("_", 0, n) + 1] if "_" in first[:n] else ""
+
+
+@callback
+def _name_rest(hass: HomeAssistant, reg: er.EntityRegistry, dev_id: str, device: dr.DeviceEntry,
+               old: dict[str, str]) -> None:
+    """Übrige ESPHome-Entitäten (Aktivierungswort, Sprechpausen, Bluetooth-Proxy, Timer) wie die HA-Panel-Entitäten
+    benennen: ESPHome bildet die IDs aus Gerätename und Bereich (mal ohne Raum, mal doppelt). Einmal je Umzug."""
+    from .ha_compat import display_device
+
+    own = display_device(hass, dev_id)
+    if own is None:
+        return
+    base = _prefix([e.entity_id.split(".", 1)[1] for e in er.async_entries_for_device(reg, own.id)
+                    if e.platform == DOMAIN])
+    esp = [e for e in er.async_entries_for_device(reg, device.id, include_disabled_entities=True)
+           if e.platform == ESPHOME and e.entity_id not in old.values()]
+    if len(esp) < 3 or not base:
+        return  # zu wenig für einen sicheren gemeinsamen Anfang
+    cur = _prefix([e.entity_id.split(".", 1)[1] for e in esp])
+    if not cur or cur == base:
+        return
+    for e in esp:
+        obj = e.entity_id.split(".", 1)[1]
+        new = f"{e.domain}.{base}{obj[len(cur):]}"
+        if new == e.entity_id or reg.async_get(new) is not None or not hass.states.async_available(new):
+            continue
+        try:
+            reg.async_update_entity(e.entity_id, new_entity_id=new)
+            _LOGGER.info("ESPHome-Sprache: %s heißt jetzt %s", e.entity_id, new)
+        except ValueError as err:
+            _LOGGER.debug("ESPHome-Sprache: %s nicht umbenannt: %s", e.entity_id, err)
+
+
 def _wanted(hass: HomeAssistant, hub: Any, dev_id: str, ents: dict[str, er.RegistryEntry]) -> dict[str, str]:
     """Auswahlen am ESPHome-Gerät, die nicht zum Stand passen (leer = alles stimmt).
 
-    Aktivwörter: was die App wirklich hört (nach HA-Neustart stehen die Auswahlen sonst auf „kein Aktivwort“, und eine
-    einzelne Wahl würde das zweite Wort löschen); vor der ersten Meldung die bisherige Einstellung. Assistenten: einmalig
+    Aktivwörter: beim Umzug die Einstellung von HA Panel; danach was die App wirklich hört (nach HA-Neustart stehen die
+    Auswahlen sonst auf „kein Aktivwort“, und eine einzelne Wahl würde das zweite Wort löschen). Assistenten: einmalig
     aus den alten Auswahlen übernehmen."""
     from . import assist_satellite
 
@@ -367,7 +414,9 @@ def _wanted(hass: HomeAssistant, hub: Any, dev_id: str, ents: dict[str, er.Regis
     # einmal je Start bzw. Umzug: Anzeige = was die App wirklich hört; danach gilt die Wahl in HA
     # (auch „kein Aktivwort“), die App meldet sie zurück
     # nur aus einer Meldung über die ESPHome-Verbindung (vorher kennt die App die Auswahl von HA nicht)
-    if app.get("connected") and app.get("active") and dev_id not in _SYNCED:
+    # beim Umzug gilt die Einstellung von HA Panel: ESPHome schickt beim ersten Verbinden seine Standardauswahl
+    # („kein Aktivwort“ für Wort 2), die App meldet dann nur noch Wort 1 – das zweite Wort ginge verloren
+    if st.get("selected") and app.get("connected") and app.get("active") and dev_id not in _SYNCED:
         active = list(app["active"])
         want["wake_word"] = words.get(active[0])
         want["wake_word_2"] = words.get(active[1]) if len(active) > 1 else None
