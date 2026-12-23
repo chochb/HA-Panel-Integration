@@ -707,6 +707,10 @@
     "custom_wake_word": {
       "title": "{display} : le mot d'activation personnalisé ne se charge pas",
       "description": "HA Panel sur {display} n'a pas pu charger le mot d'activation personnalisé depuis `{url}` :\n\n`{error}`\n\nEn attendant, l'écran écoute le mot intégré ({fallback}) (mot 2 : désactivé). Vérifiez que l'URL pointe vers un manifeste microWakeWord v2 (.json) avec son modèle .tflite à côté, p. ex. dans /config/www/wakewords/ sous `/local/wakewords/<nom>.json`. La réparation disparaît dès que le modèle se charge."
+    },
+    "esp_wake_words_restart": {
+      "title": "{display} : redémarrer Home Assistant pour le mot d'activation personnalisé",
+      "description": "La voix de {display} passe désormais par son appareil ESPHome. Le mot d'activation personnalisé a été copié dans `{file}` – Home Assistant ne lit ce dossier qu'au démarrage. Après un redémarrage, choisissez-le sous *Mot d'activation* sur l'appareil ESPHome de l'écran."
     }
   },
   "exceptions": {

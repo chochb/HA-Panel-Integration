@@ -707,6 +707,10 @@
     "custom_wake_word": {
       "title": "{display}: no se pudo cargar la palabra de activación propia",
       "description": "HA Panel en {display} no pudo cargar la palabra de activación propia desde `{url}`:\n\n`{error}`\n\nHasta que cargue, la pantalla escucha la palabra integrada ({fallback}) (palabra 2: desactivada). Comprueba que la URL apunta a un manifiesto microWakeWord v2 (.json) con su modelo .tflite al lado, p. ej. en /config/www/wakewords/ como `/local/wakewords/<nombre>.json`. La reparación desaparece en cuanto el modelo carga."
+    },
+    "esp_wake_words_restart": {
+      "title": "{display}: reinicia Home Assistant para la palabra de activación propia",
+      "description": "La voz de {display} ahora funciona a través de su dispositivo ESPHome. La palabra de activación propia se copió a `{file}`: Home Assistant solo lee esa carpeta al iniciar. Tras reiniciar, elígela en *Palabra de activación* en el dispositivo ESPHome de la pantalla."
     }
   },
   "exceptions": {

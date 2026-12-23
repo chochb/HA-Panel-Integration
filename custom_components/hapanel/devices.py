@@ -864,7 +864,9 @@ class DeviceHub:
         send = self.online.get(dev_id)
         dev = self.devices.get(dev_id)
         if send is not None and dev is not None:
-            send(assist_satellite.payload(dev))
+            from .esphome_voice import esp_mode
+
+            send(assist_satellite.payload(dev, esp_mode(self.hass, dev)))
 
     async def async_set_voice_config(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
         """Sprachassistent ändern: enabled, wake_word, sensitivity (0–100), sound, tone, tone_volume, custom_url, … Liefert den neuen Stand."""
@@ -1285,7 +1287,19 @@ class DeviceHub:
             self.health[dev_id] = health
             health_mod.async_apply(self.hass, dev_id, display_name(self.hass, dev_id, dev), health)
         if isinstance(btp, dict):
+            # ab 3.2.2b1 (App 3.4.2b2): Schalter „Bluetooth proxy“ am ESPHome-Gerät umgelegt → als Einstellung übernehmen
+            want = btp.pop("want", None)
+            if isinstance(want, bool) and bool(dev.get("bt_proxy", False)) != want:
+                dev["bt_proxy"] = want
+                self._save()
             self.bt_proxy[dev_id] = btp
+            # ab 3.2.2b1: Sprache über das ESPHome-Gerät – Umzug der Sprachentitäten
+            from . import esphome_voice
+
+            if esphome_voice.async_check(self.hass, self, dev_id):
+                async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
+                esphome_voice.async_check(self.hass, self, dev_id)  # eigene Entitäten weg: ESPHome-Entitäten umbenennen
+                self.push_voice(dev_id)
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if isinstance(hw, dict):
             self.hw[dev_id] = {**(self.hw.get(dev_id) or {}), **hw}

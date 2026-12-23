@@ -707,6 +707,10 @@
     "custom_wake_word": {
       "title": "{display}: nie można wczytać własnego słowa aktywującego",
       "description": "HA Panel na {display} nie mógł wczytać własnego słowa aktywującego z `{url}`:\n\n`{error}`\n\nDo czasu wczytania wyświetlacz nasłuchuje wbudowanego słowa ({fallback}) (słowo 2: wyłączone). Sprawdź, czy adres wskazuje manifest microWakeWord v2 (.json), a model .tflite leży obok, np. w /config/www/wakewords/ jako `/local/wakewords/<nazwa>.json`. Naprawa zniknie po wczytaniu modelu."
+    },
+    "esp_wake_words_restart": {
+      "title": "{display}: uruchom ponownie Home Assistant dla własnego słowa aktywującego",
+      "description": "Głos na {display} działa teraz przez jego urządzenie ESPHome. Własne słowo aktywujące skopiowano do `{file}` – Home Assistant czyta ten folder tylko przy starcie. Po ponownym uruchomieniu wybierz je w *Słowo aktywujące* na urządzeniu ESPHome wyświetlacza."
     }
   },
   "exceptions": {

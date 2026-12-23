@@ -18,7 +18,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import assist_satellite, battery, cards, daynight, gestures, layout, presence, saver, thermostat
+from . import assist_satellite, battery, cards, daynight, esphome_voice, gestures, layout, presence, saver, thermostat
 from .const import DOMAIN, STATIC_URL, is_shelly
 from .devices import DeviceError, display_name, get_hub
 from .ha_compat import display_device
@@ -102,6 +102,7 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         # ab 3.1.8b1 (Int#59): mit eigener URL auch „custom“ (Name aus dem Manifest) und Ladestand
         "wake_words": assist_satellite.wake_words(dev),
         "voice_custom": {**(dev.get("voice_custom") or {}), "state": assist_satellite.custom_state(dev)},
+        "voice_esp": esphome_voice.esp_info(hass, dev),  # ab 3.2.2b1
         "voice_tones": list(assist_satellite.TONES),
         "voice_colors": assist_satellite.COLORS,
         # ab 0.51.0 (HP-091): Entitäten des Displays für die Bereiche Anzeige, Bildschirm, Wartung, Diagnose

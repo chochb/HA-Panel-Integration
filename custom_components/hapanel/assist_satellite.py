@@ -169,10 +169,23 @@ def audio_settings(dev: dict[str, Any]) -> AudioSettings:
                          auto_gain_dbfs=cfg["auto_gain"], volume_multiplier=cfg["mic_volume"] / 100)
 
 
-def payload(dev: dict[str, Any]) -> dict[str, Any]:
+def payload(dev: dict[str, Any], esp: bool = False) -> dict[str, Any]:
     cfg = config(dev)
+    if esp:
+        # ab 3.2.2b1: Wörter wählt HA am ESPHome-Gerät (App ab 3.4.2b2 behält ihre, solange keine kommen)
+        for key in ("wake_word", "wake_word_2", "custom_url"):
+            cfg.pop(key, None)
+        cfg["esphome"] = True
     # App bekommt die Farbe als Hex (Namen nur in HA)
     return {"type": "voice_config", "config": {**cfg, "color": COLORS[cfg["color"]], "color_2": COLORS[cfg["color_2"]]}}
+
+
+def voice_feature(hub, dev_id: str) -> str | None:
+    """Satellit und Assistenten nur mit Sprachassistent an und ohne ESPHome-Modus (ab 3.2.2b1: dort legt ESPHome sie an)."""
+    from .esphome_voice import esp_mode
+
+    dev = hub.devices.get(dev_id) or {}
+    return None if config(dev)["enabled"] and not esp_mode(hub.hass, dev) else "voice"
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
@@ -188,7 +201,7 @@ class VoicePipelineSelect(DisplayEntity, AssistPipelineSelect):
 
     @property
     def feature(self) -> str | None:
-        return None if config(self.dev)["enabled"] else "voice"
+        return voice_feature(self.hub, self.dev_id)
 
 
 class VoicePipelineSelect2(VoicePipelineSelect):
@@ -221,7 +234,7 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
 
     @property
     def feature(self) -> str | None:
-        return None if config(self.dev)["enabled"] else "voice"
+        return voice_feature(self.hub, self.dev_id)
 
     @property
     def available(self) -> bool:

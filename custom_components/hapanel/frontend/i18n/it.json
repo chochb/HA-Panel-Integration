@@ -1335,5 +1335,8 @@
   "Unverändert": "Invariato",
   "Hebt leise Sprache an, bevor sie zur Spracherkennung geht (0 = aus, bis 31 dB). Hilft, wenn oft „Kein Text erkannt“ kommt.": "Amplifica la voce debole prima del riconoscimento vocale (0 = disattivato, fino a 31 dB). Utile se compare spesso «Nessun testo riconosciuto».",
   "Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.": "Filtra rumori costanti come ventole o ronzii. Livelli alti possono alterare la voce.",
-  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Amplifica il microfono di un fattore fisso (100 % = invariato). Troppo alto satura e peggiora il riconoscimento."
+  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Amplifica il microfono di un fattore fisso (100 % = invariato). Troppo alto satura e peggiora il riconoscimento.",
+  "Über ESPHome": "Tramite ESPHome",
+  "ESPHome-Gerät öffnen": "Apri dispositivo ESPHome",
+  "Aktivwörter, Assistenten und eigene Aktivwörter (Ordner /config/custom_wake_words) wählst du am ESPHome-Gerät des Displays, wie bei Voice PE. Ton, Anzeige und Mikrofon bleiben hier.": "Scegli parole di attivazione, assistenti e parole personalizzate (cartella /config/custom_wake_words) sul dispositivo ESPHome del display, come su Voice PE. Suono, indicazione e microfono restano qui."
 }

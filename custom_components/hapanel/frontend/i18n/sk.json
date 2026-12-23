@@ -1335,5 +1335,8 @@
   "Unverändert": "Nezmenené",
   "Hebt leise Sprache an, bevor sie zur Spracherkennung geht (0 = aus, bis 31 dB). Hilft, wenn oft „Kein Text erkannt“ kommt.": "Zosilní tichú reč pred rozpoznávaním reči (0 = vypnuté, až 31 dB). Pomáha, keď sa často zobrazí „Nerozpoznaný žiadny text“.",
   "Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.": "Filtruje rovnomerné zvuky ako ventilátor alebo brum. Vysoké úrovne môžu skresliť hlas.",
-  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Zosilní mikrofón pevným faktorom (100 % = nezmenené). Príliš vysoko skresľuje a zhoršuje rozpoznávanie."
+  "Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.": "Zosilní mikrofón pevným faktorom (100 % = nezmenené). Príliš vysoko skresľuje a zhoršuje rozpoznávanie.",
+  "Über ESPHome": "Cez ESPHome",
+  "ESPHome-Gerät öffnen": "Otvoriť zariadenie ESPHome",
+  "Aktivwörter, Assistenten und eigene Aktivwörter (Ordner /config/custom_wake_words) wählst du am ESPHome-Gerät des Displays, wie bei Voice PE. Ton, Anzeige und Mikrofon bleiben hier.": "Aktivačné slová, asistentov a vlastné slová (priečinok /config/custom_wake_words) vyberáš na zariadení ESPHome displeja, ako pri Voice PE. Tón, zobrazenie a mikrofón zostávajú tu."
 }

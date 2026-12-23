@@ -789,6 +789,10 @@
     "custom_wake_word": {
       "title": "{display}: custom wake word could not be loaded",
       "description": "HA Panel on {display} could not load the custom wake word from `{url}`:\n\n`{error}`\n\nUntil it loads, the display listens for the built-in word ({fallback}) instead (wake word 2: off). Check that the URL points to a microWakeWord v2 manifest (.json) with its .tflite model next to it, e.g. in /config/www/wakewords/ as `/local/wakewords/NAME.json`. The repair disappears once the model loads."
+    },
+    "esp_wake_words_restart": {
+      "title": "{display}: restart Home Assistant for the custom wake word",
+      "description": "Voice on {display} now runs through its ESPHome device. The custom wake word was copied to `{file}` – Home Assistant reads that folder only at startup. After a restart, pick it under *Wake word* on the ESPHome device of the display."
     }
   },
   "exceptions": {

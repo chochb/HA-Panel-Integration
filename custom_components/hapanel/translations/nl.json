@@ -707,6 +707,10 @@
     "custom_wake_word": {
       "title": "{display}: eigen activeringswoord laadt niet",
       "description": "HA Panel op {display} kon het eigen activeringswoord van `{url}` niet laden:\n\n`{error}`\n\nTot het laadt, luistert het display naar het ingebouwde woord ({fallback}) (woord 2: uit). Controleer of de URL naar een microWakeWord-v2-manifest (.json) wijst met het .tflite-model ernaast, bijv. in /config/www/wakewords/ als `/local/wakewords/<naam>.json`. De reparatie verdwijnt zodra het model laadt."
+    },
+    "esp_wake_words_restart": {
+      "title": "{display}: Home Assistant herstarten voor het eigen activeringswoord",
+      "description": "Spraak op {display} loopt nu via het ESPHome-apparaat. Het eigen activeringswoord is gekopieerd naar `{file}` – Home Assistant leest die map alleen bij het opstarten. Kies het na een herstart onder *Activeringswoord* op het ESPHome-apparaat van het display."
     }
   },
   "exceptions": {

@@ -792,6 +792,10 @@
     "custom_wake_word": {
       "title": "{display}: vlastné aktivačné slovo sa nenačítalo",
       "description": "HA Panel na {display} nedokázal načítať vlastné aktivačné slovo z `{url}`:\n\n`{error}`\n\nKým sa nenačíta, displej počúva vstavané slovo ({fallback}) (slovo 2: vypnuté). Skontrolujte, či adresa vedie na manifest microWakeWord v2 (.json) s modelom .tflite vedľa neho, napr. v /config/www/wakewords/ ako `/local/wakewords/<názov>.json`. Oprava zmizne, keď sa model načíta."
+    },
+    "esp_wake_words_restart": {
+      "title": "{display}: reštartujte Home Assistant pre vlastné aktivačné slovo",
+      "description": "Hlas na {display} teraz beží cez jeho zariadenie ESPHome. Vlastné aktivačné slovo bolo skopírované do `{file}` – Home Assistant číta tento priečinok len pri štarte. Po reštarte ho vyberte v *Aktivačné slovo* na zariadení ESPHome displeja."
     }
   },
   "exceptions": {

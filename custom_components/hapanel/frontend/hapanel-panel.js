@@ -4764,7 +4764,10 @@ class HaPanelPanel extends HTMLElement {
   // HP-148: Dialog „Sprachassistent einrichten“ von HA (wie auf der Geräteseite); ist er noch nicht geladen, die Geräteseite
   // öffnen – dort steht derselbe Eintrag
   _voiceSetup(d) {
-    if (!d.ha_device) return;
+    // ab 3.2.2b1: im ESPHome-Modus gehört der Satellit zum ESPHome-Gerät des Displays
+    const dev = d.voice_esp?.mode ? d.voice_esp.device_id : d.ha_device;
+    if (!dev) return;
+    d = { ...d, ha_device: dev };
     const tag = "ha-voice-assistant-setup-dialog";
     if (customElements.get(tag)) {
       this.dispatchEvent(new CustomEvent("show-dialog", { bubbles: true, composed: true,
@@ -4821,12 +4824,17 @@ class HaPanelPanel extends HTMLElement {
     this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }).then(() => { if (on && !v.enabled) setTimeout(() => this._voiceSetup(d), 1500); }), this._eyeFor(d, "voice_assistant"), "voice_assistant");
     this._sec(card, ["voice.enabled", "voice.wake_word", "voice.wake_word_2"], this._t("Sprachassistent"));
     if (!v.enabled) return card;
+    // ab 3.2.2b1 (App 3.4.2b2): Sprache über das ESPHome-Gerät – Aktivwörter, Assistenten und eigene Wörter wählt man dort
+    const esp = d.voice_esp?.mode ? d.voice_esp : null;
+    const openEsp = () => { history.pushState(null, "", `/config/devices/device/${esp.device_id}`); window.dispatchEvent(new CustomEvent("location-changed")); };
+    if (esp) c.append(this._row(this._t("Über ESPHome"), { help: this._t("Aktivwörter, Assistenten und eigene Aktivwörter (Ordner /config/custom_wake_words) wählst du am ESPHome-Gerät des Displays, wie bei Voice PE. Ton, Anzeige und Mikrofon bleiben hier.") },
+      this._el("button", { class: "t", onclick: openEsp }, this._t("ESPHome-Gerät öffnen"))));
     if (d.ha_device) c.append(this._row(this._t("In Home Assistant einrichten"), { help: this._t("Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.") },
       this._el("button", { class: "t", onclick: () => this._voiceSetup(d) }, this._t("Einrichten …"))));
-    c.append(this._eyed(this._row(this._t("Aktivwort"), { help: this._t("Den Assistenten wählt die Entität „Assistent“ des Displays") }, this._pick(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))), d, "voice_wake_word"));
+    if (!esp) c.append(this._eyed(this._row(this._t("Aktivwort"), { help: this._t("Den Assistenten wählt die Entität „Assistent“ des Displays") }, this._pick(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))), d, "voice_wake_word"));
     // ab 3.0.2b5 (HA-Panel#48): zweites Aktivwort mit eigenem Assistenten (wie Voice PE)
-    const ww2 = v.wake_word_2 || "off";
-    c.append(this._eyed(this._row(this._t("Zweites Aktivwort"), { help: this._t("Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays") },
+    const ww2 = esp ? "esp" : (v.wake_word_2 || "off");
+    if (!esp) c.append(this._eyed(this._row(this._t("Zweites Aktivwort"), { help: this._t("Beide Wörter hören gleichzeitig. Den Assistenten dafür wählt die Entität „Assistent 2“ des Displays") },
       this._pick(ww2, [["off", this._t("Aus")], ...Object.entries(d.wake_words || {}).filter(([k]) => k !== v.wake_word)], (w) => save({ wake_word_2: w }))), d, "voice_wake_word_2"));
     // ab 3.0.0b7 (HP-135): Untermenü „Erkennung“ statt „Erweitert“
     c.append(this._tiles("features-voice", [{ id: "detect", icon: "mdi:microphone-settings", color: "var(--blue-color, #2196f3)", title: this._t("Erkennung"),
@@ -4871,7 +4879,7 @@ class HaPanelPanel extends HTMLElement {
           (v.visual || "off") !== "off" ? this._eyed(this._row(this._t("Farbe"), null,
             this._pick(v.color_2 || "violet", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color_2: x }))), d, "voice_color_2") : null] } : null,
       // ab 3.1.8b1 (Int#59): eigenes Aktivwort per microWakeWord-Manifest (App ab 3.3.9b2 lädt und prüft es)
-      { id: "custom", icon: "mdi:account-voice-outline", color: "var(--teal-color, #009688)", title: this._t("Eigenes Aktivwort"), ids: ["voice.custom_url"],
+      esp ? null : { id: "custom", icon: "mdi:account-voice-outline", color: "var(--teal-color, #009688)", title: this._t("Eigenes Aktivwort"), ids: ["voice.custom_url"],
         sum: customSum, rows: [
           this._row(this._t("Manifest-URL"), { help: this._t("microWakeWord-v2-Manifest (.json, wie bei ESPHome); das .tflite-Modell liegt daneben. Dateien z. B. nach /config/www/wakewords/ legen und /local/wakewords/name.json eintragen. Danach ist das Wort bei Aktivwort 1 oder 2 wählbar."), status: customStatus },
             this._text(v.custom_url || "", { placeholder: "/local/wakewords/hey_aether.json" }, (x) => save({ custom_url: x })))] }]));

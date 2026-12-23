@@ -707,6 +707,10 @@
     "custom_wake_word": {
       "title": "{display}: impossibile caricare la parola di attivazione personalizzata",
       "description": "HA Panel su {display} non è riuscito a caricare la parola di attivazione personalizzata da `{url}`:\n\n`{error}`\n\nFinché non si carica, il display ascolta la parola integrata ({fallback}) (parola 2: spenta). Verifica che l'URL punti a un manifest microWakeWord v2 (.json) con il modello .tflite accanto, ad es. in /config/www/wakewords/ come `/local/wakewords/<nome>.json`. La riparazione scompare appena il modello si carica."
+    },
+    "esp_wake_words_restart": {
+      "title": "{display}: riavvia Home Assistant per la parola di attivazione personalizzata",
+      "description": "La voce di {display} ora passa dal suo dispositivo ESPHome. La parola di attivazione personalizzata è stata copiata in `{file}`: Home Assistant legge questa cartella solo all'avvio. Dopo il riavvio sceglila in *Parola di attivazione* sul dispositivo ESPHome del display."
     }
   },
   "exceptions": {
