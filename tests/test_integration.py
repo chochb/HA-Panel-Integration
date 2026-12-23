@@ -2581,5 +2581,9 @@ def test_popup_style_validation() -> None:
     assert layout.popup_style("") == {}
     assert layout.popup_style('{"position": "sheet", "blur": 99, "dim": 50, "color": "#ff00aa", "x": 1}') == {"position": "sheet", "blur": 40, "color": "#ff00aa"}
     assert layout.popup_style({"color": "red", "close_outside": False, "opacity": 5}) == {"close_outside": False, "opacity": 20}
+    # ab 3.2.2b3: Standard 60 s; 0 (nie) ist jetzt eine Abweichung und wird gespeichert
+    assert layout.POPUP_DEFAULTS["auto_close"] == 60
+    assert layout.popup_style({"auto_close": 60}) == {}
+    assert layout.popup_style({"auto_close": 0}) == {"auto_close": 0}
     with pytest.raises(ValueError):
         layout.popup_style("[1]")

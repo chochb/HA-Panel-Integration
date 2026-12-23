@@ -45,7 +45,7 @@ Also on the device: many settings exist only on this page at first, without an e
 
 Dashboard and home page define what the display shows. Theme and mode set the colours, as in HA.
 
-**Pop-ups** (Dashboard › Pop-ups): how HA Panel shows a card as pop-up (tap in the screensaver, card of a notification). Position centred or sheet from the bottom, width and height in % (0 = automatic), corners, background blur (Android 12+), dimming, opacity, colour from the card (card colour or entity colour, lights in their light colour), from the theme or fixed, close on tap outside and close automatically after a few seconds without touch. Per card in its YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. More-info always shows Home Assistant's content; badges follow the theme.
+**Pop-ups** (Dashboard › Pop-ups): how HA Panel shows a card as pop-up (tap in the screensaver, card of a notification). Position centred or sheet from the bottom, width and height in % (0 = automatic), corners, background blur (Android 12+), dimming, opacity, colour from the card (card colour or entity colour, lights in their light colour), from the theme or fixed, close on tap outside and close automatically after a few seconds without touch (default 60 s, 0 = never; also more-info opened from the screensaver). Per card in its YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. More-info always shows Home Assistant's content; badges follow the theme.
 
 <!-- /help:dashboard -->
 

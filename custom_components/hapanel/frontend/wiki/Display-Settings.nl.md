@@ -45,7 +45,7 @@ Ook op het apparaat: veel instellingen bestaan eerst alleen hier, zonder entitei
 
 Dashboard en startpagina bepalen wat het display toont. Thema en modus bepalen de kleuren, zoals in HA.
 
-**Pop-ups** (Dashboard › Pop-ups): hoe HA Panel een kaart als pop-up toont (tikken in de schermbeveiliging, kaart van een melding). Positie midden of blad van onderen, breedte en hoogte in % (0 = automatisch), hoeken, achtergrondvervaging (Android 12+), dimmen, dekking, kleur van de kaart (kaartkleur of kleur van de entiteit, lampen in hun lichtkleur), van het thema of vast, sluiten bij tikken ernaast en automatisch sluiten na enkele seconden zonder aanraking. Per kaart in de YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Meer info toont altijd de inhoud van Home Assistant; badges volgen het thema.
+**Pop-ups** (Dashboard › Pop-ups): hoe HA Panel een kaart als pop-up toont (tikken in de schermbeveiliging, kaart van een melding). Positie midden of blad van onderen, breedte en hoogte in % (0 = automatisch), hoeken, achtergrondvervaging (Android 12+), dimmen, dekking, kleur van de kaart (kaartkleur of kleur van de entiteit, lampen in hun lichtkleur), van het thema of vast, sluiten bij tikken ernaast en automatisch sluiten na enkele seconden zonder aanraking (standaard 60 s, 0 = nooit; ook voor Meer info geopend vanuit de schermbeveiliging). Per kaart in de YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Meer info toont altijd de inhoud van Home Assistant; badges volgen het thema.
 
 <!-- /help:dashboard -->
 

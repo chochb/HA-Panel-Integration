@@ -45,7 +45,7 @@ Auch im Gerät: Viele Einstellungen gibt es zunächst nur hier, ohne Entität. E
 
 Dashboard und Startseite legen fest, was das Display zeigt. Theme und Modus bestimmen die Farben, wie in HA.
 
-**Pop-ups** (Dashboard › Pop-ups): wie HA Panel eine Karte als Pop-up zeigt (Tippen im Schoner, Karte einer Mitteilung). Position mittig oder als Blatt von unten, Breite und Höhe in % (0 = automatisch), Ecken, Hintergrund-Unschärfe (ab Android 12), Abdunkeln, Deckkraft, Farbe von der Karte (Kartenfarbe oder Farbe der Entität, Lichter in ihrer Lichtfarbe), vom Theme oder fest, Schließen bei Tipp daneben und automatisch schließen nach einigen Sekunden ohne Berührung. Je Karte im YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Mehr-Infos zeigen immer den Inhalt von Home Assistant; Badges folgen dem Theme.
+**Pop-ups** (Dashboard › Pop-ups): wie HA Panel eine Karte als Pop-up zeigt (Tippen im Schoner, Karte einer Mitteilung). Position mittig oder als Blatt von unten, Breite und Höhe in % (0 = automatisch), Ecken, Hintergrund-Unschärfe (ab Android 12), Abdunkeln, Deckkraft, Farbe von der Karte (Kartenfarbe oder Farbe der Entität, Lichter in ihrer Lichtfarbe), vom Theme oder fest, Schließen bei Tipp daneben und automatisch schließen nach einigen Sekunden ohne Berührung (Standard 60 s, 0 = nie; gilt auch für Mehr-Infos aus dem Schoner). Je Karte im YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Mehr-Infos zeigen immer den Inhalt von Home Assistant; Badges folgen dem Theme.
 
 <!-- /help:dashboard -->
 

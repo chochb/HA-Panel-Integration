@@ -69,8 +69,9 @@ def sub_back_views(value: Any) -> dict[str, bool]:
     return out
 # ab 3.1.5rc3 (HP-151): Aussehen der Pop-ups von HA Panel je Display (App ab 3.3.6b9 PopupStyle); ersetzt den
 # Kartenstil Standard/M3. Je Karte abweichend über `hapanel_popup:` im YAML der Karte.
+# Ab 3.2.2b3 schließen Pop-ups standardmäßig nach 60 s ohne Berührung (App ab 3.4.2b4); 0 = nie (wird als Abweichung gespeichert).
 POPUP_DEFAULTS: dict[str, Any] = {"position": "center", "width": 0, "height": 0, "radius": 28, "blur": 0, "dim": 50,
-                                  "opacity": 100, "color": "card", "close_outside": True, "auto_close": 0}
+                                  "opacity": 100, "color": "card", "close_outside": True, "auto_close": 60}
 POPUP_RANGES = {"width": (0, 100), "height": (0, 100), "radius": (0, 60), "blur": (0, 40), "dim": (0, 90),
                 "opacity": (20, 100), "auto_close": (0, 3600)}
 

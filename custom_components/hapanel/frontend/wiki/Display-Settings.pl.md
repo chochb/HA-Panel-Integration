@@ -45,7 +45,7 @@ Także w urządzeniu: wiele ustawień istnieje najpierw tylko tutaj, bez encji. 
 
 Pulpit i strona startowa określają, co pokazuje wyświetlacz. Motyw i tryb ustalają kolory, jak w HA.
 
-**Wyskakujące okna** (Dashboard › Pop-upy): jak HA Panel pokazuje kartę jako okno (stuknięcie w wygaszaczu, karta powiadomienia). Pozycja na środku lub arkusz od dołu, szerokość i wysokość w % (0 = automatycznie), narożniki, rozmycie tła (Android 12+), przyciemnienie, krycie, kolor z karty (kolor karty lub encji, światła w swoim kolorze), z motywu lub stały, zamykanie po stuknięciu obok i automatyczne zamykanie po kilku sekundach bez dotyku. Dla karty w jej YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Szczegóły zawsze pokazują zawartość Home Assistant; plakietki podążają za motywem.
+**Wyskakujące okna** (Dashboard › Pop-upy): jak HA Panel pokazuje kartę jako okno (stuknięcie w wygaszaczu, karta powiadomienia). Pozycja na środku lub arkusz od dołu, szerokość i wysokość w % (0 = automatycznie), narożniki, rozmycie tła (Android 12+), przyciemnienie, krycie, kolor z karty (kolor karty lub encji, światła w swoim kolorze), z motywu lub stały, zamykanie po stuknięciu obok i automatyczne zamykanie po kilku sekundach bez dotyku (domyślnie 60 s, 0 = nigdy; także dla szczegółów otwartych z wygaszacza). Dla karty w jej YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Szczegóły zawsze pokazują zawartość Home Assistant; plakietki podążają za motywem.
 
 <!-- /help:dashboard -->
 
