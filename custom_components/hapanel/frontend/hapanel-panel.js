@@ -871,6 +871,7 @@ class HaPanelPanel extends HTMLElement {
       this._data = await this._hass.callWS({ type: "hapanel/config/list" });
       const ids = this._data.displays.map((d) => d.id);
       if (!ids.includes(this._sel)) this._sel = ids[0] || null;
+      this._devFromUrl(false);
       this._resetDraft();
     } catch (e) { this._msg = this._t("Fehler: {0}", e.message || e); }
     this._render();
@@ -927,6 +928,14 @@ class HaPanelPanel extends HTMLElement {
     return sel;
   }
 
+  // ab 3.2.2b1: /hapanel?device=<Display> (Link „Konfigurieren“ am ESPHome-Gerät) wählt dieses Display
+  _devFromUrl(render) {
+    const id = new URLSearchParams(location.search).get("device");
+    if (!id || !this._data?.displays.some((d) => d.id === id) || id === this._sel) return;
+    this._sel = id;
+    if (render) { this._resetDraft(); this._msg = ""; this._render(); }
+  }
+
   connectedCallback() {
     // Eigenschaften, die HA vor dem Laden dieses Moduls gesetzt hat, liegen am Element statt am Setter → nachreichen
     for (const k of ["panel", "route", "narrow", "hass"]) {
@@ -941,6 +950,7 @@ class HaPanelPanel extends HTMLElement {
       this._area = h; this._subp = sub; this._view = "page"; this._modal = null; this._render();
     });
     window.addEventListener("hashchange", this._onHash);
+    this._devFromUrl(true);
     if (this._timer) return;
     this._timer = setInterval(() => {
       const a = this.shadowRoot.activeElement;

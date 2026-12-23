@@ -49,12 +49,10 @@ def esphome_device(hass: HomeAssistant, dev: dict[str, Any] | None) -> dr.Device
     if not mac:
         return None
     conn = (dr.CONNECTION_NETWORK_MAC, mac)
-    for device in dr.async_get(hass).devices.values():
-        if conn not in device.connections or device.disabled:
-            continue
-        for entry_id in device.config_entries:
-            entry = hass.config_entries.async_get_entry(entry_id)
-            if entry is not None and entry.domain == ESPHOME:
+    reg = dr.async_get(hass)
+    for entry in hass.config_entries.async_entries(ESPHOME):
+        for device in dr.async_entries_for_config_entry(reg, entry.entry_id):
+            if conn in device.connections and not device.disabled:
                 return device
     return None
 
@@ -95,35 +93,54 @@ def esp_info(hass: HomeAssistant, dev: dict[str, Any] | None) -> dict[str, Any]:
 
 
 @callback
-def async_check(hass: HomeAssistant, hub: Any, dev_id: str) -> bool:
-    """Nach jeder Meldung des Displays: in den ESPHome-Modus wechseln bzw. Umzug fortsetzen. True = Modus geändert."""
+def async_check(hass: HomeAssistant, hub: Any, dev_id: str, report: dict[str, Any] | None = None) -> bool:
+    """Nach jeder Meldung des Displays bzw. Registeränderung: ESPHome-Modus an/aus, Umzug fortsetzen.
+
+    report: Stand „esphome_voice“ der App {connected, active: [ESPHome-Kennungen], words: {Kennung: Name}}.
+    True = Modus geändert (Aufrufer gleicht Entitäten ab und schickt voice_config neu)."""
     dev = hub.devices.get(dev_id)
     if dev is None:
         return False
     st: dict[str, Any] = dev.setdefault("esp_voice", {})
+    if isinstance(report, dict):
+        st["app"] = {"active": [str(x) for x in (report.get("active") or [])][:2],
+                     "words": {str(k): str(v) for k, v in (report.get("words") or {}).items()}}
+    _config_url(hass, dev_id, esphome_device(hass, dev))
     mode = esp_mode(hass, dev)
     changed = bool(st.get("mode")) != mode
+    reg = er.async_get(hass)
     if not mode:
         if changed:
+            # zurück auf HA-Panel-Entitäten: alte IDs von den (deaktivierten) ESPHome-Entitäten lösen
             st["mode"] = False
+            st.pop("renamed", None)
+            st.pop("selected", None)
+            _release(hass, reg, dev, st.get("old") or {})
+            hub._save()
+        if st.get("old") and not st.get("restored") and _restore(reg, dev_id, st["old"]):
+            st["restored"] = True
             hub._save()
         return changed
     device = esphome_device(hass, dev)
     assert device is not None
-    reg = er.async_get(hass)
     if not st.get("mode"):
         # alte Entitäts-IDs und Assistenten merken, bevor die eigenen Entitäten verschwinden
         st["mode"] = True
-        st["old"] = _own_ids(reg, dev_id)
-        st["pipelines"] = {k: _state(hass, eid) for k, eid in st["old"].items() if k.startswith("pipeline")}
+        st.pop("restored", None)
+        own = _own_ids(reg, dev_id)
+        if own:
+            st["old"] = own
+        st["pipelines"] = {k: _state(hass, eid) for k, eid in own.items() if k.startswith("pipeline")}
         hub._save()
     ents = _esp_entities(hass, device)
     if not st.get("renamed") and "satellite" in ents and _rename(reg, st.get("old") or {}, ents):
         st["renamed"] = True
         hub._save()
-    if not st.get("selected") and "wake_word" in ents and not st.get("selecting"):
-        st["selecting"] = True
-        hass.async_create_task(_select(hass, hub, dev_id, ents))
+    if "wake_word" in ents and not st.get("selecting"):
+        wanted = _wanted(hass, hub, dev_id, ents)
+        if wanted:
+            st["selecting"] = True
+            hass.async_create_task(_select(hass, hub, dev_id, ents, wanted))
     if not st.get("area"):
         _area(hass, dev_id, device)
         st["area"] = True
@@ -131,6 +148,55 @@ def async_check(hass: HomeAssistant, hub: Any, dev_id: str) -> bool:
         st["copied"] = True
         hass.async_create_task(_copy_custom(hass, hub, dev_id))
     return changed
+
+
+def config_url(dev_id: str) -> str:
+    return f"homeassistant://hapanel?device={dev_id}"
+
+
+@callback
+def _config_url(hass: HomeAssistant, dev_id: str, device: dr.DeviceEntry | None) -> None:
+    """Link „Konfigurieren“ am ESPHome-Gerät öffnet die Seitenleiste HA Panel mit diesem Display.
+
+    ESPHome setzt configuration_url bei jedem Verbinden neu (ohne Dashboard: leer) – dann wieder eintragen, außer
+    ESPHome hat eine eigene Adresse (Webserver/Dashboard)."""
+    if device is None or device.configuration_url == config_url(dev_id) or device.configuration_url:
+        return
+    dr.async_get(hass).async_update_device(device.id, configuration_url=config_url(dev_id))
+
+
+def _release(hass: HomeAssistant, reg: er.EntityRegistry, dev: dict[str, Any], old: dict[str, str]) -> None:
+    """ESPHome-Entitäten mit den alten IDs auf „…_esphome“ umbenennen, damit die eigenen sie zurückbekommen."""
+    for eid in old.values():
+        e = reg.async_get(eid)
+        if e is None or e.platform != ESPHOME:
+            continue
+        domain, obj = eid.split(".", 1)
+        new = f"{domain}.{obj}_esphome"
+        n = 2
+        while reg.async_get(new) is not None:
+            new = f"{domain}.{obj}_esphome_{n}"
+            n += 1
+        try:
+            reg.async_update_entity(eid, new_entity_id=new)
+        except ValueError as err:
+            _LOGGER.warning("ESPHome-Sprache: %s nicht freigegeben: %s", eid, err)
+
+
+def _restore(reg: er.EntityRegistry, dev_id: str, old: dict[str, str]) -> bool:
+    """Eigene (neu angelegte) Entitäten zurück auf die alten IDs. False = noch nicht angelegt."""
+    current = _own_ids(reg, dev_id)
+    if not current:
+        return False
+    for key, eid in old.items():
+        cur = current.get(key)
+        if cur is None or cur == eid or reg.async_get(eid) is not None:
+            continue
+        try:
+            reg.async_update_entity(cur, new_entity_id=eid)
+        except ValueError as err:
+            _LOGGER.warning("ESPHome-Sprache: %s nicht zurückbenannt: %s", cur, err)
+    return True
 
 
 def _own_ids(reg: er.EntityRegistry, dev_id: str) -> dict[str, str]:
@@ -166,39 +232,69 @@ def _rename(reg: er.EntityRegistry, old: dict[str, str], ents: dict[str, er.Regi
     return done
 
 
-async def _select(hass: HomeAssistant, hub: Any, dev_id: str, ents: dict[str, er.RegistryEntry]) -> None:
-    """Assistenten und Aktivwörter wie bisher an den ESPHome-Auswahlen setzen."""
+def _wanted(hass: HomeAssistant, hub: Any, dev_id: str, ents: dict[str, er.RegistryEntry]) -> dict[str, str]:
+    """Auswahlen am ESPHome-Gerät, die nicht zum Stand passen (leer = alles stimmt).
+
+    Aktivwörter: was die App wirklich hört (nach HA-Neustart stehen die Auswahlen sonst auf „kein Aktivwort“, und eine
+    einzelne Wahl würde das zweite Wort löschen); vor der ersten Meldung die bisherige Einstellung. Assistenten: einmalig
+    aus den alten Auswahlen übernehmen."""
     from . import assist_satellite
 
     dev = hub.devices.get(dev_id) or {}
     st = dev.get("esp_voice") or {}
-    cfg = assist_satellite.config(dev)
-    names = assist_satellite.wake_words(dev)
-    custom = (dev.get("voice_custom") or {}).get("name") if isinstance(dev.get("voice_custom"), dict) else None
-    wanted = {"pipeline": (st.get("pipelines") or {}).get("pipeline"), "pipeline_2": (st.get("pipelines") or {}).get("pipeline_2"),
-              "wake_word": names.get(cfg["wake_word"]) if cfg["wake_word"] != assist_satellite.CUSTOM else custom,
-              "wake_word_2": None if cfg["wake_word_2"] == "off" else (
-                  names.get(cfg["wake_word_2"]) if cfg["wake_word_2"] != assist_satellite.CUSTOM else custom)}
-    complete = True
-    for key in ("pipeline", "pipeline_2", "wake_word", "wake_word_2"):
-        ent, option = ents.get(key), wanted.get(key)
+    app = st.get("app") or {}
+    words: dict[str, str] = app.get("words") or {}
+    want: dict[str, str | None] = {}
+    def _empty(key: str) -> bool:
+        ent = ents.get(key)
+        state = hass.states.get(ent.entity_id) if ent else None
+        return state is None or state.state not in (state.attributes.get("options") or [])[1:]
+
+    # nur wenn beide Auswahlen leer sind (nach HA-Neustart/Aktivieren) – bewusste Wahl „kein Aktivwort“ bleibt
+    if app.get("active") and _empty("wake_word") and _empty("wake_word_2"):
+        active = list(app["active"])
+        want["wake_word"] = words.get(active[0])
+        want["wake_word_2"] = words.get(active[1]) if len(active) > 1 else None
+    elif not st.get("selected"):
+        cfg = assist_satellite.config(dev)
+        names = assist_satellite.wake_words(dev)
+        custom = (dev.get("voice_custom") or {}).get("name") if isinstance(dev.get("voice_custom"), dict) else None
+        want["wake_word"] = names.get(cfg["wake_word"]) if cfg["wake_word"] != assist_satellite.CUSTOM else custom
+        want["wake_word_2"] = None if cfg["wake_word_2"] == "off" else (
+            names.get(cfg["wake_word_2"]) if cfg["wake_word_2"] != assist_satellite.CUSTOM else custom)
+    if not st.get("selected"):
+        want["pipeline"] = (st.get("pipelines") or {}).get("pipeline")
+        want["pipeline_2"] = (st.get("pipelines") or {}).get("pipeline_2")
+    out: dict[str, str] = {}
+    for key, option in want.items():
+        ent = ents.get(key)
         if ent is None or not option:
             continue
         state = hass.states.get(ent.entity_id)
-        if state is None or option not in (state.attributes.get("options") or []):
-            complete = False  # z. B. eigenes Wort erst nach dem HA-Neustart im Angebot: beim nächsten Verbinden
+        if state is None or option not in (state.attributes.get("options") or []) or state.state == option:
             continue
-        if state.state == option:
-            continue
-        try:
-            await hass.services.async_call("select", "select_option", {"entity_id": ent.entity_id, "option": option},
-                                           blocking=True)
-        except Exception as err:  # noqa: BLE001 – Auswahl ist Komfort, Umzug geht weiter
-            _LOGGER.debug("ESPHome-Sprache: %s nicht gesetzt: %s", ent.entity_id, err)
-    st.pop("selecting", None)
-    if complete:
+        out[key] = option
+    return out
+
+
+async def _select(hass: HomeAssistant, hub: Any, dev_id: str, ents: dict[str, er.RegistryEntry],
+                  wanted: dict[str, str]) -> None:
+    """Auswahlen nacheinander setzen (Wort 1 vor Wort 2: HA schickt danach beide Wörter ans Display)."""
+    st = (hub.devices.get(dev_id) or {}).get("esp_voice") or {}
+    try:
+        for key in ("pipeline", "pipeline_2", "wake_word", "wake_word_2"):
+            if key not in wanted:
+                continue
+            ent = ents[key]
+            try:
+                await hass.services.async_call("select", "select_option", {"entity_id": ent.entity_id, "option": wanted[key]},
+                                               blocking=True)
+            except Exception as err:  # noqa: BLE001 – Auswahl ist Komfort, Umzug geht weiter
+                _LOGGER.debug("ESPHome-Sprache: %s nicht gesetzt: %s", ent.entity_id, err)
+    finally:
+        st.pop("selecting", None)
         st["selected"] = True
-    hub._save()
+        hub._save()
 
 
 def _area(hass: HomeAssistant, dev_id: str, device: dr.DeviceEntry) -> None:
@@ -254,3 +350,40 @@ async def _copy_custom(hass: HomeAssistant, hub: Any, dev_id: str) -> None:
                           learn_more_url="https://github.com/chochb/HA-Panel-Integration/wiki/Features",
                           translation_placeholders={"display": display_name(hass, dev_id, dev),
                                                     "file": f"{WAKE_WORDS_DIR}/{stem}.json"})
+
+
+@callback
+def async_setup(hass: HomeAssistant, hub: Any, on_mode: Any) -> Any:
+    """Registeränderungen beobachten: ESPHome-Eintrag deaktiviert/aktiviert, eigene Entitäten neu angelegt.
+
+    on_mode(dev_id) gleicht Entitäten ab und schickt voice_config (nur bei Moduswechsel). Liefert die Abmeldung."""
+
+    @callback
+    def _changed(event: Any) -> None:
+        data = event.data
+        entity_id = data.get("entity_id") or ""
+        if not entity_id.startswith(("assist_satellite.", "select.")):
+            return
+        for dev_id in list(hub.devices):
+            if (hub.devices[dev_id].get("esp_voice") or {}) or esp_mode(hass, hub.devices[dev_id]):
+                if async_check(hass, hub, dev_id):
+                    on_mode(dev_id)
+
+    @callback
+    def _device_changed(event: Any) -> None:
+        if event.data.get("action") not in ("create", "update"):
+            return
+        for dev_id, dev in list(hub.devices.items()):
+            device = esphome_device(hass, dev)
+            if device is not None and device.id == event.data.get("device_id"):
+                _config_url(hass, dev_id, device)
+
+    unsub = [hass.bus.async_listen(er.EVENT_ENTITY_REGISTRY_UPDATED, _changed),
+             hass.bus.async_listen(dr.EVENT_DEVICE_REGISTRY_UPDATED, _device_changed)]
+
+    @callback
+    def _unsub() -> None:
+        for u in unsub:
+            u()
+
+    return _unsub

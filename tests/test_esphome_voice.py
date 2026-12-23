@@ -95,3 +95,36 @@ async def test_no_esphome_device_no_mode(hass):
     assert esphome_voice.async_check(hass, hub, "d1") is False
     assert assist_satellite.voice_feature(hub, "d1") is None
     assert esphome_voice.esp_info(hass, dev) == {"mode": False}
+
+
+async def test_back_without_esphome_restores_ids_and_link(hass):
+    esp_entry = MockConfigEntry(domain="esphome", data={})
+    esp_entry.add_to_hass(hass)
+    own_entry = MockConfigEntry(domain="hapanel", data={})
+    own_entry.add_to_hass(hass)
+    devreg, entreg = dr.async_get(hass), er.async_get(hass)
+    own_dev = devreg.async_get_or_create(config_entry_id=own_entry.entry_id, identifiers={("hapanel", "d1")})
+    esp_dev = devreg.async_get_or_create(config_entry_id=esp_entry.entry_id, connections={(dr.CONNECTION_NETWORK_MAC, MAC)})
+    old = entreg.async_get_or_create("assist_satellite", "hapanel", "d1_voice", device_id=own_dev.id,
+                                     config_entry=own_entry, suggested_object_id="xl_sprachassistent")
+    sat = entreg.async_get_or_create("assist_satellite", "esphome", f"{MAC}-assist_satellite", device_id=esp_dev.id,
+                                     config_entry=esp_entry, suggested_object_id="hapanel_assist_satellite")
+    dev = {"network": {"mac": MAC}, "voice": {"enabled": True}}
+    hub = _Hub(hass, dev)
+    assert esphome_voice.async_check(hass, hub, "d1")
+    # Link „Konfigurieren“ am ESPHome-Gerät
+    assert devreg.async_get(esp_dev.id).configuration_url == "homeassistant://hapanel?device=d1"
+    entreg.async_remove(old.entity_id)
+    esphome_voice.async_check(hass, hub, "d1")
+    assert entreg.async_get(old.entity_id).platform == "esphome"
+    # ESPHome-Satellit deaktiviert → zurück: alte ID frei, eigene Entität bekommt sie wieder
+    entreg.async_update_entity(old.entity_id, disabled_by=er.RegistryEntryDisabler.USER)
+    assert esphome_voice.async_check(hass, hub, "d1") is True
+    assert entreg.async_get(old.entity_id) is None
+    assert entreg.async_get_entity_id("assist_satellite", "esphome", f"{MAC}-assist_satellite").endswith("_esphome")
+    again = entreg.async_get_or_create("assist_satellite", "hapanel", "d1_voice", device_id=own_dev.id,
+                                       config_entry=own_entry, suggested_object_id="kuche_xl_sprachassistent")
+    esphome_voice.async_check(hass, hub, "d1")
+    assert entreg.async_get_entity_id("assist_satellite", "hapanel", "d1_voice") == old.entity_id
+    assert again.unique_id == "d1_voice" and sat.unique_id.endswith("assist_satellite")
+    await hass.async_block_till_done()

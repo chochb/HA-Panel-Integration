@@ -32,7 +32,7 @@ _LOGGER = logging.getLogger(__name__)
 ANDROID_SLEEP_DELAY = 5.0
 APP_PACKAGE = "io.github.chochb.hapanel"
 
-def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = None) -> str:
+def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = None, area: bool = True) -> str:
     """Name des Displays, wie er in HA steht (Geräteregister, auch nach Umbenennen); sonst der von der App gemeldete."""
     reg = dr.async_get(hass)
     for entry in hass.config_entries.async_entries(DOMAIN):
@@ -40,9 +40,9 @@ def display_name(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None = 
             if (DOMAIN, dev_id) in device.identifiers and (device.name_by_user or device.name):
                 name = device.name_by_user or device_label(device.name) or dev_id
                 # ab 0.58.0b3: Bereich voran („Wohnzimmer Shelly Wall Display XL“), wenn er nicht schon im Namen steht
-                area = ar.async_get(hass).async_get_area(device.area_id) if device.area_id else None
-                if area and area.name.lower() not in name.lower():
-                    return f"{area.name} {name}"
+                room = ar.async_get(hass).async_get_area(device.area_id) if area and device.area_id else None
+                if room and room.name.lower() not in name.lower():
+                    return f"{room.name} {name}"
                 return name
     return device_label(((dev or {}).get("name") or dev_id).split(" · ")[0])
 
@@ -240,7 +240,10 @@ class DeviceHub:
         """Auftrag für die App (ab 2.13): ein/aus, Name (Gerätename → ESPHome-Name), MAC des Displays."""
         dev = self.devices.get(dev_id) or {}
         name = display_name(self.hass, dev_id, dev)
-        return {"enabled": bool(dev.get("bt_proxy", False)), "name": name, "friendly_name": name,
+        # ab 3.2.2b1: Anzeigename ohne Bereich – HA setzt den Bereich des ESPHome-Geräts selbst davor
+        # (sonst „timer_list.kuche_kuche_…“); name bleibt (mDNS-Name, Gerät wird über die MAC erkannt)
+        return {"enabled": bool(dev.get("bt_proxy", False)), "name": name,
+                "friendly_name": display_name(self.hass, dev_id, dev, area=False),
                 "mac": ((dev.get("network") or {}).get("mac") or "").upper()}
 
     async def async_set_bt_proxy(self, dev_id: str, on: bool) -> None:
@@ -857,6 +860,15 @@ class DeviceHub:
 
     # --- Sprachassistent (ab 0.46.0, HP-085, assist_satellite.py) ---
 
+    @callback
+    def esp_mode_changed(self, dev_id: str) -> None:
+        """ab 3.2.2b1: Sprache wechselt zwischen ESPHome und HA Panel – Entitäten abgleichen, voice_config neu."""
+        from . import esphome_voice
+
+        async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
+        esphome_voice.async_check(self.hass, self, dev_id)  # eigene Entitäten weg bzw. da: IDs umbenennen
+        self.push_voice(dev_id)
+
     def push_voice(self, dev_id: str) -> None:
         """Aktivwort-Einstellungen ans Display (App ab 1.94; ältere Apps ignorieren den Auftrag)."""
         from . import assist_satellite
@@ -1296,10 +1308,8 @@ class DeviceHub:
             # ab 3.2.2b1: Sprache über das ESPHome-Gerät – Umzug der Sprachentitäten
             from . import esphome_voice
 
-            if esphome_voice.async_check(self.hass, self, dev_id):
-                async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
-                esphome_voice.async_check(self.hass, self, dev_id)  # eigene Entitäten weg: ESPHome-Entitäten umbenennen
-                self.push_voice(dev_id)
+            if esphome_voice.async_check(self.hass, self, dev_id, btp.get("esphome_voice")):
+                self.esp_mode_changed(dev_id)
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if isinstance(hw, dict):
             self.hw[dev_id] = {**(self.hw.get(dev_id) or {}), **hw}

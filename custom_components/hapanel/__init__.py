@@ -284,6 +284,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, _providers))
 
+    # ab 3.2.2b1: Sprache über das ESPHome-Gerät – Moduswechsel auch ohne Meldung des Displays (Eintrag deaktiviert)
+    from . import esphome_voice
+
+    entry.async_on_unload(esphome_voice.async_setup(hass, hub, hub.esp_mode_changed))
+
     # Neue Displays (onboard.py): Wall Displays der Integration „shelly“ ohne HA Panel als Reparatur „HA Panel einrichten“
     from . import onboard
 
