@@ -4834,7 +4834,7 @@ class HaPanelPanel extends HTMLElement {
     this._headToggle(card, !!v.enabled, (on) => save({ enabled: on }).then(() => { if (on && !v.enabled) setTimeout(() => this._voiceSetup(d), 1500); }), this._eyeFor(d, "voice_assistant"), "voice_assistant");
     this._sec(card, ["voice.enabled", "voice.wake_word", "voice.wake_word_2"], this._t("Sprachassistent"));
     if (!v.enabled) return card;
-    // ab 3.2.2b1 (App 3.4.2b2): Sprache über das ESPHome-Gerät – Aktivwörter, Assistenten und eigene Wörter wählt man dort
+    // ab 3.2.2b1 (App 3.4.2b3): Sprache über das ESPHome-Gerät – Aktivwörter, Assistenten und eigene Wörter wählt man dort
     const esp = d.voice_esp?.mode ? d.voice_esp : null;
     const openEsp = () => { history.pushState(null, "", `/config/devices/device/${esp.device_id}`); window.dispatchEvent(new CustomEvent("location-changed")); };
     if (esp) c.append(this._row(this._t("Über ESPHome"), { help: this._t("Aktivwörter, Assistenten und eigene Aktivwörter (Ordner /config/custom_wake_words) wählst du am ESPHome-Gerät des Displays, wie bei Voice PE. Ton, Anzeige und Mikrofon bleiben hier.") },

@@ -172,7 +172,7 @@ def audio_settings(dev: dict[str, Any]) -> AudioSettings:
 def payload(dev: dict[str, Any], esp: bool = False) -> dict[str, Any]:
     cfg = config(dev)
     if esp:
-        # ab 3.2.2b1: Wörter wählt HA am ESPHome-Gerät (App ab 3.4.2b2 behält ihre, solange keine kommen)
+        # ab 3.2.2b1: Wörter wählt HA am ESPHome-Gerät (App ab 3.4.2b3 behält ihre, solange keine kommen)
         for key in ("wake_word", "wake_word_2", "custom_url"):
             cfg.pop(key, None)
         cfg["esphome"] = True

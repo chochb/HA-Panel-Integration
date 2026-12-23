@@ -1,4 +1,4 @@
-"""Sprache über das ESPHome-Gerät des Displays (ab 3.2.2b1, App ab 3.4.2b2)."""
+"""Sprache über das ESPHome-Gerät des Displays (ab 3.2.2b1, App ab 3.4.2b3)."""
 
 import json
 
@@ -12,6 +12,13 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry  # noqa
 from custom_components.hapanel import assist_satellite, esphome_voice  # noqa: E402
 
 MAC = "00:a9:0b:9c:f9:43"
+
+
+@pytest.fixture(autouse=True)
+def _no_retries():
+    yield
+    esphome_voice.cancel_retries()
+    esphome_voice._SYNCED.clear()
 
 
 class _Hub:
@@ -79,6 +86,18 @@ async def test_switch_to_esphome_mode_renames_entities(hass):
     # Plattform entfernt die eigenen Entitäten (SIGNAL_PROVIDERS), danach Umbenennen
     entreg.async_remove(old_sat.entity_id)
     entreg.async_remove(old_pipe.entity_id)
+    # Registry-Eintrag weg, Zustand noch da (wie im Registry-Ereignis „remove“) → nicht umbenennen, später erneut
+    hass.states.async_set(old_sat.entity_id, "idle")
+    assert esphome_voice.async_check(hass, hub, "d1") is False
+    assert not st.get("renamed") and "d1" in esphome_voice._TIMERS
+    hass.states.async_remove(old_sat.entity_id)
+    esphome_voice.cancel_retries()
+    # ESPHome-Entitäten noch ohne ersten Zustand (werden noch hinzugefügt) → warten
+    assert esphome_voice.async_check(hass, hub, "d1") is False
+    assert not st.get("renamed")
+    hass.states.async_set(sat.entity_id, "idle")
+    hass.states.async_set(pipe.entity_id, "preferred")
+    esphome_voice.cancel_retries()
     assert esphome_voice.async_check(hass, hub, "d1") is False
     assert st["renamed"]
     assert entreg.async_get(sat.entity_id) is None or sat.entity_id == old_sat.entity_id
@@ -115,16 +134,51 @@ async def test_back_without_esphome_restores_ids_and_link(hass):
     # Link „Konfigurieren“ am ESPHome-Gerät
     assert devreg.async_get(esp_dev.id).configuration_url == "homeassistant://hapanel?device=d1"
     entreg.async_remove(old.entity_id)
+    hass.states.async_set(sat.entity_id, "idle")
     esphome_voice.async_check(hass, hub, "d1")
     assert entreg.async_get(old.entity_id).platform == "esphome"
     # ESPHome-Satellit deaktiviert → zurück: alte ID frei, eigene Entität bekommt sie wieder
     entreg.async_update_entity(old.entity_id, disabled_by=er.RegistryEntryDisabler.USER)
+    # HA entlädt den ESPHome-Satelliten noch (Zustand da) → noch nicht umbenennen, sonst bleibt ein Geist
+    hass.states.async_set(old.entity_id, "idle")
     assert esphome_voice.async_check(hass, hub, "d1") is True
+    assert entreg.async_get(old.entity_id).platform == "esphome" and not dev["esp_voice"].get("released")
+    hass.states.async_remove(old.entity_id)
+    esphome_voice.cancel_retries()
+    assert esphome_voice.async_check(hass, hub, "d1") is False
     assert entreg.async_get(old.entity_id) is None
     assert entreg.async_get_entity_id("assist_satellite", "esphome", f"{MAC}-assist_satellite").endswith("_esphome")
     again = entreg.async_get_or_create("assist_satellite", "hapanel", "d1_voice", device_id=own_dev.id,
                                        config_entry=own_entry, suggested_object_id="kuche_xl_sprachassistent")
+    # Zustand der alten ID (ESPHome) noch da bzw. eigene Entität noch ohne Zustand → später erneut
+    hass.states.async_set(old.entity_id, "idle")
+    esphome_voice.async_check(hass, hub, "d1")
+    assert entreg.async_get_entity_id("assist_satellite", "hapanel", "d1_voice") == again.entity_id
+    assert "d1" in esphome_voice._TIMERS
+    hass.states.async_remove(old.entity_id)
+    hass.states.async_set(again.entity_id, "idle")
+    esphome_voice.cancel_retries()
     esphome_voice.async_check(hass, hub, "d1")
     assert entreg.async_get_entity_id("assist_satellite", "hapanel", "d1_voice") == old.entity_id
+    assert dev["esp_voice"]["restored"]
+    # wieder an: alte IDs bleiben die ursprünglichen
+    entreg.async_update_entity(entreg.async_get_entity_id("assist_satellite", "esphome", f"{MAC}-assist_satellite"),
+                               disabled_by=None)
+    esphome_voice.async_check(hass, hub, "d1")
+    assert dev["esp_voice"]["old"]["satellite"] == old.entity_id
     assert again.unique_id == "d1_voice" and sat.unique_id.endswith("assist_satellite")
     await hass.async_block_till_done()
+
+
+def test_only_one_owner_per_mac():
+    class H:
+        devices = {"old": {"network": {"mac": MAC}, "last_seen": "2026-12-01T00:00:00"},
+                   "new": {"network": {"mac": MAC.upper()}, "last_seen": "2026-12-23T00:00:00"},
+                   "other": {"network": {"mac": "aa:bb:cc:dd:ee:ff"}}}
+        online: dict = {}
+
+    hub = H()
+    assert esphome_voice.is_owner(hub, "new") and not esphome_voice.is_owner(hub, "old")
+    assert esphome_voice.is_owner(hub, "other")
+    hub.online = {"old": print}  # verbunden schlägt zuletzt gesehen
+    assert esphome_voice.is_owner(hub, "old") and not esphome_voice.is_owner(hub, "new")

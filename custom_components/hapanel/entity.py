@@ -60,6 +60,8 @@ class DisplayEntity(Entity):
             "manufacturer": "HA Panel",
             "model": model_name(dev.get("model")),
             "sw_version": dev.get("app_version"),
+            # ab 3.2.2b1: „Konfigurieren“ in der Geräteinfo öffnet die Seitenleiste HA Panel mit diesem Display
+            "configuration_url": f"homeassistant://hapanel?device={dev_id}",
         }
         # Name nur beim ersten Anlegen setzen (ab 0.38.0): vorhandene Gerätenamen (früher vom ShellyElevate-Gerät
         # abgeleitet, „<Name> HA Panel“) bleiben so erhalten.

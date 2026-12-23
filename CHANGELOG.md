@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.2b1
+
+Needs app 3.4.2b3 for the new voice path; older apps keep working as before.
+
+### New features
+
+- **Voice assistant via ESPHome**: with the voice assistant on, the display (app 3.4.2b3) is also an ESPHome voice satellite – the same ESPHome device the Bluetooth proxy already uses, linked to the HA Panel device by its MAC. Once Home Assistant has added it under *ESPHome*, voice runs the standard ESPHome way, like on Voice PE: satellite, *Wake word* 1/2, *Assistant* 1/2, *Finished speaking detection* and timer list sit on the ESPHome device, and custom wake words come from `/config/custom_wake_words/`. HA Panel switches over by itself: its own satellite and assistant entities are removed and their entity IDs move to the ESPHome entities (automations keep working), assistants and wake words are taken over, the area goes to the ESPHome device if it has none, and a custom wake word from `/config/www` is copied to `/config/custom_wake_words/` (a repair asks for one restart). Sound, display hint and microphone stay in the *Voice assistant* card, which links to the ESPHome device. To go back, disable the ESPHome entry: HA Panel takes its entities back under the old entity IDs (do this before installing an older integration).
+- **Bluetooth proxy switch on the ESPHome device**: the ESPHome device has a *Bluetooth proxy* switch and Home Assistant's *Set up* card; switching it there is taken over as the display's setting. Its ESPHome name stays as it was when first switched on, so a later area change does not break the ESPHome entry. *Configure* in its device info – and now also in the HA Panel device's – opens the HA Panel sidebar with this display.
+
 ## 3.2.1
 
 Stable release of 3.2.1b1. Works with app 3.3.4 and later (any app version for the new microphone settings); app 3.4.1 recommended.

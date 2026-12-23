@@ -239,9 +239,13 @@ class DeviceHub:
     def bt_proxy_config(self, dev_id: str) -> dict[str, Any]:
         """Auftrag für die App (ab 2.13): ein/aus, Name (Gerätename → ESPHome-Name), MAC des Displays."""
         dev = self.devices.get(dev_id) or {}
-        name = display_name(self.hass, dev_id, dev)
-        # ab 3.2.2b1: Anzeigename ohne Bereich – HA setzt den Bereich des ESPHome-Geräts selbst davor
-        # (sonst „timer_list.kuche_kuche_…“); name bleibt (mDNS-Name, Gerät wird über die MAC erkannt)
+        # ab 3.2.2b1: ESPHome-Name (mDNS) bleibt fest, wie beim ersten Einschalten – ändert sich der Bereich,
+        # passt er sonst nicht mehr zum ESPHome-Eintrag (device_name). Anzeigename ohne Bereich: HA setzt den
+        # Bereich des ESPHome-Geräts selbst davor (sonst „timer_list.kuche_kuche_…“)
+        name = dev.get("esp_name") or display_name(self.hass, dev_id, dev)
+        if dev and not dev.get("esp_name"):
+            dev["esp_name"] = name
+            self._save()
         return {"enabled": bool(dev.get("bt_proxy", False)), "name": name,
                 "friendly_name": display_name(self.hass, dev_id, dev, area=False),
                 "mac": ((dev.get("network") or {}).get("mac") or "").upper()}
@@ -946,6 +950,12 @@ class DeviceHub:
             async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         self.push_voice(dev_id)
+        if "custom_url" in changes:
+            # ab 3.2.2b1: im ESPHome-Modus neues eigenes Wort gleich nach /config/custom_wake_words
+            from . import esphome_voice
+
+            if esphome_voice.esp_mode(self.hass, dev):
+                self.hass.async_create_task(esphome_voice._copy_custom(self.hass, self, dev_id))
         if cfg["enabled"] and not old_enabled:
             self.hass.async_create_task(self._grant_mic(dev_id))
         return cfg
@@ -1299,7 +1309,7 @@ class DeviceHub:
             self.health[dev_id] = health
             health_mod.async_apply(self.hass, dev_id, display_name(self.hass, dev_id, dev), health)
         if isinstance(btp, dict):
-            # ab 3.2.2b1 (App 3.4.2b2): Schalter „Bluetooth proxy“ am ESPHome-Gerät umgelegt → als Einstellung übernehmen
+            # ab 3.2.2b1 (App 3.4.2b3): Schalter „Bluetooth proxy“ am ESPHome-Gerät umgelegt → als Einstellung übernehmen
             want = btp.pop("want", None)
             if isinstance(want, bool) and bool(dev.get("bt_proxy", False)) != want:
                 dev["bt_proxy"] = want
