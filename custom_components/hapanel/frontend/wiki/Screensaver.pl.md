@@ -110,7 +110,7 @@ Karta *Wygaszacz ekranu* › **Wydarzenia i zadania** pokazuje wydarzenia z kale
 
 **Dla wpisu** wiersz w opisie zastępuje czasy: `[show -1d +2h]` (1 dzień przed, 2 godziny po), `[show always]`. Jednostki: `d`, `h`, `m` (także `HH:MM`). Zadanie tylko z datą obowiązuje cały dzień.
 
-*Wygląd*: *Najwyżej* 1–10 wpisów (najpierw zaległe, potem według czasu), *Dni naprzód* = jak daleko wczytywane są wydarzenia. Bez widocznych wpisów blok znika. Wygaszacz rysuje ponownie tylko, gdy wpis się pojawia lub znika (i o północy), nie co minutę. Te same zasady dotyczą karty [Wydarzenia i zadania](Agenda-Card.md). Wymaga aplikacji 3.4.2b6 lub nowszej.
+*Wygląd*: *Najwyżej* 1–10 wpisów (najpierw zaległe, potem według czasu), *Dni naprzód* = jak daleko wczytywane są wydarzenia. Bez widocznych wpisów blok znika. Wygaszacz rysuje ponownie tylko, gdy wpis się pojawia lub znika (i o północy), nie co minutę. Wymaga aplikacji 3.4.2b6 lub nowszej.
 
 </details>
 

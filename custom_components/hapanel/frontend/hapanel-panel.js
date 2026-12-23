@@ -4207,7 +4207,7 @@ class HaPanelPanel extends HTMLElement {
         ...nameRows]));
       out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", place("entities")));
     } else if (kind === "agenda") {
-      // ab 3.2.2b5: Termine & To-dos im Schoner (App ab 3.4.2b6), Regeln wie die Karte „Termine & To-dos“
+      // ab 3.2.2b5: Termine & To-dos im Schoner (App ab 3.4.2b6)
       out.push(this._group(this._t("Kalender"), null));
       out.push(...this._entList([...(v.agenda_calendars || [])], 8, ["calendar"], (x) => save({ agenda_calendars: x })));
       out.push(this._group(this._t("To-do-Listen"), null));

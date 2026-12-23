@@ -110,7 +110,7 @@ Kaart *Schermbeveiliging* › **Afspraken en taken** toont afspraken uit agenda'
 
 **Per item** overschrijft een regel in de beschrijving de tijden: `[show -1d +2h]` (1 dag vooraf, 2 uur achteraf), `[show always]`. Eenheden: `d`, `h`, `m` (ook `HH:MM`). Een taak met alleen een datum geldt de hele dag.
 
-*Weergave*: *Maximaal* 1–10 items (achterstallige eerst, dan op tijd), *Dagen vooruit* = hoe ver afspraken worden geladen. Zonder zichtbaar item verdwijnt het blok. De schermbeveiliging tekent alleen opnieuw als een item verschijnt of verdwijnt (en om middernacht), niet elke minuut. Dezelfde regels gelden voor de dashboardkaart [Afspraken en taken](Agenda-Card.md). Vereist app 3.4.2b6 of nieuwer.
+*Weergave*: *Maximaal* 1–10 items (achterstallige eerst, dan op tijd), *Dagen vooruit* = hoe ver afspraken worden geladen. Zonder zichtbaar item verdwijnt het blok. De schermbeveiliging tekent alleen opnieuw als een item verschijnt of verdwijnt (en om middernacht), niet elke minuut. Vereist app 3.4.2b6 of nieuwer.
 
 </details>
 

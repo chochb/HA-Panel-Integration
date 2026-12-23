@@ -11,6 +11,10 @@ Use with app 3.4.2b6.
 
 - **Events & to-dos on the screensaver**: new screensaver content *Events & to-dos* (card *Screensaver*). Pick up to 8 calendars and 8 to-do lists; entries show from *Show before* their start or due time until *Show after* their end (*Show until*: end or start). A line like `[show -1d +2h]` or `[show always]` in an entry's description overrides the times. Overdue to-dos stay, to-dos without a date are hidden by default, at most 1–10 entries, position and size like the other contents. Wiki: [Screensaver](https://github.com/chochb/HA-Panel-Integration/wiki/Screensaver).
 
+### Changes
+
+- The dashboard card *Events & to-dos* (`custom:hapanel-agenda-card`) from 3.2.2b4 is removed again, including its wiki page: events and to-dos belong on the screensaver. Remove the card from your dashboards if you added it.
+
 ## 3.2.2b4
 
 Use with app 3.4.2b5.

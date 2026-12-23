@@ -5,7 +5,6 @@
 - [Automatic dashboards](Automatic-Dashboards.md)
 - [Supported cards](Cards.md)
 - [M3 Cards](M3-Cards.md)
-- [Events & to-dos card](Agenda-Card.md)
 - [HOMEii Music Flow](HOMEii-Music-Flow.md)
 - [Notifications](Notifications.md)
 - [Screen control](Screen.md)

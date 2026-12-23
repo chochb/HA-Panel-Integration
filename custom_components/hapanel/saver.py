@@ -95,7 +95,7 @@ DEFAULTS: dict[str, Any] = {
     # (Text oder wie die Kachelkarte: {"type": entity|device|area|floor|text, "text": …}, auch als Liste)
     "entity_multiline": False,
     "entity_names": {},
-    # ab 3.2.2b5: Termine & To-dos im Schoner (App ab 3.4.2b6), Regeln wie die Karte hapanel-agenda-card:
+    # ab 3.2.2b5: Termine & To-dos im Schoner (App ab 3.4.2b6):
     # Eintrag sichtbar ab agenda_before Minuten vor Beginn/Fälligkeit bis agenda_after nach dem Ende (until start: nach Beginn);
     # je Eintrag überschreibt [anzeige -1d +2h] / [anzeige immer] in der Beschreibung die Zeiten
     "agenda_calendars": [],       # calendar.* (bis 8)

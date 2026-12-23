@@ -11,7 +11,6 @@ STORAGE_VERSION = 1
 
 DATA_STATIC = f"{DOMAIN}_static_registered"
 DATA_ICONS_URL = f"{DOMAIN}_icons_url"
-DATA_AGENDA_URL = f"{DOMAIN}_agenda_url"
 DATA_DEVICES = f"{DOMAIN}_devices"
 DEVICES_STORAGE_KEY = f"{DOMAIN}.devices"
 

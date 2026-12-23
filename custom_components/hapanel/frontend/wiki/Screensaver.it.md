@@ -111,7 +111,7 @@ La scheda *Salvaschermo* › **Appuntamenti e attività** mostra gli appuntament
 
 **Per voce**, una riga nella descrizione sostituisce i tempi: `[show -1d +2h]` (1 giorno prima, 2 ore dopo), `[show always]`. Unità: `d`, `h`, `m` (anche `HH:MM`). Un'attività con sola data vale per tutto il giorno.
 
-*Aspetto*: *Al massimo* 1–10 voci (scadute prima, poi per orario), *Giorni in anticipo* = fin dove vengono caricati gli appuntamenti. Senza voci visibili il blocco scompare. Il salvaschermo ridisegna solo quando una voce appare o scompare (e a mezzanotte), non ogni minuto. Le stesse regole valgono per la scheda [Appuntamenti e attività](Agenda-Card.md). Richiede l'app 3.4.2b6 o successiva.
+*Aspetto*: *Al massimo* 1–10 voci (scadute prima, poi per orario), *Giorni in anticipo* = fin dove vengono caricati gli appuntamenti. Senza voci visibili il blocco scompare. Il salvaschermo ridisegna solo quando una voce appare o scompare (e a mezzanotte), non ogni minuto. Richiede l'app 3.4.2b6 o successiva.
 
 </details>
 
