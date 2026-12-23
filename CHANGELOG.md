@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.2b4
+
+Use with app 3.4.2b5.
+
+### New features
+
+- **Events & to-dos card** (`custom:hapanel-agenda-card`): a new HA Panel card that shows calendar events and to-dos only within their display window: from a set time before the start or due time until a set time after the end. One line in an entry's description (`[show -1d +2h]`, `[show always]`, German `[anzeige …]`) overrides the times for that entry. To-dos can be ticked off right in the card; when nothing is due the card hides itself. The integration loads the card on every Home Assistant page (card picker: *HA Panel: Events & to-dos*), with a visual editor. Wiki: [Events & to-dos card](https://github.com/chochb/HA-Panel-Integration/wiki/Agenda-Card).
+
 ## 3.2.2b3
 
 Use with app 3.4.2b4.
