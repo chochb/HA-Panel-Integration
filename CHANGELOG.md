@@ -7,6 +7,10 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 
 Use with app 3.4.2b4.
 
+### Improvements
+
+- **Pop-ups close by themselves**: *Dashboard › Pop-ups › Close automatically* now defaults to 60 s (was 0 = never); 0 keeps pop-ups open. Needs app 3.4.2b4 (older apps keep their previous default).
+
 ### Bugfixes
 
 - **Voice via ESPHome dropped the second wake word**: when the ESPHome entry was added, ESPHome sent its default selection (*No wake word* for wake word 2) to the display before HA Panel could set its own. HA Panel then kept that and the second wake word was lost. The wake words set in HA Panel now win while switching over; afterwards the selection follows what the display hears, as before.
