@@ -19,6 +19,7 @@ Gdy nikt nie dotyka ekranu, zamiast panelu pokazuje zegar, zdjęcia, ruchomą po
 | Jeśli … | to … |
 |---|---|
 | chcesz widzieć pogodę za oknem jako obraz | *Zdjęcia* › źródło **Pogoda**, **Ruchoma pogoda** włączona |
+| chcesz widzieć nadchodzące wydarzenia i zadania na wygaszaczu | karta *Wygaszacz ekranu* › **Wydarzenia i zadania**: kalendarze, listy zadań, czas wyświetlania |
 | masz własną stację pogodową | karta *Wygaszacz ekranu* › Pogoda › **Stacja pogodowa**: temperatura, wilgotność, czujnik deszczu |
 | lubisz zdjęcia natury lub miasta | źródło **Temat** (darmowy klucz Pixabay) |
 | masz własne zdjęcia w HA, Immich lub Zdjęciach Google | źródło **Własne** › foldery multimediów |
@@ -89,6 +90,27 @@ Obok encji pogody możesz dla każdego wyświetlacza wybrać czujniki własnej s
 | Deszcz | koryguje stan: zgłasza sucho, a serwis podaje deszcz → chmury zamiast deszczu (burza zostaje burzą, deszcz ze śniegiem staje się śniegiem); zgłasza deszcz, a serwis podaje sucho → deszcz. Dotyczy zdjęcia, ruchomej pogody i ikony |
 
 Stan, prognoza i zdjęcia pogody nadal pochodzą z encji pogody. Czujnik deszczu może być czujnikiem binarnym (włączony = deszcz) albo czujnikiem natężenia opadu, np. mm/h (powyżej 0 = deszcz); suma dzienna się nie nadaje. Dopóki czujnik jest niedostępny, obowiązuje wartość encji pogody. Wymaga aplikacji 3.3.5 lub nowszej.
+
+</details>
+
+<details>
+<summary>Wydarzenia i zadania</summary>
+
+Karta *Wygaszacz ekranu* › **Wydarzenia i zadania** pokazuje wydarzenia z kalendarzy i otwarte wpisy z list zadań bezpośrednio na wygaszaczu, każdy z symbolem, tytułem i godziną. Do 8 kalendarzy i 8 list zadań na wyświetlacz. Pozycja i rozmiar jak przy innych treściach (*Układ*).
+
+**Kiedy wpis się pojawia** (*Czas wyświetlania*):
+
+| Ustawienie | Działanie |
+|---|---|
+| Pokaż przed | wpis pojawia się tyle przed początkiem (wydarzenie) lub terminem (zadanie), np. 1 dzień; domyślnie 1 godz. |
+| Pokaż po | zostaje tyle po końcu; domyślnie wył. |
+| Pokaż do | *Koniec*: do końca wydarzenia plus *Pokaż po*; *Początek*: od początku tylko *Pokaż po* |
+| Zachowaj zaległe | zaległe zadania pozostają widoczne (oznaczone), dopóki nie zostaną wykonane; domyślnie wł. |
+| Zadania bez daty | domyślnie wył.; wtedy tylko z `[show always]` |
+
+**Dla wpisu** wiersz w opisie zastępuje czasy: `[show -1d +2h]` (1 dzień przed, 2 godziny po), `[show always]`. Jednostki: `d`, `h`, `m` (także `HH:MM`). Zadanie tylko z datą obowiązuje cały dzień.
+
+*Wygląd*: *Najwyżej* 1–10 wpisów (najpierw zaległe, potem według czasu), *Dni naprzód* = jak daleko wczytywane są wydarzenia. Bez widocznych wpisów blok znika. Wygaszacz rysuje ponownie tylko, gdy wpis się pojawia lub znika (i o północy), nie co minutę. Te same zasady dotyczą karty [Wydarzenia i zadania](Agenda-Card.md). Wymaga aplikacji 3.4.2b6 lub nowszej.
 
 </details>
 

@@ -212,3 +212,18 @@ def test_preview_tag_kinds():
     assert topic == {"sea": "motif", "beach": "motif", "summer": "season"}
     hit = pixabay._hit("123", {"user": "a", "pageURL": "p", "webformatURL": "w"}, "rain, sky")
     assert hit["url"].endswith("/123.jpg") and hit["thumb"] == "w" and hit["tags"] == "rain, sky"
+
+
+def test_agenda_settings() -> None:
+    """ab 3.2.2b5: Termine & To-dos im Schoner – Listen nach Domäne gefiltert, Zeiten begrenzt."""
+    cfg = saver.config({"saver": {"agenda_calendars": ["calendar.a", "todo.x", "calendar.a", "calendar.b"],
+                                  "agenda_todos": ["todo.x", "calendar.a"], "agenda_before": "1440", "agenda_after": -5,
+                                  "agenda_until": "start", "agenda_todo_without_due": "show", "agenda_keep_overdue": False,
+                                  "agenda_max": 99, "agenda_days_ahead": "x", "positions": {"agenda": "tr"}}})
+    assert cfg["agenda_calendars"] == ["calendar.a", "calendar.b"] and cfg["agenda_todos"] == ["todo.x"]
+    assert cfg["agenda_before"] == 1440 and cfg["agenda_after"] == 0 and cfg["agenda_max"] == 10
+    assert cfg["agenda_days_ahead"] == saver.DEFAULTS["agenda_days_ahead"]
+    assert cfg["agenda_until"] == "start" and cfg["agenda_todo_without_due"] == "show" and cfg["agenda_keep_overdue"] is False
+    assert cfg["positions"]["agenda"] == "tr"
+    d = saver.config({})
+    assert d["agenda_calendars"] == [] and d["agenda_before"] == 60 and d["agenda_keep_overdue"] is True

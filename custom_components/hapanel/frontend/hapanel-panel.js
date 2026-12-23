@@ -3586,7 +3586,12 @@ class HaPanelPanel extends HTMLElement {
       "saver.seconds_motion": t("Sekundenzeiger"), "saver.clock_backdrop": c("Uhr", "Hintergrund"), "saver.clock_font": c("Uhr", "Schrift"), "saver.clock_color": c("Uhr", "Farbe"), "saver.clock_date": t("Datum in der Uhr"),
       "saver.weather": t("Wetter"), "saver.station_temperature": c("Wetterstation", "Temperatur"), "saver.station_humidity": c("Wetterstation", "Luftfeuchte"),
       "saver.station_rain": c("Wetterstation", "Regen"), "saver.entities": t("Info-Entitäten"), "saver.entity_content": c("Info-Entitäten", "Inhalt"),
-      "saver.entity_multiline": t("Mehrzeilig"), "saver.entity_names": t("Namen der Info-Entitäten"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
+      "saver.entity_multiline": t("Mehrzeilig"), "saver.entity_names": t("Namen der Info-Entitäten"),
+      "saver.agenda_calendars": c("Termine & To-dos", "Kalender"), "saver.agenda_todos": c("Termine & To-dos", "To-do-Listen"),
+      "saver.agenda_before": c("Termine & To-dos", "Vorher anzeigen"), "saver.agenda_after": c("Termine & To-dos", "Nachher anzeigen"),
+      "saver.agenda_until": c("Termine & To-dos", "Anzeigen bis"), "saver.agenda_todo_without_due": c("Termine & To-dos", "To-dos ohne Datum"),
+      "saver.agenda_keep_overdue": c("Termine & To-dos", "Überfällige behalten"), "saver.agenda_max": c("Termine & To-dos", "Höchstens"),
+      "saver.agenda_days_ahead": c("Termine & To-dos", "Tage voraus"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
       "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Wiedergabe läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Wiedergabe läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_photo_tint": t("Cover-Verlauf"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
       "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
@@ -3915,17 +3920,21 @@ class HaPanelPanel extends HTMLElement {
         weather: v.weather ? name(v.weather) : this._t("Kein Wetter"),
         entities: n(v.entities, "", this._t("Entitäten"), this._t("Keine")),
         media: n(v.media, "", this._t("Mediaplayer"), this._t("Keine")),
+        agenda: n([...(v.agenda_calendars || []), ...(v.agenda_todos || [])], "", this._t("Listen"), this._t("Keine")),
       };
       // ab 3.0.0b9 (HP-135): Inhalte als Kacheln; Einstellungen öffnen darunter statt im Fenster
       const WI = { clock: ["mdi:clock-outline", "var(--blue-color, #2196f3)", this._t("Uhr")], weather: ["mdi:weather-partly-cloudy", "var(--amber-color, #ffc107)", this._t("Wetter")],
-        entities: ["mdi:information-outline", "var(--green-color, #4caf50)", this._t("Info-Entitäten")], media: ["mdi:music-note-outline", "var(--purple-color, #9c27b0)", this._t("Wiedergabe")] };
+        entities: ["mdi:information-outline", "var(--green-color, #4caf50)", this._t("Info-Entitäten")], media: ["mdi:music-note-outline", "var(--purple-color, #9c27b0)", this._t("Wiedergabe")],
+        agenda: ["mdi:calendar-check-outline", "var(--red-color, #f44336)", this._t("Termine & To-dos")] };
       const WIDS = { clock: ["saver.clock", "saver.seconds", "saver.date", "saver.time_format", "saver.face_style", "saver.ticks", "saver.border", "saver.seconds_motion",
         "saver.clock_backdrop", "saver.clock_date", "saver.clock_font", "saver.clock_color"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
-        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_photo_tint", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_clock_pos", "saver.music_weather_pos"] };
+        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_photo_tint", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_clock_pos", "saver.music_weather_pos"],
+        agenda: ["saver.agenda_calendars", "saver.agenda_todos", "saver.agenda_before", "saver.agenda_after", "saver.agenda_until", "saver.agenda_todo_without_due",
+          "saver.agenda_keep_overdue", "saver.agenda_max", "saver.agenda_days_ahead"] };
       // ab 3.1.5b5: „Tippen auf Wetter/Musik“ steht in der Einstellung des Inhalts (gilt nur im Schoner)
       const saveB = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
       const tap = { weather: this._tapTile("weather", d, d.badges || {}, saveB), media: this._tapTile("music", d, d.badges || {}, saveB) };
-      for (const k of ["clock", "weather", "entities", "media"])
+      for (const k of ["clock", "weather", "entities", "media", "agenda"])
         widgets.push({ id: k, icon: WI[k][0], color: WI[k][1], title: WI[k][2], sum: sum[k], ids: [...WIDS[k], ...(tap[k]?.ids || [])],
           rows: () => [...this._svBody(k), ...(tap[k] ? [this._el("h4", { class: "subh" }, tap[k].title), ...tap[k].rows] : [])] });
     }
@@ -4197,6 +4206,31 @@ class HaPanelPanel extends HTMLElement {
         ...(list.length ? [this._group(this._t("Namen"), this._t("Wie bei der Kachelkarte: Entität, Gerät, Bereich, Etage oder eigener Text. Leer = Name der Entität."))] : []),
         ...nameRows]));
       out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", place("entities")));
+    } else if (kind === "agenda") {
+      // ab 3.2.2b5: Termine & To-dos im Schoner (App ab 3.4.2b6), Regeln wie die Karte „Termine & To-dos“
+      out.push(this._group(this._t("Kalender"), null));
+      out.push(...this._entList([...(v.agenda_calendars || [])], 8, ["calendar"], (x) => save({ agenda_calendars: x })));
+      out.push(this._group(this._t("To-do-Listen"), null));
+      out.push(...this._entList([...(v.agenda_todos || [])], 8, ["todo"], (x) => save({ agenda_todos: x })));
+      const dur = (m) => m === 0 ? this._t("Aus") : m < 60 ? this._t("{0} Min.", m) : m < 1440 ? this._t("{0} Std.", m / 60) : m === 1440 ? this._t("1 Tag") : this._t("{0} Tage", m / 1440);
+      const opts = (list, cur) => [...new Set([...list, cur])].sort((a, b) => a - b).map((m) => [String(m), dur(m)]);
+      const before = v.agenda_before ?? 60, after = v.agenda_after ?? 0;
+      out.push(this._exp("Anzeigezeit", this._t("Anzeigezeit"), "mdi:clock-start", [
+        this._group(this._t("Wann Einträge erscheinen"), this._t("Ein Eintrag erscheint die eingestellte Zeit vor Beginn (Termin) bzw. Fälligkeit (To-do) und verschwindet nach dem Ende. Je Eintrag gilt eine eigene Zeile in der Beschreibung: [anzeige -1d +2h] oder [anzeige immer].")),
+        this._row(this._t("Vorher anzeigen"), null, this._select(String(before), opts([0, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 4320, 10080], before), (x) => save({ agenda_before: Number(x) }))),
+        this._row(this._t("Nachher anzeigen"), null, this._select(String(after), opts([0, 15, 30, 60, 120, 360, 720, 1440], after), (x) => save({ agenda_after: Number(x) }))),
+        this._row(this._t("Anzeigen bis"), { help: this._t("Ende: bis zum Ende des Termins plus „Nachher anzeigen“. Beginn: ab Beginn nur noch „Nachher anzeigen“.") },
+          this._pick(v.agenda_until === "start" ? "start" : "end", [["end", this._t("Ende")], ["start", this._t("Beginn")]], (x) => save({ agenda_until: x }))),
+        this._row(this._t("Überfällige behalten"), { help: this._t("Überfällige To-dos bleiben sichtbar, bis sie erledigt sind.") },
+          this._toggle(v.agenda_keep_overdue !== false, (on) => save({ agenda_keep_overdue: on }))),
+        this._row(this._t("To-dos ohne Datum"), { help: this._t("Aus: To-dos ohne Fälligkeit nur mit [anzeige immer] in der Beschreibung.") },
+          this._toggle(v.agenda_todo_without_due === "show", (on) => save({ agenda_todo_without_due: on ? "show" : "hide" })))]));
+      out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [
+        this._row(this._t("Höchstens"), { help: this._t("So viele Einträge zeigt der Schoner höchstens, überfällige zuerst, dann nach Zeit.") },
+          this._num(v.agenda_max ?? 5, { min: 1, max: 10, step: 1 }, (x) => save({ agenda_max: x }))),
+        this._row(this._t("Tage voraus"), { help: this._t("So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.") },
+          this._num(v.agenda_days_ahead ?? 7, { min: 1, max: 60, step: 1 }, (x) => save({ agenda_days_ahead: x })))]));
+      out.push(this._exp("Anordnung", this._t("Anordnung"), "mdi:view-grid-outline", place("agenda")));
     } else if (kind === "media") {
       const list = [...(v.media || [])];
       out.push(...this._entList(list, 4, ["media_player"], (x) => save({ media: x })));

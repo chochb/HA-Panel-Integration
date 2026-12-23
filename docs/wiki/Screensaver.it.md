@@ -19,6 +19,7 @@ Quando nessuno tocca lo schermo, al suo posto mostra un orologio, foto, il meteo
 | Se … | allora … |
 |---|---|
 | vuoi vedere il meteo esterno come immagine | *Foto* › fonte **Meteo**, **Meteo animato** attivo |
+| vuoi vedere i prossimi appuntamenti e attività sul salvaschermo | scheda *Salvaschermo* › **Appuntamenti e attività**: calendari, liste di attività, tempo di visualizzazione |
 | hai una tua stazione meteo | scheda *Salvaschermo* › Meteo › **Stazione meteo**: temperatura, umidità, sensore di pioggia |
 | ti piacciono foto di natura o città | fonte **Tema** (chiave Pixabay gratuita) |
 | hai le tue foto in HA, Immich o Google Foto | fonte **Proprie** › cartelle multimediali |
@@ -90,6 +91,27 @@ Accanto all'entità meteo puoi scegliere, per ogni display, i sensori della tua 
 | Pioggia | corregge lo stato: segnala asciutto mentre il servizio dice pioggia → nuvole invece di pioggia (il temporale resta temporale, il nevischio diventa neve); segnala pioggia mentre il servizio dice asciutto → pioggia. Vale per foto, meteo animato e icona |
 
 Stato, previsioni e foto meteo arrivano sempre dall'entità meteo. Un sensore di pioggia può essere un sensore binario (acceso = pioggia) o un sensore con intensità di pioggia, ad es. mm/h (sopra 0 = pioggia); un totale giornaliero non va bene. Finché un sensore non è disponibile vale il valore dell'entità meteo. Richiede l'app 3.3.5 o successiva.
+
+</details>
+
+<details>
+<summary>Appuntamenti e attività</summary>
+
+La scheda *Salvaschermo* › **Appuntamenti e attività** mostra gli appuntamenti dei calendari e le voci aperte delle liste di attività direttamente sul salvaschermo, ciascuna con simbolo, titolo e orario. Fino a 8 calendari e 8 liste per display. Posizione e dimensione come per gli altri contenuti (*Disposizione*).
+
+**Quando appare una voce** (*Tempo di visualizzazione*):
+
+| Impostazione | Effetto |
+|---|---|
+| Mostra prima | la voce appare questo tempo prima dell'inizio (appuntamento) o della scadenza (attività), ad es. 1 giorno; predefinito 1 h |
+| Mostra dopo | resta questo tempo dopo la fine; predefinito disattivato |
+| Mostra fino a | *Fine*: fino alla fine dell'appuntamento più *Mostra dopo*; *Inizio*: dall'inizio solo *Mostra dopo* |
+| Mantieni scadute | le attività scadute restano visibili (evidenziate) finché non sono completate; predefinito attivo |
+| Attività senza data | predefinito disattivato; allora solo con `[show always]` |
+
+**Per voce**, una riga nella descrizione sostituisce i tempi: `[show -1d +2h]` (1 giorno prima, 2 ore dopo), `[show always]`. Unità: `d`, `h`, `m` (anche `HH:MM`). Un'attività con sola data vale per tutto il giorno.
+
+*Aspetto*: *Al massimo* 1–10 voci (scadute prima, poi per orario), *Giorni in anticipo* = fin dove vengono caricati gli appuntamenti. Senza voci visibili il blocco scompare. Il salvaschermo ridisegna solo quando una voce appare o scompare (e a mezzanotte), non ogni minuto. Le stesse regole valgono per la scheda [Appuntamenti e attività](Agenda-Card.md). Richiede l'app 3.4.2b6 o successiva.
 
 </details>
 

@@ -95,11 +95,23 @@ DEFAULTS: dict[str, Any] = {
     # (Text oder wie die Kachelkarte: {"type": entity|device|area|floor|text, "text": …}, auch als Liste)
     "entity_multiline": False,
     "entity_names": {},
+    # ab 3.2.2b5: Termine & To-dos im Schoner (App ab 3.4.2b6), Regeln wie die Karte hapanel-agenda-card:
+    # Eintrag sichtbar ab agenda_before Minuten vor Beginn/Fälligkeit bis agenda_after nach dem Ende (until start: nach Beginn);
+    # je Eintrag überschreibt [anzeige -1d +2h] / [anzeige immer] in der Beschreibung die Zeiten
+    "agenda_calendars": [],       # calendar.* (bis 8)
+    "agenda_todos": [],           # todo.* (bis 8)
+    "agenda_before": 60,          # min
+    "agenda_after": 0,            # min
+    "agenda_until": "end",        # end | start
+    "agenda_todo_without_due": "hide",  # hide | show
+    "agenda_keep_overdue": True,
+    "agenda_max": 5,              # höchstens so viele Einträge (1–10)
+    "agenda_days_ahead": 7,       # Termine so viele Tage voraus laden (1–60)
 }
 GESTURE_KINDS = ("left", "right", "up", "down", "double")
 GESTURE_ACTIONS = ("none", "next", "prev", "pause", "close", "screen_off", "ha")
 NAME_TYPES = ("entity", "device", "area", "floor", "text")
-ELEMENTS = ("clock", "date", "weather", "entities", "media")
+ELEMENTS = ("clock", "date", "weather", "entities", "media", "agenda")
 SLOTS = ("tl", "tc", "tr", "ml", "c", "mr", "bl", "bc", "br")
 SIZES = ("s", "m", "l")
 TIME_FORMATS = ("language", "12", "24")
@@ -289,6 +301,22 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     ga = cfg.get("gesture_actions") if isinstance(cfg.get("gesture_actions"), dict) else {}
     out["gesture_actions"] = {k: ga[k] if ga.get(k) in GESTURE_ACTIONS else DEFAULTS["gesture_actions"][k] for k in GESTURE_KINDS}
     out["entity_multiline"] = bool(cfg.get("entity_multiline"))
+    for key, dom in (("agenda_calendars", "calendar."), ("agenda_todos", "todo.")):
+        lst: list[str] = []
+        for e in cfg.get(key) if isinstance(cfg.get(key), list) else []:
+            e = str(e)
+            if e.startswith(dom) and e not in lst:
+                lst.append(e)
+        out[key] = lst[:MAX_ENTITIES]
+    for key, lo, hi in (("agenda_before", 0, 60 * 24 * 30), ("agenda_after", 0, 60 * 24 * 30),
+                        ("agenda_max", 1, 10), ("agenda_days_ahead", 1, 60)):
+        try:
+            out[key] = max(lo, min(hi, int(cfg.get(key, DEFAULTS[key]))))
+        except (TypeError, ValueError):
+            out[key] = DEFAULTS[key]
+    out["agenda_until"] = "start" if cfg.get("agenda_until") == "start" else "end"
+    out["agenda_todo_without_due"] = "show" if cfg.get("agenda_todo_without_due") == "show" else "hide"
+    out["agenda_keep_overdue"] = cfg.get("agenda_keep_overdue", True) is not False
     names = cfg.get("entity_names") if isinstance(cfg.get("entity_names"), dict) else {}
     out["entity_names"] = {e: n for e in out["entities"] if (n := _name(names.get(e))) is not None}
     siz = cfg.get("sizes") if isinstance(cfg.get("sizes"), dict) else {}

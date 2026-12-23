@@ -19,6 +19,7 @@ When nobody touches the display, it shows a clock, photos, moving weather or a d
 | If … | then … |
 |---|---|
 | you want the weather outside as a picture | *Photos* › source **Weather**, **Moving weather** on |
+| you want upcoming appointments and to-dos on the screensaver | card *Screensaver* › **Events & to-dos**: calendars, to-do lists, display time |
 | you have your own weather station | card *Screensaver* › Weather › **Weather station**: temperature, humidity, rain sensor |
 | you like nature or city photos | source **Theme** (free Pixabay key) |
 | you have your own photos in HA, Immich or Google Photos | source **Own** › media folders |
@@ -88,6 +89,27 @@ Next to the weather entity you can pick sensors of your own weather station, per
 | Rain | corrects the condition: reports dry while the service says rain → clouds instead of rain (thunderstorm stays a thunderstorm, sleet becomes snow); reports rain while the service says dry → rain. Applies to the photo, the moving weather and the icon |
 
 The condition, the forecast and the weather photos still come from the weather entity. A rain sensor can be a binary sensor (on = rain) or a sensor with a rain rate such as mm/h (above 0 = rain); a daily rain total is not suitable. While a sensor is unavailable, the weather entity's value applies. Needs app 3.3.5 or later.
+
+</details>
+
+<details>
+<summary>Events & to-dos</summary>
+
+Card *Screensaver* › **Events & to-dos** shows appointments from calendars and open items from to-do lists right on the screensaver, each with symbol, title and time. Pick up to 8 calendars and 8 to-do lists per display. Position and size work as for the other contents (*Layout*).
+
+**When an entry shows** (*Display time*):
+
+| Setting | Effect |
+|---|---|
+| Show before | the entry appears this long before the start (event) or due time (to-do), e.g. 1 day; default 1 h |
+| Show after | it stays this long after the end; default off |
+| Show until | *End*: until the end of the event plus *Show after*; *Start*: from the start only *Show after* |
+| Keep overdue | overdue to-dos stay visible (marked) until done; default on |
+| To-dos without date | off by default; then only with `[show always]` |
+
+**Per entry**, a line in the event or to-do description overrides the times: `[show -1d +2h]` (1 day before, 2 hours after), `[show always]`. German works too: `[anzeige -2t]`, `[anzeige immer]`. Units: `d`, `h`, `m` (also `HH:MM`). A to-do with only a date counts as the whole day.
+
+*Appearance*: *At most* 1–10 entries (overdue first, then by time), *Days ahead* how far events are loaded. With no visible entry the block disappears. The screensaver only redraws when an entry appears or disappears (plus at midnight), not every minute. The same rules apply to the dashboard card [Events & to-dos](Agenda-Card.md). Needs app 3.4.2b6 or later.
 
 </details>
 

@@ -19,6 +19,7 @@ Wenn niemand das Display berührt, zeigt es stattdessen eine Uhr, Fotos, bewegte
 | Wenn … | dann … |
 |---|---|
 | du das Wetter draußen als Bild willst | *Fotos* › Quelle **Wetter**, **Bewegtes Wetter** an |
+| du anstehende Termine und To-dos im Schoner sehen willst | Karte *Bildschirmschoner* › **Termine & To-dos**: Kalender, To-do-Listen, Anzeigezeit |
 | du eine eigene Wetterstation hast | Karte *Bildschirmschoner* › Wetter › **Wetterstation**: Temperatur, Luftfeuchte, Regensensor |
 | du Natur- oder Stadtfotos magst | Quelle **Theme** (kostenloser Pixabay-Schlüssel) |
 | du eigene Fotos in HA, Immich oder Google Fotos hast | Quelle **Eigene** › Medienordner |
@@ -90,6 +91,27 @@ Neben der Wetter-Entität kannst du je Display Sensoren deiner eigenen Wettersta
 | Regen | gleicht den Zustand ab: meldet trocken, der Dienst aber Regen → Wolken statt Regen (Gewitter bleibt Gewitter, Schneeregen wird Schnee); meldet Regen, der Dienst aber trocken → Regen. Gilt für Foto, bewegtes Wetter und Symbol |
 
 Zustand, Vorhersage und Wetterfotos kommen weiter von der Wetter-Entität. Ein Regensensor kann ein binärer Sensor sein (an = Regen) oder ein Sensor mit Regenrate, z. B. mm/h (über 0 = Regen); eine Tagessumme passt nicht. Solange ein Sensor nicht verfügbar ist, gilt der Wert der Wetter-Entität. Braucht App 3.3.5 oder neuer.
+
+</details>
+
+<details>
+<summary>Termine & To-dos</summary>
+
+Karte *Bildschirmschoner* › **Termine & To-dos** zeigt Termine aus Kalendern und offene Einträge aus To-do-Listen direkt im Schoner, je mit Symbol, Titel und Zeit. Je Display bis zu 8 Kalender und 8 To-do-Listen. Position und Größe wie bei den anderen Inhalten (*Anordnung*).
+
+**Wann ein Eintrag erscheint** (*Anzeigezeit*):
+
+| Einstellung | Wirkung |
+|---|---|
+| Vorher anzeigen | der Eintrag erscheint so lange vor Beginn (Termin) bzw. Fälligkeit (To-do), z. B. 1 Tag; Standard 1 Std. |
+| Nachher anzeigen | er bleibt so lange nach dem Ende; Standard aus |
+| Anzeigen bis | *Ende*: bis zum Ende des Termins plus *Nachher anzeigen*; *Beginn*: ab Beginn nur noch *Nachher anzeigen* |
+| Überfällige behalten | überfällige To-dos bleiben (markiert) sichtbar, bis sie erledigt sind; Standard an |
+| To-dos ohne Datum | Standard aus; dann nur mit `[anzeige immer]` |
+
+**Je Eintrag** überschreibt eine Zeile in der Beschreibung des Termins oder To-dos die Zeiten: `[anzeige -1d +2h]` (1 Tag vorher, 2 Stunden danach), `[anzeige immer]`. Englisch geht auch: `[show -2d]`, `[show always]`. Einheiten: `d`/`t`, `h`/`std`, `m`/`min` (auch `HH:MM`). Ein To-do nur mit Datum gilt den ganzen Tag.
+
+*Darstellung*: *Höchstens* 1–10 Einträge (überfällige zuerst, dann nach Zeit), *Tage voraus* = wie weit Termine geladen werden. Ohne sichtbaren Eintrag verschwindet der Block. Der Schoner zeichnet nur neu, wenn ein Eintrag erscheint oder verschwindet (und um Mitternacht), nicht jede Minute. Dieselben Regeln gelten für die Dashboard-Karte [Termine & To-dos](Agenda-Card.de.md). Braucht App 3.4.2b6 oder neuer.
 
 </details>
 
