@@ -23,6 +23,48 @@ Enter the port in **HA Panel › display › System › Remote maintenance › a
 </details>
 
 <details>
+<summary>The display's ESPHome device does not show up in Home Assistant</summary>
+
+Switch on the voice assistant or the Bluetooth proxy of the display: the ESPHome connection (port 6053) only runs while one of them is on. Home Assistant then lists the display under *Settings › Devices & services › Discovered*. If it does not (e.g. mDNS is blocked between networks), add it by hand: *Add integration › ESPHome*, host = IP address of the display, port 6053. Needs app 3.4.2 and integration 3.2.2 or later.
+
+</details>
+
+<details>
+<summary>The ESPHome device stays offline: another app uses port 6053 (e.g. Glassworks)</summary>
+
+Only one app can serve port 6053. Remove the other app or switch off its ESPHome part (Glassworks: undo it completely with its installer). From app 3.4.2 HA Panel tries again by itself after 10 s and then up to every 60 s, so no app restart is needed once the port is free.
+
+</details>
+
+<details>
+<summary>The voice satellite is unavailable after a Home Assistant restart</summary>
+
+ESPHome gives up if the display answers too slowly while Home Assistant starts. Reload the display's ESPHome entry (*Settings › Devices & services › ESPHome › ⋮ › Reload*).
+
+</details>
+
+<details>
+<summary>After switching to ESPHome, entity IDs end in _2/_3 or wake word 2 is empty</summary>
+
+Update the integration: from 3.2.2b2 the old entity IDs come back at the next Home Assistant start; from 3.2.2b3 both wake words set in HA Panel are kept and the other ESPHome entities get the HA Panel prefix. If wake word 2 is still empty, pick it again on the ESPHome device. Entity IDs that are already taken are left alone; rename them in the entity settings.
+
+</details>
+
+<details>
+<summary>Log: “…-assist_satellite already exists - ignoring”</summary>
+
+Harmless. When the display reconnects, ESPHome announces the satellite again and Home Assistant ignores the duplicate; the satellite keeps working.
+
+</details>
+
+<details>
+<summary>Back to voice via HA Panel (or before installing an integration older than 3.2.2)</summary>
+
+Disable the display's ESPHome entry (*Settings › Devices & services › ESPHome › ⋮ › Disable*). HA Panel takes its satellite and assistant entities back under the old entity IDs. Enable the entry again to switch back to ESPHome.
+
+</details>
+
+<details>
 <summary>Repair “allow adb access on the display”</summary>
 
 Confirm “Allow USB debugging?” with *Always allow*. No prompt shown: run the action **HA Panel: allow adb access**. An app update that fails with “USB debugging is not allowed” has the same cause: displays can forget the permission, e.g. after a firmware update.

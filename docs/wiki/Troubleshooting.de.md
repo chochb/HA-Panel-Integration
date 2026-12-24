@@ -23,6 +23,48 @@ Port unter **HA Panel › Display › System › Fernwartung › adb-Port** eint
 </details>
 
 <details>
+<summary>Das ESPHome-Gerät des Displays taucht in Home Assistant nicht auf</summary>
+
+Sprachassistent oder Bluetooth-Proxy des Displays einschalten: Die ESPHome-Verbindung (Port 6053) läuft nur, solange eins davon an ist. Home Assistant zeigt das Display dann unter *Einstellungen › Geräte & Dienste › Entdeckt*. Kommt es nicht (z. B. mDNS zwischen Netzen gesperrt), von Hand hinzufügen: *Integration hinzufügen › ESPHome*, Host = IP-Adresse des Displays, Port 6053. Braucht App 3.4.2 und Integration 3.2.2 oder neuer.
+
+</details>
+
+<details>
+<summary>Das ESPHome-Gerät bleibt offline: eine andere App belegt Port 6053 (z. B. Glassworks)</summary>
+
+Port 6053 kann nur eine App bedienen. Die andere App entfernen oder ihren ESPHome-Teil abschalten (Glassworks: mit seinem Installer vollständig rückgängig machen). Ab App 3.4.2 versucht HA Panel es nach 10 s und dann bis zu alle 60 s von selbst erneut; ist der Port frei, ist kein App-Neustart nötig.
+
+</details>
+
+<details>
+<summary>Der Sprach-Satellit ist nach einem Home-Assistant-Neustart nicht verfügbar</summary>
+
+ESPHome gibt auf, wenn das Display beim Start von Home Assistant zu langsam antwortet. Den ESPHome-Eintrag des Displays neu laden (*Einstellungen › Geräte & Dienste › ESPHome › ⋮ › Neu laden*).
+
+</details>
+
+<details>
+<summary>Nach dem Umzug auf ESPHome enden Entitäts-IDs auf _2/_3 oder Aktivwort 2 ist leer</summary>
+
+Integration aktualisieren: Ab 3.2.2b2 kommen die alten Entitäts-IDs beim nächsten Home-Assistant-Start zurück; ab 3.2.2b3 bleiben beide in HA Panel gesetzten Aktivwörter erhalten und die übrigen ESPHome-Entitäten bekommen das HA-Panel-Präfix. Ist Aktivwort 2 weiter leer, am ESPHome-Gerät neu wählen. Schon vergebene Entitäts-IDs bleiben unangetastet; sie in den Entitätseinstellungen umbenennen.
+
+</details>
+
+<details>
+<summary>Log: „…-assist_satellite already exists - ignoring“</summary>
+
+Harmlos. Verbindet sich das Display neu, meldet ESPHome den Satelliten noch einmal an und Home Assistant ignoriert die Dublette; der Satellit arbeitet normal weiter.
+
+</details>
+
+<details>
+<summary>Zurück zur Sprache über HA Panel (oder vor einer Integration älter als 3.2.2)</summary>
+
+Den ESPHome-Eintrag des Displays deaktivieren (*Einstellungen › Geräte & Dienste › ESPHome › ⋮ › Deaktivieren*). HA Panel übernimmt Satellit und Assistent-Entitäten wieder unter den alten Entitäts-IDs. Eintrag wieder aktivieren, um zurück auf ESPHome zu gehen.
+
+</details>
+
+<details>
 <summary>Reparatur „adb-Zugriff am Display erlauben“</summary>
 
 „USB-Debugging zulassen?“ mit *Immer zulassen* bestätigen. Kommt keine Abfrage: Aktion **HA Panel: adb-Zugriff erlauben** ausführen. Scheitert ein App-Update mit „USB-Debugging ist am Display nicht freigegeben“, ist das dieselbe Ursache: Displays können die Freigabe vergessen, z. B. nach einem Firmware-Update.

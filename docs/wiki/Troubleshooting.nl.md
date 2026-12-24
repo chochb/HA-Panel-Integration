@@ -23,6 +23,48 @@ Vul de poort in bij **HA Panel › display › Systeem › Onderhoud op afstand 
 </details>
 
 <details>
+<summary>Het ESPHome-apparaat van het display verschijnt niet in Home Assistant</summary>
+
+Zet de spraakassistent of de Bluetooth-proxy van het display aan: de ESPHome-verbinding (poort 6053) draait alleen zolang een van beide aan staat. Home Assistant toont het display dan onder *Instellingen › Apparaten & diensten › Ontdekt*. Gebeurt dat niet (bijv. mDNS geblokkeerd tussen netwerken), voeg het handmatig toe: *Integratie toevoegen › ESPHome*, host = IP-adres van het display, poort 6053. Vereist app 3.4.2 en integratie 3.2.2 of nieuwer.
+
+</details>
+
+<details>
+<summary>Het ESPHome-apparaat blijft offline: een andere app gebruikt poort 6053 (bijv. Glassworks)</summary>
+
+Slechts één app kan poort 6053 bedienen. Verwijder de andere app of schakel het ESPHome-deel ervan uit (Glassworks: volledig terugdraaien met de installer). Vanaf app 3.4.2 probeert HA Panel het na 10 s en daarna tot elke 60 s zelf opnieuw; zodra de poort vrij is, is geen herstart van de app nodig.
+
+</details>
+
+<details>
+<summary>De spraaksatelliet is niet beschikbaar na een herstart van Home Assistant</summary>
+
+ESPHome geeft op als het display te traag antwoordt terwijl Home Assistant start. Laad de ESPHome-vermelding van het display opnieuw (*Instellingen › Apparaten & diensten › ESPHome › ⋮ › Opnieuw laden*).
+
+</details>
+
+<details>
+<summary>Na de overstap naar ESPHome eindigen entiteit-ID's op _2/_3 of is wekwoord 2 leeg</summary>
+
+Werk de integratie bij: vanaf 3.2.2b2 komen de oude entiteit-ID's bij de volgende start van Home Assistant terug; vanaf 3.2.2b3 blijven beide in HA Panel ingestelde wekwoorden behouden en krijgen de overige ESPHome-entiteiten het HA Panel-voorvoegsel. Is wekwoord 2 nog leeg, kies het opnieuw op het ESPHome-apparaat. Al bezette entiteit-ID's blijven ongemoeid; hernoem ze in de entiteitsinstellingen.
+
+</details>
+
+<details>
+<summary>Log: “…-assist_satellite already exists - ignoring”</summary>
+
+Onschuldig. Als het display opnieuw verbindt, meldt ESPHome de satelliet nog eens aan en negeert Home Assistant het duplicaat; de satelliet blijft werken.
+
+</details>
+
+<details>
+<summary>Terug naar spraak via HA Panel (of vóór een integratie ouder dan 3.2.2)</summary>
+
+Schakel de ESPHome-vermelding van het display uit (*Instellingen › Apparaten & diensten › ESPHome › ⋮ › Uitschakelen*). HA Panel neemt zijn satelliet- en assistent-entiteiten terug onder de oude ID's. Schakel de vermelding weer in om terug te gaan naar ESPHome.
+
+</details>
+
+<details>
 <summary>Reparatie „adb-toegang op het display toestaan”</summary>
 
 Bevestig „USB-foutopsporing toestaan?” met *Altijd toestaan*. Geen vraag: voer de actie **HA Panel: allow adb access** uit. Mislukt een app-update met „USB-foutopsporing is niet toegestaan”, dan is de oorzaak dezelfde: displays kunnen de toestemming vergeten, bijv. na een firmware-update.

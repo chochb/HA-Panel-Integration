@@ -23,6 +23,48 @@ Introduce el puerto en **HA Panel › pantalla › Sistema › Mantenimiento rem
 </details>
 
 <details>
+<summary>El dispositivo ESPHome de la pantalla no aparece en Home Assistant</summary>
+
+Activa el asistente de voz o el proxy Bluetooth de la pantalla: la conexión ESPHome (puerto 6053) solo funciona mientras uno de los dos esté activo. Home Assistant muestra entonces la pantalla en *Ajustes › Dispositivos y servicios › Descubiertos*. Si no aparece (p. ej. mDNS bloqueado entre redes), añádela a mano: *Añadir integración › ESPHome*, host = dirección IP de la pantalla, puerto 6053. Requiere app 3.4.2 e integración 3.2.2 o posteriores.
+
+</details>
+
+<details>
+<summary>El dispositivo ESPHome sigue desconectado: otra app usa el puerto 6053 (p. ej. Glassworks)</summary>
+
+Solo una app puede atender el puerto 6053. Quita la otra app o desactiva su parte ESPHome (Glassworks: deshazlo por completo con su instalador). Desde la app 3.4.2, HA Panel lo reintenta solo tras 10 s y luego hasta cada 60 s; cuando el puerto quede libre no hace falta reiniciar la app.
+
+</details>
+
+<details>
+<summary>El satélite de voz no está disponible tras reiniciar Home Assistant</summary>
+
+ESPHome se rinde si la pantalla responde demasiado lento mientras arranca Home Assistant. Recarga la entrada ESPHome de la pantalla (*Ajustes › Dispositivos y servicios › ESPHome › ⋮ › Recargar*).
+
+</details>
+
+<details>
+<summary>Tras pasar a ESPHome, los ID de entidad terminan en _2/_3 o la palabra de activación 2 está vacía</summary>
+
+Actualiza la integración: desde 3.2.2b2 los ID antiguos vuelven en el siguiente arranque de Home Assistant; desde 3.2.2b3 se mantienen las dos palabras de activación ajustadas en HA Panel y las demás entidades ESPHome reciben el prefijo de HA Panel. Si la palabra 2 sigue vacía, elígela de nuevo en el dispositivo ESPHome. Los ID ya ocupados no se tocan; renómbralos en los ajustes de la entidad.
+
+</details>
+
+<details>
+<summary>Registro: «…-assist_satellite already exists - ignoring»</summary>
+
+Inofensivo. Cuando la pantalla se reconecta, ESPHome vuelve a anunciar el satélite y Home Assistant ignora el duplicado; el satélite sigue funcionando.
+
+</details>
+
+<details>
+<summary>Volver a la voz a través de HA Panel (o antes de instalar una integración anterior a 3.2.2)</summary>
+
+Desactiva la entrada ESPHome de la pantalla (*Ajustes › Dispositivos y servicios › ESPHome › ⋮ › Desactivar*). HA Panel recupera sus entidades de satélite y asistente con los ID antiguos. Vuelve a activar la entrada para regresar a ESPHome.
+
+</details>
+
+<details>
 <summary>Reparación «permitir acceso adb en la pantalla»</summary>
 
 Confirma «¿Permitir depuración USB?» con *Permitir siempre*. Si no aparece: ejecuta la acción **HA Panel: allow adb access**. Si una actualización de la app falla con «la depuración USB no está permitida», la causa es la misma: las pantallas pueden olvidar el permiso, p. ej. tras una actualización de firmware.

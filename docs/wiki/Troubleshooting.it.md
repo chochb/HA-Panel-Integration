@@ -23,6 +23,48 @@ Inserisci la porta in **HA Panel › display › Sistema › Manutenzione remota
 </details>
 
 <details>
+<summary>Il dispositivo ESPHome del display non compare in Home Assistant</summary>
+
+Attiva l’assistente vocale o il proxy Bluetooth del display: la connessione ESPHome (porta 6053) funziona solo finché uno dei due è attivo. Home Assistant mostra allora il display in *Impostazioni › Dispositivi e servizi › Rilevati*. Se non succede (ad es. mDNS bloccato tra reti), aggiungilo a mano: *Aggiungi integrazione › ESPHome*, host = indirizzo IP del display, porta 6053. Richiede app 3.4.2 e integrazione 3.2.2 o successive.
+
+</details>
+
+<details>
+<summary>Il dispositivo ESPHome resta offline: un’altra app usa la porta 6053 (ad es. Glassworks)</summary>
+
+Solo un’app può servire la porta 6053. Rimuovi l’altra app o disattivane la parte ESPHome (Glassworks: annullalo completamente con il suo installer). Dall’app 3.4.2 HA Panel riprova da solo dopo 10 s e poi fino a ogni 60 s; quando la porta è libera non serve riavviare l’app.
+
+</details>
+
+<details>
+<summary>Il satellite vocale non è disponibile dopo un riavvio di Home Assistant</summary>
+
+ESPHome rinuncia se il display risponde troppo lentamente mentre Home Assistant si avvia. Ricarica la voce ESPHome del display (*Impostazioni › Dispositivi e servizi › ESPHome › ⋮ › Ricarica*).
+
+</details>
+
+<details>
+<summary>Dopo il passaggio a ESPHome gli ID entità finiscono con _2/_3 o la parola di attivazione 2 è vuota</summary>
+
+Aggiorna l’integrazione: dalla 3.2.2b2 i vecchi ID entità tornano al successivo avvio di Home Assistant; dalla 3.2.2b3 restano entrambe le parole di attivazione impostate in HA Panel e le altre entità ESPHome ricevono il prefisso di HA Panel. Se la parola 2 è ancora vuota, sceglila di nuovo sul dispositivo ESPHome. Gli ID già occupati non vengono toccati; rinominali nelle impostazioni dell’entità.
+
+</details>
+
+<details>
+<summary>Log: “…-assist_satellite already exists - ignoring”</summary>
+
+Innocuo. Quando il display si riconnette, ESPHome annuncia di nuovo il satellite e Home Assistant ignora il duplicato; il satellite continua a funzionare.
+
+</details>
+
+<details>
+<summary>Tornare alla voce tramite HA Panel (o prima di installare un’integrazione precedente alla 3.2.2)</summary>
+
+Disattiva la voce ESPHome del display (*Impostazioni › Dispositivi e servizi › ESPHome › ⋮ › Disattiva*). HA Panel riprende le entità satellite e assistente con i vecchi ID. Riattiva la voce per tornare a ESPHome.
+
+</details>
+
+<details>
 <summary>Riparazione «consenti l’accesso adb sul display»</summary>
 
 Conferma «Consentire il debug USB?» con *Consenti sempre*. Nessuna richiesta: esegui l’azione **HA Panel: allow adb access**. Se un aggiornamento dell’app fallisce con «il debug USB non è consentito», la causa è la stessa: i display possono dimenticare il permesso, ad es. dopo un aggiornamento del firmware.

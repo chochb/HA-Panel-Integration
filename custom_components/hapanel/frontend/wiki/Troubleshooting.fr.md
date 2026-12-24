@@ -23,6 +23,48 @@ Saisissez le port dans **HA Panel › écran › Système › Maintenance à dis
 </details>
 
 <details>
+<summary>L’appareil ESPHome de l’écran n’apparaît pas dans Home Assistant</summary>
+
+Activez l’assistant vocal ou le proxy Bluetooth de l’écran : la connexion ESPHome (port 6053) ne tourne que tant que l’un des deux est actif. Home Assistant affiche alors l’écran sous *Paramètres › Appareils et services › Découverts*. Sinon (p. ex. mDNS bloqué entre réseaux), ajoutez-le à la main : *Ajouter une intégration › ESPHome*, hôte = adresse IP de l’écran, port 6053. Nécessite l’app 3.4.2 et l’intégration 3.2.2 ou plus récentes.
+
+</details>
+
+<details>
+<summary>L’appareil ESPHome reste hors ligne : une autre app occupe le port 6053 (p. ex. Glassworks)</summary>
+
+Une seule app peut servir le port 6053. Supprimez l’autre app ou désactivez sa partie ESPHome (Glassworks : annulez-le entièrement avec son installateur). Dès l’app 3.4.2, HA Panel réessaie seul après 10 s puis jusqu’à toutes les 60 s ; une fois le port libre, inutile de redémarrer l’app.
+
+</details>
+
+<details>
+<summary>Le satellite vocal est indisponible après un redémarrage de Home Assistant</summary>
+
+ESPHome abandonne si l’écran répond trop lentement pendant le démarrage de Home Assistant. Rechargez l’entrée ESPHome de l’écran (*Paramètres › Appareils et services › ESPHome › ⋮ › Recharger*).
+
+</details>
+
+<details>
+<summary>Après le passage à ESPHome, des ID d’entité finissent par _2/_3 ou le mot d’activation 2 est vide</summary>
+
+Mettez à jour l’intégration : dès 3.2.2b2 les anciens ID d’entité reviennent au prochain démarrage de Home Assistant ; dès 3.2.2b3 les deux mots d’activation réglés dans HA Panel sont conservés et les autres entités ESPHome reçoivent le préfixe de HA Panel. Si le mot d’activation 2 reste vide, choisissez-le à nouveau sur l’appareil ESPHome. Les ID déjà pris restent tels quels ; renommez-les dans les paramètres de l’entité.
+
+</details>
+
+<details>
+<summary>Journal : « …-assist_satellite already exists - ignoring »</summary>
+
+Sans gravité. Quand l’écran se reconnecte, ESPHome annonce de nouveau le satellite et Home Assistant ignore le doublon ; le satellite continue de fonctionner.
+
+</details>
+
+<details>
+<summary>Revenir à la voix via HA Panel (ou avant d’installer une intégration antérieure à 3.2.2)</summary>
+
+Désactivez l’entrée ESPHome de l’écran (*Paramètres › Appareils et services › ESPHome › ⋮ › Désactiver*). HA Panel reprend ses entités satellite et assistant sous les anciens ID. Réactivez l’entrée pour repasser à ESPHome.
+
+</details>
+
+<details>
 <summary>Réparation « autoriser l’accès adb sur le panneau »</summary>
 
 Confirmez « Autoriser le débogage USB ? » avec *Toujours autoriser*. Pas de demande : lancez l’action **HA Panel: allow adb access**. Une mise à jour de l’app qui échoue avec « le débogage USB n'est pas autorisé » a la même cause : un écran peut oublier l’autorisation, p. ex. après une mise à jour du firmware.

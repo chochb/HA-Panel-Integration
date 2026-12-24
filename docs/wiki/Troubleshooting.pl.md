@@ -23,6 +23,48 @@ Wpisz port w **HA Panel › wyświetlacz › System › Zdalna konserwacja › P
 </details>
 
 <details>
+<summary>Urządzenie ESPHome wyświetlacza nie pojawia się w Home Assistant</summary>
+
+Włącz asystenta głosowego lub proxy Bluetooth wyświetlacza: połączenie ESPHome (port 6053) działa tylko, gdy jedno z nich jest włączone. Home Assistant pokaże wtedy wyświetlacz w *Ustawienia › Urządzenia i usługi › Wykryte*. Jeśli nie (np. mDNS zablokowany między sieciami), dodaj go ręcznie: *Dodaj integrację › ESPHome*, host = adres IP wyświetlacza, port 6053. Wymaga aplikacji 3.4.2 i integracji 3.2.2 lub nowszych.
+
+</details>
+
+<details>
+<summary>Urządzenie ESPHome pozostaje offline: inna aplikacja zajmuje port 6053 (np. Glassworks)</summary>
+
+Port 6053 może obsługiwać tylko jedna aplikacja. Usuń drugą aplikację lub wyłącz jej część ESPHome (Glassworks: cofnij całkowicie jego instalatorem). Od aplikacji 3.4.2 HA Panel sam ponawia próbę po 10 s, a potem do co 60 s; gdy port jest wolny, restart aplikacji nie jest potrzebny.
+
+</details>
+
+<details>
+<summary>Satelita głosowy jest niedostępny po restarcie Home Assistant</summary>
+
+ESPHome rezygnuje, jeśli wyświetlacz odpowiada zbyt wolno podczas startu Home Assistant. Przeładuj wpis ESPHome wyświetlacza (*Ustawienia › Urządzenia i usługi › ESPHome › ⋮ › Wczytaj ponownie*).
+
+</details>
+
+<details>
+<summary>Po przejściu na ESPHome ID encji kończą się na _2/_3 lub słowo aktywujące 2 jest puste</summary>
+
+Zaktualizuj integrację: od 3.2.2b2 stare ID encji wracają przy następnym starcie Home Assistant; od 3.2.2b3 oba słowa aktywujące ustawione w HA Panel zostają zachowane, a pozostałe encje ESPHome dostają prefiks HA Panel. Jeśli słowo 2 nadal jest puste, wybierz je ponownie na urządzeniu ESPHome. Zajęte już ID pozostają bez zmian; zmień ich nazwę w ustawieniach encji.
+
+</details>
+
+<details>
+<summary>Log: „…-assist_satellite already exists - ignoring”</summary>
+
+Nieszkodliwe. Gdy wyświetlacz łączy się ponownie, ESPHome jeszcze raz zgłasza satelitę, a Home Assistant ignoruje duplikat; satelita działa dalej.
+
+</details>
+
+<details>
+<summary>Powrót do głosu przez HA Panel (lub przed instalacją integracji starszej niż 3.2.2)</summary>
+
+Wyłącz wpis ESPHome wyświetlacza (*Ustawienia › Urządzenia i usługi › ESPHome › ⋮ › Wyłącz*). HA Panel przejmuje z powrotem encje satelity i asystenta pod starymi ID. Włącz wpis ponownie, aby wrócić do ESPHome.
+
+</details>
+
+<details>
 <summary>Naprawa „zezwól na dostęp adb na wyświetlaczu”</summary>
 
 Potwierdź „Zezwolić na debugowanie USB?” opcją *Zawsze zezwalaj*. Jeśli się nie pojawia: uruchom akcję **HA Panel: allow adb access**. Jeśli aktualizacja aplikacji kończy się błędem „debugowanie USB nie jest dozwolone”, przyczyna jest ta sama: wyświetlacze mogą zapomnieć zezwolenie, np. po aktualizacji oprogramowania.
