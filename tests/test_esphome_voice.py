@@ -272,7 +272,7 @@ async def test_rest_of_esphome_entities_get_ha_panel_prefix(hass):
 
 
 async def test_rename_only_with_esphome_entry_unloaded(hass, monkeypatch):
-    """Ab 3.2.3b2: geladener ESPHome-Eintrag → entladen, umbenennen, wieder laden (sonst toter Satellit nach
+    """Ab 3.2.2.1: geladener ESPHome-Eintrag → entladen, umbenennen, wieder laden (sonst toter Satellit nach
     Neuverbinden der App, „…-assist_satellite already exists“)."""
     from homeassistant.config_entries import ConfigEntryState
 
