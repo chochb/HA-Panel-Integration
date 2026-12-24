@@ -19,6 +19,7 @@ Stable release of 3.2.2b1–3.2.2b3. Works with app 3.3.4 and later; the voice a
 
 ### Bug fixes
 
+- **Diagnostics showed the display name**: since 3.2.2b1 the stored ESPHome name of a display (made from its name) was part of the diagnostics download. It is now left out like the display name itself.
 - **Voice via ESPHome kept new entity IDs** (fixed during the beta): when the switch happened during a Home Assistant start, the ESPHome entities could keep names like `…_assist_satellit`; the old entity IDs are now taken from Home Assistant's record of removed entities.
 - **Voice via ESPHome dropped the second wake word** (fixed during the beta): ESPHome's default selection no longer overrides the wake words set in HA Panel while switching over.
 

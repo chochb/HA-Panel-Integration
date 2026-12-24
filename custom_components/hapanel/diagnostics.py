@@ -30,7 +30,8 @@ DIAG_APP = "3.1b6"  # erste App mit „diag_report“
 TIMEOUT = 15
 MAX_FINDINGS = 50
 # Einträge des gespeicherten Displays, die nichts zur Fehlersuche beitragen oder persönlich sind
-_SKIP = frozenset({"name", "network", "user_id", "original_home"})
+# ab 3.2.2: esp_name (ESPHome-Name aus dem Displaynamen, seit 3.2.2b1)
+_SKIP = frozenset({"name", "esp_name", "network", "user_id", "original_home"})
 # letzter App-Bericht je Display (für offline)
 _CACHE: dict[str, dict[str, Any]] = {}
 
