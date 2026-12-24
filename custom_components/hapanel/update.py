@@ -13,9 +13,10 @@ from typing import Any
 from homeassistant.components.update import UpdateEntity, UpdateEntityFeature
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.event import async_call_later
 from homeassistant.util import dt as dt_util
 
 from . import dist, installer
@@ -25,6 +26,9 @@ from .entity import DisplayEntity, async_setup_display_platform
 SCAN_INTERVAL = timedelta(minutes=5)
 SLOW_MODEL = "Pegasus"
 SLOW_HINT = "Hinweis: Das Wall Display X2 installiert langsamer (WLAN), rechne mit 2–5 Minuten."
+# ab 3.2.3b2: nach der Installation kurz „nicht verfügbar“ (Neustart der App), mindestens/höchstens so lange (s)
+RESTART_MIN_S = 3
+RESTART_MAX_S = 180
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
@@ -55,6 +59,70 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
         super().__init__(hub, dev_id, "app_update")
         self._stable: dict[str, Any] | None = None
         self._beta: dict[str, Any] | None = None
+        # ab 3.2.3b2: Neustart nach Installation (Zielversion, Mindestzeit vorbei, Abmeldungen der Zeitgeber)
+        self._restart_target: str | None = None
+        self._restart_min_done = False
+        self._restart_unsubs: list[Any] = []
+
+    @property
+    def available(self) -> bool:
+        """Während des App-Neustarts nach einer Installation „nicht verfügbar“ (ab 3.2.3b2).
+
+        HAs Dialog „Sprachassistent einrichten“ installiert ein anstehendes Update selbst und wartet danach – wie bei
+        ESPHome-Geräten – auf „nicht verfügbar“ → verfügbar, bevor er weitergeht. Ohne das hing er bei
+        „Updates werden gesucht“.
+        """
+        return self._restart_target is None and super().available
+
+    @callback
+    def _restart_begin(self, target: str | None) -> None:
+        self._restart_end()
+        self._restart_target = target or ""
+        self._restart_min_done = False
+        self._restart_unsubs = [async_call_later(self.hass, RESTART_MIN_S, self._restart_min_elapsed),
+                                async_call_later(self.hass, RESTART_MAX_S, self._restart_timeout)]
+        self.async_write_ha_state()
+
+    @callback
+    def _restart_min_elapsed(self, _now: Any) -> None:
+        self._restart_min_done = True
+        self._restart_check()
+
+    @callback
+    def _restart_timeout(self, _now: Any) -> None:
+        self._restart_finish()
+
+    @callback
+    def _restart_check(self) -> None:
+        """Fertig, sobald die App die neue Version meldet (Mindestzeit vorbei)."""
+        if self._restart_target is None or not self._restart_min_done:
+            return
+        if not self._restart_target or self.installed_version == self._restart_target:
+            self._restart_finish()
+
+    @callback
+    def _restart_finish(self) -> None:
+        if self._restart_target is None:
+            return
+        self._restart_end()
+        self.async_write_ha_state()
+
+    @callback
+    def _restart_end(self) -> None:
+        for unsub in self._restart_unsubs:
+            unsub()
+        self._restart_unsubs = []
+        self._restart_target = None
+
+    @callback
+    def _on_update(self, dev_id: str) -> None:
+        if dev_id == self.dev_id and self._restart_target is not None:
+            self._restart_check()
+        super()._on_update(dev_id)
+
+    async def async_will_remove_from_hass(self) -> None:
+        self._restart_end()
+        await super().async_will_remove_from_hass()
 
     @property
     def channel(self) -> str:
@@ -154,11 +222,14 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
             self._attr_update_percentage = None
             self.async_write_ha_state()
         # ab 0.31.4: letzte Installation mit adb-Weg merken (Attribute am Update-Eintrag)
-        self.dev["last_install"] = {"version": version or self.latest_version, "adb": (result or {}).get("adb"),
+        target = version or self.latest_version
+        self.dev["last_install"] = {"version": target, "adb": (result or {}).get("adb"),
                                     "time": dt_util.utcnow().isoformat(timespec="seconds")}
         self.hub._save()
         # Die App startet neu und meldet sich mit der neuen Version an (Zustand folgt über die Anmeldung)
         await self._async_read()
+        # ab 3.2.3b2: bis dahin kurz „nicht verfügbar“ (s. available)
+        self._restart_begin(target)
 
 
 

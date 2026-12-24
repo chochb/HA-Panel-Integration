@@ -210,15 +210,19 @@ def async_check(hass: HomeAssistant, hub: Any, dev_id: str, report: dict[str, An
         hub._save()
     ents = _esp_entities(hass, device)
     if not st.get("renamed") and "satellite" in ents:
-        if _rename(hass, reg, st.get("old") or {}, ents):
+        # ab 3.2.3b2: übrige Entitäten im selben Entladen benennen (s. _apply)
+        extra = [] if st.get("named") else _name_rest(hass, reg, dev_id, device, st.get("old") or {})
+        if _rename(hass, reg, st.get("old") or {}, ents, extra):
             st["renamed"] = True
+            st["named"] = True
             _RETRIES.pop(dev_id, None)
             hub._save()
         else:
             _retry(hass, hub, dev_id)
     if st.get("renamed") and not st.get("named"):
         st["named"] = True
-        _name_rest(hass, reg, dev_id, device, st.get("old") or {})
+        if pairs := _name_rest(hass, reg, dev_id, device, st.get("old") or {}):
+            _apply(hass, reg, pairs)
         hub._save()
     if "wake_word" in ents and not st.get("selecting"):
         # erst wenn der ESPHome-Satellit verbunden ist – vorher kommt eine Auswahl nie beim Display an
@@ -332,9 +336,13 @@ def _ready(hass: HomeAssistant, ents: dict[str, er.RegistryEntry]) -> bool:
     return state is not None and state.state not in ("unavailable", "unknown")
 
 
-def _rename(hass: HomeAssistant, reg: er.EntityRegistry, old: dict[str, str], ents: dict[str, er.RegistryEntry]) -> bool:
-    """Entitäts-IDs der alten HA-Panel-Entitäten an die ESPHome-Entitäten. False = eine alte belegt die ID noch."""
+def _rename(hass: HomeAssistant, reg: er.EntityRegistry, old: dict[str, str], ents: dict[str, er.RegistryEntry],
+            extra: list[tuple[str, str]] | None = None) -> bool:
+    """Entitäts-IDs der alten HA-Panel-Entitäten an die ESPHome-Entitäten. False = eine alte belegt die ID noch.
+
+    extra: weitere Umbenennungen (_name_rest), im selben Entladen erledigt."""
     done = True
+    pairs: list[tuple[str, str]] = []
     for key, eid in old.items():
         new = ents.get(key)
         if new is None or new.entity_id == eid:
@@ -347,13 +355,77 @@ def _rename(hass: HomeAssistant, reg: er.EntityRegistry, old: dict[str, str], en
             # alter Zustand noch da bzw. ESPHome-Entität noch nicht fertig hinzugefügt – gleich noch einmal
             done = False
             continue
+        pairs.append((new.entity_id, eid))
+    if done and extra:
+        pairs += [p for p in extra if p[0] not in {c for c, _ in pairs}]
+    if pairs and not _apply(hass, reg, pairs):
+        done = False
+    return done
+
+
+_OFFLINE: set[str] = set()
+# ESPHome lädt seine Plattformen erst nach dem Verbinden nach; vorher entladen bricht sie ab („already been setup“)
+OFFLINE_DELAY_S = 10
+
+
+def _loaded_entry(hass: HomeAssistant, reg: er.EntityRegistry, entity_id: str) -> str | None:
+    """Geladener ESPHome-Eintrag der Entität (None = nicht geladen, Umbenennen gefahrlos)."""
+    from homeassistant.config_entries import ConfigEntryState
+
+    e = reg.async_get(entity_id)
+    entry = hass.config_entries.async_get_entry(e.config_entry_id) if e is not None and e.config_entry_id else None
+    return entry.entry_id if entry is not None and entry.state is ConfigEntryState.LOADED else None
+
+
+def _rename_now(reg: er.EntityRegistry, pairs: list[tuple[str, str]]) -> bool:
+    done = True
+    for cur, new in pairs:
+        if reg.async_get(cur) is None or reg.async_get(new) is not None:
+            continue  # schon umbenannt bzw. Ziel belegt (nächste Prüfung entscheidet)
         try:
-            reg.async_update_entity(new.entity_id, new_entity_id=eid)
-            _LOGGER.info("ESPHome-Sprache: %s heißt jetzt %s", new.entity_id, eid)
+            reg.async_update_entity(cur, new_entity_id=new)
+            _LOGGER.info("ESPHome-Sprache: %s heißt jetzt %s", cur, new)
         except ValueError as err:
             done = False
-            _LOGGER.debug("ESPHome-Sprache: %s noch nicht umbenannt: %s", new.entity_id, err)
+            _LOGGER.debug("ESPHome-Sprache: %s noch nicht umbenannt: %s", cur, err)
     return done
+
+
+def _apply(hass: HomeAssistant, reg: er.EntityRegistry, pairs: list[tuple[str, str]]) -> bool:
+    """ESPHome-Entitäten umbenennen – ab 3.2.3b2 nur bei entladenem ESPHome-Eintrag.
+
+    Umbenennen im Betrieb lässt HA die Entität neu hinzufügen; beim nächsten Neuverbinden der App (Neustart, Update)
+    legt ESPHome den Satelliten erneut an („…-assist_satellite already exists“), und der alte bleibt als toter
+    Satellit stehen: Aktivwort erkannt, HA startet keinen Durchlauf, Ansagen kommen nicht an – bis HA-Neustart.
+    Darum: Eintrag entladen, umbenennen, wieder laden. True = sofort erledigt, False = läuft (später erneut prüfen)."""
+    entry_id = _loaded_entry(hass, reg, pairs[0][0])
+    if entry_id is None:
+        return _rename_now(reg, pairs)
+    if entry_id not in _OFFLINE:
+        _OFFLINE.add(entry_id)
+        hass.async_create_task(_offline_rename(hass, reg, entry_id, pairs))
+    return False
+
+
+async def _offline_rename(hass: HomeAssistant, reg: er.EntityRegistry, entry_id: str, pairs: list[tuple[str, str]]) -> None:
+    import asyncio
+
+    unloaded = False
+    try:
+        await asyncio.sleep(OFFLINE_DELAY_S)
+        if _loaded_entry(hass, reg, pairs[0][0]) != entry_id:
+            return  # inzwischen entladen/umbenannt – nächste Prüfung entscheidet
+        unloaded = await hass.config_entries.async_unload(entry_id)
+        if unloaded:
+            _rename_now(reg, pairs)
+    except Exception:  # noqa: BLE001 – Umzug geht weiter, nächste Prüfung versucht es erneut
+        _LOGGER.exception("ESPHome-Sprache: Umbenennen bei entladenem Eintrag fehlgeschlagen")
+    finally:
+        try:
+            if unloaded:
+                await hass.config_entries.async_setup(entry_id)
+        finally:
+            _OFFLINE.discard(entry_id)
 
 
 def _prefix(object_ids: list[str]) -> str:
@@ -369,33 +441,31 @@ def _prefix(object_ids: list[str]) -> str:
 
 @callback
 def _name_rest(hass: HomeAssistant, reg: er.EntityRegistry, dev_id: str, device: dr.DeviceEntry,
-               old: dict[str, str]) -> None:
+               old: dict[str, str]) -> list[tuple[str, str]]:
     """Übrige ESPHome-Entitäten (Aktivierungswort, Sprechpausen, Bluetooth-Proxy, Timer) wie die HA-Panel-Entitäten
     benennen: ESPHome bildet die IDs aus Gerätename und Bereich (mal ohne Raum, mal doppelt). Einmal je Umzug."""
     from .ha_compat import display_device
 
     own = display_device(hass, dev_id)
     if own is None:
-        return
+        return []
     base = _prefix([e.entity_id.split(".", 1)[1] for e in er.async_entries_for_device(reg, own.id)
                     if e.platform == DOMAIN])
     esp = [e for e in er.async_entries_for_device(reg, device.id, include_disabled_entities=True)
            if e.platform == ESPHOME and e.entity_id not in old.values()]
     if len(esp) < 3 or not base:
-        return  # zu wenig für einen sicheren gemeinsamen Anfang
+        return []  # zu wenig für einen sicheren gemeinsamen Anfang
     cur = _prefix([e.entity_id.split(".", 1)[1] for e in esp])
     if not cur or cur == base:
-        return
+        return []
+    pairs: list[tuple[str, str]] = []
     for e in esp:
         obj = e.entity_id.split(".", 1)[1]
         new = f"{e.domain}.{base}{obj[len(cur):]}"
         if new == e.entity_id or reg.async_get(new) is not None or not hass.states.async_available(new):
             continue
-        try:
-            reg.async_update_entity(e.entity_id, new_entity_id=new)
-            _LOGGER.info("ESPHome-Sprache: %s heißt jetzt %s", e.entity_id, new)
-        except ValueError as err:
-            _LOGGER.debug("ESPHome-Sprache: %s nicht umbenannt: %s", e.entity_id, err)
+        pairs.append((e.entity_id, new))
+    return pairs
 
 
 def _wanted(hass: HomeAssistant, hub: Any, dev_id: str, ents: dict[str, er.RegistryEntry]) -> dict[str, str]:
