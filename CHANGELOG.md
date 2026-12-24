@@ -3,6 +3,25 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.2
+
+Stable release of 3.2.2b1–3.2.2b3. Works with app 3.3.4 and later; the voice assistant via ESPHome needs app 3.4.2 (older apps keep the voice path of the integration), app 3.4.2 recommended.
+
+### New features
+
+- **Voice assistant via ESPHome**: with the voice assistant on, the display (app 3.4.2) is also an ESPHome voice satellite – the same ESPHome device the Bluetooth proxy already uses, linked to the HA Panel device by its MAC. Once Home Assistant has added it under *ESPHome*, voice runs the standard ESPHome way, like on Voice PE: satellite, *Wake word* 1/2, *Assistant* 1/2, *Finished speaking detection* and timer list sit on the ESPHome device, and custom wake words come from `/config/custom_wake_words/`. HA Panel switches over by itself: its own satellite and assistant entities are removed and their entity IDs move to the ESPHome entities (automations keep working), assistants and wake words set in HA Panel are taken over, the other ESPHome entities get the HA Panel entity ID prefix, the area goes to the ESPHome device if it has none, and a custom wake word from `/config/www` is copied to `/config/custom_wake_words/` (a repair asks for one restart). Sound, display hint and microphone stay in the *Voice assistant* card, which links to the ESPHome device. To go back, disable the ESPHome entry: HA Panel takes its entities back under the old entity IDs (do this before installing an older integration).
+- **Bluetooth proxy switch on the ESPHome device**: the ESPHome device has a *Bluetooth proxy* switch and Home Assistant's *Set up* card; switching it there is taken over as the display's setting. Its ESPHome name stays as it was when first switched on, so a later area change does not break the ESPHome entry. *Configure* in its device info – and in the HA Panel device's – opens the HA Panel sidebar with this display.
+
+### Improvements
+
+- **Pop-ups close by themselves**: *Dashboard › Pop-ups › Close automatically* now defaults to 60 s (was 0 = never); 0 keeps pop-ups open. Needs app 3.4.2 (older apps keep their previous default).
+- **Wiki** (7 languages): *Features* explains voice via ESPHome and the Bluetooth proxy switch; version notes now name the stable releases.
+
+### Bug fixes
+
+- **Voice via ESPHome kept new entity IDs** (fixed during the beta): when the switch happened during a Home Assistant start, the ESPHome entities could keep names like `…_assist_satellit`; the old entity IDs are now taken from Home Assistant's record of removed entities.
+- **Voice via ESPHome dropped the second wake word** (fixed during the beta): ESPHome's default selection no longer overrides the wake words set in HA Panel while switching over.
+
 ## 3.2.2b3
 
 Use with app 3.4.2b4.
