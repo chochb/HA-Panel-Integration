@@ -210,7 +210,7 @@ def async_check(hass: HomeAssistant, hub: Any, dev_id: str, report: dict[str, An
         hub._save()
     ents = _esp_entities(hass, device)
     if not st.get("renamed") and "satellite" in ents:
-        # ab 3.2.3b2: übrige Entitäten im selben Entladen benennen (s. _apply)
+        # ab 3.2.2.1: übrige Entitäten im selben Entladen benennen (s. _apply)
         extra = [] if st.get("named") else _name_rest(hass, reg, dev_id, device, st.get("old") or {})
         if _rename(hass, reg, st.get("old") or {}, ents, extra):
             st["renamed"] = True
@@ -392,7 +392,7 @@ def _rename_now(reg: er.EntityRegistry, pairs: list[tuple[str, str]]) -> bool:
 
 
 def _apply(hass: HomeAssistant, reg: er.EntityRegistry, pairs: list[tuple[str, str]]) -> bool:
-    """ESPHome-Entitäten umbenennen – ab 3.2.3b2 nur bei entladenem ESPHome-Eintrag.
+    """ESPHome-Entitäten umbenennen – ab 3.2.2.1 nur bei entladenem ESPHome-Eintrag.
 
     Umbenennen im Betrieb lässt HA die Entität neu hinzufügen; beim nächsten Neuverbinden der App (Neustart, Update)
     legt ESPHome den Satelliten erneut an („…-assist_satellite already exists“), und der alte bleibt als toter

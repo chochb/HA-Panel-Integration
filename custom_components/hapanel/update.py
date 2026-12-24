@@ -26,7 +26,7 @@ from .entity import DisplayEntity, async_setup_display_platform
 SCAN_INTERVAL = timedelta(minutes=5)
 SLOW_MODEL = "Pegasus"
 SLOW_HINT = "Hinweis: Das Wall Display X2 installiert langsamer (WLAN), rechne mit 2–5 Minuten."
-# ab 3.2.3b2: nach der Installation kurz „nicht verfügbar“ (Neustart der App), mindestens/höchstens so lange (s)
+# ab 3.2.2.1: nach der Installation kurz „nicht verfügbar“ (Neustart der App), mindestens/höchstens so lange (s)
 RESTART_MIN_S = 3
 RESTART_MAX_S = 180
 
@@ -59,14 +59,14 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
         super().__init__(hub, dev_id, "app_update")
         self._stable: dict[str, Any] | None = None
         self._beta: dict[str, Any] | None = None
-        # ab 3.2.3b2: Neustart nach Installation (Zielversion, Mindestzeit vorbei, Abmeldungen der Zeitgeber)
+        # ab 3.2.2.1: Neustart nach Installation (Zielversion, Mindestzeit vorbei, Abmeldungen der Zeitgeber)
         self._restart_target: str | None = None
         self._restart_min_done = False
         self._restart_unsubs: list[Any] = []
 
     @property
     def available(self) -> bool:
-        """Während des App-Neustarts nach einer Installation „nicht verfügbar“ (ab 3.2.3b2).
+        """Während des App-Neustarts nach einer Installation „nicht verfügbar“ (ab 3.2.2.1).
 
         HAs Dialog „Sprachassistent einrichten“ installiert ein anstehendes Update selbst und wartet danach – wie bei
         ESPHome-Geräten – auf „nicht verfügbar“ → verfügbar, bevor er weitergeht. Ohne das hing er bei
@@ -228,7 +228,7 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
         self.hub._save()
         # Die App startet neu und meldet sich mit der neuen Version an (Zustand folgt über die Anmeldung)
         await self._async_read()
-        # ab 3.2.3b2: bis dahin kurz „nicht verfügbar“ (s. available)
+        # ab 3.2.2.1: bis dahin kurz „nicht verfügbar“ (s. available)
         self._restart_begin(target)
 
 

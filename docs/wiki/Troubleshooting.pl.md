@@ -53,7 +53,7 @@ Zaktualizuj integrację: od 3.2.2b2 stare ID encji wracają przy następnym star
 <details>
 <summary>Log: „…-assist_satellite already exists - ignoring”</summary>
 
-Do integracji 3.2.3b1 może to oznaczać martwego satelitę: po przejściu na ESPHome następny restart aplikacji (np. aktualizacja) zostawia starą kopię satelity. Wyświetlacz słyszy słowo aktywujące, ale Home Assistant nic nie uruchamia, a komunikaty nie docierają. Rozwiązanie: raz uruchomić ponownie Home Assistant. Od 3.2.3b2 integracja zmienia nazwy encji tylko przy wyładowanym wpisie ESPHome i to się już nie zdarza.
+Do integracji 3.2.2 (Beta: 3.2.3b1) może to oznaczać martwego satelitę: po przejściu na ESPHome następny restart aplikacji (np. aktualizacja) zostawia starą kopię satelity. Wyświetlacz słyszy słowo aktywujące, ale Home Assistant nic nie uruchamia, a komunikaty nie docierają. Rozwiązanie: raz uruchomić ponownie Home Assistant. Od 3.2.2.1 (Beta: 3.2.3b2) integracja zmienia nazwy encji tylko przy wyładowanym wpisie ESPHome i to się już nie zdarza.
 
 </details>
 

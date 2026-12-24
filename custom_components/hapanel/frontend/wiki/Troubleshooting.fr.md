@@ -53,7 +53,7 @@ Mettez à jour l’intégration : dès 3.2.2b2 les anciens ID d’entité revien
 <details>
 <summary>Journal : « …-assist_satellite already exists - ignoring »</summary>
 
-Jusqu’à l’intégration 3.2.3b1, cela peut signifier un satellite mort : après le passage à ESPHome, le redémarrage suivant de l’app (par exemple une mise à jour) laisse une ancienne copie du satellite. L’écran entend le mot d’activation, mais Home Assistant ne lance rien et les annonces n’arrivent pas. Solution : redémarrer Home Assistant une fois. À partir de 3.2.3b2, l’intégration renomme les entités uniquement lorsque l’entrée ESPHome est déchargée, cela ne se produit plus.
+Jusqu’à l’intégration 3.2.2 (Beta: 3.2.3b1), cela peut signifier un satellite mort : après le passage à ESPHome, le redémarrage suivant de l’app (par exemple une mise à jour) laisse une ancienne copie du satellite. L’écran entend le mot d’activation, mais Home Assistant ne lance rien et les annonces n’arrivent pas. Solution : redémarrer Home Assistant une fois. À partir de 3.2.2.1 (Beta: 3.2.3b2), l’intégration renomme les entités uniquement lorsque l’entrée ESPHome est déchargée, cela ne se produit plus.
 
 </details>
 

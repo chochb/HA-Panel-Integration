@@ -53,7 +53,7 @@ Werk de integratie bij: vanaf 3.2.2b2 komen de oude entiteit-ID's bij de volgend
 <details>
 <summary>Log: “…-assist_satellite already exists - ignoring”</summary>
 
-Tot integratie 3.2.3b1 kan dit een dode satelliet betekenen: na de overstap naar ESPHome blijft bij de volgende herstart van de app (bijvoorbeeld een app-update) een oude kopie van de satelliet achter. Het display hoort het activeringswoord, maar Home Assistant start niets en meldingen komen niet aan. Oplossing: Home Assistant één keer herstarten. Vanaf 3.2.3b2 hernoemt de integratie de entiteiten alleen als de ESPHome-invoer is ontladen, dan gebeurt dit niet meer.
+Tot integratie 3.2.2 (Beta: 3.2.3b1) kan dit een dode satelliet betekenen: na de overstap naar ESPHome blijft bij de volgende herstart van de app (bijvoorbeeld een app-update) een oude kopie van de satelliet achter. Het display hoort het activeringswoord, maar Home Assistant start niets en meldingen komen niet aan. Oplossing: Home Assistant één keer herstarten. Vanaf 3.2.2.1 (Beta: 3.2.3b2) hernoemt de integratie de entiteiten alleen als de ESPHome-invoer is ontladen, dan gebeurt dit niet meer.
 
 </details>
 

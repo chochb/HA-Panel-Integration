@@ -568,7 +568,7 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
     monkeypatch.setattr(installer, "async_install", fake_install)
     await hass.services.async_call("update", "install", {"entity_id": ent}, blocking=True)
     assert calls == [("192.0.2.120", None, True)]
-    # ab 3.2.3b2: App-Neustart → kurz „nicht verfügbar“ (HAs Sprach-Einrichtungsdialog wartet darauf), bis die App
+    # ab 3.2.2.1: App-Neustart → kurz „nicht verfügbar“ (HAs Sprach-Einrichtungsdialog wartet darauf), bis die App
     # die neue Version meldet und die Mindestzeit vorbei ist
     from datetime import timedelta
 
