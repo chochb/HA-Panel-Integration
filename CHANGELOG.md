@@ -3,6 +3,19 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.3b2
+
+Beta, contains 3.2.3b1. Use with app 3.4.3b1. Same fix as hotfix 3.2.2.1.
+
+### Bug fixes
+
+- **Voice via ESPHome: dead satellite after the next app restart**: after the move to ESPHome, the next app restart (for example an app update) could leave an old copy of the voice satellite behind (log: “…-assist_satellite already exists - ignoring”). The display heard the wake word, but Home Assistant started nothing and announcements did not arrive until Home Assistant was restarted. HA Panel now renames the ESPHome entities only while the ESPHome entry is unloaded. If you are affected, restart Home Assistant once.
+- **“Set up voice assistant” dialog stuck at “Checking for updates”**: Home Assistant's dialog installs a pending app update by itself and then waits for the device to restart. The display's *App* update entity is now briefly unavailable after an installation, so the dialog continues.
+
+### Improvements
+
+- **Wiki** (7 languages): *Features* – custom wake word folder hint and troubleshooting for the ESPHome connection.
+
 ## 3.2.3b1
 
 Use with app 3.4.3b1. Builds on 3.2.2 and contains the screensaver content of 3.2.2b5 (not part of 3.2.2).
