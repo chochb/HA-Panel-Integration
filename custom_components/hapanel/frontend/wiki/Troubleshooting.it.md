@@ -134,6 +134,13 @@ Sono nomi in codice Android. HA Panel rinomina questi dispositivi con il nome de
 </details>
 
 <details>
+<summary>Il display mostra Stargate (o un'altra app) invece di HA Panel</summary>
+
+Alcune app arrestano HA Panel dall'esterno: Shelly Stargate lo ha fatto su un Wall Display XL dopo un aggiornamento dal cloud Shelly. Android poi non riavvia HA Panel da solo. Dall'integrazione 3.2.3b3 HA Panel se ne accorge: se un display resta disconnesso e l'app non è più in esecuzione, la riavvia tramite adb di rete (dopo 2, 7 e 22 minuti) e mostra la riparazione *HA Panel riavviato*. Se adb non è raggiungibile compare la riparazione *HA Panel non è in esecuzione*: avvia HA Panel sul display e lascia attivo l'adb di rete.
+
+</details>
+
+<details>
 <summary>Segnalare un problema</summary>
 
 Scarica la diagnostica del display e apri una segnalazione di bug: [Segnalare un problema](Reporting-Issues.md).

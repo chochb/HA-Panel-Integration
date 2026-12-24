@@ -134,6 +134,13 @@ To nazwy kodowe Androida. HA Panel zmienia nazwy takich urządzeń na nazwę mod
 </details>
 
 <details>
+<summary>Wyświetlacz pokazuje Stargate (lub inną aplikację) zamiast HA Panel</summary>
+
+Niektóre aplikacje zatrzymują HA Panel z zewnątrz – Shelly Stargate zrobił to na Wall Display XL po aktualizacji z chmury Shelly. Android nie uruchamia wtedy HA Panel ponownie sam. Od integracji 3.2.3b3 HA Panel to wykrywa: jeśli wyświetlacz pozostaje rozłączony, a aplikacja już nie działa, uruchamia ją ponownie przez sieciowe adb (po 2, 7 i 22 minutach) i pokazuje naprawę *HA Panel uruchomiony ponownie*. Jeśli adb jest nieosiągalne, pojawia się naprawa *HA Panel nie działa*: uruchom HA Panel na wyświetlaczu i pozostaw włączone sieciowe adb.
+
+</details>
+
+<details>
 <summary>Zgłaszanie problemów</summary>
 
 Pobierz diagnostykę wyświetlacza i utwórz zgłoszenie błędu: [Zgłaszanie problemów](Reporting-Issues.md).

@@ -106,6 +106,8 @@ class DeviceHub:
         self.setup_targets: dict[str, str] = {}
         self.pending: dict[str, dict[str, Any]] = {}
         self.rejected: set[str] = set()
+        # ab 3.2.3b3: Wache gegen fremden Force-Stop (revive.py), von async_setup_entry gesetzt
+        self.revive: Any = None
         self._loaded = False
 
     async def async_load(self) -> None:
@@ -425,6 +427,8 @@ class DeviceHub:
             entry["target"] = info.get("dashboard") or ""
         self.devices[dev_id] = entry
         self.online[dev_id] = send
+        if self.revive is not None:
+            self.revive.back(dev_id)
         self._save()
         self.sync_adb_ports()
         self._sync_sw_version(dev_id, entry.get("app_version"), entry.get("model"))
@@ -1361,6 +1365,8 @@ class DeviceHub:
                 self.devices[dev_id]["last_seen"] = dt_util.utcnow().isoformat()
                 self._save()
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+            if self.revive is not None:
+                self.revive.watch(dev_id)
 
     async def async_request(self, dev_id: str, payload: dict[str, Any], timeout: float = PREVIEW_TIMEOUT) -> dict[str, Any]:
         """Auftrag an ein verbundenes Gerät schicken und auf das Ergebnis warten."""

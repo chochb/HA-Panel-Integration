@@ -711,6 +711,14 @@
     "esp_wake_words_restart": {
       "title": "{display}: reinicia Home Assistant para la palabra de activación propia",
       "description": "La voz de {display} ahora funciona a través de su dispositivo ESPHome. La palabra de activación propia se copió a `{file}`: Home Assistant solo lee esa carpeta al iniciar. Tras reiniciar, elígela en *Palabra de activación* en el dispositivo ESPHome de la pantalla."
+    },
+    "app_revived": {
+      "title": "{display}: HA Panel reiniciado",
+      "description": "HA Panel en {display} ya no se ejecutaba ({when}): otra app lo había detenido (p. ej. Shelly Stargate tras una actualización en la nube). HA Panel lo volvió a iniciar por adb. No hay nada que hacer; ignora esta reparación después de leerla. Si se repite, por favor infórmalo."
+    },
+    "app_stopped": {
+      "title": "{display}: HA Panel no se está ejecutando",
+      "description": "HA Panel en {display} está desconectado desde {when} y no se pudo volver a iniciar: adb en la pantalla no es accesible. Inicia HA Panel en la pantalla (o reinicia la pantalla) y activa adb por red para que HA Panel pueda reiniciar la app por sí mismo la próxima vez."
     }
   },
   "exceptions": {

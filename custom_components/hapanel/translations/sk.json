@@ -796,6 +796,14 @@
     "esp_wake_words_restart": {
       "title": "{display}: reštartujte Home Assistant pre vlastné aktivačné slovo",
       "description": "Hlas na {display} teraz beží cez jeho zariadenie ESPHome. Vlastné aktivačné slovo bolo skopírované do `{file}` – Home Assistant číta tento priečinok len pri štarte. Po reštarte ho vyberte v *Aktivačné slovo* na zariadení ESPHome displeja."
+    },
+    "app_revived": {
+      "title": "{display}: HA Panel znova spustený",
+      "description": "HA Panel na {display} nebežal ({when}) – iná aplikácia ho zastavila (napr. Shelly Stargate po aktualizácii z cloudu). HA Panel ho znova spustil cez adb. Netreba nič robiť; po prečítaní túto opravu ignorujte. Ak sa to opakuje, nahláste to, prosím."
+    },
+    "app_stopped": {
+      "title": "{display}: HA Panel nebeží",
+      "description": "HA Panel na {display} je odpojený od {when} a nedal sa znova spustiť: adb na displeji nie je dostupné. Spustite HA Panel na displeji (alebo displej reštartujte) a zapnite sieťové adb, aby HA Panel mohol aplikáciu nabudúce reštartovať sám."
     }
   },
   "exceptions": {

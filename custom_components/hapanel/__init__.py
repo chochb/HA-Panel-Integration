@@ -199,6 +199,24 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     esp = esp_display.get_manager(hass)
     entry.async_on_unload(async_at_started(hass, callback(lambda _h: hass.async_create_task(esp.async_start()))))
     entry.async_on_unload(esp.stop)
+    # ab 3.2.3b3: Wache – HA Panel nach fremdem Force-Stop (z. B. Shelly Stargate) per adb wieder starten
+    from .revive import Revive
+
+    rev_hub = get_hub(hass)
+    rev_hub.revive = Revive(hass, rev_hub)
+
+    @callback
+    def _revive_start(_h: HomeAssistant) -> None:
+        for dev_id in list(rev_hub.devices):
+            rev_hub.revive.watch(dev_id)
+
+    @callback
+    def _revive_stop() -> None:
+        rev_hub.revive.stop()
+        rev_hub.revive = None
+
+    entry.async_on_unload(async_at_started(hass, _revive_start))
+    entry.async_on_unload(_revive_stop)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     checker = get_checker(hass)
     checker.async_start()

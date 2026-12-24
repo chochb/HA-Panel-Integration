@@ -711,6 +711,14 @@
     "esp_wake_words_restart": {
       "title": "{display}: uruchom ponownie Home Assistant dla własnego słowa aktywującego",
       "description": "Głos na {display} działa teraz przez jego urządzenie ESPHome. Własne słowo aktywujące skopiowano do `{file}` – Home Assistant czyta ten folder tylko przy starcie. Po ponownym uruchomieniu wybierz je w *Słowo aktywujące* na urządzeniu ESPHome wyświetlacza."
+    },
+    "app_revived": {
+      "title": "{display}: HA Panel uruchomiony ponownie",
+      "description": "HA Panel na {display} nie działał ({when}) – inna aplikacja go zatrzymała (np. Shelly Stargate po aktualizacji w chmurze). HA Panel uruchomił go ponownie przez adb. Nic nie trzeba robić; po przeczytaniu zignoruj tę naprawę. Jeśli zdarza się to często, zgłoś to."
+    },
+    "app_stopped": {
+      "title": "{display}: HA Panel nie działa",
+      "description": "HA Panel na {display} jest rozłączony od {when} i nie dało się go ponownie uruchomić: adb na wyświetlaczu jest nieosiągalne. Uruchom HA Panel na wyświetlaczu (lub uruchom wyświetlacz ponownie) i włącz sieciowe adb, aby następnym razem HA Panel mógł sam ponownie uruchomić aplikację."
     }
   },
   "exceptions": {

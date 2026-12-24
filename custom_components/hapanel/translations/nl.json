@@ -711,6 +711,14 @@
     "esp_wake_words_restart": {
       "title": "{display}: Home Assistant herstarten voor het eigen activeringswoord",
       "description": "Spraak op {display} loopt nu via het ESPHome-apparaat. Het eigen activeringswoord is gekopieerd naar `{file}` – Home Assistant leest die map alleen bij het opstarten. Kies het na een herstart onder *Activeringswoord* op het ESPHome-apparaat van het display."
+    },
+    "app_revived": {
+      "title": "{display}: HA Panel opnieuw gestart",
+      "description": "HA Panel op {display} draaide niet meer ({when}) – een andere app had het gestopt (bijv. Shelly Stargate na een cloud-update). HA Panel heeft het via adb opnieuw gestart. Niets te doen; negeer deze reparatie na het lezen. Gebeurt dit vaker, meld het dan."
+    },
+    "app_stopped": {
+      "title": "{display}: HA Panel draait niet",
+      "description": "HA Panel op {display} is sinds {when} niet verbonden en kon niet opnieuw worden gestart: adb op het display is niet bereikbaar. Start HA Panel op het display (of herstart het display) en schakel netwerk-adb in, zodat HA Panel de app de volgende keer zelf kan herstarten."
     }
   },
   "exceptions": {

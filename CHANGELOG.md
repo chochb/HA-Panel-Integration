@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.3b3
+
+Beta, contains 3.2.3b2. Use with app 3.4.3b2.
+
+### Improvements
+
+- **HA Panel restarts itself after being stopped from outside**: on a Shelly Wall Display XL, Shelly Stargate stopped HA Panel after an update from the Shelly cloud, and Android did not start it again – the display stayed on Stargate. If a display now stays disconnected and the app is no longer running, the integration starts it again via network adb (after 2, 7 and 22 minutes) and shows the repair *HA Panel restarted*. If adb is not reachable, the repair *HA Panel is not running* explains what to do. A running app (for example during a Wi-Fi dropout) is never touched.
+- **Wiki** (7 languages): *Troubleshooting* – display shows Stargate instead of HA Panel.
+
 ## 3.2.3b2
 
 Beta, contains 3.2.3b1. Use with app 3.4.3b1. Same fix as hotfix 3.2.2.1.

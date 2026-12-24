@@ -711,6 +711,14 @@
     "esp_wake_words_restart": {
       "title": "{display} : redémarrer Home Assistant pour le mot d'activation personnalisé",
       "description": "La voix de {display} passe désormais par son appareil ESPHome. Le mot d'activation personnalisé a été copié dans `{file}` – Home Assistant ne lit ce dossier qu'au démarrage. Après un redémarrage, choisissez-le sous *Mot d'activation* sur l'appareil ESPHome de l'écran."
+    },
+    "app_revived": {
+      "title": "{display} : HA Panel redémarré",
+      "description": "HA Panel sur {display} ne fonctionnait plus ({when}) – une autre application l'avait arrêté (p. ex. Shelly Stargate après une mise à jour cloud). HA Panel l'a relancé via adb. Rien à faire ; ignorez cette réparation après lecture. Si cela se répète, merci de le signaler."
+    },
+    "app_stopped": {
+      "title": "{display} : HA Panel ne fonctionne pas",
+      "description": "HA Panel sur {display} est déconnecté depuis {when} et n'a pas pu être relancé : adb sur l'écran n'est pas joignable. Lancez HA Panel sur l'écran (ou redémarrez l'écran) et activez adb réseau pour que HA Panel puisse relancer l'application lui-même la prochaine fois."
     }
   },
   "exceptions": {

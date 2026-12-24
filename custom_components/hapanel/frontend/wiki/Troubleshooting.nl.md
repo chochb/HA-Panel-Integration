@@ -134,6 +134,13 @@ Dat zijn Android-codenamen. HA Panel hernoemt zulke apparaten naar de modelnaam;
 </details>
 
 <details>
+<summary>Het display toont Stargate (of een andere app) in plaats van HA Panel</summary>
+
+Sommige apps stoppen HA Panel van buitenaf – Shelly Stargate deed dat op een Wall Display XL na een update vanuit de Shelly-cloud. Android start HA Panel dan niet vanzelf opnieuw. Vanaf integratie 3.2.3b3 merkt HA Panel dit: blijft een display losgekoppeld en draait de app niet meer, dan start het de app opnieuw via netwerk-adb (na 2, 7 en 22 minuten) en toont de reparatie *HA Panel opnieuw gestart*. Is adb niet bereikbaar, dan verschijnt de reparatie *HA Panel draait niet*: start HA Panel op het display en laat netwerk-adb ingeschakeld.
+
+</details>
+
+<details>
 <summary>Een probleem melden</summary>
 
 Download de diagnose van het display en open een bugmelding: [Een probleem melden](Reporting-Issues.md).

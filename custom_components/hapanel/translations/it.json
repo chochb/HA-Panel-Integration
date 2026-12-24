@@ -711,6 +711,14 @@
     "esp_wake_words_restart": {
       "title": "{display}: riavvia Home Assistant per la parola di attivazione personalizzata",
       "description": "La voce di {display} ora passa dal suo dispositivo ESPHome. La parola di attivazione personalizzata è stata copiata in `{file}`: Home Assistant legge questa cartella solo all'avvio. Dopo il riavvio sceglila in *Parola di attivazione* sul dispositivo ESPHome del display."
+    },
+    "app_revived": {
+      "title": "{display}: HA Panel riavviato",
+      "description": "HA Panel su {display} non era più in esecuzione ({when}): un'altra app lo aveva arrestato (ad es. Shelly Stargate dopo un aggiornamento cloud). HA Panel l'ha riavviato tramite adb. Nulla da fare; ignora questa riparazione dopo averla letta. Se succede spesso, segnalalo."
+    },
+    "app_stopped": {
+      "title": "{display}: HA Panel non è in esecuzione",
+      "description": "HA Panel su {display} è disconnesso dalle {when} e non è stato possibile riavviarlo: adb sul display non è raggiungibile. Avvia HA Panel sul display (o riavvia il display) e attiva adb di rete, così la prossima volta HA Panel potrà riavviare l'app da solo."
     }
   },
   "exceptions": {

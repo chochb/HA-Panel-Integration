@@ -796,6 +796,14 @@
     "esp_wake_words_restart": {
       "title": "{display}: restart Home Assistant for the custom wake word",
       "description": "Voice on {display} now runs through its ESPHome device. The custom wake word was copied to `{file}` – Home Assistant reads that folder only at startup. After a restart, pick it under *Wake word* on the ESPHome device of the display."
+    },
+    "app_revived": {
+      "title": "{display}: HA Panel restarted",
+      "description": "HA Panel on {display} was not running ({when}) – another app had stopped it (e.g. Shelly Stargate after a cloud update). HA Panel started it again via adb. Nothing to do; ignore this repair once you have seen it. If it keeps happening, please report it."
+    },
+    "app_stopped": {
+      "title": "{display}: HA Panel is not running",
+      "description": "HA Panel on {display} has been disconnected since {when} and could not be started again: adb on the display is not reachable. Start HA Panel on the display (or restart the display) and enable network adb so that HA Panel can restart the app by itself next time."
     }
   },
   "exceptions": {

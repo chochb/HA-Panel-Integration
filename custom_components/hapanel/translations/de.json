@@ -796,6 +796,14 @@
     "esp_wake_words_restart": {
       "title": "{display}: Home Assistant für das eigene Aktivwort neu starten",
       "description": "Die Sprache von {display} läuft jetzt über sein ESPHome-Gerät. Das eigene Aktivwort wurde nach `{file}` kopiert – Home Assistant liest diesen Ordner nur beim Start. Nach einem Neustart ist es am ESPHome-Gerät des Displays unter *Aktivierungswort* wählbar."
+    },
+    "app_revived": {
+      "title": "{display}: HA Panel neu gestartet",
+      "description": "HA Panel auf {display} lief nicht mehr ({when}) – eine andere App hatte es beendet (z. B. Shelly Stargate nach einem Cloud-Update). HA Panel hat es per adb wieder gestartet. Nichts zu tun; nach dem Lesen diese Reparatur ignorieren. Wenn das öfter passiert, bitte melden."
+    },
+    "app_stopped": {
+      "title": "{display}: HA Panel läuft nicht",
+      "description": "HA Panel auf {display} ist seit {when} getrennt und ließ sich nicht wieder starten: adb am Display ist nicht erreichbar. HA Panel am Display starten (oder das Display neu starten) und Netz-adb einschalten, damit HA Panel die App beim nächsten Mal selbst neu starten kann."
     }
   },
   "exceptions": {
