@@ -568,8 +568,37 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
     monkeypatch.setattr(installer, "async_install", fake_install)
     await hass.services.async_call("update", "install", {"entity_id": ent}, blocking=True)
     assert calls == [("192.0.2.120", None, True)]
+    # ab 3.2.3b2: App-Neustart → kurz „nicht verfügbar“ (HAs Sprach-Einrichtungsdialog wartet darauf), bis die App
+    # die neue Version meldet und die Mindestzeit vorbei ist
+    from datetime import timedelta
+
+    from homeassistant.util import dt as dt_util
+    from pytest_homeassistant_custom_component.common import async_fire_time_changed
+
+    from custom_components.hapanel import update as upd_mod
+
+    assert hass.states.get(ent).state == "unavailable"
+    await device2.send_json({"id": 3, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.08",
+                             "network": {"ip": "192.0.2.120"}})
+    assert (await device2.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert hass.states.get(ent).state == "unavailable"  # Mindestzeit noch nicht vorbei
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=upd_mod.RESTART_MIN_S + 1))
+    await hass.async_block_till_done()
     st = hass.states.get(ent)
+    assert st.state == "off"
     assert st.attributes["last_install_adb"] == "own" and st.attributes["last_install_version"] == "1.08"
+    # zurück auf 1.07 für die weiteren Schritte
+    await device2.send_json({"id": 4, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "1.07",
+                             "network": {"ip": "192.0.2.120"}})
+    assert (await device2.receive_json())["success"]
+    await hass.async_block_till_done()
+    # meldet sich die App nicht mit der neuen Version: spätestens nach RESTART_MAX_S wieder verfügbar
+    await hass.services.async_call("update", "install", {"entity_id": ent}, blocking=True)
+    assert hass.states.get(ent).state == "unavailable"
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=upd_mod.RESTART_MAX_S + 1))
+    await hass.async_block_till_done()
+    assert hass.states.get(ent).state == "on"
 
     # APK passt nicht zur Versionsdatei: nicht installieren
     monkeypatch.undo()

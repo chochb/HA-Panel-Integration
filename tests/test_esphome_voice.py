@@ -261,10 +261,52 @@ async def test_rest_of_esphome_entities_get_ha_panel_prefix(hass):
         made[obj] = entreg.async_get_or_create(dom, "esphome", f"{MAC}-{key}", device_id=esp_dev.id,
                                                config_entry=esp_entry, suggested_object_id=obj)
     taken = entreg.async_get_or_create("timer_list", "other", "x", suggested_object_id="wz_xl_timer")
-    esphome_voice._name_rest(hass, entreg, "d1", esp_dev, {"satellite": sat.entity_id})
+    pairs = esphome_voice._name_rest(hass, entreg, "d1", esp_dev, {"satellite": sat.entity_id})
+    assert esphome_voice._apply(hass, entreg, pairs)  # Eintrag nicht geladen: gleich umbenannt
     assert entreg.async_get("select.wz_xl_aktivierungswort").unique_id == f"{MAC}-wake_word"
     assert entreg.async_get("select.wz_xl_aktivierungswort_2").unique_id == f"{MAC}-wake_word_2"
     assert entreg.async_get("switch.wz_xl_bluetooth_proxy").platform == "esphome"
     assert entreg.async_get(taken.entity_id).platform == "other"  # belegt → bleibt
     assert entreg.async_get("timer_list.xl_timer") is not None
     assert entreg.async_get(sat.entity_id) is not None  # alte IDs bleiben
+
+
+async def test_rename_only_with_esphome_entry_unloaded(hass, monkeypatch):
+    """Ab 3.2.3b2: geladener ESPHome-Eintrag → entladen, umbenennen, wieder laden (sonst toter Satellit nach
+    Neuverbinden der App, „…-assist_satellite already exists“)."""
+    from homeassistant.config_entries import ConfigEntryState
+
+    esp_entry = MockConfigEntry(domain="esphome", data={})
+    esp_entry.add_to_hass(hass)
+    esp_entry.mock_state(hass, ConfigEntryState.LOADED)
+    entreg = er.async_get(hass)
+    sat = entreg.async_get_or_create("assist_satellite", "esphome", f"{MAC}-assist_satellite", config_entry=esp_entry,
+                                     suggested_object_id="xl_assist_satellite")
+    import asyncio
+
+    steps: list[str] = []
+    gate = asyncio.Event()
+
+    async def unload(entry_id):
+        await gate.wait()
+        steps.append(f"unload:{entreg.async_get(sat.entity_id) is not None}")
+        esp_entry.mock_state(hass, ConfigEntryState.NOT_LOADED)
+        return True
+
+    async def setup(entry_id):
+        steps.append(f"setup:{entreg.async_get('assist_satellite.wz_xl_sprachassistent') is not None}")
+        esp_entry.mock_state(hass, ConfigEntryState.LOADED)
+        return True
+
+    monkeypatch.setattr(esphome_voice, "OFFLINE_DELAY_S", 0)
+    monkeypatch.setattr(hass.config_entries, "async_unload", unload)
+    monkeypatch.setattr(hass.config_entries, "async_setup", setup)
+    pairs = [(sat.entity_id, "assist_satellite.wz_xl_sprachassistent")]
+    assert not esphome_voice._apply(hass, entreg, pairs)  # läuft im Hintergrund
+    assert not esphome_voice._apply(hass, entreg, pairs)  # kein zweites Entladen
+    assert entreg.async_get(sat.entity_id) is not None  # im Betrieb nicht umbenannt
+    gate.set()
+    await hass.async_block_till_done()
+    assert steps == ["unload:True", "setup:True"]
+    assert entreg.async_get("assist_satellite.wz_xl_sprachassistent").unique_id == f"{MAC}-assist_satellite"
+    assert not esphome_voice._OFFLINE
