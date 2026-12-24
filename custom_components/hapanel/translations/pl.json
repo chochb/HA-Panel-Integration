@@ -766,7 +766,7 @@
       "message": "HA Panel nie jest skonfigurowany."
     },
     "install_adb_unauthorized": {
-      "message": "{display}: dostęp adb nie jest jeszcze dozwolony na wyświetlaczu ({host}) – potwierdź monit na wyświetlaczu."
+      "message": "{display}: debugowanie USB nie jest dozwolone na wyświetlaczu ({host}), dlatego aplikacji nie można zainstalować przez adb. Potwierdź „Zezwolić na debugowanie USB?” na wyświetlaczu (zaznacz „Zawsze zezwalaj”) i zainstaluj ponownie. Wyświetlacze mogą zapomnieć to zezwolenie, np. po aktualizacji oprogramowania."
     },
     "install_adb_unreachable": {
       "message": "{display}: adb nieosiągalne ({host}, port 5555)."

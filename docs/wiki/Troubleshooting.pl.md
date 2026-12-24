@@ -25,7 +25,7 @@ Wpisz port w **HA Panel › wyświetlacz › System › Zdalna konserwacja › P
 <details>
 <summary>Naprawa „zezwól na dostęp adb na wyświetlaczu”</summary>
 
-Potwierdź „Zezwolić na debugowanie USB?” opcją *Zawsze zezwalaj*. Jeśli się nie pojawia: uruchom akcję **HA Panel: allow adb access**.
+Potwierdź „Zezwolić na debugowanie USB?” opcją *Zawsze zezwalaj*. Jeśli się nie pojawia: uruchom akcję **HA Panel: allow adb access**. Jeśli aktualizacja aplikacji kończy się błędem „debugowanie USB nie jest dozwolone”, przyczyna jest ta sama: wyświetlacze mogą zapomnieć zezwolenie, np. po aktualizacji oprogramowania.
 
 </details>
 

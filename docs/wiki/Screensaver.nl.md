@@ -19,6 +19,7 @@ Als niemand het display aanraakt, toont het in plaats daarvan een klok, foto’s
 | Als … | dan … |
 |---|---|
 | je het weer buiten als beeld wilt | *Foto's* › bron **Weer**, **Bewegend weer** aan |
+| je komende afspraken en taken op de schermbeveiliging wilt | kaart *Schermbeveiliging* › **Afspraken en taken**: agenda's, takenlijsten, weergavetijd |
 | je een eigen weerstation hebt | kaart *Schermbeveiliging* › Weer › **Weerstation**: temperatuur, luchtvochtigheid, regensensor |
 | je van natuur- of stadsfoto’s houdt | bron **Thema** (gratis Pixabay-sleutel) |
 | je eigen foto’s in HA, Immich of Google Foto’s hebt | bron **Eigen** › mediamappen |
@@ -89,6 +90,27 @@ Naast de weerentiteit kun je per display sensoren van je eigen weerstation kieze
 | Regen | corrigeert de toestand: meldt droog terwijl de dienst regen zegt → wolken in plaats van regen (onweer blijft onweer, natte sneeuw wordt sneeuw); meldt regen terwijl de dienst droog zegt → regen. Geldt voor foto, bewegend weer en symbool |
 
 Toestand, verwachting en weerfoto's komen nog steeds van de weerentiteit. Een regensensor kan een binaire sensor zijn (aan = regen) of een sensor met regenintensiteit, bijv. mm/h (boven 0 = regen); een dagtotaal is niet geschikt. Zolang een sensor niet beschikbaar is, geldt de waarde van de weerentiteit. Vereist app 3.3.5 of nieuwer.
+
+</details>
+
+<details>
+<summary>Afspraken en taken</summary>
+
+Kaart *Schermbeveiliging* › **Afspraken en taken** toont afspraken uit agenda's en open items uit takenlijsten direct op de schermbeveiliging, elk met symbool, titel en tijd. Per display tot 8 agenda's en 8 takenlijsten. Positie en grootte zoals bij de andere inhoud (*Indeling*).
+
+**Wanneer een item verschijnt** (*Weergavetijd*):
+
+| Instelling | Effect |
+|---|---|
+| Vooraf tonen | het item verschijnt zo lang vóór het begin (afspraak) of de vervaldatum (taak), bijv. 1 dag; standaard 1 u |
+| Achteraf tonen | het blijft zo lang na het einde; standaard uit |
+| Tonen tot | *Einde*: tot het einde van de afspraak plus *Achteraf tonen*; *Begin*: vanaf het begin alleen *Achteraf tonen* |
+| Achterstallige houden | achterstallige taken blijven (gemarkeerd) zichtbaar tot ze klaar zijn; standaard aan |
+| Taken zonder datum | standaard uit; dan alleen met `[show always]` |
+
+**Per item** overschrijft een regel in de beschrijving de tijden: `[show -1d +2h]` (1 dag vooraf, 2 uur achteraf), `[show always]`. Eenheden: `d`, `h`, `m` (ook `HH:MM`). Een taak met alleen een datum geldt de hele dag.
+
+*Weergave*: *Maximaal* 1–10 items (achterstallige eerst, dan op tijd), *Dagen vooruit* = hoe ver afspraken worden geladen. Zonder zichtbaar item verdwijnt het blok. De schermbeveiliging tekent alleen opnieuw als een item verschijnt of verdwijnt (en om middernacht), niet elke minuut. Vereist app 3.4.2b6 of nieuwer.
 
 </details>
 

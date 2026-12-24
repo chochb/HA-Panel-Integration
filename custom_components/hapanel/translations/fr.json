@@ -766,7 +766,7 @@
       "message": "HA Panel n'est pas configuré."
     },
     "install_adb_unauthorized": {
-      "message": "{display} : l'accès adb n'est pas encore autorisé sur l'écran ({host}) – confirmez la demande sur l'écran."
+      "message": "{display} : le débogage USB n'est pas autorisé sur l'écran ({host}), l'application ne peut donc pas être installée via adb. Confirmez « Autoriser le débogage USB ? » sur l'écran (cochez « Toujours autoriser »), puis relancez l'installation. Un écran peut oublier cette autorisation, p. ex. après une mise à jour du firmware."
     },
     "install_adb_unreachable": {
       "message": "{display} : adb non joignable ({host}, port 5555)."

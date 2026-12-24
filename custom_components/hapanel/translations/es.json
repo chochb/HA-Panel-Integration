@@ -766,7 +766,7 @@
       "message": "HA Panel no está configurado."
     },
     "install_adb_unauthorized": {
-      "message": "{display}: el acceso adb aún no está permitido en la pantalla ({host}); confirma la solicitud en la pantalla."
+      "message": "{display}: la depuración USB no está permitida en la pantalla ({host}), por eso la app no se puede instalar por adb. Confirma «¿Permitir depuración USB?» en la pantalla (marca «Permitir siempre») e instala de nuevo. Las pantallas pueden olvidar este permiso, p. ej. tras una actualización de firmware."
     },
     "install_adb_unreachable": {
       "message": "{display}: adb no accesible ({host}, puerto 5555)."

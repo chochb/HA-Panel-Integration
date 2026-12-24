@@ -25,7 +25,7 @@ Vul de poort in bij **HA Panel › display › Systeem › Onderhoud op afstand 
 <details>
 <summary>Reparatie „adb-toegang op het display toestaan”</summary>
 
-Bevestig „USB-foutopsporing toestaan?” met *Altijd toestaan*. Geen vraag: voer de actie **HA Panel: allow adb access** uit.
+Bevestig „USB-foutopsporing toestaan?” met *Altijd toestaan*. Geen vraag: voer de actie **HA Panel: allow adb access** uit. Mislukt een app-update met „USB-foutopsporing is niet toegestaan”, dan is de oorzaak dezelfde: displays kunnen de toestemming vergeten, bijv. na een firmware-update.
 
 </details>
 

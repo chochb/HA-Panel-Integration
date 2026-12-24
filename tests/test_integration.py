@@ -2587,3 +2587,35 @@ def test_popup_style_validation() -> None:
     assert layout.popup_style({"auto_close": 0}) == {"auto_close": 0}
     with pytest.raises(ValueError):
         layout.popup_style("[1]")
+
+
+async def test_install_lost_usb_debugging(hass: HomeAssistant, monkeypatch) -> None:
+    """Int#65: Installation scheitert, weil das Display die USB-Debugging-Freigabe vergessen hat → klarer Hinweis."""
+    from pathlib import Path
+
+    import pytest
+    from homeassistant.exceptions import ServiceValidationError
+
+    from custom_components.hapanel import adb as adb_mod, installer
+
+    await _setup(hass)
+    apk = Path(hass.config.path("hapanel"))
+    apk.mkdir(parents=True, exist_ok=True)
+    (apk / "hapanel.apk").write_bytes(b"APK")
+
+    class Adb:
+        async def async_install_apk(self, data, progress=None):
+            raise RuntimeError("closed")
+
+    state = {"n": 0}
+
+    async def check(_hass, host, auth_timeout=1.0):
+        state["n"] += 1
+        return "ok" if state["n"] == 1 else "unauthorized"
+
+    monkeypatch.setattr(adb_mod, "async_check", check)
+    monkeypatch.setattr(installer, "_OwnAdb", lambda _hass, _host: Adb())
+    with pytest.raises(ServiceValidationError) as err:
+        await installer.async_install(hass, "192.0.2.120", None, update_only=True, title="X2i")
+    assert err.value.translation_key == "install_adb_unauthorized"
+    assert err.value.translation_placeholders == {"display": "X2i", "host": "192.0.2.120"}

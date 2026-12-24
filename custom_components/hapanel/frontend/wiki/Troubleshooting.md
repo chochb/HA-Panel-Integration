@@ -25,7 +25,7 @@ Enter the port in **HA Panel › display › System › Remote maintenance › a
 <details>
 <summary>Repair “allow adb access on the display”</summary>
 
-Confirm “Allow USB debugging?” with *Always allow*. No prompt shown: run the action **HA Panel: allow adb access**.
+Confirm “Allow USB debugging?” with *Always allow*. No prompt shown: run the action **HA Panel: allow adb access**. An app update that fails with “USB debugging is not allowed” has the same cause: displays can forget the permission, e.g. after a firmware update.
 
 </details>
 

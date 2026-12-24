@@ -25,7 +25,7 @@ Saisissez le port dans **HA Panel › écran › Système › Maintenance à dis
 <details>
 <summary>Réparation « autoriser l’accès adb sur le panneau »</summary>
 
-Confirmez « Autoriser le débogage USB ? » avec *Toujours autoriser*. Pas de demande : lancez l’action **HA Panel: allow adb access**.
+Confirmez « Autoriser le débogage USB ? » avec *Toujours autoriser*. Pas de demande : lancez l’action **HA Panel: allow adb access**. Une mise à jour de l’app qui échoue avec « le débogage USB n'est pas autorisé » a la même cause : un écran peut oublier l’autorisation, p. ex. après une mise à jour du firmware.
 
 </details>
 

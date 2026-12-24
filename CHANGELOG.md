@@ -3,6 +3,18 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.3b1
+
+Use with app 3.4.3b1. Builds on 3.2.2 and contains the screensaver content of 3.2.2b5 (not part of 3.2.2).
+
+### New features
+
+- **Events & to-dos on the screensaver**: new screensaver content *Events & to-dos* (card *Screensaver*). Pick up to 8 calendars and 8 to-do lists; entries show from *Show before* their start or due time until *Show after* their end (*Show until*: end or start). A line like `[show -1d +2h]` or `[show always]` in an entry's description overrides the times. Overdue to-dos stay, to-dos without a date are hidden by default, at most 1–10 entries, position and size like the other contents. Wiki: [Screensaver](https://github.com/chochb/HA-Panel-Integration/wiki/Screensaver).
+
+### Bug fixes
+
+- **App update without USB debugging permission** ([#65](https://github.com/chochb/HA-Panel-Integration/issues/65)): when a display has forgotten the “Allow USB debugging?” permission (e.g. after a firmware update), the update now says so and what to do, instead of failing with “Invalid JSON”.
+
 ## 3.2.2
 
 Stable release of 3.2.2b1–3.2.2b3. Works with app 3.3.4 and later; the voice assistant via ESPHome needs app 3.4.2 (older apps keep the voice path of the integration), app 3.4.2 recommended.

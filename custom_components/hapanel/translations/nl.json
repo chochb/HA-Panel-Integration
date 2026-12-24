@@ -766,7 +766,7 @@
       "message": "HA Panel is niet ingesteld."
     },
     "install_adb_unauthorized": {
-      "message": "{display}: adb-toegang is nog niet toegestaan op het display ({host}) – bevestig de vraag op het display."
+      "message": "{display}: USB-foutopsporing is niet toegestaan op het display ({host}), daarom kan de app niet via adb worden geïnstalleerd. Bevestig „USB-foutopsporing toestaan?” op het display (vink „Altijd toestaan” aan) en installeer opnieuw. Displays kunnen deze toestemming vergeten, bijv. na een firmware-update."
     },
     "install_adb_unreachable": {
       "message": "{display}: adb niet bereikbaar ({host}, poort 5555)."

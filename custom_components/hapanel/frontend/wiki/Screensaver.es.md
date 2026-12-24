@@ -19,6 +19,7 @@ Cuando nadie toca la pantalla, muestra en su lugar un reloj, fotos, el tiempo an
 | Si … | entonces … |
 |---|---|
 | quieres ver el tiempo de fuera como imagen | *Fotos* › fuente **Tiempo**, **Tiempo animado** activado |
+| quieres ver próximas citas y tareas en el salvapantallas | tarjeta *Salvapantallas* › **Citas y tareas**: calendarios, listas de tareas, tiempo de visualización |
 | tienes tu propia estación meteorológica | tarjeta *Salvapantallas* › Tiempo › **Estación meteorológica**: temperatura, humedad, sensor de lluvia |
 | te gustan las fotos de naturaleza o ciudad | fuente **Tema** (clave gratuita de Pixabay) |
 | tienes tus fotos en HA, Immich o Google Fotos | fuente **Propias** › carpetas multimedia |
@@ -90,6 +91,27 @@ Junto a la entidad del tiempo puedes elegir, por pantalla, sensores de tu propia
 | Lluvia | corrige el estado: indica seco pero el servicio dice lluvia → nubes en vez de lluvia (la tormenta sigue siendo tormenta, el aguanieve pasa a nieve); indica lluvia pero el servicio dice seco → lluvia. Vale para la foto, el tiempo animado y el icono |
 
 El estado, la previsión y las fotos del tiempo siguen viniendo de la entidad del tiempo. Un sensor de lluvia puede ser un sensor binario (encendido = lluvia) o un sensor con intensidad de lluvia, p. ej. mm/h (por encima de 0 = lluvia); un total diario no sirve. Mientras un sensor no está disponible, vale el valor de la entidad del tiempo. Requiere la app 3.3.5 o posterior.
+
+</details>
+
+<details>
+<summary>Citas y tareas</summary>
+
+La tarjeta *Salvapantallas* › **Citas y tareas** muestra citas de calendarios y tareas abiertas de listas directamente en el salvapantallas, cada una con símbolo, título y hora. Hasta 8 calendarios y 8 listas de tareas por pantalla. Posición y tamaño como en los demás contenidos (*Disposición*).
+
+**Cuándo aparece una entrada** (*Tiempo de visualización*):
+
+| Ajuste | Efecto |
+|---|---|
+| Mostrar antes | la entrada aparece este tiempo antes del inicio (cita) o del vencimiento (tarea), p. ej. 1 día; por defecto 1 h |
+| Mostrar después | sigue este tiempo tras el final; desactivado por defecto |
+| Mostrar hasta | *Final*: hasta el final de la cita más *Mostrar después*; *Inicio*: desde el inicio solo *Mostrar después* |
+| Mantener vencidas | las tareas vencidas siguen visibles (marcadas) hasta completarlas; activado por defecto |
+| Tareas sin fecha | desactivado por defecto; entonces solo con `[show always]` |
+
+**Por entrada**, una línea en la descripción sustituye los tiempos: `[show -1d +2h]` (1 día antes, 2 horas después), `[show always]`. Unidades: `d`, `h`, `m` (también `HH:MM`). Una tarea con solo fecha cuenta todo el día.
+
+*Apariencia*: *Como máximo* 1–10 entradas (vencidas primero, luego por hora), *Días de antelación* = hasta dónde se cargan las citas. Sin entradas visibles, el bloque desaparece. El salvapantallas solo redibuja cuando una entrada aparece o desaparece (y a medianoche), no cada minuto. Requiere la app 3.4.2b6 o posterior.
 
 </details>
 

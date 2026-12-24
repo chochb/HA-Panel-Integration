@@ -118,7 +118,10 @@ class PanelUpdate(DisplayEntity, UpdateEntity):
 
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
         # eigener adb-Zugang über die IP aus der Anmeldung (ab 0.31.0)
-        names: dict[str, Any] = {"host": (self.dev.get("network") or {}).get("ip"), "title": _info_name(self.device_info)}
+        # Anzeigename nur als Text (ab 3.2.3b1, Int#65: sonst kann die Fehlermeldung nicht als JSON zurück, „Invalid JSON“)
+        title = _info_name(self.device_info)
+        title = title if isinstance(title, str) and title else str(self.dev.get("name") or "").split(" · ")[0] or None
+        names: dict[str, Any] = {"host": (self.dev.get("network") or {}).get("ip"), "title": title}
         apk_name, info_name = dist.channel_names(dist.pick(self._stable, self._beta, self.channel)[1])
         names.update(apk_name=apk_name, info_name=info_name)
         if version and version != self.latest_version:

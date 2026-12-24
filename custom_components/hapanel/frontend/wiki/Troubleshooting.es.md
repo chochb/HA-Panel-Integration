@@ -25,7 +25,7 @@ Introduce el puerto en **HA Panel › pantalla › Sistema › Mantenimiento rem
 <details>
 <summary>Reparación «permitir acceso adb en la pantalla»</summary>
 
-Confirma «¿Permitir depuración USB?» con *Permitir siempre*. Si no aparece: ejecuta la acción **HA Panel: allow adb access**.
+Confirma «¿Permitir depuración USB?» con *Permitir siempre*. Si no aparece: ejecuta la acción **HA Panel: allow adb access**. Si una actualización de la app falla con «la depuración USB no está permitida», la causa es la misma: las pantallas pueden olvidar el permiso, p. ej. tras una actualización de firmware.
 
 </details>
 

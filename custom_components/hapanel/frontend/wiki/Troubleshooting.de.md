@@ -25,7 +25,7 @@ Port unter **HA Panel › Display › System › Fernwartung › adb-Port** eint
 <details>
 <summary>Reparatur „adb-Zugriff am Display erlauben“</summary>
 
-„USB-Debugging zulassen?“ mit *Immer zulassen* bestätigen. Kommt keine Abfrage: Aktion **HA Panel: adb-Zugriff erlauben** ausführen.
+„USB-Debugging zulassen?“ mit *Immer zulassen* bestätigen. Kommt keine Abfrage: Aktion **HA Panel: adb-Zugriff erlauben** ausführen. Scheitert ein App-Update mit „USB-Debugging ist am Display nicht freigegeben“, ist das dieselbe Ursache: Displays können die Freigabe vergessen, z. B. nach einem Firmware-Update.
 
 </details>
 

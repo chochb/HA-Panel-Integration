@@ -109,9 +109,9 @@ async def async_channel(hass: HomeAssistant, host: str | None, title: str) -> An
     if state == "unauthorized":
         # Freigabe-Abfrage steht jetzt am Display: Hinweis als Reparatur
         ir.async_create_issue(hass, DOMAIN, issue_id, is_fixable=False, is_persistent=False, severity=ir.IssueSeverity.WARNING,
-                              translation_key="adb_unauthorized", translation_placeholders={"display": title, "host": host or "?"})
+                              translation_key="adb_unauthorized", translation_placeholders={"display": str(title), "host": str(host or "?")})
     raise ServiceValidationError(translation_domain=DOMAIN, translation_key=f"install_adb_{state}",
-                                 translation_placeholders={"display": title, "host": host or "?"})
+                                 translation_placeholders={"display": str(title), "host": str(host or "?")})
 
 
 # Rechte für den eigenen Start (App ab 1.39, Autostart.kt). Jeder Schritt einzeln und ohne Abbruch bei Fehlern:
@@ -292,6 +292,10 @@ async def async_install(hass: HomeAssistant, host: str, dashboard: str | None, u
         # ab 0.43.1: ist die Zielversion trotz Fehler schon installiert, gilt die Installation als erfolgt
         if info and info.get("version") and await _async_installed_version(adb) == str(info["version"]):
             _LOGGER.warning("Installation auf %s meldete %s, Version %s ist aber installiert", host, err, info["version"])
+        elif await adb_mod.async_check(hass, host) == "unauthorized":
+            # ab 3.2.3b1 (Int#65): Freigabe „USB-Debugging zulassen?“ fehlt (z. B. nach Firmware-Update vergessen) –
+            # klarer Hinweis statt des rohen adb-Fehlers
+            await async_channel(hass, host, title or "?")
         else:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="install_failed",
                                      translation_placeholders={"error": str(err) or type(err).__name__}) from err

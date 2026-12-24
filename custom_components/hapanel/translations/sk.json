@@ -851,7 +851,7 @@
       "message": "HA Panel nie je nastavený."
     },
     "install_adb_unauthorized": {
-      "message": "{display}: prístup adb ešte nie je na displeji povolený ({host}) – potvrďte výzvu na displeji."
+      "message": "{display}: ladenie USB nie je na displeji povolené ({host}), preto sa aplikácia nedá nainštalovať cez adb. Na displeji potvrďte „Povoliť ladenie USB?“ (zaškrtnite „Vždy povoliť“) a inštalujte znova. Displeje môžu toto povolenie zabudnúť, napr. po aktualizácii firmvéru."
     },
     "install_adb_unreachable": {
       "message": "{display}: adb nie je dostupné ({host}, port 5555)."

@@ -851,7 +851,7 @@
       "message": "HA Panel ist nicht eingerichtet."
     },
     "install_adb_unauthorized": {
-      "message": "{display}: adb-Zugang ist am Display noch nicht freigegeben ({host}) – Abfrage am Display bestätigen."
+      "message": "{display}: USB-Debugging ist am Display nicht freigegeben ({host}), deshalb kann die App nicht über adb installiert werden. Am Display „USB-Debugging zulassen?“ bestätigen („Immer zulassen“ anhaken) und neu installieren. Displays können diese Freigabe vergessen, z. B. nach einem Firmware-Update."
     },
     "install_adb_unreachable": {
       "message": "{display}: adb nicht erreichbar ({host}, Port 5555)."

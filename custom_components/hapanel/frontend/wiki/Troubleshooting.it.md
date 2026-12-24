@@ -25,7 +25,7 @@ Inserisci la porta in **HA Panel › display › Sistema › Manutenzione remota
 <details>
 <summary>Riparazione «consenti l’accesso adb sul display»</summary>
 
-Conferma «Consentire il debug USB?» con *Consenti sempre*. Nessuna richiesta: esegui l’azione **HA Panel: allow adb access**.
+Conferma «Consentire il debug USB?» con *Consenti sempre*. Nessuna richiesta: esegui l’azione **HA Panel: allow adb access**. Se un aggiornamento dell’app fallisce con «il debug USB non è consentito», la causa è la stessa: i display possono dimenticare il permesso, ad es. dopo un aggiornamento del firmware.
 
 </details>
 

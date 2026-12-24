@@ -28,5 +28,5 @@
     "mini-racer==0.14.1",
     "quickjs-ng==0.18.0.2"
   ],
-  "version": "3.2.2"
+  "version": "3.2.3b1"
 }

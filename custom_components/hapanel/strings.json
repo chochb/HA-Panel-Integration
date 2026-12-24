@@ -848,7 +848,7 @@
       "message": "HA Panel is not set up."
     },
     "install_adb_unauthorized": {
-      "message": "{display}: adb access is not yet allowed on the display ({host}) – confirm the prompt on the display."
+      "message": "{display}: USB debugging is not allowed on the display ({host}), so the app cannot be installed over adb. Confirm \"Allow USB debugging?\" on the display (tick \"Always allow\"), then install again. Displays can forget this permission, e.g. after a firmware update."
     },
     "install_adb_unreachable": {
       "message": "{display}: adb not reachable ({host}, port 5555)."

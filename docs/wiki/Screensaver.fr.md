@@ -19,6 +19,7 @@ Quand personne ne touche le panneau, il affiche à la place une horloge, des pho
 | Si … | alors … |
 |---|---|
 | vous voulez voir la météo du dehors en image | *Photos* › source **Météo**, **Météo animée** activée |
+| vous voulez les prochains rendez-vous et tâches sur l'économiseur | carte *Économiseur d'écran* › **Rendez-vous et tâches** : calendriers, listes de tâches, durée d'affichage |
 | vous avez votre propre station météo | carte *Écran de veille* › Météo › **Station météo** : température, humidité, capteur de pluie |
 | vous aimez les photos de nature ou de ville | source **Thème** (clé Pixabay gratuite) |
 | vous avez vos photos dans HA, Immich ou Google Photos | source **Personnelles** › dossiers multimédias |
@@ -90,6 +91,27 @@ En plus de l'entité météo, vous pouvez choisir par écran des capteurs de vot
 | Pluie | corrige l'état : indique sec alors que le service annonce de la pluie → nuages au lieu de pluie (l'orage reste un orage, la neige fondue devient neige) ; indique de la pluie alors que le service annonce sec → pluie. Vaut pour la photo, la météo animée et l'icône |
 
 L'état, les prévisions et les photos météo viennent toujours de l'entité météo. Un capteur de pluie peut être un capteur binaire (activé = pluie) ou un capteur d'intensité de pluie, p. ex. mm/h (au-dessus de 0 = pluie) ; un cumul journalier ne convient pas. Tant qu'un capteur est indisponible, la valeur de l'entité météo s'applique. Nécessite l'app 3.3.5 ou plus récente.
+
+</details>
+
+<details>
+<summary>Rendez-vous et tâches</summary>
+
+La carte *Économiseur d'écran* › **Rendez-vous et tâches** affiche les rendez-vous des calendriers et les tâches ouvertes des listes directement sur l'économiseur, chacun avec symbole, titre et heure. Jusqu'à 8 calendriers et 8 listes de tâches par écran. Position et taille comme pour les autres contenus (*Disposition*).
+
+**Quand une entrée apparaît** (*Durée d'affichage*) :
+
+| Réglage | Effet |
+|---|---|
+| Afficher avant | l'entrée apparaît ce temps avant le début (rendez-vous) ou l'échéance (tâche), p. ex. 1 jour ; par défaut 1 h |
+| Afficher après | elle reste ce temps après la fin ; désactivé par défaut |
+| Afficher jusqu'à | *Fin* : jusqu'à la fin du rendez-vous plus *Afficher après* ; *Début* : à partir du début, seulement *Afficher après* |
+| Garder les tâches en retard | les tâches en retard restent visibles (marquées) jusqu'à ce qu'elles soient faites ; activé par défaut |
+| Tâches sans date | désactivé par défaut ; alors seulement avec `[show always]` |
+
+**Par entrée**, une ligne dans la description remplace les durées : `[show -1d +2h]` (1 jour avant, 2 heures après), `[show always]`. Unités : `d`, `h`, `m` (aussi `HH:MM`). Une tâche avec seulement une date vaut pour toute la journée.
+
+*Apparence* : *Au maximum* 1–10 entrées (en retard d'abord, puis par heure), *Jours à l'avance* = jusqu'où les rendez-vous sont chargés. Sans entrée visible, le bloc disparaît. L'économiseur ne redessine que lorsqu'une entrée apparaît ou disparaît (et à minuit), pas chaque minute. Nécessite l'app 3.4.2b6 ou plus récente.
 
 </details>
 
