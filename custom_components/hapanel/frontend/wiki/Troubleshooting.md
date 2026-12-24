@@ -53,7 +53,7 @@ Update the integration: from 3.2.2b2 the old entity IDs come back at the next Ho
 <details>
 <summary>Log: “…-assist_satellite already exists - ignoring”</summary>
 
-Harmless. When the display reconnects, ESPHome announces the satellite again and Home Assistant ignores the duplicate; the satellite keeps working.
+Up to integration 3.2.3b1 this can mean a dead satellite: after the move to ESPHome, the next app restart (for example an app update) leaves an old copy of the satellite behind. The display hears the wake word, but Home Assistant starts nothing and announcements do not arrive. Fix: restart Home Assistant once. From 3.2.3b2 the integration renames the entities only while the ESPHome entry is unloaded, so this no longer happens.
 
 </details>
 

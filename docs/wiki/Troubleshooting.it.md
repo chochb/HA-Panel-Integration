@@ -53,7 +53,7 @@ Aggiorna l’integrazione: dalla 3.2.2b2 i vecchi ID entità tornano al successi
 <details>
 <summary>Log: “…-assist_satellite already exists - ignoring”</summary>
 
-Innocuo. Quando il display si riconnette, ESPHome annuncia di nuovo il satellite e Home Assistant ignora il duplicato; il satellite continua a funzionare.
+Fino all’integrazione 3.2.3b1 può significare un satellite morto: dopo il passaggio a ESPHome, il riavvio successivo dell’app (ad esempio un aggiornamento) lascia una vecchia copia del satellite. Il display sente la parola di attivazione, ma Home Assistant non avvia nulla e gli annunci non arrivano. Rimedio: riavviare Home Assistant una volta. Dalla 3.2.3b2 l’integrazione rinomina le entità solo con la voce ESPHome scaricata, e questo non succede più.
 
 </details>
 

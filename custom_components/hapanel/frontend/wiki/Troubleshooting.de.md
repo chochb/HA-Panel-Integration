@@ -53,7 +53,7 @@ Integration aktualisieren: Ab 3.2.2b2 kommen die alten Entitäts-IDs beim nächs
 <details>
 <summary>Log: „…-assist_satellite already exists - ignoring“</summary>
 
-Harmlos. Verbindet sich das Display neu, meldet ESPHome den Satelliten noch einmal an und Home Assistant ignoriert die Dublette; der Satellit arbeitet normal weiter.
+Bis Integration 3.2.3b1 kann das einen toten Satelliten bedeuten: Nach dem Umzug auf ESPHome bleibt beim nächsten App-Neustart (z. B. App-Update) eine alte Kopie des Satelliten stehen. Das Display hört das Aktivwort, aber Home Assistant startet nichts und Ansagen kommen nicht an. Abhilfe: Home Assistant einmal neu starten. Ab 3.2.3b2 benennt die Integration die Entitäten nur bei entladenem ESPHome-Eintrag um, dann passiert das nicht mehr.
 
 </details>
 
