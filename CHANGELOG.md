@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.4b5
+
+Works with app 3.3.4 and later; values per calendar or list need app 3.4.4b5.
+
+### New features
+
+- **Events & to-dos on the screensaver, own values per calendar and to-do list**: card *Screensaver* > *Events & to-dos* > **Per calendar / list** – each calendar and to-do list uses the values from *Display time* but can set its own *Show before* (also **All upcoming**, also available as the general value), *Show after*, *Show until* and *Days ahead* (calendars), *Keep overdue* and *To-dos without date* (to-do lists). Example: a "Routines" list with *All upcoming*. Texts in 7 languages, wiki [Screensaver](https://github.com/chochb/HA-Panel-Integration/wiki/Screensaver) in 7 languages.
+
 ## 3.2.4b4
 
 Works with app 3.3.4 and later; the supported nested styles need app 3.4.4b4.
