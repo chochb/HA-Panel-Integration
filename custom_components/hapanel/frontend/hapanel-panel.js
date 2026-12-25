@@ -3098,10 +3098,17 @@ class HaPanelPanel extends HTMLElement {
     };
     rows.push(this._row(this._t("Nicht unterstützte Karten im Web zeigen"), {
       help: this._t("Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig."),
-      lock: c.available ? null : (reasons[c.reason] || this._t("Die Hardware dieses Displays reicht dafür nicht.")),
+      lock: c.available ? null : this._webLock(c, reasons),
     }, this._toggle(c.value && c.available, (on) => set("web_cards", on), !c.available)));
     rows.push(this._el("div", { class: "warn" }, this._t("Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.")));
     return rows;
+  }
+
+  // ab 3.2.4b3: alle Sperrgründe zeigen – die App meldet nur den ersten (WebView vor RAM), RAM steht aber mit in den Zahlen
+  _webLock(c, reasons) {
+    const out = [reasons[c.reason] || this._t("Die Hardware dieses Displays reicht dafür nicht.")];
+    if (c.reason !== "ram" && c.reason !== "app_old" && c.ram_mb != null && c.min_ram_mb != null && c.ram_mb < c.min_ram_mb) out.push(reasons.ram);
+    return out.join(" ");
   }
 
   // ab 1.4.0b8: Anzahl vorgebauter Seiten (verlinkte Unteransichten werden im Leerlauf vorbereitet und öffnen sofort)
