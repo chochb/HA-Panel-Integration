@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.4b1
+
+Works with app 3.3.4 and later; the new options need app 3.4.4b1.
+
+### New features
+
+- **Events & to-dos on the screensaver, look and tap**: card *Screensaver* › *Events & to-dos* › *Appearance* gets **Look** – *List by day* (default; day heading, time on the left, calendar colour as a bar), *Tiles* (one tile per entry with a coloured edge) or *Timeline* (line with dots and a *now* marker) – and **On tap** – *Details* (default; pop-up with time, calendar, location and description, to-dos with *Done*), *Card* (calendar or to-do list card as a pop-up) or *Nothing*. Texts in 7 languages, wiki [Screensaver](https://github.com/chochb/HA-Panel-Integration/wiki/Screensaver) in 7 languages.
+
 ## 3.2.3
 
 Stable release of 3.2.3b1–3.2.3b3, includes hotfix 3.2.2.1. Works with app 3.3.4 and later; events & to-dos on the screensaver need app 3.4.3, app 3.4.3 recommended.
