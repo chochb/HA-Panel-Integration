@@ -3,6 +3,29 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.4
+
+Stable release of 3.2.4b1–3.2.4b6. Works with app 3.3.4 and later; the new options need app 3.4.4, app 3.4.4 recommended.
+
+### New features
+
+- **Voice paused instead of off**: new setting **Paused** in the *Voice assistant* card, also as mode setting and as switch *Voice paused* (eye icon). The display stops listening for the wake word, plays no sound and shows no glow, but satellite, assistants and ESPHome device stay – resuming starts no new setup. Announcements and timers keep working. *Do not disturb* and *Sleep* use it by default; stored presets are switched once (*Sleep* replaces *Voice assistant off*), own modes stay as they are.
+- **Web content per display** (*Dashboard › Web content*, [#67](https://github.com/chochb/HA-Panel-Integration/issues/67), [#69](https://github.com/chochb/HA-Panel-Integration/issues/69)): **iframe cards** off, home network (default: Home Assistant, `/local/…`, LAN addresses) or all addresses; **Show unsupported cards on the web** (off by default) shows `custom:` cards HA Panel cannot draw in the real Home Assistant frontend. The switch is locked with the reason when the display is too weak (from 1.5 GB RAM, Android 8, WebView 100) and always warns that it costs a lot of performance. The iframe mode is copied to other displays, the web-card switch is not (depends on the hardware).
+- **Events & to-dos on the screensaver, look and tap**: *Screensaver* › *Events & to-dos* › *Appearance* gets **Look** – *List by day* (default), *Tiles* or *Timeline* – and **On tap** – *Details* (default; pop-up with time, calendar, location and description, to-dos with *Done*), *Card* (calendar or to-do list card as a pop-up) or *Nothing*.
+- **Events & to-dos, own values per calendar and to-do list** (*Per calendar / list*): each calendar and to-do list uses the values from *Display time* but can set its own *Show before* (also **All upcoming**, also as general value), *Show after*, *Show until* and *Days ahead* (calendars), *Keep overdue* and *To-dos without date* (to-do lists).
+
+### Improvements
+
+- **Dashboard check and UIX/card_mod** ([HA-Panel#83](https://github.com/chochb/HA-Panel/issues/83)): nested style paths the display takes over – into tile features and the tile/icon shadow parts – are no longer reported as *outside the style standard*. Other nested paths keep the hint, now with the full path. The app names the supported paths itself, older apps keep the previous check.
+- **Web cards**: the settings page lists every lock reason (e.g. too little RAM next to an old WebView).
+
+### Documentation (wiki, 7 languages)
+
+- [Modes](https://github.com/chochb/HA-Panel-Integration/wiki/Modes) and [Features](https://github.com/chochb/HA-Panel-Integration/wiki/Features): *Voice paused*.
+- [Screensaver](https://github.com/chochb/HA-Panel-Integration/wiki/Screensaver): looks, tap action and values per calendar/list.
+- Display settings: web content; web cards follow the app theme, a stopped web view only affects its card.
+- Cards: feature styles, UIX Forge cards, picture-elements with SVG images ([#68](https://github.com/chochb/HA-Panel-Integration/issues/68)), new element styles, `vw`/`vh`/`clamp()` units and icon sizes ([#70](https://github.com/chochb/HA-Panel-Integration/issues/70)).
+
 ## 3.2.4b6
 
 Works with app 3.3.4 and later; *Voice paused* needs app 3.4.4b6.

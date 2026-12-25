@@ -109,11 +109,11 @@ Card *Screensaver* › **Events & to-dos** shows appointments from calendars and
 
 **Per entry**, a line in the event or to-do description overrides the times: `[show -1d +2h]` (1 day before, 2 hours after), `[show always]`. German works too: `[anzeige -2t]`, `[anzeige immer]`. Units: `d`, `h`, `m` (also `HH:MM`). A to-do with only a date counts as the whole day.
 
-**Per calendar / list** (from 3.2.4b3, app from 3.4.4b3): each calendar and to-do list uses the values from *Display time* but can set its own: *Show before* (also **All upcoming**), *Show after*, for calendars *Show until* and *Days ahead*, for to-do lists *Keep overdue* and *To-dos without date*. Example: list “Routines” with *All upcoming*, all other sources 1 h before. *All upcoming* is also available as the general value; events then reach as far as *Days ahead*. An entry's own `[show …]` line still wins.
+**Per calendar / list** (from 3.2.4, app from 3.4.4): each calendar and to-do list uses the values from *Display time* but can set its own: *Show before* (also **All upcoming**), *Show after*, for calendars *Show until* and *Days ahead*, for to-do lists *Keep overdue* and *To-dos without date*. Example: list “Routines” with *All upcoming*, all other sources 1 h before. *All upcoming* is also available as the general value; events then reach as far as *Days ahead*. An entry's own `[show …]` line still wins.
 
 *Appearance*: *At most* 1–10 entries (overdue first, then by time), *Days ahead* how far events are loaded. With no visible entry the block disappears. The screensaver only redraws when an entry appears or disappears (plus at midnight), not every minute. Needs app 3.4.3 or later.
 
-*Look* (app 3.4.4b1 or later): **List by day** (default; day heading, time on the left, calendar colour as a bar), **Tiles** (one glass tile per entry with a coloured edge, large time, location below) or **Timeline** (line with dots in the calendar colour and a *now* marker).
+*Look* (app 3.4.4 or later): **List by day** (default; day heading, time on the left, calendar colour as a bar), **Tiles** (one glass tile per entry with a coloured edge, large time, location below) or **Timeline** (line with dots in the calendar colour and a *now* marker).
 
 *On tap*: **Details** (default) opens a pop-up with time, calendar, location and description; to-dos get **Done** to tick them off. **Card** opens the calendar or to-do list card as a pop-up. **Nothing** only ends the screensaver. Like all pop-ups over the screensaver they close after the set time (default 60 s).
 
