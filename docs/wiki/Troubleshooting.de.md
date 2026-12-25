@@ -53,7 +53,7 @@ Integration aktualisieren: Ab 3.2.2b2 kommen die alten Entitäts-IDs beim nächs
 <details>
 <summary>Log: „…-assist_satellite already exists - ignoring“</summary>
 
-Bis Integration 3.2.2 (Beta: 3.2.3b1) kann das einen toten Satelliten bedeuten: Nach dem Umzug auf ESPHome bleibt beim nächsten App-Neustart (z. B. App-Update) eine alte Kopie des Satelliten stehen. Das Display hört das Aktivwort, aber Home Assistant startet nichts und Ansagen kommen nicht an. Abhilfe: Home Assistant einmal neu starten. Ab 3.2.2.1 (Beta: 3.2.3b2) benennt die Integration die Entitäten nur bei entladenem ESPHome-Eintrag um, dann passiert das nicht mehr.
+Bis Integration 3.2.2 kann das einen toten Satelliten bedeuten: Nach dem Umzug auf ESPHome bleibt beim nächsten App-Neustart (z. B. App-Update) eine alte Kopie des Satelliten stehen. Das Display hört das Aktivwort, aber Home Assistant startet nichts und Ansagen kommen nicht an. Abhilfe: Home Assistant einmal neu starten. Ab 3.2.2.1 benennt die Integration die Entitäten nur bei entladenem ESPHome-Eintrag um, dann passiert das nicht mehr.
 
 </details>
 
@@ -137,7 +137,7 @@ Das sind Android-Codenamen. HA Panel benennt solche Geräte in den Modellnamen u
 <details>
 <summary>Das Display zeigt Stargate (oder eine andere App) statt HA Panel</summary>
 
-Manche Apps beenden HA Panel von außen – Shelly Stargate tat das an einem Wall Display XL nach einem Update aus der Shelly-Cloud. Android startet HA Panel dann nicht von selbst neu. Ab Integration 3.2.3b3 merkt HA Panel das: Bleibt ein Display getrennt und läuft die App nicht mehr, startet es sie per Netz-adb wieder (nach 2, 7 und 22 Minuten) und zeigt die Reparatur *HA Panel neu gestartet*. Ist adb nicht erreichbar, erscheint die Reparatur *HA Panel läuft nicht*: HA Panel am Display starten und Netz-adb eingeschaltet lassen.
+Manche Apps beenden HA Panel von außen – Shelly Stargate tat das an einem Wall Display XL nach einem Update aus der Shelly-Cloud. Android startet HA Panel dann nicht von selbst neu. Ab Integration 3.2.3 merkt HA Panel das: Bleibt ein Display getrennt und läuft die App nicht mehr, startet es sie per Netz-adb wieder (nach 2, 7 und 22 Minuten) und zeigt die Reparatur *HA Panel neu gestartet*. Ist adb nicht erreichbar, erscheint die Reparatur *HA Panel läuft nicht*: HA Panel am Display starten und Netz-adb eingeschaltet lassen.
 
 </details>
 

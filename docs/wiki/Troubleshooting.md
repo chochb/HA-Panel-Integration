@@ -53,7 +53,7 @@ Update the integration: from 3.2.2b2 the old entity IDs come back at the next Ho
 <details>
 <summary>Log: “…-assist_satellite already exists - ignoring”</summary>
 
-Up to integration 3.2.2 (Beta: 3.2.3b1) this can mean a dead satellite: after the move to ESPHome, the next app restart (for example an app update) leaves an old copy of the satellite behind. The display hears the wake word, but Home Assistant starts nothing and announcements do not arrive. Fix: restart Home Assistant once. From 3.2.2.1 (Beta: 3.2.3b2) the integration renames the entities only while the ESPHome entry is unloaded, so this no longer happens.
+Up to integration 3.2.2 this can mean a dead satellite: after the move to ESPHome, the next app restart (for example an app update) leaves an old copy of the satellite behind. The display hears the wake word, but Home Assistant starts nothing and announcements do not arrive. Fix: restart Home Assistant once. From 3.2.2.1 the integration renames the entities only while the ESPHome entry is unloaded, so this no longer happens.
 
 </details>
 
@@ -138,7 +138,7 @@ These are Android codenames. HA Panel renames such devices to the model name; up
 <details>
 <summary>The display shows Stargate (or another app) instead of HA Panel</summary>
 
-Some apps stop HA Panel from outside – Shelly Stargate did so on a Wall Display XL after an update from the Shelly cloud. Android then does not start HA Panel again by itself. Since integration 3.2.3b3 HA Panel notices this: if a display stays disconnected and the app is no longer running, it starts the app again via network adb (after 2, 7 and 22 minutes) and shows the repair *HA Panel restarted*. If adb is not reachable, the repair *HA Panel is not running* appears: start HA Panel on the display and keep network adb switched on.
+Some apps stop HA Panel from outside – Shelly Stargate did so on a Wall Display XL after an update from the Shelly cloud. Android then does not start HA Panel again by itself. Since integration 3.2.3 HA Panel notices this: if a display stays disconnected and the app is no longer running, it starts the app again via network adb (after 2, 7 and 22 minutes) and shows the repair *HA Panel restarted*. If adb is not reachable, the repair *HA Panel is not running* appears: start HA Panel on the display and keep network adb switched on.
 
 </details>
 

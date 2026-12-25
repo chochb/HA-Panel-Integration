@@ -111,7 +111,7 @@ Karte *Bildschirmschoner* › **Termine & To-dos** zeigt Termine aus Kalendern u
 
 **Je Eintrag** überschreibt eine Zeile in der Beschreibung des Termins oder To-dos die Zeiten: `[anzeige -1d +2h]` (1 Tag vorher, 2 Stunden danach), `[anzeige immer]`. Englisch geht auch: `[show -2d]`, `[show always]`. Einheiten: `d`/`t`, `h`/`std`, `m`/`min` (auch `HH:MM`). Ein To-do nur mit Datum gilt den ganzen Tag.
 
-*Darstellung*: *Höchstens* 1–10 Einträge (überfällige zuerst, dann nach Zeit), *Tage voraus* = wie weit Termine geladen werden. Ohne sichtbaren Eintrag verschwindet der Block. Der Schoner zeichnet nur neu, wenn ein Eintrag erscheint oder verschwindet (und um Mitternacht), nicht jede Minute. Braucht App 3.4.2b6 oder neuer.
+*Darstellung*: *Höchstens* 1–10 Einträge (überfällige zuerst, dann nach Zeit), *Tage voraus* = wie weit Termine geladen werden. Ohne sichtbaren Eintrag verschwindet der Block. Der Schoner zeichnet nur neu, wenn ein Eintrag erscheint oder verschwindet (und um Mitternacht), nicht jede Minute. Braucht App 3.4.3 oder neuer.
 
 </details>
 

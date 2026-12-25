@@ -53,7 +53,7 @@ Mettez à jour l’intégration : dès 3.2.2b2 les anciens ID d’entité revien
 <details>
 <summary>Journal : « …-assist_satellite already exists - ignoring »</summary>
 
-Jusqu’à l’intégration 3.2.2 (Beta: 3.2.3b1), cela peut signifier un satellite mort : après le passage à ESPHome, le redémarrage suivant de l’app (par exemple une mise à jour) laisse une ancienne copie du satellite. L’écran entend le mot d’activation, mais Home Assistant ne lance rien et les annonces n’arrivent pas. Solution : redémarrer Home Assistant une fois. À partir de 3.2.2.1 (Beta: 3.2.3b2), l’intégration renomme les entités uniquement lorsque l’entrée ESPHome est déchargée, cela ne se produit plus.
+Jusqu’à l’intégration 3.2.2, cela peut signifier un satellite mort : après le passage à ESPHome, le redémarrage suivant de l’app (par exemple une mise à jour) laisse une ancienne copie du satellite. L’écran entend le mot d’activation, mais Home Assistant ne lance rien et les annonces n’arrivent pas. Solution : redémarrer Home Assistant une fois. À partir de 3.2.2.1, l’intégration renomme les entités uniquement lorsque l’entrée ESPHome est déchargée, cela ne se produit plus.
 
 </details>
 
@@ -136,7 +136,7 @@ Ce sont des noms de code Android. HA Panel renomme ces appareils avec le nom du 
 <details>
 <summary>L'écran affiche Stargate (ou une autre app) au lieu de HA Panel</summary>
 
-Certaines applications arrêtent HA Panel de l'extérieur – Shelly Stargate l'a fait sur un Wall Display XL après une mise à jour depuis le cloud Shelly. Android ne relance alors pas HA Panel de lui-même. Depuis l'intégration 3.2.3b3, HA Panel le détecte : si un écran reste déconnecté et que l'application ne tourne plus, il la relance via adb réseau (après 2, 7 et 22 minutes) et affiche la réparation *HA Panel redémarré*. Si adb n'est pas joignable, la réparation *HA Panel ne fonctionne pas* apparaît : lancez HA Panel sur l'écran et laissez adb réseau activé.
+Certaines applications arrêtent HA Panel de l'extérieur – Shelly Stargate l'a fait sur un Wall Display XL après une mise à jour depuis le cloud Shelly. Android ne relance alors pas HA Panel de lui-même. Depuis l'intégration 3.2.3, HA Panel le détecte : si un écran reste déconnecté et que l'application ne tourne plus, il la relance via adb réseau (après 2, 7 et 22 minutes) et affiche la réparation *HA Panel redémarré*. Si adb n'est pas joignable, la réparation *HA Panel ne fonctionne pas* apparaît : lancez HA Panel sur l'écran et laissez adb réseau activé.
 
 </details>
 

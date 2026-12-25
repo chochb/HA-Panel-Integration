@@ -109,7 +109,7 @@ Card *Screensaver* › **Events & to-dos** shows appointments from calendars and
 
 **Per entry**, a line in the event or to-do description overrides the times: `[show -1d +2h]` (1 day before, 2 hours after), `[show always]`. German works too: `[anzeige -2t]`, `[anzeige immer]`. Units: `d`, `h`, `m` (also `HH:MM`). A to-do with only a date counts as the whole day.
 
-*Appearance*: *At most* 1–10 entries (overdue first, then by time), *Days ahead* how far events are loaded. With no visible entry the block disappears. The screensaver only redraws when an entry appears or disappears (plus at midnight), not every minute. Needs app 3.4.2b6 or later.
+*Appearance*: *At most* 1–10 entries (overdue first, then by time), *Days ahead* how far events are loaded. With no visible entry the block disappears. The screensaver only redraws when an entry appears or disappears (plus at midnight), not every minute. Needs app 3.4.3 or later.
 
 </details>
 

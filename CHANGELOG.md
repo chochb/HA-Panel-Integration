@@ -3,6 +3,25 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.3
+
+Stable release of 3.2.3b1–3.2.3b3, includes hotfix 3.2.2.1. Works with app 3.3.4 and later; events & to-dos on the screensaver need app 3.4.3, app 3.4.3 recommended.
+
+### New features
+
+- **Events & to-dos on the screensaver**: new screensaver content *Events & to-dos* (card *Screensaver*). Pick up to 8 calendars and 8 to-do lists; entries show from *Show before* their start or due time until *Show after* their end (*Show until*: end or start). A line like `[show -1d +2h]` or `[show always]` in an entry's description overrides the times. Overdue to-dos stay, to-dos without a date are hidden by default, at most 1–10 entries, position and size like the other contents. Wiki: [Screensaver](https://github.com/chochb/HA-Panel-Integration/wiki/Screensaver).
+
+### Improvements
+
+- **HA Panel restarts itself after being stopped from outside**: on a Shelly Wall Display XL, Shelly Stargate stopped HA Panel after an update from the Shelly cloud, and Android did not start it again – the display stayed on Stargate. If a display now stays disconnected and the app is no longer running, the integration starts it again via network adb (after 2, 7 and 22 minutes) and shows the repair *HA Panel restarted*. If adb is not reachable, the repair *HA Panel is not running* explains what to do. A running app (for example during a Wi-Fi dropout) is never touched.
+- **Wiki** (7 languages): *Troubleshooting* – display shows Stargate instead of HA Panel; *Features* – custom wake word folder hint and troubleshooting for the ESPHome connection; version notes now name the stable releases.
+
+### Bug fixes
+
+- **App update without USB debugging permission** ([#65](https://github.com/chochb/HA-Panel-Integration/issues/65)): when a display has forgotten the “Allow USB debugging?” permission (e.g. after a firmware update), the update now says so and what to do, instead of failing with “Invalid JSON”.
+- **Voice via ESPHome: dead satellite after the next app restart** (as hotfix 3.2.2.1): HA Panel renames the ESPHome entities only while the ESPHome entry is unloaded, so an app restart no longer leaves an old copy of the voice satellite behind. If you are affected, restart Home Assistant once.
+- **“Set up voice assistant” dialog stuck at “Checking for updates”** (as hotfix 3.2.2.1): the display's *App* update entity is briefly unavailable after an installation, so the dialog continues.
+
 ## 3.2.3b3
 
 Beta, contains 3.2.3b2. Use with app 3.4.3b2.

@@ -53,7 +53,7 @@ Aggiorna l’integrazione: dalla 3.2.2b2 i vecchi ID entità tornano al successi
 <details>
 <summary>Log: “…-assist_satellite already exists - ignoring”</summary>
 
-Fino all’integrazione 3.2.2 (Beta: 3.2.3b1) può significare un satellite morto: dopo il passaggio a ESPHome, il riavvio successivo dell’app (ad esempio un aggiornamento) lascia una vecchia copia del satellite. Il display sente la parola di attivazione, ma Home Assistant non avvia nulla e gli annunci non arrivano. Rimedio: riavviare Home Assistant una volta. Dalla 3.2.2.1 (Beta: 3.2.3b2) l’integrazione rinomina le entità solo con la voce ESPHome scaricata, e questo non succede più.
+Fino all’integrazione 3.2.2 può significare un satellite morto: dopo il passaggio a ESPHome, il riavvio successivo dell’app (ad esempio un aggiornamento) lascia una vecchia copia del satellite. Il display sente la parola di attivazione, ma Home Assistant non avvia nulla e gli annunci non arrivano. Rimedio: riavviare Home Assistant una volta. Dalla 3.2.2.1 l’integrazione rinomina le entità solo con la voce ESPHome scaricata, e questo non succede più.
 
 </details>
 
@@ -136,7 +136,7 @@ Sono nomi in codice Android. HA Panel rinomina questi dispositivi con il nome de
 <details>
 <summary>Il display mostra Stargate (o un'altra app) invece di HA Panel</summary>
 
-Alcune app arrestano HA Panel dall'esterno: Shelly Stargate lo ha fatto su un Wall Display XL dopo un aggiornamento dal cloud Shelly. Android poi non riavvia HA Panel da solo. Dall'integrazione 3.2.3b3 HA Panel se ne accorge: se un display resta disconnesso e l'app non è più in esecuzione, la riavvia tramite adb di rete (dopo 2, 7 e 22 minuti) e mostra la riparazione *HA Panel riavviato*. Se adb non è raggiungibile compare la riparazione *HA Panel non è in esecuzione*: avvia HA Panel sul display e lascia attivo l'adb di rete.
+Alcune app arrestano HA Panel dall'esterno: Shelly Stargate lo ha fatto su un Wall Display XL dopo un aggiornamento dal cloud Shelly. Android poi non riavvia HA Panel da solo. Dall'integrazione 3.2.3 HA Panel se ne accorge: se un display resta disconnesso e l'app non è più in esecuzione, la riavvia tramite adb di rete (dopo 2, 7 e 22 minuti) e mostra la riparazione *HA Panel riavviato*. Se adb non è raggiungibile compare la riparazione *HA Panel non è in esecuzione*: avvia HA Panel sul display e lascia attivo l'adb di rete.
 
 </details>
 

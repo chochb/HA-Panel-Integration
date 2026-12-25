@@ -111,7 +111,7 @@ La carte *Économiseur d'écran* › **Rendez-vous et tâches** affiche les rend
 
 **Par entrée**, une ligne dans la description remplace les durées : `[show -1d +2h]` (1 jour avant, 2 heures après), `[show always]`. Unités : `d`, `h`, `m` (aussi `HH:MM`). Une tâche avec seulement une date vaut pour toute la journée.
 
-*Apparence* : *Au maximum* 1–10 entrées (en retard d'abord, puis par heure), *Jours à l'avance* = jusqu'où les rendez-vous sont chargés. Sans entrée visible, le bloc disparaît. L'économiseur ne redessine que lorsqu'une entrée apparaît ou disparaît (et à minuit), pas chaque minute. Nécessite l'app 3.4.2b6 ou plus récente.
+*Apparence* : *Au maximum* 1–10 entrées (en retard d'abord, puis par heure), *Jours à l'avance* = jusqu'où les rendez-vous sont chargés. Sans entrée visible, le bloc disparaît. L'économiseur ne redessine que lorsqu'une entrée apparaît ou disparaît (et à minuit), pas chaque minute. Nécessite l'app 3.4.3 ou plus récente.
 
 </details>
 

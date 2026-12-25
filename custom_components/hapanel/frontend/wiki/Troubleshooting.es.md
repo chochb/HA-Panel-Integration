@@ -53,7 +53,7 @@ Actualiza la integración: desde 3.2.2b2 los ID antiguos vuelven en el siguiente
 <details>
 <summary>Registro: «…-assist_satellite already exists - ignoring»</summary>
 
-Hasta la integración 3.2.2 (Beta: 3.2.3b1) puede significar un satélite muerto: tras pasar a ESPHome, el siguiente reinicio de la app (por ejemplo una actualización) deja una copia antigua del satélite. La pantalla oye la palabra de activación, pero Home Assistant no inicia nada y los anuncios no llegan. Solución: reiniciar Home Assistant una vez. Desde 3.2.2.1 (Beta: 3.2.3b2) la integración renombra las entidades solo con la entrada de ESPHome descargada, y esto ya no ocurre.
+Hasta la integración 3.2.2 puede significar un satélite muerto: tras pasar a ESPHome, el siguiente reinicio de la app (por ejemplo una actualización) deja una copia antigua del satélite. La pantalla oye la palabra de activación, pero Home Assistant no inicia nada y los anuncios no llegan. Solución: reiniciar Home Assistant una vez. Desde 3.2.2.1 la integración renombra las entidades solo con la entrada de ESPHome descargada, y esto ya no ocurre.
 
 </details>
 
@@ -136,7 +136,7 @@ Son nombres en clave de Android. HA Panel renombra esos dispositivos con el nomb
 <details>
 <summary>La pantalla muestra Stargate (u otra app) en lugar de HA Panel</summary>
 
-Algunas apps detienen HA Panel desde fuera: Shelly Stargate lo hizo en un Wall Display XL tras una actualización desde la nube de Shelly. Android no vuelve a iniciar HA Panel por sí solo. Desde la integración 3.2.3b3 HA Panel lo detecta: si una pantalla sigue desconectada y la app ya no se ejecuta, la vuelve a iniciar por adb de red (tras 2, 7 y 22 minutos) y muestra la reparación *HA Panel reiniciado*. Si adb no es accesible, aparece la reparación *HA Panel no se está ejecutando*: inicia HA Panel en la pantalla y deja activado el adb de red.
+Algunas apps detienen HA Panel desde fuera: Shelly Stargate lo hizo en un Wall Display XL tras una actualización desde la nube de Shelly. Android no vuelve a iniciar HA Panel por sí solo. Desde la integración 3.2.3 HA Panel lo detecta: si una pantalla sigue desconectada y la app ya no se ejecuta, la vuelve a iniciar por adb de red (tras 2, 7 y 22 minutos) y muestra la reparación *HA Panel reiniciado*. Si adb no es accesible, aparece la reparación *HA Panel no se está ejecutando*: inicia HA Panel en la pantalla y deja activado el adb de red.
 
 </details>
 

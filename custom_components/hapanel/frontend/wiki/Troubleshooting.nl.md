@@ -53,7 +53,7 @@ Werk de integratie bij: vanaf 3.2.2b2 komen de oude entiteit-ID's bij de volgend
 <details>
 <summary>Log: “…-assist_satellite already exists - ignoring”</summary>
 
-Tot integratie 3.2.2 (Beta: 3.2.3b1) kan dit een dode satelliet betekenen: na de overstap naar ESPHome blijft bij de volgende herstart van de app (bijvoorbeeld een app-update) een oude kopie van de satelliet achter. Het display hoort het activeringswoord, maar Home Assistant start niets en meldingen komen niet aan. Oplossing: Home Assistant één keer herstarten. Vanaf 3.2.2.1 (Beta: 3.2.3b2) hernoemt de integratie de entiteiten alleen als de ESPHome-invoer is ontladen, dan gebeurt dit niet meer.
+Tot integratie 3.2.2 kan dit een dode satelliet betekenen: na de overstap naar ESPHome blijft bij de volgende herstart van de app (bijvoorbeeld een app-update) een oude kopie van de satelliet achter. Het display hoort het activeringswoord, maar Home Assistant start niets en meldingen komen niet aan. Oplossing: Home Assistant één keer herstarten. Vanaf 3.2.2.1 hernoemt de integratie de entiteiten alleen als de ESPHome-invoer is ontladen, dan gebeurt dit niet meer.
 
 </details>
 
@@ -136,7 +136,7 @@ Dat zijn Android-codenamen. HA Panel hernoemt zulke apparaten naar de modelnaam;
 <details>
 <summary>Het display toont Stargate (of een andere app) in plaats van HA Panel</summary>
 
-Sommige apps stoppen HA Panel van buitenaf – Shelly Stargate deed dat op een Wall Display XL na een update vanuit de Shelly-cloud. Android start HA Panel dan niet vanzelf opnieuw. Vanaf integratie 3.2.3b3 merkt HA Panel dit: blijft een display losgekoppeld en draait de app niet meer, dan start het de app opnieuw via netwerk-adb (na 2, 7 en 22 minuten) en toont de reparatie *HA Panel opnieuw gestart*. Is adb niet bereikbaar, dan verschijnt de reparatie *HA Panel draait niet*: start HA Panel op het display en laat netwerk-adb ingeschakeld.
+Sommige apps stoppen HA Panel van buitenaf – Shelly Stargate deed dat op een Wall Display XL na een update vanuit de Shelly-cloud. Android start HA Panel dan niet vanzelf opnieuw. Vanaf integratie 3.2.3 merkt HA Panel dit: blijft een display losgekoppeld en draait de app niet meer, dan start het de app opnieuw via netwerk-adb (na 2, 7 en 22 minuten) en toont de reparatie *HA Panel opnieuw gestart*. Is adb niet bereikbaar, dan verschijnt de reparatie *HA Panel draait niet*: start HA Panel op het display en laat netwerk-adb ingeschakeld.
 
 </details>
 

@@ -111,7 +111,7 @@ La tarjeta *Salvapantallas* › **Citas y tareas** muestra citas de calendarios 
 
 **Por entrada**, una línea en la descripción sustituye los tiempos: `[show -1d +2h]` (1 día antes, 2 horas después), `[show always]`. Unidades: `d`, `h`, `m` (también `HH:MM`). Una tarea con solo fecha cuenta todo el día.
 
-*Apariencia*: *Como máximo* 1–10 entradas (vencidas primero, luego por hora), *Días de antelación* = hasta dónde se cargan las citas. Sin entradas visibles, el bloque desaparece. El salvapantallas solo redibuja cuando una entrada aparece o desaparece (y a medianoche), no cada minuto. Requiere la app 3.4.2b6 o posterior.
+*Apariencia*: *Como máximo* 1–10 entradas (vencidas primero, luego por hora), *Días de antelación* = hasta dónde se cargan las citas. Sin entradas visibles, el bloque desaparece. El salvapantallas solo redibuja cuando una entrada aparece o desaparece (y a medianoche), no cada minuto. Requiere la app 3.4.3 o posterior.
 
 </details>
 

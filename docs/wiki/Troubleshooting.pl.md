@@ -53,7 +53,7 @@ Zaktualizuj integrację: od 3.2.2b2 stare ID encji wracają przy następnym star
 <details>
 <summary>Log: „…-assist_satellite already exists - ignoring”</summary>
 
-Do integracji 3.2.2 (Beta: 3.2.3b1) może to oznaczać martwego satelitę: po przejściu na ESPHome następny restart aplikacji (np. aktualizacja) zostawia starą kopię satelity. Wyświetlacz słyszy słowo aktywujące, ale Home Assistant nic nie uruchamia, a komunikaty nie docierają. Rozwiązanie: raz uruchomić ponownie Home Assistant. Od 3.2.2.1 (Beta: 3.2.3b2) integracja zmienia nazwy encji tylko przy wyładowanym wpisie ESPHome i to się już nie zdarza.
+Do integracji 3.2.2 może to oznaczać martwego satelitę: po przejściu na ESPHome następny restart aplikacji (np. aktualizacja) zostawia starą kopię satelity. Wyświetlacz słyszy słowo aktywujące, ale Home Assistant nic nie uruchamia, a komunikaty nie docierają. Rozwiązanie: raz uruchomić ponownie Home Assistant. Od 3.2.2.1 integracja zmienia nazwy encji tylko przy wyładowanym wpisie ESPHome i to się już nie zdarza.
 
 </details>
 
@@ -136,7 +136,7 @@ To nazwy kodowe Androida. HA Panel zmienia nazwy takich urządzeń na nazwę mod
 <details>
 <summary>Wyświetlacz pokazuje Stargate (lub inną aplikację) zamiast HA Panel</summary>
 
-Niektóre aplikacje zatrzymują HA Panel z zewnątrz – Shelly Stargate zrobił to na Wall Display XL po aktualizacji z chmury Shelly. Android nie uruchamia wtedy HA Panel ponownie sam. Od integracji 3.2.3b3 HA Panel to wykrywa: jeśli wyświetlacz pozostaje rozłączony, a aplikacja już nie działa, uruchamia ją ponownie przez sieciowe adb (po 2, 7 i 22 minutach) i pokazuje naprawę *HA Panel uruchomiony ponownie*. Jeśli adb jest nieosiągalne, pojawia się naprawa *HA Panel nie działa*: uruchom HA Panel na wyświetlaczu i pozostaw włączone sieciowe adb.
+Niektóre aplikacje zatrzymują HA Panel z zewnątrz – Shelly Stargate zrobił to na Wall Display XL po aktualizacji z chmury Shelly. Android nie uruchamia wtedy HA Panel ponownie sam. Od integracji 3.2.3 HA Panel to wykrywa: jeśli wyświetlacz pozostaje rozłączony, a aplikacja już nie działa, uruchamia ją ponownie przez sieciowe adb (po 2, 7 i 22 minutach) i pokazuje naprawę *HA Panel uruchomiony ponownie*. Jeśli adb jest nieosiągalne, pojawia się naprawa *HA Panel nie działa*: uruchom HA Panel na wyświetlaczu i pozostaw włączone sieciowe adb.
 
 </details>
 
