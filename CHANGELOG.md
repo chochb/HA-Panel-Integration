@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.4b6
+
+Works with app 3.3.4 and later; *Voice paused* needs app 3.4.4b6.
+
+### New features
+
+- **Voice paused instead of off**: new setting **Paused** in the *Voice assistant* card, also as mode setting and as switch *Voice paused* (eye icon). The display stops listening for the wake word, plays no sound and shows no glow, but satellite, assistants and ESPHome device stay – resuming starts no new setup. Announcements and timers keep working. *Do not disturb* and *Sleep* use it by default; stored presets are switched once (*Sleep* replaces *Voice assistant off*), own modes stay as they are. Texts in 7 languages, wiki [Modes](https://github.com/chochb/HA-Panel-Integration/wiki/Modes) and [Features](https://github.com/chochb/HA-Panel-Integration/wiki/Features) in 7 languages.
+
 ## 3.2.4b5
 
 Works with app 3.3.4 and later; values per calendar or list need app 3.4.4b5.
