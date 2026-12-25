@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.4b2
+
+Works with app 3.3.4 and later; web content needs app 3.4.4b2.
+
+### New features
+
+- **Web content per display** (*Dashboard › Web content*, Int#67/#69): **iframe cards** off, home network (default: Home Assistant, `/local/…`, LAN addresses) or all addresses; **Show unsupported cards on the web** (off by default) shows `custom:` cards HA Panel cannot draw in the real Home Assistant frontend. The switch is locked with the reason when the display is too weak (from 1.5 GB RAM, Android 8, WebView 100) and always shows a warning that it costs a lot of performance. iframe mode is copied to other displays, the web-card switch is not (depends on the hardware).
+- **Wiki**: display settings explain web content (7 languages).
+
 ## 3.2.4b1
 
 Works with app 3.3.4 and later; the new options need app 3.4.4b1.
