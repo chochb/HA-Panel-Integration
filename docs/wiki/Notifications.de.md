@@ -84,6 +84,7 @@ Einsortieren: wo das Live-Badge zwischen den vorhandenen Badges steht – links 
 | `sound` | `true` / `false` je Mitteilung |
 | `live_update`, `progress`, `progress_max` | Live-Aktivität mit Fortschrittsbalken |
 | `chronometer`, `when`, `when_relative` | Live-Aktivität mit Countdown |
+| `badge_text` | Text im Live-Badge neben dem Symbol: `auto` = nur der Wert (Restzeit des Countdowns wie `42 min` / `1:05 h`, sonst Fortschritt in %), leer (`""`) = nur Symbol, sonst dieser Text (z. B. `180 °C`); weglassen = Titel und Fortschritt (ab App 3.4.5) |
 | `end_when` | `{entity_id: sensor.waschmaschine, state: [off, idle]}` beendet die Live-Aktivität von selbst, sobald die Entität einen dieser Zustände erreicht oder nicht mehr existiert – auch nach einem Home-Assistant-Neustart, wenn die Automation mit dem `clear_notification` abgebrochen wurde (Integration ab 3.1.4). Ohne `timeout` und ohne `end_when` endet eine Live-Aktivität 8 Stunden nach ihrer letzten Aktualisierung |
 | `tap_action`, `hold_action` | wie im Dashboard: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; oder `clickAction` / `longClickAction` als Text (Pfad, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (oder `clickAction: entityId:<id>`) | Tippen öffnet die Ansicht mit der Entität und ihren Mehr-Infos-Dialog |
@@ -181,7 +182,7 @@ Ansicht weiter, neben deinen normalen Badges:
 
 - **Nach oben, rechts oder ganz nach links** wischen macht aus einer Live-Aktivität ein Badge. (Halb nach links zeigt
   weiterhin *Stumm* und *Löschen*.)
-- Das Badge zeigt Symbol, Titel und Fortschritt in %; sein Rand pulsiert sanft in der `color` der Mitteilung.
+- Das Badge zeigt Symbol, Titel und Fortschritt in %; sein Rand pulsiert sanft in der `color` der Mitteilung. Mit `data.badge_text` zeigt es nur den Wert (`auto`), nur das Symbol (`""`) oder eigenen Text. Bringt die Mitteilung `data.card` mit, öffnet Halten auf das Badge (bzw. Tippen bei *Tippen = Entität*) diese Karte statt Mehr-Infos.
 - Hat die Ansicht keine Badges, wird die Badge-Reihe nur für Live-Badges gezeigt und nach dem Ende wieder ausgeblendet.
 - **Tippen:** zeigt die Live-Aktivität wieder. **Halten**, oder Tippen auf die Live-Aktivität selbst, öffnet den
   Mehr-Infos-Dialog von `data.entity_id` als Pop-up. In HA (*Live-Badges* › *Tippen auf ein Badge*) lässt sich das

@@ -84,6 +84,7 @@ Il posizionamento stabilisce dove appaiono i badge live tra quelli esistenti: pr
 | `sound` | `true` / `false` per notifica |
 | `live_update`, `progress`, `progress_max` | attività live con barra di avanzamento |
 | `chronometer`, `when`, `when_relative` | attività live con conto alla rovescia |
+| `badge_text` | testo del badge live accanto all’icona: `auto` = solo il valore (tempo residuo del conto alla rovescia, es. `42 min` / `1:05 h`, altrimenti avanzamento in %), vuoto (`""`) = solo icona, qualsiasi altro testo così com’è (es. `180 °C`); assente = titolo e avanzamento (app 3.4.5+) |
 | `end_when` | `{entity_id: sensor.lavatrice, state: [off, idle]}` termina da sola l’attività live appena l’entità raggiunge uno di questi stati o non esiste più – anche dopo un riavvio di Home Assistant, se l’automazione che doveva inviare `clear_notification` è stata interrotta (integrazione 3.1.4+). Senza `timeout` né `end_when`, un’attività live termina 8 ore dopo l’ultimo aggiornamento |
 | `tap_action`, `hold_action` | come nella plancia: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; oppure `clickAction` / `longClickAction` come testo (percorso, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (o `clickAction: entityId:<id>`) | il tocco apre la vista con l'entità e la sua finestra di dettaglio |
@@ -181,7 +182,7 @@ vista, accanto ai tuoi badge normali:
 
 - **Scorri in alto, a destra o tutto a sinistra** per trasformarla in badge. (Mezzo scorrimento a sinistra mostra
   ancora *silenzia* ed *elimina*.)
-- Il badge mostra icona, titolo e avanzamento in %; il bordo pulsa piano nel `color` della notifica.
+- Il badge mostra icona, titolo e avanzamento in %; il bordo pulsa piano nel `color` della notifica. Con `data.badge_text` mostra solo il valore (`auto`), solo l’icona (`""`) o un testo tuo. Se la notifica contiene `data.card`, tenere premuto il badge (o toccarlo, con *tocco = entità*) apre quella scheda invece di Altre info.
 - Se la vista non ha badge, la riga compare solo per i badge live e sparisce alla fine.
 - **Tocco:** mostra di nuovo l'attività. **Pressione prolungata**, o tocco sull'attività stessa, apre la finestra di dettaglio
   di `data.entity_id` come pop-up. In HA (*Badge live* › *Tocco su un badge*) puoi invertirlo: tocco = entità,

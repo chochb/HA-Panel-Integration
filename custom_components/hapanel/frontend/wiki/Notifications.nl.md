@@ -84,6 +84,7 @@ Plaatsing bepaalt waar live-badges tussen bestaande badges verschijnen: ervoor, 
 | `sound` | `true` / `false` per melding |
 | `live_update`, `progress`, `progress_max` | live-activiteit met voortgangsbalk |
 | `chronometer`, `when`, `when_relative` | live-activiteit met afteller |
+| `badge_text` | tekst van de live-badge naast het pictogram: `auto` = alleen de waarde (resterende tijd van de afteller zoals `42 min` / `1:05 h`, anders voortgang in %), leeg (`""`) = alleen pictogram, elke andere tekst zoals opgegeven (bijv. `180 °C`); weglaten = titel en voortgang (app 3.4.5+) |
 | `end_when` | `{entity_id: sensor.wasmachine, state: [off, idle]}` beëindigt de live-activiteit vanzelf zodra de entiteit een van deze toestanden bereikt of niet meer bestaat – ook na een herstart van Home Assistant, als de automatisering die `clear_notification` zou sturen werd afgebroken (integratie 3.1.4+). Zonder `timeout` en zonder `end_when` eindigt een live-activiteit 8 uur na de laatste update |
 | `tap_action`, `hold_action` | zoals in het dashboard: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; of `clickAction` / `longClickAction` als tekst (pad, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (of `clickAction: entityId:<id>`) | tikken opent de weergave met de entiteit en haar meer-info-venster |
@@ -180,7 +181,7 @@ naast je gewone badges:
 
 - **Omhoog, naar rechts of helemaal naar links** vegen maakt er een badge van. (Half naar links toont nog steeds *dempen*
   en *verwijderen*.)
-- De badge toont pictogram, titel en voortgang in %; de rand pulseert zacht in de `color` van de melding.
+- De badge toont pictogram, titel en voortgang in %; de rand pulseert zacht in de `color` van de melding. Met `data.badge_text` toont hij alleen de waarde (`auto`), alleen het pictogram (`""`) of je eigen tekst. Heeft de melding `data.card`, dan opent ingedrukt houden op de badge (of tikken bij *tikken = entiteit*) die kaart in plaats van Meer info.
 - Heeft de weergave geen badges, dan wordt de badgerij alleen voor live-badges getoond en na afloop weer verborgen.
 - **Tikken:** toont de live-activiteit opnieuw. **Vasthouden**, of tikken op de activiteit zelf, opent het meer-info-venster
   van `data.entity_id` als pop-up. In HA (*Live-badges* › *Tikken op een badge*) kun je dit omdraaien: tikken = entiteit,

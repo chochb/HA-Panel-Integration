@@ -84,6 +84,7 @@ La ubicación determina dónde aparecen las insignias en vivo entre las existent
 | `sound` | `true` / `false` por notificación |
 | `live_update`, `progress`, `progress_max` | actividad en directo con barra de progreso |
 | `chronometer`, `when`, `when_relative` | actividad en directo con cuenta atrás |
+| `badge_text` | texto de la insignia en vivo junto al icono: `auto` = solo el valor (tiempo restante de la cuenta atrás, p. ej. `42 min` / `1:05 h`, si no progreso en %), vacío (`""`) = solo icono, cualquier otro texto tal cual (p. ej. `180 °C`); sin él = título y progreso (app 3.4.5+) |
 | `end_when` | `{entity_id: sensor.lavadora, state: [off, idle]}` termina la actividad en directo por sí sola en cuanto la entidad alcanza uno de estos estados o deja de existir – también tras reiniciar Home Assistant, si la automatización que iba a enviar `clear_notification` se interrumpió (integración 3.1.4+). Sin `timeout` ni `end_when`, una actividad en directo termina 8 horas después de su última actualización |
 | `tap_action`, `hold_action` | como en el panel: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; o `clickAction` / `longClickAction` como texto (ruta, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (o `clickAction: entityId:<id>`) | tocar abre la vista con la entidad y su diálogo de más información |
@@ -181,7 +182,7 @@ vista, junto a tus insignias normales:
 
 - **Desliza hacia arriba, a la derecha o del todo a la izquierda** para convertirla en insignia. (Medio deslizamiento a la
   izquierda sigue mostrando *silenciar* y *eliminar*.)
-- La insignia muestra icono, título y progreso en %; su borde late suavemente en el `color` de la notificación.
+- La insignia muestra icono, título y progreso en %; su borde late suavemente en el `color` de la notificación. Con `data.badge_text` muestra solo el valor (`auto`), solo el icono (`""`) o tu propio texto. Si la notificación trae `data.card`, mantener pulsada la insignia (o tocar, con *tocar = entidad*) abre esa tarjeta en lugar de Más información.
 - Si la vista no tiene insignias, la fila se muestra solo para las insignias en vivo y se oculta al terminar.
 - **Tocar:** muestra de nuevo la actividad. **Mantener**, o tocar la propia actividad, abre el diálogo de más información
   de `data.entity_id` como pop-up. En HA (*Insignias en vivo* › *Tocar una insignia*) puedes invertirlo: tocar = entidad,

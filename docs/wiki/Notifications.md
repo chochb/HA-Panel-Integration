@@ -84,6 +84,7 @@ Placement controls where live badges appear among existing badges: before, cente
 | `sound` | `true` / `false` per notification |
 | `live_update`, `progress`, `progress_max` | live activity with progress bar |
 | `chronometer`, `when`, `when_relative` | live activity with countdown |
+| `badge_text` | text of the live badge next to the icon: `auto` = only the value (time left of the countdown such as `42 min` / `1:05 h`, else progress in %), empty (`""`) = icon only, any other text as given (e.g. `180 °C`); omit = title and progress (app 3.4.5+) |
 | `end_when` | `{entity_id: sensor.washer, state: [off, idle]}` ends the live activity by itself as soon as the entity reaches one of these states, or no longer exists – also after a Home Assistant restart, when the automation that would have sent `clear_notification` was aborted (integration 3.1.4+). Without `timeout` and without `end_when`, a live activity ends 8 hours after its last update |
 | `tap_action`, `hold_action` | like in the dashboard: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; or `clickAction` / `longClickAction` as text (path, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (or `clickAction: entityId:<id>`) | tap opens the view that shows the entity and its more-info dialog |
@@ -181,7 +182,7 @@ badge** in the badge row at the top of the view, next to your normal badges:
 
 - **Swipe up, right or fully left** on a live activity to turn it into a badge. (A half swipe left still shows
   *mute* and *delete*.)
-- The badge shows icon, title and progress in %; its border pulses softly in the notification `color`.
+- The badge shows icon, title and progress in %; its border pulses softly in the notification `color`. With `data.badge_text` it shows only the value (`auto`), only the icon (`""`) or your own text. If the notification carries `data.card`, holding the badge (or tapping, with *tap = entity*) opens that card instead of more info.
 - If the view has no badges, the badge row is shown just for the live badges and hidden again when the
   activity ends.
 - **Tap:** shows the live activity again. **Hold**, or tapping the live activity itself, opens the more-info

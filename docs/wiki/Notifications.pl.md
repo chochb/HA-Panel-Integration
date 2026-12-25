@@ -84,6 +84,7 @@ Rozmieszczenie określa, gdzie plakietki na żywo pojawiają się wśród istnie
 | `sound` | `true` / `false` dla powiadomienia |
 | `live_update`, `progress`, `progress_max` | aktywność na żywo z paskiem postępu |
 | `chronometer`, `when`, `when_relative` | aktywność na żywo z odliczaniem |
+| `badge_text` | tekst plakietki na żywo obok ikony: `auto` = tylko wartość (pozostały czas odliczania, np. `42 min` / `1:05 h`, w przeciwnym razie postęp w %), pusty (`""`) = tylko ikona, każdy inny tekst bez zmian (np. `180 °C`); brak = tytuł i postęp (aplikacja 3.4.5+) |
 | `end_when` | `{entity_id: sensor.pralka, state: [off, idle]}` kończy aktywność na żywo samoczynnie, gdy encja osiągnie jeden z tych stanów lub przestanie istnieć – także po restarcie Home Assistant, gdy automatyzacja, która miała wysłać `clear_notification`, została przerwana (integracja 3.1.4+). Bez `timeout` i bez `end_when` aktywność na żywo kończy się 8 godzin po ostatniej aktualizacji |
 | `tap_action`, `hold_action` | jak na pulpicie: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; lub `clickAction` / `longClickAction` jako tekst (ścieżka, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (lub `clickAction: entityId:<id>`) | stuknięcie otwiera widok z encją i jej oknem szczegółów |
@@ -181,7 +182,7 @@ widoku, obok zwykłych plakietek:
 
 - **Przesuń w górę, w prawo lub całkiem w lewo**, aby zamienić ją w plakietkę. (Pół przesunięcia w lewo nadal pokazuje
   *wycisz* i *usuń*.)
-- Plakietka pokazuje ikonę, tytuł i postęp w %; jej obramowanie delikatnie pulsuje w `color` powiadomienia.
+- Plakietka pokazuje ikonę, tytuł i postęp w %; jej obramowanie delikatnie pulsuje w `color` powiadomienia. Z `data.badge_text` pokazuje tylko wartość (`auto`), tylko ikonę (`""`) lub własny tekst. Jeśli powiadomienie zawiera `data.card`, przytrzymanie plakietki (lub stuknięcie przy *stuknięcie = encja*) otwiera tę kartę zamiast Więcej informacji.
 - Gdy widok nie ma plakietek, rząd pojawia się tylko dla plakietek na żywo i znika po ich zakończeniu.
 - **Stuknięcie:** znów pokazuje aktywność. **Przytrzymanie** lub stuknięcie samej aktywności otwiera okno szczegółów
   `data.entity_id` jako pop-up. W HA (*Plakietki na żywo* › *Dotknięcie plakietki*) można to odwrócić: stuknięcie = encja,

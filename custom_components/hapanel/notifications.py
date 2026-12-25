@@ -79,7 +79,8 @@ SERVICE_FIELDS = {
                        "live_update, progress, progress_max, chronometer, when, when_relative, tap_action, hold_action, "
                        "entity_id bzw. clickAction/uri „entityId:<id>“ (Tippen öffnet die Ansicht mit der Entität und Mehr-Infos); "
                        "ab 2.4.7: card (Karte oder Liste wie im Dashboard, Tippen zeigt sie als Pop-up), card_size "
-                       "(normal/wide/fullscreen), popup (Karte sofort zeigen); ab 3.1.4b2: end_when {entity_id, state} "
+                       "(normal/wide/fullscreen), popup (Karte sofort zeigen), beim Live-Badge öffnet Halten die Karte; ab 3.2.5: badge_text "
+                       "(Text im Live-Badge: auto = nur Restzeit bzw. %, leer = nur Symbol, sonst eigener Text); ab 3.1.4b2: end_when {entity_id, state} "
                        "(Live-Aktivität endet von selbst, wenn die Entität einen dieser Zustände erreicht oder nicht mehr "
                        "existiert, auch nach einem HA-Neustart). Live-Aktivitäten ohne timeout und ohne end_when enden "
                        "8 h nach der letzten Aktualisierung.",

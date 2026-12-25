@@ -102,6 +102,21 @@ blueprint:
             entity:
               filter:
                 domain: [sensor, input_datetime]
+        badge_text:
+          name: Text im Live-Badge
+          description: >-
+            Was das Badge neben dem Symbol zeigt. Eigener Text (z. B. 180 °C) lässt sich direkt eintippen.
+          default: title
+          selector:
+            select:
+              custom_value: true
+              options:
+                - label: Titel und Fortschritt
+                  value: title
+                - label: Nur Wert (Restzeit, sonst %)
+                  value: auto
+                - label: Nur Symbol
+                  value: icon
     tap_section:
       name: Tippen
       icon: mdi:gesture-tap
@@ -116,7 +131,7 @@ blueprint:
         card:
           name: Karte
           description: >-
-            Karte wie im Dashboard (YAML), z. B. type: tile mit entity. Tippen auf die Mitteilung zeigt sie als Pop-up.
+            Karte wie im Dashboard (YAML), z. B. type: tile mit entity. Tippen auf die Mitteilung (bzw. Halten auf das Live-Badge) zeigt sie als Pop-up.
           default: {}
           selector:
             object:
@@ -158,6 +173,7 @@ variables:
   live: !input live
   progress_entity: !input progress_entity
   end_entity: !input end_entity
+  badge_text: !input badge_text
   entity: !input entity
   card: !input card
   card_size: !input card_size
@@ -175,6 +191,8 @@ variables:
       {% set t = states(end_entity) | as_datetime %}
       {% if t %}{% set d = dict(d, chronometer=true, when=as_timestamp(t) | int) %}{% endif %}
     {% endif %}
+    {% if live and badge_text == 'icon' %}{% set d = dict(d, badge_text='') %}
+    {% elif live and badge_text and badge_text != 'title' %}{% set d = dict(d, badge_text=badge_text) %}{% endif %}
     {% if entity %}{% set d = dict(d, entity_id=entity) %}{% endif %}
     {% if card %}{% set d = dict(d, card=card, card_size=card_size) %}{% endif %}
     {% if card and popup %}{% set d = dict(d, popup=true) %}{% endif %}

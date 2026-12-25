@@ -84,6 +84,7 @@ La position place les badges avant, au milieu ou après les badges existants. Ch
 | `sound` | `true` / `false` par notification |
 | `live_update`, `progress`, `progress_max` | activité en direct avec barre de progression |
 | `chronometer`, `when`, `when_relative` | activité en direct avec compte à rebours |
+| `badge_text` | texte du badge en direct à côté de l’icône : `auto` = seulement la valeur (temps restant du compte à rebours, p. ex. `42 min` / `1:05 h`, sinon progression en %), vide (`""`) = icône seule, tout autre texte tel quel (p. ex. `180 °C`) ; absent = titre et progression (app 3.4.5+) |
 | `end_when` | `{entity_id: sensor.lave_linge, state: [off, idle]}` termine l’activité en direct d’elle-même dès que l’entité atteint l’un de ces états ou n’existe plus – aussi après un redémarrage de Home Assistant, si l’automatisation qui devait envoyer `clear_notification` a été interrompue (intégration 3.1.4+). Sans `timeout` ni `end_when`, une activité en direct se termine 8 heures après sa dernière mise à jour |
 | `tap_action`, `hold_action` | comme dans le tableau de bord : `navigate`, `more-info`, `toggle`, `perform-action`, `url` ; ou `clickAction` / `longClickAction` en texte (chemin, `entityId:<id>`, `#pop-up`) |
 | `entity_id` (ou `clickAction: entityId:<id>`) | le toucher ouvre la vue qui montre l’entité et sa boîte plus d’infos |
@@ -181,7 +182,7 @@ haut de la vue, à côté de vos badges normaux :
 
 - **Balayez vers le haut, la droite ou complètement à gauche** pour en faire un badge. (Un demi-balayage à gauche montre
   toujours *muet* et *supprimer*.)
-- Le badge montre icône, titre et progression en % ; sa bordure pulse doucement dans la `color` de la notification.
+- Le badge montre icône, titre et progression en % ; sa bordure pulse doucement dans la `color` de la notification. Avec `data.badge_text`, il ne montre que la valeur (`auto`), que l’icône (`""`) ou votre propre texte. Si la notification contient `data.card`, un appui long sur le badge (ou un toucher avec *toucher = entité*) ouvre cette carte au lieu de Plus d’infos.
 - Si la vue n’a pas de badges, la rangée n’est affichée que pour les badges en direct et masquée à la fin.
 - **Toucher :** réaffiche l’activité. **Maintenir**, ou toucher l’activité elle-même, ouvre la boîte plus d’infos de
   `data.entity_id` en pop-up. Dans HA (*Badges en direct* › *Toucher un badge*), vous pouvez inverser : toucher = entité,
