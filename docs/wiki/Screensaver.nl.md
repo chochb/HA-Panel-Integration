@@ -110,6 +110,8 @@ Kaart *Schermbeveiliging* › **Afspraken en taken** toont afspraken uit agenda'
 
 **Per item** overschrijft een regel in de beschrijving de tijden: `[show -1d +2h]` (1 dag vooraf, 2 uur achteraf), `[show always]`. Eenheden: `d`, `h`, `m` (ook `HH:MM`). Een taak met alleen een datum geldt de hele dag.
 
+**Per agenda / lijst** (vanaf 3.2.4b3, app vanaf 3.4.4b3): elke agenda en takenlijst neemt de waarden van *Weergavetijd* over, maar kan eigen waarden instellen: *Vooraf tonen* (ook **Alle komende**), *Achteraf tonen*, bij agenda's *Tonen tot* en *Dagen vooruit*, bij takenlijsten *Achterstallige houden* en *Taken zonder datum*. Voorbeeld: lijst „Routines” met *Alle komende*, de andere bronnen 1 uur vooraf. *Alle komende* bestaat ook als algemene waarde; afspraken reiken dan tot *Dagen vooruit*. De regel `[show …]` van een item gaat nog steeds voor.
+
 *Weergave*: *Maximaal* 1–10 items (achterstallige eerst, dan op tijd), *Dagen vooruit* = hoe ver afspraken worden geladen. Zonder zichtbaar item verdwijnt het blok. De schermbeveiliging tekent alleen opnieuw als een item verschijnt of verdwijnt (en om middernacht), niet elke minuut. Vereist app 3.4.3 of nieuwer.
 
 *Uiterlijk* (app 3.4.4b1 of nieuwer): **Lijst per dag** (standaard; dagkop, tijd links, agendakleur als streep), **Tegels** (per item een glazen tegel met gekleurde rand, grote tijd, locatie eronder) of **Tijdlijn** (lijn met punten in de agendakleur en markering *nu*).

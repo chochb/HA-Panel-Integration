@@ -111,6 +111,8 @@ La tarjeta *Salvapantallas* › **Citas y tareas** muestra citas de calendarios 
 
 **Por entrada**, una línea en la descripción sustituye los tiempos: `[show -1d +2h]` (1 día antes, 2 horas después), `[show always]`. Unidades: `d`, `h`, `m` (también `HH:MM`). Una tarea con solo fecha cuenta todo el día.
 
+**Por calendario / lista** (desde 3.2.4b3, app desde 3.4.4b3): cada calendario y lista de tareas usa los valores de *Tiempo de visualización*, pero puede fijar los suyos: *Mostrar antes* (también **Todos los próximos**), *Mostrar después*, en calendarios *Mostrar hasta* y *Días de antelación*, en listas *Mantener vencidas* y *Tareas sin fecha*. Ejemplo: lista «Rutinas» con *Todos los próximos*, las demás fuentes 1 h antes. *Todos los próximos* también existe como valor general; los eventos llegan entonces hasta *Días de antelación*. La línea `[show …]` de una entrada sigue teniendo prioridad.
+
 *Apariencia*: *Como máximo* 1–10 entradas (vencidas primero, luego por hora), *Días de antelación* = hasta dónde se cargan las citas. Sin entradas visibles, el bloque desaparece. El salvapantallas solo redibuja cuando una entrada aparece o desaparece (y a medianoche), no cada minuto. Requiere la app 3.4.3 o posterior.
 
 *Aspecto* (app 3.4.4b1 o posterior): **Lista por días** (predeterminado; encabezado del día, hora a la izquierda, color del calendario como barra), **Mosaicos** (un mosaico de cristal por entrada con borde de color, hora grande, lugar debajo) o **Línea de tiempo** (línea con puntos del color del calendario y marca *ahora*).

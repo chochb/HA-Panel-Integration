@@ -1385,5 +1385,10 @@
   "Nicht unterstützte Karten im Web zeigen": "Show unsupported cards on the web",
   "Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig.": "Cards HA Panel cannot draw natively (custom:…) are shown in the real Home Assistant frontend in a web view instead of a placeholder. Each such card loads the whole HA frontend: about 150–250 MB of memory and several seconds to load, at most 3 at a time.",
   "Die Hardware dieses Displays reicht dafür nicht.": "This display's hardware is not enough for this.",
-  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Warning: web cards cost a lot of performance and memory. Page changes and touch get noticeably slower, and on weak displays the app may restart. Only turn this on if a card cannot be shown any other way."
+  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Warning: web cards cost a lot of performance and memory. Page changes and touch get noticeably slower, and on weak displays the app may restart. Only turn this on if a card cannot be shown any other way.",
+  "Allgemein ({0})": "General ({0})",
+  "Alle anstehenden": "All upcoming",
+  "Je Kalender / Liste": "Per calendar / list",
+  "Eigene Werte": "Own values",
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Each calendar and to-do list uses the values from “Display time”. Change them per source here, e.g. “All upcoming” for a routines list."
 }

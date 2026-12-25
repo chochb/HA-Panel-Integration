@@ -238,3 +238,21 @@ def test_agenda_style_and_tap() -> None:
     cfg = saver.config({"saver": {"agenda_style": "x", "agenda_tap": 3}})
     assert cfg["agenda_style"] == "list" and cfg["agenda_tap"] == "details"
     assert saver.config({"saver": {"agenda_tap": "none"}})["agenda_tap"] == "none"
+
+
+def test_agenda_sources() -> None:
+    """ab 3.2.4b3: eigene Werte je Kalender/To-do-Liste, "all" = alle anstehenden, nur gewählte Quellen, Ungültiges fällt weg."""
+    assert saver.config({})["agenda_sources"] == {}
+    cfg = saver.config({"saver": {
+        "agenda_calendars": ["calendar.a"], "agenda_todos": ["todo.routinen"], "agenda_before": "all",
+        "agenda_sources": {
+            "todo.routinen": {"before": "all", "keep_overdue": False, "todo_without_due": "show", "until": "start", "days_ahead": 9},
+            "calendar.a": {"before": 99999999, "after": "x", "until": "start", "days_ahead": 90, "keep_overdue": True},
+            "calendar.weg": {"before": 10},
+        }}})
+    assert cfg["agenda_before"] == "all"
+    assert cfg["agenda_sources"] == {
+        "todo.routinen": {"before": "all", "keep_overdue": False, "todo_without_due": "show"},
+        "calendar.a": {"before": 60 * 24 * 30, "until": "start", "days_ahead": 60},
+    }
+    assert saver.config({"saver": {"agenda_before": "x"}})["agenda_before"] == 60

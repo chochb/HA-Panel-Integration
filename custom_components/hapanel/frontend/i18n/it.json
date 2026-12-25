@@ -1385,5 +1385,10 @@
   "Nicht unterstützte Karten im Web zeigen": "Mostra le schede non supportate via web",
   "Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig.": "Le schede che HA Panel non sa disegnare nativamente (custom:…) vengono mostrate nel vero frontend di Home Assistant in una vista web invece di un segnaposto. Ogni scheda carica l’intero frontend HA: circa 150–250 MB di memoria e diversi secondi di caricamento, al massimo 3 alla volta.",
   "Die Hardware dieses Displays reicht dafür nicht.": "L’hardware di questo display non basta.",
-  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Attenzione: le schede web costano molte prestazioni e memoria. Cambi pagina e tocco diventano sensibilmente più lenti e sui display deboli l’app può riavviarsi. Attivare solo se una scheda non si può mostrare in altro modo."
+  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Attenzione: le schede web costano molte prestazioni e memoria. Cambi pagina e tocco diventano sensibilmente più lenti e sui display deboli l’app può riavviarsi. Attivare solo se una scheda non si può mostrare in altro modo.",
+  "Allgemein ({0})": "Generale ({0})",
+  "Alle anstehenden": "Tutti i prossimi",
+  "Je Kalender / Liste": "Per calendario / elenco",
+  "Eigene Werte": "Valori propri",
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Ogni calendario ed elenco di attività usa i valori di «Tempo di visualizzazione». Qui puoi cambiarli per fonte, ad es. «Tutti i prossimi» per un elenco di routine."
 }

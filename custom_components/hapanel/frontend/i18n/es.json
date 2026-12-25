@@ -1385,5 +1385,10 @@
   "Nicht unterstützte Karten im Web zeigen": "Mostrar tarjetas no compatibles en la web",
   "Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig.": "Las tarjetas que HA Panel no puede dibujar de forma nativa (custom:…) se muestran en el frontend real de Home Assistant en una vista web en lugar de un marcador. Cada tarjeta carga todo el frontend de HA: unos 150–250 MB de memoria y varios segundos de carga, como máximo 3 a la vez.",
   "Die Hardware dieses Displays reicht dafür nicht.": "El hardware de esta pantalla no es suficiente.",
-  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Atención: las tarjetas web cuestan mucho rendimiento y memoria. Los cambios de página y el tacto se vuelven notablemente más lentos, y en pantallas débiles la app puede reiniciarse. Actívalo solo si una tarjeta no se puede mostrar de otra forma."
+  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Atención: las tarjetas web cuestan mucho rendimiento y memoria. Los cambios de página y el tacto se vuelven notablemente más lentos, y en pantallas débiles la app puede reiniciarse. Actívalo solo si una tarjeta no se puede mostrar de otra forma.",
+  "Allgemein ({0})": "General ({0})",
+  "Alle anstehenden": "Todos los próximos",
+  "Je Kalender / Liste": "Por calendario / lista",
+  "Eigene Werte": "Valores propios",
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Cada calendario y lista de tareas usa los valores de «Tiempo de visualización». Cámbialos aquí por fuente, p. ej. «Todos los próximos» para una lista de rutinas."
 }

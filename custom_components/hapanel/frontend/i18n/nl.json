@@ -1385,5 +1385,10 @@
   "Nicht unterstützte Karten im Web zeigen": "Niet-ondersteunde kaarten via web tonen",
   "Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig.": "Kaarten die HA Panel niet native kan tekenen (custom:…) worden in de echte Home Assistant-frontend in een webweergave getoond in plaats van een plaatshouder. Elke kaart laadt de hele HA-frontend: ongeveer 150–250 MB geheugen en enkele seconden laadtijd, maximaal 3 tegelijk.",
   "Die Hardware dieses Displays reicht dafür nicht.": "De hardware van dit display is hiervoor niet genoeg.",
-  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Let op: webkaarten kosten veel prestaties en geheugen. Paginawissels en bediening worden merkbaar trager en op zwakke displays kan de app herstarten. Alleen inschakelen als een kaart niet anders kan worden getoond."
+  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Let op: webkaarten kosten veel prestaties en geheugen. Paginawissels en bediening worden merkbaar trager en op zwakke displays kan de app herstarten. Alleen inschakelen als een kaart niet anders kan worden getoond.",
+  "Allgemein ({0})": "Algemeen ({0})",
+  "Alle anstehenden": "Alle komende",
+  "Je Kalender / Liste": "Per agenda / lijst",
+  "Eigene Werte": "Eigen waarden",
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Elke agenda en takenlijst neemt de waarden van „Weergavetijd” over. Pas ze hier per bron aan, bijv. „Alle komende” voor een routinelijst."
 }

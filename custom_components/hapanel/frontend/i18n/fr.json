@@ -1385,5 +1385,10 @@
   "Nicht unterstützte Karten im Web zeigen": "Afficher les cartes non prises en charge en web",
   "Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig.": "Les cartes que HA Panel ne sait pas dessiner nativement (custom:…) sont affichées dans le vrai frontend Home Assistant dans une vue web au lieu d’un espace réservé. Chaque carte charge tout le frontend HA : environ 150–250 Mo de mémoire et plusieurs secondes de chargement, au plus 3 à la fois.",
   "Die Hardware dieses Displays reicht dafür nicht.": "Le matériel de cet écran ne suffit pas.",
-  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Attention : les cartes web coûtent beaucoup de performances et de mémoire. Les changements de page et le toucher deviennent nettement plus lents, et sur les écrans faibles l’app peut redémarrer. À n’activer que si une carte ne peut pas être affichée autrement."
+  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Attention : les cartes web coûtent beaucoup de performances et de mémoire. Les changements de page et le toucher deviennent nettement plus lents, et sur les écrans faibles l’app peut redémarrer. À n’activer que si une carte ne peut pas être affichée autrement.",
+  "Allgemein ({0})": "Général ({0})",
+  "Alle anstehenden": "Tous à venir",
+  "Je Kalender / Liste": "Par calendrier / liste",
+  "Eigene Werte": "Valeurs propres",
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Chaque calendrier et liste de tâches reprend les valeurs de « Durée d'affichage ». Modifiez-les ici par source, p. ex. « Tous à venir » pour une liste de routines."
 }

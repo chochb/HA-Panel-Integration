@@ -43,7 +43,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
                          "change_timer", "change_phase", "change_weather", "photo_transition", "transition_ms", "weather_fx", "weather_source", "backdrop", "backdrop_opacity", "photo_motifs", "photo_season", "forecast_photo")},
     "infos": {"saver": ("entities", "media", "media_cover", "music_view", "music_auto", "music_entities", "music_apps", "music_bg", "music_glass", "music_photo_tint", "music_no_cover_photo", "music_clock_pos", "music_weather_pos", "entity_content", "media_content", "entity_multiline", "entity_names",
                         "agenda_calendars", "agenda_todos", "agenda_before", "agenda_after", "agenda_until", "agenda_todo_without_due",
-                        "agenda_keep_overdue", "agenda_max", "agenda_days_ahead", "agenda_style", "agenda_tap")},
+                        "agenda_keep_overdue", "agenda_max", "agenda_days_ahead", "agenda_style", "agenda_tap", "agenda_sources")},
     "layout": {"saver": ("positions", "sizes")},
     "gestures": {"gestures": ("list", "keys")},
     "badges": {"badges": BADGE_KEYS},

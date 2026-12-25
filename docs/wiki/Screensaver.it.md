@@ -111,6 +111,8 @@ La scheda *Salvaschermo* › **Appuntamenti e attività** mostra gli appuntament
 
 **Per voce**, una riga nella descrizione sostituisce i tempi: `[show -1d +2h]` (1 giorno prima, 2 ore dopo), `[show always]`. Unità: `d`, `h`, `m` (anche `HH:MM`). Un'attività con sola data vale per tutto il giorno.
 
+**Per calendario / elenco** (da 3.2.4b3, app da 3.4.4b3): ogni calendario ed elenco di attività usa i valori di *Tempo di visualizzazione*, ma può impostarne di propri: *Mostra prima* (anche **Tutti i prossimi**), *Mostra dopo*, per i calendari *Mostra fino a* e *Giorni in anticipo*, per gli elenchi *Mantieni scadute* e *Attività senza data*. Esempio: elenco «Routine» con *Tutti i prossimi*, le altre fonti 1 h prima. *Tutti i prossimi* esiste anche come valore generale; gli eventi arrivano allora fino a *Giorni in anticipo*. La riga `[show …]` di una voce ha sempre la precedenza.
+
 *Aspetto*: *Al massimo* 1–10 voci (scadute prima, poi per orario), *Giorni in anticipo* = fin dove vengono caricati gli appuntamenti. Senza voci visibili il blocco scompare. Il salvaschermo ridisegna solo quando una voce appare o scompare (e a mezzanotte), non ogni minuto. Richiede l'app 3.4.3 o successiva.
 
 *Aspetto della lista* (app 3.4.4b1 o successiva): **Elenco per giorno** (predefinito; intestazione del giorno, ora a sinistra, colore del calendario come barra), **Riquadri** (un riquadro in vetro per voce con bordo colorato, ora grande, luogo sotto) o **Cronologia** (linea con punti nel colore del calendario e indicatore *ora*).

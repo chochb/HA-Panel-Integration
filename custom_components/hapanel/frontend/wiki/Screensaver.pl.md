@@ -110,6 +110,8 @@ Karta *Wygaszacz ekranu* › **Wydarzenia i zadania** pokazuje wydarzenia z kale
 
 **Dla wpisu** wiersz w opisie zastępuje czasy: `[show -1d +2h]` (1 dzień przed, 2 godziny po), `[show always]`. Jednostki: `d`, `h`, `m` (także `HH:MM`). Zadanie tylko z datą obowiązuje cały dzień.
 
+**Dla kalendarza / listy** (od 3.2.4b3, aplikacja od 3.4.4b3): każdy kalendarz i lista zadań przejmuje wartości z *Czas wyświetlania*, ale może ustawić własne: *Pokaż przed* (także **Wszystkie nadchodzące**), *Pokaż po*, dla kalendarzy *Pokaż do* i *Dni naprzód*, dla list *Zachowaj zaległe* i *Zadania bez daty*. Przykład: lista „Rutyny” z *Wszystkie nadchodzące*, pozostałe źródła 1 godz. przed. *Wszystkie nadchodzące* jest też dostępne jako wartość ogólna; wydarzenia sięgają wtedy do *Dni naprzód*. Wiersz `[show …]` wpisu nadal ma pierwszeństwo.
+
 *Wygląd*: *Najwyżej* 1–10 wpisów (najpierw zaległe, potem według czasu), *Dni naprzód* = jak daleko wczytywane są wydarzenia. Bez widocznych wpisów blok znika. Wygaszacz rysuje ponownie tylko, gdy wpis się pojawia lub znika (i o północy), nie co minutę. Wymaga aplikacji 3.4.3 lub nowszej.
 
 *Wygląd listy* (aplikacja 3.4.4b1 lub nowsza): **Lista według dni** (domyślnie; nagłówek dnia, godzina po lewej, kolor kalendarza jako pasek), **Kafelki** (szklany kafelek na wpis z kolorową krawędzią, duża godzina, miejsce pod spodem) lub **Oś czasu** (linia z punktami w kolorze kalendarza i znacznikiem *teraz*).

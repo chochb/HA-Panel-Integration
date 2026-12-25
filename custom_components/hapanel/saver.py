@@ -107,6 +107,9 @@ DEFAULTS: dict[str, Any] = {
     "agenda_keep_overdue": True,
     "agenda_max": 5,              # höchstens so viele Einträge (1–10)
     "agenda_days_ahead": 7,       # Termine so viele Tage voraus laden (1–60)
+    # ab 3.2.4b3: eigene Werte je Kalender/To-do-Liste {entity_id: {before, after, until, todo_without_due, keep_overdue, days_ahead}};
+    # before/agenda_before "all" = alle anstehenden
+    "agenda_sources": {},
     # ab 3.2.4b1: Darstellung list (Liste nach Tagen) | tiles (Kacheln) | timeline (Zeitleiste);
     # Antippen details (Pop-up, To-do „Erledigt“) | card (Kalender-/To-do-Listen-Karte) | none
     "agenda_style": "list",
@@ -206,6 +209,18 @@ def _migrate_change(raw: dict[str, Any]) -> dict[str, Any]:
     out.pop("photo_change", None)
     out.pop("motif_topic", None)
     return out
+
+
+def _clamp(v: Any, lo: int, hi: int, default: Any, allow_all: bool = False) -> Any:
+    """Ganzzahl in [lo, hi]; "all" (alle anstehenden) nur bei allow_all; sonst default."""
+    if allow_all and isinstance(v, str) and v.strip().lower() in ("all", "alle"):
+        return "all"
+    if isinstance(v, bool):
+        return default
+    try:
+        return max(lo, min(hi, int(v)))
+    except (TypeError, ValueError):
+        return default
 
 
 def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
@@ -314,13 +329,31 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
         out[key] = lst[:MAX_ENTITIES]
     for key, lo, hi in (("agenda_before", 0, 60 * 24 * 30), ("agenda_after", 0, 60 * 24 * 30),
                         ("agenda_max", 1, 10), ("agenda_days_ahead", 1, 60)):
-        try:
-            out[key] = max(lo, min(hi, int(cfg.get(key, DEFAULTS[key]))))
-        except (TypeError, ValueError):
-            out[key] = DEFAULTS[key]
+        out[key] = _clamp(cfg.get(key, DEFAULTS[key]), lo, hi, DEFAULTS[key], key == "agenda_before")
     out["agenda_until"] = "start" if cfg.get("agenda_until") == "start" else "end"
     out["agenda_todo_without_due"] = "show" if cfg.get("agenda_todo_without_due") == "show" else "hide"
     out["agenda_keep_overdue"] = cfg.get("agenda_keep_overdue", True) is not False
+    srcs = cfg.get("agenda_sources") if isinstance(cfg.get("agenda_sources"), dict) else {}
+    out["agenda_sources"] = {}
+    for e in out["agenda_calendars"] + out["agenda_todos"]:
+        o = srcs.get(e) if isinstance(srcs.get(e), dict) else {}
+        n: dict[str, Any] = {}
+        if "before" in o and (b := _clamp(o["before"], 0, 60 * 24 * 30, None, True)) is not None:
+            n["before"] = b
+        if "after" in o and (a := _clamp(o["after"], 0, 60 * 24 * 30, None)) is not None:
+            n["after"] = a
+        if e.startswith("calendar."):
+            if o.get("until") in ("end", "start"):
+                n["until"] = o["until"]
+            if "days_ahead" in o and (d := _clamp(o["days_ahead"], 1, 60, None)) is not None:
+                n["days_ahead"] = d
+        else:
+            if isinstance(o.get("keep_overdue"), bool):
+                n["keep_overdue"] = o["keep_overdue"]
+            if o.get("todo_without_due") in ("show", "hide"):
+                n["todo_without_due"] = o["todo_without_due"]
+        if n:
+            out["agenda_sources"][e] = n
     out["agenda_style"] = cfg.get("agenda_style") if cfg.get("agenda_style") in ("list", "tiles", "timeline") else "list"
     out["agenda_tap"] = cfg.get("agenda_tap") if cfg.get("agenda_tap") in ("details", "card", "none") else "details"
     names = cfg.get("entity_names") if isinstance(cfg.get("entity_names"), dict) else {}

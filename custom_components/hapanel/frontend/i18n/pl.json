@@ -1385,5 +1385,10 @@
   "Nicht unterstützte Karten im Web zeigen": "Pokazuj nieobsługiwane karty przez WWW",
   "Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig.": "Karty, których HA Panel nie umie narysować natywnie (custom:…), są pokazywane w prawdziwym frontendzie Home Assistant w widoku WWW zamiast symbolu zastępczego. Każda taka karta ładuje cały frontend HA: około 150–250 MB pamięci i kilka sekund ładowania, najwyżej 3 naraz.",
   "Die Hardware dieses Displays reicht dafür nicht.": "Sprzęt tego wyświetlacza nie wystarcza.",
-  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Uwaga: karty WWW kosztują dużo wydajności i pamięci. Zmiana stron i obsługa stają się wyraźnie wolniejsze, a na słabych wyświetlaczach aplikacja może się zrestartować. Włączaj tylko, gdy karty nie da się pokazać inaczej."
+  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Uwaga: karty WWW kosztują dużo wydajności i pamięci. Zmiana stron i obsługa stają się wyraźnie wolniejsze, a na słabych wyświetlaczach aplikacja może się zrestartować. Włączaj tylko, gdy karty nie da się pokazać inaczej.",
+  "Allgemein ({0})": "Ogólne ({0})",
+  "Alle anstehenden": "Wszystkie nadchodzące",
+  "Je Kalender / Liste": "Dla kalendarza / listy",
+  "Eigene Werte": "Własne wartości",
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Każdy kalendarz i lista zadań przejmuje wartości z „Czas wyświetlania”. Tutaj zmienisz je dla każdego źródła, np. „Wszystkie nadchodzące” dla listy rutyn."
 }

@@ -1385,5 +1385,10 @@
   "Nicht unterstützte Karten im Web zeigen": "Zobrazovať nepodporované karty cez web",
   "Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig.": "Karty, ktoré HA Panel nevie nakresliť natívne (custom:…), sa zobrazia v skutočnom frontende Home Assistant vo webovom zobrazení namiesto zástupného symbolu. Každá taká karta načíta celý frontend HA: asi 150–250 MB pamäte a niekoľko sekúnd načítania, najviac 3 naraz.",
   "Die Hardware dieses Displays reicht dafür nicht.": "Hardvér tohto displeja na to nestačí.",
-  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Pozor: webové karty stoja veľa výkonu a pamäte. Prepínanie stránok a ovládanie sú citeľne pomalšie a na slabých displejoch sa aplikácia môže reštartovať. Zapnite len vtedy, keď sa karta nedá zobraziť inak."
+  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Pozor: webové karty stoja veľa výkonu a pamäte. Prepínanie stránok a ovládanie sú citeľne pomalšie a na slabých displejoch sa aplikácia môže reštartovať. Zapnite len vtedy, keď sa karta nedá zobraziť inak.",
+  "Allgemein ({0})": "Všeobecné ({0})",
+  "Alle anstehenden": "Všetky nadchádzajúce",
+  "Je Kalender / Liste": "Pre kalendár / zoznam",
+  "Eigene Werte": "Vlastné hodnoty",
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Každý kalendár a zoznam úloh preberá hodnoty z „Čas zobrazenia“. Tu ich zmeníš pre každý zdroj, napr. „Všetky nadchádzajúce“ pre zoznam rutín."
 }

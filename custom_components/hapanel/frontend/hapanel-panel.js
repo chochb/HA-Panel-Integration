@@ -3633,7 +3633,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.agenda_before": c("Termine & To-dos", "Vorher anzeigen"), "saver.agenda_after": c("Termine & To-dos", "Nachher anzeigen"),
       "saver.agenda_until": c("Termine & To-dos", "Anzeigen bis"), "saver.agenda_todo_without_due": c("Termine & To-dos", "To-dos ohne Datum"),
       "saver.agenda_keep_overdue": c("Termine & To-dos", "Überfällige behalten"), "saver.agenda_max": c("Termine & To-dos", "Höchstens"),
-      "saver.agenda_days_ahead": c("Termine & To-dos", "Tage voraus"), "saver.agenda_style": c("Termine & To-dos", "Aussehen"), "saver.agenda_tap": c("Termine & To-dos", "Beim Antippen"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
+      "saver.agenda_days_ahead": c("Termine & To-dos", "Tage voraus"), "saver.agenda_style": c("Termine & To-dos", "Aussehen"), "saver.agenda_tap": c("Termine & To-dos", "Beim Antippen"), "saver.agenda_sources": c("Termine & To-dos", "Je Kalender / Liste"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
       "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Wiedergabe läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Wiedergabe läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_photo_tint": t("Cover-Verlauf"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
       "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
@@ -3972,7 +3972,7 @@ class HaPanelPanel extends HTMLElement {
         "saver.clock_backdrop", "saver.clock_date", "saver.clock_font", "saver.clock_color"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
         entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_photo_tint", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_clock_pos", "saver.music_weather_pos"],
         agenda: ["saver.agenda_calendars", "saver.agenda_todos", "saver.agenda_before", "saver.agenda_after", "saver.agenda_until", "saver.agenda_todo_without_due",
-          "saver.agenda_keep_overdue", "saver.agenda_max", "saver.agenda_days_ahead", "saver.agenda_style", "saver.agenda_tap"] };
+          "saver.agenda_keep_overdue", "saver.agenda_max", "saver.agenda_days_ahead", "saver.agenda_style", "saver.agenda_tap", "saver.agenda_sources"] };
       // ab 3.1.5b5: „Tippen auf Wetter/Musik“ steht in der Einstellung des Inhalts (gilt nur im Schoner)
       const saveB = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
       const tap = { weather: this._tapTile("weather", d, d.badges || {}, saveB), media: this._tapTile("music", d, d.badges || {}, saveB) };
@@ -4254,12 +4254,14 @@ class HaPanelPanel extends HTMLElement {
       out.push(...this._entList([...(v.agenda_calendars || [])], 8, ["calendar"], (x) => save({ agenda_calendars: x })));
       out.push(this._group(this._t("To-do-Listen"), null));
       out.push(...this._entList([...(v.agenda_todos || [])], 8, ["todo"], (x) => save({ agenda_todos: x })));
-      const dur = (m) => m === 0 ? this._t("Aus") : m < 60 ? this._t("{0} Min.", m) : m < 1440 ? this._t("{0} Std.", m / 60) : m === 1440 ? this._t("1 Tag") : this._t("{0} Tage", m / 1440);
-      const opts = (list, cur) => [...new Set([...list, cur])].sort((a, b) => a - b).map((m) => [String(m), dur(m)]);
+      const dur = (m) => m === "all" ? this._t("Alle anstehenden") : m === 0 ? this._t("Aus") : m < 60 ? this._t("{0} Min.", m) : m < 1440 ? this._t("{0} Std.", m / 60) : m === 1440 ? this._t("1 Tag") : this._t("{0} Tage", m / 1440);
+      const opts = (list, cur) => [...new Set([...list, cur])].filter((m) => m !== "all").sort((a, b) => a - b).map((m) => [String(m), dur(m)]);
+      const BEFORE = [0, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 4320, 10080];
+      const num = (x) => x === "all" ? "all" : Number(x);
       const before = v.agenda_before ?? 60, after = v.agenda_after ?? 0;
       out.push(this._exp("Anzeigezeit", this._t("Anzeigezeit"), "mdi:clock-start", [
         this._group(this._t("Wann Einträge erscheinen"), this._t("Ein Eintrag erscheint die eingestellte Zeit vor Beginn (Termin) bzw. Fälligkeit (To-do) und verschwindet nach dem Ende. Je Eintrag gilt eine eigene Zeile in der Beschreibung: [anzeige -1d +2h] oder [anzeige immer].")),
-        this._row(this._t("Vorher anzeigen"), null, this._select(String(before), opts([0, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 4320, 10080], before), (x) => save({ agenda_before: Number(x) }))),
+        this._row(this._t("Vorher anzeigen"), null, this._select(String(before), [...opts(BEFORE, before), ["all", dur("all")]], (x) => save({ agenda_before: num(x) }))),
         this._row(this._t("Nachher anzeigen"), null, this._select(String(after), opts([0, 15, 30, 60, 120, 360, 720, 1440], after), (x) => save({ agenda_after: Number(x) }))),
         this._row(this._t("Anzeigen bis"), { help: this._t("Ende: bis zum Ende des Termins plus „Nachher anzeigen“. Beginn: ab Beginn nur noch „Nachher anzeigen“.") },
           this._pick(v.agenda_until === "start" ? "start" : "end", [["end", this._t("Ende")], ["start", this._t("Beginn")]], (x) => save({ agenda_until: x }))),
@@ -4267,6 +4269,42 @@ class HaPanelPanel extends HTMLElement {
           this._toggle(v.agenda_keep_overdue !== false, (on) => save({ agenda_keep_overdue: on }))),
         this._row(this._t("To-dos ohne Datum"), { help: this._t("Aus: To-dos ohne Fälligkeit nur mit [anzeige immer] in der Beschreibung.") },
           this._toggle(v.agenda_todo_without_due === "show", (on) => save({ agenda_todo_without_due: on ? "show" : "hide" })))]));
+      // ab 3.2.4b3 (App ab 3.4.4b3): eigene Werte je Kalender/To-do-Liste, leer = allgemeiner Wert
+      const srcs = v.agenda_sources || {};
+      const setSrc = (id, key, val) => {
+        const all = { ...srcs }, o = { ...(all[id] || {}) };
+        if (val === "" || val == null) delete o[key]; else o[key] = val;
+        if (Object.keys(o).length) all[id] = o; else delete all[id];
+        save({ agenda_sources: all });
+      };
+      const gen = (label) => ["", this._t("Allgemein ({0})", label)];
+      const yes = (b) => b ? this._t("An") : this._t("Aus");
+      const srcRows = [];
+      for (const id of [...(v.agenda_calendars || []), ...(v.agenda_todos || [])]) {
+        const o = srcs[id] || {}, cal = id.startsWith("calendar.");
+        const name = this.hass?.states?.[id]?.attributes?.friendly_name || id;
+        const cur = (k) => (o[k] === undefined || o[k] === null ? "" : String(o[k]));
+        const bo = o.before ?? before, ao = o.after ?? after;
+        srcRows.push(this._group(name, null),
+          this._row(this._t("Vorher anzeigen"), null, this._select(cur("before"),
+            [gen(dur(before)), ...opts(BEFORE, typeof bo === "number" ? bo : before), ["all", dur("all")]], (x) => setSrc(id, "before", x === "" ? "" : num(x)))),
+          this._row(this._t("Nachher anzeigen"), null, this._select(cur("after"),
+            [gen(dur(after)), ...opts([0, 15, 30, 60, 120, 360, 720, 1440], ao)], (x) => setSrc(id, "after", x === "" ? "" : Number(x)))));
+        if (cal) srcRows.push(
+          this._row(this._t("Anzeigen bis"), null, this._select(cur("until"),
+            [gen(v.agenda_until === "start" ? this._t("Beginn") : this._t("Ende")), ["end", this._t("Ende")], ["start", this._t("Beginn")]], (x) => setSrc(id, "until", x))),
+          this._row(this._t("Tage voraus"), null, this._select(cur("days_ahead"),
+            [gen(String(v.agenda_days_ahead ?? 7)), ...[...new Set([1, 3, 7, 14, 30, 60, o.days_ahead].filter(Boolean))].sort((a, b) => a - b).map((n) => [String(n), String(n)])],
+            (x) => setSrc(id, "days_ahead", x === "" ? "" : Number(x)))));
+        else srcRows.push(
+          this._row(this._t("Überfällige behalten"), null, this._select(cur("keep_overdue"),
+            [gen(yes(v.agenda_keep_overdue !== false)), ["true", this._t("An")], ["false", this._t("Aus")]], (x) => setSrc(id, "keep_overdue", x === "" ? "" : x === "true"))),
+          this._row(this._t("To-dos ohne Datum"), null, this._select(cur("todo_without_due"),
+            [gen(yes(v.agenda_todo_without_due === "show")), ["show", this._t("An")], ["hide", this._t("Aus")]], (x) => setSrc(id, "todo_without_due", x))));
+      }
+      if (srcRows.length) out.push(this._exp("Je Kalender / Liste", this._t("Je Kalender / Liste"), "mdi:tune-variant", [
+        this._group(this._t("Eigene Werte"), this._t("Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.")),
+        ...srcRows]));
       // ab 3.2.4b1 (App ab 3.4.4b1): Aussehen A–C und was beim Antippen eines Eintrags passiert
       out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [
         this._row(this._t("Aussehen"), { help: this._t("Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.") },
