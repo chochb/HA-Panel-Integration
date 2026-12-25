@@ -1393,5 +1393,17 @@
   "Sprache pausiert": "Spraak gepauzeerd",
   "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "Luistert niet naar het activeringswoord, geen toon en geen lichtrand. Anders dan uitschakelen blijft de installatie behouden. Aankondigingen en timers werken door. Handig voor de modus “Niet storen”.",
   "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Een modus zet meerdere instellingen tegelijk om, bijv. Niet storen: meldingen stil, geen tiktoon, spraak gepauzeerd. Terug naar Standaard herstelt alles. Modi bewerken: Systeem › Modi. Als entiteit: keuze ‘Modus’.",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Een modus wijzigt meerdere instellingen tegelijk, bijv. Niet storen: meldingen stil, geen aanraakgeluid, spraak gepauzeerd. Terug naar Standaard herstelt alles. Modi bewerken: de pil „Instellingen voor” bovenaan. Als entiteit: selectie „Modus”."
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Een modus wijzigt meerdere instellingen tegelijk, bijv. Niet storen: meldingen stil, geen aanraakgeluid, spraak gepauzeerd. Terug naar Standaard herstelt alles. Modi bewerken: de pil „Instellingen voor” bovenaan. Als entiteit: selectie „Modus”.",
+  "Alle Live-Badges in einer Zeile. Passen sie mit Text nicht hinein, zeigen sie nur ihr Symbol.": "Alle live-badges op één regel. Passen ze niet met tekst, dan tonen ze alleen hun pictogram.",
+  "Einbrennschutz": "Inbrandbeveiliging",
+  "Einzeilig": "Eén regel",
+  "einzeilig": "één regel",
+  "Oberer Rand": "Bovenrand",
+  "Unterer Rand": "Onderrand",
+  "Unter Uhr und Wetter": "Onder klok en weer",
+  "Position Live-Badges": "Positie live-badges",
+  "Quelle am Cover": "Bron op de hoes",
+  "Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).": "Radiozender of afspeellijst als pil op de hoes. Tikken opent ‘Media bladeren’ van de speler (zender of afspeellijst kiezen).",
+  "Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.": "Verschuift klok en info elke minuut een paar pixels. Alleen nodig bij OLED-schermen; de Shelly-displays zijn LCD.",
+  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Waar lopende live-activiteiten als badges staan zolang ‘Nu speelt’ te zien is. Klok, weer en hoes maken plaats."
 }

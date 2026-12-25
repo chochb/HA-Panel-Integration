@@ -1393,5 +1393,17 @@
   "Sprache pausiert": "Voz en pausa",
   "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "No escucha la palabra de activación, sin sonido ni borde luminoso. A diferencia de apagarlo, la configuración se mantiene. Avisos y temporizadores siguen. Ideal para el modo “No molestar”.",
   "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Un modo cambia varios ajustes a la vez, p. ej. No molestar: notificaciones silenciadas, sin sonido táctil, voz en pausa. Volver a Estándar lo restaura todo. Editar modos: Sistema › Modos. Como entidad: selector «Modo».",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Un modo cambia varios ajustes a la vez, p. ej. No molestar: notificaciones silenciadas, sin sonido táctil, voz en pausa. Volver a Estándar lo restablece todo. Editar modos: la píldora «Ajustes para» arriba. Como entidad: selección «Modo»."
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Un modo cambia varios ajustes a la vez, p. ej. No molestar: notificaciones silenciadas, sin sonido táctil, voz en pausa. Volver a Estándar lo restablece todo. Editar modos: la píldora «Ajustes para» arriba. Como entidad: selección «Modo».",
+  "Alle Live-Badges in einer Zeile. Passen sie mit Text nicht hinein, zeigen sie nur ihr Symbol.": "Todas las insignias en vivo en una fila. Si no caben con texto, solo muestran su icono.",
+  "Einbrennschutz": "Protección contra quemado",
+  "Einzeilig": "Una sola fila",
+  "einzeilig": "una fila",
+  "Oberer Rand": "Borde superior",
+  "Unterer Rand": "Borde inferior",
+  "Unter Uhr und Wetter": "Bajo el reloj y el tiempo",
+  "Position Live-Badges": "Posición de las insignias en vivo",
+  "Quelle am Cover": "Fuente en la portada",
+  "Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).": "Emisora de radio o lista de reproducción como píldora en la portada. Tocar abre «Explorar multimedia» del reproductor (elegir emisora o lista).",
+  "Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.": "Desplaza reloj e información unos píxeles cada minuto. Solo necesario en pantallas OLED; las pantallas Shelly son LCD.",
+  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Dónde aparecen las actividades en vivo como insignias mientras se ve «Reproduciendo». Reloj, tiempo y portada dejan sitio."
 }

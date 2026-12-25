@@ -76,6 +76,24 @@ blueprint:
               min: 0
               max: 86400
               unit_of_measurement: s
+        image:
+          name: Bild
+          description: Bild im Banner, Pfad in HA (z. B. /local/tuer.jpg) oder URL.
+          default: ""
+          selector:
+            text:
+        sound:
+          name: Ton
+          default: display
+          selector:
+            select:
+              options:
+                - label: Wie am Display eingestellt
+                  value: display
+                - label: Immer mit Ton
+                  value: "on"
+                - label: Ohne Ton
+                  value: "off"
     live_section:
       name: Live-Aktivität
       icon: mdi:progress-clock
@@ -102,6 +120,28 @@ blueprint:
             entity:
               filter:
                 domain: [sensor, input_datetime]
+        badge:
+          name: Anzeige
+          description: Als Leiste erscheint die Aktivität groß oben (Wischen macht sie zum Badge), als Badge gleich klein in der Badge-Leiste.
+          default: display
+          selector:
+            select:
+              options:
+                - label: Wie am Display eingestellt
+                  value: display
+                - label: Gleich als Badge
+                  value: badge
+                - label: Immer als Leiste
+                  value: bar
+        end_states:
+          name: Endet von selbst bei Zustand
+          description: >-
+            Die Live-Aktivität verschwindet, sobald die Entität unter „Tippen“ (bzw. die Fortschritts-Entität) einen dieser
+            Zustände erreicht, auch nach einem HA-Neustart. Leer = nur über „Beenden“ oder nach 8 Stunden.
+          default: []
+          selector:
+            text:
+              multiple: true
         badge_text:
           name: Text im Live-Badge
           description: >-
@@ -118,20 +158,31 @@ blueprint:
                 - label: Nur Symbol
                   value: icon
     tap_section:
-      name: Tippen
+      name: Tippen und Halten
       icon: mdi:gesture-tap
       collapsed: true
       input:
         entity:
           name: Entität
-          description: Tippen bzw. Halten auf Badge/Aktivität zeigt diese Entität als Pop-up.
+          description: >-
+            Tippen bzw. Halten auf Badge/Aktivität zeigt diese Entität als Pop-up – mit „Kartentyp“ oder „Karte“ in
+            dieser Karte, sonst als Mehr-Infos.
           default: ""
           selector:
             entity:
+        card_type:
+          name: Kartentyp
+          description: >-
+            Kurzform: nur der Typ (z. B. tile, thermostat, custom:mushroom-light-card), die Entität kommt von selbst
+            hinein. Wird ignoriert, wenn unten eine ganze Karte steht.
+          default: ""
+          selector:
+            text:
         card:
           name: Karte
           description: >-
-            Karte wie im Dashboard (YAML), z. B. type: tile mit entity. Tippen auf die Mitteilung (bzw. Halten auf das Live-Badge) zeigt sie als Pop-up.
+            Karte wie im Dashboard (YAML), z. B. type: tile mit entity. Tippen auf die Mitteilung oder Aktivität und Halten
+            auf das Live-Badge zeigen sie als Pop-up.
           default: {}
           selector:
             object:
@@ -153,6 +204,18 @@ blueprint:
           default: false
           selector:
             boolean:
+        tap_action:
+          name: Aktion beim Tippen
+          description: Wie im Dashboard (z. B. Navigieren, Umschalten, Aktion ausführen). Hat Vorrang vor Karte und Entität.
+          default: {}
+          selector:
+            ui_action:
+        hold_action:
+          name: Aktion beim Halten
+          description: Wie im Dashboard. Ohne Angabe öffnet Halten auf eine Mitteilung das Stumm-Menü.
+          default: {}
+          selector:
+            ui_action:
 fields:
   ende:
     name: Beenden
@@ -176,6 +239,13 @@ variables:
   badge_text: !input badge_text
   entity: !input entity
   card: !input card
+  card_type: !input card_type
+  image: !input image
+  sound: !input sound
+  badge: !input badge
+  end_states: !input end_states
+  tap_action: !input tap_action
+  hold_action: !input hold_action
   card_size: !input card_size
   popup: !input popup
   payload: >-
@@ -194,8 +264,16 @@ variables:
     {% if live and badge_text == 'icon' %}{% set d = dict(d, badge_text='') %}
     {% elif live and badge_text and badge_text != 'title' %}{% set d = dict(d, badge_text=badge_text) %}{% endif %}
     {% if entity %}{% set d = dict(d, entity_id=entity) %}{% endif %}
-    {% if card %}{% set d = dict(d, card=card, card_size=card_size) %}{% endif %}
-    {% if card and popup %}{% set d = dict(d, popup=true) %}{% endif %}
+    {% set c = card if card else (card_type | trim) %}
+    {% if c %}{% set d = dict(d, card=c, card_size=card_size) %}{% endif %}
+    {% if c and popup %}{% set d = dict(d, popup=true) %}{% endif %}
+    {% if image %}{% set d = dict(d, image=image) %}{% endif %}
+    {% if sound in ['on', 'off'] %}{% set d = dict(d, sound=(sound == 'on')) %}{% endif %}
+    {% if live and badge in ['badge', 'bar'] %}{% set d = dict(d, badge=(badge == 'badge')) %}{% endif %}
+    {% set ee = entity if entity else progress_entity %}
+    {% if live and ee and end_states %}{% set d = dict(d, end_when={'entity_id': ee, 'state': end_states}) %}{% endif %}
+    {% if tap_action and tap_action.action is defined and tap_action.action != 'none' %}{% set d = dict(d, tap_action=tap_action) %}{% endif %}
+    {% if hold_action and hold_action.action is defined and hold_action.action != 'none' %}{% set d = dict(d, hold_action=hold_action) %}{% endif %}
     {{ d }}
 sequence:
   - if:

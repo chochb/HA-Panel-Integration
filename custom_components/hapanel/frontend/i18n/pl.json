@@ -1393,5 +1393,17 @@
   "Sprache pausiert": "Głos wstrzymany",
   "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "Nie nasłuchuje słowa aktywującego, bez dźwięku i poświaty. W przeciwieństwie do wyłączenia konfiguracja zostaje. Komunikaty i minutniki działają dalej. Dobre dla trybu „Nie przeszkadzać”.",
   "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Tryb zmienia kilka ustawień naraz, np. Nie przeszkadzać: powiadomienia wyciszone, bez dźwięku dotyku, głos wstrzymany. Powrót do Standardowego przywraca wszystko. Edycja: System › Tryby. Jako encja: wybór „Tryb”.",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Tryb zmienia kilka ustawień naraz, np. Nie przeszkadzać: powiadomienia wyciszone, bez dźwięku dotyku, głos wstrzymany. Powrót do Standard przywraca wszystko. Edycja trybów: pigułka „Ustawienia dla” u góry. Jako encja: wybór „Tryb”."
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Tryb zmienia kilka ustawień naraz, np. Nie przeszkadzać: powiadomienia wyciszone, bez dźwięku dotyku, głos wstrzymany. Powrót do Standard przywraca wszystko. Edycja trybów: pigułka „Ustawienia dla” u góry. Jako encja: wybór „Tryb”.",
+  "Alle Live-Badges in einer Zeile. Passen sie mit Text nicht hinein, zeigen sie nur ihr Symbol.": "Wszystkie plakietki na żywo w jednym wierszu. Jeśli nie mieszczą się z tekstem, pokazują tylko ikonę.",
+  "Einbrennschutz": "Ochrona przed wypaleniem",
+  "Einzeilig": "Jeden wiersz",
+  "einzeilig": "jeden wiersz",
+  "Oberer Rand": "Górna krawędź",
+  "Unterer Rand": "Dolna krawędź",
+  "Unter Uhr und Wetter": "Pod zegarem i pogodą",
+  "Position Live-Badges": "Położenie plakietek na żywo",
+  "Quelle am Cover": "Źródło na okładce",
+  "Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).": "Stacja radiowa lub playlista jako pigułka na okładce. Stuknięcie otwiera „Przeglądaj multimedia” odtwarzacza (wybór stacji lub playlisty).",
+  "Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.": "Co minutę przesuwa zegar i informacje o kilka pikseli. Potrzebne tylko na ekranach OLED; wyświetlacze Shelly mają LCD.",
+  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Gdzie trwające aktywności na żywo pojawiają się jako plakietki, gdy widać „Teraz odtwarzane”. Zegar, pogoda i okładka robią miejsce."
 }

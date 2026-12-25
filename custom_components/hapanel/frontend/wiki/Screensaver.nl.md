@@ -71,6 +71,10 @@ Tikken op het weer of het mediablok opent het bijbehorende meer-info-venster. Li
 schermbeveiliging verschijnen ([Meldingen](Notifications.md)).
 
 **Nu speelt** (Media › Weergave): zolang een gekozen speler speelt, toont de schermbeveiliging een grote hoes,
+
+*Positie live-badges*: bovenrand (standaard), onderrand of onder klok en weer; klok, weer en hoes maken plaats. *Bron bij de hoes* toont zender of afspeellijst als pil op de hoes; tikken opent de mediabrowser van de speler (app 3.4.5+).
+
+**Inbrandbescherming** (*Indeling*): verschuift de inhoud elke minuut een paar pixels tegen inbranden bij OLED. Standaard uit, omdat klok en weer op lcd-schermen anders alleen verspringen (app 3.4.5+).
 titel, artiest, voortgang en knoppen vorige/afspelen/volgende; klok en weer staan
 bovenaan. *Achtergrond*: *Hoeskleur* (rustig verloop) of *Schermbeveiligingsfoto* (foto en weeranimatie achter glas, *Glas verdonkeren* 0–90 %). *Hoesverloop* (bij *Schermbeveiligingsfoto*) legt daarnaast het kleurverloop uit de hoes over de foto, 0–100 % (0 = uit). Tikken op de hoes of titel/artiest/album opent de speler zoals *Tikken op media*; ernaast tikken beëindigt de schermbeveiliging; een nieuwe hoes en het verloop vloeien zacht over. *Alleen bij apps*: „Nu aan het afspelen” alleen als een van de gekozen apps op de speler draait (bijv. Apple TV: Muziek, Spotify). Met *Hoeskleur* toont *Zonder hoes: schermbeveiligingsfoto* foto en weer achter glas als het afspelen geen hoes heeft. *Positie klok* en *Positie weer*: boven of onder, links, midden of rechts (zelfde positie = onder elkaar). Optioneel start hij vanzelf zodra het afspelen begint (scherm aan en 10 s niet aangeraakt); standaard uit. Met meerdere spelers kiest *Geactiveerd door* welke het tonen (de andere blijven klein). Inhoud (titel, artiest, album, app) en *Albumhoes tonen* gelden hier ook. *Datum* uit verbergt elke datum, ook in de klok.
 

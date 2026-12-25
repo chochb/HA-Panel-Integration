@@ -1393,5 +1393,17 @@
   "Sprache pausiert": "Voix en pause",
   "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "N’écoute pas le mot d’activation, aucun son ni halo. Contrairement à la désactivation, la configuration est conservée. Annonces et minuteurs continuent. Idéal pour le mode « Ne pas déranger ».",
   "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Un mode change plusieurs réglages à la fois, p. ex. Ne pas déranger : notifications muettes, pas de son tactile, voix en pause. Revenir à Standard rétablit tout. Modifier les modes : Système › Modes. Comme entité : sélection « Mode ».",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Un mode modifie plusieurs réglages à la fois, p. ex. Ne pas déranger : notifications muettes, pas de son de toucher, voix en pause. Revenir à Standard rétablit tout. Modifier les modes : la pastille « Réglages pour » en haut. Comme entité : sélection « Mode »."
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Un mode modifie plusieurs réglages à la fois, p. ex. Ne pas déranger : notifications muettes, pas de son de toucher, voix en pause. Revenir à Standard rétablit tout. Modifier les modes : la pastille « Réglages pour » en haut. Comme entité : sélection « Mode ».",
+  "Alle Live-Badges in einer Zeile. Passen sie mit Text nicht hinein, zeigen sie nur ihr Symbol.": "Tous les badges en direct sur une seule ligne. S’ils ne tiennent pas avec le texte, ils n’affichent que leur icône.",
+  "Einbrennschutz": "Protection anti-marquage",
+  "Einzeilig": "Une seule ligne",
+  "einzeilig": "une ligne",
+  "Oberer Rand": "Bord supérieur",
+  "Unterer Rand": "Bord inférieur",
+  "Unter Uhr und Wetter": "Sous l’horloge et la météo",
+  "Position Live-Badges": "Position des badges en direct",
+  "Quelle am Cover": "Source sur la pochette",
+  "Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).": "Station de radio ou playlist en pastille sur la pochette. Un appui ouvre « Parcourir les médias » du lecteur (choisir une station ou une playlist).",
+  "Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.": "Décale l’horloge et les infos de quelques pixels chaque minute. Utile seulement pour les écrans OLED ; les écrans Shelly sont LCD.",
+  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Où les activités en direct apparaissent en badges tant que « Lecture en cours » est affiché. Horloge, météo et pochette s’écartent."
 }

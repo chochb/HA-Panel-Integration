@@ -3,6 +3,22 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.5b1
+
+Beta. Works with app 3.3.4 and later; the new options need app 3.4.5b1.
+
+### New features
+
+- **Blueprint covers everything**: the script blueprint *HA Panel – Mitteilung, Live-Aktivität oder Karte* gets picture, sound, display as bar or badge, *ends by itself at state* (`end_when`), *text in the live badge* (`badge_text`) and a section *Tap and hold* with entity, card type, card, card size, show card right away, tap action and hold action. Only action buttons still need YAML.
+- **Live badges › In the screensaver › Single row**: all badges of the screensaver in one row, icons only if they don't fit.
+- **Screensaver › Playback › Now playing**: *Position of live badges* (top edge, bottom edge, below clock and weather) and *Source at the cover* (radio station or playlist, tap opens the media browser; like every live badge it follows *Live badges › Tap in the screensaver*).
+- **Screensaver › Layout › Burn-in protection**: moving the content every minute is now an option, off by default.
+
+### Improvements
+
+- `notify` action: `card` may be only the card type (e.g. `thermostat`), the notification's `entity_id` is filled in.
+- **Wiki *Notifications* restructured** in all languages: quick start, blueprint fields, one table for what tap and hold open, live badges with `badge_text`, cards, all fields.
+
 ## 3.2.4
 
 Stable release of 3.2.4b1–3.2.4b6. Works with app 3.3.4 and later; the new options need app 3.4.4, app 3.4.4 recommended.

@@ -3612,7 +3612,7 @@ class HaPanelPanel extends HTMLElement {
     const own = {
       "auto_mode.source": t("Hell/Dunkel nach"), "auto_mode.dark": t("Dunkel ab"), "auto_mode.light": t("Hell ab"),
       "badges.enabled": t("Live-Badges"), "badges.mode": t("Live-Aktivität zeigen"), "badges.views": t("Anzeigen auf"), "badges.row": t("Badge-Leiste einblenden"),
-      "badges.pos": t("Einsortieren"), "badges.saver": t("Im Bildschirmschoner"), "badges.saver_tap": t("Tippen im Schoner"), "badges.saver_mode": t("Modus-Symbol"),
+      "badges.pos": t("Einsortieren"), "badges.saver": t("Im Bildschirmschoner"), "badges.saver_tap": t("Tippen im Schoner"), "badges.saver_mode": t("Modus-Symbol"), "badges.saver_line": c("Im Bildschirmschoner", "Einzeilig"),
       "badges.badge_tap": t("Tippen auf ein Badge"), "badges.music_tap": t("Tippen auf Wiedergabe"), "badges.music_card": c("Tippen auf Wiedergabe", "Karte"),
       "badges.music_path": c("Tippen auf Wiedergabe", "Seite"), "badges.weather_tap": t("Tippen auf Wetter"), "badges.weather_card": c("Tippen auf Wetter", "Karte"),
       "badges.weather_path": c("Tippen auf Wetter", "Seite"),
@@ -3635,7 +3635,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.agenda_keep_overdue": c("Termine & To-dos", "Überfällige behalten"), "saver.agenda_max": c("Termine & To-dos", "Höchstens"),
       "saver.agenda_days_ahead": c("Termine & To-dos", "Tage voraus"), "saver.agenda_style": c("Termine & To-dos", "Aussehen"), "saver.agenda_tap": c("Termine & To-dos", "Beim Antippen"), "saver.agenda_sources": c("Termine & To-dos", "Je Kalender / Liste"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
       "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Wiedergabe läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Wiedergabe läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_photo_tint": t("Cover-Verlauf"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
-      "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
+      "saver.dim": t("Helligkeit im Schoner"), "saver.burn_shift": t("Einbrennschutz"), "saver.music_badges_pos": c("Ansicht „Wiedergabe läuft“", "Live-Badges"), "saver.music_source": c("Ansicht „Wiedergabe läuft“", "Quelle am Cover"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
       "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"), "saver.photo_season": t("Jahreszeit und Region"),
       "saver.motif_topics": t("Motiv"), "saver.change_timer": t("Nach Zeit"), "saver.photo_interval": t("Wechsel nach"), "saver.change_phase": t("Bei Tageszeitwechsel"),
@@ -3970,7 +3970,7 @@ class HaPanelPanel extends HTMLElement {
         agenda: ["mdi:calendar-check-outline", "var(--red-color, #f44336)", this._t("Termine & To-dos")] };
       const WIDS = { clock: ["saver.clock", "saver.seconds", "saver.date", "saver.time_format", "saver.face_style", "saver.ticks", "saver.border", "saver.seconds_motion",
         "saver.clock_backdrop", "saver.clock_date", "saver.clock_font", "saver.clock_color"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
-        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_photo_tint", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_clock_pos", "saver.music_weather_pos"],
+        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_photo_tint", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_badges_pos", "saver.music_source", "saver.music_clock_pos", "saver.music_weather_pos"],
         agenda: ["saver.agenda_calendars", "saver.agenda_todos", "saver.agenda_before", "saver.agenda_after", "saver.agenda_until", "saver.agenda_todo_without_due",
           "saver.agenda_keep_overdue", "saver.agenda_max", "saver.agenda_days_ahead", "saver.agenda_style", "saver.agenda_tap", "saver.agenda_sources"] };
       // ab 3.1.5b5: „Tippen auf Wetter/Musik“ steht in der Einstellung des Inhalts (gilt nur im Schoner)
@@ -3998,10 +3998,13 @@ class HaPanelPanel extends HTMLElement {
         sum: gLock ? this._t("Gesperrt") : v.gestures !== false ? this._t("an") : this._t("aus"), rows: gRows },
       { id: "dim", icon: "mdi:brightness-6", color: "var(--amber-color, #ffc107)", title: this._t("Helligkeit im Schoner"), ids: ["saver.dim"],
         sum: v.dim ? `${v.dim} %` : this._t("wie im Dashboard"), rows: [this._eyed(this._row(this._t("Helligkeit im Schoner"), { help: this._t("0 = wie im Dashboard") }, num("dim", 0, 100, 5, "%")), d, "saver_dim")] },
-      v.content !== "dashboard" ? { id: "layout", icon: "mdi:view-dashboard-edit-outline", color: "var(--blue-color, #2196f3)", title: this._t("Anordnung"), ids: ["saver.positions", "saver.sizes"],
+      v.content !== "dashboard" ? { id: "layout", icon: "mdi:view-dashboard-edit-outline", color: "var(--blue-color, #2196f3)", title: this._t("Anordnung"), ids: ["saver.positions", "saver.sizes", "saver.burn_shift"],
         sum: Object.keys(v.positions || {}).length || Object.keys(v.sizes || {}).length ? this._t("angepasst") : this._t("Vorgabe"),
         rows: [this._row(this._t("Anordnung"), { help: this._t("Lage und Größe aller Inhalte auf die Vorgabe zurücksetzen") },
-          this._el("button", { class: "t", onclick: () => save({ positions: {}, sizes: {} }) }, this._t("Zurücksetzen")))] } : null];
+          this._el("button", { class: "t", onclick: () => save({ positions: {}, sizes: {} }) }, this._t("Zurücksetzen"))),
+          // ab 3.2.5 (App ab 3.4.5, HP-154): Inhalt wandert nur noch auf Wunsch
+          this._row(this._t("Einbrennschutz"), { help: this._t("Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.") },
+            this._toggle(!!v.burn_shift, (on) => save({ burn_shift: on })))] } : null];
     const content = this._box(this._t("Bildschirmschoner"), this._t("Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Wann er kommt: Bildschirm › Zeitablauf."),
       main, ["saver-main", mainAdv]);
     this._sec(content, ["saver.after", "saver.content", "saver.view"], this._t("Bildschirmschoner"));
@@ -4382,6 +4385,11 @@ class HaPanelPanel extends HTMLElement {
           this._select(v.music_clock_pos || "top_center", pos, (x) => save({ music_clock_pos: x }))));
         if (v.weather) music.push(this._row(this._t("Position Wetter"), null,
           this._select(v.music_weather_pos || "top_center", pos, (x) => save({ music_weather_pos: x }))));
+        // ab 3.2.5 (App ab 3.4.5, HP-155): Lage der Live-Badges und Quelle (Radiosender/Playlist) am Cover
+        music.push(this._row(this._t("Position Live-Badges"), { help: this._t("Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.") },
+          this._select(v.music_badges_pos || "top", [["top", this._t("Oberer Rand")], ["bottom", this._t("Unterer Rand")], ["below_clock", this._t("Unter Uhr und Wetter")]], (x) => save({ music_badges_pos: x }))));
+        music.push(this._row(this._t("Quelle am Cover"), { help: this._t("Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).") },
+          this._toggle(!!v.music_source, (on) => save({ music_source: on }))));
       }
       out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [this._row(this._t("Cover anzeigen"), { help: v.music_view ? this._t("Gilt auch für „Wiedergabe läuft“, ebenso die Auswahl unter Inhalt.") : null }, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))), ...music]));
       // ab 3.1.5rc6: „Wiedergabe läuft“ deckt den ganzen Schoner ab – Position nur, solange eine Wiedergabe-Entität klein erscheint
@@ -4629,11 +4637,14 @@ class HaPanelPanel extends HTMLElement {
     const POS = { start: this._t("Links"), center: this._t("Mittig"), end: this._t("Rechts") };
     const bLock = this._rule(d, "badges_saver");  // ab 3.1.0 (HP-146): ohne Schoner gesperrt
     c.append(this._tiles("look-badges", [
-      { id: "saver", icon: "mdi:monitor-star", color: "var(--purple-color, #9c27b0)", title: this._t("Im Bildschirmschoner"), ids: ["badges.saver", "badges.saver_tap", "badges.saver_mode"],
-        sum: [b.saver ? (b.saver_tap === "close" ? this._t("an · Schoner beenden") : this._t("an · Schoner bleibt")) : this._t("aus"), b.saver_mode ? this._t("Modus-Symbol") : null].filter(Boolean).join(" · "),
+      { id: "saver", icon: "mdi:monitor-star", color: "var(--purple-color, #9c27b0)", title: this._t("Im Bildschirmschoner"), ids: ["badges.saver", "badges.saver_tap", "badges.saver_mode", "badges.saver_line"],
+        sum: [b.saver ? (b.saver_tap === "close" ? this._t("an · Schoner beenden") : this._t("an · Schoner bleibt")) : this._t("aus"), b.saver && b.saver_line === "single" ? this._t("einzeilig") : null, b.saver_mode ? this._t("Modus-Symbol") : null].filter(Boolean).join(" · "),
         rows: [this._eyed(this._row(this._t("Im Bildschirmschoner"), { help: this._t("Laufende Live-Aktivitäten als Badges auch im Bildschirmschoner zeigen"), lock: bLock?.why, lockGo: bLock?.go },
       this._toggle(!!b.saver && !bLock, (on) => save({ saver: on }))), d, "live_saver"), b.saver && !bLock ? this._sub(this._row(this._t("Tippen im Schoner"), { help: this._t("Schoner bleibt: Tippen auf ein Live-Badge zeigt die Details über dem Schoner. Schoner beenden: wie jede Berührung, danach die Details im Dashboard.") },
       this._pick(b.saver_tap || "keep", [["keep", this._t("Schoner bleibt")], ["close", this._t("Schoner beenden")]], (x) => save({ saver_tap: x })))) : null,
+      // ab 3.2.5 (App ab 3.4.5, HP-155): Badges im Schoner in einer Zeile
+      b.saver && !bLock ? this._sub(this._row(this._t("Einzeilig"), { help: this._t("Alle Live-Badges in einer Zeile. Passen sie mit Text nicht hinein, zeigen sie nur ihr Symbol.") },
+        this._toggle(b.saver_line === "single", (on) => save({ saver_line: on ? "single" : "wrap" })))) : null,
       // ab 3.0.1rc1 (App ab 3.1rc2): Modus-Symbol links in der Badge-Leiste des Schoners
       this._row(this._t("Modus-Symbol"), { help: this._t("Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners") },
         this._toggle(!!b.saver_mode, (on) => save({ saver_mode: on })))] },

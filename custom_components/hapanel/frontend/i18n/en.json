@@ -1393,5 +1393,17 @@
   "Sprache pausiert": "Voice paused",
   "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "Does not listen for the wake word, no sound and no glow. Unlike turning it off, the setup stays in place. Announcements and timers keep working. Good for the “Do not disturb” mode.",
   "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "A mode switches several settings at once, e.g. Do not disturb: notifications muted, no touch sound, voice paused. Back to Standard restores everything. Edit modes: System › Modes. As an entity: select “Mode”.",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "A mode changes several settings at once, e.g. Do not disturb: notifications muted, no touch sound, voice paused. Back to Standard restores everything. Edit modes: the “Settings for” pill at the top. As an entity: select “Mode”."
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "A mode changes several settings at once, e.g. Do not disturb: notifications muted, no touch sound, voice paused. Back to Standard restores everything. Edit modes: the “Settings for” pill at the top. As an entity: select “Mode”.",
+  "Alle Live-Badges in einer Zeile. Passen sie mit Text nicht hinein, zeigen sie nur ihr Symbol.": "All live badges in one row. If they don't fit with text, they show only their icon.",
+  "Einbrennschutz": "Burn-in protection",
+  "Einzeilig": "Single row",
+  "einzeilig": "single row",
+  "Oberer Rand": "Top edge",
+  "Unterer Rand": "Bottom edge",
+  "Unter Uhr und Wetter": "Below clock and weather",
+  "Position Live-Badges": "Live badge position",
+  "Quelle am Cover": "Source on the cover",
+  "Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).": "Radio station or playlist as a pill on the cover. Tapping opens the player's “Browse media” (pick a station or playlist).",
+  "Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.": "Moves clock and info a few pixels every minute. Only needed on OLED screens; the Shelly displays are LCD.",
+  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Where running live activities appear as badges while “Now playing” is shown. Clock, weather and cover make room."
 }

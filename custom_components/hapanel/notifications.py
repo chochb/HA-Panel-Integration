@@ -78,7 +78,8 @@ SERVICE_FIELDS = {
         "description": "Wie Companion App: tag, color, notification_icon, importance, sticky, timeout, actions (action/title/uri), "
                        "live_update, progress, progress_max, chronometer, when, when_relative, tap_action, hold_action, "
                        "entity_id bzw. clickAction/uri „entityId:<id>“ (Tippen öffnet die Ansicht mit der Entität und Mehr-Infos); "
-                       "ab 2.4.7: card (Karte oder Liste wie im Dashboard, Tippen zeigt sie als Pop-up), card_size "
+                       "ab 2.4.7: card (Karte oder Liste wie im Dashboard, Tippen zeigt sie als Pop-up; ab 3.2.5 auch nur der Kartentyp, z. B. tile – "
+                       "die Entität aus entity_id kommt hinein), card_size "
                        "(normal/wide/fullscreen), popup (Karte sofort zeigen), beim Live-Badge öffnet Halten die Karte; ab 3.2.5: badge_text "
                        "(Text im Live-Badge: auto = nur Restzeit bzw. %, leer = nur Symbol, sonst eigener Text); ab 3.1.4b2: end_when {entity_id, state} "
                        "(Live-Aktivität endet von selbst, wenn die Entität einen dieser Zustände erreicht oder nicht mehr "
@@ -151,7 +152,7 @@ def build(message: str, title: str | None, data: dict[str, Any] | None, now: flo
 # ab 2.4.0 (HP-116): mode bar = Live-Aktivität als Leiste (wegwischen → Badge), badge = gleich als Badge;
 # saver = Live-Badges auch im Bildschirmschoner; saver_mode = Modus-Symbol im Schoner; saver_tap keep = Tippen darauf lässt den Schoner stehen, close beendet ihn
 BADGE_DEFAULTS: dict[str, Any] = {"enabled": True, "row": True, "views": [], "pos": "center", "mode": "bar", "saver": True,
-                                  "saver_tap": "keep", "badge_tap": "live", "saver_mode": False,
+                                  "saver_tap": "keep", "badge_tap": "live", "saver_mode": False, "saver_line": "wrap",
                                   "music_tap": "homeii", "music_path": "", "music_card": "",
                                   "weather_tap": "more_info", "weather_path": "", "weather_card": ""}
 BADGE_POS = ("center", "start", "end")
@@ -160,6 +161,8 @@ SAVER_TAPS = ("keep", "close")
 # ab 2.4.7 (HP-130): Tippen auf ein Live-Badge – live = Aktivität aufklappen (Halten/Tippen auf die Aktivität = Entität),
 # entity = Entität als Pop-up (Halten = Aktivität, Verhalten bis 2.4.6)
 BADGE_TAPS = ("live", "entity")
+# ab 3.2.5 (App ab 3.4.5, HP-155): Badges im Schoner mehrzeilig (wrap) oder in einer Zeile (single; passt es nicht, nur Symbole)
+SAVER_LINES = ("wrap", "single")
 # ab 3.1.4b3 (App ab 3.3.5b2): Tippen auf Musik (Live-Badge/-Aktivität mit media_player, Medien im Schoner) –
 # homeii = HOMEii Music Flow als Pop-up (ohne Engine Mehr-Infos), page = Seite music_path, more_info = Mehr-Infos
 MUSIC_TAPS = ("homeii", "card", "page", "more_info")
@@ -191,6 +194,8 @@ def badge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
     # ab 3.0.1rc1 (App ab 3.1rc2): Symbol des aktiven Modus links in der Badge-Leiste des Schoners
     if "saver_mode" in raw:
         out["saver_mode"] = bool(raw["saver_mode"])
+    if raw.get("saver_line") in SAVER_LINES:
+        out["saver_line"] = raw["saver_line"]
     for kind, taps in TAP_KINDS.items():
         if raw.get(f"{kind}_tap") in taps:
             out[f"{kind}_tap"] = raw[f"{kind}_tap"]

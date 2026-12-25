@@ -71,6 +71,10 @@ Tocar el tiempo o el bloque multimedia abre el diálogo de más información cor
 insignias pueden aparecer en el salvapantallas ([Notificaciones](Notifications.md)).
 
 **Reproduciendo** (Multimedia › Apariencia): mientras suena un reproductor elegido, el salvapantallas muestra una
+
+*Posición de las insignias*: borde superior (por defecto), borde inferior o bajo reloj y tiempo; reloj, tiempo y carátula dejan sitio. *Fuente en la carátula* muestra la emisora o lista como píldora sobre la carátula; tocarla abre el explorador multimedia del reproductor (app 3.4.5+).
+
+**Protección contra quemado** (*Disposición*): desplaza el contenido unos píxeles cada minuto contra el quemado OLED. Desactivada por defecto, porque en pantallas LCD reloj y tiempo solo saltan (app 3.4.5+).
 carátula grande, título, artista, progreso y botones anterior/reproducir/siguiente;
 reloj y tiempo arriba. *Fondo*: *Color de la portada* (degradado suave) o *Foto del salvapantallas* (foto y animación del tiempo tras un cristal, *Oscurecer cristal* 0–90 %). *Degradado de la portada* (con *Foto del salvapantallas*) pone además el degradado de la portada sobre la foto, 0–100 % (0 = desactivado). Tocar la portada o el título/artista/álbum abre el reproductor como *Tocar reproducción*; tocar fuera cierra el salvapantallas; una portada nueva y el degradado se funden suavemente. *Solo con apps*: «Reproduciendo» solo mientras en el reproductor se ejecuta una de las apps elegidas (p. ej. Apple TV: Música, Spotify). Con *Color de la portada*, *Sin portada: foto del salvapantallas* muestra la foto y el tiempo tras el cristal si la reproducción no tiene portada. *Posición del reloj* y *Posición del tiempo*: arriba o abajo, a la izquierda, en el centro o a la derecha (misma posición = uno debajo del otro). Opcionalmente se activa solo al empezar la reproducción (pantalla encendida y sin
 tocar 10 s); desactivado de fábrica. Con varios reproductores, *Activado por* elige cuáles lo muestran (los demás siguen en pequeño). El contenido (título, artista, álbum, app) y *Mostrar carátula* también se aplican aquí. *Fecha* desactivada oculta cualquier fecha, también en el reloj.

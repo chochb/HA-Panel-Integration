@@ -62,6 +62,11 @@ DEFAULTS: dict[str, Any] = {
     "music_no_cover_photo": False,  # ab 3.1.6b5: ohne Cover Schoner-Foto hinter Glas statt dunklem Grund (bei music_bg cover)
     "music_clock_pos": "top_center",
     "music_weather_pos": "top_center",
+    # ab 3.2.5 (App ab 3.4.5, HP-155): Live-Badges in „Musik läuft“ top (oben) | bottom (unten) | below_clock (unter Uhr/Wetter)
+    "music_badges_pos": "top",
+    "music_source": False,        # ab 3.2.5 (HP-155): Radiosender/Playlist als Pille am Cover, Tippen = Medien durchsuchen
+    # ab 3.2.5 (HP-154): Einbrennschutz – Inhalt wandert jede Minute um einige Pixel (Standard aus: Uhr/Infos sprangen)
+    "burn_shift": False,
     "weather_fx": True,           # ab 0.63.0: bewegtes Wetter über dem Foto (ersetzt weather_style; „animated“ entfällt)
     # ab 0.63.0b2: Bildwechsel-Auslöser, kombinierbar (ersetzt photo_change interval|weather|off)
     "change_timer": True,         # nach photo_interval Sekunden
@@ -134,6 +139,7 @@ MEDIA_CONTENT = ("title", "artist", "album", "app")
 
 # ab 3.1.6b5: Positionen für Uhr/Wetter in „Musik läuft“
 MUSIC_POSITIONS = ("top_start", "top_center", "top_end", "bottom_start", "bottom_center", "bottom_end")
+MUSIC_BADGE_POSITIONS = ("top", "bottom", "below_clock")
 
 def default_slot(content: str) -> str:
     """Bisherige Anordnung: Uhrmodus mittig, auf Fotos unten links."""
@@ -295,6 +301,9 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["music_no_cover_photo"] = bool(cfg.get("music_no_cover_photo"))
     for k in ("music_clock_pos", "music_weather_pos"):
         out[k] = cfg.get(k) if cfg.get(k) in MUSIC_POSITIONS else "top_center"
+    out["music_badges_pos"] = cfg.get("music_badges_pos") if cfg.get("music_badges_pos") in MUSIC_BADGE_POSITIONS else "top"
+    out["music_source"] = bool(cfg.get("music_source"))
+    out["burn_shift"] = bool(cfg.get("burn_shift"))
     out["weather_fx"] = bool(cfg.get("weather_fx", True))
     out["change_timer"] = bool(cfg.get("change_timer", True))
     out["change_phase"] = bool(cfg.get("change_phase")) and out["photo_source"] in ("weather", "motif", "own")

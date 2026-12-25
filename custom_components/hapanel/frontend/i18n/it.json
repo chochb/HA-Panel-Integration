@@ -1393,5 +1393,17 @@
   "Sprache pausiert": "Voce in pausa",
   "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "Non ascolta la parola di attivazione, niente suono né bordo luminoso. A differenza dello spegnimento, la configurazione resta. Annunci e timer continuano. Utile per la modalità “Non disturbare”.",
   "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Una modalità cambia più impostazioni insieme, ad es. Non disturbare: notifiche silenziate, nessun suono al tocco, voce in pausa. Tornare a Standard ripristina tutto. Modifica: Sistema › Modalità. Come entità: selettore «Modalità».",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Una modalità cambia più impostazioni insieme, ad es. Non disturbare: notifiche silenziate, nessun suono al tocco, voce in pausa. Tornare a Standard ripristina tutto. Modificare le modalità: la pillola «Impostazioni per» in alto. Come entità: selezione «Modalità»."
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Una modalità cambia più impostazioni insieme, ad es. Non disturbare: notifiche silenziate, nessun suono al tocco, voce in pausa. Tornare a Standard ripristina tutto. Modificare le modalità: la pillola «Impostazioni per» in alto. Come entità: selezione «Modalità».",
+  "Alle Live-Badges in einer Zeile. Passen sie mit Text nicht hinein, zeigen sie nur ihr Symbol.": "Tutti i badge live su una riga. Se non entrano con il testo, mostrano solo l’icona.",
+  "Einbrennschutz": "Protezione burn-in",
+  "Einzeilig": "Una riga",
+  "einzeilig": "una riga",
+  "Oberer Rand": "Bordo superiore",
+  "Unterer Rand": "Bordo inferiore",
+  "Unter Uhr und Wetter": "Sotto orologio e meteo",
+  "Position Live-Badges": "Posizione badge live",
+  "Quelle am Cover": "Sorgente sulla copertina",
+  "Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).": "Stazione radio o playlist come pillola sulla copertina. Il tocco apre “Sfoglia media” del lettore (scegli stazione o playlist).",
+  "Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.": "Sposta orologio e info di alcuni pixel ogni minuto. Serve solo sugli schermi OLED; i display Shelly sono LCD.",
+  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Dove compaiono le attività live come badge mentre è visibile “In riproduzione”. Orologio, meteo e copertina fanno spazio."
 }

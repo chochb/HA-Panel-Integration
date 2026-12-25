@@ -71,6 +71,10 @@ Tippen auf das Wetter oder den Medienblock öffnet den passenden Mehr-Infos-Dial
 im Schoner erscheinen ([Mitteilungen](Notifications.md)).
 
 **Wiedergabe läuft** (Wiedergabe › Darstellung): Solange ein gewählter Player spielt, zeigt der Schoner ein großes Cover,
+
+*Position Live-Badges*: oberer Rand (Standard), unterer Rand oder unter Uhr und Wetter; Uhr, Wetter und Cover weichen aus. *Quelle am Cover* zeigt Sender oder Playlist als Pille auf dem Cover; Tippen öffnet die Medienauswahl des Players (ab App 3.4.5).
+
+**Einbrennschutz** (*Anordnung*): verschiebt den Schonerinhalt jede Minute um wenige Pixel gegen Einbrennen bei OLED. Standard aus, weil Uhr und Wetter auf LCD-Displays sonst nur springen (ab App 3.4.5).
 Titel, Künstler, Fortschritt und Tasten zurück/Wiedergabe/weiter; Uhr und Wetter
 stehen oben. *Hintergrund*: *Cover-Farbe* (ruhiger Verlauf aus dem Cover) oder *Schoner-Foto* (Foto und Wetteranimation hinter Glas, *Glas abdunkeln* 0–90 %). *Cover-Verlauf* (bei *Schoner-Foto*) legt zusätzlich den Farbverlauf aus dem Cover über das Foto, 0–100 % (0 = aus). Tippen auf Cover oder Titel/Künstler/Album öffnet den Player wie *Tippen auf Wiedergabe*, Tippen daneben beendet den Schoner; ein neues Cover und der Verlauf blenden weich über. *Nur bei Apps*: „Wiedergabe läuft“ nur, wenn auf dem Player eine der gewählten Apps läuft (z. B. Apple TV: Musik, Spotify; Auswahl aus den Apps/Quellen des Players). *Ohne Cover: Schoner-Foto* zeigt bei *Cover-Farbe* Foto und Wetter hinter Glas, wenn die Wiedergabe kein Cover hat. *Position Uhr* und *Position Wetter*: je oben oder unten, links, Mitte oder rechts (gleiche Position = untereinander); auf Deutsch mit 24 h steht „Uhr“ hinter der Zeit. Auf Wunsch startet er von selbst, wenn die Wiedergabe beginnt (Display an und 10 s unberührt);
 ab Werk aus. Bei mehreren Playern legt *Auslösen durch* fest, welche die Ansicht zeigen (die übrigen bleiben klein im Schoner). Inhalt (Titel, Künstler, Album, App) und *Cover anzeigen* gelten auch hier. *Datum* aus blendet jedes Datum aus, auch in der Uhr.

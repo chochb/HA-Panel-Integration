@@ -4,58 +4,112 @@ Wysyłaj wiadomości, paski postępu, odliczania i karty na wyświetlacz, jak do
 
 ![Aktywność na żywo zsuwa się i zostaje jako pulsująca plakietka w rzędzie plakietek widoku](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
 
-## Konfiguracja
+**Na tej stronie:** [Szybki start](#quick-start) · [Blueprint](#blueprint) · [Dotknięcie i przytrzymanie](#tap-and-hold) ·
+[Aktywności na żywo](#live-activities) · [Plakietki na żywo](#live-badges) · [Karty](#cards) · [Wszystkie pola](#all-fields) ·
+[Na wyświetlaczu](#on-the-display) · [Ustawienia](#settings)
 
-1. Każdy wyświetlacz ma akcję `notify.hapanel_<display>` (format aplikacji Companion). Dla wielu wyświetlaczy lub obszarów użyj `hapanel.notify`.
+<a id="quick-start"></a>
+## Szybki start
+
+1. Każdy wyświetlacz ma akcję `notify.hapanel_<display>` (format Companion App). Dla kilku wyświetlaczy lub obszarów użyj `hapanel.notify`.
 2. Wyślij pierwszą wiadomość:
    ```yaml
    action: notify.hapanel_kitchen
    data:
      title: Drzwi wejściowe
-     message: Ktoś dzwoni do drzwi
+     message: Ktoś zadzwonił
      data:
        tag: doorbell
        notification_icon: mdi:doorbell
    ```
-3. Dla **aktywności na żywo** dodaj `live_update: true` i `progress` (lub odliczanie); wyślij ponownie z tym samym `tag`, aby ją zaktualizować.
-4. Bez YAML? Utwórz skrypt z blueprintu **HA Panel – Mitteilung, Live-Aktivität oder Karte** ([Blueprint](Notifications.md#blueprint)).
+3. Ponowne wysłanie z tym samym `tag` aktualizuje ją; `message: clear_notification` (z `tag`) ją usuwa.
+4. Bez YAML: utwórz skrypt z [blueprintu](#blueprint).
 
 > [!TIP]
-> Automatyzacje napisane dla `notify.mobile_app_*` działają z niewielkimi zmianami lub bez nich.
+> Automatyzacje dla `notify.mobile_app_*` działają z niewielkimi zmianami lub bez nich.
+
+### Typowe przypadki
+
+| Gdy … | wtedy … |
+|---|---|
+| pralka pracuje | aktywność na żywo z `progress` z jej czujnika, `badge_text: auto` pokazuje pozostały czas w plakietce |
+| ktoś dzwoni | `popup: true` + `card` (kamera) od razu otwiera pop-up |
+| dotknięcie ma pokazać termostat zamiast Więcej informacji | `entity_id: climate.salon` + `card: thermostat` |
+| aktywność nie ma zasłaniać pulpitu | `badge: true`: pojawia się jako plakietka na żywo |
+| jest gotowe | `end_when` kończy ją samo, albo `message: clear_notification` z tym samym `tag` |
+| nikogo nie ma w pokoju | aktywności czekają niewidoczne ([Obecność](Presence.md)) |
+| potrzebujesz spokoju | przytrzymaj powiadomienie › wycisz (to, wszystkie lub na chwilę) |
 
 <a id="blueprint"></a>
 ## Blueprint: powiadomienia bez YAML
 
-Integracja sama instaluje blueprint skryptu **HA Panel – Mitteilung, Live-Aktivität oder Karte**. Znajdziesz go w *Ustawienia › Automatyzacje i sceny › Blueprinty*.
+Integracja sama instaluje blueprint skryptu **HA Panel – Mitteilung, Live-Aktivität oder Karte**
+(*Ustawienia › Automatyzacje i sceny › Blueprinty*). Utwórz z niego skrypt: uruchomienie wysyła, ponowne aktualizuje,
+z włączonym *Beenden* powiadomienie znika. Pola tekstowe przyjmują szablony, np. `{{ states('sensor.pralka_pozostalo') }}`.
 
 1. Otwórz blueprinty: [Otwórz w Home Assistant](https://my.home-assistant.io/redirect/blueprints/)
-2. Wybierz blueprint i dotknij **Utwórz skrypt**.
-3. Wybierz wyświetlacze lub obszary, potem tytuł, tekst, ikonę i kolor. Opcjonalnie: aktywność na żywo (postęp z czujnika % lub odliczanie do znacznika czasu), encja lub karta jako okno.
-4. Zapisz i uruchom skrypt. Ponowne uruchomienie aktualizuje powiadomienie; z włączonym *Beenden* znika.
+2. Wybierz blueprint i stuknij **Utwórz skrypt**.
 
-Używaj skryptu w automatyzacjach jak każdej innej akcji. Pola tekstowe przyjmują szablony, np. `{{ states('sensor.pralka_pozostalo') }}`.
+| Sekcja | Pola | Staje się |
+|---|---|---|
+| Ziel (cel) | wyświetlacze lub obszary, *Kennung* | cel, `tag` |
+| Inhalt (treść) | tytuł, tekst, ikona, kolor, ważność, zostaje, znika po, obraz, dźwięk | `title`, `message`, `notification_icon`, `color`, `importance`, `sticky`, `timeout`, `image`, `sound` |
+| Live-Aktivität | jako aktywność na żywo, postęp z encji, odliczanie do, wyświetlanie (pasek/plakietka), kończy się sama przy stanie, tekst w plakietce | `live_update`, `progress`, `chronometer`/`when`, `badge`, `end_when`, `badge_text` |
+| Tippen und Halten (dotknięcie i przytrzymanie) | encja, typ karty, karta, rozmiar, pokaż kartę od razu, akcja dotknięcia, akcja przytrzymania | `entity_id`, `card`, `card_size`, `popup`, `tap_action`, `hold_action` |
+
+W blueprincie brakuje tylko przycisków akcji (`actions`); dodaj je w YAML.
 
 > [!TIP]
 > Brak blueprintu (np. usunięty)? Uruchom ponownie Home Assistant lub [zaimportuj go tutaj](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
-## Blueprinty: dzwonek i pytanie do wyświetlaczy
+**Dzwonek i pytanie:** dołączone są dwa blueprinty automatyzacji (to samo miejsce, *Utwórz automatyzację*):
+**HA Panel – Türklingel auf den Displays** budzi wyświetlacze i pokazuje kamerę przy drzwiach z *Öffnen* (uruchamia
+twój skrypt) i *Fertig*; **HA Panel – Frage an die Displays** zadaje pytanie z maksymalnie trzema odpowiedziami, każda
+uruchamia własny skrypt. Pierwsza odpowiedź na dowolnym wyświetlaczu zamyka je wszędzie.
 
-Od integracji 3.2.0 dołączone są dwa blueprinty automatyzacji (to samo miejsce, *Utwórz automatyzację*):
+<a id="tap-and-hold"></a>
+## Co otwiera dotknięcie i przytrzymanie
 
-- **HA Panel – Türklingel auf den Displays** (dzwonek): gdy ktoś dzwoni, wybrane wyświetlacze się włączają, grają dźwięk i pokazują kamerę drzwi jako okno z **Öffnen** (otwórz, uruchamia skrypt) i **Fertig** (gotowe). Odpowiedź na jednym wyświetlaczu zamyka je na wszystkich.
-- **HA Panel – Frage an die Displays** (pytanie): przy dowolnym wyzwalaczu pytanie z maks. trzema odpowiedziami; każda uruchamia swój skrypt. Pierwsza odpowiedź zamyka pytanie wszędzie.
+Jedna zasada dla banerów, aktywności i plakietek na żywo: **najpierw `tap_action` / `hold_action`, potem `card`, potem
+`entity_id`** (Więcej informacji).
 
-## Typowe sytuacje
+| Gdzie | Dotknięcie | Przytrzymanie |
+|---|---|---|
+| Baner | `tap_action`, inaczej `card`, inaczej widok z `entity_id` | `hold_action`, inaczej menu wyciszania |
+| Aktywność na żywo (duża) | `tap_action`, inaczej `card`, inaczej Więcej informacji o `entity_id` | `hold_action`, inaczej menu wyciszania |
+| Plakietka (*Dotknięcie plakietki: aktywność*, domyślnie) | rozwija aktywność | `card`, inaczej Więcej informacji o `entity_id` |
+| Plakietka (*Dotknięcie plakietki: encja*) | `card`, inaczej Więcej informacji o `entity_id` | rozwija aktywność |
+| Plakietka w wygaszaczu | jak plakietka; *Dotknięcie w wygaszaczu* decyduje, czy wygaszacz zostaje | – |
 
-| Jeśli … | to … |
-|---|---|
-| pralka pracuje | aktywność na żywo z `progress` z jej czujnika, `entity_id` do stuknięcia |
-| dzwoni dzwonek | `popup: true` + `card` (kamera) od razu otwiera pop-up |
-| aktywność nie ma zasłaniać panelu | `badge: true`: pojawia się jako plakietka na żywo |
-| skończone | `message: clear_notification` z tym samym `tag` |
-| nikogo nie ma w pokoju | aktywności czekają niewidoczne ([Obecność](Presence.md)) |
-| zsuwasz aktywność na żywo | zostaje jako plakietka; stuknij ją, aby znów ją zobaczyć |
-| chcesz spokoju | przytrzymaj powiadomienie › wycisz (to, wszystkie lub na chwilę) |
+Karta bez `entity_id` też działa (aplikacja 3.4.5+); wcześniej przytrzymanie plakietki otwierało tylko Więcej informacji.
+Odtwarzacze i encje pogody: zob. *Dotknięcie odtwarzania/pogody* w [Plakietki na żywo](#live-badges).
+
+<a id="live-activities"></a>
+## Aktywności na żywo
+
+```yaml
+action: notify.hapanel_kitchen
+data:
+  title: Pralka
+  message: jeszcze 40 min
+  data:
+    tag: washer
+    live_update: true
+    progress: 60
+    progress_max: 100
+    notification_icon: mdi:washing-machine
+    entity_id: switch.washing_machine
+    end_when: {entity_id: sensor.washer_state, state: [off, idle]}
+```
+
+- **Postęp:** `progress` / `progress_max`. **Odliczanie:** `chronometer: true` + `when` (znacznik czasu lub sekundy z `when_relative: true`).
+- **Aktualizacja:** wyślij ponownie z tym samym `tag`. **Zakończenie:** `end_when` kończy ją samo, gdy encja osiągnie jeden
+  ze stanów lub przestanie istnieć – także po restarcie Home Assistant (integracja 3.1.4+); inaczej
+  `message: clear_notification`. Bez `timeout` i `end_when` aktywność kończy się 8 godzin po ostatniej aktualizacji.
+- **Pasek czy plakietka:** `badge: true` od razu pokazuje ją jako plakietkę (bez paska), `badge: false` zawsze jako pasek;
+  pominięte = ustawienie wyświetlacza *Pokaż aktywność na żywo*.
+- Do wszystkich wyświetlaczy: `hapanel.notify` ze wszystkimi wyświetlaczami lub obszarami; każdy wyświetlacz sam decyduje,
+  jak ją pokazać (tryb plakietki, wygaszacz, [obecność](Presence.md)).
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>
@@ -70,147 +124,104 @@ Rozmieszczenie określa, gdzie plakietki na żywo pojawiają się wśród istnie
 
 <!-- /help:live-badges -->
 
-<details>
-<summary>Wszystkie pola <code>data</code></summary>
+- **Przesunięcie w górę, w prawo lub całkiem w lewo** zmienia aktywność w plakietkę (pół w lewo nadal pokazuje
+  *wycisz* i *usuń*). Jeśli widok nie ma plakietek, pojawia się rząd tylko dla plakietek na żywo.
+- Obramowanie łagodnie pulsuje w kolorze `color` powiadomienia. Aktualizacje z tym samym `tag` zmieniają plakietkę;
+  `clear_notification` ją usuwa.
+- **Tekst w plakietce** (`badge_text`, aplikacja 3.4.5+):
 
-| Pole | Działanie |
-|---|---|
-| `tag` | zastępuje powiadomienie z tym samym tagiem; potrzebne do `clear_notification` i aktualizacji na żywo |
-| `notification_icon`, `color` | ikona i kolor banera |
-| `image` | obraz w banerze (ścieżka HA lub URL) |
-| `actions` | przyciski (`action`, `title`, `uri`); naciśnięcie wywołuje `mobile_app_notification_action` jak aplikacja Companion |
-| `sticky`, `timeout` | zostaje do odrzucenia / znika po _n_ sekundach |
-| `importance` / `priority` | powiadomienia `high` brzmią nawet przy dźwięku *tylko ważne* |
-| `sound` | `true` / `false` dla powiadomienia |
-| `live_update`, `progress`, `progress_max` | aktywność na żywo z paskiem postępu |
-| `chronometer`, `when`, `when_relative` | aktywność na żywo z odliczaniem |
-| `badge_text` | tekst plakietki na żywo obok ikony: `auto` = tylko wartość (pozostały czas odliczania, np. `42 min` / `1:05 h`, w przeciwnym razie postęp w %), pusty (`""`) = tylko ikona, każdy inny tekst bez zmian (np. `180 °C`); brak = tytuł i postęp (aplikacja 3.4.5+) |
-| `end_when` | `{entity_id: sensor.pralka, state: [off, idle]}` kończy aktywność na żywo samoczynnie, gdy encja osiągnie jeden z tych stanów lub przestanie istnieć – także po restarcie Home Assistant, gdy automatyzacja, która miała wysłać `clear_notification`, została przerwana (integracja 3.1.4+). Bez `timeout` i bez `end_when` aktywność na żywo kończy się 8 godzin po ostatniej aktualizacji |
-| `tap_action`, `hold_action` | jak na pulpicie: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; lub `clickAction` / `longClickAction` jako tekst (ścieżka, `entityId:<id>`, `#pop-up`) |
-| `entity_id` (lub `clickAction: entityId:<id>`) | stuknięcie otwiera widok z encją i jej oknem szczegółów |
-| `card` | konfiguracja karty jak na pulpicie lub lista: stuknięcie powiadomienia pokazuje ją jako pop-up |
-| `card_size` | rozmiar pop-upu: `normal` (domyślnie), `wide`, `fullscreen` |
-| `popup` | `true` otwiera pop-up karty od razu po nadejściu powiadomienia – z `timeout` zamyka się razem z powiadomieniem (aplikacja 3.3.2b2+) |
+  | `badge_text` | Plakietka pokazuje | Przykład |
+  |---|---|---|
+  | nieustawione | ikonę, tytuł i postęp | ikona, „Pralka · 60 %” |
+  | `auto` | tylko wartość: pozostały czas, inaczej postęp, inaczej tylko ikonę | ikona, „42 min” / „1:05 h” / „60 %” |
+  | `""` (puste) | tylko ikonę | ikona |
+  | dowolny tekst | ten tekst | ikona, „180 °C” |
 
-Specjalne wiadomości: `clear_notification` (z `data.tag`), `command_screen_on`, `command_screen_off`.
-Zsunięcie powiadomienia wywołuje `mobile_app_notification_cleared`.
-
-Gdy wyświetlacz jest offline, powiadomienia czekają w HA i są dostarczane po ponownym połączeniu.
-
-</details>
-
-<details>
-<summary>Przykłady aktywności na żywo</summary>
-
-```yaml
-action: notify.hapanel_kitchen
-data:
-  title: Washing machine
-  message: 40 min left
-  data:
-    tag: washer
-    live_update: true
-    progress: 60
-    progress_max: 100
-    notification_icon: mdi:washing-machine
-```
-
-Ponowne wysłanie z tym samym `tag` ją aktualizuje; `message: clear_notification` ją kończy.
-
-Dodaj `entity_id` (np. `switch.washing_machine`), aby stuknięcie plakietki na żywo otwierało tę encję.
-
-Aktywność na żywo pojawiająca się **od razu jako plakietka** (bez paska), niezależnie od ustawienia wyświetlacza:
-
-```yaml
-action: notify.hapanel_kitchen
-data:
-  title: Washing machine
-  message: 40 min left
-  data:
-    tag: washer
-    live_update: true
-    badge: true          # true = badge right away, false = always as bar; omit = display setting
-    progress: 60
-    progress_max: 100
-    notification_icon: mdi:washing-machine
-    entity_id: switch.washing_machine
-```
-
-Dla wszystkich wyświetlaczy: `hapanel.notify` ze wszystkimi wyświetlaczami lub obszarami; każdy wyświetlacz sam decyduje, jak ją pokazać (tryb
-plakietki, wygaszacz, [obecność](Presence.md)).
-
-</details>
-
-<details>
-<summary>Przykład pop-upu karty</summary>
-
-```yaml
-action: notify.hapanel_living_room_wall_display_xl
-data:
-  title: Front door
-  message: Someone is at the door
-  data:
-    tag: door
-    importance: high
-    popup: true
-    card:
-      type: picture-entity
-      entity: camera.front_door
-```
-
-</details>
-
-<details>
-<summary>Akcja <code>hapanel.notify</code> i blueprint</summary>
-
-`hapanel.notify` przyjmuje jako cel wyświetlacze (`device_id`) lub obszary (`area_id`) oraz te same `message`, `title` i `data`
-co `notify.hapanel_*`: wygodne dla wielu wyświetlaczy naraz.
-
-Integracja umieszcza też blueprint skryptu **HA Panel – Mitteilung, Live-Aktivität oder Karte** w *Ustawienia ›
-Automatyzacje i sceny › Blueprinty*. Utwórz z niego skrypt, wybierz wyświetlacze i wypełnij tytuł, tekst,
-ikonę, kolor, aktywność na żywo (postęp z czujnika w %, odliczanie do czujnika znacznika czasu),
-encję i kartę. Ponowne uruchomienie skryptu aktualizuje powiadomienie; polem *Beenden* zostaje usunięte. Pola
-tekstowe przyjmują szablony.
-
-</details>
-
-<details>
-<summary>Plakietki na żywo</summary>
-
-Zsunięta aktywność na żywo nie znika: zostaje jako **plakietka na żywo** w rzędzie plakietek u góry
-widoku, obok zwykłych plakietek:
-
-- **Przesuń w górę, w prawo lub całkiem w lewo**, aby zamienić ją w plakietkę. (Pół przesunięcia w lewo nadal pokazuje
-  *wycisz* i *usuń*.)
-- Plakietka pokazuje ikonę, tytuł i postęp w %; jej obramowanie delikatnie pulsuje w `color` powiadomienia. Z `data.badge_text` pokazuje tylko wartość (`auto`), tylko ikonę (`""`) lub własny tekst. Jeśli powiadomienie zawiera `data.card`, przytrzymanie plakietki (lub stuknięcie przy *stuknięcie = encja*) otwiera tę kartę zamiast Więcej informacji.
-- Gdy widok nie ma plakietek, rząd pojawia się tylko dla plakietek na żywo i znika po ich zakończeniu.
-- **Stuknięcie:** znów pokazuje aktywność. **Przytrzymanie** lub stuknięcie samej aktywności otwiera okno szczegółów
-  `data.entity_id` jako pop-up. W HA (*Plakietki na żywo* › *Dotknięcie plakietki*) można to odwrócić: stuknięcie = encja,
-  przytrzymanie = aktywność.
-- **Odtwarzanie i pogoda** (aplikacja 3.3.6 / integracja 3.1.5): jeśli `data.entity_id` to odtwarzacz lub encja pogody, `data.card` (z `popup`) lub `clickAction` w powiadomieniu decydują, co otwiera dotknięcie; bez nich otwiera się Więcej informacji. *Dotknięcie odtwarzania* i *Dotknięcie pogody* (*Wygaszacz ekranu* › *Odtwarzanie* / *Pogoda*: karta w oknie, strona lub Więcej informacji) obowiązują tylko w wygaszaczu.
-- Aktualizacje z tym samym `tag` odświeżają plakietkę; `clear_notification` ją usuwa.
-
-Na wyświetlaczu (strona ustawień › *Powiadomienia*):
-
-| Ustawienie | Opcje |
-|---|---|
-| Plakietki na żywo | wł. (domyślnie) / wył. – wył.: ukryte aktywności pokazuje pasek świetlny jak wcześniej |
-| Pokaż w | wszystkich widokach (domyślnie) / tylko widoku startowym |
-| Pozycja | środek (domyślnie) / na lewo od pierwszej plakietki / na prawo od ostatniej |
+- **Odtwarzanie i pogoda:** jeśli `entity_id` to odtwarzacz lub encja pogody, o tym, co otwiera dotknięcie, decydują
+  `card` (z `popup`) lub `clickAction`; bez nich Więcej informacji. *Dotknięcie odtwarzania* i *Dotknięcie pogody*
+  (*Wygaszacz* › *Odtwarzanie* / *Pogoda*: karta jako pop-up, strona lub Więcej informacji) działają tylko w wygaszaczu.
 
 Dla każdego wyświetlacza w Home Assistant (pasek boczny *HA Panel* › wyświetlacz › **Plakietki na żywo**):
 
 | Ustawienie | Opcje |
 |---|---|
-| Pokaż aktywność na żywo | **Jako pasek** (domyślnie: pojawia się duża u góry, przesunięcie zamienia ją w plakietkę) / **Jako plakietka** (pojawia się od razu jako plakietka i znika po zakończeniu; stuknięcie otwiera ją w dużym widoku) |
-| W wygaszaczu | wył. (domyślnie) / wł. – trwające aktywności pojawiają się jako plakietki u góry wygaszacza |
-| Stuknięcie w wygaszaczu | **Pozostań aktywny** (szczegóły nad wygaszaczem) / **Zakończ** (jak każde stuknięcie, potem szczegóły w panelu) |
+| Pokaż aktywność na żywo | **jako pasek** (domyślnie: duża u góry, przesunięcie robi z niej plakietkę) / **jako plakietka** (od razu, znika po zakończeniu) |
+| W wygaszaczu | wł. (domyślnie) / wył. – trwające aktywności pojawiają się jako plakietki u góry wygaszacza |
+| Dotknięcie w wygaszaczu | **wygaszacz zostaje** (szczegóły nad nim) / **zamknij wygaszacz** (potem szczegóły na pulpicie) |
+| Jeden wiersz (wygaszacz) | wył. (domyślnie) / wł. – wszystkie plakietki w jednym wierszu; gdy z tekstem się nie mieszczą, tylko ikony (aplikacja 3.4.5+) |
+| Ikona trybu | ikona aktywnego trybu (np. Nie przeszkadzać) po lewej w rzędzie plakietek wygaszacza |
+| Rząd plakietek | widoki, rząd na widokach bez plakietek, pozycja (lewo / środek / prawo) |
+| Dotknięcie plakietki | **aktywność** (domyślnie: dotknięcie rozwija, przytrzymanie otwiera kartę/encję) / **encja** (odwrotnie) |
 
-`data.badge` w powiadomieniu zastępuje *Pokaż aktywność na żywo* dla tej aktywności. Z
-[obecnością](Presence.md) wyświetlacz może ukrywać aktywności i plakietki, gdy nikogo nie ma.
+W *Wygaszacz › Odtwarzanie › Widok „Teraz odtwarzane”* wybierasz, gdzie stoją plakietki, gdy gra muzyka:
+**górna krawędź** (domyślnie), **dolna krawędź** lub **pod zegarem i pogodą**; zegar, pogoda i okładka robią miejsce (aplikacja 3.4.5+).
+Dzięki [obecności](Presence.md) wyświetlacz może ukrywać aktywności i plakietki, gdy nikogo nie ma.
+
+<a id="cards"></a>
+## Karty w powiadomieniach
+
+`card` przyjmuje kartę jak w pulpicie, listę kart (jako stos) lub – aplikacja 3.4.5+ – **tylko typ karty**.
+Karta bez `entity` dostaje `entity_id` powiadomienia; tak encja otwiera się jako karta termostatu zamiast
+Więcej informacji:
+
+```yaml
+data:
+  tag: heating
+  entity_id: climate.living_room
+  card: thermostat          # lub custom:mushroom-climate-card, tile, …
+```
+
+Pełna karta z kamerą, która otwiera się od razu:
+
+```yaml
+action: notify.hapanel_living_room_wall_display_xl
+data:
+  title: Drzwi wejściowe
+  message: Ktoś jest przy drzwiach
+  data:
+    tag: door
+    importance: high
+    popup: true             # otwiera się po nadejściu; z timeout zamyka się razem z powiadomieniem
+    card_size: wide         # normal (domyślnie), wide, fullscreen
+    card:
+      type: picture-entity
+      entity: camera.front_door
+```
+
+<a id="all-fields"></a>
+<details>
+<summary>Wszystkie pola <code>data</code></summary>
+
+| Pole | Działanie |
+|---|---|
+| `tag` | zastępuje powiadomienie z tym samym tagiem; potrzebne do `clear_notification` i aktualizacji |
+| `notification_icon`, `color` | ikona i kolor banera |
+| `image` | obraz w banerze (ścieżka HA lub URL) |
+| `actions` | przyciski (`action`, `title`, `uri`); naciśnięcie wywołuje `mobile_app_notification_action` jak Companion App |
+| `sticky`, `timeout` | zostaje do przesunięcia / znika po _n_ sekundach |
+| `importance` / `priority` | `high` dzwoni także przy dźwięku ustawionym na *tylko ważne* |
+| `sound` | `true` / `false` dla powiadomienia |
+| `live_update`, `progress`, `progress_max` | aktywność na żywo z paskiem postępu |
+| `chronometer`, `when`, `when_relative` | aktywność na żywo z odliczaniem |
+| `badge` | `true` = od razu jako plakietka, `false` = zawsze jako pasek; pominięte = ustawienie wyświetlacza |
+| `badge_text` | tekst w plakietce: `auto` = tylko wartość (pozostały czas, inaczej %), `""` = tylko ikona, inaczej ten tekst; pominięte = tytuł i postęp (aplikacja 3.4.5+) |
+| `end_when` | `{entity_id: sensor.pralka, state: [off, idle]}` kończy aktywność przy jednym z tych stanów lub gdy encji brak, także po restarcie (integracja 3.1.4+) |
+| `tap_action`, `hold_action` | jak w pulpicie: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; lub `clickAction` / `longClickAction` jako tekst (ścieżka, `entityId:<id>`, `#pop-up`) |
+| `entity_id` (lub `clickAction: entityId:<id>`) | encja dla dotknięcia/przytrzymania: Więcej informacji lub wstawiona do `card` |
+| `card` | karta, lista kart lub tylko typ karty (aplikacja 3.4.5+); zob. [Karty](#cards) |
+| `card_size` | rozmiar pop-upu: `normal` (domyślnie), `wide`, `fullscreen` |
+| `popup` | `true` otwiera pop-up karty od razu po nadejściu powiadomienia – z `timeout` zamyka się razem z nim (aplikacja 3.3.2b2+) |
+
+Specjalne wiadomości: `clear_notification` (z `data.tag`), `command_screen_on`, `command_screen_off`.
+Przesunięcie powiadomienia wywołuje `mobile_app_notification_cleared`.
+Gdy wyświetlacz jest offline, HA przechowuje powiadomienia i dostarcza je po ponownym połączeniu.
+
+`hapanel.notify` przyjmuje wyświetlacze (`device_id`) lub obszary (`area_id`) oraz te same `message`, `title` i `data`
+co `notify.hapanel_*`.
 
 </details>
 
+<a id="on-the-display"></a>
 <details>
 <summary>Na wyświetlaczu: stos, przesuwanie, wyciszanie</summary>
 
@@ -226,6 +237,7 @@ Dla każdego wyświetlacza w Home Assistant (pasek boczny *HA Panel* › wyświe
 
 </details>
 
+<a id="settings"></a>
 <details>
 <summary>Ustawienia</summary>
 

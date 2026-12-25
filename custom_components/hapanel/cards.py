@@ -30,18 +30,18 @@ SETTING_DEFAULTS: dict[str, Any] = {
     "web_iframe": "local", "web_cards": False,
 }
 
-BADGE_KEYS = ("enabled", "row", "views", "pos", "mode", "saver", "saver_tap", "badge_tap", "saver_mode",
+BADGE_KEYS = ("enabled", "row", "views", "pos", "mode", "saver", "saver_tap", "badge_tap", "saver_mode", "saver_line",
               "music_tap", "music_path", "music_card", "weather_tap", "weather_path", "weather_card")
 
 CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "timing": {"settings": ("auto_off", "screen_saver_delay")},
     "wake": {"settings": ("wake_on_touch", "proximity_action", "notification_action")},
     "light": {"settings": ("auto_brightness", "lux_dark", "lux_bright")},
-    "saver": {"saver": ("after", "content", "clock", "seconds", "date", "weather", "station_temperature", "station_humidity", "station_rain", "view", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion", "clock_backdrop", "clock_date", "clock_font", "clock_color",
+    "saver": {"saver": ("after", "content", "clock", "seconds", "date", "weather", "station_temperature", "station_humidity", "station_rain", "view", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion", "clock_backdrop", "clock_date", "clock_font", "clock_color", "burn_shift",
                         "gestures", "gesture_actions")},
     "photos": {"saver": ("photo_source", "photos", "photo_entities", "entity_layout", "entity_refresh", "photo_fit", "motif_topics", "photo_interval",
                          "change_timer", "change_phase", "change_weather", "photo_transition", "transition_ms", "weather_fx", "weather_source", "backdrop", "backdrop_opacity", "photo_motifs", "photo_season", "forecast_photo")},
-    "infos": {"saver": ("entities", "media", "media_cover", "music_view", "music_auto", "music_entities", "music_apps", "music_bg", "music_glass", "music_photo_tint", "music_no_cover_photo", "music_clock_pos", "music_weather_pos", "entity_content", "media_content", "entity_multiline", "entity_names",
+    "infos": {"saver": ("entities", "media", "media_cover", "music_view", "music_auto", "music_entities", "music_apps", "music_bg", "music_glass", "music_photo_tint", "music_no_cover_photo", "music_clock_pos", "music_weather_pos", "music_badges_pos", "music_source", "entity_content", "media_content", "entity_multiline", "entity_names",
                         "agenda_calendars", "agenda_todos", "agenda_before", "agenda_after", "agenda_until", "agenda_todo_without_due",
                         "agenda_keep_overdue", "agenda_max", "agenda_days_ahead", "agenda_style", "agenda_tap", "agenda_sources")},
     "layout": {"saver": ("positions", "sizes")},

@@ -71,6 +71,10 @@ Toccare il meteo o il blocco multimediale apre la finestra di dettaglio corrispo
 comparire nel salvaschermo ([Notifiche](Notifications.md)).
 
 **In riproduzione** (Multimedia › Aspetto): mentre un lettore scelto suona, il salvaschermo mostra una copertina grande,
+
+*Posizione dei badge live*: bordo superiore (predefinito), bordo inferiore o sotto orologio e meteo; orologio, meteo e copertina fanno spazio. *Sorgente sulla copertina* mostra la stazione o la playlist come pillola sulla copertina; toccarla apre il browser multimediale del lettore (app 3.4.5+).
+
+**Protezione burn-in** (*Disposizione*): sposta il contenuto di pochi pixel ogni minuto contro il burn-in OLED. Disattivata per impostazione predefinita, perché su LCD orologio e meteo saltano soltanto (app 3.4.5+).
 titolo, artista, avanzamento e pulsanti precedente/play/successivo; orologio e meteo
 in alto. *Sfondo*: *Colore della copertina* (sfumatura tranquilla) o *Foto del salvaschermo* (foto e animazione meteo dietro un vetro, *Scurisci vetro* 0–90 %). *Sfumatura della copertina* (con *Foto del salvaschermo*) sovrappone anche la sfumatura della copertina alla foto, 0–100 % (0 = disattivata). Toccare la copertina o titolo/artista/album apre il lettore come *Tocco sulla riproduzione*; toccare altrove chiude il salvaschermo; una nuova copertina e la sfumatura passano in dissolvenza. *Solo con app*: «In riproduzione» solo se sul lettore è in esecuzione una delle app scelte (ad es. Apple TV: Musica, Spotify). Con *Colore della copertina*, *Senza copertina: foto del salvaschermo* mostra foto e meteo dietro il vetro se la riproduzione non ha copertina. *Posizione orologio* e *Posizione meteo*: in alto o in basso, a sinistra, al centro o a destra (stessa posizione = uno sotto l'altro). Su richiesta si attiva da solo all’avvio della riproduzione (display acceso e non toccato da
 10 s); spento di fabbrica. Con più lettori, *Attivato da* sceglie quali la mostrano (gli altri restano piccoli). Contenuto (titolo, artista, album, app) e *Mostra copertina* valgono anche qui. *Data* spenta nasconde ogni data, anche nell’orologio.

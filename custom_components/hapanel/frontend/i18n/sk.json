@@ -1393,5 +1393,17 @@
   "Sprache pausiert": "Hlas pozastavený",
   "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "Nepočúva aktivačné slovo, žiadny zvuk ani svetelný okraj. Na rozdiel od vypnutia zostane nastavenie zachované. Oznámenia a časovače fungujú ďalej. Vhodné pre režim „Nerušiť“.",
   "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Režim prepne viac nastavení naraz, napr. Nerušiť: upozornenia stlmené, žiadny zvuk dotyku, hlas pozastavený. Návrat na Štandard všetko obnoví. Úprava režimov: Systém › Režimy. Ako entita: výber „Režim“.",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Režim mení viac nastavení naraz, napr. Nerušiť: upozornenia stlmené, bez zvuku dotyku, hlas pozastavený. Návrat na Štandard všetko obnoví. Úprava režimov: pilulka „Nastavenia pre“ hore. Ako entita: výber „Režim“."
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Režim mení viac nastavení naraz, napr. Nerušiť: upozornenia stlmené, bez zvuku dotyku, hlas pozastavený. Návrat na Štandard všetko obnoví. Úprava režimov: pilulka „Nastavenia pre“ hore. Ako entita: výber „Režim“.",
+  "Alle Live-Badges in einer Zeile. Passen sie mit Text nicht hinein, zeigen sie nur ihr Symbol.": "Všetky živé odznaky v jednom riadku. Ak sa s textom nezmestia, zobrazia len ikonu.",
+  "Einbrennschutz": "Ochrana proti vypáleniu",
+  "Einzeilig": "Jeden riadok",
+  "einzeilig": "jeden riadok",
+  "Oberer Rand": "Horný okraj",
+  "Unterer Rand": "Dolný okraj",
+  "Unter Uhr und Wetter": "Pod hodinami a počasím",
+  "Position Live-Badges": "Poloha živých odznakov",
+  "Quelle am Cover": "Zdroj na obale",
+  "Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).": "Rozhlasová stanica alebo playlist ako pilulka na obale. Ťuknutie otvorí „Prehľadávať médiá“ prehrávača (výber stanice alebo playlistu).",
+  "Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.": "Každú minútu posunie hodiny a informácie o niekoľko pixelov. Potrebné len pri OLED obrazovkách; displeje Shelly majú LCD.",
+  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Kde sa bežiace živé aktivity zobrazia ako odznaky, kým je vidieť „Práve hrá“. Hodiny, počasie a obal uhnú."
 }

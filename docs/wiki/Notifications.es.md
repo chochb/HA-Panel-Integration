@@ -4,58 +4,112 @@ Envía mensajes, barras de progreso, cuentas atrás y tarjetas a una pantalla, c
 
 ![Una actividad en directo se desliza y sigue como insignia pulsante en la fila de insignias de la vista](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
 
-## Configuración
+**En esta página:** [Inicio rápido](#quick-start) · [Blueprint](#blueprint) · [Tocar y mantener](#tap-and-hold) ·
+[Actividades en directo](#live-activities) · [Insignias en vivo](#live-badges) · [Tarjetas](#cards) · [Todos los campos](#all-fields) ·
+[En la pantalla](#on-the-display) · [Ajustes](#settings)
 
-1. Cada pantalla tiene la acción `notify.hapanel_<display>` (formato de la app Companion). Para varias pantallas o áreas usa `hapanel.notify`.
-2. Envía un primer mensaje:
+<a id="quick-start"></a>
+## Inicio rápido
+
+1. Cada pantalla tiene la acción `notify.hapanel_<display>` (formato Companion App). Para varias pantallas o áreas usa `hapanel.notify`.
+2. Enviar un primer mensaje:
    ```yaml
    action: notify.hapanel_kitchen
    data:
-     title: Puerta de entrada
+     title: Puerta principal
      message: Han llamado al timbre
      data:
        tag: doorbell
        notification_icon: mdi:doorbell
    ```
-3. Para una **actividad en directo** añade `live_update: true` y `progress` (o una cuenta atrás); reenvía con el mismo `tag` para actualizarla.
-4. ¿Sin YAML? Crea un script desde el blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** ([Blueprint](Notifications.md#blueprint)).
+3. Enviarla de nuevo con el mismo `tag` la actualiza; `message: clear_notification` (con el `tag`) la elimina.
+4. Sin YAML: crea un script desde el [blueprint](#blueprint).
 
 > [!TIP]
-> Las automatizaciones escritas para `notify.mobile_app_*` funcionan con pocos o ningún cambio.
+> Las automatizaciones para `notify.mobile_app_*` funcionan con pocos o ningún cambio.
+
+### Casos típicos
+
+| Si … | entonces … |
+|---|---|
+| la lavadora está en marcha | actividad en directo con `progress` de su sensor, `badge_text: auto` muestra el tiempo restante en la insignia |
+| llaman al timbre | `popup: true` + `card` (cámara) abre un pop-up al instante |
+| tocar debe mostrar un termostato en vez de Más información | `entity_id: climate.salon` + `card: thermostat` |
+| la actividad no debe tapar el panel | `badge: true`: aparece como insignia en vivo |
+| ha terminado | `end_when` la termina sola, o `message: clear_notification` con el mismo `tag` |
+| no hay nadie en la sala | las actividades esperan invisibles ([Presencia](Presence.md)) |
+| necesitas calma | mantener una notificación › silenciar (esta, todas o un rato) |
 
 <a id="blueprint"></a>
 ## Blueprint: notificaciones sin YAML
 
-La integración instala por sí misma el blueprint de script **HA Panel – Mitteilung, Live-Aktivität oder Karte**. Está en *Ajustes › Automatizaciones y escenas › Blueprints*.
+La integración instala sola el blueprint de script **HA Panel – Mitteilung, Live-Aktivität oder Karte**
+(*Ajustes › Automatizaciones y escenas › Blueprints*). Crea un script: ejecutarlo envía, volver a ejecutarlo actualiza,
+con *Beenden* activado desaparece. Los campos de texto admiten plantillas, p. ej. `{{ states('sensor.lavadora_restante') }}`.
 
-1. Abrir los blueprints: [Abrir en Home Assistant](https://my.home-assistant.io/redirect/blueprints/)
+1. Abrir blueprints: [Abrir en Home Assistant](https://my.home-assistant.io/redirect/blueprints/)
 2. Elige el blueprint y pulsa **Crear script**.
-3. Selecciona pantallas o áreas y rellena título, texto, icono y color. Opcional: actividad en directo (progreso de un sensor en % o cuenta atrás hasta una marca de tiempo), una entidad o una tarjeta como ventana emergente.
-4. Guarda y ejecuta el script. Ejecutarlo de nuevo actualiza la notificación; con *Beenden* activado desaparece.
 
-Usa el script en automatizaciones como cualquier otra acción. Los campos de texto admiten plantillas, p. ej. `{{ states('sensor.lavadora_restante') }}`.
+| Sección | Campos | Se convierte en |
+|---|---|---|
+| Ziel (destino) | pantallas o áreas, *Kennung* | destino, `tag` |
+| Inhalt (contenido) | título, texto, icono, color, importancia, permanece, desaparece tras, imagen, sonido | `title`, `message`, `notification_icon`, `color`, `importance`, `sticky`, `timeout`, `image`, `sound` |
+| Live-Aktivität | como actividad en directo, progreso desde entidad, cuenta atrás hasta, visualización (barra/insignia), termina sola en estado, texto de la insignia | `live_update`, `progress`, `chronometer`/`when`, `badge`, `end_when`, `badge_text` |
+| Tippen und Halten (tocar y mantener) | entidad, tipo de tarjeta, tarjeta, tamaño, mostrar tarjeta al instante, acción al tocar, acción al mantener | `entity_id`, `card`, `card_size`, `popup`, `tap_action`, `hold_action` |
+
+Solo los botones de acción (`actions`) no están en el blueprint; añádelos en YAML.
 
 > [!TIP]
 > ¿Falta el blueprint (p. ej. borrado)? Reinicia Home Assistant o [impórtalo aquí](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
-## Blueprints: timbre y pregunta a las pantallas
+**Timbre y pregunta:** vienen dos blueprints de automatización (mismo sitio, *Crear automatización*):
+**HA Panel – Türklingel auf den Displays** despierta las pantallas y muestra la cámara de la puerta con *Öffnen*
+(ejecuta tu script) y *Fertig*; **HA Panel – Frage an die Displays** hace una pregunta con hasta tres respuestas, cada
+una ejecuta su propio script. La primera respuesta en una pantalla la cierra en todas.
 
-Desde la integración 3.2.0 se incluyen dos blueprints de automatización (mismo lugar, *Crear automatización*):
+<a id="tap-and-hold"></a>
+## Qué abren tocar y mantener
 
-- **HA Panel – Türklingel auf den Displays** (timbre): al sonar, las pantallas elegidas se encienden, suenan y muestran la cámara de la puerta como ventana con **Öffnen** (abrir, ejecuta un script) y **Fertig** (listo). Una respuesta en una pantalla lo cierra en todas.
-- **HA Panel – Frage an die Displays** (pregunta): con cualquier disparador, una pregunta con hasta tres respuestas; cada respuesta ejecuta su script. La primera respuesta la cierra en todas las pantallas.
+Una regla para banners, actividades en directo e insignias: **primero `tap_action` / `hold_action`, luego la `card`,
+luego la `entity_id`** (Más información).
 
-## Casos típicos
+| Dónde | Tocar | Mantener |
+|---|---|---|
+| Banner | `tap_action`, si no `card`, si no la vista con `entity_id` | `hold_action`, si no el menú de silencio |
+| Actividad en directo (grande) | `tap_action`, si no `card`, si no Más información de `entity_id` | `hold_action`, si no el menú de silencio |
+| Insignia (*Tocar una insignia: actividad*, por defecto) | despliega la actividad | `card`, si no Más información de `entity_id` |
+| Insignia (*Tocar una insignia: entidad*) | `card`, si no Más información de `entity_id` | despliega la actividad |
+| Insignia en el salvapantallas | como la insignia; *Tocar en el salvapantallas* decide si se queda | – |
 
-| Si … | entonces … |
-|---|---|
-| la lavadora está en marcha | actividad en directo con `progress` desde su sensor, `entity_id` para tocar |
-| suena el timbre | `popup: true` + `card` (cámara) abre un pop-up al instante |
-| la actividad no debe tapar el panel | `badge: true`: aparece como insignia en vivo |
-| ha terminado | `message: clear_notification` con el mismo `tag` |
-| no hay nadie en la habitación | las actividades esperan invisibles ([Presencia](Presence.md)) |
-| deslizas una actividad en directo | sigue como insignia; toca la insignia para verla otra vez |
-| quieres tranquilidad | mantén pulsada una notificación › silenciar (esta, todas o un rato) |
+Una tarjeta sin `entity_id` también funciona (app 3.4.5+); antes, mantener una insignia solo abría Más información.
+Reproductores y entidades de tiempo: ver *Tocar en reproducción/tiempo* en [Insignias en vivo](#live-badges).
+
+<a id="live-activities"></a>
+## Actividades en directo
+
+```yaml
+action: notify.hapanel_kitchen
+data:
+  title: Lavadora
+  message: quedan 40 min
+  data:
+    tag: washer
+    live_update: true
+    progress: 60
+    progress_max: 100
+    notification_icon: mdi:washing-machine
+    entity_id: switch.washing_machine
+    end_when: {entity_id: sensor.washer_state, state: [off, idle]}
+```
+
+- **Progreso:** `progress` / `progress_max`. **Cuenta atrás:** `chronometer: true` + `when` (marca de tiempo, o segundos con `when_relative: true`).
+- **Actualizar:** enviar de nuevo con el mismo `tag`. **Terminar:** `end_when` la termina sola en cuanto la entidad alcanza
+  uno de los estados o deja de existir – también tras reiniciar Home Assistant (integración 3.1.4+); si no,
+  `message: clear_notification`. Sin `timeout` ni `end_when`, una actividad termina 8 horas después de la última actualización.
+- **Barra o insignia:** `badge: true` la muestra al instante como insignia (sin barra), `badge: false` siempre como barra;
+  sin él = ajuste de la pantalla *Mostrar actividad en directo*.
+- A todas las pantallas: `hapanel.notify` con todas las pantallas o áreas; cada pantalla decide cómo mostrarla
+  (modo insignia, salvapantallas, [presencia](Presence.md)).
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>
@@ -70,147 +124,104 @@ La ubicación determina dónde aparecen las insignias en vivo entre las existent
 
 <!-- /help:live-badges -->
 
-<details>
-<summary>Todos los campos <code>data</code></summary>
+- **Deslizar arriba, a la derecha o del todo a la izquierda** convierte una actividad en insignia (medio deslizamiento a la
+  izquierda sigue mostrando *silenciar* y *borrar*). Si la vista no tiene insignias, aparece una fila solo para ellas.
+- El borde late suavemente en el `color` de la notificación. Las actualizaciones con el mismo `tag` cambian la insignia;
+  `clear_notification` la quita.
+- **Texto de la insignia** (`badge_text`, app 3.4.5+):
 
-| Campo | Efecto |
-|---|---|
-| `tag` | sustituye una notificación con el mismo tag; necesario para `clear_notification` y actualizaciones en directo |
-| `notification_icon`, `color` | icono y color del banner |
-| `image` | imagen en el banner (ruta de HA o URL) |
-| `actions` | botones (`action`, `title`, `uri`); pulsar lanza `mobile_app_notification_action` como la app Companion |
-| `sticky`, `timeout` | se queda hasta descartarla / desaparece tras _n_ segundos |
-| `importance` / `priority` | las notificaciones `high` suenan aunque el sonido esté en *solo importantes* |
-| `sound` | `true` / `false` por notificación |
-| `live_update`, `progress`, `progress_max` | actividad en directo con barra de progreso |
-| `chronometer`, `when`, `when_relative` | actividad en directo con cuenta atrás |
-| `badge_text` | texto de la insignia en vivo junto al icono: `auto` = solo el valor (tiempo restante de la cuenta atrás, p. ej. `42 min` / `1:05 h`, si no progreso en %), vacío (`""`) = solo icono, cualquier otro texto tal cual (p. ej. `180 °C`); sin él = título y progreso (app 3.4.5+) |
-| `end_when` | `{entity_id: sensor.lavadora, state: [off, idle]}` termina la actividad en directo por sí sola en cuanto la entidad alcanza uno de estos estados o deja de existir – también tras reiniciar Home Assistant, si la automatización que iba a enviar `clear_notification` se interrumpió (integración 3.1.4+). Sin `timeout` ni `end_when`, una actividad en directo termina 8 horas después de su última actualización |
-| `tap_action`, `hold_action` | como en el panel: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; o `clickAction` / `longClickAction` como texto (ruta, `entityId:<id>`, `#pop-up`) |
-| `entity_id` (o `clickAction: entityId:<id>`) | tocar abre la vista con la entidad y su diálogo de más información |
-| `card` | una configuración de tarjeta como en el panel, o una lista: tocar la notificación la muestra como pop-up |
-| `card_size` | tamaño de ese pop-up: `normal` (por defecto), `wide`, `fullscreen` |
-| `popup` | `true` abre el pop-up de tarjeta en cuanto llega la notificación – con `timeout` se cierra junto con la notificación (app 3.3.2b2+) |
+  | `badge_text` | La insignia muestra | Ejemplo |
+  |---|---|---|
+  | sin definir | icono, título y progreso | icono, «Lavadora · 60 %» |
+  | `auto` | solo el valor: tiempo restante, si no progreso, si no solo el icono | icono, «42 min» / «1:05 h» / «60 %» |
+  | `""` (vacío) | solo el icono | icono |
+  | cualquier texto | ese texto | icono, «180 °C» |
 
-Mensajes especiales: `clear_notification` (con `data.tag`), `command_screen_on`, `command_screen_off`.
-Deslizar una notificación lanza `mobile_app_notification_cleared`.
-
-Si una pantalla está sin conexión, las notificaciones quedan en HA y se entregan al reconectar.
-
-</details>
-
-<details>
-<summary>Ejemplos de actividad en directo</summary>
-
-```yaml
-action: notify.hapanel_kitchen
-data:
-  title: Washing machine
-  message: 40 min left
-  data:
-    tag: washer
-    live_update: true
-    progress: 60
-    progress_max: 100
-    notification_icon: mdi:washing-machine
-```
-
-Reenviar con el mismo `tag` la actualiza; `message: clear_notification` la termina.
-
-Añade `entity_id` (p. ej. `switch.washing_machine`) para que tocar la insignia en vivo abra esa entidad.
-
-Actividad en directo que aparece **directamente como insignia** (sin barra), sea cual sea el ajuste de la pantalla:
-
-```yaml
-action: notify.hapanel_kitchen
-data:
-  title: Washing machine
-  message: 40 min left
-  data:
-    tag: washer
-    live_update: true
-    badge: true          # true = badge right away, false = always as bar; omit = display setting
-    progress: 60
-    progress_max: 100
-    notification_icon: mdi:washing-machine
-    entity_id: switch.washing_machine
-```
-
-Para todas las pantallas: `hapanel.notify` con todas las pantallas o áreas; cada pantalla decide cómo mostrarla (modo
-insignia, salvapantallas, [presencia](Presence.md)).
-
-</details>
-
-<details>
-<summary>Ejemplo de pop-up de tarjeta</summary>
-
-```yaml
-action: notify.hapanel_living_room_wall_display_xl
-data:
-  title: Front door
-  message: Someone is at the door
-  data:
-    tag: door
-    importance: high
-    popup: true
-    card:
-      type: picture-entity
-      entity: camera.front_door
-```
-
-</details>
-
-<details>
-<summary>Acción <code>hapanel.notify</code> y blueprint</summary>
-
-`hapanel.notify` acepta pantallas (`device_id`) o áreas (`area_id`) como destino y los mismos `message`, `title` y `data`
-que `notify.hapanel_*`: práctico para varias pantallas a la vez.
-
-La integración también coloca el blueprint de script **HA Panel – Mitteilung, Live-Aktivität oder Karte** en *Ajustes ›
-Automatizaciones y escenas › Blueprints*. Crea un script a partir de él, elige las pantallas y rellena título, texto,
-icono, color, actividad en directo (progreso desde un sensor en %, cuenta atrás hasta un sensor de marca de tiempo),
-entidad y tarjeta. Ejecutar el script de nuevo actualiza la notificación; con el campo *Beenden* se elimina. Los campos
-de texto aceptan plantillas.
-
-</details>
-
-<details>
-<summary>Insignias en vivo</summary>
-
-Una actividad en directo que deslizas no desaparece: sigue como **insignia en vivo** en la fila de insignias arriba en la
-vista, junto a tus insignias normales:
-
-- **Desliza hacia arriba, a la derecha o del todo a la izquierda** para convertirla en insignia. (Medio deslizamiento a la
-  izquierda sigue mostrando *silenciar* y *eliminar*.)
-- La insignia muestra icono, título y progreso en %; su borde late suavemente en el `color` de la notificación. Con `data.badge_text` muestra solo el valor (`auto`), solo el icono (`""`) o tu propio texto. Si la notificación trae `data.card`, mantener pulsada la insignia (o tocar, con *tocar = entidad*) abre esa tarjeta en lugar de Más información.
-- Si la vista no tiene insignias, la fila se muestra solo para las insignias en vivo y se oculta al terminar.
-- **Tocar:** muestra de nuevo la actividad. **Mantener**, o tocar la propia actividad, abre el diálogo de más información
-  de `data.entity_id` como pop-up. En HA (*Insignias en vivo* › *Tocar una insignia*) puedes invertirlo: tocar = entidad,
-  mantener = actividad.
-- **Reproducción y tiempo** (app 3.3.6 / integración 3.1.5): si `data.entity_id` es un reproductor o una entidad meteorológica, `data.card` (con `popup`) o `clickAction` en la notificación deciden qué abre el toque; sin ellos se abre Más información. *Tocar reproducción* y *Tocar el tiempo* (*Salvapantallas* › *Reproducción* / *Tiempo*: tarjeta emergente, página o Más información) solo valen en el salvapantallas.
-- Las actualizaciones con el mismo `tag` actualizan la insignia; `clear_notification` la quita.
-
-En la pantalla (página de ajustes › *Notificaciones*):
-
-| Ajuste | Opciones |
-|---|---|
-| Insignias en vivo | activadas (por defecto) / desactivadas – desactivadas: las actividades ocultas las muestra la barra luminosa como antes |
-| Mostrar en | todas las vistas (por defecto) / solo vista de inicio |
-| Posición | centro (por defecto) / a la izquierda de la primera insignia / a la derecha de la última |
+- **Reproducción y tiempo:** si `entity_id` es un reproductor o una entidad de tiempo, `card` (con `popup`) o `clickAction`
+  deciden qué abre tocar; sin ellos Más información. *Tocar en reproducción* y *Tocar en tiempo*
+  (*Salvapantallas* › *Reproducción* / *Tiempo*: tarjeta como pop-up, página o Más información) solo valen en el salvapantallas.
 
 Por pantalla en Home Assistant (barra lateral *HA Panel* › pantalla › **Insignias en vivo**):
 
 | Ajuste | Opciones |
 |---|---|
-| Mostrar actividad en directo | **Como barra** (por defecto: aparece grande arriba, deslizar la convierte en insignia) / **Como insignia** (aparece directamente como insignia y desaparece al terminar; tocar la abre en grande) |
-| En el salvapantallas | desactivado (por defecto) / activado – las actividades en curso aparecen como insignias arriba en el salvapantallas |
-| Tocar en salvapantallas | **Sigue activo** (detalles sobre el salvapantallas) / **Salir** (como cualquier toque, luego detalles en el panel) |
+| Mostrar actividad en directo | **como barra** (por defecto: grande arriba, deslizar la convierte en insignia) / **como insignia** (al instante, desaparece al terminar) |
+| En el salvapantallas | activado (por defecto) / desactivado – las actividades en curso aparecen como insignias arriba |
+| Tocar en el salvapantallas | **el salvapantallas se queda** (detalles encima) / **cerrar salvapantallas** (luego detalles en el panel) |
+| Una fila (salvapantallas) | desactivado (por defecto) / activado – todas las insignias en una fila; si no caben con texto, solo iconos (app 3.4.5+) |
+| Icono del modo | icono del modo activo (p. ej. No molestar) a la izquierda en la fila de insignias del salvapantallas |
+| Fila de insignias | vistas, fila en vistas sin insignias, posición (izquierda / centro / derecha) |
+| Tocar una insignia | **actividad** (por defecto: tocar despliega, mantener abre tarjeta/entidad) / **entidad** (al revés) |
 
-`data.badge` en una notificación sustituye *Mostrar actividad en directo* para esa actividad. Con la
-[presencia](Presence.md), una pantalla puede ocultar actividades e insignias mientras no hay nadie.
+En *Salvapantallas › Reproducción › Vista «Reproduciendo»* eliges dónde van las insignias mientras suena música:
+**borde superior** (por defecto), **borde inferior** o **bajo reloj y tiempo**; reloj, tiempo y carátula dejan sitio (app 3.4.5+).
+Con [presencia](Presence.md) una pantalla puede ocultar actividades e insignias mientras no hay nadie.
+
+<a id="cards"></a>
+## Tarjetas en notificaciones
+
+`card` admite una tarjeta como en el panel, una lista de tarjetas (en pila) o – app 3.4.5+ – **solo el tipo de
+tarjeta**. Una tarjeta sin `entity` recibe la `entity_id` de la notificación; así la entidad se abre como tarjeta de
+termostato en vez de Más información:
+
+```yaml
+data:
+  tag: heating
+  entity_id: climate.living_room
+  card: thermostat          # o custom:mushroom-climate-card, tile, …
+```
+
+Tarjeta completa con cámara que se abre al instante:
+
+```yaml
+action: notify.hapanel_living_room_wall_display_xl
+data:
+  title: Puerta principal
+  message: Hay alguien en la puerta
+  data:
+    tag: door
+    importance: high
+    popup: true             # se abre al llegar; con timeout se cierra junto con la notificación
+    card_size: wide         # normal (por defecto), wide, fullscreen
+    card:
+      type: picture-entity
+      entity: camera.front_door
+```
+
+<a id="all-fields"></a>
+<details>
+<summary>Todos los campos <code>data</code></summary>
+
+| Campo | Efecto |
+|---|---|
+| `tag` | reemplaza una notificación con el mismo tag; necesario para `clear_notification` y actualizaciones |
+| `notification_icon`, `color` | icono y color del banner |
+| `image` | imagen en el banner (ruta HA o URL) |
+| `actions` | botones (`action`, `title`, `uri`); pulsar lanza `mobile_app_notification_action` como la Companion App |
+| `sticky`, `timeout` | permanece hasta deslizar / desaparece tras _n_ segundos |
+| `importance` / `priority` | `high` suena aunque el sonido esté en *solo importantes* |
+| `sound` | `true` / `false` por notificación |
+| `live_update`, `progress`, `progress_max` | actividad en directo con barra de progreso |
+| `chronometer`, `when`, `when_relative` | actividad en directo con cuenta atrás |
+| `badge` | `true` = al instante como insignia, `false` = siempre como barra; sin él = ajuste de la pantalla |
+| `badge_text` | texto de la insignia: `auto` = solo el valor (tiempo restante, si no %), `""` = solo icono, si no este texto; sin él = título y progreso (app 3.4.5+) |
+| `end_when` | `{entity_id: sensor.lavadora, state: [off, idle]}` termina la actividad en uno de estos estados o si la entidad desaparece, también tras reiniciar (integración 3.1.4+) |
+| `tap_action`, `hold_action` | como en el panel: `navigate`, `more-info`, `toggle`, `perform-action`, `url`; o `clickAction` / `longClickAction` como texto (ruta, `entityId:<id>`, `#pop-up`) |
+| `entity_id` (o `clickAction: entityId:<id>`) | entidad para tocar/mantener: Más información, o insertada en la `card` |
+| `card` | tarjeta, lista de tarjetas o solo el tipo de tarjeta (app 3.4.5+); ver [Tarjetas](#cards) |
+| `card_size` | tamaño del pop-up: `normal` (por defecto), `wide`, `fullscreen` |
+| `popup` | `true` abre el pop-up de tarjeta al llegar la notificación – con `timeout` se cierra junto con ella (app 3.3.2b2+) |
+
+Mensajes especiales: `clear_notification` (con `data.tag`), `command_screen_on`, `command_screen_off`.
+Deslizar una notificación lanza `mobile_app_notification_cleared`.
+Mientras una pantalla está desconectada, HA guarda las notificaciones y las entrega al reconectar.
+
+`hapanel.notify` admite pantallas (`device_id`) o áreas (`area_id`) y los mismos `message`, `title` y `data` que
+`notify.hapanel_*`.
 
 </details>
 
+<a id="on-the-display"></a>
 <details>
 <summary>En la pantalla: pila, deslizar, silenciar</summary>
 
@@ -226,6 +237,7 @@ Por pantalla en Home Assistant (barra lateral *HA Panel* › pantalla › **Insi
 
 </details>
 
+<a id="settings"></a>
 <details>
 <summary>Ajustes</summary>
 

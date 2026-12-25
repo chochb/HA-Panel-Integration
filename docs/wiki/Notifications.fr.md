@@ -4,10 +4,15 @@ Envoyez des messages, barres de progression, comptes à rebours et cartes à un 
 
 ![Une activité en direct est balayée et continue comme badge pulsant dans la rangée de badges de la vue](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
 
-## Mise en place
+**Sur cette page :** [Démarrage rapide](#quick-start) · [Blueprint](#blueprint) · [Toucher et maintenir](#tap-and-hold) ·
+[Activités en direct](#live-activities) · [Badges en direct](#live-badges) · [Cartes](#cards) · [Tous les champs](#all-fields) ·
+[Sur le panneau](#on-the-display) · [Réglages](#settings)
 
-1. Chaque panneau a l’action `notify.hapanel_<display>` (format de l’app Companion). Pour plusieurs panneaux ou pièces, utilisez `hapanel.notify`.
-2. Envoyez un premier message :
+<a id="quick-start"></a>
+## Démarrage rapide
+
+1. Chaque écran a l’action `notify.hapanel_<display>` (format Companion App). Pour plusieurs écrans ou pièces, utilisez `hapanel.notify`.
+2. Envoyer un premier message :
    ```yaml
    action: notify.hapanel_kitchen
    data:
@@ -17,45 +22,94 @@ Envoyez des messages, barres de progression, comptes à rebours et cartes à un 
        tag: doorbell
        notification_icon: mdi:doorbell
    ```
-3. Pour une **activité en direct**, ajoutez `live_update: true` et `progress` (ou un compte à rebours) ; renvoyez avec le même `tag` pour la mettre à jour.
-4. Sans YAML : créez un script à partir du blueprint **HA Panel – Mitteilung, Live-Aktivität oder Karte** ([Blueprint](Notifications.md#blueprint)).
+3. Renvoyer avec le même `tag` la met à jour ; `message: clear_notification` (avec le `tag`) la supprime.
+4. Sans YAML : créez un script depuis le [blueprint](#blueprint).
 
 > [!TIP]
-> Les automatisations écrites pour `notify.mobile_app_*` marchent avec peu ou pas de changements.
+> Les automatisations écrites pour `notify.mobile_app_*` fonctionnent avec peu ou pas de changements.
+
+### Cas typiques
+
+| Si … | alors … |
+|---|---|
+| le lave-linge tourne | activité en direct avec `progress` de son capteur, `badge_text: auto` affiche le temps restant dans le badge |
+| on sonne | `popup: true` + `card` (caméra) ouvre tout de suite un pop-up |
+| un toucher doit montrer un thermostat au lieu de Plus d’infos | `entity_id: climate.salon` + `card: thermostat` |
+| l’activité ne doit pas couvrir le tableau de bord | `badge: true` : elle apparaît en badge en direct |
+| c’est terminé | `end_when` la termine seule, ou `message: clear_notification` avec le même `tag` |
+| personne n’est dans la pièce | les activités en direct attendent, invisibles ([Présence](Presence.md)) |
+| vous voulez du calme | maintenir une notification › muet (celle-ci, toutes ou pour un moment) |
 
 <a id="blueprint"></a>
 ## Blueprint : notifications sans YAML
 
-L’intégration installe elle-même le blueprint de script **HA Panel – Mitteilung, Live-Aktivität oder Karte**. Il se trouve sous *Paramètres › Automatisations et scènes › Blueprints*.
+L’intégration installe elle-même le blueprint de script **HA Panel – Mitteilung, Live-Aktivität oder Karte**
+(*Paramètres › Automatisations et scènes › Blueprints*). Créez un script : l’exécuter envoie, le relancer met à jour,
+avec *Beenden* activé la notification disparaît. Les champs texte acceptent des modèles, p. ex. `{{ states('sensor.lave_linge_reste') }}`.
 
 1. Ouvrir les blueprints : [Ouvrir dans Home Assistant](https://my.home-assistant.io/redirect/blueprints/)
 2. Choisissez le blueprint puis **Créer un script**.
-3. Sélectionnez des écrans ou des pièces, puis titre, texte, icône et couleur. En option : activité en direct (progression d’un capteur en % ou compte à rebours vers un horodatage), une entité ou une carte en pop-up.
-4. Enregistrez et lancez le script. Le relancer met à jour la notification ; avec *Beenden* activé, elle disparaît.
 
-Le script s’utilise dans les automatisations comme toute autre action. Les champs de texte acceptent des modèles, p. ex. `{{ states('sensor.lave_linge_reste') }}`.
+| Section | Champs | Devient |
+|---|---|---|
+| Ziel (cible) | écrans ou pièces, *Kennung* | cible, `tag` |
+| Inhalt (contenu) | titre, texte, icône, couleur, importance, reste affichée, disparaît après, image, son | `title`, `message`, `notification_icon`, `color`, `importance`, `sticky`, `timeout`, `image`, `sound` |
+| Live-Aktivität | activité en direct, progression depuis une entité, compte à rebours, affichage (barre/badge), fin automatique à un état, texte du badge | `live_update`, `progress`, `chronometer`/`when`, `badge`, `end_when`, `badge_text` |
+| Tippen und Halten (toucher et maintenir) | entité, type de carte, carte, taille, carte tout de suite, action au toucher, action au maintien | `entity_id`, `card`, `card_size`, `popup`, `tap_action`, `hold_action` |
+
+Seuls les boutons d’action (`actions`) manquent dans le blueprint ; ajoutez-les en YAML.
 
 > [!TIP]
 > Blueprint absent (p. ex. supprimé) ? Redémarrez Home Assistant ou [importez-le ici](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
-## Blueprints : sonnette et question aux écrans
+**Sonnette et question :** deux blueprints d’automatisation sont fournis (même endroit, *Créer une automatisation*) :
+**HA Panel – Türklingel auf den Displays** réveille les écrans et montre la caméra de la porte avec *Öffnen* (lance
+votre script) et *Fertig* ; **HA Panel – Frage an die Displays** pose une question avec jusqu’à trois réponses, chacune
+lance son propre script. La première réponse sur un écran la ferme partout.
 
-À partir de l’intégration 3.2.0, deux blueprints d’automatisation sont fournis (même endroit, *Créer une automatisation*) :
+<a id="tap-and-hold"></a>
+## Ce qu’ouvrent toucher et maintenir
 
-- **HA Panel – Türklingel auf den Displays** (sonnette) : quand on sonne, les écrans choisis s’allument, sonnent et affichent la caméra de la porte en pop-up avec **Öffnen** (ouvrir, lance un script) et **Fertig** (terminé). Une réponse sur un écran le ferme partout.
-- **HA Panel – Frage an die Displays** (question) : sur n’importe quel déclencheur, une question avec jusqu’à trois réponses ; chaque réponse lance son script. La première réponse la ferme sur tous les écrans.
+Une règle pour bannières, activités et badges en direct : **d’abord `tap_action` / `hold_action`, puis la `card`, puis
+l’`entity_id`** (Plus d’infos).
 
-## Cas typiques
+| Où | Toucher | Maintenir |
+|---|---|---|
+| Bannière | `tap_action`, sinon `card`, sinon la vue avec `entity_id` | `hold_action`, sinon le menu muet |
+| Activité en direct (grande) | `tap_action`, sinon `card`, sinon Plus d’infos de `entity_id` | `hold_action`, sinon le menu muet |
+| Badge en direct (*Toucher un badge : activité*, par défaut) | déplie l’activité | `card`, sinon Plus d’infos de `entity_id` |
+| Badge en direct (*Toucher un badge : entité*) | `card`, sinon Plus d’infos de `entity_id` | déplie l’activité |
+| Badge dans l’économiseur | comme le badge ; *Toucher dans l’économiseur* décide s’il reste | – |
 
-| Si … | alors … |
-|---|---|
-| le lave-linge tourne | activité en direct avec `progress` depuis son capteur, `entity_id` pour le toucher |
-| on sonne | `popup: true` + `card` (caméra) ouvre aussitôt un pop-up |
-| l’activité ne doit pas couvrir le tableau de bord | `badge: true` : elle apparaît en badge en direct |
-| c’est terminé | `message: clear_notification` avec le même `tag` |
-| personne n’est dans la pièce | les activités attendent de manière invisible ([Présence](Presence.md)) |
-| vous balayez une activité en direct | elle continue en badge ; touchez le badge pour la revoir |
-| vous voulez du calme | maintenez une notification › muet (celle-ci, toutes ou pour un temps) |
+Une carte sans `entity_id` fonctionne aussi (app 3.4.5+) ; avant, maintenir un badge n’ouvrait que Plus d’infos.
+Lecteurs et entités météo : voir *Toucher la lecture/la météo* sous [Badges en direct](#live-badges).
+
+<a id="live-activities"></a>
+## Activités en direct
+
+```yaml
+action: notify.hapanel_kitchen
+data:
+  title: Lave-linge
+  message: encore 40 min
+  data:
+    tag: washer
+    live_update: true
+    progress: 60
+    progress_max: 100
+    notification_icon: mdi:washing-machine
+    entity_id: switch.washing_machine
+    end_when: {entity_id: sensor.washer_state, state: [off, idle]}
+```
+
+- **Progression :** `progress` / `progress_max`. **Compte à rebours :** `chronometer: true` + `when` (horodatage, ou secondes avec `when_relative: true`).
+- **Mettre à jour :** renvoyer avec le même `tag`. **Terminer :** `end_when` la termine seule dès que l’entité atteint un des
+  états ou n’existe plus – aussi après un redémarrage de Home Assistant (intégration 3.1.4+) ; sinon
+  `message: clear_notification`. Sans `timeout` ni `end_when`, une activité se termine 8 heures après la dernière mise à jour.
+- **Barre ou badge :** `badge: true` l’affiche tout de suite en badge (sans barre), `badge: false` toujours en barre ;
+  absent = réglage de l’écran *Afficher l’activité en direct*.
+- Vers tous les écrans : `hapanel.notify` avec tous les écrans ou pièces ; chaque écran décide comment l’afficher
+  (mode badge, économiseur, [présence](Presence.md)).
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>
@@ -70,147 +124,104 @@ La position place les badges avant, au milieu ou après les badges existants. Ch
 
 <!-- /help:live-badges -->
 
-<details>
-<summary>Tous les champs <code>data</code></summary>
+- **Balayer vers le haut, la droite ou tout à gauche** transforme une activité en badge (un demi-balayage à gauche montre
+  toujours *muet* et *supprimer*). Sans badges dans la vue, une rangée apparaît rien que pour les badges en direct.
+- La bordure pulse doucement dans la `color` de la notification. Les mises à jour avec le même `tag` changent le badge ;
+  `clear_notification` le retire.
+- **Texte du badge** (`badge_text`, app 3.4.5+) :
 
-| Champ | Effet |
+  | `badge_text` | Le badge montre | Exemple |
+  |---|---|---|
+  | absent | icône, titre et progression | icône, « Lave-linge · 60 % » |
+  | `auto` | seulement la valeur : temps restant, sinon progression, sinon icône seule | icône, « 42 min » / « 1:05 h » / « 60 % » |
+  | `""` (vide) | icône seule | icône |
+  | tout texte | ce texte | icône, « 180 °C » |
+
+- **Lecture et météo :** si `entity_id` est un lecteur ou une entité météo, `card` (avec `popup`) ou `clickAction`
+  décident de ce qu’ouvre un toucher ; sinon Plus d’infos. *Toucher la lecture* et *Toucher la météo*
+  (*Économiseur* › *Lecture* / *Météo* : carte en pop-up, page ou Plus d’infos) ne valent que dans l’économiseur.
+
+Par écran dans Home Assistant (barre latérale *HA Panel* › écran › **Badges en direct**) :
+
+| Réglage | Options |
 |---|---|
-| `tag` | remplace une notification de même tag ; nécessaire pour `clear_notification` et les mises à jour en direct |
-| `notification_icon`, `color` | icône et couleur de la bannière |
-| `image` | image dans la bannière (chemin HA ou URL) |
-| `actions` | boutons (`action`, `title`, `uri`) ; un appui déclenche `mobile_app_notification_action` comme l’app Companion |
-| `sticky`, `timeout` | reste jusqu’au balayage / disparaît après _n_ secondes |
-| `importance` / `priority` | les notifications `high` sonnent même quand le son est sur *importantes seulement* |
-| `sound` | `true` / `false` par notification |
-| `live_update`, `progress`, `progress_max` | activité en direct avec barre de progression |
-| `chronometer`, `when`, `when_relative` | activité en direct avec compte à rebours |
-| `badge_text` | texte du badge en direct à côté de l’icône : `auto` = seulement la valeur (temps restant du compte à rebours, p. ex. `42 min` / `1:05 h`, sinon progression en %), vide (`""`) = icône seule, tout autre texte tel quel (p. ex. `180 °C`) ; absent = titre et progression (app 3.4.5+) |
-| `end_when` | `{entity_id: sensor.lave_linge, state: [off, idle]}` termine l’activité en direct d’elle-même dès que l’entité atteint l’un de ces états ou n’existe plus – aussi après un redémarrage de Home Assistant, si l’automatisation qui devait envoyer `clear_notification` a été interrompue (intégration 3.1.4+). Sans `timeout` ni `end_when`, une activité en direct se termine 8 heures après sa dernière mise à jour |
-| `tap_action`, `hold_action` | comme dans le tableau de bord : `navigate`, `more-info`, `toggle`, `perform-action`, `url` ; ou `clickAction` / `longClickAction` en texte (chemin, `entityId:<id>`, `#pop-up`) |
-| `entity_id` (ou `clickAction: entityId:<id>`) | le toucher ouvre la vue qui montre l’entité et sa boîte plus d’infos |
-| `card` | une configuration de carte comme dans le tableau de bord, ou une liste de cartes : toucher la notification l’affiche en pop-up |
-| `card_size` | taille de ce pop-up : `normal` (par défaut), `wide`, `fullscreen` |
-| `popup` | `true` ouvre le pop-up de carte dès l’arrivée de la notification – avec `timeout`, il se ferme avec la notification (app 3.3.2b2+) |
+| Afficher l’activité en direct | **en barre** (défaut : grande en haut, un balayage en fait un badge) / **en badge** (tout de suite en badge, disparaît à la fin) |
+| Dans l’économiseur | activé (défaut) / désactivé – les activités en cours apparaissent en badges en haut de l’économiseur |
+| Toucher dans l’économiseur | **l’économiseur reste** (détails par-dessus) / **fermer l’économiseur** (puis détails sur le tableau de bord) |
+| Une seule ligne (économiseur) | désactivé (défaut) / activé – tous les badges sur une ligne ; s’ils ne tiennent pas avec le texte, icônes seules (app 3.4.5+) |
+| Icône du mode | icône du mode actif (p. ex. Ne pas déranger) à gauche dans la rangée de badges de l’économiseur |
+| Rangée de badges | vues, rangée sur les vues sans badges, position (gauche / centre / droite) |
+| Toucher un badge | **activité** (défaut : toucher déplie, maintenir ouvre carte/entité) / **entité** (inversé) |
 
-Messages spéciaux : `clear_notification` (avec `data.tag`), `command_screen_on`, `command_screen_off`.
-Balayer une notification déclenche `mobile_app_notification_cleared`.
+Dans *Économiseur › Lecture › Vue « Lecture en cours »*, choisissez où se placent les badges pendant la musique :
+**bord supérieur** (défaut), **bord inférieur** ou **sous l’horloge et la météo** ; horloge, météo et pochette s’écartent (app 3.4.5+).
+Avec la [présence](Presence.md), un écran peut masquer activités et badges tant que personne n’est là.
 
-Quand un panneau est hors ligne, les notifications restent dans HA et sont livrées à la reconnexion.
+<a id="cards"></a>
+## Cartes dans les notifications
 
-</details>
-
-<details>
-<summary>Exemples d’activité en direct</summary>
+`card` accepte une carte comme dans le tableau de bord, une liste de cartes (en pile) ou – app 3.4.5+ – **seulement le
+type de carte**. Une carte sans `entity` reçoit l’`entity_id` de la notification ; l’entité s’ouvre ainsi en carte
+thermostat au lieu de Plus d’infos :
 
 ```yaml
-action: notify.hapanel_kitchen
 data:
-  title: Washing machine
-  message: 40 min left
-  data:
-    tag: washer
-    live_update: true
-    progress: 60
-    progress_max: 100
-    notification_icon: mdi:washing-machine
+  tag: heating
+  entity_id: climate.living_room
+  card: thermostat          # ou custom:mushroom-climate-card, tile, …
 ```
 
-Renvoyer avec le même `tag` la met à jour ; `message: clear_notification` la termine.
-
-Ajoutez `entity_id` (p. ex. `switch.washing_machine`) pour que toucher le badge en direct ouvre cette entité.
-
-Activité en direct qui apparaît **tout de suite en badge** (sans barre), quel que soit le réglage du panneau :
-
-```yaml
-action: notify.hapanel_kitchen
-data:
-  title: Washing machine
-  message: 40 min left
-  data:
-    tag: washer
-    live_update: true
-    badge: true          # true = badge right away, false = always as bar; omit = display setting
-    progress: 60
-    progress_max: 100
-    notification_icon: mdi:washing-machine
-    entity_id: switch.washing_machine
-```
-
-Pour tous les panneaux : `hapanel.notify` avec tous les panneaux ou pièces ; chaque panneau décide lui-même comment
-l’afficher (mode badge, écran de veille, [présence](Presence.md)).
-
-</details>
-
-<details>
-<summary>Exemple de pop-up de carte</summary>
+Carte complète avec caméra qui s’ouvre tout de suite :
 
 ```yaml
 action: notify.hapanel_living_room_wall_display_xl
 data:
-  title: Front door
-  message: Someone is at the door
+  title: Porte d’entrée
+  message: Quelqu’un est à la porte
   data:
     tag: door
     importance: high
-    popup: true
+    popup: true             # s’ouvre à l’arrivée ; avec timeout il se ferme avec la notification
+    card_size: wide         # normal (défaut), wide, fullscreen
     card:
       type: picture-entity
       entity: camera.front_door
 ```
 
-</details>
-
+<a id="all-fields"></a>
 <details>
-<summary>Action <code>hapanel.notify</code> et blueprint</summary>
+<summary>Tous les champs <code>data</code></summary>
 
-`hapanel.notify` prend des panneaux (`device_id`) ou des pièces (`area_id`) comme cible et les mêmes `message`, `title`
-et `data` que `notify.hapanel_*` : pratique pour plusieurs panneaux à la fois.
+| Champ | Effet |
+|---|---|
+| `tag` | remplace une notification de même tag ; nécessaire pour `clear_notification` et les mises à jour |
+| `notification_icon`, `color` | icône et couleur de la bannière |
+| `image` | image dans la bannière (chemin HA ou URL) |
+| `actions` | boutons (`action`, `title`, `uri`) ; appuyer déclenche `mobile_app_notification_action` comme la Companion App |
+| `sticky`, `timeout` | reste jusqu’au balayage / disparaît après _n_ secondes |
+| `importance` / `priority` | `high` sonne aussi quand le son est réglé sur *importantes seulement* |
+| `sound` | `true` / `false` par notification |
+| `live_update`, `progress`, `progress_max` | activité en direct avec barre de progression |
+| `chronometer`, `when`, `when_relative` | activité en direct avec compte à rebours |
+| `badge` | `true` = tout de suite en badge, `false` = toujours en barre ; absent = réglage de l’écran |
+| `badge_text` | texte du badge : `auto` = valeur seule (temps restant, sinon %), `""` = icône seule, sinon ce texte ; absent = titre et progression (app 3.4.5+) |
+| `end_when` | `{entity_id: sensor.lave_linge, state: [off, idle]}` termine l’activité à l’un de ces états ou si l’entité disparaît, aussi après un redémarrage (intégration 3.1.4+) |
+| `tap_action`, `hold_action` | comme dans le tableau de bord : `navigate`, `more-info`, `toggle`, `perform-action`, `url` ; ou `clickAction` / `longClickAction` en texte (chemin, `entityId:<id>`, `#pop-up`) |
+| `entity_id` (ou `clickAction: entityId:<id>`) | entité pour toucher/maintenir : Plus d’infos, ou insérée dans la `card` |
+| `card` | carte, liste de cartes ou seulement le type de carte (app 3.4.5+) ; voir [Cartes](#cards) |
+| `card_size` | taille du pop-up : `normal` (défaut), `wide`, `fullscreen` |
+| `popup` | `true` ouvre le pop-up de carte dès l’arrivée – avec `timeout` il se ferme avec la notification (app 3.3.2b2+) |
 
-L’intégration place aussi le blueprint de script **HA Panel – Mitteilung, Live-Aktivität oder Karte** sous
-*Paramètres › Automatisations et scènes › Blueprints*. Créez un script à partir de celui-ci, choisissez les panneaux et
-remplissez titre, texte, icône, couleur, activité en direct (progression depuis un capteur en %, compte à rebours vers un
-capteur d’horodatage), entité et carte. Relancer le script met la notification à jour ; avec le champ *Beenden* elle est
-supprimée. Les champs texte acceptent les modèles.
+Messages spéciaux : `clear_notification` (avec `data.tag`), `command_screen_on`, `command_screen_off`.
+Balayer une notification déclenche `mobile_app_notification_cleared`.
+Tant qu’un écran est hors ligne, HA garde les notifications et les livre à la reconnexion.
+
+`hapanel.notify` accepte des écrans (`device_id`) ou des pièces (`area_id`) et les mêmes `message`, `title` et `data`
+que `notify.hapanel_*`.
 
 </details>
 
-<details>
-<summary>Badges en direct</summary>
-
-Une activité en direct balayée ne disparaît pas : elle continue comme **badge en direct** dans la rangée de badges en
-haut de la vue, à côté de vos badges normaux :
-
-- **Balayez vers le haut, la droite ou complètement à gauche** pour en faire un badge. (Un demi-balayage à gauche montre
-  toujours *muet* et *supprimer*.)
-- Le badge montre icône, titre et progression en % ; sa bordure pulse doucement dans la `color` de la notification. Avec `data.badge_text`, il ne montre que la valeur (`auto`), que l’icône (`""`) ou votre propre texte. Si la notification contient `data.card`, un appui long sur le badge (ou un toucher avec *toucher = entité*) ouvre cette carte au lieu de Plus d’infos.
-- Si la vue n’a pas de badges, la rangée n’est affichée que pour les badges en direct et masquée à la fin.
-- **Toucher :** réaffiche l’activité. **Maintenir**, ou toucher l’activité elle-même, ouvre la boîte plus d’infos de
-  `data.entity_id` en pop-up. Dans HA (*Badges en direct* › *Toucher un badge*), vous pouvez inverser : toucher = entité,
-  maintenir = activité.
-- **Lecture et météo** (app 3.3.6 / intégration 3.1.5) : si `data.entity_id` est un lecteur ou une entité météo, `data.card` (avec `popup`) ou `clickAction` dans la notification décident de ce qu’ouvre un appui ; sans eux, Plus d’infos s’ouvre. *Toucher la lecture* et *Appui sur la météo* (*Écran de veille* › *Lecture* / *Météo* : carte en pop-up, page ou Plus d’infos) ne valent que dans l’écran de veille.
-- Les mises à jour avec le même `tag` actualisent le badge ; `clear_notification` le retire.
-
-Sur le panneau (page de réglages › *Notifications*) :
-
-| Réglage | Options |
-|---|---|
-| Badges en direct | activé (par défaut) / désactivé – désactivé : la barre lumineuse montre les activités masquées comme avant |
-| Afficher sur | toutes les vues (par défaut) / vue d’accueil seulement |
-| Position | centre (par défaut) / à gauche du premier badge / à droite du dernier |
-
-Par panneau dans Home Assistant (barre latérale *HA Panel* › panneau › **Badges en direct**) :
-
-| Réglage | Options |
-|---|---|
-| Afficher l'activité en direct | **En barre** (par défaut : grande en haut, un balayage en fait un badge) / **En badge** (tout de suite en badge, disparaît à la fin ; toucher l’ouvre en grand) |
-| Sur l’écran de veille | désactivé (par défaut) / activé – les activités en cours apparaissent en badges en haut de la veille |
-| Toucher dans l'économiseur | **Économiseur reste** (détails par-dessus la veille) / **Le quitter** (comme tout toucher, puis détails sur le tableau de bord) |
-
-`data.badge` dans une notification remplace *Afficher l'activité en direct* pour cette activité. Avec la
-[présence](Presence.md), un panneau peut aussi masquer activités et badges tant que personne n’est là.
-
-</details>
-
+<a id="on-the-display"></a>
 <details>
 <summary>Sur le panneau : pile, balayage, muet</summary>
 
@@ -225,6 +236,7 @@ Par panneau dans Home Assistant (barre latérale *HA Panel* › panneau › **Ba
 
 </details>
 
+<a id="settings"></a>
 <details>
 <summary>Réglages</summary>
 
