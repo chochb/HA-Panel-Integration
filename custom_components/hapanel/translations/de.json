@@ -410,6 +410,9 @@
       },
       "voice_sound": {
         "name": "Ton beim Aktivwort"
+      },
+      "voice_pause": {
+        "name": "Sprache pausiert"
       }
     },
     "light": {

@@ -138,7 +138,7 @@ const MODE_KEYS = { brightness: "Helligkeit", auto_brightness: "Automatische Hel
   wake_on_touch: "Berührung", proximity_action: "Annäherung", home_on_wake: "Startseite", saver_enabled: "Bildschirmschoner", saver_content: "Schoner-Inhalt",
   saver_after: "Schoner nach", saver_dim: "Schoner-Helligkeit", saver_photo_interval: "Bildwechsel", saver_weather_fx: "Wetter-Effekte",
   notification_action: "Mitteilung", notify_mute: "Mitteilungen stumm", live_badges: "Live-Badges", live_saver: "Live-Badges im Schoner",
-  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort",
+  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_pause: "Sprache pausiert", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort",
   theme_mode: "Hell/Dunkel", theme: "Theme", header: "Titelleiste", dashboard: "Dashboard", presence_absent: "Bei Abwesenheit", presence_present: "Bei Anwesenheit" };
 const MODE_OPT = { clock: "Uhr", photos: "Fotos", dashboard: "Dashboard", off: "Aus", none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const MODE_COLORS = ["#7e57c2", "#5e35b1", "#1e88e5", "#00897b", "#43a047", "#fb8c00", "#e53935", "#757575"];
@@ -2784,7 +2784,7 @@ class HaPanelPanel extends HTMLElement {
     const opts = [["standard", md.standard], ...md.modes.map((m) => [m.id, m.name])];
     const src = { manual: this._t("manuell"), schedule: this._t("Zeitplan"), automation: this._t("Automation"), display: this._t("am Display"), timer: this._t("Zeit abgelaufen") }[st.source];
     const until = st.until ? new Date(st.until).toLocaleTimeString(this._hass.locale?.language, { hour: "2-digit", minute: "2-digit" }) : null;
-    const rows = [this._row(this._t("Modus"), { help: this._t("Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“."),
+    const rows = [this._row(this._t("Modus"), { help: this._t("Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“."),
       status: [src, until ? this._t("bis {0}", until) : null].filter(Boolean).join(" · ") || null },
       this._select(st.id, opts, (v) => ws({ type: "hapanel/modes/activate", mode_id: v })))];
     if (st.id !== "standard") {
@@ -4962,6 +4962,9 @@ class HaPanelPanel extends HTMLElement {
       this._el("button", { class: "t", onclick: openEsp }, this._t("ESPHome-Gerät öffnen"))));
     if (d.ha_device) c.append(this._row(this._t("In Home Assistant einrichten"), { help: this._t("Assistent von Home Assistant für Sprach-Satelliten: Aktivwort testen, Assistent und Stimme wählen.") },
       this._el("button", { class: "t", onclick: () => this._voiceSetup(d) }, this._t("Einrichten …"))));
+    // ab 3.2.4b6: pausieren statt ausschalten – Satellit, Assistenten und ESPHome-Gerät bleiben (App ab 3.4.4b6)
+    c.append(this._eyed(this._row(this._t("Pausiert"), { help: this._t("Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.") },
+      this._toggle(!!v.paused, (on) => save({ paused: on }))), d, "voice_pause"));
     if (!esp) c.append(this._eyed(this._row(this._t("Aktivwort"), { help: this._t("Den Assistenten wählt die Entität „Assistent“ des Displays") }, this._pick(v.wake_word, Object.entries(d.wake_words || {}), (w) => save({ wake_word: w }))), d, "voice_wake_word"));
     // ab 3.0.2b5 (HA-Panel#48): zweites Aktivwort mit eigenem Assistenten (wie Voice PE)
     const ww2 = esp ? "esp" : (v.wake_word_2 || "off");

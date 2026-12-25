@@ -325,6 +325,9 @@
       },
       "voice_sound": {
         "name": "Suono di attivazione"
+      },
+      "voice_pause": {
+        "name": "Voce in pausa"
       }
     },
     "light": {

@@ -1,6 +1,6 @@
 # Modi
 
-Ein Modus ist ein **Satz von Einstellungen**, den du mit einem Tipp umschaltest, ähnlich wie Fokus auf dem iPhone: *Nicht stören* schaltet Mitteilungen und Tippton stumm, *Schlafen* macht das Display dunkel und leise. Ein Modus speichert nur, was **von Standard abweicht**; zurück zu Standard stellt alles wieder her.
+Ein Modus ist ein **Satz von Einstellungen**, den du mit einem Tipp umschaltest, ähnlich wie Fokus auf dem iPhone: *Nicht stören* schaltet Mitteilungen und Tippton stumm und pausiert die Sprache, *Schlafen* macht das Display dunkel und leise. Ein Modus speichert nur, was **von Standard abweicht**; zurück zu Standard stellt alles wieder her.
 
 Vorgaben: **Nicht stören**, **Fokus** und **Schlafen**. Du kannst sie ändern, löschen und eigene anlegen. Name, Symbol, Farbe und Zeitplan gelten für alle Displays; **was ein Modus umstellt und das Umschalten gelten je Display**.
 
@@ -37,9 +37,12 @@ Moduseinstellungen ohne eigene Zeile in diesem Bereich (z. B. *Mitteilungen stum
 | Bildschirm | Helligkeit, automatische Helligkeit, automatisch aus und Zeit, Wecken per Berührung/Annäherung, Startseite |
 | Bildschirmschoner | an/aus, Inhalt, Zeit, Helligkeit, Bildwechsel, Wetter-Effekte |
 | Mitteilungen | Aktion, stumm, Live-Badges, Live-Badges im Schoner |
-| Ton und Sprache | Tippton, Sprachassistent, Aktivwort, Ton beim Aktivwort |
+| Ton und Sprache | Tippton, Sprachassistent, Aktivwort, Ton beim Aktivwort, Sprache pausiert |
 | Aussehen | Hell/Dunkel, Theme, Titelleiste, Dashboard |
 | Anwesenheit | was der Bildschirm tut, wenn jemand kommt oder geht |
+
+> [!NOTE]
+> **Sprache pausiert** statt *Sprachassistent aus*: Das Display hört nicht auf das Aktivwort, spielt keinen Ton und zeigt keinen Leuchtrand. Satellit, Assistenten und ESPHome-Gerät bleiben bestehen, beim Fortsetzen startet keine Einrichtung. Ansagen und Timer laufen weiter. *Nicht stören* und *Schlafen* nutzen das ab Integration 3.2.4 (App 3.4.4) von selbst.
 
 Tasten und Gesten sind in jedem Modus gleich.
 

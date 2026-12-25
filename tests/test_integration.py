@@ -2555,6 +2555,37 @@ async def test_modes_per_display(hass: HomeAssistant) -> None:
     assert m.overrides("sleep", "a") == {"brightness": 5, "touch_sound": False}
 
 
+async def test_modes_voice_pause_migration(hass: HomeAssistant) -> None:
+    """ab 3.2.4b6: Nicht stören/Schlafen pausieren die Sprache statt sie auszuschalten; eigene Modi bleiben."""
+    from custom_components.hapanel.modes import ModeManager, defaults
+
+    class Hub:
+        def __init__(self) -> None:
+            self.devices = {"a": {}}
+            self.online: dict = {}
+            self.modes = [
+                {"id": "dnd", "name": "DND", "overrides": {"voice_sound": False}, "per_display": {"a": {"voice_sound": False}}, "pd": 2},
+                {"id": "sleep", "name": "Sleep", "overrides": {"voice_assistant": False},
+                 "per_display": {"a": {"voice_assistant": False, "brightness": 5}}, "pd": 2},
+                {"id": "m1", "name": "Own", "overrides": {"voice_assistant": False}, "per_display": {"a": {"voice_assistant": False}}, "pd": 2},
+            ]
+            self.saved = 0
+
+        def _save(self) -> None:
+            self.saved += 1
+
+    hub = Hub()
+    m = ModeManager(hass, hub)
+    assert m.overrides("dnd", "a") == {"voice_sound": False, "voice_pause": True}
+    assert m.overrides("sleep", "a") == {"brightness": 5, "voice_pause": True}
+    assert m.overrides("m1", "a") == {"voice_assistant": False}
+    assert hub.saved == 1
+    m.overrides("dnd", "a")
+    assert hub.saved == 1  # nur einmal
+    assert all(p["vp"] == 1 for p in defaults("de"))
+    assert next(p for p in defaults("de") if p["id"] == "dnd")["overrides"]["voice_pause"] is True
+
+
 async def test_theme_mode_entity_renamed(hass: HomeAssistant, hass_ws_client) -> None:
     """Alte Auswahl Hell/Dunkel …_modus wird zu …_hell_dunkel, damit die neue Auswahl Modus …_modus heißen kann."""
     from homeassistant.helpers import entity_registry as er

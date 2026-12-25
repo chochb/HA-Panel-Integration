@@ -898,7 +898,7 @@ class DeviceHub:
             raise DeviceError("device_unknown", "Unknown display")
         cfg = assist_satellite.config(dev)
         old_enabled = cfg["enabled"]
-        for key in ("enabled", "sound"):
+        for key in ("enabled", "sound", "paused"):
             if key in changes:
                 cfg[key] = bool(changes[key])
         # ab 3.1.8b1 (Int#59): eigenes Aktivwort per Manifest-URL (leer = aus); erst die URL, dann die Wahl

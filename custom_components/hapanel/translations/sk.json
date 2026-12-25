@@ -410,6 +410,9 @@
       },
       "voice_sound": {
         "name": "Zvuk aktivačného slova"
+      },
+      "voice_pause": {
+        "name": "Hlas pozastavený"
       }
     },
     "light": {

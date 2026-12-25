@@ -41,6 +41,8 @@ Empfindlichkeit: höher erkennt leiser und weiter weg, löst aber öfter versehe
 
 **Optischer Hinweis** (optional, Standard aus): **Leuchtrand**, **Blase** oder **Beides**, in wählbarer Farbe. Zeigt Zuhören, Denken, Antwort und Fehler, auch über dem Bildschirmschoner.
 
+**Pausiert**: hört nicht auf das Aktivwort, kein Ton, kein Leuchtrand – ohne den Sprachassistenten auszuschalten. Satellit, Assistenten und ESPHome-Gerät bleiben, beim Fortsetzen startet keine Einrichtung; Ansagen und Timer laufen weiter. Gedacht für Modi wie *Nicht stören* (siehe [Modi](Modes.de.md)). Als Entität: Schalter *Sprache pausiert* (Augen-Symbol).
+
 Zweites Aktivwort: unter **Zweites Aktivwort** ein weiteres Wort wählen. Es hat eigene Empfindlichkeit, eigenen Ton, eigene Lautstärke und Farbe; die Entität **Assistent 2** legt seinen Assistenten fest (wie bei Voice PE). Beide Wörter sind gleichzeitig aktiv; Rückfragen bleiben beim Wort, mit dem das Gespräch begann.
 
 Schnelle Antworten: Streamt der Assistent seine Antwort (LLM-Gesprächsagent mit einer TTS-Engine, die Streaming kann, z. B. Home Assistant Cloud oder Piper), spricht das Display schon nach dem ersten Satz, statt auf die ganze Antwort zu warten. Andere Assistenten funktionieren wie bisher.

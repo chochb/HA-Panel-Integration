@@ -25,6 +25,10 @@ Wort 1 und 2 wählbar; lädt das Modell nicht, hört das Display auf das eingeba
 Ab 3.2.1b1 (Int#64) Mikrofon wie bei ESPHome: auto_gain (0–31 dBFS), noise_suppression (NOISE, 0–4) und mic_volume
 (100–1000 %, Faktor auf die PCM-Werte) gehen als AudioSettings an die Pipeline; HA verarbeitet sie selbst (speex,
 volume_multiplier). Vorgabe aus (0 / off / 100 %) = Verhalten wie bisher. Gilt für beide Aktivwörter.
+
+Ab 3.2.4b6 paused („Sprache pausiert“, z. B. im Modus „Nicht stören“): Das Display hört nicht auf das Aktivwort, kein Ton,
+kein Leuchtrand. Anders als enabled=False bleiben Satellit, Assistenten und ESPHome-Gerät bestehen – beim Fortsetzen
+startet keine Einrichtung. Ansagen und Timer laufen weiter. Ältere Apps ignorieren den Wert.
 """
 
 from __future__ import annotations
@@ -57,7 +61,7 @@ COLORS = {"blue": "#4fa3ff", "violet": "#a46bff", "green": "#43c463", "orange": 
           "cyan": "#22c7d6", "pink": "#ff5fa2", "white": "#f2f2f2"}
 DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensitivity": 50, "sound": True,
                             "tone": "blip", "tone_volume": 100, "visual": "off", "color": "blue",
-                            "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet",
+                            "paused": False, "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet",
                             "custom_url": "", "auto_gain": 0, "noise_suppression": "off", "mic_volume": 100}
 ANNOUNCE_TIMEOUT = 120.0
 # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (AudioSettings), Stufe = Index
@@ -133,6 +137,7 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     if cfg["wake_word"] not in words:
         cfg["wake_word"] = DEFAULTS["wake_word"]
     cfg["sensitivity"] = max(0, min(100, int(cfg.get("sensitivity") or 0)))
+    cfg["paused"] = bool(cfg.get("paused"))
     if cfg["tone"] not in TONES:
         cfg["tone"] = DEFAULTS["tone"]
     cfg["tone_volume"] = max(0, min(100, int(cfg.get("tone_volume") or 0)))

@@ -965,7 +965,6 @@
   "Modus-Symbol": "Mode icon",
   "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "If a mode other than Standard is active (e.g. Do not disturb), its icon appears on the left of the screensaver's badge bar",
   "Zeit abgelaufen": "time ran out",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "A mode switches several settings at once, e.g. Do not disturb: notifications muted, no touch sound. Back to Standard restores everything. Edit modes: System › Modes. As an entity: select “Mode”.",
   "Danach zurück zu Standard (oder zum Modus eines laufenden Zeitplans)": "Afterwards back to Standard (or to the mode of a running schedule)",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht; alles andere bleibt, wie es unter Bildschirm, Mitteilungen usw. eingestellt ist. Umschalten: Übersicht › Jetzt, am Display (Einstellungen › Bildschirm), per Auswahl „Modus“ oder Aktion hapanel.set_mode in Automationen.": "A mode is a set of settings, e.g. Sleep: dark, quiet, no voice assistant. It only stores what differs from Standard; everything else stays as set under Screen, Notifications etc. Switch it: Overview › Now, on the display (Settings › Screen), with the select “Mode” or the action hapanel.set_mode in automations.",
   "Modi gelten für alle Displays; umgeschaltet wird je Display. Antippen öffnet einen Modus: oben Name, Symbol, Farbe und Zeitplan, darunter alle Einstellungen. Mit ＋ legst du fest, dass der Modus eine Einstellung anders setzt, mit ↺ gilt wieder der Wert von Standard.": "Modes apply to all displays; each display switches on its own. Tap a mode to open it: name, icon, colour and schedule at the top, all settings below. ＋ makes the mode set a setting differently, ↺ returns to the Standard value.",
@@ -1000,7 +999,6 @@
   "Türkis": "Cyan",
   "Pink": "Pink",
   "Weiß": "White",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "A mode changes several settings at once, e.g. Do not disturb: notifications muted, no touch sound. Back to Standard restores everything. Edit modes: the “Settings for” pill at the top. As an entity: select “Mode”.",
   "＋ Neuer Modus": "＋ New mode",
   "Einstellungen für": "Settings for",
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Pick a mode to see and change its settings. This does not switch the mode on; to switch: Overview › Now or on the display.",
@@ -1390,5 +1388,10 @@
   "Alle anstehenden": "All upcoming",
   "Je Kalender / Liste": "Per calendar / list",
   "Eigene Werte": "Own values",
-  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Each calendar and to-do list uses the values from “Display time”. Change them per source here, e.g. “All upcoming” for a routines list."
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Each calendar and to-do list uses the values from “Display time”. Change them per source here, e.g. “All upcoming” for a routines list.",
+  "Pausiert": "Paused",
+  "Sprache pausiert": "Voice paused",
+  "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "Does not listen for the wake word, no sound and no glow. Unlike turning it off, the setup stays in place. Announcements and timers keep working. Good for the “Do not disturb” mode.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "A mode switches several settings at once, e.g. Do not disturb: notifications muted, no touch sound, voice paused. Back to Standard restores everything. Edit modes: System › Modes. As an entity: select “Mode”.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "A mode changes several settings at once, e.g. Do not disturb: notifications muted, no touch sound, voice paused. Back to Standard restores everything. Edit modes: the “Settings for” pill at the top. As an entity: select “Mode”."
 }

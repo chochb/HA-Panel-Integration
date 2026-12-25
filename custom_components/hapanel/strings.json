@@ -407,6 +407,9 @@
       },
       "voice_sound": {
         "name": "Wake word sound"
+      },
+      "voice_pause": {
+        "name": "Voice paused"
       }
     },
     "light": {

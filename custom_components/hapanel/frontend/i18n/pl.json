@@ -965,7 +965,6 @@
   "Modus-Symbol": "Ikona trybu",
   "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "Gdy aktywny jest tryb inny niż Standardowy (np. Nie przeszkadzać), jego ikona pojawia się po lewej na pasku plakietek wygaszacza",
   "Zeit abgelaufen": "czas minął",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Tryb zmienia kilka ustawień naraz, np. Nie przeszkadzać: powiadomienia wyciszone, bez dźwięku dotyku. Powrót do Standardowego przywraca wszystko. Edycja: System › Tryby. Jako encja: wybór „Tryb”.",
   "Danach zurück zu Standard (oder zum Modus eines laufenden Zeitplans)": "Potem powrót do Standardowego (lub do trybu aktywnego harmonogramu)",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht; alles andere bleibt, wie es unter Bildschirm, Mitteilungen usw. eingestellt ist. Umschalten: Übersicht › Jetzt, am Display (Einstellungen › Bildschirm), per Auswahl „Modus“ oder Aktion hapanel.set_mode in Automationen.": "Tryb to zestaw ustawień, np. Sen: ciemno, cicho, bez asystenta głosowego. Zapisuje tylko to, co różni się od Standardowego; reszta zostaje jak w Ekran, Powiadomienia itd. Przełączanie: Przegląd › Teraz, na wyświetlaczu (Ustawienia › Ekran), wyborem „Tryb” lub akcją hapanel.set_mode w automatyzacjach.",
   "Modi gelten für alle Displays; umgeschaltet wird je Display. Antippen öffnet einen Modus: oben Name, Symbol, Farbe und Zeitplan, darunter alle Einstellungen. Mit ＋ legst du fest, dass der Modus eine Einstellung anders setzt, mit ↺ gilt wieder der Wert von Standard.": "Tryby obowiązują na wszystkich wyświetlaczach; każdy przełącza się osobno. Dotknij trybu, aby go otworzyć: nazwa, ikona, kolor i harmonogram u góry, wszystkie ustawienia poniżej. ＋ sprawia, że tryb ustawia inną wartość, ↺ przywraca wartość Standardowego.",
@@ -1000,7 +999,6 @@
   "Türkis": "Turkusowy",
   "Pink": "Różowy",
   "Weiß": "Biały",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Tryb zmienia kilka ustawień naraz, np. Nie przeszkadzać: powiadomienia wyciszone, bez dźwięku dotyku. Powrót do Standard przywraca wszystko. Edycja trybów: pigułka „Ustawienia dla” u góry. Jako encja: wybór „Tryb”.",
   "＋ Neuer Modus": "＋ Nowy tryb",
   "Einstellungen für": "Ustawienia dla",
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Wybierz tryb, aby zobaczyć i zmienić jego ustawienia. Nie włącza to trybu; przełączanie: Przegląd › Teraz lub na wyświetlaczu.",
@@ -1390,5 +1388,10 @@
   "Alle anstehenden": "Wszystkie nadchodzące",
   "Je Kalender / Liste": "Dla kalendarza / listy",
   "Eigene Werte": "Własne wartości",
-  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Każdy kalendarz i lista zadań przejmuje wartości z „Czas wyświetlania”. Tutaj zmienisz je dla każdego źródła, np. „Wszystkie nadchodzące” dla listy rutyn."
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Każdy kalendarz i lista zadań przejmuje wartości z „Czas wyświetlania”. Tutaj zmienisz je dla każdego źródła, np. „Wszystkie nadchodzące” dla listy rutyn.",
+  "Pausiert": "Wstrzymany",
+  "Sprache pausiert": "Głos wstrzymany",
+  "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "Nie nasłuchuje słowa aktywującego, bez dźwięku i poświaty. W przeciwieństwie do wyłączenia konfiguracja zostaje. Komunikaty i minutniki działają dalej. Dobre dla trybu „Nie przeszkadzać”.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Tryb zmienia kilka ustawień naraz, np. Nie przeszkadzać: powiadomienia wyciszone, bez dźwięku dotyku, głos wstrzymany. Powrót do Standardowego przywraca wszystko. Edycja: System › Tryby. Jako encja: wybór „Tryb”.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Tryb zmienia kilka ustawień naraz, np. Nie przeszkadzać: powiadomienia wyciszone, bez dźwięku dotyku, głos wstrzymany. Powrót do Standard przywraca wszystko. Edycja trybów: pigułka „Ustawienia dla” u góry. Jako encja: wybór „Tryb”."
 }

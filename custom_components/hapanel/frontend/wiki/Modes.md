@@ -1,6 +1,6 @@
 # Modes
 
-A mode is a **set of settings** you switch with one tap, like Focus on iOS: *Do not disturb* mutes notifications and the touch sound, *Sleep* makes the display dark and quiet. A mode only stores what **differs from Standard**; switching back to Standard restores everything.
+A mode is a **set of settings** you switch with one tap, like Focus on iOS: *Do not disturb* mutes notifications and the touch sound and pauses voice, *Sleep* makes the display dark and quiet. A mode only stores what **differs from Standard**; switching back to Standard restores everything.
 
 Presets: **Do not disturb**, **Focus** and **Sleep**. You can change them, delete them and add your own. Name, icon, colour and schedule are shared by all displays; **what a mode changes and the switching are per display**.
 
@@ -37,9 +37,12 @@ Mode settings without a row of their own in that area (e.g. *Notifications muted
 | Screen | brightness, auto brightness, auto-off and delay, wake on touch/proximity, start page |
 | Screensaver | on/off, content, delay, dimming, photo interval, weather effects |
 | Notifications | action, mute, live badges, live badges in the screensaver |
-| Sound and voice | touch sound, voice assistant, wake word, wake-word tone |
+| Sound and voice | touch sound, voice assistant, wake word, wake-word tone, voice paused |
 | Appearance | light/dark, theme, title bar, dashboard |
 | Presence | what the screen does when someone comes or goes |
+
+> [!NOTE]
+> **Voice paused** instead of *Voice assistant off*: the display does not listen for the wake word, plays no sound and shows no glow. Satellite, assistants and ESPHome device stay in place, so resuming starts no setup. Announcements and timers keep working. *Do not disturb* and *Sleep* use this automatically from integration 3.2.4 (app 3.4.4).
 
 Buttons and gestures are the same in every mode.
 

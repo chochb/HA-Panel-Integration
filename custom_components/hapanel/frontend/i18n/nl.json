@@ -965,7 +965,6 @@
   "Modus-Symbol": "Modus-pictogram",
   "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "Is een andere modus dan Standaard actief (bijv. Niet storen), dan staat het pictogram links in de badgebalk van de schermbeveiliging",
   "Zeit abgelaufen": "tijd verstreken",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Een modus zet meerdere instellingen tegelijk om, bijv. Niet storen: meldingen stil, geen tiktoon. Terug naar Standaard herstelt alles. Modi bewerken: Systeem › Modi. Als entiteit: keuze ‘Modus’.",
   "Danach zurück zu Standard (oder zum Modus eines laufenden Zeitplans)": "Daarna terug naar Standaard (of naar de modus van een lopend schema)",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht; alles andere bleibt, wie es unter Bildschirm, Mitteilungen usw. eingestellt ist. Umschalten: Übersicht › Jetzt, am Display (Einstellungen › Bildschirm), per Auswahl „Modus“ oder Aktion hapanel.set_mode in Automationen.": "Een modus is een set instellingen, bijv. Slapen: donker, stil, geen spraakassistent. Hij bewaart alleen wat van Standaard afwijkt; de rest blijft zoals ingesteld onder Scherm, Meldingen enz. Omschakelen: Overzicht › Nu, op het display (Instellingen › Scherm), via de keuze ‘Modus’ of de actie hapanel.set_mode in automatiseringen.",
   "Modi gelten für alle Displays; umgeschaltet wird je Display. Antippen öffnet einen Modus: oben Name, Symbol, Farbe und Zeitplan, darunter alle Einstellungen. Mit ＋ legst du fest, dass der Modus eine Einstellung anders setzt, mit ↺ gilt wieder der Wert von Standard.": "Modi gelden voor alle displays; elk display schakelt apart. Tik op een modus om hem te openen: naam, pictogram, kleur en schema bovenaan, alle instellingen eronder. ＋ laat de modus een instelling anders zetten, ↺ zet de waarde van Standaard terug.",
@@ -1000,7 +999,6 @@
   "Türkis": "Turquoise",
   "Pink": "Roze",
   "Weiß": "Wit",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Een modus wijzigt meerdere instellingen tegelijk, bijv. Niet storen: meldingen stil, geen aanraakgeluid. Terug naar Standaard herstelt alles. Modi bewerken: de pil „Instellingen voor” bovenaan. Als entiteit: selectie „Modus”.",
   "＋ Neuer Modus": "＋ Nieuwe modus",
   "Einstellungen für": "Instellingen voor",
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Kies een modus om zijn instellingen te zien en te wijzigen. Dit zet de modus niet aan; omschakelen: Overzicht › Nu of op het display.",
@@ -1390,5 +1388,10 @@
   "Alle anstehenden": "Alle komende",
   "Je Kalender / Liste": "Per agenda / lijst",
   "Eigene Werte": "Eigen waarden",
-  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Elke agenda en takenlijst neemt de waarden van „Weergavetijd” over. Pas ze hier per bron aan, bijv. „Alle komende” voor een routinelijst."
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Elke agenda en takenlijst neemt de waarden van „Weergavetijd” over. Pas ze hier per bron aan, bijv. „Alle komende” voor een routinelijst.",
+  "Pausiert": "Gepauzeerd",
+  "Sprache pausiert": "Spraak gepauzeerd",
+  "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "Luistert niet naar het activeringswoord, geen toon en geen lichtrand. Anders dan uitschakelen blijft de installatie behouden. Aankondigingen en timers werken door. Handig voor de modus “Niet storen”.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Een modus zet meerdere instellingen tegelijk om, bijv. Niet storen: meldingen stil, geen tiktoon, spraak gepauzeerd. Terug naar Standaard herstelt alles. Modi bewerken: Systeem › Modi. Als entiteit: keuze ‘Modus’.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Een modus wijzigt meerdere instellingen tegelijk, bijv. Niet storen: meldingen stil, geen aanraakgeluid, spraak gepauzeerd. Terug naar Standaard herstelt alles. Modi bewerken: de pil „Instellingen voor” bovenaan. Als entiteit: selectie „Modus”."
 }

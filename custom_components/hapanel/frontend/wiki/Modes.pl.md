@@ -1,6 +1,6 @@
 # Tryby
 
-Tryb to **zestaw ustawień** przełączany jednym dotknięciem, jak Skupienie na iPhonie: *Do not disturb* wycisza powiadomienia i dźwięk dotyku, *Sleep* przyciemnia i wycisza wyświetlacz. Tryb zapisuje tylko to, co **różni się od Standard**; powrót do Standard przywraca wszystko.
+Tryb to **zestaw ustawień** przełączany jednym dotknięciem, jak Skupienie na iPhonie: *Do not disturb* wycisza powiadomienia i dźwięk dotyku oraz wstrzymuje głos, *Sleep* przyciemnia i wycisza wyświetlacz. Tryb zapisuje tylko to, co **różni się od Standard**; powrót do Standard przywraca wszystko.
 
 Gotowe tryby: **Do not disturb**, **Focus** i **Sleep** (nazwy do zmiany). Możesz je zmieniać, usuwać i tworzyć własne. Nazwa, ikona, kolor i harmonogram są wspólne dla wszystkich wyświetlaczy; **to, co tryb zmienia, i przełączanie są osobne dla każdego wyświetlacza**.
 
@@ -37,9 +37,12 @@ Ustawienia trybu bez własnego wiersza w tym obszarze (np. *Wyciszone powiadomie
 | Ekran | jasność, jasność automatyczna, automatyczne wyłączanie i czas, budzenie dotykiem/zbliżeniem, strona startowa |
 | Wygaszacz | wł./wył., zawartość, czas, jasność, zmiana zdjęć, efekty pogody |
 | Powiadomienia | akcja, wyciszenie, plakietki na żywo, plakietki w wygaszaczu |
-| Dźwięk i głos | dźwięk dotyku, asystent głosowy, słowo aktywujące, dźwięk słowa |
+| Dźwięk i głos | dźwięk dotyku, asystent głosowy, słowo aktywujące, dźwięk słowa, głos wstrzymany |
 | Wygląd | jasny/ciemny, motyw, pasek tytułu, pulpit |
 | Obecność | co robi ekran, gdy ktoś przychodzi lub wychodzi |
+
+> [!NOTE]
+> **Głos wstrzymany** zamiast *asystent głosowy wyłączony*: wyświetlacz nie nasłuchuje słowa aktywującego, nie odtwarza dźwięku i nie pokazuje poświaty. Satelita, asystenci i urządzenie ESPHome pozostają, wznowienie nie uruchamia konfiguracji. Komunikaty i minutniki działają dalej. *Do not disturb* i *Sleep* używają tego automatycznie od integracji 3.2.4 (aplikacja 3.4.4).
 
 Przyciski i gesty są takie same w każdym trybie.
 

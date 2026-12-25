@@ -72,6 +72,8 @@ SPECS: tuple[Spec, ...] = (
          options=("okay_nabu", "hey_jarvis", "alexa", "hey_mycroft", "custom")),
     Spec("voice_sensitivity", "number", "voice", "sensitivity", "mdi:tune-vertical", min=0, max=100, step=5, unit=PERCENTAGE),
     Spec("voice_sound", "switch", "voice", "sound", "mdi:bell-ring-outline"),
+    # ab 3.2.4b6: Sprache pausieren statt ausschalten (Satellit/ESPHome bleiben, App ab 3.4.4b6)
+    Spec("voice_pause", "switch", "voice", "paused", "mdi:microphone-off"),
     # ab 3.0.2b1 (HA-Panel#48): welcher Ton und wie laut
     Spec("voice_tone", "select", "voice", "tone", "mdi:music-note-outline", options=("blip", "chime", "computer", "robot", "click")),
     Spec("voice_tone_volume", "number", "voice", "tone_volume", "mdi:volume-medium", min=0, max=100, step=5, unit=PERCENTAGE),

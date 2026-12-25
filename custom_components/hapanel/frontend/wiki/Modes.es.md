@@ -1,6 +1,6 @@
 # Modos
 
-Un modo es un **conjunto de ajustes** que cambias con un toque, como Concentración en el iPhone: *Do not disturb* silencia notificaciones y sonido táctil, *Sleep* deja la pantalla oscura y en silencio. Un modo solo guarda lo que **difiere de Estándar**; volver a Estándar lo restablece todo.
+Un modo es un **conjunto de ajustes** que cambias con un toque, como Concentración en el iPhone: *Do not disturb* silencia notificaciones y sonido táctil y pausa la voz, *Sleep* deja la pantalla oscura y en silencio. Un modo solo guarda lo que **difiere de Estándar**; volver a Estándar lo restablece todo.
 
 Predefinidos: **Do not disturb**, **Focus** y **Sleep** (nombres editables). Puedes cambiarlos, borrarlos y crear los tuyos. Nombre, icono, color y horario valen para todas las pantallas; **lo que cambia un modo y el cambio de modo son por pantalla**.
 
@@ -37,9 +37,12 @@ Los ajustes de modo sin fila propia en esa área (p. ej. *Notificaciones silenci
 | Pantalla | brillo, brillo automático, apagado automático y tiempo, despertar al tocar/acercarse, página de inicio |
 | Salvapantallas | sí/no, contenido, tiempo, brillo, cambio de foto, efectos del tiempo |
 | Notificaciones | acción, silencio, insignias en vivo, insignias en el salvapantallas |
-| Sonido y voz | sonido táctil, asistente de voz, palabra de activación, tono de la palabra |
+| Sonido y voz | sonido táctil, asistente de voz, palabra de activación, tono de la palabra, voz en pausa |
 | Apariencia | claro/oscuro, tema, barra de título, panel |
 | Presencia | qué hace la pantalla cuando alguien llega o se va |
+
+> [!NOTE]
+> **Voz en pausa** en lugar de *asistente de voz apagado*: la pantalla no escucha la palabra de activación, no suena ni muestra el borde luminoso. Satélite, asistentes y dispositivo ESPHome se mantienen, así que al reanudar no se inicia ninguna configuración. Avisos y temporizadores siguen funcionando. *Do not disturb* y *Sleep* lo usan automáticamente desde la integración 3.2.4 (app 3.4.4).
 
 Botones y gestos son iguales en todos los modos.
 

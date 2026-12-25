@@ -40,7 +40,7 @@ CATALOG: tuple[tuple[str, str], ...] = (
     ("saver", "saver_enabled"), ("saver", "saver_content"), ("saver", "saver_after"), ("saver", "saver_dim"),
     ("saver", "saver_photo_interval"), ("saver", "saver_weather_fx"),
     ("notify", "notification_action"), ("notify", "notify_mute"), ("notify", "live_badges"), ("notify", "live_saver"),
-    ("sound", "touch_sound"), ("sound", "voice_assistant"), ("sound", "voice_wake_word"), ("sound", "voice_sound"),
+    ("sound", "touch_sound"), ("sound", "voice_assistant"), ("sound", "voice_pause"), ("sound", "voice_wake_word"), ("sound", "voice_sound"),
     ("look", "theme_mode"), ("look", "theme"), ("look", "header"),
     ("dashboard", "dashboard"),
     ("presence", "presence_absent"), ("presence", "presence_present"),
@@ -52,13 +52,13 @@ SPECIAL = ("brightness", "notify_mute", "live_badges", "live_saver", "theme", "h
 # Vorgaben (beim ersten Laden angelegt, danach frei änderbar; nur Standard ist fest)
 PRESETS: tuple[dict[str, Any], ...] = (
     {"id": "dnd", "icon": "mdi:minus-circle-outline", "color": "#7e57c2",
-     "overrides": {"notify_mute": True, "notification_action": "none", "touch_sound": False, "voice_sound": False}},
+     "overrides": {"notify_mute": True, "notification_action": "none", "touch_sound": False, "voice_pause": True}},
     {"id": "focus", "icon": "mdi:target", "color": "#1e88e5",
      "overrides": {"notification_action": "none", "live_badges": False, "saver_content": "clock", "proximity_action": "none"}},
     {"id": "sleep", "icon": "mdi:power-sleep", "color": "#5e35b1",
      "overrides": {"theme_mode": "dark", "brightness": 5, "auto_brightness": False, "saver_content": "clock", "saver_dim": 10,
                    "auto_off": True, "screen_saver_delay": 60, "proximity_action": "none", "notification_action": "none",
-                   "notify_mute": True, "touch_sound": False, "voice_assistant": False}},
+                   "notify_mute": True, "touch_sound": False, "voice_pause": True}},
 )
 PRESET_NAMES = {
     "de": {"standard": "Standard", "dnd": "Nicht stören", "focus": "Fokus", "sleep": "Schlafen"},
@@ -73,7 +73,23 @@ def preset_name(lang: str | None, mode_id: str) -> str:
 
 def defaults(lang: str | None) -> list[dict[str, Any]]:
     return [{**p, "name": preset_name(lang, p["id"]), "overrides": dict(p["overrides"]), "per_display": {},
-             "schedule": None, "schedule_displays": [], "pd": 2} for p in PRESETS]
+             "schedule": None, "schedule_displays": [], "pd": 2, "vp": 1} for p in PRESETS]
+
+
+def _migrate_voice_pause(mode: dict[str, Any]) -> None:
+    """ab 3.2.4b6: „Nicht stören“ und „Schlafen“ pausieren die Sprache, statt sie auszuschalten (Ausschalten entfernt
+    Satellit/ESPHome-Gerät, beim Einschalten startet die Einrichtung neu). Nur die Vorgaben; eigene Modi bleiben."""
+    mode["vp"] = 1
+    if mode.get("id") not in ("dnd", "sleep"):
+        return
+    for ov in (mode.get("overrides"), *(mode.get("per_display") or {}).values()):
+        if not isinstance(ov, dict) or "voice_pause" in ov:
+            continue
+        if mode["id"] == "sleep" and ov.get("voice_assistant") is False:
+            ov.pop("voice_assistant")
+            ov["voice_pause"] = True
+        elif mode["id"] == "dnd" and "voice_assistant" not in ov:
+            ov["voice_pause"] = True
 
 
 def normalize_value(key: str, value: Any) -> Any:
@@ -84,7 +100,7 @@ def normalize_value(key: str, value: Any) -> Any:
         return float(value) if not float(value).is_integer() else int(float(value))
     if isinstance(value, str) and key in ("auto_brightness", "auto_off", "wake_on_touch", "home_on_wake", "saver_enabled",
                                           "saver_weather_fx", "notify_mute", "live_badges", "live_saver", "touch_sound",
-                                          "voice_assistant", "voice_sound", "header"):
+                                          "voice_assistant", "voice_pause", "voice_sound", "header"):
         return value.lower() in ("1", "true", "on", "yes")
     if isinstance(value, bool):
         return value
@@ -113,14 +129,16 @@ class ModeManager:
         """Bis 3.1.5b4 galten Abweichungen für alle Displays (overrides) plus eigene je Display. Ab b5 je Display:
         jedes vorhandene Display bekommt die bisher wirksamen Werte als eigene, overrides bleibt Vorlage für neue."""
         todo = [m for m in self.hub.modes if m.get("pd") != 2]
-        if not todo:
-            return
         for m in todo:
             pd = m.setdefault("per_display", {})
             for dev_id in set(self.hub.devices) | set(pd):
                 pd[dev_id] = {**(m.get("overrides") or {}), **(pd.get(dev_id) or {})}
             m["pd"] = 2
-        self.hub._save()
+        vp = [m for m in self.hub.modes if not m.get("vp")]
+        for m in vp:
+            _migrate_voice_pause(m)
+        if todo or vp:
+            self.hub._save()
 
     def get(self, mode_id: str | None) -> dict[str, Any] | None:
         return next((m for m in self.modes if m["id"] == mode_id), None)
@@ -158,7 +176,7 @@ class ModeManager:
             if not name:
                 raise ValueError("name required")
             m = {"id": mode_id if mode_id and mode_id != STANDARD else uuid.uuid4().hex[:8], "name": name, "icon": "mdi:star-outline",
-                 "color": "#00897b", "overrides": {}, "per_display": {}, "schedule": None, "schedule_displays": [], "pd": 2}
+                 "color": "#00897b", "overrides": {}, "per_display": {}, "schedule": None, "schedule_displays": [], "pd": 2, "vp": 1}
             self.modes.append(m)
         for k in ("name", "icon", "color"):
             if data.get(k):

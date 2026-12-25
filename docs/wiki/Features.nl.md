@@ -41,6 +41,8 @@ Hogere gevoeligheid herkent zachtere of verdere spraak, maar kan vaker per ongel
 
 **Visuele aanwijzing** (optioneel, standaard uit): **Lichtrand**, **Bel** of **Beide**, in een kleur naar keuze. Toont luisteren, nadenken, antwoord en fout, ook boven de schermbeveiliging.
 
+**Gepauzeerd**: luistert niet naar het activeringswoord, geen toon, geen lichtrand, zonder de spraakassistent uit te zetten. Satelliet, assistenten en ESPHome-apparaat blijven, bij hervatten start geen installatie; aankondigingen en timers werken door. Bedoeld voor modi zoals *Do not disturb* (zie [Modi](Modes.nl.md)). Als entiteit: schakelaar *Spraak gepauzeerd* (oog-symbool).
+
 Tweede activeringswoord: kies onder **Tweede activeringswoord** een extra woord. Het heeft eigen gevoeligheid, geluid, volume en kleur, en de entiteit **Assistent 2** bepaalt zijn assistent (zoals bij Voice PE). Beide woorden zijn tegelijk actief; vervolgvragen blijven bij het woord waarmee het gesprek begon.
 
 Snelle antwoorden: als de assistent zijn antwoord streamt (LLM-gespreksagent met een TTS-engine die streaming ondersteunt, bijv. Home Assistant Cloud of Piper), begint het display al na de eerste zin te spreken in plaats van op het hele antwoord te wachten. Andere assistenten werken zoals voorheen.

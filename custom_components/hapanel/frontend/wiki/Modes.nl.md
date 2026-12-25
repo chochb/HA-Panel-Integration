@@ -1,6 +1,6 @@
 # Modi
 
-Een modus is een **set instellingen** die je met één tik omschakelt, zoals Focus op de iPhone: *Do not disturb* zet meldingen en het aanraakgeluid stil, *Sleep* maakt het display donker en stil. Een modus bewaart alleen wat **afwijkt van Standaard**; terug naar Standaard herstelt alles.
+Een modus is een **set instellingen** die je met één tik omschakelt, zoals Focus op de iPhone: *Do not disturb* zet meldingen en het aanraakgeluid stil en pauzeert spraak, *Sleep* maakt het display donker en stil. Een modus bewaart alleen wat **afwijkt van Standaard**; terug naar Standaard herstelt alles.
 
 Standaardmodi: **Do not disturb**, **Focus** en **Sleep** (namen aanpasbaar). Je kunt ze wijzigen, verwijderen en eigen modi toevoegen. Naam, pictogram, kleur en schema gelden voor alle displays; **wat een modus wijzigt en het omschakelen gelden per display**.
 
@@ -37,9 +37,12 @@ Modusinstellingen zonder eigen rij in dit gebied (bijv. *Meldingen stil*, of de 
 | Scherm | helderheid, automatische helderheid, automatisch uit en tijd, wekken bij aanraking/nadering, startpagina |
 | Schermbeveiliging | aan/uit, inhoud, tijd, helderheid, fotowissel, weereffecten |
 | Meldingen | actie, stil, live-badges, live-badges in de schermbeveiliging |
-| Geluid en spraak | aanraakgeluid, spraakassistent, activeringswoord, toon bij activeringswoord |
+| Geluid en spraak | aanraakgeluid, spraakassistent, activeringswoord, toon bij activeringswoord, spraak gepauzeerd |
 | Uiterlijk | licht/donker, thema, titelbalk, dashboard |
 | Aanwezigheid | wat het scherm doet als iemand komt of gaat |
+
+> [!NOTE]
+> **Spraak gepauzeerd** in plaats van *spraakassistent uit*: het display luistert niet naar het activeringswoord, speelt geen toon en toont geen gloeirand. Satelliet, assistenten en ESPHome-apparaat blijven bestaan, bij hervatten start geen installatie. Aankondigingen en timers werken door. *Do not disturb* en *Sleep* gebruiken dit automatisch vanaf integratie 3.2.4 (app 3.4.4).
 
 Knoppen en gebaren zijn in elke modus gelijk.
 

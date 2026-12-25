@@ -41,6 +41,8 @@ Une sensibilité élevée détecte une voix plus faible ou plus éloignée, mais
 
 **Indication visuelle** (optionnelle, désactivée par défaut) : **Bord lumineux**, **Bulle** ou **Les deux**, dans la couleur de votre choix. Elle montre l’écoute, la réflexion, la réponse et les erreurs, aussi au-dessus de l’économiseur d’écran.
 
+**En pause** : n’écoute pas le mot d’activation, aucun son, aucun halo, sans désactiver l’assistant vocal. Satellite, assistants et appareil ESPHome restent, la reprise ne relance aucune configuration ; annonces et minuteurs continuent. Prévu pour des modes comme *Do not disturb* (voir [Modes](Modes.fr.md)). Comme entité : interrupteur *Voix en pause* (icône œil).
+
 Deuxième mot d’activation : choisissez un autre mot sous **Deuxième mot d'activation**. Il a sa propre sensibilité, son, volume et couleur, et l’entité **Assistant 2** choisit son assistant (comme Voice PE). Les deux mots sont actifs en même temps ; les questions de suivi restent liées au mot qui a lancé la conversation.
 
 Réponses rapides : si l’assistant diffuse sa réponse en continu (agent de conversation LLM avec un moteur TTS compatible streaming, p. ex. Home Assistant Cloud ou Piper), l’écran commence à parler dès la première phrase au lieu d’attendre la réponse complète. Les autres assistants fonctionnent comme avant.

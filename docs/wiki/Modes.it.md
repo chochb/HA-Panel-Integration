@@ -1,6 +1,6 @@
 # Modalità
 
-Una modalità è un **insieme di impostazioni** che cambi con un tocco, come Full immersion su iPhone: *Do not disturb* silenzia notifiche e suono al tocco, *Sleep* rende il display scuro e silenzioso. Una modalità salva solo ciò che **differisce da Standard**; tornare a Standard ripristina tutto.
+Una modalità è un **insieme di impostazioni** che cambi con un tocco, come Full immersion su iPhone: *Do not disturb* silenzia notifiche e suono al tocco e mette in pausa la voce, *Sleep* rende il display scuro e silenzioso. Una modalità salva solo ciò che **differisce da Standard**; tornare a Standard ripristina tutto.
 
 Predefinite: **Do not disturb**, **Focus** e **Sleep** (nomi modificabili). Puoi cambiarle, eliminarle e crearne di tue. Nome, icona, colore e programma valgono per tutti i display; **ciò che una modalità cambia e il cambio di modalità sono per display**.
 
@@ -37,9 +37,12 @@ Le impostazioni di modalità senza una propria riga in quell’area (ad es. *Not
 | Schermo | luminosità, luminosità automatica, spegnimento automatico e tempo, risveglio al tocco/avvicinamento, pagina iniziale |
 | Screensaver | acceso/spento, contenuto, tempo, luminosità, cambio foto, effetti meteo |
 | Notifiche | azione, silenzioso, badge live, badge nello screensaver |
-| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono della parola |
+| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono della parola, voce in pausa |
 | Aspetto | chiaro/scuro, tema, barra del titolo, dashboard |
 | Presenza | cosa fa lo schermo quando qualcuno arriva o se ne va |
+
+> [!NOTE]
+> **Voce in pausa** invece di *assistente vocale spento*: il display non ascolta la parola di attivazione, non suona e non mostra il bordo luminoso. Satellite, assistenti e dispositivo ESPHome restano, alla ripresa non parte nessuna configurazione. Annunci e timer continuano. *Do not disturb* e *Sleep* lo usano automaticamente dall’integrazione 3.2.4 (app 3.4.4).
 
 Tasti e gesti sono uguali in ogni modalità.
 

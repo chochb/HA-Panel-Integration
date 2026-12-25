@@ -41,6 +41,8 @@ Una sensibilidad mayor detecta voz más baja o más lejana, pero puede activarse
 
 **Indicación visual** (opcional, desactivada por defecto): **Borde luminoso**, **Burbuja** o **Ambos**, en el color que elijas. Muestra escucha, procesamiento, respuesta y error, también sobre el salvapantallas.
 
+**En pausa**: no escucha la palabra de activación, sin sonido ni borde luminoso, sin apagar el asistente de voz. Satélite, asistentes y dispositivo ESPHome se mantienen, al reanudar no se inicia ninguna configuración; avisos y temporizadores siguen. Pensado para modos como *Do not disturb* (ver [Modos](Modes.es.md)). Como entidad: interruptor *Voz en pausa* (icono del ojo).
+
 Segunda palabra de activación: elige otra palabra en **Segunda palabra de activación**. Tiene su propia sensibilidad, sonido, volumen y color, y la entidad **Asistente 2** selecciona su asistente (como Voice PE). Ambas palabras están activas a la vez; las preguntas de seguimiento se quedan con la palabra que inició la conversación.
 
 Respuestas rápidas: si el asistente transmite su respuesta en streaming (agente de conversación LLM con un motor TTS compatible con streaming, p. ej. Home Assistant Cloud o Piper), la pantalla empieza a hablar tras la primera frase en lugar de esperar la respuesta completa. Los demás asistentes funcionan como antes.

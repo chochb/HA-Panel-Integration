@@ -965,7 +965,6 @@
   "Modus-Symbol": "Icona della modalità",
   "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "Se è attiva una modalità diversa da Standard (ad es. Non disturbare), la sua icona compare a sinistra nella barra dei badge del salvaschermo",
   "Zeit abgelaufen": "tempo scaduto",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Una modalità cambia più impostazioni insieme, ad es. Non disturbare: notifiche silenziate, nessun suono al tocco. Tornare a Standard ripristina tutto. Modifica: Sistema › Modalità. Come entità: selettore «Modalità».",
   "Danach zurück zu Standard (oder zum Modus eines laufenden Zeitplans)": "Poi torna a Standard (o alla modalità di una pianificazione in corso)",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht; alles andere bleibt, wie es unter Bildschirm, Mitteilungen usw. eingestellt ist. Umschalten: Übersicht › Jetzt, am Display (Einstellungen › Bildschirm), per Auswahl „Modus“ oder Aktion hapanel.set_mode in Automationen.": "Una modalità è un insieme di impostazioni, ad es. Dormire: scuro, silenzioso, senza assistente vocale. Salva solo ciò che differisce da Standard; il resto resta come impostato in Schermo, Notifiche ecc. Cambiare: Panoramica › Ora, sul display (Impostazioni › Schermo), con il selettore «Modalità» o l’azione hapanel.set_mode nelle automazioni.",
   "Modi gelten für alle Displays; umgeschaltet wird je Display. Antippen öffnet einen Modus: oben Name, Symbol, Farbe und Zeitplan, darunter alle Einstellungen. Mit ＋ legst du fest, dass der Modus eine Einstellung anders setzt, mit ↺ gilt wieder der Wert von Standard.": "Le modalità valgono per tutti i display; ogni display cambia da solo. Tocca una modalità per aprirla: nome, icona, colore e pianificazione in alto, tutte le impostazioni sotto. ＋ fa impostare un valore diverso dalla modalità, ↺ torna al valore Standard.",
@@ -1000,7 +999,6 @@
   "Türkis": "Turchese",
   "Pink": "Rosa",
   "Weiß": "Bianco",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Una modalità cambia più impostazioni insieme, ad es. Non disturbare: notifiche silenziate, nessun suono al tocco. Tornare a Standard ripristina tutto. Modificare le modalità: la pillola «Impostazioni per» in alto. Come entità: selezione «Modalità».",
   "＋ Neuer Modus": "＋ Nuova modalità",
   "Einstellungen für": "Impostazioni per",
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Scegli una modalità per vederne e modificarne le impostazioni. Non attiva la modalità; per cambiare: Panoramica › Ora o sul display.",
@@ -1390,5 +1388,10 @@
   "Alle anstehenden": "Tutti i prossimi",
   "Je Kalender / Liste": "Per calendario / elenco",
   "Eigene Werte": "Valori propri",
-  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Ogni calendario ed elenco di attività usa i valori di «Tempo di visualizzazione». Qui puoi cambiarli per fonte, ad es. «Tutti i prossimi» per un elenco di routine."
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Ogni calendario ed elenco di attività usa i valori di «Tempo di visualizzazione». Qui puoi cambiarli per fonte, ad es. «Tutti i prossimi» per un elenco di routine.",
+  "Pausiert": "In pausa",
+  "Sprache pausiert": "Voce in pausa",
+  "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "Non ascolta la parola di attivazione, niente suono né bordo luminoso. A differenza dello spegnimento, la configurazione resta. Annunci e timer continuano. Utile per la modalità “Non disturbare”.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Una modalità cambia più impostazioni insieme, ad es. Non disturbare: notifiche silenziate, nessun suono al tocco, voce in pausa. Tornare a Standard ripristina tutto. Modifica: Sistema › Modalità. Come entità: selettore «Modalità».",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Una modalità cambia più impostazioni insieme, ad es. Non disturbare: notifiche silenziate, nessun suono al tocco, voce in pausa. Tornare a Standard ripristina tutto. Modificare le modalità: la pillola «Impostazioni per» in alto. Come entità: selezione «Modalità»."
 }

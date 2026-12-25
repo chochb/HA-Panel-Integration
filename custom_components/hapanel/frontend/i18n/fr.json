@@ -965,7 +965,6 @@
   "Modus-Symbol": "Icône du mode",
   "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "Si un mode autre que Standard est actif (p. ex. Ne pas déranger), son icône apparaît à gauche de la barre de badges de l'économiseur",
   "Zeit abgelaufen": "temps écoulé",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Un mode change plusieurs réglages à la fois, p. ex. Ne pas déranger : notifications muettes, pas de son tactile. Revenir à Standard rétablit tout. Modifier les modes : Système › Modes. Comme entité : sélection « Mode ».",
   "Danach zurück zu Standard (oder zum Modus eines laufenden Zeitplans)": "Ensuite retour à Standard (ou au mode d’un planning en cours)",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht; alles andere bleibt, wie es unter Bildschirm, Mitteilungen usw. eingestellt ist. Umschalten: Übersicht › Jetzt, am Display (Einstellungen › Bildschirm), per Auswahl „Modus“ oder Aktion hapanel.set_mode in Automationen.": "Un mode est un ensemble de réglages, p. ex. Dormir : sombre, silencieux, sans assistant vocal. Il n’enregistre que ce qui diffère de Standard ; le reste reste tel que réglé sous Écran, Notifications, etc. Changer : Aperçu › Maintenant, sur l’écran (Réglages › Écran), via la sélection « Mode » ou l’action hapanel.set_mode dans les automatisations.",
   "Modi gelten für alle Displays; umgeschaltet wird je Display. Antippen öffnet einen Modus: oben Name, Symbol, Farbe und Zeitplan, darunter alle Einstellungen. Mit ＋ legst du fest, dass der Modus eine Einstellung anders setzt, mit ↺ gilt wieder der Wert von Standard.": "Les modes valent pour tous les écrans ; chaque écran change séparément. Touchez un mode pour l’ouvrir : nom, icône, couleur et planning en haut, tous les réglages en dessous. ＋ fait régler une valeur différente par le mode, ↺ revient à la valeur Standard.",
@@ -1000,7 +999,6 @@
   "Türkis": "Turquoise",
   "Pink": "Rose",
   "Weiß": "Blanc",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Un mode modifie plusieurs réglages à la fois, p. ex. Ne pas déranger : notifications muettes, pas de son de toucher. Revenir à Standard rétablit tout. Modifier les modes : la pastille « Réglages pour » en haut. Comme entité : sélection « Mode ».",
   "＋ Neuer Modus": "＋ Nouveau mode",
   "Einstellungen für": "Réglages pour",
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Choisissez un mode pour voir et modifier ses réglages. Cela n’active pas le mode ; pour changer : Vue d’ensemble › Maintenant ou sur l’écran.",
@@ -1390,5 +1388,10 @@
   "Alle anstehenden": "Tous à venir",
   "Je Kalender / Liste": "Par calendrier / liste",
   "Eigene Werte": "Valeurs propres",
-  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Chaque calendrier et liste de tâches reprend les valeurs de « Durée d'affichage ». Modifiez-les ici par source, p. ex. « Tous à venir » pour une liste de routines."
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Chaque calendrier et liste de tâches reprend les valeurs de « Durée d'affichage ». Modifiez-les ici par source, p. ex. « Tous à venir » pour une liste de routines.",
+  "Pausiert": "En pause",
+  "Sprache pausiert": "Voix en pause",
+  "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "N’écoute pas le mot d’activation, aucun son ni halo. Contrairement à la désactivation, la configuration est conservée. Annonces et minuteurs continuent. Idéal pour le mode « Ne pas déranger ».",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Un mode change plusieurs réglages à la fois, p. ex. Ne pas déranger : notifications muettes, pas de son tactile, voix en pause. Revenir à Standard rétablit tout. Modifier les modes : Système › Modes. Comme entité : sélection « Mode ».",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Un mode modifie plusieurs réglages à la fois, p. ex. Ne pas déranger : notifications muettes, pas de son de toucher, voix en pause. Revenir à Standard rétablit tout. Modifier les modes : la pastille « Réglages pour » en haut. Comme entité : sélection « Mode »."
 }

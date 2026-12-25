@@ -325,6 +325,9 @@
       },
       "voice_sound": {
         "name": "Geluid bij activeringswoord"
+      },
+      "voice_pause": {
+        "name": "Spraak gepauzeerd"
       }
     },
     "light": {

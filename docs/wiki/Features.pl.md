@@ -41,6 +41,8 @@ Wyższa czułość wykrywa cichszą lub bardziej odległą mowę, ale może czę
 
 **Wskazanie wizualne** (opcjonalne, domyślnie wyłączone): **Świecąca krawędź**, **Bąbel** lub **Oba**, w wybranym kolorze. Pokazuje słuchanie, myślenie, odpowiedź i błąd, także nad wygaszaczem ekranu.
 
+**Wstrzymany**: nie nasłuchuje słowa aktywującego, bez dźwięku i poświaty, bez wyłączania asystenta głosowego. Satelita, asystenci i urządzenie ESPHome pozostają, wznowienie nie uruchamia konfiguracji; komunikaty i minutniki działają dalej. Do trybów takich jak *Do not disturb* (zob. [Tryby](Modes.pl.md)). Jako encja: przełącznik *Głos wstrzymany* (ikona oka).
+
 Drugie słowo aktywujące: wybierz kolejne słowo w **Drugie słowo aktywujące**. Ma własną czułość, dźwięk, głośność i kolor, a encja **Asystent 2** określa jego asystenta (jak w Voice PE). Oba słowa działają jednocześnie; pytania uzupełniające zostają przy słowie, które rozpoczęło rozmowę.
 
 Szybkie odpowiedzi: jeśli asystent przesyła odpowiedź strumieniowo (agent konwersacji LLM z silnikiem TTS obsługującym streaming, np. Home Assistant Cloud lub Piper), wyświetlacz zaczyna mówić już po pierwszym zdaniu, zamiast czekać na całą odpowiedź. Pozostali asystenci działają jak dotąd.

@@ -1,6 +1,6 @@
 # Modes
 
-Un mode est un **ensemble de réglages** que vous changez d’un geste, comme Concentration sur iPhone : *Do not disturb* coupe les notifications et le son du toucher, *Sleep* rend l’écran sombre et silencieux. Un mode ne stocke que ce qui **diffère de Standard** ; revenir à Standard rétablit tout.
+Un mode est un **ensemble de réglages** que vous changez d’un geste, comme Concentration sur iPhone : *Do not disturb* coupe les notifications et le son du toucher et met la voix en pause, *Sleep* rend l’écran sombre et silencieux. Un mode ne stocke que ce qui **diffère de Standard** ; revenir à Standard rétablit tout.
 
 Préréglages : **Do not disturb**, **Focus** et **Sleep** (noms modifiables). Vous pouvez les changer, les supprimer et créer les vôtres. Nom, icône, couleur et programme valent pour tous les écrans ; **ce qu’un mode change et le changement de mode sont par écran**.
 
@@ -37,9 +37,12 @@ Les réglages de mode sans ligne propre dans cette zone (p. ex. *Notifications m
 | Écran | luminosité, luminosité auto, extinction auto et délai, réveil au toucher/à l’approche, page d’accueil |
 | Économiseur | marche/arrêt, contenu, délai, luminosité, changement de photo, effets météo |
 | Notifications | action, muet, badges en direct, badges dans l’économiseur |
-| Son et voix | son du toucher, assistant vocal, mot d’activation, son du mot d’activation |
+| Son et voix | son du toucher, assistant vocal, mot d’activation, son du mot d’activation, voix en pause |
 | Apparence | clair/sombre, thème, barre de titre, tableau de bord |
 | Présence | ce que fait l’écran quand quelqu’un arrive ou part |
+
+> [!NOTE]
+> **Voix en pause** au lieu de *assistant vocal désactivé* : l’écran n’écoute pas le mot d’activation, ne joue aucun son et n’affiche pas de halo. Satellite, assistants et appareil ESPHome restent en place, la reprise ne relance aucune configuration. Annonces et minuteurs continuent. *Do not disturb* et *Sleep* l’utilisent automatiquement à partir de l’intégration 3.2.4 (app 3.4.4).
 
 Les touches et gestes sont les mêmes dans tous les modes.
 

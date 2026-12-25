@@ -965,7 +965,6 @@
   "Modus-Symbol": "Icono del modo",
   "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "Si hay activo un modo distinto de Estándar (p. ej. No molestar), su icono aparece a la izquierda de la barra de insignias del salvapantallas",
   "Zeit abgelaufen": "tiempo agotado",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Un modo cambia varios ajustes a la vez, p. ej. No molestar: notificaciones silenciadas, sin sonido táctil. Volver a Estándar lo restaura todo. Editar modos: Sistema › Modos. Como entidad: selector «Modo».",
   "Danach zurück zu Standard (oder zum Modus eines laufenden Zeitplans)": "Después vuelve a Estándar (o al modo de un horario en curso)",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht; alles andere bleibt, wie es unter Bildschirm, Mitteilungen usw. eingestellt ist. Umschalten: Übersicht › Jetzt, am Display (Einstellungen › Bildschirm), per Auswahl „Modus“ oder Aktion hapanel.set_mode in Automationen.": "Un modo es un conjunto de ajustes, p. ej. Dormir: oscuro, silencioso, sin asistente de voz. Solo guarda lo que difiere de Estándar; lo demás queda como esté en Pantalla, Notificaciones, etc. Cambiar: Resumen › Ahora, en la pantalla (Ajustes › Pantalla), con el selector «Modo» o la acción hapanel.set_mode en automatizaciones.",
   "Modi gelten für alle Displays; umgeschaltet wird je Display. Antippen öffnet einen Modus: oben Name, Symbol, Farbe und Zeitplan, darunter alle Einstellungen. Mit ＋ legst du fest, dass der Modus eine Einstellung anders setzt, mit ↺ gilt wieder der Wert von Standard.": "Los modos valen para todas las pantallas; cada pantalla cambia por separado. Toca un modo para abrirlo: nombre, icono, color y horario arriba, todos los ajustes debajo. ＋ hace que el modo cambie un ajuste, ↺ vuelve al valor de Estándar.",
@@ -1000,7 +999,6 @@
   "Türkis": "Turquesa",
   "Pink": "Rosa",
   "Weiß": "Blanco",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Un modo cambia varios ajustes a la vez, p. ej. No molestar: notificaciones silenciadas, sin sonido táctil. Volver a Estándar lo restablece todo. Editar modos: la píldora «Ajustes para» arriba. Como entidad: selección «Modo».",
   "＋ Neuer Modus": "＋ Nuevo modo",
   "Einstellungen für": "Ajustes para",
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Elige un modo para ver y cambiar sus ajustes. Esto no activa el modo; para cambiar: Resumen › Ahora o en la pantalla.",
@@ -1390,5 +1388,10 @@
   "Alle anstehenden": "Todos los próximos",
   "Je Kalender / Liste": "Por calendario / lista",
   "Eigene Werte": "Valores propios",
-  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Cada calendario y lista de tareas usa los valores de «Tiempo de visualización». Cámbialos aquí por fuente, p. ej. «Todos los próximos» para una lista de rutinas."
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Cada calendario y lista de tareas usa los valores de «Tiempo de visualización». Cámbialos aquí por fuente, p. ej. «Todos los próximos» para una lista de rutinas.",
+  "Pausiert": "En pausa",
+  "Sprache pausiert": "Voz en pausa",
+  "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "No escucha la palabra de activación, sin sonido ni borde luminoso. A diferencia de apagarlo, la configuración se mantiene. Avisos y temporizadores siguen. Ideal para el modo “No molestar”.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Un modo cambia varios ajustes a la vez, p. ej. No molestar: notificaciones silenciadas, sin sonido táctil, voz en pausa. Volver a Estándar lo restaura todo. Editar modos: Sistema › Modos. Como entidad: selector «Modo».",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Un modo cambia varios ajustes a la vez, p. ej. No molestar: notificaciones silenciadas, sin sonido táctil, voz en pausa. Volver a Estándar lo restablece todo. Editar modos: la píldora «Ajustes para» arriba. Como entidad: selección «Modo»."
 }

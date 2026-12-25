@@ -965,7 +965,6 @@
   "Modus-Symbol": "Ikona režimu",
   "Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners": "Ak je aktívny iný režim ako Štandard (napr. Nerušiť), jeho ikona sa zobrazí vľavo v lište odznakov šetriča obrazovky",
   "Zeit abgelaufen": "čas vypršal",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Režim prepne viac nastavení naraz, napr. Nerušiť: upozornenia stlmené, žiadny zvuk dotyku. Návrat na Štandard všetko obnoví. Úprava režimov: Systém › Režimy. Ako entita: výber „Režim“.",
   "Danach zurück zu Standard (oder zum Modus eines laufenden Zeitplans)": "Potom späť na Štandard (alebo na režim bežiaceho plánu)",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht; alles andere bleibt, wie es unter Bildschirm, Mitteilungen usw. eingestellt ist. Umschalten: Übersicht › Jetzt, am Display (Einstellungen › Bildschirm), per Auswahl „Modus“ oder Aktion hapanel.set_mode in Automationen.": "Režim je súbor nastavení, napr. Spánok: tma, ticho, bez hlasového asistenta. Ukladá len to, čím sa líši od režimu Štandard; všetko ostatné zostáva podľa nastavenia v častiach Obrazovka, Upozornenia atď. Prepnutie: Prehľad › Teraz, na displeji (Nastavenia › Obrazovka), výberom „Režim“ alebo akciou hapanel.set_mode v automatizáciách.",
   "Modi gelten für alle Displays; umgeschaltet wird je Display. Antippen öffnet einen Modus: oben Name, Symbol, Farbe und Zeitplan, darunter alle Einstellungen. Mit ＋ legst du fest, dass der Modus eine Einstellung anders setzt, mit ↺ gilt wieder der Wert von Standard.": "Režimy platia pre všetky displeje; každý displej prepína samostatne. Ťuknutím na režim ho otvoríte: názov, ikona, farba a plán hore, všetky nastavenia pod tým. ＋ nastaví v režime nastavenie inak, ↺ vráti hodnotu zo Štandardu.",
@@ -1000,7 +999,6 @@
   "Türkis": "Tyrkysová",
   "Pink": "Ružová",
   "Weiß": "Biela",
-  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Režim mení viac nastavení naraz, napr. Nerušiť: upozornenia stlmené, bez zvuku dotyku. Návrat na Štandard všetko obnoví. Úprava režimov: pilulka „Nastavenia pre“ hore. Ako entita: výber „Režim“.",
   "＋ Neuer Modus": "＋ Nový režim",
   "Einstellungen für": "Nastavenia pre",
   "Modus wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet den Modus nicht ein; umschalten: Übersicht › Jetzt oder am Display.": "Vyberte režim, aby ste videli a zmenili jeho nastavenia. Režim sa tým nezapne; prepnutie: Prehľad › Teraz alebo na displeji.",
@@ -1390,5 +1388,10 @@
   "Alle anstehenden": "Všetky nadchádzajúce",
   "Je Kalender / Liste": "Pre kalendár / zoznam",
   "Eigene Werte": "Vlastné hodnoty",
-  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Každý kalendár a zoznam úloh preberá hodnoty z „Čas zobrazenia“. Tu ich zmeníš pre každý zdroj, napr. „Všetky nadchádzajúce“ pre zoznam rutín."
+  "Jeder Kalender und jede To-do-Liste übernimmt die Werte aus „Anzeigezeit“. Hier kannst du sie je Quelle ändern, z. B. „Alle anstehenden“ für eine Routinen-Liste.": "Každý kalendár a zoznam úloh preberá hodnoty z „Čas zobrazenia“. Tu ich zmeníš pre každý zdroj, napr. „Všetky nadchádzajúce“ pre zoznam rutín.",
+  "Pausiert": "Pozastavené",
+  "Sprache pausiert": "Hlas pozastavený",
+  "Hört nicht auf das Aktivwort, kein Ton und kein Leuchtrand. Anders als Ausschalten bleibt die Einrichtung erhalten. Ansagen und Timer laufen weiter. Gut für den Modus „Nicht stören“.": "Nepočúva aktivačné slovo, žiadny zvuk ani svetelný okraj. Na rozdiel od vypnutia zostane nastavenie zachované. Oznámenia a časovače fungujú ďalej. Vhodné pre režim „Nerušiť“.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: System › Modi. Als Entität: Auswahl „Modus“.": "Režim prepne viac nastavení naraz, napr. Nerušiť: upozornenia stlmené, žiadny zvuk dotyku, hlas pozastavený. Návrat na Štandard všetko obnoví. Úprava režimov: Systém › Režimy. Ako entita: výber „Režim“.",
+  "Ein Modus stellt mehrere Einstellungen auf einmal um, z. B. Nicht stören: Mitteilungen stumm, kein Tippton, Sprache pausiert. Zurück zu Standard stellt alles wieder her. Modi bearbeiten: oben die Pille „Einstellungen für“. Als Entität: Auswahl „Modus“.": "Režim mení viac nastavení naraz, napr. Nerušiť: upozornenia stlmené, bez zvuku dotyku, hlas pozastavený. Návrat na Štandard všetko obnoví. Úprava režimov: pilulka „Nastavenia pre“ hore. Ako entita: výber „Režim“."
 }
