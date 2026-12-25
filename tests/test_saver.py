@@ -227,3 +227,14 @@ def test_agenda_settings() -> None:
     assert cfg["positions"]["agenda"] == "tr"
     d = saver.config({})
     assert d["agenda_calendars"] == [] and d["agenda_before"] == 60 and d["agenda_keep_overdue"] is True
+
+
+def test_agenda_style_and_tap() -> None:
+    """ab 3.2.4b1: Aussehen list|tiles|timeline und Antippen details|card|none, Unbekanntes = Standard."""
+    d = saver.config({})
+    assert d["agenda_style"] == "list" and d["agenda_tap"] == "details"
+    cfg = saver.config({"saver": {"agenda_style": "timeline", "agenda_tap": "card"}})
+    assert cfg["agenda_style"] == "timeline" and cfg["agenda_tap"] == "card"
+    cfg = saver.config({"saver": {"agenda_style": "x", "agenda_tap": 3}})
+    assert cfg["agenda_style"] == "list" and cfg["agenda_tap"] == "details"
+    assert saver.config({"saver": {"agenda_tap": "none"}})["agenda_tap"] == "none"

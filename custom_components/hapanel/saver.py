@@ -107,6 +107,10 @@ DEFAULTS: dict[str, Any] = {
     "agenda_keep_overdue": True,
     "agenda_max": 5,              # höchstens so viele Einträge (1–10)
     "agenda_days_ahead": 7,       # Termine so viele Tage voraus laden (1–60)
+    # ab 3.2.4b1: Darstellung list (Liste nach Tagen) | tiles (Kacheln) | timeline (Zeitleiste);
+    # Antippen details (Pop-up, To-do „Erledigt“) | card (Kalender-/To-do-Listen-Karte) | none
+    "agenda_style": "list",
+    "agenda_tap": "details",
 }
 GESTURE_KINDS = ("left", "right", "up", "down", "double")
 GESTURE_ACTIONS = ("none", "next", "prev", "pause", "close", "screen_off", "ha")
@@ -317,6 +321,8 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["agenda_until"] = "start" if cfg.get("agenda_until") == "start" else "end"
     out["agenda_todo_without_due"] = "show" if cfg.get("agenda_todo_without_due") == "show" else "hide"
     out["agenda_keep_overdue"] = cfg.get("agenda_keep_overdue", True) is not False
+    out["agenda_style"] = cfg.get("agenda_style") if cfg.get("agenda_style") in ("list", "tiles", "timeline") else "list"
+    out["agenda_tap"] = cfg.get("agenda_tap") if cfg.get("agenda_tap") in ("details", "card", "none") else "details"
     names = cfg.get("entity_names") if isinstance(cfg.get("entity_names"), dict) else {}
     out["entity_names"] = {e: n for e in out["entities"] if (n := _name(names.get(e))) is not None}
     siz = cfg.get("sizes") if isinstance(cfg.get("sizes"), dict) else {}

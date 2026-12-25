@@ -1363,5 +1363,11 @@
   "Überfällige To-dos bleiben sichtbar, bis sie erledigt sind.": "Overdue to-dos stay visible until they are done.",
   "Aus: To-dos ohne Fälligkeit nur mit [anzeige immer] in der Beschreibung.": "Off: to-dos without a due date only with [show always] in the description.",
   "So viele Einträge zeigt der Schoner höchstens, überfällige zuerst, dann nach Zeit.": "The screensaver shows at most this many entries, overdue first, then by time.",
-  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "How far ahead the screensaver loads events. More days are only needed for long “show before” times."
+  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "How far ahead the screensaver loads events. More days are only needed for long “show before” times.",
+  "Liste nach Tagen": "List by day",
+  "Zeitleiste": "Timeline",
+  "Beim Antippen": "On tap",
+  "Details": "Details",
+  "Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.": "List by day: day heading, time on the left, calendar colour as a bar. Tiles: one tile per entry with a coloured edge. Timeline: line with dots and a “now” marker.",
+  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Details: pop-up with time, calendar, location and description, to-dos with “Done”. Card: calendar or to-do list card as a pop-up. Nothing: a tap only ends the screensaver."
 }

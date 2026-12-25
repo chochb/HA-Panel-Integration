@@ -1363,5 +1363,11 @@
   "Überfällige To-dos bleiben sichtbar, bis sie erledigt sind.": "Úlohy po termíne zostanú viditeľné, kým nie sú hotové.",
   "Aus: To-dos ohne Fälligkeit nur mit [anzeige immer] in der Beschreibung.": "Vyp.: úlohy bez termínu len s [show always] v popise.",
   "So viele Einträge zeigt der Schoner höchstens, überfällige zuerst, dann nach Zeit.": "Šetrič zobrazí najviac toľko položiek, najprv po termíne, potom podľa času.",
-  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Ako ďaleko dopredu šetrič načíta udalosti. Viac dní treba len pri dlhých časoch „Zobraziť pred“."
+  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Ako ďaleko dopredu šetrič načíta udalosti. Viac dní treba len pri dlhých časoch „Zobraziť pred“.",
+  "Liste nach Tagen": "Zoznam podľa dní",
+  "Zeitleiste": "Časová os",
+  "Beim Antippen": "Pri ťuknutí",
+  "Details": "Podrobnosti",
+  "Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.": "Zoznam podľa dní: nadpis dňa, čas vľavo, farba kalendára ako pruh. Dlaždice: každá položka vlastná dlaždica s farebným okrajom. Časová os: čiara s bodkami a značkou „teraz“.",
+  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Podrobnosti: okno s časom, kalendárom, miestom a popisom, úlohy s „Hotovo“. Karta: karta kalendára alebo zoznamu úloh v okne. Nič: ťuknutie len ukončí šetrič."
 }

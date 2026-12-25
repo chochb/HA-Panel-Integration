@@ -1363,5 +1363,11 @@
   "Überfällige To-dos bleiben sichtbar, bis sie erledigt sind.": "Las tareas vencidas siguen visibles hasta completarlas.",
   "Aus: To-dos ohne Fälligkeit nur mit [anzeige immer] in der Beschreibung.": "Desactivado: tareas sin vencimiento solo con [show always] en la descripción.",
   "So viele Einträge zeigt der Schoner höchstens, überfällige zuerst, dann nach Zeit.": "El salvapantallas muestra como máximo estas entradas, primero las vencidas y luego por hora.",
-  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Con cuánta antelación carga el salvapantallas las citas. Más días solo para tiempos «Mostrar antes» largos."
+  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Con cuánta antelación carga el salvapantallas las citas. Más días solo para tiempos «Mostrar antes» largos.",
+  "Liste nach Tagen": "Lista por días",
+  "Zeitleiste": "Línea de tiempo",
+  "Beim Antippen": "Al tocar",
+  "Details": "Detalles",
+  "Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.": "Lista por días: encabezado del día, hora a la izquierda, color del calendario como barra. Mosaicos: un mosaico por entrada con borde de color. Línea de tiempo: línea con puntos y marca «ahora».",
+  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Detalles: ventana con hora, calendario, lugar y descripción; tareas con «Hecho». Tarjeta: tarjeta de calendario o de lista de tareas como ventana. Nada: tocar solo cierra el salvapantallas."
 }

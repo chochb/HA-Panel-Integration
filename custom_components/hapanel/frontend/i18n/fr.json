@@ -1363,5 +1363,11 @@
   "Überfällige To-dos bleiben sichtbar, bis sie erledigt sind.": "Les tâches en retard restent visibles jusqu'à ce qu'elles soient faites.",
   "Aus: To-dos ohne Fälligkeit nur mit [anzeige immer] in der Beschreibung.": "Désactivé : tâches sans échéance seulement avec [show always] dans la description.",
   "So viele Einträge zeigt der Schoner höchstens, überfällige zuerst, dann nach Zeit.": "L'économiseur affiche au maximum ce nombre d'entrées, celles en retard d'abord, puis par heure.",
-  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Jusqu'où l'économiseur charge les rendez-vous. Plus de jours seulement pour de longues durées « Afficher avant »."
+  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Jusqu'où l'économiseur charge les rendez-vous. Plus de jours seulement pour de longues durées « Afficher avant ».",
+  "Liste nach Tagen": "Liste par jour",
+  "Zeitleiste": "Chronologie",
+  "Beim Antippen": "Au toucher",
+  "Details": "Détails",
+  "Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.": "Liste par jour : titre du jour, heure à gauche, couleur du calendrier en barre. Tuiles : une tuile par entrée avec bord coloré. Chronologie : ligne avec points et repère « maintenant ».",
+  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Détails : fenêtre avec heure, calendrier, lieu et description, tâches avec « Terminé ». Carte : carte calendrier ou liste de tâches en fenêtre. Rien : toucher ferme seulement l’écran de veille."
 }

@@ -113,6 +113,10 @@ La carte *Économiseur d'écran* › **Rendez-vous et tâches** affiche les rend
 
 *Apparence* : *Au maximum* 1–10 entrées (en retard d'abord, puis par heure), *Jours à l'avance* = jusqu'où les rendez-vous sont chargés. Sans entrée visible, le bloc disparaît. L'économiseur ne redessine que lorsqu'une entrée apparaît ou disparaît (et à minuit), pas chaque minute. Nécessite l'app 3.4.3 ou plus récente.
 
+*Aspect* (app 3.4.4b1 ou plus récente) : **Liste par jour** (par défaut ; titre du jour, heure à gauche, couleur du calendrier en barre), **Tuiles** (une tuile en verre par entrée avec bord coloré, heure en grand, lieu dessous) ou **Chronologie** (ligne avec points à la couleur du calendrier et repère *maintenant*).
+
+*Au toucher* : **Détails** (par défaut) ouvre une fenêtre avec heure, calendrier, lieu et description ; les tâches ont **Terminé** pour les cocher. **Carte** ouvre la carte calendrier ou liste de tâches en fenêtre. **Rien** ferme seulement l'économiseur. Comme toutes les fenêtres sur l'économiseur, elles se ferment après le délai réglé (60 s par défaut).
+
 </details>
 
 <details>

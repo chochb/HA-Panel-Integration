@@ -113,6 +113,10 @@ La scheda *Salvaschermo* › **Appuntamenti e attività** mostra gli appuntament
 
 *Aspetto*: *Al massimo* 1–10 voci (scadute prima, poi per orario), *Giorni in anticipo* = fin dove vengono caricati gli appuntamenti. Senza voci visibili il blocco scompare. Il salvaschermo ridisegna solo quando una voce appare o scompare (e a mezzanotte), non ogni minuto. Richiede l'app 3.4.3 o successiva.
 
+*Aspetto della lista* (app 3.4.4b1 o successiva): **Elenco per giorno** (predefinito; intestazione del giorno, ora a sinistra, colore del calendario come barra), **Riquadri** (un riquadro in vetro per voce con bordo colorato, ora grande, luogo sotto) o **Cronologia** (linea con punti nel colore del calendario e indicatore *ora*).
+
+*Al tocco*: **Dettagli** (predefinito) apre un popup con ora, calendario, luogo e descrizione; le attività hanno **Fatto** per spuntarle. **Scheda** apre la scheda calendario o elenco attività come popup. **Niente** chiude solo il salvaschermo. Come tutti i popup sopra il salvaschermo si chiudono dopo il tempo impostato (predefinito 60 s).
+
 </details>
 
 <details>

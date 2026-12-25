@@ -1363,5 +1363,11 @@
   "Überfällige To-dos bleiben sichtbar, bis sie erledigt sind.": "Le attività scadute restano visibili finché non sono completate.",
   "Aus: To-dos ohne Fälligkeit nur mit [anzeige immer] in der Beschreibung.": "Disattivato: attività senza scadenza solo con [show always] nella descrizione.",
   "So viele Einträge zeigt der Schoner höchstens, überfällige zuerst, dann nach Zeit.": "Il salvaschermo mostra al massimo queste voci, prima le scadute, poi per orario.",
-  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Quanto in anticipo il salvaschermo carica gli appuntamenti. Più giorni servono solo per tempi «Mostra prima» lunghi."
+  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Quanto in anticipo il salvaschermo carica gli appuntamenti. Più giorni servono solo per tempi «Mostra prima» lunghi.",
+  "Liste nach Tagen": "Elenco per giorno",
+  "Zeitleiste": "Cronologia",
+  "Beim Antippen": "Al tocco",
+  "Details": "Dettagli",
+  "Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.": "Elenco per giorno: intestazione del giorno, ora a sinistra, colore del calendario come barra. Riquadri: un riquadro per voce con bordo colorato. Cronologia: linea con punti e indicatore «ora».",
+  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Dettagli: popup con ora, calendario, luogo e descrizione, attività con «Fatto». Scheda: scheda calendario o elenco attività come popup. Niente: il tocco chiude solo il salvaschermo."
 }

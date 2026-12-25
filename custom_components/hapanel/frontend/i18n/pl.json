@@ -1363,5 +1363,11 @@
   "Überfällige To-dos bleiben sichtbar, bis sie erledigt sind.": "Zaległe zadania pozostają widoczne, dopóki nie zostaną wykonane.",
   "Aus: To-dos ohne Fälligkeit nur mit [anzeige immer] in der Beschreibung.": "Wył.: zadania bez terminu tylko z [show always] w opisie.",
   "So viele Einträge zeigt der Schoner höchstens, überfällige zuerst, dann nach Zeit.": "Wygaszacz pokazuje najwyżej tyle wpisów, najpierw zaległe, potem według czasu.",
-  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Jak daleko naprzód wygaszacz wczytuje wydarzenia. Więcej dni tylko przy długich czasach „Pokaż przed”."
+  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Jak daleko naprzód wygaszacz wczytuje wydarzenia. Więcej dni tylko przy długich czasach „Pokaż przed”.",
+  "Liste nach Tagen": "Lista według dni",
+  "Zeitleiste": "Oś czasu",
+  "Beim Antippen": "Po dotknięciu",
+  "Details": "Szczegóły",
+  "Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.": "Lista według dni: nagłówek dnia, godzina po lewej, kolor kalendarza jako pasek. Kafelki: osobny kafelek z kolorową krawędzią. Oś czasu: linia z punktami i znacznikiem „teraz”.",
+  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Szczegóły: okno z godziną, kalendarzem, miejscem i opisem, zadania z „Zrobione”. Karta: karta kalendarza lub listy zadań w oknie. Nic: dotknięcie tylko kończy wygaszacz."
 }

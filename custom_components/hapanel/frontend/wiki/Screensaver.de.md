@@ -113,6 +113,10 @@ Karte *Bildschirmschoner* › **Termine & To-dos** zeigt Termine aus Kalendern u
 
 *Darstellung*: *Höchstens* 1–10 Einträge (überfällige zuerst, dann nach Zeit), *Tage voraus* = wie weit Termine geladen werden. Ohne sichtbaren Eintrag verschwindet der Block. Der Schoner zeichnet nur neu, wenn ein Eintrag erscheint oder verschwindet (und um Mitternacht), nicht jede Minute. Braucht App 3.4.3 oder neuer.
 
+*Aussehen* (App ab 3.4.4b1): **Liste nach Tagen** (Standard; Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich), **Kacheln** (je Eintrag eine Glaskachel mit Farbkante, Zeit groß, Ort darunter) oder **Zeitleiste** (Linie mit Punkten in Kalenderfarbe und Markierung *jetzt*).
+
+*Beim Antippen*: **Details** (Standard) öffnet ein Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit **Erledigt** zum Abhaken. **Karte** öffnet die Kalender- bzw. To-do-Listen-Karte als Pop-up. **Nichts** beendet nur den Schoner. Pop-ups schließen sich wie alle Pop-ups über dem Schoner nach der eingestellten Zeit (Standard 60 s).
+
 </details>
 
 <details>

@@ -3591,7 +3591,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.agenda_before": c("Termine & To-dos", "Vorher anzeigen"), "saver.agenda_after": c("Termine & To-dos", "Nachher anzeigen"),
       "saver.agenda_until": c("Termine & To-dos", "Anzeigen bis"), "saver.agenda_todo_without_due": c("Termine & To-dos", "To-dos ohne Datum"),
       "saver.agenda_keep_overdue": c("Termine & To-dos", "Überfällige behalten"), "saver.agenda_max": c("Termine & To-dos", "Höchstens"),
-      "saver.agenda_days_ahead": c("Termine & To-dos", "Tage voraus"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
+      "saver.agenda_days_ahead": c("Termine & To-dos", "Tage voraus"), "saver.agenda_style": c("Termine & To-dos", "Aussehen"), "saver.agenda_tap": c("Termine & To-dos", "Beim Antippen"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
       "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Wiedergabe läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Wiedergabe läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_photo_tint": t("Cover-Verlauf"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
       "saver.dim": t("Helligkeit im Schoner"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
@@ -3930,7 +3930,7 @@ class HaPanelPanel extends HTMLElement {
         "saver.clock_backdrop", "saver.clock_date", "saver.clock_font", "saver.clock_color"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
         entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_photo_tint", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_clock_pos", "saver.music_weather_pos"],
         agenda: ["saver.agenda_calendars", "saver.agenda_todos", "saver.agenda_before", "saver.agenda_after", "saver.agenda_until", "saver.agenda_todo_without_due",
-          "saver.agenda_keep_overdue", "saver.agenda_max", "saver.agenda_days_ahead"] };
+          "saver.agenda_keep_overdue", "saver.agenda_max", "saver.agenda_days_ahead", "saver.agenda_style", "saver.agenda_tap"] };
       // ab 3.1.5b5: „Tippen auf Wetter/Musik“ steht in der Einstellung des Inhalts (gilt nur im Schoner)
       const saveB = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
       const tap = { weather: this._tapTile("weather", d, d.badges || {}, saveB), media: this._tapTile("music", d, d.badges || {}, saveB) };
@@ -4225,7 +4225,14 @@ class HaPanelPanel extends HTMLElement {
           this._toggle(v.agenda_keep_overdue !== false, (on) => save({ agenda_keep_overdue: on }))),
         this._row(this._t("To-dos ohne Datum"), { help: this._t("Aus: To-dos ohne Fälligkeit nur mit [anzeige immer] in der Beschreibung.") },
           this._toggle(v.agenda_todo_without_due === "show", (on) => save({ agenda_todo_without_due: on ? "show" : "hide" })))]));
+      // ab 3.2.4b1 (App ab 3.4.4b1): Aussehen A–C und was beim Antippen eines Eintrags passiert
       out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [
+        this._row(this._t("Aussehen"), { help: this._t("Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.") },
+          this._select(["list", "tiles", "timeline"].includes(v.agenda_style) ? v.agenda_style : "list",
+            [["list", this._t("Liste nach Tagen")], ["tiles", this._t("Kacheln")], ["timeline", this._t("Zeitleiste")]], (x) => save({ agenda_style: x }))),
+        this._row(this._t("Beim Antippen"), { help: this._t("Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.") },
+          this._select(["details", "card", "none"].includes(v.agenda_tap) ? v.agenda_tap : "details",
+            [["details", this._t("Details")], ["card", this._t("Karte")], ["none", this._t("Nichts")]], (x) => save({ agenda_tap: x }))),
         this._row(this._t("Höchstens"), { help: this._t("So viele Einträge zeigt der Schoner höchstens, überfällige zuerst, dann nach Zeit.") },
           this._num(v.agenda_max ?? 5, { min: 1, max: 10, step: 1 }, (x) => save({ agenda_max: x }))),
         this._row(this._t("Tage voraus"), { help: this._t("So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.") },

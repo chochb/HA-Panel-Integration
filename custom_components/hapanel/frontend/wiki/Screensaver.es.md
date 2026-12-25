@@ -113,6 +113,10 @@ La tarjeta *Salvapantallas* › **Citas y tareas** muestra citas de calendarios 
 
 *Apariencia*: *Como máximo* 1–10 entradas (vencidas primero, luego por hora), *Días de antelación* = hasta dónde se cargan las citas. Sin entradas visibles, el bloque desaparece. El salvapantallas solo redibuja cuando una entrada aparece o desaparece (y a medianoche), no cada minuto. Requiere la app 3.4.3 o posterior.
 
+*Aspecto* (app 3.4.4b1 o posterior): **Lista por días** (predeterminado; encabezado del día, hora a la izquierda, color del calendario como barra), **Mosaicos** (un mosaico de cristal por entrada con borde de color, hora grande, lugar debajo) o **Línea de tiempo** (línea con puntos del color del calendario y marca *ahora*).
+
+*Al tocar*: **Detalles** (predeterminado) abre una ventana con hora, calendario, lugar y descripción; las tareas tienen **Hecho** para marcarlas. **Tarjeta** abre la tarjeta de calendario o de lista de tareas como ventana. **Nada** solo cierra el salvapantallas. Como todas las ventanas sobre el salvapantallas, se cierran tras el tiempo ajustado (60 s por defecto).
+
 </details>
 
 <details>

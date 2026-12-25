@@ -112,6 +112,10 @@ Karta *Wygaszacz ekranu* › **Wydarzenia i zadania** pokazuje wydarzenia z kale
 
 *Wygląd*: *Najwyżej* 1–10 wpisów (najpierw zaległe, potem według czasu), *Dni naprzód* = jak daleko wczytywane są wydarzenia. Bez widocznych wpisów blok znika. Wygaszacz rysuje ponownie tylko, gdy wpis się pojawia lub znika (i o północy), nie co minutę. Wymaga aplikacji 3.4.3 lub nowszej.
 
+*Wygląd listy* (aplikacja 3.4.4b1 lub nowsza): **Lista według dni** (domyślnie; nagłówek dnia, godzina po lewej, kolor kalendarza jako pasek), **Kafelki** (szklany kafelek na wpis z kolorową krawędzią, duża godzina, miejsce pod spodem) lub **Oś czasu** (linia z punktami w kolorze kalendarza i znacznikiem *teraz*).
+
+*Po dotknięciu*: **Szczegóły** (domyślnie) otwiera okno z godziną, kalendarzem, miejscem i opisem; zadania mają **Zrobione** do odhaczenia. **Karta** otwiera kartę kalendarza lub listy zadań w oknie. **Nic** tylko kończy wygaszacz. Jak wszystkie okna nad wygaszaczem zamykają się po ustawionym czasie (domyślnie 60 s).
+
 </details>
 
 <details>

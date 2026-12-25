@@ -112,6 +112,10 @@ Kaart *Schermbeveiliging* › **Afspraken en taken** toont afspraken uit agenda'
 
 *Weergave*: *Maximaal* 1–10 items (achterstallige eerst, dan op tijd), *Dagen vooruit* = hoe ver afspraken worden geladen. Zonder zichtbaar item verdwijnt het blok. De schermbeveiliging tekent alleen opnieuw als een item verschijnt of verdwijnt (en om middernacht), niet elke minuut. Vereist app 3.4.3 of nieuwer.
 
+*Uiterlijk* (app 3.4.4b1 of nieuwer): **Lijst per dag** (standaard; dagkop, tijd links, agendakleur als streep), **Tegels** (per item een glazen tegel met gekleurde rand, grote tijd, locatie eronder) of **Tijdlijn** (lijn met punten in de agendakleur en markering *nu*).
+
+*Bij tikken*: **Details** (standaard) opent een pop-up met tijd, agenda, locatie en beschrijving; taken krijgen **Klaar** om af te vinken. **Kaart** opent de agenda- of takenlijstkaart als pop-up. **Niets** beëindigt alleen de schermbeveiliging. Zoals alle pop-ups boven de schermbeveiliging sluiten ze na de ingestelde tijd (standaard 60 s).
+
 </details>
 
 <details>

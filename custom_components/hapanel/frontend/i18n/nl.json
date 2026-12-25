@@ -1363,5 +1363,11 @@
   "Überfällige To-dos bleiben sichtbar, bis sie erledigt sind.": "Achterstallige taken blijven zichtbaar tot ze klaar zijn.",
   "Aus: To-dos ohne Fälligkeit nur mit [anzeige immer] in der Beschreibung.": "Uit: taken zonder vervaldatum alleen met [show always] in de beschrijving.",
   "So viele Einträge zeigt der Schoner höchstens, überfällige zuerst, dann nach Zeit.": "De schermbeveiliging toont maximaal zoveel items, achterstallige eerst, dan op tijd.",
-  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Zo ver vooruit laadt de schermbeveiliging afspraken. Meer dagen alleen nodig voor lange ‘Vooraf tonen’-tijden."
+  "So weit voraus lädt der Schoner Termine. Mehr Tage nur für lange Vorlaufzeiten nötig.": "Zo ver vooruit laadt de schermbeveiliging afspraken. Meer dagen alleen nodig voor lange ‘Vooraf tonen’-tijden.",
+  "Liste nach Tagen": "Lijst per dag",
+  "Zeitleiste": "Tijdlijn",
+  "Beim Antippen": "Bij tikken",
+  "Details": "Details",
+  "Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.": "Lijst per dag: dagkop, tijd links, agendakleur als streep. Tegels: per item een eigen tegel met gekleurde rand. Tijdlijn: lijn met punten en markering „nu“.",
+  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Details: pop-up met tijd, agenda, locatie en beschrijving, taken met „Klaar“. Kaart: agenda- of takenlijstkaart als pop-up. Niets: tikken beëindigt alleen de schermbeveiliging."
 }
