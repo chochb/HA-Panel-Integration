@@ -56,6 +56,15 @@ Use with app 3.4.3b1. Builds on 3.2.2 and contains the screensaver content of 3.
 
 - **App update without USB debugging permission** ([#65](https://github.com/chochb/HA-Panel-Integration/issues/65)): when a display has forgotten the “Allow USB debugging?” permission (e.g. after a firmware update), the update now says so and what to do, instead of failing with “Invalid JSON”.
 
+## 3.2.2.1
+
+Hotfix for 3.2.2. Works with app 3.3.4 and later (voice via ESPHome: app 3.4.2).
+
+### Bug fixes
+
+- **Voice via ESPHome: dead satellite after the next app restart**: after the move to ESPHome, the next app restart (for example an app update) could leave an old copy of the voice satellite behind (log: “…-assist_satellite already exists - ignoring”). The display heard the wake word, but Home Assistant started nothing and announcements did not arrive until Home Assistant was restarted. HA Panel now renames the ESPHome entities only while the ESPHome entry is unloaded. If you are affected, restart Home Assistant once.
+- **“Set up voice assistant” dialog stuck at “Checking for updates”**: Home Assistant's dialog installs a pending app update by itself and then waits for the device to restart. The display's *App* update entity is now briefly unavailable after an installation, so the dialog continues.
+
 ## 3.2.2
 
 Stable release of 3.2.2b1–3.2.2b3. Works with app 3.3.4 and later; the voice assistant via ESPHome needs app 3.4.2 (older apps keep the voice path of the integration), app 3.4.2 recommended.
