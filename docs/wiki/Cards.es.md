@@ -376,7 +376,7 @@ Generado a partir del código de la app; última versión estable: **3.3.7**. La
 
 - **Since:** app 1.44
 - **Options:** `image`, `image_entity`, `camera_image`, `camera_view`, `elements`, `title`, `aspect_ratio`, `theme`, `state_filter`, `dark_mode_image`, `dark_mode_filter`, `entity`, `state_image`
-- **Partly:** `elements` – Supported: state-icon, state-label, state-badge, icon, service-button, image, conditional; style: left, top, transform, color, font-size
+- **Partly:** `elements` – Supported: state-icon, state-label, state-badge, icon, service-button, image (also SVG: shapes, gradients, style classes, simple text; no SVG animations, filters or embedded images), conditional; style: left, top, right, bottom, transform translate, width, height, color, font-size, font-weight, text-align, line-height, padding, background, border, border-radius, opacity, filter, --mdc-icon-size (px, %, em, vw, vh, calc, min, max, clamp); no card_mod, no CSS animations
 
 #### `picture-entity`
 

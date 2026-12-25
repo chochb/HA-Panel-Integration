@@ -3,6 +3,18 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.4b3
+
+Works with app 3.3.4 and later; web content needs app 3.4.4b2, SVG and the new picture-elements styles need app 3.4.4b3.
+
+### Improvements
+
+- **Web cards:** the settings page lists every lock reason (e.g. too little RAM next to an old WebView).
+
+### Documentation
+
+- **Supported cards (wiki):** picture-elements lists SVG images (Int#68) and the new element styles, `vw`/`vh`/`clamp()` units and icon sizes (Int#70).
+
 ## 3.2.4b2
 
 Works with app 3.3.4 and later; web content needs app 3.4.4b2.
