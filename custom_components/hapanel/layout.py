@@ -41,7 +41,10 @@ DEFAULT_ON = ("screen", "saver")
 # ab 0.51.1 (HP-090): Seite beim Einschalten ("" = Startseite, sonst Pfad oder Nummer der Ansicht); nur Seitenleiste,
 # ohne Entität und ohne „auch im Gerät“ (Auswahl hängt vom Dashboard ab)
 EXTRA = ("home_view", "prebuild_pages", "settings_access", "settings_pin", "sub_back_views", "popup",
-         "adb_port")  # ab 3.1.8b3: adb-Port je Display (Vorgabe 5555, z. B. 5556 neben Glassworks)
+         "adb_port",  # ab 3.1.8b3: adb-Port je Display (Vorgabe 5555, z. B. 5556 neben Glassworks)
+         "web_iframe", "web_cards")  # ab 3.2.4 (Int#67/#69): Webinhalte (App ab 3.4.4)
+# ab 3.2.4 (Int#69): iframe-Karte – "off" | "local" (HA, /local, Heimnetz) | "all"
+WEB_IFRAME = ("off", "local", "all")
 # ab 3.1.1b5 (HA-Panel#56): Zugriff auf die lokalen Einstellungen des Displays (App ab 3.3.2b6). Gespeichert in den
 # Bildschirmeinstellungen (gehen bei jedem Verbinden mit); die PIN nur als Hash mit Salz (SHA-256), nie im Klartext.
 # ab 3.1.2b1 (Int#54): „Immer, mit PIN“ (always_pin)
@@ -232,6 +235,15 @@ def describe(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, dict[str, 
     out["settings_access"] = {"domain": "select", "available": True, "value": stored.get("settings_access") or "always",
                               "options": list(SETTINGS_ACCESS)}
     out["settings_pin"] = {"domain": "pin", "available": True, "value": bool(stored.get("settings_pin_hash"))}
+    # ab 3.2.4 (Int#67/#69): Webinhalte; die App meldet in den Fähigkeiten, ob ihre Hardware das trägt
+    web = ((hub.devices.get(dev_id) or {}).get("capabilities") or {}).get("webview")
+    web = web if isinstance(web, dict) else {}
+    out["web_iframe"] = {"domain": "select", "available": bool(web.get("iframe")), "value": scr.get("web_iframe") or "local",
+                         "options": list(WEB_IFRAME), "reason": "" if web else "app_old"}
+    out["web_cards"] = {"domain": "switch", "available": bool(web.get("cards")), "value": bool(scr.get("web_cards")),
+                        "reason": "app_old" if not web else str(web.get("reason") or ""),
+                        "ram_mb": web.get("ram_mb"), "webview": web.get("version"),
+                        "min_ram_mb": web.get("cards_min_ram_mb"), "min_webview": web.get("cards_min_webview")}
     from . import adb as adb_mod  # noqa: PLC0415
 
     out["adb_port"] = {"domain": "port", "available": True, "value": hub.adb_port(dev_id), "default": adb_mod.PORT,
@@ -284,6 +296,15 @@ async def async_set(hass: HomeAssistant, hub: Any, dev_id: str, key: str, value:
         return
     if key == "adb_port":
         await hub.async_set_adb_port(dev_id, value)
+        return
+    if key == "web_iframe":
+        mode = str(value or "local")
+        if mode not in WEB_IFRAME:
+            raise ValueError(f"unknown mode {mode}")
+        await hub.async_set_screen(dev_id, {"web_iframe": mode})
+        return
+    if key == "web_cards":
+        await hub.async_set_screen(dev_id, {"web_cards": bool(value)})
         return
     if key == "prebuild_pages":
         n = -1 if value in (None, "", "auto") else max(-1, min(PREBUILD_MAX, int(float(value))))

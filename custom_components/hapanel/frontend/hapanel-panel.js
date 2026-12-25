@@ -2456,7 +2456,10 @@ class HaPanelPanel extends HTMLElement {
       { id: "perf", icon: "mdi:lightning-bolt-outline", color: "var(--orange-color, #ff9800)", title: this._t("Leistung"), ids: ["settings.prebuild_pages"],
         sum: pb ? this._t("Vorladen: {0}", pb.value === "auto" ? this._t("Automatisch") : pb.value) : null, rows: [this._prebuild(d)] },
       { id: "touch", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Bedienung"), ids: ["settings.touch_sound"],
-        sum: this._sum(d, ["touch_sound", this._t("Tippton")]), rows: [this._r(d, "touch_sound")] }]]),
+        sum: this._sum(d, ["touch_sound", this._t("Tippton")]), rows: [this._r(d, "touch_sound")] },
+      // ab 3.2.4 (Int#67/#69): Webinhalte – iframe-Karte und unbekannte custom:-Karten im HA-Frontend
+      { id: "web", icon: "mdi:web", color: "var(--indigo-color, #3f51b5)", title: this._t("Webinhalte"), ids: ["settings.web_iframe"],  // web_cards hängt an der Hardware: nie übertragen
+        sum: this._webSum(d), rows: this._webRows(d) }]]),
     ["settings.dashboard", "settings.home_on_wake", "settings.home_view"], this._t("Dashboard"));
   }
 
@@ -3067,6 +3070,38 @@ class HaPanelPanel extends HTMLElement {
     const cur = v && opts.some(([p]) => p === v) ? v : opts[0][0];
     return this._sub(this._row(this._t("Seite"), { help: this._t("Seite, auf die das Display zurückspringt") },
       this._select(cur, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p === opts[0][0] ? "" : p }))));
+  }
+
+  // ab 3.2.4 (Int#67/#69): Webinhalte. Die App meldet (Fähigkeiten „webview“), ob die Hardware sie trägt.
+  _webSum(d) {
+    const f = d.settings?.web_iframe, c = d.settings?.web_cards;
+    if (!f) return null;
+    const m = { off: this._t("Aus"), local: this._t("Heimnetz"), all: this._t("Alle Adressen") };
+    return this._t("iframe: {0}", m[f.value] || f.value) + (c?.value && c.available ? " · " + this._t("Webkarten an") : "");
+  }
+
+  _webRows(d) {
+    const f = d.settings?.web_iframe, c = d.settings?.web_cards;
+    if (!f || !c) return [];
+    const set = (key, value) => this._call({ type: "hapanel/config/setting", device_id: d.id, key, value });
+    const old = f.reason === "app_old" ? this._t("Braucht HA Panel App 3.4.4 oder neuer.") : null;
+    const rows = [this._row(this._t("iframe-Karten"), {
+      help: this._t("Zeigt die iframe-Karte (Webseite) in einer Webansicht. Heimnetz: nur Home Assistant, /local/… und Adressen im Heimnetz. Alle Adressen: auch Seiten aus dem Internet. Die Webansicht läuft nur, solange die Karte zu sehen ist, und braucht dann etwa 60–120 MB Speicher."),
+      lock: old || (!f.available ? this._t("Dieses Display hat keine nutzbare WebView.") : null),
+    }, this._select(String(f.value), [["off", this._t("Aus")], ["local", this._t("Heimnetz")], ["all", this._t("Alle Adressen")]], (o) => set("web_iframe", o)))];
+    const reasons = {
+      app_old: this._t("Braucht HA Panel App 3.4.4 oder neuer."),
+      no_webview: this._t("Dieses Display hat keine nutzbare WebView."),
+      webview_old: this._t("WebView {0} ist zu alt (ab {1}).", c.webview ?? "?", c.min_webview ?? 100),
+      android_old: this._t("Braucht Android 8 oder neuer."),
+      ram: this._t("Zu wenig Arbeitsspeicher: {0} MB (ab {1} MB).", c.ram_mb ?? "?", c.min_ram_mb ?? 1536),
+    };
+    rows.push(this._row(this._t("Nicht unterstützte Karten im Web zeigen"), {
+      help: this._t("Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig."),
+      lock: c.available ? null : (reasons[c.reason] || this._t("Die Hardware dieses Displays reicht dafür nicht.")),
+    }, this._toggle(c.value && c.available, (on) => set("web_cards", on), !c.available)));
+    rows.push(this._el("div", { class: "warn" }, this._t("Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.")));
+    return rows;
   }
 
   // ab 1.4.0b8: Anzahl vorgebauter Seiten (verlinkte Unteransichten werden im Leerlauf vorbereitet und öffnen sofort)

@@ -1369,5 +1369,21 @@
   "Beim Antippen": "Al tocar",
   "Details": "Detalles",
   "Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.": "Lista por días: encabezado del día, hora a la izquierda, color del calendario como barra. Mosaicos: un mosaico por entrada con borde de color. Línea de tiempo: línea con puntos y marca «ahora».",
-  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Detalles: ventana con hora, calendario, lugar y descripción; tareas con «Hecho». Tarjeta: tarjeta de calendario o de lista de tareas como ventana. Nada: tocar solo cierra el salvapantallas."
+  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Detalles: ventana con hora, calendario, lugar y descripción; tareas con «Hecho». Tarjeta: tarjeta de calendario o de lista de tareas como ventana. Nada: tocar solo cierra el salvapantallas.",
+  "Webinhalte": "Contenido web",
+  "Heimnetz": "Red local",
+  "Alle Adressen": "Todas las direcciones",
+  "iframe: {0}": "iframe: {0}",
+  "Webkarten an": "tarjetas web activadas",
+  "Braucht HA Panel App 3.4.4 oder neuer.": "Necesita la app HA Panel 3.4.4 o posterior.",
+  "iframe-Karten": "Tarjetas iframe",
+  "Zeigt die iframe-Karte (Webseite) in einer Webansicht. Heimnetz: nur Home Assistant, /local/… und Adressen im Heimnetz. Alle Adressen: auch Seiten aus dem Internet. Die Webansicht läuft nur, solange die Karte zu sehen ist, und braucht dann etwa 60–120 MB Speicher.": "Muestra la tarjeta iframe (página web) en una vista web. Red local: solo Home Assistant, /local/… y direcciones de la red local. Todas las direcciones: también páginas de Internet. La vista web solo funciona mientras la tarjeta está visible y entonces usa unos 60–120 MB de memoria.",
+  "Dieses Display hat keine nutzbare WebView.": "Esta pantalla no tiene una WebView utilizable.",
+  "WebView {0} ist zu alt (ab {1}).": "WebView {0} es demasiado antigua (desde {1}).",
+  "Braucht Android 8 oder neuer.": "Necesita Android 8 o posterior.",
+  "Zu wenig Arbeitsspeicher: {0} MB (ab {1} MB).": "Memoria insuficiente: {0} MB (desde {1} MB).",
+  "Nicht unterstützte Karten im Web zeigen": "Mostrar tarjetas no compatibles en la web",
+  "Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig.": "Las tarjetas que HA Panel no puede dibujar de forma nativa (custom:…) se muestran en el frontend real de Home Assistant en una vista web en lugar de un marcador. Cada tarjeta carga todo el frontend de HA: unos 150–250 MB de memoria y varios segundos de carga, como máximo 3 a la vez.",
+  "Die Hardware dieses Displays reicht dafür nicht.": "El hardware de esta pantalla no es suficiente.",
+  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Atención: las tarjetas web cuestan mucho rendimiento y memoria. Los cambios de página y el tacto se vuelven notablemente más lentos, y en pantallas débiles la app puede reiniciarse. Actívalo solo si una tarjeta no se puede mostrar de otra forma."
 }

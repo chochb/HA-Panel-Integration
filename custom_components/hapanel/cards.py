@@ -26,6 +26,8 @@ SETTING_DEFAULTS: dict[str, Any] = {
     # ab 3.1.5b3: Dashboard und Aussehen
     "home_on_wake": False, "home_view": "", "prebuild_pages": "auto", "theme": "system", "theme_mode": "auto",
     "header": True, "zoom": "system", "animations": True, "sub_back": True, "sub_back_views": {}, "popup": {}, "touch_sound": False,
+    # ab 3.2.4 (Int#67/#69): Webinhalte
+    "web_iframe": "local", "web_cards": False,
 }
 
 BADGE_KEYS = ("enabled", "row", "views", "pos", "mode", "saver", "saver_tap", "badge_tap", "saver_mode",
@@ -50,13 +52,14 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
                         "auto_gain", "noise_suppression", "mic_volume")},
     # ab 3.1.5b3: Bereich Dashboard und Aussehen
     "dash": {"settings": ("dashboard", "home_on_wake", "home_view", "prebuild_pages")},
-    "look": {"settings": ("theme", "theme_mode", "popup", "header", "sub_back", "sub_back_views", "zoom", "animations", "touch_sound")},
+    "look": {"settings": ("theme", "theme_mode", "popup", "header", "sub_back", "sub_back_views", "zoom", "animations", "touch_sound", "web_iframe")},
 }
 
 # Bewusst nie übertragen (Gerät, Raum, Sicherheit, Hauptschalter, Befehle). tests/test_cards.py prüft, dass jede
 # Einstellung entweder in CARDS oder hier steht – neue Einstellungen müssen sich für eine Seite entscheiden.
 NEVER: dict[str, tuple[str, ...]] = {
-    "settings": ("adb", "restart_app", "reboot", "reset_ignored", "problems", "bt_proxy", "update_channel", "screen", "saver",
+    "settings": ("web_cards",  # ab 3.2.4: hängt an der Hardware des Displays
+                 "adb", "restart_app", "reboot", "reset_ignored", "problems", "bt_proxy", "update_channel", "screen", "saver",
                  "android_settings", "temp_offset", "settings_access", "settings_pin", "app_update", "auto_mode_source",
                  "adb_port"),
     "saver": ("enabled",),

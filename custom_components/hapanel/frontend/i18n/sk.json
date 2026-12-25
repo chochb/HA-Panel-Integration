@@ -1369,5 +1369,21 @@
   "Beim Antippen": "Pri ťuknutí",
   "Details": "Podrobnosti",
   "Liste nach Tagen: Tagesüberschrift, Uhrzeit links, Kalenderfarbe als Strich. Kacheln: je Eintrag eine eigene Kachel mit Farbkante. Zeitleiste: Linie mit Punkten und Markierung „jetzt“.": "Zoznam podľa dní: nadpis dňa, čas vľavo, farba kalendára ako pruh. Dlaždice: každá položka vlastná dlaždica s farebným okrajom. Časová os: čiara s bodkami a značkou „teraz“.",
-  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Podrobnosti: okno s časom, kalendárom, miestom a popisom, úlohy s „Hotovo“. Karta: karta kalendára alebo zoznamu úloh v okne. Nič: ťuknutie len ukončí šetrič."
+  "Details: Pop-up mit Zeit, Kalender, Ort und Beschreibung, bei To-dos mit „Erledigt“. Karte: Kalender- bzw. To-do-Listen-Karte als Pop-up. Nichts: Antippen beendet nur den Schoner.": "Podrobnosti: okno s časom, kalendárom, miestom a popisom, úlohy s „Hotovo“. Karta: karta kalendára alebo zoznamu úloh v okne. Nič: ťuknutie len ukončí šetrič.",
+  "Webinhalte": "Webový obsah",
+  "Heimnetz": "Domáca sieť",
+  "Alle Adressen": "Všetky adresy",
+  "iframe: {0}": "iframe: {0}",
+  "Webkarten an": "webové karty zapnuté",
+  "Braucht HA Panel App 3.4.4 oder neuer.": "Vyžaduje aplikáciu HA Panel 3.4.4 alebo novšiu.",
+  "iframe-Karten": "Karty iframe",
+  "Zeigt die iframe-Karte (Webseite) in einer Webansicht. Heimnetz: nur Home Assistant, /local/… und Adressen im Heimnetz. Alle Adressen: auch Seiten aus dem Internet. Die Webansicht läuft nur, solange die Karte zu sehen ist, und braucht dann etwa 60–120 MB Speicher.": "Zobrazí kartu iframe (webovú stránku) vo webovom zobrazení. Domáca sieť: len Home Assistant, /local/… a adresy v domácej sieti. Všetky adresy: aj stránky z internetu. Webové zobrazenie beží len, kým je karta vidieť, a potrebuje vtedy asi 60–120 MB pamäte.",
+  "Dieses Display hat keine nutzbare WebView.": "Tento displej nemá použiteľný WebView.",
+  "WebView {0} ist zu alt (ab {1}).": "WebView {0} je príliš starý (od {1}).",
+  "Braucht Android 8 oder neuer.": "Vyžaduje Android 8 alebo novší.",
+  "Zu wenig Arbeitsspeicher: {0} MB (ab {1} MB).": "Málo pamäte: {0} MB (od {1} MB).",
+  "Nicht unterstützte Karten im Web zeigen": "Zobrazovať nepodporované karty cez web",
+  "Karten, die HA Panel nicht nativ kann (custom:…), werden im echten Home-Assistant-Frontend in einer Webansicht gezeigt statt als Platzhalter. Jede solche Karte lädt das ganze HA-Frontend: etwa 150–250 MB Speicher und mehrere Sekunden Ladezeit, höchstens 3 gleichzeitig.": "Karty, ktoré HA Panel nevie nakresliť natívne (custom:…), sa zobrazia v skutočnom frontende Home Assistant vo webovom zobrazení namiesto zástupného symbolu. Každá taká karta načíta celý frontend HA: asi 150–250 MB pamäte a niekoľko sekúnd načítania, najviac 3 naraz.",
+  "Die Hardware dieses Displays reicht dafür nicht.": "Hardvér tohto displeja na to nestačí.",
+  "Achtung: Webkarten kosten sehr viel Leistung und Speicher. Seitenwechsel und Bedienung werden spürbar langsamer, auf schwachen Displays kann die App neu starten. Nur einschalten, wenn eine Karte anders nicht geht.": "Pozor: webové karty stoja veľa výkonu a pamäte. Prepínanie stránok a ovládanie sú citeľne pomalšie a na slabých displejoch sa aplikácia môže reštartovať. Zapnite len vtedy, keď sa karta nedá zobraziť inak."
 }
