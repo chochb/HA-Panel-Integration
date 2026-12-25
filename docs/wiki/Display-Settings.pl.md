@@ -47,6 +47,8 @@ Pulpit i strona startowa określają, co pokazuje wyświetlacz. Motyw i tryb ust
 
 **Wyskakujące okna** (Dashboard › Pop-upy): jak HA Panel pokazuje kartę jako okno (stuknięcie w wygaszaczu, karta powiadomienia). Pozycja na środku lub arkusz od dołu, szerokość i wysokość w % (0 = automatycznie), narożniki, rozmycie tła (Android 12+), przyciemnienie, krycie, kolor z karty (kolor karty lub encji, światła w swoim kolorze), z motywu lub stały, zamykanie po stuknięciu obok i automatyczne zamykanie po kilku sekundach bez dotyku (domyślnie 60 s, 0 = nigdy; także dla szczegółów otwartych z wygaszacza). Dla karty w jej YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}`. Szczegóły zawsze pokazują zawartość Home Assistant; plakietki podążają za motywem.
 
+**Treści WWW** (Dashboard › Treści WWW): HA Panel rysuje wszystko natywnie; widoki WWW tylko tam, gdzie na nie pozwolisz. *Karty iframe*: Wył., Sieć domowa (Home Assistant, `/local/…`, adresy w sieci domowej, domyślnie) lub Wszystkie adresy. Widok WWW działa tylko, gdy karta jest widoczna (około 60–120 MB). *Pokazuj nieobsługiwane karty przez WWW*: karty, których HA Panel nie rysuje natywnie (`custom:…`), pojawiają się w prawdziwym frontendzie Home Assistant zamiast symbolu „Karta nieobsługiwana“. Każda ładuje cały frontend HA (około 150–250 MB, kilka sekund, najwyżej 3 naraz), zmiana stron jest wyraźnie wolniejsza. Tylko na mocnych wyświetlaczach (od 1,5 GB RAM, Android 8, WebView 100); na słabszych, jak Shelly Wall Display X2, przełącznik jest zablokowany.
+
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
