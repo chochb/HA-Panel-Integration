@@ -115,14 +115,55 @@ def extend(standard: dict[str, Any], source: str, ext: Any) -> dict[str, Any]:
     }
 
 
+_FEATURE_ELEM = re.compile(r"^(hui-[a-z0-9-]+-card-feature|[a-z0-9-]+-feature)\$$")
+
+
+def _seg(key: str) -> str:
+    """Glied eines Shadow-Pfads vereinheitlichen: ``hui-card-features $`` → ``hui-card-features$``."""
+    k = key.strip()
+    return re.sub(r"\s+\$$", "$", k)
+
+
+def _seg_matches(pattern: str, seg: str) -> bool:
+    if pattern == "<feature>$":
+        return bool(_FEATURE_ELEM.match(seg)) and seg not in ("hui-card-feature$", "hui-card-features$")
+    return pattern == seg
+
+
+def nested_outside(standard: dict[str, Any], style: dict[str, Any]) -> list[str]:
+    """Verschachtelte card_mod-Pfade (``style`` als Objekt), die die App nicht übernimmt (Anzeige: erstes Glied)."""
+    allowed = (standard.get("nested") or {}).get("card_mod") if isinstance(standard.get("nested"), dict) else None
+    if not isinstance(allowed, dict):
+        return sorted(k for k in style if isinstance(k, str) and k != ".")
+    patterns = [p.split("/") for p in allowed if isinstance(p, str)]
+    out: set[str] = set()
+
+    def ok(path: list[str]) -> bool:
+        return any(len(p) == len(path) and all(_seg_matches(a, b) for a, b in zip(p, path)) for p in patterns)
+
+    def walk(node: Any, path: list[str]) -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if isinstance(k, str):
+                    walk(v, [*path, _seg(k)])
+        elif path and not ok(path):
+            out.add(" › ".join(path))
+
+    for k, v in style.items():
+        if isinstance(k, str) and k != ".":
+            walk(v, [_seg(k)])
+    return sorted(out)
+
+
 def outside(standard: dict[str, Any], source: str, value: Any) -> dict[str, list[str]]:
     """Einträge außerhalb des Standards für ``source`` (card_mod | bubble); leere Listen, wenn alles passt."""
     res: dict[str, list[str]] = {"prop": [], "sel": [], "tpl": [], "nested": []}
     if source == "card_mod":
         style = value.get("style") if isinstance(value, dict) else None
         if isinstance(style, dict):
-            # verschachtelte card-mod-Stile (Shadow-DOM-Pfade mit $) liegen außerhalb des Standards
-            res["nested"] = sorted(k for k in style if isinstance(k, str) and k != ".")
+            # verschachtelte card-mod-Stile (Shadow-DOM-Pfade mit $): nur die Pfade, die die App nennt (ab 3.2.4b4,
+            # Stil-Standard ``nested``), sonst alle außer "."
+            res["nested"] = nested_outside(standard, style)
             css = style.get(".") if isinstance(style.get("."), str) else ""
         else:
             css = style if isinstance(style, str) else ""

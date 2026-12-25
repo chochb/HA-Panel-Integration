@@ -16,6 +16,10 @@ HA Panel disegna in modo nativo **202 tipi di card**: card di Home Assistant, ca
 >
 > **UIX** (successore di card-mod): `uix:` funziona come `card_mod:` (`uix:` prevale se sono impostati entrambi), gli stili del tema `uix-card`, `uix-badge` e `uix-root` come i corrispondenti `card-mod-*` – dall’app 3.3.1 / integrazione 3.1.0.
 >
+> **Stili per le funzioni della tile** (dall’app 3.4.4b4): i percorsi verso le funzioni di una scheda – `hui-card-features $` › `hui-card-feature $` › funzione `$` (es. `hui-cover-open-close-card-feature $`, `spook-action-buttons-feature $`), al loro interno `ha-control-button $` o `ha-control-select $` – vengono applicati: `--control-button-background-color`, `--control-button-background-opacity`, `--control-button-icon-color`, `.button:disabled`, `--control-select-background(-opacity)`, `color` e `background`/`color` sui pulsanti Spook. Le condizioni Jinja seguono l’entità in tempo reale. Altri percorsi annidati non vengono ripresi (avviso nel controllo della dashboard).
+>
+> **UIX Forge** (dall’app 3.4.4b4): `custom:uix-forge` con `forge.mold: card` viene disegnata in modo nativo. La foundry arriva dall’integrazione UIX (*Manage UI foundries*, anche `global`/`global_card`) e viene unita alla scheda come in UIX; Home Assistant elabora il Jinja dell’elemento (`{{ config.entity }}`), gli stili UIX funzionano come sopra. Non applicati: sparks, macros, template annidati (`<< >>`), altri molds.
+>
 > **Date e orari** seguono il tuo profilo Home Assistant come il browser (dall’app 3.3.2): lingua, formato ora (12/24 h), formato data (ordine o personalizzato), primo giorno della settimana e fuso orario (server o locale). I tempi relativi («3 minuti fa», «ieri») usano le stesse soglie di HA; i timestamp vengono letti in ogni variante HA (spazio o `T`, con o senza fuso, solo data). Le card HACS e M3 mantengono l’aspetto della card originale.
 >
 > **m3-nav-card e card_mod sulle voci** (dall’app 3.3.4): le regole per `.item`, `.item:first-child`, `.item:last-child` e `.item:nth-child(n)` con `background-image: linear-gradient(…)` più `background-size`, `background-position` e `background-repeat` vengono disegnate come nel browser, ad es. un sottile separatore prima dell’ultima voce. Altre immagini (`url(…)`, gradienti radiali) non vengono lette.
@@ -376,7 +380,7 @@ Generato dal codice dell’app; ultima versione stabile: **3.3.7**. Le card con 
 
 - **Since:** app 1.44
 - **Options:** `image`, `image_entity`, `camera_image`, `camera_view`, `elements`, `title`, `aspect_ratio`, `theme`, `state_filter`, `dark_mode_image`, `dark_mode_filter`, `entity`, `state_image`
-- **Partly:** `elements` – Supported: state-icon, state-label, state-badge, icon, service-button, image, conditional; style: left, top, transform, color, font-size
+- **Partly:** `elements` – Supported: state-icon, state-label, state-badge, icon, service-button, image (also SVG: shapes, gradients, style classes, simple text; no SVG animations, filters or embedded images), conditional; style: left, top, right, bottom, transform translate, width, height, color, font-size, font-weight, text-align, line-height, padding, background, border, border-radius, opacity, filter, --mdc-icon-size (px, %, em, vw, vh, calc, min, max, clamp); no card_mod, no CSS animations
 
 #### `picture-entity`
 

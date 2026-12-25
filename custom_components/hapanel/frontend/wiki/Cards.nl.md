@@ -16,6 +16,10 @@ HA Panel tekent **202 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 >
 > **UIX** (opvolger van card-mod): `uix:` werkt als `card_mod:` (`uix:` wint als beide zijn ingesteld), themastijlen `uix-card`, `uix-badge` en `uix-root` als hun `card-mod-*`-tegenhangers – vanaf app 3.3.1 / integratie 3.1.0.
 >
+> **Stijlen voor tegelfuncties** (vanaf app 3.4.4b4): paden naar de functies van een kaart – `hui-card-features $` › `hui-card-feature $` › functie `$` (bijv. `hui-cover-open-close-card-feature $`, `spook-action-buttons-feature $`), daarin `ha-control-button $` of `ha-control-select $` – worden overgenomen: `--control-button-background-color`, `--control-button-background-opacity`, `--control-button-icon-color`, `.button:disabled`, `--control-select-background(-opacity)`, `color` en `background`/`color` op Spook-knoppen. Jinja-voorwaarden volgen de entiteit live. Andere geneste paden neemt het display niet over (melding in de dashboardcontrole).
+>
+> **UIX Forge** (vanaf app 3.4.4b4): `custom:uix-forge` met `forge.mold: card` wordt native getekend. De foundry komt uit de UIX-integratie (*Manage UI foundries*, ook `global`/`global_card`) en wordt zoals bij UIX met de kaart samengevoegd; Home Assistant rendert de Jinja in het element (`{{ config.entity }}`), UIX-stijlen erin werken zoals hierboven. Niet overgenomen: sparks, macros, geneste sjablonen (`<< >>`), andere molds.
+>
 > **Datum en tijd** volgen je Home Assistant-profiel zoals de browser (vanaf app 3.3.2): taal, tijdnotatie (12/24 u), datumnotatie (volgorde of eigen), eerste weekdag en tijdzone (server of lokaal). Relatieve tijden ("3 minuten geleden", "gisteren") gebruiken dezelfde drempels als HA; tijdstempels worden in elke HA-schrijfwijze gelezen (spatie of `T`, met of zonder zone, alleen datum). HACS- en M3-kaarten houden het uiterlijk van hun originele kaart.
 >
 > **m3-nav-card en card_mod op de items** (vanaf app 3.3.4): regels voor `.item`, `.item:first-child`, `.item:last-child` en `.item:nth-child(n)` met `background-image: linear-gradient(…)` plus `background-size`, `background-position` en `background-repeat` worden getekend zoals in de browser, bijv. een dunne scheidingslijn voor het laatste item. Andere afbeeldingen (`url(…)`, radiale verlopen) worden niet gelezen.
@@ -376,7 +380,7 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.7**. Kaarten me
 
 - **Since:** app 1.44
 - **Options:** `image`, `image_entity`, `camera_image`, `camera_view`, `elements`, `title`, `aspect_ratio`, `theme`, `state_filter`, `dark_mode_image`, `dark_mode_filter`, `entity`, `state_image`
-- **Partly:** `elements` – Supported: state-icon, state-label, state-badge, icon, service-button, image, conditional; style: left, top, transform, color, font-size
+- **Partly:** `elements` – Supported: state-icon, state-label, state-badge, icon, service-button, image (also SVG: shapes, gradients, style classes, simple text; no SVG animations, filters or embedded images), conditional; style: left, top, right, bottom, transform translate, width, height, color, font-size, font-weight, text-align, line-height, padding, background, border, border-radius, opacity, filter, --mdc-icon-size (px, %, em, vw, vh, calc, min, max, clamp); no card_mod, no CSS animations
 
 #### `picture-entity`
 

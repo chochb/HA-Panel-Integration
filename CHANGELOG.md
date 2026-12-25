@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.4b4
+
+Works with app 3.3.4 and later; the supported nested styles need app 3.4.4b4.
+
+### Improvements
+
+- **Dashboard check and UIX/card_mod** (HA-Panel#83): nested style paths the display takes over – into tile features (`hui-card-features $` › `hui-card-feature $` › feature `$`, with `ha-control-button $`/`ha-control-select $`) and the tile/icon shadow parts (`ha-tile-info$`, `ha-tile-icon$` …) – are no longer reported as *outside the style standard*. Other nested paths keep the hint, now with the full path. The app names the supported paths itself (style standard), older apps keep the previous check.
+- **Wiki**: Cards explains feature styles and UIX Forge cards (7 languages).
 ## 3.2.4b3
 
 Works with app 3.3.4 and later; web content needs app 3.4.4b2, SVG and the new picture-elements styles need app 3.4.4b3.

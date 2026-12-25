@@ -16,6 +16,10 @@ HA Panel rysuje natywnie **202 typów kart**: karty Home Assistant, popularne ka
 >
 > **UIX** (następca card-mod): `uix:` działa jak `card_mod:` (`uix:` ma pierwszeństwo, gdy ustawione są oba), style motywu `uix-card`, `uix-badge` i `uix-root` jak ich odpowiedniki `card-mod-*` – od aplikacji 3.3.1 / integracji 3.1.0.
 >
+> **Style funkcji kafelka** (od aplikacji 3.4.4b4): ścieżki do funkcji karty – `hui-card-features $` › `hui-card-feature $` › funkcja `$` (np. `hui-cover-open-close-card-feature $`, `spook-action-buttons-feature $`), a w nich `ha-control-button $` lub `ha-control-select $` – są stosowane: `--control-button-background-color`, `--control-button-background-opacity`, `--control-button-icon-color`, `.button:disabled`, `--control-select-background(-opacity)`, `color` oraz `background`/`color` na przyciskach Spook. Warunki Jinja śledzą encję na żywo. Innych zagnieżdżonych ścieżek wyświetlacz nie przejmuje (wskazówka w sprawdzaniu pulpitu).
+>
+> **UIX Forge** (od aplikacji 3.4.4b4): `custom:uix-forge` z `forge.mold: card` jest rysowana natywnie. Foundry pochodzi z integracji UIX (*Manage UI foundries*, także `global`/`global_card`) i jest łączona z kartą jak w UIX; Home Assistant renderuje Jinja w elemencie (`{{ config.entity }}`), style UIX działają jak wyżej. Niestosowane: sparks, macros, zagnieżdżone szablony (`<< >>`), inne molds.
+>
 > **Daty i godziny** są zgodne z profilem Home Assistant jak w przeglądarce (od aplikacji 3.3.2): język, format godziny (12/24 h), format daty (kolejność lub własny), pierwszy dzień tygodnia i strefa czasowa (serwer lub lokalna). Czasy względne („3 minuty temu”, „wczoraj”) używają tych samych progów co HA; znaczniki czasu są odczytywane w każdym wariancie HA (spacja lub `T`, ze strefą lub bez, sama data). Karty HACS i M3 zachowują wygląd oryginalnej karty.
 >
 > **m3-nav-card i card_mod na pozycjach** (od aplikacji 3.3.4): reguły dla `.item`, `.item:first-child`, `.item:last-child` i `.item:nth-child(n)` z `background-image: linear-gradient(…)` oraz `background-size`, `background-position` i `background-repeat` są rysowane jak w przeglądarce, np. cienki separator przed ostatnią pozycją. Inne obrazy (`url(…)`, gradienty radialne) nie są odczytywane.
@@ -376,7 +380,7 @@ Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.3.7**. Karty oznac
 
 - **Since:** app 1.44
 - **Options:** `image`, `image_entity`, `camera_image`, `camera_view`, `elements`, `title`, `aspect_ratio`, `theme`, `state_filter`, `dark_mode_image`, `dark_mode_filter`, `entity`, `state_image`
-- **Partly:** `elements` – Supported: state-icon, state-label, state-badge, icon, service-button, image, conditional; style: left, top, transform, color, font-size
+- **Partly:** `elements` – Supported: state-icon, state-label, state-badge, icon, service-button, image (also SVG: shapes, gradients, style classes, simple text; no SVG animations, filters or embedded images), conditional; style: left, top, right, bottom, transform translate, width, height, color, font-size, font-weight, text-align, line-height, padding, background, border, border-radius, opacity, filter, --mdc-icon-size (px, %, em, vw, vh, calc, min, max, clamp); no card_mod, no CSS animations
 
 #### `picture-entity`
 

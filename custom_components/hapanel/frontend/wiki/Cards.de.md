@@ -16,6 +16,10 @@ HA Panel zeichnet **202 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 >
 > **UIX** (Nachfolger von card-mod): `uix:` wirkt wie `card_mod:` (`uix:` gewinnt, wenn beides gesetzt ist), Theme-Stile `uix-card`, `uix-badge` und `uix-root` wie ihre `card-mod-*`-Gegenstücke – ab App 3.3.1 / Integration 3.1.0.
 >
+> **Stile für Kachelfunktionen** (ab App 3.4.4b4): Pfade in die Funktionen einer Karte – `hui-card-features $` › `hui-card-feature $` › Funktion `$` (z. B. `hui-cover-open-close-card-feature $`, `spook-action-buttons-feature $`), darin `ha-control-button $` oder `ha-control-select $` – werden übernommen: `--control-button-background-color`, `--control-button-background-opacity`, `--control-button-icon-color`, `.button:disabled`, `--control-select-background(-opacity)`, `color` sowie `background`/`color` an Spook-Tasten. Jinja-Bedingungen folgen der Entität live. Andere verschachtelte Pfade übernimmt das Display nicht (Hinweis in der Dashboard-Prüfung).
+>
+> **UIX Forge** (ab App 3.4.4b4): `custom:uix-forge` mit `forge.mold: card` wird nativ gezeichnet. Die Foundry kommt aus der UIX-Integration (*Manage UI foundries*, auch `global`/`global_card`) und wird wie bei UIX mit der Karte zusammengeführt; Jinja im Element (`{{ config.entity }}`) rendert Home Assistant, UIX-Stile darin wirken wie oben. Nicht übernommen: Sparks, Macros, verschachtelte Vorlagen (`<< >>`), andere Molds.
+>
 > **Datum und Uhrzeit** folgen deinem Home-Assistant-Profil wie im Browser (ab App 3.3.2): Sprache, Zeitformat (12/24 h), Datumsformat (Reihenfolge oder eigenes), erster Wochentag und Zeitzone (Server oder lokal). Relative Zeiten („vor 3 Minuten“, „gestern“) nutzen dieselben Schwellen wie HA; Zeitstempel werden in jeder HA-Schreibweise gelesen (mit Leerzeichen oder `T`, mit oder ohne Zone, nur Datum). HACS- und M3-Karten behalten das Aussehen ihrer Originalkarte.
 >
 > **m3-nav-card und card_mod auf den Einträgen** (ab App 3.3.4): Regeln für `.item`, `.item:first-child`, `.item:last-child` und `.item:nth-child(n)` mit `background-image: linear-gradient(…)` sowie `background-size`, `background-position` und `background-repeat` werden wie im Browser gezeichnet, z. B. ein dünner Trenner vor dem letzten Eintrag. Andere Bilder (`url(…)`, radiale Verläufe) werden nicht gelesen.
@@ -376,7 +380,7 @@ Aus dem App-Code erzeugt; neueste stabile App-Version: **3.3.7**. Mit *(beta)* m
 
 - **Since:** app 1.44
 - **Options:** `image`, `image_entity`, `camera_image`, `camera_view`, `elements`, `title`, `aspect_ratio`, `theme`, `state_filter`, `dark_mode_image`, `dark_mode_filter`, `entity`, `state_image`
-- **Partly:** `elements` – Supported: state-icon, state-label, state-badge, icon, service-button, image, conditional; style: left, top, transform, color, font-size
+- **Partly:** `elements` – Supported: state-icon, state-label, state-badge, icon, service-button, image (also SVG: shapes, gradients, style classes, simple text; no SVG animations, filters or embedded images), conditional; style: left, top, right, bottom, transform translate, width, height, color, font-size, font-weight, text-align, line-height, padding, background, border, border-radius, opacity, filter, --mdc-icon-size (px, %, em, vw, vh, calc, min, max, clamp); no card_mod, no CSS animations
 
 #### `picture-entity`
 
