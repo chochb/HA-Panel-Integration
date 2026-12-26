@@ -52,7 +52,7 @@ Pantalla › Tiempos controla cuándo se inicia el salvapantallas y cuándo se a
 
 Las fotos vienen de una fuente: fotos del tiempo libres (HA Panel o Pixabay), tus carpetas de medios de HA o entidades de imagen y cámara.
 
-El tiempo animado (fuente Tiempo) compone la imagen en cuatro capas: la foto al fondo, delante el tiempo en profundidad, luego un cristal transparente con gotas, regueros o polvo, y delante el reloj y la información. La foto se tiñe según el tiempo. Vista previa: Fotos › Vista previa › Ver fotos.
+El tiempo animado (fuente Tiempo) compone la imagen en cuatro capas: la foto al fondo, delante el tiempo en profundidad, luego un cristal transparente con gotas, regueros o polvo, y delante el reloj y la información. La foto se tiñe según el tiempo. Vista previa: Fotos › Vista previa › Ver fotos; *Ver en la pantalla* hace que la pantalla lo dibuje con el tiempo elegido.
 
 Cambio de foto por tiempo, al cambiar la hora del día y el tiempo, combinables. La hora del día sigue al sol en 6 etapas. Asigna tus fotos por subcarpeta o nombre de archivo: morgendaemmerung, sonnenaufgang (o morgen), tag, sonnenuntergang (o abend), abenddaemmerung, nacht. Si falta una etapa, se usa la más general, luego fotos sin esa palabra.
 

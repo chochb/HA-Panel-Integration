@@ -52,7 +52,7 @@ Ekran › Czas określa, kiedy uruchamia się wygaszacz i kiedy ekran się wył�
 
 Zdjęcia pochodzą z jednego źródła: darmowe zdjęcia pogody (HA Panel lub Pixabay), własne foldery z mediów HA albo encje obrazu i kamery.
 
-Ruchoma pogoda (źródło Pogoda) buduje obraz z czterech warstw: z tyłu zdjęcie, przed nim pogoda w głębi, potem przezroczysta szyba z kroplami, smugami lub kurzem, a na wierzchu zegar i informacje. Zdjęcie jest barwione zgodnie z pogodą. Podgląd: Zdjęcia › Podgląd › Pokaż zdjęcia.
+Ruchoma pogoda (źródło Pogoda) buduje obraz z czterech warstw: z tyłu zdjęcie, przed nim pogoda w głębi, potem przezroczysta szyba z kroplami, smugami lub kurzem, a na wierzchu zegar i informacje. Zdjęcie jest barwione zgodnie z pogodą. Podgląd: Zdjęcia › Podgląd › Pokaż zdjęcia; *Pokaż na wyświetlaczu* każe wyświetlaczowi narysować go z wybraną pogodą.
 
 Zmiana zdjęć według czasu, przy zmianie pory dnia i pogody, dowolnie łączone. Pora dnia podąża za słońcem w 6 etapach. Własne zdjęcia przypisujesz podfolderem lub nazwą pliku: morgendaemmerung, sonnenaufgang (lub morgen), tag, sonnenuntergang (lub abend), abenddaemmerung, nacht. Gdy brakuje etapu, używany jest ogólniejszy, potem zdjęcia bez takiego słowa.
 

@@ -1237,8 +1237,6 @@
   "Ohne Cover: Schoner-Foto": "Bez obalu: fotka šetriča",
   "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "Ak prehrávanie nemá obal, namiesto tmavého pozadia presvitá za sklom fotka a animácia počasia šetriča.",
   "Abend": "Večer",
-  "Am Display ausgeschaltet (Wetter-Darstellung › Bewegtes Wetter).": "Na displeji vypnuté (Zobrazenie počasia › Animované počasie).",
-  "Bewegtes Wetter: {0}": "Animované počasie: {0}",
   "Fotos ansehen": "Zobraziť fotky",
   "Frühling": "Jar",
   "Gemäßigte Zone": "Mierne pásmo",
@@ -1246,7 +1244,6 @@
   "Herbst": "Jeseň",
   "Jahreszeit": "Ročné obdobie",
   "Keine passenden Fotos. Am Display kommt dann die nächstgröbere Auswahl.": "Žiadne vhodné fotky. Displej potom použije ďalší širší výber.",
-  "Läuft am Display hinter der Glasscheibe über dem Foto. Aufnahme vom Display.": "Beží na displeji za sklom nad fotkou. Záznam z displeja.",
   "Morgen": "Ráno",
   "Polargebiet": "Polárna oblasť",
   "Quelle: {0}. Dieselbe Auswahl wie am Display; Schlagworte farbig nach dem Grund, warum das Foto passt.": "Zdroj: {0}. Rovnaký výber ako na displeji; štítky farebne podľa dôvodu, prečo fotka sedí.",
@@ -1259,7 +1256,7 @@
   "Vorschau der Fotos": "Náhľad fotiek",
   "Winter": "Zima",
   "Zeigt das Foto nie wieder": "Túto fotku už nikdy nezobrazí",
-  "Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv) und die Wetteranimation. Das Display muss dafür nicht laufen.": "Zobrazí fotky, z ktorých šetrič vyberá, s ich štítkami (počasie, denná doba, ročné obdobie, oblasť, motív) a animáciu počasia. Displej nemusí bežať.",
+  "Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv). Das Display muss dafür nicht laufen; „Am Display ansehen“ zeigt dort das Ergebnis mit bewegtem Wetter.": "Zobrazí fotky, z ktorých šetrič vyberá, s ich štítkami (počasie, denná doba, ročné obdobie, región, motív). Displej nemusí bežať; „Zobraziť na displeji“ tam ukáže výsledok s pohyblivým počasím.",
   "{0} Fotos": "{0} fotiek",
   "Bild, Tageszeit": "Obrázok, denná doba",
   "Jedes Wetter": "Akékoľvek počasie",
@@ -1416,5 +1413,8 @@
   "Position am Cover": "Poloha pri obale",
   "Auf dem Rand": "Na okraji",
   "Mittig auf dem oberen bzw. unteren Rand des Covers statt innen.": "V strede horného alebo dolného okraja obalu namiesto vnútri.",
-  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Bez HOMEii Flow Engine HA Panel nerozpozná prehrávaný playlist: ťuknutie potom otvorí zoznam všetkých playlistov. Rozhlasové stanice a albumy fungujú aj bez neho."
+  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Bez HOMEii Flow Engine HA Panel nerozpozná prehrávaný playlist: ťuknutie potom otvorí zoznam všetkých playlistov. Rozhlasové stanice a albumy fungujú aj bez neho.",
+  "So sieht es am Display aus": "Takto to vyzerá na displeji",
+  "Das Display zeichnet den Schoner mit diesem Wetter, dieser Tageszeit und einem dieser Fotos, mit bewegtem Wetter und Glasscheibe wie eingestellt.": "Displej nakreslí šetrič s týmto počasím, touto dennou dobou a jednou z týchto fotiek, s pohyblivým počasím a sklom podľa nastavenia.",
+  "Am Display ansehen": "Zobraziť na displeji"
 }

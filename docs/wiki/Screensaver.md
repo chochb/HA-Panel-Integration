@@ -52,7 +52,7 @@ Screen › Timing controls when the screensaver starts and when the screen turns
 
 Photos come from one source: free weather photos (HA Panel or Pixabay), your own folders from HA media, or image and camera entities.
 
-Moving weather (source Weather) builds the picture in four layers: the photo at the back, the weather in depth in front of it, then a clear pane of glass with drops, streaks or dust, and the clock and infos in front. The photo is tinted to match the weather. Preview: Photos › Preview › View photos.
+Moving weather (source Weather) builds the picture in four layers: the photo at the back, the weather in depth in front of it, then a clear pane of glass with drops, streaks or dust, and the clock and infos in front. The photo is tinted to match the weather. Preview: Photos › Preview › View photos; *View on display* there has the display draw it with the chosen weather.
 
 Change photos by time, on time-of-day and on weather change, in any combination. Time of day follows the sun in 6 stages. Assign your own photos by subfolder or file name: morgendaemmerung, sonnenaufgang (or morgen), tag, sonnenuntergang (or abend), abenddaemmerung, nacht. If a stage is missing, the next coarser one is used, then photos without such a word.
 

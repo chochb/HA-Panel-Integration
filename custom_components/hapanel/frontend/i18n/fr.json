@@ -1237,8 +1237,6 @@
   "Ohne Cover: Schoner-Foto": "Sans pochette : photo de l'écran de veille",
   "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "Si la lecture n'a pas de pochette, la photo et l'animation météo de l'écran de veille apparaissent derrière une vitre au lieu du fond sombre.",
   "Abend": "Soir",
-  "Am Display ausgeschaltet (Wetter-Darstellung › Bewegtes Wetter).": "Désactivé sur l’écran (Affichage météo › Météo animée).",
-  "Bewegtes Wetter: {0}": "Météo animée : {0}",
   "Fotos ansehen": "Voir les photos",
   "Frühling": "Printemps",
   "Gemäßigte Zone": "Zone tempérée",
@@ -1246,7 +1244,6 @@
   "Herbst": "Automne",
   "Jahreszeit": "Saison",
   "Keine passenden Fotos. Am Display kommt dann die nächstgröbere Auswahl.": "Aucune photo correspondante. L’écran utilise alors la sélection plus large suivante.",
-  "Läuft am Display hinter der Glasscheibe über dem Foto. Aufnahme vom Display.": "S’affiche sur l’écran derrière la vitre, par-dessus la photo. Enregistré sur un écran.",
   "Morgen": "Matin",
   "Polargebiet": "Région polaire",
   "Quelle: {0}. Dieselbe Auswahl wie am Display; Schlagworte farbig nach dem Grund, warum das Foto passt.": "Source : {0}. Même sélection que sur l’écran ; mots-clés colorés selon la raison pour laquelle la photo convient.",
@@ -1259,7 +1256,7 @@
   "Vorschau der Fotos": "Aperçu des photos",
   "Winter": "Hiver",
   "Zeigt das Foto nie wieder": "Ne montre plus jamais cette photo",
-  "Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv) und die Wetteranimation. Das Display muss dafür nicht laufen.": "Affiche les photos parmi lesquelles l’économiseur choisit, avec leurs mots-clés (météo, moment de la journée, saison, région, sujet), et l’animation météo. L’écran n’a pas besoin d’être actif.",
+  "Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv). Das Display muss dafür nicht laufen; „Am Display ansehen“ zeigt dort das Ergebnis mit bewegtem Wetter.": "Affiche les photos parmi lesquelles l’économiseur choisit, avec leurs mots-clés (météo, moment de la journée, saison, région, sujet). L’écran n’a pas besoin d’être allumé ; « Voir sur l’écran » y montre le résultat avec la météo animée.",
   "{0} Fotos": "{0} photos",
   "Bild, Tageszeit": "Image, moment de la journée",
   "Jedes Wetter": "Toute météo",
@@ -1416,5 +1413,8 @@
   "Position am Cover": "Position sur la pochette",
   "Auf dem Rand": "Sur le bord",
   "Mittig auf dem oberen bzw. unteren Rand des Covers statt innen.": "Centré sur le bord supérieur ou inférieur de la pochette au lieu de l’intérieur.",
-  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Sans le HOMEii Flow Engine, HA Panel ne peut pas reconnaître la playlist en cours : un toucher ouvre alors la liste de toutes les playlists. Les stations et les albums fonctionnent sans."
+  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Sans le HOMEii Flow Engine, HA Panel ne peut pas reconnaître la playlist en cours : un toucher ouvre alors la liste de toutes les playlists. Les stations et les albums fonctionnent sans.",
+  "So sieht es am Display aus": "Rendu sur l’écran",
+  "Das Display zeichnet den Schoner mit diesem Wetter, dieser Tageszeit und einem dieser Fotos, mit bewegtem Wetter und Glasscheibe wie eingestellt.": "L’écran dessine l’économiseur avec cette météo, ce moment de la journée et une de ces photos, avec la météo animée et la vitre selon les réglages.",
+  "Am Display ansehen": "Voir sur l’écran"
 }

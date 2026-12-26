@@ -1237,8 +1237,6 @@
   "Ohne Cover: Schoner-Foto": "Zonder hoes: schermbeveiligingsfoto",
   "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "Heeft het afspelen geen hoes, dan schijnen foto en weeranimatie van de schermbeveiliging achter glas door in plaats van de donkere achtergrond.",
   "Abend": "Avond",
-  "Am Display ausgeschaltet (Wetter-Darstellung › Bewegtes Wetter).": "Uitgeschakeld op het display (Weerweergave › Bewegend weer).",
-  "Bewegtes Wetter: {0}": "Bewegend weer: {0}",
   "Fotos ansehen": "Foto’s bekijken",
   "Frühling": "Lente",
   "Gemäßigte Zone": "Gematigde zone",
@@ -1246,7 +1244,6 @@
   "Herbst": "Herfst",
   "Jahreszeit": "Seizoen",
   "Keine passenden Fotos. Am Display kommt dann die nächstgröbere Auswahl.": "Geen passende foto’s. Het display valt dan terug op de volgende ruimere selectie.",
-  "Läuft am Display hinter der Glasscheibe über dem Foto. Aufnahme vom Display.": "Speelt op het display achter het glas over de foto. Opgenomen op een display.",
   "Morgen": "Ochtend",
   "Polargebiet": "Poolgebied",
   "Quelle: {0}. Dieselbe Auswahl wie am Display; Schlagworte farbig nach dem Grund, warum das Foto passt.": "Bron: {0}. Dezelfde selectie als op het display; trefwoorden gekleurd naar de reden waarom de foto past.",
@@ -1259,7 +1256,7 @@
   "Vorschau der Fotos": "Voorbeeld van foto’s",
   "Winter": "Winter",
   "Zeigt das Foto nie wieder": "Toont deze foto nooit meer",
-  "Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv) und die Wetteranimation. Das Display muss dafür nicht laufen.": "Toont de foto’s waaruit de schermbeveiliging kiest, met hun trefwoorden (weer, tijd van de dag, seizoen, regio, onderwerp), en de weeranimatie. Het display hoeft niet te draaien.",
+  "Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv). Das Display muss dafür nicht laufen; „Am Display ansehen“ zeigt dort das Ergebnis mit bewegtem Wetter.": "Toont de foto’s waaruit de schermbeveiliging kiest, met hun labels (weer, tijd van de dag, seizoen, regio, onderwerp). Het display hoeft niet te draaien; „Op display bekijken” toont daar het resultaat met bewegend weer.",
   "{0} Fotos": "{0} foto’s",
   "Bild, Tageszeit": "Afbeelding, tijd van de dag",
   "Jedes Wetter": "Elk weer",
@@ -1416,5 +1413,8 @@
   "Position am Cover": "Positie bij de cover",
   "Auf dem Rand": "Op de rand",
   "Mittig auf dem oberen bzw. unteren Rand des Covers statt innen.": "Gecentreerd op de boven- of onderrand van de cover in plaats van erbinnen.",
-  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Zonder de HOMEii Flow Engine kan HA Panel de spelende afspeellijst niet herkennen: tikken opent dan de lijst met alle afspeellijsten. Radiozenders en albums werken ook zonder."
+  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Zonder de HOMEii Flow Engine kan HA Panel de spelende afspeellijst niet herkennen: tikken opent dan de lijst met alle afspeellijsten. Radiozenders en albums werken ook zonder.",
+  "So sieht es am Display aus": "Zo ziet het eruit op het display",
+  "Das Display zeichnet den Schoner mit diesem Wetter, dieser Tageszeit und einem dieser Fotos, mit bewegtem Wetter und Glasscheibe wie eingestellt.": "Het display tekent de schermbeveiliging met dit weer, deze tijd van de dag en een van deze foto’s, met bewegend weer en glasplaat zoals ingesteld.",
+  "Am Display ansehen": "Op display bekijken"
 }

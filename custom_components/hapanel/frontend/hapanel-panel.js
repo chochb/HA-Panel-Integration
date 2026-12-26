@@ -540,8 +540,6 @@ const css = `
   .pv-tag.k-weather { background: rgba(33, 150, 243, .22); } .pv-tag.k-phase { background: rgba(156, 39, 176, .22); }
   .pv-tag.k-season { background: rgba(76, 175, 80, .25); } .pv-tag.k-zone { background: rgba(0, 150, 136, .25); }
   .pv-tag.k-motif { background: rgba(255, 152, 0, .25); } .pv-tag.k-other { opacity: .75; }
-  .pv-fx { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
-  .pv-fx img { width: 220px; max-width: 45%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #000; }
   .chip { border: 1px solid var(--divider-color); background: none; color: var(--primary-text-color); border-radius: 16px; padding: 6px 12px; cursor: pointer; font: inherit; }
   .chip.on { background: var(--primary-color); border-color: var(--primary-color); color: var(--text-primary-color, #fff); } .chip.on .muted { color: inherit; opacity: .8; }
   .lnk { background: none; border: 0; color: var(--primary-color); cursor: pointer; font: inherit; padding: 2px 4px; }
@@ -4081,9 +4079,9 @@ class HaPanelPanel extends HTMLElement {
         rows.push(this._row(this._t("Bildausschnitt"), { help: this._t("Füllen: Bild füllt die Fläche, Ränder werden abgeschnitten. Ganz zeigen: ganzes Bild, ggf. mit Rand.") },
           this._pick(v.photo_fit || "cover", [["cover", this._t("Füllen")], ["contain", this._t("Ganz zeigen")]], (x) => save({ photo_fit: x }))));
       }
-      // ab 3.1.7b1: Vorschau der Fotos mit Schlagworten und der Wetteranimation (ohne laufenden Schoner)
+      // ab 3.1.7b1: Vorschau der Fotos mit Schlagworten (ohne laufenden Schoner); ab 3.2.6b1 Absprung in die Schoner-Vorschau
       if (src === "weather" || src === "motif") rows.push(this._row(this._t("Vorschau"),
-        { help: this._t("Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv) und die Wetteranimation. Das Display muss dafür nicht laufen.") },
+        { help: this._t("Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv). Das Display muss dafür nicht laufen; „Am Display ansehen“ zeigt dort das Ergebnis mit bewegtem Wetter.") },
         this._el("button", { class: "t", onclick: () => this._photoPreview(d) }, this._t("Fotos ansehen"))));
       look.push(this._row(this._t("Hinterlegung"), { help: this._t("Damit Uhr und Texte auf hellen Fotos lesbar bleiben: getönte Kacheln hinter den Inhalten, ein weicher Verlauf (passt sich der Bildhelligkeit an) oder nichts") },
         this._pick(v.backdrop || "tiles", [["tiles", this._t("Kacheln")], ["scrim", this._t("Weicher Verlauf")], ["none", this._t("Keine")]], (x) => save({ backdrop: x }))));
@@ -4417,8 +4415,8 @@ class HaPanelPanel extends HTMLElement {
 
   /** ab 0.61.0b5: Pixabay-Schlüssel (für alle Displays), Prüfung beim Speichern. */
   // ab 3.1.7b1: Schoner-Vorschau – Bild vom Display mit dessen Werten, Varianten nur für die Vorschau
-  _saverPreview(d) {
-    this._sp = { dev: d.id, content: "", music: "", photo_source: "", weather_source: "", weather: "", phase: "", img: null, note: null, err: null, loading: false, seq: 0 };
+  _saverPreview(d, preset = {}) {
+    this._sp = { dev: d.id, content: "", music: "", photo_source: "", weather_source: "", weather: "", phase: "", img: null, note: null, err: null, loading: false, seq: 0, ...preset };
     this._openModal({ title: this._t("Vorschau des Schoners"), wide: true, body: () => this._spBody() });
     this._spLoad();
   }
@@ -4523,14 +4521,11 @@ class HaPanelPanel extends HTMLElement {
     if (pv.src !== "repo" && res?.local && (res.season || res.zone)) out.push(this._el("div", { class: "pv-ctx" },
       this._el("span", { class: "pv-tag k-season" }, `${this._t("Jahreszeit")}: ${res.season ? SEASON[res.season] : "–"}`),
       this._el("span", { class: "pv-tag k-zone" }, `${this._t("Region")}: ${ZONE[res.zone] || res.zone}`)));
-    // Wetteranimation: Aufnahme vom Display (Wiki-Bilder), so wie sie hinter der Glasscheibe läuft
-    const FX = { sunny: "sunny", "clear-night": "clear-night", partlycloudy: "partlycloudy", cloudy: "cloudy", fog: "fog", windy: "windy", rainy: "rainy",
-      pouring: "pouring", lightning: "lightning-rainy", "lightning-rainy": "lightning-rainy", snowy: "snowy", "snowy-rainy": "snowy", hail: "hail" };
-    if (pv.src !== "motif" && FX[pv.cond]) out.push(this._el("div", { class: "pv-fx" },
-      this._el("img", { src: `${WIKI_RAW}images/weather/${FX[pv.cond]}.webp`, alt: WN[pv.cond], loading: "lazy" }),
-      this._el("div", {}, this._el("b", {}, this._t("Bewegtes Wetter: {0}", WN[pv.cond])),
-        this._el("div", { class: "muted" }, v.weather_fx === false ? this._t("Am Display ausgeschaltet (Wetter-Darstellung › Bewegtes Wetter).")
-          : this._t("Läuft am Display hinter der Glasscheibe über dem Foto. Aufnahme vom Display.")))));
+    // ab 3.2.6b1 (HP-156): statt der alten Wiki-Aufnahme der Wetteranimation zeichnet das Display selbst –
+    // öffnet die Schoner-Vorschau mit diesem Wetter und dieser Tageszeit (aktueller Stand, eigene Fotos)
+    if (d) out.push(this._row(this._t("So sieht es am Display aus"),
+      { help: this._t("Das Display zeichnet den Schoner mit diesem Wetter, dieser Tageszeit und einem dieser Fotos, mit bewegtem Wetter und Glasscheibe wie eingestellt.") },
+      this._el("button", { class: "t", disabled: !d.online, title: d.online ? "" : this._t("Nicht verfügbar: Display getrennt."), onclick: () => this._pvOnDisplay(d) }, this._t("Am Display ansehen"))));
     if (pv.loading) out.push(this._el("div", { class: "muted" }, this._t("Lädt …")));
     else if (pv.err) out.push(this._el("div", { class: "err" }, this._t("Fehler: {0}", pv.err)));
     if (!res || pv.loading) return out;
@@ -4556,6 +4551,18 @@ class HaPanelPanel extends HTMLElement {
       .map(([k, l]) => tag(l, k))));
     out.push(this._el("div", { class: "pv-grid" }, ...cards));
     return out;
+  }
+
+  // ab 3.2.6b1 (HP-156): von der Foto-Vorschau in die Schoner-Vorschau, Auswahl übernommen (nur für die Vorschau)
+  _pvOnDisplay(d) {
+    const pv = this._pv;
+    if (!pv) return;
+    const v = d.saver || {};
+    const preset = { content: v.content === "photos" ? "" : "photos", music: v.music_view ? "off" : "" };
+    if (pv.src === "motif") preset.photo_source = "motif";
+    else Object.assign(preset, { photo_source: "weather", weather_source: pv.src === "pixabay" ? "pixabay" : "repo", weather: pv.cond || "" });
+    if (pv.src !== "repo" || v.change_phase) preset.phase = pv.phase || "";
+    this._saverPreview(d, preset);
   }
 
   _pixabayRow() {

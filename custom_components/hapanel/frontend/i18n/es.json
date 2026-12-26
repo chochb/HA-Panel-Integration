@@ -1237,8 +1237,6 @@
   "Ohne Cover: Schoner-Foto": "Sin portada: foto del salvapantallas",
   "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "Si la reproducción no tiene portada, la foto y la animación del tiempo del salvapantallas se ven tras un cristal en lugar del fondo oscuro.",
   "Abend": "Tarde",
-  "Am Display ausgeschaltet (Wetter-Darstellung › Bewegtes Wetter).": "Desactivado en la pantalla (Visualización del tiempo › Tiempo animado).",
-  "Bewegtes Wetter: {0}": "Tiempo animado: {0}",
   "Fotos ansehen": "Ver fotos",
   "Frühling": "Primavera",
   "Gemäßigte Zone": "Zona templada",
@@ -1246,7 +1244,6 @@
   "Herbst": "Otoño",
   "Jahreszeit": "Estación",
   "Keine passenden Fotos. Am Display kommt dann die nächstgröbere Auswahl.": "No hay fotos adecuadas. La pantalla usa entonces la siguiente selección más amplia.",
-  "Läuft am Display hinter der Glasscheibe über dem Foto. Aufnahme vom Display.": "Se reproduce en la pantalla detrás del cristal sobre la foto. Grabado en una pantalla.",
   "Morgen": "Mañana",
   "Polargebiet": "Región polar",
   "Quelle: {0}. Dieselbe Auswahl wie am Display; Schlagworte farbig nach dem Grund, warum das Foto passt.": "Fuente: {0}. La misma selección que en la pantalla; etiquetas coloreadas según el motivo por el que encaja la foto.",
@@ -1259,7 +1256,7 @@
   "Vorschau der Fotos": "Vista previa de fotos",
   "Winter": "Invierno",
   "Zeigt das Foto nie wieder": "No vuelve a mostrar esta foto",
-  "Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv) und die Wetteranimation. Das Display muss dafür nicht laufen.": "Muestra las fotos entre las que elige el salvapantallas, con sus etiquetas (tiempo, momento del día, estación, región, tema) y la animación del tiempo. La pantalla no tiene que estar activa.",
+  "Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv). Das Display muss dafür nicht laufen; „Am Display ansehen“ zeigt dort das Ergebnis mit bewegtem Wetter.": "Muestra las fotos entre las que elige el salvapantallas, con sus etiquetas (tiempo, momento del día, estación, región, motivo). La pantalla no tiene que estar en marcha; «Ver en la pantalla» muestra allí el resultado con el tiempo animado.",
   "{0} Fotos": "{0} fotos",
   "Bild, Tageszeit": "Imagen, momento del día",
   "Jedes Wetter": "Cualquier tiempo",
@@ -1416,5 +1413,8 @@
   "Position am Cover": "Posición en la carátula",
   "Auf dem Rand": "Sobre el borde",
   "Mittig auf dem oberen bzw. unteren Rand des Covers statt innen.": "Centrado sobre el borde superior o inferior de la carátula en lugar de dentro.",
-  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Sin HOMEii Flow Engine, HA Panel no puede reconocer la lista en reproducción: al tocar se abre la lista de todas las listas. Emisoras y álbumes funcionan sin él."
+  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Sin HOMEii Flow Engine, HA Panel no puede reconocer la lista en reproducción: al tocar se abre la lista de todas las listas. Emisoras y álbumes funcionan sin él.",
+  "So sieht es am Display aus": "Así se ve en la pantalla",
+  "Das Display zeichnet den Schoner mit diesem Wetter, dieser Tageszeit und einem dieser Fotos, mit bewegtem Wetter und Glasscheibe wie eingestellt.": "La pantalla dibuja el salvapantallas con este tiempo, este momento del día y una de estas fotos, con el tiempo animado y el cristal según la configuración.",
+  "Am Display ansehen": "Ver en la pantalla"
 }

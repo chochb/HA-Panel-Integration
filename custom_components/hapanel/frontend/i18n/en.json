@@ -1237,8 +1237,6 @@
   "Ohne Cover: Schoner-Foto": "Without cover: screensaver photo",
   "Hat die Wiedergabe kein Cover, scheinen Foto und Wetteranimation des Schoners hinter Glas durch statt des dunklen Grunds.": "If the playback has no cover, the screensaver's photo and weather animation show behind glass instead of the dark background.",
   "Abend": "Evening",
-  "Am Display ausgeschaltet (Wetter-Darstellung › Bewegtes Wetter).": "Switched off on the display (Weather display › Animated weather).",
-  "Bewegtes Wetter: {0}": "Animated weather: {0}",
   "Fotos ansehen": "View photos",
   "Frühling": "Spring",
   "Gemäßigte Zone": "Temperate zone",
@@ -1246,7 +1244,6 @@
   "Herbst": "Autumn",
   "Jahreszeit": "Season",
   "Keine passenden Fotos. Am Display kommt dann die nächstgröbere Auswahl.": "No matching photos. The display then falls back to the next broader selection.",
-  "Läuft am Display hinter der Glasscheibe über dem Foto. Aufnahme vom Display.": "Plays on the display behind the glass pane over the photo. Recorded on a display.",
   "Morgen": "Morning",
   "Polargebiet": "Polar region",
   "Quelle: {0}. Dieselbe Auswahl wie am Display; Schlagworte farbig nach dem Grund, warum das Foto passt.": "Source: {0}. Same selection as on the display; tags are coloured by the reason the photo matches.",
@@ -1259,7 +1256,7 @@
   "Vorschau der Fotos": "Photo preview",
   "Winter": "Winter",
   "Zeigt das Foto nie wieder": "Never shows this photo again",
-  "Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv) und die Wetteranimation. Das Display muss dafür nicht laufen.": "Shows the photos the screensaver picks from, with their tags (weather, time of day, season, region, subject), and the weather animation. The display does not need to be running.",
+  "Zeigt die Fotos, aus denen der Schoner wählt, mit ihren Schlagworten (Wetter, Tageszeit, Jahreszeit, Region, Motiv). Das Display muss dafür nicht laufen; „Am Display ansehen“ zeigt dort das Ergebnis mit bewegtem Wetter.": "Shows the photos the screensaver picks from, with their tags (weather, time of day, season, region, subject). The display does not need to be running; “View on display” shows the result there with animated weather.",
   "{0} Fotos": "{0} photos",
   "Bild, Tageszeit": "Image, time of day",
   "Jedes Wetter": "Any weather",
@@ -1416,5 +1413,8 @@
   "Position am Cover": "Position at the cover",
   "Auf dem Rand": "On the edge",
   "Mittig auf dem oberen bzw. unteren Rand des Covers statt innen.": "Centered on the top or bottom edge of the cover instead of inside.",
-  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Without the HOMEii Flow Engine, HA Panel cannot tell which playlist is playing: a tap then opens the list of all playlists. Radio stations and albums work without it."
+  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Without the HOMEii Flow Engine, HA Panel cannot tell which playlist is playing: a tap then opens the list of all playlists. Radio stations and albums work without it.",
+  "So sieht es am Display aus": "How it looks on the display",
+  "Das Display zeichnet den Schoner mit diesem Wetter, dieser Tageszeit und einem dieser Fotos, mit bewegtem Wetter und Glasscheibe wie eingestellt.": "The display draws the screensaver with this weather, this time of day and one of these photos, with animated weather and glass pane as set.",
+  "Am Display ansehen": "View on display"
 }

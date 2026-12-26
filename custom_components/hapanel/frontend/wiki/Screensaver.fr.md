@@ -52,7 +52,7 @@ Après le délai d’inactivité, la veille remplace le tableau de bord par une 
 
 Les photos viennent d'une source : photos météo libres (HA Panel ou Pixabay), vos dossiers des médias HA ou des entités image et caméra.
 
-La météo animée (source Météo) compose l'image en quatre couches : la photo à l'arrière, la météo en profondeur devant, puis une vitre claire avec gouttes, traînées ou poussière, et l'horloge et les infos au premier plan. La photo est teintée selon la météo. Aperçu : Photos › Aperçu › Voir les photos.
+La météo animée (source Météo) compose l'image en quatre couches : la photo à l'arrière, la météo en profondeur devant, puis une vitre claire avec gouttes, traînées ou poussière, et l'horloge et les infos au premier plan. La photo est teintée selon la météo. Aperçu : Photos › Aperçu › Voir les photos ; *Voir sur l’écran* y fait dessiner le résultat par l’écran avec la météo choisie.
 
 Changement de photo selon le temps, au changement de moment de la journée et de météo, combinables. Le moment suit le soleil en 6 étapes. Classez vos photos par sous-dossier ou nom de fichier : morgendaemmerung, sonnenaufgang (ou morgen), tag, sonnenuntergang (ou abend), abenddaemmerung, nacht. Si une étape manque, la plus proche plus large est utilisée, puis les photos sans ce mot.
 

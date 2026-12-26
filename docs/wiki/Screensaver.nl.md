@@ -52,7 +52,7 @@ Scherm › Timing bepaalt wanneer de schermbeveiliging start en wanneer het sche
 
 Foto's komen uit één bron: vrije weerfoto's (HA Panel of Pixabay), eigen mappen uit de media van HA of afbeeldings- en camera-entiteiten.
 
-Bewegend weer (bron Weer) bouwt het beeld in vier lagen: achteraan de foto, daarvoor het weer in de diepte, dan een heldere glasplaat met druppels, strepen of stof, vooraan klok en info. De foto krijgt een tint passend bij het weer. Voorbeeld: Foto's › Voorbeeld › Foto’s bekijken.
+Bewegend weer (bron Weer) bouwt het beeld in vier lagen: achteraan de foto, daarvoor het weer in de diepte, dan een heldere glasplaat met druppels, strepen of stof, vooraan klok en info. De foto krijgt een tint passend bij het weer. Voorbeeld: Foto's › Voorbeeld › Foto’s bekijken; *Op display bekijken* laat het display het daar tekenen met het gekozen weer.
 
 Fotowissel na tijd, bij wisseling van dagdeel en van weer, vrij te combineren. Het dagdeel volgt de zon in 6 stappen. Eigen foto's wijs je toe via submap of bestandsnaam: morgendaemmerung, sonnenaufgang (of morgen), tag, sonnenuntergang (of abend), abenddaemmerung, nacht. Ontbreekt een stap, dan komt de grovere, daarna foto's zonder zo'n woord.
 
