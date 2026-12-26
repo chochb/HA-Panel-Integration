@@ -26,7 +26,7 @@ Voor alle drie: voeg de diagnose en de **YAML van het dashboard** toe (dashboard
 
 ## Geheugen blijft groeien
 
-Vanaf app 3.4.5b6 bewaakt het display zijn eigen geheugen. Bereikt het geheugen na een opruimbeurt drie keer de waarde na de start (en minstens 48 MB meer), dan telt het op het display welke soorten objecten het geheugen vullen en bewaart het een **geheugenrapport**: klassenamen met aantal en grootte plus enkele interne tellers. Geen teksten, entiteiten of dashboardinhoud; de momentopname voor het tellen wordt meteen gewist. 15 minuten na de start ontstaat een vergelijkingsrapport. Een rapport pauzeert de app 1–3 seconden, hoogstens elke 6 uur.
+Vanaf app 3.4.5 bewaakt het display zijn eigen geheugen. Bereikt het geheugen na een opruimbeurt drie keer de waarde na de start (en minstens 48 MB meer), dan telt het op het display welke soorten objecten het geheugen vullen en bewaart het een **geheugenrapport**: klassenamen met aantal en grootte plus enkele interne tellers. Geen teksten, entiteiten of dashboardinhoud; de momentopname voor het tellen wordt meteen gewist. 15 minuten na de start ontstaat een vergelijkingsrapport. Een rapport pauzeert de app 1–3 seconden, hoogstens elke 6 uur.
 
 De rapporten staan in de diagnose (`memory_reports`) en in het app-log (regels met *Speicherbericht*). Wordt je display na uren traag of start het opnieuw, download dan de diagnose **voordat** je de app herstart.
 

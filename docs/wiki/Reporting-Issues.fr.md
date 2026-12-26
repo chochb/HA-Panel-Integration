@@ -26,7 +26,7 @@ Pour les trois : joignez les diagnostics et le **YAML du tableau de bord** (tabl
 
 ## La mémoire ne cesse d'augmenter
 
-Depuis l'app 3.4.5b6, l'écran surveille sa propre mémoire. Si la mémoire après un nettoyage atteint trois fois la valeur après le démarrage (et au moins 48 Mo de plus), il compte sur l'écran quels types d'objets la remplissent et garde un **rapport mémoire** : noms de classes avec nombre et taille, plus quelques compteurs internes. Aucun texte, entité ni contenu de tableau de bord ; l'instantané servant au comptage est supprimé aussitôt. Un rapport de comparaison est pris 15 minutes après le démarrage. Un rapport met l'app en pause 1 à 3 secondes, au plus toutes les 6 heures.
+Depuis l'app 3.4.5, l'écran surveille sa propre mémoire. Si la mémoire après un nettoyage atteint trois fois la valeur après le démarrage (et au moins 48 Mo de plus), il compte sur l'écran quels types d'objets la remplissent et garde un **rapport mémoire** : noms de classes avec nombre et taille, plus quelques compteurs internes. Aucun texte, entité ni contenu de tableau de bord ; l'instantané servant au comptage est supprimé aussitôt. Un rapport de comparaison est pris 15 minutes après le démarrage. Un rapport met l'app en pause 1 à 3 secondes, au plus toutes les 6 heures.
 
 Les rapports se trouvent dans les diagnostics (`memory_reports`) et dans le journal de l'app (lignes avec *Speicherbericht*). Si l'écran ralentit ou redémarre après quelques heures, téléchargez les diagnostics **avant** de redémarrer l'app.
 

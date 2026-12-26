@@ -26,7 +26,7 @@ Für alle drei: Diagnose und das **YAML des Dashboards** anhängen (Dashboard �
 
 ## Speicher wächst immer weiter
 
-Ab App 3.4.5b6 beobachtet das Display seinen eigenen Speicher. Erreicht der Speicher nach dem Aufräumen das Dreifache des Werts nach dem Start (und mindestens 48 MB mehr), zählt es auf dem Display, welche Arten von Objekten den Speicher füllen, und legt einen **Speicherbericht** an: Klassennamen mit Anzahl und Größe plus einige interne Zähler. Keine Texte, Entitäten oder Dashboard-Inhalte; der Schnappschuss zum Zählen wird sofort gelöscht. 15 Minuten nach dem Start entsteht ein Vergleichsbericht. Ein Bericht hält die App 1–3 Sekunden an, höchstens alle 6 Stunden.
+Ab App 3.4.5 beobachtet das Display seinen eigenen Speicher. Erreicht der Speicher nach dem Aufräumen das Dreifache des Werts nach dem Start (und mindestens 48 MB mehr), zählt es auf dem Display, welche Arten von Objekten den Speicher füllen, und legt einen **Speicherbericht** an: Klassennamen mit Anzahl und Größe plus einige interne Zähler. Keine Texte, Entitäten oder Dashboard-Inhalte; der Schnappschuss zum Zählen wird sofort gelöscht. 15 Minuten nach dem Start entsteht ein Vergleichsbericht. Ein Bericht hält die App 1–3 Sekunden an, höchstens alle 6 Stunden.
 
 Die Berichte stehen in der Diagnose (`memory_reports`) und im App-Log (Zeilen mit *Speicherbericht*). Wird dein Display nach Stunden langsam oder startet neu, lade die Diagnose herunter, **bevor** du die App neu startest.
 

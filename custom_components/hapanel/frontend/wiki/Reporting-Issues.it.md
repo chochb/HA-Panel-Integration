@@ -26,7 +26,7 @@ Per tutti e tre: allega la diagnostica e lo **YAML della dashboard** (dashboard 
 
 ## La memoria continua a crescere
 
-Dall'app 3.4.5b6 il display controlla la propria memoria. Se la memoria dopo una pulizia arriva al triplo del valore dopo l'avvio (e almeno 48 MB in più), conta sul display quali tipi di oggetti la riempiono e salva un **report memoria**: nomi di classe con numero e dimensione più alcuni contatori interni. Nessun testo, entità o contenuto della dashboard; l'istantanea usata per il conteggio viene cancellata subito. 15 minuti dopo l'avvio viene creato un report di confronto. Un report ferma l'app per 1–3 secondi, al massimo ogni 6 ore.
+Dall'app 3.4.5 il display controlla la propria memoria. Se la memoria dopo una pulizia arriva al triplo del valore dopo l'avvio (e almeno 48 MB in più), conta sul display quali tipi di oggetti la riempiono e salva un **report memoria**: nomi di classe con numero e dimensione più alcuni contatori interni. Nessun testo, entità o contenuto della dashboard; l'istantanea usata per il conteggio viene cancellata subito. 15 minuti dopo l'avvio viene creato un report di confronto. Un report ferma l'app per 1–3 secondi, al massimo ogni 6 ore.
 
 I report si trovano nella diagnostica (`memory_reports`) e nel log dell'app (righe con *Speicherbericht*). Se il display rallenta o si riavvia dopo ore, scarica la diagnostica **prima** di riavviare l'app.
 

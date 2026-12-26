@@ -26,7 +26,7 @@ Para los tres: adjunta los diagnósticos y el **YAML del panel** (panel › ⋮ 
 
 ## La memoria no deja de crecer
 
-Desde la app 3.4.5b6 la pantalla vigila su propia memoria. Si la memoria tras una limpieza llega al triple del valor tras el inicio (y al menos 48 MB más), cuenta en la pantalla qué tipos de objetos la llenan y guarda un **informe de memoria**: nombres de clase con cantidad y tamaño y algunos contadores internos. Sin textos, entidades ni contenido del panel; la instantánea usada para contar se borra enseguida. 15 minutos tras el inicio se crea un informe de comparación. Un informe pausa la app 1–3 segundos, como mucho cada 6 horas.
+Desde la app 3.4.5 la pantalla vigila su propia memoria. Si la memoria tras una limpieza llega al triple del valor tras el inicio (y al menos 48 MB más), cuenta en la pantalla qué tipos de objetos la llenan y guarda un **informe de memoria**: nombres de clase con cantidad y tamaño y algunos contadores internos. Sin textos, entidades ni contenido del panel; la instantánea usada para contar se borra enseguida. 15 minutos tras el inicio se crea un informe de comparación. Un informe pausa la app 1–3 segundos, como mucho cada 6 horas.
 
 Los informes están en los diagnósticos (`memory_reports`) y en el registro de la app (líneas con *Speicherbericht*). Si la pantalla se vuelve lenta o se reinicia tras horas, descarga los diagnósticos **antes** de reiniciar la app.
 

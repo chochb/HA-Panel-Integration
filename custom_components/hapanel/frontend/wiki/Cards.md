@@ -843,7 +843,7 @@ Generated from the app source; latest stable app version: **3.3.7**. Cards marke
 
 #### `custom:stack-in-card`
 
-- **Since:** app 3.4.5b4
+- **Since:** app 3.4.5
 - **Options:** `title`, `mode`, `cards`, `keep` (`background`, `box_shadow`, `border_radius`, `margin`, `outer_padding`)
 - **Partly:** Cards with their own surface (e.g. M3 Cards) keep their background inside the stack; `--keep-background` is read from the card's `card_mod` or theme
 

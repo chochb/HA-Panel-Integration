@@ -26,7 +26,7 @@ For all three: attach the diagnostics and the **YAML of the dashboard** (dashboa
 
 ## Memory keeps growing
 
-From app 3.4.5b6 the display watches its own memory. If the memory left after a cleanup reaches three times the value after start (and at least 48 MB more), it counts on the display which kinds of objects fill the memory and keeps a **memory report**: class names with counts and sizes plus a few internal counters. No texts, entities or dashboard content; the snapshot used for counting is deleted right away. A comparison report is taken 15 minutes after start. Taking a report pauses the app for 1–3 seconds, at most every 6 hours.
+From app 3.4.5 the display watches its own memory. If the memory left after a cleanup reaches three times the value after start (and at least 48 MB more), it counts on the display which kinds of objects fill the memory and keeps a **memory report**: class names with counts and sizes plus a few internal counters. No texts, entities or dashboard content; the snapshot used for counting is deleted right away. A comparison report is taken 15 minutes after start. Taking a report pauses the app for 1–3 seconds, at most every 6 hours.
 
 The reports are in the diagnostics (`memory_reports`) and in the app log (lines starting with *Speicherbericht*). If your display slows down or restarts after hours, attach the diagnostics from **before** you restart the app.
 

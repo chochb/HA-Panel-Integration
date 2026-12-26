@@ -3,6 +3,39 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.5
+
+Stable release of 3.2.5b1–3.2.5b3. Works with app 3.3.4 and later; the new options need app 3.4.5, app 3.4.5 recommended.
+
+### New features
+
+- **Screensaver › Playback › Content › Radio, playlist, album** (only with *Now playing*): shows the radio station, playlist or album of the playing track at the cover. **Show as** badge (icon and name) or mini cover (picture of the station or playlist – only when it differs from the track cover; albums always as badge), **Position at the cover** (top/bottom, left/center/right) and **On the edge**. With the app a tap opens the station list, the **playing playlist with its tracks** or the album. The playing playlist needs the HOMEii Flow Engine (Music Assistant does not pass it to Home Assistant); without it the settings show a hint and a tap opens the list of all playlists.
+- **Screensaver › Playback › Now playing › Position of live badges**: top edge (default), bottom edge or below clock and weather.
+- **Live badges › In the screensaver › Single row**: all badges of the screensaver in one row, icons only if they don't fit.
+- **Blueprint covers everything**: the script blueprint *HA Panel – Mitteilung, Live-Aktivität oder Karte* gets picture, sound, display as bar or badge, *ends by itself at state* (`end_when`), *text in the live badge* (`badge_text`, [#84](https://github.com/chochb/HA-Panel/pull/84)) and a section *Tap and hold* with entity, card type, card, card size, show card right away, tap action and hold action. Only action buttons still need YAML.
+
+### Improvements
+
+- **Screensaver › Layout › Burn-in protection**: moving clock and info every minute is now an option, off by default (the screensaver no longer jumps). Useful only for OLED displays.
+- `notify` action: `card` may be only the card type (e.g. `thermostat`); the notification's `entity_id` is filled in.
+
+### Optimizations
+
+- None in the integration.
+
+### Bug fixes
+
+- None in the integration; the app fixes are listed in its changelog.
+
+### Documentation (wiki, 7 languages)
+
+- [Notifications](https://github.com/chochb/HA-Panel-Integration/wiki/Notifications) restructured: quick start, blueprint fields, one table for what tap and hold open, live badges with `badge_text`, cards, all fields.
+- [Features](https://github.com/chochb/HA-Panel-Integration/wiki/Features): **wake word verification** (app 3.4.5, Home Assistant 2026.12, voice over ESPHome, [#85](https://github.com/chochb/HA-Panel/pull/85)) – which wake words HA can verify, that HA only asks again after the next connection when a wake word changes (restart the display), and the known issue that reloading the ESPHome entry resets wake word 2.
+- [Cards](https://github.com/chochb/HA-Panel-Integration/wiki/Cards): `custom:stack-in-card` drawn natively ([#86](https://github.com/chochb/HA-Panel/issues/86)).
+- [Reporting issues](https://github.com/chochb/HA-Panel-Integration/wiki/Reporting-Issues): memory report for growing memory ([#88](https://github.com/chochb/HA-Panel/issues/88)).
+- [Screensaver](https://github.com/chochb/HA-Panel-Integration/wiki/Screensaver): source at the cover, live badge position, single row, burn-in protection.
+- Version notes in the wiki point to 3.4.5 / 3.2.5 instead of the betas.
+
 ## 3.2.5b3
 
 Beta. Works with app 3.3.4 and later; the mini cover rule needs app 3.4.5b8.

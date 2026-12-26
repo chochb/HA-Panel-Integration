@@ -26,7 +26,7 @@ Dla wszystkich trzech: dołącz diagnostykę i **YAML pulpitu** (pulpit › ⋮ 
 
 ## Pamięć stale rośnie
 
-Od aplikacji 3.4.5b6 wyświetlacz pilnuje własnej pamięci. Gdy pamięć po sprzątaniu osiągnie trzykrotność wartości po starcie (i co najmniej 48 MB więcej), liczy na wyświetlaczu, jakie rodzaje obiektów ją zapełniają, i zapisuje **raport pamięci**: nazwy klas z liczbą i rozmiarem oraz kilka wewnętrznych liczników. Bez tekstów, encji i treści dashboardu; migawka do liczenia jest od razu usuwana. 15 minut po starcie powstaje raport porównawczy. Raport wstrzymuje aplikację na 1–3 sekundy, najwyżej co 6 godzin.
+Od aplikacji 3.4.5 wyświetlacz pilnuje własnej pamięci. Gdy pamięć po sprzątaniu osiągnie trzykrotność wartości po starcie (i co najmniej 48 MB więcej), liczy na wyświetlaczu, jakie rodzaje obiektów ją zapełniają, i zapisuje **raport pamięci**: nazwy klas z liczbą i rozmiarem oraz kilka wewnętrznych liczników. Bez tekstów, encji i treści dashboardu; migawka do liczenia jest od razu usuwana. 15 minut po starcie powstaje raport porównawczy. Raport wstrzymuje aplikację na 1–3 sekundy, najwyżej co 6 godzin.
 
 Raporty są w diagnostyce (`memory_reports`) i w logu aplikacji (wiersze z *Speicherbericht*). Jeśli wyświetlacz po kilku godzinach zwalnia lub się restartuje, pobierz diagnostykę **zanim** zrestartujesz aplikację.
 
