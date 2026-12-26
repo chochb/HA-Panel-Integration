@@ -130,7 +130,7 @@ The **Photos** card starts with the source; only its options are shown.
 
 | Source | Shows | Options |
 |---|---|---|
-| Weather | photos matching the current weather (needs a weather entity, card *Screensaver* › Weather) | photo source HA-Panel or Pixabay (+ motif), **Moving weather** (see below), **Forecast image** (off by default: a day photo for today's/tomorrow's forecast in rotation) |
+| Weather | photos matching the current weather (needs a weather entity, card *Screensaver* › Weather) | photo source HA-Panel or Pixabay (+ motif), **Moving weather** (see below) |
 | Theme | Pixabay photos on one or more topics, independent of the weather: nature, landscape, mountains, sea, forest, flowers, city, sky | topics (multi-select); needs a free Pixabay API key |
 | Own | HA media folders (also Immich or Google Photos via HA); image URL under *More sources* | folders |
 | Image entities | up to 8 `image.` / `camera.` entities | rotating or grid, refresh interval (new camera still), fill or show whole |

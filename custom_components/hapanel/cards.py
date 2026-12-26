@@ -40,7 +40,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "saver": {"saver": ("after", "content", "clock", "seconds", "date", "weather", "station_temperature", "station_humidity", "station_rain", "view", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion", "clock_backdrop", "clock_date", "clock_font", "clock_color", "burn_shift",
                         "gestures", "gesture_actions")},
     "photos": {"saver": ("photo_source", "photos", "photo_entities", "entity_layout", "entity_refresh", "photo_fit", "motif_topics", "photo_interval",
-                         "change_timer", "change_phase", "change_weather", "photo_transition", "transition_ms", "weather_fx", "weather_source", "backdrop", "backdrop_opacity", "photo_motifs", "photo_season", "forecast_photo")},
+                         "change_timer", "change_phase", "change_weather", "photo_transition", "transition_ms", "weather_fx", "weather_source", "backdrop", "backdrop_opacity", "photo_motifs", "photo_season")},
     "infos": {"saver": ("entities", "media", "media_cover", "music_view", "music_auto", "music_entities", "music_apps", "music_bg", "music_glass", "music_photo_tint", "music_no_cover_photo", "music_clock_pos", "music_weather_pos", "music_badges_pos", "music_source", "music_source_style", "music_source_pos", "music_source_edge", "entity_content", "media_content", "entity_multiline", "entity_names",
                         "agenda_calendars", "agenda_todos", "agenda_before", "agenda_after", "agenda_until", "agenda_todo_without_due",
                         "agenda_keep_overdue", "agenda_max", "agenda_days_ahead", "agenda_style", "agenda_tap", "agenda_sources")},

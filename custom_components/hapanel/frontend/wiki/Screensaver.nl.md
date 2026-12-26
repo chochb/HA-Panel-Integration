@@ -131,7 +131,7 @@ De kaart **Foto's** begint met de bron; alleen haar opties worden getoond.
 
 | Bron | Toont | Opties |
 |---|---|---|
-| Weer | foto’s passend bij het huidige weer (weerentiteit nodig, kaart *Schermbeveiliging* › Weer) | fotobron HA-Panel of Pixabay (+ motief), **Bewegend weer** (zie hieronder), **Verwachtingsbeeld** (standaard uit: een dagfoto voor de verwachting van vandaag/morgen in de wissel) |
+| Weer | foto’s passend bij het huidige weer (weerentiteit nodig, kaart *Schermbeveiliging* › Weer) | fotobron HA-Panel of Pixabay (+ motief), **Bewegend weer** (zie hieronder) |
 | Thema | Pixabay-foto’s over een of meer onderwerpen, los van het weer: natuur, landschap, bergen, zee, bos, bloemen, stad, lucht | onderwerpen (meervoudige keuze); gratis Pixabay-API-sleutel nodig |
 | Eigen | HA-mediamappen (ook Immich of Google Foto’s via HA); afbeeldings-URL onder *Meer bronnen* | mappen |
 | Afbeeldingsentiteiten | tot 8 `image.`- / `camera.`-entiteiten | wisselend of raster, vernieuwingsinterval (nieuw camerabeeld), vullen of geheel tonen |

@@ -131,7 +131,7 @@ Karta **Zdjęcia** zaczyna się od źródła; widać tylko jego opcje.
 
 | Źródło | Pokazuje | Opcje |
 |---|---|---|
-| Pogoda | zdjęcia według bieżącej pogody (wymaga encji pogody, karta *Wygaszacz ekranu* › Pogoda) | źródło HA-Panel lub Pixabay (+ motyw), **Ruchoma pogoda** (zob. niżej), **Obraz prognozy** (domyślnie wył.: zdjęcie dzienne dla prognozy na dziś/jutro w rotacji) |
+| Pogoda | zdjęcia według bieżącej pogody (wymaga encji pogody, karta *Wygaszacz ekranu* › Pogoda) | źródło HA-Panel lub Pixabay (+ motyw), **Ruchoma pogoda** (zob. niżej) |
 | Temat | zdjęcia Pixabay na jeden lub kilka tematów, niezależnie od pogody: natura, krajobraz, góry, morze, las, kwiaty, miasto, niebo | tematy (wielokrotny wybór); wymaga darmowego klucza API Pixabay |
 | Własne | foldery multimediów HA (także Immich lub Zdjęcia Google przez HA); URL obrazu w *Więcej źródeł* | foldery |
 | Encje obrazu | do 8 encji `image.` / `camera.` | rotacja lub siatka, interwał odświeżania (nowy obraz z kamery), wypełnij lub pokaż w całości |

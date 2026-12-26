@@ -132,7 +132,7 @@ La carte **Photos** commence par la source ; seules ses options sont affichées.
 
 | Source | Affiche | Options |
 |---|---|---|
-| Météo | photos selon la météo actuelle (entité météo nécessaire, carte *Écran de veille* › Météo) | source HA-Panel ou Pixabay (+ motif), **Météo animée** (voir plus bas), **Image de prévision** (désactivée par défaut : une photo de jour pour la prévision d’aujourd’hui/demain en rotation) |
+| Météo | photos selon la météo actuelle (entité météo nécessaire, carte *Écran de veille* › Météo) | source HA-Panel ou Pixabay (+ motif), **Météo animée** (voir plus bas) |
 | Thème | photos Pixabay sur un ou plusieurs thèmes, indépendamment de la météo : nature, paysage, montagnes, mer, forêt, fleurs, ville, ciel | thèmes (choix multiple) ; clé API Pixabay gratuite nécessaire |
 | Personnelles | dossiers multimédias HA (aussi Immich ou Google Photos via HA) ; URL d’image sous *Autres sources* | dossiers |
 | Entités image | jusqu’à 8 entités `image.` / `camera.` | rotation ou grille, intervalle d’actualisation (nouvelle image caméra), remplir ou afficher en entier |

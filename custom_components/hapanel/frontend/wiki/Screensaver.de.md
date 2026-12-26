@@ -132,7 +132,7 @@ Die Karte **Fotos** beginnt mit der Quelle; nur deren Optionen werden gezeigt.
 
 | Quelle | Zeigt | Optionen |
 |---|---|---|
-| Wetter | Fotos passend zum aktuellen Wetter (braucht eine Wetter-Entität, Karte *Bildschirmschoner* › Wetter) | Fotoquelle HA-Panel oder Pixabay (+ Motiv), **Bewegtes Wetter** (siehe unten), **Vorhersage-Bild** (standardmäßig aus: ein Tagesfoto für die Vorhersage von heute/morgen im Wechsel) |
+| Wetter | Fotos passend zum aktuellen Wetter (braucht eine Wetter-Entität, Karte *Bildschirmschoner* › Wetter) | Fotoquelle HA-Panel oder Pixabay (+ Motiv), **Bewegtes Wetter** (siehe unten) |
 | Theme | Pixabay-Fotos zu einem oder mehreren Themen, unabhängig vom Wetter: Natur, Landschaft, Berge, Meer, Wald, Blumen, Stadt, Himmel | Themen (Mehrfachauswahl); braucht einen kostenlosen Pixabay-API-Schlüssel |
 | Eigene | HA-Medienordner (auch Immich oder Google Fotos über HA); Bild-URL unter *Weitere Quellen* | Ordner |
 | Bildentitäten | bis zu 8 `image.`- / `camera.`-Entitäten | wechselnd oder Raster, Aktualisierungsintervall (neues Kamerabild), füllen oder ganz zeigen |

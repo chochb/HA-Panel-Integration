@@ -93,7 +93,6 @@ DEFAULTS: dict[str, Any] = {
     "ticks": "minute",            # none | quarter | hour | minute
     "seconds_motion": "continuous",   # continuous | tick
     "clock_date": [],             # ab 1.2.0b2: Datum in der Uhr wie die Uhr-Karte (weekday-short|long, day-numeric, month-*, year-numeric)
-    "forecast_photo": False,      # ab 1.2.0b2: Quelle weather – im Wechsel auch ein Vorhersage-Bild (heute, ab 18 Uhr morgen)
     "entity_content": ["name", "state"],  # icon, name, state, last_changed
     "media_content": ["title", "artist"],  # title, artist, album, app
     # ab 2.4.7b6 (HP-115): Gesten im Schoner (App ab 2.54b5); ohne Belegung beendet die Berührung ihn wie bisher
@@ -384,7 +383,6 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["seconds_motion"] = cfg.get("seconds_motion") if cfg.get("seconds_motion") in SECONDS_MOTIONS else DEFAULTS["seconds_motion"]
     cd = cfg.get("clock_date")
     out["clock_date"] = [x for x in CLOCK_DATE if isinstance(cd, list) and x in cd]
-    out["forecast_photo"] = bool(cfg.get("forecast_photo"))
     ec = cfg.get("entity_content")
     out["entity_content"] = [x for x in ENTITY_CONTENT if x in ec] if isinstance(ec, list) else list(DEFAULTS["entity_content"])
     mc = cfg.get("media_content")

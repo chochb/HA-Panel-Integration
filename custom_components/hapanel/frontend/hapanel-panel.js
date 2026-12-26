@@ -3638,7 +3638,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"), "saver.photo_season": t("Jahreszeit und Region"),
       "saver.motif_topics": t("Motiv"), "saver.change_timer": t("Nach Zeit"), "saver.photo_interval": t("Wechsel nach"), "saver.change_phase": t("Bei Tageszeitwechsel"),
       "saver.change_weather": t("Bei Wetterwechsel"), "saver.photo_transition": t("Übergang"), "saver.transition_ms": t("Übergangsdauer"), "saver.backdrop": t("Hinterlegung"),
-      "saver.backdrop_opacity": t("Deckkraft der Hinterlegung"), "saver.forecast_photo": t("Vorhersage-Bild"), "saver.weather_fx": t("Bewegtes Wetter"), "saver.*": t("Bildschirmschoner"),
+      "saver.backdrop_opacity": t("Deckkraft der Hinterlegung"), "saver.weather_fx": t("Bewegtes Wetter"), "saver.*": t("Bildschirmschoner"),
       "voice.enabled": t("Sprachassistent"), "voice.wake_word": t("Aktivwort"), "voice.wake_word_2": t("Zweites Aktivwort"), "voice.sensitivity": t("Empfindlichkeit"),
       "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.color": t("Farbe"),
       "voice.sensitivity_2": c("Zweites Aktivwort", "Empfindlichkeit"), "voice.tone_2": c("Zweites Aktivwort", "Ton"), "voice.tone_volume_2": c("Zweites Aktivwort", "Lautstärke"),
@@ -4045,9 +4045,7 @@ class HaPanelPanel extends HTMLElement {
         if (v.weather_source === "pixabay") rows.push(sub(this._row(this._t("Motiv"), { help: this._t("Was auf den Wetterfotos zu sehen ist. Wetter und Tageszeit kommen immer dazu; Montagen, Menschen und Tiere werden aussortiert.") },
           this._multi("wxmotif", v.photo_motifs || ["landscape"], [["landscape", this._t("Landschaft")], ["sky", this._t("Himmel")], ["city", this._t("Stadt")], ["forest", this._t("Wald")]], (x) => save({ photo_motifs: x })))));
         if (v.weather_source === "pixabay") rows.push(sub(seasonRow()));
-        // ab 1.2.0b2: Vorhersage-Bild als eigener Schalter (vorher immer mit „Nach Zeit“)
-        wx.push(this._row(this._t("Vorhersage-Bild"), { help: this._t("Im Wechsel auch ein Bild zur Vorhersage (heute, ab 18 Uhr morgen), immer als Tagbild. Nur mit Bildwechsel nach Zeit.") },
-          this._toggle(!!v.forecast_photo, (on) => save({ forecast_photo: on }))));
+        // ab 3.2.6b1 (HP-156): Schalter „Vorhersage-Bild“ entfallen
         wx.push(this._eyed(this._row(this._t("Bewegtes Wetter"), { help: this._t("Das Wetter spielt hinter einer klaren Glasscheibe: Regen, Schnee, Hagel, Blitze, Nebel, Wind, Sonne und Sterne in der Tiefe, Tropfen und Staub auf dem Glas.") }, this._toggle(v.weather_fx !== false, (on) => save({ weather_fx: on }))), d, "saver_weather_fx"));
         changeRow();
       } else if (src === "motif") {
@@ -4119,8 +4117,8 @@ class HaPanelPanel extends HTMLElement {
           sum: [trig.join(" · ") || null, grid ? null : ({ fade: this._t("Überblenden"), kenburns: this._t("Überblenden + langsamer Zoom"), cut: this._t("Harter Schnitt") }[v.photo_transition || "fade"])].filter(Boolean).join(" · "), rows: chg },
         { id: "look", icon: "mdi:contrast-circle", color: "var(--amber-color, #ffc107)", title: this._t("Lesbarkeit"), ids: ["saver.backdrop", "saver.backdrop_opacity"],
           sum: [BD[v.backdrop || "tiles"], (v.backdrop_opacity ?? -1) < 0 ? this._t("Automatisch") : `${v.backdrop_opacity} %`].join(" · "), rows: look },
-        { id: "weather", icon: "mdi:weather-partly-rainy", color: "var(--green-color, #4caf50)", title: this._t("Wetter-Darstellung"), ids: ["saver.forecast_photo", "saver.weather_fx"],
-          sum: [this._t("Bewegtes Wetter {0}", on(v.weather_fx !== false)), this._t("Vorhersage-Bild {0}", on(!!v.forecast_photo))].join(" · "), rows: wx },
+        { id: "weather", icon: "mdi:weather-partly-rainy", color: "var(--green-color, #4caf50)", title: this._t("Wetter-Darstellung"), ids: ["saver.weather_fx"],
+          sum: this._t("Bewegtes Wetter {0}", on(v.weather_fx !== false)), rows: wx },
         { id: "access", icon: "mdi:key-outline", color: "var(--grey-color, #9e9e9e)", title: src === "own" ? this._t("Weitere Quellen") : this._t("Zugang Pixabay"),
           sum: src === "own" ? this._t("Bild-URL") : this._pixabay ? this._t("Schlüssel hinterlegt") : null, rows: access }];
       // ab 3.0.0rc2: „Ausprobieren“ als eigene Kachel

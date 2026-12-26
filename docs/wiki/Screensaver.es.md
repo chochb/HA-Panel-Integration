@@ -132,7 +132,7 @@ La tarjeta **Fotos** empieza por la fuente; solo se muestran sus opciones.
 
 | Fuente | Muestra | Opciones |
 |---|---|---|
-| Tiempo | fotos según el tiempo actual (requiere una entidad de tiempo, tarjeta *Salvapantallas* › Tiempo) | fuente HA-Panel o Pixabay (+ motivo), **Tiempo animado** (ver abajo), **Imagen de previsión** (desactivada por defecto: una foto de día para la previsión de hoy/mañana en la rotación) |
+| Tiempo | fotos según el tiempo actual (requiere una entidad de tiempo, tarjeta *Salvapantallas* › Tiempo) | fuente HA-Panel o Pixabay (+ motivo), **Tiempo animado** (ver abajo) |
 | Tema | fotos de Pixabay sobre uno o varios temas, sin depender del tiempo: naturaleza, paisaje, montañas, mar, bosque, flores, ciudad, cielo | temas (selección múltiple); requiere clave API gratuita de Pixabay |
 | Propias | carpetas multimedia de HA (también Immich o Google Fotos vía HA); URL de imagen en *Más fuentes* | carpetas |
 | Entidades de imagen | hasta 8 entidades `image.` / `camera.` | rotación o cuadrícula, intervalo de actualización (nueva imagen de cámara), rellenar o mostrar entera |

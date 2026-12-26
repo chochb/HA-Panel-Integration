@@ -132,7 +132,7 @@ La scheda **Foto** inizia dalla fonte; sono mostrate solo le sue opzioni.
 
 | Fonte | Mostra | Opzioni |
 |---|---|---|
-| Meteo | foto secondo il meteo attuale (serve un'entità meteo, scheda *Salvaschermo* › Meteo) | fonte HA-Panel o Pixabay (+ soggetto), **Meteo animato** (vedi sotto), **Immagine previsione** (disattiva di default: una foto diurna per la previsione di oggi/domani nella rotazione) |
+| Meteo | foto secondo il meteo attuale (serve un'entità meteo, scheda *Salvaschermo* › Meteo) | fonte HA-Panel o Pixabay (+ soggetto), **Meteo animato** (vedi sotto) |
 | Tema | foto Pixabay su uno o più temi, indipendenti dal meteo: natura, paesaggio, montagne, mare, bosco, fiori, città, cielo | temi (scelta multipla); serve una chiave API Pixabay gratuita |
 | Proprie | cartelle multimediali di HA (anche Immich o Google Foto via HA); URL immagine in *Altre fonti* | cartelle |
 | Entità immagine | fino a 8 entità `image.` / `camera.` | rotazione o griglia, intervallo di aggiornamento (nuova immagine telecamera), riempi o mostra intera |
