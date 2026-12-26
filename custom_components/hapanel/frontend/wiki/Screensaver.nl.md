@@ -56,6 +56,8 @@ Bewegend weer (bron Weer) bouwt het beeld in vier lagen: achteraan de foto, daar
 
 Fotowissel na tijd, bij wisseling van dagdeel en van weer, vrij te combineren. Het dagdeel volgt de zon in 6 stappen. Eigen foto's wijs je toe via submap of bestandsnaam: morgendaemmerung, sonnenaufgang (of morgen), tag, sonnenuntergang (of abend), abenddaemmerung, nacht. Ontbreekt een stap, dan komt de grovere, daarna foto's zonder zo'n woord.
 
+**Ambient** (app 3.4.6+, integratie 3.2.6+): rustige video’s in een lus in de stijl van een tv-schermbeveiliging – wolken, zee, bos, bergen, luchtbeelden, watervallen, sterrenhemel, ruimte – en/of stilstaande beelden over dezelfde onderwerpen (*Inhoud*: gemengd, video’s, stilstaande beelden). Met *Het weer volgen* kiest het eerst scènes bij het huidige weer en tijdstip. Vereist een gratis Pixabay-API-sleutel; HA downloadt de bestanden één keer, bewaart tot 1,5 GB en levert ze zelf uit, het display buffert ze ook. *Videokwaliteit* Automatisch = 720p op zwakke displays (Shelly X2, NSPanel, Android 8), anders 1080p; *Alleen stilstaande beelden* speelt geen video’s. Bewegend weer werkt ook over video’s, zonder lichtbreking.
+
 <!-- /help:photos -->
 
 <details>

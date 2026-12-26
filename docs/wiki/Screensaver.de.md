@@ -56,6 +56,8 @@ Bewegtes Wetter (Quelle Wetter) baut das Bild in vier Ebenen: hinten das Foto, d
 
 Bildwechsel nach Zeit, bei Tageszeit- und bei Wetterwechsel, beliebig kombinierbar. Die Tageszeit folgt dem Sonnenstand in 6 Stufen. Eigene Fotos ordnest du per Unterordner oder Dateiname zu: morgendaemmerung, sonnenaufgang (oder morgen), tag, sonnenuntergang (oder abend), abenddaemmerung, nacht. Fehlt eine Stufe, kommt die nächstgröbere, dann Fotos ohne solches Wort.
 
+**Ambient** (ab App 3.4.6, Integration 3.2.6): ruhige Video-Loops im Stil eines TV-Bildschirmschoners – Wolken, Meer, Wald, Berge, Luftaufnahmen, Wasserfälle, Sternenhimmel, Weltall – und/oder Standbilder zu denselben Themen (*Inhalt*: gemischt, Videos, Standbilder). Mit *Dem Wetter folgen* kommen zuerst Szenen zur aktuellen Wetterlage und Tageszeit. Braucht einen kostenlosen Pixabay-API-Schlüssel; HA lädt die Dateien einmal, speichert bis zu 1,5 GB und liefert sie selbst aus, das Display puffert sie zusätzlich. *Videoqualität* Automatisch = 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p; *Nur Standbilder* spielt keine Videos. Bewegtes Wetter läuft auch über Videos, ohne Lichtbrechung.
+
 <!-- /help:photos -->
 
 <details>

@@ -256,3 +256,28 @@ def test_agenda_sources() -> None:
         "calendar.a": {"before": 60 * 24 * 30, "until": "start", "days_ahead": 60},
     }
     assert saver.config({"saver": {"agenda_before": "x"}})["agenda_before"] == 60
+
+
+def test_ambient_settings() -> None:
+    """ab 3.2.6 (HP-153): Quelle „Ambient“ – Themen, Art, Wetter folgen, Qualität."""
+    cfg = saver.config({"saver": {"photo_source": "ambient", "ambient_topics": ["space", "x", "sea"], "ambient_kind": "video",
+                                  "ambient_weather": False, "ambient_quality": "720", "change_weather": True, "change_phase": True}})
+    assert cfg["photo_source"] == "ambient" and cfg["ambient_topics"] == ["sea", "space"] and cfg["ambient_kind"] == "video"
+    assert cfg["ambient_weather"] is False and cfg["ambient_quality"] == "720" and cfg["change_weather"] and cfg["change_phase"]
+    d = saver.config({"saver": {"photo_source": "ambient", "ambient_topics": [], "ambient_kind": "?", "ambient_quality": "4k"}})
+    assert d["ambient_topics"] == ["clouds", "sea", "forest"] and d["ambient_kind"] == "mix" and d["ambient_quality"] == "auto"
+
+
+def test_ambient_video_filter_and_rendition() -> None:
+    from custom_components.hapanel import pixabay
+
+    assert pixabay.fits_video("ocean, waves, sea, beach", pixabay.AMBIENT_WORDS["sea"])
+    assert not pixabay.fits_video("ocean, woman, beach", pixabay.AMBIENT_WORDS["sea"])
+    assert not pixabay.fits_video("intro, logo, clouds", pixabay.AMBIENT_WORDS["clouds"])
+    assert pixabay.fits_video("earth, space, planet", pixabay.AMBIENT_WORDS["space"])
+    assert pixabay.fits_video("stars, night sky, milky way", pixabay.AMBIENT_WORDS["night_sky"], "night")
+    assert not pixabay.fits_video("clouds, sky, sunny", pixabay.AMBIENT_WORDS["clouds"], "night")
+    v = {"large": {"url": "l", "width": 3840, "height": 2160}, "medium": {"url": "m", "width": 1920, "height": 1080},
+         "small": {"url": "s", "width": 1280, "height": 720}, "tiny": {"url": "t", "width": 960, "height": 540}}
+    assert pixabay.pick_rendition(v, 1280)["url"] == "s" and pixabay.pick_rendition(v, 1920)["url"] == "m"
+    assert pixabay.pick_rendition(v, 640)["url"] == "t" and pixabay.pick_rendition({}, 1280) is None

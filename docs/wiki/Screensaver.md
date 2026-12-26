@@ -56,6 +56,8 @@ Moving weather (source Weather) builds the picture in four layers: the photo at 
 
 Change photos by time, on time-of-day and on weather change, in any combination. Time of day follows the sun in 6 stages. Assign your own photos by subfolder or file name: morgendaemmerung, sonnenaufgang (or morgen), tag, sonnenuntergang (or abend), abenddaemmerung, nacht. If a stage is missing, the next coarser one is used, then photos without such a word.
 
+**Ambient** (app 3.4.6+, integration 3.2.6+): calm video loops in the style of a TV screensaver – clouds, sea, forest, mountains, aerial views, waterfalls, starry sky, space – and/or still images on the same topics (*Content*: mixed, videos, still images). With *Follow the weather* it first picks scenes for the current weather and time of day. Needs a free Pixabay API key; HA downloads the files once, stores up to 1.5 GB and serves them itself, the display buffers them too. *Video quality* Automatic = 720p on weak displays (Shelly X2, NSPanel, Android 8), otherwise 1080p; *Still images only* plays no videos. Moving weather also runs over videos, without refraction.
+
 <!-- /help:photos -->
 
 <details>

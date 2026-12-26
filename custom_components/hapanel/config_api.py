@@ -33,13 +33,14 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_voice_preview, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
-                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
+                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_device_ambient_media, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
                     ws_modes_override, ws_modes_activate):
         websocket_api.async_register_command(hass, handler)
     if getattr(hass, "http", None) is not None:
-        from .pixabay import PixabayImageView
+        from .pixabay import PixabayImageView, PixabayVideoView
 
         hass.http.register_view(PixabayImageView())
+        hass.http.register_view(PixabayVideoView())
 
 
 def _hash() -> str:
@@ -642,6 +643,32 @@ async def ws_device_motif_photos(hass: HomeAssistant, connection: websocket_api.
     connection.send_result(msg["id"], {"photos": photos})
 
 
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/ambient_media", vol.Required("device_id"): str,
+                                  vol.Optional("condition"): str, vol.Optional("phase"): str,
+                                  vol.Optional("max_width", default=1280): int, vol.Optional("kind"): str,
+                                  vol.Optional("orientation", default="landscape"): str})
+@websocket_api.async_response
+async def ws_device_ambient_media(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.2.6 (HP-153): Quelle „Ambient“ – Pixabay-Videos und/oder Standbilder (Themen und Art aus den Schoner-Einstellungen).
+    Mit condition (Wetter folgen) passend zur Wetterlage, sonst nach Themen; phase grenzt Tag/Nacht ein."""
+    from . import pixabay
+
+    dev = _own_display(hass, connection, msg["device_id"])
+    if dev is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    saver = dev.get("saver") or {}
+    kind = msg.get("kind") or saver.get("ambient_kind") or "mix"
+    local = saver.get("photo_season", True) is not False
+    try:
+        media = await pixabay.async_ambient(hass, list(saver.get("ambient_topics") or []), kind, msg.get("condition"),
+                                            msg.get("phase"), msg["max_width"], msg["orientation"], local)
+    except pixabay.PixabayError as err:
+        connection.send_error(msg["id"], "pixabay", str(err))
+        return
+    connection.send_result(msg["id"], {"media": media})
+
+
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/device/dictate", vol.Required("device_id"): str,
                                   vol.Required("op"): vol.In(["start", "audio", "end", "stop"]),
                                   vol.Required("session"): str, vol.Optional("data"): str})
@@ -943,7 +970,7 @@ async def ws_config_photo_preview(hass: HomeAssistant, connection: websocket_api
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/saver_preview", vol.Required("device_id"): str,
                                   vol.Optional("content"): vol.In(list(saver.CONTENTS)),
-                                  vol.Optional("photo_source"): vol.In(["weather", "motif", "own", "entities"]),
+                                  vol.Optional("photo_source"): vol.In(["weather", "motif", "own", "entities", "ambient"]),
                                   vol.Optional("weather_source"): vol.In(["repo", "pixabay"]),
                                   vol.Optional("music_view"): bool, vol.Optional("weather"): str, vol.Optional("phase"): str})
 @websocket_api.async_response

@@ -8,6 +8,7 @@ Höchstens MAX_FILES Bilder, ältere werden gelöscht.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import time
@@ -482,7 +483,10 @@ async def _banned(hass: HomeAssistant) -> set[str]:
 
 
 async def async_ban(hass: HomeAssistant, url: str) -> bool:
-    """Bild aus der Auswahl nehmen (Adresse /api/hapanel/pixabay/<id>.jpg), Datei löschen."""
+    """Bild aus der Auswahl nehmen (Adresse /api/hapanel/pixabay/<id>.jpg), Datei löschen.
+    ab 3.2.6: auch Videos (/api/hapanel/pixabay/video/<id>_<breite>.mp4, gesperrt als „v<id>“)."""
+    if "/video/" in url:
+        return await _ban_video(hass, url.rsplit("/", 1)[-1].removesuffix(".mp4").partition("_")[0])
     pid = url.rsplit("/", 1)[-1].removesuffix(".jpg")
     if not pid.isdigit():
         return False
@@ -499,6 +503,29 @@ async def async_ban(hass: HomeAssistant, url: str) -> bool:
             os.remove(os.path.join(_dir(hass), pid + ".jpg"))
         except OSError:
             pass
+    await hass.async_add_executor_job(save)
+    return True
+
+
+async def _ban_video(hass: HomeAssistant, vid: str) -> bool:
+    if not vid.isdigit():
+        return False
+    ban = await _banned(hass)
+    ban.add("v" + vid)
+    for k, (t, lst) in list(_cache.items()):
+        _cache[k] = (t, [x for x in lst if f"/video/{vid}_" not in x["url"]])
+
+    def save() -> None:
+        os.makedirs(os.path.dirname(_ban_file(hass)), exist_ok=True)
+        with open(_ban_file(hass), "w", encoding="utf-8") as f:
+            json.dump(sorted(ban), f)
+        folder = _vdir(hass)
+        for n in os.listdir(folder) if os.path.isdir(folder) else []:
+            if n.startswith(vid + "_"):
+                try:
+                    os.remove(os.path.join(folder, n))
+                except OSError:
+                    pass
     await hass.async_add_executor_job(save)
     return True
 
@@ -544,3 +571,217 @@ class PixabayImageView(HomeAssistantView):
                 return web.Response(status=502)
             await hass.async_add_executor_job(_store, folder, pid + ".jpg", data)
         return web.FileResponse(path, headers={"Cache-Control": "private, max-age=86400"})
+
+
+# ab 3.2.6 (HP-153): Quelle „Ambient“ – ruhige Video-Loops (Apple-TV-Stil) und Standbilder von Pixabay. Pixabay-Videos
+# stehen unter derselben Lizenz wie die Fotos (frei, ohne Namensnennung); wie bei den Fotos lädt HA eine Datei erst beim
+# ersten Abruf, legt sie unter <config>/hapanel/pixabay_video ab und liefert sie selbst aus (mit Range, fürs Streamen).
+VIDEO_API = "https://pixabay.com/api/videos/"
+VIDEO_URL = URL + "/video"
+VIDEO_MAX_BYTES = 1500 * 1024 * 1024
+AMBIENT_TOPICS = ("clouds", "sea", "forest", "mountains", "aerial", "waterfall", "night_sky", "space")
+AMBIENT_Q = {"clouds": "clouds timelapse", "sea": "ocean waves", "forest": "forest nature", "mountains": "mountains aerial",
+             "aerial": "aerial landscape", "waterfall": "waterfall", "night_sky": "starry sky timelapse", "space": "earth from space"}
+AMBIENT_WORDS = {
+    "clouds": ("clouds", "cloud", "sky", "timelapse", "time lapse", "cloudscape"),
+    "sea": ("sea", "ocean", "waves", "wave", "beach", "coast", "water", "surf"),
+    "forest": ("forest", "trees", "tree", "woods", "nature", "leaves", "moss"),
+    "mountains": ("mountains", "mountain", "alps", "peak", "valley", "hills"),
+    "aerial": ("aerial", "drone", "aerial view", "landscape", "nature", "from above"),
+    "waterfall": ("waterfall", "river", "stream", "water", "creek"),
+    "night_sky": ("stars", "starry", "night sky", "milky way", "night", "astronomy", "timelapse"),
+    "space": ("space", "earth", "planet", "globe", "orbit", "satellite"),
+}
+# Stand-Fotos zum Thema (Quelle Motiv) für „gemischt“/„Standbilder“
+AMBIENT_PHOTO_TOPIC = {"clouds": "sky", "sea": "sea", "forest": "forest", "mountains": "mountains", "aerial": "landscape",
+                       "waterfall": "nature", "night_sky": "sky", "space": "sky"}
+# Wetter → ruhige Szene (kurze Suchbegriffe, Pixabay verlangt alle Wörter)
+AMBIENT_WX = {
+    "sunny": "sunny sky clouds", "clear-night": "starry sky", "partlycloudy": "clouds timelapse", "cloudy": "overcast clouds",
+    "fog": "fog forest", "rainy": "rain", "pouring": "heavy rain", "lightning": "lightning", "lightning-rainy": "thunderstorm",
+    "snowy": "snowfall", "snowy-rainy": "snowfall", "hail": "storm clouds", "windy": "wind grass", "windy-variant": "wind clouds",
+    "exceptional": "storm clouds",
+}
+# Menschen, Fahrzeuge, Text und Effekte raus; Weltall/Sterne sind hier erwünscht
+VIDEO_BAN = tuple(w for w in BAN if w not in ("space", "planet", "galaxy", "universe", "astronomy", "cosmos", "aurora",
+                                              "northern lights", "aurora borealis", "bokeh", "abstract", "drop", "drops",
+                                              "droplet", "droplets", "water drops", "drop of water")) + (
+    "text", "logo", "intro", "countdown", "green screen", "chroma key", "particles", "loop animation", "animation", "motion graphics",
+    "smoke", "fire", "explosion", "glitch", "drone shot city", "traffic")
+_vsrc: dict[str, str] = {}
+_vlocks: dict[str, Any] = {}
+
+
+def fits_video(tags: str, words: tuple[str, ...], phase: str | None = None) -> bool:
+    tl = _tags(tags)
+    ws = set(tl) | {w for t in tl for w in t.split()}
+
+    def has(cands: tuple[str, ...]) -> bool:
+        return any(c in ws or c in tl for c in cands)
+
+    if has(VIDEO_BAN) or has(BUILDINGS) or not has(words):
+        return False
+    if phase == "night":
+        return has(PHASE_WORDS["night"])
+    if phase == "day":
+        return not has(PHASE_WORDS["night"])
+    return True
+
+
+def pick_rendition(videos: dict[str, Any], max_width: int) -> dict[str, Any] | None:
+    """Größte Fassung bis max_width (Pixabay: large/medium/small/tiny); sonst die kleinste vorhandene."""
+    cands = [v for v in (videos.get(k) or {} for k in ("large", "medium", "small", "tiny")) if v.get("url") and v.get("width")]
+    if not cands:
+        return None
+    fit = [v for v in cands if int(v["width"]) <= max_width]
+    return max(fit, key=lambda v: int(v["width"])) if fit else min(cands, key=lambda v: int(v["width"]))
+
+
+def _vhit(vid: str, h: dict[str, Any], r: dict[str, Any]) -> dict[str, Any]:
+    w = int(r.get("width") or 0)
+    return {"type": "video", "url": f"{VIDEO_URL}/{vid}_{w}.mp4", "tags": str(h.get("tags") or ""),
+            "duration": int(h.get("duration") or 0), "width": w, "height": int(r.get("height") or 0),
+            "by": str(h.get("user") or ""), "link": str(h.get("pageURL") or ""), "thumb": str(r.get("thumbnail") or "")}
+
+
+async def async_search_videos(hass: HomeAssistant, q: str, words: tuple[str, ...], max_width: int = 1280,
+                              phase: str | None = None) -> list[dict[str, Any]]:
+    """Videos zu einem Suchbegriff, 24 h zwischengespeichert (Pixabay verlangt das), höchstens 30 Treffer."""
+    key = api_key(hass)
+    if not key:
+        raise PixabayError("no_key")
+    max_width = max(640, min(3840, int(max_width)))
+    ph = "night" if phase in ("night", "twilight_am", "twilight_pm") else "day" if phase == "day" else None
+    ck = f"video|{q}|{max_width}|{ph}"
+    hit = _cache.get(ck)
+    if hit and time.time() - hit[0] < TTL:
+        return hit[1]  # type: ignore[return-value]
+    session = async_get_clientsession(hass)
+    banned = await _banned(hass)
+    out: list[dict[str, Any]] = []
+    for page in (1, 2):
+        params = {"key": key, "q": q, "video_type": "film", "safesearch": "true", "per_page": "100", "page": str(page),
+                  "order": "popular", "min_width": "1280"}
+        if "space" not in q:
+            params["category"] = "nature"
+        try:
+            async with session.get(VIDEO_API, params=params, timeout=15, headers={"User-Agent": "HA-Panel"}) as resp:
+                if resp.status == 429:
+                    raise PixabayError("rate_limit")
+                if resp.status == 400 and page > 1:
+                    break
+                if resp.status != 200:
+                    text = (await resp.text())[:120]
+                    raise PixabayError("invalid_key" if "key" in text.lower() else f"http_{resp.status}")
+                data: dict[str, Any] = await resp.json(content_type=None)
+        except PixabayError:
+            raise
+        except Exception as err:  # noqa: BLE001 – Netzfehler
+            raise PixabayError(f"network: {err}") from err
+        hits = data.get("hits") or []
+        for h in hits:
+            vid = str(h.get("id") or "")
+            # ruhige Loops: 8–60 s, querformatig
+            if not vid.isdigit() or "v" + vid in banned or not 8 <= int(h.get("duration") or 0) <= 60:
+                continue
+            r = pick_rendition(h.get("videos") or {}, max_width)
+            if not r or int(r.get("height") or 1) > int(r.get("width") or 0) or not fits_video(str(h.get("tags") or ""), words, ph):
+                continue
+            _vsrc[f"{vid}_{int(r['width'])}"] = str(r["url"])
+            out.append(_vhit(vid, h, r))
+        if len(out) >= 30 or len(hits) < 100:
+            break
+    _cache[ck] = (time.time(), out)  # type: ignore[assignment]
+    return out
+
+
+async def async_ambient(hass: HomeAssistant, topics: list[str], kind: str = "mix", condition: str | None = None,
+                        phase: str | None = None, max_width: int = 1280, orientation: str = "landscape",
+                        local: bool = False) -> list[dict[str, Any]]:
+    """Liste für den Schoner: Videos und/oder Standbilder; mit Wetter (condition) zur Wetterlage, sonst nach Themen."""
+    topics = [t for t in topics if t in AMBIENT_TOPICS] or ["clouds", "sea", "forest"]
+    out: list[dict[str, Any]] = []
+    if kind in ("video", "mix"):
+        if condition in AMBIENT_WX:
+            out += await async_search_videos(hass, AMBIENT_WX[condition], COND_WORDS.get(condition, ()) + ("clouds", "sky"),
+                                             max_width, phase)
+        if len(out) < 6:
+            for t in topics[:8]:
+                p = phase if t != "night_sky" else None
+                out += [x for x in await async_search_videos(hass, AMBIENT_Q[t], AMBIENT_WORDS[t], max_width, p) if x not in out]
+    if kind in ("photo", "mix"):
+        photos: list[dict[str, Any]] = []
+        if condition:
+            photos += await async_search(hass, condition, phase or "day", orientation, local=local)
+        else:
+            for t in dict.fromkeys(AMBIENT_PHOTO_TOPIC[t] for t in topics[:8]):
+                photos += await async_search_topic(hass, t, orientation, phase, local)
+        out += [{**p, "type": "photo"} for p in photos]
+    return out
+
+
+def _vdir(hass: HomeAssistant) -> str:
+    return hass.config.path("hapanel", "pixabay_video")
+
+
+def _trim_videos(folder: str) -> None:
+    files = sorted((os.path.join(folder, n) for n in os.listdir(folder) if n.endswith(".mp4")), key=os.path.getmtime)
+    total = sum(os.path.getsize(f) for f in files)
+    for old in files:
+        if total <= VIDEO_MAX_BYTES:
+            break
+        try:
+            total -= os.path.getsize(old)
+            os.remove(old)
+        except OSError:
+            pass
+
+
+class PixabayVideoView(HomeAssistantView):
+    """ab 3.2.6: liefert ein Pixabay-Video aus dem lokalen Speicher (Range für die App), lädt es beim ersten Abruf."""
+
+    url = VIDEO_URL + "/{name}"
+    name = "api:hapanel:pixabay_video"
+    requires_auth = True
+
+    async def get(self, request: web.Request, name: str) -> web.StreamResponse:
+        hass: HomeAssistant = request.app["hass"]
+        stem = name.removesuffix(".mp4")
+        vid, _, w = stem.partition("_")
+        if not vid.isdigit() or not w.isdigit():
+            return web.Response(status=404)
+        folder = _vdir(hass)
+        path = os.path.join(folder, stem + ".mp4")
+        lock = _vlocks.setdefault(stem, asyncio.Lock())
+        async with lock:
+            resp_err = await self._fetch(hass, folder, path, stem)
+        _vlocks.pop(stem, None)
+        if resp_err:
+            return web.Response(status=resp_err)
+        return web.FileResponse(path, headers={"Cache-Control": "private, max-age=86400"})
+
+    @staticmethod
+    async def _fetch(hass: HomeAssistant, folder: str, path: str, stem: str) -> int:
+        """Lädt die Datei, falls sie fehlt; 0 = vorhanden, sonst HTTP-Fehlercode."""
+        if not await hass.async_add_executor_job(os.path.isfile, path):
+            src = _vsrc.get(stem)
+            if not src:
+                return 404
+            await hass.async_add_executor_job(lambda: os.makedirs(folder, exist_ok=True))
+            tmp = path + ".part"
+            try:
+                async with async_get_clientsession(hass).get(src, timeout=120) as resp:
+                    if resp.status != 200:
+                        return 502
+                    f = await hass.async_add_executor_job(open, tmp, "wb")
+                    try:
+                        async for chunk in resp.content.iter_chunked(256 * 1024):
+                            await hass.async_add_executor_job(f.write, chunk)
+                    finally:
+                        await hass.async_add_executor_job(f.close)
+            except Exception:  # noqa: BLE001
+                await hass.async_add_executor_job(lambda: os.path.exists(tmp) and os.remove(tmp))
+                return 502
+            await hass.async_add_executor_job(os.replace, tmp, path)
+            await hass.async_add_executor_job(_trim_videos, folder)
+        return 0

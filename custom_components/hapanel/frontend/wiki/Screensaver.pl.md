@@ -56,6 +56,8 @@ Ruchoma pogoda (źródło Pogoda) buduje obraz z czterech warstw: z tyłu zdjęc
 
 Zmiana zdjęć według czasu, przy zmianie pory dnia i pogody, dowolnie łączone. Pora dnia podąża za słońcem w 6 etapach. Własne zdjęcia przypisujesz podfolderem lub nazwą pliku: morgendaemmerung, sonnenaufgang (lub morgen), tag, sonnenuntergang (lub abend), abenddaemmerung, nacht. Gdy brakuje etapu, używany jest ogólniejszy, potem zdjęcia bez takiego słowa.
 
+**Ambient** (aplikacja 3.4.6+, integracja 3.2.6+): spokojne filmy w pętli w stylu wygaszacza TV – chmury, morze, las, góry, widoki z lotu ptaka, wodospady, gwiaździste niebo, kosmos – i/lub obrazy statyczne na te same tematy (*Zawartość*: mieszane, filmy, obrazy statyczne). Z opcją *Podążaj za pogodą* najpierw wybiera sceny pasujące do pogody i pory dnia. Wymaga darmowego klucza API Pixabay; HA pobiera pliki raz, przechowuje do 1,5 GB i sam je udostępnia, wyświetlacz również je buforuje. *Jakość wideo* Automatycznie = 720p na słabych wyświetlaczach (Shelly X2, NSPanel, Android 8), w innym razie 1080p; *Tylko obrazy statyczne* nie odtwarza filmów. Ruchoma pogoda działa także nad filmami, bez załamania światła.
+
 <!-- /help:photos -->
 
 <details>

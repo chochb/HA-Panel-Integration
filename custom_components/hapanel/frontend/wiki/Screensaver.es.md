@@ -56,6 +56,8 @@ El tiempo animado (fuente Tiempo) compone la imagen en cuatro capas: la foto al 
 
 Cambio de foto por tiempo, al cambiar la hora del día y el tiempo, combinables. La hora del día sigue al sol en 6 etapas. Asigna tus fotos por subcarpeta o nombre de archivo: morgendaemmerung, sonnenaufgang (o morgen), tag, sonnenuntergang (o abend), abenddaemmerung, nacht. Si falta una etapa, se usa la más general, luego fotos sin esa palabra.
 
+**Ambiente** (app 3.4.6+, integración 3.2.6+): vídeos tranquilos en bucle al estilo de un salvapantallas de TV – nubes, mar, bosque, montañas, vistas aéreas, cascadas, cielo estrellado, espacio – y/o imágenes fijas de los mismos temas (*Contenido*: mixto, vídeos, imágenes fijas). Con *Seguir el tiempo* primero elige escenas según el tiempo y la hora del día. Requiere una clave gratuita de la API de Pixabay; HA descarga los archivos una vez, guarda hasta 1,5 GB y los sirve él mismo, la pantalla también los almacena. *Calidad de vídeo* Automático = 720p en pantallas débiles (Shelly X2, NSPanel, Android 8), si no 1080p; *Solo imágenes fijas* no reproduce vídeos. El tiempo animado también funciona sobre vídeos, sin refracción.
+
 <!-- /help:photos -->
 
 <details>

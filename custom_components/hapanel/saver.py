@@ -35,12 +35,17 @@ DEFAULTS: dict[str, Any] = {
     "station_temperature": "",   # ab 3.1.4b6 (#58): Wetterstation – sensor.* statt Temperatur der Wetter-Entität
     "station_humidity": "",      # sensor.* Luftfeuchte (leer: keine)
     "station_rain": "",          # binary_sensor.* (an = Regen) oder sensor.* (Regenmenge > 0 = Regen); gleicht den Zustand ab
-    "photo_source": "weather",   # ab 0.63.0: weather | motif | own | entities
+    "photo_source": "weather",   # ab 0.63.0: weather | motif | own | entities | ambient (ab 3.2.6, HP-153)
     "photos": "",            # Quelle own: je Zeile media-source://… oder Bild-URL
     "photo_entities": [],    # ab 0.63.0, Quelle entities: image.* / camera.* (bis 8)
     "entity_layout": "cycle",     # ab 0.63.0: cycle (im Wechsel) | grid (alle als Raster)
     "entity_refresh": 10,         # ab 0.63.0: s bis zum neuen Standbild
     "photo_fit": "cover",         # ab 0.63.0: cover (füllen) | contain (ganz zeigen)
+    # ab 3.2.6 (HP-153), Quelle ambient: ruhige Video-Loops und/oder Standbilder von Pixabay
+    "ambient_topics": ["clouds", "sea", "forest"],   # Themen (Mehrfachauswahl)
+    "ambient_kind": "mix",        # video | photo | mix
+    "ambient_weather": True,      # Szene passend zum Wetter (braucht weather), sonst nur Themen
+    "ambient_quality": "auto",    # auto (nach Display) | 720 | 1080 | photo (schwache Displays: nur Standbilder)
     "motif_topics": ["nature"],   # ab 0.63.0b2, Quelle motif: Themen der Pixabay-Fotos (Mehrfachauswahl)
     "photo_interval": 30,    # s je Foto
     "view": "",              # Dashboard-Seite (Pfad oder Nummer) bei content=dashboard
@@ -146,7 +151,9 @@ MUSIC_BADGE_POSITIONS = ("top", "bottom", "below_clock")
 def default_slot(content: str) -> str:
     """Bisherige Anordnung: Uhrmodus mittig, auf Fotos unten links."""
     return "bl" if content == "photos" else "c"
-PHOTO_SOURCES = ("weather", "motif", "own", "entities")
+PHOTO_SOURCES = ("weather", "motif", "own", "entities", "ambient")
+AMBIENT_TOPICS = ("clouds", "sea", "forest", "mountains", "aerial", "waterfall", "night_sky", "space")
+AMBIENT_QUALITY = ("auto", "720", "1080", "photo")
 TOPICS = ("nature", "landscape", "mountains", "sea", "forest", "flowers", "city", "sky")
 LEGACY = ("zufall", "random", "picsum", "wetter", "weather")
 PHOTO_TRANSITIONS = ("fade", "kenburns", "cut")
@@ -266,6 +273,13 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     mt = cfg.get("motif_topics")
     mt = [x for x in TOPICS if x in mt] if isinstance(mt, list) else []
     out["motif_topics"] = mt or list(DEFAULTS["motif_topics"])
+    at = cfg.get("ambient_topics")
+    at = [x for x in AMBIENT_TOPICS if x in at] if isinstance(at, list) else []
+    out["ambient_topics"] = at or list(DEFAULTS["ambient_topics"])
+    out["ambient_kind"] = cfg.get("ambient_kind") if cfg.get("ambient_kind") in ("video", "photo", "mix") else "mix"
+    out["ambient_weather"] = cfg.get("ambient_weather", True) is not False
+    aq = str(cfg.get("ambient_quality") or "auto")
+    out["ambient_quality"] = aq if aq in AMBIENT_QUALITY else "auto"
     out["view"] = str(cfg.get("view") or "").strip()[:200]
     ents: list[str] = []
     for e in cfg.get("entities") or []:
@@ -311,8 +325,8 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["burn_shift"] = bool(cfg.get("burn_shift"))
     out["weather_fx"] = bool(cfg.get("weather_fx", True))
     out["change_timer"] = bool(cfg.get("change_timer", True))
-    out["change_phase"] = bool(cfg.get("change_phase")) and out["photo_source"] in ("weather", "motif", "own")
-    out["change_weather"] = bool(cfg.get("change_weather")) and out["photo_source"] == "weather"
+    out["change_phase"] = bool(cfg.get("change_phase")) and out["photo_source"] in ("weather", "motif", "own", "ambient")
+    out["change_weather"] = bool(cfg.get("change_weather")) and out["photo_source"] in ("weather", "ambient")
     out["weather_source"] = "pixabay" if cfg.get("weather_source") in ("pixabay", "pexels") else "repo"
     out["photo_season"] = cfg.get("photo_season", True) is not False
     pm = cfg.get("photo_motifs")

@@ -56,6 +56,8 @@ Il meteo animato (fonte Meteo) compone l'immagine in quattro livelli: la foto su
 
 Cambio foto a tempo, al cambio di momento della giornata e di meteo, combinabili. Il momento segue il sole in 6 fasi. Assegna le tue foto per sottocartella o nome file: morgendaemmerung, sonnenaufgang (o morgen), tag, sonnenuntergang (o abend), abenddaemmerung, nacht. Se manca una fase, si usa quella più generale, poi foto senza tale parola.
 
+**Ambiente** (app 3.4.6+, integrazione 3.2.6+): video tranquilli in loop in stile salvaschermo TV – nuvole, mare, bosco, montagne, riprese aeree, cascate, cielo stellato, spazio – e/o immagini fisse sugli stessi temi (*Contenuto*: misto, video, immagini fisse). Con *Segui il meteo* sceglie prima scene adatte al meteo e all’ora del giorno. Richiede una chiave API Pixabay gratuita; HA scarica i file una volta, ne salva fino a 1,5 GB e li fornisce da sé, anche il display li memorizza. *Qualità video* Automatico = 720p sui display deboli (Shelly X2, NSPanel, Android 8), altrimenti 1080p; *Solo immagini fisse* non riproduce video. Il meteo animato funziona anche sopra i video, senza rifrazione.
+
 <!-- /help:photos -->
 
 <details>

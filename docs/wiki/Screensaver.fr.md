@@ -56,6 +56,8 @@ La météo animée (source Météo) compose l'image en quatre couches : la photo
 
 Changement de photo selon le temps, au changement de moment de la journée et de météo, combinables. Le moment suit le soleil en 6 étapes. Classez vos photos par sous-dossier ou nom de fichier : morgendaemmerung, sonnenaufgang (ou morgen), tag, sonnenuntergang (ou abend), abenddaemmerung, nacht. Si une étape manque, la plus proche plus large est utilisée, puis les photos sans ce mot.
 
+**Ambiance** (app 3.4.6+, intégration 3.2.6+) : vidéos calmes en boucle façon économiseur d’écran TV – nuages, mer, forêt, montagnes, vues aériennes, cascades, ciel étoilé, espace – et/ou images fixes sur les mêmes thèmes (*Contenu* : mixte, vidéos, images fixes). Avec *Suivre la météo*, il choisit d’abord des scènes adaptées à la météo et au moment de la journée. Nécessite une clé API Pixabay gratuite ; HA télécharge les fichiers une fois, stocke jusqu’à 1,5 Go et les sert lui-même, l’écran les met aussi en cache. *Qualité vidéo* Automatique = 720p sur les écrans faibles (Shelly X2, NSPanel, Android 8), sinon 1080p ; *Images fixes uniquement* ne lit aucune vidéo. La météo animée fonctionne aussi par-dessus les vidéos, sans réfraction.
+
 <!-- /help:photos -->
 
 <details>

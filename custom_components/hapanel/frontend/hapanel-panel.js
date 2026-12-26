@@ -2402,7 +2402,7 @@ class HaPanelPanel extends HTMLElement {
     const empty = (src === "own" && !(v.photos || "").trim()) || (src === "entities" && !(v.photo_entities || []).length);
     const trig = [v.change_phase ? this._t("Tageszeit") : null, v.change_weather ? this._t("Wetter") : null].filter(Boolean);
     const pc = src === "entities" ? (v.entity_layout === "grid" ? "grid" : "interval") : v.change_timer !== false ? "interval" : trig.length ? "weather" : "off";
-    const from = { weather: this._t("Wetterfotos"), motif: this._t("Motiv-Fotos"), own: this._t("eigene Fotos"), entities: this._t("Bildentitäten") }[src];
+    const from = { weather: this._t("Wetterfotos"), motif: this._t("Motiv-Fotos"), own: this._t("eigene Fotos"), entities: this._t("Bildentitäten"), ambient: this._t("Ambient-Szenen") }[src];
     const photos = v.content === "photos" ? (empty ? this._t(", aber noch keine Quelle gewählt")
       : ` (${from}, ${pc === "grid" ? this._t("als Raster") : pc === "off" ? this._t("ohne Wechsel") : pc === "weather" ? this._t("Wechsel bei {0}", trig.join(", ")) : this._t("Wechsel alle {0}", this._dur(v.photo_interval || 30))})`) : "";
     return this._t("Zeigt nach {0} ohne Berührung {1}{2}. Helligkeit {3}.", this._dur(v.after), what, photos, Number(v.dim) ? `${v.dim} %` : this._t("wie im Dashboard"));
@@ -3654,7 +3654,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.dim": t("Helligkeit im Schoner"), "saver.burn_shift": t("Einbrennschutz"), "saver.music_badges_pos": c("Ansicht „Wiedergabe läuft“", "Live-Badges"), "saver.music_source": c("Wiedergabe", "Radio, Playlist, Album"), "saver.music_source_style": c("Radio, Playlist, Album", "Anzeigen als"), "saver.music_source_pos": c("Radio, Playlist, Album", "Position am Cover"), "saver.music_source_edge": c("Radio, Playlist, Album", "Auf dem Rand"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
       "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"), "saver.photo_season": t("Jahreszeit und Region"),
-      "saver.motif_topics": t("Motiv"), "saver.change_timer": t("Nach Zeit"), "saver.photo_interval": t("Wechsel nach"), "saver.change_phase": t("Bei Tageszeitwechsel"),
+      "saver.motif_topics": t("Motiv"), "saver.ambient_topics": c("Ambient", "Themen"), "saver.ambient_kind": c("Ambient", "Inhalt"), "saver.ambient_weather": c("Ambient", "Dem Wetter folgen"), "saver.ambient_quality": c("Ambient", "Videoqualität"), "saver.change_timer": t("Nach Zeit"), "saver.photo_interval": t("Wechsel nach"), "saver.change_phase": t("Bei Tageszeitwechsel"),
       "saver.change_weather": t("Bei Wetterwechsel"), "saver.photo_transition": t("Übergang"), "saver.transition_ms": t("Übergangsdauer"), "saver.backdrop": t("Hinterlegung"),
       "saver.backdrop_opacity": t("Deckkraft der Hinterlegung"), "saver.weather_fx": t("Bewegtes Wetter"), "saver.*": t("Bildschirmschoner"),
       "voice.enabled": t("Sprachassistent"), "voice.wake_word": t("Aktivwort"), "voice.wake_word_2": t("Zweites Aktivwort"), "voice.sensitivity": t("Empfindlichkeit"),
@@ -4031,11 +4031,11 @@ class HaPanelPanel extends HTMLElement {
     let photos = null;
     if (v.content === "photos") {
       const src = v.photo_source || "weather";
-      const SRC = [["weather", this._t("Wetter")], ["motif", this._t("Motiv")], ["own", this._t("Eigene")], ["entities", this._t("Bildentitäten")]];
+      const SRC = [["weather", this._t("Wetter")], ["motif", this._t("Motiv")], ["own", this._t("Eigene")], ["entities", this._t("Bildentitäten")], ["ambient", this._t("Ambient")]];
       const rows = [this._eyed(this._seg(src, SRC, (x) => save({ photo_source: x })), d, "saver_photo_source")];
       // ab 3.0.0b7 (HP-135): Untermenü-Kacheln Bildwechsel, Wetter-Darstellung, Lesbarkeit, Zugang; Testknöpfe unter „Ausprobieren“
       const chg = [], wx = [], look = [], access = [], tries = [];
-      const pixabay = (src === "weather" && v.weather_source === "pixabay") || src === "motif";
+      const pixabay = (src === "weather" && v.weather_source === "pixabay") || src === "motif" || src === "ambient";
       const grid = src === "entities" && v.entity_layout === "grid";
       const sub = (row) => { row.classList.add("sub"); return row; };
       const interval = () => sub(this._eyed(this._row(this._t("Wechsel nach"), null, num("photo_interval", 5, 3600, 5, "s")), d, "saver_photo_interval"));
@@ -4051,7 +4051,7 @@ class HaPanelPanel extends HTMLElement {
         chg.push((this._row(this._t("Bei Tageszeitwechsel"),
           { help: phaseHelp[src] || this._t("Neues Bild bei Morgen, Tag, Abend und Nacht (nach Sonnenstand)") },
           this._toggle(!!v.change_phase, (on) => save({ change_phase: on })))));
-        if (src === "weather") chg.push(this._row(this._t("Bei Wetterwechsel"), null, this._toggle(!!v.change_weather, (on) => save({ change_weather: on }))));
+        if (src === "weather" || (src === "ambient" && v.ambient_weather !== false)) chg.push(this._row(this._t("Bei Wetterwechsel"), null, this._toggle(!!v.change_weather, (on) => save({ change_weather: on }))));
       };
         // ab 3.1.5rc5 (HP-144): Jahreszeit und Region des HA-Standorts
         const seasonRow = () => this._row(this._t("Jahreszeit und Region"), { help: this._t("Fotos passend zur aktuellen Jahreszeit und zur Klimazone des Home-Assistant-Standorts: kein Schnee im Sommer, keine Palmen in Mitteleuropa. Auf der Südhalbkugel sind die Jahreszeiten gespiegelt, in den Tropen zählt nur die Region.") },
@@ -4071,6 +4071,22 @@ class HaPanelPanel extends HTMLElement {
           this._multi("motif", v.motif_topics || ["nature"], [["nature", this._t("Natur")], ["landscape", this._t("Landschaft")], ["mountains", this._t("Berge")], ["sea", this._t("Meer")],
             ["forest", this._t("Wald")], ["flowers", this._t("Blumen")], ["city", this._t("Stadt")], ["sky", this._t("Himmel")]], (x) => save({ motif_topics: x }))));
         rows.push(seasonRow());
+        changeRow();
+      } else if (src === "ambient") {
+        // ab 3.2.6 (HP-153): ruhige Video-Loops (Apple-TV-Stil) und/oder Standbilder von Pixabay, optional passend zum Wetter
+        const kind = v.ambient_kind || "mix";
+        rows.push(this._row(this._t("Inhalt"), { help: this._t("Videos: ruhige Szenen in Endlosschleife (Wolken, Meer, Wald, Luftaufnahmen). Standbilder: Fotos zu denselben Themen. Gemischt: beides im Wechsel. HA lädt die Dateien von Pixabay und speichert sie lokal, das Display puffert sie zusätzlich.") },
+          this._pick(kind, [["mix", this._t("Gemischt")], ["video", this._t("Videos")], ["photo", this._t("Standbilder")]], (x) => save({ ambient_kind: x }))));
+        rows.push(this._row(this._t("Themen"), { help: this._t("Worum es in den Szenen geht. Menschen, Fahrzeuge, Texte und Effekte werden aussortiert.") },
+          this._multi("ambient", v.ambient_topics || ["clouds", "sea", "forest"], [["clouds", this._t("Wolken")], ["sea", this._t("Meer")], ["forest", this._t("Wald")], ["mountains", this._t("Berge")],
+            ["aerial", this._t("Luftaufnahmen")], ["waterfall", this._t("Wasserfall")], ["night_sky", this._t("Sternenhimmel")], ["space", this._t("Weltall")]], (x) => save({ ambient_topics: x }))));
+        rows.push(this._row(this._t("Dem Wetter folgen"), { help: this._t("Zeigt zuerst Szenen zur aktuellen Wetterlage und Tageszeit (Regen, Schnee, Nebel, Sterne …), danach die gewählten Themen. Braucht eine Wetter-Entität.") },
+          this._toggle(v.ambient_weather !== false, (on) => save({ ambient_weather: on }))));
+        if (v.ambient_weather !== false && !v.weather) rows.push(sub(this._el("div", { class: "muted" }, this._t("Wetter-Entität fehlt: oben unter Wetter › Bearbeiten wählen."))));
+        if (kind !== "photo") rows.push(this._row(this._t("Videoqualität"), { help: this._t("Automatisch: 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p. Nur Standbilder: spielt keine Videos, gut für sehr schwache Geräte.") },
+          this._pick(v.ambient_quality || "auto", [["auto", this._t("Automatisch")], ["720", "720p"], ["1080", "1080p"], ["photo", this._t("Nur Standbilder")]], (x) => save({ ambient_quality: x }))));
+        if (kind !== "video") rows.push(seasonRow());
+        wx.push(this._eyed(this._row(this._t("Bewegtes Wetter"), { help: this._t("Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.") }, this._toggle(v.weather_fx !== false, (on) => save({ weather_fx: on }))), d, "saver_weather_fx"));
         changeRow();
       } else if (src === "own") {
         const lines = (v.photos || "").split("\n").map((l) => l.trim()).filter(Boolean);
@@ -4112,7 +4128,7 @@ class HaPanelPanel extends HTMLElement {
       const trySel = (label, sel) => { sel.setAttribute("aria-label", label); return this._row(label, null, sel); };
       // ab 3.1.7b1: „Wetter testen“ am Display entfällt – Wetter wird in der Vorschau (Fotos › Vorschau) geprüft
       // ab 1.1.0b3: Tageszeit testen – Bilder wie zu Morgen, Tag, Abend oder Nacht (2 Minuten, nur bei laufendem Schoner)
-      if (src === "weather" || src === "motif" || src === "own") {
+      if (src === "weather" || src === "motif" || src === "own" || src === "ambient") {
         // ab 1.1.0b4: 6 Stufen nach Sonnenstand
         const P = [["", this._t("Echte Tageszeit")], ["twilight_am", this._t("Morgendämmerung")], ["sunrise", this._t("Sonnenaufgang")], ["day", this._t("Tag")],
           ["sunset", this._t("Sonnenuntergang")], ["twilight_pm", this._t("Abenddämmerung")], ["night", this._t("Nacht")]];
@@ -4124,10 +4140,10 @@ class HaPanelPanel extends HTMLElement {
         if ((v.photo_transition || "fade") !== "cut") chg.push(sub(this._row(this._t("Übergangsdauer"), null, num("transition_ms", 200, 5000, 100, "ms"))));
       }
       // Pixabay-Schlüssel: ohne Schlüssel sichtbar (Motiv geht sonst nicht), mit Schlüssel unter „Zugang“
-      if (pixabay) (src === "motif" && this._pixabay === false ? rows : access).unshift(this._pixabayRow());
+      if (pixabay) ((src === "motif" || src === "ambient") && this._pixabay === false ? rows : access).unshift(this._pixabayRow());
       const on = (x) => (x ? this._t("an") : this._t("aus"));
       const trig = [v.change_timer !== false && src !== "entities" ? this._dur(v.photo_interval || 300) : null,
-        src !== "entities" && v.change_phase ? this._t("Tageszeit") : null, src === "weather" && v.change_weather ? this._t("Wetter") : null].filter(Boolean);
+        src !== "entities" && v.change_phase ? this._t("Tageszeit") : null, (src === "weather" || src === "ambient") && v.change_weather ? this._t("Wetter") : null].filter(Boolean);
       const BD = { tiles: this._t("Kacheln"), scrim: this._t("Weicher Verlauf"), none: this._t("Keine") };
       const groups = [
         { id: "change", icon: "mdi:image-sync-outline", color: "var(--blue-color, #2196f3)", title: this._t("Bildwechsel"),
@@ -4144,7 +4160,7 @@ class HaPanelPanel extends HTMLElement {
       if (tb.length) groups.push({ id: "try", icon: "mdi:play-circle-outline", color: "var(--purple-color, #9c27b0)", title: this._t("Ausprobieren"),
         sum: this._t("Bild, Tageszeit"), rows: [this._el("div", { class: "muted" }, this._t("Wirkt nur, solange der Schoner läuft.")), ...tb] });
       photos = this._sec(this._box(this._t("Fotos"), null, rows, ["saver-photos", groups]), ["saver.photo_source", "saver.photos", "saver.photo_entities", "saver.entity_layout",
-        "saver.entity_refresh", "saver.photo_fit", "saver.weather_source", "saver.photo_motifs", "saver.photo_season", "saver.motif_topics"], this._t("Fotos"));
+        "saver.entity_refresh", "saver.photo_fit", "saver.weather_source", "saver.photo_motifs", "saver.photo_season", "saver.motif_topics", "saver.ambient_topics", "saver.ambient_kind", "saver.ambient_weather", "saver.ambient_quality"], this._t("Fotos"));
     }
 
     return [[content], [photos]];
@@ -4458,7 +4474,7 @@ class HaPanelPanel extends HTMLElement {
     const set = (k, x) => { sp[k] = x; this._spLoad(); };
     const asSet = (cur) => [["", this._t("Wie eingestellt ({0})", cur)]];
     const CN = { clock: this._t("Uhr und Infos"), photos: this._t("Fotos mit Uhr") };
-    const SN = { weather: this._t("Wetter"), motif: this._t("Motiv"), own: this._t("Eigene"), entities: this._t("Bildentitäten") };
+    const SN = { weather: this._t("Wetter"), motif: this._t("Motiv"), own: this._t("Eigene"), entities: this._t("Bildentitäten"), ambient: this._t("Ambient") };
     const content = sp.content || v.content || "clock";
     const src = sp.photo_source || v.photo_source || "weather";
     const rows = [this._el("div", { class: "muted" }, this._t("Bild vom Display, mit dessen Einstellungen. Die Auswahl hier gilt nur für die Vorschau und wird nicht gespeichert."))];
