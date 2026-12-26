@@ -3,6 +3,20 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.6b2
+
+Beta. Works with app 3.3.4 and later; *Ambient* needs app 3.4.6b4.
+
+### New features
+
+- **Screensaver › Photos › Source › Ambient** (HP-153): calm scenes from Pixabay – **video loops** (clouds, sea, forest, mountains, aerial views, waterfall, starry sky, space) and/or **still images** on the same topics. **Content** mixed, videos or still images; **Topics** (multiple); **Follow the weather** shows scenes for the current weather and time of day first (needs a weather entity); **Video quality** automatic (720p on weak displays such as Shelly X2, NSPanel, Android 8, otherwise 1080p), 720p, 1080p or still images only. **Animated weather** can also run over videos (without refraction). Needs the Pixabay API key. HA downloads each video once, stores it locally (up to 1.5 GB, oldest removed first) and serves it to the displays; hiding a video works like hiding a photo.
+- Video playback on the Shelly X2 has only been tested in the emulator so far, not measured on the device (CPU, heat). If a weak display struggles, choose *Still images only*.
+
+### Documentation (wiki, 7 languages)
+
+- Screensaver: Ambient source.
+
+
 ## 3.2.6b1
 
 Beta. Works with app 3.3.4 and later; *Larger touch area* needs app 3.4.6b3.
