@@ -49,6 +49,8 @@ Pulpit i strona startowa określają, co pokazuje wyświetlacz. Motyw i tryb ust
 
 **Treści WWW** (Dashboard › Treści WWW): HA Panel rysuje wszystko natywnie; widoki WWW tylko tam, gdzie na nie pozwolisz. *Karty iframe*: Wył., Sieć domowa (Home Assistant, `/local/…`, adresy w sieci domowej, domyślnie) lub Wszystkie adresy. Widok WWW działa tylko, gdy karta jest widoczna (około 60–120 MB). *Pokazuj nieobsługiwane karty przez WWW*: karty, których HA Panel nie rysuje natywnie (`custom:…`), pojawiają się w prawdziwym frontendzie Home Assistant zamiast symbolu „Karta nieobsługiwana“. Każda ładuje cały frontend HA (około 150–250 MB, kilka sekund, najwyżej 3 naraz), zmiana stron jest wyraźnie wolniejsza. Tylko na mocnych wyświetlaczach (od 1,5 GB RAM, Android 8, WebView 100); na słabszych, jak Shelly Wall Display X2, przełącznik jest zablokowany. Karty WWW używają motywu i trybu jasnego/ciemnego aplikacji; jeśli widok WWW się zatrzyma (mało pamięci), tylko ta karta pokazuje komunikat – aplikacja działa dalej (od aplikacji 3.4.4).
 
+**Obszar dotyku** (Dashboard › Obsługa › Większy obszar dotyku): dotknięcie tuż obok małego elementu (chip, plakietka, przycisk w kafelku, pasek nawigacji) HA Panel nadal liczy jako dotknięcie tego elementu, a nie karty pod nim. *Normalny* (domyślnie): obszar dotyku co najmniej 48 dp, do 12 dp wokół elementu. *Duży*: co najmniej 64 dp, do 20 dp. *Wył.*: liczy się tylko dokładny obszar. Osobny przycisk obok zawsze zachowuje swoje dotknięcie; przesuwanie i przewijanie bez zmian. Dla każdego wyświetlacza, także na stronie ustawień wyświetlacza (od aplikacji 3.4.6).
+
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
@@ -95,7 +97,7 @@ Restart działa na samym wyświetlaczu przez lokalne adb, więc działa także b
 
 | Sekcja | Zawartość |
 |---|---|
-| Ekran | jasność, automatyczna jasność, automatyczne wyłączanie, czas do wyłączenia, zbliżenie, wybudzanie dotykiem, dźwięk dotyku, animacje |
+| Ekran | jasność, automatyczna jasność, automatyczne wyłączanie, czas do wyłączenia, zbliżenie, wybudzanie dotykiem, dźwięk dotyku, większy obszar dotyku, animacje |
 | Wygląd | tryb jasny/ciemny, motyw, zoom, pasek tytułu |
 | Termostat | presety, harmonogram, czujnik, tryb samodzielny bez HA |
 | Powiadomienia | otwarte powiadomienia, wyciszenie, dźwięk, pozycja, kierunki przesuwania, pasek świetlny, plakietki na żywo |

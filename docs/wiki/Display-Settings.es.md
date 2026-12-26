@@ -49,6 +49,8 @@ El panel y la página de inicio definen lo que muestra la pantalla. El tema y el
 
 **Contenido web** (Panel › Contenido web): HA Panel dibuja todo de forma nativa; vistas web solo donde las permitas. *Tarjetas iframe*: Desactivado, Red local (Home Assistant, `/local/…`, direcciones de la red local, predeterminado) o Todas las direcciones. La vista web solo funciona mientras la tarjeta está visible (unos 60–120 MB). *Mostrar tarjetas no compatibles en la web*: las tarjetas que HA Panel no dibuja de forma nativa (`custom:…`) aparecen en el frontend real de Home Assistant en lugar del marcador „Tarjeta no compatible“. Cada una carga todo el frontend de HA (unos 150–250 MB, varios segundos, como máximo 3 a la vez), los cambios de página son notablemente más lentos. Solo en pantallas potentes (desde 1,5 GB de RAM, Android 8, WebView 100); en pantallas más débiles como la Shelly Wall Display X2 el interruptor está bloqueado. Las tarjetas web usan el tema y el modo claro/oscuro de la app; si una vista web se detiene (poca memoria), solo esa tarjeta muestra un aviso y la app sigue funcionando (desde la app 3.4.4).
 
+**Área táctil** (Panel › Manejo › Área táctil más grande): si tocas justo al lado de un elemento pequeño (chip, insignia, botón en un mosaico, barra de navegación), HA Panel lo cuenta igualmente como toque en ese elemento y no en la tarjeta de detrás. *Normal* (predeterminado): área táctil de al menos 48 dp, hasta 12 dp alrededor del elemento. *Grande*: al menos 64 dp, hasta 20 dp. *Desactivado*: solo cuenta el área exacta. Un botón propio al lado siempre conserva su toque; deslizar y desplazar no cambian. Por pantalla, también en la página de ajustes de la propia pantalla (desde la app 3.4.6).
+
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
@@ -95,7 +97,7 @@ El reinicio se ejecuta en la propia pantalla mediante adb local, así que funcio
 
 | Sección | Contenido |
 |---|---|
-| Pantalla | brillo, brillo automático, apagado automático, tiempo hasta apagar, acercamiento, despertar al tocar, sonido al tocar, animaciones |
+| Pantalla | brillo, brillo automático, apagado automático, tiempo hasta apagar, acercamiento, despertar al tocar, sonido al tocar, área táctil más grande, animaciones |
 | Apariencia | modo claro/oscuro, tema, zoom, barra de título |
 | Termostato | preajustes, programa, sensor, modo autónomo sin HA |
 | Notificaciones | notificaciones abiertas, silencio, sonido, posición, direcciones de deslizamiento, barra luminosa, insignias en vivo |

@@ -1413,5 +1413,9 @@
   "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Bez HOMEii Flow Engine HA Panel nerozpozná prehrávaný playlist: ťuknutie potom otvorí zoznam všetkých playlistov. Rozhlasové stanice a albumy fungujú aj bez neho.",
   "So sieht es am Display aus": "Takto to vyzerá na displeji",
   "Das Display zeichnet den Schoner mit diesem Wetter, dieser Tageszeit und einem dieser Fotos, mit bewegtem Wetter und Glasscheibe wie eingestellt.": "Displej nakreslí šetrič s týmto počasím, touto dennou dobou a jednou z týchto fotiek, s pohyblivým počasím a sklom podľa nastavenia.",
-  "Am Display ansehen": "Zobraziť na displeji"
+  "Am Display ansehen": "Zobraziť na displeji",
+  "Normal": "Normálna",
+  "Tippfläche: {0}": "Dotyková plocha: {0}",
+  "Tippfläche vergrößern": "Väčšia dotyková plocha",
+  "Tippt man knapp neben ein kleines Element (Chip, Badge, Knopf in einer Kachel, Nav-Leiste), zählt das trotzdem als Tippen auf das Element statt auf die Karte dahinter. Normal: Tippfläche mindestens 48 dp (bis 12 dp um das Element). Groß: mindestens 64 dp (bis 20 dp). Ein eigener Knopf daneben behält immer sein Tippen. Braucht HA Panel App 3.4.6 oder neuer.": "Ak ťuknete tesne vedľa malého prvku (čip, odznak, tlačidlo v dlaždici, navigačná lišta), aj tak sa to počíta ako ťuknutie na tento prvok, nie na kartu za ním. Normálna: dotyková plocha aspoň 48 dp (do 12 dp okolo prvku). Veľká: aspoň 64 dp (do 20 dp). Samostatné tlačidlo vedľa si vždy ponechá svoje ťuknutie. Vyžaduje aplikáciu HA Panel 3.4.6 alebo novšiu."
 }

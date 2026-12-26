@@ -49,6 +49,8 @@ Dashboard en startpagina bepalen wat het display toont. Thema en modus bepalen d
 
 **Webinhoud** (Dashboard › Webinhoud): HA Panel tekent alles native; webweergaven alleen waar je ze toestaat. *iframe-kaarten*: Uit, Thuisnetwerk (Home Assistant, `/local/…`, adressen in het thuisnetwerk, standaard) of Alle adressen. De webweergave draait alleen zolang de kaart zichtbaar is (ongeveer 60–120 MB). *Niet-ondersteunde kaarten via web tonen*: kaarten die HA Panel niet native kan (`custom:…`) verschijnen in de echte Home Assistant-frontend in plaats van de plaatshouder „Kaart niet ondersteund“. Elke kaart laadt de hele HA-frontend (ongeveer 150–250 MB, enkele seconden, maximaal 3 tegelijk), paginawissels worden merkbaar trager. Alleen op sterke displays (vanaf 1,5 GB RAM, Android 8, WebView 100); op zwakkere zoals de Shelly Wall Display X2 is de schakelaar vergrendeld. Webkaarten volgen het thema en de licht/donker-modus van de app; stopt een webweergave (weinig geheugen), dan toont alleen die kaart een melding – de app blijft draaien (vanaf app 3.4.4).
 
+**Aanraakgebied** (Dashboard › Bediening › Groter aanraakgebied): tik je net naast een klein element (chip, badge, knop in een tegel, navigatiebalk), dan telt HA Panel dat toch als tik op dat element in plaats van op de kaart erachter. *Normaal* (standaard): aanraakgebied minstens 48 dp, tot 12 dp rond het element. *Groot*: minstens 64 dp, tot 20 dp. *Uit*: alleen het exacte gebied telt. Een eigen knop ernaast houdt altijd zijn eigen tik; vegen en scrollen blijven gelijk. Per display, ook op de instellingenpagina van het display (vanaf app 3.4.6).
+
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
@@ -95,7 +97,7 @@ De herstart draait op het display zelf via lokale adb en werkt daardoor ook zond
 
 | Sectie | Inhoud |
 |---|---|
-| Scherm | helderheid, automatische helderheid, automatisch uitschakelen, tijd tot uit, nadering, wekken bij aanraking, aanraakgeluid, animaties |
+| Scherm | helderheid, automatische helderheid, automatisch uitschakelen, tijd tot uit, nadering, wekken bij aanraking, aanraakgeluid, groter aanraakgebied, animaties |
 | Weergave | licht/donker, thema, zoom, titelbalk |
 | Thermostaat | voorinstellingen, schema, sensor, zelfstandige modus zonder HA |
 | Meldingen | open meldingen, dempen, geluid, positie, veegrichtingen, gloeibalk, live-badges |

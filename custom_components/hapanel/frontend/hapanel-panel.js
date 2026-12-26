@@ -2453,8 +2453,8 @@ class HaPanelPanel extends HTMLElement {
         sum: this._sum(d, ["header", this._t("Kopfzeile")], ["zoom", this._t("Zoom")], ["animations", this._t("Animationen")]), rows: [this._r(d, "header"), this._r(d, "sub_back"), this._subBackRow(d), this._r(d, "zoom"), this._r(d, "animations")] },
       { id: "perf", icon: "mdi:lightning-bolt-outline", color: "var(--orange-color, #ff9800)", title: this._t("Leistung"), ids: ["settings.prebuild_pages"],
         sum: pb ? this._t("Vorladen: {0}", pb.value === "auto" ? this._t("Automatisch") : pb.value) : null, rows: [this._prebuild(d)] },
-      { id: "touch", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Bedienung"), ids: ["settings.touch_sound"],
-        sum: this._sum(d, ["touch_sound", this._t("Tippton")]), rows: [this._r(d, "touch_sound")] },
+      { id: "touch", icon: "mdi:gesture-tap", color: "var(--green-color, #4caf50)", title: this._t("Bedienung"), ids: ["settings.touch_sound", "settings.tap_assist"],
+        sum: this._touchSum(d), rows: [this._r(d, "touch_sound"), this._tapRow(d)] },
       // ab 3.2.4 (Int#67/#69): Webinhalte – iframe-Karte und unbekannte custom:-Karten im HA-Frontend
       { id: "web", icon: "mdi:web", color: "var(--indigo-color, #3f51b5)", title: this._t("Webinhalte"), ids: ["settings.web_iframe"],  // web_cards hängt an der Hardware: nie übertragen
         sum: this._webSum(d), rows: this._webRows(d) }]]),
@@ -3068,6 +3068,24 @@ class HaPanelPanel extends HTMLElement {
     const cur = v && opts.some(([p]) => p === v) ? v : opts[0][0];
     return this._sub(this._row(this._t("Seite"), { help: this._t("Seite, auf die das Display zurückspringt") },
       this._select(cur, opts, (p) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "home_view", value: p === opts[0][0] ? "" : p }))));
+  }
+
+  // ab 3.2.6b1 (HP-157): größere Tippfläche um kleine Elemente (Chips, Badges, Knöpfe in Kacheln, Nav-Leiste)
+  _tapLevels() { return [["off", this._t("Aus")], ["normal", this._t("Normal")], ["large", this._t("Groß")]]; }
+
+  _touchSum(d) {
+    const t = d.settings?.tap_assist;
+    const parts = [this._sum(d, ["touch_sound", this._t("Tippton")])];
+    if (t) parts.push(this._t("Tippfläche: {0}", (this._tapLevels().find((o) => o[0] === t.value) || [0, t.value])[1]));
+    return parts.filter(Boolean).join(" · ") || null;
+  }
+
+  _tapRow(d) {
+    const t = d.settings?.tap_assist;
+    if (!t) return null;
+    return this._row(this._t("Tippfläche vergrößern"), {
+      help: this._t("Tippt man knapp neben ein kleines Element (Chip, Badge, Knopf in einer Kachel, Nav-Leiste), zählt das trotzdem als Tippen auf das Element statt auf die Karte dahinter. Normal: Tippfläche mindestens 48 dp (bis 12 dp um das Element). Groß: mindestens 64 dp (bis 20 dp). Ein eigener Knopf daneben behält immer sein Tippen. Braucht HA Panel App 3.4.6 oder neuer."),
+    }, this._select(String(t.value), this._tapLevels(), (o) => this._call({ type: "hapanel/config/setting", device_id: d.id, key: "tap_assist", value: o })));
   }
 
   // ab 3.2.4 (Int#67/#69): Webinhalte. Die App meldet (Fähigkeiten „webview“), ob die Hardware sie trägt.

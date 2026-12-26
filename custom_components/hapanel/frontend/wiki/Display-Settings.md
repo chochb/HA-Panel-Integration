@@ -49,6 +49,8 @@ Dashboard and home page define what the display shows. Theme and mode set the co
 
 **Web content** (Dashboard › Web content): HA Panel draws everything natively; web views only where you allow them. *iframe cards*: Off, Home network (Home Assistant, `/local/…`, LAN addresses, default) or All addresses. The web view only runs while the card is visible (about 60–120 MB). *Show unsupported cards on the web*: cards HA Panel cannot draw natively (`custom:…`) appear in the real Home Assistant frontend instead of the placeholder „Card not supported“. Each such card loads the whole HA frontend (about 150–250 MB, several seconds, at most 3 at a time), so page changes get noticeably slower. Only available on strong displays (from 1.5 GB RAM, Android 8, WebView 100); on weaker displays such as the Shelly Wall Display X2 the switch is locked. Web cards use the app's theme and light/dark mode; if a web view stops (low memory), only that card shows a note – the app keeps running (app 3.4.4 and later).
 
+**Touch area** (Dashboard › Controls › Larger touch area): if you tap just next to a small element (chip, badge, button in a tile, navigation bar), HA Panel still counts it as a tap on that element instead of the card behind it. *Normal* (default): touch area at least 48 dp, up to 12 dp around the element. *Large*: at least 64 dp, up to 20 dp. *Off*: only the exact area counts. A separate button next to it always keeps its own tap; swiping and scrolling are unchanged. Per display, also on the display's own settings page (app 3.4.6 and later).
+
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
@@ -95,7 +97,7 @@ The restart runs on the display itself via local adb, so it also works when the 
 
 | Section | Contents |
 |---|---|
-| Screen | brightness, auto brightness, turn off automatically, time until off, proximity, wake on touch, touch sound, animations |
+| Screen | brightness, auto brightness, turn off automatically, time until off, proximity, wake on touch, touch sound, larger touch area, animations |
 | Appearance | light/dark mode, theme, zoom, title bar |
 | Thermostat | presets, schedule, sensor, stand-alone mode without HA |
 | Notifications | open notifications, mute, sound, position, swipe directions, glow bar, live badges |

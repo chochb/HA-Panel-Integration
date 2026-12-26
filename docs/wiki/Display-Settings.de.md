@@ -49,6 +49,8 @@ Dashboard und Startseite legen fest, was das Display zeigt. Theme und Modus best
 
 **Webinhalte** (Dashboard › Webinhalte): HA Panel zeichnet alles nativ; Webansichten nur, wo du sie erlaubst. *iframe-Karten*: Aus, Heimnetz (Home Assistant, `/local/…`, Adressen im Heimnetz, Vorgabe) oder Alle Adressen. Die Webansicht läuft nur, solange die Karte zu sehen ist (etwa 60–120 MB). *Nicht unterstützte Karten im Web zeigen*: Karten, die HA Panel nicht nativ kann (`custom:…`), erscheinen im echten Home-Assistant-Frontend statt als Platzhalter „Karte nicht unterstützt“. Jede solche Karte lädt das ganze HA-Frontend (etwa 150–250 MB, mehrere Sekunden, höchstens 3 gleichzeitig), Seitenwechsel werden spürbar langsamer. Nur auf starken Displays (ab 1,5 GB RAM, Android 8, WebView 100); auf schwächeren wie dem Shelly Wall Display X2 ist der Schalter gesperrt. Webkarten übernehmen Theme und Hell/Dunkel der App; stoppt eine Webansicht (Speicher knapp), zeigt nur diese Karte einen Hinweis – die App läuft weiter (ab App 3.4.4).
 
+**Tippfläche** (Dashboard › Bedienung › Tippfläche vergrößern): Tippt man knapp neben ein kleines Element (Chip, Badge, Knopf in einer Kachel, Nav-Leiste), zählt HA Panel das trotzdem als Tippen auf das Element statt auf die Karte dahinter. *Normal* (Vorgabe): Tippfläche mindestens 48 dp, bis 12 dp um das Element. *Groß*: mindestens 64 dp, bis 20 dp. *Aus*: nur die genaue Fläche zählt. Ein eigener Knopf daneben behält immer sein Tippen; Wischen und Scrollen bleiben unverändert. Je Display, auch auf der Einstellungsseite am Display (ab App 3.4.6).
+
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
@@ -95,7 +97,7 @@ Der Neustart läuft auf dem Display selbst über lokales adb und klappt deshalb 
 
 | Bereich | Inhalt |
 |---|---|
-| Bildschirm | Helligkeit, automatische Helligkeit, automatisch ausschalten, Zeit bis aus, Annäherung, Wecken per Berührung, Tippton, Animationen |
+| Bildschirm | Helligkeit, automatische Helligkeit, automatisch ausschalten, Zeit bis aus, Annäherung, Wecken per Berührung, Tippton, Tippfläche vergrößern, Animationen |
 | Darstellung | Hell/Dunkel, Theme, Zoom, Titelleiste |
 | Thermostat | Voreinstellungen, Zeitplan, Sensor, Standalone-Modus ohne HA |
 | Mitteilungen | offene Mitteilungen, stumm, Ton, Position, Wischrichtungen, Leuchtleiste, Live-Badges |

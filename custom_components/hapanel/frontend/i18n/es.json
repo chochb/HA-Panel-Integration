@@ -1413,5 +1413,9 @@
   "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Sin HOMEii Flow Engine, HA Panel no puede reconocer la lista en reproducción: al tocar se abre la lista de todas las listas. Emisoras y álbumes funcionan sin él.",
   "So sieht es am Display aus": "Así se ve en la pantalla",
   "Das Display zeichnet den Schoner mit diesem Wetter, dieser Tageszeit und einem dieser Fotos, mit bewegtem Wetter und Glasscheibe wie eingestellt.": "La pantalla dibuja el salvapantallas con este tiempo, este momento del día y una de estas fotos, con el tiempo animado y el cristal según la configuración.",
-  "Am Display ansehen": "Ver en la pantalla"
+  "Am Display ansehen": "Ver en la pantalla",
+  "Normal": "Normal",
+  "Tippfläche: {0}": "Área táctil: {0}",
+  "Tippfläche vergrößern": "Área táctil más grande",
+  "Tippt man knapp neben ein kleines Element (Chip, Badge, Knopf in einer Kachel, Nav-Leiste), zählt das trotzdem als Tippen auf das Element statt auf die Karte dahinter. Normal: Tippfläche mindestens 48 dp (bis 12 dp um das Element). Groß: mindestens 64 dp (bis 20 dp). Ein eigener Knopf daneben behält immer sein Tippen. Braucht HA Panel App 3.4.6 oder neuer.": "Si tocas justo al lado de un elemento pequeño (chip, insignia, botón en un mosaico, barra de navegación), cuenta igualmente como toque en ese elemento y no en la tarjeta de detrás. Normal: área táctil de al menos 48 dp (hasta 12 dp alrededor del elemento). Grande: al menos 64 dp (hasta 20 dp). Un botón propio al lado siempre conserva su toque. Requiere la app HA Panel 3.4.6 o posterior."
 }

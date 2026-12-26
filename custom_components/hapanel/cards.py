@@ -28,6 +28,8 @@ SETTING_DEFAULTS: dict[str, Any] = {
     "header": True, "zoom": "system", "animations": True, "sub_back": True, "sub_back_views": {}, "popup": {}, "touch_sound": False,
     # ab 3.2.4 (Int#67/#69): Webinhalte
     "web_iframe": "local", "web_cards": False,
+    # ab 3.2.6b1 (HP-157): größere Tippfläche um kleine Elemente
+    "tap_assist": "normal",
 }
 
 BADGE_KEYS = ("enabled", "row", "views", "pos", "mode", "saver", "saver_tap", "badge_tap", "saver_mode", "saver_line",
@@ -52,7 +54,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
                         "auto_gain", "noise_suppression", "mic_volume")},
     # ab 3.1.5b3: Bereich Dashboard und Aussehen
     "dash": {"settings": ("dashboard", "home_on_wake", "home_view", "prebuild_pages")},
-    "look": {"settings": ("theme", "theme_mode", "popup", "header", "sub_back", "sub_back_views", "zoom", "animations", "touch_sound", "web_iframe")},
+    "look": {"settings": ("theme", "theme_mode", "popup", "header", "sub_back", "sub_back_views", "zoom", "animations", "touch_sound", "tap_assist", "web_iframe")},
 }
 
 # Bewusst nie übertragen (Gerät, Raum, Sicherheit, Hauptschalter, Befehle). tests/test_cards.py prüft, dass jede

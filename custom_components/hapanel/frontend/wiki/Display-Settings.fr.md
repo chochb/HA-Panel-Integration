@@ -49,6 +49,8 @@ Le tableau de bord et la page d'accueil définissent ce que l'écran affiche. Le
 
 **Contenu web** (Tableau de bord › Contenu web) : HA Panel dessine tout nativement ; des vues web seulement là où vous les autorisez. *Cartes iframe* : Désactivé, Réseau local (Home Assistant, `/local/…`, adresses du réseau local, par défaut) ou Toutes les adresses. La vue web ne tourne que tant que la carte est visible (environ 60–120 Mo). *Afficher les cartes non prises en charge en web* : les cartes que HA Panel ne dessine pas nativement (`custom:…`) apparaissent dans le vrai frontend Home Assistant au lieu de l’espace réservé « Carte non prise en charge ». Chacune charge tout le frontend HA (environ 150–250 Mo, plusieurs secondes, au plus 3 à la fois), les changements de page sont nettement plus lents. Uniquement sur les écrans puissants (à partir de 1,5 Go de RAM, Android 8, WebView 100) ; sur les écrans plus faibles comme le Shelly Wall Display X2, l’interrupteur est verrouillé. Les cartes web reprennent le thème et le mode clair/sombre de l'app ; si une vue web s'arrête (mémoire faible), seule cette carte affiche un avis – l'app continue (à partir de l'app 3.4.4).
 
+**Zone tactile** (Tableau de bord › Commande › Zone tactile agrandie) : si vous touchez juste à côté d’un petit élément (puce, badge, bouton dans une tuile, barre de navigation), HA Panel le compte quand même comme un appui sur cet élément et non sur la carte derrière. *Normale* (par défaut) : zone tactile d’au moins 48 dp, jusqu’à 12 dp autour de l’élément. *Grande* : au moins 64 dp, jusqu’à 20 dp. *Désactivée* : seule la zone exacte compte. Un bouton voisin garde toujours son propre appui ; glisser et défiler ne changent pas. Par écran, aussi sur la page de réglages de l’écran (à partir de l’app 3.4.6).
+
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
@@ -95,7 +97,7 @@ Le redémarrage s’exécute sur l’écran lui-même via adb local et fonctionn
 
 | Section | Contenu |
 |---|---|
-| Écran | luminosité, luminosité automatique, extinction automatique, délai avant extinction, approche, réveil au toucher, son des touches, animations |
+| Écran | luminosité, luminosité automatique, extinction automatique, délai avant extinction, approche, réveil au toucher, son des touches, zone tactile agrandie, animations |
 | Apparence | mode clair/sombre, thème, zoom, barre de titre |
 | Thermostat | préréglages, programme, capteur, mode autonome sans HA |
 | Notifications | notifications ouvertes, muet, son, position, sens de balayage, barre lumineuse, badges en direct |

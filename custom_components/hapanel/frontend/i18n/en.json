@@ -1413,5 +1413,9 @@
   "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Without the HOMEii Flow Engine, HA Panel cannot tell which playlist is playing: a tap then opens the list of all playlists. Radio stations and albums work without it.",
   "So sieht es am Display aus": "How it looks on the display",
   "Das Display zeichnet den Schoner mit diesem Wetter, dieser Tageszeit und einem dieser Fotos, mit bewegtem Wetter und Glasscheibe wie eingestellt.": "The display draws the screensaver with this weather, this time of day and one of these photos, with animated weather and glass pane as set.",
-  "Am Display ansehen": "View on display"
+  "Am Display ansehen": "View on display",
+  "Normal": "Normal",
+  "Tippfläche: {0}": "Touch area: {0}",
+  "Tippfläche vergrößern": "Larger touch area",
+  "Tippt man knapp neben ein kleines Element (Chip, Badge, Knopf in einer Kachel, Nav-Leiste), zählt das trotzdem als Tippen auf das Element statt auf die Karte dahinter. Normal: Tippfläche mindestens 48 dp (bis 12 dp um das Element). Groß: mindestens 64 dp (bis 20 dp). Ein eigener Knopf daneben behält immer sein Tippen. Braucht HA Panel App 3.4.6 oder neuer.": "If you tap just next to a small element (chip, badge, button in a tile, navigation bar), it still counts as a tap on that element instead of the card behind it. Normal: touch area at least 48 dp (up to 12 dp around the element). Large: at least 64 dp (up to 20 dp). A separate button next to it always keeps its own tap. Needs HA Panel app 3.4.6 or newer."
 }

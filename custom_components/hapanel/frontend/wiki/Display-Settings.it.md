@@ -49,6 +49,8 @@ Dashboard e pagina iniziale stabiliscono cosa mostra il display. Tema e modalit�
 
 **Contenuti web** (Dashboard › Contenuti web): HA Panel disegna tutto in modo nativo; viste web solo dove le consenti. *Schede iframe*: Disattivato, Rete domestica (Home Assistant, `/local/…`, indirizzi della rete domestica, predefinito) o Tutti gli indirizzi. La vista web funziona solo finché la scheda è visibile (circa 60–120 MB). *Mostra le schede non supportate via web*: le schede che HA Panel non disegna in modo nativo (`custom:…`) appaiono nel vero frontend di Home Assistant invece del segnaposto „Scheda non supportata“. Ognuna carica l’intero frontend HA (circa 150–250 MB, diversi secondi, al massimo 3 alla volta), i cambi pagina diventano sensibilmente più lenti. Solo su display potenti (da 1,5 GB di RAM, Android 8, WebView 100); su display più deboli come lo Shelly Wall Display X2 l’interruttore è bloccato. Le schede web usano il tema e la modalità chiara/scura dell'app; se una vista web si interrompe (poca memoria), solo quella scheda mostra un avviso e l'app continua (dall'app 3.4.4).
 
+**Area di tocco** (Dashboard › Comandi › Area di tocco più ampia): se tocchi appena accanto a un elemento piccolo (chip, badge, pulsante in un riquadro, barra di navigazione), HA Panel lo conta comunque come tocco su quell’elemento e non sulla scheda dietro. *Normale* (predefinito): area di tocco di almeno 48 dp, fino a 12 dp intorno all’elemento. *Grande*: almeno 64 dp, fino a 20 dp. *Disattivata*: conta solo l’area esatta. Un pulsante vicino mantiene sempre il proprio tocco; scorrimento e swipe non cambiano. Per display, anche nella pagina impostazioni del display (dall’app 3.4.6).
+
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
@@ -95,7 +97,7 @@ Il riavvio viene eseguito sul display stesso tramite adb locale, quindi funziona
 
 | Sezione | Contenuto |
 |---|---|
-| Schermo | luminosità, luminosità automatica, spegnimento automatico, tempo fino allo spegnimento, avvicinamento, risveglio al tocco, suono al tocco, animazioni |
+| Schermo | luminosità, luminosità automatica, spegnimento automatico, tempo fino allo spegnimento, avvicinamento, risveglio al tocco, suono al tocco, area di tocco più ampia, animazioni |
 | Aspetto | modalità chiara/scura, tema, zoom, barra del titolo |
 | Termostato | preimpostazioni, programma, sensore, modalità autonoma senza HA |
 | Notifiche | notifiche aperte, silenzioso, suono, posizione, direzioni di scorrimento, barra luminosa, badge live |
