@@ -4337,7 +4337,7 @@ class HaPanelPanel extends HTMLElement {
             content.push(this._el("div", { class: "warn" }, this._t("Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.")));
           const pos = [["top_start", this._t("Oben links")], ["top_center", this._t("Oben Mitte")], ["top_end", this._t("Oben rechts")],
             ["bottom_start", this._t("Unten links")], ["bottom_center", this._t("Unten Mitte")], ["bottom_end", this._t("Unten rechts")]];
-          content.push(this._row(this._t("Anzeigen als"), { help: this._t("Badge: Symbol und Name. Mini-Cover: Bild des Senders, der Playlist oder des Albums (ohne Bild bleibt das Badge).") },
+          content.push(this._row(this._t("Anzeigen als"), { help: this._t("Badge: Symbol und Name. Mini-Cover: Bild des Radiosenders oder der Playlist, aber nur, wenn es ein anderes ist als das Cover des Titels. Bei Alben, gleichem Bild oder ohne Bild bleibt das Badge."), status: v.music_source_style === "cover" ? this._t("nur Radio und Playlist") : null },
             this._select(v.music_source_style || "badge", [["badge", this._t("Badge")], ["cover", this._t("Mini-Cover")]], (x) => save({ music_source_style: x }))));
           content.push(this._row(this._t("Position am Cover"), null,
             this._select(v.music_source_pos || "bottom_start", pos, (x) => save({ music_source_pos: x }))));

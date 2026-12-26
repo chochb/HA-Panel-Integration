@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.5b3
+
+Beta. Works with app 3.3.4 and later; the mini cover rule needs app 3.4.5b8.
+
+### Improvements
+
+- **Mini cover only for radio and playlist** (Screensaver › Now playing › Content › Radio, playlist, album): the option explains that the mini cover appears only when the picture of the station or playlist differs from the track cover; albums always show the badge. Wiki Screensaver updated in 7 languages.
+
 ## 3.2.5b2
 
 Beta. Works with app 3.3.4 and later; the new options need app 3.4.5b7.
