@@ -1405,5 +1405,15 @@
   "Quelle am Cover": "Źródło na okładce",
   "Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).": "Stacja radiowa lub playlista jako pigułka na okładce. Stuknięcie otwiera „Przeglądaj multimedia” odtwarzacza (wybór stacji lub playlisty).",
   "Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.": "Co minutę przesuwa zegar i informacje o kilka pikseli. Potrzebne tylko na ekranach OLED; wyświetlacze Shelly mają LCD.",
-  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Gdzie trwające aktywności na żywo pojawiają się jako plakietki, gdy widać „Teraz odtwarzane”. Zegar, pogoda i okładka robią miejsce."
+  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Gdzie trwające aktywności na żywo pojawiają się jako plakietki, gdy widać „Teraz odtwarzane”. Zegar, pogoda i okładka robią miejsce.",
+  "Radio, Playlist, Album": "Radio, playlista, album",
+  "Nur in „Wiedergabe läuft“: Radiosender, Playlist oder Album am Cover. Tippen öffnet „Medien durchsuchen“ genau dort (bei Music Assistant den Sender, die laufende Playlist oder das Album).": "Tylko w „Teraz odtwarzane”: stacja, playlista lub album przy okładce. Dotknięcie otwiera „Przeglądaj media” dokładnie tam (w Music Assistant stację, odtwarzaną playlistę lub album).",
+  "Anzeigen als": "Pokaż jako",
+  "Badge: Symbol und Name. Mini-Cover: Bild des Senders, der Playlist oder des Albums (ohne Bild bleibt das Badge).": "Plakietka: ikona i nazwa. Mini okładka: obraz stacji, playlisty lub albumu (bez obrazu zostaje plakietka).",
+  "Badge": "Plakietka",
+  "Mini-Cover": "Mini okładka",
+  "Position am Cover": "Pozycja przy okładce",
+  "Auf dem Rand": "Na krawędzi",
+  "Mittig auf dem oberen bzw. unteren Rand des Covers statt innen.": "Wyśrodkowane na górnej lub dolnej krawędzi okładki zamiast wewnątrz.",
+  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Bez HOMEii Flow Engine HA Panel nie rozpozna odtwarzanej playlisty: dotknięcie otworzy wtedy listę wszystkich playlist. Stacje radiowe i albumy działają bez niego."
 }

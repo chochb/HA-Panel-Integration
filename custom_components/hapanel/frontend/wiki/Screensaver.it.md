@@ -72,7 +72,7 @@ comparire nel salvaschermo ([Notifiche](Notifications.md)).
 
 **In riproduzione** (Multimedia › Aspetto): mentre un lettore scelto suona, il salvaschermo mostra una copertina grande,
 
-*Posizione dei badge live*: bordo superiore (predefinito), bordo inferiore o sotto orologio e meteo; orologio, meteo e copertina fanno spazio. *Sorgente sulla copertina* mostra la stazione o la playlist come pillola sulla copertina; toccarla apre il browser multimediale del lettore (app 3.4.5+).
+*Posizione dei badge live*: bordo superiore (predefinito), bordo inferiore o sotto orologio e meteo; orologio, meteo e copertina fanno spazio. *Radio, playlist, album* (in *Contenuto*, solo con «In riproduzione») mostra la stazione, la playlist o l’album sulla copertina – come badge (icona + nome) o mini copertina (immagine), in una di sei posizioni, all’interno o centrato sul bordo. Il tocco apre «Sfoglia contenuti multimediali» proprio lì: stazioni radio, la playlist in riproduzione con i suoi brani o l’album. Music Assistant non passa l’origine di un brano a HA; con HOMEii Flow Engine HA Panel la legge dalla coda, senza, il tocco apre l’elenco di tutte le playlist (app 3.4.5b7+).
 
 **Protezione burn-in** (*Disposizione*): sposta il contenuto di pochi pixel ogni minuto contro il burn-in OLED. Disattivata per impostazione predefinita, perché su LCD orologio e meteo saltano soltanto (app 3.4.5+).
 titolo, artista, avanzamento e pulsanti precedente/play/successivo; orologio e meteo

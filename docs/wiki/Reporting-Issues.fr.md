@@ -24,6 +24,12 @@ Il ne contient **aucune** adresse IP ou MAC, adresse e-mail, nom d'hôte, clé, 
 
 Pour les trois : joignez les diagnostics et le **YAML du tableau de bord** (tableau de bord › ⋮ › Modifier › ⋮ › Éditeur de configuration brute ; retirez ce qui est privé) – cela nous permet de reproduire le plantage sur nos écrans de test.
 
+## La mémoire ne cesse d'augmenter
+
+Depuis l'app 3.4.5b6, l'écran surveille sa propre mémoire. Si la mémoire après un nettoyage atteint trois fois la valeur après le démarrage (et au moins 48 Mo de plus), il compte sur l'écran quels types d'objets la remplissent et garde un **rapport mémoire** : noms de classes avec nombre et taille, plus quelques compteurs internes. Aucun texte, entité ni contenu de tableau de bord ; l'instantané servant au comptage est supprimé aussitôt. Un rapport de comparaison est pris 15 minutes après le démarrage. Un rapport met l'app en pause 1 à 3 secondes, au plus toutes les 6 heures.
+
+Les rapports se trouvent dans les diagnostics (`memory_reports`) et dans le journal de l'app (lignes avec *Speicherbericht*). Si l'écran ralentit ou redémarre après quelques heures, téléchargez les diagnostics **avant** de redémarrer l'app.
+
 ## 2. Facultatif : journal de débogage
 
 Seulement si nous le demandons, ou pour un problème d'installation ou côté Home Assistant : Paramètres › Appareils et services › HA Panel › ⋮ › **Activer la journalisation de débogage**, reproduire le problème, puis **Désactiver la journalisation de débogage**. Home Assistant télécharge le journal. Avec l'intégration 3.0.1b8 et l'app 3.1b7, les écrans passent en même temps en journalisation détaillée : leur journal, les valeurs des capteurs et les changements de luminosité arrivent dans le même fichier.

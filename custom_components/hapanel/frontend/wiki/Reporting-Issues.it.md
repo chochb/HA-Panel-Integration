@@ -24,6 +24,12 @@ Dall’app 3.3.4 con l’integrazione 3.1.3 i problemi del display compaiono in 
 
 Per tutti e tre: allega la diagnostica e lo **YAML della dashboard** (dashboard › ⋮ › Modifica › ⋮ › Editor di configurazione grezza; togli i dati privati): così possiamo riprodurre la chiusura sui nostri display di prova.
 
+## La memoria continua a crescere
+
+Dall'app 3.4.5b6 il display controlla la propria memoria. Se la memoria dopo una pulizia arriva al triplo del valore dopo l'avvio (e almeno 48 MB in più), conta sul display quali tipi di oggetti la riempiono e salva un **report memoria**: nomi di classe con numero e dimensione più alcuni contatori interni. Nessun testo, entità o contenuto della dashboard; l'istantanea usata per il conteggio viene cancellata subito. 15 minuti dopo l'avvio viene creato un report di confronto. Un report ferma l'app per 1–3 secondi, al massimo ogni 6 ore.
+
+I report si trovano nella diagnostica (`memory_reports`) e nel log dell'app (righe con *Speicherbericht*). Se il display rallenta o si riavvia dopo ore, scarica la diagnostica **prima** di riavviare l'app.
+
 ## 2. Facoltativo: log di debug
 
 Solo se te lo chiediamo, o per problemi di installazione o lato Home Assistant: Impostazioni › Dispositivi e servizi › HA Panel › ⋮ › **Abilita il log di debug**, riproduci il problema, poi **Disabilita il log di debug**. Home Assistant scarica il file di log. Con l'integrazione 3.0.1b8 e l'app 3.1b7 i display passano contemporaneamente al log dettagliato: il loro log, i valori dei sensori e le variazioni di luminosità finiscono nello stesso file.

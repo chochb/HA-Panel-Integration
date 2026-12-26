@@ -24,6 +24,12 @@ Desde la app 3.3.4 con la integración 3.1.3, los problemas de la pantalla apare
 
 Para los tres: adjunta los diagnósticos y el **YAML del panel** (panel › ⋮ › Editar › ⋮ › Editor de configuración en bruto; quita lo privado); con él podemos reproducir el cierre en nuestras pantallas de prueba.
 
+## La memoria no deja de crecer
+
+Desde la app 3.4.5b6 la pantalla vigila su propia memoria. Si la memoria tras una limpieza llega al triple del valor tras el inicio (y al menos 48 MB más), cuenta en la pantalla qué tipos de objetos la llenan y guarda un **informe de memoria**: nombres de clase con cantidad y tamaño y algunos contadores internos. Sin textos, entidades ni contenido del panel; la instantánea usada para contar se borra enseguida. 15 minutos tras el inicio se crea un informe de comparación. Un informe pausa la app 1–3 segundos, como mucho cada 6 horas.
+
+Los informes están en los diagnósticos (`memory_reports`) y en el registro de la app (líneas con *Speicherbericht*). Si la pantalla se vuelve lenta o se reinicia tras horas, descarga los diagnósticos **antes** de reiniciar la app.
+
 ## 2. Opcional: registro de depuración
 
 Solo si te lo pedimos, o para problemas de instalación o del lado de Home Assistant: Ajustes › Dispositivos y servicios › HA Panel › ⋮ › **Habilitar el registro de depuración**, reproduce el problema y luego **Deshabilitar el registro de depuración**. Home Assistant descarga el archivo de registro. Con la integración 3.0.1b8 y la app 3.1b7 las pantallas pasan a la vez a registro detallado: su registro, los valores de los sensores y los cambios de brillo acaban en el mismo archivo.

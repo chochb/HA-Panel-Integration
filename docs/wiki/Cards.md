@@ -841,6 +841,12 @@ Generated from the app source; latest stable app version: **3.3.7**. Cards marke
 - **Options:** `max_results`, `search_text`, `included_domains`, `excluded_domains`
 - **Partly:** `actions` – Custom service actions are not offered
 
+#### `custom:stack-in-card`
+
+- **Since:** app 3.4.5b4
+- **Options:** `title`, `mode`, `cards`, `keep` (`background`, `box_shadow`, `border_radius`, `margin`, `outer_padding`)
+- **Partly:** Cards with their own surface (e.g. M3 Cards) keep their background inside the stack; `--keep-background` is read from the card's `card_mod` or theme
+
 #### `custom:trash-card`
 
 - **Since:** app 2.53b2

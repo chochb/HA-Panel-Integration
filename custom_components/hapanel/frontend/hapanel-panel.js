@@ -3635,7 +3635,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.agenda_keep_overdue": c("Termine & To-dos", "Überfällige behalten"), "saver.agenda_max": c("Termine & To-dos", "Höchstens"),
       "saver.agenda_days_ahead": c("Termine & To-dos", "Tage voraus"), "saver.agenda_style": c("Termine & To-dos", "Aussehen"), "saver.agenda_tap": c("Termine & To-dos", "Beim Antippen"), "saver.agenda_sources": c("Termine & To-dos", "Je Kalender / Liste"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
       "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Wiedergabe läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Wiedergabe läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_photo_tint": t("Cover-Verlauf"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
-      "saver.dim": t("Helligkeit im Schoner"), "saver.burn_shift": t("Einbrennschutz"), "saver.music_badges_pos": c("Ansicht „Wiedergabe läuft“", "Live-Badges"), "saver.music_source": c("Ansicht „Wiedergabe läuft“", "Quelle am Cover"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
+      "saver.dim": t("Helligkeit im Schoner"), "saver.burn_shift": t("Einbrennschutz"), "saver.music_badges_pos": c("Ansicht „Wiedergabe läuft“", "Live-Badges"), "saver.music_source": c("Wiedergabe", "Radio, Playlist, Album"), "saver.music_source_style": c("Radio, Playlist, Album", "Anzeigen als"), "saver.music_source_pos": c("Radio, Playlist, Album", "Position am Cover"), "saver.music_source_edge": c("Radio, Playlist, Album", "Auf dem Rand"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
       "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"), "saver.photo_season": t("Jahreszeit und Region"),
       "saver.motif_topics": t("Motiv"), "saver.change_timer": t("Nach Zeit"), "saver.photo_interval": t("Wechsel nach"), "saver.change_phase": t("Bei Tageszeitwechsel"),
@@ -3970,7 +3970,7 @@ class HaPanelPanel extends HTMLElement {
         agenda: ["mdi:calendar-check-outline", "var(--red-color, #f44336)", this._t("Termine & To-dos")] };
       const WIDS = { clock: ["saver.clock", "saver.seconds", "saver.date", "saver.time_format", "saver.face_style", "saver.ticks", "saver.border", "saver.seconds_motion",
         "saver.clock_backdrop", "saver.clock_date", "saver.clock_font", "saver.clock_color"], weather: ["saver.weather", "saver.station_temperature", "saver.station_humidity", "saver.station_rain"],
-        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_photo_tint", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_badges_pos", "saver.music_source", "saver.music_clock_pos", "saver.music_weather_pos"],
+        entities: ["saver.entities", "saver.entity_content", "saver.entity_multiline", "saver.entity_names"], media: ["saver.media", "saver.media_content", "saver.media_cover", "saver.music_view", "saver.music_auto", "saver.music_entities", "saver.music_bg", "saver.music_glass", "saver.music_photo_tint", "saver.music_apps", "saver.music_no_cover_photo", "saver.music_badges_pos", "saver.music_source", "saver.music_source_style", "saver.music_source_pos", "saver.music_source_edge", "saver.music_clock_pos", "saver.music_weather_pos"],
         agenda: ["saver.agenda_calendars", "saver.agenda_todos", "saver.agenda_before", "saver.agenda_after", "saver.agenda_until", "saver.agenda_todo_without_due",
           "saver.agenda_keep_overdue", "saver.agenda_max", "saver.agenda_days_ahead", "saver.agenda_style", "saver.agenda_tap", "saver.agenda_sources"] };
       // ab 3.1.5b5: „Tippen auf Wetter/Musik“ steht in der Einstellung des Inhalts (gilt nur im Schoner)
@@ -4325,8 +4325,27 @@ class HaPanelPanel extends HTMLElement {
       const list = [...(v.media || [])];
       out.push(...this._entList(list, 4, ["media_player"], (x) => save({ media: x })));
       const MC = ["title", "artist", "album", "app"];
-      out.push(this._exp("Inhalt", this._t("Inhalt"), "mdi:text-box-outline", [["title", this._t("Titel")], ["artist", this._t("Künstler")], ["album", this._t("Album")], ["app", this._t("App / Quelle")]].map(([k, l]) =>
-        this._row(l, null, this._toggle(flags("media_content", ["title", "artist"], k), (on) => flip("media_content", ["title", "artist"], k, on, MC))))));
+      const content = [["title", this._t("Titel")], ["artist", this._t("Künstler")], ["album", this._t("Album")], ["app", this._t("App / Quelle")]].map(([k, l]) =>
+        this._row(l, null, this._toggle(flags("media_content", ["title", "artist"], k), (on) => flip("media_content", ["title", "artist"], k, on, MC))));
+      // ab 3.2.5b2 (App ab 3.4.5b7): Quelle (Radiosender, Playlist, Album) am Cover von „Wiedergabe läuft“ – Art, Position, Rand
+      if (v.music_view) {
+        content.push(this._row(this._t("Radio, Playlist, Album"), { help: this._t("Nur in „Wiedergabe läuft“: Radiosender, Playlist oder Album am Cover. Tippen öffnet „Medien durchsuchen“ genau dort (bei Music Assistant den Sender, die laufende Playlist oder das Album).") },
+          this._toggle(!!v.music_source, (on) => save({ music_source: on }))));
+        if (v.music_source) {
+          // ohne HOMEii Flow Engine kennt HA die laufende Playlist nicht (Music Assistant gibt die Herkunft nicht weiter)
+          if (!(this._hass?.config?.components || []).includes("homeii_flow"))
+            content.push(this._el("div", { class: "warn" }, this._t("Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.")));
+          const pos = [["top_start", this._t("Oben links")], ["top_center", this._t("Oben Mitte")], ["top_end", this._t("Oben rechts")],
+            ["bottom_start", this._t("Unten links")], ["bottom_center", this._t("Unten Mitte")], ["bottom_end", this._t("Unten rechts")]];
+          content.push(this._row(this._t("Anzeigen als"), { help: this._t("Badge: Symbol und Name. Mini-Cover: Bild des Senders, der Playlist oder des Albums (ohne Bild bleibt das Badge).") },
+            this._select(v.music_source_style || "badge", [["badge", this._t("Badge")], ["cover", this._t("Mini-Cover")]], (x) => save({ music_source_style: x }))));
+          content.push(this._row(this._t("Position am Cover"), null,
+            this._select(v.music_source_pos || "bottom_start", pos, (x) => save({ music_source_pos: x }))));
+          content.push(this._row(this._t("Auf dem Rand"), { help: this._t("Mittig auf dem oberen bzw. unteren Rand des Covers statt innen.") },
+            this._toggle(!!v.music_source_edge, (on) => save({ music_source_edge: on }))));
+        }
+      }
+      out.push(this._exp("Inhalt", this._t("Inhalt"), "mdi:text-box-outline", content));
       // ab 3.1.5rc2 (HP-149): Ansicht „Wiedergabe läuft“ (großes Cover, Fortschritt, Tasten) und Auto-Ein bei Wiedergabe
       const music = [this._row(this._t("Ansicht „Wiedergabe läuft“"), { help: list.length ? this._t("Während der Wiedergabe zeigt der Schoner großes Cover, Titel, Fortschritt und Tasten statt Foto. Uhr und Wetter bleiben klein oben.") : this._t("Erst oben eine Wiedergabe-Entität wählen.") },
         this._toggle(!!v.music_view && list.length > 0, (on) => save({ music_view: on })))];
@@ -4388,8 +4407,6 @@ class HaPanelPanel extends HTMLElement {
         // ab 3.2.5 (App ab 3.4.5, HP-155): Lage der Live-Badges und Quelle (Radiosender/Playlist) am Cover
         music.push(this._row(this._t("Position Live-Badges"), { help: this._t("Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.") },
           this._select(v.music_badges_pos || "top", [["top", this._t("Oberer Rand")], ["bottom", this._t("Unterer Rand")], ["below_clock", this._t("Unter Uhr und Wetter")]], (x) => save({ music_badges_pos: x }))));
-        music.push(this._row(this._t("Quelle am Cover"), { help: this._t("Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).") },
-          this._toggle(!!v.music_source, (on) => save({ music_source: on }))));
       }
       out.push(this._exp("Darstellung", this._t("Darstellung"), "mdi:palette-outline", [this._row(this._t("Cover anzeigen"), { help: v.music_view ? this._t("Gilt auch für „Wiedergabe läuft“, ebenso die Auswahl unter Inhalt.") : null }, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))), ...music]));
       // ab 3.1.5rc6: „Wiedergabe läuft“ deckt den ganzen Schoner ab – Position nur, solange eine Wiedergabe-Entität klein erscheint

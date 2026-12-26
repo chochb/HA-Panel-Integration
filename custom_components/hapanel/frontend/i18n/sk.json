@@ -1405,5 +1405,15 @@
   "Quelle am Cover": "Zdroj na obale",
   "Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).": "Rozhlasová stanica alebo playlist ako pilulka na obale. Ťuknutie otvorí „Prehľadávať médiá“ prehrávača (výber stanice alebo playlistu).",
   "Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.": "Každú minútu posunie hodiny a informácie o niekoľko pixelov. Potrebné len pri OLED obrazovkách; displeje Shelly majú LCD.",
-  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Kde sa bežiace živé aktivity zobrazia ako odznaky, kým je vidieť „Práve hrá“. Hodiny, počasie a obal uhnú."
+  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Kde sa bežiace živé aktivity zobrazia ako odznaky, kým je vidieť „Práve hrá“. Hodiny, počasie a obal uhnú.",
+  "Radio, Playlist, Album": "Rádio, playlist, album",
+  "Nur in „Wiedergabe läuft“: Radiosender, Playlist oder Album am Cover. Tippen öffnet „Medien durchsuchen“ genau dort (bei Music Assistant den Sender, die laufende Playlist oder das Album).": "Len v „Práve hrá“: stanica, playlist alebo album pri obale. Ťuknutie otvorí „Prehľadávať médiá“ presne tam (pri Music Assistant stanicu, prehrávaný playlist alebo album).",
+  "Anzeigen als": "Zobraziť ako",
+  "Badge: Symbol und Name. Mini-Cover: Bild des Senders, der Playlist oder des Albums (ohne Bild bleibt das Badge).": "Odznak: ikona a názov. Mini obal: obrázok stanice, playlistu alebo albumu (bez obrázka zostane odznak).",
+  "Badge": "Odznak",
+  "Mini-Cover": "Mini obal",
+  "Position am Cover": "Poloha pri obale",
+  "Auf dem Rand": "Na okraji",
+  "Mittig auf dem oberen bzw. unteren Rand des Covers statt innen.": "V strede horného alebo dolného okraja obalu namiesto vnútri.",
+  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Bez HOMEii Flow Engine HA Panel nerozpozná prehrávaný playlist: ťuknutie potom otvorí zoznam všetkých playlistov. Rozhlasové stanice a albumy fungujú aj bez neho."
 }

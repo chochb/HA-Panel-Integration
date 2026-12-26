@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.5b2
+
+Beta. Works with app 3.3.4 and later; the new options need app 3.4.5b7.
+
+### Improvements
+
+- **Screensaver › Playback › Content › Radio, playlist, album** (replaces *Source at the cover*, only with *Now playing*): when on, **Show as** (badge or mini cover with the picture of the station, playlist or album), **Position at the cover** (top/bottom, left/center/right) and **On the edge** (centered on the cover edge) appear below it. With app 3.4.5b7 a tap opens the playing playlist with its tracks or the album directly. The playing playlist needs the HOMEii Flow Engine (Music Assistant does not pass it to HA); without it the settings show a hint and a tap opens the list of all playlists.
+- **Wiki**: *Cards* – `custom:stack-in-card` drawn natively (app 3.4.5b4, [#86](https://github.com/chochb/HA-Panel/issues/86)); *Reporting issues* – memory report when memory keeps growing (app 3.4.5b6, [#88](https://github.com/chochb/HA-Panel/issues/88)); *Screensaver* – the new source options.
+
 ## 3.2.5b1
 
 Beta. Works with app 3.3.4 and later; the new options need app 3.4.5b1.

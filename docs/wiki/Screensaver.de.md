@@ -72,7 +72,7 @@ im Schoner erscheinen ([Mitteilungen](Notifications.md)).
 
 **Wiedergabe läuft** (Wiedergabe › Darstellung): Solange ein gewählter Player spielt, zeigt der Schoner ein großes Cover,
 
-*Position Live-Badges*: oberer Rand (Standard), unterer Rand oder unter Uhr und Wetter; Uhr, Wetter und Cover weichen aus. *Quelle am Cover* zeigt Sender oder Playlist als Pille auf dem Cover; Tippen öffnet die Medienauswahl des Players (ab App 3.4.5).
+*Position Live-Badges*: oberer Rand (Standard), unterer Rand oder unter Uhr und Wetter; Uhr, Wetter und Cover weichen aus. *Radio, Playlist, Album* (unter *Inhalt*, nur mit „Wiedergabe läuft“) zeigt Sender, Playlist oder Album am Cover – als Badge (Symbol + Name) oder Mini-Cover (Bild), an einer von sechs Positionen, innen oder mittig auf dem Rand. Tippen öffnet „Medien durchsuchen“ genau dort: Radiosender, die laufende Playlist mit ihren Titeln oder das Album. Music Assistant gibt die Herkunft eines Titels nicht an HA weiter; mit der HOMEii Flow Engine liest HA Panel sie aus der Warteschlange, ohne sie öffnet Tippen die Liste aller Playlists (ab App 3.4.5b7).
 
 **Einbrennschutz** (*Anordnung*): verschiebt den Schonerinhalt jede Minute um wenige Pixel gegen Einbrennen bei OLED. Standard aus, weil Uhr und Wetter auf LCD-Displays sonst nur springen (ab App 3.4.5).
 Titel, Künstler, Fortschritt und Tasten zurück/Wiedergabe/weiter; Uhr und Wetter

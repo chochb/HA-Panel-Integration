@@ -72,7 +72,7 @@ insignias pueden aparecer en el salvapantallas ([Notificaciones](Notifications.m
 
 **Reproduciendo** (Multimedia › Apariencia): mientras suena un reproductor elegido, el salvapantallas muestra una
 
-*Posición de las insignias*: borde superior (por defecto), borde inferior o bajo reloj y tiempo; reloj, tiempo y carátula dejan sitio. *Fuente en la carátula* muestra la emisora o lista como píldora sobre la carátula; tocarla abre el explorador multimedia del reproductor (app 3.4.5+).
+*Posición de las insignias*: borde superior (por defecto), borde inferior o bajo reloj y tiempo; reloj, tiempo y carátula dejan sitio. *Radio, lista, álbum* (en *Contenido*, solo con «Reproduciendo») muestra la emisora, la lista o el álbum en la carátula – como insignia (icono + nombre) o minicarátula (imagen), en una de seis posiciones, dentro o centrada sobre el borde. Al tocar se abre «Explorar multimedia» justo ahí: emisoras, la lista en reproducción con sus pistas o el álbum. Music Assistant no pasa el origen de una pista a HA; con HOMEii Flow Engine, HA Panel lo lee de la cola, sin él, al tocar se abre la lista de todas las listas (app 3.4.5b7+).
 
 **Protección contra quemado** (*Disposición*): desplaza el contenido unos píxeles cada minuto contra el quemado OLED. Desactivada por defecto, porque en pantallas LCD reloj y tiempo solo saltan (app 3.4.5+).
 carátula grande, título, artista, progreso y botones anterior/reproducir/siguiente;

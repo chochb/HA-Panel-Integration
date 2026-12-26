@@ -24,6 +24,12 @@ Od aplikacji 3.3.4 z integracją 3.1.3 problemy wyświetlacza pojawiają się w 
 
 Dla wszystkich trzech: dołącz diagnostykę i **YAML pulpitu** (pulpit › ⋮ › Edytuj › ⋮ › Edytor surowej konfiguracji; usuń dane prywatne) – dzięki temu odtworzymy awarię na naszych wyświetlaczach testowych.
 
+## Pamięć stale rośnie
+
+Od aplikacji 3.4.5b6 wyświetlacz pilnuje własnej pamięci. Gdy pamięć po sprzątaniu osiągnie trzykrotność wartości po starcie (i co najmniej 48 MB więcej), liczy na wyświetlaczu, jakie rodzaje obiektów ją zapełniają, i zapisuje **raport pamięci**: nazwy klas z liczbą i rozmiarem oraz kilka wewnętrznych liczników. Bez tekstów, encji i treści dashboardu; migawka do liczenia jest od razu usuwana. 15 minut po starcie powstaje raport porównawczy. Raport wstrzymuje aplikację na 1–3 sekundy, najwyżej co 6 godzin.
+
+Raporty są w diagnostyce (`memory_reports`) i w logu aplikacji (wiersze z *Speicherbericht*). Jeśli wyświetlacz po kilku godzinach zwalnia lub się restartuje, pobierz diagnostykę **zanim** zrestartujesz aplikację.
+
 ## 2. Opcjonalnie: log debugowania
 
 Tylko jeśli o to poprosimy albo przy problemach z instalacją lub po stronie Home Assistant: Ustawienia › Urządzenia oraz usługi › HA Panel › ⋮ › **Włącz logowanie debugowania**, odtwórz problem, potem **Wyłącz logowanie debugowania**. Home Assistant pobierze plik logu. Od integracji 3.0.1b8 i aplikacji 3.1b7 wyświetlacze przełączają się jednocześnie na szczegółowy log: ich log, wartości czujników i zmiany jasności trafiają do tego samego pliku.

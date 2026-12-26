@@ -24,6 +24,12 @@ Ab App 3.3.4 mit Integration 3.1.3 erscheinen Probleme am Display unter *Einstel
 
 Für alle drei: Diagnose und das **YAML des Dashboards** anhängen (Dashboard › ⋮ › Bearbeiten › ⋮ › Raw-Konfigurationseditor; Privates entfernen) – damit können wir den Absturz auf unseren Testdisplays nachstellen.
 
+## Speicher wächst immer weiter
+
+Ab App 3.4.5b6 beobachtet das Display seinen eigenen Speicher. Erreicht der Speicher nach dem Aufräumen das Dreifache des Werts nach dem Start (und mindestens 48 MB mehr), zählt es auf dem Display, welche Arten von Objekten den Speicher füllen, und legt einen **Speicherbericht** an: Klassennamen mit Anzahl und Größe plus einige interne Zähler. Keine Texte, Entitäten oder Dashboard-Inhalte; der Schnappschuss zum Zählen wird sofort gelöscht. 15 Minuten nach dem Start entsteht ein Vergleichsbericht. Ein Bericht hält die App 1–3 Sekunden an, höchstens alle 6 Stunden.
+
+Die Berichte stehen in der Diagnose (`memory_reports`) und im App-Log (Zeilen mit *Speicherbericht*). Wird dein Display nach Stunden langsam oder startet neu, lade die Diagnose herunter, **bevor** du die App neu startest.
+
 ## 2. Optional: Debug-Protokoll
 
 Nur wenn wir darum bitten oder bei Problemen mit der Installation bzw. auf Home-Assistant-Seite: Einstellungen › Geräte & Dienste › HA Panel › ⋮ › **Debug-Protokollierung aktivieren**, Problem nachstellen, dann **Debug-Protokollierung deaktivieren**. Home Assistant lädt die Protokolldatei herunter. Ab Integration 3.0.1b8 und App 3.1b7 schalten die Displays dabei auf ausführliches Protokoll: ihr Log, Sensorwerte und Helligkeitsänderungen landen in derselben Datei.

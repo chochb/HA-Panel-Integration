@@ -24,6 +24,12 @@ From app 3.3.4 with integration 3.1.3, problems on the display show up under *Se
 
 For all three: attach the diagnostics and the **YAML of the dashboard** (dashboard › ⋮ › Edit › ⋮ › Raw configuration editor; remove anything private) – with it we can reproduce the crash on our test displays.
 
+## Memory keeps growing
+
+From app 3.4.5b6 the display watches its own memory. If the memory left after a cleanup reaches three times the value after start (and at least 48 MB more), it counts on the display which kinds of objects fill the memory and keeps a **memory report**: class names with counts and sizes plus a few internal counters. No texts, entities or dashboard content; the snapshot used for counting is deleted right away. A comparison report is taken 15 minutes after start. Taking a report pauses the app for 1–3 seconds, at most every 6 hours.
+
+The reports are in the diagnostics (`memory_reports`) and in the app log (lines starting with *Speicherbericht*). If your display slows down or restarts after hours, attach the diagnostics from **before** you restart the app.
+
 ## 2. Optional: debug log
 
 Only if we ask for it, or for problems with installing or on the Home Assistant side: Settings › Devices & services › HA Panel › ⋮ › **Enable debug logging**, reproduce the problem, then **Disable debug logging**. Home Assistant downloads the log file. With integration 3.0.1b8 and app 3.1b7 the displays switch to verbose logging at the same time: their log, sensor values and brightness changes end up in the same file.

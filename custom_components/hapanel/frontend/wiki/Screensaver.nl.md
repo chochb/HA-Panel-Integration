@@ -72,7 +72,7 @@ schermbeveiliging verschijnen ([Meldingen](Notifications.md)).
 
 **Nu speelt** (Media › Weergave): zolang een gekozen speler speelt, toont de schermbeveiliging een grote hoes,
 
-*Positie live-badges*: bovenrand (standaard), onderrand of onder klok en weer; klok, weer en hoes maken plaats. *Bron bij de hoes* toont zender of afspeellijst als pil op de hoes; tikken opent de mediabrowser van de speler (app 3.4.5+).
+*Positie live-badges*: bovenrand (standaard), onderrand of onder klok en weer; klok, weer en hoes maken plaats. *Radio, afspeellijst, album* (onder *Inhoud*, alleen met ‘Nu aan het afspelen’) toont zender, afspeellijst of album bij de hoes – als badge (icoon + naam) of mini-cover (afbeelding), op een van zes posities, binnen of gecentreerd op de rand. Tikken opent ‘Media bladeren’ precies daar: radiozenders, de spelende afspeellijst met haar nummers of het album. Music Assistant geeft de herkomst van een nummer niet aan HA door; met de HOMEii Flow Engine leest HA Panel die uit de wachtrij, zonder opent tikken de lijst met alle afspeellijsten (app 3.4.5b7+).
 
 **Inbrandbescherming** (*Indeling*): verschuift de inhoud elke minuut een paar pixels tegen inbranden bij OLED. Standaard uit, omdat klok en weer op lcd-schermen anders alleen verspringen (app 3.4.5+).
 titel, artiest, voortgang en knoppen vorige/afspelen/volgende; klok en weer staan

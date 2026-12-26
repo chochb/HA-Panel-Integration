@@ -1405,5 +1405,15 @@
   "Quelle am Cover": "Fuente en la portada",
   "Radiosender oder Playlist als Pille am Cover. Tippen öffnet „Medien durchsuchen“ des Players (Sender oder Playlist wählen).": "Emisora de radio o lista de reproducción como píldora en la portada. Tocar abre «Explorar multimedia» del reproductor (elegir emisora o lista).",
   "Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.": "Desplaza reloj e información unos píxeles cada minuto. Solo necesario en pantallas OLED; las pantallas Shelly son LCD.",
-  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Dónde aparecen las actividades en vivo como insignias mientras se ve «Reproduciendo». Reloj, tiempo y portada dejan sitio."
+  "Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.": "Dónde aparecen las actividades en vivo como insignias mientras se ve «Reproduciendo». Reloj, tiempo y portada dejan sitio.",
+  "Radio, Playlist, Album": "Radio, lista, álbum",
+  "Nur in „Wiedergabe läuft“: Radiosender, Playlist oder Album am Cover. Tippen öffnet „Medien durchsuchen“ genau dort (bei Music Assistant den Sender, die laufende Playlist oder das Album).": "Solo en «Reproduciendo»: emisora, lista o álbum en la carátula. Al tocar se abre «Explorar multimedia» justo ahí (con Music Assistant la emisora, la lista en reproducción o el álbum).",
+  "Anzeigen als": "Mostrar como",
+  "Badge: Symbol und Name. Mini-Cover: Bild des Senders, der Playlist oder des Albums (ohne Bild bleibt das Badge).": "Insignia: icono y nombre. Minicarátula: imagen de la emisora, lista o álbum (sin imagen queda la insignia).",
+  "Badge": "Insignia",
+  "Mini-Cover": "Minicarátula",
+  "Position am Cover": "Posición en la carátula",
+  "Auf dem Rand": "Sobre el borde",
+  "Mittig auf dem oberen bzw. unteren Rand des Covers statt innen.": "Centrado sobre el borde superior o inferior de la carátula en lugar de dentro.",
+  "Ohne die HOMEii Flow Engine kann HA Panel die laufende Playlist nicht erkennen: Tippen öffnet dann die Liste aller Playlists. Radiosender und Alben gehen auch ohne.": "Sin HOMEii Flow Engine, HA Panel no puede reconocer la lista en reproducción: al tocar se abre la lista de todas las listas. Emisoras y álbumes funcionan sin él."
 }

@@ -64,7 +64,10 @@ DEFAULTS: dict[str, Any] = {
     "music_weather_pos": "top_center",
     # ab 3.2.5 (App ab 3.4.5, HP-155): Live-Badges in „Musik läuft“ top (oben) | bottom (unten) | below_clock (unter Uhr/Wetter)
     "music_badges_pos": "top",
-    "music_source": False,        # ab 3.2.5 (HP-155): Radiosender/Playlist als Pille am Cover, Tippen = Medien durchsuchen
+    "music_source": False,
+    "music_source_style": "badge",  # ab 3.2.5b2: badge | cover (Mini-Cover)
+    "music_source_pos": "bottom_start",
+    "music_source_edge": False,     # mittig auf dem Rand des Covers        # ab 3.2.5 (HP-155): Radiosender/Playlist als Pille am Cover, Tippen = Medien durchsuchen
     # ab 3.2.5 (HP-154): Einbrennschutz – Inhalt wandert jede Minute um einige Pixel (Standard aus: Uhr/Infos sprangen)
     "burn_shift": False,
     "weather_fx": True,           # ab 0.63.0: bewegtes Wetter über dem Foto (ersetzt weather_style; „animated“ entfällt)
@@ -303,6 +306,9 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
         out[k] = cfg.get(k) if cfg.get(k) in MUSIC_POSITIONS else "top_center"
     out["music_badges_pos"] = cfg.get("music_badges_pos") if cfg.get("music_badges_pos") in MUSIC_BADGE_POSITIONS else "top"
     out["music_source"] = bool(cfg.get("music_source"))
+    out["music_source_style"] = "cover" if cfg.get("music_source_style") == "cover" else "badge"
+    out["music_source_pos"] = cfg.get("music_source_pos") if cfg.get("music_source_pos") in MUSIC_POSITIONS else "bottom_start"
+    out["music_source_edge"] = bool(cfg.get("music_source_edge"))
     out["burn_shift"] = bool(cfg.get("burn_shift"))
     out["weather_fx"] = bool(cfg.get("weather_fx", True))
     out["change_timer"] = bool(cfg.get("change_timer", True))

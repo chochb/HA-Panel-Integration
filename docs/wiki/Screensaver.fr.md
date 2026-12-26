@@ -72,7 +72,7 @@ badges peuvent s’afficher sur l’écran de veille ([Notifications](Notificati
 
 **Lecture en cours** (Média › Apparence) : tant qu’un lecteur choisi joue, l’écran de veille affiche une grande
 
-*Position des badges en direct* : bord supérieur (défaut), bord inférieur ou sous l’horloge et la météo ; horloge, météo et pochette s’écartent. *Source sur la pochette* affiche la station ou la playlist en pastille sur la pochette ; un toucher ouvre le navigateur multimédia du lecteur (app 3.4.5+).
+*Position des badges en direct* : bord supérieur (défaut), bord inférieur ou sous l’horloge et la météo ; horloge, météo et pochette s’écartent. *Radio, playlist, album* (sous *Contenu*, seulement avec « Lecture en cours ») affiche la station, la playlist ou l’album sur la pochette – en badge (icône + nom) ou mini-pochette (image), à l’une des six positions, à l’intérieur ou centré sur le bord. Un toucher ouvre « Parcourir les médias » à cet endroit : stations, la playlist en cours avec ses titres ou l’album. Music Assistant ne transmet pas l’origine d’un titre à HA ; avec le HOMEii Flow Engine, HA Panel la lit dans la file d’attente, sans lui, un toucher ouvre la liste de toutes les playlists (app 3.4.5b7+).
 
 **Protection contre le marquage** (*Disposition*) : décale le contenu de quelques pixels chaque minute contre le marquage OLED. Désactivée par défaut, car sur LCD l’horloge et la météo ne font que sauter (app 3.4.5+).
 pochette, titre, artiste, progression et boutons précédent/lecture/suivant ; horloge et météo
