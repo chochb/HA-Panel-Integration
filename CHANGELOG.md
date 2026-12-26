@@ -3,6 +3,24 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.6b1
+
+Beta. Works with app 3.3.4 and later; *Larger touch area* needs app 3.4.6b3.
+
+### New features
+
+- **Dashboard › Controls › Larger touch area** (HP-157, per display): a tap just next to a small element (chip, badge, button in a tile, navigation bar) counts as a tap on that element instead of the card behind it. *Normal* (default, at least 48 dp), *Large* (at least 64 dp) or *Off*. Copied with „Apply to other displays“ (Appearance).
+
+### Improvements
+
+- **Photos › Preview** (HP-156): the old weather recording is replaced by **View on display**, which opens the screensaver preview with the chosen weather and time of day.
+- **Screensaver**: the forecast photo (today/tomorrow) and its switch are gone – weather photos always show the current weather.
+
+### Documentation (wiki, 7 languages)
+
+- Display settings: touch area. Screensaver: preview on the display, no forecast photo. Features: wake word verification follows a wake word change right away from app 3.4.6.
+
+
 ## 3.2.5
 
 Stable release of 3.2.5b1–3.2.5b3. Works with app 3.3.4 and later; the new options need app 3.4.5, app 3.4.5 recommended.
