@@ -13,7 +13,7 @@
 
 ![Diashow: natives Dashboard, Themes, Live-Aktivitäten, Pop-ups, Bildschirmschoner, M3 Cards, Einstellungen in Home Assistant und am Display](docs/images/gallery-de.webp)
 
-HA Panel ist eine Android-App, die dein Lovelace-Dashboard **nativ** zeichnet: kein WebView, kein Browser, keine
+HA Panel ist eine Android-App, die dein Lovelace-Dashboard **nativ** zeichnet: kein WebView (nur für einzelne Karten, wenn du es einschaltest), kein Browser, keine
 Kiosk-App. Sie startet schnell, scrollt flüssig auch auf kleinen Panels und nutzt die Hardware des Geräts (Relais,
 Tasten, Licht-, Annäherungs- und Temperatursensor, Akku). Dieses Repository enthält die Home-Assistant-Integration,
 die die App installiert, einrichtet und aktualisiert; die App selbst liegt in
@@ -45,12 +45,12 @@ Die Original-App (eWeLink, Shelly, Companion App oder Launcher) bleibt installie
 |---|---|
 | **Natives Dashboard** | Abschnitte, Masonry, Badges, Bedingungen, Detaildialoge, Live-Kamera, Energie, Karten; dein Theme hell oder dunkel; Wischen zwischen Ansichten |
 | **Automatische Dashboards** | Übersicht, Bereiche, [simon42](https://github.com/TheRealSimon42/simon42-dashboard-strategy), [Grafit](https://github.com/dnlbbrg/grafit-cards) und andere Strategien, in HA berechnet · [Wiki](docs/wiki/Automatic-Dashboards.de.md) |
-| **Custom Cards** | Mushroom, Bubble Card, button-card, alle 65 [M3 Cards](docs/wiki/M3-Cards.de.md), card_mod und mehr · [alle Karten](docs/wiki/Cards.de.md) |
-| **Bildschirm und Schoner** | aus / Schoner / Dashboard als Entitäten; Uhr, Fotos, Wetter hinter Glas · [Bildschirm](docs/wiki/Screen.de.md) · [Schoner](docs/wiki/Screensaver.de.md) |
+| **Custom Cards** | Mushroom, Bubble Card, button-card, alle 65 [M3 Cards](docs/wiki/M3-Cards.de.md), card_mod, UIX Forge und mehr; iframe-Karten und optional nicht unterstützte Karten im Web · [alle Karten](docs/wiki/Cards.de.md) |
+| **Bildschirm und Schoner** | aus / Schoner / Dashboard als Entitäten; Uhr, Fotos, Wetter hinter Glas, Termine & To-dos · [Bildschirm](docs/wiki/Screen.de.md) · [Schoner](docs/wiki/Screensaver.de.md) |
 | **Mitteilungen** | Companion-App-Format, Live-Aktivitäten mit Fortschritt, Live-Badges, Karten-Pop-ups, [Blueprint](docs/wiki/Notifications.de.md#blueprint) für Mitteilungen ohne YAML · [Wiki](docs/wiki/Notifications.de.md) |
 | **Anwesenheit** | Live-Aktivitäten nur zeigen, wenn jemand im Raum ist · [Wiki](docs/wiki/Presence.de.md) |
 | **Thermostat** | das Display schaltet sein Relais nach Zeitplan, auch ohne HA oder WLAN |
-| **Sprache** | Wake-Word am Display, Assist-Satellit, Diktieren auf der Tastatur |
+| **Sprache** | Wake-Word am Display, Assist-Satellit, Diktieren auf der Tastatur; pausiert in Nicht stören oder Schlafen · [Modi](docs/wiki/Modes.de.md) |
 | **Gesten und Tasten** | Wischen, Tippen, eigene Gesten und Hardware-Tasten als Ereignis-Entitäten · [Wiki](docs/wiki/Display-Settings.de.md) |
 | **Dashboard-Prüfung** | nicht unterstützte Karten oder Optionen erscheinen als Befund, mit Lösung |
 | **Updates und Verlauf** | App-Updates aus HA mit Beta-Kanal, Verlauf, was das Display tat und warum · [Beta](docs/wiki/Beta-Channel.de.md) |

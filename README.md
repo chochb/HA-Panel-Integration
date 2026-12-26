@@ -13,7 +13,7 @@
 
 ![Slideshow: native dashboard, themes, live activities, pop-ups, screensaver, M3 Cards, settings in Home Assistant and on the display](docs/images/gallery-en.webp)
 
-HA Panel is an Android app that draws your Lovelace dashboard **natively**: no WebView, no browser, no kiosk app. It
+HA Panel is an Android app that draws your Lovelace dashboard **natively**: no WebView (only for single cards if you turn it on), no browser, no kiosk app. It
 starts fast, scrolls smoothly on small panels and uses the device's own hardware (relays, buttons, light, proximity
 and temperature sensors, battery). This repository holds the Home Assistant integration that installs, configures and
 updates the app; the app itself lives in [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
@@ -44,12 +44,12 @@ The original app (eWeLink, Shelly, Companion App or launcher) stays installed; y
 |---|---|
 | **Native dashboard** | sections, masonry, badges, conditions, more-info dialogs, live camera, energy, maps; your theme light or dark; swipe between views |
 | **Automatic dashboards** | Overview, Areas, [simon42](https://github.com/TheRealSimon42/simon42-dashboard-strategy), [Grafit](https://github.com/dnlbbrg/grafit-cards) and other strategies, computed in HA · [wiki](docs/wiki/Automatic-Dashboards.md) |
-| **Custom cards** | Mushroom, Bubble Card, button-card, all 65 [M3 Cards](docs/wiki/M3-Cards.md), card_mod and more · [all cards](docs/wiki/Cards.md) |
-| **Screen and screensaver** | off / screensaver / dashboard as entities; clock, photos, weather behind glass · [screen](docs/wiki/Screen.md) · [screensaver](docs/wiki/Screensaver.md) |
+| **Custom cards** | Mushroom, Bubble Card, button-card, all 65 [M3 Cards](docs/wiki/M3-Cards.md), card_mod, UIX Forge and more; iframe cards and, as an option, unsupported cards on the web · [all cards](docs/wiki/Cards.md) |
+| **Screen and screensaver** | off / screensaver / dashboard as entities; clock, photos, weather behind glass, events & to-dos · [screen](docs/wiki/Screen.md) · [screensaver](docs/wiki/Screensaver.md) |
 | **Notifications** | Companion App format, live activities with progress, live badges, pop-up cards, [blueprint](docs/wiki/Notifications.md#blueprint) for notifications without YAML · [wiki](docs/wiki/Notifications.md) |
 | **Presence** | show live activities only when someone is in the room · [wiki](docs/wiki/Presence.md) |
 | **Thermostat** | the display switches its relay by schedule, also without HA or Wi-Fi |
-| **Voice** | wake word on the display, Assist satellite, dictation on the keyboard |
+| **Voice** | wake word on the display, Assist satellite, dictation on the keyboard; paused in Do not disturb or Sleep · [modes](docs/wiki/Modes.md) |
 | **Gestures and buttons** | swipes, taps, own gestures and hardware buttons as event entities · [wiki](docs/wiki/Display-Settings.md) |
 | **Dashboard check** | unsupported cards or options show up as issues, with a fix |
 | **Updates and history** | app updates from HA with beta channel, history of what the display did and why · [beta](docs/wiki/Beta-Channel.md) |
