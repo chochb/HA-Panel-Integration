@@ -14,10 +14,11 @@ Beta. Works with app 3.3.4 and later; *First tap switches* needs app 3.4.6b6. Co
 ### Bugfixes
 
 - **App did not come back after an app update** (Int#71): after an update on an X2 the screen stayed on Android settings and, after a power cycle, on Shelly Stargate. The integration now starts the app after every app update, and the watchdog brings HA Panel to the front if it only runs in the background while another app is in front.
+- **App did not come back after a power cut** (Int#71): network adb now stays on as long as the app cannot show that it starts by itself after the display boots (some displays, e.g. the X2, block this); otherwise nothing could bring HA Panel back. The adb switch shows this in its attribute `kept_for_restart`.
 
 ### Documentation (wiki, 7 languages)
 
-- Screensaver: *First tap switches*. Troubleshooting: app start after updates (Int#71).
+- Screensaver: *First tap switches*. Troubleshooting: app start after updates and power cuts (Int#71).
 
 ## 3.2.6b3
 
