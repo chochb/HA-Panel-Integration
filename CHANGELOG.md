@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.6b8
+
+Beta. Works with app 3.3.4 and later. Contains 3.2.6b7.
+
+### Bugfixes
+
+- **Wake words 1 and 2 swapped after a Home Assistant restart** (ESPHome voice): after wake word 1 was briefly set to "No wake word", the app kept the words in a different order than the two selects, and at the next start the integration copied that order onto the selects. Selects that already show a word the app listens to now stay; only empty or wrong selects are filled.
+
 ## 3.2.6b7
 
 Beta. Works with app 3.3.4 and later; the Timer Bar Card needs app 3.4.6b9. Contains 3.2.6b6.

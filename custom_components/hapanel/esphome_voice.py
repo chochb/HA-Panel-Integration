@@ -487,9 +487,7 @@ def _wanted(hass: HomeAssistant, hub: Any, dev_id: str, ents: dict[str, er.Regis
     # beim Umzug gilt die Einstellung von HA Panel: ESPHome schickt beim ersten Verbinden seine Standardauswahl
     # („kein Aktivwort“ für Wort 2), die App meldet dann nur noch Wort 1 – das zweite Wort ginge verloren
     if st.get("selected") and app.get("connected") and app.get("active") and dev_id not in _SYNCED:
-        active = list(app["active"])
-        want["wake_word"] = words.get(active[0])
-        want["wake_word_2"] = words.get(active[1]) if len(active) > 1 else None
+        want.update(_keep_slots(hass, ents, [n for n in (words.get(a) for a in app["active"]) if n]))
     elif not st.get("selected"):
         cfg = assist_satellite.config(dev)
         names = assist_satellite.wake_words(dev)
@@ -510,6 +508,23 @@ def _wanted(hass: HomeAssistant, hub: Any, dev_id: str, ents: dict[str, er.Regis
             continue
         out[key] = option
     return out
+
+
+def _keep_slots(hass: HomeAssistant, ents: dict[str, er.RegistryEntry], names: list[str]) -> dict[str, str | None]:
+    """Wörter, die die App hört, auf die beiden Auswahlen verteilen – ohne die Reihenfolge der App zu erzwingen.
+
+    HA schickt die Aktivwörter als Liste ohne Platz (in der Reihenfolge, in der die Auswahlen zuletzt gesetzt wurden),
+    die App kennt deshalb nicht, welches Wort in welcher Auswahl steht. Eine Auswahl, die schon ein gehörtes Wort zeigt,
+    bleibt; nur leere oder falsche Auswahlen bekommen die übrigen Wörter (sonst tauschten Wort 1 und 2 nach einem
+    HA-Neustart die Plätze, z. B. nachdem Wort 1 kurz „kein Aktivwort“ war)."""
+    keys = ("wake_word", "wake_word_2")
+    shown: dict[str, str | None] = {}
+    for key in keys:
+        ent = ents.get(key)
+        state = hass.states.get(ent.entity_id) if ent is not None else None
+        shown[key] = state.state if state is not None and state.state in names else None
+    rest = [n for n in names if n not in shown.values()]
+    return {key: shown[key] or (rest.pop(0) if rest else None) for key in keys}
 
 
 async def _select(hass: HomeAssistant, hub: Any, dev_id: str, ents: dict[str, er.RegistryEntry],

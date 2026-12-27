@@ -310,3 +310,27 @@ async def test_rename_only_with_esphome_entry_unloaded(hass, monkeypatch):
     assert steps == ["unload:True", "setup:True"]
     assert entreg.async_get("assist_satellite.wz_xl_sprachassistent").unique_id == f"{MAC}-assist_satellite"
     assert not esphome_voice._OFFLINE
+
+
+async def test_restart_keeps_wake_word_slots_when_app_order_differs(hass):
+    """Nach HA-Neustart: App hört dieselben Wörter in anderer Reihenfolge → Auswahlen bleiben, nichts wird getauscht."""
+    esp_entry = MockConfigEntry(domain="esphome", data={})
+    esp_entry.add_to_hass(hass)
+    esp_dev = dr.async_get(hass).async_get_or_create(config_entry_id=esp_entry.entry_id,
+                                                     connections={(dr.CONNECTION_NETWORK_MAC, MAC)})
+    entreg = er.async_get(hass)
+    ents = {key: entreg.async_get_or_create("select", "esphome", f"{MAC}-{key}", device_id=esp_dev.id,
+                                            config_entry=esp_entry, suggested_object_id=f"az_{key}")
+            for key in ("wake_word", "wake_word_2")}
+    opts = {"options": ["No wake word", "Hey Jarvis", "Hey Niles", "Okay Nabu"]}
+    hass.states.async_set(ents["wake_word"].entity_id, "Hey Jarvis", opts)
+    hass.states.async_set(ents["wake_word_2"].entity_id, "Okay Nabu", opts)
+    dev = {"network": {"mac": MAC}, "voice": {"enabled": True},
+           "esp_voice": {"mode": True, "selected": True,
+                         "app": {"connected": True, "active": ["okay_nabu", "hey_jarvis"],
+                                 "words": {"okay_nabu": "Okay Nabu", "hey_jarvis": "Hey Jarvis"}}}}
+    hub = _Hub(hass, dev)
+    assert esphome_voice._wanted(hass, hub, "d1", ents) == {}
+    # Wort 2 nach dem Start leer: nur das fehlende Wort ergänzen, Wort 1 bleibt
+    hass.states.async_set(ents["wake_word_2"].entity_id, "No wake word", opts)
+    assert esphome_voice._wanted(hass, hub, "d1", ents) == {"wake_word_2": "Okay Nabu"}
