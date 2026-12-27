@@ -27,7 +27,7 @@ _LOGGER = logging.getLogger(__name__)
 def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
-        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_trace, ws_device_log, ws_device_call_service, ws_device_settings, ws_device_notification, ws_device_mode,
+        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_trace, ws_device_log, ws_device_call_service, ws_device_settings, ws_device_notification, ws_device_mode, ws_device_timer,
         ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets, ws_dashboard_resolve, ws_esp_list, ws_esp_set, ws_esp_override,
     ):
         websocket_api.async_register_command(hass, handler)
@@ -150,6 +150,10 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     from .notifications import get_notifier
 
     get_notifier(hass).sync(dev_id)
+    # ab 3.2.7b3: laufende Timer anderer Displays (Option „Timer anderer Displays zeigen“)
+    from .timer_mirror import get_mirror
+
+    get_mirror(hass).sync(dev_id)
     # Zugang prüfen bzw. neu ausstellen (Benutzer „HA Panel“), nicht blockierend
     if "login" in msg:
         from . import login as login_mod
@@ -445,6 +449,37 @@ def ws_device_notification(hass: HomeAssistant, connection: websocket_api.Active
     else:
         get_notifier(hass).feedback(msg["device_id"], msg["op"], msg["tag"], msg.get("action"), msg.get("reply"),
                                     msg.get("duration"))
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/timer",
+        vol.Required("device_id"): str,
+        vol.Required("op"): vol.In(["started", "updated", "cancelled", "finished"]),
+        vol.Optional("name", default=""): vol.All(str, vol.Length(max=100)),
+        vol.Optional("duration", default=0): vol.All(vol.Coerce(int), vol.Range(min=0, max=24 * 3600)),
+        vol.Optional("left", default=0): vol.All(vol.Coerce(int), vol.Range(min=0, max=24 * 3600)),
+        vol.Optional("timer_id", default=""): vol.All(str, vol.Length(max=64)),
+    }
+)
+@callback
+def ws_device_timer(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Lokaler Timer der App (ab 3.2.7b3, App ab 3.4.6rc4): Stand an Spiegel-Displays, Ablauf → hapanel_timer_finished."""
+    from . import voice_timer_end
+    from .timer_mirror import get_mirror
+
+    hub = get_hub(hass)
+    dev = hub.devices.get(msg["device_id"])
+    user_id = connection.user.id if connection.user else None
+    if dev is None or msg["device_id"] not in hub.online or (dev.get("user_id") and user_id != dev.get("user_id")):
+        _device_error(connection, msg["id"], LookupError())
+        return
+    if msg["timer_id"]:
+        get_mirror(hass).update(msg["device_id"], msg["op"], msg["timer_id"], msg["name"], msg["duration"], msg["left"],
+                                msg["op"] != "finished")
+    if msg["op"] == "finished":
+        voice_timer_end.fire_finished(hass, msg["device_id"], msg["name"], msg["duration"], "local", msg["timer_id"])
     connection.send_result(msg["id"])
 
 

@@ -3,6 +3,20 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.7b3
+
+Beta. Works with app 3.3.4 and later; local timers, mirroring and *Start timer* need app 3.4.6rc4. Contains 3.2.7b2.
+
+### New features
+
+- **Timers & live activities:** the area *Live badges* is now *Timers & live activities* with its own card *Timer*. The timer settings (notification, sound, ringing and edge glow at the timer end) moved there from *Voice › Display* – same values, nothing to set again. They now also apply to timers started without voice.
+- **Local timers:** new gesture/key function *Start timer*; the display's settings page has *Start timer* too. The timer runs in the app, also without HA, with the same live activity and buttons as a voice timer.
+- **Show timers of other displays:** new option per display. A timer running on another display (voice or local) appears with the same live activity and buttons; the buttons change the timer where it runs. At the end each display shows the end notification with its own settings, confirming it on one clears it everywhere.
+- **Action `hapanel.start_timer`:** starts that local timer on displays or areas from automations and scripts (`duration`, optional `name`).
+- **Event `hapanel_timer_finished`:** fires when a display timer ends (local or voice) with `device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id` and `tag`.
+- **Blueprint *HA Panel – Timer*:** start timers from any trigger and/or react to the end (own actions, filter by display and timer type, clear the end notification after X seconds). Both parts optional.
+- Wiki *Notifications › Timers* in all languages.
+
 ## 3.2.7b2
 
 Beta. Works with app 3.3.4 and later. Contains 3.2.7b1.

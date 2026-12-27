@@ -916,6 +916,12 @@
     },
     "mode_unknown": {
       "message": "Neznámy režim: {mode}"
+    },
+    "timer_duration": {
+      "message": "Trvanie musí byť medzi 1 sekundou a 24 hodinami"
+    },
+    "timer_offline": {
+      "message": "Žiadny z vybraných displejov nie je pripojený"
     }
   },
   "services": {
@@ -1004,6 +1010,28 @@
         "until": {
           "name": "Do",
           "description": "Okamih, do ktorého režim platí."
+        }
+      }
+    },
+    "start_timer": {
+      "name": "Spustiť časovač",
+      "description": "Spustí lokálny časovač na jednom alebo viacerých displejoch – rovnaký ako gestom alebo na stránke nastavení: živá aktivita s tlačidlami, upozornenie na koniec podľa nastavení časovača displeja, udalosť hapanel_timer_finished.",
+      "fields": {
+        "device_id": {
+          "name": "Displeje",
+          "description": "Displeje HA Panel."
+        },
+        "area_id": {
+          "name": "Oblasti",
+          "description": "Všetky displeje v týchto oblastiach."
+        },
+        "duration": {
+          "name": "Trvanie",
+          "description": "Ako dlho časovač beží."
+        },
+        "name": {
+          "name": "Názov",
+          "description": "Voliteľné, napr. Čaj."
         }
       }
     }

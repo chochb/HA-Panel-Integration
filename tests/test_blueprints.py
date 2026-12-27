@@ -14,8 +14,8 @@ def test_blueprints_install(tmp_path) -> None:
     from custom_components.hapanel import blueprints
 
     assert blueprints.install(str(tmp_path)) == ["automation/hapanel/ask.yaml", "automation/hapanel/doorbell.yaml",
-                                                 "script/hapanel/notify.yaml"]
-    for name in ("ask", "doorbell"):
+                                                 "automation/hapanel/timer.yaml", "script/hapanel/notify.yaml"]
+    for name in ("ask", "doorbell", "timer"):
         Blueprint(load_yaml(tmp_path / "blueprints" / "automation" / "hapanel" / f"{name}.yaml"),
                   expected_domain="automation", schema=BLUEPRINT_SCHEMA)
     dst = tmp_path / "blueprints" / "script" / "hapanel" / "notify.yaml"
@@ -103,3 +103,52 @@ async def test_ask_blueprint(hass) -> None:
     await hass.async_block_till_done()
     assert calls[1]["message"] == "clear_notification" and calls[1]["data"]["tag"] == data["tag"]
     assert len(ran) == 1
+
+
+async def test_timer_blueprint(hass) -> None:
+    """Timer (3.2.7b3): Auslöser startet hapanel.start_timer; Ablauf mit Filter, eigenen Aktionen und Abräumen."""
+    from homeassistant.core import ServiceCall
+    from homeassistant.setup import async_setup_component
+    from pytest_homeassistant_custom_component.common import async_capture_events
+
+    calls = await _blueprint_env(hass)
+    starts: list[dict] = []
+
+    async def _start(call: ServiceCall) -> None:
+        starts.append(dict(call.data))
+
+    hass.services.async_register("hapanel", "start_timer", _start)
+    assert await async_setup_component(hass, "automation", {"automation": {"use_blueprint": {
+        "path": "hapanel/timer.yaml",
+        "input": {"start_when": [{"trigger": "event", "event_type": "tee_knopf"}], "start_displays": {"device_id": ["dev1"]},
+                  "duration": {"minutes": 4}, "timer_name": "Tee",
+                  "only_from": ["dev_az"], "source": "local",
+                  "finished_actions": [{"event": "rang", "event_data": {"n": "{{ trigger.event.data.timer_name }}"}}],
+                  "clear_after": 1, "clear_displays": {"device_id": ["dev_az", "dev_wz"]}}}}})
+    hass.bus.async_fire("tee_knopf")
+    await hass.async_block_till_done()
+    assert len(starts) == 1 and starts[0]["name"] == "Tee" and starts[0]["device_id"] == ["dev1"]
+    rang = async_capture_events(hass, "rang")
+    hass.bus.async_fire("hapanel_timer_finished", {"device_id": "dev_wz", "source": "local", "timer_name": "x", "tag": "timer_1"})
+    hass.bus.async_fire("hapanel_timer_finished", {"device_id": "dev_az", "source": "voice", "timer_name": "x", "tag": "timer_2"})
+    await hass.async_block_till_done()
+    assert not rang and len(starts) == 1
+    hass.bus.async_fire("hapanel_timer_finished", {"device_id": "dev_az", "source": "local", "timer_name": "Tee", "tag": "timer_abc"})
+    await hass.async_block_till_done()
+    assert [e.data["n"] for e in rang] == ["Tee"]
+    assert calls and calls[0]["message"] == "clear_notification" and calls[0]["data"]["tag"] == "timer_abc"
+
+
+async def test_timer_blueprint_only_finished(hass) -> None:
+    """Ohne Auslöser zum Starten: nur der Ablauf-Teil läuft."""
+    from homeassistant.setup import async_setup_component
+    from pytest_homeassistant_custom_component.common import async_capture_events
+
+    await _blueprint_env(hass)
+    assert await async_setup_component(hass, "automation", {"automation": {"use_blueprint": {
+        "path": "hapanel/timer.yaml", "input": {"finished_actions": [{"event": "rang"}]}}}})
+    rang = async_capture_events(hass, "rang")
+    hass.bus.async_fire("hapanel_timer_finished", {"device_id": "d", "source": "voice", "tag": "timer_x"})
+    await hass.async_block_till_done()
+    assert len(rang) == 1
+    assert hass.states.get("automation.use_blueprint") is None or hass.states.get("automation.use_blueprint").state == "on"

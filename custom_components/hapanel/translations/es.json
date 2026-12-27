@@ -831,6 +831,12 @@
     },
     "mode_unknown": {
       "message": "Unknown mode: {mode}"
+    },
+    "timer_duration": {
+      "message": "La duración debe estar entre 1 segundo y 24 horas"
+    },
+    "timer_offline": {
+      "message": "Ninguna de las pantallas elegidas está conectada"
     }
   },
   "services": {
@@ -919,6 +925,28 @@
         "until": {
           "name": "Until",
           "description": "Point in time until which the mode applies."
+        }
+      }
+    },
+    "start_timer": {
+      "name": "Iniciar temporizador",
+      "description": "Inicia un temporizador local en una o varias pantallas: el mismo que por gesto o en la página de ajustes, con actividad en vivo y botones, aviso de fin según los ajustes de temporizador de la pantalla y evento hapanel_timer_finished.",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All displays in these areas."
+        },
+        "duration": {
+          "name": "Duración",
+          "description": "Cuánto dura el temporizador."
+        },
+        "name": {
+          "name": "Nombre",
+          "description": "Opcional, p. ej. Té."
         }
       }
     }

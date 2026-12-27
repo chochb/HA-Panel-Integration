@@ -490,9 +490,13 @@ class Notifier:
                 # ab 3.2.7b1: Taste im laufenden Sprach-Timer (lokale Live-Aktivität der App) → HA-Timer direkt ändern
                 if action in voice_timer_end.RUNNING_ACTIONS:
                     from .devices import get_hub
+                    from .timer_mirror import get_mirror
 
-                    self.hass.async_create_task(voice_timer_end.async_running_action(
-                        self.hass, get_hub(self.hass), dev_id, running, action, duration))
+                    # ab 3.2.7b3: gespiegelter Timer – lokaler geht an die Ursprungs-App, HA-Timer über deren timer_list
+                    mirror = get_mirror(self.hass)
+                    if not mirror.action(dev_id, running, action, duration):
+                        self.hass.async_create_task(voice_timer_end.async_running_action(
+                            self.hass, get_hub(self.hass), mirror.origin_of(running) or dev_id, running, action, duration))
             elif action in voice_timer_end.ACTIONS:
                 # ab 3.2.6b9: Timer-Tasten (jede Mitteilung) – Timer am timer_list des Displays, Mitteilung weg
                 from .devices import get_hub
@@ -506,6 +510,10 @@ class Notifier:
                 self._remove(dev_id, tag)
         elif op == "dismiss":
             self.hass.bus.async_fire(EVENT_CLEARED, data)
+            # ab 3.2.7b3: Ablaufmeldung gespiegelter/lokaler Timer an einem Display bestätigt → überall weg
+            from .timer_mirror import get_mirror
+
+            get_mirror(self.hass).confirmed(tag, dev_id)
             if n and _true((n.get("data") or {}).get("voice_timer")):
                 # ab 3.2.7b1: Ablaufmeldung eines Sprach-Timers = Bestätigung → auf allen Displays mit diesem Tag weg
                 # (das Ereignis kommt einmal; z. B. beendet ein HomePod-Skript daraufhin das Klingeln)

@@ -916,6 +916,12 @@
     },
     "mode_unknown": {
       "message": "Unbekannter Modus: {mode}"
+    },
+    "timer_duration": {
+      "message": "Die Dauer muss zwischen 1 Sekunde und 24 Stunden liegen"
+    },
+    "timer_offline": {
+      "message": "Keines der gewählten Displays ist verbunden"
     }
   },
   "services": {
@@ -1004,6 +1010,28 @@
         "until": {
           "name": "Bis",
           "description": "Zeitpunkt, bis zu dem der Modus gilt."
+        }
+      }
+    },
+    "start_timer": {
+      "name": "Timer starten",
+      "description": "Startet einen lokalen Timer an einem oder mehreren Displays – derselbe Timer wie per Geste oder auf der Einstellungsseite: Live-Aktivität mit Tasten, Ablaufmeldung nach den Timer-Einstellungen des Displays, Ereignis hapanel_timer_finished.",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA-Panel-Displays."
+        },
+        "area_id": {
+          "name": "Bereiche",
+          "description": "Alle Displays in diesen Bereichen."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange der Timer läuft."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Optional, z. B. Tee."
         }
       }
     }

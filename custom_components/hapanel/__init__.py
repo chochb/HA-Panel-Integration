@@ -148,6 +148,35 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                            vol.Optional("until"): cv.datetime}, extra=vol.ALLOW_EXTRA),
     )
 
+    async def _start_timer(call: ServiceCall) -> None:
+        """Lokalen Timer am Display starten (ab 3.2.7b3, App ab 3.4.6rc4) – derselbe Timer wie per Geste/Einstellungen."""
+        from homeassistant.helpers import device_registry as dr
+
+        reg = dr.async_get(hass)
+        devs = [reg.async_get(d) for d in cv.ensure_list(call.data.get("device_id"))]
+        for area in cv.ensure_list(call.data.get("area_id")):
+            devs += dr.async_entries_for_area(reg, area)
+        ids = {i[1] for dev in devs if dev for i in dev.identifiers if i[0] == DOMAIN}
+        if not ids:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="notify_no_display")
+        hub = get_hub(hass)
+        seconds = int(call.data["duration"].total_seconds())
+        if not 1 <= seconds <= 24 * 3600:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="timer_duration")
+        sent = 0
+        for dev_id in sorted(ids):
+            if send := hub.online.get(dev_id):
+                send({"type": "timer_start", "duration": seconds, "name": call.data.get("name", "")})
+                sent += 1
+        if not sent:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="timer_offline")
+
+    hass.services.async_register(
+        DOMAIN, "start_timer", _start_timer,
+        schema=vol.Schema({vol.Required("duration"): cv.positive_time_period, vol.Optional("name", default=""): cv.string},
+                          extra=vol.ALLOW_EXTRA),
+    )
+
     hass.services.async_register(DOMAIN, "adb_pair", _adb_pair, schema=vol.Schema({vol.Required("device_id"): cv.string}),
                                  supports_response=SupportsResponse.OPTIONAL)
 

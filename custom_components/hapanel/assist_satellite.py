@@ -67,7 +67,8 @@ DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensiti
                             "tone": "blip", "tone_volume": 100, "visual": "off", "color": "blue",
                             "paused": False, "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet",
                             "custom_url": "", "auto_gain": 0, "noise_suppression": "off", "mic_volume": 100,
-                            "timer_edge": False, "timer_end": True, "timer_sound": "default", "timer_ring": "short"}
+                            "timer_edge": False, "timer_end": True, "timer_sound": "default", "timer_ring": "short",
+                            "timer_mirror": False}
 ANNOUNCE_TIMEOUT = 120.0
 # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (AudioSettings), Stufe = Index
 NOISE = ("off", "low", "medium", "high", "max")
@@ -144,6 +145,7 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     cfg["sensitivity"] = max(0, min(100, int(cfg.get("sensitivity") or 0)))
     cfg["paused"] = bool(cfg.get("paused"))
     cfg["timer_edge"] = bool(cfg.get("timer_edge"))
+    cfg["timer_mirror"] = bool(cfg.get("timer_mirror"))
     cfg["timer_end"] = bool(cfg.get("timer_end", True))
     if cfg.get("timer_sound") not in TIMER_SOUNDS:
         cfg["timer_sound"] = DEFAULTS["timer_sound"]

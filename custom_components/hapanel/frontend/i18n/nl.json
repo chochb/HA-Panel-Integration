@@ -1457,5 +1457,16 @@
   "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Als een spraaktimer afloopt, pulseert de schermrand oranje tot de melding wordt aangetikt of weggeveegd. Los van de visuele aanwijzing tijdens het luisteren.",
   "Mitteilung bei Timer-Ende": "Melding als timer afloopt",
   "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Meldung ohne Tasten; Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängert wird am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.": "Als een spraaktimer afloopt, toont dit display een melding zonder knoppen; tikken of wegvegen bevestigt hem op alle displays. Verlengen gaat bij de lopende timer: tikken toont +5 min, resterende tijd en stoppen.",
-  "Antippen: ausführliche Hilfe.": "Tik voor uitgebreide hulp."
+  "Antippen: ausführliche Hilfe.": "Tik voor uitgebreide hulp.",
+  "App: Timer starten": "App: Timer starten",
+  "Geste oder Taste: Funktion „Timer starten“ unter Gesten und Tasten. Einstellungsseite des Displays: Timer starten. Automation oder Skript: Aktion „Timer starten“ von HA Panel. Am Ende kommt das Ereignis hapanel_timer_finished.": "Gebaar of toets: functie „Timer starten” onder Gebaren en toetsen. Instellingenpagina van het display: Timer starten. Automatisering of script: HA Panel-actie „Timer starten”. Aan het einde volgt de gebeurtenis hapanel_timer_finished.",
+  "Läuft auf einem anderen Display ein Timer, erscheint er hier mit derselben Live-Aktivität und denselben Tasten. Die Tasten ändern den Timer dort, wo er läuft.": "Loopt er op een ander display een timer, dan verschijnt hij hier met dezelfde live-activiteit en dezelfde knoppen. De knoppen wijzigen de timer waar hij loopt.",
+  "Läuft ein Timer ab, pulsiert der Bildschirmrand orange, bis die Meldung angetippt oder weggewischt wird.": "Als een timer afloopt, pulseert de schermrand oranje tot de melding wordt aangetikt of weggeveegd.",
+  "Läuft ein Timer ab, zeigt dieses Display eine Meldung ohne Tasten. Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängern geht am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.": "Als een timer afloopt, toont dit display een melding zonder knoppen. Aantikken of wegvegen bevestigt hem op alle displays. Verleng liever de lopende timer: aantikken toont +5 min, resterende tijd en stop.",
+  "Starten ohne Sprache": "Starten zonder spraak",
+  "Timer": "Timer",
+  "Timer & Live-Aktivitäten": "Timers en live-activiteiten",
+  "Timer anderer Displays zeigen": "Timers van andere displays tonen",
+  "Timer laufen als Live-Aktivität auf dem Display. Starten: per Sprache, Geste oder Taste, auf der Einstellungsseite des Displays oder per Aktion „Timer starten“ aus Automationen. Lokale Timer laufen auch ohne Verbindung zu Home Assistant.": "Timers lopen als live-activiteit op het display. Starten: met spraak, gebaar of toets, op de instellingenpagina van het display of met de actie „Timer starten” vanuit automatiseringen. Lokale timers lopen ook zonder verbinding met Home Assistant.",
+  "Ton dieses Displays, wenn ein Timer abläuft. Aus: eine Automation übernimmt den Ton, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.": "Geluid van dit display als een timer afloopt. Uit: een automatisering neemt het geluid over, bijv. afhankelijk van aanwezigheid. Via het oogpictogram ook als entiteit van het apparaat."
 }

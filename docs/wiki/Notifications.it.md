@@ -116,12 +116,25 @@ data:
 ### Timer vocali e timer da automazioni
 
 - I **timer vocali** (*«Imposta un timer pizza di 5 minuti»*, app 3.4.6rc2+) appaiono da soli come attività live sul display a cui hai parlato – senza automazione. Pausa, tempo in più e annullamento arrivano direttamente. Seguono le stesse impostazioni (barra o badge, screensaver, presenza).
-- **Alla fine di un timer vocale** l’integrazione invia una notifica live al display su cui è stato impostato – solo informazione, senza pulsanti: un timer scaduto è finito (si prolunga mentre è in corso). Toccarla o scorrerla la conferma; sparisce allora su tutti i display e `mobile_app_notification_cleared` arriva una volta con `tag: timer_<ultimi 8 caratteri dell’ID>` – ad es. per fermare uno script che suona su HomePod o TV. Impostazioni: *Voce › Visualizzazione › Notifica a fine timer* (attiva), *Suono a fine timer*, *Squillo* e *Bordo luminoso a fine timer* (spento). Se una tua automazione segnala anche i timer scaduti, escludi lì il display del timer, altrimenti compare due volte.
+- **Alla fine di un timer vocale** l’integrazione invia una notifica live al display su cui è stato impostato – solo informazione, senza pulsanti: un timer scaduto è finito (si prolunga mentre è in corso). Toccarla o scorrerla la conferma; sparisce allora su tutti i display e `mobile_app_notification_cleared` arriva una volta con `tag: timer_<ultimi 8 caratteri dell’ID>` – ad es. per fermare uno script che suona su HomePod o TV. Impostazioni: *Timer e attività live › Timer › Notifica a fine timer* (attiva), *Suono a fine timer*, *Squillo* e *Bordo luminoso a fine timer* (spento). Se una tua automazione segnala anche i timer scaduti, escludi lì il display del timer, altrimenti compare due volte.
 - **Modificare un timer vocale in corso** (app 3.4.6rc3+, integrazione 3.2.7b1+): tocca la sua attività live (barra, badge aperto o salvaschermo) per *+5 min*, *Tempo rimanente …* (cursore, imposta il tempo rimanente) e *Ferma*. Questi pulsanti modificano il timer stesso; l’evento `mobile_app_notification_action` arriva come sempre con `tag: voice_timer:<id>`.
-- **Suono a fine timer:** *Voce › Visualizzazione › Suono a fine timer* – *Spento*, *Suono di sistema*, *Sveglia* o uno dei suoni della parola di attivazione – tre volte o fino alla conferma. Con l’icona occhio anche come entità di selezione del dispositivo, ad es. per spegnerlo con un’automazione quando non c’è nessuno.
+- **Suono a fine timer:** *Timer e attività live › Timer › Suono a fine timer* – *Spento*, *Suono di sistema*, *Sveglia* o uno dei suoni della parola di attivazione – tre volte o fino alla conferma. Con l’icona occhio anche come entità di selezione del dispositivo, ad es. per spegnerlo con un’automazione quando non c’è nessuno.
 - Gli **helper timer** (`timer.*`) avviati da automazioni o script non appaiono da soli. Per loro invia un’attività live con un tuo `tag` (conto alla rovescia con `chronometer: true` + `when`), a uno o più display.
 - Non inviare in più un’attività live per un timer vocale – apparirebbe due volte.
 - Un timer vocale impostato su un altro satellite (es. un altoparlante in un’altra stanza) non appare sul pannello.
+
+<a id="timers"></a>
+
+### Timer senza voce, su altri display e da automazioni
+
+Integrazione 3.2.7b3+, app 3.4.6rc4+. Tutte le impostazioni dei timer sono nell'area *Timer e attività live*, scheda *Timer* (prima: *Voce › Visualizzazione*).
+
+- **Avviare senza voce:** funzione gesto o tasto *Avvia timer* (*Gesti e tasti*), oppure *Avvia timer* nella pagina impostazioni del display. Un cursore sceglie la durata.
+- **I timer locali funzionano nell'app:** anche senza connessione a Home Assistant, sopravvivono a un riavvio dell'app e appaiono esattamente come i timer vocali: attività live con *+5 min*, *Tempo rimanente …* e *Stop*. L'avviso di fine segue le impostazioni timer del display (avviso, suono, squillo, bordo luminoso).
+- **Mostra i timer degli altri display:** con questa opzione un display mostra anche i timer attivi su altri display: stessa attività live, stessi pulsanti e sotto il nome del display. I pulsanti modificano il timer dove è attivo. Alla fine ogni display mostra l'avviso con le proprie impostazioni; confermarlo su un display lo rimuove ovunque.
+- **Da automazioni e script:** l'azione `hapanel.start_timer` (*Avvia timer*) con display o aree, `duration` e `name` facoltativo avvia lo stesso timer locale.
+- **Evento `hapanel_timer_finished`:** scatta quando finisce un timer di un display (locale o vocale) con `device_id`, `display`, `timer_name`, `duration` (s), `source` (`local` o `voice`), `timer_id` e `tag` (tag dell'avviso di fine, per `clear_notification`).
+- **Blueprint *HA Panel – Timer*:** entrambe le parti sono facoltative. *Avvia timer*: un trigger qualsiasi (pulsante, telecomando Zigbee, orario) avvia un timer sui display scelti. *Timer terminato*: le tue azioni (ad es. suono sugli altoparlanti), facoltativamente solo per certi display o tipi di timer, poi rimozione dell'avviso di fine dopo alcuni secondi.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

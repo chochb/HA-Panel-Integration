@@ -1457,5 +1457,16 @@
   "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Quando un timer vocale termina, il bordo dello schermo pulsa in arancione finché la notifica non viene toccata o scorsa via. Indipendente dall'indicazione visiva durante l'ascolto.",
   "Mitteilung bei Timer-Ende": "Notifica a fine timer",
   "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Meldung ohne Tasten; Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängert wird am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.": "Alla fine di un timer vocale questo display mostra una notifica senza pulsanti; toccarla o scorrerla la conferma su tutti i display. Si prolunga il timer in corso: toccandolo compaiono +5 min, tempo rimanente e ferma.",
-  "Antippen: ausführliche Hilfe.": "Tocca per l'aiuto dettagliato."
+  "Antippen: ausführliche Hilfe.": "Tocca per l'aiuto dettagliato.",
+  "App: Timer starten": "App: Avvia timer",
+  "Geste oder Taste: Funktion „Timer starten“ unter Gesten und Tasten. Einstellungsseite des Displays: Timer starten. Automation oder Skript: Aktion „Timer starten“ von HA Panel. Am Ende kommt das Ereignis hapanel_timer_finished.": "Gesto o tasto: funzione «Avvia timer» in Gesti e tasti. Pagina impostazioni del display: Avvia timer. Automazione o script: azione «Avvia timer» di HA Panel. Alla fine scatta l'evento hapanel_timer_finished.",
+  "Läuft auf einem anderen Display ein Timer, erscheint er hier mit derselben Live-Aktivität und denselben Tasten. Die Tasten ändern den Timer dort, wo er läuft.": "Quando un timer è attivo su un altro display, compare qui con la stessa attività live e gli stessi pulsanti. I pulsanti modificano il timer dove è attivo.",
+  "Läuft ein Timer ab, pulsiert der Bildschirmrand orange, bis die Meldung angetippt oder weggewischt wird.": "Quando un timer finisce, il bordo dello schermo pulsa in arancione finché l'avviso non viene toccato o scartato.",
+  "Läuft ein Timer ab, zeigt dieses Display eine Meldung ohne Tasten. Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängern geht am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.": "Quando un timer finisce, questo display mostra un avviso senza pulsanti. Toccarlo o scartarlo lo conferma su tutti i display. Meglio prolungare il timer in corso: toccandolo compaiono +5 min, tempo rimanente e stop.",
+  "Starten ohne Sprache": "Avviare senza voce",
+  "Timer": "Timer",
+  "Timer & Live-Aktivitäten": "Timer e attività live",
+  "Timer anderer Displays zeigen": "Mostra i timer degli altri display",
+  "Timer laufen als Live-Aktivität auf dem Display. Starten: per Sprache, Geste oder Taste, auf der Einstellungsseite des Displays oder per Aktion „Timer starten“ aus Automationen. Lokale Timer laufen auch ohne Verbindung zu Home Assistant.": "I timer appaiono come attività live sul display. Avvio: con la voce, un gesto o un tasto, nella pagina impostazioni del display o con l'azione «Avvia timer» dalle automazioni. I timer locali funzionano anche senza connessione a Home Assistant.",
+  "Ton dieses Displays, wenn ein Timer abläuft. Aus: eine Automation übernimmt den Ton, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.": "Suono di questo display quando un timer finisce. Spento: un'automazione gestisce il suono, ad es. in base alla presenza. Disponibile anche come entità del dispositivo tramite l'icona a occhio."
 }

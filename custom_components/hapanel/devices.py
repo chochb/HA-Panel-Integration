@@ -944,6 +944,9 @@ class DeviceHub:
             cfg["timer_edge"] = bool(changes["timer_edge"])
         if "timer_end" in changes:
             cfg["timer_end"] = bool(changes["timer_end"])
+        # ab 3.2.7b3: Timer anderer Displays zeigen (timer_mirror.py)
+        if "timer_mirror" in changes:
+            cfg["timer_mirror"] = bool(changes["timer_mirror"])
         # ab 3.2.7b1: Ton am Display beim Timer-Ende (aus, System, Wecker, Töne des Sprachassistenten)
         if changes.get("timer_sound") in assist_satellite.TIMER_SOUNDS:
             cfg["timer_sound"] = changes["timer_sound"]
@@ -964,6 +967,10 @@ class DeviceHub:
             async_dispatcher_send(self.hass, SIGNAL_PROVIDERS, dev_id)
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         self.push_voice(dev_id)
+        if changes.get("timer_mirror"):
+            from .timer_mirror import get_mirror
+
+            get_mirror(self.hass).sync(dev_id)
         if "custom_url" in changes:
             # ab 3.2.2b1: im ESPHome-Modus neues eigenes Wort gleich nach /config/custom_wake_words
             from . import esphome_voice

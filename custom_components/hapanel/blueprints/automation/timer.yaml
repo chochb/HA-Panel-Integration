@@ -1,0 +1,134 @@
+blueprint:
+  name: HA Panel – Timer
+  description: >-
+    Timer der Displays per Automation: starten und auf den Ablauf reagieren. Beide Teile sind optional.
+
+    Starten: Sobald ein Auslöser kommt (z. B. Taster, Zigbee-Knopf, Uhrzeit), startet auf den gewählten Displays
+    derselbe Timer wie per Geste oder Einstellungsseite – Live-Aktivität mit +5 Min, Restzeit und Stopp.
+
+    Ablauf: Läuft ein Timer eines Displays ab (egal wie gestartet), führt die Automation deine Aktionen aus,
+    z. B. einen Ton auf Lautsprechern. Optional räumt sie danach die Ablaufmeldung ab.
+    Für Texte: {{ trigger.event.data.timer_name }}, {{ trigger.event.data.display }}, {{ trigger.event.data.duration }} (s).
+  domain: automation
+  source_url: https://github.com/chochb/HA-Panel-Integration/blob/main/custom_components/hapanel/blueprints/automation/timer.yaml
+  input:
+    start:
+      name: Timer starten
+      collapsed: false
+      input:
+        start_when:
+          name: Auslöser
+          description: Wann ein Timer startet. Leer = dieser Teil ist aus.
+          default: []
+          selector:
+            trigger:
+        start_displays:
+          name: Displays
+          description: Auf welchen Displays der Timer läuft.
+          default: {}
+          selector:
+            target:
+              device:
+                integration: hapanel
+        duration:
+          name: Dauer
+          default:
+            minutes: 10
+          selector:
+            duration:
+        timer_name:
+          name: Name
+          description: Optional, z. B. Tee oder Pizza.
+          default: ""
+          selector:
+            text:
+    finished:
+      name: Timer abgelaufen
+      collapsed: false
+      input:
+        only_from:
+          name: Nur Timer dieser Displays
+          description: Leer = Timer aller Displays.
+          default: []
+          selector:
+            device:
+              integration: hapanel
+              multiple: true
+        source:
+          name: Art des Timers
+          default: all
+          selector:
+            select:
+              options:
+                - label: Alle
+                  value: all
+                - label: Nur Sprach-Timer
+                  value: voice
+                - label: Nur lokale Timer (Geste, Taste, Einstellungen, Automation)
+                  value: local
+        finished_actions:
+          name: Aktionen
+          description: Was beim Ablauf passieren soll, z. B. media_player.play_media oder tts.speak. Leer = nichts.
+          default: []
+          selector:
+            action:
+        clear_after:
+          name: Ablaufmeldung abräumen nach
+          description: 0 = Meldung bleibt, bis sie jemand bestätigt.
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 600
+              unit_of_measurement: s
+        clear_displays:
+          name: Abräumen auf diesen Displays
+          default: {}
+          selector:
+            target:
+              device:
+                integration: hapanel
+mode: parallel
+max: 10
+triggers:
+  - triggers: !input start_when
+  - trigger: event
+    event_type: hapanel_timer_finished
+    id: hapanel_finished
+variables:
+  only_from: !input only_from
+  source: !input source
+  clear_after: !input clear_after
+  clear_displays: !input clear_displays
+  start_displays: !input start_displays
+actions:
+  - if:
+      - condition: trigger
+        id: hapanel_finished
+    then:
+      - condition: template
+        value_template: >-
+          {{ (not only_from or trigger.event.data.device_id in only_from)
+             and (source == 'all' or trigger.event.data.source == source) }}
+      - alias: Eigene Aktionen beim Ablauf
+        sequence: !input finished_actions
+      - if:
+          - condition: template
+            value_template: "{{ clear_after | int(0) > 0 and clear_displays | length > 0 and (trigger.event.data.tag | default('')) != '' }}"
+        then:
+          - delay:
+              seconds: "{{ clear_after | int(0) }}"
+          - action: hapanel.notify
+            target: !input clear_displays
+            data:
+              message: clear_notification
+              data:
+                tag: "{{ trigger.event.data.tag }}"
+    else:
+      - condition: template
+        value_template: "{{ start_displays | length > 0 }}"
+      - action: hapanel.start_timer
+        target: !input start_displays
+        data:
+          duration: !input duration
+          name: !input timer_name

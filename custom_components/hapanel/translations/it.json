@@ -831,6 +831,12 @@
     },
     "mode_unknown": {
       "message": "Unknown mode: {mode}"
+    },
+    "timer_duration": {
+      "message": "La durata deve essere tra 1 secondo e 24 ore"
+    },
+    "timer_offline": {
+      "message": "Nessuno dei display scelti è connesso"
     }
   },
   "services": {
@@ -919,6 +925,28 @@
         "until": {
           "name": "Until",
           "description": "Point in time until which the mode applies."
+        }
+      }
+    },
+    "start_timer": {
+      "name": "Avvia timer",
+      "description": "Avvia un timer locale su uno o più display: lo stesso timer del gesto o della pagina impostazioni, con attività live e pulsanti, avviso di fine secondo le impostazioni timer del display ed evento hapanel_timer_finished.",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All displays in these areas."
+        },
+        "duration": {
+          "name": "Durata",
+          "description": "Quanto dura il timer."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Facoltativo, ad es. Tè."
         }
       }
     }

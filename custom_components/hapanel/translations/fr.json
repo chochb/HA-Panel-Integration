@@ -831,6 +831,12 @@
     },
     "mode_unknown": {
       "message": "Unknown mode: {mode}"
+    },
+    "timer_duration": {
+      "message": "La durée doit être comprise entre 1 seconde et 24 heures"
+    },
+    "timer_offline": {
+      "message": "Aucun des écrans choisis n'est connecté"
     }
   },
   "services": {
@@ -919,6 +925,28 @@
         "until": {
           "name": "Until",
           "description": "Point in time until which the mode applies."
+        }
+      }
+    },
+    "start_timer": {
+      "name": "Démarrer un minuteur",
+      "description": "Démarre un minuteur local sur un ou plusieurs écrans – le même que par geste ou sur la page des réglages : activité en direct avec boutons, notification de fin selon les réglages de minuteur de l'écran, événement hapanel_timer_finished.",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All displays in these areas."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "Durée du minuteur."
+        },
+        "name": {
+          "name": "Nom",
+          "description": "Facultatif, p. ex. Thé."
         }
       }
     }

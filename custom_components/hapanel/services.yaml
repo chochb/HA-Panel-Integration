@@ -85,3 +85,26 @@ set_mode:
       required: false
       selector:
         datetime:
+start_timer:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: hapanel
+          multiple: true
+    area_id:
+      required: false
+      selector:
+        area:
+          multiple: true
+    duration:
+      required: true
+      example: "00:10:00"
+      selector:
+        duration:
+    name:
+      required: false
+      example: Tee
+      selector:
+        text:

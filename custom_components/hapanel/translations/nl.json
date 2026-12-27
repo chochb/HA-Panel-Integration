@@ -831,6 +831,12 @@
     },
     "mode_unknown": {
       "message": "Unknown mode: {mode}"
+    },
+    "timer_duration": {
+      "message": "De duur moet tussen 1 seconde en 24 uur liggen"
+    },
+    "timer_offline": {
+      "message": "Geen van de gekozen displays is verbonden"
     }
   },
   "services": {
@@ -919,6 +925,28 @@
         "until": {
           "name": "Until",
           "description": "Point in time until which the mode applies."
+        }
+      }
+    },
+    "start_timer": {
+      "name": "Timer starten",
+      "description": "Start een lokale timer op een of meer displays – dezelfde timer als via gebaar of de instellingenpagina: live-activiteit met knoppen, eindmelding volgens de timerinstellingen van het display, gebeurtenis hapanel_timer_finished.",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All displays in these areas."
+        },
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang de timer loopt."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Optioneel, bijv. Thee."
         }
       }
     }

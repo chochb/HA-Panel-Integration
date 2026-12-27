@@ -117,12 +117,25 @@ data:
 ### Sprach-Timer und Timer aus Automationen
 
 - **Sprach-Timer** (*„Stell einen Pizza-Timer auf 5 Minuten“*, ab App 3.4.6rc2) erscheinen von selbst als Live-Aktivität auf dem Display, an dem du gesprochen hast – ohne Automation. Pausieren, Zeit dazu und Abbrechen kommen direkt an. Sie folgen denselben Einstellungen (Leiste oder Badge, Schoner, Anwesenheit).
-- **Läuft ein Sprach-Timer ab**, schickt die Integration eine Live-Mitteilung an das Display, an dem er gestellt wurde – nur zur Info, ohne Tasten: abgelaufen ist fertig (verlängern geht, solange er läuft). Antippen oder Wegwischen bestätigt sie; dann verschwindet sie auf allen Displays und `mobile_app_notification_cleared` kommt einmal mit `tag: timer_<letzte 8 Zeichen der Timer-ID>` – z. B. um ein Klingel-Skript auf HomePods oder dem Fernseher zu beenden. Einstellungen: *Sprache › Anzeige › Mitteilung bei Timer-Ende* (an), *Ton bei Timer-Ende*, *Klingeln bei Timer-Ende* (kurz oder bis zur Bestätigung) und *Leuchtrand am Timer-Ende* (aus). Meldet deine eigene Automation abgelaufene Timer auch, lass dort das Display weg, an dem der Timer gestellt wurde, sonst erscheint er doppelt.
+- **Läuft ein Sprach-Timer ab**, schickt die Integration eine Live-Mitteilung an das Display, an dem er gestellt wurde – nur zur Info, ohne Tasten: abgelaufen ist fertig (verlängern geht, solange er läuft). Antippen oder Wegwischen bestätigt sie; dann verschwindet sie auf allen Displays und `mobile_app_notification_cleared` kommt einmal mit `tag: timer_<letzte 8 Zeichen der Timer-ID>` – z. B. um ein Klingel-Skript auf HomePods oder dem Fernseher zu beenden. Einstellungen: *Timer & Live-Aktivitäten › Timer › Mitteilung bei Timer-Ende* (an), *Ton bei Timer-Ende*, *Klingeln bei Timer-Ende* (kurz oder bis zur Bestätigung) und *Leuchtrand am Timer-Ende* (aus). Meldet deine eigene Automation abgelaufene Timer auch, lass dort das Display weg, an dem der Timer gestellt wurde, sonst erscheint er doppelt.
 - **Laufenden Sprach-Timer ändern** (ab App 3.4.6rc3, Integration 3.2.7b1): Tippen auf seine Live-Aktivität (Leiste, aufgeklapptes Badge oder im Schoner) zeigt *+5 Min*, *Restzeit …* (Schieberegler, setzt die verbleibende Zeit) und *Stopp*. Die Tasten ändern den laufenden Timer selbst; das Ereignis `mobile_app_notification_action` kommt wie gewohnt mit `tag: voice_timer:<id>`.
-- **Ton bei Timer-Ende:** *Sprache › Anzeige › Ton bei Timer-Ende* – *Aus*, *Systemton*, *Wecker* oder einer der Aktivwort-Töne – dreimal oder bis zur Bestätigung. Per Augen-Symbol auch als Auswahl-Entität im Gerät, z. B. um ihn per Automation auszuschalten, wenn niemand da ist.
+- **Ton bei Timer-Ende:** *Timer & Live-Aktivitäten › Timer › Ton bei Timer-Ende* – *Aus*, *Systemton*, *Wecker* oder einer der Aktivwort-Töne – dreimal oder bis zur Bestätigung. Per Augen-Symbol auch als Auswahl-Entität im Gerät, z. B. um ihn per Automation auszuschalten, wenn niemand da ist.
 - **Timer-Helfer** (`timer.*`), die Automationen oder Skripte starten, erscheinen nicht von selbst. Für sie schickst du eine Live-Aktivität mit eigenem `tag` (Countdown mit `chronometer: true` + `when`), an ein Display oder mehrere.
 - Für einen Sprach-Timer keine zusätzliche Live-Aktivität schicken – er stünde sonst doppelt da.
 - Ein Sprach-Timer, der an einem anderen Satelliten gestellt wird (z. B. Lautsprecher in einem anderen Raum), erscheint nicht am Panel.
+
+<a id="timers"></a>
+
+### Timer ohne Sprache, auf anderen Displays und aus Automationen
+
+Integration ab 3.2.7b3, App ab 3.4.6rc4. Alle Timer-Einstellungen stehen im Bereich *Timer & Live-Aktivitäten*, Karte *Timer* (vorher *Sprache › Anzeige*).
+
+- **Starten ohne Sprache:** Gesten- oder Tastenfunktion *Timer starten* (*Gesten und Tasten*) oder *Timer starten* auf der Einstellungsseite des Displays. Ein Schieberegler wählt die Dauer.
+- **Lokale Timer laufen in der App:** auch ohne Verbindung zu Home Assistant, sie überstehen einen App-Neustart und sehen genau aus wie Sprach-Timer – Live-Aktivität mit *+5 Min*, *Restzeit …* und *Stopp*. Die Ablaufmeldung folgt den Timer-Einstellungen des Displays (Mitteilung, Ton, Klingeln, Leuchtrand).
+- **Timer anderer Displays zeigen:** mit dieser Option zeigt ein Display auch die Timer, die auf anderen Displays laufen – gleiche Live-Aktivität, gleiche Tasten, darunter der Name des Displays. Die Tasten ändern den Timer dort, wo er läuft. Beim Ablauf zeigt jedes Display die Meldung nach seinen eigenen Einstellungen; Bestätigen an einem Display räumt sie überall ab.
+- **Aus Automationen und Skripten:** die Aktion `hapanel.start_timer` (*Timer starten*) mit Displays oder Bereichen, `duration` und optional `name` startet denselben lokalen Timer.
+- **Ereignis `hapanel_timer_finished`:** kommt, wenn ein Display-Timer abläuft (lokal oder Sprache), mit `device_id`, `display`, `timer_name`, `duration` (s), `source` (`local` oder `voice`), `timer_id` und `tag` (Kennung der Ablaufmeldung, für `clear_notification`).
+- **Blueprint *HA Panel – Timer*:** beide Teile sind optional. *Timer starten*: ein beliebiger Auslöser (Taster, Zigbee-Fernbedienung, Uhrzeit) startet einen Timer auf den gewählten Displays. *Timer abgelaufen*: eigene Aktionen (z. B. Ton auf Lautsprechern), optional nur für bestimmte Displays oder Timer-Arten, danach Ablaufmeldung nach einigen Sekunden abräumen.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

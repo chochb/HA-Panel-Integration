@@ -116,12 +116,25 @@ data:
 ### Minutniki głosowe i minutniki z automatyzacji
 
 - **Minutniki głosowe** (*„Ustaw minutnik pizza na 5 minut”*, od aplikacji 3.4.6rc2) pojawiają się same jako aktywność na żywo na wyświetlaczu, do którego mówiłeś – bez automatyzacji. Pauza, dodanie czasu i anulowanie docierają bezpośrednio. Stosują te same ustawienia (pasek lub odznaka, wygaszacz, obecność).
-- **Gdy minutnik głosowy się skończy**, integracja wysyła powiadomienie na żywo na wyświetlacz, na którym go ustawiono – tylko informacja, bez przycisków: zakończony minutnik jest zakończony (przedłuża się go, póki działa). Dotknięcie lub przesunięcie je potwierdza; znika wtedy na wszystkich wyświetlaczach, a `mobile_app_notification_cleared` przychodzi raz z `tag: timer_<ostatnie 8 znaków ID>` – np. aby zatrzymać skrypt dzwoniący na HomePodach lub telewizorze. Ustawienia: *Głos › Wyświetlanie › Powiadomienie po zakończeniu minutnika* (wł.), *Dźwięk końca minutnika*, *Dzwonienie* i *Świecąca krawędź po zakończeniu* (wył.). Jeśli Twoja automatyzacja też zgłasza zakończone minutniki, pomiń w niej wyświetlacz minutnika, inaczej pojawi się dwa razy.
+- **Gdy minutnik głosowy się skończy**, integracja wysyła powiadomienie na żywo na wyświetlacz, na którym go ustawiono – tylko informacja, bez przycisków: zakończony minutnik jest zakończony (przedłuża się go, póki działa). Dotknięcie lub przesunięcie je potwierdza; znika wtedy na wszystkich wyświetlaczach, a `mobile_app_notification_cleared` przychodzi raz z `tag: timer_<ostatnie 8 znaków ID>` – np. aby zatrzymać skrypt dzwoniący na HomePodach lub telewizorze. Ustawienia: *Minutniki i aktywności na żywo › Minutnik › Powiadomienie po zakończeniu minutnika* (wł.), *Dźwięk końca minutnika*, *Dzwonienie* i *Świecąca krawędź po zakończeniu* (wył.). Jeśli Twoja automatyzacja też zgłasza zakończone minutniki, pomiń w niej wyświetlacz minutnika, inaczej pojawi się dwa razy.
 - **Zmiana działającego minutnika głosowego** (od aplikacji 3.4.6rc3, integracji 3.2.7b1): dotknij jego aktywności na żywo (pasek, rozwinięta plakietka lub wygaszacz), aby zobaczyć *+5 min*, *Pozostały czas …* (suwak, ustawia pozostały czas) i *Zatrzymaj*. Te przyciski zmieniają sam minutnik; zdarzenie `mobile_app_notification_action` przychodzi jak zwykle z `tag: voice_timer:<id>`.
-- **Dźwięk końca minutnika:** *Głos › Wyświetlanie › Dźwięk końca minutnika* – *Wył.*, *Dźwięk systemowy*, *Alarm* lub jeden z dźwięków słowa aktywującego – trzy razy lub do potwierdzenia. Przez ikonę oka także jako encja wyboru urządzenia, np. aby wyłączyć go automatyzacją, gdy nikogo nie ma.
+- **Dźwięk końca minutnika:** *Minutniki i aktywności na żywo › Minutnik › Dźwięk końca minutnika* – *Wył.*, *Dźwięk systemowy*, *Alarm* lub jeden z dźwięków słowa aktywującego – trzy razy lub do potwierdzenia. Przez ikonę oka także jako encja wyboru urządzenia, np. aby wyłączyć go automatyzacją, gdy nikogo nie ma.
 - **Pomocnicy minutnika** (`timer.*`) uruchamiani przez automatyzacje lub skrypty nie pojawiają się sami. Dla nich wyślij aktywność na żywo z własnym `tag` (odliczanie z `chronometer: true` + `when`), do jednego lub kilku wyświetlaczy.
 - Nie wysyłaj dodatkowo aktywności na żywo dla minutnika głosowego – pojawiłby się dwa razy.
 - Minutnik głosowy ustawiony na innym satelicie (np. głośniku w innym pokoju) nie pojawia się na panelu.
+
+<a id="timers"></a>
+
+### Minutniki bez głosu, na innych wyświetlaczach i z automatyzacji
+
+Integracja 3.2.7b3+, aplikacja 3.4.6rc4+. Wszystkie ustawienia minutników są w obszarze *Minutniki i aktywności na żywo*, karta *Minutnik* (wcześniej: *Głos › Wyświetlanie*).
+
+- **Uruchamianie bez głosu:** funkcja gestu lub przycisku *Uruchom minutnik* (*Gesty i przyciski*) albo *Uruchom minutnik* na stronie ustawień wyświetlacza. Suwak wybiera czas.
+- **Lokalne minutniki działają w aplikacji:** także bez połączenia z Home Assistant, przetrwają restart aplikacji i wyglądają dokładnie jak minutniki głosowe – aktywność na żywo z *+5 min*, *Pozostały czas …* i *Stop*. Powiadomienie o końcu działa wg ustawień minutnika wyświetlacza (powiadomienie, dźwięk, dzwonienie, świecąca krawędź).
+- **Pokazuj minutniki innych wyświetlaczy:** z tą opcją wyświetlacz pokazuje też minutniki działające na innych wyświetlaczach – ta sama aktywność na żywo, te same przyciski, pod spodem nazwa wyświetlacza. Przyciski zmieniają minutnik tam, gdzie działa. Na koniec każdy wyświetlacz pokazuje powiadomienie wg własnych ustawień; potwierdzenie na jednym usuwa je wszędzie.
+- **Z automatyzacji i skryptów:** akcja `hapanel.start_timer` (*Uruchom minutnik*) z wyświetlaczami lub obszarami, `duration` i opcjonalnie `name` uruchamia ten sam lokalny minutnik.
+- **Zdarzenie `hapanel_timer_finished`:** pojawia się, gdy minutnik wyświetlacza się kończy (lokalny lub głosowy), z `device_id`, `display`, `timer_name`, `duration` (s), `source` (`local` lub `voice`), `timer_id` i `tag` (tag powiadomienia o końcu, dla `clear_notification`).
+- **Blueprint *HA Panel – Timer*:** obie części są opcjonalne. *Uruchom minutnik*: dowolny wyzwalacz (przycisk, pilot Zigbee, godzina) uruchamia minutnik na wybranych wyświetlaczach. *Minutnik zakończony*: własne akcje (np. dźwięk na głośnikach), opcjonalnie tylko dla wybranych wyświetlaczy lub rodzajów minutników, potem usunięcie powiadomienia o końcu po kilku sekundach.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

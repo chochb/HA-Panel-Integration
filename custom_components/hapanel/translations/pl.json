@@ -831,6 +831,12 @@
     },
     "mode_unknown": {
       "message": "Unknown mode: {mode}"
+    },
+    "timer_duration": {
+      "message": "Czas musi wynosić od 1 sekundy do 24 godzin"
+    },
+    "timer_offline": {
+      "message": "Żaden z wybranych wyświetlaczy nie jest połączony"
     }
   },
   "services": {
@@ -919,6 +925,28 @@
         "until": {
           "name": "Until",
           "description": "Point in time until which the mode applies."
+        }
+      }
+    },
+    "start_timer": {
+      "name": "Uruchom minutnik",
+      "description": "Uruchamia lokalny minutnik na jednym lub kilku wyświetlaczach – ten sam co gestem lub na stronie ustawień: aktywność na żywo z przyciskami, powiadomienie o końcu wg ustawień minutnika wyświetlacza, zdarzenie hapanel_timer_finished.",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All displays in these areas."
+        },
+        "duration": {
+          "name": "Czas",
+          "description": "Jak długo działa minutnik."
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Opcjonalnie, np. Herbata."
         }
       }
     }

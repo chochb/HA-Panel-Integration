@@ -42,6 +42,8 @@ RUNNING_ACTIONS = (ACTION_ADD, ACTION_SET, ACTION_CANCEL)
 # Ton am Display beim Ablauf: aus, Systemton, Wecker oder ein Ton des Sprachassistenten
 SOUNDS = ("off", "default", "alarm", "blip", "chime", "computer", "robot", "click")
 TAG = "timer_"
+# ab 3.2.7b3: Ereignis bei jedem abgelaufenen Display-Timer (lokal in der App oder Sprach-Timer in HA)
+EVENT_FINISHED = "hapanel_timer_finished"
 
 
 def end_tag(timer_id: str) -> str:
@@ -96,6 +98,25 @@ def end_data(name: str, timer_id: str, entity_id: str, total: int, edge: bool, l
     if edge:
         data["edge_glow"] = ALERT
     return data
+
+
+@callback
+def fire_finished(hass: HomeAssistant, dev_id: str, name: str, duration: int, source: str, timer_id: str = "") -> None:
+    """``hapanel_timer_finished`` {device_id, display, timer_name, duration, source local|voice, timer_id, tag}.
+
+    ``tag`` = Kennung der Ablaufmeldung (``clear_notification`` räumt sie ab, z. B. nachdem HomePods geklingelt haben).
+
+    Lokale Timer laufen ganz in der App (ohne HA); erreicht die App HA beim Ablauf, meldet sie ihn hierher. So kann
+    eine Automation z. B. über HomePods klingeln – gleich, ob der Timer per Sprache, Geste oder Einstellungen kam.
+    """
+    from .devices import display_name
+
+    dev = display_device(hass, dev_id)
+    hass.bus.async_fire(EVENT_FINISHED, {
+        "device_id": dev.id if dev else None, "display": display_name(hass, dev_id), "timer_name": name,
+        "duration": max(0, int(duration)), "source": source, "timer_id": timer_id,
+        "tag": end_tag(timer_id) if timer_id else "",
+    })
 
 
 class VoiceTimerEnd:
@@ -157,7 +178,19 @@ class VoiceTimerEnd:
         if item is None:
             return
         from .notifications import get_notifier
+        from .timer_mirror import get_mirror
 
+        # ab 3.2.7b3: Stand an Displays mit „Timer anderer Displays zeigen“ weitergeben
+        mirror_ev = {"created": "started", "cancelled": "cancelled", "removed": "cancelled", "finished": "finished"}.get(kind, "updated")
+        try:
+            from homeassistant.util import dt as dt_util
+
+            left = int(item.remaining_at(dt_util.utcnow()).total_seconds())
+        except (AttributeError, TypeError, ValueError):
+            left = 0
+        get_mirror(self.hass).update(dev_id, mirror_ev, str(item.timer_id), item.name or "",
+                                     int(item.total_duration.total_seconds()) if item.total_duration else 0, left,
+                                     str(getattr(item, "status", "active")) == "active")
         notifier = get_notifier(self.hass)
         tag = end_tag(str(item.timer_id))
         if kind in ("cancelled", "removed", "created"):
@@ -165,12 +198,14 @@ class VoiceTimerEnd:
             return
         if kind != "finished":
             return
+        total_s = int(item.total_duration.total_seconds()) if item.total_duration else 0
+        fire_finished(self.hass, dev_id, item.name or "", total_s, "voice", str(item.timer_id))
         from . import assist_satellite
 
         cfg = assist_satellite.config(self.hub.devices.get(dev_id) or {})
         if not cfg.get("timer_end", True):
             return
-        total = int(item.total_duration.total_seconds()) if item.total_duration else 0
+        total = total_s
         name = item.name or ""
         lang = (self.hass.config.language or "en").split("-")[0]
         ended = LABELS.get(lang, LABELS["en"])[3]

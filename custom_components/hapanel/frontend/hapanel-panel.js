@@ -30,7 +30,7 @@ const WIKI_RAW = "https://raw.githubusercontent.com/chochb/HA-Panel-Integration/
 // ab 3.0.0b10: Hilfe = Wiki-Abschnitt (feste Anker <a id="…">, sprachunabhängig; Inhalte aus tools/wiki_help.json)
 const WIKI_PAGES = { "Abweichungen": "Modes", "Weitere Einstellungen des Modus": "Modes#more", "Bildschirm": "Screen", "Zeitablauf": "Screen#timing", "Aufwecken": "Screen#wake", "Helligkeit": "Screen#brightness",
   "Bei Anwesenheit": "Screen#presence", "Bildschirmschoner": "Screensaver", "Fotos": "Screensaver#photos", "Thermostat": "Thermostat",
-  "Temperaturen": "Thermostat#schedule", "Zeitplan": "Thermostat#schedule", "Live-Badges": "Notifications#live-badges", "Anwesenheit": "Presence",
+  "Temperaturen": "Thermostat#schedule", "Zeitplan": "Thermostat#schedule", "Live-Badges": "Notifications#live-badges", "Timer": "Notifications#timers", "Anwesenheit": "Presence",
   "Akkuautomatik": "Battery-Automation", "Sprachassistent": "Features#voice", "Hardware": "Features#hardware", "Dashboard": "Display-Settings#dashboard",
   "Gesten": "Display-Settings#gestures", "Gesten und Tasten": "Display-Settings#gestures", "Fernwartung": "Stargate-and-Uninstall#remote-maintenance",
   "Ansicht": "Display-Settings#view" };
@@ -91,7 +91,7 @@ const ROWS = {
 // ab 0.64.0: Bildschirm und Schoner in einem Reiter (Schoner-Karten rechts)
 // ab 3.1.0: Liste + Detail statt Reiterzeile; 12 Bereiche in Gruppen (AREA_GROUPS), Symbol je Bereich (AREA_ICON)
 const AREAS = [["overview", "Übersicht"], ["dash", "Dashboard und Aussehen"], ["screen", "Bildschirm"], ["saver", "Bildschirmschoner"], ["modes", "Modi"],
-  ["badges", "Live-Badges"], ["voice", "Sprachassistent"], ["gestures", "Gesten und Tasten"], ["thermostat", "Thermostat"],
+  ["badges", "Timer & Live-Aktivitäten"], ["voice", "Sprachassistent"], ["gestures", "Gesten und Tasten"], ["thermostat", "Thermostat"],
   ["hardware", "Hardware"], ["presence", "Anwesenheit"], ["battery", "Akkuautomatik"], ["system", "System"]];
 const AREA_GROUPS = [["", ["overview"]], ["Anzeige", ["dash", "screen", "saver", "modes"]], ["Funktionen", ["badges", "voice", "gestures", "thermostat"]],
   ["Gerät", ["hardware", "presence", "battery", "system"]]];
@@ -106,7 +106,7 @@ const AREA_ICON = { overview: ["mdi:home-variant-outline", "var(--blue-grey-colo
 // ab 3.1.5b1: Fotos, Infos und Anordnung sind seit 3.1.0 Unterseiten ohne eigenes Menü → das Schoner-Menü übernimmt sie mit
 const CARD_MENU = { "Bildschirm": ["timing", "wake", "light"], "Zeitablauf": "timing", "Aufwecken": "wake", "Helligkeit": "light",
   "Bildschirmschoner": ["saver", "photos", "infos", "layout"], "Fotos": "photos", "Dashboard": ["dash", "look"],
-  "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Sprachassistent": "voice", "Anordnung": "layout", "Gesten": "gestures", "Gesten und Tasten": "gestures" };
+  "Infos und Wiedergabe": "infos", "Live-Badges": "badges", "Timer": "timer", "Sprachassistent": "voice", "Anordnung": "layout", "Gesten": "gestures", "Gesten und Tasten": "gestures" };
 const HELP_CARDS = new Set(Object.keys(WIKI_PAGES));
 const AREA_HELP = {
   overview: "Update, Display jetzt ein/aus, Neustarts, Dashboard und Theme, Kurzfassung aller Bereiche",
@@ -120,7 +120,7 @@ const G_BASE = [["tap", "Tippen"], ["long", "Lang drücken"], ["left", "Wischen 
   ["fromleft", "Vom linken Rand"], ["fromright", "Vom rechten Rand"], ["fromtop", "Vom oberen Rand"], ["frombottom", "Vom unteren Rand"]];
 const G_ACTIONS = [["ha", "Nur Ereignis an HA (Automation)"], ["entity", "Entität öffnen"], ["toggle", "Entität umschalten"], ["script", "Skript ausführen"],
   ["view", "Ansicht öffnen"], ["dashboard", "Dashboard öffnen"],
-  ["saver", "App: Bildschirmschoner"], ["screen", "App: Bildschirm an/aus"], ["screen_off", "App: Bildschirm aus"], ["mode", "App: Modus wählen"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"],
+  ["saver", "App: Bildschirmschoner"], ["screen", "App: Bildschirm an/aus"], ["screen_off", "App: Bildschirm aus"], ["mode", "App: Modus wählen"], ["timer", "App: Timer starten"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"],
   ["reconnect", "App: Neu verbinden"], ["restart", "App: Neu starten"], ["reboot", "Display: Neu starten"]];
 // ab 1.3.0: Hardware-Tasten (Druckarten wie Ereignis „Taste“) und umschaltbare Bereiche für „Entität umschalten“
 const K_PRESS = [["short", "Kurz"], ["double", "Doppelt"], ["triple", "Dreifach"], ["long", "Lang"]];
@@ -1566,7 +1566,7 @@ class HaPanelPanel extends HTMLElement {
   _areaBuild(d, area) {
     return {
       overview: () => this._areaOverview(d), dash: () => [[this._lookCard(d)], []], screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
-      badges: () => [[this._liveBadges(d)], []], voice: () => [[this._voice(d)], []], gestures: () => [[this._gestures(d)], []],
+      badges: () => [[this._timer(d), this._liveBadges(d)], []], voice: () => [[this._voice(d)], []], gestures: () => [[this._gestures(d)], []],
       thermostat: () => this._thermostat(d), hardware: () => [[this._features(d)], []], presence: () => [[this._presence(d)], []],
       battery: () => [[this._battery(d)], []], system: () => this._areaSystem(d), modes: () => this._areaModes(d),
     }[area];
@@ -2482,7 +2482,7 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // ab 0.61.0b10: Live-Badges unter Funktionen; ab 2.4.0 Akkuautomatik (nur Displays mit Akku)
-  _areaFeatures(d) { return [[this._liveBadges(d), this._voice(d)], [this._battery(d), this._gestures(d), this._features(d)]]; }
+  _areaFeatures(d) { return [[this._timer(d), this._liveBadges(d), this._voice(d)], [this._battery(d), this._gestures(d), this._features(d)]]; }
 
   // --- Anwesenheit (ab 2.4.0, HP-118) ---
   _presence(d) {
@@ -3678,7 +3678,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.change_weather": t("Bei Wetterwechsel"), "saver.photo_transition": t("Übergang"), "saver.transition_ms": t("Übergangsdauer"), "saver.backdrop": t("Hinterlegung"),
       "saver.backdrop_opacity": t("Deckkraft der Hinterlegung"), "saver.weather_fx": t("Bewegtes Wetter"), "saver.*": t("Bildschirmschoner"),
       "voice.enabled": t("Sprachassistent"), "voice.wake_word": t("Aktivwort"), "voice.wake_word_2": t("Zweites Aktivwort"), "voice.sensitivity": t("Empfindlichkeit"),
-      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.timer_end": t("Mitteilung bei Timer-Ende"),"voice.timer_sound": t("Ton bei Timer-Ende"), "voice.timer_ring": t("Klingeln bei Timer-Ende"), "voice.timer_edge": t("Leuchtrand am Timer-Ende"), "voice.color": t("Farbe"),
+      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.timer_mirror": t("Timer anderer Displays zeigen"), "voice.timer_end": t("Mitteilung bei Timer-Ende"),"voice.timer_sound": t("Ton bei Timer-Ende"), "voice.timer_ring": t("Klingeln bei Timer-Ende"), "voice.timer_edge": t("Leuchtrand am Timer-Ende"), "voice.color": t("Farbe"),
       "voice.sensitivity_2": c("Zweites Aktivwort", "Empfindlichkeit"), "voice.tone_2": c("Zweites Aktivwort", "Ton"), "voice.tone_volume_2": c("Zweites Aktivwort", "Lautstärke"),
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
@@ -4697,6 +4697,35 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // --- Dynamic Badges (ab 0.59.0, App ab 2.28) ---
+  // ab 3.2.7b3 (App ab 3.4.6rc4): eigene Karte „Timer“ – Sprach-Timer, lokale Timer (Geste, Taste, Einstellungsseite,
+  // Aktion hapanel.start_timer) und gespiegelte Timer anderer Displays; Schlüssel bleiben in voice (timer_*)
+  _timer(d) {
+    const v = d.voice || {};
+    const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
+    const tones = { blip: this._t("Blip"), chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick") };
+    const preview = (tone) => this._hass.callWS({ type: "hapanel/config/voice_preview", device_id: d.id, tone: tone || "default", volume: 100 })
+      .catch((e) => { this._msg = this._t("Fehler: {0}", e.message || e); this._render(); });
+    const wiki = (a) => this._el("a", { class: "wl", href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(a); } }, this._t("Wiki"));
+    const card = this._card(this._t("Timer"), { help: this._t("Timer laufen als Live-Aktivität auf dem Display. Starten: per Sprache, Geste oder Taste, auf der Einstellungsseite des Displays oder per Aktion „Timer starten“ aus Automationen. Lokale Timer laufen auch ohne Verbindung zu Home Assistant.") });
+    const c = card.content;
+    const on = v.timer_end !== false;
+    c.append(
+      this._row(this._t("Timer anderer Displays zeigen"), { help: this._t("Läuft auf einem anderen Display ein Timer, erscheint er hier mit derselben Live-Aktivität und denselben Tasten. Die Tasten ändern den Timer dort, wo er läuft.") },
+        this._toggle(!!v.timer_mirror, (x) => save({ timer_mirror: x }))),
+      this._row(this._t("Mitteilung bei Timer-Ende"), { help: this._t("Läuft ein Timer ab, zeigt dieses Display eine Meldung ohne Tasten. Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängern geht am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.") },
+        this._toggle(on, (x) => save({ timer_end: x }))),
+      on ? this._eyed(this._row(this._t("Ton bei Timer-Ende"), { help: this._t("Ton dieses Displays, wenn ein Timer abläuft. Aus: eine Automation übernimmt den Ton, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.") },
+        this._pick(v.timer_sound || "default", [["off", this._t("Aus")], ["default", this._t("Systemton")], ["alarm", this._t("Wecker")], ...Object.keys(tones).map((x) => [x, tones[x]])], (x) => save({ timer_sound: x })),
+        (v.timer_sound || "default") === "off" ? null : this._el("button", { class: "t", title: this._t("Auf dem Display abspielen"), onclick: () => preview(v.timer_sound || "default") }, this._t("Anhören"))), d, "voice_timer_sound") : null,
+      on && (v.timer_sound || "default") !== "off" ? this._eyed(this._row(this._t("Klingeln bei Timer-Ende"), { help: this._t("Kurz: dreimal im Abstand von 3 Sekunden. Bis zur Bestätigung: alle 3 Sekunden, bis die Meldung an einem Display angetippt oder weggewischt wird (höchstens 10 Minuten).") },
+        this._pick(v.timer_ring || "short", [["short", this._t("Kurz (3×)")], ["until_confirmed", this._t("Bis zur Bestätigung")]], (x) => save({ timer_ring: x }))), d, "voice_timer_ring") : null,
+      on ? this._row(this._t("Leuchtrand am Timer-Ende"), { help: this._t("Läuft ein Timer ab, pulsiert der Bildschirmrand orange, bis die Meldung angetippt oder weggewischt wird.") },
+        this._toggle(!!v.timer_edge, (x) => save({ timer_edge: x })), wiki("Notifications#timers")) : null,
+      this._row(this._t("Starten ohne Sprache"), { help: this._t("Geste oder Taste: Funktion „Timer starten“ unter Gesten und Tasten. Einstellungsseite des Displays: Timer starten. Automation oder Skript: Aktion „Timer starten“ von HA Panel. Am Ende kommt das Ereignis hapanel_timer_finished.") },
+        wiki("Notifications#timers")));
+    return this._sec(card, ["voice.timer_mirror", "voice.timer_end", "voice.timer_sound", "voice.timer_ring", "voice.timer_edge"], this._t("Timer"));
+  }
+
   _liveBadges(d) {
     const b = d.badges || {};
     const save = (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes });
@@ -5100,24 +5129,12 @@ class HaPanelPanel extends HTMLElement {
           this._eyed(this._row(this._t("Mikrofonlautstärke"), { help: this._t("Verstärkt das Mikrofon um einen festen Faktor (Standard = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.") },
             this._select(String(micCur), micOpts, (x) => save({ mic_volume: Number(x) }))), d, "voice_mic_volume")] },
       // ab 3.0.2b2 (HA-Panel#48): optischer Hinweis – Leuchtrand am Bildschirmrand und/oder Blase unten mit Text (App ab 3.2b3)
-      { id: "visual", icon: "mdi:television-ambient-light", color: colors[v.color] || "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["voice.visual", "voice.color", "voice.timer_end", "voice.timer_sound", "voice.timer_ring", "voice.timer_edge"],
+      { id: "visual", icon: "mdi:television-ambient-light", color: colors[v.color] || "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["voice.visual", "voice.color"],
         sum: visuals[v.visual || "off"], rows: [
           this._eyed(this._row(this._t("Optischer Hinweis"), { help: this._t("Leuchtrand: Bildschirmrand leuchtet beim Zuhören, Lichtbogen beim Verarbeiten, kurz grün bei der Antwort. Blase: Symbol unten mit erkanntem Satz und Antwort.") },
             this._pick(v.visual || "off", Object.entries(visuals), (x) => save({ visual: x }))), d, "voice_visual"),
           (v.visual || "off") !== "off" ? this._eyed(this._row(this._t("Farbe"), { help: this._t("Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde") },
-            this._pick(v.color || "blue", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color: x }))), d, "voice_color") : null,
-          // ab 3.2.6b9: Ende eines Sprach-Timers als Mitteilung mit Tasten (+5 min, Laufzeit wählen, OK) und Leuchtrand
-          this._row(this._t("Mitteilung bei Timer-Ende"), { help: this._t("Läuft ein Sprach-Timer ab, zeigt dieses Display eine Meldung ohne Tasten; Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängert wird am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.") },
-            this._toggle(v.timer_end !== false, (x) => save({ timer_end: x }))),
-          // ab 3.2.7b1: Ton am Display beim Timer-Ende (aus z. B. per Automation je nach Anwesenheit; App ab 3.4.6rc3)
-          v.timer_end === false ? null : this._eyed(this._row(this._t("Ton bei Timer-Ende"), { help: this._t("Ton dieses Displays, wenn ein Sprach-Timer abläuft (dreimal im Abstand von 3 Sekunden). „Aus“, wenn eine Automation den Ton übernimmt, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.") },
-            this._pick(v.timer_sound || "default", [["off", this._t("Aus")], ["default", this._t("Systemton")], ["alarm", this._t("Wecker")], ...Object.keys(tones).map((x) => [x, toneName(x)])], (x) => save({ timer_sound: x })),
-            (v.timer_sound || "default") === "off" ? null : this._el("button", { class: "t", title: this._t("Auf dem Display abspielen"), onclick: () => preview(v.timer_sound || "default", 100) }, this._t("Anhören"))), d, "voice_timer_sound"),
-          v.timer_end === false || (v.timer_sound || "default") === "off" ? null : this._eyed(this._row(this._t("Klingeln bei Timer-Ende"), { help: this._t("Kurz: dreimal im Abstand von 3 Sekunden. Bis zur Bestätigung: alle 3 Sekunden, bis die Meldung an einem Display angetippt oder weggewischt wird (höchstens 10 Minuten).") },
-            this._pick(v.timer_ring || "short", [["short", this._t("Kurz (3×)")], ["until_confirmed", this._t("Bis zur Bestätigung")]], (x) => save({ timer_ring: x }))), d, "voice_timer_ring"),
-          v.timer_end === false ? null : this._row(this._t("Leuchtrand am Timer-Ende"), { help: this._t("Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.") },
-            this._toggle(!!v.timer_edge, (x) => save({ timer_edge: x })),
-            this._el("a", { class: "wl", href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki("Notifications#voice-timers"); } }, this._t("Wiki")))] },
+            this._pick(v.color || "blue", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color: x }))), d, "voice_color") : null] },
       ww2 !== "off" ? { id: "ww2", icon: "mdi:account-voice", color: colors[v.color_2] || "var(--purple-color, #926bc7)", title: (d.wake_words || {})[ww2] || this._t("Zweites Aktivwort"),
         ids: ["voice.sensitivity_2", "voice.tone_2", "voice.tone_volume_2", "voice.color_2"],
         sum: [this._t("Empfindlichkeit {0} %", v.sensitivity_2 ?? "–"), v.sound ? toneName(v.tone_2) : this._t("Ton {0}", this._t("aus"))].join(" · "), rows: [
