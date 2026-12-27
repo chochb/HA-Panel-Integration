@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.6b3
+
+Beta. Works with app 3.3.4 and later; *Ambient* needs app 3.4.6b4. Contains 3.2.6b2.
+
+### Bugfixes
+
+- **Dashboard check with stack-in-card** (#86 in the app repo): a `custom:stack-in-card` that sets `mode` no longer makes the whole dashboard check fail with `'list' object has no attribute 'get'` (and its Repairs entry no longer disappears). A value rule given as a plain list is read as the list of allowed values; app 3.4.6b5 also sends the usual format.
+
 ## 3.2.6b2
 
 Beta. Works with app 3.3.4 and later; *Ambient* needs app 3.4.6b4.

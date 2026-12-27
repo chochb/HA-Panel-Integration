@@ -238,7 +238,13 @@ class Analyzer:
                 )
         return good
 
-    def _value(self, node: _Node, key: str, value: Any, rule: dict[str, Any], path: PathT) -> None:
+    def _value(self, node: _Node, key: str, value: Any, rule: Any, path: PathT) -> None:
+        # ab 3.2.6b3 (HA-Panel#86): eine Wertregel als bloße Liste (App 3.4.5 stack-in-card „mode“) gilt als „allowed“,
+        # statt die ganze Dashboard-Prüfung abzubrechen ('list' object has no attribute 'get'); Unbekanntes wird übergangen
+        if isinstance(rule, list):
+            rule = {"allowed": rule}
+        if not isinstance(rule, dict):
+            return
         if "items" in rule:
             if isinstance(value, list):
                 for i, item in enumerate(value):

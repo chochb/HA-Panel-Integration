@@ -655,6 +655,21 @@ def test_nested_value_rules():
     assert [lv for lv, _ in levels({"points": "x"})] == ["unsupported"]
 
 
+def test_value_rule_as_plain_list():
+    """ab 3.2.6b3 (HA-Panel#86): App 3.4.5 meldet stack-in-card „mode“ als bloße Liste – kein Abbruch, Liste gilt als erlaubt."""
+    caps = copy.deepcopy(CAPS)
+    caps["cards"]["custom:stack-in-card"] = {"keys": ["cards", "mode", "title"], "values": {"mode": ["vertical", "horizontal"], "odd": 5}}
+
+    def levels(mode):
+        card = {"type": "custom:stack-in-card", "mode": mode, "odd": 1, "cards": [{"type": "markdown", "content": "x"}]}
+        res = analyzer.analyze({"views": [{"cards": [card]}]}, "x", caps, None, "de")
+        return [f["level"] for f in analyzer._flatten(res["tree"])
+                if f["level"] in ("partial", "unsupported") and "masonry" not in f["message"] and "odd" not in f["message"]]
+
+    assert levels("horizontal") == []
+    assert levels("diagonal") == ["unsupported"]
+
+
 def test_foreign_and_root_keys_without_findings():
     """ab 3.1.3b3: kiosk_mode (Dashboard + Ansicht) und unbekannte Dashboard-Schlüssel erzeugen keinen Befund."""
     cfg = {"kiosk_mode": {"hide_header": True}, "backup_2026_12_15_views": [{"title": "alt"}],
