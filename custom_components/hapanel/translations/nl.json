@@ -550,6 +550,11 @@
       "voice": {
         "name": "Spraakassistent"
       }
+    },
+    "timer_list": {
+      "timers": {
+        "name": "Timers"
+      }
     }
   },
   "issues": {
@@ -930,7 +935,7 @@
     },
     "start_timer": {
       "name": "Timer starten",
-      "description": "Start een lokale timer op een of meer displays – dezelfde timer als via gebaar of de instellingenpagina: live-activiteit met knoppen, eindmelding volgens de timerinstellingen van het display, gebeurtenis hapanel_timer_finished.",
+      "description": "Start een timer op een of meer displays. Hij komt in de timerlijst van het display (zoals de actie timer_list.create_timer), dus spraak, automatiseringen en display delen één timer: live-activiteit met knoppen, eindmelding volgens de timerinstellingen van het display, gebeurtenis hapanel_timer_finished. Zonder timerlijst (Home Assistant vóór 2026.12) loopt hij lokaal in de app.",
       "fields": {
         "device_id": {
           "name": "Displays",

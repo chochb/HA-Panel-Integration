@@ -635,6 +635,11 @@
       "voice": {
         "name": "Hlasový asistent"
       }
+    },
+    "timer_list": {
+      "timers": {
+        "name": "Časovače"
+      }
     }
   },
   "issues": {
@@ -1015,7 +1020,7 @@
     },
     "start_timer": {
       "name": "Spustiť časovač",
-      "description": "Spustí lokálny časovač na jednom alebo viacerých displejoch – rovnaký ako gestom alebo na stránke nastavení: živá aktivita s tlačidlami, upozornenie na koniec podľa nastavení časovača displeja, udalosť hapanel_timer_finished.",
+      "description": "Spustí časovač na jednom alebo viacerých displejoch. Pridá sa do zoznamu časovačov displeja (ako akcia timer_list.create_timer), takže hlas, automatizácie a displej zdieľajú jeden časovač: živá aktivita s tlačidlami, upozornenie na koniec podľa nastavení displeja, udalosť hapanel_timer_finished. Bez zoznamu časovačov (Home Assistant pred 2026.12) beží lokálne v aplikácii.",
       "fields": {
         "device_id": {
           "name": "Displeje",

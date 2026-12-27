@@ -154,7 +154,8 @@ def build(message: str, title: str | None, data: dict[str, Any] | None, now: flo
 BADGE_DEFAULTS: dict[str, Any] = {"enabled": True, "row": True, "views": [], "pos": "center", "mode": "bar", "saver": True,
                                   "saver_tap": "keep", "badge_tap": "live", "saver_mode": False, "saver_line": "wrap",
                                   "music_tap": "homeii", "music_path": "", "music_card": "",
-                                  "weather_tap": "more_info", "weather_path": "", "weather_card": ""}
+                                  "weather_tap": "more_info", "weather_path": "", "weather_card": "",
+                                  "timer_tap": "live", "timer_path": "", "timer_card": ""}
 BADGE_POS = ("center", "start", "end")
 BADGE_MODES = ("bar", "badge")
 SAVER_TAPS = ("keep", "close")
@@ -169,7 +170,10 @@ MUSIC_TAPS = ("homeii", "card", "page", "more_info")
 # ab 3.1.5b1 (App ab 3.3.6b1): card = beliebige Karte als Pop-up (<art>_card = Kartentyp, erste Karte dieses Typs im
 # Dashboard, sonst nur der Typ), auch für Wetter (Live-Badge/-Aktivität mit weather, Wetter im Schoner)
 WEATHER_TAPS = ("card", "page", "more_info")
-TAP_KINDS = {"music": MUSIC_TAPS, "weather": WEATHER_TAPS}
+# ab 3.2.8b3 (App ab 3.4.7b5): Tippen auf einen Timer (Live-Aktivität/-Badge) – live = Tasten +5 Min/Restzeit/Stopp,
+# card = Timer-Karte (timer-list, custom:m3-timer-card, …) mit der Timer-Liste des Displays, page, more_info = Timer-Liste
+TIMER_TAPS = ("live", "card", "page", "more_info")
+TAP_KINDS = {"music": MUSIC_TAPS, "weather": WEATHER_TAPS, "timer": TIMER_TAPS}
 
 
 def badge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
@@ -210,6 +214,8 @@ def badge_config(raw: dict[str, Any] | None) -> dict[str, Any]:
         out["music_card"] = ""
     if out["weather_tap"] == "card" and not out["weather_card"]:
         out["weather_tap"] = "more_info"
+    if out["timer_tap"] == "card" and not out["timer_card"]:
+        out["timer_card"] = "timer-list"
     return out
 
 

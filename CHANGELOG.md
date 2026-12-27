@@ -3,6 +3,21 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.8b3
+
+Beta. Contains 3.2.8b2. Works with app 3.3.4 and later; starting timers through the timer list and *Tap on the timer* need app 3.4.7b5. The timer list per display needs Home Assistant 2026.12 or later.
+
+### New features
+
+- **One timer list per display – the central place for all timers:** every display now has a timer list entity (`timer_list.<display>_timers`) in Home Assistant 2026.12 and later; in ESPHome mode the ESPHome device's timer list is used as before. Voice timers, automations and scripts (`timer_list.create_timer`, also `hapanel.start_timer`), and – with app 3.4.7b5 – gesture, key and the display's settings page all put their timers there. HA Panel then shows them according to the display's timer settings (live activity, end notification, sound, ringing, edge glow, other displays). Timers set on the display are now visible everywhere a timer list is shown, e.g. in timer cards and on phones. Like ESPHome timers they are kept in Home Assistant's memory and are gone after a restart. Without a timer list (Home Assistant before 2026.12) or without a connection, the app starts a local timer as before.
+- **Tap on the timer (per display):** new option in *Timers & live activities › Timer*, like *Tap on playback*: *Show buttons* (default, +5 min, time left, stop), *Card as pop-up* (`timer-list`, `custom:m3-timer-card` or another card of the dashboard with a timer list, settings taken from the first card of this type), *Open page* or *More info* (the timer list).
+
+### Changes
+
+- **Action `hapanel.start_timer`** now creates the timer in the display's timer list (same as `timer_list.create_timer`); only without a timer list it sends a local timer to the app.
+- **Reconnect:** a display that reconnects gets the current timers of its timer list (event `sync`), so timers that ended while it was offline disappear there (app 3.4.7b5).
+- **Websocket `hapanel/device/timer`:** new op `create` (`duration`, `name`); answers `no_timer_list` when the display has no reachable timer list.
+- Wiki *Notifications* (timers) in all languages.
 ## 3.2.8b2
 
 Beta. Works with app 3.3.4 and later; *Occasion animations* need app 3.4.7b4. Contains 3.2.8b1.

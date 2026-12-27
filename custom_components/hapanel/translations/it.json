@@ -550,6 +550,11 @@
       "voice": {
         "name": "Assistente vocale"
       }
+    },
+    "timer_list": {
+      "timers": {
+        "name": "Timer"
+      }
     }
   },
   "issues": {
@@ -930,7 +935,7 @@
     },
     "start_timer": {
       "name": "Avvia timer",
-      "description": "Avvia un timer locale su uno o più display: lo stesso timer del gesto o della pagina impostazioni, con attività live e pulsanti, avviso di fine secondo le impostazioni timer del display ed evento hapanel_timer_finished.",
+      "description": "Avvia un timer su uno o più display. Finisce nella lista timer del display (come l'azione timer_list.create_timer), quindi voce, automazioni e display condividono lo stesso timer: attività live con pulsanti, avviso di fine secondo le impostazioni del display, evento hapanel_timer_finished. Senza lista timer (Home Assistant prima del 2026.12) gira in locale nell'app.",
       "fields": {
         "device_id": {
           "name": "Displays",

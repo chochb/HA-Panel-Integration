@@ -33,7 +33,8 @@ SETTING_DEFAULTS: dict[str, Any] = {
 }
 
 BADGE_KEYS = ("enabled", "row", "views", "pos", "mode", "saver", "saver_tap", "badge_tap", "saver_mode", "saver_line",
-              "music_tap", "music_path", "music_card", "weather_tap", "weather_path", "weather_card")
+              "music_tap", "music_path", "music_card", "weather_tap", "weather_path", "weather_card",
+              "timer_tap", "timer_path", "timer_card")  # ab 3.2.8b3
 
 CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "timing": {"settings": ("auto_off", "screen_saver_delay")},

@@ -55,7 +55,8 @@ class TimerMirror:
         return {"id": timer_id, "name": t["name"], "total": t["total"], "left": max(0, left), "active": t["active"]}
 
     @callback
-    def update(self, origin: str, event: str, timer_id: str, name: str, total: int, left: int, active: bool) -> None:
+    def update(self, origin: str, event: str, timer_id: str, name: str, total: int, left: int, active: bool,
+               entity: str = "") -> None:
         """Stand eines Timers vom Ursprung (event started|updated|cancelled|finished) an die Spiegel weitergeben."""
         from .devices import display_name
 
@@ -65,12 +66,14 @@ class TimerMirror:
         else:
             t = self.timers.setdefault(timer_id, {"origin": origin})
             t.update({"origin": origin, "name": name, "total": max(0, int(total)), "left": max(0, int(left)),
-                      "active": bool(active), "at": monotonic()})
+                      "active": bool(active), "at": monotonic(), "entity": entity})
         targets = self.targets(origin)
         if not targets:
             return
         msg = {"type": "voice_timer", "event": event, "timer": self._json(timer_id, t),
                "origin": display_name(self.hass, origin)}
+        if t.get("entity"):
+            msg["entity"] = t["entity"]  # ab 3.2.8b3: Timer-Liste des Ursprungs (Tippen auf den Timer, App 3.4.7b5)
         for d in targets:
             if send := self.hub.online.get(d):
                 send(msg)
@@ -140,8 +143,11 @@ class TimerMirror:
             return
         for timer_id, t in self.timers.items():
             if t["origin"] != dev_id:
-                send({"type": "voice_timer", "event": "updated", "timer": self._json(timer_id, t),
-                      "origin": display_name(self.hass, t["origin"])})
+                msg = {"type": "voice_timer", "event": "updated", "timer": self._json(timer_id, t),
+                       "origin": display_name(self.hass, t["origin"])}
+                if t.get("entity"):
+                    msg["entity"] = t["entity"]
+                send(msg)
 
 
 def get_mirror(hass: HomeAssistant) -> TimerMirror:

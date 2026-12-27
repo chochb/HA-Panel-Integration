@@ -550,6 +550,11 @@
       "voice": {
         "name": "Assistant vocal"
       }
+    },
+    "timer_list": {
+      "timers": {
+        "name": "Minuteurs"
+      }
     }
   },
   "issues": {
@@ -930,7 +935,7 @@
     },
     "start_timer": {
       "name": "Démarrer un minuteur",
-      "description": "Démarre un minuteur local sur un ou plusieurs écrans – le même que par geste ou sur la page des réglages : activité en direct avec boutons, notification de fin selon les réglages de minuteur de l'écran, événement hapanel_timer_finished.",
+      "description": "Démarre un minuteur sur un ou plusieurs écrans. Il est ajouté à la liste de minuteurs de l'écran (comme l'action timer_list.create_timer) : voix, automatisations et écran partagent le même minuteur. Activité en direct avec boutons, notification de fin selon les réglages de l'écran, événement hapanel_timer_finished. Sans liste de minuteurs (Home Assistant avant 2026.12), il tourne en local dans l'app.",
       "fields": {
         "device_id": {
           "name": "Displays",

@@ -72,6 +72,21 @@ def timer_entities(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None)
                   if e.domain == DOMAIN_TL and e.device_id in ids and e.disabled_by is None)
 
 
+async def async_create_timer(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None, seconds: int,
+                             name: str = "") -> str | None:
+    """Timer in der Timer-Liste des Displays anlegen (ab 3.2.8b3, die zentrale Stelle). None = Display ohne Timer-Liste."""
+    # nicht erreichbare Liste (z. B. ESPHome-Gerät getrennt): das Display bekäme den Timer nicht → None (lokaler Timer)
+    ents = [e for e in timer_entities(hass, dev_id, dev)
+            if (st := hass.states.get(e)) is not None and st.state != "unavailable"]
+    if not ents or not hass.services.has_service(DOMAIN_TL, "create_timer"):
+        return None
+    payload: dict[str, Any] = {"entity_id": ents[0], "duration": {"seconds": int(seconds)}}
+    if name:
+        payload["name"] = name
+    await hass.services.async_call(DOMAIN_TL, "create_timer", payload, blocking=True)
+    return ents[0]
+
+
 def _fmt(seconds: int) -> str:
     h, rest = divmod(max(0, int(seconds)), 3600)
     m, s = divmod(rest, 60)
@@ -190,7 +205,7 @@ class VoiceTimerEnd:
             left = 0
         get_mirror(self.hass).update(dev_id, mirror_ev, str(item.timer_id), item.name or "",
                                      int(item.total_duration.total_seconds()) if item.total_duration else 0, left,
-                                     str(getattr(item, "status", "active")) == "active")
+                                     str(getattr(item, "status", "active")) == "active", entity_id)
         notifier = get_notifier(self.hass)
         tag = end_tag(str(item.timer_id))
         if kind in ("cancelled", "removed", "created"):

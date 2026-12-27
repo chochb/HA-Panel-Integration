@@ -886,7 +886,13 @@ class DeviceHub:
         if send is not None and dev is not None:
             from .esphome_voice import esp_mode
 
-            send(assist_satellite.payload(dev, esp_mode(self.hass, dev)))
+            from .voice_timer_end import timer_entities
+
+            msg = assist_satellite.payload(dev, esp_mode(self.hass, dev))
+            # ab 3.2.8b3: Timer-Liste des Displays (App 3.4.7b5: Tippen auf den Timer bei ESPHome-Timern)
+            ents = timer_entities(self.hass, dev_id, dev)
+            msg["config"]["timer_entity"] = ents[0] if ents else ""
+            send(msg)
 
     async def async_set_voice_config(self, dev_id: str, changes: dict[str, Any]) -> dict[str, Any]:
         """Sprachassistent ändern: enabled, wake_word, sensitivity (0–100), sound, tone, tone_volume, custom_url, … Liefert den neuen Stand."""

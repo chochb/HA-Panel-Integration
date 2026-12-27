@@ -456,16 +456,20 @@ def ws_device_notification(hass: HomeAssistant, connection: websocket_api.Active
     {
         vol.Required("type"): "hapanel/device/timer",
         vol.Required("device_id"): str,
-        vol.Required("op"): vol.In(["started", "updated", "cancelled", "finished"]),
+        vol.Required("op"): vol.In(["started", "updated", "cancelled", "finished", "create"]),
         vol.Optional("name", default=""): vol.All(str, vol.Length(max=100)),
         vol.Optional("duration", default=0): vol.All(vol.Coerce(int), vol.Range(min=0, max=24 * 3600)),
         vol.Optional("left", default=0): vol.All(vol.Coerce(int), vol.Range(min=0, max=24 * 3600)),
         vol.Optional("timer_id", default=""): vol.All(str, vol.Length(max=64)),
     }
 )
-@callback
-def ws_device_timer(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """Lokaler Timer der App (ab 3.2.7b3, App ab 3.4.6rc4): Stand an Spiegel-Displays, Ablauf → hapanel_timer_finished."""
+@websocket_api.async_response
+async def ws_device_timer(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Lokaler Timer der App (ab 3.2.7b3, App ab 3.4.6rc4): Stand an Spiegel-Displays, Ablauf → hapanel_timer_finished.
+
+    Ab 3.2.8b3 (App ab 3.4.7b5) op ``create``: Timer in der Timer-Liste des Displays anlegen (zentrale Stelle). Ohne
+    Timer-Liste Fehler ``no_timer_list`` – die App startet dann einen lokalen Timer wie bisher.
+    """
     from . import voice_timer_end
     from .timer_mirror import get_mirror
 
@@ -474,6 +478,22 @@ def ws_device_timer(hass: HomeAssistant, connection: websocket_api.ActiveConnect
     user_id = connection.user.id if connection.user else None
     if dev is None or msg["device_id"] not in hub.online or (dev.get("user_id") and user_id != dev.get("user_id")):
         _device_error(connection, msg["id"], LookupError())
+        return
+    if msg["op"] == "create":
+        from homeassistant.exceptions import HomeAssistantError  # noqa: PLC0415
+
+        if not 1 <= msg["duration"] <= 24 * 3600:
+            connection.send_error(msg["id"], "invalid_duration", "Duration must be 1 s to 24 h")
+            return
+        try:
+            entity_id = await voice_timer_end.async_create_timer(hass, msg["device_id"], dev, msg["duration"], msg["name"])
+        except (HomeAssistantError, vol.Invalid) as err:
+            connection.send_error(msg["id"], "create_failed", str(err))
+            return
+        if entity_id is None:
+            connection.send_error(msg["id"], "no_timer_list", "Display has no timer list")
+            return
+        connection.send_result(msg["id"], {"entity_id": entity_id})
         return
     if msg["timer_id"]:
         get_mirror(hass).update(msg["device_id"], msg["op"], msg["timer_id"], msg["name"], msg["duration"], msg["left"],

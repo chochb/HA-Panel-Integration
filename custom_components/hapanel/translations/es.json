@@ -550,6 +550,11 @@
       "voice": {
         "name": "Asistente de voz"
       }
+    },
+    "timer_list": {
+      "timers": {
+        "name": "Temporizadores"
+      }
     }
   },
   "issues": {
@@ -930,7 +935,7 @@
     },
     "start_timer": {
       "name": "Iniciar temporizador",
-      "description": "Inicia un temporizador local en una o varias pantallas: el mismo que por gesto o en la página de ajustes, con actividad en vivo y botones, aviso de fin según los ajustes de temporizador de la pantalla y evento hapanel_timer_finished.",
+      "description": "Inicia un temporizador en una o varias pantallas. Se añade a la lista de temporizadores de la pantalla (como la acción timer_list.create_timer), así voz, automatizaciones y pantalla comparten el mismo temporizador: actividad en vivo con botones, aviso de fin según los ajustes de la pantalla, evento hapanel_timer_finished. Sin lista de temporizadores (Home Assistant anterior a 2026.12) funciona en local en la app.",
       "fields": {
         "device_id": {
           "name": "Displays",

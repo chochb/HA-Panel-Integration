@@ -632,6 +632,11 @@
       "voice": {
         "name": "Voice assistant"
       }
+    },
+    "timer_list": {
+      "timers": {
+        "name": "Timers"
+      }
     }
   },
   "issues": {
@@ -1012,7 +1017,7 @@
     },
     "start_timer": {
       "name": "Start timer",
-      "description": "Starts a local timer on one or more displays – the same timer as by gesture or on the settings page: live activity with buttons, end notification with the display's timer settings, event hapanel_timer_finished.",
+      "description": "Starts a timer on one or more displays. It goes into the display's timer list (like the timer_list.create_timer action), so voice, automations and the display share one timer: live activity with buttons, end notification with the display's timer settings, event hapanel_timer_finished. Without a timer list (Home Assistant before 2026.12) it runs as a local timer in the app.",
       "fields": {
         "device_id": {
           "name": "Displays",

@@ -635,6 +635,11 @@
       "voice": {
         "name": "Sprachassistent"
       }
+    },
+    "timer_list": {
+      "timers": {
+        "name": "Timer"
+      }
     }
   },
   "issues": {
@@ -1015,7 +1020,7 @@
     },
     "start_timer": {
       "name": "Timer starten",
-      "description": "Startet einen lokalen Timer an einem oder mehreren Displays – derselbe Timer wie per Geste oder auf der Einstellungsseite: Live-Aktivität mit Tasten, Ablaufmeldung nach den Timer-Einstellungen des Displays, Ereignis hapanel_timer_finished.",
+      "description": "Startet einen Timer an einem oder mehreren Displays. Er kommt in die Timer-Liste des Displays (wie die Aktion timer_list.create_timer), Sprache, Automationen und Display nutzen also denselben Timer: Live-Aktivität mit Tasten, Ablaufmeldung nach den Timer-Einstellungen des Displays, Ereignis hapanel_timer_finished. Ohne Timer-Liste (Home Assistant vor 2026.12) läuft er als lokaler Timer in der App.",
       "fields": {
         "device_id": {
           "name": "Displays",

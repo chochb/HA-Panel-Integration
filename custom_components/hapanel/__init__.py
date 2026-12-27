@@ -149,7 +149,13 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     )
 
     async def _start_timer(call: ServiceCall) -> None:
-        """Lokalen Timer am Display starten (ab 3.2.7b3, App ab 3.4.6rc4) – derselbe Timer wie per Geste/Einstellungen."""
+        """Timer am Display starten (ab 3.2.7b3, App ab 3.4.6rc4) – derselbe Timer wie per Geste/Einstellungen.
+
+        Ab 3.2.8b3: in der Timer-Liste des Displays (zentrale Stelle, wie timer_list.create_timer); nur ohne Timer-Liste
+        (HA vor 2026.12) als lokaler Timer der App.
+        """
+        from .voice_timer_end import async_create_timer
+
         from homeassistant.helpers import device_registry as dr
 
         reg = dr.async_get(hass)
@@ -165,7 +171,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="timer_duration")
         sent = 0
         for dev_id in sorted(ids):
-            if send := hub.online.get(dev_id):
+            if await async_create_timer(hass, dev_id, hub.devices.get(dev_id), seconds, call.data.get("name", "")):
+                sent += 1
+            elif send := hub.online.get(dev_id):
                 send({"type": "timer_start", "duration": seconds, "name": call.data.get("name", "")})
                 sent += 1
         if not sent:
@@ -187,6 +195,13 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         supports_response=SupportsResponse.OPTIONAL,
     )
     return True
+
+
+def _platforms() -> list[str]:
+    """Plattformen; ab 3.2.8b3 die Timer-Liste je Display, wenn HA die Domäne timer_list kennt (ab 2026.12)."""
+    from .timer_list import supported
+
+    return [*PLATFORMS, "timer_list"] if supported() else list(PLATFORMS)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -246,7 +261,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(async_at_started(hass, _revive_start))
     entry.async_on_unload(_revive_stop)
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    await hass.config_entries.async_forward_entry_setups(entry, _platforms())
     checker = get_checker(hass)
     checker.async_start()
     hub = get_hub(hass)
@@ -426,4 +441,4 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     if (eng := hass.data.pop(STRATEGY_KEY, None)) is not None:
         eng.async_stop()
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    return await hass.config_entries.async_unload_platforms(entry, _platforms())

@@ -3654,7 +3654,8 @@ class HaPanelPanel extends HTMLElement {
       "badges.pos": t("Einsortieren"), "badges.saver": t("Im Bildschirmschoner"), "badges.saver_tap": t("Tippen im Schoner"), "badges.saver_mode": t("Modus-Symbol"), "badges.saver_line": c("Im Bildschirmschoner", "Einzeilig"),
       "badges.badge_tap": t("Tippen auf ein Badge"), "badges.music_tap": t("Tippen auf Wiedergabe"), "badges.music_card": c("Tippen auf Wiedergabe", "Karte"),
       "badges.music_path": c("Tippen auf Wiedergabe", "Seite"), "badges.weather_tap": t("Tippen auf Wetter"), "badges.weather_card": c("Tippen auf Wetter", "Karte"),
-      "badges.weather_path": c("Tippen auf Wetter", "Seite"),
+      "badges.weather_path": c("Tippen auf Wetter", "Seite"), "badges.timer_tap": t("Tippen auf den Timer"), "badges.timer_card": c("Tippen auf den Timer", "Karte"),
+      "badges.timer_path": c("Tippen auf den Timer", "Seite"),
       "thermostat.schedule": t("Zeitplan"), "thermostat.presets": t("Temperaturen"), "thermostat.default": t("Außerhalb der Zeitplan-Blöcke"),
       "thermostat.hysteresis": t("Schaltschwelle ±"), "thermostat.offline_front": t("Ohne HA eigenständig"), "thermostat.*": t("Thermostat"),
       "battery.enabled": t("Akkuautomatik"), "battery.start": t("Laden ein bei"), "battery.stop": t("Laden aus bei"), "battery.method": t("Laden steuern über"),
@@ -4741,10 +4742,13 @@ class HaPanelPanel extends HTMLElement {
     const preview = (tone) => this._hass.callWS({ type: "hapanel/config/voice_preview", device_id: d.id, tone: tone || "default", volume: 100 })
       .catch((e) => { this._msg = this._t("Fehler: {0}", e.message || e); this._render(); });
     const wiki = (a) => this._el("a", { class: "wl", href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(a); } }, this._t("Wiki"));
-    const card = this._card(this._t("Timer"), { help: this._t("Timer laufen als Live-Aktivität auf dem Display. Starten: per Sprache, Geste oder Taste, auf der Einstellungsseite des Displays oder per Aktion „Timer starten“ aus Automationen. Lokale Timer laufen auch ohne Verbindung zu Home Assistant.") });
+    const card = this._card(this._t("Timer"), { help: this._t("Alle Timer eines Displays liegen in seiner Timer-Liste in Home Assistant: per Sprache, Geste oder Taste, auf der Einstellungsseite des Displays oder aus Automationen (Aktion timer_list.create_timer oder „Timer starten“). HA Panel zeigt sie nach den Einstellungen hier. Ohne Verbindung zu Home Assistant läuft ein lokaler Timer.") });
     const c = card.content;
     const on = v.timer_end !== false;
+    // ab 3.2.8b3: Tippen auf den Timer je Panel (wie Tippen auf Wiedergabe), Schlüssel in badges (timer_tap/_card/_path)
+    const tapT = this._tapTile("timer", d, d.badges || {}, (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes }));
     c.append(
+      ...tapT.rows,
       this._row(this._t("Timer anderer Displays zeigen"), { help: this._t("Läuft auf einem anderen Display ein Timer, erscheint er hier mit derselben Live-Aktivität und denselben Tasten. Die Tasten ändern den Timer dort, wo er läuft.") },
         this._toggle(!!v.timer_mirror, (x) => save({ timer_mirror: x }))),
       this._row(this._t("Mitteilung bei Timer-Ende"), { help: this._t("Läuft ein Timer ab, zeigt dieses Display eine Meldung ohne Tasten. Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängern geht am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.") },
@@ -4756,9 +4760,9 @@ class HaPanelPanel extends HTMLElement {
         this._pick(v.timer_ring || "short", [["short", this._t("Kurz (3×)")], ["until_confirmed", this._t("Bis zur Bestätigung")]], (x) => save({ timer_ring: x }))), d, "voice_timer_ring") : null,
       on ? this._row(this._t("Leuchtrand am Timer-Ende"), { help: this._t("Läuft ein Timer ab, pulsiert der Bildschirmrand orange, bis die Meldung angetippt oder weggewischt wird.") },
         this._toggle(!!v.timer_edge, (x) => save({ timer_edge: x })), wiki("Notifications#timers")) : null,
-      this._row(this._t("Starten ohne Sprache"), { help: this._t("Geste oder Taste: Funktion „Timer starten“ unter Gesten und Tasten. Einstellungsseite des Displays: Timer starten. Automation oder Skript: Aktion „Timer starten“ von HA Panel. Am Ende kommt das Ereignis hapanel_timer_finished.") },
+      this._row(this._t("Starten ohne Sprache"), { help: this._t("Geste oder Taste: Funktion „Timer starten“ unter Gesten und Tasten. Einstellungsseite des Displays: Timer starten. Automation oder Skript: Aktion timer_list.create_timer mit der Timer-Liste des Displays oder „Timer starten“ von HA Panel. Am Ende kommt das Ereignis hapanel_timer_finished.") },
         wiki("Notifications#timers")));
-    return this._sec(card, ["voice.timer_mirror", "voice.timer_end", "voice.timer_sound", "voice.timer_ring", "voice.timer_edge"], this._t("Timer"));
+    return this._sec(card, [...tapT.ids, "voice.timer_mirror", "voice.timer_end", "voice.timer_sound", "voice.timer_ring", "voice.timer_edge"], this._t("Timer"));
   }
 
   _liveBadges(d) {
@@ -4819,22 +4823,28 @@ class HaPanelPanel extends HTMLElement {
   _tapTile(kind, d, b, save) {
     const HOMEII = "custom:homeii-music-flow";
     const music = kind === "music";
-    const tap = b[`${kind}_tap`] || (music ? "homeii" : "more_info");
+    // ab 3.2.8b3 (App ab 3.4.7b5): „Tippen auf den Timer“ (Live-Aktivität/-Badge eines Timers) – live = Tasten wie bisher
+    const timer = kind === "timer";
+    const tap = b[`${kind}_tap`] || (music ? "homeii" : timer ? "live" : "more_info");
     const mode = tap === "homeii" ? "card" : tap;
     const card = tap === "homeii" ? HOMEII : (b[`${kind}_card`] || "");
     const [, dash = d.target || "", view = ""] = (b[`${kind}_path`] || "").split("/");
-    const MODES = { card: this._t("Karte als Pop-up"), page: this._t("Seite öffnen"), more_info: this._t("Mehr-Infos") };
-    const title = music ? this._t("Tippen auf Wiedergabe") : this._t("Tippen auf Wetter");
+    const MODES = { live: this._t("Tasten zeigen"), card: this._t("Karte als Pop-up"), page: this._t("Seite öffnen"), more_info: this._t("Mehr-Infos") };
+    const title = music ? this._t("Tippen auf Wiedergabe") : timer ? this._t("Tippen auf den Timer") : this._t("Tippen auf Wetter");
     const help = music
       ? this._t("Gilt nur für die Wiedergabe im Bildschirmschoner (Live-Badges und Live-Aktivitäten öffnen die Karte aus der Mitteilung, sonst Mehr-Infos). Karte: die gewählte Karte mit dem angetippten Player als Pop-up, Einstellungen von der ersten Karte dieses Typs im Dashboard (HOMEii ohne HOMEii Flow Engine: Mehr-Infos). Seite: wechselt auf die gewählte Ansicht.")
+      : timer ? this._t("Tasten zeigen: +5 Min, Restzeit und Stopp an der Live-Aktivität. Karte: die gewählte Timer-Karte mit der Timer-Liste des Displays als Pop-up, Einstellungen von der ersten Karte dieses Typs im Dashboard. Seite: wechselt auf die gewählte Ansicht. Mehr-Infos: die Timer-Liste in Home Assistant. Ohne Timer-Liste (lokaler Timer): Tasten.")
       : this._t("Gilt nur für das Wetter im Bildschirmschoner (Live-Badges und Live-Aktivitäten öffnen die Karte aus der Mitteilung, sonst Mehr-Infos). Karte: die gewählte Karte mit der angetippten Wetter-Entität als Pop-up, Einstellungen von der ersten Karte dieses Typs im Dashboard. Seite: wechselt auf die gewählte Ansicht.");
+    const defCard = music ? HOMEII : timer ? "timer-list" : "weather-forecast";
     const setCard = (t) => save(music && t === HOMEII ? { music_tap: "homeii", music_card: "" } : { [`${kind}_tap`]: "card", [`${kind}_card`]: t });
-    const rows = [this._row(title, { help }, this._pick(mode, [["card", MODES.card], ["page", MODES.page], ["more_info", MODES.more_info]],
-      (x) => (x === "card" ? setCard(card || (music ? HOMEII : "weather-forecast")) : save({ [`${kind}_tap`]: x }))))];
+    const choices = [...(timer ? [["live", MODES.live]] : []), ["card", MODES.card], ["page", MODES.page], ["more_info", MODES.more_info]];
+    const rows = [this._row(title, { help }, this._pick(mode, choices,
+      (x) => (x === "card" ? setCard(card || defCard) : save({ [`${kind}_tap`]: x }))))];
     if (mode === "card") {
       this._viewsOf(d);  // lädt das Dashboard und damit seine Kartentypen
-      const found = [...(this._dashCards?.[d.target]?.[music ? "media_player" : "weather"] || [])];
-      const types = [...new Set([...(music ? [HOMEII, "media-control"] : ["weather-forecast"]), ...found, ...(card ? [card] : [])])];
+      const found = [...(this._dashCards?.[d.target]?.[music ? "media_player" : timer ? "timer_list" : "weather"] || [])];
+      const std = music ? [HOMEII, "media-control"] : timer ? ["timer-list", "custom:m3-timer-card"] : ["weather-forecast"];
+      const types = [...new Set([...std, ...found, ...(card ? [card] : [])])];
       const name = (t) => (t === HOMEII ? "HOMEii Music Flow" : t.replace(/^custom:/, ""));
       rows.push(this._sub(this._row(this._t("Karte"), { help: this._t("Karten dieses Dashboards mit passender Entität und die Standardkarte. Gibt es die Karte im Dashboard, übernimmt das Pop-up ihre Einstellungen. Kennt das Display die Karte nicht: Mehr-Infos.") },
         this._select(card, types.map((t) => [t, name(t)]), (x) => setCard(x)))));
@@ -4846,16 +4856,18 @@ class HaPanelPanel extends HTMLElement {
         dl ? this._select(dash, [["", this._t("– bitte wählen –")], ...dl], (x) => set(x, "")) : this._el("span", { class: "val" }, this._t("Lädt …")))));
       if (dash) {
         const views = (this._viewsOf({ target: dash }) || []).map(([p, t]) => [p, t]);
-        rows.push(this._sub(this._row(this._t("Ansicht"), { help: music ? this._t("Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii") : this._t("Auch Unteransichten, z. B. eine Panel-Ansicht nur mit dem Wetter") },
+        rows.push(this._sub(this._row(this._t("Ansicht"), { help: music ? this._t("Auch Unteransichten, z. B. eine Panel-Ansicht nur mit HOMEii") : timer ? this._t("Auch Unteransichten, z. B. eine Ansicht nur mit Timer-Karten") : this._t("Auch Unteransichten, z. B. eine Panel-Ansicht nur mit dem Wetter") },
           this._select(view, [["", this._t("Erste Ansicht")], ...views], (x) => set(dash, x)))));
       }
     }
     const path = b[`${kind}_path`];
     const sum = mode === "page" ? (path ? `${MODES.page} · ${path}` : this._t("Seite fehlt"))
       : mode === "card" ? `${MODES.card} · ${card === HOMEII ? "HOMEii" : card.replace(/^custom:/, "")}` : MODES[mode];
-    const ids = music ? ["badges.music_tap", "badges.music_card", "badges.music_path"] : ["badges.weather_tap", "badges.weather_card", "badges.weather_path"];
+    const ids = music ? ["badges.music_tap", "badges.music_card", "badges.music_path"] : timer ? ["badges.timer_tap", "badges.timer_card", "badges.timer_path"]
+      : ["badges.weather_tap", "badges.weather_card", "badges.weather_path"];
     return music
       ? { id: "music", icon: "mdi:music-circle-outline", color: "var(--deep-orange-color, #ff6f22)", title, sum, rows, ids }
+      : timer ? { id: "timerTap", icon: "mdi:timer-outline", color: "var(--orange-color, #ff9800)", title, sum, rows, ids }
       : { id: "weatherTap", icon: "mdi:weather-partly-cloudy", color: "var(--light-blue-color, #03a9f4)", title, sum, rows, ids };
   }
 

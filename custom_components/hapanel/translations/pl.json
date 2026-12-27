@@ -550,6 +550,11 @@
       "voice": {
         "name": "Asystent głosowy"
       }
+    },
+    "timer_list": {
+      "timers": {
+        "name": "Minutniki"
+      }
     }
   },
   "issues": {
@@ -930,7 +935,7 @@
     },
     "start_timer": {
       "name": "Uruchom minutnik",
-      "description": "Uruchamia lokalny minutnik na jednym lub kilku wyświetlaczach – ten sam co gestem lub na stronie ustawień: aktywność na żywo z przyciskami, powiadomienie o końcu wg ustawień minutnika wyświetlacza, zdarzenie hapanel_timer_finished.",
+      "description": "Uruchamia minutnik na jednym lub kilku wyświetlaczach. Trafia na listę minutników wyświetlacza (jak akcja timer_list.create_timer), więc głos, automatyzacje i wyświetlacz korzystają z tego samego minutnika: aktywność na żywo z przyciskami, powiadomienie o końcu wg ustawień wyświetlacza, zdarzenie hapanel_timer_finished. Bez listy minutników (Home Assistant przed 2026.12) działa lokalnie w aplikacji.",
       "fields": {
         "device_id": {
           "name": "Displays",
