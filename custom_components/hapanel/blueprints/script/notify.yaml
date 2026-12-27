@@ -209,13 +209,13 @@ blueprint:
           description: Wie im Dashboard (z. B. Navigieren, Umschalten, Aktion ausführen). Hat Vorrang vor Karte und Entität.
           default: {}
           selector:
-            ui_action:
+            object: {}
         hold_action:
           name: Aktion beim Halten
           description: Wie im Dashboard. Ohne Angabe öffnet Halten auf eine Mitteilung das Stumm-Menü.
           default: {}
           selector:
-            ui_action:
+            object: {}
 fields:
   ende:
     name: Beenden

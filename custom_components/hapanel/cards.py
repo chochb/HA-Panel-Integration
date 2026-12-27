@@ -65,6 +65,7 @@ NEVER: dict[str, tuple[str, ...]] = {
                  "android_settings", "temp_offset", "settings_access", "settings_pin", "app_update", "auto_mode_source",
                  "adb_port"),
     "saver": ("enabled",),
+    "voice": ("paused",),  # 3.2.6: set by modes (Do not disturb/Sleep), state of this display
 }
 # ab 3.1.5b4: weitere Gruppen, die nur je Abschnitt (ids) übertragen werden – Schlüssel wie im jeweiligen Modul
 EXTRA_GROUPS = ("presence", "battery", "auto_mode", "thermostat")
