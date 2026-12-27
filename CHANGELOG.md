@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.6b7
+
+Beta. Works with app 3.3.4 and later; the Timer Bar Card needs app 3.4.6b9. Contains 3.2.6b6.
+
+### Documentation (wiki, 7 languages)
+
+- **Supported cards:** `custom:timer-bar-card` (HA-Panel#91) with its options and what is not drawn yet (`mushroom`, `modifications`, `header_entity`, `bar_icon` …). The dashboard check takes the options from the app, so findings for this card appear from app 3.4.6b9.
+
 ## 3.2.6b6
 
 Beta. Works with app 3.3.4 and later. Contains 3.2.6b5.
