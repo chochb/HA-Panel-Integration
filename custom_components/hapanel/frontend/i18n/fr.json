@@ -1438,5 +1438,8 @@
   "Automatisch: 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p. Nur Standbilder: spielt keine Videos, gut für sehr schwache Geräte.": "Automatique : 720p sur les écrans peu puissants (Shelly X2, NSPanel, Android 8), sinon 1080p. Images fixes uniquement : aucune vidéo, idéal pour les appareils très faibles.",
   "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Pluie, neige, brouillard et étoiles sur la vitre aussi par-dessus les vidéos (sans réfraction). Demande plus de ressources sur les écrans faibles.",
   "Erstes Tippen schaltet": "Le premier appui agit",
-  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Un appui sur une carte agit immédiatement et termine en même temps l'économiseur. Désactivé : le premier appui termine seulement l'économiseur."
+  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Un appui sur une carte agit immédiatement et termine en même temps l'économiseur. Désactivé : le premier appui termine seulement l'économiseur.",
+  "Wetter an der Scheibe": "Météo sur la vitre",
+  "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Pluie, neige, brouillard, soleil et étoiles comme sur l'économiseur photo, derrière une vitre au-dessus de la page assombrie. Les appuis atteignent toujours la page. Demande un peu de puissance sur les écrans peu performants.",
+  "Wetter-Entität, nach der sich die Animation richtet": "Entité météo suivie par l'animation"
 }

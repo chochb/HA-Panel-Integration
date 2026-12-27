@@ -1438,5 +1438,8 @@
   "Automatisch: 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p. Nur Standbilder: spielt keine Videos, gut für sehr schwache Geräte.": "Automatico: 720p sui display poco potenti (Shelly X2, NSPanel, Android 8), altrimenti 1080p. Solo immagini fisse: nessun video, adatto a dispositivi molto deboli.",
   "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Pioggia, neve, nebbia e stelle sul vetro anche sopra i video (senza rifrazione). Richiede più prestazioni sui display deboli.",
   "Erstes Tippen schaltet": "Il primo tocco agisce",
-  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Un tocco su una scheda agisce subito e chiude allo stesso tempo il salvaschermo. Disattivato: il primo tocco chiude solo il salvaschermo."
+  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Un tocco su una scheda agisce subito e chiude allo stesso tempo il salvaschermo. Disattivato: il primo tocco chiude solo il salvaschermo.",
+  "Wetter an der Scheibe": "Meteo sul vetro",
+  "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Pioggia, neve, nebbia, sole e stelle come nello screensaver foto, dietro un vetro sopra la pagina oscurata. I tocchi arrivano comunque alla pagina. Richiede un po' di prestazioni sui display deboli.",
+  "Wetter-Entität, nach der sich die Animation richtet": "Entità meteo seguita dall'animazione"
 }

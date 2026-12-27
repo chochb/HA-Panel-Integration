@@ -49,6 +49,7 @@ DEFAULTS: dict[str, Any] = {
     "motif_topics": ["nature"],   # ab 0.63.0b2, Quelle motif: Themen der Pixabay-Fotos (Mehrfachauswahl)
     "photo_interval": 30,    # s je Foto
     "view": "",              # Dashboard-Seite (Pfad oder Nummer) bei content=dashboard
+    "page_weather": False,   # ab 3.2.6b5 (App ab 3.4.6b7): bei content=dashboard Glas-Wetter über der gedimmten Seite
     "tap_through": False,    # ab 3.2.6b4 (App ab 3.4.6b6, #90): bei content=dashboard schaltet schon das erste Tippen (Schoner endet dabei)
     "entities": [],          # Info-Entitäten
     "dim": 0,                # Helligkeit im Schoner in % (0: unverändert)
@@ -283,6 +284,7 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["ambient_quality"] = aq if aq in AMBIENT_QUALITY else "auto"
     out["view"] = str(cfg.get("view") or "").strip()[:200]
     out["tap_through"] = bool(cfg.get("tap_through"))
+    out["page_weather"] = bool(cfg.get("page_weather"))
     ents: list[str] = []
     for e in cfg.get("entities") or []:
         e = str(e)

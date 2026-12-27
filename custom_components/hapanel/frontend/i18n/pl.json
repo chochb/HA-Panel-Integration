@@ -1438,5 +1438,8 @@
   "Automatisch: 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p. Nur Standbilder: spielt keine Videos, gut für sehr schwache Geräte.": "Automatycznie: 720p na słabych wyświetlaczach (Shelly X2, NSPanel, Android 8), w innym razie 1080p. Tylko obrazy statyczne: bez filmów, dobre dla bardzo słabych urządzeń.",
   "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Deszcz, śnieg, mgła i gwiazdy na szybie także nad filmami (bez załamania światła). Na słabych wyświetlaczach wymaga dodatkowej wydajności.",
   "Erstes Tippen schaltet": "Pierwsze dotknięcie przełącza",
-  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Dotknięcie karty działa od razu i jednocześnie kończy wygaszacz. Wyłączone: pierwsze dotknięcie tylko kończy wygaszacz."
+  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Dotknięcie karty działa od razu i jednocześnie kończy wygaszacz. Wyłączone: pierwsze dotknięcie tylko kończy wygaszacz.",
+  "Wetter an der Scheibe": "Pogoda na szybie",
+  "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Deszcz, śnieg, mgła, słońce i gwiazdy jak w wygaszaczu ze zdjęciami, za szybą nad przyciemnioną stroną. Dotknięcia nadal trafiają do strony. Na słabych wyświetlaczach kosztuje trochę wydajności.",
+  "Wetter-Entität, nach der sich die Animation richtet": "Encja pogody, za którą podąża animacja"
 }

@@ -1438,5 +1438,8 @@
   "Automatisch: 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p. Nur Standbilder: spielt keine Videos, gut für sehr schwache Geräte.": "Automatic: 720p on weak displays (Shelly X2, NSPanel, Android 8), otherwise 1080p. Still images only: plays no videos, good for very weak devices.",
   "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Rain, snow, fog and stars on the glass pane also over videos (without refraction). Costs extra performance on weak displays.",
   "Erstes Tippen schaltet": "First tap switches",
-  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "A tap on a card acts right away and ends the screensaver at the same time. Off: the first tap only ends the screensaver."
+  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "A tap on a card acts right away and ends the screensaver at the same time. Off: the first tap only ends the screensaver.",
+  "Wetter an der Scheibe": "Weather on the glass",
+  "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Rain, snow, fog, sun and stars like on the photo screensaver, behind a glass pane over the dimmed page. Taps still reach the page. Costs some performance on weak displays.",
+  "Wetter-Entität, nach der sich die Animation richtet": "Weather entity the animation follows"
 }

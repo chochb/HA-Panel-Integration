@@ -3,6 +3,18 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.6b5
+
+Beta. Works with app 3.3.4 and later; *Weather on the glass* needs app 3.4.6b7. Contains 3.2.6b4.
+
+### New features
+
+- **Screensaver › Dashboard page › Weather on the glass** (off by default): the moving glass weather of the photo screensaver lies over the dimmed page, following the screensaver's weather entity (picker appears with the switch) and the time of day. Taps still reach the page.
+
+### Documentation (wiki, 7 languages)
+
+- Screensaver: *Weather on the glass*.
+
 ## 3.2.6b4
 
 Beta. Works with app 3.3.4 and later; *First tap switches* needs app 3.4.6b6. Contains 3.2.6b3.

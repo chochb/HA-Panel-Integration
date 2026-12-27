@@ -132,6 +132,12 @@ def test_tap_through():
     assert saver.normalize({"content": "dashboard", "tap_through": True})["tap_through"] is True
 
 
+def test_page_weather():
+    """ab 3.2.6b5: Glas-Wetter über dem Dashboard-Schoner, ab Werk aus."""
+    assert saver.normalize({})["page_weather"] is False
+    assert saver.normalize({"content": "dashboard", "page_weather": True})["page_weather"] is True
+
+
 def test_gestures_and_entity_names():
     """ab 2.4.7b6 (HP-115/121): Gesten im Schoner, Namen und mehrzeilige Info-Entitäten."""
     cfg = saver.normalize({})

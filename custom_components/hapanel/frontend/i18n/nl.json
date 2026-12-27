@@ -1438,5 +1438,8 @@
   "Automatisch: 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p. Nur Standbilder: spielt keine Videos, gut für sehr schwache Geräte.": "Automatisch: 720p op zwakke displays (Shelly X2, NSPanel, Android 8), anders 1080p. Alleen stilstaande beelden: speelt geen video’s, goed voor zeer zwakke apparaten.",
   "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Regen, sneeuw, mist en sterren op de glasplaat ook over video’s (zonder lichtbreking). Kost extra prestaties op zwakke displays.",
   "Erstes Tippen schaltet": "Eerste tik schakelt",
-  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Een tik op een kaart werkt meteen en beëindigt tegelijk de schermbeveiliging. Uit: de eerste tik beëindigt alleen de schermbeveiliging."
+  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Een tik op een kaart werkt meteen en beëindigt tegelijk de schermbeveiliging. Uit: de eerste tik beëindigt alleen de schermbeveiliging.",
+  "Wetter an der Scheibe": "Weer op het glas",
+  "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Regen, sneeuw, mist, zon en sterren zoals bij de foto-schermbeveiliging, achter een glasplaat over de gedimde pagina. Tikken gaan nog steeds naar de pagina. Kost wat prestaties op zwakke displays.",
+  "Wetter-Entität, nach der sich die Animation richtet": "Weerentiteit die de animatie volgt"
 }

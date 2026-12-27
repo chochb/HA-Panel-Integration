@@ -71,6 +71,8 @@ Cambio de foto por tiempo, al cambiar la hora del día y el tiempo, combinables.
 
 **El primer toque actúa** (solo vista del panel, desactivado de fábrica): la vista sigue visible, solo atenuada; por eso un toque en una tarjeta actúa al instante y a la vez termina el salvapantallas. Desactivado: el primer toque solo termina el salvapantallas. Una pantalla apagada siempre solo se despierta. Requiere la app 3.4.6b6 o posterior.
 
+**Tiempo en el cristal** (solo vista del panel, desactivado de fábrica): el tiempo animado tras el cristal del salvapantallas de fotos (gotas, nieve, niebla, granizo, rayos, sol, estrellas) se superpone a la vista atenuada y sigue la entidad meteorológica del salvapantallas y la hora del día. Los toques siguen llegando a la vista. Consume algo de rendimiento en pantallas débiles. Requiere la app 3.4.6b7 o posterior.
+
 Tocar el tiempo o el bloque multimedia abre el diálogo de más información correspondiente. Las actividades en directo e
 insignias pueden aparecer en el salvapantallas ([Notificaciones](Notifications.md)).
 

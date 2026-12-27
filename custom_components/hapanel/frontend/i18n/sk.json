@@ -1438,5 +1438,8 @@
   "Automatisch: 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p. Nur Standbilder: spielt keine Videos, gut für sehr schwache Geräte.": "Automaticky: 720p na slabších displejoch (Shelly X2, NSPanel, Android 8), inak 1080p. Len statické obrázky: neprehráva videá, vhodné pre veľmi slabé zariadenia.",
   "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Dážď, sneh, hmla a hviezdy na skle aj nad videami (bez lomu svetla). Na slabších displejoch stojí viac výkonu.",
   "Erstes Tippen schaltet": "Prvé ťuknutie prepína",
-  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Ťuknutie na kartu hneď zapôsobí a zároveň ukončí šetrič. Vypnuté: prvé ťuknutie len ukončí šetrič."
+  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Ťuknutie na kartu hneď zapôsobí a zároveň ukončí šetrič. Vypnuté: prvé ťuknutie len ukončí šetrič.",
+  "Wetter an der Scheibe": "Počasie na skle",
+  "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Dážď, sneh, hmla, slnko a hviezdy ako pri šetriči s fotkami, za sklom nad stlmenou stránkou. Ťuknutia stále idú na stránku. Na slabých displejoch stojí trochu výkonu.",
+  "Wetter-Entität, nach der sich die Animation richtet": "Entita počasia, ktorú animácia sleduje"
 }
