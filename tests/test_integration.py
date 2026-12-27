@@ -282,7 +282,7 @@ async def test_install(hass: HomeAssistant, hass_ws_client, monkeypatch) -> None
     # nur aktualisieren: APK und Start-Rechte (ab 0.24.0), kein Start, keine Einstellungen
     calls["shell"].clear()
     res = await hass.services.async_call("hapanel", "install", {"host": "192.0.2.120", "update_only": True}, blocking=True, return_response=True)
-    assert res == {"installed": True, "updated_only": True, "adb": "own"} and [c for c in calls["shell"] if c != "getprop ro.product.model"] == list(installer.START_RIGHTS)
+    assert res == {"installed": True, "updated_only": True, "adb": "own"} and [c for c in calls["shell"] if c != "getprop ro.product.model"] == [*installer.START_RIGHTS, installer.RELAUNCH_CMD]
 
     # ohne IP: Aufruf ungültig (ab 0.38.0 nur noch per IP)
     import pytest as _pt
@@ -603,12 +603,14 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
     # APK passt nicht zur Versionsdatei: nicht installieren
     monkeypatch.undo()
     installed = []
+    shells = []
 
     class Adb:
         async def async_install_apk(self, data, progress=None):
             installed.append(data)
 
         async def async_shell(self, cmd):
+            shells.append(cmd)
             return ""
 
     async def channel(_hass, _host, _title):
@@ -623,6 +625,8 @@ async def test_update_entity(hass: HomeAssistant, hass_ws_client, monkeypatch) -
     res = await installer.async_install(hass, "192.0.2.120", None, update_only=True)
     assert res["updated_only"] and res["adb"] == "own"
     assert installed == [b"APK-108"]
+    # ab 3.2.6 (Int#71): nach dem Update startet die Integration die Oberfläche selbst, zuletzt nach den Startrechten
+    assert shells[-1] == installer.RELAUNCH_CMD
 
 
 async def test_header_switch(hass: HomeAssistant, hass_ws_client) -> None:

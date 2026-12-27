@@ -8,7 +8,11 @@ bis jemand von Hand eingriff. Eine Wache in der App kann das nicht abfangen, sie
 Die Integration merkt die Trennung. Ist das Display danach nicht von selbst zurück, prüft sie per adb, ob der
 App-Prozess noch läuft. Läuft er nicht, setzt sie HA Panel wieder als Startbildschirm und startet die App.
 - Nur Displays im HA-Panel-Modus (nicht im Stargate- bzw. Original-Modus) und nicht während einer Installation.
-- Läuft der Prozess, wird nichts angefasst (die App verbindet sich selbst neu, z. B. nach einem WLAN-Aussetzer).
+- Läuft der Prozess und ist HA Panel vorn (oder schläft der Bildschirm), wird nichts angefasst (die App verbindet sich
+  selbst neu, z. B. nach einem WLAN-Aussetzer).
+- Ab 3.2.6 (Int#71): Läuft der Prozess nur im Hintergrund und eine andere App ist vorn (X2 nach App-Update:
+  Android-Einstellungen bzw. nach dem Neustart Shelly Stargate), holt sie HA Panel nach vorn. Der Prozess lief dort,
+  weil Android ihn für die Start-/Update-Meldung geweckt hatte – „läuft“ hieß bisher fälschlich „alles gut“.
 - Versuche nach [DELAYS] s; danach Ruhe bis zur nächsten Trennung bzw. zum nächsten HA-Start.
 - Ein Neustart erscheint als Reparatur (wie ein Absturz), ein unmöglicher (adb zu) ebenfalls, mit Hinweis.
 """
@@ -37,6 +41,8 @@ DELAYS: tuple[int, ...] = (120, 300, 900)
 REVIVED = "app_revived_"
 STOPPED = "app_stopped_"
 WIKI_URL = "https://github.com/chochb/HA-Panel-Integration/wiki/Troubleshooting"
+# vorderste Activity (Android 8.1/11: mResumedActivity, ab 12: topResumedActivity); leer = Bildschirm schläft/unbekannt
+FRONT = "dumpsys activity activities | grep ResumedActivity | head -n 1"
 CMDS: tuple[str, ...] = (
     f"cmd package set-home-activity {PANEL_HOME}",
     f"am start -n {PANEL_HOME}",
@@ -90,14 +96,14 @@ class Revive:
             if not self._eligible(dev_id):
                 return
             result = await self._attempt(dev_id)
-            if result in ("running", "started"):
+            if result in ("running", "started", "front"):
                 return
         if self._eligible(dev_id):
             # adb blieb zu: von außen nicht zu retten – Hinweis, was zu tun ist
             self._issue(STOPPED, dev_id, "app_stopped")
 
     async def _attempt(self, dev_id: str) -> str:
-        """„running“ (Prozess läuft, nichts zu tun), „started“, „adb“ (nicht erreichbar) oder „failed“."""
+        """„running“ (Prozess läuft, nichts zu tun), „started“, „front“ (nach vorn geholt), „adb“ oder „failed“."""
         from . import adb as adb_mod  # noqa: PLC0415
 
         host = str(((self.hub.devices.get(dev_id) or {}).get("network") or {}).get("ip"))
@@ -107,8 +113,14 @@ class Revive:
         try:
             pid = (await adb_mod.async_shell(self.hass, host, f"pidof {PANEL}", timeout=15) or "").strip()
             if pid:
-                _LOGGER.debug("Revive %s: app runs (pid %s), not touching it", dev_id, pid)
-                return "running"
+                front = (await adb_mod.async_shell(self.hass, host, FRONT, timeout=15) or "").strip()
+                if not front or PANEL in front:
+                    _LOGGER.debug("Revive %s: app runs (pid %s), not touching it", dev_id, pid)
+                    return "running"
+                await adb_mod.async_shell(self.hass, host, f"am start -n {PANEL_HOME}", timeout=15)
+                _LOGGER.warning("HA Panel on %s ran only in the background (in front: %s) – brought it to the front",
+                                host, front[:160])
+                return "front"
             for cmd in CMDS:
                 await adb_mod.async_shell(self.hass, host, cmd, timeout=15)
         except Exception as err:  # noqa: BLE001 – adb (Freigabe, Abbruch): nächster Versuch

@@ -20,8 +20,12 @@ def fake_adb(monkeypatch):
     async def port_open(host, timeout=5.0):
         return state["open"]
 
+    state["front"] = ""
+
     async def shell(hass, host, cmd, timeout=30.0):
         state["cmds"].append(cmd)
+        if cmd == revive.FRONT:
+            return state["front"]
         return state["pid"] if cmd.startswith("pidof") else ""
 
     monkeypatch.setattr(adb_mod, "async_port_open", port_open)
@@ -51,8 +55,24 @@ async def test_starts_stopped_app(hass: HomeAssistant, fake_adb) -> None:
 
 async def test_running_app_untouched(hass: HomeAssistant, fake_adb) -> None:
     fake_adb["pid"] = "13905"
+    fake_adb["front"] = "mResumedActivity: ActivityRecord{1 u0 io.github.chochb.hapanel/.MainActivity t12}"
     await _run(hass, _hub(hass))
-    assert fake_adb["cmds"] == ["pidof io.github.chochb.hapanel"]
+    assert fake_adb["cmds"] == ["pidof io.github.chochb.hapanel", revive.FRONT]
+    assert ir.async_get(hass).async_get_issue(DOMAIN, "app_revived_wz") is None
+
+
+async def test_running_screen_asleep_untouched(hass: HomeAssistant, fake_adb) -> None:
+    fake_adb["pid"] = "13905"  # kein ResumedActivity: Bildschirm schläft oder unbekanntes Format
+    await _run(hass, _hub(hass))
+    assert fake_adb["cmds"] == ["pidof io.github.chochb.hapanel", revive.FRONT]
+
+
+async def test_background_app_brought_to_front(hass: HomeAssistant, fake_adb) -> None:
+    """Int#71: X2 nach dem Update – Prozess lebt (von Android geweckt), vorn sind die Android-Einstellungen."""
+    fake_adb["pid"] = "4711"
+    fake_adb["front"] = "mResumedActivity: ActivityRecord{2 u0 com.android.settings/.FallbackHome t3}"
+    await _run(hass, _hub(hass))
+    assert fake_adb["cmds"] == ["pidof io.github.chochb.hapanel", revive.FRONT, f"am start -n {revive.PANEL_HOME}"]
     assert ir.async_get(hass).async_get_issue(DOMAIN, "app_revived_wz") is None
 
 

@@ -38,6 +38,9 @@ APK_NAME = "hapanel.apk"
 INFO_NAME = "hapanel.json"
 PANEL_PACKAGE = "io.github.chochb.hapanel"
 STARGATE_PACKAGE = "cloud.shelly.stargate"
+# ab 3.2.6 (Int#71): nach einem Update die Oberfläche starten
+# (ohne Extras: beendet auch einen liegen gebliebenen Stargate-Modus)
+RELAUNCH_CMD = f"am start -n {PANEL_PACKAGE}/.MainActivity"
 JAILBREAK_LAUNCHER = "l.l"  # Launcher des Jailbreaks; meldet sich auch als Startbildschirm
 
 
@@ -305,6 +308,13 @@ async def async_install(hass: HomeAssistant, host: str, dashboard: str | None, u
     channel = "own"
     _LOGGER.info("HA Panel auf %s installiert über den eigenen adb-Zugang", host)
     if update_only:
+        # ab 3.2.6 (Int#71): App nach dem Update selbst starten. Bisher nur über die App-eigene Meldung
+        # MY_PACKAGE_REPLACED; am X2 kam die nicht an bzw. startete nichts – Android-Einstellungen blieben vorn.
+        # START_RIGHTS haben HA Panel eben als Startbildschirm gesetzt und den Stargate-Modus beendet.
+        try:
+            await adb.async_shell(RELAUNCH_CMD)
+        except Exception:  # noqa: BLE001 – die App startet sich in der Regel auch selbst
+            _LOGGER.debug("App-Start nach Update auf %s fehlgeschlagen", host, exc_info=True)
         return {"installed": True, "updated_only": True, "adb": channel}
 
     hub = get_hub(hass)
