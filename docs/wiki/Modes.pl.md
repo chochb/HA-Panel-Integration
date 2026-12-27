@@ -37,12 +37,15 @@ Ustawienia trybu bez własnego wiersza w tym obszarze (np. *Wyciszone powiadomie
 | Ekran | jasność, jasność automatyczna, automatyczne wyłączanie i czas, budzenie dotykiem/zbliżeniem, strona startowa |
 | Wygaszacz | wł./wył., zawartość, czas, jasność, zmiana zdjęć, efekty pogody |
 | Powiadomienia | akcja, wyciszenie, plakietki na żywo, plakietki w wygaszaczu |
-| Dźwięk i głos | dźwięk dotyku, asystent głosowy, słowo aktywujące, dźwięk słowa, głos wstrzymany |
+| Dźwięk i głos | dźwięk dotyku, asystent głosowy, słowo aktywujące, dźwięk słowa, głos wstrzymany, dźwięk końca minutnika |
 | Wygląd | jasny/ciemny, motyw, pasek tytułu, pulpit |
 | Obecność | co robi ekran, gdy ktoś przychodzi lub wychodzi |
 
 > [!NOTE]
 > **Głos wstrzymany** zamiast *asystent głosowy wyłączony*: wyświetlacz nie nasłuchuje słowa aktywującego, nie odtwarza dźwięku i nie pokazuje poświaty. Satelita, asystenci i urządzenie ESPHome pozostają, wznowienie nie uruchamia konfiguracji. Komunikaty i minutniki działają dalej. *Do not disturb* i *Sleep* używają tego automatycznie od integracji 3.2.4 (aplikacja 3.4.4).
+
+> [!NOTE]
+> **Minutniki dzwonią w każdym trybie**, jak budzik: od integracji 3.2.8 (aplikacja 3.4.7) minutnik, który się skończył, dzwoni, budzi wyświetlacz i pokazuje komunikat także przy wyciszonych powiadomieniach (*Do not disturb*, *Sleep*), o ile wyświetlacz ma ustawiony *Dźwięk końca minutnika*. Aby tryb pozostał cichy, ustaw w nim **Dźwięk końca minutnika** na *Wył.* (obszar *Minutniki i aktywności na żywo*, karta *Minutnik*). Jeśli dźwięk jest wyłączony dla wyświetlacza, nic się nie zmienia: wyciszony wyświetlacz pozostaje cichy.
 
 Przyciski i gesty są takie same w każdym trybie.
 

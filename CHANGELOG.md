@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.8b1
+
+Beta. Works with app 3.3.4 and later; timers ringing in *Do not disturb* and *Sleep* need app 3.4.7b2.
+
+### New features
+
+- **Timer end sound per mode:** *Timer end sound* can now be changed in a mode (area *Timers & live activities*, card *Timer*, while editing a mode). Together with app 3.4.7b2 timers ring like an alarm clock in every mode, also while notifications are muted (*Do not disturb*, *Sleep*); set the sound to *Off* in a mode to keep timers quiet there. Displays with the timer end sound off stay silent as before. Wiki *Modes* and *Notifications* in all languages.
+
+
 ## 3.2.7
 
 Stable release of 3.2.6b1–3.2.7b3 (3.2.6 had no stable release). Works with app 3.3.4 and later; the new options need app 3.4.6, app 3.4.6 recommended.

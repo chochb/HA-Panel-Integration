@@ -37,12 +37,15 @@ Modusinstellingen zonder eigen rij in dit gebied (bijv. *Meldingen stil*, of de 
 | Scherm | helderheid, automatische helderheid, automatisch uit en tijd, wekken bij aanraking/nadering, startpagina |
 | Schermbeveiliging | aan/uit, inhoud, tijd, helderheid, fotowissel, weereffecten |
 | Meldingen | actie, stil, live-badges, live-badges in de schermbeveiliging |
-| Geluid en spraak | aanraakgeluid, spraakassistent, activeringswoord, toon bij activeringswoord, spraak gepauzeerd |
+| Geluid en spraak | aanraakgeluid, spraakassistent, activeringswoord, toon bij activeringswoord, spraak gepauzeerd, geluid bij einde timer |
 | Uiterlijk | licht/donker, thema, titelbalk, dashboard |
 | Aanwezigheid | wat het scherm doet als iemand komt of gaat |
 
 > [!NOTE]
 > **Spraak gepauzeerd** in plaats van *spraakassistent uit*: het display luistert niet naar het activeringswoord, speelt geen toon en toont geen gloeirand. Satelliet, assistenten en ESPHome-apparaat blijven bestaan, bij hervatten start geen installatie. Aankondigingen en timers werken door. *Do not disturb* en *Sleep* gebruiken dit automatisch vanaf integratie 3.2.4 (app 3.4.4).
+
+> [!NOTE]
+> **Timers gaan in elke modus af**, zoals een wekker: vanaf integratie 3.2.8 (app 3.4.7) laat een afgelopen timer ook bij stille meldingen (*Do not disturb*, *Sleep*) geluid horen, wekt het display en toont zijn melding, zolang het display een *Geluid bij einde timer* heeft. Moet een modus stil blijven, zet dan in die modus **Geluid bij einde timer** op *Uit* (gebied *Timers en live-activiteiten*, kaart *Timer*). Staat het geluid voor het display uit, dan verandert er niets: een stil display blijft stil.
 
 Knoppen en gebaren zijn in elke modus gelijk.
 

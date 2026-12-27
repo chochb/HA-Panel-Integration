@@ -37,12 +37,15 @@ Los ajustes de modo sin fila propia en esa área (p. ej. *Notificaciones silenci
 | Pantalla | brillo, brillo automático, apagado automático y tiempo, despertar al tocar/acercarse, página de inicio |
 | Salvapantallas | sí/no, contenido, tiempo, brillo, cambio de foto, efectos del tiempo |
 | Notificaciones | acción, silencio, insignias en vivo, insignias en el salvapantallas |
-| Sonido y voz | sonido táctil, asistente de voz, palabra de activación, tono de la palabra, voz en pausa |
+| Sonido y voz | sonido táctil, asistente de voz, palabra de activación, tono de la palabra, voz en pausa, sonido al terminar el temporizador |
 | Apariencia | claro/oscuro, tema, barra de título, panel |
 | Presencia | qué hace la pantalla cuando alguien llega o se va |
 
 > [!NOTE]
 > **Voz en pausa** en lugar de *asistente de voz apagado*: la pantalla no escucha la palabra de activación, no suena ni muestra el borde luminoso. Satélite, asistentes y dispositivo ESPHome se mantienen, así que al reanudar no se inicia ninguna configuración. Avisos y temporizadores siguen funcionando. *Do not disturb* y *Sleep* lo usan automáticamente desde la integración 3.2.4 (app 3.4.4).
+
+> [!NOTE]
+> **Los temporizadores suenan en todos los modos**, como un despertador: desde la integración 3.2.8 (app 3.4.7) un temporizador que termina suena, despierta la pantalla y muestra su aviso aunque las notificaciones estén silenciadas (*Do not disturb*, *Sleep*), siempre que la pantalla tenga un *Sonido al terminar el temporizador*. Para que un modo siga en silencio, pon **Sonido al terminar el temporizador** en *Apagado* dentro de ese modo (área *Temporizadores y actividades en vivo*, tarjeta *Temporizador*). Si el sonido está apagado para la pantalla, nada cambia: una pantalla silenciada sigue en silencio.
 
 Botones y gestos son iguales en todos los modos.
 

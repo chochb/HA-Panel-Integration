@@ -2555,6 +2555,31 @@ async def test_modes_service_duration_and_ws(hass: HomeAssistant, hass_ws_client
     assert res["states"]["az"]["id"] == "standard" and all(x["name"] != "Party" for x in res["modes"])
 
 
+async def test_modes_timer_sound(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.2.8b1: Ton bei Timer-Ende je Modus; die Vorgaben lassen ihn in Ruhe (Timer klingeln auch bei Nicht stören)."""
+    from custom_components.hapanel.devices import get_hub
+    from custom_components.hapanel.modes import PRESETS, STANDARD, get_manager
+
+    hass.config.language = "en"
+    await _setup(hass)
+    await _connect_mode(hass, hass_ws_client)
+    assert all("voice_timer_sound" not in p["overrides"] for p in PRESETS)
+    m = get_manager(hass)
+    assert any(i["key"] == "voice_timer_sound" and i["group"] == "sound" and "off" in i["options"] for i in m.catalog("az"))
+    assert m.read("az", "voice_timer_sound") == "default"
+
+    await m.async_activate("az", "dnd")
+    assert m.read("az", "voice_timer_sound") == "default"
+    await m.async_activate("az", STANDARD)
+
+    await m.async_set_override("sleep", "voice_timer_sound", "off", "az")
+    await m.async_activate("az", "sleep")
+    assert m.read("az", "voice_timer_sound") == "off"
+    assert get_hub(hass).devices["az"]["voice"]["timer_sound"] == "off"
+    await m.async_activate("az", STANDARD)
+    assert m.read("az", "voice_timer_sound") == "default"
+
+
 async def test_modes_schedule(hass: HomeAssistant, hass_ws_client) -> None:
     from custom_components.hapanel.modes import get_manager
 

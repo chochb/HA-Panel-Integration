@@ -138,7 +138,7 @@ const MODE_KEYS = { brightness: "Helligkeit", auto_brightness: "Automatische Hel
   wake_on_touch: "Berührung", proximity_action: "Annäherung", home_on_wake: "Startseite", saver_enabled: "Bildschirmschoner", saver_content: "Schoner-Inhalt",
   saver_after: "Schoner nach", saver_dim: "Schoner-Helligkeit", saver_photo_interval: "Bildwechsel", saver_weather_fx: "Wetter-Effekte",
   notification_action: "Mitteilung", notify_mute: "Mitteilungen stumm", live_badges: "Live-Badges", live_saver: "Live-Badges im Schoner",
-  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_pause: "Sprache pausiert", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort",
+  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_pause: "Sprache pausiert", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort", voice_timer_sound: "Ton bei Timer-Ende",
   theme_mode: "Hell/Dunkel", theme: "Theme", header: "Titelleiste", dashboard: "Dashboard", presence_absent: "Bei Abwesenheit", presence_present: "Bei Anwesenheit" };
 const MODE_OPT = { clock: "Uhr", photos: "Fotos", dashboard: "Dashboard", off: "Aus", none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const MODE_COLORS = ["#7e57c2", "#5e35b1", "#1e88e5", "#00897b", "#43a047", "#fb8c00", "#e53935", "#757575"];
@@ -2772,6 +2772,9 @@ class HaPanelPanel extends HTMLElement {
     if (key === "brightness" || key === "saver_dim") return `${v} %`;
     if (key === "theme_mode") return this._labels.MODE_LABEL[v] || v;
     if (key === "theme") return this._optionLabel(key, v);
+    // ab 3.2.8b1: Ton bei Timer-Ende (Namen wie in Sprache › Timer)
+    if (key === "voice_timer_sound") return { off: this._t("Aus"), default: this._t("Systemton"), alarm: this._t("Wecker"), blip: this._t("Blip"),
+      chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick") }[v] || String(v);
     return this._labels.MODE_OPT[v] || String(v);
   }
 

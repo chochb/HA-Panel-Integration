@@ -37,12 +37,15 @@ Mode settings without a row of their own in that area (e.g. *Notifications muted
 | Screen | brightness, auto brightness, auto-off and delay, wake on touch/proximity, start page |
 | Screensaver | on/off, content, delay, dimming, photo interval, weather effects |
 | Notifications | action, mute, live badges, live badges in the screensaver |
-| Sound and voice | touch sound, voice assistant, wake word, wake-word tone, voice paused |
+| Sound and voice | touch sound, voice assistant, wake word, wake-word tone, voice paused, timer end sound |
 | Appearance | light/dark, theme, title bar, dashboard |
 | Presence | what the screen does when someone comes or goes |
 
 > [!NOTE]
 > **Voice paused** instead of *Voice assistant off*: the display does not listen for the wake word, plays no sound and shows no glow. Satellite, assistants and ESPHome device stay in place, so resuming starts no setup. Announcements and timers keep working. *Do not disturb* and *Sleep* use this automatically from integration 3.2.4 (app 3.4.4).
+
+> [!NOTE]
+> **Timers ring in every mode**, like an alarm clock: from integration 3.2.8 (app 3.4.7) a timer that ends also sounds, wakes the display and shows its message while notifications are muted (*Do not disturb*, *Sleep*), as long as the display has a *Timer end sound*. To keep a mode quiet, set **Timer end sound** to *Off* in that mode (area *Timers & live activities*, card *Timer*). If the sound is *Off* for the display, nothing changes: a muted display stays silent.
 
 Buttons and gestures are the same in every mode.
 

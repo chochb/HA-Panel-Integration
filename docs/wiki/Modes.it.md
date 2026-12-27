@@ -37,12 +37,15 @@ Le impostazioni di modalità senza una propria riga in quell’area (ad es. *Not
 | Schermo | luminosità, luminosità automatica, spegnimento automatico e tempo, risveglio al tocco/avvicinamento, pagina iniziale |
 | Screensaver | acceso/spento, contenuto, tempo, luminosità, cambio foto, effetti meteo |
 | Notifiche | azione, silenzioso, badge live, badge nello screensaver |
-| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono della parola, voce in pausa |
+| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono della parola, voce in pausa, suono a fine timer |
 | Aspetto | chiaro/scuro, tema, barra del titolo, dashboard |
 | Presenza | cosa fa lo schermo quando qualcuno arriva o se ne va |
 
 > [!NOTE]
 > **Voce in pausa** invece di *assistente vocale spento*: il display non ascolta la parola di attivazione, non suona e non mostra il bordo luminoso. Satellite, assistenti e dispositivo ESPHome restano, alla ripresa non parte nessuna configurazione. Annunci e timer continuano. *Do not disturb* e *Sleep* lo usano automaticamente dall’integrazione 3.2.4 (app 3.4.4).
+
+> [!NOTE]
+> **I timer suonano in ogni modalità**, come una sveglia: dall’integrazione 3.2.8 (app 3.4.7) un timer scaduto suona, sveglia il display e mostra il suo messaggio anche con le notifiche silenziate (*Do not disturb*, *Sleep*), purché il display abbia un *Suono a fine timer*. Perché una modalità resti silenziosa, imposta **Suono a fine timer** su *Spento* in quella modalità (area *Timer e attività live*, scheda *Timer*). Se il suono è spento per il display non cambia nulla: un display silenziato resta muto.
 
 Tasti e gesti sono uguali in ogni modalità.
 

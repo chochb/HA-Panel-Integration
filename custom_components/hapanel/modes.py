@@ -41,6 +41,9 @@ CATALOG: tuple[tuple[str, str], ...] = (
     ("saver", "saver_photo_interval"), ("saver", "saver_weather_fx"),
     ("notify", "notification_action"), ("notify", "notify_mute"), ("notify", "live_badges"), ("notify", "live_saver"),
     ("sound", "touch_sound"), ("sound", "voice_assistant"), ("sound", "voice_pause"), ("sound", "voice_wake_word"), ("sound", "voice_sound"),
+    # ab 3.2.8b1: Ton bei Timer-Ende je Modus (App ab 3.4.7b2 klingelt Timer auch bei „Mitteilungen stumm“, solange ein Ton
+    # eingestellt ist – wie ein Wecker; still je Modus = hier „Aus“)
+    ("sound", "voice_timer_sound"),
     ("look", "theme_mode"), ("look", "theme"), ("look", "header"),
     ("dashboard", "dashboard"),
     ("presence", "presence_absent"), ("presence", "presence_present"),
