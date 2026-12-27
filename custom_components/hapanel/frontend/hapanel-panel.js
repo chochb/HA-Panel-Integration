@@ -5019,10 +5019,16 @@ class HaPanelPanel extends HTMLElement {
       : this._t("Bei Aktivwort 1 oder 2 wählen");
     const customSum = v.custom_url ? customStatus : this._t("Aus");
     // ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung
+    // ab 3.2.6b6: Mikrofonlautstärke als Faktor (Standard, 2-fach …); gespeichert bleibt Prozent, krumme Altwerte bleiben wählbar
+    const micFactor = (pct) => this._t("{0}-fach", (pct / 100).toLocaleString(this._language));
+    const micSteps = [100, 200, 300, 400, 500, 600, 800, 1000];
+    const micCur = v.mic_volume ?? 100;
+    const micOpts = (micSteps.includes(micCur) ? micSteps : [...micSteps, micCur].sort((a, b) => a - b))
+      .map((x) => [String(x), x === 100 ? this._t("Standard") : micFactor(x)]);
     const noise = { off: this._t("Aus"), low: this._t("Niedrig"), medium: this._t("Mittel"), high: this._t("Hoch"), max: this._t("Maximal") };
     const micParts = [(v.auto_gain || 0) > 0 ? this._t("Verstärkung {0} dB", v.auto_gain) : null,
       (v.noise_suppression || "off") !== "off" ? this._t("Rauschunterdrückung {0}", noise[v.noise_suppression] || v.noise_suppression) : null,
-      (v.mic_volume ?? 100) !== 100 ? this._t("Lautstärke {0} %", v.mic_volume) : null].filter(Boolean);
+      (v.mic_volume ?? 100) !== 100 ? this._t("Lautstärke {0}", micFactor(v.mic_volume)) : null].filter(Boolean);
     const micSum = micParts.length ? micParts.join(" · ") : this._t("Unverändert");
     const card = this._card(this._t("Sprachassistent"), { help: this._t("Aktivwort auf dem Display, Antwort vom Assistenten in HA") });
     const c = card.content;
@@ -5066,8 +5072,8 @@ class HaPanelPanel extends HTMLElement {
             this._num(v.auto_gain ?? 0, { min: 0, max: 31, step: 1, unit: "dB" }, (x) => save({ auto_gain: x }))), d, "voice_auto_gain"),
           this._eyed(this._row(this._t("Rauschunterdrückung"), { help: this._t("Filtert gleichmäßige Geräusche wie Lüfter oder Brummen. Hohe Stufen können die Stimme verfärben.") },
             this._pick(v.noise_suppression || "off", Object.entries(noise), (x) => save({ noise_suppression: x }))), d, "voice_noise_suppression"),
-          this._eyed(this._row(this._t("Mikrofonlautstärke"), { help: this._t("Verstärkt das Mikrofon um einen festen Faktor (100 % = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.") },
-            this._num(v.mic_volume ?? 100, { min: 100, max: 1000, step: 25, unit: "%" }, (x) => save({ mic_volume: x }))), d, "voice_mic_volume")] },
+          this._eyed(this._row(this._t("Mikrofonlautstärke"), { help: this._t("Verstärkt das Mikrofon um einen festen Faktor (Standard = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.") },
+            this._select(String(micCur), micOpts, (x) => save({ mic_volume: Number(x) }))), d, "voice_mic_volume")] },
       // ab 3.0.2b2 (HA-Panel#48): optischer Hinweis – Leuchtrand am Bildschirmrand und/oder Blase unten mit Text (App ab 3.2b3)
       { id: "visual", icon: "mdi:television-ambient-light", color: colors[v.color] || "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["voice.visual", "voice.color"],
         sum: visuals[v.visual || "off"], rows: [

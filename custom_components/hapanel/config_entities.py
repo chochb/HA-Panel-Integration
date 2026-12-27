@@ -93,7 +93,8 @@ SPECS: tuple[Spec, ...] = (
     Spec("voice_auto_gain", "number", "voice", "auto_gain", "mdi:microphone-plus", min=0, max=31, step=1, unit="dBFS"),
     Spec("voice_noise_suppression", "select", "voice", "noise_suppression", "mdi:waveform",
          options=("off", "low", "medium", "high", "max")),
-    Spec("voice_mic_volume", "number", "voice", "mic_volume", "mdi:volume-plus", min=100, max=1000, step=25, unit=PERCENTAGE),
+    # ab 3.2.6b6: als Faktor (1–10 ×) statt Prozent; gespeichert bleibt Prozent (200 = 2-fach), alte Werte wirken unverändert
+    Spec("voice_mic_volume", "number", "voice", "mic_volume", "mdi:volume-plus", min=1, max=10, step=0.25, unit="×", scale=100),
     Spec("auto_mode_source", "select", "auto_mode", "source", "mdi:theme-light-dark", options=("sun", "times")),
 )
 KEYS: tuple[str, ...] = tuple(s.key for s in SPECS)

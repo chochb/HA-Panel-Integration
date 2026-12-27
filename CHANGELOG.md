@@ -3,6 +3,19 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.6b6
+
+Beta. Works with app 3.3.4 and later. Contains 3.2.6b5.
+
+### Improvements
+
+- **Voice assistant › Microphone › Microphone volume** as a factor instead of percent: *Default, 2×, 3×, 4×, 5×, 6×, 8×, 10×*. Saved values keep their effect (200 % = 2×); an in-between value such as 250 % stays selectable as 2.5×.
+- Entity **Microphone volume** (`number.…_voice_mic_volume`) now takes the factor 1–10 (step 0.25) instead of 100–1000 %. Automations that set it must use the factor (2 instead of 200).
+
+### Documentation (wiki, 7 languages)
+
+- Features › Microphone: volume as a factor.
+
 ## 3.2.6b5
 
 Beta. Works with app 3.3.4 and later; *Weather on the glass* needs app 3.4.6b7. Contains 3.2.6b4.

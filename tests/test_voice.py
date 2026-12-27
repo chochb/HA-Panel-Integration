@@ -162,3 +162,12 @@ async def test_mic_audio_settings_reach_pipeline(hass):
     st = seen["audio_settings"]
     assert st.auto_gain_dbfs == 12 and st.noise_suppression_level == 1 and st.volume_multiplier == 3.0
     assert sat._slot == 1
+
+
+def test_mic_volume_entity_is_factor():
+    """ab 3.2.6b6: Entität als Faktor 1–10, gespeichert bleibt Prozent (Altwerte wirken unverändert)."""
+    from custom_components.hapanel import config_entities
+    spec = config_entities.BY_KEY["voice_mic_volume"]
+    assert (spec.min, spec.max, spec.step, spec.scale, spec.unit) == (1, 10, 0.25, 100, "×")
+    assert spec.min * spec.scale == assist_satellite.MIC_VOLUME_MIN
+    assert spec.max * spec.scale == assist_satellite.MIC_VOLUME_MAX
