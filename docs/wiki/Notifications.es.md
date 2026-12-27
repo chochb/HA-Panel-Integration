@@ -115,9 +115,9 @@ data:
 
 ### Temporizadores por voz y de automatizaciones
 
-- Los **temporizadores por voz** (*«Pon un temporizador de pizza de 5 minutos»*, app 3.4.6rc2+) aparecen solos como actividad en vivo en la pantalla a la que hablaste, sin automatización. Pausar, añadir tiempo y cancelar llegan directamente. Siguen los mismos ajustes (barra o insignia, salvapantallas, presencia).
+- Los **temporizadores por voz** (*«Pon un temporizador de pizza de 5 minutos»*, app 3.4.6+) aparecen solos como actividad en vivo en la pantalla a la que hablaste, sin automatización. Pausar, añadir tiempo y cancelar llegan directamente. Siguen los mismos ajustes (barra o insignia, salvapantallas, presencia).
 - **Cuando termina un temporizador por voz**, la integración envía una notificación en vivo a la pantalla donde se puso – solo información, sin botones: un temporizador terminado ha terminado (se alarga mientras está en marcha). Tocarla o deslizarla la confirma; desaparece entonces en todas las pantallas y `mobile_app_notification_cleared` se dispara una vez con `tag: timer_<últimos 8 caracteres del ID>` – p. ej. para parar un script que suena en HomePods o la TV. Ajustes: *Temporizadores y actividades en vivo › Temporizador › Notificación al terminar el temporizador* (activada), *Sonido al terminar el temporizador*, *Timbre* y *Borde luminoso al terminar* (desactivado). Si tu propia automatización también avisa de temporizadores terminados, excluye ahí la pantalla del temporizador, o aparecerá dos veces.
-- **Cambiar un temporizador por voz en marcha** (app 3.4.6rc3+, integración 3.2.7b1+): toca su actividad en vivo (barra, insignia desplegada o salvapantallas) para *+5 min*, *Tiempo restante …* (control deslizante, fija el tiempo restante) y *Detener*. Estos botones cambian el propio temporizador; el evento `mobile_app_notification_action` se dispara como siempre con `tag: voice_timer:<id>`.
+- **Cambiar un temporizador por voz en marcha** (app 3.4.6+, integración 3.2.7+): toca su actividad en vivo (barra, insignia desplegada o salvapantallas) para *+5 min*, *Tiempo restante …* (control deslizante, fija el tiempo restante) y *Detener*. Estos botones cambian el propio temporizador; el evento `mobile_app_notification_action` se dispara como siempre con `tag: voice_timer:<id>`.
 - **Sonido al terminar:** *Temporizadores y actividades en vivo › Temporizador › Sonido al terminar el temporizador* – *Apagado*, *Sonido del sistema*, *Alarma* o uno de los tonos de la palabra de activación – tres veces o hasta confirmar. Con el icono del ojo también como entidad de selección del dispositivo, p. ej. para apagarlo por automatización cuando no hay nadie.
 - Los **temporizadores** (`timer.*`) que inician automatizaciones o scripts no aparecen solos. Para ellos envía una actividad en vivo con tu propio `tag` (cuenta atrás con `chronometer: true` + `when`), a una o varias pantallas.
 - No envíes además una actividad en vivo para un temporizador por voz: aparecería dos veces.
@@ -127,7 +127,7 @@ data:
 
 ### Temporizadores sin voz, en otras pantallas y desde automatizaciones
 
-Integración 3.2.7b3+, app 3.4.6rc4+. Todos los ajustes de temporizador están en el área *Temporizadores y actividades en vivo*, tarjeta *Temporizador* (antes: *Voz › Pantalla*).
+Integración 3.2.7+, app 3.4.6+. Todos los ajustes de temporizador están en el área *Temporizadores y actividades en vivo*, tarjeta *Temporizador* (antes: *Voz › Pantalla*).
 
 - **Iniciar sin voz:** función de gesto o tecla *Iniciar temporizador* (*Gestos y teclas*), o *Iniciar temporizador* en la página de ajustes de la pantalla. Un deslizador elige la duración.
 - **Los temporizadores locales funcionan en la app:** también sin conexión con Home Assistant, sobreviven a un reinicio de la app y se ven igual que los temporizadores de voz: actividad en vivo con *+5 min*, *Tiempo restante …* y *Parar*. El aviso de fin sigue los ajustes de temporizador de la pantalla (aviso, sonido, timbre, borde luminoso).
@@ -223,15 +223,15 @@ data:
 | `notification_icon`, `color` | icono y color del banner |
 | `image` | imagen en el banner (ruta HA o URL) |
 | `actions` | botones (`action`, `title`, `uri`); pulsar lanza `mobile_app_notification_action` como la Companion App |
-| `actions` → `behavior: duration` | el botón abre primero una pequeña tarjeta con un control deslizante de duración; el evento incluye además `duration` (segundos) (app 3.4.6rc2+) |
-| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | botones de temporizador: nuevo temporizador llamado `timer_name` en el `timer_list` de la pantalla (duración del `duration` del botón o del control deslizante) / solo confirmar; la notificación desaparece en todas las pantallas con el mismo `tag`, el evento llega como siempre. `timer_entity` opcional elige el `timer_list` (integración 3.2.6b9+) |
+| `actions` → `behavior: duration` | el botón abre primero una pequeña tarjeta con un control deslizante de duración; el evento incluye además `duration` (segundos) (app 3.4.6+) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | botones de temporizador: nuevo temporizador llamado `timer_name` en el `timer_list` de la pantalla (duración del `duration` del botón o del control deslizante) / solo confirmar; la notificación desaparece en todas las pantallas con el mismo `tag`, el evento llega como siempre. `timer_entity` opcional elige el `timer_list` (integración 3.2.7+) |
 | `actions_visible` | `true` muestra los botones enseguida en lugar de al mantener pulsado |
 | `edge_glow` | `true` o un color: el borde de la pantalla parpadea mientras la notificación está abierta (no plegada) |
 | `sound_repeat` | reproduce el sonido _n_ veces (cada 3 s) mientras la notificación está abierta |
 | `sticky`, `timeout` | permanece hasta deslizar / desaparece tras _n_ segundos |
 | `importance` / `priority` | `high` suena aunque el sonido esté en *solo importantes* |
 | `sound` | `true` / `false` por notificación |
-| `sound` | también un nombre: `alarm` (alarma, unos 3 s) o `blip` / `chime` / `computer` / `robot` / `click` (tonos de la palabra de activación; app 3.4.6rc3+) |
+| `sound` | también un nombre: `alarm` (alarma, unos 3 s) o `blip` / `chime` / `computer` / `robot` / `click` (tonos de la palabra de activación; app 3.4.6+) |
 | `live_update`, `progress`, `progress_max` | actividad en directo con barra de progreso |
 | `chronometer`, `when`, `when_relative` | actividad en directo con cuenta atrás |
 | `badge` | `true` = al instante como insignia, `false` = siempre como barra; sin él = ajuste de la pantalla |

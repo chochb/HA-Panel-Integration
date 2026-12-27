@@ -69,9 +69,9 @@ Bildwechsel nach Zeit, bei Tageszeit- und bei Wetterwechsel, beliebig kombinierb
 | Fotos | Fotos mit Uhr aus **einer Quelle** |
 | Dashboard-Seite | eine Ansicht des zugewiesenen Dashboards |
 
-**Erstes Tippen schaltet** (nur Dashboard-Seite, ab Werk aus): Die Seite bleibt sichtbar, nur gedimmt. Ein Tippen auf eine Karte schaltet deshalb sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner. Ein dunkler Bildschirm wird immer nur geweckt. Braucht App 3.4.6b6 oder neuer.
+**Erstes Tippen schaltet** (nur Dashboard-Seite, ab Werk aus): Die Seite bleibt sichtbar, nur gedimmt. Ein Tippen auf eine Karte schaltet deshalb sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner. Ein dunkler Bildschirm wird immer nur geweckt. Braucht App 3.4.6 oder neuer.
 
-**Wetter an der Scheibe** (nur Dashboard-Seite, ab Werk aus): Das bewegte Glas-Wetter des Foto-Schoners (Tropfen, Schnee, Nebel, Hagel, Blitze, Sonne, Sterne) liegt über der gedimmten Seite und richtet sich nach der Wetter-Entität des Schoners und der Tageszeit. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung. Braucht App 3.4.6b7 oder neuer.
+**Wetter an der Scheibe** (nur Dashboard-Seite, ab Werk aus): Das bewegte Glas-Wetter des Foto-Schoners (Tropfen, Schnee, Nebel, Hagel, Blitze, Sonne, Sterne) liegt über der gedimmten Seite und richtet sich nach der Wetter-Entität des Schoners und der Tageszeit. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung. Braucht App 3.4.6 oder neuer.
 
 Tippen auf das Wetter oder den Medienblock öffnet den passenden Mehr-Infos-Dialog. Live-Aktivitäten und Badges können
 im Schoner erscheinen ([Mitteilungen](Notifications.md)).

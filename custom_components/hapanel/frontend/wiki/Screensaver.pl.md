@@ -69,9 +69,9 @@ Zmiana zdjęć według czasu, przy zmianie pory dnia i pogody, dowolnie łączon
 | Zdjęcia | zdjęcia z zegarem z **jednego źródła** |
 | Widok pulpitu | jeden widok przypisanego pulpitu |
 
-**Pierwsze dotknięcie przełącza** (tylko widok pulpitu, domyślnie wyłączone): widok pozostaje widoczny, tylko przyciemniony, więc dotknięcie karty działa od razu i jednocześnie kończy wygaszacz. Wyłączone: pierwsze dotknięcie tylko kończy wygaszacz. Ciemny ekran jest zawsze tylko wybudzany. Wymaga aplikacji 3.4.6b6 lub nowszej.
+**Pierwsze dotknięcie przełącza** (tylko widok pulpitu, domyślnie wyłączone): widok pozostaje widoczny, tylko przyciemniony, więc dotknięcie karty działa od razu i jednocześnie kończy wygaszacz. Wyłączone: pierwsze dotknięcie tylko kończy wygaszacz. Ciemny ekran jest zawsze tylko wybudzany. Wymaga aplikacji 3.4.6 lub nowszej.
 
-**Pogoda na szybie** (tylko widok pulpitu, domyślnie wyłączone): ruchoma pogoda na szybie z wygaszacza ze zdjęciami (krople, śnieg, mgła, grad, błyskawice, słońce, gwiazdy) leży nad przyciemnionym widokiem i podąża za encją pogody wygaszacza oraz porą dnia. Dotknięcia nadal trafiają do widoku. Na słabych wyświetlaczach kosztuje trochę wydajności. Wymaga aplikacji 3.4.6b7 lub nowszej.
+**Pogoda na szybie** (tylko widok pulpitu, domyślnie wyłączone): ruchoma pogoda na szybie z wygaszacza ze zdjęciami (krople, śnieg, mgła, grad, błyskawice, słońce, gwiazdy) leży nad przyciemnionym widokiem i podąża za encją pogody wygaszacza oraz porą dnia. Dotknięcia nadal trafiają do widoku. Na słabych wyświetlaczach kosztuje trochę wydajności. Wymaga aplikacji 3.4.6 lub nowszej.
 
 Stuknięcie pogody lub bloku multimediów otwiera odpowiednie okno szczegółów. Aktywności na żywo i plakietki mogą
 pojawiać się w wygaszaczu ([Powiadomienia](Notifications.md)).

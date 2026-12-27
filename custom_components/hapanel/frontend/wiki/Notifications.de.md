@@ -116,9 +116,9 @@ data:
 
 ### Sprach-Timer und Timer aus Automationen
 
-- **Sprach-Timer** (*„Stell einen Pizza-Timer auf 5 Minuten“*, ab App 3.4.6rc2) erscheinen von selbst als Live-Aktivität auf dem Display, an dem du gesprochen hast – ohne Automation. Pausieren, Zeit dazu und Abbrechen kommen direkt an. Sie folgen denselben Einstellungen (Leiste oder Badge, Schoner, Anwesenheit).
+- **Sprach-Timer** (*„Stell einen Pizza-Timer auf 5 Minuten“*, ab App 3.4.6) erscheinen von selbst als Live-Aktivität auf dem Display, an dem du gesprochen hast – ohne Automation. Pausieren, Zeit dazu und Abbrechen kommen direkt an. Sie folgen denselben Einstellungen (Leiste oder Badge, Schoner, Anwesenheit).
 - **Läuft ein Sprach-Timer ab**, schickt die Integration eine Live-Mitteilung an das Display, an dem er gestellt wurde – nur zur Info, ohne Tasten: abgelaufen ist fertig (verlängern geht, solange er läuft). Antippen oder Wegwischen bestätigt sie; dann verschwindet sie auf allen Displays und `mobile_app_notification_cleared` kommt einmal mit `tag: timer_<letzte 8 Zeichen der Timer-ID>` – z. B. um ein Klingel-Skript auf HomePods oder dem Fernseher zu beenden. Einstellungen: *Timer & Live-Aktivitäten › Timer › Mitteilung bei Timer-Ende* (an), *Ton bei Timer-Ende*, *Klingeln bei Timer-Ende* (kurz oder bis zur Bestätigung) und *Leuchtrand am Timer-Ende* (aus). Meldet deine eigene Automation abgelaufene Timer auch, lass dort das Display weg, an dem der Timer gestellt wurde, sonst erscheint er doppelt.
-- **Laufenden Sprach-Timer ändern** (ab App 3.4.6rc3, Integration 3.2.7b1): Tippen auf seine Live-Aktivität (Leiste, aufgeklapptes Badge oder im Schoner) zeigt *+5 Min*, *Restzeit …* (Schieberegler, setzt die verbleibende Zeit) und *Stopp*. Die Tasten ändern den laufenden Timer selbst; das Ereignis `mobile_app_notification_action` kommt wie gewohnt mit `tag: voice_timer:<id>`.
+- **Laufenden Sprach-Timer ändern** (ab App 3.4.6, Integration 3.2.7): Tippen auf seine Live-Aktivität (Leiste, aufgeklapptes Badge oder im Schoner) zeigt *+5 Min*, *Restzeit …* (Schieberegler, setzt die verbleibende Zeit) und *Stopp*. Die Tasten ändern den laufenden Timer selbst; das Ereignis `mobile_app_notification_action` kommt wie gewohnt mit `tag: voice_timer:<id>`.
 - **Ton bei Timer-Ende:** *Timer & Live-Aktivitäten › Timer › Ton bei Timer-Ende* – *Aus*, *Systemton*, *Wecker* oder einer der Aktivwort-Töne – dreimal oder bis zur Bestätigung. Per Augen-Symbol auch als Auswahl-Entität im Gerät, z. B. um ihn per Automation auszuschalten, wenn niemand da ist.
 - **Timer-Helfer** (`timer.*`), die Automationen oder Skripte starten, erscheinen nicht von selbst. Für sie schickst du eine Live-Aktivität mit eigenem `tag` (Countdown mit `chronometer: true` + `when`), an ein Display oder mehrere.
 - Für einen Sprach-Timer keine zusätzliche Live-Aktivität schicken – er stünde sonst doppelt da.
@@ -128,7 +128,7 @@ data:
 
 ### Timer ohne Sprache, auf anderen Displays und aus Automationen
 
-Integration ab 3.2.7b3, App ab 3.4.6rc4. Alle Timer-Einstellungen stehen im Bereich *Timer & Live-Aktivitäten*, Karte *Timer* (vorher *Sprache › Anzeige*).
+Integration ab 3.2.7, App ab 3.4.6. Alle Timer-Einstellungen stehen im Bereich *Timer & Live-Aktivitäten*, Karte *Timer* (vorher *Sprache › Anzeige*).
 
 - **Starten ohne Sprache:** Gesten- oder Tastenfunktion *Timer starten* (*Gesten und Tasten*) oder *Timer starten* auf der Einstellungsseite des Displays. Ein Schieberegler wählt die Dauer.
 - **Lokale Timer laufen in der App:** auch ohne Verbindung zu Home Assistant, sie überstehen einen App-Neustart und sehen genau aus wie Sprach-Timer – Live-Aktivität mit *+5 Min*, *Restzeit …* und *Stopp*. Die Ablaufmeldung folgt den Timer-Einstellungen des Displays (Mitteilung, Ton, Klingeln, Leuchtrand).
@@ -224,15 +224,15 @@ data:
 | `notification_icon`, `color` | Symbol und Farbe des Banners |
 | `image` | Bild im Banner (HA-Pfad oder URL) |
 | `actions` | Tasten (`action`, `title`, `uri`); Drücken feuert `mobile_app_notification_action` wie die Companion-App |
-| `actions` → `behavior: duration` | die Taste öffnet erst eine kleine Karte mit Laufzeit-Schieberegler; das Ereignis enthält dann zusätzlich `duration` (Sekunden) (ab App 3.4.6rc2) |
-| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | Timer-Tasten: neuer Timer mit Namen `timer_name` am `timer_list` des Displays (Dauer aus `duration` der Taste oder vom Schieberegler) / nur quittieren; die Mitteilung verschwindet auf allen Displays mit gleichem `tag`, das Ereignis kommt wie immer. Optional wählt `timer_entity` das `timer_list` (ab Integration 3.2.6b9) |
+| `actions` → `behavior: duration` | die Taste öffnet erst eine kleine Karte mit Laufzeit-Schieberegler; das Ereignis enthält dann zusätzlich `duration` (Sekunden) (ab App 3.4.6) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | Timer-Tasten: neuer Timer mit Namen `timer_name` am `timer_list` des Displays (Dauer aus `duration` der Taste oder vom Schieberegler) / nur quittieren; die Mitteilung verschwindet auf allen Displays mit gleichem `tag`, das Ereignis kommt wie immer. Optional wählt `timer_entity` das `timer_list` (ab Integration 3.2.7) |
 | `actions_visible` | `true` zeigt die Tasten gleich statt erst beim Halten |
 | `edge_glow` | `true` oder eine Farbe: der Bildschirmrand pulsiert, solange die Mitteilung offen ist (nicht eingeklappt) |
 | `sound_repeat` | Ton _n_-mal (alle 3 s), solange die Mitteilung offen ist |
 | `sticky`, `timeout` | bleibt bis zum Wegwischen / verschwindet nach _n_ Sekunden |
 | `importance` / `priority` | `high` klingelt auch, wenn der Ton auf *nur wichtige* steht |
 | `sound` | `true` / `false` je Mitteilung |
-| `sound` | auch als Name: `alarm` (Weckton, ca. 3 s) oder `blip` / `chime` / `computer` / `robot` / `click` (Aktivwort-Töne; ab App 3.4.6rc3) |
+| `sound` | auch als Name: `alarm` (Weckton, ca. 3 s) oder `blip` / `chime` / `computer` / `robot` / `click` (Aktivwort-Töne; ab App 3.4.6) |
 | `live_update`, `progress`, `progress_max` | Live-Aktivität mit Fortschrittsbalken |
 | `chronometer`, `when`, `when_relative` | Live-Aktivität mit Countdown |
 | `badge` | `true` = gleich als Live-Badge, `false` = immer als Leiste; weglassen = Display-Einstellung |

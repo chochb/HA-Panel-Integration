@@ -115,9 +115,9 @@ data:
 
 ### Spraaktimers en timers uit automatiseringen
 
-- **Spraaktimers** (*„Zet een pizzatimer op 5 minuten”*, app 3.4.6rc2+) verschijnen vanzelf als live-activiteit op het display waartegen je sprak – zonder automatisering. Pauzeren, tijd erbij en annuleren komen direct aan. Ze volgen dezelfde instellingen (balk of badge, schermbeveiliging, aanwezigheid).
+- **Spraaktimers** (*„Zet een pizzatimer op 5 minuten”*, app 3.4.6+) verschijnen vanzelf als live-activiteit op het display waartegen je sprak – zonder automatisering. Pauzeren, tijd erbij en annuleren komen direct aan. Ze volgen dezelfde instellingen (balk of badge, schermbeveiliging, aanwezigheid).
 - **Als een spraaktimer afloopt**, stuurt de integratie een live-melding naar het display waarop hij is gezet – alleen ter info, zonder knoppen: afgelopen is klaar (verlengen kan zolang hij loopt). Tikken of wegvegen bevestigt hem; hij verdwijnt dan op alle displays en `mobile_app_notification_cleared` komt één keer met `tag: timer_<laatste 8 tekens van de timer-ID>` – bijv. om een belscript op HomePods of de tv te stoppen. Instellingen: *Timers en live-activiteiten › Timer › Melding bij einde timer* (aan), *Geluid bij einde timer*, *Rinkelen* en *Lichtrand bij einde timer* (uit). Meldt je eigen automatisering afgelopen timers ook, laat daar het display van de timer weg, anders verschijnt hij dubbel.
-- **Lopende spraaktimer wijzigen** (app 3.4.6rc3+, integratie 3.2.7b1+): tik op zijn live-activiteit (balk, uitgeklapte badge of op de schermbeveiliging) voor *+5 min*, *Resterende tijd …* (schuifregelaar, zet de resterende tijd) en *Stoppen*. Deze knoppen wijzigen de timer zelf; het event `mobile_app_notification_action` komt zoals gewoonlijk met `tag: voice_timer:<id>`.
+- **Lopende spraaktimer wijzigen** (app 3.4.6+, integratie 3.2.7+): tik op zijn live-activiteit (balk, uitgeklapte badge of op de schermbeveiliging) voor *+5 min*, *Resterende tijd …* (schuifregelaar, zet de resterende tijd) en *Stoppen*. Deze knoppen wijzigen de timer zelf; het event `mobile_app_notification_action` komt zoals gewoonlijk met `tag: voice_timer:<id>`.
 - **Geluid bij einde timer:** *Timers en live-activiteiten › Timer › Geluid bij einde timer* – *Uit*, *Systeemgeluid*, *Wekker* of een van de activeringswoordtonen – drie keer of tot bevestiging. Via het oogpictogram ook als selectie-entiteit van het apparaat, bijv. om het per automatisering uit te zetten als niemand thuis is.
 - **Timer-helpers** (`timer.*`) die automatiseringen of scripts starten, verschijnen niet vanzelf. Stuur daarvoor een live-activiteit met een eigen `tag` (aftelling met `chronometer: true` + `when`), naar één of meer displays.
 - Stuur voor een spraaktimer niet ook nog een live-activiteit – hij staat er dan dubbel.
@@ -127,7 +127,7 @@ data:
 
 ### Timers zonder spraak, op andere displays en vanuit automatiseringen
 
-Integratie 3.2.7b3+, app 3.4.6rc4+. Alle timerinstellingen staan in het gebied *Timers en live-activiteiten*, kaart *Timer* (eerder: *Spraak › Weergave*).
+Integratie 3.2.7+, app 3.4.6+. Alle timerinstellingen staan in het gebied *Timers en live-activiteiten*, kaart *Timer* (eerder: *Spraak › Weergave*).
 
 - **Starten zonder spraak:** gebaar- of toetsfunctie *Timer starten* (*Gebaren en toetsen*), of *Timer starten* op de instellingenpagina van het display. Een schuifregelaar kiest de duur.
 - **Lokale timers lopen in de app:** ook zonder verbinding met Home Assistant, ze overleven een herstart van de app en zien er precies zo uit als spraaktimers – live-activiteit met *+5 min*, *Resterende tijd …* en *Stop*. De eindmelding volgt de timerinstellingen van het display (melding, geluid, rinkelen, lichtrand).
@@ -223,15 +223,15 @@ data:
 | `notification_icon`, `color` | pictogram en kleur van de banner |
 | `image` | afbeelding in de banner (HA-pad of URL) |
 | `actions` | knoppen (`action`, `title`, `uri`); drukken vuurt `mobile_app_notification_action` zoals de Companion-app |
-| `actions` → `behavior: duration` | de knop opent eerst een kleine kaart met een schuifregelaar voor de duur; het event bevat dan ook `duration` (seconden) (app 3.4.6rc2+) |
-| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | timerknoppen: nieuwe timer met naam `timer_name` op de `timer_list` van het display (duur uit `duration` van de knop of de schuifregelaar) / alleen bevestigen; de melding verdwijnt op alle displays met dezelfde `tag`, het event komt zoals altijd. Optioneel kiest `timer_entity` de `timer_list` (integratie 3.2.6b9+) |
+| `actions` → `behavior: duration` | de knop opent eerst een kleine kaart met een schuifregelaar voor de duur; het event bevat dan ook `duration` (seconden) (app 3.4.6+) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | timerknoppen: nieuwe timer met naam `timer_name` op de `timer_list` van het display (duur uit `duration` van de knop of de schuifregelaar) / alleen bevestigen; de melding verdwijnt op alle displays met dezelfde `tag`, het event komt zoals altijd. Optioneel kiest `timer_entity` de `timer_list` (integratie 3.2.7+) |
 | `actions_visible` | `true` toont de knoppen meteen in plaats van bij vasthouden |
 | `edge_glow` | `true` of een kleur: de schermrand pulseert zolang de melding open is (niet ingeklapt) |
 | `sound_repeat` | geluid _n_ keer (elke 3 s) zolang de melding open is |
 | `sticky`, `timeout` | blijft tot wegvegen / verdwijnt na _n_ seconden |
 | `importance` / `priority` | `high` klinkt ook als geluid op *alleen belangrijke* staat |
 | `sound` | `true` / `false` per melding |
-| `sound` | ook een naam: `alarm` (wekker, ca. 3 s) of `blip` / `chime` / `computer` / `robot` / `click` (activeringswoordtonen; app 3.4.6rc3+) |
+| `sound` | ook een naam: `alarm` (wekker, ca. 3 s) of `blip` / `chime` / `computer` / `robot` / `click` (activeringswoordtonen; app 3.4.6+) |
 | `live_update`, `progress`, `progress_max` | live-activiteit met voortgangsbalk |
 | `chronometer`, `when`, `when_relative` | live-activiteit met aftellen |
 | `badge` | `true` = meteen als live-badge, `false` = altijd als balk; weglaten = display-instelling |

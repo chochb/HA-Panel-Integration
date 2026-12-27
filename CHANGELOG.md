@@ -3,6 +3,42 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.7
+
+Stable release of 3.2.6b1–3.2.7b3 (3.2.6 had no stable release). Works with app 3.3.4 and later; the new options need app 3.4.6, app 3.4.6 recommended.
+
+### New features
+
+- **Timers & live activities:** the area *Live badges* is now *Timers & live activities* with its own card *Timer*. The timer settings moved there from *Voice › Display* (same values, nothing to set again) and now also apply to timers started without voice: *Notification when a timer ends*, *Timer end sound* (off, system sound, alarm or a wake word tone, with *Listen*), *Timer end ringing* (short or until confirmed) and *Edge glow*. Sound and ringing are also available as select entities via the eye icon.
+- **Voice timers as live activities with buttons:** a running timer can be changed on the display (*+5 min*, *Time left …*, *Stop*); the integration changes the running HA timer directly. The end comes as a notification on the display the timer was set on; confirming it on one display clears it everywhere and fires `mobile_app_notification_cleared` once (`tag: timer_<last 8 characters of the timer ID>`).
+- **Local timers:** gesture/key function *Start timer*, also on the display's settings page. The timer runs in the app, also without HA.
+- **Show timers of other displays:** option per display; a timer running on another display appears with the same live activity and buttons, which change it where it runs.
+- **Action `hapanel.start_timer`** (displays or areas, `duration`, optional `name`) and **event `hapanel_timer_finished`** (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`).
+- **Blueprint *HA Panel – Timer*:** start timers from any trigger and/or react to the end (own actions, filter by display and timer type, clear the end notification after X seconds).
+- **Timer buttons for every notification:** actions `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE`, `behavior: duration` (slider card), `actions_visible`, `edge_glow`, `sound_repeat`, `sound` by name (`alarm`, `blip`, `chime`, `computer`, `robot`, `click`). The blueprint *HA Panel – Mitteilung* got a section *Tasten und Hervorhebung*.
+- **Screensaver › Photos › Source › Ambient** (HP-153): calm Pixabay scenes as video loops and/or still images, topics, *Follow the weather*, *Video quality* (automatic, 720p, 1080p, still images only). HA downloads each video once and serves it to the displays (up to 1.5 GB). Needs the Pixabay API key.
+- **Screensaver › Dashboard page › First tap switches** ([#90](https://github.com/chochb/HA-Panel/issues/90)) and **Weather on the glass**, both off by default.
+- **Dashboard › Controls › Larger touch area** (HP-157, per display): *Normal* (default), *Large* or *Off*; copied with „Apply to other displays“.
+
+### Improvements
+
+- **Structured help tooltips:** the ⓘ tooltips are split into paragraphs, choices become a bullet list; *Tap for detailed help* is a separate line. All languages, no text changes.
+- **Microphone volume as a factor** (*Default, 2× … 10×*) instead of percent. Saved values keep their effect (200 % = 2×). The entity `number.…_voice_mic_volume` now takes 1–10 – **automations that set it must use the factor** (2 instead of 200).
+- **Photos › Preview** (HP-156): *View on display* opens the screensaver preview with the chosen weather and time of day. The forecast photo and its switch are gone.
+- Wiki in all languages: timers, notifications, ambient, dashboard page options, touch area, `custom:timer-bar-card` ([#91](https://github.com/chochb/HA-Panel/issues/91)), troubleshooting app start.
+
+### Optimizations
+
+- None in the integration.
+
+### Bug fixes
+
+- **App did not come back after an app update or a power cut** ([Int#71](https://github.com/chochb/HA-Panel-Integration/issues/71)): the integration starts the app after every app update, the watchdog brings HA Panel to the front if it only runs in the background, and network adb stays on as long as the app cannot show that it starts by itself after boot (attribute `kept_for_restart` on the adb switch).
+- **Wake words 1 and 2 swapped after a Home Assistant restart** (ESPHome voice).
+- **Notification script blueprint** was rejected by Home Assistant (`Unknown selector type ui_action`) since 3.2.5.
+- **Dashboard check with stack-in-card `mode`** ([#86](https://github.com/chochb/HA-Panel/issues/86)) no longer fails with `'list' object has no attribute 'get'`.
+- **Copy offer after a change** only lists displays that really have a different value.
+
 ## 3.2.7b3
 
 Beta. Works with app 3.3.4 and later; local timers, mirroring and *Start timer* need app 3.4.6rc4. Contains 3.2.7b2.

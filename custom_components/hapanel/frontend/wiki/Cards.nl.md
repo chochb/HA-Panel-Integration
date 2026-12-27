@@ -851,7 +851,7 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.3.7**. Kaarten me
 
 #### `custom:timer-bar-card`
 
-- **Since:** app 3.4.6b9 (beta)
+- **Since:** app 3.4.6
 - **Options:** `entity`, `entities`, `name`, `icon` (`active_icon`, `pause_icon`, `waiting_icon`, `idle_icon`), `state_color`, `invert`, `layout` (`normal`, `hide_name`, `full_row`), `bar_width`, `bar_height`, `bar_radius`, `bar_background`, `bar_foreground`, `bar_direction`, `text_width`, `text_min_width`, `active_state`, `pause_state`, `waiting_state`, `state_attribute`, `state`, `guess_mode`, `duration`, `remain_time`, `start_time`, `end_time` (`attribute`, `entity`, `state`, `fixed`, `script`, `units`), `resolution`, `format`, `translations`, `tap_action`, `hold_action`, `double_tap_action`, `compressed`, `filter`, `show_empty`
 - **Not supported:** `mushroom`, `modifications`, `header_entity`, `header_secondary`, `bar_icon`, `image`, `sync_issues`, `debug`
 

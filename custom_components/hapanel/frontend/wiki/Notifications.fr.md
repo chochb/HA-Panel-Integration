@@ -115,9 +115,9 @@ data:
 
 ### Minuteurs vocaux et minuteurs d’automatisations
 
-- Les **minuteurs vocaux** (*« Mets un minuteur pizza de 5 minutes »*, app 3.4.6rc2+) apparaissent d’eux-mêmes comme activité en direct sur l’écran auquel vous avez parlé – sans automatisation. Pause, ajout de temps et annulation arrivent directement. Ils suivent les mêmes réglages (barre ou badge, économiseur, présence).
+- Les **minuteurs vocaux** (*« Mets un minuteur pizza de 5 minutes »*, app 3.4.6+) apparaissent d’eux-mêmes comme activité en direct sur l’écran auquel vous avez parlé – sans automatisation. Pause, ajout de temps et annulation arrivent directement. Ils suivent les mêmes réglages (barre ou badge, économiseur, présence).
 - **À la fin d’un minuteur vocal**, l’intégration envoie une notification en direct à l’écran où il a été réglé – simple information, sans boutons : un minuteur terminé est terminé (on le prolonge tant qu’il tourne). La toucher ou la balayer la confirme ; elle disparaît alors sur tous les écrans et `mobile_app_notification_cleared` est déclenché une fois avec `tag: timer_<8 derniers caractères de l’ID>` – p. ex. pour arrêter un script de sonnerie sur HomePods ou la TV. Réglages : *Minuteurs et activités en direct › Minuteur › Notification en fin de minuteur* (activé), *Son en fin de minuteur*, *Sonnerie* et *Bord lumineux en fin de minuteur* (désactivé). Si votre propre automatisation signale aussi les minuteurs terminés, excluez-y l’écran du minuteur, sinon il s’affiche deux fois.
-- **Modifier un minuteur vocal en cours** (app 3.4.6rc3+, intégration 3.2.7b1+) : touchez son activité en direct (barre, badge déplié ou économiseur) pour *+5 min*, *Temps restant …* (curseur, fixe le temps restant) et *Arrêter*. Ces boutons modifient le minuteur lui-même ; l’événement `mobile_app_notification_action` est déclenché comme d’habitude avec `tag: voice_timer:<id>`.
+- **Modifier un minuteur vocal en cours** (app 3.4.6+, intégration 3.2.7+) : touchez son activité en direct (barre, badge déplié ou économiseur) pour *+5 min*, *Temps restant …* (curseur, fixe le temps restant) et *Arrêter*. Ces boutons modifient le minuteur lui-même ; l’événement `mobile_app_notification_action` est déclenché comme d’habitude avec `tag: voice_timer:<id>`.
 - **Son en fin de minuteur :** *Minuteurs et activités en direct › Minuteur › Son en fin de minuteur* – *Désactivé*, *Son système*, *Alarme* ou un des sons du mot d’activation – trois fois ou jusqu’à confirmation. Via l’icône œil aussi comme entité de sélection de l’appareil, p. ex. pour le couper par automatisation en l’absence de tous.
 - Les **minuteurs** (`timer.*`) lancés par des automatisations ou scripts ne s’affichent pas d’eux-mêmes. Envoyez pour eux une activité en direct avec votre propre `tag` (compte à rebours avec `chronometer: true` + `when`), vers un ou plusieurs écrans.
 - N’envoyez pas en plus une activité en direct pour un minuteur vocal – il apparaîtrait deux fois.
@@ -127,7 +127,7 @@ data:
 
 ### Minuteurs sans la voix, sur d'autres écrans et depuis des automatisations
 
-Intégration 3.2.7b3+, app 3.4.6rc4+. Tous les réglages de minuteur se trouvent dans la zone *Minuteurs et activités en direct*, carte *Minuteur* (avant : *Voix › Affichage*).
+Intégration 3.2.7+, app 3.4.6+. Tous les réglages de minuteur se trouvent dans la zone *Minuteurs et activités en direct*, carte *Minuteur* (avant : *Voix › Affichage*).
 
 - **Démarrer sans la voix :** fonction de geste ou de touche *Démarrer un minuteur* (*Gestes et touches*), ou *Démarrer un minuteur* sur la page des réglages de l'écran. Un curseur choisit la durée.
 - **Les minuteurs locaux tournent dans l'app :** même sans connexion à Home Assistant, ils survivent à un redémarrage de l'app et ressemblent exactement aux minuteurs vocaux – activité en direct avec *+5 min*, *Temps restant …* et *Arrêt*. La notification de fin suit les réglages de minuteur de l'écran (notification, son, sonnerie, bord lumineux).
@@ -223,15 +223,15 @@ data:
 | `notification_icon`, `color` | icône et couleur de la bannière |
 | `image` | image dans la bannière (chemin HA ou URL) |
 | `actions` | boutons (`action`, `title`, `uri`) ; appuyer déclenche `mobile_app_notification_action` comme la Companion App |
-| `actions` → `behavior: duration` | le bouton ouvre d’abord une petite carte avec un curseur de durée ; l’événement contient alors aussi `duration` (secondes) (app 3.4.6rc2+) |
-| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | boutons de minuteur : nouveau minuteur nommé `timer_name` sur le `timer_list` de l’écran (durée du `duration` du bouton ou du curseur) / simple acquittement ; la notification disparaît sur tous les écrans ayant le même `tag`, l’événement est envoyé comme d’habitude. `timer_entity` optionnel choisit le `timer_list` (intégration 3.2.6b9+) |
+| `actions` → `behavior: duration` | le bouton ouvre d’abord une petite carte avec un curseur de durée ; l’événement contient alors aussi `duration` (secondes) (app 3.4.6+) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | boutons de minuteur : nouveau minuteur nommé `timer_name` sur le `timer_list` de l’écran (durée du `duration` du bouton ou du curseur) / simple acquittement ; la notification disparaît sur tous les écrans ayant le même `tag`, l’événement est envoyé comme d’habitude. `timer_entity` optionnel choisit le `timer_list` (intégration 3.2.7+) |
 | `actions_visible` | `true` affiche les boutons tout de suite au lieu d’un appui long |
 | `edge_glow` | `true` ou une couleur : le bord de l’écran pulse tant que la notification est ouverte (pas repliée) |
 | `sound_repeat` | joue le son _n_ fois (toutes les 3 s) tant que la notification est ouverte |
 | `sticky`, `timeout` | reste jusqu’au balayage / disparaît après _n_ secondes |
 | `importance` / `priority` | `high` sonne aussi quand le son est réglé sur *importantes seulement* |
 | `sound` | `true` / `false` par notification |
-| `sound` | aussi un nom : `alarm` (son d’alarme, env. 3 s) ou `blip` / `chime` / `computer` / `robot` / `click` (sons du mot d’activation ; app 3.4.6rc3+) |
+| `sound` | aussi un nom : `alarm` (son d’alarme, env. 3 s) ou `blip` / `chime` / `computer` / `robot` / `click` (sons du mot d’activation ; app 3.4.6+) |
 | `live_update`, `progress`, `progress_max` | activité en direct avec barre de progression |
 | `chronometer`, `when`, `when_relative` | activité en direct avec compte à rebours |
 | `badge` | `true` = tout de suite en badge, `false` = toujours en barre ; absent = réglage de l’écran |

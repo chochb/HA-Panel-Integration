@@ -69,9 +69,9 @@ Change photos by time, on time-of-day and on weather change, in any combination.
 | Photos | photos with clock from **one source** |
 | Dashboard page | one view of the assigned dashboard |
 
-**First tap switches** (Dashboard page only, off by default): the page stays visible, only dimmed, so a tap on a card acts right away and ends the screensaver at the same time. Off: the first tap only ends the screensaver. A dark screen always just wakes up. Needs app 3.4.6b6 or newer.
+**First tap switches** (Dashboard page only, off by default): the page stays visible, only dimmed, so a tap on a card acts right away and ends the screensaver at the same time. Off: the first tap only ends the screensaver. A dark screen always just wakes up. Needs app 3.4.6 or newer.
 
-**Weather on the glass** (Dashboard page only, off by default): the moving glass weather of the photo screensaver (drops, snow, fog, hail, lightning, sun, stars) lies over the dimmed page and follows the screensaver's weather entity and the time of day. Taps still reach the page. Costs some performance on weak displays. Needs app 3.4.6b7 or newer.
+**Weather on the glass** (Dashboard page only, off by default): the moving glass weather of the photo screensaver (drops, snow, fog, hail, lightning, sun, stars) lies over the dimmed page and follows the screensaver's weather entity and the time of day. Taps still reach the page. Costs some performance on weak displays. Needs app 3.4.6 or newer.
 
 Tapping the weather or the media block opens the matching more-info dialog. Live activities and badges can show on the
 screensaver ([Notifications](Notifications.md)).

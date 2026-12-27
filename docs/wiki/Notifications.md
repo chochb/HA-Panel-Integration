@@ -115,9 +115,9 @@ data:
 
 ### Voice timers and timers from automations
 
-- **Voice timers** (*“Set a pizza timer for 5 minutes”*, app 3.4.6rc2+) appear by themselves as a live activity on the display you spoke to – no automation needed. Pause, add time and cancel arrive directly. They follow the same settings (bar or badge, screensaver, presence).
+- **Voice timers** (*“Set a pizza timer for 5 minutes”*, app 3.4.6+) appear by themselves as a live activity on the display you spoke to – no automation needed. Pause, add time and cancel arrive directly. They follow the same settings (bar or badge, screensaver, presence).
 - **When a voice timer ends**, the integration sends a live notification to the display the timer was set on – just the information, no buttons: an ended timer is done (extend it while it runs). Tapping or swiping it confirms it; it then disappears on every display and `mobile_app_notification_cleared` fires once with `tag: timer_<last 8 characters of the timer ID>` – e.g. to stop a ringing script on HomePods or the TV. Settings: *Timers & live activities › Timer › Notification when a timer ends* (on by default), *Timer end sound*, *Timer end ringing* (short or until confirmed) and *Edge glow when a timer ends* (off by default). If your own automation also reports finished timers, leave out the display the timer was set on, otherwise it shows twice.
-- **Change a running voice timer** (app 3.4.6rc3+, integration 3.2.7b1+): tap its live activity (bar, expanded badge or on the screensaver) for *+5 min*, *Time left …* (slider, sets the remaining time) and *Stop*. These buttons change the running timer itself; the button event `mobile_app_notification_action` fires as usual with `tag: voice_timer:<id>`.
+- **Change a running voice timer** (app 3.4.6+, integration 3.2.7+): tap its live activity (bar, expanded badge or on the screensaver) for *+5 min*, *Time left …* (slider, sets the remaining time) and *Stop*. These buttons change the running timer itself; the button event `mobile_app_notification_action` fires as usual with `tag: voice_timer:<id>`.
 - **Timer end sound:** *Timers & live activities › Timer › Timer end sound* – *Off*, *System sound*, *Alarm* or one of the wake word tones – three times or until confirmed. Via the eye icon also as a select entity on the device, e.g. to switch it off by automation when nobody is home.
 - **Timer helpers** (`timer.*`) started by automations or scripts are not shown by themselves. Send a live activity with your own `tag` for them (countdown with `chronometer: true` + `when`), to one display or several.
 - Do not send a live activity for a voice timer in addition – it would show twice.
@@ -127,7 +127,7 @@ data:
 
 ### Timers without voice, on other displays and from automations
 
-Integration 3.2.7b3+, app 3.4.6rc4+. All timer settings are in the area *Timers & live activities*, card *Timer* (before: *Voice › Display*).
+Integration 3.2.7+, app 3.4.6+. All timer settings are in the area *Timers & live activities*, card *Timer* (before: *Voice › Display*).
 
 - **Start without voice:** gesture or key function *Start timer* (*Gestures and keys*), or *Start timer* on the display's settings page. A slider picks the duration.
 - **Local timers run in the app:** they also run without a connection to Home Assistant, survive an app restart and look exactly like voice timers – live activity with *+5 min*, *Time left …* and *Stop*. The end notification follows the display's timer settings (notification, sound, ringing, edge glow).
@@ -223,15 +223,15 @@ data:
 | `notification_icon`, `color` | icon and colour of the banner |
 | `image` | picture in the banner (HA path or URL) |
 | `actions` | buttons (`action`, `title`, `uri`); pressing fires `mobile_app_notification_action` like the Companion App |
-| `actions` → `behavior: duration` | the button first opens a small card with a duration slider; the event then also carries `duration` (seconds) (app 3.4.6rc2+) |
-| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | timer buttons: start a new timer named `timer_name` on the display's `timer_list` (duration from `duration` of the button or the slider) / just acknowledge; the notification disappears on every display with the same `tag`, the event fires as usual. Optional `timer_entity` picks the `timer_list` (integration 3.2.6b9+) |
+| `actions` → `behavior: duration` | the button first opens a small card with a duration slider; the event then also carries `duration` (seconds) (app 3.4.6+) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | timer buttons: start a new timer named `timer_name` on the display's `timer_list` (duration from `duration` of the button or the slider) / just acknowledge; the notification disappears on every display with the same `tag`, the event fires as usual. Optional `timer_entity` picks the `timer_list` (integration 3.2.7+) |
 | `actions_visible` | `true` shows the buttons right away instead of on hold |
 | `edge_glow` | `true` or a colour: the screen edge pulses while the notification is open (not when collapsed) |
 | `sound_repeat` | play the sound _n_ times (every 3 s) while the notification is open |
 | `sticky`, `timeout` | stays until dismissed / disappears after _n_ seconds |
 | `importance` / `priority` | `high` notifications still sound when the sound is set to *important only* |
 | `sound` | `true` / `false` per notification |
-| `sound` | also a name: `alarm` (alarm sound, about 3 s) or `blip` / `chime` / `computer` / `robot` / `click` (wake word tones; app 3.4.6rc3+) |
+| `sound` | also a name: `alarm` (alarm sound, about 3 s) or `blip` / `chime` / `computer` / `robot` / `click` (wake word tones; app 3.4.6+) |
 | `live_update`, `progress`, `progress_max` | live activity with progress bar |
 | `chronometer`, `when`, `when_relative` | live activity with countdown |
 | `badge` | `true` = live badge right away, `false` = always as bar; omit = display setting |

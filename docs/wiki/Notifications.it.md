@@ -115,9 +115,9 @@ data:
 
 ### Timer vocali e timer da automazioni
 
-- I **timer vocali** (*«Imposta un timer pizza di 5 minuti»*, app 3.4.6rc2+) appaiono da soli come attività live sul display a cui hai parlato – senza automazione. Pausa, tempo in più e annullamento arrivano direttamente. Seguono le stesse impostazioni (barra o badge, screensaver, presenza).
+- I **timer vocali** (*«Imposta un timer pizza di 5 minuti»*, app 3.4.6+) appaiono da soli come attività live sul display a cui hai parlato – senza automazione. Pausa, tempo in più e annullamento arrivano direttamente. Seguono le stesse impostazioni (barra o badge, screensaver, presenza).
 - **Alla fine di un timer vocale** l’integrazione invia una notifica live al display su cui è stato impostato – solo informazione, senza pulsanti: un timer scaduto è finito (si prolunga mentre è in corso). Toccarla o scorrerla la conferma; sparisce allora su tutti i display e `mobile_app_notification_cleared` arriva una volta con `tag: timer_<ultimi 8 caratteri dell’ID>` – ad es. per fermare uno script che suona su HomePod o TV. Impostazioni: *Timer e attività live › Timer › Notifica a fine timer* (attiva), *Suono a fine timer*, *Squillo* e *Bordo luminoso a fine timer* (spento). Se una tua automazione segnala anche i timer scaduti, escludi lì il display del timer, altrimenti compare due volte.
-- **Modificare un timer vocale in corso** (app 3.4.6rc3+, integrazione 3.2.7b1+): tocca la sua attività live (barra, badge aperto o salvaschermo) per *+5 min*, *Tempo rimanente …* (cursore, imposta il tempo rimanente) e *Ferma*. Questi pulsanti modificano il timer stesso; l’evento `mobile_app_notification_action` arriva come sempre con `tag: voice_timer:<id>`.
+- **Modificare un timer vocale in corso** (app 3.4.6+, integrazione 3.2.7+): tocca la sua attività live (barra, badge aperto o salvaschermo) per *+5 min*, *Tempo rimanente …* (cursore, imposta il tempo rimanente) e *Ferma*. Questi pulsanti modificano il timer stesso; l’evento `mobile_app_notification_action` arriva come sempre con `tag: voice_timer:<id>`.
 - **Suono a fine timer:** *Timer e attività live › Timer › Suono a fine timer* – *Spento*, *Suono di sistema*, *Sveglia* o uno dei suoni della parola di attivazione – tre volte o fino alla conferma. Con l’icona occhio anche come entità di selezione del dispositivo, ad es. per spegnerlo con un’automazione quando non c’è nessuno.
 - Gli **helper timer** (`timer.*`) avviati da automazioni o script non appaiono da soli. Per loro invia un’attività live con un tuo `tag` (conto alla rovescia con `chronometer: true` + `when`), a uno o più display.
 - Non inviare in più un’attività live per un timer vocale – apparirebbe due volte.
@@ -127,7 +127,7 @@ data:
 
 ### Timer senza voce, su altri display e da automazioni
 
-Integrazione 3.2.7b3+, app 3.4.6rc4+. Tutte le impostazioni dei timer sono nell'area *Timer e attività live*, scheda *Timer* (prima: *Voce › Visualizzazione*).
+Integrazione 3.2.7+, app 3.4.6+. Tutte le impostazioni dei timer sono nell'area *Timer e attività live*, scheda *Timer* (prima: *Voce › Visualizzazione*).
 
 - **Avviare senza voce:** funzione gesto o tasto *Avvia timer* (*Gesti e tasti*), oppure *Avvia timer* nella pagina impostazioni del display. Un cursore sceglie la durata.
 - **I timer locali funzionano nell'app:** anche senza connessione a Home Assistant, sopravvivono a un riavvio dell'app e appaiono esattamente come i timer vocali: attività live con *+5 min*, *Tempo rimanente …* e *Stop*. L'avviso di fine segue le impostazioni timer del display (avviso, suono, squillo, bordo luminoso).
@@ -223,15 +223,15 @@ data:
 | `notification_icon`, `color` | icona e colore del banner |
 | `image` | immagine nel banner (percorso HA o URL) |
 | `actions` | pulsanti (`action`, `title`, `uri`); premere lancia `mobile_app_notification_action` come la Companion App |
-| `actions` → `behavior: duration` | il pulsante apre prima una piccola scheda con un cursore della durata; l’evento contiene poi anche `duration` (secondi) (app 3.4.6rc2+) |
-| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | pulsanti timer: nuovo timer chiamato `timer_name` sul `timer_list` del display (durata da `duration` del pulsante o dal cursore) / solo conferma; la notifica scompare su tutti i display con lo stesso `tag`, l’evento arriva come sempre. `timer_entity` opzionale sceglie il `timer_list` (integrazione 3.2.6b9+) |
+| `actions` → `behavior: duration` | il pulsante apre prima una piccola scheda con un cursore della durata; l’evento contiene poi anche `duration` (secondi) (app 3.4.6+) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | pulsanti timer: nuovo timer chiamato `timer_name` sul `timer_list` del display (durata da `duration` del pulsante o dal cursore) / solo conferma; la notifica scompare su tutti i display con lo stesso `tag`, l’evento arriva come sempre. `timer_entity` opzionale sceglie il `timer_list` (integrazione 3.2.7+) |
 | `actions_visible` | `true` mostra subito i pulsanti invece che tenendo premuto |
 | `edge_glow` | `true` o un colore: il bordo dello schermo pulsa finché la notifica è aperta (non richiusa) |
 | `sound_repeat` | suona _n_ volte (ogni 3 s) finché la notifica è aperta |
 | `sticky`, `timeout` | resta finché non scorri via / sparisce dopo _n_ secondi |
 | `importance` / `priority` | `high` suona anche con suono su *solo importanti* |
 | `sound` | `true` / `false` per notifica |
-| `sound` | anche un nome: `alarm` (sveglia, circa 3 s) o `blip` / `chime` / `computer` / `robot` / `click` (suoni della parola di attivazione; app 3.4.6rc3+) |
+| `sound` | anche un nome: `alarm` (sveglia, circa 3 s) o `blip` / `chime` / `computer` / `robot` / `click` (suoni della parola di attivazione; app 3.4.6+) |
 | `live_update`, `progress`, `progress_max` | attività live con barra di avanzamento |
 | `chronometer`, `when`, `when_relative` | attività live con conto alla rovescia |
 | `badge` | `true` = subito come badge, `false` = sempre come barra; omesso = impostazione del display |

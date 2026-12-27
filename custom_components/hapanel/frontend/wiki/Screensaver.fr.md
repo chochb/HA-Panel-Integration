@@ -69,9 +69,9 @@ Changement de photo selon le temps, au changement de moment de la journée et de
 | Photos | photos avec horloge d’**une source** |
 | Vue du tableau de bord | une vue du tableau de bord attribué |
 
-**Le premier appui agit** (vue du tableau de bord uniquement, désactivé par défaut) : la vue reste visible, seulement assombrie ; un appui sur une carte agit donc immédiatement et termine en même temps l’écran de veille. Désactivé : le premier appui termine seulement l’écran de veille. Un écran éteint est toujours seulement réveillé. Nécessite l’app 3.4.6b6 ou plus récente.
+**Le premier appui agit** (vue du tableau de bord uniquement, désactivé par défaut) : la vue reste visible, seulement assombrie ; un appui sur une carte agit donc immédiatement et termine en même temps l’écran de veille. Désactivé : le premier appui termine seulement l’écran de veille. Un écran éteint est toujours seulement réveillé. Nécessite l’app 3.4.6 ou plus récente.
 
-**Météo sur la vitre** (vue du tableau de bord uniquement, désactivé par défaut) : la météo animée sur vitre de l’économiseur photo (gouttes, neige, brouillard, grêle, éclairs, soleil, étoiles) se superpose à la vue assombrie et suit l’entité météo de l’écran de veille et le moment de la journée. Les appuis atteignent toujours la vue. Demande un peu de puissance sur les écrans peu performants. Nécessite l’app 3.4.6b7 ou plus récente.
+**Météo sur la vitre** (vue du tableau de bord uniquement, désactivé par défaut) : la météo animée sur vitre de l’économiseur photo (gouttes, neige, brouillard, grêle, éclairs, soleil, étoiles) se superpose à la vue assombrie et suit l’entité météo de l’écran de veille et le moment de la journée. Les appuis atteignent toujours la vue. Demande un peu de puissance sur les écrans peu performants. Nécessite l’app 3.4.6 ou plus récente.
 
 Toucher la météo ou le bloc média ouvre la boîte de dialogue plus d’infos correspondante. Les activités en direct et
 badges peuvent s’afficher sur l’écran de veille ([Notifications](Notifications.md)).
