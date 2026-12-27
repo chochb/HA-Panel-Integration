@@ -10,6 +10,7 @@ Beta. Works with app 3.3.4 and later; *Ambient* needs app 3.4.6b4. Contains 3.2.
 ### Bugfixes
 
 - **Dashboard check with stack-in-card** (#86 in the app repo): a `custom:stack-in-card` that sets `mode` no longer makes the whole dashboard check fail with `'list' object has no attribute 'get'` (and its Repairs entry no longer disappears). A value rule given as a plain list is read as the list of allowed values; app 3.4.6b5 also sends the usual format.
+- **Notification script blueprint**: Home Assistant no longer rejects the notification script blueprint (`Invalid blueprint: Unknown selector type ui_action`); tap and hold actions now use an object selector.
 
 ## 3.2.6b2
 
