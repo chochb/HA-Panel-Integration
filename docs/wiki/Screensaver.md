@@ -39,6 +39,8 @@ After the idle delay, the screensaver replaces the dashboard with a clock, photo
 
 Screen › Timing controls when the screensaver starts and when the screen turns off. Info entities show items such as the next appointment, pending tasks or sensor readings; media players appear only during playback. Use ↑/↓ next to an entity to change the order in which they appear.
 
+**Occasion animations** (app 3.4.7+, integration 3.2.8+): now and then a short, funny animation over the clock or photos – a snowman in winter, fireworks on New Year's Eve, the Easter bunny, pumpkins and bats for Halloween, Santa Claus in Advent and at Christmas, confetti at carnival, cake and confetti on birthdays with “Happy birthday, Anna!”. Birthdays come from the calendars you pick: events with “Birthday” (or “Geburtstag”) in the title. Priority: birthday, then holiday, then season. *Interval* sets the minutes between two animations; they rest at night (except the New Year's Eve fireworks) and in the modes *Do not disturb* and *Sleep*. *Test animation* plays one right away while the screensaver runs. The animations come from LottieFiles (Lottie Simple License) and are delivered by the integration, not by the app. *Also over the dashboard* plays them now and then over the dashboard page as well, while the screensaver is off (own interval, default 60 minutes): only characters in a corner or across the screen, no full-screen effects, and taps go through to the dashboard. While a weather animation runs in the screensaver, full-screen effects are skipped too.
+
 <!-- /help:screensaver -->
 
 <!-- help:photos -->

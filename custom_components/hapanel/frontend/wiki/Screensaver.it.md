@@ -39,6 +39,8 @@ Dopo il ritardo di inattività, il salvaschermo sostituisce la plancia con un or
 
 Schermo › Tempi controlla quando parte lo screensaver e quando si spegne lo schermo. Le entità informative mostrano ad esempio il prossimo appuntamento, le attività in sospeso o le letture dei sensori; i lettori multimediali appaiono solo durante la riproduzione. Con ↑/↓ accanto a un’entità cambi l’ordine in cui appaiono.
 
+**Animazioni per le occasioni** (app 3.4.7+, integrazione 3.2.8+): ogni tanto un'animazione breve e divertente sopra l'orologio o le foto – un pupazzo di neve d'inverno, fuochi d'artificio a San Silvestro, il coniglio pasquale, zucche e pipistrelli per Halloween, Babbo Natale in Avvento e a Natale, coriandoli a Carnevale, torta e coriandoli ai compleanni con «Buon compleanno, Anna!». I compleanni arrivano dai calendari scelti: eventi con «Compleanno» o «Birthday» nel titolo. Priorità: compleanno, poi festività, poi stagione. *Intervallo* imposta i minuti tra due animazioni; di notte riposano (tranne i fuochi di San Silvestro) e nelle modalità *Non disturbare* e *Notte*. *Prova animazione* ne riproduce subito una mentre lo screensaver è attivo. Le animazioni provengono da LottieFiles (Lottie Simple License) e le fornisce l'integrazione, non l'app. *Anche sulla dashboard* le riproduce ogni tanto anche sulla pagina della dashboard quando il salvaschermo è spento (intervallo proprio, predefinito 60 minuti): solo personaggi in un angolo o che attraversano lo schermo, niente effetti a schermo intero, e i tocchi arrivano alla dashboard. Durante un'animazione meteo nel salvaschermo anche gli effetti a schermo intero vengono saltati.
+
 <!-- /help:screensaver -->
 
 <!-- help:photos -->

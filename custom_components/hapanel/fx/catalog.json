@@ -1,0 +1,173 @@
+[
+ {
+  "id": "snowman_wave",
+  "occasion": "winter",
+  "mode": "corner",
+  "w": 500,
+  "h": 500,
+  "seconds": 1.4,
+  "size": 68738
+ },
+ {
+  "id": "snowman_snow",
+  "occasion": "winter",
+  "mode": "corner",
+  "w": 3000,
+  "h": 2000,
+  "seconds": 5.0,
+  "size": 274515
+ },
+ {
+  "id": "snowfall",
+  "occasion": "winter",
+  "mode": "full",
+  "w": 1500,
+  "h": 800,
+  "seconds": 10.38,
+  "size": 130879
+ },
+ {
+  "id": "santa_sleigh",
+  "occasion": "christmas",
+  "mode": "fly",
+  "w": 800.0,
+  "h": 600.0,
+  "seconds": 1.17,
+  "size": 55417
+ },
+ {
+  "id": "santa_wave",
+  "occasion": "christmas",
+  "mode": "corner",
+  "w": 972.0,
+  "h": 950.0,
+  "seconds": 2.04,
+  "size": 71988
+ },
+ {
+  "id": "santa_chimney",
+  "occasion": "christmas",
+  "mode": "corner",
+  "w": 1080,
+  "h": 1080,
+  "seconds": 4.03,
+  "size": 123905
+ },
+ {
+  "id": "fireworks_gold",
+  "occasion": "newyear",
+  "mode": "full",
+  "w": 800.0,
+  "h": 800.0,
+  "seconds": 3.02,
+  "size": 7236
+ },
+ {
+  "id": "fireworks_ring",
+  "occasion": "newyear",
+  "mode": "full",
+  "w": 1000,
+  "h": 1000,
+  "seconds": 2.29,
+  "size": 17379
+ },
+ {
+  "id": "fireworks_mix",
+  "occasion": "newyear",
+  "mode": "full",
+  "w": 512.0,
+  "h": 512.0,
+  "seconds": 2.43,
+  "size": 65416
+ },
+ {
+  "id": "pumpkin_cat",
+  "occasion": "halloween",
+  "mode": "corner",
+  "w": 1000.0,
+  "h": 1000.0,
+  "seconds": 6.71,
+  "size": 93456
+ },
+ {
+  "id": "pumpkin_funny",
+  "occasion": "halloween",
+  "mode": "corner",
+  "w": 1000,
+  "h": 1000,
+  "seconds": 3.12,
+  "size": 64441
+ },
+ {
+  "id": "bats",
+  "occasion": "halloween",
+  "mode": "fly",
+  "w": 1024.0,
+  "h": 1024.0,
+  "seconds": 0.82,
+  "size": 12668
+ },
+ {
+  "id": "spider",
+  "occasion": "halloween",
+  "mode": "hang",
+  "w": 1024.0,
+  "h": 1024.0,
+  "seconds": 6.0,
+  "size": 17728
+ },
+ {
+  "id": "bunny_wave",
+  "occasion": "easter",
+  "mode": "corner",
+  "w": 1000,
+  "h": 1000,
+  "seconds": 2.02,
+  "size": 115358
+ },
+ {
+  "id": "chick_egg",
+  "occasion": "easter",
+  "mode": "corner",
+  "w": 512.0,
+  "h": 512.0,
+  "seconds": 3.0,
+  "size": 37213
+ },
+ {
+  "id": "rabbit_run",
+  "occasion": "easter",
+  "mode": "walk",
+  "w": 1377.0,
+  "h": 1377.0,
+  "seconds": 6.9,
+  "size": 114018
+ },
+ {
+  "id": "cake_candles",
+  "occasion": "birthday",
+  "mode": "corner",
+  "w": 372,
+  "h": 372,
+  "seconds": 1.6,
+  "size": 285093
+ },
+ {
+  "id": "cake_happy",
+  "occasion": "birthday",
+  "mode": "corner",
+  "w": 1080,
+  "h": 1080,
+  "seconds": 4.0,
+  "size": 71604
+ },
+ {
+  "id": "confetti",
+  "occasion": "birthday",
+  "mode": "full",
+  "w": 3240.0,
+  "h": 3240.0,
+  "seconds": 2.75,
+  "size": 66707
+ }
+]

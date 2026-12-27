@@ -39,6 +39,8 @@ Po czasie bezczynności wygaszacz zastępuje dashboard zegarem, zdjęciami lub w
 
 Ekran › Czas określa, kiedy uruchamia się wygaszacz i kiedy ekran się wyłącza. Encje informacyjne pokazują np. następne spotkanie, zadania do wykonania lub odczyty czujników; odtwarzacze multimediów pojawiają się tylko podczas odtwarzania. Strzałkami ↑/↓ obok encji zmieniasz kolejność ich wyświetlania.
 
+**Animacje okolicznościowe** (aplikacja 3.4.7+, integracja 3.2.8+): od czasu do czasu krótka, zabawna animacja nad zegarem lub zdjęciami – bałwan zimą, fajerwerki w sylwestra, zajączek wielkanocny, dynie i nietoperze na Halloween, Święty Mikołaj w adwencie i na Boże Narodzenie, konfetti w karnawale, tort i konfetti w urodziny z napisem „Wszystkiego najlepszego, Anna!”. Urodziny pochodzą z wybranych kalendarzy: wydarzenia ze słowem „Urodziny” lub „Birthday” w tytule. Kolejność: urodziny, potem święto, potem pora roku. *Odstęp* ustala minuty między dwiema animacjami; w nocy odpoczywają (poza sylwestrowymi fajerwerkami) oraz w trybach *Nie przeszkadzać* i *Sen*. *Testuj animację* od razu odtwarza jedną, gdy działa wygaszacz. Animacje pochodzą z LottieFiles (Lottie Simple License) i dostarcza je integracja, nie aplikacja. *Także nad pulpitem* odtwarza je od czasu do czasu także nad stroną pulpitu, gdy wygaszacz jest wyłączony (własny odstęp, domyślnie 60 minut): tylko postacie w rogu lub przechodzące przez ekran, bez efektów pełnoekranowych, a dotknięcia trafiają do pulpitu. Gdy w wygaszaczu działa animacja pogody, efekty pełnoekranowe też są pomijane.
+
 <!-- /help:screensaver -->
 
 <!-- help:photos -->

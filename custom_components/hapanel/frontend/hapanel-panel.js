@@ -3674,7 +3674,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.agenda_keep_overdue": c("Termine & To-dos", "Überfällige behalten"), "saver.agenda_max": c("Termine & To-dos", "Höchstens"),
       "saver.agenda_days_ahead": c("Termine & To-dos", "Tage voraus"), "saver.agenda_style": c("Termine & To-dos", "Aussehen"), "saver.agenda_tap": c("Termine & To-dos", "Beim Antippen"), "saver.agenda_sources": c("Termine & To-dos", "Je Kalender / Liste"), "saver.media": t("Medien"), "saver.media_content": c("Wiedergabe", "Inhalt"),
       "saver.media_cover": t("Cover anzeigen"), "saver.music_view": t("Ansicht „Wiedergabe läuft“"), "saver.music_auto": t("Bei Wiedergabe automatisch einschalten"), "saver.music_entities": t("Auslösen durch"), "saver.music_bg": c("Ansicht „Wiedergabe läuft“", "Hintergrund"), "saver.music_glass": t("Glas abdunkeln"), "saver.music_photo_tint": t("Cover-Verlauf"), "saver.music_no_cover_photo": t("Ohne Cover: Schoner-Foto"), "saver.music_apps": t("Nur bei Apps"), "saver.music_clock_pos": t("Position Uhr"), "saver.music_weather_pos": t("Position Wetter"), "saver.gestures": t("Gesten im Schoner"), "saver.gesture_actions": c("Gesten im Schoner", "Aktion"),
-      "saver.dim": t("Helligkeit im Schoner"), "saver.burn_shift": t("Einbrennschutz"), "saver.music_badges_pos": c("Ansicht „Wiedergabe läuft“", "Live-Badges"), "saver.music_source": c("Wiedergabe", "Radio, Playlist, Album"), "saver.music_source_style": c("Radio, Playlist, Album", "Anzeigen als"), "saver.music_source_pos": c("Radio, Playlist, Album", "Position am Cover"), "saver.music_source_edge": c("Radio, Playlist, Album", "Auf dem Rand"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
+      "saver.dim": t("Helligkeit im Schoner"), "saver.fx": t("Anlass-Animationen"), "saver.fx_kinds": c("Anlass-Animationen", "Anlässe"), "saver.fx_holidays": c("Anlass-Animationen", "Feiertage"), "saver.fx_calendars": c("Anlass-Animationen", "Geburtstagskalender"), "saver.fx_interval": c("Anlass-Animationen", "Abstand"), "saver.fx_night": c("Anlass-Animationen", "Auch nachts"), "saver.fx_dash": c("Anlass-Animationen", "Auch über dem Dashboard"), "saver.fx_dash_interval": c("Anlass-Animationen", "Abstand am Dashboard"), "saver.burn_shift": t("Einbrennschutz"), "saver.music_badges_pos": c("Ansicht „Wiedergabe läuft“", "Live-Badges"), "saver.music_source": c("Wiedergabe", "Radio, Playlist, Album"), "saver.music_source_style": c("Radio, Playlist, Album", "Anzeigen als"), "saver.music_source_pos": c("Radio, Playlist, Album", "Position am Cover"), "saver.music_source_edge": c("Radio, Playlist, Album", "Auf dem Rand"), "saver.positions": t("Anordnung"), "saver.sizes": c("Anordnung", "Größe"),
       "saver.photo_source": c("Fotos", "Quelle"), "saver.photos": c("Fotos", "Ordner"), "saver.photo_entities": t("Foto-Entitäten"), "saver.entity_layout": c("Bildentitäten", "Anzeige"),
       "saver.entity_refresh": t("Bild aktualisieren"), "saver.photo_fit": t("Bildausschnitt"), "saver.weather_source": t("Fotoquelle"), "saver.photo_motifs": c("Wetter", "Motiv"), "saver.photo_season": t("Jahreszeit und Region"),
       "saver.motif_topics": t("Motiv"), "saver.ambient_topics": c("Ambient", "Themen"), "saver.ambient_kind": c("Ambient", "Inhalt"), "saver.ambient_weather": c("Ambient", "Dem Wetter folgen"), "saver.ambient_quality": c("Ambient", "Videoqualität"), "saver.change_timer": t("Nach Zeit"), "saver.photo_interval": t("Wechsel nach"), "saver.change_phase": t("Bei Tageszeitwechsel"),
@@ -4042,6 +4042,38 @@ class HaPanelPanel extends HTMLElement {
         gRows.push(this._sub(this._row(l, null, this._select(ga[k] || GD[k], GA, (x) => save({ gesture_actions: { ...GD, ...ga, [k]: x } })))));
       gRows.push(this._el("div", { class: "muted" }, this._t("„An HA senden“ löst die Ereignis-Entität Wischen bzw. Tippen aus (z. B. „Im Bildschirmschoner nach links wischen“).")));
     }
+    // ab 3.2.8 (App ab 3.4.7): lustige Anlass-Animationen über Uhr oder Fotos – Jahreszeit, Feiertage, Geburtstage
+    const FXK = [["season", this._t("Jahreszeit")], ["holiday", this._t("Feiertage")], ["birthday", this._t("Geburtstage")]];
+    const FXH = [["newyear", this._t("Silvester und Neujahr")], ["carnival", this._t("Karneval")], ["easter", this._t("Ostern")], ["halloween", this._t("Halloween")],
+      ["advent", this._t("Advent und Nikolaus")], ["christmas", this._t("Weihnachten")]];
+    const fxKinds = v.fx_kinds || ["season", "holiday", "birthday"];
+    const fxRows = [this._row(this._t("Anlass-Animationen"), { help: this._t("Ab und zu eine kurze, lustige Animation über Uhr oder Fotos: Schneemann im Winter, Feuerwerk an Silvester, Osterhase, Kürbisse zu Halloween, Weihnachtsmann, Torte und Konfetti am Geburtstag. Nicht nachts und nicht in den Modi „Nicht stören“ und „Schlafen“.") },
+      this._toggle(!!v.fx, (on) => save({ fx: on })))];
+    if (v.fx) {
+      fxRows.push(this._sub(this._row(this._t("Anlässe"), { help: this._t("Vorrang: Geburtstag vor Feiertag vor Jahreszeit. Jahreszeit hat bisher nur Winter-Motive (nicht in den Tropen; auf der Südhalbkugel im Juni bis August).") },
+        this._multi("fx_kinds", fxKinds, FXK, (x) => save({ fx_kinds: x })))));
+      if (fxKinds.includes("holiday")) fxRows.push(this._sub(this._row(this._t("Feiertage"), null,
+        this._multi("fx_holidays", v.fx_holidays || FXH.map(([k]) => k), FXH, (x) => save({ fx_holidays: x })))));
+      if (fxKinds.includes("birthday")) {
+        fxRows.push(this._el("h4", { class: "subh" }, this._t("Geburtstagskalender")));
+        fxRows.push(this._el("div", { class: "muted" }, this._t("Termine mit „Geburtstag“ oder „Birthday“ im Titel, z. B. „Geburtstag Anna“. Der Name steht dann im Glückwunsch.")));
+        fxRows.push(...this._entList([...(v.fx_calendars || [])], 8, ["calendar"], (x) => save({ fx_calendars: x })));
+      }
+      fxRows.push(this._sub(this._row(this._t("Abstand"), { help: this._t("Minuten zwischen zwei Animationen, solange der Schoner läuft. Die erste kommt kurz nach dem Start.") }, num("fx_interval", 1, 240, 1, "min"))));
+      fxRows.push(this._sub(this._row(this._t("Auch nachts"), { help: this._t("Sonst ruhen die Animationen nachts (nach Sonnenstand). Das Feuerwerk an Silvester läuft immer.") },
+        this._toggle(!!v.fx_night, (on) => save({ fx_night: on })))));
+      // ab 3.2.8b2 (App ab 3.4.7b4): auch über der Dashboard-Seite, eigener Abstand
+      fxRows.push(this._sub(this._row(this._t("Auch über dem Dashboard"), { help: this._t("Ab und zu auch über der Dashboard-Seite, wenn der Schoner aus ist. Nur Figuren in der Ecke oder quer über den Bildschirm, kein Vollbild; Tippen geht an das Dashboard durch.") },
+        this._toggle(!!v.fx_dash, (on) => save({ fx_dash: on })))));
+      if (v.fx_dash) fxRows.push(this._sub(this._row(this._t("Abstand am Dashboard"), { help: this._t("Minuten zwischen zwei Animationen über dem Dashboard.") }, num("fx_dash_interval", 1, 240, 1, "min"))));
+      const tryFx = this._select(this._fxTest || "", [["", this._t("– wählen –")], ["winter", this._t("Winter")], ...FXH, ["birthday", this._t("Geburtstag")]],
+        (x) => { this._fxTest = x; if (x) this._call({ type: "hapanel/config/saver_next", device_id: d.id, fx: x }); });
+      tryFx.setAttribute("aria-label", this._t("Animation testen"));
+      fxRows.push(this._row(this._t("Animation testen"), { help: this._t("Spielt die Animation sofort am Display: im Schoner oder, wenn er aus ist, über dem Dashboard.") }, tryFx));
+    }
+    const fxTile = v.content !== "dashboard" ? { id: "fx", icon: "mdi:party-popper", color: "var(--pink-color, #e91e63)", title: this._t("Anlass-Animationen"),
+      ids: ["saver.fx", "saver.fx_kinds", "saver.fx_holidays", "saver.fx_calendars", "saver.fx_interval", "saver.fx_night", "saver.fx_dash", "saver.fx_dash_interval"],
+      sum: v.fx ? FXK.filter(([k]) => fxKinds.includes(k)).map(([, l]) => l).join(", ") : this._t("aus"), rows: fxRows } : null;
     const mainAdv = [...widgets,
       { id: "gestures", icon: "mdi:gesture-swipe", color: "var(--green-color, #4caf50)", title: this._t("Gesten im Schoner"), ids: ["saver.gestures", "saver.gesture_actions"],
         sum: gLock ? this._t("Gesperrt") : v.gestures !== false ? this._t("an") : this._t("aus"), rows: gRows },
@@ -4053,7 +4085,7 @@ class HaPanelPanel extends HTMLElement {
           this._el("button", { class: "t", onclick: () => save({ positions: {}, sizes: {} }) }, this._t("Zurücksetzen"))),
           // ab 3.2.5 (App ab 3.4.5, HP-154): Inhalt wandert nur noch auf Wunsch
           this._row(this._t("Einbrennschutz"), { help: this._t("Verschiebt Uhr und Infos jede Minute um einige Pixel. Nur für OLED-Bildschirme nötig; die Shelly-Displays haben LCD.") },
-            this._toggle(!!v.burn_shift, (on) => save({ burn_shift: on })))] } : null];
+            this._toggle(!!v.burn_shift, (on) => save({ burn_shift: on })))] } : null, fxTile];
     const content = this._box(this._t("Bildschirmschoner"), this._t("Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Wann er kommt: Bildschirm › Zeitablauf."),
       main, ["saver-main", mainAdv]);
     this._sec(content, ["saver.after", "saver.content", "saver.view", "saver.tap_through", "saver.page_weather"], this._t("Bildschirmschoner"));

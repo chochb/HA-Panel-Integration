@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.8b2
+
+Beta. Works with app 3.3.4 and later; *Occasion animations* need app 3.4.7b4. Contains 3.2.8b1.
+
+### New features
+
+- **Occasion animations in the screensaver:** new tile *Occasion animations* under Screensaver. Now and then a short, funny animation plays over the clock or photos: a snowman in winter, fireworks on New Year's Eve (18:00 to 03:00), the Easter bunny (Good Friday to Easter Monday), pumpkins, bats and a spider for Halloween (25 to 31 October), Santa Claus in Advent and at Christmas, confetti at carnival, cake and confetti on birthdays with the name from the chosen birthday calendars (events with “Birthday”, “Geburtstag” and the like in the title). Choose occasions and holidays, the interval in minutes and whether they also play at night; *Test animation* plays one right away (over the dashboard if the screensaver is off). *Also over the dashboard* (default off, own interval, default 60 min) plays them over the dashboard page too: only characters in a corner or across the screen, no full-screen effects, taps go through. While a weather animation runs, full-screen effects are skipped. Priority: birthday, holiday, season; winter is mirrored in the southern hemisphere and skipped in the tropics. 19 animations from LottieFiles (Lottie Simple License, list with creators in `fx/README.md`), delivered by the integration at `/api/hapanel/fx/`. Wiki *Screensaver* in all languages.
+
+
 ## 3.2.8b1
 
 Beta. Works with app 3.3.4 and later; timers ringing in *Do not disturb* and *Sleep* need app 3.4.7b2.
