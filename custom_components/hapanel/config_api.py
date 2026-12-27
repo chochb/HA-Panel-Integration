@@ -481,7 +481,7 @@ async def ws_config_voice(hass: HomeAssistant, connection: websocket_api.ActiveC
 
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/voice_preview", vol.Required("device_id"): str,
-                                  vol.Required("tone"): vol.In(assist_satellite.TONES),
+                                  vol.Required("tone"): vol.In((*assist_satellite.TONES, "default", "alarm")),
                                   vol.Optional("volume", default=100): vol.All(int, vol.Range(min=0, max=100))})
 @callback
 def ws_config_voice_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:

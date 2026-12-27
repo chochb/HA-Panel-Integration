@@ -116,7 +116,9 @@ data:
 ### Voice timers and timers from automations
 
 - **Voice timers** (*“Set a pizza timer for 5 minutes”*, app 3.4.6rc2+) appear by themselves as a live activity on the display you spoke to – no automation needed. Pause, add time and cancel arrive directly. They follow the same settings (bar or badge, screensaver, presence).
-- **When a voice timer ends**, the integration sends a live notification to the display the timer was set on, with the buttons *+5 min*, *Duration …* (slider) and *Done* – the same timer buttons any automation or the blueprint can send (see [all fields](#all-fields)). Settings: *Voice › Display › Notification when a timer ends* (on by default) and *Edge glow when a timer ends* (off by default). If your own automation also reports finished timers, leave out the display the timer was set on, otherwise it shows twice.
+- **When a voice timer ends**, the integration sends a live notification to the display the timer was set on – just the information, no buttons: an ended timer is done (extend it while it runs). Tapping or swiping it confirms it; it then disappears on every display and `mobile_app_notification_cleared` fires once with `tag: timer_<last 8 characters of the timer ID>` – e.g. to stop a ringing script on HomePods or the TV. Settings: *Voice › Display › Notification when a timer ends* (on by default), *Timer end sound*, *Timer end ringing* (short or until confirmed) and *Edge glow when a timer ends* (off by default). If your own automation also reports finished timers, leave out the display the timer was set on, otherwise it shows twice.
+- **Change a running voice timer** (app 3.4.6rc3+, integration 3.2.7b1+): tap its live activity (bar, expanded badge or on the screensaver) for *+5 min*, *Time left …* (slider, sets the remaining time) and *Stop*. These buttons change the running timer itself; the button event `mobile_app_notification_action` fires as usual with `tag: voice_timer:<id>`.
+- **Timer end sound:** *Voice › Display › Timer end sound* – *Off*, *System sound*, *Alarm* or one of the wake word tones – three times or until confirmed. Via the eye icon also as a select entity on the device, e.g. to switch it off by automation when nobody is home.
 - **Timer helpers** (`timer.*`) started by automations or scripts are not shown by themselves. Send a live activity with your own `tag` for them (countdown with `chronometer: true` + `when`), to one display or several.
 - Do not send a live activity for a voice timer in addition – it would show twice.
 - A voice timer set on another satellite (e.g. a speaker in another room) does not appear on the panel.
@@ -216,6 +218,7 @@ data:
 | `sticky`, `timeout` | stays until dismissed / disappears after _n_ seconds |
 | `importance` / `priority` | `high` notifications still sound when the sound is set to *important only* |
 | `sound` | `true` / `false` per notification |
+| `sound` | also a name: `alarm` (alarm sound, about 3 s) or `blip` / `chime` / `computer` / `robot` / `click` (wake word tones; app 3.4.6rc3+) |
 | `live_update`, `progress`, `progress_max` | live activity with progress bar |
 | `chronometer`, `when`, `when_relative` | live activity with countdown |
 | `badge` | `true` = live badge right away, `false` = always as bar; omit = display setting |

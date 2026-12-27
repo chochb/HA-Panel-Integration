@@ -137,6 +137,26 @@
           "both": "Borde luminoso y burbuja"
         }
       },
+      "voice_timer_sound": {
+        "name": "Sonido al terminar el temporizador",
+        "state": {
+          "off": "Apagado",
+          "default": "Sonido del sistema",
+          "alarm": "Alarma",
+          "blip": "Bip",
+          "chime": "Campanilla de dos notas",
+          "computer": "Ordenador",
+          "robot": "Robot",
+          "click": "Clic"
+        }
+      },
+      "voice_timer_ring": {
+        "name": "Timbre al terminar el temporizador",
+        "state": {
+          "short": "Corto (3×)",
+          "until_confirmed": "Hasta confirmar"
+        }
+      },
       "voice_color": {
         "name": "Color de la palabra de activación",
         "state": {

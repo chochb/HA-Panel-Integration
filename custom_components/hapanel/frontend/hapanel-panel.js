@@ -3658,7 +3658,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.change_weather": t("Bei Wetterwechsel"), "saver.photo_transition": t("Übergang"), "saver.transition_ms": t("Übergangsdauer"), "saver.backdrop": t("Hinterlegung"),
       "saver.backdrop_opacity": t("Deckkraft der Hinterlegung"), "saver.weather_fx": t("Bewegtes Wetter"), "saver.*": t("Bildschirmschoner"),
       "voice.enabled": t("Sprachassistent"), "voice.wake_word": t("Aktivwort"), "voice.wake_word_2": t("Zweites Aktivwort"), "voice.sensitivity": t("Empfindlichkeit"),
-      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.timer_end": t("Mitteilung bei Timer-Ende"), "voice.timer_edge": t("Leuchtrand am Timer-Ende"), "voice.color": t("Farbe"),
+      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.timer_end": t("Mitteilung bei Timer-Ende"),"voice.timer_sound": t("Ton bei Timer-Ende"), "voice.timer_ring": t("Klingeln bei Timer-Ende"), "voice.timer_edge": t("Leuchtrand am Timer-Ende"), "voice.color": t("Farbe"),
       "voice.sensitivity_2": c("Zweites Aktivwort", "Empfindlichkeit"), "voice.tone_2": c("Zweites Aktivwort", "Ton"), "voice.tone_volume_2": c("Zweites Aktivwort", "Lautstärke"),
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
@@ -3705,7 +3705,9 @@ class HaPanelPanel extends HTMLElement {
   // ab 3.1.5b3 (Stufe 4): nach einer Änderung von Hand anbieten, sie auf Displays mit bisher gleichem Wert zu übernehmen
   _copyVal(d, id) {
     const [g, k] = id.split(".");
-    if (g === "settings") return this._val(d, k);
+    // 3.2.6: Einstellungen ohne Entität, die nur in d.settings stehen (home_view, popup, tap_assist …), dort lesen –
+    // _val kannte sie nicht (undefined überall), das Angebot nannte dann auch Displays mit anderem Wert
+    if (g === "settings") return d.settings && k in d.settings ? (d.settings[k].available ? d.settings[k].value : undefined) : this._val(d, k);
     if (g === "saver") return d.saver?.[k];
     if (g === "badges") return d.badges?.[k];
     if (g === "voice") return d.voice?.[k];
@@ -5078,15 +5080,21 @@ class HaPanelPanel extends HTMLElement {
           this._eyed(this._row(this._t("Mikrofonlautstärke"), { help: this._t("Verstärkt das Mikrofon um einen festen Faktor (Standard = unverändert). Zu hoch übersteuert und verschlechtert die Erkennung.") },
             this._select(String(micCur), micOpts, (x) => save({ mic_volume: Number(x) }))), d, "voice_mic_volume")] },
       // ab 3.0.2b2 (HA-Panel#48): optischer Hinweis – Leuchtrand am Bildschirmrand und/oder Blase unten mit Text (App ab 3.2b3)
-      { id: "visual", icon: "mdi:television-ambient-light", color: colors[v.color] || "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["voice.visual", "voice.color", "voice.timer_end", "voice.timer_edge"],
+      { id: "visual", icon: "mdi:television-ambient-light", color: colors[v.color] || "var(--blue-color, #2196f3)", title: this._t("Anzeige"), ids: ["voice.visual", "voice.color", "voice.timer_end", "voice.timer_sound", "voice.timer_ring", "voice.timer_edge"],
         sum: visuals[v.visual || "off"], rows: [
           this._eyed(this._row(this._t("Optischer Hinweis"), { help: this._t("Leuchtrand: Bildschirmrand leuchtet beim Zuhören, Lichtbogen beim Verarbeiten, kurz grün bei der Antwort. Blase: Symbol unten mit erkanntem Satz und Antwort.") },
             this._pick(v.visual || "off", Object.entries(visuals), (x) => save({ visual: x }))), d, "voice_visual"),
           (v.visual || "off") !== "off" ? this._eyed(this._row(this._t("Farbe"), { help: this._t("Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde") },
             this._pick(v.color || "blue", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color: x }))), d, "voice_color") : null,
           // ab 3.2.6b9: Ende eines Sprach-Timers als Mitteilung mit Tasten (+5 min, Laufzeit wählen, OK) und Leuchtrand
-          this._row(this._t("Mitteilung bei Timer-Ende"), { help: this._t("Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.") },
+          this._row(this._t("Mitteilung bei Timer-Ende"), { help: this._t("Läuft ein Sprach-Timer ab, zeigt dieses Display eine Meldung ohne Tasten; Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängert wird am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.") },
             this._toggle(v.timer_end !== false, (x) => save({ timer_end: x }))),
+          // ab 3.2.7b1: Ton am Display beim Timer-Ende (aus z. B. per Automation je nach Anwesenheit; App ab 3.4.6rc3)
+          v.timer_end === false ? null : this._eyed(this._row(this._t("Ton bei Timer-Ende"), { help: this._t("Ton dieses Displays, wenn ein Sprach-Timer abläuft (dreimal im Abstand von 3 Sekunden). „Aus“, wenn eine Automation den Ton übernimmt, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.") },
+            this._pick(v.timer_sound || "default", [["off", this._t("Aus")], ["default", this._t("Systemton")], ["alarm", this._t("Wecker")], ...Object.keys(tones).map((x) => [x, toneName(x)])], (x) => save({ timer_sound: x })),
+            (v.timer_sound || "default") === "off" ? null : this._el("button", { class: "t", title: this._t("Auf dem Display abspielen"), onclick: () => preview(v.timer_sound || "default", 100) }, this._t("Anhören"))), d, "voice_timer_sound"),
+          v.timer_end === false || (v.timer_sound || "default") === "off" ? null : this._eyed(this._row(this._t("Klingeln bei Timer-Ende"), { help: this._t("Kurz: dreimal im Abstand von 3 Sekunden. Bis zur Bestätigung: alle 3 Sekunden, bis die Meldung an einem Display angetippt oder weggewischt wird (höchstens 10 Minuten).") },
+            this._pick(v.timer_ring || "short", [["short", this._t("Kurz (3×)")], ["until_confirmed", this._t("Bis zur Bestätigung")]], (x) => save({ timer_ring: x }))), d, "voice_timer_ring"),
           v.timer_end === false ? null : this._row(this._t("Leuchtrand am Timer-Ende"), { help: this._t("Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.") },
             this._toggle(!!v.timer_edge, (x) => save({ timer_edge: x })),
             this._el("a", { class: "wl", href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki("Notifications#voice-timers"); } }, this._t("Wiki")))] },

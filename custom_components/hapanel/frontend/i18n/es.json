@@ -1446,7 +1446,15 @@
   "Sprach-Timer": "Temporizadores por voz",
   "Per Sprache gestellte Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen diesen Einstellungen. Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.": "Los temporizadores puestos por voz aparecen solos como actividad en vivo en esta pantalla y siguen estos ajustes. No hace falta automatización; los temporizadores timer.* siguen necesitando su propia actividad en vivo.",
   "Leuchtrand am Timer-Ende": "Borde luminoso al terminar el temporizador",
+  "Ton bei Timer-Ende": "Sonido al terminar el temporizador",
+  "Ton dieses Displays, wenn ein Sprach-Timer abläuft (dreimal im Abstand von 3 Sekunden). „Aus“, wenn eine Automation den Ton übernimmt, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.": "Sonido de esta pantalla cuando termina un temporizador de voz (tres veces, cada 3 segundos). «Apagado» si una automatización se encarga del sonido, p. ej. según la presencia. Con el icono del ojo también como entidad del dispositivo.",
+  "Systemton": "Sonido del sistema",
+  "Wecker": "Alarma",
+  "Klingeln bei Timer-Ende": "Timbre al terminar el temporizador",
+  "Kurz (3×)": "Corto (3×)",
+  "Bis zur Bestätigung": "Hasta confirmar",
+  "Kurz: dreimal im Abstand von 3 Sekunden. Bis zur Bestätigung: alle 3 Sekunden, bis die Meldung an einem Display angetippt oder weggewischt wird (höchstens 10 Minuten).": "Corto: tres veces, cada 3 segundos. Hasta confirmar: cada 3 segundos hasta que se toque o deslice la notificación en una pantalla (10 minutos como máximo).",
   "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Cuando termina un temporizador por voz, el borde de la pantalla parpadea en naranja hasta que se toca o se desliza la notificación. Independiente del aviso visual al escuchar.",
   "Mitteilung bei Timer-Ende": "Notificación al terminar el temporizador",
-  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.": "Cuando termina un temporizador por voz, esta pantalla muestra una notificación con botones: 5 minutos más, elegir duración, OK. Las automatizaciones y el blueprint pueden enviar los mismos botones."
+  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Meldung ohne Tasten; Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängert wird am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.": "Cuando termina un temporizador por voz, esta pantalla muestra un aviso sin botones; tocarlo o deslizarlo lo confirma en todas las pantallas. Se alarga el temporizador en marcha: al tocarlo aparecen +5 min, tiempo restante y detener."
 }

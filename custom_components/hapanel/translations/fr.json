@@ -137,6 +137,26 @@
           "both": "Bord lumineux et bulle"
         }
       },
+      "voice_timer_sound": {
+        "name": "Son en fin de minuteur",
+        "state": {
+          "off": "Désactivé",
+          "default": "Son système",
+          "alarm": "Alarme",
+          "blip": "Bip",
+          "chime": "Carillon deux notes",
+          "computer": "Ordinateur",
+          "robot": "Robot",
+          "click": "Clic"
+        }
+      },
+      "voice_timer_ring": {
+        "name": "Sonnerie en fin de minuteur",
+        "state": {
+          "short": "Courte (3×)",
+          "until_confirmed": "Jusqu’à confirmation"
+        }
+      },
       "voice_color": {
         "name": "Couleur du mot d'activation",
         "state": {

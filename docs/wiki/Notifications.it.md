@@ -116,7 +116,9 @@ data:
 ### Timer vocali e timer da automazioni
 
 - I **timer vocali** (*«Imposta un timer pizza di 5 minuti»*, app 3.4.6rc2+) appaiono da soli come attività live sul display a cui hai parlato – senza automazione. Pausa, tempo in più e annullamento arrivano direttamente. Seguono le stesse impostazioni (barra o badge, screensaver, presenza).
-- **Quando un timer vocale termina**, l’integrazione invia una notifica live al display su cui è stato impostato, con *+5 min*, *Durata …* (cursore) e *Fatto* – gli stessi pulsanti che ogni automazione o il blueprint può inviare (vedi [tutti i campi](#all-fields)). Impostazioni: *Voce › Display › Notifica a fine timer* (attiva di default) e *Bordo luminoso a fine timer* (disattivo di default). Se una tua automazione segnala anche i timer terminati, escludi lì il display del timer, altrimenti compare due volte.
+- **Alla fine di un timer vocale** l’integrazione invia una notifica live al display su cui è stato impostato – solo informazione, senza pulsanti: un timer scaduto è finito (si prolunga mentre è in corso). Toccarla o scorrerla la conferma; sparisce allora su tutti i display e `mobile_app_notification_cleared` arriva una volta con `tag: timer_<ultimi 8 caratteri dell’ID>` – ad es. per fermare uno script che suona su HomePod o TV. Impostazioni: *Voce › Visualizzazione › Notifica a fine timer* (attiva), *Suono a fine timer*, *Squillo* e *Bordo luminoso a fine timer* (spento). Se una tua automazione segnala anche i timer scaduti, escludi lì il display del timer, altrimenti compare due volte.
+- **Modificare un timer vocale in corso** (app 3.4.6rc3+, integrazione 3.2.7b1+): tocca la sua attività live (barra, badge aperto o salvaschermo) per *+5 min*, *Tempo rimanente …* (cursore, imposta il tempo rimanente) e *Ferma*. Questi pulsanti modificano il timer stesso; l’evento `mobile_app_notification_action` arriva come sempre con `tag: voice_timer:<id>`.
+- **Suono a fine timer:** *Voce › Visualizzazione › Suono a fine timer* – *Spento*, *Suono di sistema*, *Sveglia* o uno dei suoni della parola di attivazione – tre volte o fino alla conferma. Con l’icona occhio anche come entità di selezione del dispositivo, ad es. per spegnerlo con un’automazione quando non c’è nessuno.
 - Gli **helper timer** (`timer.*`) avviati da automazioni o script non appaiono da soli. Per loro invia un’attività live con un tuo `tag` (conto alla rovescia con `chronometer: true` + `when`), a uno o più display.
 - Non inviare in più un’attività live per un timer vocale – apparirebbe due volte.
 - Un timer vocale impostato su un altro satellite (es. un altoparlante in un’altra stanza) non appare sul pannello.
@@ -216,6 +218,7 @@ data:
 | `sticky`, `timeout` | resta finché non scorri via / sparisce dopo _n_ secondi |
 | `importance` / `priority` | `high` suona anche con suono su *solo importanti* |
 | `sound` | `true` / `false` per notifica |
+| `sound` | anche un nome: `alarm` (sveglia, circa 3 s) o `blip` / `chime` / `computer` / `robot` / `click` (suoni della parola di attivazione; app 3.4.6rc3+) |
 | `live_update`, `progress`, `progress_max` | attività live con barra di avanzamento |
 | `chronometer`, `when`, `when_relative` | attività live con conto alla rovescia |
 | `badge` | `true` = subito come badge, `false` = sempre come barra; omesso = impostazione del display |

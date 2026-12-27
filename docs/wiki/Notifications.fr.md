@@ -116,7 +116,9 @@ data:
 ### Minuteurs vocaux et minuteurs d’automatisations
 
 - Les **minuteurs vocaux** (*« Mets un minuteur pizza de 5 minutes »*, app 3.4.6rc2+) apparaissent d’eux-mêmes comme activité en direct sur l’écran auquel vous avez parlé – sans automatisation. Pause, ajout de temps et annulation arrivent directement. Ils suivent les mêmes réglages (barre ou badge, économiseur, présence).
-- **À la fin d’un minuteur vocal**, l’intégration envoie une notification en direct à l’écran où il a été réglé, avec *+5 min*, *Durée …* (curseur) et *Terminé* – les mêmes boutons que toute automatisation ou le blueprint peut envoyer (voir [tous les champs](#all-fields)). Réglages : *Voix › Affichage › Notification à la fin du minuteur* (activé par défaut) et *Bord lumineux à la fin du minuteur* (désactivé par défaut). Si votre propre automatisation signale aussi les minuteurs terminés, excluez-y l’écran du minuteur, sinon il s’affiche deux fois.
+- **À la fin d’un minuteur vocal**, l’intégration envoie une notification en direct à l’écran où il a été réglé – simple information, sans boutons : un minuteur terminé est terminé (on le prolonge tant qu’il tourne). La toucher ou la balayer la confirme ; elle disparaît alors sur tous les écrans et `mobile_app_notification_cleared` est déclenché une fois avec `tag: timer_<8 derniers caractères de l’ID>` – p. ex. pour arrêter un script de sonnerie sur HomePods ou la TV. Réglages : *Voix › Affichage › Notification en fin de minuteur* (activé), *Son en fin de minuteur*, *Sonnerie* et *Bord lumineux en fin de minuteur* (désactivé). Si votre propre automatisation signale aussi les minuteurs terminés, excluez-y l’écran du minuteur, sinon il s’affiche deux fois.
+- **Modifier un minuteur vocal en cours** (app 3.4.6rc3+, intégration 3.2.7b1+) : touchez son activité en direct (barre, badge déplié ou économiseur) pour *+5 min*, *Temps restant …* (curseur, fixe le temps restant) et *Arrêter*. Ces boutons modifient le minuteur lui-même ; l’événement `mobile_app_notification_action` est déclenché comme d’habitude avec `tag: voice_timer:<id>`.
+- **Son en fin de minuteur :** *Voix › Affichage › Son en fin de minuteur* – *Désactivé*, *Son système*, *Alarme* ou un des sons du mot d’activation – trois fois ou jusqu’à confirmation. Via l’icône œil aussi comme entité de sélection de l’appareil, p. ex. pour le couper par automatisation en l’absence de tous.
 - Les **minuteurs** (`timer.*`) lancés par des automatisations ou scripts ne s’affichent pas d’eux-mêmes. Envoyez pour eux une activité en direct avec votre propre `tag` (compte à rebours avec `chronometer: true` + `when`), vers un ou plusieurs écrans.
 - N’envoyez pas en plus une activité en direct pour un minuteur vocal – il apparaîtrait deux fois.
 - Un minuteur vocal réglé sur un autre satellite (p. ex. une enceinte dans une autre pièce) n’apparaît pas sur le panneau.
@@ -216,6 +218,7 @@ data:
 | `sticky`, `timeout` | reste jusqu’au balayage / disparaît après _n_ secondes |
 | `importance` / `priority` | `high` sonne aussi quand le son est réglé sur *importantes seulement* |
 | `sound` | `true` / `false` par notification |
+| `sound` | aussi un nom : `alarm` (son d’alarme, env. 3 s) ou `blip` / `chime` / `computer` / `robot` / `click` (sons du mot d’activation ; app 3.4.6rc3+) |
 | `live_update`, `progress`, `progress_max` | activité en direct avec barre de progression |
 | `chronometer`, `when`, `when_relative` | activité en direct avec compte à rebours |
 | `badge` | `true` = tout de suite en badge, `false` = toujours en barre ; absent = réglage de l’écran |

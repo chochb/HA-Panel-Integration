@@ -944,6 +944,11 @@ class DeviceHub:
             cfg["timer_edge"] = bool(changes["timer_edge"])
         if "timer_end" in changes:
             cfg["timer_end"] = bool(changes["timer_end"])
+        # ab 3.2.7b1: Ton am Display beim Timer-Ende (aus, System, Wecker, Töne des Sprachassistenten)
+        if changes.get("timer_sound") in assist_satellite.TIMER_SOUNDS:
+            cfg["timer_sound"] = changes["timer_sound"]
+        if changes.get("timer_ring") in assist_satellite.TIMER_RINGS:
+            cfg["timer_ring"] = changes["timer_ring"]
         # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (Verstärkung, Rauschunterdrückung, Lautstärke)
         if "auto_gain" in changes:
             cfg["auto_gain"] = assist_satellite.clamp_int(changes["auto_gain"], 0, assist_satellite.AUTO_GAIN_MAX)

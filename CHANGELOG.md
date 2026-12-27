@@ -3,6 +3,28 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.7b1
+
+Beta. Works with app 3.3.4 and later; the buttons in a running timer and the timer end sound/ringing options need app 3.4.6rc3. Contains 3.2.6b9.
+
+### New features
+
+- **Change a running voice timer:** the running timer's live activity on the display now has *+5 min*, *Time left …* (slider, sets the remaining time) and *Stop* (tap the activity to show them). The integration changes the running HA timer directly (no new timer); `mobile_app_notification_action` fires as usual with `tag: voice_timer:<timer id>` and actions `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_SET` / `HAPANEL_TIMER_CANCEL`.
+- **Timer end sound and ringing per display:** Settings › Voice › Display › *Timer end sound* (off = display only, system sound, alarm or one of the wake word tones; *Listen* plays it on the display) and *Timer end ringing* (short = 3×, or until confirmed = every 3 s, at most 10 min). Via the eye icon both also as select entities on the device, e.g. to switch the sound off by automation depending on presence.
+- **Notification sound by name:** `data.sound` also accepts `alarm` and the wake word tones `blip`, `chime`, `computer`, `robot`, `click` (app 3.4.6rc3).
+
+### Changes
+
+- **Timer end without buttons:** an ended timer is done – the end notification only informs, without *+5 min / Duration / Done* (extend while the timer is running). Tapping or swiping it confirms it: it disappears on every display and `mobile_app_notification_cleared` fires once with `tag: timer_<last 8 characters of the timer ID>`, e.g. to stop a ringing script on HomePods or the TV. The timer buttons `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` keep working in your own notifications.
+
+### Bug fixes
+
+- **Copy offer after a change:** settings stored without an entity (home view, pop-up, tap area, prebuilt pages, web content) are now compared by their real value. Before, the offer also listed displays that had a different value.
+
+### Documentation (wiki, 7 languages)
+
+- Notifications › Voice timers and Features: buttons in a running timer, timer end without buttons, confirmation event, sound and ringing, `sound` names.
+
 ## 3.2.6b9
 
 Beta. Works with app 3.3.4 and later; voice timers as live activities and the timer end notification need app 3.4.6rc2. Contains 3.2.6b8.

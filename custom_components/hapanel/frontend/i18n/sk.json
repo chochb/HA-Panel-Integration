@@ -1446,7 +1446,15 @@
   "Sprach-Timer": "Hlasové časovače",
   "Per Sprache gestellte Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen diesen Einstellungen. Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.": "Časovače nastavené hlasom sa samy zobrazia ako živá aktivita na tomto displeji a riadia sa týmito nastaveniami. Automatizácia nie je potrebná; pomocníci timer.* stále potrebujú vlastnú živú aktivitu.",
   "Leuchtrand am Timer-Ende": "Svietiaci okraj na konci časovača",
+  "Ton bei Timer-Ende": "Zvuk na konci časovača",
+  "Ton dieses Displays, wenn ein Sprach-Timer abläuft (dreimal im Abstand von 3 Sekunden). „Aus“, wenn eine Automation den Ton übernimmt, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.": "Zvuk tohto displeja, keď skončí hlasový časovač (trikrát, s odstupom 3 sekúnd). „Vypnuté“, ak zvuk rieši automatizácia, napr. podľa prítomnosti. Cez ikonu oka aj ako entita zariadenia.",
+  "Systemton": "Systémový zvuk",
+  "Wecker": "Budík",
+  "Klingeln bei Timer-Ende": "Zvonenie na konci časovača",
+  "Kurz (3×)": "Krátko (3×)",
+  "Bis zur Bestätigung": "Do potvrdenia",
+  "Kurz: dreimal im Abstand von 3 Sekunden. Bis zur Bestätigung: alle 3 Sekunden, bis die Meldung an einem Display angetippt oder weggewischt wird (höchstens 10 Minuten).": "Krátko: trikrát s odstupom 3 sekúnd. Do potvrdenia: každé 3 sekundy, kým sa oznámenie na displeji neťukne alebo nezotrie (najviac 10 minút).",
   "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Keď hlasový časovač skončí, okraj obrazovky pulzuje oranžovo, kým sa upozornenie neťukne alebo neodsunie. Nezávisle od vizuálneho signálu pri počúvaní.",
   "Mitteilung bei Timer-Ende": "Upozornenie na konci časovača",
-  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.": "Keď hlasový časovač skončí, tento displej zobrazí upozornenie s tlačidlami: o 5 minút dlhšie, zvoliť dĺžku, OK. Automatizácie a blueprint môžu posielať rovnaké tlačidlá."
+  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Meldung ohne Tasten; Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängert wird am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.": "Keď skončí hlasový časovač, tento displej zobrazí oznámenie bez tlačidiel; ťuknutie alebo zotretie ho potvrdí na všetkých displejoch. Predlžuje sa bežiaci časovač: ťuknutie ukáže +5 min, zostávajúci čas a zastaviť."
 }

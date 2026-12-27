@@ -1446,7 +1446,15 @@
   "Sprach-Timer": "Voice timers",
   "Per Sprache gestellte Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen diesen Einstellungen. Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.": "Timers set by voice appear by themselves as a live activity on this display and follow these settings. No automation needed; timer.* helpers still need their own live activity.",
   "Leuchtrand am Timer-Ende": "Edge glow when a timer ends",
+  "Ton bei Timer-Ende": "Timer end sound",
+  "Ton dieses Displays, wenn ein Sprach-Timer abläuft (dreimal im Abstand von 3 Sekunden). „Aus“, wenn eine Automation den Ton übernimmt, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.": "Sound of this display when a voice timer ends (three times, 3 seconds apart). “Off” if an automation takes care of the sound, e.g. depending on presence. Via the eye icon also as an entity on the device.",
+  "Systemton": "System sound",
+  "Wecker": "Alarm",
+  "Klingeln bei Timer-Ende": "Timer end ringing",
+  "Kurz (3×)": "Short (3×)",
+  "Bis zur Bestätigung": "Until confirmed",
+  "Kurz: dreimal im Abstand von 3 Sekunden. Bis zur Bestätigung: alle 3 Sekunden, bis die Meldung an einem Display angetippt oder weggewischt wird (höchstens 10 Minuten).": "Short: three times, 3 seconds apart. Until confirmed: every 3 seconds until the notification is tapped or swiped away on a display (at most 10 minutes).",
   "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "When a voice timer ends, the screen edge pulses orange until the notification is tapped or swiped away. Independent of the visual cue while listening.",
   "Mitteilung bei Timer-Ende": "Notification when a timer ends",
-  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.": "When a voice timer ends, this display shows a notification with buttons: 5 minutes more, choose a duration, OK. Automations and the blueprint can send the same buttons."
+  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Meldung ohne Tasten; Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängert wird am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.": "When a voice timer ends, this display shows a notification without buttons; tapping or swiping it confirms it on all displays. Extend the running timer instead: tapping it shows +5 min, time left and stop."
 }

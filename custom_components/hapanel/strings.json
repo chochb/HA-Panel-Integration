@@ -222,6 +222,26 @@
           "both": "Edge glow and bubble"
         }
       },
+      "voice_timer_sound": {
+        "name": "Timer end sound",
+        "state": {
+          "off": "Off",
+          "default": "System sound",
+          "alarm": "Alarm",
+          "blip": "Blip",
+          "chime": "Two-note chime",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Click"
+        }
+      },
+      "voice_timer_ring": {
+        "name": "Timer end ringing",
+        "state": {
+          "short": "Short (3×)",
+          "until_confirmed": "Until confirmed"
+        }
+      },
       "voice_color": {
         "name": "Wake-word colour",
         "state": {

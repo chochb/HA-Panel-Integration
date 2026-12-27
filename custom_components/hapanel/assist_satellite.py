@@ -56,6 +56,10 @@ _LOGGER = logging.getLogger(__name__)
 SIGNAL_VOICE = f"{DOMAIN}_voice"
 WAKE_WORDS = {"okay_nabu": "Okay Nabu", "hey_jarvis": "Hey Jarvis", "alexa": "Alexa", "hey_mycroft": "Hey Mycroft"}
 TONES = ("blip", "chime", "computer", "robot", "click")
+# ab 3.2.7b1: Ton am Display beim Ablauf eines Sprach-Timers (App ab 3.4.6rc3 kennt alarm und die Töne)
+TIMER_SOUNDS = ("off", "default", "alarm", *TONES)
+# kurz = 3 Töne, until_confirmed = alle 3 s bis Antippen/Wegwischen (höchstens 10 min)
+TIMER_RINGS = ("short", "until_confirmed")
 VISUALS = ("off", "edge", "bubble", "both")
 COLORS = {"blue": "#4fa3ff", "violet": "#a46bff", "green": "#43c463", "orange": "#ff9f1a", "red": "#e5484d",
           "cyan": "#22c7d6", "pink": "#ff5fa2", "white": "#f2f2f2"}
@@ -63,7 +67,7 @@ DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensiti
                             "tone": "blip", "tone_volume": 100, "visual": "off", "color": "blue",
                             "paused": False, "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet",
                             "custom_url": "", "auto_gain": 0, "noise_suppression": "off", "mic_volume": 100,
-                            "timer_edge": False, "timer_end": True}
+                            "timer_edge": False, "timer_end": True, "timer_sound": "default", "timer_ring": "short"}
 ANNOUNCE_TIMEOUT = 120.0
 # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (AudioSettings), Stufe = Index
 NOISE = ("off", "low", "medium", "high", "max")
@@ -141,6 +145,10 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     cfg["paused"] = bool(cfg.get("paused"))
     cfg["timer_edge"] = bool(cfg.get("timer_edge"))
     cfg["timer_end"] = bool(cfg.get("timer_end", True))
+    if cfg.get("timer_sound") not in TIMER_SOUNDS:
+        cfg["timer_sound"] = DEFAULTS["timer_sound"]
+    if cfg.get("timer_ring") not in TIMER_RINGS:
+        cfg["timer_ring"] = DEFAULTS["timer_ring"]
     if cfg["tone"] not in TONES:
         cfg["tone"] = DEFAULTS["tone"]
     cfg["tone_volume"] = max(0, min(100, int(cfg.get("tone_volume") or 0)))

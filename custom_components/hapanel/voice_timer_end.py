@@ -8,6 +8,10 @@ sind Standard-Aktionen, die jede Mitteilung (Blueprint, Automation, Skript) eben
   der Taste; mit ``behavior: duration`` wählt man sie am Display per Schieberegler.
 - ``HAPANEL_TIMER_DONE``: nur quittieren.
 
+Ab 3.2.7b1 trägt auch der laufende Timer (lokale Live-Aktivität der App, Kennung ``voice_timer:<Timer-ID>``) Tasten:
+``HAPANEL_TIMER_ADD`` verlängert ihn, ``HAPANEL_TIMER_SET`` setzt die Restzeit (``duration``), ``HAPANEL_TIMER_CANCEL``
+bricht ihn ab – direkt am HA-Timer (intent TimerManager), ohne neuen Timer.
+
 Jeder Tastendruck löst zusätzlich wie immer ``mobile_app_notification_action`` aus (mit ``duration``), Automationen
 können also mitreagieren. Bezug: ``data.timer_name`` und optional ``data.timer_entity`` der Mitteilung.
 """
@@ -29,7 +33,14 @@ _LOGGER = logging.getLogger(__name__)
 DOMAIN_TL = "timer_list"
 ACTION_ADD = "HAPANEL_TIMER_ADD"
 ACTION_DONE = "HAPANEL_TIMER_DONE"
+ACTION_SET = "HAPANEL_TIMER_SET"
+ACTION_CANCEL = "HAPANEL_TIMER_CANCEL"
 ACTIONS = (ACTION_ADD, ACTION_DONE)
+# ab 3.2.7b1: Tasten im laufenden Timer (App ab 3.4.6rc3, Kennung voice_timer:<HA-Timer-ID>)
+RUNNING_TAG = "voice_timer:"
+RUNNING_ACTIONS = (ACTION_ADD, ACTION_SET, ACTION_CANCEL)
+# Ton am Display beim Ablauf: aus, Systemton, Wecker oder ein Ton des Sprachassistenten
+SOUNDS = ("off", "default", "alarm", "blip", "chime", "computer", "robot", "click")
 TAG = "timer_"
 
 
@@ -65,18 +76,22 @@ def _fmt(seconds: int) -> str:
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
 
-def end_data(name: str, timer_id: str, entity_id: str, total: int, edge: bool, lang: str = "en") -> dict[str, Any]:
+RING_REPEAT = {"short": 3, "until_confirmed": 200}  # 200 × 3 s = 10 min (= timeout)
+
+
+def end_data(name: str, timer_id: str, entity_id: str, total: int, edge: bool, lang: str = "en",
+             sound: str = "default", ring: str = "short") -> dict[str, Any]:
     """Daten der Ablauf-Mitteilung (Companion-Format + HA-Panel-Erweiterungen)."""
-    add5, pick, done, _ = LABELS.get(lang, LABELS["en"])
+    if sound not in SOUNDS:
+        sound = "default"
+    # ab 3.2.7b1 (Christoph): abgelaufen = fertig – reine Meldung ohne Tasten; verlängert wird nur der laufende Timer
+    # (Sprache oder Tasten der Live-Aktivität). Antippen/Wegwischen schließt sie, sonst nach 10 min weg.
     data: dict[str, Any] = {
-        "tag": end_tag(timer_id), "live_update": True, "importance": "high", "sticky": True, "timeout": 600,
+        "tag": end_tag(timer_id), "live_update": True, "importance": "high", "timeout": 600,
         "notification_icon": "mdi:timer-alert-outline", "color": ALERT, "badge_text": "0:00",
-        "sound": True, "sound_repeat": 3, "actions_visible": True, "timer_name": name, "timer_entity": entity_id, "voice_timer": True,
-        "actions": [
-            {"action": ACTION_ADD, "title": add5, "duration": ADD_DEFAULT},
-            {"action": ACTION_ADD, "title": pick, "behavior": "duration", "duration": total or ADD_DEFAULT},
-            {"action": ACTION_DONE, "title": done},
-        ],
+        # ab 3.2.7b1: Ton am Display einstellbar (aus = still, Automationen übernehmen z. B. je nach Anwesenheit)
+        "sound": False if sound == "off" else (True if sound == "default" else sound), "sound_repeat": RING_REPEAT.get(ring, 3),
+        "timer_name": name, "timer_entity": entity_id, "voice_timer": True,
     }
     if edge:
         data["edge_glow"] = ALERT
@@ -162,7 +177,9 @@ class VoiceTimerEnd:
         title = f"{name} · {ended}" if name else f"Timer · {ended}"
         message = _fmt(total) if total else ""
         self.hass.async_create_task(notifier.async_send(
-            dev_id, message, title, end_data(name, str(item.timer_id), entity_id, total, bool(cfg.get("timer_edge")), lang)))
+            dev_id, message, title,
+            end_data(name, str(item.timer_id), entity_id, total, bool(cfg.get("timer_edge")), lang, str(cfg.get("timer_sound")),
+                     str(cfg.get("timer_ring")))))
 
 
 async def async_action(hass: HomeAssistant, hub: Any, dev_id: str, n: dict[str, Any] | None, action: str,
@@ -183,3 +200,89 @@ async def async_action(hass: HomeAssistant, hub: Any, dev_id: str, n: dict[str, 
     if data.get("timer_name"):
         payload["name"] = str(data["timer_name"])
     await hass.services.async_call(DOMAIN_TL, "create_timer", payload, blocking=False)
+
+
+def running_timer_id(tag: str) -> str | None:
+    """HA-Timer-ID aus der Kennung der lokalen Live-Aktivität (voice_timer:<id>), sonst None."""
+    return (tag[len(RUNNING_TAG):] or None) if tag.startswith(RUNNING_TAG) else None
+
+
+def _left_of(item: Any) -> int | None:
+    """Restzeit (s) eines Timers aus get_timers (Feldnamen je HA-Version unterschiedlich), None = unbekannt."""
+    if not isinstance(item, dict):
+        return None
+    for key in ("seconds_left", "remaining_seconds", "remaining", "time_left"):
+        v = item.get(key)
+        if isinstance(v, (int, float)):
+            return int(v)
+        if isinstance(v, str) and v.count(":") == 2:
+            h, m, sec = (float(x) for x in v.split(":"))
+            return int(h * 3600 + m * 60 + sec)
+    return None
+
+
+async def _timer_list_find(hass: HomeAssistant, entities: list[str], timer_id: str) -> tuple[str, int | None] | None:
+    """timer_list-Entität, die den Timer führt (Sprach-Timer der Satelliten), und seine Restzeit."""
+    for eid in entities:
+        try:
+            resp = await hass.services.async_call(DOMAIN_TL, "get_timers", {"entity_id": eid}, blocking=True,
+                                                  return_response=True)
+        except Exception:  # noqa: BLE001 - ältere HA ohne get_timers/Antwort
+            return None
+        resp = resp or {}
+        # Entitätsdienst: {entity_id: {"timers": [...]}}; sonst direkt {"timers": [...]}
+        for val in ([resp] if "timers" in resp else resp.values()):
+            timers = val.get("timers") if isinstance(val, dict) else None
+            for t in timers or []:
+                if isinstance(t, dict) and str(t.get("timer_id") or t.get("id")) == timer_id:
+                    return eid, _left_of(t)
+    return None
+
+
+async def async_running_action(hass: HomeAssistant, hub: Any, dev_id: str, timer_id: str, action: str,
+                               duration: int | None) -> bool:
+    """Taste im laufenden Sprach-Timer: verlängern, Restzeit setzen oder abbrechen. False = nicht ausführbar.
+
+    Zuerst über die timer_list-Entität des Displays (dann ziehen andere Displays, iPhones und Automationen nach),
+    sonst direkt am Assist-Timer (intent TimerManager)."""
+    seconds = max(1, min(ADD_MAX, int(duration or ADD_DEFAULT)))
+    manager = None
+    try:
+        from homeassistant.components.intent.const import TIMER_DATA
+
+        manager = hass.data.get(TIMER_DATA)
+    except ImportError:
+        pass
+    timer = getattr(manager, "timers", {}).get(timer_id) if manager is not None else None
+    found = await _timer_list_find(hass, timer_entities(hass, dev_id, hub.devices.get(dev_id) if hub else None), timer_id)
+    try:
+        if found:
+            eid, left = found
+            if left is None and timer is not None:
+                left = int(timer.seconds_left)
+            base = {"entity_id": eid, "timer_id": timer_id}
+            if action == ACTION_CANCEL:
+                await hass.services.async_call(DOMAIN_TL, "cancel_timer", base, blocking=True)
+            elif action == ACTION_ADD:
+                await hass.services.async_call(DOMAIN_TL, "add_time", {**base, "duration": {"seconds": seconds}}, blocking=True)
+            elif action == ACTION_SET and left is not None and seconds != left:
+                svc = "add_time" if seconds > left else "subtract_time"
+                await hass.services.async_call(DOMAIN_TL, svc, {**base, "duration": {"seconds": abs(seconds - left)}}, blocking=True)
+            elif action != ACTION_SET:
+                return False
+            return True
+        if timer is None:
+            _LOGGER.warning("Timer-Taste: Timer %s läuft nicht mehr", timer_id)
+            return False
+        if action == ACTION_CANCEL:
+            manager.cancel_timer(timer_id)
+        elif action == ACTION_SET:
+            manager.add_time(timer_id, seconds - int(timer.seconds_left))
+        elif action == ACTION_ADD:
+            manager.add_time(timer_id, seconds)
+        else:
+            return False
+    except Exception as err:  # noqa: BLE001 - TimerNotFoundError/ServiceValidationError je nach HA-Version
+        _LOGGER.warning("Timer-Taste %s für %s nicht ausführbar: %s", action, timer_id, err)
+        return False
+    return True

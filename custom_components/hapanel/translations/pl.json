@@ -137,6 +137,26 @@
           "both": "Krawędź i bąbel"
         }
       },
+      "voice_timer_sound": {
+        "name": "Dźwięk końca minutnika",
+        "state": {
+          "off": "Wył.",
+          "default": "Dźwięk systemowy",
+          "alarm": "Alarm",
+          "blip": "Blip",
+          "chime": "Dzwonek dwutonowy",
+          "computer": "Komputer",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
+      "voice_timer_ring": {
+        "name": "Dzwonienie po zakończeniu minutnika",
+        "state": {
+          "short": "Krótko (3×)",
+          "until_confirmed": "Do potwierdzenia"
+        }
+      },
       "voice_color": {
         "name": "Kolor słowa aktywującego",
         "state": {

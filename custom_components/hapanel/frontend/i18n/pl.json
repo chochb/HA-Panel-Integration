@@ -1446,7 +1446,15 @@
   "Sprach-Timer": "Minutniki głosowe",
   "Per Sprache gestellte Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen diesen Einstellungen. Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.": "Minutniki ustawione głosem pojawiają się same jako aktywność na żywo na tym wyświetlaczu i stosują te ustawienia. Automatyzacja nie jest potrzebna; pomocnicy timer.* nadal potrzebują własnej aktywności na żywo.",
   "Leuchtrand am Timer-Ende": "Świecąca krawędź po końcu minutnika",
+  "Ton bei Timer-Ende": "Dźwięk końca minutnika",
+  "Ton dieses Displays, wenn ein Sprach-Timer abläuft (dreimal im Abstand von 3 Sekunden). „Aus“, wenn eine Automation den Ton übernimmt, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.": "Dźwięk tego wyświetlacza po zakończeniu minutnika głosowego (trzy razy co 3 sekundy). „Wył.”, jeśli dźwiękiem zajmuje się automatyzacja, np. zależnie od obecności. Przez ikonę oka także jako encja urządzenia.",
+  "Systemton": "Dźwięk systemowy",
+  "Wecker": "Alarm",
+  "Klingeln bei Timer-Ende": "Dzwonienie po zakończeniu minutnika",
+  "Kurz (3×)": "Krótko (3×)",
+  "Bis zur Bestätigung": "Do potwierdzenia",
+  "Kurz: dreimal im Abstand von 3 Sekunden. Bis zur Bestätigung: alle 3 Sekunden, bis die Meldung an einem Display angetippt oder weggewischt wird (höchstens 10 Minuten).": "Krótko: trzy razy co 3 sekundy. Do potwierdzenia: co 3 sekundy, aż powiadomienie zostanie dotknięte lub przesunięte na wyświetlaczu (najwyżej 10 minut).",
   "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Gdy minutnik głosowy się skończy, krawędź ekranu pulsuje na pomarańczowo, aż powiadomienie zostanie dotknięte lub przesunięte. Niezależnie od wskazówki wizualnej podczas słuchania.",
   "Mitteilung bei Timer-Ende": "Powiadomienie po końcu minutnika",
-  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.": "Gdy minutnik głosowy się skończy, ten wyświetlacz pokazuje powiadomienie z przyciskami: 5 minut dłużej, wybierz czas, OK. Automatyzacje i blueprint mogą wysyłać te same przyciski."
+  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Meldung ohne Tasten; Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängert wird am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.": "Gdy minutnik głosowy się skończy, ten wyświetlacz pokazuje powiadomienie bez przycisków; dotknięcie lub przesunięcie potwierdza je na wszystkich wyświetlaczach. Przedłuża się działający minutnik: dotknięcie pokazuje +5 min, pozostały czas i zatrzymaj."
 }

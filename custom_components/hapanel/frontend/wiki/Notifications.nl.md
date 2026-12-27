@@ -116,7 +116,9 @@ data:
 ### Spraaktimers en timers uit automatiseringen
 
 - **Spraaktimers** (*„Zet een pizzatimer op 5 minuten”*, app 3.4.6rc2+) verschijnen vanzelf als live-activiteit op het display waartegen je sprak – zonder automatisering. Pauzeren, tijd erbij en annuleren komen direct aan. Ze volgen dezelfde instellingen (balk of badge, schermbeveiliging, aanwezigheid).
-- **Als een spraaktimer afloopt**, stuurt de integratie een live-melding naar het display waarop hij is gezet, met *+5 min*, *Duur …* (schuifregelaar) en *Klaar* – dezelfde knoppen die elke automatisering of de blueprint kan sturen (zie [alle velden](#all-fields)). Instellingen: *Spraak › Weergave › Melding als timer afloopt* (standaard aan) en *Lichtrand als timer afloopt* (standaard uit). Meldt je eigen automatisering afgelopen timers ook, laat daar dat display weg, anders staat hij er dubbel.
+- **Als een spraaktimer afloopt**, stuurt de integratie een live-melding naar het display waarop hij is gezet – alleen ter info, zonder knoppen: afgelopen is klaar (verlengen kan zolang hij loopt). Tikken of wegvegen bevestigt hem; hij verdwijnt dan op alle displays en `mobile_app_notification_cleared` komt één keer met `tag: timer_<laatste 8 tekens van de timer-ID>` – bijv. om een belscript op HomePods of de tv te stoppen. Instellingen: *Spraak › Weergave › Melding bij einde timer* (aan), *Geluid bij einde timer*, *Rinkelen* en *Lichtrand bij einde timer* (uit). Meldt je eigen automatisering afgelopen timers ook, laat daar het display van de timer weg, anders verschijnt hij dubbel.
+- **Lopende spraaktimer wijzigen** (app 3.4.6rc3+, integratie 3.2.7b1+): tik op zijn live-activiteit (balk, uitgeklapte badge of op de schermbeveiliging) voor *+5 min*, *Resterende tijd …* (schuifregelaar, zet de resterende tijd) en *Stoppen*. Deze knoppen wijzigen de timer zelf; het event `mobile_app_notification_action` komt zoals gewoonlijk met `tag: voice_timer:<id>`.
+- **Geluid bij einde timer:** *Spraak › Weergave › Geluid bij einde timer* – *Uit*, *Systeemgeluid*, *Wekker* of een van de activeringswoordtonen – drie keer of tot bevestiging. Via het oogpictogram ook als selectie-entiteit van het apparaat, bijv. om het per automatisering uit te zetten als niemand thuis is.
 - **Timer-helpers** (`timer.*`) die automatiseringen of scripts starten, verschijnen niet vanzelf. Stuur daarvoor een live-activiteit met een eigen `tag` (aftelling met `chronometer: true` + `when`), naar één of meer displays.
 - Stuur voor een spraaktimer niet ook nog een live-activiteit – hij staat er dan dubbel.
 - Een spraaktimer die op een andere satelliet wordt gezet (bijv. een speaker in een andere kamer), verschijnt niet op het paneel.
@@ -216,6 +218,7 @@ data:
 | `sticky`, `timeout` | blijft tot wegvegen / verdwijnt na _n_ seconden |
 | `importance` / `priority` | `high` klinkt ook als geluid op *alleen belangrijke* staat |
 | `sound` | `true` / `false` per melding |
+| `sound` | ook een naam: `alarm` (wekker, ca. 3 s) of `blip` / `chime` / `computer` / `robot` / `click` (activeringswoordtonen; app 3.4.6rc3+) |
 | `live_update`, `progress`, `progress_max` | live-activiteit met voortgangsbalk |
 | `chronometer`, `when`, `when_relative` | live-activiteit met aftellen |
 | `badge` | `true` = meteen als live-badge, `false` = altijd als balk; weglaten = display-instelling |

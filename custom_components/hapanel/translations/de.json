@@ -222,6 +222,26 @@
           "both": "Leuchtrand und Blase"
         }
       },
+      "voice_timer_sound": {
+        "name": "Ton bei Timer-Ende",
+        "state": {
+          "off": "Aus",
+          "default": "Systemton",
+          "alarm": "Wecker",
+          "blip": "Blip",
+          "chime": "Zwei-Ton-Gong",
+          "computer": "Computer",
+          "robot": "Roboter",
+          "click": "Klick"
+        }
+      },
+      "voice_timer_ring": {
+        "name": "Klingeln bei Timer-Ende",
+        "state": {
+          "short": "Kurz (3×)",
+          "until_confirmed": "Bis zur Bestätigung"
+        }
+      },
       "voice_color": {
         "name": "Farbe Aktivwort",
         "state": {

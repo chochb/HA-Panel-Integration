@@ -116,7 +116,9 @@ data:
 ### Minutniki głosowe i minutniki z automatyzacji
 
 - **Minutniki głosowe** (*„Ustaw minutnik pizza na 5 minut”*, od aplikacji 3.4.6rc2) pojawiają się same jako aktywność na żywo na wyświetlaczu, do którego mówiłeś – bez automatyzacji. Pauza, dodanie czasu i anulowanie docierają bezpośrednio. Stosują te same ustawienia (pasek lub odznaka, wygaszacz, obecność).
-- **Gdy minutnik głosowy się skończy**, integracja wysyła powiadomienie na żywo na wyświetlacz, na którym go ustawiono, z przyciskami *+5 min*, *Czas …* (suwak) i *Gotowe* – te same przyciski może wysłać każda automatyzacja i blueprint (zob. [wszystkie pola](#all-fields)). Ustawienia: *Głos › Wyświetlanie › Powiadomienie po końcu minutnika* (domyślnie włączone) i *Świecąca krawędź po końcu minutnika* (domyślnie wyłączona). Jeśli własna automatyzacja też zgłasza zakończone minutniki, pomiń tam ten wyświetlacz, inaczej pojawi się dwa razy.
+- **Gdy minutnik głosowy się skończy**, integracja wysyła powiadomienie na żywo na wyświetlacz, na którym go ustawiono – tylko informacja, bez przycisków: zakończony minutnik jest zakończony (przedłuża się go, póki działa). Dotknięcie lub przesunięcie je potwierdza; znika wtedy na wszystkich wyświetlaczach, a `mobile_app_notification_cleared` przychodzi raz z `tag: timer_<ostatnie 8 znaków ID>` – np. aby zatrzymać skrypt dzwoniący na HomePodach lub telewizorze. Ustawienia: *Głos › Wyświetlanie › Powiadomienie po zakończeniu minutnika* (wł.), *Dźwięk końca minutnika*, *Dzwonienie* i *Świecąca krawędź po zakończeniu* (wył.). Jeśli Twoja automatyzacja też zgłasza zakończone minutniki, pomiń w niej wyświetlacz minutnika, inaczej pojawi się dwa razy.
+- **Zmiana działającego minutnika głosowego** (od aplikacji 3.4.6rc3, integracji 3.2.7b1): dotknij jego aktywności na żywo (pasek, rozwinięta plakietka lub wygaszacz), aby zobaczyć *+5 min*, *Pozostały czas …* (suwak, ustawia pozostały czas) i *Zatrzymaj*. Te przyciski zmieniają sam minutnik; zdarzenie `mobile_app_notification_action` przychodzi jak zwykle z `tag: voice_timer:<id>`.
+- **Dźwięk końca minutnika:** *Głos › Wyświetlanie › Dźwięk końca minutnika* – *Wył.*, *Dźwięk systemowy*, *Alarm* lub jeden z dźwięków słowa aktywującego – trzy razy lub do potwierdzenia. Przez ikonę oka także jako encja wyboru urządzenia, np. aby wyłączyć go automatyzacją, gdy nikogo nie ma.
 - **Pomocnicy minutnika** (`timer.*`) uruchamiani przez automatyzacje lub skrypty nie pojawiają się sami. Dla nich wyślij aktywność na żywo z własnym `tag` (odliczanie z `chronometer: true` + `when`), do jednego lub kilku wyświetlaczy.
 - Nie wysyłaj dodatkowo aktywności na żywo dla minutnika głosowego – pojawiłby się dwa razy.
 - Minutnik głosowy ustawiony na innym satelicie (np. głośniku w innym pokoju) nie pojawia się na panelu.
@@ -216,6 +218,7 @@ data:
 | `sticky`, `timeout` | zostaje do przesunięcia / znika po _n_ sekundach |
 | `importance` / `priority` | `high` dzwoni także przy dźwięku ustawionym na *tylko ważne* |
 | `sound` | `true` / `false` dla powiadomienia |
+| `sound` | także nazwa: `alarm` (budzik, ok. 3 s) lub `blip` / `chime` / `computer` / `robot` / `click` (dźwięki słowa aktywującego; od aplikacji 3.4.6rc3) |
 | `live_update`, `progress`, `progress_max` | aktywność na żywo z paskiem postępu |
 | `chronometer`, `when`, `when_relative` | aktywność na żywo z odliczaniem |
 | `badge` | `true` = od razu jako plakietka, `false` = zawsze jako pasek; pominięte = ustawienie wyświetlacza |

@@ -95,6 +95,10 @@ SPECS: tuple[Spec, ...] = (
          options=("off", "low", "medium", "high", "max")),
     # ab 3.2.6b6: als Faktor (1–10 ×) statt Prozent; gespeichert bleibt Prozent (200 = 2-fach), alte Werte wirken unverändert
     Spec("voice_mic_volume", "number", "voice", "mic_volume", "mdi:volume-plus", min=1, max=10, step=0.25, unit="×", scale=100),
+    # ab 3.2.7b1: Ton am Display beim Ablauf eines Sprach-Timers (z. B. per Automation je nach Anwesenheit aus)
+    Spec("voice_timer_sound", "select", "voice", "timer_sound", "mdi:timer-music-outline",
+         options=("off", "default", "alarm", "blip", "chime", "computer", "robot", "click")),
+    Spec("voice_timer_ring", "select", "voice", "timer_ring", "mdi:bell-ring-outline", options=("short", "until_confirmed")),
     Spec("auto_mode_source", "select", "auto_mode", "source", "mdi:theme-light-dark", options=("sun", "times")),
 )
 KEYS: tuple[str, ...] = tuple(s.key for s in SPECS)

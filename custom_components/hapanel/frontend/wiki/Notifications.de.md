@@ -117,7 +117,9 @@ data:
 ### Sprach-Timer und Timer aus Automationen
 
 - **Sprach-Timer** (*„Stell einen Pizza-Timer auf 5 Minuten“*, ab App 3.4.6rc2) erscheinen von selbst als Live-Aktivität auf dem Display, an dem du gesprochen hast – ohne Automation. Pausieren, Zeit dazu und Abbrechen kommen direkt an. Sie folgen denselben Einstellungen (Leiste oder Badge, Schoner, Anwesenheit).
-- **Läuft ein Sprach-Timer ab**, schickt die Integration eine Live-Mitteilung an das Display, an dem er gestellt wurde, mit den Tasten *+5 Min*, *Laufzeit …* (Schieberegler) und *Fertig* – dieselben Timer-Tasten kann jede Automation und die Blueprint schicken (siehe [alle Felder](#all-fields)). Einstellungen: *Sprache › Anzeige › Mitteilung bei Timer-Ende* (ab Werk an) und *Leuchtrand am Timer-Ende* (ab Werk aus). Meldet eine eigene Automation abgelaufene Timer ebenfalls, dort das Display auslassen, an dem der Timer gestellt wurde, sonst steht er doppelt da.
+- **Läuft ein Sprach-Timer ab**, schickt die Integration eine Live-Mitteilung an das Display, an dem er gestellt wurde – nur zur Info, ohne Tasten: abgelaufen ist fertig (verlängern geht, solange er läuft). Antippen oder Wegwischen bestätigt sie; dann verschwindet sie auf allen Displays und `mobile_app_notification_cleared` kommt einmal mit `tag: timer_<letzte 8 Zeichen der Timer-ID>` – z. B. um ein Klingel-Skript auf HomePods oder dem Fernseher zu beenden. Einstellungen: *Sprache › Anzeige › Mitteilung bei Timer-Ende* (an), *Ton bei Timer-Ende*, *Klingeln bei Timer-Ende* (kurz oder bis zur Bestätigung) und *Leuchtrand am Timer-Ende* (aus). Meldet deine eigene Automation abgelaufene Timer auch, lass dort das Display weg, an dem der Timer gestellt wurde, sonst erscheint er doppelt.
+- **Laufenden Sprach-Timer ändern** (ab App 3.4.6rc3, Integration 3.2.7b1): Tippen auf seine Live-Aktivität (Leiste, aufgeklapptes Badge oder im Schoner) zeigt *+5 Min*, *Restzeit …* (Schieberegler, setzt die verbleibende Zeit) und *Stopp*. Die Tasten ändern den laufenden Timer selbst; das Ereignis `mobile_app_notification_action` kommt wie gewohnt mit `tag: voice_timer:<id>`.
+- **Ton bei Timer-Ende:** *Sprache › Anzeige › Ton bei Timer-Ende* – *Aus*, *Systemton*, *Wecker* oder einer der Aktivwort-Töne – dreimal oder bis zur Bestätigung. Per Augen-Symbol auch als Auswahl-Entität im Gerät, z. B. um ihn per Automation auszuschalten, wenn niemand da ist.
 - **Timer-Helfer** (`timer.*`), die Automationen oder Skripte starten, erscheinen nicht von selbst. Für sie schickst du eine Live-Aktivität mit eigenem `tag` (Countdown mit `chronometer: true` + `when`), an ein Display oder mehrere.
 - Für einen Sprach-Timer keine zusätzliche Live-Aktivität schicken – er stünde sonst doppelt da.
 - Ein Sprach-Timer, der an einem anderen Satelliten gestellt wird (z. B. Lautsprecher in einem anderen Raum), erscheint nicht am Panel.
@@ -217,6 +219,7 @@ data:
 | `sticky`, `timeout` | bleibt bis zum Wegwischen / verschwindet nach _n_ Sekunden |
 | `importance` / `priority` | `high` klingelt auch, wenn der Ton auf *nur wichtige* steht |
 | `sound` | `true` / `false` je Mitteilung |
+| `sound` | auch als Name: `alarm` (Weckton, ca. 3 s) oder `blip` / `chime` / `computer` / `robot` / `click` (Aktivwort-Töne; ab App 3.4.6rc3) |
 | `live_update`, `progress`, `progress_max` | Live-Aktivität mit Fortschrittsbalken |
 | `chronometer`, `when`, `when_relative` | Live-Aktivität mit Countdown |
 | `badge` | `true` = gleich als Live-Badge, `false` = immer als Leiste; weglassen = Display-Einstellung |

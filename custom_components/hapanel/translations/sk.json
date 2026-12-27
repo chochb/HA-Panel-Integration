@@ -222,6 +222,26 @@
           "both": "Svietiaci okraj a bublina"
         }
       },
+      "voice_timer_sound": {
+        "name": "Zvuk na konci časovača",
+        "state": {
+          "off": "Vypnuté",
+          "default": "Systémový zvuk",
+          "alarm": "Budík",
+          "blip": "Blip",
+          "chime": "Dvojtónový gong",
+          "computer": "Počítač",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
+      "voice_timer_ring": {
+        "name": "Zvonenie na konci časovača",
+        "state": {
+          "short": "Krátko (3×)",
+          "until_confirmed": "Do potvrdenia"
+        }
+      },
       "voice_color": {
         "name": "Farba aktivačného slova",
         "state": {

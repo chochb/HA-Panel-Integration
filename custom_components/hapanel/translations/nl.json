@@ -137,6 +137,26 @@
           "both": "Lichtrand en bel"
         }
       },
+      "voice_timer_sound": {
+        "name": "Geluid bij einde timer",
+        "state": {
+          "off": "Uit",
+          "default": "Systeemgeluid",
+          "alarm": "Wekker",
+          "blip": "Blip",
+          "chime": "Twee-tonig belletje",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
+      "voice_timer_ring": {
+        "name": "Rinkelen bij einde timer",
+        "state": {
+          "short": "Kort (3×)",
+          "until_confirmed": "Tot bevestiging"
+        }
+      },
       "voice_color": {
         "name": "Kleur activeringswoord",
         "state": {

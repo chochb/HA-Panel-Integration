@@ -116,7 +116,9 @@ data:
 ### Temporizadores por voz y de automatizaciones
 
 - Los **temporizadores por voz** (*«Pon un temporizador de pizza de 5 minutos»*, app 3.4.6rc2+) aparecen solos como actividad en vivo en la pantalla a la que hablaste, sin automatización. Pausar, añadir tiempo y cancelar llegan directamente. Siguen los mismos ajustes (barra o insignia, salvapantallas, presencia).
-- **Cuando termina un temporizador por voz**, la integración envía una notificación en vivo a la pantalla donde se puso, con *+5 min*, *Duración …* (control deslizante) y *Listo*: los mismos botones que cualquier automatización o el blueprint puede enviar (ver [todos los campos](#all-fields)). Ajustes: *Voz › Pantalla › Notificación al terminar el temporizador* (activado por defecto) y *Borde luminoso al terminar el temporizador* (desactivado por defecto). Si tu propia automatización también avisa de temporizadores terminados, excluye ahí esa pantalla, si no aparece dos veces.
+- **Cuando termina un temporizador por voz**, la integración envía una notificación en vivo a la pantalla donde se puso – solo información, sin botones: un temporizador terminado ha terminado (se alarga mientras está en marcha). Tocarla o deslizarla la confirma; desaparece entonces en todas las pantallas y `mobile_app_notification_cleared` se dispara una vez con `tag: timer_<últimos 8 caracteres del ID>` – p. ej. para parar un script que suena en HomePods o la TV. Ajustes: *Voz › Pantalla › Notificación al terminar el temporizador* (activada), *Sonido al terminar el temporizador*, *Timbre* y *Borde luminoso al terminar* (desactivado). Si tu propia automatización también avisa de temporizadores terminados, excluye ahí la pantalla del temporizador, o aparecerá dos veces.
+- **Cambiar un temporizador por voz en marcha** (app 3.4.6rc3+, integración 3.2.7b1+): toca su actividad en vivo (barra, insignia desplegada o salvapantallas) para *+5 min*, *Tiempo restante …* (control deslizante, fija el tiempo restante) y *Detener*. Estos botones cambian el propio temporizador; el evento `mobile_app_notification_action` se dispara como siempre con `tag: voice_timer:<id>`.
+- **Sonido al terminar:** *Voz › Pantalla › Sonido al terminar el temporizador* – *Apagado*, *Sonido del sistema*, *Alarma* o uno de los tonos de la palabra de activación – tres veces o hasta confirmar. Con el icono del ojo también como entidad de selección del dispositivo, p. ej. para apagarlo por automatización cuando no hay nadie.
 - Los **temporizadores** (`timer.*`) que inician automatizaciones o scripts no aparecen solos. Para ellos envía una actividad en vivo con tu propio `tag` (cuenta atrás con `chronometer: true` + `when`), a una o varias pantallas.
 - No envíes además una actividad en vivo para un temporizador por voz: aparecería dos veces.
 - Un temporizador por voz puesto en otro satélite (p. ej. un altavoz en otra habitación) no aparece en el panel.
@@ -216,6 +218,7 @@ data:
 | `sticky`, `timeout` | permanece hasta deslizar / desaparece tras _n_ segundos |
 | `importance` / `priority` | `high` suena aunque el sonido esté en *solo importantes* |
 | `sound` | `true` / `false` por notificación |
+| `sound` | también un nombre: `alarm` (alarma, unos 3 s) o `blip` / `chime` / `computer` / `robot` / `click` (tonos de la palabra de activación; app 3.4.6rc3+) |
 | `live_update`, `progress`, `progress_max` | actividad en directo con barra de progreso |
 | `chronometer`, `when`, `when_relative` | actividad en directo con cuenta atrás |
 | `badge` | `true` = al instante como insignia, `false` = siempre como barra; sin él = ajuste de la pantalla |

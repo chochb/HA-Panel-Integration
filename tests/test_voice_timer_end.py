@@ -7,14 +7,12 @@ def test_tag_matches_own_automations():
     assert vte.end_tag("01KNAJQQNW88S9Z4MA9CR5RNQS") == "timer_9cr5rnqs"
 
 
-def test_end_data_buttons_and_options():
+def test_end_data_without_buttons():
+    """ab 3.2.7b1: abgelaufen = fertig – nur Anzeige, keine Tasten, nicht sticky."""
     d = vte.end_data("Pizza", "01KNAJQQNW88S9Z4MA9CR5RNQS", "timer_list.kueche", 600, True, "de")
     assert d["tag"] == "timer_9cr5rnqs"
-    assert d["timer_name"] == "Pizza" and d["timer_entity"] == "timer_list.kueche"
-    acts = d["actions"]
-    assert [a["action"] for a in acts] == [vte.ACTION_ADD, vte.ACTION_ADD, vte.ACTION_DONE]
-    assert acts[0]["duration"] == 300 and acts[1]["behavior"] == "duration" and acts[1]["duration"] == 600
-    assert acts[0]["title"] == "+5 Min" and d["edge_glow"] == vte.ALERT and d["actions_visible"] is True
+    assert d["timer_name"] == "Pizza" and d["timer_entity"] == "timer_list.kueche" and d["voice_timer"] is True
+    assert "actions" not in d and "sticky" not in d and d["timeout"] == 600 and d["edge_glow"] == vte.ALERT
 
 
 def test_no_edge_glow_by_default():
@@ -50,3 +48,111 @@ async def test_timer_button_clears_on_all_displays(hass, monkeypatch):
     for d in ("d1", "d2"):
         assert (d, {"type": "notify_clear", "tag": "timer_9cr5rnqs"}) in pushed
     nt.async_unload()
+
+
+def test_end_sound_setting():
+    """ab 3.2.7b1: Ton am Display beim Timer-Ende einstellbar."""
+    assert vte.end_data("", "abc", "x", 0, False)["sound"] is True
+    assert vte.end_data("", "abc", "x", 0, False, sound="off")["sound"] is False
+    assert vte.end_data("", "abc", "x", 0, False, sound="alarm")["sound"] == "alarm"
+    assert vte.end_data("", "abc", "x", 0, False, sound="chime")["sound"] == "chime"
+    assert vte.end_data("", "abc", "x", 0, False, sound="kaputt")["sound"] is True
+
+
+def test_running_tag():
+    assert vte.running_timer_id("voice_timer:abc123") == "abc123"
+    assert vte.running_timer_id("voice_timer:") is None
+    assert vte.running_timer_id("timer_abc") is None
+
+
+class _FakeTimer:
+    def __init__(self, left):
+        self.seconds_left = left
+
+
+class _FakeManager:
+    def __init__(self):
+        self.timers = {"t1": _FakeTimer(200)}
+        self.calls: list = []
+
+    def add_time(self, timer_id, seconds):
+        self.calls.append(("add", timer_id, seconds))
+
+    def cancel_timer(self, timer_id):
+        self.calls.append(("cancel", timer_id))
+
+
+async def test_running_timer_buttons(hass, monkeypatch):
+    """ab 3.2.7b1: Tasten im laufenden Timer ändern den HA-Timer direkt (kein neuer Timer)."""
+    from homeassistant.components.intent.const import TIMER_DATA
+
+    from custom_components.hapanel.notifications import Notifier
+
+    import importlib
+
+    mgr = _FakeManager()
+    hass.data[TIMER_DATA] = mgr
+    monkeypatch.setattr(importlib.import_module("custom_components.hapanel.devices"), "get_hub", lambda h: None)
+    events: list = []
+    hass.bus.async_listen("mobile_app_notification_action", lambda e: events.append(e.data))
+    nt = Notifier(hass)
+    nt.feedback("d1", "action", "voice_timer:t1", vte.ACTION_ADD, duration=300)
+    nt.feedback("d1", "action", "voice_timer:t1", vte.ACTION_SET, duration=600)
+    nt.feedback("d1", "action", "voice_timer:t1", vte.ACTION_CANCEL)
+    nt.feedback("d1", "action", "voice_timer:gone", vte.ACTION_ADD, duration=300)
+    await hass.async_block_till_done()
+    assert mgr.calls == [("add", "t1", 300), ("add", "t1", 400), ("cancel", "t1")]
+    assert len(events) == 4 and events[0]["tag"] == "voice_timer:t1"
+
+
+async def test_end_dismiss_clears_everywhere(hass, monkeypatch):
+    """ab 3.2.7b1: Wegwischen/Antippen der Ablaufmeldung bestätigt sie auf allen Displays, Ereignis einmal."""
+    from custom_components.hapanel import notifications
+    from custom_components.hapanel.notifications import Notifier
+
+    monkeypatch.setattr(notifications.Notifier, "_save", lambda self: None, raising=False)
+    pushed: list = []
+    events: list = []
+    hass.bus.async_listen("mobile_app_notification_cleared", lambda e: events.append(e.data))
+    nt = Notifier(hass)
+    nt._push = lambda dev_id, payload: pushed.append((dev_id, payload)) or True
+    await nt.async_load()
+    data = vte.end_data("Pizza", "01KNAJQQNW88S9Z4MA9CR5RNQS", None, 600, False, "de")
+    await nt.async_send("d1", "x", "Pizza · Abgelaufen", data)
+    await nt.async_send("d2", "x", "Pizza · Abgelaufen", data)
+    nt.feedback("d2", "dismiss", "timer_9cr5rnqs")
+    await hass.async_block_till_done()
+    assert not nt.items["d1"] and not nt.items["d2"]
+    assert ("d1", {"type": "notify_clear", "tag": "timer_9cr5rnqs"}) in pushed
+    assert len(events) == 1 and events[0]["tag"] == "timer_9cr5rnqs"
+    nt.async_unload()
+
+
+def test_end_ringing():
+    assert vte.end_data("", "abc", "x", 0, False)["sound_repeat"] == 3
+    assert vte.end_data("", "abc", "x", 0, False, ring="until_confirmed")["sound_repeat"] == 200
+
+
+async def test_running_timer_via_timer_list(hass, monkeypatch):
+    """ab 3.2.7b1: führt die timer_list des Displays den Timer, gehen die Tasten dorthin (andere Geräte ziehen nach)."""
+    from homeassistant.core import SupportsResponse
+
+    calls: list = []
+
+    async def get_timers(call):
+        return {"timers": [{"timer_id": "t9", "name": "Tee", "remaining": "0:03:20"}]}
+
+    async def rec(call):
+        calls.append((call.service, dict(call.data)))
+
+    hass.services.async_register("timer_list", "get_timers", get_timers, supports_response=SupportsResponse.ONLY)
+    for svc in ("add_time", "subtract_time", "cancel_timer"):
+        hass.services.async_register("timer_list", svc, rec)
+    monkeypatch.setattr(vte, "timer_entities", lambda h, d, dev: ["timer_list.kueche"])
+
+    assert await vte.async_running_action(hass, None, "d1", "t9", vte.ACTION_ADD, 300)
+    assert await vte.async_running_action(hass, None, "d1", "t9", vte.ACTION_SET, 60)
+    assert await vte.async_running_action(hass, None, "d1", "t9", vte.ACTION_CANCEL, None)
+    assert [c[0] for c in calls] == ["add_time", "subtract_time", "cancel_timer"]
+    assert calls[0][1]["duration"] == {"seconds": 300} and calls[1][1]["duration"] == {"seconds": 140}
+    assert calls[2][1]["timer_id"] == "t9"

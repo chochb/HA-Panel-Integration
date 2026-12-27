@@ -137,6 +137,26 @@
           "both": "Bordo luminoso e bolla"
         }
       },
+      "voice_timer_sound": {
+        "name": "Suono a fine timer",
+        "state": {
+          "off": "Spento",
+          "default": "Suono di sistema",
+          "alarm": "Sveglia",
+          "blip": "Bip",
+          "chime": "Carillon a due note",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Clic"
+        }
+      },
+      "voice_timer_ring": {
+        "name": "Squillo a fine timer",
+        "state": {
+          "short": "Breve (3×)",
+          "until_confirmed": "Fino alla conferma"
+        }
+      },
       "voice_color": {
         "name": "Colore della parola di attivazione",
         "state": {

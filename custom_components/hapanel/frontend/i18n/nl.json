@@ -1446,7 +1446,15 @@
   "Sprach-Timer": "Spraaktimers",
   "Per Sprache gestellte Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen diesen Einstellungen. Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.": "Met spraak gezette timers verschijnen vanzelf als live-activiteit op dit display en volgen deze instellingen. Geen automatisering nodig; timer.*-helpers hebben nog steeds een eigen live-activiteit nodig.",
   "Leuchtrand am Timer-Ende": "Lichtrand als timer afloopt",
+  "Ton bei Timer-Ende": "Geluid bij einde timer",
+  "Ton dieses Displays, wenn ein Sprach-Timer abläuft (dreimal im Abstand von 3 Sekunden). „Aus“, wenn eine Automation den Ton übernimmt, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.": "Geluid van dit display als een spraaktimer afloopt (drie keer, 3 seconden na elkaar). „Uit” als een automatisering het geluid regelt, bijv. op basis van aanwezigheid. Via het oogpictogram ook als entiteit van het apparaat.",
+  "Systemton": "Systeemgeluid",
+  "Wecker": "Wekker",
+  "Klingeln bei Timer-Ende": "Rinkelen bij einde timer",
+  "Kurz (3×)": "Kort (3×)",
+  "Bis zur Bestätigung": "Tot bevestiging",
+  "Kurz: dreimal im Abstand von 3 Sekunden. Bis zur Bestätigung: alle 3 Sekunden, bis die Meldung an einem Display angetippt oder weggewischt wird (höchstens 10 Minuten).": "Kort: drie keer, 3 seconden na elkaar. Tot bevestiging: elke 3 seconden tot de melding op een display wordt aangetikt of weggeveegd (hoogstens 10 minuten).",
   "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Als een spraaktimer afloopt, pulseert de schermrand oranje tot de melding wordt aangetikt of weggeveegd. Los van de visuele aanwijzing tijdens het luisteren.",
   "Mitteilung bei Timer-Ende": "Melding als timer afloopt",
-  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.": "Als een spraaktimer afloopt, toont dit display een melding met knoppen: 5 minuten langer, duur kiezen, OK. Automatiseringen en de blueprint kunnen dezelfde knoppen sturen."
+  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Meldung ohne Tasten; Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängert wird am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.": "Als een spraaktimer afloopt, toont dit display een melding zonder knoppen; tikken of wegvegen bevestigt hem op alle displays. Verlengen gaat bij de lopende timer: tikken toont +5 min, resterende tijd en stoppen."
 }
