@@ -939,6 +939,11 @@ class DeviceHub:
             cfg["visual"] = changes["visual"]
         if changes.get("color") in assist_satellite.COLORS:
             cfg["color"] = changes["color"]
+        # ab 3.2.6b9: Leuchtrand am Ende eines Sprach-Timers (App 3.4.6rc2)
+        if "timer_edge" in changes:
+            cfg["timer_edge"] = bool(changes["timer_edge"])
+        if "timer_end" in changes:
+            cfg["timer_end"] = bool(changes["timer_end"])
         # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (Verstärkung, Rauschunterdrückung, Lautstärke)
         if "auto_gain" in changes:
             cfg["auto_gain"] = assist_satellite.clamp_int(changes["auto_gain"], 0, assist_satellite.AUTO_GAIN_MAX)

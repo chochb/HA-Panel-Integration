@@ -1442,5 +1442,11 @@
   "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Ťuknutie na kartu hneď zapôsobí a zároveň ukončí šetrič. Vypnuté: prvé ťuknutie len ukončí šetrič.",
   "Wetter an der Scheibe": "Počasie na skle",
   "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Dážď, sneh, hmla, slnko a hviezdy ako pri šetriči s fotkami, za sklom nad stlmenou stránkou. Ťuknutia stále idú na stránku. Na slabých displejoch stojí trochu výkonu.",
-  "Wetter-Entität, nach der sich die Animation richtet": "Entita počasia, ktorú animácia sleduje"
+  "Wetter-Entität, nach der sich die Animation richtet": "Entita počasia, ktorú animácia sleduje",
+  "Sprach-Timer": "Hlasové časovače",
+  "Per Sprache gestellte Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen diesen Einstellungen. Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.": "Časovače nastavené hlasom sa samy zobrazia ako živá aktivita na tomto displeji a riadia sa týmito nastaveniami. Automatizácia nie je potrebná; pomocníci timer.* stále potrebujú vlastnú živú aktivitu.",
+  "Leuchtrand am Timer-Ende": "Svietiaci okraj na konci časovača",
+  "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Keď hlasový časovač skončí, okraj obrazovky pulzuje oranžovo, kým sa upozornenie neťukne alebo neodsunie. Nezávisle od vizuálneho signálu pri počúvaní.",
+  "Mitteilung bei Timer-Ende": "Upozornenie na konci časovača",
+  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.": "Keď hlasový časovač skončí, tento displej zobrazí upozornenie s tlačidlami: o 5 minút dlhšie, zvoliť dĺžku, OK. Automatizácie a blueprint môžu posielať rovnaké tlačidlá."
 }

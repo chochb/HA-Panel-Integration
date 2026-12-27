@@ -57,7 +57,7 @@ z włączonym *Beenden* powiadomienie znika. Pola tekstowe przyjmują szablony, 
 | Live-Aktivität | jako aktywność na żywo, postęp z encji, odliczanie do, wyświetlanie (pasek/plakietka), kończy się sama przy stanie, tekst w plakietce | `live_update`, `progress`, `chronometer`/`when`, `badge`, `end_when`, `badge_text` |
 | Tippen und Halten (dotknięcie i przytrzymanie) | encja, typ karty, karta, rozmiar, pokaż kartę od razu, akcja dotknięcia, akcja przytrzymania | `entity_id`, `card`, `card_size`, `popup`, `tap_action`, `hold_action` |
 
-W blueprincie brakuje tylko przycisków akcji (`actions`); dodaj je w YAML.
+Sekcja *Tasten und Hervorhebung* (przyciski i wyróżnienie) dodaje przyciski minutnika dla nazwy minutnika, własne `actions`, świecącą krawędź i powtarzany dźwięk.
 
 > [!TIP]
 > Brak blueprintu (np. usunięty)? Uruchom ponownie Home Assistant lub [zaimportuj go tutaj](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
@@ -110,6 +110,16 @@ data:
   pominięte = ustawienie wyświetlacza *Pokaż aktywność na żywo*.
 - Do wszystkich wyświetlaczy: `hapanel.notify` ze wszystkimi wyświetlaczami lub obszarami; każdy wyświetlacz sam decyduje,
   jak ją pokazać (tryb plakietki, wygaszacz, [obecność](Presence.md)).
+
+<a id="voice-timers"></a>
+
+### Minutniki głosowe i minutniki z automatyzacji
+
+- **Minutniki głosowe** (*„Ustaw minutnik pizza na 5 minut”*, od aplikacji 3.4.6rc2) pojawiają się same jako aktywność na żywo na wyświetlaczu, do którego mówiłeś – bez automatyzacji. Pauza, dodanie czasu i anulowanie docierają bezpośrednio. Stosują te same ustawienia (pasek lub odznaka, wygaszacz, obecność).
+- **Gdy minutnik głosowy się skończy**, integracja wysyła powiadomienie na żywo na wyświetlacz, na którym go ustawiono, z przyciskami *+5 min*, *Czas …* (suwak) i *Gotowe* – te same przyciski może wysłać każda automatyzacja i blueprint (zob. [wszystkie pola](#all-fields)). Ustawienia: *Głos › Wyświetlanie › Powiadomienie po końcu minutnika* (domyślnie włączone) i *Świecąca krawędź po końcu minutnika* (domyślnie wyłączona). Jeśli własna automatyzacja też zgłasza zakończone minutniki, pomiń tam ten wyświetlacz, inaczej pojawi się dwa razy.
+- **Pomocnicy minutnika** (`timer.*`) uruchamiani przez automatyzacje lub skrypty nie pojawiają się sami. Dla nich wyślij aktywność na żywo z własnym `tag` (odliczanie z `chronometer: true` + `when`), do jednego lub kilku wyświetlaczy.
+- Nie wysyłaj dodatkowo aktywności na żywo dla minutnika głosowego – pojawiłby się dwa razy.
+- Minutnik głosowy ustawiony na innym satelicie (np. głośniku w innym pokoju) nie pojawia się na panelu.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>
@@ -198,6 +208,11 @@ data:
 | `notification_icon`, `color` | ikona i kolor banera |
 | `image` | obraz w banerze (ścieżka HA lub URL) |
 | `actions` | przyciski (`action`, `title`, `uri`); naciśnięcie wywołuje `mobile_app_notification_action` jak Companion App |
+| `actions` → `behavior: duration` | przycisk najpierw otwiera małą kartę z suwakiem czasu; zdarzenie zawiera wtedy też `duration` (sekundy) (aplikacja 3.4.6rc2+) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | przyciski minutnika: nowy minutnik o nazwie `timer_name` na `timer_list` wyświetlacza (czas z `duration` przycisku lub z suwaka) / tylko potwierdzenie; powiadomienie znika na wszystkich wyświetlaczach z tym samym `tag`, zdarzenie przychodzi jak zwykle. Opcjonalnie `timer_entity` wybiera `timer_list` (integracja 3.2.6b9+) |
+| `actions_visible` | `true` pokazuje przyciski od razu zamiast po przytrzymaniu |
+| `edge_glow` | `true` lub kolor: krawędź ekranu pulsuje, dopóki powiadomienie jest otwarte (nie zwinięte) |
+| `sound_repeat` | dźwięk _n_ razy (co 3 s), dopóki powiadomienie jest otwarte |
 | `sticky`, `timeout` | zostaje do przesunięcia / znika po _n_ sekundach |
 | `importance` / `priority` | `high` dzwoni także przy dźwięku ustawionym na *tylko ważne* |
 | `sound` | `true` / `false` dla powiadomienia |

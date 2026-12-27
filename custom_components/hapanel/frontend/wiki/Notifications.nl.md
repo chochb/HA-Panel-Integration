@@ -57,7 +57,7 @@ uitvoeren werkt bij, met *Beenden* aan verdwijnt de melding. Tekstvelden accepte
 | Live-Aktivität | als live-activiteit, voortgang uit entiteit, aftellen tot, weergave (balk/badge), eindigt vanzelf bij status, tekst in de live-badge | `live_update`, `progress`, `chronometer`/`when`, `badge`, `end_when`, `badge_text` |
 | Tippen und Halten (tikken en vasthouden) | entiteit, kaarttype, kaart, kaartgrootte, kaart meteen tonen, actie bij tikken, actie bij vasthouden | `entity_id`, `card`, `card_size`, `popup`, `tap_action`, `hold_action` |
 
-Alleen actieknoppen (`actions`) zitten niet in de blueprint; voeg die toe in YAML.
+De sectie *Tasten und Hervorhebung* (knoppen en markering) voegt timerknoppen voor een timernaam, eigen `actions`, de lichtrand en een herhaald geluid toe.
 
 > [!TIP]
 > Blueprint weg (bv. verwijderd)? Start Home Assistant opnieuw of [importeer hem hier](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
@@ -110,6 +110,16 @@ data:
   weglaten = display-instelling *Live-activiteit tonen*.
 - Naar alle displays: `hapanel.notify` met alle displays of ruimtes; elk display beslist zelf hoe het hem toont
   (badgemodus, schermbeveiliging, [aanwezigheid](Presence.md)).
+
+<a id="voice-timers"></a>
+
+### Spraaktimers en timers uit automatiseringen
+
+- **Spraaktimers** (*„Zet een pizzatimer op 5 minuten”*, app 3.4.6rc2+) verschijnen vanzelf als live-activiteit op het display waartegen je sprak – zonder automatisering. Pauzeren, tijd erbij en annuleren komen direct aan. Ze volgen dezelfde instellingen (balk of badge, schermbeveiliging, aanwezigheid).
+- **Als een spraaktimer afloopt**, stuurt de integratie een live-melding naar het display waarop hij is gezet, met *+5 min*, *Duur …* (schuifregelaar) en *Klaar* – dezelfde knoppen die elke automatisering of de blueprint kan sturen (zie [alle velden](#all-fields)). Instellingen: *Spraak › Weergave › Melding als timer afloopt* (standaard aan) en *Lichtrand als timer afloopt* (standaard uit). Meldt je eigen automatisering afgelopen timers ook, laat daar dat display weg, anders staat hij er dubbel.
+- **Timer-helpers** (`timer.*`) die automatiseringen of scripts starten, verschijnen niet vanzelf. Stuur daarvoor een live-activiteit met een eigen `tag` (aftelling met `chronometer: true` + `when`), naar één of meer displays.
+- Stuur voor een spraaktimer niet ook nog een live-activiteit – hij staat er dan dubbel.
+- Een spraaktimer die op een andere satelliet wordt gezet (bijv. een speaker in een andere kamer), verschijnt niet op het paneel.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>
@@ -198,6 +208,11 @@ data:
 | `notification_icon`, `color` | pictogram en kleur van de banner |
 | `image` | afbeelding in de banner (HA-pad of URL) |
 | `actions` | knoppen (`action`, `title`, `uri`); drukken vuurt `mobile_app_notification_action` zoals de Companion-app |
+| `actions` → `behavior: duration` | de knop opent eerst een kleine kaart met een schuifregelaar voor de duur; het event bevat dan ook `duration` (seconden) (app 3.4.6rc2+) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | timerknoppen: nieuwe timer met naam `timer_name` op de `timer_list` van het display (duur uit `duration` van de knop of de schuifregelaar) / alleen bevestigen; de melding verdwijnt op alle displays met dezelfde `tag`, het event komt zoals altijd. Optioneel kiest `timer_entity` de `timer_list` (integratie 3.2.6b9+) |
+| `actions_visible` | `true` toont de knoppen meteen in plaats van bij vasthouden |
+| `edge_glow` | `true` of een kleur: de schermrand pulseert zolang de melding open is (niet ingeklapt) |
+| `sound_repeat` | geluid _n_ keer (elke 3 s) zolang de melding open is |
 | `sticky`, `timeout` | blijft tot wegvegen / verdwijnt na _n_ seconden |
 | `importance` / `priority` | `high` klinkt ook als geluid op *alleen belangrijke* staat |
 | `sound` | `true` / `false` per melding |

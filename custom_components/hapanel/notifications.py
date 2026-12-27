@@ -470,17 +470,31 @@ class Notifier:
         return out
 
     @callback
-    def feedback(self, dev_id: str, op: str, tag: str, action: str | None = None, reply: str | None = None) -> None:
+    def feedback(self, dev_id: str, op: str, tag: str, action: str | None = None, reply: str | None = None,
+                 duration: int | None = None) -> None:
         """Taste gedrückt (op=action) oder weggewischt (op=dismiss) am Display."""
+        from . import voice_timer_end
+
         n = next((x for x in self.items.get(dev_id, []) if x.get("tag") == tag), None)
         data = self._event_data(dev_id, n, tag)
         if op == "action" and action:
             data["action"] = action
             if reply is not None:
                 data["reply_text"] = reply
+            # ab 3.2.6b9: Taste mit behavior duration (Schieberegler am Display) liefert die gewählte Dauer in s
+            if duration is not None:
+                data["duration"] = duration
             self.hass.bus.async_fire(EVENT_ACTION, data)
+            if action in voice_timer_end.ACTIONS:
+                # ab 3.2.6b9: Timer-Tasten (jede Mitteilung) – Timer am timer_list des Displays, Mitteilung weg
+                from .devices import get_hub
+
+                self.hass.async_create_task(voice_timer_end.async_action(self.hass, get_hub(self.hass), dev_id, n, action, duration))
+                # sticky/live räumt die App nicht selbst ab → aktiv entfernen, auf allen Displays mit diesem Tag
+                for d in {dev_id, *(k for k, v in self.items.items() if any(x.get("tag") == tag for x in v))}:
+                    self.clear(d, tag)
             # Companion: Tastendruck schließt die Mitteilung, außer sticky/live
-            if n and not _true((n.get("data") or {}).get("sticky")) and not _true((n.get("data") or {}).get("live_update")):
+            elif n and not _true((n.get("data") or {}).get("sticky")) and not _true((n.get("data") or {}).get("live_update")):
                 self._remove(dev_id, tag)
         elif op == "dismiss":
             self.hass.bus.async_fire(EVENT_CLEARED, data)

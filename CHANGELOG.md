@@ -3,6 +3,25 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.6b9
+
+Beta. Works with app 3.3.4 and later; voice timers as live activities and the timer end notification need app 3.4.6rc2. Contains 3.2.6b8.
+
+### New features
+
+- **Timer end as notification with buttons:** when a voice timer ends (the display's `timer_list`, HA Panel or ESPHome voice), the integration sends a live notification to the display it was set on, with *+5 min*, *Duration …* (slider card on the display) and *Done*. Settings › Voice › Display: *Notification when a timer ends* (on by default) and *Edge glow when a timer ends* (off by default).
+- **Timer buttons for every notification:** actions `HAPANEL_TIMER_ADD` (new timer named `timer_name` on the display's `timer_list` or `timer_entity`, duration from the button or the slider) and `HAPANEL_TIMER_DONE`. The integration runs them itself; `mobile_app_notification_action` fires as usual, now with `duration` for `behavior: duration` buttons. After a timer button the notification disappears on every display that shows it (same `tag`), also sticky and live ones.
+- **Blueprint *HA Panel – Mitteilung*:** new section *Tasten und Hervorhebung* – timer buttons for a timer name, own buttons, edge glow, repeated sound.
+
+### Improvements
+
+- **Settings › Live badges:** new row *Voice timers* explains that timers set by voice show up by themselves as a live activity of this display (no automation needed) and links to the wiki.
+
+### Documentation (wiki, 7 languages)
+
+- **Features › Voice timers:** running timers as live activities; the end as a notification with buttons.
+- **Notifications:** voice timers and timers from automations (no automation needed; leave out the source display in your own end automation), new fields `behavior: duration`, timer actions, `actions_visible`, `edge_glow`, `sound_repeat`; blueprint section.
+
 ## 3.2.6b8
 
 Beta. Works with app 3.3.4 and later. Contains 3.2.6b7.

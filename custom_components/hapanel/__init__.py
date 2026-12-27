@@ -307,6 +307,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(esphome_voice.async_setup(hass, hub, hub.esp_mode_changed))
 
+    # ab 3.2.6b9: Ende eines Sprach-Timers (timer_list des Displays) als Mitteilung mit Timer-Tasten
+    from . import voice_timer_end
+
+    vte = voice_timer_end.VoiceTimerEnd(hass, hub)
+    entry.async_on_unload(vte.async_setup())
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, lambda _dev_id: vte.rescan()))
+
     # Neue Displays (onboard.py): Wall Displays der Integration „shelly“ ohne HA Panel als Reparatur „HA Panel einrichten“
     from . import onboard
 

@@ -57,7 +57,7 @@ avec *Beenden* activé la notification disparaît. Les champs texte acceptent de
 | Live-Aktivität | activité en direct, progression depuis une entité, compte à rebours, affichage (barre/badge), fin automatique à un état, texte du badge | `live_update`, `progress`, `chronometer`/`when`, `badge`, `end_when`, `badge_text` |
 | Tippen und Halten (toucher et maintenir) | entité, type de carte, carte, taille, carte tout de suite, action au toucher, action au maintien | `entity_id`, `card`, `card_size`, `popup`, `tap_action`, `hold_action` |
 
-Seuls les boutons d’action (`actions`) manquent dans le blueprint ; ajoutez-les en YAML.
+La section *Tasten und Hervorhebung* (boutons et mise en évidence) ajoute des boutons de minuteur pour un nom de minuteur, vos propres `actions`, le bord lumineux et un son répété.
 
 > [!TIP]
 > Blueprint absent (p. ex. supprimé) ? Redémarrez Home Assistant ou [importez-le ici](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
@@ -110,6 +110,16 @@ data:
   absent = réglage de l’écran *Afficher l’activité en direct*.
 - Vers tous les écrans : `hapanel.notify` avec tous les écrans ou pièces ; chaque écran décide comment l’afficher
   (mode badge, économiseur, [présence](Presence.md)).
+
+<a id="voice-timers"></a>
+
+### Minuteurs vocaux et minuteurs d’automatisations
+
+- Les **minuteurs vocaux** (*« Mets un minuteur pizza de 5 minutes »*, app 3.4.6rc2+) apparaissent d’eux-mêmes comme activité en direct sur l’écran auquel vous avez parlé – sans automatisation. Pause, ajout de temps et annulation arrivent directement. Ils suivent les mêmes réglages (barre ou badge, économiseur, présence).
+- **À la fin d’un minuteur vocal**, l’intégration envoie une notification en direct à l’écran où il a été réglé, avec *+5 min*, *Durée …* (curseur) et *Terminé* – les mêmes boutons que toute automatisation ou le blueprint peut envoyer (voir [tous les champs](#all-fields)). Réglages : *Voix › Affichage › Notification à la fin du minuteur* (activé par défaut) et *Bord lumineux à la fin du minuteur* (désactivé par défaut). Si votre propre automatisation signale aussi les minuteurs terminés, excluez-y l’écran du minuteur, sinon il s’affiche deux fois.
+- Les **minuteurs** (`timer.*`) lancés par des automatisations ou scripts ne s’affichent pas d’eux-mêmes. Envoyez pour eux une activité en direct avec votre propre `tag` (compte à rebours avec `chronometer: true` + `when`), vers un ou plusieurs écrans.
+- N’envoyez pas en plus une activité en direct pour un minuteur vocal – il apparaîtrait deux fois.
+- Un minuteur vocal réglé sur un autre satellite (p. ex. une enceinte dans une autre pièce) n’apparaît pas sur le panneau.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>
@@ -198,6 +208,11 @@ data:
 | `notification_icon`, `color` | icône et couleur de la bannière |
 | `image` | image dans la bannière (chemin HA ou URL) |
 | `actions` | boutons (`action`, `title`, `uri`) ; appuyer déclenche `mobile_app_notification_action` comme la Companion App |
+| `actions` → `behavior: duration` | le bouton ouvre d’abord une petite carte avec un curseur de durée ; l’événement contient alors aussi `duration` (secondes) (app 3.4.6rc2+) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | boutons de minuteur : nouveau minuteur nommé `timer_name` sur le `timer_list` de l’écran (durée du `duration` du bouton ou du curseur) / simple acquittement ; la notification disparaît sur tous les écrans ayant le même `tag`, l’événement est envoyé comme d’habitude. `timer_entity` optionnel choisit le `timer_list` (intégration 3.2.6b9+) |
+| `actions_visible` | `true` affiche les boutons tout de suite au lieu d’un appui long |
+| `edge_glow` | `true` ou une couleur : le bord de l’écran pulse tant que la notification est ouverte (pas repliée) |
+| `sound_repeat` | joue le son _n_ fois (toutes les 3 s) tant que la notification est ouverte |
 | `sticky`, `timeout` | reste jusqu’au balayage / disparaît après _n_ secondes |
 | `importance` / `priority` | `high` sonne aussi quand le son est réglé sur *importantes seulement* |
 | `sound` | `true` / `false` par notification |

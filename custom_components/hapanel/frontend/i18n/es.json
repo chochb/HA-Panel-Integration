@@ -1442,5 +1442,11 @@
   "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Un toque en una tarjeta actúa al instante y a la vez termina el salvapantallas. Desactivado: el primer toque solo termina el salvapantallas.",
   "Wetter an der Scheibe": "Tiempo en el cristal",
   "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Lluvia, nieve, niebla, sol y estrellas como en el salvapantallas de fotos, tras un cristal sobre la página atenuada. Los toques siguen llegando a la página. Consume algo de rendimiento en pantallas débiles.",
-  "Wetter-Entität, nach der sich die Animation richtet": "Entidad meteorológica que sigue la animación"
+  "Wetter-Entität, nach der sich die Animation richtet": "Entidad meteorológica que sigue la animación",
+  "Sprach-Timer": "Temporizadores por voz",
+  "Per Sprache gestellte Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen diesen Einstellungen. Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.": "Los temporizadores puestos por voz aparecen solos como actividad en vivo en esta pantalla y siguen estos ajustes. No hace falta automatización; los temporizadores timer.* siguen necesitando su propia actividad en vivo.",
+  "Leuchtrand am Timer-Ende": "Borde luminoso al terminar el temporizador",
+  "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Cuando termina un temporizador por voz, el borde de la pantalla parpadea en naranja hasta que se toca o se desliza la notificación. Independiente del aviso visual al escuchar.",
+  "Mitteilung bei Timer-Ende": "Notificación al terminar el temporizador",
+  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.": "Cuando termina un temporizador por voz, esta pantalla muestra una notificación con botones: 5 minutos más, elegir duración, OK. Las automatizaciones y el blueprint pueden enviar los mismos botones."
 }

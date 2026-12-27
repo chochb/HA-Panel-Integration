@@ -1442,5 +1442,11 @@
   "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Un appui sur une carte agit immédiatement et termine en même temps l'économiseur. Désactivé : le premier appui termine seulement l'économiseur.",
   "Wetter an der Scheibe": "Météo sur la vitre",
   "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Pluie, neige, brouillard, soleil et étoiles comme sur l'économiseur photo, derrière une vitre au-dessus de la page assombrie. Les appuis atteignent toujours la page. Demande un peu de puissance sur les écrans peu performants.",
-  "Wetter-Entität, nach der sich die Animation richtet": "Entité météo suivie par l'animation"
+  "Wetter-Entität, nach der sich die Animation richtet": "Entité météo suivie par l'animation",
+  "Sprach-Timer": "Minuteurs vocaux",
+  "Per Sprache gestellte Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen diesen Einstellungen. Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.": "Les minuteurs réglés à la voix apparaissent d’eux-mêmes comme activité en direct sur cet écran et suivent ces réglages. Aucune automatisation nécessaire ; les minuteurs timer.* ont toujours besoin de leur propre activité en direct.",
+  "Leuchtrand am Timer-Ende": "Bord lumineux à la fin du minuteur",
+  "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Quand un minuteur vocal se termine, le bord de l'écran pulse en orange jusqu'à ce que la notification soit touchée ou balayée. Indépendant de l'indication visuelle pendant l'écoute.",
+  "Mitteilung bei Timer-Ende": "Notification à la fin du minuteur",
+  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.": "Quand un minuteur vocal se termine, cet écran affiche une notification avec des boutons : 5 minutes de plus, choisir une durée, OK. Les automatisations et le blueprint peuvent envoyer les mêmes boutons."
 }

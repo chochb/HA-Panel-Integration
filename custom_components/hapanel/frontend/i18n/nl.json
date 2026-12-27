@@ -1442,5 +1442,11 @@
   "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Een tik op een kaart werkt meteen en beëindigt tegelijk de schermbeveiliging. Uit: de eerste tik beëindigt alleen de schermbeveiliging.",
   "Wetter an der Scheibe": "Weer op het glas",
   "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Regen, sneeuw, mist, zon en sterren zoals bij de foto-schermbeveiliging, achter een glasplaat over de gedimde pagina. Tikken gaan nog steeds naar de pagina. Kost wat prestaties op zwakke displays.",
-  "Wetter-Entität, nach der sich die Animation richtet": "Weerentiteit die de animatie volgt"
+  "Wetter-Entität, nach der sich die Animation richtet": "Weerentiteit die de animatie volgt",
+  "Sprach-Timer": "Spraaktimers",
+  "Per Sprache gestellte Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen diesen Einstellungen. Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.": "Met spraak gezette timers verschijnen vanzelf als live-activiteit op dit display en volgen deze instellingen. Geen automatisering nodig; timer.*-helpers hebben nog steeds een eigen live-activiteit nodig.",
+  "Leuchtrand am Timer-Ende": "Lichtrand als timer afloopt",
+  "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Als een spraaktimer afloopt, pulseert de schermrand oranje tot de melding wordt aangetikt of weggeveegd. Los van de visuele aanwijzing tijdens het luisteren.",
+  "Mitteilung bei Timer-Ende": "Melding als timer afloopt",
+  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.": "Als een spraaktimer afloopt, toont dit display een melding met knoppen: 5 minuten langer, duur kiezen, OK. Automatiseringen en de blueprint kunnen dezelfde knoppen sturen."
 }

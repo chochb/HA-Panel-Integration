@@ -57,7 +57,7 @@ aktualisiert, mit eingeschaltetem *Beenden* verschwindet sie. Textfelder können
 | Live-Aktivität | als Live-Aktivität, Fortschritt aus Entität, Countdown bis, Anzeige (Leiste/Badge), endet von selbst bei Zustand, Text im Live-Badge | `live_update`, `progress`, `chronometer`/`when`, `badge`, `end_when`, `badge_text` |
 | Tippen und Halten | Entität, Kartentyp, Karte, Größe der Karte, Karte sofort zeigen, Aktion beim Tippen, Aktion beim Halten | `entity_id`, `card`, `card_size`, `popup`, `tap_action`, `hold_action` |
 
-Nur Aktionstasten (`actions`) fehlen in der Blueprint; die per YAML ergänzen.
+Der Abschnitt *Tasten und Hervorhebung* ergänzt Timer-Tasten für einen Timer-Namen, eigene `actions`, den Leuchtrand und einen wiederholten Ton.
 
 > [!TIP]
 > Blueprint fehlt (z. B. gelöscht)? Home Assistant neu starten oder [hier importieren](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
@@ -111,6 +111,16 @@ data:
   weglassen = Display-Einstellung *Live-Aktivität anzeigen*.
 - An alle Displays: `hapanel.notify` mit allen Displays oder Bereichen; jedes Display entscheidet selbst, wie es sie zeigt
   (Badge-Modus, Schoner, [Anwesenheit](Presence.md)).
+
+<a id="voice-timers"></a>
+
+### Sprach-Timer und Timer aus Automationen
+
+- **Sprach-Timer** (*„Stell einen Pizza-Timer auf 5 Minuten“*, ab App 3.4.6rc2) erscheinen von selbst als Live-Aktivität auf dem Display, an dem du gesprochen hast – ohne Automation. Pausieren, Zeit dazu und Abbrechen kommen direkt an. Sie folgen denselben Einstellungen (Leiste oder Badge, Schoner, Anwesenheit).
+- **Läuft ein Sprach-Timer ab**, schickt die Integration eine Live-Mitteilung an das Display, an dem er gestellt wurde, mit den Tasten *+5 Min*, *Laufzeit …* (Schieberegler) und *Fertig* – dieselben Timer-Tasten kann jede Automation und die Blueprint schicken (siehe [alle Felder](#all-fields)). Einstellungen: *Sprache › Anzeige › Mitteilung bei Timer-Ende* (ab Werk an) und *Leuchtrand am Timer-Ende* (ab Werk aus). Meldet eine eigene Automation abgelaufene Timer ebenfalls, dort das Display auslassen, an dem der Timer gestellt wurde, sonst steht er doppelt da.
+- **Timer-Helfer** (`timer.*`), die Automationen oder Skripte starten, erscheinen nicht von selbst. Für sie schickst du eine Live-Aktivität mit eigenem `tag` (Countdown mit `chronometer: true` + `when`), an ein Display oder mehrere.
+- Für einen Sprach-Timer keine zusätzliche Live-Aktivität schicken – er stünde sonst doppelt da.
+- Ein Sprach-Timer, der an einem anderen Satelliten gestellt wird (z. B. Lautsprecher in einem anderen Raum), erscheint nicht am Panel.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>
@@ -199,6 +209,11 @@ data:
 | `notification_icon`, `color` | Symbol und Farbe des Banners |
 | `image` | Bild im Banner (HA-Pfad oder URL) |
 | `actions` | Tasten (`action`, `title`, `uri`); Drücken feuert `mobile_app_notification_action` wie die Companion-App |
+| `actions` → `behavior: duration` | die Taste öffnet erst eine kleine Karte mit Laufzeit-Schieberegler; das Ereignis enthält dann zusätzlich `duration` (Sekunden) (ab App 3.4.6rc2) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | Timer-Tasten: neuer Timer mit Namen `timer_name` am `timer_list` des Displays (Dauer aus `duration` der Taste oder vom Schieberegler) / nur quittieren; die Mitteilung verschwindet auf allen Displays mit gleichem `tag`, das Ereignis kommt wie immer. Optional wählt `timer_entity` das `timer_list` (ab Integration 3.2.6b9) |
+| `actions_visible` | `true` zeigt die Tasten gleich statt erst beim Halten |
+| `edge_glow` | `true` oder eine Farbe: der Bildschirmrand pulsiert, solange die Mitteilung offen ist (nicht eingeklappt) |
+| `sound_repeat` | Ton _n_-mal (alle 3 s), solange die Mitteilung offen ist |
 | `sticky`, `timeout` | bleibt bis zum Wegwischen / verschwindet nach _n_ Sekunden |
 | `importance` / `priority` | `high` klingelt auch, wenn der Ton auf *nur wichtige* steht |
 | `sound` | `true` / `false` je Mitteilung |

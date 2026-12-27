@@ -57,7 +57,7 @@ con *Beenden* activado desaparece. Los campos de texto admiten plantillas, p. ej
 | Live-Aktivität | como actividad en directo, progreso desde entidad, cuenta atrás hasta, visualización (barra/insignia), termina sola en estado, texto de la insignia | `live_update`, `progress`, `chronometer`/`when`, `badge`, `end_when`, `badge_text` |
 | Tippen und Halten (tocar y mantener) | entidad, tipo de tarjeta, tarjeta, tamaño, mostrar tarjeta al instante, acción al tocar, acción al mantener | `entity_id`, `card`, `card_size`, `popup`, `tap_action`, `hold_action` |
 
-Solo los botones de acción (`actions`) no están en el blueprint; añádelos en YAML.
+La sección *Tasten und Hervorhebung* (botones y resaltado) añade botones de temporizador para un nombre de temporizador, `actions` propias, el borde luminoso y un sonido repetido.
 
 > [!TIP]
 > ¿Falta el blueprint (p. ej. borrado)? Reinicia Home Assistant o [impórtalo aquí](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
@@ -110,6 +110,16 @@ data:
   sin él = ajuste de la pantalla *Mostrar actividad en directo*.
 - A todas las pantallas: `hapanel.notify` con todas las pantallas o áreas; cada pantalla decide cómo mostrarla
   (modo insignia, salvapantallas, [presencia](Presence.md)).
+
+<a id="voice-timers"></a>
+
+### Temporizadores por voz y de automatizaciones
+
+- Los **temporizadores por voz** (*«Pon un temporizador de pizza de 5 minutos»*, app 3.4.6rc2+) aparecen solos como actividad en vivo en la pantalla a la que hablaste, sin automatización. Pausar, añadir tiempo y cancelar llegan directamente. Siguen los mismos ajustes (barra o insignia, salvapantallas, presencia).
+- **Cuando termina un temporizador por voz**, la integración envía una notificación en vivo a la pantalla donde se puso, con *+5 min*, *Duración …* (control deslizante) y *Listo*: los mismos botones que cualquier automatización o el blueprint puede enviar (ver [todos los campos](#all-fields)). Ajustes: *Voz › Pantalla › Notificación al terminar el temporizador* (activado por defecto) y *Borde luminoso al terminar el temporizador* (desactivado por defecto). Si tu propia automatización también avisa de temporizadores terminados, excluye ahí esa pantalla, si no aparece dos veces.
+- Los **temporizadores** (`timer.*`) que inician automatizaciones o scripts no aparecen solos. Para ellos envía una actividad en vivo con tu propio `tag` (cuenta atrás con `chronometer: true` + `when`), a una o varias pantallas.
+- No envíes además una actividad en vivo para un temporizador por voz: aparecería dos veces.
+- Un temporizador por voz puesto en otro satélite (p. ej. un altavoz en otra habitación) no aparece en el panel.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>
@@ -198,6 +208,11 @@ data:
 | `notification_icon`, `color` | icono y color del banner |
 | `image` | imagen en el banner (ruta HA o URL) |
 | `actions` | botones (`action`, `title`, `uri`); pulsar lanza `mobile_app_notification_action` como la Companion App |
+| `actions` → `behavior: duration` | el botón abre primero una pequeña tarjeta con un control deslizante de duración; el evento incluye además `duration` (segundos) (app 3.4.6rc2+) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | botones de temporizador: nuevo temporizador llamado `timer_name` en el `timer_list` de la pantalla (duración del `duration` del botón o del control deslizante) / solo confirmar; la notificación desaparece en todas las pantallas con el mismo `tag`, el evento llega como siempre. `timer_entity` opcional elige el `timer_list` (integración 3.2.6b9+) |
+| `actions_visible` | `true` muestra los botones enseguida en lugar de al mantener pulsado |
+| `edge_glow` | `true` o un color: el borde de la pantalla parpadea mientras la notificación está abierta (no plegada) |
+| `sound_repeat` | reproduce el sonido _n_ veces (cada 3 s) mientras la notificación está abierta |
 | `sticky`, `timeout` | permanece hasta deslizar / desaparece tras _n_ segundos |
 | `importance` / `priority` | `high` suena aunque el sonido esté en *solo importantes* |
 | `sound` | `true` / `false` por notificación |

@@ -57,7 +57,7 @@ con *Beenden* attivo la notifica sparisce. I campi di testo accettano modelli, e
 | Live-Aktivität | come attività live, avanzamento da entità, conto alla rovescia fino a, visualizzazione (barra/badge), termina da sola allo stato, testo nel badge | `live_update`, `progress`, `chronometer`/`when`, `badge`, `end_when`, `badge_text` |
 | Tippen und Halten (tocco e pressione) | entità, tipo di scheda, scheda, dimensione, mostra subito la scheda, azione al tocco, azione alla pressione | `entity_id`, `card`, `card_size`, `popup`, `tap_action`, `hold_action` |
 
-Solo i pulsanti azione (`actions`) non sono nel blueprint; aggiungili in YAML.
+La sezione *Tasten und Hervorhebung* (pulsanti ed evidenziazione) aggiunge pulsanti timer per un nome di timer, `actions` proprie, il bordo luminoso e un suono ripetuto.
 
 > [!TIP]
 > Blueprint mancante (es. eliminato)? Riavvia Home Assistant o [importalo qui](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
@@ -110,6 +110,16 @@ data:
   omesso = impostazione del display *Mostra attività live*.
 - A tutti i display: `hapanel.notify` con tutti i display o aree; ogni display decide come mostrarla
   (modalità badge, screensaver, [presenza](Presence.md)).
+
+<a id="voice-timers"></a>
+
+### Timer vocali e timer da automazioni
+
+- I **timer vocali** (*«Imposta un timer pizza di 5 minuti»*, app 3.4.6rc2+) appaiono da soli come attività live sul display a cui hai parlato – senza automazione. Pausa, tempo in più e annullamento arrivano direttamente. Seguono le stesse impostazioni (barra o badge, screensaver, presenza).
+- **Quando un timer vocale termina**, l’integrazione invia una notifica live al display su cui è stato impostato, con *+5 min*, *Durata …* (cursore) e *Fatto* – gli stessi pulsanti che ogni automazione o il blueprint può inviare (vedi [tutti i campi](#all-fields)). Impostazioni: *Voce › Display › Notifica a fine timer* (attiva di default) e *Bordo luminoso a fine timer* (disattivo di default). Se una tua automazione segnala anche i timer terminati, escludi lì il display del timer, altrimenti compare due volte.
+- Gli **helper timer** (`timer.*`) avviati da automazioni o script non appaiono da soli. Per loro invia un’attività live con un tuo `tag` (conto alla rovescia con `chronometer: true` + `when`), a uno o più display.
+- Non inviare in più un’attività live per un timer vocale – apparirebbe due volte.
+- Un timer vocale impostato su un altro satellite (es. un altoparlante in un’altra stanza) non appare sul pannello.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>
@@ -198,6 +208,11 @@ data:
 | `notification_icon`, `color` | icona e colore del banner |
 | `image` | immagine nel banner (percorso HA o URL) |
 | `actions` | pulsanti (`action`, `title`, `uri`); premere lancia `mobile_app_notification_action` come la Companion App |
+| `actions` → `behavior: duration` | il pulsante apre prima una piccola scheda con un cursore della durata; l’evento contiene poi anche `duration` (secondi) (app 3.4.6rc2+) |
+| `actions` → `HAPANEL_TIMER_ADD` / `HAPANEL_TIMER_DONE` | pulsanti timer: nuovo timer chiamato `timer_name` sul `timer_list` del display (durata da `duration` del pulsante o dal cursore) / solo conferma; la notifica scompare su tutti i display con lo stesso `tag`, l’evento arriva come sempre. `timer_entity` opzionale sceglie il `timer_list` (integrazione 3.2.6b9+) |
+| `actions_visible` | `true` mostra subito i pulsanti invece che tenendo premuto |
+| `edge_glow` | `true` o un colore: il bordo dello schermo pulsa finché la notifica è aperta (non richiusa) |
+| `sound_repeat` | suona _n_ volte (ogni 3 s) finché la notifica è aperta |
 | `sticky`, `timeout` | resta finché non scorri via / sparisce dopo _n_ secondi |
 | `importance` / `priority` | `high` suona anche con suono su *solo importanti* |
 | `sound` | `true` / `false` per notifica |

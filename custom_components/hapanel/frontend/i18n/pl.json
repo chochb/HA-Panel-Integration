@@ -1442,5 +1442,11 @@
   "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Dotknięcie karty działa od razu i jednocześnie kończy wygaszacz. Wyłączone: pierwsze dotknięcie tylko kończy wygaszacz.",
   "Wetter an der Scheibe": "Pogoda na szybie",
   "Regen, Schnee, Nebel, Sonne und Sterne wie beim Foto-Schoner, hinter einer Glasscheibe über der gedimmten Seite. Tippen geht weiter an die Seite. Kostet auf schwachen Displays etwas Leistung.": "Deszcz, śnieg, mgła, słońce i gwiazdy jak w wygaszaczu ze zdjęciami, za szybą nad przyciemnioną stroną. Dotknięcia nadal trafiają do strony. Na słabych wyświetlaczach kosztuje trochę wydajności.",
-  "Wetter-Entität, nach der sich die Animation richtet": "Encja pogody, za którą podąża animacja"
+  "Wetter-Entität, nach der sich die Animation richtet": "Encja pogody, za którą podąża animacja",
+  "Sprach-Timer": "Minutniki głosowe",
+  "Per Sprache gestellte Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen diesen Einstellungen. Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.": "Minutniki ustawione głosem pojawiają się same jako aktywność na żywo na tym wyświetlaczu i stosują te ustawienia. Automatyzacja nie jest potrzebna; pomocnicy timer.* nadal potrzebują własnej aktywności na żywo.",
+  "Leuchtrand am Timer-Ende": "Świecąca krawędź po końcu minutnika",
+  "Läuft ein Sprach-Timer ab, pulsiert der Bildschirmrand orange, bis die Mitteilung angetippt oder weggewischt wird. Unabhängig vom optischen Hinweis beim Zuhören.": "Gdy minutnik głosowy się skończy, krawędź ekranu pulsuje na pomarańczowo, aż powiadomienie zostanie dotknięte lub przesunięte. Niezależnie od wskazówki wizualnej podczas słuchania.",
+  "Mitteilung bei Timer-Ende": "Powiadomienie po końcu minutnika",
+  "Läuft ein Sprach-Timer ab, zeigt dieses Display eine Mitteilung mit Tasten: 5 Minuten länger, Laufzeit wählen, OK. Dieselben Tasten können auch Automationen und der Blueprint schicken.": "Gdy minutnik głosowy się skończy, ten wyświetlacz pokazuje powiadomienie z przyciskami: 5 minut dłużej, wybierz czas, OK. Automatyzacje i blueprint mogą wysyłać te same przyciski."
 }

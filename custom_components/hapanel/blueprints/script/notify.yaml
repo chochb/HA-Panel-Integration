@@ -216,6 +216,41 @@ blueprint:
           default: {}
           selector:
             object: {}
+    buttons_section:
+      name: Tasten und Hervorhebung
+      icon: mdi:gesture-tap-button
+      collapsed: true
+      input:
+        timer_name:
+          name: Timer-Tasten für Timer
+          description: >-
+            Name eines Timers am timer_list des Displays. Setzt die Tasten +5 Min, Laufzeit … (Schieberegler) und Fertig
+            – wie beim Ablauf eines Sprach-Timers. Leer = keine Timer-Tasten.
+          default: ""
+          selector:
+            text:
+        buttons:
+          name: Eigene Tasten
+          description: >-
+            Liste wie bei der Companion App, z. B. [{action: LICHT_AN, title: Licht an}]. Mit behavior: duration wählt
+            man am Display eine Laufzeit; das Ereignis mobile_app_notification_action enthält dann duration (s).
+          default: []
+          selector:
+            object: {}
+        edge_glow:
+          name: Leuchtrand
+          description: Bildschirmrand pulsiert in der Farbe der Mitteilung, bis sie angetippt oder weggewischt wird.
+          default: false
+          selector:
+            boolean:
+        sound_repeat:
+          name: Ton wiederholen
+          description: Wie oft der Ton spielt (alle 3 s), solange die Mitteilung offen ist.
+          default: 1
+          selector:
+            number:
+              min: 1
+              max: 10
 fields:
   ende:
     name: Beenden
@@ -248,6 +283,10 @@ variables:
   hold_action: !input hold_action
   card_size: !input card_size
   popup: !input popup
+  timer_name: !input timer_name
+  buttons: !input buttons
+  edge_glow: !input edge_glow
+  sound_repeat: !input sound_repeat
   payload: >-
     {% set d = {'tag': tag, 'notification_icon': icon, 'importance': importance} %}
     {% if color %}{% set d = dict(d, color=color) %}{% endif %}
@@ -274,6 +313,16 @@ variables:
     {% if live and ee and end_states %}{% set d = dict(d, end_when={'entity_id': ee, 'state': end_states}) %}{% endif %}
     {% if tap_action and tap_action.action is defined and tap_action.action != 'none' %}{% set d = dict(d, tap_action=tap_action) %}{% endif %}
     {% if hold_action and hold_action.action is defined and hold_action.action != 'none' %}{% set d = dict(d, hold_action=hold_action) %}{% endif %}
+    {% set acts = (buttons if buttons is list else []) %}
+    {% if timer_name | trim %}
+      {% set acts = acts + [{'action': 'HAPANEL_TIMER_ADD', 'title': '+5 Min', 'duration': 300},
+                            {'action': 'HAPANEL_TIMER_ADD', 'title': 'Laufzeit …', 'behavior': 'duration', 'duration': 300},
+                            {'action': 'HAPANEL_TIMER_DONE', 'title': 'Fertig'}] %}
+      {% set d = dict(d, timer_name=timer_name | trim) %}
+    {% endif %}
+    {% if acts %}{% set d = dict(d, actions=acts[:3], actions_visible=true) %}{% endif %}
+    {% if edge_glow %}{% set d = dict(d, edge_glow=(color if color else true)) %}{% endif %}
+    {% if sound_repeat | int(1) > 1 %}{% set d = dict(d, sound_repeat=sound_repeat | int) %}{% endif %}
     {{ d }}
 sequence:
   - if:

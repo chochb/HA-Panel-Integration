@@ -422,6 +422,7 @@ async def ws_device_settings(hass: HomeAssistant, connection: websocket_api.Acti
         vol.Optional("until"): vol.Coerce(int),
         vol.Optional("action"): str,
         vol.Optional("reply"): str,
+        vol.Optional("duration"): vol.All(vol.Coerce(int), vol.Range(min=1, max=4 * 3600)),
     }
 )
 @callback
@@ -442,7 +443,8 @@ def ws_device_notification(hass: HomeAssistant, connection: websocket_api.Active
         # ab 0.42.0: Stumm am Display gesetzt/aufgehoben → Schalter
         get_notifier(hass).set_mute(msg["device_id"], msg.get("until", 0), from_display=True)
     else:
-        get_notifier(hass).feedback(msg["device_id"], msg["op"], msg["tag"], msg.get("action"), msg.get("reply"))
+        get_notifier(hass).feedback(msg["device_id"], msg["op"], msg["tag"], msg.get("action"), msg.get("reply"),
+                                    msg.get("duration"))
     connection.send_result(msg["id"])
 
 
