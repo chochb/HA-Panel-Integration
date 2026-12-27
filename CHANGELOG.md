@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.7b2
+
+Beta. Works with app 3.3.4 and later. Contains 3.2.7b1.
+
+### Changes
+
+- **Structured help tooltips:** the ⓘ tooltips on the settings page are no longer one block of running text. Each sentence gets its own paragraph, and options explained as *Choice: explanation* become a bullet list with the choice in bold. Works in all 8 languages without changing any text; the hint *Tap for detailed help* is now a separate line.
+
 ## 3.2.7b1
 
 Beta. Works with app 3.3.4 and later; the buttons in a running timer and the timer end sound/ringing options need app 3.4.6rc3. Contains 3.2.6b9.

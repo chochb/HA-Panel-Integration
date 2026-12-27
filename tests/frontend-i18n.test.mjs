@@ -123,3 +123,26 @@ test('all labels of built-in lists and help texts have catalog entries', () => {
   }
   assert.deepEqual([...missing], []);
 });
+
+test('help tooltips are split into paragraphs and "choice: explanation" lists in every language', async () => {
+  const { helpBlocks, splitSentences } = await import('../custom_components/hapanel/frontend/hapanel-i18n.js');
+  assert.deepEqual(helpBlocks('Kurz und knapp.'), [{ p: 'Kurz und knapp.' }]);
+  assert.deepEqual(splitSentences('Ein Modus, z. B. Schlafen: dunkel. Danach e.g. Sleep weiter.'), ['Ein Modus, z. B. Schlafen: dunkel.', 'Danach e.g. Sleep weiter.']);
+  const weather = 'Gilt nur für das Wetter im Bildschirmschoner (Live-Badges und Live-Aktivitäten öffnen die Karte aus der Mitteilung, sonst Mehr-Infos). Karte: die gewählte Karte mit der angetippten Wetter-Entität als Pop-up, Einstellungen von der ersten Karte dieses Typs im Dashboard. Seite: wechselt auf die gewählte Ansicht.';
+  const blocks = helpBlocks(weather);
+  assert.equal(blocks.length, 2);
+  assert.deepEqual(blocks[1].ul.map((li) => li.label), ['Karte', 'Seite']);
+  for (const [language, catalog] of Object.entries(catalogs)) {
+    const value = catalog[weather];
+    assert.deepEqual(helpBlocks(value)[1].ul.length, 2, language);
+  }
+  // explicit structure: line = paragraph, "• " = list item
+  assert.deepEqual(helpBlocks('Intro\n• A: eins\n• zwei'), [{ p: 'Intro' }, { ul: [{ label: 'A', sep: ':', text: 'eins' }, { label: null, text: 'zwei' }] }]);
+  // no text is lost in any language
+  for (const [language, catalog] of Object.entries({ ...catalogs, de: Object.fromEntries(Object.keys(messages).map((k) => [k, k])) })) {
+    for (const value of Object.values(catalog)) {
+      const flat = helpBlocks(value).flatMap((b) => b.ul ? b.ul.map((li) => (li.label ? `${li.label}${li.sep} ` : '') + li.text) : [b.p]).join(' ');
+      assert.equal(flat.replace(/\s+/g, ' '), value.trim().replace(/\s+/g, ' '), `${language}: ${value}`);
+    }
+  }
+});

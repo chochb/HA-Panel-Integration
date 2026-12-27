@@ -1,6 +1,6 @@
 // ab 3.0.3b2 (Int#39): Übersetzungsmodul mit der Version des Panels laden (?v=…). Ein statischer Import ohne Version
 // blieb im Browser-Cache – nach dem Update fehlte Slowakisch in der Sprachwahl, obwohl das Panel neu war.
-const { LANGUAGES, hasCatalog, loadCatalog, resolveLanguage, setVersion, translate } =
+const { LANGUAGES, hasCatalog, helpBlocks, loadCatalog, resolveLanguage, setVersion, translate } =
   await import(`./hapanel-i18n.js${new URL(import.meta.url).search}`);
 
 try { setVersion(new URL(import.meta.url).searchParams.get("v")); } catch (e) { /* ohne Version */ }
@@ -667,6 +667,14 @@ const css = `
              box-shadow: 0 2px 8px rgba(0,0,0,.3); }
   .tooltip b { display: block; margin-bottom: 2px; }
   .tooltip ol { padding-left: 18px; }
+  /* ab 3.2.7b2: gegliederte Hilfetexte (helpBlocks): Absätze und Aufzählung „Wahl: Erklärung“ */
+  .tooltip.rich { max-width: min(360px, calc(100vw - 16px)); }
+  .tooltip .hp { margin: 0; }
+  .tooltip .hp + .hp, .tooltip .hp + .hl, .tooltip .hl + .hp, .tooltip .hl + .hl { margin-top: 6px; }
+  .tooltip .hl { margin: 0; padding-left: 16px; }
+  .tooltip .hl li + li { margin-top: 3px; }
+  .tooltip .hl b { display: inline; margin: 0; font-weight: 600; }
+  .tooltip .hf { margin-top: 8px; opacity: .75; font-size: 12px; }
   .esppages { display: flex; flex-wrap: wrap; gap: 16px; }
   .esppage { flex: 0 0 auto; }
   .esppage .ept { font-size: 13px; color: var(--secondary-text-color); margin-bottom: 6px; }
@@ -1088,7 +1096,7 @@ class HaPanelPanel extends HTMLElement {
       this._el("label", {}, lt, o.status ? this._el("span", { class: "sec" }, o.status) : null, allm), ...controls);
     if (!o.lock) { if (o.help) lt.append(this._info(id, o.help)); return row; }
     const content = this._el("div", {}, this._el("b", {}, this._t("Gesperrt")), o.lock);
-    if (o.help) content.append(this._el("div", { style: "margin-top:6px;opacity:.85" }, o.help.nodeType ? o.help.cloneNode(true) : o.help));
+    if (o.help) content.append(this._el("div", { style: "margin-top:6px;opacity:.85" }, o.help.nodeType ? o.help.cloneNode(true) : this._helpText(o.help)));
     const ico = this._icon("lock", "mdi:lock-outline", "🔒", id);
     lt.append(ico);
     this._tip(row, content, id, ico);
@@ -1112,10 +1120,21 @@ class HaPanelPanel extends HTMLElement {
     const ico = onopen ? this._helpIcon(id) : this._icon("info", "mdi:information-outline", "ⓘ", id);
     const e = host || ico;
     if (host) { ico.removeAttribute("tabindex"); host.append(ico); }
-    this._tip(e, onopen ? this._t("{0} Antippen: ausführliche Hilfe.", content) : content, id, e);
+    // ab 3.2.7b2: Hinweis auf die ausführliche Hilfe als eigene Zeile unter dem gegliederten Text
+    const text = typeof content === "string" ? this._helpText(content) : content;
+    this._tip(e, onopen ? this._el("div", {}, text.nodeType ? text.cloneNode(true) : text, this._el("div", { class: "hf" }, this._t("Antippen: ausführliche Hilfe."))) : text, id, e);
     // Touch: Antippen zeigt/verbirgt; nicht an Klapp-Kopfzeilen weiterreichen. ab 0.60.0b5 (HP-111): mit onopen große Hilfe
     e.addEventListener("click", (ev) => { ev.stopPropagation(); ev.preventDefault(); if (onopen) { this._hideTip(); onopen(); } else this._tipId === id ? this._hideTip() : this._showTip(id); });
     return e;
+  }
+
+  // ab 3.2.7b2: Hilfetext gegliedert (Absätze, Aufzählung) statt Fließtext; kurzer Text bleibt reiner Text
+  _helpText(text) {
+    const blocks = helpBlocks(text);
+    if (blocks.length === 1 && blocks[0].p !== undefined) return blocks[0].p;
+    return this._el("div", { class: "hb" }, ...blocks.map((b) => b.ul
+      ? this._el("ul", { class: "hl" }, ...b.ul.map((li) => this._el("li", {}, ...(li.label ? [this._el("b", {}, `${li.label}${li.sep}`), " "] : []), li.text)))
+      : this._el("p", { class: "hp" }, b.p)));
   }
 
   _helpIcon(id) {
@@ -1153,6 +1172,7 @@ class HaPanelPanel extends HTMLElement {
     let box = this._tipEl;
     if (!box || !box.isConnected) { box = this._tipEl = this._el("div", { class: "tooltip", role: "tooltip" }); this.shadowRoot.append(box); }
     box.replaceChildren(typeof t.content === "string" ? t.content : t.content.cloneNode(true));
+    box.classList.toggle("rich", !!box.querySelector(".hb"));
     box.style.display = "block";
     this._tipId = id;
     const r = a;
