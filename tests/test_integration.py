@@ -1037,6 +1037,50 @@ async def test_adb_switching(hass: HomeAssistant, monkeypatch) -> None:
     assert hub.adb["d1"]["listening"] is True
 
 
+async def test_adb_kept_for_restart(hass: HomeAssistant, monkeypatch) -> None:
+    """Int#71 (ab 3.2.6): App weist ihren Selbststart nicht nach (takes_over ohne „start“) → adb bleibt an (Wache)."""
+    from custom_components.hapanel import installer
+    from custom_components.hapanel.devices import get_hub
+
+    hub = get_hub(hass)
+    await hub.async_load()
+    hub.devices["d1"] = {"name": "X2", "network": {"ip": "198.51.100.9"}, "takes_over": ["adb"]}
+    sent = []
+    port = {"open": True}
+
+    def send(payload):
+        sent.append(payload)
+        if payload.get("request_id"):
+            hass.loop.call_soon(hub.result, payload["request_id"], {"ok": True})
+            port["open"] = payload["enabled"]
+
+    async def port_open(_host, timeout=2.0):
+        return port["open"]
+
+    monkeypatch.setattr(installer.adb_mod, "async_port_open", port_open)
+    hub.online["d1"] = send
+    assert hub.adb_rescue("d1") and hub.adb_target("d1")
+    await hub.async_update_state("d1", None, adb={"enabled": True, "control": True})
+    await hass.async_block_till_done()
+    assert not [p for p in sent if p["type"] == "set_adb"]  # bleibt an
+    # Schalter aus: trotzdem an (Rückweg), Schalter-Sollwert gemerkt
+    await hub.async_set_adb_wanted("d1", False)
+    assert [p["enabled"] for p in sent if p["type"] == "set_adb"] == [True]
+    assert hub.devices["d1"]["adb_wanted"] is False
+    # App meldet den Selbststart → wieder Standard aus
+    sent.clear()
+    hub.devices["d1"]["takes_over"] = ["adb", "start"]
+    hub._adb_sent.clear()
+    assert not hub.adb_rescue("d1")
+    hub.adb["d1"]["listening"] = True  # Nachprüfung: Port offen
+    hub.adb_reconcile("d1")
+    await hass.async_block_till_done()
+    assert [p["enabled"] for p in sent if p["type"] == "set_adb"] == [False]
+    # Stargate-Modus: kein Rückweg nötig
+    hub.devices["d1"].update(takes_over=["adb"], app="stargate")
+    assert not hub.adb_rescue("d1")
+
+
 async def test_adb_external_change(hass: HomeAssistant, monkeypatch) -> None:
     """Änderung von außen wird Sollwert, erst nach zwei Messungen (0.34.1); Schalter zeigt sofort."""
     from custom_components.hapanel import installer

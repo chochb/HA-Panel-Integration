@@ -321,6 +321,8 @@ class AdbSwitch(DisplayEntity, SwitchEntity):
         st = self.hub.adb.get(self.dev_id) or {}
         until = self.dev.get("adb_until")
         return {"wanted": bool(self.dev.get("adb_wanted", False)), "held": self.dev_id in self.hub.adb_hold,
+                # ab 3.2.6 (Int#71): bleibt an, weil die App ihren Selbststart nach dem Hochfahren nicht nachweist
+                "kept_for_restart": self.hub.adb_rescue(self.dev_id),
                 "via": st.get("via"), "adb_enabled": st.get("enabled"),
                 # ab 3.2.0b1: switched on by hand → closes itself at this time (None = no limit)
                 "off_at": dt_util.utc_from_timestamp(until).isoformat() if isinstance(until, (int, float)) else None}

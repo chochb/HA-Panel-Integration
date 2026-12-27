@@ -1137,6 +1137,24 @@ class DeviceHub:
     def adb_via(self, dev_id: str) -> str | None:
         return "app" if (self.adb.get(dev_id) or {}).get("control") else None
 
+    def adb_rescue(self, dev_id: str) -> bool:
+        """Netz-adb bleibt an, solange die App ihren Selbststart nicht nachweist (ab 3.2.6, Int#71).
+
+        Die App meldet „start“ in takes_over erst, wenn sie in diesem Systemstart die Startmeldung erhalten hat.
+        Fehlt das (X2: Herstellersperre verwirft BOOT_COMPLETED/MY_PACKAGE_REPLACED), startet nach einem Stromausfall
+        niemand HA Panel – außer der Wache (revive.py), und die braucht adb. Nur im HA-Panel-Modus und nur, wenn die
+        App adb selbst schaltet (sonst ist der Stand unbekannt, z. B. ältere Apps).
+        """
+        dev = self.devices.get(dev_id) or {}
+        if (dev.get("app") or "hapanel") != "hapanel":
+            return False
+        takes = dev.get("takes_over")
+        return isinstance(takes, list) and "adb" in takes and "start" not in takes
+
+    def adb_target(self, dev_id: str) -> bool:
+        """Sollzustand adb: Schalter „adb“ oder Rückweg für die Wache (adb_rescue)."""
+        return bool((self.devices.get(dev_id) or {}).get("adb_wanted", False)) or self.adb_rescue(dev_id)
+
     async def async_adb_refresh(self, dev_id: str) -> None:
         """Port prüfen, Zustand merken, ggf. auf den Sollwert bringen."""
         from . import adb as adb_mod
@@ -1179,7 +1197,7 @@ class DeviceHub:
         if not st.get("via") or st.get("listening") is None or dev_id in self.adb_hold or dev_id not in self.online:
             return
         self.adb_expire(dev_id)
-        want = bool((self.devices.get(dev_id) or {}).get("adb_wanted", False))
+        want = self.adb_target(dev_id)
         if st.get("listening") == want:
             return
         now = time.monotonic()
@@ -1249,7 +1267,7 @@ class DeviceHub:
         self._save()
         _LOGGER.info("adb an %s: Zeit abgelaufen, wird ausgeschaltet", dev_id)
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
-        if dev_id in self.online and dev_id not in self.adb_hold:
+        if dev_id in self.online and dev_id not in self.adb_hold and not self.adb_rescue(dev_id):
             self._adb_sent[dev_id] = time.monotonic()
             self.hass.async_create_task(self.async_apply_adb(dev_id, False))
 
@@ -1275,7 +1293,7 @@ class DeviceHub:
         if dev_id not in self.online:
             raise DeviceError("device_offline", "Display is not connected")
         self._adb_sent[dev_id] = time.monotonic()
-        if dev_id not in self.adb_hold and not await self.async_apply_adb(dev_id, on):
+        if dev_id not in self.adb_hold and not await self.async_apply_adb(dev_id, on or self.adb_rescue(dev_id)):
             raise DeviceError("adb_switch_failed", "Display did not switch adb")
         # ab 0.34.1: Schalter zeigt sofort den neuen Stand; die Nachprüfung nach 15 s korrigiert, falls nötig
         self.adb.setdefault(dev_id, {})["listening"] = on

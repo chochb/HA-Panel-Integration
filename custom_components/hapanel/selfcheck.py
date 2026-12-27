@@ -74,7 +74,7 @@ async def async_run(hass: HomeAssistant, dev_id: str) -> list[dict[str, str]]:
     if "enabled" not in adb_state:
         out.append(_item("adb", SKIP))
     else:
-        wanted = bool(dev.get("adb_wanted", False))
+        wanted = hub.adb_target(dev_id)  # ab 3.2.6 (Int#71): auch „an für die Wache“ ist gewollt
         out.append(_item("adb", OK if not adb_state["enabled"] or wanted else WARN))
 
     # 5. Uhrzeit und Zeitzone (App ab 3.0b4 meldet „clock“ im Hardware-Bericht)
