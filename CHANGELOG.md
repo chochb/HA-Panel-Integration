@@ -3,6 +3,22 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.6b4
+
+Beta. Works with app 3.3.4 and later; *First tap switches* needs app 3.4.6b6. Contains 3.2.6b3.
+
+### New features
+
+- **Screensaver › Dashboard page › First tap switches** (#90, off by default): the page stays visible while dimmed, so the first tap on a card acts right away and ends the screensaver at the same time. Clock and photo screensavers keep the first tap as wake-up only.
+
+### Bugfixes
+
+- **App did not come back after an app update** (Int#71): after an update on an X2 the screen stayed on Android settings and, after a power cycle, on Shelly Stargate. The integration now starts the app after every app update, and the watchdog brings HA Panel to the front if it only runs in the background while another app is in front.
+
+### Documentation (wiki, 7 languages)
+
+- Screensaver: *First tap switches*. Troubleshooting: app start after updates (Int#71).
+
 ## 3.2.6b3
 
 Beta. Works with app 3.3.4 and later; *Ambient* needs app 3.4.6b4. Contains 3.2.6b2.

@@ -69,6 +69,8 @@ Bildwechsel nach Zeit, bei Tageszeit- und bei Wetterwechsel, beliebig kombinierb
 | Fotos | Fotos mit Uhr aus **einer Quelle** |
 | Dashboard-Seite | eine Ansicht des zugewiesenen Dashboards |
 
+**Erstes Tippen schaltet** (nur Dashboard-Seite, ab Werk aus): Die Seite bleibt sichtbar, nur gedimmt. Ein Tippen auf eine Karte schaltet deshalb sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner. Ein dunkler Bildschirm wird immer nur geweckt. Braucht App 3.4.6b6 oder neuer.
+
 Tippen auf das Wetter oder den Medienblock öffnet den passenden Mehr-Infos-Dialog. Live-Aktivitäten und Badges können
 im Schoner erscheinen ([Mitteilungen](Notifications.md)).
 

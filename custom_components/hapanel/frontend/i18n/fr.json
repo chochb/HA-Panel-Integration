@@ -1436,5 +1436,7 @@
   "Worum es in den Szenen geht. Menschen, Fahrzeuge, Texte und Effekte werden aussortiert.": "Le sujet des scènes. Les personnes, véhicules, textes et effets sont écartés.",
   "Zeigt zuerst Szenen zur aktuellen Wetterlage und Tageszeit (Regen, Schnee, Nebel, Sterne …), danach die gewählten Themen. Braucht eine Wetter-Entität.": "Affiche d’abord des scènes adaptées à la météo et au moment de la journée (pluie, neige, brouillard, étoiles…), puis les thèmes choisis. Nécessite une entité météo.",
   "Automatisch: 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p. Nur Standbilder: spielt keine Videos, gut für sehr schwache Geräte.": "Automatique : 720p sur les écrans peu puissants (Shelly X2, NSPanel, Android 8), sinon 1080p. Images fixes uniquement : aucune vidéo, idéal pour les appareils très faibles.",
-  "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Pluie, neige, brouillard et étoiles sur la vitre aussi par-dessus les vidéos (sans réfraction). Demande plus de ressources sur les écrans faibles."
+  "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Pluie, neige, brouillard et étoiles sur la vitre aussi par-dessus les vidéos (sans réfraction). Demande plus de ressources sur les écrans faibles.",
+  "Erstes Tippen schaltet": "Le premier appui agit",
+  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Un appui sur une carte agit immédiatement et termine en même temps l'économiseur. Désactivé : le premier appui termine seulement l'économiseur."
 }

@@ -1436,5 +1436,7 @@
   "Worum es in den Szenen geht. Menschen, Fahrzeuge, Texte und Effekte werden aussortiert.": "O czym są sceny. Ludzie, pojazdy, teksty i efekty są odrzucane.",
   "Zeigt zuerst Szenen zur aktuellen Wetterlage und Tageszeit (Regen, Schnee, Nebel, Sterne …), danach die gewählten Themen. Braucht eine Wetter-Entität.": "Najpierw pokazuje sceny pasujące do bieżącej pogody i pory dnia (deszcz, śnieg, mgła, gwiazdy…), potem wybrane tematy. Wymaga encji pogody.",
   "Automatisch: 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p. Nur Standbilder: spielt keine Videos, gut für sehr schwache Geräte.": "Automatycznie: 720p na słabych wyświetlaczach (Shelly X2, NSPanel, Android 8), w innym razie 1080p. Tylko obrazy statyczne: bez filmów, dobre dla bardzo słabych urządzeń.",
-  "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Deszcz, śnieg, mgła i gwiazdy na szybie także nad filmami (bez załamania światła). Na słabych wyświetlaczach wymaga dodatkowej wydajności."
+  "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Deszcz, śnieg, mgła i gwiazdy na szybie także nad filmami (bez załamania światła). Na słabych wyświetlaczach wymaga dodatkowej wydajności.",
+  "Erstes Tippen schaltet": "Pierwsze dotknięcie przełącza",
+  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Dotknięcie karty działa od razu i jednocześnie kończy wygaszacz. Wyłączone: pierwsze dotknięcie tylko kończy wygaszacz."
 }

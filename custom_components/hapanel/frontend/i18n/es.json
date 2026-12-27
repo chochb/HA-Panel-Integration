@@ -1436,5 +1436,7 @@
   "Worum es in den Szenen geht. Menschen, Fahrzeuge, Texte und Effekte werden aussortiert.": "De qué tratan las escenas. Se descartan personas, vehículos, textos y efectos.",
   "Zeigt zuerst Szenen zur aktuellen Wetterlage und Tageszeit (Regen, Schnee, Nebel, Sterne …), danach die gewählten Themen. Braucht eine Wetter-Entität.": "Muestra primero escenas acordes al tiempo y la hora del día (lluvia, nieve, niebla, estrellas…), después los temas elegidos. Requiere una entidad meteorológica.",
   "Automatisch: 720p auf schwachen Displays (Shelly X2, NSPanel, Android 8), sonst 1080p. Nur Standbilder: spielt keine Videos, gut für sehr schwache Geräte.": "Automático: 720p en pantallas débiles (Shelly X2, NSPanel, Android 8), si no 1080p. Solo imágenes fijas: no reproduce vídeos, ideal para equipos muy débiles.",
-  "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Lluvia, nieve, niebla y estrellas en el cristal también sobre vídeos (sin refracción). Consume rendimiento extra en pantallas débiles."
+  "Regen, Schnee, Nebel und Sterne auf der Glasscheibe auch über Videos (ohne Lichtbrechung). Kostet auf schwachen Displays zusätzlich Leistung.": "Lluvia, nieve, niebla y estrellas en el cristal también sobre vídeos (sin refracción). Consume rendimiento extra en pantallas débiles.",
+  "Erstes Tippen schaltet": "El primer toque actúa",
+  "Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.": "Un toque en una tarjeta actúa al instante y a la vez termina el salvapantallas. Desactivado: el primer toque solo termina el salvapantallas."
 }

@@ -69,6 +69,8 @@ Cambio de foto por tiempo, al cambiar la hora del día y el tiempo, combinables.
 | Fotos | fotos con reloj de **una fuente** |
 | Vista del panel de control | una vista del panel asignado |
 
+**El primer toque actúa** (solo vista del panel, desactivado de fábrica): la vista sigue visible, solo atenuada; por eso un toque en una tarjeta actúa al instante y a la vez termina el salvapantallas. Desactivado: el primer toque solo termina el salvapantallas. Una pantalla apagada siempre solo se despierta. Requiere la app 3.4.6b6 o posterior.
+
 Tocar el tiempo o el bloque multimedia abre el diálogo de más información correspondiente. Las actividades en directo e
 insignias pueden aparecer en el salvapantallas ([Notificaciones](Notifications.md)).
 

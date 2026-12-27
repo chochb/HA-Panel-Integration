@@ -126,6 +126,12 @@ def test_backdrop_opacity():
     assert saver.normalize({"backdrop_opacity": "x"})["backdrop_opacity"] == -1
 
 
+def test_tap_through():
+    """ab 3.2.6b4 (#90): erstes Tippen schaltet beim Dashboard-Schoner, ab Werk aus."""
+    assert saver.normalize({})["tap_through"] is False
+    assert saver.normalize({"content": "dashboard", "tap_through": True})["tap_through"] is True
+
+
 def test_gestures_and_entity_names():
     """ab 2.4.7b6 (HP-115/121): Gesten im Schoner, Namen und mehrzeilige Info-Entitäten."""
     cfg = saver.normalize({})

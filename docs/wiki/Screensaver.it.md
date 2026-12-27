@@ -69,6 +69,8 @@ Cambio foto a tempo, al cambio di momento della giornata e di meteo, combinabili
 | Foto | foto con orologio da **una fonte** |
 | Vista della plancia | una vista della plancia assegnata |
 
+**Il primo tocco agisce** (solo vista della plancia, disattivato di fabbrica): la vista resta visibile, solo attenuata; un tocco su una scheda agisce quindi subito e chiude allo stesso tempo il salvaschermo. Disattivato: il primo tocco chiude solo il salvaschermo. Uno schermo spento viene sempre solo risvegliato. Richiede l’app 3.4.6b6 o successiva.
+
 Toccare il meteo o il blocco multimediale apre la finestra di dettaglio corrispondente. Attività live e badge possono
 comparire nel salvaschermo ([Notifiche](Notifications.md)).
 

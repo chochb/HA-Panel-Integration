@@ -69,6 +69,8 @@ Fotowissel na tijd, bij wisseling van dagdeel en van weer, vrij te combineren. H
 | Foto's | foto’s met klok uit **één bron** |
 | Dashboardweergave | één weergave van het toegewezen dashboard |
 
+**Eerste tik schakelt** (alleen dashboardweergave, standaard uit): de weergave blijft zichtbaar, alleen gedimd; een tik op een kaart werkt daarom meteen en beëindigt tegelijk de schermbeveiliging. Uit: de eerste tik beëindigt alleen de schermbeveiliging. Een donker scherm wordt altijd alleen gewekt. Vereist app 3.4.6b6 of nieuwer.
+
 Tikken op het weer of het mediablok opent het bijbehorende meer-info-venster. Live-activiteiten en badges kunnen op de
 schermbeveiliging verschijnen ([Meldingen](Notifications.md)).
 

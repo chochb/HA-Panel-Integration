@@ -39,7 +39,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "timing": {"settings": ("auto_off", "screen_saver_delay")},
     "wake": {"settings": ("wake_on_touch", "proximity_action", "notification_action")},
     "light": {"settings": ("auto_brightness", "lux_dark", "lux_bright")},
-    "saver": {"saver": ("after", "content", "clock", "seconds", "date", "weather", "station_temperature", "station_humidity", "station_rain", "view", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion", "clock_backdrop", "clock_date", "clock_font", "clock_color", "burn_shift",
+    "saver": {"saver": ("after", "content", "clock", "seconds", "date", "weather", "station_temperature", "station_humidity", "station_rain", "view", "tap_through", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion", "clock_backdrop", "clock_date", "clock_font", "clock_color", "burn_shift",
                         "gestures", "gesture_actions")},
     "photos": {"saver": ("photo_source", "photos", "photo_entities", "entity_layout", "entity_refresh", "photo_fit", "motif_topics", "ambient_topics", "ambient_kind", "ambient_weather", "ambient_quality", "photo_interval",
                          "change_timer", "change_phase", "change_weather", "photo_transition", "transition_ms", "weather_fx", "weather_source", "backdrop", "backdrop_opacity", "photo_motifs", "photo_season")},

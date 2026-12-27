@@ -3639,7 +3639,7 @@ class HaPanelPanel extends HTMLElement {
       "gestures.list": t("Gesten"), "gestures.keys": t("Tasten"),
       "presence.enabled": t("Anwesenheit"), "presence.target": c("Anwesenheit", "Melder"), "presence.delay": t("Abwesend nach"), "presence.absent": t("Bei Abwesenheit"),
       "presence.present": t("Solange jemand da ist"), "presence.live": t("Nur bei Anwesenheit"), "presence.*": t("Anwesenheit"),
-      "saver.after": t("Zeit bis Schoner"), "saver.content": t("Inhalt"), "saver.view": t("Ansicht im Schoner"), "saver.clock": c("Uhr", "Art"), "saver.seconds": t("Sekunden"),
+      "saver.after": t("Zeit bis Schoner"), "saver.content": t("Inhalt"), "saver.view": t("Ansicht im Schoner"), "saver.tap_through": t("Erstes Tippen schaltet"), "saver.clock": c("Uhr", "Art"), "saver.seconds": t("Sekunden"),
       "saver.date": t("Datum"), "saver.time_format": t("Zeitformat"), "saver.face_style": t("Zifferblatt"), "saver.ticks": t("Markierungen"), "saver.border": t("Rand"),
       "saver.seconds_motion": t("Sekundenzeiger"), "saver.clock_backdrop": c("Uhr", "Hintergrund"), "saver.clock_font": c("Uhr", "Schrift"), "saver.clock_color": c("Uhr", "Farbe"), "saver.clock_date": t("Datum in der Uhr"),
       "saver.weather": t("Wetter"), "saver.station_temperature": c("Wetterstation", "Temperatur"), "saver.station_humidity": c("Wetterstation", "Luftfeuchte"),
@@ -3969,6 +3969,9 @@ class HaPanelPanel extends HTMLElement {
       main.push(this._row(this._t("Seite"), { help: this._t("Seite des Dashboards (Pfad oder Nummer), die der Schoner zeigt") },
         views.length ? this._select(v.view, [["", this._t("– bitte wählen –")], ...views], (x) => save({ view: x }))
           : this._text(v.view, { placeholder: this._t("z. B. uhr oder 2") }, (x) => save({ view: x }))));
+      // ab 3.2.6b4 (#90): Dashboard bleibt sichtbar (nur gedimmt) → erstes Tippen darf gleich schalten
+      main.push(this._row(this._t("Erstes Tippen schaltet"), { help: this._t("Ein Tippen auf eine Karte schaltet sofort und beendet dabei den Schoner. Aus: Das erste Tippen beendet nur den Schoner.") },
+        this._toggle(!!v.tap_through, (on) => save({ tap_through: on }))));
     } else {
       // ab 0.61.0b8: Einstellungen je Inhalt im Fenster (Aufbau wie der Kachel-Editor: Inhalt, Darstellung, Anordnung)
       // ab 0.61.0b9: je Inhalt eine Zeile mit Kurzfassung; alles Weitere im Fenster (Entitätsauswahl von HA, Klappbereiche)
@@ -4023,7 +4026,7 @@ class HaPanelPanel extends HTMLElement {
             this._toggle(!!v.burn_shift, (on) => save({ burn_shift: on })))] } : null];
     const content = this._box(this._t("Bildschirmschoner"), this._t("Zeigt nach der Wartezeit Uhr, Fotos oder eine Dashboard-Seite statt des Dashboards. Berührung führt zum Dashboard. Wann er kommt: Bildschirm › Zeitablauf."),
       main, ["saver-main", mainAdv]);
-    this._sec(content, ["saver.after", "saver.content", "saver.view"], this._t("Bildschirmschoner"));
+    this._sec(content, ["saver.after", "saver.content", "saver.view", "saver.tap_through"], this._t("Bildschirmschoner"));
     // ab 0.64.0 (R9): einziger Ein/Aus-Schalter des Schoners
     this._headToggle(content, true, (on) => save({ enabled: on }), this._eyeFor(d, "saver_enabled"), "saver_enabled");
 

@@ -69,6 +69,8 @@ Changement de photo selon le temps, au changement de moment de la journée et de
 | Photos | photos avec horloge d’**une source** |
 | Vue du tableau de bord | une vue du tableau de bord attribué |
 
+**Le premier appui agit** (vue du tableau de bord uniquement, désactivé par défaut) : la vue reste visible, seulement assombrie ; un appui sur une carte agit donc immédiatement et termine en même temps l’écran de veille. Désactivé : le premier appui termine seulement l’écran de veille. Un écran éteint est toujours seulement réveillé. Nécessite l’app 3.4.6b6 ou plus récente.
+
 Toucher la météo ou le bloc média ouvre la boîte de dialogue plus d’infos correspondante. Les activités en direct et
 badges peuvent s’afficher sur l’écran de veille ([Notifications](Notifications.md)).
 
