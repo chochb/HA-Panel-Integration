@@ -3,6 +3,19 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.8b4
+
+Beta. Contains 3.2.8b3. Works with app 3.3.4 and later; best together with app 3.4.7b6.
+
+### Changes
+
+- **Occasion animations removed for now:** the tile *Occasion animations*, its settings, the Lottie files and the wiki section from 3.2.8b2 are taken out again. The focus is now on improving existing features, fixing bugs and usability; the animations may come back later. Settings saved with 3.2.8b2 or 3.2.8b3 are ignored.
+
+### Bug fixes
+
+- **HA Panel does not start by itself after the display boots (Int#71, Shelly Wall Display X2):** if the app cannot show that it starts by itself after booting, the integration now checks the display's home screen and the chip vendor's autostart list each time the display connects (at most every 6 hours), records what it found (`start_check` in the diagnostics file) and sets HA Panel as home screen and on the autostart list again. Until then the watchdog keeps bringing HA Panel back a few minutes after a boot.
+- Wiki *Troubleshooting* in all languages.
+
 ## 3.2.8b3
 
 Beta. Contains 3.2.8b2. Works with app 3.3.4 and later; starting timers through the timer list and *Tap on the timer* need app 3.4.7b5. The timer list per display needs Home Assistant 2026.12 or later.

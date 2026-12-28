@@ -46,15 +46,6 @@ DEFAULTS: dict[str, Any] = {
     "ambient_kind": "mix",        # video | photo | mix
     "ambient_weather": True,      # Szene passend zum Wetter (braucht weather), sonst nur Themen
     "ambient_quality": "auto",    # auto (nach Display) | 720 | 1080 | photo (schwache Displays: nur Standbilder)
-    # ab 3.2.8 (App ab 3.4.7): lustige Anlass-Animationen über Foto/Uhr (fx.py)
-    "fx": False,                  # an/aus
-    "fx_kinds": ["season", "holiday", "birthday"],   # Jahreszeit, Feiertage, Geburtstage
-    "fx_holidays": ["newyear", "carnival", "easter", "halloween", "advent", "christmas"],
-    "fx_calendars": [],           # calendar.* mit Geburtstagen („Geburtstag Anna“)
-    "fx_interval": 15,            # min zwischen zwei Animationen
-    "fx_night": False,            # auch nachts (Silvester-Feuerwerk um Mitternacht läuft immer)
-    "fx_dash": False,             # ab 3.2.8b2: auch über dem Dashboard (Schoner aus), nur Figuren
-    "fx_dash_interval": 60,       # min zwischen zwei Animationen über dem Dashboard
     "motif_topics": ["nature"],   # ab 0.63.0b2, Quelle motif: Themen der Pixabay-Fotos (Mehrfachauswahl)
     "photo_interval": 30,    # s je Foto
     "view": "",              # Dashboard-Seite (Pfad oder Nummer) bei content=dashboard
@@ -291,25 +282,6 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["ambient_weather"] = cfg.get("ambient_weather", True) is not False
     aq = str(cfg.get("ambient_quality") or "auto")
     out["ambient_quality"] = aq if aq in AMBIENT_QUALITY else "auto"
-    from .fx import HOLIDAYS as FX_HOLIDAYS, KINDS as FX_KINDS
-
-    out["fx"] = bool(cfg.get("fx"))
-    fk = cfg.get("fx_kinds")
-    out["fx_kinds"] = [x for x in FX_KINDS if x in fk] if isinstance(fk, list) else list(DEFAULTS["fx_kinds"])
-    fh = cfg.get("fx_holidays")
-    out["fx_holidays"] = [x for x in FX_HOLIDAYS if x in fh] if isinstance(fh, list) else list(DEFAULTS["fx_holidays"])
-    fc = cfg.get("fx_calendars")
-    out["fx_calendars"] = [str(x) for x in fc if str(x).startswith("calendar.")][:8] if isinstance(fc, list) else []
-    try:
-        out["fx_interval"] = max(1, min(240, int(cfg.get("fx_interval") or DEFAULTS["fx_interval"])))
-    except (TypeError, ValueError):
-        out["fx_interval"] = DEFAULTS["fx_interval"]
-    out["fx_night"] = bool(cfg.get("fx_night"))
-    out["fx_dash"] = bool(cfg.get("fx_dash"))
-    try:
-        out["fx_dash_interval"] = max(1, min(240, int(cfg.get("fx_dash_interval") or DEFAULTS["fx_dash_interval"])))
-    except (TypeError, ValueError):
-        out["fx_dash_interval"] = DEFAULTS["fx_dash_interval"]
     out["view"] = str(cfg.get("view") or "").strip()[:200]
     out["tap_through"] = bool(cfg.get("tap_through"))
     out["page_weather"] = bool(cfg.get("page_weather"))

@@ -39,8 +39,6 @@ Der Schoner ersetzt nach der Wartezeit das Dashboard. Inhalt: Uhr mit Infos, Fot
 
 Wann er kommt und wann der Bildschirm danach ausgeht, steht unter Bildschirm › Zeitablauf. Info-Entitäten zeigen z. B. den nächsten Termin, offene Aufgaben oder Sensorwerte; Mediaplayer erscheinen nur, während etwas spielt. Mit ↑/↓ neben einer Entität legst du die Reihenfolge fest, in der sie erscheinen.
 
-**Anlass-Animationen** (ab App 3.4.7, Integration 3.2.8): ab und zu eine kurze, lustige Animation über Uhr oder Fotos – Schneemann im Winter, Feuerwerk an Silvester, Osterhase, Kürbisse und Fledermäuse zu Halloween, Weihnachtsmann im Advent und an Weihnachten, Konfetti an Karneval, Torte und Konfetti am Geburtstag mit „Alles Gute zum Geburtstag, Anna!“. Geburtstage kommen aus den gewählten Kalendern: Termine mit „Geburtstag“ oder „Birthday“ im Titel. Vorrang: Geburtstag, dann Feiertag, dann Jahreszeit. *Abstand* legt die Minuten zwischen zwei Animationen fest; nachts ruhen sie (außer dem Silvester-Feuerwerk) und in den Modi *Nicht stören* und *Schlafen*. *Animation testen* spielt sofort eine, solange der Schoner läuft. Die Animationen stammen von LottieFiles (Lottie Simple License) und kommen über die Integration, nicht aus der App. *Auch über dem Dashboard* spielt sie ab und zu auch über der Dashboard-Seite, wenn der Schoner aus ist (eigener Abstand, Standard 60 Minuten): nur Figuren in der Ecke oder quer über den Bildschirm, kein Vollbild, Tippen geht an das Dashboard durch. Läuft im Schoner eine Wetteranimation, entfallen die Vollbild-Effekte ebenfalls.
-
 <!-- /help:screensaver -->
 
 <!-- help:photos -->

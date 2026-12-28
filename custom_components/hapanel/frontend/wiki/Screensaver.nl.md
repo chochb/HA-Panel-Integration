@@ -39,8 +39,6 @@ Na de wachttijd vervangt de schermbeveiliging het dashboard door een klok, foto'
 
 Scherm › Timing bepaalt wanneer de schermbeveiliging start en wanneer het scherm daarna uitgaat. Info-entiteiten tonen bijvoorbeeld de volgende afspraak, openstaande taken of sensorwaarden; mediaspelers verschijnen alleen tijdens het afspelen. Met ↑/↓ naast een entiteit wijzig je de volgorde waarin ze verschijnen.
 
-**Gelegenheidsanimaties** (app 3.4.7+, integratie 3.2.8+): af en toe een korte, grappige animatie over de klok of foto's – een sneeuwpop in de winter, vuurwerk op oudejaarsavond, de paashaas, pompoenen en vleermuizen voor Halloween, de kerstman in de advent en met Kerstmis, confetti met carnaval, taart en confetti op verjaardagen met 'Gefeliciteerd, Anna!'. Verjaardagen komen uit de gekozen kalenders: afspraken met 'Verjaardag' of 'Birthday' in de titel. Voorrang: verjaardag, dan feestdag, dan seizoen. *Tussenpoos* bepaalt de minuten tussen twee animaties; 's nachts rusten ze (behalve het vuurwerk op oudejaarsavond) en in de modi *Niet storen* en *Slapen*. *Animatie testen* speelt er meteen een zolang de schermbeveiliging loopt. De animaties komen van LottieFiles (Lottie Simple License) en worden door de integratie geleverd, niet door de app. *Ook over het dashboard* speelt ze af en toe ook over de dashboardpagina als de schermbeveiliging uit is (eigen interval, standaard 60 minuten): alleen figuren in een hoek of dwars over het scherm, geen effecten over het hele scherm, en tikken gaat door naar het dashboard. Loopt er in de schermbeveiliging een weeranimatie, dan vervallen de effecten over het hele scherm ook.
-
 <!-- /help:screensaver -->
 
 <!-- help:photos -->

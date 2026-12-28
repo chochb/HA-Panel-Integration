@@ -33,7 +33,7 @@ def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_voice_preview, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
-                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_device_ambient_media, ws_device_fx_plan, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
+                    ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_device_ambient_media, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
                     ws_modes_override, ws_modes_activate):
         websocket_api.async_register_command(hass, handler)
     if getattr(hass, "http", None) is not None:
@@ -41,9 +41,6 @@ def async_register(hass: HomeAssistant) -> None:
 
         hass.http.register_view(PixabayImageView())
         hass.http.register_view(PixabayVideoView())
-        from .fx import FxView
-
-        hass.http.register_view(FxView())
 
 
 def _hash() -> str:
@@ -672,19 +669,6 @@ async def ws_device_ambient_media(hass: HomeAssistant, connection: websocket_api
     connection.send_result(msg["id"], {"media": media})
 
 
-@websocket_api.websocket_command({vol.Required("type"): "hapanel/device/fx_plan", vol.Required("device_id"): str})
-@websocket_api.async_response
-async def ws_device_fx_plan(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """ab 3.2.8: Anlass-Animationen heute (Geburtstag, Feiertag, Jahreszeit) für den Schoner des Displays."""
-    from . import fx
-
-    dev = _own_display(hass, connection, msg["device_id"])
-    if dev is None:
-        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
-        return
-    connection.send_result(msg["id"], await fx.async_plan(hass, saver.config(dev)))
-
-
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/device/dictate", vol.Required("device_id"): str,
                                   vol.Required("op"): vol.In(["start", "audio", "end", "stop"]),
                                   vol.Required("session"): str, vol.Optional("data"): str})
@@ -910,7 +894,6 @@ async def ws_device_app(hass: HomeAssistant, connection: websocket_api.ActiveCon
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/saver_next", vol.Required("device_id"): str,
                                   vol.Optional("ban", default=False): bool, vol.Optional("weather"): str,
-                                  vol.Optional("fx"): str, vol.Optional("name"): str,
                                   vol.Optional("phase"): vol.In(["", "dawn", "day", "dusk", "night", "twilight_am", "sunrise", "sunset", "twilight_pm"])})
 @callback
 def ws_config_saver_next(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -919,16 +902,7 @@ def ws_config_saver_next(hass: HomeAssistant, connection: websocket_api.ActiveCo
     if send is None:
         connection.send_error(msg["id"], "offline", "Display not connected")
         return
-    if "fx" in msg:
-        # ab 3.2.8 (App ab 3.4.7): Anlass-Animation ausprobieren, unabhängig vom Datum
-        from . import fx
-
-        occ = fx.test_occasion(msg["fx"], msg.get("name") or "")
-        if occ is None:
-            connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, "Unknown occasion")
-            return
-        send({"type": "saver_test", "fx": occ})
-    elif "phase" in msg:
+    if "phase" in msg:
         # ab 1.1.0b3: Tageszeit testen (App ab 2.32b3), leer = echter Sonnenstand
         send({"type": "saver_test", "phase": msg["phase"]})
     elif "weather" in msg:

@@ -39,8 +39,6 @@ Tras el tiempo de inactividad, el salvapantallas sustituye el panel de control p
 
 Pantalla › Tiempos controla cuándo se inicia el salvapantallas y cuándo se apaga la pantalla. Las entidades de información muestran elementos como la próxima cita, tareas pendientes o lecturas de sensores; los reproductores multimedia solo aparecen durante la reproducción. Con ↑/↓ junto a una entidad cambias el orden en que aparecen.
 
-**Animaciones de ocasiones** (app 3.4.7+, integración 3.2.8+): de vez en cuando, una animación corta y divertida sobre el reloj o las fotos: un muñeco de nieve en invierno, fuegos artificiales en Nochevieja, el conejo de Pascua, calabazas y murciélagos en Halloween, Papá Noel en Adviento y Navidad, confeti en Carnaval, tarta y confeti en los cumpleaños con «¡Feliz cumpleaños, Ana!». Los cumpleaños salen de los calendarios elegidos: eventos con «Cumpleaños» o «Birthday» en el título. Prioridad: cumpleaños, luego festivo, luego estación. *Intervalo* fija los minutos entre dos animaciones; descansan de noche (salvo los fuegos de Nochevieja) y en los modos *No molestar* y *Dormir*. *Probar animación* reproduce una al momento mientras funciona el salvapantallas. Las animaciones proceden de LottieFiles (Lottie Simple License) y las entrega la integración, no la app. *También sobre el panel* las reproduce de vez en cuando también sobre la página del panel cuando el salvapantallas está apagado (intervalo propio, 60 minutos por defecto): solo figuras en una esquina o cruzando la pantalla, sin efectos a pantalla completa, y los toques llegan al panel. Mientras el salvapantallas muestra una animación del tiempo, tampoco hay efectos a pantalla completa.
-
 <!-- /help:screensaver -->
 
 <!-- help:photos -->
