@@ -3,6 +3,19 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.8b5
+
+Beta. Contains 3.2.8b4. Works with app 3.3.4 and later; the *Pause*/*Resume* button needs app 3.4.7b7.
+
+### New features
+
+- **Pause and resume a running timer from its live activity:** the timer buttons (*+5 min*, *Time left …*, *Stop*) get *Pause* / *Resume* (`HAPANEL_TIMER_PAUSE` / `HAPANEL_TIMER_RESUME`). They act on the timer in its timer list, so all displays, timer cards and phones follow; for timers mirrored from another display they act on the original. A paused local timer of the app shows as paused on the mirroring displays too.
+
+### Bug fixes
+
+- **Timer buttons on Assist timers without a timer list (Home Assistant 2026.12):** *+5 min*, *Time left …* and *Stop* now also use the new timer API of Home Assistant 2026.12 instead of failing silently.
+- Wiki *Notifications* and *Features* in all languages.
+
 ## 3.2.8b4
 
 Beta. Contains 3.2.8b3. Works with app 3.3.4 and later; best together with app 3.4.7b6.

@@ -10,7 +10,8 @@ sind Standard-Aktionen, die jede Mitteilung (Blueprint, Automation, Skript) eben
 
 Ab 3.2.7b1 trägt auch der laufende Timer (lokale Live-Aktivität der App, Kennung ``voice_timer:<Timer-ID>``) Tasten:
 ``HAPANEL_TIMER_ADD`` verlängert ihn, ``HAPANEL_TIMER_SET`` setzt die Restzeit (``duration``), ``HAPANEL_TIMER_CANCEL``
-bricht ihn ab – direkt am HA-Timer (intent TimerManager), ohne neuen Timer.
+bricht ihn ab – direkt am HA-Timer (intent TimerManager), ohne neuen Timer. Ab 3.2.8b5 (App ab 3.4.7b7)
+``HAPANEL_TIMER_PAUSE`` hält ihn an, ``HAPANEL_TIMER_RESUME`` lässt ihn weiterlaufen.
 
 Jeder Tastendruck löst zusätzlich wie immer ``mobile_app_notification_action`` aus (mit ``duration``), Automationen
 können also mitreagieren. Bezug: ``data.timer_name`` und optional ``data.timer_entity`` der Mitteilung.
@@ -35,10 +36,13 @@ ACTION_ADD = "HAPANEL_TIMER_ADD"
 ACTION_DONE = "HAPANEL_TIMER_DONE"
 ACTION_SET = "HAPANEL_TIMER_SET"
 ACTION_CANCEL = "HAPANEL_TIMER_CANCEL"
+# ab 3.2.8b5: Pause/Fortsetzen im laufenden Timer (App ab 3.4.7b7)
+ACTION_PAUSE = "HAPANEL_TIMER_PAUSE"
+ACTION_RESUME = "HAPANEL_TIMER_RESUME"
 ACTIONS = (ACTION_ADD, ACTION_DONE)
 # ab 3.2.7b1: Tasten im laufenden Timer (App ab 3.4.6rc3, Kennung voice_timer:<HA-Timer-ID>)
 RUNNING_TAG = "voice_timer:"
-RUNNING_ACTIONS = (ACTION_ADD, ACTION_SET, ACTION_CANCEL)
+RUNNING_ACTIONS = (ACTION_ADD, ACTION_SET, ACTION_CANCEL, ACTION_PAUSE, ACTION_RESUME)
 # Ton am Display beim Ablauf: aus, Systemton, Wecker oder ein Ton des Sprachassistenten
 SOUNDS = ("off", "default", "alarm", "blip", "chime", "computer", "robot", "click")
 TAG = "timer_"
@@ -289,9 +293,20 @@ async def _timer_list_find(hass: HomeAssistant, entities: list[str], timer_id: s
     return None
 
 
+async def _manager_call(manager: Any, timer_id: str, action: str, seconds: int = 0) -> None:
+    """Assist-Timer (intent TimerManager) ändern: ab HA 2026.12 async_* (add_time mit timedelta), davor synchron."""
+    name = {ACTION_CANCEL: "cancel_timer", ACTION_PAUSE: "pause_timer", ACTION_RESUME: "unpause_timer"}.get(action, "add_time")
+    args: tuple[Any, ...] = (timer_id,)
+    if fn := getattr(manager, "async_" + name, None):
+        await fn(*args, timedelta(seconds=seconds)) if name == "add_time" else await fn(*args)
+        return
+    getattr(manager, name)(*args, seconds) if name == "add_time" else getattr(manager, name)(*args)
+
+
 async def async_running_action(hass: HomeAssistant, hub: Any, dev_id: str, timer_id: str, action: str,
                                duration: int | None) -> bool:
-    """Taste im laufenden Sprach-Timer: verlängern, Restzeit setzen oder abbrechen. False = nicht ausführbar.
+    """Taste im laufenden Sprach-Timer: verlängern, Restzeit setzen, anhalten, fortsetzen oder abbrechen.
+    False = nicht ausführbar.
 
     Zuerst über die timer_list-Entität des Displays (dann ziehen andere Displays, iPhones und Automationen nach),
     sonst direkt am Assist-Timer (intent TimerManager)."""
@@ -313,6 +328,9 @@ async def async_running_action(hass: HomeAssistant, hub: Any, dev_id: str, timer
             base = {"entity_id": eid, "timer_id": timer_id}
             if action == ACTION_CANCEL:
                 await hass.services.async_call(DOMAIN_TL, "cancel_timer", base, blocking=True)
+            elif action in (ACTION_PAUSE, ACTION_RESUME):
+                svc = "pause_timer" if action == ACTION_PAUSE else "unpause_timer"
+                await hass.services.async_call(DOMAIN_TL, svc, base, blocking=True)
             elif action == ACTION_ADD:
                 await hass.services.async_call(DOMAIN_TL, "add_time", {**base, "duration": {"seconds": seconds}}, blocking=True)
             elif action == ACTION_SET and left is not None and seconds != left:
@@ -324,12 +342,10 @@ async def async_running_action(hass: HomeAssistant, hub: Any, dev_id: str, timer
         if timer is None:
             _LOGGER.warning("Timer-Taste: Timer %s läuft nicht mehr", timer_id)
             return False
-        if action == ACTION_CANCEL:
-            manager.cancel_timer(timer_id)
-        elif action == ACTION_SET:
-            manager.add_time(timer_id, seconds - int(timer.seconds_left))
-        elif action == ACTION_ADD:
-            manager.add_time(timer_id, seconds)
+        if action == ACTION_SET:
+            await _manager_call(manager, timer_id, action, seconds - int(timer.seconds_left))
+        elif action in (ACTION_ADD, ACTION_CANCEL, ACTION_PAUSE, ACTION_RESUME):
+            await _manager_call(manager, timer_id, action, seconds)
         else:
             return False
     except Exception as err:  # noqa: BLE001 - TimerNotFoundError/ServiceValidationError je nach HA-Version

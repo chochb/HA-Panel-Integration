@@ -156,3 +156,70 @@ async def test_running_timer_via_timer_list(hass, monkeypatch):
     assert [c[0] for c in calls] == ["add_time", "subtract_time", "cancel_timer"]
     assert calls[0][1]["duration"] == {"seconds": 300} and calls[1][1]["duration"] == {"seconds": 140}
     assert calls[2][1]["timer_id"] == "t9"
+
+
+async def test_running_timer_pause_resume_timer_list(hass, monkeypatch):
+    """ab 3.2.8b5: Pause/Fortsetzen im laufenden Timer → pause_timer/unpause_timer an der timer_list."""
+    from homeassistant.core import SupportsResponse
+
+    calls: list = []
+
+    async def get_timers(call):
+        return {"timers": [{"timer_id": "t9", "name": "Tee", "remaining": "0:03:20"}]}
+
+    async def rec(call):
+        calls.append((call.service, dict(call.data)))
+
+    hass.services.async_register("timer_list", "get_timers", get_timers, supports_response=SupportsResponse.ONLY)
+    for svc in ("pause_timer", "unpause_timer"):
+        hass.services.async_register("timer_list", svc, rec)
+    monkeypatch.setattr(vte, "timer_entities", lambda h, d, dev: ["timer_list.kueche"])
+
+    assert await vte.async_running_action(hass, None, "d1", "t9", vte.ACTION_PAUSE, None)
+    assert await vte.async_running_action(hass, None, "d1", "t9", vte.ACTION_RESUME, None)
+    assert calls == [("pause_timer", {"entity_id": "timer_list.kueche", "timer_id": "t9"}),
+                     ("unpause_timer", {"entity_id": "timer_list.kueche", "timer_id": "t9"})]
+    assert vte.ACTION_PAUSE in vte.RUNNING_ACTIONS and vte.ACTION_RESUME in vte.RUNNING_ACTIONS
+
+
+class _AsyncManager:
+    """TimerManager ab HA 2026.12: nur async_*-Methoden, add_time mit timedelta."""
+
+    def __init__(self):
+        self.timers = {"t1": _FakeTimer(200)}
+        self.calls: list = []
+
+    async def async_add_time(self, timer_id, duration):
+        self.calls.append(("add", timer_id, int(duration.total_seconds())))
+
+    async def async_cancel_timer(self, timer_id):
+        self.calls.append(("cancel", timer_id))
+
+    async def async_pause_timer(self, timer_id):
+        self.calls.append(("pause", timer_id))
+
+    async def async_unpause_timer(self, timer_id):
+        self.calls.append(("unpause", timer_id))
+
+
+async def test_running_timer_manager_variants(hass, monkeypatch):
+    """Ohne timer_list: Assist-Timer direkt, alte (synchron) und neue (async, ab 2026.12) TimerManager-API."""
+    from homeassistant.components.intent.const import TIMER_DATA
+
+    monkeypatch.setattr(vte, "timer_entities", lambda h, d, dev: [])
+    mgr = _AsyncManager()
+    hass.data[TIMER_DATA] = mgr
+    for action, dur in ((vte.ACTION_ADD, 300), (vte.ACTION_SET, 60), (vte.ACTION_PAUSE, None),
+                        (vte.ACTION_RESUME, None), (vte.ACTION_CANCEL, None)):
+        assert await vte.async_running_action(hass, None, "d1", "t1", action, dur)
+    assert mgr.calls == [("add", "t1", 300), ("add", "t1", -140), ("pause", "t1"), ("unpause", "t1"), ("cancel", "t1")]
+
+    class _Old(_FakeManager):
+        def pause_timer(self, timer_id):
+            self.calls.append(("pause", timer_id))
+
+    old = _Old()
+    hass.data[TIMER_DATA] = old
+    assert await vte.async_running_action(hass, None, "d1", "t1", vte.ACTION_PAUSE, None)
+    assert await vte.async_running_action(hass, None, "d1", "t1", vte.ACTION_ADD, 120)
+    assert old.calls == [("pause", "t1"), ("add", "t1", 120)]

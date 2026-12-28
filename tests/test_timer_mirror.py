@@ -81,3 +81,14 @@ def test_mirror_option_default_off():
 
     assert assist_satellite.config({})["timer_mirror"] is False
     assert assist_satellite.config({"voice": {"timer_mirror": 1}})["timer_mirror"] is True
+
+
+def test_ws_timer_active_flag():
+    """ab 3.2.8b5: App meldet angehaltene lokale Timer mit active=false (Spiegel zeigen sie pausiert)."""
+    from custom_components.hapanel.websocket_api import ws_device_timer
+
+    schema = ws_device_timer._ws_schema
+    msg = schema({"id": 1, "type": "hapanel/device/timer", "device_id": "d", "op": "updated", "timer_id": "local-x",
+                  "active": False})
+    assert msg["active"] is False
+    assert schema({"id": 1, "type": "hapanel/device/timer", "device_id": "d", "op": "updated"})["active"] is True

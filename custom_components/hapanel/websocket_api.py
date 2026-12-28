@@ -461,6 +461,8 @@ def ws_device_notification(hass: HomeAssistant, connection: websocket_api.Active
         vol.Optional("duration", default=0): vol.All(vol.Coerce(int), vol.Range(min=0, max=24 * 3600)),
         vol.Optional("left", default=0): vol.All(vol.Coerce(int), vol.Range(min=0, max=24 * 3600)),
         vol.Optional("timer_id", default=""): vol.All(str, vol.Length(max=64)),
+        # ab 3.2.8b5 (App ab 3.4.7b7): lokaler Timer angehalten → Spiegel zeigen ihn pausiert
+        vol.Optional("active", default=True): bool,
     }
 )
 @websocket_api.async_response
@@ -497,7 +499,7 @@ async def ws_device_timer(hass: HomeAssistant, connection: websocket_api.ActiveC
         return
     if msg["timer_id"]:
         get_mirror(hass).update(msg["device_id"], msg["op"], msg["timer_id"], msg["name"], msg["duration"], msg["left"],
-                                msg["op"] != "finished")
+                                msg["op"] != "finished" and msg["active"])
     if msg["op"] == "finished":
         voice_timer_end.fire_finished(hass, msg["device_id"], msg["name"], msg["duration"], "local", msg["timer_id"])
     connection.send_result(msg["id"])
