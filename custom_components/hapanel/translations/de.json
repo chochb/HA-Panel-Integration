@@ -549,6 +549,9 @@
       },
       "voice_mic_volume": {
         "name": "Mikrofonlautstärke"
+      },
+      "voice_speaker_ring_volume": {
+        "name": "Klingellautstärke"
       }
     },
     "update": {

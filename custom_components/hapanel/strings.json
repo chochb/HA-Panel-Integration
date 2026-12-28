@@ -546,6 +546,9 @@
       },
       "voice_mic_volume": {
         "name": "Microphone volume"
+      },
+      "voice_speaker_ring_volume": {
+        "name": "Speaker ringing volume"
       }
     },
     "update": {

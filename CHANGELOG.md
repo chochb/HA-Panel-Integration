@@ -2,6 +2,19 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.2.8rc6
+
+Beta. Contains 3.2.8rc5. Works with app 3.4.7rc3.
+
+### New
+
+- **Ringtone, ring duration and ring volume per mode** (*Timer · Ringing*, with the "Settings for" pill on a mode), e.g. *Sleep*: quieter and short. When the mode ends, the *Standard* values come back.
+
+### Changes
+
+- Mode view: the hint "for all modes" is gone. Only rows a mode can change show their Standard value below the name ("Standard: …"); all other rows show nothing.
+- In a mode, *Rings on* now looks the same as in *Standard* (same name, same four buttons, plus ● and ↺) instead of a drop-down named "Timers ring on".
+
 ## 3.2.8rc5
 
 Beta. Contains 3.2.8rc4. Works with app 3.4.7rc3.

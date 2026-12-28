@@ -49,6 +49,8 @@ CATALOG: tuple[tuple[str, str], ...] = (
     # ab 3.2.8rc5: „Klingelt auf“ je Modus (Nirgends/Display/Lautsprecher/Beide) – wie die Karte Timer · Klingeln; setzt
     # Display-Ton und Lautsprecher gemeinsam (timer_sounds.ring_at_changes). Steht nach voice_timer_sound und gewinnt.
     ("sound", "voice_timer_ring_at"),
+    # ab 3.2.8rc6: Klingeldauer und Klingellautstärke je Modus (z. B. Schlafen: leiser, kurz)
+    ("sound", "voice_timer_ring"), ("sound", "voice_speaker_ring_volume"),
     ("look", "theme_mode"), ("look", "theme"), ("look", "header"),
     ("dashboard", "dashboard"),
     ("presence", "presence_absent"), ("presence", "presence_present"),

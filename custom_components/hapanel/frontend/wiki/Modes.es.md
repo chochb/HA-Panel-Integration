@@ -24,7 +24,7 @@ Nombre, icono, color y horario valen para todas las pantallas; lo que cambia un 
 | oscuridad y silencio de noche | *Dormir* con horario, p. ej. 22:00–07:00 |
 | sin avisos durante una película | *No molestar* durante 3 horas (*Resumen › Actual › Durante un tiempo*) |
 | la pantalla del dormitorio oscura al acostarme | automatización con `hapanel.set_mode` (ejemplo abajo) |
-| que un temporizador no suene en *Dormir* | en *Dormir*: **Los temporizadores suenan en** *En ningún sitio* (tarjeta *Temporizador · Sonido*, fila *Suena en*) |
+| que un temporizador no suene en *Dormir* | en *Dormir*: **Suena en** *En ningún sitio* (tarjeta *Temporizador · Sonido*) |
 | ver el modo activo en el salvapantallas | *Temporizadores y actividades en vivo* › *En el salvapantallas* › **Icono del modo** |
 
 ## Cambiar de modo
@@ -54,8 +54,8 @@ data:
 | La fila muestra | Significado |
 |---|---|
 | ● y ↺ | el modo fija su propio valor |
-| *como Standard* | el modo no toca este ajuste |
-| *todos los modos* | ningún modo puede cambiarlo; un cambio vale en todas partes |
+| *Estándar: …* sin ● | el modo puede cambiar este ajuste, pero usa el valor de Standard indicado |
+| nada bajo el nombre | ningún modo puede cambiarlo; un cambio vale en todas partes |
 
 El **resumen** del modo contiene nombre, icono, color, horario, *Eliminar modo* y la lista de todas sus diferencias. Los ajustes de modo sin fila propia en un área (p. ej. *Notificaciones silenciadas*, o los del salvapantallas mientras está desactivado en Standard) están en la tarjeta **Más ajustes del modo**.
 
@@ -69,7 +69,7 @@ El **resumen** del modo contiene nombre, icono, color, horario, *Eliminar modo* 
 | Pantalla | brillo, brillo automático, apagado automático y tiempo, activación por toque/acercamiento, vista de inicio |
 | Salvapantallas | activado/desactivado, contenido, tiempo, brillo, rotación de imágenes, efectos del tiempo |
 | Notificaciones | acción, silencio, insignias en vivo, insignias en vivo en el salvapantallas |
-| Sonido y voz | sonido al tocar, asistente de voz, palabra de activación, sonido de activación, tono tras hablar, voz en pausa, los temporizadores suenan en |
+| Sonido y voz | sonido al tocar, asistente de voz, palabra de activación, sonido de activación, tono tras hablar, voz en pausa, suena en, tono, duración del tono, volumen del timbre (temporizadores) |
 | Apariencia | claro/oscuro, tema, barra de título, panel |
 | Presencia | qué hace la pantalla cuando alguien llega o se va |
 
@@ -77,6 +77,6 @@ Botones y gestos son iguales en todos los modos.
 
 **Voz en pausa** en lugar de *asistente de voz apagado*: la pantalla no escucha, no suena ni brilla, pero el satélite y el dispositivo ESPHome siguen ahí, al reanudar no hace falta configurar nada. Anuncios y temporizadores siguen funcionando. *No molestar* y *Dormir* lo usan.
 
-**Los temporizadores suenan en todos los modos**, como un despertador: un temporizador que termina suena y despierta la pantalla aunque las notificaciones estén silenciadas, según lo ajustado en *Suena en*. De fábrica, *No molestar* y *Dormir* no cambian eso. **Los temporizadores suenan en** por modo, con los mismos términos que la tarjeta *Temporizador · Sonido*: *En ningún sitio* (pantalla y altavoz en silencio, el aviso aparece igualmente), *Pantalla* (el altavoz queda en silencio), *Altavoz* o *Ambos*. Al terminar el modo vuelve a valer el ajuste de *Standard*, con el tono elegido. Los modos de 3.2.8b1–rc4 con *Sonido al terminar: apagado* siguen funcionando y solo silencian la pantalla.
+**Los temporizadores suenan en todos los modos**, como un despertador: un temporizador que termina suena y despierta la pantalla aunque las notificaciones estén silenciadas, según lo ajustado en *Suena en*. De fábrica, *No molestar* y *Dormir* no cambian eso. En la tarjeta *Temporizador · Sonido* un modo puede ajustar de otra forma **Suena en** (*En ningún sitio*: pantalla y altavoz en silencio, el aviso aparece igualmente; *Pantalla*: el altavoz queda en silencio; *Altavoz*; *Ambos*), **Tono**, **Duración del tono** y **Volumen del timbre**, p. ej. *Dormir*: más bajo y corto. En un modo estas filas se ven como en *Standard*, con ● y ↺. Al terminar el modo vuelve a valer *Standard*.
 
 </details>

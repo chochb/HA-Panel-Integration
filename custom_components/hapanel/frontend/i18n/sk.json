@@ -1007,12 +1007,9 @@
   "Noch keine. Wähle oben Bildschirm oder Funktionen und ändere dort Werte für diesen Modus.": "Zatiaľ žiadne. Vyberte hore Obrazovka alebo Funkcie a tam zmeňte hodnoty pre tento režim.",
   "Standard: {0}": "Štandard: {0}",
   "vom Modus für alle Displays · Standard: {0}": "z režimu pre všetky displeje · Štandard: {0}",
-  "wie Standard": "ako Štandard",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht. Modi gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Režim je súbor nastavení, napr. Spánok: tma, ticho, bez hlasového asistenta. Ukladá len to, čo sa líši od Štandardu. Režimy platia pre všetky displeje; prepína sa pre každý displej: Prehľad › Teraz, na displeji, cez výber „Režim“ alebo akciu hapanel.set_mode.",
   "Farbe der Pille hier und des Rings um das Modus-Symbol im Schoner": "Farba pilulky tu a krúžku okolo symbolu režimu v šetriči",
   "Zeilen mit ● oder ↺ gelten nur in diesem Modus (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Riadky s ● alebo ↺ platia len v tomto režime (↺ = znova ako Štandard). Riadky „všetky režimy“ nemení žiadny režim; čo tam zmeníte, platí všade.",
-  "für alle Modi": "všetky režimy",
-  "Diese Einstellung ändert kein Modus; sie gilt in allen Modi.": "Toto nastavenie nemení žiadny režim; platí vo všetkých režimoch.",
   "Weitere Einstellungen des Modus": "Ďalšie nastavenia režimu",
   "Modusfähige Einstellungen, die sonst keine eigene Zeile haben": "Nastavenia režimu bez vlastného riadku inde",
   "Infos": "Info",
@@ -1144,7 +1141,7 @@
   "{0} übertragen": "Preniesť: {0}",
   "Übersprungen: {0}.": "Preskočené: {0}.",
   "Ein Modus stellt mehrere Einstellungen auf einmal um. Antippen zeigt seine Einstellungen: Name, Zeitplan und alles, was er an diesem Display anders setzt als Standard. Danach in jedem Bereich die Werte für diesen Modus ändern.": "Režim mení viac nastavení naraz. Ťuknutím zobrazíte jeho nastavenia: názov, rozvrh a všetko, čo na tomto displeji nastavuje inak ako Štandard. Potom v každej sekcii zmeňte hodnoty pre tento režim.",
-  "Zeilen mit ● oder ↺ gelten nur in diesem Modus und nur an diesem Display (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall.": "Riadky s ● alebo ↺ platia len v tomto režime a len na tomto displeji (↺ = znova ako Štandard). Riadky „všetky režimy“ nemení žiadny režim; čo tam zmeníte, platí všade.",
+  "Zeilen mit „Standard: …“ kann dieser Modus anders setzen, nur an diesem Display: ● = weicht ab, ↺ = wieder wie Standard. Alle anderen Zeilen gelten in allen Modi; was du dort änderst, gilt überall.": "Riadky s „Štandard: …“ môže tento režim nastaviť inak, len na tomto displeji: ● = líši sa, ↺ = znova predvolené. Ostatné riadky platia vo všetkých režimoch; čo tam zmeníš, platí všade.",
   "Ein Modus ist ein Satz von Einstellungen, z. B. Schlafen: dunkel, leise, kein Sprachassistent. Er speichert nur, was von Standard abweicht, und zwar je Display (übertragen: Kopierknopf oben). Name, Symbol, Farbe und Zeitplan gelten für alle Displays; umgeschaltet wird je Display: Übersicht › Jetzt, am Display, per Auswahl „Modus“ oder Aktion hapanel.set_mode.": "Režim je súbor nastavení, napr. Spánok: tma, ticho, bez hlasového asistenta. Ukladá len to, čo sa líši od Štandardu, pre každý displej zvlášť (prenos: tlačidlo kopírovania hore). Názov, ikona, farba a rozvrh platia pre všetky displeje; prepína sa pre každý displej: Prehľad › Teraz, na displeji, cez výber „Režim“ alebo akciu hapanel.set_mode.",
   "Einstellungen": "Nastavenia",
   "Nur geänderte": "Len zmenené",
@@ -1566,6 +1563,5 @@
   "Aus Dashboard-Karten übernehmen": "Prevziať z kariet panela",
   "Timer hinzufügen": "Pridať časovač",
   "Eigene Timer: hier nur bei Anwesenheit klingeln": "Vlastné časovače: zvoniť tu len pri prítomnosti",
-  "Läuft ein Timer ab, der auf diesem Display gestartet wurde, und ist hier laut Anwesenheit niemand da, bleibt dieses Display (und sein Lautsprecher) still – aber nur, wenn mindestens ein anderes Display klingelt, weil dort jemand da ist. Sonst klingelt es hier wie immer. Betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Gilt für Timer aus Sprache, Automationen und Timer-Liste; Timer, die die App ohne Home Assistant startet, klingeln hier immer.": "Keď skončí časovač spustený na tomto displeji a prítomnosť tu nikoho nehlási, tento displej (a jeho reproduktor) zostane ticho – ale len ak aspoň jeden iný displej zvoní, lebo tam niekto je. Inak tu zvoní ako vždy. Ak niekto vstúpi do miestnosti, kým ešte zvoní, odvtedy zvoní aj tu. Platí pre časovače z hlasu, automatizácií a zoznamu časovačov; časovače, ktoré aplikácia spustí bez Home Assistant, tu zvonia vždy.",
-  "Timer klingeln auf": "Časovače zvonia na"
+  "Läuft ein Timer ab, der auf diesem Display gestartet wurde, und ist hier laut Anwesenheit niemand da, bleibt dieses Display (und sein Lautsprecher) still – aber nur, wenn mindestens ein anderes Display klingelt, weil dort jemand da ist. Sonst klingelt es hier wie immer. Betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Gilt für Timer aus Sprache, Automationen und Timer-Liste; Timer, die die App ohne Home Assistant startet, klingeln hier immer.": "Keď skončí časovač spustený na tomto displeji a prítomnosť tu nikoho nehlási, tento displej (a jeho reproduktor) zostane ticho – ale len ak aspoň jeden iný displej zvoní, lebo tam niekto je. Inak tu zvoní ako vždy. Ak niekto vstúpi do miestnosti, kým ešte zvoní, odvtedy zvoní aj tu. Platí pre časovače z hlasu, automatizácií a zoznamu časovačov; časovače, ktoré aplikácia spustí bez Home Assistant, tu zvonia vždy."
 }

@@ -24,7 +24,7 @@ Naam, pictogram, kleur en schema gelden voor alle displays; wat een modus verand
 | 's nachts donker en stil | *Slapen* met schema, bijv. 22:00–07:00 |
 | geen banners tijdens een film | *Niet storen* voor 3 uur (*Overzicht › Huidig › Voor een tijd*) |
 | het slaapkamerdisplay donker als ik naar bed ga | automatisering met `hapanel.set_mode` (voorbeeld onder) |
-| dat een timer stil blijft in *Slapen* | in *Slapen*: **Timers gaan af op** *Nergens* (kaart *Timer · Rinkelen*, rij *Rinkelt op*) |
+| dat een timer stil blijft in *Slapen* | in *Slapen*: **Rinkelt op** *Nergens* (kaart *Timer · Rinkelen*) |
 | de actieve modus zien op de schermbeveiliging | *Timers en live-activiteiten* › *In de schermbeveiliging* › **Modus-pictogram** |
 
 ## Modus wisselen
@@ -54,8 +54,8 @@ data:
 | Regel toont | Betekenis |
 |---|---|
 | ● en ↺ | de modus zet een eigen waarde |
-| *zoals Standaard* | de modus laat deze instelling met rust |
-| *alle modi* | geen modus kan dit veranderen; een wijziging geldt overal |
+| *Standaard: …* zonder ● | de modus kan deze instelling wijzigen, maar gebruikt de getoonde standaardwaarde |
+| niets onder de naam | geen modus kan dit veranderen; een wijziging geldt overal |
 
 Het **overzicht** van de modus bevat naam, pictogram, kleur, schema, *Modus verwijderen* en een lijst van alle afwijkingen. Modusinstellingen zonder eigen regel in een gebied (bijv. *Meldingen gedempt*, of die van de schermbeveiliging zolang die in Standaard uit staat) staan in de kaart **Meer instellingen van de modus**.
 
@@ -69,7 +69,7 @@ Het **overzicht** van de modus bevat naam, pictogram, kleur, schema, *Modus verw
 | Scherm | helderheid, automatische helderheid, automatisch uit en tijd, wekken bij aanraking/nadering, startweergave |
 | Schermbeveiliging | aan/uit, inhoud, tijd, helderheid, afbeeldingswissel, weereffecten |
 | Meldingen | actie, dempen, live-badges, live-badges op de schermbeveiliging |
-| Geluid en spraak | aanraakgeluid, spraakassistent, wekwoord, wekwoordgeluid, toon na het spreken, spraak gepauzeerd, timers gaan af op |
+| Geluid en spraak | aanraakgeluid, spraakassistent, wekwoord, wekwoordgeluid, toon na het spreken, spraak gepauzeerd, rinkelt op, beltoon, belduur, belvolume (timers) |
 | Uiterlijk | licht/donker, thema, titelbalk, dashboard |
 | Aanwezigheid | wat het scherm doet als iemand komt of gaat |
 
@@ -77,6 +77,6 @@ Knoppen en gebaren zijn in elke modus hetzelfde.
 
 **Spraak gepauzeerd** in plaats van *spraakassistent uit*: het display luistert niet, speelt geen geluid en toont geen gloed, maar satelliet en ESPHome-apparaat blijven bestaan, hervatten vraagt geen instelling. Aankondigingen en timers werken door. *Niet storen* en *Slapen* gebruiken dit.
 
-**Timers rinkelen in elke modus**, zoals een wekker: een afgelopen timer klinkt en wekt het display ook bij gedempte meldingen, zoals ingesteld bij *Rinkelt op*. Standaard veranderen *Niet storen* en *Slapen* daar niets aan. **Timers gaan af op** per modus, in dezelfde termen als de kaart *Timer · Rinkelen*: *Nergens* (display en luidspreker stil, de melding verschijnt toch), *Display* (de luidspreker blijft stil), *Luidspreker* of *Beide*. Eindigt de modus, dan geldt weer de instelling van *Standard*, met de gekozen beltoon. Modi uit 3.2.8b1–rc4 met *Geluid bij einde timer: uit* werken nog en maken alleen het display stil.
+**Timers rinkelen in elke modus**, zoals een wekker: een afgelopen timer klinkt en wekt het display ook bij gedempte meldingen, zoals ingesteld bij *Rinkelt op*. Standaard veranderen *Niet storen* en *Slapen* daar niets aan. In de kaart *Timer · Rinkelen* kan een modus **Rinkelt op** (*Nergens*: display en luidspreker stil, de melding verschijnt toch; *Display*: de luidspreker blijft stil; *Luidspreker*; *Beide*), **Beltoon**, **Belduur** en **Belvolume** anders instellen, bijv. *Slapen*: zachter en kort. In een modus zien deze rijen eruit als in *Standard*, met ● en ↺. Eindigt de modus, dan geldt weer *Standard*.
 
 </details>

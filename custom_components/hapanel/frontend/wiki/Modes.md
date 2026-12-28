@@ -24,7 +24,7 @@ Name, icon, colour and schedule are shared by all displays; what a mode changes 
 | dark and quiet at night | *Sleep* with a schedule, e.g. 22:00–07:00 |
 | no banners during a film | *Do not disturb* for 3 hours (*Overview › Current › For a while*) |
 | the bedroom display dark when I go to bed | automation with `hapanel.set_mode` (example below) |
-| a timer to stay silent in *Sleep* | in *Sleep*: **Timers ring on** *Nowhere* (card *Timer · Ringing*, row *Rings on*) |
+| a timer to stay silent in *Sleep* | in *Sleep*: **Rings on** *Nowhere* (card *Timer · Ringing*) |
 | the active mode visible in the screensaver | *Timers & live activities* › *In the screensaver* › **Mode icon** |
 
 ## Switch a mode
@@ -54,8 +54,8 @@ data:
 | Row shows | Meaning |
 |---|---|
 | ● and ↺ | this mode sets its own value |
-| *as Standard* | the mode leaves this setting alone |
-| *all modes* | no mode can change this setting; a change here applies everywhere |
+| *Standard: …* without ● | the mode can change this setting, but uses the Standard value shown |
+| nothing below the name | no mode can change this setting; a change here applies everywhere |
 
 The mode's **Overview** holds name, icon, colour, schedule, *Delete mode* and a list of all its differences. Mode settings without a row of their own in an area (e.g. *Notifications muted*, or screensaver settings while the screensaver is off in Standard) are in the card **More settings of this mode**.
 
@@ -69,7 +69,7 @@ The mode's **Overview** holds name, icon, colour, schedule, *Delete mode* and a 
 | Screen | brightness, auto brightness, auto-off and delay, wake on touch/proximity, home view |
 | Screensaver | on/off, content, delay, dimming, photo interval, weather effects |
 | Notifications | action, mute, live badges, live badges in the screensaver |
-| Sound and voice | touch sound, voice assistant, wake word, wake-word tone, tone after speaking, voice paused, timers ring on |
+| Sound and voice | touch sound, voice assistant, wake word, wake-word tone, tone after speaking, voice paused, rings on, ringtone, ring duration, ring volume (timers) |
 | Appearance | light/dark, theme, title bar, dashboard |
 | Presence | what the screen does when someone comes or goes |
 
@@ -77,6 +77,6 @@ Buttons and gestures are the same in every mode.
 
 **Voice paused** instead of *Voice assistant off*: the display does not listen, plays no sound and shows no glow, but satellite and ESPHome device stay in place, so resuming needs no setup. Announcements and timers keep working. *Do not disturb* and *Sleep* use it.
 
-**Timers ring in every mode**, like an alarm clock: a timer that ends also sounds and wakes the display while notifications are muted, as set under *Rings on*. By default *Do not disturb* and *Sleep* don't change that. **Timers ring on** per mode, in the same terms as the card *Timer · Ringing*: *Nowhere* (display and speaker silent, the notification still appears), *Display* (the speaker stays silent), *Speaker* or *Both*. When the mode ends, the *Standard* setting applies again, with the chosen ringtone. Modes from 3.2.8b1–rc4 with *Timer end sound: Off* keep working and only silence the display.
+**Timers ring in every mode**, like an alarm clock: a timer that ends also sounds and wakes the display while notifications are muted, as set under *Rings on*. By default *Do not disturb* and *Sleep* don't change that. In the card *Timer · Ringing* a mode can set **Rings on** (*Nowhere*: display and speaker silent, the notification still appears; *Display*: the speaker stays silent; *Speaker*; *Both*), **Ringtone**, **Ring duration** and **Ring volume** differently, e.g. *Sleep*: quieter and short. In a mode these rows look as in *Standard*, with ● and ↺. When the mode ends, *Standard* applies again.
 
 </details>

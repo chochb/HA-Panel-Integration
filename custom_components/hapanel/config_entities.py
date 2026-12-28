@@ -107,6 +107,8 @@ SPECS: tuple[Spec, ...] = (
     # ab 3.2.8rc2: Klingeldauer 3× kurz, 30 s … 5 min, bis Bestätigung
     Spec("voice_timer_ring", "select", "voice", "timer_ring", "mdi:bell-ring-outline",
          options=("short", "30s", "1m", "2m", "5m", "until_confirmed")),
+    # ab 3.2.8rc6: Klingellautstärke des Lautsprechers (0 = wie der Player), auch je Modus
+    Spec("voice_speaker_ring_volume", "number", "voice", "speaker_ring_volume", "mdi:volume-high", min=0, max=100, step=10, unit="%"),
     Spec("auto_mode_source", "select", "auto_mode", "source", "mdi:theme-light-dark", options=("sun", "times")),
 )
 KEYS: tuple[str, ...] = tuple(s.key for s in SPECS)

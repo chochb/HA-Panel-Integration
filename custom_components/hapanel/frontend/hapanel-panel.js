@@ -145,7 +145,7 @@ const MODE_KEYS = { brightness: "Helligkeit", auto_brightness: "Automatische Hel
   wake_on_touch: "Berührung", proximity_action: "Annäherung", home_on_wake: "Startseite", saver_enabled: "Bildschirmschoner", saver_content: "Schoner-Inhalt",
   saver_after: "Schoner nach", saver_dim: "Schoner-Helligkeit", saver_photo_interval: "Bildwechsel", saver_weather_fx: "Wetter-Effekte",
   notification_action: "Mitteilung", notify_mute: "Mitteilungen stumm", live_badges: "Live-Badges", live_saver: "Live-Badges im Schoner",
-  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_pause: "Sprache pausiert", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort", voice_think_tone: "Ton nach dem Sprechen", voice_timer_sound: "Ton bei Timer-Ende", voice_timer_ring_at: "Timer klingeln auf",
+  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_pause: "Sprache pausiert", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort", voice_think_tone: "Ton nach dem Sprechen", voice_timer_sound: "Klingelton", voice_timer_ring_at: "Klingelt auf", voice_timer_ring: "Klingeldauer", voice_speaker_ring_volume: "Klingellautstärke",
   theme_mode: "Hell/Dunkel", theme: "Theme", header: "Titelleiste", dashboard: "Dashboard", presence_absent: "Bei Abwesenheit", presence_present: "Bei Anwesenheit" };
 const MODE_OPT = { clock: "Uhr", photos: "Fotos", dashboard: "Dashboard", off: "Aus", none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const MODE_COLORS = ["#7e57c2", "#5e35b1", "#1e88e5", "#00897b", "#43a047", "#fb8c00", "#e53935", "#757575"];
@@ -670,7 +670,6 @@ const css = `
   .modebanner { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px;
                 border: 1px solid var(--mc, var(--primary-color)); border-left-width: 6px; background: var(--ha-card-background, var(--card-background-color, #fff)); }
   .modebanner .mbt { flex: 1 1 260px; }
-  .row .allm { display: block; font-size: 11px; color: var(--secondary-text-color); opacity: .8; }
   .modebanner > :not(.mbt) { flex: none; white-space: nowrap; }
   .row.mode-ov > label .lt::before { content: "●"; font-size: 9px; margin-right: 6px; vertical-align: middle; }
   .tooltip { position: fixed; z-index: 20; display: none; max-width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 8px 12px;
@@ -1102,10 +1101,9 @@ class HaPanelPanel extends HTMLElement {
     const o = typeof opts === "string" || opts?.nodeType ? { help: opts } : (opts || {});
     const id = `row:${label}`;
     const lt = this._el("span", { class: "lt" }, label);
-    // ab 3.0.2b3: Modus-Ebene – Einstellungen, die kein Modus ändert, gelten für alle Modi
-    const allm = this._modeCtx && !this._modeBuilding ? this._el("span", { class: "allm", title: this._t("Diese Einstellung ändert kein Modus; sie gilt in allen Modi.") }, this._t("für alle Modi")) : null;
-    const row = this._el("div", { class: `row${o.lock ? " locked" : ""}${allm ? " allmodes" : ""}` },
-      this._el("label", {}, lt, o.status ? this._el("span", { class: "sec" }, o.status) : null, allm),
+    // ab 3.2.8rc6 (Christoph): kein Hinweis „für alle Modi“ mehr; in der Modus-Ebene zeigen nur modusfähige Zeilen ihren Standardwert
+    const row = this._el("div", { class: `row${o.lock ? " locked" : ""}` },
+      this._el("label", {}, lt, o.status ? this._el("span", { class: "sec" }, o.status) : null),
       ...controls.filter((c) => c != null && c !== false));  // ab 3.2.8rc2: ausgeblendete Knöpfe (null) nicht als „null“ zeigen
     if (!o.lock) { if (o.help) lt.append(this._info(id, o.help)); return row; }
     const content = this._el("div", {}, this._el("b", {}, this._t("Gesperrt")), o.lock);
@@ -2810,6 +2808,9 @@ class HaPanelPanel extends HTMLElement {
       chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick") }[v] || String(v);
     // ab 3.2.8rc5: „Klingelt auf“ je Modus (Begriffe wie Timer · Klingeln)
     if (key === "voice_timer_ring_at") return { none: this._t("Nirgends"), display: this._t("Display"), speaker: this._t("Lautsprecher"), both: this._t("Beide") }[v] || String(v);
+    // ab 3.2.8rc6: Klingeldauer und Klingellautstärke je Modus
+    if (key === "voice_timer_ring") return { short: this._t("Kurz (3×)"), "30s": "30 s", "1m": "1 min", "2m": "2 min", "5m": "5 min", until_confirmed: this._t("Bis zur Bestätigung") }[v] || String(v);
+    if (key === "voice_speaker_ring_volume") return Number(v) ? `${v} %` : this._t("Wie der Player");
     if (key === "voice_timer_sound") return { off: this._t("Aus"), default: this._t("Systemton"), alarm: this._t("Wecker"), blip: this._t("Blip"),
       chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick"), voice_pe: "Voice PE",
       custom: this._t("Eigene Tondatei") }[v] || (String(v).charAt(0).toUpperCase() + String(v).slice(1));
@@ -2817,6 +2818,11 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _modeCtl(it, value, set) {
+    // ab 3.2.8rc6: „Klingelt auf“ im Modus mit derselben Segmentauswahl wie in Standard
+    if (it.key === "voice_timer_ring_at") return this._seg(value ?? "", (it.options || []).map((o) => [o, this._modeVal(it.key, o)]), set, true);
+    // ab 3.2.8rc6: Klingellautstärke wie in Standard („Wie der Player“ = 0); Klingelton ohne „Aus“ (das regelt „Klingelt auf“)
+    if (it.key === "voice_speaker_ring_volume") return this._pick(String(Number(value) || 0), [["0", this._t("Wie der Player")], ...[20, 30, 40, 50, 60, 70, 80, 90, 100].map((x) => [String(x), x + " %"])], (x) => set(Number(x)));
+    if (it.key === "voice_timer_sound" && value !== "off") it = { ...it, options: (it.options || []).filter((o) => o !== "off") };
     if (it.domain === "switch" || it.domain === "light") return this._toggle(!!value, set);
     if (it.domain === "number") return this._num(value, { min: it.min, max: it.max, step: it.step, unit: it.unit }, set);
     if (it.domain === "select") {
@@ -2929,7 +2935,7 @@ class HaPanelPanel extends HTMLElement {
     const st = this._modeData?.states?.[d.id] || { id: "standard" };
     return this._el("div", { class: "modebanner", style: m.color ? `--mc:${m.color}` : null },
       this._el("div", { class: "mbt" }, this._el("b", {}, this._t("Modus „{0}“", m.name)), st.id === m.id ? this._t(" · an diesem Display aktiv") : "",
-        this._el("div", { class: "sec" }, this._t("Zeilen mit ● oder ↺ gelten nur in diesem Modus und nur an diesem Display (↺ = wieder wie Standard). Zeilen mit „für alle Modi“ ändert kein Modus; was du dort änderst, gilt überall."))),
+        this._el("div", { class: "sec" }, this._t("Zeilen mit „Standard: …“ kann dieser Modus anders setzen, nur an diesem Display: ● = weicht ab, ↺ = wieder wie Standard. Alle anderen Zeilen gelten in allen Modi; was du dort änderst, gilt überall."))),
       this._secBtn([`modes.${m.id}`], this._t("Modus „{0}“", m.name), true),
       this._el("button", { class: "t", onclick: () => { this._modeLayer = null; this._modeDel = null; this._render(); } }, this._t("Fertig")));
   }
@@ -2945,7 +2951,7 @@ class HaPanelPanel extends HTMLElement {
 
   _modeBuild(fn) { this._modeBuilding = (this._modeBuilding || 0) + 1; try { return fn(); } finally { this._modeBuilding -= 1; } }
 
-  /** Inhalt eines Bereichs in der Modus-Ebene: normale Karten; modusfähige Zeilen werden Moduszeilen, die übrigen tragen „für alle Modi“. */
+  /** Inhalt eines Bereichs in der Modus-Ebene: normale Karten; modusfähige Zeilen werden Moduszeilen (mit Standardwert), die übrigen bleiben unverändert. */
   _modeLayerArea(d, m, area, build) {
     const md = this._modeData;
     const ws = this._modeWs(d);
@@ -2963,22 +2969,10 @@ class HaPanelPanel extends HTMLElement {
     }
     // modusfähige Einstellungen dieses Bereichs, die keine eigene Zeile haben (z. B. Mitteilungen stumm), in einer Extra-Karte
     const groups = { screen: ["screen", "presence"], saver: ["saver"], dash: ["look", "dashboard"], badges: ["notify"], voice: ["sound"] }[area] || [];
-    // ab 3.2.8rc5: „Ton bei Timer-Ende“ ist durch „Timer klingeln auf“ ersetzt – nur noch zeigen, wenn der Modus ihn schon setzt
-    const rest = cat.filter((it) => groups.includes(it.group) && !ctx.seen.has(it.key)
-      && (it.key !== "voice_timer_sound" || this._modeEff(d, m, it.key) !== undefined));
+    const rest = cat.filter((it) => groups.includes(it.group) && !ctx.seen.has(it.key));
     const extra = rest.length ? this._modeBuild(() => this._card(this._t("Weitere Einstellungen des Modus"), { help: this._t("Modusfähige Einstellungen, die sonst keine eigene Zeile haben") },
       ...rest.map((it) => this._modeItemRow(d, m, it, ws)))) : null;
     return [[err, ...left], [...right, extra]];
-  }
-
-  /** ab 3.2.8rc5: setzt der Modus (aus 3.2.8b1–rc4) „Ton bei Timer-Ende“ abweichend? Dann bleibt die alte Moduszeile sichtbar;
-   *  sonst ist sie durch „Timer klingeln auf“ ersetzt und fehlt auch unter „Weitere Einstellungen des Modus“. */
-  _modeOldTone(d) {
-    const c = this._modeCtx;
-    if (!c) return false;
-    if (this._modeEff(d, c.m, "voice_timer_sound") !== undefined) return true;
-    c.seen.add("voice_timer_sound");
-    return false;
   }
 
   /** Wert, den der Modus für key setzt (eigene Ebene zuerst), undefined = wie Standard. */
@@ -2993,10 +2987,17 @@ class HaPanelPanel extends HTMLElement {
     const has = eff !== undefined;
     const value = has ? eff : it.standard;
     const set = (v) => { this._mark(d.id, [`modes.${m.id}`]); return ws({ type: "hapanel/modes/override", mode_id: m.id, key: it.key, value: v, only_device: d.id }); };
-    const status = has ? this._t("Standard: {0}", this._modeVal(it.key, it.standard)) : this._t("wie Standard");
+    const ctl = this._modeCtl(it, value, set);
+    // ab 3.2.8rc6: Standard ohne eigenen Wert (null) bei Auswahlen mit „none“ = „Nichts“ statt „–“
+    let std = this._modeVal(it.key, it.standard);
+    const sel = it.standard == null || it.standard === "" ? (ctl?.tagName === "SELECT" ? ctl : ctl?.querySelector?.("select")) : null;
+    const first = sel && (it.options || [])[0] === "none" ? [...sel.options].find((o) => o.value === "none") : null;
+    if (first?.textContent) std = first.textContent;
+    const status = this._t("Standard: {0}", std);
     const btn = has ? this._el("button", { class: "modebtn on", title: this._t("Wie Standard"), onclick: () => set(null) }, "↺") : null;
-    const row = this._row(this._labels.MODE_KEYS[it.key] || it.key, { status }, this._modeCtl(it, value, set), btn);
+    const row = this._row(this._labels.MODE_KEYS[it.key] || it.key, { status }, ctl, btn);
     if (has) row.classList.add("mode-ov");
+    if (it.key === "voice_timer_ring_at") this._wide(row);
     return row;
   }
 
@@ -3112,7 +3113,15 @@ class HaPanelPanel extends HTMLElement {
   // ab 3.0.0rc3: Augen-Symbol an eigene Zeilen (Schoner, Anwesenheit, Akku, Sprache, Automatik) bzw. Segmente hängen
   _eyed(el, d, key) {
     const mr = el ? this._modeHook(d, key) : null;
-    if (mr) return mr;
+    if (mr) {
+      // ab 3.2.8rc6: Moduszeile wie Standard – Hilfe-Symbol, Wiki-Link und „Anhören“ der Standardzeile übernehmen
+      const ico = el.querySelector?.(":scope > label .lt > .ico.info");
+      const lt = mr.querySelector(":scope > label .lt");
+      if (ico && lt && !lt.querySelector(".ico.info")) lt.append(ico);
+      const links = [...(el.querySelectorAll?.(":scope > a.wl, :scope > button.carry") || [])];
+      if (links.length) { const ref = mr.querySelector(":scope > .modebtn"); for (const l of links) mr.insertBefore(l, ref); }
+      return mr;
+    }
     if (!el || !(d.panel_only || []).includes(key)) return el;
     if (el.classList.contains("seg")) { el.style.flex = "1"; return this._el("div", { class: "segrow", style: "display:flex;align-items:center;gap:8px" }, el, this._deviceIcon(d, key)); }
     el.append(this._deviceIcon(d, key));
@@ -4849,7 +4858,7 @@ class HaPanelPanel extends HTMLElement {
     const raw = v.speaker_timer || "display";
     const ra = raw === "display" ? (sound === "off" ? "none" : "display") : raw === "both" && sound !== "off" ? "both" : "speaker";
     const spk = ra === "speaker" || ra === "both";
-    const modes = !!this._modeCtx;  // Modus-Ebene: „Klingelt auf“ als Moduszeile; Klingelton gilt für alle Modi (ab 3.2.8rc5)
+    const modes = !!this._modeCtx;  // Modus-Ebene: Klingelt auf, Klingelton, Klingeldauer, Klingellautstärke als Moduszeilen (ab 3.2.8rc6)
     // ab 3.2.8b3: Tippen auf den Timer je Panel (wie Tippen auf Wiedergabe), Schlüssel in badges (timer_tap/_card/_path)
     const tapT = this._tapTile("timer", d, d.badges || {}, (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes }));
     const srcs = Array.isArray(v.timer_sources) ? v.timer_sources : [];
@@ -4879,21 +4888,22 @@ class HaPanelPanel extends HTMLElement {
     else {
       const tonePick = this._pick(sound === "off" ? "default" : sound, [["default", this._t("Systemton")], ["alarm", this._t("Wecker")], ...Object.keys(tones).map((x) => [x, tones[x]]),
         ...Object.keys(ringTones).map((x) => [x, ringTones[x]]), ["custom", this._t("Eigene Tondatei")]], (x) => save({ timer_sound: x }));
-      const listen = this._el("button", { class: "t", title: ra === "speaker" ? this._t("Auf dem Lautsprecher abspielen") : this._t("Auf dem Display abspielen"),
-        onclick: () => (ra === "speaker" && v.speaker ? previewSpeaker(sound) : preview(sound)) }, this._t("Anhören"));
+      // ab 3.2.8rc6: „carry“ = auch in der Moduszeile; spielt den Ton, der in der Zeile gewählt ist (im Modus der Moduswert)
+      const listen = this._el("button", { class: "t carry", title: ra === "speaker" ? this._t("Auf dem Lautsprecher abspielen") : this._t("Auf dem Display abspielen"),
+        onclick: () => { const cur = listen.parentElement?.querySelector("select")?.value; const s = cur && !["custom", "off"].includes(cur) ? cur : sound; return ra === "speaker" && v.speaker ? previewSpeaker(s) : preview(s); } }, this._t("Anhören"));
       r.append(...[
-        // ab 3.2.8rc5: je Modus einstellbar (Modus-Ebene: Moduszeile „Timer klingeln auf“, z. B. Schlafen: Nirgends)
+        // ab 3.2.8rc5: je Modus einstellbar (Modus-Ebene: Moduszeile „Klingelt auf“, z. B. Schlafen: Nirgends)
         this._eyed(this._wide(this._row(this._t("Klingelt auf"), { help: this._t("Nirgends: nur die Meldung, z. B. wenn eine Automation den Ton übernimmt. Display: Ton am Display. Lautsprecher: nur der Lautsprecher klingelt, das Display bleibt still; ist er nicht erreichbar, klingelt das Display. Beide: gleichzeitig. Je Modus einstellbar: oben die Pille „Einstellungen für“ auf den Modus stellen, z. B. Schlafen: Nirgends. Ab Werk klingeln Timer in jedem Modus.") },
           this._seg(ra, [["none", this._t("Nirgends")], ["display", this._t("Display")], ["speaker", this._t("Lautsprecher")], ["both", this._t("Beide")]], (x) => save({ timer_ring_at: x }), true))), d, "voice_timer_ring_at"),
         spk ? this._sub(this._speakerRow(d)) : null,
         // ab 3.2.8rc3: Lautsprecher klingelt mit eigener Lautstärke, danach wieder wie vorher
-        spk && v.speaker ? this._sub(this._row(this._t("Klingellautstärke"), { help: this._t("Lautstärke des Lautsprechers, solange er klingelt. Danach stellt HA Panel die vorherige Lautstärke wieder her, auch nach Stopp am Display, per Sprache oder Siri; lief Musik, geht sie danach in der alten Lautstärke weiter. „Wie der Player“ lässt die Lautstärke unverändert.") },
-          this._pick(String(v.speaker_ring_volume || 0), [["0", this._t("Wie der Player")], ...[20, 30, 40, 50, 60, 70, 80, 90, 100].map((x) => [String(x), x + " %"])], (x) => save({ speaker_ring_volume: Number(x) })))) : null,
-        ra !== "none" || modes ? (modes && !this._modeOldTone(d) ? (x) => x : (x) => this._eyed(x, d, "voice_timer_sound"))(this._row(this._t("Klingelton"), { help: this._t("Ein Ton für Display und Lautsprecher. Die Klingeltöne (Oxygen bis Voice PE) klingen überall gleich; bei den anderen spielt der Lautsprecher einen Gong. Eigene Tondatei: Adresse unter /local/ oder /media/. Per Augen-Symbol auch als Entität im Gerät.") },
-          tonePick, listen)) : null,
+        spk && v.speaker ? this._sub(this._eyed(this._row(this._t("Klingellautstärke"), { help: this._t("Lautstärke des Lautsprechers, solange er klingelt. Danach stellt HA Panel die vorherige Lautstärke wieder her, auch nach Stopp am Display, per Sprache oder Siri; lief Musik, geht sie danach in der alten Lautstärke weiter. „Wie der Player“ lässt die Lautstärke unverändert.") },
+          this._pick(String(v.speaker_ring_volume || 0), [["0", this._t("Wie der Player")], ...[20, 30, 40, 50, 60, 70, 80, 90, 100].map((x) => [String(x), x + " %"])], (x) => save({ speaker_ring_volume: Number(x) }))), d, "voice_speaker_ring_volume")) : null,
+        ra !== "none" || modes ? this._eyed(this._row(this._t("Klingelton"), { help: this._t("Ein Ton für Display und Lautsprecher. Die Klingeltöne (Oxygen bis Voice PE) klingen überall gleich; bei den anderen spielt der Lautsprecher einen Gong. Eigene Tondatei: Adresse unter /local/ oder /media/. Per Augen-Symbol auch als Entität im Gerät.") },
+          tonePick, listen), d, "voice_timer_sound") : null,
         ra !== "none" && sound === "custom" ? this._sub(this._row(this._t("Eigene Tondatei"), { help: this._t("Adresse einer Tondatei in Home Assistant, z. B. /local/sounds/klingel.mp3 (Ordner /config/www/sounds) oder /media/… Am Lautsprecher wird sie einzeln wiederholt.") },
           this._text(v.timer_sound_url || "", { placeholder: "/local/sounds/klingel.mp3" }, (x) => save({ timer_sound_url: x })))) : null,
-        ra !== "none" ? this._eyed(this._row(this._t("Klingeldauer"), { help: this._t("Wie lange es klingelt: dreimal kurz, eine feste Dauer oder bis zur Bestätigung (höchstens 10 Minuten). Gilt für Display und Lautsprecher.") },
+        ra !== "none" || modes ? this._eyed(this._row(this._t("Klingeldauer"), { help: this._t("Wie lange es klingelt: dreimal kurz, eine feste Dauer oder bis zur Bestätigung (höchstens 10 Minuten). Gilt für Display und Lautsprecher.") },
           this._pick(v.timer_ring || "short", [["short", this._t("Kurz (3×)")], ["30s", "30 s"], ["1m", "1 min"], ["2m", "2 min"], ["5m", "5 min"], ["until_confirmed", this._t("Bis zur Bestätigung")]], (x) => save({ timer_ring: x })),
           wiki("Notifications#timers")), d, "voice_timer_ring") : null,
         // ab 3.2.8rc2: Ansage über dem Klingeln (das Klingeln wird solange leiser) statt erst Ansage, dann Klingeln

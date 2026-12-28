@@ -2614,6 +2614,19 @@ async def test_modes_timer_ring_at(hass: HomeAssistant, hass_ws_client) -> None:
     await m.async_activate("az", STANDARD)
     assert m.read("az", "voice_timer_ring_at") == "both" and hub.devices["az"]["voice"]["timer_sound"] == "oxygen"
 
+    # ab 3.2.8rc6: Klingeldauer und Klingellautstärke je Modus
+    keys = {i["key"]: i for i in m.catalog("az")}
+    assert keys["voice_timer_ring"]["standard"] == "short" and "until_confirmed" in keys["voice_timer_ring"]["options"]
+    assert keys["voice_speaker_ring_volume"]["standard"] == 0 and keys["voice_speaker_ring_volume"]["max"] == 100
+    await m.async_set_override("sleep", "voice_speaker_ring_volume", 30, "az")
+    await m.async_set_override("sleep", "voice_timer_ring", "30s", "az")
+    await m.async_activate("az", "sleep")
+    v = hub.devices["az"]["voice"]
+    assert v["speaker_ring_volume"] == 30 and v["timer_ring"] == "30s"
+    await m.async_activate("az", STANDARD)
+    v = hub.devices["az"]["voice"]
+    assert v["speaker_ring_volume"] == 0 and v["timer_ring"] == "short"
+
 
 async def test_modes_schedule(hass: HomeAssistant, hass_ws_client) -> None:
     from custom_components.hapanel.modes import get_manager

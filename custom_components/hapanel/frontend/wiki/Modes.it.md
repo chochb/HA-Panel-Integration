@@ -24,7 +24,7 @@ Nome, icona, colore e programma valgono per tutti i display; cosa cambia una mod
 | buio e silenzio di notte | *Sonno* con programma, p. es. 22:00–07:00 |
 | niente banner durante un film | *Non disturbare* per 3 ore (*Panoramica › Attuale › Per un periodo*) |
 | il display della camera scuro quando vado a letto | automazione con `hapanel.set_mode` (esempio sotto) |
-| che un timer resti silenzioso in *Sonno* | in *Sonno*: **I timer suonano su** *Da nessuna parte* (scheda *Timer · Suoneria*, riga *Suona su*) |
+| che un timer resti silenzioso in *Sonno* | in *Sonno*: **Suona su** *Da nessuna parte* (scheda *Timer · Suoneria*) |
 | vedere la modalità attiva sul salvaschermo | *Timer e attività live* › *Nello screensaver* › **Icona della modalità** |
 
 ## Cambiare modalità
@@ -54,8 +54,8 @@ data:
 | La riga mostra | Significato |
 |---|---|
 | ● e ↺ | la modalità imposta un valore proprio |
-| *come Standard* | la modalità non tocca questa impostazione |
-| *tutte le modalità* | nessuna modalità può cambiarla; una modifica vale ovunque |
+| *Standard: …* senza ● | la modalità può cambiare questa impostazione, ma usa il valore Standard indicato |
+| niente sotto il nome | nessuna modalità può cambiarla; una modifica vale ovunque |
 
 La **panoramica** della modalità contiene nome, icona, colore, programma, *Elimina modalità* e l’elenco di tutte le differenze. Le impostazioni di modalità senza riga propria in un’area (p. es. *Notifiche silenziate*, o quelle del salvaschermo finché è disattivo in Standard) sono nella scheda **Altre impostazioni della modalità**.
 
@@ -69,7 +69,7 @@ La **panoramica** della modalità contiene nome, icona, colore, programma, *Elim
 | Schermo | luminosità, luminosità automatica, spegnimento automatico e tempo, riattivazione al tocco/avvicinamento, vista iniziale |
 | Salvaschermo | acceso/spento, contenuto, tempo, luminosità, cambio immagine, effetti meteo |
 | Notifiche | azione, silenzia, badge live, badge live sul salvaschermo |
-| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono di attivazione, suono dopo aver parlato, voce in pausa, i timer suonano su |
+| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono di attivazione, suono dopo aver parlato, voce in pausa, suona su, suoneria, durata della suoneria, volume della suoneria (timer) |
 | Aspetto | chiaro/scuro, tema, barra del titolo, plancia |
 | Presenza | cosa fa lo schermo quando qualcuno arriva o se ne va |
 
@@ -77,6 +77,6 @@ Tasti e gesti sono uguali in tutte le modalità.
 
 **Voce in pausa** invece di *assistente vocale spento*: il display non ascolta, non suona e non si illumina, ma satellite e dispositivo ESPHome restano, riprendere non richiede configurazione. Annunci e timer continuano a funzionare. *Non disturbare* e *Sonno* la usano.
 
-**I timer suonano in ogni modalità**, come una sveglia: un timer scaduto suona e riattiva il display anche con le notifiche silenziate, come impostato in *Suona su*. Di serie *Non disturbare* e *Sonno* non cambiano nulla. **I timer suonano su** per modalità, con gli stessi termini della scheda *Timer · Suoneria*: *Da nessuna parte* (display e altoparlante muti, la notifica compare comunque), *Display* (l’altoparlante resta muto), *Altoparlante* o *Entrambi*. Alla fine della modalità torna a valere l’impostazione di *Standard*, con la suoneria scelta. Le modalità di 3.2.8b1–rc4 con *Suono a fine timer: spento* continuano a funzionare e silenziano solo il display.
+**I timer suonano in ogni modalità**, come una sveglia: un timer scaduto suona e riattiva il display anche con le notifiche silenziate, come impostato in *Suona su*. Di serie *Non disturbare* e *Sonno* non cambiano nulla. Nella scheda *Timer · Suoneria* una modalità può impostare diversamente **Suona su** (*Da nessuna parte*: display e altoparlante muti, la notifica compare comunque; *Display*: l’altoparlante resta muto; *Altoparlante*; *Entrambi*), **Suoneria**, **Durata della suoneria** e **Volume della suoneria**, ad es. *Sonno*: più basso e breve. In una modalità queste righe appaiono come in *Standard*, con ● e ↺. Alla fine della modalità torna a valere *Standard*.
 
 </details>

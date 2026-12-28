@@ -549,6 +549,9 @@
       },
       "voice_mic_volume": {
         "name": "Głośność mikrofonu"
+      },
+      "voice_speaker_ring_volume": {
+        "name": "Głośność dzwonienia"
       }
     },
     "update": {
