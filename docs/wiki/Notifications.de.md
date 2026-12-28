@@ -89,18 +89,20 @@ Ohne `timeout` und `end_when` endet eine Live-Aktivität 8 Stunden nach dem letz
 
 Jedes Display hat eine Timer-Liste (`timer_list.<display>_timers`, ab Home Assistant 2026.12). Alle Timer landen dort: Sprache (*„Stell einen Pizza-Timer auf 5 Minuten“*), Geste oder Taste *Timer starten*, die Einstellungsseite am Display, `timer_list.create_timer` und `hapanel.start_timer`. Sie erscheinen auch in Timer-Karten und auf Handys. Ohne Timer-Liste oder Verbindung läuft ein lokaler Timer in der App.
 
-Karte **Timer** in *Timer & Live-Aktivitäten*:
+Karten **Timer · Anzeige**, **Timer · Klingeln** und **Timer · Starten** in *Timer & Live-Aktivitäten*:
 
 | Einstellung | Wirkung |
 |---|---|
 | Tippen auf den Timer | *Tasten zeigen* (+5 min, Restzeit, Pause/Fortsetzen, Stopp), *Karte als Pop-up*, *Seite öffnen* oder *Mehr-Infos* |
 | Timer anderer Displays zeigen | gleiche Live-Aktivität mit Displayname; Tasten wirken dort, wo der Timer läuft |
 | Nur bei Anwesenheit klingeln | für Timer anderer Displays: klingelt hier (und auf dem Lautsprecher dieses Displays) nur, wenn die Anwesenheit des Displays jemanden sieht; sonst kommt die Meldung still und klingelt los, wenn jemand den Raum betritt, solange es noch klingelt. Ohne Anwesenheit: wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer |
+| Raum ansagen | für Timer anderer Displays: der Lautsprecher dieses Displays sagt dazu, wo der Timer lief („Küche: Der Timer Pizza ist abgelaufen“); Raum = Bereich des Displays, sonst sein Name |
 | Mitteilung bei Timer-Ende | Ablaufmeldung am Display; Bestätigen räumt sie überall ab |
-| Ton bei Timer-Ende | *Aus*, Systemton, Wecker, die Töne des Sprachassistenten, die Klingeltöne **Oxygen … Argon** (Android) und **Voice PE** oder eine **eigene Tondatei** (`/local/…`, `/media/…`). Die Klingeltöne klingen am Display und am Lautsprecher gleich; bei den anderen spielt der Lautsprecher den Gong. *Aus* auch je [Modus](Modes.md) |
+| Klingelt auf | *Nirgends* (nur die Meldung, z. B. wenn eine Automation den Ton übernimmt), *Display*, *Lautsprecher* (das Display bleibt still; ist der Lautsprecher nicht erreichbar, klingelt das Display) oder *Beide*. Bei *Lautsprecher* und *Beide* darunter der **Lautsprecher** (Vorschlag aus dem Musik-Schoner). Ein [Modus](Modes.md) mit *Ton bei Timer-Ende: Aus* macht nur das Display still |
+| Klingelton | ein Ton für Display und Lautsprecher: Systemton, Wecker, die Töne des Sprachassistenten, die Klingeltöne **Oxygen … Argon** (Android) und **Voice PE** oder eine **eigene Tondatei** (`/local/…`, `/media/…`). Die Klingeltöne klingen überall gleich; bei den anderen spielt der Lautsprecher einen Gong. *Anhören* spielt ihn ab |
 | Klingeldauer | kurz (3×), 30 s, 1, 2 oder 5 min oder bis zur Bestätigung (höchstens 10 min); Display und Lautsprecher |
 | Leuchtrand am Timer-Ende | der Bildschirmrand pulsiert |
-| Lautsprecher / Timer-Ende auf | *Display*, *Lautsprecher* oder *Beide*; am Lautsprecher der Klingelton (Ton und Dauer wie oben), die Ansage „Der Timer … ist abgelaufen“ oder erst die Ansage, dann der Klingelton. Ist er nicht erreichbar, klingelt das Display. Vorschlag aus dem Musik-Schoner |
+| Timer-Namen ansagen | der Lautsprecher klingelt und sagt dazu „Der Timer … ist abgelaufen“; das Klingeln wird während der Ansage leiser. Vor dem Klingeln kommt kein Gong von Music Assistant |
 | Starten ohne Sprache | Timer direkt hier starten |
 
 **Klingeln beenden:** Ablaufmeldung an einem Display antippen oder wegwischen, beim Klingeln das Aktivwort oder **„Stopp“** sagen (ohne Aktivwort, wie beim Voice PE) oder den Lautsprecher anhalten – z. B. *„Siri, stopp“* am HomePod. Danach ist es an allen Displays und Lautsprechern still.

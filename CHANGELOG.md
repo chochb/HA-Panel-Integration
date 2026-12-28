@@ -8,15 +8,21 @@ Beta. Contains 3.2.8rc1. Best together with app 3.4.7rc1 (older apps keep their 
 
 ### New
 
-- **Timer ringtones:** card *Timer › Timer end sound* now also offers ringtones that sound the same on the display and on the speaker: Oxygen, Osmium, Cesium, Timing, Scandium, Departure, Helium, Carbon, Platinum, Argon (Android Open Source Project, Apache 2.0) and the Voice PE timer sound (CC BY 4.0, see `frontend/sounds/LICENSES.md`), or your own sound file (`/local/…`, `/media/…`). Button *On the speaker* plays the chosen sound on the speaker.
+- **Timer settings rearranged:** the *Timer* card is now three cards – *Timer · Display*, *Timer · Ringing*, *Timer · Starting* – with one setting per question. **Rings on** (*Nowhere*, *Display*, *Speaker*, *Both*) replaces *Timer end sound: Off* plus *Timer end on*; one **Ringtone** for display and speaker with *Listen*; **Announce timer name** replaces *On the speaker*. Existing settings carry over: sound *Off* with speaker or both becomes *Speaker*, only *Off* with display becomes *Nowhere*. A mode with *Timer end sound: Off* still only silences the display.
+- **Timer ringtones:** Oxygen, Osmium, Cesium, Timing, Scandium, Departure, Helium, Carbon, Platinum, Argon (Android Open Source Project, Apache 2.0) and the Voice PE timer sound (CC BY 4.0, see `frontend/sounds/LICENSES.md`) sound the same on the display and on the speaker, or your own sound file (`/local/…`, `/media/…`).
 - **Ring duration:** short (3×), 30 s, 1, 2 or 5 min, or until confirmed – for the display and the speaker. The speaker gets the repeats as one stream, so music is interrupted only once.
+- **Announcement over the ringing:** with *Announce timer name* the speaker starts ringing and the announcement comes on top, the ringing gets quieter while it speaks (one stream, so “Siri, stop” ends both). Needs ffmpeg in Home Assistant (standard); otherwise announcement, then ringing as before.
 - **Stop the ringing from anywhere:** tapping or swiping away the end message, the wake word or “Stop” at the display (app 3.4.7rc1), or stopping the speaker (e.g. “Siri, stop” on a HomePod) ends the ringing on every display and speaker. New event `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice`, `speaker`).
-
-- **Timers of other displays on their speaker, only where someone is:** with *Show timers of other displays*, a timer end now also follows that display's speaker setting (a speaker shared by several displays rings only once). New row *Ring only when someone is present* (on by default): a display whose presence reports nobody gets the end message silently and starts ringing if someone enters while it still rings. Without presence nothing changes; the display the timer ran on always rings.
+- **Timers of other displays on their speaker, only where someone is:** with *Show timers of other displays*, a timer end now also follows that display's speaker setting (a speaker shared by several displays rings only once). *Ring only when someone is present* (on by default): a display whose presence reports nobody gets the end message silently and starts ringing if someone enters while it still rings. Without presence nothing changes; the display the timer ran on always rings.
+- **Announce the room:** for timers of other displays the speaker says where the timer ran (“Kitchen: The Pizza timer is done”), on by default.
 
 ### Changes
 
-- **On the speaker:** *Chime* is now *Ringtone* (sound and ring duration of the display; with the system sound or the assistant tones the speaker plays the chime), *Chime and announcement* is now *Announcement and ringtone* (announcement first).
+- **No chime before timer ringing:** the row *Chime before timer end* (3.2.8rc1) is gone; the ringtone is the alert. *Pre-announce chime* is now called *Music Assistant chime before announcements*.
+
+### Bug fixes
+
+- Configuration page: a hidden button no longer shows as the text “null” (e.g. under the timer sound).
 
 ## 3.2.8rc1
 

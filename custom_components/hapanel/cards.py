@@ -54,7 +54,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
                         "wake_word_2", "sensitivity_2", "tone_2", "tone_volume_2", "color_2", "custom_url",
                         "auto_gain", "noise_suppression", "mic_volume", "speaker", "speaker_voice", "speaker_chime")},
     # ab 3.2.7b3: eigene Karte „Timer“ im Bereich Timer & Live-Aktivitäten (Schlüssel bleiben in voice)
-    "timer": {"voice": ("timer_end", "timer_sound", "timer_sound_url", "timer_ring", "timer_edge", "timer_mirror", "timer_mirror_presence", "speaker_timer", "speaker_timer_kind", "speaker_timer_chime")},
+    "timer": {"voice": ("timer_end", "timer_sound", "timer_sound_url", "timer_ring", "timer_edge", "timer_mirror", "timer_mirror_presence", "timer_mirror_room", "speaker_timer", "speaker_timer_kind", "speaker_timer_chime")},
     # ab 3.1.5b3: Bereich Dashboard und Aussehen
     "dash": {"settings": ("dashboard", "home_on_wake", "home_view", "prebuild_pages")},
     "look": {"settings": ("theme", "theme_mode", "popup", "header", "sub_back", "sub_back_views", "zoom", "animations", "touch_sound", "tap_assist", "web_iframe")},

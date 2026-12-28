@@ -94,10 +94,11 @@ def chime_for(chime: str, announcement: bool) -> str:
 
 
 def timer_chime(dev: dict[str, Any] | None) -> str:
-    """Gong vor dem Timer-Ende (ab 3.2.8rc1): ``follow`` = wie Ankündigungston (Ansage), sonst ``on``/``off``."""
-    tc = ((dev or {}).get("voice") or {}).get("speaker_timer_chime")
-    if tc in ("on", "off"):
-        return tc
+    """Gong von Music Assistant vor dem Timer-Ende. Ab 3.2.8rc2 keiner: der Klingelton ist der Hinweis
+    („Gong vor Timer-Ende“ entfällt). Nur die reine Ansage ohne Klingelton folgt dem Ankündigungston."""
+    v = (dev or {}).get("voice") or {}
+    if v.get("speaker_timer_kind") != "tts":
+        return "off"
     return chime_for(chime_of(dev), True)
 
 
@@ -291,6 +292,35 @@ async def _tts_message_url(hass: HomeAssistant, dev_id: str, entity_id: str, mes
         return None
 
 
+def _ffmpeg(hass: HomeAssistant) -> str:
+    try:
+        from homeassistant.components.ffmpeg import get_ffmpeg_manager
+
+        return get_ffmpeg_manager(hass).binary
+    except Exception:  # noqa: BLE001 – ffmpeg-Integration nicht geladen
+        return "ffmpeg"
+
+
+async def _mixed_ring(hass: HomeAssistant, dev_id: str, entity_id: str, message: str, tone: str,
+                      ring: str) -> tuple[str, float] | None:
+    """Klingeln mit Ansage darüber (timer_sounds.async_mix) → (Adresse, Länge); None = wie bisher nacheinander."""
+    from homeassistant.components import tts
+
+    try:
+        found = _pipeline_tts(hass, dev_id)
+        if found is None:
+            return None
+        engine, language, options = found
+        _ext, speech = await tts.async_get_media_source_audio(
+            hass, tts.generate_media_source_id(hass, message, engine, language, options))
+        body = await timer_sounds.async_mix(_ffmpeg(hass), await hass.async_add_executor_job(
+            timer_sounds.ring_bytes, tone, ring), speech)
+    except Exception as err:  # noqa: BLE001 – dann Ansage und Klingeln nacheinander
+        _LOGGER.info("Timer-Ende %s: Mischen nicht möglich (%s), Ansage vor dem Klingeln", entity_id, err)
+        return None
+    return timer_sounds.store_mix(body), timer_sounds.mix_seconds(body)
+
+
 class _Ring:
     """Ein klingelnder Lautsprecher (je Ablaufmeldung, Schlüssel = deren tag)."""
 
@@ -394,11 +424,12 @@ async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: floa
             _rings(hass).pop(tag, None)
 
 
-async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str, tag: str = "") -> str:
+async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str, tag: str = "", room: str = "") -> str:
     """Timer-Ende auf dem Lautsprecher des Displays (falls so eingestellt).
 
     Ergebnis: ``""`` (nicht gespielt), ``done``, ``stopped`` (am Lautsprecher gestoppt) oder ``cancelled``.
-    Ab 3.2.8rc2 klingelt der Lautsprecher mit dem Ton und der Klingeldauer des Displays (Dateitöne, sonst Gong)."""
+    Ab 3.2.8rc2 klingelt der Lautsprecher mit dem Ton und der Klingeldauer des Displays (Dateitöne, sonst Gong).
+    ``room`` (Timer eines anderen Displays, „Raum ansagen“): Ansage mit Raum davor, auch wenn sonst nur der Ton käme."""
     dev = hub.devices.get(dev_id) if hub else None
     if timer_target(dev) == "display":
         return ""
@@ -408,10 +439,19 @@ async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str,
         return ""
     v = (dev or {}).get("voice") or {}
     kind = str(v.get("speaker_timer_kind") or "tone")
+    if room and kind == "tone":
+        kind = "both"
     tone = str(v.get("timer_sound") or "default")
     ring = str(v.get("timer_ring") or "short")
     message = timer_text(hass, name)
+    if room:
+        message = f"{room}: {message}"
     try:
+        if kind == "both" and tone != "custom":
+            # ab 3.2.8rc2: erst klingeln, die Ansage kommt dazu und das Klingeln wird solange leiser (ein Stream)
+            if mixed := await _mixed_ring(hass, dev_id, entity_id, message, tone, ring):
+                url, length = mixed
+                return await async_ring(hass, entity_id, url, length, tag or f"_{dev_id}", "off")
         if kind in ("tts", "both"):
             url = await _tts_message_url(hass, dev_id, entity_id, message)
             if url:

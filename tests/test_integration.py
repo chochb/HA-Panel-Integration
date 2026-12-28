@@ -2752,3 +2752,28 @@ async def test_install_lost_usb_debugging(hass: HomeAssistant, monkeypatch) -> N
         await installer.async_install(hass, "192.0.2.120", None, update_only=True, title="X2i")
     assert err.value.translation_key == "install_adb_unauthorized"
     assert err.value.translation_placeholders == {"display": "X2i", "host": "192.0.2.120"}
+
+
+async def test_voice_ring_at_saved(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.2.8rc2: „Klingelt auf“ über die Konfigseite setzt Display-Ton und Ziel; Klingelton bleibt erhalten."""
+    await _setup(hass)
+    device = await hass_ws_client(hass)
+    await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "3.4.7rc1"})
+    assert (await device.receive_json())["success"]
+    await hass.async_block_till_done()
+    hass.states.async_set("media_player.hp", "idle")
+    ws = await hass_ws_client(hass)
+    steps = [({"speaker": "media_player.hp", "timer_sound": "oxygen", "timer_mirror_room": False}, None),
+             ({"timer_ring_at": "none"}, ("off", "display")), ({"timer_ring_at": "speaker"}, ("default", "speaker")),
+             ({"timer_sound": "helium"}, ("helium", "speaker")), ({"timer_ring_at": "both"}, ("helium", "both")),
+             ({"timer_ring_at": "display"}, ("helium", "display"))]
+    for i, (changes, want) in enumerate(steps, 1):
+        await ws.send_json({"id": i, "type": "hapanel/config/voice", "device_id": "az", "changes": changes})
+        res = await ws.receive_json()
+        assert res["success"], res
+        v = res["result"]["voice"]
+        if want:
+            assert (v["timer_sound"], v["speaker_timer"]) == want, changes
+        assert "timer_ring_at" not in v and v["timer_mirror_room"] is False
+    await ws.send_json({"id": 99, "type": "hapanel/config/voice", "device_id": "az", "changes": {"timer_ring_at": "x"}})
+    assert not (await ws.receive_json())["success"]

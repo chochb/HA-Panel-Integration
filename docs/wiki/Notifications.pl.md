@@ -89,18 +89,20 @@ Bez `timeout` i `end_when` aktywność na żywo kończy się 8 godzin po ostatni
 
 Każdy wyświetlacz ma listę minutników (`timer_list.<wyświetlacz>_timers`, Home Assistant 2026.12+). Trafiają tam wszystkie minutniki: głos (*„Ustaw minutnik na pizzę na 5 minut”*), gest lub przycisk *Uruchom minutnik*, strona ustawień wyświetlacza, `timer_list.create_timer` i `hapanel.start_timer`. Pojawiają się też w kartach minutników i na telefonach. Bez listy lub połączenia aplikacja uruchamia lokalny minutnik.
 
-Karta **Minutnik** w *Minutniki i aktywności na żywo*:
+Karty **Minutnik · Wyświetlanie**, **Minutnik · Dzwonienie** i **Minutnik · Uruchamianie** w *Minutniki i aktywności na żywo*:
 
 | Ustawienie | Efekt |
 |---|---|
 | Dotknięcie minutnika | *Pokaż przyciski* (+5 min, pozostały czas, wstrzymaj/wznów, stop), *Karta jako okno*, *Otwórz stronę* lub *Więcej informacji* |
 | Pokazuj minutniki innych wyświetlaczy | ta sama aktywność na żywo z nazwą wyświetlacza; przyciski działają tam, gdzie biegnie minutnik |
 | Dzwoń tylko przy obecności | dla minutników innych wyświetlaczy: dzwoni tutaj (i na głośniku tego wyświetlacza) tylko, gdy obecność wyświetlacza kogoś widzi; w przeciwnym razie komunikat przychodzi bez dźwięku i zaczyna dzwonić, gdy ktoś wejdzie, póki jeszcze dzwoni. Bez obecności: zgodnie z ustawieniem. Wyświetlacz, na którym działał minutnik, dzwoni zawsze |
+| Ogłaszaj pomieszczenie | dla minutników innych wyświetlaczy: głośnik tego wyświetlacza mówi też, gdzie działał minutnik („Kuchnia: minutnik Pizza się skończył”); pomieszczenie = obszar wyświetlacza, w przeciwnym razie jego nazwa |
 | Powiadomienie po końcu minutnika | komunikat końca na wyświetlaczu; potwierdzenie usuwa go wszędzie |
-| Dźwięk po końcu minutnika | *Wył.*, dźwięk systemowy, budzik, dźwięki asystenta głosowego, dzwonki **Oxygen … Argon** (Android) i **Voice PE** albo **własny plik dźwiękowy** (`/local/…`, `/media/…`). Dzwonki brzmią tak samo na wyświetlaczu i głośniku; przy pozostałych głośnik gra gong. *Wył.* także w danym [trybie](Modes.md) |
-| Czas dzwonienia | krótko (3×), 30 s, 1, 2 lub 5 min albo do potwierdzenia (najwyżej 10 min); wyświetlacz i głośnik |
+| Dzwoni na | *Nigdzie* (tylko komunikat, np. gdy dźwiękiem zajmuje się automatyzacja), *Wyświetlacz*, *Głośnik* (wyświetlacz milczy; gdy głośnik jest niedostępny, dzwoni wyświetlacz) lub *Oba*. Przy *Głośnik* i *Oba* poniżej **głośnik** (propozycja z wygaszacza muzyki). [Tryb](Modes.md) z *Dźwięk po końcu minutnika: wył.* wycisza tylko wyświetlacz |
+| Dzwonek | jeden dźwięk dla wyświetlacza i głośnika: dźwięk systemowy, budzik, dźwięki asystenta głosowego, dzwonki **Oxygen … Argon** (Android) i **Voice PE** lub **własny plik** (`/local/…`, `/media/…`). Dzwonki brzmią wszędzie tak samo; przy pozostałych głośnik gra gong. *Odsłuchaj* go odtwarza |
+| Czas dzwonienia | krótko (3×), 30 s, 1, 2 lub 5 min albo do potwierdzenia (maks. 10 min); wyświetlacz i głośnik |
 | Świecąca krawędź po końcu minutnika | krawędź ekranu pulsuje |
-| Głośnik / Koniec minutnika na | *Wyświetlacz*, *Głośnik* lub *Oba*; na głośniku dzwonek (dźwięk i czas jak wyżej), komunikat „Minutnik … zakończył odliczanie” albo najpierw komunikat, potem dzwonek. Gdy jest niedostępny, dzwoni wyświetlacz. Propozycja z wygaszacza muzyki |
+| Ogłaszaj nazwę minutnika | głośnik dzwoni i dodatkowo mówi „Minutnik … się skończył”; dzwonienie cichnie podczas komunikatu. Bez gongu Music Assistant przed dzwonieniem |
 | Uruchamianie bez głosu | uruchom minutnik bezpośrednio tutaj |
 
 **Zatrzymanie dzwonienia:** dotknij lub przesuń komunikat końca na dowolnym wyświetlaczu, podczas dzwonienia powiedz słowo aktywujące lub **„Stop”** (bez słowa aktywującego, jak w Voice PE) albo zatrzymaj głośnik – np. *„Hej Siri, stop”* na HomePodzie. Wtedy na wszystkich wyświetlaczach i głośnikach jest cisza.

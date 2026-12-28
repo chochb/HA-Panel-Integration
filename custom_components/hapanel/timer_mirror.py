@@ -107,8 +107,9 @@ class TimerMirror:
             if quiet:
                 until = timer_sounds_until(self.hass, cfg)
                 self.quiet.setdefault(tag, {})[d] = {"until": until, "name": name, "timer_id": timer_id,
-                                                     "total": total, "title": title, "message": message}
-            self._ring(d, tag, name, timer_id, total, title, message, ring=not quiet)
+                                                     "total": total, "title": title, "message": message,
+                                                     "origin": origin}
+            self._ring(d, tag, name, timer_id, total, title, message, ring=not quiet, origin=origin)
         self.ended[tag] = shown
         while len(self.ended) > 50:
             self.ended.pop(next(iter(self.ended)))
@@ -121,7 +122,7 @@ class TimerMirror:
         return watch is not None and watch.state.get(dev_id) is False
 
     def _ring(self, d: str, tag: str, name: str, timer_id: str, total: int, title: str, message: str,
-              ring: bool) -> None:
+              ring: bool, origin: str = "") -> None:
         from . import assist_satellite, speaker, timer_sounds, voice_timer_end
         from .notifications import get_notifier
 
@@ -134,8 +135,10 @@ class TimerMirror:
         data.pop("timer_entity", None)
         self.hass.async_create_task(get_notifier(self.hass).async_send(d, message, title, data))
         if ring:
+            # ab 3.2.8rc2: „Raum ansagen“ – der Lautsprecher sagt, wo der Timer lief
+            room = room_of(self.hass, origin) if origin and cfg.get("timer_mirror_room", True) else ""
             self.hass.async_create_task(voice_timer_end.async_speaker_end(self.hass, self.hub, d, name, timer_id,
-                                                                          total, local=False))
+                                                                          total, local=False, room=room))
 
     @callback
     def arrived(self, dev_id: str) -> None:
@@ -150,7 +153,8 @@ class TimerMirror:
                 self.quiet.pop(tag, None)
             if q is None or now >= q["until"] or not any(x.get("tag") == tag for x in items):
                 continue  # ausgeklingelt oder schon bestätigt
-            self._ring(dev_id, tag, q["name"], q["timer_id"], q["total"], q["title"], q["message"], ring=True)
+            self._ring(dev_id, tag, q["name"], q["timer_id"], q["total"], q["title"], q["message"], ring=True,
+                       origin=q.get("origin", ""))
 
     @callback
     def confirmed(self, tag: str, by: str) -> None:
@@ -194,6 +198,20 @@ class TimerMirror:
                 if t.get("entity"):
                     msg["entity"] = t["entity"]
                 send(msg)
+
+
+def room_of(hass: HomeAssistant, dev_id: str) -> str:
+    """Raum des Displays (Bereich im Geräteregister), sonst sein Name – für die Ansage „Küche: Der Timer …“."""
+    from homeassistant.helpers import area_registry as ar
+    from homeassistant.helpers import device_registry as dr
+
+    from .const import DOMAIN
+    from .devices import display_name
+
+    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
+    if device is not None and device.area_id and (area := ar.async_get(hass).async_get_area(device.area_id)):
+        return area.name
+    return display_name(hass, dev_id)
 
 
 def timer_sounds_until(hass: HomeAssistant, cfg: dict[str, Any]) -> float:

@@ -244,11 +244,12 @@ def test_chime_for_announcements_only():
 
 def test_timer_chime_own_row():
     """Ab 3.2.8rc1: Gong vor Timer-Ende eigene Zeile, „follow“ = wie Ankündigungston bei einer Ansage."""
-    assert speaker.timer_chime({}) == "player"
-    assert speaker.timer_chime(_dev(speaker_chime="announce")) == "on"
-    assert speaker.timer_chime(_dev(speaker_chime="off")) == "off"
-    assert speaker.timer_chime(_dev(speaker_chime="off", speaker_timer_chime="on")) == "on"
-    assert speaker.timer_chime(_dev(speaker_chime="player", speaker_timer_chime="off")) == "off"
+    # ab 3.2.8rc2: kein Vorab-Gong vor dem Klingelton; reine Ansage folgt dem Ankündigungston
+    assert speaker.timer_chime({}) == "off"
+    assert speaker.timer_chime(_dev(speaker_chime="announce", speaker_timer_chime="on")) == "off"
+    assert speaker.timer_chime(_dev(speaker_timer_kind="tts")) == "player"
+    assert speaker.timer_chime(_dev(speaker_timer_kind="tts", speaker_chime="announce")) == "on"
+    assert speaker.timer_chime(_dev(speaker_timer_kind="tts", speaker_chime="off")) == "off"
     assert assist_satellite.config(_dev(speaker_timer_chime="x"))["speaker_timer_chime"] == "follow"
 
 async def test_is_announcing_reads_satellite_of_display(hass):
@@ -274,3 +275,51 @@ async def test_is_announcing_reads_satellite_of_display(hass):
     ent._is_announcing = True
     assert speaker.is_announcing(hass, "d1", {})
     assert not speaker.is_announcing(hass, "d2", {})
+
+
+async def test_timer_end_announce_over_ring_and_room(hass, monkeypatch):
+    """ab 3.2.8rc2: Ansage an → ein gemischter Stream (Klingeln, Ansage darüber); Raum davor bei fremden Timern;
+    Mischen nicht möglich → wie bisher Ansage, dann Klingeln."""
+    hass.states.async_set("media_player.hp", "idle")
+    rung: list = []
+    said: list = []
+
+    async def fake_ring(hass_, entity_id, url, length, tag, chime="off"):
+        rung.append((url, round(length, 1), chime))
+        return "done"
+
+    async def fake_mixed(hass_, dev_id, entity_id, message, tone, ring):
+        said.append(message)
+        return ("/api/hapanel/ring_mix/abc.mp3", 9.5)
+
+    monkeypatch.setattr(speaker, "async_ring", fake_ring)
+    monkeypatch.setattr(speaker, "_mixed_ring", fake_mixed)
+
+    class Hub:
+        devices = {"d1": _dev(speaker="media_player.hp", speaker_timer="speaker", speaker_timer_kind="both",
+                              timer_sound="oxygen")}
+
+    assert await speaker.async_timer_end(hass, Hub(), "d1", "Pizza", "timer_a") == "done"
+    assert rung == [("/api/hapanel/ring_mix/abc.mp3", 9.5, "off")]
+    # Klingelton ohne Namensansage, aber Timer eines anderen Displays mit „Raum ansagen“ → gemischt mit Raum
+    Hub.devices["d1"]["voice"]["speaker_timer_kind"] = "tone"
+    await speaker.async_timer_end(hass, Hub(), "d1", "Pizza", "timer_b", room="Küche")
+    assert said[-1].startswith("Küche: ") and len(rung) == 2
+
+    async def no_mix(*_a):
+        return None
+
+    played: list = []
+
+    async def fake_play(hass_, entity_id, urls, *a, **k):
+        played.append(urls)
+
+    async def fake_url(*_a):
+        return "/api/tts_proxy/x.mp3"
+
+    monkeypatch.setattr(speaker, "_mixed_ring", no_mix)
+    monkeypatch.setattr(speaker, "async_play", fake_play)
+    monkeypatch.setattr(speaker, "_tts_message_url", fake_url)
+    Hub.devices["d1"]["voice"]["speaker_timer_kind"] = "both"
+    await speaker.async_timer_end(hass, Hub(), "d1", "Pizza", "timer_c")
+    assert played == [["/api/tts_proxy/x.mp3"]] and rung[-1][0] == "/api/hapanel/ring/oxygen/3.mp3"

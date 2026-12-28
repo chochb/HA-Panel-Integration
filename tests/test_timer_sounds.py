@@ -82,5 +82,41 @@ def test_ring_at_changes_round_trip_and_mode_override():
 async def test_ring_at_saved_via_voice_config(hass):
     from custom_components.hapanel import assist_satellite
 
+    from custom_components.hapanel.timer_sounds import ring_at
+
     cfg = assist_satellite.config({"voice": {"timer_sound": "off", "speaker_timer": "speaker", "speaker": "media_player.hp"}})
-    assert cfg["timer_ring_at"] == "speaker"
+    assert ring_at(cfg) == "speaker" and "timer_ring_at" not in cfg  # abgeleitet, nicht gespeichert
+
+
+async def test_ring_mix_ducks_ring_under_speech(tmp_path):
+    """ab 3.2.8rc2: Klingeln läuft weiter, die Ansage kommt dazu, das Klingeln ist darunter deutlich leiser."""
+    import asyncio
+    import shutil
+
+    import pytest
+
+    from custom_components.hapanel import timer_sounds as t
+
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg fehlt")
+    sp = tmp_path / "s.mp3"
+    p = await asyncio.create_subprocess_exec("ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=300:d=2.5",
+                                             "-c:a", "libmp3lame", str(sp))
+    await p.wait()
+    ring = t.ring_bytes("oxygen", "short")
+    out = await t.async_mix("ffmpeg", ring, sp.read_bytes())
+    assert abs(t.mix_seconds(out) - t.ring_length("oxygen", "short")) < 0.3  # Klingeln nicht abgeschnitten
+
+    async def level(data: bytes, start: float, dur: float) -> float:
+        f = tmp_path / "x.mp3"
+        f.write_bytes(data)
+        q = await asyncio.create_subprocess_exec("ffmpeg", "-hide_banner", "-ss", str(start), "-t", str(dur), "-i", str(f),
+                                                 "-af", "highpass=f=1000,volumedetect", "-f", "null", "-",
+                                                 stderr=asyncio.subprocess.PIPE)
+        _, err = await q.communicate()
+        return float(err.decode().split("mean_volume:")[1].split("dB")[0])
+
+    assert abs(await level(out, 0, 1.4) - await level(ring, 0, 1.4)) < 1  # vor der Ansage voll
+    assert await level(out, 1.8, 2) < await level(ring, 1.8, 2) - 10  # während der Ansage leiser
+    url = t.store_mix(out)
+    assert url.startswith(t.MIX_URL) and t._MIXES[url.rsplit("/", 1)[1][:-4]] == out

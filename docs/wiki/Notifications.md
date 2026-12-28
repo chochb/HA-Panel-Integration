@@ -89,18 +89,20 @@ Without `timeout` and `end_when`, a live activity ends 8 hours after its last up
 
 Every display has a timer list (`timer_list.<display>_timers`, Home Assistant 2026.12+). All timers go there: voice (*“Set a pizza timer for 5 minutes”*), gesture or key *Start timer*, the display's settings page, `timer_list.create_timer` and `hapanel.start_timer`. They also show in timer cards and on phones. Without a timer list or connection the app runs a local timer.
 
-Card **Timer** in *Timers & live activities*:
+Cards **Timer · Display**, **Timer · Ringing** and **Timer · Starting** in *Timers & live activities*:
 
 | Setting | Effect |
 |---|---|
 | Tap on the timer | *Show buttons* (+5 min, time left, pause/resume, stop), *Card as pop-up*, *Open page* or *More info* |
 | Show timers of other displays | same live activity with the display name; buttons act where the timer runs |
 | Ring only when someone is present | for timers of other displays: rings here (and on this display's speaker) only if the display's presence sees someone; otherwise the end message comes silently and starts ringing when someone enters while it still rings. Without presence: as set. The display the timer ran on always rings |
+| Announce the room | for timers of other displays: this display's speaker also says where the timer ran (“Kitchen: The Pizza timer is done”); room = the display's area, otherwise its name |
 | Notification when a timer ends | end message on the display; confirming it clears it everywhere |
-| Timer end sound | *Off*, system sound, alarm, the voice-assistant tones, the ringtones **Oxygen … Argon** (Android) and **Voice PE**, or your **own sound file** (`/local/…`, `/media/…`). The ringtones sound the same on the display and the speaker; with the others the speaker plays the chime. *Off* also per [mode](Modes.md) |
+| Rings on | *Nowhere* (only the message, e.g. when an automation handles the sound), *Display*, *Speaker* (the display stays quiet; if the speaker is unreachable, the display rings) or *Both*. With *Speaker* and *Both* the **Speaker** follows below (preselected from the music screensaver). A [mode](Modes.md) with *Timer end sound: Off* only silences the display |
+| Ringtone | one sound for display and speaker: system sound, alarm, the voice-assistant tones, the ringtones **Oxygen … Argon** (Android) and **Voice PE**, or your **own sound file** (`/local/…`, `/media/…`). The ringtones sound the same everywhere; with the others the speaker plays a chime. *Listen* plays it |
 | Ring duration | short (3×), 30 s, 1, 2 or 5 min, or until confirmed (max. 10 min); display and speaker |
 | Edge glow when a timer ends | the screen edge pulses |
-| Speaker / Timer end on | *Display*, *Speaker* or *Both*; on the speaker the ringtone (sound and duration as above), the announcement “The … timer is done”, or the announcement followed by the ringtone. If the speaker is not available, the display rings. The speaker is preselected from the music screensaver |
+| Announce timer name | the speaker rings and also says “The … timer is done”; the ringing gets quieter during the announcement. No Music Assistant chime before the ringing |
 | Start without voice | start a timer right here |
 
 **Stop the ringing:** tap or swipe away the end message on any display, say the wake word or **“Stop”** while it rings (no wake word needed, like the Voice PE), or stop the speaker – e.g. *“Siri, stop”* on a HomePod. Either way it goes quiet on every display and speaker.

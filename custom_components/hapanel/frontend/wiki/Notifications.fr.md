@@ -89,18 +89,20 @@ Sans `timeout` ni `end_when`, une activité en direct se termine 8 heures après
 
 Chaque écran a une liste de minuteurs (`timer_list.<écran>_timers`, Home Assistant 2026.12+). Tous les minuteurs y arrivent : voix (*« Mets un minuteur pizza de 5 minutes »*), geste ou bouton *Démarrer un minuteur*, page de réglages de l’écran, `timer_list.create_timer` et `hapanel.start_timer`. Ils apparaissent aussi dans les cartes minuteur et sur les téléphones. Sans liste de minuteurs ni connexion, l’app fait tourner un minuteur local.
 
-Carte **Minuteur** dans *Minuteurs et activités en direct* :
+Cartes **Minuteur · Affichage**, **Minuteur · Sonnerie** et **Minuteur · Démarrer** dans *Minuteurs et activités en direct* :
 
 | Réglage | Effet |
 |---|---|
 | Appui sur le minuteur | *Afficher les boutons* (+5 min, temps restant, pause/reprendre, arrêt), *Carte en pop-up*, *Ouvrir une page* ou *Plus d'infos* |
 | Afficher les minuteurs des autres écrans | même activité en direct avec le nom de l’écran ; les boutons agissent là où tourne le minuteur |
 | Sonner seulement en cas de présence | pour les minuteurs des autres écrans : sonne ici (et sur le haut-parleur de cet écran) seulement si la présence de l’écran voit quelqu’un ; sinon le message arrive sans son et se met à sonner si quelqu’un entre pendant que ça sonne encore. Sans présence : comme réglé. L’écran où tournait le minuteur sonne toujours |
+| Annoncer la pièce | pour les minuteurs des autres écrans : le haut-parleur de cet écran dit aussi où le minuteur tournait (« Cuisine : le minuteur Pizza est terminé ») ; pièce = zone de l'écran, sinon son nom |
 | Notification à la fin du minuteur | message de fin sur l’écran ; le confirmer l’efface partout |
-| Son en fin de minuteur | *Désactivé*, son système, alarme, les sons de l’assistant vocal, les sonneries **Oxygen … Argon** (Android) et **Voice PE**, ou un **fichier son personnel** (`/local/…`, `/media/…`). Les sonneries sonnent pareil sur l’écran et le haut-parleur ; pour les autres, le haut-parleur joue le carillon. *Désactivé* aussi par [mode](Modes.md) |
-| Durée de la sonnerie | court (3×), 30 s, 1, 2 ou 5 min, ou jusqu’à confirmation (10 min au plus) ; écran et haut-parleur |
+| Sonne sur | *Nulle part* (seulement le message, p. ex. quand une automatisation gère le son), *Écran*, *Haut-parleur* (l'écran reste silencieux ; si le haut-parleur est injoignable, l'écran sonne) ou *Les deux*. Avec *Haut-parleur* et *Les deux*, le **haut-parleur** suit en dessous (proposé depuis l'économiseur musique). Un [mode](Modes.md) avec *Son en fin de minuteur : désactivé* ne rend muet que l'écran |
+| Sonnerie | un seul son pour l'écran et le haut-parleur : son système, alarme, les sons de l'assistant vocal, les sonneries **Oxygen … Argon** (Android) et **Voice PE** ou un **fichier son personnel** (`/local/…`, `/media/…`). Les sonneries sonnent pareil partout ; pour les autres, le haut-parleur joue un carillon. *Écouter* le joue |
+| Durée de la sonnerie | court (3×), 30 s, 1, 2 ou 5 min, ou jusqu'à confirmation (10 min max.) ; écran et haut-parleur |
 | Bord lumineux à la fin du minuteur | le bord de l’écran pulse |
-| Haut-parleur / Fin du minuteur sur | *Écran*, *Haut-parleur* ou *Les deux* ; sur le haut-parleur la sonnerie (son et durée comme ci-dessus), l’annonce « Le minuteur … est terminé », ou d’abord l’annonce puis la sonnerie. S’il est indisponible, l’écran sonne. Suggestion issue de l’économiseur musique |
+| Annoncer le nom du minuteur | le haut-parleur sonne et dit en plus « Le minuteur … est terminé » ; la sonnerie baisse pendant l'annonce. Pas de carillon Music Assistant avant la sonnerie |
 | Démarrer sans la voix | lancer un minuteur directement ici |
 
 **Arrêter la sonnerie :** toucher ou balayer la notification de fin sur un écran, dire le mot d’activation ou **« Stop »** pendant la sonnerie (sans mot d’activation, comme le Voice PE), ou arrêter le haut-parleur – p. ex. *« Dis Siri, stop »* sur un HomePod. Tout redevient silencieux sur chaque écran et haut-parleur.

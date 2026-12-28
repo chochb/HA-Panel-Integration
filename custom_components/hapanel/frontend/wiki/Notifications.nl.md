@@ -89,18 +89,20 @@ Zonder `timeout` en `end_when` eindigt een live-activiteit 8 uur na de laatste u
 
 Elk display heeft een timerlijst (`timer_list.<display>_timers`, Home Assistant 2026.12+). Alle timers komen daar: spraak (*„Zet een pizzatimer op 5 minuten”*), gebaar of knop *Timer starten*, de instellingenpagina van het display, `timer_list.create_timer` en `hapanel.start_timer`. Ze verschijnen ook in timerkaarten en op telefoons. Zonder timerlijst of verbinding draait de app een lokale timer.
 
-Kaart **Timer** in *Timers en live-activiteiten*:
+Kaarten **Timer · Weergave**, **Timer · Rinkelen** en **Timer · Starten** in *Timers en live-activiteiten*:
 
 | Instelling | Effect |
 |---|---|
 | Tikken op de timer | *Knoppen tonen* (+5 min, resttijd, pauze/hervatten, stop), *Kaart als pop-up*, *Pagina openen* of *Meer info* |
 | Timers van andere displays tonen | dezelfde live-activiteit met de displaynaam; knoppen werken waar de timer loopt |
 | Alleen bij aanwezigheid afgaan | voor timers van andere displays: gaat hier (en op de speaker van dit display) alleen af als de aanwezigheid van het display iemand ziet; anders komt de melding stil en gaat af zodra iemand binnenkomt terwijl het nog afgaat. Zonder aanwezigheid: zoals ingesteld. Het display waarop de timer liep, gaat altijd af |
+| Ruimte aankondigen | voor timers van andere displays: de speaker van dit display zegt erbij waar de timer liep („Keuken: de timer Pizza is afgelopen”); ruimte = ruimte van het display, anders de naam |
 | Melding als timer afloopt | eindmelding op het display; bevestigen ruimt hem overal op |
-| Geluid bij einde timer | *Uit*, systeemgeluid, wekker, de geluiden van de spraakassistent, de beltonen **Oxygen … Argon** (Android) en **Voice PE**, of een **eigen geluidsbestand** (`/local/…`, `/media/…`). De beltonen klinken op display en luidspreker hetzelfde; bij de andere speelt de luidspreker de gong. *Uit* ook per [modus](Modes.md) |
-| Belduur | kort (3×), 30 s, 1, 2 of 5 min, of tot bevestiging (hooguit 10 min); display en luidspreker |
+| Rinkelt op | *Nergens* (alleen de melding, bijv. als een automatisering het geluid regelt), *Display*, *Speaker* (het display blijft stil; is de speaker niet bereikbaar, dan rinkelt het display) of *Beide*. Bij *Speaker* en *Beide* volgt eronder de **speaker** (voorstel uit de muziek-schermbeveiliging). Een [modus](Modes.md) met *Geluid bij einde timer: uit* maakt alleen het display stil |
+| Beltoon | één geluid voor display en speaker: systeemgeluid, wekker, de geluiden van de spraakassistent, de beltonen **Oxygen … Argon** (Android) en **Voice PE** of een **eigen geluidsbestand** (`/local/…`, `/media/…`). De beltonen klinken overal hetzelfde; bij de andere speelt de speaker een gong. *Beluisteren* speelt hem af |
+| Belduur | kort (3×), 30 s, 1, 2 of 5 min, of tot bevestiging (hoogstens 10 min); display en speaker |
 | Lichtrand als timer afloopt | de schermrand pulseert |
-| Luidspreker / Einde timer op | *Display*, *Luidspreker* of *Beide*; op de luidspreker de beltoon (geluid en duur zoals hierboven), de mededeling „De timer … is afgelopen”, of eerst de mededeling en dan de beltoon. Is hij niet bereikbaar, dan rinkelt het display. Suggestie uit de muziek-screensaver |
+| Timernaam aankondigen | de speaker rinkelt en zegt erbij „De timer … is afgelopen”; het rinkelen wordt zachter tijdens de aankondiging. Geen Music Assistant-gong voor het rinkelen |
 | Starten zonder spraak | hier direct een timer starten |
 
 **Rinkelen stoppen:** de eindmelding op een display aantikken of wegvegen, tijdens het rinkelen het activeringswoord of **„Stop”** zeggen (zonder activeringswoord, zoals bij de Voice PE), of de luidspreker stoppen – bijv. *„Hé Siri, stop”* op een HomePod. Daarna is het op alle displays en luidsprekers stil.

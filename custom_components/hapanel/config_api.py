@@ -42,9 +42,10 @@ def async_register(hass: HomeAssistant) -> None:
         hass.http.register_view(PixabayImageView())
         hass.http.register_view(PixabayVideoView())
         # ab 3.2.8rc2: Klingel-Stream für Lautsprecher (timer_sounds.py)
-        from .timer_sounds import RingView
+        from .timer_sounds import MixView, RingView
 
         hass.http.register_view(RingView())
+        hass.http.register_view(MixView())
 
 
 def _hash() -> str:

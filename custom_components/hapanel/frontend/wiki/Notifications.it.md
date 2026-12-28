@@ -89,18 +89,20 @@ Senza `timeout` né `end_when`, un’attività live finisce 8 ore dopo l’ultim
 
 Ogni display ha una lista di timer (`timer_list.<display>_timers`, Home Assistant 2026.12+). Tutti i timer finiscono lì: voce (*«Imposta un timer pizza di 5 minuti»*), gesto o tasto *Avvia timer*, la pagina impostazioni del display, `timer_list.create_timer` e `hapanel.start_timer`. Compaiono anche nelle schede timer e sui telefoni. Senza lista o connessione, l’app esegue un timer locale.
 
-Scheda **Timer** in *Timer e attività live*:
+Schede **Timer · Visualizzazione**, **Timer · Suoneria** e **Timer · Avvio** in *Timer e attività live*:
 
 | Impostazione | Effetto |
 |---|---|
 | Tocco sul timer | *Mostra pulsanti* (+5 min, tempo residuo, pausa/riprendi, stop), *Scheda come pop-up*, *Apri pagina* o *Più informazioni* |
 | Mostra i timer degli altri display | stessa attività live con il nome del display; i pulsanti agiscono dove gira il timer |
 | Suona solo se c'è qualcuno | per i timer di altri display: suona qui (e sull'altoparlante di questo display) solo se la presenza del display rileva qualcuno; altrimenti il messaggio arriva in silenzio e inizia a suonare se qualcuno entra mentre sta ancora suonando. Senza presenza: come impostato. Il display su cui girava il timer suona sempre |
+| Annuncia la stanza | per i timer di altri display: l'altoparlante di questo display dice anche dove era attivo («Cucina: il timer Pizza è scaduto»); stanza = area del display, altrimenti il suo nome |
 | Notifica a fine timer | messaggio di fine sul display; confermarlo lo rimuove ovunque |
-| Suono a fine timer | *Spento*, suono di sistema, sveglia, i suoni dell’assistente vocale, le suonerie **Oxygen … Argon** (Android) e **Voice PE**, oppure un **file audio personale** (`/local/…`, `/media/…`). Le suonerie suonano uguali su display e altoparlante; con le altre l’altoparlante suona il gong. *Spento* anche per [modalità](Modes.md) |
-| Durata della suoneria | breve (3×), 30 s, 1, 2 o 5 min, o fino a conferma (al massimo 10 min); display e altoparlante |
+| Suona su | *Da nessuna parte* (solo il messaggio, ad es. se un'automazione gestisce il suono), *Display*, *Altoparlante* (il display resta muto; se l'altoparlante non è raggiungibile suona il display) o *Entrambi*. Con *Altoparlante* ed *Entrambi* segue sotto l'**altoparlante** (proposto dallo screensaver musica). Una [modalità](Modes.md) con *Suono a fine timer: spento* silenzia solo il display |
+| Suoneria | un solo suono per display e altoparlante: suono di sistema, sveglia, i suoni dell'assistente vocale, le suonerie **Oxygen … Argon** (Android) e **Voice PE** o un **file audio personale** (`/local/…`, `/media/…`). Le suonerie suonano uguali ovunque; per le altre l'altoparlante riproduce un gong. *Ascolta* la riproduce |
+| Durata della suoneria | breve (3×), 30 s, 1, 2 o 5 min, o fino a conferma (max 10 min); display e altoparlante |
 | Bordo luminoso a fine timer | il bordo dello schermo pulsa |
-| Altoparlante / Fine timer su | *Display*, *Altoparlante* o *Entrambi*; sull’altoparlante la suoneria (suono e durata come sopra), l’annuncio «Il timer … è terminato», oppure prima l’annuncio e poi la suoneria. Se non è raggiungibile suona il display. Suggerimento dal salvaschermo musica |
+| Annuncia il nome del timer | l'altoparlante suona e dice anche «Il timer … è scaduto»; la suoneria si abbassa durante l'annuncio. Nessun gong di Music Assistant prima della suoneria |
 | Avviare senza voce | avviare un timer direttamente qui |
 
 **Fermare la suoneria:** tocca o scorri via il messaggio di fine su un display, di’ la parola di attivazione o **«Stop»** mentre suona (senza parola di attivazione, come sul Voice PE), oppure ferma l’altoparlante – es. *«Ehi Siri, stop»* su un HomePod. Poi è tutto silenzioso su ogni display e altoparlante.

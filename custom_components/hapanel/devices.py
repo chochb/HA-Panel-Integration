@@ -961,6 +961,8 @@ class DeviceHub:
         # ab 3.2.8rc2: Timer anderer Displays klingeln hier nur bei Anwesenheit (presence.py)
         if "timer_mirror_presence" in changes:
             cfg["timer_mirror_presence"] = bool(changes["timer_mirror_presence"])
+        if "timer_mirror_room" in changes:
+            cfg["timer_mirror_room"] = bool(changes["timer_mirror_room"])
         # ab 3.2.7b1: Ton am Display beim Timer-Ende (aus, System, Wecker, Töne des Sprachassistenten)
         if changes.get("timer_sound") in assist_satellite.TIMER_SOUNDS:
             cfg["timer_sound"] = changes["timer_sound"]
@@ -990,7 +992,7 @@ class DeviceHub:
         if "mic_volume" in changes:
             cfg["mic_volume"] = assist_satellite.clamp_int(changes["mic_volume"], assist_satellite.MIC_VOLUME_MIN,
                                                            assist_satellite.MIC_VOLUME_MAX)
-        dev["voice"] = {k: v for k, v in cfg.items() if k != "timer_ring_at"}  # abgeleitet (ab 3.2.8rc2)
+        dev["voice"] = cfg
         self._save()
         assist_satellite.async_custom_repair(self.hass, dev_id, display_name(self.hass, dev_id, dev), dev)
         if cfg["enabled"] != old_enabled:

@@ -123,9 +123,11 @@ async def test_mirror_speaker_and_presence(hass, monkeypatch):
 
     monkeypatch.setattr(notifications, "get_notifier", lambda h: FakeNotifier())
     played: list = []
+    rooms: list = []
 
-    async def fake_end(hass_, hub_, dev_id, name, tag=""):
+    async def fake_end(hass_, hub_, dev_id, name, tag="", room=""):
         played.append(dev_id)
+        rooms.append(room)
         return "done"
 
     monkeypatch.setattr(importlib.import_module("custom_components.hapanel.speaker"), "async_timer_end", fake_end)
@@ -136,6 +138,7 @@ async def test_mirror_speaker_and_presence(hass, monkeypatch):
     by = {d: data for d, data in sends}
     assert by["wz"]["sound"] is False and by["kue"]["sound"] is False  # Lautsprecher übernimmt, Display still
     assert len(played) == 1  # gemeinsamer Lautsprecher klingelt einmal
+    assert rooms[0]  # „Raum ansagen“ (Standard an): Raum/Name des Displays, auf dem der Timer lief
     assert by["bad"]["sound"] is False  # niemand da → still
     assert not voice_timer_end.claim_speaker(hass, "timer_abc12345", "media_player.hp")
     # Jemand betritt das Bad, solange es noch klingelt → klingelt dort

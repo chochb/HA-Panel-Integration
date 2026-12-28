@@ -138,7 +138,7 @@ def fire_finished(hass: HomeAssistant, dev_id: str, name: str, duration: int, so
 
 
 async def async_speaker_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str, timer_id: str, total: int,
-                            local: bool) -> None:
+                            local: bool, room: str = "") -> None:
     """Timer-Ende auf dem Lautsprecher des Displays (ab 3.2.8b8). Lokale Timer: Die App (ab 3.4.7b8) klingelt bei
     „Lautsprecher“ nicht selbst – spielt der Lautsprecher nicht, kommt die Ablaufmeldung mit Ton von hier."""
     from . import assist_satellite, speaker
@@ -152,7 +152,7 @@ async def async_speaker_end(hass: HomeAssistant, hub: Any, dev_id: str, name: st
     # ab 3.2.8rc2: teilen sich Displays (Ursprung + Spiegel) einen Lautsprecher, klingelt er je Timer-Ende nur einmal
     if tag and not claim_speaker(hass, tag, speaker.speaker_of(dev)):
         return
-    played = await speaker.async_timer_end(hass, hub, dev_id, name, tag)
+    played = await speaker.async_timer_end(hass, hub, dev_id, name, tag, room)
     if played == "stopped" and tag:
         # ab 3.2.8rc2: am Lautsprecher gestoppt (z. B. Siri „Stopp“ am HomePod) = bestätigt, überall Ruhe
         acknowledge(hass, tag, dev_id, "speaker")

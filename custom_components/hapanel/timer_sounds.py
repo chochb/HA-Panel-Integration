@@ -69,6 +69,11 @@ def ring_url(tone: str, ring: str | None) -> str:
     return f"{RING_URL}/{tone}/{repeats(tone, ring)}.mp3"
 
 
+def ring_bytes(tone: str, ring: str | None) -> bytes:
+    tone = speaker_tone(tone)
+    return _build(tone, repeats(tone, ring))
+
+
 def ring_length(tone: str, ring: str | None) -> float:
     tone = speaker_tone(tone)
     return repeats(tone, ring) * (tone_seconds(tone) + GAP_SECONDS)
@@ -141,6 +146,74 @@ def _read(name: str) -> bytes:
 def _build(tone: str, count: int) -> bytes:
     part = _read(tone) + _read("silence")
     return part * count
+
+
+# --- ab 3.2.8rc2: Klingeln mit Ansage darüber (Christoph: erst klingeln, die Ansage kommt dazu, das Klingeln wird
+# solange leiser). Ein Stream – so bleibt es eine Wiedergabe und ein Stopp am Lautsprecher beendet beides. ---
+MIX_URL = "/api/hapanel/ring_mix"
+SPEECH_DELAY = 1.5  # s nach Klingelbeginn
+_MIXES: dict[str, bytes] = {}
+_MAX_MIXES = 8
+
+
+def mix_filter(delay: float = SPEECH_DELAY) -> str:
+    """ffmpeg-Filter: Eingang 0 = Klingeln, 1 = Ansage. Die Ansage steuert per Sidechain die Lautstärke des
+    Klingelns (wie Ducking bei Navigationsansagen, gemessen etwa −16 dB), danach beide gemischt; Länge = die
+    längere Spur (``apad``: die Sidechain endet sonst mit der Ansage und schneidet das Klingeln ab)."""
+    ms = int(delay * 1000)
+    fmt = "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=mono"
+    return (f"[0:a]{fmt}[r];[1:a]{fmt},adelay={ms}:all=1,asplit=2[sc0][v];[sc0]apad[sc];"
+            f"[r][sc]sidechaincompress=threshold=0.005:ratio=20:attack=20:release=400:level_sc=1:mix=1[dk];"
+            f"[dk][v]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[out]")
+
+
+async def async_mix(ffmpeg: str, ring: bytes, speech: bytes) -> bytes:
+    """Klingeln + Ansage zu einem MP3 (128 kbit/s CBR, damit die Länge aus der Größe folgt)."""
+    import asyncio
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        rp, sp = Path(tmp) / "ring.mp3", Path(tmp) / "speech"
+        rp.write_bytes(ring)
+        sp.write_bytes(speech)
+        proc = await asyncio.create_subprocess_exec(
+            ffmpeg, "-hide_banner", "-loglevel", "error", "-i", str(rp), "-i", str(sp),
+            "-filter_complex", mix_filter(), "-map", "[out]", "-ac", "1", "-ar", "44100",
+            "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1",
+            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+        out, err = await asyncio.wait_for(proc.communicate(), 30)
+    if proc.returncode or not out:
+        raise RuntimeError(f"ffmpeg {proc.returncode}: {err.decode(errors='replace')[:200]}")
+    return out
+
+
+def mix_seconds(body: bytes) -> float:
+    return len(body) * 8 / 128000
+
+
+def store_mix(body: bytes) -> str:
+    """Gemischten Stream ablegen (wenige, die ältesten fallen raus); Ergebnis = Adresse für den Lautsprecher."""
+    import secrets
+
+    while len(_MIXES) >= _MAX_MIXES:
+        _MIXES.pop(next(iter(_MIXES)))
+    token = secrets.token_urlsafe(16)
+    _MIXES[token] = body
+    return f"{MIX_URL}/{token}.mp3"
+
+
+class MixView(HomeAssistantView):
+    """Gemischter Klingel-Stream (Adresse mit Zufallskennung, ohne Anmeldung wie RingView)."""
+
+    url = MIX_URL + "/{token}.mp3"
+    name = "api:hapanel:ring_mix"
+    requires_auth = False
+
+    async def get(self, request: web.Request, token: str) -> web.Response:
+        body = _MIXES.get(token)
+        if body is None:
+            raise web.HTTPNotFound
+        return web.Response(body=body, content_type="audio/mpeg", headers={"Cache-Control": "no-store"})
 
 
 # --- ab 3.2.8rc2: „Klingelt auf“ (eine Einstellung für ob und wo) aus den bisherigen Schlüsseln ---
