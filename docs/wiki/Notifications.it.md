@@ -98,6 +98,7 @@ Scheda **Timer** in *Timer e attività live*:
 | Notifica a fine timer | messaggio di fine sul display; confermarlo lo rimuove ovunque |
 | Suono / squillo a fine timer | suono (anche *Spento* per [modalità](Modes.md)), breve (3×) o fino a conferma |
 | Bordo luminoso a fine timer | il bordo dello schermo pulsa |
+| Altoparlante / Fine timer su | *Display*, *Altoparlante* o *Entrambi*; sull’altoparlante un gong, l’annuncio «Il timer … è terminato» o entrambi. Se non è raggiungibile suona il display. Suggerimento dal salvaschermo musica |
 | Avviare senza voce | avviare un timer direttamente qui |
 
 Per le automazioni: evento `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), azione `hapanel.start_timer` (display o aree, `duration`, `name`). Non inviare un’altra attività live per un timer vocale, comparirebbe due volte. Gli aiutanti timer (`timer.*`) non compaiono da soli; per loro inviare un’attività live con conto alla rovescia.

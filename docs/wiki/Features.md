@@ -25,6 +25,7 @@ What the display brings beyond the dashboard: hardware (relays, sensors, buttons
 | the SW input to switch relay 1 | area *Gestures and buttons* › input › *Toggle entity* |
 | an LED on an XL button to show the alarm is armed | switch *Button n LED* in an automation |
 | voice not to react at night | *Paused*, ideally in the mode *Sleep* |
+| answers and timers to come from a speaker (HomePod, Sonos, Music Assistant) | card *Output*: **Speaker**, then *Voice replies and announcements*; card *Timer*: *Timer end on* |
 | “No text recognized” too often | **Microphone volume** 2× to 4× (card *Microphone*) |
 | answers to start speaking sooner | an assistant that streams (LLM + streaming TTS, e.g. HA Cloud or Piper) |
 | “Set a pasta timer for 8 minutes” | works as soon as voice is on, see [Timers](Notifications.md#timers) |
@@ -54,6 +55,8 @@ The display listens locally for the wake word, then sends speech to HA Assist (S
 Higher sensitivity hears quieter or more distant speech but triggers by mistake more often. *Paused* stops listening, sound and glow without turning voice off; announcements and timers keep working.
 
 <!-- /help:voice -->
+
+**Speaker** (card *Output*): voice replies and announcements on a media player instead of, or together with, the display. Follow-up questions keep working: the display listens again once the speaker has finished. Works with voice via HA Panel and via ESPHome. If the speaker is not available, the display plays the answer itself.
 
 ## In detail
 

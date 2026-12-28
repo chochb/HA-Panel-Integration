@@ -27,7 +27,7 @@ _LOGGER = logging.getLogger(__name__)
 def async_register(hass: HomeAssistant) -> None:
     """Befehle registrieren."""
     for handler in (
-        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_trace, ws_device_log, ws_device_call_service, ws_device_settings, ws_device_notification, ws_device_mode, ws_device_timer,
+        ws_device_subscribe, ws_device_result, ws_device_state, ws_device_event, ws_device_gesture, ws_device_trace, ws_device_log, ws_device_call_service, ws_device_settings, ws_device_notification, ws_device_mode, ws_device_timer, ws_device_speaker,
         ws_icons_missing, ws_icons_store, ws_icons_get, ws_timer_presets, ws_dashboard_resolve, ws_esp_list, ws_esp_set, ws_esp_override,
     ):
         websocket_api.async_register_command(hass, handler)
@@ -502,7 +502,47 @@ async def ws_device_timer(hass: HomeAssistant, connection: websocket_api.ActiveC
                                 msg["op"] != "finished" and msg["active"])
     if msg["op"] == "finished":
         voice_timer_end.fire_finished(hass, msg["device_id"], msg["name"], msg["duration"], "local", msg["timer_id"])
+        # ab 3.2.8b8: auf dem Lautsprecher; hat die App wegen „Lautsprecher“ geschwiegen und er spielt nicht, klingelt das Display
+        hass.async_create_task(voice_timer_end.async_speaker_end(hass, hub, msg["device_id"], msg["name"], msg["timer_id"],
+                                                                 msg["duration"], local=True))
     connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hapanel/device/speaker",
+        vol.Required("device_id"): str,
+        vol.Required("urls"): vol.All([vol.All(str, vol.Length(min=1, max=2000))], vol.Length(min=1, max=4)),
+        vol.Optional("text", default=""): vol.All(str, vol.Length(max=4000)),
+    }
+)
+@websocket_api.async_response
+async def ws_device_speaker(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Sprachantwort/Ansage des Displays auf seinem Lautsprecher (ab 3.2.8b8, App ab 3.4.7b8).
+
+    Antwortet erst, wenn der Lautsprecher fertig ist (die App hört danach bei Rückfragen wieder zu). Fehler
+    ``no_speaker`` (keiner gewählt / nicht erreichbar) oder ``speaker_failed`` – die App spielt dann selbst."""
+    from homeassistant.exceptions import HomeAssistantError  # noqa: PLC0415
+
+    from . import speaker  # noqa: PLC0415
+
+    hub = get_hub(hass)
+    dev = hub.devices.get(msg["device_id"])
+    user_id = connection.user.id if connection.user else None
+    if dev is None or msg["device_id"] not in hub.online or (dev.get("user_id") and user_id != dev.get("user_id")):
+        _device_error(connection, msg["id"], LookupError())
+        return
+    entity_id = speaker.speaker_of(dev)
+    if not entity_id or not speaker.available(hass, entity_id):
+        connection.send_error(msg["id"], "no_speaker", "No speaker selected or speaker not available")
+        return
+    try:
+        await speaker.async_play(hass, entity_id, msg["urls"], msg["text"])
+    except (HomeAssistantError, vol.Invalid) as err:
+        _LOGGER.warning("Lautsprecher %s für %s: %s", entity_id, msg["device_id"], err)
+        connection.send_error(msg["id"], "speaker_failed", str(err))
+        return
+    connection.send_result(msg["id"], {"entity_id": entity_id})
 
 
 @websocket_api.websocket_command(

@@ -98,6 +98,7 @@ Karte **Timer** in *Timer & Live-Aktivitäten*:
 | Mitteilung bei Timer-Ende | Ablaufmeldung am Display; Bestätigen räumt sie überall ab |
 | Ton / Klingeln bei Timer-Ende | Ton (auch *Aus* je [Modus](Modes.md)), kurz (3×) oder bis zur Bestätigung |
 | Leuchtrand am Timer-Ende | der Bildschirmrand pulsiert |
+| Lautsprecher / Timer-Ende auf | *Display*, *Lautsprecher* oder *Beide*; am Lautsprecher Gong, Ansage „Der Timer … ist abgelaufen“ oder beides. Ist er nicht erreichbar, klingelt das Display. Vorschlag aus dem Musik-Schoner |
 | Starten ohne Sprache | Timer direkt hier starten |
 
 Für Automationen: Ereignis `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), Aktion `hapanel.start_timer` (Displays oder Bereiche, `duration`, `name`). Für einen Sprach-Timer keine zusätzliche Live-Aktivität schicken, sonst erscheint er doppelt. Timer-Helfer (`timer.*`) erscheinen nicht von selbst; dafür eine Live-Aktivität mit Countdown schicken.

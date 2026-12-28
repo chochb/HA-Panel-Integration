@@ -52,9 +52,9 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "badges": {"badges": BADGE_KEYS},
     "voice": {"voice": ("enabled", "wake_word", "sensitivity", "sound", "tone", "tone_volume", "visual", "color",
                         "wake_word_2", "sensitivity_2", "tone_2", "tone_volume_2", "color_2", "custom_url",
-                        "auto_gain", "noise_suppression", "mic_volume")},
+                        "auto_gain", "noise_suppression", "mic_volume", "speaker", "speaker_voice")},
     # ab 3.2.7b3: eigene Karte „Timer“ im Bereich Timer & Live-Aktivitäten (Schlüssel bleiben in voice)
-    "timer": {"voice": ("timer_end", "timer_sound", "timer_ring", "timer_edge", "timer_mirror")},
+    "timer": {"voice": ("timer_end", "timer_sound", "timer_ring", "timer_edge", "timer_mirror", "speaker_timer", "speaker_timer_kind")},
     # ab 3.1.5b3: Bereich Dashboard und Aussehen
     "dash": {"settings": ("dashboard", "home_on_wake", "home_view", "prebuild_pages")},
     "look": {"settings": ("theme", "theme_mode", "popup", "header", "sub_back", "sub_back_views", "zoom", "animations", "touch_sound", "tap_assist", "web_iframe")},
@@ -77,7 +77,7 @@ THERMO_KEYS = ("schedule", "presets", "default", "hysteresis", "offline_front")
 
 # Raumbezogen (Entitäten des Raums, Lichtverhältnisse): standardmäßig ausgelassen, in der Vorschau wählbar
 ROOM = {"saver.photo_entities", "saver.entities", "saver.media", "saver.entity_names", "settings.lux_dark", "settings.lux_bright",
-        "presence.target", "battery.switch"}
+        "presence.target", "battery.switch", "voice.speaker"}
 UNDO_SECONDS = 600
 _UNDO: dict[str, tuple[float, dict[str, dict[str, Any]]]] = {}
 

@@ -3718,6 +3718,7 @@ class HaPanelPanel extends HTMLElement {
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
       "voice.mic_volume": t("Mikrofonlautstärke"),
+      "voice.speaker": t("Lautsprecher"), "voice.speaker_voice": t("Sprachantworten und Ansagen"), "voice.speaker_timer": t("Timer-Ende auf"), "voice.speaker_timer_kind": t("Am Lautsprecher"),
       "settings.home_view": t("Startseite"), "settings.zoom": t("Zoom") };
     return own[id] || this._labels.LABEL[k] || k;
   }
@@ -4734,6 +4735,28 @@ class HaPanelPanel extends HTMLElement {
   // --- Dynamic Badges (ab 0.59.0, App ab 2.28) ---
   // ab 3.2.7b3 (App ab 3.4.6rc4): eigene Karte „Timer“ – Sprach-Timer, lokale Timer (Geste, Taste, Einstellungsseite,
   // Aktion hapanel.start_timer) und gespiegelte Timer anderer Displays; Schlüssel bleiben in voice (timer_*)
+  // ab 3.2.8b8 (App ab 3.4.7b8): Lautsprecher des Displays für Sprachantworten, Ansagen und Timer-Ende (speaker.py).
+  // Gleiche Zeile in Sprachassistent › Ausgabe und in der Karte Timer; Vorschlag = erster Medienplayer des Musik-Schoners.
+  _speakerRow(d) {
+    const v = d.voice || {};
+    const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
+    const name = (id) => this._hass.states[id]?.attributes?.friendly_name || id;
+    const sp = v.speaker || "";
+    const test = () => this._hass.callWS({ type: "hapanel/config/speaker_test", device_id: d.id, entity_id: sp })
+      .then(() => this._toast(this._t("Abgespielt")))
+      .catch((e) => { this._msg = this._t("Fehler: {0}", e.message || e); this._render(); });
+    const status = sp && d.speaker_ok === false ? this._t("Nicht erreichbar – das Display spielt selbst.")
+      : !sp && d.speaker_suggest ? this._t("Vorschlag aus dem Musik-Schoner: {0}", name(d.speaker_suggest)) : null;
+    return this._row(this._t("Lautsprecher"), { help: this._t("Medienplayer für Sprachantworten, Ansagen und Timer-Ende dieses Displays, z. B. HomePod, Sonos oder ein Music-Assistant-Player. Gilt für Sprache und Timer. Ohne Lautsprecher spielt alles am Display."), status },
+      this._entityPicker(sp, { domains: ["media_player"] }, (x) => save({ speaker: x || "" })),
+      !sp && d.speaker_suggest ? this._el("button", { class: "t", onclick: () => save({ speaker: d.speaker_suggest }) }, this._t("Übernehmen")) : null,
+      sp ? this._el("button", { class: "t", title: this._t("Gong und kurze Ansage auf dem Lautsprecher"), onclick: test }, this._t("Testen")) : null);
+  }
+
+  _speakerTargets() {
+    return [["display", this._t("Display")], ["speaker", this._t("Lautsprecher")], ["both", this._t("Beide")]];
+  }
+
   _timer(d) {
     const v = d.voice || {};
     const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
@@ -4759,10 +4782,16 @@ class HaPanelPanel extends HTMLElement {
         this._pick(v.timer_ring || "short", [["short", this._t("Kurz (3×)")], ["until_confirmed", this._t("Bis zur Bestätigung")]], (x) => save({ timer_ring: x }))), d, "voice_timer_ring") : null,
       on ? this._row(this._t("Leuchtrand am Timer-Ende"), { help: this._t("Läuft ein Timer ab, pulsiert der Bildschirmrand orange, bis die Meldung angetippt oder weggewischt wird.") },
         this._toggle(!!v.timer_edge, (x) => save({ timer_edge: x })), wiki("Notifications#timers")) : null,
+      // ab 3.2.8b8: Timer-Ende auf dem Lautsprecher (App ab 3.4.7b8 klingelt dann nicht selbst, solange er erreichbar ist)
+      this._speakerRow(d),
+      v.speaker ? this._row(this._t("Timer-Ende auf"), { help: this._t("Display: Ton am Display wie eingestellt. Lautsprecher: nur der Lautsprecher meldet sich; ist er nicht erreichbar, klingelt das Display. Beide: gleichzeitig.") },
+        this._pick(v.speaker_timer || "display", this._speakerTargets(), (x) => save({ speaker_timer: x }))) : null,
+      v.speaker && (v.speaker_timer || "display") !== "display" ? this._row(this._t("Am Lautsprecher"), { help: this._t("Gong, Ansage „Der Timer … ist abgelaufen“ mit der Stimme des Assistenten, oder beides.") },
+        this._pick(v.speaker_timer_kind || "tone", [["tone", this._t("Gong")], ["tts", this._t("Ansage")], ["both", this._t("Gong und Ansage")]], (x) => save({ speaker_timer_kind: x }))) : null,
       this._row(this._t("Starten ohne Sprache"), { help: this._t("Geste oder Taste: Funktion „Timer starten“ unter Gesten und Tasten. Einstellungsseite des Displays: Timer starten. Automation oder Skript: Aktion timer_list.create_timer mit der Timer-Liste des Displays oder „Timer starten“ von HA Panel. Am Ende kommt das Ereignis hapanel_timer_finished.") },
         wiki("Notifications#timers")),
       this._bpRow("timer", this._t("Blueprint")));
-    return this._sec(card, [...tapT.ids, "voice.timer_mirror", "voice.timer_end", "voice.timer_sound", "voice.timer_ring", "voice.timer_edge"], this._t("Timer"));
+    return this._sec(card, [...tapT.ids, "voice.timer_mirror", "voice.timer_end", "voice.timer_sound", "voice.timer_ring", "voice.timer_edge", "voice.speaker", "voice.speaker_timer", "voice.speaker_timer_kind"], this._t("Timer"));
   }
 
   // --- Blueprints (ab 3.2.8b7): je Blueprint eine Zeile dort, wo man ihn braucht; Verwaltung bleibt in HA ---
@@ -5237,6 +5266,13 @@ class HaPanelPanel extends HTMLElement {
             this._pick(v.visual || "off", Object.entries(visuals), (x) => save({ visual: x }))), d, "voice_visual"),
           (v.visual || "off") !== "off" ? this._eyed(this._row(this._t("Farbe"), { help: this._t("Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde") },
             this._pick(v.color || "blue", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color: x }))), d, "voice_color") : null] },
+      // ab 3.2.8b8 (App ab 3.4.7b8): Antworten und Ansagen auf dem Lautsprecher des Displays
+      { id: "output", icon: "mdi:speaker", color: "var(--green-color, #4caf50)", title: this._t("Ausgabe"), ids: ["voice.speaker", "voice.speaker_voice"],
+        sum: v.speaker && (v.speaker_voice || "display") !== "display"
+          ? this._t("Lautsprecher: {0}", this._hass.states[v.speaker]?.attributes?.friendly_name || v.speaker) : this._t("Display"), rows: [
+          this._speakerRow(d),
+          v.speaker ? this._row(this._t("Sprachantworten und Ansagen"), { help: this._t("Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.") },
+            this._pick(v.speaker_voice || "display", this._speakerTargets(), (x) => save({ speaker_voice: x }))) : null] },
       ww2 !== "off" ? { id: "ww2", icon: "mdi:account-voice", color: colors[v.color_2] || "var(--purple-color, #926bc7)", title: (d.wake_words || {})[ww2] || this._t("Zweites Aktivwort"),
         ids: ["voice.sensitivity_2", "voice.tone_2", "voice.tone_volume_2", "voice.color_2"],
         sum: [this._t("Empfindlichkeit {0} %", v.sensitivity_2 ?? "–"), v.sound ? toneName(v.tone_2) : this._t("Ton {0}", this._t("aus"))].join(" · "), rows: [

@@ -18,7 +18,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import assist_satellite, battery, cards, daynight, esphome_voice, gestures, layout, presence, saver, thermostat
+from . import assist_satellite, battery, cards, daynight, esphome_voice, gestures, layout, presence, saver, speaker, thermostat
 from .const import DOMAIN, STATIC_URL, is_shelly
 from .devices import DeviceError, display_name, get_hub
 from .ha_compat import display_device
@@ -31,7 +31,7 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_config_voice_preview, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_auto_mode,
+                    ws_config_voice, ws_config_voice_preview, ws_config_speaker_test, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_device_ambient_media, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
                     ws_modes_override, ws_modes_activate):
@@ -106,6 +106,9 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "voice_esp": esphome_voice.esp_info(hass, dev),  # ab 3.2.2b1
         "voice_tones": list(assist_satellite.TONES),
         "voice_colors": assist_satellite.COLORS,
+        # ab 3.2.8b8: Lautsprecher – Vorschlag aus dem Musik-Schoner und ob er gerade erreichbar ist
+        "speaker_suggest": speaker.suggestion(dev),
+        "speaker_ok": speaker.available(hass, speaker.speaker_of(dev)),
         # ab 0.51.0 (HP-091): Entitäten des Displays für die Bereiche Anzeige, Bildschirm, Wartung, Diagnose
         "entities": layout.entities(hass, dev_id),
         # ab 0.51.1: Einstellungen nur der Seitenleiste (ohne Entität) mit Wert und Rahmen
@@ -493,6 +496,22 @@ def ws_config_voice_preview(hass: HomeAssistant, connection: websocket_api.Activ
         return
     send({"type": "voice_preview", "tone": msg["tone"], "volume": msg["volume"]})
     connection.send_result(msg["id"], {"sent": True})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/speaker_test", vol.Required("device_id"): str,
+                                  vol.Required("entity_id"): vol.All(str, vol.Match(r"^media_player\.[a-z0-9_]+$"))})
+@websocket_api.async_response
+async def ws_config_speaker_test(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.2.8b8: Gong und kurze Ansage auf dem gewählten Lautsprecher (Knopf „Testen“)."""
+    from homeassistant.exceptions import HomeAssistantError
+
+    try:
+        await speaker.async_test(hass, get_hub(hass), msg["device_id"], msg["entity_id"])
+    except HomeAssistantError as err:
+        connection.send_error(msg["id"], "speaker_failed", str(err))
+        return
+    connection.send_result(msg["id"], {"played": True})
 
 
 @websocket_api.require_admin

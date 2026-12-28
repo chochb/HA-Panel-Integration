@@ -98,6 +98,7 @@ Kaart **Timer** in *Timers en live-activiteiten*:
 | Melding als timer afloopt | eindmelding op het display; bevestigen ruimt hem overal op |
 | Geluid / rinkelen bij einde timer | geluid (ook *Uit* per [modus](Modes.md)), kort (3×) of tot bevestiging |
 | Lichtrand als timer afloopt | de schermrand pulseert |
+| Luidspreker / Einde timer op | *Display*, *Luidspreker* of *Beide*; op de luidspreker een gong, de mededeling „De timer … is afgelopen” of beide. Is hij niet bereikbaar, dan rinkelt het display. Suggestie uit de muziek-screensaver |
 | Starten zonder spraak | hier direct een timer starten |
 
 Voor automatiseringen: gebeurtenis `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), actie `hapanel.start_timer` (displays of ruimtes, `duration`, `name`). Stuur voor een spraaktimer geen extra live-activiteit, anders verschijnt hij dubbel. Timerhelpers (`timer.*`) verschijnen niet vanzelf; stuur daarvoor een live-activiteit met aftelling.

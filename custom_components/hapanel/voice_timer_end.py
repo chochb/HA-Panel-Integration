@@ -139,6 +139,29 @@ def fire_finished(hass: HomeAssistant, dev_id: str, name: str, duration: int, so
     })
 
 
+async def async_speaker_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str, timer_id: str, total: int,
+                            local: bool) -> None:
+    """Timer-Ende auf dem Lautsprecher des Displays (ab 3.2.8b8). Lokale Timer: Die App (ab 3.4.7b8) klingelt bei
+    „Lautsprecher“ nicht selbst – spielt der Lautsprecher nicht, kommt die Ablaufmeldung mit Ton von hier."""
+    from . import assist_satellite, speaker
+    from .notifications import get_notifier
+
+    dev = hub.devices.get(dev_id) if hub else None
+    target = speaker.timer_target(dev)
+    if target == "display":
+        return
+    played = await speaker.async_timer_end(hass, hub, dev_id, name)
+    if played or not local or target != "speaker" or not timer_id:
+        return
+    cfg = assist_satellite.config(dev or {})
+    lang = (hass.config.language or "en").split("-")[0]
+    ended = LABELS.get(lang, LABELS["en"])[3]
+    await get_notifier(hass).async_send(
+        dev_id, _fmt(total) if total else "", f"{name} · {ended}" if name else f"Timer · {ended}",
+        end_data(name, timer_id, "", total, bool(cfg.get("timer_edge")), lang, str(cfg.get("timer_sound")),
+                 str(cfg.get("timer_ring"))))
+
+
 class VoiceTimerEnd:
     """Beobachtet die timer_list-Entitäten aller Displays und meldet abgelaufene Timer."""
 
@@ -220,9 +243,14 @@ class VoiceTimerEnd:
             return
         total_s = int(item.total_duration.total_seconds()) if item.total_duration else 0
         fire_finished(self.hass, dev_id, timer_names.clean(item.name), total_s, "voice", str(item.timer_id))
-        from . import assist_satellite
+        from . import assist_satellite, speaker
 
-        cfg = assist_satellite.config(self.hub.devices.get(dev_id) or {})
+        dev = self.hub.devices.get(dev_id) or {}
+        cfg = assist_satellite.config(dev)
+        # ab 3.2.8b8: Lautsprecher klingelt/sagt an; bei „Lautsprecher“ bleibt das Display still, solange er erreichbar ist
+        rings = speaker.display_rings(self.hass, dev)
+        self.hass.async_create_task(async_speaker_end(self.hass, self.hub, dev_id, timer_names.clean(item.name),
+                                                      str(item.timer_id), total_s, local=False))
         if not cfg.get("timer_end", True):
             return
         total = total_s
@@ -233,8 +261,8 @@ class VoiceTimerEnd:
         message = _fmt(total) if total else ""
         self.hass.async_create_task(notifier.async_send(
             dev_id, message, title,
-            end_data(name, str(item.timer_id), entity_id, total, bool(cfg.get("timer_edge")), lang, str(cfg.get("timer_sound")),
-                     str(cfg.get("timer_ring")))))
+            end_data(name, str(item.timer_id), entity_id, total, bool(cfg.get("timer_edge")), lang,
+                     str(cfg.get("timer_sound")) if rings else "off", str(cfg.get("timer_ring")))))
 
 
 async def async_action(hass: HomeAssistant, hub: Any, dev_id: str, n: dict[str, Any] | None, action: str,

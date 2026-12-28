@@ -958,6 +958,16 @@ class DeviceHub:
             cfg["timer_sound"] = changes["timer_sound"]
         if changes.get("timer_ring") in assist_satellite.TIMER_RINGS:
             cfg["timer_ring"] = changes["timer_ring"]
+        # ab 3.2.8b8: Ausgabe auf einem Lautsprecher (speaker.py)
+        if "speaker" in changes:
+            sp = str(changes["speaker"] or "")
+            cfg["speaker"] = sp if sp.startswith("media_player.") else ""
+        from . import speaker as _speaker
+
+        for key, allowed in (("speaker_voice", _speaker.TARGETS), ("speaker_timer", _speaker.TARGETS),
+                             ("speaker_timer_kind", _speaker.TIMER_KINDS)):
+            if changes.get(key) in allowed:
+                cfg[key] = changes[key]
         # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (Verstärkung, Rauschunterdrückung, Lautstärke)
         if "auto_gain" in changes:
             cfg["auto_gain"] = assist_satellite.clamp_int(changes["auto_gain"], 0, assist_satellite.AUTO_GAIN_MAX)

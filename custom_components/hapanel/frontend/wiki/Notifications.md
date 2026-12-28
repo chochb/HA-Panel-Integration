@@ -98,6 +98,7 @@ Card **Timer** in *Timers & live activities*:
 | Notification when a timer ends | end message on the display; confirming it clears it everywhere |
 | Timer end sound / ringing | sound (also *Off* per [mode](Modes.md)), short (3×) or until confirmed |
 | Edge glow when a timer ends | the screen edge pulses |
+| Speaker / Timer end on | *Display*, *Speaker* or *Both*; on the speaker a chime, the announcement “The … timer is done” or both. If the speaker is not available, the display rings. The speaker is preselected from the music screensaver |
 | Start without voice | start a timer right here |
 
 For automations: event `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), action `hapanel.start_timer` (displays or areas, `duration`, `name`). Don't send an extra live activity for a voice timer, it would show twice. Timer helpers (`timer.*`) are not shown by themselves; send a live activity with a countdown for them.

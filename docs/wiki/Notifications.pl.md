@@ -98,6 +98,7 @@ Karta **Minutnik** w *Minutniki i aktywności na żywo*:
 | Powiadomienie po końcu minutnika | komunikat końca na wyświetlaczu; potwierdzenie usuwa go wszędzie |
 | Dźwięk / dzwonienie po końcu minutnika | dźwięk (także *Wył.* w danym [trybie](Modes.md)), krótko (3×) lub do potwierdzenia |
 | Świecąca krawędź po końcu minutnika | krawędź ekranu pulsuje |
+| Głośnik / Koniec minutnika na | *Wyświetlacz*, *Głośnik* lub *Oba*; na głośniku gong, komunikat „Minutnik … zakończył odliczanie” lub oba. Gdy jest niedostępny, dzwoni wyświetlacz. Propozycja z wygaszacza muzyki |
 | Uruchamianie bez głosu | uruchom minutnik bezpośrednio tutaj |
 
 Dla automatyzacji: zdarzenie `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), akcja `hapanel.start_timer` (wyświetlacze lub obszary, `duration`, `name`). Nie wysyłaj dodatkowej aktywności na żywo dla minutnika głosowego, pojawiłby się podwójnie. Pomocniki minutnika (`timer.*`) nie pojawiają się same; wyślij dla nich aktywność na żywo z odliczaniem.

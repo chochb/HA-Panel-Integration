@@ -25,6 +25,7 @@ Lo que la pantalla aporta además del panel: hardware (relés, sensores, botones
 | que la entrada SW conmute el relé 1 | área *Gestos y botones* › entrada › *Alternar entidad* |
 | que un LED de un botón del XL muestre la alarma armada | conmutar *LED del botón n* en una automatización |
 | que la voz no reaccione de noche | *En pausa*, mejor en el modo *Dormir* |
+| respuestas y temporizadores en un altavoz (HomePod, Sonos, Music Assistant) | tarjeta *Salida*: **Altavoz**, luego *Respuestas de voz y avisos*; tarjeta *Temporizador*: *Fin del temporizador en* |
 | «no se reconoció texto» demasiado a menudo | **Volumen del micrófono** 2× a 4× (tarjeta *Micrófono*) |
 | que las respuestas empiecen antes | un asistente que transmite (LLM + TTS en streaming, p. ej. HA Cloud o Piper) |
 | «Pon un temporizador de pasta de 8 minutos» | funciona en cuanto la voz está activa, ver [Temporizadores](Notifications.es.md#timers) |
@@ -54,6 +55,8 @@ La pantalla escucha localmente la palabra de activación y luego envía la voz a
 Más sensibilidad oye voz más baja o lejana, pero se activa más a menudo por error. *En pausa* detiene escucha, sonido y brillo sin apagar la voz; anuncios y temporizadores siguen funcionando.
 
 <!-- /help:voice -->
+
+**Altavoz** (tarjeta *Salida*): respuestas de voz y avisos en un reproductor en lugar de la pantalla, o además. Las preguntas de seguimiento siguen funcionando: la pantalla vuelve a escuchar cuando el altavoz termina. Vale para la voz vía HA Panel y vía ESPHome. Si el altavoz no está disponible, la pantalla reproduce la respuesta.
 
 ## En detalle
 

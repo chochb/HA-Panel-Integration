@@ -25,6 +25,7 @@ Ciò che il display offre oltre alla plancia: hardware (relè, sensori, tasti), 
 | che l’ingresso SW commuti il relè 1 | area *Gesti e tasti* › ingresso › *Commuta entità* |
 | che un LED di un tasto dell’XL mostri l’allarme inserito | commutare *LED pulsante n* in un’automazione |
 | che la voce non reagisca di notte | *In pausa*, meglio nella modalità *Sonno* |
+| risposte e timer su un altoparlante (HomePod, Sonos, Music Assistant) | scheda *Uscita*: **Altoparlante**, poi *Risposte vocali e annunci*; scheda *Timer*: *Fine timer su* |
 | troppo spesso «nessun testo riconosciuto» | **Volume del microfono** da 2× a 4× (scheda *Microfono*) |
 | che le risposte inizino prima | un assistente in streaming (LLM + TTS in streaming, p. es. HA Cloud o Piper) |
 | «Imposta un timer pasta di 8 minuti» | funziona appena la voce è attiva, vedi [Timer](Notifications.it.md#timers) |
@@ -54,6 +55,8 @@ Il display ascolta localmente la parola di attivazione, poi invia il parlato a H
 Una sensibilità maggiore sente voci più basse o lontane, ma si attiva più spesso per errore. *In pausa* ferma ascolto, suono e luce senza spegnere la voce; annunci e timer continuano.
 
 <!-- /help:voice -->
+
+**Altoparlante** (scheda *Uscita*): risposte vocali e annunci su un lettore multimediale al posto del display, o in aggiunta. Le domande successive funzionano: il display torna ad ascoltare appena l’altoparlante ha finito. Vale per la voce tramite HA Panel e tramite ESPHome. Se l’altoparlante non è raggiungibile, il display riproduce la risposta.
 
 ## Nel dettaglio
 

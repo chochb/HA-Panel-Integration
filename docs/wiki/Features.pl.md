@@ -25,6 +25,7 @@ Co wyświetlacz daje poza dashboardem: sprzęt (przekaźniki, czujniki, przycisk
 | żeby wejście SW przełączało przekaźnik 1 | obszar *Gesty i przyciski* › wejście › *Przełącz encję* |
 | żeby dioda przycisku XL pokazywała uzbrojony alarm | przełączaj *Dioda przycisku n* w automatyzacji |
 | żeby głos nie reagował w nocy | *Wstrzymany*, najlepiej w trybie *Sen* |
+| odpowiedzi i minutniki z głośnika (HomePod, Sonos, Music Assistant) | karta *Wyjście*: **Głośnik**, potem *Odpowiedzi głosowe i komunikaty*; karta *Minutnik*: *Koniec minutnika na* |
 | zbyt często „nie rozpoznano tekstu” | **Głośność mikrofonu** 2× do 4× (karta *Mikrofon*) |
 | żeby odpowiedzi zaczynały się szybciej | asystent ze strumieniowaniem (LLM + strumieniowy TTS, np. HA Cloud lub Piper) |
 | „Ustaw minutnik makaron na 8 minut” | działa, gdy głos jest włączony, zob. [Minutniki](Notifications.pl.md#timers) |
@@ -54,6 +55,8 @@ Wyświetlacz lokalnie nasłuchuje słowa aktywującego, potem wysyła mowę do H
 Wyższa czułość słyszy cichszą lub dalszą mowę, ale częściej włącza się przez pomyłkę. *Wstrzymany* zatrzymuje nasłuch, dźwięk i poświatę bez wyłączania głosu; komunikaty i minutniki działają dalej.
 
 <!-- /help:voice -->
+
+**Głośnik** (karta *Wyjście*): odpowiedzi głosowe i komunikaty na odtwarzaczu zamiast na wyświetlaczu lub dodatkowo. Pytania uzupełniające działają: wyświetlacz znów słucha, gdy głośnik skończy. Dotyczy głosu przez HA Panel i przez ESPHome. Gdy głośnik jest niedostępny, wyświetlacz sam odtwarza odpowiedź.
 
 ## Szczegóły
 

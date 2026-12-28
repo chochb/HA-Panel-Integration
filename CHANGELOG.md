@@ -5,7 +5,11 @@ App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/ma
 
 ## 3.2.8b8
 
-Beta. Contains 3.2.8b7. Works with app 3.3.4 and later; best together with app 3.4.7b7.
+Beta. Contains 3.2.8b7. Works with app 3.3.4 and later; best together with app 3.4.7b8.
+
+### New
+
+- **Voice replies, announcements and timer ends on a speaker:** pick a media player per display (HomePod, Sonos, Music Assistant …; suggested from the music screensaver). *Voice assistant › Output › Voice replies and announcements*: display, speaker or both; follow-up questions keep working (the display listens again once the speaker has finished), for voice via HA Panel and via ESPHome. Card *Timer › Timer end on*: display, speaker or both, on the speaker a chime, the announcement “The … timer is done” in the assistant's voice, or both. If the speaker is not available, the display plays and rings itself. Button *Test* plays a chime and a short announcement. Needs app 3.4.7b8.
 
 ### Fixes
 

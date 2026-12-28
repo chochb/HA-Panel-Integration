@@ -25,6 +25,7 @@ Was das Display über das Dashboard hinaus mitbringt: Hardware (Relais, Sensoren
 | dass der SW-Eingang Relais 1 schaltet | Bereich *Gesten und Tasten* › Eingang › *Entität umschalten* |
 | eine LED an einer XL-Taste zeigt die scharfe Alarmanlage | Schalter *Tasten-LED n* in einer Automation |
 | nachts keine Reaktion auf Sprache | *Pausiert*, am besten im Modus *Schlafen* |
+| Antworten und Timer über einen Lautsprecher (HomePod, Sonos, Music Assistant) | Karte *Ausgabe*: **Lautsprecher**, dann *Sprachantworten und Ansagen*; Karte *Timer*: *Timer-Ende auf* |
 | zu oft „Kein Text erkannt“ | **Mikrofonlautstärke** 2-fach bis 4-fach (Karte *Mikrofon*) |
 | schneller gesprochene Antworten | ein Assistent, der streamt (LLM + Streaming-TTS, z. B. HA Cloud oder Piper) |
 | „Stell einen Nudel-Timer auf 8 Minuten“ | geht, sobald Sprache an ist, siehe [Timer](Notifications.md#timers) |
@@ -54,6 +55,8 @@ Das Display hört lokal auf das Aktivwort und schickt die Sprache dann an HA Ass
 Höhere Empfindlichkeit hört leisere oder entferntere Sprache, löst aber öfter versehentlich aus. *Pausiert* stoppt Zuhören, Ton und Leuchtrand, ohne die Sprache auszuschalten; Ansagen und Timer laufen weiter.
 
 <!-- /help:voice -->
+
+**Lautsprecher** (Karte *Ausgabe*): Sprachantworten und Ansagen über einen Medienplayer statt am Display oder zusätzlich. Rückfragen gehen weiter: Das Display hört wieder zu, sobald der Lautsprecher fertig ist. Gilt für Sprache über HA Panel und über ESPHome. Ist der Lautsprecher nicht erreichbar, spielt das Display die Antwort selbst.
 
 ## Im Detail
 

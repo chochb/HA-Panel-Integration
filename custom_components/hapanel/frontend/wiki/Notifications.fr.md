@@ -98,6 +98,7 @@ Carte **Minuteur** dans *Minuteurs et activités en direct* :
 | Notification à la fin du minuteur | message de fin sur l’écran ; le confirmer l’efface partout |
 | Son / sonnerie en fin de minuteur | son (aussi *Désactivé* par [mode](Modes.md)), court (3×) ou jusqu’à confirmation |
 | Bord lumineux à la fin du minuteur | le bord de l’écran pulse |
+| Haut-parleur / Fin du minuteur sur | *Écran*, *Haut-parleur* ou *Les deux* ; sur le haut-parleur un carillon, l’annonce « Le minuteur … est terminé » ou les deux. S’il est indisponible, l’écran sonne. Suggestion issue de l’économiseur musique |
 | Démarrer sans la voix | lancer un minuteur directement ici |
 
 Pour les automatisations : événement `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), action `hapanel.start_timer` (écrans ou pièces, `duration`, `name`). N’envoyez pas d’activité en direct en plus pour un minuteur vocal, il apparaîtrait deux fois. Les entrées minuteur (`timer.*`) n’apparaissent pas d’elles-mêmes ; envoyez pour elles une activité en direct avec compte à rebours.

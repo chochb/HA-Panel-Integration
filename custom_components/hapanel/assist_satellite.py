@@ -29,6 +29,9 @@ volume_multiplier). Vorgabe aus (0 / off / 100 %) = Verhalten wie bisher. Gilt f
 Ab 3.2.4b6 paused („Sprache pausiert“, z. B. im Modus „Nicht stören“): Das Display hört nicht auf das Aktivwort, kein Ton,
 kein Leuchtrand. Anders als enabled=False bleiben Satellit, Assistenten und ESPHome-Gerät bestehen – beim Fortsetzen
 startet keine Einrichtung. Ansagen und Timer laufen weiter. Ältere Apps ignorieren den Wert.
+
+Ab 3.2.8b8 Ausgabe auf einem Lautsprecher: speaker (media_player), speaker_voice / speaker_timer (display, speaker, both),
+speaker_timer_kind (tone, tts, both) – siehe speaker.py. Ältere Apps spielen weiter selbst.
 """
 
 from __future__ import annotations
@@ -69,7 +72,9 @@ DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensiti
                             "paused": False, "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet",
                             "custom_url": "", "auto_gain": 0, "noise_suppression": "off", "mic_volume": 100,
                             "timer_edge": False, "timer_end": True, "timer_sound": "default", "timer_ring": "short",
-                            "timer_mirror": False}
+                            "timer_mirror": False,
+                            # ab 3.2.8b8: Ausgabe auf einem Lautsprecher (speaker.py, App ab 3.4.7b8)
+                            "speaker": "", "speaker_voice": "display", "speaker_timer": "display", "speaker_timer_kind": "tone"}
 ANNOUNCE_TIMEOUT = 120.0
 # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (AudioSettings), Stufe = Index
 NOISE = ("off", "low", "medium", "high", "max")
@@ -171,6 +176,13 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     if cfg["noise_suppression"] not in NOISE:
         cfg["noise_suppression"] = DEFAULTS["noise_suppression"]
     cfg["mic_volume"] = clamp_int(cfg.get("mic_volume"), MIC_VOLUME_MIN, MIC_VOLUME_MAX)
+    from . import speaker
+
+    cfg["speaker"] = speaker.speaker_of({"voice": cfg})
+    for key, allowed in (("speaker_voice", speaker.TARGETS), ("speaker_timer", speaker.TARGETS),
+                         ("speaker_timer_kind", speaker.TIMER_KINDS)):
+        if cfg.get(key) not in allowed:
+            cfg[key] = DEFAULTS[key]
     return cfg
 
 

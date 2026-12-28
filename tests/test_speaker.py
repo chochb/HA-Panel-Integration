@@ -1,0 +1,111 @@
+"""Sprachantworten, Ansagen und Timer-Ende auf einem Lautsprecher (ab 3.2.8b8)."""
+
+from homeassistant.core import ServiceCall
+
+from custom_components.hapanel import assist_satellite, speaker
+
+
+def _dev(**voice):
+    return {"voice": voice}
+
+
+def test_config_defaults_and_validation():
+    cfg = assist_satellite.config(_dev())
+    assert cfg["speaker"] == "" and cfg["speaker_voice"] == "display" and cfg["speaker_timer"] == "display"
+    assert cfg["speaker_timer_kind"] == "tone"
+    cfg = assist_satellite.config(_dev(speaker="light.x", speaker_voice="loud", speaker_timer="both", speaker_timer_kind="x"))
+    assert cfg["speaker"] == "" and cfg["speaker_voice"] == "display" and cfg["speaker_timer"] == "both"
+    assert cfg["speaker_timer_kind"] == "tone"
+
+
+def test_targets_need_a_speaker():
+    assert speaker.voice_target(_dev(speaker_voice="speaker")) == "display"
+    assert speaker.voice_target(_dev(speaker="media_player.bad", speaker_voice="speaker")) == "speaker"
+    assert speaker.timer_target(_dev(speaker="media_player.bad", speaker_timer="both")) == "both"
+
+
+def test_suggestion_from_music_screensaver():
+    assert speaker.suggestion({"saver": {"media": ["sensor.x", "media_player.wc"]}}) == "media_player.wc"
+    assert speaker.suggestion({}) == ""
+
+
+def test_timer_text_languages(hass):
+    hass.config.language = "de"
+    assert speaker.timer_text(hass, "Pizza") == "Der Timer Pizza ist abgelaufen."
+    assert speaker.timer_text(hass, "") == "Der Timer ist abgelaufen."
+    hass.config.language = "xx"
+    assert speaker.timer_text(hass, "") == "Your timer is done."
+
+
+async def test_display_rings_only_without_reachable_speaker(hass):
+    dev = _dev(speaker="media_player.bad", speaker_timer="speaker")
+    assert speaker.display_rings(hass, dev)  # Lautsprecher fehlt
+    hass.states.async_set("media_player.bad", "idle")
+    assert not speaker.display_rings(hass, dev)
+    hass.states.async_set("media_player.bad", "unavailable")
+    assert speaker.display_rings(hass, dev)
+    hass.states.async_set("media_player.bad", "idle")
+    assert speaker.display_rings(hass, _dev(speaker="media_player.bad", speaker_timer="both"))
+
+
+async def test_play_as_announcement_with_absolute_url(hass, monkeypatch):
+    from homeassistant.components.media_player import MediaPlayerEntityFeature
+
+    hass.config.internal_url = "http://ha.local:8123"
+    hass.states.async_set("media_player.bad", "idle", {"supported_features": int(MediaPlayerEntityFeature.MEDIA_ANNOUNCE)})
+    calls: list[ServiceCall] = []
+
+    async def play(call: ServiceCall) -> None:
+        calls.append(call)
+        hass.states.async_set("media_player.bad", "playing", {"supported_features": int(MediaPlayerEntityFeature.MEDIA_ANNOUNCE)})
+        hass.loop.call_later(0.05, lambda: hass.states.async_set("media_player.bad", "idle"))
+
+    hass.services.async_register("media_player", "play_media", play)
+    await speaker.async_play(hass, "media_player.bad", ["/api/tts_proxy/abc.mp3"], "Hallo")
+    assert len(calls) == 1
+    data = calls[0].data
+    assert data["announce"] is True and data["media_content_id"].startswith("http://ha.local:8123/api/tts_proxy/abc.mp3")
+
+
+async def test_play_unavailable_raises(hass):
+    import pytest
+    from homeassistant.exceptions import HomeAssistantError
+
+    hass.states.async_set("media_player.bad", "unavailable")
+    with pytest.raises(HomeAssistantError):
+        await speaker.async_play(hass, "media_player.bad", ["/x.mp3"])
+
+
+async def test_timer_end_tone_on_speaker(hass, monkeypatch):
+    hass.states.async_set("media_player.bad", "idle")
+    played: list = []
+
+    async def fake_play(hass_, entity_id, urls, text="", estimates=None):
+        played.append((entity_id, urls))
+
+    monkeypatch.setattr(speaker, "async_play", fake_play)
+
+    class Hub:
+        devices = {"d1": _dev(speaker="media_player.bad", speaker_timer="speaker", speaker_timer_kind="tone")}
+
+    assert await speaker.async_timer_end(hass, Hub(), "d1", "Pizza")
+    assert played == [("media_player.bad", [speaker.TONE_URL])]
+    Hub.devices["d1"]["voice"]["speaker_timer"] = "display"
+    assert not await speaker.async_timer_end(hass, Hub(), "d1", "Pizza")
+
+
+async def test_wait_ends_by_duration_when_player_stays_playing(hass):
+    """Player bleibt auf „playing“: Ende nach media_duration statt nach 5 Minuten."""
+    import asyncio
+    import time
+
+    hass.states.async_set("media_player.x", "idle")
+
+    async def flip():
+        await asyncio.sleep(0.05)
+        hass.states.async_set("media_player.x", "playing", {"media_duration": 0.3})
+
+    hass.async_create_task(flip())
+    t = time.monotonic()
+    await speaker._wait_done(hass, "media_player.x", False, 2.0)
+    assert time.monotonic() - t < 4

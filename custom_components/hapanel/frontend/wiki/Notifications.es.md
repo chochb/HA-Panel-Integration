@@ -98,6 +98,7 @@ Tarjeta **Temporizador** en *Temporizadores y actividades en vivo*:
 | Notificación al terminar el temporizador | aviso de fin en la pantalla; confirmarlo lo quita en todas partes |
 | Sonido / timbre al terminar el temporizador | sonido (también *Apagado* por [modo](Modes.md)), corto (3×) o hasta confirmar |
 | Borde luminoso al terminar el temporizador | el borde de la pantalla late |
+| Altavoz / Fin del temporizador en | *Pantalla*, *Altavoz* o *Ambos*; en el altavoz una campanada, el aviso «El temporizador … ha terminado» o ambos. Si no está disponible, suena la pantalla. Sugerencia del salvapantallas de música |
 | Iniciar sin voz | iniciar un temporizador aquí mismo |
 
 Para automatizaciones: evento `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), acción `hapanel.start_timer` (pantallas o áreas, `duration`, `name`). No envíes otra actividad en vivo para un temporizador de voz, aparecería dos veces. Los ayudantes temporizador (`timer.*`) no aparecen solos; envía para ellos una actividad en vivo con cuenta atrás.

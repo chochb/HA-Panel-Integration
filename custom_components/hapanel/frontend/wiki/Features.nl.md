@@ -25,6 +25,7 @@ Wat het display naast het dashboard biedt: hardware (relais, sensoren, knoppen),
 | dat de SW-ingang relais 1 schakelt | gebied *Gebaren en knoppen* › ingang › *Entiteit schakelen* |
 | dat een LED van een XL-knop toont dat het alarm aan staat | *Knop-LED n* schakelen in een automatisering |
 | dat spraak 's nachts niet reageert | *Gepauzeerd*, bij voorkeur in de modus *Slapen* |
+| antwoorden en timers via een luidspreker (HomePod, Sonos, Music Assistant) | kaart *Uitvoer*: **Luidspreker**, dan *Spraakantwoorden en mededelingen*; kaart *Timer*: *Einde timer op* |
 | te vaak „geen tekst herkend” | **Microfoonvolume** 2× tot 4× (kaart *Microfoon*) |
 | dat antwoorden eerder beginnen | een assistent die streamt (LLM + streaming-TTS, bijv. HA Cloud of Piper) |
 | „Zet een pastatimer van 8 minuten” | werkt zodra spraak aan staat, zie [Timers](Notifications.nl.md#timers) |
@@ -54,6 +55,8 @@ Het display luistert lokaal naar het activeringswoord en stuurt de spraak dan na
 Hogere gevoeligheid hoort zachtere of verdere spraak, maar slaat vaker per ongeluk aan. *Gepauzeerd* stopt luisteren, geluid en gloed zonder spraak uit te zetten; aankondigingen en timers werken door.
 
 <!-- /help:voice -->
+
+**Luidspreker** (kaart *Uitvoer*): spraakantwoorden en mededelingen via een mediaspeler in plaats van, of naast, het display. Vervolgvragen werken: het display luistert weer zodra de luidspreker klaar is. Geldt voor spraak via HA Panel en via ESPHome. Is de luidspreker niet bereikbaar, dan speelt het display het antwoord zelf.
 
 ## In detail
 

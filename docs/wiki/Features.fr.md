@@ -25,6 +25,7 @@ Ce que l’écran apporte en plus du tableau de bord : matériel (relais, capteu
 | que l’entrée SW commute le relais 1 | zone *Gestes et boutons* › entrée › *Basculer l’entité* |
 | qu’une LED d’un bouton du XL montre l’alarme armée | commuter *LED du bouton n* dans une automatisation |
 | que la voix ne réagisse pas la nuit | *En pause*, idéalement dans le mode *Sommeil* |
+| réponses et minuteurs sur un haut-parleur (HomePod, Sonos, Music Assistant) | carte *Sortie* : **Haut-parleur**, puis *Réponses vocales et annonces* ; carte *Minuteur* : *Fin du minuteur sur* |
 | trop souvent « aucun texte reconnu » | **Volume du micro** 2× à 4× (carte *Microphone*) |
 | que les réponses commencent plus tôt | un assistant qui diffuse en continu (LLM + TTS en streaming, p. ex. HA Cloud ou Piper) |
 | « Mets un minuteur pâtes de 8 minutes » | fonctionne dès que la voix est activée, voir [Minuteurs](Notifications.fr.md#timers) |
@@ -54,6 +55,8 @@ L’écran écoute localement le mot d’activation, puis envoie la parole à HA
 Une sensibilité plus haute entend une voix plus faible ou plus lointaine, mais se déclenche plus souvent par erreur. *En pause* arrête l’écoute, le son et la lueur sans désactiver la voix ; annonces et minuteurs continuent.
 
 <!-- /help:voice -->
+
+**Haut-parleur** (carte *Sortie*) : réponses vocales et annonces sur un lecteur multimédia au lieu de l’écran, ou en plus. Les questions de suivi fonctionnent : l’écran réécoute dès que le haut-parleur a fini. Vaut pour la voix via HA Panel et via ESPHome. Si le haut-parleur est indisponible, l’écran joue la réponse lui-même.
 
 ## En détail
 
