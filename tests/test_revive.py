@@ -98,3 +98,44 @@ async def test_adb_closed_repair_and_back(hass: HomeAssistant, fake_adb) -> None
     assert reg.async_get_issue(DOMAIN, "app_stopped_wz") is not None
     rev.back("wz")
     assert reg.async_get_issue(DOMAIN, "app_stopped_wz") is None
+
+
+async def test_start_check_without_proven_autostart(hass: HomeAssistant, fake_adb, monkeypatch) -> None:
+    """Int#71 (ab 3.2.8): App meldet kein „start“ → beim Verbinden Stand lesen, dann HOME + Unisoc-Eintrag setzen."""
+    monkeypatch.setattr(revive, "START_CHECK_WAIT", 0)
+    answers = {revive.HOME_QUERY: "priority=0 preferredOrder=0\n cloud.shelly.stargate/.activities.SplashActivity",
+               revive.APSC_QUERY: ""}
+    base = adb_mod.async_shell
+
+    async def shell(hass, host, cmd, timeout=30.0):
+        if cmd in answers:
+            fake_adb["cmds"].append(cmd)
+            return answers[cmd]
+        return await base(hass, host, cmd, timeout)
+
+    monkeypatch.setattr(adb_mod, "async_shell", shell)
+    hub = _hub(hass)
+    hub.devices["wz"]["takes_over"] = ["adb"]
+    hub.online["wz"] = lambda _m: None
+    rev = revive.Revive(hass, hub)
+    rev.back("wz")
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert fake_adb["cmds"][:3] == [revive.HOME_QUERY, revive.APSC_QUERY, f"cmd package set-home-activity {revive.PANEL_HOME}"]
+    assert fake_adb["cmds"][3].startswith("su 0 sh -c ") and "appPowerSaveConfig.xml" in fake_adb["cmds"][3]
+    res = hub.devices["wz"]["start_check"]
+    assert res["home_is_panel"] is False and res["autolaunch"] is None and "stargate" in res["home"]
+    # gleich wieder verbunden: nicht erneut (höchstens alle 6 h)
+    fake_adb["cmds"].clear()
+    rev.back("wz")
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert fake_adb["cmds"] == []
+
+
+async def test_start_check_skipped_with_proven_autostart(hass: HomeAssistant, fake_adb, monkeypatch) -> None:
+    monkeypatch.setattr(revive, "START_CHECK_WAIT", 0)
+    hub = _hub(hass)
+    hub.devices["wz"]["takes_over"] = ["adb", "start"]
+    hub.online["wz"] = lambda _m: None
+    revive.Revive(hass, hub).back("wz")
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert fake_adb["cmds"] == [] and "start_check" not in hub.devices["wz"]

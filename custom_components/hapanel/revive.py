@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import shlex
+import time
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
@@ -43,6 +45,13 @@ STOPPED = "app_stopped_"
 WIKI_URL = "https://github.com/chochb/HA-Panel-Integration/wiki/Troubleshooting"
 # vorderste Activity (Android 8.1/11: mResumedActivity, ab 12: topResumedActivity); leer = Bildschirm schläft/unbekannt
 FRONT = "dumpsys activity activities | grep ResumedActivity | head -n 1"
+# ab 3.2.8 (Int#71): Startweg prüfen/reparieren, wenn die App ihren Selbststart nicht nachweist (takes_over ohne
+# „start“). Am X2 des Melders kam nach dem Neustart die Shelly-App (HOME nicht HA Panel) und die Startmeldung fehlte
+# (Unisoc-Sperre). An Christophs X2 (gleiche Firmware) gilt beides: HOME = HA Panel, Eintrag autolaunch="2".
+START_CHECK_WAIT = 30
+START_CHECK_EVERY = 6 * 3600
+HOME_QUERY = "cmd package resolve-activity -a android.intent.action.MAIN -c android.intent.category.HOME"
+APSC_QUERY = f"su 0 sh -c {shlex.quote(f'grep {PANEL} /data/system/appPowerSaveConfig.xml')}"
 CMDS: tuple[str, ...] = (
     f"cmd package set-home-activity {PANEL_HOME}",
     f"am start -n {PANEL_HOME}",
@@ -59,6 +68,8 @@ class Revive:
     def __init__(self, hass: HomeAssistant, hub: DeviceHub) -> None:
         self.hass, self.hub = hass, hub
         self._tasks: dict[str, asyncio.Task] = {}
+        self._checks: dict[str, asyncio.Task] = {}
+        self._checked: dict[str, float] = {}
 
     @callback
     def watch(self, dev_id: str) -> None:
@@ -75,9 +86,57 @@ class Revive:
         if (task := self._tasks.pop(dev_id, None)) is not None:
             task.cancel()
         ir.async_delete_issue(self.hass, DOMAIN, STOPPED + dev_id)
+        self._start_check_later(dev_id)
+
+    @callback
+    def _start_check_later(self, dev_id: str) -> None:
+        """Ab 3.2.8 (Int#71): ohne nachgewiesenen Selbststart Startbildschirm und Unisoc-Eintrag prüfen, dann setzen.
+
+        Ergebnis (Stand vorher) unter start_check am Display, also im Diagnosepaket. autolaunch None = kein Eintrag
+        oder kein su.
+        """
+        if not self.hub.adb_rescue(dev_id) or dev_id in self._checks:
+            return
+        if time.monotonic() - self._checked.get(dev_id, -1e9) < START_CHECK_EVERY:
+            return
+        task = self.hass.async_create_background_task(self._start_check(dev_id), f"hapanel start check {dev_id}")
+        self._checks[dev_id] = task
+        task.add_done_callback(lambda _t, d=dev_id: self._checks.pop(d, None) if self._checks.get(d) is _t else None)
+
+    async def _start_check(self, dev_id: str) -> None:
+        from . import adb as adb_mod  # noqa: PLC0415
+        from .installer import _APSC  # noqa: PLC0415
+
+        await asyncio.sleep(START_CHECK_WAIT)   # adb wird ggf. gerade eingeschaltet (adb_rescue)
+        dev = self.hub.devices.get(dev_id)
+        if dev is None or dev_id not in self.hub.online or dev_id in self.hub.adb_hold or not self.hub.adb_rescue(dev_id):
+            return
+        host = str((dev.get("network") or {}).get("ip"))
+        if not await adb_mod.async_port_open(host):
+            return
+        self._checked[dev_id] = time.monotonic()
+        try:
+            # erst den Stand VOR der Reparatur lesen: zeigt, ob Startbildschirm/Eintrag seit dem letzten Mal verloren gingen
+            home = await adb_mod.async_shell(self.hass, host, HOME_QUERY, timeout=15) or ""
+            apsc = await adb_mod.async_shell(self.hass, host, APSC_QUERY, timeout=15) or ""
+            for cmd in (f"cmd package set-home-activity {PANEL_HOME}", f"su 0 sh -c {shlex.quote(_APSC)}"):
+                await adb_mod.async_shell(self.hass, host, cmd, timeout=15)
+        except Exception as err:  # noqa: BLE001 – Zusatz; nächster Versuch beim nächsten Verbinden
+            _LOGGER.debug("Start check %s failed: %s", dev_id, err)
+            return
+        result = {"time": _now(), "home_is_panel": PANEL in home,
+                  "autolaunch": 'autolaunch="2"' in apsc if PANEL in apsc else None}
+        if not result["home_is_panel"]:
+            result["home"] = next((ln.strip() for ln in home.splitlines() if "/" in ln), home.strip())[:120]
+        dev["start_check"] = result   # erscheint im Diagnosepaket (settings)
+        self.hub._save()
+        _LOGGER.info("Start check %s: %s", dev_id, result)
 
     @callback
     def stop(self) -> None:
+        for task in self._checks.values():
+            task.cancel()
+        self._checks.clear()
         for task in self._tasks.values():
             task.cancel()
         self._tasks.clear()
