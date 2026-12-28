@@ -254,6 +254,11 @@ class PresenceWatch:
         self.push(dev_id)
         if not changed:
             return
+        if present:
+            # ab 3.2.8rc2: klingelt gerade ein Timer eines anderen Displays, der hier still kam – jetzt mitklingeln
+            from .timer_mirror import get_mirror  # noqa: PLC0415
+
+            get_mirror(self.hass).arrived(dev_id)
         from homeassistant.helpers.dispatcher import async_dispatcher_send
 
         from .const import SIGNAL_DEVICE_UPDATE

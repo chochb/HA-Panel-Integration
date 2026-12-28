@@ -95,6 +95,7 @@ Kaart **Timer** in *Timers en live-activiteiten*:
 |---|---|
 | Tikken op de timer | *Knoppen tonen* (+5 min, resttijd, pauze/hervatten, stop), *Kaart als pop-up*, *Pagina openen* of *Meer info* |
 | Timers van andere displays tonen | dezelfde live-activiteit met de displaynaam; knoppen werken waar de timer loopt |
+| Alleen bij aanwezigheid afgaan | voor timers van andere displays: gaat hier (en op de speaker van dit display) alleen af als de aanwezigheid van het display iemand ziet; anders komt de melding stil en gaat af zodra iemand binnenkomt terwijl het nog afgaat. Zonder aanwezigheid: zoals ingesteld. Het display waarop de timer liep, gaat altijd af |
 | Melding als timer afloopt | eindmelding op het display; bevestigen ruimt hem overal op |
 | Geluid bij einde timer | *Uit*, systeemgeluid, wekker, de geluiden van de spraakassistent, de beltonen **Oxygen … Argon** (Android) en **Voice PE**, of een **eigen geluidsbestand** (`/local/…`, `/media/…`). De beltonen klinken op display en luidspreker hetzelfde; bij de andere speelt de luidspreker de gong. *Uit* ook per [modus](Modes.md) |
 | Belduur | kort (3×), 30 s, 1, 2 of 5 min, of tot bevestiging (hooguit 10 min); display en luidspreker |

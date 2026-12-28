@@ -1,4 +1,4 @@
-"""Klingeltöne und Klingeldauer (ab 3.2.9b1)."""
+"""Klingeltöne und Klingeldauer (ab 3.2.8rc2)."""
 
 from custom_components.hapanel import timer_sounds as ts
 

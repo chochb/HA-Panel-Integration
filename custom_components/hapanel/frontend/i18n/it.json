@@ -1529,5 +1529,7 @@
   "Klingeldauer": "Durata della suoneria",
   "Adresse einer Tondatei in Home Assistant, z. B. /local/sounds/klingel.mp3 (Ordner /config/www/sounds) oder /media/… Am Lautsprecher wird sie einzeln wiederholt.": "Indirizzo di un file audio in Home Assistant, es. /local/sounds/campanello.mp3 (cartella /config/www/sounds) o /media/… Sull'altoparlante viene ripetuto uno alla volta.",
   "Ansage und Klingelton": "Annuncio e suoneria",
-  "Eigene Tondatei": "File audio personale"
+  "Eigene Tondatei": "File audio personale",
+  "Nur bei Anwesenheit klingeln": "Suona solo se c'è qualcuno",
+  "Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.": "Quando scade il timer di un altro display, questo display (e il suo altoparlante) suona solo se c'è qualcuno – secondo la presenza del display. Altrimenti il messaggio arriva in silenzio; se qualcuno entra mentre sta ancora suonando, da quel momento suona anche qui. Senza presenza suona come impostato. Il display su cui girava il timer suona sempre."
 }

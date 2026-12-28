@@ -953,12 +953,15 @@ class DeviceHub:
         # ab 3.2.7b3: Timer anderer Displays zeigen (timer_mirror.py)
         if "timer_mirror" in changes:
             cfg["timer_mirror"] = bool(changes["timer_mirror"])
+        # ab 3.2.8rc2: Timer anderer Displays klingeln hier nur bei Anwesenheit (presence.py)
+        if "timer_mirror_presence" in changes:
+            cfg["timer_mirror_presence"] = bool(changes["timer_mirror_presence"])
         # ab 3.2.7b1: Ton am Display beim Timer-Ende (aus, System, Wecker, Töne des Sprachassistenten)
         if changes.get("timer_sound") in assist_satellite.TIMER_SOUNDS:
             cfg["timer_sound"] = changes["timer_sound"]
         if changes.get("timer_ring") in assist_satellite.TIMER_RINGS:
             cfg["timer_ring"] = changes["timer_ring"]
-        # ab 3.2.9b1: eigene Tondatei (/local/…, /media/…, http(s))
+        # ab 3.2.8rc2: eigene Tondatei (/local/…, /media/…, http(s))
         if "timer_sound_url" in changes:
             from . import timer_sounds as _ts
 

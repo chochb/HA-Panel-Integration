@@ -41,7 +41,7 @@ def async_register(hass: HomeAssistant) -> None:
 
         hass.http.register_view(PixabayImageView())
         hass.http.register_view(PixabayVideoView())
-        # ab 3.2.9b1: Klingel-Stream für Lautsprecher (timer_sounds.py)
+        # ab 3.2.8rc2: Klingel-Stream für Lautsprecher (timer_sounds.py)
         from .timer_sounds import RingView
 
         hass.http.register_view(RingView())
@@ -507,7 +507,7 @@ def ws_config_voice_preview(hass: HomeAssistant, connection: websocket_api.Activ
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/speaker_test", vol.Required("device_id"): str,
                                   vol.Required("entity_id"): vol.All(str, vol.Match(r"^media_player\.[a-z0-9_]+$")),
-                                  # ab 3.2.9b1: nur diesen Timer-Ton einmal abspielen (Knopf „Am Lautsprecher anhören“)
+                                  # ab 3.2.8rc2: nur diesen Timer-Ton einmal abspielen (Knopf „Am Lautsprecher anhören“)
                                   vol.Optional("tone"): str})
 @websocket_api.async_response
 async def ws_config_speaker_test(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:

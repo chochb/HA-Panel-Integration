@@ -92,3 +92,62 @@ def test_ws_timer_active_flag():
                   "active": False})
     assert msg["active"] is False
     assert schema({"id": 1, "type": "hapanel/device/timer", "device_id": "d", "op": "updated"})["active"] is True
+
+
+async def test_mirror_speaker_and_presence(hass, monkeypatch):
+    """ab 3.2.8rc2: Spiegel klingeln auf ihrem Lautsprecher (gemeinsamer nur einmal), bei Abwesenheit still,
+    beim Betreten (noch klingelnd) nachträglich."""
+    from custom_components.hapanel import notifications, voice_timer_end
+    from custom_components.hapanel.timer_mirror import TimerMirror
+
+    spk = {"timer_mirror": True, "speaker": "media_player.hp", "speaker_timer": "speaker", "timer_sound": "oxygen",
+           "timer_ring": "1m"}
+    hub, _ = _hub(monkeypatch, {"az": {"name": "AZ"}, "wz": {"name": "WZ", "voice": dict(spk)},
+                                "kue": {"name": "Küche", "voice": dict(spk)},
+                                "bad": {"name": "Bad", "voice": {"timer_mirror": True, "timer_sound": "chime"}}})
+    hub.presence = SimpleNamespace(state={"bad": False})
+    hass.states.async_set("media_player.hp", "idle")
+    sends: list = []
+    items: dict = {}
+
+    class FakeNotifier:
+        def __init__(self):
+            self.items = items
+
+        async def async_send(self, dev_id, message, title, data):
+            sends.append((dev_id, data))
+            items.setdefault(dev_id, []).append({"tag": data["tag"]})
+
+        def clear(self, dev_id, tag):
+            pass
+
+    monkeypatch.setattr(notifications, "get_notifier", lambda h: FakeNotifier())
+    played: list = []
+
+    async def fake_end(hass_, hub_, dev_id, name, tag=""):
+        played.append(dev_id)
+        return "done"
+
+    monkeypatch.setattr(importlib.import_module("custom_components.hapanel.speaker"), "async_timer_end", fake_end)
+    m = TimerMirror(hass)
+    m.update("az", "started", "local-abc12345", "Tee", 60, 60, True)
+    m.update("az", "finished", "local-abc12345", "Tee", 60, 0, False)
+    await hass.async_block_till_done()
+    by = {d: data for d, data in sends}
+    assert by["wz"]["sound"] is False and by["kue"]["sound"] is False  # Lautsprecher übernimmt, Display still
+    assert len(played) == 1  # gemeinsamer Lautsprecher klingelt einmal
+    assert by["bad"]["sound"] is False  # niemand da → still
+    assert not voice_timer_end.claim_speaker(hass, "timer_abc12345", "media_player.hp")
+    # Jemand betritt das Bad, solange es noch klingelt → klingelt dort
+    m.arrived("bad")
+    await hass.async_block_till_done()
+    assert sends[-1][0] == "bad" and sends[-1][1]["sound"] == "chime"
+    m.arrived("bad")  # nur einmal
+    assert len([s for s in sends if s[0] == "bad"]) == 2
+
+
+def test_mirror_presence_option_default_on():
+    from custom_components.hapanel import assist_satellite
+
+    assert assist_satellite.config({})["timer_mirror_presence"] is True
+    assert assist_satellite.config({"voice": {"timer_mirror_presence": False}})["timer_mirror_presence"] is False

@@ -1529,5 +1529,7 @@
   "Klingeldauer": "Dĺžka zvonenia",
   "Adresse einer Tondatei in Home Assistant, z. B. /local/sounds/klingel.mp3 (Ordner /config/www/sounds) oder /media/… Am Lautsprecher wird sie einzeln wiederholt.": "Adresa zvukového súboru v Home Assistant, napr. /local/sounds/zvonec.mp3 (priečinok /config/www/sounds) alebo /media/… Na reproduktore sa opakuje po jednom.",
   "Ansage und Klingelton": "Hlásenie a zvonenie",
-  "Eigene Tondatei": "Vlastný zvukový súbor"
+  "Eigene Tondatei": "Vlastný zvukový súbor",
+  "Nur bei Anwesenheit klingeln": "Zvoniť len pri prítomnosti",
+  "Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.": "Keď skončí časovač iného displeja, tento displej (a jeho reproduktor) zvoní len vtedy, keď je tu niekto – podľa prítomnosti displeja. Inak príde správa potichu; ak niekto vojde, kým ešte zvoní, od tej chvíle zvoní aj tu. Bez prítomnosti zvoní podľa nastavenia. Displej, na ktorom časovač bežal, zvoní vždy."
 }

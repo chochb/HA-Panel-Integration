@@ -95,6 +95,7 @@ Carte **Minuteur** dans *Minuteurs et activités en direct* :
 |---|---|
 | Appui sur le minuteur | *Afficher les boutons* (+5 min, temps restant, pause/reprendre, arrêt), *Carte en pop-up*, *Ouvrir une page* ou *Plus d'infos* |
 | Afficher les minuteurs des autres écrans | même activité en direct avec le nom de l’écran ; les boutons agissent là où tourne le minuteur |
+| Sonner seulement en cas de présence | pour les minuteurs des autres écrans : sonne ici (et sur le haut-parleur de cet écran) seulement si la présence de l’écran voit quelqu’un ; sinon le message arrive sans son et se met à sonner si quelqu’un entre pendant que ça sonne encore. Sans présence : comme réglé. L’écran où tournait le minuteur sonne toujours |
 | Notification à la fin du minuteur | message de fin sur l’écran ; le confirmer l’efface partout |
 | Son en fin de minuteur | *Désactivé*, son système, alarme, les sons de l’assistant vocal, les sonneries **Oxygen … Argon** (Android) et **Voice PE**, ou un **fichier son personnel** (`/local/…`, `/media/…`). Les sonneries sonnent pareil sur l’écran et le haut-parleur ; pour les autres, le haut-parleur joue le carillon. *Désactivé* aussi par [mode](Modes.md) |
 | Durée de la sonnerie | court (3×), 30 s, 1, 2 ou 5 min, ou jusqu’à confirmation (10 min au plus) ; écran et haut-parleur |

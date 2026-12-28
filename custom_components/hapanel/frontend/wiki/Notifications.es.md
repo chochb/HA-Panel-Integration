@@ -95,6 +95,7 @@ Tarjeta **Temporizador** en *Temporizadores y actividades en vivo*:
 |---|---|
 | Tocar el temporizador | *Mostrar botones* (+5 min, tiempo restante, pausa/reanudar, parar), *Tarjeta como ventana*, *Abrir página* o *Más información* |
 | Mostrar temporizadores de otras pantallas | la misma actividad en vivo con el nombre de la pantalla; los botones actúan donde corre el temporizador |
+| Sonar solo con presencia | para temporizadores de otras pantallas: suena aquí (y en el altavoz de esta pantalla) solo si la presencia de la pantalla detecta a alguien; si no, el aviso llega en silencio y empieza a sonar si alguien entra mientras aún suena. Sin presencia: como esté configurado. La pantalla donde corría el temporizador siempre suena |
 | Notificación al terminar el temporizador | aviso de fin en la pantalla; confirmarlo lo quita en todas partes |
 | Sonido al terminar el temporizador | *Apagado*, sonido del sistema, alarma, los sonidos del asistente de voz, los tonos **Oxygen … Argon** (Android) y **Voice PE**, o un **archivo de sonido propio** (`/local/…`, `/media/…`). Los tonos suenan igual en la pantalla y el altavoz; con los demás el altavoz toca la campanada. *Apagado* también por [modo](Modes.md) |
 | Duración del tono | corto (3×), 30 s, 1, 2 o 5 min, o hasta confirmar (como máximo 10 min); pantalla y altavoz |

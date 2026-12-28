@@ -95,6 +95,7 @@ Card **Timer** in *Timers & live activities*:
 |---|---|
 | Tap on the timer | *Show buttons* (+5 min, time left, pause/resume, stop), *Card as pop-up*, *Open page* or *More info* |
 | Show timers of other displays | same live activity with the display name; buttons act where the timer runs |
+| Ring only when someone is present | for timers of other displays: rings here (and on this display's speaker) only if the display's presence sees someone; otherwise the end message comes silently and starts ringing when someone enters while it still rings. Without presence: as set. The display the timer ran on always rings |
 | Notification when a timer ends | end message on the display; confirming it clears it everywhere |
 | Timer end sound | *Off*, system sound, alarm, the voice-assistant tones, the ringtones **Oxygen … Argon** (Android) and **Voice PE**, or your **own sound file** (`/local/…`, `/media/…`). The ringtones sound the same on the display and the speaker; with the others the speaker plays the chime. *Off* also per [mode](Modes.md) |
 | Ring duration | short (3×), 30 s, 1, 2 or 5 min, or until confirmed (max. 10 min); display and speaker |

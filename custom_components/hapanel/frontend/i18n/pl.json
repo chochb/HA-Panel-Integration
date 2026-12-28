@@ -1529,5 +1529,7 @@
   "Klingeldauer": "Czas dzwonienia",
   "Adresse einer Tondatei in Home Assistant, z. B. /local/sounds/klingel.mp3 (Ordner /config/www/sounds) oder /media/… Am Lautsprecher wird sie einzeln wiederholt.": "Adres pliku dźwiękowego w Home Assistant, np. /local/sounds/dzwonek.mp3 (folder /config/www/sounds) lub /media/… Na głośniku jest powtarzany pojedynczo.",
   "Ansage und Klingelton": "Komunikat i dzwonek",
-  "Eigene Tondatei": "Własny plik dźwiękowy"
+  "Eigene Tondatei": "Własny plik dźwiękowy",
+  "Nur bei Anwesenheit klingeln": "Dzwoń tylko przy obecności",
+  "Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.": "Gdy kończy się minutnik innego wyświetlacza, ten wyświetlacz (i jego głośnik) dzwoni tylko, gdy ktoś tu jest – według obecności wyświetlacza. W przeciwnym razie komunikat przychodzi bez dźwięku; jeśli ktoś wejdzie, gdy jeszcze dzwoni, od tej chwili dzwoni też tutaj. Bez obecności dzwoni zgodnie z ustawieniem. Wyświetlacz, na którym działał minutnik, dzwoni zawsze."
 }

@@ -427,7 +427,7 @@ async def ws_device_settings(hass: HomeAssistant, connection: websocket_api.Acti
         vol.Optional("action"): str,
         vol.Optional("reply"): str,
         vol.Optional("duration"): vol.All(vol.Coerce(int), vol.Range(min=1, max=4 * 3600)),
-        # ab 3.2.9b1 (App ab 3.4.8b1): Ablaufmeldung per Sprache bestätigt („Stopp“/Aktivwort beim Klingeln)
+        # ab 3.2.8rc2 (App ab 3.4.7rc1): Ablaufmeldung per Sprache bestätigt („Stopp“/Aktivwort beim Klingeln)
         vol.Optional("source"): vol.In(["display", "voice"]),
     }
 )

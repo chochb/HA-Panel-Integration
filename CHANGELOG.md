@@ -2,15 +2,17 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
-## 3.2.9b1
+## 3.2.8rc2
 
-Beta. Contains 3.2.8rc1. Best together with app 3.4.8b1 (older apps keep their 3 s ringing with the known sounds).
+Beta. Contains 3.2.8rc1. Best together with app 3.4.7rc1 (older apps keep their 3 s ringing with the known sounds).
 
 ### New
 
 - **Timer ringtones:** card *Timer › Timer end sound* now also offers ringtones that sound the same on the display and on the speaker: Oxygen, Osmium, Cesium, Timing, Scandium, Departure, Helium, Carbon, Platinum, Argon (Android Open Source Project, Apache 2.0) and the Voice PE timer sound (CC BY 4.0, see `frontend/sounds/LICENSES.md`), or your own sound file (`/local/…`, `/media/…`). Button *On the speaker* plays the chosen sound on the speaker.
 - **Ring duration:** short (3×), 30 s, 1, 2 or 5 min, or until confirmed – for the display and the speaker. The speaker gets the repeats as one stream, so music is interrupted only once.
-- **Stop the ringing from anywhere:** tapping or swiping away the end message, the wake word or “Stop” at the display (app 3.4.8b1), or stopping the speaker (e.g. “Siri, stop” on a HomePod) ends the ringing on every display and speaker. New event `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice`, `speaker`).
+- **Stop the ringing from anywhere:** tapping or swiping away the end message, the wake word or “Stop” at the display (app 3.4.7rc1), or stopping the speaker (e.g. “Siri, stop” on a HomePod) ends the ringing on every display and speaker. New event `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice`, `speaker`).
+
+- **Timers of other displays on their speaker, only where someone is:** with *Show timers of other displays*, a timer end now also follows that display's speaker setting (a speaker shared by several displays rings only once). New row *Ring only when someone is present* (on by default): a display whose presence reports nobody gets the end message silently and starts ringing if someone enters while it still rings. Without presence nothing changes; the display the timer ran on always rings.
 
 ### Changes
 

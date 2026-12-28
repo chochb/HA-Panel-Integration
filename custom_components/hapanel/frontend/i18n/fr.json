@@ -1529,5 +1529,7 @@
   "Klingeldauer": "Durée de la sonnerie",
   "Adresse einer Tondatei in Home Assistant, z. B. /local/sounds/klingel.mp3 (Ordner /config/www/sounds) oder /media/… Am Lautsprecher wird sie einzeln wiederholt.": "Adresse d'un fichier son dans Home Assistant, p. ex. /local/sounds/sonnette.mp3 (dossier /config/www/sounds) ou /media/… Sur le haut-parleur, il est répété un par un.",
   "Ansage und Klingelton": "Annonce et sonnerie",
-  "Eigene Tondatei": "Fichier son personnel"
+  "Eigene Tondatei": "Fichier son personnel",
+  "Nur bei Anwesenheit klingeln": "Sonner seulement en cas de présence",
+  "Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.": "Quand le minuteur d'un autre écran se termine, cet écran (et son haut-parleur) ne sonne que si quelqu'un est là – selon la présence de l'écran. Sinon le message arrive sans son ; si quelqu'un entre pendant que ça sonne encore, ça sonne aussi ici à partir de ce moment. Sans présence, il sonne comme réglé. L'écran sur lequel tournait le minuteur sonne toujours."
 }

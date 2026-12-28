@@ -95,6 +95,7 @@ Scheda **Timer** in *Timer e attività live*:
 |---|---|
 | Tocco sul timer | *Mostra pulsanti* (+5 min, tempo residuo, pausa/riprendi, stop), *Scheda come pop-up*, *Apri pagina* o *Più informazioni* |
 | Mostra i timer degli altri display | stessa attività live con il nome del display; i pulsanti agiscono dove gira il timer |
+| Suona solo se c'è qualcuno | per i timer di altri display: suona qui (e sull'altoparlante di questo display) solo se la presenza del display rileva qualcuno; altrimenti il messaggio arriva in silenzio e inizia a suonare se qualcuno entra mentre sta ancora suonando. Senza presenza: come impostato. Il display su cui girava il timer suona sempre |
 | Notifica a fine timer | messaggio di fine sul display; confermarlo lo rimuove ovunque |
 | Suono a fine timer | *Spento*, suono di sistema, sveglia, i suoni dell’assistente vocale, le suonerie **Oxygen … Argon** (Android) e **Voice PE**, oppure un **file audio personale** (`/local/…`, `/media/…`). Le suonerie suonano uguali su display e altoparlante; con le altre l’altoparlante suona il gong. *Spento* anche per [modalità](Modes.md) |
 | Durata della suoneria | breve (3×), 30 s, 1, 2 o 5 min, o fino a conferma (al massimo 10 min); display e altoparlante |

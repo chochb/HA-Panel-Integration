@@ -82,7 +82,7 @@ async def test_timer_end_tone_on_speaker(hass, monkeypatch):
     hass.states.async_set("media_player.bad", "idle")
     rung: list = []
 
-    async def fake_ring(hass_, entity_id, url, length, tag):
+    async def fake_ring(hass_, entity_id, url, length, tag, chime="off"):
         rung.append((entity_id, url, tag))
         return "done"
 

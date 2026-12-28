@@ -1529,5 +1529,7 @@
   "Klingeldauer": "Duración del tono",
   "Adresse einer Tondatei in Home Assistant, z. B. /local/sounds/klingel.mp3 (Ordner /config/www/sounds) oder /media/… Am Lautsprecher wird sie einzeln wiederholt.": "Dirección de un archivo de sonido en Home Assistant, p. ej. /local/sounds/timbre.mp3 (carpeta /config/www/sounds) o /media/… En el altavoz se repite uno a uno.",
   "Ansage und Klingelton": "Aviso y tono",
-  "Eigene Tondatei": "Archivo de sonido propio"
+  "Eigene Tondatei": "Archivo de sonido propio",
+  "Nur bei Anwesenheit klingeln": "Sonar solo con presencia",
+  "Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.": "Cuando termina el temporizador de otra pantalla, esta pantalla (y su altavoz) solo suena si hay alguien – según la presencia de la pantalla. Si no, el aviso llega en silencio; si alguien entra mientras aún suena, desde ese momento suena también aquí. Sin presencia suena como esté configurado. La pantalla donde corría el temporizador siempre suena."
 }

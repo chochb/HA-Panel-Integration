@@ -232,7 +232,7 @@ async def test_running_timer_manager_variants(hass, monkeypatch):
 
 
 async def test_acknowledge_by_voice_stops_speaker_and_fires_once(hass, monkeypatch):
-    """ab 3.2.9b1: „Stopp“ am Display (source voice) → überall weg, Lautsprecher still, Ereignis einmal."""
+    """ab 3.2.8rc2: „Stopp“ am Display (source voice) → überall weg, Lautsprecher still, Ereignis einmal."""
     from custom_components.hapanel import notifications, speaker
     from custom_components.hapanel.notifications import Notifier
 

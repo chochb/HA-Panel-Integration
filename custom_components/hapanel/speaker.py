@@ -398,7 +398,7 @@ async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str,
     """Timer-Ende auf dem Lautsprecher des Displays (falls so eingestellt).
 
     Ergebnis: ``""`` (nicht gespielt), ``done``, ``stopped`` (am Lautsprecher gestoppt) oder ``cancelled``.
-    Ab 3.2.9b1 klingelt der Lautsprecher mit dem Ton und der Klingeldauer des Displays (Dateitöne, sonst Gong)."""
+    Ab 3.2.8rc2 klingelt der Lautsprecher mit dem Ton und der Klingeldauer des Displays (Dateitöne, sonst Gong)."""
     dev = hub.devices.get(dev_id) if hub else None
     if timer_target(dev) == "display":
         return ""
@@ -473,7 +473,7 @@ async def async_test(hass: HomeAssistant, hub: Any, dev_id: str, entity_id: str)
 
 
 async def async_preview_tone(hass: HomeAssistant, hub: Any, dev_id: str, entity_id: str, tone: str) -> None:
-    """ab 3.2.9b1: Timer-Ton einmal auf dem Lautsprecher (Dateiton, eigene Datei, sonst Gong)."""
+    """ab 3.2.8rc2: Timer-Ton einmal auf dem Lautsprecher (Dateiton, eigene Datei, sonst Gong)."""
     dev = hub.devices.get(dev_id) if hub else None
     if tone == "custom":
         url = timer_sounds.custom_url((dev or {}).get("voice") or {})

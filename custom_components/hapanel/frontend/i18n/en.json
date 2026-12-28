@@ -1529,5 +1529,7 @@
   "Klingeldauer": "Ring duration",
   "Adresse einer Tondatei in Home Assistant, z. B. /local/sounds/klingel.mp3 (Ordner /config/www/sounds) oder /media/… Am Lautsprecher wird sie einzeln wiederholt.": "Address of a sound file in Home Assistant, e.g. /local/sounds/bell.mp3 (folder /config/www/sounds) or /media/… On the speaker it is repeated one by one.",
   "Ansage und Klingelton": "Announcement and ringtone",
-  "Eigene Tondatei": "Own sound file"
+  "Eigene Tondatei": "Own sound file",
+  "Nur bei Anwesenheit klingeln": "Ring only when someone is present",
+  "Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.": "When another display's timer ends, this display (and its speaker) rings only if someone is here – according to the display's presence. Otherwise the message arrives silently; if someone enters the room while it is still ringing, it rings here from then on. Without presence it rings as set. The display the timer ran on always rings."
 }

@@ -1105,7 +1105,8 @@ class HaPanelPanel extends HTMLElement {
     // ab 3.0.2b3: Modus-Ebene – Einstellungen, die kein Modus ändert, gelten für alle Modi
     const allm = this._modeCtx && !this._modeBuilding ? this._el("span", { class: "allm", title: this._t("Diese Einstellung ändert kein Modus; sie gilt in allen Modi.") }, this._t("für alle Modi")) : null;
     const row = this._el("div", { class: `row${o.lock ? " locked" : ""}${allm ? " allmodes" : ""}` },
-      this._el("label", {}, lt, o.status ? this._el("span", { class: "sec" }, o.status) : null, allm), ...controls);
+      this._el("label", {}, lt, o.status ? this._el("span", { class: "sec" }, o.status) : null, allm),
+      ...controls.filter((c) => c != null && c !== false));  // ab 3.2.8rc2: ausgeblendete Knöpfe (null) nicht als „null“ zeigen
     if (!o.lock) { if (o.help) lt.append(this._info(id, o.help)); return row; }
     const content = this._el("div", {}, this._el("b", {}, this._t("Gesperrt")), o.lock);
     if (o.help) content.append(this._el("div", { style: "margin-top:6px;opacity:.85" }, o.help.nodeType ? o.help.cloneNode(true) : this._helpText(o.help)));
@@ -3714,7 +3715,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.change_weather": t("Bei Wetterwechsel"), "saver.photo_transition": t("Übergang"), "saver.transition_ms": t("Übergangsdauer"), "saver.backdrop": t("Hinterlegung"),
       "saver.backdrop_opacity": t("Deckkraft der Hinterlegung"), "saver.weather_fx": t("Bewegtes Wetter"), "saver.*": t("Bildschirmschoner"),
       "voice.enabled": t("Sprachassistent"), "voice.wake_word": t("Aktivwort"), "voice.wake_word_2": t("Zweites Aktivwort"), "voice.sensitivity": t("Empfindlichkeit"),
-      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.timer_mirror": t("Timer anderer Displays zeigen"), "voice.timer_end": t("Mitteilung bei Timer-Ende"),"voice.timer_sound": t("Ton bei Timer-Ende"), "voice.timer_ring": t("Klingeldauer"), "voice.timer_sound_url": t("Eigene Tondatei"), "voice.timer_edge": t("Leuchtrand am Timer-Ende"), "voice.color": t("Farbe"),
+      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.timer_mirror": t("Timer anderer Displays zeigen"), "voice.timer_mirror_presence": t("Nur bei Anwesenheit klingeln"), "voice.timer_end": t("Mitteilung bei Timer-Ende"),"voice.timer_sound": t("Ton bei Timer-Ende"), "voice.timer_ring": t("Klingeldauer"), "voice.timer_sound_url": t("Eigene Tondatei"), "voice.timer_edge": t("Leuchtrand am Timer-Ende"), "voice.color": t("Farbe"),
       "voice.sensitivity_2": c("Zweites Aktivwort", "Empfindlichkeit"), "voice.tone_2": c("Zweites Aktivwort", "Ton"), "voice.tone_volume_2": c("Zweites Aktivwort", "Lautstärke"),
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
@@ -4781,9 +4782,12 @@ class HaPanelPanel extends HTMLElement {
       ...tapT.rows,
       this._row(this._t("Timer anderer Displays zeigen"), { help: this._t("Läuft auf einem anderen Display ein Timer, erscheint er hier mit derselben Live-Aktivität und denselben Tasten. Die Tasten ändern den Timer dort, wo er läuft.") },
         this._toggle(!!v.timer_mirror, (x) => save({ timer_mirror: x }))),
+      // ab 3.2.8rc2: Timer anderer Displays klingeln hier nur, wenn die Anwesenheit des Displays jemanden erkennt
+      v.timer_mirror ? this._row(this._t("Nur bei Anwesenheit klingeln"), { help: this._t("Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.") },
+        this._toggle(v.timer_mirror_presence !== false, (x) => save({ timer_mirror_presence: x })), wiki("Notifications#timers")) : null,
       this._row(this._t("Mitteilung bei Timer-Ende"), { help: this._t("Läuft ein Timer ab, zeigt dieses Display eine Meldung ohne Tasten. Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängern geht am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.") },
         this._toggle(on, (x) => save({ timer_end: x }))),
-      // ab 3.2.9b1: Klingeltöne (Display + Lautsprecher, Android/Voice PE), eigene Datei, Klingeldauer
+      // ab 3.2.8rc2: Klingeltöne (Display + Lautsprecher, Android/Voice PE), eigene Datei, Klingeldauer
       on ? this._eyed(this._row(this._t("Ton bei Timer-Ende"), { help: this._t("Ton dieses Displays, wenn ein Timer abläuft. Die Klingeltöne (Oxygen bis Voice PE) spielen am Display und auf dem Lautsprecher gleich; bei den anderen spielt der Lautsprecher den Gong. Eigene Tondatei: Adresse unter /local/ oder /media/. Aus: eine Automation übernimmt den Ton, z. B. je nach Anwesenheit. Per Augen-Symbol auch als Entität im Gerät.") },
         this._pick(sound, [["off", this._t("Aus")], ["default", this._t("Systemton")], ["alarm", this._t("Wecker")], ...Object.keys(tones).map((x) => [x, tones[x]]),
           ...Object.keys(ringTones).map((x) => [x, ringTones[x]]), ["custom", this._t("Eigene Tondatei")]], (x) => save({ timer_sound: x })),
@@ -4809,7 +4813,7 @@ class HaPanelPanel extends HTMLElement {
       this._row(this._t("Starten ohne Sprache"), { help: this._t("Geste oder Taste: Funktion „Timer starten“ unter Gesten und Tasten. Einstellungsseite des Displays: Timer starten. Automation oder Skript: Aktion timer_list.create_timer mit der Timer-Liste des Displays oder „Timer starten“ von HA Panel. Am Ende kommt das Ereignis hapanel_timer_finished.") },
         wiki("Notifications#timers")),
       this._bpRow("timer", this._t("Blueprint")));
-    return this._sec(card, [...tapT.ids, "voice.timer_mirror", "voice.timer_end", "voice.timer_sound", "voice.timer_sound_url", "voice.timer_ring", "voice.timer_edge", "voice.speaker", "voice.speaker_timer", "voice.speaker_timer_kind", "voice.speaker_timer_chime"], this._t("Timer"));
+    return this._sec(card, [...tapT.ids, "voice.timer_mirror", "voice.timer_mirror_presence", "voice.timer_end", "voice.timer_sound", "voice.timer_sound_url", "voice.timer_ring", "voice.timer_edge", "voice.speaker", "voice.speaker_timer", "voice.speaker_timer_kind", "voice.speaker_timer_chime"], this._t("Timer"));
   }
 
   // --- Blueprints (ab 3.2.8b7): je Blueprint eine Zeile dort, wo man ihn braucht; Verwaltung bleibt in HA ---

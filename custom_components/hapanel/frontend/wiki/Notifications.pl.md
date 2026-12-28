@@ -95,6 +95,7 @@ Karta **Minutnik** w *Minutniki i aktywności na żywo*:
 |---|---|
 | Dotknięcie minutnika | *Pokaż przyciski* (+5 min, pozostały czas, wstrzymaj/wznów, stop), *Karta jako okno*, *Otwórz stronę* lub *Więcej informacji* |
 | Pokazuj minutniki innych wyświetlaczy | ta sama aktywność na żywo z nazwą wyświetlacza; przyciski działają tam, gdzie biegnie minutnik |
+| Dzwoń tylko przy obecności | dla minutników innych wyświetlaczy: dzwoni tutaj (i na głośniku tego wyświetlacza) tylko, gdy obecność wyświetlacza kogoś widzi; w przeciwnym razie komunikat przychodzi bez dźwięku i zaczyna dzwonić, gdy ktoś wejdzie, póki jeszcze dzwoni. Bez obecności: zgodnie z ustawieniem. Wyświetlacz, na którym działał minutnik, dzwoni zawsze |
 | Powiadomienie po końcu minutnika | komunikat końca na wyświetlaczu; potwierdzenie usuwa go wszędzie |
 | Dźwięk po końcu minutnika | *Wył.*, dźwięk systemowy, budzik, dźwięki asystenta głosowego, dzwonki **Oxygen … Argon** (Android) i **Voice PE** albo **własny plik dźwiękowy** (`/local/…`, `/media/…`). Dzwonki brzmią tak samo na wyświetlaczu i głośniku; przy pozostałych głośnik gra gong. *Wył.* także w danym [trybie](Modes.md) |
 | Czas dzwonienia | krótko (3×), 30 s, 1, 2 lub 5 min albo do potwierdzenia (najwyżej 10 min); wyświetlacz i głośnik |

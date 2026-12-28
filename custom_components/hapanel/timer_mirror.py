@@ -35,6 +35,8 @@ class TimerMirror:
         self.timers: dict[str, dict[str, Any]] = {}
         # Tag der Ablaufmeldung → Displays, die sie zeigen (Ursprung + Spiegel)
         self.ended: dict[str, set[str]] = {}
+        # ab 3.2.8rc2: still zugestellte Ablaufmeldungen (niemand da) → Tag → Display → Daten bis Klingelende
+        self.quiet: dict[str, dict[str, dict[str, Any]]] = {}
 
     @property
     def hub(self) -> Any:
@@ -81,12 +83,15 @@ class TimerMirror:
             self._end(origin, timer_id, t["name"], t["total"], targets)
 
     def _end(self, origin: str, timer_id: str, name: str, total: int, targets: list[str]) -> None:
-        """Ablaufmeldung an die Spiegel-Displays, jeweils nach deren Timer-Einstellungen."""
+        """Ablaufmeldung an die Spiegel-Displays, jeweils nach deren Timer-Einstellungen.
+
+        ab 3.2.8rc2: auch auf ihrem Lautsprecher (``speaker_timer``; ein gemeinsamer Lautsprecher klingelt nur einmal).
+        Mit „Nur bei Anwesenheit klingeln“ (``timer_mirror_presence``, Standard an) und erkannter Abwesenheit
+        (Anwesenheit des Displays) kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt
+        es dort ab dann mit. Ohne Anwesenheitsmelder gilt die normale Einstellung. Der Ursprung klingelt immer."""
         from . import assist_satellite, voice_timer_end
         from .devices import display_name
-        from .notifications import get_notifier
 
-        notifier = get_notifier(self.hass)
         lang = (self.hass.config.language or "en").split("-")[0]
         ended = voice_timer_end.LABELS.get(lang, voice_timer_end.LABELS["en"])[3]
         title = f"{name} · {ended}" if name else f"Timer · {ended}"
@@ -98,13 +103,54 @@ class TimerMirror:
             if not cfg.get("timer_end", True):
                 continue
             shown.add(d)
-            data = voice_timer_end.end_data(name, timer_id, "", total, bool(cfg.get("timer_edge")), lang,
-                                            str(cfg.get("timer_sound")), str(cfg.get("timer_ring")))
-            data.pop("timer_entity", None)
-            self.hass.async_create_task(notifier.async_send(d, message, title, data))
+            quiet = bool(cfg.get("timer_mirror_presence", True)) and self._absent(d)
+            if quiet:
+                until = timer_sounds_until(self.hass, cfg)
+                self.quiet.setdefault(tag, {})[d] = {"until": until, "name": name, "timer_id": timer_id,
+                                                     "total": total, "title": title, "message": message}
+            self._ring(d, tag, name, timer_id, total, title, message, ring=not quiet)
         self.ended[tag] = shown
         while len(self.ended) > 50:
             self.ended.pop(next(iter(self.ended)))
+        while len(self.quiet) > 50:
+            self.quiet.pop(next(iter(self.quiet)))
+
+    def _absent(self, dev_id: str) -> bool:
+        """Anwesenheit des Displays sagt ausdrücklich „niemand da“ (ohne Melder/aus: nicht abwesend)."""
+        watch = getattr(self.hub, "presence", None)
+        return watch is not None and watch.state.get(dev_id) is False
+
+    def _ring(self, d: str, tag: str, name: str, timer_id: str, total: int, title: str, message: str,
+              ring: bool) -> None:
+        from . import assist_satellite, speaker, timer_sounds, voice_timer_end
+        from .notifications import get_notifier
+
+        dev = self.hub.devices.get(d) or {}
+        cfg = assist_satellite.config(dev)
+        lang = (self.hass.config.language or "en").split("-")[0]
+        sound = str(cfg.get("timer_sound")) if ring and speaker.display_rings(self.hass, dev) else "off"
+        data = voice_timer_end.end_data(name, timer_id, "", total, bool(cfg.get("timer_edge")), lang, sound,
+                                        str(cfg.get("timer_ring")), timer_sounds.custom_url(cfg))
+        data.pop("timer_entity", None)
+        self.hass.async_create_task(get_notifier(self.hass).async_send(d, message, title, data))
+        if ring:
+            self.hass.async_create_task(voice_timer_end.async_speaker_end(self.hass, self.hub, d, name, timer_id,
+                                                                          total, local=False))
+
+    @callback
+    def arrived(self, dev_id: str) -> None:
+        """Jemand ist am Display angekommen: still gekommene, noch klingelnde Ablaufmeldungen jetzt klingeln lassen."""
+        from .notifications import get_notifier
+
+        now = self.hass.loop.time()
+        items = get_notifier(self.hass).items.get(dev_id, [])
+        for tag, per in list(self.quiet.items()):
+            q = per.pop(dev_id, None)
+            if not per:
+                self.quiet.pop(tag, None)
+            if q is None or now >= q["until"] or not any(x.get("tag") == tag for x in items):
+                continue  # ausgeklingelt oder schon bestätigt
+            self._ring(dev_id, tag, q["name"], q["timer_id"], q["total"], q["title"], q["message"], ring=True)
 
     @callback
     def confirmed(self, tag: str, by: str) -> None:
@@ -148,6 +194,13 @@ class TimerMirror:
                 if t.get("entity"):
                     msg["entity"] = t["entity"]
                 send(msg)
+
+
+def timer_sounds_until(hass: HomeAssistant, cfg: dict[str, Any]) -> float:
+    """Bis wann es am Display klingeln würde (Klingeldauer; kurz = etwa 10 s)."""
+    from . import timer_sounds
+
+    return hass.loop.time() + float(timer_sounds.ring_seconds(str(cfg.get("timer_ring"))) or 10)
 
 
 def get_mirror(hass: HomeAssistant) -> TimerMirror:

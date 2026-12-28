@@ -380,7 +380,7 @@ class Notifier:
     @callback
     def clear(self, dev_id: str, tag: str) -> None:
         """Mitteilung mit diesem tag entfernen (Dienst clear_notification); am Display verschwindet sie.
-        Ab 3.2.9b1 hört dann auch ein Lautsprecher auf, der für diese Ablaufmeldung klingelt."""
+        Ab 3.2.8rc2 hört dann auch ein Lautsprecher auf, der für diese Ablaufmeldung klingelt."""
         from . import speaker
 
         speaker.cancel_ring(self.hass, tag)
@@ -527,7 +527,7 @@ class Notifier:
             if (n and _true((n.get("data") or {}).get("voice_timer"))) or tag.startswith(voice_timer_end.TAG):
                 # ab 3.2.7b1: Ablaufmeldung eines Sprach-Timers = Bestätigung → auf allen Displays mit diesem Tag weg
                 # (das Ereignis kommt einmal; z. B. beendet ein HomePod-Skript daraufhin das Klingeln).
-                # ab 3.2.9b1 auch lokale Ablaufmeldungen der App; Lautsprecher still, hapanel_timer_acknowledged
+                # ab 3.2.8rc2 auch lokale Ablaufmeldungen der App; Lautsprecher still, hapanel_timer_acknowledged
                 voice_timer_end.acknowledge(self.hass, tag, dev_id, source, self)
             else:
                 self._remove(dev_id, tag)

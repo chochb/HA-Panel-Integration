@@ -1529,5 +1529,7 @@
   "Klingeldauer": "Belduur",
   "Adresse einer Tondatei in Home Assistant, z. B. /local/sounds/klingel.mp3 (Ordner /config/www/sounds) oder /media/… Am Lautsprecher wird sie einzeln wiederholt.": "Adres van een geluidsbestand in Home Assistant, bijv. /local/sounds/bel.mp3 (map /config/www/sounds) of /media/… Op de luidspreker wordt het steeds los herhaald.",
   "Ansage und Klingelton": "Aankondiging en beltoon",
-  "Eigene Tondatei": "Eigen geluidsbestand"
+  "Eigene Tondatei": "Eigen geluidsbestand",
+  "Nur bei Anwesenheit klingeln": "Alleen bij aanwezigheid afgaan",
+  "Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.": "Loopt de timer van een ander display af, dan gaat dit display (en zijn speaker) alleen af als er iemand is – volgens de aanwezigheid van het display. Anders komt de melding stil binnen; komt er iemand binnen terwijl het nog afgaat, dan gaat het vanaf dan ook hier af. Zonder aanwezigheid gaat het af zoals ingesteld. Het display waarop de timer liep, gaat altijd af."
 }

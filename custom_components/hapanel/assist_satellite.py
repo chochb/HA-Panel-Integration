@@ -61,9 +61,9 @@ SIGNAL_VOICE = f"{DOMAIN}_voice"
 WAKE_WORDS = {"okay_nabu": "Okay Nabu", "hey_jarvis": "Hey Jarvis", "alexa": "Alexa", "hey_mycroft": "Hey Mycroft"}
 TONES = ("blip", "chime", "computer", "robot", "click")
 # ab 3.2.7b1: Ton am Display beim Ablauf eines Sprach-Timers (App ab 3.4.6rc3 kennt alarm und die Töne);
-# ab 3.2.9b1 Klingeltöne (Display + Lautsprecher) und eigene Datei, siehe timer_sounds.py
+# ab 3.2.8rc2 Klingeltöne (Display + Lautsprecher) und eigene Datei, siehe timer_sounds.py
 TIMER_SOUNDS = timer_sounds.SOUNDS
-# kurz = 3 Töne, ab 3.2.9b1 30 s … 5 min, until_confirmed = bis Bestätigung (höchstens 10 min)
+# kurz = 3 Töne, ab 3.2.8rc2 30 s … 5 min, until_confirmed = bis Bestätigung (höchstens 10 min)
 TIMER_RINGS = tuple(timer_sounds.RINGS)
 VISUALS = ("off", "edge", "bubble", "both")
 COLORS = {"blue": "#4fa3ff", "violet": "#a46bff", "green": "#43c463", "orange": "#ff9f1a", "red": "#e5484d",
@@ -73,7 +73,7 @@ DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensiti
                             "paused": False, "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet",
                             "custom_url": "", "auto_gain": 0, "noise_suppression": "off", "mic_volume": 100,
                             "timer_edge": False, "timer_end": True, "timer_sound": "default", "timer_ring": "short", "timer_sound_url": "",
-                            "timer_mirror": False,
+                            "timer_mirror": False, "timer_mirror_presence": True,
                             # ab 3.2.8b8: Ausgabe auf einem Lautsprecher (speaker.py, App ab 3.4.7b8)
                             "speaker": "", "speaker_voice": "display", "speaker_timer": "display", "speaker_timer_kind": "tone",
                             # ab 3.2.8b9: Vorab-Gong bei Music-Assistant-Playern (player/off/on)
@@ -155,6 +155,7 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     cfg["paused"] = bool(cfg.get("paused"))
     cfg["timer_edge"] = bool(cfg.get("timer_edge"))
     cfg["timer_mirror"] = bool(cfg.get("timer_mirror"))
+    cfg["timer_mirror_presence"] = bool(cfg.get("timer_mirror_presence", True))
     cfg["timer_end"] = bool(cfg.get("timer_end", True))
     if cfg.get("timer_sound") not in TIMER_SOUNDS:
         cfg["timer_sound"] = DEFAULTS["timer_sound"]

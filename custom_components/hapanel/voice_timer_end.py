@@ -44,12 +44,12 @@ ACTIONS = (ACTION_ADD, ACTION_DONE)
 # ab 3.2.7b1: Tasten im laufenden Timer (App ab 3.4.6rc3, Kennung voice_timer:<HA-Timer-ID>)
 RUNNING_TAG = "voice_timer:"
 RUNNING_ACTIONS = (ACTION_ADD, ACTION_SET, ACTION_CANCEL, ACTION_PAUSE, ACTION_RESUME)
-# Ton am Display beim Ablauf: aus, Systemton, Wecker, ein Ton des Sprachassistenten, ab 3.2.9b1 Klingeltöne + eigene Datei
+# Ton am Display beim Ablauf: aus, Systemton, Wecker, ein Ton des Sprachassistenten, ab 3.2.8rc2 Klingeltöne + eigene Datei
 SOUNDS = timer_sounds.SOUNDS
 TAG = "timer_"
 # ab 3.2.7b3: Ereignis bei jedem abgelaufenen Display-Timer (lokal in der App oder Sprach-Timer in HA)
 EVENT_FINISHED = "hapanel_timer_finished"
-# ab 3.2.9b1: Klingeln bestätigt (Display angetippt/weggewischt, Sprache „Stopp“/Aktivwort, Stopp am Lautsprecher)
+# ab 3.2.8rc2: Klingeln bestätigt (Display angetippt/weggewischt, Sprache „Stopp“/Aktivwort, Stopp am Lautsprecher)
 EVENT_ACKNOWLEDGED = "hapanel_timer_acknowledged"
 
 
@@ -111,7 +111,7 @@ def end_data(name: str, timer_id: str, entity_id: str, total: int, edge: bool, l
         "timer_name": name, "timer_entity": entity_id, "voice_timer": True,
     }
     # ab 3.2.7b1: Ton am Display einstellbar (aus = still, Automationen übernehmen z. B. je nach Anwesenheit);
-    # ab 3.2.9b1 Klingeltöne, eigene Datei und Klingeldauer (sound_ring_s)
+    # ab 3.2.8rc2 Klingeltöne, eigene Datei und Klingeldauer (sound_ring_s)
     data.update(timer_sounds.display_data({"timer_sound": sound, "timer_ring": ring, "timer_sound_url": sound_url}))
     if edge:
         data["edge_glow"] = ALERT
@@ -149,9 +149,12 @@ async def async_speaker_end(hass: HomeAssistant, hub: Any, dev_id: str, name: st
     if target == "display":
         return
     tag = end_tag(timer_id) if timer_id else ""
+    # ab 3.2.8rc2: teilen sich Displays (Ursprung + Spiegel) einen Lautsprecher, klingelt er je Timer-Ende nur einmal
+    if tag and not claim_speaker(hass, tag, speaker.speaker_of(dev)):
+        return
     played = await speaker.async_timer_end(hass, hub, dev_id, name, tag)
     if played == "stopped" and tag:
-        # ab 3.2.9b1: am Lautsprecher gestoppt (z. B. Siri „Stopp“ am HomePod) = bestätigt, überall Ruhe
+        # ab 3.2.8rc2: am Lautsprecher gestoppt (z. B. Siri „Stopp“ am HomePod) = bestätigt, überall Ruhe
         acknowledge(hass, tag, dev_id, "speaker")
         return
     if played or not local or target != "speaker" or not timer_id:
@@ -166,8 +169,21 @@ async def async_speaker_end(hass: HomeAssistant, hub: Any, dev_id: str, name: st
 
 
 @callback
+def claim_speaker(hass: HomeAssistant, tag: str, entity_id: str) -> bool:
+    """Lautsprecher für dieses Timer-Ende belegen; False = spielt schon für ein anderes Display (ab 3.2.8rc2)."""
+    claims: dict[str, set[str]] = hass.data.setdefault("hapanel_speaker_claims", {})
+    used = claims.setdefault(tag, set())
+    if entity_id in used:
+        return False
+    used.add(entity_id)
+    while len(claims) > 50:
+        claims.pop(next(iter(claims)))
+    return True
+
+
+@callback
 def acknowledge(hass: HomeAssistant, tag: str, dev_id: str, source: str, notifier: Any = None) -> None:
-    """Klingeln eines abgelaufenen Timers bestätigt (ab 3.2.9b1): Ablaufmeldung auf allen Displays weg (dort endet
+    """Klingeln eines abgelaufenen Timers bestätigt (ab 3.2.8rc2): Ablaufmeldung auf allen Displays weg (dort endet
     das Klingeln), Lautsprecher still, Ereignis ``hapanel_timer_acknowledged`` {tag, device_id, display, source}.
 
     ``source``: ``display`` (angetippt/weggewischt), ``voice`` (Aktivwort oder „Stopp“ am Display), ``speaker``

@@ -1,4 +1,4 @@
-"""Klingeltöne und Klingeldauer am Timer-Ende (ab 3.2.9b1, App ab 3.4.8b1).
+"""Klingeltöne und Klingeldauer am Timer-Ende (ab 3.2.8rc2, App ab 3.4.7rc1).
 
 Töne (``voice.timer_sound``):
 

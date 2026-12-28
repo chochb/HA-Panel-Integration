@@ -99,7 +99,7 @@ SPECS: tuple[Spec, ...] = (
     Spec("voice_timer_sound", "select", "voice", "timer_sound", "mdi:timer-music-outline",
          options=("off", "default", "alarm", "blip", "chime", "computer", "robot", "click", "oxygen", "osmium", "cesium",
                   "timing", "scandium", "departure", "helium", "carbon", "platinum", "argon", "voice_pe", "custom")),
-    # ab 3.2.9b1: Klingeldauer 3× kurz, 30 s … 5 min, bis Bestätigung
+    # ab 3.2.8rc2: Klingeldauer 3× kurz, 30 s … 5 min, bis Bestätigung
     Spec("voice_timer_ring", "select", "voice", "timer_ring", "mdi:bell-ring-outline",
          options=("short", "30s", "1m", "2m", "5m", "until_confirmed")),
     Spec("auto_mode_source", "select", "auto_mode", "source", "mdi:theme-light-dark", options=("sun", "times")),
