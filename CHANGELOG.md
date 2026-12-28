@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.8b6
+
+Beta. Contains 3.2.8b5. Works with app 3.3.4 and later; best together with app 3.4.7b7.
+
+### Changes
+
+- **Wiki and help window, illustrated guides reworked:** every page now starts with one sentence and a picture, then *Set it up* with a numbered screenshot of the matching area and at most five steps, a *Typical setups* table (“I want … | Setting”), short help blocks and everything else once, collapsed under *In detail*. New screenshots for every setup area in all 7 languages, current paths and names everywhere, version notes up to the current stable removed. The settings page picture in the README and wiki gallery is new as well.
+
 ## 3.2.8b5
 
 Beta. Contains 3.2.8b4. Works with app 3.3.4 and later; the *Pause*/*Resume* button needs app 3.4.7b7.
