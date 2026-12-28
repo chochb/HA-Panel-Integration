@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.8b7
+
+Beta. Contains 3.2.8b6. Works with app 3.3.4 and later.
+
+### Changes
+
+- **Blueprints on the settings page:** the four blueprints the integration installs now show up where they are needed. Area *Timers & live activities* has a new card *Blueprints* (notification, doorbell, question), the card *Timer* a row *Blueprint*. Each row explains in one sentence what the blueprint does and its name in Home Assistant, shows whether it is already used (or missing), *Open* goes to the blueprints in Home Assistant and *Show* lists the automations or scripts that use it. Wiki page *Notifications* updated in all 7 languages.
+
 ## 3.2.8b6
 
 Beta. Contains 3.2.8b5. Works with app 3.3.4 and later; best together with app 3.4.7b7.

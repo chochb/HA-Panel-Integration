@@ -49,6 +49,8 @@ La integración instala estos blueprints por sí misma (*Ajustes › Automatizac
 | **HA Panel – Frage an die Displays** | automatización | pregunta con hasta tres respuestas, cada una ejecuta un script |
 | **HA Panel – Timer** | automatización | inicia temporizadores (botón, mando, hora) y/o reacciona a temporizadores terminados |
 
+En **HA Panel** cada blueprint aparece también donde se necesita: área **Temporizadores y actividades en vivo**, tarjeta **Blueprints** (notificación, timbre, pregunta) y tarjeta **Temporizador** (fila *Blueprint*). La fila indica si ya se usa; *Abrir* lleva a los blueprints en Home Assistant, *Mostrar* lista las automatizaciones o scripts que ya lo usan.
+
 Los campos de texto admiten plantillas, p. ej. `{{ states('sensor.lavadora_restante') }}`. ¿Falta el blueprint? Reiniciar Home Assistant o [importarlo](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
 <a id="live-activities"></a>

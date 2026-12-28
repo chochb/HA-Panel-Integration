@@ -49,6 +49,8 @@ Die Integration bringt diese Blueprints selbst mit (*Einstellungen › Automatio
 | **HA Panel – Frage an die Displays** | Automation | Frage mit bis zu drei Antworten, jede startet ein Skript |
 | **HA Panel – Timer** | Automation | startet Timer (Taster, Fernbedienung, Uhrzeit) und/oder reagiert auf abgelaufene Timer |
 
+In **HA Panel** steht jeder Blueprint auch dort, wo man ihn braucht: Bereich **Timer & Live-Aktivitäten**, Karte **Blueprints** (Mitteilung, Türklingel, Frage) und Karte **Timer** (Zeile *Blueprint*). Die Zeile zeigt, ob er schon verwendet wird; *Öffnen* führt zu den Blueprints in Home Assistant, *Anzeigen* listet die Automationen oder Skripte, die ihn schon nutzen.
+
 Textfelder nehmen Templates, z. B. `{{ states('sensor.waschmaschine_rest') }}`. Blueprint fehlt? Home Assistant neu starten oder [importieren](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
 <a id="live-activities"></a>

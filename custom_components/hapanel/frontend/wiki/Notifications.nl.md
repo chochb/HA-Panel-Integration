@@ -49,6 +49,8 @@ De integratie installeert deze blueprints zelf (*Instellingen › Automatisering
 | **HA Panel – Frage an die Displays** | automatisering | vraag met tot drie antwoorden, elk start een script |
 | **HA Panel – Timer** | automatisering | start timers (knop, afstandsbediening, tijd) en/of reageert op afgelopen timers |
 
+In **HA Panel** staat elke blueprint ook waar je hem nodig hebt: gebied **Timers en live-activiteiten**, kaart **Blueprints** (melding, deurbel, vraag) en kaart **Timer** (regel *Blueprint*). De regel toont of hij al gebruikt wordt; *Openen* gaat naar de blueprints in Home Assistant, *Tonen* toont de automatiseringen of scripts die hem al gebruiken.
+
 Tekstvelden accepteren templates, bijv. `{{ states('sensor.wasmachine_rest') }}`. Blueprint ontbreekt? Home Assistant herstarten of [importeren](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
 <a id="live-activities"></a>

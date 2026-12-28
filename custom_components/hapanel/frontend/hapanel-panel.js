@@ -30,10 +30,17 @@ const WIKI_RAW = "https://raw.githubusercontent.com/chochb/HA-Panel-Integration/
 // ab 3.0.0b10: Hilfe = Wiki-Abschnitt (feste Anker <a id="…">, sprachunabhängig; Inhalte aus tools/wiki_help.json)
 const WIKI_PAGES = { "Abweichungen": "Modes", "Weitere Einstellungen des Modus": "Modes#more", "Bildschirm": "Screen", "Zeitablauf": "Screen#timing", "Aufwecken": "Screen#wake", "Helligkeit": "Screen#brightness",
   "Bei Anwesenheit": "Screen#presence", "Bildschirmschoner": "Screensaver", "Fotos": "Screensaver#photos", "Thermostat": "Thermostat",
-  "Temperaturen": "Thermostat#schedule", "Zeitplan": "Thermostat#schedule", "Live-Badges": "Notifications#live-badges", "Timer": "Notifications#timers", "Anwesenheit": "Presence",
+  "Temperaturen": "Thermostat#schedule", "Zeitplan": "Thermostat#schedule", "Live-Badges": "Notifications#live-badges", "Timer": "Notifications#timers", "Blueprints": "Notifications#blueprint", "Anwesenheit": "Presence",
   "Akkuautomatik": "Battery-Automation", "Sprachassistent": "Features#voice", "Hardware": "Features#hardware", "Dashboard": "Display-Settings#dashboard",
   "Gesten": "Display-Settings#gestures", "Gesten und Tasten": "Display-Settings#gestures", "Fernwartung": "Stargate-and-Uninstall#remote-maintenance",
   "Ansicht": "Display-Settings#view" };
+// ab 3.2.8b7: mitgelieferte Blueprints (blueprints.py legt sie unter blueprints/<Art>/hapanel/ ab) – Art, Pfad, Name in HA, Satz
+const BLUEPRINTS = {
+  notify: ["script", "hapanel/notify.yaml", "HA Panel – Mitteilung, Live-Aktivität oder Karte", "Skript, das eine Mitteilung, Live-Aktivität oder Karte an die gewählten Displays schickt, ohne YAML."],
+  doorbell: ["automation", "hapanel/doorbell.yaml", "HA Panel – Türklingel auf den Displays", "Wenn es klingelt, wachen die Displays auf und zeigen die Türkamera als Pop-up mit „Öffnen“ und „Fertig“."],
+  ask: ["automation", "hapanel/ask.yaml", "HA Panel – Frage an die Displays", "Stellt auf den Displays eine Frage mit bis zu drei Antworten; jede Antwort startet ein Skript."],
+  timer: ["automation", "hapanel/timer.yaml", "HA Panel – Timer", "Startet Timer per Taster, Fernbedienung oder Uhrzeit und reagiert auf abgelaufene Timer, z. B. mit einem Ton auf Lautsprechern."],
+};
 const DAYS = [["mon", "Mo"], ["tue", "Di"], ["wed", "Mi"], ["thu", "Do"], ["fri", "Fr"], ["sat", "Sa"], ["sun", "So"]];
 const PRESETS = [["comfort", "Komfort"], ["eco", "Eco"], ["sleep", "Nacht"]];
 // ab 0.47.0: Abwesend hat eine eigene Temperatur, ist aber kein Zeitplan-Block
@@ -1566,7 +1573,7 @@ class HaPanelPanel extends HTMLElement {
   _areaBuild(d, area) {
     return {
       overview: () => this._areaOverview(d), dash: () => [[this._lookCard(d)], []], screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
-      badges: () => [[this._timer(d), this._liveBadges(d)], []], voice: () => [[this._voice(d)], []], gestures: () => [[this._gestures(d)], []],
+      badges: () => [[this._timer(d), this._liveBadges(d), this._bpCard()], []], voice: () => [[this._voice(d)], []], gestures: () => [[this._gestures(d)], []],
       thermostat: () => this._thermostat(d), hardware: () => [[this._features(d)], []], presence: () => [[this._presence(d)], []],
       battery: () => [[this._battery(d)], []], system: () => this._areaSystem(d), modes: () => this._areaModes(d),
     }[area];
@@ -4729,8 +4736,64 @@ class HaPanelPanel extends HTMLElement {
       on ? this._row(this._t("Leuchtrand am Timer-Ende"), { help: this._t("Läuft ein Timer ab, pulsiert der Bildschirmrand orange, bis die Meldung angetippt oder weggewischt wird.") },
         this._toggle(!!v.timer_edge, (x) => save({ timer_edge: x })), wiki("Notifications#timers")) : null,
       this._row(this._t("Starten ohne Sprache"), { help: this._t("Geste oder Taste: Funktion „Timer starten“ unter Gesten und Tasten. Einstellungsseite des Displays: Timer starten. Automation oder Skript: Aktion timer_list.create_timer mit der Timer-Liste des Displays oder „Timer starten“ von HA Panel. Am Ende kommt das Ereignis hapanel_timer_finished.") },
-        wiki("Notifications#timers")));
+        wiki("Notifications#timers")),
+      this._bpRow("timer", this._t("Blueprint")));
     return this._sec(card, [...tapT.ids, "voice.timer_mirror", "voice.timer_end", "voice.timer_sound", "voice.timer_ring", "voice.timer_edge"], this._t("Timer"));
+  }
+
+  // --- Blueprints (ab 3.2.8b7): je Blueprint eine Zeile dort, wo man ihn braucht; Verwaltung bleibt in HA ---
+  // Liste (blueprint/list) und Verwendung (search/related wie HAs Blueprint-Seite); nach 30 s beim nächsten Zeichnen neu
+  _bpData() {
+    const stale = this._bpAt && Date.now() - this._bpAt > 30000;
+    if ((this._bp === undefined || stale) && !this._bpLoading && this._hass) {
+      this._bpLoading = true;
+      const ws = (msg) => this._hass.callWS(msg);
+      Promise.all(["automation", "script"].map((dom) => ws({ type: "blueprint/list", domain: dom }).catch(() => null)))
+        .then(async ([automation, script]) => {
+          const have = { automation, script };
+          const used = {};
+          await Promise.all(Object.values(BLUEPRINTS).map(([dom, path]) => (have[dom]?.[path]
+            ? ws({ type: "search/related", item_type: `${dom}_blueprint`, item_id: path }).then((r) => { used[path] = (r?.[dom] || []).length; }, () => null) : null)));
+          const next = { have, used };
+          const changed = JSON.stringify(next) !== JSON.stringify(this._bp || null);
+          this._bp = next;
+          this._bpAt = Date.now();
+          this._bpLoading = false;
+          if (changed) this._render();
+        });
+    }
+    return this._bp || null;
+  }
+
+  _haGo(path) {
+    history.pushState(null, "", path);
+    window.dispatchEvent(new CustomEvent("location-changed"));
+  }
+
+  _bpRow(key, label) {
+    const [dom, path, name, what] = BLUEPRINTS[key];
+    const bp = this._bpData();
+    const list = bp?.have?.[dom];
+    const missing = !!list && !list[path];
+    const n = bp?.used?.[path];
+    const kind = dom === "script" ? this._t("Skript") : this._t("Automation");
+    let status = kind;
+    if (missing) status = this._t("{0} · fehlt, Home Assistant neu starten", kind);
+    else if (n === 0) status = this._t("{0} · noch nicht verwendet", kind);
+    else if (n) status = dom === "script" ? (n === 1 ? this._t("{0} · in 1 Skript", kind) : this._t("{0} · in {1} Skripten", kind, n))
+      : (n === 1 ? this._t("{0} · in 1 Automation", kind) : this._t("{0} · in {1} Automationen", kind, n));
+    const help = `${this._t(what)}\n\n${this._t("In Home Assistant: „{0}“.", name)}`;
+    return this._row(label, { help, status },
+      n ? this._el("button", { class: "t", type: "button", title: dom === "script" ? this._t("Skripte mit diesem Blueprint anzeigen") : this._t("Automationen mit diesem Blueprint anzeigen"),
+        onclick: () => this._haGo(`/config/${dom}/dashboard?blueprint=${encodeURIComponent(path)}`) }, this._t("Anzeigen")) : null,
+      this._el("button", { class: "t", type: "button", title: this._t("Blueprints in Home Assistant öffnen"), onclick: () => this._haGo("/config/blueprint/dashboard") }, this._t("Öffnen")));
+  }
+
+  // Mitteilung, Türklingel, Frage: alle drei zeigen etwas auf den Displays (Live-Aktivität, Pop-up) → hier unter Timer & Live-Aktivitäten
+  _bpCard() {
+    const card = this._card(this._t("Blueprints"), { help: this._t("Fertige Vorlagen von HA Panel für Automationen und Skripte, ohne YAML. Die Integration legt sie selbst in Home Assistant ab. Öffnen, den Blueprint wählen und „Automation erstellen“ bzw. „Skript erstellen“. Den Timer-Blueprint findest du in der Karte Timer.") });
+    card.content.append(this._bpRow("notify", this._t("Mitteilung")), this._bpRow("doorbell", this._t("Türklingel")), this._bpRow("ask", this._t("Frage")));
+    return card;
   }
 
   _liveBadges(d) {

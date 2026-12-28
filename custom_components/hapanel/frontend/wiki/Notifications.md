@@ -49,6 +49,8 @@ The integration installs these blueprints by itself (*Settings › Automations &
 | **HA Panel – Frage an die Displays** | automation | question with up to three answers, each runs a script |
 | **HA Panel – Timer** | automation | starts timers (button, remote, time) and/or reacts to timers that ended |
 
+In **HA Panel** every blueprint is also listed where you need it: area **Timers & live activities**, card **Blueprints** (notification, doorbell, question) and card **Timer** (row *Blueprint*). The row shows whether it is in use; *Open* goes to the blueprints in Home Assistant, *Show* lists the automations or scripts already using it.
+
 Text fields accept templates, e.g. `{{ states('sensor.washer_remaining') }}`. Blueprint missing? Restart Home Assistant or [import it](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
 <a id="live-activities"></a>

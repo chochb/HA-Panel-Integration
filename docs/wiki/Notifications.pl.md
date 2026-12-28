@@ -49,6 +49,8 @@ Integracja sama instaluje te blueprinty (*Ustawienia › Automatyzacje i sceny �
 | **HA Panel – Frage an die Displays** | automatyzacja | pytanie z maksymalnie trzema odpowiedziami, każda uruchamia skrypt |
 | **HA Panel – Timer** | automatyzacja | uruchamia minutniki (przycisk, pilot, godzina) i/lub reaguje na zakończone |
 
+W **HA Panel** każdy blueprint jest też tam, gdzie jest potrzebny: obszar **Minutniki i aktywności na żywo**, karta **Blueprinty** (powiadomienie, dzwonek, pytanie) i karta **Minutnik** (wiersz *Blueprint*). Wiersz pokazuje, czy jest już używany; *Otwórz* prowadzi do blueprintów w Home Assistant, *Pokaż* wyświetla automatyzacje lub skrypty, które już go używają.
+
 Pola tekstowe przyjmują szablony, np. `{{ states('sensor.pralka_pozostalo') }}`. Brak blueprintu? Uruchom ponownie Home Assistant lub go [zaimportuj](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
 <a id="live-activities"></a>

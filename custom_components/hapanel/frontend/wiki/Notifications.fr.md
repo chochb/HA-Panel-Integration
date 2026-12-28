@@ -49,6 +49,8 @@ L’intégration installe elle-même ces blueprints (*Paramètres › Automatisa
 | **HA Panel – Frage an die Displays** | automatisation | question avec jusqu’à trois réponses, chacune lance un script |
 | **HA Panel – Timer** | automatisation | lance des minuteurs (bouton, télécommande, heure) et/ou réagit aux minuteurs terminés |
 
+Dans **HA Panel**, chaque blueprint apparaît aussi là où on en a besoin : zone **Minuteurs et activités en direct**, carte **Blueprints** (notification, sonnette, question) et carte **Minuteur** (ligne *Blueprint*). La ligne indique s’il est utilisé ; *Ouvrir* mène aux blueprints dans Home Assistant, *Afficher* liste les automatisations ou scripts qui l’utilisent déjà.
+
 Les champs texte acceptent des templates, p. ex. `{{ states('sensor.lave_linge_restant') }}`. Blueprint absent ? Redémarrer Home Assistant ou l’[importer](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
 <a id="live-activities"></a>
