@@ -14,6 +14,7 @@ Beta. Contains 3.2.8b4. Works with app 3.3.4 and later; the *Pause*/*Resume* but
 ### Changes
 
 - **Wiki *Installation*, adb on a Shelly Wall Display:** the steps now name the exact labels the display shows (firmware 2.8.7): *Settings › General › About Device*, the rows *FW Version* (F) and *Hardware Revision* (H), the Shelly *Developer Options* (English only) with *Open Android settings* and *Enable ADB*, and Android's *Developer options › USB debugging*, in the display's language where the display translates them. In all wiki languages.
+- **Setup assistant and adb repair dialogs:** the same exact labels in the adb help (Shelly Wall Display): *About Device*, *FW Version* / *Hardware Revision*, *Enable ADB* (was “Enable ADB over WiFi”) in the Shelly *Developer Options*, Android's *USB debugging* by its translated name. Dutch and Slovak name the English Shelly labels, as the display shows them.
 
 ### Bug fixes
 

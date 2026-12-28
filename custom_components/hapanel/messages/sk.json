@@ -121,7 +121,7 @@
   "trace_val_on": "zapnuté",
   "trace_val_off": "vypnuté",
   "onb_model_unknown": "Model zatiaľ nie je známy (zistí sa po inštalácii)",
-  "onb_adb_shelly": "**Shelly Wall Display:** Nastavenia › Všeobecné › O zariadení: ťukajte na riadky Firmware (F) a Hardware (H) – od firmvéru 2.8.4, všetky modely: H F H H F F F F (najviac 2 s medzi ťuknutiami), starší firmvér: F H F F H F H H. Ak je režim ladenia už zapnutý, postupnosť ho opäť vypne. Od firmvéru 2.8.5 (X2i a ďalšie) stačí v možnostiach pre vývojárov Shelly zapnúť „Enable ADB over WiFi“ – bez počítača. Inak tam ťuknite na „Open Android settings“, zapnite ladenie USB, pripojte počítač cez USB, spustite `adb devices`, potvrďte na displeji, potom `adb tcpip 5555`. Originálny Wall Display (len Stargate) najprv potrebuje jailbreak.",
+  "onb_adb_shelly": "**Shelly Wall Display:** Settings › General › About Device (menu Shelly len v angličtine): ťukajte na riadky FW Version (F) a Hardware Revision (H) – od firmvéru 2.8.4, všetky modely: H F H H F F F F (najviac 2 s medzi ťuknutiami), starší firmvér: F H F F H F H H. Ak je režim ladenia už zapnutý, postupnosť ho opäť vypne. Od firmvéru 2.8.5 (X2i a ďalšie) stačí v „Developer Options“ Shelly zapnúť „Enable ADB“ – bez počítača. Inak tam ťuknite na „Open Android settings“, zapnite „Ladenie cez USB“, pripojte počítač cez USB, spustite `adb devices`, potvrďte na displeji, potom `adb tcpip 5555`. Originálny Wall Display (len Stargate) najprv potrebuje jailbreak.",
   "onb_adb_nspanel": "**Sonoff NSPanel Pro Gen1:** v aplikácii eWeLink otvorte nastavenia panela a 8-krát ťuknite na ID zariadenia (režim vývojára), potom zapnite ADB. Upozornenie: Sonoff tým ukončí záručnú podporu a aktualizácie firmvéru; panel prijíma adb bez potvrdenia, preto ho používajte len v dôveryhodnej sieti.\n\n**Sonoff NSPanel Pro Gen2:** na paneli otvorte Nastavenia › Informácie a opakovane ťukajte na informácie o zariadení, kým sa nezobrazí „Enable ADB“.",
   "onb_adb_tablet": "**Tablet s Androidom:** Nastavenia › Informácie o tablete › 7-krát ťuknite na Číslo zostavy, v možnostiach pre vývojárov zapnite ladenie USB. Cez USB spustite `adb devices`, potvrďte na tablete, potom `adb tcpip 5555`. Samotné „Bezdrôtové ladenie“ nestačí (mení port). Alternatíva bez adb: nainštalujte aplikáciu z GitHubu ručne a prihláste sa – displej sa tu potom zobrazí ako „sa chce pripojiť“.",
   "onb_card_shelly_replaces": "rozhranie Shelly (Stargate) ako domovskú obrazovku.",
@@ -158,7 +158,7 @@
   "sc_temperature_fix": "Zatiaľ žiadna hodnota teploty: počkajte minútu; inak reštartujte aplikáciu.",
   "sc_app": "Verzia aplikácie",
   "sc_app_fix": "Je dostupná aktualizácia: nainštalujte ju v Systém › Aktualizácie.",
-  "onb_fw_locked": "Firmvér {version}: pri 2.8.6 bolo hlásené, že postupnosť ťuknutí v „O zariadení“ nefunguje. V 2.8.7 je nezmenená – aktualizujte na 2.8.7 a potom zapnite adb. Viac: {wiki}",
+  "onb_fw_locked": "Firmvér {version}: pri 2.8.6 bolo hlásené, že postupnosť ťuknutí v „About Device“ nefunguje. V 2.8.7 je nezmenená – aktualizujte na 2.8.7 a potom zapnite adb. Viac: {wiki}",
   "newer_app": "– HA Panel {ver} to už podporuje, aktualizácia aplikácie to opraví",
   "newer_app_beta": "– HA Panel {ver} (beta) to už podporuje"
 }
