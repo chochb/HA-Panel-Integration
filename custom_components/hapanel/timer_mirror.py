@@ -133,6 +133,8 @@ class TimerMirror:
         data = voice_timer_end.end_data(name, timer_id, "", total, bool(cfg.get("timer_edge")), lang, sound,
                                         str(cfg.get("timer_ring")), timer_sounds.custom_url(cfg))
         data.pop("timer_entity", None)
+        if ring and (secs := speaker.speaker_ring_seconds(self.hass, dev)):
+            data["speaker_ring_s"] = secs
         self.hass.async_create_task(get_notifier(self.hass).async_send(d, message, title, data))
         if ring:
             # ab 3.2.8rc2: „Raum ansagen“ – der Lautsprecher sagt, wo der Timer lief
@@ -201,7 +203,7 @@ class TimerMirror:
 
 
 def room_of(hass: HomeAssistant, dev_id: str) -> str:
-    """Raum des Displays (Bereich im Geräteregister), sonst sein Name – für die Ansage „Küche: Der Timer …“."""
+    """Raum des Displays (Bereich im Geräteregister), sonst sein Name – für die Ansage „Der Timer … in der Küche …“."""
     from homeassistant.helpers import area_registry as ar
     from homeassistant.helpers import device_registry as dr
 

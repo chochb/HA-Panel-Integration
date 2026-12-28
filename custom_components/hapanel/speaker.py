@@ -45,6 +45,7 @@ MA_DOMAIN = "music_assistant"
 TONE_URL = f"{STATIC_URL}/sounds/gong.mp3"
 TONE_SECONDS = 3.6
 CHIME_SECONDS = 2.5  # Music-Assistant-Gong vor einer Ansage (announce.mp3 2,13 s + Puffer)
+GRACE_MA = 5.0  # Music Assistant wechselt die Warteschlange mit kurzem Zwischenzustand
 GRACE = 2.0  # so lange nach dem Start zählt ein Wechsel weg von „playing“ nicht als Stopp (Player sortieren sich noch)
 DATA_RINGS = f"{DOMAIN}_speaker_rings"
 START_WAIT = 5.0  # so lange warten, bis der Lautsprecher „playing“ meldet
@@ -154,6 +155,17 @@ def timer_target(dev: dict[str, Any] | None) -> str:
 def display_rings(hass: HomeAssistant, dev: dict[str, Any] | None) -> bool:
     """Klingelt das Display selbst beim Timer-Ende? Nein nur bei „Lautsprecher“ mit erreichbarem Lautsprecher."""
     return timer_target(dev) != "speaker" or not available(hass, speaker_of(dev))
+
+
+def speaker_ring_seconds(hass: HomeAssistant, dev: dict[str, Any] | None) -> int:
+    """Wie lange der Lautsprecher beim Timer-Ende etwa klingelt (0 = gar nicht). Geht als ``speaker_ring_s`` in die
+    Ablaufmeldung: die App hört solange auf „Stopp“, auch wenn das Display selbst still ist (ab 3.2.8rc3)."""
+    if timer_target(dev) == "display" or not available(hass, speaker_of(dev)):
+        return 0
+    v = (dev or {}).get("voice") or {}
+    tone = str(v.get("timer_sound") or "default")
+    secs = timer_sounds.ring_length(tone, str(v.get("timer_ring") or "short"))
+    return int(min(MAX_PLAY, secs + 15))
 
 
 def _estimate(text: str, fallback: float = 4.0) -> float:
@@ -278,8 +290,54 @@ async def _tts_url(hass: HomeAssistant, dev_id: str, entity_id: str, message: st
     return media.url
 
 
-def timer_text(hass: HomeAssistant, name: str) -> str:
+# Timer eines anderen Displays (ab 3.2.8rc3): Raum im Satz („Der Timer Pizza im Bad ist abgelaufen.“). {where} =
+# Ortsangabe; nur Deutsch bildet die Präposition aus dem Raumnamen, sonst neutral „im Raum …“ je Sprache.
+ROOM_TEXT = {
+    "de": ("Der Timer {name} {where} ist abgelaufen.", "Der Timer {where} ist abgelaufen."),
+    "en": ("The {name} timer {where} is done.", "The timer {where} is done."),
+    "fr": ("Le minuteur {name} {where} est terminé.", "Le minuteur {where} est terminé."),
+    "nl": ("De timer {name} {where} is afgelopen.", "De timer {where} is afgelopen."),
+    "es": ("El temporizador {name} {where} ha terminado.", "El temporizador {where} ha terminado."),
+    "it": ("Il timer {name} {where} è terminato.", "Il timer {where} è terminato."),
+    "pl": ("Minutnik {name} {where} zakończył odliczanie.", "Minutnik {where} zakończył odliczanie."),
+    "sk": ("Časovač {name} {where} skončil.", "Časovač {where} skončil."),
+}
+ROOM_NEUTRAL = {
+    "de": "im Raum {room}", "en": "in the {room}", "fr": "de la pièce {room}", "nl": "in de ruimte {room}",
+    "es": "de la habitación {room}", "it": "della stanza {room}", "pl": "w pomieszczeniu {room}",
+    "sk": "v miestnosti {room}",
+}
+# Deutsch: Präposition am Wortende des Raumnamens (Komposita: „Badezimmer“, „Waschküche“); sonst neutral
+_DE_PREP = (
+    ("in der", ("küche", "kueche", "diele", "garage", "halle", "werkstatt", "sauna", "kammer", "loggia", "stube",
+                "wohnung", "bibliothek", "veranda", "lounge", "ecke", "nische")),
+    ("auf der", ("terrasse", "galerie", "empore")),
+    ("auf dem", ("balkon", "dachboden", "speicher")),
+    ("im", ("zimmer", "bad", "badezimmer", "büro", "buero", "flur", "keller", "garten", "gang", "studio", "atelier",
+            "geschoss", "wc", "klo", "haus", "raum", "eingang", "foyer", "treppenhaus", "schlafzimmer", "office",
+            "wintergarten", "esszimmer", "hobbyraum", "gästezimmer", "ankleide", "kinderzimmer", "labor")),
+)
+
+
+def room_where(lang: str, room: str) -> str:
+    """Ortsangabe für die Ansage („im Bad“, „in der Küche“, „in the Kitchen“); unsicher → neutrale Form."""
+    room = room.strip()
+    if lang == "de":
+        last = room.lower().split()[-1] if room.split() else ""
+        for prep, ends in _DE_PREP:
+            if any(last.endswith(e) for e in ends):
+                return f"{prep} {room}"
+    if lang == "en" and ("'" in room or "’" in room):
+        return f"in {room}"  # „Emma's room“ ohne „the“
+    return ROOM_NEUTRAL.get(lang, ROOM_NEUTRAL["en"]).format(room=room)
+
+
+def timer_text(hass: HomeAssistant, name: str, room: str = "") -> str:
     lang = (hass.config.language or "en").split("-")[0]
+    if room.strip():
+        with_name, without = ROOM_TEXT.get(lang, ROOM_TEXT["en"])
+        where = room_where(lang if lang in ROOM_TEXT else "en", room)
+        return with_name.format(name=name, where=where) if name else without.format(where=where)
     with_name, without = TIMER_TEXT.get(lang, TIMER_TEXT["en"])
     return with_name.format(name=name) if name else without
 
@@ -324,9 +382,10 @@ async def _mixed_ring(hass: HomeAssistant, dev_id: str, entity_id: str, message:
 class _Ring:
     """Ein klingelnder Lautsprecher (je Ablaufmeldung, Schlüssel = deren tag)."""
 
-    def __init__(self, entity_id: str, was_playing: bool) -> None:
+    def __init__(self, entity_id: str, was_playing: bool, resume: str = "") -> None:
         self.entity_id = entity_id
         self.was_playing = was_playing
+        self.resume = resume  # Music Assistant: vorher gespielter Inhalt, kommt danach wieder (ab 3.2.8rc3)
         self.cancelled = asyncio.Event()
 
 
@@ -351,11 +410,24 @@ async def _stop_player(hass: HomeAssistant, ring: _Ring) -> None:
     """Lautsprecher anhalten. Lief vorher Musik (Klingeln als Ansage darüber), geht sie danach weiter."""
     try:
         await hass.services.async_call("media_player", "media_stop", {"entity_id": ring.entity_id}, blocking=True)
-        if ring.was_playing:
+        if ring.resume:
+            await asyncio.sleep(1.0)
+            await _resume(hass, ring)
+        elif ring.was_playing:
             await asyncio.sleep(1.0)
             await hass.services.async_call("media_player", "media_play", {"entity_id": ring.entity_id}, blocking=True)
     except Exception as err:  # noqa: BLE001
         _LOGGER.info("Klingeln auf %s nicht anhaltbar: %s", ring.entity_id, err)
+
+
+async def _resume(hass: HomeAssistant, ring: _Ring) -> None:
+    """Music Assistant: das vor dem Klingeln Gespielte wieder starten (Klingeln lief in der Warteschlange)."""
+    try:
+        await hass.services.async_call("media_player", "play_media", {
+            "entity_id": ring.entity_id, "media_content_id": ring.resume, "media_content_type": "music",
+            "enqueue": "play"}, blocking=True)
+    except Exception as err:  # noqa: BLE001
+        _LOGGER.info("Musik auf %s nicht fortsetzbar: %s", ring.entity_id, err)
 
 
 async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: float, tag: str, chime: str = "off") -> str:
@@ -364,14 +436,20 @@ async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: floa
 
     Erkannt wird der Stopp am Zustand: wechselt der Player nach dem Start (+ GRACE) vor dem Ende weg von „playing“
     (pausiert, aus, bereit), hat ihn jemand angehalten. Meldet der Player gar keinen Zustand, klingelt es einfach aus.
-    ``chime`` ``on`` bei Music-Assistant-Playern: Gong vor dem Klingeln (play_announcement mit use_pre_announce)."""
+
+    Music-Assistant-Player klingeln ab 3.2.8rc3 in der Warteschlange (enqueue „play“) statt als Ansage: eine
+    MA-Ansage hält die Wiedergabe-Sperre des Players bis zu ihrem Ende – Stopp (Display, Sprache) und Siri am HomePod
+    wirken dort erst danach. Lief vorher Musik, startet sie danach wieder (``_resume``)."""
     from homeassistant.components.media_player import MediaPlayerEntityFeature, async_process_play_media_url
     from homeassistant.exceptions import HomeAssistantError
 
     st = hass.states.get(entity_id)
     if st is None or st.state in (STATE_UNAVAILABLE, STATE_UNKNOWN):
         raise HomeAssistantError(f"{entity_id} is not available")
-    ring = _Ring(entity_id, st.state == STATE_PLAYING)
+    ma = is_music_assistant(hass, entity_id)
+    was_playing = st.state == STATE_PLAYING
+    ring = _Ring(entity_id, was_playing, str(st.attributes.get("media_content_id") or "") if ma and was_playing else "")
+    grace = GRACE_MA if ma else GRACE
     _rings(hass).setdefault(tag, []).append(ring)
     started = asyncio.Event()
     stopped = asyncio.Event()
@@ -387,7 +465,7 @@ async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: floa
             if not started.is_set():
                 t0[0] = loop.time()
                 started.set()
-        elif (started.is_set() or ring.was_playing) and loop.time() - t0[0] >= GRACE \
+        elif (started.is_set() or ring.was_playing) and loop.time() - t0[0] >= grace \
                 and loop.time() - t0[0] < length - 1.5:
             stopped.set()
 
@@ -395,12 +473,14 @@ async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: floa
     try:
         data: dict[str, Any] = {"entity_id": entity_id, "media_content_type": "music",
                                 "media_content_id": async_process_play_media_url(hass, url)}
-        if int(st.attributes.get("supported_features") or 0) & MediaPlayerEntityFeature.MEDIA_ANNOUNCE:
+        if ma:
+            data["enqueue"] = "play"
+        elif int(st.attributes.get("supported_features") or 0) & MediaPlayerEntityFeature.MEDIA_ANNOUNCE:
             data["announce"] = True
         t0[0] = loop.time()
         if ring.was_playing:
             started.set()
-        if chime == "on" and is_music_assistant(hass, entity_id):
+        if chime == "on" and ma and not was_playing:
             # Gong von Music Assistant davor; nicht blockieren (MA kehrt erst nach der Ansage zurück)
             length += CHIME_SECONDS
             hass.async_create_task(hass.services.async_call(MA_DOMAIN, "play_announcement", {
@@ -413,8 +493,11 @@ async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: floa
         for f in pending:
             f.cancel()
         if ring.cancelled.is_set():
-            return "cancelled"
-        return waits[next(iter(done))] if done else "done"
+            return "cancelled"  # _stop_player hält an und setzt fort
+        result = waits[next(iter(done))] if done else "done"
+        if ring.resume:
+            hass.async_create_task(_resume(hass, ring))
+        return result
     finally:
         unsub()
         lst = _rings(hass).get(tag, [])
@@ -443,9 +526,7 @@ async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str,
         kind = "both"
     tone = str(v.get("timer_sound") or "default")
     ring = str(v.get("timer_ring") or "short")
-    message = timer_text(hass, name)
-    if room:
-        message = f"{room}: {message}"
+    message = timer_text(hass, name, room)
     try:
         if kind == "both" and tone != "custom":
             # ab 3.2.8rc2: erst klingeln, die Ansage kommt dazu und das Klingeln wird solange leiser (ein Stream)

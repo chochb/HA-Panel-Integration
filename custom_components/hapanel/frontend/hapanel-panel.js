@@ -4794,8 +4794,8 @@ class HaPanelPanel extends HTMLElement {
       // ab 3.2.8rc2: Timer anderer Displays klingeln hier nur, wenn die Anwesenheit des Displays jemanden erkennt
       v.timer_mirror ? this._sub(this._row(this._t("Nur bei Anwesenheit klingeln"), { help: this._t("Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.") },
         this._toggle(v.timer_mirror_presence !== false, (x) => save({ timer_mirror_presence: x })), wiki("Notifications#timers"))) : null,
-      // ab 3.2.8rc2: Lautsprecher sagt bei Timern anderer Displays den Raum an („Küche: Der Timer … ist abgelaufen“)
-      v.timer_mirror && spk ? this._sub(this._row(this._t("Raum ansagen"), { help: this._t("Läuft der Timer eines anderen Displays ab, sagt der Lautsprecher dieses Displays an, wo er lief, z. B. „Küche: Der Timer Pizza ist abgelaufen“. Das Klingeln wird während der Ansage leiser. Raum = Bereich des Displays in Home Assistant, sonst sein Name.") },
+      // ab 3.2.8rc2: Lautsprecher sagt bei Timern anderer Displays den Raum an („Der Timer … in der Küche ist abgelaufen“)
+      v.timer_mirror && spk ? this._sub(this._row(this._t("Raum ansagen"), { help: this._t("Läuft der Timer eines anderen Displays ab, sagt der Lautsprecher dieses Displays an, wo er lief, z. B. „Der Timer Pizza in der Küche ist abgelaufen“. Das Klingeln wird während der Ansage leiser. Raum = Bereich des Displays in Home Assistant, sonst sein Name.") },
         this._toggle(v.timer_mirror_room !== false, (x) => save({ timer_mirror_room: x })))) : null,
       this._row(this._t("Mitteilung bei Timer-Ende"), { help: this._t("Läuft ein Timer ab, zeigt dieses Display eine Meldung ohne Tasten. Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängern geht am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.") },
         this._toggle(on, (x) => save({ timer_end: x }))),

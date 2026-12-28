@@ -39,6 +39,24 @@ def test_timer_text_languages(hass):
     assert speaker.timer_text(hass, "") == "Your timer is done."
 
 
+def test_timer_text_with_room(hass):
+    """Ab 3.2.8rc3: Raum im Satz statt davor; Deutsch mit passender Präposition, sonst neutral."""
+    hass.config.language = "de"
+    assert speaker.timer_text(hass, "Pizza", "Badezimmer") == "Der Timer Pizza im Badezimmer ist abgelaufen."
+    assert speaker.timer_text(hass, "Pizza", "Küche") == "Der Timer Pizza in der Küche ist abgelaufen."
+    assert speaker.timer_text(hass, "", "Bad") == "Der Timer im Bad ist abgelaufen."
+    assert speaker.timer_text(hass, "", "Waschküche") == "Der Timer in der Waschküche ist abgelaufen."
+    assert speaker.timer_text(hass, "Tee", "Terrasse") == "Der Timer Tee auf der Terrasse ist abgelaufen."
+    assert speaker.timer_text(hass, "Tee", "Emma") == "Der Timer Tee im Raum Emma ist abgelaufen."
+    hass.config.language = "en"
+    assert speaker.timer_text(hass, "Pizza", "Kitchen") == "The Pizza timer in the Kitchen is done."
+    assert speaker.timer_text(hass, "", "Emma's room") == "The timer in Emma's room is done."
+    hass.config.language = "fr"
+    assert speaker.timer_text(hass, "", "Cuisine") == "Le minuteur de la pièce Cuisine est terminé."
+    hass.config.language = "pl"
+    assert "w pomieszczeniu Kuchnia" in speaker.timer_text(hass, "Pizza", "Kuchnia")
+
+
 async def test_display_rings_only_without_reachable_speaker(hass):
     dev = _dev(speaker="media_player.bad", speaker_timer="speaker")
     assert speaker.display_rings(hass, dev)  # Lautsprecher fehlt
@@ -157,6 +175,52 @@ async def test_wait_ends_by_duration_when_player_stays_playing(hass):
     t = time.monotonic()
     await speaker._wait_done(hass, "media_player.x", False, 2.0)
     assert time.monotonic() - t < 4
+
+
+async def test_ma_ring_in_queue_stoppable_and_resumes(hass, monkeypatch):
+    """Ab 3.2.8rc3: Music Assistant klingelt in der Warteschlange (keine Ansage – deren Sperre blockiert Stopp/Siri);
+    Bestätigen hält an und startet die vorher laufende Musik wieder."""
+    import asyncio
+
+    _ma_player(hass)
+    hass.services.async_register("music_assistant", "play_announcement", lambda call: None)
+    hass.states.async_set("media_player.ma", "playing", {"media_content_id": "library://radio/7", "supported_features": 0})
+    plays: list = []
+    stops: list = []
+
+    async def play(call: ServiceCall) -> None:
+        plays.append(dict(call.data))
+        hass.states.async_set("media_player.ma", "playing", {"media_content_id": call.data["media_content_id"]})
+
+    async def stop(call: ServiceCall) -> None:
+        stops.append(call.data["entity_id"])
+        hass.states.async_set("media_player.ma", "idle")
+
+    hass.services.async_register("media_player", "play_media", play)
+    hass.services.async_register("media_player", "media_stop", stop)
+    task = hass.async_create_task(speaker.async_ring(hass, "media_player.ma", "http://h/x.mp3", 30.0, "timer_m"))
+    await asyncio.sleep(0.1)
+    assert plays[0]["enqueue"] == "play" and "announce" not in plays[0]
+    speaker.cancel_ring(hass, "timer_m")
+    assert await task == "cancelled"
+    await asyncio.sleep(1.2)
+    await hass.async_block_till_done()
+    assert stops == ["media_player.ma"]
+    assert plays[-1]["media_content_id"] == "library://radio/7" and plays[-1]["enqueue"] == "play"
+
+
+async def test_ma_ring_siri_stop_detected(hass, monkeypatch):
+    """HomePod/Apple TV per Siri angehalten → MA meldet paused → stopped (überall bestätigt)."""
+    _ma_player(hass)
+    hass.services.async_register("music_assistant", "play_announcement", lambda call: None)
+    monkeypatch.setattr(speaker, "GRACE_MA", 0.05)
+
+    async def play(call: ServiceCall) -> None:
+        hass.states.async_set("media_player.ma", "playing")
+        hass.loop.call_later(0.2, lambda: hass.states.async_set("media_player.ma", "paused"))
+
+    hass.services.async_register("media_player", "play_media", play)
+    assert await speaker.async_ring(hass, "media_player.ma", "http://h/x.mp3", 10.0, "timer_s") == "stopped"
 
 
 def _ma_player(hass, entity_id="media_player.ma"):
@@ -304,7 +368,9 @@ async def test_timer_end_announce_over_ring_and_room(hass, monkeypatch):
     # Klingelton ohne Namensansage, aber Timer eines anderen Displays mit „Raum ansagen“ → gemischt mit Raum
     Hub.devices["d1"]["voice"]["speaker_timer_kind"] = "tone"
     await speaker.async_timer_end(hass, Hub(), "d1", "Pizza", "timer_b", room="Küche")
-    assert said[-1].startswith("Küche: ") and len(rung) == 2
+    assert said[-1] == "Der Timer Pizza ist abgelaufen." or said[-1].endswith("in the Küche is done.") \
+        or said[-1] == "Der Timer Pizza in der Küche ist abgelaufen."
+    assert "Küche" in said[-1] and len(rung) == 2
 
     async def no_mix(*_a):
         return None

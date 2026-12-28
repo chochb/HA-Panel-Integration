@@ -172,16 +172,22 @@ async def async_mix(ffmpeg: str, ring: bytes, speech: bytes) -> bytes:
     import asyncio
     import tempfile
 
-    with tempfile.TemporaryDirectory() as tmp:
+    loop = asyncio.get_running_loop()
+    tmp = await loop.run_in_executor(None, tempfile.mkdtemp)
+    try:
         rp, sp = Path(tmp) / "ring.mp3", Path(tmp) / "speech"
-        rp.write_bytes(ring)
-        sp.write_bytes(speech)
+        await loop.run_in_executor(None, rp.write_bytes, ring)
+        await loop.run_in_executor(None, sp.write_bytes, speech)
         proc = await asyncio.create_subprocess_exec(
             ffmpeg, "-hide_banner", "-loglevel", "error", "-i", str(rp), "-i", str(sp),
             "-filter_complex", mix_filter(), "-map", "[out]", "-ac", "1", "-ar", "44100",
             "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1",
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
         out, err = await asyncio.wait_for(proc.communicate(), 30)
+    finally:
+        import shutil
+
+        await loop.run_in_executor(None, shutil.rmtree, tmp, True)
     if proc.returncode or not out:
         raise RuntimeError(f"ffmpeg {proc.returncode}: {err.decode(errors='replace')[:200]}")
     return out

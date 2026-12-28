@@ -311,11 +311,12 @@ class VoiceTimerEnd:
         ended = LABELS.get(lang, LABELS["en"])[3]
         title = f"{name} · {ended}" if name else f"Timer · {ended}"
         message = _fmt(total) if total else ""
-        self.hass.async_create_task(notifier.async_send(
-            dev_id, message, title,
-            end_data(name, str(item.timer_id), entity_id, total, bool(cfg.get("timer_edge")), lang,
-                     str(cfg.get("timer_sound")) if rings else "off", str(cfg.get("timer_ring")),
-                     timer_sounds.custom_url(cfg))))
+        data = end_data(name, str(item.timer_id), entity_id, total, bool(cfg.get("timer_edge")), lang,
+                        str(cfg.get("timer_sound")) if rings else "off", str(cfg.get("timer_ring")),
+                        timer_sounds.custom_url(cfg))
+        if secs := speaker.speaker_ring_seconds(self.hass, dev):
+            data["speaker_ring_s"] = secs  # ab 3.2.8rc3: App hört auf „Stopp“, solange der Lautsprecher klingelt
+        self.hass.async_create_task(notifier.async_send(dev_id, message, title, data))
 
 
 async def async_action(hass: HomeAssistant, hub: Any, dev_id: str, n: dict[str, Any] | None, action: str,

@@ -2,6 +2,17 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.2.8rc3
+
+Beta. Contains 3.2.8rc2. Best together with app 3.4.7rc2.
+
+### Bug fixes
+
+- **Stopping a timer that rings on a Music Assistant speaker:** the ringing now plays in the player's queue instead of as an announcement. A Music Assistant announcement holds the player until it ends, so *Stop* on the display, by voice or via Siri on the HomePod/Apple TV only took effect afterwards. Music that was playing before starts again after the ringing. The ringing now uses the player's current volume.
+- **Stop by voice when only the speaker rings:** the timer-end notification tells the app how long the speaker rings (`speaker_ring_s`), so the display listens for *Stop* and the wake word even when it stays silent itself (app 3.4.7rc2).
+- **Room in the announcement:** the room is now part of the sentence – “The Pizza timer in the Kitchen is done”, in German with the right preposition (“im Bad”, “in der Küche”, “auf der Terrasse”), otherwise a neutral form (“im Raum …”); also for timers without a name.
+- No more blocking file access in the event loop while mixing ringing and announcement.
+
 ## 3.2.8rc2
 
 Beta. Contains 3.2.8rc1. Best together with app 3.4.7rc1 (older apps keep their 3 s ringing with the known sounds).
@@ -14,7 +25,7 @@ Beta. Contains 3.2.8rc1. Best together with app 3.4.7rc1 (older apps keep their 
 - **Announcement over the ringing:** with *Announce timer name* the speaker starts ringing and the announcement comes on top, the ringing gets quieter while it speaks (one stream, so “Siri, stop” ends both). Needs ffmpeg in Home Assistant (standard); otherwise announcement, then ringing as before.
 - **Stop the ringing from anywhere:** tapping or swiping away the end message, the wake word or “Stop” at the display (app 3.4.7rc1), or stopping the speaker (e.g. “Siri, stop” on a HomePod) ends the ringing on every display and speaker. New event `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice`, `speaker`).
 - **Timers of other displays on their speaker, only where someone is:** with *Show timers of other displays*, a timer end now also follows that display's speaker setting (a speaker shared by several displays rings only once). *Ring only when someone is present* (on by default): a display whose presence reports nobody gets the end message silently and starts ringing if someone enters while it still rings. Without presence nothing changes; the display the timer ran on always rings.
-- **Announce the room:** for timers of other displays the speaker says where the timer ran (“Kitchen: The Pizza timer is done”), on by default.
+- **Announce the room:** for timers of other displays the speaker says where the timer ran (“The Pizza timer in the Kitchen is done”), on by default.
 
 ### Changes
 
