@@ -1513,6 +1513,10 @@
   "Lautsprecher: {0}": "Altavoz: {0}",
   "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Pantalla: como antes. Altavoz: respuestas y avisos solo por el altavoz; en preguntas de seguimiento la pantalla vuelve a escuchar después. Ambos: a la vez. Si el altavoz no está disponible, suena la pantalla.",
   "Ankündigungston": "Tono de aviso",
-  "Wie am Player": "Como el reproductor",
-  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant reproduce un breve tono antes de cada aviso. Desactivado: las respuestas y los avisos del temporizador empiezan aproximadamente dos segundos antes. Como el reproductor: ajuste del reproductor en Music Assistant."
+  "Immer (Einstellung des Players)": "Siempre (ajuste del reproductor)",
+  "Nicht bei Sprachantworten": "No en respuestas de voz",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong (gut 2 Sekunden). Immer: wie am Player in Music Assistant eingestellt. Nicht bei Sprachantworten: Antworten kommen ohne Gong und damit früher, Ansagen aus Automationen behalten ihn. Nie: kein Gong. Für das Timer-Ende gilt „Gong vor Timer-Ende“ in der Karte Timer.": "Music Assistant reproduce un tono breve (algo más de 2 segundos) antes de cada aviso. Siempre: según el ajuste del reproductor en Music Assistant. No en respuestas de voz: las respuestas llegan sin tono y por tanto antes; los avisos de automatizaciones lo conservan. Nunca: sin tono. Para el fin de los temporizadores se aplica «Tono antes del fin del temporizador» en la tarjeta Temporizador.",
+  "Gong vor Timer-Ende": "Tono antes del fin del temporizador",
+  "Wie Ankündigungston": "Como el tono de aviso",
+  "Kurzer Gong von Music Assistant vor der Timer-Meldung am Lautsprecher. Wie Ankündigungston: an, außer der Ankündigungston steht auf Nie (bei Immer entscheidet der Player).": "Tono breve de Music Assistant antes del mensaje del temporizador en el altavoz. Como el tono de aviso: activado, salvo que el tono de aviso esté en Nunca (con Siempre decide el reproductor)."
 }

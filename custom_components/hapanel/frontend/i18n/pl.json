@@ -1513,6 +1513,10 @@
   "Lautsprecher: {0}": "Głośnik: {0}",
   "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Wyświetlacz: jak dotąd. Głośnik: odpowiedzi i komunikaty tylko z głośnika; przy pytaniach uzupełniających wyświetlacz potem znów słucha. Oba: jednocześnie. Gdy głośnik jest niedostępny, gra wyświetlacz.",
   "Ankündigungston": "Sygnał przed komunikatem",
-  "Wie am Player": "Jak w odtwarzaczu",
-  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant odtwarza krótki sygnał przed każdym komunikatem. Wył.: odpowiedzi i komunikaty minutnika zaczynają się około dwóch sekund wcześniej. Jak w odtwarzaczu: ustawienie odtwarzacza w Music Assistant."
+  "Immer (Einstellung des Players)": "Zawsze (ustawienie odtwarzacza)",
+  "Nicht bei Sprachantworten": "Nie przy odpowiedziach głosowych",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong (gut 2 Sekunden). Immer: wie am Player in Music Assistant eingestellt. Nicht bei Sprachantworten: Antworten kommen ohne Gong und damit früher, Ansagen aus Automationen behalten ihn. Nie: kein Gong. Für das Timer-Ende gilt „Gong vor Timer-Ende“ in der Karte Timer.": "Music Assistant odtwarza przed każdym komunikatem krótki sygnał (nieco ponad 2 sekundy). Zawsze: jak ustawiono w odtwarzaczu w Music Assistant. Nie przy odpowiedziach głosowych: odpowiedzi przychodzą bez sygnału, więc szybciej; komunikaty z automatyzacji go zachowują. Nigdy: bez sygnału. Dla końca minutnika obowiązuje „Sygnał przed końcem minutnika” w karcie Minutnik.",
+  "Gong vor Timer-Ende": "Sygnał przed końcem minutnika",
+  "Wie Ankündigungston": "Jak sygnał przed komunikatem",
+  "Kurzer Gong von Music Assistant vor der Timer-Meldung am Lautsprecher. Wie Ankündigungston: an, außer der Ankündigungston steht auf Nie (bei Immer entscheidet der Player).": "Krótki sygnał Music Assistant przed komunikatem minutnika w głośniku. Jak sygnał przed komunikatem: włączony, chyba że sygnał przed komunikatem jest ustawiony na Nigdy (przy Zawsze decyduje odtwarzacz)."
 }

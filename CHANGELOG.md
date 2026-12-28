@@ -3,6 +3,15 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.8rc1
+
+Beta. Contains 3.2.8b9. Works with app 3.3.4 and later; best together with app 3.4.7b9.
+
+### Improvements
+
+- **Pre-announce chime clearer:** *Voice assistant › Output › Pre-announce chime* now offers *Always (player setting)*, *Not for voice replies* and *Never*. *Not for voice replies* plays replies without Music Assistant's chime (sooner), while announcements (`assist_satellite.announce`, start conversation) keep it. Works for voice via HA Panel and via ESPHome.
+- **Chime before timer end:** own row in the *Timer* card (same as announcement chime, on, off) when timer ends go to a Music Assistant speaker.
+
 ## 3.2.8b9
 
 Beta. Contains 3.2.8b8. Works with app 3.3.4 and later; best together with app 3.4.7b9.

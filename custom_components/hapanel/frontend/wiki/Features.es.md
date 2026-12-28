@@ -56,7 +56,7 @@ Más sensibilidad oye voz más baja o lejana, pero se activa más a menudo por e
 
 <!-- /help:voice -->
 
-**Altavoz** (tarjeta *Salida*): respuestas de voz y avisos en un reproductor en lugar de la pantalla, o además. Las preguntas de seguimiento siguen funcionando: la pantalla vuelve a escuchar cuando el altavoz termina. Vale para la voz vía HA Panel y vía ESPHome. Si el altavoz no está disponible, la pantalla reproduce la respuesta. En los reproductores de Music Assistant se puede desactivar el **tono de aviso** (unos 2 s): las respuestas empiezan antes.
+**Altavoz** (tarjeta *Salida*): respuestas de voz y avisos en un reproductor en lugar de la pantalla, o además. Las preguntas de seguimiento siguen funcionando: la pantalla vuelve a escuchar cuando el altavoz termina. Vale para la voz vía HA Panel y vía ESPHome. Si el altavoz no está disponible, la pantalla reproduce la respuesta. En los reproductores de Music Assistant se puede desactivar el **tono de aviso** (unos 2 s), del todo con *Nunca* o con *No en respuestas de voz* solo para las respuestas de voz: las respuestas empiezan antes y los avisos conservan su tono. El fin de los temporizadores tiene su propia fila *Tono antes del fin del temporizador* en la tarjeta *Temporizador*.
 
 ## En detalle
 

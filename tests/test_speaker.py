@@ -184,3 +184,47 @@ async def test_chime_player_keeps_play_media(hass):
     await speaker.async_play(hass, "media_player.ma", ["/api/tts_proxy/x.mp3"])
     assert not ma and len(media) == 1
     assert not speaker.is_music_assistant(hass, "media_player.other")
+
+
+def test_chime_for_announcements_only():
+    """Ab 3.2.8rc1: „announce“ = Gong bei Ansagen/Timer-Ende, Sprachantworten ohne."""
+    assert speaker.chime_for("announce", True) == "on"
+    assert speaker.chime_for("announce", False) == "off"
+    assert speaker.chime_for("player", False) == "player"
+    assert speaker.chime_for("off", True) == "off"
+    assert assist_satellite.config(_dev(speaker_chime="announce"))["speaker_chime"] == "announce"
+
+
+
+def test_timer_chime_own_row():
+    """Ab 3.2.8rc1: Gong vor Timer-Ende eigene Zeile, „follow“ = wie Ankündigungston bei einer Ansage."""
+    assert speaker.timer_chime({}) == "player"
+    assert speaker.timer_chime(_dev(speaker_chime="announce")) == "on"
+    assert speaker.timer_chime(_dev(speaker_chime="off")) == "off"
+    assert speaker.timer_chime(_dev(speaker_chime="off", speaker_timer_chime="on")) == "on"
+    assert speaker.timer_chime(_dev(speaker_chime="player", speaker_timer_chime="off")) == "off"
+    assert assist_satellite.config(_dev(speaker_timer_chime="x"))["speaker_timer_chime"] == "follow"
+
+async def test_is_announcing_reads_satellite_of_display(hass):
+    from unittest.mock import MagicMock
+
+    from homeassistant.components.assist_satellite.const import DATA_COMPONENT
+    from homeassistant.helpers import device_registry as dr
+    from homeassistant.helpers import entity_registry as er
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.hapanel.const import DOMAIN
+
+    assert not speaker.is_announcing(hass, "d1", {})  # ohne assist_satellite
+    entry = MockConfigEntry(domain=DOMAIN)
+    entry.add_to_hass(hass)
+    device = dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, identifiers={(DOMAIN, "d1")})
+    sat = er.async_get(hass).async_get_or_create("assist_satellite", DOMAIN, "d1_sat", device_id=device.id)
+    ent = MagicMock(_is_announcing=False)
+    component = MagicMock()
+    component.get_entity = lambda eid: ent if eid == sat.entity_id else None
+    hass.data[DATA_COMPONENT] = component
+    assert not speaker.is_announcing(hass, "d1", {})
+    ent._is_announcing = True
+    assert speaker.is_announcing(hass, "d1", {})
+    assert not speaker.is_announcing(hass, "d2", {})

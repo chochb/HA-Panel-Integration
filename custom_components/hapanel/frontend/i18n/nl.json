@@ -1513,6 +1513,10 @@
   "Lautsprecher: {0}": "Luidspreker: {0}",
   "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Display: zoals voorheen. Luidspreker: antwoorden en mededelingen alleen via de luidspreker; bij vervolgvragen luistert het display daarna weer. Beide: tegelijk. Is de luidspreker niet bereikbaar, dan speelt het display.",
   "Ankündigungston": "Aankondigingsgeluid",
-  "Wie am Player": "Zoals de speler",
-  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant speelt voor elke aankondiging een kort geluid. Uit: antwoorden en timeraankondigingen beginnen ongeveer twee seconden eerder. Zoals de speler: instelling van de speler in Music Assistant."
+  "Immer (Einstellung des Players)": "Altijd (instelling van de speler)",
+  "Nicht bei Sprachantworten": "Niet bij spraakantwoorden",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong (gut 2 Sekunden). Immer: wie am Player in Music Assistant eingestellt. Nicht bei Sprachantworten: Antworten kommen ohne Gong und damit früher, Ansagen aus Automationen behalten ihn. Nie: kein Gong. Für das Timer-Ende gilt „Gong vor Timer-Ende“ in der Karte Timer.": "Music Assistant speelt voor elke aankondiging een kort geluid (ruim 2 seconden). Altijd: zoals ingesteld op de speler in Music Assistant. Niet bij spraakantwoorden: antwoorden komen zonder geluid en dus eerder; aankondigingen uit automatiseringen houden het. Nooit: geen geluid. Voor het einde van timers geldt „Geluid voor einde timer” in de kaart Timer.",
+  "Gong vor Timer-Ende": "Geluid voor einde timer",
+  "Wie Ankündigungston": "Zoals aankondigingsgeluid",
+  "Kurzer Gong von Music Assistant vor der Timer-Meldung am Lautsprecher. Wie Ankündigungston: an, außer der Ankündigungston steht auf Nie (bei Immer entscheidet der Player).": "Kort geluid van Music Assistant voor de timermelding op de speaker. Zoals aankondigingsgeluid: aan, behalve als het aankondigingsgeluid op Nooit staat (bij Altijd beslist de speler)."
 }

@@ -1513,6 +1513,10 @@
   "Lautsprecher: {0}": "Reproduktor: {0}",
   "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Displej: ako doteraz. Reproduktor: odpovede a oznámenia len z reproduktora; pri doplňujúcich otázkach displej potom znova počúva. Oboje: naraz. Ak je reproduktor nedostupný, hrá displej.",
   "Ankündigungston": "Zvuk pred oznámením",
-  "Wie am Player": "Ako na prehrávači",
-  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant prehrá pred každým oznámením krátky zvuk. Vyp.: odpovede a oznámenia časovača začnú asi o dve sekundy skôr. Ako na prehrávači: nastavenie prehrávača v Music Assistant."
+  "Immer (Einstellung des Players)": "Vždy (nastavenie prehrávača)",
+  "Nicht bei Sprachantworten": "Nie pri hlasových odpovediach",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong (gut 2 Sekunden). Immer: wie am Player in Music Assistant eingestellt. Nicht bei Sprachantworten: Antworten kommen ohne Gong und damit früher, Ansagen aus Automationen behalten ihn. Nie: kein Gong. Für das Timer-Ende gilt „Gong vor Timer-Ende“ in der Karte Timer.": "Music Assistant pred každým oznámením prehrá krátky gong (niečo vyše 2 sekúnd). Vždy: podľa nastavenia prehrávača v Music Assistant. Nie pri hlasových odpovediach: odpovede prídu bez gongu, a teda skôr; oznámenia z automatizácií ho ponechajú. Nikdy: bez gongu. Pre koniec časovača platí „Gong pred koncom časovača“ na karte Časovač.",
+  "Gong vor Timer-Ende": "Gong pred koncom časovača",
+  "Wie Ankündigungston": "Ako gong oznámenia",
+  "Kurzer Gong von Music Assistant vor der Timer-Meldung am Lautsprecher. Wie Ankündigungston: an, außer der Ankündigungston steht auf Nie (bei Immer entscheidet der Player).": "Krátky gong Music Assistant pred hlásením časovača v reproduktore. Ako gong oznámenia: zapnutý, okrem prípadu, keď je gong oznámenia nastavený na Nikdy (pri Vždy rozhoduje prehrávač)."
 }

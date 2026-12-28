@@ -1513,6 +1513,10 @@
   "Lautsprecher: {0}": "Altoparlante: {0}",
   "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Display: come prima. Altoparlante: risposte e annunci solo dall'altoparlante; per le domande successive il display torna poi ad ascoltare. Entrambi: contemporaneamente. Se l'altoparlante non è raggiungibile, suona il display.",
   "Ankündigungston": "Suono di preavviso",
-  "Wie am Player": "Come il lettore",
-  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant riproduce un breve suono prima di ogni annuncio. Spento: risposte e annunci del timer iniziano circa due secondi prima. Come il lettore: impostazione del lettore in Music Assistant."
+  "Immer (Einstellung des Players)": "Sempre (impostazione del lettore)",
+  "Nicht bei Sprachantworten": "Non per le risposte vocali",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong (gut 2 Sekunden). Immer: wie am Player in Music Assistant eingestellt. Nicht bei Sprachantworten: Antworten kommen ohne Gong und damit früher, Ansagen aus Automationen behalten ihn. Nie: kein Gong. Für das Timer-Ende gilt „Gong vor Timer-Ende“ in der Karte Timer.": "Music Assistant riproduce un breve suono (poco più di 2 secondi) prima di ogni annuncio. Sempre: come impostato sul lettore in Music Assistant. Non per le risposte vocali: le risposte arrivano senza suono e quindi prima; gli annunci delle automazioni lo mantengono. Mai: nessun suono. Per la fine dei timer vale «Suono prima della fine del timer» nella scheda Timer.",
+  "Gong vor Timer-Ende": "Suono prima della fine del timer",
+  "Wie Ankündigungston": "Come il suono di preavviso",
+  "Kurzer Gong von Music Assistant vor der Timer-Meldung am Lautsprecher. Wie Ankündigungston: an, außer der Ankündigungston steht auf Nie (bei Immer entscheidet der Player).": "Breve suono di Music Assistant prima del messaggio del timer sull'altoparlante. Come il suono di preavviso: attivo, a meno che il suono di preavviso sia su Mai (con Sempre decide il lettore)."
 }

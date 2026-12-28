@@ -12,9 +12,12 @@ Je Display wählt man in ``voice`` einen ``speaker`` (media_player) und wohin de
   ``both``. Bei ``speaker`` klingelt das Display nicht – außer der Lautsprecher ist nicht erreichbar.
 
 - ``speaker_chime`` (ab 3.2.8b9): Ankündigungston (Vorab-Gong) bei Music-Assistant-Playern: ``player`` (Einstellung
-  des Players, wie bisher), ``off`` oder ``on``. Dann läuft die Ausgabe über ``music_assistant.play_announcement``
+  des Players, wie bisher), ``off``, ``on`` oder (ab 3.2.8rc1) ``announce``: Gong nur bei Ansagen
+  (assist_satellite.announce/start_conversation) und Timer-Ende, Sprachantworten ohne Gong. Dann läuft die Ausgabe über ``music_assistant.play_announcement``
   statt ``media_player.play_media``; ohne Gong beginnt die Antwort spürbar früher. Andere Player: ohne Wirkung.
   Lehnt Music Assistant ab, geht es wie bisher über ``play_media``.
+- ``speaker_timer_chime`` (ab 3.2.8rc1): Gong vor dem Timer-Ende: ``follow`` (wie Ankündigungston bei einer Ansage),
+  ``on`` oder ``off``.
 
 Vorauswahl: Ohne eigene Wahl schlägt die Konfigseite den ersten Medienplayer des Musik-Schoners (``saver.media``) vor.
 """
@@ -35,7 +38,8 @@ _LOGGER = logging.getLogger(__name__)
 
 TARGETS = ("display", "speaker", "both")
 TIMER_KINDS = ("tone", "tts", "both")
-CHIMES = ("player", "off", "on")
+CHIMES = ("player", "off", "on", "announce")
+TIMER_CHIMES = ("follow", "on", "off")
 MA_DOMAIN = "music_assistant"
 TONE_URL = f"{STATIC_URL}/sounds/timer.mp3"
 TONE_SECONDS = 3.6
@@ -76,6 +80,47 @@ def chime_of(dev: dict[str, Any] | None) -> str:
     """Ankündigungston bei Music-Assistant-Playern (ab 3.2.8b9): player, off oder on."""
     c = ((dev or {}).get("voice") or {}).get("speaker_chime")
     return c if c in CHIMES else "player"
+
+
+def chime_for(chime: str, announcement: bool) -> str:
+    """Wirksamer Ankündigungston: ``announce`` = an bei Ansagen/Timer-Ende, aus bei Sprachantworten."""
+    if chime == "announce":
+        return "on" if announcement else "off"
+    return chime
+
+
+def timer_chime(dev: dict[str, Any] | None) -> str:
+    """Gong vor dem Timer-Ende (ab 3.2.8rc1): ``follow`` = wie Ankündigungston (Ansage), sonst ``on``/``off``."""
+    tc = ((dev or {}).get("voice") or {}).get("speaker_timer_chime")
+    if tc in ("on", "off"):
+        return tc
+    return chime_for(chime_of(dev), True)
+
+
+def is_announcing(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None) -> bool:
+    """Läuft gerade eine Ansage (assist_satellite.announce / start_conversation) über den Satelliten dieses Displays –
+    HA-Panel-Satellit oder ESPHome-Gerät? Sonst ist es eine Sprachantwort. HA setzt dafür ``_is_announcing``."""
+    from homeassistant.components.assist_satellite.const import DATA_COMPONENT
+    from homeassistant.helpers import device_registry as dr
+    from homeassistant.helpers import entity_registry as er
+
+    from . import esphome_voice
+
+    component = hass.data.get(DATA_COMPONENT)
+    if component is None:
+        return False
+    devices = set()
+    if (own := dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})) is not None:
+        devices.add(own.id)
+    if (esp := esphome_voice.esphome_device(hass, dev)) is not None:
+        devices.add(esp.id)
+    ent_reg = er.async_get(hass)
+    for device_id in devices:
+        for entry in er.async_entries_for_device(ent_reg, device_id):
+            if entry.domain == "assist_satellite" and (ent := component.get_entity(entry.entity_id)) is not None \
+                    and getattr(ent, "_is_announcing", False):
+                return True
+    return False
 
 
 def is_music_assistant(hass: HomeAssistant, entity_id: str) -> bool:
@@ -261,7 +306,7 @@ async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str)
             urls.append(TONE_URL)
             est.append(TONE_SECONDS)
     try:
-        await async_play(hass, entity_id, urls, message, est, chime_of(dev))
+        await async_play(hass, entity_id, urls, message, est, timer_chime(dev))
     except Exception as err:  # noqa: BLE001
         _LOGGER.warning("Timer-Ende auf %s nicht abspielbar: %s", entity_id, err)
         return False
@@ -281,4 +326,5 @@ async def async_test(hass: HomeAssistant, hub: Any, dev_id: str, entity_id: str)
             est.append(_estimate(message))
     except Exception as err:  # noqa: BLE001
         _LOGGER.info("Lautsprecher-Test ohne Ansage: %s", err)
-    await async_play(hass, entity_id, urls, message, est, chime_of(hub.devices.get(dev_id) if hub else None))
+    chime = chime_for(chime_of(hub.devices.get(dev_id) if hub else None), True)
+    await async_play(hass, entity_id, urls, message, est, chime)

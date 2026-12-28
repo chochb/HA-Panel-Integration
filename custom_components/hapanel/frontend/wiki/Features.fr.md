@@ -56,7 +56,7 @@ Une sensibilité plus haute entend une voix plus faible ou plus lointaine, mais 
 
 <!-- /help:voice -->
 
-**Haut-parleur** (carte *Sortie*) : réponses vocales et annonces sur un lecteur multimédia au lieu de l’écran, ou en plus. Les questions de suivi fonctionnent : l’écran réécoute dès que le haut-parleur a fini. Vaut pour la voix via HA Panel et via ESPHome. Si le haut-parleur est indisponible, l’écran joue la réponse lui-même. Sur les lecteurs Music Assistant, le **carillon d'annonce** (environ 2 s) peut être désactivé : les réponses commencent alors plus tôt.
+**Haut-parleur** (carte *Sortie*) : réponses vocales et annonces sur un lecteur multimédia au lieu de l’écran, ou en plus. Les questions de suivi fonctionnent : l’écran réécoute dès que le haut-parleur a fini. Vaut pour la voix via HA Panel et via ESPHome. Si le haut-parleur est indisponible, l’écran joue la réponse lui-même. Sur les lecteurs Music Assistant, le **carillon d'annonce** (environ 2 s) peut être désactivé, entièrement avec *Jamais* ou avec *Pas pour les réponses vocales* pour les seules réponses vocales : les réponses commencent alors plus tôt, les annonces gardent leur carillon. La fin des minuteurs a sa propre ligne *Carillon avant la fin du minuteur* dans la carte *Minuteur*.
 
 ## En détail
 

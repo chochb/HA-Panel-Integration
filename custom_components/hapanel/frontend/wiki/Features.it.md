@@ -56,7 +56,7 @@ Una sensibilità maggiore sente voci più basse o lontane, ma si attiva più spe
 
 <!-- /help:voice -->
 
-**Altoparlante** (scheda *Uscita*): risposte vocali e annunci su un lettore multimediale al posto del display, o in aggiunta. Le domande successive funzionano: il display torna ad ascoltare appena l’altoparlante ha finito. Vale per la voce tramite HA Panel e tramite ESPHome. Se l’altoparlante non è raggiungibile, il display riproduce la risposta. Sui lettori Music Assistant il **suono di preavviso** (circa 2 s) si può disattivare: le risposte iniziano prima.
+**Altoparlante** (scheda *Uscita*): risposte vocali e annunci su un lettore multimediale al posto del display, o in aggiunta. Le domande successive funzionano: il display torna ad ascoltare appena l’altoparlante ha finito. Vale per la voce tramite HA Panel e tramite ESPHome. Se l’altoparlante non è raggiungibile, il display riproduce la risposta. Sui lettori Music Assistant il **suono di preavviso** (circa 2 s) si può disattivare, del tutto con *Mai* o con *Non per le risposte vocali* solo per le risposte vocali: le risposte iniziano prima, gli annunci mantengono il suono. La fine dei timer ha una riga propria *Suono prima della fine del timer* nella scheda *Timer*.
 
 ## Nel dettaglio
 

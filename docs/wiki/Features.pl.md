@@ -56,7 +56,7 @@ Wyższa czułość słyszy cichszą lub dalszą mowę, ale częściej włącza s
 
 <!-- /help:voice -->
 
-**Głośnik** (karta *Wyjście*): odpowiedzi głosowe i komunikaty na odtwarzaczu zamiast na wyświetlaczu lub dodatkowo. Pytania uzupełniające działają: wyświetlacz znów słucha, gdy głośnik skończy. Dotyczy głosu przez HA Panel i przez ESPHome. Gdy głośnik jest niedostępny, wyświetlacz sam odtwarza odpowiedź. W odtwarzaczach Music Assistant można wyłączyć **sygnał przed komunikatem** (ok. 2 s): odpowiedzi zaczynają się wtedy wcześniej.
+**Głośnik** (karta *Wyjście*): odpowiedzi głosowe i komunikaty na odtwarzaczu zamiast na wyświetlaczu lub dodatkowo. Pytania uzupełniające działają: wyświetlacz znów słucha, gdy głośnik skończy. Dotyczy głosu przez HA Panel i przez ESPHome. Gdy głośnik jest niedostępny, wyświetlacz sam odtwarza odpowiedź. W odtwarzaczach Music Assistant można wyłączyć **sygnał przed komunikatem** (ok. 2 s), całkiem opcją *Nigdy* lub opcją *Nie przy odpowiedziach głosowych* tylko dla odpowiedzi głosowych: odpowiedzi zaczynają się wcześniej, komunikaty zachowują sygnał. Koniec minutnika ma własny wiersz *Sygnał przed końcem minutnika* w karcie *Minutnik*.
 
 ## Szczegóły
 

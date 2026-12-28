@@ -3718,7 +3718,7 @@ class HaPanelPanel extends HTMLElement {
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
       "voice.mic_volume": t("Mikrofonlautstärke"),
-      "voice.speaker": t("Lautsprecher"), "voice.speaker_voice": t("Sprachantworten und Ansagen"), "voice.speaker_timer": t("Timer-Ende auf"), "voice.speaker_timer_kind": t("Am Lautsprecher"), "voice.speaker_chime": t("Ankündigungston"),
+      "voice.speaker": t("Lautsprecher"), "voice.speaker_voice": t("Sprachantworten und Ansagen"), "voice.speaker_timer": t("Timer-Ende auf"), "voice.speaker_timer_kind": t("Am Lautsprecher"), "voice.speaker_chime": t("Ankündigungston"), "voice.speaker_timer_chime": t("Gong vor Timer-Ende"),
       "settings.home_view": t("Startseite"), "settings.zoom": t("Zoom") };
     return own[id] || this._labels.LABEL[k] || k;
   }
@@ -4788,10 +4788,13 @@ class HaPanelPanel extends HTMLElement {
         this._pick(v.speaker_timer || "display", this._speakerTargets(), (x) => save({ speaker_timer: x }))) : null,
       v.speaker && (v.speaker_timer || "display") !== "display" ? this._row(this._t("Am Lautsprecher"), { help: this._t("Gong, Ansage „Der Timer … ist abgelaufen“ mit der Stimme des Assistenten, oder beides.") },
         this._pick(v.speaker_timer_kind || "tone", [["tone", this._t("Gong")], ["tts", this._t("Ansage")], ["both", this._t("Gong und Ansage")]], (x) => save({ speaker_timer_kind: x }))) : null,
+      // ab 3.2.8rc1: Vorab-Gong (Music Assistant) vor dem Timer-Ende, unabhängig von Sprachantworten
+      v.speaker && d.speaker_ma && (v.speaker_timer || "display") !== "display" ? this._row(this._t("Gong vor Timer-Ende"), { help: this._t("Kurzer Gong von Music Assistant vor der Timer-Meldung am Lautsprecher. Wie Ankündigungston: an, außer der Ankündigungston steht auf Nie (bei Immer entscheidet der Player).") },
+        this._pick(v.speaker_timer_chime || "follow", [["follow", this._t("Wie Ankündigungston")], ["on", this._t("An")], ["off", this._t("Aus")]], (x) => save({ speaker_timer_chime: x }))) : null,
       this._row(this._t("Starten ohne Sprache"), { help: this._t("Geste oder Taste: Funktion „Timer starten“ unter Gesten und Tasten. Einstellungsseite des Displays: Timer starten. Automation oder Skript: Aktion timer_list.create_timer mit der Timer-Liste des Displays oder „Timer starten“ von HA Panel. Am Ende kommt das Ereignis hapanel_timer_finished.") },
         wiki("Notifications#timers")),
       this._bpRow("timer", this._t("Blueprint")));
-    return this._sec(card, [...tapT.ids, "voice.timer_mirror", "voice.timer_end", "voice.timer_sound", "voice.timer_ring", "voice.timer_edge", "voice.speaker", "voice.speaker_timer", "voice.speaker_timer_kind"], this._t("Timer"));
+    return this._sec(card, [...tapT.ids, "voice.timer_mirror", "voice.timer_end", "voice.timer_sound", "voice.timer_ring", "voice.timer_edge", "voice.speaker", "voice.speaker_timer", "voice.speaker_timer_kind", "voice.speaker_timer_chime"], this._t("Timer"));
   }
 
   // --- Blueprints (ab 3.2.8b7): je Blueprint eine Zeile dort, wo man ihn braucht; Verwaltung bleibt in HA ---
@@ -5274,8 +5277,8 @@ class HaPanelPanel extends HTMLElement {
           v.speaker ? this._row(this._t("Sprachantworten und Ansagen"), { help: this._t("Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.") },
             this._pick(v.speaker_voice || "display", this._speakerTargets(), (x) => save({ speaker_voice: x }))) : null,
           // ab 3.2.8b9: Vorab-Gong von Music Assistant (aus = Antwort beginnt früher)
-          v.speaker && d.speaker_ma ? this._row(this._t("Ankündigungston"), { help: this._t("Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.") },
-            this._pick(v.speaker_chime || "player", [["player", this._t("Wie am Player")], ["off", this._t("Aus")], ["on", this._t("An")]], (x) => save({ speaker_chime: x }))) : null] },
+          v.speaker && d.speaker_ma ? this._row(this._t("Ankündigungston"), { help: this._t("Music Assistant spielt vor jeder Ansage einen kurzen Gong (gut 2 Sekunden). Immer: wie am Player in Music Assistant eingestellt. Nicht bei Sprachantworten: Antworten kommen ohne Gong und damit früher, Ansagen aus Automationen behalten ihn. Nie: kein Gong. Für das Timer-Ende gilt „Gong vor Timer-Ende“ in der Karte Timer.") },
+            this._pick(v.speaker_chime || "player", [["player", this._t("Immer (Einstellung des Players)")], ["announce", this._t("Nicht bei Sprachantworten")], ["off", this._t("Nie")], ...(v.speaker_chime === "on" ? [["on", this._t("An")]] : [])], (x) => save({ speaker_chime: x }))) : null] },
       ww2 !== "off" ? { id: "ww2", icon: "mdi:account-voice", color: colors[v.color_2] || "var(--purple-color, #926bc7)", title: (d.wake_words || {})[ww2] || this._t("Zweites Aktivwort"),
         ids: ["voice.sensitivity_2", "voice.tone_2", "voice.tone_volume_2", "voice.color_2"],
         sum: [this._t("Empfindlichkeit {0} %", v.sensitivity_2 ?? "–"), v.sound ? toneName(v.tone_2) : this._t("Ton {0}", this._t("aus"))].join(" · "), rows: [

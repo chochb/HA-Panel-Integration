@@ -1513,6 +1513,10 @@
   "Lautsprecher: {0}": "Speaker: {0}",
   "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Display: as before. Speaker: replies and announcements come only from the speaker; for follow-up questions the display listens again afterwards. Both: at the same time. If the speaker is not available, the display plays.",
   "Ankündigungston": "Pre-announce chime",
-  "Wie am Player": "Same as player",
-  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant plays a short chime before every announcement. Off: replies and timer announcements start about two seconds earlier. Same as player: the player's setting in Music Assistant."
+  "Immer (Einstellung des Players)": "Always (player setting)",
+  "Nicht bei Sprachantworten": "Not for voice replies",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong (gut 2 Sekunden). Immer: wie am Player in Music Assistant eingestellt. Nicht bei Sprachantworten: Antworten kommen ohne Gong und damit früher, Ansagen aus Automationen behalten ihn. Nie: kein Gong. Für das Timer-Ende gilt „Gong vor Timer-Ende“ in der Karte Timer.": "Music Assistant plays a short chime (just over 2 seconds) before every announcement. Always: as set on the player in Music Assistant. Not for voice replies: replies come without the chime and therefore sooner; announcements from automations keep it. Never: no chime. For timer ends, “Chime before timer end” in the Timer card applies.",
+  "Gong vor Timer-Ende": "Chime before timer end",
+  "Wie Ankündigungston": "Same as announcement chime",
+  "Kurzer Gong von Music Assistant vor der Timer-Meldung am Lautsprecher. Wie Ankündigungston: an, außer der Ankündigungston steht auf Nie (bei Immer entscheidet der Player).": "Short Music Assistant chime before the timer message on the speaker. Same as announcement chime: on, unless the announcement chime is set to Never (with Always the player decides)."
 }

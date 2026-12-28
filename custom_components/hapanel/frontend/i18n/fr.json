@@ -1513,6 +1513,10 @@
   "Lautsprecher: {0}": "Haut-parleur : {0}",
   "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Écran : comme avant. Haut-parleur : réponses et annonces uniquement sur le haut-parleur ; pour une question de suivi, l'écran réécoute ensuite. Les deux : en même temps. Si le haut-parleur est indisponible, l'écran joue.",
   "Ankündigungston": "Carillon d'annonce",
-  "Wie am Player": "Comme le lecteur",
-  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant joue un court carillon avant chaque annonce. Désactivé : les réponses et annonces de minuteur commencent environ deux secondes plus tôt. Comme le lecteur : réglage du lecteur dans Music Assistant."
+  "Immer (Einstellung des Players)": "Toujours (réglage du lecteur)",
+  "Nicht bei Sprachantworten": "Pas pour les réponses vocales",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong (gut 2 Sekunden). Immer: wie am Player in Music Assistant eingestellt. Nicht bei Sprachantworten: Antworten kommen ohne Gong und damit früher, Ansagen aus Automationen behalten ihn. Nie: kein Gong. Für das Timer-Ende gilt „Gong vor Timer-Ende“ in der Karte Timer.": "Music Assistant joue un court carillon (un peu plus de 2 secondes) avant chaque annonce. Toujours : comme réglé sur le lecteur dans Music Assistant. Pas pour les réponses vocales : les réponses arrivent sans carillon, donc plus tôt ; les annonces des automatisations le gardent. Jamais : aucun carillon. Pour la fin des minuteurs, « Carillon avant la fin du minuteur » de la carte Minuteur s'applique.",
+  "Gong vor Timer-Ende": "Carillon avant la fin du minuteur",
+  "Wie Ankündigungston": "Comme le carillon d'annonce",
+  "Kurzer Gong von Music Assistant vor der Timer-Meldung am Lautsprecher. Wie Ankündigungston: an, außer der Ankündigungston steht auf Nie (bei Immer entscheidet der Player).": "Court carillon de Music Assistant avant le message du minuteur sur le haut-parleur. Comme le carillon d'annonce : activé, sauf si le carillon d'annonce est sur Jamais (avec Toujours, le lecteur décide)."
 }

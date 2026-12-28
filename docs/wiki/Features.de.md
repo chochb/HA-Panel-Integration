@@ -56,7 +56,7 @@ Höhere Empfindlichkeit hört leisere oder entferntere Sprache, löst aber öfte
 
 <!-- /help:voice -->
 
-**Lautsprecher** (Karte *Ausgabe*): Sprachantworten und Ansagen über einen Medienplayer statt am Display oder zusätzlich. Rückfragen gehen weiter: Das Display hört wieder zu, sobald der Lautsprecher fertig ist. Gilt für Sprache über HA Panel und über ESPHome. Ist der Lautsprecher nicht erreichbar, spielt das Display die Antwort selbst. Bei Music-Assistant-Playern lässt sich der **Ankündigungston** (Vorab-Gong, gut 2 s) abschalten: Antworten beginnen dann früher.
+**Lautsprecher** (Karte *Ausgabe*): Sprachantworten und Ansagen über einen Medienplayer statt am Display oder zusätzlich. Rückfragen gehen weiter: Das Display hört wieder zu, sobald der Lautsprecher fertig ist. Gilt für Sprache über HA Panel und über ESPHome. Ist der Lautsprecher nicht erreichbar, spielt das Display die Antwort selbst. Bei Music-Assistant-Playern lässt sich der **Ankündigungston** (Vorab-Gong, gut 2 s) abschalten, mit *Nie* ganz oder mit *Nicht bei Sprachantworten* nur für Sprachantworten: Antworten beginnen dann früher, Ansagen behalten ihren Gong. Für das Timer-Ende gibt es in der Karte *Timer* eine eigene Zeile *Gong vor Timer-Ende*.
 
 ## Im Detail
 

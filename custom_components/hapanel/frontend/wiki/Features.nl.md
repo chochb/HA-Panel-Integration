@@ -56,7 +56,7 @@ Hogere gevoeligheid hoort zachtere of verdere spraak, maar slaat vaker per ongel
 
 <!-- /help:voice -->
 
-**Luidspreker** (kaart *Uitvoer*): spraakantwoorden en mededelingen via een mediaspeler in plaats van, of naast, het display. Vervolgvragen werken: het display luistert weer zodra de luidspreker klaar is. Geldt voor spraak via HA Panel en via ESPHome. Is de luidspreker niet bereikbaar, dan speelt het display het antwoord zelf. Bij Music Assistant-spelers kan het **aankondigingsgeluid** (ruim 2 s) uit: antwoorden beginnen dan eerder.
+**Luidspreker** (kaart *Uitvoer*): spraakantwoorden en mededelingen via een mediaspeler in plaats van, of naast, het display. Vervolgvragen werken: het display luistert weer zodra de luidspreker klaar is. Geldt voor spraak via HA Panel en via ESPHome. Is de luidspreker niet bereikbaar, dan speelt het display het antwoord zelf. Bij Music Assistant-spelers kan het **aankondigingsgeluid** (ruim 2 s) uit, helemaal met *Nooit* of met *Niet bij spraakantwoorden* alleen voor spraakantwoorden: antwoorden beginnen dan eerder, aankondigingen houden hun geluid. Het einde van timers heeft een eigen regel *Geluid voor einde timer* in de kaart *Timer*.
 
 ## In detail
 
