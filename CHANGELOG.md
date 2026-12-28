@@ -2,6 +2,53 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.2.8
+
+**Who set that timer?** – *Timers on every display, voice on every speaker.*
+
+Stable release of 3.2.8b1–3.2.8rc7. Works with app 3.3.4 and later; the new timer, speaker and voice options need app 3.4.7, app 3.4.7 recommended. The timer list per display needs Home Assistant 2026.12 or later.
+
+### New features
+
+- **Voice replies, announcements and timer ends on a speaker:** pick a media player per display (HomePod, Sonos, Music Assistant …; suggested from the music screensaver). *Voice assistant › Output*: display, speaker or both; follow-up questions keep working, for voice via HA Panel and via ESPHome. A speaker shared by several displays rings only once. *Test* plays a chime and a short announcement. If the speaker is not available, the display plays and rings itself.
+- **Timer settings in three cards:** *Timer · Display*, *Timer · Ringing*, *Timer · Starting*, one setting per question. Existing settings carry over.
+  - **Rings on:** *Nowhere*, *Display*, *Speaker* or *Both*.
+  - **Ringtone** for display and speaker with *Listen*: ten AOSP tones (Apache 2.0), the Voice PE timer sound (CC BY 4.0) or your own file (`/local/…`, `/media/…`).
+  - **Ring duration** (short, 30 s, 1, 2, 5 min, until confirmed) and **ring volume** for speakers (20–100 %, restored afterwards).
+  - **Announce timer name:** the announcement comes over the ringing, which gets quieter while it speaks, and names the room – “The Pizza timer in the Kitchen is done”, in German with the right preposition (“im Bad”, “in der Küche”).
+- **Stop the ringing from anywhere:** tapping or swiping the end message, *Stop* or the wake word at a display, or stopping the speaker (e.g. “Siri, stop” on a HomePod) ends it on every display and speaker. New event `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`).
+- **Ring only where someone is:** timers of other displays ring only on displays whose presence reports someone (on by default), and with *Ring here only when someone is present* (per display, off by default) even the display a timer started on stays silent while nobody is there – as long as another display rings. Someone entering while it still rings hears it.
+- **Ringing per mode:** *Rings on*, ringtone, ring duration and ring volume can be set per mode, e.g. *Sleep: Nowhere* silences display and speaker. Modes that use *Timer end sound: Off* keep working.
+- **Timers of other services** (*Timer · Display*, per display): timer helpers, other timer lists (e.g. Voice PE), Google Home, Alexa Media and HOMEii timers show up and ring like HA Panel's own. *Take over from dashboard cards* also brings in end-time sensors of appliances (dishwasher, oven, 3D printer …) with their card settings.
+- **One timer list per display** (`timer_list.<display>_timers`, HA 2026.12+), the central place for timers: voice, automations (`timer_list.create_timer`, `hapanel.start_timer`), gestures, keys and the display's settings page all put their timers there, so they show in timer cards and on phones. A reconnecting display gets the current timers. New websocket op `create` on `hapanel/device/timer`.
+- **Tap on the timer** (per display): *Show buttons*, *Card as pop-up*, *Open page* or *More info*.
+- **Pause and resume** a running timer from its live activity (`HAPANEL_TIMER_PAUSE` / `HAPANEL_TIMER_RESUME`), on the original for mirrored timers.
+- **Tone after speaking** (*Voice assistant › Detection*, per display, off by default): a short tone on the display as soon as HA has detected the end of your sentence. Own tone and volume, adjustable per mode, also as entities.
+- **Blueprints on the settings page:** card *Blueprints* (notification, doorbell, question) and a row in *Timer · Starting*, with what each does, whether it is used, *Open* and *Show*.
+- **Music Assistant chime before announcements:** *Always*, *Not for voice replies* (replies ~2 s sooner, announcements keep the chime) or *Never*.
+
+### Improvements
+
+- **Illustrated guides reworked** (wiki and help window, all 7 languages): one sentence and a picture, numbered setup screenshots, *Typical setups*, details collapsed; diagrams and mode screenshots in every language.
+- **adb on the Shelly Wall Display:** wiki, setup assistant and repair dialogs name the exact labels the display shows (firmware 2.8.7).
+- **Setup wizard and mode presets** now translated in French, Dutch, Spanish, Italian and Polish.
+- **Mode view:** “Standard: …” only appears below rows the mode actually changes.
+- **Voice timers:** names like “den” or “meinen” count as a timer without a name.
+- Wiki *Supported cards*: iframe, `custom:m3-tasks-card`, `custom:apple-hasync-reminders-card` and section `background` added.
+
+### Optimizations
+
+- On a speaker, all ring repeats and the announcement go out as one stream, so music is interrupted only once.
+- No more blocking file access in Home Assistant's event loop when mixing ringing and announcement.
+
+### Bug fixes
+
+- **HA Panel does not start by itself after a reboot** ([Int#71](https://github.com/chochb/HA-Panel-Integration/issues/71), Shelly X2): when the app can't show that it starts itself, the integration checks and repairs the home screen and the vendor's autostart list on connect (at most every 6 hours, `start_check` in the diagnostics). The watchdog stays as fallback.
+- **Timer buttons on Assist timers without a timer list** (HA 2026.12) now use the new TimerManager API instead of failing silently.
+- **Stopping a timer ringing on a Music Assistant speaker** takes effect right away (ringing plays in the queue, music resumes afterwards).
+- **Help window layout:** weather gallery, tables, code blocks and headings; wiki review fixes in all languages.
+- Configuration page: a hidden button no longer shows as “null”.
+
 ## 3.2.8rc7
 
 Beta. Contains 3.2.8rc6. Works with app 3.4.7rc3.
