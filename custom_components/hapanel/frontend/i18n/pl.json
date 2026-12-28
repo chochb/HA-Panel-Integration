@@ -1511,5 +1511,8 @@
   "Gong und Ansage": "Gong i komunikat",
   "Ausgabe": "Wyjście",
   "Lautsprecher: {0}": "Głośnik: {0}",
-  "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Wyświetlacz: jak dotąd. Głośnik: odpowiedzi i komunikaty tylko z głośnika; przy pytaniach uzupełniających wyświetlacz potem znów słucha. Oba: jednocześnie. Gdy głośnik jest niedostępny, gra wyświetlacz."
+  "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Wyświetlacz: jak dotąd. Głośnik: odpowiedzi i komunikaty tylko z głośnika; przy pytaniach uzupełniających wyświetlacz potem znów słucha. Oba: jednocześnie. Gdy głośnik jest niedostępny, gra wyświetlacz.",
+  "Ankündigungston": "Sygnał przed komunikatem",
+  "Wie am Player": "Jak w odtwarzaczu",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant odtwarza krótki sygnał przed każdym komunikatem. Wył.: odpowiedzi i komunikaty minutnika zaczynają się około dwóch sekund wcześniej. Jak w odtwarzaczu: ustawienie odtwarzacza w Music Assistant."
 }

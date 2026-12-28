@@ -1511,5 +1511,8 @@
   "Gong und Ansage": "Campanada y aviso",
   "Ausgabe": "Salida",
   "Lautsprecher: {0}": "Altavoz: {0}",
-  "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Pantalla: como antes. Altavoz: respuestas y avisos solo por el altavoz; en preguntas de seguimiento la pantalla vuelve a escuchar después. Ambos: a la vez. Si el altavoz no está disponible, suena la pantalla."
+  "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Pantalla: como antes. Altavoz: respuestas y avisos solo por el altavoz; en preguntas de seguimiento la pantalla vuelve a escuchar después. Ambos: a la vez. Si el altavoz no está disponible, suena la pantalla.",
+  "Ankündigungston": "Tono de aviso",
+  "Wie am Player": "Como el reproductor",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant reproduce un breve tono antes de cada aviso. Desactivado: las respuestas y los avisos del temporizador empiezan aproximadamente dos segundos antes. Como el reproductor: ajuste del reproductor en Music Assistant."
 }

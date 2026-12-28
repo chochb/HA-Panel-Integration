@@ -11,6 +11,11 @@ Je Display wählt man in ``voice`` einen ``speaker`` (media_player) und wohin de
   ``speaker`` oder ``both``; ``speaker_timer_kind`` = ``tone`` (Gong), ``tts`` („Der Timer Pizza ist abgelaufen“) oder
   ``both``. Bei ``speaker`` klingelt das Display nicht – außer der Lautsprecher ist nicht erreichbar.
 
+- ``speaker_chime`` (ab 3.2.8b9): Ankündigungston (Vorab-Gong) bei Music-Assistant-Playern: ``player`` (Einstellung
+  des Players, wie bisher), ``off`` oder ``on``. Dann läuft die Ausgabe über ``music_assistant.play_announcement``
+  statt ``media_player.play_media``; ohne Gong beginnt die Antwort spürbar früher. Andere Player: ohne Wirkung.
+  Lehnt Music Assistant ab, geht es wie bisher über ``play_media``.
+
 Vorauswahl: Ohne eigene Wahl schlägt die Konfigseite den ersten Medienplayer des Musik-Schoners (``saver.media``) vor.
 """
 
@@ -30,6 +35,8 @@ _LOGGER = logging.getLogger(__name__)
 
 TARGETS = ("display", "speaker", "both")
 TIMER_KINDS = ("tone", "tts", "both")
+CHIMES = ("player", "off", "on")
+MA_DOMAIN = "music_assistant"
 TONE_URL = f"{STATIC_URL}/sounds/timer.mp3"
 TONE_SECONDS = 3.6
 START_WAIT = 5.0  # so lange warten, bis der Lautsprecher „playing“ meldet
@@ -63,6 +70,20 @@ def suggestion(dev: dict[str, Any] | None) -> str:
         if isinstance(e, str) and e.startswith("media_player."):
             return e
     return ""
+
+
+def chime_of(dev: dict[str, Any] | None) -> str:
+    """Ankündigungston bei Music-Assistant-Playern (ab 3.2.8b9): player, off oder on."""
+    c = ((dev or {}).get("voice") or {}).get("speaker_chime")
+    return c if c in CHIMES else "player"
+
+
+def is_music_assistant(hass: HomeAssistant, entity_id: str) -> bool:
+    """Gehört der Player zu Music Assistant (und gibt es dessen Ansage-Dienst)?"""
+    from homeassistant.helpers import entity_registry as er
+
+    entry = er.async_get(hass).async_get(entity_id) if entity_id else None
+    return entry is not None and entry.platform == MA_DOMAIN and hass.services.has_service(MA_DOMAIN, "play_announcement")
 
 
 def available(hass: HomeAssistant, entity_id: str) -> bool:
@@ -129,11 +150,12 @@ async def _wait_done(hass: HomeAssistant, entity_id: str, was_playing: bool, est
 
 
 async def async_play(hass: HomeAssistant, entity_id: str, urls: list[str], text: str = "",
-                     estimates: list[float] | None = None) -> None:
+                     estimates: list[float] | None = None, chime: str = "player") -> None:
     """Adressen nacheinander auf dem Lautsprecher abspielen und warten, bis er fertig ist.
 
     Relative Adressen (TTS-Proxy, statische Dateien) macht HA absolut. Kann der Player Ansagen
     (MEDIA_ANNOUNCE), läuft es als Ansage: Musik wird leiser bzw. unterbrochen und läuft danach weiter.
+    ``chime`` off/on bei Music-Assistant-Playern: über music_assistant.play_announcement mit/ohne Vorab-Gong.
     Fehler (nicht erreichbar, Dienst lehnt ab) gehen als HomeAssistantError an den Aufrufer."""
     from homeassistant.components.media_player import (
         MediaPlayerEntityFeature,
@@ -145,15 +167,32 @@ async def async_play(hass: HomeAssistant, entity_id: str, urls: list[str], text:
     if st is None or st.state in (STATE_UNAVAILABLE, STATE_UNKNOWN):
         raise HomeAssistantError(f"{entity_id} is not available")
     announce = bool(int(st.attributes.get("supported_features") or 0) & MediaPlayerEntityFeature.MEDIA_ANNOUNCE)
+    use_ma = chime in ("off", "on") and is_music_assistant(hass, entity_id)
     for i, url in enumerate(u for u in urls if u):
         was_playing = (cur := hass.states.get(entity_id)) is not None and cur.state == STATE_PLAYING
-        data: dict[str, Any] = {"entity_id": entity_id, "media_content_type": "music",
-                                "media_content_id": async_process_play_media_url(hass, url)}
-        if announce:
-            data["announce"] = True
-        await hass.services.async_call("media_player", "play_media", data, blocking=True)
+        media = async_process_play_media_url(hass, url)
         est = estimates[i] if estimates and i < len(estimates) else _estimate(text if i == len(urls) - 1 else "")
-        await _wait_done(hass, entity_id, was_playing, est)
+        # Zuhören schon vor dem Abspielen: Music Assistant kehrt bei play_announcement evtl. erst nach der Ansage zurück
+        waiter = hass.async_create_task(_wait_done(hass, entity_id, was_playing, est))
+        await asyncio.sleep(0)  # Zustands-Abo steht, bevor der Player loslegt
+        try:
+            if use_ma:
+                try:
+                    await hass.services.async_call(MA_DOMAIN, "play_announcement", {
+                        "entity_id": entity_id, "url": media, "use_pre_announce": chime == "on"}, blocking=True)
+                    await waiter
+                    continue
+                except Exception as err:  # noqa: BLE001 – Rückfall auf den bisherigen Weg
+                    _LOGGER.info("Music-Assistant-Ansage auf %s nicht möglich, nehme play_media: %s", entity_id, err)
+                    use_ma = False
+            data: dict[str, Any] = {"entity_id": entity_id, "media_content_type": "music", "media_content_id": media}
+            if announce:
+                data["announce"] = True
+            await hass.services.async_call("media_player", "play_media", data, blocking=True)
+            await waiter
+        finally:
+            if not waiter.done():
+                waiter.cancel()
 
 
 def _pipeline_tts(hass: HomeAssistant, dev_id: str) -> tuple[str, str, dict[str, Any]] | None:
@@ -222,7 +261,7 @@ async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str)
             urls.append(TONE_URL)
             est.append(TONE_SECONDS)
     try:
-        await async_play(hass, entity_id, urls, message, est)
+        await async_play(hass, entity_id, urls, message, est, chime_of(dev))
     except Exception as err:  # noqa: BLE001
         _LOGGER.warning("Timer-Ende auf %s nicht abspielbar: %s", entity_id, err)
         return False
@@ -242,4 +281,4 @@ async def async_test(hass: HomeAssistant, hub: Any, dev_id: str, entity_id: str)
             est.append(_estimate(message))
     except Exception as err:  # noqa: BLE001
         _LOGGER.info("Lautsprecher-Test ohne Ansage: %s", err)
-    await async_play(hass, entity_id, urls, message, est)
+    await async_play(hass, entity_id, urls, message, est, chime_of(hub.devices.get(dev_id) if hub else None))

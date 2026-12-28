@@ -109,6 +109,8 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         # ab 3.2.8b8: Lautsprecher – Vorschlag aus dem Musik-Schoner und ob er gerade erreichbar ist
         "speaker_suggest": speaker.suggestion(dev),
         "speaker_ok": speaker.available(hass, speaker.speaker_of(dev)),
+        # ab 3.2.8b9: Zeile „Ankündigungston“ nur bei Music-Assistant-Playern
+        "speaker_ma": speaker.is_music_assistant(hass, speaker.speaker_of(dev)),
         # ab 0.51.0 (HP-091): Entitäten des Displays für die Bereiche Anzeige, Bildschirm, Wartung, Diagnose
         "entities": layout.entities(hass, dev_id),
         # ab 0.51.1: Einstellungen nur der Seitenleiste (ohne Entität) mit Wert und Rahmen

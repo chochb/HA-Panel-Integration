@@ -965,7 +965,7 @@ class DeviceHub:
         from . import speaker as _speaker
 
         for key, allowed in (("speaker_voice", _speaker.TARGETS), ("speaker_timer", _speaker.TARGETS),
-                             ("speaker_timer_kind", _speaker.TIMER_KINDS)):
+                             ("speaker_timer_kind", _speaker.TIMER_KINDS), ("speaker_chime", _speaker.CHIMES)):
             if changes.get(key) in allowed:
                 cfg[key] = changes[key]
         # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (Verstärkung, Rauschunterdrückung, Lautstärke)

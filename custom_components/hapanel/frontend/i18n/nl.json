@@ -1511,5 +1511,8 @@
   "Gong und Ansage": "Gong en mededeling",
   "Ausgabe": "Uitvoer",
   "Lautsprecher: {0}": "Luidspreker: {0}",
-  "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Display: zoals voorheen. Luidspreker: antwoorden en mededelingen alleen via de luidspreker; bij vervolgvragen luistert het display daarna weer. Beide: tegelijk. Is de luidspreker niet bereikbaar, dan speelt het display."
+  "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Display: zoals voorheen. Luidspreker: antwoorden en mededelingen alleen via de luidspreker; bij vervolgvragen luistert het display daarna weer. Beide: tegelijk. Is de luidspreker niet bereikbaar, dan speelt het display.",
+  "Ankündigungston": "Aankondigingsgeluid",
+  "Wie am Player": "Zoals de speler",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant speelt voor elke aankondiging een kort geluid. Uit: antwoorden en timeraankondigingen beginnen ongeveer twee seconden eerder. Zoals de speler: instelling van de speler in Music Assistant."
 }

@@ -3,6 +3,14 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.8b9
+
+Beta. Contains 3.2.8b8. Works with app 3.3.4 and later; best together with app 3.4.7b9.
+
+### Improvements
+
+- **Faster voice replies on Music Assistant speakers:** new row *Voice assistant › Output › Pre-announce chime* (same as player, off, on). Off skips Music Assistant's ~2 s chime before each reply, announcement and timer announcement. Output then goes through `music_assistant.play_announcement`; if Music Assistant refuses, it falls back to the previous way. Other players are unchanged.
+
 ## 3.2.8b8
 
 Beta. Contains 3.2.8b7. Works with app 3.3.4 and later; best together with app 3.4.7b8.

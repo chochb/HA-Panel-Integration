@@ -12,7 +12,9 @@ def _dev(**voice):
 def test_config_defaults_and_validation():
     cfg = assist_satellite.config(_dev())
     assert cfg["speaker"] == "" and cfg["speaker_voice"] == "display" and cfg["speaker_timer"] == "display"
-    assert cfg["speaker_timer_kind"] == "tone"
+    assert cfg["speaker_timer_kind"] == "tone" and cfg["speaker_chime"] == "player"
+    assert assist_satellite.config(_dev(speaker_chime="off"))["speaker_chime"] == "off"
+    assert assist_satellite.config(_dev(speaker_chime="x"))["speaker_chime"] == "player"
     cfg = assist_satellite.config(_dev(speaker="light.x", speaker_voice="loud", speaker_timer="both", speaker_timer_kind="x"))
     assert cfg["speaker"] == "" and cfg["speaker_voice"] == "display" and cfg["speaker_timer"] == "both"
     assert cfg["speaker_timer_kind"] == "tone"
@@ -80,7 +82,7 @@ async def test_timer_end_tone_on_speaker(hass, monkeypatch):
     hass.states.async_set("media_player.bad", "idle")
     played: list = []
 
-    async def fake_play(hass_, entity_id, urls, text="", estimates=None):
+    async def fake_play(hass_, entity_id, urls, text="", estimates=None, chime="player"):
         played.append((entity_id, urls))
 
     monkeypatch.setattr(speaker, "async_play", fake_play)
@@ -109,3 +111,76 @@ async def test_wait_ends_by_duration_when_player_stays_playing(hass):
     t = time.monotonic()
     await speaker._wait_done(hass, "media_player.x", False, 2.0)
     assert time.monotonic() - t < 4
+
+
+def _ma_player(hass, entity_id="media_player.ma"):
+    hass.config.internal_url = "http://ha.local:8123"
+    from homeassistant.helpers import entity_registry as er
+
+    er.async_get(hass).async_get_or_create("media_player", "music_assistant", "ma1", suggested_object_id="ma")
+    hass.states.async_set(entity_id, "idle", {"supported_features": 0})
+
+
+async def test_ma_chime_off_uses_play_announcement(hass):
+    """Ab 3.2.8b9: Ankündigungston aus → music_assistant.play_announcement ohne Vorab-Gong; Dienst kehrt erst nach der
+    Ansage zurück, das Warten läuft trotzdem nicht doppelt."""
+    hass.config.internal_url = "http://ha.local:8123"
+    _ma_player(hass)
+    calls: list[ServiceCall] = []
+
+    async def announce(call: ServiceCall) -> None:
+        calls.append(call)
+        hass.states.async_set("media_player.ma", "playing")
+        await __import__("asyncio").sleep(0.05)
+        hass.states.async_set("media_player.ma", "idle")
+
+    hass.services.async_register("music_assistant", "play_announcement", announce)
+    assert speaker.is_music_assistant(hass, "media_player.ma")
+    import time
+
+    t0 = time.monotonic()
+    await speaker.async_play(hass, "media_player.ma", ["/api/tts_proxy/abc.mp3"], "Hallo", chime="off")
+    assert time.monotonic() - t0 < 2
+    assert len(calls) == 1
+    assert calls[0].data["use_pre_announce"] is False
+    assert calls[0].data["url"].startswith("http://ha.local:8123/api/tts_proxy/abc.mp3")
+
+
+async def test_ma_failure_falls_back_to_play_media(hass):
+    from homeassistant.exceptions import HomeAssistantError
+
+    _ma_player(hass)
+    media: list[ServiceCall] = []
+
+    async def announce(call: ServiceCall) -> None:
+        raise HomeAssistantError("nope")
+
+    async def play(call: ServiceCall) -> None:
+        media.append(call)
+        hass.states.async_set("media_player.ma", "playing")
+        hass.loop.call_later(0.05, lambda: hass.states.async_set("media_player.ma", "idle"))
+
+    hass.services.async_register("music_assistant", "play_announcement", announce)
+    hass.services.async_register("media_player", "play_media", play)
+    await speaker.async_play(hass, "media_player.ma", ["/api/tts_proxy/x.mp3"], chime="on")
+    assert len(media) == 1
+
+
+async def test_chime_player_keeps_play_media(hass):
+    _ma_player(hass)
+    ma: list = []
+    media: list = []
+
+    async def announce(call: ServiceCall) -> None:
+        ma.append(call)
+
+    async def play(call: ServiceCall) -> None:
+        media.append(call)
+        hass.states.async_set("media_player.ma", "playing")
+        hass.loop.call_later(0.05, lambda: hass.states.async_set("media_player.ma", "idle"))
+
+    hass.services.async_register("music_assistant", "play_announcement", announce)
+    hass.services.async_register("media_player", "play_media", play)
+    await speaker.async_play(hass, "media_player.ma", ["/api/tts_proxy/x.mp3"])
+    assert not ma and len(media) == 1
+    assert not speaker.is_music_assistant(hass, "media_player.other")

@@ -1511,5 +1511,8 @@
   "Gong und Ansage": "Gong e annuncio",
   "Ausgabe": "Uscita",
   "Lautsprecher: {0}": "Altoparlante: {0}",
-  "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Display: come prima. Altoparlante: risposte e annunci solo dall'altoparlante; per le domande successive il display torna poi ad ascoltare. Entrambi: contemporaneamente. Se l'altoparlante non è raggiungibile, suona il display."
+  "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Display: come prima. Altoparlante: risposte e annunci solo dall'altoparlante; per le domande successive il display torna poi ad ascoltare. Entrambi: contemporaneamente. Se l'altoparlante non è raggiungibile, suona il display.",
+  "Ankündigungston": "Suono di preavviso",
+  "Wie am Player": "Come il lettore",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant riproduce un breve suono prima di ogni annuncio. Spento: risposte e annunci del timer iniziano circa due secondi prima. Come il lettore: impostazione del lettore in Music Assistant."
 }

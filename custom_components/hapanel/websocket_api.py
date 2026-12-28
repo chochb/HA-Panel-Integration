@@ -537,7 +537,7 @@ async def ws_device_speaker(hass: HomeAssistant, connection: websocket_api.Activ
         connection.send_error(msg["id"], "no_speaker", "No speaker selected or speaker not available")
         return
     try:
-        await speaker.async_play(hass, entity_id, msg["urls"], msg["text"])
+        await speaker.async_play(hass, entity_id, msg["urls"], msg["text"], chime=speaker.chime_of(dev))
     except (HomeAssistantError, vol.Invalid) as err:
         _LOGGER.warning("Lautsprecher %s für %s: %s", entity_id, msg["device_id"], err)
         connection.send_error(msg["id"], "speaker_failed", str(err))

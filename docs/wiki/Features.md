@@ -56,7 +56,7 @@ Higher sensitivity hears quieter or more distant speech but triggers by mistake 
 
 <!-- /help:voice -->
 
-**Speaker** (card *Output*): voice replies and announcements on a media player instead of, or together with, the display. Follow-up questions keep working: the display listens again once the speaker has finished. Works with voice via HA Panel and via ESPHome. If the speaker is not available, the display plays the answer itself.
+**Speaker** (card *Output*): voice replies and announcements on a media player instead of, or together with, the display. Follow-up questions keep working: the display listens again once the speaker has finished. Works with voice via HA Panel and via ESPHome. If the speaker is not available, the display plays the answer itself. On Music Assistant players the **pre-announce chime** (about 2 s) can be switched off, so replies start sooner.
 
 ## In detail
 

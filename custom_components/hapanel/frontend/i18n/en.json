@@ -1511,5 +1511,8 @@
   "Gong und Ansage": "Chime and announcement",
   "Ausgabe": "Output",
   "Lautsprecher: {0}": "Speaker: {0}",
-  "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Display: as before. Speaker: replies and announcements come only from the speaker; for follow-up questions the display listens again afterwards. Both: at the same time. If the speaker is not available, the display plays."
+  "Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.": "Display: as before. Speaker: replies and announcements come only from the speaker; for follow-up questions the display listens again afterwards. Both: at the same time. If the speaker is not available, the display plays.",
+  "Ankündigungston": "Pre-announce chime",
+  "Wie am Player": "Same as player",
+  "Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.": "Music Assistant plays a short chime before every announcement. Off: replies and timer announcements start about two seconds earlier. Same as player: the player's setting in Music Assistant."
 }

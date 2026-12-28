@@ -3718,7 +3718,7 @@ class HaPanelPanel extends HTMLElement {
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
       "voice.mic_volume": t("Mikrofonlautstärke"),
-      "voice.speaker": t("Lautsprecher"), "voice.speaker_voice": t("Sprachantworten und Ansagen"), "voice.speaker_timer": t("Timer-Ende auf"), "voice.speaker_timer_kind": t("Am Lautsprecher"),
+      "voice.speaker": t("Lautsprecher"), "voice.speaker_voice": t("Sprachantworten und Ansagen"), "voice.speaker_timer": t("Timer-Ende auf"), "voice.speaker_timer_kind": t("Am Lautsprecher"), "voice.speaker_chime": t("Ankündigungston"),
       "settings.home_view": t("Startseite"), "settings.zoom": t("Zoom") };
     return own[id] || this._labels.LABEL[k] || k;
   }
@@ -5267,12 +5267,15 @@ class HaPanelPanel extends HTMLElement {
           (v.visual || "off") !== "off" ? this._eyed(this._row(this._t("Farbe"), { help: this._t("Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde") },
             this._pick(v.color || "blue", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color: x }))), d, "voice_color") : null] },
       // ab 3.2.8b8 (App ab 3.4.7b8): Antworten und Ansagen auf dem Lautsprecher des Displays
-      { id: "output", icon: "mdi:speaker", color: "var(--green-color, #4caf50)", title: this._t("Ausgabe"), ids: ["voice.speaker", "voice.speaker_voice"],
+      { id: "output", icon: "mdi:speaker", color: "var(--green-color, #4caf50)", title: this._t("Ausgabe"), ids: ["voice.speaker", "voice.speaker_voice", "voice.speaker_chime"],
         sum: v.speaker && (v.speaker_voice || "display") !== "display"
           ? this._t("Lautsprecher: {0}", this._hass.states[v.speaker]?.attributes?.friendly_name || v.speaker) : this._t("Display"), rows: [
           this._speakerRow(d),
           v.speaker ? this._row(this._t("Sprachantworten und Ansagen"), { help: this._t("Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.") },
-            this._pick(v.speaker_voice || "display", this._speakerTargets(), (x) => save({ speaker_voice: x }))) : null] },
+            this._pick(v.speaker_voice || "display", this._speakerTargets(), (x) => save({ speaker_voice: x }))) : null,
+          // ab 3.2.8b9: Vorab-Gong von Music Assistant (aus = Antwort beginnt früher)
+          v.speaker && d.speaker_ma ? this._row(this._t("Ankündigungston"), { help: this._t("Music Assistant spielt vor jeder Ansage einen kurzen Gong. Aus: Antworten und Timer-Ansagen beginnen etwa zwei Sekunden früher. Wie am Player: Einstellung des Players in Music Assistant.") },
+            this._pick(v.speaker_chime || "player", [["player", this._t("Wie am Player")], ["off", this._t("Aus")], ["on", this._t("An")]], (x) => save({ speaker_chime: x }))) : null] },
       ww2 !== "off" ? { id: "ww2", icon: "mdi:account-voice", color: colors[v.color_2] || "var(--purple-color, #926bc7)", title: (d.wake_words || {})[ww2] || this._t("Zweites Aktivwort"),
         ids: ["voice.sensitivity_2", "voice.tone_2", "voice.tone_volume_2", "voice.color_2"],
         sum: [this._t("Empfindlichkeit {0} %", v.sensitivity_2 ?? "–"), v.sound ? toneName(v.tone_2) : this._t("Ton {0}", this._t("aus"))].join(" · "), rows: [
