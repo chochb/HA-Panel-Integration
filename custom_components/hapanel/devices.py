@@ -908,7 +908,7 @@ class DeviceHub:
         if "timer_ring_at" in changes:
             from . import timer_sounds
 
-            changes = {**changes, **timer_sounds.ring_at_changes(str(changes["timer_ring_at"]), cfg)}
+            changes = {**changes, **timer_sounds.ring_at_changes(str(changes["timer_ring_at"]), {**cfg, **changes})}
         for key in ("enabled", "sound", "paused"):
             if key in changes:
                 cfg[key] = bool(changes[key])

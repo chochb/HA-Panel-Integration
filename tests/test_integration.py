@@ -2766,7 +2766,8 @@ async def test_voice_ring_at_saved(hass: HomeAssistant, hass_ws_client) -> None:
     steps = [({"speaker": "media_player.hp", "timer_sound": "oxygen", "timer_mirror_room": False}, None),
              ({"timer_ring_at": "none"}, ("off", "display")), ({"timer_ring_at": "speaker"}, ("default", "speaker")),
              ({"timer_sound": "helium"}, ("helium", "speaker")), ({"timer_ring_at": "both"}, ("helium", "both")),
-             ({"timer_ring_at": "display"}, ("helium", "display"))]
+             ({"timer_ring_at": "display"}, ("helium", "display")),
+             ({"timer_ring_at": "speaker", "timer_sound": "argon"}, ("argon", "speaker"))]  # beides in einem Schritt
     for i, (changes, want) in enumerate(steps, 1):
         await ws.send_json({"id": i, "type": "hapanel/config/voice", "device_id": "az", "changes": changes})
         res = await ws.receive_json()
