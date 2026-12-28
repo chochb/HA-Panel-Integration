@@ -1792,11 +1792,14 @@ async def test_voice_tone_and_preview(hass: HomeAssistant, hass_ws_client) -> No
     await hass.async_block_till_done()
     ws = await hass_ws_client(hass)
     await ws.send_json({"id": 1, "type": "hapanel/config/voice", "device_id": "az",
-                        "changes": {"enabled": True, "tone": "robot", "tone_volume": 45, "visual": "edge", "color": "green"}})
+                        "changes": {"enabled": True, "tone": "robot", "tone_volume": 45, "visual": "edge", "color": "green",
+                                    "think_tone": "ack", "think_tone_volume": 55}})
     res = await ws.receive_json()
     assert res["success"], res
     assert res["result"]["voice"]["tone"] == "robot" and res["result"]["voice"]["tone_volume"] == 45
     assert res["result"]["voice_tones"][0] == "blip"
+    assert res["result"]["voice"]["think_tone"] == "ack" and res["result"]["voice"]["think_tone_volume"] == 55
+    assert res["result"]["voice_think_tones"][0] == "off"
     msg = await device.receive_json()
     while msg.get("event", {}).get("type") != "voice_config":
         msg = await device.receive_json()

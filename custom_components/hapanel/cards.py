@@ -50,7 +50,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
     "layout": {"saver": ("positions", "sizes")},
     "gestures": {"gestures": ("list", "keys")},
     "badges": {"badges": BADGE_KEYS},
-    "voice": {"voice": ("enabled", "wake_word", "sensitivity", "sound", "tone", "tone_volume", "visual", "color",
+    "voice": {"voice": ("enabled", "wake_word", "sensitivity", "sound", "tone", "tone_volume", "think_tone", "think_tone_volume", "visual", "color",
                         "wake_word_2", "sensitivity_2", "tone_2", "tone_volume_2", "color_2", "custom_url",
                         "auto_gain", "noise_suppression", "mic_volume", "speaker", "speaker_voice", "speaker_chime")},
     # ab 3.2.7b3: eigene Karte „Timer“ im Bereich Timer & Live-Aktivitäten (Schlüssel bleiben in voice)

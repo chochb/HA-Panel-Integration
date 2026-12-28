@@ -109,7 +109,7 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "wake_words": assist_satellite.wake_words(dev),
         "voice_custom": {**(dev.get("voice_custom") or {}), "state": assist_satellite.custom_state(dev)},
         "voice_esp": esphome_voice.esp_info(hass, dev),  # ab 3.2.2b1
-        "voice_tones": list(assist_satellite.TONES),
+        "voice_tones": list(assist_satellite.TONES), "voice_think_tones": list(assist_satellite.THINK_TONES),
         "voice_colors": assist_satellite.COLORS,
         # ab 3.2.8b8: Lautsprecher – Vorschlag aus dem Musik-Schoner und ob er gerade erreichbar ist
         "speaker_suggest": speaker.suggestion(dev),
@@ -491,7 +491,7 @@ async def ws_config_voice(hass: HomeAssistant, connection: websocket_api.ActiveC
 
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/voice_preview", vol.Required("device_id"): str,
-                                  vol.Required("tone"): vol.In((*assist_satellite.TONES, "default", "alarm")),
+                                  vol.Required("tone"): vol.In((*assist_satellite.TONES, "ack", "soft", "default", "alarm")),
                                   vol.Optional("volume", default=100): vol.All(int, vol.Range(min=0, max=100))})
 @callback
 def ws_config_voice_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:

@@ -213,6 +213,19 @@
           "click": "Klik"
         }
       },
+      "voice_think_tone": {
+        "name": "Toon na het spreken",
+        "state": {
+          "off": "Uit",
+          "ack": "Begrepen",
+          "soft": "Zacht",
+          "blip": "Blip",
+          "chime": "Twee-tonig belletje",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
       "voice_visual": {
         "name": "Visuele aanwijzing spraakassistent",
         "state": {
@@ -521,6 +534,9 @@
       },
       "voice_tone_volume": {
         "name": "Volume activeringswoord-toon"
+      },
+      "voice_think_tone_volume": {
+        "name": "Volume toon na het spreken"
       },
       "voice_sensitivity_2": {
         "name": "Gevoeligheid activeringswoord 2"

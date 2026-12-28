@@ -145,7 +145,7 @@ const MODE_KEYS = { brightness: "Helligkeit", auto_brightness: "Automatische Hel
   wake_on_touch: "Berührung", proximity_action: "Annäherung", home_on_wake: "Startseite", saver_enabled: "Bildschirmschoner", saver_content: "Schoner-Inhalt",
   saver_after: "Schoner nach", saver_dim: "Schoner-Helligkeit", saver_photo_interval: "Bildwechsel", saver_weather_fx: "Wetter-Effekte",
   notification_action: "Mitteilung", notify_mute: "Mitteilungen stumm", live_badges: "Live-Badges", live_saver: "Live-Badges im Schoner",
-  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_pause: "Sprache pausiert", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort", voice_timer_sound: "Ton bei Timer-Ende",
+  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_pause: "Sprache pausiert", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort", voice_think_tone: "Ton nach dem Sprechen", voice_timer_sound: "Ton bei Timer-Ende",
   theme_mode: "Hell/Dunkel", theme: "Theme", header: "Titelleiste", dashboard: "Dashboard", presence_absent: "Bei Abwesenheit", presence_present: "Bei Anwesenheit" };
 const MODE_OPT = { clock: "Uhr", photos: "Fotos", dashboard: "Dashboard", off: "Aus", none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const MODE_COLORS = ["#7e57c2", "#5e35b1", "#1e88e5", "#00897b", "#43a047", "#fb8c00", "#e53935", "#757575"];
@@ -2805,6 +2805,9 @@ class HaPanelPanel extends HTMLElement {
     if (key === "theme_mode") return this._labels.MODE_LABEL[v] || v;
     if (key === "theme") return this._optionLabel(key, v);
     // ab 3.2.8b1: Ton bei Timer-Ende (Namen wie in Sprache › Timer)
+    // ab 3.2.8rc4: Ton nach dem Sprechen
+    if (key === "voice_think_tone") return { off: this._t("Aus"), ack: this._t("Verstanden"), soft: this._t("Sanft"), blip: this._t("Blip"),
+      chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick") }[v] || String(v);
     if (key === "voice_timer_sound") return { off: this._t("Aus"), default: this._t("Systemton"), alarm: this._t("Wecker"), blip: this._t("Blip"),
       chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick"), voice_pe: "Voice PE",
       custom: this._t("Eigene Tondatei") }[v] || (String(v).charAt(0).toUpperCase() + String(v).slice(1));
@@ -3715,7 +3718,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.change_weather": t("Bei Wetterwechsel"), "saver.photo_transition": t("Übergang"), "saver.transition_ms": t("Übergangsdauer"), "saver.backdrop": t("Hinterlegung"),
       "saver.backdrop_opacity": t("Deckkraft der Hinterlegung"), "saver.weather_fx": t("Bewegtes Wetter"), "saver.*": t("Bildschirmschoner"),
       "voice.enabled": t("Sprachassistent"), "voice.wake_word": t("Aktivwort"), "voice.wake_word_2": t("Zweites Aktivwort"), "voice.sensitivity": t("Empfindlichkeit"),
-      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.timer_mirror": t("Timer anderer Displays zeigen"), "voice.timer_mirror_presence": t("Nur bei Anwesenheit klingeln"), "voice.timer_mirror_room": t("Raum ansagen"), "voice.timer_end": t("Mitteilung bei Timer-Ende"),"voice.timer_sound": t("Klingelton"), "voice.timer_ring": t("Klingeldauer"), "voice.timer_sound_url": t("Eigene Tondatei"), "voice.timer_edge": t("Leuchtrand am Timer-Ende"), "voice.color": t("Farbe"),
+      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.think_tone": t("Ton nach dem Sprechen"), "voice.think_tone_volume": c("Ton nach dem Sprechen", "Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.timer_mirror": t("Timer anderer Displays zeigen"), "voice.timer_mirror_presence": t("Nur bei Anwesenheit klingeln"), "voice.timer_mirror_room": t("Raum ansagen"), "voice.timer_end": t("Mitteilung bei Timer-Ende"),"voice.timer_sound": t("Klingelton"), "voice.timer_ring": t("Klingeldauer"), "voice.timer_sound_url": t("Eigene Tondatei"), "voice.timer_edge": t("Leuchtrand am Timer-Ende"), "voice.color": t("Farbe"),
       "voice.sensitivity_2": c("Zweites Aktivwort", "Empfindlichkeit"), "voice.tone_2": c("Zweites Aktivwort", "Ton"), "voice.tone_volume_2": c("Zweites Aktivwort", "Lautstärke"),
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
@@ -5231,7 +5234,8 @@ class HaPanelPanel extends HTMLElement {
   _voice(d) {
     const v = d.voice || {};
     const save = (changes) => this._call({ type: "hapanel/config/voice", device_id: d.id, changes });
-    const tones = { blip: this._t("Blip"), chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick") };
+    const tones = { blip: this._t("Blip"), chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick"),
+      ack: this._t("Verstanden"), soft: this._t("Sanft") };
     const toneName = (x) => tones[x] || x;
     const visuals = { off: this._t("Aus"), edge: this._t("Leuchtrand"), bubble: this._t("Blase"), both: this._t("Beides") };
     const colors = d.voice_colors || {};
@@ -5282,8 +5286,9 @@ class HaPanelPanel extends HTMLElement {
       this._pick(ww2, [["off", this._t("Aus")], ...Object.entries(d.wake_words || {}).filter(([k]) => k !== v.wake_word)], (w) => save({ wake_word_2: w }))), d, "voice_wake_word_2"));
     // ab 3.0.0b7 (HP-135): Untermenü „Erkennung“ statt „Erweitert“
     c.append(this._tiles("features-voice", [{ id: "detect", icon: "mdi:microphone-settings", color: "var(--blue-color, #2196f3)", title: this._t("Erkennung"),
-      ids: ["voice.sensitivity", "voice.sound", "voice.tone", "voice.tone_volume"],
-      sum: [this._t("Empfindlichkeit {0} %", v.sensitivity ?? "–"), v.sound ? toneName(v.tone) : this._t("Ton {0}", this._t("aus"))].join(" · "), rows: [
+      ids: ["voice.sensitivity", "voice.sound", "voice.tone", "voice.tone_volume", "voice.think_tone", "voice.think_tone_volume"],
+      sum: [this._t("Empfindlichkeit {0} %", v.sensitivity ?? "–"), v.sound ? toneName(v.tone) : this._t("Ton {0}", this._t("aus")),
+        (v.think_tone || "off") !== "off" ? this._t("Nach dem Sprechen: {0}", toneName(v.think_tone)) : null].filter(Boolean).join(" · "), rows: [
         this._eyed(this._row(this._t("Empfindlichkeit"), { help: this._t("Höher: erkennt leiser und weiter weg, aber öfter versehentlich") },
           this._num(v.sensitivity, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ sensitivity: x }))), d, "voice_sensitivity"),
         this._eyed(this._row(this._t("Ton beim Aktivwort"), null, this._toggle(v.sound, (on) => save({ sound: on }))), d, "voice_sound"),
@@ -5292,7 +5297,14 @@ class HaPanelPanel extends HTMLElement {
           this._pick(v.tone || "blip", (d.voice_tones || []).map((x) => [x, toneName(x)]), (x) => save({ tone: x })),
           this._el("button", { class: "t", title: this._t("Auf dem Display abspielen"), onclick: () => preview(v.tone, v.tone_volume) }, this._t("Anhören"))), d, "voice_tone") : null,
         v.sound ? this._eyed(this._row(this._t("Lautstärke"), null,
-          this._num(v.tone_volume ?? 100, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ tone_volume: x }))), d, "voice_tone_volume") : null] },
+          this._num(v.tone_volume ?? 100, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ tone_volume: x }))), d, "voice_tone_volume") : null,
+        // ab 3.2.8rc4 (App ab 3.4.7rc3): Ton, sobald HA das Satzende erkannt hat – spielt immer am Display, auch wenn die
+        // Antwort auf einem Lautsprecher kommt; nie während der Aufnahme (das Mikrofon sendet dann schon nicht mehr)
+        this._eyed(this._row(this._t("Ton nach dem Sprechen"), { help: this._t("Kurzer Ton am Display, sobald du fertig gesprochen hast und der Assistent arbeitet. Er füllt die Wartezeit bis zur Antwort und kommt immer vom Display, auch wenn die Antwort auf einem Lautsprecher läuft. Unabhängig vom Ton beim Aktivwort.") },
+          this._pick(v.think_tone || "off", [["off", this._t("Aus")], ...(d.voice_think_tones || []).filter((x) => x !== "off").map((x) => [x, toneName(x)])], (x) => save({ think_tone: x })),
+          (v.think_tone || "off") !== "off" ? this._el("button", { class: "t", title: this._t("Auf dem Display abspielen"), onclick: () => preview(v.think_tone, v.think_tone_volume ?? 70) }, this._t("Anhören")) : null), d, "voice_think_tone"),
+        (v.think_tone || "off") !== "off" ? this._eyed(this._row(this._t("Lautstärke"), null,
+          this._num(v.think_tone_volume ?? 70, { min: 0, max: 100, step: 5, unit: "%" }, (x) => save({ think_tone_volume: x }))), d, "voice_think_tone_volume") : null] },
       // ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (AudioSettings wie bei ESPHome-Satelliten), für beide Aktivwörter
       { id: "mic", icon: "mdi:microphone", color: "var(--orange-color, #ff9800)", title: this._t("Mikrofon"),
         ids: ["voice.auto_gain", "voice.noise_suppression", "voice.mic_volume"],

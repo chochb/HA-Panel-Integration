@@ -927,6 +927,11 @@ class DeviceHub:
             cfg["tone"] = changes["tone"]
         if "tone_volume" in changes:
             cfg["tone_volume"] = max(0, min(100, int(changes["tone_volume"])))
+        # ab 3.2.8rc4: Ton nach dem Sprechen
+        if changes.get("think_tone") in assist_satellite.THINK_TONES:
+            cfg["think_tone"] = changes["think_tone"]
+        if "think_tone_volume" in changes:
+            cfg["think_tone_volume"] = max(0, min(100, int(changes["think_tone_volume"])))
         # ab 3.0.2b2: optischer Hinweis und Farbe
         # ab 3.0.2b5: zweites Aktivwort (off = nur eines)
         if changes.get("wake_word_2") in (*words, "off"):

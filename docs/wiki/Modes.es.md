@@ -69,7 +69,7 @@ El **resumen** del modo contiene nombre, icono, color, horario, *Eliminar modo* 
 | Pantalla | brillo, brillo automático, apagado automático y tiempo, activación por toque/acercamiento, vista de inicio |
 | Salvapantallas | activado/desactivado, contenido, tiempo, brillo, rotación de imágenes, efectos del tiempo |
 | Notificaciones | acción, silencio, insignias en vivo, insignias en vivo en el salvapantallas |
-| Sonido y voz | sonido al tocar, asistente de voz, palabra de activación, sonido de activación, voz en pausa, sonido al terminar el temporizador |
+| Sonido y voz | sonido al tocar, asistente de voz, palabra de activación, sonido de activación, tono tras hablar, voz en pausa, sonido al terminar el temporizador |
 | Apariencia | claro/oscuro, tema, barra de título, panel |
 | Presencia | qué hace la pantalla cuando alguien llega o se va |
 

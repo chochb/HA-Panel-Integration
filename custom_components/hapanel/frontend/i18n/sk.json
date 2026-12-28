@@ -1549,5 +1549,10 @@
   "Music Assistant spielt vor jeder Ansage einen kurzen Gong (gut 2 Sekunden). Immer: wie am Player in Music Assistant eingestellt. Nicht bei Sprachantworten: Antworten kommen ohne Gong und damit früher, Ansagen aus Automationen behalten ihn. Nie: kein Gong. Vor dem Timer-Klingeln kommt kein Gong, der Klingelton ist der Hinweis.": "Music Assistant pred každým oznámením zahrá krátky gong (niečo vyše 2 sekúnd). Vždy: podľa nastavenia prehrávača v Music Assistant. Nie pri hlasových odpovediach: odpovede prídu bez gongu a teda skôr, oznámenia z automatizácií ho majú. Nikdy: bez gongu. Pred zvonením časovača gong nie je; zvonenie je upozornenie.",
   "Klingellautstärke": "Hlasitosť zvonenia",
   "Wie der Player": "Ako prehrávač",
-  "Lautstärke des Lautsprechers, solange er klingelt. Danach stellt HA Panel die vorherige Lautstärke wieder her, auch nach Stopp am Display, per Sprache oder Siri; lief Musik, geht sie danach in der alten Lautstärke weiter. „Wie der Player“ lässt die Lautstärke unverändert.": "Hlasitosť reproduktora počas zvonenia. Potom HA Panel obnoví predchádzajúcu hlasitosť, aj po zastavení na displeji, hlasom alebo cez Siri; ak hrala hudba, pokračuje s pôvodnou hlasitosťou. „Ako prehrávač“ hlasitosť nemení."
+  "Lautstärke des Lautsprechers, solange er klingelt. Danach stellt HA Panel die vorherige Lautstärke wieder her, auch nach Stopp am Display, per Sprache oder Siri; lief Musik, geht sie danach in der alten Lautstärke weiter. „Wie der Player“ lässt die Lautstärke unverändert.": "Hlasitosť reproduktora počas zvonenia. Potom HA Panel obnoví predchádzajúcu hlasitosť, aj po zastavení na displeji, hlasom alebo cez Siri; ak hrala hudba, pokračuje s pôvodnou hlasitosťou. „Ako prehrávač“ hlasitosť nemení.",
+  "Ton nach dem Sprechen": "Tón po dohovorení",
+  "Verstanden": "Rozumiem",
+  "Sanft": "Jemný",
+  "Nach dem Sprechen: {0}": "Po dohovorení: {0}",
+  "Kurzer Ton am Display, sobald du fertig gesprochen hast und der Assistent arbeitet. Er füllt die Wartezeit bis zur Antwort und kommt immer vom Display, auch wenn die Antwort auf einem Lautsprecher läuft. Unabhängig vom Ton beim Aktivwort.": "Krátky tón na displeji hneď, ako dohovoríš a asistent pracuje. Vypĺňa čakanie na odpoveď a vždy znie z displeja, aj keď odpoveď hrá na reproduktore. Nezávislý od zvuku aktivačného slova."
 }

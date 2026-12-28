@@ -213,6 +213,19 @@
           "click": "Klick"
         }
       },
+      "voice_think_tone": {
+        "name": "Ton nach dem Sprechen",
+        "state": {
+          "off": "Aus",
+          "ack": "Verstanden",
+          "soft": "Sanft",
+          "blip": "Blip",
+          "chime": "Zwei-Ton-Gong",
+          "computer": "Computer",
+          "robot": "Roboter",
+          "click": "Klick"
+        }
+      },
       "voice_visual": {
         "name": "Optischer Hinweis Sprachassistent",
         "state": {
@@ -521,6 +534,9 @@
       },
       "voice_tone_volume": {
         "name": "Lautstärke Aktivwort-Ton"
+      },
+      "voice_think_tone_volume": {
+        "name": "Lautstärke Ton nach dem Sprechen"
       },
       "voice_sensitivity_2": {
         "name": "Aktivwort-Empfindlichkeit 2"

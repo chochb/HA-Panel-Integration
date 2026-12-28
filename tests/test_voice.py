@@ -171,3 +171,14 @@ def test_mic_volume_entity_is_factor():
     assert (spec.min, spec.max, spec.step, spec.scale, spec.unit) == (1, 10, 0.25, 100, "×")
     assert spec.min * spec.scale == assist_satellite.MIC_VOLUME_MIN
     assert spec.max * spec.scale == assist_satellite.MIC_VOLUME_MAX
+
+
+def test_think_tone_config():
+    """ab 3.2.8rc4: Ton nach dem Sprechen – ab Werk aus, unbekannte Töne fallen auf aus zurück, geht an die App."""
+    cfg = assist_satellite.config({"voice": {}})
+    assert cfg["think_tone"] == "off" and cfg["think_tone_volume"] == 70
+    cfg = assist_satellite.config({"voice": {"think_tone": "fanfare", "think_tone_volume": 180}})
+    assert cfg["think_tone"] == "off" and cfg["think_tone_volume"] == 100
+    p = assist_satellite.payload({"voice": {"think_tone": "ack", "think_tone_volume": 40}})["config"]
+    assert p["think_tone"] == "ack" and p["think_tone_volume"] == 40
+    assert set(assist_satellite.TONES) < set(assist_satellite.THINK_TONES)

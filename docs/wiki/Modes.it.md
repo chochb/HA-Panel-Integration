@@ -69,7 +69,7 @@ La **panoramica** della modalità contiene nome, icona, colore, programma, *Elim
 | Schermo | luminosità, luminosità automatica, spegnimento automatico e tempo, riattivazione al tocco/avvicinamento, vista iniziale |
 | Salvaschermo | acceso/spento, contenuto, tempo, luminosità, cambio immagine, effetti meteo |
 | Notifiche | azione, silenzia, badge live, badge live sul salvaschermo |
-| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono di attivazione, voce in pausa, suono a fine timer |
+| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono di attivazione, suono dopo aver parlato, voce in pausa, suono a fine timer |
 | Aspetto | chiaro/scuro, tema, barra del titolo, plancia |
 | Presenza | cosa fa lo schermo quando qualcuno arriva o se ne va |
 

@@ -15,7 +15,7 @@ Was das Display über das Dashboard hinaus mitbringt: Hardware (Relais, Sensoren
 
 1. **HA Panel** › Display › Bereich **Sprachassistent**.
 2. **Allgemein**: einschalten; die Einrichtung von Home Assistant öffnet sich (Assistent, Stimme, Aktivwort-Test). **Aktivwort** wählen, optional ein **Zweites Aktivwort**.
-3. **Erkennung**: Empfindlichkeit und Ton beim Aktivwort (**Anhören** spielt ihn ab).
+3. **Erkennung**: Empfindlichkeit und Ton beim Aktivwort (**Anhören** spielt ihn ab). **Ton nach dem Sprechen** (ab Werk aus) gibt einen kurzen Ton am Display, sobald du fertig gesprochen hast, damit du weißt, dass der Assistent arbeitet.
 
 ## Typische Fälle
 
@@ -26,6 +26,7 @@ Was das Display über das Dashboard hinaus mitbringt: Hardware (Relais, Sensoren
 | eine LED an einer XL-Taste zeigt die scharfe Alarmanlage | Schalter *Tasten-LED n* in einer Automation |
 | nachts keine Reaktion auf Sprache | *Pausiert*, am besten im Modus *Schlafen* |
 | Antworten und Timer über einen Lautsprecher (HomePod, Sonos, Music Assistant) | Karte *Ausgabe*: **Lautsprecher**, dann *Sprachantworten und Ansagen*; Karte *Timer*: *Timer-Ende auf* |
+| hören, dass mein Satz angekommen ist, während die Antwort noch dauert (besonders mit Lautsprecher) | **Ton nach dem Sprechen** (Karte *Erkennung*); er kommt immer vom Display |
 | zu oft „Kein Text erkannt“ | **Mikrofonlautstärke** 2-fach bis 4-fach (Karte *Mikrofon*) |
 | schneller gesprochene Antworten | ein Assistent, der streamt (LLM + Streaming-TTS, z. B. HA Cloud oder Piper) |
 | „Stell einen Nudel-Timer auf 8 Minuten“ | geht, sobald Sprache an ist, siehe [Timer](Notifications.md#timers) |

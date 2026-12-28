@@ -69,7 +69,7 @@ The mode's **Overview** holds name, icon, colour, schedule, *Delete mode* and a 
 | Screen | brightness, auto brightness, auto-off and delay, wake on touch/proximity, home view |
 | Screensaver | on/off, content, delay, dimming, photo interval, weather effects |
 | Notifications | action, mute, live badges, live badges in the screensaver |
-| Sound and voice | touch sound, voice assistant, wake word, wake-word tone, voice paused, timer end sound |
+| Sound and voice | touch sound, voice assistant, wake word, wake-word tone, tone after speaking, voice paused, timer end sound |
 | Appearance | light/dark, theme, title bar, dashboard |
 | Presence | what the screen does when someone comes or goes |
 

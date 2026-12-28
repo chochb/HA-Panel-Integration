@@ -69,7 +69,7 @@ La **vue d’ensemble** du mode contient nom, icône, couleur, programme, *Suppr
 | Écran | luminosité, luminosité automatique, extinction automatique et délai, réveil au toucher/à l’approche, vue d’accueil |
 | Écran de veille | activé/désactivé, contenu, délai, luminosité, changement d’image, effets météo |
 | Notifications | action, sourdine, badges en direct, badges en direct sur l’écran de veille |
-| Son et voix | son des touches, assistant vocal, mot d’activation, son du mot d’activation, voix en pause, son en fin de minuteur |
+| Son et voix | son des touches, assistant vocal, mot d’activation, son du mot d’activation, son après la parole, voix en pause, son en fin de minuteur |
 | Apparence | clair/sombre, thème, barre de titre, tableau de bord |
 | Présence | ce que fait l’écran quand quelqu’un arrive ou part |
 

@@ -15,7 +15,7 @@ Lo que la pantalla aporta además del panel: hardware (relés, sensores, botones
 
 1. **HA Panel** › pantalla › área **Asistente de voz**.
 2. **General**: activarlo; se abre la configuración de Home Assistant (asistente, voz, prueba de la palabra de activación). Elegir la **Palabra de activación** y, opcionalmente, una **Segunda palabra de activación**.
-3. **Detección**: sensibilidad y sonido al oír la palabra de activación (**Escuchar** lo reproduce).
+3. **Detección**: sensibilidad y sonido al oír la palabra de activación (**Escuchar** lo reproduce). **Tono tras hablar** (desactivado de fábrica) da un tono corto en la pantalla en cuanto terminas de hablar, para saber que el asistente está trabajando.
 
 ## Casos típicos
 
@@ -26,6 +26,7 @@ Lo que la pantalla aporta además del panel: hardware (relés, sensores, botones
 | que un LED de un botón del XL muestre la alarma armada | conmutar *LED del botón n* en una automatización |
 | que la voz no reaccione de noche | *En pausa*, mejor en el modo *Dormir* |
 | respuestas y temporizadores en un altavoz (HomePod, Sonos, Music Assistant) | tarjeta *Salida*: **Altavoz**, luego *Respuestas de voz y avisos*; tarjeta *Temporizador*: *Fin del temporizador en* |
+| oír que mi frase ha llegado mientras la respuesta tarda un poco (sobre todo con altavoz) | **Tono tras hablar** (tarjeta *Detección*); siempre sale de la pantalla |
 | «no se reconoció texto» demasiado a menudo | **Volumen del micrófono** 2× a 4× (tarjeta *Micrófono*) |
 | que las respuestas empiecen antes | un asistente que transmite (LLM + TTS en streaming, p. ej. HA Cloud o Piper) |
 | «Pon un temporizador de pasta de 8 minutos» | funciona en cuanto la voz está activa, ver [Temporizadores](Notifications.es.md#timers) |

@@ -213,6 +213,19 @@
           "click": "Klik"
         }
       },
+      "voice_think_tone": {
+        "name": "Dźwięk po wypowiedzi",
+        "state": {
+          "off": "Wył.",
+          "ack": "Zrozumiano",
+          "soft": "Delikatny",
+          "blip": "Blip",
+          "chime": "Dzwonek dwutonowy",
+          "computer": "Komputer",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
       "voice_visual": {
         "name": "Wskazanie wizualne asystenta",
         "state": {
@@ -521,6 +534,9 @@
       },
       "voice_tone_volume": {
         "name": "Głośność dźwięku aktywacji"
+      },
+      "voice_think_tone_volume": {
+        "name": "Głośność dźwięku po wypowiedzi"
       },
       "voice_sensitivity_2": {
         "name": "Czułość słowa aktywującego 2"

@@ -15,7 +15,7 @@ Co wyświetlacz daje poza dashboardem: sprzęt (przekaźniki, czujniki, przycisk
 
 1. **HA Panel** › wyświetlacz › obszar **Asystent głosowy**.
 2. **Ogólne**: włącz; otworzy się konfiguracja Home Assistant (asystent, głos, test słowa aktywującego). Wybierz **Słowo wybudzające** i opcjonalnie **Drugie słowo aktywujące**.
-3. **Wykrywanie**: czułość i dźwięk po usłyszeniu słowa (**Odsłuchaj** go odtwarza).
+3. **Wykrywanie**: czułość i dźwięk po usłyszeniu słowa (**Odsłuchaj** go odtwarza). **Dźwięk po wypowiedzi** (domyślnie wyłączony) daje krótki dźwięk na wyświetlaczu, gdy tylko skończysz mówić, żebyś wiedział, że asystent pracuje.
 
 ## Typowe przypadki
 
@@ -26,6 +26,7 @@ Co wyświetlacz daje poza dashboardem: sprzęt (przekaźniki, czujniki, przycisk
 | żeby dioda przycisku XL pokazywała uzbrojony alarm | przełączaj *Dioda przycisku n* w automatyzacji |
 | żeby głos nie reagował w nocy | *Wstrzymany*, najlepiej w trybie *Sen* |
 | odpowiedzi i minutniki z głośnika (HomePod, Sonos, Music Assistant) | karta *Wyjście*: **Głośnik**, potem *Odpowiedzi głosowe i komunikaty*; karta *Minutnik*: *Koniec minutnika na* |
+| słyszeć, że moje zdanie dotarło, gdy odpowiedź jeszcze chwilę trwa (zwłaszcza z głośnikiem) | **Dźwięk po wypowiedzi** (karta *Wykrywanie*); zawsze z wyświetlacza |
 | zbyt często „nie rozpoznano tekstu” | **Głośność mikrofonu** 2× do 4× (karta *Mikrofon*) |
 | żeby odpowiedzi zaczynały się szybciej | asystent ze strumieniowaniem (LLM + strumieniowy TTS, np. HA Cloud lub Piper) |
 | „Ustaw minutnik makaron na 8 minut” | działa, gdy głos jest włączony, zob. [Minutniki](Notifications.pl.md#timers) |

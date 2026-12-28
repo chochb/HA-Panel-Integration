@@ -15,7 +15,7 @@ Ce que l’écran apporte en plus du tableau de bord : matériel (relais, capteu
 
 1. **HA Panel** › écran › zone **Assistant vocal**.
 2. **Général** : l’activer ; la configuration de Home Assistant s’ouvre (assistant, voix, test du mot d’activation). Choisir le **Mot d’activation** et, en option, un **Deuxième mot d'activation**.
-3. **Détection** : sensibilité et son quand le mot d’activation est entendu (**Écouter** le joue).
+3. **Détection** : sensibilité et son quand le mot d’activation est entendu (**Écouter** le joue). **Son après la parole** (désactivé par défaut) joue un son court sur l’écran dès que vous avez fini de parler, pour savoir que l’assistant travaille.
 
 ## Cas typiques
 
@@ -26,6 +26,7 @@ Ce que l’écran apporte en plus du tableau de bord : matériel (relais, capteu
 | qu’une LED d’un bouton du XL montre l’alarme armée | commuter *LED du bouton n* dans une automatisation |
 | que la voix ne réagisse pas la nuit | *En pause*, idéalement dans le mode *Sommeil* |
 | réponses et minuteurs sur un haut-parleur (HomePod, Sonos, Music Assistant) | carte *Sortie* : **Haut-parleur**, puis *Réponses vocales et annonces* ; carte *Minuteur* : *Fin du minuteur sur* |
+| entendre que ma phrase est arrivée pendant que la réponse se fait attendre (surtout avec une enceinte) | **Son après la parole** (carte *Détection*) ; il vient toujours de l’écran |
 | trop souvent « aucun texte reconnu » | **Volume du micro** 2× à 4× (carte *Microphone*) |
 | que les réponses commencent plus tôt | un assistant qui diffuse en continu (LLM + TTS en streaming, p. ex. HA Cloud ou Piper) |
 | « Mets un minuteur pâtes de 8 minutes » | fonctionne dès que la voix est activée, voir [Minuteurs](Notifications.fr.md#timers) |

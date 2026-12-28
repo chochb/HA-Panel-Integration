@@ -15,7 +15,7 @@ Ciò che il display offre oltre alla plancia: hardware (relè, sensori, tasti), 
 
 1. **HA Panel** › display › area **Assistente vocale**.
 2. **Generale**: attivarlo; si apre la configurazione di Home Assistant (assistente, voce, prova della parola di attivazione). Scegliere la **Parola di attivazione** e, a scelta, una **Seconda parola di attivazione**.
-3. **Rilevamento**: sensibilità e suono quando la parola viene sentita (**Ascolta** lo riproduce).
+3. **Rilevamento**: sensibilità e suono quando la parola viene sentita (**Ascolta** lo riproduce). **Suono dopo aver parlato** (spento di serie) dà un breve suono sul display appena hai finito di parlare, così sai che l’assistente è al lavoro.
 
 ## Casi tipici
 
@@ -26,6 +26,7 @@ Ciò che il display offre oltre alla plancia: hardware (relè, sensori, tasti), 
 | che un LED di un tasto dell’XL mostri l’allarme inserito | commutare *LED pulsante n* in un’automazione |
 | che la voce non reagisca di notte | *In pausa*, meglio nella modalità *Sonno* |
 | risposte e timer su un altoparlante (HomePod, Sonos, Music Assistant) | scheda *Uscita*: **Altoparlante**, poi *Risposte vocali e annunci*; scheda *Timer*: *Fine timer su* |
+| sentire che la mia frase è arrivata mentre la risposta richiede ancora un attimo (soprattutto con altoparlante) | **Suono dopo aver parlato** (scheda *Rilevamento*); viene sempre dal display |
 | troppo spesso «nessun testo riconosciuto» | **Volume del microfono** da 2× a 4× (scheda *Microfono*) |
 | che le risposte inizino prima | un assistente in streaming (LLM + TTS in streaming, p. es. HA Cloud o Piper) |
 | «Imposta un timer pasta di 8 minuti» | funziona appena la voce è attiva, vedi [Timer](Notifications.it.md#timers) |

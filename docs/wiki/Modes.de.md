@@ -69,7 +69,7 @@ Die **Übersicht** des Modus enthält Name, Symbol, Farbe, Zeitplan, *Modus lös
 | Bildschirm | Helligkeit, automatische Helligkeit, automatisch aus und Zeit, Wecken per Berührung/Annäherung, Startseite |
 | Bildschirmschoner | an/aus, Inhalt, Zeit, Helligkeit, Bildwechsel, Wetter-Effekte |
 | Mitteilungen | Aktion, stumm, Live-Badges, Live-Badges im Schoner |
-| Ton und Sprache | Tippton, Sprachassistent, Aktivwort, Ton beim Aktivwort, Sprache pausiert, Ton bei Timer-Ende |
+| Ton und Sprache | Tippton, Sprachassistent, Aktivwort, Ton beim Aktivwort, Ton nach dem Sprechen, Sprache pausiert, Ton bei Timer-Ende |
 | Aussehen | Hell/Dunkel, Theme, Titelleiste, Dashboard |
 | Anwesenheit | was der Bildschirm tut, wenn jemand kommt oder geht |
 

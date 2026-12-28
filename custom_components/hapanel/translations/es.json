@@ -213,6 +213,19 @@
           "click": "Clic"
         }
       },
+      "voice_think_tone": {
+        "name": "Tono tras hablar",
+        "state": {
+          "off": "Apagado",
+          "ack": "Entendido",
+          "soft": "Suave",
+          "blip": "Bip",
+          "chime": "Campanilla de dos notas",
+          "computer": "Ordenador",
+          "robot": "Robot",
+          "click": "Clic"
+        }
+      },
       "voice_visual": {
         "name": "Indicación visual del asistente",
         "state": {
@@ -521,6 +534,9 @@
       },
       "voice_tone_volume": {
         "name": "Volumen del tono de activación"
+      },
+      "voice_think_tone_volume": {
+        "name": "Volumen del tono tras hablar"
       },
       "voice_sensitivity_2": {
         "name": "Sensibilidad de activación 2"

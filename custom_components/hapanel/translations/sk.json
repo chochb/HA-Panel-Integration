@@ -213,6 +213,19 @@
           "click": "Klik"
         }
       },
+      "voice_think_tone": {
+        "name": "Tón po dohovorení",
+        "state": {
+          "off": "Vypnuté",
+          "ack": "Rozumiem",
+          "soft": "Jemný",
+          "blip": "Blip",
+          "chime": "Dvojtónový gong",
+          "computer": "Počítač",
+          "robot": "Robot",
+          "click": "Klik"
+        }
+      },
       "voice_visual": {
         "name": "Vizuálna indikácia hlasu",
         "state": {
@@ -521,6 +534,9 @@
       },
       "voice_tone_volume": {
         "name": "Hlasitosť tónu aktivačného slova"
+      },
+      "voice_think_tone_volume": {
+        "name": "Hlasitosť tónu po dohovorení"
       },
       "voice_sensitivity_2": {
         "name": "Citlivosť aktivačného slova 2"

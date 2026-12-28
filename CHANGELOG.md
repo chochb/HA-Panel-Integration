@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.2.8rc4
+
+Beta. Contains 3.2.8rc3. Best together with app 3.4.7rc3.
+
+### New
+
+- **Tone after speaking** (*Voice assistant* › *Detection*, per display, off by default): a short tone on the display as soon as Home Assistant has detected the end of your sentence and the assistant starts working. It fills the wait until the answer and always comes from the display, also when answers play on a speaker. Separate from the wake-word sound, with its own tone (two new ones: *Got it*, *Soft*) and volume, and adjustable per mode (e.g. off in *Sleep*). It never plays while the microphone is still sending. Also as entities *Tone after speaking* and its volume.
+
 ## 3.2.8rc3
 
 Beta. Contains 3.2.8rc2. Best together with app 3.4.7rc2.

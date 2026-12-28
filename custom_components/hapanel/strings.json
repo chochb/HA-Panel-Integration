@@ -213,6 +213,19 @@
           "click": "Click"
         }
       },
+      "voice_think_tone": {
+        "name": "Tone after speaking",
+        "state": {
+          "off": "Off",
+          "ack": "Got it",
+          "soft": "Soft",
+          "blip": "Blip",
+          "chime": "Two-note chime",
+          "computer": "Computer",
+          "robot": "Robot",
+          "click": "Click"
+        }
+      },
       "voice_visual": {
         "name": "Voice visual cue",
         "state": {
@@ -518,6 +531,9 @@
       },
       "voice_tone_volume": {
         "name": "Wake-word tone volume"
+      },
+      "voice_think_tone_volume": {
+        "name": "Tone after speaking volume"
       },
       "voice_sensitivity_2": {
         "name": "Wake word sensitivity 2"

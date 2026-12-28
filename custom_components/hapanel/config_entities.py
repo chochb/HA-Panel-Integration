@@ -77,6 +77,11 @@ SPECS: tuple[Spec, ...] = (
     # ab 3.0.2b1 (HA-Panel#48): welcher Ton und wie laut
     Spec("voice_tone", "select", "voice", "tone", "mdi:music-note-outline", options=("blip", "chime", "computer", "robot", "click")),
     Spec("voice_tone_volume", "number", "voice", "tone_volume", "mdi:volume-medium", min=0, max=100, step=5, unit=PERCENTAGE),
+    # ab 3.2.8rc4: Ton nach dem Sprechen (am Display, auch wenn die Antwort auf einem Lautsprecher kommt)
+    Spec("voice_think_tone", "select", "voice", "think_tone", "mdi:message-processing-outline",
+         options=("off", "ack", "soft", "blip", "chime", "computer", "robot", "click")),
+    Spec("voice_think_tone_volume", "number", "voice", "think_tone_volume", "mdi:volume-medium", min=0, max=100, step=5,
+         unit=PERCENTAGE),
     # ab 3.0.2b2: optischer Hinweis (Leuchtrand/Blase) und Farbe des Aktivworts
     # ab 3.0.2b5: zweites Aktivwort mit eigenem Ton/Farbe (Assistent 2 = VoicePipelineSelect2)
     Spec("voice_wake_word_2", "select", "voice", "wake_word_2", "mdi:account-voice",

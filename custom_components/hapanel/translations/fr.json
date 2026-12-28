@@ -213,6 +213,19 @@
           "click": "Clic"
         }
       },
+      "voice_think_tone": {
+        "name": "Son après la parole",
+        "state": {
+          "off": "Désactivé",
+          "ack": "Compris",
+          "soft": "Doux",
+          "blip": "Bip",
+          "chime": "Carillon deux notes",
+          "computer": "Ordinateur",
+          "robot": "Robot",
+          "click": "Clic"
+        }
+      },
       "voice_visual": {
         "name": "Indication visuelle de l'assistant",
         "state": {
@@ -521,6 +534,9 @@
       },
       "voice_tone_volume": {
         "name": "Volume du son du mot d'activation"
+      },
+      "voice_think_tone_volume": {
+        "name": "Volume du son après la parole"
       },
       "voice_sensitivity_2": {
         "name": "Sensibilité du mot d'activation 2"

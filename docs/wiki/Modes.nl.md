@@ -69,7 +69,7 @@ Het **overzicht** van de modus bevat naam, pictogram, kleur, schema, *Modus verw
 | Scherm | helderheid, automatische helderheid, automatisch uit en tijd, wekken bij aanraking/nadering, startweergave |
 | Schermbeveiliging | aan/uit, inhoud, tijd, helderheid, afbeeldingswissel, weereffecten |
 | Meldingen | actie, dempen, live-badges, live-badges op de schermbeveiliging |
-| Geluid en spraak | aanraakgeluid, spraakassistent, wekwoord, wekwoordgeluid, spraak gepauzeerd, geluid bij einde timer |
+| Geluid en spraak | aanraakgeluid, spraakassistent, wekwoord, wekwoordgeluid, toon na het spreken, spraak gepauzeerd, geluid bij einde timer |
 | Uiterlijk | licht/donker, thema, titelbalk, dashboard |
 | Aanwezigheid | wat het scherm doet als iemand komt of gaat |
 

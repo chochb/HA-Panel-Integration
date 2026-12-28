@@ -60,6 +60,9 @@ _LOGGER = logging.getLogger(__name__)
 SIGNAL_VOICE = f"{DOMAIN}_voice"
 WAKE_WORDS = {"okay_nabu": "Okay Nabu", "hey_jarvis": "Hey Jarvis", "alexa": "Alexa", "hey_mycroft": "Hey Mycroft"}
 TONES = ("blip", "chime", "computer", "robot", "click")
+# ab 3.2.8rc4: Ton nach dem Sprechen (App ab 3.4.7rc3 spielt ihn am Display, sobald HA das Satzende erkennt – auch wenn
+# die Antwort auf einem Lautsprecher kommt). „off“ = aus; ack/soft sind eigene Töne dafür (in der App synthetisiert).
+THINK_TONES = ("off", "ack", "soft", *TONES)
 # ab 3.2.7b1: Ton am Display beim Ablauf eines Sprach-Timers (App ab 3.4.6rc3 kennt alarm und die Töne);
 # ab 3.2.8rc2 Klingeltöne (Display + Lautsprecher) und eigene Datei, siehe timer_sounds.py
 TIMER_SOUNDS = timer_sounds.SOUNDS
@@ -79,7 +82,9 @@ DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensiti
                             # ab 3.2.8b9: Vorab-Gong bei Music-Assistant-Playern (player/off/on)
                             "speaker_chime": "player", "speaker_timer_chime": "follow",
                             # ab 3.2.8rc3: Klingellautstärke am Lautsprecher in %, 0 = wie der Player
-                            "speaker_ring_volume": 0}
+                            "speaker_ring_volume": 0,
+                            # ab 3.2.8rc4: Ton nach dem Sprechen (THINK_TONES)
+                            "think_tone": "off", "think_tone_volume": 70}
 ANNOUNCE_TIMEOUT = 120.0
 # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (AudioSettings), Stufe = Index
 NOISE = ("off", "low", "medium", "high", "max")
@@ -168,6 +173,9 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     if cfg["tone"] not in TONES:
         cfg["tone"] = DEFAULTS["tone"]
     cfg["tone_volume"] = max(0, min(100, int(cfg.get("tone_volume") or 0)))
+    if cfg.get("think_tone") not in THINK_TONES:
+        cfg["think_tone"] = DEFAULTS["think_tone"]
+    cfg["think_tone_volume"] = max(0, min(100, int(cfg.get("think_tone_volume") or 0)))
     if cfg["wake_word_2"] not in words or cfg["wake_word_2"] == cfg["wake_word"]:
         cfg["wake_word_2"] = "off"
     cfg["sensitivity_2"] = max(0, min(100, int(cfg.get("sensitivity_2") or 0)))

@@ -69,7 +69,7 @@ data:
 | Ekran | jasność, automatyczna jasność, automatyczne wyłączanie i czas, budzenie dotykiem/zbliżeniem, widok startowy |
 | Wygaszacz ekranu | wł./wył., zawartość, czas, jasność, zmiana obrazu, efekty pogody |
 | Powiadomienia | akcja, wyciszenie, plakietki na żywo, plakietki na żywo w wygaszaczu |
-| Dźwięk i głos | dźwięk dotyku, asystent głosowy, słowo aktywujące, dźwięk słowa aktywującego, głos wstrzymany, dźwięk końca minutnika |
+| Dźwięk i głos | dźwięk dotyku, asystent głosowy, słowo aktywujące, dźwięk słowa aktywującego, dźwięk po wypowiedzi, głos wstrzymany, dźwięk końca minutnika |
 | Wygląd | jasny/ciemny, motyw, pasek tytułu, dashboard |
 | Obecność | co robi ekran, gdy ktoś przychodzi lub wychodzi |
 

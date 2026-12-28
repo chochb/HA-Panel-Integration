@@ -15,7 +15,7 @@ What the display brings beyond the dashboard: hardware (relays, sensors, buttons
 
 1. **HA Panel** › display › area **Voice assistant**.
 2. **General**: switch it on; Home Assistant's own setup opens (assistant, voice, wake word test). Pick the **Wake word** and optionally a **Second wake word**.
-3. **Detection**: sensitivity and the sound when the wake word is heard (**Listen** plays it).
+3. **Detection**: sensitivity and the sound when the wake word is heard (**Listen** plays it). **Tone after speaking** (off by default) gives a short tone on the display as soon as you have finished speaking, so you know the assistant is working.
 
 ## Typical setups
 
@@ -26,6 +26,7 @@ What the display brings beyond the dashboard: hardware (relays, sensors, buttons
 | an LED on an XL button to show the alarm is armed | switch *Button n LED* in an automation |
 | voice not to react at night | *Paused*, ideally in the mode *Sleep* |
 | answers and timers to come from a speaker (HomePod, Sonos, Music Assistant) | card *Output*: **Speaker**, then *Voice replies and announcements*; card *Timer*: *Timer end on* |
+| to hear that my sentence arrived while the answer still takes a moment (especially with a speaker) | **Tone after speaking** (card *Detection*); it always comes from the display |
 | “No text recognized” too often | **Microphone volume** 2× to 4× (card *Microphone*) |
 | answers to start speaking sooner | an assistant that streams (LLM + streaming TTS, e.g. HA Cloud or Piper) |
 | “Set a pasta timer for 8 minutes” | works as soon as voice is on, see [Timers](Notifications.md#timers) |

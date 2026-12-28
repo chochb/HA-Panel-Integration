@@ -15,7 +15,7 @@ Wat het display naast het dashboard biedt: hardware (relais, sensoren, knoppen),
 
 1. **HA Panel** › display › gebied **Spraakassistent**.
 2. **Algemeen**: aanzetten; de eigen instelling van Home Assistant opent (assistent, stem, test activeringswoord). Kies het **Activeringswoord** en optioneel een **Tweede activeringswoord**.
-3. **Herkenning**: gevoeligheid en het geluid als het activeringswoord gehoord wordt (**Beluisteren** speelt het af).
+3. **Herkenning**: gevoeligheid en het geluid als het activeringswoord gehoord wordt (**Beluisteren** speelt het af). **Toon na het spreken** (standaard uit) geeft een korte toon op het display zodra je klaar bent met spreken, zodat je weet dat de assistent bezig is.
 
 ## Typische situaties
 
@@ -26,6 +26,7 @@ Wat het display naast het dashboard biedt: hardware (relais, sensoren, knoppen),
 | dat een LED van een XL-knop toont dat het alarm aan staat | *Knop-LED n* schakelen in een automatisering |
 | dat spraak 's nachts niet reageert | *Gepauzeerd*, bij voorkeur in de modus *Slapen* |
 | antwoorden en timers via een luidspreker (HomePod, Sonos, Music Assistant) | kaart *Uitvoer*: **Luidspreker**, dan *Spraakantwoorden en mededelingen*; kaart *Timer*: *Einde timer op* |
+| horen dat mijn zin is aangekomen terwijl het antwoord nog even duurt (vooral met luidspreker) | **Toon na het spreken** (kaart *Herkenning*); hij komt altijd van het display |
 | te vaak „geen tekst herkend” | **Microfoonvolume** 2× tot 4× (kaart *Microfoon*) |
 | dat antwoorden eerder beginnen | een assistent die streamt (LLM + streaming-TTS, bijv. HA Cloud of Piper) |
 | „Zet een pastatimer van 8 minuten” | werkt zodra spraak aan staat, zie [Timers](Notifications.nl.md#timers) |
