@@ -53,8 +53,7 @@ data:
 
 | Regel toont | Betekenis |
 |---|---|
-| ● en ↺ | de modus zet een eigen waarde |
-| *Standaard: …* zonder ● | de modus kan deze instelling wijzigen, maar gebruikt de getoonde standaardwaarde |
+| ● en *Standaard: …* | de modus zet een eigen waarde; eronder de standaardwaarde |
 | niets onder de naam | geen modus kan dit veranderen; een wijziging geldt overal |
 
 Het **overzicht** van de modus bevat naam, pictogram, kleur, schema, *Modus verwijderen* en een lijst van alle afwijkingen. Modusinstellingen zonder eigen regel in een gebied (bijv. *Meldingen gedempt*, of die van de schermbeveiliging zolang die in Standaard uit staat) staan in de kaart **Meer instellingen van de modus**.

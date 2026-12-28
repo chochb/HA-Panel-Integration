@@ -53,8 +53,7 @@ data:
 
 | Wiersz pokazuje | Znaczenie |
 |---|---|
-| ● i ↺ | tryb ustawia własną wartość |
-| *Standard: …* bez ● | tryb może zmienić to ustawienie, ale używa pokazanej wartości Standard |
+| ● i *Standard: …* | tryb ustawia własną wartość; pod spodem wartość Standard |
 | nic pod nazwą | żaden tryb nie może tego zmienić; zmiana obowiązuje wszędzie |
 
 **Przegląd** trybu zawiera nazwę, ikonę, kolor, harmonogram, *Usuń tryb* i listę wszystkich różnic. Ustawienia trybu bez własnego wiersza w obszarze (np. *Powiadomienia wyciszone* albo ustawienia wygaszacza, gdy w Standard jest wyłączony) są na karcie **Więcej ustawień trybu**.

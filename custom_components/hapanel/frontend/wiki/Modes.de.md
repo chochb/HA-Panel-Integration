@@ -53,8 +53,7 @@ data:
 
 | Zeile zeigt | Bedeutung |
 |---|---|
-| ● und ↺ | der Modus setzt einen eigenen Wert |
-| *Standard: …* ohne ● | der Modus kann die Einstellung ändern, nutzt aber den angezeigten Standardwert |
+| ● und *Standard: …* | der Modus setzt einen eigenen Wert; darunter der Standardwert |
 | nichts unter dem Namen | kein Modus kann das ändern; eine Änderung gilt überall |
 
 Die **Übersicht** des Modus enthält Name, Symbol, Farbe, Zeitplan, *Modus löschen* und eine Liste aller Abweichungen. Moduseinstellungen ohne eigene Zeile in einem Bereich (z. B. *Mitteilungen stumm* oder die Schoner-Werte, solange der Schoner bei Standard aus ist) stehen in der Karte **Weitere Einstellungen des Modus**.

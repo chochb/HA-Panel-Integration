@@ -53,8 +53,7 @@ data:
 
 | La ligne montre | Signification |
 |---|---|
-| ● et ↺ | le mode fixe sa propre valeur |
-| *Standard : …* sans ● | le mode peut changer ce réglage, mais utilise la valeur Standard indiquée |
+| ● et *Standard : …* | le mode fixe sa propre valeur ; en dessous, la valeur Standard |
 | rien sous le nom | aucun mode ne peut changer ce réglage ; un changement s’applique partout |
 
 La **vue d’ensemble** du mode contient nom, icône, couleur, programme, *Supprimer le mode* et la liste de toutes ses différences. Les réglages de mode sans ligne propre dans une zone (p. ex. *Notifications en sourdine*, ou ceux de l’écran de veille tant qu’il est désactivé en Standard) sont dans la carte **Autres réglages du mode**.

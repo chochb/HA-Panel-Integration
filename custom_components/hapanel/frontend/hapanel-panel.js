@@ -2935,7 +2935,7 @@ class HaPanelPanel extends HTMLElement {
     const st = this._modeData?.states?.[d.id] || { id: "standard" };
     return this._el("div", { class: "modebanner", style: m.color ? `--mc:${m.color}` : null },
       this._el("div", { class: "mbt" }, this._el("b", {}, this._t("Modus „{0}“", m.name)), st.id === m.id ? this._t(" · an diesem Display aktiv") : "",
-        this._el("div", { class: "sec" }, this._t("Zeilen mit „Standard: …“ kann dieser Modus anders setzen, nur an diesem Display: ● = weicht ab, ↺ = wieder wie Standard. Alle anderen Zeilen gelten in allen Modi; was du dort änderst, gilt überall."))),
+        this._el("div", { class: "sec" }, this._t("Zeilen mit ● setzt dieser Modus anders, nur an diesem Display; darunter steht der Standardwert, ↺ = wieder wie Standard. Ändern geht hier wie gewohnt: Kann der Modus die Einstellung anders setzen, gilt die Änderung nur in diesem Modus, sonst überall."))),
       this._secBtn([`modes.${m.id}`], this._t("Modus „{0}“", m.name), true),
       this._el("button", { class: "t", onclick: () => { this._modeLayer = null; this._modeDel = null; this._render(); } }, this._t("Fertig")));
   }
@@ -2951,7 +2951,7 @@ class HaPanelPanel extends HTMLElement {
 
   _modeBuild(fn) { this._modeBuilding = (this._modeBuilding || 0) + 1; try { return fn(); } finally { this._modeBuilding -= 1; } }
 
-  /** Inhalt eines Bereichs in der Modus-Ebene: normale Karten; modusfähige Zeilen werden Moduszeilen (mit Standardwert), die übrigen bleiben unverändert. */
+  /** Inhalt eines Bereichs in der Modus-Ebene: normale Karten; modusfähige Zeilen werden Moduszeilen (Standardwert nur bei Abweichung), die übrigen bleiben unverändert. */
   _modeLayerArea(d, m, area, build) {
     const md = this._modeData;
     const ws = this._modeWs(d);
@@ -2993,7 +2993,8 @@ class HaPanelPanel extends HTMLElement {
     const sel = it.standard == null || it.standard === "" ? (ctl?.tagName === "SELECT" ? ctl : ctl?.querySelector?.("select")) : null;
     const first = sel && (it.options || [])[0] === "none" ? [...sel.options].find((o) => o.value === "none") : null;
     if (first?.textContent) std = first.textContent;
-    const status = this._t("Standard: {0}", std);
+    // ab 3.2.8rc7 (Christoph): Standardwert nur, wenn der Modus wirklich abweicht (●), sonst nichts unter dem Namen
+    const status = has ? this._t("Standard: {0}", std) : null;
     const btn = has ? this._el("button", { class: "modebtn on", title: this._t("Wie Standard"), onclick: () => set(null) }, "↺") : null;
     const row = this._row(this._labels.MODE_KEYS[it.key] || it.key, { status }, ctl, btn);
     if (has) row.classList.add("mode-ov");

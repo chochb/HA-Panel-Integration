@@ -53,8 +53,7 @@ data:
 
 | La fila muestra | Significado |
 |---|---|
-| ● y ↺ | el modo fija su propio valor |
-| *Estándar: …* sin ● | el modo puede cambiar este ajuste, pero usa el valor de Standard indicado |
+| ● y *Estándar: …* | el modo fija su propio valor; debajo, el valor de Standard |
 | nada bajo el nombre | ningún modo puede cambiarlo; un cambio vale en todas partes |
 
 El **resumen** del modo contiene nombre, icono, color, horario, *Eliminar modo* y la lista de todas sus diferencias. Los ajustes de modo sin fila propia en un área (p. ej. *Notificaciones silenciadas*, o los del salvapantallas mientras está desactivado en Standard) están en la tarjeta **Más ajustes del modo**.

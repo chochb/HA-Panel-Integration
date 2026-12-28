@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.2.8rc7
+
+Beta. Contains 3.2.8rc6. Works with app 3.4.7rc3.
+
+### Changes
+
+- Mode view: "Standard: …" now only appears below rows the mode actually sets differently (●). Rows the mode leaves alone look exactly like in *Standard*.
+
 ## 3.2.8rc6
 
 Beta. Contains 3.2.8rc5. Works with app 3.4.7rc3.

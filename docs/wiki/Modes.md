@@ -53,8 +53,7 @@ data:
 
 | Row shows | Meaning |
 |---|---|
-| ● and ↺ | this mode sets its own value |
-| *Standard: …* without ● | the mode can change this setting, but uses the Standard value shown |
+| ● and *Standard: …* | this mode sets its own value; below it the Standard value |
 | nothing below the name | no mode can change this setting; a change here applies everywhere |
 
 The mode's **Overview** holds name, icon, colour, schedule, *Delete mode* and a list of all its differences. Mode settings without a row of their own in an area (e.g. *Notifications muted*, or screensaver settings while the screensaver is off in Standard) are in the card **More settings of this mode**.

@@ -53,8 +53,7 @@ data:
 
 | La riga mostra | Significato |
 |---|---|
-| ● e ↺ | la modalità imposta un valore proprio |
-| *Standard: …* senza ● | la modalità può cambiare questa impostazione, ma usa il valore Standard indicato |
+| ● e *Standard: …* | la modalità imposta un valore proprio; sotto, il valore Standard |
 | niente sotto il nome | nessuna modalità può cambiarla; una modifica vale ovunque |
 
 La **panoramica** della modalità contiene nome, icona, colore, programma, *Elimina modalità* e l’elenco di tutte le differenze. Le impostazioni di modalità senza riga propria in un’area (p. es. *Notifiche silenziate*, o quelle del salvaschermo finché è disattivo in Standard) sono nella scheda **Altre impostazioni della modalità**.
