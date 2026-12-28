@@ -11,6 +11,10 @@ Beta. Contains 3.2.8b4. Works with app 3.3.4 and later; the *Pause*/*Resume* but
 
 - **Pause and resume a running timer from its live activity:** the timer buttons (*+5 min*, *Time left …*, *Stop*) get *Pause* / *Resume* (`HAPANEL_TIMER_PAUSE` / `HAPANEL_TIMER_RESUME`). They act on the timer in its timer list, so all displays, timer cards and phones follow; for timers mirrored from another display they act on the original. A paused local timer of the app shows as paused on the mirroring displays too.
 
+### Changes
+
+- **Wiki *Installation*, adb on a Shelly Wall Display:** the steps now name the exact labels the display shows (firmware 2.8.7): *Settings › General › About Device*, the rows *FW Version* (F) and *Hardware Revision* (H), the Shelly *Developer Options* (English only) with *Open Android settings* and *Enable ADB*, and Android's *Developer options › USB debugging*, in the display's language where the display translates them. In all wiki languages.
+
 ### Bug fixes
 
 - **Timer buttons on Assist timers without a timer list (Home Assistant 2026.12):** *+5 min*, *Time left …* and *Stop* now also use the new timer API of Home Assistant 2026.12 instead of failing silently.

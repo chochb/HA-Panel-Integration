@@ -39,12 +39,13 @@ Install the integration once; every display is then set up by a wizard in Home A
 <details>
 <summary>adb on a Shelly Wall Display</summary>
 
-1. Display: Settings › General › About device. Tap the rows **Firmware (F)** and **Hardware (H)**:
+1. Display: **Settings › General › About Device**. Tap the rows **FW Version** (F) and **Hardware Revision** (H):
    - from firmware 2.8.4, all models (also 2.8.7): `H F H H F F F F`, at most 2 s between taps. If debug mode is already on, the same sequence switches it off again.
    - firmware up to 2.8.3: `F H F F H F H H`
-2. The Shelly developer options open. Tap **Open Android settings** › Developer options › **USB debugging** on.
-3. From firmware 2.8.5: turn on **Enable ADB over WiFi**. Older firmware: connect a computer by USB, run
+2. The Shelly **Developer Options** open (English only); later they are also under **Settings › Developer Options**. Tap **Open Android settings** › **Developer options** › **USB debugging** on.
+3. From firmware 2.8.5: turn on **Enable ADB** in the Shelly Developer Options (adb over Wi-Fi, port 5555). Older firmware: connect a computer by USB, run
    `adb devices` (confirm on the display) and `adb tcpip 5555`, unplug. Port 5555 stays open after reboots.
+   Labels as shown by firmware 2.8.7; the Shelly menus follow the display language, the Shelly Developer Options are always in English.
 
 **Firmware 2.8.6:** users reported that the tap sequence did not open the developer options there ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). In 2.8.7 the unlock is unchanged from 2.8.5: update to 2.8.7 and tap the sequence above.
 

@@ -39,12 +39,13 @@ Installeer de integratie één keer; daarna stel je elk display in met een wizar
 <details>
 <summary>adb op een Shelly Wall Display</summary>
 
-1. Display: Instellingen › Algemeen › Over het apparaat. Tik op de regels **Firmware (F)** en **Hardware (H)**:
+1. Display: **Settings › General › About Device** (het Shelly-menu bestaat niet in het Nederlands). Tik op de regels **FW Version** (F) en **Hardware Revision** (H):
    - vanaf firmware 2.8.4, alle modellen (ook 2.8.7): `H F H H F F F F`, hooguit 2 s tussen tikken. Staat debugmodus al aan, dan zet dezelfde reeks hem weer uit.
    - firmware t/m 2.8.3: `F H F F H F H H`
-2. De Shelly-ontwikkelaarsopties openen. Tik **Android-instellingen openen** › Ontwikkelaarsopties › **USB-foutopsporing** aan.
-3. Vanaf firmware 2.8.5: zet **Enable ADB over WiFi** aan. Oudere firmware: sluit een computer via USB aan, voer
+2. De Shelly-**Developer Options** openen (alleen Engels), daarna ook onder **Settings › Developer Options**. Tik **Open Android settings** › **Developer options** › **USB debugging** aan (Android in het Nederlands: **Ontwikkelaarsopties** › **USB-foutopsporing**).
+3. Vanaf firmware 2.8.5: zet **Enable ADB** in de Shelly-Developer Options (adb via wifi, poort 5555) aan. Oudere firmware: sluit een computer via USB aan, voer
    `adb devices` uit (bevestig op het display) en `adb tcpip 5555`, koppel los. Poort 5555 blijft open na herstarts.
+   Teksten zoals in firmware 2.8.7; de Shelly-Developer Options zijn altijd Engels.
 
 **Firmware 2.8.6:** er is gemeld dat de tikreeks de ontwikkelaarsopties niet opende ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). In 2.8.7 is de ontgrendeling gelijk aan 2.8.5: werk bij naar 2.8.7 en tik de reeks hierboven.
 

@@ -39,12 +39,13 @@ Zainstaluj integrację raz; potem każdy wyświetlacz konfiguruje się kreatorem
 <details>
 <summary>adb na Shelly Wall Display</summary>
 
-1. Wyświetlacz: Ustawienia › Ogólne › O urządzeniu. Stukaj wiersze **Firmware (F)** i **Hardware (H)**:
+1. Wyświetlacz: **Ustawienia › Ogólny › O urządzeniu**. Stukaj wiersze **Wersja FW** (F) i **Wersja sprzętu** (H):
    - od firmware 2.8.4, wszystkie modele (także 2.8.7): `H F H H F F F F`, maks. 2 s między dotknięciami. Jeśli tryb debugowania jest już włączony, ta sama sekwencja go wyłącza.
    - firmware do 2.8.3: `F H F F H F H H`
-2. Otwierają się opcje programisty Shelly. Stuknij **Otwórz ustawienia Androida** › Opcje programisty › **Debugowanie USB** wł.
-3. Od firmware 2.8.5: włącz **Enable ADB over WiFi**. Starszy firmware: podłącz komputer przez USB, uruchom
+2. Otwierają się **Developer Options** Shelly (tylko po angielsku), później także w **Ustawienia › Developer Options**. Stuknij **Open Android settings** › **Opcje programistyczne** › **Debugowanie USB** wł.
+3. Od firmware 2.8.5: włącz **Enable ADB** w Developer Options Shelly (adb przez Wi-Fi, port 5555). Starszy firmware: podłącz komputer przez USB, uruchom
    `adb devices` (potwierdź na wyświetlaczu) i `adb tcpip 5555`, odłącz. Port 5555 zostaje otwarty po restarcie.
+   Napisy jak w firmware 2.8.7; menu Shelly są w języku wyświetlacza, Developer Options Shelly zawsze po angielsku.
 
 **Firmware 2.8.6:** zgłaszano, że sekwencja nie otwierała opcji programisty ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). W 2.8.7 odblokowanie jest takie samo jak w 2.8.5: zaktualizuj do 2.8.7 i wykonaj sekwencję powyżej.
 

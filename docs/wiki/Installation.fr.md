@@ -39,12 +39,13 @@ Installez l’intégration une fois ; chaque panneau est ensuite configuré par 
 <details>
 <summary>adb sur un Shelly Wall Display</summary>
 
-1. Panneau : Paramètres › Général › À propos de l’appareil. Touchez les lignes **Firmware (F)** et **Hardware (H)** :
+1. Panneau : **Paramètres › Général › A propos de l'appareil**. Touchez les lignes **Version firmware** (F) et **Révision matérielle** (H) :
    - à partir du firmware 2.8.4, tous les modèles (y compris 2.8.7) : `H F H H F F F F`, 2 s max. entre les appuis. Si le mode débogage est déjà actif, la même séquence le désactive.
    - firmware jusqu’à 2.8.3 : `F H F F H F H H`
-2. Les options développeur Shelly s’ouvrent. Touchez **Ouvrir les paramètres Android** › Options pour les développeurs › **Débogage USB** activé.
-3. À partir du firmware 2.8.5 : activez **Enable ADB over WiFi**. Firmware plus ancien : branchez un ordinateur en USB,
+2. Les **Developer Options** Shelly s’ouvrent (en anglais uniquement), ensuite aussi sous **Paramètres › Developer Options**. Touchez **Open Android settings** › **Options pour les développeurs** › **Débogage USB** activé.
+3. À partir du firmware 2.8.5 : activez **Enable ADB** dans les Developer Options Shelly (adb par Wi-Fi, port 5555). Firmware plus ancien : branchez un ordinateur en USB,
    lancez `adb devices` (confirmez sur le panneau) et `adb tcpip 5555`, débranchez. Le port 5555 reste ouvert après redémarrage.
+   Libellés du firmware 2.8.7 ; les menus Shelly suivent la langue du panneau, les Developer Options Shelly sont toujours en anglais.
 
 **Firmware 2.8.6 :** des utilisateurs ont signalé que la séquence n’ouvrait pas les options développeur ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). Dans 2.8.7, le déverrouillage est identique à 2.8.5 : mettez à jour vers 2.8.7 et tapez la séquence ci-dessus.
 

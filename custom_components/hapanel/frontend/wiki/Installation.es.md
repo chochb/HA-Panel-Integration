@@ -39,12 +39,13 @@ Instala la integración una vez; después cada pantalla se configura con un asis
 <details>
 <summary>adb en una Shelly Wall Display</summary>
 
-1. Pantalla: Ajustes › General › Acerca del dispositivo. Toca las filas **Firmware (F)** y **Hardware (H)**:
+1. Pantalla: **Ajustes › General › Acerca del dispositivo**. Toca las filas **Versión de firmware** (F) y **Revisión de hardware** (H):
    - desde el firmware 2.8.4, todos los modelos (también 2.8.7): `H F H H F F F F`, como máximo 2 s entre toques. Si el modo de depuración ya está activo, la misma secuencia lo vuelve a desactivar.
    - firmware hasta 2.8.3: `F H F F H F H H`
-2. Se abren las opciones de desarrollador de Shelly. Toca **Abrir ajustes de Android** › Opciones de desarrollador › **Depuración USB** activada.
-3. Desde el firmware 2.8.5: activa **Enable ADB over WiFi**. Firmware anterior: conecta un ordenador por USB, ejecuta
+2. Se abren las **Developer Options** de Shelly (solo en inglés); después también en **Ajustes › Developer Options**. Toca **Open Android settings** › **Opciones para desarrolladores** › **Depuración por USB** activada.
+3. Desde el firmware 2.8.5: activa **Enable ADB** en las Developer Options de Shelly (adb por Wi-Fi, puerto 5555). Firmware anterior: conecta un ordenador por USB, ejecuta
    `adb devices` (confirma en la pantalla) y `adb tcpip 5555`, desconecta. El puerto 5555 sigue abierto tras reiniciar.
+   Textos como en el firmware 2.8.7; los menús de Shelly siguen el idioma de la pantalla, las Developer Options de Shelly están siempre en inglés.
 
 **Firmware 2.8.6:** se informó de que la secuencia de toques no abría las opciones de desarrollador ([ShellyElevate #125](https://github.com/RapierXbox/ShellyElevate/issues/125)). En 2.8.7 el desbloqueo es igual que en 2.8.5: actualiza a 2.8.7 y toca la secuencia de arriba.
 
