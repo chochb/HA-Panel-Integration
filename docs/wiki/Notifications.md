@@ -103,6 +103,7 @@ Cards **Timer · Display**, **Timer · Ringing** and **Timer · Starting** in *T
 | Ring duration | short (3×), 30 s, 1, 2 or 5 min, or until confirmed (max. 10 min); display and speaker |
 | Edge glow when a timer ends | the screen edge pulses |
 | Announce timer name | the speaker rings and also says “The … timer is done”; the ringing gets quieter during the announcement. No Music Assistant chime before the ringing |
+| Ring volume | speaker volume while it rings (20–100 %). Afterwards HA Panel restores the previous volume, also after stopping on the display, by voice or with Siri; music that was playing continues at the old volume. Default: same as player |
 | Start without voice | start a timer right here |
 
 **Stop the ringing:** tap or swipe away the end message on any display, say the wake word or **“Stop”** while it rings (no wake word needed, like the Voice PE), or stop the speaker – e.g. *“Siri, stop”* on a HomePod. Either way it goes quiet on every display and speaker.

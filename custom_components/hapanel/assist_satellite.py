@@ -77,7 +77,9 @@ DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensiti
                             # ab 3.2.8b8: Ausgabe auf einem Lautsprecher (speaker.py, App ab 3.4.7b8)
                             "speaker": "", "speaker_voice": "display", "speaker_timer": "display", "speaker_timer_kind": "tone",
                             # ab 3.2.8b9: Vorab-Gong bei Music-Assistant-Playern (player/off/on)
-                            "speaker_chime": "player", "speaker_timer_chime": "follow"}
+                            "speaker_chime": "player", "speaker_timer_chime": "follow",
+                            # ab 3.2.8rc3: Klingellautstärke am Lautsprecher in %, 0 = wie der Player
+                            "speaker_ring_volume": 0}
 ANNOUNCE_TIMEOUT = 120.0
 # ab 3.2.1b1 (Int#64): Mikrofon-Aufbereitung in HA (AudioSettings), Stufe = Index
 NOISE = ("off", "low", "medium", "high", "max")
@@ -185,6 +187,7 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     from . import speaker
 
     cfg["speaker"] = speaker.speaker_of({"voice": cfg})
+    cfg["speaker_ring_volume"] = clamp_int(cfg.get("speaker_ring_volume"), 0, 100)
     for key, allowed in (("speaker_voice", speaker.TARGETS), ("speaker_timer", speaker.TARGETS),
                          ("speaker_timer_kind", speaker.TIMER_KINDS), ("speaker_chime", speaker.CHIMES),
                          ("speaker_timer_chime", speaker.TIMER_CHIMES)):

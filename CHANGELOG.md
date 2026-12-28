@@ -8,10 +8,14 @@ Beta. Contains 3.2.8rc2. Best together with app 3.4.7rc2.
 
 ### Bug fixes
 
-- **Stopping a timer that rings on a Music Assistant speaker:** the ringing now plays in the player's queue instead of as an announcement. A Music Assistant announcement holds the player until it ends, so *Stop* on the display, by voice or via Siri on the HomePod/Apple TV only took effect afterwards. Music that was playing before starts again after the ringing. The ringing now uses the player's current volume.
+- **Stopping a timer that rings on a Music Assistant speaker:** the ringing now plays in the player's queue instead of as an announcement. A Music Assistant announcement holds the player until it ends, so *Stop* on the display, by voice or via Siri on the HomePod/Apple TV only took effect afterwards. Music that was playing before starts again after the ringing. Unless a ring volume is set, the ringing uses the player's current volume.
 - **Stop by voice when only the speaker rings:** the timer-end notification tells the app how long the speaker rings (`speaker_ring_s`), so the display listens for *Stop* and the wake word even when it stays silent itself (app 3.4.7rc2).
 - **Room in the announcement:** the room is now part of the sentence – “The Pizza timer in the Kitchen is done”, in German with the right preposition (“im Bad”, “in der Küche”, “auf der Terrasse”), otherwise a neutral form (“im Raum …”); also for timers without a name.
 - No more blocking file access in the event loop while mixing ringing and announcement.
+
+### New features
+
+- **Ring volume** (card *Timer · Ringing*): the speaker rings at its own volume (20–100 %) and returns to the previous volume afterwards – however the ringing ends (rang out, confirmed on a display, by voice, Siri stop), before music resumes, and only after the last of several timers on the same player. Default: same as player (unchanged).
 
 ## 3.2.8rc2
 

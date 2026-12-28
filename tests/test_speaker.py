@@ -100,7 +100,7 @@ async def test_timer_end_tone_on_speaker(hass, monkeypatch):
     hass.states.async_set("media_player.bad", "idle")
     rung: list = []
 
-    async def fake_ring(hass_, entity_id, url, length, tag, chime="off"):
+    async def fake_ring(hass_, entity_id, url, length, tag, chime="off", volume=0):
         rung.append((entity_id, url, tag))
         return "done"
 
@@ -348,7 +348,7 @@ async def test_timer_end_announce_over_ring_and_room(hass, monkeypatch):
     rung: list = []
     said: list = []
 
-    async def fake_ring(hass_, entity_id, url, length, tag, chime="off"):
+    async def fake_ring(hass_, entity_id, url, length, tag, chime="off", volume=0):
         rung.append((url, round(length, 1), chime))
         return "done"
 
@@ -389,3 +389,75 @@ async def test_timer_end_announce_over_ring_and_room(hass, monkeypatch):
     Hub.devices["d1"]["voice"]["speaker_timer_kind"] = "both"
     await speaker.async_timer_end(hass, Hub(), "d1", "Pizza", "timer_c")
     assert played == [["/api/tts_proxy/x.mp3"]] and rung[-1][0] == "/api/hapanel/ring/oxygen/3.mp3"
+
+
+async def test_ring_volume_set_and_restored_after_cancel_and_music_resumes(hass):
+    """Ab 3.2.8rc3: Klingellautstärke – Player solange auf den Wert, danach zurück; vor dem Fortsetzen der Musik."""
+    import asyncio
+
+    _ma_player(hass)
+    hass.services.async_register("music_assistant", "play_announcement", lambda call: None)
+    attrs = {"media_content_id": "library://radio/7", "supported_features": 4, "volume_level": 0.22}
+    hass.states.async_set("media_player.ma", "playing", attrs)
+    log: list = []
+
+    async def play(call: ServiceCall) -> None:
+        log.append(("play", call.data["media_content_id"]))
+        hass.states.async_set("media_player.ma", "playing", {**attrs, "media_content_id": call.data["media_content_id"]})
+
+    async def stop(call: ServiceCall) -> None:
+        log.append(("stop",))
+        hass.states.async_set("media_player.ma", "idle", attrs)
+
+    async def volume(call: ServiceCall) -> None:
+        log.append(("vol", call.data["volume_level"]))
+
+    hass.services.async_register("media_player", "play_media", play)
+    hass.services.async_register("media_player", "media_stop", stop)
+    hass.services.async_register("media_player", "volume_set", volume)
+    task = hass.async_create_task(speaker.async_ring(hass, "media_player.ma", "http://h/x.mp3", 30.0, "timer_v", "off", 70))
+    await asyncio.sleep(0.1)
+    assert log[0] == ("vol", 0.7) and log[1][0] == "play"
+    speaker.cancel_ring(hass, "timer_v")
+    assert await task == "cancelled"
+    await asyncio.sleep(1.2)
+    await hass.async_block_till_done()
+    vols = [x for x in log if x[0] == "vol"]
+    assert vols == [("vol", 0.7), ("vol", 0.22)]
+    assert log.index(("vol", 0.22)) < log.index(("play", "library://radio/7"))
+    assert not hass.data.get(speaker.DATA_VOLUME)
+
+
+async def test_ring_volume_restored_after_siri_stop_and_two_rings(hass, monkeypatch):
+    """Siri-Stopp → zurück; zwei Timer auf demselben Player → die Lautstärke von davor, erst nach dem letzten."""
+    import asyncio
+
+    _ma_player(hass)
+    hass.services.async_register("music_assistant", "play_announcement", lambda call: None)
+    monkeypatch.setattr(speaker, "GRACE_MA", 0.05)
+    attrs = {"supported_features": 4, "volume_level": 0.3}
+    hass.states.async_set("media_player.ma", "idle", attrs)
+    vols: list = []
+
+    async def play(call: ServiceCall) -> None:
+        hass.states.async_set("media_player.ma", "playing", attrs)
+
+    async def volume(call: ServiceCall) -> None:
+        vols.append(call.data["volume_level"])
+        attrs["volume_level"] = call.data["volume_level"]
+
+    hass.services.async_register("media_player", "play_media", play)
+    hass.services.async_register("media_player", "volume_set", volume)
+    a = hass.async_create_task(speaker.async_ring(hass, "media_player.ma", "http://h/x.mp3", 10.0, "t1", "off", 80))
+    b = hass.async_create_task(speaker.async_ring(hass, "media_player.ma", "http://h/x.mp3", 10.0, "t2", "off", 80))
+    await asyncio.sleep(0.1)
+    hass.states.async_set("media_player.ma", "paused", attrs)  # „Siri, stopp“
+    assert await a == "stopped" and await b == "stopped"
+    assert vols == [0.8, 0.8, 0.3]
+
+
+def test_ring_volume_config():
+    assert assist_satellite.config(_dev())["speaker_ring_volume"] == 0
+    assert assist_satellite.config(_dev(speaker_ring_volume=150))["speaker_ring_volume"] == 100
+    assert speaker.ring_volume(_dev(speaker_ring_volume="40")) == 40
+    assert speaker.ring_volume(None) == 0

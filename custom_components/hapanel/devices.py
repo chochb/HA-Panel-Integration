@@ -977,6 +977,8 @@ class DeviceHub:
         if "speaker" in changes:
             sp = str(changes["speaker"] or "")
             cfg["speaker"] = sp if sp.startswith("media_player.") else ""
+        if "speaker_ring_volume" in changes:  # ab 3.2.8rc3, 0 = wie der Player
+            cfg["speaker_ring_volume"] = assist_satellite.clamp_int(changes["speaker_ring_volume"], 0, 100)
         from . import speaker as _speaker
 
         for key, allowed in (("speaker_voice", _speaker.TARGETS), ("speaker_timer", _speaker.TARGETS),

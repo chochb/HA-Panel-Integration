@@ -3720,7 +3720,7 @@ class HaPanelPanel extends HTMLElement {
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
       "voice.mic_volume": t("Mikrofonlautstärke"),
-      "voice.speaker": t("Lautsprecher"), "voice.speaker_voice": t("Sprachantworten und Ansagen"), "voice.speaker_timer": t("Klingelt auf"), "voice.speaker_timer_kind": t("Timer-Namen ansagen"), "voice.speaker_chime": t("Music-Assistant-Hinweiston bei Ansagen"), "voice.speaker_timer_chime": t("Gong vor Timer-Ende"),
+      "voice.speaker": t("Lautsprecher"), "voice.speaker_voice": t("Sprachantworten und Ansagen"), "voice.speaker_timer": t("Klingelt auf"), "voice.speaker_timer_kind": t("Timer-Namen ansagen"), "voice.speaker_chime": t("Music-Assistant-Hinweiston bei Ansagen"), "voice.speaker_timer_chime": t("Gong vor Timer-Ende"), "voice.speaker_ring_volume": t("Klingellautstärke"),
       "settings.home_view": t("Startseite"), "settings.zoom": t("Zoom") };
     return own[id] || this._labels.LABEL[k] || k;
   }
@@ -4813,6 +4813,9 @@ class HaPanelPanel extends HTMLElement {
         this._wide(this._row(this._t("Klingelt auf"), { help: this._t("Nirgends: nur die Meldung, z. B. wenn eine Automation den Ton übernimmt. Display: Ton am Display. Lautsprecher: nur der Lautsprecher klingelt, das Display bleibt still; ist er nicht erreichbar, klingelt das Display. Beide: gleichzeitig. Ein Modus mit „Ton bei Timer-Ende: Aus“ macht nur das Display still.") },
           this._seg(ra, [["none", this._t("Nirgends")], ["display", this._t("Display")], ["speaker", this._t("Lautsprecher")], ["both", this._t("Beide")]], (x) => save({ timer_ring_at: x }), true))),
         spk ? this._sub(this._speakerRow(d)) : null,
+        // ab 3.2.8rc3: Lautsprecher klingelt mit eigener Lautstärke, danach wieder wie vorher
+        spk && v.speaker ? this._sub(this._row(this._t("Klingellautstärke"), { help: this._t("Lautstärke des Lautsprechers, solange er klingelt. Danach stellt HA Panel die vorherige Lautstärke wieder her, auch nach Stopp am Display, per Sprache oder Siri; lief Musik, geht sie danach in der alten Lautstärke weiter. „Wie der Player“ lässt die Lautstärke unverändert.") },
+          this._pick(String(v.speaker_ring_volume || 0), [["0", this._t("Wie der Player")], ...[20, 30, 40, 50, 60, 70, 80, 90, 100].map((x) => [String(x), x + " %"])], (x) => save({ speaker_ring_volume: Number(x) })))) : null,
         ra !== "none" || modes ? this._eyed(this._row(this._t("Klingelton"), { help: this._t("Ein Ton für Display und Lautsprecher. Die Klingeltöne (Oxygen bis Voice PE) klingen überall gleich; bei den anderen spielt der Lautsprecher einen Gong. Eigene Tondatei: Adresse unter /local/ oder /media/. Per Augen-Symbol auch als Entität im Gerät.") },
           tonePick, listen), d, "voice_timer_sound") : null,
         ra !== "none" && sound === "custom" ? this._sub(this._row(this._t("Eigene Tondatei"), { help: this._t("Adresse einer Tondatei in Home Assistant, z. B. /local/sounds/klingel.mp3 (Ordner /config/www/sounds) oder /media/… Am Lautsprecher wird sie einzeln wiederholt.") },
@@ -4831,7 +4834,7 @@ class HaPanelPanel extends HTMLElement {
       this._bpRow("timer", this._t("Blueprint")));
     return [
       this._sec(show, [...tapT.ids, "voice.timer_mirror", "voice.timer_mirror_presence", "voice.timer_mirror_room", "voice.timer_end", "voice.timer_edge"], this._t("Timer · Anzeige")),
-      this._sec(ringCard, ["voice.speaker_timer", "voice.speaker", "voice.timer_sound", "voice.timer_sound_url", "voice.timer_ring", "voice.speaker_timer_kind", "voice.speaker_timer_chime"], this._t("Timer · Klingeln")),
+      this._sec(ringCard, ["voice.speaker_timer", "voice.speaker", "voice.timer_sound", "voice.timer_sound_url", "voice.timer_ring", "voice.speaker_timer_kind", "voice.speaker_timer_chime", "voice.speaker_ring_volume"], this._t("Timer · Klingeln")),
       start];
   }
 

@@ -103,6 +103,7 @@ Tarjetas **Temporizador · Pantalla**, **Temporizador · Sonido** y **Temporizad
 | Duración del tono | corto (3×), 30 s, 1, 2 o 5 min, o hasta confirmar (máx. 10 min); pantalla y altavoz |
 | Borde luminoso al terminar el temporizador | el borde de la pantalla late |
 | Anunciar el nombre del temporizador | el altavoz suena y además dice «El temporizador … ha terminado»; el sonido baja durante el anuncio. Sin gong de Music Assistant antes del sonido |
+| Volumen del timbre | volumen del altavoz mientras suena (20–100 %). Después, HA Panel restablece el volumen anterior, también tras detenerlo en la pantalla, por voz o con Siri; la música que sonaba continúa con el volumen anterior. Predeterminado: como el reproductor |
 | Iniciar sin voz | iniciar un temporizador aquí mismo |
 
 **Parar el tono:** toca o desliza el aviso final en cualquier pantalla, di la palabra de activación o **«Stop»** mientras suena (sin palabra de activación, como en el Voice PE), o para el altavoz – p. ej. *«Oye Siri, para»* en un HomePod. Así todo queda en silencio en cada pantalla y altavoz.

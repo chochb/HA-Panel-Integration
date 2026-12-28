@@ -103,6 +103,7 @@ Kaarten **Timer · Weergave**, **Timer · Rinkelen** en **Timer · Starten** in 
 | Belduur | kort (3×), 30 s, 1, 2 of 5 min, of tot bevestiging (hoogstens 10 min); display en speaker |
 | Lichtrand als timer afloopt | de schermrand pulseert |
 | Timernaam aankondigen | de speaker rinkelt en zegt erbij „De timer … is afgelopen”; het rinkelen wordt zachter tijdens de aankondiging. Geen Music Assistant-gong voor het rinkelen |
+| Belvolume | volume van de speaker zolang hij belt (20–100 %). Daarna zet HA Panel het vorige volume terug, ook na stoppen op het display, met spraak of met Siri; muziek gaat verder op het oude volume. Standaard: zoals de speler |
 | Starten zonder spraak | hier direct een timer starten |
 
 **Rinkelen stoppen:** de eindmelding op een display aantikken of wegvegen, tijdens het rinkelen het activeringswoord of **„Stop”** zeggen (zonder activeringswoord, zoals bij de Voice PE), of de luidspreker stoppen – bijv. *„Hé Siri, stop”* op een HomePod. Daarna is het op alle displays en luidsprekers stil.

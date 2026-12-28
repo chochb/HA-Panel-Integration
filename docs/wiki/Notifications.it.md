@@ -103,6 +103,7 @@ Schede **Timer · Visualizzazione**, **Timer · Suoneria** e **Timer · Avvio** 
 | Durata della suoneria | breve (3×), 30 s, 1, 2 o 5 min, o fino a conferma (max 10 min); display e altoparlante |
 | Bordo luminoso a fine timer | il bordo dello schermo pulsa |
 | Annuncia il nome del timer | l'altoparlante suona e dice anche «Il timer … è scaduto»; la suoneria si abbassa durante l'annuncio. Nessun gong di Music Assistant prima della suoneria |
+| Volume della suoneria | volume dell'altoparlante mentre suona (20–100 %). Poi HA Panel ripristina il volume precedente, anche dopo lo stop sul display, a voce o con Siri; la musica riprende al volume di prima. Predefinito: come il lettore |
 | Avviare senza voce | avviare un timer direttamente qui |
 
 **Fermare la suoneria:** tocca o scorri via il messaggio di fine su un display, di’ la parola di attivazione o **«Stop»** mentre suona (senza parola di attivazione, come sul Voice PE), oppure ferma l’altoparlante – es. *«Ehi Siri, stop»* su un HomePod. Poi è tutto silenzioso su ogni display e altoparlante.

@@ -48,6 +48,7 @@ CHIME_SECONDS = 2.5  # Music-Assistant-Gong vor einer Ansage (announce.mp3 2,13 
 GRACE_MA = 5.0  # Music Assistant wechselt die Warteschlange mit kurzem Zwischenzustand
 GRACE = 2.0  # so lange nach dem Start zählt ein Wechsel weg von „playing“ nicht als Stopp (Player sortieren sich noch)
 DATA_RINGS = f"{DOMAIN}_speaker_rings"
+DATA_VOLUME = f"{DOMAIN}_speaker_ring_volume"  # entity_id → [Lautstärke vorher, laufende Klingeln]
 START_WAIT = 5.0  # so lange warten, bis der Lautsprecher „playing“ meldet
 MAX_PLAY = 300.0
 END_SLACK = 10.0  # Puffer auf die Schätzung, wenn der Player kein Ende meldet
@@ -92,6 +93,57 @@ def chime_for(chime: str, announcement: bool) -> str:
     if chime == "announce":
         return "on" if announcement else "off"
     return chime
+
+
+def ring_volume(dev: dict[str, Any] | None) -> int:
+    """Klingellautstärke am Lautsprecher in % (ab 3.2.8rc3); 0 = Lautstärke des Players lassen."""
+    try:
+        return max(0, min(100, int(((dev or {}).get("voice") or {}).get("speaker_ring_volume") or 0)))
+    except (TypeError, ValueError):
+        return 0
+
+
+async def _set_volume(hass: HomeAssistant, entity_id: str, pct: int) -> bool:
+    """Lautsprecher fürs Klingeln auf ``pct`` % stellen; die Lautstärke davor merken (je Player einmal, auch wenn
+    mehrere Timer gleichzeitig klingeln). False = nichts verstellt (Player lassen, keine Lautstärke bekannt)."""
+    from homeassistant.components.media_player import MediaPlayerEntityFeature
+
+    st = hass.states.get(entity_id)
+    if not pct or st is None:
+        return False
+    level = st.attributes.get("volume_level")
+    if not isinstance(level, (int, float)) or \
+            not int(st.attributes.get("supported_features") or 0) & MediaPlayerEntityFeature.VOLUME_SET:
+        return False
+    vols: dict[str, list[float]] = hass.data.setdefault(DATA_VOLUME, {})
+    if (entry := vols.get(entity_id)) is not None:
+        entry[1] += 1
+    else:
+        vols[entity_id] = [float(level), 1]
+    try:
+        await hass.services.async_call("media_player", "volume_set", {
+            "entity_id": entity_id, "volume_level": pct / 100}, blocking=True)
+    except Exception as err:  # noqa: BLE001
+        _LOGGER.info("Klingellautstärke auf %s nicht setzbar: %s", entity_id, err)
+    return True
+
+
+async def _restore_volume(hass: HomeAssistant, entity_id: str) -> None:
+    """Lautstärke von vor dem Klingeln zurück, sobald das letzte Klingeln auf dem Player endet – egal wie
+    (ausgeklingelt, am Display/per Sprache bestätigt, Siri-Stopp, Fehler). Vor dem Fortsetzen der Musik."""
+    vols: dict[str, list[float]] = hass.data.setdefault(DATA_VOLUME, {})
+    entry = vols.get(entity_id)
+    if entry is None:
+        return
+    entry[1] -= 1
+    if entry[1] > 0:
+        return
+    vols.pop(entity_id, None)
+    try:
+        await hass.services.async_call("media_player", "volume_set", {
+            "entity_id": entity_id, "volume_level": entry[0]}, blocking=True)
+    except Exception as err:  # noqa: BLE001
+        _LOGGER.warning("Lautstärke auf %s nicht zurückgestellt: %s", entity_id, err)
 
 
 def timer_chime(dev: dict[str, Any] | None) -> str:
@@ -430,7 +482,8 @@ async def _resume(hass: HomeAssistant, ring: _Ring) -> None:
         _LOGGER.info("Musik auf %s nicht fortsetzbar: %s", ring.entity_id, err)
 
 
-async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: float, tag: str, chime: str = "off") -> str:
+async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: float, tag: str, chime: str = "off",
+                     volume: int = 0) -> str:
     """Klingel-Stream (``length`` s) auf dem Lautsprecher. Ergebnis: ``done`` (ausgeklingelt), ``stopped`` (am
     Lautsprecher gestoppt, z. B. Siri „Stopp“ am HomePod oder Taste am Gerät) oder ``cancelled`` (anderswo bestätigt).
 
@@ -439,7 +492,10 @@ async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: floa
 
     Music-Assistant-Player klingeln ab 3.2.8rc3 in der Warteschlange (enqueue „play“) statt als Ansage: eine
     MA-Ansage hält die Wiedergabe-Sperre des Players bis zu ihrem Ende – Stopp (Display, Sprache) und Siri am HomePod
-    wirken dort erst danach. Lief vorher Musik, startet sie danach wieder (``_resume``)."""
+    wirken dort erst danach. Lief vorher Musik, startet sie danach wieder (``_resume``).
+
+    ``volume`` (ab 3.2.8rc3, „Klingellautstärke“): Player solange auf diesen Wert, danach zurück (``_restore_volume``
+    im finally, also nach jedem Ende); 0 = Lautstärke des Players."""
     from homeassistant.components.media_player import MediaPlayerEntityFeature, async_process_play_media_url
     from homeassistant.exceptions import HomeAssistantError
 
@@ -470,7 +526,10 @@ async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: floa
             stopped.set()
 
     unsub = async_track_state_change_event(hass, [entity_id], _changed)
+    resume = False
+    vol_set = False
     try:
+        vol_set = await _set_volume(hass, entity_id, volume)
         data: dict[str, Any] = {"entity_id": entity_id, "media_content_type": "music",
                                 "media_content_id": async_process_play_media_url(hass, url)}
         if ma:
@@ -495,11 +554,14 @@ async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: floa
         if ring.cancelled.is_set():
             return "cancelled"  # _stop_player hält an und setzt fort
         result = waits[next(iter(done))] if done else "done"
-        if ring.resume:
-            hass.async_create_task(_resume(hass, ring))
+        resume = bool(ring.resume)
         return result
     finally:
         unsub()
+        if vol_set:
+            await _restore_volume(hass, entity_id)
+        if resume:
+            hass.async_create_task(_resume(hass, ring))
         lst = _rings(hass).get(tag, [])
         if ring in lst:
             lst.remove(ring)
@@ -527,12 +589,13 @@ async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str,
     tone = str(v.get("timer_sound") or "default")
     ring = str(v.get("timer_ring") or "short")
     message = timer_text(hass, name, room)
+    vol = ring_volume(dev)
     try:
         if kind == "both" and tone != "custom":
             # ab 3.2.8rc2: erst klingeln, die Ansage kommt dazu und das Klingeln wird solange leiser (ein Stream)
             if mixed := await _mixed_ring(hass, dev_id, entity_id, message, tone, ring):
                 url, length = mixed
-                return await async_ring(hass, entity_id, url, length, tag or f"_{dev_id}", "off")
+                return await async_ring(hass, entity_id, url, length, tag or f"_{dev_id}", "off", vol)
         if kind in ("tts", "both"):
             url = await _tts_message_url(hass, dev_id, entity_id, message)
             if url:
@@ -542,15 +605,15 @@ async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str,
         if kind == "tts":
             return "done"
         if tone == "custom" and (own := timer_sounds.custom_url(v)):
-            return await _ring_custom(hass, entity_id, own, ring, tag)
+            return await _ring_custom(hass, entity_id, own, ring, tag, vol)
         return await async_ring(hass, entity_id, timer_sounds.ring_url(tone, ring), timer_sounds.ring_length(tone, ring),
-                                tag or f"_{dev_id}", "off" if kind == "both" else timer_chime(dev))
+                                tag or f"_{dev_id}", "off" if kind == "both" else timer_chime(dev), vol)
     except Exception as err:  # noqa: BLE001
         _LOGGER.warning("Timer-Ende auf %s nicht abspielbar: %s", entity_id, err)
         return ""
 
 
-async def _ring_custom(hass: HomeAssistant, entity_id: str, url: str, ring: str, tag: str) -> str:
+async def _ring_custom(hass: HomeAssistant, entity_id: str, url: str, ring: str, tag: str, volume: int = 0) -> str:
     """Eigene Tondatei: einzeln wiederholen (Länge unbekannt – je Durchgang warten, bis der Player fertig ist).
     Ein Stopp am Lautsprecher ist hier nicht erkennbar; bestätigen am Display oder per Sprache beendet es."""
     st = hass.states.get(entity_id)
@@ -560,7 +623,9 @@ async def _ring_custom(hass: HomeAssistant, entity_id: str, url: str, ring: str,
     loop = asyncio.get_running_loop()
     end = loop.time() + (secs or 0)
     times = 0
+    vol_set = False
     try:
+        vol_set = await _set_volume(hass, entity_id, volume)
         while not ring_obj.cancelled.is_set():
             await async_play(hass, entity_id, [url])
             times += 1
@@ -569,6 +634,8 @@ async def _ring_custom(hass: HomeAssistant, entity_id: str, url: str, ring: str,
             await asyncio.sleep(timer_sounds.GAP_SECONDS)
         return "cancelled"
     finally:
+        if vol_set:
+            await _restore_volume(hass, entity_id)
         lst = _rings(hass).get(tag, [])
         if ring_obj in lst:
             lst.remove(ring_obj)

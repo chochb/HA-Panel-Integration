@@ -103,6 +103,7 @@ Cartes **Minuteur · Affichage**, **Minuteur · Sonnerie** et **Minuteur · Dém
 | Durée de la sonnerie | court (3×), 30 s, 1, 2 ou 5 min, ou jusqu'à confirmation (10 min max.) ; écran et haut-parleur |
 | Bord lumineux à la fin du minuteur | le bord de l’écran pulse |
 | Annoncer le nom du minuteur | le haut-parleur sonne et dit en plus « Le minuteur … est terminé » ; la sonnerie baisse pendant l'annonce. Pas de carillon Music Assistant avant la sonnerie |
+| Volume de la sonnerie | volume du haut-parleur pendant la sonnerie (20–100 %). Ensuite, HA Panel rétablit le volume précédent, même après un arrêt sur l'écran, à la voix ou avec Siri ; la musique reprend à l'ancien volume. Par défaut : comme le lecteur |
 | Démarrer sans la voix | lancer un minuteur directement ici |
 
 **Arrêter la sonnerie :** toucher ou balayer la notification de fin sur un écran, dire le mot d’activation ou **« Stop »** pendant la sonnerie (sans mot d’activation, comme le Voice PE), ou arrêter le haut-parleur – p. ex. *« Dis Siri, stop »* sur un HomePod. Tout redevient silencieux sur chaque écran et haut-parleur.

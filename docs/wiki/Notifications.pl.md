@@ -103,6 +103,7 @@ Karty **Minutnik · Wyświetlanie**, **Minutnik · Dzwonienie** i **Minutnik · 
 | Czas dzwonienia | krótko (3×), 30 s, 1, 2 lub 5 min albo do potwierdzenia (maks. 10 min); wyświetlacz i głośnik |
 | Świecąca krawędź po końcu minutnika | krawędź ekranu pulsuje |
 | Ogłaszaj nazwę minutnika | głośnik dzwoni i dodatkowo mówi „Minutnik … się skończył”; dzwonienie cichnie podczas komunikatu. Bez gongu Music Assistant przed dzwonieniem |
+| Głośność dzwonka | głośność głośnika podczas dzwonienia (20–100 %). Potem HA Panel przywraca poprzednią głośność, także po zatrzymaniu na wyświetlaczu, głosem lub przez Siri; muzyka gra dalej z poprzednią głośnością. Domyślnie: jak odtwarzacz |
 | Uruchamianie bez głosu | uruchom minutnik bezpośrednio tutaj |
 
 **Zatrzymanie dzwonienia:** dotknij lub przesuń komunikat końca na dowolnym wyświetlaczu, podczas dzwonienia powiedz słowo aktywujące lub **„Stop”** (bez słowa aktywującego, jak w Voice PE) albo zatrzymaj głośnik – np. *„Hej Siri, stop”* na HomePodzie. Wtedy na wszystkich wyświetlaczach i głośnikach jest cisza.

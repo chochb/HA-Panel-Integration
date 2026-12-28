@@ -103,6 +103,7 @@ Karten **Timer · Anzeige**, **Timer · Klingeln** und **Timer · Starten** in *
 | Klingeldauer | kurz (3×), 30 s, 1, 2 oder 5 min oder bis zur Bestätigung (höchstens 10 min); Display und Lautsprecher |
 | Leuchtrand am Timer-Ende | der Bildschirmrand pulsiert |
 | Timer-Namen ansagen | der Lautsprecher klingelt und sagt dazu „Der Timer … ist abgelaufen“; das Klingeln wird während der Ansage leiser. Vor dem Klingeln kommt kein Gong von Music Assistant |
+| Klingellautstärke | Lautstärke des Lautsprechers, solange er klingelt (20–100 %). Danach stellt HA Panel die vorherige Lautstärke wieder her, auch nach Stopp am Display, per Sprache oder Siri; lief Musik, geht sie in der alten Lautstärke weiter. Standard: wie der Player |
 | Starten ohne Sprache | Timer direkt hier starten |
 
 **Klingeln beenden:** Ablaufmeldung an einem Display antippen oder wegwischen, beim Klingeln das Aktivwort oder **„Stopp“** sagen (ohne Aktivwort, wie beim Voice PE) oder den Lautsprecher anhalten – z. B. *„Siri, stopp“* am HomePod. Danach ist es an allen Displays und Lautsprechern still.
