@@ -904,6 +904,11 @@ class DeviceHub:
             raise DeviceError("device_unknown", "Unknown display")
         cfg = assist_satellite.config(dev)
         old_enabled = cfg["enabled"]
+        # ab 3.2.8rc2: „Klingelt auf“ setzt Display-Ton und Timer-Ende-Ziel gemeinsam (timer_sounds.ring_at_changes)
+        if "timer_ring_at" in changes:
+            from . import timer_sounds
+
+            changes = {**changes, **timer_sounds.ring_at_changes(str(changes["timer_ring_at"]), cfg)}
         for key in ("enabled", "sound", "paused"):
             if key in changes:
                 cfg[key] = bool(changes[key])
@@ -985,7 +990,7 @@ class DeviceHub:
         if "mic_volume" in changes:
             cfg["mic_volume"] = assist_satellite.clamp_int(changes["mic_volume"], assist_satellite.MIC_VOLUME_MIN,
                                                            assist_satellite.MIC_VOLUME_MAX)
-        dev["voice"] = cfg
+        dev["voice"] = {k: v for k, v in cfg.items() if k != "timer_ring_at"}  # abgeleitet (ab 3.2.8rc2)
         self._save()
         assist_satellite.async_custom_repair(self.hass, dev_id, display_name(self.hass, dev_id, dev), dev)
         if cfg["enabled"] != old_enabled:

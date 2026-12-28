@@ -41,3 +41,46 @@ async def test_ring_view(hass, hass_client_no_auth):
     assert (await client.get("/api/hapanel/ring/../2.mp3")).status == 404
     assert (await client.get("/api/hapanel/ring/oxygen/999.mp3")).status == 404
     assert (await client.get("/api/hapanel/ring/secrets/2.mp3")).status == 404
+
+
+def test_ring_at_from_old_settings_all_combinations():
+    """ab 3.2.8rc2: „Klingelt auf“ aus Ton (off = Display still) × Timer-Ende auf × Lautsprecher gewählt."""
+    from custom_components.hapanel.timer_sounds import ring_at
+
+    expect = {
+        ("off", "display", True): "none", ("off", "speaker", True): "speaker", ("off", "both", True): "speaker",
+        ("oxygen", "display", True): "display", ("oxygen", "speaker", True): "speaker", ("oxygen", "both", True): "both",
+        ("default", "both", True): "both",
+        # ohne Lautsprecher zählt nur das Display
+        ("off", "speaker", False): "none", ("off", "both", False): "none", ("chime", "speaker", False): "display",
+    }
+    for (sound, target, spk), want in expect.items():
+        cfg = {"timer_sound": sound, "speaker_timer": target, "speaker": "media_player.hp" if spk else ""}
+        assert ring_at(cfg) == want, (sound, target, spk)
+
+
+def test_ring_at_changes_round_trip_and_mode_override():
+    import pytest
+
+    from custom_components.hapanel.timer_sounds import ring_at, ring_at_changes
+
+    for tone in ("off", "default", "oxygen"):
+        for choice in ("none", "display", "speaker", "both"):
+            cfg = {"timer_sound": tone, "speaker_timer": "display", "speaker": "media_player.hp"}
+            cfg.update(ring_at_changes(choice, cfg))
+            assert ring_at(cfg) == choice, (tone, choice)
+            if choice != "none":
+                assert cfg["timer_sound"] == (tone if tone != "off" else "default")  # Klingelton bleibt
+    # Modus „Ton bei Timer-Ende: Aus“ überschreibt nur timer_sound → Display still, Lautsprecher klingelt weiter
+    base = {"timer_sound": "oxygen", "speaker_timer": "both", "speaker": "media_player.hp"}
+    assert ring_at({**base, "timer_sound": "off"}) == "speaker"
+    assert ring_at({**base, "speaker_timer": "display", "timer_sound": "off"}) == "none"
+    with pytest.raises(ValueError):
+        ring_at_changes("x", base)
+
+
+async def test_ring_at_saved_via_voice_config(hass):
+    from custom_components.hapanel import assist_satellite
+
+    cfg = assist_satellite.config({"voice": {"timer_sound": "off", "speaker_timer": "speaker", "speaker": "media_player.hp"}})
+    assert cfg["timer_ring_at"] == "speaker"

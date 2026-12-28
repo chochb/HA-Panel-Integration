@@ -189,6 +189,7 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
                          ("speaker_timer_chime", speaker.TIMER_CHIMES)):
         if cfg.get(key) not in allowed:
             cfg[key] = DEFAULTS[key]
+    cfg["timer_ring_at"] = timer_sounds.ring_at(cfg)  # ab 3.2.8rc2: abgeleitet, nicht gespeichert
     return cfg
 
 

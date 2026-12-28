@@ -141,3 +141,35 @@ def _read(name: str) -> bytes:
 def _build(tone: str, count: int) -> bytes:
     part = _read(tone) + _read("silence")
     return part * count
+
+
+# --- ab 3.2.8rc2: „Klingelt auf“ (eine Einstellung für ob und wo) aus den bisherigen Schlüsseln ---
+RING_AT = ("none", "display", "speaker", "both")
+
+
+def ring_at(cfg: dict[str, Any]) -> str:
+    """„Klingelt auf“ aus ``timer_sound`` (Display-Ton, ``off`` = Display still) und ``speaker_timer``.
+
+    Bisher regelten zwei Zeilen dasselbe: Ton „Aus“ mit „Timer-Ende auf: Lautsprecher/Beide“ hieß „nur der
+    Lautsprecher“; nur „Aus“ mit „Display“ hieß „nirgends“. Ohne gewählten Lautsprecher zählt nur das Display."""
+    display = str(cfg.get("timer_sound") or "default") != "off"
+    target = str(cfg.get("speaker_timer") or "display") if cfg.get("speaker") else "display"
+    if target == "display":
+        return "display" if display else "none"
+    if target == "both" and display:
+        return "both"
+    return "speaker"
+
+
+def ring_at_changes(choice: str, cfg: dict[str, Any]) -> dict[str, Any]:
+    """Wahl „Klingelt auf“ → Änderungen an den bisherigen Schlüsseln (die Moduseinstellung „Ton bei Timer-Ende“
+    stellt weiter nur das Display still). Der Klingelton bleibt erhalten; war er „Aus“, wird es der Systemton."""
+    if choice not in RING_AT:
+        raise ValueError(f"timer_ring_at must be one of {RING_AT}")
+    tone = str(cfg.get("timer_sound") or "default")
+    if choice == "none":
+        return {"timer_sound": "off", "speaker_timer": "display"}
+    keep = tone if tone != "off" else "default"
+    if choice == "display":
+        return {"timer_sound": keep, "speaker_timer": "display"}
+    return {"timer_sound": keep, "speaker_timer": choice}
