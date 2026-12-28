@@ -232,13 +232,29 @@
           "chime": "Dzwonek dwutonowy",
           "computer": "Komputer",
           "robot": "Robot",
-          "click": "Klik"
+          "click": "Klik",
+          "oxygen": "Oxygen",
+          "osmium": "Osmium",
+          "cesium": "Cesium",
+          "timing": "Timing",
+          "scandium": "Scandium",
+          "departure": "Departure",
+          "helium": "Helium",
+          "carbon": "Carbon",
+          "platinum": "Platinum",
+          "argon": "Argon",
+          "voice_pe": "Voice PE",
+          "custom": "Własny plik dźwiękowy"
         }
       },
       "voice_timer_ring": {
         "name": "Dzwonienie po zakończeniu minutnika",
         "state": {
           "short": "Krótko (3×)",
+          "30s": "30 s",
+          "1m": "1 min",
+          "2m": "2 min",
+          "5m": "5 min",
           "until_confirmed": "Do potwierdzenia"
         }
       },

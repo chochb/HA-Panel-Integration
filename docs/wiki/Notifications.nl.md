@@ -96,12 +96,15 @@ Kaart **Timer** in *Timers en live-activiteiten*:
 | Tikken op de timer | *Knoppen tonen* (+5 min, resttijd, pauze/hervatten, stop), *Kaart als pop-up*, *Pagina openen* of *Meer info* |
 | Timers van andere displays tonen | dezelfde live-activiteit met de displaynaam; knoppen werken waar de timer loopt |
 | Melding als timer afloopt | eindmelding op het display; bevestigen ruimt hem overal op |
-| Geluid / rinkelen bij einde timer | geluid (ook *Uit* per [modus](Modes.md)), kort (3×) of tot bevestiging |
+| Geluid bij einde timer | *Uit*, systeemgeluid, wekker, de geluiden van de spraakassistent, de beltonen **Oxygen … Argon** (Android) en **Voice PE**, of een **eigen geluidsbestand** (`/local/…`, `/media/…`). De beltonen klinken op display en luidspreker hetzelfde; bij de andere speelt de luidspreker de gong. *Uit* ook per [modus](Modes.md) |
+| Belduur | kort (3×), 30 s, 1, 2 of 5 min, of tot bevestiging (hooguit 10 min); display en luidspreker |
 | Lichtrand als timer afloopt | de schermrand pulseert |
-| Luidspreker / Einde timer op | *Display*, *Luidspreker* of *Beide*; op de luidspreker een gong, de mededeling „De timer … is afgelopen” of beide. Is hij niet bereikbaar, dan rinkelt het display. Suggestie uit de muziek-screensaver |
+| Luidspreker / Einde timer op | *Display*, *Luidspreker* of *Beide*; op de luidspreker de beltoon (geluid en duur zoals hierboven), de mededeling „De timer … is afgelopen”, of eerst de mededeling en dan de beltoon. Is hij niet bereikbaar, dan rinkelt het display. Suggestie uit de muziek-screensaver |
 | Starten zonder spraak | hier direct een timer starten |
 
-Voor automatiseringen: gebeurtenis `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), actie `hapanel.start_timer` (displays of ruimtes, `duration`, `name`). Stuur voor een spraaktimer geen extra live-activiteit, anders verschijnt hij dubbel. Timerhelpers (`timer.*`) verschijnen niet vanzelf; stuur daarvoor een live-activiteit met aftelling.
+**Rinkelen stoppen:** de eindmelding op een display aantikken of wegvegen, tijdens het rinkelen het activeringswoord of **„Stop”** zeggen (zonder activeringswoord, zoals bij de Voice PE), of de luidspreker stoppen – bijv. *„Hé Siri, stop”* op een HomePod. Daarna is het op alle displays en luidsprekers stil.
+
+Voor automatiseringen: gebeurtenissen `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` of `speaker`), actie `hapanel.start_timer` (displays of ruimtes, `duration`, `name`). Stuur voor een spraaktimer geen extra live-activiteit, anders verschijnt hij dubbel. Timerhelpers (`timer.*`) verschijnen niet vanzelf; stuur daarvoor een live-activiteit met aftelling.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

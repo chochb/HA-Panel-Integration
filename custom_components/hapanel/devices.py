@@ -958,6 +958,11 @@ class DeviceHub:
             cfg["timer_sound"] = changes["timer_sound"]
         if changes.get("timer_ring") in assist_satellite.TIMER_RINGS:
             cfg["timer_ring"] = changes["timer_ring"]
+        # ab 3.2.9b1: eigene Tondatei (/local/…, /media/…, http(s))
+        if "timer_sound_url" in changes:
+            from . import timer_sounds as _ts
+
+            cfg["timer_sound_url"] = _ts.custom_url({"timer_sound_url": str(changes["timer_sound_url"] or "")[:500]})
         # ab 3.2.8b8: Ausgabe auf einem Lautsprecher (speaker.py)
         if "speaker" in changes:
             sp = str(changes["speaker"] or "")

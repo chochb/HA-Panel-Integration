@@ -232,13 +232,29 @@
           "chime": "Zwei-Ton-Gong",
           "computer": "Computer",
           "robot": "Roboter",
-          "click": "Klick"
+          "click": "Klick",
+          "oxygen": "Oxygen",
+          "osmium": "Osmium",
+          "cesium": "Cesium",
+          "timing": "Timing",
+          "scandium": "Scandium",
+          "departure": "Departure",
+          "helium": "Helium",
+          "carbon": "Carbon",
+          "platinum": "Platinum",
+          "argon": "Argon",
+          "voice_pe": "Voice PE",
+          "custom": "Eigene Tondatei"
         }
       },
       "voice_timer_ring": {
         "name": "Klingeln bei Timer-Ende",
         "state": {
           "short": "Kurz (3×)",
+          "30s": "30 s",
+          "1m": "1 min",
+          "2m": "2 min",
+          "5m": "5 min",
           "until_confirmed": "Bis zur Bestätigung"
         }
       },

@@ -232,13 +232,29 @@
           "chime": "Carillon deux notes",
           "computer": "Ordinateur",
           "robot": "Robot",
-          "click": "Clic"
+          "click": "Clic",
+          "oxygen": "Oxygen",
+          "osmium": "Osmium",
+          "cesium": "Cesium",
+          "timing": "Timing",
+          "scandium": "Scandium",
+          "departure": "Departure",
+          "helium": "Helium",
+          "carbon": "Carbon",
+          "platinum": "Platinum",
+          "argon": "Argon",
+          "voice_pe": "Voice PE",
+          "custom": "Fichier son personnel"
         }
       },
       "voice_timer_ring": {
         "name": "Sonnerie en fin de minuteur",
         "state": {
           "short": "Courte (3×)",
+          "30s": "30 s",
+          "1m": "1 min",
+          "2m": "2 min",
+          "5m": "5 min",
           "until_confirmed": "Jusqu’à confirmation"
         }
       },

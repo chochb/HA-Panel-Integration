@@ -232,13 +232,29 @@
           "chime": "Two-note chime",
           "computer": "Computer",
           "robot": "Robot",
-          "click": "Click"
+          "click": "Click",
+          "oxygen": "Oxygen",
+          "osmium": "Osmium",
+          "cesium": "Cesium",
+          "timing": "Timing",
+          "scandium": "Scandium",
+          "departure": "Departure",
+          "helium": "Helium",
+          "carbon": "Carbon",
+          "platinum": "Platinum",
+          "argon": "Argon",
+          "voice_pe": "Voice PE",
+          "custom": "Own sound file"
         }
       },
       "voice_timer_ring": {
         "name": "Timer end ringing",
         "state": {
           "short": "Short (3×)",
+          "30s": "30 s",
+          "1m": "1 min",
+          "2m": "2 min",
+          "5m": "5 min",
           "until_confirmed": "Until confirmed"
         }
       },

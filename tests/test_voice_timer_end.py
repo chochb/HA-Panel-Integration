@@ -131,6 +131,12 @@ async def test_end_dismiss_clears_everywhere(hass, monkeypatch):
 def test_end_ringing():
     assert vte.end_data("", "abc", "x", 0, False)["sound_repeat"] == 3
     assert vte.end_data("", "abc", "x", 0, False, ring="until_confirmed")["sound_repeat"] == 200
+    d = vte.end_data("", "abc", "x", 0, False, sound="voice_pe", ring="2m")
+    assert d["sound"] == "voice_pe" and d["sound_ring_s"] == 120 and d["sound_repeat"] == 40
+    assert "sound_ring_s" not in vte.end_data("", "abc", "x", 0, False)
+    d = vte.end_data("", "abc", "x", 0, False, sound="custom", sound_url="/local/k.mp3")
+    assert d["sound"] == "custom" and d["sound_url"] == "/local/k.mp3"
+    assert vte.end_data("", "abc", "x", 0, False, sound="custom", sound_url="ftp://x")["sound"] is True
 
 
 async def test_running_timer_via_timer_list(hass, monkeypatch):
@@ -223,3 +229,29 @@ async def test_running_timer_manager_variants(hass, monkeypatch):
     assert await vte.async_running_action(hass, None, "d1", "t1", vte.ACTION_PAUSE, None)
     assert await vte.async_running_action(hass, None, "d1", "t1", vte.ACTION_ADD, 120)
     assert old.calls == [("pause", "t1"), ("add", "t1", 120)]
+
+
+async def test_acknowledge_by_voice_stops_speaker_and_fires_once(hass, monkeypatch):
+    """ab 3.2.9b1: „Stopp“ am Display (source voice) → überall weg, Lautsprecher still, Ereignis einmal."""
+    from custom_components.hapanel import notifications, speaker
+    from custom_components.hapanel.notifications import Notifier
+
+    monkeypatch.setattr(notifications.Notifier, "_save", lambda self: None, raising=False)
+    cancelled: list = []
+    monkeypatch.setattr(speaker, "cancel_ring", lambda h, tag: cancelled.append(tag))
+    pushed: list = []
+    acks: list = []
+    hass.bus.async_listen(vte.EVENT_ACKNOWLEDGED, lambda e: acks.append(e.data))
+    nt = Notifier(hass)
+    nt._push = lambda dev_id, payload: pushed.append((dev_id, payload)) or True
+    await nt.async_load()
+    data = vte.end_data("Pizza", "01KNAJQQNW88S9Z4MA9CR5RNQS", None, 600, False, "de", ring="until_confirmed")
+    await nt.async_send("d1", "x", "Pizza · Abgelaufen", data)
+    await nt.async_send("d2", "x", "Pizza · Abgelaufen", data)
+    nt.feedback("d1", "dismiss", "timer_9cr5rnqs", source="voice")
+    nt.feedback("d2", "dismiss", "timer_9cr5rnqs")
+    await hass.async_block_till_done()
+    assert not nt.items["d1"] and not nt.items["d2"]
+    assert "timer_9cr5rnqs" in cancelled
+    assert len(acks) == 1 and acks[0]["source"] == "voice" and acks[0]["tag"] == "timer_9cr5rnqs"
+    nt.async_unload()

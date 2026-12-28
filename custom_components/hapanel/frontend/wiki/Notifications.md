@@ -96,12 +96,15 @@ Card **Timer** in *Timers & live activities*:
 | Tap on the timer | *Show buttons* (+5 min, time left, pause/resume, stop), *Card as pop-up*, *Open page* or *More info* |
 | Show timers of other displays | same live activity with the display name; buttons act where the timer runs |
 | Notification when a timer ends | end message on the display; confirming it clears it everywhere |
-| Timer end sound / ringing | sound (also *Off* per [mode](Modes.md)), short (3×) or until confirmed |
+| Timer end sound | *Off*, system sound, alarm, the voice-assistant tones, the ringtones **Oxygen … Argon** (Android) and **Voice PE**, or your **own sound file** (`/local/…`, `/media/…`). The ringtones sound the same on the display and the speaker; with the others the speaker plays the chime. *Off* also per [mode](Modes.md) |
+| Ring duration | short (3×), 30 s, 1, 2 or 5 min, or until confirmed (max. 10 min); display and speaker |
 | Edge glow when a timer ends | the screen edge pulses |
-| Speaker / Timer end on | *Display*, *Speaker* or *Both*; on the speaker a chime, the announcement “The … timer is done” or both. If the speaker is not available, the display rings. The speaker is preselected from the music screensaver |
+| Speaker / Timer end on | *Display*, *Speaker* or *Both*; on the speaker the ringtone (sound and duration as above), the announcement “The … timer is done”, or the announcement followed by the ringtone. If the speaker is not available, the display rings. The speaker is preselected from the music screensaver |
 | Start without voice | start a timer right here |
 
-For automations: event `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), action `hapanel.start_timer` (displays or areas, `duration`, `name`). Don't send an extra live activity for a voice timer, it would show twice. Timer helpers (`timer.*`) are not shown by themselves; send a live activity with a countdown for them.
+**Stop the ringing:** tap or swipe away the end message on any display, say the wake word or **“Stop”** while it rings (no wake word needed, like the Voice PE), or stop the speaker – e.g. *“Siri, stop”* on a HomePod. Either way it goes quiet on every display and speaker.
+
+For automations: events `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` or `speaker`), action `hapanel.start_timer` (displays or areas, `duration`, `name`). Don't send an extra live activity for a voice timer, it would show twice. Timer helpers (`timer.*`) are not shown by themselves; send a live activity with a countdown for them.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

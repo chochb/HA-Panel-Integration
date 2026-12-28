@@ -96,12 +96,15 @@ Karte **Timer** in *Timer & Live-Aktivitäten*:
 | Tippen auf den Timer | *Tasten zeigen* (+5 min, Restzeit, Pause/Fortsetzen, Stopp), *Karte als Pop-up*, *Seite öffnen* oder *Mehr-Infos* |
 | Timer anderer Displays zeigen | gleiche Live-Aktivität mit Displayname; Tasten wirken dort, wo der Timer läuft |
 | Mitteilung bei Timer-Ende | Ablaufmeldung am Display; Bestätigen räumt sie überall ab |
-| Ton / Klingeln bei Timer-Ende | Ton (auch *Aus* je [Modus](Modes.md)), kurz (3×) oder bis zur Bestätigung |
+| Ton bei Timer-Ende | *Aus*, Systemton, Wecker, die Töne des Sprachassistenten, die Klingeltöne **Oxygen … Argon** (Android) und **Voice PE** oder eine **eigene Tondatei** (`/local/…`, `/media/…`). Die Klingeltöne klingen am Display und am Lautsprecher gleich; bei den anderen spielt der Lautsprecher den Gong. *Aus* auch je [Modus](Modes.md) |
+| Klingeldauer | kurz (3×), 30 s, 1, 2 oder 5 min oder bis zur Bestätigung (höchstens 10 min); Display und Lautsprecher |
 | Leuchtrand am Timer-Ende | der Bildschirmrand pulsiert |
-| Lautsprecher / Timer-Ende auf | *Display*, *Lautsprecher* oder *Beide*; am Lautsprecher Gong, Ansage „Der Timer … ist abgelaufen“ oder beides. Ist er nicht erreichbar, klingelt das Display. Vorschlag aus dem Musik-Schoner |
+| Lautsprecher / Timer-Ende auf | *Display*, *Lautsprecher* oder *Beide*; am Lautsprecher der Klingelton (Ton und Dauer wie oben), die Ansage „Der Timer … ist abgelaufen“ oder erst die Ansage, dann der Klingelton. Ist er nicht erreichbar, klingelt das Display. Vorschlag aus dem Musik-Schoner |
 | Starten ohne Sprache | Timer direkt hier starten |
 
-Für Automationen: Ereignis `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), Aktion `hapanel.start_timer` (Displays oder Bereiche, `duration`, `name`). Für einen Sprach-Timer keine zusätzliche Live-Aktivität schicken, sonst erscheint er doppelt. Timer-Helfer (`timer.*`) erscheinen nicht von selbst; dafür eine Live-Aktivität mit Countdown schicken.
+**Klingeln beenden:** Ablaufmeldung an einem Display antippen oder wegwischen, beim Klingeln das Aktivwort oder **„Stopp“** sagen (ohne Aktivwort, wie beim Voice PE) oder den Lautsprecher anhalten – z. B. *„Siri, stopp“* am HomePod. Danach ist es an allen Displays und Lautsprechern still.
+
+Für Automationen: Ereignisse `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` oder `speaker`), Aktion `hapanel.start_timer` (Displays oder Bereiche, `duration`, `name`). Für einen Sprach-Timer keine zusätzliche Live-Aktivität schicken, sonst erscheint er doppelt. Timer-Helfer (`timer.*`) erscheinen nicht von selbst; dafür eine Live-Aktivität mit Countdown schicken.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

@@ -96,12 +96,15 @@ Karta **Minutnik** w *Minutniki i aktywności na żywo*:
 | Dotknięcie minutnika | *Pokaż przyciski* (+5 min, pozostały czas, wstrzymaj/wznów, stop), *Karta jako okno*, *Otwórz stronę* lub *Więcej informacji* |
 | Pokazuj minutniki innych wyświetlaczy | ta sama aktywność na żywo z nazwą wyświetlacza; przyciski działają tam, gdzie biegnie minutnik |
 | Powiadomienie po końcu minutnika | komunikat końca na wyświetlaczu; potwierdzenie usuwa go wszędzie |
-| Dźwięk / dzwonienie po końcu minutnika | dźwięk (także *Wył.* w danym [trybie](Modes.md)), krótko (3×) lub do potwierdzenia |
+| Dźwięk po końcu minutnika | *Wył.*, dźwięk systemowy, budzik, dźwięki asystenta głosowego, dzwonki **Oxygen … Argon** (Android) i **Voice PE** albo **własny plik dźwiękowy** (`/local/…`, `/media/…`). Dzwonki brzmią tak samo na wyświetlaczu i głośniku; przy pozostałych głośnik gra gong. *Wył.* także w danym [trybie](Modes.md) |
+| Czas dzwonienia | krótko (3×), 30 s, 1, 2 lub 5 min albo do potwierdzenia (najwyżej 10 min); wyświetlacz i głośnik |
 | Świecąca krawędź po końcu minutnika | krawędź ekranu pulsuje |
-| Głośnik / Koniec minutnika na | *Wyświetlacz*, *Głośnik* lub *Oba*; na głośniku gong, komunikat „Minutnik … zakończył odliczanie” lub oba. Gdy jest niedostępny, dzwoni wyświetlacz. Propozycja z wygaszacza muzyki |
+| Głośnik / Koniec minutnika na | *Wyświetlacz*, *Głośnik* lub *Oba*; na głośniku dzwonek (dźwięk i czas jak wyżej), komunikat „Minutnik … zakończył odliczanie” albo najpierw komunikat, potem dzwonek. Gdy jest niedostępny, dzwoni wyświetlacz. Propozycja z wygaszacza muzyki |
 | Uruchamianie bez głosu | uruchom minutnik bezpośrednio tutaj |
 
-Dla automatyzacji: zdarzenie `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), akcja `hapanel.start_timer` (wyświetlacze lub obszary, `duration`, `name`). Nie wysyłaj dodatkowej aktywności na żywo dla minutnika głosowego, pojawiłby się podwójnie. Pomocniki minutnika (`timer.*`) nie pojawiają się same; wyślij dla nich aktywność na żywo z odliczaniem.
+**Zatrzymanie dzwonienia:** dotknij lub przesuń komunikat końca na dowolnym wyświetlaczu, podczas dzwonienia powiedz słowo aktywujące lub **„Stop”** (bez słowa aktywującego, jak w Voice PE) albo zatrzymaj głośnik – np. *„Hej Siri, stop”* na HomePodzie. Wtedy na wszystkich wyświetlaczach i głośnikach jest cisza.
+
+Dla automatyzacji: zdarzenia `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` lub `speaker`), akcja `hapanel.start_timer` (wyświetlacze lub obszary, `duration`, `name`). Nie wysyłaj dodatkowej aktywności na żywo dla minutnika głosowego, pojawiłby się podwójnie. Pomocniki minutnika (`timer.*`) nie pojawiają się same; wyślij dla nich aktywność na żywo z odliczaniem.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

@@ -27,7 +27,7 @@ from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
-from . import timer_names
+from . import timer_names, timer_sounds
 from .ha_compat import display_device
 
 _LOGGER = logging.getLogger(__name__)
@@ -44,11 +44,13 @@ ACTIONS = (ACTION_ADD, ACTION_DONE)
 # ab 3.2.7b1: Tasten im laufenden Timer (App ab 3.4.6rc3, Kennung voice_timer:<HA-Timer-ID>)
 RUNNING_TAG = "voice_timer:"
 RUNNING_ACTIONS = (ACTION_ADD, ACTION_SET, ACTION_CANCEL, ACTION_PAUSE, ACTION_RESUME)
-# Ton am Display beim Ablauf: aus, Systemton, Wecker oder ein Ton des Sprachassistenten
-SOUNDS = ("off", "default", "alarm", "blip", "chime", "computer", "robot", "click")
+# Ton am Display beim Ablauf: aus, Systemton, Wecker, ein Ton des Sprachassistenten, ab 3.2.9b1 Klingeltöne + eigene Datei
+SOUNDS = timer_sounds.SOUNDS
 TAG = "timer_"
 # ab 3.2.7b3: Ereignis bei jedem abgelaufenen Display-Timer (lokal in der App oder Sprach-Timer in HA)
 EVENT_FINISHED = "hapanel_timer_finished"
+# ab 3.2.9b1: Klingeln bestätigt (Display angetippt/weggewischt, Sprache „Stopp“/Aktivwort, Stopp am Lautsprecher)
+EVENT_ACKNOWLEDGED = "hapanel_timer_acknowledged"
 
 
 def end_tag(timer_id: str) -> str:
@@ -98,23 +100,19 @@ def _fmt(seconds: int) -> str:
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
 
-RING_REPEAT = {"short": 3, "until_confirmed": 200}  # 200 × 3 s = 10 min (= timeout)
-
-
 def end_data(name: str, timer_id: str, entity_id: str, total: int, edge: bool, lang: str = "en",
-             sound: str = "default", ring: str = "short") -> dict[str, Any]:
+             sound: str = "default", ring: str = "short", sound_url: str = "") -> dict[str, Any]:
     """Daten der Ablauf-Mitteilung (Companion-Format + HA-Panel-Erweiterungen)."""
-    if sound not in SOUNDS:
-        sound = "default"
     # ab 3.2.7b1 (Christoph): abgelaufen = fertig – reine Meldung ohne Tasten; verlängert wird nur der laufende Timer
     # (Sprache oder Tasten der Live-Aktivität). Antippen/Wegwischen schließt sie, sonst nach 10 min weg.
     data: dict[str, Any] = {
         "tag": end_tag(timer_id), "live_update": True, "importance": "high", "timeout": 600,
         "notification_icon": "mdi:timer-alert-outline", "color": ALERT, "badge_text": "0:00",
-        # ab 3.2.7b1: Ton am Display einstellbar (aus = still, Automationen übernehmen z. B. je nach Anwesenheit)
-        "sound": False if sound == "off" else (True if sound == "default" else sound), "sound_repeat": RING_REPEAT.get(ring, 3),
         "timer_name": name, "timer_entity": entity_id, "voice_timer": True,
     }
+    # ab 3.2.7b1: Ton am Display einstellbar (aus = still, Automationen übernehmen z. B. je nach Anwesenheit);
+    # ab 3.2.9b1 Klingeltöne, eigene Datei und Klingeldauer (sound_ring_s)
+    data.update(timer_sounds.display_data({"timer_sound": sound, "timer_ring": ring, "timer_sound_url": sound_url}))
     if edge:
         data["edge_glow"] = ALERT
     return data
@@ -150,7 +148,12 @@ async def async_speaker_end(hass: HomeAssistant, hub: Any, dev_id: str, name: st
     target = speaker.timer_target(dev)
     if target == "display":
         return
-    played = await speaker.async_timer_end(hass, hub, dev_id, name)
+    tag = end_tag(timer_id) if timer_id else ""
+    played = await speaker.async_timer_end(hass, hub, dev_id, name, tag)
+    if played == "stopped" and tag:
+        # ab 3.2.9b1: am Lautsprecher gestoppt (z. B. Siri „Stopp“ am HomePod) = bestätigt, überall Ruhe
+        acknowledge(hass, tag, dev_id, "speaker")
+        return
     if played or not local or target != "speaker" or not timer_id:
         return
     cfg = assist_satellite.config(dev or {})
@@ -159,7 +162,40 @@ async def async_speaker_end(hass: HomeAssistant, hub: Any, dev_id: str, name: st
     await get_notifier(hass).async_send(
         dev_id, _fmt(total) if total else "", f"{name} · {ended}" if name else f"Timer · {ended}",
         end_data(name, timer_id, "", total, bool(cfg.get("timer_edge")), lang, str(cfg.get("timer_sound")),
-                 str(cfg.get("timer_ring"))))
+                 str(cfg.get("timer_ring")), timer_sounds.custom_url(cfg)))
+
+
+@callback
+def acknowledge(hass: HomeAssistant, tag: str, dev_id: str, source: str, notifier: Any = None) -> None:
+    """Klingeln eines abgelaufenen Timers bestätigt (ab 3.2.9b1): Ablaufmeldung auf allen Displays weg (dort endet
+    das Klingeln), Lautsprecher still, Ereignis ``hapanel_timer_acknowledged`` {tag, device_id, display, source}.
+
+    ``source``: ``display`` (angetippt/weggewischt), ``voice`` (Aktivwort oder „Stopp“ am Display), ``speaker``
+    (am Lautsprecher gestoppt). Mehrfaches Bestätigen desselben Tags innerhalb weniger Sekunden meldet nur einmal."""
+    from . import speaker
+    from .devices import DATA_DEVICES, display_name
+    from .notifications import get_notifier
+
+    if not tag.startswith(TAG):
+        return
+    now = hass.loop.time()
+    seen = hass.data.setdefault("hapanel_timer_acks", {})
+    for k in [k for k, t in seen.items() if now - t > 30]:
+        seen.pop(k, None)
+    first = tag not in seen
+    seen[tag] = now
+    speaker.cancel_ring(hass, tag)
+    notifier = notifier or get_notifier(hass)
+    hub = hass.data.get(DATA_DEVICES)
+    for d in {dev_id, *(hub.devices if hub else {}), *(k for k, v in notifier.items.items() if any(x.get("tag") == tag for x in v))}:
+        if d:
+            notifier.clear(d, tag)
+    if first:
+        dev = display_device(hass, dev_id) if dev_id else None
+        hass.bus.async_fire(EVENT_ACKNOWLEDGED, {
+            "tag": tag, "device_id": dev.id if dev else None, "display": display_name(hass, dev_id) if dev_id else "",
+            "source": source,
+        })
 
 
 class VoiceTimerEnd:
@@ -262,7 +298,8 @@ class VoiceTimerEnd:
         self.hass.async_create_task(notifier.async_send(
             dev_id, message, title,
             end_data(name, str(item.timer_id), entity_id, total, bool(cfg.get("timer_edge")), lang,
-                     str(cfg.get("timer_sound")) if rings else "off", str(cfg.get("timer_ring")))))
+                     str(cfg.get("timer_sound")) if rings else "off", str(cfg.get("timer_ring")),
+                     timer_sounds.custom_url(cfg))))
 
 
 async def async_action(hass: HomeAssistant, hub: Any, dev_id: str, n: dict[str, Any] | None, action: str,

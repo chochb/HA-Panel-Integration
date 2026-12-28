@@ -80,20 +80,66 @@ async def test_play_unavailable_raises(hass):
 
 async def test_timer_end_tone_on_speaker(hass, monkeypatch):
     hass.states.async_set("media_player.bad", "idle")
-    played: list = []
+    rung: list = []
 
-    async def fake_play(hass_, entity_id, urls, text="", estimates=None, chime="player"):
-        played.append((entity_id, urls))
+    async def fake_ring(hass_, entity_id, url, length, tag):
+        rung.append((entity_id, url, tag))
+        return "done"
 
-    monkeypatch.setattr(speaker, "async_play", fake_play)
+    monkeypatch.setattr(speaker, "async_ring", fake_ring)
 
     class Hub:
         devices = {"d1": _dev(speaker="media_player.bad", speaker_timer="speaker", speaker_timer_kind="tone")}
 
-    assert await speaker.async_timer_end(hass, Hub(), "d1", "Pizza")
-    assert played == [("media_player.bad", [speaker.TONE_URL])]
+    assert await speaker.async_timer_end(hass, Hub(), "d1", "Pizza", "timer_abc") == "done"
+    # Systemton am Display → Gong am Lautsprecher, 3× kurz
+    assert rung == [("media_player.bad", "/api/hapanel/ring/gong/3.mp3", "timer_abc")]
+    Hub.devices["d1"]["voice"].update(timer_sound="oxygen", timer_ring="1m")
+    await speaker.async_timer_end(hass, Hub(), "d1", "Pizza", "timer_abc")
+    assert rung[-1][1] == "/api/hapanel/ring/oxygen/19.mp3"
     Hub.devices["d1"]["voice"]["speaker_timer"] = "display"
     assert not await speaker.async_timer_end(hass, Hub(), "d1", "Pizza")
+
+
+async def test_ring_stopped_at_speaker(hass, monkeypatch):
+    """Siri „Stopp“ am HomePod: Player wechselt vor dem Ende auf paused → stopped."""
+    import asyncio
+
+    monkeypatch.setattr(speaker, "GRACE", 0.05)
+    hass.config.internal_url = "http://ha.local:8123"
+    hass.states.async_set("media_player.hp", "idle")
+
+    async def play(call: ServiceCall) -> None:
+        hass.states.async_set("media_player.hp", "playing")
+        hass.loop.call_later(0.2, lambda: hass.states.async_set("media_player.hp", "paused"))
+
+    hass.services.async_register("media_player", "play_media", play)
+    assert await speaker.async_ring(hass, "media_player.hp", "http://h/x.mp3", 10.0, "timer_x") == "stopped"
+    assert not speaker.ringing(hass, "timer_x")
+
+
+async def test_ring_cancelled_elsewhere_stops_player(hass, monkeypatch):
+    import asyncio
+
+    hass.config.internal_url = "http://ha.local:8123"
+    hass.states.async_set("media_player.hp", "idle")
+    stops: list = []
+
+    async def play(call: ServiceCall) -> None:
+        hass.states.async_set("media_player.hp", "playing")
+
+    async def stop(call: ServiceCall) -> None:
+        stops.append(call.data["entity_id"])
+
+    hass.services.async_register("media_player", "play_media", play)
+    hass.services.async_register("media_player", "media_stop", stop)
+    task = hass.async_create_task(speaker.async_ring(hass, "media_player.hp", "http://h/x.mp3", 10.0, "timer_y"))
+    await asyncio.sleep(0.1)
+    assert speaker.ringing(hass, "timer_y")
+    speaker.cancel_ring(hass, "timer_y")
+    assert await task == "cancelled"
+    await hass.async_block_till_done()
+    assert stops == ["media_player.hp"]
 
 
 async def test_wait_ends_by_duration_when_player_stays_playing(hass):

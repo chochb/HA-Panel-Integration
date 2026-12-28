@@ -96,12 +96,15 @@ Scheda **Timer** in *Timer e attività live*:
 | Tocco sul timer | *Mostra pulsanti* (+5 min, tempo residuo, pausa/riprendi, stop), *Scheda come pop-up*, *Apri pagina* o *Più informazioni* |
 | Mostra i timer degli altri display | stessa attività live con il nome del display; i pulsanti agiscono dove gira il timer |
 | Notifica a fine timer | messaggio di fine sul display; confermarlo lo rimuove ovunque |
-| Suono / squillo a fine timer | suono (anche *Spento* per [modalità](Modes.md)), breve (3×) o fino a conferma |
+| Suono a fine timer | *Spento*, suono di sistema, sveglia, i suoni dell’assistente vocale, le suonerie **Oxygen … Argon** (Android) e **Voice PE**, oppure un **file audio personale** (`/local/…`, `/media/…`). Le suonerie suonano uguali su display e altoparlante; con le altre l’altoparlante suona il gong. *Spento* anche per [modalità](Modes.md) |
+| Durata della suoneria | breve (3×), 30 s, 1, 2 o 5 min, o fino a conferma (al massimo 10 min); display e altoparlante |
 | Bordo luminoso a fine timer | il bordo dello schermo pulsa |
-| Altoparlante / Fine timer su | *Display*, *Altoparlante* o *Entrambi*; sull’altoparlante un gong, l’annuncio «Il timer … è terminato» o entrambi. Se non è raggiungibile suona il display. Suggerimento dal salvaschermo musica |
+| Altoparlante / Fine timer su | *Display*, *Altoparlante* o *Entrambi*; sull’altoparlante la suoneria (suono e durata come sopra), l’annuncio «Il timer … è terminato», oppure prima l’annuncio e poi la suoneria. Se non è raggiungibile suona il display. Suggerimento dal salvaschermo musica |
 | Avviare senza voce | avviare un timer direttamente qui |
 
-Per le automazioni: evento `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), azione `hapanel.start_timer` (display o aree, `duration`, `name`). Non inviare un’altra attività live per un timer vocale, comparirebbe due volte. Gli aiutanti timer (`timer.*`) non compaiono da soli; per loro inviare un’attività live con conto alla rovescia.
+**Fermare la suoneria:** tocca o scorri via il messaggio di fine su un display, di’ la parola di attivazione o **«Stop»** mentre suona (senza parola di attivazione, come sul Voice PE), oppure ferma l’altoparlante – es. *«Ehi Siri, stop»* su un HomePod. Poi è tutto silenzioso su ogni display e altoparlante.
+
+Per le automazioni: eventi `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` o `speaker`), azione `hapanel.start_timer` (display o aree, `duration`, `name`). Non inviare un’altra attività live per un timer vocale, comparirebbe due volte. Gli aiutanti timer (`timer.*`) non compaiono da soli; per loro inviare un’attività live con conto alla rovescia.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

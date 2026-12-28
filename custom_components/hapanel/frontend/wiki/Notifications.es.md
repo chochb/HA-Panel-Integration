@@ -96,12 +96,15 @@ Tarjeta **Temporizador** en *Temporizadores y actividades en vivo*:
 | Tocar el temporizador | *Mostrar botones* (+5 min, tiempo restante, pausa/reanudar, parar), *Tarjeta como ventana*, *Abrir página* o *Más información* |
 | Mostrar temporizadores de otras pantallas | la misma actividad en vivo con el nombre de la pantalla; los botones actúan donde corre el temporizador |
 | Notificación al terminar el temporizador | aviso de fin en la pantalla; confirmarlo lo quita en todas partes |
-| Sonido / timbre al terminar el temporizador | sonido (también *Apagado* por [modo](Modes.md)), corto (3×) o hasta confirmar |
+| Sonido al terminar el temporizador | *Apagado*, sonido del sistema, alarma, los sonidos del asistente de voz, los tonos **Oxygen … Argon** (Android) y **Voice PE**, o un **archivo de sonido propio** (`/local/…`, `/media/…`). Los tonos suenan igual en la pantalla y el altavoz; con los demás el altavoz toca la campanada. *Apagado* también por [modo](Modes.md) |
+| Duración del tono | corto (3×), 30 s, 1, 2 o 5 min, o hasta confirmar (como máximo 10 min); pantalla y altavoz |
 | Borde luminoso al terminar el temporizador | el borde de la pantalla late |
-| Altavoz / Fin del temporizador en | *Pantalla*, *Altavoz* o *Ambos*; en el altavoz una campanada, el aviso «El temporizador … ha terminado» o ambos. Si no está disponible, suena la pantalla. Sugerencia del salvapantallas de música |
+| Altavoz / Fin del temporizador en | *Pantalla*, *Altavoz* o *Ambos*; en el altavoz el tono (sonido y duración como arriba), el aviso «El temporizador … ha terminado», o primero el aviso y luego el tono. Si no está disponible, suena la pantalla. Sugerencia del salvapantallas de música |
 | Iniciar sin voz | iniciar un temporizador aquí mismo |
 
-Para automatizaciones: evento `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), acción `hapanel.start_timer` (pantallas o áreas, `duration`, `name`). No envíes otra actividad en vivo para un temporizador de voz, aparecería dos veces. Los ayudantes temporizador (`timer.*`) no aparecen solos; envía para ellos una actividad en vivo con cuenta atrás.
+**Parar el tono:** toca o desliza el aviso final en cualquier pantalla, di la palabra de activación o **«Stop»** mientras suena (sin palabra de activación, como en el Voice PE), o para el altavoz – p. ej. *«Oye Siri, para»* en un HomePod. Así todo queda en silencio en cada pantalla y altavoz.
+
+Para automatizaciones: eventos `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` o `speaker`), acción `hapanel.start_timer` (pantallas o áreas, `duration`, `name`). No envíes otra actividad en vivo para un temporizador de voz, aparecería dos veces. Los ayudantes temporizador (`timer.*`) no aparecen solos; envía para ellos una actividad en vivo con cuenta atrás.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

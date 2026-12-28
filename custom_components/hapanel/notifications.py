@@ -379,7 +379,11 @@ class Notifier:
 
     @callback
     def clear(self, dev_id: str, tag: str) -> None:
-        """Mitteilung mit diesem tag entfernen (Dienst clear_notification); am Display verschwindet sie."""
+        """Mitteilung mit diesem tag entfernen (Dienst clear_notification); am Display verschwindet sie.
+        Ab 3.2.9b1 hört dann auch ein Lautsprecher auf, der für diese Ablaufmeldung klingelt."""
+        from . import speaker
+
+        speaker.cancel_ring(self.hass, tag)
         before = self.items.get(dev_id, [])
         after = [x for x in before if x.get("tag") != tag]
         if len(after) != len(before):
@@ -477,7 +481,7 @@ class Notifier:
 
     @callback
     def feedback(self, dev_id: str, op: str, tag: str, action: str | None = None, reply: str | None = None,
-                 duration: int | None = None) -> None:
+                 duration: int | None = None, source: str = "display") -> None:
         """Taste gedrückt (op=action) oder weggewischt (op=dismiss) am Display."""
         from . import voice_timer_end
 
@@ -520,11 +524,11 @@ class Notifier:
             from .timer_mirror import get_mirror
 
             get_mirror(self.hass).confirmed(tag, dev_id)
-            if n and _true((n.get("data") or {}).get("voice_timer")):
+            if (n and _true((n.get("data") or {}).get("voice_timer"))) or tag.startswith(voice_timer_end.TAG):
                 # ab 3.2.7b1: Ablaufmeldung eines Sprach-Timers = Bestätigung → auf allen Displays mit diesem Tag weg
-                # (das Ereignis kommt einmal; z. B. beendet ein HomePod-Skript daraufhin das Klingeln)
-                for d in {dev_id, *(k for k, v in self.items.items() if any(x.get("tag") == tag for x in v))}:
-                    self.clear(d, tag)
+                # (das Ereignis kommt einmal; z. B. beendet ein HomePod-Skript daraufhin das Klingeln).
+                # ab 3.2.9b1 auch lokale Ablaufmeldungen der App; Lautsprecher still, hapanel_timer_acknowledged
+                voice_timer_end.acknowledge(self.hass, tag, dev_id, source, self)
             else:
                 self._remove(dev_id, tag)
 

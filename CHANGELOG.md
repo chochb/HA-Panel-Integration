@@ -2,6 +2,19 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.2.9b1
+
+Beta. Contains 3.2.8rc1. Best together with app 3.4.8b1 (older apps keep their 3 s ringing with the known sounds).
+
+### New
+
+- **Timer ringtones:** card *Timer › Timer end sound* now also offers ringtones that sound the same on the display and on the speaker: Oxygen, Osmium, Cesium, Timing, Scandium, Departure, Helium, Carbon, Platinum, Argon (Android Open Source Project, Apache 2.0) and the Voice PE timer sound (CC BY 4.0, see `frontend/sounds/LICENSES.md`), or your own sound file (`/local/…`, `/media/…`). Button *On the speaker* plays the chosen sound on the speaker.
+- **Ring duration:** short (3×), 30 s, 1, 2 or 5 min, or until confirmed – for the display and the speaker. The speaker gets the repeats as one stream, so music is interrupted only once.
+- **Stop the ringing from anywhere:** tapping or swiping away the end message, the wake word or “Stop” at the display (app 3.4.8b1), or stopping the speaker (e.g. “Siri, stop” on a HomePod) ends the ringing on every display and speaker. New event `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice`, `speaker`).
+
+### Changes
+
+- **On the speaker:** *Chime* is now *Ringtone* (sound and ring duration of the display; with the system sound or the assistant tones the speaker plays the chime), *Chime and announcement* is now *Announcement and ringtone* (announcement first).
 
 ## 3.2.8rc1
 

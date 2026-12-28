@@ -427,6 +427,8 @@ async def ws_device_settings(hass: HomeAssistant, connection: websocket_api.Acti
         vol.Optional("action"): str,
         vol.Optional("reply"): str,
         vol.Optional("duration"): vol.All(vol.Coerce(int), vol.Range(min=1, max=4 * 3600)),
+        # ab 3.2.9b1 (App ab 3.4.8b1): Ablaufmeldung per Sprache bestätigt („Stopp“/Aktivwort beim Klingeln)
+        vol.Optional("source"): vol.In(["display", "voice"]),
     }
 )
 @callback
@@ -448,7 +450,7 @@ def ws_device_notification(hass: HomeAssistant, connection: websocket_api.Active
         get_notifier(hass).set_mute(msg["device_id"], msg.get("until", 0), from_display=True)
     else:
         get_notifier(hass).feedback(msg["device_id"], msg["op"], msg["tag"], msg.get("action"), msg.get("reply"),
-                                    msg.get("duration"))
+                                    msg.get("duration"), msg.get("source") or "display")
     connection.send_result(msg["id"])
 
 

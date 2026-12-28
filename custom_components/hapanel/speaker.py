@@ -32,6 +32,7 @@ from homeassistant.const import STATE_PLAYING, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers.event import async_track_state_change_event
 
+from . import timer_sounds
 from .const import DOMAIN, STATIC_URL
 
 _LOGGER = logging.getLogger(__name__)
@@ -41,8 +42,11 @@ TIMER_KINDS = ("tone", "tts", "both")
 CHIMES = ("player", "off", "on", "announce")
 TIMER_CHIMES = ("follow", "on", "off")
 MA_DOMAIN = "music_assistant"
-TONE_URL = f"{STATIC_URL}/sounds/timer.mp3"
+TONE_URL = f"{STATIC_URL}/sounds/gong.mp3"
 TONE_SECONDS = 3.6
+CHIME_SECONDS = 2.5  # Music-Assistant-Gong vor einer Ansage (announce.mp3 2,13 s + Puffer)
+GRACE = 2.0  # so lange nach dem Start zählt ein Wechsel weg von „playing“ nicht als Stopp (Player sortieren sich noch)
+DATA_RINGS = f"{DOMAIN}_speaker_rings"
 START_WAIT = 5.0  # so lange warten, bis der Lautsprecher „playing“ meldet
 MAX_PLAY = 300.0
 END_SLACK = 10.0  # Puffer auf die Schätzung, wenn der Player kein Ende meldet
@@ -279,38 +283,176 @@ def timer_text(hass: HomeAssistant, name: str) -> str:
     return with_name.format(name=name) if name else without
 
 
-async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str) -> bool:
-    """Timer-Ende auf dem Lautsprecher des Displays (falls so eingestellt). True = gespielt."""
+async def _tts_message_url(hass: HomeAssistant, dev_id: str, entity_id: str, message: str) -> str | None:
+    try:
+        return await _tts_url(hass, dev_id, entity_id, message)
+    except Exception as err:  # noqa: BLE001 – TTS-Fehler: wenigstens der Ton
+        _LOGGER.warning("Timer-Ansage für %s nicht möglich: %s", dev_id, err)
+        return None
+
+
+class _Ring:
+    """Ein klingelnder Lautsprecher (je Ablaufmeldung, Schlüssel = deren tag)."""
+
+    def __init__(self, entity_id: str, was_playing: bool) -> None:
+        self.entity_id = entity_id
+        self.was_playing = was_playing
+        self.cancelled = asyncio.Event()
+
+
+def _rings(hass: HomeAssistant) -> dict[str, list[_Ring]]:
+    return hass.data.setdefault(DATA_RINGS, {})
+
+
+def ringing(hass: HomeAssistant, tag: str) -> bool:
+    return bool(_rings(hass).get(tag))
+
+
+@callback
+def cancel_ring(hass: HomeAssistant, tag: str) -> None:
+    """Klingeln auf dem Lautsprecher beenden (Meldung bestätigt: Display, Sprache, anderer Lautsprecher)."""
+    for ring in _rings(hass).get(tag, []):
+        if not ring.cancelled.is_set():
+            ring.cancelled.set()
+            hass.async_create_task(_stop_player(hass, ring))
+
+
+async def _stop_player(hass: HomeAssistant, ring: _Ring) -> None:
+    """Lautsprecher anhalten. Lief vorher Musik (Klingeln als Ansage darüber), geht sie danach weiter."""
+    try:
+        await hass.services.async_call("media_player", "media_stop", {"entity_id": ring.entity_id}, blocking=True)
+        if ring.was_playing:
+            await asyncio.sleep(1.0)
+            await hass.services.async_call("media_player", "media_play", {"entity_id": ring.entity_id}, blocking=True)
+    except Exception as err:  # noqa: BLE001
+        _LOGGER.info("Klingeln auf %s nicht anhaltbar: %s", ring.entity_id, err)
+
+
+async def async_ring(hass: HomeAssistant, entity_id: str, url: str, length: float, tag: str, chime: str = "off") -> str:
+    """Klingel-Stream (``length`` s) auf dem Lautsprecher. Ergebnis: ``done`` (ausgeklingelt), ``stopped`` (am
+    Lautsprecher gestoppt, z. B. Siri „Stopp“ am HomePod oder Taste am Gerät) oder ``cancelled`` (anderswo bestätigt).
+
+    Erkannt wird der Stopp am Zustand: wechselt der Player nach dem Start (+ GRACE) vor dem Ende weg von „playing“
+    (pausiert, aus, bereit), hat ihn jemand angehalten. Meldet der Player gar keinen Zustand, klingelt es einfach aus.
+    ``chime`` ``on`` bei Music-Assistant-Playern: Gong vor dem Klingeln (play_announcement mit use_pre_announce)."""
+    from homeassistant.components.media_player import MediaPlayerEntityFeature, async_process_play_media_url
+    from homeassistant.exceptions import HomeAssistantError
+
+    st = hass.states.get(entity_id)
+    if st is None or st.state in (STATE_UNAVAILABLE, STATE_UNKNOWN):
+        raise HomeAssistantError(f"{entity_id} is not available")
+    ring = _Ring(entity_id, st.state == STATE_PLAYING)
+    _rings(hass).setdefault(tag, []).append(ring)
+    started = asyncio.Event()
+    stopped = asyncio.Event()
+    t0 = [0.0]
+    loop = asyncio.get_running_loop()
+
+    @callback
+    def _changed(event: Event) -> None:
+        new = event.data.get("new_state")
+        if new is None:
+            return
+        if new.state == STATE_PLAYING:
+            if not started.is_set():
+                t0[0] = loop.time()
+                started.set()
+        elif (started.is_set() or ring.was_playing) and loop.time() - t0[0] >= GRACE \
+                and loop.time() - t0[0] < length - 1.5:
+            stopped.set()
+
+    unsub = async_track_state_change_event(hass, [entity_id], _changed)
+    try:
+        data: dict[str, Any] = {"entity_id": entity_id, "media_content_type": "music",
+                                "media_content_id": async_process_play_media_url(hass, url)}
+        if int(st.attributes.get("supported_features") or 0) & MediaPlayerEntityFeature.MEDIA_ANNOUNCE:
+            data["announce"] = True
+        t0[0] = loop.time()
+        if ring.was_playing:
+            started.set()
+        if chime == "on" and is_music_assistant(hass, entity_id):
+            # Gong von Music Assistant davor; nicht blockieren (MA kehrt erst nach der Ansage zurück)
+            length += CHIME_SECONDS
+            hass.async_create_task(hass.services.async_call(MA_DOMAIN, "play_announcement", {
+                "entity_id": entity_id, "url": data["media_content_id"], "use_pre_announce": True}, blocking=True))
+        else:
+            await hass.services.async_call("media_player", "play_media", data, blocking=True)
+        waits = {asyncio.ensure_future(stopped.wait()): "stopped", asyncio.ensure_future(ring.cancelled.wait()): "cancelled"}
+        done, pending = await asyncio.wait(waits, timeout=min(MAX_PLAY * 2, length + END_SLACK),
+                                           return_when=asyncio.FIRST_COMPLETED)
+        for f in pending:
+            f.cancel()
+        if ring.cancelled.is_set():
+            return "cancelled"
+        return waits[next(iter(done))] if done else "done"
+    finally:
+        unsub()
+        lst = _rings(hass).get(tag, [])
+        if ring in lst:
+            lst.remove(ring)
+        if not lst:
+            _rings(hass).pop(tag, None)
+
+
+async def async_timer_end(hass: HomeAssistant, hub: Any, dev_id: str, name: str, tag: str = "") -> str:
+    """Timer-Ende auf dem Lautsprecher des Displays (falls so eingestellt).
+
+    Ergebnis: ``""`` (nicht gespielt), ``done``, ``stopped`` (am Lautsprecher gestoppt) oder ``cancelled``.
+    Ab 3.2.9b1 klingelt der Lautsprecher mit dem Ton und der Klingeldauer des Displays (Dateitöne, sonst Gong)."""
     dev = hub.devices.get(dev_id) if hub else None
     if timer_target(dev) == "display":
-        return False
+        return ""
     entity_id = speaker_of(dev)
     if not available(hass, entity_id):
         _LOGGER.info("Timer-Ende %s: Lautsprecher %s nicht erreichbar, Display klingelt", dev_id, entity_id)
-        return False
-    kind = str(((dev or {}).get("voice") or {}).get("speaker_timer_kind") or "tone")
-    urls: list[str] = []
-    est: list[float] = []
-    if kind in ("tone", "both"):
-        urls.append(TONE_URL)
-        est.append(TONE_SECONDS)
+        return ""
+    v = (dev or {}).get("voice") or {}
+    kind = str(v.get("speaker_timer_kind") or "tone")
+    tone = str(v.get("timer_sound") or "default")
+    ring = str(v.get("timer_ring") or "short")
     message = timer_text(hass, name)
-    if kind in ("tts", "both"):
-        try:
-            if url := await _tts_url(hass, dev_id, entity_id, message):
-                urls.append(url)
-                est.append(_estimate(message))
-        except Exception as err:  # noqa: BLE001 – TTS-Fehler: wenigstens der Gong
-            _LOGGER.warning("Timer-Ansage für %s nicht möglich: %s", dev_id, err)
-        if len(urls) == 0:
-            urls.append(TONE_URL)
-            est.append(TONE_SECONDS)
     try:
-        await async_play(hass, entity_id, urls, message, est, timer_chime(dev))
+        if kind in ("tts", "both"):
+            url = await _tts_message_url(hass, dev_id, entity_id, message)
+            if url:
+                await async_play(hass, entity_id, [url], message, [_estimate(message)], timer_chime(dev))
+            elif kind == "tts":
+                kind = "tone"  # ohne TTS wenigstens der Ton
+        if kind == "tts":
+            return "done"
+        if tone == "custom" and (own := timer_sounds.custom_url(v)):
+            return await _ring_custom(hass, entity_id, own, ring, tag)
+        return await async_ring(hass, entity_id, timer_sounds.ring_url(tone, ring), timer_sounds.ring_length(tone, ring),
+                                tag or f"_{dev_id}", "off" if kind == "both" else timer_chime(dev))
     except Exception as err:  # noqa: BLE001
         _LOGGER.warning("Timer-Ende auf %s nicht abspielbar: %s", entity_id, err)
-        return False
-    return True
+        return ""
+
+
+async def _ring_custom(hass: HomeAssistant, entity_id: str, url: str, ring: str, tag: str) -> str:
+    """Eigene Tondatei: einzeln wiederholen (Länge unbekannt – je Durchgang warten, bis der Player fertig ist).
+    Ein Stopp am Lautsprecher ist hier nicht erkennbar; bestätigen am Display oder per Sprache beendet es."""
+    st = hass.states.get(entity_id)
+    ring_obj = _Ring(entity_id, st is not None and st.state == STATE_PLAYING)
+    _rings(hass).setdefault(tag, []).append(ring_obj)
+    secs = timer_sounds.ring_seconds(ring)
+    loop = asyncio.get_running_loop()
+    end = loop.time() + (secs or 0)
+    times = 0
+    try:
+        while not ring_obj.cancelled.is_set():
+            await async_play(hass, entity_id, [url])
+            times += 1
+            if (secs is None and times >= timer_sounds.SHORT_TIMES) or (secs is not None and loop.time() >= end):
+                return "done"
+            await asyncio.sleep(timer_sounds.GAP_SECONDS)
+        return "cancelled"
+    finally:
+        lst = _rings(hass).get(tag, [])
+        if ring_obj in lst:
+            lst.remove(ring_obj)
+        if not lst:
+            _rings(hass).pop(tag, None)
 
 
 async def async_test(hass: HomeAssistant, hub: Any, dev_id: str, entity_id: str) -> None:
@@ -328,3 +470,14 @@ async def async_test(hass: HomeAssistant, hub: Any, dev_id: str, entity_id: str)
         _LOGGER.info("Lautsprecher-Test ohne Ansage: %s", err)
     chime = chime_for(chime_of(hub.devices.get(dev_id) if hub else None), True)
     await async_play(hass, entity_id, urls, message, est, chime)
+
+
+async def async_preview_tone(hass: HomeAssistant, hub: Any, dev_id: str, entity_id: str, tone: str) -> None:
+    """ab 3.2.9b1: Timer-Ton einmal auf dem Lautsprecher (Dateiton, eigene Datei, sonst Gong)."""
+    dev = hub.devices.get(dev_id) if hub else None
+    if tone == "custom":
+        url = timer_sounds.custom_url((dev or {}).get("voice") or {})
+        if url:
+            await async_play(hass, entity_id, [url])
+            return
+    await async_play(hass, entity_id, [timer_sounds.file_url(tone)], "", [timer_sounds.tone_seconds(timer_sounds.speaker_tone(tone))])

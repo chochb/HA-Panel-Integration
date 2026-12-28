@@ -1,0 +1,143 @@
+"""Klingeltöne und Klingeldauer am Timer-Ende (ab 3.2.9b1, App ab 3.4.8b1).
+
+Töne (``voice.timer_sound``):
+
+- ``off`` / ``default`` (Systemton) / ``alarm`` (Wecker) und die in der App erzeugten Töne ``blip``, ``chime``,
+  ``computer``, ``robot``, ``click`` – nur am Display. Auf dem Lautsprecher spielt dafür der Gong.
+- Klingeltöne als Dateien (``FILE_TONES``): am Display (in der App enthalten) und auf dem Lautsprecher gleich.
+  Herkunft und Lizenz: ``frontend/sounds/LICENSES.md`` (Android Open Source Project, Apache 2.0; Voice PE, CC BY 4.0).
+- ``custom``: eigene Tondatei aus HA (``voice.timer_sound_url``, z. B. ``/local/klingel.mp3``).
+
+Klingeldauer (``voice.timer_ring``): ``short`` (3×) oder eine Dauer in Sekunden, ``until_confirmed`` = 10 min.
+Der Lautsprecher bekommt die Wiederholungen als EIN Stream (``RingView``: Ton + 1 s Pause, aneinandergehängt), damit
+Musik nur einmal unterbrochen wird und ein Stopp am Lautsprecher (z. B. Siri am HomePod) das ganze Klingeln beendet.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from aiohttp import web
+
+from homeassistant.components.http import HomeAssistantView
+
+from .const import STATIC_URL
+
+SOUNDS_DIR = Path(__file__).parent / "frontend" / "sounds"
+# Dateitöne: Kennung → Länge in s (MP3 44,1 kHz mono 128 kbit/s CBR ohne ID3/Xing, damit sie sich aneinanderhängen lassen)
+FILE_TONES: dict[str, float] = {
+    "oxygen": 2.12, "osmium": 2.48, "cesium": 2.12, "timing": 3.97, "scandium": 3.97, "departure": 2.12,
+    "helium": 8.88, "carbon": 5.98, "platinum": 6.77, "argon": 7.03, "voice_pe": 2.77,
+}
+GONG = "gong"
+GONG_SECONDS = 3.63
+GAP_SECONDS = 1.04  # silence.mp3
+DISPLAY_TONES = ("off", "default", "alarm", "blip", "chime", "computer", "robot", "click")
+SOUNDS = (*DISPLAY_TONES, *FILE_TONES, "custom")
+# Klingeldauer: Kennung → Sekunden (None = 3× kurz)
+RINGS: dict[str, int | None] = {"short": None, "30s": 30, "1m": 60, "2m": 120, "5m": 300, "until_confirmed": 600}
+SHORT_TIMES = 3
+RING_URL = "/api/hapanel/ring"
+
+
+def ring_seconds(ring: str | None) -> int | None:
+    """Klingeldauer in s, None = 3× kurz (auch für unbekannte Werte)."""
+    return RINGS.get(str(ring or "short"))
+
+
+def tone_seconds(tone: str) -> float:
+    return FILE_TONES.get(tone, GONG_SECONDS)
+
+
+def speaker_tone(tone: str | None) -> str:
+    """Ton für den Lautsprecher: Dateiton wie am Display, sonst der Gong."""
+    return tone if tone in FILE_TONES else GONG
+
+
+def repeats(tone: str, ring: str | None) -> int:
+    """Wie oft der Ton für diese Klingeldauer spielt (mindestens 1)."""
+    secs = ring_seconds(ring)
+    if secs is None:
+        return SHORT_TIMES
+    return max(1, round(secs / (tone_seconds(tone) + GAP_SECONDS)))
+
+
+def ring_url(tone: str, ring: str | None) -> str:
+    """Adresse des Klingel-Streams (relativ, HA macht sie für den Lautsprecher absolut)."""
+    tone = speaker_tone(tone)
+    return f"{RING_URL}/{tone}/{repeats(tone, ring)}.mp3"
+
+
+def ring_length(tone: str, ring: str | None) -> float:
+    tone = speaker_tone(tone)
+    return repeats(tone, ring) * (tone_seconds(tone) + GAP_SECONDS)
+
+
+def file_url(tone: str) -> str:
+    return f"{STATIC_URL}/sounds/{speaker_tone(tone)}.mp3"
+
+
+def custom_url(cfg: dict[str, Any]) -> str:
+    """Eigene Tondatei (nur /local/…, /media/… oder http(s)); sonst leer."""
+    url = str(cfg.get("timer_sound_url") or "").strip()
+    return url if url.startswith(("/local/", "/media/", "http://", "https://")) else ""
+
+
+def display_data(cfg: dict[str, Any], sound: str | None = None) -> dict[str, Any]:
+    """Ton-Schlüssel der Ablaufmeldung für die App: sound, sound_repeat (ältere Apps), sound_ring_s, sound_url."""
+    sound = str(sound if sound is not None else cfg.get("timer_sound") or "default")
+    if sound not in SOUNDS:
+        sound = "default"
+    ring = str(cfg.get("timer_ring") or "short")
+    secs = ring_seconds(ring)
+    out: dict[str, Any] = {
+        "sound": False if sound == "off" else (True if sound == "default" else sound),
+        # ältere Apps (bis 3.4.7) wiederholen alle 3 s
+        "sound_repeat": SHORT_TIMES if secs is None else max(1, min(200, secs // 3)),
+    }
+    if secs is not None:
+        out["sound_ring_s"] = secs
+    if sound == "custom":
+        url = custom_url(cfg)
+        if url:
+            out["sound_url"] = url
+        else:
+            out["sound"] = True
+    return out
+
+
+class RingView(HomeAssistantView):
+    """Klingel-Stream für Lautsprecher: Ton + Pause, ``count``-mal hintereinander (ohne Anmeldung – Lautsprecher
+    holen die Adresse selbst ab; es sind nur die mitgelieferten Töne erreichbar)."""
+
+    url = RING_URL + "/{tone}/{count}.mp3"
+    name = "api:hapanel:ring"
+    requires_auth = False
+
+    async def get(self, request: web.Request, tone: str, count: str) -> web.Response:
+        if tone != GONG and tone not in FILE_TONES:
+            raise web.HTTPNotFound
+        try:
+            n = int(count)
+        except ValueError as err:
+            raise web.HTTPNotFound from err
+        if not 1 <= n <= 400:
+            raise web.HTTPNotFound
+        hass = request.app["hass"]
+        body = await hass.async_add_executor_job(_build, tone, n)
+        return web.Response(body=body, content_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+
+
+_CACHE: dict[str, bytes] = {}
+
+
+def _read(name: str) -> bytes:
+    if name not in _CACHE:
+        _CACHE[name] = (SOUNDS_DIR / f"{name}.mp3").read_bytes()
+    return _CACHE[name]
+
+
+def _build(tone: str, count: int) -> bytes:
+    part = _read(tone) + _read("silence")
+    return part * count

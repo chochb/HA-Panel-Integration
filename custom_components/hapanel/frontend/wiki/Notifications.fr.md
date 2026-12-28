@@ -96,12 +96,15 @@ Carte **Minuteur** dans *Minuteurs et activités en direct* :
 | Appui sur le minuteur | *Afficher les boutons* (+5 min, temps restant, pause/reprendre, arrêt), *Carte en pop-up*, *Ouvrir une page* ou *Plus d'infos* |
 | Afficher les minuteurs des autres écrans | même activité en direct avec le nom de l’écran ; les boutons agissent là où tourne le minuteur |
 | Notification à la fin du minuteur | message de fin sur l’écran ; le confirmer l’efface partout |
-| Son / sonnerie en fin de minuteur | son (aussi *Désactivé* par [mode](Modes.md)), court (3×) ou jusqu’à confirmation |
+| Son en fin de minuteur | *Désactivé*, son système, alarme, les sons de l’assistant vocal, les sonneries **Oxygen … Argon** (Android) et **Voice PE**, ou un **fichier son personnel** (`/local/…`, `/media/…`). Les sonneries sonnent pareil sur l’écran et le haut-parleur ; pour les autres, le haut-parleur joue le carillon. *Désactivé* aussi par [mode](Modes.md) |
+| Durée de la sonnerie | court (3×), 30 s, 1, 2 ou 5 min, ou jusqu’à confirmation (10 min au plus) ; écran et haut-parleur |
 | Bord lumineux à la fin du minuteur | le bord de l’écran pulse |
-| Haut-parleur / Fin du minuteur sur | *Écran*, *Haut-parleur* ou *Les deux* ; sur le haut-parleur un carillon, l’annonce « Le minuteur … est terminé » ou les deux. S’il est indisponible, l’écran sonne. Suggestion issue de l’économiseur musique |
+| Haut-parleur / Fin du minuteur sur | *Écran*, *Haut-parleur* ou *Les deux* ; sur le haut-parleur la sonnerie (son et durée comme ci-dessus), l’annonce « Le minuteur … est terminé », ou d’abord l’annonce puis la sonnerie. S’il est indisponible, l’écran sonne. Suggestion issue de l’économiseur musique |
 | Démarrer sans la voix | lancer un minuteur directement ici |
 
-Pour les automatisations : événement `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), action `hapanel.start_timer` (écrans ou pièces, `duration`, `name`). N’envoyez pas d’activité en direct en plus pour un minuteur vocal, il apparaîtrait deux fois. Les entrées minuteur (`timer.*`) n’apparaissent pas d’elles-mêmes ; envoyez pour elles une activité en direct avec compte à rebours.
+**Arrêter la sonnerie :** toucher ou balayer la notification de fin sur un écran, dire le mot d’activation ou **« Stop »** pendant la sonnerie (sans mot d’activation, comme le Voice PE), ou arrêter le haut-parleur – p. ex. *« Dis Siri, stop »* sur un HomePod. Tout redevient silencieux sur chaque écran et haut-parleur.
+
+Pour les automatisations : événements `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source` : `display`, `voice` ou `speaker`), action `hapanel.start_timer` (écrans ou pièces, `duration`, `name`). N’envoyez pas d’activité en direct en plus pour un minuteur vocal, il apparaîtrait deux fois. Les entrées minuteur (`timer.*`) n’apparaissent pas d’elles-mêmes ; envoyez pour elles une activité en direct avec compte à rebours.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>
