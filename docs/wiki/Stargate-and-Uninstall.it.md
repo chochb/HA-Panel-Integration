@@ -6,6 +6,8 @@ Puoi tornare in qualsiasi momento all’app originale del dispositivo, disinstal
 
 ## Tornare indietro
 
+![Area Sistema in HA Panel](../images/wiki/stargate-setup.it.jpg)
+
 1. Apri **HA Panel** nella barra laterale, scegli il display, sezione **Sistema**.
 2. Nella card *Manutenzione remota* tocca **Passa a …** (es. *Passa a Shelly Stargate*, *Passa a eWeLink*).
 3. L’app originale diventa la schermata iniziale. HA Panel resta installato e a riposo.

@@ -6,7 +6,7 @@ Houdt de accu van een tablet tussen **20 % en 80 %**, zodat hij niet veroudert d
 
 ## Instellen
 
-1. Open **HA Panel** in de zijbalk, kies de tablet, sectie **Accu-automatisering**, en zet hem aan.
+1. **HA Panel** › tablet › gebied **Accu-automatisering**: zet hem aan.
 2. Pas de grenzen naar wens aan (laden aan bij ≤ 20 %, uit bij ≥ 80 %).
 3. Kies **Laden regelen via**: *Automatisch*, *Apparaat* of *Stekker*.
 4. Met *Stekker*: kies de stekker waarin de voeding zit.
@@ -60,6 +60,5 @@ Android heeft **geen openbare API** om laden te stoppen. HA Panel gebruikt een l
 | **Stekker** | `switch`, `input_boolean`, `light` of `fan` |
 
 Entiteiten voor eigen automatiseringen: `sensor.<display>_battery`, `binary_sensor.<display>_charging`.
-Sinds app 2.47 / integratie 2.4.0.
 
 </details>

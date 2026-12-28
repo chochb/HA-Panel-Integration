@@ -52,7 +52,7 @@ Please [report](https://github.com/chochb/HA-Panel-Integration/issues/new) strat
 - Custom cards of a strategy are drawn natively where HA Panel knows them; the integration takes their entities,
   tiles, headings and texts from the card's own code, the app applies the live states.
 - Grafit cards placed by hand in a normal dashboard (room, home, glance, media, key, cameras) are computed the same way
-  (integration 3.1.3 and app 3.3.4 or later); the rest of such a dashboard stays as stored.
+ ; the rest of such a dashboard stays as stored.
 - Preloaded pages: *Automatic* (2, 4 or 6 by device memory) or 0–16. A page costs about 5 MB; pre-building stops at 60 % app memory.
 
 </details>
@@ -60,7 +60,6 @@ Please [report](https://github.com/chochb/HA-Panel-Integration/issues/new) strat
 <details>
 <summary>Requirements</summary>
 
-- Integration 2.0 / app 2.35 or newer.
 - `quickjs-ng` and `mini-racer` are requirements of the integration; Home Assistant installs them (x86-64, ARM64).
   Nothing is downloaded at runtime. The first computation of a large dashboard takes a few seconds, later ones come from the cache.
 

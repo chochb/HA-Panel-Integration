@@ -6,7 +6,9 @@ A display can know whether someone is in the room, and then show **live activiti
 
 ## Set it up
 
-1. Open **HA Panel** in the sidebar, pick the display, section **Presence**, and switch it on.
+![Area Presence in HA Panel](../images/wiki/presence-setup.jpg)
+
+1. **HA Panel** › display › area **Presence**: switch it on.
 2. Under **Sensors**, pick presence or motion sensors, persons, devices or a whole area.
 3. Set **Away after** (default 5 min; motion sensors often drop out briefly).
 4. Optional: under **Screen › Presence**, choose what the screen does when someone comes or goes.
@@ -16,7 +18,7 @@ A display can know whether someone is in the room, and then show **live activiti
 
 ## Typical setups
 
-| If … | then … |
+| When … | then … |
 |---|---|
 | nobody is in the room | live activities keep running invisibly |
 | someone enters | they appear at once (bar, badge, screensaver) |
@@ -58,6 +60,5 @@ What happens then is set in two places: Live badges (“only when present”) an
 - Until a sensor reports, the display counts as *present* (nothing is hidden).
 - Turning the screen on by hand (touch, HA) lifts the presence lock until the screen goes off again.
 - Screen actions use the normal [screen control](Screen.md); on displays without backlight control the screensaver is ended directly.
-- Since app 2.47 / integration 2.4.0.
 
 </details>

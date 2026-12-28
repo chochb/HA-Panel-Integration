@@ -6,7 +6,9 @@ Un display può sapere se c’è qualcuno nella stanza e allora **mostrare attiv
 
 ## Configurazione
 
-1. Apri **HA Panel** nella barra laterale, scegli il display, sezione **Presenza**, e attivala.
+![Area Presenza in HA Panel](../images/wiki/presence-setup.it.jpg)
+
+1. **HA Panel** › display › area **Presenza**: attivala.
 2. In **Sensori** scegli sensori di presenza o movimento, persone, dispositivi o un’intera area.
 3. Imposta **Assente dopo** (5 min predefiniti; i sensori di movimento spesso cadono per un attimo).
 4. Facoltativo: in **Schermo › Presenza** scegli cosa fa lo schermo quando qualcuno arriva o se ne va.
@@ -58,6 +60,5 @@ Cosa succede allora si imposta in due punti: Badge live («solo con presenza») 
 - Finché nessun sensore risponde, il display conta come *presente* (non si nasconde nulla).
 - Accendere lo schermo a mano (tocco, HA) toglie il blocco di presenza finché lo schermo non si spegne.
 - Le azioni sullo schermo usano il normale [controllo dello schermo](Screen.md); sui display senza controllo della retroilluminazione il salvaschermo viene chiuso direttamente.
-- Dall’app 2.47 / integrazione 2.4.0.
 
 </details>

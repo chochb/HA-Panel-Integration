@@ -2,11 +2,24 @@
 
 L'écran régule le chauffage lui-même : il mesure avec un capteur et commute son relais, même sans Home Assistant.
 
-## Configuration
+## Mise en place
 
-1. Ouvrez **HA Panel** dans la barre latérale, choisissez l'écran, section **Thermostat**, et activez-le.
-2. Choisissez le **capteur** (Bluetooth ou celui de l'écran) et le **relais** du chauffage.
-3. Réglez les **températures** et le **programme**.
+![Zone Thermostat dans HA Panel](../images/wiki/thermostat-setup.fr.jpg)
+
+1. **HA Panel** › écran › zone **Thermostat** : l’activer.
+2. Choisir le **capteur** (capteur Bluetooth ou celui de l’écran) et le **Relais de chauffage**.
+3. Régler les **Températures** (Confort, Éco, Nuit, Absent).
+4. Régler le **Programme**, puis enregistrer.
+
+## Cas typiques
+
+| Je veux … | Réglage |
+|---|---|
+| moins de clics du relais | **Seuil de commutation** plus grand |
+| le capteur intégré indique trop chaud | **Correction de température** sous *Matériel › Capteurs* |
+| chauffer moins pendant les vacances | **Absent** jusqu’à annulation |
+| que le chauffage continue quand HA est arrêté | **Autonome sans HA** |
+| le même programme sur plusieurs écrans | icône copier de la carte |
 
 <!-- help:thermostat -->
 <a id="thermostat"></a>

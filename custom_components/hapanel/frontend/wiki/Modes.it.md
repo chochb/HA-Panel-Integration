@@ -1,69 +1,82 @@
 # Modalità
 
-Una modalità è un **insieme di impostazioni** che cambi con un tocco, come Full immersion su iPhone: *Do not disturb* silenzia notifiche e suono al tocco e mette in pausa la voce, *Sleep* rende il display scuro e silenzioso. Una modalità salva solo ciò che **differisce da Standard**; tornare a Standard ripristina tutto.
+Una modalità è un **insieme di impostazioni** che si cambia con un tocco, come Full immersion su iOS: *Do not disturb* silenzia notifiche e suono al tocco e mette in pausa la voce, *Sleep* rende il display scuro e silenzioso. Una modalità salva solo ciò che **differisce da Standard**; tornare a Standard ripristina tutto.
 
-Predefinite: **Do not disturb**, **Focus** e **Sleep** (nomi modificabili). Puoi cambiarle, eliminarle e crearne di tue. Nome, icona, colore e programma valgono per tutti i display; **ciò che una modalità cambia e il cambio di modalità sono per display**.
+![Titolo di pagina con la pillola della modalità](../images/wiki/modes-pills.png)
 
-## Modificare una modalità
+## Configurazione
 
-![Titolo della pagina con la pillola della modalità](../images/wiki/modes-pills.png)
+![Area Modalità in HA Panel](../images/wiki/modes-setup.it.jpg)
 
-1. Apri **HA Panel** nella barra laterale e scegli un display.
-2. Apri la sezione **Modalità** e tocca una modalità nell’elenco, oppure **＋ Nuova modalità**. La **pillola della modalità** accanto al titolo della pagina (icona e nome, all’inizio *Standard*) fa lo stesso da qualsiasi sezione.
-3. Tutte le aree mostrano ora **le impostazioni di quella modalità**. Un banner in alto indica la modalità.
-4. Cambia un valore: vale **solo in questa modalità** (● segna una differenza, ↺ torna a Standard).
-5. **Fatto** nel banner (o scegliere *Standard*) esce dalla modalità.
+1. **HA Panel** › display › area **Modalità**.
+2. **Modalità attiva**: attivare subito una modalità (altri modi sotto).
+3. **Modalità**: toccare una modalità o **＋ Nuova modalità** per modificarla. Tutte le aree mostrano allora le impostazioni di quella modalità; un valore cambiato vale **solo in questa modalità** (● indica una differenza, ↺ torna a Standard). **Fatto** nel banner esce.
+4. Facoltativo: dare alla modalità un **programma** (la sua panoramica), così si attiva da sola.
 
-Scegliere una modalità nella pillola **non** la attiva; ne mostra solo le impostazioni.
+La **pillola della modalità** accanto al titolo apre le impostazioni di una modalità da qualsiasi area; non la attiva.
 
-![Impostazioni della modalità Sleep](../images/wiki/modes-layer.jpg)
+Nome, icona, colore e programma valgono per tutti i display; cosa cambia una modalità e l’attivazione valgono per display. Il pulsante copia nel banner trasferisce una modalità ad altri display.
 
-| La riga mostra | Significato |
+## Casi tipici
+
+| Voglio … | Impostazione |
 |---|---|
-| ● e ↺ | la modalità imposta un proprio valore |
-| *come Standard* | la modalità non tocca questa impostazione |
-| *tutte le modalità* | nessuna modalità può cambiarla; una modifica vale ovunque |
-
-**Panoramica** contiene nome, icona, colore, programma, *Elimina modalità* e l’elenco delle differenze. Ogni differenza vale solo per il display scelto. Per trasferire una modalità ad altri display usa il pulsante copia nel banner (una modalità) o nella scheda *Modalità* (più modalità). I nuovi display partono con i valori predefiniti della modalità.
-
-<a id="more"></a>
-
-Le impostazioni di modalità senza una propria riga in quell’area (ad es. *Notifiche silenziate*, o lo screensaver finché è spento in Standard) sono nella scheda **Altre impostazioni della modalità**.
-
-## Cosa può cambiare una modalità
-
-| Area | Impostazioni |
-|---|---|
-| Schermo | luminosità, luminosità automatica, spegnimento automatico e tempo, risveglio al tocco/avvicinamento, pagina iniziale |
-| Screensaver | acceso/spento, contenuto, tempo, luminosità, cambio foto, effetti meteo |
-| Notifiche | azione, silenzioso, badge live, badge nello screensaver |
-| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono della parola, voce in pausa, suono a fine timer |
-| Aspetto | chiaro/scuro, tema, barra del titolo, dashboard |
-| Presenza | cosa fa lo schermo quando qualcuno arriva o se ne va |
-
-> [!NOTE]
-> **Voce in pausa** invece di *assistente vocale spento*: il display non ascolta la parola di attivazione, non suona e non mostra il bordo luminoso. Satellite, assistenti e dispositivo ESPHome restano, alla ripresa non parte nessuna configurazione. Annunci e timer continuano. *Do not disturb* e *Sleep* lo usano automaticamente dall’integrazione 3.2.4 (app 3.4.4).
-
-> [!NOTE]
-> **I timer suonano in ogni modalità**, come una sveglia: dall’integrazione 3.2.8 (app 3.4.7) un timer scaduto suona, sveglia il display e mostra il suo messaggio anche con le notifiche silenziate (*Do not disturb*, *Sleep*), purché il display abbia un *Suono a fine timer*. Perché una modalità resti silenziosa, imposta **Suono a fine timer** su *Spento* in quella modalità (area *Timer e attività live*, scheda *Timer*). Se il suono è spento per il display non cambia nulla: un display silenziato resta muto.
-
-Tasti e gesti sono uguali in ogni modalità.
+| buio e silenzio di notte | *Sleep* con programma, p. es. 22:00–07:00 |
+| niente banner durante un film | *Do not disturb* per 3 ore (*Panoramica › Attuale › Per un periodo*) |
+| il display della camera scuro quando vado a letto | automazione con `hapanel.set_mode` (esempio sotto) |
+| che un timer resti silenzioso in *Sleep* | in *Sleep*: **Suono a fine timer** *Spento* (area *Timer e attività live*) |
+| vedere la modalità attiva sul salvaschermo | *Timer e attività live* › *Nello screensaver* › **Icona della modalità** |
 
 ## Cambiare modalità
 
-- **Panoramica › Attuale**: selezione *Modalità*, facoltativo *Per un periodo* (1, 3 o 8 ore, poi torna a Standard).
-- **Sul display**: Impostazioni › Schermo › Modalità, o un tasto/gesto impostato su *Modalità*.
-- **Entità**: selezione *Modalità* del display, ad es. in una dashboard.
-- **Automazione**: azione `hapanel.set_mode` (display o aree, durata o fine facoltativa).
-- **Programma**: assegna alla modalità un aiutante Programma (Impostazioni › Dispositivi e servizi › Aiutanti › Programma) e scegli i display. All’inizio di un blocco la modalità si attiva, alla fine torna a Standard.
+- **Panoramica › Attuale**: *Modalità*, a scelta *Per un periodo* (1, 3 o 8 ore, poi torna a Standard).
+- **Sul display**: pagina impostazioni › Schermo › Modalità, o un tasto/gesto con *Modalità*.
+- **Entità**: selezione *Modalità* del display, p. es. in una plancia.
+- **Programma**: un aiutante Programma sulla modalità; all’inizio di un blocco la modalità si attiva, alla fine torna a Standard.
+- **Automazione**:
 
 ```yaml
 action: hapanel.set_mode
 data:
   area_id: camera
-  mode: Sleep          # nome o id della modalità, "Standard" torna indietro
+  mode: Sleep          # nome o id della modalità, "Standard" torna alla normale
   duration: "08:00:00" # facoltativo; oppure until: "2026-12-14 07:00:00"
 ```
 
-> [!TIP]
-> In **Badge live › Nello screensaver** l’icona della modalità attiva può comparire a sinistra nella barra dei badge dello screensaver (*Icona della modalità*, spenta di default).
+## Nel dettaglio
+
+<a id="more"></a>
+<details>
+<summary>Cosa mostrano le righe, «Altre impostazioni della modalità»</summary>
+
+![Impostazioni della modalità Sleep](../images/wiki/modes-layer.jpg)
+
+| La riga mostra | Significato |
+|---|---|
+| ● e ↺ | la modalità imposta un valore proprio |
+| *come Standard* | la modalità non tocca questa impostazione |
+| *tutte le modalità* | nessuna modalità può cambiarla; una modifica vale ovunque |
+
+La **panoramica** della modalità contiene nome, icona, colore, programma, *Elimina modalità* e l’elenco di tutte le differenze. Le impostazioni di modalità senza riga propria in un’area (p. es. *Notifiche silenziate*, o quelle del salvaschermo finché è disattivo in Standard) sono nella scheda **Altre impostazioni della modalità**.
+
+</details>
+
+<details>
+<summary>Cosa può cambiare una modalità</summary>
+
+| Area | Impostazioni |
+|---|---|
+| Schermo | luminosità, luminosità automatica, spegnimento automatico e tempo, riattivazione al tocco/avvicinamento, vista iniziale |
+| Salvaschermo | acceso/spento, contenuto, tempo, luminosità, cambio immagine, effetti meteo |
+| Notifiche | azione, silenzia, badge live, badge live sul salvaschermo |
+| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono di attivazione, voce in pausa, suono a fine timer |
+| Aspetto | chiaro/scuro, tema, barra del titolo, plancia |
+| Presenza | cosa fa lo schermo quando qualcuno arriva o se ne va |
+
+Tasti e gesti sono uguali in tutte le modalità.
+
+**Voce in pausa** invece di *assistente vocale spento*: il display non ascolta, non suona e non si illumina, ma satellite e dispositivo ESPHome restano, riprendere non richiede configurazione. Annunci e timer continuano a funzionare. *Do not disturb* e *Sleep* la usano.
+
+**I timer suonano in ogni modalità**, come una sveglia: un timer scaduto suona e riattiva il display anche con le notifiche silenziate, purché il display abbia un *Suono a fine timer*. Impostarlo su *Spento* in una modalità per tenerla silenziosa.
+
+</details>

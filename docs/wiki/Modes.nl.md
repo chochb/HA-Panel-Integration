@@ -1,61 +1,39 @@
 # Modi
 
-Een modus is een **set instellingen** die je met één tik omschakelt, zoals Focus op de iPhone: *Do not disturb* zet meldingen en het aanraakgeluid stil en pauzeert spraak, *Sleep* maakt het display donker en stil. Een modus bewaart alleen wat **afwijkt van Standaard**; terug naar Standaard herstelt alles.
-
-Standaardmodi: **Do not disturb**, **Focus** en **Sleep** (namen aanpasbaar). Je kunt ze wijzigen, verwijderen en eigen modi toevoegen. Naam, pictogram, kleur en schema gelden voor alle displays; **wat een modus wijzigt en het omschakelen gelden per display**.
-
-## Modus bewerken
+Een modus is een **set instellingen** die je met één tik omschakelt, zoals Focus op iOS: *Do not disturb* dempt meldingen en aanraakgeluid en pauzeert spraak, *Sleep* maakt het display donker en stil. Een modus bewaart alleen wat **afwijkt van Standaard**; terug naar Standaard herstelt alles.
 
 ![Paginatitel met de moduspil](../images/wiki/modes-pills.png)
 
-1. Open **HA Panel** in de zijbalk en kies een display.
-2. Open de sectie **Modi** en tik op een modus in de lijst, of op **＋ Nieuwe modus**. De **moduspil** naast de paginatitel (pictogram en naam, eerst *Standaard*) doet hetzelfde vanuit elke sectie.
-3. Alle gebieden tonen nu **de instellingen van deze modus**. Een banner bovenaan noemt de modus.
-4. Wijzig een waarde: die geldt **alleen in deze modus** (● markeert een afwijking, ↺ zet terug naar Standaard).
-5. **Klaar** in de banner (of *Standaard* kiezen) verlaat de modus.
+## Instellen
 
-Een modus kiezen in de pil zet hem **niet** aan; je ziet alleen zijn instellingen.
+![Gebied Modi in HA Panel](../images/wiki/modes-setup.nl.jpg)
 
-![Instellingen van de modus Sleep](../images/wiki/modes-layer.jpg)
+1. **HA Panel** › display › gebied **Modi**.
+2. **Actieve modus**: een modus meteen inschakelen (meer manieren hieronder).
+3. **Modi**: op een modus tikken of **＋ Nieuwe modus** om hem te bewerken. Alle gebieden tonen dan de instellingen van die modus; een gewijzigde waarde geldt **alleen in deze modus** (● markeert een afwijking, ↺ zet terug naar Standaard). **Klaar** in de banner verlaat hem.
+4. Optioneel: de modus een **schema** geven (zijn overzicht), dan schakelt hij vanzelf.
 
-| Rij toont | Betekenis |
+De **moduspil** naast de paginatitel opent de instellingen van een modus vanuit elk gebied; hij schakelt hem niet in.
+
+Naam, pictogram, kleur en schema gelden voor alle displays; wat een modus verandert en het schakelen gelden per display. De kopieerknop in de banner zet een modus over naar andere displays.
+
+## Typische situaties
+
+| Ik wil … | Instelling |
 |---|---|
-| ● en ↺ | de modus zet een eigen waarde |
-| *zoals Standaard* | de modus laat deze instelling met rust |
-| *alle modi* | geen modus kan dit wijzigen; een wijziging geldt overal |
+| 's nachts donker en stil | *Sleep* met schema, bijv. 22:00–07:00 |
+| geen banners tijdens een film | *Do not disturb* voor 3 uur (*Overzicht › Huidig › Voor een tijd*) |
+| het slaapkamerdisplay donker als ik naar bed ga | automatisering met `hapanel.set_mode` (voorbeeld onder) |
+| dat een timer stil blijft in *Sleep* | in *Sleep*: **Geluid bij einde timer** *Uit* (gebied *Timers en live-activiteiten*) |
+| de actieve modus zien op de schermbeveiliging | *Timers en live-activiteiten* › *In de schermbeveiliging* › **Modus-pictogram** |
 
-**Overzicht** bevat naam, pictogram, kleur, schema, *Modus verwijderen* en een lijst van alle afwijkingen. Elke afwijking geldt alleen voor het gekozen display. Een modus zet je over naar andere displays met de kopieerknop in de banner (één modus) of in de kaart *Modi* (meerdere modi). Nieuwe displays starten met de standaardwaarden van de modus.
+## Modus wisselen
 
-<a id="more"></a>
-
-Modusinstellingen zonder eigen rij in dit gebied (bijv. *Meldingen stil*, of de schermbeveiliging zolang die in Standaard uit staat) staan in de kaart **Meer instellingen van de modus**.
-
-## Wat een modus kan wijzigen
-
-| Gebied | Instellingen |
-|---|---|
-| Scherm | helderheid, automatische helderheid, automatisch uit en tijd, wekken bij aanraking/nadering, startpagina |
-| Schermbeveiliging | aan/uit, inhoud, tijd, helderheid, fotowissel, weereffecten |
-| Meldingen | actie, stil, live-badges, live-badges in de schermbeveiliging |
-| Geluid en spraak | aanraakgeluid, spraakassistent, activeringswoord, toon bij activeringswoord, spraak gepauzeerd, geluid bij einde timer |
-| Uiterlijk | licht/donker, thema, titelbalk, dashboard |
-| Aanwezigheid | wat het scherm doet als iemand komt of gaat |
-
-> [!NOTE]
-> **Spraak gepauzeerd** in plaats van *spraakassistent uit*: het display luistert niet naar het activeringswoord, speelt geen toon en toont geen gloeirand. Satelliet, assistenten en ESPHome-apparaat blijven bestaan, bij hervatten start geen installatie. Aankondigingen en timers werken door. *Do not disturb* en *Sleep* gebruiken dit automatisch vanaf integratie 3.2.4 (app 3.4.4).
-
-> [!NOTE]
-> **Timers gaan in elke modus af**, zoals een wekker: vanaf integratie 3.2.8 (app 3.4.7) laat een afgelopen timer ook bij stille meldingen (*Do not disturb*, *Sleep*) geluid horen, wekt het display en toont zijn melding, zolang het display een *Geluid bij einde timer* heeft. Moet een modus stil blijven, zet dan in die modus **Geluid bij einde timer** op *Uit* (gebied *Timers en live-activiteiten*, kaart *Timer*). Staat het geluid voor het display uit, dan verandert er niets: een stil display blijft stil.
-
-Knoppen en gebaren zijn in elke modus gelijk.
-
-## Modus omschakelen
-
-- **Overzicht › Huidig**: selectie *Modus*, optioneel *Voor een tijd* (1, 3 of 8 uur, daarna terug naar Standaard).
-- **Op het display**: Instellingen › Scherm › Modus, of een knop/gebaar met *Modus*.
+- **Overzicht › Huidig**: *Modus*, optioneel *Voor een tijd* (1, 3 of 8 uur, daarna terug naar Standaard).
+- **Op het display**: instellingenpagina › Scherm › Modus, of een knop/gebaar met *Modus*.
 - **Entiteit**: selectie *Modus* van het display, bijv. in een dashboard.
-- **Automatisering**: actie `hapanel.set_mode` (displays of ruimtes, optioneel duur of einde).
-- **Schema**: geef de modus een schema-helper (Instellingen › Apparaten & diensten › Helpers › Schema) en kies de displays. Begint een blok, dan gaat de modus aan; eindigt het, dan terug naar Standaard.
+- **Schema**: een schema-helper op de modus; begint een blok, dan gaat de modus aan, aan het einde terug naar Standaard.
+- **Automatisering**:
 
 ```yaml
 action: hapanel.set_mode
@@ -65,5 +43,40 @@ data:
   duration: "08:00:00" # optioneel; of until: "2026-12-14 07:00:00"
 ```
 
-> [!TIP]
-> Onder **Live-badges › In de schermbeveiliging** kan het pictogram van de actieve modus links in de badgebalk van de schermbeveiliging staan (*Modus-pictogram*, standaard uit).
+## In detail
+
+<a id="more"></a>
+<details>
+<summary>Wat de regels tonen, „Meer instellingen van de modus”</summary>
+
+![Instellingen van de modus Sleep](../images/wiki/modes-layer.jpg)
+
+| Regel toont | Betekenis |
+|---|---|
+| ● en ↺ | de modus zet een eigen waarde |
+| *zoals Standaard* | de modus laat deze instelling met rust |
+| *alle modi* | geen modus kan dit veranderen; een wijziging geldt overal |
+
+Het **overzicht** van de modus bevat naam, pictogram, kleur, schema, *Modus verwijderen* en een lijst van alle afwijkingen. Modusinstellingen zonder eigen regel in een gebied (bijv. *Meldingen gedempt*, of die van de schermbeveiliging zolang die in Standaard uit staat) staan in de kaart **Meer instellingen van de modus**.
+
+</details>
+
+<details>
+<summary>Wat een modus kan veranderen</summary>
+
+| Gebied | Instellingen |
+|---|---|
+| Scherm | helderheid, automatische helderheid, automatisch uit en tijd, wekken bij aanraking/nadering, startweergave |
+| Schermbeveiliging | aan/uit, inhoud, tijd, helderheid, afbeeldingswissel, weereffecten |
+| Meldingen | actie, dempen, live-badges, live-badges op de schermbeveiliging |
+| Geluid en spraak | aanraakgeluid, spraakassistent, wekwoord, wekwoordgeluid, spraak gepauzeerd, geluid bij einde timer |
+| Uiterlijk | licht/donker, thema, titelbalk, dashboard |
+| Aanwezigheid | wat het scherm doet als iemand komt of gaat |
+
+Knoppen en gebaren zijn in elke modus hetzelfde.
+
+**Spraak gepauzeerd** in plaats van *spraakassistent uit*: het display luistert niet, speelt geen geluid en toont geen gloed, maar satelliet en ESPHome-apparaat blijven bestaan, hervatten vraagt geen instelling. Aankondigingen en timers werken door. *Do not disturb* en *Sleep* gebruiken dit.
+
+**Timers rinkelen in elke modus**, zoals een wekker: een afgelopen timer klinkt en wekt het display ook bij gedempte meldingen, zolang het display een *Geluid bij einde timer* heeft. Zet het in een modus op *Uit* om die modus stil te houden.
+
+</details>

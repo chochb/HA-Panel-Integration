@@ -52,7 +52,7 @@ Merci de [signaler](https://github.com/chochb/HA-Panel-Integration/issues/new) l
 - Les cartes personnalisées d’une stratégie sont dessinées en natif quand HA Panel les connaît ; entités, tuiles, titres et
   textes viennent du code de la carte, l’app applique les états en direct.
 - Les cartes Grafit placées à la main dans un tableau de bord normal (pièce, accueil, glance, média, touche, caméras) sont
-  calculées de la même façon (intégration 3.1.3 et app 3.3.4 ou plus récentes) ; le reste du tableau reste tel qu’enregistré.
+  calculées de la même façon ; le reste du tableau reste tel qu’enregistré.
 - Pages préchargées : *Automatique* (2, 4 ou 6 selon la mémoire) ou 0–16. Une page coûte environ 5 Mo ; le préchargement
   s’arrête à 60 % de mémoire de l’app.
 
@@ -61,7 +61,6 @@ Merci de [signaler](https://github.com/chochb/HA-Panel-Integration/issues/new) l
 <details>
 <summary>Prérequis</summary>
 
-- Intégration 2.0 / app 2.35 ou plus récente.
 - `quickjs-ng` et `mini-racer` sont des dépendances de l’intégration ; Home Assistant les installe (x86-64, ARM64).
   Rien n’est téléchargé à l’exécution. Le premier calcul d’un grand tableau prend quelques secondes, les suivants viennent du cache.
 

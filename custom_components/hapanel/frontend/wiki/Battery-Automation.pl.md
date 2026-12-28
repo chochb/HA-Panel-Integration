@@ -6,7 +6,7 @@ Utrzymuje baterię tabletu między **20 % a 80 %**, aby nie starzała się od ci
 
 ## Konfiguracja
 
-1. Otwórz **HA Panel** na pasku bocznym, wybierz tablet, sekcję **Automatyka baterii** i włącz ją.
+1. **HA Panel** › tablet › obszar **Automatyka baterii**: włącz ją.
 2. W razie potrzeby zmień progi (ładowanie wł. przy ≤ 20 %, wył. przy ≥ 80 %).
 3. Wybierz **Steruj ładowaniem przez**: *Automatycznie*, *Urządzenie* lub *Gniazdko*.
 4. Przy *Gniazdku*: wybierz gniazdko, do którego podłączona jest ładowarka.
@@ -60,6 +60,5 @@ baterię* 85 %, Pixel *Optymalizacja ładowania* 80 %).
 | **Gniazdko** | `switch`, `input_boolean`, `light` lub `fan` |
 
 Encje do Twoich automatyzacji: `sensor.<display>_battery`, `binary_sensor.<display>_charging`.
-Od aplikacji 2.47 / integracji 2.4.0.
 
 </details>

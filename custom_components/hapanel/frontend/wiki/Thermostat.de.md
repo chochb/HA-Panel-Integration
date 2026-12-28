@@ -4,9 +4,22 @@ Das Display regelt die Heizung selbst: Es misst mit einem Sensor und schaltet se
 
 ## Einrichten
 
-1. Öffne **HA Panel** in der Seitenleiste, wähle das Display, Bereich **Thermostat**, und schalte es ein.
-2. Wähle den **Sensor** (Bluetooth-Sensor oder den des Displays) und das **Relais** der Heizung.
-3. Stelle **Temperaturen** und **Zeitplan** ein.
+![Bereich Thermostat in HA Panel](../images/wiki/thermostat-setup.de.jpg)
+
+1. **HA Panel** › Display › Bereich **Thermostat**: einschalten.
+2. **Sensor** wählen (Bluetooth-Sensor oder der des Displays) und das **Relais (Heizung)**.
+3. **Temperaturen** einstellen (Komfort, Eco, Nacht, Abwesend).
+4. **Zeitplan** einstellen, dann speichern.
+
+## Typische Fälle
+
+| Ich möchte … | Einstellung |
+|---|---|
+| seltener Relais-Klicken | größere **Schaltschwelle** |
+| der eingebaute Sensor misst zu warm | **Temperaturkorrektur** unter *Hardware › Sensoren* |
+| im Urlaub weniger heizen | **Abwesend** bis zum Aufheben |
+| dass die Heizung ohne HA weiterläuft | **Ohne HA eigenständig** |
+| denselben Plan auf mehreren Displays | Kopiersymbol der Karte |
 
 <!-- help:thermostat -->
 <a id="thermostat"></a>

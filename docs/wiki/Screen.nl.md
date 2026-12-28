@@ -1,41 +1,30 @@
-# Schermbediening
+# Schermbesturing
 
-Het display gaat vanzelf van **Dashboard** naar **Schermbeveiliging** naar **Uit**, en wordt bij aanraking weer wakker.
+Het display gaat zelf van **Dashboard** naar **Schermbeveiliging** naar **Uit** en wordt wakker bij aanraking, nadering of meldingen.
 
 ![Schermtoestanden](../images/wiki/screen-states.svg)
 
 ## Instellen
 
-![Pagina HA Panel, sectie Scherm](../images/wiki/screen-setup.jpg)
+![Gebied Scherm in HA Panel](../images/wiki/screen-setup.nl.jpg)
 
-1. Open **HA Panel** in de zijbalk, kies het display en de sectie **Scherm**.
-2. Zet onder **Timing** het scherm na een tijdje **automatisch uit** (optioneel).
-3. Kies onder **Wekken** wat aanraking, nadering en meldingen doen.
-4. Open de sectie **Schermbeveiliging** en zet die aan met de schakelaar naast de paginatitel.
-5. Stel **Tijd tot schermbeveiliging** in, bijv. 60 s.
+1. **HA Panel** in de HA-zijbalk › display kiezen › gebied **Scherm**.
+2. **Timing**: het scherm na een tijd **automatisch uitschakelen** (optioneel).
+3. **Wekken**: kiezen wat aanraking, nadering en meldingen doen.
+4. **Aanwezigheid** (optioneel): reageren op mensen in de kamer, zie [Aanwezigheid](Presence.md).
+5. **Helderheid**: vast of volgens de lichtsensor.
 
-> [!TIP]
-> Onder **Systeem › Geschiedenis** zie je wat het scherm aan- of uitzette en waarom.
-
-
-## Android-tablets: scherm echt uit
-
-Vanaf app 3.2.1b4. Shelly-displays en de NSPanel Pro schakelen het scherm zelf uit. Op andere Android-tablets verduistert HA Panel alleen, tot je het één keer op de tablet toestaat:
-
-1. Op de tablet: **HA Panel-instellingen › Geavanceerd › Scherm echt uitschakelen** → Android-dialoog bevestigen (machtiging *Scherm vergrendelen*, zonder adb of root).
-2. **Batterijoptimalisatie** op dezelfde plek → *Onbeperkt*, zodat de verbinding met Home Assistant blijft als het scherm uit is.
-
-Wekken: aan/uit-knop, Home Assistant (lamp *Scherm*, meldingen, automatiseringen) en de nabijheidssensor als die er is. Zonder pincode/patroon wordt het vergrendelscherm overgeslagen. Bewegingsdetectie via de camera pauzeert als het scherm uit is (Android staat de camera dan niet toe).
+De schermbeveiliging heeft een eigen gebied, zie [Schermbeveiliging](Screensaver.md). **Systeem › Geschiedenis** toont wat het scherm aan- of uitzette en waarom.
 
 ## Typische situaties
 
-| Als … | dan … |
+| Ik wil … | Instelling |
 |---|---|
-| niemand het display aanraakt | schermbeveiliging na de ingestelde tijd |
-| de schermbeveiliging lang genoeg loopt | gaat het scherm uit (*Automatisch uitschakelen*) |
-| iemand langsloopt | schermbeveiliging of dashboard (*Wekken › Nadering*) |
-| de deurbel gaat | dashboard: automatisering met `light.turn_on` |
-| de kamer leeg is | scherm uit: automatisering met `light.turn_off` |
+| dat het scherm donker wordt als niemand het gebruikt | *Timing* › **Automatisch uitschakelen** |
+| de schermbeveiliging als iemand langsloopt | *Wekken* › **Nadering** = Schermbeveiliging |
+| het dashboard als de deurbel gaat | automatisering: `light.turn_on` op `light.<display>_screen` |
+| het scherm uit als de kamer leeg is | *Aanwezigheid* of automatisering `light.turn_off` |
+| 's nachts geen zwart scherm, alleen de schermbeveiliging | *Automatisch uitschakelen* uit, schermbeveiliging aan |
 
 <!-- help:timing -->
 <a id="timing"></a>
@@ -44,11 +33,9 @@ Wekken: aan/uit-knop, Home Assistant (lamp *Scherm*, meldingen, automatiseringen
 
 ![Timing](../images/wiki/help/timeline.nl.svg)
 
-Bij inactiviteit doorloopt het display deze fasen. Aanraking, nadering of meldingen resetten de timer volgens de wekinstellingen.
+In rust doorloopt het display deze fases. Aanraking, nadering of meldingen starten de tijd opnieuw volgens *Wekken*.
 
-Schermbeveiliging: toont een klok, foto's of een dashboardpagina. Automatisch uitschakelen: daarna gaat het scherm uit; met schermbeveiliging begint de tijd bij de start van de schermbeveiliging.
-
-Automatiseringen kunnen altijd ingrijpen: zet het Scherm-licht uit om het scherm uit te schakelen of aan om het dashboard te tonen; zet de Schermbeveiliging-schakelaar aan om de schermbeveiliging direct te starten en vast te houden.
+*Automatisch uitschakelen* zet het scherm uit na *Tijd tot scherm uit*; met schermbeveiliging telt de tijd vanaf haar start. Automatiseringen kunnen altijd ingrijpen: lamp *Scherm* uit = scherm uit, aan = dashboard; schakelaar *Schermbeveiliging* aan = schermbeveiliging starten en vasthouden.
 
 <!-- /help:timing -->
 
@@ -59,9 +46,9 @@ Automatiseringen kunnen altijd ingrijpen: zet het Scherm-licht uit om het scherm
 
 ![Wekken](../images/wiki/help/wake.nl.svg)
 
-Wat een donker scherm wekt of de schermbeveiliging beëindigt. Een tik om het scherm te wekken activeert geen actie; vegen werkt direct.
+Wat een donker scherm wekt of de schermbeveiliging beëindigt. De wektik activeert niets; vegen werkt meteen.
 
-Nadering en meldingen: Schermbeveiliging wekt een donker scherm naar de schermbeveiliging en laat een actieve schermbeveiliging draaien. Dashboard sluit ook de schermbeveiliging. Belangrijke meldingen tonen altijd het dashboard; minder belangrijke meldingen wekken het display nooit.
+*Nadering* en *Melding*: **Schermbeveiliging** wekt een donker scherm naar de schermbeveiliging en laat een lopende schermbeveiliging met rust, **Dashboard** beëindigt ook de schermbeveiliging. Belangrijke meldingen tonen altijd het dashboard, meldingen met lage prioriteit wekken nooit.
 
 <!-- /help:wake -->
 
@@ -72,9 +59,7 @@ Nadering en meldingen: Schermbeveiliging wekt een donker scherm naar de schermbe
 
 ![Helderheid](../images/wiki/help/lux.nl.svg)
 
-Automatische helderheid volgt de lichtsensor: minimale helderheid onder de donkerdrempel, volledige helderheid boven de lichtdrempel en geleidelijke aanpassing daartussen.
-
-Zonder automatische regeling blijft de helderheid vast. Pas deze aan via het Scherm-licht in Home Assistant of op het display.
+Automatische helderheid volgt de lichtsensor: minimum onder de donkerdrempel, vol boven de lichtdrempel, geleidelijk daartussen. Zonder blijft de helderheid vast; verander haar met de lamp *Scherm* in Home Assistant of op het display.
 
 <!-- /help:brightness -->
 
@@ -85,32 +70,26 @@ Zonder automatische regeling blijft de helderheid vast. Pas deze aan via het Sch
 
 ![Aanwezigheid](../images/wiki/help/presencescreen.nl.svg)
 
-Vult het tijdsverloop aan met aanwezigheid (Aanwezigheid).
-
-Bij afwezigheid: niets, screensaver of scherm uit. Zolang er iemand is: „Screensaver” = het scherm gaat niet uit, „Dashboard” = geen screensaver en niet uit. Aanraken en automatiseringen blijven werken.
+Als niemand er is: niets, schermbeveiliging of scherm uit. Zolang iemand er is: *Schermbeveiliging* = het scherm gaat niet uit, *Dashboard* = geen schermbeveiliging en niet uit. Aanraking en automatiseringen blijven werken.
 
 <!-- /help:presence -->
 
-<details>
-<summary>Automatiseringen: entiteiten en een voorbeeld</summary>
+## In detail
 
-Elk display heeft twee bedieningen. In de zijbalk (**HA Panel** › display) kies je per bediening of het ook een
-**entiteit** is (apparaatpictogram rechts in de regel). Standaard zijn beide entiteiten.
+<details>
+<summary>Entiteiten voor automatiseringen</summary>
 
 | Entiteit | Toestand | Aanzetten | Uitzetten |
 |---|---|---|---|
-| Licht *Scherm* (`light.<display>_screen`) | aan = er is iets zichtbaar (dashboard **of** schermbeveiliging); helderheid = dashboardhelderheid | vanuit uit: dashboard; een lopende schermbeveiliging blijft | scherm uit |
-| Schakelaar *Schermbeveiliging* (`switch.<display>_screensaver`), alleen als de schermbeveiliging aan staat | aan = schermbeveiliging zichtbaar | toont de schermbeveiliging nu en **houdt** haar vast | dashboard |
+| Lamp *Scherm* (`light.<display>_screen`) | aan = dashboard of schermbeveiliging zichtbaar; helderheid = dashboardhelderheid | vanuit uit: dashboard; een lopende schermbeveiliging blijft | scherm uit |
+| Schakelaar *Schermbeveiliging* (`switch.<display>_screensaver`) | aan = schermbeveiliging zichtbaar | toont de schermbeveiliging nu en **houdt** haar vast | dashboard |
 
-**Vasthouden:** zolang HA de schermbeveiliging heeft aangezet, gaat het scherm niet automatisch uit. Een aanraking toont
-het dashboard, na *Tijd tot schermbeveiliging* komt de schermbeveiliging terug. Vasthouden stopt als HA de schakelaar of
-het licht uitzet. Een door de lokale timer gestarte schermbeveiliging wordt niet vastgehouden.
+**Vasthouden**: zolang HA de schermbeveiliging heeft aangezet, gaat het scherm niet vanzelf uit. Een aanraking toont het dashboard, na *Tijd tot schermbeveiliging* komt de schermbeveiliging terug. Het vasthouden stopt als HA de schakelaar of de lamp uitzet.
 
-Attributen: `bildschirmschoner` (licht: schermbeveiliging zichtbaar), `gehalten` (schakelaar: vastgehouden),
-`ausloeser` (beide: wat de laatste wijziging veroorzaakte: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
+Attributen: `bildschirmschoner` (lamp: schermbeveiliging zichtbaar), `gehalten` (schakelaar: vastgehouden), `ausloeser` (oorzaak van de laatste wijziging: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
 
 ```yaml
-# Bathroom: screensaver while someone is there, off when the room is empty
+# Badkamer: schermbeveiliging zolang iemand er is, uit als de kamer leeg is
 triggers:
   - trigger: state
     entity_id: binary_sensor.bathroom_occupancy
@@ -124,55 +103,29 @@ actions:
         target: { entity_id: light.bathroom_shelly_wall_display_x2i_screen }
 ```
 
-Deurbel → `light.turn_on` (dashboard). Afwezig → `light.turn_off`.
-
 </details>
 
 <details>
-<summary>Alle instellingen</summary>
-
-*Display* en *Schermbeveiliging nu* (de bedieningen hierboven) staan onder *Overzicht* › *Huidig*.
-
-| Instelling | Betekenis |
-|---|---|
-| Tijd tot schermbeveiliging | kaart *Schermbeveiliging* (rechterkolom), met haar aan/uit-schakelaar in de kaartkop |
-| Automatisch uitschakelen | zet het scherm uit na *Tijd tot uit* zonder aanraking |
-| Tijd tot uit | wachttijd; met schermbeveiliging geteld vanaf haar start |
-| Wekken bij aanraking | een aanraking zet het donkere scherm aan |
-| Nadering | niets / schermbeveiliging / dashboard |
-| Melding | niets / schermbeveiliging / dashboard; belangrijke altijd dashboard |
-| Automatische helderheid, Donker tot, Licht vanaf | helderheid uit de lichtsensor (los van *Automatisch uitschakelen*) |
-
-Kaart *Schermbeveiliging* in sectie *Scherm* (aan/uit-schakelaar in de kaartkop; instellingen alleen als aan): inhoud,
-klok, weer, fotobronnen, info-entiteiten en mediaspelers; subpagina’s *Klok*, *Weer*, *Informatie-entiteiten* en *Afspelen*; kaarten *Gebaren in schermbeveiliging*, *Helderheid schermbeveiliging* (0 = zoals dashboard) en *Indeling*. Met foto's als inhoud: kaarten *Afbeeldingswissel*, *Leesbaarheid*, *Weerweergave* en *Uitproberen*.
-
-</details>
-
-<details>
-<summary>Regels in detail</summary>
+<summary>Regels</summary>
 
 | Gebeurtenis | Effect |
 |---|---|
-| Geen aanraking gedurende *Tijd tot schermbeveiliging* | dashboard → schermbeveiliging (als die aan staat) |
-| Geen aanraking gedurende *Tijd tot uit* | schermbeveiliging (of dashboard zonder) → uit, alleen met *Automatisch uitschakelen*. Met schermbeveiliging telt de tijd vanaf haar start |
-| Aanraking | dashboard (vanuit uit alleen met *Wekken bij aanraking*). De wekkende aanraking geldt niet als tik; vegen werkt meteen |
-| Nadering / melding | wekt naar het gekozen doel: niets, schermbeveiliging of dashboard. Wekken verhoogt de toestand alleen, nooit omlaag, en herstart de timers |
-| Belangrijke melding (`importance`/`priority` high of max) | altijd naar het dashboard; low/min wekken nooit |
+| geen aanraking gedurende *Tijd tot schermbeveiliging* | dashboard → schermbeveiliging (als die aan staat) |
+| geen aanraking gedurende *Tijd tot scherm uit* | → uit (alleen met *Automatisch uitschakelen*) |
+| aanraking | dashboard (vanuit uit alleen met *Aanraking* aan) |
+| nadering / melding | wekt naar het gekozen doel; verhoogt de toestand alleen, verlaagt nooit |
+| belangrijke melding (`importance`/`priority` high of max) | altijd dashboard; low/min wekken nooit |
 
 </details>
 
 <details>
-<summary>Gewijzigd in 0.59.0</summary>
+<summary>Android-tablets: scherm echt uitschakelen</summary>
 
-| Vroeger | Nu |
-|---|---|
-| Selectie *Schermtoestand* (uit/beveiliging/aan) | licht *Scherm* + schakelaar *Schermbeveiliging* |
-| Knoppen *Scherm wekken* / *Scherm laten slapen* | `light.turn_on` / `light.turn_off` |
-| Schakelaar *Schermbeveiliging actief* (was eigenlijk auto-uit) | zijbalkinstelling *Automatisch uitschakelen* |
-| Schakelaar *Wekken bij nadering* | selectie *Nadering* |
-| Nadering *Wekken* / *Wekken en beveiliging beëindigen* | *Schermbeveiliging* / *Dashboard* |
-| Melding wekken *altijd/belangrijk/nooit* (alleen app) | *Melding* niets/beveiliging/dashboard (zijbalk en app) |
+Shelly-displays en de NSPanel Pro schakelen het scherm zelf uit. Andere tablets verduisteren het scherm alleen, totdat je het één keer op de tablet toestaat:
 
-Automatiseringen die de verwijderde entiteiten gebruikten, moeten worden aangepast.
+1. **HA Panel-instellingen › Geavanceerd › Scherm echt uitschakelen** → Android-dialoog bevestigen (*Scherm vergrendelen*, zonder adb of root).
+2. **Batterijoptimalisatie** op dezelfde plek → *Onbeperkt*, zodat de verbinding blijft als het scherm uit is.
+
+Wekken werkt daarna met de aan/uit-knop, Home Assistant en de nabijheidssensor als die er is. Bewegingsdetectie met de camera pauzeert zolang het scherm uit is.
 
 </details>

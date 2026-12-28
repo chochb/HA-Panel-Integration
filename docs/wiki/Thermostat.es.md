@@ -2,11 +2,24 @@
 
 La pantalla regula la calefacción ella misma: mide con un sensor y conmuta su relé, incluso sin Home Assistant.
 
-## Configuración
+## Configurar
 
-1. Abre **HA Panel** en la barra lateral, elige la pantalla, sección **Termostato**, y actívalo.
-2. Elige el **sensor** (Bluetooth o el de la pantalla) y el **relé** de la calefacción.
-3. Ajusta las **temperaturas** y el **programa**.
+![Área Termostato en HA Panel](../images/wiki/thermostat-setup.es.jpg)
+
+1. **HA Panel** › pantalla › área **Termostato**: activarlo.
+2. Elegir el **sensor** (sensor Bluetooth o el de la pantalla) y el **Relé de calefacción**.
+3. Ajustar las **Temperaturas** (Confort, Eco, Noche, Ausente).
+4. Ajustar el **Horario** y guardar.
+
+## Casos típicos
+
+| Quiero … | Ajuste |
+|---|---|
+| menos clics del relé | **Umbral de conmutación** mayor |
+| el sensor integrado marca de más | **Corrección de temperatura** en *Hardware › Sensores* |
+| calentar menos en vacaciones | **Ausente** hasta cancelarlo |
+| que la calefacción siga si HA no está | **Autónomo sin HA** |
+| el mismo horario en varias pantallas | icono copiar de la tarjeta |
 
 <!-- help:thermostat -->
 <a id="thermostat"></a>

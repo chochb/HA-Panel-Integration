@@ -6,7 +6,7 @@ Zoek je probleem hieronder. Elk antwoord begint met wat je moet doen.
 > Kijk eerst in **HA Panel › display › Systeem › Diagnose › Zelftest**, en onder **Systeem › Geschiedenis** wat het display deed en waarom.
 
 > [!NOTE]
-> Diagnosesensoren van het display: vanaf integratie 3.2.0 met app 3.4 ook **Vrije opslag** en **CPU-temperatuur** (attribuut *thermal_status* van Android).
+> Diagnosesensoren van het display: ook **Vrije opslag** en **CPU-temperatuur** (attribuut *thermal_status* van Android).
 
 <details>
 <summary>De wizard zegt dat het display niet antwoordt op poort 5555</summary>
@@ -25,14 +25,14 @@ Vul de poort in bij **HA Panel › display › Systeem › Onderhoud op afstand 
 <details>
 <summary>Het ESPHome-apparaat van het display verschijnt niet in Home Assistant</summary>
 
-Zet de spraakassistent of de Bluetooth-proxy van het display aan: de ESPHome-verbinding (poort 6053) draait alleen zolang een van beide aan staat. Home Assistant toont het display dan onder *Instellingen › Apparaten & diensten › Ontdekt*. Gebeurt dat niet (bijv. mDNS geblokkeerd tussen netwerken), voeg het handmatig toe: *Integratie toevoegen › ESPHome*, host = IP-adres van het display, poort 6053. Vereist app 3.4.2 en integratie 3.2.2 of nieuwer.
+Zet de spraakassistent of de Bluetooth-proxy van het display aan: de ESPHome-verbinding (poort 6053) draait alleen zolang een van beide aan staat. Home Assistant toont het display dan onder *Instellingen › Apparaten & diensten › Ontdekt*. Gebeurt dat niet (bijv. mDNS geblokkeerd tussen netwerken), voeg het handmatig toe: *Integratie toevoegen › ESPHome*, host = IP-adres van het display, poort 6053.
 
 </details>
 
 <details>
 <summary>Het ESPHome-apparaat blijft offline: een andere app gebruikt poort 6053 (bijv. Glassworks)</summary>
 
-Slechts één app kan poort 6053 bedienen. Verwijder de andere app of schakel het ESPHome-deel ervan uit (Glassworks: volledig terugdraaien met de installer). Vanaf app 3.4.2 probeert HA Panel het na 10 s en daarna tot elke 60 s zelf opnieuw; zodra de poort vrij is, is geen herstart van de app nodig.
+Slechts één app kan poort 6053 bedienen. Verwijder de andere app of schakel het ESPHome-deel ervan uit (Glassworks: volledig terugdraaien met de installer). HA Panel probeert het na 10 s en daarna tot elke 60 s zelf opnieuw; zodra de poort vrij is, is geen herstart van de app nodig.
 
 </details>
 
@@ -136,7 +136,7 @@ Dat zijn Android-codenamen. HA Panel hernoemt zulke apparaten naar de modelnaam;
 <details>
 <summary>Het display toont Stargate (of een andere app) in plaats van HA Panel</summary>
 
-Sommige apps stoppen HA Panel van buitenaf – Shelly Stargate deed dat op een Wall Display XL na een update vanuit de Shelly-cloud. Android start HA Panel dan niet vanzelf opnieuw. Vanaf integratie 3.2.3 merkt HA Panel dit: blijft een display losgekoppeld en draait de app niet meer, dan start het de app opnieuw via netwerk-adb (na 2, 7 en 22 minuten) en toont de reparatie *HA Panel opnieuw gestart*. Is adb niet bereikbaar, dan verschijnt de reparatie *HA Panel draait niet*: start HA Panel op het display en laat netwerk-adb ingeschakeld. Vanaf integratie 3.2.6 start ze de app ook na elke app-update en haalt ze HA Panel naar voren als de app alleen op de achtergrond draait terwijl een andere app (bijv. de Android-instellingen of Stargate) vooraan staat. Netwerk-adb blijft ook aan zolang de app niet aantoont dat ze na het opstarten van het display vanzelf start (sommige displays zoals de X2 blokkeren dat); anders kan na een stroomstoring niets HA Panel terughalen. Vanaf integratie 3.2.8 zet ze bij het verbinden (hoogstens elke 6 uur) HA Panel ook opnieuw als startscherm en zet het weer op de autostartlijst van de fabrikant; de aangetroffen toestand staat in het diagnosebestand onder start_check.
+Sommige apps stoppen HA Panel van buitenaf – Shelly Stargate deed dat op een Wall Display XL na een update vanuit de Shelly-cloud. Android start HA Panel dan niet vanzelf opnieuw. HA Panel merkt dit: blijft een display losgekoppeld en draait de app niet meer, dan start het de app opnieuw via netwerk-adb (na 2, 7 en 22 minuten) en toont de reparatie *HA Panel opnieuw gestart*. Is adb niet bereikbaar, dan verschijnt de reparatie *HA Panel draait niet*: start HA Panel op het display en laat netwerk-adb ingeschakeld. Ze start de app ook na elke app-update en haalt ze HA Panel naar voren als de app alleen op de achtergrond draait terwijl een andere app (bijv. de Android-instellingen of Stargate) vooraan staat. Netwerk-adb blijft ook aan zolang de app niet aantoont dat ze na het opstarten van het display vanzelf start (sommige displays zoals de X2 blokkeren dat); anders kan na een stroomstoring niets HA Panel terughalen. Vanaf integratie 3.2.8 zet ze bij het verbinden (hoogstens elke 6 uur) HA Panel ook opnieuw als startscherm en zet het weer op de autostartlijst van de fabrikant; de aangetroffen toestand staat in het diagnosebestand onder start_check.
 
 </details>
 

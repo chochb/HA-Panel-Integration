@@ -2,19 +2,52 @@
 
 Ein Modus ist ein **Satz von Einstellungen**, den du mit einem Tipp umschaltest, ähnlich wie Fokus auf dem iPhone: *Nicht stören* schaltet Mitteilungen und Tippton stumm und pausiert die Sprache, *Schlafen* macht das Display dunkel und leise. Ein Modus speichert nur, was **von Standard abweicht**; zurück zu Standard stellt alles wieder her.
 
-Vorgaben: **Nicht stören**, **Fokus** und **Schlafen**. Du kannst sie ändern, löschen und eigene anlegen. Name, Symbol, Farbe und Zeitplan gelten für alle Displays; **was ein Modus umstellt und das Umschalten gelten je Display**.
-
-## Modus bearbeiten
-
 ![Seitentitel mit Modus-Pille](../images/wiki/modes-pills.png)
 
-1. **HA Panel** in der Seitenleiste öffnen, Display wählen.
-2. Den Bereich **Modi** öffnen und in der Liste einen Modus antippen oder **＋ Neuer Modus**. Die **Modus-Pille** neben dem Seitentitel (Symbol und Name, anfangs *Standard*) macht dasselbe aus jedem Bereich.
-3. Alle Bereiche zeigen jetzt **die Einstellungen dieses Modus**. Ein Banner oben nennt den Modus.
-4. Wert ändern: Er gilt **nur in diesem Modus** (● markiert eine Abweichung, ↺ setzt auf Standard zurück).
-5. **Fertig** im Banner (oder *Standard* wählen) verlässt den Modus.
+## Einrichten
 
-Einen Modus in der Pille wählen schaltet ihn **nicht** ein, es zeigt nur seine Einstellungen.
+![Bereich Modi in HA Panel](../images/wiki/modes-setup.de.jpg)
+
+1. **HA Panel** › Display › Bereich **Modi**.
+2. **Aktiver Modus**: einen Modus sofort einschalten (weitere Wege unten).
+3. **Modi**: einen Modus antippen oder **＋ Neuer Modus**, um ihn zu bearbeiten. Alle Bereiche zeigen dann die Einstellungen dieses Modus; ein geänderter Wert gilt **nur in diesem Modus** (● markiert eine Abweichung, ↺ setzt auf Standard zurück). **Fertig** im Banner verlässt ihn.
+4. Optional: dem Modus einen **Zeitplan** geben (seine Übersicht), dann schaltet er von selbst.
+
+Die **Modus-Pille** neben dem Seitentitel öffnet die Einstellungen eines Modus aus jedem Bereich; sie schaltet ihn nicht ein.
+
+Name, Symbol, Farbe und Zeitplan gelten für alle Displays; was ein Modus umstellt und das Umschalten gelten je Display. Der Kopierknopf im Banner überträgt einen Modus auf andere Displays.
+
+## Typische Fälle
+
+| Ich möchte … | Einstellung |
+|---|---|
+| nachts dunkel und still | *Schlafen* mit Zeitplan, z. B. 22:00–07:00 |
+| keine Banner während eines Films | *Nicht stören* für 3 Stunden (*Übersicht › Jetzt › Für eine Zeit*) |
+| das Schlafzimmer-Display dunkel, wenn ich ins Bett gehe | Automation mit `hapanel.set_mode` (Beispiel unten) |
+| dass ein Timer bei *Schlafen* still bleibt | in *Schlafen*: **Ton bei Timer-Ende** *Aus* (Bereich *Timer & Live-Aktivitäten*) |
+| den aktiven Modus im Bildschirmschoner sehen | *Timer & Live-Aktivitäten* › *Im Bildschirmschoner* › **Modus-Symbol** |
+
+## Modus umschalten
+
+- **Übersicht › Jetzt**: *Modus*, optional *Für eine Zeit* (1, 3 oder 8 Stunden, danach zurück zu Standard).
+- **Am Display**: Einstellungsseite › Bildschirm › Modus, oder eine Taste/Geste mit *Modus*.
+- **Entität**: Auswahl *Modus* des Displays, z. B. im Dashboard.
+- **Zeitplan**: ein Zeitplan-Helfer am Modus; beginnt ein Block, schaltet der Modus ein, an seinem Ende zurück zu Standard.
+- **Automation**:
+
+```yaml
+action: hapanel.set_mode
+data:
+  area_id: schlafzimmer
+  mode: Schlafen       # Name oder ID des Modus, "Standard" schaltet zurück
+  duration: "08:00:00" # optional; oder until: "2026-12-14 07:00:00"
+```
+
+## Im Detail
+
+<a id="more"></a>
+<details>
+<summary>Was die Zeilen zeigen, „Weitere Einstellungen des Modus“</summary>
 
 ![Einstellungen des Modus Schlafen](../images/wiki/modes-layer.jpg)
 
@@ -24,13 +57,12 @@ Einen Modus in der Pille wählen schaltet ihn **nicht** ein, es zeigt nur seine 
 | *wie Standard* | der Modus lässt die Einstellung in Ruhe |
 | *für alle Modi* | kein Modus kann das ändern; eine Änderung gilt überall |
 
-Unter **Übersicht** stehen Name, Symbol, Farbe, Zeitplan, *Modus löschen* und eine Liste aller Abweichungen. Jede Abweichung gilt nur für das gewählte Display. Auf andere Displays überträgst du einen Modus mit dem Kopierknopf im Banner (ein Modus) oder in der Karte *Modi* (mehrere Modi). Neue Displays starten mit den Vorgaben des Modus.
+Die **Übersicht** des Modus enthält Name, Symbol, Farbe, Zeitplan, *Modus löschen* und eine Liste aller Abweichungen. Moduseinstellungen ohne eigene Zeile in einem Bereich (z. B. *Mitteilungen stumm* oder die Schoner-Werte, solange der Schoner bei Standard aus ist) stehen in der Karte **Weitere Einstellungen des Modus**.
 
-<a id="more"></a>
+</details>
 
-Moduseinstellungen ohne eigene Zeile in diesem Bereich (z. B. *Mitteilungen stumm* oder die Schoner-Werte, solange der Schoner bei Standard aus ist) stehen in der Karte **Weitere Einstellungen des Modus**.
-
-## Was ein Modus ändern kann
+<details>
+<summary>Was ein Modus ändern kann</summary>
 
 | Bereich | Einstellungen |
 |---|---|
@@ -41,29 +73,10 @@ Moduseinstellungen ohne eigene Zeile in diesem Bereich (z. B. *Mitteilungen stum
 | Aussehen | Hell/Dunkel, Theme, Titelleiste, Dashboard |
 | Anwesenheit | was der Bildschirm tut, wenn jemand kommt oder geht |
 
-> [!NOTE]
-> **Sprache pausiert** statt *Sprachassistent aus*: Das Display hört nicht auf das Aktivwort, spielt keinen Ton und zeigt keinen Leuchtrand. Satellit, Assistenten und ESPHome-Gerät bleiben bestehen, beim Fortsetzen startet keine Einrichtung. Ansagen und Timer laufen weiter. *Nicht stören* und *Schlafen* nutzen das ab Integration 3.2.4 (App 3.4.4) von selbst.
-
-> [!NOTE]
-> **Timer klingeln in jedem Modus**, wie ein Wecker: Ab Integration 3.2.8 (App 3.4.7) klingelt ein abgelaufener Timer auch bei stummen Mitteilungen (*Nicht stören*, *Schlafen*), weckt das Display und zeigt seine Meldung – sofern am Display ein *Ton bei Timer-Ende* eingestellt ist. Soll ein Modus still bleiben, stell in diesem Modus **Ton bei Timer-Ende** auf *Aus* (Bereich *Timer & Live-Aktivitäten*, Karte *Timer*). Ist der Ton für das Display aus, ändert sich nichts: Ein stummes Display bleibt still.
-
 Tasten und Gesten sind in jedem Modus gleich.
 
-## Modus umschalten
+**Sprache pausiert** statt *Sprachassistent aus*: Das Display hört nicht zu, spielt keinen Ton und zeigt keinen Leuchtrand, aber Satellit und ESPHome-Gerät bleiben bestehen, beim Fortsetzen ist keine Einrichtung nötig. Ansagen und Timer laufen weiter. *Nicht stören* und *Schlafen* nutzen das.
 
-- **Übersicht › Jetzt**: Auswahl *Modus*, optional *Für eine Zeit* (1, 3 oder 8 Stunden, danach zurück zu Standard).
-- **Am Display**: Einstellungen › Bildschirm › Modus oder eine Taste/Geste mit *Modus*.
-- **Entität**: Auswahl *Modus* des Displays, z. B. im Dashboard.
-- **Automation**: Aktion `hapanel.set_mode` (Displays oder Bereiche, optional Dauer oder Ende).
-- **Zeitplan**: dem Modus einen Zeitplan-Helfer geben (Einstellungen › Geräte & Dienste › Helfer › Zeitplan) und Displays wählen. Beginnt ein Block, schaltet der Modus ein; endet er, geht es zurück zu Standard.
+**Timer klingeln in jedem Modus**, wie ein Wecker: Ein abgelaufener Timer klingelt und weckt das Display auch bei stummen Mitteilungen, sofern am Display ein *Ton bei Timer-Ende* eingestellt ist. In einem Modus auf *Aus* stellen, damit dieser Modus still bleibt.
 
-```yaml
-action: hapanel.set_mode
-data:
-  area_id: schlafzimmer
-  mode: Schlafen       # Name oder ID des Modus, "Standard" schaltet zurück
-  duration: "08:00:00" # optional; oder until: "2026-12-14 07:00:00"
-```
-
-> [!TIP]
-> Unter **Live-Badges › Im Bildschirmschoner** kann das Symbol des aktiven Modus links in der Badge-Leiste des Schoners stehen (*Modus-Symbol*, standardmäßig aus).
+</details>

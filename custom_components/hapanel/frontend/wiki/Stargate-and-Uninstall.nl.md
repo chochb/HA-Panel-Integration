@@ -6,6 +6,8 @@ Je kunt altijd terug naar de originele app van het apparaat, HA Panel verwijdere
 
 ## Terugschakelen
 
+![Gebied Systeem in HA Panel](../images/wiki/stargate-setup.nl.jpg)
+
 1. Open **HA Panel** in de zijbalk, kies het display, sectie **Systeem**.
 2. Tik in de kaart *Onderhoud op afstand* op **Overschakelen naar …** (bijv. *Overschakelen naar Shelly Stargate*, *… eWeLink*).
 3. De originele app wordt startscherm. HA Panel blijft geïnstalleerd en rust.

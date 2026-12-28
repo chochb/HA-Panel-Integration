@@ -4,9 +4,22 @@ Wyświetlacz sam steruje ogrzewaniem: mierzy czujnikiem i przełącza swój prze
 
 ## Konfiguracja
 
-1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **Termostat** i włącz go.
-2. Wybierz **czujnik** (Bluetooth lub wyświetlacza) i **przekaźnik** ogrzewania.
-3. Ustaw **temperatury** i **harmonogram**.
+![Obszar Termostat w HA Panel](../images/wiki/thermostat-setup.pl.jpg)
+
+1. **HA Panel** › wyświetlacz › obszar **Termostat**: włącz.
+2. Wybierz **czujnik** (czujnik Bluetooth lub wbudowany) i **Przekaźnik ogrzewania**.
+3. Ustaw **Temperatury** (Komfort, Eko, Noc, Poza domem).
+4. Ustaw **Harmonogram** i zapisz.
+
+## Typowe przypadki
+
+| Chcę … | Ustawienie |
+|---|---|
+| rzadszych kliknięć przekaźnika | większy **Próg przełączania** |
+| wbudowany czujnik pokazuje za ciepło | **Korekta temperatury** w *Sprzęt › Czujniki* |
+| mniej grzać na urlopie | **Poza domem** do odwołania |
+| żeby ogrzewanie działało bez HA | **Samodzielnie bez HA** |
+| ten sam harmonogram na kilku wyświetlaczach | ikona kopiowania na karcie |
 
 <!-- help:thermostat -->
 <a id="thermostat"></a>

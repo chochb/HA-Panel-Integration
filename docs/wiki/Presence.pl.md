@@ -6,7 +6,9 @@ Wyświetlacz może wiedzieć, czy ktoś jest w pokoju, i wtedy **pokazywać akty
 
 ## Konfiguracja
 
-1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **Obecność** i włącz ją.
+![Obszar Obecność w HA Panel](../images/wiki/presence-setup.pl.jpg)
+
+1. **HA Panel** › wyświetlacz › obszar **Obecność**: włącz ją.
 2. W **Czujniki** wybierz czujniki obecności lub ruchu, osoby, urządzenia albo cały obszar.
 3. Ustaw **Nieobecność po** (domyślnie 5 min; czujniki ruchu często na chwilę spadają).
 4. Opcjonalnie: w **Ekran › Obecność** wybierz, co robi ekran, gdy ktoś przychodzi lub wychodzi.
@@ -58,6 +60,5 @@ Co się wtedy dzieje, ustawiasz w dwóch miejscach: Plakietki na żywo („tylko
 - Dopóki czujnik nic nie zgłosi, wyświetlacz uznaje się za *obecny* (nic nie jest ukrywane).
 - Ręczne włączenie ekranu (dotyk, HA) znosi blokadę obecności, aż ekran się wyłączy.
 - Akcje ekranu używają zwykłego [sterowania ekranem](Screen.md); na wyświetlaczach bez sterowania podświetleniem wygaszacz jest po prostu zamykany.
-- Od aplikacji 2.47 / integracji 2.4.0.
 
 </details>

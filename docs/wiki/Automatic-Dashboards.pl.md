@@ -52,7 +52,7 @@ Prosimy [zgłaszać](https://github.com/chochb/HA-Panel-Integration/issues/new) 
 - Własne karty strategii są rysowane natywnie, gdy HA Panel je zna; encje, kafelki,
   nagłówki i teksty pochodzą z kodu karty, a aplikacja nakłada stany na żywo.
 - Karty Grafit wstawione ręcznie do zwykłego dashboardu (pokój, home, glance, media, przycisk, kamery) są obliczane
-  tak samo (integracja 3.1.3 i aplikacja 3.3.4 lub nowsze); reszta takiego dashboardu pozostaje jak zapisana.
+  tak samo; reszta takiego dashboardu pozostaje jak zapisana.
 - Wstępnie ładowane strony: *Automatycznie* (2, 4 lub 6 według pamięci) lub 0–16. Strona kosztuje ok. 5 MB; wstępne
   ładowanie zatrzymuje się przy 60 % pamięci aplikacji.
 
@@ -61,7 +61,6 @@ Prosimy [zgłaszać](https://github.com/chochb/HA-Panel-Integration/issues/new) 
 <details>
 <summary>Wymagania</summary>
 
-- Integracja 2.0 / aplikacja 2.35 lub nowsza.
 - `quickjs-ng` i `mini-racer` to zależności integracji; Home Assistant je instaluje (x86-64, ARM64). Nic nie jest
   pobierane w trakcie działania. Pierwsze obliczenie dużego pulpitu trwa kilka sekund; kolejne pochodzą z bufora.
 

@@ -1,41 +1,30 @@
 # Control de pantalla
 
-La pantalla pasa sola de **Panel** a **Salvapantallas** a **Apagada**, y se despierta al tocarla.
+La pantalla pasa sola de **Panel de control** a **Salvapantallas** y a **Apagada**, y se activa al tocar, al acercarse o con notificaciones.
 
 ![Estados de la pantalla](../images/wiki/screen-states.svg)
 
-## Configuración
+## Configurar
 
-![Página HA Panel, sección Pantalla](../images/wiki/screen-setup.jpg)
+![Área Pantalla en HA Panel](../images/wiki/screen-setup.es.jpg)
 
-1. Abre **HA Panel** en la barra lateral, elige la pantalla y la sección **Pantalla**.
-2. En **Temporización**, apaga la pantalla **automáticamente** al cabo de un rato (opcional).
-3. En **Activación**, elige qué hacen el toque, el acercamiento y las notificaciones.
-4. Abre la sección **Salvapantallas** y actívala con el interruptor junto al título de la página.
-5. Ajusta **Tiempo hasta el salvapantallas**, p. ej. 60 s.
+1. **HA Panel** en la barra lateral de HA › elegir la pantalla › área **Pantalla**.
+2. **Temporización**: **apagar automáticamente** la pantalla tras un tiempo (opcional).
+3. **Activación**: elegir qué hacen el toque, el acercamiento y las notificaciones.
+4. **Presencia** (opcional): reaccionar a las personas en la habitación, ver [Presencia](Presence.md).
+5. **Brillo**: fijo o según el sensor de luz.
 
-> [!TIP]
-> En **Sistema › Historial** ves qué encendió o apagó la pantalla y por qué.
-
-
-## Tabletas Android: apagar la pantalla de verdad
-
-Desde la app 3.2.1b4. Las pantallas Shelly y el NSPanel Pro apagan la pantalla por sí mismas. En otras tabletas Android, HA Panel solo la oscurece hasta que lo permitas una vez en la tableta:
-
-1. En la tableta: **Ajustes de HA Panel › Avanzado › Apagar la pantalla de verdad** → confirmar el diálogo de Android (permiso *Bloquear la pantalla*, sin adb ni root).
-2. **Optimización de batería** en el mismo sitio → *Sin restricciones*, para que la conexión con Home Assistant siga con la pantalla apagada.
-
-Despertar: botón de encendido, Home Assistant (luz *Pantalla*, notificaciones, automatizaciones) y el sensor de proximidad si lo hay. Sin PIN/patrón se omite el bloqueo. La detección de movimiento por cámara se pausa con la pantalla apagada (Android no permite la cámara).
+El salvapantallas tiene su propia área, ver [Salvapantallas](Screensaver.md). **Sistema › Historial** muestra qué encendió o apagó la pantalla y por qué.
 
 ## Casos típicos
 
-| Si … | entonces … |
+| Quiero … | Ajuste |
 |---|---|
-| nadie toca la pantalla | salvapantallas tras el tiempo ajustado |
-| el salvapantallas lleva bastante tiempo | la pantalla se apaga (*Apagar automáticamente*) |
-| alguien pasa cerca | salvapantallas o panel (*Activación › Acercamiento*) |
-| suena el timbre | panel: automatización con `light.turn_on` |
-| la habitación está vacía | pantalla apagada: automatización con `light.turn_off` |
+| que la pantalla se oscurezca cuando nadie la usa | *Temporización* › **Apagar automáticamente** |
+| el salvapantallas cuando alguien pasa | *Activación* › **Acercamiento** = Salvapantallas |
+| el panel cuando suena el timbre | automatización: `light.turn_on` en `light.<pantalla>_screen` |
+| la pantalla apagada cuando la habitación está vacía | *Presencia* o automatización `light.turn_off` |
+| de noche sin pantalla negra, solo el salvapantallas | *Apagar automáticamente* desactivado, salvapantallas activado |
 
 <!-- help:timing -->
 <a id="timing"></a>
@@ -44,11 +33,9 @@ Despertar: botón de encendido, Home Assistant (luz *Pantalla*, notificaciones, 
 
 ![Temporización](../images/wiki/help/timeline.es.svg)
 
-En inactividad, la pantalla pasa por estas fases. El toque, el acercamiento o las notificaciones reinician el temporizador según los ajustes de activación.
+En reposo, la pantalla pasa por estas fases. El toque, el acercamiento o las notificaciones reinician el tiempo según *Activación*.
 
-Salvapantallas: muestra un reloj, fotos o una página del panel. Apagado automático: apaga la pantalla después; con salvapantallas, el tiempo empieza a contar cuando comienza el salvapantallas.
-
-Las automatizaciones pueden intervenir en cualquier momento: apaga la luz Pantalla para apagar la pantalla o enciéndela para mostrar el panel; activa el interruptor Salvapantallas para iniciar y mantener el salvapantallas.
+*Apagar automáticamente* apaga la pantalla tras el *Tiempo hasta apagar la pantalla*; con salvapantallas, el tiempo cuenta desde que empieza. Las automatizaciones pueden intervenir siempre: luz *Pantalla* apagada = pantalla apagada, encendida = panel; interruptor *Salvapantallas* activado = iniciar y mantener el salvapantallas.
 
 <!-- /help:timing -->
 
@@ -59,9 +46,9 @@ Las automatizaciones pueden intervenir en cualquier momento: apaga la luz Pantal
 
 ![Activación](../images/wiki/help/wake.es.svg)
 
-Qué activa una pantalla apagada o sale del salvapantallas. Un toque para activar la pantalla no dispara ninguna acción; los deslizamientos funcionan de inmediato.
+Lo que despierta una pantalla oscura o termina el salvapantallas. El toque que despierta no activa nada; los deslizamientos funcionan enseguida.
 
-Acercamiento y notificaciones: Salvapantallas activa una pantalla oscura mostrando el salvapantallas y deja en marcha uno ya activo. Panel de control también cierra el salvapantallas. Las notificaciones importantes siempre muestran el panel de control; las de baja prioridad nunca activan la pantalla.
+*Acercamiento* y *Notificación*: **Salvapantallas** despierta una pantalla oscura al salvapantallas y deja en paz uno que ya está en marcha, **Panel de control** también termina el salvapantallas. Las notificaciones importantes siempre muestran el panel, las de baja prioridad nunca despiertan la pantalla.
 
 <!-- /help:wake -->
 
@@ -72,9 +59,7 @@ Acercamiento y notificaciones: Salvapantallas activa una pantalla oscura mostran
 
 ![Brillo](../images/wiki/help/lux.es.svg)
 
-El brillo automático sigue al sensor de luz: brillo mínimo por debajo del umbral de oscuridad, brillo máximo por encima del umbral de claridad y ajuste gradual entre ambos.
-
-Sin control automático, el brillo permanece fijo. Ajústalo con la luz Pantalla en Home Assistant o en la pantalla.
+El brillo automático sigue al sensor de luz: mínimo por debajo del umbral oscuro, máximo por encima del umbral claro, gradual entre ambos. Sin él, el brillo queda fijo; se cambia con la luz *Pantalla* en Home Assistant o en la pantalla.
 
 <!-- /help:brightness -->
 
@@ -85,32 +70,26 @@ Sin control automático, el brillo permanece fijo. Ajústalo con la luz Pantalla
 
 ![Presencia](../images/wiki/help/presencescreen.es.svg)
 
-Añade la presencia a la secuencia (Presencia).
-
-En ausencia: nada, salvapantallas o pantalla apagada. Mientras haya alguien: «Salvapantallas» = la pantalla no se apaga, «Panel» = ni salvapantallas ni apagado. El toque y las automatizaciones siguen funcionando.
+Cuando no hay nadie: nada, salvapantallas o pantalla apagada. Mientras hay alguien: *Salvapantallas* = la pantalla no se apaga, *Panel de control* = ni salvapantallas ni apagado. El toque y las automatizaciones siguen funcionando.
 
 <!-- /help:presence -->
 
-<details>
-<summary>Automatizaciones: entidades y un ejemplo</summary>
+## En detalle
 
-Cada pantalla tiene dos controles. En la barra lateral (**HA Panel** › pantalla) eliges para cada uno si también es una
-**entidad** (icono de dispositivo a la derecha de la fila). Por defecto ambos son entidades.
+<details>
+<summary>Entidades para automatizaciones</summary>
 
 | Entidad | Estado | Encender | Apagar |
 |---|---|---|---|
-| Luz *Pantalla* (`light.<display>_screen`) | encendida = se ve algo (panel **o** salvapantallas); brillo = brillo del panel | desde apagada: panel; un salvapantallas activo se mantiene | pantalla apagada |
-| Interruptor *Salvapantallas* (`switch.<display>_screensaver`), solo si el salvapantallas está activado | encendido = salvapantallas visible | muestra el salvapantallas ahora y lo **retiene** | panel |
+| Luz *Pantalla* (`light.<pantalla>_screen`) | encendida = panel o salvapantallas visible; brillo = brillo del panel | desde apagada: panel; un salvapantallas en marcha sigue | pantalla apagada |
+| Interruptor *Salvapantallas* (`switch.<pantalla>_screensaver`) | activado = salvapantallas visible | muestra el salvapantallas ya y lo **mantiene** | panel |
 
-**Retener:** mientras HA tenga el salvapantallas encendido, la pantalla no se apaga sola. Un toque muestra el panel y tras
-*Tiempo hasta el salvapantallas* vuelve el salvapantallas. Se deja de retener cuando HA apaga el interruptor o la luz. Un
-salvapantallas iniciado por el temporizador local no se retiene.
+**Mantener**: mientras HA ha activado el salvapantallas, la pantalla no se apaga sola. Un toque muestra el panel; tras el *Tiempo hasta el salvapantallas* vuelve el salvapantallas. Se deja de mantener cuando HA apaga el interruptor o la luz.
 
-Atributos: `bildschirmschoner` (luz: salvapantallas visible), `gehalten` (interruptor: retenido), `ausloeser` (ambos:
-causa del último cambio: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
+Atributos: `bildschirmschoner` (luz: salvapantallas visible), `gehalten` (interruptor: mantenido), `ausloeser` (causa del último cambio: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
 
 ```yaml
-# Bathroom: screensaver while someone is there, off when the room is empty
+# Baño: salvapantallas mientras hay alguien, apagada cuando la habitación está vacía
 triggers:
   - trigger: state
     entity_id: binary_sensor.bathroom_occupancy
@@ -124,55 +103,29 @@ actions:
         target: { entity_id: light.bathroom_shelly_wall_display_x2i_screen }
 ```
 
-Timbre → `light.turn_on` (panel). Ausente → `light.turn_off`.
-
 </details>
 
 <details>
-<summary>Todos los ajustes</summary>
-
-*Pantalla* y *Salvapantallas ahora* (los controles de arriba) están en *Resumen* › *Actual*.
-
-| Ajuste | Significado |
-|---|---|
-| Tiempo hasta el salvapantallas | tarjeta *Salvapantallas* (columna derecha), con su interruptor en la cabecera |
-| Apagar automáticamente | apaga la pantalla tras *Tiempo hasta apagar* sin tocar |
-| Tiempo hasta apagar | espera; con salvapantallas contada desde su inicio |
-| Despertar al tocar | un toque enciende la pantalla oscura |
-| Acercamiento | nada / salvapantallas / panel |
-| Notificación | nada / salvapantallas / panel; las importantes siempre panel |
-| Brillo automático, Oscuro hasta, Claro desde | brillo según el sensor de luz (independiente de *Apagar automáticamente*) |
-
-Tarjeta *Salvapantallas* en la sección *Pantalla* (interruptor en la cabecera; ajustes solo si está activada): contenido,
-reloj, tiempo, fuentes de fotos, entidades de información y reproductores; subpáginas *Reloj*, *Tiempo*, *Entidades de información* y *Reproducción*; tarjetas *Gestos en el salvapantallas*, *Brillo del salvapantallas* (0 = como el panel) y *Diseño*. Con fotos como contenido: tarjetas *Rotación de imágenes*, *Legibilidad*, *Visualización del tiempo* y *Probar*.
-
-</details>
-
-<details>
-<summary>Reglas en detalle</summary>
+<summary>Reglas</summary>
 
 | Evento | Efecto |
 |---|---|
-| Sin toque durante *Tiempo hasta el salvapantallas* | panel → salvapantallas (si está activado) |
-| Sin toque durante *Tiempo hasta apagar* | salvapantallas (o panel sin él) → apagada, solo con *Apagar automáticamente*. Con salvapantallas el tiempo cuenta desde su inicio |
-| Toque | panel (desde apagada solo con *Despertar al tocar*). El toque que despierta no cuenta como pulsación; deslizar funciona al momento |
-| Acercamiento / notificación | despierta al destino elegido: nada, salvapantallas o panel. Despertar solo sube el estado, nunca lo baja, y reinicia los temporizadores |
-| Notificación importante (`importance`/`priority` high o max) | siempre al panel; low/min nunca despiertan |
+| sin toques durante el *Tiempo hasta el salvapantallas* | panel → salvapantallas (si está activado) |
+| sin toques durante el *Tiempo hasta apagar la pantalla* | → apagada (solo con *Apagar automáticamente*) |
+| toque | panel (desde apagada solo con *Toque* activado) |
+| acercamiento / notificación | despierta al destino elegido; solo sube el estado, nunca lo baja |
+| notificación importante (`importance`/`priority` high o max) | siempre el panel; low/min nunca despiertan |
 
 </details>
 
 <details>
-<summary>Cambiado en 0.59.0</summary>
+<summary>Tabletas Android: apagar la pantalla de verdad</summary>
 
-| Antes | Ahora |
-|---|---|
-| Selector *Estado de pantalla* (apagada/salvapantallas/encendida) | luz *Pantalla* + interruptor *Salvapantallas* |
-| Botones *Despertar pantalla* / *Dormir pantalla* | `light.turn_on` / `light.turn_off` |
-| Interruptor *Salvapantallas activado* (en realidad apagado auto) | ajuste *Apagar automáticamente* en la barra lateral |
-| Interruptor *Despertar al acercarse* | selector *Acercamiento* |
-| Acercamiento *Despertar* / *Despertar y cerrar salvapantallas* | *Salvapantallas* / *Panel* |
-| Despertar por notificación *siempre/importante/nunca* (solo app) | *Notificación* nada/salvapantallas/panel (barra lateral y app) |
+Las pantallas Shelly y el NSPanel Pro apagan la pantalla por sí mismas. Otras tabletas solo la oscurecen hasta que lo permites una vez en la tableta:
 
-Las automatizaciones que usaban las entidades eliminadas deben adaptarse.
+1. **Ajustes de HA Panel › Avanzado › Apagar la pantalla de verdad** → confirmar el diálogo de Android (*Bloquear la pantalla*, sin adb ni root).
+2. **Optimización de batería** en el mismo sitio → *Sin restricciones*, para que la conexión siga con la pantalla apagada.
+
+Después se activa con el botón de encendido, Home Assistant y el sensor de proximidad si lo hay. La detección de movimiento por cámara se pausa con la pantalla apagada.
 
 </details>

@@ -6,7 +6,7 @@ Garde la batterie d’une tablette entre **20 % et 80 %**, pour qu’elle ne vie
 
 ## Mise en place
 
-1. Ouvrez **HA Panel** dans la barre latérale, choisissez la tablette, section **Automatisme batterie**, et activez-le.
+1. **HA Panel** › tablette › zone **Automatisme batterie** : activez-le.
 2. Ajustez les limites si besoin (charge activée à ≤ 20 %, coupée à ≥ 80 %).
 3. Choisissez **Piloter la charge via** : *Automatique*, *Appareil* ou *Prise*.
 4. Avec *Prise* : choisissez la prise sur laquelle est branché le chargeur.
@@ -60,6 +60,5 @@ batterie* 85 %, Pixel *Optimisation de la charge* 80 %).
 | **Prise** | `switch`, `input_boolean`, `light` ou `fan` |
 
 Entités pour vos automatisations : `sensor.<display>_battery`, `binary_sensor.<display>_charging`.
-Depuis l’app 2.47 / l’intégration 2.4.0.
 
 </details>

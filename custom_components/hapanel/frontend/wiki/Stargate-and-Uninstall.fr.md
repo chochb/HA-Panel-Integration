@@ -6,6 +6,8 @@ Vous pouvez revenir à tout moment à l’app d’origine de l’appareil, dési
 
 ## Revenir en arrière
 
+![Zone Système dans HA Panel](../images/wiki/stargate-setup.fr.jpg)
+
 1. Ouvrez **HA Panel** dans la barre latérale, choisissez le panneau, section **Système**.
 2. Dans la carte *Maintenance à distance*, touchez **Passer à …** (p. ex. *Passer à Shelly Stargate*, *Passer à eWeLink*).
 3. L’app d’origine devient l’écran d’accueil. HA Panel reste installé et au repos.

@@ -6,7 +6,9 @@ Een display kan weten of er iemand in de kamer is, en dan **live-activiteiten en
 
 ## Instellen
 
-1. Open **HA Panel** in de zijbalk, kies het display, sectie **Aanwezigheid**, en zet het aan.
+![Gebied Aanwezigheid in HA Panel](../images/wiki/presence-setup.nl.jpg)
+
+1. **HA Panel** › display › gebied **Aanwezigheid**: zet het aan.
 2. Kies onder **Sensoren** aanwezigheids- of bewegingssensoren, personen, apparaten of een hele ruimte.
 3. Stel **Afwezig na** in (standaard 5 min; bewegingssensoren vallen vaak even weg).
 4. Optioneel: kies onder **Scherm › Aanwezigheid** wat het scherm doet als iemand komt of gaat.
@@ -58,6 +60,5 @@ Wat er dan gebeurt, stel je op twee plekken in: Live-badges („alleen bij aanwe
 - Tot een sensor iets meldt, telt het display als *aanwezig* (niets wordt verborgen).
 - Het scherm met de hand aanzetten (aanraking, HA) heft de aanwezigheidsvergrendeling op tot het scherm weer uit gaat.
 - Schermacties gebruiken de normale [schermbediening](Screen.md); op displays zonder regeling van de achtergrondverlichting wordt de schermbeveiliging direct beëindigd.
-- Sinds app 2.47 / integratie 2.4.0.
 
 </details>

@@ -6,6 +6,8 @@ W każdej chwili możesz wrócić do oryginalnej aplikacji urządzenia, odinstal
 
 ## Powrót
 
+![Obszar System w HA Panel](../images/wiki/stargate-setup.pl.jpg)
+
 1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **System**.
 2. Na karcie *Zdalna konserwacja* kliknij **Przełącz na …** (np. *Przełącz na Shelly Stargate*, *Przełącz na eWeLink*).
 3. Oryginalna aplikacja staje się ekranem startowym. HA Panel pozostaje zainstalowany i uśpiony.

@@ -6,7 +6,7 @@ Hält einen Tablet-Akku zwischen **20 % und 80 %**, damit er durch Dauerladen ni
 
 ## Einrichten
 
-1. In der Seitenleiste **HA Panel** öffnen, Tablet wählen, Bereich **Akkuautomatik** und einschalten.
+1. **HA Panel** › Tablet › Bereich **Akkuautomatik**: einschalten.
 2. Grenzen nach Wunsch anpassen (Laden an bei ≤ 20 %, aus bei ≥ 80 %).
 3. **Laden steuern über** wählen: *Automatisch*, *Gerät* oder *Steckdose*.
 4. Bei *Steckdose*: die Steckdose wählen, in der das Netzteil steckt.
@@ -60,6 +60,5 @@ Pixel *Ladeoptimierung* 80 %).
 | **Steckdose** | `switch`, `input_boolean`, `light` oder `fan` |
 
 Entitäten für eigene Automationen: `sensor.<display>_battery`, `binary_sensor.<display>_charging`.
-Seit App 2.47 / Integration 2.4.0.
 
 </details>

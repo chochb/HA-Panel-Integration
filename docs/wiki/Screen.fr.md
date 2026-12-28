@@ -1,41 +1,30 @@
-# Contrôle de l’écran
+# Pilotage de l’écran
 
-Le panneau passe tout seul de **Tableau de bord** à **Écran de veille** à **Éteint**, et se réveille au toucher.
+L’écran passe seul de **Tableau de bord** à **Écran de veille** puis à **Éteint** et se réveille au toucher, à l’approche ou avec les notifications.
 
 ![États de l’écran](../images/wiki/screen-states.svg)
 
 ## Mise en place
 
-![Page HA Panel, section Écran](../images/wiki/screen-setup.jpg)
+![Zone Écran dans HA Panel](../images/wiki/screen-setup.fr.jpg)
 
-1. Ouvrez **HA Panel** dans la barre latérale, choisissez le panneau et la section **Écran**.
-2. Sous **Délais**, éteignez l’écran **automatiquement** au bout d’un moment (facultatif).
-3. Sous **Réveil**, choisissez ce que font le toucher, l’approche et les notifications.
-4. Ouvrez la section **Écran de veille** et activez-la avec l’interrupteur à côté du titre de la page.
-5. Réglez **Délai avant veille**, p. ex. 60 s.
+1. **HA Panel** dans la barre latérale de HA › choisir l’écran › zone **Écran**.
+2. **Délais** : éteindre l’écran **automatiquement** après un moment (optionnel).
+3. **Réveil** : choisir ce que font le toucher, l’approche et les notifications.
+4. **Présence** (optionnel) : réagir aux personnes dans la pièce, voir [Présence](Presence.md).
+5. **Luminosité** : fixe ou selon le capteur de lumière.
 
-> [!TIP]
-> Sous **Système › Historique** vous voyez ce qui a allumé ou éteint l’écran, et pourquoi.
-
-
-## Tablettes Android : éteindre vraiment l’écran
-
-Depuis l’app 3.2.1b4. Les écrans Shelly et le NSPanel Pro éteignent l’écran eux-mêmes. Sur les autres tablettes Android, HA Panel ne fait qu’assombrir, jusqu’à ce que vous l’autorisiez une fois sur la tablette :
-
-1. Sur la tablette : **Réglages HA Panel › Avancé › Éteindre vraiment l’écran** → confirmer la boîte de dialogue Android (autorisation *Verrouiller l’écran*, sans adb ni root).
-2. **Optimisation de la batterie** au même endroit → *Sans restriction*, pour garder la connexion à Home Assistant écran éteint.
-
-Réveil : bouton marche/arrêt, Home Assistant (lumière *Écran*, notifications, automatisations) et le capteur de proximité s’il existe. Sans code/schéma, l’écran de verrouillage est sauté. La détection de mouvement par caméra est en pause écran éteint (Android n’autorise pas la caméra).
+L’écran de veille a sa propre zone, voir [Écran de veille](Screensaver.md). **Système › Historique** montre ce qui a allumé ou éteint l’écran et pourquoi.
 
 ## Cas typiques
 
-| Si … | alors … |
+| Je veux … | Réglage |
 |---|---|
-| personne ne touche le panneau | écran de veille après le délai réglé |
-| l’écran de veille tourne assez longtemps | l’écran s’éteint (*Extinction automatique*) |
-| quelqu’un passe | écran de veille ou tableau de bord (*Réveil › Approche*) |
-| on sonne | tableau de bord : automatisation avec `light.turn_on` |
-| la pièce est vide | écran éteint : automatisation avec `light.turn_off` |
+| que l’écran s’assombrisse quand personne ne l’utilise | *Délais* › **Extinction automatique** |
+| l’écran de veille quand quelqu’un passe | *Réveil* › **Approche** = Écran de veille |
+| le tableau de bord quand on sonne | automatisation : `light.turn_on` sur `light.<écran>_screen` |
+| l’écran éteint quand la pièce est vide | *Présence* ou automatisation `light.turn_off` |
+| pas d’écran noir la nuit, seulement l’écran de veille | *Extinction automatique* désactivée, écran de veille activé |
 
 <!-- help:timing -->
 <a id="timing"></a>
@@ -44,11 +33,9 @@ Réveil : bouton marche/arrêt, Home Assistant (lumière *Écran*, notifications
 
 ![Délais](../images/wiki/help/timeline.fr.svg)
 
-Lorsqu’il est inactif, le panneau passe par ces étapes. Le toucher, l’approche ou les notifications réinitialisent le délai selon les paramètres de réveil.
+Au repos, l’écran passe par ces étapes. Le toucher, l’approche ou les notifications relancent le compte selon *Réveil*.
 
-Écran de veille : affiche une horloge, des photos ou une page du tableau de bord. Extinction automatique : éteint ensuite l’écran ; avec la veille, le délai commence à son activation.
-
-Les automatisations peuvent intervenir à tout moment : éteindre la lumière « Écran » éteint l’écran, l’allumer affiche le tableau de bord ; activer l’interrupteur « Écran de veille » démarre et maintient la veille.
+*Extinction automatique* éteint l’écran après le *Délai avant extinction* ; avec un écran de veille, le temps compte à partir de son début. Les automatisations peuvent intervenir à tout moment : lumière *Écran* éteinte = écran éteint, allumée = tableau de bord ; interrupteur *Écran de veille* activé = lancer et maintenir l’écran de veille.
 
 <!-- /help:timing -->
 
@@ -59,9 +46,9 @@ Les automatisations peuvent intervenir à tout moment : éteindre la lumière «
 
 ![Réveil](../images/wiki/help/wake.fr.svg)
 
-Ce qui réveille un écran éteint ou en veille. Un appui pour réveiller l’écran ne déclenche aucune action ; le balayage agit immédiatement.
+Ce qui réveille un écran éteint ou termine l’écran de veille. L’appui de réveil ne déclenche rien ; les balayages agissent tout de suite.
 
-Approche et notifications : Écran de veille réveille un écran éteint en veille et conserve une veille active. Tableau de bord quitte aussi la veille. Les notifications importantes affichent toujours le tableau de bord ; celles de faible priorité ne réveillent jamais l’écran.
+*Approche* et *Notification* : **Écran de veille** réveille un écran éteint vers l’écran de veille et laisse un écran de veille en cours, **Tableau de bord** termine aussi l’écran de veille. Les notifications importantes affichent toujours le tableau de bord, celles de faible priorité ne réveillent jamais l’écran.
 
 <!-- /help:wake -->
 
@@ -72,9 +59,7 @@ Approche et notifications : Écran de veille réveille un écran éteint en veil
 
 ![Luminosité](../images/wiki/help/lux.fr.svg)
 
-La luminosité automatique suit le capteur : minimale sous le seuil sombre, maximale au-dessus du seuil lumineux et progressive entre les deux.
-
-Sans réglage automatique, la luminosité reste fixe. Réglez-la avec la lumière « Écran » dans Home Assistant ou sur l’écran.
+La luminosité automatique suit le capteur de lumière : minimum sous le seuil sombre, maximum au-dessus du seuil clair, progressive entre les deux. Sans elle, la luminosité reste fixe ; on la change avec la lumière *Écran* dans Home Assistant ou sur l’écran.
 
 <!-- /help:brightness -->
 
@@ -85,32 +70,26 @@ Sans réglage automatique, la luminosité reste fixe. Réglez-la avec la lumièr
 
 ![Présence](../images/wiki/help/presencescreen.fr.svg)
 
-Ajoute la présence au déroulement (Présence).
-
-En absence : rien, économiseur ou écran éteint. Tant que quelqu'un est là : « Économiseur » = l'écran ne s'éteint pas, « Tableau de bord » = ni économiseur ni extinction. Le toucher et les automatisations restent actifs.
+Quand personne n’est là : rien, écran de veille ou écran éteint. Tant que quelqu’un est là : *Écran de veille* = l’écran ne s’éteint pas, *Tableau de bord* = ni écran de veille ni extinction. Le toucher et les automatisations continuent de fonctionner.
 
 <!-- /help:presence -->
 
+## En détail
+
 <details>
-<summary>Automatisations : entités et exemple</summary>
+<summary>Entités pour les automatisations</summary>
 
-Chaque panneau a deux commandes. Dans la barre latérale (**HA Panel** › panneau), vous choisissez pour chacune si elle
-est aussi une **entité** (icône d’appareil à droite de la ligne). Les deux sont des entités par défaut.
-
-| Entité | État | Allumer | Éteindre |
+| Entité | État | Activer | Désactiver |
 |---|---|---|---|
-| Lumière *Écran* (`light.<display>_screen`) | allumé = quelque chose est visible (tableau de bord **ou** veille) ; luminosité = luminosité du tableau de bord | depuis éteint : tableau de bord ; une veille en cours reste | écran éteint |
-| Interrupteur *Écran de veille* (`switch.<display>_screensaver`), seulement si l’écran de veille est activé | allumé = veille visible | affiche la veille maintenant et la **maintient** | tableau de bord |
+| Lumière *Écran* (`light.<écran>_screen`) | allumée = tableau de bord ou écran de veille visible ; luminosité = celle du tableau de bord | depuis éteint : tableau de bord ; un écran de veille en cours reste | écran éteint |
+| Interrupteur *Écran de veille* (`switch.<écran>_screensaver`) | activé = écran de veille visible | affiche l’écran de veille tout de suite et le **maintient** | tableau de bord |
 
-**Maintien :** tant que HA a activé l’écran de veille, l’écran ne s’éteint pas automatiquement. Un toucher affiche le
-tableau de bord, et après *Délai avant veille* la veille revient. Le maintien prend fin quand HA éteint l’interrupteur ou
-la lumière. Une veille lancée par la minuterie locale n’est pas maintenue.
+**Maintien** : tant que HA a activé l’écran de veille, l’écran ne s’éteint pas de lui-même. Un toucher affiche le tableau de bord, après le *Délai avant veille* l’écran de veille revient. Le maintien prend fin quand HA désactive l’interrupteur ou la lumière.
 
-Attributs : `bildschirmschoner` (lumière : veille visible), `gehalten` (interrupteur : maintenue), `ausloeser` (les deux :
-cause du dernier changement : `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
+Attributs : `bildschirmschoner` (lumière : écran de veille visible), `gehalten` (interrupteur : maintenu), `ausloeser` (cause du dernier changement : `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
 
 ```yaml
-# Bathroom: screensaver while someone is there, off when the room is empty
+# Salle de bain : écran de veille tant que quelqu’un est là, éteint quand la pièce est vide
 triggers:
   - trigger: state
     entity_id: binary_sensor.bathroom_occupancy
@@ -124,55 +103,29 @@ actions:
         target: { entity_id: light.bathroom_shelly_wall_display_x2i_screen }
 ```
 
-Sonnette → `light.turn_on` (tableau de bord). Absent → `light.turn_off`.
-
 </details>
 
 <details>
-<summary>Tous les réglages</summary>
-
-*Panneau* et *Veille immédiate* (les commandes ci-dessus) sont sous *Vue d’ensemble* › *Actuelle*.
-
-| Réglage | Signification |
-|---|---|
-| Délai avant veille | carte *Écran de veille* (colonne de droite), avec son interrupteur dans l’en-tête |
-| Extinction automatique | éteint l’écran après *Délai avant extinction* sans toucher |
-| Délai avant extinction | durée d’attente ; avec écran de veille, comptée depuis son début |
-| Réveil au toucher | un toucher allume l’écran sombre |
-| Approche | rien / écran de veille / tableau de bord |
-| Notification | rien / écran de veille / tableau de bord ; les importantes toujours tableau de bord |
-| Luminosité automatique, Sombre jusqu’à, Clair dès | luminosité selon le capteur de lumière (indépendant de *Extinction automatique*) |
-
-Carte *Écran de veille* dans la section *Écran* (interrupteur dans l’en-tête ; réglages seulement si activée) : contenu,
-horloge, météo, sources de photos, entités d’info et lecteurs média ; sous-pages *Horloge*, *Météo*, *Entités d’information* et *Lecture* ; cartes *Gestes dans l'économiseur*, *Luminosité en veille* (0 = comme le tableau de bord) et *Disposition*. Avec des photos comme contenu : cartes *Changement d’image*, *Lisibilité*, *Affichage météo* et *Essayer*.
-
-</details>
-
-<details>
-<summary>Règles en détail</summary>
+<summary>Règles</summary>
 
 | Événement | Effet |
 |---|---|
-| Pas de toucher pendant *Délai avant veille* | tableau de bord → écran de veille (si activé) |
-| Pas de toucher pendant *Délai avant extinction* | veille (ou tableau de bord sans veille) → éteint, seulement avec *Extinction automatique*. Avec veille, le temps compte depuis son début |
-| Toucher | tableau de bord (depuis éteint seulement avec *Réveil au toucher*). Le toucher de réveil ne déclenche pas d’appui ; un balayage agit tout de suite |
-| Approche / notification | réveille vers la cible choisie : rien, veille ou tableau de bord. Le réveil ne fait que monter l’état, jamais le baisser, et relance les minuteries |
-| Notification importante (`importance`/`priority` high ou max) | toujours vers le tableau de bord ; low/min ne réveillent jamais |
+| pas de toucher pendant le *Délai avant veille* | tableau de bord → écran de veille (s’il est activé) |
+| pas de toucher pendant le *Délai avant extinction* | → éteint (seulement avec *Extinction automatique*) |
+| toucher | tableau de bord (depuis éteint seulement avec *Toucher* activé) |
+| approche / notification | réveille vers la cible choisie ; fait seulement monter l’état, jamais descendre |
+| notification importante (`importance`/`priority` high ou max) | toujours le tableau de bord ; low/min ne réveillent jamais |
 
 </details>
 
 <details>
-<summary>Changé en 0.59.0</summary>
+<summary>Tablettes Android : éteindre vraiment l’écran</summary>
 
-| Avant | Maintenant |
-|---|---|
-| Sélection *État de l’écran* (éteint/veille/allumé) | lumière *Écran* + interrupteur *Écran de veille* |
-| Boutons *Réveiller l’écran* / *Mettre l’écran en veille* | `light.turn_on` / `light.turn_off` |
-| Interrupteur *Écran de veille activé* (en fait l’extinction auto) | réglage *Extinction automatique* dans la barre latérale |
-| Interrupteur *Réveil à l’approche* | sélection *Approche* |
-| Approche *Réveiller* / *Réveiller et quitter la veille* | *Écran de veille* / *Tableau de bord* |
-| Réveil par notification *toujours/important/jamais* (app seulement) | *Notification* rien/veille/tableau de bord (barre latérale et app) |
+Les écrans Shelly et le NSPanel Pro éteignent l’écran eux-mêmes. Les autres tablettes ne font qu’assombrir l’écran tant qu’on ne l’autorise pas une fois sur la tablette :
 
-Les automatisations qui utilisaient les entités supprimées doivent être adaptées.
+1. **Réglages HA Panel › Avancé › Éteindre vraiment l’écran** → confirmer la boîte de dialogue Android (*Verrouiller l’écran*, sans adb ni root).
+2. **Optimisation de la batterie** au même endroit → *Sans restriction*, pour garder la connexion écran éteint.
+
+Le réveil fonctionne ensuite avec le bouton marche, Home Assistant et le capteur de proximité s’il y en a un. La détection de mouvement par caméra est en pause tant que l’écran est éteint.
 
 </details>

@@ -4,9 +4,22 @@ Il display regola il riscaldamento da solo: misura con un sensore e commuta il s
 
 ## Configurazione
 
-1. Apri **HA Panel** nella barra laterale, scegli il display, sezione **Termostato**, e attivalo.
-2. Scegli il **sensore** (Bluetooth o quello del display) e il **relè** del riscaldamento.
-3. Imposta **temperature** e **programma**.
+![Area Termostato in HA Panel](../images/wiki/thermostat-setup.it.jpg)
+
+1. **HA Panel** › display › area **Termostato**: attivarlo.
+2. Scegliere il **sensore** (sensore Bluetooth o quello del display) e il **Relè riscaldamento**.
+3. Impostare le **Temperature** (Comfort, Eco, Notte, Fuori casa).
+4. Impostare il **Programma**, poi salvare.
+
+## Casi tipici
+
+| Voglio … | Impostazione |
+|---|---|
+| meno scatti del relè | **Soglia di commutazione** più alta |
+| il sensore integrato segna troppo caldo | **Correzione temperatura** in *Hardware › Sensori* |
+| riscaldare meno in vacanza | **Fuori casa** fino ad annullamento |
+| che il riscaldamento funzioni anche senza HA | **Autonomo senza HA** |
+| lo stesso programma su più display | icona copia della scheda |
 
 <!-- help:thermostat -->
 <a id="thermostat"></a>

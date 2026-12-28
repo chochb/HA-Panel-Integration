@@ -52,7 +52,7 @@ Por favor [informa](https://github.com/chochb/HA-Panel-Integration/issues/new) d
 - Las tarjetas propias de una estrategia se dibujan de forma nativa cuando HA Panel las conoce; entidades, mosaicos,
   títulos y textos salen del código de la tarjeta y la app aplica los estados en directo.
 - Las tarjetas Grafit colocadas a mano en un panel normal (habitación, inicio, glance, multimedia, tecla, cámaras) se
-  calculan igual (integración 3.1.3 y app 3.3.4 o posteriores); el resto del panel queda como está guardado.
+  calculan igual; el resto del panel queda como está guardado.
 - Páginas precargadas: *Automático* (2, 4 o 6 según la memoria) o 0–16. Una página cuesta unos 5 MB; la precarga se
   detiene al 60 % de memoria de la app.
 
@@ -61,7 +61,6 @@ Por favor [informa](https://github.com/chochb/HA-Panel-Integration/issues/new) d
 <details>
 <summary>Requisitos</summary>
 
-- Integración 2.0 / app 2.35 o posterior.
 - `quickjs-ng` y `mini-racer` son dependencias de la integración; Home Assistant las instala (x86-64, ARM64). No se
   descarga nada en ejecución. El primer cálculo de un panel grande tarda unos segundos; los siguientes salen de la caché.
 

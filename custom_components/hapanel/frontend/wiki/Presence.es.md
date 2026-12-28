@@ -6,7 +6,9 @@ Una pantalla puede saber si hay alguien en la habitación y entonces **mostrar a
 
 ## Configuración
 
-1. Abre **HA Panel** en la barra lateral, elige la pantalla, sección **Presencia**, y actívala.
+![Área Presencia en HA Panel](../images/wiki/presence-setup.es.jpg)
+
+1. **HA Panel** › pantalla › área **Presencia**: actívala.
 2. En **Sensores**, elige sensores de presencia o movimiento, personas, dispositivos o un área entera.
 3. Ajusta **Ausente tras** (5 min por defecto; los sensores de movimiento a menudo caen un momento).
 4. Opcional: en **Pantalla › Presencia**, elige qué hace la pantalla cuando alguien llega o se va.
@@ -58,6 +60,5 @@ Lo que ocurre entonces se ajusta en dos sitios: Insignias en vivo («solo con pr
 - Hasta que un sensor informe, la pantalla cuenta como *presente* (no se oculta nada).
 - Encender la pantalla a mano (toque, HA) anula el bloqueo de presencia hasta que la pantalla se apague.
 - Las acciones de pantalla usan el [control de pantalla](Screen.md) normal; en pantallas sin control de retroiluminación se cierra el salvapantallas directamente.
-- Desde la app 2.47 / integración 2.4.0.
 
 </details>

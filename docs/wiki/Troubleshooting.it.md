@@ -6,7 +6,7 @@ Cerca il tuo problema qui sotto. Ogni risposta inizia con cosa fare.
 > Guarda prima **HA Panel › display › Sistema › Diagnostica › Autotest**, e in **Sistema › Cronologia** cosa ha fatto il display e perché.
 
 > [!NOTE]
-> Sensori diagnostici del display: dall’integrazione 3.2.0 con l’app 3.4 anche **Memoria libera** e **Temperatura CPU** (attributo *thermal_status* di Android).
+> Sensori diagnostici del display: anche **Memoria libera** e **Temperatura CPU** (attributo *thermal_status* di Android).
 
 <details>
 <summary>La procedura dice che il display non risponde sulla porta 5555</summary>
@@ -25,14 +25,14 @@ Inserisci la porta in **HA Panel › display › Sistema › Manutenzione remota
 <details>
 <summary>Il dispositivo ESPHome del display non compare in Home Assistant</summary>
 
-Attiva l’assistente vocale o il proxy Bluetooth del display: la connessione ESPHome (porta 6053) funziona solo finché uno dei due è attivo. Home Assistant mostra allora il display in *Impostazioni › Dispositivi e servizi › Rilevati*. Se non succede (ad es. mDNS bloccato tra reti), aggiungilo a mano: *Aggiungi integrazione › ESPHome*, host = indirizzo IP del display, porta 6053. Richiede app 3.4.2 e integrazione 3.2.2 o successive.
+Attiva l’assistente vocale o il proxy Bluetooth del display: la connessione ESPHome (porta 6053) funziona solo finché uno dei due è attivo. Home Assistant mostra allora il display in *Impostazioni › Dispositivi e servizi › Rilevati*. Se non succede (ad es. mDNS bloccato tra reti), aggiungilo a mano: *Aggiungi integrazione › ESPHome*, host = indirizzo IP del display, porta 6053.
 
 </details>
 
 <details>
 <summary>Il dispositivo ESPHome resta offline: un’altra app usa la porta 6053 (ad es. Glassworks)</summary>
 
-Solo un’app può servire la porta 6053. Rimuovi l’altra app o disattivane la parte ESPHome (Glassworks: annullalo completamente con il suo installer). Dall’app 3.4.2 HA Panel riprova da solo dopo 10 s e poi fino a ogni 60 s; quando la porta è libera non serve riavviare l’app.
+Solo un’app può servire la porta 6053. Rimuovi l’altra app o disattivane la parte ESPHome (Glassworks: annullalo completamente con il suo installer). HA Panel riprova da solo dopo 10 s e poi fino a ogni 60 s; quando la porta è libera non serve riavviare l’app.
 
 </details>
 
@@ -136,7 +136,7 @@ Sono nomi in codice Android. HA Panel rinomina questi dispositivi con il nome de
 <details>
 <summary>Il display mostra Stargate (o un'altra app) invece di HA Panel</summary>
 
-Alcune app arrestano HA Panel dall'esterno: Shelly Stargate lo ha fatto su un Wall Display XL dopo un aggiornamento dal cloud Shelly. Android poi non riavvia HA Panel da solo. Dall'integrazione 3.2.3 HA Panel se ne accorge: se un display resta disconnesso e l'app non è più in esecuzione, la riavvia tramite adb di rete (dopo 2, 7 e 22 minuti) e mostra la riparazione *HA Panel riavviato*. Se adb non è raggiungibile compare la riparazione *HA Panel non è in esecuzione*: avvia HA Panel sul display e lascia attivo l'adb di rete. Dall'integrazione 3.2.6 avvia inoltre l'app dopo ogni aggiornamento dell'app e porta HA Panel in primo piano se l'app è in esecuzione solo in background mentre un'altra app (ad es. le impostazioni di Android o Stargate) è davanti. L'adb di rete resta inoltre attivo finché l'app non dimostra di avviarsi da sola all'accensione del display (alcuni display, come l'X2, lo bloccano); altrimenti nulla potrebbe riportare HA Panel dopo un'interruzione di corrente. Dall'integrazione 3.2.8, a ogni connessione del display (al massimo ogni 6 ore), imposta inoltre di nuovo HA Panel come schermata iniziale e lo reinserisce nell'elenco di avvio automatico del produttore; lo stato trovato compare nel file di diagnostica sotto start_check.
+Alcune app arrestano HA Panel dall'esterno: Shelly Stargate lo ha fatto su un Wall Display XL dopo un aggiornamento dal cloud Shelly. Android poi non riavvia HA Panel da solo. HA Panel se ne accorge: se un display resta disconnesso e l'app non è più in esecuzione, la riavvia tramite adb di rete (dopo 2, 7 e 22 minuti) e mostra la riparazione *HA Panel riavviato*. Se adb non è raggiungibile compare la riparazione *HA Panel non è in esecuzione*: avvia HA Panel sul display e lascia attivo l'adb di rete. Avvia inoltre l'app dopo ogni aggiornamento dell'app e porta HA Panel in primo piano se l'app è in esecuzione solo in background mentre un'altra app (ad es. le impostazioni di Android o Stargate) è davanti. L'adb di rete resta inoltre attivo finché l'app non dimostra di avviarsi da sola all'accensione del display (alcuni display, come l'X2, lo bloccano); altrimenti nulla potrebbe riportare HA Panel dopo un'interruzione di corrente. Dall'integrazione 3.2.8, a ogni connessione del display (al massimo ogni 6 ore), imposta inoltre di nuovo HA Panel come schermata iniziale e lo reinserisce nell'elenco di avvio automatico del produttore; lo stato trovato compare nel file di diagnostica sotto start_check.
 
 </details>
 

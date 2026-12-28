@@ -6,7 +6,7 @@ Such dein Problem unten. Jede Antwort beginnt mit dem, was zu tun ist.
 > Schau zuerst in **HA Panel › Display › System › Diagnose › Selbsttest** und unter **System › Verlauf**, was das Display getan hat und warum.
 
 > [!NOTE]
-> Diagnose-Sensoren des Displays (Geräteseite › Diagnose): Systemlast, Speicher, App-CPU/-RAM und ab Integration 3.2.0 mit App 3.4 **Speicher frei** und **CPU-Temperatur** (Attribut *thermal_status*: none, light, moderate, severe … von Android). Ein voller Speicher oder eine heiße CPU erklären viele langsame oder abstürzende Displays.
+> Diagnose-Sensoren des Displays (Geräteseite › Diagnose): Systemlast, Speicher, App-CPU/-RAM und **Speicher frei** und **CPU-Temperatur** (Attribut *thermal_status*: none, light, moderate, severe … von Android). Ein voller Speicher oder eine heiße CPU erklären viele langsame oder abstürzende Displays.
 
 <details>
 <summary>Der Assistent sagt, das Display antwortet nicht auf Port 5555</summary>
@@ -25,14 +25,14 @@ Port unter **HA Panel › Display › System › Fernwartung › adb-Port** eint
 <details>
 <summary>Das ESPHome-Gerät des Displays taucht in Home Assistant nicht auf</summary>
 
-Sprachassistent oder Bluetooth-Proxy des Displays einschalten: Die ESPHome-Verbindung (Port 6053) läuft nur, solange eins davon an ist. Home Assistant zeigt das Display dann unter *Einstellungen › Geräte & Dienste › Entdeckt*. Kommt es nicht (z. B. mDNS zwischen Netzen gesperrt), von Hand hinzufügen: *Integration hinzufügen › ESPHome*, Host = IP-Adresse des Displays, Port 6053. Braucht App 3.4.2 und Integration 3.2.2 oder neuer.
+Sprachassistent oder Bluetooth-Proxy des Displays einschalten: Die ESPHome-Verbindung (Port 6053) läuft nur, solange eins davon an ist. Home Assistant zeigt das Display dann unter *Einstellungen › Geräte & Dienste › Entdeckt*. Kommt es nicht (z. B. mDNS zwischen Netzen gesperrt), von Hand hinzufügen: *Integration hinzufügen › ESPHome*, Host = IP-Adresse des Displays, Port 6053.
 
 </details>
 
 <details>
 <summary>Das ESPHome-Gerät bleibt offline: eine andere App belegt Port 6053 (z. B. Glassworks)</summary>
 
-Port 6053 kann nur eine App bedienen. Die andere App entfernen oder ihren ESPHome-Teil abschalten (Glassworks: mit seinem Installer vollständig rückgängig machen). Ab App 3.4.2 versucht HA Panel es nach 10 s und dann bis zu alle 60 s von selbst erneut; ist der Port frei, ist kein App-Neustart nötig.
+Port 6053 kann nur eine App bedienen. Die andere App entfernen oder ihren ESPHome-Teil abschalten (Glassworks: mit seinem Installer vollständig rückgängig machen). HA Panel versucht es nach 10 s und dann bis zu alle 60 s von selbst erneut; ist der Port frei, ist kein App-Neustart nötig.
 
 </details>
 
@@ -97,7 +97,7 @@ Seitenleiste › System: prüfen, ob es auf Stargate steht, dann *Zu HA Panel we
 <summary>Ein Shelly-Display dimmt nach wenigen Sekunden oder wird von selbst schwarz</summary>
 
 Shelly Stargate läuft als geschützte System-App im Hintergrund weiter und wendet seine eigenen Display-Einstellungen an.
-Ab Integration 3.0.1 schaltet HA Panel bei jeder Verbindung Stargates automatische Helligkeit, das automatische Dimmen
+HA Panel schaltet bei jeder Verbindung Stargates automatische Helligkeit, das automatische Dimmen
 und das Wecken per Radar ab (Shelly-RPC) und stellt sie beim Zurückwechseln zu Stargate wieder her. Außerdem schaltet
 es Androids eigenes Bildschirm-Timeout ab. *Automatisch ausschalten* und der Schoner von HA Panel übernehmen.
 
@@ -137,7 +137,7 @@ Das sind Android-Codenamen. HA Panel benennt solche Geräte in den Modellnamen u
 <details>
 <summary>Das Display zeigt Stargate (oder eine andere App) statt HA Panel</summary>
 
-Manche Apps beenden HA Panel von außen – Shelly Stargate tat das an einem Wall Display XL nach einem Update aus der Shelly-Cloud. Android startet HA Panel dann nicht von selbst neu. Ab Integration 3.2.3 merkt HA Panel das: Bleibt ein Display getrennt und läuft die App nicht mehr, startet es sie per Netz-adb wieder (nach 2, 7 und 22 Minuten) und zeigt die Reparatur *HA Panel neu gestartet*. Ist adb nicht erreichbar, erscheint die Reparatur *HA Panel läuft nicht*: HA Panel am Display starten und Netz-adb eingeschaltet lassen. Ab Integration 3.2.6 startet sie die App außerdem nach jedem App-Update selbst und holt HA Panel nach vorn, wenn die App nur im Hintergrund läuft und eine andere App (z. B. Android-Einstellungen oder Stargate) vorn ist. Netz-adb bleibt außerdem an, solange die App nicht nachweist, dass sie sich nach dem Hochfahren selbst startet (manche Displays wie das X2 blockieren das); sonst könnte nach einem Stromausfall nichts HA Panel zurückholen. Ab Integration 3.2.8 setzt sie dann beim Verbinden (höchstens alle 6 Stunden) außerdem HA Panel wieder als Startbildschirm und trägt es erneut in die Autostart-Liste des Herstellers ein; den vorgefundenen Stand zeigt das Diagnosepaket unter start_check.
+Manche Apps beenden HA Panel von außen – Shelly Stargate tat das an einem Wall Display XL nach einem Update aus der Shelly-Cloud. Android startet HA Panel dann nicht von selbst neu. HA Panel merkt das: Bleibt ein Display getrennt und läuft die App nicht mehr, startet es sie per Netz-adb wieder (nach 2, 7 und 22 Minuten) und zeigt die Reparatur *HA Panel neu gestartet*. Ist adb nicht erreichbar, erscheint die Reparatur *HA Panel läuft nicht*: HA Panel am Display starten und Netz-adb eingeschaltet lassen. Sie startet die App außerdem nach jedem App-Update selbst und holt HA Panel nach vorn, wenn die App nur im Hintergrund läuft und eine andere App (z. B. Android-Einstellungen oder Stargate) vorn ist. Netz-adb bleibt außerdem an, solange die App nicht nachweist, dass sie sich nach dem Hochfahren selbst startet (manche Displays wie das X2 blockieren das); sonst könnte nach einem Stromausfall nichts HA Panel zurückholen. Ab Integration 3.2.8 setzt sie dann beim Verbinden (höchstens alle 6 Stunden) außerdem HA Panel wieder als Startbildschirm und trägt es erneut in die Autostart-Liste des Herstellers ein; den vorgefundenen Stand zeigt das Diagnosepaket unter start_check.
 
 </details>
 

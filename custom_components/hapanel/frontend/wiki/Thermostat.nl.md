@@ -4,9 +4,22 @@ Het scherm regelt de verwarming zelf: het meet met een sensor en schakelt zijn r
 
 ## Instellen
 
-1. Open **HA Panel** in de zijbalk, kies het scherm, sectie **Thermostaat**, en zet hem aan.
-2. Kies de **sensor** (Bluetooth of die van het scherm) en het **relais** van de verwarming.
-3. Stel **temperaturen** en **schema** in.
+![Gebied Thermostaat in HA Panel](../images/wiki/thermostat-setup.nl.jpg)
+
+1. **HA Panel** › display › gebied **Thermostaat**: aanzetten.
+2. Kies de **sensor** (Bluetooth-sensor of die van het display) en het **Verwarmingsrelais**.
+3. Stel de **Temperaturen** in (Comfort, Eco, Nacht, Afwezig).
+4. Stel het **Schema** in en sla op.
+
+## Typische situaties
+
+| Ik wil … | Instelling |
+|---|---|
+| minder relaisklikken | grotere **Schakeldrempel** |
+| de ingebouwde sensor meet te warm | **Temperatuurcorrectie** onder *Hardware › Sensoren* |
+| minder verwarmen tijdens vakantie | **Afwezig** tot opheffen |
+| dat verwarmen doorgaat als HA uit is | **Zelfstandig zonder HA** |
+| hetzelfde schema op meerdere displays | kopieerpictogram van de kaart |
 
 <!-- help:thermostat -->
 <a id="thermostat"></a>

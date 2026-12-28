@@ -6,7 +6,9 @@ Ein Display kann wissen, ob jemand im Raum ist, und dann **Live-Aktivitäten und
 
 ## Einrichten
 
-1. In der Seitenleiste **HA Panel** öffnen, Display wählen, Bereich **Anwesenheit** und einschalten.
+![Bereich Anwesenheit in HA Panel](../images/wiki/presence-setup.de.jpg)
+
+1. **HA Panel** › Display › Bereich **Anwesenheit**: einschalten.
 2. Unter **Melder** Präsenz- oder Bewegungsmelder, Personen, Geräte oder einen ganzen Bereich wählen.
 3. **Abwesend nach** einstellen (Standard 5 min; Bewegungsmelder fallen oft kurz ab).
 4. Optional: unter **Bildschirm › Bei Anwesenheit** festlegen, was der Bildschirm tut, wenn jemand kommt oder geht.
@@ -58,6 +60,5 @@ Was dann passiert, stellst du an zwei Stellen ein: Live-Badges („nur bei Anwes
 - Bis ein Melder meldet, gilt das Display als *anwesend* (nichts wird versteckt).
 - Wird der Bildschirm von Hand eingeschaltet (Berührung, HA), gilt die Anwesenheitssperre nicht, bis der Bildschirm wieder aus ist.
 - Bildschirmaktionen nutzen die normale [Bildschirmsteuerung](Screen.md); bei Displays ohne Hintergrundbeleuchtungs-Steuerung wird der Schoner direkt beendet.
-- Seit App 2.47 / Integration 2.4.0.
 
 </details>

@@ -6,7 +6,9 @@ Un panneau peut savoir si quelqu’un est dans la pièce, et n’afficher alors 
 
 ## Mise en place
 
-1. Ouvrez **HA Panel** dans la barre latérale, choisissez le panneau, section **Présence**, et activez-la.
+![Zone Présence dans HA Panel](../images/wiki/presence-setup.fr.jpg)
+
+1. **HA Panel** › panneau › zone **Présence** : activez-la.
 2. Sous **Capteurs**, choisissez des capteurs de présence ou de mouvement, des personnes, des appareils ou une pièce entière.
 3. Réglez **Absent après** (5 min par défaut ; les détecteurs de mouvement décrochent souvent brièvement).
 4. Facultatif : sous **Écran › Présence**, choisissez ce que fait l’écran quand quelqu’un arrive ou part.
@@ -58,6 +60,5 @@ Ce qui se passe alors se règle à deux endroits : Badges en direct (« seulemen
 - Tant qu’aucun capteur n’a répondu, le panneau compte comme *présent* (rien n’est masqué).
 - Allumer l’écran à la main (toucher, HA) lève le verrou de présence jusqu’à ce que l’écran s’éteigne.
 - Les actions d’écran utilisent le [contrôle de l’écran](Screen.md) normal ; sur les panneaux sans contrôle du rétroéclairage, l’écran de veille est quitté directement.
-- Depuis l’app 2.47 / l’intégration 2.4.0.
 
 </details>

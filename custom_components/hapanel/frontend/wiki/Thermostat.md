@@ -4,9 +4,22 @@ The display regulates the heating itself: it measures with a sensor and switches
 
 ## Set it up
 
-1. Open **HA Panel** in the sidebar, pick the display, section **Thermostat**, and turn it on.
-2. Pick the **sensor** (Bluetooth sensor or the display's own) and the **relay** of the heating.
-3. Set the **temperatures** and the **schedule**.
+![Area Thermostat in HA Panel](../images/wiki/thermostat-setup.jpg)
+
+1. **HA Panel** › display › area **Thermostat**: switch it on.
+2. Pick the **sensor** (Bluetooth sensor or the display's own) and the **Heating relay**.
+3. Set the **Temperatures** (Comfort, Eco, Night, Away).
+4. Set the **Schedule**, then save.
+
+## Typical setups
+
+| I want … | Setting |
+|---|---|
+| fewer relay clicks | larger **Switching threshold** |
+| the built-in sensor reads too warm | **Temperature correction** under *Hardware › Sensors* |
+| to heat less while on holiday | **Away** until cancelled |
+| heating to keep working when HA is down | **Standalone without HA** |
+| the same plan on several displays | copy icon of the card |
 
 <!-- help:thermostat -->
 <a id="thermostat"></a>

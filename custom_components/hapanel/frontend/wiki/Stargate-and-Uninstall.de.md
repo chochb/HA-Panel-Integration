@@ -6,6 +6,8 @@ Du kannst jederzeit zur Original-App des Geräts zurück, HA Panel deinstalliere
 
 ## Zurückwechseln
 
+![Bereich System in HA Panel](../images/wiki/stargate-setup.de.jpg)
+
 1. In der Seitenleiste **HA Panel** öffnen, Display wählen, Bereich **System**.
 2. In der Karte *Fernwartung* auf **Zu … wechseln** tippen (z. B. *Zu Shelly Stargate wechseln*, *Zu eWeLink wechseln*).
 3. Die Original-App wird Startbildschirm. HA Panel bleibt installiert und ruht.
