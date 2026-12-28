@@ -2,15 +2,17 @@
 
 Send messages, progress bars, countdowns and cards to a display, like to the Home Assistant Companion App. Timers from voice, gestures or automations appear the same way.
 
-![A live activity is swiped away and keeps running as a pulsing badge](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
+![A live activity is swiped away and keeps running as a pulsing badge](../images/wiki/live-badges.svg)
 
 <a id="quick-start"></a>
 ## Set it up
 
 ![Area Timers & live activities in HA Panel](../images/wiki/badges-setup.jpg)
 
-1. **HA Panel** › display › area **Timers & live activities**: choose how timers and live activities look (cards **Timer** and **Live badges**).
-2. Send a first message with the action `notify.hapanel_<display>` (several displays or areas: `hapanel.notify`):
+1. **HA Panel** › display › area **Timers & live activities**.
+2. Card **Timer**: what tapping a timer does, sound and message when it ends.
+3. Card **Live badges**: live activities as a bar or badge, only when someone is there.
+4. Send a first message with the action `notify.hapanel_<display>` (several displays or areas: `hapanel.notify`):
    ```yaml
    action: notify.hapanel_kitchen
    data:
@@ -20,8 +22,8 @@ Send messages, progress bars, countdowns and cards to a display, like to the Hom
        tag: doorbell
        notification_icon: mdi:doorbell
    ```
-3. Send again with the same `tag` to update it; `message: clear_notification` (with the `tag`) removes it.
-4. No YAML? Create a script from the [blueprint](#blueprint).
+5. Send again with the same `tag` to update it; `message: clear_notification` (with the `tag`) removes it.
+6. No YAML? Create a script from the [blueprint](#blueprint).
 
 Automations written for `notify.mobile_app_*` work with few or no changes.
 

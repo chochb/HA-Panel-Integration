@@ -2,7 +2,7 @@
 
 Utrzymuje baterię tabletu między **20 % a 80 %**, aby nie starzała się od ciągłego ładowania.
 
-![Zakres baterii](../images/wiki/battery-range.svg)
+![Zakres baterii](../images/wiki/battery-range.pl.svg)
 
 ## Konfiguracja
 

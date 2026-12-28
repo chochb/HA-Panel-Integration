@@ -4,10 +4,95 @@
       "user": {
         "title": "Konfiguracja HA Panel",
         "description": "Dodaje Panel Builder do paska bocznego. Wyświetlacze zostaną połączone w późniejszym kroku."
+      },
+      "pick": {
+        "title": "Skonfiguruj wyświetlacz",
+        "description": "Wybierz wyświetlacz znaleziony przez Home Assistant lub wpisz jego adres IP: Shelly Wall Display, Sonoff NSPanel Pro lub tablet z Androidem.",
+        "data": {
+          "display": "Wyświetlacz lub adres IP",
+          "name": "Nazwa (opcjonalnie)"
+        }
+      },
+      "card": {
+        "title": "HA Panel na {display}",
+        "description": "**{model}**\n\n**HA Panel zastępuje:** {replaces}\n\n**Zostaje:** {stays}\n\n**Droga powrotna:** {back}\n\n**Warto wiedzieć:** {limits}\n\nZatwierdź, aby kontynuować."
+      },
+      "login": {
+        "title": "{display} chce się połączyć",
+        "description": "Aplikacja HA Panel na {display} ({ip}) zalogowała się i czeka na zatwierdzenie. Zatwierdzaj tylko wyświetlacze skonfigurowane przez siebie.",
+        "menu_options": {
+          "approve": "Zatwierdź",
+          "reject": "Odrzuć"
+        }
+      },
+      "adb": {
+        "title": "Włącz adb na {display}",
+        "description": "HA Panel instaluje się przez adb po Wi-Fi (port 5555), ale {display} ({ip}) tam nie odpowiada. Włącz adb raz na wyświetlaczu:\n\n{guide}{fw_note}\n\nZatwierdź, aby sprawdzić ponownie.",
+        "data": {
+          "port": "Port adb"
+        },
+        "data_description": {
+          "port": "Zwykle 5555. Zmień tylko, jeśli inna aplikacja używa innego portu dla sieciowego adb (np. Glassworks: 5556)."
+        }
+      },
+      "pair_failed": {
+        "title": "adb niedozwolone na {display}",
+        "description": "HA Panel nie mógł zalogować się przez adb ({state}). Na wyświetlaczu zaznacz **Zawsze zezwalaj z tego komputera** i dotknij **Zezwól**, gdy pojawi się „Zezwolić na debugowanie USB?”. Zatwierdź, aby spróbować ponownie."
+      },
+      "dashboard": {
+        "title": "Pulpit dla {display}",
+        "description": "HA Panel zostanie zainstalowany na wyświetlaczu ({ip}): staje się ekranem startowym, zostawia sieciowe adb na porcie 5555 i wyłącza adb w normalnej pracy. Integracja konfiguruje dostęp i klucz.",
+        "data": {
+          "dashboard": "Pulpit"
+        }
+      },
+      "functions": {
+        "title": "Funkcje {display}",
+        "description": "Ustawienia fabryczne dla tego typu modelu. Odznacz, czego nie chcesz; wszystko można później zmienić na pasku bocznym (HA Panel › wyświetlacz) i tam przywrócić ustawienia modelu.",
+        "data": {
+          "proximity": "Budź ekran przy zbliżeniu",
+          "saver": "Wygaszacz",
+          "battery": "Automatyka baterii (ładowanie od 20 do 80 %)",
+          "thermostat": "Lokalny termostat (przełącza przekaźnik 1)"
+        }
+      },
+      "takeover": {
+        "title": "Integracja Shelly dla {display}",
+        "description": "{display} jest też skonfigurowany w integracji Shelly ({shelly}).\n\n**Encje:**\n{map}\n\n**Używane przez:**\n{users}\n\n**Przejmij** (zalecane): encje HA Panel dostają dotychczasowe ID, encje Shelly końcówkę „_shelly”, wpis Shelly zostaje wyłączony – automatyzacje, skrypty i pulpity działają dalej. **Równolegle:** oba zostają aktywne, HA Panel ma własne ID. **Tylko wyłącz:** wpis Shelly wyłączony, automatyzacje dostosuj ręcznie.",
+        "data": {
+          "mode": "Encje Shelly"
+        }
+      },
+      "selfcheck": {
+        "title": "Autotest {display}",
+        "description": "{result}\n\nAutotest można w każdej chwili powtórzyć w HA Panel › wyświetlacz › System › Autotest.",
+        "data": {
+          "again": "Sprawdź ponownie"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "HA Panel jest już skonfigurowany."
+      "single_instance_allowed": "HA Panel jest już skonfigurowany.",
+      "already_configured": "Ten wyświetlacz jest już obsługiwany.",
+      "no_hub": "Najpierw skonfiguruj HA Panel (Dodaj integrację › HA Panel).",
+      "missing": "Wyświetlacza nie ma już w integracji Shelly.",
+      "missing_login": "{display} nie czeka już na zatwierdzenie (rozłączony?). Pojawi się ponownie, gdy aplikacja się zaloguje.",
+      "rejected": "{display} został odrzucony. Może zalogować się ponownie po restarcie Home Assistant.",
+      "no_dashboard": "Nie ma pulpitu z własnym adresem URL.",
+      "install_failed": "Instalacja na {display} nie powiodła się: {error}",
+      "not_online": "HA Panel został skonfigurowany na {display}, ale aplikacja jeszcze się nie połączyła. Sprawdź wyświetlacz; pojawi się na pasku bocznym, gdy tylko się połączy.",
+      "display_ready": "{display} jest gotowy. Ustawienia: pasek boczny HA Panel."
+    },
+    "flow_title": "{name}",
+    "progress": {
+      "pair": "Łączenie z {display} przez adb. Jeśli wyświetlacz zapyta „Zezwolić na debugowanie USB?”, zaznacz „Zawsze zezwalaj” i dotknij „Zezwól” (czeka do 60 s).",
+      "install": "Instalowanie HA Panel na {display} (przesłanie APK, ekran startowy, uprawnienia) – trwa do dwóch minut.",
+      "wait": "Czekanie, aż HA Panel na {display} się połączy (do trzech minut)."
+    },
+    "error": {
+      "unreachable": "Port adb nadal jest nieosiągalny.",
+      "invalid_host": "To nie jest prawidłowy adres IP.",
+      "invalid_port": "Podaj port od 1024 do 65535."
     }
   },
   "entity": {
@@ -1023,6 +1108,15 @@
       "unreachable": "Port adb nadal jest nieosiągalny.",
       "invalid_host": "To nie jest prawidłowy adres IP.",
       "invalid_port": "Podaj port od 1024 do 65535."
+    }
+  },
+  "selector": {
+    "takeover": {
+      "options": {
+        "take_over": "Przejmij (zalecane)",
+        "parallel": "Równolegle",
+        "disable": "Tylko wyłącz wpis Shelly"
+      }
     }
   }
 }

@@ -3,6 +3,20 @@
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
 
+## 3.2.8b8
+
+Beta. Contains 3.2.8b7. Works with app 3.3.4 and later; best together with app 3.4.7b7.
+
+### Fixes
+
+- **Help window, weather gallery on the Screensaver page:** the captions of the first column stood next to the picture in bold and covered the second column, and the pictures had different sizes. Picture tables now show as a grid of equally sized tiles with the caption below, wrapping to two columns in a narrow window.
+- **Help window, layout:** tables no longer push their second column out of view, code blocks scroll on their own instead of the whole page, code inside numbered steps is shown as code, headings are clearer, and `<code>` in fold-out titles and `&lt;…&gt;` show as text.
+- **Wiki diagrams in every language:** the flow diagrams (install wizard, screen states, presence, security, beta channel, strategy, switch back, battery range, live badges) were English on all language pages; they now exist in DE, FR, NL, ES, IT and PL. The battery-range labels no longer overlap; the live-badges diagram had tap and hold swapped.
+- **Wiki review, all languages:** broken link to the local-settings section (Security), self-check path (Troubleshooting), the Shelly-dimming answer described the opposite of what HA Panel does (FR/NL/ES/IT/PL), shortened diagnostic-sensor note, steps now match the markers in the screenshots (Original app and uninstall, Notifications), missing sentences (adb *off_at*, HOMEii pins, card-contribution ways), M3 Cards list now includes pet and departures, outdated version notes and stable version on Supported cards, UI names aligned with the settings page (presence, proximity threshold, adb action, display-off path).
+- **Setup wizard in French, Dutch, Spanish, Italian and Polish:** 50 texts of the display setup (pick display, adb, dashboard, functions, Shelly take-over, self-check) were missing and showed in English; they are now translated.
+- **Mode presets in every language:** new installations in French, Dutch, Spanish, Italian and Polish get *Do not disturb*, *Focus* and *Sleep* in their language (existing modes keep their names). The self-check hint in the wizard now points to System › Self-check.
+- **Wiki screenshots:** modes (setup, mode layer, mode pill) in all 7 languages with localized mode names; the home-page picture of the settings on the display shows the current app.
+
 ## 3.2.8b7
 
 Beta. Contains 3.2.8b6. Works with app 3.3.4 and later.

@@ -2,7 +2,7 @@
 
 Les tableaux de bord qui se construisent seuls (la **Vue d’ensemble** de HA, Pièces, simon42, Grafit et autres stratégies) fonctionnent aussi sur le panneau, sans navigateur.
 
-![Comment naissent les tableaux de bord automatiques](../images/wiki/strategy-flow.svg)
+![Comment naissent les tableaux de bord automatiques](../images/wiki/strategy-flow.fr.svg)
 
 ## Mise en place
 

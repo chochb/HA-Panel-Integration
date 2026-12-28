@@ -2,7 +2,7 @@
 
 Ein Display kann wissen, ob jemand im Raum ist, und dann **Live-Aktivitäten und Badges nur zeigen, wenn jemand da ist**.
 
-![Ablauf Anwesenheit](../images/wiki/presence-flow.svg)
+![Ablauf Anwesenheit](../images/wiki/presence-flow.de.svg)
 
 ## Einrichten
 
@@ -23,7 +23,7 @@ Ein Display kann wissen, ob jemand im Raum ist, und dann **Live-Aktivitäten und
 | niemand im Raum ist | laufen Live-Aktivitäten unsichtbar weiter |
 | jemand hereinkommt | erscheinen sie sofort (Leiste, Badge, Schoner) |
 | *Abwesend nach* lang niemand da ist | Schoner oder Bildschirm aus (*Bei Abwesenheit*) |
-| jemand da ist | bleibt der Bildschirm an (*Bei Anwesenheit*: Schoner oder Dashboard) |
+| jemand da ist | bleibt der Bildschirm an (*Solange jemand da ist*: Schoner oder Dashboard) |
 
 <!-- help:sensors -->
 <a id="sensors"></a>
@@ -46,11 +46,11 @@ Was dann passiert, stellst du an zwei Stellen ein: Live-Badges („nur bei Anwes
 | Wo (Seitenleiste *HA Panel* › Display) | Einstellung | Bedeutung |
 |---|---|---|
 | **Anwesenheit** | an/aus | Schalter im Kartenkopf |
-| | Melder | die Zielauswahl von Home Assistant: Entitäten (Präsenz-/Bewegungs-/Belegungs-`binary_sensor`, `person`, `device_tracker`, `input_boolean`, `switch`, `zone`), Geräte, Bereiche, Etagen oder Labels. Geräte, Bereiche, Etagen und Labels zählen mit ihren Präsenz-, Belegungs- und Bewegungsmeldern (und dort zugeordneten Personen; Netzwerk-Tracker und Helfer im Bereich zählen nicht). **Ziel ausschließen** nimmt einzelne Melder wieder heraus. Jemand ist da, wenn einer davon `on` / `home` / `occupied` / `detected` / über 0 ist |
+| | Melder | die Zielauswahl von Home Assistant: Entitäten (Präsenz-/Bewegungs-/Belegungs-`binary_sensor`, `person`, `device_tracker`, `input_boolean`, `switch`, `zone`), Geräte, Bereiche, Etagen oder Labels. Geräte, Bereiche, Etagen und Labels zählen mit ihren Präsenz-, Belegungs- und Bewegungsmeldern (und dort zugeordneten Personen; Netzwerk-Tracker und Helfer im Bereich zählen nicht). **Ziel ausnehmen** nimmt einzelne Melder wieder heraus. Jemand ist da, wenn einer davon `on` / `home` / `occupied` / `detected` / über 0 ist |
 | | Abwesend nach | wie lange niemand erkannt sein muss (Standard 5 min) |
 | **Live-Badges** | Live-Aktivitäten und Badges nur bei Anwesenheit | an (Standard): ohne Anwesenheit laufen Live-Aktivitäten unsichtbar weiter und erscheinen, sobald jemand da ist |
 | *Bildschirm* › **Bei Anwesenheit** | Bei Abwesenheit | nichts (Standard) / Schoner / Bildschirm aus (nach *Abwesend nach*) |
-| | Bei Anwesenheit | nichts (Standard) / Schoner / Dashboard: weckt den Bildschirm und hält ihn dort, solange jemand da ist |
+| | Solange jemand da ist | nichts (Standard) / Schoner / Dashboard: weckt den Bildschirm und hält ihn dort, solange jemand da ist |
 
 </details>
 

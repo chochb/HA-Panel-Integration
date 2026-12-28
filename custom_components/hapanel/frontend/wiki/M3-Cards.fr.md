@@ -35,7 +35,7 @@ HA Panel dessine en natif les **67 cartes et le badge** de [M3 Cards](https://gi
 | Énergie | power list, top consumers, power summary, tariff, dynamic tariff, cost, energy, energy flow, energy usage, solar battery, supply, multi graph |
 | Sécurité et présence | alarm, lock, openings, leak, occupancy, presence, check-in |
 | Climat et lumière | heating, humidifier, climate overview, lights overview |
-| Maison et appareils | updates, to-do, calendar, waste collection, NAS / system monitor, router, router diagnostics, network devices, vacuum, vacuum maintenance, camera, doorbell, appliance, remote, 3D printer, vehicle, aquarium, plants |
+| Maison et appareils | updates, to-do, calendar, waste collection, NAS / system monitor, router, router diagnostics, network devices, vacuum, vacuum maintenance, camera, doorbell, appliance, remote, 3D printer, vehicle, aquarium, plants, pet, public transport departures |
 | Détail et navigation | detail view, navigation bar (footer, floating, segmented, sheet, header) |
 
 </details>

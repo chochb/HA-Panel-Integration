@@ -2,7 +2,7 @@
 
 Le plance che si costruiscono da sole (la **Panoramica** di HA, Aree, simon42, Grafit e altre strategie) funzionano anche sul display, senza browser.
 
-![Come nascono le plance automatiche](../images/wiki/strategy-flow.svg)
+![Come nascono le plance automatiche](../images/wiki/strategy-flow.it.svg)
 
 ## Configurazione
 

@@ -56,7 +56,7 @@ Les photos viennent d’**une** source :
 | Sujet | des photos Pixabay sur les thèmes choisis : nature, paysage, montagnes, mer, forêt, fleurs, ville, ciel |
 | Personnelles | dossiers médias de HA (aussi Immich ou Google Photos via HA) ; URL d’image sous *Autres sources* |
 | Entités image | jusqu’à 8 entités `image.` / `camera.`, en alternance ou en grille |
-| Ambiance | boucles vidéo et/ou images fixes (nuages, mer, forêt, montagnes, vues aériennes, ciel étoilé, espace) |
+| Ambiance | boucles vidéo et/ou images fixes (nuages, mer, forêt, montagnes, vues aériennes, ciel étoilé, espace, cascade) |
 
 **Changement d’image** : après un délai, au changement de moment de la journée, au changement de météo, combinables librement. Sans déclencheur, la première photo reste. **Aperçu › Voir les photos** montre les photos parmi lesquelles l’écran choisit, avec la raison (météo, moment, saison, sujet).
 

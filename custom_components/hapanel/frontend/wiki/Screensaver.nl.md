@@ -56,7 +56,7 @@ Foto's komen uit **één** bron:
 | Onderwerp | Pixabay-foto's over gekozen thema's: natuur, landschap, bergen, zee, bos, bloemen, stad, lucht |
 | Eigen | HA-mediamappen (ook Immich of Google Photos via HA); afbeeldings-URL onder *Meer bronnen* |
 | Afbeeldingsentiteiten | tot 8 `image.`- / `camera.`-entiteiten, wisselend of als raster |
-| Ambient | videoloops en/of stilstaande beelden (wolken, zee, bos, bergen, luchtopnamen, sterrenhemel, ruimte) |
+| Ambient | videoloops en/of stilstaande beelden (wolken, zee, bos, bergen, luchtopnamen, sterrenhemel, ruimte, waterval) |
 
 **Afbeeldingswissel**: na een tijd, bij wisseling van tijdstip, bij weerswisseling, vrij te combineren. Zonder trigger blijft de eerste foto staan. **Voorbeeld › Foto’s bekijken** toont de foto's waaruit het display kiest, met de reden (weer, tijdstip, seizoen, onderwerp).
 

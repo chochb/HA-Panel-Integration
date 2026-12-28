@@ -16,7 +16,7 @@ HA Panel toont je Home Assistant-dashboards **native** op elk Android-apparaat, 
 | meerdere instellingen tegelijk omschakelen (Niet storen, Slapen …) | [Modi](Modes.nl.md) |
 | zoom, titelbalk, startweergave of vegen aanpassen | [Display-instellingen](Display-Settings.md) |
 | Overzicht, Ruimtes, simon42 of Grafit gebruiken | [Automatische dashboards](Automatic-Dashboards.md) |
-| controleren of mijn kaarten ondersteund worden | [Ondersteunde kaarten](Cards.md) · [M3 Cards](M3-Cards.md) |
+| controleren of mijn kaarten ondersteund worden | [Ondersteunde kaarten](Cards.md) · [M3 Cards](M3-Cards.md) · [HOMEii Music Flow](HOMEii-Music-Flow.md) |
 | de verwarming door het scherm laten regelen | [Thermostaat](Thermostat.md) |
 | spraak, Bluetooth-proxy of camera gebruiken | [Functies](Features.md) |
 | de accu van een tablet sparen | [Accu-automatisering](Battery-Automation.md) |

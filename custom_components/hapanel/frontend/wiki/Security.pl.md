@@ -2,7 +2,7 @@
 
 HA Panel używa własnego ograniczonego użytkownika Home Assistant, klucza na każdy wyświetlacz i adb tylko wtedy, gdy jest potrzebne.
 
-![Warstwy bezpieczeństwa](../images/wiki/security-layers.svg)
+![Warstwy bezpieczeństwa](../images/wiki/security-layers.pl.svg)
 
 ## W skrócie
 
@@ -11,7 +11,7 @@ HA Panel używa własnego ograniczonego użytkownika Home Assistant, klucza na k
 3. **Klucz:** każdy zatwierdzony wyświetlacz dostaje losowy klucz; Home Assistant przechowuje tylko jego SHA-256.
 4. **adb:** wyłączone w normalnym użyciu; otwierane tylko do instalacji, aktualizacji i zdalnej konserwacji.
 5. **Sieć:** aplikacja rozmawia tylko z Twoim Home Assistant. Internet tylko dla włączonych funkcji zdjęć i pogody.
-6. **Ustawienia lokalne:** można je zablokować na wyświetlaczu (tylko bez połączenia, z PIN-em lub nigdy), zobacz [Ustawienia wyświetlacza](Display-Settings.pl.md#dostęp-do-ustawień-na-wyświetlaczu).
+6. **Ustawienia lokalne:** można je zablokować na wyświetlaczu (tylko bez połączenia, z PIN-em lub nigdy), zobacz [Ustawienia wyświetlacza](Display-Settings.pl.md#local-settings-access).
 
 > [!IMPORTANT]
 > Zatwierdzaj tylko wyświetlacze, które sam skonfigurowałeś. Wyświetlacz łączący się ze znanym ID, ale bez właściwego klucza, jest wstrzymywany i zgłaszany.
@@ -43,7 +43,7 @@ HA Panel używa własnego ograniczonego użytkownika Home Assistant, klucza na k
 - W normalnym użyciu **aplikacja wyłącza adb**. Integracja otwiera je tylko w razie potrzeby, a aplikacja zamyka je ponownie
   (zabezpieczenie po 30 minutach bez Home Assistant).
 - Stan adb widać i zmienia się w **System › Zdalna konserwacja**.
-- adb włączone ręcznie samo się zamyka po **adb zamyka się po** (domyślnie 60 minut, 0 = zostaje włączone). Instalacje i aktualizacje nie są objęte. Wyświetlacze z własnym portem adb (inna aplikacja, np. Glassworks) nie mają limitu.
+- adb włączone ręcznie samo się zamyka po **adb zamyka się po** (domyślnie 60 minut, 0 = zostaje włączone). Przełącznik pokazuje czas w atrybucie *off_at*. Instalacje i aktualizacje nie są objęte. Wyświetlacze z własnym portem adb (inna aplikacja, np. Glassworks) nie mają limitu.
 
 </details>
 

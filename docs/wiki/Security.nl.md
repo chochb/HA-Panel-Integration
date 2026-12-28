@@ -2,7 +2,7 @@
 
 HA Panel gebruikt een eigen beperkte Home Assistant-gebruiker, een sleutel per display, en adb alleen zolang het nodig is.
 
-![Beveiligingslagen](../images/wiki/security-layers.svg)
+![Beveiligingslagen](../images/wiki/security-layers.nl.svg)
 
 ## In het kort
 
@@ -11,7 +11,7 @@ HA Panel gebruikt een eigen beperkte Home Assistant-gebruiker, een sleutel per d
 3. **Sleutel:** elk goedgekeurd display krijgt een willekeurige sleutel; Home Assistant bewaart alleen de SHA-256.
 4. **adb:** uit tijdens normaal gebruik; alleen open voor installaties, updates en onderhoud op afstand.
 5. **Netwerk:** de app praat alleen met je Home Assistant. Internet alleen voor foto- en weerfuncties die je aanzet.
-6. **Lokale instellingen:** op het scherm te vergrendelen (alleen zonder verbinding, met pincode of nooit), zie [Scherminstellingen](Display-Settings.nl.md#toegang-tot-de-instellingen-op-het-scherm).
+6. **Lokale instellingen:** op het scherm te vergrendelen (alleen zonder verbinding, met pincode of nooit), zie [Scherminstellingen](Display-Settings.nl.md#local-settings-access).
 
 > [!IMPORTANT]
 > Keur alleen displays goed die je zelf hebt ingesteld. Een display dat inlogt met een bekende ID maar zonder de juiste sleutel, wordt tegengehouden en gemeld.
@@ -43,7 +43,7 @@ HA Panel gebruikt een eigen beperkte Home Assistant-gebruiker, een sleutel per d
 - Tijdens normaal gebruik **zet de app adb uit**. De integratie opent het alleen als het nodig is en de app sluit het weer
   (terugval na 30 minuten zonder Home Assistant).
 - De adb-status zie en schakel je onder **Systeem › Onderhoud op afstand**.
-- adb dat met de hand is aangezet, sluit vanzelf weer na **adb sluit na** (standaard 60 minuten, 0 = blijft aan). Installaties en updates worden niet beïnvloed. Voor displays met een eigen adb-poort (andere app, bijv. Glassworks) geldt geen limiet.
+- adb dat met de hand is aangezet, sluit vanzelf weer na **adb sluit na** (standaard 60 minuten, 0 = blijft aan). De schakelaar toont het tijdstip in het attribuut *off_at*. Installaties en updates worden niet beïnvloed. Voor displays met een eigen adb-poort (andere app, bijv. Glassworks) geldt geen limiet.
 
 </details>
 

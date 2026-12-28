@@ -2,7 +2,7 @@
 
 Die Integration einmal installieren; jedes Display richtest du danach mit einem Assistenten in Home Assistant ein.
 
-![Einrichtungsassistent](../images/wiki/install-wizard.svg)
+![Einrichtungsassistent](../images/wiki/install-wizard.de.svg)
 
 ## Einrichten
 
@@ -97,9 +97,9 @@ Sperrbildschirm-Recht beim NSPanel Pro, Akku und Kamera bei Tablets.
 
 ![Seite HA Panel, Bereich Übersicht](../images/wiki/overview-setup.de.jpg)
 
-- **Displays** sind Reiter in der Kopfzeile (am Handy: die Pille); Reiter ziehen ändert die Reihenfolge, der Rest steht unter *Mehr*.
+- **Displays** sind Reiter in der Kopfzeile (am Handy: die Pille); Reiter ziehen ändert die Reihenfolge, der Rest steht unter *Weitere*.
 - **Bereiche** links in den Gruppen *Display*, *Funktionen* und *Gerät*, je mit kurzem Status; der gewählte Bereich rechts.
-- **Übersicht**: Verbindung, Versionen und Befunde, **Hinweise** (Einstellungen, die eine andere sperrt, mit *Ändern*), **Aktuell** (Display an/aus, Modus, Schoner jetzt, Neustarts).
+- **Übersicht**: Verbindung, Versionen und Befunde, **Hinweise** (Einstellungen, die eine andere sperrt, mit *Ändern*), **Jetzt** (Display an/aus, Modus, Schoner jetzt, Neustarts).
 - **Seitentitel**: Hilfe, Modus-Pille und ↺ (Karten dieses Bereichs zurücksetzen).
 - **Kopiersymbol** an jeder Karte: überträgt ihre Einstellungen auf andere Displays; was dort etwas kaputt machen würde, bleibt weg, *Rückgängig* 10 Minuten lang.
 - **Suche** in der Kopfzeile findet jede Einstellung mit ihrem Bereich. Ein Bereich lässt sich direkt verlinken, z. B. `/hapanel#screen`.

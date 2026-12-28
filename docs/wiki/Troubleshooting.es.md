@@ -3,10 +3,10 @@
 Busca tu problema abajo. Cada respuesta empieza por lo que hay que hacer.
 
 > [!TIP]
-> Mira primero **HA Panel › pantalla › Sistema › Diagnóstico › Autodiagnóstico**, y en **Sistema › Historial** qué hizo la pantalla y por qué.
+> Mira primero **HA Panel › pantalla › Sistema › Autodiagnóstico**, y en **Sistema › Historial** qué hizo la pantalla y por qué.
 
 > [!NOTE]
-> Sensores de diagnóstico de la pantalla: también **Almacenamiento libre** y **Temperatura de CPU** (atributo *thermal_status* de Android).
+> Sensores de diagnóstico de la pantalla (página del dispositivo › Diagnóstico): carga del sistema, memoria, CPU/RAM de la app y **Almacenamiento libre** y **Temperatura de CPU** (atributo *thermal_status*: none, light, moderate, severe … de Android). Un almacenamiento lleno o una CPU caliente explican muchas pantallas lentas o que se cuelgan.
 
 <details>
 <summary>El asistente dice que la pantalla no responde en el puerto 5555</summary>
@@ -67,7 +67,7 @@ Desactiva la entrada ESPHome de la pantalla (*Ajustes › Dispositivos y servici
 <details>
 <summary>Reparación «permitir acceso adb en la pantalla»</summary>
 
-Confirma «¿Permitir depuración USB?» con *Permitir siempre*. Si no aparece: ejecuta la acción **HA Panel: allow adb access**. Si una actualización de la app falla con «la depuración USB no está permitida», la causa es la misma: las pantallas pueden olvidar el permiso, p. ej. tras una actualización de firmware.
+Confirma «¿Permitir depuración USB?» con *Permitir siempre*. Si no aparece: ejecuta la acción **HA Panel: Permitir acceso adb**. Si una actualización de la app falla con «la depuración USB no está permitida», la causa es la misma: las pantallas pueden olvidar el permiso, p. ej. tras una actualización de firmware.
 
 </details>
 
@@ -96,9 +96,11 @@ Barra lateral › Sistema: comprueba si está en Stargate y luego *Cambiar a HA 
 <details>
 <summary>Una pantalla Shelly se atenúa a los pocos segundos o se pone negra sola</summary>
 
-Shelly Stargate sigue aplicando sus propios ajustes de pantalla en segundo plano. Desactiva la atenuación y el apagado en
-los ajustes de pantalla de Stargate; *Apagar automáticamente* y el salvapantallas de HA Panel toman el relevo. HA Panel
-también desactiva el tiempo de espera de Android cada vez que la pantalla se conecta.
+Shelly Stargate es una app de sistema protegida que sigue ejecutándose en segundo plano y aplica sus propios ajustes de pantalla.
+HA Panel desactiva en cada conexión el brillo automático, la atenuación automática y el despertar por radar de Stargate
+(Shelly RPC) y los restablece al volver a Stargate. El tiempo de espera de la pantalla de Android lo desactiva una sola
+vez tras la instalación o el cambio a HA Panel (los valores anteriores se guardan y vuelven al regresar a Stargate o al
+desinstalar). *Apagar automáticamente* y el salvapantallas de HA Panel toman el relevo.
 
 </details>
 
@@ -114,7 +116,7 @@ el Bluetooth y lo reinicia cuando Android deja de escanear (como mucho cada hora
 <summary>Una actividad en directo desapareció al deslizarla</summary>
 
 Sigue como insignia en la fila de insignias (o como barra luminosa si las insignias en vivo están desactivadas).
-Mantén pulsada la insignia para mostrarla otra vez. Ver [Notificaciones](Notifications.md).
+Toca la insignia para mostrarla otra vez. Ver [Notificaciones](Notifications.md).
 
 </details>
 

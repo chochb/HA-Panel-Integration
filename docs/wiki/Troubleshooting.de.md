@@ -3,7 +3,7 @@
 Such dein Problem unten. Jede Antwort beginnt mit dem, was zu tun ist.
 
 > [!TIP]
-> Schau zuerst in **HA Panel › Display › System › Diagnose › Selbsttest** und unter **System › Verlauf**, was das Display getan hat und warum.
+> Schau zuerst in **HA Panel › Display › System › Selbsttest** und unter **System › Verlauf**, was das Display getan hat und warum.
 
 > [!NOTE]
 > Diagnose-Sensoren des Displays (Geräteseite › Diagnose): Systemlast, Speicher, App-CPU/-RAM und **Speicher frei** und **CPU-Temperatur** (Attribut *thermal_status*: none, light, moderate, severe … von Android). Ein voller Speicher oder eine heiße CPU erklären viele langsame oder abstürzende Displays.
@@ -98,8 +98,9 @@ Seitenleiste › System: prüfen, ob es auf Stargate steht, dann *Zu HA Panel we
 
 Shelly Stargate läuft als geschützte System-App im Hintergrund weiter und wendet seine eigenen Display-Einstellungen an.
 HA Panel schaltet bei jeder Verbindung Stargates automatische Helligkeit, das automatische Dimmen
-und das Wecken per Radar ab (Shelly-RPC) und stellt sie beim Zurückwechseln zu Stargate wieder her. Außerdem schaltet
-es Androids eigenes Bildschirm-Timeout ab. *Automatisch ausschalten* und der Schoner von HA Panel übernehmen.
+und das Wecken per Radar ab (Shelly-RPC) und stellt sie beim Zurückwechseln zu Stargate wieder her. Androids eigenes
+Bildschirm-Timeout schaltet es einmalig nach der Installation bzw. dem Wechsel zu HA Panel ab (die alten Werte bleiben
+gespeichert und kommen beim Zurückwechseln oder Deinstallieren zurück). *Automatisch ausschalten* und der Schoner von HA Panel übernehmen.
 
 </details>
 
@@ -114,7 +115,7 @@ Bluetooth selbst ein und startet es neu, wenn Android nicht mehr scannt (höchst
 <details>
 <summary>Eine Live-Aktivität ist nach dem Wischen verschwunden</summary>
 
-Sie läuft als Badge in der Badge-Reihe weiter (oder als Leuchtleiste, wenn Live-Badges aus sind). Badge halten, um sie
+Sie läuft als Badge in der Badge-Reihe weiter (oder als Leuchtleiste, wenn Live-Badges aus sind). Badge antippen, um sie
 wieder zu zeigen. Siehe [Mitteilungen](Notifications.md).
 
 </details>

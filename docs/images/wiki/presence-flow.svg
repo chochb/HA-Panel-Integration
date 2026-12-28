@@ -24,6 +24,6 @@
     <text x="470" y="70">detected</text>
     <path d="M445 125 L523 165" stroke="#5f6b7a" stroke-width="2" fill="none" marker-end="url(#a)"/>
     <text x="470" y="175">nobody for</text>
-    <text x="470" y="190" font-weight="600">Absent after</text>
+    <text x="470" y="190" font-weight="600">Away after</text>
   </g>
 </svg>

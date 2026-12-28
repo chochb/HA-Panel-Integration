@@ -56,7 +56,7 @@ Fotos kommen aus **einer** Quelle:
 | Motiv | Pixabay-Fotos zu gewählten Themen: Natur, Landschaft, Berge, Meer, Wald, Blumen, Stadt, Himmel |
 | Eigene | Medienordner aus HA (auch Immich oder Google Fotos über HA); Bild-URL unter *Weitere Quellen* |
 | Bildentitäten | bis 8 `image.`- / `camera.`-Entitäten, wechselnd oder als Raster |
-| Ambient | Video-Loops und/oder Standbilder (Wolken, Meer, Wald, Berge, Luftaufnahmen, Sternenhimmel, Weltall) |
+| Ambient | Video-Loops und/oder Standbilder (Wolken, Meer, Wald, Berge, Luftaufnahmen, Sternenhimmel, Weltall, Wasserfall) |
 
 **Bildwechsel**: nach Zeit, bei Tageszeit- und bei Wetterwechsel, frei kombinierbar. Ohne Auslöser bleibt das erste Foto. **Vorschau › Fotos ansehen** zeigt die Fotos, aus denen das Display wählt, mit Grund (Wetter, Tageszeit, Jahreszeit, Motiv).
 

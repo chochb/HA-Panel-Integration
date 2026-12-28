@@ -2,15 +2,17 @@
 
 Wysyłaj wiadomości, paski postępu, odliczania i karty na wyświetlacz, tak jak do aplikacji Home Assistant Companion. Minutniki z głosu, gestu lub automatyzacji pojawiają się tak samo.
 
-![Aktywność na żywo zostaje przesunięta i działa dalej jako pulsująca plakietka](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
+![Aktywność na żywo zostaje przesunięta i działa dalej jako pulsująca plakietka](../images/wiki/live-badges.pl.svg)
 
 <a id="quick-start"></a>
 ## Konfiguracja
 
 ![Obszar Minutniki i aktywności na żywo w HA Panel](../images/wiki/badges-setup.pl.jpg)
 
-1. **HA Panel** › wyświetlacz › obszar **Minutniki i aktywności na żywo**: wybierz wygląd minutników i aktywności na żywo (karty **Minutnik** i **Plakietki na żywo**).
-2. Wyślij pierwszą wiadomość akcją `notify.hapanel_<wyświetlacz>` (kilka wyświetlaczy lub obszarów: `hapanel.notify`):
+1. **HA Panel** › wyświetlacz › obszar **Minutniki i aktywności na żywo**.
+2. Karta **Minutnik**: co robi dotknięcie minutnika, dźwięk i komunikat na końcu.
+3. Karta **Plakietki na żywo**: aktywności na żywo jako pasek lub plakietka, tylko przy obecności.
+4. Wyślij pierwszą wiadomość akcją `notify.hapanel_<wyświetlacz>` (kilka wyświetlaczy lub obszarów: `hapanel.notify`):
    ```yaml
    action: notify.hapanel_kuchnia
    data:
@@ -20,8 +22,8 @@ Wysyłaj wiadomości, paski postępu, odliczania i karty na wyświetlacz, tak ja
        tag: dzwonek
        notification_icon: mdi:doorbell
    ```
-3. Ponowne wysłanie z tym samym `tag` = aktualizacja; `message: clear_notification` (z `tag`) usuwa.
-4. Bez YAML? Utwórz skrypt z [blueprintu](#blueprint).
+5. Ponowne wysłanie z tym samym `tag` = aktualizacja; `message: clear_notification` (z `tag`) usuwa.
+6. Bez YAML? Utwórz skrypt z [blueprintu](#blueprint).
 
 Automatyzacje dla `notify.mobile_app_*` działają z niewielkimi zmianami lub bez nich.
 

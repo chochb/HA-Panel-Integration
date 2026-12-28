@@ -2,7 +2,7 @@
 
 Zainstaluj integrację raz; potem każdy wyświetlacz konfiguruje się kreatorem w Home Assistant.
 
-![Kreator konfiguracji](../images/wiki/install-wizard.svg)
+![Kreator konfiguracji](../images/wiki/install-wizard.pl.svg)
 
 ## Konfiguracja
 

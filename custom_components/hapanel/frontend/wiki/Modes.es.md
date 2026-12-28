@@ -1,8 +1,8 @@
 # Modos
 
-Un modo es un **conjunto de ajustes** que se cambia con un toque, como Concentración en iOS: *Do not disturb* silencia notificaciones y sonido al tocar y pausa la voz, *Sleep* deja la pantalla oscura y en silencio. Un modo solo guarda lo que **difiere de Estándar**; volver a Estándar lo restablece todo.
+Un modo es un **conjunto de ajustes** que se cambia con un toque, como Concentración en iOS: *No molestar* silencia notificaciones y sonido al tocar y pausa la voz, *Dormir* deja la pantalla oscura y en silencio. Un modo solo guarda lo que **difiere de Standard**; volver a Standard lo restablece todo.
 
-![Título de página con la píldora de modo](../images/wiki/modes-pills.png)
+![Título de página con la píldora de modo](../images/wiki/modes-pills.es.jpg)
 
 ## Configurar
 
@@ -10,7 +10,7 @@ Un modo es un **conjunto de ajustes** que se cambia con un toque, como Concentra
 
 1. **HA Panel** › pantalla › área **Modos**.
 2. **Modo activo**: activar un modo ahora mismo (más formas abajo).
-3. **Modos**: tocar un modo o **＋ Nuevo modo** para editarlo. Todas las áreas muestran entonces los ajustes de ese modo; un valor cambiado vale **solo en este modo** (● marca una diferencia, ↺ vuelve a Estándar). **Listo** en el aviso superior sale.
+3. **Modos**: tocar un modo o **＋ Nuevo modo** para editarlo. Todas las áreas muestran entonces los ajustes de ese modo; un valor cambiado vale **solo en este modo** (● marca una diferencia, ↺ vuelve a Standard). **Listo** en el aviso superior sale.
 4. Opcional: dar al modo un **horario** (su resumen) para que cambie solo.
 
 La **píldora de modo** junto al título abre los ajustes de un modo desde cualquier área; no lo activa.
@@ -21,25 +21,25 @@ Nombre, icono, color y horario valen para todas las pantallas; lo que cambia un 
 
 | Quiero … | Ajuste |
 |---|---|
-| oscuridad y silencio de noche | *Sleep* con horario, p. ej. 22:00–07:00 |
-| sin avisos durante una película | *Do not disturb* durante 3 horas (*Resumen › Actual › Durante un tiempo*) |
+| oscuridad y silencio de noche | *Dormir* con horario, p. ej. 22:00–07:00 |
+| sin avisos durante una película | *No molestar* durante 3 horas (*Resumen › Actual › Durante un tiempo*) |
 | la pantalla del dormitorio oscura al acostarme | automatización con `hapanel.set_mode` (ejemplo abajo) |
-| que un temporizador no suene en *Sleep* | en *Sleep*: **Sonido al terminar el temporizador** *Apagado* (área *Temporizadores y actividades en vivo*) |
+| que un temporizador no suene en *Dormir* | en *Dormir*: **Sonido al terminar el temporizador** *Apagado* (área *Temporizadores y actividades en vivo*) |
 | ver el modo activo en el salvapantallas | *Temporizadores y actividades en vivo* › *En el salvapantallas* › **Icono del modo** |
 
 ## Cambiar de modo
 
-- **Resumen › Actual**: *Modo*, opcionalmente *Durante un tiempo* (1, 3 u 8 horas, luego vuelve a Estándar).
+- **Resumen › Actual**: *Modo*, opcionalmente *Durante un tiempo* (1, 3 u 8 horas, luego vuelve a Standard).
 - **En la pantalla**: página de ajustes › Pantalla › Modo, o un botón/gesto con *Modo*.
 - **Entidad**: selector *Modo* de la pantalla, p. ej. en un panel.
-- **Horario**: un ayudante Horario en el modo; al empezar un bloque se activa el modo, al acabar vuelve a Estándar.
+- **Horario**: un ayudante Horario en el modo; al empezar un bloque se activa el modo, al acabar vuelve a Standard.
 - **Automatización**:
 
 ```yaml
 action: hapanel.set_mode
 data:
   area_id: dormitorio
-  mode: Sleep          # nombre o id del modo, "Standard" vuelve al normal
+  mode: Dormir          # nombre o id del modo, "Standard" vuelve al normal
   duration: "08:00:00" # opcional; o until: "2026-12-14 07:00:00"
 ```
 
@@ -49,15 +49,15 @@ data:
 <details>
 <summary>Qué muestran las filas, «Más ajustes del modo»</summary>
 
-![Ajustes del modo Sleep](../images/wiki/modes-layer.jpg)
+![Ajustes del modo Dormir](../images/wiki/modes-layer.es.jpg)
 
 | La fila muestra | Significado |
 |---|---|
 | ● y ↺ | el modo fija su propio valor |
-| *como Estándar* | el modo no toca este ajuste |
+| *como Standard* | el modo no toca este ajuste |
 | *todos los modos* | ningún modo puede cambiarlo; un cambio vale en todas partes |
 
-El **resumen** del modo contiene nombre, icono, color, horario, *Eliminar modo* y la lista de todas sus diferencias. Los ajustes de modo sin fila propia en un área (p. ej. *Notificaciones silenciadas*, o los del salvapantallas mientras está desactivado en Estándar) están en la tarjeta **Más ajustes del modo**.
+El **resumen** del modo contiene nombre, icono, color, horario, *Eliminar modo* y la lista de todas sus diferencias. Los ajustes de modo sin fila propia en un área (p. ej. *Notificaciones silenciadas*, o los del salvapantallas mientras está desactivado en Standard) están en la tarjeta **Más ajustes del modo**.
 
 </details>
 
@@ -75,7 +75,7 @@ El **resumen** del modo contiene nombre, icono, color, horario, *Eliminar modo* 
 
 Botones y gestos son iguales en todos los modos.
 
-**Voz en pausa** en lugar de *asistente de voz apagado*: la pantalla no escucha, no suena ni brilla, pero el satélite y el dispositivo ESPHome siguen ahí, al reanudar no hace falta configurar nada. Anuncios y temporizadores siguen funcionando. *Do not disturb* y *Sleep* lo usan.
+**Voz en pausa** en lugar de *asistente de voz apagado*: la pantalla no escucha, no suena ni brilla, pero el satélite y el dispositivo ESPHome siguen ahí, al reanudar no hace falta configurar nada. Anuncios y temporizadores siguen funcionando. *No molestar* y *Dormir* lo usan.
 
 **Los temporizadores suenan en todos los modos**, como un despertador: un temporizador que termina suena y despierta la pantalla aunque las notificaciones estén silenciadas, siempre que la pantalla tenga un *Sonido al terminar el temporizador*. Ponerlo en *Apagado* en un modo para que ese modo siga en silencio.
 

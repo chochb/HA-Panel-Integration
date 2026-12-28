@@ -2,16 +2,15 @@
 
 W każdej chwili możesz wrócić do oryginalnej aplikacji urządzenia, odinstalować HA Panel lub zresetować wyświetlacz Shelly.
 
-![Oryginalna aplikacja lub HA Panel](../images/wiki/switch-back.svg)
+![Oryginalna aplikacja lub HA Panel](../images/wiki/switch-back.pl.svg)
 
 ## Powrót
 
 ![Obszar System w HA Panel](../images/wiki/stargate-setup.pl.jpg)
 
 1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **System**.
-2. Na karcie *Zdalna konserwacja* kliknij **Przełącz na …** (np. *Przełącz na Shelly Stargate*, *Przełącz na eWeLink*).
-3. Oryginalna aplikacja staje się ekranem startowym. HA Panel pozostaje zainstalowany i uśpiony.
-4. Aby wrócić: **Przełącz na HA Panel**.
+2. Karta *Zdalna konserwacja*, wiersz *Przełącz na …* (np. *Przełącz na Shelly Stargate*, *Przełącz na eWeLink*): kliknij **Przełącz**. Oryginalna aplikacja staje się ekranem startowym; HA Panel pozostaje zainstalowany i uśpiony. Aby wrócić: **Przełącz na HA Panel**.
+3. Usunięcie HA Panel: karta *Strefa zagrożenia*, **Odinstaluj** lub, tylko Shelly, **Przywracanie ustawień fabrycznych** (patrz niżej).
 
 > [!NOTE]
 > Zawsze dokładnie jedna aplikacja jest ekranem startowym. HA Panel i oryginalna aplikacja nigdy nie działają naraz na pierwszym planie.

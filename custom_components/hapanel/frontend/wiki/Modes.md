@@ -2,7 +2,7 @@
 
 A mode is a **set of settings** you switch with one tap, like Focus on iOS: *Do not disturb* mutes notifications and the touch sound and pauses voice, *Sleep* makes the display dark and quiet. A mode only stores what **differs from Standard**; switching back to Standard restores everything.
 
-![Page title with the mode pill](../images/wiki/modes-pills.png)
+![Page title with the mode pill](../images/wiki/modes-pills.jpg)
 
 ## Set it up
 

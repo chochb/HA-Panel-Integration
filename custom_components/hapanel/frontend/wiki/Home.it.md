@@ -16,7 +16,7 @@ HA Panel mostra le tue plance di Home Assistant **in modo nativo** su qualsiasi 
 | cambiare più impostazioni insieme (Non disturbare, Dormire …) | [Modalità](Modes.it.md) |
 | cambiare zoom, barra del titolo, vista iniziale o scorrimenti | [Impostazioni del display](Display-Settings.md) |
 | usare Panoramica, Aree, simon42 o Grafit | [Plance automatiche](Automatic-Dashboards.md) |
-| controllare se le mie card sono supportate | [Card supportate](Cards.md) · [M3 Cards](M3-Cards.md) |
+| controllare se le mie card sono supportate | [Card supportate](Cards.md) · [M3 Cards](M3-Cards.md) · [HOMEii Music Flow](HOMEii-Music-Flow.md) |
 | far regolare il riscaldamento dal display | [Termostato](Thermostat.md) |
 | usare voce, proxy Bluetooth o telecamera | [Funzioni](Features.md) |
 | preservare la batteria di un tablet | [Automazione batteria](Battery-Automation.md) |

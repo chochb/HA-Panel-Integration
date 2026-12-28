@@ -2,7 +2,7 @@
 
 Los paneles que se construyen solos (el **Resumen** de HA, Áreas, simon42, Grafit y otras estrategias) también funcionan en la pantalla, sin navegador.
 
-![Cómo se generan los paneles automáticos](../images/wiki/strategy-flow.svg)
+![Cómo se generan los paneles automáticos](../images/wiki/strategy-flow.es.svg)
 
 ## Configuración
 

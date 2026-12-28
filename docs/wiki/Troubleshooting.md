@@ -3,7 +3,7 @@
 Find your problem below. Each answer starts with what to do.
 
 > [!TIP]
-> First look at **HA Panel › display › System › Diagnostics › Self-check**, and at **System › History** for what the display did and why.
+> First look at **HA Panel › display › System › Self-check**, and at **System › History** for what the display did and why.
 
 > [!NOTE]
 > Diagnostic sensors of the display (device page › Diagnostic): system load, memory, app CPU/RAM and **Storage free** and **CPU temperature** (attribute *thermal_status*: none, light, moderate, severe … from Android). A full storage or a hot CPU explains many slow or crashing displays.
@@ -115,7 +115,7 @@ Bluetooth on by itself and restarts it when Android stops scanning (at most hour
 <details>
 <summary>A live activity disappeared after swiping</summary>
 
-It runs on as a badge in the badge row (or the glow bar if live badges are off). Hold the badge to show it again.
+It runs on as a badge in the badge row (or the glow bar if live badges are off). Tap the badge to show it again.
 See [Notifications](Notifications.md).
 
 </details>

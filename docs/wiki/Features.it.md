@@ -24,7 +24,7 @@ Ciò che il display offre oltre alla plancia: hardware (relè, sensori, tasti), 
 | che la temperatura integrata corrisponda al mio termometro | **Correzione temperatura** in *Sensori*, p. es. −3,5 °C |
 | che l’ingresso SW commuti il relè 1 | area *Gesti e tasti* › ingresso › *Commuta entità* |
 | che un LED di un tasto dell’XL mostri l’allarme inserito | commutare *LED pulsante n* in un’automazione |
-| che la voce non reagisca di notte | *In pausa*, meglio nella modalità *Sleep* |
+| che la voce non reagisca di notte | *In pausa*, meglio nella modalità *Sonno* |
 | troppo spesso «nessun testo riconosciuto» | **Volume del microfono** da 2× a 4× (scheda *Microfono*) |
 | che le risposte inizino prima | un assistente in streaming (LLM + TTS in streaming, p. es. HA Cloud o Piper) |
 | «Imposta un timer pasta di 8 minuti» | funziona appena la voce è attiva, vedi [Timer](Notifications.it.md#timers) |

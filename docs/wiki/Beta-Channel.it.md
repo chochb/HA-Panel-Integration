@@ -2,7 +2,7 @@
 
 Le nuove versioni escono prima come **beta**. Per ogni display scegli se riceve le beta; l’integrazione ha un interruttore proprio.
 
-![Beta e stabile](../images/wiki/beta-flow.svg)
+![Beta e stabile](../images/wiki/beta-flow.it.svg)
 
 ## Configurazione
 

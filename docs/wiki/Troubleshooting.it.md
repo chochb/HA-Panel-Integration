@@ -3,10 +3,10 @@
 Cerca il tuo problema qui sotto. Ogni risposta inizia con cosa fare.
 
 > [!TIP]
-> Guarda prima **HA Panel › display › Sistema › Diagnostica › Autotest**, e in **Sistema › Cronologia** cosa ha fatto il display e perché.
+> Guarda prima **HA Panel › display › Sistema › Autotest**, e in **Sistema › Cronologia** cosa ha fatto il display e perché.
 
 > [!NOTE]
-> Sensori diagnostici del display: anche **Memoria libera** e **Temperatura CPU** (attributo *thermal_status* di Android).
+> Sensori di diagnostica del display (pagina del dispositivo › Diagnostica): carico di sistema, memoria, CPU/RAM dell’app e **Memoria libera** e **Temperatura CPU** (attributo *thermal_status*: none, light, moderate, severe … da Android). Una memoria piena o una CPU calda spiegano molti display lenti o che si bloccano.
 
 <details>
 <summary>La procedura dice che il display non risponde sulla porta 5555</summary>
@@ -67,7 +67,7 @@ Disattiva la voce ESPHome del display (*Impostazioni › Dispositivi e servizi �
 <details>
 <summary>Riparazione «consenti l’accesso adb sul display»</summary>
 
-Conferma «Consentire il debug USB?» con *Consenti sempre*. Nessuna richiesta: esegui l’azione **HA Panel: allow adb access**. Se un aggiornamento dell’app fallisce con «il debug USB non è consentito», la causa è la stessa: i display possono dimenticare il permesso, ad es. dopo un aggiornamento del firmware.
+Conferma «Consentire il debug USB?» con *Consenti sempre*. Nessuna richiesta: esegui l’azione **HA Panel: Consenti accesso adb**. Se un aggiornamento dell’app fallisce con «il debug USB non è consentito», la causa è la stessa: i display possono dimenticare il permesso, ad es. dopo un aggiornamento del firmware.
 
 </details>
 
@@ -96,9 +96,11 @@ Barra laterale › Sistema: controlla se è impostato su Stargate, poi *Passa a 
 <details>
 <summary>Un display Shelly si attenua dopo pochi secondi o diventa nero da solo</summary>
 
-Shelly Stargate applica ancora le sue impostazioni dello schermo in background. Disattiva attenuazione e spegnimento
-nelle impostazioni dello schermo di Stargate; *Spegni automaticamente* e il salvaschermo di HA Panel prendono il
-controllo. HA Panel disattiva anche il timeout dello schermo di Android a ogni connessione del display.
+Shelly Stargate è un’app di sistema protetta che continua a girare in background e applica le proprie impostazioni dello schermo.
+HA Panel disattiva a ogni connessione la luminosità automatica, l’attenuazione automatica e il risveglio via radar di
+Stargate (Shelly RPC) e li ripristina quando torni a Stargate. Il timeout dello schermo di Android lo disattiva una sola
+volta dopo l’installazione o il passaggio a HA Panel (i valori precedenti restano salvati e tornano al ritorno a
+Stargate o alla disinstallazione). *Spegni automaticamente* e il salvaschermo di HA Panel prendono il controllo.
 
 </details>
 
@@ -113,7 +115,7 @@ il Bluetooth da solo e lo riavvia quando Android smette di scansionare (al massi
 <details>
 <summary>Un’attività live è sparita dopo uno scorrimento</summary>
 
-Continua come badge nella riga dei badge (o come barra luminosa se i badge live sono disattivati). Tieni premuto il badge
+Continua come badge nella riga dei badge (o come barra luminosa se i badge live sono disattivati). Tocca il badge
 per mostrarla di nuovo. Vedi [Notifiche](Notifications.md).
 
 </details>

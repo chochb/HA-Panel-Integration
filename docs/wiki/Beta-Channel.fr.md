@@ -2,7 +2,7 @@
 
 Les nouvelles versions sortent d’abord en **bêta**. Vous choisissez par panneau s’il reçoit les bêtas ; l’intégration a son propre réglage.
 
-![Bêta et stable](../images/wiki/beta-flow.svg)
+![Bêta et stable](../images/wiki/beta-flow.fr.svg)
 
 ## Mise en place
 

@@ -2,7 +2,7 @@
 
 Dashboards die zichzelf bouwen (het HA-**Overzicht**, Ruimtes, simon42, Grafit en andere strategieën) werken ook op het display, zonder browser.
 
-![Zo ontstaan automatische dashboards](../images/wiki/strategy-flow.svg)
+![Zo ontstaan automatische dashboards](../images/wiki/strategy-flow.nl.svg)
 
 ## Instellen
 

@@ -123,7 +123,7 @@ actions:
 
 Shelly displays and the NSPanel Pro switch the display off by themselves. Other tablets only darken the screen until you allow it once on the tablet:
 
-1. **HA Panel settings › Advanced › Turn the display off** → confirm Android's dialog (*Lock the screen*, no adb or root).
+1. **HA Panel settings › System › Maintenance and advanced › Turn the display off** → confirm Android's dialog (*Lock the screen*, no adb or root).
 2. **Battery optimisation** there → *Unrestricted*, so the connection stays while the display is off.
 
 Wake-up then works with the power button, Home Assistant and the proximity sensor if there is one. Camera motion detection pauses while the display is off.

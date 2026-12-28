@@ -1,8 +1,8 @@
 # Modi
 
-Een modus is een **set instellingen** die je met één tik omschakelt, zoals Focus op iOS: *Do not disturb* dempt meldingen en aanraakgeluid en pauzeert spraak, *Sleep* maakt het display donker en stil. Een modus bewaart alleen wat **afwijkt van Standaard**; terug naar Standaard herstelt alles.
+Een modus is een **set instellingen** die je met één tik omschakelt, zoals Focus op iOS: *Niet storen* dempt meldingen en aanraakgeluid en pauzeert spraak, *Slapen* maakt het display donker en stil. Een modus bewaart alleen wat **afwijkt van Standaard**; terug naar Standaard herstelt alles.
 
-![Paginatitel met de moduspil](../images/wiki/modes-pills.png)
+![Paginatitel met de moduspil](../images/wiki/modes-pills.nl.jpg)
 
 ## Instellen
 
@@ -21,10 +21,10 @@ Naam, pictogram, kleur en schema gelden voor alle displays; wat een modus verand
 
 | Ik wil … | Instelling |
 |---|---|
-| 's nachts donker en stil | *Sleep* met schema, bijv. 22:00–07:00 |
-| geen banners tijdens een film | *Do not disturb* voor 3 uur (*Overzicht › Huidig › Voor een tijd*) |
+| 's nachts donker en stil | *Slapen* met schema, bijv. 22:00–07:00 |
+| geen banners tijdens een film | *Niet storen* voor 3 uur (*Overzicht › Huidig › Voor een tijd*) |
 | het slaapkamerdisplay donker als ik naar bed ga | automatisering met `hapanel.set_mode` (voorbeeld onder) |
-| dat een timer stil blijft in *Sleep* | in *Sleep*: **Geluid bij einde timer** *Uit* (gebied *Timers en live-activiteiten*) |
+| dat een timer stil blijft in *Slapen* | in *Slapen*: **Geluid bij einde timer** *Uit* (gebied *Timers en live-activiteiten*) |
 | de actieve modus zien op de schermbeveiliging | *Timers en live-activiteiten* › *In de schermbeveiliging* › **Modus-pictogram** |
 
 ## Modus wisselen
@@ -39,7 +39,7 @@ Naam, pictogram, kleur en schema gelden voor alle displays; wat een modus verand
 action: hapanel.set_mode
 data:
   area_id: slaapkamer
-  mode: Sleep          # naam of id van de modus, "Standard" schakelt terug
+  mode: Slapen          # naam of id van de modus, "Standard" schakelt terug
   duration: "08:00:00" # optioneel; of until: "2026-12-14 07:00:00"
 ```
 
@@ -49,7 +49,7 @@ data:
 <details>
 <summary>Wat de regels tonen, „Meer instellingen van de modus”</summary>
 
-![Instellingen van de modus Sleep](../images/wiki/modes-layer.jpg)
+![Instellingen van de modus Slapen](../images/wiki/modes-layer.nl.jpg)
 
 | Regel toont | Betekenis |
 |---|---|
@@ -75,7 +75,7 @@ Het **overzicht** van de modus bevat naam, pictogram, kleur, schema, *Modus verw
 
 Knoppen en gebaren zijn in elke modus hetzelfde.
 
-**Spraak gepauzeerd** in plaats van *spraakassistent uit*: het display luistert niet, speelt geen geluid en toont geen gloed, maar satelliet en ESPHome-apparaat blijven bestaan, hervatten vraagt geen instelling. Aankondigingen en timers werken door. *Do not disturb* en *Sleep* gebruiken dit.
+**Spraak gepauzeerd** in plaats van *spraakassistent uit*: het display luistert niet, speelt geen geluid en toont geen gloed, maar satelliet en ESPHome-apparaat blijven bestaan, hervatten vraagt geen instelling. Aankondigingen en timers werken door. *Niet storen* en *Slapen* gebruiken dit.
 
 **Timers rinkelen in elke modus**, zoals een wekker: een afgelopen timer klinkt en wekt het display ook bij gedempte meldingen, zolang het display een *Geluid bij einde timer* heeft. Zet het in een modus op *Uit* om die modus stil te houden.
 

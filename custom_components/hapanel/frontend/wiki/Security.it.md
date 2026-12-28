@@ -2,7 +2,7 @@
 
 HA Panel usa un proprio utente Home Assistant con permessi limitati, una chiave per display e adb solo quando serve.
 
-![Livelli di sicurezza](../images/wiki/security-layers.svg)
+![Livelli di sicurezza](../images/wiki/security-layers.it.svg)
 
 ## In breve
 
@@ -11,7 +11,7 @@ HA Panel usa un proprio utente Home Assistant con permessi limitati, una chiave 
 3. **Chiave:** ogni display approvato riceve una chiave casuale; Home Assistant ne conserva solo lo SHA-256.
 4. **adb:** spento nell’uso normale; aperto solo per installazioni, aggiornamenti e manutenzione remota.
 5. **Rete:** l’app parla solo con il tuo Home Assistant. Internet solo per le funzioni foto e meteo che attivi.
-6. **Impostazioni locali:** bloccabili sul display (solo senza connessione, con PIN o mai), vedi [Impostazioni del display](Display-Settings.it.md#accesso-alle-impostazioni-sul-display).
+6. **Impostazioni locali:** bloccabili sul display (solo senza connessione, con PIN o mai), vedi [Impostazioni del display](Display-Settings.it.md#local-settings-access).
 
 > [!IMPORTANT]
 > Approva solo display che hai configurato tu. Un display che si collega con un ID noto ma senza la chiave giusta viene trattenuto e segnalato.
@@ -43,7 +43,7 @@ HA Panel usa un proprio utente Home Assistant con permessi limitati, una chiave 
 - Nell’uso normale **l’app spegne adb**. L’integrazione lo apre solo se serve e l’app lo richiude (ripiego dopo 30
   minuti senza Home Assistant).
 - Lo stato di adb si vede e si cambia in **Sistema › Manutenzione remota**.
-- adb attivato a mano si richiude da solo dopo **adb si chiude dopo** (60 minuti predefiniti, 0 = resta attivo). Installazioni e aggiornamenti non sono interessati. I display con una porta adb propria (altra app, ad es. Glassworks) non hanno limite.
+- adb attivato a mano si richiude da solo dopo **adb si chiude dopo** (60 minuti predefiniti, 0 = resta attivo). L’interruttore mostra l’ora nell’attributo *off_at*. Installazioni e aggiornamenti non sono interessati. I display con una porta adb propria (altra app, ad es. Glassworks) non hanno limite.
 
 </details>
 

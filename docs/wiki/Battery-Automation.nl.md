@@ -2,7 +2,7 @@
 
 Houdt de accu van een tablet tussen **20 % en 80 %**, zodat hij niet veroudert door continu laden.
 
-![Accubereik](../images/wiki/battery-range.svg)
+![Accubereik](../images/wiki/battery-range.nl.svg)
 
 ## Instellen
 

@@ -2,7 +2,7 @@
 
 Nieuwe versies verschijnen eerst als **bèta**. Per display kies je of het bèta’s krijgt; de integratie heeft een eigen schakelaar.
 
-![Bèta en stabiel](../images/wiki/beta-flow.svg)
+![Bèta en stabiel](../images/wiki/beta-flow.nl.svg)
 
 ## Instellen
 

@@ -2,7 +2,7 @@
 
 Ein Modus ist ein **Satz von Einstellungen**, den du mit einem Tipp umschaltest, ähnlich wie Fokus auf dem iPhone: *Nicht stören* schaltet Mitteilungen und Tippton stumm und pausiert die Sprache, *Schlafen* macht das Display dunkel und leise. Ein Modus speichert nur, was **von Standard abweicht**; zurück zu Standard stellt alles wieder her.
 
-![Seitentitel mit Modus-Pille](../images/wiki/modes-pills.png)
+![Seitentitel mit Modus-Pille](../images/wiki/modes-pills.de.jpg)
 
 ## Einrichten
 
@@ -49,7 +49,7 @@ data:
 <details>
 <summary>Was die Zeilen zeigen, „Weitere Einstellungen des Modus“</summary>
 
-![Einstellungen des Modus Schlafen](../images/wiki/modes-layer.jpg)
+![Einstellungen des Modus Schlafen](../images/wiki/modes-layer.de.jpg)
 
 | Zeile zeigt | Bedeutung |
 |---|---|

@@ -18,8 +18,8 @@ HA Panel draait op de NSPanel Pro 86 en 120 (Gen1) en de 86 Gen2. eWeLink blijft
 
 | Als … | dan … |
 |---|---|
-| het te vaak vanzelf wakker wordt | verhoog de **naderingsdrempel** (getal-entiteit, standaard 20, 5–500) |
-| het niet wakker wordt als je aankomt | verlaag de **naderingsdrempel** |
+| het te vaak vanzelf wakker wordt | verhoog de **Drempel nabijheid** (getal-entiteit, standaard 20, 5–500) |
+| het niet wakker wordt als je aankomt | verlaag de **Drempel nabijheid** |
 | je eWeLink terug wilt | *Systeem › Onderhoud op afstand* › **Overschakelen naar eWeLink** |
 | eWeLink/MQTT de Gen2-relais moet houden | vink de relais uit onder *Hardware* |
 | je een probleem meldt | apparaatpagina › ⋮ › **Diagnostiek downloaden** en het bestand bijvoegen |
@@ -50,7 +50,7 @@ Door gebruikers op echte apparaten getest ([#15](https://github.com/chochb/HA-Pa
 <summary>Nadering en hardwarerapport</summary>
 
 - De naderingssensor meet teruggekaatst licht, geen afstand. HA Panel leert het rustniveau en telt als „dichtbij” als de
-  waarde met de **naderingsdrempel** stijgt. De diagnostiek toont het huidige rustniveau.
+  waarde met de **Drempel nabijheid** stijgt. De diagnostiek toont het huidige rustniveau.
 - Het diagnostiekbestand bevat het hardwarerapport: Android-builddata, sensoren, achtergrondlicht-/LED-/GPIO-/invoerknooppunten
   en start-apps. Geen IP- of MAC-adressen, sleutels of tokens.
 

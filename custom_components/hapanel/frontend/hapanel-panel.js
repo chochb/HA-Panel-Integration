@@ -394,7 +394,8 @@ const css = `
   .modal .x:hover { background: var(--secondary-background-color); }
   .modal-body { padding: 12px 20px 20px; overflow: auto; line-height: 1.5; }
   .modal-body p { margin: 0 0 10px; }
-  .modal-body h3 { margin: 16px 0 6px; font-size: 15px; }
+  .modal-body h3 { margin: 18px 0 6px; font-size: 17px; font-weight: 600; } .modal-body h4 { margin: 14px 0 4px; font-size: 15px; font-weight: 600; }
+  .wiki-code { overflow-x: auto; margin: 6px 0 12px; padding: 8px 10px; border-radius: 8px; background: rgba(127,127,127,0.10); font-size: 12.5px; line-height: 1.45; }
   .gfx { margin: 8px 0 14px; } .gfx svg { width: 100%; height: auto; display: block; }
   .gfx text { font-family: inherit; }
   .effect { margin: 4px 0 8px; padding: 8px 12px; border-left: 3px solid var(--info-color, var(--primary-color)); border-radius: 4px;
@@ -407,6 +408,10 @@ const css = `
   .wiki-slider .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: 12px; background: rgba(127,127,127,0.10); }
   .wiki-slider .track::-webkit-scrollbar { display: none; }
   .wiki-slider figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; }
+  .wiki-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 8px 0 14px; }
+  .wiki-gallery figure { margin: 0; min-width: 0; }
+  .wiki-gallery figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-radius: 8px; background: var(--secondary-background-color); }
+  .wiki-gallery figcaption { font-size: 13px; margin-top: 4px; color: var(--secondary-text-color); }
   .wiki-slider figure img { max-width: 100%; max-height: 420px; object-fit: contain; border-radius: 8px; }
   .wiki-slider figcaption { font-size: 0.9em; color: var(--secondary-text-color); text-align: center; padding: 0 44px; }
   .wiki-slider .nav { position: absolute; top: 45%; transform: translateY(-50%); border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; background: var(--card-background-color); color: var(--primary-text-color); box-shadow: 0 1px 4px rgba(0,0,0,0.3); font-size: 20px; line-height: 36px; padding: 0; }
@@ -421,7 +426,7 @@ const css = `
   .wiki-steps > li { counter-increment: st; position: relative; padding: 4px 0 4px 36px; min-height: 28px; }
   .wiki-steps > li::before { content: counter(st); position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%;
     background: var(--primary-color); color: var(--text-primary-color, #fff); font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-  .htab td { padding: 6px 8px; border-bottom: 1px solid var(--divider-color); vertical-align: top; } .htab td:first-child { font-weight: 500; white-space: nowrap; }
+  .htab td { padding: 6px 8px; border-bottom: 1px solid var(--divider-color); vertical-align: top; } .htab td:first-child { font-weight: 500; min-width: 7em; }
   /* ab 3.1.4b9: Wiki-Links als Knöpfe, Linktabellen als Kachelliste, Handy = Vollbild */
   .modal-body a { color: var(--primary-color); text-decoration: none; font-weight: 500; }
   .modal-body a:hover { text-decoration: underline; }
@@ -1827,6 +1832,8 @@ class HaPanelPanel extends HTMLElement {
 
   // Inline: `code`, **fett**, *kursiv*, [Text](Ziel), ![Bild](Quelle) – als DOM, kein innerHTML
   _mdInline(text) {
+    // ab 3.2.8b8: HTML-Entitäten aus dem Markdown (&lt;Display&gt;) als Zeichen zeigen
+    text = text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&");
     const out = [];
     const re = /(!?)\[([^\]]*)\]\(([^)\s]+)[^)]*\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|(?<![\w\\])_([^_\s][^_]*)_(?!\w)/g;
     let last = 0, m;
@@ -1890,6 +1897,10 @@ class HaPanelPanel extends HTMLElement {
         // ab 3.0.0b8: Tabelle nur aus einer Bildzeile = Slider (auf GitHub eine Bildreihe)
         const isImg = (c) => /^!\[[^\]]*\]\([^)\s]+\)$/.test(c);
         if (!rows.length && head.length > 1 && head.every(isImg)) { out.push(this._wikiSlider(head.map((c) => this._mdInline(c)[0]))); continue; }
+        // ab 3.2.8b8: Bildtabelle (jede Zelle Bild + Beschriftung, z. B. Wetter-Galerie) = gleich große Kacheln mit Text darunter, umbrechend
+        const imgCap = /^!\[[^\]]*\]\([^)\s]+\)\s*(.*)$/;
+        const gal = [...head, ...rows.flat()].filter((c) => c !== "");
+        if (gal.length > 1 && gal.every((c) => imgCap.test(c))) { out.push(this._wikiGallery(gal.map((c) => this._mdInline(c)))); continue; }
         // ab 3.1.4b9: Tabelle, deren letzte Spalte nur Wiki-Links enthält (z. B. „Ich möchte … | Seite“) = Kachelliste
         const onlyLinks = (c) => /^(\s*\[[^\]]+\]\([A-Za-z0-9-]+(\.[a-z]{2})?\.md(#[\w-]*)?\)\s*[·,]?)+\s*$/.test(c);
         if (rows.length > 1 && head.length === 2 && rows.every((r) => r.length === 2 && onlyLinks(r[1]))) { out.push(this._wikiNav(rows)); continue; }
@@ -1900,6 +1911,15 @@ class HaPanelPanel extends HTMLElement {
         const list = this._el(ordered ? "ol" : "ul", ordered ? { class: "wiki-steps" } : {});
         while (i < lines.length && (isList(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && list.lastChild))) {
           const t = lines[i];
+          // ab 3.2.8b8: eingerückter Code-Block in einem Listenpunkt (```yaml … ```)
+          if (!isList(t) && t.trim().startsWith("```")) {
+            const ind = t.length - t.trimStart().length;
+            const code = [];
+            for (i++; i < lines.length && !lines[i].trim().startsWith("```"); i++) code.push(lines[i].slice(Math.min(ind, lines[i].length - lines[i].trimStart().length)));
+            list.lastChild.append(this._el("pre", { class: "wiki-code" }, this._el("code", {}, code.join("\n"))));
+            i++;
+            continue;
+          }
           if (isList(t)) {
             const sub = /^\s{2,}/.test(t) && list.lastChild;
             const li = this._el("li", {}, ...this._mdInline(t.replace(/^\s*([-*+]|\d+\.)\s+/, "")));
@@ -1921,7 +1941,7 @@ class HaPanelPanel extends HTMLElement {
           inner.push(lines[i]);
         }
         i++;
-        out.push(this._el("details", { class: "wiki-more-box" }, this._el("summary", {}, ...this._mdInline(sm ? sm[1] : "…")), ...this._md(inner.join("\n"))));
+        out.push(this._el("details", { class: "wiki-more-box" }, this._el("summary", {}, ...this._mdInline(sm ? sm[1].replace(/<\/?code>/gi, "`") : "…")), ...this._md(inner.join("\n"))));
       } else if (/^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/i.test(l)) {
         // GitHub-Hinweiskästen (> [!TIP] …)
         const kind = /\[!(\w+)\]/.exec(l)[1].toLowerCase();
@@ -1958,6 +1978,10 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // ab 3.0.0b8: mehrere Bilder in einem Absatz = Slider (auf GitHub stehen sie nebeneinander)
+  _wikiGallery(cells) {
+    return this._el("div", { class: "wiki-gallery" }, ...cells.map(([img, ...cap]) => this._el("figure", {}, img, this._el("figcaption", {}, ...cap))));
+  }
+
   _wikiSlider(imgs) {
     const track = this._el("div", { class: "track" }, ...imgs.map((img) => this._el("figure", {}, img, this._el("figcaption", {}, img.alt || ""))));
     const dots = this._el("div", { class: "dots" });

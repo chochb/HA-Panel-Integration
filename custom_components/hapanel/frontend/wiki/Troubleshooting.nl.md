@@ -3,10 +3,10 @@
 Zoek je probleem hieronder. Elk antwoord begint met wat je moet doen.
 
 > [!TIP]
-> Kijk eerst in **HA Panel › display › Systeem › Diagnose › Zelftest**, en onder **Systeem › Geschiedenis** wat het display deed en waarom.
+> Kijk eerst in **HA Panel › display › Systeem › Zelftest**, en onder **Systeem › Geschiedenis** wat het display deed en waarom.
 
 > [!NOTE]
-> Diagnosesensoren van het display: ook **Vrije opslag** en **CPU-temperatuur** (attribuut *thermal_status* van Android).
+> Diagnosesensoren van het display (apparaatpagina › Diagnose): systeembelasting, geheugen, app-CPU/-RAM en **Vrije opslag** en **CPU-temperatuur** (attribuut *thermal_status*: none, light, moderate, severe … van Android). Een volle opslag of een hete CPU verklaart veel trage of crashende displays.
 
 <details>
 <summary>De wizard zegt dat het display niet antwoordt op poort 5555</summary>
@@ -67,7 +67,7 @@ Schakel de ESPHome-vermelding van het display uit (*Instellingen › Apparaten &
 <details>
 <summary>Reparatie „adb-toegang op het display toestaan”</summary>
 
-Bevestig „USB-foutopsporing toestaan?” met *Altijd toestaan*. Geen vraag: voer de actie **HA Panel: allow adb access** uit. Mislukt een app-update met „USB-foutopsporing is niet toegestaan”, dan is de oorzaak dezelfde: displays kunnen de toestemming vergeten, bijv. na een firmware-update.
+Bevestig „USB-foutopsporing toestaan?” met *Altijd toestaan*. Geen vraag: voer de actie **HA Panel: adb-toegang toestaan** uit. Mislukt een app-update met „USB-foutopsporing is niet toegestaan”, dan is de oorzaak dezelfde: displays kunnen de toestemming vergeten, bijv. na een firmware-update.
 
 </details>
 
@@ -96,9 +96,11 @@ Zijbalk › Systeem: controleer of het op Stargate staat, dan *Overschakelen naa
 <details>
 <summary>Een Shelly-display dimt na een paar seconden of wordt vanzelf zwart</summary>
 
-Shelly Stargate past op de achtergrond nog zijn eigen weergave-instellingen toe. Zet dimmen en uitschakelen uit in de
-weergave-instellingen van Stargate; *Automatisch uitschakelen* en de schermbeveiliging van HA Panel nemen het over.
-HA Panel zet bij elke verbinding ook de eigen schermtime-out van Android uit.
+Shelly Stargate is een beschermde systeemapp die op de achtergrond blijft draaien en zijn eigen weergave-instellingen toepast.
+HA Panel zet bij elke verbinding de automatische helderheid, het automatisch dimmen en het wekken via radar van Stargate
+uit (Shelly-RPC) en zet ze terug wanneer je terugschakelt naar Stargate. De eigen schermtime-out van Android zet het
+één keer uit na de installatie of de overstap naar HA Panel (de oude waarden blijven bewaard en komen terug bij
+terugschakelen of verwijderen). *Automatisch uitschakelen* en de schermbeveiliging van HA Panel nemen het over.
 
 </details>
 
@@ -113,7 +115,7 @@ Bluetooth zelf aan en herstart het als Android stopt met scannen (hooguit elk uu
 <details>
 <summary>Een live-activiteit is na het vegen verdwenen</summary>
 
-Ze loopt door als badge in de badgerij (of als gloeibalk als live-badges uit staan). Houd de badge vast om haar weer te
+Ze loopt door als badge in de badgerij (of als gloeibalk als live-badges uit staan). Tik op de badge om haar weer te
 tonen. Zie [Meldingen](Notifications.md).
 
 </details>

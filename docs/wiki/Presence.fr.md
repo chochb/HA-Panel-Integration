@@ -2,7 +2,7 @@
 
 Un panneau peut savoir si quelqu’un est dans la pièce, et n’afficher alors **les activités en direct et les badges que si quelqu’un est là**.
 
-![Fonctionnement de la présence](../images/wiki/presence-flow.svg)
+![Fonctionnement de la présence](../images/wiki/presence-flow.fr.svg)
 
 ## Mise en place
 
@@ -23,7 +23,7 @@ Un panneau peut savoir si quelqu’un est dans la pièce, et n’afficher alors 
 | personne n’est dans la pièce | les activités en direct continuent de manière invisible |
 | quelqu’un entre | elles apparaissent aussitôt (barre, badge, écran de veille) |
 | personne pendant *Absent après* | écran de veille ou écran éteint (*En cas d'absence*) |
-| quelqu’un est là | l’écran reste allumé (*Présence* : écran de veille ou tableau de bord) |
+| quelqu’un est là | l’écran reste allumé (*Tant que quelqu'un est là* : écran de veille ou tableau de bord) |
 
 <!-- help:sensors -->
 <a id="sensors"></a>
@@ -50,7 +50,7 @@ Ce qui se passe alors se règle à deux endroits : Badges en direct (« seulemen
 | | Absent après | durée sans détection (5 min par défaut) |
 | **Badges en direct** | Activités en direct et badges seulement en cas de présence | activé (par défaut) : sans présence, les activités continuent de manière invisible et apparaissent dès que quelqu’un est là |
 | *Écran* › **Présence** | En cas d'absence | rien (par défaut) / écran de veille / écran éteint (après *Absent après*) |
-| | Présence | rien (par défaut) / écran de veille / tableau de bord : réveille l’écran et l’y maintient tant que quelqu’un est là |
+| | Tant que quelqu'un est là | rien (par défaut) / écran de veille / tableau de bord : réveille l’écran et l’y maintient tant que quelqu’un est là |
 
 </details>
 

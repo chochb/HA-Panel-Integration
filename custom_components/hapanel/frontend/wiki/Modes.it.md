@@ -1,8 +1,8 @@
 # Modalità
 
-Una modalità è un **insieme di impostazioni** che si cambia con un tocco, come Full immersion su iOS: *Do not disturb* silenzia notifiche e suono al tocco e mette in pausa la voce, *Sleep* rende il display scuro e silenzioso. Una modalità salva solo ciò che **differisce da Standard**; tornare a Standard ripristina tutto.
+Una modalità è un **insieme di impostazioni** che si cambia con un tocco, come Full immersion su iOS: *Non disturbare* silenzia notifiche e suono al tocco e mette in pausa la voce, *Sonno* rende il display scuro e silenzioso. Una modalità salva solo ciò che **differisce da Standard**; tornare a Standard ripristina tutto.
 
-![Titolo di pagina con la pillola della modalità](../images/wiki/modes-pills.png)
+![Titolo di pagina con la pillola della modalità](../images/wiki/modes-pills.it.jpg)
 
 ## Configurazione
 
@@ -21,10 +21,10 @@ Nome, icona, colore e programma valgono per tutti i display; cosa cambia una mod
 
 | Voglio … | Impostazione |
 |---|---|
-| buio e silenzio di notte | *Sleep* con programma, p. es. 22:00–07:00 |
-| niente banner durante un film | *Do not disturb* per 3 ore (*Panoramica › Attuale › Per un periodo*) |
+| buio e silenzio di notte | *Sonno* con programma, p. es. 22:00–07:00 |
+| niente banner durante un film | *Non disturbare* per 3 ore (*Panoramica › Attuale › Per un periodo*) |
 | il display della camera scuro quando vado a letto | automazione con `hapanel.set_mode` (esempio sotto) |
-| che un timer resti silenzioso in *Sleep* | in *Sleep*: **Suono a fine timer** *Spento* (area *Timer e attività live*) |
+| che un timer resti silenzioso in *Sonno* | in *Sonno*: **Suono a fine timer** *Spento* (area *Timer e attività live*) |
 | vedere la modalità attiva sul salvaschermo | *Timer e attività live* › *Nello screensaver* › **Icona della modalità** |
 
 ## Cambiare modalità
@@ -39,7 +39,7 @@ Nome, icona, colore e programma valgono per tutti i display; cosa cambia una mod
 action: hapanel.set_mode
 data:
   area_id: camera
-  mode: Sleep          # nome o id della modalità, "Standard" torna alla normale
+  mode: Sonno          # nome o id della modalità, "Standard" torna alla normale
   duration: "08:00:00" # facoltativo; oppure until: "2026-12-14 07:00:00"
 ```
 
@@ -49,7 +49,7 @@ data:
 <details>
 <summary>Cosa mostrano le righe, «Altre impostazioni della modalità»</summary>
 
-![Impostazioni della modalità Sleep](../images/wiki/modes-layer.jpg)
+![Impostazioni della modalità Sonno](../images/wiki/modes-layer.it.jpg)
 
 | La riga mostra | Significato |
 |---|---|
@@ -75,7 +75,7 @@ La **panoramica** della modalità contiene nome, icona, colore, programma, *Elim
 
 Tasti e gesti sono uguali in tutte le modalità.
 
-**Voce in pausa** invece di *assistente vocale spento*: il display non ascolta, non suona e non si illumina, ma satellite e dispositivo ESPHome restano, riprendere non richiede configurazione. Annunci e timer continuano a funzionare. *Do not disturb* e *Sleep* la usano.
+**Voce in pausa** invece di *assistente vocale spento*: il display non ascolta, non suona e non si illumina, ma satellite e dispositivo ESPHome restano, riprendere non richiede configurazione. Annunci e timer continuano a funzionare. *Non disturbare* e *Sonno* la usano.
 
 **I timer suonano in ogni modalità**, come una sveglia: un timer scaduto suona e riattiva il display anche con le notifiche silenziate, purché il display abbia un *Suono a fine timer*. Impostarlo su *Spento* in una modalità per tenerla silenziosa.
 

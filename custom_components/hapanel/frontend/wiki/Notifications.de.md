@@ -2,15 +2,17 @@
 
 Nachrichten, Fortschrittsbalken, Countdowns und Karten an ein Display schicken, wie an die Home-Assistant-Companion-App. Timer per Sprache, Geste oder Automation erscheinen genauso.
 
-![Eine Live-Aktivität wird weggewischt und läuft als pulsierendes Badge weiter](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
+![Eine Live-Aktivität wird weggewischt und läuft als pulsierendes Badge weiter](../images/wiki/live-badges.de.svg)
 
 <a id="quick-start"></a>
 ## Einrichten
 
 ![Bereich Timer & Live-Aktivitäten in HA Panel](../images/wiki/badges-setup.de.jpg)
 
-1. **HA Panel** › Display › Bereich **Timer & Live-Aktivitäten**: festlegen, wie Timer und Live-Aktivitäten aussehen (Karten **Timer** und **Live-Badges**).
-2. Erste Nachricht mit der Aktion `notify.hapanel_<display>` schicken (mehrere Displays oder Bereiche: `hapanel.notify`):
+1. **HA Panel** › Display › Bereich **Timer & Live-Aktivitäten**.
+2. Karte **Timer**: was Tippen auf einen Timer tut, Ton und Mitteilung bei Ende.
+3. Karte **Live-Badges**: Live-Aktivitäten als Leiste oder Badge, nur bei Anwesenheit.
+4. Erste Nachricht mit der Aktion `notify.hapanel_<display>` schicken (mehrere Displays oder Bereiche: `hapanel.notify`):
    ```yaml
    action: notify.hapanel_kueche
    data:
@@ -20,8 +22,8 @@ Nachrichten, Fortschrittsbalken, Countdowns und Karten an ein Display schicken, 
        tag: klingel
        notification_icon: mdi:doorbell
    ```
-3. Mit demselben `tag` erneut senden = aktualisieren; `message: clear_notification` (mit `tag`) entfernt sie.
-4. Kein YAML? Ein Skript aus der [Blueprint](#blueprint) erstellen.
+5. Mit demselben `tag` erneut senden = aktualisieren; `message: clear_notification` (mit `tag`) entfernt sie.
+6. Kein YAML? Ein Skript aus der [Blueprint](#blueprint) erstellen.
 
 Automationen für `notify.mobile_app_*` funktionieren mit wenigen oder ohne Änderungen.
 

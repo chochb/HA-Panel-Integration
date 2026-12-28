@@ -2,7 +2,7 @@
 
 HA Panel nutzt einen eigenen eingeschränkten Home-Assistant-Benutzer, einen Schlüssel je Display und adb nur, solange es gebraucht wird.
 
-![Sicherheitsebenen](../images/wiki/security-layers.svg)
+![Sicherheitsebenen](../images/wiki/security-layers.de.svg)
 
 ## Auf einen Blick
 
@@ -11,7 +11,7 @@ HA Panel nutzt einen eigenen eingeschränkten Home-Assistant-Benutzer, einen Sch
 3. **Schlüssel:** jedes freigegebene Display bekommt einen Zufallsschlüssel; Home Assistant speichert nur dessen SHA-256.
 4. **adb:** im Normalbetrieb aus; nur für Installationen, Updates und Fernwartung offen.
 5. **Netzwerk:** die App spricht nur mit deinem Home Assistant. Internet nur für Foto- und Wetterfunktionen, die du einschaltest.
-6. **Lokale Einstellungen:** auf Wunsch am Display gesperrt (nur ohne Verbindung, mit PIN oder nie), siehe [Display-Einstellungen](Display-Settings.de.md#zugriff-auf-die-einstellungen-am-display).
+6. **Lokale Einstellungen:** auf Wunsch am Display gesperrt (nur ohne Verbindung, mit PIN oder nie), siehe [Display-Einstellungen](Display-Settings.de.md#local-settings-access).
 
 > [!IMPORTANT]
 > Gib nur Displays frei, die du selbst eingerichtet hast. Ein Display, das sich mit bekannter ID, aber ohne richtigen Schlüssel anmeldet, wird zurückgehalten und gemeldet.

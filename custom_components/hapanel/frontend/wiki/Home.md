@@ -16,7 +16,7 @@ HA Panel shows your Home Assistant dashboards **natively** on any Android device
 | switch several settings at once (Do not disturb, Sleep …) | [Modes](Modes.md) |
 | change zoom, title bar, start page or swipes | [Display settings](Display-Settings.md) |
 | use Overview, Areas, simon42 or Grafit dashboards | [Automatic dashboards](Automatic-Dashboards.md) |
-| check whether my cards are supported | [Supported cards](Cards.md) · [M3 Cards](M3-Cards.md) |
+| check whether my cards are supported | [Supported cards](Cards.md) · [M3 Cards](M3-Cards.md) · [HOMEii Music Flow](HOMEii-Music-Flow.md) |
 | let the display regulate the heating | [Thermostat](Thermostat.md) |
 | use voice, Bluetooth proxy or camera | [Features](Features.md) |
 | keep a tablet battery healthy | [Battery automation](Battery-Automation.md) |

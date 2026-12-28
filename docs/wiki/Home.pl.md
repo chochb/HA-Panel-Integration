@@ -16,7 +16,7 @@ HA Panel wyświetla pulpity Home Assistant **natywnie** na dowolnym urządzeniu 
 | przełączać kilka ustawień naraz (Nie przeszkadzać, Sen …) | [Tryby](Modes.pl.md) |
 | zmienić zoom, pasek tytułu, widok startowy lub przesunięcia | [Ustawienia wyświetlacza](Display-Settings.md) |
 | używać Przeglądu, Obszarów, simon42 lub Grafit | [Pulpity automatyczne](Automatic-Dashboards.md) |
-| sprawdzić, czy moje karty są obsługiwane | [Obsługiwane karty](Cards.md) · [M3 Cards](M3-Cards.md) |
+| sprawdzić, czy moje karty są obsługiwane | [Obsługiwane karty](Cards.md) · [M3 Cards](M3-Cards.md) · [HOMEii Music Flow](HOMEii-Music-Flow.md) |
 | pozwolić wyświetlaczowi sterować ogrzewaniem | [Termostat](Thermostat.md) |
 | używać głosu, proxy Bluetooth lub kamery | [Funkcje](Features.md) |
 | dbać o baterię tabletu | [Automatyka baterii](Battery-Automation.md) |

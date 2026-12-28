@@ -2,7 +2,7 @@
 
 Installeer de integratie één keer; daarna stel je elk display in met een wizard in Home Assistant.
 
-![Installatiewizard](../images/wiki/install-wizard.svg)
+![Installatiewizard](../images/wiki/install-wizard.nl.svg)
 
 ## Instellen
 

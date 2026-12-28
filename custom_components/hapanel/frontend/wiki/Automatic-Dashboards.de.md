@@ -2,7 +2,7 @@
 
 Dashboards, die sich selbst bauen (die HA-**Übersicht**, Bereiche, simon42, Grafit und andere Strategien), laufen auch auf dem Display, ohne Browser.
 
-![So entstehen automatische Dashboards](../images/wiki/strategy-flow.svg)
+![So entstehen automatische Dashboards](../images/wiki/strategy-flow.de.svg)
 
 ## Einrichten
 

@@ -56,7 +56,7 @@ Photos come from **one** source:
 | Subject | Pixabay photos on chosen topics: nature, landscape, mountains, sea, forest, flowers, city, sky |
 | Own | HA media folders (also Immich or Google Photos via HA); image URL under *More sources* |
 | Image entities | up to 8 `image.` / `camera.` entities, rotating or as a grid |
-| Ambient | video loops and/or still images (clouds, sea, forest, mountains, aerial views, starry sky, space) |
+| Ambient | video loops and/or still images (clouds, sea, forest, mountains, aerial views, starry sky, space, waterfall) |
 
 **Image rotation**: after a time, on a time-of-day change, on a weather change, freely combined. Without a trigger the first photo stays. **Preview › View photos** shows the photos the display picks from, with the reason (weather, time of day, season, subject).
 

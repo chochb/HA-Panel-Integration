@@ -2,7 +2,7 @@
 
 L’écran passe seul de **Tableau de bord** à **Écran de veille** puis à **Éteint** et se réveille au toucher, à l’approche ou avec les notifications.
 
-![États de l’écran](../images/wiki/screen-states.svg)
+![États de l’écran](../images/wiki/screen-states.fr.svg)
 
 ## Mise en place
 
@@ -123,7 +123,7 @@ actions:
 
 Les écrans Shelly et le NSPanel Pro éteignent l’écran eux-mêmes. Les autres tablettes ne font qu’assombrir l’écran tant qu’on ne l’autorise pas une fois sur la tablette :
 
-1. **Réglages HA Panel › Avancé › Éteindre vraiment l’écran** → confirmer la boîte de dialogue Android (*Verrouiller l’écran*, sans adb ni root).
+1. **Réglages HA Panel › Système › Maintenance et options avancées › Éteindre vraiment l’écran** → confirmer la boîte de dialogue Android (*Verrouiller l’écran*, sans adb ni root).
 2. **Optimisation de la batterie** au même endroit → *Sans restriction*, pour garder la connexion écran éteint.
 
 Le réveil fonctionne ensuite avec le bouton marche, Home Assistant et le capteur de proximité s’il y en a un. La détection de mouvement par caméra est en pause tant que l’écran est éteint.

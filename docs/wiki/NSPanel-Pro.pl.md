@@ -18,8 +18,8 @@ HA Panel działa na NSPanel Pro 86 i 120 (Gen1) oraz na 86 Gen2. eWeLink działa
 
 | Jeśli … | to … |
 |---|---|
-| budzi się sam za często | podnieś **próg zbliżenia** (encja liczbowa, domyślnie 20, 5–500) |
-| nie budzi się, gdy podchodzisz | obniż **próg zbliżenia** |
+| budzi się sam za często | podnieś **Próg zbliżenia** (encja liczbowa, domyślnie 20, 5–500) |
+| nie budzi się, gdy podchodzisz | obniż **Próg zbliżenia** |
 | chcesz wrócić do eWeLink | *System › Zdalna konserwacja* › **Przełącz na eWeLink** |
 | eWeLink/MQTT ma zachować przekaźniki Gen2 | odznacz przekaźniki w *Sprzęt* |
 | zgłaszasz problem | strona urządzenia › ⋮ › **Pobierz diagnostykę** i dołącz plik |
@@ -50,7 +50,7 @@ Przetestowane przez użytkowników na prawdziwym sprzęcie ([#15](https://github
 <summary>Zbliżenie i raport sprzętowy</summary>
 
 - Czujnik zbliżenia mierzy odbite światło, nie odległość. HA Panel uczy się poziomu spoczynkowego i uznaje „blisko”,
-  gdy wartość wzrośnie o **próg zbliżenia**. Diagnostyka pokazuje bieżący poziom spoczynkowy.
+  gdy wartość wzrośnie o **Próg zbliżenia**. Diagnostyka pokazuje bieżący poziom spoczynkowy.
 - Plik diagnostyki zawiera raport sprzętowy: dane kompilacji Androida, czujniki, węzły
   podświetlenia/LED/GPIO/wejść i aplikacje startowe. Bez adresów IP lub MAC, kluczy i tokenów.
 

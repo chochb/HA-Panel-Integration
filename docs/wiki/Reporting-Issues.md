@@ -8,7 +8,7 @@ Settings › Devices & services › HA Panel › your display › ⋮ › **Down
 
 Shortcut: HA Panel sidebar › display › System › Self-check › **Download diagnostics** or **Report a problem** (opens the form with your versions filled in).
 
-The file contains versions, the display settings, the self-check, the history (what switched the screen and why), dashboard findings, the app log (last 500 lines), crash reports with stack trace (app 3.1 or newer), screen and hardware state and the hardware report.
+The file contains versions, the display settings, the self-check, the history (what switched the screen and why), dashboard findings, the app log (last 500 lines), crash reports with stack trace, screen and hardware state and the hardware report.
 
 It contains **no** IP or MAC addresses, e-mail addresses, host names, keys, tokens or the display name. Have a quick look anyway before you upload it.
 

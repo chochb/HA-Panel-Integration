@@ -18,8 +18,8 @@ HA Panel läuft auf dem NSPanel Pro 86 und 120 (Gen1) und dem 86 Gen2. eWeLink l
 
 | Wenn … | dann … |
 |---|---|
-| es zu oft von selbst aufwacht | **Annäherungsschwelle** erhöhen (Zahlen-Entität, Standard 20, 5–500) |
-| es beim Herangehen nicht aufwacht | **Annäherungsschwelle** senken |
+| es zu oft von selbst aufwacht | **Näherungsschwelle** erhöhen (Zahlen-Entität, Standard 20, 5–500) |
+| es beim Herangehen nicht aufwacht | **Näherungsschwelle** senken |
 | du eWeLink zurück willst | *System › Fernwartung* › **Zu eWeLink wechseln** |
 | eWeLink/MQTT die Gen2-Relais behalten soll | Relais unter *Hardware* abwählen |
 | du ein Problem meldest | Geräteseite › ⋮ › **Diagnose herunterladen** und die Datei anhängen |
@@ -50,7 +50,7 @@ Von Nutzern an echten Geräten getestet ([#15](https://github.com/chochb/HA-Pane
 <summary>Annäherung und Hardwarebericht</summary>
 
 - Der Annäherungssensor meldet reflektiertes Licht, keinen Abstand. HA Panel lernt den Ruhewert und zählt als „nah“,
-  wenn der Wert um die **Annäherungsschwelle** steigt. Die Diagnose zeigt den aktuellen Ruhewert.
+  wenn der Wert um die **Näherungsschwelle** steigt. Die Diagnose zeigt den aktuellen Ruhewert.
 - Die Diagnosedatei enthält den Hardwarebericht: Android-Builddaten, Sensoren, Hintergrundlicht-/LED-/GPIO-/Eingabe-Knoten
   und Start-Apps. Keine IP- oder MAC-Adressen, Schlüssel oder Tokens.
 

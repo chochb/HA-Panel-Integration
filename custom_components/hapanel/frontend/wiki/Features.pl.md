@@ -24,7 +24,7 @@ Co wyświetlacz daje poza dashboardem: sprzęt (przekaźniki, czujniki, przycisk
 | żeby wbudowana temperatura zgadzała się z termometrem | **Korekta temperatury** w *Czujniki*, np. −3,5 °C |
 | żeby wejście SW przełączało przekaźnik 1 | obszar *Gesty i przyciski* › wejście › *Przełącz encję* |
 | żeby dioda przycisku XL pokazywała uzbrojony alarm | przełączaj *Dioda przycisku n* w automatyzacji |
-| żeby głos nie reagował w nocy | *Wstrzymany*, najlepiej w trybie *Sleep* |
+| żeby głos nie reagował w nocy | *Wstrzymany*, najlepiej w trybie *Sen* |
 | zbyt często „nie rozpoznano tekstu” | **Głośność mikrofonu** 2× do 4× (karta *Mikrofon*) |
 | żeby odpowiedzi zaczynały się szybciej | asystent ze strumieniowaniem (LLM + strumieniowy TTS, np. HA Cloud lub Piper) |
 | „Ustaw minutnik makaron na 8 minut” | działa, gdy głos jest włączony, zob. [Minutniki](Notifications.pl.md#timers) |

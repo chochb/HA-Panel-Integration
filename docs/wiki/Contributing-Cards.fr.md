@@ -25,6 +25,17 @@ HA Panel dessine chaque carte en natif en Kotlin, donc chaque type de carte a be
 > Les sections développeur ci-dessous sont en anglais, comme le code et les pull requests.
 
 <details>
+<summary>Three ways in detail</summary>
+
+| Way | You do | Then |
+|---|---|---|
+| **1. Request** | Open a [card request](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) with the card YAML, a screenshot from Home Assistant and a link to the card's source. | A maintainer may label it `ai-build`; a GitHub Action then lets Claude implement it and opens a pull request. |
+| **2. Build with your AI** | Copy the prompt below into Claude Code, Codex, Cursor … in a fork of `chochb/HA-Panel`. | Open a pull request (path below). |
+| **3. Build by hand** | Follow the checklist below. | Open a pull request. |
+
+</details>
+
+<details>
 <summary>Pull request path</summary>
 
 1. Fork `chochb/HA-Panel`, branch `card/<card-type>` from `main`.

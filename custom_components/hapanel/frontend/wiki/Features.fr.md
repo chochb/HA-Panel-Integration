@@ -24,7 +24,7 @@ Ce que l’écran apporte en plus du tableau de bord : matériel (relais, capteu
 | que la température intégrée corresponde à mon thermomètre | **Correction de température** sous *Capteurs*, p. ex. −3,5 °C |
 | que l’entrée SW commute le relais 1 | zone *Gestes et boutons* › entrée › *Basculer l’entité* |
 | qu’une LED d’un bouton du XL montre l’alarme armée | commuter *LED du bouton n* dans une automatisation |
-| que la voix ne réagisse pas la nuit | *En pause*, idéalement dans le mode *Sleep* |
+| que la voix ne réagisse pas la nuit | *En pause*, idéalement dans le mode *Sommeil* |
 | trop souvent « aucun texte reconnu » | **Volume du micro** 2× à 4× (carte *Microphone*) |
 | que les réponses commencent plus tôt | un assistant qui diffuse en continu (LLM + TTS en streaming, p. ex. HA Cloud ou Piper) |
 | « Mets un minuteur pâtes de 8 minutes » | fonctionne dès que la voix est activée, voir [Minuteurs](Notifications.fr.md#timers) |

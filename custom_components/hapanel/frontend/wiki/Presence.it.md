@@ -2,7 +2,7 @@
 
 Un display può sapere se c’è qualcuno nella stanza e allora **mostrare attività live e badge solo quando c’è qualcuno**.
 
-![Funzionamento della presenza](../images/wiki/presence-flow.svg)
+![Funzionamento della presenza](../images/wiki/presence-flow.it.svg)
 
 ## Configurazione
 
@@ -23,7 +23,7 @@ Un display può sapere se c’è qualcuno nella stanza e allora **mostrare attiv
 | non c’è nessuno nella stanza | le attività live continuano in modo invisibile |
 | qualcuno entra | compaiono subito (barra, badge, salvaschermo) |
 | nessuno per *Assente dopo* | salvaschermo o schermo spento (*In assenza*) |
-| c’è qualcuno | lo schermo resta acceso (*Presenza*: salvaschermo o plancia) |
+| c’è qualcuno | lo schermo resta acceso (*Finché c'è qualcuno*: salvaschermo o plancia) |
 
 <!-- help:sensors -->
 <a id="sensors"></a>
@@ -50,7 +50,7 @@ Cosa succede allora si imposta in due punti: Badge live («solo con presenza») 
 | | Assente dopo | per quanto non deve essere rilevato nessuno (5 min predefiniti) |
 | **Badge live** | Attività live e badge solo con presenza | attivo (predefinito): senza presenza le attività continuano invisibili e compaiono appena c’è qualcuno |
 | *Schermo* › **Presenza** | In assenza | niente (predefinito) / salvaschermo / schermo spento (dopo *Assente dopo*) |
-| | Presenza | niente (predefinito) / salvaschermo / plancia: sveglia lo schermo e lo tiene lì finché c’è qualcuno |
+| | Finché c'è qualcuno | niente (predefinito) / salvaschermo / plancia: sveglia lo schermo e lo tiene lì finché c’è qualcuno |
 
 </details>
 

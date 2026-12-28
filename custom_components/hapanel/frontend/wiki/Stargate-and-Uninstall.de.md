@@ -2,16 +2,15 @@
 
 Du kannst jederzeit zur Original-App des Geräts zurück, HA Panel deinstallieren oder ein Shelly-Display zurücksetzen.
 
-![Original-App oder HA Panel](../images/wiki/switch-back.svg)
+![Original-App oder HA Panel](../images/wiki/switch-back.de.svg)
 
 ## Zurückwechseln
 
 ![Bereich System in HA Panel](../images/wiki/stargate-setup.de.jpg)
 
 1. In der Seitenleiste **HA Panel** öffnen, Display wählen, Bereich **System**.
-2. In der Karte *Fernwartung* auf **Zu … wechseln** tippen (z. B. *Zu Shelly Stargate wechseln*, *Zu eWeLink wechseln*).
-3. Die Original-App wird Startbildschirm. HA Panel bleibt installiert und ruht.
-4. Zurück mit **Zu HA Panel wechseln**.
+2. Karte *Fernwartung*, Zeile *Zu … wechseln* (z. B. *Zu Shelly Stargate wechseln*, *Zu eWeLink wechseln*): **Umschalten** tippen. Die Original-App wird Startbildschirm; HA Panel bleibt installiert und ruht. Zurück mit **Zu HA Panel wechseln**.
+3. HA Panel entfernen: Karte *Gefahrenzone*, **Deinstallieren** oder, nur Shelly, **Werkseinstellungen** (siehe unten).
 
 > [!NOTE]
 > Es ist immer genau eine App Startbildschirm. HA Panel und die Original-App laufen nie nebeneinander im Vordergrund.

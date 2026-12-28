@@ -66,6 +66,12 @@ PRESETS: tuple[dict[str, Any], ...] = (
 PRESET_NAMES = {
     "de": {"standard": "Standard", "dnd": "Nicht stören", "focus": "Fokus", "sleep": "Schlafen"},
     "en": {"standard": "Standard", "dnd": "Do not disturb", "focus": "Focus", "sleep": "Sleep"},
+    # ab 3.2.8b9: Vorgaben auch in FR/NL/ES/IT/PL (nur beim ersten Anlegen; „Standard“ bleibt überall gleich)
+    "fr": {"standard": "Standard", "dnd": "Ne pas déranger", "focus": "Concentration", "sleep": "Sommeil"},
+    "nl": {"standard": "Standard", "dnd": "Niet storen", "focus": "Focus", "sleep": "Slapen"},
+    "es": {"standard": "Standard", "dnd": "No molestar", "focus": "Concentración", "sleep": "Dormir"},
+    "it": {"standard": "Standard", "dnd": "Non disturbare", "focus": "Concentrazione", "sleep": "Sonno"},
+    "pl": {"standard": "Standard", "dnd": "Nie przeszkadzać", "focus": "Skupienie", "sleep": "Sen"},
 }
 
 

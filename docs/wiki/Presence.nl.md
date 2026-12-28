@@ -2,7 +2,7 @@
 
 Een display kan weten of er iemand in de kamer is, en dan **live-activiteiten en badges alleen tonen als er iemand is**.
 
-![Werking aanwezigheid](../images/wiki/presence-flow.svg)
+![Werking aanwezigheid](../images/wiki/presence-flow.nl.svg)
 
 ## Instellen
 
@@ -23,7 +23,7 @@ Een display kan weten of er iemand in de kamer is, en dan **live-activiteiten en
 | er niemand in de kamer is | lopen live-activiteiten onzichtbaar door |
 | iemand binnenkomt | verschijnen ze meteen (balk, badge, schermbeveiliging) |
 | er *Afwezig na* lang niemand is | schermbeveiliging of scherm uit (*Bij afwezigheid*) |
-| er iemand is | blijft het scherm aan (*Aanwezigheid*: schermbeveiliging of dashboard) |
+| er iemand is | blijft het scherm aan (*Zolang er iemand is*: schermbeveiliging of dashboard) |
 
 <!-- help:sensors -->
 <a id="sensors"></a>
@@ -50,7 +50,7 @@ Wat er dan gebeurt, stel je op twee plekken in: Live-badges („alleen bij aanwe
 | | Afwezig na | hoe lang niemand gedetecteerd mag zijn (standaard 5 min) |
 | **Live-badges** | Live-activiteiten en badges alleen bij aanwezigheid | aan (standaard): zonder aanwezigheid lopen live-activiteiten onzichtbaar door en verschijnen zodra er iemand is |
 | *Scherm* › **Aanwezigheid** | Bij afwezigheid | niets (standaard) / schermbeveiliging / scherm uit (na *Afwezig na*) |
-| | Aanwezigheid | niets (standaard) / schermbeveiliging / dashboard: wekt het scherm en houdt het daar zolang er iemand is |
+| | Zolang er iemand is | niets (standaard) / schermbeveiliging / dashboard: wekt het scherm en houdt het daar zolang er iemand is |
 
 </details>
 

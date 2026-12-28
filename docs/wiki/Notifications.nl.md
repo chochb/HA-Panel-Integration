@@ -2,15 +2,17 @@
 
 Berichten, voortgangsbalken, aftellers en kaarten naar een display sturen, zoals naar de Home Assistant Companion-app. Timers via spraak, gebaar of automatisering verschijnen op dezelfde manier.
 
-![Een live-activiteit wordt weggeveegd en loopt door als pulserende badge](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
+![Een live-activiteit wordt weggeveegd en loopt door als pulserende badge](../images/wiki/live-badges.nl.svg)
 
 <a id="quick-start"></a>
 ## Instellen
 
 ![Gebied Timers en live-activiteiten in HA Panel](../images/wiki/badges-setup.nl.jpg)
 
-1. **HA Panel** › display › gebied **Timers en live-activiteiten**: kiezen hoe timers en live-activiteiten eruitzien (kaarten **Timer** en **Live-badges**).
-2. Een eerste bericht sturen met de actie `notify.hapanel_<display>` (meerdere displays of ruimtes: `hapanel.notify`):
+1. **HA Panel** › display › gebied **Timers en live-activiteiten**.
+2. Kaart **Timer**: wat tikken op een timer doet, geluid en melding aan het einde.
+3. Kaart **Live-badges**: live-activiteiten als balk of badge, alleen bij aanwezigheid.
+4. Een eerste bericht sturen met de actie `notify.hapanel_<display>` (meerdere displays of ruimtes: `hapanel.notify`):
    ```yaml
    action: notify.hapanel_keuken
    data:
@@ -20,8 +22,8 @@ Berichten, voortgangsbalken, aftellers en kaarten naar een display sturen, zoals
        tag: deurbel
        notification_icon: mdi:doorbell
    ```
-3. Opnieuw sturen met dezelfde `tag` = bijwerken; `message: clear_notification` (met de `tag`) verwijdert hem.
-4. Geen YAML? Een script maken uit de [blueprint](#blueprint).
+5. Opnieuw sturen met dezelfde `tag` = bijwerken; `message: clear_notification` (met de `tag`) verwijdert hem.
+6. Geen YAML? Een script maken uit de [blueprint](#blueprint).
 
 Automatiseringen voor `notify.mobile_app_*` werken met weinig of geen aanpassingen.
 

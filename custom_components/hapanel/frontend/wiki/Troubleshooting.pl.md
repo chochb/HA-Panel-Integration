@@ -3,10 +3,10 @@
 Znajdź swój problem poniżej. Każda odpowiedź zaczyna się od tego, co zrobić.
 
 > [!TIP]
-> Najpierw sprawdź **HA Panel › wyświetlacz › System › Diagnostyka › Autotest**, a w **System › Historia** co i dlaczego zrobił wyświetlacz.
+> Najpierw sprawdź **HA Panel › wyświetlacz › System › Autotest**, a w **System › Historia** co i dlaczego zrobił wyświetlacz.
 
 > [!NOTE]
-> Czujniki diagnostyczne wyświetlacza: także **Wolna pamięć** i **Temperatura CPU** (atrybut *thermal_status* z Androida).
+> Czujniki diagnostyczne wyświetlacza (strona urządzenia › Diagnostyka): obciążenie systemu, pamięć, CPU/RAM aplikacji oraz **Wolna pamięć** i **Temperatura CPU** (atrybut *thermal_status*: none, light, moderate, severe … z Androida). Pełna pamięć lub gorący CPU wyjaśniają wiele wolnych lub zawieszających się wyświetlaczy.
 
 <details>
 <summary>Kreator mówi, że wyświetlacz nie odpowiada na porcie 5555</summary>
@@ -67,7 +67,7 @@ Wyłącz wpis ESPHome wyświetlacza (*Ustawienia › Urządzenia i usługi › E
 <details>
 <summary>Naprawa „zezwól na dostęp adb na wyświetlaczu”</summary>
 
-Potwierdź „Zezwolić na debugowanie USB?” opcją *Zawsze zezwalaj*. Jeśli się nie pojawia: uruchom akcję **HA Panel: allow adb access**. Jeśli aktualizacja aplikacji kończy się błędem „debugowanie USB nie jest dozwolone”, przyczyna jest ta sama: wyświetlacze mogą zapomnieć zezwolenie, np. po aktualizacji oprogramowania.
+Potwierdź „Zezwolić na debugowanie USB?” opcją *Zawsze zezwalaj*. Jeśli się nie pojawia: uruchom akcję **HA Panel: Zezwól na dostęp adb**. Jeśli aktualizacja aplikacji kończy się błędem „debugowanie USB nie jest dozwolone”, przyczyna jest ta sama: wyświetlacze mogą zapomnieć zezwolenie, np. po aktualizacji oprogramowania.
 
 </details>
 
@@ -96,9 +96,11 @@ Pasek boczny › System: sprawdź, czy jest w Stargate, potem *Przełącz na HA 
 <details>
 <summary>Wyświetlacz Shelly przyciemnia się po kilku sekundach lub sam robi się czarny</summary>
 
-Shelly Stargate nadal stosuje w tle własne ustawienia ekranu. Wyłącz przyciemnianie i wyłączanie w
-ustawieniach ekranu Stargate; *Wyłączaj automatycznie* i wygaszacz HA Panel przejmują tę rolę. HA Panel
-wyłącza też limit czasu Androida przy każdym połączeniu wyświetlacza.
+Shelly Stargate to chroniona aplikacja systemowa, która działa dalej w tle i stosuje własne ustawienia ekranu.
+HA Panel przy każdym połączeniu wyłącza automatyczną jasność, automatyczne przyciemnianie i budzenie radarem Stargate
+(Shelly RPC) i przywraca je po powrocie do Stargate. Limit czasu ekranu Androida wyłącza jednorazowo po instalacji lub
+przejściu na HA Panel (poprzednie wartości zostają zapisane i wracają po powrocie do Stargate lub odinstalowaniu).
+*Wyłączaj automatycznie* i wygaszacz HA Panel przejmują tę rolę.
 
 </details>
 
@@ -114,7 +116,7 @@ Bluetooth i restartuje go, gdy Android przestaje skanować (najwyżej raz na god
 <summary>Aktywność na żywo zniknęła po przesunięciu</summary>
 
 Jest dalej jako plakietka w rzędzie plakietek (lub jako pasek świetlny, gdy plakietki na żywo są wyłączone).
-Przytrzymaj plakietkę, aby znów ją pokazać. Zob. [Powiadomienia](Notifications.md).
+Dotknij plakietki, aby znów ją pokazać. Zob. [Powiadomienia](Notifications.md).
 
 </details>
 

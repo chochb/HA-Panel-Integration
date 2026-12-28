@@ -6,7 +6,7 @@
 
 Ajustes › Dispositivos y servicios › HA Panel › tu pantalla › ⋮ › **Descargar diagnósticos**.
 
-Atajo: barra lateral de HA Panel › pantalla › Sistema › Autoprueba › **Descargar diagnósticos** o **Informar de un problema** (abre el formulario con tus versiones).
+Atajo: barra lateral de HA Panel › pantalla › Sistema › Autodiagnóstico › **Descargar diagnósticos** o **Informar de un problema** (abre el formulario con tus versiones).
 
 El archivo contiene versiones, los ajustes de la pantalla, la autoprueba, el historial (qué encendió o apagó la pantalla y por qué), los hallazgos del panel, el registro de la app (últimas 500 líneas), informes de fallos con traza, el estado de la pantalla y del hardware y el informe de hardware.
 

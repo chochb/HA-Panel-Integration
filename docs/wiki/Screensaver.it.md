@@ -56,7 +56,7 @@ Le foto vengono da **una** fonte:
 | Soggetto | foto Pixabay sui temi scelti: natura, paesaggio, montagne, mare, bosco, fiori, città, cielo |
 | Personali | cartelle multimediali di HA (anche Immich o Google Photos tramite HA); URL immagine in *Altre fonti* |
 | Entità immagine | fino a 8 entità `image.` / `camera.`, a rotazione o a griglia |
-| Ambiente | loop video e/o immagini fisse (nuvole, mare, bosco, montagne, riprese aeree, cielo stellato, spazio) |
+| Ambiente | loop video e/o immagini fisse (nuvole, mare, bosco, montagne, riprese aeree, cielo stellato, spazio, cascata) |
 
 **Cambio immagine**: dopo un tempo, al cambio del momento della giornata, al cambio del meteo, combinabili liberamente. Senza attivatore resta la prima foto. **Anteprima › Vedi foto** mostra le foto tra cui sceglie il display, con il motivo (meteo, momento, stagione, soggetto).
 

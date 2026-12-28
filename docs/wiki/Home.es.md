@@ -16,7 +16,7 @@ HA Panel muestra tus paneles de Home Assistant **de forma nativa** en cualquier 
 | cambiar varios ajustes a la vez (No molestar, Dormir …) | [Modos](Modes.es.md) |
 | cambiar zoom, barra de título, vista de inicio o deslizamientos | [Ajustes de la pantalla](Display-Settings.md) |
 | usar Resumen, Áreas, simon42 o Grafit | [Paneles automáticos](Automatic-Dashboards.md) |
-| comprobar si mis tarjetas son compatibles | [Tarjetas compatibles](Cards.md) · [M3 Cards](M3-Cards.md) |
+| comprobar si mis tarjetas son compatibles | [Tarjetas compatibles](Cards.md) · [M3 Cards](M3-Cards.md) · [HOMEii Music Flow](HOMEii-Music-Flow.md) |
 | que la pantalla regule la calefacción | [Termostato](Thermostat.md) |
 | usar voz, proxy Bluetooth o cámara | [Funciones](Features.md) |
 | cuidar la batería de una tableta | [Automatización de batería](Battery-Automation.md) |

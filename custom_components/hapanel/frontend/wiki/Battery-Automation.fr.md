@@ -2,7 +2,7 @@
 
 Garde la batterie d’une tablette entre **20 % et 80 %**, pour qu’elle ne vieillisse pas à force d’être chargée en continu.
 
-![Plage de batterie](../images/wiki/battery-range.svg)
+![Plage de batterie](../images/wiki/battery-range.fr.svg)
 
 ## Mise en place
 

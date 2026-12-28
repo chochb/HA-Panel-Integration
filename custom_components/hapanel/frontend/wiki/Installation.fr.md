@@ -2,7 +2,7 @@
 
 Installez l’intégration une fois ; chaque panneau est ensuite configuré par un assistant dans Home Assistant.
 
-![Assistant de configuration](../images/wiki/install-wizard.svg)
+![Assistant de configuration](../images/wiki/install-wizard.fr.svg)
 
 ## Mise en place
 

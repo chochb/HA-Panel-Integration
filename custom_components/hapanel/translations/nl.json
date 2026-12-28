@@ -4,10 +4,95 @@
       "user": {
         "title": "HA Panel instellen",
         "description": "Voegt de Panel Builder toe aan de zijbalk. Displays worden in een latere stap verbonden."
+      },
+      "pick": {
+        "title": "Display instellen",
+        "description": "Kies een display dat Home Assistant heeft gevonden of typ het IP-adres: Shelly Wall Display, Sonoff NSPanel Pro of Android-tablet.",
+        "data": {
+          "display": "Display of IP-adres",
+          "name": "Naam (optioneel)"
+        }
+      },
+      "card": {
+        "title": "HA Panel op {display}",
+        "description": "**{model}**\n\n**HA Panel vervangt:** {replaces}\n\n**Blijft:** {stays}\n\n**Terugweg:** {back}\n\n**Goed om te weten:** {limits}\n\nVerzend om verder te gaan."
+      },
+      "login": {
+        "title": "{display} wil verbinden",
+        "description": "De HA Panel-app op {display} ({ip}) heeft zich aangemeld en wacht op goedkeuring. Keur alleen displays goed die je zelf hebt ingesteld.",
+        "menu_options": {
+          "approve": "Goedkeuren",
+          "reject": "Weigeren"
+        }
+      },
+      "adb": {
+        "title": "adb inschakelen op {display}",
+        "description": "HA Panel installeert via adb over wifi (poort 5555), maar {display} ({ip}) antwoordt daar niet. Zet adb één keer aan op het display:\n\n{guide}{fw_note}\n\nVerzenden controleert opnieuw.",
+        "data": {
+          "port": "adb-poort"
+        },
+        "data_description": {
+          "port": "Meestal 5555. Wijzig alleen als een andere app een andere poort voor netwerk-adb gebruikt (bijv. Glassworks: 5556)."
+        }
+      },
+      "pair_failed": {
+        "title": "adb niet toegestaan op {display}",
+        "description": "HA Panel kon niet via adb inloggen ({state}). Vink op het display **Altijd toestaan vanaf deze computer** aan en tik op **Toestaan** wanneer „USB-foutopsporing toestaan?” verschijnt. Verzend om het opnieuw te proberen."
+      },
+      "dashboard": {
+        "title": "Dashboard voor {display}",
+        "description": "HA Panel wordt op het display ({ip}) geïnstalleerd: het wordt het startscherm, houdt netwerk-adb op poort 5555 en zet adb in normaal gebruik uit. De integratie richt toegang en sleutel in.",
+        "data": {
+          "dashboard": "Dashboard"
+        }
+      },
+      "functions": {
+        "title": "Functies van {display}",
+        "description": "Fabrieksinstellingen voor dit modeltype. Vink uit wat je niet wilt; alles is later aan te passen in de zijbalk (HA Panel › display) en daar terug te zetten naar de modelstandaard.",
+        "data": {
+          "proximity": "Scherm wekken bij nadering",
+          "saver": "Schermbeveiliging",
+          "battery": "Accuautomatiek (laden tussen 20 en 80 %)",
+          "thermostat": "Lokale thermostaat (schakelt relais 1)"
+        }
+      },
+      "takeover": {
+        "title": "Shelly-integratie voor {display}",
+        "description": "{display} is ook ingesteld in de Shelly-integratie ({shelly}).\n\n**Entiteiten:**\n{map}\n\n**Gebruikt door:**\n{users}\n\n**Overnemen** (aanbevolen): HA Panel-entiteiten krijgen de vorige ID's, de Shelly-entiteiten de uitgang „_shelly”, de Shelly-vermelding wordt uitgeschakeld – automatiseringen, scripts en dashboards blijven werken. **Parallel:** beide blijven actief, HA Panel heeft eigen ID's. **Alleen uitschakelen:** Shelly-vermelding uit, automatiseringen met de hand aanpassen.",
+        "data": {
+          "mode": "Shelly-entiteiten"
+        }
+      },
+      "selfcheck": {
+        "title": "Zelftest van {display}",
+        "description": "{result}\n\nDe zelftest kan altijd opnieuw worden uitgevoerd onder HA Panel › display › Systeem › Zelftest.",
+        "data": {
+          "again": "Opnieuw controleren"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "HA Panel is al ingesteld."
+      "single_instance_allowed": "HA Panel is al ingesteld.",
+      "already_configured": "Dit display wordt al beheerd.",
+      "no_hub": "Stel eerst HA Panel in (Integratie toevoegen › HA Panel).",
+      "missing": "Het display staat niet meer in de Shelly-integratie.",
+      "missing_login": "{display} wacht niet meer op goedkeuring (verbinding verbroken?). Het verschijnt weer zodra de app zich aanmeldt.",
+      "rejected": "{display} is geweigerd. Het kan zich opnieuw aanmelden na een herstart van Home Assistant.",
+      "no_dashboard": "Er is geen dashboard met een eigen URL.",
+      "install_failed": "Installatie op {display} mislukt: {error}",
+      "not_online": "HA Panel is op {display} ingesteld, maar de app heeft nog niet verbonden. Controleer het display; het verschijnt in de zijbalk zodra het verbindt.",
+      "display_ready": "{display} is klaar. Instellingen: zijbalk HA Panel."
+    },
+    "flow_title": "{name}",
+    "progress": {
+      "pair": "Verbinden met {display} via adb. Vraagt het display „USB-foutopsporing toestaan?”, vink dan „Altijd toestaan” aan en tik op „Toestaan” (wacht tot 60 s).",
+      "install": "HA Panel wordt op {display} geïnstalleerd (APK overzetten, startscherm, rechten) – dit duurt tot twee minuten.",
+      "wait": "Wachten tot HA Panel op {display} verbindt (tot drie minuten)."
+    },
+    "error": {
+      "unreachable": "De adb-poort is nog steeds niet bereikbaar.",
+      "invalid_host": "Geen geldig IP-adres.",
+      "invalid_port": "Voer een poort van 1024 tot 65535 in."
     }
   },
   "entity": {
@@ -1023,6 +1108,15 @@
       "unreachable": "De adb-poort is nog steeds niet bereikbaar.",
       "invalid_host": "Geen geldig IP-adres.",
       "invalid_port": "Voer een poort van 1024 tot 65535 in."
+    }
+  },
+  "selector": {
+    "takeover": {
+      "options": {
+        "take_over": "Overnemen (aanbevolen)",
+        "parallel": "Parallel",
+        "disable": "Alleen Shelly-vermelding uitschakelen"
+      }
     }
   }
 }

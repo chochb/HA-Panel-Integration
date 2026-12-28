@@ -35,7 +35,7 @@ HA Panel rysuje natywnie **67 kart i plakietkę** z [M3 Cards](https://github.co
 | Energia | power list, top consumers, power summary, tariff, dynamic tariff, cost, energy, energy flow, energy usage, solar battery, supply, multi graph |
 | Bezpieczeństwo i obecność | alarm, lock, openings, leak, occupancy, presence, check-in |
 | Klimat i światło | heating, humidifier, climate overview, lights overview |
-| Dom i urządzenia | updates, to-do, calendar, waste collection, NAS / system monitor, router, router diagnostics, network devices, vacuum, vacuum maintenance, camera, doorbell, appliance, remote, 3D printer, vehicle, aquarium, plants |
+| Dom i urządzenia | updates, to-do, calendar, waste collection, NAS / system monitor, router, router diagnostics, network devices, vacuum, vacuum maintenance, camera, doorbell, appliance, remote, 3D printer, vehicle, aquarium, plants, pet, public transport departures |
 | Szczegóły i nawigacja | detail view, navigation bar (footer, floating, segmented, sheet, header) |
 
 </details>

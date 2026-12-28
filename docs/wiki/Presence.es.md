@@ -2,7 +2,7 @@
 
 Una pantalla puede saber si hay alguien en la habitación y entonces **mostrar actividades en directo e insignias solo cuando hay alguien**.
 
-![Funcionamiento de la presencia](../images/wiki/presence-flow.svg)
+![Funcionamiento de la presencia](../images/wiki/presence-flow.es.svg)
 
 ## Configuración
 
@@ -23,7 +23,7 @@ Una pantalla puede saber si hay alguien en la habitación y entonces **mostrar a
 | no hay nadie en la habitación | las actividades en directo siguen de forma invisible |
 | alguien entra | aparecen al instante (barra, insignia, salvapantallas) |
 | no hay nadie durante *Ausente tras* | salvapantallas o pantalla apagada (*Si no hay nadie*) |
-| hay alguien | la pantalla sigue encendida (*Presencia*: salvapantallas o panel) |
+| hay alguien | la pantalla sigue encendida (*Mientras haya alguien*: salvapantallas o panel) |
 
 <!-- help:sensors -->
 <a id="sensors"></a>
@@ -50,7 +50,7 @@ Lo que ocurre entonces se ajusta en dos sitios: Insignias en vivo («solo con pr
 | | Ausente tras | cuánto tiempo sin detección (5 min por defecto) |
 | **Insignias en vivo** | Actividades en vivo y badges solo con presencia | activado (por defecto): sin presencia las actividades siguen invisibles y aparecen en cuanto hay alguien |
 | *Pantalla* › **Presencia** | Si no hay nadie | nada (por defecto) / salvapantallas / pantalla apagada (tras *Ausente tras*) |
-| | Presencia | nada (por defecto) / salvapantallas / panel: despierta la pantalla y la mantiene ahí mientras hay alguien |
+| | Mientras haya alguien | nada (por defecto) / salvapantallas / panel: despierta la pantalla y la mantiene ahí mientras hay alguien |
 
 </details>
 

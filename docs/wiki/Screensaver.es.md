@@ -56,7 +56,7 @@ Las fotos vienen de **una** fuente:
 | Motivo | fotos de Pixabay sobre los temas elegidos: naturaleza, paisaje, montañas, mar, bosque, flores, ciudad, cielo |
 | Propias | carpetas de medios de HA (también Immich o Google Photos vía HA); URL de imagen en *Más fuentes* |
 | Entidades de imagen | hasta 8 entidades `image.` / `camera.`, alternando o en cuadrícula |
-| Ambiente | bucles de vídeo y/o imágenes fijas (nubes, mar, bosque, montañas, vistas aéreas, cielo estrellado, espacio) |
+| Ambiente | bucles de vídeo y/o imágenes fijas (nubes, mar, bosque, montañas, vistas aéreas, cielo estrellado, espacio, cascada) |
 
 **Rotación de imágenes**: tras un tiempo, al cambiar la hora del día, al cambiar el tiempo, combinables libremente. Sin disparador se queda la primera foto. **Vista previa › Ver fotos** muestra las fotos entre las que elige la pantalla, con el motivo (tiempo, hora del día, estación, tema).
 

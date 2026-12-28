@@ -2,7 +2,7 @@
 
 Installa l’integrazione una volta; poi ogni display si configura con una procedura guidata in Home Assistant.
 
-![Procedura guidata](../images/wiki/install-wizard.svg)
+![Procedura guidata](../images/wiki/install-wizard.it.svg)
 
 ## Configurazione
 

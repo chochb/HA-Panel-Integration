@@ -35,7 +35,7 @@ HA Panel tekent alle **67 kaarten en de badge** van [M3 Cards](https://github.co
 | Energie | power list, top consumers, power summary, tariff, dynamic tariff, cost, energy, energy flow, energy usage, solar battery, supply, multi graph |
 | Beveiliging en aanwezigheid | alarm, lock, openings, leak, occupancy, presence, check-in |
 | Klimaat en licht | heating, humidifier, climate overview, lights overview |
-| Huis en apparaten | updates, to-do, calendar, waste collection, NAS / system monitor, router, router diagnostics, network devices, vacuum, vacuum maintenance, camera, doorbell, appliance, remote, 3D printer, vehicle, aquarium, plants |
+| Huis en apparaten | updates, to-do, calendar, waste collection, NAS / system monitor, router, router diagnostics, network devices, vacuum, vacuum maintenance, camera, doorbell, appliance, remote, 3D printer, vehicle, aquarium, plants, pet, public transport departures |
 | Detail en navigatie | detail view, navigation bar (footer, floating, segmented, sheet, header) |
 
 </details>

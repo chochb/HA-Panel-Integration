@@ -1,8 +1,8 @@
 # Tryby
 
-Tryb to **zestaw ustawień** przełączany jednym dotknięciem, jak Skupienie w iOS: *Do not disturb* wycisza powiadomienia i dźwięk dotyku oraz wstrzymuje głos, *Sleep* robi wyświetlacz ciemnym i cichym. Tryb zapisuje tylko to, co **różni się od Standard**; powrót do Standard przywraca wszystko.
+Tryb to **zestaw ustawień** przełączany jednym dotknięciem, jak Skupienie w iOS: *Nie przeszkadzać* wycisza powiadomienia i dźwięk dotyku oraz wstrzymuje głos, *Sen* robi wyświetlacz ciemnym i cichym. Tryb zapisuje tylko to, co **różni się od Standard**; powrót do Standard przywraca wszystko.
 
-![Tytuł strony z pigułką trybu](../images/wiki/modes-pills.png)
+![Tytuł strony z pigułką trybu](../images/wiki/modes-pills.pl.jpg)
 
 ## Konfiguracja
 
@@ -21,10 +21,10 @@ Nazwa, ikona, kolor i harmonogram obowiązują dla wszystkich wyświetlaczy; co 
 
 | Chcę … | Ustawienie |
 |---|---|
-| ciemno i cicho w nocy | *Sleep* z harmonogramem, np. 22:00–07:00 |
-| bez banerów podczas filmu | *Do not disturb* na 3 godziny (*Przegląd › Bieżąca › Na pewien czas*) |
+| ciemno i cicho w nocy | *Sen* z harmonogramem, np. 22:00–07:00 |
+| bez banerów podczas filmu | *Nie przeszkadzać* na 3 godziny (*Przegląd › Bieżąca › Na pewien czas*) |
 | ciemny wyświetlacz w sypialni, gdy idę spać | automatyzacja z `hapanel.set_mode` (przykład niżej) |
-| żeby minutnik w *Sleep* był cichy | w *Sleep*: **Dźwięk końca minutnika** *Wył.* (obszar *Minutniki i aktywności na żywo*) |
+| żeby minutnik w *Sen* był cichy | w *Sen*: **Dźwięk końca minutnika** *Wył.* (obszar *Minutniki i aktywności na żywo*) |
 | widzieć aktywny tryb na wygaszaczu | *Minutniki i aktywności na żywo* › *W wygaszaczu* › **Ikona trybu** |
 
 ## Przełączanie trybu
@@ -39,7 +39,7 @@ Nazwa, ikona, kolor i harmonogram obowiązują dla wszystkich wyświetlaczy; co 
 action: hapanel.set_mode
 data:
   area_id: sypialnia
-  mode: Sleep          # nazwa lub id trybu, "Standard" przełącza z powrotem
+  mode: Sen          # nazwa lub id trybu, "Standard" przełącza z powrotem
   duration: "08:00:00" # opcjonalnie; albo until: "2026-12-14 07:00:00"
 ```
 
@@ -49,7 +49,7 @@ data:
 <details>
 <summary>Co pokazują wiersze, „Więcej ustawień trybu”</summary>
 
-![Ustawienia trybu Sleep](../images/wiki/modes-layer.jpg)
+![Ustawienia trybu Sen](../images/wiki/modes-layer.pl.jpg)
 
 | Wiersz pokazuje | Znaczenie |
 |---|---|
@@ -75,7 +75,7 @@ data:
 
 Przyciski i gesty są takie same w każdym trybie.
 
-**Głos wstrzymany** zamiast *asystent głosowy wył.*: wyświetlacz nie słucha, nie gra dźwięku i nie świeci, ale satelita i urządzenie ESPHome zostają, wznowienie nie wymaga konfiguracji. Komunikaty i minutniki działają dalej. *Do not disturb* i *Sleep* z tego korzystają.
+**Głos wstrzymany** zamiast *asystent głosowy wył.*: wyświetlacz nie słucha, nie gra dźwięku i nie świeci, ale satelita i urządzenie ESPHome zostają, wznowienie nie wymaga konfiguracji. Komunikaty i minutniki działają dalej. *Nie przeszkadzać* i *Sen* z tego korzystają.
 
 **Minutniki dzwonią w każdym trybie**, jak budzik: zakończony minutnik dzwoni i budzi wyświetlacz także przy wyciszonych powiadomieniach, o ile wyświetlacz ma *Dźwięk końca minutnika*. Ustaw go w trybie na *Wył.*, aby ten tryb pozostał cichy.
 

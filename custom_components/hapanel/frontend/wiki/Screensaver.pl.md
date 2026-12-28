@@ -56,7 +56,7 @@ Zdjęcia pochodzą z **jednego** źródła:
 | Motyw zdjęć | zdjęcia Pixabay na wybrane tematy: natura, krajobraz, góry, morze, las, kwiaty, miasto, niebo |
 | Własne | foldery multimediów HA (także Immich lub Google Photos przez HA); adres URL obrazu w *Więcej źródeł* |
 | Encje obrazu | do 8 encji `image.` / `camera.`, na zmianę lub w siatce |
-| Ambient | pętle wideo i/lub obrazy statyczne (chmury, morze, las, góry, ujęcia z lotu ptaka, gwiaździste niebo, kosmos) |
+| Ambient | pętle wideo i/lub obrazy statyczne (chmury, morze, las, góry, ujęcia z lotu ptaka, gwiaździste niebo, kosmos, wodospad) |
 
 **Zmiana obrazu**: po czasie, przy zmianie pory dnia, przy zmianie pogody, dowolnie łączone. Bez wyzwalacza zostaje pierwsze zdjęcie. **Podgląd › Pokaż zdjęcia** pokazuje zdjęcia, spośród których wybiera wyświetlacz, z powodem (pogoda, pora dnia, pora roku, temat).
 

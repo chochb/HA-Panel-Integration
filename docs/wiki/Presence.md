@@ -34,7 +34,7 @@ A display can know whether someone is in the room, and then show **live activiti
 
 Someone is present as soon as one of the selected sensors triggers: motion, presence or occupancy sensor (on) or a person (home). Areas, floors, devices and labels count with all matching sensors; single ones can be excluded.
 
-Nobody present means: all sensors off for longer than “Absent after”. Motion sensors often drop out briefly, hence the delay.
+Nobody present means: all sensors off for longer than “Away after”. Motion sensors often drop out briefly, hence the delay.
 
 What happens then is set in two places: Live badges (“only when present”) and Screen › When present.
 

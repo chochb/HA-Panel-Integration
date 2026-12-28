@@ -2,7 +2,7 @@
 
 Pulpity, które budują się same (**Przegląd** HA, Obszary, simon42, Grafit i inne strategie), działają też na wyświetlaczu, bez przeglądarki.
 
-![Jak powstają pulpity automatyczne](../images/wiki/strategy-flow.svg)
+![Jak powstają pulpity automatyczne](../images/wiki/strategy-flow.pl.svg)
 
 ## Konfiguracja
 

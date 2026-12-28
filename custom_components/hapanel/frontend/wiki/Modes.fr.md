@@ -1,8 +1,8 @@
 # Modes
 
-Un mode est un **ensemble de réglages** que l’on bascule d’un toucher, comme Concentration sur iOS : *Do not disturb* coupe les notifications et le son des touches et met la voix en pause, *Sleep* rend l’écran sombre et silencieux. Un mode n’enregistre que ce qui **diffère de Standard** ; revenir à Standard rétablit tout.
+Un mode est un **ensemble de réglages** que l’on bascule d’un toucher, comme Concentration sur iOS : *Ne pas déranger* coupe les notifications et le son des touches et met la voix en pause, *Sommeil* rend l’écran sombre et silencieux. Un mode n’enregistre que ce qui **diffère de Standard** ; revenir à Standard rétablit tout.
 
-![Titre de page avec la pastille de mode](../images/wiki/modes-pills.png)
+![Titre de page avec la pastille de mode](../images/wiki/modes-pills.fr.jpg)
 
 ## Mise en place
 
@@ -21,10 +21,10 @@ Nom, icône, couleur et programme valent pour tous les écrans ; ce qu’un mode
 
 | Je veux … | Réglage |
 |---|---|
-| sombre et silencieux la nuit | *Sleep* avec un programme, p. ex. 22:00–07:00 |
-| pas de bannière pendant un film | *Do not disturb* pour 3 heures (*Vue d’ensemble › Actuelle › Pour un temps*) |
+| sombre et silencieux la nuit | *Sommeil* avec un programme, p. ex. 22:00–07:00 |
+| pas de bannière pendant un film | *Ne pas déranger* pour 3 heures (*Vue d’ensemble › Actuelle › Pour un temps*) |
 | l’écran de la chambre sombre quand je vais au lit | automatisation avec `hapanel.set_mode` (exemple plus bas) |
-| qu’un minuteur reste silencieux en *Sleep* | dans *Sleep* : **Son en fin de minuteur** *Désactivé* (zone *Minuteurs et activités en direct*) |
+| qu’un minuteur reste silencieux en *Sommeil* | dans *Sommeil* : **Son en fin de minuteur** *Désactivé* (zone *Minuteurs et activités en direct*) |
 | voir le mode actif sur l’écran de veille | *Minuteurs et activités en direct* › *Dans l'économiseur* › **Icône du mode** |
 
 ## Changer de mode
@@ -39,7 +39,7 @@ Nom, icône, couleur et programme valent pour tous les écrans ; ce qu’un mode
 action: hapanel.set_mode
 data:
   area_id: chambre
-  mode: Sleep          # nom ou id du mode, "Standard" revient au mode normal
+  mode: Sommeil          # nom ou id du mode, "Standard" revient au mode normal
   duration: "08:00:00" # optionnel ; ou until: "2026-12-14 07:00:00"
 ```
 
@@ -49,7 +49,7 @@ data:
 <details>
 <summary>Ce que montrent les lignes, « Autres réglages du mode »</summary>
 
-![Réglages du mode Sleep](../images/wiki/modes-layer.jpg)
+![Réglages du mode Sommeil](../images/wiki/modes-layer.fr.jpg)
 
 | La ligne montre | Signification |
 |---|---|
@@ -75,7 +75,7 @@ La **vue d’ensemble** du mode contient nom, icône, couleur, programme, *Suppr
 
 Boutons et gestes sont les mêmes dans tous les modes.
 
-**Voix en pause** au lieu de *assistant vocal désactivé* : l’écran n’écoute pas, ne joue aucun son et n’affiche aucune lueur, mais le satellite et l’appareil ESPHome restent en place, la reprise ne demande aucune configuration. Annonces et minuteurs continuent. *Do not disturb* et *Sleep* l’utilisent.
+**Voix en pause** au lieu de *assistant vocal désactivé* : l’écran n’écoute pas, ne joue aucun son et n’affiche aucune lueur, mais le satellite et l’appareil ESPHome restent en place, la reprise ne demande aucune configuration. Annonces et minuteurs continuent. *Ne pas déranger* et *Sommeil* l’utilisent.
 
 **Les minuteurs sonnent dans tous les modes**, comme un réveil : un minuteur terminé sonne et réveille l’écran même notifications en sourdine, tant que l’écran a un *Son en fin de minuteur*. Le régler sur *Désactivé* dans un mode pour que ce mode reste silencieux.
 

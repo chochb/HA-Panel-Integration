@@ -24,7 +24,7 @@ Lo que la pantalla aporta además del panel: hardware (relés, sensores, botones
 | que la temperatura integrada coincida con mi termómetro | **Corrección de temperatura** en *Sensores*, p. ej. −3,5 °C |
 | que la entrada SW conmute el relé 1 | área *Gestos y botones* › entrada › *Alternar entidad* |
 | que un LED de un botón del XL muestre la alarma armada | conmutar *LED del botón n* en una automatización |
-| que la voz no reaccione de noche | *En pausa*, mejor en el modo *Sleep* |
+| que la voz no reaccione de noche | *En pausa*, mejor en el modo *Dormir* |
 | «no se reconoció texto» demasiado a menudo | **Volumen del micrófono** 2× a 4× (tarjeta *Micrófono*) |
 | que las respuestas empiecen antes | un asistente que transmite (LLM + TTS en streaming, p. ej. HA Cloud o Piper) |
 | «Pon un temporizador de pasta de 8 minutos» | funciona en cuanto la voz está activa, ver [Temporizadores](Notifications.es.md#timers) |

@@ -2,7 +2,7 @@
 
 Hält einen Tablet-Akku zwischen **20 % und 80 %**, damit er durch Dauerladen nicht altert.
 
-![Akkubereich](../images/wiki/battery-range.svg)
+![Akkubereich](../images/wiki/battery-range.de.svg)
 
 ## Einrichten
 

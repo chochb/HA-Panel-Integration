@@ -2,7 +2,7 @@
 
 Wyświetlacz może wiedzieć, czy ktoś jest w pokoju, i wtedy **pokazywać aktywności na żywo i plakietki tylko, gdy ktoś jest obecny**.
 
-![Jak działa obecność](../images/wiki/presence-flow.svg)
+![Jak działa obecność](../images/wiki/presence-flow.pl.svg)
 
 ## Konfiguracja
 
@@ -23,7 +23,7 @@ Wyświetlacz może wiedzieć, czy ktoś jest w pokoju, i wtedy **pokazywać akty
 | nikogo nie ma w pokoju | aktywności na żywo działają niewidocznie |
 | ktoś wchodzi | pojawiają się od razu (pasek, plakietka, wygaszacz) |
 | nikogo nie ma przez *Nieobecność po* | wygaszacz lub ekran wyłączony (*Gdy nikogo nie ma*) |
-| ktoś jest | ekran pozostaje włączony (*Obecność*: wygaszacz lub panel) |
+| ktoś jest | ekran pozostaje włączony (*Dopóki ktoś jest*: wygaszacz lub panel) |
 
 <!-- help:sensors -->
 <a id="sensors"></a>
@@ -50,7 +50,7 @@ Co się wtedy dzieje, ustawiasz w dwóch miejscach: Plakietki na żywo („tylko
 | | Nieobecność po | jak długo bez wykrycia (domyślnie 5 min) |
 | **Plakietki na żywo** | Aktywności i plakietki tylko przy obecności | wł. (domyślnie): bez obecności aktywności trwają niewidocznie i pojawiają się, gdy ktoś jest |
 | *Ekran* › **Obecność** | Gdy nikogo nie ma | nic (domyślnie) / wygaszacz / ekran wyłączony (po *Nieobecność po*) |
-| | Obecność | nic (domyślnie) / wygaszacz / panel: budzi ekran i trzyma go tam, dopóki ktoś jest |
+| | Dopóki ktoś jest | nic (domyślnie) / wygaszacz / panel: budzi ekran i trzyma go tam, dopóki ktoś jest |
 
 </details>
 

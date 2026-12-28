@@ -66,7 +66,7 @@
       },
       "selfcheck": {
         "title": "Selbstprüfung von {display}",
-        "description": "{result}\n\nDie Selbstprüfung lässt sich jederzeit unter HA Panel › Display › System › Diagnose wiederholen.",
+        "description": "{result}\n\nDie Selbstprüfung lässt sich jederzeit unter HA Panel › Display › System › Selbsttest wiederholen.",
         "data": {
           "again": "Erneut prüfen"
         }

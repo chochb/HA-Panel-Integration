@@ -9,9 +9,8 @@ You can switch back to the device's original app at any time, uninstall HA Panel
 ![Area System in HA Panel](../images/wiki/stargate-setup.jpg)
 
 1. Open **HA Panel** in the sidebar, pick the display, section **System**.
-2. In the card *Remote maintenance*, tap **Switch to …** (e.g. *Switch to Shelly Stargate*, *Switch to eWeLink*).
-3. The original app becomes the home screen. HA Panel stays installed and idles.
-4. To return, tap **Switch to HA Panel**.
+2. Card *Remote maintenance*, row *Switch to …* (e.g. *Switch to Shelly Stargate*, *Switch to eWeLink*): tap **Switch**. The original app becomes the home screen; HA Panel stays installed and idles. To return, tap **Switch to HA Panel**.
+3. To remove HA Panel: card *Danger zone*, **Uninstall** or, Shelly only, **Factory reset** (see below).
 
 > [!NOTE]
 > Exactly one app is the home screen at any time. HA Panel and the original app never run in front side by side.

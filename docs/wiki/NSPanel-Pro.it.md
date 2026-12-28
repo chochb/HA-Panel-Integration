@@ -18,8 +18,8 @@ HA Panel funziona su NSPanel Pro 86 e 120 (Gen1) e sull’86 Gen2. eWeLink conti
 
 | Se … | allora … |
 |---|---|
-| si sveglia da solo troppo spesso | alza la **soglia di avvicinamento** (entità numerica, predefinito 20, 5–500) |
-| non si sveglia quando ti avvicini | abbassa la **soglia di avvicinamento** |
+| si sveglia da solo troppo spesso | alza la **Soglia di prossimità** (entità numerica, predefinito 20, 5–500) |
+| non si sveglia quando ti avvicini | abbassa la **Soglia di prossimità** |
 | vuoi tornare a eWeLink | *Sistema › Manutenzione remota* › **Passa a eWeLink** |
 | eWeLink/MQTT deve tenere i relè del Gen2 | deseleziona i relè in *Hardware* |
 | segnali un problema | pagina del dispositivo › ⋮ › **Scarica diagnostica** e allega il file |
@@ -50,7 +50,7 @@ Testato dagli utenti su dispositivi reali ([#15](https://github.com/chochb/HA-Pa
 <summary>Avvicinamento e rapporto hardware</summary>
 
 - Il sensore di avvicinamento misura la luce riflessa, non una distanza. HA Panel impara il livello a riposo e considera
-  «vicino» quando il valore sale della **soglia di avvicinamento**. La diagnostica mostra il livello a riposo attuale.
+  «vicino» quando il valore sale della **Soglia di prossimità**. La diagnostica mostra il livello a riposo attuale.
 - Il file di diagnostica contiene il rapporto hardware: dati di build Android, sensori, nodi retroilluminazione/LED/GPIO/input
   e app iniziali. Niente indirizzi IP o MAC, chiavi o token.
 

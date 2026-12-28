@@ -2,7 +2,7 @@
 
 Nowe wersje pojawiają się najpierw jako **beta**. Dla każdego wyświetlacza wybierasz, czy dostaje bety; integracja ma własny przełącznik.
 
-![Beta i stabilna](../images/wiki/beta-flow.svg)
+![Beta i stabilna](../images/wiki/beta-flow.pl.svg)
 
 ## Konfiguracja
 

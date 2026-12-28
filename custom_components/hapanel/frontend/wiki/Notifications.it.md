@@ -2,15 +2,17 @@
 
 Inviare messaggi, barre di avanzamento, conti alla rovescia e schede a un display, come all’app Companion di Home Assistant. I timer da voce, gesto o automazione compaiono allo stesso modo.
 
-![Un’attività live viene scorsa via e continua come badge pulsante](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
+![Un’attività live viene scorsa via e continua come badge pulsante](../images/wiki/live-badges.it.svg)
 
 <a id="quick-start"></a>
 ## Configurazione
 
 ![Area Timer e attività live in HA Panel](../images/wiki/badges-setup.it.jpg)
 
-1. **HA Panel** › display › area **Timer e attività live**: scegliere l’aspetto di timer e attività live (schede **Timer** e **Badge live**).
-2. Inviare un primo messaggio con l’azione `notify.hapanel_<display>` (più display o aree: `hapanel.notify`):
+1. **HA Panel** › display › area **Timer e attività live**.
+2. Scheda **Timer**: cosa fa il tocco su un timer, suono e messaggio alla fine.
+3. Scheda **Badge live**: attività live come barra o badge, solo con presenza.
+4. Inviare un primo messaggio con l’azione `notify.hapanel_<display>` (più display o aree: `hapanel.notify`):
    ```yaml
    action: notify.hapanel_cucina
    data:
@@ -20,8 +22,8 @@ Inviare messaggi, barre di avanzamento, conti alla rovescia e schede a un displa
        tag: campanello
        notification_icon: mdi:doorbell
    ```
-3. Inviare di nuovo con lo stesso `tag` = aggiornare; `message: clear_notification` (con il `tag`) la rimuove.
-4. Niente YAML? Creare uno script dal [blueprint](#blueprint).
+5. Inviare di nuovo con lo stesso `tag` = aggiornare; `message: clear_notification` (con il `tag`) la rimuove.
+6. Niente YAML? Creare uno script dal [blueprint](#blueprint).
 
 Le automazioni scritte per `notify.mobile_app_*` funzionano con poche o nessuna modifica.
 

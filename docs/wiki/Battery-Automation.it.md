@@ -2,7 +2,7 @@
 
 Tiene la batteria di un tablet tra **20 % e 80 %**, così non invecchia per la ricarica continua.
 
-![Intervallo batteria](../images/wiki/battery-range.svg)
+![Intervallo batteria](../images/wiki/battery-range.it.svg)
 
 ## Configurazione
 

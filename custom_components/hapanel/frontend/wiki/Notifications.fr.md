@@ -2,15 +2,17 @@
 
 Envoyer des messages, des barres de progression, des comptes à rebours et des cartes à un écran, comme à l’app Companion de Home Assistant. Les minuteurs lancés par la voix, un geste ou une automatisation apparaissent de la même façon.
 
-![Une activité en direct est balayée et continue comme badge pulsant](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
+![Une activité en direct est balayée et continue comme badge pulsant](../images/wiki/live-badges.fr.svg)
 
 <a id="quick-start"></a>
 ## Mise en place
 
 ![Zone Minuteurs et activités en direct dans HA Panel](../images/wiki/badges-setup.fr.jpg)
 
-1. **HA Panel** › écran › zone **Minuteurs et activités en direct** : choisir l’apparence des minuteurs et des activités en direct (cartes **Minuteur** et **Badges en direct**).
-2. Envoyer un premier message avec l’action `notify.hapanel_<écran>` (plusieurs écrans ou pièces : `hapanel.notify`) :
+1. **HA Panel** › écran › zone **Minuteurs et activités en direct**.
+2. Carte **Minuteur** : ce que fait un toucher sur un minuteur, son et message à la fin.
+3. Carte **Badges en direct** : activités en direct en barre ou en badge, seulement en cas de présence.
+4. Envoyer un premier message avec l’action `notify.hapanel_<écran>` (plusieurs écrans ou pièces : `hapanel.notify`) :
    ```yaml
    action: notify.hapanel_cuisine
    data:
@@ -20,8 +22,8 @@ Envoyer des messages, des barres de progression, des comptes à rebours et des c
        tag: sonnette
        notification_icon: mdi:doorbell
    ```
-3. Renvoyer avec le même `tag` = mettre à jour ; `message: clear_notification` (avec le `tag`) la supprime.
-4. Pas de YAML ? Créer un script à partir du [blueprint](#blueprint).
+5. Renvoyer avec le même `tag` = mettre à jour ; `message: clear_notification` (avec le `tag`) la supprime.
+6. Pas de YAML ? Créer un script à partir du [blueprint](#blueprint).
 
 Les automatisations écrites pour `notify.mobile_app_*` fonctionnent avec peu ou pas de changements.
 

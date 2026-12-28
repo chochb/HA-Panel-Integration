@@ -2,16 +2,15 @@
 
 Puoi tornare in qualsiasi momento all’app originale del dispositivo, disinstallare HA Panel o ripristinare un display Shelly.
 
-![App originale o HA Panel](../images/wiki/switch-back.svg)
+![App originale o HA Panel](../images/wiki/switch-back.it.svg)
 
 ## Tornare indietro
 
 ![Area Sistema in HA Panel](../images/wiki/stargate-setup.it.jpg)
 
 1. Apri **HA Panel** nella barra laterale, scegli il display, sezione **Sistema**.
-2. Nella card *Manutenzione remota* tocca **Passa a …** (es. *Passa a Shelly Stargate*, *Passa a eWeLink*).
-3. L’app originale diventa la schermata iniziale. HA Panel resta installato e a riposo.
-4. Per tornare: **Passa a HA Panel**.
+2. Card *Manutenzione remota*, riga *Passa a …* (es. *Passa a Shelly Stargate*, *Passa a eWeLink*): tocca **Cambia**. L’app originale diventa la schermata iniziale; HA Panel resta installato e a riposo. Per tornare: **Passa a HA Panel**.
+3. Rimuovere HA Panel: card *Zona pericolosa*, **Disinstalla** oppure, solo Shelly, **Ripristino impostazioni di fabbrica** (vedi sotto).
 
 > [!NOTE]
 > C’è sempre esattamente un’app come schermata iniziale. HA Panel e l’app originale non girano mai affiancate in primo piano.

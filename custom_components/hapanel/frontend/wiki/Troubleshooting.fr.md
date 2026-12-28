@@ -3,10 +3,10 @@
 Cherchez votre problème ci-dessous. Chaque réponse commence par ce qu’il faut faire.
 
 > [!TIP]
-> Regardez d’abord **HA Panel › panneau › Système › Diagnostic › Autotest**, et **Système › Historique** pour voir ce que le panneau a fait et pourquoi.
+> Regardez d’abord **HA Panel › panneau › Système › Autotest**, et **Système › Historique** pour voir ce que le panneau a fait et pourquoi.
 
 > [!NOTE]
-> Capteurs de diagnostic de l’écran : aussi **Stockage libre** et **Température CPU** (attribut *thermal_status* d’Android).
+> Capteurs de diagnostic de l’écran (page de l’appareil › Diagnostic) : charge système, mémoire, CPU/RAM de l’app ainsi que **Stockage libre** et **Température CPU** (attribut *thermal_status* : none, light, moderate, severe … fourni par Android). Un stockage plein ou un CPU chaud expliquent bien des écrans lents ou qui plantent.
 
 <details>
 <summary>L’assistant dit que le panneau ne répond pas sur le port 5555</summary>
@@ -67,7 +67,7 @@ Désactivez l’entrée ESPHome de l’écran (*Paramètres › Appareils et ser
 <details>
 <summary>Réparation « autoriser l’accès adb sur le panneau »</summary>
 
-Confirmez « Autoriser le débogage USB ? » avec *Toujours autoriser*. Pas de demande : lancez l’action **HA Panel: allow adb access**. Une mise à jour de l’app qui échoue avec « le débogage USB n'est pas autorisé » a la même cause : un écran peut oublier l’autorisation, p. ex. après une mise à jour du firmware.
+Confirmez « Autoriser le débogage USB ? » avec *Toujours autoriser*. Pas de demande : lancez l’action **HA Panel: Autoriser l'accès adb**. Une mise à jour de l’app qui échoue avec « le débogage USB n'est pas autorisé » a la même cause : un écran peut oublier l’autorisation, p. ex. après une mise à jour du firmware.
 
 </details>
 
@@ -96,9 +96,11 @@ Barre latérale › Système : vérifiez s’il est réglé sur Stargate, puis *
 <details>
 <summary>Un écran Shelly s’assombrit après quelques secondes ou devient noir tout seul</summary>
 
-Shelly Stargate applique encore ses propres réglages d’affichage en arrière-plan. Désactivez l’assombrissement et
-l’extinction dans les réglages d’affichage de Stargate ; *Extinction automatique* et l’écran de veille de HA Panel
-prennent le relais. HA Panel désactive aussi la mise en veille d’Android à chaque connexion du panneau.
+Shelly Stargate est une app système protégée qui continue de tourner en arrière-plan et applique ses propres réglages d’affichage.
+HA Panel désactive à chaque connexion du panneau la luminosité automatique, l’assombrissement automatique et le réveil
+par radar de Stargate (Shelly RPC), et les rétablit quand vous revenez à Stargate. Il désactive aussi une seule fois,
+après l’installation ou le passage à HA Panel, la mise en veille d’Android (les anciennes valeurs sont conservées et
+remises au retour à Stargate ou à la désinstallation). *Extinction automatique* et l’écran de veille de HA Panel prennent le relais.
 
 </details>
 
@@ -114,7 +116,7 @@ Bluetooth lui-même et le redémarre quand Android cesse de scanner (au plus une
 <summary>Une activité en direct a disparu après un balayage</summary>
 
 Elle continue comme badge dans la rangée de badges (ou comme barre lumineuse si les badges en direct sont désactivés).
-Maintenez le badge pour l’afficher à nouveau. Voir [Notifications](Notifications.md).
+Touchez le badge pour l’afficher à nouveau. Voir [Notifications](Notifications.md).
 
 </details>
 

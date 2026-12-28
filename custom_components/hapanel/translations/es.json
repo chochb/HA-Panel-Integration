@@ -4,10 +4,95 @@
       "user": {
         "title": "Configurar HA Panel",
         "description": "Añade el Panel Builder a la barra lateral. Las pantallas se conectarán en un paso posterior."
+      },
+      "pick": {
+        "title": "Configurar pantalla",
+        "description": "Elige una pantalla encontrada por Home Assistant o escribe su dirección IP: Shelly Wall Display, Sonoff NSPanel Pro o tableta Android.",
+        "data": {
+          "display": "Pantalla o dirección IP",
+          "name": "Nombre (opcional)"
+        }
+      },
+      "card": {
+        "title": "HA Panel en {display}",
+        "description": "**{model}**\n\n**HA Panel sustituye:** {replaces}\n\n**Se queda:** {stays}\n\n**Vuelta atrás:** {back}\n\n**Conviene saber:** {limits}\n\nEnvía para continuar."
+      },
+      "login": {
+        "title": "{display} quiere conectarse",
+        "description": "La app HA Panel en {display} ({ip}) se ha registrado y espera aprobación. Aprueba solo pantallas que hayas configurado tú.",
+        "menu_options": {
+          "approve": "Aprobar",
+          "reject": "Rechazar"
+        }
+      },
+      "adb": {
+        "title": "Activar adb en {display}",
+        "description": "HA Panel se instala por adb vía Wi-Fi (puerto 5555), pero {display} ({ip}) no responde ahí. Activa adb una vez en la pantalla:\n\n{guide}{fw_note}\n\nEnviar vuelve a comprobar.",
+        "data": {
+          "port": "Puerto adb"
+        },
+        "data_description": {
+          "port": "Normalmente 5555. Cámbialo solo si otra app usa otro puerto para adb en red (p. ej. Glassworks: 5556)."
+        }
+      },
+      "pair_failed": {
+        "title": "adb no permitido en {display}",
+        "description": "HA Panel no pudo iniciar sesión por adb ({state}). En la pantalla marca **Permitir siempre desde este ordenador** y pulsa **Permitir** cuando aparezca «¿Permitir depuración USB?». Envía para reintentar."
+      },
+      "dashboard": {
+        "title": "Panel para {display}",
+        "description": "HA Panel se instalará en la pantalla ({ip}): pasa a ser la pantalla de inicio, mantiene adb en red en el puerto 5555 y desactiva adb en uso normal. La integración configura el acceso y la clave.",
+        "data": {
+          "dashboard": "Panel"
+        }
+      },
+      "functions": {
+        "title": "Funciones de {display}",
+        "description": "Ajustes de fábrica para este tipo de modelo. Desmarca lo que no quieras; todo se puede cambiar después en la barra lateral (HA Panel › pantalla) y restablecer allí al valor del modelo.",
+        "data": {
+          "proximity": "Despertar la pantalla al acercarse",
+          "saver": "Salvapantallas",
+          "battery": "Automatización de batería (cargar entre 20 y 80 %)",
+          "thermostat": "Termostato local (conmuta el relé 1)"
+        }
+      },
+      "takeover": {
+        "title": "Integración Shelly para {display}",
+        "description": "{display} también está configurada en la integración Shelly ({shelly}).\n\n**Entidades:**\n{map}\n\n**Usadas por:**\n{users}\n\n**Adoptar** (recomendado): las entidades de HA Panel reciben los ID anteriores, las de Shelly el sufijo «_shelly», la entrada Shelly se desactiva – automatizaciones, scripts y paneles siguen funcionando. **En paralelo:** ambas siguen activas, HA Panel tiene sus propios ID. **Solo desactivar:** entrada Shelly desactivada, ajusta las automatizaciones a mano.",
+        "data": {
+          "mode": "Entidades Shelly"
+        }
+      },
+      "selfcheck": {
+        "title": "Autodiagnóstico de {display}",
+        "description": "{result}\n\nEl autodiagnóstico se puede repetir en cualquier momento en HA Panel › pantalla › Sistema › Autodiagnóstico.",
+        "data": {
+          "again": "Comprobar de nuevo"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "HA Panel ya está configurado."
+      "single_instance_allowed": "HA Panel ya está configurado.",
+      "already_configured": "Esta pantalla ya está gestionada.",
+      "no_hub": "Configura primero HA Panel (Añadir integración › HA Panel).",
+      "missing": "La pantalla ya no está en la integración Shelly.",
+      "missing_login": "{display} ya no espera aprobación (¿desconectada?). Volverá a aparecer cuando la app se registre.",
+      "rejected": "{display} fue rechazada. Puede volver a registrarse tras reiniciar Home Assistant.",
+      "no_dashboard": "No hay ningún panel con URL propia.",
+      "install_failed": "La instalación en {display} falló: {error}",
+      "not_online": "HA Panel se configuró en {display}, pero la app aún no se ha conectado. Revisa la pantalla; aparece en la barra lateral en cuanto se conecte.",
+      "display_ready": "{display} está lista. Ajustes: barra lateral HA Panel."
+    },
+    "flow_title": "{name}",
+    "progress": {
+      "pair": "Conectando con {display} por adb. Si la pantalla pregunta «¿Permitir depuración USB?», marca «Permitir siempre» y pulsa «Permitir» (espera hasta 60 s).",
+      "install": "Instalando HA Panel en {display} (transferir APK, pantalla de inicio, permisos) – tarda hasta dos minutos.",
+      "wait": "Esperando a que HA Panel en {display} se conecte (hasta tres minutos)."
+    },
+    "error": {
+      "unreachable": "El puerto adb sigue sin responder.",
+      "invalid_host": "Dirección IP no válida.",
+      "invalid_port": "Introduce un puerto de 1024 a 65535."
     }
   },
   "entity": {
@@ -1023,6 +1108,15 @@
       "unreachable": "El puerto adb sigue sin estar accesible.",
       "invalid_host": "No es una dirección IP válida.",
       "invalid_port": "Introduce un puerto de 1024 a 65535."
+    }
+  },
+  "selector": {
+    "takeover": {
+      "options": {
+        "take_over": "Adoptar (recomendado)",
+        "parallel": "En paralelo",
+        "disable": "Solo desactivar la entrada Shelly"
+      }
     }
   }
 }

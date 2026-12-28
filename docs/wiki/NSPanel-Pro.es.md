@@ -18,8 +18,8 @@ HA Panel funciona en el NSPanel Pro 86 y 120 (Gen1) y en el 86 Gen2. eWeLink sig
 
 | Si … | entonces … |
 |---|---|
-| se despierta solo demasiado a menudo | sube el **umbral de acercamiento** (entidad numérica, 20 por defecto, 5–500) |
-| no se despierta cuando te acercas | baja el **umbral de acercamiento** |
+| se despierta solo demasiado a menudo | sube el **Umbral de proximidad** (entidad numérica, 20 por defecto, 5–500) |
+| no se despierta cuando te acercas | baja el **Umbral de proximidad** |
 | quieres volver a eWeLink | *Sistema › Mantenimiento remoto* › **Cambiar a eWeLink** |
 | eWeLink/MQTT debe quedarse con los relés del Gen2 | desmarca los relés en *Hardware* |
 | informas de un problema | página del dispositivo › ⋮ › **Descargar diagnósticos** y adjunta el archivo |
@@ -50,7 +50,7 @@ Probado por usuarios con equipos reales ([#15](https://github.com/chochb/HA-Pane
 <summary>Acercamiento e informe de hardware</summary>
 
 - El sensor de acercamiento mide luz reflejada, no distancia. HA Panel aprende el nivel en reposo y cuenta como «cerca»
-  cuando el valor sube el **umbral de acercamiento**. Los diagnósticos muestran el nivel en reposo actual.
+  cuando el valor sube el **Umbral de proximidad**. Los diagnósticos muestran el nivel en reposo actual.
 - El archivo de diagnósticos contiene el informe de hardware: datos de compilación de Android, sensores, nodos de
   retroiluminación/LED/GPIO/entrada y apps de inicio. Sin direcciones IP o MAC, claves ni tokens.
 

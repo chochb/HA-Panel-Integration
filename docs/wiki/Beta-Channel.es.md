@@ -2,7 +2,7 @@
 
 Las versiones nuevas salen primero como **beta**. Eliges por pantalla si recibe betas; la integración tiene su propio interruptor.
 
-![Beta y estable](../images/wiki/beta-flow.svg)
+![Beta y estable](../images/wiki/beta-flow.es.svg)
 
 ## Configuración
 

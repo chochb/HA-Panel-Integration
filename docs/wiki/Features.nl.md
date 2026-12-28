@@ -24,7 +24,7 @@ Wat het display naast het dashboard biedt: hardware (relais, sensoren, knoppen),
 | dat de ingebouwde temperatuur klopt met mijn thermometer | **Temperatuurcorrectie** onder *Sensoren*, bijv. −3,5 °C |
 | dat de SW-ingang relais 1 schakelt | gebied *Gebaren en knoppen* › ingang › *Entiteit schakelen* |
 | dat een LED van een XL-knop toont dat het alarm aan staat | *Knop-LED n* schakelen in een automatisering |
-| dat spraak 's nachts niet reageert | *Gepauzeerd*, bij voorkeur in de modus *Sleep* |
+| dat spraak 's nachts niet reageert | *Gepauzeerd*, bij voorkeur in de modus *Slapen* |
 | te vaak „geen tekst herkend” | **Microfoonvolume** 2× tot 4× (kaart *Microfoon*) |
 | dat antwoorden eerder beginnen | een assistent die streamt (LLM + streaming-TTS, bijv. HA Cloud of Piper) |
 | „Zet een pastatimer van 8 minuten” | werkt zodra spraak aan staat, zie [Timers](Notifications.nl.md#timers) |

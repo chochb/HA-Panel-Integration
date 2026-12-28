@@ -2,15 +2,17 @@
 
 Enviar mensajes, barras de progreso, cuentas atrás y tarjetas a una pantalla, como a la app Companion de Home Assistant. Los temporizadores por voz, gesto o automatización aparecen igual.
 
-![Una actividad en vivo se desliza y sigue como insignia pulsante](https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/images/live-badges.svg)
+![Una actividad en vivo se desliza y sigue como insignia pulsante](../images/wiki/live-badges.es.svg)
 
 <a id="quick-start"></a>
 ## Configurar
 
 ![Área Temporizadores y actividades en vivo en HA Panel](../images/wiki/badges-setup.es.jpg)
 
-1. **HA Panel** › pantalla › área **Temporizadores y actividades en vivo**: elegir cómo se ven los temporizadores y las actividades en vivo (tarjetas **Temporizador** e **Insignias en vivo**).
-2. Enviar un primer mensaje con la acción `notify.hapanel_<pantalla>` (varias pantallas o áreas: `hapanel.notify`):
+1. **HA Panel** › pantalla › área **Temporizadores y actividades en vivo**.
+2. Tarjeta **Temporizador**: qué hace tocar un temporizador, sonido y mensaje al terminar.
+3. Tarjeta **Insignias en vivo**: actividades en vivo como barra o insignia, solo con presencia.
+4. Enviar un primer mensaje con la acción `notify.hapanel_<pantalla>` (varias pantallas o áreas: `hapanel.notify`):
    ```yaml
    action: notify.hapanel_cocina
    data:
@@ -20,8 +22,8 @@ Enviar mensajes, barras de progreso, cuentas atrás y tarjetas a una pantalla, c
        tag: timbre
        notification_icon: mdi:doorbell
    ```
-3. Volver a enviar con el mismo `tag` = actualizar; `message: clear_notification` (con el `tag`) la quita.
-4. ¿Sin YAML? Crear un script a partir del [blueprint](#blueprint).
+5. Volver a enviar con el mismo `tag` = actualizar; `message: clear_notification` (con el `tag`) la quita.
+6. ¿Sin YAML? Crear un script a partir del [blueprint](#blueprint).
 
 Las automatizaciones para `notify.mobile_app_*` funcionan con pocos o ningún cambio.
 

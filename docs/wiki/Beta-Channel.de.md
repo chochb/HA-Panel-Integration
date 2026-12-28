@@ -2,7 +2,7 @@
 
 Neue Versionen erscheinen zuerst als **Beta**. Je Display wählst du, ob es Betas bekommt; die Integration hat einen eigenen Schalter.
 
-![Beta und Stabil](../images/wiki/beta-flow.svg)
+![Beta und Stabil](../images/wiki/beta-flow.de.svg)
 
 ## Einrichten
 

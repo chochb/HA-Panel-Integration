@@ -2,7 +2,7 @@
 
 Instala la integración una vez; después cada pantalla se configura con un asistente en Home Assistant.
 
-![Asistente de configuración](../images/wiki/install-wizard.svg)
+![Asistente de configuración](../images/wiki/install-wizard.es.svg)
 
 ## Configuración
 

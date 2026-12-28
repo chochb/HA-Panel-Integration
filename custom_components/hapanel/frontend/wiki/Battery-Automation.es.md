@@ -2,7 +2,7 @@
 
 Mantiene la batería de una tableta entre **20 % y 80 %**, para que no envejezca por estar siempre cargando.
 
-![Rango de batería](../images/wiki/battery-range.svg)
+![Rango de batería](../images/wiki/battery-range.es.svg)
 
 ## Configuración
 

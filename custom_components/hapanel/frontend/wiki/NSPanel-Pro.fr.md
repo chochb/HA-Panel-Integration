@@ -18,8 +18,8 @@ HA Panel fonctionne sur les NSPanel Pro 86 et 120 (Gen1) et le 86 Gen2. eWeLink 
 
 | Si … | alors … |
 |---|---|
-| il se réveille trop souvent tout seul | augmentez le **seuil d’approche** (entité nombre, 20 par défaut, 5–500) |
-| il ne se réveille pas quand vous approchez | baissez le **seuil d’approche** |
+| il se réveille trop souvent tout seul | augmentez le **Seuil de proximité** (entité nombre, 20 par défaut, 5–500) |
+| il ne se réveille pas quand vous approchez | baissez le **Seuil de proximité** |
 | vous voulez retrouver eWeLink | *Système › Maintenance à distance* › **Passer à eWeLink** |
 | eWeLink/MQTT doit garder les relais Gen2 | décochez les relais sous *Matériel* |
 | vous signalez un problème | page de l’appareil › ⋮ › **Télécharger les diagnostics** et joignez le fichier |
@@ -50,7 +50,7 @@ Testé par des utilisateurs sur de vrais appareils ([#15](https://github.com/cho
 <summary>Approche et rapport matériel</summary>
 
 - Le capteur d’approche mesure la lumière réfléchie, pas une distance. HA Panel apprend le niveau au repos et considère
-  « proche » quand la valeur monte du **seuil d’approche**. Les diagnostics montrent le niveau au repos actuel.
+  « proche » quand la valeur monte du **Seuil de proximité**. Les diagnostics montrent le niveau au repos actuel.
 - Le fichier de diagnostics contient le rapport matériel : données de build Android, capteurs, nœuds rétroéclairage/LED/GPIO/entrée
   et apps d’accueil. Pas d’adresses IP ou MAC, de clés ni de jetons.
 
