@@ -27,6 +27,7 @@ from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
 
+from . import timer_names
 from .ha_compat import display_device
 
 _LOGGER = logging.getLogger(__name__)
@@ -207,7 +208,7 @@ class VoiceTimerEnd:
             left = int(item.remaining_at(dt_util.utcnow()).total_seconds())
         except (AttributeError, TypeError, ValueError):
             left = 0
-        get_mirror(self.hass).update(dev_id, mirror_ev, str(item.timer_id), item.name or "",
+        get_mirror(self.hass).update(dev_id, mirror_ev, str(item.timer_id), timer_names.clean(item.name),
                                      int(item.total_duration.total_seconds()) if item.total_duration else 0, left,
                                      str(getattr(item, "status", "active")) == "active", entity_id)
         notifier = get_notifier(self.hass)
@@ -218,14 +219,14 @@ class VoiceTimerEnd:
         if kind != "finished":
             return
         total_s = int(item.total_duration.total_seconds()) if item.total_duration else 0
-        fire_finished(self.hass, dev_id, item.name or "", total_s, "voice", str(item.timer_id))
+        fire_finished(self.hass, dev_id, timer_names.clean(item.name), total_s, "voice", str(item.timer_id))
         from . import assist_satellite
 
         cfg = assist_satellite.config(self.hub.devices.get(dev_id) or {})
         if not cfg.get("timer_end", True):
             return
         total = total_s
-        name = item.name or ""
+        name = timer_names.clean(item.name)
         lang = (self.hass.config.language or "en").split("-")[0]
         ended = LABELS.get(lang, LABELS["en"])[3]
         title = f"{name} · {ended}" if name else f"Timer · {ended}"

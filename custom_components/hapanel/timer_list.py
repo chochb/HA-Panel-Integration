@@ -20,6 +20,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
+from . import timer_names
 from .const import SIGNAL_DEVICE_UPDATE
 from .entity import DisplayEntity, async_setup_display_platform
 
@@ -45,7 +46,7 @@ def timer_json(item: Any, now: Any = None) -> dict[str, Any]:
     """Timer im Format der App (voice_timer)."""
     now = now or dt_util.utcnow()
     total = int(item.total_duration.total_seconds()) if item.total_duration else 0
-    return {"id": str(item.timer_id), "name": item.name or "", "total": total,
+    return {"id": str(item.timer_id), "name": timer_names.clean(item.name), "total": total,
             "left": max(0, int(item.remaining_at(now).total_seconds())),
             "active": str(getattr(item.status, "value", item.status)) == "active"}
 

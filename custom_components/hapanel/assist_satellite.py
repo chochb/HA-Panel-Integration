@@ -48,6 +48,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from . import timer_names
 from .const import DOMAIN, SIGNAL_DEVICE_UPDATE
 from .entity import DisplayEntity, async_setup_display_platform
 
@@ -395,7 +396,7 @@ class VoiceSatellite(DisplayEntity, assist_satellite.AssistSatelliteEntity):
 
     @staticmethod
     def _timer_json(t: intent.TimerInfo) -> dict[str, Any]:
-        return {"id": t.id, "name": t.name or "", "total": int(t.seconds), "left": max(0, int(t.seconds_left)),
+        return {"id": t.id, "name": timer_names.clean(t.name), "total": int(t.seconds), "left": max(0, int(t.seconds_left)),
                 "active": bool(t.is_active)}
 
     @callback
