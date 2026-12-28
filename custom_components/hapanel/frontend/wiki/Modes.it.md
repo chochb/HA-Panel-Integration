@@ -24,7 +24,7 @@ Nome, icona, colore e programma valgono per tutti i display; cosa cambia una mod
 | buio e silenzio di notte | *Sonno* con programma, p. es. 22:00–07:00 |
 | niente banner durante un film | *Non disturbare* per 3 ore (*Panoramica › Attuale › Per un periodo*) |
 | il display della camera scuro quando vado a letto | automazione con `hapanel.set_mode` (esempio sotto) |
-| che un timer resti silenzioso in *Sonno* | in *Sonno*: **Suono a fine timer** *Spento* (area *Timer e attività live*) |
+| che un timer resti silenzioso in *Sonno* | in *Sonno*: **I timer suonano su** *Da nessuna parte* (scheda *Timer · Suoneria*, riga *Suona su*) |
 | vedere la modalità attiva sul salvaschermo | *Timer e attività live* › *Nello screensaver* › **Icona della modalità** |
 
 ## Cambiare modalità
@@ -69,7 +69,7 @@ La **panoramica** della modalità contiene nome, icona, colore, programma, *Elim
 | Schermo | luminosità, luminosità automatica, spegnimento automatico e tempo, riattivazione al tocco/avvicinamento, vista iniziale |
 | Salvaschermo | acceso/spento, contenuto, tempo, luminosità, cambio immagine, effetti meteo |
 | Notifiche | azione, silenzia, badge live, badge live sul salvaschermo |
-| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono di attivazione, suono dopo aver parlato, voce in pausa, suono a fine timer |
+| Suono e voce | suono al tocco, assistente vocale, parola di attivazione, suono di attivazione, suono dopo aver parlato, voce in pausa, i timer suonano su |
 | Aspetto | chiaro/scuro, tema, barra del titolo, plancia |
 | Presenza | cosa fa lo schermo quando qualcuno arriva o se ne va |
 
@@ -77,6 +77,6 @@ Tasti e gesti sono uguali in tutte le modalità.
 
 **Voce in pausa** invece di *assistente vocale spento*: il display non ascolta, non suona e non si illumina, ma satellite e dispositivo ESPHome restano, riprendere non richiede configurazione. Annunci e timer continuano a funzionare. *Non disturbare* e *Sonno* la usano.
 
-**I timer suonano in ogni modalità**, come una sveglia: un timer scaduto suona e riattiva il display anche con le notifiche silenziate, purché il display abbia un *Suono a fine timer*. Impostarlo su *Spento* in una modalità per tenerla silenziosa.
+**I timer suonano in ogni modalità**, come una sveglia: un timer scaduto suona e riattiva il display anche con le notifiche silenziate, come impostato in *Suona su*. Di serie *Non disturbare* e *Sonno* non cambiano nulla. **I timer suonano su** per modalità, con gli stessi termini della scheda *Timer · Suoneria*: *Da nessuna parte* (display e altoparlante muti, la notifica compare comunque), *Display* (l’altoparlante resta muto), *Altoparlante* o *Entrambi*. Alla fine della modalità torna a valere l’impostazione di *Standard*, con la suoneria scelta. Le modalità di 3.2.8b1–rc4 con *Suono a fine timer: spento* continuano a funzionare e silenziano solo il display.
 
 </details>

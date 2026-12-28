@@ -246,9 +246,11 @@ def ring_at_changes(choice: str, cfg: dict[str, Any]) -> dict[str, Any]:
     if choice not in RING_AT:
         raise ValueError(f"timer_ring_at must be one of {RING_AT}")
     tone = str(cfg.get("timer_sound") or "default")
+    # ab 3.2.8rc5: „Nirgends“ merkt sich den Klingelton (timer_sound_keep), damit er danach – z. B. wenn ein Modus wie
+    # Schlafen endet – wiederkommt statt des Systemtons
     if choice == "none":
-        return {"timer_sound": "off", "speaker_timer": "display"}
-    keep = tone if tone != "off" else "default"
+        return {"timer_sound": "off", "speaker_timer": "display", **({"timer_sound_keep": tone} if tone != "off" else {})}
+    keep = tone if tone != "off" else str(cfg.get("timer_sound_keep") or "default")
     if choice == "display":
         return {"timer_sound": keep, "speaker_timer": "display"}
     return {"timer_sound": keep, "speaker_timer": choice}

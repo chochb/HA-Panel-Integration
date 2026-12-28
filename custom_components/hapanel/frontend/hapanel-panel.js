@@ -145,7 +145,7 @@ const MODE_KEYS = { brightness: "Helligkeit", auto_brightness: "Automatische Hel
   wake_on_touch: "Berührung", proximity_action: "Annäherung", home_on_wake: "Startseite", saver_enabled: "Bildschirmschoner", saver_content: "Schoner-Inhalt",
   saver_after: "Schoner nach", saver_dim: "Schoner-Helligkeit", saver_photo_interval: "Bildwechsel", saver_weather_fx: "Wetter-Effekte",
   notification_action: "Mitteilung", notify_mute: "Mitteilungen stumm", live_badges: "Live-Badges", live_saver: "Live-Badges im Schoner",
-  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_pause: "Sprache pausiert", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort", voice_think_tone: "Ton nach dem Sprechen", voice_timer_sound: "Ton bei Timer-Ende",
+  touch_sound: "Tippton", animations: "Animationen", sub_back: "Zurück-Knopf auf Unterseiten", sub_back_views: "Zurück-Knopf je Unterseite", popup: "Pop-ups", voice_assistant: "Sprachassistent", voice_pause: "Sprache pausiert", voice_wake_word: "Aktivwort", voice_sound: "Ton beim Aktivwort", voice_think_tone: "Ton nach dem Sprechen", voice_timer_sound: "Ton bei Timer-Ende", voice_timer_ring_at: "Timer klingeln auf",
   theme_mode: "Hell/Dunkel", theme: "Theme", header: "Titelleiste", dashboard: "Dashboard", presence_absent: "Bei Abwesenheit", presence_present: "Bei Anwesenheit" };
 const MODE_OPT = { clock: "Uhr", photos: "Fotos", dashboard: "Dashboard", off: "Aus", none: "Nichts", saver: "Bildschirmschoner", on: "Dashboard" };
 const MODE_COLORS = ["#7e57c2", "#5e35b1", "#1e88e5", "#00897b", "#43a047", "#fb8c00", "#e53935", "#757575"];
@@ -2808,6 +2808,8 @@ class HaPanelPanel extends HTMLElement {
     // ab 3.2.8rc4: Ton nach dem Sprechen
     if (key === "voice_think_tone") return { off: this._t("Aus"), ack: this._t("Verstanden"), soft: this._t("Sanft"), blip: this._t("Blip"),
       chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick") }[v] || String(v);
+    // ab 3.2.8rc5: „Klingelt auf“ je Modus (Begriffe wie Timer · Klingeln)
+    if (key === "voice_timer_ring_at") return { none: this._t("Nirgends"), display: this._t("Display"), speaker: this._t("Lautsprecher"), both: this._t("Beide") }[v] || String(v);
     if (key === "voice_timer_sound") return { off: this._t("Aus"), default: this._t("Systemton"), alarm: this._t("Wecker"), blip: this._t("Blip"),
       chime: this._t("Zwei-Ton-Gong"), computer: this._t("Computer"), robot: this._t("Roboter"), click: this._t("Klick"), voice_pe: "Voice PE",
       custom: this._t("Eigene Tondatei") }[v] || (String(v).charAt(0).toUpperCase() + String(v).slice(1));
@@ -2961,10 +2963,22 @@ class HaPanelPanel extends HTMLElement {
     }
     // modusfähige Einstellungen dieses Bereichs, die keine eigene Zeile haben (z. B. Mitteilungen stumm), in einer Extra-Karte
     const groups = { screen: ["screen", "presence"], saver: ["saver"], dash: ["look", "dashboard"], badges: ["notify"], voice: ["sound"] }[area] || [];
-    const rest = cat.filter((it) => groups.includes(it.group) && !ctx.seen.has(it.key));
+    // ab 3.2.8rc5: „Ton bei Timer-Ende“ ist durch „Timer klingeln auf“ ersetzt – nur noch zeigen, wenn der Modus ihn schon setzt
+    const rest = cat.filter((it) => groups.includes(it.group) && !ctx.seen.has(it.key)
+      && (it.key !== "voice_timer_sound" || this._modeEff(d, m, it.key) !== undefined));
     const extra = rest.length ? this._modeBuild(() => this._card(this._t("Weitere Einstellungen des Modus"), { help: this._t("Modusfähige Einstellungen, die sonst keine eigene Zeile haben") },
       ...rest.map((it) => this._modeItemRow(d, m, it, ws)))) : null;
     return [[err, ...left], [...right, extra]];
+  }
+
+  /** ab 3.2.8rc5: setzt der Modus (aus 3.2.8b1–rc4) „Ton bei Timer-Ende“ abweichend? Dann bleibt die alte Moduszeile sichtbar;
+   *  sonst ist sie durch „Timer klingeln auf“ ersetzt und fehlt auch unter „Weitere Einstellungen des Modus“. */
+  _modeOldTone(d) {
+    const c = this._modeCtx;
+    if (!c) return false;
+    if (this._modeEff(d, c.m, "voice_timer_sound") !== undefined) return true;
+    c.seen.add("voice_timer_sound");
+    return false;
   }
 
   /** Wert, den der Modus für key setzt (eigene Ebene zuerst), undefined = wie Standard. */
@@ -3718,7 +3732,7 @@ class HaPanelPanel extends HTMLElement {
       "saver.change_weather": t("Bei Wetterwechsel"), "saver.photo_transition": t("Übergang"), "saver.transition_ms": t("Übergangsdauer"), "saver.backdrop": t("Hinterlegung"),
       "saver.backdrop_opacity": t("Deckkraft der Hinterlegung"), "saver.weather_fx": t("Bewegtes Wetter"), "saver.*": t("Bildschirmschoner"),
       "voice.enabled": t("Sprachassistent"), "voice.wake_word": t("Aktivwort"), "voice.wake_word_2": t("Zweites Aktivwort"), "voice.sensitivity": t("Empfindlichkeit"),
-      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.think_tone": t("Ton nach dem Sprechen"), "voice.think_tone_volume": c("Ton nach dem Sprechen", "Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.timer_mirror": t("Timer anderer Displays zeigen"), "voice.timer_mirror_presence": t("Nur bei Anwesenheit klingeln"), "voice.timer_mirror_room": t("Raum ansagen"), "voice.timer_end": t("Mitteilung bei Timer-Ende"),"voice.timer_sound": t("Klingelton"), "voice.timer_ring": t("Klingeldauer"), "voice.timer_sound_url": t("Eigene Tondatei"), "voice.timer_edge": t("Leuchtrand am Timer-Ende"), "voice.color": t("Farbe"),
+      "voice.sound": t("Ton beim Aktivwort"), "voice.tone": t("Ton"), "voice.tone_volume": t("Lautstärke"), "voice.think_tone": t("Ton nach dem Sprechen"), "voice.think_tone_volume": c("Ton nach dem Sprechen", "Lautstärke"), "voice.visual": t("Optischer Hinweis"), "voice.timer_mirror": t("Timer anderer Displays zeigen"), "voice.timer_mirror_presence": t("Nur bei Anwesenheit klingeln"), "voice.timer_origin_presence": t("Eigene Timer: hier nur bei Anwesenheit klingeln"), "voice.timer_mirror_room": t("Raum ansagen"), "voice.timer_end": t("Mitteilung bei Timer-Ende"),"voice.timer_sound": t("Klingelton"), "voice.timer_ring": t("Klingeldauer"), "voice.timer_sound_url": t("Eigene Tondatei"), "voice.timer_edge": t("Leuchtrand am Timer-Ende"), "voice.color": t("Farbe"),
       "voice.sensitivity_2": c("Zweites Aktivwort", "Empfindlichkeit"), "voice.tone_2": c("Zweites Aktivwort", "Ton"), "voice.tone_volume_2": c("Zweites Aktivwort", "Lautstärke"),
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
@@ -4759,6 +4773,18 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // ab 3.2.8rc4: Timer anderer Dienste – Entitäten wählen; HA Panel erkennt die Form (timer_sources.py)
+  // ab 3.2.8rc5: Auswahl nur Timer-Entitäten (wie timer_sources.selectable); Endzeiten nur über den Karten-Import
+  _isTimerEntity(eid) {
+    const dom = eid.split(".")[0];
+    if (dom === "timer" || dom === "timer_list") return true;
+    const a = this._hass.states[eid]?.attributes || {};
+    return ["timers", "sorted_active", "sorted_paused", "active_timers"].some((k) => {
+      let v = a[k];
+      if (typeof v === "string" && /^[[{]/.test(v)) { try { v = JSON.parse(v); } catch (e) { return false; } }
+      return Array.isArray(v) || (v !== null && typeof v === "object");
+    });
+  }
+
   _timerSourceKind(eid) {
     const st = this._hass.states[eid];
     if (!st) return this._t("nicht gefunden");
@@ -4782,7 +4808,7 @@ class HaPanelPanel extends HTMLElement {
       put([...srcs, ...add]);
       this._toast(this._t("{0} übernommen", add.length));
     }).catch((e) => { this._msg = this._t("Fehler: {0}", e.message || e); this._render(); });
-    const rows = [this._row(this._t("Timer anderer Dienste"), { help: this._t("Timer, die nicht von HA Panel kommen, erscheinen hier wie eigene: Live-Aktivität, Badge, Meldung und Klingeln nach den Einstellungen dieses Displays. Geht mit jeder Entität: Timer-Helfer (timer.*) und Timer-Listen (timer_list.*, z. B. Voice PE) sind voll steuerbar (Pause, +5 Min, Restzeit, Stopp). Timer-Listen im Attribut (Google Home „…_timers“, Alexa Media „…_next_timer“, HOMEii) und Sensoren mit Endzeit oder Restzeit (Geschirrspüler, Backofen, Waschmaschine, 3D-Drucker …) werden angezeigt und klingeln; Google-Timer lassen sich auch stoppen. „Aus Dashboard-Karten übernehmen“ holt die Timer aus Karten wie der timer-bar-card samt ihren Einstellungen (start_time, end_time …).") },
+    const rows = [this._row(this._t("Timer anderer Dienste"), { help: this._t("Timer, die nicht von HA Panel kommen, erscheinen hier wie eigene: Live-Aktivität, Badge, Meldung und Klingeln nach den Einstellungen dieses Displays. Wählbar sind nur Timer-Entitäten: Timer-Helfer (timer.*) und Timer-Listen (timer_list.*, z. B. Voice PE) sind voll steuerbar (Pause, +5 Min, Restzeit, Stopp); Timer-Listen im Attribut (Google Home „…_timers“, Alexa Media „…_next_timer“, HOMEii) werden angezeigt und klingeln, Google-Timer lassen sich auch stoppen. Endzeiten von Geräten (Geschirrspüler, Backofen, 3D-Drucker …) kommen über „Aus Dashboard-Karten übernehmen“ aus Karten wie der timer-bar-card samt ihren Einstellungen (start_time, end_time …).") },
       this._el("button", { class: "t", onclick: fromCards }, this._t("Aus Dashboard-Karten übernehmen")), wiki("Notifications#timers-of-other-services"))];
     for (const src of srcs) {
       rows.push(this._sub(this._row(name(src.entity), { status: this._timerSourceKind(src.entity) },
@@ -4790,7 +4816,7 @@ class HaPanelPanel extends HTMLElement {
     }
     if (srcs.length < 20) {
       rows.push(this._sub(this._row(this._t("Timer hinzufügen"), {},
-        this._entityPicker("", { filter: (id) => !srcs.some((x) => x.entity === id) }, (x) => { if (x) put([...srcs, { entity: x }]); }))));
+        this._entityPicker("", { filter: (id) => this._isTimerEntity(id) && !srcs.some((x) => x.entity === id) }, (x) => { if (x) put([...srcs, { entity: x }]); }))));
     }
     return rows;
   }
@@ -4823,7 +4849,7 @@ class HaPanelPanel extends HTMLElement {
     const raw = v.speaker_timer || "display";
     const ra = raw === "display" ? (sound === "off" ? "none" : "display") : raw === "both" && sound !== "off" ? "both" : "speaker";
     const spk = ra === "speaker" || ra === "both";
-    const modes = !!this._modeCtx;  // Modus-Ebene: Zeile „Ton bei Timer-Ende“ des Modus statt Klingelton
+    const modes = !!this._modeCtx;  // Modus-Ebene: „Klingelt auf“ als Moduszeile; Klingelton gilt für alle Modi (ab 3.2.8rc5)
     // ab 3.2.8b3: Tippen auf den Timer je Panel (wie Tippen auf Wiedergabe), Schlüssel in badges (timer_tap/_card/_path)
     const tapT = this._tapTile("timer", d, d.badges || {}, (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes }));
     const srcs = Array.isArray(v.timer_sources) ? v.timer_sources : [];
@@ -4837,6 +4863,9 @@ class HaPanelPanel extends HTMLElement {
       // ab 3.2.8rc2: Timer anderer Displays klingeln hier nur, wenn die Anwesenheit des Displays jemanden erkennt
       v.timer_mirror || srcs.length ? this._sub(this._row(this._t("Nur bei Anwesenheit klingeln"), { help: this._t("Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.") },
         this._toggle(v.timer_mirror_presence !== false, (x) => save({ timer_mirror_presence: x })), wiki("Notifications#timers"))) : null,
+      // ab 3.2.8rc5: eigene Timer hier still, wenn niemand da ist und ein anderes Display wegen Anwesenheit klingelt
+      this._row(this._t("Eigene Timer: hier nur bei Anwesenheit klingeln"), { help: this._t("Läuft ein Timer ab, der auf diesem Display gestartet wurde, und ist hier laut Anwesenheit niemand da, bleibt dieses Display (und sein Lautsprecher) still – aber nur, wenn mindestens ein anderes Display klingelt, weil dort jemand da ist. Sonst klingelt es hier wie immer. Betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Gilt für Timer aus Sprache, Automationen und Timer-Liste; Timer, die die App ohne Home Assistant startet, klingeln hier immer.") },
+        this._toggle(!!v.timer_origin_presence, (x) => save({ timer_origin_presence: x })), wiki("Notifications#timers")),
       // ab 3.2.8rc2: Lautsprecher sagt bei Timern anderer Displays den Raum an („Der Timer … in der Küche ist abgelaufen“)
       (v.timer_mirror || srcs.length) && spk ? this._sub(this._row(this._t("Raum ansagen"), { help: this._t("Läuft der Timer eines anderen Displays ab, sagt der Lautsprecher dieses Displays an, wo er lief, z. B. „Der Timer Pizza in der Küche ist abgelaufen“. Das Klingeln wird während der Ansage leiser. Raum = Bereich des Displays in Home Assistant, sonst sein Name.") },
         this._toggle(v.timer_mirror_room !== false, (x) => save({ timer_mirror_room: x })))) : null,
@@ -4853,14 +4882,15 @@ class HaPanelPanel extends HTMLElement {
       const listen = this._el("button", { class: "t", title: ra === "speaker" ? this._t("Auf dem Lautsprecher abspielen") : this._t("Auf dem Display abspielen"),
         onclick: () => (ra === "speaker" && v.speaker ? previewSpeaker(sound) : preview(sound)) }, this._t("Anhören"));
       r.append(...[
-        this._wide(this._row(this._t("Klingelt auf"), { help: this._t("Nirgends: nur die Meldung, z. B. wenn eine Automation den Ton übernimmt. Display: Ton am Display. Lautsprecher: nur der Lautsprecher klingelt, das Display bleibt still; ist er nicht erreichbar, klingelt das Display. Beide: gleichzeitig. Ein Modus mit „Ton bei Timer-Ende: Aus“ macht nur das Display still.") },
-          this._seg(ra, [["none", this._t("Nirgends")], ["display", this._t("Display")], ["speaker", this._t("Lautsprecher")], ["both", this._t("Beide")]], (x) => save({ timer_ring_at: x }), true))),
+        // ab 3.2.8rc5: je Modus einstellbar (Modus-Ebene: Moduszeile „Timer klingeln auf“, z. B. Schlafen: Nirgends)
+        this._eyed(this._wide(this._row(this._t("Klingelt auf"), { help: this._t("Nirgends: nur die Meldung, z. B. wenn eine Automation den Ton übernimmt. Display: Ton am Display. Lautsprecher: nur der Lautsprecher klingelt, das Display bleibt still; ist er nicht erreichbar, klingelt das Display. Beide: gleichzeitig. Je Modus einstellbar: oben die Pille „Einstellungen für“ auf den Modus stellen, z. B. Schlafen: Nirgends. Ab Werk klingeln Timer in jedem Modus.") },
+          this._seg(ra, [["none", this._t("Nirgends")], ["display", this._t("Display")], ["speaker", this._t("Lautsprecher")], ["both", this._t("Beide")]], (x) => save({ timer_ring_at: x }), true))), d, "voice_timer_ring_at"),
         spk ? this._sub(this._speakerRow(d)) : null,
         // ab 3.2.8rc3: Lautsprecher klingelt mit eigener Lautstärke, danach wieder wie vorher
         spk && v.speaker ? this._sub(this._row(this._t("Klingellautstärke"), { help: this._t("Lautstärke des Lautsprechers, solange er klingelt. Danach stellt HA Panel die vorherige Lautstärke wieder her, auch nach Stopp am Display, per Sprache oder Siri; lief Musik, geht sie danach in der alten Lautstärke weiter. „Wie der Player“ lässt die Lautstärke unverändert.") },
           this._pick(String(v.speaker_ring_volume || 0), [["0", this._t("Wie der Player")], ...[20, 30, 40, 50, 60, 70, 80, 90, 100].map((x) => [String(x), x + " %"])], (x) => save({ speaker_ring_volume: Number(x) })))) : null,
-        ra !== "none" || modes ? this._eyed(this._row(this._t("Klingelton"), { help: this._t("Ein Ton für Display und Lautsprecher. Die Klingeltöne (Oxygen bis Voice PE) klingen überall gleich; bei den anderen spielt der Lautsprecher einen Gong. Eigene Tondatei: Adresse unter /local/ oder /media/. Per Augen-Symbol auch als Entität im Gerät.") },
-          tonePick, listen), d, "voice_timer_sound") : null,
+        ra !== "none" || modes ? (modes && !this._modeOldTone(d) ? (x) => x : (x) => this._eyed(x, d, "voice_timer_sound"))(this._row(this._t("Klingelton"), { help: this._t("Ein Ton für Display und Lautsprecher. Die Klingeltöne (Oxygen bis Voice PE) klingen überall gleich; bei den anderen spielt der Lautsprecher einen Gong. Eigene Tondatei: Adresse unter /local/ oder /media/. Per Augen-Symbol auch als Entität im Gerät.") },
+          tonePick, listen)) : null,
         ra !== "none" && sound === "custom" ? this._sub(this._row(this._t("Eigene Tondatei"), { help: this._t("Adresse einer Tondatei in Home Assistant, z. B. /local/sounds/klingel.mp3 (Ordner /config/www/sounds) oder /media/… Am Lautsprecher wird sie einzeln wiederholt.") },
           this._text(v.timer_sound_url || "", { placeholder: "/local/sounds/klingel.mp3" }, (x) => save({ timer_sound_url: x })))) : null,
         ra !== "none" ? this._eyed(this._row(this._t("Klingeldauer"), { help: this._t("Wie lange es klingelt: dreimal kurz, eine feste Dauer oder bis zur Bestätigung (höchstens 10 Minuten). Gilt für Display und Lautsprecher.") },
@@ -4876,7 +4906,7 @@ class HaPanelPanel extends HTMLElement {
         wiki("Notifications#timers")),
       this._bpRow("timer", this._t("Blueprint")));
     return [
-      this._sec(show, [...tapT.ids, "voice.timer_mirror", "voice.timer_sources", "voice.timer_mirror_presence", "voice.timer_mirror_room", "voice.timer_end", "voice.timer_edge"], this._t("Timer · Anzeige")),
+      this._sec(show, [...tapT.ids, "voice.timer_mirror", "voice.timer_sources", "voice.timer_mirror_presence", "voice.timer_origin_presence", "voice.timer_mirror_room", "voice.timer_end", "voice.timer_edge"], this._t("Timer · Anzeige")),
       this._sec(ringCard, ["voice.speaker_timer", "voice.speaker", "voice.timer_sound", "voice.timer_sound_url", "voice.timer_ring", "voice.speaker_timer_kind", "voice.speaker_timer_chime", "voice.speaker_ring_volume"], this._t("Timer · Klingeln")),
       start];
   }

@@ -60,8 +60,9 @@ class TimerMirror:
 
     @callback
     def update(self, origin: str, event: str, timer_id: str, name: str, total: int, left: int, active: bool,
-               entity: str = "") -> None:
-        """Stand eines Timers vom Ursprung (event started|updated|cancelled|finished) an die Spiegel weitergeben."""
+               entity: str = "") -> bool:
+        """Stand eines Timers vom Ursprung (event started|updated|cancelled|finished) an die Spiegel weitergeben.
+        Bei finished: True, wenn mindestens ein Spiegel-Display klingelt, weil dort jemand da ist (ab 3.2.8rc5)."""
         from .devices import display_name
 
         if event in ("cancelled", "finished"):
@@ -73,7 +74,7 @@ class TimerMirror:
                       "active": bool(active), "at": monotonic(), "entity": entity})
         targets = self.targets(origin)
         if not targets:
-            return
+            return False
         msg = {"type": "voice_timer", "event": event, "timer": self._json(timer_id, t),
                "origin": display_name(self.hass, origin)}
         if t.get("entity"):
@@ -82,7 +83,8 @@ class TimerMirror:
             if send := self.hub.online.get(d):
                 send(msg)
         if event == "finished":
-            self._end(origin, timer_id, t["name"], t["total"], targets)
+            return self._end(origin, timer_id, t["name"], t["total"], targets)
+        return False
 
     @callback
     def external(self, event: str, timer_id: str, source: str, item: Any, displays: list[str],
@@ -115,13 +117,15 @@ class TimerMirror:
         if event == "finished":
             self._end(origin, timer_id, t["name"], t["total"], list(displays), label=label)
 
-    def _end(self, origin: str, timer_id: str, name: str, total: int, targets: list[str], label: str = "") -> None:
+    def _end(self, origin: str, timer_id: str, name: str, total: int, targets: list[str], label: str = "") -> bool:
         """Ablaufmeldung an die Spiegel-Displays, jeweils nach deren Timer-Einstellungen.
 
         ab 3.2.8rc2: auch auf ihrem Lautsprecher (``speaker_timer``; ein gemeinsamer Lautsprecher klingelt nur einmal).
         Mit „Nur bei Anwesenheit klingeln“ (``timer_mirror_presence``, Standard an) und erkannter Abwesenheit
         (Anwesenheit des Displays) kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt
-        es dort ab dann mit. Ohne Anwesenheitsmelder gilt die normale Einstellung. Der Ursprung klingelt immer."""
+        es dort ab dann mit. Ohne Anwesenheitsmelder gilt die normale Einstellung. Der Ursprung klingelt, außer mit
+        „Hier nur bei Anwesenheit klingeln“ (``origin_quiet``). Rückgabe: ein Display klingelt wegen Anwesenheit."""
+        from . import timer_sounds
         from . import assist_satellite, voice_timer_end
         from .devices import display_name
 
@@ -131,6 +135,7 @@ class TimerMirror:
         message = (label or display_name(self.hass, origin)) + (f" · {voice_timer_end._fmt(total)}" if total else "")
         tag = voice_timer_end.end_tag(timer_id)
         shown = set() if origin.startswith(SOURCE) else {origin}
+        present_ring = False
         for d in targets:
             cfg = assist_satellite.config(self.hub.devices.get(d) or {})
             if not cfg.get("timer_end", True):
@@ -143,11 +148,31 @@ class TimerMirror:
                                                      "total": total, "title": title, "message": message,
                                                      "origin": origin}
             self._ring(d, tag, name, timer_id, total, title, message, ring=not quiet, origin=origin)
+            if not quiet and self._present(d) and timer_sounds.ring_at(cfg) != "none":
+                present_ring = True
         self.ended[tag] = shown
         while len(self.ended) > 50:
             self.ended.pop(next(iter(self.ended)))
         while len(self.quiet) > 50:
             self.quiet.pop(next(iter(self.quiet)))
+        return present_ring
+
+    def _present(self, dev_id: str) -> bool:
+        """Anwesenheit des Displays meldet ausdrücklich „jemand da“."""
+        watch = getattr(self.hub, "presence", None)
+        return watch is not None and watch.state.get(dev_id) is True
+
+    def origin_quiet(self, dev_id: str, cfg: dict[str, Any], present_ring: bool) -> bool:
+        """ab 3.2.8rc5: „Hier nur bei Anwesenheit klingeln“ – am Ursprung still, wenn dort niemand da ist UND ein anderes
+        Display wegen Anwesenheit klingelt. Sonst (Rückfall) klingelt der Ursprung wie bisher."""
+        return bool(cfg.get("timer_origin_presence")) and present_ring and self._absent(dev_id)
+
+    def hold(self, dev_id: str, tag: str, cfg: dict[str, Any], name: str, timer_id: str, total: int, title: str,
+             message: str) -> None:
+        """Still gekommene Ablaufmeldung am Ursprung merken: betritt jemand den Raum, klingelt es dort nach."""
+        self.quiet.setdefault(tag, {})[dev_id] = {"until": timer_sounds_until(self.hass, cfg), "name": name,
+                                                  "timer_id": timer_id, "total": total, "title": title,
+                                                  "message": message, "origin": ""}
 
     def _absent(self, dev_id: str) -> bool:
         """Anwesenheit des Displays sagt ausdrücklich „niemand da“ (ohne Melder/aus: nicht abwesend)."""

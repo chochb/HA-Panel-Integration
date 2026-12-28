@@ -97,9 +97,10 @@ Cartes **Minuteur · Affichage**, **Minuteur · Sonnerie** et **Minuteur · Dém
 | Afficher les minuteurs des autres écrans | même activité en direct avec le nom de l’écran ; les boutons agissent là où tourne le minuteur |
 | Minuteurs d’autres services | minuteurs qui ne viennent pas de HA Panel, p. ex. entrées minuteur, minuteurs Google Home ou Alexa, fin de programme d’appareils ; voir [plus bas](#timers-of-other-services) |
 | Sonner seulement en cas de présence | pour les minuteurs des autres écrans : sonne ici (et sur le haut-parleur de cet écran) seulement si la présence de l’écran voit quelqu’un ; sinon le message arrive sans son et se met à sonner si quelqu’un entre pendant que ça sonne encore. Sans présence : comme réglé. L’écran où tournait le minuteur sonne toujours |
+| Minuteurs d’ici : sonner ici seulement en cas de présence | pour les minuteurs lancés sur cet écran : si la présence ne détecte personne ici, l’écran et son haut-parleur restent silencieux – mais seulement si au moins un autre écran sonne parce que quelqu’un y est ; sinon il sonne ici comme d’habitude (repli). Si quelqu’un arrive pendant que ça sonne encore, ça sonne ici aussi. Les minuteurs lancés par l’app sans Home Assistant sonnent toujours ici. Désactivé par défaut |
 | Annoncer la pièce | pour les minuteurs des autres écrans : le haut-parleur de cet écran dit aussi où le minuteur tournait (« Le minuteur Pizza de la pièce Cuisine est terminé ») ; pièce = zone de l'écran, sinon son nom |
 | Notification à la fin du minuteur | message de fin sur l’écran ; le confirmer l’efface partout |
-| Sonne sur | *Nulle part* (seulement le message, p. ex. quand une automatisation gère le son), *Écran*, *Haut-parleur* (l'écran reste silencieux ; si le haut-parleur est injoignable, l'écran sonne) ou *Les deux*. Avec *Haut-parleur* et *Les deux*, le **haut-parleur** suit en dessous (proposé depuis l'économiseur musique). Un [mode](Modes.md) avec *Son en fin de minuteur : désactivé* ne rend muet que l'écran |
+| Sonne sur | *Nulle part* (seulement le message, p. ex. quand une automatisation gère le son), *Écran*, *Haut-parleur* (l'écran reste silencieux ; si le haut-parleur est injoignable, l'écran sonne) ou *Les deux*. Avec *Haut-parleur* et *Les deux*, le **haut-parleur** suit en dessous (proposé depuis l'économiseur musique). Réglable par [mode](Modes.md) (*Les minuteurs sonnent sur*, p. ex. *Sommeil* : *Nulle part*) ; par défaut, les minuteurs sonnent dans tous les modes |
 | Sonnerie | un seul son pour l'écran et le haut-parleur : son système, alarme, les sons de l'assistant vocal, les sonneries **Oxygen … Argon** (Android) et **Voice PE** ou un **fichier son personnel** (`/local/…`, `/media/…`). Les sonneries sonnent pareil partout ; pour les autres, le haut-parleur joue un carillon. *Écouter* le joue |
 | Durée de la sonnerie | court (3×), 30 s, 1, 2 ou 5 min, ou jusqu'à confirmation (10 min max.) ; écran et haut-parleur |
 | Bord lumineux à la fin du minuteur | le bord de l’écran pulse |
@@ -115,14 +116,14 @@ Pour les automatisations : événements `hapanel_timer_finished` (`device_id`, `
 
 ### Minuteurs d’autres services
 
-Sous **Minuteurs d’autres services**, vous choisissez des entités quelconques par écran. Leurs minuteurs s’affichent et se comportent alors comme ceux de HA Panel (activité en direct, badge, message de fin, sonnerie selon les réglages de cet écran, *Sonner seulement en cas de présence*, *Annoncer la pièce*). HA Panel reconnaît seul le type d’entité :
+Sous **Minuteurs d’autres services**, vous choisissez des entités minuteur par écran (minuteurs d’entraide, listes de minuteurs, capteurs avec liste de minuteurs). Leurs minuteurs s’affichent et se comportent alors comme ceux de HA Panel (activité en direct, badge, message de fin, sonnerie selon les réglages de cet écran, *Sonner seulement en cas de présence*, *Annoncer la pièce*). HA Panel reconnaît seul le type d’entité :
 
 | Entité | Exemples | Boutons |
 |---|---|---|
 | Entrée minuteur `timer.*` | entrées, automatisations | pause/reprise, +5 min, temps restant, arrêt |
 | Liste de minuteurs `timer_list.*` | Voice PE, satellites ESPHome, autres intégrations (HA 2026.12+) | ce que la liste permet |
 | Liste de minuteurs dans un attribut | Google Home `sensor.<piece>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | aucun ; Google : arrêt |
-| Heure de fin ou temps restant | capteurs d’horodatage (fin de programme lave-vaisselle, four), capteurs de durée, entités avec `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | aucun ; action d’arrêt propre en option |
+| Heure de fin ou temps restant | capteurs d’horodatage (fin de programme lave-vaisselle, four), capteurs de durée, entités avec `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | aucun ; action d’arrêt propre en option. Uniquement via *Reprendre des cartes du tableau de bord* |
 
 **Reprendre des cartes du tableau de bord** récupère ces entités dans vos tableaux de bord, avec les réglages de la [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Un minuteur est terminé quand il disparaît à son heure de fin ou que le service signale qu’il sonne ; s’il disparaît avant, il a été annulé. Les listes de minuteurs des écrans HA Panel ne sont pas proposées ici, elles passent par *Afficher les minuteurs des autres écrans*.
 

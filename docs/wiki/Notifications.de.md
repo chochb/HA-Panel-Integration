@@ -97,9 +97,10 @@ Karten **Timer · Anzeige**, **Timer · Klingeln** und **Timer · Starten** in *
 | Timer anderer Displays zeigen | gleiche Live-Aktivität mit Displayname; Tasten wirken dort, wo der Timer läuft |
 | Timer anderer Dienste | Timer, die nicht von HA Panel kommen, z. B. Timer-Helfer, Google-Home- oder Alexa-Timer, Programmende von Geräten; siehe [unten](#timers-of-other-services) |
 | Nur bei Anwesenheit klingeln | für Timer anderer Displays: klingelt hier (und auf dem Lautsprecher dieses Displays) nur, wenn die Anwesenheit des Displays jemanden sieht; sonst kommt die Meldung still und klingelt los, wenn jemand den Raum betritt, solange es noch klingelt. Ohne Anwesenheit: wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer |
+| Eigene Timer: hier nur bei Anwesenheit klingeln | für Timer, die auf diesem Display gestartet wurden: meldet die Anwesenheit hier niemand, bleiben Display und Lautsprecher still – aber nur, wenn mindestens ein anderes Display klingelt, weil dort jemand da ist; sonst klingelt es hier wie immer (Rückfall). Kommt jemand, solange es noch klingelt, klingelt es auch hier. Timer, die die App ohne Home Assistant startet, klingeln hier immer. Ab Werk aus |
 | Raum ansagen | für Timer anderer Displays: der Lautsprecher dieses Displays sagt dazu, wo der Timer lief („Der Timer Pizza in der Küche ist abgelaufen“); Raum = Bereich des Displays, sonst sein Name |
 | Mitteilung bei Timer-Ende | Ablaufmeldung am Display; Bestätigen räumt sie überall ab |
-| Klingelt auf | *Nirgends* (nur die Meldung, z. B. wenn eine Automation den Ton übernimmt), *Display*, *Lautsprecher* (das Display bleibt still; ist der Lautsprecher nicht erreichbar, klingelt das Display) oder *Beide*. Bei *Lautsprecher* und *Beide* darunter der **Lautsprecher** (Vorschlag aus dem Musik-Schoner). Ein [Modus](Modes.md) mit *Ton bei Timer-Ende: Aus* macht nur das Display still |
+| Klingelt auf | *Nirgends* (nur die Meldung, z. B. wenn eine Automation den Ton übernimmt), *Display*, *Lautsprecher* (das Display bleibt still; ist der Lautsprecher nicht erreichbar, klingelt das Display) oder *Beide*. Bei *Lautsprecher* und *Beide* darunter der **Lautsprecher** (Vorschlag aus dem Musik-Schoner). Je [Modus](Modes.md) einstellbar (*Timer klingeln auf*, z. B. *Schlafen*: *Nirgends*); ab Werk klingeln Timer in jedem Modus |
 | Klingelton | ein Ton für Display und Lautsprecher: Systemton, Wecker, die Töne des Sprachassistenten, die Klingeltöne **Oxygen … Argon** (Android) und **Voice PE** oder eine **eigene Tondatei** (`/local/…`, `/media/…`). Die Klingeltöne klingen überall gleich; bei den anderen spielt der Lautsprecher einen Gong. *Anhören* spielt ihn ab |
 | Klingeldauer | kurz (3×), 30 s, 1, 2 oder 5 min oder bis zur Bestätigung (höchstens 10 min); Display und Lautsprecher |
 | Leuchtrand am Timer-Ende | der Bildschirmrand pulsiert |
@@ -115,14 +116,14 @@ Für Automationen: Ereignisse `hapanel_timer_finished` (`device_id`, `display`, 
 
 ### Timer anderer Dienste
 
-Unter **Timer anderer Dienste** wählst du je Display beliebige Entitäten. Ihre Timer sehen dann aus und verhalten sich wie die eigenen von HA Panel (Live-Aktivität, Badge, Ablaufmeldung, Klingeln nach den Einstellungen dieses Displays, *Nur bei Anwesenheit klingeln*, *Raum ansagen*). HA Panel erkennt die Art der Entität selbst:
+Unter **Timer anderer Dienste** wählst du je Display Timer-Entitäten (Timer-Helfer, Timer-Listen, Sensoren mit Timer-Liste). Ihre Timer sehen dann aus und verhalten sich wie die eigenen von HA Panel (Live-Aktivität, Badge, Ablaufmeldung, Klingeln nach den Einstellungen dieses Displays, *Nur bei Anwesenheit klingeln*, *Raum ansagen*). HA Panel erkennt die Art der Entität selbst:
 
 | Entität | Beispiele | Tasten |
 |---|---|---|
 | Timer-Helfer `timer.*` | Helfer, Automationen | Pause/Fortsetzen, +5 Min, Restzeit, Stopp |
 | Timer-Liste `timer_list.*` | Voice PE, ESPHome-Satelliten, andere Integrationen (HA ab 2026.12) | was die Liste kann |
 | Timer-Liste im Attribut | Google Home `sensor.<raum>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | keine; Google: Stopp |
-| Endzeit oder Restzeit | Zeitstempel-Sensoren (Programmende Geschirrspüler, Backofen), Dauer-Sensoren, Entitäten mit `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | keine; optional eigene Stopp-Aktion |
+| Endzeit oder Restzeit | Zeitstempel-Sensoren (Programmende Geschirrspüler, Backofen), Dauer-Sensoren, Entitäten mit `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | keine; optional eigene Stopp-Aktion. Nur über *Aus Dashboard-Karten übernehmen* |
 
 **Aus Dashboard-Karten übernehmen** holt diese Entitäten aus deinen Dashboards, samt den Einstellungen der [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Ein Timer gilt als abgelaufen, wenn er zu seiner Endzeit verschwindet oder der Dienst „klingelt“ meldet; verschwindet er vorher, wurde er abgebrochen. Timer-Listen von HA-Panel-Displays stehen hier nicht zur Wahl, die kommen über *Timer anderer Displays zeigen*.
 

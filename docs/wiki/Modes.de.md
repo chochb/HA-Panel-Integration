@@ -24,7 +24,7 @@ Name, Symbol, Farbe und Zeitplan gelten für alle Displays; was ein Modus umstel
 | nachts dunkel und still | *Schlafen* mit Zeitplan, z. B. 22:00–07:00 |
 | keine Banner während eines Films | *Nicht stören* für 3 Stunden (*Übersicht › Jetzt › Für eine Zeit*) |
 | das Schlafzimmer-Display dunkel, wenn ich ins Bett gehe | Automation mit `hapanel.set_mode` (Beispiel unten) |
-| dass ein Timer bei *Schlafen* still bleibt | in *Schlafen*: **Ton bei Timer-Ende** *Aus* (Bereich *Timer & Live-Aktivitäten*) |
+| dass ein Timer bei *Schlafen* still bleibt | in *Schlafen*: **Timer klingeln auf** *Nirgends* (Karte *Timer · Klingeln*, Zeile *Klingelt auf*) |
 | den aktiven Modus im Bildschirmschoner sehen | *Timer & Live-Aktivitäten* › *Im Bildschirmschoner* › **Modus-Symbol** |
 
 ## Modus umschalten
@@ -69,7 +69,7 @@ Die **Übersicht** des Modus enthält Name, Symbol, Farbe, Zeitplan, *Modus lös
 | Bildschirm | Helligkeit, automatische Helligkeit, automatisch aus und Zeit, Wecken per Berührung/Annäherung, Startseite |
 | Bildschirmschoner | an/aus, Inhalt, Zeit, Helligkeit, Bildwechsel, Wetter-Effekte |
 | Mitteilungen | Aktion, stumm, Live-Badges, Live-Badges im Schoner |
-| Ton und Sprache | Tippton, Sprachassistent, Aktivwort, Ton beim Aktivwort, Ton nach dem Sprechen, Sprache pausiert, Ton bei Timer-Ende |
+| Ton und Sprache | Tippton, Sprachassistent, Aktivwort, Ton beim Aktivwort, Ton nach dem Sprechen, Sprache pausiert, Timer klingeln auf |
 | Aussehen | Hell/Dunkel, Theme, Titelleiste, Dashboard |
 | Anwesenheit | was der Bildschirm tut, wenn jemand kommt oder geht |
 
@@ -77,6 +77,6 @@ Tasten und Gesten sind in jedem Modus gleich.
 
 **Sprache pausiert** statt *Sprachassistent aus*: Das Display hört nicht zu, spielt keinen Ton und zeigt keinen Leuchtrand, aber Satellit und ESPHome-Gerät bleiben bestehen, beim Fortsetzen ist keine Einrichtung nötig. Ansagen und Timer laufen weiter. *Nicht stören* und *Schlafen* nutzen das.
 
-**Timer klingeln in jedem Modus**, wie ein Wecker: Ein abgelaufener Timer klingelt und weckt das Display auch bei stummen Mitteilungen, sofern am Display ein *Ton bei Timer-Ende* eingestellt ist. In einem Modus auf *Aus* stellen, damit dieser Modus still bleibt.
+**Timer klingeln in jedem Modus**, wie ein Wecker: Ein abgelaufener Timer klingelt und weckt das Display auch bei stummen Mitteilungen, so wie unter *Klingelt auf* eingestellt. Ab Werk ändern *Nicht stören* und *Schlafen* daran nichts. **Timer klingeln auf** je Modus, in denselben Begriffen wie die Karte *Timer · Klingeln*: *Nirgends* (Display und Lautsprecher still, die Meldung kommt trotzdem), *Display* (der Lautsprecher bleibt still), *Lautsprecher* oder *Beide*. Endet der Modus, gilt wieder die Einstellung von *Standard*, mit dem gewählten Klingelton. Modi aus 3.2.8b1–rc4 mit *Ton bei Timer-Ende: Aus* wirken weiter und machen nur das Display still.
 
 </details>

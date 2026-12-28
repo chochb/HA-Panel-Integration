@@ -24,7 +24,7 @@ Nom, icône, couleur et programme valent pour tous les écrans ; ce qu’un mode
 | sombre et silencieux la nuit | *Sommeil* avec un programme, p. ex. 22:00–07:00 |
 | pas de bannière pendant un film | *Ne pas déranger* pour 3 heures (*Vue d’ensemble › Actuelle › Pour un temps*) |
 | l’écran de la chambre sombre quand je vais au lit | automatisation avec `hapanel.set_mode` (exemple plus bas) |
-| qu’un minuteur reste silencieux en *Sommeil* | dans *Sommeil* : **Son en fin de minuteur** *Désactivé* (zone *Minuteurs et activités en direct*) |
+| qu’un minuteur reste silencieux en *Sommeil* | dans *Sommeil* : **Les minuteurs sonnent sur** *Nulle part* (carte *Minuteur · Sonnerie*, ligne *Sonne sur*) |
 | voir le mode actif sur l’écran de veille | *Minuteurs et activités en direct* › *Dans l'économiseur* › **Icône du mode** |
 
 ## Changer de mode
@@ -69,7 +69,7 @@ La **vue d’ensemble** du mode contient nom, icône, couleur, programme, *Suppr
 | Écran | luminosité, luminosité automatique, extinction automatique et délai, réveil au toucher/à l’approche, vue d’accueil |
 | Écran de veille | activé/désactivé, contenu, délai, luminosité, changement d’image, effets météo |
 | Notifications | action, sourdine, badges en direct, badges en direct sur l’écran de veille |
-| Son et voix | son des touches, assistant vocal, mot d’activation, son du mot d’activation, son après la parole, voix en pause, son en fin de minuteur |
+| Son et voix | son des touches, assistant vocal, mot d’activation, son du mot d’activation, son après la parole, voix en pause, les minuteurs sonnent sur |
 | Apparence | clair/sombre, thème, barre de titre, tableau de bord |
 | Présence | ce que fait l’écran quand quelqu’un arrive ou part |
 
@@ -77,6 +77,6 @@ Boutons et gestes sont les mêmes dans tous les modes.
 
 **Voix en pause** au lieu de *assistant vocal désactivé* : l’écran n’écoute pas, ne joue aucun son et n’affiche aucune lueur, mais le satellite et l’appareil ESPHome restent en place, la reprise ne demande aucune configuration. Annonces et minuteurs continuent. *Ne pas déranger* et *Sommeil* l’utilisent.
 
-**Les minuteurs sonnent dans tous les modes**, comme un réveil : un minuteur terminé sonne et réveille l’écran même notifications en sourdine, tant que l’écran a un *Son en fin de minuteur*. Le régler sur *Désactivé* dans un mode pour que ce mode reste silencieux.
+**Les minuteurs sonnent dans tous les modes**, comme un réveil : un minuteur terminé sonne et réveille l’écran même notifications en sourdine, comme réglé sous *Sonne sur*. Par défaut, *Ne pas déranger* et *Sommeil* n’y changent rien. **Les minuteurs sonnent sur** par mode, avec les mêmes termes que la carte *Minuteur · Sonnerie* : *Nulle part* (écran et haut-parleur muets, la notification s’affiche quand même), *Panneau* (le haut-parleur reste muet), *Haut-parleur* ou *Les deux*. À la fin du mode, le réglage de *Standard* s’applique de nouveau, avec la sonnerie choisie. Les modes de 3.2.8b1–rc4 avec *Son en fin de minuteur : désactivé* fonctionnent toujours et ne rendent muet que l’écran.
 
 </details>

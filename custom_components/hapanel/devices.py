@@ -966,16 +966,21 @@ class DeviceHub:
         # ab 3.2.8rc2: Timer anderer Displays klingeln hier nur bei Anwesenheit (presence.py)
         if "timer_mirror_presence" in changes:
             cfg["timer_mirror_presence"] = bool(changes["timer_mirror_presence"])
+        if "timer_origin_presence" in changes:
+            cfg["timer_origin_presence"] = bool(changes["timer_origin_presence"])
         if "timer_mirror_room" in changes:
             cfg["timer_mirror_room"] = bool(changes["timer_mirror_room"])
         # ab 3.2.8rc4: Timer anderer Dienste (timer_sources.py)
         if "timer_sources" in changes:
             from . import timer_sources as _tsrc
 
-            cfg["timer_sources"] = _tsrc.clean(changes["timer_sources"])
+            cfg["timer_sources"] = await _tsrc.async_allowed(self.hass, _tsrc.clean(changes["timer_sources"]),
+                                                             _tsrc.clean(cfg.get("timer_sources")))
         # ab 3.2.7b1: Ton am Display beim Timer-Ende (aus, System, Wecker, Töne des Sprachassistenten)
         if changes.get("timer_sound") in assist_satellite.TIMER_SOUNDS:
             cfg["timer_sound"] = changes["timer_sound"]
+        if changes.get("timer_sound_keep") in assist_satellite.TIMER_SOUNDS and changes["timer_sound_keep"] != "off":
+            cfg["timer_sound_keep"] = changes["timer_sound_keep"]
         if changes.get("timer_ring") in assist_satellite.TIMER_RINGS:
             cfg["timer_ring"] = changes["timer_ring"]
         # ab 3.2.8rc2: eigene Tondatei (/local/…, /media/…, http(s))

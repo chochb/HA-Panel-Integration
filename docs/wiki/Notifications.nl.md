@@ -97,9 +97,10 @@ Kaarten **Timer · Weergave**, **Timer · Rinkelen** en **Timer · Starten** in 
 | Timers van andere displays tonen | dezelfde live-activiteit met de displaynaam; knoppen werken waar de timer loopt |
 | Timers van andere diensten | timers die niet van HA Panel komen, bijv. timer-helpers, Google Home- of Alexa-timers, programma-einde van apparaten; zie [hieronder](#timers-of-other-services) |
 | Alleen bij aanwezigheid afgaan | voor timers van andere displays: gaat hier (en op de speaker van dit display) alleen af als de aanwezigheid van het display iemand ziet; anders komt de melding stil en gaat af zodra iemand binnenkomt terwijl het nog afgaat. Zonder aanwezigheid: zoals ingesteld. Het display waarop de timer liep, gaat altijd af |
+| Eigen timers: hier alleen rinkelen bij aanwezigheid | voor timers die op dit display zijn gestart: meldt de aanwezigheid hier niemand, dan blijven display en speaker stil – maar alleen als minstens één ander display rinkelt omdat daar iemand is; anders rinkelt het hier zoals altijd (terugval). Komt iemand binnen terwijl het nog rinkelt, dan rinkelt het ook hier. Timers die de app zonder Home Assistant start, rinkelen hier altijd. Standaard uit |
 | Ruimte aankondigen | voor timers van andere displays: de speaker van dit display zegt erbij waar de timer liep („De timer Pizza in de ruimte Keuken is afgelopen”); ruimte = ruimte van het display, anders de naam |
 | Melding als timer afloopt | eindmelding op het display; bevestigen ruimt hem overal op |
-| Rinkelt op | *Nergens* (alleen de melding, bijv. als een automatisering het geluid regelt), *Display*, *Speaker* (het display blijft stil; is de speaker niet bereikbaar, dan rinkelt het display) of *Beide*. Bij *Speaker* en *Beide* volgt eronder de **speaker** (voorstel uit de muziek-schermbeveiliging). Een [modus](Modes.md) met *Geluid bij einde timer: uit* maakt alleen het display stil |
+| Rinkelt op | *Nergens* (alleen de melding, bijv. als een automatisering het geluid regelt), *Display*, *Speaker* (het display blijft stil; is de speaker niet bereikbaar, dan rinkelt het display) of *Beide*. Bij *Speaker* en *Beide* volgt eronder de **speaker** (voorstel uit de muziek-schermbeveiliging). Per [modus](Modes.md) in te stellen (*Timers gaan af op*, bijv. *Slapen*: *Nergens*); standaard gaan timers in elke modus af |
 | Beltoon | één geluid voor display en speaker: systeemgeluid, wekker, de geluiden van de spraakassistent, de beltonen **Oxygen … Argon** (Android) en **Voice PE** of een **eigen geluidsbestand** (`/local/…`, `/media/…`). De beltonen klinken overal hetzelfde; bij de andere speelt de speaker een gong. *Beluisteren* speelt hem af |
 | Belduur | kort (3×), 30 s, 1, 2 of 5 min, of tot bevestiging (hoogstens 10 min); display en speaker |
 | Lichtrand als timer afloopt | de schermrand pulseert |
@@ -115,14 +116,14 @@ Voor automatiseringen: gebeurtenissen `hapanel_timer_finished` (`device_id`, `di
 
 ### Timers van andere diensten
 
-Onder **Timers van andere diensten** kies je per display willekeurige entiteiten. Hun timers zien er dan uit en gedragen zich als die van HA Panel zelf (live-activiteit, badge, eindmelding, rinkelen volgens de instellingen van dit display, *Alleen rinkelen bij aanwezigheid*, *Kamer aankondigen*). HA Panel herkent zelf het soort entiteit:
+Onder **Timers van andere diensten** kies je per display timer-entiteiten (timer-helpers, timerlijsten, sensoren met een timerlijst). Hun timers zien er dan uit en gedragen zich als die van HA Panel zelf (live-activiteit, badge, eindmelding, rinkelen volgens de instellingen van dit display, *Alleen rinkelen bij aanwezigheid*, *Kamer aankondigen*). HA Panel herkent zelf het soort entiteit:
 
 | Entiteit | Voorbeelden | Knoppen |
 |---|---|---|
 | Timer-helper `timer.*` | helpers, automatiseringen | pauze/hervatten, +5 min, resterende tijd, stop |
 | Timerlijst `timer_list.*` | Voice PE, ESPHome-satellieten, andere integraties (HA 2026.12+) | wat de lijst ondersteunt |
 | Timerlijst in een attribuut | Google Home `sensor.<kamer>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | geen; Google: stop |
-| Eindtijd of resterende tijd | tijdstempelsensoren (programma-einde vaatwasser, oven), duursensoren, entiteiten met `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | geen; optioneel eigen stopactie |
+| Eindtijd of resterende tijd | tijdstempelsensoren (programma-einde vaatwasser, oven), duursensoren, entiteiten met `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | geen; optioneel eigen stopactie. Alleen via *Overnemen uit dashboardkaarten* |
 
 **Overnemen uit dashboardkaarten** haalt deze entiteiten uit je dashboards, inclusief de instellingen van de [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Een timer is afgelopen als hij op zijn eindtijd verdwijnt of de dienst meldt dat hij rinkelt; verdwijnt hij eerder, dan is hij geannuleerd. Timerlijsten van HA Panel-displays staan hier niet, die komen via *Timers van andere displays tonen*.
 

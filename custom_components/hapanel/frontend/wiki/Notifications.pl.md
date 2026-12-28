@@ -97,9 +97,10 @@ Karty **Minutnik · Wyświetlanie**, **Minutnik · Dzwonienie** i **Minutnik · 
 | Pokazuj minutniki innych wyświetlaczy | ta sama aktywność na żywo z nazwą wyświetlacza; przyciski działają tam, gdzie biegnie minutnik |
 | Minutniki innych usług | minutniki spoza HA Panel, np. pomocniki minutnika, minutniki Google Home lub Alexa, koniec programu urządzeń; zobacz [niżej](#timers-of-other-services) |
 | Dzwoń tylko przy obecności | dla minutników innych wyświetlaczy: dzwoni tutaj (i na głośniku tego wyświetlacza) tylko, gdy obecność wyświetlacza kogoś widzi; w przeciwnym razie komunikat przychodzi bez dźwięku i zaczyna dzwonić, gdy ktoś wejdzie, póki jeszcze dzwoni. Bez obecności: zgodnie z ustawieniem. Wyświetlacz, na którym działał minutnik, dzwoni zawsze |
+| Własne minutniki: dzwoń tu tylko przy obecności | dla minutników uruchomionych na tym wyświetlaczu: jeśli czujnik obecności nikogo tu nie wykrywa, wyświetlacz i głośnik milczą – ale tylko gdy co najmniej jeden inny wyświetlacz dzwoni, bo ktoś tam jest; w przeciwnym razie dzwoni tu jak zwykle (rezerwa). Jeśli ktoś wejdzie, gdy jeszcze dzwoni, dzwoni też tu. Minutniki uruchomione przez aplikację bez Home Assistant zawsze dzwonią tutaj. Domyślnie wyłączone |
 | Ogłaszaj pomieszczenie | dla minutników innych wyświetlaczy: głośnik tego wyświetlacza mówi też, gdzie działał minutnik („Minutnik Pizza w pomieszczeniu Kuchnia zakończył odliczanie”); pomieszczenie = obszar wyświetlacza, w przeciwnym razie jego nazwa |
 | Powiadomienie po końcu minutnika | komunikat końca na wyświetlaczu; potwierdzenie usuwa go wszędzie |
-| Dzwoni na | *Nigdzie* (tylko komunikat, np. gdy dźwiękiem zajmuje się automatyzacja), *Wyświetlacz*, *Głośnik* (wyświetlacz milczy; gdy głośnik jest niedostępny, dzwoni wyświetlacz) lub *Oba*. Przy *Głośnik* i *Oba* poniżej **głośnik** (propozycja z wygaszacza muzyki). [Tryb](Modes.md) z *Dźwięk po końcu minutnika: wył.* wycisza tylko wyświetlacz |
+| Dzwoni na | *Nigdzie* (tylko komunikat, np. gdy dźwiękiem zajmuje się automatyzacja), *Wyświetlacz*, *Głośnik* (wyświetlacz milczy; gdy głośnik jest niedostępny, dzwoni wyświetlacz) lub *Oba*. Przy *Głośnik* i *Oba* poniżej **głośnik** (propozycja z wygaszacza muzyki). Można ustawić dla każdego [trybu](Modes.md) (*Minutniki dzwonią na*, np. *Sen*: *Nigdzie*); domyślnie minutniki dzwonią w każdym trybie |
 | Dzwonek | jeden dźwięk dla wyświetlacza i głośnika: dźwięk systemowy, budzik, dźwięki asystenta głosowego, dzwonki **Oxygen … Argon** (Android) i **Voice PE** lub **własny plik** (`/local/…`, `/media/…`). Dzwonki brzmią wszędzie tak samo; przy pozostałych głośnik gra gong. *Odsłuchaj* go odtwarza |
 | Czas dzwonienia | krótko (3×), 30 s, 1, 2 lub 5 min albo do potwierdzenia (maks. 10 min); wyświetlacz i głośnik |
 | Świecąca krawędź po końcu minutnika | krawędź ekranu pulsuje |
@@ -115,14 +116,14 @@ Dla automatyzacji: zdarzenia `hapanel_timer_finished` (`device_id`, `display`, `
 
 ### Minutniki innych usług
 
-W **Minutniki innych usług** wybierasz dowolne encje dla każdego wyświetlacza. Ich minutniki wyglądają i działają jak własne minutniki HA Panel (aktywność na żywo, plakietka, komunikat końca, dzwonienie według ustawień tego wyświetlacza, *Dzwoń tylko przy obecności*, *Ogłoś pomieszczenie*). HA Panel sam rozpoznaje rodzaj encji:
+W **Minutniki innych usług** wybierasz encje minutników dla każdego wyświetlacza (pomocniki minutnika, listy minutników, czujniki z listą minutników). Ich minutniki wyglądają i działają jak własne minutniki HA Panel (aktywność na żywo, plakietka, komunikat końca, dzwonienie według ustawień tego wyświetlacza, *Dzwoń tylko przy obecności*, *Ogłoś pomieszczenie*). HA Panel sam rozpoznaje rodzaj encji:
 
 | Encja | Przykłady | Przyciski |
 |---|---|---|
 | Pomocnik `timer.*` | pomocniki, automatyzacje | pauza/wznów, +5 min, pozostały czas, stop |
 | Lista `timer_list.*` | Voice PE, satelity ESPHome, inne integracje (HA 2026.12+) | to, co obsługuje lista |
 | Lista w atrybucie | Google Home `sensor.<pokoj>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | brak; Google: stop |
-| Czas zakończenia lub pozostały | czujniki znacznika czasu (koniec programu zmywarki, piekarnika), czujniki czasu trwania, encje z `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | brak; opcjonalnie własna akcja stop |
+| Czas zakończenia lub pozostały | czujniki znacznika czasu (koniec programu zmywarki, piekarnika), czujniki czasu trwania, encje z `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | brak; opcjonalnie własna akcja stop. Tylko przez *Przejmij z kart pulpitu* |
 
 **Przejmij z kart pulpitu** zbiera te encje z twoich pulpitów, razem z ustawieniami [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Minutnik jest zakończony, gdy znika o swoim czasie zakończenia lub usługa zgłasza dzwonienie; jeśli zniknie wcześniej, został anulowany. Listy minutników wyświetlaczy HA Panel nie są tu oferowane, przychodzą przez *Pokaż minutniki innych wyświetlaczy*.
 

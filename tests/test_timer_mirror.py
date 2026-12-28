@@ -154,3 +154,97 @@ def test_mirror_presence_option_default_on():
 
     assert assist_satellite.config({})["timer_mirror_presence"] is True
     assert assist_satellite.config({"voice": {"timer_mirror_presence": False}})["timer_mirror_presence"] is False
+
+
+async def test_origin_quiet_only_when_someone_rings_elsewhere(hass, monkeypatch):
+    """ab 3.2.8rc5: „Eigene Timer: hier nur bei Anwesenheit klingeln“ – Ursprung still, wenn dort niemand ist und
+    ein anderes Display wegen Anwesenheit klingelt; sonst Rückfall: Ursprung klingelt."""
+    from custom_components.hapanel import assist_satellite, notifications
+    from custom_components.hapanel.timer_mirror import TimerMirror
+
+    mir = {"timer_mirror": True, "timer_sound": "chime"}
+    hub, _ = _hub(monkeypatch, {"az": {"name": "AZ", "voice": {"timer_origin_presence": True}},
+                                "wz": {"name": "WZ", "voice": dict(mir)}, "bad": {"name": "Bad", "voice": dict(mir)}})
+    sends: list = []
+    items: dict = {}
+
+    class FakeNotifier:
+        def __init__(self):
+            self.items = items
+
+        async def async_send(self, dev_id, message, title, data):
+            sends.append((dev_id, data))
+            items.setdefault(dev_id, []).append({"tag": data["tag"]})
+
+        def clear(self, dev_id, tag):
+            pass
+
+    monkeypatch.setattr(notifications, "get_notifier", lambda h: FakeNotifier())
+    cfg = assist_satellite.config(hub.devices["az"])
+    m = TimerMirror(hass)
+    # WZ: jemand da → klingelt wegen Anwesenheit; AZ (Ursprung) leer → still
+    hub.presence = SimpleNamespace(state={"az": False, "wz": True})
+    assert m.update("az", "finished", "t1", "Tee", 60, 0, False) is True
+    assert m.origin_quiet("az", cfg, True) is True
+    # Rückfall: nur Displays ohne Melder klingeln (keine erkannte Anwesenheit) → Ursprung klingelt
+    hub.presence = SimpleNamespace(state={"az": False, "bad": False})
+    assert m.update("az", "finished", "t2", "Tee", 60, 0, False) is False
+    assert m.origin_quiet("az", cfg, False) is False
+    # jemand im Ursprung → klingelt; Option aus → klingelt
+    hub.presence = SimpleNamespace(state={"az": True, "wz": True})
+    assert m.origin_quiet("az", cfg, True) is False
+    assert m.origin_quiet("az", assist_satellite.config({}), True) is False
+    assert assist_satellite.config({})["timer_origin_presence"] is False
+    # still gekommen und noch klingelnd: Betreten klingelt am Ursprung nach
+    hub.presence = SimpleNamespace(state={"az": False, "wz": True})
+    items.setdefault("az", []).append({"tag": "timer_t3"})
+    m.hold("az", "timer_t3", cfg, "Tee", "t3", 60, "Tee · fertig", "1 min")
+    m.arrived("az")
+    await hass.async_block_till_done()
+    assert sends[-1][0] == "az" and sends[-1][1]["sound"] not in (False, "off")
+
+
+async def test_origin_quiet_end_to_end(hass, monkeypatch):
+    """ab 3.2.8rc5: Timer-Liste des Ursprungs läuft ab – niemand im AZ, jemand im WZ (spiegelt) → AZ still, kein
+    Lautsprecher am AZ; ohne Anwesenheit im WZ klingelt das AZ (Rückfall)."""
+    from datetime import timedelta
+
+    from custom_components.hapanel import notifications, voice_timer_end
+    from custom_components.hapanel.timer_mirror import get_mirror
+
+    hub, _ = _hub(monkeypatch, {"az": {"name": "AZ", "voice": {"timer_origin_presence": True, "timer_sound": "chime"}},
+                                "wz": {"name": "WZ", "voice": {"timer_mirror": True, "timer_sound": "chime"}}})
+    sends: list = []
+
+    class FakeNotifier:
+        items: dict = {}
+
+        async def async_send(self, dev_id, message, title, data):
+            sends.append((dev_id, data))
+
+        def clear(self, dev_id, tag):
+            pass
+
+    monkeypatch.setattr(notifications, "get_notifier", lambda h: FakeNotifier())
+    speaker_ends: list = []
+
+    async def fake_speaker_end(hass_, hub_, dev_id, *a, **k):
+        speaker_ends.append(dev_id)
+
+    monkeypatch.setattr(voice_timer_end, "async_speaker_end", fake_speaker_end)
+    vte = voice_timer_end.VoiceTimerEnd(hass, hub)
+    item = SimpleNamespace(timer_id="abcdef0123456789", name="Tee", total_duration=timedelta(seconds=60),
+                           status="finished", remaining_at=lambda now: timedelta(0))
+    ev = SimpleNamespace(event_type="finished", item=item)
+    hub.presence = SimpleNamespace(state={"az": False, "wz": True})
+    vte._on_event("az", "timer_list.az", ev)
+    await hass.async_block_till_done()
+    az = [d for x, d in sends if x == "az"]
+    assert az and az[-1]["sound"] in (False, "off") and "az" not in speaker_ends
+    # Rückfall: im WZ ist niemand erkannt → AZ klingelt
+    sends.clear()
+    hub.presence = SimpleNamespace(state={"az": False})
+    vte._on_event("az", "timer_list.az", ev)
+    await hass.async_block_till_done()
+    az = [d for x, d in sends if x == "az"]
+    assert az[-1]["sound"] not in (False, "off") and "az" in speaker_ends

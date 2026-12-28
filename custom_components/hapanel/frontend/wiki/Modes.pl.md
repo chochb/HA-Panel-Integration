@@ -24,7 +24,7 @@ Nazwa, ikona, kolor i harmonogram obowiązują dla wszystkich wyświetlaczy; co 
 | ciemno i cicho w nocy | *Sen* z harmonogramem, np. 22:00–07:00 |
 | bez banerów podczas filmu | *Nie przeszkadzać* na 3 godziny (*Przegląd › Bieżąca › Na pewien czas*) |
 | ciemny wyświetlacz w sypialni, gdy idę spać | automatyzacja z `hapanel.set_mode` (przykład niżej) |
-| żeby minutnik w *Sen* był cichy | w *Sen*: **Dźwięk końca minutnika** *Wył.* (obszar *Minutniki i aktywności na żywo*) |
+| żeby minutnik w *Sen* był cichy | w *Sen*: **Minutniki dzwonią na** *Nigdzie* (karta *Minutnik · Dzwonienie*, wiersz *Dzwoni na*) |
 | widzieć aktywny tryb na wygaszaczu | *Minutniki i aktywności na żywo* › *W wygaszaczu* › **Ikona trybu** |
 
 ## Przełączanie trybu
@@ -69,7 +69,7 @@ data:
 | Ekran | jasność, automatyczna jasność, automatyczne wyłączanie i czas, budzenie dotykiem/zbliżeniem, widok startowy |
 | Wygaszacz ekranu | wł./wył., zawartość, czas, jasność, zmiana obrazu, efekty pogody |
 | Powiadomienia | akcja, wyciszenie, plakietki na żywo, plakietki na żywo w wygaszaczu |
-| Dźwięk i głos | dźwięk dotyku, asystent głosowy, słowo aktywujące, dźwięk słowa aktywującego, dźwięk po wypowiedzi, głos wstrzymany, dźwięk końca minutnika |
+| Dźwięk i głos | dźwięk dotyku, asystent głosowy, słowo aktywujące, dźwięk słowa aktywującego, dźwięk po wypowiedzi, głos wstrzymany, minutniki dzwonią na |
 | Wygląd | jasny/ciemny, motyw, pasek tytułu, dashboard |
 | Obecność | co robi ekran, gdy ktoś przychodzi lub wychodzi |
 
@@ -77,6 +77,6 @@ Przyciski i gesty są takie same w każdym trybie.
 
 **Głos wstrzymany** zamiast *asystent głosowy wył.*: wyświetlacz nie słucha, nie gra dźwięku i nie świeci, ale satelita i urządzenie ESPHome zostają, wznowienie nie wymaga konfiguracji. Komunikaty i minutniki działają dalej. *Nie przeszkadzać* i *Sen* z tego korzystają.
 
-**Minutniki dzwonią w każdym trybie**, jak budzik: zakończony minutnik dzwoni i budzi wyświetlacz także przy wyciszonych powiadomieniach, o ile wyświetlacz ma *Dźwięk końca minutnika*. Ustaw go w trybie na *Wył.*, aby ten tryb pozostał cichy.
+**Minutniki dzwonią w każdym trybie**, jak budzik: zakończony minutnik dzwoni i budzi wyświetlacz także przy wyciszonych powiadomieniach, tak jak ustawiono w *Dzwoni na*. Domyślnie *Nie przeszkadzać* i *Sen* niczego tu nie zmieniają. **Minutniki dzwonią na** dla każdego trybu, tymi samymi pojęciami co karta *Minutnik · Dzwonienie*: *Nigdzie* (wyświetlacz i głośnik cicho, powiadomienie i tak się pojawi), *Wyświetlacz* (głośnik milczy), *Głośnik* lub *Oba*. Po zakończeniu trybu znów obowiązuje ustawienie z *Standard*, z wybranym dzwonkiem. Tryby z 3.2.8b1–rc4 z *Dźwięk końca minutnika: wył.* nadal działają i wyciszają tylko wyświetlacz.
 
 </details>

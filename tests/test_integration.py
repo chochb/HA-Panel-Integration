@@ -2583,6 +2583,38 @@ async def test_modes_timer_sound(hass: HomeAssistant, hass_ws_client) -> None:
     assert m.read("az", "voice_timer_sound") == "default"
 
 
+async def test_modes_timer_ring_at(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.2.8rc5: „Klingelt auf“ je Modus – setzt Display-Ton und Lautsprecher gemeinsam, Klingelton kommt zurück."""
+    from custom_components.hapanel.devices import get_hub
+    from custom_components.hapanel.modes import PRESETS, STANDARD, get_manager
+
+    hass.config.language = "en"
+    await _setup(hass)
+    await _connect_mode(hass, hass_ws_client)
+    assert all("voice_timer_ring_at" not in p["overrides"] for p in PRESETS)  # Vorgabe: klingelt auch bei Nicht stören
+    hub = get_hub(hass)
+    m = get_manager(hass)
+    item = next(i for i in m.catalog("az") if i["key"] == "voice_timer_ring_at")
+    assert item["options"] == ["none", "display"] and item["standard"] == "display"  # ohne Lautsprecher
+    await hub.async_set_voice_config("az", {"speaker": "media_player.bad", "timer_sound": "oxygen", "timer_ring_at": "both"})
+    item = next(i for i in m.catalog("az") if i["key"] == "voice_timer_ring_at")
+    assert item["options"] == ["none", "display", "speaker", "both"] and item["standard"] == "both"
+
+    await m.async_set_override("sleep", "voice_timer_ring_at", "none", "az")
+    await m.async_activate("az", "sleep")
+    v = hub.devices["az"]["voice"]
+    assert m.read("az", "voice_timer_ring_at") == "none" and v["timer_sound"] == "off" and v["speaker_timer"] == "display"
+    await m.async_activate("az", STANDARD)
+    v = hub.devices["az"]["voice"]
+    assert m.read("az", "voice_timer_ring_at") == "both" and v["timer_sound"] == "oxygen"  # Ton kommt zurück
+
+    await m.async_set_override("dnd", "voice_timer_ring_at", "speaker", "az")
+    await m.async_activate("az", "dnd")
+    assert m.read("az", "voice_timer_ring_at") == "speaker"
+    await m.async_activate("az", STANDARD)
+    assert m.read("az", "voice_timer_ring_at") == "both" and hub.devices["az"]["voice"]["timer_sound"] == "oxygen"
+
+
 async def test_modes_schedule(hass: HomeAssistant, hass_ws_client) -> None:
     from custom_components.hapanel.modes import get_manager
 
@@ -2758,7 +2790,7 @@ async def test_install_lost_usb_debugging(hass: HomeAssistant, monkeypatch) -> N
 
 
 async def test_voice_ring_at_saved(hass: HomeAssistant, hass_ws_client) -> None:
-    """ab 3.2.8rc2: „Klingelt auf“ über die Konfigseite setzt Display-Ton und Ziel; Klingelton bleibt erhalten."""
+    """ab 3.2.8rc2: „Klingelt auf“ über die Konfigseite setzt Display-Ton und Ziel; Klingelton bleibt erhalten (ab 3.2.8rc5 auch nach „Nirgends“)."""
     await _setup(hass)
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "3.4.7rc1"})
@@ -2767,7 +2799,7 @@ async def test_voice_ring_at_saved(hass: HomeAssistant, hass_ws_client) -> None:
     hass.states.async_set("media_player.hp", "idle")
     ws = await hass_ws_client(hass)
     steps = [({"speaker": "media_player.hp", "timer_sound": "oxygen", "timer_mirror_room": False}, None),
-             ({"timer_ring_at": "none"}, ("off", "display")), ({"timer_ring_at": "speaker"}, ("default", "speaker")),
+             ({"timer_ring_at": "none"}, ("off", "display")), ({"timer_ring_at": "speaker"}, ("oxygen", "speaker")),
              ({"timer_sound": "helium"}, ("helium", "speaker")), ({"timer_ring_at": "both"}, ("helium", "both")),
              ({"timer_ring_at": "display"}, ("helium", "display")),
              ({"timer_ring_at": "speaker", "timer_sound": "argon"}, ("argon", "speaker"))]  # beides in einem Schritt

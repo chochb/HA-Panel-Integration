@@ -741,13 +741,30 @@ async def async_scan_cards(hass: HomeAssistant) -> list[dict[str, Any]]:
     return [s for s in found if hass.states.get(s["entity"]) is not None]
 
 
+def selectable(state: State | None) -> bool:
+    """ab 3.2.8rc5: in der Auswahl nur echte Timer – Timer-Helfer, Timer-Listen und Sensoren mit Timer-Liste im
+    Attribut (Google Home, Alexa Media, HOMEii). Endzeit-/Restzeit-Sensoren kommen nur über den Karten-Import."""
+    if state is None:
+        return False
+    return state.domain in ("timer", "timer_list") or any(_list_attr(state.attributes.get(a)) is not None
+                                                          for a in LIST_ATTRS)
+
+
+async def async_allowed(hass: HomeAssistant, new: list[dict[str, Any]], old: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """ab 3.2.8rc5: Speichern nur mit Timer-Entitäten. Bleibt erlaubt: schon eingetragene Quellen und Quellen aus
+    Dashboard-Karten (timer-bar-card usw. mit ihren Zuordnungen)."""
+    keep = {s["entity"] for s in old}
+    rest = [s for s in new if s["entity"] not in keep and not selectable(hass.states.get(s["entity"]))]
+    if not rest:
+        return new
+    cards = {s["entity"] for s in await async_scan_cards(hass)}
+    drop = {s["entity"] for s in rest if s["entity"] not in cards}
+    if drop:
+        _LOGGER.warning("Timer sources ignored (not a timer entity): %s", ", ".join(sorted(drop)))
+    return [s for s in new if s["entity"] not in drop]
+
+
 def candidates(hass: HomeAssistant, exclude: set[str]) -> list[str]:
-    """Entitäten, die erkennbar Timer führen (Vorschläge für die Auswahl)."""
-    out = []
-    for st in hass.states.async_all():
-        if st.entity_id in exclude:
-            continue
-        domain = st.domain
-        if domain in ("timer", "timer_list") or any(_list_attr(st.attributes.get(a)) is not None for a in LIST_ATTRS):
-            out.append(st.entity_id)
+    """Entitäten, die erkennbar Timer führen (Auswahl „Timer hinzufügen“)."""
+    out = [st.entity_id for st in hass.states.async_all() if st.entity_id not in exclude and selectable(st)]
     return sorted(out)[:200]

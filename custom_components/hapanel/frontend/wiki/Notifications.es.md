@@ -97,9 +97,10 @@ Tarjetas **Temporizador · Pantalla**, **Temporizador · Sonido** y **Temporizad
 | Mostrar temporizadores de otras pantallas | la misma actividad en vivo con el nombre de la pantalla; los botones actúan donde corre el temporizador |
 | Temporizadores de otros servicios | temporizadores que no vienen de HA Panel, p. ej. ayudantes de temporizador, temporizadores de Google Home o Alexa, fin de programa de aparatos; ver [abajo](#timers-of-other-services) |
 | Sonar solo con presencia | para temporizadores de otras pantallas: suena aquí (y en el altavoz de esta pantalla) solo si la presencia de la pantalla detecta a alguien; si no, el aviso llega en silencio y empieza a sonar si alguien entra mientras aún suena. Sin presencia: como esté configurado. La pantalla donde corría el temporizador siempre suena |
+| Temporizadores propios: sonar aquí solo con presencia | para temporizadores iniciados en esta pantalla: si la presencia no detecta a nadie aquí, la pantalla y su altavoz se quedan en silencio, pero solo si al menos otra pantalla suena porque allí hay alguien; si no, suena aquí como siempre (respaldo). Si alguien llega mientras aún suena, suena también aquí. Los temporizadores que la app inicia sin Home Assistant siempre suenan aquí. Desactivado de fábrica |
 | Anunciar la habitación | para temporizadores de otras pantallas: el altavoz de esta pantalla dice además dónde estaba («El temporizador Pizza de la habitación Cocina ha terminado»); habitación = área de la pantalla; si no, su nombre |
 | Notificación al terminar el temporizador | aviso de fin en la pantalla; confirmarlo lo quita en todas partes |
-| Suena en | *En ningún sitio* (solo el mensaje, p. ej. si una automatización se encarga del sonido), *Pantalla*, *Altavoz* (la pantalla queda en silencio; si el altavoz no está disponible, suena la pantalla) o *Ambos*. Con *Altavoz* y *Ambos* sigue debajo el **altavoz** (propuesto desde el salvapantallas de música). Un [modo](Modes.md) con *Sonido al terminar: desactivado* solo silencia la pantalla |
+| Suena en | *En ningún sitio* (solo el mensaje, p. ej. si una automatización se encarga del sonido), *Pantalla*, *Altavoz* (la pantalla queda en silencio; si el altavoz no está disponible, suena la pantalla) o *Ambos*. Con *Altavoz* y *Ambos* sigue debajo el **altavoz** (propuesto desde el salvapantallas de música). Se puede ajustar por [modo](Modes.md) (*Los temporizadores suenan en*, p. ej. *Dormir*: *En ningún sitio*); de fábrica suenan en todos los modos |
 | Tono | un sonido para pantalla y altavoz: sonido del sistema, alarma, los sonidos del asistente de voz, los tonos **Oxygen … Argon** (Android) y **Voice PE** o un **archivo propio** (`/local/…`, `/media/…`). Los tonos suenan igual en todas partes; con los demás, el altavoz reproduce un gong. *Escuchar* lo reproduce |
 | Duración del tono | corto (3×), 30 s, 1, 2 o 5 min, o hasta confirmar (máx. 10 min); pantalla y altavoz |
 | Borde luminoso al terminar el temporizador | el borde de la pantalla late |
@@ -115,14 +116,14 @@ Para automatizaciones: eventos `hapanel_timer_finished` (`device_id`, `display`,
 
 ### Temporizadores de otros servicios
 
-En **Temporizadores de otros servicios** eliges cualquier entidad por pantalla. Sus temporizadores se ven y se comportan como los propios de HA Panel (actividad en vivo, insignia, aviso de fin, timbre según los ajustes de esta pantalla, *Sonar solo con presencia*, *Anunciar la habitación*). HA Panel reconoce solo el tipo de entidad:
+En **Temporizadores de otros servicios** eliges entidades de temporizador por pantalla (ayudantes de temporizador, listas de temporizadores, sensores con lista de temporizadores). Sus temporizadores se ven y se comportan como los propios de HA Panel (actividad en vivo, insignia, aviso de fin, timbre según los ajustes de esta pantalla, *Sonar solo con presencia*, *Anunciar la habitación*). HA Panel reconoce solo el tipo de entidad:
 
 | Entidad | Ejemplos | Botones |
 |---|---|---|
 | Ayudante `timer.*` | ayudantes, automatizaciones | pausa/reanudar, +5 min, tiempo restante, parar |
 | Lista `timer_list.*` | Voice PE, satélites ESPHome, otras integraciones (HA 2026.12+) | lo que admita la lista |
 | Lista en un atributo | Google Home `sensor.<habitacion>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | ninguno; Google: parar |
-| Hora de fin o tiempo restante | sensores de marca de tiempo (fin de programa lavavajillas, horno), sensores de duración, entidades con `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | ninguno; acción de parada propia opcional |
+| Hora de fin o tiempo restante | sensores de marca de tiempo (fin de programa lavavajillas, horno), sensores de duración, entidades con `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | ninguno; acción de parada propia opcional. Solo con *Tomar de las tarjetas del panel* |
 
 **Tomar de las tarjetas del panel** recoge estas entidades de tus paneles, con los ajustes de la [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Un temporizador ha terminado cuando desaparece a su hora de fin o el servicio indica que suena; si desaparece antes, se canceló. Las listas de las pantallas HA Panel no se ofrecen aquí; llegan por *Mostrar temporizadores de otras pantallas*.
 

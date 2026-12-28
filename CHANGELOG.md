@@ -2,6 +2,19 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.2.8rc5
+
+Beta. Contains 3.2.8rc4. Works with app 3.4.7rc3.
+
+### New
+
+- **Timers ring on, per mode** (*Timer · Ringing* › *Rings on*, with the "Settings for" pill on a mode): *Nowhere*, *Display*, *Speaker* or *Both*, in the same terms as the card. The old mode setting *Timer end sound* only silenced the display, so a speaker kept ringing in *Do not disturb* or *Sleep*. Now e.g. *Sleep: Nowhere* silences both. When the mode ends, the *Standard* setting and the chosen ringtone come back. Default unchanged: timers ring in every mode. Modes that already use *Timer end sound: Off* keep working.
+- **Own timers: ring here only when someone is present** (*Timer · Display*, per display, off by default): when a timer started on this display ends and its presence reports nobody, the display and its speaker stay silent – but only if at least one other display rings because someone is there. Otherwise (fallback) it rings as usual. If someone enters while it still rings, it rings here too. Applies to timers in the display's timer list (voice, automations, gestures with Home Assistant); timers the app starts without Home Assistant always ring.
+
+### Changes
+
+- **Timers of other services – only timers can be selected:** *Add timer* now offers only timer entities: timer helpers (`timer.*`), timer lists (`timer_list.*`) and sensors with a timer list (Google Home, Alexa Media, HOMEii). End-time and remaining-time sensors of appliances (dishwasher, oven, 3D printer …) come in only via *Take over from dashboard cards*, together with their card settings. The integration checks this on saving too; sources already added stay.
+
 ## 3.2.8rc4
 
 Beta. Contains 3.2.8rc3. Best together with app 3.4.7rc3.

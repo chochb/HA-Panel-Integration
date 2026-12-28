@@ -97,9 +97,10 @@ Cards **Timer · Display**, **Timer · Ringing** and **Timer · Starting** in *T
 | Show timers of other displays | same live activity with the display name; buttons act where the timer runs |
 | Timers of other services | timers that don't come from HA Panel, e.g. timer helpers, Google Home or Alexa timers, appliance end times; see [below](#timers-of-other-services) |
 | Ring only when someone is present | for timers of other displays: rings here (and on this display's speaker) only if the display's presence sees someone; otherwise the end message comes silently and starts ringing when someone enters while it still rings. Without presence: as set. The display the timer ran on always rings |
+| Own timers: ring here only when someone is present | for timers started on this display: if presence reports nobody here, this display and its speaker stay silent – but only if at least one other display rings because someone is there; otherwise it rings here as usual (fallback). Someone entering while it still rings makes it ring here too. Timers the app starts without Home Assistant always ring here. Off by default |
 | Announce the room | for timers of other displays: this display's speaker also says where the timer ran (“The Pizza timer in the Kitchen is done”); room = the display's area, otherwise its name |
 | Notification when a timer ends | end message on the display; confirming it clears it everywhere |
-| Rings on | *Nowhere* (only the message, e.g. when an automation handles the sound), *Display*, *Speaker* (the display stays quiet; if the speaker is unreachable, the display rings) or *Both*. With *Speaker* and *Both* the **Speaker** follows below (preselected from the music screensaver). A [mode](Modes.md) with *Timer end sound: Off* only silences the display |
+| Rings on | *Nowhere* (only the message, e.g. when an automation handles the sound), *Display*, *Speaker* (the display stays quiet; if the speaker is unreachable, the display rings) or *Both*. With *Speaker* and *Both* the **Speaker** follows below (preselected from the music screensaver). Can be set per [mode](Modes.md) (*Timers ring on*, e.g. *Sleep*: *Nowhere*); by default timers ring in every mode |
 | Ringtone | one sound for display and speaker: system sound, alarm, the voice-assistant tones, the ringtones **Oxygen … Argon** (Android) and **Voice PE**, or your **own sound file** (`/local/…`, `/media/…`). The ringtones sound the same everywhere; with the others the speaker plays a chime. *Listen* plays it |
 | Ring duration | short (3×), 30 s, 1, 2 or 5 min, or until confirmed (max. 10 min); display and speaker |
 | Edge glow when a timer ends | the screen edge pulses |
@@ -115,14 +116,14 @@ For automations: events `hapanel_timer_finished` (`device_id`, `display`, `timer
 
 ### Timers of other services
 
-Under **Timers of other services** you pick any entities per display. Their timers then look and behave like HA Panel's own (live activity, badge, end message, ringing with this display's settings, *Ring only when someone is present*, *Announce the room*). HA Panel recognises the kind of entity by itself:
+Under **Timers of other services** you pick timer entities per display (timer helpers, timer lists, sensors with a timer list). Their timers then look and behave like HA Panel's own (live activity, badge, end message, ringing with this display's settings, *Ring only when someone is present*, *Announce the room*). HA Panel recognises the kind of entity by itself:
 
 | Entity | Examples | Buttons |
 |---|---|---|
 | Timer helper `timer.*` | helpers, automations | pause/resume, +5 min, time left, stop |
 | Timer list `timer_list.*` | Voice PE, ESPHome satellites, other integrations (HA 2026.12+) | whatever the list supports |
 | Timer list in an attribute | Google Home `sensor.<room>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | none; Google: stop |
-| End time or time left | timestamp sensors (dishwasher, oven programme end), duration sensors, entities with `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | none; optional own stop action |
+| End time or time left | timestamp sensors (dishwasher, oven programme end), duration sensors, entities with `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | none; optional own stop action. Only via *Take over from dashboard cards* |
 
 **Take over from dashboard cards** collects these entities from your dashboards, including the settings of the [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). A timer counts as finished when it disappears at its end time or the service reports it ringing; if it disappears earlier it was cancelled. Timer lists of HA Panel displays are not offered here, they come via *Show timers of other displays*.
 

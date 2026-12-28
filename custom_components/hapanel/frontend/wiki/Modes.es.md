@@ -24,7 +24,7 @@ Nombre, icono, color y horario valen para todas las pantallas; lo que cambia un 
 | oscuridad y silencio de noche | *Dormir* con horario, p. ej. 22:00–07:00 |
 | sin avisos durante una película | *No molestar* durante 3 horas (*Resumen › Actual › Durante un tiempo*) |
 | la pantalla del dormitorio oscura al acostarme | automatización con `hapanel.set_mode` (ejemplo abajo) |
-| que un temporizador no suene en *Dormir* | en *Dormir*: **Sonido al terminar el temporizador** *Apagado* (área *Temporizadores y actividades en vivo*) |
+| que un temporizador no suene en *Dormir* | en *Dormir*: **Los temporizadores suenan en** *En ningún sitio* (tarjeta *Temporizador · Sonido*, fila *Suena en*) |
 | ver el modo activo en el salvapantallas | *Temporizadores y actividades en vivo* › *En el salvapantallas* › **Icono del modo** |
 
 ## Cambiar de modo
@@ -69,7 +69,7 @@ El **resumen** del modo contiene nombre, icono, color, horario, *Eliminar modo* 
 | Pantalla | brillo, brillo automático, apagado automático y tiempo, activación por toque/acercamiento, vista de inicio |
 | Salvapantallas | activado/desactivado, contenido, tiempo, brillo, rotación de imágenes, efectos del tiempo |
 | Notificaciones | acción, silencio, insignias en vivo, insignias en vivo en el salvapantallas |
-| Sonido y voz | sonido al tocar, asistente de voz, palabra de activación, sonido de activación, tono tras hablar, voz en pausa, sonido al terminar el temporizador |
+| Sonido y voz | sonido al tocar, asistente de voz, palabra de activación, sonido de activación, tono tras hablar, voz en pausa, los temporizadores suenan en |
 | Apariencia | claro/oscuro, tema, barra de título, panel |
 | Presencia | qué hace la pantalla cuando alguien llega o se va |
 
@@ -77,6 +77,6 @@ Botones y gestos son iguales en todos los modos.
 
 **Voz en pausa** en lugar de *asistente de voz apagado*: la pantalla no escucha, no suena ni brilla, pero el satélite y el dispositivo ESPHome siguen ahí, al reanudar no hace falta configurar nada. Anuncios y temporizadores siguen funcionando. *No molestar* y *Dormir* lo usan.
 
-**Los temporizadores suenan en todos los modos**, como un despertador: un temporizador que termina suena y despierta la pantalla aunque las notificaciones estén silenciadas, siempre que la pantalla tenga un *Sonido al terminar el temporizador*. Ponerlo en *Apagado* en un modo para que ese modo siga en silencio.
+**Los temporizadores suenan en todos los modos**, como un despertador: un temporizador que termina suena y despierta la pantalla aunque las notificaciones estén silenciadas, según lo ajustado en *Suena en*. De fábrica, *No molestar* y *Dormir* no cambian eso. **Los temporizadores suenan en** por modo, con los mismos términos que la tarjeta *Temporizador · Sonido*: *En ningún sitio* (pantalla y altavoz en silencio, el aviso aparece igualmente), *Pantalla* (el altavoz queda en silencio), *Altavoz* o *Ambos*. Al terminar el modo vuelve a valer el ajuste de *Standard*, con el tono elegido. Los modos de 3.2.8b1–rc4 con *Sonido al terminar: apagado* siguen funcionando y solo silencian la pantalla.
 
 </details>

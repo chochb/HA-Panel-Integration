@@ -97,9 +97,10 @@ Schede **Timer · Visualizzazione**, **Timer · Suoneria** e **Timer · Avvio** 
 | Mostra i timer degli altri display | stessa attività live con il nome del display; i pulsanti agiscono dove gira il timer |
 | Timer di altri servizi | timer che non provengono da HA Panel, ad es. aiutanti timer, timer Google Home o Alexa, fine programma di elettrodomestici; vedi [sotto](#timers-of-other-services) |
 | Suona solo se c'è qualcuno | per i timer di altri display: suona qui (e sull'altoparlante di questo display) solo se la presenza del display rileva qualcuno; altrimenti il messaggio arriva in silenzio e inizia a suonare se qualcuno entra mentre sta ancora suonando. Senza presenza: come impostato. Il display su cui girava il timer suona sempre |
+| Timer propri: suona qui solo con presenza | per i timer avviati su questo display: se la presenza non rileva nessuno qui, display e altoparlante restano in silenzio, ma solo se almeno un altro display suona perché lì c’è qualcuno; altrimenti suona qui come sempre (ripiego). Se qualcuno arriva mentre suona ancora, suona anche qui. I timer avviati dall’app senza Home Assistant suonano sempre qui. Disattivato di fabbrica |
 | Annuncia la stanza | per i timer di altri display: l'altoparlante di questo display dice anche dove era attivo («Il timer Pizza della stanza Cucina è terminato»); stanza = area del display, altrimenti il suo nome |
 | Notifica a fine timer | messaggio di fine sul display; confermarlo lo rimuove ovunque |
-| Suona su | *Da nessuna parte* (solo il messaggio, ad es. se un'automazione gestisce il suono), *Display*, *Altoparlante* (il display resta muto; se l'altoparlante non è raggiungibile suona il display) o *Entrambi*. Con *Altoparlante* ed *Entrambi* segue sotto l'**altoparlante** (proposto dallo screensaver musica). Una [modalità](Modes.md) con *Suono a fine timer: spento* silenzia solo il display |
+| Suona su | *Da nessuna parte* (solo il messaggio, ad es. se un'automazione gestisce il suono), *Display*, *Altoparlante* (il display resta muto; se l'altoparlante non è raggiungibile suona il display) o *Entrambi*. Con *Altoparlante* ed *Entrambi* segue sotto l'**altoparlante** (proposto dallo screensaver musica). Impostabile per [modalità](Modes.md) (*I timer suonano su*, ad es. *Sonno*: *Da nessuna parte*); di serie i timer suonano in ogni modalità |
 | Suoneria | un solo suono per display e altoparlante: suono di sistema, sveglia, i suoni dell'assistente vocale, le suonerie **Oxygen … Argon** (Android) e **Voice PE** o un **file audio personale** (`/local/…`, `/media/…`). Le suonerie suonano uguali ovunque; per le altre l'altoparlante riproduce un gong. *Ascolta* la riproduce |
 | Durata della suoneria | breve (3×), 30 s, 1, 2 o 5 min, o fino a conferma (max 10 min); display e altoparlante |
 | Bordo luminoso a fine timer | il bordo dello schermo pulsa |
@@ -115,14 +116,14 @@ Per le automazioni: eventi `hapanel_timer_finished` (`device_id`, `display`, `ti
 
 ### Timer di altri servizi
 
-In **Timer di altri servizi** scegli entità qualsiasi per ogni display. I loro timer appaiono e si comportano come quelli di HA Panel (attività live, badge, messaggio di fine, suoneria secondo le impostazioni di questo display, *Suona solo con presenza*, *Annuncia la stanza*). HA Panel riconosce da solo il tipo di entità:
+In **Timer di altri servizi** scegli entità timer per ogni display (aiutanti timer, elenchi di timer, sensori con elenco di timer). I loro timer appaiono e si comportano come quelli di HA Panel (attività live, badge, messaggio di fine, suoneria secondo le impostazioni di questo display, *Suona solo con presenza*, *Annuncia la stanza*). HA Panel riconosce da solo il tipo di entità:
 
 | Entità | Esempi | Pulsanti |
 |---|---|---|
 | Aiutante `timer.*` | aiutanti, automazioni | pausa/riprendi, +5 min, tempo residuo, stop |
 | Elenco `timer_list.*` | Voice PE, satelliti ESPHome, altre integrazioni (HA 2026.12+) | ciò che l’elenco supporta |
 | Elenco in un attributo | Google Home `sensor.<stanza>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | nessuno; Google: stop |
-| Ora di fine o tempo residuo | sensori timestamp (fine programma lavastoviglie, forno), sensori di durata, entità con `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | nessuno; azione di stop propria opzionale |
+| Ora di fine o tempo residuo | sensori timestamp (fine programma lavastoviglie, forno), sensori di durata, entità con `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | nessuno; azione di stop propria opzionale. Solo con *Prendi dalle schede della dashboard* |
 
 **Prendi dalle schede della dashboard** raccoglie queste entità dalle tue dashboard, con le impostazioni della [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Un timer è finito quando scompare all’ora di fine o il servizio segnala che suona; se scompare prima, è stato annullato. Gli elenchi dei display HA Panel non sono proposti qui, arrivano tramite *Mostra i timer degli altri display*.
 

@@ -46,6 +46,9 @@ CATALOG: tuple[tuple[str, str], ...] = (
     # ab 3.2.8b1: Ton bei Timer-Ende je Modus (App ab 3.4.7b2 klingelt Timer auch bei „Mitteilungen stumm“, solange ein Ton
     # eingestellt ist – wie ein Wecker; still je Modus = hier „Aus“)
     ("sound", "voice_timer_sound"),
+    # ab 3.2.8rc5: „Klingelt auf“ je Modus (Nirgends/Display/Lautsprecher/Beide) – wie die Karte Timer · Klingeln; setzt
+    # Display-Ton und Lautsprecher gemeinsam (timer_sounds.ring_at_changes). Steht nach voice_timer_sound und gewinnt.
+    ("sound", "voice_timer_ring_at"),
     ("look", "theme_mode"), ("look", "theme"), ("look", "header"),
     ("dashboard", "dashboard"),
     ("presence", "presence_absent"), ("presence", "presence_present"),
@@ -420,6 +423,10 @@ class ModeManager:
             return bool(dev.get("header", True))
         if key == "theme_mode":
             return dev.get("mode") or "auto"
+        if key == "voice_timer_ring_at":
+            from . import assist_satellite, timer_sounds  # noqa: PLC0415
+
+            return timer_sounds.ring_at(assist_satellite.config(dev))
         desc = layout.describe(self.hass, self.hub, dev_id).get(key) or {}
         return desc.get("value")
 
@@ -443,6 +450,8 @@ class ModeManager:
             await self.hub.async_set_header(dev_id, bool(value))
         elif key == "theme_mode":
             await self.hub.async_set_mode(dev_id, str(value))
+        elif key == "voice_timer_ring_at":
+            await self.hub.async_set_voice_config(dev_id, {"timer_ring_at": str(value)})
         else:
             await layout.async_set(self.hass, self.hub, dev_id, key, value)
 
@@ -473,6 +482,13 @@ class ModeManager:
                 item.update(domain="select", options=["auto", "light", "dark"])
             elif key == "voice_wake_word":
                 item.update(domain="select", options=list(WAKE_WORDS))
+            elif key == "voice_timer_ring_at":
+                from .assist_satellite import config as voice_config  # noqa: PLC0415
+                from .timer_sounds import RING_AT  # noqa: PLC0415
+
+                # ohne Lautsprecher nur Nirgends/Display (wie die Karte)
+                spk = bool(voice_config(self.hub.devices.get(dev_id) or {}).get("speaker"))
+                item.update(domain="select", options=list(RING_AT if spk else RING_AT[:2]))
             elif key in desc:
                 d = desc[key]
                 item.update({k: v for k, v in d.items() if k in ("domain", "min", "max", "step", "unit", "options")})

@@ -254,3 +254,24 @@ async def test_mirror_external(hass, monkeypatch):
     assert "Küche Timer" in message and "Pizza" in title and data["tag"] == "timer_" + tid[-8:]
     m.confirmed("timer_" + tid[-8:], "az")
     assert not any(x[0] == "clear" and str(x[1]).startswith("src:") for x in sends)
+
+
+async def test_only_timer_entities_selectable(hass, monkeypatch):
+    """ab 3.2.8rc5: Auswahl/Speichern nur Timer-Entitäten; Endzeiten nur aus Karten, Bestehendes bleibt."""
+    hass.states.async_set("timer.pizza", "idle")
+    hass.states.async_set("sensor.kueche_timers", "1", {"timers": []})
+    hass.states.async_set("sensor.echo_next_timer", "x", {"sorted_active": "[]"})
+    hass.states.async_set("sensor.spueler_ende", iso(600), {"device_class": "timestamp"})
+    hass.states.async_set("sensor.ofen_ende", iso(600), {"device_class": "timestamp"})
+    hass.states.async_set("sensor.drucker_ende", iso(600), {"device_class": "timestamp"})
+    assert ts.candidates(hass, set()) == ["sensor.echo_next_timer", "sensor.kueche_timers", "timer.pizza"]
+
+    async def cards(h):
+        return [{"entity": "sensor.ofen_ende", "end_time": {"state": "x"}}]
+
+    monkeypatch.setattr(ts, "async_scan_cards", cards)
+    new = ts.clean(["timer.pizza", "sensor.kueche_timers", "sensor.spueler_ende", "sensor.ofen_ende",
+                    "sensor.drucker_ende"])
+    got = await ts.async_allowed(hass, new, ts.clean(["sensor.drucker_ende"]))
+    assert [s["entity"] for s in got] == ["timer.pizza", "sensor.kueche_timers", "sensor.ofen_ende",
+                                          "sensor.drucker_ende"]

@@ -77,6 +77,12 @@ def test_ring_at_changes_round_trip_and_mode_override():
     assert ring_at({**base, "speaker_timer": "display", "timer_sound": "off"}) == "none"
     with pytest.raises(ValueError):
         ring_at_changes("x", base)
+    # ab 3.2.8rc5: Nirgends merkt sich den Klingelton
+    cfg = dict(base)
+    cfg.update(ring_at_changes("none", cfg))
+    assert cfg["timer_sound"] == "off" and cfg["timer_sound_keep"] == "oxygen"
+    cfg.update(ring_at_changes("display", cfg))
+    assert cfg["timer_sound"] == "oxygen"
 
 
 async def test_ring_at_saved_via_voice_config(hass):

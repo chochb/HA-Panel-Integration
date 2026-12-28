@@ -283,7 +283,8 @@ class VoiceTimerEnd:
             left = int(item.remaining_at(dt_util.utcnow()).total_seconds())
         except (AttributeError, TypeError, ValueError):
             left = 0
-        get_mirror(self.hass).update(dev_id, mirror_ev, str(item.timer_id), timer_names.clean(item.name),
+        mirror = get_mirror(self.hass)
+        present_ring = mirror.update(dev_id, mirror_ev, str(item.timer_id), timer_names.clean(item.name),
                                      int(item.total_duration.total_seconds()) if item.total_duration else 0, left,
                                      str(getattr(item, "status", "active")) == "active", entity_id)
         notifier = get_notifier(self.hass)
@@ -301,8 +302,11 @@ class VoiceTimerEnd:
         cfg = assist_satellite.config(dev)
         # ab 3.2.8b8: Lautsprecher klingelt/sagt an; bei „Lautsprecher“ bleibt das Display still, solange er erreichbar ist
         rings = speaker.display_rings(self.hass, dev)
-        self.hass.async_create_task(async_speaker_end(self.hass, self.hub, dev_id, timer_names.clean(item.name),
-                                                      str(item.timer_id), total_s, local=False))
+        # ab 3.2.8rc5: niemand da, aber ein anderes Display klingelt wegen Anwesenheit → hier still (Meldung bleibt)
+        quiet = mirror.origin_quiet(dev_id, cfg, present_ring)
+        if not quiet:
+            self.hass.async_create_task(async_speaker_end(self.hass, self.hub, dev_id, timer_names.clean(item.name),
+                                                          str(item.timer_id), total_s, local=False))
         if not cfg.get("timer_end", True):
             return
         total = total_s
@@ -312,10 +316,12 @@ class VoiceTimerEnd:
         title = f"{name} · {ended}" if name else f"Timer · {ended}"
         message = _fmt(total) if total else ""
         data = end_data(name, str(item.timer_id), entity_id, total, bool(cfg.get("timer_edge")), lang,
-                        str(cfg.get("timer_sound")) if rings else "off", str(cfg.get("timer_ring")),
+                        str(cfg.get("timer_sound")) if rings and not quiet else "off", str(cfg.get("timer_ring")),
                         timer_sounds.custom_url(cfg))
-        if secs := speaker.speaker_ring_seconds(self.hass, dev):
+        if not quiet and (secs := speaker.speaker_ring_seconds(self.hass, dev)):
             data["speaker_ring_s"] = secs  # ab 3.2.8rc3: App hört auf „Stopp“, solange der Lautsprecher klingelt
+        if quiet:
+            mirror.hold(dev_id, tag, cfg, name, str(item.timer_id), total, title, message)
         self.hass.async_create_task(notifier.async_send(dev_id, message, title, data))
 
 
