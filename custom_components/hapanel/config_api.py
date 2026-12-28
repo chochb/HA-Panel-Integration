@@ -31,7 +31,7 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_config_voice_preview, ws_config_speaker_test, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_auto_mode,
+                    ws_config_voice, ws_config_voice_preview, ws_config_speaker_test, ws_config_timer_sources, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_device_ambient_media, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
                     ws_modes_override, ws_modes_activate):
@@ -524,6 +524,25 @@ async def ws_config_speaker_test(hass: HomeAssistant, connection: websocket_api.
         connection.send_error(msg["id"], "speaker_failed", str(err))
         return
     connection.send_result(msg["id"], {"played": True})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/timer_sources", vol.Required("device_id"): str})
+@websocket_api.async_response
+async def ws_config_timer_sources(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.2.8rc4: Vorschläge für „Timer anderer Dienste“: aus Dashboard-Karten (mit Zuordnungen) und erkannte Timer."""
+    from . import timer_sources
+    from .voice_timer_end import timer_entities
+
+    hub = get_hub(hass)
+    own: set[str] = set()
+    for dev_id, dev in hub.devices.items():
+        own.update(timer_entities(hass, dev_id, dev))
+    cards = [s for s in await timer_sources.async_scan_cards(hass) if s["entity"] not in own]
+    kinds = {}
+    for eid in {*(s["entity"] for s in cards), *timer_sources.candidates(hass, own)}:
+        kinds[eid] = timer_sources.detect(hass.states.get(eid))
+    connection.send_result(msg["id"], {"cards": cards, "candidates": timer_sources.candidates(hass, own), "kinds": kinds})
 
 
 @websocket_api.require_admin

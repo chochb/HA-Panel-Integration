@@ -1554,5 +1554,15 @@
   "Verstanden": "Rozumiem",
   "Sanft": "Jemný",
   "Nach dem Sprechen: {0}": "Po dohovorení: {0}",
-  "Kurzer Ton am Display, sobald du fertig gesprochen hast und der Assistent arbeitet. Er füllt die Wartezeit bis zur Antwort und kommt immer vom Display, auch wenn die Antwort auf einem Lautsprecher läuft. Unabhängig vom Ton beim Aktivwort.": "Krátky tón na displeji hneď, ako dohovoríš a asistent pracuje. Vypĺňa čakanie na odpoveď a vždy znie z displeja, aj keď odpoveď hrá na reproduktore. Nezávislý od zvuku aktivačného slova."
+  "Kurzer Ton am Display, sobald du fertig gesprochen hast und der Assistent arbeitet. Er füllt die Wartezeit bis zur Antwort und kommt immer vom Display, auch wenn die Antwort auf einem Lautsprecher läuft. Unabhängig vom Ton beim Aktivwort.": "Krátky tón na displeji hneď, ako dohovoríš a asistent pracuje. Vypĺňa čakanie na odpoveď a vždy znie z displeja, aj keď odpoveď hrá na reproduktore. Nezávislý od zvuku aktivačného slova.",
+  "nicht gefunden": "nenájdené",
+  "steuerbar": "ovládateľné",
+  "Timer-Liste, nur Anzeige": "Zoznam časovačov, len zobrazenie",
+  "Endzeit, nur Anzeige": "Čas konca, len zobrazenie",
+  "Keine neuen Timer in den Dashboard-Karten gefunden": "V kartách panela sa nenašli žiadne nové časovače",
+  "{0} übernommen": "Pridané: {0}",
+  "Timer anderer Dienste": "Časovače iných služieb",
+  "Timer, die nicht von HA Panel kommen, erscheinen hier wie eigene: Live-Aktivität, Badge, Meldung und Klingeln nach den Einstellungen dieses Displays. Geht mit jeder Entität: Timer-Helfer (timer.*) und Timer-Listen (timer_list.*, z. B. Voice PE) sind voll steuerbar (Pause, +5 Min, Restzeit, Stopp). Timer-Listen im Attribut (Google Home „…_timers“, Alexa Media „…_next_timer“, HOMEii) und Sensoren mit Endzeit oder Restzeit (Geschirrspüler, Backofen, Waschmaschine, 3D-Drucker …) werden angezeigt und klingeln; Google-Timer lassen sich auch stoppen. „Aus Dashboard-Karten übernehmen“ holt die Timer aus Karten wie der timer-bar-card samt ihren Einstellungen (start_time, end_time …).": "Časovače, ktoré nepochádzajú z HA Panel, sa tu zobrazia ako vlastné: živá aktivita, odznak, upozornenie a zvonenie podľa nastavení tohto displeja. Funguje s ľubovoľnou entitou: pomocníci časovača (timer.*) a zoznamy časovačov (timer_list.*, napr. Voice PE) sú plne ovládateľné (pauza, +5 min, zostávajúci čas, stop). Zoznamy časovačov v atribúte (Google Home „…_timers“, Alexa Media „…_next_timer“, HOMEii) a senzory s časom konca alebo zostávajúcim časom (umývačka riadu, rúra, práčka, 3D tlačiareň …) sa zobrazia a zvonia; časovače Google sa dajú aj zastaviť. „Prevziať z kariet panela“ zoberie časovače z kariet ako timer-bar-card aj s ich nastaveniami (start_time, end_time …).",
+  "Aus Dashboard-Karten übernehmen": "Prevziať z kariet panela",
+  "Timer hinzufügen": "Pridať časovač"
 }

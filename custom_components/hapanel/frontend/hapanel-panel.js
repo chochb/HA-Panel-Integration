@@ -4758,6 +4758,43 @@ class HaPanelPanel extends HTMLElement {
       sp ? this._el("button", { class: "t", title: this._t("Gong und kurze Ansage auf dem Lautsprecher"), onclick: test }, this._t("Testen")) : null);
   }
 
+  // ab 3.2.8rc4: Timer anderer Dienste – Entitäten wählen; HA Panel erkennt die Form (timer_sources.py)
+  _timerSourceKind(eid) {
+    const st = this._hass.states[eid];
+    if (!st) return this._t("nicht gefunden");
+    const dom = eid.split(".")[0];
+    if (dom === "timer" || dom === "timer_list") return this._t("steuerbar");
+    const a = st.attributes || {};
+    const list = ["timers", "sorted_active", "sorted_paused", "active_timers"].some((k) => a[k] !== undefined);
+    return list ? this._t("Timer-Liste, nur Anzeige") : this._t("Endzeit, nur Anzeige");
+  }
+
+  _timerSources(d, save) {
+    const v = d.voice || {};
+    const srcs = Array.isArray(v.timer_sources) ? v.timer_sources : [];
+    const name = (id) => this._hass.states[id]?.attributes?.friendly_name || id;
+    const put = (list) => save({ timer_sources: list });
+    const wiki = (a) => this._el("a", { class: "wl", href: "#", onclick: (ev) => { ev.preventDefault(); this._openWiki(a); } }, this._t("Wiki"));
+    const fromCards = () => this._hass.callWS({ type: "hapanel/config/timer_sources", device_id: d.id }).then((r) => {
+      const have = new Set(srcs.map((x) => x.entity));
+      const add = (r.cards || []).filter((x) => !have.has(x.entity));
+      if (!add.length) { this._toast(this._t("Keine neuen Timer in den Dashboard-Karten gefunden")); return; }
+      put([...srcs, ...add]);
+      this._toast(this._t("{0} übernommen", add.length));
+    }).catch((e) => { this._msg = this._t("Fehler: {0}", e.message || e); this._render(); });
+    const rows = [this._row(this._t("Timer anderer Dienste"), { help: this._t("Timer, die nicht von HA Panel kommen, erscheinen hier wie eigene: Live-Aktivität, Badge, Meldung und Klingeln nach den Einstellungen dieses Displays. Geht mit jeder Entität: Timer-Helfer (timer.*) und Timer-Listen (timer_list.*, z. B. Voice PE) sind voll steuerbar (Pause, +5 Min, Restzeit, Stopp). Timer-Listen im Attribut (Google Home „…_timers“, Alexa Media „…_next_timer“, HOMEii) und Sensoren mit Endzeit oder Restzeit (Geschirrspüler, Backofen, Waschmaschine, 3D-Drucker …) werden angezeigt und klingeln; Google-Timer lassen sich auch stoppen. „Aus Dashboard-Karten übernehmen“ holt die Timer aus Karten wie der timer-bar-card samt ihren Einstellungen (start_time, end_time …).") },
+      this._el("button", { class: "t", onclick: fromCards }, this._t("Aus Dashboard-Karten übernehmen")), wiki("Notifications#timers-of-other-services"))];
+    for (const src of srcs) {
+      rows.push(this._sub(this._row(name(src.entity), { status: this._timerSourceKind(src.entity) },
+        this._el("button", { class: "t", title: this._t("Entfernen"), onclick: () => put(srcs.filter((x) => x.entity !== src.entity)) }, "✕"))));
+    }
+    if (srcs.length < 20) {
+      rows.push(this._sub(this._row(this._t("Timer hinzufügen"), {},
+        this._entityPicker("", { filter: (id) => !srcs.some((x) => x.entity === id) }, (x) => { if (x) put([...srcs, { entity: x }]); }))));
+    }
+    return rows;
+  }
+
   // ab 3.2.8rc2: Zeile mit breiterem Bedienelement (z. B. Segment mit vier Werten)
   _wide(row) { if (row) { row.classList.add("widectl"); row.style.setProperty("--ctl", "min(360px, 100%)"); } return row; }
 
@@ -4789,16 +4826,19 @@ class HaPanelPanel extends HTMLElement {
     const modes = !!this._modeCtx;  // Modus-Ebene: Zeile „Ton bei Timer-Ende“ des Modus statt Klingelton
     // ab 3.2.8b3: Tippen auf den Timer je Panel (wie Tippen auf Wiedergabe), Schlüssel in badges (timer_tap/_card/_path)
     const tapT = this._tapTile("timer", d, d.badges || {}, (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes }));
+    const srcs = Array.isArray(v.timer_sources) ? v.timer_sources : [];
     const show = this._card(this._t("Timer · Anzeige"), { help: this._t("Alle Timer eines Displays liegen in seiner Timer-Liste in Home Assistant: per Sprache, Geste oder Taste, auf der Einstellungsseite des Displays oder aus Automationen (Aktion timer_list.create_timer oder „Timer starten“). HA Panel zeigt sie nach den Einstellungen hier. Ohne Verbindung zu Home Assistant läuft ein lokaler Timer.") });
     show.content.append(...[
       ...tapT.rows,
       this._row(this._t("Timer anderer Displays zeigen"), { help: this._t("Läuft auf einem anderen Display ein Timer, erscheint er hier mit derselben Live-Aktivität und denselben Tasten. Die Tasten ändern den Timer dort, wo er läuft.") },
         this._toggle(!!v.timer_mirror, (x) => save({ timer_mirror: x }))),
+      // ab 3.2.8rc4: Timer anderer Dienste (timer, timer_list, Google/Alexa-Listen, Endzeit-Sensoren) als Quelle wählen
+      ...this._timerSources(d, save),
       // ab 3.2.8rc2: Timer anderer Displays klingeln hier nur, wenn die Anwesenheit des Displays jemanden erkennt
-      v.timer_mirror ? this._sub(this._row(this._t("Nur bei Anwesenheit klingeln"), { help: this._t("Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.") },
+      v.timer_mirror || srcs.length ? this._sub(this._row(this._t("Nur bei Anwesenheit klingeln"), { help: this._t("Läuft der Timer eines anderen Displays ab, klingelt dieses Display (und sein Lautsprecher) nur, wenn hier jemand da ist – laut Anwesenheit des Displays. Sonst kommt die Meldung still; betritt jemand den Raum, solange es noch klingelt, klingelt es ab dann auch hier. Ohne Anwesenheit klingelt es wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer.") },
         this._toggle(v.timer_mirror_presence !== false, (x) => save({ timer_mirror_presence: x })), wiki("Notifications#timers"))) : null,
       // ab 3.2.8rc2: Lautsprecher sagt bei Timern anderer Displays den Raum an („Der Timer … in der Küche ist abgelaufen“)
-      v.timer_mirror && spk ? this._sub(this._row(this._t("Raum ansagen"), { help: this._t("Läuft der Timer eines anderen Displays ab, sagt der Lautsprecher dieses Displays an, wo er lief, z. B. „Der Timer Pizza in der Küche ist abgelaufen“. Das Klingeln wird während der Ansage leiser. Raum = Bereich des Displays in Home Assistant, sonst sein Name.") },
+      (v.timer_mirror || srcs.length) && spk ? this._sub(this._row(this._t("Raum ansagen"), { help: this._t("Läuft der Timer eines anderen Displays ab, sagt der Lautsprecher dieses Displays an, wo er lief, z. B. „Der Timer Pizza in der Küche ist abgelaufen“. Das Klingeln wird während der Ansage leiser. Raum = Bereich des Displays in Home Assistant, sonst sein Name.") },
         this._toggle(v.timer_mirror_room !== false, (x) => save({ timer_mirror_room: x })))) : null,
       this._row(this._t("Mitteilung bei Timer-Ende"), { help: this._t("Läuft ein Timer ab, zeigt dieses Display eine Meldung ohne Tasten. Antippen oder Wegwischen bestätigt sie auf allen Displays. Verlängern geht am laufenden Timer: Antippen zeigt +5 Min, Restzeit und Stopp.") },
         this._toggle(on, (x) => save({ timer_end: x }))),
@@ -4836,7 +4876,7 @@ class HaPanelPanel extends HTMLElement {
         wiki("Notifications#timers")),
       this._bpRow("timer", this._t("Blueprint")));
     return [
-      this._sec(show, [...tapT.ids, "voice.timer_mirror", "voice.timer_mirror_presence", "voice.timer_mirror_room", "voice.timer_end", "voice.timer_edge"], this._t("Timer · Anzeige")),
+      this._sec(show, [...tapT.ids, "voice.timer_mirror", "voice.timer_sources", "voice.timer_mirror_presence", "voice.timer_mirror_room", "voice.timer_end", "voice.timer_edge"], this._t("Timer · Anzeige")),
       this._sec(ringCard, ["voice.speaker_timer", "voice.speaker", "voice.timer_sound", "voice.timer_sound_url", "voice.timer_ring", "voice.speaker_timer_kind", "voice.speaker_timer_chime", "voice.speaker_ring_volume"], this._t("Timer · Klingeln")),
       start];
   }

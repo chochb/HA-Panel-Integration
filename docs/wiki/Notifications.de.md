@@ -95,6 +95,7 @@ Karten **Timer · Anzeige**, **Timer · Klingeln** und **Timer · Starten** in *
 |---|---|
 | Tippen auf den Timer | *Tasten zeigen* (+5 min, Restzeit, Pause/Fortsetzen, Stopp), *Karte als Pop-up*, *Seite öffnen* oder *Mehr-Infos* |
 | Timer anderer Displays zeigen | gleiche Live-Aktivität mit Displayname; Tasten wirken dort, wo der Timer läuft |
+| Timer anderer Dienste | Timer, die nicht von HA Panel kommen, z. B. Timer-Helfer, Google-Home- oder Alexa-Timer, Programmende von Geräten; siehe [unten](#timers-of-other-services) |
 | Nur bei Anwesenheit klingeln | für Timer anderer Displays: klingelt hier (und auf dem Lautsprecher dieses Displays) nur, wenn die Anwesenheit des Displays jemanden sieht; sonst kommt die Meldung still und klingelt los, wenn jemand den Raum betritt, solange es noch klingelt. Ohne Anwesenheit: wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer |
 | Raum ansagen | für Timer anderer Displays: der Lautsprecher dieses Displays sagt dazu, wo der Timer lief („Der Timer Pizza in der Küche ist abgelaufen“); Raum = Bereich des Displays, sonst sein Name |
 | Mitteilung bei Timer-Ende | Ablaufmeldung am Display; Bestätigen räumt sie überall ab |
@@ -108,7 +109,22 @@ Karten **Timer · Anzeige**, **Timer · Klingeln** und **Timer · Starten** in *
 
 **Klingeln beenden:** Ablaufmeldung an einem Display antippen oder wegwischen, beim Klingeln das Aktivwort oder **„Stopp“** sagen (ohne Aktivwort, wie beim Voice PE) oder den Lautsprecher anhalten – z. B. *„Siri, stopp“* am HomePod. Danach ist es an allen Displays und Lautsprechern still.
 
-Für Automationen: Ereignisse `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` oder `speaker`), Aktion `hapanel.start_timer` (Displays oder Bereiche, `duration`, `name`). Für einen Sprach-Timer keine zusätzliche Live-Aktivität schicken, sonst erscheint er doppelt. Timer-Helfer (`timer.*`) erscheinen nicht von selbst; dafür eine Live-Aktivität mit Countdown schicken.
+Für Automationen: Ereignisse `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` oder `speaker`), Aktion `hapanel.start_timer` (Displays oder Bereiche, `duration`, `name`). Für einen Sprach-Timer keine zusätzliche Live-Aktivität schicken, sonst erscheint er doppelt. Timer-Helfer (`timer.*`) und Timer anderer Dienste: siehe unten.
+
+<a id="timers-of-other-services"></a>
+
+### Timer anderer Dienste
+
+Unter **Timer anderer Dienste** wählst du je Display beliebige Entitäten. Ihre Timer sehen dann aus und verhalten sich wie die eigenen von HA Panel (Live-Aktivität, Badge, Ablaufmeldung, Klingeln nach den Einstellungen dieses Displays, *Nur bei Anwesenheit klingeln*, *Raum ansagen*). HA Panel erkennt die Art der Entität selbst:
+
+| Entität | Beispiele | Tasten |
+|---|---|---|
+| Timer-Helfer `timer.*` | Helfer, Automationen | Pause/Fortsetzen, +5 Min, Restzeit, Stopp |
+| Timer-Liste `timer_list.*` | Voice PE, ESPHome-Satelliten, andere Integrationen (HA ab 2026.12) | was die Liste kann |
+| Timer-Liste im Attribut | Google Home `sensor.<raum>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | keine; Google: Stopp |
+| Endzeit oder Restzeit | Zeitstempel-Sensoren (Programmende Geschirrspüler, Backofen), Dauer-Sensoren, Entitäten mit `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | keine; optional eigene Stopp-Aktion |
+
+**Aus Dashboard-Karten übernehmen** holt diese Entitäten aus deinen Dashboards, samt den Einstellungen der [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Ein Timer gilt als abgelaufen, wenn er zu seiner Endzeit verschwindet oder der Dienst „klingelt“ meldet; verschwindet er vorher, wurde er abgebrochen. Timer-Listen von HA-Panel-Displays stehen hier nicht zur Wahl, die kommen über *Timer anderer Displays zeigen*.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

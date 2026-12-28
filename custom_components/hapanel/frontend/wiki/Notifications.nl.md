@@ -95,6 +95,7 @@ Kaarten **Timer · Weergave**, **Timer · Rinkelen** en **Timer · Starten** in 
 |---|---|
 | Tikken op de timer | *Knoppen tonen* (+5 min, resttijd, pauze/hervatten, stop), *Kaart als pop-up*, *Pagina openen* of *Meer info* |
 | Timers van andere displays tonen | dezelfde live-activiteit met de displaynaam; knoppen werken waar de timer loopt |
+| Timers van andere diensten | timers die niet van HA Panel komen, bijv. timer-helpers, Google Home- of Alexa-timers, programma-einde van apparaten; zie [hieronder](#timers-of-other-services) |
 | Alleen bij aanwezigheid afgaan | voor timers van andere displays: gaat hier (en op de speaker van dit display) alleen af als de aanwezigheid van het display iemand ziet; anders komt de melding stil en gaat af zodra iemand binnenkomt terwijl het nog afgaat. Zonder aanwezigheid: zoals ingesteld. Het display waarop de timer liep, gaat altijd af |
 | Ruimte aankondigen | voor timers van andere displays: de speaker van dit display zegt erbij waar de timer liep („De timer Pizza in de ruimte Keuken is afgelopen”); ruimte = ruimte van het display, anders de naam |
 | Melding als timer afloopt | eindmelding op het display; bevestigen ruimt hem overal op |
@@ -108,7 +109,22 @@ Kaarten **Timer · Weergave**, **Timer · Rinkelen** en **Timer · Starten** in 
 
 **Rinkelen stoppen:** de eindmelding op een display aantikken of wegvegen, tijdens het rinkelen het activeringswoord of **„Stop”** zeggen (zonder activeringswoord, zoals bij de Voice PE), of de luidspreker stoppen – bijv. *„Hé Siri, stop”* op een HomePod. Daarna is het op alle displays en luidsprekers stil.
 
-Voor automatiseringen: gebeurtenissen `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` of `speaker`), actie `hapanel.start_timer` (displays of ruimtes, `duration`, `name`). Stuur voor een spraaktimer geen extra live-activiteit, anders verschijnt hij dubbel. Timerhelpers (`timer.*`) verschijnen niet vanzelf; stuur daarvoor een live-activiteit met aftelling.
+Voor automatiseringen: gebeurtenissen `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` of `speaker`), actie `hapanel.start_timer` (displays of ruimtes, `duration`, `name`). Stuur voor een spraaktimer geen extra live-activiteit, anders verschijnt hij dubbel. Timer-helpers (`timer.*`) en timers van andere diensten: zie hieronder.
+
+<a id="timers-of-other-services"></a>
+
+### Timers van andere diensten
+
+Onder **Timers van andere diensten** kies je per display willekeurige entiteiten. Hun timers zien er dan uit en gedragen zich als die van HA Panel zelf (live-activiteit, badge, eindmelding, rinkelen volgens de instellingen van dit display, *Alleen rinkelen bij aanwezigheid*, *Kamer aankondigen*). HA Panel herkent zelf het soort entiteit:
+
+| Entiteit | Voorbeelden | Knoppen |
+|---|---|---|
+| Timer-helper `timer.*` | helpers, automatiseringen | pauze/hervatten, +5 min, resterende tijd, stop |
+| Timerlijst `timer_list.*` | Voice PE, ESPHome-satellieten, andere integraties (HA 2026.12+) | wat de lijst ondersteunt |
+| Timerlijst in een attribuut | Google Home `sensor.<kamer>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | geen; Google: stop |
+| Eindtijd of resterende tijd | tijdstempelsensoren (programma-einde vaatwasser, oven), duursensoren, entiteiten met `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | geen; optioneel eigen stopactie |
+
+**Overnemen uit dashboardkaarten** haalt deze entiteiten uit je dashboards, inclusief de instellingen van de [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Een timer is afgelopen als hij op zijn eindtijd verdwijnt of de dienst meldt dat hij rinkelt; verdwijnt hij eerder, dan is hij geannuleerd. Timerlijsten van HA Panel-displays staan hier niet, die komen via *Timers van andere displays tonen*.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

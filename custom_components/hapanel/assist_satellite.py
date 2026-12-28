@@ -77,6 +77,8 @@ DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensiti
                             "custom_url": "", "auto_gain": 0, "noise_suppression": "off", "mic_volume": 100,
                             "timer_edge": False, "timer_end": True, "timer_sound": "default", "timer_ring": "short", "timer_sound_url": "",
                             "timer_mirror": False, "timer_mirror_presence": True, "timer_mirror_room": True,
+                            # ab 3.2.8rc4: Timer anderer Dienste (timer_sources.py)
+                            "timer_sources": [],
                             # ab 3.2.8b8: Ausgabe auf einem Lautsprecher (speaker.py, App ab 3.4.7b8)
                             "speaker": "", "speaker_voice": "display", "speaker_timer": "display", "speaker_timer_kind": "tone",
                             # ab 3.2.8b9: Vorab-Gong bei Music-Assistant-Playern (player/off/on)
@@ -164,6 +166,9 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     cfg["timer_mirror"] = bool(cfg.get("timer_mirror"))
     cfg["timer_mirror_presence"] = bool(cfg.get("timer_mirror_presence", True))
     cfg["timer_mirror_room"] = bool(cfg.get("timer_mirror_room", True))
+    from . import timer_sources
+
+    cfg["timer_sources"] = timer_sources.clean(cfg.get("timer_sources"))
     cfg["timer_end"] = bool(cfg.get("timer_end", True))
     if cfg.get("timer_sound") not in TIMER_SOUNDS:
         cfg["timer_sound"] = DEFAULTS["timer_sound"]

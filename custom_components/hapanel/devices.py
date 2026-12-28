@@ -968,6 +968,11 @@ class DeviceHub:
             cfg["timer_mirror_presence"] = bool(changes["timer_mirror_presence"])
         if "timer_mirror_room" in changes:
             cfg["timer_mirror_room"] = bool(changes["timer_mirror_room"])
+        # ab 3.2.8rc4: Timer anderer Dienste (timer_sources.py)
+        if "timer_sources" in changes:
+            from . import timer_sources as _tsrc
+
+            cfg["timer_sources"] = _tsrc.clean(changes["timer_sources"])
         # ab 3.2.7b1: Ton am Display beim Timer-Ende (aus, System, Wecker, Töne des Sprachassistenten)
         if changes.get("timer_sound") in assist_satellite.TIMER_SOUNDS:
             cfg["timer_sound"] = changes["timer_sound"]

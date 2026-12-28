@@ -95,6 +95,7 @@ Cartes **Minuteur · Affichage**, **Minuteur · Sonnerie** et **Minuteur · Dém
 |---|---|
 | Appui sur le minuteur | *Afficher les boutons* (+5 min, temps restant, pause/reprendre, arrêt), *Carte en pop-up*, *Ouvrir une page* ou *Plus d'infos* |
 | Afficher les minuteurs des autres écrans | même activité en direct avec le nom de l’écran ; les boutons agissent là où tourne le minuteur |
+| Minuteurs d’autres services | minuteurs qui ne viennent pas de HA Panel, p. ex. entrées minuteur, minuteurs Google Home ou Alexa, fin de programme d’appareils ; voir [plus bas](#timers-of-other-services) |
 | Sonner seulement en cas de présence | pour les minuteurs des autres écrans : sonne ici (et sur le haut-parleur de cet écran) seulement si la présence de l’écran voit quelqu’un ; sinon le message arrive sans son et se met à sonner si quelqu’un entre pendant que ça sonne encore. Sans présence : comme réglé. L’écran où tournait le minuteur sonne toujours |
 | Annoncer la pièce | pour les minuteurs des autres écrans : le haut-parleur de cet écran dit aussi où le minuteur tournait (« Le minuteur Pizza de la pièce Cuisine est terminé ») ; pièce = zone de l'écran, sinon son nom |
 | Notification à la fin du minuteur | message de fin sur l’écran ; le confirmer l’efface partout |
@@ -108,7 +109,22 @@ Cartes **Minuteur · Affichage**, **Minuteur · Sonnerie** et **Minuteur · Dém
 
 **Arrêter la sonnerie :** toucher ou balayer la notification de fin sur un écran, dire le mot d’activation ou **« Stop »** pendant la sonnerie (sans mot d’activation, comme le Voice PE), ou arrêter le haut-parleur – p. ex. *« Dis Siri, stop »* sur un HomePod. Tout redevient silencieux sur chaque écran et haut-parleur.
 
-Pour les automatisations : événements `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source` : `display`, `voice` ou `speaker`), action `hapanel.start_timer` (écrans ou pièces, `duration`, `name`). N’envoyez pas d’activité en direct en plus pour un minuteur vocal, il apparaîtrait deux fois. Les entrées minuteur (`timer.*`) n’apparaissent pas d’elles-mêmes ; envoyez pour elles une activité en direct avec compte à rebours.
+Pour les automatisations : événements `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source` : `display`, `voice` ou `speaker`), action `hapanel.start_timer` (écrans ou pièces, `duration`, `name`). N’envoyez pas d’activité en direct en plus pour un minuteur vocal, il apparaîtrait deux fois. Entrées minuteur (`timer.*`) et minuteurs d’autres services : voir plus bas.
+
+<a id="timers-of-other-services"></a>
+
+### Minuteurs d’autres services
+
+Sous **Minuteurs d’autres services**, vous choisissez des entités quelconques par écran. Leurs minuteurs s’affichent et se comportent alors comme ceux de HA Panel (activité en direct, badge, message de fin, sonnerie selon les réglages de cet écran, *Sonner seulement en cas de présence*, *Annoncer la pièce*). HA Panel reconnaît seul le type d’entité :
+
+| Entité | Exemples | Boutons |
+|---|---|---|
+| Entrée minuteur `timer.*` | entrées, automatisations | pause/reprise, +5 min, temps restant, arrêt |
+| Liste de minuteurs `timer_list.*` | Voice PE, satellites ESPHome, autres intégrations (HA 2026.12+) | ce que la liste permet |
+| Liste de minuteurs dans un attribut | Google Home `sensor.<piece>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | aucun ; Google : arrêt |
+| Heure de fin ou temps restant | capteurs d’horodatage (fin de programme lave-vaisselle, four), capteurs de durée, entités avec `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | aucun ; action d’arrêt propre en option |
+
+**Reprendre des cartes du tableau de bord** récupère ces entités dans vos tableaux de bord, avec les réglages de la [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Un minuteur est terminé quand il disparaît à son heure de fin ou que le service signale qu’il sonne ; s’il disparaît avant, il a été annulé. Les listes de minuteurs des écrans HA Panel ne sont pas proposées ici, elles passent par *Afficher les minuteurs des autres écrans*.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

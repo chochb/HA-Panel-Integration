@@ -1554,5 +1554,15 @@
   "Verstanden": "Got it",
   "Sanft": "Soft",
   "Nach dem Sprechen: {0}": "After speaking: {0}",
-  "Kurzer Ton am Display, sobald du fertig gesprochen hast und der Assistent arbeitet. Er füllt die Wartezeit bis zur Antwort und kommt immer vom Display, auch wenn die Antwort auf einem Lautsprecher läuft. Unabhängig vom Ton beim Aktivwort.": "Short tone on the display as soon as you have finished speaking and the assistant is working. It fills the wait until the answer and always comes from the display, even when the answer plays on a speaker. Independent of the wake-word sound."
+  "Kurzer Ton am Display, sobald du fertig gesprochen hast und der Assistent arbeitet. Er füllt die Wartezeit bis zur Antwort und kommt immer vom Display, auch wenn die Antwort auf einem Lautsprecher läuft. Unabhängig vom Ton beim Aktivwort.": "Short tone on the display as soon as you have finished speaking and the assistant is working. It fills the wait until the answer and always comes from the display, even when the answer plays on a speaker. Independent of the wake-word sound.",
+  "nicht gefunden": "not found",
+  "steuerbar": "controllable",
+  "Timer-Liste, nur Anzeige": "Timer list, display only",
+  "Endzeit, nur Anzeige": "End time, display only",
+  "Keine neuen Timer in den Dashboard-Karten gefunden": "No new timers found in dashboard cards",
+  "{0} übernommen": "{0} added",
+  "Timer anderer Dienste": "Timers of other services",
+  "Timer, die nicht von HA Panel kommen, erscheinen hier wie eigene: Live-Aktivität, Badge, Meldung und Klingeln nach den Einstellungen dieses Displays. Geht mit jeder Entität: Timer-Helfer (timer.*) und Timer-Listen (timer_list.*, z. B. Voice PE) sind voll steuerbar (Pause, +5 Min, Restzeit, Stopp). Timer-Listen im Attribut (Google Home „…_timers“, Alexa Media „…_next_timer“, HOMEii) und Sensoren mit Endzeit oder Restzeit (Geschirrspüler, Backofen, Waschmaschine, 3D-Drucker …) werden angezeigt und klingeln; Google-Timer lassen sich auch stoppen. „Aus Dashboard-Karten übernehmen“ holt die Timer aus Karten wie der timer-bar-card samt ihren Einstellungen (start_time, end_time …).": "Timers that don't come from HA Panel show up here like its own: live activity, badge, notification and ringing according to this display's settings. Works with any entity: timer helpers (timer.*) and timer lists (timer_list.*, e.g. Voice PE) are fully controllable (pause, +5 min, remaining time, stop). Timer lists in an attribute (Google Home “…_timers”, Alexa Media “…_next_timer”, HOMEii) and sensors with an end time or remaining time (dishwasher, oven, washing machine, 3D printer …) are shown and ring; Google timers can also be stopped. “Take over from dashboard cards” collects the timers from cards like the timer-bar-card including their settings (start_time, end_time …).",
+  "Aus Dashboard-Karten übernehmen": "Take over from dashboard cards",
+  "Timer hinzufügen": "Add timer"
 }

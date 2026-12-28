@@ -95,6 +95,7 @@ Cards **Timer · Display**, **Timer · Ringing** and **Timer · Starting** in *T
 |---|---|
 | Tap on the timer | *Show buttons* (+5 min, time left, pause/resume, stop), *Card as pop-up*, *Open page* or *More info* |
 | Show timers of other displays | same live activity with the display name; buttons act where the timer runs |
+| Timers of other services | timers that don't come from HA Panel, e.g. timer helpers, Google Home or Alexa timers, appliance end times; see [below](#timers-of-other-services) |
 | Ring only when someone is present | for timers of other displays: rings here (and on this display's speaker) only if the display's presence sees someone; otherwise the end message comes silently and starts ringing when someone enters while it still rings. Without presence: as set. The display the timer ran on always rings |
 | Announce the room | for timers of other displays: this display's speaker also says where the timer ran (“The Pizza timer in the Kitchen is done”); room = the display's area, otherwise its name |
 | Notification when a timer ends | end message on the display; confirming it clears it everywhere |
@@ -108,7 +109,22 @@ Cards **Timer · Display**, **Timer · Ringing** and **Timer · Starting** in *T
 
 **Stop the ringing:** tap or swipe away the end message on any display, say the wake word or **“Stop”** while it rings (no wake word needed, like the Voice PE), or stop the speaker – e.g. *“Siri, stop”* on a HomePod. Either way it goes quiet on every display and speaker.
 
-For automations: events `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` or `speaker`), action `hapanel.start_timer` (displays or areas, `duration`, `name`). Don't send an extra live activity for a voice timer, it would show twice. Timer helpers (`timer.*`) are not shown by themselves; send a live activity with a countdown for them.
+For automations: events `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` or `speaker`), action `hapanel.start_timer` (displays or areas, `duration`, `name`). Don't send an extra live activity for a voice timer, it would show twice. Timer helpers (`timer.*`) and timers of other services: see below.
+
+<a id="timers-of-other-services"></a>
+
+### Timers of other services
+
+Under **Timers of other services** you pick any entities per display. Their timers then look and behave like HA Panel's own (live activity, badge, end message, ringing with this display's settings, *Ring only when someone is present*, *Announce the room*). HA Panel recognises the kind of entity by itself:
+
+| Entity | Examples | Buttons |
+|---|---|---|
+| Timer helper `timer.*` | helpers, automations | pause/resume, +5 min, time left, stop |
+| Timer list `timer_list.*` | Voice PE, ESPHome satellites, other integrations (HA 2026.12+) | whatever the list supports |
+| Timer list in an attribute | Google Home `sensor.<room>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | none; Google: stop |
+| End time or time left | timestamp sensors (dishwasher, oven programme end), duration sensors, entities with `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | none; optional own stop action |
+
+**Take over from dashboard cards** collects these entities from your dashboards, including the settings of the [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). A timer counts as finished when it disappears at its end time or the service reports it ringing; if it disappears earlier it was cancelled. Timer lists of HA Panel displays are not offered here, they come via *Show timers of other displays*.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

@@ -95,6 +95,7 @@ Karty **Minutnik · Wyświetlanie**, **Minutnik · Dzwonienie** i **Minutnik · 
 |---|---|
 | Dotknięcie minutnika | *Pokaż przyciski* (+5 min, pozostały czas, wstrzymaj/wznów, stop), *Karta jako okno*, *Otwórz stronę* lub *Więcej informacji* |
 | Pokazuj minutniki innych wyświetlaczy | ta sama aktywność na żywo z nazwą wyświetlacza; przyciski działają tam, gdzie biegnie minutnik |
+| Minutniki innych usług | minutniki spoza HA Panel, np. pomocniki minutnika, minutniki Google Home lub Alexa, koniec programu urządzeń; zobacz [niżej](#timers-of-other-services) |
 | Dzwoń tylko przy obecności | dla minutników innych wyświetlaczy: dzwoni tutaj (i na głośniku tego wyświetlacza) tylko, gdy obecność wyświetlacza kogoś widzi; w przeciwnym razie komunikat przychodzi bez dźwięku i zaczyna dzwonić, gdy ktoś wejdzie, póki jeszcze dzwoni. Bez obecności: zgodnie z ustawieniem. Wyświetlacz, na którym działał minutnik, dzwoni zawsze |
 | Ogłaszaj pomieszczenie | dla minutników innych wyświetlaczy: głośnik tego wyświetlacza mówi też, gdzie działał minutnik („Minutnik Pizza w pomieszczeniu Kuchnia zakończył odliczanie”); pomieszczenie = obszar wyświetlacza, w przeciwnym razie jego nazwa |
 | Powiadomienie po końcu minutnika | komunikat końca na wyświetlaczu; potwierdzenie usuwa go wszędzie |
@@ -108,7 +109,22 @@ Karty **Minutnik · Wyświetlanie**, **Minutnik · Dzwonienie** i **Minutnik · 
 
 **Zatrzymanie dzwonienia:** dotknij lub przesuń komunikat końca na dowolnym wyświetlaczu, podczas dzwonienia powiedz słowo aktywujące lub **„Stop”** (bez słowa aktywującego, jak w Voice PE) albo zatrzymaj głośnik – np. *„Hej Siri, stop”* na HomePodzie. Wtedy na wszystkich wyświetlaczach i głośnikach jest cisza.
 
-Dla automatyzacji: zdarzenia `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` lub `speaker`), akcja `hapanel.start_timer` (wyświetlacze lub obszary, `duration`, `name`). Nie wysyłaj dodatkowej aktywności na żywo dla minutnika głosowego, pojawiłby się podwójnie. Pomocniki minutnika (`timer.*`) nie pojawiają się same; wyślij dla nich aktywność na żywo z odliczaniem.
+Dla automatyzacji: zdarzenia `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` lub `speaker`), akcja `hapanel.start_timer` (wyświetlacze lub obszary, `duration`, `name`). Nie wysyłaj dodatkowej aktywności na żywo dla minutnika głosowego, pojawiłby się podwójnie. Pomocniki minutnika (`timer.*`) i minutniki innych usług: zobacz niżej.
+
+<a id="timers-of-other-services"></a>
+
+### Minutniki innych usług
+
+W **Minutniki innych usług** wybierasz dowolne encje dla każdego wyświetlacza. Ich minutniki wyglądają i działają jak własne minutniki HA Panel (aktywność na żywo, plakietka, komunikat końca, dzwonienie według ustawień tego wyświetlacza, *Dzwoń tylko przy obecności*, *Ogłoś pomieszczenie*). HA Panel sam rozpoznaje rodzaj encji:
+
+| Encja | Przykłady | Przyciski |
+|---|---|---|
+| Pomocnik `timer.*` | pomocniki, automatyzacje | pauza/wznów, +5 min, pozostały czas, stop |
+| Lista `timer_list.*` | Voice PE, satelity ESPHome, inne integracje (HA 2026.12+) | to, co obsługuje lista |
+| Lista w atrybucie | Google Home `sensor.<pokoj>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | brak; Google: stop |
+| Czas zakończenia lub pozostały | czujniki znacznika czasu (koniec programu zmywarki, piekarnika), czujniki czasu trwania, encje z `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | brak; opcjonalnie własna akcja stop |
+
+**Przejmij z kart pulpitu** zbiera te encje z twoich pulpitów, razem z ustawieniami [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Minutnik jest zakończony, gdy znika o swoim czasie zakończenia lub usługa zgłasza dzwonienie; jeśli zniknie wcześniej, został anulowany. Listy minutników wyświetlaczy HA Panel nie są tu oferowane, przychodzą przez *Pokaż minutniki innych wyświetlaczy*.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

@@ -1554,5 +1554,15 @@
   "Verstanden": "Compris",
   "Sanft": "Doux",
   "Nach dem Sprechen: {0}": "Après la parole : {0}",
-  "Kurzer Ton am Display, sobald du fertig gesprochen hast und der Assistent arbeitet. Er füllt die Wartezeit bis zur Antwort und kommt immer vom Display, auch wenn die Antwort auf einem Lautsprecher läuft. Unabhängig vom Ton beim Aktivwort.": "Son court sur l’écran dès que vous avez fini de parler et que l’assistant travaille. Il comble l’attente jusqu’à la réponse et vient toujours de l’écran, même si la réponse est diffusée sur une enceinte. Indépendant du son d’activation."
+  "Kurzer Ton am Display, sobald du fertig gesprochen hast und der Assistent arbeitet. Er füllt die Wartezeit bis zur Antwort und kommt immer vom Display, auch wenn die Antwort auf einem Lautsprecher läuft. Unabhängig vom Ton beim Aktivwort.": "Son court sur l’écran dès que vous avez fini de parler et que l’assistant travaille. Il comble l’attente jusqu’à la réponse et vient toujours de l’écran, même si la réponse est diffusée sur une enceinte. Indépendant du son d’activation.",
+  "nicht gefunden": "introuvable",
+  "steuerbar": "pilotable",
+  "Timer-Liste, nur Anzeige": "Liste de minuteurs, affichage seul",
+  "Endzeit, nur Anzeige": "Heure de fin, affichage seul",
+  "Keine neuen Timer in den Dashboard-Karten gefunden": "Aucun nouveau minuteur trouvé dans les cartes du tableau de bord",
+  "{0} übernommen": "{0} ajoutés",
+  "Timer anderer Dienste": "Minuteurs d’autres services",
+  "Timer, die nicht von HA Panel kommen, erscheinen hier wie eigene: Live-Aktivität, Badge, Meldung und Klingeln nach den Einstellungen dieses Displays. Geht mit jeder Entität: Timer-Helfer (timer.*) und Timer-Listen (timer_list.*, z. B. Voice PE) sind voll steuerbar (Pause, +5 Min, Restzeit, Stopp). Timer-Listen im Attribut (Google Home „…_timers“, Alexa Media „…_next_timer“, HOMEii) und Sensoren mit Endzeit oder Restzeit (Geschirrspüler, Backofen, Waschmaschine, 3D-Drucker …) werden angezeigt und klingeln; Google-Timer lassen sich auch stoppen. „Aus Dashboard-Karten übernehmen“ holt die Timer aus Karten wie der timer-bar-card samt ihren Einstellungen (start_time, end_time …).": "Les minuteurs qui ne viennent pas de HA Panel apparaissent ici comme les siens : activité en direct, badge, notification et sonnerie selon les réglages de cet écran. Fonctionne avec toute entité : les minuteurs d’entraide (timer.*) et les listes de minuteurs (timer_list.*, p. ex. Voice PE) sont entièrement pilotables (pause, +5 min, temps restant, arrêt). Les listes de minuteurs dans un attribut (Google Home « …_timers », Alexa Media « …_next_timer », HOMEii) et les capteurs avec heure de fin ou temps restant (lave-vaisselle, four, lave-linge, imprimante 3D …) sont affichés et sonnent ; les minuteurs Google peuvent aussi être arrêtés. « Reprendre des cartes du tableau de bord » récupère les minuteurs des cartes comme timer-bar-card avec leurs réglages (start_time, end_time …).",
+  "Aus Dashboard-Karten übernehmen": "Reprendre des cartes du tableau de bord",
+  "Timer hinzufügen": "Ajouter un minuteur"
 }

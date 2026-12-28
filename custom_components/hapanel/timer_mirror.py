@@ -18,6 +18,8 @@ from homeassistant.core import HomeAssistant, callback
 
 DATA = "hapanel_timer_mirror"
 LOCAL = "local-"
+# ab 3.2.8rc4: Ursprung eines Timers anderer Dienste = "src:<entity_id>" (timer_sources.py)
+SOURCE = "src:"
 
 
 def _mirror_on(dev: dict[str, Any]) -> bool:
@@ -82,7 +84,38 @@ class TimerMirror:
         if event == "finished":
             self._end(origin, timer_id, t["name"], t["total"], targets)
 
-    def _end(self, origin: str, timer_id: str, name: str, total: int, targets: list[str]) -> None:
+    @callback
+    def external(self, event: str, timer_id: str, source: str, item: Any, displays: list[str],
+                 controls: list[str]) -> None:
+        """ab 3.2.8rc4: Timer anderer Dienste (timer_sources.py) an die Displays, die die Quelle gewählt haben.
+
+        Gleiches Format wie gespiegelte Timer; ``origin`` = Name der Quelle, ``controls`` = Tasten, die die Quelle kann
+        (App ab 3.4.7rc3 blendet nur diese ein). Ablauf: Meldung + Klingeln nach den Timer-Einstellungen jedes Displays."""
+        origin = SOURCE + source
+        prev = self.timers.get(timer_id)
+        old_targets = set(prev.get("targets") or []) if prev else set()
+        if event in ("cancelled", "finished"):
+            t = self.timers.pop(timer_id, None) or {"origin": origin, "name": item.name, "total": item.total, "left": 0,
+                                                    "active": False, "at": monotonic()}
+        else:
+            t = self.timers.setdefault(timer_id, {"origin": origin})
+            t.update({"origin": origin, "name": item.name, "total": max(0, int(item.total)),
+                      "left": max(0, int(item.left)), "active": bool(item.active), "at": monotonic(),
+                      "targets": list(displays), "controls": list(controls)})
+        label = source_label(self.hass, source, str(t["name"]), int(t["total"]))
+        # entity: Tippen auf die Aktivität öffnet die Quelle; ohne Herkunft zeigt die App die Dauer
+        msg = {"type": "voice_timer", "event": event, "timer": {**self._json(timer_id, t), "controls": list(controls)},
+               "origin": label, "entity": source}
+        for d in displays:
+            if send := self.hub.online.get(d):
+                send(msg)
+        for d in old_targets - set(displays):  # Quelle an diesem Display abgewählt
+            if send := self.hub.online.get(d):
+                send({**msg, "event": "cancelled"})
+        if event == "finished":
+            self._end(origin, timer_id, t["name"], t["total"], list(displays), label=label)
+
+    def _end(self, origin: str, timer_id: str, name: str, total: int, targets: list[str], label: str = "") -> None:
         """Ablaufmeldung an die Spiegel-Displays, jeweils nach deren Timer-Einstellungen.
 
         ab 3.2.8rc2: auch auf ihrem Lautsprecher (``speaker_timer``; ein gemeinsamer Lautsprecher klingelt nur einmal).
@@ -95,9 +128,9 @@ class TimerMirror:
         lang = (self.hass.config.language or "en").split("-")[0]
         ended = voice_timer_end.LABELS.get(lang, voice_timer_end.LABELS["en"])[3]
         title = f"{name} · {ended}" if name else f"Timer · {ended}"
-        message = display_name(self.hass, origin) + (f" · {voice_timer_end._fmt(total)}" if total else "")
+        message = (label or display_name(self.hass, origin)) + (f" · {voice_timer_end._fmt(total)}" if total else "")
         tag = voice_timer_end.end_tag(timer_id)
-        shown = {origin}
+        shown = set() if origin.startswith(SOURCE) else {origin}
         for d in targets:
             cfg = assist_satellite.config(self.hub.devices.get(d) or {})
             if not cfg.get("timer_end", True):
@@ -191,15 +224,56 @@ class TimerMirror:
 
         hub = self.hub
         send = hub.online.get(dev_id)
-        if send is None or not _mirror_on(hub.devices.get(dev_id) or {}):
+        if send is None:
+            return
+        if not _mirror_on(hub.devices.get(dev_id) or {}):
+            self._sync_sources(dev_id, send)
             return
         for timer_id, t in self.timers.items():
+            if t["origin"].startswith(SOURCE):
+                if dev_id in (t.get("targets") or []):  # ab 3.2.8rc4: Timer anderer Dienste, unabhängig von „spiegeln“
+                    send({"type": "voice_timer", "event": "updated",
+                          "timer": {**self._json(timer_id, t), "controls": t.get("controls") or []},
+                          "origin": source_label(self.hass, t["origin"][len(SOURCE):])})
+                continue
             if t["origin"] != dev_id:
                 msg = {"type": "voice_timer", "event": "updated", "timer": self._json(timer_id, t),
                        "origin": display_name(self.hass, t["origin"])}
                 if t.get("entity"):
                     msg["entity"] = t["entity"]
                 send(msg)
+
+
+    def _sync_sources(self, dev_id: str, send: Any) -> None:
+        for timer_id, t in self.timers.items():
+            if t["origin"].startswith(SOURCE) and dev_id in (t.get("targets") or []):
+                send({"type": "voice_timer", "event": "updated",
+                      "timer": {**self._json(timer_id, t), "controls": t.get("controls") or []},
+                      "origin": source_label(self.hass, t["origin"][len(SOURCE):])})
+
+
+def source_label(hass: HomeAssistant, entity_id: str, name: str = "", total: int = 0) -> str:
+    """ab 3.2.8rc4: Herkunft eines Timers anderer Dienste als Untertitel: Bereich der Entität (bzw. ihres Geräts),
+    sonst Gerätename bzw. Entitätsname, wenn er nicht nur den Timernamen wiederholt. Bleibt nichts übrig, zeigt die App
+    die Dauer; ohne Dauer (reine Endzeit) der Name der Integration (z. B. „Home Connect“)."""
+    from homeassistant.helpers import area_registry as ar
+    from homeassistant.helpers import device_registry as dr
+    from homeassistant.helpers import entity_registry as er
+
+    entry = er.async_get(hass).async_get(entity_id)
+    dev = dr.async_get(hass).async_get(entry.device_id) if entry and entry.device_id else None
+    area_id = (entry.area_id if entry else None) or (dev.area_id if dev else None)
+    if area_id and (area := ar.async_get(hass).async_get_area(area_id)):
+        return area.name
+    same = name.strip().casefold()
+    st = hass.states.get(entity_id)
+    for cand in ((dev.name_by_user or dev.name) if dev else None, st.attributes.get("friendly_name") if st else None):
+        if cand and str(cand).strip().casefold() != same:
+            return str(cand)
+    if total > 0:
+        return ""
+    platform = entry.platform if entry else entity_id.split(".", 1)[0]
+    return platform.replace("_", " ").title()
 
 
 def room_of(hass: HomeAssistant, dev_id: str) -> str:
@@ -210,6 +284,8 @@ def room_of(hass: HomeAssistant, dev_id: str) -> str:
     from .const import DOMAIN
     from .devices import display_name
 
+    if dev_id.startswith(SOURCE):
+        return source_label(hass, dev_id[len(SOURCE):])
     device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
     if device is not None and device.area_id and (area := ar.async_get(hass).async_get_area(device.area_id)):
         return area.name

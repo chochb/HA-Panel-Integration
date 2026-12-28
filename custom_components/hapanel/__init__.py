@@ -358,6 +358,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(vte.async_setup())
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, lambda _dev_id: vte.rescan()))
 
+    # ab 3.2.8rc4: Timer anderer Dienste (timer_sources.py) – wie Timer anderer Displays auf den gewählten Displays
+    from . import timer_sources
+    from .timer_mirror import get_mirror
+
+    sources = timer_sources.TimerSources(hass, hub, get_mirror(hass).external)
+    hass.data[timer_sources.DATA] = sources
+    sources.reload()
+    @callback
+    def _sources_stop() -> None:
+        sources.stop()
+        hass.data.pop(timer_sources.DATA, None)
+
+    entry.async_on_unload(_sources_stop)
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_DEVICE_UPDATE, lambda _dev_id: sources.reload()))
+
     # Neue Displays (onboard.py): Wall Displays der Integration „shelly“ ohne HA Panel als Reparatur „HA Panel einrichten“
     from . import onboard
 

@@ -504,7 +504,14 @@ class Notifier:
 
                     # ab 3.2.7b3: gespiegelter Timer – lokaler geht an die Ursprungs-App, HA-Timer über deren timer_list
                     mirror = get_mirror(self.hass)
-                    if not mirror.action(dev_id, running, action, duration):
+                    from . import timer_sources
+
+                    if running.startswith(timer_sources.ID_PREFIX):
+                        # ab 3.2.8rc4: Timer anderer Dienste → an die Quelle (timer, timer_list, Google, Stopp-Aktion)
+                        if src := timer_sources.get_sources(self.hass):
+                            self.hass.async_create_task(src.async_action(
+                                running, timer_sources.ACTION_MAP.get(action, ""), duration))
+                    elif not mirror.action(dev_id, running, action, duration):
                         self.hass.async_create_task(voice_timer_end.async_running_action(
                             self.hass, get_hub(self.hass), mirror.origin_of(running) or dev_id, running, action, duration))
             elif action in voice_timer_end.ACTIONS:

@@ -95,6 +95,7 @@ Tarjetas **Temporizador · Pantalla**, **Temporizador · Sonido** y **Temporizad
 |---|---|
 | Tocar el temporizador | *Mostrar botones* (+5 min, tiempo restante, pausa/reanudar, parar), *Tarjeta como ventana*, *Abrir página* o *Más información* |
 | Mostrar temporizadores de otras pantallas | la misma actividad en vivo con el nombre de la pantalla; los botones actúan donde corre el temporizador |
+| Temporizadores de otros servicios | temporizadores que no vienen de HA Panel, p. ej. ayudantes de temporizador, temporizadores de Google Home o Alexa, fin de programa de aparatos; ver [abajo](#timers-of-other-services) |
 | Sonar solo con presencia | para temporizadores de otras pantallas: suena aquí (y en el altavoz de esta pantalla) solo si la presencia de la pantalla detecta a alguien; si no, el aviso llega en silencio y empieza a sonar si alguien entra mientras aún suena. Sin presencia: como esté configurado. La pantalla donde corría el temporizador siempre suena |
 | Anunciar la habitación | para temporizadores de otras pantallas: el altavoz de esta pantalla dice además dónde estaba («El temporizador Pizza de la habitación Cocina ha terminado»); habitación = área de la pantalla; si no, su nombre |
 | Notificación al terminar el temporizador | aviso de fin en la pantalla; confirmarlo lo quita en todas partes |
@@ -108,7 +109,22 @@ Tarjetas **Temporizador · Pantalla**, **Temporizador · Sonido** y **Temporizad
 
 **Parar el tono:** toca o desliza el aviso final en cualquier pantalla, di la palabra de activación o **«Stop»** mientras suena (sin palabra de activación, como en el Voice PE), o para el altavoz – p. ej. *«Oye Siri, para»* en un HomePod. Así todo queda en silencio en cada pantalla y altavoz.
 
-Para automatizaciones: eventos `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` o `speaker`), acción `hapanel.start_timer` (pantallas o áreas, `duration`, `name`). No envíes otra actividad en vivo para un temporizador de voz, aparecería dos veces. Los ayudantes temporizador (`timer.*`) no aparecen solos; envía para ellos una actividad en vivo con cuenta atrás.
+Para automatizaciones: eventos `hapanel_timer_finished` (`device_id`, `display`, `timer_name`, `duration`, `source`, `timer_id`, `tag`), `hapanel_timer_acknowledged` (`tag`, `device_id`, `display`, `source`: `display`, `voice` o `speaker`), acción `hapanel.start_timer` (pantallas o áreas, `duration`, `name`). No envíes otra actividad en vivo para un temporizador de voz, aparecería dos veces. Ayudantes de temporizador (`timer.*`) y temporizadores de otros servicios: ver abajo.
+
+<a id="timers-of-other-services"></a>
+
+### Temporizadores de otros servicios
+
+En **Temporizadores de otros servicios** eliges cualquier entidad por pantalla. Sus temporizadores se ven y se comportan como los propios de HA Panel (actividad en vivo, insignia, aviso de fin, timbre según los ajustes de esta pantalla, *Sonar solo con presencia*, *Anunciar la habitación*). HA Panel reconoce solo el tipo de entidad:
+
+| Entidad | Ejemplos | Botones |
+|---|---|---|
+| Ayudante `timer.*` | ayudantes, automatizaciones | pausa/reanudar, +5 min, tiempo restante, parar |
+| Lista `timer_list.*` | Voice PE, satélites ESPHome, otras integraciones (HA 2026.12+) | lo que admita la lista |
+| Lista en un atributo | Google Home `sensor.<habitacion>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | ninguno; Google: parar |
+| Hora de fin o tiempo restante | sensores de marca de tiempo (fin de programa lavavajillas, horno), sensores de duración, entidades con `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | ninguno; acción de parada propia opcional |
+
+**Tomar de las tarjetas del panel** recoge estas entidades de tus paneles, con los ajustes de la [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Un temporizador ha terminado cuando desaparece a su hora de fin o el servicio indica que suena; si desaparece antes, se canceló. Las listas de las pantallas HA Panel no se ofrecen aquí; llegan por *Mostrar temporizadores de otras pantallas*.
 
 <!-- help:live-badges -->
 <a id="live-badges"></a>

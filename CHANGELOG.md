@@ -9,6 +9,7 @@ Beta. Contains 3.2.8rc3. Best together with app 3.4.7rc3.
 ### New
 
 - **Tone after speaking** (*Voice assistant* › *Detection*, per display, off by default): a short tone on the display as soon as Home Assistant has detected the end of your sentence and the assistant starts working. It fills the wait until the answer and always comes from the display, also when answers play on a speaker. Separate from the wake-word sound, with its own tone (two new ones: *Got it*, *Soft*) and volume, and adjustable per mode (e.g. off in *Sleep*). It never plays while the microphone is still sending. Also as entities *Tone after speaking* and its volume.
+- **Timers of other services** (*Timer · Display* › *Timers of other services*, per display): timers that don't come from HA Panel show up like its own – live activity, badge, end message and ringing by this display's settings. Works with any entity: timer helpers (`timer.*`) and other timer lists (`timer_list.*`, e.g. Voice PE) are fully controllable (pause, +5 min, set, stop); lists in an attribute (Google Home `…_timers`, Alexa Media `…_next_timer`, HOMEii) and sensors with an end or remaining time (dishwasher, oven, washer, 3D printer …) are shown and ring, Google timers can also be stopped. *Take over from dashboard cards* collects timers from cards like the timer-bar-card including their settings (`start_time`, `end_time`, `duration`, `remain_time` …). The live activity shows only the buttons the source supports (app 3.4.7rc3).
 
 ## 3.2.8rc3
 
