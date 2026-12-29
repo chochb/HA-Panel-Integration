@@ -1,4 +1,6 @@
 {
+  "Sprachverstärkung am Display": "Zosilnenie hlasu na displeji",
+  "Nur für Sprachantworten und Ansagen am Display. 0 dB = aus. Hohe Werte können verzerren. Erfordert App-Unterstützung.": "Len hlasové odpovede a oznamy na displeji. 0 dB = vypnuté. Vysoké hodnoty môžu skresliť zvuk. Vyžaduje podporu aplikácie.",
   "Schaltschwelle": "Prah spínania",
   "Dashboard": "Dashboard",
   "Theme": "Motív",

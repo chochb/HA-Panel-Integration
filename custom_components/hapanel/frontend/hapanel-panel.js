@@ -3747,6 +3747,7 @@ class HaPanelPanel extends HTMLElement {
       "voice.color_2": c("Zweites Aktivwort", "Farbe"), "voice.custom_url": c("Eigenes Aktivwort", "Manifest-URL"),
       "voice.auto_gain": c("Mikrofon", "Automatische Verstärkung"), "voice.noise_suppression": c("Mikrofon", "Rauschunterdrückung"),
       "voice.mic_volume": t("Mikrofonlautstärke"),
+      "voice.display_gain_db": t("Sprachverstärkung am Display"),
       "voice.speaker": t("Lautsprecher"), "voice.speaker_voice": t("Sprachantworten und Ansagen"), "voice.speaker_timer": t("Klingelt auf"), "voice.speaker_timer_kind": t("Timer-Namen ansagen"), "voice.speaker_chime": t("Music-Assistant-Hinweiston bei Ansagen"), "voice.speaker_timer_chime": t("Gong vor Timer-Ende"), "voice.speaker_ring_volume": t("Klingellautstärke"),
       "settings.home_view": t("Startseite"), "settings.zoom": t("Zoom") };
     return own[id] || this._labels.LABEL[k] || k;
@@ -5404,9 +5405,11 @@ class HaPanelPanel extends HTMLElement {
           (v.visual || "off") !== "off" ? this._eyed(this._row(this._t("Farbe"), { help: this._t("Farbe beim Zuhören, damit man sieht, welches Aktivwort erkannt wurde") },
             this._pick(v.color || "blue", Object.keys(colors).map((x) => [x, colorName[x] || x]), (x) => save({ color: x }))), d, "voice_color") : null] },
       // ab 3.2.8b8 (App ab 3.4.7b8): Antworten und Ansagen auf dem Lautsprecher des Displays
-      { id: "output", icon: "mdi:speaker", color: "var(--green-color, #4caf50)", title: this._t("Ausgabe"), ids: ["voice.speaker", "voice.speaker_voice", "voice.speaker_chime"],
+      { id: "output", icon: "mdi:speaker", color: "var(--green-color, #4caf50)", title: this._t("Ausgabe"), ids: ["voice.display_gain_db", "voice.speaker", "voice.speaker_voice", "voice.speaker_chime"],
         sum: v.speaker && (v.speaker_voice || "display") !== "display"
           ? this._t("Lautsprecher: {0}", this._hass.states[v.speaker]?.attributes?.friendly_name || v.speaker) : this._t("Display"), rows: [
+          this._row(this._t("Sprachverstärkung am Display"), { help: this._t("Nur für Sprachantworten und Ansagen am Display. 0 dB = aus. Hohe Werte können verzerren. Erfordert App-Unterstützung.") },
+            this._num(v.display_gain_db ?? 0, { min: 0, max: 15, step: 1, unit: "dB" }, (x) => save({ display_gain_db: x }))),
           this._speakerRow(d),
           v.speaker ? this._row(this._t("Sprachantworten und Ansagen"), { help: this._t("Display: wie bisher. Lautsprecher: Antworten und Ansagen kommen nur vom Lautsprecher; bei Rückfragen hört das Display danach wieder zu. Beide: gleichzeitig. Ist der Lautsprecher nicht erreichbar, spielt das Display.") },
             this._pick(v.speaker_voice || "display", this._speakerTargets(), (x) => save({ speaker_voice: x }))) : null,
