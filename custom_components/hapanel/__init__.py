@@ -7,6 +7,7 @@ Fähigkeiten der App geprüft; Befunde stehen als Reparaturen in HA.
 
 from __future__ import annotations
 
+from datetime import timedelta
 import logging
 from typing import Any
 
@@ -182,6 +183,58 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     hass.services.async_register(
         DOMAIN, "start_timer", _start_timer,
         schema=vol.Schema({vol.Required("duration"): cv.positive_time_period, vol.Optional("name", default=""): cv.string},
+                          extra=vol.ALLOW_EXTRA),
+    )
+
+    def _online_targets(call: ServiceCall) -> list[Any]:
+        """Verbundene Displays des Ziels (Geräte und Bereiche) als Sendefunktionen; Fehler, wenn keines gewählt oder verbunden ist."""
+        from homeassistant.helpers import device_registry as dr
+
+        reg = dr.async_get(hass)
+        devs = [reg.async_get(d) for d in cv.ensure_list(call.data.get("device_id"))]
+        for area in cv.ensure_list(call.data.get("area_id")):
+            devs += dr.async_entries_for_area(reg, area)
+        ids = {i[1] for dev in devs if dev for i in dev.identifiers if i[0] == DOMAIN}
+        if not ids:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="notify_no_display")
+        online = get_hub(hass).online
+        sends = [online[d] for d in sorted(ids) if d in online]
+        if not sends:
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="timer_offline")
+        return sends
+
+    async def _navigate(call: ServiceCall) -> None:
+        """Ansicht am Display öffnen (ab 3.2.9b1, App ab 3.4.8b3, Int#72); optional nach einer Zeit zurück zur vorigen Ansicht."""
+        back = call.data.get("return_after")
+        payload = {"type": "navigate", "path": call.data["path"]}
+        if back:
+            payload["return_after"] = int(back.total_seconds())
+        for send in _online_targets(call):
+            send(payload)
+
+    hass.services.async_register(
+        DOMAIN, "navigate", _navigate,
+        schema=vol.Schema({vol.Required("path"): vol.All(cv.string, vol.Length(min=1)),
+                           vol.Optional("return_after"): vol.All(cv.positive_time_period,
+                                                                 vol.Range(max=timedelta(hours=24)))},
+                          extra=vol.ALLOW_EXTRA),
+    )
+
+    async def _show_camera(call: ServiceCall) -> None:
+        """Live-Bild einer Kamera als Vollbild über der aktuellen Ansicht (ab 3.2.9b1, App ab 3.4.8b3, Int#73).
+        Tippen schließt; nach duration schließt es von selbst; gleicher tag ersetzt, notify clear_notification mit tag schließt."""
+        payload = {"type": "show_camera", "entity_id": call.data["entity_id"], "tag": call.data.get("tag", "")}
+        if dur := call.data.get("duration"):
+            payload["duration"] = int(dur.total_seconds())
+        for send in _online_targets(call):
+            send(payload)
+
+    hass.services.async_register(
+        DOMAIN, "show_camera", _show_camera,
+        schema=vol.Schema({vol.Required("entity_id"): cv.entity_domain("camera"),
+                           vol.Optional("duration"): vol.All(cv.positive_time_period,
+                                                             vol.Range(max=timedelta(hours=1))),
+                           vol.Optional("tag", default=""): cv.string},
                           extra=vol.ALLOW_EXTRA),
     )
 

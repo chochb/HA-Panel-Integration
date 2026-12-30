@@ -1074,6 +1074,54 @@
           "description": "Facoltativo, ad es. Tè."
         }
       }
+    },
+    "navigate": {
+      "name": "Naviga",
+      "description": "Apre una vista della plancia su uno o più display, come l'azione naviga di una scheda. Facoltativamente il display torna alla vista precedente dopo un certo tempo.",
+      "fields": {
+        "device_id": {
+          "name": "Display",
+          "description": "Display HA Panel."
+        },
+        "area_id": {
+          "name": "Aree",
+          "description": "Tutti i display in queste aree."
+        },
+        "path": {
+          "name": "Percorso",
+          "description": "Percorso della vista, ad es. /lovelace/sicurezza o sicurezza per una vista della plancia del display."
+        },
+        "return_after": {
+          "name": "Torna dopo",
+          "description": "Facoltativo: torna alla vista precedente dopo questo tempo."
+        }
+      }
+    },
+    "show_camera": {
+      "name": "Mostra telecamera",
+      "description": "Mostra l'immagine live di una telecamera a schermo intero sopra la vista attuale su uno o più display e accende lo schermo. Un tocco la chiude.",
+      "fields": {
+        "device_id": {
+          "name": "Display",
+          "description": "Display HA Panel."
+        },
+        "area_id": {
+          "name": "Aree",
+          "description": "Tutti i display in queste aree."
+        },
+        "entity_id": {
+          "name": "Telecamera",
+          "description": "Entità telecamera."
+        },
+        "duration": {
+          "name": "Durata",
+          "description": "Facoltativo: si chiude da sola dopo questo tempo (massimo 1 ora). Senza durata l'immagine resta finché non viene toccata."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Facoltativo: una nuova chiamata con lo stesso tag sostituisce l'immagine; notify con il messaggio clear_notification e questo tag la chiude."
+        }
+      }
     }
   },
   "options": {

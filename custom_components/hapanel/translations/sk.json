@@ -1074,6 +1074,54 @@
           "description": "Voliteľné, napr. Čaj."
         }
       }
+    },
+    "navigate": {
+      "name": "Prejsť na zobrazenie",
+      "description": "Otvorí zobrazenie dashboardu na jednom alebo viacerých displejoch, ako akcia navigácie karty. Voliteľne sa displej po čase vráti na predchádzajúce zobrazenie.",
+      "fields": {
+        "device_id": {
+          "name": "Displeje",
+          "description": "Displeje HA Panel."
+        },
+        "area_id": {
+          "name": "Oblasti",
+          "description": "Všetky displeje v týchto oblastiach."
+        },
+        "path": {
+          "name": "Cesta",
+          "description": "Cesta zobrazenia, napr. /lovelace/bezpecnost alebo bezpecnost pre zobrazenie dashboardu displeja."
+        },
+        "return_after": {
+          "name": "Späť po",
+          "description": "Voliteľné: po tomto čase späť na predchádzajúce zobrazenie."
+        }
+      }
+    },
+    "show_camera": {
+      "name": "Zobraziť kameru",
+      "description": "Zobrazí živý obraz kamery na celú obrazovku nad aktuálnym zobrazením na jednom alebo viacerých displejoch a zapne obrazovku. Ťuknutie ho zavrie.",
+      "fields": {
+        "device_id": {
+          "name": "Displeje",
+          "description": "Displeje HA Panel."
+        },
+        "area_id": {
+          "name": "Oblasti",
+          "description": "Všetky displeje v týchto oblastiach."
+        },
+        "entity_id": {
+          "name": "Kamera",
+          "description": "Entita kamery."
+        },
+        "duration": {
+          "name": "Trvanie",
+          "description": "Voliteľné: po tomto čase sa zavrie samo (najviac 1 hodina). Bez neho obraz zostane, kým sa naň neťukne."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Voliteľné: nové volanie s rovnakým tagom obraz nahradí; notify so správou clear_notification a týmto tagom ho zavrie."
+        }
+      }
     }
   },
   "options": {

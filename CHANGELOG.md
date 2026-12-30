@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.2.9b1
+
+Beta. Based on stable 3.2.8. The new actions and the speech gain need app 3.4.8b3.
+
+### New features
+
+- **Action `hapanel.navigate`** ([#72](https://github.com/chochb/HA-Panel-Integration/issues/72)): opens a view on displays or areas from an automation; optional `return_after` goes back to where the display was.
+- **Action `hapanel.show_camera`** ([#73](https://github.com/chochb/HA-Panel-Integration/issues/73)): live camera full screen over the current view, with `duration` and `tag`. Tapping closes it; `notify` with `clear_notification` and the same tag closes it too.
+- **Display speech gain** ([#74](https://github.com/chochb/HA-Panel-Integration/pull/74), thanks @swglitch): Voice Assistant › Output, 0–15 dB per display for voice replies and announcements, sent to the app as `display_gain_db`; also copied with the display's settings.
+
 ## 3.2.8
 
 **Who set that timer?** – *Timers on every display, voice on every speaker.*

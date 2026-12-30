@@ -1074,6 +1074,54 @@
           "description": "Optional, z. B. Tee."
         }
       }
+    },
+    "navigate": {
+      "name": "Ansicht öffnen",
+      "description": "Öffnet eine Dashboard-Ansicht an einem oder mehreren Displays, wie die Aktion „Navigieren“ einer Karte. Optional geht das Display nach einer Zeit zur vorigen Ansicht zurück.",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA-Panel-Displays."
+        },
+        "area_id": {
+          "name": "Bereiche",
+          "description": "Alle Displays in diesen Bereichen."
+        },
+        "path": {
+          "name": "Pfad",
+          "description": "Pfad der Ansicht, z. B. /lovelace/sicherheit oder sicherheit für eine Ansicht des Display-Dashboards."
+        },
+        "return_after": {
+          "name": "Zurück nach",
+          "description": "Optional: nach dieser Zeit zur vorigen Ansicht zurück."
+        }
+      }
+    },
+    "show_camera": {
+      "name": "Kamera anzeigen",
+      "description": "Zeigt das Live-Bild einer Kamera als Vollbild über der aktuellen Ansicht an einem oder mehreren Displays und schaltet den Bildschirm ein. Tippen schließt es.",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA-Panel-Displays."
+        },
+        "area_id": {
+          "name": "Bereiche",
+          "description": "Alle Displays in diesen Bereichen."
+        },
+        "entity_id": {
+          "name": "Kamera",
+          "description": "Kamera-Entität."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Optional: schließt nach dieser Zeit von selbst (höchstens 1 Stunde). Ohne Dauer bleibt das Bild, bis jemand tippt."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Optional: ein neuer Aufruf mit gleichem Tag ersetzt das Bild; notify mit der Nachricht clear_notification und diesem Tag schließt es."
+        }
+      }
     }
   },
   "options": {

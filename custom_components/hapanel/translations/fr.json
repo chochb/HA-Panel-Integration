@@ -1074,6 +1074,54 @@
           "description": "Facultatif, p. ex. Thé."
         }
       }
+    },
+    "navigate": {
+      "name": "Naviguer",
+      "description": "Ouvre une vue du tableau de bord sur un ou plusieurs écrans, comme l'action naviguer d'une carte. En option, l'écran revient à la vue précédente après un délai.",
+      "fields": {
+        "device_id": {
+          "name": "Écrans",
+          "description": "Écrans HA Panel."
+        },
+        "area_id": {
+          "name": "Pièces",
+          "description": "Tous les écrans de ces pièces."
+        },
+        "path": {
+          "name": "Chemin",
+          "description": "Chemin de la vue, p. ex. /lovelace/securite ou securite pour une vue du tableau de bord de l'écran."
+        },
+        "return_after": {
+          "name": "Retour après",
+          "description": "Optionnel : revenir à la vue précédente après ce délai."
+        }
+      }
+    },
+    "show_camera": {
+      "name": "Afficher une caméra",
+      "description": "Affiche l'image en direct d'une caméra en plein écran par-dessus la vue actuelle sur un ou plusieurs écrans et allume l'écran. Un appui la ferme.",
+      "fields": {
+        "device_id": {
+          "name": "Écrans",
+          "description": "Écrans HA Panel."
+        },
+        "area_id": {
+          "name": "Pièces",
+          "description": "Tous les écrans de ces pièces."
+        },
+        "entity_id": {
+          "name": "Caméra",
+          "description": "Entité caméra."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "Optionnel : se ferme seule après ce délai (1 heure maximum). Sans durée, l'image reste jusqu'à un appui."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Optionnel : un nouvel appel avec le même tag remplace l'image ; notify avec le message clear_notification et ce tag la ferme."
+        }
+      }
     }
   },
   "options": {

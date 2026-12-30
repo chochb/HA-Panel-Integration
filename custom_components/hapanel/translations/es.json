@@ -1074,6 +1074,54 @@
           "description": "Opcional, p. ej. Té."
         }
       }
+    },
+    "navigate": {
+      "name": "Navegar",
+      "description": "Abre una vista del panel en una o varias pantallas, como la acción navegar de una tarjeta. Opcionalmente, la pantalla vuelve a la vista anterior tras un tiempo.",
+      "fields": {
+        "device_id": {
+          "name": "Pantallas",
+          "description": "Pantallas de HA Panel."
+        },
+        "area_id": {
+          "name": "Áreas",
+          "description": "Todas las pantallas de estas áreas."
+        },
+        "path": {
+          "name": "Ruta",
+          "description": "Ruta de la vista, p. ej. /lovelace/seguridad o seguridad para una vista del panel de la pantalla."
+        },
+        "return_after": {
+          "name": "Volver tras",
+          "description": "Opcional: volver a la vista anterior tras este tiempo."
+        }
+      }
+    },
+    "show_camera": {
+      "name": "Mostrar cámara",
+      "description": "Muestra la imagen en directo de una cámara a pantalla completa sobre la vista actual en una o varias pantallas y enciende la pantalla. Al tocarla se cierra.",
+      "fields": {
+        "device_id": {
+          "name": "Pantallas",
+          "description": "Pantallas de HA Panel."
+        },
+        "area_id": {
+          "name": "Áreas",
+          "description": "Todas las pantallas de estas áreas."
+        },
+        "entity_id": {
+          "name": "Cámara",
+          "description": "Entidad de cámara."
+        },
+        "duration": {
+          "name": "Duración",
+          "description": "Opcional: se cierra sola tras este tiempo (máximo 1 hora). Sin ella, la imagen permanece hasta que se toque."
+        },
+        "tag": {
+          "name": "Etiqueta",
+          "description": "Opcional: una nueva llamada con la misma etiqueta sustituye la imagen; notify con el mensaje clear_notification y esta etiqueta la cierra."
+        }
+      }
     }
   },
   "options": {
