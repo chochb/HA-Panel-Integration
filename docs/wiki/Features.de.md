@@ -57,6 +57,8 @@ Höhere Empfindlichkeit hört leisere oder entferntere Sprache, löst aber öfte
 
 <!-- /help:voice -->
 
+**Sprachverstärkung am Display** (Karte *Ausgabe*, Integration 3.2.9b1, App 3.4.8b3): macht Sprachantworten und Ansagen am Display 0–15 dB lauter, für kleine Displays, die auch bei voller Lautstärke zu leise sind. Verstärkt wird nur die Antwort selbst; Musik, Timer und Systemlautstärke bleiben, wie sie sind. Hohe Werte können verzerren. 0 dB = aus (ab Werk).
+
 **Lautsprecher** (Karte *Ausgabe*): Sprachantworten und Ansagen über einen Medienplayer statt am Display oder zusätzlich. Rückfragen gehen weiter: Das Display hört wieder zu, sobald der Lautsprecher fertig ist. Gilt für Sprache über HA Panel und über ESPHome. Ist der Lautsprecher nicht erreichbar, spielt das Display die Antwort selbst. Bei Music-Assistant-Playern lässt sich der **Ankündigungston** (Vorab-Gong, gut 2 s) abschalten, mit *Nie* ganz oder mit *Nicht bei Sprachantworten* nur für Sprachantworten: Antworten beginnen dann früher, Ansagen behalten ihren Gong. Für das Timer-Ende gibt es in der Karte *Timer* eine eigene Zeile *Gong vor Timer-Ende*.
 
 ## Im Detail

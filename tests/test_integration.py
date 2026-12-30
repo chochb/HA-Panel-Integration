@@ -2826,3 +2826,37 @@ async def test_voice_ring_at_saved(hass: HomeAssistant, hass_ws_client) -> None:
         assert "timer_ring_at" not in v and v["timer_mirror_room"] is False
     await ws.send_json({"id": 99, "type": "hapanel/config/voice", "device_id": "az", "changes": {"timer_ring_at": "x"}})
     assert not (await ws.receive_json())["success"]
+
+
+async def test_navigate_and_show_camera_services(hass: HomeAssistant, hass_ws_client) -> None:
+    """hapanel.navigate (Int#72) und hapanel.show_camera (Int#73): Ziel Gerät, Weitergabe an die App, Fehler ohne Ziel."""
+    import pytest as _pytest
+    from homeassistant.exceptions import ServiceValidationError as _SVE
+    import voluptuous as _vol
+
+    from custom_components.hapanel.ha_compat import display_device
+
+    await _setup(hass)
+    sock, _res = await _connect_mode(hass, hass_ws_client)
+    device = display_device(hass, "az")
+
+    async def next_event(kind):
+        # nach dem Anmelden kommen erst Sync-Ereignisse (notify_sync, voice_config …)
+        for _ in range(30):
+            ev = (await sock.receive_json()).get("event") or {}
+            if ev.get("type") == kind:
+                return ev
+        raise AssertionError(kind)
+
+    await hass.services.async_call("hapanel", "navigate", {"device_id": [device.id], "path": "/lovelace/security",
+                                                           "return_after": {"seconds": 90}}, blocking=True)
+    assert await next_event("navigate") == {"type": "navigate", "path": "/lovelace/security", "return_after": 90}
+    await hass.services.async_call("hapanel", "navigate", {"device_id": [device.id], "path": "security"}, blocking=True)
+    assert await next_event("navigate") == {"type": "navigate", "path": "security"}
+    await hass.services.async_call("hapanel", "show_camera", {"device_id": [device.id], "entity_id": "camera.doorbell",
+                                                              "duration": {"seconds": 120}, "tag": "door"}, blocking=True)
+    assert await next_event("show_camera") == {"type": "show_camera", "entity_id": "camera.doorbell", "tag": "door", "duration": 120}
+    with _pytest.raises(_SVE):
+        await hass.services.async_call("hapanel", "navigate", {"path": "x"}, blocking=True)
+    with _pytest.raises(_vol.Invalid):
+        await hass.services.async_call("hapanel", "show_camera", {"device_id": [device.id], "entity_id": "light.x"}, blocking=True)

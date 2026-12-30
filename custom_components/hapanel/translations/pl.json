@@ -1074,6 +1074,54 @@
           "description": "Opcjonalnie, np. Herbata."
         }
       }
+    },
+    "navigate": {
+      "name": "Przejdź do widoku",
+      "description": "Otwiera widok pulpitu na jednym lub kilku wyświetlaczach, jak akcja nawigacji karty. Opcjonalnie wyświetlacz wraca po czasie do poprzedniego widoku.",
+      "fields": {
+        "device_id": {
+          "name": "Wyświetlacze",
+          "description": "Wyświetlacze HA Panel."
+        },
+        "area_id": {
+          "name": "Obszary",
+          "description": "Wszystkie wyświetlacze w tych obszarach."
+        },
+        "path": {
+          "name": "Ścieżka",
+          "description": "Ścieżka widoku, np. /lovelace/bezpieczenstwo lub bezpieczenstwo dla widoku pulpitu wyświetlacza."
+        },
+        "return_after": {
+          "name": "Powrót po",
+          "description": "Opcjonalnie: po tym czasie powrót do poprzedniego widoku."
+        }
+      }
+    },
+    "show_camera": {
+      "name": "Pokaż kamerę",
+      "description": "Pokazuje obraz na żywo z kamery na pełnym ekranie nad bieżącym widokiem na jednym lub kilku wyświetlaczach i włącza ekran. Dotknięcie zamyka.",
+      "fields": {
+        "device_id": {
+          "name": "Wyświetlacze",
+          "description": "Wyświetlacze HA Panel."
+        },
+        "area_id": {
+          "name": "Obszary",
+          "description": "Wszystkie wyświetlacze w tych obszarach."
+        },
+        "entity_id": {
+          "name": "Kamera",
+          "description": "Encja kamery."
+        },
+        "duration": {
+          "name": "Czas",
+          "description": "Opcjonalnie: zamyka się sam po tym czasie (maksymalnie 1 godzina). Bez tego obraz zostaje do dotknięcia."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Opcjonalnie: nowe wywołanie z tym samym tagiem zastępuje obraz; notify z wiadomością clear_notification i tym tagiem go zamyka."
+        }
+      }
     }
   },
   "options": {

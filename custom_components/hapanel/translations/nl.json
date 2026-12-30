@@ -1074,6 +1074,54 @@
           "description": "Optioneel, bijv. Thee."
         }
       }
+    },
+    "navigate": {
+      "name": "Navigeren",
+      "description": "Opent een dashboardweergave op een of meer displays, zoals de actie navigeren van een kaart. Optioneel gaat het display na een tijd terug naar de vorige weergave.",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel-displays."
+        },
+        "area_id": {
+          "name": "Ruimtes",
+          "description": "Alle displays in deze ruimtes."
+        },
+        "path": {
+          "name": "Pad",
+          "description": "Pad van de weergave, bijv. /lovelace/beveiliging of beveiliging voor een weergave van het dashboard van het display."
+        },
+        "return_after": {
+          "name": "Terug na",
+          "description": "Optioneel: na deze tijd terug naar de vorige weergave."
+        }
+      }
+    },
+    "show_camera": {
+      "name": "Camera tonen",
+      "description": "Toont het livebeeld van een camera schermvullend over de huidige weergave op een of meer displays en zet het scherm aan. Tikken sluit het.",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel-displays."
+        },
+        "area_id": {
+          "name": "Ruimtes",
+          "description": "Alle displays in deze ruimtes."
+        },
+        "entity_id": {
+          "name": "Camera",
+          "description": "Camera-entiteit."
+        },
+        "duration": {
+          "name": "Duur",
+          "description": "Optioneel: sluit vanzelf na deze tijd (maximaal 1 uur). Zonder duur blijft het beeld tot er getikt wordt."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Optioneel: een nieuwe aanroep met dezelfde tag vervangt het beeld; notify met het bericht clear_notification en deze tag sluit het."
+        }
+      }
     }
   },
   "options": {

@@ -108,3 +108,54 @@ start_timer:
       example: Tee
       selector:
         text:
+navigate:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: hapanel
+          multiple: true
+    area_id:
+      required: false
+      selector:
+        area:
+          multiple: true
+    path:
+      required: true
+      example: /lovelace/security
+      selector:
+        text:
+    return_after:
+      required: false
+      selector:
+        duration:
+show_camera:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: hapanel
+          multiple: true
+    area_id:
+      required: false
+      selector:
+        area:
+          multiple: true
+    entity_id:
+      required: true
+      example: camera.doorbell
+      selector:
+        entity:
+          domain: camera
+    duration:
+      required: false
+      example: "00:02:00"
+      selector:
+        duration:
+    tag:
+      required: false
+      example: doorbell
+      selector:
+        text:

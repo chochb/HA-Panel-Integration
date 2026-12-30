@@ -1,4 +1,6 @@
 {
+  "Sprachverstärkung am Display": "Wzmocnienie głosu na panelu",
+  "Nur für Sprachantworten und Ansagen am Display. 0 dB = aus. Hohe Werte können verzerren. Erfordert App-Unterstützung.": "Tylko odpowiedzi głosowe i komunikaty na panelu. 0 dB wyłącza wzmocnienie. Wysokie wartości mogą zniekształcać dźwięk. Wymaga obsługi w aplikacji.",
   "Schaltschwelle": "Próg przełączania",
   "Dashboard": "Dashboard",
   "Theme": "Motyw",

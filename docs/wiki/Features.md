@@ -57,6 +57,8 @@ Higher sensitivity hears quieter or more distant speech but triggers by mistake 
 
 <!-- /help:voice -->
 
+**Display speech gain** (card *Output*, integration 3.2.9b1, app 3.4.8b3): makes voice replies and announcements on the display 0–15 dB louder, for small displays that stay too quiet at full volume. Only the reply itself is amplified; music, timers and system volume stay as they are. High values can distort. 0 dB = off (default).
+
 **Speaker** (card *Output*): voice replies and announcements on a media player instead of, or together with, the display. Follow-up questions keep working: the display listens again once the speaker has finished. Works with voice via HA Panel and via ESPHome. If the speaker is not available, the display plays the answer itself. On Music Assistant players the **pre-announce chime** (about 2 s) can be switched off, completely with *Never* or with *Not for voice replies* just for voice replies, so replies start sooner while announcements keep their chime. Timer ends have their own row *Chime before timer end* in the *Timer* card.
 
 ## In detail

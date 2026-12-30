@@ -37,7 +37,32 @@ Automationen für `notify.mobile_app_*` funktionieren mit wenigen oder ohne Änd
 | dass die Aktivität das Dashboard nicht verdeckt | `badge: true` (Live-Badge) |
 | dass sie von selbst endet | `end_when` mit den End-Zuständen |
 | einen Küchentimer ohne Sprache | Geste/Taste *Timer starten* oder `hapanel.start_timer` |
+| beim Klingeln eine Ansicht oder die Türkamera | `hapanel.navigate` oder `hapanel.show_camera`, siehe [unten](#navigate-camera) |
 | eine Weile Ruhe | Mitteilung halten › stumm, oder ein [Modus](Modes.md) |
+
+<a id="navigate-camera"></a>
+## Ansicht oder Kamera aus einer Automation zeigen
+
+Zwei Aktionen (Integration 3.2.9b1, App 3.4.8b3) für Displays oder Bereiche. Beide schalten den Bildschirm ein.
+
+```yaml
+# Ansicht öffnen, nach 2 Minuten zurück, wo das Display vorher war
+action: hapanel.navigate
+data:
+  device_id: <Display>
+  path: /dashboard-home/sicherheit   # oder nur "sicherheit" für eine Ansicht des Display-Dashboards
+  return_after: "00:02:00"
+
+# Live-Bild einer Kamera als Vollbild über der aktuellen Ansicht
+action: hapanel.show_camera
+data:
+  area_id: flur
+  entity_id: camera.klingel
+  duration: "00:02:00"   # optional, ohne bleibt das Bild, bis jemand tippt
+  tag: tuer              # optional
+```
+
+Bei `show_camera` bleibt das Dashboard darunter, wie es ist. Tippen auf das Bild schließt es. Ein neuer Aufruf ersetzt das Bild; `notify` mit der Nachricht `clear_notification` und gleichem `tag` schließt es, z. B. wenn die Tür geöffnet wurde. Das Bild kommt wie in Kamerakarten über HLS, also einige Sekunden hinter live.
 
 <a id="blueprint"></a>
 ## Blueprints: ohne YAML
