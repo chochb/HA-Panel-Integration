@@ -151,7 +151,7 @@ Finché un sensore non è disponibile, vale l’entità meteo.
 <details>
 <summary>Appuntamenti e attività</summary>
 
-Fino a 8 calendari e 8 liste di attività per display, ogni voce con simbolo, titolo e ora.
+Qualsiasi numero di calendari e liste di attività per display, ogni voce con simbolo, titolo e ora.
 
 La finestra ha cinque parti: *Calendari ed elenchi* (chiuso, **Modifica** mostra la selezione), *Tempo di visualizzazione* (solo le righe adatte alle fonti scelte), *Per calendario / elenco* (una riga per fonte, **Modifica** apre i suoi valori), *Aspetto* e *Disposizione*.
 

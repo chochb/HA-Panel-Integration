@@ -5115,9 +5115,9 @@ class HaPanelPanel extends HTMLElement {
       out.push(this._exp("Quellen", this._t("Kalender und Listen"), "mdi:calendar-multiple", [srcHead,
         ...(srcOpen ? [
           this._group(this._t("Kalender"), null),
-          ...this._entList(cals, 8, ["calendar"], (x) => save({ agenda_calendars: x })),
+          ...this._entList(cals, Infinity, ["calendar"], (x) => save({ agenda_calendars: x })),
           this._group(this._t("To-do-Listen"), null),
-          ...this._entList(todos, 8, ["todo"], (x) => save({ agenda_todos: x }))] : [])]));
+          ...this._entList(todos, Infinity, ["todo"], (x) => save({ agenda_todos: x }))] : [])]));
       const dur = (m) => m === "all" ? this._t("Alle anstehenden") : m === 0 ? this._t("Aus") : m < 60 ? this._t("{0} Min.", m) : m < 1440 ? this._t("{0} Std.", m / 60) : m === 1440 ? this._t("1 Tag") : this._t("{0} Tage", m / 1440);
       const opts = (list, cur) => [...new Set([...list, cur])].filter((m) => m !== "all").sort((a, b) => a - b).map((m) => [String(m), dur(m)]);
       const BEFORE = [0, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 4320, 10080];

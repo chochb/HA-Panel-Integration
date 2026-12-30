@@ -151,7 +151,7 @@ Ist ein Sensor nicht verfügbar, gilt die Wetter-Entität.
 <details>
 <summary>Termine & To-dos</summary>
 
-Bis 8 Kalender und 8 To-do-Listen je Display, jeder Eintrag mit Symbol, Titel und Zeit.
+Beliebig viele Kalender und To-do-Listen je Display, jeder Eintrag mit Symbol, Titel und Zeit.
 
 Das Fenster hat fünf Teile: *Kalender und Listen* (zugeklappt, **Ändern** zeigt die Auswahl), *Anzeigezeit* (nur die Zeilen, die zu den gewählten Quellen passen), *Je Kalender / Liste* (eine Zeile je Quelle, **Ändern** öffnet ihre eigenen Werte), *Darstellung* und *Anordnung*.
 

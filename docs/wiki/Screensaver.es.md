@@ -151,7 +151,7 @@ Mientras un sensor no está disponible, se usa la entidad meteorológica.
 <details>
 <summary>Citas y tareas</summary>
 
-Hasta 8 calendarios y 8 listas de tareas por pantalla, cada entrada con símbolo, título y hora.
+Cualquier número de calendarios y listas de tareas por pantalla, cada entrada con símbolo, título y hora.
 
 La ventana tiene cinco partes: *Calendarios y listas* (plegado, **Cambiar** muestra la selección), *Tiempo de visualización* (solo las filas que encajan con las fuentes elegidas), *Por calendario / lista* (una fila por fuente, **Cambiar** abre sus propios valores), *Apariencia* y *Disposición*.
 

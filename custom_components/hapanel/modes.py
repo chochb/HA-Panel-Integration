@@ -157,8 +157,8 @@ def normalize_value(key: str, value: Any) -> Any:
         return value.lower() in ("1", "true", "on", "yes")
     if key == "saver_media":
         return [str(v) for v in (value if isinstance(value, list) else [value]) if v][:4]
-    if key in ("agenda_calendars", "agenda_todos"):
-        return [str(v) for v in (value if isinstance(value, list) else [value]) if v][:8]
+    if key in ("agenda_calendars", "agenda_todos"):  # ab 3.3.0b2 ohne Obergrenze
+        return list(dict.fromkeys(str(v) for v in (value if isinstance(value, list) else [value]) if v))
     if isinstance(value, bool):
         return value
     return value if isinstance(value, (int, float)) else str(value)

@@ -151,7 +151,7 @@ While a sensor is unavailable, the weather entity applies.
 <details>
 <summary>Events & to-dos</summary>
 
-Up to 8 calendars and 8 to-do lists per display, each entry with symbol, title and time.
+Any number of calendars and to-do lists per display, each entry with symbol, title and time.
 
 The window has five parts: *Calendars and lists* (collapsed, **Change** shows the selection), *Display time* (only the rows that fit the chosen sources), *Per calendar / list* (one row per source, **Change** opens its own values), *Appearance* and *Layout*.
 

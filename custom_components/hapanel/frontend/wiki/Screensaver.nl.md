@@ -151,7 +151,7 @@ Zolang een sensor niet beschikbaar is, geldt de weerentiteit.
 <details>
 <summary>Afspraken en taken</summary>
 
-Tot 8 agenda's en 8 takenlijsten per display, elke regel met symbool, titel en tijd.
+Onbeperkt aantal agenda's en takenlijsten per display, elke regel met symbool, titel en tijd.
 
 Het venster heeft vijf delen: *Agenda's en lijsten* (ingeklapt, **Wijzigen** toont de keuze), *Weergavetijd* (alleen de rijen die bij de gekozen bronnen passen), *Per agenda / lijst* (één rij per bron, **Wijzigen** opent de eigen waarden), *Weergave* en *Indeling*.
 

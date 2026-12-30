@@ -151,7 +151,7 @@ Dopóki czujnik jest niedostępny, obowiązuje encja pogody.
 <details>
 <summary>Wydarzenia i zadania</summary>
 
-Do 8 kalendarzy i 8 list zadań na wyświetlacz, każdy wpis z symbolem, tytułem i godziną.
+Dowolna liczba kalendarzy i list zadań na wyświetlacz, każdy wpis z symbolem, tytułem i godziną.
 
 Okno ma pięć części: *Kalendarze i listy* (zwinięte, **Zmień** pokazuje wybór), *Czas wyświetlania* (tylko wiersze pasujące do wybranych źródeł), *Dla kalendarza / listy* (jeden wiersz na źródło, **Zmień** otwiera jego własne wartości), *Wygląd* i *Układ*.
 

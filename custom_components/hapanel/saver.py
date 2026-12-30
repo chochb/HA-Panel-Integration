@@ -115,8 +115,8 @@ DEFAULTS: dict[str, Any] = {
     # ab 3.2.2b5: Termine & To-dos im Schoner (App ab 3.4.2b6):
     # Eintrag sichtbar ab agenda_before Minuten vor Beginn/Fälligkeit bis agenda_after nach dem Ende (until start: nach Beginn);
     # je Eintrag überschreibt [anzeige -1d +2h] / [anzeige immer] in der Beschreibung die Zeiten
-    "agenda_calendars": [],       # calendar.* (bis 8)
-    "agenda_todos": [],           # todo.* (bis 8)
+    "agenda_calendars": [],       # calendar.* (ohne Obergrenze, ab 3.3.0b2)
+    "agenda_todos": [],           # todo.* (ohne Obergrenze, ab 3.3.0b2)
     "agenda_before": 60,          # min
     "agenda_after": 0,            # min
     "agenda_until": "end",        # end | start
@@ -363,7 +363,7 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
             e = str(e)
             if e.startswith(dom) and e not in lst:
                 lst.append(e)
-        out[key] = lst[:MAX_ENTITIES]
+        out[key] = lst  # ab 3.3.0b2 ohne Obergrenze
     for key, lo, hi in (("agenda_before", 0, 60 * 24 * 30), ("agenda_after", 0, 60 * 24 * 30),
                         ("agenda_max", 1, 10), ("agenda_days_ahead", 1, 60)):
         out[key] = _clamp(cfg.get(key, DEFAULTS[key]), lo, hi, DEFAULTS[key], key == "agenda_before")

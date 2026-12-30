@@ -2,6 +2,14 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.0b2
+
+Beta. Based on 3.3.0b1, works with app 3.4.9b1 (no app update needed).
+
+### Improvements
+
+- **Events & to-dos on the screensaver**: any number of calendars and to-do lists per display and per user – the limit of 8 each is gone.
+
 ## 3.3.0b1
 
 **Make yourself at home** – *Users and modes on every display, a rebuilt settings page and a wiki with pictures.*

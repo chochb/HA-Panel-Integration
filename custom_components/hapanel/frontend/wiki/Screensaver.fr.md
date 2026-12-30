@@ -151,7 +151,7 @@ Tant qu’un capteur est indisponible, l’entité météo s’applique.
 <details>
 <summary>Rendez-vous et tâches</summary>
 
-Jusqu’à 8 calendriers et 8 listes de tâches par écran, chaque entrée avec symbole, titre et heure.
+Autant de calendriers et de listes de tâches que souhaité par écran, chaque entrée avec symbole, titre et heure.
 
 La fenêtre a cinq parties : *Calendriers et listes* (replié, **Modifier** affiche la sélection), *Durée d’affichage* (seulement les lignes qui correspondent aux sources choisies), *Par calendrier / liste* (une ligne par source, **Modifier** ouvre ses propres valeurs), *Apparence* et *Disposition*.
 

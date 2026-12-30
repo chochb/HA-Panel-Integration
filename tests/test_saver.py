@@ -317,3 +317,19 @@ def test_ambient_video_filter_and_rendition() -> None:
          "small": {"url": "s", "width": 1280, "height": 720}, "tiny": {"url": "t", "width": 960, "height": 540}}
     assert pixabay.pick_rendition(v, 1280)["url"] == "s" and pixabay.pick_rendition(v, 1920)["url"] == "m"
     assert pixabay.pick_rendition(v, 640)["url"] == "t" and pixabay.pick_rendition({}, 1280) is None
+
+
+def test_agenda_lists_without_limit() -> None:
+    """Ab 3.3.0b2: beliebig viele Kalender und To-do-Listen (vorher bis 8)."""
+    cals = [f"calendar.c{i}" for i in range(15)]
+    todos = [f"todo.t{i}" for i in range(12)]
+    cfg = saver.config({"saver": {"agenda_calendars": cals, "agenda_todos": todos}})
+    assert cfg["agenda_calendars"] == cals and cfg["agenda_todos"] == todos
+
+
+def test_person_agenda_lists_without_limit() -> None:
+    """Benutzer-Ebene kappt Kalender/Listen ab 3.3.0b2 ebenfalls nicht mehr."""
+    from custom_components.hapanel import modes
+
+    cals = [f"calendar.c{i}" for i in range(11)]
+    assert modes.normalize_value("agenda_calendars", cals + ["calendar.c0"]) == cals
