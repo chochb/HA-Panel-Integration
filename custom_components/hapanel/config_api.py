@@ -34,7 +34,7 @@ def async_register(hass: HomeAssistant) -> None:
                     ws_config_voice, ws_config_voice_preview, ws_config_speaker_test, ws_config_timer_sources, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_device_ambient_media, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
-                    ws_modes_override, ws_modes_activate):
+                    ws_modes_override, ws_modes_activate, ws_persons_save, ws_persons_delete, ws_persons_set, ws_persons_sync, ws_modes_indicator):
         websocket_api.async_register_command(hass, handler)
     if getattr(hass, "http", None) is not None:
         from .pixabay import PixabayImageView, PixabayVideoView
@@ -753,7 +753,7 @@ def ws_device_dictate(hass: HomeAssistant, connection: websocket_api.ActiveConne
 
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/away", vol.Required("away"): bool,
-                                  vol.Optional("device_ids"): [str]})
+                                  vol.Optional("device_ids"): [str], vol.Optional("preset"): vol.In(["schedule", *thermostat.TEMPS])})
 @websocket_api.async_response
 async def ws_config_away(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """ab 0.47.0: Abwesend für alle (oder die genannten) Displays mit Thermostat setzen bzw. aufheben (zurück auf Zeitplan).
@@ -764,7 +764,8 @@ async def ws_config_away(hass: HomeAssistant, connection: websocket_api.ActiveCo
     done, failed = [], {}
     for dev_id in ids:
         try:
-            await hub.async_set_thermostat(dev_id, preset=thermostat.AWAY if msg["away"] else "schedule")
+            # ab 3.2.9a13: preset = Betriebsart der Konfigseite (Zeitplan, Komfort, Eco, Nacht, Abwesend)
+            await hub.async_set_thermostat(dev_id, preset=msg.get("preset") or (thermostat.AWAY if msg["away"] else "schedule"))
             done.append(dev_id)
         except (DeviceError, TimeoutError) as err:
             failed[dev_id] = str(err) or "timeout"
@@ -1084,7 +1085,13 @@ def _modes_result(hass: HomeAssistant, device_id: str | None) -> dict[str, Any]:
         "standard": m.name(modes.STANDARD),
         "modes": m.modes,
         "states": {dev_id: m.state(dev_id) for dev_id in hub.devices},
+        # ab 3.2.9a18: Benutzer (Kennung „p_…“; „guest“ = Display-Standard) + Anzeige am Display
+        "guest": m.person_name(modes.GUEST),
+        "persons": [{**p, "picture": m._picture(p)} for p in m.persons],
+        "person_states": {dev_id: m.person_state(dev_id) for dev_id in hub.devices},
     }
+    if device_id and device_id in hub.devices:
+        out["indicator"] = m.indicator(device_id)
     if device_id and device_id in hub.devices:
         out["catalog"] = m.catalog(device_id)
     return out
@@ -1133,7 +1140,7 @@ async def ws_modes_delete(hass: HomeAssistant, connection: websocket_api.ActiveC
 
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/modes/override", vol.Required("mode_id"): str,
-                                  vol.Required("key"): str, vol.Optional("value"): vol.Any(None, bool, int, float, str),
+                                  vol.Required("key"): str, vol.Optional("value"): vol.Any(None, bool, int, float, str, [str]),
                                   vol.Optional("only_device"): str, vol.Optional("device_id"): str})
 @websocket_api.async_response
 async def ws_modes_override(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -1153,6 +1160,66 @@ async def ws_modes_override(hass: HomeAssistant, connection: websocket_api.Activ
         connection.send_error(msg["id"], "invalid", str(err) or type(err).__name__)
         return
     connection.send_result(msg["id"], _modes_result(hass, msg.get("device_id")))
+
+
+async def _persons_call(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any], coro_fn) -> None:
+    from . import modes  # noqa: PLC0415
+
+    await get_hub(hass).async_load()
+    try:
+        await coro_fn(modes.get_manager(hass))
+    except (ValueError, LookupError) as err:
+        connection.send_error(msg["id"], "invalid", str(err) or type(err).__name__)
+        return
+    connection.send_result(msg["id"], _modes_result(hass, msg.get("device_id")))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/persons/save", vol.Optional("device_id"): str,
+                                  vol.Optional("person_id"): str, vol.Optional("name"): str, vol.Optional("icon"): str,
+                                  vol.Optional("color"): str, vol.Optional("entity"): vol.Any(None, str),
+                                  vol.Optional("image"): vol.Any(None, str), vol.Optional("image_url"): vol.Any(None, str)})
+@websocket_api.async_response
+async def ws_persons_save(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.2.9a18: Benutzer anlegen (ohne person_id) oder Name/Symbol/Farbe/Person ändern; ab 3.3.0a2 Bild (image)."""
+    data = {k: msg[k] for k in ("name", "icon", "color", "entity", "image", "image_url") if k in msg}
+    if msg.get("person_id"):
+        data["id"] = msg["person_id"]
+    await _persons_call(hass, connection, msg, lambda m: m.async_save_person(data))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/persons/delete", vol.Required("person_id"): str,
+                                  vol.Optional("device_id"): str})
+@websocket_api.async_response
+async def ws_persons_delete(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    await _persons_call(hass, connection, msg, lambda m: m.async_delete_person(msg["person_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/persons/set", vol.Required("device_id"): str,
+                                  vol.Required("person_id"): str})
+@websocket_api.async_response
+async def ws_persons_set(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    await _persons_call(hass, connection, msg, lambda m: m.async_set_person(msg["device_id"], msg["person_id"], "manual"))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/persons/sync", vol.Optional("device_id"): str})
+@websocket_api.async_response
+async def ws_persons_sync(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    async def run(m):
+        m.sync_persons()
+    await _persons_call(hass, connection, msg, run)
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/modes/indicator", vol.Required("device_id"): str,
+                                  vol.Required("values"): dict})
+@websocket_api.async_response
+async def ws_modes_indicator(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.2.9a18: Karte „Am Display“ (Kreis/Badge, Lage, Größe, Antippen) je Display."""
+    await _persons_call(hass, connection, msg, lambda m: m.async_set_indicator(msg["device_id"], msg["values"]))
 
 
 @websocket_api.require_admin

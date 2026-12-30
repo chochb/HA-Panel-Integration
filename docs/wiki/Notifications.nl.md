@@ -2,28 +2,38 @@
 
 Berichten, voortgangsbalken, aftellers en kaarten naar een display sturen, zoals naar de Home Assistant Companion-app. Timers via spraak, gebaar of automatisering verschijnen op dezelfde manier.
 
+![Live-activiteiten op het display](../images/wiki/a/a-live.webp)
+
+1. **Live-activiteit** met voortgang, bijv. de wasmachine; dezelfde `tag` werkt hem bij.
+2. **Melding** met tijd; vegen legt hem weg.
+3. **Lichtrand** bovenaan, bijv. als een timer afloopt.
+
 ![Een live-activiteit wordt weggeveegd en loopt door als pulserende badge](../images/wiki/live-badges.nl.svg)
 
 <a id="quick-start"></a>
+
 ## Instellen
 
-![Gebied Timers en live-activiteiten in HA Panel](../images/wiki/badges-setup.nl.jpg)
+![Gebied Live-activiteiten en badges in HA Panel](../images/wiki/badges-setup.nl.jpg)
 
-1. **HA Panel** › display › gebied **Timers en live-activiteiten**.
-2. Kaart **Timer**: wat tikken op een timer doet, geluid en melding aan het einde.
-3. Kaart **Live-badges**: live-activiteiten als balk of badge, alleen bij aanwezigheid.
-4. Een eerste bericht sturen met de actie `notify.hapanel_<display>` (meerdere displays of ruimtes: `hapanel.notify`):
-   ```yaml
-   action: notify.hapanel_keuken
-   data:
-     title: Voordeur
-     message: Er werd aangebeld
-     data:
-       tag: deurbel
-       notification_icon: mdi:doorbell
-   ```
-5. Opnieuw sturen met dezelfde `tag` = bijwerken; `message: clear_notification` (met de `tag`) verwijdert hem.
-6. Geen YAML? Een script maken uit de [blueprint](#blueprint).
+1. **HA Panel** › display › gebied **Live-activiteiten en badges**.
+2. **Live-activiteiten**: balk of badge, tikken, alleen bij aanwezigheid.
+3. **Badges in het dashboard**: op welke weergaven en waar in de balk.
+4. **Meldingen uit Home Assistant**: kant-en-klare sjablonen voor melding, deurbel en vraag, zonder YAML ([blueprints](#blueprint)).
+
+Het eerste bericht in YAML gebruikt de actie `notify.hapanel_<display>` (meerdere displays of ruimtes: `hapanel.notify`):
+
+```yaml
+action: notify.hapanel_keuken
+data:
+  title: Voordeur
+  message: Er werd aangebeld
+  data:
+    tag: deurbel
+    notification_icon: mdi:doorbell
+```
+
+Opnieuw sturen met dezelfde `tag` = bijwerken; `message: clear_notification` (met de `tag`) verwijdert hem. Timers hebben een eigen gebied, zie [Timers](#timers).
 
 Automatiseringen voor `notify.mobile_app_*` werken met weinig of geen aanpassingen.
 
@@ -39,8 +49,10 @@ Automatiseringen voor `notify.mobile_app_*` werken met weinig of geen aanpassing
 | een keukentimer zonder spraak | gebaar/knop *Timer starten*, of `hapanel.start_timer` |
 | even rust | melding vasthouden › dempen, of een [modus](Modes.md) |
 
+## In detail
+
+<details><summary>Blueprints: zonder YAML</summary>
 <a id="blueprint"></a>
-## Blueprints: zonder YAML
 
 De integratie installeert deze blueprints zelf (*Instellingen › Automatiseringen en scènes › Blueprints*, [openen](https://my.home-assistant.io/redirect/blueprints/)):
 
@@ -51,12 +63,14 @@ De integratie installeert deze blueprints zelf (*Instellingen › Automatisering
 | **HA Panel – Frage an die Displays** | automatisering | vraag met tot drie antwoorden, elk start een script |
 | **HA Panel – Timer** | automatisering | start timers (knop, afstandsbediening, tijd) en/of reageert op afgelopen timers |
 
-In **HA Panel** staat elke blueprint ook waar je hem nodig hebt: gebied **Timers en live-activiteiten**, kaart **Blueprints** (melding, deurbel, vraag) en kaart **Timer** (regel *Blueprint*). De regel toont of hij al gebruikt wordt; *Openen* gaat naar de blueprints in Home Assistant, *Tonen* toont de automatiseringen of scripts die hem al gebruiken.
+In **HA Panel** staat elk sjabloon ook waar je het nodig hebt: gebied **Live-activiteiten en badges**, kaart **Meldingen uit Home Assistant** (melding, deurbel, vraag), en gebied **Timer**, kaart *Timers starten* (regel *Vanuit automatiseringen*). De regel toont of het al gebruikt wordt; *Openen* gaat naar de blueprints in Home Assistant, *Tonen* toont de automatiseringen of scripts die het al gebruiken.
 
 Tekstvelden accepteren templates, bijv. `{{ states('sensor.wasmachine_rest') }}`. Blueprint ontbreekt? Home Assistant herstarten of [importeren](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
+</details>
+
+<details><summary>Live-activiteiten</summary>
 <a id="live-activities"></a>
-## Live-activiteiten
 
 ```yaml
 action: notify.hapanel_keuken
@@ -83,30 +97,35 @@ data:
 
 Zonder `timeout` en `end_when` eindigt een live-activiteit 8 uur na de laatste update. Naar meerdere displays gestuurd beslist elk zelf over de weergave (badge, schermbeveiliging, [aanwezigheid](Presence.md)).
 
+</details>
+
+<details><summary>Timers</summary>
 <a id="voice-timers"></a>
 <a id="timers"></a>
-## Timers
 
 Elk display heeft een timerlijst (`timer_list.<display>_timers`, Home Assistant 2026.12+). Alle timers komen daar: spraak (*„Zet een pizzatimer op 5 minuten”*), gebaar of knop *Timer starten*, de instellingenpagina van het display, `timer_list.create_timer` en `hapanel.start_timer`. Ze verschijnen ook in timerkaarten en op telefoons. Zonder timerlijst of verbinding draait de app een lokale timer.
 
-Kaarten **Timer · Weergave**, **Timer · Rinkelen** en **Timer · Starten** in *Timers en live-activiteiten*:
+![Gebied Timer in HA Panel](../images/wiki/timer-setup.nl.jpg)
+
+1. **HA Panel** › display › gebied **Timer**.
+2. **Timers starten**: met spraak, gebaar, knop of vanuit automatiseringen.
+3. **Welke timers**: timers van andere displays en diensten, hoe ze verschijnen, tikken op de timer.
+4. **Aan het einde**: melding en lichtrand, beltoon, duur en volume, alleen bellen als er iemand is.
+
+De instellingen in detail:
 
 | Instelling | Effect |
 |---|---|
 | Tikken op de timer | *Knoppen tonen* (+5 min, resttijd, pauze/hervatten, stop), *Kaart als pop-up*, *Pagina openen* of *Meer info* |
-| Timers van andere displays tonen | dezelfde live-activiteit met de displaynaam; knoppen werken waar de timer loopt |
+| Timers van andere schermen | dezelfde live-activiteit met de displaynaam; knoppen werken waar de timer loopt |
 | Timers van andere diensten | timers die niet van HA Panel komen, bijv. timer-helpers, Google Home- of Alexa-timers, programma-einde van apparaten; zie [hieronder](#timers-of-other-services) |
-| Alleen bij aanwezigheid afgaan | voor timers van andere displays: gaat hier (en op de speaker van dit display) alleen af als de aanwezigheid van het display iemand ziet; anders komt de melding stil en gaat af zodra iemand binnenkomt terwijl het nog afgaat. Zonder aanwezigheid: zoals ingesteld. Het display waarop de timer liep, gaat altijd af |
-| Eigen timers: hier alleen rinkelen bij aanwezigheid | voor timers die op dit display zijn gestart: meldt de aanwezigheid hier niemand, dan blijven display en speaker stil – maar alleen als minstens één ander display rinkelt omdat daar iemand is; anders rinkelt het hier zoals altijd (terugval). Komt iemand binnen terwijl het nog rinkelt, dan rinkelt het ook hier. Timers die de app zonder Home Assistant start, rinkelen hier altijd. Standaard uit |
-| Ruimte aankondigen | voor timers van andere displays: de speaker van dit display zegt erbij waar de timer liep („De timer Pizza in de ruimte Keuken is afgelopen”); ruimte = ruimte van het display, anders de naam |
-| Melding als timer afloopt | eindmelding op het display; bevestigen ruimt hem overal op |
+| Melding op het scherm | eindmelding op het display; bevestigen ruimt hem overal op; Lichtrand: de schermrand pulseert |
 | Rinkelt op | *Nergens* (alleen de melding, bijv. als een automatisering het geluid regelt), *Display*, *Speaker* (het display blijft stil; is de speaker niet bereikbaar, dan rinkelt het display) of *Beide*. Bij *Speaker* en *Beide* volgt eronder de **speaker** (voorstel uit de muziek-schermbeveiliging). Per [modus](Modes.md) in te stellen (bijv. *Slapen*: *Nergens*); standaard gaan timers in elke modus af |
 | Beltoon | één geluid voor display en speaker: systeemgeluid, wekker, de geluiden van de spraakassistent, de beltonen **Oxygen … Argon** (Android) en **Voice PE** of een **eigen geluidsbestand** (`/local/…`, `/media/…`). De beltonen klinken overal hetzelfde; bij de andere speelt de speaker een gong. *Beluisteren* speelt hem af |
 | Belduur | kort (3×), 30 s, 1, 2 of 5 min, of tot bevestiging (hoogstens 10 min); display en speaker |
-| Lichtrand als timer afloopt | de schermrand pulseert |
-| Timernaam aankondigen | de speaker rinkelt en zegt erbij „De timer … is afgelopen”; het rinkelen wordt zachter tijdens de aankondiging. Geen Music Assistant-gong voor het rinkelen |
+| Aankondigen | *Naam*: de speaker rinkelt en zegt erbij „De timer … is afgelopen”; het rinkelen wordt zachter tijdens de aankondiging. Geen Music Assistant-gong voor het rinkelen · *Naam + ruimte*: voor timers van andere displays: de speaker van dit display zegt erbij waar de timer liep („De timer Pizza in de ruimte Keuken is afgelopen”); ruimte = ruimte van het display, anders de naam |
+| Alleen afgaan als er iemand is | *Andere*: voor timers van andere displays: gaat hier (en op de speaker van dit display) alleen af als de aanwezigheid van het display iemand ziet; anders komt de melding stil en gaat af zodra iemand binnenkomt terwijl het nog afgaat. Zonder aanwezigheid: zoals ingesteld. Het display waarop de timer liep, gaat altijd af · *Alle*: voor timers die op dit display zijn gestart: meldt de aanwezigheid hier niemand, dan blijven display en speaker stil – maar alleen als minstens één ander display rinkelt omdat daar iemand is; anders rinkelt het hier zoals altijd (terugval). Komt iemand binnen terwijl het nog rinkelt, dan rinkelt het ook hier. Timers die de app zonder Home Assistant start, rinkelen hier altijd. Standaard uit |
 | Belvolume | volume van de speaker zolang hij belt (20–100 %). Daarna zet HA Panel het vorige volume terug, ook na stoppen op het display, met spraak of met Siri; muziek gaat verder op het oude volume. Standaard: zoals de speler |
-| Starten zonder spraak | hier direct een timer starten |
 
 **Rinkelen stoppen:** de eindmelding op een display aantikken of wegvegen, tijdens het rinkelen het activeringswoord of **„Stop”** zeggen (zonder activeringswoord, zoals bij de Voice PE), of de luidspreker stoppen – bijv. *„Hé Siri, stop”* op een HomePod. Daarna is het op alle displays en luidsprekers stil.
 
@@ -123,34 +142,41 @@ Onder **Timers van andere diensten** kies je per display timer-entiteiten (timer
 | Timer-helper `timer.*` | helpers, automatiseringen | pauze/hervatten, +5 min, resterende tijd, stop |
 | Timerlijst `timer_list.*` | Voice PE, ESPHome-satellieten, andere integraties (HA 2026.12+) | wat de lijst ondersteunt |
 | Timerlijst in een attribuut | Google Home `sensor.<kamer>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | geen; Google: stop |
-| Eindtijd of resterende tijd | tijdstempelsensoren (programma-einde vaatwasser, oven), duursensoren, entiteiten met `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | geen; optioneel eigen stopactie. Alleen via *Overnemen uit dashboardkaarten* |
+| Eindtijd of resterende tijd | tijdstempelsensoren (programma-einde vaatwasser, oven), duursensoren, entiteiten met `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | geen; optioneel eigen stopactie. Alleen via *Apparaattimers zoeken* |
 
-**Overnemen uit dashboardkaarten** haalt deze entiteiten uit je dashboards, inclusief de instellingen van de [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Een timer is afgelopen als hij op zijn eindtijd verdwijnt of de dienst meldt dat hij rinkelt; verdwijnt hij eerder, dan is hij geannuleerd. Timerlijsten van HA Panel-displays staan hier niet, die komen via *Timers van andere displays tonen*.
+**Apparaattimers zoeken** haalt deze entiteiten uit je dashboards, inclusief de instellingen van de [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Een timer is afgelopen als hij op zijn eindtijd verdwijnt of de dienst meldt dat hij rinkelt; verdwijnt hij eerder, dan is hij geannuleerd. Timerlijsten van HA Panel-displays staan hier niet, die komen via *Timers van andere displays tonen*.
+
+</details>
 
 <!-- help:live-badges -->
+<details><summary>Live-badges</summary>
 <a id="live-badges"></a>
 
-## Live-badges
-
 ![Live-badges](../images/wiki/help/badges.nl.svg)
+
+![Live-activiteit als badge](../images/wiki/a/a-live-badges.webp)
+
+1. **Als badge**: dezelfde activiteit zit in de badgebalk (procent of resterende tijd).
+2. De **badges van het dashboard** blijven ernaast; *Badges in het dashboard* bepaalt waar live-badges zich invoegen.
 
 Live-activiteiten zoals de was of afspelen verschijnen als gloeiende balken aan de rand. Weggeveegd worden ze badges in de badgebalk van de weergave.
 
 *Plaatsing* bepaalt waar live-badges tussen bestaande badges staan: ervoor, in het midden of erna. Alle weergaven of geselecteerde. Op weergaven zonder badges ontstaat een balk die zonder live-activiteit verdwijnt.
 
-<!-- /help:live-badges -->
-
 | Instelling | Mogelijkheden |
 |---|---|
-| Live-activiteit tonen | **Als balk** (groot bovenaan, vegen maakt er een badge van) of **Als badge** |
-| Alleen bij aanwezigheid | verbergen zolang niemand in de kamer is ([Aanwezigheid](Presence.md)) |
+| Tonen als | **Als balk** (groot bovenaan, vegen maakt er een badge van) of **Als badge** |
+| Alleen tonen als er iemand is | verbergen zolang niemand in de kamer is ([Aanwezigheid](Presence.md)) |
 | In de schermbeveiliging | live-activiteiten als badges op de schermbeveiliging; *Modus-pictogram* toont de actieve modus |
-| Badgebalk | weergaven, balk tonen, plaatsing |
+| Badges in het dashboard | weergaven, balk tonen, plaatsing |
 | Tikken op een badge | **Activiteit openen** (vasthouden opent kaart/entiteit) of **Entiteit openen** (omgekeerd) |
 
+</details>
+<!-- /help:live-badges -->
+
+<details><summary>Tikken, vasthouden en kaarten</summary>
 <a id="tap-and-hold"></a>
 <a id="cards"></a>
-## Tikken, vasthouden en kaarten
 
 Eén regel voor banners, live-activiteiten en live-badges: **eerst `tap_action` / `hold_action`, dan `card`, dan `entity_id`** (Meer info). Een banner vasthouden zonder `hold_action` opent het dempmenu.
 
@@ -167,7 +193,7 @@ data:
     entity: camera.voordeur
 ```
 
-## In detail
+</details>
 
 <a id="all-fields"></a>
 <details>

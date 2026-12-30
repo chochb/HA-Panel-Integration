@@ -24,7 +24,9 @@ Die Integration einmal installieren; jedes Display richtest du danach mit einem 
 | du die App selbst installiert und die HA-Adresse eingetragen hast | wartet das Display unter *Entdeckt* auf Freigabe |
 | Port 5555 nicht antwortet | zeigt der Assistent die adb-Anleitung für dieses Modell |
 | das Display „USB-Debugging zulassen?“ fragt | **Von diesem Computer immer zulassen** ankreuzen und **Zulassen** tippen |
-| der Selbsttest rote Punkte zeigt | beheben und **Erneut prüfen** klicken (auch später unter *System › Diagnose*) |
+| der Selbsttest rote Punkte zeigt | beheben und **Erneut prüfen** klicken (auch später unter *System › Prüfen und Fehler melden › Selbsttest*) |
+
+## Im Detail
 
 <details>
 <summary>Voraussetzungen</summary>
@@ -97,11 +99,15 @@ Sperrbildschirm-Recht beim NSPanel Pro, Akku und Kamera bei Tablets.
 
 ![Seite HA Panel, Bereich Übersicht](../images/wiki/overview-setup.de.jpg)
 
-- **Displays** sind Reiter in der Kopfzeile (am Handy: die Pille); Reiter ziehen ändert die Reihenfolge, der Rest steht unter *Weitere*.
+1. **Displays** sind Reiter in der Kopfzeile (am Handy: die Pille); Reiter ziehen ändert die Reihenfolge, der Rest steht unter *Weitere*.
+2. **Übersicht** des Displays: Verbindung, Versionen, Befunde und *Gerät öffnen*.
+3. **Hinweise**: Einstellungen, die eine andere sperrt, mit *Ändern*.
+4. **Jetzt**: Display an/aus, aktiver Modus und Benutzer, Schoner jetzt, Neustarts.
+
 - **Bereiche** links in den Gruppen *Display*, *Funktionen* und *Gerät*, je mit kurzem Status; der gewählte Bereich rechts.
-- **Übersicht**: Verbindung, Versionen und Befunde, **Hinweise** (Einstellungen, die eine andere sperrt, mit *Ändern*), **Jetzt** (Display an/aus, Modus, Schoner jetzt, Neustarts).
-- **Seitentitel**: Hilfe, Modus-Pille und ↺ (Karten dieses Bereichs zurücksetzen).
-- **Kopiersymbol** an jeder Karte: überträgt ihre Einstellungen auf andere Displays; was dort etwas kaputt machen würde, bleibt weg, *Rückgängig* 10 Minuten lang.
+- **HA Panel unterstützen** unten in der Übersicht: *Buy me a coffee* und *Sponsor* (GitHub Sponsors), freiwillig.
+- **Kartenkopf**: Das Kopiersymbol direkt hinter dem Titel überträgt die Einstellungen der Karte auf andere Displays: nur was die Karte gerade zeigt, benannt wie in der Karte (Einstellungen aus ihren Fenstern je Fenster gruppiert); was dort etwas kaputt machen würde, bleibt weg, *Rückgängig* 10 Minuten lang. *Hilfe* steht am rechten Rand, erklärt die Karte und führt ins Wiki.
+- **Seitentitel**: auf Unterseiten das Kopiersymbol hinter dem Titel; rechts ↺ (Karten dieses Bereichs zurücksetzen) und *Hilfe*. Modus und Benutzer schaltest du über das Symbol in der Kopfzeile um.
 - **Suche** in der Kopfzeile findet jede Einstellung mit ihrem Bereich. Ein Bereich lässt sich direkt verlinken, z. B. `/hapanel#screen`.
 
 </details>

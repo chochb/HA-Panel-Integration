@@ -26,6 +26,8 @@ HA Panel gebruikt een eigen beperkte Home Assistant-gebruiker, een sleutel per d
 | een bekende ID zonder sleutel inlogt | reparatie *„inloggen zonder geldige sleutel”*; het verbonden display blijft verbonden |
 | je een display weigert | wordt het tot de herstart van Home Assistant niet opnieuw aangeboden |
 
+## In detail
+
 <details>
 <summary>Home Assistant-gebruiker en tokens</summary>
 

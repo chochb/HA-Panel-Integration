@@ -333,6 +333,9 @@
           "high": "Vysoké",
           "max": "Maximálne"
         }
+      },
+      "person": {
+        "name": "Používateľ"
       }
     },
     "sensor": {
@@ -1072,6 +1075,24 @@
         "name": {
           "name": "Názov",
           "description": "Voliteľné, napr. Čaj."
+        }
+      }
+    },
+    "set_person": {
+      "name": "Nastaviť používateľa",
+      "description": "Prepne používateľa jedného alebo viacerých displejov („Žiadny používateľ“ = štandard displeja).",
+      "fields": {
+        "device_id": {
+          "name": "Displeje",
+          "description": "Displeje HA Panel."
+        },
+        "area_id": {
+          "name": "Oblasti",
+          "description": "Všetky displeje v týchto oblastiach."
+        },
+        "person": {
+          "name": "Používateľ",
+          "description": "Meno používateľa, jeho ID alebo entita osoby; none = žiadny používateľ."
         }
       }
     },

@@ -333,6 +333,9 @@
           "high": "Wysoka",
           "max": "Maksymalna"
         }
+      },
+      "person": {
+        "name": "Użytkownik"
       }
     },
     "sensor": {
@@ -1072,6 +1075,24 @@
         "name": {
           "name": "Nazwa",
           "description": "Opcjonalnie, np. Herbata."
+        }
+      }
+    },
+    "set_person": {
+      "name": "Ustaw użytkownika",
+      "description": "Zmienia użytkownika jednego lub kilku ekranów („Brak użytkownika” = standard ekranu).",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All displays in these areas."
+        },
+        "person": {
+          "name": "Użytkownik",
+          "description": "Nazwa użytkownika, jego ID lub encja osoby; none = brak użytkownika."
         }
       }
     },

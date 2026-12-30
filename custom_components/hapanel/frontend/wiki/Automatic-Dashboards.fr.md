@@ -11,7 +11,7 @@ Les tableaux de bord qui se construisent seuls (la **Vue d’ensemble** de HA, P
 3. C’est tout. L’intégration calcule les vues et les envoie au panneau.
 
 > [!TIP]
-> Les sous-pages liées à la vue actuelle sont construites à l’avance et s’ouvrent instantanément. Réglage sous *Tableau de bord et apparence › Performance*.
+> Les sous-pages liées à la vue actuelle sont construites à l’avance et s’ouvrent instantanément. Réglage sous *Tableau de bord et apparence › Tableau de bord*.
 
 ## Cas typiques
 
@@ -22,6 +22,8 @@ Les tableaux de bord qui se construisent seuls (la **Vue d’ensemble** de HA, P
 | vous touchez une tuile de pièce ou de résumé | la page s’ouvre temporairement ; balayez vers la droite ou touchez retour |
 | une stratégie ne peut pas s’exécuter | son erreur s’affiche sur le panneau et dans le journal HA (`custom_components.hapanel.strategy`) |
 | une carte de stratégie a des options que l’app ne dessine pas | elle est listée comme problème, sans réparation (les tableaux automatiques ne se modifient pas) |
+
+## En détail
 
 <details>
 <summary>Compatibilité</summary>

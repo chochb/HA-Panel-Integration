@@ -22,6 +22,8 @@ Le nuove versioni escono prima come **beta**. Per ogni display scegli se riceve 
 | una versione stabile è più recente della beta | il display beta riceve la stabile |
 | vuoi tornare indietro | installa la versione stabile dall’entità di aggiornamento, o torna su *Stabile* e attendi la prossima |
 
+## Nel dettaglio
+
 <details>
 <summary>Da dove arrivano le beta</summary>
 

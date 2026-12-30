@@ -3,7 +3,7 @@
 Busca tu problema abajo. Cada respuesta empieza por lo que hay que hacer.
 
 > [!TIP]
-> Mira primero **HA Panel › pantalla › Sistema › Autodiagnóstico**, y en **Sistema › Historial** qué hizo la pantalla y por qué.
+> Mira primero **HA Panel › pantalla › Sistema › Comprobar e informar de errores › Autodiagnóstico**, y en **Sistema › Comprobar e informar de errores › Historial** qué hizo la pantalla y por qué.
 
 > [!NOTE]
 > Sensores de diagnóstico de la pantalla (página del dispositivo › Diagnóstico): carga del sistema, memoria, CPU/RAM de la app y **Almacenamiento libre** y **Temperatura de CPU** (atributo *thermal_status*: none, light, moderate, severe … de Android). Un almacenamiento lleno o una CPU caliente explican muchas pantallas lentas o que se cuelgan.
@@ -67,7 +67,7 @@ Desactiva la entrada ESPHome de la pantalla (*Ajustes › Dispositivos y servici
 <details>
 <summary>Reparación «permitir acceso adb en la pantalla»</summary>
 
-Confirma «¿Permitir depuración USB?» con *Permitir siempre*. Si no aparece: ejecuta la acción **HA Panel: Permitir acceso adb**. Si una actualización de la app falla con «la depuración USB no está permitida», la causa es la misma: las pantallas pueden olvidar el permiso, p. ej. tras una actualización de firmware.
+Confirma «¿Permitir depuración USB?» con *Permitir siempre*. Si no aparece: ejecuta la acción **HA Panel: Permitir acceso adb**. Si una actualización de la app falla con «la depuración USB no está permitida», la causa es la misma: las pantallas pueden olvidar el permiso, p. ej. tras una actualización de firmware. Durante una actualización de la app o un cambio, HA Panel espera hasta 60 s a que pulses *Permitir* y muestra la reparación correspondiente.
 
 </details>
 
@@ -100,7 +100,7 @@ Shelly Stargate es una app de sistema protegida que sigue ejecutándose en segun
 HA Panel desactiva en cada conexión el brillo automático, la atenuación automática y el despertar por radar de Stargate
 (Shelly RPC) y los restablece al volver a Stargate. El tiempo de espera de la pantalla de Android lo desactiva una sola
 vez tras la instalación o el cambio a HA Panel (los valores anteriores se guardan y vuelven al regresar a Stargate o al
-desinstalar). *Apagar automáticamente* y el salvapantallas de HA Panel toman el relevo.
+desinstalar). *Pantalla apagada automáticamente* y el salvapantallas de HA Panel toman el relevo.
 
 </details>
 

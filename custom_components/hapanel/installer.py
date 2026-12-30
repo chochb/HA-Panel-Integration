@@ -102,6 +102,9 @@ async def adb_open(hass: HomeAssistant, dev_id: str | None, host: str | None) ->
         hass.async_create_task(hub.async_adb_refresh(dev_id))
 
 
+AUTH_WAIT = 60.0  # s, Warten auf „USB-Debugging zulassen?“ am Display
+
+
 async def async_channel(hass: HomeAssistant, host: str | None, title: str) -> Any:
     """Eigener adb-Zugang (ab 0.31.0, HP-037); ohne Freigabe am Display Hinweis als Reparatur und Fehler."""
     state = await adb_mod.async_check(hass, host) if host else "unreachable"
@@ -113,6 +116,12 @@ async def async_channel(hass: HomeAssistant, host: str | None, title: str) -> An
         # Freigabe-Abfrage steht jetzt am Display: Hinweis als Reparatur
         ir.async_create_issue(hass, DOMAIN, issue_id, is_fixable=False, is_persistent=False, severity=ir.IssueSeverity.WARNING,
                               translation_key="adb_unauthorized", translation_placeholders={"display": str(title), "host": str(host or "?")})
+        # ab 3.2.9a16: bis zu 60 s auf „Zulassen“ am Display warten, statt sofort abzubrechen
+        _LOGGER.warning("%s (%s): wartet auf „USB-Debugging zulassen?“ am Display (bis %d s)", title, host, int(AUTH_WAIT))
+        state = await adb_mod.async_check(hass, host, auth_timeout=AUTH_WAIT)
+        if state == "ok":
+            ir.async_delete_issue(hass, DOMAIN, issue_id)
+            return _OwnAdb(hass, host)
     raise ServiceValidationError(translation_domain=DOMAIN, translation_key=f"install_adb_{state}",
                                  translation_placeholders={"display": str(title), "host": str(host or "?")})
 

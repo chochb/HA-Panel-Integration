@@ -9,8 +9,8 @@ W każdej chwili możesz wrócić do oryginalnej aplikacji urządzenia, odinstal
 ![Obszar System w HA Panel](../images/wiki/stargate-setup.pl.jpg)
 
 1. Otwórz **HA Panel** na pasku bocznym, wybierz wyświetlacz, sekcję **System**.
-2. Karta *Zdalna konserwacja*, wiersz *Przełącz na …* (np. *Przełącz na Shelly Stargate*, *Przełącz na eWeLink*): kliknij **Przełącz**. Oryginalna aplikacja staje się ekranem startowym; HA Panel pozostaje zainstalowany i uśpiony. Aby wrócić: **Przełącz na HA Panel**.
-3. Usunięcie HA Panel: karta *Strefa zagrożenia*, **Odinstaluj** lub, tylko Shelly, **Przywracanie ustawień fabrycznych** (patrz niżej).
+2. Karta *Opuść urządzenie*, wiersz *Przełącz na …* (np. *Przełącz na Shelly Stargate*, *Przełącz na eWeLink*): kliknij **Przełącz**. Oryginalna aplikacja staje się ekranem startowym; HA Panel pozostaje zainstalowany i uśpiony. Aby wrócić: **Przełącz na HA Panel**.
+3. Usunięcie HA Panel: karta *Opuść urządzenie*, **Odinstaluj** lub, tylko Shelly, **Przywracanie ustawień fabrycznych** (patrz niżej).
 
 > [!NOTE]
 > Zawsze dokładnie jedna aplikacja jest ekranem startowym. HA Panel i oryginalna aplikacja nigdy nie działają naraz na pierwszym planie.
@@ -20,19 +20,21 @@ W każdej chwili możesz wrócić do oryginalnej aplikacji urządzenia, odinstal
 | Jeśli … | to … |
 |---|---|
 | chcesz jeszcze raz wypróbować oryginalną aplikację | **Przełącz na …**: odwracalne, ustawienia zostają |
-| nie chcesz już HA Panel na tym urządzeniu | **Odinstaluj** (karta *Strefa zagrożenia*): ustawienia są zachowane na później |
+| nie chcesz już HA Panel na tym urządzeniu | **Odinstaluj** (karta *Opuść urządzenie*): ustawienia są zachowane na później |
 | wyświetlacz Shelly ma być jak nowy | **Przywróć ustawienia fabryczne**: odinstalowanie + reset Shelly, Wi-Fi znika |
 | automatyzacje używają encji HA Panel, gdy działa Shelly | naprawa *„&lt;wyświetlacz&gt; używa Shelly Stargate”* je wymienia |
 
-<!-- help:remote-maintenance -->
-<a id="remote-maintenance"></a>
+## Szczegóły
 
-## Zdalna konserwacja
+<!-- help:remote-maintenance -->
+<details><summary>Zdalna konserwacja</summary>
+<a id="remote-maintenance"></a>
 
 adb to dostęp serwisowy przez sieć. HA Panel włącza go na chwilę do instalacji i aktualizacji, a potem wyłącza.
 
-HA Panel pozostaje zainstalowany i czeka. Powrót jest tu możliwy w każdej chwili; adb zostaje w tym celu włączony. Odinstaluj usuwa aplikację całkowicie (Strefa zagrożenia).
+HA Panel pozostaje zainstalowany i czeka. Powrót jest tu możliwy w każdej chwili; adb zostaje w tym celu włączony. Odinstaluj usuwa aplikację całkowicie (Opuść urządzenie).
 
+</details>
 <!-- /help:remote-maintenance -->
 
 <details>

@@ -24,6 +24,8 @@ HA Panel runs on the NSPanel Pro 86 and 120 (Gen1) and the 86 Gen2. eWeLink keep
 | eWeLink/MQTT should keep the Gen2 relays | untick the relays under *Hardware* |
 | you report a problem | device page › ⋮ › **Download diagnostics** and attach the file |
 
+## In detail
+
 <details>
 <summary>Models</summary>
 

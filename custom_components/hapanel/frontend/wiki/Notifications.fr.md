@@ -2,28 +2,38 @@
 
 Envoyer des messages, des barres de progression, des comptes à rebours et des cartes à un écran, comme à l’app Companion de Home Assistant. Les minuteurs lancés par la voix, un geste ou une automatisation apparaissent de la même façon.
 
+![Activités en direct sur l’écran](../images/wiki/a/a-live.webp)
+
+1. **Activité en direct** avec progression, p. ex. le lave-linge ; le même `tag` la met à jour.
+2. **Notification** avec l’heure ; un glissement l’écarte.
+3. **Bord lumineux** en haut, p. ex. quand un minuteur se termine.
+
 ![Une activité en direct est balayée et continue comme badge pulsant](../images/wiki/live-badges.fr.svg)
 
 <a id="quick-start"></a>
+
 ## Mise en place
 
-![Zone Minuteurs et activités en direct dans HA Panel](../images/wiki/badges-setup.fr.jpg)
+![Zone Activités en direct et badges dans HA Panel](../images/wiki/badges-setup.fr.jpg)
 
-1. **HA Panel** › écran › zone **Minuteurs et activités en direct**.
-2. Carte **Minuteur** : ce que fait un toucher sur un minuteur, son et message à la fin.
-3. Carte **Badges en direct** : activités en direct en barre ou en badge, seulement en cas de présence.
-4. Envoyer un premier message avec l’action `notify.hapanel_<écran>` (plusieurs écrans ou pièces : `hapanel.notify`) :
-   ```yaml
-   action: notify.hapanel_cuisine
-   data:
-     title: Porte d’entrée
-     message: On a sonné
-     data:
-       tag: sonnette
-       notification_icon: mdi:doorbell
-   ```
-5. Renvoyer avec le même `tag` = mettre à jour ; `message: clear_notification` (avec le `tag`) la supprime.
-6. Pas de YAML ? Créer un script à partir du [blueprint](#blueprint).
+1. **HA Panel** › écran › zone **Activités en direct et badges**.
+2. **Activités en direct** : barre ou badge, toucher, seulement en cas de présence.
+3. **Badges dans le tableau de bord** : sur quelles vues et où dans la barre.
+4. **Notifications depuis Home Assistant** : modèles prêts pour notification, sonnette et question, sans YAML ([blueprints](#blueprint)).
+
+Le premier message en YAML utilise l’action `notify.hapanel_<écran>` (plusieurs écrans ou pièces : `hapanel.notify`) :
+
+```yaml
+action: notify.hapanel_cuisine
+data:
+  title: Porte d’entrée
+  message: On a sonné
+  data:
+    tag: sonnette
+    notification_icon: mdi:doorbell
+```
+
+Renvoyer avec le même `tag` = mettre à jour ; `message: clear_notification` (avec le `tag`) la supprime. Les minuteurs ont leur propre zone, voir [Minuteurs](#timers).
 
 Les automatisations écrites pour `notify.mobile_app_*` fonctionnent avec peu ou pas de changements.
 
@@ -39,8 +49,10 @@ Les automatisations écrites pour `notify.mobile_app_*` fonctionnent avec peu ou
 | un minuteur de cuisine sans la voix | geste/bouton *Démarrer un minuteur*, ou `hapanel.start_timer` |
 | du calme un moment | maintenir une notification › sourdine, ou un [mode](Modes.md) |
 
+## En détail
+
+<details><summary>Blueprints : sans YAML</summary>
 <a id="blueprint"></a>
-## Blueprints : sans YAML
 
 L’intégration installe elle-même ces blueprints (*Paramètres › Automatisations et scènes › Blueprints*, [ouvrir](https://my.home-assistant.io/redirect/blueprints/)) :
 
@@ -51,12 +63,14 @@ L’intégration installe elle-même ces blueprints (*Paramètres › Automatisa
 | **HA Panel – Frage an die Displays** | automatisation | question avec jusqu’à trois réponses, chacune lance un script |
 | **HA Panel – Timer** | automatisation | lance des minuteurs (bouton, télécommande, heure) et/ou réagit aux minuteurs terminés |
 
-Dans **HA Panel**, chaque blueprint apparaît aussi là où on en a besoin : zone **Minuteurs et activités en direct**, carte **Blueprints** (notification, sonnette, question) et carte **Minuteur** (ligne *Blueprint*). La ligne indique s’il est utilisé ; *Ouvrir* mène aux blueprints dans Home Assistant, *Afficher* liste les automatisations ou scripts qui l’utilisent déjà.
+Dans **HA Panel**, chaque modèle apparaît aussi là où on en a besoin : zone **Activités en direct et badges**, carte **Notifications depuis Home Assistant** (notification, sonnette, question), et zone **Minuteur**, carte *Lancer des minuteurs* (ligne *Depuis des automatisations*). La ligne indique s’il est utilisé ; *Ouvrir* mène aux blueprints dans Home Assistant, *Afficher* liste les automatisations ou scripts qui l’utilisent déjà.
 
 Les champs texte acceptent des templates, p. ex. `{{ states('sensor.lave_linge_restant') }}`. Blueprint absent ? Redémarrer Home Assistant ou l’[importer](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
+</details>
+
+<details><summary>Activités en direct</summary>
 <a id="live-activities"></a>
-## Activités en direct
 
 ```yaml
 action: notify.hapanel_cuisine
@@ -83,30 +97,35 @@ data:
 
 Sans `timeout` ni `end_when`, une activité en direct se termine 8 heures après sa dernière mise à jour. Envoyée à plusieurs écrans, chacun décide de l’affichage (badge, écran de veille, [présence](Presence.md)).
 
+</details>
+
+<details><summary>Minuteurs</summary>
 <a id="voice-timers"></a>
 <a id="timers"></a>
-## Minuteurs
 
 Chaque écran a une liste de minuteurs (`timer_list.<écran>_timers`, Home Assistant 2026.12+). Tous les minuteurs y arrivent : voix (*« Mets un minuteur pizza de 5 minutes »*), geste ou bouton *Démarrer un minuteur*, page de réglages de l’écran, `timer_list.create_timer` et `hapanel.start_timer`. Ils apparaissent aussi dans les cartes minuteur et sur les téléphones. Sans liste de minuteurs ni connexion, l’app fait tourner un minuteur local.
 
-Cartes **Minuteur · Affichage**, **Minuteur · Sonnerie** et **Minuteur · Démarrer** dans *Minuteurs et activités en direct* :
+![Zone Minuteur dans HA Panel](../images/wiki/timer-setup.fr.jpg)
+
+1. **HA Panel** › écran › zone **Minuteur**.
+2. **Lancer des minuteurs** : par la voix, un geste, un bouton ou des automatisations.
+3. **Quels minuteurs** : minuteurs d’autres écrans et services, leur apparence, toucher le minuteur.
+4. **À la fin** : message et bord lumineux, sonnerie, durée et volume, sonner seulement en cas de présence.
+
+Les réglages en détail :
 
 | Réglage | Effet |
 |---|---|
 | Appui sur le minuteur | *Afficher les boutons* (+5 min, temps restant, pause/reprendre, arrêt), *Carte en pop-up*, *Ouvrir une page* ou *Plus d'infos* |
-| Afficher les minuteurs des autres écrans | même activité en direct avec le nom de l’écran ; les boutons agissent là où tourne le minuteur |
+| Minuteurs d’autres écrans | même activité en direct avec le nom de l’écran ; les boutons agissent là où tourne le minuteur |
 | Minuteurs d’autres services | minuteurs qui ne viennent pas de HA Panel, p. ex. entrées minuteur, minuteurs Google Home ou Alexa, fin de programme d’appareils ; voir [plus bas](#timers-of-other-services) |
-| Sonner seulement en cas de présence | pour les minuteurs des autres écrans : sonne ici (et sur le haut-parleur de cet écran) seulement si la présence de l’écran voit quelqu’un ; sinon le message arrive sans son et se met à sonner si quelqu’un entre pendant que ça sonne encore. Sans présence : comme réglé. L’écran où tournait le minuteur sonne toujours |
-| Minuteurs d’ici : sonner ici seulement en cas de présence | pour les minuteurs lancés sur cet écran : si la présence ne détecte personne ici, l’écran et son haut-parleur restent silencieux – mais seulement si au moins un autre écran sonne parce que quelqu’un y est ; sinon il sonne ici comme d’habitude (repli). Si quelqu’un arrive pendant que ça sonne encore, ça sonne ici aussi. Les minuteurs lancés par l’app sans Home Assistant sonnent toujours ici. Désactivé par défaut |
-| Annoncer la pièce | pour les minuteurs des autres écrans : le haut-parleur de cet écran dit aussi où le minuteur tournait (« Le minuteur Pizza de la pièce Cuisine est terminé ») ; pièce = zone de l'écran, sinon son nom |
-| Notification à la fin du minuteur | message de fin sur l’écran ; le confirmer l’efface partout |
+| Message sur l’écran | message de fin sur l’écran ; le confirmer l’efface partout; Bord lumineux: le bord de l’écran pulse |
 | Sonne sur | *Nulle part* (seulement le message, p. ex. quand une automatisation gère le son), *Écran*, *Haut-parleur* (l'écran reste silencieux ; si le haut-parleur est injoignable, l'écran sonne) ou *Les deux*. Avec *Haut-parleur* et *Les deux*, le **haut-parleur** suit en dessous (proposé depuis l'économiseur musique). Réglable par [mode](Modes.md) (p. ex. *Sommeil* : *Nulle part*) ; par défaut, les minuteurs sonnent dans tous les modes |
 | Sonnerie | un seul son pour l'écran et le haut-parleur : son système, alarme, les sons de l'assistant vocal, les sonneries **Oxygen … Argon** (Android) et **Voice PE** ou un **fichier son personnel** (`/local/…`, `/media/…`). Les sonneries sonnent pareil partout ; pour les autres, le haut-parleur joue un carillon. *Écouter* le joue |
 | Durée de la sonnerie | court (3×), 30 s, 1, 2 ou 5 min, ou jusqu'à confirmation (10 min max.) ; écran et haut-parleur |
-| Bord lumineux à la fin du minuteur | le bord de l’écran pulse |
-| Annoncer le nom du minuteur | le haut-parleur sonne et dit en plus « Le minuteur … est terminé » ; la sonnerie baisse pendant l'annonce. Pas de carillon Music Assistant avant la sonnerie |
+| Annoncer | *Nom*: le haut-parleur sonne et dit en plus « Le minuteur … est terminé » ; la sonnerie baisse pendant l'annonce. Pas de carillon Music Assistant avant la sonnerie · *Nom + pièce*: pour les minuteurs des autres écrans : le haut-parleur de cet écran dit aussi où le minuteur tournait (« Le minuteur Pizza de la pièce Cuisine est terminé ») ; pièce = zone de l'écran, sinon son nom |
+| Sonner seulement si quelqu’un est là | *Autres*: pour les minuteurs des autres écrans : sonne ici (et sur le haut-parleur de cet écran) seulement si la présence de l’écran voit quelqu’un ; sinon le message arrive sans son et se met à sonner si quelqu’un entre pendant que ça sonne encore. Sans présence : comme réglé. L’écran où tournait le minuteur sonne toujours · *Tous*: pour les minuteurs lancés sur cet écran : si la présence ne détecte personne ici, l’écran et son haut-parleur restent silencieux – mais seulement si au moins un autre écran sonne parce que quelqu’un y est ; sinon il sonne ici comme d’habitude (repli). Si quelqu’un arrive pendant que ça sonne encore, ça sonne ici aussi. Les minuteurs lancés par l’app sans Home Assistant sonnent toujours ici. Désactivé par défaut |
 | Volume de la sonnerie | volume du haut-parleur pendant la sonnerie (20–100 %). Ensuite, HA Panel rétablit le volume précédent, même après un arrêt sur l'écran, à la voix ou avec Siri ; la musique reprend à l'ancien volume. Par défaut : comme le lecteur |
-| Démarrer sans la voix | lancer un minuteur directement ici |
 
 **Arrêter la sonnerie :** toucher ou balayer la notification de fin sur un écran, dire le mot d’activation ou **« Stop »** pendant la sonnerie (sans mot d’activation, comme le Voice PE), ou arrêter le haut-parleur – p. ex. *« Dis Siri, stop »* sur un HomePod. Tout redevient silencieux sur chaque écran et haut-parleur.
 
@@ -123,34 +142,41 @@ Sous **Minuteurs d’autres services**, vous choisissez des entités minuteur pa
 | Entrée minuteur `timer.*` | entrées, automatisations | pause/reprise, +5 min, temps restant, arrêt |
 | Liste de minuteurs `timer_list.*` | Voice PE, satellites ESPHome, autres intégrations (HA 2026.12+) | ce que la liste permet |
 | Liste de minuteurs dans un attribut | Google Home `sensor.<piece>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | aucun ; Google : arrêt |
-| Heure de fin ou temps restant | capteurs d’horodatage (fin de programme lave-vaisselle, four), capteurs de durée, entités avec `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | aucun ; action d’arrêt propre en option. Uniquement via *Reprendre des cartes du tableau de bord* |
+| Heure de fin ou temps restant | capteurs d’horodatage (fin de programme lave-vaisselle, four), capteurs de durée, entités avec `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | aucun ; action d’arrêt propre en option. Uniquement via *Chercher les minuteurs d'appareils* |
 
-**Reprendre des cartes du tableau de bord** récupère ces entités dans vos tableaux de bord, avec les réglages de la [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Un minuteur est terminé quand il disparaît à son heure de fin ou que le service signale qu’il sonne ; s’il disparaît avant, il a été annulé. Les listes de minuteurs des écrans HA Panel ne sont pas proposées ici, elles passent par *Afficher les minuteurs des autres écrans*.
+**Chercher les minuteurs d'appareils** récupère ces entités dans vos tableaux de bord, avec les réglages de la [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Un minuteur est terminé quand il disparaît à son heure de fin ou que le service signale qu’il sonne ; s’il disparaît avant, il a été annulé. Les listes de minuteurs des écrans HA Panel ne sont pas proposées ici, elles passent par *Afficher les minuteurs des autres écrans*.
+
+</details>
 
 <!-- help:live-badges -->
+<details><summary>Badges en direct</summary>
 <a id="live-badges"></a>
 
-## Badges en direct
-
 ![Badges en direct](../images/wiki/help/badges.fr.svg)
+
+![Activité en direct en badge](../images/wiki/a/a-live-badges.webp)
+
+1. **En badge** : la même activité se place dans la barre de badges (pourcentage ou temps restant).
+2. Les **badges du tableau de bord** restent à côté ; *Badges dans le tableau de bord* règle où les badges en direct s’insèrent.
 
 Les activités en direct, comme le lave-linge ou la lecture, apparaissent sous forme de barres lumineuses au bord. Un balayage les réduit en badges dans la barre de badges de la vue.
 
 *Position* règle où les badges en direct se placent parmi les badges existants : avant, au centre ou après. Toutes les vues ou certaines. Sur les vues sans badges, une barre est créée et disparaît sans activité en direct.
 
-<!-- /help:live-badges -->
-
 | Réglage | Possibilités |
 |---|---|
-| Afficher l'activité en direct | **En barre** (grande en haut, un balayage en fait un badge) ou **En badge** |
-| Seulement en présence | masquer tant que personne n’est dans la pièce ([Présence](Presence.md)) |
+| Afficher en | **En barre** (grande en haut, un balayage en fait un badge) ou **En badge** |
+| Afficher seulement si quelqu’un est là | masquer tant que personne n’est dans la pièce ([Présence](Presence.md)) |
 | Dans l'économiseur | activités en direct en badges sur l’écran de veille ; *Icône du mode* montre le mode actif |
-| Barre de badges | vues, afficher la barre, position |
+| Badges dans le tableau de bord | vues, afficher la barre, position |
 | Toucher un badge | **Ouvrir l'activité** (maintenir ouvre carte/entité) ou **Ouvrir l'entité** (inversé) |
 
+</details>
+<!-- /help:live-badges -->
+
+<details><summary>Toucher, maintenir et cartes</summary>
 <a id="tap-and-hold"></a>
 <a id="cards"></a>
-## Toucher, maintenir et cartes
 
 Une seule règle pour les bannières, les activités et les badges en direct : **d’abord `tap_action` / `hold_action`, puis `card`, puis `entity_id`** (Plus d'infos). Maintenir une bannière sans `hold_action` ouvre le menu sourdine.
 
@@ -167,7 +193,7 @@ data:
     entity: camera.porte_entree
 ```
 
-## En détail
+</details>
 
 <a id="all-fields"></a>
 <details>

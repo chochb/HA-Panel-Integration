@@ -6,7 +6,7 @@ Qualcosa non funziona? Un solo file ci dice quasi tutto. Allegalo a ogni segnala
 
 Impostazioni › Dispositivi e servizi › HA Panel › il tuo display › ⋮ › **Scarica diagnostica**.
 
-Scorciatoia: barra laterale di HA Panel › display › Sistema › Autotest › **Scarica diagnostica** o **Segnala un problema** (apre il modulo con le tue versioni).
+Scorciatoia: barra laterale di HA Panel › display › Sistema › Controlla e segnala errori › **Diagnostica** o **Segnala un problema** (apre il modulo con le tue versioni).
 
 Il file contiene le versioni, le impostazioni del display, l'autotest, la cronologia (cosa ha acceso o spento lo schermo e perché), i rilievi della dashboard, il log dell'app (ultime 500 righe), i rapporti di crash con stack trace, lo stato di schermo e hardware e il rapporto hardware.
 

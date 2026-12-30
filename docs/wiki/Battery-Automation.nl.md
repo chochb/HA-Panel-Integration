@@ -6,7 +6,7 @@ Houdt de accu van een tablet tussen **20 % en 80 %**, zodat hij niet veroudert d
 
 ## Instellen
 
-1. **HA Panel** › tablet › gebied **Accu-automatisering**: zet hem aan.
+1. **HA Panel** › tablet › gebied **Accu**, kaart *Accu-automatisering*: zet hem aan.
 2. Pas de grenzen naar wens aan (laden aan bij ≤ 20 %, uit bij ≥ 80 %).
 3. Kies **Laden regelen via**: *Automatisch*, *Apparaat* of *Stekker*.
 4. Met *Stekker*: kies de stekker waarin de voeding zit.
@@ -24,19 +24,21 @@ Houdt de accu van een tablet tussen **20 % en 80 %**, zodat hij niet veroudert d
 | het display 10 min losgekoppeld is (Stekker) | wordt de stekker aangezet (accu leeg?) |
 | je de automatisering uitzet | wordt laden weer aangezet |
 
-<!-- help:limits -->
-<a id="limits"></a>
+## In detail
 
-## Accu-automatisering
+<!-- help:limits -->
+<details><summary>Accu-automatisering</summary>
+<a id="limits"></a>
 
 ![Accu-automatisering](../images/wiki/help/battery.nl.svg)
 
-Voor displays met accu die altijd aan staan (tablets). De accu schommelt tussen twee grenzen in plaats van steeds op 100 % te staan. Onder 10 % laadt het display altijd.
+Voor displays met accu die altijd aan staan (tablets). De accu schommelt tussen twee grenzen in plaats van steeds op 100 % te staan. Onder 10 % laadt het display altijd. De kaart *Accu* toont het laadniveau, de grenzen als balk en het laatste schakelen.
 
 Apparaat: HA Panel schakelt het laden in het apparaat zelf uit. Android staat dat alleen toe met root (volledige systeemtoegang); de meeste tablets hebben dat niet. Stopcontact: een schakelbare stekker onderbreekt de voeding. Automatisch: apparaat indien mogelijk, anders stopcontact.
 
-Inschakelen bij verbreking: meldt het display zich niet meer (accu leeg?), dan schakelt HA het stopcontact na de wachttijd in. Zet je de automatisering uit, dan wordt het laden weer ingeschakeld.
+Als het display zich niet meldt: meldt het display zich niet meer (accu leeg?), dan schakelt HA het stopcontact na de wachttijd in. Zet je de automatisering uit, dan wordt het laden weer ingeschakeld.
 
+</details>
 <!-- /help:limits -->
 
 <details>

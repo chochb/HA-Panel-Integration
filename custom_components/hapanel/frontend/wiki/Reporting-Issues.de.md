@@ -6,7 +6,7 @@ Etwas geht nicht? Eine Datei verrät uns fast alles. Bitte häng sie an jede Feh
 
 Einstellungen › Geräte & Dienste › HA Panel › dein Display › ⋮ › **Diagnose herunterladen**.
 
-Abkürzung: HA-Panel-Seitenleiste › Display › System › Selbsttest › **Diagnose herunterladen** oder **Fehler melden** (öffnet das Formular mit deinen Versionen).
+Abkürzung: HA-Panel-Seitenleiste › Display › System › Prüfen und Fehler melden › **Diagnose** oder **Fehler melden** (öffnet das Formular mit deinen Versionen).
 
 Die Datei enthält Versionen, die Einstellungen des Displays, den Selbsttest, den Verlauf (was hat den Bildschirm geschaltet und warum), Dashboard-Befunde, das App-Log (letzte 500 Zeilen), Absturzberichte mit Stacktrace, Zustand von Bildschirm und Hardware und den Hardware-Bericht.
 

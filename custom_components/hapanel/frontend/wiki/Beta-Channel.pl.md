@@ -22,6 +22,8 @@ Nowe wersje pojawiają się najpierw jako **beta**. Dla każdego wyświetlacza w
 | wersja stabilna jest nowsza niż beta | wyświetlacz beta dostaje wersję stabilną |
 | chcesz wrócić | zainstaluj wersję stabilną z encji aktualizacji lub przełącz na *Stabilny* i poczekaj na następną |
 
+## Szczegóły
+
 <details>
 <summary>Skąd pochodzą bety</summary>
 

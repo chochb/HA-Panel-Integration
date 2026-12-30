@@ -2,34 +2,40 @@
 
 Tryb to **zestaw ustawień** przełączany jednym dotknięciem, jak Skupienie w iOS: *Nie przeszkadzać* wycisza powiadomienia i dźwięk dotyku oraz wstrzymuje głos, *Sen* robi wyświetlacz ciemnym i cichym. Tryb zapisuje tylko to, co **różni się od Standard**; powrót do Standard przywraca wszystko.
 
-![Tytuł strony z pigułką trybu](../images/wiki/modes-pills.pl.jpg)
+![Tryb i użytkownik na wyświetlaczu](../images/wiki/a/a-modes.webp)
+
+1. Koło pokazuje tryb (kolorowy pierścień z małym symbolem) i użytkownika (obraz w środku), tu w wygaszaczu jako pole układu.
+2. Dotknięcie otwiera *Tryb i użytkownik*: od razu wybierz tryb lub użytkownika.
 
 ## Konfiguracja
 
-![Obszar Tryby w HA Panel](../images/wiki/modes-setup.pl.jpg)
+![Obszar Użytkownicy i tryby w HA Panel](../images/wiki/modes-setup.pl.jpg)
 
-1. **HA Panel** › wyświetlacz › obszar **Tryby**.
-2. **Aktywny tryb**: włącz tryb od razu (inne sposoby niżej).
-3. **Tryby**: dotknij trybu lub **＋ Nowy tryb**, aby go edytować. Wszystkie obszary pokazują wtedy ustawienia tego trybu; zmieniona wartość działa **tylko w tym trybie** (● oznacza różnicę, ↺ wraca do Standard). **Gotowe** na banerze kończy edycję.
-4. Opcjonalnie: nadaj trybowi **harmonogram** (jego przegląd), wtedy przełącza się sam.
+1. **HA Panel** › wyświetlacz › **Użytkownicy i tryby** (w *Funkcje*), karty *Bieżąca*, *Tryby* i *Przełącz*. *Bieżąca* jest też w *Przeglądzie*.
+2. **Bieżąca**: od razu zmień aktywny tryb, opcjonalnie *Powrót do Standard* za 1, 3 lub 8 godzin (inne sposoby niżej).
+3. **Tryby**: **Edytuj** przy trybie lub **＋ Nowy tryb**. Jego okno pokazuje *Ogólne* (nazwa, ikona, kolor), *Włączaj automatycznie* (harmonogram) i *Inaczej niż Standard*: wszystko, co tryb ustawia inaczej na tym wyświetlaczu (↺ = jak Standard). Ustawienia są pogrupowane według obszarów; każda grupa pokazuje *x z y inne niż Standard* i się rozwija. Zaznaczenie dodaje ustawienie do trybu, odznaczenie je usuwa.
+4. Opcjonalnie: **Edytuj w obszarach** pokazuje wszystkie obszary z wartościami tego trybu; zmieniona wartość działa **tylko w tym trybie** (● oznacza różnicę). **Gotowe** na pasku kończy edycję.
 
-**Pigułka trybu** obok tytułu strony otwiera ustawienia trybu z każdego obszaru; nie włącza go.
+**Symbol przełączania** w nagłówku (na lewo od książki wiki) prowadzi tam z każdego obszaru: wybierz tryb lub użytkownika, aby zobaczyć i zmienić jego wartości. Niczego nie włącza.
 
-Nazwa, ikona, kolor i harmonogram obowiązują dla wszystkich wyświetlaczy; co tryb zmienia i przełączanie działa osobno dla każdego wyświetlacza. Przycisk kopiowania na banerze przenosi tryb na inne wyświetlacze.
+Nazwa, ikona, kolor i harmonogram obowiązują dla wszystkich wyświetlaczy; co tryb zmienia i przełączanie działa osobno dla każdego wyświetlacza. Przycisk kopiowania w oknie trybu przenosi go na inne wyświetlacze.
 
 ## Typowe przypadki
 
 | Chcę … | Ustawienie |
 |---|---|
 | ciemno i cicho w nocy | *Sen* z harmonogramem, np. 22:00–07:00 |
-| bez banerów podczas filmu | *Nie przeszkadzać* na 3 godziny (*Przegląd › Bieżąca › Na pewien czas*) |
+| bez banerów podczas filmu | *Nie przeszkadzać* na 3 godziny (*Przegląd › Bieżąca › Powrót do Standard*) |
 | ciemny wyświetlacz w sypialni, gdy idę spać | automatyzacja z `hapanel.set_mode` (przykład niżej) |
 | żeby minutnik w *Sen* był cichy | w *Sen*: **Dzwoni na** *Nigdzie* (karta *Minutnik · Dzwonienie*) |
-| widzieć aktywny tryb na wygaszaczu | *Minutniki i aktywności na żywo* › *W wygaszaczu* › **Ikona trybu** |
+| widzieć aktywny tryb na wygaszaczu | *Wygaszacz ekranu* › *Zawartość* › *Aktywności na żywo* › **Ikona trybu** |
 
-## Przełączanie trybu
+## Szczegóły
 
-- **Przegląd › Bieżąca**: *Tryb*, opcjonalnie *Na pewien czas* (1, 3 lub 8 godzin, potem powrót do Standard).
+<details><summary>Przełączanie trybu</summary>
+<a id="switch"></a>
+
+- **Użytkownicy i tryby › Bieżąca** (także *Przegląd*): *Aktywny tryb*, opcjonalnie *Powrót do Standard* za 1, 3 lub 8 godzin.
 - **Na wyświetlaczu**: strona ustawień › Ekran › Tryb albo przycisk/gest z *Tryb*.
 - **Encja**: wybór *Tryb* wyświetlacza, np. w dashboardzie.
 - **Harmonogram**: pomocnik Harmonogram przy trybie; początek bloku włącza tryb, koniec wraca do Standard.
@@ -43,20 +49,41 @@ data:
   duration: "08:00:00" # opcjonalnie; albo until: "2026-12-14 07:00:00"
 ```
 
-## Szczegóły
+</details>
+
+<details><summary>Użytkownicy</summary>
+<a id="users"></a>
+
+**Użytkownik** to, jak tryb, warstwa nad *Standardem*, ale dla osoby: własny pulpit, motyw, zdjęcia wygaszacza, odtwarzanie, kalendarze i listy zadań w wygaszaczu, potok głosowy i dźwięki. **Pierwszeństwo: Standard < Użytkownik < Tryb**, więc tryb wygrywa (np. *Sen* pozostaje ciemny). **Brak użytkownika** to standard: obowiązują ustawienia ekranu. Gościa utwórz w razie potrzeby jako osobnego użytkownika.
+
+![Karty Użytkownik, Na wyświetlaczu i Przełącz](../images/wiki/users-setup.pl.jpg)
+
+1. **Użytkownicy i tryby** › karta **Użytkownik**: **Osoby z Home Assistant** przejmuje zdjęcie i nazwę osób, **＋ Nowy użytkownik** tworzy użytkownika bez osoby. **Edytuj** otwiera jego okno jak przy trybie. *Ogólne › Obraz*: domyślnie obraz osoby z Home Assistant, ewentualnie **Własny** (przesłać) lub tylko **Ikona**. *Zakończ użytkownika*: *Nigdy*, *Po wygaszaczu* (wygaszacz pokazuje jeszcze zdjęcia i terminy użytkownika, po wybudzeniu żaden użytkownik nie jest już aktywny) lub *Gdy nikogo nie ma* (wymaga obecności w *Sprzęt i obecność*).
+2. **Na wyświetlaczu** (karta): *Pokaż jako* **Koło** (zdjęcie użytkownika z pierścieniem w kolorze trybu i małym symbolem trybu) lub **Plakietka** (stoi pierwsza w pasku plakietek jak plakietka na żywo, bez własnej pozycji). *Pokazuje*: *Tryb*, *Użytkownik* lub *Oba*. Symbol pojawia się tylko, gdy wybrano tryb lub użytkownika; *Także bez trybu i użytkownika* pokazuje go zawsze. Dla koła ustawiasz *Na pulpicie* pozycję (siatka 9 pól), *Na krawędzi*/*Na obrazie* i rozmiar. Czy pojawia się też na wygaszaczu, ustawiasz tam, jak aktywności na żywo (wiersz *W wygaszaczu* pokazuje stan): *Wygaszacz ekranu › Zawartość › Tryb i użytkownik* (jako koło własne pole układu z pozycją i rozmiarem, niczego nie zasłania) oraz *Odtwarzanie › Duży widok › Tryb i użytkownik*. *Dotknięcie*: *Wybór* (lista trybów i użytkowników) lub *Przełączanie*. Wymaga aplikacji 3.4.9a7 lub nowszej.
+3. **Przełącz** (karta ze wszystkimi sposobami): karta *Bieżąca* › *Użytkownik* (też *Przegląd › Bieżąca › Aktywny użytkownik*), encja *Użytkownik* ekranu, akcja `hapanel.set_person` (`person`: nazwa lub ID, `none` = brak użytkownika), na ekranie przez symbol lub klawisz/gest „Zmień użytkownika”.
+
+Zmiana na użytkownika z **większymi uprawnieniami** (dostęp do ustawień) wymaga PIN-u ustawień.
+
+W trybie lub u użytkownika obszary pokazują wszystkie wiersze jak zwykle; czego nie może zmienić, jest **zablokowane** (wyblakłe, 🔒 *obowiązuje w każdym trybie* lub *obowiązuje dla wszystkich użytkowników*). Ustawienia bez własnego wiersza są w karcie *Więcej ustawień*. W oknie trybu otwarta jest zawsze tylko jedna sekcja. W wygaszaczu karta *Zawartość* pokazuje bezpośrednio styl zegara, odtwarzacz, kalendarze i listy zadań. Jeśli w *Standard* zmienisz wiersz, który ustawia tryb lub użytkownik, zmiana działa od razu i potem zostaje jako Standard; uwaga pod wierszem mówi, co ustawia aktywny tryb lub użytkownik.
+
+</details>
 
 <a id="more"></a>
 <details>
-<summary>Co pokazują wiersze, „Więcej ustawień trybu”</summary>
+<summary>Co pokazują wiersze</summary>
 
 ![Ustawienia trybu Sen](../images/wiki/modes-layer.pl.jpg)
+
+1. **Pasek**: edytujesz ten tryb; **Gotowe** go opuszcza.
+2. **●** i *Domyślnie: …*: tryb ustawia tu własną wartość.
+3. **🔒** przy obszarze lub wierszu: żaden tryb tego nie zmienia.
 
 | Wiersz pokazuje | Znaczenie |
 |---|---|
 | ● i *Standard: …* | tryb ustawia własną wartość; pod spodem wartość Standard |
 | nic pod nazwą | żaden tryb nie może tego zmienić; zmiana obowiązuje wszędzie |
 
-**Przegląd** trybu zawiera nazwę, ikonę, kolor, harmonogram, *Usuń tryb* i listę wszystkich różnic. Ustawienia trybu bez własnego wiersza w obszarze (np. *Powiadomienia wyciszone* albo ustawienia wygaszacza, gdy w Standard jest wyłączony) są na karcie **Więcej ustawień trybu**.
+Ustawienia trybu bez własnego wiersza w obszarze (np. *Powiadomienia wyciszone* albo ustawienia wygaszacza, gdy w Standard jest wyłączony) ustawiasz w oknie trybu w *Inaczej niż Standard* (zaznacz je).
 
 </details>
 
@@ -65,12 +92,14 @@ data:
 
 | Obszar | Ustawienia |
 |---|---|
-| Ekran | jasność, automatyczna jasność, automatyczne wyłączanie i czas, budzenie dotykiem/zbliżeniem, widok startowy |
-| Wygaszacz ekranu | wł./wył., zawartość, czas, jasność, zmiana obrazu, efekty pogody |
-| Powiadomienia | akcja, wyciszenie, plakietki na żywo, plakietki na żywo w wygaszaczu |
-| Dźwięk i głos | dźwięk dotyku, asystent głosowy, słowo aktywujące, dźwięk słowa aktywującego, dźwięk po wypowiedzi, głos wstrzymany, dzwoni na, dzwonek, czas dzwonienia, głośność dzwonka (minutniki) |
-| Wygląd | jasny/ciemny, motyw, pasek tytułu, dashboard |
-| Obecność | co robi ekran, gdy ktoś przychodzi lub wychodzi |
+| Dashboard i wygląd | dashboard, pasek tytułu, zoom, motyw, jasny/ciemny, przycisk wstecz, większy obszar dotyku |
+| Ekran | wygaszacz po, wyłączanie ekranu, budzenie dotykiem/zbliżeniem/powiadomieniem, obecność, po wybudzeniu, stała/automatyczna jasność, jasność, jasność w wygaszaczu |
+| Wygaszacz ekranu | wł./wył., tło, animowana pogoda, źródło zdjęć, zmiana obrazu, strona dashboardu, zegar, odtwarzacz |
+| Minutnik | powiadomienie/świecąca ramka na końcu, dzwoni na, dzwonek, czas, głośność, dzwoń tylko, gdy ktoś jest |
+| Aktywności na żywo i plakietki | na żywo wł./wył., pokaż jako, tylko gdy ktoś jest, powiadomienia wyciszone |
+| Asystent głosowy | wstrzymany, słowo aktywujące i drugie słowo, czułość, dźwięki, sygnał wizualny, wyjście na głośnik i głośność |
+| Termostat | tryb pracy (harmonogram, komfort, eko …), temperatura komfortowa |
+| System | dostęp do ustawień |
 
 Przyciski i gesty są takie same w każdym trybie.
 

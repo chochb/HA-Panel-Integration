@@ -333,6 +333,9 @@
           "high": "Hoog",
           "max": "Maximaal"
         }
+      },
+      "person": {
+        "name": "Gebruiker"
       }
     },
     "sensor": {
@@ -1072,6 +1075,24 @@
         "name": {
           "name": "Naam",
           "description": "Optioneel, bijv. Thee."
+        }
+      }
+    },
+    "set_person": {
+      "name": "Gebruiker instellen",
+      "description": "Wisselt de gebruiker van een of meer displays („Geen gebruiker” = displaystandaard).",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All displays in these areas."
+        },
+        "person": {
+          "name": "Gebruiker",
+          "description": "Naam van de gebruiker, zijn ID of persoonentiteit; none = geen gebruiker."
         }
       }
     },

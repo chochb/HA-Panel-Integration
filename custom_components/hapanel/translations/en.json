@@ -333,6 +333,9 @@
           "high": "High",
           "max": "Maximum"
         }
+      },
+      "person": {
+        "name": "User"
       }
     },
     "sensor": {
@@ -1072,6 +1075,24 @@
         "name": {
           "name": "Name",
           "description": "Optional, e.g. Tea."
+        }
+      }
+    },
+    "set_person": {
+      "name": "Set user",
+      "description": "Switches the user of one or more displays (“No user” = display default).",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All displays in these areas."
+        },
+        "person": {
+          "name": "User",
+          "description": "Name of the user, its ID or person entity; none = no user."
         }
       }
     },

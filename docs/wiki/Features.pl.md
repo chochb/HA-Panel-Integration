@@ -6,10 +6,10 @@ Co wyświetlacz daje poza dashboardem: sprzęt (przekaźniki, czujniki, przycisk
 
 ![Obszar Sprzęt w HA Panel](../images/wiki/hardware-setup.pl.jpg)
 
-1. **HA Panel** › wyświetlacz › obszar **Sprzęt**.
+1. **HA Panel** › wyświetlacz › obszar **Sprzęt i obecność**, karty *Przekaźniki i wejścia*, *Czujniki i kamera*, *Bluetooth*.
 2. **Przekaźniki i wejścia**: wyłącz to, co nie jest podłączone; jego encje znikają.
-3. **Czujniki**: światło, zbliżenie, temperatura (z korektą), kamera na tabletach.
-4. **Inne**: proxy Bluetooth; potem dodaj urządzenie ESPHome wykryte przez HA.
+3. **Czujniki i kamera**: światło, zbliżenie, temperatura (z korektą), kamera na tabletach.
+4. **Bluetooth**: proxy Bluetooth; potem dodaj urządzenie ESPHome wykryte przez HA.
 
 ![Obszar Asystent głosowy w HA Panel](../images/wiki/voice-setup.pl.jpg)
 
@@ -31,12 +31,13 @@ Co wyświetlacz daje poza dashboardem: sprzęt (przekaźniki, czujniki, przycisk
 | żeby odpowiedzi zaczynały się szybciej | asystent ze strumieniowaniem (LLM + strumieniowy TTS, np. HA Cloud lub Piper) |
 | „Ustaw minutnik makaron na 8 minut” | działa, gdy głos jest włączony, zob. [Minutniki](Notifications.pl.md#timers) |
 
+## Szczegóły
+
 <!-- help:hardware -->
+<details><summary>Sprzęt</summary>
 <a id="hardware"></a>
 
-## Sprzęt
-
-Wyłączony sprzęt nie jest już odczytywany, a jego encje znikają z HA: mniej obciążenia i bałaganu. Przekaźnik używany przez termostat pozostaje zablokowany.
+Wyłączony sprzęt nie jest już odczytywany, a jego encje znikają z HA: mniej obciążenia i bałaganu. Przekaźnik używany przez termostat pozostaje zablokowany. Każdy wiersz pokazuje, do czego funkcja jest teraz używana (np. czujnik światła steruje jasnością, przyciski przypisane).
 
 Wiersze zależą od urządzenia: wyświetlacze Shelly mają przekaźniki, wejście i czujniki (X1 bez zbliżenia, X2 jeden przekaźnik); NSPanel Pro Gen1 światło i zbliżenie, Gen2 także 2 przekaźniki; tablety światło, zbliżenie i kamerę.
 
@@ -44,22 +45,21 @@ Wiersze zależą od urządzenia: wyświetlacze Shelly mają przekaźniki, wejśc
 
 **Kamera (ruch)**: przednia kamera wykrywa ruch na samym wyświetlaczu, bez zapisywania i wysyłania obrazów. HA dostaje tylko ruch tak/nie; budzi jak zbliżenie.
 
+</details>
 <!-- /help:hardware -->
 
 <!-- help:voice -->
+<details><summary>Asystent głosowy</summary>
 <a id="voice"></a>
-
-## Asystent głosowy
 
 Wyświetlacz lokalnie nasłuchuje słowa aktywującego, potem wysyła mowę do HA Assist (Ustawienia › Asystenci głosowi). Encja *Asystent* wyświetlacza wybiera, który asystent odpowiada.
 
 Wyższa czułość słyszy cichszą lub dalszą mowę, ale częściej włącza się przez pomyłkę. *Wstrzymany* zatrzymuje nasłuch, dźwięk i poświatę bez wyłączania głosu; komunikaty i minutniki działają dalej.
 
-<!-- /help:voice -->
-
 **Głośnik** (karta *Wyjście*): odpowiedzi głosowe i komunikaty na odtwarzaczu zamiast na wyświetlaczu lub dodatkowo. Pytania uzupełniające działają: wyświetlacz znów słucha, gdy głośnik skończy. Dotyczy głosu przez HA Panel i przez ESPHome. Gdy głośnik jest niedostępny, wyświetlacz sam odtwarza odpowiedź. W odtwarzaczach Music Assistant można wyłączyć **sygnał przed komunikatem** (ok. 2 s), całkiem opcją *Nigdy* lub opcją *Nie przy odpowiedziach głosowych* tylko dla odpowiedzi głosowych: odpowiedzi zaczynają się wcześniej, komunikaty zachowują sygnał. Koniec minutnika ma własny wiersz *Sygnał przed końcem minutnika* w karcie *Minutnik*.
 
-## Szczegóły
+</details>
+<!-- /help:voice -->
 
 <details>
 <summary>Drugie słowo aktywujące, własne słowa</summary>

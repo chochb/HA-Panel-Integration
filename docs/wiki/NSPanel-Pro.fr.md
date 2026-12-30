@@ -24,6 +24,8 @@ HA Panel fonctionne sur les NSPanel Pro 86 et 120 (Gen1) et le 86 Gen2. eWeLink 
 | eWeLink/MQTT doit garder les relais Gen2 | décochez les relais sous *Matériel* |
 | vous signalez un problème | page de l’appareil › ⋮ › **Télécharger les diagnostics** et joignez le fichier |
 
+## En détail
+
 <details>
 <summary>Modèles</summary>
 

@@ -6,7 +6,7 @@ Werkt iets niet? Eén bestand vertelt ons bijna alles. Voeg het toe aan elke bug
 
 Instellingen › Apparaten & diensten › HA Panel › je display › ⋮ › **Diagnose downloaden**.
 
-Snelkoppeling: HA Panel-zijbalk › display › Systeem › Zelftest › **Diagnose downloaden** of **Probleem melden** (opent het formulier met je versies).
+Snelkoppeling: HA Panel-zijbalk › display › Systeem › Controleren en fouten melden › **Diagnose** of **Probleem melden** (opent het formulier met je versies).
 
 Het bestand bevat versies, de instellingen van het display, de zelftest, de geschiedenis (wat het scherm schakelde en waarom), dashboardbevindingen, het app-log (laatste 500 regels), crashrapporten met stacktrace, de toestand van scherm en hardware en het hardwarerapport.
 

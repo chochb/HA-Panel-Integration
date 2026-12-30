@@ -24,7 +24,9 @@ Installez l’intégration une fois ; chaque panneau est ensuite configuré par 
 | vous avez installé l’app et saisi l’adresse de HA | le panneau attend son approbation sous *Découverts* |
 | le port 5555 ne répond pas | l’assistant affiche le guide adb de ce modèle |
 | le panneau demande « Autoriser le débogage USB ? » | cochez **Toujours autoriser depuis cet ordinateur** et touchez **Autoriser** |
-| l’autotest montre des points rouges | corrigez-les et cliquez **Vérifier à nouveau** (aussi plus tard sous *Système › Diagnostic*) |
+| l’autotest montre des points rouges | corrigez-les et cliquez **Vérifier à nouveau** (aussi plus tard sous *Système › Vérifier et signaler un problème › Autotest*) |
+
+## En détail
 
 <details>
 <summary>Prérequis</summary>
@@ -97,11 +99,15 @@ de verrouillage sur le NSPanel Pro, batterie et caméra sur les tablettes.
 
 ![Page HA Panel, zone Vue d’ensemble](../images/wiki/overview-setup.fr.jpg)
 
-- **Écrans** : onglets dans l’en-tête (sur téléphone : la pastille) ; glisser un onglet change l’ordre, le reste est sous *Plus*.
+1. **Écrans** : onglets dans l’en-tête (sur téléphone : la pastille) ; glisser un onglet change l’ordre, le reste est sous *Plus*.
+2. **Vue d’ensemble** de l’écran : connexion, versions, constats et *Ouvrir l’appareil*.
+3. **Remarques** : réglages verrouillés par un autre réglage, avec *Modifier*.
+4. **Actuelle** : écran allumé/éteint, mode et utilisateur actifs, économiseur maintenant, redémarrages.
+
 - **Zones** à gauche dans les groupes *Affichage*, *Fonctions* et *Appareil*, chacune avec un état court ; la zone choisie à droite.
-- **Vue d’ensemble** : connexion, versions et constats, **Remarques** (réglages verrouillés par un autre réglage, avec *Modifier*), **Actuelle** (écran allumé/éteint, mode, économiseur maintenant, redémarrages).
-- **Titre de page** : aide, pastille de mode et ↺ (réinitialiser les cartes de la zone).
-- **Icône copier** sur chaque carte : copie ses réglages vers d’autres écrans ; ce qui y casserait quelque chose est exclu, *Annuler* pendant 10 minutes.
+- **Soutenir HA Panel** en bas de la vue d’ensemble : *Buy me a coffee* et *Sponsor* (GitHub Sponsors), facultatif.
+- **En-tête de carte** : l’icône copier juste après le titre copie les réglages de la carte vers d’autres écrans : seulement ce que la carte affiche en ce moment, nommé comme dans la carte (réglages de ses fenêtres regroupés par fenêtre) ; ce qui y casserait quelque chose est exclu, *Annuler* pendant 10 minutes. *Aide* se trouve au bord droit, explique la carte et mène au wiki.
+- **Titre de page** : sur les sous-pages, l’icône copier après le titre ; à droite ↺ (réinitialiser les cartes de la zone) et *Aide*. Le mode et l’utilisateur se changent avec l’icône de l’en-tête.
 - **Recherche** dans l’en-tête : trouve chaque réglage avec sa zone. Une zone peut être liée directement, p. ex. `/hapanel#screen`.
 
 </details>

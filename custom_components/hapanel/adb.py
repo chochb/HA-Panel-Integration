@@ -120,18 +120,21 @@ async def _async_connect(hass: HomeAssistant, host: str, auth_timeout: float) ->
 
     signer = await async_signer(hass)  # AdbError, falls adb-shell fehlt
     device = AdbDeviceTcpAsync(host, port_for(host), default_transport_timeout_s=10.0)
+    # ab 3.2.9a16: adb-shell ruft auth_callback, kurz bevor es den Schlüssel schickt und auf „Zulassen“ wartet. Läuft danach
+    # die Zeit ab, steht die Abfrage „USB-Debugging zulassen?“ am Display (vorher fälschlich „unreachable“, Timeout-Text ohne „auth“)
+    asked: list[bool] = []
     try:
-        ok = await device.connect(rsa_keys=[signer], auth_timeout_s=auth_timeout)
+        ok = await device.connect(rsa_keys=[signer], auth_timeout_s=auth_timeout, auth_callback=lambda _dev: asked.append(True))
     except DeviceAuthError as err:
         await device.close()
         raise AdbError("unauthorized", str(err)) from err
     except (OSError, asyncio.TimeoutError) as err:
         await device.close()
-        raise AdbError("unreachable", str(err) or type(err).__name__) from err
+        raise AdbError("unauthorized" if asked else "unreachable", str(err) or type(err).__name__) from err
     except Exception as err:  # noqa: BLE001 – adb-shell wirft je nach Lage verschiedene Fehler
         await device.close()
         text = str(err) or type(err).__name__
-        raise AdbError("unauthorized" if "auth" in text.lower() else "unreachable", text) from err
+        raise AdbError("unauthorized" if asked or "auth" in text.lower() else "unreachable", text) from err
     if not ok:
         await device.close()
         raise AdbError("unauthorized")

@@ -14,9 +14,10 @@ LANGS = ["en", "de", "fr", "nl", "es", "it", "pl"]
 
 # page -> [(anchor, card, [graphics])]
 PAGES = {
-    "Screen": [("timing", "Zeitablauf", ["timeline"]), ("wake", "Aufwecken", ["wake"]),
-               ("brightness", "Helligkeit", ["lux"]), ("presence", "Bei Anwesenheit", ["presencescreen"])],
-    "Screensaver": [("screensaver", "Bildschirmschoner", ["timeline"]), ("photos", "Fotos", ["phases", "glass"])],
+    "Screen": [("timing", "Ohne Berührung", ["timeline"]), ("wake", "Aufwecken und wach halten", ["wake", "presencescreen"]),
+               ("brightness", "Helligkeit", ["lux"])],
+    "Screensaver": [("screensaver", "Bildschirmschoner", []), ("photos", "Fotos", ["phases", "glass"]),
+                    ("contents", "Inhalte", []), ("touch", "Tippen und Wischen im Schoner", [])],
     "Thermostat": [("thermostat", "Thermostat", ["thermo"]), ("schedule", "Zeitplan", ["day"])],
     "Notifications": [("live-badges", "Live-Badges", ["badges"])],
     "Presence": [("sensors", "Anwesenheit", ["presence"])],
@@ -50,6 +51,11 @@ def apply(page, lang):
 
 
 if __name__ == "__main__":
+    # ab 3.3.0a5: die Hilfe-Abschnitte werden direkt im Wiki gepflegt (zugeklappt unter „Im Detail“, siehe
+    # tools/wiki_collapse.py); wiki_help.json ist ein älterer Stand. Nur mit --force neu schreiben.
+    import sys
+    if "--force" not in sys.argv:
+        sys.exit("wiki_help.json is older than the wiki pages – edit docs/wiki directly (or run with --force)")
     for page in PAGES:
         for lang in LANGS:
             apply(page, lang)

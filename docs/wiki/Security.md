@@ -26,6 +26,8 @@ HA Panel uses its own restricted Home Assistant user, a key per display, and adb
 | a known ID signs in without a key | repair *“sign-in without a valid key”*; the connected display stays connected |
 | you reject a display | it is not offered again until Home Assistant restarts |
 
+## In detail
+
 <details>
 <summary>Home Assistant user and tokens</summary>
 

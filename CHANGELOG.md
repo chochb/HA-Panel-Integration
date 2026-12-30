@@ -2,6 +2,32 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.0b1
+
+**Make yourself at home** – *Users and modes on every display, a rebuilt settings page and a wiki with pictures.*
+
+Beta. Based on stable 3.2.9. Needs app 3.4.9b1 – please update both: the users, the circle on the display and the shared gesture list only work together.
+
+### New features
+
+- **Users** (*Users and modes › User*): a display can now know who is using it. Take people over from Home Assistant (*People from Home Assistant*, with their picture – or your own picture or an icon) or add your own, e.g. *Guest* or the kids. A user can have their own dashboard, start page after waking, theme and light/dark, zoom, back button and larger tap area, screensaver background, photo source, dashboard page and player, calendars and to-do lists in the screensaver, timer ringtone, voice pipeline, wake words, sounds and speaker, comfort temperature and settings access. The default is *No user* – the display's own settings. *End the user*: never, after the screensaver or when nobody is there. Switching to a user with more rights asks for the PIN.
+- **Switching users and modes**: entity `select.<display>_user`, action `hapanel.set_person`, and the gesture and button actions *Set mode* and *Switch user*. `hapanel.set_mode` works as before.
+- **On the display** (*Users and modes › On the display*): mode and user as a circle – a coloured ring with the mode's icon, the user's picture in the middle – or as a badge at the front of the badge row. Position and size in the dashboard; in the screensaver the circle is a field of the layout (*Screensaver › Contents*) and optionally shown in the music screensaver's large view. *Tap* opens the choice or cycles through. With the default mode and no user nothing is shown, unless *Also without mode and user* is on. Badge rows make room for the circle.
+- **Modes reworked** (*Users and modes › Modes*): each mode opens in a window with name, icon, colour, schedule and displays. What a mode changes is picked area by area in collapsible groups, and many more settings can now follow a mode (screen, screensaver, timer, live activities, voice, thermostat, settings access). Order: default < user < mode. Changing a default setting while a mode is active is kept when the mode ends.
+- **One gesture list** (*Gestures and buttons*): each gesture applies in the dashboard, the screensaver or both, with the same actions everywhere (photo actions only in the screensaver). Screensaver gestures are moved over once. Buttons get one row each and a window for short, double, triple and long press.
+
+### Improvements
+
+- **Settings page rebuilt**: every area as flat cards instead of tiles, the same terms everywhere and wider detail windows with flat sections. The overview shows displays, status, notes, *Current* (screen, active mode and user, screensaver now, restarts) and *Support HA Panel*. Each card has the copy icon right after its title and *Help* at the right edge, which explains the card and opens the wiki; the copy menu lists only what the card shows. With a mode or user selected the page stays as usual – settings the layer cannot change are locked, not hidden.
+- **Areas regrouped**: Screen, Screensaver, Dashboard and appearance, Timer, Live activities and badges, Voice assistant, Gestures and buttons, Thermostat (three cards, saves immediately), Hardware and presence (with a list of what presence controls), Battery, Users and modes, System (Updates, Check and report issues, Access and entities, Remote maintenance, Leave device, plus a page for all displays with language and the Pixabay key).
+- **adb**: an approval waiting on the display is recognised, and updates wait 60 s for *Allow*.
+- **Wiki and help**: all pages follow the new settings page in 7 languages, with collapsible sections, new pictures of every settings card, a numbered legend for the overview and the mode circle on the display. Help chips added for User, On the display, Switch, Current, Buttons, Updates and ESP display.
+
+### Changes
+
+- The mode pill in the page title is replaced by the switcher icon in the header.
+- *Presence* is now part of *Hardware and presence*, *Modes* part of *Users and modes*, and *Timer* and *Live activities and badges* are separate areas. Old links to *Presence* still lead to the right place.
+
 ## 3.2.9
 
 **Who's at the door?** – *Camera and views on command, louder answers, compass and horizon.*

@@ -148,7 +148,7 @@ def _build(tone: str, count: int) -> bytes:
     return part * count
 
 
-# --- ab 3.2.8rc2: Klingeln mit Ansage darüber (Christoph: erst klingeln, die Ansage kommt dazu, das Klingeln wird
+# --- ab 3.2.8rc2: Klingeln mit Ansage darüber (erst klingeln, die Ansage kommt dazu, das Klingeln wird
 # solange leiser). Ein Stream – so bleibt es eine Wiedergabe und ein Stopp am Lautsprecher beendet beides. ---
 MIX_URL = "/api/hapanel/ring_mix"
 SPEECH_DELAY = 1.5  # s nach Klingelbeginn

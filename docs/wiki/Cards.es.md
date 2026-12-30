@@ -6,11 +6,11 @@ HA Panel dibuja **213 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 ## Comprobar tu panel
 
 1. Asigna el panel de control a una pantalla.
-2. Abre **HA Panel** › pantalla › **Sistema › Diagnóstico**: *Hallazgos* lista cada tarjeta u opción que la app no dibuja.
+2. Abre **HA Panel** › pantalla › **Sistema › Comprobar e informar de errores**: *Hallazgos* lista cada tarjeta u opción que la app no dibuja.
 3. Busca la tarjeta abajo; sustitúyela (p. ej. por un mosaico) o ignora el hallazgo.
 
 > [!TIP]
-> Los estilos `card_mod` funcionan en todas las tarjetas nativas (también plantillas Jinja y estilos de icono). También `@keyframes`/`animation` (opacidad, transform, brillo, color de borde e icono) – desactivable por pantalla en Panel y apariencia › Visualización › Animaciones, siempre quieto en el salvapantallas.
+> Los estilos `card_mod` funcionan en todas las tarjetas nativas (también plantillas Jinja y estilos de icono). También `@keyframes`/`animation` (opacidad, transform, brillo, color de borde e icono) – desactivable por pantalla en Panel y apariencia › Apariencia › Animaciones, siempre quieto en el salvapantallas.
 >
 > **Card Style Studio** (editor visual para card_mod): fondo, degradado, borde, esquinas, color y tamaño del icono, color de acento, colores por umbral y estilo de encabezado se muestran de forma nativa. Aún no: filtros (escala de grises, brillo, desenfoque) ni color/tipo de letra.
 >
@@ -42,6 +42,8 @@ HA Panel dibuja **213 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 | una opción está en *Partly* | funciona con la limitación de la nota |
 | una opción está en *Ignored* | no tiene sentido en una pantalla de pared y no genera hallazgo |
 | falta una tarjeta | abre una [solicitud de tarjeta](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) o mira [Contribuir tarjetas](Contributing-Cards.md) |
+
+## En detalle
 
 <details>
 <summary>Cómo leer la lista</summary>
@@ -909,7 +911,7 @@ Generado a partir del código de la app; última versión estable: **3.4.8**. La
 
 #### `custom:xiaomi-vacuum-map-card`
 
-- **Since:** app 3.4.8b4 (beta) – not in stable 3.4.8, comes with the next release
+- **Since:** app 3.4.9b1 (beta)
 - **Options:** `title`, `language`, `entity`, `vacuum_platform`, `preset_name`, `map_source` (`camera`, `image`, `crop`), `calibration_source` (`camera`, `entity`, `attribute`, `calibration_points` with 3 or 4 points, `identity`, `platform`), `map_modes` (`template`, `name`, `icon`, `selection_type`, `repeats_type`, `max_repeats`, `max_selections`, `run_immediately`, `id_type`, `predefined_selections` with `id`, `outline`, `icon`, `label`, `variables`, `service_call_schema`), `map_locked`, `two_finger_pan`, `conditions`, `additional_presets`, `internal_variables`, `clean_selection_on_start`, `tiles`, `icons`, `append_tiles`, `append_icons`, `activate`, `activate_on_switch`
 - **Partly:** `map_modes` (room selection only; zones, points, go to and path not yet); `tiles`, `icons` (not shown yet); `activate` (not supported yet)
 - **Ignored:** `debug`

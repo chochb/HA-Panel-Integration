@@ -6,10 +6,10 @@ What the display brings beyond the dashboard: hardware (relays, sensors, buttons
 
 ![Area Hardware in HA Panel](../images/wiki/hardware-setup.jpg)
 
-1. **HA Panel** › display › area **Hardware**.
+1. **HA Panel** › display › area **Hardware and presence**, cards *Relays and inputs*, *Sensors and camera*, *Bluetooth*.
 2. **Relays and inputs**: turn off what is not connected; its entities disappear.
-3. **Sensors**: light, proximity, temperature (with correction), camera on tablets.
-4. **More**: Bluetooth proxy; afterwards add the ESPHome device HA discovers.
+3. **Sensors and camera**: light, proximity, temperature (with correction), camera on tablets.
+4. **Bluetooth**: Bluetooth proxy; afterwards add the ESPHome device HA discovers.
 
 ![Area Voice assistant in HA Panel](../images/wiki/voice-setup.jpg)
 
@@ -31,12 +31,13 @@ What the display brings beyond the dashboard: hardware (relays, sensors, buttons
 | answers to start speaking sooner | an assistant that streams (LLM + streaming TTS, e.g. HA Cloud or Piper) |
 | “Set a pasta timer for 8 minutes” | works as soon as voice is on, see [Timers](Notifications.md#timers) |
 
+## In detail
+
 <!-- help:hardware -->
+<details><summary>Hardware</summary>
 <a id="hardware"></a>
 
-## Hardware
-
-Disabled hardware is no longer read and its entities disappear from HA, reducing load and clutter. A relay used by the thermostat stays locked.
+Disabled hardware is no longer read and its entities disappear from HA, reducing load and clutter. A relay used by the thermostat stays locked. Each row shows what the function is currently used for (e.g. light sensor controls brightness, buttons assigned).
 
 Which rows appear depends on the device: Shelly displays have relays, input and sensors (X1 without proximity, X2 one relay); NSPanel Pro Gen1 light and proximity, Gen2 also 2 relays; tablets light, proximity and camera.
 
@@ -44,24 +45,23 @@ Which rows appear depends on the device: Shelly displays have relays, input and 
 
 **Camera (motion)**: the front camera detects motion on the display itself, without storing or sending images. HA only gets motion yes/no; it wakes like proximity.
 
+</details>
 <!-- /help:hardware -->
 
 <!-- help:voice -->
+<details><summary>Voice assistant</summary>
 <a id="voice"></a>
-
-## Voice assistant
 
 The display listens locally for the wake word, then sends speech to HA Assist (Settings › Voice assistants). The display's *Assistant* entity selects which assistant answers.
 
 Higher sensitivity hears quieter or more distant speech but triggers by mistake more often. *Paused* stops listening, sound and glow without turning voice off; announcements and timers keep working.
 
-<!-- /help:voice -->
-
 **Display speech gain** (card *Output*, integration 3.2.9, app 3.4.8): makes voice replies and announcements on the display 0–15 dB louder, for small displays that stay too quiet at full volume. Only the reply itself is amplified; music, timers and system volume stay as they are. High values can distort. 0 dB = off (default).
 
 **Speaker** (card *Output*): voice replies and announcements on a media player instead of, or together with, the display. Follow-up questions keep working: the display listens again once the speaker has finished. Works with voice via HA Panel and via ESPHome. If the speaker is not available, the display plays the answer itself. On Music Assistant players the **pre-announce chime** (about 2 s) can be switched off, completely with *Never* or with *Not for voice replies* just for voice replies, so replies start sooner while announcements keep their chime. Timer ends have their own row *Chime before timer end* in the *Timer* card.
 
-## In detail
+</details>
+<!-- /help:voice -->
 
 <details>
 <summary>Second wake word, own wake words</summary>

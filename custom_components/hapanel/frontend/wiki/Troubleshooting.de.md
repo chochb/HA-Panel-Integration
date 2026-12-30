@@ -3,7 +3,7 @@
 Such dein Problem unten. Jede Antwort beginnt mit dem, was zu tun ist.
 
 > [!TIP]
-> Schau zuerst in **HA Panel › Display › System › Selbsttest** und unter **System › Verlauf**, was das Display getan hat und warum.
+> Schau zuerst in **HA Panel › Display › System › Prüfen und Fehler melden › Selbsttest** und unter **System › Prüfen und Fehler melden › Verlauf**, was das Display getan hat und warum.
 
 > [!NOTE]
 > Diagnose-Sensoren des Displays (Geräteseite › Diagnose): Systemlast, Speicher, App-CPU/-RAM und **Speicher frei** und **CPU-Temperatur** (Attribut *thermal_status*: none, light, moderate, severe … von Android). Ein voller Speicher oder eine heiße CPU erklären viele langsame oder abstürzende Displays.
@@ -67,7 +67,7 @@ Den ESPHome-Eintrag des Displays deaktivieren (*Einstellungen › Geräte & Dien
 <details>
 <summary>Reparatur „adb-Zugriff am Display erlauben“</summary>
 
-„USB-Debugging zulassen?“ mit *Immer zulassen* bestätigen. Kommt keine Abfrage: Aktion **HA Panel: adb-Zugriff erlauben** ausführen. Scheitert ein App-Update mit „USB-Debugging ist am Display nicht freigegeben“, ist das dieselbe Ursache: Displays können die Freigabe vergessen, z. B. nach einem Firmware-Update.
+„USB-Debugging zulassen?“ mit *Immer zulassen* bestätigen. Kommt keine Abfrage: Aktion **HA Panel: adb-Zugriff erlauben** ausführen. Scheitert ein App-Update mit „USB-Debugging ist am Display nicht freigegeben“, ist das dieselbe Ursache: Displays können die Freigabe vergessen, z. B. nach einem Firmware-Update. Bei App-Update oder Umschalten wartet HA Panel bis zu 60 s auf dein *Zulassen* und zeigt die passende Reparatur.
 
 </details>
 
@@ -100,7 +100,7 @@ Shelly Stargate läuft als geschützte System-App im Hintergrund weiter und wend
 HA Panel schaltet bei jeder Verbindung Stargates automatische Helligkeit, das automatische Dimmen
 und das Wecken per Radar ab (Shelly-RPC) und stellt sie beim Zurückwechseln zu Stargate wieder her. Androids eigenes
 Bildschirm-Timeout schaltet es einmalig nach der Installation bzw. dem Wechsel zu HA Panel ab (die alten Werte bleiben
-gespeichert und kommen beim Zurückwechseln oder Deinstallieren zurück). *Automatisch ausschalten* und der Schoner von HA Panel übernehmen.
+gespeichert und kommen beim Zurückwechseln oder Deinstallieren zurück). *Bildschirm automatisch aus* und der Schoner von HA Panel übernehmen.
 
 </details>
 

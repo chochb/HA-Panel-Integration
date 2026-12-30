@@ -11,7 +11,7 @@ Pulpity, które budują się same (**Przegląd** HA, Obszary, simon42, Grafit i 
 3. Gotowe. Integracja oblicza widoki i wysyła je na wyświetlacz.
 
 > [!TIP]
-> Podstrony linkowane z bieżącego widoku są przygotowywane wcześniej i otwierają się od razu. Ustawienie w *Dashboard i wygląd › Wydajność*.
+> Podstrony linkowane z bieżącego widoku są przygotowywane wcześniej i otwierają się od razu. Ustawienie w *Dashboard i wygląd › Dashboard*.
 
 ## Typowe sytuacje
 
@@ -22,6 +22,8 @@ Pulpity, które budują się same (**Przegląd** HA, Obszary, simon42, Grafit i 
 | stukasz kafelek obszaru lub podsumowania | strona otwiera się tymczasowo; przesuń w prawo lub stuknij wstecz |
 | strategii nie da się uruchomić | jej błąd pojawia się na wyświetlaczu i w logu HA (`custom_components.hapanel.strategy`) |
 | karta strategii ma opcje, których aplikacja nie rysuje | pojawia się jako problem, bez naprawy (pulpitów automatycznych nie da się edytować) |
+
+## Szczegóły
 
 <details>
 <summary>Zgodność</summary>

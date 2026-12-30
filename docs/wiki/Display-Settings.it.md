@@ -2,15 +2,22 @@
 
 Cosa mostra il display e come reagisce al tocco: plancia, tema, zoom, pop-up, gesti e tasti. Tutto si imposta in Home Assistant; il display ha inoltre una propria pagina impostazioni per le modifiche direttamente a parete.
 
+![Plancia sul display](../images/wiki/a/a-dash.webp)
+
+1. **Badge** in alto, come in HA; le attività live si inseriscono qui.
+2. Le **schede** le disegna HA Panel: un tocco commuta, una pressione lunga apre i dettagli.
+3. Le **schede grandi** di HACS (qui media) girano anch’esse in modo nativo.
+4. **Scorrere** a sinistra o a destra cambia vista.
+
 ## Configurazione
 
 ![Area Dashboard e aspetto in HA Panel](../images/wiki/dash-setup.it.jpg)
 
 1. **HA Panel** › display › area **Dashboard e aspetto**.
-2. **Plancia**: scegliere la plancia, a scelta la **Vista iniziale**, e l’aspetto dei pop-up.
-3. **Aspetto**: chiaro/scuro (tema, barra del titolo e zoom compaiono qui anche se il display li supporta).
-4. **Visualizzazione**, **Prestazioni**, **Interazione**: pulsante indietro, animazioni, pagine precaricate, suono al tocco, area di tocco.
-5. Gesti e tasti della cornice: area **Gesti e tasti**.
+2. **Plancia**: plancia, barra del titolo, pulsante indietro (per sottovista se serve), zoom e pagine precaricate.
+3. **Aspetto**: tema, chiaro/scuro (con *Automatico* in base al sole o all’ora) e animazioni.
+
+Seguono le schede **Pop-up**, **Interazione** e **Contenuti web**: aspetto e chiusura dei pop-up, suono al tocco e area di tocco, schede iframe e web. La vista iniziale al risveglio è in **Schermo** › *Risvegliare e tenere acceso*, gesti e tasti della cornice nell’area **Gesti e tasti**.
 
 Sul display: dalla prima vista scorrere a destra o toccare l’**ingranaggio** nella barra del titolo. Quella pagina funziona anche senza Home Assistant, p. es. per inserire l’indirizzo di HA.
 
@@ -20,27 +27,28 @@ Sul display: dalla prima vista scorrere a destra o toccare l’**ingranaggio** n
 |---|---|
 | testo più grande o più piccolo | **Zoom** a passi del 5 % |
 | niente barra delle schede | **Barra del titolo** disattiva; cambiare vista scorrendo |
-| tornare a una vista dopo lo spegnimento | **Vista iniziale** |
+| tornare a una vista dopo lo spegnimento | **Dopo il risveglio** (Schermo › *Risvegliare e tenere acceso*) |
 | spegnere la luce scorrendo in alto con due dita | automazione sull’evento *Scorrimento* `up_2` (esempio sotto) |
 | un gesto segreto | pagina impostazioni del display › *Gesti* › registrare e assegnare |
 | colpire più facilmente i tasti piccoli | **Area di tocco più ampia** *Normale* o *Grande* |
-| che nessuno cambi le impostazioni a parete | *Sistema* › **Impostazioni sul display** (vedi sotto) |
+| che nessuno cambi le impostazioni a parete | *Sistema* › *Accesso ed entità* › **Impostazioni sul display** (vedi sotto) |
+
+## Nel dettaglio
 
 <!-- help:view -->
+<details><summary>Vista ed entità</summary>
 <a id="view"></a>
-
-## Vista ed entità
 
 Ogni display si imposta separatamente: in alto si sceglie il display, poi l’area. Le modifiche valgono subito; solo il termostato si salva in blocco. Le aree visibili dipendono dal dispositivo.
 
-**Sistema › Opzioni di visualizzazione** vale per questo browser: *Mostra aiuto* mostra o nasconde icone informative e chip di aiuto. *Controlli entità* mostra un’icona accanto a ogni impostazione: toccarla la rende un’entità del dispositivo (per automazioni e plance), toccarla di nuovo la rimuove. Il valore è lo stesso ovunque lo si cambi.
+**Sistema › Pagina HA Panel** vale per questo browser: *Mostra aiuto* mostra o nasconde icone informative e chip di aiuto. *Controlli entità* mostra un’icona accanto a ogni impostazione: toccarla la rende un’entità del dispositivo (per automazioni e plance), toccarla di nuovo la rimuove. Il valore è lo stesso ovunque lo si cambi. *Proponi di applicare altrove* chiede dopo una modifica se deve valere anche per i display che avevano lo stesso valore. *Lingua* imposta la lingua di questa pagina (predefinita: come Home Assistant). La *Chiave API Pixabay* vale per tutti i display e fornisce le foto del salvaschermo da Pixabay. *Sostieni HA Panel* rimanda a GitHub Sponsors e Buy Me a Coffee (facoltativo).
 
+</details>
 <!-- /help:view -->
 
 <!-- help:dashboard -->
+<details><summary>Plancia</summary>
 <a id="dashboard"></a>
-
-## Plancia
 
 ![Plancia](../images/wiki/help/style.it.svg)
 
@@ -48,37 +56,38 @@ Plancia e vista iniziale definiscono cosa mostra il display; tema e chiaro/scuro
 
 | Impostazione | Effetto |
 |---|---|
-| **Pop-up** | come si aprono le schede in pop-up: centrato o foglio dal basso, dimensione, angoli, sfocatura, oscuramento, colore (scheda, tema o fisso), chiudi toccando fuori, chiudi automaticamente (predefinito 60 s). Per scheda in YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}` |
+| **Pop-up** | come si aprono le schede in pop-up: centrato o foglio dal basso, dimensione, angoli, sfocatura, oscuramento, colore (scheda, tema o fisso), *Dietro* oscurato e sfocato, *Chiudi* toccando fuori e dopo un tempo (predefinito 60 s). Per scheda in YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}` |
 | **Pagine precaricate** | quante viste vengono preparate in background (*Automatico* si adatta alla memoria del dispositivo) |
 | **Suono al tocco** | clic a ogni tocco |
 | **Area di tocco più ampia** | un tocco appena accanto a un elemento piccolo (chip, badge, pulsante) lo colpisce comunque: *Normale* 48 dp, *Grande* 64 dp, *Spento* |
 | **Schede iframe** | *Spento*, *Rete domestica* (predefinito) o *Tutti gli indirizzi*; una vista web gira solo finché la scheda è visibile |
 | **Mostra le schede non supportate via web** | le schede `custom:` che HA Panel non sa disegnare compaiono nel vero frontend di HA; costa memoria e tempo, solo su display potenti |
 
+</details>
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
+<details><summary>Gesti e tasti</summary>
 <a id="gestures"></a>
-
-## Gesti e tasti
 
 ![Area Gesti e tasti](../images/wiki/gestures-setup.it.jpg)
 
 I gesti si fanno sullo schermo: tocco, pressione lunga, scorrimento, dal bordo, con 1–3 dita. I tasti sono quelli della cornice e l’ingresso di commutazione (SW). L’ingresso non commuta da sé un relè: assegnarlo qui, p. es. *Commuta entità* con il relè 1.
 
-Ogni assegnazione avvia un’azione: funzione dell’app (salvaschermo, schermo spento, modalità, avvia timer, impostazioni …), aprire vista o plancia, aprire o commutare entità, script. *Solo evento a HA (automazione)* segnala soltanto, decide un’automazione. I tasti segnalano sempre il loro evento, anche se assegnati.
+**Un elenco per dashboard e salvaschermo:** ogni gesto ha *Vale in* Dashboard, Salvaschermo o Entrambi e può avviare ovunque le stesse azioni. Nella dashboard un dito è l’uso normale; lì i gesti richiedono 2 o 3 dita, il bordo o una sequenza. Nel salvaschermo il tocco singolo lo termina; lì i gesti sono uno scorrimento singolo (da 1 a 3 dita) e il doppio tocco, più le azioni *Foto successiva/precedente*, *Pausa/riprendi presentazione* e *Alla dashboard*. L’interruttore *Gesti nel salvaschermo* li disattiva tutti. Tasti: una riga per tasto, **Modifica** assegna pressione breve, doppia, tripla e lunga. I gesti del salvaschermo richiedono l’app 3.4.8 o successiva.
+
+Ogni assegnazione avvia un’azione: funzione dell’app (salvaschermo, schermo spento, modalità, utente, avvia timer, impostazioni …), aprire vista o plancia, aprire o commutare entità, script. *Solo evento a HA (automazione)* segnala soltanto, decide un’automazione. I tasti segnalano sempre il loro evento, anche se assegnati.
 
 Il riavvio di emergenza (toccare 5×, poi scorrere in basso) è preimpostato e riavvia l’app se si blocca.
 
+</details>
 <!-- /help:gestures -->
-
-## Nel dettaglio
 
 <a id="local-settings-access"></a>
 <details>
 <summary>Impostazioni sul display (blocco, PIN)</summary>
 
-*Sistema › Impostazioni sul display* decide quando le impostazioni si possono aprire a parete:
+*Sistema › Accesso ed entità › Impostazioni sul display* decide quando le impostazioni si possono aprire a parete:
 
 | Opzione | Connesso a HA | Senza connessione |
 |---|---|---|
@@ -104,7 +113,7 @@ Pagina impostazioni del display › *Sistema › Manutenzione e avanzate › Ria
 
 - **Zoom** è un fattore sulla densità di sistema di Android (100 % = sistema). Cambia il numero di colonne delle viste a sezioni come una finestra del browser più stretta. X2 e X2i arrivano al 170 %.
 - **Scorrere tra le viste**: la pagina segue il dito; rilasciare dopo il 18 % della larghezza o con un gesto rapido. Una tacca in alto mostra la vista di destinazione.
-- **Pulsante indietro nelle sottoviste**: senza barra del titolo le sottoviste hanno un pulsante indietro rotondo. Disattivarlo se la plancia ha i propri (Bubble Card, navigazione M3); **Sottoviste › Scegli …** lo imposta per pagina.
+- **Pulsante indietro nelle sottoviste**: senza barra del titolo le sottoviste hanno un pulsante indietro rotondo. Disattivarlo se la plancia ha i propri (Bubble Card, navigazione M3); **Per sottovista › Modifica** lo imposta per pagina.
 - **Animazioni**: `@keyframes` di card_mod, `spin` di button-card, GIF/WebP animati. Disattivate risparmiano energia sui display deboli; durante il salvaschermo e a schermo spento sono comunque in pausa.
 
 </details>
@@ -119,7 +128,7 @@ Pagina impostazioni del display › *Sistema › Manutenzione e avanzate › Ria
 | Termostato | preimpostazioni, programma, sensore, autonomo senza HA |
 | Notifiche | notifiche aperte, silenzia, suono, posizione, direzioni di scorrimento, barra luminosa, badge live |
 | Gesti | registrare e assegnare gesti |
-| Sistema | connessione e indirizzo HA, aggiornamento, riavvia app, adb, log, lingua |
+| Sistema | Aggiornamenti, Controlla e segnala errori, Accesso ed entità, Manutenzione remota, Lasciare il dispositivo; Pagina HA Panel (per tutti i display) |
 
 </details>
 

@@ -9,10 +9,9 @@ Das Display geht von selbst vom **Dashboard** zum **Bildschirmschoner** und dann
 ![Bereich Bildschirm in HA Panel](../images/wiki/screen-setup.de.jpg)
 
 1. **HA Panel** in der HA-Seitenleiste › Display wählen › Bereich **Bildschirm**.
-2. **Zeitablauf**: Bildschirm nach einer Weile **automatisch ausschalten** (optional).
-3. **Aufwecken**: festlegen, was Berührung, Annäherung und Mitteilungen bewirken.
-4. **Bei Anwesenheit** (optional): auf Personen im Raum reagieren, siehe [Anwesenheit](Presence.md).
-5. **Helligkeit**: fest oder nach dem Lichtsensor.
+2. **Ohne Berührung**: *Schoner nach* und optional *Bildschirm automatisch aus*.
+3. **Aufwecken und wach halten**: was Berührung, Annäherung, Mitteilungen und Anwesenheit bewirken, siehe [Anwesenheit](Presence.md).
+4. **Helligkeit**: automatisch nach dem Lichtsensor oder fest.
 
 Der Bildschirmschoner hat einen eigenen Bereich, siehe [Bildschirmschoner](Screensaver.md). **System › Verlauf** zeigt, was den Bildschirm ein- oder ausgeschaltet hat und warum.
 
@@ -20,61 +19,63 @@ Der Bildschirmschoner hat einen eigenen Bereich, siehe [Bildschirmschoner](Scree
 
 | Ich möchte … | Einstellung |
 |---|---|
-| dass der Bildschirm dunkel wird, wenn ihn niemand nutzt | *Zeitablauf* › **Automatisch ausschalten** |
-| den Schoner, wenn jemand vorbeigeht | *Aufwecken* › **Annäherung** = Bildschirmschoner |
+| dass der Bildschirm dunkel wird, wenn ihn niemand nutzt | *Ohne Berührung* › **Bildschirm automatisch aus** |
+| den Schoner, wenn jemand vorbeigeht | *Aufwecken und wach halten* › **Annäherung** = Bildschirmschoner |
 | das Dashboard, wenn es klingelt | Automation: `light.turn_on` auf `light.<display>_screen` |
-| Bildschirm aus, wenn der Raum leer ist | *Bei Anwesenheit* oder Automation `light.turn_off` |
-| nachts keinen dunklen Bildschirm, nur den Schoner | *Automatisch ausschalten* aus, Schoner an |
+| Bildschirm aus, wenn der Raum leer ist | *Aufwecken und wach halten* oder Automation `light.turn_off` |
+| nachts keinen dunklen Bildschirm, nur den Schoner | *Bildschirm automatisch aus* aus, Schoner an |
+
+## Im Detail
 
 <!-- help:timing -->
+<details><summary>Ohne Berührung</summary>
 <a id="timing"></a>
 
-## Zeitablauf
+![Ohne Berührung](../images/wiki/help/timeline.de.svg)
 
-![Zeitablauf](../images/wiki/help/timeline.de.svg)
+Ohne Bedienung geht das Display vom Dashboard zum Schoner und dann aus. Die Zeitleiste oben in der Karte zeigt die eingestellten Zeiten.
 
-Ohne Bedienung durchläuft das Display diese Stufen. Berührung, Annäherung oder Mitteilungen starten die Zeit je nach *Aufwecken* neu.
+*Schoner nach*: Wartezeit bis zum Schoner (nur wenn der Schoner an ist). *Bildschirm automatisch aus* schaltet danach ab; *Aus nach* zählt ab dem Beginn des Schoners, ohne Schoner ab der letzten Berührung.
 
-*Automatisch ausschalten* schaltet den Bildschirm nach *Zeit bis Aus* ab; mit Schoner zählt die Zeit ab dessen Beginn. Automationen können jederzeit eingreifen: Licht *Bildschirm* aus = Bildschirm aus, an = Dashboard; Schalter *Bildschirmschoner* an = Schoner starten und halten.
+Automationen können jederzeit eingreifen: Licht *Bildschirm* aus = Bildschirm aus, an = Dashboard; Schalter *Bildschirmschoner* an = Schoner starten und halten.
 
+</details>
 <!-- /help:timing -->
 
 <!-- help:wake -->
+<details><summary>Aufwecken und wach halten</summary>
 <a id="wake"></a>
+<a id="presence"></a>
 
-## Aufwecken
+![Aufwecken und wach halten](../images/wiki/help/wake.de.svg)
 
-![Aufwecken](../images/wiki/help/wake.de.svg)
+![Aufwecken und wach halten](../images/wiki/help/presencescreen.de.svg)
 
 Was einen dunklen Bildschirm weckt oder den Schoner beendet. Das weckende Tippen löst nichts aus; Wischen wirkt sofort.
 
-*Annäherung* und *Mitteilung*: **Bildschirmschoner** weckt einen dunklen Bildschirm zum Schoner und lässt einen laufenden Schoner stehen, **Dashboard** beendet auch den Schoner. Wichtige Mitteilungen zeigen immer das Dashboard, unwichtige wecken nie.
+*Annäherung* und *Mitteilung*: **Schoner** weckt einen dunklen Bildschirm zum Schoner und lässt einen laufenden Schoner stehen, **Dashboard** beendet auch den Schoner. Wichtige Mitteilungen zeigen immer das Dashboard, unwichtige wecken nie.
 
+Mit Anwesenheit (Bereich **Hardware und Anwesenheit**): *Solange jemand da ist* = nichts, Schoner (der Bildschirm geht nicht aus) oder Dashboard (weder Schoner noch aus). *Wenn niemand da ist* = nichts, Schoner oder Bildschirm aus.
+
+*Nach dem Aufwachen*: War der Bildschirm länger als 10 s aus, zeigt das Dashboard diese Seite.
+
+</details>
 <!-- /help:wake -->
 
 <!-- help:brightness -->
+<details><summary>Helligkeit</summary>
 <a id="brightness"></a>
-
-## Helligkeit
 
 ![Helligkeit](../images/wiki/help/lux.de.svg)
 
-Automatische Helligkeit folgt dem Lichtsensor: unter der Dunkel-Schwelle das Minimum, über der Hell-Schwelle volle Helligkeit, dazwischen fließend. Ohne Automatik bleibt die Helligkeit fest; ändern über das Licht *Bildschirm* in Home Assistant oder am Display.
+*Automatische Helligkeit* folgt dem Lichtsensor: bis *Minimal bis* minimale, ab *Voll ab* volle Helligkeit, dazwischen stufenlos.
 
+Ohne Automatik gilt der Regler *Helligkeit* (1–100 %); er stellt das Licht *Bildschirm* direkt ein.
+
+*Im Schoner*: eigene Helligkeit, solange der Schoner läuft; 0 = wie im Dashboard.
+
+</details>
 <!-- /help:brightness -->
-
-<!-- help:presence -->
-<a id="presence"></a>
-
-## Bei Anwesenheit
-
-![Anwesenheit](../images/wiki/help/presencescreen.de.svg)
-
-Wenn niemand da ist: nichts, Schoner oder Bildschirm aus. Solange jemand da ist: *Bildschirmschoner* = der Bildschirm geht nicht aus, *Dashboard* = weder Schoner noch aus. Berührung und Automationen wirken weiter.
-
-<!-- /help:presence -->
-
-## Im Detail
 
 <details>
 <summary>Entitäten für Automationen</summary>
@@ -84,7 +85,7 @@ Wenn niemand da ist: nichts, Schoner oder Bildschirm aus. Solange jemand da ist:
 | Licht *Bildschirm* (`light.<display>_screen`) | an = Dashboard oder Schoner sichtbar; Helligkeit = Dashboard-Helligkeit | aus Aus: Dashboard; ein laufender Schoner bleibt | Bildschirm aus |
 | Schalter *Bildschirmschoner* (`switch.<display>_screensaver`) | an = Schoner sichtbar | zeigt den Schoner sofort und **hält** ihn | Dashboard |
 
-**Halten**: Solange HA den Schoner eingeschaltet hat, geht der Bildschirm nicht von selbst aus. Eine Berührung zeigt das Dashboard, nach *Zeit bis Schoner* kommt der Schoner zurück. Das Halten endet, wenn HA den Schalter oder das Licht ausschaltet.
+**Halten**: Solange HA den Schoner eingeschaltet hat, geht der Bildschirm nicht von selbst aus. Eine Berührung zeigt das Dashboard, nach *Schoner nach* kommt der Schoner zurück. Das Halten endet, wenn HA den Schalter oder das Licht ausschaltet.
 
 Attribute: `bildschirmschoner` (Licht: Schoner sichtbar), `gehalten` (Schalter: gehalten), `ausloeser` (was zuletzt geschaltet hat: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
 
@@ -110,8 +111,8 @@ actions:
 
 | Ereignis | Wirkung |
 |---|---|
-| keine Berührung für *Zeit bis Schoner* | Dashboard → Schoner (wenn an) |
-| keine Berührung für *Zeit bis Aus* | → aus (nur mit *Automatisch ausschalten*) |
+| keine Berührung für *Schoner nach* | Dashboard → Schoner (wenn an) |
+| keine Berührung für *Aus nach* | → aus (nur mit *Bildschirm automatisch aus*) |
 | Berührung | Dashboard (aus Aus nur mit *Berührung* an) |
 | Annäherung / Mitteilung | weckt zum gewählten Ziel; hebt den Zustand nur an, senkt ihn nie |
 | wichtige Mitteilung (`importance`/`priority` high oder max) | immer Dashboard; low/min wecken nie |

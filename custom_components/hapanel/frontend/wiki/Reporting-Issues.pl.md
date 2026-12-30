@@ -6,7 +6,7 @@ Coś nie działa? Jeden plik mówi nam prawie wszystko. Dołącz go do każdego 
 
 Ustawienia › Urządzenia oraz usługi › HA Panel › twój wyświetlacz › ⋮ › **Pobierz diagnostykę**.
 
-Skrót: pasek boczny HA Panel › wyświetlacz › System › Autotest › **Pobierz diagnostykę** lub **Zgłoś problem** (otwiera formularz z twoimi wersjami).
+Skrót: pasek boczny HA Panel › wyświetlacz › System › Sprawdź i zgłoś błąd › **Diagnostyka** lub **Zgłoś problem** (otwiera formularz z twoimi wersjami).
 
 Plik zawiera wersje, ustawienia wyświetlacza, autotest, historię (co włączyło lub wyłączyło ekran i dlaczego), uwagi do dashboardu, log aplikacji (ostatnie 500 linii), raporty awarii ze stack trace, stan ekranu i sprzętu oraz raport sprzętowy.
 

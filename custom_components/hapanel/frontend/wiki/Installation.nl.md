@@ -24,7 +24,9 @@ Installeer de integratie één keer; daarna stel je elk display in met een wizar
 | je de app zelf installeerde en het HA-adres invulde | wacht het display onder *Ontdekt* op goedkeuring |
 | poort 5555 niet antwoordt | toont de wizard de adb-handleiding voor dit model |
 | het display vraagt „USB-foutopsporing toestaan?” | vink **Altijd toestaan vanaf deze computer** aan en tik **Toestaan** |
-| de zelftest rode punten toont | los ze op en klik **Opnieuw controleren** (ook later onder *Systeem › Diagnose*) |
+| de zelftest rode punten toont | los ze op en klik **Opnieuw controleren** (ook later onder *Systeem › Controleren en fouten melden › Zelftest*) |
+
+## In detail
 
 <details>
 <summary>Vereisten</summary>
@@ -97,11 +99,15 @@ vergrendelrecht bij de NSPanel Pro, accu en camera bij tablets.
 
 ![Pagina HA Panel, gebied Overzicht](../images/wiki/overview-setup.nl.jpg)
 
-- **Displays**: tabbladen in de kop (op een telefoon: de pil); een tabblad slepen wijzigt de volgorde, de rest staat onder *Meer*.
+1. **Displays**: tabbladen in de kop (op een telefoon: de pil); een tabblad slepen wijzigt de volgorde, de rest staat onder *Meer*.
+2. **Overzicht** van het display: verbinding, versies, bevindingen en *Apparaat openen*.
+3. **Meldingen**: instellingen die door een andere instelling vergrendeld zijn, met *Wijzigen*.
+4. **Huidig**: display aan/uit, actieve modus en gebruiker, schermbeveiliging nu, herstarts.
+
 - **Gebieden** links in de groepen *Weergave*, *Functies* en *Apparaat*, elk met een korte status; het gekozen gebied rechts.
-- **Overzicht**: verbinding, versies en bevindingen, **Meldingen** (instellingen die door een andere instelling vergrendeld zijn, met *Wijzigen*), **Huidig** (display aan/uit, modus, schermbeveiliging nu, herstarts).
-- **Paginatitel**: help, moduspil en ↺ (kaarten van dit gebied resetten).
-- **Kopieerpictogram** op elke kaart: kopieert de instellingen naar andere displays; wat daar iets zou breken wordt overgeslagen, *Ongedaan maken* 10 minuten lang.
+- **HA Panel steunen** onderaan het overzicht: *Buy me a coffee* en *Sponsor* (GitHub Sponsors), vrijwillig.
+- **Kaartkop**: het kopieerpictogram direct achter de titel kopieert de instellingen van de kaart naar andere displays: alleen wat de kaart nu toont, met de namen uit de kaart (instellingen uit de vensters per venster gegroepeerd); wat daar iets zou breken wordt overgeslagen, *Ongedaan maken* 10 minuten lang. *Hulp* staat aan de rechterrand, legt de kaart uit en leidt naar de wiki.
+- **Paginatitel**: op subpagina’s het kopieerpictogram achter de titel; rechts ↺ (kaarten van dit gebied resetten) en *Hulp*. Modus en gebruiker wissel je met het pictogram in de kop.
 - **Zoeken** in de kop vindt elke instelling met haar gebied. Een gebied kan direct gelinkt worden, bijv. `/hapanel#screen`.
 
 </details>

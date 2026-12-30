@@ -100,6 +100,8 @@ class DeviceHub:
         self.archive: dict[str, dict[str, Any]] = {}
         # ab 3.1.0: Modi (modes.py) – Definitionen für alle Displays (gespeichert; None = Vorgaben beim ersten Zugriff)
         self.modes: list[dict[str, Any]] | None = None
+        # ab 3.2.9a18: Benutzer (Personen) als zweite Ebene unter den Modi (None = beim ersten Zugriff aus person.* anlegen)
+        self.persons: list[dict[str, Any]] | None = None
         self.mode_manager: Any = None
         # Einmal-Einrichtungen aus hapanel.install (nur im Speicher): Hash des Schlüssels -> {login, target, at}
         self.setups: dict[str, dict[str, Any]] = {}
@@ -119,6 +121,7 @@ class DeviceHub:
         self.logins = data.get("logins", {})
         self.archive = data.get("archive", {})
         self.modes = data.get("modes")
+        self.persons = data.get("persons")
         # Aufräumen: Schlüssel/Zugänge ohne bekanntes Display (z. B. falsche Kennung aus hapanel.install 0.18.0)
         from . import login
 
@@ -181,11 +184,11 @@ class DeviceHub:
 
     async def async_save_now(self) -> None:
         await self._store.async_save({"devices": self.devices, "keys": self.keys, "logins": self.logins, "archive": self.archive,
-                                     "modes": self.modes})
+                                     "modes": self.modes, "persons": self.persons})
 
     def _save(self) -> None:
         self._store.async_delay_save(lambda: {"devices": self.devices, "keys": self.keys, "logins": self.logins,
-                                              "archive": self.archive, "modes": self.modes}, 5)
+                                              "archive": self.archive, "modes": self.modes, "persons": self.persons}, 5)
 
     def set_login(self, dev_id: str, token_id: str) -> None:
         self.logins[dev_id] = token_id
@@ -840,7 +843,7 @@ class DeviceHub:
 
         send = self.online.get(dev_id)
         dev = self.devices.get(dev_id)
-        if dev is not None and gestures.add_saver_default(dev):
+        if dev is not None and (gestures.add_saver_default(dev) | gestures.move_saver(dev)):
             self._save()
         if send is not None and dev is not None:
             send(gestures.payload(dev))
@@ -853,7 +856,10 @@ class DeviceHub:
         dev = self.devices.get(dev_id)
         if dev is None:
             raise DeviceError("device_unknown", "Unknown display")
-        dev["gesture_combos"] = gestures.normalize(combos)
+        # ab 3.2.9a12: die App kennt nur ihre Dashboard-Gesten – die Schoner-Gesten bleiben erhalten
+        keep = [c for c in gestures.config(dev) if c.get("where") == "saver"] if from_display else []
+        dev["gesture_combos"] = gestures.normalize([*(combos if isinstance(combos, list) else []), *keep])
+        dev["gesture_saver_moved"] = True
         # ab 2.4.7b6: selbst gesetzte Liste gilt, die Schoner-Geste wird danach nicht mehr ergänzt
         dev["gesture_saver_default"] = True
         # Ereignistypen der Entität „Geste“ = Namen der Kombinationen mit Aktion „ha“

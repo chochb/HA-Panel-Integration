@@ -2,34 +2,40 @@
 
 Un mode est un **ensemble de réglages** que l’on bascule d’un toucher, comme Concentration sur iOS : *Ne pas déranger* coupe les notifications et le son des touches et met la voix en pause, *Sommeil* rend l’écran sombre et silencieux. Un mode n’enregistre que ce qui **diffère de Standard** ; revenir à Standard rétablit tout.
 
-![Titre de page avec la pastille de mode](../images/wiki/modes-pills.fr.jpg)
+![Mode et utilisateur sur l’écran](../images/wiki/a/a-modes.webp)
+
+1. Le cercle montre le mode (anneau coloré avec un petit symbole) et l’utilisateur (image au centre), ici dans l’économiseur comme case de la disposition.
+2. Un appui ouvre *Mode et utilisateur* : choisir directement un mode ou un utilisateur.
 
 ## Mise en place
 
-![Zone Modes dans HA Panel](../images/wiki/modes-setup.fr.jpg)
+![Zone Utilisateurs et modes dans HA Panel](../images/wiki/modes-setup.fr.jpg)
 
-1. **HA Panel** › écran › zone **Modes**.
-2. **Mode actif** : activer un mode tout de suite (autres moyens plus bas).
-3. **Modes** : toucher un mode ou **＋ Nouveau mode** pour le modifier. Toutes les zones montrent alors les réglages de ce mode ; une valeur modifiée ne vaut **que dans ce mode** (● marque une différence, ↺ revient à Standard). **Terminé** dans le bandeau en sort.
-4. En option : donner au mode un **programme** (sa vue d’ensemble), il bascule alors tout seul.
+1. **HA Panel** › écran › **Utilisateurs et modes** (sous *Fonctions*), cartes *Actuelle*, *Modes* et *Basculer*. *Actuelle* figure aussi dans la *Vue d’ensemble*.
+2. **Actuelle** : changer tout de suite le mode actif, en option *Retour à Standard* dans 1, 3 ou 8 heures (autres moyens plus bas).
+3. **Modes** : **Modifier** sur un mode, ou **＋ Nouveau mode**. Sa fenêtre montre *Général* (nom, icône, couleur), *Activer automatiquement* (programme) et *Différent de Standard* : tout ce que le mode règle autrement sur cet écran (↺ = comme Standard). Les réglages sont groupés par zone ; chaque groupe affiche *x sur y différents de Standard* et se déplie. Cocher un réglage l’ajoute au mode, le décocher l’en retire.
+4. En option : **Modifier dans les zones** montre toutes les zones avec les valeurs de ce mode ; une valeur modifiée ne vaut **que dans ce mode** (● marque une différence). **Terminé** dans la barre en sort.
 
-La **pastille de mode** à côté du titre ouvre les réglages d’un mode depuis n’importe quelle zone ; elle ne l’active pas.
+L’**icône de bascule** dans l’en-tête (à gauche du livre du wiki) y mène depuis n’importe quelle zone : choisissez un mode ou un utilisateur pour voir et modifier ses valeurs. Elle n’active rien.
 
-Nom, icône, couleur et programme valent pour tous les écrans ; ce qu’un mode change et la bascule valent par écran. Le bouton copier du bandeau transfère un mode à d’autres écrans.
+Nom, icône, couleur et programme valent pour tous les écrans ; ce qu’un mode change et la bascule valent par écran. Le bouton copier dans la fenêtre du mode le transfère à d’autres écrans.
 
 ## Cas typiques
 
 | Je veux … | Réglage |
 |---|---|
 | sombre et silencieux la nuit | *Sommeil* avec un programme, p. ex. 22:00–07:00 |
-| pas de bannière pendant un film | *Ne pas déranger* pour 3 heures (*Vue d’ensemble › Actuelle › Pour un temps*) |
+| pas de bannière pendant un film | *Ne pas déranger* pour 3 heures (*Vue d’ensemble › Actuelle › Retour à Standard*) |
 | l’écran de la chambre sombre quand je vais au lit | automatisation avec `hapanel.set_mode` (exemple plus bas) |
 | qu’un minuteur reste silencieux en *Sommeil* | dans *Sommeil* : **Sonne sur** *Nulle part* (carte *Minuteur · Sonnerie*) |
-| voir le mode actif sur l’écran de veille | *Minuteurs et activités en direct* › *Dans l'économiseur* › **Icône du mode** |
+| voir le mode actif sur l’écran de veille | *Écran de veille* › *Contenus* › *Activités en direct* › **Icône du mode** |
 
-## Changer de mode
+## En détail
 
-- **Vue d’ensemble › Actuelle** : *Mode*, en option *Pour un temps* (1, 3 ou 8 heures, puis retour à Standard).
+<details><summary>Changer de mode</summary>
+<a id="switch"></a>
+
+- **Utilisateurs et modes › Actuelle** (aussi *Vue d’ensemble*) : *Mode actif*, en option *Retour à Standard* dans 1, 3 ou 8 heures.
 - **Sur l’écran** : page de réglages › Écran › Mode, ou un bouton/geste réglé sur *Mode*.
 - **Entité** : sélection *Mode* de l’écran, p. ex. dans un tableau de bord.
 - **Programme** : une entrée Programme sur le mode ; le début d’un bloc active le mode, sa fin revient à Standard.
@@ -43,20 +49,41 @@ data:
   duration: "08:00:00" # optionnel ; ou until: "2026-12-14 07:00:00"
 ```
 
-## En détail
+</details>
+
+<details><summary>Utilisateurs</summary>
+<a id="users"></a>
+
+Un **utilisateur** est, comme un mode, une couche au-dessus du *Standard*, mais pour une personne : tableau de bord, thème, photos de l'économiseur, lecture, calendriers et listes de tâches dans l'économiseur, pipeline vocal et sons. **Priorité : Standard < Utilisateur < Mode**, un mode l'emporte donc (p. ex. *Sommeil* reste sombre). **Aucun utilisateur** est le standard : les réglages de l'écran s'appliquent. Pour un invité, créez-le comme utilisateur à part.
+
+![Cartes Utilisateur, Sur l'écran et Basculer](../images/wiki/users-setup.fr.jpg)
+
+1. **Utilisateurs et modes** › carte **Utilisateur** : **Personnes de Home Assistant** reprend photo et nom des personnes, **＋ Nouvel utilisateur** en crée un sans personne. **Modifier** ouvre sa fenêtre comme pour un mode. *Général › Image* : par défaut l'image de la personne dans Home Assistant, sinon **Personnalisée** (téléverser) ou seulement **Icône**. *Terminer l'utilisateur* : *Jamais*, *Après l'économiseur* (l’écran de veille montre encore les photos et rendez-vous de l’utilisateur, au réveil plus aucun utilisateur n’est actif) ou *Quand personne n'est là* (nécessite la présence dans *Matériel et présence*).
+2. **Sur l'écran** (carte) : *Afficher en* **Cercle** (photo de l’utilisateur avec anneau de la couleur du mode et petit symbole du mode) ou **Badge** (en tête de la barre de badges comme un badge en direct, sans position propre). *Affiche* : *Mode*, *Utilisateur* ou *Les deux*. Le symbole n’apparaît que si un mode ou un utilisateur est choisi ; *Aussi sans mode ni utilisateur* l’affiche toujours. Pour le cercle, tu règles *Dans le tableau de bord* la position (grille de 9), *Sur le bord*/*Dans l'image* et la taille. S’il apparaît aussi dans l’écran de veille se règle là-bas, comme les activités en direct (la ligne *Dans l'économiseur* montre l’état) : *Écran de veille › Contenus › Mode et utilisateur* (en cercle, un champ propre de la disposition avec position et taille, ne cache rien) et *Lecture › Grande vue › Mode et utilisateur*. *Toucher* : *Choix* (liste des modes et utilisateurs) ou *Défiler*. Nécessite l’app 3.4.9a7 ou plus récente.
+3. **Basculer** (carte avec tous les moyens) : carte *Actuelle* › *Utilisateur* (aussi *Vue d’ensemble › Actuelle › Utilisateur actif*), entité *Utilisateur* de l'écran, action `hapanel.set_person` (`person` : nom ou ID, `none` = aucun utilisateur), sur l'écran via le symbole ou une touche/un geste « Changer d'utilisateur ».
+
+Passer à un utilisateur avec **plus de droits** (accès aux réglages) demande le PIN des réglages.
+
+Dans un mode ou un utilisateur, les zones montrent toutes les lignes comme d'habitude ; ce qu'il ne peut pas changer est **verrouillé** (pâle, 🔒 *s'applique dans chaque mode* ou *s'applique à tous les utilisateurs*). Les réglages sans ligne propre sont dans la carte *Autres réglages*. Dans la fenêtre d'un mode, une seule section est ouverte à la fois. Dans l’écran de veille, la carte *Contenus* montre directement le style d’horloge, le lecteur, les calendriers et les listes de tâches. Si vous modifiez en *Standard* une ligne qu’un mode ou un utilisateur règle, la modification s’applique tout de suite et reste ensuite comme Standard ; une note sous la ligne indique ce que règle le mode ou l’utilisateur actif.
+
+</details>
 
 <a id="more"></a>
 <details>
-<summary>Ce que montrent les lignes, « Autres réglages du mode »</summary>
+<summary>Ce que montrent les lignes</summary>
 
 ![Réglages du mode Sommeil](../images/wiki/modes-layer.fr.jpg)
+
+1. **Barre** : vous modifiez ce mode ; **Terminé** le quitte.
+2. **●** et *Par défaut : …* : le mode fixe ici sa propre valeur.
+3. **🔒** sur une zone ou une ligne : aucun mode ne change cela.
 
 | La ligne montre | Signification |
 |---|---|
 | ● et *Standard : …* | le mode fixe sa propre valeur ; en dessous, la valeur Standard |
 | rien sous le nom | aucun mode ne peut changer ce réglage ; un changement s’applique partout |
 
-La **vue d’ensemble** du mode contient nom, icône, couleur, programme, *Supprimer le mode* et la liste de toutes ses différences. Les réglages de mode sans ligne propre dans une zone (p. ex. *Notifications en sourdine*, ou ceux de l’écran de veille tant qu’il est désactivé en Standard) sont dans la carte **Autres réglages du mode**.
+Les réglages de mode sans ligne propre dans une zone (p. ex. *Notifications en sourdine*, ou ceux de l’écran de veille tant qu’il est désactivé en Standard) se règlent dans la fenêtre du mode sous *Différent de Standard* (le cocher).
 
 </details>
 
@@ -65,12 +92,14 @@ La **vue d’ensemble** du mode contient nom, icône, couleur, programme, *Suppr
 
 | Zone | Réglages |
 |---|---|
-| Écran | luminosité, luminosité automatique, extinction automatique et délai, réveil au toucher/à l’approche, vue d’accueil |
-| Écran de veille | activé/désactivé, contenu, délai, luminosité, changement d’image, effets météo |
-| Notifications | action, sourdine, badges en direct, badges en direct sur l’écran de veille |
-| Son et voix | son des touches, assistant vocal, mot d’activation, son du mot d’activation, son après la parole, voix en pause, sonne sur, sonnerie, durée de la sonnerie, volume de la sonnerie (minuteurs) |
-| Apparence | clair/sombre, thème, barre de titre, tableau de bord |
-| Présence | ce que fait l’écran quand quelqu’un arrive ou part |
+| Tableau de bord et apparence | tableau de bord, barre de titre, zoom, thème, clair/sombre, bouton retour, zone tactile agrandie |
+| Écran | écran de veille après, extinction, réveil au toucher/à l’approche/par notification, présence, après le réveil, luminosité fixe/automatique, luminosité, luminosité en veille |
+| Écran de veille | activé/désactivé, fond, météo animée, source des photos, changement d’image, page de tableau de bord, horloge, lecteur |
+| Minuteur | notification/bordure lumineuse à la fin, sonne sur, sonnerie, durée, volume, sonner seulement si quelqu’un est là |
+| Activités en direct et badges | direct activé/désactivé, afficher comme, seulement si quelqu’un est là, notifications en sourdine |
+| Assistant vocal | en pause, mot d’activation et second mot, sensibilité, sons, signal visuel, sortie haut-parleur et volume |
+| Thermostat | fonctionnement (programme, confort, éco …), température de confort |
+| Système | accès aux réglages |
 
 Boutons et gestes sont les mêmes dans tous les modes.
 

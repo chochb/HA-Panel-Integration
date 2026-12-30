@@ -1,17 +1,22 @@
+<div align="center">
+
+<img src="docs/images/readme/hero.webp" alt="HA Panel auf einem Shelly Wall Display XL und hochkant auf einem X2i" width="760">
+
 # HA Panel
+
+**Dein Home-Assistant-Dashboard, nativ auf dem Wanddisplay.**<br>
+Schnell auch auf kleinen Panels, mit Bildschirmschoner, Live-Aktivitäten, Sprache, Benutzern und Modi.
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/chochb)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/chochb)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-41BDF5?logo=homeassistant)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**Mach jedes Android-Gerät zum nativen Home-Assistant-Wandpanel – Tablet oder fertiges Panel.**
-
 [English](README.md) · [Wiki](docs/wiki/Home.de.md) · [Android-App](https://github.com/chochb/HA-Panel)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chochb&repository=HA-Panel-Integration&category=integration)
 
-![Diashow: natives Dashboard, Themes, Live-Aktivitäten, Pop-ups, Bildschirmschoner, M3 Cards, Einstellungen in Home Assistant und am Display](docs/images/gallery-de.webp)
+</div>
 
 HA Panel ist eine Android-App, die dein Lovelace-Dashboard **nativ** zeichnet: kein WebView (nur für einzelne Karten, wenn du es einschaltest), kein Browser, keine
 Kiosk-App. Sie startet schnell, scrollt flüssig auch auf kleinen Panels und nutzt die Hardware des Geräts (Relais,
@@ -19,14 +24,77 @@ Tasten, Licht-, Annäherungs- und Temperatursensor, Akku). Dieses Repository ent
 die die App installiert, einrichtet und aktualisiert; die App selbst liegt in
 [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 
+## Was HA Panel kann
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/wiki/Cards.de.md"><img src="docs/images/readme/f-dash.webp" alt="M3-Cards-Dashboards, nativ gezeichnet"></a>
+<p><b>Dein Dashboard, nativ</b><br>
+Die gleichen Karten wie in HA, gezeichnet von der App: Mushroom, Bubble Card, alle 65 M3 Cards und viele mehr.<br>
+<a href="docs/wiki/Cards.de.md">Alle Karten</a></p>
+</td>
+<td width="33%" valign="top">
+<a href="docs/wiki/Screensaver.de.md"><img src="docs/images/readme/f-saver.webp" alt="Bildschirmschoner mit Gewitter hinter Glas"></a>
+<p><b>Bildschirmschoner</b><br>
+Uhr, Wetter hinter Glas, Fotos, Termine und To-dos, Musik.<br>
+<a href="docs/wiki/Screensaver.de.md">Bildschirmschoner</a></p>
+</td>
+<td width="33%" valign="top">
+<a href="docs/wiki/Notifications.de.md"><img src="docs/images/readme/f-live.webp" alt="Live-Aktivitäten mit Fortschritt oben im Dashboard"></a>
+<p><b>Live-Aktivitäten und Timer</b><br>
+Restzeit, Fortschritt, Countdown. Weggewischt laufen sie als Badge weiter.<br>
+<a href="docs/wiki/Notifications.de.md">Mitteilungen</a></p>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/wiki/Display-Settings.de.md"><img src="docs/images/readme/f-popups.webp" alt="Mehr-Infos-Dialog eines Lichts"></a>
+<p><b>Pop-ups und Mehr-Infos</b><br>
+Wie in HA, als Fenster oder als Blatt von unten.<br>
+<a href="docs/wiki/Display-Settings.de.md">Dashboard und Aussehen</a></p>
+</td>
+<td width="33%" valign="top">
+<a href="docs/wiki/Display-Settings.de.md"><img src="docs/images/readme/f-themes.webp" alt="Themes Graphite und Liquid Glass, hell und dunkel"></a>
+<p><b>Deine Themes</b><br>
+Hell, dunkel oder nach Sonnenstand, mit deinen HA-Themes.<br>
+<a href="docs/wiki/Display-Settings.de.md">Dashboard und Aussehen</a></p>
+</td>
+<td width="33%" valign="top">
+<a href="docs/wiki/Modes.de.md"><img src="docs/images/readme/f-modes.webp" alt="Modus und Benutzer als Kreis im Bildschirmschoner"></a>
+<p><b>Benutzer und Modi</b><br>
+Schlafen, Nicht stören oder eigene Modi; jeder Benutzer mit seinem Schoner, seinen Terminen und To-dos.<br>
+<a href="docs/wiki/Modes.de.md">Modi</a></p>
+</td>
+</tr>
+</table>
+
+Außerdem: Sprachassistent mit Aktivwort, Gesten und Tasten, Anwesenheit, Thermostat ohne HA, Akkuautomatik, Bluetooth-Proxy · [alle Funktionen](#alle-funktionen)
+
+## So sieht es aus
+
+![Diashow: natives Dashboard, Themes, Live-Aktivitäten, Pop-ups, Bildschirmschoner, M3 Cards, Einstellungen in Home Assistant und am Display](docs/images/gallery-de.webp)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/performance/performance-de-dark.svg">
   <img alt="Richtwerte auf einfachen Android-Geräten: WebView-Lösungen gegenüber HA Panel" src="docs/images/performance/performance-de-light.svg" width="100%">
 </picture>
 
-## Geräte
+## Läuft auf
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/images/readme/dev-portrait.svg" height="80" alt=""><br><b>Shelly X2, X2i</b><br>getestet</td>
+<td align="center" width="25%"><img src="docs/images/readme/dev-landscape.svg" height="80" alt=""><br><b>Shelly XL, X1, X1i</b><br>getestet</td>
+<td align="center" width="25%"><img src="docs/images/readme/dev-square.svg" height="80" alt=""><br><b>Sonoff NSPanel Pro</b><br>getestet</td>
+<td align="center" width="25%"><img src="docs/images/readme/dev-tablet.svg" height="80" alt=""><br><b>Android-Tablets</b><br>ab Android 7.0</td>
+</tr>
+</table>
 
 Jedes Gerät mit **Android 7.0 oder neuer**. Die Integration erkennt das Gerät und bietet nur an, was es hat.
+
+<details>
+<summary>Hardware, die HA Panel je Gerät nutzt</summary>
 
 | Gerät | Stand | Hardware, die HA Panel nutzt |
 |---|---|---|
@@ -36,10 +104,29 @@ Jedes Gerät mit **Android 7.0 oder neuer**. Die Integration erkennt das Gerät 
 | Shelly Wall Display X2, X2i, XL, X1i | ✅ | Relais, Tasten, Temperatur, Feuchte, Licht- und Annäherungssensor |
 | Shelly Wall Display X1 | ✅ | Relais, Eingang, Temperatur, Feuchte, Lichtsensor (das X1 hat keinen Annäherungssensor) |
 
+</details>
+
 Die Original-App (eWeLink, Shelly, Companion App oder Launcher) bleibt installiert; du kannst jederzeit
 [zurückwechseln](docs/wiki/Stargate-and-Uninstall.de.md).
 
-## Funktionen
+## In drei Schritten
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>1 · Integration installieren</b><br>
+Einstellungen › <b>Marketplace</b> (HA 2026.11+) oder <b>HACS</b> › <code>https://github.com/chochb/HA-Panel-Integration</code> hinzufügen, <b>HA Panel</b> installieren, Home Assistant neu starten.</td>
+<td width="33%" valign="top"><b>2 · Display hinzufügen</b><br>
+Am Gerät einmal <b>adb über WLAN</b> einschalten (<a href="docs/wiki/Installation.de.md">so geht's, je Gerät</a>). Das Display erscheint unter <b>Entdeckt</b>; der Assistent installiert die App und macht einen Selbsttest.</td>
+<td width="33%" valign="top"><b>3 · Dashboard wählen</b><br>
+Alles Weitere auf der Seitenleisten-Seite <b>HA Panel</b>, in 8 Sprachen, mit dem Wiki hinter <b>Hilfe</b>.</td>
+</tr>
+</table>
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hapanel)
+
+Details, App-Quelle und manuelle Installation: [Wiki › Installation](docs/wiki/Installation.de.md).
+
+## Alle Funktionen
 
 | | |
 |---|---|
@@ -57,20 +144,7 @@ Die Original-App (eWeLink, Shelly, Companion App oder Launcher) bleibt installie
 | **Bluetooth-Proxy** | jedes Display kann Bluetooth für HA erweitern |
 
 Alle Einstellungen liegen auf der Seitenleisten-Seite **HA Panel** in Home Assistant, in 8 Sprachen (EN, DE, FR, NL, ES, IT, PL, SK), mit einem Wiki
-hinter dem Buch-Knopf. Eine Einstellungsseite am Display funktioniert auch ohne HA.
-
-## Installation
-
-1. Einstellungen › **Marketplace** (HA 2026.11+) oder **HACS** › `https://github.com/chochb/HA-Panel-Integration`
-   hinzufügen, **HA Panel** installieren, Home Assistant neu starten.
-2. Einstellungen › Geräte & Dienste › **Integration hinzufügen** › *HA Panel*.
-3. Am Gerät einmal **adb über WLAN** einschalten ([so geht's, je Gerät](docs/wiki/Installation.de.md)).
-4. Das Gerät erscheint unter **Entdeckt** (oder *Gerät hinzufügen* › IP-Adresse). Der Assistent installiert die App,
-   wählt ein Dashboard und macht einen Selbsttest.
-
-[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hapanel)
-
-Details, App-Quelle und manuelle Installation: [Wiki › Installation](docs/wiki/Installation.de.md).
+hinter *Hilfe*. Eine Einstellungsseite am Display funktioniert auch ohne HA.
 
 ## Sicherheit
 

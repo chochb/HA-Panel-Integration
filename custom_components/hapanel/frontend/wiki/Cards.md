@@ -6,11 +6,11 @@ HA Panel draws **213 card types** natively: Home Assistant cards, popular HACS c
 ## Check your dashboard
 
 1. Assign the dashboard to a display.
-2. Open **HA Panel** › display › **System › Diagnostics**: *Findings* lists every card or option the app does not draw.
+2. Open **HA Panel** › display › **System › Check and report issues**: *Findings* lists every card or option the app does not draw.
 3. Look the card up below; replace it (e.g. by a tile) or ignore the finding.
 
 > [!TIP]
-> `card_mod` styles work on all native cards (also Jinja templates and icon styles). Also `@keyframes`/`animation` (opacity, transform, glow, border and icon colour) – switchable per display under Dashboard and appearance › Display › Animations, always still in the screensaver.
+> `card_mod` styles work on all native cards (also Jinja templates and icon styles). Also `@keyframes`/`animation` (opacity, transform, glow, border and icon colour) – switchable per display under Dashboard and appearance › Appearance › Animations, always still in the screensaver.
 >
 > **Card Style Studio** (visual editor for card_mod): its background, gradient, border, corners, icon colour and size, accent colour, threshold colours and heading style show natively. Not yet: visual filters (grayscale, brightness, blur) and font colour/family.
 >
@@ -42,6 +42,8 @@ HA Panel draws **213 card types** natively: Home Assistant cards, popular HACS c
 | an option is under *Partly* | it works with the limitation in the note |
 | an option is under *Ignored* | it makes no sense on a wall display and causes no finding |
 | a card is missing | open a [card request](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) or see [Contributing cards](Contributing-Cards.md) |
+
+## In detail
 
 <details>
 <summary>How to read the list</summary>
@@ -907,7 +909,7 @@ Generated from the app source; latest stable app version: **3.4.8**. Cards marke
 
 #### `custom:xiaomi-vacuum-map-card`
 
-- **Since:** app 3.4.8b4 (beta) – not in stable 3.4.8, comes with the next release
+- **Since:** app 3.4.9b1 (beta)
 - **Options:** `title`, `language`, `entity`, `vacuum_platform`, `preset_name`, `map_source` (`camera`, `image`, `crop`), `calibration_source` (`camera`, `entity`, `attribute`, `calibration_points` with 3 or 4 points, `identity`, `platform`), `map_modes` (`template`, `name`, `icon`, `selection_type`, `repeats_type`, `max_repeats`, `max_selections`, `run_immediately`, `id_type`, `predefined_selections` with `id`, `outline`, `icon`, `label`, `variables`, `service_call_schema`), `map_locked`, `two_finger_pan`, `conditions`, `additional_presets`, `internal_variables`, `clean_selection_on_start`, `tiles`, `icons`, `append_tiles`, `append_icons`, `activate`, `activate_on_switch`
 - **Partly:** `map_modes` (room selection only; zones, points, go to and path not yet); `tiles`, `icons` (not shown yet); `activate` (not supported yet)
 - **Ignored:** `debug`

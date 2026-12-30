@@ -6,7 +6,7 @@ Hält einen Tablet-Akku zwischen **20 % und 80 %**, damit er durch Dauerladen ni
 
 ## Einrichten
 
-1. **HA Panel** › Tablet › Bereich **Akkuautomatik**: einschalten.
+1. **HA Panel** › Tablet › Bereich **Akku**, Karte *Akkuautomatik*: einschalten.
 2. Grenzen nach Wunsch anpassen (Laden an bei ≤ 20 %, aus bei ≥ 80 %).
 3. **Laden steuern über** wählen: *Automatisch*, *Gerät* oder *Steckdose*.
 4. Bei *Steckdose*: die Steckdose wählen, in der das Netzteil steckt.
@@ -24,19 +24,21 @@ Hält einen Tablet-Akku zwischen **20 % und 80 %**, damit er durch Dauerladen ni
 | das Display 10 min getrennt ist (Steckdose) | wird die Steckdose eingeschaltet (Akku leer?) |
 | du die Automatik ausschaltest | wird das Laden wieder eingeschaltet |
 
-<!-- help:limits -->
-<a id="limits"></a>
+## Im Detail
 
-## Akkuautomatik
+<!-- help:limits -->
+<details><summary>Akkuautomatik</summary>
+<a id="limits"></a>
 
 ![Akkuautomatik](../images/wiki/help/battery.de.svg)
 
-Für Displays mit Akku im Dauerbetrieb (Tablets). Der Akku pendelt zwischen zwei Grenzen, statt dauernd bei 100 % zu hängen. Unter 10 % lädt das Display immer.
+Für Displays mit Akku im Dauerbetrieb (Tablets). Der Akku pendelt zwischen zwei Grenzen, statt dauernd bei 100 % zu hängen. Unter 10 % lädt das Display immer. Die Karte *Akku* zeigt Ladestand, die Grenzen als Balken und das letzte Schalten.
 
 Gerät: HA Panel schaltet das Laden im Gerät selbst ab. Das erlaubt Android nur mit root (Vollzugriff auf das System); die meisten Tablets haben das nicht. Steckdose: eine schaltbare Steckdose trennt das Netzteil. Automatisch: Gerät, wenn möglich, sonst Steckdose.
 
-Bei Trennung einschalten: meldet sich das Display nicht mehr (Akku leer?), schaltet HA die Steckdose nach der Wartezeit ein. Schaltest du die Automatik aus, wird das Laden wieder eingeschaltet.
+Wenn das Display sich nicht meldet: meldet sich das Display nicht mehr (Akku leer?), schaltet HA die Steckdose nach der Wartezeit ein. Schaltest du die Automatik aus, wird das Laden wieder eingeschaltet.
 
+</details>
 <!-- /help:limits -->
 
 <details>

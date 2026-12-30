@@ -22,6 +22,8 @@ Nieuwe versies verschijnen eerst als **bèta**. Per display kies je of het bèta
 | een stabiele versie nieuwer is dan de bèta | krijgt het bètadisplay de stabiele versie |
 | je terug wilt | installeer de stabiele versie via de update-entiteit, of zet het op *Stabiel* en wacht op de volgende versie |
 
+## In detail
+
 <details>
 <summary>Waar bèta’s vandaan komen</summary>
 

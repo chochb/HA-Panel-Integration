@@ -10,41 +10,46 @@ Cuando nadie toca la pantalla, muestra un reloj, fotos o una página del panel. 
 
 1. **HA Panel** en la barra lateral de HA › elegir la pantalla › área **Salvapantallas**.
 2. Activar el **Salvapantallas**.
-3. Ajustar **Tiempo hasta el salvapantallas** y elegir el contenido: **Reloj e información**, **Fotos con reloj** o **Vista del panel de control**.
-4. Tocar un mosaico para elegir lo que se muestra: **Reloj**, **Tiempo**, **Entidades de información**, **Reproducción**, **Citas y tareas**.
+3. Elegir el **Fondo**: **Negro**, **Fotos** o **Vista del panel de control**. Cuándo empieza y su brillo: **Pantalla**.
+4. **Vista previa › Ver** hace que la pantalla monte el salvapantallas en segundo plano y envíe una imagen. No se guarda nada.
 
-**Vista previa › Ver salvapantallas** hace que la pantalla monte el salvapantallas en segundo plano y envíe una imagen. No se guarda nada.
+![Tarjeta Contenido del área Salvapantallas](../images/wiki/saver-content.es.jpg)
+
+Lo que muestra se fija en la tarjeta **Contenido**: tocar **Editar** en una fila para **Reloj**, **Tiempo**, **Info**, **Reproducción**, **Citas y tareas**.
 
 ## Casos típicos
 
 | Quiero … | Ajuste |
 |---|---|
-| el tiempo de fuera como imagen | *Fotos con reloj* › Fotos › **Tiempo**, *Tiempo animado* activado |
+| el tiempo de fuera como imagen | *Fotos* › Fotos › **Tiempo**, *Tiempo animado* activado |
 | bucles de vídeo tranquilos como un salvapantallas de TV | Fotos › **Ambiente** (clave gratuita de Pixabay) |
 | fotos de naturaleza o ciudad | Fotos › **Motivo** (clave gratuita de Pixabay) |
 | mis propias fotos (medios de HA, Immich, Google Photos) | Fotos › **Propias** › carpetas de medios |
 | cámaras en reposo | Fotos › **Entidades de imagen** (hasta 8, alternando o en cuadrícula) |
-| citas y tareas | mosaico **Citas y tareas** |
-| portada grande y controles mientras suena música | mosaico **Reproducción** › *Vista «Reproduciendo»* |
+| citas y tareas | Contenido › **Citas y tareas** |
+| portada grande y controles mientras suena música | Contenido › **Reproducción** › *Vista grande* › *Vista «Reproduciendo»* |
 | el salvapantallas desde una automatización | `switch.<pantalla>_screensaver` activado (mantenido, ver [Control de pantalla](Screen.md)) |
 
-En el salvapantallas: deslizar a izquierda/derecha = foto siguiente/anterior, arriba = panel, abajo = pantalla apagada, doble toque = pausa. Se cambia en **Gestos en el salvapantallas**.
+En el salvapantallas: deslizar a izquierda/derecha = foto siguiente/anterior, arriba = panel, abajo = pantalla apagada, doble toque = pausa. Se cambia en **Tocar y deslizar en el salvapantallas**.
+
+## En detalle
 
 <!-- help:screensaver -->
+<details><summary>Salvapantallas</summary>
 <a id="screensaver"></a>
 
-## Salvapantallas
+Tras la espera, el salvapantallas sustituye al panel de control. *Fondo*: **Negro** (reloj e info sobre negro), **Fotos** (reloj e info sobre fotos) o una **Vista del panel de control** atenuada. Un toque vuelve al panel.
 
-![Salvapantallas](../images/wiki/help/timeline.es.svg)
+*Tiempo* vale para todo el salvapantallas: info del tiempo, fotos del tiempo y tiempo animado. *Tiempo animado* muestra el tiempo tras un cristal. *Vista previa › Ver* hace que la pantalla construya el salvapantallas de forma invisible y envíe una imagen; *Todas las fotos* muestra las fotos entre las que elige.
 
-Tras el *Tiempo hasta el salvapantallas* sin tocar, el salvapantallas sustituye al panel. Cuándo se apaga la pantalla se ajusta en **Pantalla › Temporización**. Las entidades de información muestran por ejemplo la próxima cita o valores de sensores; los reproductores solo aparecen mientras suenan. ↑/↓ junto a una entidad cambia el orden.
+Cuándo empieza el salvapantallas, su brillo y cuándo se apaga la pantalla después: área **Pantalla**.
 
+</details>
 <!-- /help:screensaver -->
 
 <!-- help:photos -->
+<details><summary>Fotos</summary>
 <a id="photos"></a>
-
-## Fotos
 
 ![Tarjeta Fotos](../images/wiki/saver-photos.es.jpg)
 
@@ -54,15 +59,36 @@ Las fotos vienen de **una** fuente:
 |---|---|
 | Tiempo | fotos acordes al tiempo actual (fotos de HA Panel o Pixabay), opcionalmente con tiempo animado |
 | Motivo | fotos de Pixabay sobre los temas elegidos: naturaleza, paisaje, montañas, mar, bosque, flores, ciudad, cielo |
-| Propias | carpetas de medios de HA (también Immich o Google Photos vía HA); URL de imagen en *Más fuentes* |
+| Propias | carpetas de medios de HA (también Immich o Google Photos vía HA); URL de imagen en *Fotos* |
 | Entidades de imagen | hasta 8 entidades `image.` / `camera.`, alternando o en cuadrícula |
 | Ambiente | bucles de vídeo y/o imágenes fijas (nubes, mar, bosque, montañas, vistas aéreas, cielo estrellado, espacio, cascada) |
 
-**Rotación de imágenes**: tras un tiempo, al cambiar la hora del día, al cambiar el tiempo, combinables libremente. Sin disparador se queda la primera foto. **Vista previa › Ver fotos** muestra las fotos entre las que elige la pantalla, con el motivo (tiempo, hora del día, estación, tema).
+**Rotación de imágenes**: tras un tiempo, al cambiar la hora del día, al cambiar el tiempo, combinables libremente. Sin disparador se queda la primera foto. **Vista previa › Todas las fotos** muestra las fotos entre las que elige la pantalla, con el motivo (tiempo, hora del día, estación, tema).
 
+</details>
 <!-- /help:photos -->
 
-## En detalle
+<!-- help:contents -->
+<details><summary>Contenido</summary>
+<a id="contents"></a>
+
+Una fila por contenido con resumen; **Editar** abre sus ajustes: *Reloj*, *Tiempo*, *Info* (entidades de información), *Reproducción*, *Citas y tareas*. Los reproductores solo aparecen mientras suenan.
+
+*Actividades en directo* muestra temporizadores y procesos en curso también en el salvapantallas (*Una sola fila*, *Icono del modo*). *Modo y usuario* muestra el símbolo de *Usuarios y modos › En la pantalla* también en el salvapantallas: como círculo es un campo de la disposición (*Posición*, *Tamaño*, no tapa nada), como insignia va primero en la fila de insignias. *Posición y tamaño › Restablecer* recupera el valor por defecto. *Protección contra quemado* desplaza el contenido cada minuto (solo OLED).
+
+</details>
+<!-- /help:contents -->
+
+<!-- help:touch -->
+<details><summary>Tocar y deslizar en el salvapantallas</summary>
+<a id="touch"></a>
+
+*Gestos* (por defecto): deslizar a izquierda/derecha = foto siguiente/anterior, arriba = panel, abajo = pantalla apagada, doble toque = pausa. Ahora están en la lista común de gestos: **Deslizar y doble toque › Gestos y botones**. Allí el salvapantallas tiene todas las acciones (también vista, entidad, script) y deslizamientos con 2 o 3 dedos; «Solo evento» avisa el gesto por su nombre a la entidad *Gesto*.
+
+*Tocar el tiempo*, *Tocar reproducción* y *Tocar una actividad en directo* definen qué hace un toque sobre ese contenido. Tocar fuera termina el salvapantallas.
+
+</details>
+<!-- /help:touch -->
 
 <details>
 <summary>Tiempo animado tras el cristal</summary>
@@ -110,7 +136,7 @@ El día sigue al sol en 6 fases: noche, alba, salida del sol, día, puesta del s
 <details>
 <summary>Tiempo y estación meteorológica</summary>
 
-Mosaico **Tiempo**: la entidad meteorológica para foto, animación y previsión. Opcionalmente, sensores de tu propia **estación meteorológica**:
+Contenido › **Tiempo**: la entidad meteorológica para foto, animación y previsión. Opcionalmente, sensores de tu propia **estación meteorológica**:
 
 | Sensor | Efecto |
 |---|---|
@@ -127,10 +153,13 @@ Mientras un sensor no está disponible, se usa la entidad meteorológica.
 
 Hasta 8 calendarios y 8 listas de tareas por pantalla, cada entrada con símbolo, título y hora.
 
+La ventana tiene cinco partes: *Calendarios y listas* (plegado, **Cambiar** muestra la selección), *Tiempo de visualización* (solo las filas que encajan con las fuentes elegidas), *Por calendario / lista* (una fila por fuente, **Cambiar** abre sus propios valores), *Apariencia* y *Disposición*.
+
 | Ajuste | Efecto |
 |---|---|
 | Mostrar antes / después | cuánto antes del inicio y después del final se muestra una entrada (por defecto 1 h antes) |
 | Mostrar hasta | *Final* o *Inicio* del evento |
+| Días por adelantado | hasta cuándo se cargan las citas (por defecto 7) |
 | Mantener vencidas | las tareas vencidas se quedan hasta completarlas (activado por defecto) |
 | Tareas sin fecha | desactivado por defecto |
 | Por calendario / lista | valores propios, también **Todos los próximos** |
@@ -144,12 +173,15 @@ Una línea en la descripción cambia los tiempos de una entrada: `[show -1d +2h]
 <details>
 <summary>Vista «Reproduciendo»</summary>
 
+La ventana **Reproducción** tiene tres pestañas: *Ambos* (reproductores, contenido y portada – valen para widget y vista grande), *Widget* (disposición de la fila pequeña del salvapantallas) y *Vista grande* (todo lo de abajo).
+
 Mientras suena un reproductor elegido, el salvapantallas muestra una portada grande, título, artista, progreso y botones.
 
 | Ajuste | Efecto |
 |---|---|
 | Fondo | *Color de la portada* (degradado) o *Foto del salvapantallas* (foto y tiempo tras el cristal, *Oscurecer cristal*, *Degradado de la portada*) |
 | Posición del reloj / tiempo | arriba o abajo, a la izquierda, en el centro o a la derecha |
+| Modo y usuario | símbolo de *Usuarios y modos › En la pantalla* también aquí: círculo del tamaño de una insignia junto a las insignias en directo (nunca sobre la carátula, el título o los botones), insignia en la fila de insignias; desactivado de fábrica |
 | Activar automáticamente al reproducir | al empezar a reproducir (pantalla encendida y sin tocar 10 s), desactivado por defecto |
 | Activado por / Solo con apps | qué reproductores o apps (p. ej. Spotify en Apple TV) la muestran |
 | Radio, lista, álbum | emisora, lista o álbum en la portada como insignia o miniportada; tocar abre «Explorar medios» |
@@ -172,7 +204,7 @@ La página elegida sigue visible, atenuada.
 <summary>Brillo, diseño, legibilidad</summary>
 
 - **Brillo del salvapantallas**: 0 = igual que el panel.
-- **Diseño**: posición y tamaño de cada contenido se ajustan en su mosaico (*Diseño*); la tarjeta **Diseño › Restablecer** vuelve al estado original. **Protección contra quemado** desplaza el contenido cada minuto (solo para OLED).
+- **Diseño**: posición y tamaño de cada contenido se ajustan en su mosaico (*Diseño*); *Contenido* › **Posición y tamaño › Restablecer** vuelve al estado original. **Protección contra quemado** desplaza el contenido cada minuto (solo para OLED).
 - **Legibilidad**: el fondo tras el reloj y la información se adapta a fotos claras.
 - **Rotación de imágenes › Transición**: fundido, fundido con zoom lento, corte; 200–5000 ms.
 

@@ -24,6 +24,8 @@ HA Panel działa na NSPanel Pro 86 i 120 (Gen1) oraz na 86 Gen2. eWeLink działa
 | eWeLink/MQTT ma zachować przekaźniki Gen2 | odznacz przekaźniki w *Sprzęt* |
 | zgłaszasz problem | strona urządzenia › ⋮ › **Pobierz diagnostykę** i dołącz plik |
 
+## Szczegóły
+
 <details>
 <summary>Modele</summary>
 

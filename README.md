@@ -1,31 +1,99 @@
+<div align="center">
+
+<img src="docs/images/readme/hero.webp" alt="HA Panel on a Shelly Wall Display XL and, upright, on an X2i" width="760">
+
 # HA Panel
+
+**Your Home Assistant dashboard, native on the wall display.**<br>
+Fast even on small panels, with screensaver, live activities, voice, users and modes.
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/chochb)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/chochb)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-41BDF5?logo=homeassistant)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**Turn any Android device into a native Home Assistant wall panel – tablet or dedicated panel.**
-
 [Deutsch](README.de.md) · [Wiki](docs/wiki/Home.md) · [Android app](https://github.com/chochb/HA-Panel)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chochb&repository=HA-Panel-Integration&category=integration)
 
-![Slideshow: native dashboard, themes, live activities, pop-ups, screensaver, M3 Cards, settings in Home Assistant and on the display](docs/images/gallery-en.webp)
+</div>
 
 HA Panel is an Android app that draws your Lovelace dashboard **natively**: no WebView (only for single cards if you turn it on), no browser, no kiosk app. It
 starts fast, scrolls smoothly on small panels and uses the device's own hardware (relays, buttons, light, proximity
 and temperature sensors, battery). This repository holds the Home Assistant integration that installs, configures and
 updates the app; the app itself lives in [chochb/HA-Panel](https://github.com/chochb/HA-Panel).
 
+## What HA Panel does
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/wiki/Cards.md"><img src="docs/images/readme/f-dash.webp" alt="M3 Cards dashboards, drawn natively"></a>
+<p><b>Your dashboard, native</b><br>
+The same cards as in HA, drawn by the app: Mushroom, Bubble Card, all 65 M3 Cards and many more.<br>
+<a href="docs/wiki/Cards.md">All cards</a></p>
+</td>
+<td width="33%" valign="top">
+<a href="docs/wiki/Screensaver.md"><img src="docs/images/readme/f-saver.webp" alt="Screensaver with thunderstorm behind glass"></a>
+<p><b>Screensaver</b><br>
+Clock, weather behind glass, photos, events and to-dos, music.<br>
+<a href="docs/wiki/Screensaver.md">Screensaver</a></p>
+</td>
+<td width="33%" valign="top">
+<a href="docs/wiki/Notifications.md"><img src="docs/images/readme/f-live.webp" alt="Live activities with progress at the top of the dashboard"></a>
+<p><b>Live activities and timers</b><br>
+Remaining time, progress, countdown. Swiped away, they carry on as a badge.<br>
+<a href="docs/wiki/Notifications.md">Notifications</a></p>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/wiki/Display-Settings.md"><img src="docs/images/readme/f-popups.webp" alt="More-info dialog of a light"></a>
+<p><b>Pop-ups and more-info</b><br>
+Like in HA, as a window or as a sheet from below.<br>
+<a href="docs/wiki/Display-Settings.md">Dashboard and appearance</a></p>
+</td>
+<td width="33%" valign="top">
+<a href="docs/wiki/Display-Settings.md"><img src="docs/images/readme/f-themes.webp" alt="Graphite and Liquid Glass themes, light and dark"></a>
+<p><b>Your themes</b><br>
+Light, dark or by the sun, with your HA themes.<br>
+<a href="docs/wiki/Display-Settings.md">Dashboard and appearance</a></p>
+</td>
+<td width="33%" valign="top">
+<a href="docs/wiki/Modes.md"><img src="docs/images/readme/f-modes.webp" alt="Mode and user as a circle in the screensaver"></a>
+<p><b>Users and modes</b><br>
+Sleep, Do not disturb or your own modes; every user with their own screensaver, events and to-dos.<br>
+<a href="docs/wiki/Modes.md">Modes</a></p>
+</td>
+</tr>
+</table>
+
+Also: voice assistant with wake word, gestures and buttons, presence, thermostat without HA, battery automation, Bluetooth proxy · [all features](#all-features)
+
+## See it in action
+
+![Slideshow: native dashboard, themes, live activities, pop-ups, screensaver, M3 Cards, settings in Home Assistant and on the display](docs/images/gallery-en.webp)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/performance/performance-en-dark.svg">
   <img alt="Indicative performance comparison on low/mid-range Android devices: WebView solutions vs. HA Panel" src="docs/images/performance/performance-en-light.svg" width="100%">
 </picture>
 
-## Devices
+## Runs on
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/images/readme/dev-portrait.svg" height="80" alt=""><br><b>Shelly X2, X2i</b><br>tested</td>
+<td align="center" width="25%"><img src="docs/images/readme/dev-landscape.svg" height="80" alt=""><br><b>Shelly XL, X1, X1i</b><br>tested</td>
+<td align="center" width="25%"><img src="docs/images/readme/dev-square.svg" height="80" alt=""><br><b>Sonoff NSPanel Pro</b><br>tested</td>
+<td align="center" width="25%"><img src="docs/images/readme/dev-tablet.svg" height="80" alt=""><br><b>Android tablets</b><br>Android 7.0+</td>
+</tr>
+</table>
 
 Any device with **Android 7.0 or newer**. The integration recognises the device and only offers what it has.
+
+<details>
+<summary>Hardware HA Panel uses, per device</summary>
 
 | Device | Status | Hardware HA Panel uses |
 |---|---|---|
@@ -35,10 +103,29 @@ Any device with **Android 7.0 or newer**. The integration recognises the device 
 | Shelly Wall Display X2, X2i, XL, X1i | ✅ | relays, buttons, temperature, humidity, light and proximity sensor |
 | Shelly Wall Display X1 | ✅ | relay, input, temperature, humidity, light sensor (the X1 has no proximity sensor) |
 
+</details>
+
 The original app (eWeLink, Shelly, Companion App or launcher) stays installed; you can
 [switch back](docs/wiki/Stargate-and-Uninstall.md) at any time.
 
-## Features
+## In three steps
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>1 · Install the integration</b><br>
+Settings › <b>Marketplace</b> (HA 2026.11+) or <b>HACS</b> › add <code>https://github.com/chochb/HA-Panel-Integration</code>, install <b>HA Panel</b>, restart Home Assistant.</td>
+<td width="33%" valign="top"><b>2 · Add the display</b><br>
+Turn on <b>adb over Wi-Fi</b> once (<a href="docs/wiki/Installation.md">how, per device</a>). The display shows up under <b>Discovered</b>; the wizard installs the app and runs a self-check.</td>
+<td width="33%" valign="top"><b>3 · Pick a dashboard</b><br>
+Everything else is on the sidebar page <b>HA Panel</b>, in 8 languages, with the wiki behind <b>Help</b>.</td>
+</tr>
+</table>
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hapanel)
+
+Details, app source and manual install: [Wiki › Installation](docs/wiki/Installation.md).
+
+## All features
 
 | | |
 |---|---|
@@ -55,21 +142,8 @@ The original app (eWeLink, Shelly, Companion App or launcher) stays installed; y
 | **Updates and history** | app updates from HA with beta channel, history of what the display did and why · [beta](docs/wiki/Beta-Channel.md) |
 | **Bluetooth proxy** | every display can extend Bluetooth for HA |
 
-All settings live on the sidebar page **HA Panel** in Home Assistant, in 8 languages (EN, DE, FR, NL, ES, IT, PL, SK), with a wiki behind the book
-button. A settings page on the display works even without HA.
-
-## Installation
-
-1. Settings › **Marketplace** (HA 2026.11+) or **HACS** › add `https://github.com/chochb/HA-Panel-Integration`,
-   install **HA Panel**, restart Home Assistant.
-2. Settings › Devices & services › **Add integration** › *HA Panel*.
-3. Turn on **adb over Wi-Fi** on the device once ([how, per device](docs/wiki/Installation.md)).
-4. The device shows up under **Discovered** (or *Add device* › IP address). The wizard installs the app, picks a
-   dashboard and runs a self-check.
-
-[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hapanel)
-
-Details, app source and manual install: [Wiki › Installation](docs/wiki/Installation.md).
+All settings live on the sidebar page **HA Panel** in Home Assistant, in 8 languages (EN, DE, FR, NL, ES, IT, PL, SK), with a wiki behind
+*Help*. A settings page on the display works even without HA.
 
 ## Security
 

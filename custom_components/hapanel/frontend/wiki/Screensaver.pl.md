@@ -10,41 +10,46 @@ Gdy nikt nie dotyka wyświetlacza, pokazuje on zegar, zdjęcia albo stronę dash
 
 1. **HA Panel** na pasku bocznym HA › wybierz wyświetlacz › obszar **Wygaszacz ekranu**.
 2. Włącz **Wygaszacz ekranu**.
-3. Ustaw **Czas do wygaszacza** i wybierz zawartość: **Zegar i informacje**, **Zdjęcia z zegarem** lub **Widok dashboardu**.
-4. Dotknij kafelka, aby wybrać, co ma się pojawić: **Zegar**, **Pogoda**, **Encje informacyjne**, **Odtwarzanie**, **Wydarzenia i zadania**.
+3. Wybierz **Tło**: **Czarny**, **Zdjęcia** lub **Widok dashboardu**. Kiedy startuje i jaka jest jasność: **Ekran**.
+4. **Podgląd › Zobacz** każe wyświetlaczowi zbudować wygaszacz w tle i odesłać obraz. Nic nie jest zapisywane.
 
-**Podgląd › Pokaż wygaszacz** każe wyświetlaczowi zbudować wygaszacz w tle i odesłać obraz. Nic nie jest zapisywane.
+![Karta Zawartość w obszarze Wygaszacz ekranu](../images/wiki/saver-content.pl.jpg)
+
+Co pokazuje, ustala karta **Zawartość**: dotknij **Edytuj** w wierszu dla **Zegar**, **Pogoda**, **Informacje**, **Odtwarzanie**, **Wydarzenia i zadania**.
 
 ## Typowe przypadki
 
 | Chcę … | Ustawienie |
 |---|---|
-| pogodę za oknem jako obraz | *Zdjęcia z zegarem* › Zdjęcia › **Pogoda**, *Ruchoma pogoda* włączona |
+| pogodę za oknem jako obraz | *Zdjęcia* › Zdjęcia › **Pogoda**, *Ruchoma pogoda* włączona |
 | spokojne pętle wideo jak wygaszacz telewizora | Zdjęcia › **Ambient** (darmowy klucz Pixabay) |
 | zdjęcia przyrody lub miasta | Zdjęcia › **Motyw zdjęć** (darmowy klucz Pixabay) |
 | własne zdjęcia (media HA, Immich, Google Photos) | Zdjęcia › **Własne** › foldery multimediów |
 | kamery w spoczynku | Zdjęcia › **Encje obrazu** (do 8, na zmianę lub w siatce) |
-| terminy i zadania | kafelek **Wydarzenia i zadania** |
-| dużą okładkę i przyciski podczas muzyki | kafelek **Odtwarzanie** › *Widok „Teraz gra”* |
+| terminy i zadania | Zawartość › **Wydarzenia i zadania** |
+| dużą okładkę i przyciski podczas muzyki | Zawartość › **Odtwarzanie** › *Duży widok* › *Widok „Teraz gra”* |
 | wygaszacz z automatyzacji | `switch.<wyświetlacz>_screensaver` włączony (trzymany, zob. [Sterowanie ekranem](Screen.md)) |
 
-Na wygaszaczu: przesunięcie w lewo/prawo = następne/poprzednie zdjęcie, w górę = dashboard, w dół = ekran wyłączony, podwójne dotknięcie = pauza. Zmiana w **Gesty w wygaszaczu**.
+Na wygaszaczu: przesunięcie w lewo/prawo = następne/poprzednie zdjęcie, w górę = dashboard, w dół = ekran wyłączony, podwójne dotknięcie = pauza. Zmiana w **Dotyk i przesunięcie w wygaszaczu**.
+
+## Szczegóły
 
 <!-- help:screensaver -->
+<details><summary>Wygaszacz ekranu</summary>
 <a id="screensaver"></a>
 
-## Wygaszacz ekranu
+Po czasie oczekiwania wygaszacz zastępuje dashboard. *Tło*: **Czarny** (zegar i informacje na czarnym), **Zdjęcia** (zegar i informacje na zdjęciach) lub przyciemniony **Widok dashboardu**. Dotyk wraca do dashboardu.
 
-![Wygaszacz ekranu](../images/wiki/help/timeline.pl.svg)
+*Pogoda* dotyczy całego wygaszacza: informacji, zdjęć pogodowych i ruchomej pogody. *Ruchoma pogoda* pokazuje pogodę za szybą. *Podgląd › Zobacz* każe wyświetlaczowi niewidocznie zbudować wygaszacz i wysłać obraz; *Wszystkie zdjęcia* pokazuje zdjęcia, z których wybiera.
 
-Po *Czasie do wygaszacza* bez dotyku wygaszacz zastępuje dashboard. Kiedy ekran się wyłącza, ustawia się w **Ekran › Czasy**. Encje informacyjne pokazują np. najbliższy termin lub wartości czujników; odtwarzacze pojawiają się tylko podczas odtwarzania. ↑/↓ obok encji zmienia kolejność.
+Kiedy startuje wygaszacz, jaka jest jego jasność i kiedy potem wyłącza się ekran: obszar **Ekran**.
 
+</details>
 <!-- /help:screensaver -->
 
 <!-- help:photos -->
+<details><summary>Zdjęcia</summary>
 <a id="photos"></a>
-
-## Zdjęcia
 
 ![Karta Zdjęcia](../images/wiki/saver-photos.pl.jpg)
 
@@ -54,15 +59,36 @@ Zdjęcia pochodzą z **jednego** źródła:
 |---|---|
 | Pogoda | zdjęcia pasujące do bieżącej pogody (zdjęcia HA Panel lub Pixabay), opcjonalnie z ruchomą pogodą |
 | Motyw zdjęć | zdjęcia Pixabay na wybrane tematy: natura, krajobraz, góry, morze, las, kwiaty, miasto, niebo |
-| Własne | foldery multimediów HA (także Immich lub Google Photos przez HA); adres URL obrazu w *Więcej źródeł* |
+| Własne | foldery multimediów HA (także Immich lub Google Photos przez HA); adres URL obrazu w *Zdjęcia* |
 | Encje obrazu | do 8 encji `image.` / `camera.`, na zmianę lub w siatce |
 | Ambient | pętle wideo i/lub obrazy statyczne (chmury, morze, las, góry, ujęcia z lotu ptaka, gwiaździste niebo, kosmos, wodospad) |
 
-**Zmiana obrazu**: po czasie, przy zmianie pory dnia, przy zmianie pogody, dowolnie łączone. Bez wyzwalacza zostaje pierwsze zdjęcie. **Podgląd › Pokaż zdjęcia** pokazuje zdjęcia, spośród których wybiera wyświetlacz, z powodem (pogoda, pora dnia, pora roku, temat).
+**Zmiana obrazu**: po czasie, przy zmianie pory dnia, przy zmianie pogody, dowolnie łączone. Bez wyzwalacza zostaje pierwsze zdjęcie. **Podgląd › Wszystkie zdjęcia** pokazuje zdjęcia, spośród których wybiera wyświetlacz, z powodem (pogoda, pora dnia, pora roku, temat).
 
+</details>
 <!-- /help:photos -->
 
-## Szczegóły
+<!-- help:contents -->
+<details><summary>Zawartość</summary>
+<a id="contents"></a>
+
+Jeden wiersz na element ze streszczeniem; **Edytuj** otwiera ustawienia: *Zegar*, *Pogoda*, *Informacje* (encje informacyjne), *Odtwarzanie*, *Wydarzenia i zadania*. Odtwarzacze pojawiają się tylko podczas odtwarzania.
+
+*Aktywności na żywo* pokazuje minutniki i trwające procesy także w wygaszaczu (*Jeden wiersz*, *Ikona trybu*). *Tryb i użytkownik* pokazuje symbol z *Użytkownicy i tryby › Na wyświetlaczu* także na wygaszaczu: jako koło jest polem układu (*Pozycja*, *Rozmiar*, niczego nie zasłania), jako plakietka stoi pierwsza w pasku plakietek. *Położenie i rozmiar › Resetuj* przywraca domyślne. *Ochrona przed wypaleniem* przesuwa zawartość co minutę (tylko OLED).
+
+</details>
+<!-- /help:contents -->
+
+<!-- help:touch -->
+<details><summary>Dotyk i przesunięcie w wygaszaczu</summary>
+<a id="touch"></a>
+
+*Gesty* (domyślnie): przesunięcie w lewo/prawo = następne/poprzednie zdjęcie, w górę = pulpit, w dół = ekran wył., podwójne stuknięcie = pauza. Są teraz na wspólnej liście gestów: **Przesunięcie i podwójne stuknięcie › Gesty i przyciski**. Tam wygaszacz ma wszystkie akcje (też widok, encja, skrypt) i przesunięcia 2 lub 3 palcami; „Tylko zdarzenie” zgłasza gest pod jego nazwą do encji *Gest*.
+
+*Dotknięcie pogody*, *Dotknięcie odtwarzania* i *Dotknięcie aktywności na żywo* określają, co robi dotknięcie tej zawartości. Dotknięcie obok kończy wygaszacz.
+
+</details>
+<!-- /help:touch -->
 
 <details>
 <summary>Ruchoma pogoda za szybą</summary>
@@ -110,7 +136,7 @@ Dzień podąża za słońcem w 6 fazach: noc, świt, wschód słońca, dzień, z
 <details>
 <summary>Pogoda i stacja pogodowa</summary>
 
-Kafelek **Pogoda**: encja pogody dla zdjęcia, animacji i prognozy. Opcjonalnie czujniki własnej **stacji pogodowej**:
+Zawartość › **Pogoda**: encja pogody dla zdjęcia, animacji i prognozy. Opcjonalnie czujniki własnej **stacji pogodowej**:
 
 | Czujnik | Efekt |
 |---|---|
@@ -127,10 +153,13 @@ Dopóki czujnik jest niedostępny, obowiązuje encja pogody.
 
 Do 8 kalendarzy i 8 list zadań na wyświetlacz, każdy wpis z symbolem, tytułem i godziną.
 
+Okno ma pięć części: *Kalendarze i listy* (zwinięte, **Zmień** pokazuje wybór), *Czas wyświetlania* (tylko wiersze pasujące do wybranych źródeł), *Dla kalendarza / listy* (jeden wiersz na źródło, **Zmień** otwiera jego własne wartości), *Wygląd* i *Układ*.
+
 | Ustawienie | Efekt |
 |---|---|
 | Pokaż przed / po | jak długo przed początkiem i po końcu wpis jest widoczny (domyślnie 1 h przed) |
 | Pokaż do | *Koniec* lub *Początek* wydarzenia |
+| Dni naprzód | jak daleko naprzód ładowane są wydarzenia (domyślnie 7) |
 | Zachowaj zaległe | zaległe zadania zostają, aż zostaną wykonane (domyślnie włączone) |
 | Zadania bez daty | domyślnie wyłączone |
 | Dla kalendarza / listy | własne wartości, także **Wszystkie nadchodzące** |
@@ -144,12 +173,15 @@ Linia w opisie zmienia czasy dla jednego wpisu: `[show -1d +2h]`, `[show always]
 <details>
 <summary>Widok „Teraz gra”</summary>
 
+Okno **Odtwarzanie** ma trzy karty: *Oba* (odtwarzacze, zawartość i okładka – dla widżetu i dużego widoku), *Widżet* (układ małego wiersza wygaszacza) i *Duży widok* (wszystko poniżej).
+
 Gdy wybrany odtwarzacz gra, wygaszacz pokazuje dużą okładkę, tytuł, wykonawcę, postęp i przyciski.
 
 | Ustawienie | Efekt |
 |---|---|
 | Tło | *Kolor okładki* (gradient) lub *Zdjęcie wygaszacza* (zdjęcie i pogoda za szybą, *Przyciemnij szkło*, *Gradient okładki*) |
 | Pozycja zegara / pogody | u góry lub u dołu, po lewej, pośrodku lub po prawej |
+| Tryb i użytkownik | symbol z *Użytkownicy i tryby › Na wyświetlaczu* także tutaj: koło w rozmiarze plakietki obok plakietek na żywo (nigdy na okładce, tytule ani przyciskach), plakietka w pasku plakietek; domyślnie wyłączone |
 | Włącz automatycznie przy odtwarzaniu | przy starcie odtwarzania (wyświetlacz włączony i nietknięty od 10 s), domyślnie wyłączone |
 | Uruchamiane przez / Tylko dla aplikacji | które odtwarzacze lub aplikacje (np. Spotify na Apple TV) go pokazują |
 | Radio, playlista, album | stacja, playlista lub album przy okładce jako plakietka lub mini okładka; dotknięcie otwiera „Przeglądaj media” |
@@ -172,7 +204,7 @@ Wybrana strona pozostaje widoczna, przyciemniona.
 <summary>Jasność, układ, czytelność</summary>
 
 - **Jasność wygaszacza**: 0 = jak dashboard.
-- **Układ**: położenie i rozmiar każdej zawartości ustawia się w jej kafelku (*Układ*); karta **Układ › Resetuj** przywraca stan domyślny. **Ochrona przed wypaleniem** przesuwa zawartość co minutę (tylko dla OLED).
+- **Układ**: położenie i rozmiar każdej zawartości ustawia się w jej kafelku (*Układ*); *Zawartość* › **Położenie i rozmiar › Resetuj** przywraca stan domyślny. **Ochrona przed wypaleniem** przesuwa zawartość co minutę (tylko dla OLED).
 - **Czytelność**: tło za zegarem i informacjami dopasowuje się do jasnych zdjęć.
 - **Zmiana obrazu › Przejście**: przenikanie, przenikanie z wolnym zoomem, cięcie; 200–5000 ms.
 

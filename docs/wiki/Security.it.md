@@ -26,6 +26,8 @@ HA Panel usa un proprio utente Home Assistant con permessi limitati, una chiave 
 | un ID noto si collega senza chiave | riparazione *«accesso senza chiave valida»*; il display collegato resta collegato |
 | rifiuti un display | non viene riproposto fino al riavvio di Home Assistant |
 
+## Nel dettaglio
+
 <details>
 <summary>Utente Home Assistant e token</summary>
 

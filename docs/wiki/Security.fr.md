@@ -26,6 +26,8 @@ HA Panel utilise son propre utilisateur Home Assistant restreint, une clé par p
 | un ID connu se connecte sans clé | réparation *« connexion sans clé valide »* ; le panneau connecté reste connecté |
 | vous refusez un panneau | il n’est plus proposé avant le redémarrage de Home Assistant |
 
+## En détail
+
 <details>
 <summary>Utilisateur Home Assistant et jetons</summary>
 

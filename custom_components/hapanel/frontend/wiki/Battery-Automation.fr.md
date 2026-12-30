@@ -6,7 +6,7 @@ Garde la batterie d’une tablette entre **20 % et 80 %**, pour qu’elle ne vie
 
 ## Mise en place
 
-1. **HA Panel** › tablette › zone **Automatisme batterie** : activez-le.
+1. **HA Panel** › tablette › zone **Batterie**, carte *Automatisme batterie* : activez-le.
 2. Ajustez les limites si besoin (charge activée à ≤ 20 %, coupée à ≥ 80 %).
 3. Choisissez **Piloter la charge via** : *Automatique*, *Appareil* ou *Prise*.
 4. Avec *Prise* : choisissez la prise sur laquelle est branché le chargeur.
@@ -24,19 +24,21 @@ Garde la batterie d’une tablette entre **20 % et 80 %**, pour qu’elle ne vie
 | le panneau est déconnecté 10 min (Prise) | la prise est allumée (batterie vide ?) |
 | vous désactivez l’automatisme | la charge est réactivée |
 
-<!-- help:limits -->
-<a id="limits"></a>
+## En détail
 
-## Automatisme batterie
+<!-- help:limits -->
+<details><summary>Automatisme batterie</summary>
+<a id="limits"></a>
 
 ![Automatisme batterie](../images/wiki/help/battery.fr.svg)
 
-Pour les écrans avec batterie en service continu (tablettes). La batterie oscille entre deux limites au lieu de rester à 100 %. En dessous de 10 %, l'écran charge toujours.
+Pour les écrans avec batterie en service continu (tablettes). La batterie oscille entre deux limites au lieu de rester à 100 %. En dessous de 10 %, l'écran charge toujours. La carte *Batterie* affiche le niveau, les limites sous forme de barre et la dernière commutation.
 
 Appareil : HA Panel coupe lui-même la charge dans l'appareil. Android ne le permet qu'avec root (accès complet au système) ; la plupart des tablettes ne l'ont pas. Prise : une prise commandée coupe l'alimentation. Automatique : appareil si possible, sinon prise.
 
-Allumer en cas de déconnexion : si l'écran ne répond plus (batterie vide ?), HA allume la prise après le délai. Désactiver l'automatisme réactive la charge.
+Si l'écran ne répond plus: si l'écran ne répond plus (batterie vide ?), HA allume la prise après le délai. Désactiver l'automatisme réactive la charge.
 
+</details>
 <!-- /help:limits -->
 
 <details>

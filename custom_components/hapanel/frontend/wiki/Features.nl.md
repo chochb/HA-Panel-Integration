@@ -6,10 +6,10 @@ Wat het display naast het dashboard biedt: hardware (relais, sensoren, knoppen),
 
 ![Gebied Hardware in HA Panel](../images/wiki/hardware-setup.nl.jpg)
 
-1. **HA Panel** › display › gebied **Hardware**.
+1. **HA Panel** › display › gebied **Hardware en aanwezigheid**, kaarten *Relais en ingangen*, *Sensoren en camera*, *Bluetooth*.
 2. **Relais en ingangen**: zet uit wat niet is aangesloten; de entiteiten verdwijnen.
-3. **Sensoren**: licht, nabijheid, temperatuur (met correctie), camera op tablets.
-4. **Overig**: Bluetooth-proxy; voeg daarna het ESPHome-apparaat toe dat HA vindt.
+3. **Sensoren en camera**: licht, nabijheid, temperatuur (met correctie), camera op tablets.
+4. **Bluetooth**: Bluetooth-proxy; voeg daarna het ESPHome-apparaat toe dat HA vindt.
 
 ![Gebied Spraakassistent in HA Panel](../images/wiki/voice-setup.nl.jpg)
 
@@ -31,12 +31,13 @@ Wat het display naast het dashboard biedt: hardware (relais, sensoren, knoppen),
 | dat antwoorden eerder beginnen | een assistent die streamt (LLM + streaming-TTS, bijv. HA Cloud of Piper) |
 | „Zet een pastatimer van 8 minuten” | werkt zodra spraak aan staat, zie [Timers](Notifications.nl.md#timers) |
 
+## In detail
+
 <!-- help:hardware -->
+<details><summary>Hardware</summary>
 <a id="hardware"></a>
 
-## Hardware
-
-Uitgeschakelde hardware wordt niet meer gelezen en de entiteiten verdwijnen uit HA: minder belasting en rommel. Een relais dat de thermostaat gebruikt, blijft vergrendeld.
+Uitgeschakelde hardware wordt niet meer gelezen en de entiteiten verdwijnen uit HA: minder belasting en rommel. Een relais dat de thermostaat gebruikt, blijft vergrendeld. Elke regel toont waarvoor de functie nu wordt gebruikt (bijv. lichtsensor regelt de helderheid, knoppen toegewezen).
 
 Welke regels er zijn, hangt af van het apparaat: Shelly-displays hebben relais, ingang en sensoren (X1 zonder nabijheid, X2 één relais); NSPanel Pro Gen1 licht en nabijheid, Gen2 ook 2 relais; tablets licht, nabijheid en camera.
 
@@ -44,22 +45,21 @@ Welke regels er zijn, hangt af van het apparaat: Shelly-displays hebben relais, 
 
 **Camera (beweging)**: de frontcamera herkent beweging op het display zelf, zonder beelden op te slaan of te versturen. HA krijgt alleen beweging ja/nee; het wekt zoals nabijheid.
 
+</details>
 <!-- /help:hardware -->
 
 <!-- help:voice -->
+<details><summary>Spraakassistent</summary>
 <a id="voice"></a>
-
-## Spraakassistent
 
 Het display luistert lokaal naar het activeringswoord en stuurt de spraak dan naar HA Assist (Instellingen › Spraakassistenten). De entiteit *Assistent* van het display kiest welke assistent antwoordt.
 
 Hogere gevoeligheid hoort zachtere of verdere spraak, maar slaat vaker per ongeluk aan. *Gepauzeerd* stopt luisteren, geluid en gloed zonder spraak uit te zetten; aankondigingen en timers werken door.
 
-<!-- /help:voice -->
-
 **Luidspreker** (kaart *Uitvoer*): spraakantwoorden en mededelingen via een mediaspeler in plaats van, of naast, het display. Vervolgvragen werken: het display luistert weer zodra de luidspreker klaar is. Geldt voor spraak via HA Panel en via ESPHome. Is de luidspreker niet bereikbaar, dan speelt het display het antwoord zelf. Bij Music Assistant-spelers kan het **aankondigingsgeluid** (ruim 2 s) uit, helemaal met *Nooit* of met *Niet bij spraakantwoorden* alleen voor spraakantwoorden: antwoorden beginnen dan eerder, aankondigingen houden hun geluid. Het einde van timers heeft een eigen regel *Geluid voor einde timer* in de kaart *Timer*.
 
-## In detail
+</details>
+<!-- /help:voice -->
 
 <details>
 <summary>Tweede activeringswoord, eigen woorden</summary>

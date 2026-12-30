@@ -9,8 +9,8 @@ Puedes volver en cualquier momento a la app original del dispositivo, desinstala
 ![Área Sistema en HA Panel](../images/wiki/stargate-setup.es.jpg)
 
 1. Abre **HA Panel** en la barra lateral, elige la pantalla, sección **Sistema**.
-2. Tarjeta *Mantenimiento remoto*, fila *Cambiar a …* (p. ej. *Cambiar a Shelly Stargate*, *Cambiar a eWeLink*): pulsa **Cambiar**. La app original pasa a ser la pantalla de inicio; HA Panel sigue instalado y en reposo. Para volver: **Cambiar a HA Panel**.
-3. Quitar HA Panel: tarjeta *Zona de peligro*, **Desinstalar** o, solo Shelly, **Restablecer valores de fábrica** (ver abajo).
+2. Tarjeta *Dejar el dispositivo*, fila *Cambiar a …* (p. ej. *Cambiar a Shelly Stargate*, *Cambiar a eWeLink*): pulsa **Cambiar**. La app original pasa a ser la pantalla de inicio; HA Panel sigue instalado y en reposo. Para volver: **Cambiar a HA Panel**.
+3. Quitar HA Panel: tarjeta *Dejar el dispositivo*, **Desinstalar** o, solo Shelly, **Restablecer valores de fábrica** (ver abajo).
 
 > [!NOTE]
 > Siempre hay exactamente una app como pantalla de inicio. HA Panel y la app original nunca funcionan a la vez en primer plano.
@@ -20,19 +20,21 @@ Puedes volver en cualquier momento a la app original del dispositivo, desinstala
 | Si … | entonces … |
 |---|---|
 | quieres probar otra vez la app original | **Cambiar a …**: reversible, los ajustes se quedan |
-| ya no quieres HA Panel en este dispositivo | **Desinstalar** (tarjeta *Zona de peligro*): los ajustes se guardan para más adelante |
+| ya no quieres HA Panel en este dispositivo | **Desinstalar** (tarjeta *Dejar el dispositivo*): los ajustes se guardan para más adelante |
 | una pantalla Shelly debe quedar como nueva | **Restablecer valores de fábrica**: desinstalar + reset de Shelly, se pierde el Wi-Fi |
 | hay automatizaciones con entidades de HA Panel mientras funciona Shelly | la reparación *«&lt;pantalla&gt; usa Shelly Stargate»* las lista |
 
-<!-- help:remote-maintenance -->
-<a id="remote-maintenance"></a>
+## En detalle
 
-## Mantenimiento remoto
+<!-- help:remote-maintenance -->
+<details><summary>Mantenimiento remoto</summary>
+<a id="remote-maintenance"></a>
 
 adb es el acceso de mantenimiento por red. HA Panel lo activa brevemente para la instalación y las actualizaciones y luego lo desactiva.
 
-HA Panel sigue instalado y en reposo. Puedes volver aquí en cualquier momento; adb sigue activo para ello. Desinstalar elimina la app por completo (Zona de peligro).
+HA Panel sigue instalado y en reposo. Puedes volver aquí en cualquier momento; adb sigue activo para ello. Desinstalar elimina la app por completo (Dejar el dispositivo).
 
+</details>
 <!-- /help:remote-maintenance -->
 
 <details>

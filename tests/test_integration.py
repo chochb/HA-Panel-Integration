@@ -913,6 +913,18 @@ async def test_adb_channel(hass: HomeAssistant, tmp_path, monkeypatch) -> None:
     state["v"] = "unreachable"
     with pytest.raises(ServiceValidationError):
         await installer.async_channel(hass, "198.51.100.9", "X2")
+    # ab 3.2.9a16: Abfrage steht am Display → bis zu 60 s auf „Zulassen“ warten
+    waits = []
+
+    async def check_wait(_hass, host, auth_timeout=1.0):
+        waits.append(auth_timeout)
+        return "ok" if auth_timeout >= 60 else "unauthorized"
+
+    monkeypatch.setattr(adb, "async_check", check_wait)
+    ch = await installer.async_channel(hass, "198.51.100.9", "X2")
+    assert isinstance(ch, installer._OwnAdb) and waits == [1.0, 60.0]
+    assert ir.async_get(hass).async_get_issue("hapanel", "adb_unauthorized_198.51.100.9") is None
+    monkeypatch.setattr(adb, "async_check", check)
     # Schlüssel wird beim ersten Bedarf erzeugt
     assert (await adb.async_public_key(hass)).startswith("QAAAA")
 
@@ -2568,7 +2580,7 @@ async def test_modes_timer_sound(hass: HomeAssistant, hass_ws_client) -> None:
     await _connect_mode(hass, hass_ws_client)
     assert all("voice_timer_sound" not in p["overrides"] for p in PRESETS)
     m = get_manager(hass)
-    assert any(i["key"] == "voice_timer_sound" and i["group"] == "sound" and "off" in i["options"] for i in m.catalog("az"))
+    assert any(i["key"] == "voice_timer_sound" and i["group"] == "timer" and "off" in i["options"] for i in m.catalog("az"))
     assert m.read("az", "voice_timer_sound") == "default"
 
     await m.async_activate("az", "dnd")
@@ -2626,6 +2638,135 @@ async def test_modes_timer_ring_at(hass: HomeAssistant, hass_ws_client) -> None:
     await m.async_activate("az", STANDARD)
     v = hub.devices["az"]["voice"]
     assert v["speaker_ring_volume"] == 0 and v["timer_ring"] == "short"
+
+
+async def test_modes_new_settings(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.2.9a17: neue Modus-Einstellungen (Abschnittsfelder, Live-Anzeige, Timer-Anwesenheit) setzen und zurückstellen."""
+    from custom_components.hapanel.devices import get_hub
+    from custom_components.hapanel.modes import GROUP, STANDARD, get_manager
+
+    await _setup(hass)
+    await _connect_mode(hass, hass_ws_client)
+    m = get_manager(hass)
+    assert GROUP["settings_access"] == "system" and GROUP["presence_absent"] == "screen" and "voice_assistant" not in GROUP
+    keys = {i["key"] for i in m.catalog("az")}
+    assert {"timer_end", "timer_edge", "live_mode"} <= keys
+    assert m.read("az", "timer_end") is True and m.read("az", "live_mode") == "bar"
+    await m.async_set_override("sleep", "timer_end", False, "az")
+    await m.async_set_override("sleep", "live_mode", "badge", "az")
+    await m.async_set_override("sleep", "timer_presence", "all", "az")
+    await m.async_activate("az", "sleep")
+    v = get_hub(hass).devices["az"]["voice"]
+    assert v["timer_end"] is False and v["timer_origin_presence"] is True and v["timer_mirror_presence"] is True
+    assert m.read("az", "live_mode") == "badge"
+    await m.async_activate("az", STANDARD)
+    assert m.read("az", "timer_end") is True and m.read("az", "live_mode") == "bar"
+    assert m.read("az", "timer_presence") in ("foreign", "never")
+
+
+async def test_persons_layer(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.2.9a18: Benutzer aus person.*, Ebene unter dem Modus (Standard < Benutzer < Modus), Entität + Aktion."""
+    from custom_components.hapanel.devices import get_hub
+    from custom_components.hapanel.ha_compat import display_device
+    from custom_components.hapanel.modes import GUEST, STANDARD, get_manager
+
+    hass.states.async_set("person.anna", "home", {"friendly_name": "Anna"})
+    await _setup(hass)
+    await _connect_mode(hass, hass_ws_client)
+    m = get_manager(hass)
+    assert [p["name"] for p in m.persons] == ["Anna"]
+    pid = m.persons[0]["id"]
+    assert pid.startswith("p_") and m.person("az") == GUEST
+    before = m.read("az", "theme_mode")
+    await m.async_set_override(pid, "theme_mode", "dark", "az")
+    await m.async_set_override(pid, "touch_sound", False, "az")  # kein P-Schlüssel → wirkt nicht
+    await m.async_set_person("az", pid)
+    assert m.read("az", "theme_mode") == "dark" and m.person_state("az")["name"] == "Anna"
+    # Modus gewinnt über Benutzer; endet der Modus, gilt wieder der Benutzerwert
+    await m.async_set_override("sleep", "theme_mode", "light", "az")
+    await m.async_activate("az", "sleep")
+    assert m.read("az", "theme_mode") == "light"
+    await m.async_activate("az", STANDARD)
+    assert m.read("az", "theme_mode") == "dark"
+    await m.async_set_person("az", GUEST)
+    assert m.read("az", "theme_mode") == before
+    assert not get_hub(hass).devices["az"]["op_mode"].get("base")
+    # Aktion und Anzeige
+    await hass.services.async_call("hapanel", "set_person", {"device_id": [display_device(hass, "az").id], "person": "Anna"}, blocking=True)
+    assert m.person("az") == pid
+    await m.async_set_indicator("az", {"show": "circle", "pos_dash": 4, "tap": "cycle"})
+    assert m.indicator("az")["show"] == "circle" and m.payload("az")["indicator"]["pos_dash"] == 4
+    assert {x["id"] for x in m.payload("az")["persons"]} == {GUEST, pid}
+    # ab 3.3.0a3: Standard heißt „Kein Benutzer“; none/guest/Gast gehen weiter, ein eigener Benutzer „Gast“ hat Vorrang
+    hass.config.language = "de"
+    assert m.person_options()[0] == "Kein Benutzer"
+    assert {m.person_by_name(x) for x in ("none", "guest", "Gast", "kein benutzer")} == {GUEST}
+    with pytest.raises(ValueError):
+        await m.async_save_person({"name": "Kein Benutzer"})
+    gid = (await m.async_save_person({"name": "Gast"}))["id"]
+    assert m.person_by_name("Gast") == gid and m.person_by_name("none") == GUEST
+    await hass.services.async_call("hapanel", "set_person", {"device_id": [display_device(hass, "az").id], "person": "none"}, blocking=True)
+    assert m.person("az") == GUEST
+
+
+async def test_modes_keep_standard_edit(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.3.0a1: Während ein Modus/Benutzer einen Wert setzt, in der Standard-Ansicht geändert → gilt nach dem Modus weiter."""
+    from custom_components.hapanel.modes import GUEST, STANDARD, get_manager
+
+    hass.states.async_set("person.anna", "home", {"friendly_name": "Anna"})
+    await _setup(hass)
+    await _connect_mode(hass, hass_ws_client)
+    m = get_manager(hass)
+    before = m.read("az", "theme_mode")
+    assert before != "dark"
+    await m.async_set_override("sleep", "theme_mode", "dark", "az")
+    # ohne Änderung: zurück auf den alten Standard
+    await m.async_activate("az", "sleep")
+    assert m.read("az", "theme_mode") == "dark"
+    await m.async_activate("az", STANDARD)
+    assert m.read("az", "theme_mode") == before
+    # Änderung während des Modus (Zeile in der Standard-Ansicht schreibt direkt) → neuer Standard
+    await m.async_activate("az", "sleep")
+    await m.write("az", "theme_mode", "light")
+    await m.async_activate("az", STANDARD)
+    assert m.read("az", "theme_mode") == "light"
+    assert not m.hub.devices["az"]["op_mode"].get("applied")
+    # gleiches beim Benutzer; Änderung des Werts in der Ebene selbst (override) zählt nicht als Standard-Änderung
+    pid = m.persons[0]["id"]
+    await m.async_set_override(pid, "theme_mode", "dark", "az")
+    await m.async_set_person("az", pid)
+    await m.async_set_override(pid, "theme_mode", "auto", "az")
+    assert m.read("az", "theme_mode") == "auto"
+    await m.async_set_person("az", GUEST)
+    assert m.read("az", "theme_mode") == "light"
+    # Anzeige: ohne gewählten Modus/Benutzer kein Symbol, außer „always“
+    assert m.indicator("az")["always"] is False
+    await m.async_set_indicator("az", {"always": True})
+    assert m.payload("az")["indicator"]["always"] is True
+
+
+async def test_person_image(hass: HomeAssistant, hass_ws_client) -> None:
+    """ab 3.3.0a2: Benutzerbild – Standard aus HA, eigenes Bild, nur Symbol; ungültige Werte abgelehnt."""
+    from custom_components.hapanel.modes import get_manager
+
+    hass.states.async_set("person.anna", "home", {"friendly_name": "Anna", "entity_picture": "/api/image/serve/ha1/512x512"})
+    await _setup(hass)
+    await _connect_mode(hass, hass_ws_client)
+    m = get_manager(hass)
+    p = m.persons[0]
+    assert m._picture(p) == "/api/image/serve/ha1/512x512"
+    await m.async_save_person({"id": p["id"], "image": "own"})
+    assert m._picture(p) == "/api/image/serve/ha1/512x512"  # noch kein eigenes Bild → HA
+    await m.async_save_person({"id": p["id"], "image": "own", "image_url": "/api/image/serve/own1/512x512"})
+    assert m._picture(p) == "/api/image/serve/own1/512x512"
+    assert m.payload("az")["persons"][1]["picture"] == "/api/image/serve/own1/512x512"
+    await m.async_save_person({"id": p["id"], "image": "icon"})
+    assert m._picture(p) is None
+    await m.async_save_person({"id": p["id"], "image": "ha"})
+    assert m._picture(p) == "/api/image/serve/ha1/512x512" and p["image_url"] == "/api/image/serve/own1/512x512"
+    for bad in ({"image": "x"}, {"image_url": "file:///etc/passwd"}):
+        with pytest.raises(ValueError):
+            await m.async_save_person({"id": p["id"], **bad})
 
 
 async def test_modes_schedule(hass: HomeAssistant, hass_ws_client) -> None:
@@ -2699,7 +2840,8 @@ async def test_modes_voice_pause_migration(hass: HomeAssistant) -> None:
     m = ModeManager(hass, hub)
     assert m.overrides("dnd", "a") == {"voice_sound": False, "voice_pause": True}
     assert m.overrides("sleep", "a") == {"brightness": 5, "voice_pause": True}
-    assert m.overrides("m1", "a") == {"voice_assistant": False}
+    # ab 3.2.9a17: Sprachassistent an/aus ist keine Modus-Einstellung mehr (bleibt gespeichert, wirkt nicht)
+    assert m.overrides("m1", "a") == {}
     assert hub.saved == 1
     m.overrides("dnd", "a")
     assert hub.saved == 1  # nur einmal
@@ -2826,6 +2968,35 @@ async def test_voice_ring_at_saved(hass: HomeAssistant, hass_ws_client) -> None:
         assert "timer_ring_at" not in v and v["timer_mirror_room"] is False
     await ws.send_json({"id": 99, "type": "hapanel/config/voice", "device_id": "az", "changes": {"timer_ring_at": "x"}})
     assert not (await ws.receive_json())["success"]
+
+
+async def test_adb_auth_timeout_is_unauthorized(hass: HomeAssistant, tmp_path, monkeypatch) -> None:
+    """ab 3.2.9a16: Läuft die Zeit nach dem Senden des Schlüssels ab, wartet die Abfrage am Display → unauthorized, nicht unreachable."""
+    from adb_shell import adb_device_async
+    from adb_shell.exceptions import TcpTimeoutException
+
+    from custom_components.hapanel import adb
+
+    hass.config.config_dir = str(tmp_path)
+
+    class Dev:
+        asks = True
+
+        def __init__(self, *a, **kw):
+            pass
+
+        async def connect(self, rsa_keys=None, auth_timeout_s=None, auth_callback=None):
+            if Dev.asks:
+                auth_callback(self)
+            raise TcpTimeoutException("Reading from 198.51.100.9:5555 timed out (1.0 seconds)")
+
+        async def close(self):
+            pass
+
+    monkeypatch.setattr(adb_device_async, "AdbDeviceTcpAsync", Dev)
+    assert await adb.async_check(hass, "198.51.100.9") == "unauthorized"
+    Dev.asks = False
+    assert await adb.async_check(hass, "198.51.100.9") == "unreachable"
 
 
 async def test_navigate_and_show_camera_services(hass: HomeAssistant, hass_ws_client) -> None:

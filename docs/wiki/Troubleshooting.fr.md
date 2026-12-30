@@ -3,7 +3,7 @@
 Cherchez votre problème ci-dessous. Chaque réponse commence par ce qu’il faut faire.
 
 > [!TIP]
-> Regardez d’abord **HA Panel › panneau › Système › Autotest**, et **Système › Historique** pour voir ce que le panneau a fait et pourquoi.
+> Regardez d’abord **HA Panel › panneau › Système › Vérifier et signaler un problème › Autotest**, et **Système › Vérifier et signaler un problème › Historique** pour voir ce que le panneau a fait et pourquoi.
 
 > [!NOTE]
 > Capteurs de diagnostic de l’écran (page de l’appareil › Diagnostic) : charge système, mémoire, CPU/RAM de l’app ainsi que **Stockage libre** et **Température CPU** (attribut *thermal_status* : none, light, moderate, severe … fourni par Android). Un stockage plein ou un CPU chaud expliquent bien des écrans lents ou qui plantent.
@@ -67,7 +67,7 @@ Désactivez l’entrée ESPHome de l’écran (*Paramètres › Appareils et ser
 <details>
 <summary>Réparation « autoriser l’accès adb sur le panneau »</summary>
 
-Confirmez « Autoriser le débogage USB ? » avec *Toujours autoriser*. Pas de demande : lancez l’action **HA Panel: Autoriser l'accès adb**. Une mise à jour de l’app qui échoue avec « le débogage USB n'est pas autorisé » a la même cause : un écran peut oublier l’autorisation, p. ex. après une mise à jour du firmware.
+Confirmez « Autoriser le débogage USB ? » avec *Toujours autoriser*. Pas de demande : lancez l’action **HA Panel: Autoriser l'accès adb**. Une mise à jour de l’app qui échoue avec « le débogage USB n'est pas autorisé » a la même cause : un écran peut oublier l’autorisation, p. ex. après une mise à jour du firmware. Lors d’une mise à jour de l’app ou d’un basculement, HA Panel attend jusqu’à 60 s que vous touchiez *Autoriser* et affiche la réparation correspondante.
 
 </details>
 
@@ -100,7 +100,7 @@ Shelly Stargate est une app système protégée qui continue de tourner en arri�
 HA Panel désactive à chaque connexion du panneau la luminosité automatique, l’assombrissement automatique et le réveil
 par radar de Stargate (Shelly RPC), et les rétablit quand vous revenez à Stargate. Il désactive aussi une seule fois,
 après l’installation ou le passage à HA Panel, la mise en veille d’Android (les anciennes valeurs sont conservées et
-remises au retour à Stargate ou à la désinstallation). *Extinction automatique* et l’écran de veille de HA Panel prennent le relais.
+remises au retour à Stargate ou à la désinstallation). *Écran éteint automatiquement* et l’écran de veille de HA Panel prennent le relais.
 
 </details>
 

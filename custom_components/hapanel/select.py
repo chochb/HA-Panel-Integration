@@ -22,7 +22,7 @@ from .screen import ZOOM_MAX_PCT, ZOOM_MIN_CSS, ZOOM_MIN_PCT, ZOOM_STEP_PCT, Scr
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), OpModeSelect(hub, dev_id), ZoomSelect(hub, dev_id), ProximitySelect(hub, dev_id), NotificationSelect(hub, dev_id),
+    await async_setup_display_platform(hass, entry, async_add_entities, lambda hub, dev_id: [DashboardSelect(hub, dev_id), ThemeSelect(hub, dev_id), ModeSelect(hub, dev_id), OpModeSelect(hub, dev_id), PersonSelect(hub, dev_id), ZoomSelect(hub, dev_id), ProximitySelect(hub, dev_id), NotificationSelect(hub, dev_id),
                                                                                          VoicePipelineSelect(hub, dev_id), VoicePipelineSelect2(hub, dev_id), UpdateChannelSelect(hub, dev_id)]
                                        + config_entities.entities(hub, dev_id, "select"))
 
@@ -235,6 +235,47 @@ class OpModeSelect(DisplayEntity, SelectEntity):
             raise HomeAssistantError(f"Unbekannter Modus {option}")
         source = "manual" if self._context and self._context.user_id else "automation"
         await m.async_activate(self.dev_id, mode_id, source)
+
+
+class PersonSelect(DisplayEntity, SelectEntity):
+    """ab 3.2.9a18: Benutzer am Display (Kein Benutzer = Display-Standard); Optionen = Namen, nutzbar für Dashboard-Sichtbarkeit."""
+
+    _attr_icon = "mdi:account-switch-outline"
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "person")
+
+    @property
+    def options(self) -> list[str]:
+        from .modes import get_manager
+
+        return get_manager(self.hass).person_options()
+
+    @property
+    def current_option(self) -> str | None:
+        from .modes import get_manager
+
+        m = get_manager(self.hass)
+        return m.person_name(m.person(self.dev_id))
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        from .modes import get_manager
+
+        m = get_manager(self.hass)
+        st = m.person_state(self.dev_id)
+        p = m.get(st["id"]) or {}
+        return {"benutzer_id": st["id"], "person": p.get("entity"), "quelle": st["source"], "seit": st["since"]}
+
+    async def async_select_option(self, option: str) -> None:
+        from .modes import get_manager
+
+        m = get_manager(self.hass)
+        pid = m.person_by_name(option)
+        if pid is None:
+            raise HomeAssistantError(f"Unbekannter Benutzer {option}")
+        source = "manual" if self._context and self._context.user_id else "automation"
+        await m.async_set_person(self.dev_id, pid, source)
 
 
 class ZoomSelect(ScreenEntity, SelectEntity):

@@ -10,41 +10,46 @@ Wenn niemand das Display berührt, zeigt es eine Uhr, Fotos oder eine Dashboard-
 
 1. **HA Panel** in der HA-Seitenleiste › Display wählen › Bereich **Bildschirmschoner**.
 2. **Bildschirmschoner** einschalten.
-3. **Zeit bis Schoner** einstellen und den Inhalt wählen: **Uhr und Infos**, **Fotos mit Uhr** oder **Dashboard-Seite**.
-4. Kachel antippen und festlegen, was erscheint: **Uhr**, **Wetter**, **Info-Entitäten**, **Wiedergabe**, **Termine & To-dos**.
+3. **Hintergrund** wählen: **Schwarz**, **Fotos** oder **Dashboard-Seite**. Wann er kommt und wie hell er ist: **Bildschirm**.
+4. **Vorschau › Ansehen** lässt das Display den Schoner unsichtbar aufbauen und schickt ein Bild. Gespeichert wird nichts.
 
-**Vorschau › Schoner ansehen** lässt das Display den Schoner unsichtbar aufbauen und schickt ein Bild. Gespeichert wird nichts.
+![Karte Inhalte im Bereich Bildschirmschoner](../images/wiki/saver-content.de.jpg)
+
+Was er zeigt, legt die Karte **Inhalte** fest: je Zeile **Bearbeiten** antippen, für **Uhr**, **Wetter**, **Infos**, **Wiedergabe**, **Termine & To-dos**.
 
 ## Typische Fälle
 
 | Ich möchte … | Einstellung |
 |---|---|
-| das Wetter draußen als Bild | *Fotos mit Uhr* › Fotos › **Wetter**, *Bewegtes Wetter* an |
+| das Wetter draußen als Bild | *Fotos* › Fotos › **Wetter**, *Bewegtes Wetter* an |
 | ruhige Video-Loops wie ein TV-Schoner | Fotos › **Ambient** (kostenloser Pixabay-Schlüssel) |
 | Natur- oder Stadtfotos | Fotos › **Motiv** (kostenloser Pixabay-Schlüssel) |
 | eigene Fotos (HA-Medien, Immich, Google Fotos) | Fotos › **Eigene** › Medienordner |
 | Kameras im Ruhezustand | Fotos › **Bildentitäten** (bis 8, wechselnd oder Raster) |
-| Termine und To-dos | Kachel **Termine & To-dos** |
-| großes Cover und Tasten, während Musik läuft | Kachel **Wiedergabe** › *Ansicht „Wiedergabe läuft“* |
+| Termine und To-dos | Inhalte › **Termine & To-dos** |
+| großes Cover und Tasten, während Musik läuft | Inhalte › **Wiedergabe** › *Große Ansicht* › *Ansicht „Wiedergabe läuft“* |
 | den Schoner per Automation | `switch.<display>_screensaver` an (gehalten, siehe [Bildschirmsteuerung](Screen.md)) |
 
-Im Schoner: links/rechts wischen = nächstes/voriges Foto, hoch = Dashboard, runter = Bildschirm aus, doppelt tippen = Pause. Ändern unter **Gesten im Schoner**.
+Im Schoner: links/rechts wischen = nächstes/voriges Foto, hoch = Dashboard, runter = Bildschirm aus, doppelt tippen = Pause. Ändern unter **Tippen und Wischen im Schoner**.
+
+## Im Detail
 
 <!-- help:screensaver -->
+<details><summary>Bildschirmschoner</summary>
 <a id="screensaver"></a>
 
-## Bildschirmschoner
+Der Schoner ersetzt nach der Wartezeit das Dashboard. *Hintergrund*: **Schwarz** (Uhr und Infos auf Schwarz), **Fotos** (Uhr und Infos auf Fotos) oder eine gedimmte **Dashboard-Seite**. Eine Berührung führt zum Dashboard.
 
-![Bildschirmschoner](../images/wiki/help/timeline.de.svg)
+*Wetter* gilt für alles im Schoner: Wetter-Infos, Wetterfotos und bewegtes Wetter. *Bewegtes Wetter* lässt das Wetter hinter einer Glasscheibe spielen. *Vorschau › Ansehen* lässt das Display den Schoner unsichtbar aufbauen und schickt ein Bild; *Alle Fotos* zeigt die Fotos, aus denen es wählt.
 
-Nach *Zeit bis Schoner* ohne Berührung ersetzt der Schoner das Dashboard. Wann der Bildschirm danach ausgeht, steht unter **Bildschirm › Zeitablauf**. Info-Entitäten zeigen z. B. den nächsten Termin oder Sensorwerte; Mediaplayer erscheinen nur, während sie spielen. ↑/↓ neben einer Entität ändert die Reihenfolge.
+Wann der Schoner kommt, wie hell er ist und wann der Bildschirm danach ausgeht: Bereich **Bildschirm**.
 
+</details>
 <!-- /help:screensaver -->
 
 <!-- help:photos -->
+<details><summary>Fotos</summary>
 <a id="photos"></a>
-
-## Fotos
 
 ![Karte Fotos](../images/wiki/saver-photos.de.jpg)
 
@@ -54,15 +59,36 @@ Fotos kommen aus **einer** Quelle:
 |---|---|
 | Wetter | Fotos zum aktuellen Wetter (HA-Panel-Fotos oder Pixabay), wahlweise mit bewegtem Wetter |
 | Motiv | Pixabay-Fotos zu gewählten Themen: Natur, Landschaft, Berge, Meer, Wald, Blumen, Stadt, Himmel |
-| Eigene | Medienordner aus HA (auch Immich oder Google Fotos über HA); Bild-URL unter *Weitere Quellen* |
+| Eigene | Medienordner aus HA (auch Immich oder Google Fotos über HA); Bild-URL unter *Fotos* |
 | Bildentitäten | bis 8 `image.`- / `camera.`-Entitäten, wechselnd oder als Raster |
 | Ambient | Video-Loops und/oder Standbilder (Wolken, Meer, Wald, Berge, Luftaufnahmen, Sternenhimmel, Weltall, Wasserfall) |
 
-**Bildwechsel**: nach Zeit, bei Tageszeit- und bei Wetterwechsel, frei kombinierbar. Ohne Auslöser bleibt das erste Foto. **Vorschau › Fotos ansehen** zeigt die Fotos, aus denen das Display wählt, mit Grund (Wetter, Tageszeit, Jahreszeit, Motiv).
+**Bildwechsel**: nach Zeit, bei Tageszeit- und bei Wetterwechsel, frei kombinierbar. Ohne Auslöser bleibt das erste Foto. **Vorschau › Alle Fotos** zeigt die Fotos, aus denen das Display wählt, mit Grund (Wetter, Tageszeit, Jahreszeit, Motiv).
 
+</details>
 <!-- /help:photos -->
 
-## Im Detail
+<!-- help:contents -->
+<details><summary>Inhalte</summary>
+<a id="contents"></a>
+
+Je Inhalt eine Zeile mit Kurzfassung; **Bearbeiten** öffnet die Einstellungen: *Uhr*, *Wetter*, *Infos* (Info-Entitäten), *Wiedergabe*, *Termine & To-dos*. Mediaplayer erscheinen nur, während sie spielen.
+
+*Live-Aktivitäten* zeigt Timer und laufende Vorgänge auch im Schoner (*Einzeilig*, *Modus-Symbol*). *Modus und Benutzer* zeigt das Symbol aus *Benutzer und Modi › Am Display* auch im Schoner: als Kreis ist es ein Feld der Anordnung (*Position*, *Größe*, überdeckt nichts), als Badge steht es vorn in der Badge-Leiste. *Lage und Größe › Zurücksetzen* stellt die Vorgabe her. *Einbrennschutz* verschiebt den Inhalt jede Minute (nur für OLED).
+
+</details>
+<!-- /help:contents -->
+
+<!-- help:touch -->
+<details><summary>Tippen und Wischen im Schoner</summary>
+<a id="touch"></a>
+
+*Gesten* (ab Werk): links/rechts wischen = nächstes/voriges Foto, hoch = Dashboard, runter = Bildschirm aus, doppelt tippen = Pause. Sie stehen jetzt in der gemeinsamen Gestenliste: **Wischen und Doppeltippen › Gesten und Tasten**. Dort gibt es im Schoner alle Aktionen (auch Ansicht, Entität, Skript) und Wischen mit 2 oder 3 Fingern; „Nur Ereignis“ meldet die Geste mit ihrem Namen an die Entität *Geste*.
+
+*Tippen auf Wetter*, *Tippen auf Wiedergabe* und *Tippen auf Live-Aktivität* legen fest, was ein Tippen auf diesen Inhalt tut. Tippen daneben beendet den Schoner.
+
+</details>
+<!-- /help:touch -->
 
 <details>
 <summary>Bewegtes Wetter hinter Glas</summary>
@@ -110,7 +136,7 @@ Der Tag folgt dem Sonnenstand in 6 Stufen: Nacht, Morgendämmerung, Sonnenaufgan
 <details>
 <summary>Wetter und Wetterstation</summary>
 
-Kachel **Wetter**: die Wetter-Entität für Foto, Animation und Vorhersage. Wahlweise Sensoren der eigenen **Wetterstation**:
+Inhalte › **Wetter**: die Wetter-Entität für Foto, Animation und Vorhersage. Wahlweise Sensoren der eigenen **Wetterstation**:
 
 | Sensor | Wirkung |
 |---|---|
@@ -127,10 +153,13 @@ Ist ein Sensor nicht verfügbar, gilt die Wetter-Entität.
 
 Bis 8 Kalender und 8 To-do-Listen je Display, jeder Eintrag mit Symbol, Titel und Zeit.
 
+Das Fenster hat fünf Teile: *Kalender und Listen* (zugeklappt, **Ändern** zeigt die Auswahl), *Anzeigezeit* (nur die Zeilen, die zu den gewählten Quellen passen), *Je Kalender / Liste* (eine Zeile je Quelle, **Ändern** öffnet ihre eigenen Werte), *Darstellung* und *Anordnung*.
+
 | Einstellung | Wirkung |
 |---|---|
 | Vorher / Nachher anzeigen | wie lange vor dem Beginn und nach dem Ende ein Eintrag erscheint (Vorgabe 1 h vorher) |
 | Anzeigen bis | *Ende* oder *Beginn* des Termins |
+| Tage voraus | wie weit voraus Termine geladen werden (Vorgabe 7) |
 | Überfällige behalten | überfällige To-dos bleiben bis erledigt (ab Werk an) |
 | To-dos ohne Datum | ab Werk aus |
 | Je Kalender / Liste | eigene Werte, auch **Alle anstehenden** |
@@ -144,12 +173,15 @@ Eine Zeile in der Beschreibung überschreibt die Zeiten für einen Eintrag: `[an
 <details>
 <summary>Ansicht „Wiedergabe läuft“</summary>
 
+Im Fenster **Wiedergabe** gibt es drei Reiter: *Beide* (Player, Inhalt und Cover – gilt für Widget und große Ansicht), *Widget* (Anordnung der kleinen Zeile im Schoner) und *Große Ansicht* (alles unten).
+
 Während ein gewählter Player spielt, zeigt der Schoner großes Cover, Titel, Interpret, Fortschritt und Tasten.
 
 | Einstellung | Wirkung |
 |---|---|
 | Hintergrund | *Cover-Farbe* (Verlauf) oder *Schoner-Foto* (Foto und Wetter hinter Glas, *Glas abdunkeln*, *Cover-Verlauf*) |
 | Position Uhr / Wetter | oben oder unten, links, Mitte oder rechts |
+| Modus und Benutzer | Symbol aus *Benutzer und Modi › Am Display* auch hier: Kreis in Badge-Größe neben den Live-Badges (nie über Cover, Titel oder Tasten), Badge in der Badge-Leiste; ab Werk aus |
 | Bei Wiedergabe automatisch einschalten | bei Wiedergabestart (Display an und 10 s unberührt), ab Werk aus |
 | Auslösen durch / Nur bei Apps | welche Player oder Apps (z. B. Spotify auf Apple TV) es zeigen |
 | Radio, Playlist, Album | Sender, Playlist oder Album am Cover als Badge oder Mini-Cover; Tippen öffnet „Medien durchsuchen“ |
@@ -172,7 +204,7 @@ Die gewählte Seite bleibt sichtbar, gedimmt.
 <summary>Helligkeit, Anordnung, Lesbarkeit</summary>
 
 - **Helligkeit im Schoner**: 0 = wie im Dashboard.
-- **Anordnung**: Lage und Größe jedes Inhalts stehen in seiner Kachel (*Anordnung*); Karte **Anordnung › Zurücksetzen** stellt die Vorgabe her. **Einbrennschutz** verschiebt den Inhalt jede Minute (nur für OLED).
+- **Anordnung**: Lage und Größe jedes Inhalts stehen in seiner Kachel (*Anordnung*); *Inhalte* › **Lage und Größe › Zurücksetzen** stellt die Vorgabe her. **Einbrennschutz** verschiebt den Inhalt jede Minute (nur für OLED).
 - **Lesbarkeit**: die Hinterlegung hinter Uhr und Infos passt sich hellen Fotos an.
 - **Bildwechsel › Übergang**: Überblenden, Überblenden mit langsamem Zoom, harter Schnitt; 200–5000 ms.
 

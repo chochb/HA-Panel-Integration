@@ -26,6 +26,8 @@ HA Panel usa su propio usuario restringido de Home Assistant, una clave por pant
 | un ID conocido se conecta sin clave | reparación *«inicio de sesión sin clave válida»*; la pantalla conectada sigue conectada |
 | rechazas una pantalla | no se vuelve a ofrecer hasta reiniciar Home Assistant |
 
+## En detalle
+
 <details>
 <summary>Usuario de Home Assistant y tokens</summary>
 

@@ -2,28 +2,38 @@
 
 Send messages, progress bars, countdowns and cards to a display, like to the Home Assistant Companion App. Timers from voice, gestures or automations appear the same way.
 
+![Live activities on the display](../images/wiki/a/a-live.webp)
+
+1. **Live activity** with progress, e.g. the washing machine; the same `tag` updates it.
+2. **Notification** with time; swipe it away.
+3. **Edge glow** at the top, e.g. when a timer ends.
+
 ![A live activity is swiped away and keeps running as a pulsing badge](../images/wiki/live-badges.svg)
 
 <a id="quick-start"></a>
+
 ## Set it up
 
-![Area Timers & live activities in HA Panel](../images/wiki/badges-setup.jpg)
+![Area Live activities and badges in HA Panel](../images/wiki/badges-setup.jpg)
 
-1. **HA Panel** › display › area **Timers & live activities**.
-2. Card **Timer**: what tapping a timer does, sound and message when it ends.
-3. Card **Live badges**: live activities as a bar or badge, only when someone is there.
-4. Send a first message with the action `notify.hapanel_<display>` (several displays or areas: `hapanel.notify`):
-   ```yaml
-   action: notify.hapanel_kitchen
-   data:
-     title: Front door
-     message: Someone rang the bell
-     data:
-       tag: doorbell
-       notification_icon: mdi:doorbell
-   ```
-5. Send again with the same `tag` to update it; `message: clear_notification` (with the `tag`) removes it.
-6. No YAML? Create a script from the [blueprint](#blueprint).
+1. **HA Panel** › display › area **Live activities and badges**.
+2. **Live activities**: bar or badge, tapping, only when someone is there.
+3. **Badges in the dashboard**: on which views and where in the row.
+4. **Notifications from Home Assistant**: ready-made templates for notification, doorbell and question, no YAML needed ([blueprints](#blueprint)).
+
+The first message in YAML uses the action `notify.hapanel_<display>` (several displays or areas: `hapanel.notify`):
+
+```yaml
+action: notify.hapanel_kitchen
+data:
+  title: Front door
+  message: Someone rang the bell
+  data:
+    tag: doorbell
+    notification_icon: mdi:doorbell
+```
+
+Send again with the same `tag` to update it; `message: clear_notification` (with the `tag`) removes it. Timers have their own area, see [Timers](#timers).
 
 Automations written for `notify.mobile_app_*` work with few or no changes.
 
@@ -40,8 +50,10 @@ Automations written for `notify.mobile_app_*` work with few or no changes.
 | a view or the door camera to come up when someone rings | `hapanel.navigate` or `hapanel.show_camera`, see [below](#navigate-camera) |
 | quiet for a while | hold a notification › mute, or a [mode](Modes.md) |
 
+## In detail
+
+<details><summary>Show a view or a camera from an automation</summary>
 <a id="navigate-camera"></a>
-## Show a view or a camera from an automation
 
 Two actions (integration 3.2.9, app 3.4.8) for displays or areas. Both turn the screen on.
 
@@ -64,8 +76,10 @@ data:
 
 `show_camera` keeps the dashboard as it is underneath. Tapping the picture closes it. A new call replaces the picture; `notify` with message `clear_notification` and the same `tag` closes it, e.g. when the door was opened. The picture comes over HLS like in camera cards, so a few seconds behind live.
 
+</details>
+
+<details><summary>Blueprints: without YAML</summary>
 <a id="blueprint"></a>
-## Blueprints: without YAML
 
 The integration installs these blueprints by itself (*Settings › Automations & scenes › Blueprints*, [open](https://my.home-assistant.io/redirect/blueprints/)):
 
@@ -76,12 +90,14 @@ The integration installs these blueprints by itself (*Settings › Automations &
 | **HA Panel – Frage an die Displays** | automation | question with up to three answers, each runs a script |
 | **HA Panel – Timer** | automation | starts timers (button, remote, time) and/or reacts to timers that ended |
 
-In **HA Panel** every blueprint is also listed where you need it: area **Timers & live activities**, card **Blueprints** (notification, doorbell, question) and card **Timer** (row *Blueprint*). The row shows whether it is in use; *Open* goes to the blueprints in Home Assistant, *Show* lists the automations or scripts already using it.
+In **HA Panel** every template is also listed where you need it: area **Live activities and badges**, card **Notifications from Home Assistant** (notification, doorbell, question), and area **Timer**, card *Start timers* (row *From automations*). The row shows whether it is in use; *Open* goes to the blueprints in Home Assistant, *Show* lists the automations or scripts already using it.
 
 Text fields accept templates, e.g. `{{ states('sensor.washer_remaining') }}`. Blueprint missing? Restart Home Assistant or [import it](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
+</details>
+
+<details><summary>Live activities</summary>
 <a id="live-activities"></a>
-## Live activities
 
 ```yaml
 action: notify.hapanel_kitchen
@@ -108,30 +124,35 @@ data:
 
 Without `timeout` and `end_when`, a live activity ends 8 hours after its last update. Sent to several displays, each decides how to show it (badge, screensaver, [presence](Presence.md)).
 
+</details>
+
+<details><summary>Timers</summary>
 <a id="voice-timers"></a>
 <a id="timers"></a>
-## Timers
 
 Every display has a timer list (`timer_list.<display>_timers`, Home Assistant 2026.12+). All timers go there: voice (*“Set a pizza timer for 5 minutes”*), gesture or key *Start timer*, the display's settings page, `timer_list.create_timer` and `hapanel.start_timer`. They also show in timer cards and on phones. Without a timer list or connection the app runs a local timer.
 
-Cards **Timer · Display**, **Timer · Ringing** and **Timer · Starting** in *Timers & live activities*:
+![Area Timer in HA Panel](../images/wiki/timer-setup.jpg)
+
+1. **HA Panel** › display › area **Timer**.
+2. **Start timers**: by voice, gesture, button or from automations.
+3. **Which timers**: timers of other displays and services, how they appear, tapping the timer.
+4. **When it ends**: message and edge glow, ringtone, duration and volume, ring only when someone is there.
+
+The settings in detail:
 
 | Setting | Effect |
 |---|---|
 | Tap on the timer | *Show buttons* (+5 min, time left, pause/resume, stop), *Card as pop-up*, *Open page* or *More info* |
-| Show timers of other displays | same live activity with the display name; buttons act where the timer runs |
+| Timers of other displays | same live activity with the display name; buttons act where the timer runs |
 | Timers of other services | timers that don't come from HA Panel, e.g. timer helpers, Google Home or Alexa timers, appliance end times; see [below](#timers-of-other-services) |
-| Ring only when someone is present | for timers of other displays: rings here (and on this display's speaker) only if the display's presence sees someone; otherwise the end message comes silently and starts ringing when someone enters while it still rings. Without presence: as set. The display the timer ran on always rings |
-| Own timers: ring here only when someone is present | for timers started on this display: if presence reports nobody here, this display and its speaker stay silent – but only if at least one other display rings because someone is there; otherwise it rings here as usual (fallback). Someone entering while it still rings makes it ring here too. Timers the app starts without Home Assistant always ring here. Off by default |
-| Announce the room | for timers of other displays: this display's speaker also says where the timer ran (“The Pizza timer in the Kitchen is done”); room = the display's area, otherwise its name |
-| Notification when a timer ends | end message on the display; confirming it clears it everywhere |
+| Message on the display | end message on the display; confirming it clears it everywhere; Edge glow: the screen edge pulses |
 | Rings on | *Nowhere* (only the message, e.g. when an automation handles the sound), *Display*, *Speaker* (the display stays quiet; if the speaker is unreachable, the display rings) or *Both*. With *Speaker* and *Both* the **Speaker** follows below (preselected from the music screensaver). Can be set per [mode](Modes.md) (e.g. *Sleep*: *Nowhere*); by default timers ring in every mode |
 | Ringtone | one sound for display and speaker: system sound, alarm, the voice-assistant tones, the ringtones **Oxygen … Argon** (Android) and **Voice PE**, or your **own sound file** (`/local/…`, `/media/…`). The ringtones sound the same everywhere; with the others the speaker plays a chime. *Listen* plays it |
 | Ring duration | short (3×), 30 s, 1, 2 or 5 min, or until confirmed (max. 10 min); display and speaker |
-| Edge glow when a timer ends | the screen edge pulses |
-| Announce timer name | the speaker rings and also says “The … timer is done”; the ringing gets quieter during the announcement. No Music Assistant chime before the ringing |
+| Announce | *Name*: the speaker rings and also says “The … timer is done”; the ringing gets quieter during the announcement. No Music Assistant chime before the ringing · *Name + room*: for timers of other displays: this display's speaker also says where the timer ran (“The Pizza timer in the Kitchen is done”); room = the display's area, otherwise its name |
+| Only ring when someone is here | *Others*: for timers of other displays: rings here (and on this display's speaker) only if the display's presence sees someone; otherwise the end message comes silently and starts ringing when someone enters while it still rings. Without presence: as set. The display the timer ran on always rings · *All*: for timers started on this display: if presence reports nobody here, this display and its speaker stay silent – but only if at least one other display rings because someone is there; otherwise it rings here as usual (fallback). Someone entering while it still rings makes it ring here too. Timers the app starts without Home Assistant always ring here. Off by default |
 | Ring volume | speaker volume while it rings (20–100 %). Afterwards HA Panel restores the previous volume, also after stopping on the display, by voice or with Siri; music that was playing continues at the old volume. Default: same as player |
-| Start without voice | start a timer right here |
 
 **Stop the ringing:** tap or swipe away the end message on any display, say the wake word or **“Stop”** while it rings (no wake word needed, like the Voice PE), or stop the speaker – e.g. *“Siri, stop”* on a HomePod. Either way it goes quiet on every display and speaker.
 
@@ -148,34 +169,41 @@ Under **Timers of other services** you pick timer entities per display (timer he
 | Timer helper `timer.*` | helpers, automations | pause/resume, +5 min, time left, stop |
 | Timer list `timer_list.*` | Voice PE, ESPHome satellites, other integrations (HA 2026.12+) | whatever the list supports |
 | Timer list in an attribute | Google Home `sensor.<room>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | none; Google: stop |
-| End time or time left | timestamp sensors (dishwasher, oven programme end), duration sensors, entities with `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | none; optional own stop action. Only via *Take over from dashboard cards* |
+| End time or time left | timestamp sensors (dishwasher, oven programme end), duration sensors, entities with `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | none; optional own stop action. Only via *Find appliance timers* |
 
-**Take over from dashboard cards** collects these entities from your dashboards, including the settings of the [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). A timer counts as finished when it disappears at its end time or the service reports it ringing; if it disappears earlier it was cancelled. Timer lists of HA Panel displays are not offered here, they come via *Show timers of other displays*.
+**Find appliance timers** collects these entities from your dashboards, including the settings of the [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). A timer counts as finished when it disappears at its end time or the service reports it ringing; if it disappears earlier it was cancelled. Timer lists of HA Panel displays are not offered here, they come via *Show timers of other displays*.
+
+</details>
 
 <!-- help:live-badges -->
+<details><summary>Live badges</summary>
 <a id="live-badges"></a>
 
-## Live badges
-
 ![Live badges](../images/wiki/help/badges.svg)
+
+![Live activity as a badge](../images/wiki/a/a-live-badges.webp)
+
+1. **As a badge**: the same activity sits in the badge row (percent or time left).
+2. The **dashboard's badges** stay next to it; *Badges in the dashboard* sets where live badges slot in.
 
 Live activities such as laundry or playback appear as glowing bars at the edge. Swiping them away collapses them into badges in the view's badge row.
 
 *Placement* controls where live badges sit among existing badges: before, centered or after. Choose all views or selected views. A badge row is created on views without one and hidden when there is no live activity.
 
-<!-- /help:live-badges -->
-
 | Setting | Options |
 |---|---|
-| Show live activity | **As bar** (large at the top, swipe makes it a badge) or **As badge** |
-| Only when present | hide while nobody is in the room ([Presence](Presence.md)) |
+| Show as | **As bar** (large at the top, swipe makes it a badge) or **As badge** |
+| Only show when someone is here | hide while nobody is in the room ([Presence](Presence.md)) |
 | In the screensaver | live activities as badges on the screensaver; *Mode icon* shows the active mode |
-| Badge bar | views, show badge row, placement |
+| Badges in the dashboard | views, show badge row, placement |
 | Tapping a badge | **Open activity** (hold opens card/entity) or **Open entity** (swapped) |
 
+</details>
+<!-- /help:live-badges -->
+
+<details><summary>Tap, hold and cards</summary>
 <a id="tap-and-hold"></a>
 <a id="cards"></a>
-## Tap, hold and cards
 
 One rule for banners, live activities and live badges: **`tap_action` / `hold_action` first, then `card`, then `entity_id`** (more info). Holding a banner without `hold_action` opens the mute menu.
 
@@ -192,7 +220,7 @@ data:
     entity: camera.front_door
 ```
 
-## In detail
+</details>
 
 <a id="all-fields"></a>
 <details>

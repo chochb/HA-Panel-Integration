@@ -26,6 +26,8 @@ HA Panel używa własnego ograniczonego użytkownika Home Assistant, klucza na k
 | znane ID łączy się bez klucza | naprawa *„logowanie bez ważnego klucza”*; połączony wyświetlacz pozostaje połączony |
 | odrzucasz wyświetlacz | nie jest ponownie oferowany do restartu Home Assistant |
 
+## Szczegóły
+
 <details>
 <summary>Użytkownik Home Assistant i tokeny</summary>
 
