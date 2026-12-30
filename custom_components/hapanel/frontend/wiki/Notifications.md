@@ -37,7 +37,32 @@ Automations written for `notify.mobile_app_*` work with few or no changes.
 | the activity not to cover the dashboard | `badge: true` (live badge) |
 | it to end by itself | `end_when` with the end states |
 | a kitchen timer without voice | gesture/key *Start timer*, or `hapanel.start_timer` |
+| a view or the door camera to come up when someone rings | `hapanel.navigate` or `hapanel.show_camera`, see [below](#navigate-camera) |
 | quiet for a while | hold a notification › mute, or a [mode](Modes.md) |
+
+<a id="navigate-camera"></a>
+## Show a view or a camera from an automation
+
+Two actions (integration 3.2.9b1, app 3.4.8b3) for displays or areas. Both turn the screen on.
+
+```yaml
+# open a view, back to where the display was after 2 minutes
+action: hapanel.navigate
+data:
+  device_id: <display>
+  path: /dashboard-home/security   # or just "security" for a view of the display's dashboard
+  return_after: "00:02:00"
+
+# live camera full screen over the current view
+action: hapanel.show_camera
+data:
+  area_id: hallway
+  entity_id: camera.doorbell
+  duration: "00:02:00"   # optional, without it the picture stays until tapped
+  tag: door              # optional
+```
+
+`show_camera` keeps the dashboard as it is underneath. Tapping the picture closes it. A new call replaces the picture; `notify` with message `clear_notification` and the same `tag` closes it, e.g. when the door was opened. The picture comes over HLS like in camera cards, so a few seconds behind live.
 
 <a id="blueprint"></a>
 ## Blueprints: without YAML
