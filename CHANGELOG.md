@@ -2,6 +2,26 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.2.9
+
+**Who's at the door?** – *Camera and views on command, louder answers, compass and horizon.*
+
+Stable release of 3.2.9b1. Works with app 3.3.4 and later; the two new actions and the speech gain need app 3.4.8, app 3.4.8 recommended.
+
+### New features
+
+- **Action `hapanel.show_camera`** ([#73](https://github.com/chochb/HA-Panel-Integration/issues/73)): live camera picture full screen over the current view on displays or areas, screen on – e.g. the door camera when someone rings. Optional `duration` and `tag`; tapping closes it, and `notify` with `clear_notification` and the same tag closes it too.
+- **Action `hapanel.navigate`** ([#72](https://github.com/chochb/HA-Panel-Integration/issues/72)): opens a view on displays or areas from an automation; optional `return_after` goes back to where the display was.
+
+### Improvements
+
+- **Louder voice replies per display** ([#74](https://github.com/chochb/HA-Panel-Integration/pull/74), thanks @swglitch): *Voice assistant › Output*, 0–15 dB per display for voice replies and announcements, sent to the app as `display_gain_db`; also copied with the display's settings.
+- Wiki *Supported cards*: `custom:compass-card` and `custom:horizon-card` added; *Notifications* explains both new actions with an example.
+
+### Changes
+
+- **simon42 M3 variant no longer supported:** the private test fork `custom:simon42-m3-dashboard` (cards `simon42-m3-*`) is no longer recognised. The original simon42 Dashboard Strategy works as before.
+
 ## 3.2.9b1
 
 Beta. Based on stable 3.2.8. The new actions and the speech gain need app 3.4.8b3.

@@ -43,7 +43,7 @@ Automations written for `notify.mobile_app_*` work with few or no changes.
 <a id="navigate-camera"></a>
 ## Show a view or a camera from an automation
 
-Two actions (integration 3.2.9b1, app 3.4.8b3) for displays or areas. Both turn the screen on.
+Two actions (integration 3.2.9, app 3.4.8) for displays or areas. Both turn the screen on.
 
 ```yaml
 # open a view, back to where the display was after 2 minutes

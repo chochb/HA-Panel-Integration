@@ -51,7 +51,7 @@ HA Panel draws **213 card types** natively: Home Assistant cards, popular HACS c
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Generated from the app source; latest stable app version: **3.4.7**. Cards marked *(beta)* are only in the beta channel so far.
+Generated from the app source; latest stable app version: **3.4.8**. Cards marked *(beta)* are only in the beta channel so far.
 
 </details>
 
@@ -630,7 +630,7 @@ Generated from the app source; latest stable app version: **3.4.7**. Cards marke
 
 #### `custom:compass-card`
 
-- **Since:** app 3.4.8b1
+- **Since:** app 3.4.8
 - **Options:** `indicator_sensors` (`sensor`, `attribute`, `units`, `decimals`, `indicator` (`image`, `color`, `size`, `radius`, `opacity`, `show`, `dynamic_style`), `state_abbreviation`, `state_value`, `state_units`, `tap_action`), `value_sensors` (`sensor`, `attribute`, `units`, `decimals`, `state_value`, `state_units`, `tap_action`), `header` (`title`, `icon`: `value`, `color`, `show`, `dynamic_style`), `compass` (`circle`, `north` incl. `offset`, `east`, `south`, `west`, `ticks`, `scale`), `language`, `unknown_direction`, `tap_action`
 - **`unknown_direction` values:** `north`, `last`, `hide`
 - **`indicator.image` values:** `arrow_outward`, `arrow_inward`, `circle`, an `mdi:` icon or an image URL
@@ -730,7 +730,7 @@ Generated from the app source; latest stable app version: **3.4.7**. Cards marke
 
 #### `custom:horizon-card`
 
-- **Since:** app 3.4.8b1
+- **Since:** app 3.4.8
 - **Options:** `title`, `language`, `dark_mode`, `moon`, `sun`, `graph`, `time_format`, `latitude`, `longitude`, `elevation`, `time_zone`, `southern_flip`, `moon_phase_rotation`, `now`, `refresh_period`, `fields` (`sunrise`, `sunset`, `dawn`, `noon`, `dusk`, `azimuth`, `sun_azimuth`, `moon_azimuth`, `elevation`, `sun_elevation`, `moon_elevation`, `moonrise`, `moonset`, `moon_phase`)
 - **`time_format` values:** `language`, `system`, `12`, `24`
 - Without `latitude`/`longitude` the Home Assistant location is used.
@@ -907,7 +907,7 @@ Generated from the app source; latest stable app version: **3.4.7**. Cards marke
 
 #### `custom:xiaomi-vacuum-map-card`
 
-- **Since:** app 3.4.8b4
+- **Since:** app 3.4.8b4 (beta) – not in stable 3.4.8, comes with the next release
 - **Options:** `title`, `language`, `entity`, `vacuum_platform`, `preset_name`, `map_source` (`camera`, `image`, `crop`), `calibration_source` (`camera`, `entity`, `attribute`, `calibration_points` with 3 or 4 points, `identity`, `platform`), `map_modes` (`template`, `name`, `icon`, `selection_type`, `repeats_type`, `max_repeats`, `max_selections`, `run_immediately`, `id_type`, `predefined_selections` with `id`, `outline`, `icon`, `label`, `variables`, `service_call_schema`), `map_locked`, `two_finger_pan`, `conditions`, `additional_presets`, `internal_variables`, `clean_selection_on_start`, `tiles`, `icons`, `append_tiles`, `append_icons`, `activate`, `activate_on_switch`
 - **Partly:** `map_modes` (room selection only; zones, points, go to and path not yet); `tiles`, `icons` (not shown yet); `activate` (not supported yet)
 - **Ignored:** `debug`
