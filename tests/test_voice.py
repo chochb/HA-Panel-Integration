@@ -182,3 +182,11 @@ def test_think_tone_config():
     p = assist_satellite.payload({"voice": {"think_tone": "ack", "think_tone_volume": 40}})["config"]
     assert p["think_tone"] == "ack" and p["think_tone_volume"] == 40
     assert set(assist_satellite.TONES) < set(assist_satellite.THINK_TONES)
+
+
+@pytest.mark.parametrize("esp", [False, True])
+@pytest.mark.parametrize(("value", "expected"), [(None, 0), ("bad", 0), (-1, 0), (13, 13), (99, 15)])
+def test_display_gain_payload(esp, value, expected):
+    dev = {"voice": {"display_gain_db": value}}
+    assert assist_satellite.payload(dev, esp=esp)["config"]["display_gain_db"] == expected
+    assert assist_satellite.payload({}, esp=esp)["config"]["display_gain_db"] == 0

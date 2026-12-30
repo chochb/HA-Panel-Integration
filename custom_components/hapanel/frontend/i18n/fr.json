@@ -1,4 +1,6 @@
 {
+  "Sprachverstärkung am Display": "Gain vocal de l’écran",
+  "Nur für Sprachantworten und Ansagen am Display. 0 dB = aus. Hohe Werte können verzerren. Erfordert App-Unterstützung.": "Uniquement les réponses vocales et annonces sur l’écran. 0 dB = désactivé. Risque de distorsion à gain élevé. Nécessite une application compatible.",
   "Schaltschwelle": "Seuil de commutation",
   "Dashboard": "Tableau de bord",
   "Theme": "Thème",

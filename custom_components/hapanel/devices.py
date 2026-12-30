@@ -1006,6 +1006,8 @@ class DeviceHub:
             cfg["auto_gain"] = assist_satellite.clamp_int(changes["auto_gain"], 0, assist_satellite.AUTO_GAIN_MAX)
         if changes.get("noise_suppression") in assist_satellite.NOISE:
             cfg["noise_suppression"] = changes["noise_suppression"]
+        if "display_gain_db" in changes:
+            cfg["display_gain_db"] = assist_satellite.clamp_int(changes["display_gain_db"], 0, 15)
         if "mic_volume" in changes:
             cfg["mic_volume"] = assist_satellite.clamp_int(changes["mic_volume"], assist_satellite.MIC_VOLUME_MIN,
                                                            assist_satellite.MIC_VOLUME_MAX)

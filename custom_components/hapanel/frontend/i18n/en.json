@@ -1,4 +1,6 @@
 {
+  "Sprachverstärkung am Display": "Display speech gain",
+  "Nur für Sprachantworten und Ansagen am Display. 0 dB = aus. Hohe Werte können verzerren. Erfordert App-Unterstützung.": "Only affects spoken replies and announcements on the display. 0 dB = off. High values may distort audio. Requires app support.",
   "Schaltschwelle": "Switching threshold",
   "Dashboard": "Dashboard",
   "Theme": "Theme",

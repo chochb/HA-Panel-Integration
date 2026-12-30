@@ -74,7 +74,7 @@ COLORS = {"blue": "#4fa3ff", "violet": "#a46bff", "green": "#43c463", "orange": 
 DEFAULTS: dict[str, Any] = {"enabled": False, "wake_word": "okay_nabu", "sensitivity": 50, "sound": True,
                             "tone": "blip", "tone_volume": 100, "visual": "off", "color": "blue",
                             "paused": False, "wake_word_2": "off", "sensitivity_2": 50, "tone_2": "chime", "tone_volume_2": 100, "color_2": "violet",
-                            "custom_url": "", "auto_gain": 0, "noise_suppression": "off", "mic_volume": 100,
+                            "custom_url": "", "auto_gain": 0, "noise_suppression": "off", "mic_volume": 100, "display_gain_db": 0,
                             "timer_edge": False, "timer_end": True, "timer_sound": "default", "timer_ring": "short", "timer_sound_url": "",
                             "timer_mirror": False, "timer_mirror_presence": True, "timer_mirror_room": True,
                             # ab 3.2.8rc5: eigene Timer hier still, wenn niemand da ist und ein Display mit Anwesenheit klingelt
@@ -199,6 +199,7 @@ def config(dev: dict[str, Any]) -> dict[str, Any]:
     cfg["auto_gain"] = clamp_int(cfg.get("auto_gain"), 0, AUTO_GAIN_MAX)
     if cfg["noise_suppression"] not in NOISE:
         cfg["noise_suppression"] = DEFAULTS["noise_suppression"]
+    cfg["display_gain_db"] = clamp_int(cfg.get("display_gain_db"), 0, 15)
     cfg["mic_volume"] = clamp_int(cfg.get("mic_volume"), MIC_VOLUME_MIN, MIC_VOLUME_MAX)
     from . import speaker
 
