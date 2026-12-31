@@ -74,7 +74,7 @@ Photos come from **one** source:
 
 One row per content with a summary; **Edit** opens its settings: *Clock*, *Weather*, *Info* (information entities), *Playback*, *Events & to-dos*. Media players appear only while they play.
 
-*Live activities* shows timers and running processes in the screensaver too (*Single row*, *Mode icon*). *Mode and user* shows whether the icon from *Users and modes › On the display* appears in the screensaver; it is set there (*Change* jumps to the group *In the screensaver*: on/off, position, size). *Position and size › Reset* restores the default. *Burn-in protection* shifts the content every minute (OLED only).
+*Live activities* shows timers and running processes in the screensaver too (*Single row*, *Mode icon*). *Mode and user* shows whether the icon from *Users and modes › On the display* appears in the screensaver; it is set there (*Change* opens the tab *Screensaver*: show, position, placement, size, tap). *Position and size › Reset* restores the default. *Burn-in protection* shifts the content every minute (OLED only).
 
 </details>
 <!-- /help:contents -->
@@ -181,7 +181,7 @@ While a chosen player plays, the screensaver shows a large cover, title, artist,
 |---|---|
 | Background | *Cover colour* (gradient) or *Screensaver photo* (photo and weather behind glass, *Darken glass*, *Cover gradient*) |
 | Clock / weather position | top or bottom, left, centre or right |
-| Mode and user | state only; set in *Users and modes › On the display › In the music screensaver* (*Change* jumps there): circle in badge size next to the live badges (never over cover, title or buttons), badge in the badge row; off by default |
+| Mode and user | state only; set in *Users and modes › On the display*, tab *Music screensaver* (*Change* opens it): circle in eight positions (not the middle, that is the cover), clock, weather, cover and live badges make room; badge in the badge row; off by default |
 | Turn on automatically when playback starts | when playback starts (display on and untouched for 10 s), off by default |
 | Triggered by / Only for apps | which players or apps (e.g. Spotify on Apple TV) show it |
 | Radio, playlist, album | station, playlist or album at the cover as badge or mini cover; tap opens “Browse media” |

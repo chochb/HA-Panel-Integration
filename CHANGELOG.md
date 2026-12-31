@@ -2,6 +2,21 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.2b1
+
+Beta. Based on 3.3.1b1, needs app 3.4.10b1 for the new display settings (older apps use the *Dashboard* tab's values everywhere).
+
+### Improvements
+
+- **On the display with tabs** (*Users and modes › On the display*): the tabs *Dashboard*, *Screensaver* and *Music screensaver* each have their own *Show*, *Show as*, *Shows*, *Also without mode and user*, *Position*, *Placement*, *Size* and *Tap* – e.g. a circle in the dashboard and a badge in the screensaver. Existing settings carry over to all three tabs. *Change* in the screensaver area opens the matching tab.
+- **Apply to:** copies the open tab's settings to another tab or to both. The music screensaver keeps its own position if the copied one is the middle.
+- **Music screensaver:** eight positions – the middle belongs to the cover. Clock, weather and cover make room for the circle.
+- **Screensaver placement:** *In the image* = a field in the grid like clock and weather (as before), *On the edge* = close to the screen edge, the grid field stays free.
+- **Users and modes look like the standard settings:** in a user's or mode's view, *Clock*, *Playback* and *Events & to-dos* are the same rows with *Edit* as in the standard view; the window shows the user's or mode's calendars, lists, players or clock style, everything else is locked. *More settings* only lists values the user or mode really changes.
+- **Locked rows in a user or mode:** the note "applies to all users" or "applies in every mode" is no longer written under each row. The lock next to the name shows it as a tooltip, with where to change it.
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
 ## 3.3.1b1
 
 Beta. Based on 3.3.0b1, works with app 3.4.9b1 or newer (no app update needed).

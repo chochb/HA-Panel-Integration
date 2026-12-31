@@ -734,12 +734,15 @@ input.mck{width:18px;height:18px;margin:0 10px 0 0;flex:none;accent-color:var(--
   .igrid { display: grid; grid-template-columns: repeat(3, 22px); gap: 4px; }
   .igc { width: 22px; height: 16px; border-radius: 4px; border: 1px solid var(--divider-color); background: none; padding: 0; cursor: pointer; }
   .igc.on { background: var(--mc, var(--primary-color)); border-color: var(--mc, var(--primary-color)); }
+  .igc.off { cursor: default; border-style: dashed; opacity: .4; }
   .gi img.pimg { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
   img.pthumb { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
   .row.mlock { cursor: not-allowed; }
   .row.mlock > label { color: var(--secondary-text-color); }
   .row.mlock > :not(label) { opacity: .42; pointer-events: none; }
   .row.mlock > .ico.mlk { opacity: .7; flex: none; }
+  /* ab 3.3.2b1 („das Schloss ist verrutscht“): im Namen (.lt) wie Info-Symbol und Schloss gesperrter Zeilen – gleiche Größe, mittig */
+  .row.mlock > label .ico.mlk { cursor: help; }
   .mlockb { opacity: .42; pointer-events: none; }
   .row.locked { cursor: not-allowed; }
   .row.locked > label { color: var(--secondary-text-color); }
@@ -2522,7 +2525,7 @@ class HaPanelPanel extends HTMLElement {
     const lay = ml ? this._layerCounts(d, ml) : null;
     const badge = (k) => {
       if (!lay || ["overview", "modes"].includes(k)) return null;
-      if (!lay.has(k)) return this._el("span", { class: "nb nlk", title: this._t("gilt in jedem Modus") }, "🔒");
+      if (!lay.has(k)) return this._el("span", { class: "nb nlk", title: String(ml.id || "").startsWith("p_") ? this._t("Gilt für alle Benutzer, änderbar im Standard.") : this._t("Gilt in jedem Modus, änderbar im Standard.") }, "🔒");
       const n = lay.get(k);
       return n ? this._el("span", { class: "nb nml" }, String(n)) : null;
     };
@@ -3359,72 +3362,141 @@ class HaPanelPanel extends HTMLElement {
 
   /**
    * ab 3.2.9a18: Karte „Am Display“ – Modus-/Benutzer-Symbol als Kreis oder Badge, Antippen.
-   * ab 3.3.1a1 („lieber zu Modi/User packen und nen Link vom BS dahin“): alle Orte hier, je eine Gruppe –
-   * Im Dashboard, Im Bildschirmschoner (saver.who, positions.who, sizes.who), Im Musikschoner (saver.music_who).
-   * Schoner und Wiedergabe zeigen nur noch den Stand und springen hierher (_whoLink, data-jump).
+   * ab 3.3.1a1 („lieber zu Modi/User packen und nen Link vom BS dahin“): alle Orte hier; Schoner und Wiedergabe zeigen
+   * nur noch den Stand und springen hierher (_whoLink, data-jump).
+   * ab 3.3.2a1 („Reiter Dashboard / Bildschirmschoner / Musikschoner, jeweils Anzeigen, Position, Lage, Größe, Antippen“):
+   * oben was für alle Orte gilt, darunter Reiter (_indTab). Schoner: Anzeigen/Position/Größe in den Schoner-Einstellungen
+   * (who, positions.who, sizes.who); Musikschoner ohne Mitte (dort ist das Cover). Antippen je Ort (tap_<ort>, leer = tap).
    */
   _indicatorCard(d) {
+    // ab 3.3.2a2 („Zeigen als, Zeigt, Auch ohne … ebenfalls für die Einzelauswahl und ne Funktion für Übernehmen“):
+    // alles je Reiter (show_/mode_/user_/always_<ort>); show bleibt Hauptschalter (aus, sobald kein Ort mehr an ist).
+    // „Übernehmen auf“ überträgt die Einstellungen des Reiters auf die anderen Orte.
     const md = this._modeData;
     const ind = md.indicator || {};
-    const set = (k, v) => this._modesWS({ device_id: d.id, type: "hapanel/modes/indicator", values: { [k]: v } });
+    const send = (values) => this._modesWS({ device_id: d.id, type: "hapanel/modes/indicator", values });
+    const set = (k, v) => send({ [k]: v });
     const sv = d.saver || {};
     const saveSv = (changes) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes });
-    const show = ind.show || "off";
+    const master = (ind.show || "off") !== "off";
     const jmp = (el, k) => { if (el?.dataset) el.dataset.jump = k; return el; };
     const SIZES = [["s", this._t("Klein")], ["m", this._t("Mittel")], ["l", this._t("Groß")]];
-    const rows = [jmp(this._row(this._t("Zeigen als"), { help: this._t("Kreis: Benutzerbild mit Modus-Ring, Lage und Größe frei. Badge: steht wie ein Live-Badge vorn in der Badge-Leiste von Dashboard und Schoner.") },
-      this._seg(show, [["off", this._t("Aus")], ["circle", this._t("Kreis")], ["badge", this._t("Badge")]], (v) => set("show", v), true)), "ind_show")];
-    if (show === "off") return this._card(this._t("Am Display"), { help: this._t("Ob und wo das Display Modus und Benutzer zeigt (Dashboard, Bildschirmschoner, Musikschoner) und was Antippen macht. Braucht App 3.4.9b1 oder neuer.") }, ...rows);
-    // ab 3.3.0a5 („überfrachtet“): Modus/Benutzer als ein Umschalter
-    const shows = ind.mode === false ? "user" : ind.user === false ? "mode" : "both";
-    rows.push(this._row(this._t("Zeigt"), {},
-        this._seg(shows, [["mode", this._t("Modus")], ["user", this._t("Benutzer")], ["both", this._t("Beides")]],
-          (v) => this._modesWS({ device_id: d.id, type: "hapanel/modes/indicator", values: { mode: v !== "user", user: v !== "mode" } }), true)),
-      // ab 3.3.0a1: ohne gewählten Modus/Benutzer kein Symbol, außer auf Wunsch
-      this._row(this._t("Auch ohne Modus und Benutzer"), { help: this._t("Aus: Das Symbol erscheint nur, wenn ein Modus oder ein Benutzer gewählt ist.") },
-        this._toggle(!!ind.always, (v) => set("always", v))),
-      this._row(this._t("Antippen"), { help: this._t("Auswahl: Liste der Modi und Benutzer. Durchschalten: jedes Tippen der nächste. Zu einem Benutzer mit mehr Rechten (Einstellungszugang) nur mit PIN.") },
-        this._seg(ind.tap || "pick", [["none", this._t("Nichts")], ["pick", this._t("Auswahl")], ["cycle", this._t("Durchschalten")]], (v) => set("tap", v), true)));
-    // Im Dashboard: immer, solange „Zeigen als“ nicht Aus ist
-    rows.push(this._el("div", { class: "grp" }, this._t("Im Dashboard")));
-    if (show === "circle") {
-      const grid = (k) => this._el("span", { class: "igrid" }, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => this._el("button", { type: "button", class: `igc${(ind[k] ?? 0) === i ? " on" : ""}`,
-        "aria-label": String(i + 1), onclick: () => set(k, i) })));
-      rows.push(jmp(this._row(this._t("Position"), { help: this._t("Ecke oder Rand des Dashboards. Die Badge-Leiste weicht aus.") }, grid("pos_dash")), "ind_dash"),
-        this._sub(this._row(this._t("Lage"), {}, this._seg(ind.place_dash || "edge", [["edge", this._t("Auf dem Rand")], ["image", this._t("Im Bild")]], (v) => set("place_dash", v), true))),
-        this._sub(this._row(this._t("Größe"), {}, this._seg(ind.size_dash || "m", SIZES, (v) => set("size_dash", v), true))));
-    } else rows.push(jmp(this._row(this._t("Lage"), { status: this._t("Vorn in der Badge-Leiste") }), "ind_dash"));
-    // Im Bildschirmschoner: als Kreis ein Feld im 3×3-Raster des Schoners (wie Uhr, Wetter …)
-    const svOn = sv.who !== false;
-    rows.push(this._el("div", { class: "grp" }, this._t("Im Bildschirmschoner")),
-      jmp(this._row(this._t("Anzeigen"), { help: show === "circle" ? this._t("Als Feld im Raster des Schoners: überdeckt nichts, die anderen Inhalte rücken zusammen.") : this._t("Vorn in der Badge-Leiste des Schoners.") },
-        this._toggle(svOn, (on) => saveSv({ who: on }))), "ind_saver"));
-    if (show === "circle" && svOn) {
-      const SLOTS = ["tl", "tc", "tr", "ml", "c", "mr", "bl", "bc", "br"];
-      const cur = (sv.positions || {}).who || "tr";
-      const grid = this._el("span", { class: "igrid sv" }, SLOTS.map((k, i) => this._el("button", { type: "button", class: `igc${cur === k ? " on" : ""}`,
-        "aria-label": String(i + 1), onclick: () => saveSv({ positions: { ...(sv.positions || {}), who: k } }) })));
-      rows.push(this._sub(this._row(this._t("Position"), { help: this._t("Raster 3×3. Gleiche Stelle = untereinander; Inhalte überlappen nie, zu große werden verkleinert.") }, grid)),
-        this._sub(this._row(this._t("Größe"), {}, this._seg((sv.sizes || {}).who || "m", SIZES, (x) => saveSv({ sizes: { ...(sv.sizes || {}), who: x } }), true))));
+    const SLOTS = ["tl", "tc", "tr", "ml", "c", "mr", "bl", "bc", "br"];
+    const PLACES = ["dash", "saver", "music"];
+    const NAMES = { dash: this._t("Dashboard"), saver: this._t("Bildschirmschoner"), music: this._t("Musikschoner") };
+    const help = this._t("Ob und wo das Display Modus und Benutzer zeigt (Dashboard, Bildschirmschoner, Musikschoner) und was Antippen macht. Braucht App 3.4.9b1 oder neuer.");
+    // Stand je Ort (fehlende Ortswerte = gemeinsame Werte)
+    const st = (w) => {
+      const tabOn = w === "dash" ? ind.dash !== false : w === "saver" ? sv.who !== false : !!sv.music_who;
+      return { tabOn, on: master && tabOn,
+        shape: ind[`show_${w}`] || (master ? ind.show : "circle"),
+        mode: ind[`mode_${w}`] ?? ind.mode !== false,
+        user: ind[`user_${w}`] ?? ind.user !== false,
+        always: ind[`always_${w}`] ?? !!ind.always,
+        pos: w === "dash" ? ind.pos_dash ?? 2 : w === "saver" ? Math.max(0, SLOTS.indexOf((sv.positions || {}).who || "tr")) : ind.pos_music ?? 2,
+        place: ind[`place_${w}`] || (w === "saver" ? "image" : "edge"),
+        size: w === "saver" ? (sv.sizes || {}).who || "m" : ind[`size_${w}`] || (w === "music" ? "s" : "m"),
+        tap: ind[`tap_${w}`] || ind.tap || "pick" };
+    };
+    // Anzeigen: erster Ort bei ausgeschaltetem Hauptschalter schaltet nur diesen Ort an; letzter Ort aus = Hauptschalter aus
+    const setOn = async (w, v) => {
+      if (v && !master) {
+        await send({ show: st(w).shape, dash: w === "dash" });
+        await saveSv({ who: w === "saver", music_who: w === "music" });
+        return;
+      }
+      if (w === "dash") await set("dash", v); else await saveSv(w === "saver" ? { who: v } : { music_who: v });
+      if (!v && PLACES.filter((x) => x !== w).every((x) => !st(x).tabOn)) await set("show", "off");
+    };
+    // Übernehmen: alles außer dem, was am Ziel nicht geht (Musikschoner-Mitte = Cover)
+    const copyTo = async (from, targets) => {
+      const s = st(from);
+      const iv = {}; const svc = {}; let skip = false;
+      for (const w of targets) {
+        if (w === "dash") iv.dash = s.on; else if (w === "saver") svc.who = s.on; else svc.music_who = s.on;
+        Object.assign(iv, { [`show_${w}`]: s.shape, [`mode_${w}`]: s.mode, [`user_${w}`]: s.user, [`always_${w}`]: s.always,
+          [`place_${w}`]: s.place, [`tap_${w}`]: s.tap });
+        if (w === "saver") { svc.positions = { ...(sv.positions || {}), who: SLOTS[s.pos] }; svc.sizes = { ...(sv.sizes || {}), who: s.size }; }
+        else {
+          iv[`size_${w}`] = s.size;
+          if (w === "music" && s.pos === 4) skip = true; else iv[`pos_${w}`] = s.pos;
+        }
+      }
+      if (s.on && !master) iv.show = s.shape;
+      try {
+        await send(iv);
+        if (Object.keys(svc).length) await saveSv(svc);
+        this._toast(skip ? this._t("Übernommen. Im Musikschoner bleibt die Position, die Mitte gehört dem Cover.") : this._t("Übernommen."));
+      } catch (e) { this._toast(this._t("Fehler: {0}", e.message || e), true); }
+    };
+    const tab = PLACES.includes(this._indTab) ? this._indTab : "dash";
+    const rows = [this._el("div", { class: "mtab" }, this._seg(tab, PLACES.map((w) => [w, NAMES[w]]), (x) => { this._indTab = x; this._render(); }))];
+    const s = st(tab);
+    const circle = s.shape === "circle";
+    let setPos, setSize, onHelp, posHelp, status = null;
+    if (tab === "dash") {
+      setPos = (i) => set("pos_dash", i); setSize = (x) => set("size_dash", x);
+      onHelp = this._t("Über dem Dashboard. Die Badge-Leiste weicht dem Kreis aus.");
+      posHelp = this._t("Ecke oder Rand des Dashboards. Die Badge-Leiste weicht aus.");
+    } else if (tab === "saver") {
+      setPos = (i) => saveSv({ positions: { ...(sv.positions || {}), who: SLOTS[i] } });
+      setSize = (x) => saveSv({ sizes: { ...(sv.sizes || {}), who: x } });
+      onHelp = circle ? this._t("Im Bildschirmschoner, wie Uhr und Wetter ein Feld im Raster.") : this._t("Vorn in der Badge-Leiste des Schoners.");
+      posHelp = this._t("Raster 3×3. Gleiche Stelle = untereinander; Inhalte überlappen nie, zu große werden verkleinert.");
+    } else {
+      setPos = (i) => set("pos_music", i); setSize = (x) => set("size_music", x);
+      onHelp = this._t("Ansicht „Wiedergabe läuft“ des Schoners (Bildschirmschoner › Wiedergabe › Große Ansicht).");
+      posHelp = this._t("Die Mitte gehört dem Cover. Uhr, Wetter und Live-Badges weichen dem Kreis aus.");
+      if (!sv.music_view) status = this._t("Die Ansicht „Wiedergabe läuft“ ist aus.");
     }
-    // Im Musikschoner: Ansicht „Wiedergabe läuft“ (Bildschirmschoner › Wiedergabe › Große Ansicht), Standard aus
-    rows.push(this._el("div", { class: "grp" }, this._t("Im Musikschoner")),
-      jmp(this._row(this._t("Anzeigen"), { help: this._t("Ansicht „Wiedergabe läuft“ des Schoners (Bildschirmschoner › Wiedergabe › Große Ansicht): als Kreis in Badge-Größe am Ende der Live-Badges, nie über Cover, Titel oder Tasten; als Badge in der Badge-Leiste. Antippen öffnet die Auswahl, der Schoner bleibt offen."),
-        status: sv.music_view ? null : this._t("Die Ansicht „Wiedergabe läuft“ ist aus.") },
-        this._toggle(!!sv.music_who, (on) => saveSv({ music_who: on }))), "ind_music"));
-    return this._card(this._t("Am Display"), { help: this._t("Ob und wo das Display Modus und Benutzer zeigt (Dashboard, Bildschirmschoner, Musikschoner) und was Antippen macht. Braucht App 3.4.9b1 oder neuer.") }, ...rows);
+    rows.push(jmp(this._row(this._t("Anzeigen"), { help: onHelp, status }, this._toggle(s.on, (v) => setOn(tab, v))), `ind_${tab}`));
+    if (s.on) {
+      const shows = s.mode === false ? "user" : s.user === false ? "mode" : "both";
+      rows.push(this._row(this._t("Zeigen als"), { help: this._t("Kreis: Benutzerbild mit Modus-Ring, Position, Lage und Größe frei wählbar. Badge: steht wie ein Live-Badge vorn in der Badge-Leiste.") },
+          this._seg(s.shape, [["circle", this._t("Kreis")], ["badge", this._t("Badge")]], (v) => set(`show_${tab}`, v), true)),
+        this._row(this._t("Zeigt"), {},
+          this._seg(shows, [["mode", this._t("Modus")], ["user", this._t("Benutzer")], ["both", this._t("Beides")]],
+            (v) => send({ [`mode_${tab}`]: v !== "user", [`user_${tab}`]: v !== "mode" }), true)),
+        this._row(this._t("Auch ohne Modus und Benutzer"), { help: this._t("Aus: Das Symbol erscheint nur, wenn ein Modus oder ein Benutzer gewählt ist.") },
+          this._toggle(!!s.always, (v) => set(`always_${tab}`, v))));
+      if (circle) {
+        const grid = this._el("span", { class: "igrid" }, SLOTS.map((k, i) => {
+          const cover = tab === "music" && i === 4;
+          return this._el("button", { type: "button", class: `igc${s.pos === i ? " on" : ""}${cover ? " off" : ""}`, disabled: cover,
+            title: cover ? this._t("Cover") : null, "aria-label": String(i + 1), onclick: cover ? null : () => setPos(i) });
+        }));
+        const placeHelp = tab === "saver"
+          ? this._t("Im Bild: als Feld im Raster, die anderen Inhalte rücken zusammen. Auf dem Rand: dicht am Bildschirmrand, das Feld im Raster bleibt frei.")
+          : this._t("Auf dem Rand: dicht am Bildschirmrand. Im Bild: etwas weiter innen.");
+        rows.push(this._row(this._t("Position"), { help: posHelp }, grid),
+          this._row(this._t("Lage"), { help: placeHelp }, this._seg(s.place, [["edge", this._t("Auf dem Rand")], ["image", this._t("Im Bild")]], (v) => set(`place_${tab}`, v), true)),
+          this._row(this._t("Größe"), {}, this._seg(s.size, SIZES, setSize, true)));
+      } else rows.push(this._row(this._t("Lage"), { status: this._t("Vorn in der Badge-Leiste") }));
+      rows.push(this._row(this._t("Antippen"), { help: this._t("Auswahl: Liste der Modi und Benutzer. Durchschalten: jedes Tippen der nächste. Zu einem Benutzer mit mehr Rechten (Einstellungszugang) nur mit PIN.") },
+        this._seg(s.tap, [["none", this._t("Nichts")], ["pick", this._t("Auswahl")], ["cycle", this._t("Durchschalten")]], (v) => set(`tap_${tab}`, v), true)));
+    }
+    const others = PLACES.filter((w) => w !== tab);
+    rows.push(this._row(this._t("Übernehmen auf"), { help: this._t("Überträgt Anzeigen, Zeigen als, Zeigt, Auch ohne, Position, Lage, Größe und Antippen dieses Reiters auf andere Orte. Im Musikschoner bleibt die Mitte frei, dort ist das Cover.") }),
+      this._el("div", { class: "trybar" }, this._el("div", { class: "btns" },
+        others.map((w) => this._el("button", { class: "t", type: "button", onclick: () => copyTo(tab, [w]) }, NAMES[w])),
+        this._el("button", { class: "t", type: "button", onclick: () => copyTo(tab, others) }, this._t("Beide")))));
+    return this._card(this._t("Am Display"), { help }, ...rows);
   }
 
-  /** ab 3.3.1a1: Zeile im Schoner bzw. in der großen Ansicht – nur Stand, „Ändern“ springt zur Gruppe in Benutzer und Modi › Am Display. */
+  /** ab 3.3.1a1: Zeile im Schoner bzw. in der großen Ansicht – nur Stand, „Ändern“ springt zum Reiter in Benutzer und Modi › Am Display. */
   _whoLink(d, w) {
-    const show = this._modeLoad(d)?.indicator?.show || "off";
+    const ind = this._modeLoad(d)?.indicator || {};
     const v = d.saver || {};
-    const on = show !== "off" && (w === "music" ? !!v.music_who : v.who !== false);
+    // ab 3.3.2a2: Form je Ort (show_<ort>), show = Hauptschalter
+    const on = (ind.show || "off") !== "off" && (w === "music" ? !!v.music_who : v.who !== false);
+    const show = ind[`show_${w}`] || ind.show;
     const SLOT = { tl: "Oben links", tc: "Oben Mitte", tr: "Oben rechts", ml: "Mitte links", c: "Mitte", mr: "Mitte rechts", bl: "Unten links", bc: "Unten Mitte", br: "Unten rechts" };
-    const how = show === "badge" ? this._t("Badge") : w === "music" ? this._t("Kreis") : `${this._t("Kreis")}, ${this._t(SLOT[(v.positions || {}).who] || "Oben rechts")}`;
-    const status = show === "off" ? this._t("Aus – Am Display ist ausgeschaltet") : on ? `${this._t("An")} · ${how}` : this._t("Aus");
+    const KEYS = ["tl", "tc", "tr", "ml", "c", "mr", "bl", "bc", "br"];
+    const slot = w === "music" ? (KEYS[ind.pos_music ?? 2] || "tr") : ((v.positions || {}).who || "tr");
+    const how = show === "badge" ? this._t("Badge") : `${this._t("Kreis")}, ${this._t(SLOT[slot] || "Oben rechts")}`;
+    const status = on ? `${this._t("An")} · ${how}` : this._t("Aus");
     return this._ck(this._row(this._t("Modus und Benutzer"), { status, help: this._t("Wo und wie das Symbol erscheint (Dashboard, Bildschirmschoner, Musikschoner), stellst du an einer Stelle ein: Benutzer und Modi › Am Display. „Ändern“ springt dorthin.") },
-      this._el("button", { class: "t", type: "button", onclick: () => this._goTo("modes", show === "off" ? "ind_show" : `ind_${w}`) }, this._t("Ändern"))), w === "music" ? "music_who" : "who");
+      this._el("button", { class: "t", type: "button", onclick: () => { this._indTab = w; this._goTo("modes", `ind_${w}`); } }, this._t("Ändern"))), w === "music" ? "music_who" : "who");
   }
 
   /** ab 3.2.9a7: Fenster eines Modus öffnen. */
@@ -3523,7 +3595,7 @@ class HaPanelPanel extends HTMLElement {
     const st = this._modeData?.states?.[d.id] || { id: "standard" };
     return this._el("div", { class: "modebanner", style: m.color ? `--mc:${m.color}` : null },
       this._el("div", { class: "mbt" }, this._t("Du bearbeitest {0}.", m.name), st.id === m.id ? this._t(" (aktiv)") : "", " ",
-        this._el("span", { class: "sec" }, String(m.id).startsWith("p_") ? this._t("● = eigener Wert, 🔒 = gilt für alle Benutzer.") : this._t("● = eigener Wert, 🔒 = gilt in jedem Modus."))),
+        this._el("span", { class: "sec" }, this._t("● = eigener Wert."))),
       this._secBtn([`modes.${m.id}`], this._t("Modus „{0}“", m.name), true),
       this._el("button", { class: "t", onclick: () => { this._modeLayer = null; this._modeDel = null; this._render(); } }, this._t("Fertig")));
   }
@@ -3561,11 +3633,54 @@ class HaPanelPanel extends HTMLElement {
     // ab 3.2.9a18: nichts ausblenden, sondern sperren – was kein Modus ändern kann, bleibt sichtbar, blass und gesperrt
     for (const el of [...left, ...right]) if (el?.querySelectorAll) this._modeLock(el, m);
     // änderbare Einstellungen ohne eigene Zeile im Bereich (z. B. in Fenstern wie Wiedergabe/Termine) hier sammeln
-    const rest = cat.filter((it) => it.group === area && !ctx.seen.has(it.key) && this._layerAllows(m, it));
+    // ab 3.3.2a1: nur, was die Ebene wirklich anders setzt (sonst landeten z. B. die Dashboard-Seite bei Fotos oder Werte aus Fenstern hier)
+    const rest = cat.filter((it) => it.group === area && !ctx.seen.has(it.key) && this._layerAllows(m, it) && this._modeEff(d, m, it.key) !== undefined);
     if (rest.length) left = [...left, this._card(this._t("Weitere Einstellungen"), null,
       ...rest.map((it) => this._modeBuild(() => this._modeItemRow(d, m, it, ws))))];
     const err = this._modeErr ? this._el("div", { class: "err" }, this._modeErr) : null;
     return [[err, ...left], right];
+  }
+
+  /**
+   * ab 3.3.2a1: Fenster eines Schoner-Inhalts (Uhr, Wiedergabe, Termine) in der Benutzer-/Modus-Ebene – dasselbe Fenster wie
+   * im Standard; was die Ebene ändern kann (Uhr-Art, Player, Kalender, To-do-Listen), zeigt ihren Wert, der Rest ist gesperrt.
+   */
+  _svLayerBody(d, kind) {
+    const md = this._modeData;
+    const m = md ? this._modeFind(md, this._modeLayer) : null;
+    if (!m || !d) return this._svBody(kind);
+    const ctx = { d, m, ws: this._modeWs(d), cat: new Map((md.catalog || []).map((it) => [it.key, it])), seen: new Set() };
+    const keep = this._modeCtx;
+    this._modeCtx = ctx;
+    let out;
+    try { out = this._svBody(kind).filter((x) => x != null && x !== false); } finally { this._modeCtx = keep; }
+    const wrap = this._el("div", {}, ...out);
+    this._modeLock(wrap, m);
+    return [...wrap.childNodes];
+  }
+
+  /**
+   * ab 3.3.2a1: Wert einer änderbaren Einstellung in einem Fenster der Ebene (_svLayerBody); null = keine Ebene bzw. nicht änderbar.
+   * { val (Ebene, sonst Standard), has (Ebene weicht ab), set (Abweichung setzen, null = wie Standard), mark (Zeile als Moduszeile) }
+   */
+  _layerVal(d, key, std) {
+    const c = this._modeCtx;
+    const it = c && d && c.d.id === d.id ? c.cat.get(key) : null;
+    if (!it || !this._layerAllows(c.m, it)) return null;
+    c.seen.add(key);
+    const eff = this._modeEff(d, c.m, key);
+    const set = (val) => { this._mark(d.id, [`modes.${c.m.id}`]); return c.ws({ type: "hapanel/modes/override", mode_id: c.m.id, key, value: val, only_device: d.id }); };
+    const has = eff !== undefined;
+    const mark = (row, ...more) => {
+      if (!row?.classList) return row;
+      row.classList.add("mrow");
+      if (has || more.some((x) => x?.has)) {
+        row.classList.add("mode-ov");
+        row.append(this._el("button", { class: "modebtn on", title: this._t("Wie Standard"), onclick: () => { set(null); more.forEach((x) => x?.set(null)); } }, "↺"));
+      }
+      return row;
+    };
+    return { val: has ? eff : std, has, set, mark };
   }
 
   /** Anzahl Abweichungen je Bereich (Map Bereich → Zahl; fehlt = Bereich nicht änderbar). */
@@ -3581,7 +3696,9 @@ class HaPanelPanel extends HTMLElement {
 
   /** Modus-Ebene: Zeilen und Knöpfe, die kein Modus ändern kann, sperren (🔒 „gilt in jedem Modus“). */
   _modeLock(root, m) {
-    const why = String(m?.id || "").startsWith("p_") ? this._t("gilt für alle Benutzer") : this._t("gilt in jedem Modus");
+    // ab 3.3.2a2 („durch die Sperrung ist das offensichtlich“): kein Text „gilt für alle …“ mehr unter dem Namen,
+    // der Grund steht als Tooltip am Schloss
+    const why = String(m?.id || "").startsWith("p_") ? this._t("Gilt für alle Benutzer, änderbar im Standard.") : this._t("Gilt in jedem Modus, änderbar im Standard.");
     const inMode = (e) => !!e.closest(".mrow") || !!e.querySelector?.(".mrow");
     for (const r of root.querySelectorAll(".row")) {
       if (inMode(r) || r.classList.contains("mlock")) continue;
@@ -3590,10 +3707,21 @@ class HaPanelPanel extends HTMLElement {
       r.setAttribute("aria-disabled", "true");
       for (const c of r.querySelectorAll("input, select, button, ha-switch, textarea")) c.disabled = true;
       const lab = r.querySelector(":scope > label");
-      if (lab && !lab.querySelector(".sec")) lab.append(this._el("span", { class: "sec" }, why));
-      const lk = this._icon("mlk", "mdi:lock-outline", "🔒", "");
-      lk.removeAttribute("tabindex"); lk.removeAttribute("data-tip");
-      r.append(lk);
+      // ab 3.3.2a2: Zeile schon gesperrt (z. B. Display getrennt) → kein zweites Schloss, der Grund kommt oben in dessen Tooltip
+      const old = lab?.querySelector(".ico.lock");
+      if (old) {
+        for (const t of this._tips?.values() || []) {
+          for (const x of [t, ...t.alt]) if (x.anchor === old && x.content?.nodeType) x.content.prepend(this._el("div", { style: "margin-bottom:6px" }, why));
+        }
+        continue;
+      }
+      // ab 3.3.2a1: Schloss im Namen statt hinter dem Bedienelement (rutschte sonst in eine eigene Zeile);
+      // ab 3.3.2a2 eigene Tooltip-ID je Schloss (bei einer gemeinsamen ID stand der Tooltip am zuletzt angelegten Schloss)
+      const tid = `mlk:${this._tips?.size || 0}:${r.dataset.ck || ""}`;
+      const lk = this._icon("mlk", "mdi:lock-outline", "🔒", tid);
+      this._tip(lk, why, tid, lk);
+      const lt = lab?.querySelector(":scope > .lt");
+      if (lt) lt.append(lk); else if (lab) lab.append(lk); else r.append(lk);
     }
     for (const b of root.querySelectorAll(".card-content button.t, .card-content .trybar button, .card-content .pair button")) {
       if (inMode(b) || b.closest(".mlock")) continue;
@@ -4848,15 +4976,26 @@ class HaPanelPanel extends HTMLElement {
         agenda: n([...(v.agenda_calendars || []), ...(v.agenda_todos || [])], this._t("Listen"), this._t("Keine")),
       };
       const WT = { clock: this._t("Uhr"), weather: this._t("Wetter"), entities: this._t("Infos"), media: this._t("Wiedergabe"), agenda: this._t("Termine & To-dos") };
-      // ab 3.3.0a1: in der Modus-/Benutzer-Ebene stehen die änderbaren Werte direkt hier (Uhr-Stil, Player, Kalender, To-do-Listen)
-      // statt hinter einem gesperrten „Bearbeiten“
+      // ab 3.3.0a1: in der Modus-/Benutzer-Ebene änderbar: Uhr-Art, Player, Kalender, To-do-Listen.
+      // ab 3.3.2a1 („sieht komisch aus – nicht wie im Standard“): Zeile und Fenster wie im Standard; „Bearbeiten“ öffnet das
+      // Fenster der Ebene (_svLayerBody), die Zeile zeigt den Wert der Ebene, ● wenn sie abweicht
       const HOOKS = { clock: ["saver_clock"], media: ["saver_media"], agenda: ["agenda_calendars", "agenda_todos"] };
+      const c = this._modeCtx && this._modeCtx.d.id === d.id ? this._modeCtx : null;
       const rows = [];
       for (const k of ["clock", "weather", "entities", "media", "agenda"]) {
-        const hs = (HOOKS[k] || []).map((key) => this._modeHook(d, key)).filter(Boolean);
-        if (hs.length) { rows.push(...hs); continue; }
-        rows.push(this._row(WT[k], { status: sum[k] },
-          this._el("button", { class: "t", onclick: () => this._openModal({ title: WT[k], body: () => this._svBody(k) }) }, this._t("Bearbeiten"))));
+        const its = c ? (HOOKS[k] || []).map((key) => c.cat.get(key)).filter((it) => it && this._layerAllows(c.m, it)) : [];
+        const eff = (key, std) => { const x = c ? this._modeEff(d, c.m, key) : undefined; return x === undefined ? std : x; };
+        let st = sum[k];
+        if (its.length) {
+          its.forEach((it) => c.seen.add(it.key));
+          if (k === "clock") st = this._clockStyles().find(([x]) => x === eff("saver_clock", v.clock || "digital"))?.[1] || st;
+          else if (k === "media") st = n(eff("saver_media", v.media), this._t("Mediaplayer"), this._t("Keine"));
+          else st = n([...(eff("agenda_calendars", v.agenda_calendars) || []), ...(eff("agenda_todos", v.agenda_todos) || [])], this._t("Listen"), this._t("Keine"));
+        }
+        const r = this._row(WT[k], { status: st },
+          this._el("button", { class: "t", onclick: () => this._openModal({ title: WT[k], body: () => (its.length ? this._svLayerBody(d, k) : this._svBody(k)) }) }, this._t("Bearbeiten")));
+        if (its.length) { r.classList.add("mrow"); if (its.some((it) => this._modeEff(d, c.m, it.key) !== undefined)) r.classList.add("mode-ov"); }
+        rows.push(r);
       }
       rows.push(this._eyed(this._ck(this._row(this._t("Live-Aktivitäten"), { help: this._t("Laufende Live-Aktivitäten als Badges oben im Bildschirmschoner"), lock: bLock?.why, lockGo: bLock?.go },
         this._toggle(!!b.saver && !bLock, (on) => saveB({ saver: on }))), "saver"), d, "live_saver"));
@@ -4866,7 +5005,7 @@ class HaPanelPanel extends HTMLElement {
           this._toggle(b.saver_line === "single", (on) => saveB({ saver_line: on ? "single" : "wrap" }))), "saver_line")),
         // ab 3.0.1rc1 (App ab 3.1rc2): Modus-Symbol links in der Badge-Leiste des Schoners; ab 3.3.0a5 nur ohne „Am Display“
         // (sonst übernimmt die Zeile „Modus und Benutzer“, die App blendet das alte Symbol dann aus)
-        (this._modeLoad(d)?.indicator?.show || "off") !== "off" ? null : this._sub(this._ck(this._row(this._t("Modus-Symbol"), { help: this._t("Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners") },
+        (this._modeLoad(d)?.indicator?.show || "off") !== "off" && v.who !== false ? null : this._sub(this._ck(this._row(this._t("Modus-Symbol"), { help: this._t("Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners") },
           this._toggle(!!b.saver_mode, (on) => saveB({ saver_mode: on }))), "saver_mode")));
       // ab 3.3.0a5 Symbol „Am Display“ im Schoner; ab 3.3.1a1 hier nur Stand + Sprung, eingestellt in Benutzer und Modi › Am Display
       rows.push(this._whoLink(d, "saver"));
@@ -5071,8 +5210,10 @@ class HaPanelPanel extends HTMLElement {
     };
     if (kind === "clock") {
       out.push(this._exp("Inhalt", this._t("Inhalt"), "mdi:text-box-outline", [
-        this._ck(this._row(this._t("Art"), { help: v.clock === "clock_weather" && !v.weather ? this._t("Für Clock-Weather unter Wetter eine Wetter-Entität wählen.") : null },
-          this._pick(v.clock || "digital", this._clockStyles(), (x) => save({ clock: x }))), "clock"),
+        // ab 3.3.2a1: im Fenster der Benutzer-/Modus-Ebene der Wert der Ebene (_layerVal)
+        ((lc) => (lc ? lc.mark : (r) => r)(this._ck(this._row(this._t("Art"), { help: v.clock === "clock_weather" && !v.weather ? this._t("Für Clock-Weather unter Wetter eine Wetter-Entität wählen.") : null,
+          status: lc?.has ? this._t("Standard: {0}", this._clockStyles().find(([x]) => x === (v.clock || "digital"))?.[1] || v.clock || "digital") : null },
+          this._pick(lc ? lc.val : (v.clock || "digital"), this._clockStyles(), (x) => (lc ? lc.set(x) : save({ clock: x })))), "clock")))(this._layerVal(d, "saver_clock", v.clock || "digital")),
         this._ck(this._row(this._t("Sekunden"), null, this._toggle(v.seconds, (on) => save({ seconds: on }))), "seconds"),
         this._ck(this._row(this._t("Datum"), { help: this._t("Aus: kein Datum, auch nicht in der Uhr.") }, this._toggle(v.date !== false, (on) => save({ date: on }))), "date"),
         // ab 1.2.0b2: Datum in der Uhr wie bei der Uhr-Karte (Teile, Reihenfolge nach Sprache); ab 3.1.5rc6 nur mit Datum an
@@ -5137,21 +5278,26 @@ class HaPanelPanel extends HTMLElement {
     } else if (kind === "agenda") {
       // ab 3.2.2b5: Termine & To-dos im Schoner (App ab 3.4.2b6); ab 3.2.9a5 entschlackt: Quellen, Anzeigezeit (nur was zu den
       // gewählten Quellen passt), je Quelle eine Zeile (Werte erst nach „Ändern“), Darstellung, Anordnung
-      const cals = [...(v.agenda_calendars || [])], todos = [...(v.agenda_todos || [])];
+      // ab 3.3.2a1: im Fenster der Benutzer-/Modus-Ebene die Listen der Ebene (_layerVal), sonst die des Standards
+      const lcal = this._layerVal(d, "agenda_calendars", v.agenda_calendars || []), ltod = this._layerVal(d, "agenda_todos", v.agenda_todos || []);
+      const cals = [...((lcal ? lcal.val : v.agenda_calendars) || [])], todos = [...((ltod ? ltod.val : v.agenda_todos) || [])];
       const showCal = cals.length > 0 || !todos.length, showTodo = todos.length > 0 || !cals.length;
       // ab 3.2.9a5: Auswahl zugeklappt (eine Zeile mit Zusammenfassung), „Ändern“ zeigt die Listen; ohne Auswahl gleich offen
       const srcOpen = this._agSrcEdit || (!cals.length && !todos.length);
       const srcSum = [cals.length ? this._t("{0} Kalender", cals.length) : null, todos.length ? this._t("{0} To-do-Listen", todos.length) : null].filter(Boolean).join(" · ") || this._t("Keine");
-      const srcHead = this._ck(this._row(this._t("Gewählt"), null, this._el("span", { class: "val" }, srcSum),
+      const stdN = [(v.agenda_calendars || []).length ? this._t("{0} Kalender", v.agenda_calendars.length) : null,
+        (v.agenda_todos || []).length ? this._t("{0} To-do-Listen", v.agenda_todos.length) : null].filter(Boolean).join(" · ") || this._t("Keine");
+      const srcHead = this._ck(this._row(this._t("Gewählt"), lcal?.has || ltod?.has ? { status: this._t("Standard: {0}", stdN) } : null, this._el("span", { class: "val" }, srcSum),
         cals.length || todos.length ? this._el("button", { class: "t", type: "button", onclick: () => { this._agSrcEdit = !this._agSrcEdit; this._render(); } }, srcOpen ? this._t("Fertig") : this._t("Ändern")) : null),
         "agenda_calendars", "agenda_todos");
       srcHead.dataset.cl = this._t("Kalender und Listen");
+      if (lcal || ltod) (lcal || ltod).mark(srcHead, lcal && ltod ? ltod : null);
       out.push(this._exp("Quellen", this._t("Kalender und Listen"), "mdi:calendar-multiple", [srcHead,
         ...(srcOpen ? [
           this._group(this._t("Kalender"), null),
-          ...this._entList(cals, Infinity, ["calendar"], (x) => save({ agenda_calendars: x })),
+          ...this._entList(cals, Infinity, ["calendar"], (x) => (lcal ? lcal.set(x) : save({ agenda_calendars: x }))),
           this._group(this._t("To-do-Listen"), null),
-          ...this._entList(todos, Infinity, ["todo"], (x) => save({ agenda_todos: x }))] : [])]));
+          ...this._entList(todos, Infinity, ["todo"], (x) => (ltod ? ltod.set(x) : save({ agenda_todos: x })))] : [])]));
       const dur = (m) => m === "all" ? this._t("Alle anstehenden") : m === 0 ? this._t("Aus") : m < 60 ? this._t("{0} Min.", m) : m < 1440 ? this._t("{0} Std.", m / 60) : m === 1440 ? this._t("1 Tag") : this._t("{0} Tage", m / 1440);
       const opts = (list, cur) => [...new Set([...list, cur])].filter((m) => m !== "all").sort((a, b) => a - b).map((m) => [String(m), dur(m)]);
       const BEFORE = [0, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 4320, 10080];
@@ -5181,7 +5327,7 @@ class HaPanelPanel extends HTMLElement {
       const gen = (label) => ["", this._t("Allgemein ({0})", label)];
       const yes = (b) => b ? this._t("An") : this._t("Aus");
       const srcRows = [];
-      for (const id of [...(v.agenda_calendars || []), ...(v.agenda_todos || [])]) {
+      for (const id of [...cals, ...todos]) {
         const o = srcs[id] || {}, cal = id.startsWith("calendar.");
         const name = this._hass?.states?.[id]?.attributes?.friendly_name || id;
         const cur = (k) => (o[k] === undefined || o[k] === null ? "" : String(o[k]));
@@ -5322,8 +5468,11 @@ class HaPanelPanel extends HTMLElement {
       }
       const cover = this._ck(this._row(this._t("Cover anzeigen"), { help: this._t("Gilt für Widget und große Ansicht, ebenso Titel, Künstler, Album und App.") }, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))), "media_cover");
       if (tab === "both") {
-        const ml = this._entList(list, 4, ["media_player"], (x) => save({ media: x }));
+        const lm = this._layerVal(d, "saver_media", list);
+        const ml = this._entList(lm ? [...(lm.val || [])] : list, 4, ["media_player"], (x) => (lm ? lm.set(x) : save({ media: x })));
         tagEl(ml[0], "media", this._t("Entitäten"));
+        const pn = (a) => (a || []).map((e) => this._hass?.states?.[e]?.attributes?.friendly_name || e).join(", ") || this._t("Keine");
+        if (lm?.has) ml.unshift(lm.mark(this._row(this._t("Anders als Standard"), { status: this._t("Standard: {0}", pn(list)) })));
         out.push(this._exp("Player", this._t("Entitäten"), "mdi:speaker", ml));
         out.push(this._exp("Inhalt", this._t("Inhalt"), "mdi:text-box-outline", [...content, cover]));
       } else if (tab === "widget") {

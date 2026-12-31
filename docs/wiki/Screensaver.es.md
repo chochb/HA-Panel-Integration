@@ -74,7 +74,7 @@ Las fotos vienen de **una** fuente:
 
 Una fila por contenido con resumen; **Editar** abre sus ajustes: *Reloj*, *Tiempo*, *Info* (entidades de información), *Reproducción*, *Citas y tareas*. Los reproductores solo aparecen mientras suenan.
 
-*Actividades en directo* muestra temporizadores y procesos en curso también en el salvapantallas (*Una sola fila*, *Icono del modo*). *Modo y usuario* indica si el símbolo de *Usuarios y modos › En la pantalla* aparece en el salvapantallas; se ajusta allí (*Cambiar* salta al grupo *En el salvapantallas*: sí/no, posición, tamaño). *Posición y tamaño › Restablecer* recupera el valor por defecto. *Protección contra quemado* desplaza el contenido cada minuto (solo OLED).
+*Actividades en directo* muestra temporizadores y procesos en curso también en el salvapantallas (*Una sola fila*, *Icono del modo*). *Modo y usuario* indica si el símbolo de *Usuarios y modos › En la pantalla* aparece en el salvapantallas; se ajusta allí (*Cambiar* abre la pestaña *Salvapantallas*: mostrar, posición, colocación, tamaño, tocar). *Posición y tamaño › Restablecer* recupera el valor por defecto. *Protección contra quemado* desplaza el contenido cada minuto (solo OLED).
 
 </details>
 <!-- /help:contents -->
@@ -181,7 +181,7 @@ Mientras suena un reproductor elegido, el salvapantallas muestra una portada gra
 |---|---|
 | Fondo | *Color de la portada* (degradado) o *Foto del salvapantallas* (foto y tiempo tras el cristal, *Oscurecer cristal*, *Degradado de la portada*) |
 | Posición del reloj / tiempo | arriba o abajo, a la izquierda, en el centro o a la derecha |
-| Modo y usuario | solo el estado; se ajusta en *Usuarios y modos › En la pantalla › En el salvapantallas de música* (*Cambiar* salta allí): círculo del tamaño de una insignia junto a las insignias en directo (nunca sobre la carátula, el título o los botones), insignia en la fila de insignias; desactivado de fábrica |
+| Modo y usuario | solo el estado; se ajusta en *Usuarios y modos › En la pantalla*, pestaña *Salvapantallas de música* (*Cambiar* la abre): círculo en ocho posiciones (no en el centro, que es para la carátula), el reloj, el tiempo, la carátula y las insignias en vivo dejan sitio; insignia en la fila de insignias; desactivado de fábrica |
 | Activar automáticamente al reproducir | al empezar a reproducir (pantalla encendida y sin tocar 10 s), desactivado por defecto |
 | Activado por / Solo con apps | qué reproductores o apps (p. ej. Spotify en Apple TV) la muestran |
 | Radio, lista, álbum | emisora, lista o álbum en la portada como insignia o miniportada; tocar abre «Explorar medios» |

@@ -82,14 +82,28 @@ GUEST_NAMES = {"de": "Kein Benutzer", "en": "No user", "fr": "Aucun utilisateur"
 GUEST_ALIASES = {GUEST, "none", "gast", *(n.lower() for n in GUEST_NAMES.values())}
 PERSON_PREFIX = "p_"
 # Anzeige am Display (Karte „Am Display“): Kreis/Badge, Lage je Dashboard/Schoner, Größe, Antippen
+# ab 3.3.2a1 (Reiter Dashboard / Bildschirmschoner / Musikschoner): je Ort Anzeigen, Position, Lage, Größe, Antippen.
+# Schoner: Anzeigen/Position/Größe stehen in den Schoner-Einstellungen (who, positions.who, sizes.who); place_saver
+# „image“ = Feld im Raster, „edge“ = am Bildschirmrand. Musikschoner: pos_music ohne Mitte (dort ist das Cover).
+# tap_<ort> leer = wie „tap“.
 INDICATOR_DEFAULTS: dict[str, Any] = {
     "show": "off", "mode": True, "user": True, "pos_dash": 2, "pos_saver": 8, "place_dash": "edge", "place_saver": "image",
     "size_dash": "m", "size_saver": "m", "tap": "pick", "reset": "never", "always": False,
+    "dash": True, "pos_music": 2, "place_music": "edge", "size_music": "s", "tap_dash": "", "tap_saver": "", "tap_music": "",
 }
 INDICATOR_CHOICES: dict[str, tuple] = {
-    "show": ("off", "circle", "badge"), "place_dash": ("edge", "image"), "place_saver": ("edge", "image"),
-    "size_dash": ("s", "m", "l"), "size_saver": ("s", "m", "l"), "tap": ("none", "pick", "cycle"), "reset": ("never", "saver", "absent"),
+    "show": ("off", "circle", "badge"), "place_dash": ("edge", "image"), "place_saver": ("edge", "image"), "place_music": ("edge", "image"),
+    "size_dash": ("s", "m", "l"), "size_saver": ("s", "m", "l"), "size_music": ("s", "m", "l"), "tap": ("none", "pick", "cycle"),
+    "tap_dash": ("", "none", "pick", "cycle"), "tap_saver": ("", "none", "pick", "cycle"), "tap_music": ("", "none", "pick", "cycle"),
+    "reset": ("never", "saver", "absent"),
 }
+MUSIC_COVER_POS = 4  # Mitte/Mitte im Musikschoner = Cover
+# ab 3.3.2a2 („Zeigen als, Zeigt, Auch ohne … ebenfalls für die Einzelauswahl“): je Ort eigene Form und eigener Inhalt.
+# show bleibt der Hauptschalter (off = nirgends) und die Form für ältere Apps; fehlen die Ortswerte, gelten show/mode/user/always.
+PLACES = ("dash", "saver", "music")
+PLACE_BOOLS = tuple(f"{k}_{w}" for k in ("mode", "user", "always") for w in PLACES)
+for _w in PLACES:
+    INDICATOR_CHOICES[f"show_{_w}"] = ("circle", "badge")
 SPECIAL = ("brightness", "notify_mute", "live_badges", "live_saver", "theme", "header")
 # ab 3.3.0a1: Werte, die sich am Gerät von selbst ändern (Helligkeitsautomatik, Thermostat-Zeitplan) – keine Übernahme als Standard
 DRIFT_KEYS = frozenset({"brightness", "thermo_preset"})
@@ -163,6 +177,15 @@ def normalize_value(key: str, value: Any) -> Any:
         return value
     return value if isinstance(value, (int, float)) else str(value)
 
+
+
+def _place_fallback(ind: dict[str, Any]) -> None:
+    """ab 3.3.2a2: fehlende Ortswerte (show_/mode_/user_/always_<ort>) aus den gemeinsamen Werten ergänzen."""
+    shape = ind.get("show") if ind.get("show") in ("circle", "badge") else "circle"
+    for w in PLACES:
+        ind.setdefault(f"show_{w}", shape)
+        for k in ("mode", "user", "always"):
+            ind.setdefault(f"{k}_{w}", bool(ind.get(k)))
 
 class ModeManager:
     """Modi aller Displays. Hängt am Hub (hub.mode_manager), Definitionen in hub.modes (gespeichert)."""
@@ -319,20 +342,39 @@ class ModeManager:
         async_dispatcher_send(self.hass, SIGNAL_MODES)
 
     def indicator(self, dev_id: str) -> dict[str, Any]:
-        return {**INDICATOR_DEFAULTS, **((self.hub.devices.get(dev_id) or {}).get("indicator") or {})}
+        out = {**INDICATOR_DEFAULTS, **((self.hub.devices.get(dev_id) or {}).get("indicator") or {})}
+        _place_fallback(out)
+        return out
 
     async def async_set_indicator(self, dev_id: str, values: dict[str, Any]) -> None:
         dev = self.hub.devices.get(dev_id)
         if dev is None:
             raise LookupError("Unknown display")
         cur = dev.setdefault("indicator", {})
+        # ab 3.3.2a2: beim ersten Ortswert alle Orte aus den bisherigen gemeinsamen Werten festschreiben,
+        # damit eine Änderung am Dashboard (spiegelt sich für ältere Apps in show/mode/user/always) die anderen Orte nicht mitzieht
+        if any(k.startswith(("show_", "mode_", "user_", "always_")) for k in values):
+            eff = {**INDICATOR_DEFAULTS, **cur}
+            _place_fallback(eff)
+            for w in PLACES:
+                for k in ("show", "mode", "user", "always"):
+                    cur.setdefault(f"{k}_{w}", eff[f"{k}_{w}"])
         for k, v in values.items():
-            if k in ("mode", "user", "always"):
+            if k in ("mode", "user", "always", "dash") or k in PLACE_BOOLS:
                 cur[k] = bool(v)
+                if k.endswith("_dash") and k != "dash":
+                    cur[k[:-5]] = bool(v)
             elif k in ("pos_dash", "pos_saver"):
                 cur[k] = max(0, min(8, int(v)))
+            elif k == "pos_music":
+                pos = int(v)
+                if not 0 <= pos <= 8 or pos == MUSIC_COVER_POS:
+                    raise ValueError(f"invalid {k}")
+                cur[k] = pos
             elif k in INDICATOR_CHOICES and v in INDICATOR_CHOICES[k]:
                 cur[k] = v
+                if k == "show_dash" and cur.get("show", "off") != "off":
+                    cur["show"] = v
             else:
                 raise ValueError(f"invalid {k}")
         self.hub._save()

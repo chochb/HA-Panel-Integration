@@ -74,7 +74,7 @@ Zdjęcia pochodzą z **jednego** źródła:
 
 Jeden wiersz na element ze streszczeniem; **Edytuj** otwiera ustawienia: *Zegar*, *Pogoda*, *Informacje* (encje informacyjne), *Odtwarzanie*, *Wydarzenia i zadania*. Odtwarzacze pojawiają się tylko podczas odtwarzania.
 
-*Aktywności na żywo* pokazuje minutniki i trwające procesy także w wygaszaczu (*Jeden wiersz*, *Ikona trybu*). *Tryb i użytkownik* pokazuje, czy symbol z *Użytkownicy i tryby › Na wyświetlaczu* pojawia się na wygaszaczu; ustawia się go tam (*Zmień* przenosi do grupy *W wygaszaczu*: wł./wył., pozycja, rozmiar). *Położenie i rozmiar › Resetuj* przywraca domyślne. *Ochrona przed wypaleniem* przesuwa zawartość co minutę (tylko OLED).
+*Aktywności na żywo* pokazuje minutniki i trwające procesy także w wygaszaczu (*Jeden wiersz*, *Ikona trybu*). *Tryb i użytkownik* pokazuje, czy symbol z *Użytkownicy i tryby › Na wyświetlaczu* pojawia się na wygaszaczu; ustawia się go tam (*Zmień* otwiera kartę *Wygaszacz ekranu*: pokaż, pozycja, umiejscowienie, rozmiar, dotknięcie). *Położenie i rozmiar › Resetuj* przywraca domyślne. *Ochrona przed wypaleniem* przesuwa zawartość co minutę (tylko OLED).
 
 </details>
 <!-- /help:contents -->
@@ -181,7 +181,7 @@ Gdy wybrany odtwarzacz gra, wygaszacz pokazuje dużą okładkę, tytuł, wykonaw
 |---|---|
 | Tło | *Kolor okładki* (gradient) lub *Zdjęcie wygaszacza* (zdjęcie i pogoda za szybą, *Przyciemnij szkło*, *Gradient okładki*) |
 | Pozycja zegara / pogody | u góry lub u dołu, po lewej, pośrodku lub po prawej |
-| Tryb i użytkownik | tylko stan; ustawia się w *Użytkownicy i tryby › Na wyświetlaczu › W wygaszaczu muzyki* (*Zmień* przenosi tam): koło w rozmiarze plakietki obok plakietek na żywo (nigdy na okładce, tytule ani przyciskach), plakietka w pasku plakietek; domyślnie wyłączone |
+| Tryb i użytkownik | tylko stan; ustawia się w *Użytkownicy i tryby › Na wyświetlaczu*, karta *Wygaszacz muzyki* (*Zmień* ją otwiera): koło w ośmiu miejscach (nie na środku, tam jest okładka), zegar, pogoda, okładka i plakietki na żywo robią miejsce; plakietka w pasku plakietek; domyślnie wyłączone |
 | Włącz automatycznie przy odtwarzaniu | przy starcie odtwarzania (wyświetlacz włączony i nietknięty od 10 s), domyślnie wyłączone |
 | Uruchamiane przez / Tylko dla aplikacji | które odtwarzacze lub aplikacje (np. Spotify na Apple TV) go pokazują |
 | Radio, playlista, album | stacja, playlista lub album przy okładce jako plakietka lub mini okładka; dotknięcie otwiera „Przeglądaj media” |

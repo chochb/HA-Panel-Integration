@@ -2697,6 +2697,28 @@ async def test_persons_layer(hass: HomeAssistant, hass_ws_client) -> None:
     await m.async_set_indicator("az", {"show": "circle", "pos_dash": 4, "tap": "cycle"})
     assert m.indicator("az")["show"] == "circle" and m.payload("az")["indicator"]["pos_dash"] == 4
     assert {x["id"] for x in m.payload("az")["persons"]} == {GUEST, pid}
+    # ab 3.3.2a1: je Ort (Dashboard, Schoner, Musikschoner) eigene Werte; Musikschoner ohne Mitte (Cover)
+    ind = m.indicator("az")
+    assert ind["dash"] is True and ind["pos_music"] == 2 and ind["size_music"] == "s" and ind["tap_music"] == ""
+    await m.async_set_indicator("az", {"dash": False, "pos_music": 6, "place_music": "image", "size_music": "l", "tap_saver": "none", "tap_dash": "cycle"})
+    ind = m.payload("az")["indicator"]
+    assert (ind["dash"], ind["pos_music"], ind["place_music"], ind["size_music"], ind["tap_saver"], ind["tap_dash"]) == (False, 6, "image", "l", "none", "cycle")
+    for bad in ({"pos_music": 4}, {"pos_music": 9}, {"tap_music": "x"}, {"place_music": "grid"}):
+        with pytest.raises(ValueError):
+            await m.async_set_indicator("az", bad)
+    await m.async_set_indicator("az", {"tap_dash": ""})
+    assert m.indicator("az")["tap_dash"] == ""
+    # ab 3.3.2a2: Zeigen als, Zeigt, Auch ohne je Ort; ohne Ortswert gelten die gemeinsamen Werte, das Dashboard spiegelt sie für ältere Apps
+    ind = m.indicator("az")
+    assert (ind["show_saver"], ind["mode_music"], ind["user_dash"], ind["always_saver"]) == ("circle", True, True, False)
+    await m.async_set_indicator("az", {"show_saver": "badge", "mode_dash": False, "always_music": True})
+    ind = m.payload("az")["indicator"]
+    assert (ind["show_dash"], ind["show_saver"], ind["show_music"], ind["show"]) == ("circle", "badge", "circle", "circle")
+    assert (ind["mode_dash"], ind["mode"], ind["mode_saver"], ind["always_music"], ind["always"]) == (False, False, True, True, False)
+    await m.async_set_indicator("az", {"show_dash": "badge"})
+    assert (m.indicator("az")["show"], m.indicator("az")["show_music"]) == ("badge", "circle")
+    with pytest.raises(ValueError):
+        await m.async_set_indicator("az", {"show_dash": "off"})
     # ab 3.3.0a3: Standard heißt „Kein Benutzer“; none/guest/Gast gehen weiter, ein eigener Benutzer „Gast“ hat Vorrang
     hass.config.language = "de"
     assert m.person_options()[0] == "Kein Benutzer"
