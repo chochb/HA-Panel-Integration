@@ -172,7 +172,7 @@ class DeviceHub:
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "saver", "density", "screen", "adb_wanted", "adb_port", "adb_minutes", "order", "on_device", "off_device")
+                    "saver", "density", "screen", "adb_wanted", "adb_port", "adb_minutes", "order", "on_device", "off_device", "wizards")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -403,6 +403,7 @@ class DeviceHub:
         if not net.get("mac") and old_mac:
             net["mac"] = old_mac
             entry["network"] = net
+        restored = False
         if is_new:
             # ab 0.53.6: Einstellungen eines früher deinstallierten Displays (gleiche MAC bzw. IP) übernehmen
             for k in (f"mac:{net.get('mac')}" if net.get("mac") else None, f"ip:{net.get('ip')}" if net.get("ip") else None):
@@ -411,8 +412,12 @@ class DeviceHub:
                     for other in [a for a, v in self.archive.items() if v is saved or v == saved]:
                         self.archive.pop(other, None)
                     entry = {**saved, **entry}
+                    restored = True
                     _LOGGER.info("Einstellungen von %s übernommen (%s)", saved.get("name") or "Display", k)
                     break
+        if is_new and not restored:
+            # ab 3.3.3: wirklich neues Display (keine übernommenen Einstellungen) → Grundeinstellungen-Assistent anbieten
+            entry["setup_pending"] = True
         if is_new and "update_channel" not in entry:
             # ab 3.0.0b3: neues Display übernimmt den Update-Kanal der übrigen (gespeicherte Einstellungen gehen vor)
             from .dist import default_channel  # noqa: PLC0415

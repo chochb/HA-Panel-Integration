@@ -800,6 +800,75 @@ input.mck{width:18px;height:18px;margin:0 10px 0 0;flex:none;accent-color:var(--
   .espbtn { margin-left: 16px; }
   .espctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: flex-end; }
   .espctl select { width: auto; } .espctl .pxk input { width: 150px; }
+  /* ab 3.3.2b2: „Zurück zu …“ nach einem Sprung, Einrichtungs-Assistenten */
+  .backbar { position: sticky; top: calc(var(--header-height, 56px) + 8px); z-index: 3; max-width: 760px; margin: 0 auto; padding: 8px 16px 0; box-sizing: border-box; pointer-events: none; }
+  .backto { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; height: 36px; padding: 0 16px 0 12px; max-width: 100%;
+    border-radius: 18px; border: 1px solid var(--divider-color); background: var(--card-background-color, var(--primary-background-color)); color: var(--primary-color); box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .backto span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .htools { display: inline-flex; align-items: center; flex: none; gap: 2px; padding: 2px; border: 1px solid var(--divider-color); border-radius: 18px; margin-left: 6px; }
+  .htools > * { width: 32px; height: 30px; min-width: 0; box-sizing: border-box; padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 15px !important; background: none !important;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0 !important; line-height: 1; cursor: pointer; color: var(--primary-color) !important; }
+  .htools > * > span { display: none; }
+  .htools > .ico { width: 32px !important; height: 30px !important; --mdc-icon-size: 20px; }
+  .htools > * ha-icon, .htools > ha-icon { --mdc-icon-size: 20px; width: 20px; height: 20px; }
+  .htools > *:hover, .htools > *:focus-visible { background: color-mix(in srgb, var(--primary-color) 14%, transparent) !important; outline: none; }
+  .modal.wizm { width: min(880px, 100%); }
+  .modal.wizm .modal-body { padding: 0; }
+  .modal.wizm .wbody .eye { display: none; }
+  .savebar.inwiz { position: static; margin: 12px 0 0; border-radius: 12px; box-shadow: none; border: 1px solid var(--divider-color); }
+  .wsteps { display: flex; align-items: center; gap: 4px; padding: 12px 20px; border-bottom: 1px solid var(--divider-color); overflow-x: auto; }
+  .wst { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; font: inherit; font-size: 13px; color: var(--secondary-text-color); cursor: pointer; padding: 2px; white-space: nowrap; }
+  .wst b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--divider-color); font-size: 12px; font-weight: 500; flex: none; }
+  .wst.done b { background: var(--success-color, #4caf50); color: #fff; }
+  .wst.cur { color: var(--primary-text-color); font-weight: 500; } .wst.cur b { background: var(--primary-color); color: var(--text-primary-color, #fff); }
+  .wsteps > i { flex: 1 1 12px; min-width: 8px; height: 2px; background: var(--divider-color); }
+  .wbody { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: stretch; }
+  .wbody.solo { grid-template-columns: minmax(0, 1fr); }
+  .wq { padding: 16px 20px 20px; min-width: 0; } .wq h3 { margin: 0 0 4px; font-size: 18px; font-weight: 500; } .wq > p { margin: 0 0 12px; color: var(--secondary-text-color); font-size: 14px; }
+  .wintro h4 { margin: 14px 0 4px; font-size: 14px; font-weight: 500; } .wintro ul, .wintro ol { margin: 4px 0 0; padding-left: 22px; font-size: 14px; line-height: 1.45; }
+  .wintro .wneed { color: var(--primary-text-color); margin: 0 0 10px; } .wcaps { color: var(--secondary-text-color); }
+  .wimg { display: block; max-width: 100%; margin: 4px 0 8px; border-radius: 10px; } img.wimg { max-height: 300px; } .gfx.wimg svg { max-height: 240px; }
+  .wflow { display: flex; align-items: stretch; gap: 6px; margin: 6px 0 10px; flex-wrap: wrap; }
+  .wfl { flex: 1 1 110px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 13px; padding: 10px 8px; border: 1px solid var(--divider-color); border-radius: 12px; }
+  .wfl ha-icon { color: var(--primary-color); --mdc-icon-size: 28px; } .warr { align-self: center; color: var(--secondary-text-color); --mdc-icon-size: 18px; }
+  .wwhy { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: rgba(127,127,127,.1); font-size: 13.5px; line-height: 1.45; }
+  .wwhy > ha-icon { color: var(--primary-color); --mdc-icon-size: 20px; flex: none; } .wwhy b { font-weight: 500; } .wwiki { font-size: inherit; padding: 0; }
+  .wwhyl { margin: -6px 0 10px; font-size: 13.5px; }
+  .wpic { margin: 0 0 12px; } .wpic > summary { cursor: pointer; font-size: 13px; color: var(--secondary-text-color); margin-bottom: 4px; } .wpic .gfx.wimg svg { max-height: 180px; } .wpic img.wimg { max-height: 220px; }
+  .ctt.hastip { cursor: help; outline: none; } .ctt.hastip:focus-visible { text-decoration: underline dotted; }
+  .wpane { border-left: 1px solid var(--divider-color); padding: 16px; display: flex; flex-direction: column; gap: 8px; background: rgba(127,127,127,.07); min-width: 0; }
+  .wpane > small, .wvals small { color: var(--secondary-text-color); font-size: 12px; }
+  .wpane > button.t { align-self: flex-start; } .wpane .row { padding: 2px 0; --ctl: auto; }
+  .wshot { margin-top: 0; min-height: 120px; } .wshot > .muted { padding: 24px 12px; text-align: center; }
+  .wlive { font-size: 12px; color: var(--secondary-text-color); }
+  .wvals { display: grid; gap: 10px; } .wvals > div { display: flex; flex-direction: column; } .wvals strong { font-weight: 500; overflow-wrap: anywhere; }
+  .wopts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 12px; }
+  .wopt { font: inherit; color: inherit; cursor: pointer; text-align: center; background: none; border: 1px solid var(--divider-color); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .wopt.on { border-color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 12%, transparent); }
+  .wth { height: 64px; border-radius: 8px; position: relative; overflow: hidden; background: #000; display: block; }
+  .wth b { position: absolute; left: 8px; top: 6px; color: #fff; font-size: 20px; font-weight: 300; }
+  .wth.photos { background: linear-gradient(180deg, #3d5a80 0%, #7e9cbf 45%, #c7b79a 70%, #4d4a3a 100%); }
+  .wth.dashboard { background: #22262e; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; box-sizing: border-box; } .wth.dashboard i { background: #3a404b; border-radius: 4px; }
+  .wopn { font-size: 14px; font-weight: 500; } .wops { font-size: 12px; color: var(--secondary-text-color); }
+  .wbig { padding: 20px; border-radius: 12px; border: 1px solid var(--divider-color); font-size: 18px; text-align: center; }
+  .wbig.yes { border-color: var(--success-color, #4caf50); background: color-mix(in srgb, var(--success-color, #4caf50) 14%, transparent); }
+  .wbig.no { background: rgba(127,127,127,.1); }
+  .wfoot { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--divider-color); }
+  .wfoot button.t { border: 1px solid var(--divider-color); padding: 0 16px; } .wfoot button.b { height: 36px; } .wcancel.danger { color: var(--error-color, #db4437); }
+  .wstate { margin-left: 8px; font-size: 12px; font-weight: 400; border-radius: 9px; padding: 1px 8px; background: rgba(127,127,127,.18); color: var(--secondary-text-color); white-space: nowrap; }
+  .wstate.ok { background: color-mix(in srgb, var(--success-color, #4caf50) 22%, transparent); color: var(--primary-text-color); }
+  .wstate.go { background: color-mix(in srgb, var(--warning-color, #ffa600) 26%, transparent); color: var(--primary-text-color); }
+  .wrow > button { flex: 0 0 auto; min-width: 96px; } .wrow > button.b { height: 36px; padding: 0 16px; }
+  .wnext { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+  .wbanner { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: var(--ha-card-border-radius, 12px);
+    border: 1px solid color-mix(in srgb, var(--primary-color) 45%, transparent); background: color-mix(in srgb, var(--primary-color) 10%, transparent); }
+  .wbanner > span { flex: 1 1 200px; display: flex; flex-direction: column; } .wbanner > span > span { font-size: 13px; color: var(--secondary-text-color); } .wbanner button.b { height: 36px; padding: 0 16px; }
+  @media (max-width: 700px) {
+    .wbody { grid-template-columns: minmax(0, 1fr); } .wpane { border-left: 0; border-top: 1px solid var(--divider-color); }
+    .wst span { display: none; } .wst.cur span { display: inline; } .wopts { grid-template-columns: minmax(0, 1fr); }
+    .modalbg:has(.wizm) { padding: 0; } .modal.wizm { width: 100%; height: 100%; max-height: 100dvh; border-radius: 0; }
+    .backbar { padding: 6px 12px 0; }
+  }
 `;
 
 class HaPanelPanel extends HTMLElement {
@@ -968,7 +1037,7 @@ class HaPanelPanel extends HTMLElement {
     if (sig === this._lastSig) return;
     this._lastSig = sig;
     const a = this.shadowRoot.activeElement;
-    if (this._dragging || this._modal || (a && ["INPUT", "SELECT", "HA-ENTITY-PICKER", "HA-SELECTOR"].includes(a.tagName))) { this._stale = true; return; }
+    if (this._dragging || (this._modal && (!this._modal.live || this._pickOpen)) || (a && ["INPUT", "SELECT", "HA-ENTITY-PICKER", "HA-SELECTOR"].includes(a.tagName))) { this._stale = true; return; }
     if (this._data) this._render();
   }
 
@@ -1065,12 +1134,14 @@ class HaPanelPanel extends HTMLElement {
     // ab 0.60.0: Bereich per URL-Anker (#screen …), z. B. aus dem Wiki verlinkt
     this._onHash = this._onHash || (() => {
       const [h, hs] = (location.hash || "").slice(1).split("/");
-      if (!this._labels.AREAS.some(([a]) => a === h) || !this._data) return;
+      if (this._skipHash || !this._labels.AREAS.some(([a]) => a === h) || !this._data) return;
       const sub = this._subOf(h, hs), cur = this._subp;
       if (h === this._area && this._view === "page" && (sub?.key || "") === (cur?.key || "") && (sub?.id || "") === (cur?.id || "")) return;
-      this._area = h; this._subp = sub; this._view = "page"; this._modal = null; this._render();
+      this._area = h; this._subp = sub; this._view = "page"; this._modal = null; this._navReset(); this._modalStack = []; this._render();
     });
     window.addEventListener("hashchange", this._onHash);
+    this._onPopB = this._onPopB || ((ev) => this._onPop(ev));
+    window.addEventListener("popstate", this._onPopB);
     this._devFromUrl(true);
     if (this._timer) return;
     this._timer = setInterval(() => {
@@ -1079,7 +1150,7 @@ class HaPanelPanel extends HTMLElement {
     }, 15000);
   }
 
-  disconnectedCallback() { clearInterval(this._timer); this._timer = null; this._tabsRO?.disconnect(); window.removeEventListener("hashchange", this._onHash); }
+  disconnectedCallback() { clearInterval(this._timer); this._timer = null; this._tabsRO?.disconnect(); window.removeEventListener("hashchange", this._onHash); window.removeEventListener("popstate", this._onPopB); }
 
   // ab 0.53.8: Reiter-Reihenfolge per Ziehen (Maus: sofort nach 6 px, Touch: langes Drücken 400 ms), gespeichert in HA
   _dragStart(ev) {
@@ -1162,15 +1233,39 @@ class HaPanelPanel extends HTMLElement {
     if (this._labels.CARD_MENU[title] && this._dev && this._resetTitles && !this._resetTitles.includes(title)) this._resetTitles.push(title);
     // ab 3.3.0a5: Hilfe rechts in der Kopfzeile, Kopieren (_sec) direkt hinter der Überschrift;
     // die Überschrift selbst löst nichts mehr aus (vorher ab 2.4.2b2 Titel + Symbol als Hilfe-Auslöser)
-    const hi = help || rich ? this._info(`card:${title}`, help || title, rich) : null;
+    // ab 3.3.2b2: der Hilfetext hängt als Tooltip an der Überschrift; das Symbol sagt nur „Hilfe – Überschrift“ und öffnet die Hilfe
+    const tt = this._el("span", { class: "ctt" }, title);
+    const hi = help || rich ? this._headHelp(tt, title, help, rich) : null;
     if (hi) hi.classList.add("hhelp");
-    card.append(this._el("div", { class: `card-header${hi ? " head-sw" : ""}` }, this._el("span", { class: "ctt" }, title),
-      hi ? this._el("span", { style: "flex:1" }) : null, hi));
+    // ab 3.3.2b2: Chip „Einrichten“ (Assistent) vor der Hilfe; nur auf der Seite, nicht in Fenstern oder der Modus-Ebene
+    const wk = this._resetTitles && !this._wizAll && !this._modeLayer && this._dev ? this._wizFor(title) : null;
+    const wchip = wk ? this._wizChip(wk) : null;
+    card.append(this._el("div", { class: `card-header${hi || wchip ? " head-sw" : ""}` }, tt,
+      hi || wchip ? this._el("span", { style: "flex:1" }) : null, this._tools(wchip, hi)));
     if (sub) card.append(this._el("div", { class: "card-sub" }, sub));
     const content = this._el("div", { class: "card-content" }, ...kids);
     card.append(content);
     card.content = content;
     return card;
+  }
+
+  _headHelp(tt, title, help, rich) {
+    const hid = `card:${title}`, iid = `cardh:${title}`;
+    if (help) {
+      this._tip(tt, typeof help === "string" ? this._helpText(help) : help, hid, tt);
+      tt.classList.add("hastip"); tt.tabIndex = 0; tt.dataset.tip = hid;
+      tt.addEventListener("click", (ev) => { ev.stopPropagation(); this._tipId === hid ? this._hideTip() : this._showTip(hid); });
+    }
+    const ico = rich ? this._helpIcon(iid) : this._icon("info", "mdi:information-outline", "ⓘ", iid);
+    this._tip(ico, this._t("Hilfe – {0}", title), iid, ico);
+    ico.addEventListener("click", (ev) => { ev.stopPropagation(); ev.preventDefault(); this._hideTip(); if (rich) rich(); else if (help) this._showTip(hid); });
+    return ico;
+  }
+
+  // ab 3.3.2b2: Symbole der Überschrift (Einrichten, Zurücksetzen, Hilfe) in einem Pillenrahmen, nur Symbole in einer Größe; Name als Tooltip
+  _tools(...els) {
+    const e = els.filter(Boolean);
+    return e.length ? this._el("span", { class: "htools" }, ...e) : null;
   }
 
   // ab 0.56.2: Ein/Aus-Schalter in der Kartenüberschrift; aus = Karte zugeklappt (nur Überschrift)
@@ -1588,6 +1683,7 @@ class HaPanelPanel extends HTMLElement {
     const tip = this._tipId;
     this._tips = new Map();
     // ab 3.2.9a5: Bildlauf des offenen Fensters merken (Neuzeichnen desselben Fensters springt sonst nach oben)
+    if (!this._modal && this._modalStack?.length) { this._modal = this._modalStack.pop(); this._modalAnim = "page"; }
     const mb = r.querySelector(".modalbg:not(.out) .modal-body");
     if (mb && this._modal && !this._modalAnim) this._modalTop = mb.scrollTop;
     r.innerHTML = "";
@@ -1664,18 +1760,29 @@ class HaPanelPanel extends HTMLElement {
       onclick: (ev) => { ev.stopPropagation(); this._resetOpen(rt); } }, customElements.get("ha-icon") ? this._el("ha-icon", { icon: "mdi:restore" }) : "↺") : null;
     if (phead) phead.querySelectorAll(":scope > span[style]").forEach((x) => x.remove());
     // ab 3.3.0a5: Hilfe auch im Seitenkopf ganz rechts, Kopieren (Unterseite) direkt hinter dem Titel
-    const phelp = phead?.querySelector(":scope > .hhelp") || null;
-    phelp?.remove();
+    const ptools = phead?.querySelector(":scope > .htools") || null;
+    ptools?.remove();
+    const phelp = ptools?.querySelector(":scope > .hhelp") || null;
+    const pwk = ml || cap ? null : this._wizForArea(d, area);
+    const pwiz = pwk ? this._wizChip(pwk) : ptools?.querySelector(":scope > .hwiz") || null;
     // ab 3.3.0a1: Umschalter Modus/Benutzer als Symbol in der Kopfzeile (vor dem Wiki) statt Pille im Seitenkopf
     if (mp) r.querySelector(".toolbar .hmode")?.append(mp);
-    w.append(...(ml ? [this._modeBanner(d, ml)] : []), this._el("div", { class: "col" }, ...lc));
-    const main = this._el("div", { class: "main one" }, this._el("div", { class: `pagehead${cap ? " deep" : ""}` },
+    const wb = ml ? null : this._wizBanner(d);
+    w.append(...(ml ? [this._modeBanner(d, ml)] : []), ...(wb ? [wb] : []), this._el("div", { class: "col" }, ...lc));
+    // ab 3.3.2b2: neues Display → Grundeinstellungen öffnen sich einmal von selbst
+    if (d.setup_pending && !this._modal && !(this._wizAuto || (this._wizAuto = new Set())).has(d.id)) { this._wizAuto.add(d.id); queueMicrotask(() => { if (!this._modal) this._wizOpen("basic"); }); }
+    // ab 3.3.2b2: nach einem Sprung „Zurück zu …“ über dem Seitenkopf (bleibt beim Blättern sichtbar)
+    if (this._backSt?.length && this._backSt[this._backSt.length - 1].dev !== this._sel) this._navReset();
+    const bk = this._backSt?.length ? this._backSt[this._backSt.length - 1] : null;
+    const backbar = bk ? this._el("div", { class: "backbar" }, this._el("button", { type: "button", class: "backto", onclick: () => this._backGo() },
+      this._el("span", { class: "ba" }, "←"), this._el("span", {}, this._t("Zurück zu „{0}“", bk.label)))) : null;
+    const main = this._el("div", { class: "main one" }, backbar, this._el("div", { class: `pagehead${cap ? " deep" : ""}` },
       this._el("button", { class: "back", type: "button", title: this._t("Zurück"), "aria-label": this._t("Zurück"),
-        onclick: () => { if (this._subp) { this._closeSub(); return; } this._view = "nav"; this._modal = null; this._hideTip(); this._render(); } }, "←"),
+        onclick: () => { if (this._subp) { this._closeSub(); return; } this._view = "nav"; this._modal = null; this._navReset(); this._modalStack = []; this._hideTip(); this._render(); } }, "←"),
       cap ? this._el("span", { class: "crumb" }, this._el("button", { type: "button", onclick: () => this._closeSub() }, aname), this._el("span", { class: "sep" }, "›"), this._el("span", {}, cap.g.title))
         : (phead || this._el("span", { class: "ptitle" }, aname)),
       cap && cap.g.ids ? this._secBtn(cap.g.ids, cap.g.title) : null,
-      this._el("span", { class: "phsp", style: "flex:1" }), rbtn, phelp), w);
+      this._el("span", { class: "phsp", style: "flex:1" }), this._tools(pwiz, rbtn, phelp)), w);
     r.append(this._el("div", { class: `shell v-${this._view === "page" ? "page" : "nav"}` }, this._nav(d, areas, area), main));
     // Suche: breit in der Kopfzeile, schmal über der Bereichsliste
     if (!this._mq) { this._mq = matchMedia("(max-width: 870px)"); this._mq.addEventListener("change", () => this._render()); }
@@ -1691,7 +1798,7 @@ class HaPanelPanel extends HTMLElement {
     if (this._jump) {
       const j = this._jump;
       queueMicrotask(() => {
-        const row = r.querySelector(`.main [data-jump="${j}"]`);
+        const row = this._jumpEl(r, j);
         if (!row && --this._jumpTries > 0) return;
         this._jump = null;
         if (row) { row.classList.add("hit"); try { row.scrollIntoView({ block: "center" }); } catch (e) { /* egal */ } }
@@ -1732,7 +1839,7 @@ class HaPanelPanel extends HTMLElement {
     const prAuto = !!pr?.attributes?.auto;
     if (pr?.available && pr.value != null) box.append(cell(this._t("Befunde"), String(pr.value), { bad: !!Number(pr.value) && !prAuto,
       title: prAuto ? this._t("Automatisches Dashboard: Karten, die HA Panel nur teilweise zeichnet. Keine Reparatur, Liste unter System › Diagnose") : this._t("Details: System › Diagnose"),
-      onclick: () => this._goTo("system") }));
+      onclick: () => this._goTo("system", "c:" + this._t("Prüfen und Fehler melden")) }));
     const card = this._card(d.name || this._t("Display"), null, box);
     if (d.ha_device) card.content.append(this._row(d.app === "stargate" && d.is_shelly !== false ? this._t("Shelly-Gerät öffnen") : this._t("Gerät öffnen"), null,
       this._el("button", { class: "t", type: "button", title: this._t("Geräteseite in Home Assistant öffnen"),
@@ -1874,10 +1981,17 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // Overlay-Fenster: { title, body: () => [Knoten], wide }. Schließen: ✕, Klick daneben, Escape.
-  _openModal(m) { this._modalAnim = this._modal ? "page" : "open"; this._modal = m; this._hideTip(); this._render(); }
+  // ab 3.3.2b2: öffnet ein Fenster über einem Assistenten (keep), kommt dieser nach dem Schließen zurück
+  _openModal(m) {
+    if (this._modal?.keep && m !== this._modal) (this._modalStack || (this._modalStack = [])).push(this._modal);
+    this._modalAnim = this._modal ? "page" : "open"; this._modal = m; this._hideTip(); this._render();
+  }
 
   _closeModal() {
     if (!this._modal) return;
+    if (this._modalStack?.length) { this._modal = this._modalStack.pop(); this._modalAnim = "page"; if (this._media) { this._media = null; this._pickOpen = false; } this._render(); return; }
+    const gone = this._modal;
+    queueMicrotask(() => gone.onclose?.());
     // ab 3.0.0rc2: altes Fenster blendet aus, während schon neu gezeichnet wird
     const old = this.shadowRoot?.querySelector(".modalbg:not(.out)");
     this._modal = null; if (this._media) { this._media = null; this._pickOpen = false; } this._render();
@@ -1893,11 +2007,12 @@ class HaPanelPanel extends HTMLElement {
     const keepTop = this._modalAnim ? 0 : (this._modalTop || 0);
     this._modalTop = 0;
     const mtitle = typeof m.title === "function" ? m.title() : m.title;
-    const box = this._el("div", { class: `modal${m.wide ? " wide" : ""}${this._darkText() ? " dark" : ""}`, role: "dialog", "aria-modal": "true", "aria-label": mtitle, tabindex: "-1",
+    const foot = m.foot ? m.foot() : null;
+    const box = this._el("div", { class: `modal${m.wide ? " wide" : ""}${m.cls ? ` ${m.cls}` : ""}${this._darkText() ? " dark" : ""}`, role: "dialog", "aria-modal": "true", "aria-label": mtitle, tabindex: "-1",
       onclick: (ev) => ev.stopPropagation() },
     this._el("div", { class: "modal-head" }, this._el("span", { class: "modal-title" }, mtitle),
       this._el("button", { class: "x", title: this._t("Schließen"), "aria-label": this._t("Schließen"), onclick: () => this._closeModal() }, "✕")),
-    this._el("div", { class: `modal-body${this._modalAnim === "page" ? " in" : ""}` }, ...m.body()));
+    this._el("div", { class: `modal-body${this._modalAnim === "page" ? " in" : ""}` }, ...m.body()), foot);
     const bg = this._el("div", { class: `modalbg${m.wiki ? " wikibg" : ""}${this._modalAnim === "open" ? " in" : ""}`, onclick: () => this._closeModal() }, box);
     this._modalAnim = null;
     if (keepTop) { const body = box.querySelector(".modal-body"); const put = () => { body.scrollTop = keepTop; }; queueMicrotask(put); requestAnimationFrame(put); }
@@ -2196,8 +2311,96 @@ class HaPanelPanel extends HTMLElement {
     this._render();
   }
 
-  // Bereich öffnen, auch den gerade gewählten (schmal: von der Liste in den Bereich)
-  _goTo(area, jump) {
+  // ab 3.3.2b2: „Zurück“ nach einem Sprung innerhalb der Einstellungen (Link in einer Zeile, einem Fenster oder Assistenten).
+  // Gemerkt werden Bereich, Unterseite, offenes Fenster und Bildlauf; höchstens acht Sprünge.
+  _scrollEl() {
+    let n = this;
+    while (n) {
+      n = n.parentNode || n.host;
+      if (n?.nodeType === 1 && n.scrollHeight > n.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) return n;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
+
+  _navSnap() {
+    const m = this._modal;
+    const area = this._areaKey();
+    const an = this._labels.AREAS.find(([k]) => k === area)?.[1] || "";
+    let top = 0;
+    try { top = this._scrollEl().scrollTop; } catch (e) { /* ohne Bildlauf */ }
+    return { dev: this._sel, area, subp: this._subp, view: this._view, modal: m, mstack: (this._modalStack || []).slice(), wiz: this._wiz || null, top,
+      label: m ? (typeof m.title === "function" ? m.title() : m.title) : an };
+  }
+
+  _backPush() {
+    const st = this._backSt || (this._backSt = []);
+    const e = this._navSnap();
+    st.push(e);
+    if (st.length > 8) st.shift();
+    return e;
+  }
+
+  _backGo() {
+    // steht der Sprung im Browser-Verlauf, geht „Zurück zu …“ denselben Weg wie der Zurück-Knopf des Browsers
+    const hs = history.state;
+    if (this._hpos > 0 && hs && hs.hpEp === this._ep && hs.hpNav === this._hpos && this._hist?.[this._hpos - 1]) { history.back(); return; }
+    const e = (this._backSt || []).pop();
+    if (!e) return;
+    this._navRestore(e);
+  }
+
+  _navRestore(e) {
+    this._area = e.area; this._subp = e.subp; this._view = e.view || "page"; this._jump = null; this._hit = null;
+    this._modal = e.modal; this._modalStack = e.mstack || []; this._wiz = e.wiz;
+    if (e.modal) { this._modalAnim = "open"; this._modalFocused = false; }
+    this._hideTip();
+    try { localStorage.setItem("hapanel.area", e.area); } catch (err) { /* ohne Speicher */ }
+    try { history.replaceState(history.state, "", `${location.pathname}${location.search}#${e.area}${e.subp ? `/${e.subp.key}.${e.subp.id}` : ""}`); } catch (err) { /* egal */ }
+    this._render();
+    const put = () => { try { this._scrollEl().scrollTop = e.top; } catch (err) { /* egal */ } };
+    queueMicrotask(put); requestAnimationFrame(put);
+  }
+
+  // ab 3.3.2b2: Sprungziel eines Links: data-jump, Zeile per Schlüssel (data-ck), „c:Kartentitel“ oder „r:Zeilenname“
+  _jumpEl(r, j) {
+    const text = (e) => (e?.childNodes[0]?.textContent || e?.textContent || "").trim();
+    if (j.startsWith("c:")) return [...r.querySelectorAll(".main ha-card, .main .card")].find((c) => text(c.querySelector(":scope > .card-header > .ctt")) === j.slice(2)) || null;
+    if (j.startsWith("r:")) return [...r.querySelectorAll(".main .row")].find((x) => text(x.querySelector(":scope > label > .lt")) === j.slice(2)) || null;
+    return r.querySelector(`.main [data-jump="${CSS.escape(j)}"]`) || r.querySelector(`.main .row[data-ck="${CSS.escape(j)}"]`);
+  }
+
+  // ab 3.3.2b2: Sprünge über Links stehen auch im Browser-Verlauf: „Zurück“ und „Vor“ des Browsers führen an dieselbe Stelle wie „Zurück zu …“
+  _navReset() { this._backSt = []; this._hist = []; this._hpos = 0; this._ep = `${Date.now()}.${Math.random().toString(36).slice(2, 8)}`; }
+
+  _histPush(snap) {
+    try {
+      if (!this._ep) { this._hist = []; this._hpos = 0; this._ep = `${Date.now()}.${Math.random().toString(36).slice(2, 8)}`; }
+      const cur = history.state || {};
+      if (cur.hpEp !== this._ep || cur.hpNav !== this._hpos) history.replaceState({ ...cur, hpEp: this._ep, hpNav: this._hpos }, "");
+      this._hist[this._hpos] = snap; this._hpos += 1; this._hist.length = this._hpos;
+      history.pushState({ ...(history.state || {}), hpEp: this._ep, hpNav: this._hpos }, "");
+    } catch (e) { /* ohne Verlauf bleibt „Zurück zu …“ */ }
+  }
+
+  _onPop(ev) {
+    const st = ev.state;
+    if (!st || st.hpEp !== this._ep || typeof st.hpNav !== "number" || st.hpNav === this._hpos || !this._hist) return;
+    const e = this._hist[st.hpNav];
+    if (!e || e.dev !== this._sel) return;
+    this._hist[this._hpos] = this._navSnap();
+    this._hpos = st.hpNav;
+    this._backSt = this._hist.slice(Math.max(0, this._hpos - 8), this._hpos);
+    this._skipHash = true; setTimeout(() => { this._skipHash = false; }, 80);
+    this._navRestore(e);
+  }
+
+  // Bereich öffnen, auch den gerade gewählten (schmal: von der Liste in den Bereich); area auch als „bereich#ziel“
+  _goTo(area, jump, nav = false) {
+    if (area.includes("#")) [area, jump] = area.split("#");
+    // ab 3.3.2b2: Sprung über einen Link in den Einstellungen merkt die Stelle davor („Zurück zu …“); die Bereichsliste beginnt neu
+    if (nav) this._navReset();
+    else if (area !== this._area || this._modal || this._subp || jump) this._histPush(this._backPush());
+    this._modalStack = []; this._wiz = null;
     this._view = "page";
     // ab 3.3.1a1: Sprung zu einer Zeile (data-jump), die dann aufleuchtet; wartet bis zu 4 Neuzeichnungen (Daten laden nach)
     if (jump) { this._jump = jump; this._jumpTries = 4; }
@@ -2261,7 +2464,7 @@ class HaPanelPanel extends HTMLElement {
     return [
       feat("proximity_action"), feat("auto_brightness"),
       sv.enabled && this._val(d, "proximity_action") === "on" && !this._lock(d, "proximity_action")
-        ? { key: "saver_gestures", area: "saver", label: this._t("Gesten"), why: this._t("Annäherung weckt direkt ins Dashboard. Der Schoner endet, bevor eine Geste ankommt."), go: "screen", active: sv.gestures !== false } : null,
+        ? { key: "saver_gestures", area: "saver", label: this._t("Gesten"), why: this._t("Annäherung weckt direkt ins Dashboard. Der Schoner endet, bevor eine Geste ankommt."), go: "screen#c:" + this._t("Aufwecken und wach halten"), active: sv.gestures !== false } : null,
       !sv.enabled && d.badges?.enabled !== false
         ? { key: "badges_saver", area: "saver", label: this._t("Live-Aktivitäten"), why: this._t("Der Bildschirmschoner ist aus."), go: "saver", active: false } : null,
       relay && (d.features || []).includes(relay)
@@ -2273,8 +2476,8 @@ class HaPanelPanel extends HTMLElement {
         ? { key: `hint:${k}_saver`, area: "screen", label: this._labels.LABEL[k] || k, why: this._t("Steht auf Schoner, der Bildschirmschoner ist aber aus."), go: "saver" } : null)),
       !sv.enabled && d.presence?.enabled && (d.presence.absent === "saver" || d.presence.present === "saver")
         ? { key: "hint:presence_saver", area: "screen", label: this._t("Solange jemand da ist"), why: this._t("Steht auf Schoner, der Bildschirmschoner ist aber aus."), go: "saver" } : null,
-      this._keysOff(d).length ? { key: "hint:keys_off", area: "gestures", label: this._t("Tasten"), why: this._t("Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.", this._keysOff(d).join(", ")), go: "hardware" } : null,
-      this._noWake(d) ? { key: "hint:no_wake", area: "screen", label: this._t("Aufwecken"), why: this._t("Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten."), go: "screen" } : null,
+      this._keysOff(d).length ? { key: "hint:keys_off", area: "gestures", label: this._t("Tasten"), why: this._t("Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.", this._keysOff(d).join(", ")), go: "hardware#c:" + this._t("Relais und Eingänge") } : null,
+      this._noWake(d) ? { key: "hint:no_wake", area: "screen", label: this._t("Aufwecken"), why: this._t("Berührung, Annäherung und Mitteilung wecken nicht. Das Display lässt sich nur noch aus Home Assistant einschalten."), go: "screen#c:" + this._t("Aufwecken und wach halten") } : null,
     ].filter(Boolean);
   }
 
@@ -2402,7 +2605,7 @@ class HaPanelPanel extends HTMLElement {
     if (!gs.length) return null;
     const rowsOf = (g) => (typeof g.rows === "function" ? g.rows() : g.rows).filter(Boolean);
     // ab 3.1.0b3: kleine Gruppen stehen direkt als Karte auf der Seite (wie im Entwurf); große oder erst beim Öffnen gebaute bleiben Unterseiten
-    const inl = (g) => Array.isArray(g.rows) && g.rows.filter(Boolean).length <= 8;
+    const inl = (g) => this._wizAll || (Array.isArray(g.rows) && g.rows.filter(Boolean).length <= 8);
     if (this._idx) {
       for (const g of gs) {
         const sub = inl(g) ? null : { key, id: g.id, title: g.title };
@@ -2492,6 +2695,7 @@ class HaPanelPanel extends HTMLElement {
 
   _searchGo(e) {
     this._subp = e.sub ? { area: e.area, key: e.sub.key, id: e.sub.id } : null;
+    this._navReset(); this._modalStack = [];
     this._hit = e.head ? null : e.t;
     this._view = "page"; this._modal = null; this._hideTip();
     this._area = e.area;
@@ -2534,7 +2738,7 @@ class HaPanelPanel extends HTMLElement {
       if (!ks.length) continue;
       if (g) box.append(this._el("div", { class: "navg" }, this._t(g)));
       ks.forEach((k, i) => box.append(this._el("button", { class: `navi${k === area ? " on" : ""}${i ? "" : " first"}${i === ks.length - 1 ? " last" : ""}`, type: "button",
-        "aria-current": k === area ? "page" : null, onclick: () => this._goTo(k) }, icon(k),
+        "aria-current": k === area ? "page" : null, onclick: () => this._goTo(k, null, true) }, icon(k),
       this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, an(k)), sum[k] ? this._el("span", { class: "gs" }, sum[k]) : null),
       !lay && k === "overview" && hints ? this._el("span", { class: "nb", title: hintTip, "aria-label": hintTip }, String(hints)) : badge(k), this._el("span", { class: "car" }, "›"))));
     }
@@ -2571,7 +2775,7 @@ class HaPanelPanel extends HTMLElement {
       this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
     // ab 3.1.0: Bereiche stehen in der Liste links; hier Hinweise zu gesperrten Einstellungen (HP-146)
     // ab 3.3.1a1: Unterstützen ganz oben
-    return [[this._donateCard(), this._statCard(d), this._hintsCard(d), now], []];
+    return [[this._donateCard(), this._statCard(d), this._wizOverview(d), this._hintsCard(d), now], []];
   }
 
   // ab 3.2.9 (Menüs neu): drei flache Karten statt Kacheln – Ohne Berührung (wann geht er aus), Aufwecken und wach halten
@@ -2609,7 +2813,7 @@ class HaPanelPanel extends HTMLElement {
       this._eyed(this._ck(this._row(this._t("Wenn niemand da ist"), { help: this._t("Was das Display tut, wenn niemand mehr da ist") },
         this._pick(p.absent || "none", [["none", this._t("Nichts")], ["saver", this._t("Schoner")], ["off", this._t("Aus")]], (x) => savePr({ absent: x }))), "absent"), d, "presence_absent")]
       : [this._el("div", { class: "lockwhy solo" }, this._el("span", {}, this._t("Anwesenheit unter Hardware und Anwesenheit einschalten, dann kann der Bildschirm darauf reagieren.")),
-        this._el("button", { type: "button", onclick: () => this._goTo("hardware") }, this._t("Ändern")))];
+        this._el("button", { type: "button", onclick: () => this._goTo("hardware", "c:" + this._t("Anwesenheit")) }, this._t("Ändern")))];
     const wake = this._card(this._t("Aufwecken und wach halten"), { help: this._t("Was den Bildschirm weckt und wach hält. Schoner = dunkler Bildschirm zeigt den Schoner, Dashboard = beendet auch den Schoner.") },
       this._effect(this._fxWake(d)), this._r(d, "wake_on_touch"), this._r(d, "proximity_action"), this._r(d, "notification_action"),
       ...presRows, this._r(d, "home_on_wake"));
@@ -2744,8 +2948,8 @@ class HaPanelPanel extends HTMLElement {
       this._num(Math.round((p.delay ?? 300) / 60), { min: 0, max: 1440, step: 1, unit: "min" }, (v) => save({ delay: Math.round(v * 60) }))), "delay"), d, "presence_delay"));
     // ab 3.2.9a14: was Anwesenheit steuert, mit Sprung in den Bereich, der es einstellt
     c.append(this._el("div", { class: "grp" }, this._el("span", {}, this._t("Was Anwesenheit steuert"))));
-    for (const [label, status, area] of this._presenceUses(d))
-      c.append(this._row(label, { status }, this._el("button", { class: "t", onclick: () => this._goTo(area) }, this._t("Ändern"))));
+    for (const [label, status, area, jump] of this._presenceUses(d))
+      c.append(this._row(label, { status }, this._el("button", { class: "t", onclick: () => this._goTo(area, jump) }, this._t("Ändern"))));
     return card;
   }
 
@@ -2760,9 +2964,9 @@ class HaPanelPanel extends HTMLElement {
     const saver = !sv.enabled ? this._t("aus") : p.present === "on" ? this._t("startet erst, wenn niemand mehr da ist")
       : p.absent === "saver" ? this._t("startet, sobald niemand da ist") : this._t("unabhängig von Anwesenheit");
     return [
-      [this._t("Bildschirm"), this._t("niemand da: {0} · jemand da: {1}", nobody, some), "screen"],
-      [this._t("Live-Aktivitäten und Badges"), p.live !== false ? this._t("nur wenn jemand da ist") : this._t("immer"), "badges"],
-      [this._t("Timer-Ansagen"), this._t("still ohne Anwesenheit: {0}", timer), "timer"],
+      [this._t("Bildschirm"), this._t("niemand da: {0} · jemand da: {1}", nobody, some), "screen", "c:" + this._t("Aufwecken und wach halten")],
+      [this._t("Live-Aktivitäten und Badges"), p.live !== false ? this._t("nur wenn jemand da ist") : this._t("immer"), "badges", "r:" + this._t("Nur zeigen, wenn jemand da ist")],
+      [this._t("Timer-Ansagen"), this._t("still ohne Anwesenheit: {0}", timer), "timer", "c:" + this._t("Am Ende")],
       [this._t("Bildschirmschoner"), saver, "saver"]];
   }
 
@@ -4170,7 +4374,7 @@ class HaPanelPanel extends HTMLElement {
     const st = this._hass.states;
     const val = (key) => { const e = d.entities?.[key]; return e && st[e] && !["unavailable", "unknown"].includes(st[e].state) ? this._fmt(st[e]) : null; };
     const keysOf = (src) => (d.keys || []).filter((k) => (src === "input_1" ? k.source === "input_1" : k.source !== "input_1")).length;
-    const goKeys = () => this._el("button", { class: "t", onclick: () => this._goTo("gestures") }, this._t("Belegen"));
+    const goKeys = () => this._el("button", { class: "t", onclick: () => this._goTo("gestures", "c:" + this._t("Tasten")) }, this._t("Belegen"));
     const prox = d.settings?.proximity_action?.value;
     const autoLux = d.settings?.auto_brightness?.value;
     const why = (f, on) => {
@@ -5141,7 +5345,7 @@ class HaPanelPanel extends HTMLElement {
       // Pixabay-Schlüssel: ohne Schlüssel hier (sonst geht nichts), mit Schlüssel unter System › Zugänge (ab 3.2.9)
       // ab 3.2.9a15: Schlüssel steht unter System › HA-Panel-Seite; hier Eingabe nur, solange keiner hinterlegt ist, sonst Verknüpfung
       if (pixabay) rows.push(this._pixabay === true ? this._sub(this._row(this._t("Pixabay-API-Schlüssel"), { status: this._t("gespeichert, gilt für alle Displays") },
-        this._el("button", { class: "t", onclick: () => this._goTo("system") }, this._t("In System ändern")))) : this._pixabayRow());
+        this._el("button", { class: "t", onclick: () => this._goTo("system", "r:" + this._t("Pixabay-API-Schlüssel")) }, this._t("In System ändern")))) : this._pixabayRow());
       // ab 3.2.9 (Menüs neu): Abschnitte statt Kacheln
       const part = (title, list) => { const l = list.filter(Boolean); return l.length ? [this._el("h4", { class: "subh" }, title), ...l] : []; };
       const flat = [...rows, ...part(this._t("Bildwechsel"), chg), ...part(this._t("Lesbarkeit"), look),
@@ -5823,7 +6027,7 @@ class HaPanelPanel extends HTMLElement {
     const tapT = this._tapTile("timer", d, d.badges || {}, (changes) => this._call({ type: "hapanel/config/badges", device_id: d.id, changes }));
     const srcs = Array.isArray(v.timer_sources) ? v.timer_sources : [];
     const foreign = !!(v.timer_mirror || srcs.length);
-    const go = (area, label) => this._el("button", { type: "button", class: "lnk", onclick: () => this._goTo(area) }, label + " ›");
+    const go = (area, label, jump) => this._el("button", { type: "button", class: "lnk", onclick: () => this._goTo(area, jump) }, label + " ›");
     // ab 3.2.9a10: eigener Bereich Timer mit drei Karten – Timer starten, Welche Timer, Am Ende
     const start = this._card(this._t("Timer starten"), { help: this._t("Alle Timer eines Displays liegen in seiner Timer-Liste in Home Assistant: per Sprache, Geste oder Taste, auf der Einstellungsseite des Displays oder aus Automationen (Aktion timer_list.create_timer oder „Timer starten“). HA Panel zeigt sie nach den Einstellungen hier. Ohne Verbindung zu Home Assistant läuft ein lokaler Timer.") });
     start.content.append(
@@ -5837,7 +6041,7 @@ class HaPanelPanel extends HTMLElement {
       // ab 3.2.8rc4: Timer anderer Dienste (timer, timer_list, Google/Alexa-Listen, Endzeit-Sensoren) als Quelle wählen
       ...this._timerSources(d, save),
       this._row(this._t("Erscheinen als"), { status: this._t("Live-Aktivität, eingestellt unter Live-Aktivitäten und Badges"), help: this._t("Timer erscheinen von selbst als Live-Aktivität dieses Displays und folgen deren Einstellungen (Leiste oder Badge). Keine Automation nötig; timer.*-Helfer brauchen weiterhin eine eigene Live-Aktivität.") },
-        go("badges", (d.badges || {}).mode === "badge" ? this._t("Badge") : this._t("Leiste"))),
+        go("badges", (d.badges || {}).mode === "badge" ? this._t("Badge") : this._t("Leiste"), "mode")),
       ...tapT.rows].filter(Boolean));
     const ringCard = this._card(this._t("Am Ende"), { help: this._t("Ob und wo es klingelt, wenn ein Timer abläuft, mit welchem Ton und wie lange. Beenden: Meldung an einem Display antippen oder wegwischen, beim Klingeln das Aktivwort oder „Stopp“ sagen, oder den Lautsprecher anhalten (z. B. „Siri, stopp“ am HomePod). Dann ist überall Ruhe.") });
     const r = ringCard.content;
@@ -5969,7 +6173,7 @@ class HaPanelPanel extends HTMLElement {
     // ab 3.2.9: Live-Badges im Schoner (an/aus, einzeilig, Modus-Symbol, Tippen) stehen im Bereich Bildschirmschoner
     const bLock = this._rule(d, "badges_saver");  // ab 3.1.0 (HP-146): ohne Schoner gesperrt
     c.append(this._row(this._t("Im Bildschirmschoner"), { status: this._t("eingestellt unter Bildschirmschoner") },
-      this._el("button", { type: "button", class: "lnk", onclick: () => this._goTo("saver") }, (b.saver && !bLock ? this._t("an") : this._t("aus")) + " ›")));
+      this._el("button", { type: "button", class: "lnk", onclick: () => this._goTo("saver", "r:" + this._t("Live-Aktivitäten")) }, (b.saver && !bLock ? this._t("an") : this._t("aus")) + " ›")));
     // Badges im Dashboard: Seiten (Mehrfachauswahl, alle gewählt = leer gespeichert = alle, auch neue Seiten), eigene Leiste, Einsortieren
     const opts = (this._viewsOf(d) || []).filter((x) => !x[2]).map(([p, t]) => [p, t]);
     const sel = (b.views || []).filter((p) => opts.some(([x]) => x === p));
@@ -6107,7 +6311,7 @@ class HaPanelPanel extends HTMLElement {
   _keysNote(d) {
     const ks = this._keysOff(d);
     return ks.length ? this._el("div", { class: "lockwhy solo" }, this._el("span", {}, this._t("Im Bereich Hardware abgewählt, die Belegung wirkt nicht: {0}.", ks.join(", "))),
-      this._el("button", { type: "button", onclick: () => this._goTo("hardware") }, this._t("Ändern"))) : null;
+      this._el("button", { type: "button", onclick: () => this._goTo("hardware", "c:" + this._t("Relais und Eingänge")) }, this._t("Ändern"))) : null;
   }
 
   // Aktion lesbar (ohne „App:“) mit Ziel
@@ -6472,6 +6676,647 @@ class HaPanelPanel extends HTMLElement {
     return null;
   }
 
+  // --- Einrichtungs-Assistenten (ab 3.3.2b2) ---
+  // Ein Assistent führt Schritt für Schritt durch eine große Funktion. Er baut keine eigenen Steuerelemente: jeder Schritt
+  // holt die Zeilen aus den Karten der Bereiche (_wizTake), sie wirken sofort wie dort. Fortschritt und der Stand von vor dem
+  // Start (für „Abbrechen“) liegen in der Integration (hapanel/config/wizard).
+  _wizNames() {
+    return { basic: this._t("Display-Grundeinstellungen"), saver: this._t("Bildschirmschoner"), modes: this._t("Benutzer und Modi"),
+      presence: this._t("Anwesenheit"), voice: this._t("Sprachassistent"), thermostat: this._t("Thermostat und Relais"), timer: this._t("Timer"),
+      badges: this._t("Live-Aktivitäten und Badges") };
+  }
+
+  // Bereich unsichtbar aufbauen (immer Standard, nie Modus-Ebene); je Zeichnen des Fensters höchstens einmal
+  _wizArea(d, area) {
+    const c = this._wizCache || (this._wizCache = new Map());
+    if (c.has(area)) return c.get(area);
+    const keep = [this._subp, this._subCap, this._resetTitles, this._modeLayer];
+    this._subp = null; this._resetTitles = null; this._modeLayer = null; this._wizAll = true;
+    let root;
+    try { root = this._el("div", {}, ...this._areaBuild(d, area)().flat().filter(Boolean)); }
+    catch (e) { root = this._el("div", {}); }
+    finally { [this._subp, this._subCap, this._resetTitles, this._modeLayer] = keep; this._wizAll = false; }
+    c.set(area, root);
+    return root;
+  }
+
+  _wizCard(d, area, title) {
+    return [...this._wizArea(d, area).querySelectorAll("ha-card, .card")]
+      .find((x) => (x.querySelector(":scope > .card-header > .ctt")?.textContent || "").trim() === title) || null;
+  }
+
+  // Zeilen einer Karte: alle oder nur passende (only), ohne ausgeschlossene (not), bis vor (before) bzw. ab nach (after) einem Element.
+  // Eingerückte Folgezeilen (.sub) einer gewählten Zeile kommen mit.
+  _wizTake(d, area, title, o = {}) {
+    const card = this._wizCard(d, area, title);
+    if (!card) return [];
+    const box = card.content && card.contains(card.content) ? card.content : card.querySelector(":scope > .card-content");
+    let kids = [...(box?.children || [])].filter((k) => !k.matches(".effect"));
+    const hit = (k, sels) => sels.some((s) => k.matches(s) || !!k.querySelector(s));
+    if (o.before) { const i = kids.findIndex((k) => hit(k, [o.before])); if (i >= 0) kids = kids.slice(0, i); }
+    if (o.after) { const i = kids.findIndex((k) => hit(k, [o.after])); kids = i >= 0 ? kids.slice(i + 1) : []; }
+    if (o.only) {
+      const out = [];
+      let on = false;
+      for (const k of kids) {
+        if (hit(k, o.only)) { on = true; out.push(k); }
+        else if (on && k.matches(".sub")) out.push(k);
+        else on = false;
+      }
+      kids = out;
+    }
+    if (o.not) kids = kids.filter((k) => !hit(k, o.not));
+    return kids;
+  }
+
+  _wizGrp(title, rows) { const r = (rows || []).filter(Boolean); return r.length ? [this._el("div", { class: "grp" }, this._el("span", {}, title)), ...r] : []; }
+
+  _wizNote(text, go, label) {
+    return this._el("div", { class: "lockwhy solo" }, this._el("span", {}, text),
+      go ? this._el("button", { type: "button", onclick: go }, label || this._t("Ändern")) : null);
+  }
+
+  // Schritt „Name und Raum“: Name und Bereich des Geräts in Home Assistant
+  _wizDevice(d) {
+    const areas = Object.values(this._hass.areas || {}).map((a) => [a.area_id, a.name]).sort((a, b) => a[1].localeCompare(b[1]));
+    const upd = async (changes) => {
+      const w = this._wait(null);
+      try { await this._hass.callWS({ type: "config/device_registry/update", device_id: d.ha_device, ...changes }); w.ok(); await this._reload(); }
+      catch (e) { w.fail(e.message || e); }
+    };
+    if (!d.ha_device) return [this._row(this._t("Name"), null, this._el("span", { class: "val" }, d.name || "–")),
+      this._el("div", { class: "muted" }, this._t("Das Gerät ist in Home Assistant noch nicht angelegt. Name und Raum lassen sich später auf der Geräteseite ändern."))];
+    const cur = areas.find(([, n]) => n === d.area)?.[0] || "";
+    return [
+      this._wide(this._row(this._t("Name"), { help: this._t("Name des Geräts in Home Assistant. Er steht in den Reitern oben, in Entitäten und in Automationen.") },
+        this._text(d.name || "", { placeholder: this._t("z. B. Display Flur") }, (x) => { if (x) upd({ name_by_user: x }); }))),
+      this._row(this._t("Raum"), { help: this._t("Bereich in Home Assistant, in dem das Display hängt. Sprachbefehle wie „Licht an“ gelten dann für diesen Raum.") },
+        this._select(cur, [["", this._t("– kein Raum –")], ...areas], (x) => upd({ area_id: x || null }))),
+      this._row(this._t("Gerät öffnen"), { status: [d.model, d.app_version ? `App ${d.app_version}` : null].filter(Boolean).join(" · ") || null },
+        this._el("button", { class: "t", type: "button", onclick: () => { history.pushState(null, "", `/config/devices/device/${d.ha_device}`); window.dispatchEvent(new CustomEvent("location-changed")); } }, this._t("Öffnen")))];
+  }
+
+  // Schritt „Hintergrund“ des Schoners: die drei Möglichkeiten als Bild, darunter die übrigen Zeilen der Karte
+  _wizBackground(d) {
+    const v = d.saver || {};
+    const save = (x) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes: { content: x } });
+    const tile = (id, name, sub) => this._el("button", { type: "button", class: `wopt${v.content === id ? " on" : ""}`, role: "radio", "aria-checked": String(v.content === id),
+      onclick: () => { if (v.content !== id) save(id); } },
+    this._el("span", { class: `wth ${id}` }, id === "dashboard" ? [1, 2, 3, 4].map(() => this._el("i", {})) : this._el("b", {}, "12:41")),
+    this._el("span", { class: "wopn" }, name), this._el("span", { class: "wops" }, sub));
+    return this._el("div", { class: "wopts", role: "radiogroup", "data-ck": "content" },
+      tile("clock", this._t("Schwarz"), this._t("Uhr und Infos auf dunklem Grund")),
+      tile("photos", this._t("Fotos"), this._t("passend zu Wetter und Tageszeit")),
+      tile("dashboard", this._t("Dashboard-Seite"), this._t("eine Seite, gedimmt")));
+  }
+
+  _wizDefs(d) {
+    const sv = d.saver || {}, v = d.voice || {}, p = d.presence || {}, ps = d.presence_state || {};
+    const on = (x) => (x ? this._t("an") : this._t("aus"));
+    const take = (area, title, o) => this._wizTake(d, area, title, o);
+    const cid = (k) => `[data-cid~="settings.${k}"]`;
+    const ck = (k) => `[data-ck="${k}"]`;
+    const txt = (k) => this._txt(d, k);
+    const join = (...xs) => xs.filter(Boolean).join(" · ") || "–";
+    const md = this._modeData && this._modeData.dev === d.id ? this._modeData : null;
+    const N = this._wizNames();
+    const sat = Object.values(d.entities || {}).find((id) => String(id).startsWith("assist_satellite."));
+    const satSt = sat ? this._hass.states[sat] : null;
+    const bg = { clock: this._t("Schwarz"), photos: this._t("Fotos"), dashboard: this._t("Dashboard-Seite") }[sv.content] || sv.content;
+    const src = { weather: this._t("Wetter"), motif: this._t("Motiv"), own: this._t("Eigene"), entities: this._t("Bildentitäten"), ambient: this._t("Ambient") }[sv.photo_source || "weather"];
+    const nGest = (d.gestures || []).filter((g) => g.where === "saver" || g.where === "both").length;
+    const th = d.thermostat || {}, ts = d.thermo_state || {}, dr = this._draft || th, b = d.badges || {};
+    const deg = (x) => (Math.round(Number(x) * 10) / 10).toLocaleString(this._language);
+    const offNames = (d.off || []).filter((f) => (d.features || []).includes(f)).map((f) => this._labels.FEATURE_NAMES[f] || f);
+    const all = [
+      { key: "basic", icon: "mdi:tablet-dashboard", color: "var(--blue-color, #2196f3)", title: N.basic, sub: this._t("Name, Dashboard, Aussehen, Bildschirm, Funktionen"),
+        cards: [["dash", this._t("Dashboard")], ["dash", this._t("Aussehen")], ["screen", this._t("Ohne Berührung")], ["screen", this._t("Aufwecken und wach halten")], ["screen", this._t("Helligkeit")]],
+        live: () => [[this._t("Verbindung"), d.online ? this._t("verbunden") : this._t("getrennt")], [this._t("Dashboard"), txt("dashboard")], [this._t("Theme"), txt("theme")],
+          [this._t("Hell/Dunkel"), this._labels.MODE_LABEL[d.settings?.theme_mode?.value] || txt("theme_mode")], [this._t("Bildschirm"), txt("screen")],
+          [this._t("Helligkeit"), (() => { const st = this._st(d, "screen"); return st?.state === "on" && st.attributes.brightness != null ? `${Math.round(st.attributes.brightness / 2.55)} %` : null; })()],
+          [this._t("App"), d.app_version]],
+        steps: [
+          { id: "device", title: this._t("Name und Raum"), q: this._t("Wie heißt das Display und wo hängt es?"), text: this._t("Name und Raum gelten in ganz Home Assistant."),
+            rows: () => this._wizDevice(d), sum: () => join(d.name, d.area) },
+          { id: "dash", title: this._t("Dashboard"), q: this._t("Was soll das Display zeigen?"), text: this._t("Jedes Dashboard aus Home Assistant geht. Die übrigen Zeilen bestimmen, was drumherum zu sehen ist."),
+            rows: () => [...take("dash", this._t("Dashboard"), { not: [".muted"] }), ...take("screen", this._t("Aufwecken und wach halten"), { only: [cid("home_on_wake")] })],
+            sum: () => join(txt("dashboard"), d.settings?.header ? this._t("Titelleiste {0}", on(d.settings.header.value)) : null) },
+          { id: "look", title: this._t("Aussehen"), q: this._t("Wie soll es aussehen?"), text: this._t("Theme und Hell/Dunkel wie in Home Assistant, aber eigens für dieses Display."),
+            rows: () => take("dash", this._t("Aussehen")), sum: () => join(txt("theme"), this._labels.MODE_LABEL[d.settings?.theme_mode?.value] || txt("theme_mode")) },
+          { id: "screen", title: this._t("Bildschirm"), q: this._t("Wie hell, und wann geht der Bildschirm aus?"), text: this._t("Der Bildschirmschoner hat seinen eigenen Assistenten. Hier geht es um Helligkeit, Ausschalten und Aufwecken."),
+            rows: () => [...this._wizGrp(this._t("Helligkeit"), take("screen", this._t("Helligkeit"), { not: [ck("dim")] })),
+              ...this._wizGrp(this._t("Ohne Berührung"), take("screen", this._t("Ohne Berührung"), { only: [cid("auto_off"), cid("screen_saver_delay")] })),
+              ...this._wizGrp(this._t("Aufwecken"), take("screen", this._t("Aufwecken und wach halten"), { only: [cid("wake_on_touch"), cid("proximity_action"), cid("notification_action")] }))],
+            sum: () => join(d.settings?.auto_brightness ? (d.settings.auto_brightness.value ? this._t("Helligkeit automatisch") : this._t("Helligkeit fest")) : null,
+              d.settings?.auto_off?.value === false ? this._t("bleibt an") : txt("screen_saver_delay") ? this._t("aus nach {0}", txt("screen_saver_delay")) : null) },
+          { id: "features", title: this._t("Funktionen"), q: this._t("Was soll das Display nicht tun?"), hide: () => !(d.features || []).length,
+            text: this._t("Alles ist an. Schalte ab, was du nicht brauchst: abgewählte Funktionen verlieren ihre Entitäten in Home Assistant."),
+            rows: () => [...this._wizGrp(this._t("Relais und Eingänge"), take("hardware", this._t("Relais und Eingänge"))),
+              ...this._wizGrp(this._t("Sensoren und Kamera"), take("hardware", this._t("Sensoren und Kamera"))), ...this._wizGrp(this._t("Bluetooth"), take("hardware", this._t("Bluetooth")))],
+            sum: () => (offNames.length ? this._t("abgewählt: {0}", offNames.join(", ")) : this._t("alles an")) },
+          { id: "update", title: this._t("Updates"), q: this._t("Welche Updates soll das Display bekommen?"), text: this._t("Stabil: geprüfte Versionen. Beta: neue Funktionen früher, mit mehr Risiko. Installiert wird immer erst, wenn du es in Home Assistant startest."),
+            rows: () => take("system", this._t("Updates")), sum: () => this._t("Kanal {0}", this._labels.CHANNEL_LABEL[d.settings?.update_channel?.value] || "–") }] },
+      { key: "saver", icon: "mdi:image-multiple-outline", color: "var(--purple-color, #926bc7)", title: N.saver, sub: this._t("Wann, Hintergrund, Fotos, Inhalte, Gesten"), pane: "saver",
+        cards: [["saver", this._t("Bildschirmschoner")], ["saver", this._t("Fotos")], ["saver", this._t("Dashboard-Seite")], ["saver", this._t("Inhalte")], ["saver", this._t("Tippen und Wischen im Schoner")],
+          ["screen", this._t("Ohne Berührung")]], ids: ["saver.dim"], on: !!sv.enabled,
+        steps: [
+          { id: "when", title: this._t("Wann"), q: this._t("Wann soll der Bildschirmschoner kommen?"), text: this._t("Er erscheint nach der Wartezeit ohne Berührung. Jede Berührung führt zurück zum Dashboard."),
+            rows: () => [...take("saver", this._t("Bildschirmschoner"), { only: [".mainsw"] }),
+              ...(sv.enabled ? [...take("screen", this._t("Ohne Berührung"), { only: [ck("after"), cid("auto_off"), cid("screen_saver_delay")] }), ...take("screen", this._t("Helligkeit"), { only: [ck("dim")] })]
+                : [this._el("div", { class: "muted" }, this._t("Schalte den Bildschirmschoner ein, dann geht es weiter."))])],
+            sum: () => (sv.enabled ? join(this._t("nach {0}", this._dur(sv.after)), sv.dim ? this._t("Helligkeit {0} %", sv.dim) : null) : this._t("aus")) },
+          { id: "bg", title: this._t("Hintergrund"), q: this._t("Was soll im Hintergrund zu sehen sein?"), hide: () => !sv.enabled,
+            text: this._t("Uhr und Infos liegen immer obendrauf."),
+            rows: () => [this._wizBackground(d), ...take("saver", this._t("Bildschirmschoner"), { only: [ck("weather"), '[data-ek="saver_weather_fx"]'] })],
+            sum: () => join(bg, sv.weather ? (this._hass.states[sv.weather]?.attributes?.friendly_name || sv.weather) : null) },
+          { id: "photos", title: sv.content === "dashboard" ? this._t("Dashboard-Seite") : this._t("Fotos"), hide: () => !sv.enabled || sv.content === "clock",
+            q: sv.content === "dashboard" ? this._t("Welche Seite soll der Schoner zeigen?") : this._t("Woher kommen die Fotos?"),
+            text: sv.content === "dashboard" ? this._t("Die Seite wird gedimmt gezeigt. Gut ist eine eigene Seite mit wenigen, großen Karten.") : this._t("Wetterfotos passen sich Wetter und Tageszeit an. Eigene Fotos kommen aus einem Medienordner in Home Assistant."),
+            rows: () => (sv.content === "dashboard" ? take("saver", this._t("Dashboard-Seite")) : take("saver", this._t("Fotos"))),
+            sum: () => (sv.content === "dashboard" ? (sv.view || "–") : join(src, sv.change_timer !== false && sv.photo_interval ? this._t("Wechsel nach {0}", this._dur(sv.photo_interval)) : null)) },
+          { id: "content", title: this._t("Inhalte"), q: this._t("Was soll auf dem Schoner stehen?"), hide: () => !sv.enabled || sv.content === "dashboard",
+            text: this._t("„Bearbeiten“ öffnet die Einstellungen eines Inhalts. Lage und Größe lassen sich auch direkt am Display verschieben."),
+            rows: () => take("saver", this._t("Inhalte")),
+            sum: () => join(this._t("Uhr"), sv.weather ? this._t("Wetter") : null, (sv.entities || []).length ? this._t("{0} Infos", (sv.entities || []).length) : null, (sv.media || []).length ? this._t("Wiedergabe") : null) },
+          { id: "touch", title: this._t("Tippen und Wischen"), q: this._t("Was sollen Tippen und Wischen im Schoner tun?"), hide: () => !sv.enabled,
+            text: this._t("Einfaches Tippen beendet den Schoner. Wischen und Doppeltippen lassen sich frei belegen."),
+            rows: () => take("saver", this._t("Tippen und Wischen im Schoner")), sum: () => this._t("{0} Gesten im Schoner", nGest) }] },
+      { key: "modes", icon: "mdi:account-switch-outline", color: "var(--teal-color, #009688)", title: N.modes, sub: this._t("Benutzer, Modi, Anzeige am Display, Umschalten"),
+        cards: [["modes", this._t("Modi")]], on: !!(md && (md.modes.length || (md.persons || []).length)),
+        live: () => { const st = md?.states?.[d.id], pst = md?.person_states?.[d.id];
+          return [[this._t("Aktiver Modus"), md ? (md.modes.find((m) => m.id === st?.id)?.name || md.standard) : null],
+            [this._t("Aktiver Benutzer"), md ? ((md.persons || []).find((x) => x.id === pst?.id)?.name || md.guest) : null],
+            [this._t("Modi"), md ? String(md.modes.length) : null], [this._t("Benutzer"), md ? String((md.persons || []).length) : null]]; },
+        steps: [
+          { id: "persons", title: this._t("Benutzer"), q: this._t("Wer nutzt dieses Display?"), text: this._t("Ein Benutzer bringt seine eigenen Einstellungen mit, etwa Dashboard oder Termine. Ohne Benutzer gilt der Standard für alle."),
+            rows: () => (md ? take("modes", this._t("Benutzer")) : [this._el("div", { class: "muted" }, this._t("Lädt …"))]), sum: () => (md ? this._t("{0} Benutzer", (md.persons || []).length) : "–") },
+          { id: "modes", title: this._t("Modi"), q: this._t("Welche Modi brauchst du?"), text: this._t("Ein Modus stellt mehrere Einstellungen auf einmal um, etwa „Nicht stören“ oder „Schlafen“. „Bearbeiten“ öffnet sein Fenster: Name, Zeitplan und was er anders macht als der Standard."),
+            rows: () => (md ? take("modes", this._t("Modi")) : [this._el("div", { class: "muted" }, this._t("Lädt …"))]), sum: () => (md ? (md.modes.map((m) => m.name).join(", ") || this._t("keine")) : "–") },
+          { id: "show", title: this._t("Am Display"), q: this._t("Wie zeigt das Display Modus und Benutzer?"), text: this._t("Ein Symbol im Dashboard, im Schoner und in der großen Wiedergabe-Ansicht. Antippen wechselt Modus oder Benutzer."),
+            rows: () => (md ? take("modes", this._t("Am Display")) : []), sum: () => (md ? ({ off: this._t("Aus"), circle: this._t("Kreis"), badge: this._t("Badge") }[md.indicator?.show || "off"] || md.indicator?.show) : "–") },
+          { id: "switch", title: this._t("Umschalten"), q: this._t("Wie wird umgeschaltet?"), text: this._t("Am Display, per Geste oder Taste, per Sprache oder aus einer Automation."),
+            rows: () => (md ? take("modes", this._t("Umschalten")) : []), sum: () => this._t("Gesten, Tasten, Entitäten, Automationen") },
+          { id: "try", title: this._t("Ausprobieren"), q: this._t("Probier es aus"), text: this._t("Antippen schaltet das Display sofort um. „Standard“ bzw. „Kein Benutzer“ stellt alles zurück."),
+            rows: () => (md ? take("modes", this._t("Jetzt")) : []), sum: () => null }] },
+      { key: "presence", icon: "mdi:motion-sensor", color: "var(--orange-color, #ff9800)", title: N.presence, sub: this._t("Melder, was sie steuert, ausprobieren"),
+        cards: [["hardware", this._t("Anwesenheit")]], ids: ["presence.present", "presence.absent"], on: !!p.enabled,
+        live: () => [[this._t("Jetzt"), ps.present === true ? this._t("jemand da") : ps.present === false ? this._t("niemand da") : ps.waiting ? this._t("Wartezeit läuft") : null],
+          ...(ps.watched || []).slice(0, 6).map((id) => { const st = this._hass.states[id]; return [st?.attributes?.friendly_name || id, st ? String(this._fmt(st)) : "–"]; })],
+        steps: [
+          { id: "source", title: this._t("Melder"), q: this._t("Woran erkennt das Display, ob jemand da ist?"), text: this._t("Bewegungs- oder Präsenzmelder, Personen, Geräte oder ein ganzer Bereich aus Home Assistant. Auch der Näherungssensor des Displays geht."),
+            rows: () => take("hardware", this._t("Anwesenheit"), { before: ".grp" }), sum: () => (p.enabled ? join(this._t("{0} Melder", (ps.watched || []).length), this._t("abwesend nach {0}", this._dur(p.delay ?? 300))) : this._t("aus")) },
+          { id: "uses", title: this._t("Wirkung"), q: this._t("Was soll Anwesenheit steuern?"), hide: () => !p.enabled, text: this._t("Die ersten beiden Zeilen stellen den Bildschirm ein. „Ändern“ führt in den jeweiligen Bereich, „Zurück“ bringt dich wieder hierher."),
+            rows: () => [...take("screen", this._t("Aufwecken und wach halten"), { only: [ck("present"), ck("absent")] }), ...take("hardware", this._t("Anwesenheit"), { after: ".grp" })],
+            sum: () => this._presenceUses(d)[0][1] },
+          { id: "try", title: this._t("Ausprobieren"), q: this._t("Geh kurz weg und komm zurück"), hide: () => !p.enabled, text: this._t("Rechts steht, was das Display gerade erkennt. Nach der Wartezeit ohne Bewegung gilt: niemand da."),
+            rows: () => [this._el("div", { class: `wbig${ps.present === true ? " yes" : ps.present === false ? " no" : ""}` }, this._fxPresence(d))], sum: () => null }] },
+      { key: "voice", icon: "mdi:microphone-message", color: "var(--green-color, #4caf50)", title: N.voice, sub: this._t("Assistent, Aktivwort, Mikrofon, Antworten"),
+        cards: [["voice", this._t("Sprachassistent")], ["voice", this._t("Erkennung")], ["voice", this._t("Mikrofon")], ["voice", this._t("Anzeige")], ["voice", this._t("Ausgabe")]], on: !!v.enabled,
+        live: () => [[this._t("Sprachassistent"), on(v.enabled)], [this._t("Zustand"), satSt ? String(this._fmt(satSt)) : null], [this._t("Aktivwort"), (d.wake_words || {})[v.wake_word] || v.wake_word || null],
+          [this._t("Lautsprecher"), v.speaker ? (this._hass.states[v.speaker]?.attributes?.friendly_name || v.speaker) : this._t("Display")]],
+        steps: [
+          { id: "assistant", title: this._t("Assistent"), q: this._t("Soll das Display auf Sprache hören?"), text: this._t("Das Aktivwort erkennt das Display selbst. Verstehen und Antworten übernimmt der Assistent, den du in Home Assistant wählst."),
+            rows: () => take("voice", this._t("Sprachassistent"), { not: [ck("wake_word"), ck("wake_word_2"), ".sublist"] }), sum: () => on(v.enabled) },
+          { id: "wake", title: this._t("Aktivwort"), q: this._t("Auf welches Wort soll es hören?"), hide: () => !v.enabled, text: this._t("Ein zweites Aktivwort kann einen anderen Assistenten ansprechen. Höhere Empfindlichkeit erkennt leiser, aber öfter versehentlich."),
+            rows: () => [...take("voice", this._t("Sprachassistent"), { only: [ck("wake_word"), ck("wake_word_2")] }), ...this._wizGrp(this._t("Erkennung"), take("voice", this._t("Erkennung")))],
+            sum: () => (d.wake_words || {})[v.wake_word] || v.wake_word || "–" },
+          { id: "mic", title: this._t("Mikrofon"), q: this._t("Versteht es dich gut?"), hide: () => !v.enabled, text: this._t("Nur ändern, wenn oft „Kein Text erkannt“ kommt oder das Display dich schlecht versteht."),
+            rows: () => take("voice", this._t("Mikrofon")), sum: () => this._t("Mikrofonlautstärke {0} %", v.mic_volume ?? 100) },
+          { id: "answer", title: this._t("Antworten"), q: this._t("Wo und wie antwortet es?"), hide: () => !v.enabled, text: this._t("Antworten kommen vom Display oder von einem Lautsprecher. Der optische Hinweis zeigt, wann es zuhört."),
+            rows: () => [...this._wizGrp(this._t("Ausgabe"), take("voice", this._t("Ausgabe"))), ...this._wizGrp(this._t("Anzeige"), take("voice", this._t("Anzeige")))],
+            sum: () => (v.speaker ? (this._hass.states[v.speaker]?.attributes?.friendly_name || v.speaker) : this._t("Display")) },
+          { id: "try", title: this._t("Ausprobieren"), q: this._t("Sag dein Aktivwort"), hide: () => !v.enabled, text: this._t("Rechts siehst du, ob das Display zuhört. Ändert sich nichts: Empfindlichkeit erhöhen oder das Mikrofon lauter stellen."),
+            rows: () => [this._el("div", { class: `wbig${satSt && !["idle", "unavailable", "unknown"].includes(satSt.state) ? " yes" : ""}` },
+              satSt ? this._t("Zustand: {0}", String(this._fmt(satSt))) : this._t("Der Assistent ist in Home Assistant noch nicht eingerichtet (Schritt 1, „Einrichten …“)."))], sum: () => null }] },
+      { key: "thermostat", icon: "mdi:thermostat", color: "var(--deep-orange-color, #ff5722)", title: N.thermostat, sub: this._t("Relais, Heizung und Sensor, Temperaturen, Betrieb"),
+        avail: !!(d.relays || th.enabled), cards: [["thermostat", this._t("Heizung und Sensor")], ["thermostat", this._t("Zeitplan und Temperaturen")]], on: !!th.enabled,
+        live: () => [[this._t("Thermostat"), on(th.enabled)], [this._t("Gemessen"), ts.current != null ? `${deg(ts.current)} °C` : null], [this._t("Soll"), ts.target != null ? `${deg(ts.target)} °C` : null],
+          [this._t("Heizung"), { heating: this._t("heizt"), idle: this._t("heizt nicht (Soll erreicht)"), off: this._t("aus") }[ts.action] || null],
+          [this._t("Betrieb"), Object.fromEntries([["schedule", this._t("Zeitplan")], ["comfort", this._t("Komfort")], ["eco", "Eco"], ["sleep", this._t("Nacht")], ["away", this._t("Abwesend")]])[ts.preset] || null]],
+        steps: [
+          { id: "relay", title: this._t("Relais"), q: this._t("Was soll das Relais schalten?"), hide: () => !d.relays,
+            text: this._t("Ein Relais ist ein Schalter in Home Assistant, bis du es belegst. Das Thermostat nimmt sich eines davon für die Heizung."),
+            rows: () => take("hardware", this._t("Relais und Eingänge")), sum: () => this._t("{0} Relais", d.relays) },
+          { id: "heat", title: this._t("Heizung"), q: this._t("Soll das Display die Heizung regeln?"),
+            text: this._t("Einschalten, Relais und Sensor wählen, dann speichern. Danach regelt das Display selbst, auch ohne Home Assistant."),
+            rows: () => [...take("thermostat", this._t("Thermostat"), { only: [".mainsw"] }), ...(dr.enabled ? take("thermostat", this._t("Heizung und Sensor")) : [])],
+            sum: () => (th.enabled ? join(this._t("Relais {0}", Number(th.relay || 0) + 1), this._t("Schaltschwelle ± {0} °C", deg(th.hysteresis))) : this._t("aus")) },
+          { id: "temps", title: this._t("Temperaturen"), q: this._t("Wann soll es wie warm sein?"), hide: () => !dr.enabled,
+            text: this._t("Der Wochenplan wechselt zwischen Komfort, Eco und Nacht. „Abwesend“ gilt nur, wenn du es wählst."),
+            rows: () => take("thermostat", this._t("Zeitplan und Temperaturen")),
+            sum: () => (th.presets ? join(...["comfort", "eco", "sleep"].filter((k) => th.presets[k] != null).map((k) => `${deg(th.presets[k])} °C`)) : null) },
+          { id: "try", title: this._t("Betrieb"), q: this._t("Regelt es richtig?"), hide: () => !th.enabled,
+            text: this._t("Oben stehen Messwert und Soll. Über „Betrieb“ wechselst du sofort zwischen Zeitplan und einer festen Temperatur."),
+            rows: () => take("thermostat", this._t("Thermostat"), { not: [".mainsw", ".guide"] }), sum: () => null }] },
+      { key: "timer", icon: "mdi:timer-outline", color: "var(--amber-color, #ffc107)", title: N.timer, sub: this._t("Starten, welche Timer, was am Ende passiert"),
+        cards: [["timer", this._t("Welche Timer")], ["timer", this._t("Am Ende")]],
+        live: () => [[this._t("Verbindung"), d.online ? this._t("verbunden") : this._t("getrennt")], [this._t("Timer anderer Displays"), on(v.timer_mirror)],
+          [this._t("Erscheinen als"), b.enabled === false ? this._t("aus") : b.mode === "badge" ? this._t("Badge") : this._t("Leiste")]],
+        steps: [
+          { id: "start", title: this._t("Starten"), q: this._t("Wie werden Timer gestellt?"), text: this._t("Per Sprache, Geste oder Taste oder aus einer Automation. Alle Timer eines Displays liegen in seiner Timer-Liste in Home Assistant."),
+            rows: () => take("timer", this._t("Timer starten")), sum: () => this._t("Sprache, Geste, Taste, Automation") },
+          { id: "which", title: this._t("Welche Timer"), q: this._t("Welche Timer soll dieses Display zeigen?"), text: this._t("Die eigenen immer. Dazu auf Wunsch Timer anderer Displays und Timer aus anderen Quellen in Home Assistant."),
+            rows: () => take("timer", this._t("Welche Timer")), sum: () => (v.timer_mirror ? this._t("eigene und die anderer Displays") : this._t("nur eigene")) },
+          { id: "end", title: this._t("Am Ende"), q: this._t("Was passiert, wenn ein Timer abläuft?"), text: this._t("Meldung am Display, Klingeln am Display oder Lautsprecher, Ton und Dauer."),
+            rows: () => take("timer", this._t("Am Ende")), sum: () => this._t("Meldung und Klingeln") }] },
+      { key: "badges", icon: "mdi:bell-badge-outline", color: "var(--red-color, #f44336)", title: N.badges, sub: this._t("Leiste oder Badge, Platz im Dashboard, Mitteilungen"),
+        cards: [["badges", this._t("Live-Aktivitäten")], ["badges", this._t("Badges im Dashboard")]], on: b.enabled !== false,
+        live: () => [[this._t("Live-Aktivitäten"), on(b.enabled !== false)], [this._t("Zeigen als"), b.enabled === false ? null : b.mode === "badge" ? this._t("Badge") : this._t("Leiste")]],
+        steps: [
+          { id: "live", title: this._t("Live-Aktivitäten"), q: this._t("Sollen laufende Dinge oben am Display erscheinen?"),
+            text: this._t("Timer, Wiedergabe oder Mitteilungen: groß als Leiste oder klein als Badge. Wegwischen macht aus der Leiste ein Badge."),
+            rows: () => take("badges", this._t("Live-Aktivitäten")), sum: () => (b.enabled === false ? this._t("aus") : b.mode === "badge" ? this._t("Badge") : this._t("Leiste")) },
+          { id: "dash", title: this._t("Badges"), q: this._t("Wo stehen die Badges im Dashboard?"), hide: () => b.enabled === false, text: this._t("Auf welchen Seiten sie erscheinen und wo sie sich in die Badge-Leiste einsortieren."),
+            rows: () => take("badges", this._t("Badges im Dashboard")), sum: () => null },
+          { id: "notify", title: this._t("Mitteilungen"), q: this._t("Wie schickt Home Assistant etwas ans Display?"), text: this._t("Fertige Vorlagen für Automationen und Skripte, ohne YAML: Text, Türklingel mit Kamera oder eine Frage mit Antworten."),
+            rows: () => take("badges", this._t("Mitteilungen aus Home Assistant")), sum: () => this._t("Vorlagen für Automationen") }] }
+    ];
+    // Reihenfolge wie im Menü links
+    const order = ["basic", "saver", "modes", "timer", "badges", "voice", "thermostat", "presence"];
+    return all.filter((x) => x.avail !== false).sort((x, y) => order.indexOf(x.key) - order.indexOf(y.key));
+  }
+
+  // Assistent für eine Kartenüberschrift (Chip „Einrichten“ im Kartenkopf)
+  // ab 3.3.2b2: „Wozu?“ je Assistent und „Warum?“ je Schritt, mit den Bildern aus dem Wiki (frontend/wiki/images)
+  _wizInfo(key) {
+    const all = {
+      basic: { img: "a/a-dash.webp", alt: this._t("Dashboard am Display"), wiki: "Display-Settings",
+        lead: this._t("Hier legst du fest, was das Display zeigt und wie es sich verhält. Alle anderen Assistenten bauen darauf auf."),
+        caps: [this._t("Badges oben, wie in Home Assistant."), this._t("Karten zeichnet HA Panel selbst: Tippen schaltet, langes Drücken öffnet die Details."),
+          this._t("Auch große Karten aus HACS laufen ohne Browser."), this._t("Wischen nach links oder rechts wechselt die Ansicht.")],
+        points: [this._t("Das Display zeigt dein Dashboard aus Home Assistant, ohne Browser und deshalb flott."),
+          this._t("Name und Raum sorgen dafür, dass Entitäten und Sprachbefehle zum richtigen Raum gehören."),
+          this._t("Helligkeit und Abschaltzeit schonen Bildschirm und Augen.")],
+        need: this._t("Ein Dashboard in Home Assistant, mehr nicht."),
+        steps: { device: { why: this._t("Der Raum entscheidet, was „Licht an“ per Sprache schaltet, und er steht im Namen der Entitäten.") },
+          screen: { img: "screen-states.svg", alt: this._t("Bildschirmzustände"), wiki: "Screen", why: this._t("Ein Display, das nachts hell leuchtet, stört. Mit Abschaltzeit und automatischer Helligkeit fällt es im Raum kaum auf.") },
+          features: { wiki: "Features#hardware", why: this._t("Abgewählte Funktionen verschwinden samt ihren Entitäten aus Home Assistant. Das hält die Geräteseite übersichtlich.") } } },
+      saver: { img: "a/a-saver.webp", alt: this._t("Bildschirmschoner: Uhr, Fotos, bewegtes Wetter"), wiki: "Screensaver",
+        lead: this._t("Wenn niemand das Display berührt, zeigt es statt des Dashboards eine Uhr, Fotos oder eine ruhige Dashboard-Seite. Eine Berührung bringt das Dashboard zurück."),
+        points: [this._t("Das Wanddisplay wird zur Uhr oder zum Bilderrahmen, statt dauernd Schalter zu zeigen."),
+          this._t("Wetter, Termine, Timer und Wiedergabe bleiben auf einen Blick sichtbar."),
+          this._t("Ein dunkler, ruhiger Schoner stört abends nicht und schont den Bildschirm.")],
+        need: this._t("Nichts. Für eigene Fotos einen Medienordner in Home Assistant, für das Wetter eine Wetter-Entität."),
+        steps: { when: { img: "help/timeline.svg", alt: this._t("Ohne Berührung"), wiki: "Screen#timing", why: this._t("Erst das Dashboard, dann der Schoner, auf Wunsch später ganz aus: So ist das Display nur dann hell, wenn du es brauchst.") },
+          bg: { img: "help/glass.svg", alt: this._t("Ebenen von hinten nach vorn"), wiki: "Screensaver#screensaver", why: this._t("Schwarz ist am ruhigsten. Fotos machen das Display zum Bilderrahmen, bewegtes Wetter zeigt, wie es draußen aussieht.") },
+          photos: { wiki: "Screensaver#photos" },
+          content: { wiki: "Screensaver#contents", why: this._t("Was hier steht, liest du im Vorbeigehen, ohne das Display zu berühren.") },
+          touch: { wiki: "Screensaver#touch", why: this._t("So blätterst du Fotos weiter oder startest etwas, ohne den Schoner zu verlassen.") } } },
+      modes: { img: "a/a-modes.webp", alt: this._t("Modus und Benutzer am Display"), wiki: "Modes",
+        lead: this._t("Ein Modus stellt mehrere Einstellungen mit einem Tipp um, ähnlich wie Fokus am Handy. Ein Benutzer bringt seine eigenen Einstellungen mit."),
+        caps: [this._t("Der Kreis zeigt den Modus (farbiger Ring) und den Benutzer (Bild in der Mitte)."), this._t("Antippen öffnet die Auswahl: Modus oder Benutzer direkt wählen.")],
+        points: [this._t("„Nicht stören“ schaltet Mitteilungen und Töne stumm, „Schlafen“ macht das Display dunkel und leise."),
+          this._t("Modi schalten sich auf Wunsch nach Zeitplan ein."),
+          this._t("Jeder im Haushalt bekommt sein Dashboard, seine Termine und To-dos."),
+          this._t("Zurück zu „Standard“ stellt alles wieder her.")],
+        need: this._t("Nichts. Für Benutzer die Personen aus Home Assistant."),
+        steps: { persons: { wiki: "Modes#users", why: this._t("Sinnvoll, wenn mehrere Personen das Display nutzen und jede etwas anderes sehen will.") },
+          modes: { wiki: "Modes", why: this._t("Ein Modus speichert nur, was von „Standard“ abweicht. Du musst also nichts doppelt einstellen.") },
+          switch: { wiki: "Modes#switch" } } },
+      timer: { wiki: "Notifications#timers",
+        flow: [["mdi:microphone", this._t("Sprache, Geste, Taste oder Automation")], ["mdi:timer-outline", this._t("Timer-Liste des Displays")],
+          ["mdi:tablet", this._t("Restzeit am Display")], ["mdi:bell-ring-outline", this._t("Klingeln am Ende")]],
+        lead: this._t("Das Display ist auch ein Küchenwecker: Einen Timer stellst du per Sprache, Geste oder Taste, und er läuft sichtbar am Display mit."),
+        points: [this._t("Die Restzeit steht als Leiste oder Badge am Display, auch im Bildschirmschoner."),
+          this._t("Am Ende klingelt das Display oder ein Lautsprecher, und der Rand leuchtet."),
+          this._t("Timer anderer Displays lassen sich mit anzeigen, etwa der Pizza-Timer aus der Küche im Wohnzimmer."),
+          this._t("Es sind normale Timer in Home Assistant: Sie erscheinen auch in Timer-Karten und am Handy.")],
+        need: this._t("Home Assistant 2026.12 oder neuer. Für Timer per Sprache den Sprachassistenten."),
+        steps: { which: { wiki: "Notifications#timers-of-other-services", why: this._t("So siehst du im Wohnzimmer, wie lange die Pizza in der Küche noch braucht.") },
+          end: { wiki: "Notifications#timers", why: this._t("Mit Anwesenheit klingelt kein Display in einem leeren Raum.") } } },
+      badges: { img: "a/a-live.webp", alt: this._t("Live-Aktivitäten am Display"), wiki: "Notifications",
+        lead: this._t("Laufende Dinge wie Waschmaschine, Timer oder Wiedergabe erscheinen oben am Display und laufen dort mit, wie Live-Aktivitäten am Handy."),
+        caps: [this._t("Live-Aktivität mit Fortschritt, hier die Waschmaschine."), this._t("Mitteilung mit Uhrzeit. Wischen legt sie weg."), this._t("Leuchtrand, zum Beispiel wenn ein Timer abläuft.")],
+        points: [this._t("Du siehst im Vorbeigehen, was gerade läuft, ohne ins Dashboard zu tippen."),
+          this._t("Weggewischt läuft eine Aktivität als kleines Badge weiter."),
+          this._t("Home Assistant kann Texte, Türklingel-Bilder oder Fortschritt an das Display schicken, wie an die Companion-App.")],
+        need: this._t("Für eigene Mitteilungen eine Automation in Home Assistant. Vorlagen dafür gibt es im letzten Schritt."),
+        steps: { live: { img: "live-badges.svg", alt: this._t("Eine Live-Aktivität wird weggewischt und läuft als Badge weiter"), wiki: "Notifications#live-activities", why: this._t("Eine Leiste fällt sofort auf, ein Badge stört weniger. Wegwischen macht aus der Leiste ein Badge.") },
+          dash: { img: "a/a-live-badges.webp", alt: this._t("Live-Aktivität als Badge"), wiki: "Notifications#live-badges", why: this._t("Live-Badges sitzen in der Badge-Leiste deines Dashboards, neben den Badges, die dort schon stehen.") },
+          notify: { wiki: "Notifications#blueprint", why: this._t("So meldet sich die Türklingel oder die fertige Waschmaschine direkt am Display im Raum.") } } },
+      voice: { wiki: "Features#voice",
+        flow: [["mdi:account-voice", this._t("Aktivwort")], ["mdi:microphone", this._t("Display hört zu")],
+          ["mdi:home-assistant", this._t("Home Assistant versteht und handelt")], ["mdi:speaker", this._t("Antwort am Display oder Lautsprecher")]],
+        lead: this._t("Das Display wird zum Sprachassistenten für den Raum: Aktivwort sagen, Befehl sprechen, Home Assistant führt ihn aus."),
+        points: [this._t("Licht, Rollläden und Heizung schalten, ohne etwas anzufassen, etwa beim Kochen."),
+          this._t("Timer stellen: „Stell einen Pizza-Timer auf 5 Minuten“."),
+          this._t("Das Aktivwort erkennt das Display selbst. Erst danach geht Sprache an Home Assistant."),
+          this._t("Antworten kommen vom Display oder von einem besseren Lautsprecher im Raum.")],
+        need: this._t("Einen Assistenten in Home Assistant (Assist) mit Spracherkennung und Sprachausgabe. Der erste Schritt öffnet dessen Einrichtung."),
+        steps: { wake: { wiki: "Features#voice", why: this._t("Mit zwei Aktivwörtern sprichst du zwei Assistenten an, etwa einen lokalen und einen in der Cloud.") },
+          answer: { wiki: "Features#voice", why: this._t("Der Lautsprecher des Displays ist klein. Ein Lautsprecher im Raum klingt besser und ist lauter.") } } },
+      thermostat: { img: "help/thermo.svg", alt: this._t("Thermostat"), wiki: "Thermostat",
+        lead: this._t("Das Display regelt die Heizung selbst: Es misst die Temperatur und schaltet mit seinem Relais die Heizung, auch wenn Home Assistant gerade nicht erreichbar ist."),
+        points: [this._t("Es ersetzt den Raumthermostat an der Wand, zum Beispiel bei Fußbodenheizung."),
+          this._t("Ein Zeitplan mit Komfort, Eco und Nacht spart Heizkosten."),
+          this._t("In Home Assistant erscheint ein normales Thermostat für Karten und Automationen."),
+          this._t("Ohne Heizung bleibt das Relais ein Schalter, etwa für eine Lampe.")],
+        need: this._t("Ein Display mit Relais, an dem die Heizung angeschlossen ist (Stellantrieb, Ventil oder Heizkreis), und einen Temperatursensor: den eingebauten oder einen aus Home Assistant."),
+        steps: { relay: { wiki: "Features#hardware" },
+          heat: { wiki: "Thermostat#thermostat", why: this._t("Die Schaltschwelle verhindert, dass das Relais ständig klickt: Geheizt wird erst etwas unter dem Soll, aus geht es etwas darüber.") },
+          temps: { img: "help/day.svg", alt: this._t("Zeitplan"), wiki: "Thermostat#schedule", why: this._t("Nachts und wenn niemand da ist, darf es kühler sein. Der Zeitplan stellt das von selbst um.") } } },
+      presence: { img: "presence-flow.svg", alt: this._t("Ablauf Anwesenheit"), wiki: "Presence",
+        lead: this._t("Das Display kann wissen, ob jemand im Raum ist. Dann bleibt es an, solange jemand da ist, und zeigt Mitteilungen nur, wenn sie auch jemand sieht."),
+        points: [this._t("Live-Aktivitäten und Badges erscheinen nur, wenn jemand da ist. Sonst laufen sie unsichtbar weiter."),
+          this._t("Der Bildschirm bleibt an, solange jemand da ist, und geht in den Schoner oder aus, wenn niemand mehr da ist."),
+          this._t("Timer klingeln nicht in leeren Räumen."),
+          this._t("Automationen können einfach an alle Displays senden. Jedes entscheidet selbst, ob es etwas zeigt.")],
+        need: this._t("Einen Bewegungs- oder Präsenzmelder im Raum, eine Person aus Home Assistant oder den Näherungssensor des Displays."),
+        steps: { source: { img: "help/presence.svg", alt: this._t("Anwesenheit"), wiki: "Presence#sensors", why: this._t("Bewegungsmelder fallen oft kurz ab, wenn du still sitzt. Darum gilt der Raum erst nach „Abwesend nach“ als leer.") },
+          uses: { img: "help/presencescreen.svg", alt: this._t("Aufwecken und wach halten"), wiki: "Screen#presence", why: this._t("Ohne diese Zeilen weiß das Display zwar, ob jemand da ist, tut aber nichts damit.") } } },
+    };
+    return Reflect.get(all, key) || null;
+  }
+
+  // Bild aus dem Wiki: SVG in der Sprache der Oberfläche und inline (Farben des Themes), sonst als Bild
+  _wizImg(name, alt) {
+    const svg = name.endsWith(".svg");
+    const lang = (this._language || "en").split("-")[0];
+    const base = WIKI_URL + "images/";
+    if (!svg) return this._el("img", { class: "wimg", src: base + name, alt });
+    const loc = ["de", "es", "fr", "it", "nl", "pl"].includes(lang) ? name.replace(/\.svg$/, `.${lang}.svg`) : name;
+    const box = this._el("span", { class: "gfx wimg", role: "img", "aria-label": alt });
+    this._wizSvg = this._wizSvg || new Map();
+    let hit = this._wizSvg.get(loc);
+    if (typeof hit === "string") { box.innerHTML = hit; return box; }
+    if (!hit) {
+      const get = (u) => fetch(base + u).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))));
+      hit = get(loc).catch(() => get(name)).then((t) => { this._wizSvg.set(loc, t); return t; });
+      this._wizSvg.set(loc, hit);
+      hit.catch(() => this._wizSvg.delete(loc));
+    }
+    hit.then((t) => { box.innerHTML = t; }).catch(() => { box.hidden = true; });
+    return box;
+  }
+
+  // Ablauf aus Symbolen, wo das Wiki kein Bild hat
+  _wizFlow(items) {
+    const kids = items.flatMap(([icon, label], i) => [i ? this._el("ha-icon", { class: "warr", icon: "mdi:arrow-right" }) : null,
+      this._el("span", { class: "wfl" }, this._el("ha-icon", { icon }), this._el("span", {}, label))]);
+    return this._el("div", { class: "wflow", role: "img", "aria-label": items.map((x) => x[1]).join(" → ") }, ...kids);
+  }
+
+  _wizWiki(ref) { return this._el("button", { type: "button", class: "lnk wwiki", onclick: () => this._openWiki(ref) }, this._t("Im Wiki nachlesen")); }
+
+  // Einstieg „Wozu?“: Bild, Nutzen, Voraussetzungen
+  _wizIntro(def) {
+    const x = this._wizInfo(def.key);
+    return this._el("div", { class: "wq wintro" },
+      this._el("h3", {}, this._t("Wozu „{0}“?", def.title)), this._el("p", {}, x.lead),
+      x.img ? this._wizImg(x.img, x.alt) : x.flow ? this._wizFlow(x.flow) : null,
+      x.caps ? this._el("ol", { class: "wcaps" }, ...x.caps.map((c) => this._el("li", {}, c))) : null,
+      this._el("h4", {}, this._t("Das bringt es")), this._el("ul", { class: "wpts" }, ...x.points.map((c) => this._el("li", {}, c))),
+      this._el("h4", {}, this._t("Das brauchst du")), this._el("p", { class: "wneed" }, x.need),
+      this._wizWiki(x.wiki));
+  }
+
+  // „Warum?“ unter der Frage eines Schritts, dazu das Bild aus dem Wiki (zuklappbar, merkt sich den Zustand)
+  _wizWhy(def, s) {
+    const x = this._wizInfo(def.key)?.steps?.[s.id];
+    if (!x) return [];
+    let open = true;
+    try { open = localStorage.getItem("hapanel-wizpic") !== "0"; } catch (e) { /* ohne Speicher: offen */ }
+    const pic = x.img ? this._el("details", { class: "wpic", open, ontoggle: (ev) => { try { localStorage.setItem("hapanel-wizpic", ev.target.open ? "1" : "0"); } catch (e) { /* egal */ } } },
+      this._el("summary", {}, this._t("Bild dazu")), this._wizImg(x.img, x.alt)) : null;
+    if (!x.why) return [x.wiki ? this._el("div", { class: "wwhyl" }, this._wizWiki(x.wiki)) : null, pic];
+    return [this._el("div", { class: "wwhy" }, this._el("ha-icon", { icon: "mdi:lightbulb-on-outline" }),
+      this._el("div", {}, x.why ? this._el("span", {}, this._el("b", {}, this._t("Warum?")), " ", x.why, " ") : null, x.wiki ? this._wizWiki(x.wiki) : null)), pic];
+  }
+
+  _wizFor(title) {
+    return title === this._wizNames().presence ? "presence" : null;
+  }
+
+  // Assistent eines Bereichs (Symbol „Einrichten“ in der Pille des Seitenkopfs)
+  _wizForArea(d, area) {
+    const k = { saver: "saver", modes: "modes", timer: "timer", badges: "badges", voice: "voice", thermostat: "thermostat" }[area];
+    return k && this._wizDefs(d).some((x) => x.key === k) ? k : null;
+  }
+
+  _wizChip(key) {
+    const label = this._t("Einrichten");
+    return this._el("button", { type: "button", class: "hwiz", title: this._t("Schritt für Schritt einrichten"), "aria-label": this._t("Schritt für Schritt einrichten"),
+      onclick: (ev) => { ev.stopPropagation(); this._wizOpen(key); } },
+    customElements.get("ha-icon") ? this._el("ha-icon", { icon: "mdi:auto-fix" }) : "✨", this._el("span", {}, label));
+  }
+
+  _wizSteps(def) { return def.steps.filter((s) => !s.hide?.()); }
+
+  _wizPut(res) {
+    if (!res?.id) return;
+    const i = this._data.displays.findIndex((x) => x.id === res.id);
+    if (i >= 0) this._data.displays[i] = res;
+  }
+
+  async _wizWS(action, extra = {}) {
+    const w = this._wiz;
+    const msg = { type: "hapanel/config/wizard", device_id: extra.device_id || w?.dev, action, ...(w && action !== "dismiss" ? { key: w.key } : {}), ...extra };
+    try { const res = await this._hass.callWS(msg); this._wizPut(res); return res; }
+    catch (e) { return null; }  // ältere Integration ohne Assistenten-Speicher: der Assistent läuft trotzdem, nur ohne Fortschritt und Abbrechen
+  }
+
+  async _wizOpen(key) {
+    const d = this._dev;
+    if (!d) return;
+    this._wizCache = null;
+    const def = this._wizDefs(d).find((x) => x.key === key);
+    if (!def) return;
+    this._modeLayer = null;
+    if (key === "modes") this._modeLoad(d);
+    if (key === "thermostat" && (!this._draft || !this._dirty)) this._resetDraft();
+    const st = d.wizards?.[key] || {};
+    // übertragbare Einstellungen der beteiligten Karten: für „Abbrechen“ und „Auf andere Displays übernehmen“
+    const ids = new Set(def.ids || []);
+    for (const [area, title] of def.cards || []) for (const i of this._wizCard(d, area, title)?._allIds || []) ids.add(i);
+    this._wizCache = null;
+    const step0 = st.done ? 0 : Math.min(st.step || 0, def.steps.length);
+    this._wiz = { key, dev: d.id, step: step0, intro: step0 === 0 && !!this._wizInfo(key), ids: [...ids], saver0: d.settings?.saver?.value === true, shot: null, sig: null, armed: false, can: false };
+    this._openModal({ title: () => this._t("{0} einrichten", this._wizNames()[key]), cls: "wizm", keep: true, live: true,
+      body: () => this._wizBody(), foot: () => this._wizFoot(), onclose: () => this._wizClosed() });
+    const w = this._wiz;
+    const res = await this._wizWS("start", { ids: w.ids });
+    if (this._wiz === w) { w.can = !!res; this._render(); }
+  }
+
+  // Fenster ist zu (✕, Klick daneben, Fertig, Abbrechen): Schoner am Display wieder aus, wenn ihn der Assistent eingeschaltet hat
+  _wizClosed() {
+    const w = this._wiz;
+    if (!w || this._modal?.keep) return;
+    clearTimeout(w.timer);
+    this._wiz = null; this._wizCache = null;
+    const d = this._data?.displays.find((x) => x.id === w.dev);
+    if (d && w.key === "saver" && !w.saver0 && d.settings?.saver?.value === true) this._call({ type: "hapanel/config/setting", device_id: d.id, key: "saver", value: false });
+  }
+
+  _wizGo(n) {
+    const w = this._wiz;
+    if (!w) return;
+    w.step = Math.max(0, n); w.armed = false; w.intro = false;
+    this._modalTop = 0; this._modalAnim = "page";
+    this._render();
+    this._wizWS("step", { step: w.step });
+  }
+
+  async _wizDone() {
+    const w = this._wiz;
+    if (!w) return;
+    await this._wizWS("done");
+    this._closeModal();
+    this._toast(this._t("{0}: eingerichtet", this._wizNames()[w.key]));
+  }
+
+  async _wizCancel() {
+    const w = this._wiz;
+    if (!w) return;
+    if (!w.armed) { w.armed = true; this._render(); setTimeout(() => { if (this._wiz === w && w.armed) { w.armed = false; this._render(); } }, 5000); return; }
+    const wait = this._wait(this._t("Einstellungen werden zurückgestellt …"));
+    const res = await this._wizWS("cancel");
+    if (res) wait.ok(res.wizard_failed?.length ? this._t("Zurückgestellt, außer: {0}", res.wizard_failed.join(", ")) : this._t("Einstellungen wie vor dem Assistenten")); else wait.fail(this._t("nicht möglich"));
+    this._closeModal();
+  }
+
+  _wizBody() {
+    const w = this._wiz;
+    const d = w && this._data?.displays.find((x) => x.id === w.dev);
+    if (!d) return [];
+    this._wizCache = new Map();
+    const def = this._wizDefs(d).find((x) => x.key === w.key);
+    const steps = this._wizSteps(def);
+    if (w.step > steps.length) w.step = steps.length;
+    const last = w.step === steps.length;
+    const dot = (i, s) => this._el("button", { type: "button", class: `wst${w.intro ? "" : i < w.step ? " done" : i === w.step ? " cur" : ""}`, "aria-current": !w.intro && i === w.step ? "step" : null,
+      onclick: () => { if (w.intro || i !== w.step) this._wizGo(i); } }, this._el("b", {}, (!w.intro && i < w.step) || !s ? "✓" : String(i + 1)), this._el("span", {}, s ? s.title : this._t("Fertig")));
+    const why = this._wizInfo(def.key) ? [this._el("button", { type: "button", class: `wst${w.intro ? " cur" : " done"}`, "aria-current": w.intro ? "step" : null,
+      onclick: () => { if (!w.intro) { w.intro = true; w.armed = false; this._modalTop = 0; this._modalAnim = "page"; this._render(); } } }, this._el("b", {}, "?"), this._el("span", {}, this._t("Wozu?"))), this._el("i", {})] : [];
+    const bar = this._el("div", { class: "wsteps", role: "list" }, ...why, ...steps.flatMap((s, i) => [dot(i, s), this._el("i", {})]), dot(steps.length, null));
+    let main;
+    if (w.intro) main = this._wizIntro(def);
+    else if (last) main = this._wizSummary(d, def, steps);
+    else {
+      const s = steps[w.step];
+      let rows;
+      try { rows = [].concat(s.rows()).flat().filter((x) => x != null && x !== false); }
+      catch (e) { rows = [this._el("div", { class: "err" }, this._t("Fehler: {0}", e.message || e))]; }
+      if (!rows.length) rows = [this._el("div", { class: "muted" }, this._t("Für dieses Display gibt es hier nichts einzustellen."))];
+      main = this._el("div", { class: "wq" }, this._el("h3", {}, s.q), s.text ? this._el("p", {}, s.text) : null, ...this._wizWhy(def, s), ...rows);
+    }
+    // Thermostat: eingeschaltet speichert es von selbst (_saveBar stößt das an), die Ersteinrichtung zeigt „Speichern“
+    const sb = def.key === "thermostat" ? this._saveBar(d) : null;
+    if (sb && !last && !w.intro) { sb.classList.add("inwiz"); main.append(sb); }
+    const pane = last || w.intro ? null : this._wizPane(d, def);
+    this._wizCache = null;
+    return [bar, this._el("div", { class: `wbody${pane ? "" : " solo"}` }, main, pane)];
+  }
+
+  _wizSummary(d, def, steps) {
+    const w = this._wiz;
+    const rows = steps.map((s, i) => { const sum = s.sum?.(); return sum == null ? null : this._row(s.title, { status: sum },
+      this._el("button", { type: "button", class: "lnk", onclick: () => this._wizGo(i) }, this._t("Schritt {0}", i + 1))); });
+    const ok = new Set(this._data?.copy_ids || []);
+    const ids = w.ids.filter((i) => ok.has(i));
+    const copy = ids.length && this._others(d).length ? this._row(this._t("Auf andere Displays übernehmen"), { status: this._t("nur die Einstellungen dieses Assistenten, Auswahl wie im Kopiermenü") },
+      this._el("button", { class: "t", type: "button", onclick: () => this._secOpen(ids, def.title) }, this._t("Übernehmen …"))) : null;
+    const next = this._wizDefs(d).filter((x) => x.key !== def.key && !d.wizards?.[x.key]?.done);
+    const more = def.key === "basic" && next.length ? [this._el("div", { class: "grp" }, this._el("span", {}, this._t("Weiter mit"))),
+      this._el("div", { class: "wnext" }, next.map((x) => this._el("button", { class: "t", type: "button",
+        onclick: async () => { await this._wizWS("done"); this._wiz = null; this._modal = null; this._wizOpen(x.key); } }, x.title)))] : [];
+    return this._el("div", { class: "wq" }, this._el("h3", {}, this._t("Fertig – so ist es eingestellt")),
+      this._el("p", {}, this._t("Alles gilt bereits. Jede Zeile findest du auch in den Bereichen links, dort mit allen weiteren Einstellungen.")),
+      ...rows, copy, ...more);
+  }
+
+  // Rechte Spalte: Bild vom Display (Schoner) bzw. was das Display gerade meldet
+  _wizPane(d, def) {
+    const w = this._wiz;
+    const pane = this._el("div", { class: "wpane" }, this._el("small", {}, this._t("Live vom Display")));
+    if (!d.online) { pane.append(this._el("div", { class: "wlive off" }, this._t("Display getrennt. Die Einstellungen gelten, sobald es wieder verbunden ist."))); return pane; }
+    if (def.pane === "saver") {
+      const sv = d.saver || {};
+      if (!sv.enabled) { pane.append(this._el("div", { class: "wlive off" }, this._t("Bildschirmschoner ist aus."))); return pane; }
+      const sig = JSON.stringify(sv);
+      if (sig !== w.sig) { const first = w.sig == null; w.sig = sig; clearTimeout(w.timer); w.timer = setTimeout(() => this._wizShot(), first ? 50 : 1200); }
+      const sh = w.shot || {};
+      pane.append(this._el("div", { class: `sp-frame wshot${sh.loading ? " busy" : ""}` },
+        sh.img ? this._el("img", { src: sh.img, alt: this._t("Vorschau des Schoners") }) : this._el("div", { class: "muted" }, sh.loading || !sh.err ? this._t("Display zeichnet …") : "–"),
+        sh.loading && sh.img ? this._el("div", { class: "sp-busy" }, this._t("Display zeichnet …")) : null));
+      if (sh.err) pane.append(this._el("div", { class: "wlive off" }, /timeout|No answer/i.test(sh.err) ? this._t("Keine Antwort vom Display. Die Vorschau braucht App 3.3.8 oder neuer.") : this._t("Fehler: {0}", sh.err)));
+      else pane.append(this._el("div", { class: "wlive" }, this._t("Bild vom Display mit deinen Einstellungen. Es zeichnet nach jeder Änderung neu.")));
+      const onRow = this._setRow(d, "saver", this._t("Am Display zeigen"), this._t("Zeigt den Schoner jetzt am Display, bis du den Assistenten schließt."));
+      if (onRow) pane.append(onRow);
+      pane.append(this._el("button", { class: "t", type: "button", disabled: !!sh.loading, onclick: () => this._wizShot() }, this._t("Aktualisieren")));
+      return pane;
+    }
+    const list = (def.live?.() || []).filter(([, val]) => val != null && val !== "");
+    pane.append(this._el("div", { class: "wvals" }, list.map(([k, val]) => this._el("div", {}, this._el("small", {}, k), this._el("strong", {}, String(val))))));
+    pane.append(this._el("div", { class: "wlive" }, this._t("Was das Display gerade meldet. Änderungen wirken sofort.")));
+    return pane;
+  }
+
+  async _wizShot() {
+    const w = this._wiz;
+    if (!w || w.key !== "saver") return;
+    const sh = w.shot || (w.shot = { img: null, err: null, loading: false, seq: 0 });
+    const seq = ++sh.seq;
+    sh.loading = true; sh.err = null;
+    const draw = () => { const a = this.shadowRoot.activeElement; if (this._pickOpen || (a && ["INPUT", "SELECT", "HA-ENTITY-PICKER", "HA-SELECTOR"].includes(a.tagName))) this._stale = true; else this._render(); };
+    draw();
+    try { const r = await this._hass.callWS({ type: "hapanel/config/saver_preview", device_id: w.dev }); if (seq !== sh.seq) return; sh.img = r.image; }
+    catch (e) { if (seq !== sh.seq) return; sh.err = e.message || String(e); }
+    sh.loading = false;
+    if (this._wiz === w && this._modal?.keep) draw();
+  }
+
+  _wizFoot() {
+    const w = this._wiz;
+    const d = w && this._data?.displays.find((x) => x.id === w.dev);
+    if (!d) return null;
+    const def = this._wizDefs(d).find((x) => x.key === w.key);
+    const n = this._wizSteps(def).length;
+    const last = w.step >= n;
+    return this._el("div", { class: "modal-foot wfoot" },
+      w.can ? this._el("button", { type: "button", class: `lnk wcancel${w.armed ? " danger" : ""}`, title: this._t("Stellt die Einstellungen dieses Assistenten auf den Stand von vor dem Start zurück."),
+        onclick: () => this._wizCancel() }, w.armed ? this._t("Wirklich alles zurückstellen?") : this._t("Abbrechen")) : null,
+      this._el("span", { style: "flex:1" }),
+      w.intro ? null : w.step > 0 ? this._el("button", { type: "button", class: "t", onclick: () => this._wizGo(w.step - 1) }, this._t("Zurück"))
+        : this._wizInfo(w.key) ? this._el("button", { type: "button", class: "t", onclick: () => { w.intro = true; w.armed = false; this._modalTop = 0; this._modalAnim = "page"; this._render(); } }, this._t("Zurück")) : null,
+      w.intro ? this._el("button", { type: "button", class: "b", "data-autofocus": true, onclick: () => this._wizGo(w.step) }, this._t("Los geht’s"))
+        : last ? this._el("button", { type: "button", class: "b", "data-autofocus": true, onclick: () => this._wizDone() }, this._t("Fertig"))
+        : this._el("button", { type: "button", class: "b", onclick: () => this._wizGo(w.step + 1) }, this._t("Weiter")));
+  }
+
+  // Karte „Einrichten“ in der Übersicht: alle Assistenten mit Stand; neues Display: erst die Grundeinstellungen
+  _wizOverview(d) {
+    const defs = this._wizDefs(d);
+    const st = (k) => d.wizards?.[k] || {};
+    const all = defs.every((x) => st(x.key).done);
+    const hidden = all && this._uiOpt().wizHide === true;
+    const card = this._card(this._t("Einrichten"), { wiki: "Setup-Wizards", help: this._t("Assistenten führen Schritt für Schritt durch die großen Funktionen. Sie zeigen dieselben Zeilen wie die Bereiche, alles wirkt sofort.") });
+    if (hidden) { card.content.append(this._row(this._t("Alle Assistenten abgeschlossen"), null, this._el("button", { class: "t", type: "button", onclick: () => this._setUi("wizHide", false) }, this._t("Anzeigen")))); return card; }
+    for (const x of defs) {
+      const s = st(x.key);
+      const n = this._wizSteps(x).length;
+      const wait = d.setup_pending && x.key !== "basic";
+      const state = s.done ? this._t("eingerichtet") : s.step ? this._t("angefangen, Schritt {0} von {1}", Math.min(s.step + 1, n), n) : wait ? this._t("nach den Grundeinstellungen") : x.on ? this._t("in Benutzung") : this._t("offen");
+      const gi = this._el("span", { class: "gi" }); gi.style.setProperty("--gc", x.color);
+      gi.append(customElements.get("ha-icon") ? this._el("ha-icon", { icon: x.icon }) : "•");
+      card.content.append(this._el("div", { class: "navi mrow wrow" }, gi,
+        this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, x.title, this._el("span", { class: `wstate${s.done ? " ok" : s.step ? " go" : ""}` }, state)),
+          this._el("span", { class: "gs" }, `${x.sub} · ${this._t("{0} Schritte", x.steps.length)}`)),
+        this._el("button", { class: s.step && !s.done ? "b" : "t", type: "button", disabled: wait, onclick: () => this._wizOpen(x.key) }, s.done ? this._t("Ändern") : s.step ? this._t("Weiter") : this._t("Starten"))));
+    }
+    if (all) card.content.append(this._row(this._t("Alle Assistenten abgeschlossen"), null, this._el("button", { class: "t", type: "button", onclick: () => this._setUi("wizHide", true) }, this._t("Ausblenden"))));
+    return card;
+  }
+
+  // Hinweis über dem Bereich: neues Display, Grundeinstellungen noch offen
+  _wizBanner(d) {
+    if (!d.setup_pending) return null;
+    return this._el("div", { class: "wbanner" }, customElements.get("ha-icon") ? this._el("ha-icon", { icon: "mdi:auto-fix" }) : "✨",
+      this._el("span", {}, this._el("b", {}, this._t("Neues Display: {0}", d.name || this._t("Display"))), this._el("span", {}, this._t("Die Grundeinstellungen dauern zwei Minuten."))),
+      this._el("button", { class: "t", type: "button", onclick: async () => { await this._wizWS("dismiss", { device_id: d.id }); this._render(); } }, this._t("Später")),
+      this._el("button", { class: "b", type: "button", onclick: () => this._wizOpen("basic") }, this._t("Jetzt einrichten")));
+  }
+
   async _call(msg) {
     const w = msg.type === "hapanel/config/on_device" ? null : this._wait(this._waitLabel(msg));
     // ab 3.1.5b3: Stand vor der Änderung, für das Angebot „Auch auf … übernehmen?“
@@ -6479,7 +7324,7 @@ class HaPanelPanel extends HTMLElement {
     const ids = old ? this._copyIds(msg, old) : [];
     try {
       const res = await this._hass.callWS(msg);
-      if (ids.length) { this._mark(old.id, ids); this._offerAfter(old, ids); }
+      if (ids.length) { this._mark(old.id, ids); if (!this._wiz) this._offerAfter(old, ids); }
       w?.ok(msg.key === "reboot" || msg.key === "restart_app" ? this._t("Befehl angenommen") : null);
       const i = this._data.displays.findIndex((x) => x.id === res.id);
       if (i >= 0) this._data.displays[i] = res;

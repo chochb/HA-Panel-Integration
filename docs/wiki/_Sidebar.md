@@ -1,5 +1,6 @@
 - [Home](Home.md)
 - [Installation](Installation.md)
+- [Setup wizards](Setup-Wizards.md)
 - [Security](Security.md)
 - [Display settings, zoom, gestures](Display-Settings.md)
 - [Automatic dashboards](Automatic-Dashboards.md)

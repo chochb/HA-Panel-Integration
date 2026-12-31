@@ -8,6 +8,7 @@ HA Panel mostra le tue plance di Home Assistant **in modo nativo** su qualsiasi 
 | Voglio … | Pagina |
 |---|---|
 | configurare un display | [Installazione](Installation.md) |
+| configurare passo passo le funzionalità principali | [Procedure guidate](Setup-Wizards.md) |
 | decidere quando lo schermo è acceso, attenuato o spento | [Controllo dello schermo](Screen.md) |
 | mostrare orologio, foto o meteo a riposo | [Salvaschermo](Screensaver.md) |
 | inviare notifiche e attività live a un display | [Notifiche](Notifications.md) |

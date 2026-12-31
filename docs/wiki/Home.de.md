@@ -8,6 +8,7 @@ HA Panel zeigt deine Home-Assistant-Dashboards **nativ** auf jedem Android-Gerä
 | Ich möchte … | Seite |
 |---|---|
 | ein Display einrichten | [Installation](Installation.md) |
+| die großen Funktionen Schritt für Schritt einrichten | [Einrichtungs-Assistenten](Setup-Wizards.md) |
 | steuern, wann der Bildschirm an, gedimmt oder aus ist | [Bildschirmsteuerung](Screen.md) |
 | im Ruhezustand Uhr, Fotos oder Wetter zeigen | [Bildschirmschoner](Screensaver.md) |
 | Mitteilungen und Live-Aktivitäten an ein Display senden | [Mitteilungen](Notifications.md) |

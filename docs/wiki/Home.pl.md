@@ -8,6 +8,7 @@ HA Panel wyświetla pulpity Home Assistant **natywnie** na dowolnym urządzeniu 
 | Chcę … | Strona |
 |---|---|
 | skonfigurować wyświetlacz | [Instalacja](Installation.md) |
+| skonfigurować najważniejsze funkcje krok po kroku | [Asystenci konfiguracji](Setup-Wizards.md) |
 | sterować, kiedy ekran jest włączony, przyciemniony lub wyłączony | [Sterowanie ekranem](Screen.md) |
 | pokazywać zegar, zdjęcia lub pogodę w spoczynku | [Wygaszacz ekranu](Screensaver.md) |
 | wysyłać powiadomienia i aktywności na żywo | [Powiadomienia](Notifications.md) |

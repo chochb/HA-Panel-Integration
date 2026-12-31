@@ -2,6 +2,29 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.2b2
+
+Beta. Based on 3.3.2b1.
+
+### New
+
+- **Setup wizards** (*Overview › Set up*, wand icon in the head of an area): eight wizards lead step by step through *Basic display settings*, *Screensaver*, *Users and modes*, *Timer*, *Live activities and badges*, *Voice assistant*, *Thermostat and relay* (displays with a relay) and *Presence*. They show the same rows as the areas, every change takes effect at once. On the right: live from the display (the screensaver wizard shows a picture drawn by the display). *Done* lists all steps and can copy the settings to other displays; *Cancel* restores the state from before the wizard.
+- **Wizards explain what a function is for:** every wizard opens with a page *What for?* (picture from the wiki or a small flow, what you get, what you need). Steps show *Why?* below the question, the matching wiki picture (can be folded away) and *Read more in the wiki*, which opens the section in the wiki window; closing it returns to the step.
+- **New displays** offer the basic settings on their own (*Later* dismisses the note).
+- **Back after a link:** when a link inside the settings leads to another area or window, *← Back to “…”* at the top returns to where you came from, including scroll position and an open window or wizard. The browser's back and forward buttons do the same.
+
+### Improvements
+
+- **Icons in the head:** *Set up*, *Reset* and *Help* sit in one pill frame at the top right, icons only in one size and style; the name appears as a tooltip. Card heads use the same pill.
+- **Help tooltip on the heading:** the help text of a card or page appears when hovering (or tapping) the heading; the help icon only says *Help – heading* and opens the detailed help.
+- **Links jump to their target:** links such as *Change in System* (Pixabay API key), *Assign* (buttons) or the list *What presence controls* scroll to the card or row they mean and highlight it, instead of stopping at the top of the page.
+
+### Wiki
+
+- New page *Setup wizards* (7 languages).
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
 ## 3.3.2b1
 
 Beta. Based on 3.3.1b1, needs app 3.4.10b1 for the new display settings (older apps use the *Dashboard* tab's values everywhere).

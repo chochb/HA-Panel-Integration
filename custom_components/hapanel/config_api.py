@@ -18,7 +18,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from . import assist_satellite, battery, cards, daynight, esphome_voice, gestures, layout, presence, saver, speaker, thermostat
+from . import assist_satellite, battery, cards, daynight, esphome_voice, gestures, layout, presence, saver, speaker, thermostat, wizard
 from .const import DOMAIN, STATIC_URL, is_shelly
 from .devices import DeviceError, display_name, get_hub
 from .ha_compat import display_device
@@ -31,7 +31,7 @@ PANEL_JS = "hapanel-panel.js"
 @callback
 def async_register(hass: HomeAssistant) -> None:
     for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
-                    ws_config_voice, ws_config_voice_preview, ws_config_speaker_test, ws_config_timer_sources, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_auto_mode,
+                    ws_config_voice, ws_config_voice_preview, ws_config_speaker_test, ws_config_timer_sources, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_wizard, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_device_ambient_media, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
                     ws_modes_override, ws_modes_activate, ws_persons_save, ws_persons_delete, ws_persons_set, ws_persons_sync, ws_modes_indicator):
@@ -125,6 +125,9 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "on_device": layout.on_device(dev),
         # ab 3.1.1b3 (#48, App#57): Hinweise der Übersicht, die der Nutzer für dieses Display ignoriert
         "ignored_notices": [str(k) for k in dev.get("ignored_notices") or []],
+        # ab 3.3.3: Einrichtungs-Assistenten – Fortschritt je Assistent, neues Display (Grundeinstellungen anbieten)
+        "wizards": wizard.config(dev),
+        "setup_pending": wizard.pending(dev),
         "mode": dev.get("mode"),
         # ab 0.51.0 (HP-042): Quelle für Hell/Dunkel „Automatisch“
         "auto_mode": daynight.config(dev),
@@ -809,6 +812,39 @@ async def ws_config_notice_ignore(hass: HomeAssistant, connection: websocket_api
     dev["ignored_notices"] = sorted(keys)[:50]
     hub._save()
     connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/wizard", vol.Required("device_id"): str,
+                                  vol.Required("action"): vol.In(["start", "step", "done", "cancel", "dismiss"]),
+                                  vol.Optional("key"): vol.In(list(wizard.KEYS)),
+                                  vol.Optional("step"): vol.All(int, vol.Range(min=0, max=wizard.MAX_STEP)),
+                                  vol.Optional("ids"): [str]})
+@websocket_api.async_response
+async def ws_config_wizard(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.3.3: Einrichtungs-Assistenten – Start (Stand merken), Schritt, Fertig, Abbrechen (Stand zurück), Hinweis „neues Display“ schließen."""
+    hub = get_hub(hass)
+    await hub.async_load()
+    dev_id = msg["device_id"]
+    if dev_id not in hub.devices:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
+        return
+    action = msg["action"]
+    if action != "dismiss" and not msg.get("key"):
+        connection.send_error(msg["id"], "invalid_format", "key required")
+        return
+    failed: list[str] = []
+    if action == "start":
+        wizard.start(hass, hub, dev_id, msg["key"], msg.get("ids"))
+    elif action == "step":
+        wizard.step(hub, dev_id, msg["key"], msg.get("step", 0))
+    elif action == "done":
+        wizard.done(hub, dev_id, msg["key"])
+    elif action == "cancel":
+        failed = await wizard.cancel(hass, hub, dev_id, msg["key"])
+    else:
+        wizard.dismiss(hub, dev_id)
+    connection.send_result(msg["id"], {**_display(hass, hub, dev_id), "wizard_failed": failed})
 
 
 @websocket_api.require_admin

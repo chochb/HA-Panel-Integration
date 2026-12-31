@@ -8,6 +8,7 @@ HA Panel shows your Home Assistant dashboards **natively** on any Android device
 | I want to … | Page |
 |---|---|
 | set up a display | [Installation](Installation.md) |
+| set up the big features step by step | [Setup wizards](Setup-Wizards.md) |
 | control when the screen is on, dimmed or off | [Screen control](Screen.md) |
 | show a clock, photos or weather when idle | [Screensaver](Screensaver.md) |
 | send messages and live activities to a display | [Notifications](Notifications.md) |

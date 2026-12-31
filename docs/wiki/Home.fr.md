@@ -8,6 +8,7 @@ HA Panel affiche vos tableaux de bord Home Assistant **en natif** sur n'importe 
 | Je veux … | Page |
 |---|---|
 | installer un panneau | [Installation](Installation.md) |
+| configurer les grandes fonctions pas à pas | [Assistants de configuration](Setup-Wizards.md) |
 | régler quand l’écran est allumé, en veille ou éteint | [Contrôle de l’écran](Screen.md) |
 | afficher une horloge, des photos ou la météo au repos | [Écran de veille](Screensaver.md) |
 | envoyer des notifications et activités en direct | [Notifications](Notifications.md) |

@@ -8,6 +8,7 @@ HA Panel muestra tus paneles de Home Assistant **de forma nativa** en cualquier 
 | Quiero … | Página |
 |---|---|
 | configurar una pantalla | [Instalación](Installation.md) |
+| configurar las funciones grandes paso a paso | [Asistentes de configuración](Setup-Wizards.md) |
 | controlar cuándo la pantalla está encendida, atenuada o apagada | [Control de pantalla](Screen.md) |
 | mostrar reloj, fotos o el tiempo en reposo | [Salvapantallas](Screensaver.md) |
 | enviar notificaciones y actividades en directo | [Notificaciones](Notifications.md) |

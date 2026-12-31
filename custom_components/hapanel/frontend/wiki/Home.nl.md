@@ -8,6 +8,7 @@ HA Panel toont je Home Assistant-dashboards **native** op elk Android-apparaat, 
 | Ik wil … | Pagina |
 |---|---|
 | een display instellen | [Installatie](Installation.md) |
+| de grote functies stap voor stap instellen | [Installatie-assistenten](Setup-Wizards.md) |
 | regelen wanneer het scherm aan, gedimd of uit is | [Schermbediening](Screen.md) |
 | in rust een klok, foto’s of het weer tonen | [Schermbeveiliging](Screensaver.md) |
 | meldingen en live-activiteiten naar een display sturen | [Meldingen](Notifications.md) |
