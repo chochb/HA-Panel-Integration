@@ -74,7 +74,7 @@ Fotos kommen aus **einer** Quelle:
 
 Je Inhalt eine Zeile mit Kurzfassung; **Bearbeiten** öffnet die Einstellungen: *Uhr*, *Wetter*, *Infos* (Info-Entitäten), *Wiedergabe*, *Termine & To-dos*. Mediaplayer erscheinen nur, während sie spielen.
 
-*Live-Aktivitäten* zeigt Timer und laufende Vorgänge auch im Schoner (*Einzeilig*, *Modus-Symbol*). *Modus und Benutzer* zeigt das Symbol aus *Benutzer und Modi › Am Display* auch im Schoner: als Kreis ist es ein Feld der Anordnung (*Position*, *Größe*, überdeckt nichts), als Badge steht es vorn in der Badge-Leiste. *Lage und Größe › Zurücksetzen* stellt die Vorgabe her. *Einbrennschutz* verschiebt den Inhalt jede Minute (nur für OLED).
+*Live-Aktivitäten* zeigt Timer und laufende Vorgänge auch im Schoner (*Einzeilig*, *Modus-Symbol*). *Modus und Benutzer* zeigt, ob das Symbol aus *Benutzer und Modi › Am Display* im Schoner erscheint; eingestellt wird es dort (*Ändern* springt zur Gruppe *Im Bildschirmschoner*: an/aus, Position, Größe). *Lage und Größe › Zurücksetzen* stellt die Vorgabe her. *Einbrennschutz* verschiebt den Inhalt jede Minute (nur für OLED).
 
 </details>
 <!-- /help:contents -->
@@ -181,7 +181,7 @@ Während ein gewählter Player spielt, zeigt der Schoner großes Cover, Titel, I
 |---|---|
 | Hintergrund | *Cover-Farbe* (Verlauf) oder *Schoner-Foto* (Foto und Wetter hinter Glas, *Glas abdunkeln*, *Cover-Verlauf*) |
 | Position Uhr / Wetter | oben oder unten, links, Mitte oder rechts |
-| Modus und Benutzer | Symbol aus *Benutzer und Modi › Am Display* auch hier: Kreis in Badge-Größe neben den Live-Badges (nie über Cover, Titel oder Tasten), Badge in der Badge-Leiste; ab Werk aus |
+| Modus und Benutzer | nur Stand; eingestellt in *Benutzer und Modi › Am Display › Im Musikschoner* (*Ändern* springt dorthin): Kreis in Badge-Größe neben den Live-Badges (nie über Cover, Titel oder Tasten), Badge in der Badge-Leiste; ab Werk aus |
 | Bei Wiedergabe automatisch einschalten | bei Wiedergabestart (Display an und 10 s unberührt), ab Werk aus |
 | Auslösen durch / Nur bei Apps | welche Player oder Apps (z. B. Spotify auf Apple TV) es zeigen |
 | Radio, Playlist, Album | Sender, Playlist oder Album am Cover als Badge oder Mini-Cover; Tippen öffnet „Medien durchsuchen“ |

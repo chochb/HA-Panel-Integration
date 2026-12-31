@@ -74,7 +74,7 @@ Le foto vengono da **una** fonte:
 
 Una riga per contenuto con riepilogo; **Modifica** apre le impostazioni: *Orologio*, *Meteo*, *Info* (entità informative), *Riproduzione*, *Appuntamenti e attività*. I lettori multimediali compaiono solo durante la riproduzione.
 
-*Attività live* mostra timer e processi in corso anche nel salvaschermo (*Una riga*, *Icona della modalità*). *Modalità e utente* mostra il simbolo di *Utenti e modalità › Sul display* anche nel salvaschermo: come cerchio è un campo della disposizione (*Posizione*, *Dimensione*, non copre nulla), come badge sta per primo nella barra dei badge. *Posizione e dimensione › Ripristina* ripristina il predefinito. *Protezione burn-in* sposta il contenuto ogni minuto (solo OLED).
+*Attività live* mostra timer e processi in corso anche nel salvaschermo (*Una riga*, *Icona della modalità*). *Modalità e utente* indica se il simbolo di *Utenti e modalità › Sul display* compare nel salvaschermo; si imposta lì (*Modifica* porta al gruppo *Nello screensaver*: sì/no, posizione, dimensione). *Posizione e dimensione › Ripristina* ripristina il predefinito. *Protezione burn-in* sposta il contenuto ogni minuto (solo OLED).
 
 </details>
 <!-- /help:contents -->
@@ -181,7 +181,7 @@ Mentre un lettore scelto suona, il salvaschermo mostra una copertina grande, tit
 |---|---|
 | Sfondo | *Colore della copertina* (sfumatura) o *Foto del salvaschermo* (foto e meteo dietro il vetro, *Scurisci vetro*, *Sfumatura della copertina*) |
 | Posizione orologio / meteo | in alto o in basso, a sinistra, al centro o a destra |
-| Modalità e utente | simbolo di *Utenti e modalità › Sul display* anche qui: cerchio in formato badge accanto ai badge live (mai sopra copertina, titolo o tasti), badge nella barra dei badge; spento di fabbrica |
+| Modalità e utente | solo lo stato; si imposta in *Utenti e modalità › Sul display › Nello screensaver musicale* (*Modifica* porta lì): cerchio in formato badge accanto ai badge live (mai sopra copertina, titolo o tasti), badge nella barra dei badge; spento di fabbrica |
 | Attiva automaticamente alla riproduzione | all’avvio della riproduzione (display acceso e non toccato da 10 s), disattivato per impostazione predefinita |
 | Attivato da / Solo con app | quali lettori o app (p. es. Spotify su Apple TV) la mostrano |
 | Radio, playlist, album | stazione, playlist o album sulla copertina come badge o mini copertina; il tocco apre «Sfoglia media» |

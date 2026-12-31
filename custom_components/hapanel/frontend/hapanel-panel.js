@@ -752,6 +752,7 @@ input.mck{width:18px;height:18px;margin:0 10px 0 0;flex:none;accent-color:var(--
   .hmodebtn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; color: inherit; --mdc-icon-size: 24px; }
   .hmodebtn:hover, .hmodebtn:focus-within { background: rgba(127, 127, 127, 0.2); }
   .hmodebtn.on::after { content: ""; position: absolute; inset: 5px; border: 2px solid var(--mc, currentColor); border-radius: 50%; pointer-events: none; }
+  .hmodebtn .hpic { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
   .hmodebtn select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
   .modebanner { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px;
                 border: 1px solid var(--mc, var(--primary-color)); border-left-width: 6px; background: var(--ha-card-background, var(--card-background-color, #fff)); }
@@ -1684,6 +1685,15 @@ class HaPanelPanel extends HTMLElement {
         if (row) { row.classList.add("hit"); try { row.scrollIntoView({ block: "center" }); } catch (e) { /* egal */ } }
       });
     }
+    if (this._jump) {
+      const j = this._jump;
+      queueMicrotask(() => {
+        const row = r.querySelector(`.main [data-jump="${j}"]`);
+        if (!row && --this._jumpTries > 0) return;
+        this._jump = null;
+        if (row) { row.classList.add("hit"); try { row.scrollIntoView({ block: "center" }); } catch (e) { /* egal */ } }
+      });
+    }
     if (area === "thermostat" && !ml) { const bar = this._saveBar(d); if (bar) { r.append(bar); w.style.paddingBottom = "72px"; } }
     else { const bar = this._offerBar(d); if (bar) { r.append(bar); w.style.paddingBottom = "72px"; } }
     if (!this._focusOut) {
@@ -2184,8 +2194,10 @@ class HaPanelPanel extends HTMLElement {
   }
 
   // Bereich öffnen, auch den gerade gewählten (schmal: von der Liste in den Bereich)
-  _goTo(area) {
+  _goTo(area, jump) {
     this._view = "page";
+    // ab 3.3.1a1: Sprung zu einer Zeile (data-jump), die dann aufleuchtet; wartet bis zu 4 Neuzeichnungen (Daten laden nach)
+    if (jump) { this._jump = jump; this._jumpTries = 4; }
     if (area === this._area) {
       this._modal = null;
       if (this._subp) { this._closeSub(); return; }
@@ -2555,7 +2567,8 @@ class HaPanelPanel extends HTMLElement {
       this._r(d, "restart_app"), this._r(d, "reboot"), this._r(d, "android_settings"),
       this._msgEnt ? this._el("div", { class: "err" }, this._msgEnt) : null]);
     // ab 3.1.0: Bereiche stehen in der Liste links; hier Hinweise zu gesperrten Einstellungen (HP-146)
-    return [[this._statCard(d), this._hintsCard(d), now, this._donateCard()], []];
+    // ab 3.3.1a1: Unterstützen ganz oben
+    return [[this._donateCard(), this._statCard(d), this._hintsCard(d), now], []];
   }
 
   // ab 3.2.9 (Menüs neu): drei flache Karten statt Kacheln – Ohne Berührung (wann geht er aus), Aufwecken und wach halten
@@ -3201,7 +3214,10 @@ class HaPanelPanel extends HTMLElement {
       this._t("Modus oder Benutzer wählen, um seine Einstellungen zu sehen und zu ändern. Das schaltet nicht um; umschalten: Übersicht › Jetzt oder am Display.");
     sel.setAttribute("aria-label", this._t("Einstellungen für: {0}", name));
     const icon = m ? (m.icon || (String(m.id).startsWith("p_") ? "mdi:account-outline" : "mdi:tune-variant")) : "mdi:account-switch-outline";
-    const ico = customElements.get("ha-icon") ? Object.assign(document.createElement("ha-icon"), { icon }) : this._el("span", {}, "⇄");
+    // ab 3.3.1a1: Benutzer mit Bild zeigen ihr Bild (wie am Display), sonst Symbol
+    const pic = m && String(m.id).startsWith("p_") ? m.picture : null;
+    const ico = pic ? this._el("img", { src: pic, alt: "", class: "hpic" })
+      : customElements.get("ha-icon") ? Object.assign(document.createElement("ha-icon"), { icon }) : this._el("span", {}, "⇄");
     return this._el("label", { class: `hmodebtn${m ? " on" : ""}`, style: m?.color ? `--mc:${m.color}` : null, title: tip }, ico, sel);
   }
 
@@ -3341,41 +3357,74 @@ class HaPanelPanel extends HTMLElement {
     return rows;
   }
 
-  /** ab 3.2.9a18: Karte „Am Display“ – Modus-/Benutzer-Symbol als Kreis oder Badge, Lage und Größe je Dashboard/Schoner, Antippen. */
+  /**
+   * ab 3.2.9a18: Karte „Am Display“ – Modus-/Benutzer-Symbol als Kreis oder Badge, Antippen.
+   * ab 3.3.1a1 („lieber zu Modi/User packen und nen Link vom BS dahin“): alle Orte hier, je eine Gruppe –
+   * Im Dashboard, Im Bildschirmschoner (saver.who, positions.who, sizes.who), Im Musikschoner (saver.music_who).
+   * Schoner und Wiedergabe zeigen nur noch den Stand und springen hierher (_whoLink, data-jump).
+   */
   _indicatorCard(d) {
     const md = this._modeData;
     const ind = md.indicator || {};
     const set = (k, v) => this._modesWS({ device_id: d.id, type: "hapanel/modes/indicator", values: { [k]: v } });
-    const rows = [this._row(this._t("Zeigen als"), { help: this._t("Kreis: Benutzerbild mit Modus-Ring, Lage und Größe frei. Badge: steht wie ein Live-Badge vorn in der Badge-Leiste von Dashboard und Schoner.") },
-      this._seg(ind.show || "off", [["off", this._t("Aus")], ["circle", this._t("Kreis")], ["badge", this._t("Badge")]], (v) => set("show", v), true))];
-    if ((ind.show || "off") !== "off") {
-      // ab 3.3.0a5 („überfrachtet“): Modus/Benutzer als ein Umschalter
-      const shows = ind.mode === false ? "user" : ind.user === false ? "mode" : "both";
-      rows.push(this._row(this._t("Zeigt"), {},
-          this._seg(shows, [["mode", this._t("Modus")], ["user", this._t("Benutzer")], ["both", this._t("Beides")]],
-            (v) => this._modesWS({ device_id: d.id, type: "hapanel/modes/indicator", values: { mode: v !== "user", user: v !== "mode" } }), true)),
-        // ab 3.3.0a1: ohne gewählten Modus/Benutzer kein Symbol, außer auf Wunsch
-        this._row(this._t("Auch ohne Modus und Benutzer"), { help: this._t("Aus: Das Symbol erscheint nur, wenn ein Modus oder ein Benutzer gewählt ist.") },
-          this._toggle(!!ind.always, (v) => set("always", v))));
-      if (ind.show === "circle") {
-        const grid = (k) => this._el("span", { class: "igrid" }, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => this._el("button", { type: "button", class: `igc${(ind[k] ?? 0) === i ? " on" : ""}`,
-          "aria-label": String(i + 1), onclick: () => set(k, i) })));
-        // ab 3.3.0a5: Schoner und große Ansicht regeln das in ihrem Bereich (wie Live-Aktivitäten)
-        for (const [w, l] of [["dash", this._t("Im Dashboard")]]) {
-          rows.push(this._el("div", { class: "grp" }, l),
-            this._row(this._t("Position"), {}, grid(`pos_${w}`)),
-            this._sub(this._row(this._t("Lage"), {}, this._seg(ind[`place_${w}`] || "edge", [["edge", this._t("Auf dem Rand")], ["image", this._t("Im Bild")]], (v) => set(`place_${w}`, v), true))),
-            this._sub(this._row(this._t("Größe"), {}, this._seg(ind[`size_${w}`] || "m", [["s", this._t("Klein")], ["m", this._t("Mittel")], ["l", this._t("Groß")]], (v) => set(`size_${w}`, v), true))));
-        }
-      }
-      const sv = d.saver || {};
-      rows.push(this._row(this._t("Im Schoner"), { help: this._t("Ob es im Bildschirmschoner und in der großen Wiedergabe-Ansicht erscheint, stellst du dort ein: Bildschirmschoner › Inhalte bzw. Wiedergabe › Große Ansicht."),
-        status: `${this._t("Schoner")}: ${this._t(sv.who !== false ? "An" : "Aus")} · ${this._t("Große Ansicht")}: ${this._t(sv.music_who ? "An" : "Aus")}` },
-        this._el("button", { class: "t", onclick: () => this._goTo("saver") }, this._t("Ändern"))));
-      rows.push(this._row(this._t("Antippen"), { help: this._t("Auswahl: Liste der Modi und Benutzer. Durchschalten: jedes Tippen der nächste. Zu einem Benutzer mit mehr Rechten (Einstellungszugang) nur mit PIN.") },
+    const sv = d.saver || {};
+    const saveSv = (changes) => this._call({ type: "hapanel/config/saver", device_id: d.id, changes });
+    const show = ind.show || "off";
+    const jmp = (el, k) => { if (el?.dataset) el.dataset.jump = k; return el; };
+    const SIZES = [["s", this._t("Klein")], ["m", this._t("Mittel")], ["l", this._t("Groß")]];
+    const rows = [jmp(this._row(this._t("Zeigen als"), { help: this._t("Kreis: Benutzerbild mit Modus-Ring, Lage und Größe frei. Badge: steht wie ein Live-Badge vorn in der Badge-Leiste von Dashboard und Schoner.") },
+      this._seg(show, [["off", this._t("Aus")], ["circle", this._t("Kreis")], ["badge", this._t("Badge")]], (v) => set("show", v), true)), "ind_show")];
+    if (show === "off") return this._card(this._t("Am Display"), { help: this._t("Ob und wo das Display Modus und Benutzer zeigt (Dashboard, Bildschirmschoner, Musikschoner) und was Antippen macht. Braucht App 3.4.9b1 oder neuer.") }, ...rows);
+    // ab 3.3.0a5 („überfrachtet“): Modus/Benutzer als ein Umschalter
+    const shows = ind.mode === false ? "user" : ind.user === false ? "mode" : "both";
+    rows.push(this._row(this._t("Zeigt"), {},
+        this._seg(shows, [["mode", this._t("Modus")], ["user", this._t("Benutzer")], ["both", this._t("Beides")]],
+          (v) => this._modesWS({ device_id: d.id, type: "hapanel/modes/indicator", values: { mode: v !== "user", user: v !== "mode" } }), true)),
+      // ab 3.3.0a1: ohne gewählten Modus/Benutzer kein Symbol, außer auf Wunsch
+      this._row(this._t("Auch ohne Modus und Benutzer"), { help: this._t("Aus: Das Symbol erscheint nur, wenn ein Modus oder ein Benutzer gewählt ist.") },
+        this._toggle(!!ind.always, (v) => set("always", v))),
+      this._row(this._t("Antippen"), { help: this._t("Auswahl: Liste der Modi und Benutzer. Durchschalten: jedes Tippen der nächste. Zu einem Benutzer mit mehr Rechten (Einstellungszugang) nur mit PIN.") },
         this._seg(ind.tap || "pick", [["none", this._t("Nichts")], ["pick", this._t("Auswahl")], ["cycle", this._t("Durchschalten")]], (v) => set("tap", v), true)));
+    // Im Dashboard: immer, solange „Zeigen als“ nicht Aus ist
+    rows.push(this._el("div", { class: "grp" }, this._t("Im Dashboard")));
+    if (show === "circle") {
+      const grid = (k) => this._el("span", { class: "igrid" }, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => this._el("button", { type: "button", class: `igc${(ind[k] ?? 0) === i ? " on" : ""}`,
+        "aria-label": String(i + 1), onclick: () => set(k, i) })));
+      rows.push(jmp(this._row(this._t("Position"), { help: this._t("Ecke oder Rand des Dashboards. Die Badge-Leiste weicht aus.") }, grid("pos_dash")), "ind_dash"),
+        this._sub(this._row(this._t("Lage"), {}, this._seg(ind.place_dash || "edge", [["edge", this._t("Auf dem Rand")], ["image", this._t("Im Bild")]], (v) => set("place_dash", v), true))),
+        this._sub(this._row(this._t("Größe"), {}, this._seg(ind.size_dash || "m", SIZES, (v) => set("size_dash", v), true))));
+    } else rows.push(jmp(this._row(this._t("Lage"), { status: this._t("Vorn in der Badge-Leiste") }), "ind_dash"));
+    // Im Bildschirmschoner: als Kreis ein Feld im 3×3-Raster des Schoners (wie Uhr, Wetter …)
+    const svOn = sv.who !== false;
+    rows.push(this._el("div", { class: "grp" }, this._t("Im Bildschirmschoner")),
+      jmp(this._row(this._t("Anzeigen"), { help: show === "circle" ? this._t("Als Feld im Raster des Schoners: überdeckt nichts, die anderen Inhalte rücken zusammen.") : this._t("Vorn in der Badge-Leiste des Schoners.") },
+        this._toggle(svOn, (on) => saveSv({ who: on }))), "ind_saver"));
+    if (show === "circle" && svOn) {
+      const SLOTS = ["tl", "tc", "tr", "ml", "c", "mr", "bl", "bc", "br"];
+      const cur = (sv.positions || {}).who || "tr";
+      const grid = this._el("span", { class: "igrid sv" }, SLOTS.map((k, i) => this._el("button", { type: "button", class: `igc${cur === k ? " on" : ""}`,
+        "aria-label": String(i + 1), onclick: () => saveSv({ positions: { ...(sv.positions || {}), who: k } }) })));
+      rows.push(this._sub(this._row(this._t("Position"), { help: this._t("Raster 3×3. Gleiche Stelle = untereinander; Inhalte überlappen nie, zu große werden verkleinert.") }, grid)),
+        this._sub(this._row(this._t("Größe"), {}, this._seg((sv.sizes || {}).who || "m", SIZES, (x) => saveSv({ sizes: { ...(sv.sizes || {}), who: x } }), true))));
     }
-    return this._card(this._t("Am Display"), { help: this._t("Ob und wie das Display Modus und Benutzer zeigt und was Antippen macht. Braucht App 3.4.9a3 oder neuer.") }, ...rows);
+    // Im Musikschoner: Ansicht „Wiedergabe läuft“ (Bildschirmschoner › Wiedergabe › Große Ansicht), Standard aus
+    rows.push(this._el("div", { class: "grp" }, this._t("Im Musikschoner")),
+      jmp(this._row(this._t("Anzeigen"), { help: this._t("Ansicht „Wiedergabe läuft“ des Schoners (Bildschirmschoner › Wiedergabe › Große Ansicht): als Kreis in Badge-Größe am Ende der Live-Badges, nie über Cover, Titel oder Tasten; als Badge in der Badge-Leiste. Antippen öffnet die Auswahl, der Schoner bleibt offen."),
+        status: sv.music_view ? null : this._t("Die Ansicht „Wiedergabe läuft“ ist aus.") },
+        this._toggle(!!sv.music_who, (on) => saveSv({ music_who: on }))), "ind_music"));
+    return this._card(this._t("Am Display"), { help: this._t("Ob und wo das Display Modus und Benutzer zeigt (Dashboard, Bildschirmschoner, Musikschoner) und was Antippen macht. Braucht App 3.4.9b1 oder neuer.") }, ...rows);
+  }
+
+  /** ab 3.3.1a1: Zeile im Schoner bzw. in der großen Ansicht – nur Stand, „Ändern“ springt zur Gruppe in Benutzer und Modi › Am Display. */
+  _whoLink(d, w) {
+    const show = this._modeLoad(d)?.indicator?.show || "off";
+    const v = d.saver || {};
+    const on = show !== "off" && (w === "music" ? !!v.music_who : v.who !== false);
+    const SLOT = { tl: "Oben links", tc: "Oben Mitte", tr: "Oben rechts", ml: "Mitte links", c: "Mitte", mr: "Mitte rechts", bl: "Unten links", bc: "Unten Mitte", br: "Unten rechts" };
+    const how = show === "badge" ? this._t("Badge") : w === "music" ? this._t("Kreis") : `${this._t("Kreis")}, ${this._t(SLOT[(v.positions || {}).who] || "Oben rechts")}`;
+    const status = show === "off" ? this._t("Aus – Am Display ist ausgeschaltet") : on ? `${this._t("An")} · ${how}` : this._t("Aus");
+    return this._ck(this._row(this._t("Modus und Benutzer"), { status, help: this._t("Wo und wie das Symbol erscheint (Dashboard, Bildschirmschoner, Musikschoner), stellst du an einer Stelle ein: Benutzer und Modi › Am Display. „Ändern“ springt dorthin.") },
+      this._el("button", { class: "t", type: "button", onclick: () => this._goTo("modes", show === "off" ? "ind_show" : `ind_${w}`) }, this._t("Ändern"))), w === "music" ? "music_who" : "who");
   }
 
   /** ab 3.2.9a7: Fenster eines Modus öffnen. */
@@ -4819,23 +4868,8 @@ class HaPanelPanel extends HTMLElement {
         // (sonst übernimmt die Zeile „Modus und Benutzer“, die App blendet das alte Symbol dann aus)
         (this._modeLoad(d)?.indicator?.show || "off") !== "off" ? null : this._sub(this._ck(this._row(this._t("Modus-Symbol"), { help: this._t("Ist ein anderer Modus als Standard aktiv (z. B. Nicht stören), steht sein Symbol links in der Badge-Leiste des Schoners") },
           this._toggle(!!b.saver_mode, (on) => saveB({ saver_mode: on }))), "saver_mode")));
-      // ab 3.3.0a5 („wie Live-Aktivitäten“): Symbol „Am Display“ im Schoner; als Kreis ein Element der Anordnung
-      {
-        const ind = this._modeLoad(d)?.indicator || {};
-        const show = ind.show || "off";
-        const wLock = show === "off" ? this._t("In Benutzer und Modi › Am Display ausgeschaltet.") : null;
-        rows.push(this._ck(this._row(this._t("Modus und Benutzer"), { help: this._t("Das Symbol aus Benutzer und Modi › Am Display auch im Schoner: als Kreis an seiner Stelle im Raster (überdeckt nichts), als Badge in der Badge-Leiste."),
-          lock: wLock, lockGo: wLock ? "modes" : null },
-          this._toggle(v.who !== false && !wLock, (on) => save({ who: on }))), "who"));
-        if (show === "circle" && v.who !== false) {
-          const SLOT = [["tl", this._t("Oben links")], ["tc", this._t("Oben Mitte")], ["tr", this._t("Oben rechts")], ["ml", this._t("Mitte links")], ["c", this._t("Mitte")], ["mr", this._t("Mitte rechts")],
-            ["bl", this._t("Unten links")], ["bc", this._t("Unten Mitte")], ["br", this._t("Unten rechts")]];
-          rows.push(this._sub(this._ck(this._row(this._t("Position"), { help: this._t("Raster 3×3. Gleiche Stelle = untereinander; Inhalte überlappen nie, zu große werden verkleinert.") },
-              this._pick((v.positions || {}).who || "tr", SLOT, (x) => save({ positions: { ...(v.positions || {}), who: x } }))), "positions")),
-            this._sub(this._ck(this._row(this._t("Größe"), null, this._pick((v.sizes || {}).who || "m", [["s", this._t("Klein")], ["m", this._t("Mittel")], ["l", this._t("Groß")]],
-              (x) => save({ sizes: { ...(v.sizes || {}), who: x } }))), "sizes")));
-        }
-      }
+      // ab 3.3.0a5 Symbol „Am Display“ im Schoner; ab 3.3.1a1 hier nur Stand + Sprung, eingestellt in Benutzer und Modi › Am Display
+      rows.push(this._whoLink(d, "saver"));
       rows.push(this._ck(this._row(this._t("Lage und Größe"), { help: this._t("Lage und Größe aller Inhalte auf die Vorgabe zurücksetzen"),
         status: Object.keys(v.positions || {}).length || Object.keys(v.sizes || {}).length ? this._t("angepasst") : this._t("Vorgabe") },
         this._el("button", { class: "t", onclick: () => save({ positions: {}, sizes: {} }) }, this._t("Zurücksetzen"))), "positions", "sizes"),
@@ -5283,11 +5317,8 @@ class HaPanelPanel extends HTMLElement {
         // ab 3.2.5 (App ab 3.4.5, HP-155): Lage der Live-Badges und Quelle (Radiosender/Playlist) am Cover
         music.push(this._ck(this._row(this._t("Position Live-Badges"), { help: this._t("Wo laufende Live-Aktivitäten als Badges stehen, solange „Wiedergabe läuft“ zu sehen ist. Uhr, Wetter und Cover weichen aus.") },
           this._select(v.music_badges_pos || "top", [["top", this._t("Oberer Rand")], ["bottom", this._t("Unterer Rand")], ["below_clock", this._t("Unter Uhr und Wetter")]], (x) => save({ music_badges_pos: x }))), "music_badges_pos"));
-        // ab 3.3.0a5: Symbol „Am Display“ auch in der großen Ansicht, Standard aus
-        const mInd = this._modeLoad(d)?.indicator || {};
-        const mLock = (mInd.show || "off") === "off" ? this._t("In Benutzer und Modi › Am Display ausgeschaltet.") : null;
-        music.push(this._ck(this._row(this._t("Modus und Benutzer"), { help: this._t("Das Symbol aus Benutzer und Modi › Am Display auch hier: als Kreis in Badge-Größe am Ende der Live-Badges, nie über Cover, Titel oder Tasten; als Badge in der Badge-Leiste. Antippen öffnet die Auswahl, der Schoner bleibt offen."),
-          lock: mLock, lockGo: mLock ? "modes" : null }, this._toggle(!!v.music_who && !mLock, (on) => save({ music_who: on }))), "music_who"));
+        // ab 3.3.0a5: Symbol „Am Display“ auch in der großen Ansicht (Standard aus); ab 3.3.1a1 eingestellt in Benutzer und Modi › Am Display
+        music.push(this._whoLink(d, "music"));
       }
       const cover = this._ck(this._row(this._t("Cover anzeigen"), { help: this._t("Gilt für Widget und große Ansicht, ebenso Titel, Künstler, Album und App.") }, this._toggle(v.media_cover !== false, (on) => save({ media_cover: on }))), "media_cover");
       if (tab === "both") {

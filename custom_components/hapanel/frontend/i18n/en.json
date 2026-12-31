@@ -1858,7 +1858,6 @@
   "Auch ohne Modus und Benutzer": "Also without mode and user",
   "Aus: Das Symbol erscheint nur, wenn ein Modus oder ein Benutzer gewählt ist.": "Off: the symbol only appears when a mode or a user is selected.",
   "Nach dem Schoner": "After the screensaver",
-  "Ob und wie das Display Modus und Benutzer zeigt und was Antippen macht. Braucht App 3.4.9a3 oder neuer.": "Whether and how the display shows mode and user, and what tapping does. Needs app 3.4.9a3 or newer.",
   "Der aktive Benutzer „{0}“ setzt hier: {1}. Eine Änderung hier gilt sofort und bleibt danach als Standard.": "The active user “{0}” sets this to: {1}. A change here applies right away and stays as the standard afterwards.",
   "Der aktive Modus „{0}“ setzt hier: {1}. Eine Änderung hier gilt sofort und bleibt danach als Standard.": "The active mode “{0}” sets this to: {1}. A change here applies right away and stays as the standard afterwards.",
   "Für Benutzer ändern": "Change for user",
@@ -1878,9 +1877,15 @@
   "Kein Benutzer": "No user",
   "Zeigt": "Shows",
   "Modus und Benutzer": "Mode and user",
-  "In Benutzer und Modi › Am Display ausgeschaltet.": "Switched off in Users and modes › On the display.",
-  "Ob es im Bildschirmschoner und in der großen Wiedergabe-Ansicht erscheint, stellst du dort ein: Bildschirmschoner › Inhalte bzw. Wiedergabe › Große Ansicht.": "Whether it appears in the screensaver and in the large playback view is set there: Screensaver › Contents and Playback › Large view.",
-  "Das Symbol aus Benutzer und Modi › Am Display auch im Schoner: als Kreis an seiner Stelle im Raster (überdeckt nichts), als Badge in der Badge-Leiste.": "The icon from Users and modes › On the display in the screensaver too: as a circle in its place in the grid (covers nothing), as a badge in the badge row.",
-  "Das Symbol aus Benutzer und Modi › Am Display auch hier: als Kreis in Badge-Größe am Ende der Live-Badges, nie über Cover, Titel oder Tasten; als Badge in der Badge-Leiste. Antippen öffnet die Auswahl, der Schoner bleibt offen.": "The icon from Users and modes › On the display here too: as a circle in badge size at the end of the live badges, never over the cover, title or buttons; as a badge in the badge row. Tapping opens the choice, the screensaver stays open.",
-  "Der Benutzer endet von selbst, danach gilt wieder kein Benutzer (Display-Standard). Nach dem Schoner: Der Schoner zeigt noch Fotos und Termine des Benutzers, beim Aufwachen ist kein Benutzer mehr aktiv. Wenn niemand da ist: sobald die Anwesenheit (Hardware und Anwesenheit) niemanden mehr erkennt.": "The user ends by itself, then no user applies again (display default). After the screensaver: the screensaver still shows the user's photos and events, on waking no user is active. When nobody is there: as soon as presence (Hardware and presence) no longer detects anyone."
+  "Der Benutzer endet von selbst, danach gilt wieder kein Benutzer (Display-Standard). Nach dem Schoner: Der Schoner zeigt noch Fotos und Termine des Benutzers, beim Aufwachen ist kein Benutzer mehr aktiv. Wenn niemand da ist: sobald die Anwesenheit (Hardware und Anwesenheit) niemanden mehr erkennt.": "The user ends by itself, then no user applies again (display default). After the screensaver: the screensaver still shows the user's photos and events, on waking no user is active. When nobody is there: as soon as presence (Hardware and presence) no longer detects anyone.",
+  "Ob und wo das Display Modus und Benutzer zeigt (Dashboard, Bildschirmschoner, Musikschoner) und was Antippen macht. Braucht App 3.4.9b1 oder neuer.": "Whether and where the display shows mode and user (dashboard, screensaver, music screensaver) and what tapping does. Needs app 3.4.9b1 or newer.",
+  "Ecke oder Rand des Dashboards. Die Badge-Leiste weicht aus.": "Corner or edge of the dashboard. The badge row makes room.",
+  "Vorn in der Badge-Leiste": "At the front of the badge row",
+  "Als Feld im Raster des Schoners: überdeckt nichts, die anderen Inhalte rücken zusammen.": "As a field in the screensaver grid: covers nothing, the other contents move closer together.",
+  "Vorn in der Badge-Leiste des Schoners.": "At the front of the screensaver's badge row.",
+  "Im Musikschoner": "In the music screensaver",
+  "Ansicht „Wiedergabe läuft“ des Schoners (Bildschirmschoner › Wiedergabe › Große Ansicht): als Kreis in Badge-Größe am Ende der Live-Badges, nie über Cover, Titel oder Tasten; als Badge in der Badge-Leiste. Antippen öffnet die Auswahl, der Schoner bleibt offen.": "The screensaver's “Now playing” view (Screensaver › Playback › Large view): as a circle in badge size at the end of the live badges, never over the cover, title or buttons; as a badge in the badge row. Tapping opens the choice, the screensaver stays open.",
+  "Die Ansicht „Wiedergabe läuft“ ist aus.": "The “Now playing” view is off.",
+  "Aus – Am Display ist ausgeschaltet": "Off – On the display is switched off",
+  "Wo und wie das Symbol erscheint (Dashboard, Bildschirmschoner, Musikschoner), stellst du an einer Stelle ein: Benutzer und Modi › Am Display. „Ändern“ springt dorthin.": "Where and how the icon appears (dashboard, screensaver, music screensaver) is set in one place: Users and modes › On the display. “Change” jumps there."
 }

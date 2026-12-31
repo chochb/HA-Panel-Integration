@@ -1858,7 +1858,6 @@
   "Auch ohne Modus und Benutzer": "Anche senza modalità né utente",
   "Aus: Das Symbol erscheint nur, wenn ein Modus oder ein Benutzer gewählt ist.": "Disattivato: il simbolo appare solo quando è scelta una modalità o un utente.",
   "Nach dem Schoner": "Dopo il salvaschermo",
-  "Ob und wie das Display Modus und Benutzer zeigt und was Antippen macht. Braucht App 3.4.9a3 oder neuer.": "Se e come il display mostra modalità e utente e cosa fa il tocco. Richiede l'app 3.4.9a3 o successiva.",
   "Der aktive Benutzer „{0}“ setzt hier: {1}. Eine Änderung hier gilt sofort und bleibt danach als Standard.": "L'utente attivo «{0}» imposta qui: {1}. Una modifica qui vale subito e resta poi come Standard.",
   "Der aktive Modus „{0}“ setzt hier: {1}. Eine Änderung hier gilt sofort und bleibt danach als Standard.": "La modalità attiva «{0}» imposta qui: {1}. Una modifica qui vale subito e resta poi come Standard.",
   "Für Benutzer ändern": "Modifica per l'utente",
@@ -1878,9 +1877,15 @@
   "Kein Benutzer": "Nessun utente",
   "Zeigt": "Mostra",
   "Modus und Benutzer": "Modalità e utente",
-  "In Benutzer und Modi › Am Display ausgeschaltet.": "Spento in Utenti e modalità › Sul display.",
-  "Ob es im Bildschirmschoner und in der großen Wiedergabe-Ansicht erscheint, stellst du dort ein: Bildschirmschoner › Inhalte bzw. Wiedergabe › Große Ansicht.": "Se compare nel salvaschermo e nella vista grande di riproduzione si imposta lì: Salvaschermo › Contenuti e Riproduzione › Vista grande.",
-  "Das Symbol aus Benutzer und Modi › Am Display auch im Schoner: als Kreis an seiner Stelle im Raster (überdeckt nichts), als Badge in der Badge-Leiste.": "Il simbolo di Utenti e modalità › Sul display anche nel salvaschermo: come cerchio al suo posto nella griglia (non copre nulla), come badge nella barra dei badge.",
-  "Das Symbol aus Benutzer und Modi › Am Display auch hier: als Kreis in Badge-Größe am Ende der Live-Badges, nie über Cover, Titel oder Tasten; als Badge in der Badge-Leiste. Antippen öffnet die Auswahl, der Schoner bleibt offen.": "Il simbolo di Utenti e modalità › Sul display anche qui: come cerchio in formato badge alla fine dei badge live, mai sopra copertina, titolo o tasti; come badge nella barra dei badge. Il tocco apre la scelta, il salvaschermo resta aperto.",
-  "Der Benutzer endet von selbst, danach gilt wieder kein Benutzer (Display-Standard). Nach dem Schoner: Der Schoner zeigt noch Fotos und Termine des Benutzers, beim Aufwachen ist kein Benutzer mehr aktiv. Wenn niemand da ist: sobald die Anwesenheit (Hardware und Anwesenheit) niemanden mehr erkennt.": "L'utente termina da solo, poi non vale nessun utente (standard del display). Dopo il salvaschermo: il salvaschermo mostra ancora foto e appuntamenti dell'utente, al risveglio nessun utente è attivo. Quando non c'è nessuno: appena la presenza (Hardware e presenza) non rileva più nessuno."
+  "Der Benutzer endet von selbst, danach gilt wieder kein Benutzer (Display-Standard). Nach dem Schoner: Der Schoner zeigt noch Fotos und Termine des Benutzers, beim Aufwachen ist kein Benutzer mehr aktiv. Wenn niemand da ist: sobald die Anwesenheit (Hardware und Anwesenheit) niemanden mehr erkennt.": "L'utente termina da solo, poi non vale nessun utente (standard del display). Dopo il salvaschermo: il salvaschermo mostra ancora foto e appuntamenti dell'utente, al risveglio nessun utente è attivo. Quando non c'è nessuno: appena la presenza (Hardware e presenza) non rileva più nessuno.",
+  "Ob und wo das Display Modus und Benutzer zeigt (Dashboard, Bildschirmschoner, Musikschoner) und was Antippen macht. Braucht App 3.4.9b1 oder neuer.": "Se e dove il display mostra modalità e utente (dashboard, screensaver, screensaver musicale) e cosa fa il tocco. Richiede l'app 3.4.9b1 o successiva.",
+  "Ecke oder Rand des Dashboards. Die Badge-Leiste weicht aus.": "Angolo o bordo della dashboard. La barra dei badge fa spazio.",
+  "Vorn in der Badge-Leiste": "All'inizio della barra dei badge",
+  "Als Feld im Raster des Schoners: überdeckt nichts, die anderen Inhalte rücken zusammen.": "Come campo nella griglia dello screensaver: non copre nulla, gli altri contenuti si avvicinano.",
+  "Vorn in der Badge-Leiste des Schoners.": "All'inizio della barra dei badge dello screensaver.",
+  "Im Musikschoner": "Nello screensaver musicale",
+  "Ansicht „Wiedergabe läuft“ des Schoners (Bildschirmschoner › Wiedergabe › Große Ansicht): als Kreis in Badge-Größe am Ende der Live-Badges, nie über Cover, Titel oder Tasten; als Badge in der Badge-Leiste. Antippen öffnet die Auswahl, der Schoner bleibt offen.": "Vista «In riproduzione» dello screensaver (Screensaver › Riproduzione › Vista grande): come cerchio in formato badge alla fine dei badge live, mai sopra copertina, titolo o tasti; come badge nella barra dei badge. Il tocco apre la scelta, il salvaschermo resta aperto.",
+  "Die Ansicht „Wiedergabe läuft“ ist aus.": "La vista «In riproduzione» è spenta.",
+  "Aus – Am Display ist ausgeschaltet": "Spento – Sul display è spento",
+  "Wo und wie das Symbol erscheint (Dashboard, Bildschirmschoner, Musikschoner), stellst du an einer Stelle ein: Benutzer und Modi › Am Display. „Ändern“ springt dorthin.": "Dove e come appare il simbolo (dashboard, screensaver, screensaver musicale) si imposta in un unico punto: Utenti e modalità › Sul display. «Modifica» porta lì."
 }

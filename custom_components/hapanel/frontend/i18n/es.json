@@ -1858,7 +1858,6 @@
   "Auch ohne Modus und Benutzer": "También sin modo ni usuario",
   "Aus: Das Symbol erscheint nur, wenn ein Modus oder ein Benutzer gewählt ist.": "Desactivado: el símbolo solo aparece cuando hay un modo o un usuario elegido.",
   "Nach dem Schoner": "Después del salvapantallas",
-  "Ob und wie das Display Modus und Benutzer zeigt und was Antippen macht. Braucht App 3.4.9a3 oder neuer.": "Si la pantalla muestra modo y usuario, cómo, y qué hace al tocar. Necesita la app 3.4.9a3 o posterior.",
   "Der aktive Benutzer „{0}“ setzt hier: {1}. Eine Änderung hier gilt sofort und bleibt danach als Standard.": "El usuario activo «{0}» establece aquí: {1}. Un cambio aquí se aplica al instante y queda después como Estándar.",
   "Der aktive Modus „{0}“ setzt hier: {1}. Eine Änderung hier gilt sofort und bleibt danach als Standard.": "El modo activo «{0}» establece aquí: {1}. Un cambio aquí se aplica al instante y queda después como Estándar.",
   "Für Benutzer ändern": "Cambiar para el usuario",
@@ -1878,9 +1877,15 @@
   "Kein Benutzer": "Ningún usuario",
   "Zeigt": "Muestra",
   "Modus und Benutzer": "Modo y usuario",
-  "In Benutzer und Modi › Am Display ausgeschaltet.": "Desactivado en Usuarios y modos › En la pantalla.",
-  "Ob es im Bildschirmschoner und in der großen Wiedergabe-Ansicht erscheint, stellst du dort ein: Bildschirmschoner › Inhalte bzw. Wiedergabe › Große Ansicht.": "Si aparece en el salvapantallas y en la vista grande de reproducción se ajusta allí: Salvapantallas › Contenido y Reproducción › Vista grande.",
-  "Das Symbol aus Benutzer und Modi › Am Display auch im Schoner: als Kreis an seiner Stelle im Raster (überdeckt nichts), als Badge in der Badge-Leiste.": "El símbolo de Usuarios y modos › En la pantalla también en el salvapantallas: como círculo en su lugar de la cuadrícula (no tapa nada), como insignia en la fila de insignias.",
-  "Das Symbol aus Benutzer und Modi › Am Display auch hier: als Kreis in Badge-Größe am Ende der Live-Badges, nie über Cover, Titel oder Tasten; als Badge in der Badge-Leiste. Antippen öffnet die Auswahl, der Schoner bleibt offen.": "El símbolo de Usuarios y modos › En la pantalla también aquí: como círculo del tamaño de una insignia al final de las insignias en directo, nunca sobre la carátula, el título o los botones; como insignia en la fila de insignias. Tocar abre la selección, el salvapantallas sigue abierto.",
-  "Der Benutzer endet von selbst, danach gilt wieder kein Benutzer (Display-Standard). Nach dem Schoner: Der Schoner zeigt noch Fotos und Termine des Benutzers, beim Aufwachen ist kein Benutzer mehr aktiv. Wenn niemand da ist: sobald die Anwesenheit (Hardware und Anwesenheit) niemanden mehr erkennt.": "El usuario termina solo y luego no se aplica ningún usuario (estándar de la pantalla). Después del salvapantallas: el salvapantallas aún muestra las fotos y citas del usuario; al despertar no hay ningún usuario activo. Cuando no hay nadie: en cuanto la presencia (Hardware y presencia) ya no detecta a nadie."
+  "Der Benutzer endet von selbst, danach gilt wieder kein Benutzer (Display-Standard). Nach dem Schoner: Der Schoner zeigt noch Fotos und Termine des Benutzers, beim Aufwachen ist kein Benutzer mehr aktiv. Wenn niemand da ist: sobald die Anwesenheit (Hardware und Anwesenheit) niemanden mehr erkennt.": "El usuario termina solo y luego no se aplica ningún usuario (estándar de la pantalla). Después del salvapantallas: el salvapantallas aún muestra las fotos y citas del usuario; al despertar no hay ningún usuario activo. Cuando no hay nadie: en cuanto la presencia (Hardware y presencia) ya no detecta a nadie.",
+  "Ob und wo das Display Modus und Benutzer zeigt (Dashboard, Bildschirmschoner, Musikschoner) und was Antippen macht. Braucht App 3.4.9b1 oder neuer.": "Si la pantalla muestra el modo y el usuario y dónde (panel, salvapantallas, salvapantallas de música) y qué hace un toque. Requiere la app 3.4.9b1 o posterior.",
+  "Ecke oder Rand des Dashboards. Die Badge-Leiste weicht aus.": "Esquina o borde del panel. La fila de insignias deja sitio.",
+  "Vorn in der Badge-Leiste": "Al principio de la fila de insignias",
+  "Als Feld im Raster des Schoners: überdeckt nichts, die anderen Inhalte rücken zusammen.": "Como casilla en la cuadrícula del salvapantallas: no tapa nada, los demás contenidos se juntan.",
+  "Vorn in der Badge-Leiste des Schoners.": "Al principio de la fila de insignias del salvapantallas.",
+  "Im Musikschoner": "En el salvapantallas de música",
+  "Ansicht „Wiedergabe läuft“ des Schoners (Bildschirmschoner › Wiedergabe › Große Ansicht): als Kreis in Badge-Größe am Ende der Live-Badges, nie über Cover, Titel oder Tasten; als Badge in der Badge-Leiste. Antippen öffnet die Auswahl, der Schoner bleibt offen.": "Vista «Reproduciendo» del salvapantallas (Salvapantallas › Reproducción › Vista grande): como círculo del tamaño de una insignia al final de las insignias en directo, nunca sobre la carátula, el título o los botones; como insignia en la fila de insignias. Tocar abre la selección, el salvapantallas sigue abierto.",
+  "Die Ansicht „Wiedergabe läuft“ ist aus.": "La vista «Reproduciendo» está desactivada.",
+  "Aus – Am Display ist ausgeschaltet": "Desactivado – En la pantalla está desactivado",
+  "Wo und wie das Symbol erscheint (Dashboard, Bildschirmschoner, Musikschoner), stellst du an einer Stelle ein: Benutzer und Modi › Am Display. „Ändern“ springt dorthin.": "Dónde y cómo aparece el símbolo (panel, salvapantallas, salvapantallas de música) se ajusta en un solo lugar: Usuarios y modos › En la pantalla. «Cambiar» salta allí."
 }

@@ -2,12 +2,15 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
-## 3.3.0b2
+## 3.3.1b1
 
-Beta. Based on 3.3.0b1, works with app 3.4.9b1 (no app update needed).
+Beta. Based on 3.3.0b1, works with app 3.4.9b1 or newer (no app update needed).
 
 ### Improvements
 
+- **On the display in one place** (*Users and modes › On the display*): every setting for the mode and user icon is now in this card, one group per place – *In the dashboard* (position, placement, size), *In the screensaver* (on/off, position, size) and *In the music screensaver* (on/off). *Tap* moved up next to *Shows*. In the screensaver area the rows *Contents › Mode and user* and *Playback › Large view › Mode and user* only show the state; *Change* jumps straight to the matching group and highlights it.
+- **Switcher in the page header**: with a user selected it shows the user's picture, with a mode the mode's icon in its colour ring.
+- **Support HA Panel** is now the first card of the overview.
 - **Events & to-dos on the screensaver**: any number of calendars and to-do lists per display and per user – the limit of 8 each is gone.
 
 ## 3.3.0b1

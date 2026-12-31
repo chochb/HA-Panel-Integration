@@ -74,7 +74,7 @@ Foto's komen uit **één** bron:
 
 Per inhoud een regel met samenvatting; **Bewerken** opent de instellingen: *Klok*, *Weer*, *Info* (info-entiteiten), *Afspelen*, *Afspraken en taken*. Mediaspelers verschijnen alleen terwijl ze spelen.
 
-*Live-activiteiten* toont timers en lopende processen ook in de schermbeveiliging (*Eén regel*, *Modus-pictogram*). *Modus en gebruiker* toont het symbool uit *Gebruikers en modi › Op het display* ook in de schermbeveiliging: als cirkel is het een veld van de indeling (*Positie*, *Grootte*, bedekt niets), als badge staat het vooraan in de badgebalk. *Positie en grootte › Resetten* herstelt de standaard. *Inbrandbeveiliging* verschuift de inhoud elke minuut (alleen OLED).
+*Live-activiteiten* toont timers en lopende processen ook in de schermbeveiliging (*Eén regel*, *Modus-pictogram*). *Modus en gebruiker* toont of het symbool uit *Gebruikers en modi › Op het display* in de schermbeveiliging verschijnt; je stelt het daar in (*Wijzigen* springt naar de groep *In de schermbeveiliging*: aan/uit, positie, grootte). *Positie en grootte › Resetten* herstelt de standaard. *Inbrandbeveiliging* verschuift de inhoud elke minuut (alleen OLED).
 
 </details>
 <!-- /help:contents -->
@@ -181,7 +181,7 @@ Terwijl een gekozen speler speelt, toont de schermbeveiliging een grote hoes, ti
 |---|---|
 | Achtergrond | *Hoeskleur* (verloop) of *Schermbeveiligingsfoto* (foto en weer achter glas, *Glas verdonkeren*, *Hoesverloop*) |
 | Positie klok / weer | boven of onder, links, midden of rechts |
-| Modus en gebruiker | symbool uit *Gebruikers en modi › Op het display* ook hier: cirkel in badgeformaat naast de live-badges (nooit over hoes, titel of knoppen), badge in de badgebalk; standaard uit |
+| Modus en gebruiker | alleen de stand; ingesteld in *Gebruikers en modi › Op het display › In de muziek-schermbeveiliging* (*Wijzigen* springt daarheen): cirkel in badgeformaat naast de live-badges (nooit over hoes, titel of knoppen), badge in de badgebalk; standaard uit |
 | Automatisch inschakelen bij afspelen | bij de start van het afspelen (display aan en 10 s niet aangeraakt), standaard uit |
 | Geactiveerd door / Alleen bij apps | welke spelers of apps (bijv. Spotify op Apple TV) hem tonen |
 | Radio, afspeellijst, album | zender, afspeellijst of album bij de hoes als badge of mini-hoes; tikken opent „Media doorzoeken” |

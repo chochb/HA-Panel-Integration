@@ -74,7 +74,7 @@ Les photos viennent d’**une** source :
 
 Une ligne par contenu avec un résumé ; **Modifier** ouvre ses réglages : *Horloge*, *Météo*, *Infos* (entités d'information), *Lecture*, *Rendez-vous et tâches*. Les lecteurs multimédias n'apparaissent que pendant la lecture.
 
-*Activités en direct* affiche aussi minuteurs et processus en cours dans l'écran de veille (*Une seule ligne*, *Icône du mode*). *Mode et utilisateur* affiche aussi le symbole de *Utilisateurs et modes › Sur l'écran* dans l’écran de veille : en cercle, c’est un champ de la disposition (*Position*, *Taille*, ne cache rien), en badge, il se place en tête de la barre de badges. *Position et taille › Réinitialiser* rétablit la valeur par défaut. *Protection anti-marquage* déplace le contenu chaque minute (OLED uniquement).
+*Activités en direct* affiche aussi minuteurs et processus en cours dans l'écran de veille (*Une seule ligne*, *Icône du mode*). *Mode et utilisateur* indique si le symbole de *Utilisateurs et modes › Sur l'écran* apparaît dans l’écran de veille ; il se règle là-bas (*Modifier* mène au groupe *Dans l'économiseur* : oui/non, position, taille). *Position et taille › Réinitialiser* rétablit la valeur par défaut. *Protection anti-marquage* déplace le contenu chaque minute (OLED uniquement).
 
 </details>
 <!-- /help:contents -->
@@ -181,7 +181,7 @@ Pendant qu’un lecteur choisi joue, l’écran de veille montre une grande poch
 |---|---|
 | Arrière-plan | *Couleur de la pochette* (dégradé) ou *Photo de l'écran de veille* (photo et météo derrière la vitre, *Assombrir le verre*, *Dégradé de la pochette*) |
 | Position horloge / météo | en haut ou en bas, à gauche, au centre ou à droite |
-| Mode et utilisateur | symbole de *Utilisateurs et modes › Sur l'écran* ici aussi : cercle à la taille d’un badge à côté des badges en direct (jamais sur la pochette, le titre ou les boutons), badge dans la barre de badges ; désactivé par défaut |
+| Mode et utilisateur | état seulement ; se règle dans *Utilisateurs et modes › Sur l'écran › Dans l'économiseur musical* (*Modifier* y mène) : cercle à la taille d’un badge à côté des badges en direct (jamais sur la pochette, le titre ou les boutons), badge dans la barre de badges ; désactivé par défaut |
 | Activer automatiquement à la lecture | au début d’une lecture (écran allumé et non touché depuis 10 s), désactivé par défaut |
 | Déclenché par / Seulement pour des applis | quels lecteurs ou applis (p. ex. Spotify sur Apple TV) l’affichent |
 | Radio, playlist, album | station, playlist ou album sur la pochette en badge ou mini-pochette ; un toucher ouvre « Parcourir les médias » |
