@@ -8,13 +8,16 @@ from __future__ import annotations
 
 from typing import Any
 
-from homeassistant.components.light import ATTR_BRIGHTNESS, ColorMode, LightEntity
+from homeassistant.components.light import ColorMode, LightEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .entity import async_setup_display_platform
 from .screen import ScreenEntity
+
+# Same value as the deprecated light.ATTR_BRIGHTNESS (removed in HA 2028.2); literal keeps HA 2025.1 support
+ATTR_BRIGHTNESS = "brightness"
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:

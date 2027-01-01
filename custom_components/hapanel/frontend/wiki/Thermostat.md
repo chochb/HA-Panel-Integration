@@ -10,6 +10,16 @@ The display regulates the heating itself: it measures with a sensor and switches
 2. **Heating and sensor**: pick the **relay** for the heating and the **sensor** (Bluetooth sensor or the display's own).
 3. **Schedule and temperatures**: set Comfort, Eco, Night and Away, then the weekly plan. Changes apply at once; only the first switch-on is saved.
 
+## Bluetooth sensors
+<a id="sensors"></a>
+
+The display reads a Bluetooth temperature sensor itself, without pairing and without a proxy. The sensor must be added to Home Assistant and send one of these formats:
+
+- **BTHome v2, unencrypted** (HA integration *BTHome*)
+- **SwitchBot thermometers** (HA integration *SwitchBot*)
+
+Tested with **Shelly BLU H&T** and **SwitchBot Meter**. Other Bluetooth sensors using these formats are compatible as well, for example thermometers running BTHome firmware. Encrypted BTHome sensors (with a key) and other formats can't be read by the display, so the list doesn't show them. Until the first radio reading arrives, the display uses the value from HA.
+
 ## Typical setups
 
 | I want … | Setting |

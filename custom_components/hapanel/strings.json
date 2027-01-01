@@ -867,6 +867,30 @@
     "app_stopped": {
       "title": "{display}: HA Panel is not running",
       "description": "HA Panel on {display} has been disconnected since {when} and could not be started again: adb on the display is not reachable. Start HA Panel on the display (or restart the display) and enable network adb so that HA Panel can restart the app by itself next time."
+    },
+    "conn_update": {
+      "title": "{display}: connection drops often",
+      "description": "HA Panel on {display} lost the connection to Home Assistant {count} times in the last {hours} hours (last: {last}). Most frequent reasons: {reasons}.\n\nThe display runs app {app}. Older apps lost the connection after the screen turned on, especially on the Shelly Wall Display X2i; since app 3.4.2 HA Panel checks the connection right after waking up and reconnects within seconds.\n\n**Recommendation:** install the HA Panel app update for this display (it shows up as an update in Home Assistant).\n\nThis repair disappears by itself once the connection is stable again. HA Panel only guesses the cause from the pattern – it cannot see inside your Wi-Fi. The diagnostics of the display list every drop with its time."
+    },
+    "conn_wake": {
+      "title": "{display}: connection drops often",
+      "description": "HA Panel on {display} lost the connection to Home Assistant {count} times in the last {hours} hours (last: {last}). Most frequent reasons: {reasons}.\n\nMost of them happened shortly after the screen turned on. While the screen is off, the Wi-Fi of the display saves power and needs a moment after waking up – some devices (e.g. Shelly Wall Display X2i) drop the connection then.\n\n**Recommendations:**\n- Keep the HA Panel app up to date.\n- Check the access point near the display: good signal, no aggressive power saving or band steering for this device. As a test, a network without Wi-Fi 6 or with 2.4 GHz only can help.\n- If a few seconds without values after waking up do not bother you, ignore this repair.\n\nThis repair disappears by itself once the connection is stable again. HA Panel only guesses the cause from the pattern – it cannot see inside your Wi-Fi. The diagnostics of the display list every drop with its time."
+    },
+    "conn_signal": {
+      "title": "{display}: connection drops often",
+      "description": "HA Panel on {display} lost the connection to Home Assistant {count} times in the last {hours} hours (last: {last}). Most frequent reasons: {reasons}.\n\nMost of them happened with a weak Wi-Fi signal at the display (below −75 dBm).\n\n**Recommendations:**\n- Move the access point closer or add one near the display.\n- 2.4 GHz reaches further through walls than 5 GHz.\n- Metal frames, mirrors and thick walls between display and access point weaken the signal.\n\nThis repair disappears by itself once the connection is stable again. HA Panel only guesses the cause from the pattern – it cannot see inside your Wi-Fi. The diagnostics of the display list every drop with its time."
+    },
+    "conn_network": {
+      "title": "{display}: connection drops often",
+      "description": "HA Panel on {display} lost the connection to Home Assistant {count} times in the last {hours} hours (last: {last}). Most frequent reasons: {reasons}.\n\nMost of them happened at the same time on other displays too. That points to the network (router, access point, switch) or to a busy Home Assistant, not to this display. Home Assistant restarts are not counted.\n\n**Recommendations:**\n- Check the log of your router/access point at these times.\n- Check whether Home Assistant was busy then (backup, updates, large database).\n- Check the power supply of the network devices.\n\nThis repair disappears by itself once the connection is stable again. HA Panel only guesses the cause from the pattern – it cannot see inside your Wi-Fi. The diagnostics of the display list every drop with its time."
+    },
+    "conn_crash": {
+      "title": "{display}: connection drops often",
+      "description": "HA Panel on {display} lost the connection to Home Assistant {count} times in the last {hours} hours (last: {last}). Most frequent reasons: {reasons}.\n\nMost of them came with a crash or restart of the HA Panel app.\n\n**Recommendation:** download the diagnostics of the display (Settings › Devices & services › HA Panel › the display › Download diagnostics) and report the problem (see *Learn more*).\n\nThis repair disappears by itself once the connection is stable again. HA Panel only guesses the cause from the pattern – it cannot see inside your Wi-Fi. The diagnostics of the display list every drop with its time."
+    },
+    "conn_other": {
+      "title": "{display}: connection drops often",
+      "description": "HA Panel on {display} lost the connection to Home Assistant {count} times in the last {hours} hours (last: {last}). Most frequent reasons: {reasons}.\n\nNo clear pattern was found (not after waking up, not on several displays at once, no crash, no weak signal).\n\n**Recommendations:**\n- Check the Wi-Fi signal and the power supply of the display.\n- If it continues, download the diagnostics of the display and report the problem (see *Learn more*).\n\nThis repair disappears by itself once the connection is stable again. HA Panel only guesses the cause from the pattern – it cannot see inside your Wi-Fi. The diagnostics of the display list every drop with its time."
     }
   },
   "exceptions": {

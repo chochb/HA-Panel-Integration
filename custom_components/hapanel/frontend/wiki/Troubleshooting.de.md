@@ -9,6 +9,13 @@ Such dein Problem unten. Jede Antwort beginnt mit dem, was zu tun ist.
 > Diagnose-Sensoren des Displays (Geräteseite › Diagnose): Systemlast, Speicher, App-CPU/-RAM und **Speicher frei** und **CPU-Temperatur** (Attribut *thermal_status*: none, light, moderate, severe … von Android). Ein voller Speicher oder eine heiße CPU erklären viele langsame oder abstürzende Displays.
 
 <details>
+<summary>Das Display verliert immer wieder die Verbindung</summary>
+
+Unter *Einstellungen › System › Reparaturen* nachsehen: ab 5 Abbrüchen in 24 Stunden nennt HA Panel die wahrscheinliche Ursache und was zu tun ist. Details in [Verbindungsabbrüche](Connection-Drops.md).
+
+</details>
+
+<details>
 <summary>Der Assistent sagt, das Display antwortet nicht auf Port 5555</summary>
 
 adb wie unter [Installation](Installation.md) einschalten. Nach einem Werksreset ist es wieder aus.

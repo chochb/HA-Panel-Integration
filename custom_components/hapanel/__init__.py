@@ -340,6 +340,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(async_at_started(hass, _revive_start))
     entry.async_on_unload(_revive_stop)
+    # ab 3.3.3: Verbindungsanalyse – wiederholte Abbrüche je Display als Reparatur mit Empfehlung
+    from .connwatch import ConnWatch
+
+    watch = ConnWatch(hass, rev_hub)
+    await watch.async_load()
+    hass.data.setdefault(DOMAIN, {})["connwatch"] = watch
+    rev_hub.conn = watch
+
+    @callback
+    def _conn_stop() -> None:
+        watch.stop()
+        rev_hub.conn = None
+        hass.data.get(DOMAIN, {}).pop("connwatch", None)
+
+    entry.async_on_unload(async_at_started(hass, callback(lambda _h: watch.start())))
+    entry.async_on_unload(_conn_stop)
     await hass.config_entries.async_forward_entry_setups(entry, _platforms())
     checker = get_checker(hass)
     checker.async_start()

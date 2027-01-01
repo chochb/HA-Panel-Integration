@@ -142,4 +142,13 @@ class Connected(DisplayEntity, BinarySensorEntity):
             "last_disconnect": drop.get("at"),
             "last_disconnect_reason": drop.get("reason"),
             "last_disconnect_offline_s": drop.get("offline_s"),
+            # ab 3.3.3: Verbindungsanalyse – Abbrüche der letzten 24 h und vermutete Hauptursache
+            **self._conn(),
         }
+
+    def _conn(self) -> dict:
+        watch = getattr(self.hub, "conn", None)
+        if watch is None:
+            return {}
+        s = watch.summary(self.dev_id)
+        return {"disconnects_24h": s["count"], "disconnect_cause": s["cause"]}

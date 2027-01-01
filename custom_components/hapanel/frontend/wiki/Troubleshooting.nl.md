@@ -9,6 +9,13 @@ Zoek je probleem hieronder. Elk antwoord begint met wat je moet doen.
 > Diagnosesensoren van het display (apparaatpagina › Diagnose): systeembelasting, geheugen, app-CPU/-RAM en **Vrije opslag** en **CPU-temperatuur** (attribuut *thermal_status*: none, light, moderate, severe … van Android). Een volle opslag of een hete CPU verklaart veel trage of crashende displays.
 
 <details>
+<summary>Het display verliest steeds de verbinding</summary>
+
+Kijk onder *Instellingen › Systeem › Reparaties*: vanaf 5 onderbrekingen in 24 uur noemt HA Panel de waarschijnlijke oorzaak en wat te doen. Details in [Verbindingsonderbrekingen](Connection-Drops.md).
+
+</details>
+
+<details>
 <summary>De wizard zegt dat het display niet antwoordt op poort 5555</summary>
 
 Zet adb aan zoals in [Installatie](Installation.md). Na een fabrieksreset staat het weer uit.

@@ -6,6 +6,7 @@ Assistenten führen Schritt für Schritt durch die großen Funktionen. Sie zeige
 
 - **Übersicht › Einrichten**: eine Zeile je Assistent mit Stand (*offen*, *angefangen*, *in Benutzung*, *eingerichtet*).
 - Zauberstab-Symbol **Einrichten** in der Symbol-Pille oben rechts bei *Bildschirmschoner*, *Benutzer und Modi*, *Timer*, *Live-Aktivitäten und Badges*, *Sprachassistent*, *Thermostat* und an der Karte *Anwesenheit*. Die Pille enthält nur Symbole (Einrichten, Zurücksetzen, Hilfe); der Name erscheint als Tooltip.
+- Dasselbe Symbol in *Übersicht*, *Dashboard und Aussehen*, *Bildschirm* und *System* öffnet die *Display-Grundeinstellungen*, gleich beim passenden Schritt.
 - Ein **neues Display** bietet die *Display-Grundeinstellungen* von selbst an. *Später* blendet den Hinweis aus; der Assistent bleibt in der *Übersicht*.
 
 ## Die Assistenten
@@ -30,6 +31,7 @@ Assistenten führen Schritt für Schritt durch die großen Funktionen. Sie zeige
 - **Fertig**: Zusammenfassung aller Schritte. *Übernehmen …* kopiert die Einstellungen des Assistenten auf andere Displays (Auswahl wie im Kopiermenü).
 - **Abbrechen** stellt die Einstellungen des Assistenten auf den Stand vor dem Start zurück. Name und Raum sowie angelegte Benutzer und Modi bleiben.
 - Ein Link im Assistenten verlässt das Fenster; **Zurück zu „…“** oben bringt dich zum selben Schritt zurück. Die Zurück- und Vor-Knöpfe des Browsers tun dasselbe.
+- Nach den **Display-Grundeinstellungen** listet *Weiter mit* die Assistenten, die zu diesem Display passen; *Empfohlen* ist, was das Display kann und noch nicht nutzt (Bildschirmschoner, Anwesenheit, Sprachassistent). Der Knopf unten führt gleich zum ersten empfohlenen.
 
 ## Zurück nach einem Link
 

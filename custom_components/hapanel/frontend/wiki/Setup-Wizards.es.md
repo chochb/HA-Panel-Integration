@@ -6,6 +6,7 @@ Los asistentes te guían paso a paso por las funciones grandes. Muestran las mis
 
 - **Resumen › Configurar**: una fila por asistente con su estado (*pendiente*, *empezado*, *en uso*, *configurado*).
 - Icono de varita **Configurar** en la píldora de iconos arriba a la derecha de *Salvapantallas*, *Usuarios y modos*, *Temporizadores*, *Actividades en vivo e insignias*, *Asistente de voz*, *Termostato* y en la tarjeta *Presencia*. La píldora solo contiene iconos (configurar, restablecer, ayuda); el nombre aparece como información emergente.
+- El mismo icono en *Resumen*, *Panel y apariencia*, *Pantalla* y *Sistema* abre los *ajustes básicos de la pantalla*, directamente en el paso correspondiente.
 - Una **pantalla nueva** ofrece automáticamente los *Ajustes básicos de la pantalla*. *Más tarde* oculta el aviso; el asistente sigue en *Resumen*.
 
 ## Los asistentes
@@ -30,6 +31,7 @@ Los asistentes te guían paso a paso por las funciones grandes. Muestran las mis
 - **Listo**: resumen de todos los pasos. *Aplicar …* copia los ajustes del asistente a otras pantallas (misma selección que el menú de copia).
 - **Cancelar** devuelve los ajustes del asistente al estado anterior al inicio. El nombre, la habitación y los usuarios o modos creados se conservan.
 - Un enlace dentro del asistente sale de la ventana; **Volver a «…»** arriba te devuelve al mismo paso. Los botones Atrás y Adelante del navegador hacen lo mismo.
+- Tras los **ajustes básicos de la pantalla**, *Continuar con* muestra los asistentes que encajan con esta pantalla; *Recomendado* marca lo que la pantalla puede hacer y aún no usa (salvapantallas, presencia, asistente de voz). El botón inferior continúa con el primero recomendado.
 
 ## Volver tras un enlace
 

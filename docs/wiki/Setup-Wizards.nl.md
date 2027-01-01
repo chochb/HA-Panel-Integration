@@ -6,6 +6,7 @@ Assistenten leiden je stap voor stap door de grote functies. Ze tonen dezelfde r
 
 - **Overzicht › Instellen**: één regel per assistent met de status (*open*, *begonnen*, *in gebruik*, *ingesteld*).
 - Toverstaf-pictogram **Instellen** in de pictogrampil rechtsboven bij *Schermbeveiliging*, *Gebruikers en modi*, *Timers*, *Live-activiteiten en badges*, *Spraakassistent*, *Thermostaat* en op de kaart *Aanwezigheid*. De pil bevat alleen pictogrammen (instellen, terugzetten, hulp); de naam verschijnt als tooltip.
+- Hetzelfde pictogram in *Overzicht*, *Dashboard en uiterlijk*, *Scherm* en *Systeem* opent de *basisinstellingen van het display*, direct bij de passende stap.
 - Een **nieuw display** biedt de *Basisinstellingen van het display* vanzelf aan. *Later* verbergt de melding; de assistent blijft in *Overzicht*.
 
 ## De assistenten
@@ -30,6 +31,7 @@ Assistenten leiden je stap voor stap door de grote functies. Ze tonen dezelfde r
 - **Klaar**: samenvatting van alle stappen. *Toepassen …* kopieert de instellingen van de assistent naar andere displays (zelfde keuze als het kopieermenu).
 - **Annuleren** zet de instellingen van de assistent terug naar de stand van vóór de start. Naam, ruimte en aangemaakte gebruikers of modi blijven.
 - Een link in de assistent verlaat het venster; **Terug naar ‘…’** bovenaan brengt je terug naar dezelfde stap. De knoppen Terug en Vooruit van de browser doen hetzelfde.
+- Na de **basisinstellingen van het display** toont *Verder met* de assistenten die bij dit display passen; *Aanbevolen* is wat het display kan en nog niet gebruikt (schermbeveiliging, aanwezigheid, spraakassistent). De knop onderaan gaat door met de eerste aanbevolen assistent.
 
 ## Terug na een link
 

@@ -187,6 +187,8 @@ class Revive:
             return "failed"
         _LOGGER.warning("HA Panel on %s was not running (stopped from outside) – started it again", host)
         self._issue(REVIVED, dev_id, "app_revived")
+        if getattr(self.hub, "conn", None) is not None:
+            self.hub.conn.crash(dev_id)   # ab 3.3.3: Verbindungsanalyse – Trennung durch gestoppte App
         return "started"
 
     def _issue(self, prefix: str, dev_id: str, key: str) -> None:

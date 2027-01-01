@@ -10,6 +10,16 @@ Het scherm regelt de verwarming zelf: het meet met een sensor en schakelt zijn r
 2. **Verwarming en sensor**: kies het **relais** voor de verwarming en de **sensor** (Bluetooth-sensor of die van het display).
 3. **Schema en temperaturen**: Comfort, Eco, Nacht en Afwezig instellen, daarna het weekplan. Wijzigingen gelden meteen; alleen het eerste inschakelen wordt opgeslagen.
 
+## Bluetooth-sensoren
+<a id="sensors"></a>
+
+Het display leest een Bluetooth-temperatuursensor zelf mee, zonder koppelen en zonder proxy. De sensor moet in Home Assistant zijn toegevoegd en een van deze formaten uitzenden:
+
+- **BTHome v2, onversleuteld** (HA-integratie *BTHome*)
+- **SwitchBot-thermometers** (HA-integratie *SwitchBot*)
+
+Getest met **Shelly BLU H&T** en **SwitchBot Meter**. Andere Bluetooth-sensoren in deze formaten zijn ook compatibel, bijvoorbeeld thermometers met BTHome-firmware. Versleutelde BTHome-sensoren (met sleutel) en andere formaten kan het display niet lezen; de lijst toont ze daarom niet. Tot de eerste radiometing gebruikt het display de waarde uit HA.
+
 ## Typische situaties
 
 | Ik wil … | Instelling |

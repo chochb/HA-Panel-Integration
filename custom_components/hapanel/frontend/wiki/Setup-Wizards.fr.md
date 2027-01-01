@@ -6,6 +6,7 @@ Les assistants vous guident pas à pas à travers les grandes fonctions. Ils aff
 
 - **Aperçu › Configurer** : une ligne par assistant avec son état (*à faire*, *commencé*, *utilisé*, *configuré*).
 - Icône baguette **Configurer** dans la pilule d’icônes en haut à droite de *Écran de veille*, *Utilisateurs et modes*, *Minuteurs*, *Activités en direct et badges*, *Assistant vocal*, *Thermostat* et sur la carte *Présence*. La pilule ne contient que des icônes (configurer, réinitialiser, aide) ; le nom apparaît en infobulle.
+- La même icône dans *Vue d’ensemble*, *Tableau de bord et apparence*, *Écran* et *Système* ouvre les *réglages de base de l’écran*, directement à l’étape correspondante.
 - Un **nouvel écran** propose automatiquement les *Réglages de base de l’écran*. *Plus tard* masque l’indication ; l’assistant reste dans *Aperçu*.
 
 ## Les assistants
@@ -30,6 +31,7 @@ Les assistants vous guident pas à pas à travers les grandes fonctions. Ils aff
 - **Terminé** : résumé de toutes les étapes. *Appliquer …* copie les réglages de l’assistant vers d’autres écrans (même sélection que le menu de copie).
 - **Annuler** rétablit les réglages de l’assistant tels qu’ils étaient avant son lancement. Le nom, la pièce et les utilisateurs ou modes créés sont conservés.
 - Un lien dans l’assistant quitte la fenêtre ; **Retour à « … »** en haut vous ramène à la même étape. Les boutons Précédent et Suivant du navigateur font la même chose.
+- Après les **réglages de base de l’écran**, *Continuer avec* liste les assistants adaptés à cet écran ; *Recommandé* signale ce que l’écran sait faire et n’utilise pas encore (écran de veille, présence, assistant vocal). Le bouton du bas enchaîne avec le premier recommandé.
 
 ## Retour après un lien
 

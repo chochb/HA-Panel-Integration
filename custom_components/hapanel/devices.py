@@ -110,6 +110,8 @@ class DeviceHub:
         self.rejected: set[str] = set()
         # ab 3.2.3b3: Wache gegen fremden Force-Stop (revive.py), von async_setup_entry gesetzt
         self.revive: Any = None
+        # ab 3.3.3: Verbindungsanalyse (connwatch.py), von async_setup_entry gesetzt
+        self.conn: Any = None
         self._loaded = False
 
     async def async_load(self) -> None:
@@ -437,6 +439,8 @@ class DeviceHub:
         self.online[dev_id] = send
         if self.revive is not None:
             self.revive.back(dev_id)
+        if self.conn is not None:
+            self.conn.back(dev_id)
         self._save()
         self.sync_adb_ports()
         self._sync_sw_version(dev_id, entry.get("app_version"), entry.get("model"))
@@ -1409,6 +1413,8 @@ class DeviceHub:
             from . import health as health_mod
             self.health[dev_id] = health
             health_mod.async_apply(self.hass, dev_id, display_name(self.hass, dev_id, dev), health)
+            if self.conn is not None and isinstance(health.get("crash"), dict):
+                self.conn.crash(dev_id, health["crash"].get("at"))
         if isinstance(btp, dict):
             # ab 3.2.2b1 (App 3.4.2b3): Schalter „Bluetooth proxy“ am ESPHome-Gerät umgelegt → als Einstellung übernehmen
             want = btp.pop("want", None)
@@ -1424,6 +1430,8 @@ class DeviceHub:
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if isinstance(hw, dict):
             self.hw[dev_id] = {**(self.hw.get(dev_id) or {}), **hw}
+            if self.conn is not None and hw.get("last_drop"):
+                self.conn.app_drop(dev_id, hw.get("last_drop"))
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if isinstance(adb, dict):
             # App meldet die Einstellung adb_enabled und ob sie schalten darf; Port prüft die Integration selbst
@@ -1435,7 +1443,11 @@ class DeviceHub:
         if stats is not None or screen is not None:
             if stats is not None:
                 self.stats[dev_id] = stats
+                if self.conn is not None:
+                    self.conn.rssi(dev_id, stats.get("wifi_rssi"))
             if screen is not None:
+                if self.conn is not None and "on" in screen:
+                    self.conn.screen(dev_id, bool(screen.get("on")))
                 # ab 2.4.3b1 (HA-Panel#15): App could not put the display to sleep itself (no goToSleep) – Android's
                 # timeout counts at least 10 s from the last touch, so "off" by touch stayed black with backlight on
                 if screen.get("sleep_adb") and not (self.screen.get(dev_id) or {}).get("sleep_adb") \
@@ -1453,6 +1465,9 @@ class DeviceHub:
 
     def disconnected(self, dev_id: str, send: Callable[[dict[str, Any]], None]) -> None:
         if self.online.get(dev_id) is send:
+            if self.conn is not None:
+                self.conn.screen(dev_id, bool((self.screen.get(dev_id) or {}).get("on")))
+                self.conn.dropped(dev_id)
             self.online.pop(dev_id)
             self.stats.pop(dev_id, None)
             self.screen.pop(dev_id, None)

@@ -10,6 +10,16 @@ La pantalla regula la calefacción ella misma: mide con un sensor y conmuta su r
 2. **Calefacción y sensor**: elegir el **relé** de la calefacción y el **sensor** (sensor Bluetooth o el de la pantalla).
 3. **Horario y temperaturas**: ajustar Confort, Eco, Noche y Ausente, luego el plan semanal. Los cambios se aplican al momento; solo la primera activación se guarda.
 
+## Sensores Bluetooth
+<a id="sensors"></a>
+
+La pantalla lee por sí misma un sensor de temperatura Bluetooth, sin emparejar y sin proxy. El sensor debe estar añadido a Home Assistant y emitir uno de estos formatos:
+
+- **BTHome v2, sin cifrar** (integración de HA *BTHome*)
+- **Termómetros SwitchBot** (integración de HA *SwitchBot*)
+
+Probado con **Shelly BLU H&T** y **SwitchBot Meter**. Otros sensores Bluetooth con estos formatos también son compatibles, por ejemplo termómetros con firmware BTHome. Los sensores BTHome cifrados (con clave) y otros formatos no los puede leer la pantalla; por eso la lista no los muestra. Hasta la primera lectura por radio, la pantalla usa el valor de HA.
+
 ## Casos típicos
 
 | Quiero … | Ajuste |

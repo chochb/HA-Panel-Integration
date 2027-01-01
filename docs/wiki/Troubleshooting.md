@@ -9,6 +9,13 @@ Find your problem below. Each answer starts with what to do.
 > Diagnostic sensors of the display (device page › Diagnostic): system load, memory, app CPU/RAM and **Storage free** and **CPU temperature** (attribute *thermal_status*: none, light, moderate, severe … from Android). A full storage or a hot CPU explains many slow or crashing displays.
 
 <details>
+<summary>The display loses the connection again and again</summary>
+
+Look under *Settings › System › Repairs*: from 5 drops in 24 hours HA Panel names the probable cause and what to do. Details in [Connection drops](Connection-Drops.md).
+
+</details>
+
+<details>
 <summary>The wizard says the display does not answer on port 5555</summary>
 
 Switch on adb as in [Installation](Installation.md). After a factory reset it is off again.

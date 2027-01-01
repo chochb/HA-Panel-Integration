@@ -9,6 +9,13 @@ Znajdź swój problem poniżej. Każda odpowiedź zaczyna się od tego, co zrobi
 > Czujniki diagnostyczne wyświetlacza (strona urządzenia › Diagnostyka): obciążenie systemu, pamięć, CPU/RAM aplikacji oraz **Wolna pamięć** i **Temperatura CPU** (atrybut *thermal_status*: none, light, moderate, severe … z Androida). Pełna pamięć lub gorący CPU wyjaśniają wiele wolnych lub zawieszających się wyświetlaczy.
 
 <details>
+<summary>Wyświetlacz raz po raz traci połączenie</summary>
+
+Zajrzyj do *Ustawienia › System › Naprawy*: od 5 zerwań w 24 godziny HA Panel podaje prawdopodobną przyczynę i co zrobić. Szczegóły w [Zerwania połączenia](Connection-Drops.md).
+
+</details>
+
+<details>
 <summary>Kreator mówi, że wyświetlacz nie odpowiada na porcie 5555</summary>
 
 Włącz adb jak w [Instalacji](Installation.md). Po przywróceniu ustawień fabrycznych jest znów wyłączone.

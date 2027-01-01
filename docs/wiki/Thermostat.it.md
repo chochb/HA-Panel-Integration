@@ -10,6 +10,16 @@ Il display regola il riscaldamento da solo: misura con un sensore e commuta il s
 2. **Riscaldamento e sensore**: scegliere il **relè** del riscaldamento e il **sensore** (sensore Bluetooth o quello del display).
 3. **Programma e temperature**: impostare Comfort, Eco, Notte e Fuori casa, poi il piano settimanale. Le modifiche valgono subito; solo la prima attivazione viene salvata.
 
+## Sensori Bluetooth
+<a id="sensors"></a>
+
+Il display legge da sé un sensore di temperatura Bluetooth, senza abbinamento e senza proxy. Il sensore deve essere aggiunto a Home Assistant e trasmettere uno di questi formati:
+
+- **BTHome v2, non crittografato** (integrazione HA *BTHome*)
+- **Termometri SwitchBot** (integrazione HA *SwitchBot*)
+
+Testato con **Shelly BLU H&T** e **SwitchBot Meter**. Anche altri sensori Bluetooth con questi formati sono compatibili, ad esempio termometri con firmware BTHome. I sensori BTHome crittografati (con chiave) e altri formati non sono leggibili dal display, quindi l’elenco non li mostra. Fino alla prima lettura radio il display usa il valore di HA.
+
 ## Casi tipici
 
 | Voglio … | Impostazione |

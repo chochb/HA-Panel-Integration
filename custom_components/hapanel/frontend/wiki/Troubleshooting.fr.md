@@ -9,6 +9,13 @@ Cherchez votre problème ci-dessous. Chaque réponse commence par ce qu’il fau
 > Capteurs de diagnostic de l’écran (page de l’appareil › Diagnostic) : charge système, mémoire, CPU/RAM de l’app ainsi que **Stockage libre** et **Température CPU** (attribut *thermal_status* : none, light, moderate, severe … fourni par Android). Un stockage plein ou un CPU chaud expliquent bien des écrans lents ou qui plantent.
 
 <details>
+<summary>L'écran perd la connexion encore et encore</summary>
+
+Regardez sous *Paramètres › Système › Réparations* : à partir de 5 coupures en 24 heures, HA Panel indique la cause probable et quoi faire. Détails dans [Coupures de connexion](Connection-Drops.md).
+
+</details>
+
+<details>
 <summary>L’assistant dit que le panneau ne répond pas sur le port 5555</summary>
 
 Activez adb comme décrit dans [Installation](Installation.md). Après une réinitialisation d’usine, il est de nouveau désactivé.

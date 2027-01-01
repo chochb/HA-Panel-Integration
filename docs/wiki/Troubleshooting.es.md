@@ -9,6 +9,13 @@ Busca tu problema abajo. Cada respuesta empieza por lo que hay que hacer.
 > Sensores de diagnóstico de la pantalla (página del dispositivo › Diagnóstico): carga del sistema, memoria, CPU/RAM de la app y **Almacenamiento libre** y **Temperatura de CPU** (atributo *thermal_status*: none, light, moderate, severe … de Android). Un almacenamiento lleno o una CPU caliente explican muchas pantallas lentas o que se cuelgan.
 
 <details>
+<summary>La pantalla pierde la conexión una y otra vez</summary>
+
+Mira en *Ajustes › Sistema › Reparaciones*: a partir de 5 cortes en 24 horas HA Panel indica la causa probable y qué hacer. Detalles en [Cortes de conexión](Connection-Drops.md).
+
+</details>
+
+<details>
 <summary>El asistente dice que la pantalla no responde en el puerto 5555</summary>
 
 Activa adb como en [Instalación](Installation.md). Tras un restablecimiento de fábrica vuelve a estar desactivado.

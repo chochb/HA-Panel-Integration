@@ -9,6 +9,13 @@ Cerca il tuo problema qui sotto. Ogni risposta inizia con cosa fare.
 > Sensori di diagnostica del display (pagina del dispositivo › Diagnostica): carico di sistema, memoria, CPU/RAM dell’app e **Memoria libera** e **Temperatura CPU** (attributo *thermal_status*: none, light, moderate, severe … da Android). Una memoria piena o una CPU calda spiegano molti display lenti o che si bloccano.
 
 <details>
+<summary>Il display perde la connessione di continuo</summary>
+
+Guarda in *Impostazioni › Sistema › Riparazioni*: da 5 interruzioni in 24 ore HA Panel indica la causa probabile e cosa fare. Dettagli in [Interruzioni di connessione](Connection-Drops.md).
+
+</details>
+
+<details>
 <summary>La procedura dice che il display non risponde sulla porta 5555</summary>
 
 Attiva adb come in [Installazione](Installation.md). Dopo un ripristino di fabbrica è di nuovo disattivato.

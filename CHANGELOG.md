@@ -2,6 +2,31 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.2b3
+
+Beta. Based on 3.3.2b2. Seconds after "screen on" and the Wi-Fi signal in the connection analysis come from app 3.4.10b4 or newer; older apps still work.
+
+### New
+
+- **Connection analysis:** HA Panel keeps the connection drops of every display for 7 days (also across Home Assistant restarts) and guesses the cause from the pattern: shortly after "screen on" (Wi-Fi power saving, e.g. Shelly Wall Display X2i), several displays at once (network or busy Home Assistant), weak Wi-Fi signal, app crash/restart, or no pattern. From 5 drops in 24 hours a **repair** appears for the display with the probable cause and recommendations (app older than 3.4.2: install the app update). It disappears once there are fewer than 3 drops in 24 hours. Home Assistant restarts and app installs/updates do not count. No notification.
+- Diagnostics of a display: new section *connections* (every drop with time, reason, duration, seconds after "screen on", Wi-Fi signal, probable cause). Sensor *Connected*: new attributes *disconnects_24h* and *disconnect_cause*.
+
+### Improvements
+
+- **Basic display settings lead on:** the last page lists the wizards that fit the display under *Continue with*, each with one line on what it is for. *Recommended* marks what the display can do and does not use yet (screensaver, presence, voice assistant); the button at the bottom continues with the first recommended wizard, *Done* closes as before.
+- **Wizard icon in every matching area:** *Overview*, *Dashboard and appearance*, *Screen* and *System* now also carry the wand icon in the head pill; it opens the *Basic display settings* directly at the matching step.
+- **Thermostat temperature sensor:** texts on the configuration page and in the setup wizard no longer name specific manufacturers. The sensor is now simply a "Bluetooth temperature sensor"; the list keeps showing only sensors the display can read itself.
+
+### Fixes
+
+- **Home Assistant 2027.1:** remaining device lookups no longer use the deprecated registry call, the light no longer uses a deprecated constant (no more deprecation warnings in the log).
+
+### Wiki
+
+- New page *Connection drops* (7 languages), entry in *Troubleshooting*. *Thermostat*: new section *Bluetooth sensors* (readable formats, tested devices). *Setup wizards*: *Continue with* and the icon in the areas.
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
 ## 3.3.2b2
 
 Beta. Based on 3.3.2b1.

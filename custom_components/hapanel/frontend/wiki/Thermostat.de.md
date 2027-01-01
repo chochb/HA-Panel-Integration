@@ -10,6 +10,16 @@ Das Display regelt die Heizung selbst: Es misst mit einem Sensor und schaltet se
 2. **Heizung und Sensor**: das **Relais** für die Heizung und den **Sensor** wählen (Bluetooth-Sensor oder der des Displays).
 3. **Zeitplan und Temperaturen**: Komfort, Eco, Nacht und Abwesend einstellen, dann den Wochenplan. Änderungen gelten sofort, nur das erste Einschalten wird gespeichert.
 
+## Bluetooth-Sensoren
+<a id="sensors"></a>
+
+Das Display liest einen Bluetooth-Temperatursensor selbst mit, ohne Kopplung und ohne Proxy. Der Sensor muss in Home Assistant eingebunden sein und eines dieser Funkformate senden:
+
+- **BTHome v2, unverschlüsselt** (HA-Integration *BTHome*)
+- **SwitchBot-Thermometer** (HA-Integration *SwitchBot*)
+
+Getestet mit **Shelly BLU H&T** und **SwitchBot Meter**. Andere Bluetooth-Sensoren in diesen Formaten sind ebenso kompatibel, zum Beispiel Thermometer mit BTHome-Firmware. Verschlüsselte BTHome-Sensoren (mit Schlüssel) und andere Formate kann das Display nicht lesen; die Auswahl zeigt sie deshalb nicht an. Bis zum ersten Funkwert nimmt das Display den Wert aus HA.
+
 ## Typische Fälle
 
 | Ich möchte … | Einstellung |

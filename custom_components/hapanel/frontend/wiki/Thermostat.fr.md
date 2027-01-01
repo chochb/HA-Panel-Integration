@@ -10,6 +10,16 @@ L'écran régule le chauffage lui-même : il mesure avec un capteur et commute s
 2. **Chauffage et capteur** : choisir le **relais** du chauffage et le **capteur** (capteur Bluetooth ou celui de l’écran).
 3. **Programme et températures** : régler Confort, Éco, Nuit et Absent, puis le programme hebdomadaire. Les modifications s’appliquent aussitôt ; seule la première activation est enregistrée.
 
+## Capteurs Bluetooth
+<a id="sensors"></a>
+
+L’écran lit lui-même un capteur de température Bluetooth, sans appairage et sans proxy. Le capteur doit être ajouté à Home Assistant et émettre l’un de ces formats :
+
+- **BTHome v2, non chiffré** (intégration HA *BTHome*)
+- **Thermomètres SwitchBot** (intégration HA *SwitchBot*)
+
+Testé avec **Shelly BLU H&T** et **SwitchBot Meter**. Les autres capteurs Bluetooth utilisant ces formats sont également compatibles, par exemple les thermomètres avec un firmware BTHome. Les capteurs BTHome chiffrés (avec clé) et les autres formats ne sont pas lisibles par l’écran ; la liste ne les affiche donc pas. Jusqu’à la première mesure radio, l’écran utilise la valeur de HA.
+
 ## Cas typiques
 
 | Je veux … | Réglage |

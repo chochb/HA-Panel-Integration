@@ -20,6 +20,7 @@
 - [ESP displays (experimental)](ESP-Displays.md)
 - [Beta channel](Beta-Channel.md)
 - [Troubleshooting](Troubleshooting.md)
+- [Connection drops](Connection-Drops.md)
 - [Reporting issues](Reporting-Issues.md)
 - [Contributing cards](Contributing-Cards.md)
 - [Changelog](https://github.com/chochb/HA-Panel-Integration/blob/main/CHANGELOG.md)

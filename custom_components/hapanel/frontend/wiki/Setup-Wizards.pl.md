@@ -6,6 +6,7 @@ Asystenci prowadzą krok po kroku przez najważniejsze funkcje. Pokazują te sam
 
 - **Przegląd › Skonfiguruj**: jeden wiersz na asystenta ze stanem (*do zrobienia*, *rozpoczęto*, *w użyciu*, *skonfigurowano*).
 - Ikona różdżki **Skonfiguruj** w pigułce ikon u góry po prawej w sekcjach *Wygaszacz ekranu*, *Użytkownicy i tryby*, *Minutniki*, *Aktywności na żywo i plakietki*, *Asystent głosowy*, *Termostat* oraz na karcie *Obecność*. Pigułka zawiera tylko ikony (konfiguracja, przywracanie, pomoc); nazwa pojawia się jako podpowiedź.
+- Ta sama ikona w obszarach *Przegląd*, *Dashboard i wygląd*, *Ekran* i *System* otwiera *podstawowe ustawienia wyświetlacza*, od razu na właściwym kroku.
 - **Nowy wyświetlacz** sam proponuje *Podstawowe ustawienia wyświetlacza*. *Później* ukrywa wskazówkę; asystent pozostaje w *Przeglądzie*.
 
 ## Asystenci
@@ -30,6 +31,7 @@ Asystenci prowadzą krok po kroku przez najważniejsze funkcje. Pokazują te sam
 - **Gotowe**: podsumowanie wszystkich kroków. *Zastosuj …* kopiuje ustawienia asystenta na inne wyświetlacze (wybór jak w menu kopiowania).
 - **Anuluj** przywraca ustawienia asystenta do stanu sprzed uruchomienia. Nazwa, pomieszczenie oraz utworzeni użytkownicy i tryby pozostają.
 - Link w asystencie zamyka okno; **Wróć do „…”** u góry przenosi z powrotem do tego samego kroku. Przyciski Wstecz i Dalej przeglądarki robią to samo.
+- Po **podstawowych ustawieniach wyświetlacza** lista *Dalej* pokazuje asystenty pasujące do tego wyświetlacza; *Polecane* oznacza to, co wyświetlacz potrafi, a czego jeszcze nie używa (wygaszacz ekranu, obecność, asystent głosowy). Przycisk na dole przechodzi do pierwszego polecanego.
 
 ## Powrót po linku
 

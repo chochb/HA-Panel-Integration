@@ -21,7 +21,7 @@ from homeassistant.core import HomeAssistant, callback
 from . import assist_satellite, battery, cards, daynight, esphome_voice, gestures, layout, presence, saver, speaker, thermostat, wizard
 from .const import DOMAIN, STATIC_URL, is_shelly
 from .devices import DeviceError, display_name, get_hub
-from .ha_compat import display_device
+from .ha_compat import device_entry_ids, display_device
 
 PANEL_URL = "hapanel"
 _VERSION = json.loads((Path(__file__).parent / "manifest.json").read_text(encoding="utf-8")).get("version")
@@ -322,13 +322,12 @@ async def ws_config_diagnostics(hass: HomeAssistant, connection: websocket_api.A
 
     from homeassistant.components.http.auth import async_sign_path  # noqa: PLC0415
     from homeassistant.const import __version__ as ha_version  # noqa: PLC0415
-    from homeassistant.helpers import device_registry as dr  # noqa: PLC0415
     from homeassistant.loader import async_get_integration  # noqa: PLC0415
 
     hub = get_hub(hass)
     dev = hub.devices.get(msg["device_id"])
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, msg["device_id"])})
-    entry_id = next((e.entry_id for e in hass.config_entries.async_entries(DOMAIN) if device and e.entry_id in device.config_entries), None)
+    device = display_device(hass, msg["device_id"])
+    entry_id = next((e.entry_id for e in hass.config_entries.async_entries(DOMAIN) if e.entry_id in device_entry_ids(device)), None)
     if dev is None or device is None or entry_id is None:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown display")
         return

@@ -859,7 +859,7 @@ input.mck{width:18px;height:18px;margin:0 10px 0 0;flex:none;accent-color:var(--
   .wstate.ok { background: color-mix(in srgb, var(--success-color, #4caf50) 22%, transparent); color: var(--primary-text-color); }
   .wstate.go { background: color-mix(in srgb, var(--warning-color, #ffa600) 26%, transparent); color: var(--primary-text-color); }
   .wrow > button { flex: 0 0 auto; min-width: 96px; } .wrow > button.b { height: 36px; padding: 0 16px; }
-  .wnext { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+  .wnexthint { margin: 0 0 4px; font-size: 13px; } .wq .wrow { padding-left: 0; padding-right: 0; }
   .wbanner { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: var(--ha-card-border-radius, 12px);
     border: 1px solid color-mix(in srgb, var(--primary-color) 45%, transparent); background: color-mix(in srgb, var(--primary-color) 10%, transparent); }
   .wbanner > span { flex: 1 1 200px; display: flex; flex-direction: column; } .wbanner > span > span { font-size: 13px; color: var(--secondary-text-color); } .wbanner button.b { height: 36px; padding: 0 16px; }
@@ -4965,21 +4965,22 @@ class HaPanelPanel extends HTMLElement {
         sub ? this._el("div", { class: "pick-sec" }, sub) : null,
         this._el("div", { class: "pick-id" }, sn.kind === "display" ? (sn.note || this._t("misst im Gehäuse, kann durch die Eigenwärme höher liegen")) : sn.entity_id)),
       this._el("div", { class: "pick-meta" }, this._el("div", {}, sn.state || ""),
-        this._el("div", { class: "pick-sec" }, sn.kind === "display" ? this._t("im Display") : `${sn.kind === "bthome" ? "BTHome" : "SwitchBot"} ${sn.mac || ""}`)));
+        this._el("div", { class: "pick-sec" }, sn.kind === "display" ? this._t("im Display") : `Bluetooth ${sn.mac || ""}`)));
   }
 
   _sensorPicker(d, value, onpick) {
     // ab 0.58.0 (HP-099): HA-Entitätsauswahl, beschränkt auf lesbare BTHome-/SwitchBot-Temperatursensoren
+    // ab 3.3.2b3: Texte herstellerneutral („Bluetooth-Temperatursensor“), Formate stehen im Wiki (Thermostat#sensors)
     if (customElements.get("ha-entity-picker")) {
       const ok = new Set(this._data.sensors.map((x) => x.entity_id));
       const own = d.features.includes("temperature");
       // ab 3.1.0b4: als Zeilen (Auswahl rechts in der Bedienspalte) statt eines Blocks unter einer Zwischenüberschrift
       const cur = this._data.sensors.find((x) => x.entity_id === value);
-      const help = this._t("Eingebauter Sensor des Displays oder BTHome-/SwitchBot-Gerät");
+      const help = this._t("Eingebauter Sensor des Displays oder ein Bluetooth-Temperatursensor aus HA");
       const rows = [];
       if (own) rows.push(this._row(this._t("Eingebauter Temperatursensor"), help, this._toggle(value === "display", (on) => onpick(on ? "display" : ""))));
       if (value !== "display") {
-        const r = this._row(this._t("Temperatursensor (Bluetooth)"), { help: own ? null : help, status: cur ? [cur.kind, cur.mac, cur.state].filter(Boolean).join(" · ") : null },
+        const r = this._row(this._t("Temperatursensor (Bluetooth)"), { help: own ? null : help, status: cur ? ["Bluetooth", cur.mac, cur.state].filter(Boolean).join(" · ") : null },
           this._entityPicker(value, { domains: ["sensor"], filter: (e) => ok.has(e) }, (v) => { if (v) onpick(v); }));
         r.classList.add("widectl");
         rows.push(own ? this._sub(r) : r);
@@ -5005,7 +5006,7 @@ class HaPanelPanel extends HTMLElement {
       const hits = sensors.filter((x) => q.every((w) => [x.name, x.entity_name, x.area, x.device, x.entity_id, x.mac, x.kind]
         .join(" ").toLowerCase().includes(w)));
       list.replaceChildren(...(hits.length ? hits.map((x) => this._sensorItem(x, () => { this._pickOpen = false; onpick(x.entity_id); }, x.entity_id === value))
-        : [this._el("div", { class: "muted pick-none" }, sensors.length ? this._t("Kein Treffer.") : this._t("Kein BTHome- oder SwitchBot-Temperatursensor in HA."))]));
+        : [this._el("div", { class: "muted pick-none" }, sensors.length ? this._t("Kein Treffer.") : this._t("Kein passender Bluetooth-Temperatursensor in HA."))]));
     };
     const input = this._el("input", { class: "pick-search", type: "search", placeholder: this._t("Suchen: Name, Raum, Gerät, MAC …"), value: this._pickQuery || "",
       oninput: (ev) => { this._pickQuery = ev.target.value; fill(); },
@@ -5019,7 +5020,7 @@ class HaPanelPanel extends HTMLElement {
 
   _guide(d) {
     return this._el("div", {}, this._t("Einrichtung:"), this._el("ol", {},
-      this._el("li", {}, this._t("Sensor wählen: den eingebauten des Displays oder einen Bluetooth-Sensor (BTHome, z. B. Shelly BLU H&T, oder SwitchBot Meter), der in HA eingebunden ist. Verschlüsselte BTHome-Sensoren gehen noch nicht.")),
+      this._el("li", {}, this._t("Sensor wählen: den eingebauten des Displays oder einen Bluetooth-Temperatursensor, der in HA eingebunden ist. Die Auswahl zeigt nur Sensoren, die das Display selbst lesen kann; welche das sind, steht im Wiki.")),
       this._el("li", {}, this._t("Einen Bluetooth-Sensor liest das Display selbst, ohne Kopplung; bis zum ersten Funkwert nimmt es den Wert aus HA.")),
       this._el("li", {}, this._t("Relais wählen, an dem die Heizung hängt. Der Schalter dieses Relais verschwindet aus HA, das Display schaltet es selbst.")),
       this._el("li", {}, this._t("Voreinstellungen und Zeitplan pflegen (oder einen Zeitplan-Helfer wählen), einschalten, Speichern.")),
@@ -6951,7 +6952,7 @@ class HaPanelPanel extends HTMLElement {
         steps: { device: { why: this._t("Der Raum entscheidet, was „Licht an“ per Sprache schaltet, und er steht im Namen der Entitäten.") },
           screen: { img: "screen-states.svg", alt: this._t("Bildschirmzustände"), wiki: "Screen", why: this._t("Ein Display, das nachts hell leuchtet, stört. Mit Abschaltzeit und automatischer Helligkeit fällt es im Raum kaum auf.") },
           features: { wiki: "Features#hardware", why: this._t("Abgewählte Funktionen verschwinden samt ihren Entitäten aus Home Assistant. Das hält die Geräteseite übersichtlich.") } } },
-      saver: { img: "a/a-saver.webp", alt: this._t("Bildschirmschoner: Uhr, Fotos, bewegtes Wetter"), wiki: "Screensaver",
+      saver: { short: this._t("Uhr, Fotos oder Wetter, wenn niemand das Display berührt."), img: "a/a-saver.webp", alt: this._t("Bildschirmschoner: Uhr, Fotos, bewegtes Wetter"), wiki: "Screensaver",
         lead: this._t("Wenn niemand das Display berührt, zeigt es statt des Dashboards eine Uhr, Fotos oder eine ruhige Dashboard-Seite. Eine Berührung bringt das Dashboard zurück."),
         points: [this._t("Das Wanddisplay wird zur Uhr oder zum Bilderrahmen, statt dauernd Schalter zu zeigen."),
           this._t("Wetter, Termine, Timer und Wiedergabe bleiben auf einen Blick sichtbar."),
@@ -6962,7 +6963,7 @@ class HaPanelPanel extends HTMLElement {
           photos: { wiki: "Screensaver#photos" },
           content: { wiki: "Screensaver#contents", why: this._t("Was hier steht, liest du im Vorbeigehen, ohne das Display zu berühren.") },
           touch: { wiki: "Screensaver#touch", why: this._t("So blätterst du Fotos weiter oder startest etwas, ohne den Schoner zu verlassen.") } } },
-      modes: { img: "a/a-modes.webp", alt: this._t("Modus und Benutzer am Display"), wiki: "Modes",
+      modes: { short: this._t("Mehrere Einstellungen mit einem Tipp umstellen, eigene Einstellungen je Person."), img: "a/a-modes.webp", alt: this._t("Modus und Benutzer am Display"), wiki: "Modes",
         lead: this._t("Ein Modus stellt mehrere Einstellungen mit einem Tipp um, ähnlich wie Fokus am Handy. Ein Benutzer bringt seine eigenen Einstellungen mit."),
         caps: [this._t("Der Kreis zeigt den Modus (farbiger Ring) und den Benutzer (Bild in der Mitte)."), this._t("Antippen öffnet die Auswahl: Modus oder Benutzer direkt wählen.")],
         points: [this._t("„Nicht stören“ schaltet Mitteilungen und Töne stumm, „Schlafen“ macht das Display dunkel und leise."),
@@ -6973,7 +6974,7 @@ class HaPanelPanel extends HTMLElement {
         steps: { persons: { wiki: "Modes#users", why: this._t("Sinnvoll, wenn mehrere Personen das Display nutzen und jede etwas anderes sehen will.") },
           modes: { wiki: "Modes", why: this._t("Ein Modus speichert nur, was von „Standard“ abweicht. Du musst also nichts doppelt einstellen.") },
           switch: { wiki: "Modes#switch" } } },
-      timer: { wiki: "Notifications#timers",
+      timer: { short: this._t("Timer per Sprache, Geste oder Taste, sichtbar am Display."), wiki: "Notifications#timers",
         flow: [["mdi:microphone", this._t("Sprache, Geste, Taste oder Automation")], ["mdi:timer-outline", this._t("Timer-Liste des Displays")],
           ["mdi:tablet", this._t("Restzeit am Display")], ["mdi:bell-ring-outline", this._t("Klingeln am Ende")]],
         lead: this._t("Das Display ist auch ein Küchenwecker: Einen Timer stellst du per Sprache, Geste oder Taste, und er läuft sichtbar am Display mit."),
@@ -6984,7 +6985,7 @@ class HaPanelPanel extends HTMLElement {
         need: this._t("Home Assistant 2026.12 oder neuer. Für Timer per Sprache den Sprachassistenten."),
         steps: { which: { wiki: "Notifications#timers-of-other-services", why: this._t("So siehst du im Wohnzimmer, wie lange die Pizza in der Küche noch braucht.") },
           end: { wiki: "Notifications#timers", why: this._t("Mit Anwesenheit klingelt kein Display in einem leeren Raum.") } } },
-      badges: { img: "a/a-live.webp", alt: this._t("Live-Aktivitäten am Display"), wiki: "Notifications",
+      badges: { short: this._t("Waschmaschine, Timer und Mitteilungen laufen oben am Display mit."), img: "a/a-live.webp", alt: this._t("Live-Aktivitäten am Display"), wiki: "Notifications",
         lead: this._t("Laufende Dinge wie Waschmaschine, Timer oder Wiedergabe erscheinen oben am Display und laufen dort mit, wie Live-Aktivitäten am Handy."),
         caps: [this._t("Live-Aktivität mit Fortschritt, hier die Waschmaschine."), this._t("Mitteilung mit Uhrzeit. Wischen legt sie weg."), this._t("Leuchtrand, zum Beispiel wenn ein Timer abläuft.")],
         points: [this._t("Du siehst im Vorbeigehen, was gerade läuft, ohne ins Dashboard zu tippen."),
@@ -6994,7 +6995,7 @@ class HaPanelPanel extends HTMLElement {
         steps: { live: { img: "live-badges.svg", alt: this._t("Eine Live-Aktivität wird weggewischt und läuft als Badge weiter"), wiki: "Notifications#live-activities", why: this._t("Eine Leiste fällt sofort auf, ein Badge stört weniger. Wegwischen macht aus der Leiste ein Badge.") },
           dash: { img: "a/a-live-badges.webp", alt: this._t("Live-Aktivität als Badge"), wiki: "Notifications#live-badges", why: this._t("Live-Badges sitzen in der Badge-Leiste deines Dashboards, neben den Badges, die dort schon stehen.") },
           notify: { wiki: "Notifications#blueprint", why: this._t("So meldet sich die Türklingel oder die fertige Waschmaschine direkt am Display im Raum.") } } },
-      voice: { wiki: "Features#voice",
+      voice: { short: this._t("Aktivwort sagen, Home Assistant führt den Befehl aus."), wiki: "Features#voice",
         flow: [["mdi:account-voice", this._t("Aktivwort")], ["mdi:microphone", this._t("Display hört zu")],
           ["mdi:home-assistant", this._t("Home Assistant versteht und handelt")], ["mdi:speaker", this._t("Antwort am Display oder Lautsprecher")]],
         lead: this._t("Das Display wird zum Sprachassistenten für den Raum: Aktivwort sagen, Befehl sprechen, Home Assistant führt ihn aus."),
@@ -7005,17 +7006,17 @@ class HaPanelPanel extends HTMLElement {
         need: this._t("Einen Assistenten in Home Assistant (Assist) mit Spracherkennung und Sprachausgabe. Der erste Schritt öffnet dessen Einrichtung."),
         steps: { wake: { wiki: "Features#voice", why: this._t("Mit zwei Aktivwörtern sprichst du zwei Assistenten an, etwa einen lokalen und einen in der Cloud.") },
           answer: { wiki: "Features#voice", why: this._t("Der Lautsprecher des Displays ist klein. Ein Lautsprecher im Raum klingt besser und ist lauter.") } } },
-      thermostat: { img: "help/thermo.svg", alt: this._t("Thermostat"), wiki: "Thermostat",
+      thermostat: { short: this._t("Das Display regelt die Heizung über sein Relais."), img: "help/thermo.svg", alt: this._t("Thermostat"), wiki: "Thermostat",
         lead: this._t("Das Display regelt die Heizung selbst: Es misst die Temperatur und schaltet mit seinem Relais die Heizung, auch wenn Home Assistant gerade nicht erreichbar ist."),
         points: [this._t("Es ersetzt den Raumthermostat an der Wand, zum Beispiel bei Fußbodenheizung."),
           this._t("Ein Zeitplan mit Komfort, Eco und Nacht spart Heizkosten."),
           this._t("In Home Assistant erscheint ein normales Thermostat für Karten und Automationen."),
           this._t("Ohne Heizung bleibt das Relais ein Schalter, etwa für eine Lampe.")],
-        need: this._t("Ein Display mit Relais, an dem die Heizung angeschlossen ist (Stellantrieb, Ventil oder Heizkreis), und einen Temperatursensor: den eingebauten oder einen aus Home Assistant."),
+        need: this._t("Ein Display mit Relais, an dem die Heizung angeschlossen ist (Stellantrieb, Ventil oder Heizkreis), und einen Temperatursensor: den eingebauten oder einen Bluetooth-Sensor aus Home Assistant."),
         steps: { relay: { wiki: "Features#hardware" },
           heat: { wiki: "Thermostat#thermostat", why: this._t("Die Schaltschwelle verhindert, dass das Relais ständig klickt: Geheizt wird erst etwas unter dem Soll, aus geht es etwas darüber.") },
           temps: { img: "help/day.svg", alt: this._t("Zeitplan"), wiki: "Thermostat#schedule", why: this._t("Nachts und wenn niemand da ist, darf es kühler sein. Der Zeitplan stellt das von selbst um.") } } },
-      presence: { img: "presence-flow.svg", alt: this._t("Ablauf Anwesenheit"), wiki: "Presence",
+      presence: { short: this._t("Bildschirm und Mitteilungen richten sich danach, ob jemand da ist."), img: "presence-flow.svg", alt: this._t("Ablauf Anwesenheit"), wiki: "Presence",
         lead: this._t("Das Display kann wissen, ob jemand im Raum ist. Dann bleibt es an, solange jemand da ist, und zeigt Mitteilungen nur, wenn sie auch jemand sieht."),
         points: [this._t("Live-Aktivitäten und Badges erscheinen nur, wenn jemand da ist. Sonst laufen sie unsichtbar weiter."),
           this._t("Der Bildschirm bleibt an, solange jemand da ist, und geht in den Schoner oder aus, wenn niemand mehr da ist."),
@@ -7089,14 +7090,18 @@ class HaPanelPanel extends HTMLElement {
 
   // Assistent eines Bereichs (Symbol „Einrichten“ in der Pille des Seitenkopfs)
   _wizForArea(d, area) {
-    const k = { saver: "saver", modes: "modes", timer: "timer", badges: "badges", voice: "voice", thermostat: "thermostat" }[area];
-    return k && this._wizDefs(d).some((x) => x.key === k) ? k : null;
+    // ab 3.3.2b3: auch die Bereiche der Grundeinstellungen, dort gleich beim passenden Schritt („basic:schritt“)
+    const k = { overview: "basic", dash: "basic:dash", screen: "basic:screen", system: "basic:update",
+      saver: "saver", modes: "modes", timer: "timer", badges: "badges", voice: "voice", thermostat: "thermostat" }[area];
+    return k && this._wizDefs(d).some((x) => x.key === k.split(":")[0]) ? k : null;
   }
 
-  _wizChip(key) {
+  _wizChip(ref) {
     const label = this._t("Einrichten");
-    return this._el("button", { type: "button", class: "hwiz", title: this._t("Schritt für Schritt einrichten"), "aria-label": this._t("Schritt für Schritt einrichten"),
-      onclick: (ev) => { ev.stopPropagation(); this._wizOpen(key); } },
+    const [key, step] = ref.split(":");
+    const tip = key === "basic" ? this._t("{0} einrichten", this._wizNames().basic) : this._t("Schritt für Schritt einrichten");
+    return this._el("button", { type: "button", class: "hwiz", title: tip, "aria-label": tip,
+      onclick: (ev) => { ev.stopPropagation(); this._wizOpen(key, step); } },
     customElements.get("ha-icon") ? this._el("ha-icon", { icon: "mdi:auto-fix" }) : "✨", this._el("span", {}, label));
   }
 
@@ -7115,7 +7120,7 @@ class HaPanelPanel extends HTMLElement {
     catch (e) { return null; }  // ältere Integration ohne Assistenten-Speicher: der Assistent läuft trotzdem, nur ohne Fortschritt und Abbrechen
   }
 
-  async _wizOpen(key) {
+  async _wizOpen(key, stepId) {
     const d = this._dev;
     if (!d) return;
     this._wizCache = null;
@@ -7129,8 +7134,10 @@ class HaPanelPanel extends HTMLElement {
     const ids = new Set(def.ids || []);
     for (const [area, title] of def.cards || []) for (const i of this._wizCard(d, area, title)?._allIds || []) ids.add(i);
     this._wizCache = null;
-    const step0 = st.done ? 0 : Math.min(st.step || 0, def.steps.length);
-    this._wiz = { key, dev: d.id, step: step0, intro: step0 === 0 && !!this._wizInfo(key), ids: [...ids], saver0: d.settings?.saver?.value === true, shot: null, sig: null, armed: false, can: false };
+    // stepId: Aufruf aus einem Bereich, der zu einem bestimmten Schritt gehört
+    const at = stepId ? this._wizSteps(def).findIndex((x) => x.id === stepId) : -1;
+    const step0 = at >= 0 ? at : st.done ? 0 : Math.min(st.step || 0, def.steps.length);
+    this._wiz = { key, dev: d.id, step: step0, intro: at < 0 && step0 === 0 && !!this._wizInfo(key), ids: [...ids], saver0: d.settings?.saver?.value === true, shot: null, sig: null, armed: false, can: false };
     this._openModal({ title: () => this._t("{0} einrichten", this._wizNames()[key]), cls: "wizm", keep: true, live: true,
       body: () => this._wizBody(), foot: () => this._wizFoot(), onclose: () => this._wizClosed() });
     const w = this._wiz;
@@ -7216,13 +7223,35 @@ class HaPanelPanel extends HTMLElement {
     const ids = w.ids.filter((i) => ok.has(i));
     const copy = ids.length && this._others(d).length ? this._row(this._t("Auf andere Displays übernehmen"), { status: this._t("nur die Einstellungen dieses Assistenten, Auswahl wie im Kopiermenü") },
       this._el("button", { class: "t", type: "button", onclick: () => this._secOpen(ids, def.title) }, this._t("Übernehmen …"))) : null;
-    const next = this._wizDefs(d).filter((x) => x.key !== def.key && !d.wizards?.[x.key]?.done);
-    const more = def.key === "basic" && next.length ? [this._el("div", { class: "grp" }, this._el("span", {}, this._t("Weiter mit"))),
-      this._el("div", { class: "wnext" }, next.map((x) => this._el("button", { class: "t", type: "button",
-        onclick: async () => { await this._wizWS("done"); this._wiz = null; this._modal = null; this._wizOpen(x.key); } }, x.title)))] : [];
+    // ab 3.3.2b3: nach den Grundeinstellungen die passenden Assistenten anbieten, empfohlene zuerst
+    const next = def.key === "basic" ? this._wizNext(d) : [];
+    const more = next.length ? [this._el("div", { class: "grp" }, this._el("span", {}, this._t("Weiter mit"))),
+      this._el("p", { class: "muted wnexthint" }, this._t("Empfohlen ist, was dieses Display kann und noch nicht nutzt. Alles lässt sich auch später über Übersicht › Einrichten starten.")),
+      ...next.map(({ x, rec }) => {
+        const gi = this._el("span", { class: "gi" }); gi.style.setProperty("--gc", x.color);
+        gi.append(customElements.get("ha-icon") ? this._el("ha-icon", { icon: x.icon }) : "•");
+        return this._el("div", { class: "navi mrow wrow" }, gi,
+          this._el("span", { class: "gt" }, this._el("span", { class: "gn" }, x.title, rec ? this._el("span", { class: "wstate go" }, this._t("Empfohlen")) : x.on ? this._el("span", { class: "wstate" }, this._t("in Benutzung")) : null),
+            this._el("span", { class: "gs" }, this._wizInfo(x.key)?.short || x.sub)),
+          this._el("button", { class: "t", type: "button", onclick: () => this._wizChain(x.key) }, this._t("Starten")));
+      })] : [];
     return this._el("div", { class: "wq" }, this._el("h3", {}, this._t("Fertig – so ist es eingestellt")),
       this._el("p", {}, this._t("Alles gilt bereits. Jede Zeile findest du auch in den Bereichen links, dort mit allen weiteren Einstellungen.")),
       ...rows, copy, ...more);
+  }
+
+  // Assistenten, die nach den Grundeinstellungen sinnvoll sind: empfohlen = vorhanden, aber noch aus (Schoner, Anwesenheit, Sprache)
+  _wizNext(d) {
+    const open = this._wizDefs(d).filter((x) => x.key !== "basic" && !d.wizards?.[x.key]?.done);
+    const list = open.map((x) => ({ x, rec: !x.on && ["saver", "presence", "voice"].includes(x.key) }));
+    return [...list.filter((e) => e.rec), ...list.filter((e) => !e.rec)];
+  }
+
+  // laufenden Assistenten abschließen und den nächsten öffnen
+  async _wizChain(key) {
+    await this._wizWS("done");
+    this._wiz = null; this._modal = null; this._modalStack = [];
+    this._wizOpen(key);
   }
 
   // Rechte Spalte: Bild vom Display (Schoner) bzw. was das Display gerade meldet
@@ -7273,6 +7302,8 @@ class HaPanelPanel extends HTMLElement {
     const def = this._wizDefs(d).find((x) => x.key === w.key);
     const n = this._wizSteps(def).length;
     const last = w.step >= n;
+    const n0 = last && w.key === "basic" ? this._wizNext(d)[0] : null;
+    const nx = n0?.rec ? n0 : null;
     return this._el("div", { class: "modal-foot wfoot" },
       w.can ? this._el("button", { type: "button", class: `lnk wcancel${w.armed ? " danger" : ""}`, title: this._t("Stellt die Einstellungen dieses Assistenten auf den Stand von vor dem Start zurück."),
         onclick: () => this._wizCancel() }, w.armed ? this._t("Wirklich alles zurückstellen?") : this._t("Abbrechen")) : null,
@@ -7280,6 +7311,8 @@ class HaPanelPanel extends HTMLElement {
       w.intro ? null : w.step > 0 ? this._el("button", { type: "button", class: "t", onclick: () => this._wizGo(w.step - 1) }, this._t("Zurück"))
         : this._wizInfo(w.key) ? this._el("button", { type: "button", class: "t", onclick: () => { w.intro = true; w.armed = false; this._modalTop = 0; this._modalAnim = "page"; this._render(); } }, this._t("Zurück")) : null,
       w.intro ? this._el("button", { type: "button", class: "b", "data-autofocus": true, onclick: () => this._wizGo(w.step) }, this._t("Los geht’s"))
+        : last && nx ? this._el("button", { type: "button", class: "t", onclick: () => this._wizDone() }, this._t("Fertig")) : null,
+      w.intro ? null : last && nx ? this._el("button", { type: "button", class: "b", "data-autofocus": true, onclick: () => this._wizChain(nx.x.key) }, this._t("Weiter mit „{0}“", nx.x.title))
         : last ? this._el("button", { type: "button", class: "b", "data-autofocus": true, onclick: () => this._wizDone() }, this._t("Fertig"))
         : this._el("button", { type: "button", class: "b", onclick: () => this._wizGo(w.step + 1) }, this._t("Weiter")));
   }

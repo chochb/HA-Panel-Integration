@@ -6,6 +6,7 @@ Wizards guide you step by step through the big features. They show the same rows
 
 - **Overview › Set up**: one row per wizard with its state (*open*, *started*, *in use*, *set up*).
 - Magic-wand icon **Set up** in the icon pill at the top right of *Screensaver*, *Users and modes*, *Timer*, *Live activities and badges*, *Voice assistant*, *Thermostat* and on the *Presence* card. The pill holds icons only (set up, reset, help); the name appears as a tooltip.
+- The same icon in *Overview*, *Dashboard and appearance*, *Screen* and *System* opens the *Basic display settings*, directly at the matching step.
 - A **new display** offers *Basic display settings* automatically. *Later* dismisses the hint; the wizard stays in *Overview*.
 
 ## The wizards
@@ -30,6 +31,7 @@ Wizards guide you step by step through the big features. They show the same rows
 - **Done**: summary of all steps. *Apply …* copies the wizard's settings to other displays (same selection as the copy menu).
 - **Cancel** puts the wizard's settings back to how they were before it started. Name and room, and users or modes you created, stay.
 - A link inside a wizard leaves the window; **Back to “… ”** at the top brings you back to the same step. The browser’s back and forward buttons do the same.
+- After the **basic display settings**, *Continue with* lists the wizards that fit this display; *Recommended* marks what the display can do and does not use yet (screensaver, presence, voice assistant). The button at the bottom continues with the first recommended one.
 
 ## Back after a link
 

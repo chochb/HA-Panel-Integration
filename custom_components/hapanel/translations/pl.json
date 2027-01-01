@@ -870,6 +870,30 @@
     "app_stopped": {
       "title": "{display}: HA Panel nie działa",
       "description": "HA Panel na {display} jest rozłączony od {when} i nie dało się go ponownie uruchomić: adb na wyświetlaczu jest nieosiągalne. Uruchom HA Panel na wyświetlaczu (lub uruchom wyświetlacz ponownie) i włącz sieciowe adb, aby następnym razem HA Panel mógł sam ponownie uruchomić aplikację."
+    },
+    "conn_update": {
+      "title": "{display}: połączenie często się zrywa",
+      "description": "HA Panel na {display} w ciągu ostatnich {hours} godzin stracił połączenie z Home Assistant {count} razy (ostatnio: {last}). Najczęstsze przyczyny: {reasons}.\n\nNa wyświetlaczu działa aplikacja {app}. Starsze aplikacje traciły połączenie po włączeniu ekranu, zwłaszcza na Shelly Wall Display X2i; od wersji 3.4.2 HA Panel sprawdza połączenie zaraz po wybudzeniu i łączy się ponownie w kilka sekund.\n\n**Zalecenie:** zainstaluj aktualizację aplikacji HA Panel dla tego wyświetlacza (pojawia się jako aktualizacja w Home Assistant).\n\nTa naprawa zniknie sama, gdy połączenie znów będzie stabilne. HA Panel tylko wnioskuje przyczynę ze wzorca – nie widzi wnętrza Twojej sieci Wi-Fi. Diagnostyka wyświetlacza zawiera każde zerwanie z godziną."
+    },
+    "conn_wake": {
+      "title": "{display}: połączenie często się zrywa",
+      "description": "HA Panel na {display} w ciągu ostatnich {hours} godzin stracił połączenie z Home Assistant {count} razy (ostatnio: {last}). Najczęstsze przyczyny: {reasons}.\n\nWiększość nastąpiła krótko po włączeniu ekranu. Przy wyłączonym ekranie Wi-Fi urządzenia oszczędza energię i po wybudzeniu potrzebuje chwili – niektóre urządzenia (np. Shelly Wall Display X2i) tracą wtedy połączenie.\n\n**Zalecenia:**\n- Aktualizuj aplikację HA Panel.\n- Sprawdź punkt dostępowy w pobliżu wyświetlacza: dobry sygnał, bez agresywnego oszczędzania energii ani band steeringu dla tego urządzenia. Na próbę może pomóc sieć bez Wi-Fi 6 lub tylko 2,4 GHz.\n- Jeśli kilka sekund bez wartości po wybudzeniu Ci nie przeszkadza, zignoruj tę naprawę.\n\nTa naprawa zniknie sama, gdy połączenie znów będzie stabilne. HA Panel tylko wnioskuje przyczynę ze wzorca – nie widzi wnętrza Twojej sieci Wi-Fi. Diagnostyka wyświetlacza zawiera każde zerwanie z godziną."
+    },
+    "conn_signal": {
+      "title": "{display}: połączenie często się zrywa",
+      "description": "HA Panel na {display} w ciągu ostatnich {hours} godzin stracił połączenie z Home Assistant {count} razy (ostatnio: {last}). Najczęstsze przyczyny: {reasons}.\n\nWiększość nastąpiła przy słabym sygnale Wi-Fi na wyświetlaczu (poniżej −75 dBm).\n\n**Zalecenia:**\n- Przysuń punkt dostępowy bliżej lub dodaj kolejny przy wyświetlaczu.\n- 2,4 GHz lepiej przechodzi przez ściany niż 5 GHz.\n- Metalowe ramy, lustra i grube ściany między wyświetlaczem a punktem dostępowym osłabiają sygnał.\n\nTa naprawa zniknie sama, gdy połączenie znów będzie stabilne. HA Panel tylko wnioskuje przyczynę ze wzorca – nie widzi wnętrza Twojej sieci Wi-Fi. Diagnostyka wyświetlacza zawiera każde zerwanie z godziną."
+    },
+    "conn_network": {
+      "title": "{display}: połączenie często się zrywa",
+      "description": "HA Panel na {display} w ciągu ostatnich {hours} godzin stracił połączenie z Home Assistant {count} razy (ostatnio: {last}). Najczęstsze przyczyny: {reasons}.\n\nWiększość nastąpiła jednocześnie także na innych wyświetlaczach. To wskazuje na sieć (router, punkt dostępowy, switch) lub obciążony Home Assistant, a nie na ten wyświetlacz. Restarty Home Assistant nie są liczone.\n\n**Zalecenia:**\n- Sprawdź dziennik routera/punktu dostępowego w tych godzinach.\n- Sprawdź, czy Home Assistant był wtedy zajęty (kopia zapasowa, aktualizacje, duża baza danych).\n- Sprawdź zasilanie urządzeń sieciowych.\n\nTa naprawa zniknie sama, gdy połączenie znów będzie stabilne. HA Panel tylko wnioskuje przyczynę ze wzorca – nie widzi wnętrza Twojej sieci Wi-Fi. Diagnostyka wyświetlacza zawiera każde zerwanie z godziną."
+    },
+    "conn_crash": {
+      "title": "{display}: połączenie często się zrywa",
+      "description": "HA Panel na {display} w ciągu ostatnich {hours} godzin stracił połączenie z Home Assistant {count} razy (ostatnio: {last}). Najczęstsze przyczyny: {reasons}.\n\nWiększości towarzyszyła awaria lub restart aplikacji HA Panel.\n\n**Zalecenie:** pobierz diagnostykę wyświetlacza (Ustawienia › Urządzenia i usługi › HA Panel › wyświetlacz › Pobierz diagnostykę) i zgłoś problem (zobacz *Dowiedz się więcej*).\n\nTa naprawa zniknie sama, gdy połączenie znów będzie stabilne. HA Panel tylko wnioskuje przyczynę ze wzorca – nie widzi wnętrza Twojej sieci Wi-Fi. Diagnostyka wyświetlacza zawiera każde zerwanie z godziną."
+    },
+    "conn_other": {
+      "title": "{display}: połączenie często się zrywa",
+      "description": "HA Panel na {display} w ciągu ostatnich {hours} godzin stracił połączenie z Home Assistant {count} razy (ostatnio: {last}). Najczęstsze przyczyny: {reasons}.\n\nNie znaleziono wyraźnego wzorca (nie po wybudzeniu, nie na kilku wyświetlaczach naraz, bez awarii, bez słabego sygnału).\n\n**Zalecenia:**\n- Sprawdź sygnał Wi-Fi i zasilanie wyświetlacza.\n- Jeśli to trwa, pobierz diagnostykę wyświetlacza i zgłoś problem (zobacz *Dowiedz się więcej*).\n\nTa naprawa zniknie sama, gdy połączenie znów będzie stabilne. HA Panel tylko wnioskuje przyczynę ze wzorca – nie widzi wnętrza Twojej sieci Wi-Fi. Diagnostyka wyświetlacza zawiera każde zerwanie z godziną."
     }
   },
   "exceptions": {

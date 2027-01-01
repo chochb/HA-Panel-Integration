@@ -33,7 +33,7 @@ def test_redact_data() -> None:
 
 
 async def test_device_diagnostics(hass: HomeAssistant, hass_ws_client) -> None:
-    from homeassistant.helpers import device_registry as dr
+    from custom_components.hapanel.ha_compat import display_device
 
     entry = await _setup(hass)
     device = await hass_ws_client(hass)
@@ -41,7 +41,7 @@ async def test_device_diagnostics(hass: HomeAssistant, hass_ws_client) -> None:
                             "name": "Wohnzimmer Display", "network": {"ip": "192.168.1.20", "mac": "AA:BB:CC:01:02:03"}})
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
-    dev = dr.async_get(hass).async_get_device(identifiers={("hapanel", "dg")})
+    dev = display_device(hass, "dg")
     assert dev
 
     app = {"app": "3.1b6", "log": ["2026-12-12 08:00:00  connect ws://homeassistant.local:8123 from 192.168.1.20 (max@example.com)"],
@@ -83,14 +83,14 @@ async def test_device_diagnostics(hass: HomeAssistant, hass_ws_client) -> None:
 
 
 async def test_old_app_and_entry(hass: HomeAssistant, hass_ws_client) -> None:
-    from homeassistant.helpers import device_registry as dr
+    from custom_components.hapanel.ha_compat import display_device
 
     entry = await _setup(hass)
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "old", "app_version": "3.0"})
     assert (await device.receive_json())["success"]
     await hass.async_block_till_done()
-    dev = dr.async_get(hass).async_get_device(identifiers={("hapanel", "old")})
+    dev = display_device(hass, "old")
     task = hass.async_create_task(diagnostics.async_get_device_diagnostics(hass, entry, dev))
     ids = iter(range(10, 100))
     while not task.done():

@@ -6,6 +6,7 @@ Le procedure guidate ti accompagnano passo passo nelle funzionalità principali.
 
 - **Panoramica › Configura**: una riga per procedura con lo stato (*da fare*, *iniziato*, *in uso*, *configurato*).
 - Icona bacchetta **Configura** nella pillola di icone in alto a destra di *Salvaschermo*, *Utenti e modalità*, *Timer*, *Attività live e badge*, *Assistente vocale*, *Termostato* e nella scheda *Presenza*. La pillola contiene solo icone (configura, ripristina, aiuto); il nome compare come suggerimento.
+- La stessa icona in *Panoramica*, *Dashboard e aspetto*, *Schermo* e *Sistema* apre le *impostazioni di base del display*, direttamente al passaggio corrispondente.
 - Un **nuovo display** propone automaticamente le *Impostazioni di base del display*. *Più tardi* nasconde l’avviso; la procedura resta in *Panoramica*.
 
 ## Le procedure
@@ -30,6 +31,7 @@ Le procedure guidate ti accompagnano passo passo nelle funzionalità principali.
 - **Fatto**: riepilogo di tutti i passi. *Applica …* copia le impostazioni della procedura su altri display (stessa selezione del menu di copia).
 - **Annulla** riporta le impostazioni della procedura a com’erano prima dell’avvio. Nome, stanza e utenti o modalità creati restano.
 - Un link nella procedura esce dalla finestra; **Torna a «…»** in alto ti riporta allo stesso passo. I pulsanti Indietro e Avanti del browser fanno lo stesso.
+- Dopo le **impostazioni di base del display**, *Continua con* elenca gli assistenti adatti a questo display; *Consigliato* indica ciò che il display sa fare e non usa ancora (salvaschermo, presenza, assistente vocale). Il pulsante in basso prosegue con il primo consigliato.
 
 ## Tornare dopo un link
 
