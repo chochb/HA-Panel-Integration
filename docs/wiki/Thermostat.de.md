@@ -27,7 +27,7 @@ Getestet mit **Shelly BLU H&T** und **SwitchBot Meter**. Andere Bluetooth-Sensor
 | seltener Relais-Klicken | größere **Schaltschwelle** |
 | der eingebaute Sensor misst zu warm | **Temperaturkorrektur** unter *Hardware und Anwesenheit › Sensoren und Kamera* |
 | im Urlaub weniger heizen | **Abwesend** bis zum Aufheben |
-| dass die Heizung ohne HA weiterläuft | **Ohne HA eigenständig** |
+| dass die Heizung ohne HA weiterläuft | **Bei HA-Ausfall Lokale Steuerung zeigen** |
 | denselben Plan auf mehreren Displays | Kopiersymbol der Karte |
 
 ## Im Detail
@@ -42,7 +42,7 @@ Das Display regelt selbst, auch ohne HA: Es misst mit dem gewählten Sensor und 
 
 Die Schaltschwelle verhindert ständiges Schalten: Größer = seltener, aber größere Schwankung. Eingeschaltet wird höchstens einmal pro Minute, ausgeschaltet sofort.
 
-**Betrieb** (Karte *Jetzt*): Zeitplan folgt dem Wochenplan; Komfort, Eco, Nacht und Abwesend halten ihre Temperatur, bis wieder Zeitplan gewählt wird. *Alle abwesend* und *Alle auf Zeitplan* gelten für alle Displays mit Thermostat. „Ohne HA“ zeigt nach 1 Minute ohne HA nur noch das Thermostat.
+**Betrieb** (Karte *Jetzt*): Zeitplan folgt dem Wochenplan; Komfort, Eco, Nacht und Abwesend halten ihre Temperatur, bis wieder Zeitplan gewählt wird. *Alle abwesend* und *Alle auf Zeitplan* gelten für alle Displays mit Thermostat. *Bei HA-Ausfall Lokale Steuerung zeigen* öffnet nach 1 Minute ohne HA die [Lokale Steuerung](Display-Settings.de.md#local-controls) am Display (Thermostat, Relais, Timer).
 
 **Temperatur-Korrektur** (−10 bis +10 °C) gilt für den gewählten Sensor und nur im Thermostat. Für den eingebauten Sensor besser die [Temperaturkorrektur unter Hardware und Anwesenheit › Sensoren und Kamera](Features.md#hardware) nutzen: sie gilt auch für den Sensor in HA. Beide zusammen addieren sich.
 

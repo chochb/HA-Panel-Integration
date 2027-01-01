@@ -29,7 +29,7 @@ Am Display: von der ersten Ansicht nach rechts wischen oder auf das **Zahnrad** 
 | keine Reiterleiste | **Titelleiste** aus; Ansichten per Wischen wechseln |
 | nach dem Ausschalten zurück auf eine Ansicht | **Nach dem Aufwachen** (Bildschirm › *Aufwecken und wach halten*) |
 | mit zwei Fingern nach oben das Licht ausschalten | Automation auf das Ereignis *Wischen* `up_2` (Beispiel unten) |
-| eine geheime Geste | Einstellungsseite am Display › *Gesten* › aufnehmen und belegen |
+| eine geheime Geste | Einstellungsseite am Display › *Gesten und Tasten* › aufnehmen und belegen |
 | kleine Knöpfe leichter treffen | **Tippfläche vergrößern** *Normal* oder *Groß* |
 | dass an der Wand niemand etwas verstellt | *System* › *Zugriff und Entitäten* › **Einstellungen am Display** (siehe unten) |
 
@@ -104,7 +104,7 @@ Das gilt für jeden Weg hinein (Wischen, Zahnrad, Gesten, Tasten) und für die A
 <details>
 <summary>Display neu starten</summary>
 
-Einstellungsseite am Display › *System › Wartung und Erweitert › Display neu starten*, oder die Gesten-/Tasten-Aktion *Display neu starten*. Läuft per lokalem adb auf dem Display, also auch ohne Verbindung zu Home Assistant. **Beim ersten Mal:** Android fragt *„USB-Debugging zulassen?“*: Haken bei *Von diesem Computer immer zulassen* setzen und einmal *Zulassen* tippen. *App neu starten* startet nur HA Panel neu.
+Einstellungsseite am Display › *System › Wartung › Display neu starten*, oder die Gesten-/Tasten-Aktion *Display neu starten*. Läuft per lokalem adb auf dem Display, also auch ohne Verbindung zu Home Assistant. **Beim ersten Mal:** Android fragt *„USB-Debugging zulassen?“*: Haken bei *Von diesem Computer immer zulassen* setzen und einmal *Zulassen* tippen. *App neu starten* startet nur HA Panel neu.
 
 </details>
 
@@ -123,12 +123,30 @@ Einstellungsseite am Display › *System › Wartung und Erweitert › Display n
 
 | Bereich | Inhalt |
 |---|---|
-| Bildschirm | Helligkeit, automatische Helligkeit, automatisch ausschalten, Annäherung, Berührung, Tippton, Tippfläche, Animationen |
-| Aussehen | Hell/Dunkel, Theme, Zoom, Titelleiste |
-| Thermostat | Voreinstellungen, Zeitplan, Sensor, eigenständig ohne HA |
-| Mitteilungen | offene Mitteilungen, stumm, Ton, Position, Wischrichtungen, Leuchtleiste, Live-Badges |
-| Gesten | Gesten aufnehmen und belegen |
-| System | Updates, Prüfen und Fehler melden, Zugriff und Entitäten, Fernwartung, Gerät verlassen; HA-Panel-Seite (für alle Displays) |
+| Lokale Steuerung (oben) | eigene Ansicht: Thermostat, Relais schalten, lokale Timer – läuft ohne HA |
+| Dashboard und Aussehen | *Aussehen*: Hell/Dunkel, Theme, Nachtmodus, Zoom, Titelleiste · *Bedienung*: Tippton, Lautstärke, Tippfläche, Animationen, Zurück-Knopf |
+| Bildschirm | *Ohne Berührung*: automatisch aus, Aus nach · *Aufwecken und wach halten*: Berührung, Annäherung · *Helligkeit* |
+| Bildschirmschoner | Schoner jetzt zeigen |
+| Benutzer und Modi | Modus und Benutzer wählen (wenn eingerichtet) |
+| Live-Aktivitäten und Badges | offene Mitteilungen, stumm, Ton, Position, Wischrichtungen, Leuchtleiste, Live-Badges |
+| Gesten und Tasten | Gesten aufnehmen und belegen, Tastenbelegung |
+| System | Verbindung und Info, Update, Sprache, Wartung (Neu verbinden, Neustarts, Cache), Erweitert (Android, adb, Protokoll) |
+
+Gleiche Bereiche und Namen wie in HA Panel in Home Assistant. Breite Displays zeigen die Liste links und den Bereich rechts, kleine erst die Liste.
+
+</details>
+
+<a id="local-controls"></a>
+<details>
+<summary>Lokale Steuerung (Thermostat, Relais, Timer)</summary>
+
+Eigene Ansicht für alles, was ohne Home Assistant auf dem Display läuft. Es erscheint nur, was das Display hat:
+
+- **Thermostat**, wenn es in HA eingeschaltet ist: Soll-Temperatur, Betrieb, *Zeitplan*.
+- **Relais**: je freies Relais eine Zeile zum Schalten. Name und Symbol kommen vom Schalter in HA. Ausblenden unter *Hardware und Anwesenheit › Relais und Eingänge › In Lokaler Steuerung*. Das Relais des Thermostats steht als *Heizung* da und lässt sich hier nicht schalten. Das NSPanel Pro Gen2 fehlt, dort schaltet nur die Integration.
+- **Timer**: laufende lokale Timer mit *+1 min* und *Stopp*, Schnellstart 1–30 min oder *Eigene…*. Diese Timer laufen in der App und werden HA gemeldet, sobald es erreichbar ist.
+
+Hin kommst du über die oberste Zeile der Einstellungsseite, die Gesten-/Tastenaktion *Lokale Steuerung öffnen*, einen Knopf mit dem Navigationspfad `/<dashboard>/__local` oder von selbst: mit eingeschaltetem Thermostat und *Bei HA-Ausfall Lokale Steuerung zeigen* öffnet sie sich nach 1 Minute ohne HA und schließt, wenn HA zurück ist. Bedienen geht immer; das Zahnrad und *Zeitplan* folgen der Sperre unter *Einstellungen am Display*.
 
 </details>
 

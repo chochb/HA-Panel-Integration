@@ -123,12 +123,24 @@ Strona ustawień wyświetlacza › *System › Konserwacja i zaawansowane › Ur
 
 | Sekcja | Zawartość |
 |---|---|
-| Ekran | jasność, automatyczna jasność, automatyczne wyłączanie, zbliżenie, dotyk, dźwięk dotyku, obszar dotyku, animacje |
-| Wygląd | jasny/ciemny, motyw, powiększenie, pasek tytułu |
-| Termostat | presety, harmonogram, czujnik, samodzielnie bez HA |
-| Powiadomienia | otwarte powiadomienia, wyciszenie, dźwięk, pozycja, kierunki przesuwania, świecący pasek, plakietki na żywo |
-| Gesty | nagrywanie i przypisywanie gestów |
-| System | Aktualizacje, Sprawdź i zgłoś błąd, Dostęp i encje, Zdalna konserwacja, Opuść urządzenie; Strona HA Panel (dla wszystkich wyświetlaczy) |
+| Sterowanie lokalne (na górze) | osobny widok: termostat, przełączanie przekaźników, lokalne minutniki – działa bez HA |
+| Pulpit i wygląd | *Wygląd*: jasny/ciemny, motyw, tryb nocny, zoom, pasek tytułu · *Obsługa*: dźwięk dotyku, głośność, obszar dotyku, animacje, przycisk wstecz |
+| Ekran | *Bez dotyku*: automatyczne wyłączanie, wył. po · *Wybudzanie i podtrzymanie*: dotyk, zbliżenie · *Jasność* |
+| Wygaszacz ekranu | pokaż wygaszacz teraz |
+| Użytkownicy i tryby | wybór trybu i użytkownika (jeśli skonfigurowane) |
+| Aktywności na żywo i plakietki | otwarte powiadomienia, wyciszenie, dźwięk, pozycja, kierunki przesuwania, świecący pasek, plakietki na żywo |
+| Gesty i przyciski | nagrywanie i przypisywanie gestów, przypisanie przycisków |
+| System | połączenie i informacje, aktualizacja, język, konserwacja (ponowne połączenie, restarty, pamięć podręczna), zaawansowane (Android, adb, dziennik) |
+
+Te same sekcje i nazwy co HA Panel w Home Assistant. Szerokie wyświetlacze pokazują listę po lewej i sekcję po prawej, małe najpierw listę.
+
+</details>
+
+<a id="local-controls"></a>
+<details>
+<summary>Sterowanie lokalne (termostat, przekaźniki, minutniki)</summary>
+
+Osobny widok dla wszystkiego, co działa na wyświetlaczu bez Home Assistant: **termostat** (gdy włączony w HA), wolne **przekaźniki** do przełączania (nazwa i ikona z przełącznika w HA; ukrywanie w *Sprzęt i obecność › Przekaźniki i wejścia › W sterowaniu lokalnym*; przekaźnik termostatu jako *Ogrzewanie*) oraz lokalne **minutniki** (+1 min, Stop, szybki start 1–30 min). Otwiera się z pierwszego wiersza ustawień, akcją gestu/przycisku *Otwórz sterowanie lokalne*, ścieżką `/<dashboard>/__local` albo samo po minucie bez HA (termostat włączony i odpowiednia opcja). Zębatka i *Harmonogram* podlegają blokadzie *Ustawienia na wyświetlaczu*.
 
 </details>
 

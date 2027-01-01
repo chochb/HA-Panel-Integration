@@ -123,12 +123,24 @@ Page de réglages de l’écran › *Système › Maintenance et avancé › Red
 
 | Section | Contenu |
 |---|---|
-| Écran | luminosité, luminosité automatique, extinction automatique, approche, toucher, son des touches, zone tactile, animations |
-| Apparence | clair/sombre, thème, zoom, barre de titre |
-| Thermostat | préréglages, programme, capteur, autonome sans HA |
-| Notifications | notifications ouvertes, sourdine, son, position, directions de balayage, barre lumineuse, badges en direct |
-| Gestes | enregistrer et attribuer des gestes |
-| Système | Mises à jour, Vérifier et signaler un problème, Accès et entités, Maintenance à distance, Quitter l'appareil; Page HA Panel (pour tous les écrans) |
+| Commandes locales (en haut) | vue dédiée : thermostat, commuter les relais, minuteurs locaux – fonctionne sans HA |
+| Tableau de bord et apparence | *Apparence* : clair/sombre, thème, mode nuit, zoom, barre de titre · *Utilisation* : son tactile, volume, zone tactile, animations, bouton retour |
+| Écran | *Sans contact* : extinction automatique, éteint après · *Réveiller et garder éveillé* : toucher, proximité · *Luminosité* |
+| Économiseur d’écran | afficher l’économiseur maintenant |
+| Utilisateurs et modes | choisir le mode et l’utilisateur (si configuré) |
+| Activités en direct et badges | notifications ouvertes, sourdine, son, position, directions de balayage, barre lumineuse, badges en direct |
+| Gestes et boutons | enregistrer et attribuer des gestes, affectation des boutons |
+| Système | connexion et infos, mise à jour, langue, maintenance (reconnecter, redémarrages, cache), avancé (Android, adb, journal) |
+
+Mêmes sections et noms que HA Panel dans Home Assistant. Les écrans larges affichent la liste à gauche et la section à droite, les petits d’abord la liste.
+
+</details>
+
+<a id="local-controls"></a>
+<details>
+<summary>Commandes locales (thermostat, relais, minuteurs)</summary>
+
+Vue dédiée à tout ce qui fonctionne sur l’écran sans Home Assistant : **thermostat** (s’il est activé dans HA), **relais** libres à commuter (nom et icône de l’interrupteur dans HA ; masquer sous *Matériel et présence › Relais et entrées › Dans les commandes locales* ; le relais du thermostat apparaît comme *Chauffage*) et **minuteurs** locaux (+1 min, Arrêter, démarrage rapide 1–30 min). S’ouvre depuis la première ligne des réglages, l’action de geste/bouton *Ouvrir les commandes locales*, le chemin `/<dashboard>/__local`, ou seule après une minute sans HA (thermostat activé et option correspondante). La roue dentée et *Programme* suivent le verrouillage de *Réglages sur l’écran*.
 
 </details>
 

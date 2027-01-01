@@ -36,7 +36,7 @@ Name, Symbol, Farbe und Zeitplan gelten für alle Displays; was ein Modus umstel
 <a id="switch"></a>
 
 - **Benutzer und Modi › Jetzt** (auch *Übersicht*): *Aktiver Modus*, optional *Zurück zu Standard* in 1, 3 oder 8 Stunden.
-- **Am Display**: Einstellungsseite › Bildschirm › Modus, oder eine Taste/Geste mit *Modus*.
+- **Am Display**: Einstellungsseite › Benutzer und Modi, oder eine Taste/Geste mit *Modus*.
 - **Entität**: Auswahl *Modus* des Displays, z. B. im Dashboard.
 - **Zeitplan**: ein Zeitplan-Helfer am Modus; beginnt ein Block, schaltet der Modus ein, an seinem Ende zurück zu Standard.
 - **Automation**:

@@ -27,7 +27,7 @@ Probado con **Shelly BLU H&T** y **SwitchBot Meter**. Otros sensores Bluetooth c
 | menos clics del relé | **Umbral de conmutación** mayor |
 | el sensor integrado marca de más | **Corrección de temperatura** en *Hardware y presencia › Sensores y cámara* |
 | calentar menos en vacaciones | **Ausente** hasta cancelarlo |
-| que la calefacción siga si HA no está | **Autónomo sin HA** |
+| que la calefacción siga si HA no está | **Mostrar controles locales si HA no está disponible** |
 | el mismo horario en varias pantallas | icono copiar de la tarjeta |
 
 ## En detalle
@@ -42,7 +42,7 @@ La pantalla regula la calefacción localmente, incluso sin HA, usando el sensor 
 
 El umbral de conmutación evita conmutaciones frecuentes: un valor mayor implica menos conmutaciones pero más variación de temperatura. La calefacción se enciende como máximo una vez por minuto y se apaga de inmediato.
 
-**Funcionamiento** (tarjeta *Ahora*): Horario sigue el plan semanal; Confort, Eco, Noche y Ausente mantienen su temperatura hasta volver a Horario. *Todos ausentes* y *Todos en horario* valen para todas las pantallas con termostato. «Sin HA» muestra solo el termostato tras un minuto sin HA.
+**Funcionamiento** (tarjeta *Ahora*): Horario sigue el plan semanal; Confort, Eco, Noche y Ausente mantienen su temperatura hasta volver a Horario. *Todos ausentes* y *Todos en horario* valen para todas las pantallas con termostato. *Mostrar controles locales si HA no está disponible* abre los [controles locales](Display-Settings.es.md#local-controls) en la pantalla tras un minuto sin HA (termostato, relés, temporizadores).
 
 La **corrección de temperatura** (−10 a +10 °C) se aplica al sensor elegido y solo en el termostato. Para el sensor integrado es mejor usar la [corrección de temperatura en Hardware y presencia › Sensores y cámara](Features.md#hardware): también se aplica al sensor en HA. Ambas se suman.
 

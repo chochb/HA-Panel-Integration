@@ -27,7 +27,7 @@ Getest met **Shelly BLU H&T** en **SwitchBot Meter**. Andere Bluetooth-sensoren 
 | minder relaisklikken | grotere **Schakeldrempel** |
 | de ingebouwde sensor meet te warm | **Temperatuurcorrectie** onder *Hardware en aanwezigheid › Sensoren en camera* |
 | minder verwarmen tijdens vakantie | **Afwezig** tot opheffen |
-| dat verwarmen doorgaat als HA uit is | **Zelfstandig zonder HA** |
+| dat verwarmen doorgaat als HA uit is | **Lokale bediening tonen als HA uitvalt** |
 | hetzelfde schema op meerdere displays | kopieerpictogram van de kaart |
 
 ## In detail
@@ -42,7 +42,7 @@ Het display regelt de verwarming lokaal, ook zonder HA, met de gekozen sensor en
 
 De schakeldrempel voorkomt voortdurend schakelen: een grotere waarde betekent minder schakelen maar grotere temperatuurschommelingen. De verwarming schakelt hooguit één keer per minuut in en direct uit.
 
-**Werking** (kaart *Nu*): Schema volgt het weekplan; Comfort, Eco, Nacht en Afwezig houden hun temperatuur tot weer Schema wordt gekozen. *Allemaal afwezig* en *Allemaal op schema* gelden voor alle displays met thermostaat. „Zonder HA” toont na één minuut zonder HA alleen nog de thermostaat.
+**Werking** (kaart *Nu*): Schema volgt het weekplan; Comfort, Eco, Nacht en Afwezig houden hun temperatuur tot weer Schema wordt gekozen. *Allemaal afwezig* en *Allemaal op schema* gelden voor alle displays met thermostaat. *Lokale bediening tonen als HA uitvalt* opent na één minuut zonder HA de [lokale bediening](Display-Settings.nl.md#local-controls) op het display (thermostaat, relais, timers).
 
 De **temperatuurcorrectie** (−10 tot +10 °C) geldt voor de gekozen sensor en alleen in de thermostaat. Gebruik voor de ingebouwde sensor liever de [temperatuurcorrectie onder Hardware en aanwezigheid › Sensoren en camera](Features.md#hardware): die geldt ook voor de sensor in HA. Beide tellen op.
 

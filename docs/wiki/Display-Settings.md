@@ -29,7 +29,7 @@ On the display: swipe right from the first view or tap the **gear** in the title
 | no tab bar | **Title bar** off; swipe to change views |
 | back to one view after the screen was off | **After waking** (Screen › *Wake and keep awake*) |
 | two fingers up to switch off the lights | automation on the *Swipe* event `up_2` (example below) |
-| a secret gesture | display settings page › *Gestures* › record and assign |
+| a secret gesture | display settings page › *Gestures and buttons* › record and assign |
 | to hit small buttons more easily | **Larger touch area** *Normal* or *Large* |
 | nobody to change settings at the wall | *System* › *Access and entities* › **Settings on the display** (see below) |
 
@@ -104,7 +104,7 @@ It applies to every way in (swipe, gear, gestures, buttons) and to the Android s
 <details>
 <summary>Restart display</summary>
 
-Display settings page › *System › Maintenance and advanced › Restart display*, or the gesture/button action *Restart display*. It runs on the display via local adb, so it also works without a connection to Home Assistant. **First use:** Android asks *“Allow USB debugging?”*: tick *Always allow from this computer* and tap *Allow* once. *Restart app* only restarts HA Panel.
+Display settings page › *System › Maintenance › Restart display*, or the gesture/button action *Restart display*. It runs on the display via local adb, so it also works without a connection to Home Assistant. **First use:** Android asks *“Allow USB debugging?”*: tick *Always allow from this computer* and tap *Allow* once. *Restart app* only restarts HA Panel.
 
 </details>
 
@@ -123,12 +123,30 @@ Display settings page › *System › Maintenance and advanced › Restart displ
 
 | Section | Contents |
 |---|---|
-| Screen | brightness, auto brightness, turn off automatically, proximity, touch, touch sound, touch area, animations |
-| Appearance | light/dark, theme, zoom, title bar |
-| Thermostat | presets, schedule, sensor, stand-alone without HA |
-| Notifications | open notifications, mute, sound, position, swipe directions, glow bar, live badges |
-| Gestures | record gestures and assign them |
-| System | Updates, Check and report issues, Access and entities, Remote maintenance, Leave device; HA Panel page (for all displays) |
+| Local controls (top) | own view: thermostat, switch relays, local timers – works without HA |
+| Dashboard and appearance | *Appearance*: light/dark, theme, night mode, zoom, title bar · *Operation*: touch sound, volume, touch area, animations, back button |
+| Screen | *Without touch*: turn off automatically, off after · *Wake and keep awake*: touch, proximity · *Brightness* |
+| Screensaver | show the screensaver now |
+| Users and modes | choose mode and user (when set up) |
+| Live activities and badges | open notifications, mute, sound, position, swipe directions, glow bar, live badges |
+| Gestures and buttons | record and assign gestures, button assignments |
+| System | connection and info, update, language, maintenance (reconnect, restarts, cache), advanced (Android, adb, log) |
+
+Same sections and names as HA Panel in Home Assistant. Wide displays show the list on the left and the section on the right, small ones the list first.
+
+</details>
+
+<a id="local-controls"></a>
+<details>
+<summary>Local controls (thermostat, relays, timers)</summary>
+
+Own view for everything that runs on the display without Home Assistant. Only what the display has is shown:
+
+- **Thermostat**, when it is turned on in HA: target temperature, mode, *Schedule*.
+- **Relays**: one row per free relay to switch it. Name and icon come from the switch in HA. Hide one under *Hardware and presence › Relays and inputs › In local controls*. The thermostat's relay is shown as *Heating* and cannot be switched here. NSPanel Pro Gen2 relays are missing, only the integration switches them.
+- **Timers**: running local timers with *+1 min* and *Stop*, quick start 1–30 min or *Other…*. These timers run in the app and are reported to HA as soon as it is reachable.
+
+Open it from the top row of the settings page, the gesture/button action *Open local controls*, a button with the navigation path `/<dashboard>/__local`, or automatically: with the thermostat on and *Show local controls when HA is down*, it opens after one minute without HA and closes when HA is back. Controls always work; the gear and *Schedule* follow the lock under *Settings on the display*.
 
 </details>
 

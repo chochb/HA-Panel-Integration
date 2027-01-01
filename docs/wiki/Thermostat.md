@@ -27,7 +27,7 @@ Tested with **Shelly BLU H&T** and **SwitchBot Meter**. Other Bluetooth sensors 
 | fewer relay clicks | larger **Switching threshold** |
 | the built-in sensor reads too warm | **Temperature correction** under *Hardware and presence › Sensors and camera* |
 | to heat less while on holiday | **Away** until cancelled |
-| heating to keep working when HA is down | **Standalone without HA** |
+| heating to keep working when HA is down | **Show local controls when HA is down** |
 | the same plan on several displays | copy icon of the card |
 
 ## In detail
@@ -42,7 +42,7 @@ The display regulates heating locally, even without HA, using the selected senso
 
 The switching threshold prevents frequent toggling: a larger value means fewer switches but wider temperature variation. Heating switches on at most once a minute and switches off immediately.
 
-**Mode** (card *Now*): Schedule follows the weekly plan; Comfort, Eco, Night and Away hold their temperature until Schedule is chosen again. *All away* and *All on schedule* apply to every display with a thermostat. “Without HA” shows only the thermostat after one minute without HA.
+**Mode** (card *Now*): Schedule follows the weekly plan; Comfort, Eco, Night and Away hold their temperature until Schedule is chosen again. *All away* and *All on schedule* apply to every display with a thermostat. *Show local controls when HA is down* opens the [local controls](Display-Settings.md#local-controls) on the display after one minute without HA (thermostat, relays, timers).
 
 **Temperature correction** (−10 to +10 °C) applies to the selected sensor and only within the thermostat. For the built-in sensor, prefer the [temperature correction under Hardware and presence › Sensors and camera](Features.md#hardware): it also applies to the sensor in HA. Both together add up.
 

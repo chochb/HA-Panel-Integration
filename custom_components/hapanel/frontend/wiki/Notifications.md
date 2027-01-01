@@ -130,7 +130,7 @@ Without `timeout` and `end_when`, a live activity ends 8 hours after its last up
 <a id="voice-timers"></a>
 <a id="timers"></a>
 
-Every display has a timer list (`timer_list.<display>_timers`, Home Assistant 2026.12+). All timers go there: voice (*“Set a pizza timer for 5 minutes”*), gesture or key *Start timer*, the display's settings page, `timer_list.create_timer` and `hapanel.start_timer`. They also show in timer cards and on phones. Without a timer list or connection the app runs a local timer.
+Every display has a timer list (`timer_list.<display>_timers`, Home Assistant 2026.12+). All timers go there: voice (*“Set a pizza timer for 5 minutes”*), gesture or key *Start timer*, `timer_list.create_timer` and `hapanel.start_timer`. They also show in timer cards and on phones. Without a timer list or connection the app runs a local timer.
 
 ![Area Timer in HA Panel](../images/wiki/timer-setup.jpg)
 
@@ -263,6 +263,6 @@ Special messages: `clear_notification` (with `data.tag`), `command_screen_on`, `
 <details>
 <summary>Settings on the display and entities</summary>
 
-On the display: settings page › **Notifications** (position, distance to the edge, swipe directions, sound, display time, glow bar style). In HA: switch *Mute notifications*, sensor *Notifications* (number of open ones).
+On the display: settings page › **Live activities and badges** (position, distance to the edge, swipe directions, sound, display time, glow bar style). In HA: switch *Mute notifications*, sensor *Notifications* (number of open ones).
 
 </details>

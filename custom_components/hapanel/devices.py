@@ -188,7 +188,8 @@ class DeviceHub:
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "sendspin", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "saver", "density", "screen", "adb_wanted", "adb_port", "adb_minutes", "order", "on_device", "off_device", "wizards")
+                    "saver", "density", "screen", "adb_wanted", "adb_port", "adb_minutes", "order", "on_device", "off_device", "wizards",
+                    "local_hidden")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -502,8 +503,12 @@ class DeviceHub:
             self.hass.async_create_task(self._push_target(dev_id))
         if not net.get("mac"):
             self.hass.async_create_task(self.async_learn_mac(dev_id))
+        # Funktionen abgewählt → sofort
         if entry.get("off"):
             self.push_features(dev_id)
+        elif entry.get("local_hidden") or (entry.get("hardware") or {}).get("relays"):
+            # ab 3.3.4a1: Name/Symbol der Relais für die Lokale Steuerung, nach der Anmeldeantwort
+            self.hass.async_create_task(self._push_features_later(dev_id))
         if entry.get("thermostat"):
             self.push_thermostat(dev_id)
         if entry.get("voice"):
@@ -716,10 +721,48 @@ class DeviceHub:
         send = self.online.get(dev_id)
         if send is not None:
             off = list((self.devices.get(dev_id) or {}).get("off") or [])
-            send({"type": "set_features", "off": off})
+            # ab 3.3.4a1: Lokale Steuerung am Display – ausgeblendete Relais, Name und Symbol der Schalter aus HA
+            send({"type": "set_features", "off": off, "local": self.local_relays(dev_id)})
             # ab 2.1.1: deselected camera must not keep running without its switch (App 2.37 knows set_camera)
             if "camera" in off and (self.hw.get(dev_id) or {}).get("cam_on"):
                 send({"type": "set_camera", "enabled": False})
+
+    async def _push_features_later(self, dev_id: str) -> None:
+        await asyncio.sleep(1)
+        self.push_features(dev_id)
+
+    def local_relays(self, dev_id: str) -> dict[str, Any]:
+        """Relais für die Lokale Steuerung der App (ab 3.3.4a1): ausgeblendete Relais und Name/Symbol der Schalter."""
+        from homeassistant.helpers import entity_registry as er
+        dev = self.devices.get(dev_id) or {}
+        reg = er.async_get(self.hass)
+        names: dict[str, str] = {}
+        icons: dict[str, str] = {}
+        hw = dev.get("hardware")
+        count = int(hw.get("relays") or 0) if isinstance(hw, dict) else 0
+        for n in range(1, count + 1):
+            key = f"relay_{n}"
+            eid = reg.async_get_entity_id("switch", DOMAIN, f"{dev_id}_{key}")
+            st = self.hass.states.get(eid) if eid else None
+            ent = reg.async_get(eid) if eid else None
+            name = st.attributes.get("friendly_name") if st else None
+            if isinstance(name, str) and name:
+                names[key] = name
+            icon = (ent.icon if ent else None) or (st.attributes.get("icon") if st else None)
+            if isinstance(icon, str) and icon:
+                icons[key] = icon
+        return {"hidden": list(dev.get("local_hidden") or []), "names": names, "icons": icons}
+
+    async def async_set_local_hidden(self, dev_id: str, hidden: list[str]) -> None:
+        """Relais in der Lokalen Steuerung ausblenden (ab 3.3.4a1)."""
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        dev["local_hidden"] = sorted({str(f) for f in hidden if str(f).startswith("relay_")})
+        self._save()
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        self.push_features(dev_id)
 
     async def async_set_off(self, dev_id: str, off: list[str]) -> None:
         """Funktionen abwählen (HP-086): Entitäten verschwinden (SIGNAL_PROVIDERS), die App bekommt die Liste."""

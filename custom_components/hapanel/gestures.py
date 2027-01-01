@@ -22,7 +22,7 @@ import re
 from typing import Any
 
 # ab 0.61.0b3: „service“ entfällt; vorhandene werden beim Laden verworfen
-ACTIONS = ("ha", "restart", "reboot", "settings", "home", "reconnect", "saver", "screen_off", "screen", "mode", "person", "timer", "script", "entity", "toggle", "view", "dashboard",
+ACTIONS = ("ha", "restart", "reboot", "settings", "local", "home", "reconnect", "saver", "screen_off", "screen", "mode", "person", "timer", "script", "entity", "toggle", "view", "dashboard",
            "saver_next", "saver_prev", "saver_pause", "saver_close")
 # ab 3.2.9a12: eine Gestenliste für Dashboard und Bildschirmschoner. where = dashboard (Standard), saver, both.
 # Im Schoner gibt es nur einzelnes Wischen (1–3 Finger) und Doppeltippen, denn einfaches Tippen weckt immer.

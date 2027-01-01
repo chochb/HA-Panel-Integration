@@ -2179,5 +2179,10 @@
   "Leer = automatisch (Music Assistant im Heimnetz finden). Sonst Adresse, z. B. 192.168.1.5:8927.": "Prázdne = automaticky (nájsť Music Assistant v domácej sieti). Inak adresa, napr. 192.168.1.5:8927.",
   "verbunden mit {0}": "pripojené k {0}",
   "automatisch": "automaticky",
-  "Musik-Player {0}": "Hudobný prehrávač {0}"
+  "Musik-Player {0}": "Hudobný prehrávač {0}",
+  "App: Lokale Steuerung öffnen": "Aplikácia: otvoriť lokálne ovládanie",
+  "Bei HA-Ausfall Lokale Steuerung zeigen": "Pri výpadku HA zobraziť lokálne ovládanie",
+  "Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard.": "Po minúte bez HA displej otvorí lokálne ovládanie (termostat, relé, časovače). Keď sa HA vráti, prejde späť na dashboard.",
+  "In Lokaler Steuerung": "V lokálnom ovládaní",
+  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Dlaždica na spínanie na displeji, aj bez HA. Názov a ikona pochádzajú zo spínača v HA."
 }

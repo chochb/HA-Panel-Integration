@@ -134,7 +134,7 @@ const G_BASE = [["tap", "Tippen"], ["long", "Lang drücken"], ["left", "Wischen 
   ["fromleft", "Vom linken Rand"], ["fromright", "Vom rechten Rand"], ["fromtop", "Vom oberen Rand"], ["frombottom", "Vom unteren Rand"]];
 const G_ACTIONS = [["ha", "Nur Ereignis an HA (Automation)"], ["entity", "Entität öffnen"], ["toggle", "Entität umschalten"], ["script", "Skript ausführen"],
   ["view", "Ansicht öffnen"], ["dashboard", "Dashboard öffnen"],
-  ["saver", "App: Bildschirmschoner"], ["screen", "App: Bildschirm an/aus"], ["screen_off", "App: Bildschirm aus"], ["mode", "App: Modus wählen"], ["person", "App: Benutzer wechseln"], ["timer", "App: Timer starten"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"],
+  ["saver", "App: Bildschirmschoner"], ["screen", "App: Bildschirm an/aus"], ["screen_off", "App: Bildschirm aus"], ["mode", "App: Modus wählen"], ["person", "App: Benutzer wechseln"], ["timer", "App: Timer starten"], ["home", "App: Startansicht"], ["settings", "App: Einstellungen öffnen"], ["local", "App: Lokale Steuerung öffnen"],
   ["reconnect", "App: Neu verbinden"], ["restart", "App: Neu starten"], ["reboot", "Display: Neu starten"],
   // ab 3.2.9a12: nur im Bildschirmschoner (Gesten mit „Gilt im: Schoner“)
   ["saver_next", "Nächstes Foto"], ["saver_prev", "Voriges Foto"], ["saver_pause", "Diashow anhalten/fortsetzen"], ["saver_close", "Zum Dashboard"]];
@@ -4408,6 +4408,16 @@ class HaPanelPanel extends HTMLElement {
       }, used);
       const row = this._row(this._labels.FEATURE_NAMES[f] || f, opts, ...((f === "input_1" || f === "buttons") && on ? [goKeys(), tg] : [tg]));
       (ioF.includes(f) ? io : sens).content.append(row);
+      // ab 3.3.4a1: freies Relais als Kachel in der Lokalen Steuerung der App (Gen2: nur die Integration schaltet per adb)
+      if (f.startsWith("relay_") && on && !used && d.model !== "NSPanelProGen2") {
+        const hidden = new Set(d.local_hidden || []);
+        io.content.append(this._sub(this._row(this._t("In Lokaler Steuerung"),
+          this._t("Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA."),
+          this._toggle(!hidden.has(f), (x) => {
+            if (x) hidden.delete(f); else hidden.add(f);
+            this._call({ type: "hapanel/config/local", device_id: d.id, hidden: [...hidden] });
+          }))));
+      }
       // ab 3.1.1b6 (HA-Panel#53): Korrektur des eingebauten Temperatursensors direkt unter seinem Schalter
       if (f === "temperature" && on) { const tr = this._r(d, "temp_offset"); if (tr) sens.content.append(this._sub(tr)); }
     }
@@ -4501,7 +4511,8 @@ class HaPanelPanel extends HTMLElement {
     h.append(...[].concat(this._sensorPicker(d, t.sensor, (v) => set("sensor", v))));
     h.append(this._sub(this._row(this._t("Korrektur"), this._t("Wird zum Messwert des gewählten Sensors addiert, z. B. −0,8 °C, wenn er zu warm misst; gilt am Display auch ohne HA. Für den eingebauten Sensor besser die Temperaturkorrektur unter Hardware › Sensoren nutzen: sie gilt auch für den Sensor in HA. Beide zusammen addieren sich."),
       this._num(t.temp_offset ?? 0, { step: 0.1, min: -10, max: 10, unit: "°C" }, (x) => set("temp_offset", x)))));
-    h.append(this._ck(this._row(this._t("Ohne HA"), this._t("Nach 1 Minute ohne HA: Dashboard aus, nur Thermostat (Startseite) und Einstellungsseite"),
+    // ab 3.3.4a1: ohne HA öffnet die App die Lokale Steuerung (Thermostat, Relais, Timer) statt des Ersatz-Dashboards
+    h.append(this._ck(this._row(this._t("Bei HA-Ausfall Lokale Steuerung zeigen"), this._t("Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard."),
       this._toggle(t.offline_front, (on) => set("offline_front", on))), "thermostat.offline_front"));
     // Karte „Zeitplan und Temperaturen“: Farbpunkte wie die Balken
     const sched = this._card(this._t("Zeitplan und Temperaturen"), { help: this._t("Voreinstellungen, die der Zeitplan und „Abwesend“ verwenden") });
@@ -4825,7 +4836,7 @@ class HaPanelPanel extends HTMLElement {
       "badges.weather_path": c("Tippen auf Wetter", "Seite"), "badges.timer_tap": t("Tippen auf den Timer"), "badges.timer_card": c("Tippen auf den Timer", "Karte"),
       "badges.timer_path": c("Tippen auf den Timer", "Seite"),
       "thermostat.schedule": t("Zeitplan"), "thermostat.presets": t("Temperaturen"), "thermostat.default": t("Außerhalb der Zeitplan-Blöcke"),
-      "thermostat.hysteresis": t("Schaltschwelle ±"), "thermostat.offline_front": t("Ohne HA eigenständig"), "thermostat.*": t("Thermostat"),
+      "thermostat.hysteresis": t("Schaltschwelle ±"), "thermostat.offline_front": t("Bei HA-Ausfall Lokale Steuerung zeigen"), "thermostat.*": t("Thermostat"),
       "battery.enabled": t("Akkuautomatik"), "battery.start": t("Laden ein bei"), "battery.stop": t("Laden aus bei"), "battery.method": t("Laden steuern über"),
       "battery.switch": t("Steckdose"), "battery.offline_on": t("Bei Trennung einschalten"), "battery.offline_min": c("Bei Trennung einschalten", "Nach"),
       "gestures.list": t("Gesten"), "gestures.keys": t("Tasten"),

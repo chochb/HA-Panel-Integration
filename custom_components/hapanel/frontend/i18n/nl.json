@@ -2179,5 +2179,10 @@
   "Leer = automatisch (Music Assistant im Heimnetz finden). Sonst Adresse, z. B. 192.168.1.5:8927.": "Leeg = automatisch (Music Assistant in het thuisnetwerk zoeken). Anders een adres, bijv. 192.168.1.5:8927.",
   "verbunden mit {0}": "verbonden met {0}",
   "automatisch": "automatisch",
-  "Musik-Player {0}": "Muziekspeler {0}"
+  "Musik-Player {0}": "Muziekspeler {0}",
+  "App: Lokale Steuerung öffnen": "App: lokale bediening openen",
+  "Bei HA-Ausfall Lokale Steuerung zeigen": "Lokale bediening tonen als HA uitvalt",
+  "Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard.": "Na één minuut zonder HA opent het display de lokale bediening (thermostaat, relais, timers). Komt HA terug, dan gaat het terug naar het dashboard.",
+  "In Lokaler Steuerung": "In lokale bediening",
+  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Tegel om het op het display te schakelen, ook zonder HA. Naam en pictogram komen van de schakelaar in HA."
 }

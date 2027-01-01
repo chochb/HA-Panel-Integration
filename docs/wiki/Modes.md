@@ -36,7 +36,7 @@ Name, icon, colour and schedule are shared by all displays; what a mode changes 
 <a id="switch"></a>
 
 - **Users and modes › Current** (also *Overview*): *Active mode*, optionally *Back to Standard* in 1, 3 or 8 hours.
-- **On the display**: settings page › Screen › Mode, or a button or gesture set to *Mode*.
+- **On the display**: settings page › Users and modes, or a button or gesture set to *Mode*.
 - **Entity**: select *Mode* of the display, e.g. in a dashboard.
 - **Schedule**: a schedule helper on the mode; a block starting switches the mode on, its end back to Standard.
 - **Automation**:

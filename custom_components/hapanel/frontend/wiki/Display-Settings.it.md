@@ -123,12 +123,24 @@ Pagina impostazioni del display › *Sistema › Manutenzione e avanzate › Ria
 
 | Sezione | Contenuto |
 |---|---|
-| Schermo | luminosità, luminosità automatica, spegnimento automatico, avvicinamento, tocco, suono al tocco, area di tocco, animazioni |
-| Aspetto | chiaro/scuro, tema, zoom, barra del titolo |
-| Termostato | preimpostazioni, programma, sensore, autonomo senza HA |
-| Notifiche | notifiche aperte, silenzia, suono, posizione, direzioni di scorrimento, barra luminosa, badge live |
-| Gesti | registrare e assegnare gesti |
-| Sistema | Aggiornamenti, Controlla e segnala errori, Accesso ed entità, Manutenzione remota, Lasciare il dispositivo; Pagina HA Panel (per tutti i display) |
+| Controlli locali (in alto) | vista propria: termostato, commutare relè, timer locali – funziona senza HA |
+| Dashboard e aspetto | *Aspetto*: chiaro/scuro, tema, modalità notte, zoom, barra del titolo · *Utilizzo*: suono al tocco, volume, area di tocco, animazioni, pulsante indietro |
+| Schermo | *Senza tocco*: spegnimento automatico, spento dopo · *Risveglio e mantenere attivo*: tocco, prossimità · *Luminosità* |
+| Salvaschermo | mostra il salvaschermo ora |
+| Utenti e modalità | scegliere modalità e utente (se configurati) |
+| Attività live e badge | notifiche aperte, silenzia, suono, posizione, direzioni di scorrimento, barra luminosa, badge live |
+| Gesti e tasti | registrare e assegnare gesti, assegnazione tasti |
+| Sistema | connessione e info, aggiornamento, lingua, manutenzione (riconnetti, riavvii, cache), avanzate (Android, adb, registro) |
+
+Stesse sezioni e nomi di HA Panel in Home Assistant. I display larghi mostrano l’elenco a sinistra e la sezione a destra, quelli piccoli prima l’elenco.
+
+</details>
+
+<a id="local-controls"></a>
+<details>
+<summary>Controlli locali (termostato, relè, timer)</summary>
+
+Vista propria per tutto ciò che funziona sul display senza Home Assistant: **termostato** (se attivato in HA), **relè** liberi da commutare (nome e icona dall’interruttore in HA; nascondere in *Hardware e presenza › Relè e ingressi › Nei controlli locali*; il relè del termostato appare come *Riscaldamento*) e **timer** locali (+1 min, Stop, avvio rapido 1–30 min). Si apre dalla prima riga delle impostazioni, con l’azione gesto/tasto *Apri controlli locali*, con il percorso `/<dashboard>/__local` o da sola dopo un minuto senza HA (termostato attivo e opzione corrispondente). L’ingranaggio e *Programma* seguono il blocco di *Impostazioni sul display*.
 
 </details>
 

@@ -27,7 +27,7 @@ Testé avec **Shelly BLU H&T** et **SwitchBot Meter**. Les autres capteurs Bluet
 | moins de clics du relais | **Seuil de commutation** plus grand |
 | le capteur intégré indique trop chaud | **Correction de température** sous *Matériel et présence › Capteurs et caméra* |
 | chauffer moins pendant les vacances | **Absent** jusqu’à annulation |
-| que le chauffage continue quand HA est arrêté | **Autonome sans HA** |
+| que le chauffage continue quand HA est arrêté | **Afficher les commandes locales si HA est indisponible** |
 | le même programme sur plusieurs écrans | icône copier de la carte |
 
 ## En détail
@@ -42,7 +42,7 @@ Le panneau régule le chauffage localement, même sans HA, avec le capteur et le
 
 Le seuil de commutation évite les changements fréquents : une valeur plus élevée réduit leur fréquence mais augmente les variations. Le chauffage s’active au plus une fois par minute et se coupe immédiatement.
 
-**Fonctionnement** (carte *Maintenant*) : Programme suit le programme hebdomadaire ; Confort, Éco, Nuit et Absent gardent leur température jusqu’au retour à Programme. *Tous absents* et *Tous sur programme* valent pour tous les écrans avec thermostat. « Sans HA » affiche uniquement le thermostat après une minute sans HA.
+**Fonctionnement** (carte *Maintenant*) : Programme suit le programme hebdomadaire ; Confort, Éco, Nuit et Absent gardent leur température jusqu’au retour à Programme. *Tous absents* et *Tous sur programme* valent pour tous les écrans avec thermostat. *Afficher les commandes locales si HA est indisponible* ouvre les [commandes locales](Display-Settings.fr.md#local-controls) sur l’écran après une minute sans HA (thermostat, relais, minuteurs).
 
 La **correction de température** (−10 à +10 °C) s'applique au capteur choisi et seulement dans le thermostat. Pour le capteur intégré, préférez la [correction de température sous Matériel et présence › Capteurs et caméra](Features.md#hardware) : elle s'applique aussi au capteur dans HA. Les deux s'additionnent.
 

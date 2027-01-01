@@ -1301,7 +1301,10 @@ async def test_hw_entities(hass: HomeAssistant, hass_ws_client) -> None:
     assert reg.async_get_entity_id("binary_sensor", "hapanel", "hw_charging") is None
     await device.send_json({"id": 2, "type": "hapanel/device/state", "device_id": "hw",
                             "hw": {"lux": 12.5, "proximity": True, "temperature": 21.3, "humidity": 45, "relays": [False, True], "inputs": [False]}})
-    assert (await device.receive_json())["success"]
+    msg = await device.receive_json()
+    while (msg.get("event") or {}).get("type") == "set_features":  # ab 3.3.4a1: Relaisnamen für die Lokale Steuerung
+        msg = await device.receive_json()
+    assert msg["success"]
     await hass.async_block_till_done()
     assert hass.states.get(ids["temperature"]).state == "21.3"
     assert hass.states.get(ids["proximity"]).state == "on"

@@ -130,7 +130,7 @@ Ohne `timeout` und `end_when` endet eine Live-Aktivität 8 Stunden nach dem letz
 <a id="voice-timers"></a>
 <a id="timers"></a>
 
-Jedes Display hat eine Timer-Liste (`timer_list.<display>_timers`, ab Home Assistant 2026.12). Alle Timer landen dort: Sprache (*„Stell einen Pizza-Timer auf 5 Minuten“*), Geste oder Taste *Timer starten*, die Einstellungsseite am Display, `timer_list.create_timer` und `hapanel.start_timer`. Sie erscheinen auch in Timer-Karten und auf Handys. Ohne Timer-Liste oder Verbindung läuft ein lokaler Timer in der App.
+Jedes Display hat eine Timer-Liste (`timer_list.<display>_timers`, ab Home Assistant 2026.12). Alle Timer landen dort: Sprache (*„Stell einen Pizza-Timer auf 5 Minuten“*), Geste oder Taste *Timer starten*, `timer_list.create_timer` und `hapanel.start_timer`. Sie erscheinen auch in Timer-Karten und auf Handys. Ohne Timer-Liste oder Verbindung läuft ein lokaler Timer in der App.
 
 ![Bereich Timer in HA Panel](../images/wiki/timer-setup.de.jpg)
 
@@ -263,6 +263,6 @@ Sondernachrichten: `clear_notification` (mit `data.tag`), `command_screen_on`, `
 <details>
 <summary>Einstellungen am Display und Entitäten</summary>
 
-Am Display: Einstellungsseite › **Mitteilungen** (Position, Abstand zum Rand, Wischrichtungen, Ton, Anzeigedauer, Stil der Leuchtleiste). In HA: Schalter *Mitteilungen stumm*, Sensor *Mitteilungen* (Anzahl offener).
+Am Display: Einstellungsseite › **Live-Aktivitäten und Badges** (Position, Abstand zum Rand, Wischrichtungen, Ton, Anzeigedauer, Stil der Leuchtleiste). In HA: Schalter *Mitteilungen stumm*, Sensor *Mitteilungen* (Anzahl offener).
 
 </details>

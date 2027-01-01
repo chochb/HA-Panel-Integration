@@ -30,7 +30,7 @@ PANEL_JS = "hapanel-panel.js"
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
-    for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_sendspin, ws_config_thermostat, ws_device_thermostat, ws_device_update,
+    for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_sendspin, ws_config_local, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_voice_preview, ws_config_speaker_test, ws_config_timer_sources, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_wizard, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_device_ambient_media, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
@@ -87,6 +87,7 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "relays": int(hw.get("relays") or 0),
         "features": features(hub, dev_id),
         "off": list(dev.get("off") or []),
+        "local_hidden": list(dev.get("local_hidden") or []),
         "thermostat": thermostat.config(dev),
         "thermo_state": (hub.hw.get(dev_id) or {}).get("thermo"),
         # ab 0.48.0: Hinweise der Sensor-Überwachung {ble_missing|sensor_area: Platzhalter}
@@ -408,6 +409,21 @@ async def ws_config_sendspin(hass: HomeAssistant, connection: websocket_api.Acti
     except DeviceError as err:
         code = websocket_api.ERR_INVALID_FORMAT if err.key == "sendspin_server_invalid" else websocket_api.ERR_NOT_FOUND
         connection.send_error(msg["id"], code, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/local", vol.Required("device_id"): str,
+                                  vol.Required("hidden"): [str]})
+@websocket_api.async_response
+async def ws_config_local(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ab 3.3.4a1: Relais in der Lokalen Steuerung am Display aus-/einblenden."""
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_local_hidden(msg["device_id"], msg["hidden"])
+    except DeviceError as err:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
         return
     connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
 

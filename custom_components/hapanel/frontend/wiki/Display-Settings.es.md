@@ -123,12 +123,24 @@ Página de ajustes de la pantalla › *Sistema › Mantenimiento y avanzado › 
 
 | Sección | Contenido |
 |---|---|
-| Pantalla | brillo, brillo automático, apagado automático, acercamiento, toque, sonido al tocar, área táctil, animaciones |
-| Apariencia | claro/oscuro, tema, zoom, barra de título |
-| Termostato | preajustes, horario, sensor, autónomo sin HA |
-| Notificaciones | notificaciones abiertas, silencio, sonido, posición, direcciones de deslizamiento, barra luminosa, insignias en vivo |
-| Gestos | grabar y asignar gestos |
-| Sistema | Actualizaciones, Comprobar e informar de errores, Acceso y entidades, Mantenimiento remoto, Dejar el dispositivo; Página de HA Panel (para todas las pantallas) |
+| Controles locales (arriba) | vista propia: termostato, conmutar relés, temporizadores locales – funciona sin HA |
+| Panel y apariencia | *Apariencia*: claro/oscuro, tema, modo noche, zoom, barra de título · *Manejo*: sonido táctil, volumen, área táctil, animaciones, botón atrás |
+| Pantalla | *Sin tocar*: apagado automático, apagar tras · *Despertar y mantener activo*: toque, proximidad · *Brillo* |
+| Salvapantallas | mostrar el salvapantallas ahora |
+| Usuarios y modos | elegir modo y usuario (si está configurado) |
+| Actividades en vivo y badges | notificaciones abiertas, silencio, sonido, posición, direcciones de deslizamiento, barra luminosa, insignias en vivo |
+| Gestos y botones | grabar y asignar gestos, asignación de botones |
+| Sistema | conexión e info, actualización, idioma, mantenimiento (reconectar, reinicios, caché), avanzado (Android, adb, registro) |
+
+Mismas secciones y nombres que HA Panel en Home Assistant. Las pantallas anchas muestran la lista a la izquierda y la sección a la derecha; las pequeñas, primero la lista.
+
+</details>
+
+<a id="local-controls"></a>
+<details>
+<summary>Controles locales (termostato, relés, temporizadores)</summary>
+
+Vista propia para todo lo que funciona en la pantalla sin Home Assistant: **termostato** (si está activado en HA), **relés** libres para conmutar (nombre e icono del interruptor en HA; ocultar en *Hardware y presencia › Relés y entradas › En controles locales*; el relé del termostato aparece como *Calefacción*) y **temporizadores** locales (+1 min, Parar, inicio rápido 1–30 min). Se abre desde la primera fila de los ajustes, con la acción de gesto/botón *Abrir controles locales*, con la ruta `/<dashboard>/__local` o sola tras un minuto sin HA (termostato activado y la opción correspondiente). El engranaje y *Horario* siguen el bloqueo de *Ajustes en la pantalla*.
 
 </details>
 

@@ -2179,5 +2179,10 @@
   "Leer = automatisch (Music Assistant im Heimnetz finden). Sonst Adresse, z. B. 192.168.1.5:8927.": "Vide = automatique (trouver Music Assistant sur le réseau domestique). Sinon une adresse, p. ex. 192.168.1.5:8927.",
   "verbunden mit {0}": "connecté à {0}",
   "automatisch": "automatique",
-  "Musik-Player {0}": "Lecteur de musique {0}"
+  "Musik-Player {0}": "Lecteur de musique {0}",
+  "App: Lokale Steuerung öffnen": "App: ouvrir les commandes locales",
+  "Bei HA-Ausfall Lokale Steuerung zeigen": "Afficher les commandes locales si HA est indisponible",
+  "Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard.": "Après une minute sans HA, l’écran ouvre les commandes locales (thermostat, relais, minuteurs). Quand HA revient, il retourne au tableau de bord.",
+  "In Lokaler Steuerung": "Dans les commandes locales",
+  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Tuile pour le commuter sur l’écran, même sans HA. Le nom et l’icône viennent de l’interrupteur dans HA."
 }

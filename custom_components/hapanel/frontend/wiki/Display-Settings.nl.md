@@ -123,12 +123,24 @@ Instellingenpagina van het display › *Systeem › Onderhoud en geavanceerd ›
 
 | Onderdeel | Inhoud |
 |---|---|
-| Scherm | helderheid, automatische helderheid, automatisch uitschakelen, nadering, aanraking, aanraakgeluid, aanraakgebied, animaties |
-| Uiterlijk | licht/donker, thema, zoom, titelbalk |
-| Thermostaat | presets, schema, sensor, zelfstandig zonder HA |
-| Meldingen | open meldingen, dempen, geluid, positie, veegrichtingen, lichtbalk, live-badges |
-| Gebaren | gebaren opnemen en toewijzen |
-| Systeem | Updates, Controleren en fouten melden, Toegang en entiteiten, Onderhoud op afstand, Apparaat verlaten; HA Panel-pagina (voor alle displays) |
+| Lokale bediening (boven) | eigen weergave: thermostaat, relais schakelen, lokale timers – werkt zonder HA |
+| Dashboard en uiterlijk | *Uiterlijk*: licht/donker, thema, nachtmodus, zoom, titelbalk · *Bediening*: tikgeluid, volume, tikvlak, animaties, terugknop |
+| Scherm | *Zonder aanraking*: automatisch uit, uit na · *Wekken en wakker houden*: aanraking, nabijheid · *Helderheid* |
+| Schermbeveiliging | schermbeveiliging nu tonen |
+| Gebruikers en modi | modus en gebruiker kiezen (indien ingesteld) |
+| Live-activiteiten en badges | open meldingen, dempen, geluid, positie, veegrichtingen, lichtbalk, live-badges |
+| Gebaren en knoppen | gebaren opnemen en toewijzen, knoptoewijzing |
+| Systeem | verbinding en info, update, taal, onderhoud (opnieuw verbinden, herstarts, cache), geavanceerd (Android, adb, logboek) |
+
+Dezelfde onderdelen en namen als HA Panel in Home Assistant. Brede displays tonen de lijst links en het onderdeel rechts, kleine eerst de lijst.
+
+</details>
+
+<a id="local-controls"></a>
+<details>
+<summary>Lokale bediening (thermostaat, relais, timers)</summary>
+
+Eigen weergave voor alles wat zonder Home Assistant op het display draait: **thermostaat** (als die in HA aan staat), vrije **relais** om te schakelen (naam en pictogram van de schakelaar in HA; verbergen onder *Hardware en aanwezigheid › Relais en ingangen › In lokale bediening*; het relais van de thermostaat staat er als *Verwarming*) en lokale **timers** (+1 min, Stop, snelstart 1–30 min). Te openen via de bovenste regel van de instellingen, de gebaar-/knopactie *Lokale bediening openen*, het navigatiepad `/<dashboard>/__local`, of vanzelf na één minuut zonder HA (thermostaat aan en bijbehorende optie). Het tandwiel en *Schema* volgen de vergrendeling van *Instellingen op het display*.
 
 </details>
 
