@@ -2194,5 +2194,6 @@
   "Bildschirm dafür einschalten": "Encender la pantalla para ello",
   "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Apagado: el control local aparece cuando alguien despierta la pantalla. Encendido: la pantalla se enciende enseguida, también de noche.",
   "Was zeigt das Display, wenn Home Assistant ausfällt?": "¿Qué muestra la pantalla si Home Assistant falla?",
-  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "El control local maneja termostato, relés y temporizadores directamente en la pantalla. Puede abrirse solo si HA falla."
+  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "El control local maneja termostato, relés y temporizadores directamente en la pantalla. Puede abrirse solo si HA falla.",
+  "Fällt Home Assistant aus, laufen Thermostat, Relais und Timer am Display weiter. Die Lokale Steuerung zeigt sie dann, statt eines Dashboards ohne Daten.": "Si Home Assistant falla, el termostato, los relés y los temporizadores siguen funcionando en la pantalla. Los controles locales los muestran en lugar de un panel sin datos."
 }

@@ -2194,5 +2194,6 @@
   "Bildschirm dafür einschalten": "Zapnúť kvôli tomu obrazovku",
   "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Vypnuté: lokálne ovládanie sa zobrazí, až keď niekto displej zobudí. Zapnuté: obrazovka sa zapne hneď, aj v noci.",
   "Was zeigt das Display, wenn Home Assistant ausfällt?": "Čo má displej zobraziť, keď Home Assistant vypadne?",
-  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "Lokálne ovládanie ovláda termostat, relé a časovače priamo na displeji. Pri výpadku sa môže otvoriť samo."
+  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "Lokálne ovládanie ovláda termostat, relé a časovače priamo na displeji. Pri výpadku sa môže otvoriť samo.",
+  "Fällt Home Assistant aus, laufen Thermostat, Relais und Timer am Display weiter. Die Lokale Steuerung zeigt sie dann, statt eines Dashboards ohne Daten.": "Keď Home Assistant vypadne, termostat, relé a časovače na displeji bežia ďalej. Lokálne ovládanie ich potom zobrazí namiesto dashboardu bez údajov."
 }

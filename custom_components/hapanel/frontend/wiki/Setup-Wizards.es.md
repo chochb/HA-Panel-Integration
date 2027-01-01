@@ -13,7 +13,7 @@ Los asistentes te guían paso a paso por las funciones grandes. Muestran las mis
 
 | Asistente | Pasos |
 |---|---|
-| Ajustes básicos de la pantalla | Nombre y habitación, Panel, Apariencia, Pantalla, Funciones, Actualizaciones |
+| Ajustes básicos de la pantalla | Nombre y habitación, Panel, Apariencia, Pantalla, Funciones, Sin HA, Actualizaciones |
 | Salvapantallas | Cuándo, Fondo, Fotos o Vista del panel, Contenido, Tocar y deslizar |
 | Usuarios y modos | Usuarios, Modos, En la pantalla, Cambiar, Probar |
 | Presencia | Sensores, Efecto, Probar |

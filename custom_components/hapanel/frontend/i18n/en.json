@@ -2194,5 +2194,6 @@
   "Bildschirm dafür einschalten": "Turn the screen on for it",
   "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Off: the local controls appear once someone wakes the display. On: the screen turns on right away, even at night.",
   "Was zeigt das Display, wenn Home Assistant ausfällt?": "What should the display show when Home Assistant is down?",
-  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "The local controls operate thermostat, relays and timers right on the display. They can open on their own when HA is down."
+  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "The local controls operate thermostat, relays and timers right on the display. They can open on their own when HA is down.",
+  "Fällt Home Assistant aus, laufen Thermostat, Relais und Timer am Display weiter. Die Lokale Steuerung zeigt sie dann, statt eines Dashboards ohne Daten.": "If Home Assistant goes down, thermostat, relays and timers keep running on the display. The local controls then show them instead of a dashboard without data."
 }
