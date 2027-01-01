@@ -2,7 +2,13 @@
 
 When nobody touches the display, it shows a clock, photos or a dashboard page. A touch brings the dashboard back.
 
-![Screensaver: clock, photos, weather behind glass](../images/screens/screensaver.jpg)
+![Screensaver with clock, appointments, weather and playback](../images/wiki/a/a-saver.webp)
+
+1. **Clock**, here analogue; set it up under *Contents › Clock*.
+2. **Events & to-dos**: appointments and open to-dos from the calendars and lists you pick.
+3. **Weather** with the date; the same weather picks the matching photo.
+4. **Playback**: what is playing right now, with its cover.
+5. **Photos** in the background, here a weather photo. Alternatives: black or a dashboard view.
 
 ## Set it up
 

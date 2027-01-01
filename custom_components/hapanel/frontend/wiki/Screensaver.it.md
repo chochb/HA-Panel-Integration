@@ -2,7 +2,13 @@
 
 Quando nessuno tocca il display, mostra un orologio, foto o una pagina della plancia. Un tocco riporta la plancia.
 
-![Salvaschermo: orologio, foto, meteo dietro il vetro](../images/screens/screensaver.jpg)
+![Salvaschermo con orologio, appuntamenti, meteo e riproduzione](../images/wiki/a/a-saver.webp)
+
+1. **Orologio**, qui analogico; si imposta in *Contenuti › Orologio*.
+2. **Appuntamenti e attività**: appuntamenti e attività aperte dai calendari e dalle liste scelti.
+3. **Meteo** con la data; lo stesso meteo sceglie la foto adatta.
+4. **Riproduzione**: cosa sta suonando ora, con la copertina.
+5. **Foto** sullo sfondo, qui una foto meteo. In alternativa: nero o una vista della plancia.
 
 ## Configurazione
 
