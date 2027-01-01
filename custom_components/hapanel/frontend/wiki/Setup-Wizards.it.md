@@ -13,7 +13,7 @@ Le procedure guidate ti accompagnano passo passo nelle funzionalità principali.
 
 | Procedura | Passi |
 |---|---|
-| Impostazioni di base del display | Nome e stanza, Plancia, Aspetto, Schermo, Funzionalità, Senza HA, Aggiornamenti |
+| Impostazioni di base del display | Nome e stanza, Plancia, Aspetto, Schermo, Funzionalità, Senza HA, Telecamere, Aggiornamenti |
 | Salvaschermo | Quando, Sfondo, Foto o Vista della plancia, Contenuti, Tocco e scorrimento |
 | Utenti e modalità | Utenti, Modalità, Sul display, Cambia, Prova |
 | Presenza | Sensori, Effetto, Prova |

@@ -70,7 +70,7 @@ CARDS: dict[str, dict[str, tuple[str, ...]]] = {
 # Einstellung entweder in CARDS oder hier steht – neue Einstellungen müssen sich für eine Seite entscheiden.
 NEVER: dict[str, tuple[str, ...]] = {
     "settings": ("web_cards",  # ab 3.2.4: hängt an der Hardware des Displays
-                 "adb", "restart_app", "reboot", "reset_ignored", "problems", "bt_proxy", "sendspin", "update_channel", "screen", "saver",
+                 "adb", "restart_app", "reboot", "reset_ignored", "problems", "bt_proxy", "sendspin", "webrtc", "update_channel", "screen", "saver",
                  "android_settings", "temp_offset", "settings_access", "settings_pin", "app_update", "auto_mode_source",
                  "adb_port"),
     "saver": ("enabled", "gesture_actions"),  # gesture_actions ab 3.2.9a12 in der Gestenliste

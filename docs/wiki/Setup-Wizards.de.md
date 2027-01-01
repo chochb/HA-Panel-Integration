@@ -13,7 +13,7 @@ Assistenten führen Schritt für Schritt durch die großen Funktionen. Sie zeige
 
 | Assistent | Schritte |
 |---|---|
-| Display-Grundeinstellungen | Name und Raum, Dashboard, Aussehen, Bildschirm, Funktionen, Ohne HA, Updates |
+| Display-Grundeinstellungen | Name und Raum, Dashboard, Aussehen, Bildschirm, Funktionen, Ohne HA, Kameras, Updates |
 | Bildschirmschoner | Wann, Hintergrund, Fotos oder Dashboard-Seite, Inhalte, Tippen und Wischen |
 | Benutzer und Modi | Benutzer, Modi, Am Display, Umschalten, Ausprobieren |
 | Anwesenheit | Melder, Wirkung, Ausprobieren |

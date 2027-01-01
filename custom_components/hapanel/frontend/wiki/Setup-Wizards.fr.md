@@ -13,7 +13,7 @@ Les assistants vous guident pas à pas à travers les grandes fonctions. Ils aff
 
 | Assistant | Étapes |
 |---|---|
-| Réglages de base de l’écran | Nom et pièce, Tableau de bord, Apparence, Écran, Fonctions, Sans HA, Mises à jour |
+| Réglages de base de l’écran | Nom et pièce, Tableau de bord, Apparence, Écran, Fonctions, Sans HA, Caméras, Mises à jour |
 | Écran de veille | Quand, Arrière-plan, Photos ou Vue du tableau de bord, Contenus, Toucher et balayer |
 | Utilisateurs et modes | Utilisateurs, Modes, Sur l’écran, Basculer, Essayer |
 | Présence | Capteurs, Effet, Essayer |

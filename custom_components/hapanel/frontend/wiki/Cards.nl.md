@@ -41,7 +41,7 @@ HA Panel tekent **213 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 | een kaarttype hieronder staat | wordt het native getekend, zoals in de browser |
 | een optie onder *Partly* staat | werkt ze met de beperking uit de notitie |
 | een optie onder *Ignored* staat | heeft ze geen zin op een wanddisplay en geeft ze geen bevinding |
-| het livebeeld van een camera een paar seconden achterloopt | open de camera op volledig scherm, tik op het verbindingsbadge en kies **WebRTC** (app 3.4.11b3 en later, bèta). Het beeld is dan vrijwel live. HLS blijft de standaard. De WebRTC-module (een paar MB) wordt één keer van GitHub gedownload en vóór gebruik gecontroleerd. De *compatibiliteitsmodus* helpt bij een vervormd beeld. Geen intercom |
+| het livebeeld van een camera een paar seconden achterloopt | schakel [*Live camerabeeld (WebRTC)*](Display-Settings.nl.md#camera-live-view-webrtc) in voor het display, open dan de camera op volledig scherm, tik op het verbindingsbadge en kies **WebRTC** (app 3.4.12b3 en later, bèta). Het beeld is dan vrijwel live. HLS blijft de standaard. De WebRTC-module (een paar MB) wordt één keer van GitHub gedownload en vóór gebruik gecontroleerd. De *compatibiliteitsmodus* helpt bij een vervormd beeld. Geen intercom |
 | een kaart ontbreekt | open een [kaartverzoek](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) of zie [Kaarten bijdragen](Contributing-Cards.md) |
 
 ## In detail

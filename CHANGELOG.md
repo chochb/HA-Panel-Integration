@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.4b3
+
+Beta. Based on 3.3.4b2. Goes with app 3.4.12b3.
+
+### New features
+
+- **WebRTC per display:** new switch *Camera live view (WebRTC)* (config page › Hardware, entity in the device, off by default). Turning it off deletes the module on the display; *Load now* and *Delete* handle the module on its own. Displays that already use WebRTC report it and stay on.
+- **Basic settings wizard:** new step *Cameras* asks whether the display should use WebRTC.
+- **Wiki:** *Display settings › Camera live view (WebRTC)*, wizard step and camera card page in all languages.
+
 ## 3.3.4b2
 
 Beta. Based on 3.3.4b1. Goes with app 3.4.12b2.

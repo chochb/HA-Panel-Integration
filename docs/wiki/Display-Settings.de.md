@@ -150,6 +150,20 @@ Hin kommst du über die oberste Zeile der Einstellungsseite, die Gesten-/Tastena
 
 </details>
 
+<a id="camera-live-view-webrtc"></a>
+<details>
+<summary>Kamera-Livebild (WebRTC)</summary>
+
+Kameras laufen standardmäßig über HLS: klappt auf jedem Display und in jedem Netz, das Bild ist aber 2–3 Sekunden verzögert. Mit **WebRTC** ist es praktisch live (ab App 3.4.12b3).
+
+- Einschalten je Display unter *Hardware und Anwesenheit › Kamera-Livebild (WebRTC)*, in der App unter *Einstellungen › Hardware*, mit der Schalter-Entität *Kamera-Livebild (WebRTC)* oder im Assistenten *Display-Grundeinstellungen* (Schritt *Kameras*). Ab Werk aus.
+- Beim Einschalten lädt das Display einmal ein geprüftes Modul aus dem GitHub-Release (7–12 MB, geprüft gegen die Prüfsumme in der App). *Jetzt laden* holt es sofort, sonst kommt es beim ersten Gebrauch.
+- Dann eine Kamera im Vollbild öffnen, die Verbindungs-Pille oben links antippen und *WebRTC* wählen (bei verzerrtem Bild *WebRTC-Kompatibilitätsmodus*). Die Wahl gilt je Kamera und Display. HLS bleibt Standard, klappt WebRTC nicht, geht es mit HLS weiter.
+- Ausschalten löscht das Modul; *Löschen* gibt den Speicher frei, ohne WebRTC auszuschalten (es lädt bei Bedarf neu). Beides wirkt ganz nach dem nächsten App-Neustart.
+- Kameras, die nur WebRTC anbieten (z. B. manche Klingeln), brauchen es eingeschaltet. Braucht etwa 50–100 MB mehr Speicher, solange ein WebRTC-Bild läuft; kein Gegensprechen.
+
+</details>
+
 <details>
 <summary>Gesten-Ereignisse und ein Beispiel</summary>
 

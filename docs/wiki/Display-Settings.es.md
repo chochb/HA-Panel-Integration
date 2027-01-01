@@ -144,6 +144,20 @@ Vista propia para todo lo que funciona en la pantalla sin Home Assistant: **term
 
 </details>
 
+<a id="camera-live-view-webrtc"></a>
+<details>
+<summary>Imagen en vivo de cámara (WebRTC)</summary>
+
+Por defecto las cámaras usan HLS: funciona en cualquier pantalla y red, pero la imagen va 2–3 segundos retrasada. Con **WebRTC** es prácticamente en vivo (app 3.4.12b3 o posterior).
+
+- Se activa por pantalla en *Hardware y presencia › Imagen en vivo de cámara (WebRTC)*, en la app en *Ajustes › Hardware*, con la entidad interruptor *Imagen en vivo de cámara (WebRTC)* o en el asistente *Ajustes básicos de la pantalla* (paso *Cámaras*). Desactivado por defecto.
+- Al activarlo, la pantalla descarga una vez un módulo verificado de la versión de GitHub (7–12 MB, comprobado con la suma de control de la app). *Descargar ahora* lo trae al momento; si no, llega la primera vez que se necesita.
+- Después abre una cámara a pantalla completa, toca la píldora de conexión arriba a la izquierda y elige *WebRTC* (o *modo de compatibilidad WebRTC* si la imagen sale distorsionada). La elección se guarda por cámara y pantalla. HLS sigue siendo el predeterminado y, si WebRTC falla, vuelve a HLS.
+- Desactivarlo elimina el módulo; *Eliminar* libera el espacio sin desactivar WebRTC (se vuelve a descargar cuando haga falta). Ambos tienen efecto completo tras el próximo reinicio de la app.
+- Las cámaras que solo ofrecen WebRTC (p. ej. algunos timbres) lo necesitan activado. Usa unos 50–100 MB más de memoria mientras se ve una imagen WebRTC; sin intercomunicador.
+
+</details>
+
 <details>
 <summary>Eventos de gesto y un ejemplo</summary>
 

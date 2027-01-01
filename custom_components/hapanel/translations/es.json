@@ -433,6 +433,9 @@
       "sendspin": {
         "name": "Reproductor de música (Sendspin)"
       },
+      "webrtc": {
+        "name": "Imagen en vivo de cámara (WebRTC)"
+      },
       "relay": {
         "name": "Relé {n}"
       },

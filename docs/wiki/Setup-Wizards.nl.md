@@ -13,7 +13,7 @@ Assistenten leiden je stap voor stap door de grote functies. Ze tonen dezelfde r
 
 | Assistent | Stappen |
 |---|---|
-| Basisinstellingen van het display | Naam en ruimte, Dashboard, Uiterlijk, Scherm, Functies, Zonder HA, Updates |
+| Basisinstellingen van het display | Naam en ruimte, Dashboard, Uiterlijk, Scherm, Functies, Zonder HA, Camera's, Updates |
 | Schermbeveiliging | Wanneer, Achtergrond, Foto’s of Dashboardweergave, Inhoud, Tikken en vegen |
 | Gebruikers en modi | Gebruikers, Modi, Op het display, Omschakelen, Uitproberen |
 | Aanwezigheid | Sensoren, Effect, Uitproberen |

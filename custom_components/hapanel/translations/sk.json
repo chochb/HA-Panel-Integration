@@ -433,6 +433,9 @@
       "sendspin": {
         "name": "Hudobný prehrávač (Sendspin)"
       },
+      "webrtc": {
+        "name": "Živý obraz z kamery (WebRTC)"
+      },
       "relay": {
         "name": "Relé {n}"
       },

@@ -31,7 +31,7 @@ const WIKI_RAW = "https://raw.githubusercontent.com/chochb/HA-Panel-Integration/
 const WIKI_PAGES = { "Modi": "Modes", "Bildschirm": "Screen", "Ohne Berührung": "Screen#timing", "Aufwecken und wach halten": "Screen#wake", "Helligkeit": "Screen#brightness",
   "Bildschirmschoner": "Screensaver", "Fotos": "Screensaver#photos", "Dashboard-Seite": "Screensaver", "Inhalte": "Screensaver#contents", "Tippen und Wischen im Schoner": "Screensaver#touch", "Thermostat": "Thermostat",
   "Temperaturen": "Thermostat#schedule", "Zeitplan": "Thermostat#schedule", "Zeitplan und Temperaturen": "Thermostat#schedule", "Heizung und Sensor": "Thermostat#thermostat", "Live-Badges": "Notifications#live-badges", "Timer": "Notifications#timers", "Blueprints": "Notifications#blueprint", "Timer starten": "Notifications#timers", "Welche Timer": "Notifications#timers", "Am Ende": "Notifications#timers", "Live-Aktivitäten": "Notifications#live-badges", "Badges im Dashboard": "Notifications#live-badges", "Mitteilungen aus Home Assistant": "Notifications#blueprint", "Anwesenheit": "Presence",
-  "Akkuautomatik": "Battery-Automation", "Akku": "Battery-Automation", "Sprachassistent": "Features#voice", "Hardware": "Features#hardware", "Relais und Eingänge": "Features#hardware", "Lokale Steuerung": "Display-Settings#local-controls", "Sensoren und Kamera": "Features#hardware", "Bluetooth": "Features#hardware", "Dashboard": "Display-Settings#dashboard", "Aussehen": "Display-Settings#dashboard", "Pop-ups": "Display-Settings#dashboard", "Bedienung": "Display-Settings#dashboard", "Webinhalte": "Display-Settings#dashboard",
+  "Akkuautomatik": "Battery-Automation", "Akku": "Battery-Automation", "Sprachassistent": "Features#voice", "Hardware": "Features#hardware", "Relais und Eingänge": "Features#hardware", "Lokale Steuerung": "Display-Settings#local-controls", "Kamera-Livebild (WebRTC)": "Display-Settings#camera-live-view-webrtc", "Sensoren und Kamera": "Features#hardware", "Bluetooth": "Features#hardware", "Dashboard": "Display-Settings#dashboard", "Aussehen": "Display-Settings#dashboard", "Pop-ups": "Display-Settings#dashboard", "Bedienung": "Display-Settings#dashboard", "Webinhalte": "Display-Settings#dashboard",
   "Gesten": "Display-Settings#gestures", "Gesten und Tasten": "Display-Settings#gestures", "Fernwartung": "Stargate-and-Uninstall#remote-maintenance",
   "Ansicht": "Display-Settings#view", "HA-Panel-Seite": "Display-Settings#view", "Zugriff und Entitäten": "Display-Settings#local-settings-access",
   "Prüfen und Fehler melden": "Troubleshooting", "Gerät verlassen": "Stargate-and-Uninstall",
@@ -1817,7 +1817,7 @@ class HaPanelPanel extends HTMLElement {
     return {
       overview: () => this._areaOverview(d), dash: () => this._areaDash(d), screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
       timer: () => [[...this._timer(d)], []], badges: () => [[...this._liveBadges(d), this._bpCard()], []], voice: () => [[this._voice(d)], []], gestures: () => [[...this._gestures(d)], []],
-      thermostat: () => this._thermostat(d), hardware: () => { const [io, sens, bt, music] = this._features(d); return [[this._presence(d), io, this._offlineCard(d)], [sens, bt, music]]; },
+      thermostat: () => this._thermostat(d), hardware: () => { const [io, sens, bt, music] = this._features(d); return [[this._presence(d), io, this._offlineCard(d)], [sens, this._webrtcCard(d), bt, music]]; },
       battery: () => [this._battery(d) || [], []], system: () => this._areaSystem(d), modes: () => this._areaModes(d),
     }[area];
   }
@@ -2437,7 +2437,8 @@ class HaPanelPanel extends HTMLElement {
       badges: on(d.badges?.enabled !== false), voice: on(d.voice?.enabled),
       thermostat: d.thermostat?.enabled ? [d.thermo_state?.current != null ? `${d.thermo_state.current} °C` : null, d.thermo_state?.target != null ? this._t("Soll {0} °C", d.thermo_state.target) : null].filter(Boolean).join(" · ") || this._t("an") : this._t("aus"),
       hardware: [this._t("Anwesenheit {0}", on(d.presence?.enabled)), this._t("Bluetooth-Proxy {0}", this._txt(d, "bt_proxy") || "–"),
-        d.sendspin?.supported || d.sendspin?.enabled ? this._t("Musik-Player {0}", on(d.sendspin.enabled)) : null].filter(Boolean).join(" · "),
+        d.sendspin?.supported || d.sendspin?.enabled ? this._t("Musik-Player {0}", on(d.sendspin.enabled)) : null,
+        d.webrtc?.supported || d.webrtc?.enabled ? this._t("WebRTC {0}", on(d.webrtc.enabled)) : null].filter(Boolean).join(" · "),
       battery: on(d.battery_auto?.enabled),
       modes: ((md) => (md && md.dev === d.id ? (md.modes.find((m) => m.id === md.states?.[d.id]?.id)?.name || md.standard) : null))(this._modeData),
       system: [this._t("Kanal {0}", this._labels.CHANNEL_LABEL[d.settings?.update_channel?.value] || "–"), `adb ${this._txt(d, "adb") || "–"}`].join(" · "),
@@ -4439,6 +4440,40 @@ class HaPanelPanel extends HTMLElement {
       { help: this._t("Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.") },
       this._toggle(!!o.wake, (x) => set({ offline_wake: x })))));
     return c;
+  }
+
+  // ab 3.3.4b3 (App 3.4.12b3): Kamera-Livebild über WebRTC je Display; Modul von GitHub laden/löschen
+  _webrtcLabel(d) {
+    const w = d.webrtc || {};
+    if (!w.enabled) return this._t("aus");
+    const st = w.state || {};
+    if (!d.online) return this._t("an");
+    return { ready: this._t("Modul geladen ({0} MB)", (st.size_mb || 0).toLocaleString(this._language)), loading: this._t("lädt Modul …"),
+      error: this._t("Laden fehlgeschlagen"), missing: this._t("Modul lädt bei Bedarf") }[st.module] || this._t("an");
+  }
+
+  _webrtcCard(d) {
+    const w = d.webrtc || {};
+    const st = w.state || {};
+    const card = this._card(this._t("Kamera-Livebild (WebRTC)"), { help: this._t("WebRTC zeigt Kameras im Vollbild fast ohne Verzögerung (HLS: 2–3 s). Dafür lädt das Display einmal ein geprüftes Modul (7–12 MB) von GitHub.") });
+    if (!w.supported && !w.enabled) {
+      card.content.append(this._el("div", { class: "muted" }, this._t("Braucht App 3.4.12b3 oder neuer.")));
+      return card;
+    }
+    const set = (changes) => this._call({ type: "hapanel/config/webrtc", device_id: d.id, ...changes });
+    card.content.append(this._row(this._t("WebRTC"), {
+      help: this._t("An: das Display lädt das Modul und bietet WebRTC im Vollbild der Kamera an (Verbindungs-Pille oben links). Aus: nur HLS, das Modul wird gelöscht."),
+      status: this._webrtcLabel(d) }, this._toggle(!!w.enabled, (x) => set({ enabled: x }))));
+    if (st.module === "error" && st.error) card.content.append(this._sub(this._el("div", { class: "err" }, st.error)));
+    if (d.online && (w.enabled || st.module === "ready")) {
+      const btn = st.module === "ready"
+        ? this._el("button", { class: "t", onclick: () => set({ action: "delete" }) }, this._t("Löschen"))
+        : this._el("button", { class: "t", disabled: st.module === "loading", onclick: () => set({ action: "download" }) }, this._t("Jetzt laden"));
+      card.content.append(this._sub(this._row(this._t("Modul"), {
+        help: this._t("Löschen gibt den Speicher frei; bei eingeschaltetem WebRTC lädt das Display es beim nächsten Gebrauch neu. Wirkt ganz nach dem nächsten App-Neustart."),
+        status: st.module === "ready" ? `${(st.size_mb || 0).toLocaleString(this._language)} MB` : null }, btn)));
+    }
+    return card;
   }
 
   // ab 3.3.3b2 (App 3.4.11b2): Display als Sendspin-Player für Music Assistant (synchrone Wiedergabe)
@@ -6852,7 +6887,7 @@ class HaPanelPanel extends HTMLElement {
     const offNames = (d.off || []).filter((f) => (d.features || []).includes(f)).map((f) => this._labels.FEATURE_NAMES[f] || f);
     const all = [
       { key: "basic", icon: "mdi:tablet-dashboard", color: "var(--blue-color, #2196f3)", title: N.basic, sub: this._t("Name, Dashboard, Aussehen, Bildschirm, Funktionen"),
-        cards: [["dash", this._t("Dashboard")], ["dash", this._t("Aussehen")], ["screen", this._t("Ohne Berührung")], ["screen", this._t("Aufwecken und wach halten")], ["screen", this._t("Helligkeit")], ["hardware", this._t("Lokale Steuerung")]],
+        cards: [["dash", this._t("Dashboard")], ["dash", this._t("Aussehen")], ["screen", this._t("Ohne Berührung")], ["screen", this._t("Aufwecken und wach halten")], ["screen", this._t("Helligkeit")], ["hardware", this._t("Lokale Steuerung")], ["hardware", this._t("Kamera-Livebild (WebRTC)")]],
         live: () => [[this._t("Verbindung"), d.online ? this._t("verbunden") : this._t("getrennt")], [this._t("Dashboard"), txt("dashboard")], [this._t("Theme"), txt("theme")],
           [this._t("Hell/Dunkel"), this._labels.MODE_LABEL[d.settings?.theme_mode?.value] || txt("theme_mode")], [this._t("Bildschirm"), txt("screen")],
           [this._t("Helligkeit"), (() => { const st = this._st(d, "screen"); return st?.state === "on" && st.attributes.brightness != null ? `${Math.round(st.attributes.brightness / 2.55)} %` : null; })()],
@@ -6879,6 +6914,9 @@ class HaPanelPanel extends HTMLElement {
           { id: "offline", title: this._t("Ohne HA"), q: this._t("Was zeigt das Display, wenn Home Assistant ausfällt?"),
             text: this._t("Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen."),
             rows: () => take("hardware", this._t("Lokale Steuerung")), sum: () => this._offlineLabel(d) },
+          { id: "webrtc", title: this._t("Kameras"), q: this._t("Sollen Kameras im Vollbild ohne Verzögerung laufen?"),
+            text: this._t("Standard ist HLS: läuft überall, aber 2–3 Sekunden verzögert. WebRTC zeigt das Bild fast sofort und braucht dafür ein Modul von GitHub (7–12 MB) und etwas mehr Speicher."),
+            rows: () => take("hardware", this._t("Kamera-Livebild (WebRTC)")), sum: () => this._t("WebRTC {0}", this._webrtcLabel(d)) },
           { id: "update", title: this._t("Updates"), q: this._t("Welche Updates soll das Display bekommen?"), text: this._t("Stabil: geprüfte Versionen. Beta: neue Funktionen früher, mit mehr Risiko. Installiert wird immer erst, wenn du es in Home Assistant startest."),
             rows: () => take("system", this._t("Updates")), sum: () => this._t("Kanal {0}", this._labels.CHANNEL_LABEL[d.settings?.update_channel?.value] || "–") }] },
       { key: "saver", icon: "mdi:image-multiple-outline", color: "var(--purple-color, #926bc7)", title: N.saver, sub: this._t("Wann, Hintergrund, Fotos, Inhalte, Gesten"), pane: "saver",
@@ -7016,7 +7054,8 @@ class HaPanelPanel extends HTMLElement {
         steps: { device: { why: this._t("Der Raum entscheidet, was „Licht an“ per Sprache schaltet, und er steht im Namen der Entitäten.") },
           screen: { img: "screen-states.svg", alt: this._t("Bildschirmzustände"), wiki: "Screen", why: this._t("Ein Display, das nachts hell leuchtet, stört. Mit Abschaltzeit und automatischer Helligkeit fällt es im Raum kaum auf.") },
           features: { wiki: "Features#hardware", why: this._t("Abgewählte Funktionen verschwinden samt ihren Entitäten aus Home Assistant. Das hält die Geräteseite übersichtlich.") },
-          offline: { wiki: "Display-Settings#local-controls", why: this._t("Fällt Home Assistant aus, laufen Thermostat, Relais und Timer am Display weiter. Die Lokale Steuerung zeigt sie dann, statt eines Dashboards ohne Daten.") } } },
+          offline: { wiki: "Display-Settings#local-controls", why: this._t("Fällt Home Assistant aus, laufen Thermostat, Relais und Timer am Display weiter. Die Lokale Steuerung zeigt sie dann, statt eines Dashboards ohne Daten.") },
+          webrtc: { wiki: "Display-Settings#camera-live-view-webrtc", why: this._t("Klingelt es, siehst du mit WebRTC sofort, wer vor der Tür steht, statt einige Sekunden später. Das Modul kommt nur auf Displays, auf denen du es einschaltest.") } } },
       saver: { short: this._t("Uhr, Fotos oder Wetter, wenn niemand das Display berührt."), img: "a/a-saver.webp", alt: this._t("Bildschirmschoner: Uhr, Fotos, bewegtes Wetter"), wiki: "Screensaver",
         lead: this._t("Wenn niemand das Display berührt, zeigt es statt des Dashboards eine Uhr, Fotos oder eine ruhige Dashboard-Seite. Eine Berührung bringt das Dashboard zurück."),
         points: [this._t("Das Wanddisplay wird zur Uhr oder zum Bilderrahmen, statt dauernd Schalter zu zeigen."),

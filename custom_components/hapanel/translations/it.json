@@ -433,6 +433,9 @@
       "sendspin": {
         "name": "Lettore musicale (Sendspin)"
       },
+      "webrtc": {
+        "name": "Immagine live della telecamera (WebRTC)"
+      },
       "relay": {
         "name": "Relè {n}"
       },

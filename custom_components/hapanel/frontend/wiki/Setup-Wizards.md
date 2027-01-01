@@ -13,7 +13,7 @@ Wizards guide you step by step through the big features. They show the same rows
 
 | Wizard | Steps |
 |---|---|
-| Basic display settings | Name and room, Dashboard, Appearance, Screen, Features, Without HA, Updates |
+| Basic display settings | Name and room, Dashboard, Appearance, Screen, Features, Without HA, Cameras, Updates |
 | Screensaver | When, Background, Photos or Dashboard view, Contents, Tap and swipe |
 | Users and modes | Users, Modes, On the display, Switch, Try it out |
 | Presence | Sensors, Effect, Try it out |

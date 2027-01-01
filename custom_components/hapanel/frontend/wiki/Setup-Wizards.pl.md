@@ -13,7 +13,7 @@ Asystenci prowadzą krok po kroku przez najważniejsze funkcje. Pokazują te sam
 
 | Asystent | Kroki |
 |---|---|
-| Podstawowe ustawienia wyświetlacza | Nazwa i pomieszczenie, Dashboard, Wygląd, Ekran, Funkcje, Bez HA, Aktualizacje |
+| Podstawowe ustawienia wyświetlacza | Nazwa i pomieszczenie, Dashboard, Wygląd, Ekran, Funkcje, Bez HA, Kamery, Aktualizacje |
 | Wygaszacz ekranu | Kiedy, Tło, Zdjęcia lub Widok dashboardu, Zawartość, Dotyk i przesuwanie |
 | Użytkownicy i tryby | Użytkownicy, Tryby, Na wyświetlaczu, Przełączanie, Wypróbuj |
 | Obecność | Czujniki, Działanie, Wypróbuj |

@@ -150,6 +150,20 @@ Open it from the top row of the settings page, the gesture/button action *Open l
 
 </details>
 
+<a id="camera-live-view-webrtc"></a>
+<details>
+<summary>Camera live view (WebRTC)</summary>
+
+By default cameras play over HLS: works on every display and network, but the picture is 2–3 seconds behind. With **WebRTC** it is practically live (app 3.4.12b3 and later).
+
+- Turn it on per display under *Hardware and presence › Camera live view (WebRTC)*, in the app under *Settings › Hardware*, with the switch entity *Camera live view (WebRTC)* or in the *Basic display settings* assistant (step *Cameras*). Off by default.
+- When turned on, the display downloads a verified module once from the GitHub release (7–12 MB, checked against the checksum built into the app). *Download now* fetches it right away, otherwise it loads the first time it is needed.
+- Then open a camera full screen, tap the connection pill at the top left and choose *WebRTC* (or *WebRTC compatibility mode* for a distorted picture). The choice is stored per camera and display. HLS stays the default, and if WebRTC fails the display falls back to HLS.
+- Turning it off deletes the module; *Delete* frees the storage without turning WebRTC off (it loads again when needed). Both take full effect after the next app restart.
+- Cameras that only offer WebRTC (e.g. some doorbells) need it turned on. Needs about 50–100 MB more memory while a WebRTC picture runs; no talkback.
+
+</details>
+
 <details>
 <summary>Gesture events and an example</summary>
 

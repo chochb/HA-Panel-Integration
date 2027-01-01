@@ -70,6 +70,16 @@ def sendspin_settings(dev: dict[str, Any]) -> dict[str, Any]:
     return {k: saved[k] if isinstance(saved.get(k), type(d)) else d for k, d in SENDSPIN_DEFAULTS.items()}
 
 
+# ab 3.3.4b3 (App 3.4.12b3): Kamera-Livebild über WebRTC je Display. Aus (Standard) = nur HLS; das Modul (~10 MB)
+# lädt die App beim Einschalten von GitHub und löscht es beim Ausschalten.
+WEBRTC_ACTIONS = ("download", "delete")
+
+
+def webrtc_enabled(dev: dict[str, Any]) -> bool:
+    own = dev.get("webrtc")
+    return bool(own.get("enabled")) if isinstance(own, dict) else False
+
+
 # ab 3.3.4b1: „Bei HA-Ausfall“ je Display – Dashboard bleibt oder Lokale Steuerung; wake = Bildschirm dafür einschalten.
 # Ohne eigene Einstellung gilt der alte Thermostat-Schalter offline_front (nur bei eingeschaltetem Thermostat).
 OFFLINE_MODES = ("dashboard", "local")
@@ -112,6 +122,8 @@ class DeviceHub:
         self.bt_proxy: dict[str, dict[str, Any]] = {}
         # ab 3.3.3b2 (App 3.4.11b2): Zustand des Sendspin-Players je Display {status, server, token} (nur im Speicher)
         self.sendspin: dict[str, dict[str, Any]] = {}
+        # ab 3.3.4b3 (App 3.4.12b3): WebRTC-Modul je Display {module: ready|missing|loading|error, size_mb, error} (nur im Speicher)
+        self.webrtc: dict[str, dict[str, Any]] = {}
         # ab 3.1.3b6 (Int#56): letzte „health“-Meldung je Display (sicherer Modus, Kartenfehler), für Diagnose
         self.health: dict[str, dict[str, Any]] = {}
         self.adb_hold: set[str] = set()
@@ -203,7 +215,7 @@ class DeviceHub:
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "sendspin", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
                     "saver", "density", "screen", "adb_wanted", "adb_port", "adb_minutes", "order", "on_device", "off_device", "wizards",
-                    "local_hidden", "offline")
+                    "local_hidden", "offline", "webrtc")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -318,6 +330,29 @@ class DeviceHub:
         send = self.online.get(dev_id)
         if send is not None:
             send({"type": "set_sendspin", **self.sendspin_config(dev_id)})
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+
+    def webrtc_config(self, dev_id: str) -> dict[str, Any]:
+        """Auftrag für die App (ab 3.3.4b3, App 3.4.12b3): WebRTC für Kameras ein/aus."""
+        return {"enabled": webrtc_enabled(self.devices.get(dev_id) or {})}
+
+    async def async_set_webrtc(self, dev_id: str, enabled: bool | None = None, action: str | None = None) -> None:
+        """WebRTC je Display ein/aus; action download|delete lädt oder löscht das Modul am Display (ohne Einstellung zu ändern)."""
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        if enabled is not None:
+            dev["webrtc"] = {"enabled": bool(enabled)}
+            self._save()
+        send = self.online.get(dev_id)
+        if send is not None:
+            msg: dict[str, Any] = {"type": "set_webrtc", **self.webrtc_config(dev_id)}
+            if action in WEBRTC_ACTIONS:
+                msg["action"] = action
+            send(msg)
+        elif action is not None:
+            raise DeviceError("device_offline", "Display not connected")
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     async def async_set_bt_proxy(self, dev_id: str, on: bool) -> None:
@@ -1516,6 +1551,7 @@ class DeviceHub:
         adb = state.pop("adb", None)
         btp = state.pop("bt_proxy", None)
         ssp = state.pop("sendspin", None)
+        wrt = state.pop("webrtc", None)
         health = state.pop("health", None)
         # ab 3.1.8b1 (Int#59, App 3.3.9b2): eigenes Aktivwort geladen? {url, ok, name, error}
         custom = state.pop("voice_custom", None)
@@ -1543,6 +1579,25 @@ class DeviceHub:
                 self._save()
             if self.sendspin.get(dev_id) != st:
                 self.sendspin[dev_id] = st
+                async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
+        if isinstance(wrt, dict):
+            # ab 3.3.4b3 (App 3.4.12b3): WebRTC-Modul; want = am Display in den Einstellungen umgeschaltet
+            wchg = False
+            want = wrt.get("want")
+            if isinstance(want, bool) and webrtc_enabled(dev) != want:
+                dev["webrtc"] = {"enabled": want}
+                wchg = True
+            module = wrt.get("module")
+            st = {"module": module if module in ("ready", "missing", "loading", "error") else "missing",
+                  "size_mb": round(float(wrt.get("size_mb") or 0), 1) if isinstance(wrt.get("size_mb"), (int, float)) else 0,
+                  "error": str(wrt.get("error") or "")[:200]}
+            if not dev.get("webrtc_seen"):
+                dev["webrtc_seen"] = True
+                wchg = True
+            if wchg:
+                self._save()
+            if self.webrtc.get(dev_id) != st or wchg:
+                self.webrtc[dev_id] = st
                 async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if isinstance(btp, dict):
             # ab 3.2.2b1 (App 3.4.2b3): Schalter „Bluetooth proxy“ am ESPHome-Gerät umgelegt → als Einstellung übernehmen

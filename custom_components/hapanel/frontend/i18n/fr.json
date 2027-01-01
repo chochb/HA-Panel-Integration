@@ -2195,5 +2195,22 @@
   "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Désactivé : la commande locale apparaît quand quelqu'un réveille l'écran. Activé : l'écran s'allume aussitôt, même la nuit.",
   "Was zeigt das Display, wenn Home Assistant ausfällt?": "Que doit afficher l'écran si Home Assistant tombe en panne ?",
   "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "La commande locale pilote thermostat, relais et minuteurs directement sur l'écran. Elle peut s'ouvrir d'elle-même en cas de panne.",
-  "Fällt Home Assistant aus, laufen Thermostat, Relais und Timer am Display weiter. Die Lokale Steuerung zeigt sie dann, statt eines Dashboards ohne Daten.": "Si Home Assistant tombe en panne, thermostat, relais et minuteurs continuent sur l’écran. Les commandes locales les affichent alors au lieu d’un tableau de bord sans données."
+  "Fällt Home Assistant aus, laufen Thermostat, Relais und Timer am Display weiter. Die Lokale Steuerung zeigt sie dann, statt eines Dashboards ohne Daten.": "Si Home Assistant tombe en panne, thermostat, relais et minuteurs continuent sur l’écran. Les commandes locales les affichent alors au lieu d’un tableau de bord sans données.",
+  "An: das Display lädt das Modul und bietet WebRTC im Vollbild der Kamera an (Verbindungs-Pille oben links). Aus: nur HLS, das Modul wird gelöscht.": "Activé : l'écran télécharge le module et propose WebRTC en plein écran de la caméra (pastille de connexion en haut à gauche). Désactivé : HLS uniquement, le module est supprimé.",
+  "Braucht App 3.4.12b3 oder neuer.": "Nécessite l'app 3.4.12b3 ou plus récente.",
+  "Jetzt laden": "Télécharger maintenant",
+  "Kamera-Livebild (WebRTC)": "Image en direct de la caméra (WebRTC)",
+  "Kameras": "Caméras",
+  "Klingelt es, siehst du mit WebRTC sofort, wer vor der Tür steht, statt einige Sekunden später. Das Modul kommt nur auf Displays, auf denen du es einschaltest.": "Quand on sonne, WebRTC vous montre tout de suite qui est à la porte, au lieu de quelques secondes plus tard. Le module n'est installé que sur les écrans où vous l'activez.",
+  "Laden fehlgeschlagen": "Échec du téléchargement",
+  "Löschen gibt den Speicher frei; bei eingeschaltetem WebRTC lädt das Display es beim nächsten Gebrauch neu. Wirkt ganz nach dem nächsten App-Neustart.": "Supprimer libère l'espace ; avec WebRTC activé, l'écran le télécharge à nouveau à la prochaine utilisation. Pleinement effectif après le prochain redémarrage de l'app.",
+  "Modul geladen ({0} MB)": "Module chargé ({0} Mo)",
+  "Modul lädt bei Bedarf": "Le module se télécharge au besoin",
+  "Modul": "Module",
+  "Sollen Kameras im Vollbild ohne Verzögerung laufen?": "Les caméras doivent-elles s'afficher en plein écran sans délai ?",
+  "Standard ist HLS: läuft überall, aber 2–3 Sekunden verzögert. WebRTC zeigt das Bild fast sofort und braucht dafür ein Modul von GitHub (7–12 MB) und etwas mehr Speicher.": "Par défaut HLS : fonctionne partout, mais avec 2 à 3 secondes de retard. WebRTC affiche l'image presque instantanément et nécessite un module de GitHub (7–12 Mo) et un peu plus de mémoire.",
+  "WebRTC zeigt Kameras im Vollbild fast ohne Verzögerung (HLS: 2–3 s). Dafür lädt das Display einmal ein geprüftes Modul (7–12 MB) von GitHub.": "WebRTC affiche les caméras en plein écran presque sans délai (HLS : 2–3 s). Pour cela, l'écran télécharge une fois un module vérifié (7–12 Mo) depuis GitHub.",
+  "WebRTC {0}": "WebRTC {0}",
+  "WebRTC": "WebRTC",
+  "lädt Modul …": "téléchargement du module …"
 }

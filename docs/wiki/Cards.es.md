@@ -41,7 +41,7 @@ HA Panel dibuja **213 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 | un tipo de tarjeta aparece abajo | se dibuja de forma nativa, como en el navegador |
 | una opción está en *Partly* | funciona con la limitación de la nota |
 | una opción está en *Ignored* | no tiene sentido en una pantalla de pared y no genera hallazgo |
-| la imagen en directo de una cámara va unos segundos por detrás | abre la cámara a pantalla completa, toca la insignia de conexión y elige **WebRTC** (app 3.4.11b3 o posterior, beta). La imagen pasa a ser prácticamente en directo. HLS sigue siendo el predeterminado. El módulo WebRTC (unos MB) se descarga una vez desde GitHub y se verifica antes de usarlo. El *modo de compatibilidad* ayuda con imágenes distorsionadas. Sin intercomunicador |
+| la imagen en directo de una cámara va unos segundos por detrás | activa [*Imagen en vivo de cámara (WebRTC)*](Display-Settings.es.md#camera-live-view-webrtc) para la pantalla, luego abre la cámara a pantalla completa, toca la insignia de conexión y elige **WebRTC** (app 3.4.12b3 o posterior, beta). La imagen pasa a ser prácticamente en directo. HLS sigue siendo el predeterminado. El módulo WebRTC (unos MB) se descarga una vez desde GitHub y se verifica antes de usarlo. El *modo de compatibilidad* ayuda con imágenes distorsionadas. Sin intercomunicador |
 | falta una tarjeta | abre una [solicitud de tarjeta](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) o mira [Contribuir tarjetas](Contributing-Cards.md) |
 
 ## En detalle

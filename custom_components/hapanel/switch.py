@@ -19,7 +19,7 @@ from homeassistant.util import dt as dt_util
 
 from . import config_entities
 from .const import DOMAIN
-from .devices import DeviceError, sendspin_settings
+from .devices import DeviceError, sendspin_settings, webrtc_enabled
 from .entity import DisplayEntity, HwEntity, async_setup_display_platform, hw_leds, hw_relays
 from .screen import ScreenEntity
 
@@ -27,7 +27,7 @@ from .screen import ScreenEntity
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     await async_setup_display_platform(hass, entry, async_add_entities,
                                        lambda hub, dev_id: [HeaderSwitch(hub, dev_id), AdbSwitch(hub, dev_id), MuteSwitch(hub, dev_id),
-                                                                     BtProxySwitch(hub, dev_id), SendspinSwitch(hub, dev_id)]
+                                                                     BtProxySwitch(hub, dev_id), SendspinSwitch(hub, dev_id), WebRtcSwitch(hub, dev_id)]
                                        + [ScreenSwitch(hub, dev_id, *d) for d in SCREEN_SWITCHES]
                                        + ([SaverSwitch(hub, dev_id)] if saver_enabled(hub, dev_id) else [])
                                        + [Relay(hub, dev_id, i) for i in range(hw_relays(hub, dev_id))]
@@ -443,6 +443,40 @@ class SendspinSwitch(DisplayEntity, SwitchEntity):
     async def _set(self, on: bool) -> None:
         try:
             await self.hub.async_set_sendspin(self.dev_id, enabled=on)
+        except LookupError as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"
+            ) from err
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self._set(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self._set(False)
+
+
+class WebRtcSwitch(DisplayEntity, SwitchEntity):
+    """Kamera-Livebild über WebRTC (ab 3.3.4b3, App 3.4.12b3). An: die App lädt das Modul von GitHub und bietet WebRTC
+    im Vollbild der Kamera an. Aus: nur HLS, das Modul wird gelöscht."""
+
+    _attr_icon = "mdi:cctv"
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, hub, dev_id: str) -> None:
+        super().__init__(hub, dev_id, "webrtc")
+
+    @property
+    def is_on(self) -> bool:
+        return webrtc_enabled(self.dev)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        st = self.hub.webrtc.get(self.dev_id) or {}
+        return {"module": st.get("module"), "size_mb": st.get("size_mb")}
+
+    async def _set(self, on: bool) -> None:
+        try:
+            await self.hub.async_set_webrtc(self.dev_id, enabled=on)
         except LookupError as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key=err.key if isinstance(err, DeviceError) else "device_unknown"

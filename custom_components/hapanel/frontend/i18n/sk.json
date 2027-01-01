@@ -2195,5 +2195,22 @@
   "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Vypnuté: lokálne ovládanie sa zobrazí, až keď niekto displej zobudí. Zapnuté: obrazovka sa zapne hneď, aj v noci.",
   "Was zeigt das Display, wenn Home Assistant ausfällt?": "Čo má displej zobraziť, keď Home Assistant vypadne?",
   "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "Lokálne ovládanie ovláda termostat, relé a časovače priamo na displeji. Pri výpadku sa môže otvoriť samo.",
-  "Fällt Home Assistant aus, laufen Thermostat, Relais und Timer am Display weiter. Die Lokale Steuerung zeigt sie dann, statt eines Dashboards ohne Daten.": "Keď Home Assistant vypadne, termostat, relé a časovače na displeji bežia ďalej. Lokálne ovládanie ich potom zobrazí namiesto dashboardu bez údajov."
+  "Fällt Home Assistant aus, laufen Thermostat, Relais und Timer am Display weiter. Die Lokale Steuerung zeigt sie dann, statt eines Dashboards ohne Daten.": "Keď Home Assistant vypadne, termostat, relé a časovače na displeji bežia ďalej. Lokálne ovládanie ich potom zobrazí namiesto dashboardu bez údajov.",
+  "An: das Display lädt das Modul und bietet WebRTC im Vollbild der Kamera an (Verbindungs-Pille oben links). Aus: nur HLS, das Modul wird gelöscht.": "Zap.: displej stiahne modul a ponúkne WebRTC na celej obrazovke kamery (pilulka pripojenia vľavo hore). Vyp.: len HLS, modul sa vymaže.",
+  "Braucht App 3.4.12b3 oder neuer.": "Vyžaduje aplikáciu 3.4.12b3 alebo novšiu.",
+  "Jetzt laden": "Stiahnuť teraz",
+  "Kamera-Livebild (WebRTC)": "Živý obraz z kamery (WebRTC)",
+  "Kameras": "Kamery",
+  "Klingelt es, siehst du mit WebRTC sofort, wer vor der Tür steht, statt einige Sekunden später. Das Modul kommt nur auf Displays, auf denen du es einschaltest.": "Keď zazvoní zvonček, WebRTC ti hneď ukáže, kto stojí pri dverách, namiesto o pár sekúnd neskôr. Modul sa dostane len na displeje, kde ho zapneš.",
+  "Laden fehlgeschlagen": "Sťahovanie zlyhalo",
+  "Löschen gibt den Speicher frei; bei eingeschaltetem WebRTC lädt das Display es beim nächsten Gebrauch neu. Wirkt ganz nach dem nächsten App-Neustart.": "Vymazanie uvoľní miesto; pri zapnutom WebRTC ho displej pri ďalšom použití stiahne znova. Naplno platí po ďalšom reštarte aplikácie.",
+  "Modul geladen ({0} MB)": "Modul načítaný ({0} MB)",
+  "Modul lädt bei Bedarf": "Modul sa stiahne podľa potreby",
+  "Modul": "Modul",
+  "Sollen Kameras im Vollbild ohne Verzögerung laufen?": "Majú kamery bežať na celej obrazovke bez oneskorenia?",
+  "Standard ist HLS: läuft überall, aber 2–3 Sekunden verzögert. WebRTC zeigt das Bild fast sofort und braucht dafür ein Modul von GitHub (7–12 MB) und etwas mehr Speicher.": "Predvolené je HLS: funguje všade, ale s oneskorením 2–3 sekundy. WebRTC zobrazí obraz takmer okamžite a potrebuje na to modul z GitHubu (7–12 MB) a trochu viac pamäte.",
+  "WebRTC zeigt Kameras im Vollbild fast ohne Verzögerung (HLS: 2–3 s). Dafür lädt das Display einmal ein geprüftes Modul (7–12 MB) von GitHub.": "WebRTC zobrazuje kamery na celej obrazovke takmer bez oneskorenia (HLS: 2–3 s). Displej na to raz stiahne overený modul (7–12 MB) z GitHubu.",
+  "WebRTC {0}": "WebRTC {0}",
+  "WebRTC": "WebRTC",
+  "lädt Modul …": "sťahuje sa modul …"
 }

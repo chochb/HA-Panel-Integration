@@ -144,6 +144,20 @@ Vue dédiée à tout ce qui fonctionne sur l’écran sans Home Assistant : **th
 
 </details>
 
+<a id="camera-live-view-webrtc"></a>
+<details>
+<summary>Image en direct de la caméra (WebRTC)</summary>
+
+Par défaut, les caméras passent par HLS : fonctionne sur tout écran et tout réseau, mais l'image a 2 à 3 secondes de retard. Avec **WebRTC**, elle est pratiquement en direct (app 3.4.12b3 et plus).
+
+- À activer par écran sous *Matériel et présence › Image en direct de la caméra (WebRTC)*, dans l'app sous *Réglages › Matériel*, avec l'entité interrupteur *Image en direct de la caméra (WebRTC)* ou dans l'assistant *Réglages de base de l’écran* (étape *Caméras*). Désactivé par défaut.
+- À l'activation, l'écran télécharge une fois un module vérifié depuis la version GitHub (7–12 Mo, contrôlé avec la somme de contrôle intégrée à l'app). *Télécharger maintenant* le récupère tout de suite, sinon il arrive à la première utilisation.
+- Ouvrez ensuite une caméra en plein écran, touchez la pastille de connexion en haut à gauche et choisissez *WebRTC* (ou *mode de compatibilité WebRTC* si l'image est déformée). Le choix est enregistré par caméra et par écran. HLS reste le défaut et, si WebRTC échoue, l'écran repasse en HLS.
+- Désactiver supprime le module ; *Supprimer* libère l'espace sans désactiver WebRTC (il se télécharge à nouveau au besoin). Les deux sont pleinement effectifs après le prochain redémarrage de l'app.
+- Les caméras qui ne proposent que WebRTC (p. ex. certaines sonnettes) en ont besoin. Utilise environ 50–100 Mo de mémoire en plus pendant une image WebRTC ; pas d'interphone.
+
+</details>
+
 <details>
 <summary>Événements de geste et un exemple</summary>
 
