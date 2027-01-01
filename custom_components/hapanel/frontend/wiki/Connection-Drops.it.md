@@ -29,4 +29,4 @@ HA Panel deduce la causa dallo schema delle interruzioni. Non può vedere dentro
 - Sensore **Connesso** del display: attributi *disconnects_24h* e *disconnect_cause*, oltre a *last_disconnect*, *last_disconnect_reason* e *last_disconnect_offline_s*.
 
 > [!NOTE]
-> I secondi dopo l'accensione e il segnale Wi-Fi arrivano dall'app (dalla 3.4.11). Con app più vecchie HA Panel riconosce meno bene le interruzioni al risveglio.
+> I secondi dopo l'accensione e il segnale Wi-Fi arrivano dall'app (dalla 3.4.10). Con app più vecchie HA Panel riconosce meno bene le interruzioni al risveglio.

@@ -29,4 +29,4 @@ HA Panel guesses the cause from the pattern of the drops. It cannot look inside 
 - Sensor **Connected** of the display: attributes *disconnects_24h* and *disconnect_cause*, plus *last_disconnect*, *last_disconnect_reason* and *last_disconnect_offline_s*. Use them in your own automations.
 
 > [!NOTE]
-> Seconds after "screen on" and the Wi-Fi signal come from the app (from 3.4.11). With older apps HA Panel recognises drops after waking up less reliably.
+> Seconds after "screen on" and the Wi-Fi signal come from the app (from 3.4.10). With older apps HA Panel recognises drops after waking up less reliably.

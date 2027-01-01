@@ -55,7 +55,7 @@ Die Liste kommt direkt aus dem App-Code und ist daher auf Englisch.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Aus dem App-Code erzeugt; neueste stabile App-Version: **3.4.8**. Mit *(beta)* markierte Karten gibt es bisher nur im Beta-Kanal.
+Aus dem App-Code erzeugt; neueste stabile App-Version: **3.4.10**. Mit *(beta)* markierte Karten gibt es bisher nur im Beta-Kanal.
 
 </details>
 
@@ -911,9 +911,9 @@ Aus dem App-Code erzeugt; neueste stabile App-Version: **3.4.8**. Mit *(beta)* m
 
 #### `custom:xiaomi-vacuum-map-card`
 
-- **Since:** app 3.4.8b4 (beta) – not in stable 3.4.8, comes with the next release
+- **Since:** app 3.4.10
 - **Options:** `title`, `language`, `entity`, `vacuum_platform`, `preset_name`, `map_source` (`camera`, `image`, `crop`), `calibration_source` (`camera`, `entity`, `attribute`, `calibration_points` with 3 or 4 points, `identity`, `platform`), `map_modes` (`template`, `name`, `icon`, `selection_type`, `repeats_type`, `max_repeats`, `max_selections`, `run_immediately`, `id_type`, `coordinates_rounding`, `coordinates_to_meters_divider`, `predefined_selections` with `id`, `outline`, `zones`, `position`, `icon`, `label`, `variables`, `service_call_schema`), `map_locked`, `two_finger_pan`, `conditions`, `additional_presets`, `internal_variables`, `clean_selection_on_start`, `tiles`, `icons`, `append_tiles`, `append_icons`, `activate`, `activate_on_switch`
-- **Partly:** `map_modes` (rooms; since app 3.4.10b3 also zones, points, go to and predefined zones/points; path not yet); `tiles`, `icons` (not shown yet); `activate` (not supported yet)
+- **Partly:** `map_modes` (rooms, zones, points, go to and predefined zones/points; path not yet); `tiles`, `icons` (not shown yet); `activate` (not supported yet)
 - **Ignored:** `debug`
 - **Platforms:** the service call templates of all 20 platforms of the original (e.g. Tasshack/dreame-vacuum, Xiaomi Miio, Roborock, Valetudo, Ecovacs/Deebot)
 

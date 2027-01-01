@@ -29,4 +29,4 @@ HA Panel leidt de oorzaak af uit het patroon. Het kan niet in je wifi kijken –
 - Sensor **Verbonden** van het display: attributen *disconnects_24h* en *disconnect_cause*, plus *last_disconnect*, *last_disconnect_reason* en *last_disconnect_offline_s*.
 
 > [!NOTE]
-> Seconden na "scherm aan" en het wifi-signaal komen van de app (vanaf 3.4.11). Met oudere apps herkent HA Panel onderbrekingen na het ontwaken minder zeker.
+> Seconden na "scherm aan" en het wifi-signaal komen van de app (vanaf 3.4.10). Met oudere apps herkent HA Panel onderbrekingen na het ontwaken minder zeker.

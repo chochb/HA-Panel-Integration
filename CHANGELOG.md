@@ -2,28 +2,42 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
-## 3.3.2b3
+## 3.3.2
 
-Beta. Based on 3.3.2b2. Seconds after "screen on" and the Wi-Fi signal in the connection analysis come from app 3.4.10b4 or newer; older apps still work.
+**Happy New Year!** – *Users and modes on every display, setup wizards, a rebuilt settings page and a connection check.*
 
-### New
+Stable release of 3.3.0b1–3.3.2b2 plus the connection analysis. Needs app 3.4.10 – please update both: users, the circle on the display and the shared gesture list only work together. Older apps keep working with the previous functions.
 
-- **Connection analysis:** HA Panel keeps the connection drops of every display for 7 days (also across Home Assistant restarts) and guesses the cause from the pattern: shortly after "screen on" (Wi-Fi power saving, e.g. Shelly Wall Display X2i), several displays at once (network or busy Home Assistant), weak Wi-Fi signal, app crash/restart, or no pattern. From 5 drops in 24 hours a **repair** appears for the display with the probable cause and recommendations (app older than 3.4.2: install the app update). It disappears once there are fewer than 3 drops in 24 hours. Home Assistant restarts and app installs/updates do not count. No notification.
-- Diagnostics of a display: new section *connections* (every drop with time, reason, duration, seconds after "screen on", Wi-Fi signal, probable cause). Sensor *Connected*: new attributes *disconnects_24h* and *disconnect_cause*.
+### New features
+
+- **Users** (*Users and modes › User*): a display can know who is using it. Take people over from Home Assistant (with their picture, or your own picture or an icon) or add your own, e.g. *Guest* or the kids. A user can have their own dashboard, start page, theme, zoom, screensaver background and photo source, player, calendars and to-do lists, timer ringtone, voice pipeline, wake words, sounds and speaker, comfort temperature and settings access. *End the user*: never, after the screensaver or when nobody is there. Switching to a user with more rights asks for the PIN.
+- **Switching users and modes**: entity `select.<display>_user`, action `hapanel.set_person`, and the gesture and button actions *Set mode* and *Switch user*. `hapanel.set_mode` works as before.
+- **On the display** (*Users and modes › On the display*): mode and user as a circle (coloured ring with the mode icon, user picture in the middle) or as a badge at the front of the badge row – with its own tab each for *Dashboard*, *Screensaver* and *Music screensaver* (show, show as, position, placement *In the image*/*On the edge*, size, tap). *Apply to* copies a tab's settings to the others.
+- **Setup wizards** (*Overview › Set up*, wand icon in the head of an area): eight wizards lead step by step through *Basic display settings*, *Screensaver*, *Users and modes*, *Timer*, *Live activities and badges*, *Voice assistant*, *Thermostat and relay* and *Presence*. Each opens with *What for?* (picture, what you get, what you need), every step explains *Why?* with the matching wiki picture. Changes take effect at once, *Cancel* restores the state from before, *Done* can copy the settings to other displays. The basic settings end with *Continue with* and recommend what the display can do and does not use yet. New displays offer the basic settings on their own.
+- **Connection analysis:** HA Panel keeps the connection drops of every display for 7 days and guesses the cause from the pattern: shortly after "screen on" (Wi-Fi power saving), several displays at once (network or busy Home Assistant), weak Wi-Fi, app crash/restart, or no pattern. From 5 drops in 24 hours a **repair** appears that names the pattern, the latest drops (time, duration, cause) and recommendations; it disappears below 3. An app or display restart counts as its own cause. *System › Diagnostics › Self-check* shows the drops of the last 24 hours with their pattern and warns from the repair threshold. Home Assistant restarts and app installs/updates do not count. Diagnostics get a section *connections*, the sensor *Connected* the attributes *disconnects_24h* and *disconnect_cause*.
 
 ### Improvements
 
-- **Basic display settings lead on:** the last page lists the wizards that fit the display under *Continue with*, each with one line on what it is for. *Recommended* marks what the display can do and does not use yet (screensaver, presence, voice assistant); the button at the bottom continues with the first recommended wizard, *Done* closes as before.
-- **Wizard icon in every matching area:** *Overview*, *Dashboard and appearance*, *Screen* and *System* now also carry the wand icon in the head pill; it opens the *Basic display settings* directly at the matching step.
-- **Thermostat temperature sensor:** texts on the configuration page and in the setup wizard no longer name specific manufacturers. The sensor is now simply a "Bluetooth temperature sensor"; the list keeps showing only sensors the display can read itself.
+- **Settings page rebuilt:** every area as flat cards with the same terms everywhere, wider detail windows, copy icon after each card title and *Help* that explains the card and opens the wiki. Areas regrouped (Screen, Screensaver, Dashboard and appearance, Timer, Live activities and badges, Voice assistant, Gestures and buttons, Thermostat, Hardware and presence, Battery, Users and modes, System). With a mode or user selected, settings that layer cannot change are locked, not hidden; the lock shows where to change them as a tooltip.
+- **Modes reworked:** each mode opens in a window with name, icon, colour, schedule and displays; what it changes is picked area by area, and many more settings can follow a mode. Order: default < user < mode.
+- **One gesture list** (*Gestures and buttons*): each gesture applies in the dashboard, the screensaver or both, with the same actions everywhere. Buttons get one row each with short, double, triple and long press.
+- **Back after a link:** *← Back to "…"* returns to where you came from, including scroll position and an open window or wizard; the browser's back and forward buttons do the same. Links such as *Change in System* jump straight to the card or row they mean.
+- **Head of a page:** *Set up*, *Reset* and *Help* in one pill, icons only; the help text appears on the heading.
+- **Events & to-dos on the screensaver:** any number of calendars and to-do lists per display and user (the limit of 8 is gone).
+- **Thermostat temperature sensor:** texts no longer name manufacturers – simply "Bluetooth temperature sensor"; the list keeps showing only sensors the display can read.
+- **adb:** an approval waiting on the display is recognised, updates wait 60 s for *Allow*.
+
+### Optimizations
+
+- *Support HA Panel* is the first card of the overview; the switcher in the page header shows the user's picture or the mode icon.
 
 ### Fixes
 
-- **Home Assistant 2027.1:** remaining device lookups no longer use the deprecated registry call, the light no longer uses a deprecated constant (no more deprecation warnings in the log).
+- **Home Assistant 2027.1:** remaining device lookups no longer use the deprecated registry call and the light no longer uses a deprecated constant (no deprecation warnings in the log).
 
 ### Wiki
 
-- New page *Connection drops* (7 languages), entry in *Troubleshooting*. *Thermostat*: new section *Bluetooth sensors* (readable formats, tested devices). *Setup wizards*: *Continue with* and the icon in the areas.
+- All pages follow the new settings page in 7 languages, with pictures of every card. New pages *Setup wizards* and *Connection drops*; *Thermostat* explains which Bluetooth sensors work. `custom:xiaomi-vacuum-map-card` is stable with app 3.4.10.
 
 Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
 

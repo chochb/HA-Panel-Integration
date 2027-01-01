@@ -29,4 +29,4 @@ HA Panel wnioskuje przyczynę ze wzorca zerwań. Nie widzi wnętrza Twojej sieci
 - Czujnik **Połączony** wyświetlacza: atrybuty *disconnects_24h* i *disconnect_cause* oraz *last_disconnect*, *last_disconnect_reason* i *last_disconnect_offline_s*.
 
 > [!NOTE]
-> Sekundy po włączeniu ekranu i sygnał Wi-Fi przekazuje aplikacja (od 3.4.11). Ze starszymi aplikacjami HA Panel rozpoznaje zerwania po wybudzeniu mniej pewnie.
+> Sekundy po włączeniu ekranu i sygnał Wi-Fi przekazuje aplikacja (od 3.4.10). Ze starszymi aplikacjami HA Panel rozpoznaje zerwania po wybudzeniu mniej pewnie.

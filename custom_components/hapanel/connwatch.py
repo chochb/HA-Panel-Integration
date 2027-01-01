@@ -278,7 +278,7 @@ class ConnWatch:
                 # Trennung vor dem Start dieser Integration: HA startete neu (oder lud die Integration neu)
                 ev["restart"] = True
             self._add(dev_id, ev)
-        # ab App 3.4.11: Sekunden seit „Bildschirm an“ und WLAN-Empfang laut App (genauer als die Meldungen an HA,
+        # ab App 3.4.10: Sekunden seit „Bildschirm an“ und WLAN-Empfang laut App (genauer als die Meldungen an HA,
         # die bei einem Hänger nach dem Aufwachen gar nicht mehr ankommen)
         since = drop.get("since_on")
         if isinstance(since, (int, float)) and since >= 0:

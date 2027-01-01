@@ -29,4 +29,4 @@ HA Panel déduit la cause du schéma des coupures. Il ne voit pas à l'intérieu
 - Capteur **Connecté** de l'écran : attributs *disconnects_24h* et *disconnect_cause*, ainsi que *last_disconnect*, *last_disconnect_reason* et *last_disconnect_offline_s*.
 
 > [!NOTE]
-> Les secondes après l'allumage et le signal Wi-Fi viennent de l'app (à partir de 3.4.11). Avec des apps plus anciennes, les coupures au réveil sont reconnues moins sûrement.
+> Les secondes après l'allumage et le signal Wi-Fi viennent de l'app (à partir de 3.4.10). Avec des apps plus anciennes, les coupures au réveil sont reconnues moins sûrement.

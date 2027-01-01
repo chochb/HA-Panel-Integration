@@ -29,4 +29,4 @@ HA Panel deduce la causa del patrón de los cortes. No puede ver dentro de tu Wi
 - Sensor **Conectado** de la pantalla: atributos *disconnects_24h* y *disconnect_cause*, además de *last_disconnect*, *last_disconnect_reason* y *last_disconnect_offline_s*.
 
 > [!NOTE]
-> Los segundos tras encender y la señal Wi-Fi los envía la app (desde 3.4.11). Con apps más antiguas, HA Panel reconoce peor los cortes al despertar.
+> Los segundos tras encender y la señal Wi-Fi los envía la app (desde 3.4.10). Con apps más antiguas, HA Panel reconoce peor los cortes al despertar.

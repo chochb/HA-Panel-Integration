@@ -29,4 +29,4 @@ HA Panel schließt die Ursache aus dem Muster der Abbrüche. In dein WLAN sieht 
 - Sensor **Verbunden** des Displays: Attribute *disconnects_24h* und *disconnect_cause*, dazu *last_disconnect*, *last_disconnect_reason* und *last_disconnect_offline_s*. Nutzbar in eigenen Automationen.
 
 > [!NOTE]
-> Sekunden nach „Bildschirm an“ und WLAN-Empfang liefert die App (ab 3.4.11). Mit älteren Apps erkennt HA Panel Abbrüche nach dem Aufwachen weniger sicher.
+> Sekunden nach „Bildschirm an“ und WLAN-Empfang liefert die App (ab 3.4.10). Mit älteren Apps erkennt HA Panel Abbrüche nach dem Aufwachen weniger sicher.
