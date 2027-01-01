@@ -173,3 +173,15 @@ async def test_app_restart_details(hass: HomeAssistant) -> None:
     assert ph["details"].count("\n") == connwatch.THRESHOLD - 1 and "20 s offline" in ph["details"]
     # noch frisch (App könnte ihren Abbruch gleich melden) → noch nicht als Neustart gewertet
     assert connwatch.classify({"t": now, "src": "ha", "off_s": 5}, now + 10) == "other"
+
+
+async def test_selfcheck_item(hass: HomeAssistant) -> None:
+    w = _watch(hass)
+    hass.data.setdefault(DOMAIN, {})["connwatch"] = w
+    now = time.time()
+    for i in range(connwatch.THRESHOLD):
+        w.dropped("bad", now - 6000 + i * 300)
+        w.app_drop("bad", {"at": now - 6000 + i * 300 + 1, "reason": "Fehler: timeout", "rssi": -82})
+    s = w.summary("bad")
+    pattern, _ = connwatch.describe(s, "de")
+    assert s["count"] == connwatch.THRESHOLD and pattern == f"{connwatch.THRESHOLD}× schwaches WLAN"

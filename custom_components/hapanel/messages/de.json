@@ -150,6 +150,8 @@
   "sc_clock_fix": "Uhrzeit oder Zeitzone weichen von Home Assistant ab: Datum/Uhrzeit und Zeitzone in den Android-Einstellungen des Displays prüfen.",
   "sc_screen": "Bildschirm und Schoner",
   "sc_screen_fix": "Das Display meldet keinen Bildschirmzustand: App aktualisieren oder neu starten (System › App neu starten).",
+  "sc_connection_drops": "Verbindungsabbrüche (24 h)",
+  "sc_connection_drops_fix": "Das Display verliert oft die Verbindung. Die Reparatur unter Einstellungen › System › Reparaturen nennt die Abbrüche mit Uhrzeit und Ursache und was zu tun ist; der Diagnose-Download enthält die ganze Liste (Wiki: Verbindungsabbrüche).",
   "sc_presence": "Anwesenheitsmelder",
   "sc_presence_fix": "Einige Anwesenheitsmelder sind nicht verfügbar: unter Bildschirm › Anwesenheit prüfen.",
   "sc_relays": "Relais",

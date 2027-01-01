@@ -113,6 +113,18 @@ async def async_run(hass: HomeAssistant, dev_id: str) -> list[dict[str, str]]:
         out.append(_item("temperature", OK if hw.get("temperature") is not None else WARN,
                          f"{hw['temperature']} °C" if hw.get("temperature") is not None else ""))
 
+    # 8b. Verbindungsabbrüche der letzten 24 h (ab 3.3.2, connwatch.py): Zahl + Muster, Warnung ab Reparatur-Schwelle
+    from . import connwatch
+
+    watch = connwatch.get(hass)
+    if watch is None:
+        out.append(_item("connection_drops", SKIP))
+    else:
+        cs = watch.summary(dev_id)
+        pattern, _details = connwatch.describe(cs, connwatch.label_lang(hass.config.language))
+        detail = f"{cs['count']} / {connwatch.WINDOW_S // 3600} h" + (f" · {pattern}" if cs["count"] else "")
+        out.append(_item("connection_drops", WARN if cs["count"] >= connwatch.THRESHOLD else OK, detail))
+
     # 9. App-Version im Update-Kanal aktuell
     reg = er.async_get(hass)
     upd = reg.async_get_entity_id("update", DOMAIN, f"{dev_id}_app_update")

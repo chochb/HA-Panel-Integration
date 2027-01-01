@@ -150,6 +150,8 @@
   "sc_clock_fix": "Time or time zone differ from Home Assistant: check date/time and time zone in the Android settings of the display.",
   "sc_screen": "Screen and screensaver",
   "sc_screen_fix": "The display reports no screen state: update the app or restart it (System › Restart app).",
+  "sc_connection_drops": "Connection drops (24 h)",
+  "sc_connection_drops_fix": "The display loses the connection often. The repair under Settings › System › Repairs lists the drops with time and cause and says what to do; the diagnostics download has the full list (wiki: Connection drops).",
   "sc_presence": "Presence sensors",
   "sc_presence_fix": "Some presence sensors are unavailable: check them under Screen › Presence.",
   "sc_relays": "Relays",

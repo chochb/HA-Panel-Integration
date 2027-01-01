@@ -150,6 +150,8 @@
   "sc_clock_fix": "Čas alebo časové pásmo sa líšia od Home Assistant: skontrolujte dátum/čas a časové pásmo v nastaveniach Androidu na displeji.",
   "sc_screen": "Obrazovka a šetrič obrazovky",
   "sc_screen_fix": "Displej nehlási stav obrazovky: aktualizujte aplikáciu alebo ju reštartujte (Systém › Reštartovať aplikáciu).",
+  "sc_connection_drops": "Výpadky spojenia (24 h)",
+  "sc_connection_drops_fix": "Displej často stráca spojenie. Oprava v Nastavenia › Systém › Opravy uvádza výpadky s časom a príčinou a čo robiť; diagnostika obsahuje celý zoznam (wiki: Výpadky spojenia).",
   "sc_presence": "Snímače prítomnosti",
   "sc_presence_fix": "Niektoré snímače prítomnosti nie sú dostupné: skontrolujte ich v Obrazovka › Prítomnosť.",
   "sc_relays": "Relé",

@@ -122,5 +122,7 @@
   "trace_val_off": "apagado",
   "onb_fw_locked": "Firmware {version}: con 2.8.6 se informó de que la secuencia de toques en «Acerca del dispositivo» no funciona. En 2.8.7 sigue igual: actualiza a 2.8.7 y después activa adb. Más: {wiki}",
   "newer_app": "– HA Panel {ver} ya lo admite, una actualización de la app lo soluciona",
-  "newer_app_beta": "– HA Panel {ver} (beta) ya lo admite"
+  "newer_app_beta": "– HA Panel {ver} (beta) ya lo admite",
+  "sc_connection_drops": "Cortes de conexión (24 h)",
+  "sc_connection_drops_fix": "La pantalla pierde a menudo la conexión. La reparación en Ajustes › Sistema › Reparaciones lista los cortes con hora y causa y qué hacer; los diagnósticos contienen la lista completa (wiki: Cortes de conexión)."
 }
