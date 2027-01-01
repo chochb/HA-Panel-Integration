@@ -1817,7 +1817,7 @@ class HaPanelPanel extends HTMLElement {
     return {
       overview: () => this._areaOverview(d), dash: () => this._areaDash(d), screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
       timer: () => [[...this._timer(d)], []], badges: () => [[...this._liveBadges(d), this._bpCard()], []], voice: () => [[this._voice(d)], []], gestures: () => [[...this._gestures(d)], []],
-      thermostat: () => this._thermostat(d), hardware: () => { const [io, sens, bt, music] = this._features(d); return [[this._presence(d), io], [sens, bt, music]]; },
+      thermostat: () => this._thermostat(d), hardware: () => { const [io, sens, bt, music] = this._features(d); return [[this._presence(d), io, this._offlineCard(d)], [sens, bt, music]]; },
       battery: () => [this._battery(d) || [], []], system: () => this._areaSystem(d), modes: () => this._areaModes(d),
     }[area];
   }
@@ -4424,6 +4424,23 @@ class HaPanelPanel extends HTMLElement {
     return [d.features.some((f) => ioF.includes(f)) ? io : null, d.features.some((f) => !ioF.includes(f)) ? sens : null, bt, music];
   }
 
+  // ab 3.3.4b1 (App 3.4.12b1): „Bei HA-Ausfall“ je Display, unabhängig vom Thermostat (vorher thermostat.offline_front)
+  _offlineLabel(d) {
+    return (d.offline || {}).mode === "local" ? this._t("Lokale Steuerung zeigen") : this._t("Dashboard zeigen");
+  }
+
+  _offlineCard(d) {
+    const o = d.offline || { mode: "dashboard", wake: false };
+    const set = (x) => this._call({ type: "hapanel/config/local", device_id: d.id, ...x });
+    const c = this._card(this._t("Lokale Steuerung"), { help: this._t("Thermostat, Relais und Timer direkt am Display, auch ohne Home Assistant. Öffnen über die Einstellungen am Display oder eine Geste.") });
+    c.content.append(this._row(this._t("Bei HA-Ausfall"), { help: this._t("Ist Home Assistant etwa 2 Minuten nicht erreichbar, öffnet das Display die Lokale Steuerung. Kommt HA zurück, geht es zurück zum Dashboard.") },
+      this._seg(o.mode === "local" ? "local" : "dashboard", [["dashboard", this._t("Dashboard zeigen")], ["local", this._t("Lokale Steuerung zeigen")]], (x) => set({ offline_mode: x }), true)));
+    if (o.mode === "local") c.content.append(this._sub(this._row(this._t("Bildschirm dafür einschalten"),
+      { help: this._t("Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.") },
+      this._toggle(!!o.wake, (x) => set({ offline_wake: x })))));
+    return c;
+  }
+
   // ab 3.3.3b2 (App 3.4.11b2): Display als Sendspin-Player für Music Assistant (synchrone Wiedergabe)
   _sendspinCard(d) {
     const ss = d.sendspin || {};
@@ -4511,9 +4528,9 @@ class HaPanelPanel extends HTMLElement {
     h.append(...[].concat(this._sensorPicker(d, t.sensor, (v) => set("sensor", v))));
     h.append(this._sub(this._row(this._t("Korrektur"), this._t("Wird zum Messwert des gewählten Sensors addiert, z. B. −0,8 °C, wenn er zu warm misst; gilt am Display auch ohne HA. Für den eingebauten Sensor besser die Temperaturkorrektur unter Hardware › Sensoren nutzen: sie gilt auch für den Sensor in HA. Beide zusammen addieren sich."),
       this._num(t.temp_offset ?? 0, { step: 0.1, min: -10, max: 10, unit: "°C" }, (x) => set("temp_offset", x)))));
-    // ab 3.3.4a1: ohne HA öffnet die App die Lokale Steuerung (Thermostat, Relais, Timer) statt des Ersatz-Dashboards
-    h.append(this._ck(this._row(this._t("Bei HA-Ausfall Lokale Steuerung zeigen"), this._t("Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard."),
-      this._toggle(t.offline_front, (on) => set("offline_front", on))), "thermostat.offline_front"));
+    // ab 3.3.4b1: „Bei HA-Ausfall“ ist eine eigene Einstellung (Hardware › Lokale Steuerung), hier nur der Verweis
+    h.append(this._row(this._t("Bei HA-Ausfall"), { status: this._offlineLabel(d) },
+      this._el("button", { type: "button", onclick: () => this._goTo("hardware", "c:" + this._t("Lokale Steuerung")) }, this._t("Ändern"))));
     // Karte „Zeitplan und Temperaturen“: Farbpunkte wie die Balken
     const sched = this._card(this._t("Zeitplan und Temperaturen"), { help: this._t("Voreinstellungen, die der Zeitplan und „Abwesend“ verwenden") });
     const sc = sched.content;
@@ -6835,7 +6852,7 @@ class HaPanelPanel extends HTMLElement {
     const offNames = (d.off || []).filter((f) => (d.features || []).includes(f)).map((f) => this._labels.FEATURE_NAMES[f] || f);
     const all = [
       { key: "basic", icon: "mdi:tablet-dashboard", color: "var(--blue-color, #2196f3)", title: N.basic, sub: this._t("Name, Dashboard, Aussehen, Bildschirm, Funktionen"),
-        cards: [["dash", this._t("Dashboard")], ["dash", this._t("Aussehen")], ["screen", this._t("Ohne Berührung")], ["screen", this._t("Aufwecken und wach halten")], ["screen", this._t("Helligkeit")]],
+        cards: [["dash", this._t("Dashboard")], ["dash", this._t("Aussehen")], ["screen", this._t("Ohne Berührung")], ["screen", this._t("Aufwecken und wach halten")], ["screen", this._t("Helligkeit")], ["hardware", this._t("Lokale Steuerung")]],
         live: () => [[this._t("Verbindung"), d.online ? this._t("verbunden") : this._t("getrennt")], [this._t("Dashboard"), txt("dashboard")], [this._t("Theme"), txt("theme")],
           [this._t("Hell/Dunkel"), this._labels.MODE_LABEL[d.settings?.theme_mode?.value] || txt("theme_mode")], [this._t("Bildschirm"), txt("screen")],
           [this._t("Helligkeit"), (() => { const st = this._st(d, "screen"); return st?.state === "on" && st.attributes.brightness != null ? `${Math.round(st.attributes.brightness / 2.55)} %` : null; })()],
@@ -6859,6 +6876,9 @@ class HaPanelPanel extends HTMLElement {
             rows: () => [...this._wizGrp(this._t("Relais und Eingänge"), take("hardware", this._t("Relais und Eingänge"))),
               ...this._wizGrp(this._t("Sensoren und Kamera"), take("hardware", this._t("Sensoren und Kamera"))), ...this._wizGrp(this._t("Bluetooth"), take("hardware", this._t("Bluetooth")))],
             sum: () => (offNames.length ? this._t("abgewählt: {0}", offNames.join(", ")) : this._t("alles an")) },
+          { id: "offline", title: this._t("Ohne HA"), q: this._t("Was zeigt das Display, wenn Home Assistant ausfällt?"),
+            text: this._t("Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen."),
+            rows: () => take("hardware", this._t("Lokale Steuerung")), sum: () => this._offlineLabel(d) },
           { id: "update", title: this._t("Updates"), q: this._t("Welche Updates soll das Display bekommen?"), text: this._t("Stabil: geprüfte Versionen. Beta: neue Funktionen früher, mit mehr Risiko. Installiert wird immer erst, wenn du es in Home Assistant startest."),
             rows: () => take("system", this._t("Updates")), sum: () => this._t("Kanal {0}", this._labels.CHANNEL_LABEL[d.settings?.update_channel?.value] || "–") }] },
       { key: "saver", icon: "mdi:image-multiple-outline", color: "var(--purple-color, #926bc7)", title: N.saver, sub: this._t("Wann, Hintergrund, Fotos, Inhalte, Gesten"), pane: "saver",

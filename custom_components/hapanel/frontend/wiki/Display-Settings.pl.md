@@ -140,7 +140,7 @@ Te same sekcje i nazwy co HA Panel w Home Assistant. Szerokie wyświetlacze poka
 <details>
 <summary>Sterowanie lokalne (termostat, przekaźniki, minutniki)</summary>
 
-Osobny widok dla wszystkiego, co działa na wyświetlaczu bez Home Assistant: **termostat** (gdy włączony w HA), wolne **przekaźniki** do przełączania (nazwa i ikona z przełącznika w HA; ukrywanie w *Sprzęt i obecność › Przekaźniki i wejścia › W sterowaniu lokalnym*; przekaźnik termostatu jako *Ogrzewanie*) oraz lokalne **minutniki** (+1 min, Stop, szybki start 1–30 min). Otwiera się z pierwszego wiersza ustawień, akcją gestu/przycisku *Otwórz sterowanie lokalne*, ścieżką `/<dashboard>/__local` albo samo po minucie bez HA (termostat włączony i odpowiednia opcja). Zębatka i *Harmonogram* podlegają blokadzie *Ustawienia na wyświetlaczu*.
+Osobny widok dla wszystkiego, co działa na wyświetlaczu bez Home Assistant: **termostat** (gdy włączony w HA), wolne **przekaźniki** do przełączania (nazwa i ikona z przełącznika w HA; ukrywanie w *Sprzęt i obecność › Przekaźniki i wejścia › W sterowaniu lokalnym*; przekaźnik termostatu jako *Ogrzewanie*) oraz lokalne **minutniki** (+1 min, Stop, szybki start 1–30 min). Otwiera się z pierwszego wiersza ustawień, akcją gestu/przycisku *Otwórz sterowanie lokalne*, ścieżką `/<dashboard>/__local` albo samo po około 2 minutach bez HA, jeśli *Sprzęt i obecność › Sterowanie lokalne › Gdy HA nie działa* ustawiono na *Pokaż sterowanie lokalne* (z termostatem lub bez; *Włącz wtedy ekran*, domyślnie wyłączone, włącza ekran od razu). To także krok asystenta *Podstawowe ustawienia wyświetlacza*. Zębatka i *Harmonogram* podlegają blokadzie *Ustawienia na wyświetlaczu*.
 
 </details>
 

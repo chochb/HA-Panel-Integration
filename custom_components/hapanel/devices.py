@@ -69,6 +69,20 @@ def sendspin_settings(dev: dict[str, Any]) -> dict[str, Any]:
     saved = dev.get("sendspin") if isinstance(dev.get("sendspin"), dict) else {}
     return {k: saved[k] if isinstance(saved.get(k), type(d)) else d for k, d in SENDSPIN_DEFAULTS.items()}
 
+
+# ab 3.3.4b1: „Bei HA-Ausfall“ je Display – Dashboard bleibt oder Lokale Steuerung; wake = Bildschirm dafür einschalten.
+# Ohne eigene Einstellung gilt der alte Thermostat-Schalter offline_front (nur bei eingeschaltetem Thermostat).
+OFFLINE_MODES = ("dashboard", "local")
+
+
+def offline_config(dev: dict[str, Any]) -> dict[str, Any]:
+    own = dev.get("offline")
+    if isinstance(own, dict):
+        mode = own.get("mode")
+        return {"mode": mode if mode in OFFLINE_MODES else "dashboard", "wake": bool(own.get("wake"))}
+    th = dev.get("thermostat") if isinstance(dev.get("thermostat"), dict) else {}
+    return {"mode": "local" if th.get("enabled") and th.get("offline_front", True) else "dashboard", "wake": False}
+
 class DeviceError(LookupError):
     """Gerät unbekannt oder nicht verbunden. key = Übersetzungsschlüssel (exceptions in strings.json, Frontend err_<key>)."""
 
@@ -189,7 +203,7 @@ class DeviceHub:
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "sendspin", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
                     "saver", "density", "screen", "adb_wanted", "adb_port", "adb_minutes", "order", "on_device", "off_device", "wizards",
-                    "local_hidden")
+                    "local_hidden", "offline")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -506,7 +520,8 @@ class DeviceHub:
         # Funktionen abgewählt → sofort
         if entry.get("off"):
             self.push_features(dev_id)
-        elif entry.get("local_hidden") or (entry.get("hardware") or {}).get("relays"):
+        elif entry.get("local_hidden") or entry.get("offline") or (entry.get("hardware") or {}).get("relays") \
+                or (entry.get("thermostat") or {}).get("enabled"):
             # ab 3.3.4a1: Name/Symbol der Relais für die Lokale Steuerung, nach der Anmeldeantwort
             self.hass.async_create_task(self._push_features_later(dev_id))
         if entry.get("thermostat"):
@@ -751,18 +766,30 @@ class DeviceHub:
             icon = (ent.icon if ent else None) or (st.attributes.get("icon") if st else None)
             if isinstance(icon, str) and icon:
                 icons[key] = icon
-        return {"hidden": list(dev.get("local_hidden") or []), "names": names, "icons": icons}
+        return {"hidden": list(dev.get("local_hidden") or []), "names": names, "icons": icons, "offline": offline_config(dev)}
 
-    async def async_set_local_hidden(self, dev_id: str, hidden: list[str]) -> None:
-        """Relais in der Lokalen Steuerung ausblenden (ab 3.3.4a1)."""
+    async def async_set_local(self, dev_id: str, hidden: list[str] | None = None, offline_mode: str | None = None,
+                              offline_wake: bool | None = None) -> None:
+        """Lokale Steuerung (ab 3.3.4a1): Relais ausblenden; ab 3.3.4b1 auch „Bei HA-Ausfall“ (unabhängig vom Thermostat)."""
         await self.async_load()
         dev = self.devices.get(dev_id)
         if dev is None:
             raise DeviceError("device_unknown", "Unknown display")
-        dev["local_hidden"] = sorted({str(f) for f in hidden if str(f).startswith("relay_")})
+        if hidden is not None:
+            dev["local_hidden"] = sorted({str(f) for f in hidden if str(f).startswith("relay_")})
+        if offline_mode is not None or offline_wake is not None:
+            cur = offline_config(dev)
+            if offline_mode in OFFLINE_MODES:
+                cur["mode"] = offline_mode
+            if offline_wake is not None:
+                cur["wake"] = bool(offline_wake)
+            dev["offline"] = cur
         self._save()
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         self.push_features(dev_id)
+
+    async def async_set_local_hidden(self, dev_id: str, hidden: list[str]) -> None:
+        await self.async_set_local(dev_id, hidden=hidden)
 
     async def async_set_off(self, dev_id: str, off: list[str]) -> None:
         """Funktionen abwählen (HP-086): Entitäten verschwinden (SIGNAL_PROVIDERS), die App bekommt die Liste."""

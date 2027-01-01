@@ -2184,5 +2184,15 @@
   "Bei HA-Ausfall Lokale Steuerung zeigen": "Mostra controlli locali se HA non è disponibile",
   "Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard.": "Dopo un minuto senza HA il display apre i controlli locali (termostato, relè, timer). Quando HA torna, ritorna alla dashboard.",
   "In Lokaler Steuerung": "Nei controlli locali",
-  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Riquadro per commutarlo sul display, anche senza HA. Nome e icona provengono dall’interruttore in HA."
+  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Riquadro per commutarlo sul display, anche senza HA. Nome e icona provengono dall’interruttore in HA.",
+  "Dashboard zeigen": "Mostra dashboard",
+  "Lokale Steuerung zeigen": "Mostra controlli locali",
+  "Lokale Steuerung": "Controlli locali",
+  "Thermostat, Relais und Timer direkt am Display, auch ohne Home Assistant. Öffnen über die Einstellungen am Display oder eine Geste.": "Termostato, relè e timer direttamente sul display, anche senza Home Assistant. Si apre dalle impostazioni del display o con un gesto.",
+  "Bei HA-Ausfall": "Se HA non risponde",
+  "Ist Home Assistant etwa 2 Minuten nicht erreichbar, öffnet das Display die Lokale Steuerung. Kommt HA zurück, geht es zurück zum Dashboard.": "Se Home Assistant non è raggiungibile per circa 2 minuti, il display apre il controllo locale. Quando HA torna, ritorna alla dashboard.",
+  "Bildschirm dafür einschalten": "Accendi lo schermo",
+  "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Spento: il controllo locale compare quando qualcuno riattiva il display. Acceso: lo schermo si accende subito, anche di notte.",
+  "Was zeigt das Display, wenn Home Assistant ausfällt?": "Cosa mostra il display se Home Assistant non funziona?",
+  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "Il controllo locale gestisce termostato, relè e timer direttamente sul display. Può aprirsi da solo in caso di guasto."
 }

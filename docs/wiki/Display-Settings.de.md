@@ -146,7 +146,7 @@ Eigene Ansicht für alles, was ohne Home Assistant auf dem Display läuft. Es er
 - **Relais**: je freies Relais eine Zeile zum Schalten. Name und Symbol kommen vom Schalter in HA. Ausblenden unter *Hardware und Anwesenheit › Relais und Eingänge › In Lokaler Steuerung*. Das Relais des Thermostats steht als *Heizung* da und lässt sich hier nicht schalten. Das NSPanel Pro Gen2 fehlt, dort schaltet nur die Integration.
 - **Timer**: laufende lokale Timer mit *+1 min* und *Stopp*, Schnellstart 1–30 min oder *Eigene…*. Diese Timer laufen in der App und werden HA gemeldet, sobald es erreichbar ist.
 
-Hin kommst du über die oberste Zeile der Einstellungsseite, die Gesten-/Tastenaktion *Lokale Steuerung öffnen*, einen Knopf mit dem Navigationspfad `/<dashboard>/__local` oder von selbst: mit eingeschaltetem Thermostat und *Bei HA-Ausfall Lokale Steuerung zeigen* öffnet sie sich nach 1 Minute ohne HA und schließt, wenn HA zurück ist. Bedienen geht immer; das Zahnrad und *Zeitplan* folgen der Sperre unter *Einstellungen am Display*.
+Hin kommst du über die oberste Zeile der Einstellungsseite, die Gesten-/Tastenaktion *Lokale Steuerung öffnen*, einen Knopf mit dem Navigationspfad `/<dashboard>/__local` oder von selbst: steht *Hardware und Anwesenheit › Lokale Steuerung › Bei HA-Ausfall* auf *Lokale Steuerung zeigen*, öffnet sie sich nach etwa 2 Minuten ohne HA und schließt, wenn HA zurück ist. Das geht mit und ohne Thermostat; *Bildschirm dafür einschalten* (ab Werk aus) weckt den Bildschirm sofort, sonst steht die Ansicht bereit, sobald jemand das Display weckt. Auch ein Schritt im Assistenten *Display-Grundeinstellungen*. Bedienen geht immer; das Zahnrad und *Zeitplan* folgen der Sperre unter *Einstellungen am Display*.
 
 </details>
 

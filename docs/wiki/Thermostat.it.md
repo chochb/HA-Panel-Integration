@@ -27,7 +27,7 @@ Testato con **Shelly BLU H&T** e **SwitchBot Meter**. Anche altri sensori Blueto
 | meno scatti del relè | **Soglia di commutazione** più alta |
 | il sensore integrato segna troppo caldo | **Correzione temperatura** in *Hardware e presenza › Sensori e fotocamera* |
 | riscaldare meno in vacanza | **Fuori casa** fino ad annullamento |
-| che il riscaldamento funzioni anche senza HA | **Mostra controlli locali se HA non è disponibile** |
+| che il riscaldamento funzioni anche senza HA | *Hardware e presenza › Controlli locali › Se HA non risponde* (il riscaldamento continua comunque) |
 | lo stesso programma su più display | icona copia della scheda |
 
 ## Nel dettaglio
@@ -42,7 +42,7 @@ Il display regola il riscaldamento localmente, anche senza HA, usando il sensore
 
 La soglia di commutazione evita accensioni troppo frequenti: un valore più alto significa meno commutazioni ma maggiore variazione di temperatura. Il riscaldamento si accende al massimo una volta al minuto e si spegne immediatamente.
 
-**Funzionamento** (card *Ora*): Programma segue il piano settimanale; Comfort, Eco, Notte e Fuori casa mantengono la loro temperatura finché non si torna a Programma. *Tutti assenti* e *Tutti su programma* valgono per tutti i display con termostato. *Mostra controlli locali se HA non è disponibile* apre i [controlli locali](Display-Settings.it.md#local-controls) sul display dopo un minuto senza HA (termostato, relè, timer).
+**Funzionamento** (card *Ora*): Programma segue il piano settimanale; Comfort, Eco, Notte e Fuori casa mantengono la loro temperatura finché non si torna a Programma. *Tutti assenti* e *Tutti su programma* valgono per tutti i display con termostato. Se il display apre i [controlli locali](Display-Settings.it.md#local-controls) quando HA non risponde si imposta in *Hardware e presenza › Controlli locali › Se HA non risponde*, non più nel termostato.
 
 La **correzione temperatura** (da −10 a +10 °C) vale per il sensore scelto e solo nel termostato. Per il sensore integrato è meglio usare la [correzione temperatura in Hardware e presenza › Sensori e fotocamera](Features.md#hardware): vale anche per il sensore in HA. Le due si sommano.
 

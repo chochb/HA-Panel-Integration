@@ -27,7 +27,7 @@ Przetestowano z **Shelly BLU H&T** i **SwitchBot Meter**. Inne czujniki Bluetoot
 | rzadszych kliknięć przekaźnika | większy **Próg przełączania** |
 | wbudowany czujnik pokazuje za ciepło | **Korekta temperatury** w *Sprzęt i obecność › Czujniki i kamera* |
 | mniej grzać na urlopie | **Poza domem** do odwołania |
-| żeby ogrzewanie działało bez HA | **Pokaż sterowanie lokalne, gdy HA nie działa** |
+| żeby ogrzewanie działało bez HA | *Sprzęt i obecność › Sterowanie lokalne › Gdy HA nie działa* (ogrzewanie i tak działa dalej) |
 | ten sam harmonogram na kilku wyświetlaczach | ikona kopiowania na karcie |
 
 ## Szczegóły
@@ -42,7 +42,7 @@ Wyświetlacz steruje ogrzewaniem lokalnie, nawet bez HA, korzystając z wybraneg
 
 Próg przełączania zapobiega częstemu przełączaniu: większa wartość to rzadsze przełączanie, ale większe wahania temperatury. Ogrzewanie włącza się najwyżej raz na minutę, a wyłącza natychmiast.
 
-**Tryb pracy** (karta *Teraz*): Harmonogram działa wg planu tygodnia; Komfort, Eko, Noc i Poza domem trzymają swoją temperaturę, aż znów wybierzesz Harmonogram. *Wszystkie nieobecne* i *Wszystkie wg harmonogramu* dotyczą wszystkich wyświetlaczy z termostatem. *Pokaż sterowanie lokalne, gdy HA nie działa* po minucie bez HA otwiera na wyświetlaczu [sterowanie lokalne](Display-Settings.pl.md#local-controls) (termostat, przekaźniki, minutniki).
+**Tryb pracy** (karta *Teraz*): Harmonogram działa wg planu tygodnia; Komfort, Eko, Noc i Poza domem trzymają swoją temperaturę, aż znów wybierzesz Harmonogram. *Wszystkie nieobecne* i *Wszystkie wg harmonogramu* dotyczą wszystkich wyświetlaczy z termostatem. Czy wyświetlacz otwiera [sterowanie lokalne](Display-Settings.pl.md#local-controls), gdy HA nie działa, ustawiasz w *Sprzęt i obecność › Sterowanie lokalne › Gdy HA nie działa*, już nie przy termostacie.
 
 **Korekta temperatury** (od −10 do +10 °C) dotyczy wybranego czujnika i tylko termostatu. Dla wbudowanego czujnika lepiej użyć [korekty temperatury w Sprzęt i obecność › Czujniki i kamera](Features.md#hardware): działa też dla czujnika w HA. Obie się sumują.
 

@@ -2184,5 +2184,15 @@
   "Bei HA-Ausfall Lokale Steuerung zeigen": "Show local controls when HA is down",
   "Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard.": "After one minute without HA the display opens the local controls (thermostat, relays, timers). When HA is back it returns to the dashboard.",
   "In Lokaler Steuerung": "In local controls",
-  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Tile to switch it on the display, even without HA. Name and icon come from the switch in HA."
+  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Tile to switch it on the display, even without HA. Name and icon come from the switch in HA.",
+  "Dashboard zeigen": "Show dashboard",
+  "Lokale Steuerung zeigen": "Show local controls",
+  "Lokale Steuerung": "Local controls",
+  "Thermostat, Relais und Timer direkt am Display, auch ohne Home Assistant. Öffnen über die Einstellungen am Display oder eine Geste.": "Thermostat, relays and timers right on the display, even without Home Assistant. Open it from the settings on the display or with a gesture.",
+  "Bei HA-Ausfall": "When HA is down",
+  "Ist Home Assistant etwa 2 Minuten nicht erreichbar, öffnet das Display die Lokale Steuerung. Kommt HA zurück, geht es zurück zum Dashboard.": "If Home Assistant cannot be reached for about 2 minutes, the display opens the local controls. When HA is back, it returns to the dashboard.",
+  "Bildschirm dafür einschalten": "Turn the screen on for it",
+  "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Off: the local controls appear once someone wakes the display. On: the screen turns on right away, even at night.",
+  "Was zeigt das Display, wenn Home Assistant ausfällt?": "What should the display show when Home Assistant is down?",
+  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "The local controls operate thermostat, relays and timers right on the display. They can open on their own when HA is down."
 }

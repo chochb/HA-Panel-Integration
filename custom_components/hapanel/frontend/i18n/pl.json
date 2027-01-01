@@ -2184,5 +2184,15 @@
   "Bei HA-Ausfall Lokale Steuerung zeigen": "Pokaż sterowanie lokalne, gdy HA nie działa",
   "Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard.": "Po minucie bez HA wyświetlacz otwiera sterowanie lokalne (termostat, przekaźniki, minutniki). Gdy HA wróci, wraca do pulpitu.",
   "In Lokaler Steuerung": "W sterowaniu lokalnym",
-  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Kafelek do przełączania na wyświetlaczu, także bez HA. Nazwa i ikona pochodzą z przełącznika w HA."
+  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Kafelek do przełączania na wyświetlaczu, także bez HA. Nazwa i ikona pochodzą z przełącznika w HA.",
+  "Dashboard zeigen": "Pokaż pulpit",
+  "Lokale Steuerung zeigen": "Pokaż sterowanie lokalne",
+  "Lokale Steuerung": "Sterowanie lokalne",
+  "Thermostat, Relais und Timer direkt am Display, auch ohne Home Assistant. Öffnen über die Einstellungen am Display oder eine Geste.": "Termostat, przekaźniki i minutniki bezpośrednio na wyświetlaczu, także bez Home Assistant. Otwierasz je z ustawień wyświetlacza lub gestem.",
+  "Bei HA-Ausfall": "Gdy HA nie działa",
+  "Ist Home Assistant etwa 2 Minuten nicht erreichbar, öffnet das Display die Lokale Steuerung. Kommt HA zurück, geht es zurück zum Dashboard.": "Jeśli Home Assistant jest niedostępny przez około 2 minuty, wyświetlacz otwiera sterowanie lokalne. Gdy HA wróci, wraca do pulpitu.",
+  "Bildschirm dafür einschalten": "Włącz wtedy ekran",
+  "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Wył.: sterowanie lokalne pojawi się, gdy ktoś wybudzi wyświetlacz. Wł.: ekran włącza się od razu, także w nocy.",
+  "Was zeigt das Display, wenn Home Assistant ausfällt?": "Co ma pokazywać wyświetlacz, gdy Home Assistant nie działa?",
+  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "Sterowanie lokalne obsługuje termostat, przekaźniki i minutniki bezpośrednio na wyświetlaczu. Może otworzyć się samo przy awarii."
 }

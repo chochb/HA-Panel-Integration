@@ -20,7 +20,7 @@ from homeassistant.core import HomeAssistant, callback
 
 from . import assist_satellite, battery, cards, daynight, esphome_voice, gestures, layout, presence, saver, speaker, thermostat, wizard
 from .const import DOMAIN, STATIC_URL, is_shelly
-from .devices import DeviceError, display_name, get_hub, sendspin_settings
+from .devices import OFFLINE_MODES, DeviceError, display_name, get_hub, offline_config, sendspin_settings
 from .ha_compat import device_entry_ids, display_device
 
 PANEL_URL = "hapanel"
@@ -88,6 +88,7 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "features": features(hub, dev_id),
         "off": list(dev.get("off") or []),
         "local_hidden": list(dev.get("local_hidden") or []),
+        "offline": offline_config(dev),
         "thermostat": thermostat.config(dev),
         "thermo_state": (hub.hw.get(dev_id) or {}).get("thermo"),
         # ab 0.48.0: Hinweise der Sensor-Überwachung {ble_missing|sensor_area: Platzhalter}
@@ -415,13 +416,14 @@ async def ws_config_sendspin(hass: HomeAssistant, connection: websocket_api.Acti
 
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "hapanel/config/local", vol.Required("device_id"): str,
-                                  vol.Required("hidden"): [str]})
+                                  vol.Optional("hidden"): [str], vol.Optional("offline_mode"): vol.In(OFFLINE_MODES),
+                                  vol.Optional("offline_wake"): bool})
 @websocket_api.async_response
 async def ws_config_local(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """ab 3.3.4a1: Relais in der Lokalen Steuerung am Display aus-/einblenden."""
+    """ab 3.3.4a1: Relais in der Lokalen Steuerung am Display aus-/einblenden; ab 3.3.4b1 „Bei HA-Ausfall“."""
     hub = get_hub(hass)
     try:
-        await hub.async_set_local_hidden(msg["device_id"], msg["hidden"])
+        await hub.async_set_local(msg["device_id"], msg.get("hidden"), msg.get("offline_mode"), msg.get("offline_wake"))
     except DeviceError as err:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
         return

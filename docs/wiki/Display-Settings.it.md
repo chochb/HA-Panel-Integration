@@ -140,7 +140,7 @@ Stesse sezioni e nomi di HA Panel in Home Assistant. I display larghi mostrano l
 <details>
 <summary>Controlli locali (termostato, relè, timer)</summary>
 
-Vista propria per tutto ciò che funziona sul display senza Home Assistant: **termostato** (se attivato in HA), **relè** liberi da commutare (nome e icona dall’interruttore in HA; nascondere in *Hardware e presenza › Relè e ingressi › Nei controlli locali*; il relè del termostato appare come *Riscaldamento*) e **timer** locali (+1 min, Stop, avvio rapido 1–30 min). Si apre dalla prima riga delle impostazioni, con l’azione gesto/tasto *Apri controlli locali*, con il percorso `/<dashboard>/__local` o da sola dopo un minuto senza HA (termostato attivo e opzione corrispondente). L’ingranaggio e *Programma* seguono il blocco di *Impostazioni sul display*.
+Vista propria per tutto ciò che funziona sul display senza Home Assistant: **termostato** (se attivato in HA), **relè** liberi da commutare (nome e icona dall’interruttore in HA; nascondere in *Hardware e presenza › Relè e ingressi › Nei controlli locali*; il relè del termostato appare come *Riscaldamento*) e **timer** locali (+1 min, Stop, avvio rapido 1–30 min). Si apre dalla prima riga delle impostazioni, con l’azione gesto/tasto *Apri controlli locali*, con il percorso `/<dashboard>/__local` o da sola dopo circa 2 minuti senza HA se *Hardware e presenza › Controlli locali › Se HA non risponde* è su *Mostra controlli locali* (con o senza termostato; *Accendi lo schermo*, spento di default, lo accende subito). È anche un passo dell’assistente *Impostazioni di base del display*. L’ingranaggio e *Programma* seguono il blocco di *Impostazioni sul display*.
 
 </details>
 

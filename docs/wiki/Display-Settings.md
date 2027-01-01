@@ -146,7 +146,7 @@ Own view for everything that runs on the display without Home Assistant. Only wh
 - **Relays**: one row per free relay to switch it. Name and icon come from the switch in HA. Hide one under *Hardware and presence › Relays and inputs › In local controls*. The thermostat's relay is shown as *Heating* and cannot be switched here. NSPanel Pro Gen2 relays are missing, only the integration switches them.
 - **Timers**: running local timers with *+1 min* and *Stop*, quick start 1–30 min or *Other…*. These timers run in the app and are reported to HA as soon as it is reachable.
 
-Open it from the top row of the settings page, the gesture/button action *Open local controls*, a button with the navigation path `/<dashboard>/__local`, or automatically: with the thermostat on and *Show local controls when HA is down*, it opens after one minute without HA and closes when HA is back. Controls always work; the gear and *Schedule* follow the lock under *Settings on the display*.
+Open it from the top row of the settings page, the gesture/button action *Open local controls*, a button with the navigation path `/<dashboard>/__local`, or automatically: set *Hardware and presence › Local controls › When HA is down* to *Show local controls*, and it opens after about 2 minutes without HA and closes when HA is back. This works with or without a thermostat; *Turn the screen on for it* (off by default) wakes the screen right away, otherwise the view is there once someone wakes the display. Also a step of the *Basic display settings* setup assistant. Controls always work; the gear and *Schedule* follow the lock under *Settings on the display*.
 
 </details>
 

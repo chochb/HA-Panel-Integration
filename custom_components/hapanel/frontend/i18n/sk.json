@@ -2184,5 +2184,15 @@
   "Bei HA-Ausfall Lokale Steuerung zeigen": "Pri výpadku HA zobraziť lokálne ovládanie",
   "Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard.": "Po minúte bez HA displej otvorí lokálne ovládanie (termostat, relé, časovače). Keď sa HA vráti, prejde späť na dashboard.",
   "In Lokaler Steuerung": "V lokálnom ovládaní",
-  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Dlaždica na spínanie na displeji, aj bez HA. Názov a ikona pochádzajú zo spínača v HA."
+  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Dlaždica na spínanie na displeji, aj bez HA. Názov a ikona pochádzajú zo spínača v HA.",
+  "Dashboard zeigen": "Zobraziť dashboard",
+  "Lokale Steuerung zeigen": "Zobraziť lokálne ovládanie",
+  "Lokale Steuerung": "Lokálne ovládanie",
+  "Thermostat, Relais und Timer direkt am Display, auch ohne Home Assistant. Öffnen über die Einstellungen am Display oder eine Geste.": "Termostat, relé a časovače priamo na displeji, aj bez Home Assistant. Otvorí sa z nastavení displeja alebo gestom.",
+  "Bei HA-Ausfall": "Pri výpadku HA",
+  "Ist Home Assistant etwa 2 Minuten nicht erreichbar, öffnet das Display die Lokale Steuerung. Kommt HA zurück, geht es zurück zum Dashboard.": "Ak Home Assistant nie je dostupný asi 2 minúty, displej otvorí lokálne ovládanie. Keď sa HA vráti, prejde späť na dashboard.",
+  "Bildschirm dafür einschalten": "Zapnúť kvôli tomu obrazovku",
+  "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Vypnuté: lokálne ovládanie sa zobrazí, až keď niekto displej zobudí. Zapnuté: obrazovka sa zapne hneď, aj v noci.",
+  "Was zeigt das Display, wenn Home Assistant ausfällt?": "Čo má displej zobraziť, keď Home Assistant vypadne?",
+  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "Lokálne ovládanie ovláda termostat, relé a časovače priamo na displeji. Pri výpadku sa môže otvoriť samo."
 }

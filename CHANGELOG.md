@@ -8,7 +8,8 @@ Beta. Based on 3.3.3b3. The local controls need app 3.4.12b1; older apps ignore 
 
 ### New features
 
-- **Local controls on the display:** the app's new view for thermostat, relays and local timers (works without Home Assistant). Relay names and icons from HA are sent to the display, and relays can be hidden from the view. New gesture action *Local controls*. The thermostat option *Without HA* now opens the local controls when the connection is lost.
+- **Local controls on the display:** the app's new view for thermostat, relays and local timers (works without Home Assistant). Relay names and icons from HA are sent to the display, and relays can be hidden from the view. New gesture action *Local controls*.
+- **When HA is down (new setting per display):** under *Hardware and presence › Local controls* choose whether the dashboard stays or the local controls open after about 2 minutes without Home Assistant – no longer tied to the thermostat, so it also works for displays with only relays or timers. *Turn the screen on for it* is off by default, so a long HA restart no longer wakes the display at night. The old thermostat option is carried over. Also a new step in the *Basic display settings* assistant; the thermostat card links to it.
 - Wiki *Display settings*: new structure of the settings on the display and the local controls (7 languages); *Thermostat*, *Modes* and *Notifications* updated.
 
 ### Bug fixes

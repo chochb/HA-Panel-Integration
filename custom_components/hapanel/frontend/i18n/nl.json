@@ -2184,5 +2184,15 @@
   "Bei HA-Ausfall Lokale Steuerung zeigen": "Lokale bediening tonen als HA uitvalt",
   "Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard.": "Na één minuut zonder HA opent het display de lokale bediening (thermostaat, relais, timers). Komt HA terug, dan gaat het terug naar het dashboard.",
   "In Lokaler Steuerung": "In lokale bediening",
-  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Tegel om het op het display te schakelen, ook zonder HA. Naam en pictogram komen van de schakelaar in HA."
+  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Tegel om het op het display te schakelen, ook zonder HA. Naam en pictogram komen van de schakelaar in HA.",
+  "Dashboard zeigen": "Dashboard tonen",
+  "Lokale Steuerung zeigen": "Lokale bediening tonen",
+  "Lokale Steuerung": "Lokale bediening",
+  "Thermostat, Relais und Timer direkt am Display, auch ohne Home Assistant. Öffnen über die Einstellungen am Display oder eine Geste.": "Thermostaat, relais en timers direct op het display, ook zonder Home Assistant. Openen via de instellingen op het display of met een gebaar.",
+  "Bei HA-Ausfall": "Als HA uitvalt",
+  "Ist Home Assistant etwa 2 Minuten nicht erreichbar, öffnet das Display die Lokale Steuerung. Kommt HA zurück, geht es zurück zum Dashboard.": "Is Home Assistant ongeveer 2 minuten niet bereikbaar, dan opent het display de lokale bediening. Komt HA terug, dan gaat het terug naar het dashboard.",
+  "Bildschirm dafür einschalten": "Scherm daarvoor aanzetten",
+  "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Uit: de lokale bediening verschijnt pas als iemand het display wekt. Aan: het scherm gaat meteen aan, ook 's nachts.",
+  "Was zeigt das Display, wenn Home Assistant ausfällt?": "Wat toont het display als Home Assistant uitvalt?",
+  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "De lokale bediening regelt thermostaat, relais en timers direct op het display. Ze kan bij een storing vanzelf openen."
 }

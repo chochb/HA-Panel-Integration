@@ -2184,5 +2184,15 @@
   "Bei HA-Ausfall Lokale Steuerung zeigen": "Afficher les commandes locales si HA est indisponible",
   "Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard.": "Après une minute sans HA, l’écran ouvre les commandes locales (thermostat, relais, minuteurs). Quand HA revient, il retourne au tableau de bord.",
   "In Lokaler Steuerung": "Dans les commandes locales",
-  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Tuile pour le commuter sur l’écran, même sans HA. Le nom et l’icône viennent de l’interrupteur dans HA."
+  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Tuile pour le commuter sur l’écran, même sans HA. Le nom et l’icône viennent de l’interrupteur dans HA.",
+  "Dashboard zeigen": "Afficher le tableau de bord",
+  "Lokale Steuerung zeigen": "Afficher les commandes locales",
+  "Lokale Steuerung": "Commandes locales",
+  "Thermostat, Relais und Timer direkt am Display, auch ohne Home Assistant. Öffnen über die Einstellungen am Display oder eine Geste.": "Thermostat, relais et minuteurs directement sur l'écran, même sans Home Assistant. S'ouvre depuis les réglages de l'écran ou par un geste.",
+  "Bei HA-Ausfall": "Si HA est indisponible",
+  "Ist Home Assistant etwa 2 Minuten nicht erreichbar, öffnet das Display die Lokale Steuerung. Kommt HA zurück, geht es zurück zum Dashboard.": "Si Home Assistant est injoignable pendant environ 2 minutes, l'écran ouvre la commande locale. Quand HA revient, il retourne au tableau de bord.",
+  "Bildschirm dafür einschalten": "Allumer l'écran pour cela",
+  "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Désactivé : la commande locale apparaît quand quelqu'un réveille l'écran. Activé : l'écran s'allume aussitôt, même la nuit.",
+  "Was zeigt das Display, wenn Home Assistant ausfällt?": "Que doit afficher l'écran si Home Assistant tombe en panne ?",
+  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "La commande locale pilote thermostat, relais et minuteurs directement sur l'écran. Elle peut s'ouvrir d'elle-même en cas de panne."
 }

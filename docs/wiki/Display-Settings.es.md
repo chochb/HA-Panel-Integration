@@ -140,7 +140,7 @@ Mismas secciones y nombres que HA Panel en Home Assistant. Las pantallas anchas 
 <details>
 <summary>Controles locales (termostato, relés, temporizadores)</summary>
 
-Vista propia para todo lo que funciona en la pantalla sin Home Assistant: **termostato** (si está activado en HA), **relés** libres para conmutar (nombre e icono del interruptor en HA; ocultar en *Hardware y presencia › Relés y entradas › En controles locales*; el relé del termostato aparece como *Calefacción*) y **temporizadores** locales (+1 min, Parar, inicio rápido 1–30 min). Se abre desde la primera fila de los ajustes, con la acción de gesto/botón *Abrir controles locales*, con la ruta `/<dashboard>/__local` o sola tras un minuto sin HA (termostato activado y la opción correspondiente). El engranaje y *Horario* siguen el bloqueo de *Ajustes en la pantalla*.
+Vista propia para todo lo que funciona en la pantalla sin Home Assistant: **termostato** (si está activado en HA), **relés** libres para conmutar (nombre e icono del interruptor en HA; ocultar en *Hardware y presencia › Relés y entradas › En controles locales*; el relé del termostato aparece como *Calefacción*) y **temporizadores** locales (+1 min, Parar, inicio rápido 1–30 min). Se abre desde la primera fila de los ajustes, con la acción de gesto/botón *Abrir controles locales*, con la ruta `/<dashboard>/__local` o sola tras unos 2 minutos sin HA si *Hardware y presencia › Controles locales › Si HA no responde* está en *Mostrar controles locales* (con o sin termostato; *Encender la pantalla para ello*, desactivado por defecto, la enciende enseguida). También es un paso del asistente *Ajustes básicos de la pantalla*. El engranaje y *Horario* siguen el bloqueo de *Ajustes en la pantalla*.
 
 </details>
 

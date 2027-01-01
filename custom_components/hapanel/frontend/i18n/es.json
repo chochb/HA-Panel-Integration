@@ -2184,5 +2184,15 @@
   "Bei HA-Ausfall Lokale Steuerung zeigen": "Mostrar controles locales si HA no está disponible",
   "Nach 1 Minute ohne HA öffnet das Display die Lokale Steuerung (Thermostat, Relais, Timer). Kommt HA zurück, geht es zurück zum Dashboard.": "Tras un minuto sin HA, la pantalla abre los controles locales (termostato, relés, temporizadores). Cuando HA vuelve, regresa al panel.",
   "In Lokaler Steuerung": "En controles locales",
-  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Mosaico para conmutarlo en la pantalla, incluso sin HA. El nombre y el icono vienen del interruptor en HA."
+  "Kachel zum Schalten am Display, auch ohne HA. Name und Symbol kommen vom Schalter in HA.": "Mosaico para conmutarlo en la pantalla, incluso sin HA. El nombre y el icono vienen del interruptor en HA.",
+  "Dashboard zeigen": "Mostrar panel",
+  "Lokale Steuerung zeigen": "Mostrar controles locales",
+  "Lokale Steuerung": "Controles locales",
+  "Thermostat, Relais und Timer direkt am Display, auch ohne Home Assistant. Öffnen über die Einstellungen am Display oder eine Geste.": "Termostato, relés y temporizadores directamente en la pantalla, también sin Home Assistant. Se abre desde los ajustes de la pantalla o con un gesto.",
+  "Bei HA-Ausfall": "Si HA no responde",
+  "Ist Home Assistant etwa 2 Minuten nicht erreichbar, öffnet das Display die Lokale Steuerung. Kommt HA zurück, geht es zurück zum Dashboard.": "Si Home Assistant no está disponible durante unos 2 minutos, la pantalla abre el control local. Cuando HA vuelve, regresa al panel.",
+  "Bildschirm dafür einschalten": "Encender la pantalla para ello",
+  "Aus: die Lokale Steuerung erscheint erst, wenn jemand das Display weckt. An: der Bildschirm geht sofort an, auch nachts.": "Apagado: el control local aparece cuando alguien despierta la pantalla. Encendido: la pantalla se enciende enseguida, también de noche.",
+  "Was zeigt das Display, wenn Home Assistant ausfällt?": "¿Qué muestra la pantalla si Home Assistant falla?",
+  "Die Lokale Steuerung bedient Thermostat, Relais und Timer direkt am Display. Sie kann sich bei einem Ausfall von selbst öffnen.": "El control local maneja termostato, relés y temporizadores directamente en la pantalla. Puede abrirse solo si HA falla."
 }
