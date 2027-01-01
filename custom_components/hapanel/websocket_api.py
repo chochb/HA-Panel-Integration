@@ -128,7 +128,10 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     connection.subscriptions[msg_id] = unsub
     # Schalter „Dunkelmodus“ gleich mitgeben; Änderungen kommen danach als Auftrag set_night
     dev = hub.devices.get(info["device_id"], {})
-    result: dict[str, Any] = {"night": bool(dev.get("night", False)), "screen": dev.get("screen") or {}}
+    # ab 3.3.4b2: Einstellungszugang immer ausdrücklich mitgeben – fehlte der Schlüssel (nie umgestellt = „Immer“),
+    # behielt die App eine alte, lokal gespeicherte Sperre mit PIN, während HA „Immer“ zeigte
+    screen = {"settings_access": "always", "settings_pin_hash": "", "settings_pin_salt": "", **(dev.get("screen") or {})}
+    result: dict[str, Any] = {"night": bool(dev.get("night", False)), "screen": screen}
     if new_key:
         result["key"] = new_key
     if dev.get("mode"):

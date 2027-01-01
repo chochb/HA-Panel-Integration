@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.4b2
+
+Beta. Based on 3.3.4b1. Goes with app 3.4.12b2.
+
+### Bug fixes
+
+- **Settings on the display locked although HA showed “Always”:** if the access to the settings was never changed in HA, the display kept an old access rule with PIN stored on the display. The integration now always sends the access rule (and whether a PIN is set) when the display connects, so the display does what HA shows.
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
 ## 3.3.4b1
 
 Beta. Based on 3.3.3b3. The local controls need app 3.4.12b1; older apps ignore the new settings.

@@ -407,7 +407,8 @@ async def test_screen(hass: HomeAssistant, hass_ws_client) -> None:
     await _setup(hass)
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.98"})
-    assert (await device.receive_json())["result"]["screen"] == {}
+    # ab 3.3.4b2: Einstellungszugang immer ausdrücklich (sonst behält die App eine alte lokale PIN-Sperre)
+    assert (await device.receive_json())["result"]["screen"] == {"settings_access": "always", "settings_pin_hash": "", "settings_pin_salt": ""}
     await hass.async_block_till_done()
     reg = er.async_get(hass)
     light = reg.async_get_entity_id("light", "hapanel", "az_screen")
