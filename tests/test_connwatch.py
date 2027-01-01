@@ -155,6 +155,23 @@ async def test_app_update_not_counted(hass: HomeAssistant) -> None:
     assert all(connwatch.classify(e) == "update" for e in w.log["bad"])
 
 
+async def test_restarts_after_update_not_counted(hass: HomeAssistant) -> None:
+    """Installation mit mehreren Neustarts: auch Abbrüche schon mit neuer Version zählen nicht."""
+    w = _watch(hass, app="3.4.10")
+    now = time.time()
+    w.dropped("bad", now - 200)
+    w.hub.devices["bad"]["app_version"] = "3.4.10b2"
+    w.back("bad", now - 180)
+    for i in range(connwatch.THRESHOLD):
+        w.dropped("bad", now - 170 + i * 30)
+        w.back("bad", now - 160 + i * 30)
+    assert w.summary("bad")["count"] == 0 and _issue(hass) is None
+    # außerhalb des Fensters zählt wieder alles
+    w.dropped("bad", now + connwatch.UPDATE_S + 60)
+    w.back("bad", now + connwatch.UPDATE_S + 70)
+    assert connwatch.classify(w.log["bad"][-1]) != "update"
+
+
 async def test_app_restart_details(hass: HomeAssistant) -> None:
     """HA verliert die Verbindung, die App meldet keinen Abbruch → App/Display neu gestartet; Reparatur nennt Zeiten."""
     w = _watch(hass)

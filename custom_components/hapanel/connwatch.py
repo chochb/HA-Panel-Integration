@@ -253,11 +253,16 @@ class ConnWatch:
         # ab 3.3.2b3: mit neuer App-Version zurück = Installation/Update – Abbrüche davor zählen nicht (wie HA-Neustart)
         app = str((self.hub.devices.get(dev_id) or {}).get("app_version") or "")
         if app:
-            hit = False
-            for e in events:
-                if e.get("app") and e["app"] != app and t - (e.get("t") or 0) <= UPDATE_S and not e.get("restart"):
-                    e["update"] = True
-                    hit = True
+            near = [e for e in events if t - (e.get("t") or 0) <= UPDATE_S and not e.get("restart")]
+            # ab 3.3.3b2: auch Neustarts direkt nach der Installation (schon mit neuer Version) gehören dazu
+            if any(e.get("update") or (e.get("app") and e["app"] != app) for e in near):
+                hit = False
+                for e in near:
+                    if not e.get("update"):
+                        e["update"] = True
+                        hit = True
+            else:
+                hit = False
             if hit:
                 self._save()
                 self._evaluate(dev_id)

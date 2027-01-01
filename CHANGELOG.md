@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.3b2
+
+Beta. Based on 3.3.3b1.
+
+### Bug fixes
+
+- **Connection analysis, app installs:** restarts right after an app install or update (already with the new app version) no longer count as connection drops. Before, one install with several restarts could trigger a false *Connection drops often* repair.
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
 ## 3.3.3b1
 
 Beta. Based on 3.3.2. The Wi-Fi details need app 3.4.11b1; with older apps everything works as in 3.3.2.
