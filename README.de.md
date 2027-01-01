@@ -69,7 +69,7 @@ Schlafen, Nicht stören oder eigene Modi; jeder Benutzer mit seinem Schoner, sei
 </tr>
 </table>
 
-Außerdem: Sprachassistent mit Aktivwort, Gesten und Tasten, Anwesenheit, Thermostat ohne HA, Akkuautomatik, Bluetooth-Proxy · [alle Funktionen](#alle-funktionen)
+Außerdem: Einrichtungs-Assistenten, Verbindungsanalyse, Sprachassistent mit Aktivwort, Gesten und Tasten, Anwesenheit, Thermostat ohne HA, Akkuautomatik, Bluetooth-Proxy · [alle Funktionen](#alle-funktionen)
 
 ## So sieht es aus
 
@@ -116,7 +116,7 @@ Die Original-App (eWeLink, Shelly, Companion App oder Launcher) bleibt installie
 <td width="33%" valign="top"><b>1 · Integration installieren</b><br>
 Einstellungen › <b>Marketplace</b> (HA 2026.11+) oder <b>HACS</b> › <code>https://github.com/chochb/HA-Panel-Integration</code> hinzufügen, <b>HA Panel</b> installieren, Home Assistant neu starten.</td>
 <td width="33%" valign="top"><b>2 · Display hinzufügen</b><br>
-Am Gerät einmal <b>adb über WLAN</b> einschalten (<a href="docs/wiki/Installation.de.md">so geht's, je Gerät</a>). Das Display erscheint unter <b>Entdeckt</b>; der Assistent installiert die App und macht einen Selbsttest.</td>
+Am Gerät einmal <b>adb über WLAN</b> einschalten (<a href="docs/wiki/Installation.de.md">so geht's, je Gerät</a>). Das Display erscheint unter <b>Entdeckt</b>; der Assistent installiert die App, macht einen Selbsttest und führt Schritt für Schritt durch die Grundeinstellungen.</td>
 <td width="33%" valign="top"><b>3 · Dashboard wählen</b><br>
 Alles Weitere auf der Seitenleisten-Seite <b>HA Panel</b>, in 8 Sprachen, mit dem Wiki hinter <b>Hilfe</b>.</td>
 </tr>
@@ -134,12 +134,15 @@ Details, App-Quelle und manuelle Installation: [Wiki › Installation](docs/wiki
 | **Automatische Dashboards** | Übersicht, Bereiche, [simon42](https://github.com/TheRealSimon42/simon42-dashboard-strategy), [Grafit](https://github.com/dnlbbrg/grafit-cards) und andere Strategien, in HA berechnet · [Wiki](docs/wiki/Automatic-Dashboards.de.md) |
 | **Custom Cards** | Mushroom, Bubble Card, button-card, alle 65 [M3 Cards](docs/wiki/M3-Cards.de.md), card_mod, UIX Forge und mehr; iframe-Karten und optional nicht unterstützte Karten im Web · [alle Karten](docs/wiki/Cards.de.md) |
 | **Bildschirm und Schoner** | aus / Schoner / Dashboard als Entitäten; Uhr, Fotos, Wetter hinter Glas, Termine & To-dos · [Bildschirm](docs/wiki/Screen.de.md) · [Schoner](docs/wiki/Screensaver.de.md) |
+| **Benutzer und Modi** | Benutzer mit eigenem Dashboard, Schoner, Kalendern und To-dos, Sprache und Rechten; Modi wie Schlafen oder Nicht stören; am Display als Kreis oder Badge · [Wiki](docs/wiki/Modes.de.md) |
+| **Einrichtungs-Assistenten** | acht bebilderte Assistenten Schritt für Schritt, von den Grundeinstellungen bis zur Anwesenheit · [Wiki](docs/wiki/Setup-Wizards.de.md) |
 | **Mitteilungen** | Companion-App-Format, Live-Aktivitäten mit Fortschritt, Live-Badges, Karten-Pop-ups, [Blueprint](docs/wiki/Notifications.de.md#blueprint) für Mitteilungen ohne YAML · [Wiki](docs/wiki/Notifications.de.md) |
 | **Anwesenheit** | Live-Aktivitäten nur zeigen, wenn jemand im Raum ist · [Wiki](docs/wiki/Presence.de.md) |
 | **Thermostat** | das Display schaltet sein Relais nach Zeitplan, auch ohne HA oder WLAN |
 | **Sprache** | Wake-Word am Display, Assist-Satellit, Diktieren auf der Tastatur; pausiert in Nicht stören oder Schlafen · [Modi](docs/wiki/Modes.de.md) |
 | **Gesten und Tasten** | Wischen, Tippen, eigene Gesten und Hardware-Tasten als Ereignis-Entitäten · [Wiki](docs/wiki/Display-Settings.de.md) |
 | **Dashboard-Prüfung** | nicht unterstützte Karten oder Optionen erscheinen als Befund, mit Lösung |
+| **Verbindungsanalyse** | Verbindungsabbrüche je Display mit vermuteter Ursache; bei Häufung eine Reparatur mit Empfehlungen · [Wiki](docs/wiki/Connection-Drops.de.md) |
 | **Updates und Verlauf** | App-Updates aus HA mit Beta-Kanal, Verlauf, was das Display tat und warum · [Beta](docs/wiki/Beta-Channel.de.md) |
 | **Bluetooth-Proxy** | jedes Display kann Bluetooth für HA erweitern |
 
