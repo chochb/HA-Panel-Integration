@@ -24,7 +24,9 @@ Installa l’integrazione una volta; poi ogni display si configura con una proce
 | hai installato l’app e inserito l’indirizzo di HA | il display attende l’approvazione in *Rilevati* |
 | la porta 5555 non risponde | la procedura mostra la guida adb per quel modello |
 | il display chiede «Consentire il debug USB?» | spunta **Consenti sempre da questo computer** e tocca **Consenti** |
-| l’autotest mostra punti rossi | correggili e clicca **Controlla di nuovo** (anche dopo in *Sistema › Diagnostica*) |
+| l’autotest mostra punti rossi | correggili e clicca **Controlla di nuovo** (anche dopo in *Sistema › Controlla e segnala errori › Autotest*) |
+
+## Nel dettaglio
 
 <details>
 <summary>Requisiti</summary>
@@ -97,11 +99,15 @@ diritto di blocco sull’NSPanel Pro, batteria e fotocamera sui tablet.
 
 ![Pagina HA Panel, area Panoramica](../images/wiki/overview-setup.it.jpg)
 
-- **Display**: schede nell’intestazione (sul telefono: la pillola); trascinare una scheda cambia l’ordine, il resto è in *Altro*.
+1. **Display**: schede nell’intestazione (sul telefono: la pillola); trascinare una scheda cambia l’ordine, il resto è in *Altro*.
+2. **Panoramica** del display: connessione, versioni, rilievi e *Apri dispositivo*.
+3. **Avvisi**: impostazioni bloccate da un’altra impostazione, con *Modifica*.
+4. **Attuale**: display acceso/spento, modalità e utente attivi, salvaschermo ora, riavvii.
+
 - **Aree** a sinistra nei gruppi *Visualizzazione*, *Funzionalità* e *Dispositivo*, ognuna con uno stato breve; l’area scelta a destra.
-- **Panoramica**: connessione, versioni e rilievi, **Avvisi** (impostazioni bloccate da un’altra impostazione, con *Modifica*), **Attuale** (display acceso/spento, modalità, salvaschermo ora, riavvii).
-- **Titolo di pagina**: aiuto, pillola della modalità e ↺ (ripristina le schede di quest’area).
-- **Icona copia** su ogni scheda: copia le impostazioni su altri display; ciò che lì romperebbe qualcosa viene escluso, *Annulla* per 10 minuti.
+- **Sostieni HA Panel** in fondo alla panoramica: *Buy me a coffee* e *Sponsor* (GitHub Sponsors), facoltativo.
+- **Intestazione della scheda**: l’icona copia subito dopo il titolo copia le impostazioni della scheda su altri display: solo ciò che la scheda mostra ora, con i nomi della scheda (impostazioni delle sue finestre raggruppate per finestra); ciò che lì romperebbe qualcosa viene escluso, *Annulla* per 10 minuti. *Guida* sta sul bordo destro, spiega la scheda e porta al wiki.
+- **Titolo di pagina**: nelle sottopagine l’icona copia dopo il titolo; a destra ↺ (ripristina le schede di quest’area) e *Guida*. Modalità e utente si cambiano con l’icona nell’intestazione.
 - **Ricerca** nell’intestazione: trova ogni impostazione con la sua area. Un’area si può collegare direttamente, p. es. `/hapanel#screen`.
 
 </details>

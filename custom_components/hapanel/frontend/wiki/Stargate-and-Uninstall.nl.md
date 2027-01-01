@@ -9,8 +9,8 @@ Je kunt altijd terug naar de originele app van het apparaat, HA Panel verwijdere
 ![Gebied Systeem in HA Panel](../images/wiki/stargate-setup.nl.jpg)
 
 1. Open **HA Panel** in de zijbalk, kies het display, sectie **Systeem**.
-2. Kaart *Onderhoud op afstand*, regel *Overschakelen naar …* (bijv. *Overschakelen naar Shelly Stargate*, *… eWeLink*): tik op **Omschakelen**. De originele app wordt startscherm; HA Panel blijft geïnstalleerd en rust. Terug met **Overschakelen naar HA Panel**.
-3. HA Panel verwijderen: kaart *Gevarenzone*, **Verwijderen** of, alleen Shelly, **Fabrieksinstellingen** (zie hieronder).
+2. Kaart *Apparaat verlaten*, regel *Overschakelen naar …* (bijv. *Overschakelen naar Shelly Stargate*, *… eWeLink*): tik op **Omschakelen**. De originele app wordt startscherm; HA Panel blijft geïnstalleerd en rust. Terug met **Overschakelen naar HA Panel**.
+3. HA Panel verwijderen: kaart *Apparaat verlaten*, **Verwijderen** of, alleen Shelly, **Fabrieksinstellingen** (zie hieronder).
 
 > [!NOTE]
 > Er is altijd precies één app het startscherm. HA Panel en de originele app draaien nooit naast elkaar op de voorgrond.
@@ -20,19 +20,21 @@ Je kunt altijd terug naar de originele app van het apparaat, HA Panel verwijdere
 | Als … | dan … |
 |---|---|
 | je de originele app weer wilt proberen | **Overschakelen naar …**: omkeerbaar, instellingen blijven |
-| je HA Panel niet meer op dit apparaat wilt | **Verwijderen** (kaart *Gevarenzone*): instellingen blijven bewaard voor later |
+| je HA Panel niet meer op dit apparaat wilt | **Verwijderen** (kaart *Apparaat verlaten*): instellingen blijven bewaard voor later |
 | een Shelly-display als nieuw moet zijn | **Fabrieksinstellingen**: verwijderen + Shelly-reset, wifi gaat verloren |
 | automatiseringen HA Panel-entiteiten gebruiken terwijl Shelly draait | reparatie *„&lt;display&gt; draait Shelly Stargate”* toont ze |
 
-<!-- help:remote-maintenance -->
-<a id="remote-maintenance"></a>
+## In detail
 
-## Onderhoud op afstand
+<!-- help:remote-maintenance -->
+<details><summary>Onderhoud op afstand</summary>
+<a id="remote-maintenance"></a>
 
 adb is de onderhoudstoegang via het netwerk. HA Panel zet het kort zelf aan voor installatie en updates en daarna weer uit.
 
-HA Panel blijft geïnstalleerd en rust. Terugschakelen kan hier altijd; adb blijft daarvoor aan. Verwijderen haalt de app helemaal weg (Gevarenzone).
+HA Panel blijft geïnstalleerd en rust. Terugschakelen kan hier altijd; adb blijft daarvoor aan. Verwijderen haalt de app helemaal weg (Apparaat verlaten).
 
+</details>
 <!-- /help:remote-maintenance -->
 
 <details>

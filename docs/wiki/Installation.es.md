@@ -24,7 +24,9 @@ Instala la integración una vez; después cada pantalla se configura con un asis
 | instalaste la app e introdujiste la dirección de HA | la pantalla espera aprobación en *Descubiertos* |
 | el puerto 5555 no responde | el asistente muestra la guía adb de ese modelo |
 | la pantalla pregunta «¿Permitir depuración USB?» | marca **Permitir siempre desde este ordenador** y pulsa **Permitir** |
-| el autodiagnóstico muestra puntos rojos | corrígelos y pulsa **Comprobar de nuevo** (también luego en *Sistema › Diagnóstico*) |
+| el autodiagnóstico muestra puntos rojos | corrígelos y pulsa **Comprobar de nuevo** (también luego en *Sistema › Comprobar e informar de errores › Autodiagnóstico*) |
+
+## En detalle
 
 <details>
 <summary>Requisitos</summary>
@@ -97,11 +99,15 @@ derecho de bloqueo en el NSPanel Pro, batería y cámara en tabletas.
 
 ![Página HA Panel, área Resumen](../images/wiki/overview-setup.es.jpg)
 
-- **Pantallas**: pestañas en la cabecera (en el móvil: la píldora); arrastrar una pestaña cambia el orden, el resto está en *Más*.
+1. **Pantallas**: pestañas en la cabecera (en el móvil: la píldora); arrastrar una pestaña cambia el orden, el resto está en *Más*.
+2. **Resumen** de la pantalla: conexión, versiones, hallazgos y *Abrir dispositivo*.
+3. **Avisos**: ajustes bloqueados por otro ajuste, con *Cambiar*.
+4. **Actual**: pantalla encendida/apagada, modo y usuario activos, salvapantallas ahora, reinicios.
+
 - **Áreas** a la izquierda en los grupos *Visualización*, *Funciones* y *Dispositivo*, cada una con un estado corto; el área elegida a la derecha.
-- **Resumen**: conexión, versiones y hallazgos, **Avisos** (ajustes bloqueados por otro ajuste, con *Cambiar*), **Actual** (pantalla encendida/apagada, modo, salvapantallas ahora, reinicios).
-- **Título de página**: ayuda, píldora de modo y ↺ (restablecer tarjetas de esta área).
-- **Icono copiar** en cada tarjeta: copia sus ajustes a otras pantallas; lo que allí rompería algo se omite, *Deshacer* durante 10 minutos.
+- **Apoyar HA Panel** al final del resumen: *Buy me a coffee* y *Sponsor* (GitHub Sponsors), voluntario.
+- **Cabecera de tarjeta**: el icono copiar justo detrás del título copia los ajustes de la tarjeta a otras pantallas: solo lo que la tarjeta muestra ahora, con los nombres de la tarjeta (los ajustes de sus ventanas, agrupados por ventana); lo que allí rompería algo se omite, *Deshacer* durante 10 minutos. *Ayuda* está en el borde derecho, explica la tarjeta y lleva a la wiki.
+- **Título de página**: en las subpáginas, el icono copiar detrás del título; a la derecha ↺ (restablecer tarjetas de esta área) y *Ayuda*. El modo y el usuario se cambian con el icono de la cabecera.
 - **Búsqueda** en la cabecera: encuentra cada ajuste con su área. Un área se puede enlazar directamente, p. ej. `/hapanel#screen`.
 
 </details>

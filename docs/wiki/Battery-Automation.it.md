@@ -6,7 +6,7 @@ Tiene la batteria di un tablet tra **20 % e 80 %**, così non invecchia per la r
 
 ## Configurazione
 
-1. **HA Panel** › tablet › area **Automazione batteria**: attivala.
+1. **HA Panel** › tablet › area **Batteria**, card *Automazione batteria*: attivala.
 2. Regola i limiti se vuoi (ricarica attiva a ≤ 20 %, spenta a ≥ 80 %).
 3. Scegli **Controlla la ricarica tramite**: *Automatico*, *Dispositivo* o *Presa*.
 4. Con *Presa*: scegli la presa a cui è collegato l’alimentatore.
@@ -24,19 +24,21 @@ Tiene la batteria di un tablet tra **20 % e 80 %**, così non invecchia per la r
 | il display è scollegato per 10 min (Presa) | la presa viene accesa (batteria scarica?) |
 | disattivi l’automazione | la ricarica viene riattivata |
 
-<!-- help:limits -->
-<a id="limits"></a>
+## Nel dettaglio
 
-## Automazione batteria
+<!-- help:limits -->
+<details><summary>Automazione batteria</summary>
+<a id="limits"></a>
 
 ![Automazione batteria](../images/wiki/help/battery.it.svg)
 
-Per display con batteria in uso continuo (tablet). La batteria oscilla tra due limiti invece di restare sempre al 100 %. Sotto il 10 % il display carica sempre.
+Per display con batteria in uso continuo (tablet). La batteria oscilla tra due limiti invece di restare sempre al 100 %. Sotto il 10 % il display carica sempre. La card *Batteria* mostra il livello, i limiti come barra e l’ultima commutazione.
 
 Dispositivo: HA Panel spegne la ricarica nel dispositivo stesso. Android lo consente solo con root (accesso completo al sistema); la maggior parte dei tablet non ce l'ha. Presa: una presa comandabile stacca l'alimentatore. Automatico: dispositivo se possibile, altrimenti presa.
 
-Accendi alla disconnessione: se il display non risponde più (batteria scarica?), HA accende la presa dopo l'attesa. Disattivando l'automazione la ricarica viene riattivata.
+Se il display non risponde: se il display non risponde più (batteria scarica?), HA accende la presa dopo l'attesa. Disattivando l'automazione la ricarica viene riattivata.
 
+</details>
 <!-- /help:limits -->
 
 <details>

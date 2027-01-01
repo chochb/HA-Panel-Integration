@@ -24,6 +24,8 @@ HA Panel funziona su NSPanel Pro 86 e 120 (Gen1) e sull’86 Gen2. eWeLink conti
 | eWeLink/MQTT deve tenere i relè del Gen2 | deseleziona i relè in *Hardware* |
 | segnali un problema | pagina del dispositivo › ⋮ › **Scarica diagnostica** e allega il file |
 
+## Nel dettaglio
+
 <details>
 <summary>Modelli</summary>
 

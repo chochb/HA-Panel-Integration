@@ -3,10 +3,17 @@
 Find your problem below. Each answer starts with what to do.
 
 > [!TIP]
-> First look at **HA Panel › display › System › Self-check**, and at **System › History** for what the display did and why.
+> First look at **HA Panel › display › System › Check and report issues › Self-check**, and at **System › Check and report issues › History** for what the display did and why.
 
 > [!NOTE]
 > Diagnostic sensors of the display (device page › Diagnostic): system load, memory, app CPU/RAM and **Storage free** and **CPU temperature** (attribute *thermal_status*: none, light, moderate, severe … from Android). A full storage or a hot CPU explains many slow or crashing displays.
+
+<details>
+<summary>The display loses the connection again and again</summary>
+
+Look under *Settings › System › Repairs*: from 5 drops in 24 hours HA Panel names the probable cause and what to do. Details in [Connection drops](Connection-Drops.md).
+
+</details>
 
 <details>
 <summary>The wizard says the display does not answer on port 5555</summary>
@@ -67,7 +74,7 @@ Disable the display's ESPHome entry (*Settings › Devices & services › ESPHom
 <details>
 <summary>Repair “allow adb access on the display”</summary>
 
-Confirm “Allow USB debugging?” with *Always allow*. No prompt shown: run the action **HA Panel: allow adb access**. An app update that fails with “USB debugging is not allowed” has the same cause: displays can forget the permission, e.g. after a firmware update.
+Confirm “Allow USB debugging?” with *Always allow*. No prompt shown: run the action **HA Panel: allow adb access**. An app update that fails with “USB debugging is not allowed” has the same cause: displays can forget the permission, e.g. after a firmware update. During an app update or switch-over HA Panel waits up to 60 s for you to tap *Allow* and shows the matching repair.
 
 </details>
 
@@ -100,7 +107,7 @@ Shelly Stargate is a protected system app that keeps running in the background a
 HA Panel switches off Stargate's automatic brightness, auto-dim and radar wake-up whenever the
 display connects (Shelly RPC) and restores them when you switch back to Stargate. It also switches off Android's own
 screen timeout once after installing or switching to HA Panel (the previous values are kept and written back when you
-switch back to Stargate or uninstall). HA Panel's *Turn off automatically* and the screensaver take over.
+switch back to Stargate or uninstall). HA Panel's *Screen off automatically* and the screensaver take over.
 
 </details>
 

@@ -24,7 +24,9 @@ Zainstaluj integrację raz; potem każdy wyświetlacz konfiguruje się kreatorem
 | zainstalowałeś aplikację i wpisałeś adres HA | wyświetlacz czeka na zatwierdzenie w *Wykryte* |
 | port 5555 nie odpowiada | kreator pokazuje instrukcję adb dla tego modelu |
 | wyświetlacz pyta „Zezwolić na debugowanie USB?” | zaznacz **Zawsze zezwalaj z tego komputera** i stuknij **Zezwól** |
-| autotest pokazuje czerwone punkty | popraw je i kliknij **Sprawdź ponownie** (później też w *System › Diagnostyka*) |
+| autotest pokazuje czerwone punkty | popraw je i kliknij **Sprawdź ponownie** (później też w *System › Sprawdź i zgłoś błąd › Autotest*) |
+
+## Szczegóły
 
 <details>
 <summary>Wymagania</summary>
@@ -97,11 +99,15 @@ prawo blokady na NSPanel Pro, bateria i kamera na tabletach.
 
 ![Strona HA Panel, obszar Przegląd](../images/wiki/overview-setup.pl.jpg)
 
-- **Wyświetlacze**: karty w nagłówku (na telefonie: pigułka); przeciągnięcie karty zmienia kolejność, reszta jest w *Więcej*.
+1. **Wyświetlacze**: karty w nagłówku (na telefonie: pigułka); przeciągnięcie karty zmienia kolejność, reszta jest w *Więcej*.
+2. **Przegląd** wyświetlacza: połączenie, wersje, wyniki i *Otwórz urządzenie*.
+3. **Wskazówki**: ustawienia zablokowane przez inne ustawienie, z *Zmień*.
+4. **Bieżąca**: wyświetlacz wł./wył., aktywny tryb i użytkownik, wygaszacz teraz, restarty.
+
 - **Obszary** po lewej w grupach *Wyświetlanie*, *Funkcje* i *Urządzenie*, każdy z krótkim stanem; wybrany obszar po prawej.
-- **Przegląd**: połączenie, wersje i wyniki, **Wskazówki** (ustawienia zablokowane przez inne ustawienie, z *Zmień*), **Bieżąca** (wyświetlacz wł./wył., tryb, wygaszacz teraz, restarty).
-- **Tytuł strony**: pomoc, pigułka trybu i ↺ (resetuj karty tego obszaru).
-- **Ikona kopiowania** na każdej karcie: kopiuje ustawienia na inne wyświetlacze; to, co by tam coś zepsuło, jest pomijane, *Cofnij* przez 10 minut.
+- **Wesprzyj HA Panel** na dole przeglądu: *Buy me a coffee* i *Sponsor* (GitHub Sponsors), dobrowolnie.
+- **Nagłówek karty**: ikona kopiowania tuż za tytułem kopiuje ustawienia karty na inne wyświetlacze: tylko to, co karta teraz pokazuje, z nazwami z karty (ustawienia z jej okien pogrupowane według okna); to, co by tam coś zepsuło, jest pomijane, *Cofnij* przez 10 minut. *Pomoc* jest przy prawej krawędzi, wyjaśnia kartę i prowadzi do wiki.
+- **Tytuł strony**: na podstronach ikona kopiowania za tytułem; po prawej ↺ (resetuj karty tego obszaru) i *Pomoc*. Tryb i użytkownika przełączasz ikoną w nagłówku.
 - **Szukaj** w nagłówku znajduje każde ustawienie z jego obszarem. Obszar można podlinkować bezpośrednio, np. `/hapanel#screen`.
 
 </details>

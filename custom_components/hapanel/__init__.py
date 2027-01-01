@@ -143,6 +143,32 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         for dev_id in sorted(ids):
             await manager.async_activate(dev_id, mode_id, "automation", until)
 
+    async def _set_person(call: ServiceCall) -> None:
+        """ab 3.2.9a18: Benutzer je Display wechseln (Name, Kennung oder person.*; „Kein Benutzer“/none = Display-Standard)."""
+        from homeassistant.helpers import device_registry as dr
+
+        from . import modes
+
+        reg = dr.async_get(hass)
+        devs = [reg.async_get(d) for d in cv.ensure_list(call.data.get("device_id"))]
+        for area in cv.ensure_list(call.data.get("area_id")):
+            devs += dr.async_entries_for_area(reg, area)
+        ids = {i[1] for dev in devs if dev for i in dev.identifiers if i[0] == DOMAIN}
+        if not ids:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="notify_no_display")
+        await get_hub(hass).async_load()
+        manager = modes.get_manager(hass)
+        pid = manager.person_by_name(call.data["person"])
+        if pid is None:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="mode_unknown",
+                                         translation_placeholders={"mode": call.data["person"]})
+        for dev_id in sorted(ids):
+            await manager.async_set_person(dev_id, pid, "automation")
+
+    hass.services.async_register(
+        DOMAIN, "set_person", _set_person,
+        schema=vol.Schema({vol.Required("person"): cv.string}, extra=vol.ALLOW_EXTRA),
+    )
     hass.services.async_register(
         DOMAIN, "set_mode", _set_mode,
         schema=vol.Schema({vol.Required("mode"): cv.string, vol.Optional("duration"): cv.positive_time_period,
@@ -314,6 +340,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(async_at_started(hass, _revive_start))
     entry.async_on_unload(_revive_stop)
+    # ab 3.3.3: Verbindungsanalyse – wiederholte Abbrüche je Display als Reparatur mit Empfehlung
+    from .connwatch import ConnWatch
+
+    watch = ConnWatch(hass, rev_hub)
+    await watch.async_load()
+    hass.data.setdefault(DOMAIN, {})["connwatch"] = watch
+    rev_hub.conn = watch
+
+    @callback
+    def _conn_stop() -> None:
+        watch.stop()
+        rev_hub.conn = None
+        hass.data.get(DOMAIN, {}).pop("connwatch", None)
+
+    entry.async_on_unload(async_at_started(hass, callback(lambda _h: watch.start())))
+    entry.async_on_unload(_conn_stop)
     await hass.config_entries.async_forward_entry_setups(entry, _platforms())
     checker = get_checker(hass)
     checker.async_start()

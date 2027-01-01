@@ -11,7 +11,7 @@ Dashboards that build themselves (the HA **Overview**, Areas, simon42, Grafit an
 3. Done. The integration computes the views and sends them to the display.
 
 > [!TIP]
-> Sub pages linked from the current view are built ahead and open instantly. Adjust under *Dashboard and appearance › Performance*.
+> Sub pages linked from the current view are built ahead and open instantly. Adjust under *Dashboard and appearance › Dashboard*.
 
 ## Typical situations
 
@@ -22,6 +22,8 @@ Dashboards that build themselves (the HA **Overview**, Areas, simon42, Grafit an
 | you tap an area or summary tile | the page opens temporarily; swipe right or tap back to return |
 | a strategy cannot run | its error shows on the display and in the HA log (`custom_components.hapanel.strategy`) |
 | a strategy card has options the app does not draw | it is listed as an issue, but no repair (automatic dashboards cannot be edited) |
+
+## In detail
 
 <details>
 <summary>Compatibility</summary>

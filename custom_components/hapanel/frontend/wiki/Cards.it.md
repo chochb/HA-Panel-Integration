@@ -6,11 +6,11 @@ HA Panel disegna in modo nativo **213 tipi di card**: card di Home Assistant, ca
 ## Controllare la plancia
 
 1. Assegna la plancia a un display.
-2. Apri **HA Panel** › display › **Sistema › Diagnostica**: *Rilievi* elenca ogni card o opzione che l’app non disegna.
+2. Apri **HA Panel** › display › **Sistema › Controlla e segnala errori**: *Rilievi* elenca ogni card o opzione che l’app non disegna.
 3. Cerca la card qui sotto; sostituiscila (es. con un riquadro) o ignora il rilievo.
 
 > [!TIP]
-> Gli stili `card_mod` funzionano su tutte le card native (anche template Jinja e stili delle icone). Anche `@keyframes`/`animation` (opacità, transform, bagliore, colore di bordo e icona) – disattivabile per display in Dashboard e aspetto › Visualizzazione › Animazioni, sempre fermo nel salvaschermo.
+> Gli stili `card_mod` funzionano su tutte le card native (anche template Jinja e stili delle icone). Anche `@keyframes`/`animation` (opacità, transform, bagliore, colore di bordo e icona) – disattivabile per display in Dashboard e aspetto › Aspetto › Animazioni, sempre fermo nel salvaschermo.
 >
 > **Card Style Studio** (editor visuale per card_mod): sfondo, sfumatura, bordo, angoli, colore e dimensione dell'icona, colore d'accento, colori a soglia e stile dell'intestazione sono mostrati in modo nativo. Non ancora: filtri (scala di grigi, luminosità, sfocatura) e colore/carattere del testo.
 >
@@ -42,6 +42,8 @@ HA Panel disegna in modo nativo **213 tipi di card**: card di Home Assistant, ca
 | un’opzione è sotto *Partly* | funziona con il limite indicato nella nota |
 | un’opzione è sotto *Ignored* | non ha senso su un display a parete e non genera rilievi |
 | manca una card | apri una [richiesta card](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) o vedi [Contribuire card](Contributing-Cards.md) |
+
+## Nel dettaglio
 
 <details>
 <summary>Come leggere l’elenco</summary>

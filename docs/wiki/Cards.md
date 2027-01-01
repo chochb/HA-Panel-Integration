@@ -6,11 +6,11 @@ HA Panel draws **213 card types** natively: Home Assistant cards, popular HACS c
 ## Check your dashboard
 
 1. Assign the dashboard to a display.
-2. Open **HA Panel** › display › **System › Diagnostics**: *Findings* lists every card or option the app does not draw.
+2. Open **HA Panel** › display › **System › Check and report issues**: *Findings* lists every card or option the app does not draw.
 3. Look the card up below; replace it (e.g. by a tile) or ignore the finding.
 
 > [!TIP]
-> `card_mod` styles work on all native cards (also Jinja templates and icon styles). Also `@keyframes`/`animation` (opacity, transform, glow, border and icon colour) – switchable per display under Dashboard and appearance › Display › Animations, always still in the screensaver.
+> `card_mod` styles work on all native cards (also Jinja templates and icon styles). Also `@keyframes`/`animation` (opacity, transform, glow, border and icon colour) – switchable per display under Dashboard and appearance › Appearance › Animations, always still in the screensaver.
 >
 > **Card Style Studio** (visual editor for card_mod): its background, gradient, border, corners, icon colour and size, accent colour, threshold colours and heading style show natively. Not yet: visual filters (grayscale, brightness, blur) and font colour/family.
 >
@@ -42,6 +42,8 @@ HA Panel draws **213 card types** natively: Home Assistant cards, popular HACS c
 | an option is under *Partly* | it works with the limitation in the note |
 | an option is under *Ignored* | it makes no sense on a wall display and causes no finding |
 | a card is missing | open a [card request](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) or see [Contributing cards](Contributing-Cards.md) |
+
+## In detail
 
 <details>
 <summary>How to read the list</summary>

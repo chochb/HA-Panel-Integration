@@ -9,7 +9,7 @@ Umgeschaltet wird je Display (select …_modus, Aktion hapanel.set_mode, Zeitpla
 Beim Einschalten merkt sich die Integration den bisherigen Wert jeder überschriebenen Einstellung (base) und setzt die
 Werte des Modus über dieselben Wege wie die Seitenleiste. Zurück zu Standard schreibt base zurück. Was Entitäten und
 Automationen während eines Modus an einer überschriebenen Einstellung ändern, gilt damit nur bis zum nächsten Wechsel.
-Gespeichert in hub.modes (Definitionen) und devices[id]["op_mode"] = {id, source, since, until, base}.
+Gespeichert in hub.modes (Definitionen) und devices[id]["op_mode"] = {id, source, since, until, base, applied}.
 """
 
 from __future__ import annotations
@@ -32,32 +32,81 @@ STANDARD = "standard"
 SOURCES = ("manual", "schedule", "automation", "display", "timer")
 SIGNAL_MODES = f"{DOMAIN}_modes"
 
-# (Gruppe, Einstellung) – Reihenfolge = Anzeige in der Seitenleiste. Gruppen: screen, saver, notify, sound, look,
-# dashboard, presence. Tasten/Gesten kommen in Stufe 2.
+# (Gruppe, Einstellung) – Reihenfolge = Anzeige in der Seitenleiste. Ab 3.2.9a17 Gruppen = Bereiche der Konfigseite
+# (dash, screen, saver, timer, badges, voice, thermostat, system); Animationen, Pop-ups, Sprachassistent an/aus raus
+# (alte Abweichungen dazu bleiben gespeichert, wirken aber nicht mehr). Gesten/Tasten folgen mit der App-Alpha.
 CATALOG: tuple[tuple[str, str], ...] = (
-    ("screen", "brightness"), ("screen", "auto_brightness"), ("screen", "auto_off"), ("screen", "screen_saver_delay"),
-    ("screen", "wake_on_touch"), ("screen", "proximity_action"), ("screen", "home_on_wake"),
-    ("saver", "saver_enabled"), ("saver", "saver_content"), ("saver", "saver_after"), ("saver", "saver_dim"),
-    ("saver", "saver_photo_interval"), ("saver", "saver_weather_fx"),
-    ("notify", "notification_action"), ("notify", "notify_mute"), ("notify", "live_badges"), ("notify", "live_saver"),
-    ("sound", "touch_sound"), ("sound", "voice_assistant"), ("sound", "voice_pause"), ("sound", "voice_wake_word"), ("sound", "voice_sound"),
-    # ab 3.2.8rc4: Ton nach dem Sprechen je Modus (z. B. Schlafen: aus)
-    ("sound", "voice_think_tone"),
-    # ab 3.2.8b1: Ton bei Timer-Ende je Modus (App ab 3.4.7b2 klingelt Timer auch bei „Mitteilungen stumm“, solange ein Ton
-    # eingestellt ist – wie ein Wecker; still je Modus = hier „Aus“)
-    ("sound", "voice_timer_sound"),
-    # ab 3.2.8rc5: „Klingelt auf“ je Modus (Nirgends/Display/Lautsprecher/Beide) – wie die Karte Timer · Klingeln; setzt
-    # Display-Ton und Lautsprecher gemeinsam (timer_sounds.ring_at_changes). Steht nach voice_timer_sound und gewinnt.
-    ("sound", "voice_timer_ring_at"),
-    # ab 3.2.8rc6: Klingeldauer und Klingellautstärke je Modus (z. B. Schlafen: leiser, kurz)
-    ("sound", "voice_timer_ring"), ("sound", "voice_speaker_ring_volume"),
-    ("look", "theme_mode"), ("look", "theme"), ("look", "header"),
-    ("dashboard", "dashboard"),
-    ("presence", "presence_absent"), ("presence", "presence_present"),
+    ("dash", "dashboard"), ("dash", "header"), ("dash", "zoom"), ("dash", "theme"), ("dash", "theme_mode"),
+    ("dash", "sub_back"), ("dash", "tap_assist"),
+    ("screen", "saver_after"), ("screen", "auto_off"), ("screen", "screen_saver_delay"),
+    ("screen", "wake_on_touch"), ("screen", "proximity_action"), ("screen", "notification_action"),
+    ("screen", "presence_absent"), ("screen", "presence_present"), ("screen", "home_on_wake"),
+    ("screen", "auto_brightness"), ("screen", "brightness"), ("screen", "saver_dim"),
+    ("saver", "saver_enabled"), ("saver", "saver_content"), ("saver", "saver_weather_fx"), ("saver", "saver_photo_source"),
+    ("saver", "saver_photo_interval"), ("saver", "saver_view"), ("saver", "saver_clock"), ("saver", "saver_media"),
+    ("saver", "live_saver"),
+    ("timer", "timer_end"), ("timer", "timer_edge"),
+    # ab 3.2.8rc5: „Klingelt auf“ (Nirgends/Display/Lautsprecher/Beide) setzt Display-Ton und Lautsprecher gemeinsam
+    # (timer_sounds.ring_at_changes); steht nach voice_timer_sound und gewinnt.
+    ("timer", "voice_timer_sound"), ("timer", "voice_timer_ring_at"), ("timer", "voice_timer_ring"),
+    ("timer", "voice_speaker_ring_volume"), ("timer", "timer_presence"),
+    ("badges", "live_badges"), ("badges", "live_mode"), ("badges", "live_presence"), ("badges", "notify_mute"),
+    ("voice", "voice_pause"), ("voice", "voice_wake_word"), ("voice", "voice_wake_word_2"), ("voice", "voice_sensitivity"),
+    ("voice", "voice_sound"), ("voice", "voice_tone"), ("voice", "voice_tone_volume"), ("voice", "voice_think_tone"),
+    ("voice", "voice_visual"), ("voice", "speaker_voice"), ("voice", "touch_sound"),
+    ("thermostat", "thermo_preset"), ("thermostat", "thermo_comfort"),
+    ("system", "settings_access"),
+    # ab 3.2.9a18: nur je Benutzer (P) – Assistent, Termine und To-dos im Schoner
+    ("voice", "voice_pipeline"), ("saver", "agenda_calendars"), ("saver", "agenda_todos"),
 )
 KEYS = tuple(k for _, k in CATALOG)
 GROUP = {k: g for g, k in CATALOG}
+# ab 3.2.9a17: Einstellungen in den Abschnitten eines Displays (Abschnitt, Feld)
+PATHS: dict[str, tuple[str, str]] = {
+    "saver_view": ("saver", "view"), "saver_clock": ("saver", "clock"), "saver_media": ("saver", "media"),
+    "timer_end": ("voice", "timer_end"), "timer_edge": ("voice", "timer_edge"), "speaker_voice": ("voice", "speaker_voice"),
+    "live_presence": ("presence", "live"), "agenda_calendars": ("saver", "agenda_calendars"), "agenda_todos": ("saver", "agenda_todos"),
+}
+# ab 3.2.9a18: was ein Modus (M) bzw. ein Benutzer (P) anders setzen kann; Vorrang Standard < Benutzer < Modus
+PERSON_ONLY = frozenset({"voice_pipeline", "agenda_calendars", "agenda_todos"})
+PERSON_KEYS = frozenset({
+    "dashboard", "zoom", "theme", "theme_mode", "sub_back", "tap_assist", "home_on_wake",
+    "saver_content", "saver_photo_source", "saver_view", "saver_media", "voice_timer_sound",
+    "voice_pause", "voice_wake_word", "voice_wake_word_2", "voice_sound", "voice_tone", "voice_tone_volume", "voice_think_tone",
+    "voice_visual", "speaker_voice", "voice_speaker_ring_volume", "thermo_comfort", "settings_access", *PERSON_ONLY,
+})
+GUEST = "guest"
+# ab 3.3.0a3: Anzeigename von GUEST („Kein Benutzer“) je HA-Sprache, und was set_person/Auswahl dafür annimmt
+GUEST_NAMES = {"de": "Kein Benutzer", "en": "No user", "fr": "Aucun utilisateur", "es": "Ningún usuario", "it": "Nessun utente",
+               "nl": "Geen gebruiker", "pl": "Brak użytkownika", "sk": "Žiadny používateľ"}
+GUEST_ALIASES = {GUEST, "none", "gast", *(n.lower() for n in GUEST_NAMES.values())}
+PERSON_PREFIX = "p_"
+# Anzeige am Display (Karte „Am Display“): Kreis/Badge, Lage je Dashboard/Schoner, Größe, Antippen
+# ab 3.3.2a1 (Reiter Dashboard / Bildschirmschoner / Musikschoner): je Ort Anzeigen, Position, Lage, Größe, Antippen.
+# Schoner: Anzeigen/Position/Größe stehen in den Schoner-Einstellungen (who, positions.who, sizes.who); place_saver
+# „image“ = Feld im Raster, „edge“ = am Bildschirmrand. Musikschoner: pos_music ohne Mitte (dort ist das Cover).
+# tap_<ort> leer = wie „tap“.
+INDICATOR_DEFAULTS: dict[str, Any] = {
+    "show": "off", "mode": True, "user": True, "pos_dash": 2, "pos_saver": 8, "place_dash": "edge", "place_saver": "image",
+    "size_dash": "m", "size_saver": "m", "tap": "pick", "reset": "never", "always": False,
+    "dash": True, "pos_music": 2, "place_music": "edge", "size_music": "s", "tap_dash": "", "tap_saver": "", "tap_music": "",
+}
+INDICATOR_CHOICES: dict[str, tuple] = {
+    "show": ("off", "circle", "badge"), "place_dash": ("edge", "image"), "place_saver": ("edge", "image"), "place_music": ("edge", "image"),
+    "size_dash": ("s", "m", "l"), "size_saver": ("s", "m", "l"), "size_music": ("s", "m", "l"), "tap": ("none", "pick", "cycle"),
+    "tap_dash": ("", "none", "pick", "cycle"), "tap_saver": ("", "none", "pick", "cycle"), "tap_music": ("", "none", "pick", "cycle"),
+    "reset": ("never", "saver", "absent"),
+}
+MUSIC_COVER_POS = 4  # Mitte/Mitte im Musikschoner = Cover
+# ab 3.3.2a2 („Zeigen als, Zeigt, Auch ohne … ebenfalls für die Einzelauswahl“): je Ort eigene Form und eigener Inhalt.
+# show bleibt der Hauptschalter (off = nirgends) und die Form für ältere Apps; fehlen die Ortswerte, gelten show/mode/user/always.
+PLACES = ("dash", "saver", "music")
+PLACE_BOOLS = tuple(f"{k}_{w}" for k in ("mode", "user", "always") for w in PLACES)
+for _w in PLACES:
+    INDICATOR_CHOICES[f"show_{_w}"] = ("circle", "badge")
 SPECIAL = ("brightness", "notify_mute", "live_badges", "live_saver", "theme", "header")
+# ab 3.3.0a1: Werte, die sich am Gerät von selbst ändern (Helligkeitsautomatik, Thermostat-Zeitplan) – keine Übernahme als Standard
+DRIFT_KEYS = frozenset({"brightness", "thermo_preset"})
 
 # Vorgaben (beim ersten Laden angelegt, danach frei änderbar; nur Standard ist fest)
 PRESETS: tuple[dict[str, Any], ...] = (
@@ -112,16 +161,31 @@ def normalize_value(key: str, value: Any) -> Any:
     """Wert in die gespeicherte Form bringen (Zahlen als Zahl, Schalter als bool, Auswahlen als Text)."""
     if value is None:
         return None
-    if key in ("brightness", "screen_saver_delay", "saver_after", "saver_dim", "saver_photo_interval"):
+    if key in ("brightness", "screen_saver_delay", "saver_after", "saver_dim", "saver_photo_interval", "thermo_comfort",
+               "voice_sensitivity", "voice_tone_volume"):
         return float(value) if not float(value).is_integer() else int(float(value))
     if isinstance(value, str) and key in ("auto_brightness", "auto_off", "wake_on_touch", "home_on_wake", "saver_enabled",
                                           "saver_weather_fx", "notify_mute", "live_badges", "live_saver", "touch_sound",
-                                          "voice_assistant", "voice_pause", "voice_sound", "header"):
+                                          "voice_assistant", "voice_pause", "voice_sound", "header", "sub_back", "timer_end",
+                                          "timer_edge", "live_presence"):
         return value.lower() in ("1", "true", "on", "yes")
+    if key == "saver_media":
+        return [str(v) for v in (value if isinstance(value, list) else [value]) if v][:4]
+    if key in ("agenda_calendars", "agenda_todos"):  # ab 3.3.0b2 ohne Obergrenze
+        return list(dict.fromkeys(str(v) for v in (value if isinstance(value, list) else [value]) if v))
     if isinstance(value, bool):
         return value
     return value if isinstance(value, (int, float)) else str(value)
 
+
+
+def _place_fallback(ind: dict[str, Any]) -> None:
+    """ab 3.3.2a2: fehlende Ortswerte (show_/mode_/user_/always_<ort>) aus den gemeinsamen Werten ergänzen."""
+    shape = ind.get("show") if ind.get("show") in ("circle", "badge") else "circle"
+    for w in PLACES:
+        ind.setdefault(f"show_{w}", shape)
+        for k in ("mode", "user", "always"):
+            ind.setdefault(f"{k}_{w}", bool(ind.get(k)))
 
 class ModeManager:
     """Modi aller Displays. Hängt am Hub (hub.mode_manager), Definitionen in hub.modes (gespeichert)."""
@@ -157,7 +221,193 @@ class ModeManager:
             self.hub._save()
 
     def get(self, mode_id: str | None) -> dict[str, Any] | None:
+        """Modus oder Benutzer (Kennung mit „p_“) zur Kennung."""
+        if mode_id and str(mode_id).startswith(PERSON_PREFIX):
+            return next((p for p in self.persons if p["id"] == mode_id), None)
         return next((m for m in self.modes if m["id"] == mode_id), None)
+
+    # --- Benutzer (ab 3.2.9a18) ------------------------------------------------------------------------------
+
+    @property
+    def persons(self) -> list[dict[str, Any]]:
+        if not isinstance(getattr(self.hub, "persons", None), list):
+            self.hub.persons = []
+            self.sync_persons(save=False)
+        return self.hub.persons
+
+    def sync_persons(self, save: bool = True) -> int:
+        """Personen aus Home Assistant (person.*) übernehmen, die es noch nicht gibt; Rückgabe = neu angelegt."""
+        have = {p.get("entity") for p in self.hub.persons or []}
+        added = 0
+        for st in sorted(self.hass.states.async_all("person"), key=lambda x: x.entity_id):
+            if st.entity_id in have:
+                continue
+            self.hub.persons.append(self._new_person(st.attributes.get("friendly_name") or st.entity_id.split(".", 1)[1], st.entity_id))
+            added += 1
+        if added and save:
+            self._changed()
+        return added
+
+    def _new_person(self, name: str, entity: str | None = None) -> dict[str, Any]:
+        return {"id": PERSON_PREFIX + uuid.uuid4().hex[:8], "name": name, "entity": entity, "icon": "mdi:account-circle",
+                "color": "#00897b", "overrides": {}, "per_display": {}, "pd": 2}
+
+    def person_name(self, pid: str) -> str:
+        if pid == GUEST:
+            # ab 3.3.0a3: Standard heißt „Kein Benutzer“ (Kennung bleibt „guest“); ein Gast ist ein eigener Benutzer
+            return GUEST_NAMES.get((self.hass.config.language or "en")[:2], GUEST_NAMES["en"])
+        p = self.get(pid)
+        return p["name"] if p else pid
+
+    def person_options(self) -> list[str]:
+        return [self.person_name(GUEST), *(p["name"] for p in self.persons)]
+
+    def person_by_name(self, name: str) -> str | None:
+        low = str(name).strip().lower()
+        p = next((p for p in self.persons if p["id"] == name or p["name"].lower() == low or p.get("entity") == name), None)
+        if p:
+            return p["id"]
+        # erst echte Benutzer (z. B. einer namens „Gast“), dann die Namen für „Kein Benutzer“ (alt: guest/Gast)
+        if low in GUEST_ALIASES or low == self.person_name(GUEST).lower():
+            return GUEST
+        return None
+
+    def person(self, dev_id: str) -> str:
+        pid = ((self.hub.devices.get(dev_id) or {}).get("op_person") or {}).get("id") or GUEST
+        return pid if pid == GUEST or self.get(pid) else GUEST
+
+    def person_state(self, dev_id: str) -> dict[str, Any]:
+        st = (self.hub.devices.get(dev_id) or {}).get("op_person") or {}
+        pid = self.person(dev_id)
+        p = self.get(pid) or {}
+        return {"id": pid, "name": self.person_name(pid), "icon": p.get("icon", "mdi:account-outline"), "color": p.get("color"),
+                "picture": self._picture(p), "source": st.get("source"), "since": st.get("since")}
+
+    def _picture(self, p: dict[str, Any]) -> str | None:
+        """Benutzerbild (ab 3.3.0a2): image „own“ = eigenes Bild (image_url), „icon“ = keins (Symbol), sonst das Bild der Person aus HA."""
+        img = p.get("image")
+        if img == "icon":
+            return None
+        if img == "own" and p.get("image_url"):
+            return str(p["image_url"])
+        st = self.hass.states.get(p["entity"]) if p.get("entity") else None
+        return st.attributes.get("entity_picture") if st else None
+
+    async def async_save_person(self, data: dict[str, Any]) -> dict[str, Any]:
+        pid = data.get("id")
+        p = self.get(pid) if pid else None
+        if p is None:
+            name = str(data.get("name") or "").strip()
+            if not name:
+                raise ValueError("name required")
+            p = self._new_person(name, data.get("entity") or None)
+            self.persons.append(p)
+        for k in ("name", "icon", "color"):
+            if data.get(k):
+                p[k] = str(data[k]).strip()
+        if "entity" in data:
+            p["entity"] = data["entity"] or None
+        if "image_url" in data:
+            url = str(data["image_url"] or "").strip()
+            if url and not url.startswith(("/api/image/serve/", "https://", "http://")):
+                raise ValueError("invalid image")
+            p["image_url"] = url or None
+        if "image" in data:
+            if data["image"] not in (None, "", "ha", "own", "icon"):
+                raise ValueError("invalid image")
+            p["image"] = data["image"] if data["image"] in ("own", "icon") else None
+        if any(o["name"].lower() == p["name"].lower() for o in self.persons if o is not p) or p["name"].lower() in (self.person_name(GUEST).lower(), "none"):
+            raise ValueError("name exists")
+        self._changed()
+        return p
+
+    async def async_delete_person(self, pid: str) -> None:
+        p = self.get(pid)
+        if p is None:
+            return
+        for dev_id in self.hub.devices:
+            if self.person(dev_id) == pid:
+                await self.async_set_person(dev_id, GUEST, "manual")
+        self.persons.remove(p)
+        self._changed()
+
+    async def async_set_person(self, dev_id: str, pid: str, source: str = "manual") -> None:
+        dev = self.hub.devices.get(dev_id)
+        if dev is None:
+            raise LookupError("Unknown display")
+        if pid != GUEST and self.get(pid) is None:
+            raise ValueError("unknown person")
+        dev["op_person"] = {"id": pid, "source": source if source in SOURCES else "manual", "since": dt_util.utcnow().isoformat()}
+        await self._apply(dev_id)
+        async_dispatcher_send(self.hass, SIGNAL_MODES)
+
+    def indicator(self, dev_id: str) -> dict[str, Any]:
+        out = {**INDICATOR_DEFAULTS, **((self.hub.devices.get(dev_id) or {}).get("indicator") or {})}
+        _place_fallback(out)
+        return out
+
+    async def async_set_indicator(self, dev_id: str, values: dict[str, Any]) -> None:
+        dev = self.hub.devices.get(dev_id)
+        if dev is None:
+            raise LookupError("Unknown display")
+        cur = dev.setdefault("indicator", {})
+        # ab 3.3.2a2: beim ersten Ortswert alle Orte aus den bisherigen gemeinsamen Werten festschreiben,
+        # damit eine Änderung am Dashboard (spiegelt sich für ältere Apps in show/mode/user/always) die anderen Orte nicht mitzieht
+        if any(k.startswith(("show_", "mode_", "user_", "always_")) for k in values):
+            eff = {**INDICATOR_DEFAULTS, **cur}
+            _place_fallback(eff)
+            for w in PLACES:
+                for k in ("show", "mode", "user", "always"):
+                    cur.setdefault(f"{k}_{w}", eff[f"{k}_{w}"])
+        for k, v in values.items():
+            if k in ("mode", "user", "always", "dash") or k in PLACE_BOOLS:
+                cur[k] = bool(v)
+                if k.endswith("_dash") and k != "dash":
+                    cur[k[:-5]] = bool(v)
+            elif k in ("pos_dash", "pos_saver"):
+                cur[k] = max(0, min(8, int(v)))
+            elif k == "pos_music":
+                pos = int(v)
+                if not 0 <= pos <= 8 or pos == MUSIC_COVER_POS:
+                    raise ValueError(f"invalid {k}")
+                cur[k] = pos
+            elif k in INDICATOR_CHOICES and v in INDICATOR_CHOICES[k]:
+                cur[k] = v
+                if k == "show_dash" and cur.get("show", "off") != "off":
+                    cur["show"] = v
+            else:
+                raise ValueError(f"invalid {k}")
+        self.hub._save()
+        self.push(dev_id)
+
+    def _layer(self, dev_id: str) -> dict[str, Any]:
+        """Wirksame Abweichungen: Benutzer, darüber der Modus (Vorrang Standard < Benutzer < Modus)."""
+        pid, mid = self.person(dev_id), self.active(dev_id)
+        out = {k: v for k, v in self.overrides(pid, dev_id).items() if k in PERSON_KEYS} if pid != GUEST else {}
+        if mid != STANDARD:
+            out.update({k: v for k, v in self.overrides(mid, dev_id).items() if k not in PERSON_ONLY})
+        return out
+
+    async def _apply(self, dev_id: str) -> None:
+        """Ebenen neu anwenden: nicht mehr abweichende Werte zurück auf Standard, neue setzen."""
+        dev = self.hub.devices[dev_id]
+        st = dev.setdefault("op_mode", {"id": STANDARD})
+        base: dict[str, Any] = st.setdefault("base", {})
+        new = self._layer(dev_id)
+        self._adopt_manual(dev_id, st, list(base))
+        applied: dict[str, Any] = st.setdefault("applied", {})
+        for key in [k for k in base if k not in new]:
+            applied.pop(key, None)
+            await self._try_write(dev_id, key, base.pop(key))
+        for key in new:
+            if key not in base:
+                base[key] = self.read(dev_id, key)
+        for key, value in new.items():
+            await self._try_write(dev_id, key, value)
+            self._mark_applied(dev_id, st, key, value)
+        self.hub._save()
+        self.push(dev_id)
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     def by_name(self, name: str) -> str | None:
         """Kennung zu Name oder Kennung (Groß/klein egal); Standard ist immer da."""
@@ -181,7 +431,8 @@ class ModeManager:
         if m is None:
             return {}
         pd = m.get("per_display") or {}
-        return dict(pd[dev_id]) if dev_id in pd else dict(m.get("overrides") or {})
+        raw = pd[dev_id] if dev_id in pd else (m.get("overrides") or {})
+        return {k: v for k, v in raw.items() if k in KEYS}
 
     async def async_save_mode(self, data: dict[str, Any]) -> dict[str, Any]:
         """Modus anlegen (ohne id) oder Name/Symbol/Farbe/Zeitplan ändern."""
@@ -253,18 +504,51 @@ class ModeManager:
         for did in dev_ids:
             dev = self.hub.devices.get(did) or {}
             state = dev.get("op_mode") or {}
-            if state.get("id") != mode_id:
+            if state.get("id") != mode_id and self.person(did) != mode_id:
                 continue
-            eff = self.overrides(mode_id, did)
+            eff = self._layer(did)
+            state = dev.setdefault("op_mode", state or {"id": STANDARD})
             base = state.setdefault("base", {})
+            self._adopt_manual(did, state, keys)
             for key in keys:
                 if key in eff:
                     if key not in base:
                         base[key] = self.read(did, key)
                     await self.write(did, key, eff[key])
+                    self._mark_applied(did, state, key, eff[key])
                 elif key in base:
+                    state.setdefault("applied", {}).pop(key, None)
                     await self.write(did, key, base.pop(key))
             self.hub._save()
+
+    def _mark_applied(self, dev_id: str, st: dict[str, Any], key: str, value: Any) -> None:
+        """ab 3.3.0a1: gesetzten Wert merken – geschrieben und wie das Display ihn danach meldet (Vergleich in _adopt_manual)."""
+        try:
+            st.setdefault("applied", {})[key] = [normalize_value(key, value), self.read(dev_id, key)]
+        except Exception as err:  # noqa: BLE001 - Merken darf das Setzen nicht verhindern
+            _LOGGER.debug("%s: mode setting %s not tracked: %s", dev_id, key, err)
+
+    def _adopt_manual(self, dev_id: str, st: dict[str, Any], keys: Any) -> None:
+        """ab 3.3.0a1: Wert, den eine Ebene setzt, inzwischen außerhalb geändert (Zeile in der Standard-Ansicht, Automation) →
+        diese Änderung ist der neue Standard und gilt nach dem Modus/Benutzer weiter, statt vom alten Standard überschrieben zu werden."""
+        base = st.get("base") or {}
+        applied = st.get("applied") or {}
+        for key in keys:
+            if key in DRIFT_KEYS or key not in base or key not in applied:
+                continue
+            try:
+                cur = self.read(dev_id, key)
+                if cur is None:
+                    continue
+                cur_n = normalize_value(key, cur)
+                wrote, seen = applied[key]
+                if cur_n == wrote or (seen is not None and cur_n == normalize_value(key, seen)):
+                    continue
+            except Exception as err:  # noqa: BLE001 - im Zweifel alten Standard behalten
+                _LOGGER.debug("%s: mode setting %s not compared: %s", dev_id, key, err)
+                continue
+            _LOGGER.debug("%s: %s changed during mode/user (%r), new standard", dev_id, key, cur_n)
+            base[key] = cur_n
 
     async def async_set_standard(self, dev_id: str, key: str, value: Any) -> None:
         """Standardwert setzen: im laufenden Modus überschrieben → nur für die Rückkehr merken, sonst sofort."""
@@ -297,24 +581,13 @@ class ModeManager:
             raise ValueError("unknown mode")
         self._cancel_timer(dev_id)
         old = dev.get("op_mode") or {}
-        base: dict[str, Any] = dict(old.get("base") or {})
-        new = self.overrides(mode_id, dev_id) if mode_id != STANDARD else {}
-        # alte Abweichungen, die der neue Modus nicht hat, zurücksetzen
-        for key in [k for k in base if k not in new]:
-            await self._try_write(dev_id, key, base.pop(key))
-        for key, value in new.items():
-            if key not in base:
-                base[key] = self.read(dev_id, key)
+        # ab 3.2.9a18: Werte setzt _apply aus Benutzer + Modus; base (Standardwerte überschriebener Einstellungen) bleibt
         dev["op_mode"] = {"id": mode_id, "source": source if source in SOURCES else "manual",
                           "since": dt_util.utcnow().isoformat(), "until": until.isoformat() if until else None,
-                          "base": base if mode_id != STANDARD else {}}
-        self.hub._save()
-        for key, value in new.items():
-            await self._try_write(dev_id, key, value)
+                          "base": dict(old.get("base") or {}), "applied": dict(old.get("applied") or {})}
+        await self._apply(dev_id)
         if until is not None:
             self._timers[dev_id] = async_track_point_in_utc_time(self.hass, self._expired(dev_id), until)
-        self.push(dev_id)
-        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         _LOGGER.debug("%s: mode %s (%s, until %s)", dev_id, mode_id, source, until)
 
     def _expired(self, dev_id: str):
@@ -429,6 +702,28 @@ class ModeManager:
             from . import assist_satellite, timer_sounds  # noqa: PLC0415
 
             return timer_sounds.ring_at(assist_satellite.config(dev))
+        if key in PATHS:
+            return self._section(dev, PATHS[key][0]).get(PATHS[key][1])
+        if key == "timer_presence":
+            from . import assist_satellite  # noqa: PLC0415
+
+            v = assist_satellite.config(dev)
+            mp, op = v.get("timer_mirror_presence") is not False, bool(v.get("timer_origin_presence"))
+            return "all" if mp and op else "foreign" if mp else "own" if op else "never"
+        if key == "live_mode":
+            return get_notifier(self.hass).badge_settings(dev_id)["mode"]
+        if key == "voice_pipeline":
+            st = self._pipeline_state(dev_id)
+            return st.state if st is not None else None
+        if key == "zoom":
+            _, ent = layout._entity(self.hass, self.hub, dev_id, "zoom")
+            return ent.current_option if ent is not None else None
+        if key == "thermo_comfort":
+            from . import thermostat  # noqa: PLC0415
+
+            return thermostat.config(dev)["presets"]["comfort"]
+        if key == "thermo_preset":
+            return (dev.get("thermostat_state") or {}).get("preset") or self._thermo_preset(dev_id)
         desc = layout.describe(self.hass, self.hub, dev_id).get(key) or {}
         return desc.get("value")
 
@@ -454,8 +749,100 @@ class ModeManager:
             await self.hub.async_set_mode(dev_id, str(value))
         elif key == "voice_timer_ring_at":
             await self.hub.async_set_voice_config(dev_id, {"timer_ring_at": str(value)})
+        elif key in PATHS:
+            sec, field = PATHS[key]
+            if sec == "saver":
+                await self.hub.async_set_saver_config(dev_id, {field: value})
+            elif sec == "voice":
+                await self.hub.async_set_voice_config(dev_id, {field: value})
+            else:
+                await self.hub.async_set_presence_config(dev_id, {field: value})
+        elif key == "timer_presence":
+            await self.hub.async_set_voice_config(dev_id, {"timer_mirror_presence": value in ("foreign", "all"),
+                                                           "timer_origin_presence": value in ("own", "all")})
+        elif key == "live_mode":
+            get_notifier(self.hass).set_badges(dev_id, {"mode": str(value)})
+        elif key == "voice_pipeline":
+            st = self._pipeline_state(dev_id)
+            if st is not None:
+                await self.hass.services.async_call("select", "select_option", {"entity_id": st.entity_id, "option": str(value)}, blocking=True)
+        elif key == "zoom":
+            _, ent = layout._entity(self.hass, self.hub, dev_id, "zoom")
+            if ent is not None:
+                await ent.async_select_option(str(value))
+        elif key == "thermo_comfort":
+            from . import thermostat  # noqa: PLC0415
+
+            presets = dict(thermostat.config(self.hub.devices.get(dev_id) or {})["presets"])
+            presets["comfort"] = float(value)
+            await self.hub.async_set_thermostat_config(dev_id, {"presets": presets})
+        elif key == "thermo_preset":
+            await self.hub.async_set_thermostat(dev_id, preset=str(value))
         else:
             await layout.async_set(self.hass, self.hub, dev_id, key, value)
+
+    _extra_items = ("voice_pipeline", "agenda_calendars", "agenda_todos", "zoom", "saver_view", "saver_clock", "saver_media", "timer_end", "timer_edge", "timer_presence", "live_mode",
+                    "live_presence", "speaker_voice", "thermo_preset", "thermo_comfort")
+
+    def _extra_item(self, dev_id: str, key: str) -> dict[str, Any] | None:
+        """Art und Grenzen der ab 3.2.9a17 neuen Modus-Einstellungen; None = an diesem Display nicht verfügbar."""
+        from . import assist_satellite, layout, presence, saver, thermostat  # noqa: PLC0415
+        from .notifications import BADGE_MODES  # noqa: PLC0415
+
+        dev = self.hub.devices.get(dev_id) or {}
+        if key == "voice_pipeline":
+            st = self._pipeline_state(dev_id)
+            return {"domain": "select", "options": list(st.attributes.get("options") or [])} if st is not None and assist_satellite.config(dev).get("enabled") else None
+        if key in ("agenda_calendars", "agenda_todos"):
+            return {"domain": "entities", "entity_domain": "calendar" if key == "agenda_calendars" else "todo"} if saver.config(dev)["enabled"] else None
+        if key == "zoom":
+            _, ent = layout._entity(self.hass, self.hub, dev_id, "zoom")
+            return {"domain": "select", "options": list(ent.options)} if ent is not None else None
+        if key == "saver_view":
+            return {"domain": "text"} if saver.config(dev)["enabled"] else None
+        if key == "saver_clock":
+            return {"domain": "select", "options": list(saver.CLOCKS)} if saver.config(dev)["enabled"] else None
+        if key == "saver_media":
+            return {"domain": "media"} if saver.config(dev)["enabled"] else None
+        if key in ("timer_end", "timer_edge"):
+            return {"domain": "switch"}
+        if key == "timer_presence":
+            return {"domain": "select", "options": ["never", "foreign", "own", "all"]} if presence.config(dev)["enabled"] else None
+        if key == "live_mode":
+            return {"domain": "select", "options": list(BADGE_MODES)}
+        if key == "live_presence":
+            return {"domain": "switch"} if presence.config(dev)["enabled"] else None
+        if key == "speaker_voice":
+            return {"domain": "select", "options": ["display", "speaker", "both"]} if assist_satellite.config(dev).get("speaker") else None
+        if key in ("thermo_preset", "thermo_comfort"):
+            cfg = thermostat.config(dev)
+            if not cfg["enabled"]:
+                return None
+            if key == "thermo_preset":
+                return {"domain": "select", "options": ["schedule", *thermostat.TEMPS]}
+            return {"domain": "number", "min": cfg["min_temp"], "max": cfg["max_temp"], "step": 0.5, "unit": "°C"}
+        return None
+
+    def _pipeline_state(self, dev_id: str):
+        """Zustand der Assistent-Auswahl des Displays (select …_assistent, unique_id „<dev_id>-pipeline“)."""
+        from homeassistant.helpers import entity_registry as er  # noqa: PLC0415
+
+        eid = er.async_get(self.hass).async_get_entity_id("select", DOMAIN, f"{dev_id}-pipeline")
+        return self.hass.states.get(eid) if eid else None
+
+    @staticmethod
+    def _section(dev: dict[str, Any], name: str) -> dict[str, Any]:
+        from . import assist_satellite, presence, saver  # noqa: PLC0415
+
+        return {"saver": saver.config, "voice": assist_satellite.config, "presence": presence.config}[name](dev)
+
+    def _thermo_preset(self, dev_id: str) -> str | None:
+        """Betriebsart aus der Klima-Entität des Displays (schedule/comfort/eco/sleep/away)."""
+        from . import layout  # noqa: PLC0415
+
+        eid = layout.entities(self.hass, dev_id).get("thermostat")
+        st = self.hass.states.get(eid) if eid else None
+        return st.attributes.get("preset_mode") if st else None
 
     async def _try_write(self, dev_id: str, key: str, value: Any) -> None:
         try:
@@ -491,6 +878,11 @@ class ModeManager:
                 # ohne Lautsprecher nur Nirgends/Display (wie die Karte)
                 spk = bool(voice_config(self.hub.devices.get(dev_id) or {}).get("speaker"))
                 item.update(domain="select", options=list(RING_AT if spk else RING_AT[:2]))
+            elif key in self._extra_items:
+                spec = self._extra_item(dev_id, key)
+                if spec is None:
+                    continue
+                item.update(spec)
             elif key in desc:
                 d = desc[key]
                 item.update({k: v for k, v in d.items() if k in ("domain", "min", "max", "step", "unit", "options")})
@@ -500,6 +892,8 @@ class ModeManager:
                 item["standard"] = base[key] if key in base else self.read(dev_id, key)
             except Exception:  # noqa: BLE001
                 item["standard"] = None
+            item["m"] = key not in PERSON_ONLY
+            item["p"] = key in PERSON_KEYS
             out.append(item)
         return out
 
@@ -509,7 +903,24 @@ class ModeManager:
         st = self.state(dev_id)
         return {**{k: st[k] for k in ("id", "name", "icon", "color", "source", "until")},
                 "modes": [{"id": STANDARD, "name": self.name(STANDARD), "icon": "mdi:circle-outline"}]
-                + [{"id": m["id"], "name": m["name"], "icon": m.get("icon"), "color": m.get("color")} for m in self.modes]}
+                + [{"id": m["id"], "name": m["name"], "icon": m.get("icon"), "color": m.get("color")} for m in self.modes],
+                # ab 3.2.9a18: Benutzer + Anzeige am Display (App ≥ 3.4.9a2); access = Einstellungszugang je Benutzer (PIN-Prüfung beim Wechsel)
+                "person": self.person_state(dev_id),
+                "persons": [{"id": GUEST, "name": self.person_name(GUEST), "icon": "mdi:account-off-outline", "access": self._access(dev_id, GUEST)}]
+                + [{"id": p["id"], "name": p["name"], "icon": p.get("icon"), "color": p.get("color"), "picture": self._picture(p),
+                    "access": self._access(dev_id, p["id"])} for p in self.persons],
+                "indicator": self.indicator(dev_id)}
+
+    def _access(self, dev_id: str, pid: str) -> str:
+        """Einstellungszugang, der mit diesem Benutzer gilt (ohne Modus): eigener Wert, sonst Standard."""
+        own = self.overrides(pid, dev_id).get("settings_access") if pid != GUEST else None
+        if own:
+            return str(own)
+        base = ((self.hub.devices.get(dev_id) or {}).get("op_mode") or {}).get("base") or {}
+        try:
+            return str(base.get("settings_access") or self.read(dev_id, "settings_access") or "always")
+        except Exception:  # noqa: BLE001
+            return "always"
 
     def push(self, dev_id: str) -> None:
         """Aktiven Modus ans Display (App ab 3.1: Chip + Schnellwahl; ältere Apps ignorieren den Auftrag)."""

@@ -6,11 +6,11 @@ HA Panel tekent **213 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 ## Je dashboard controleren
 
 1. Wijs het dashboard toe aan een display.
-2. Open **HA Panel** › display › **Systeem › Diagnose**: *Bevindingen* toont elke kaart of optie die de app niet tekent.
+2. Open **HA Panel** › display › **Systeem › Controleren en fouten melden**: *Bevindingen* toont elke kaart of optie die de app niet tekent.
 3. Zoek de kaart hieronder op; vervang hem (bijv. door een tegel) of negeer de bevinding.
 
 > [!TIP]
-> `card_mod`-stijlen werken op alle native kaarten (ook Jinja-templates en icoonstijlen). Ook `@keyframes`/`animation` (dekking, transform, gloed, rand- en icoonkleur) – per display uit te schakelen onder Dashboard en uiterlijk › Weergave › Animaties, in de schermbeveiliging altijd stil.
+> `card_mod`-stijlen werken op alle native kaarten (ook Jinja-templates en icoonstijlen). Ook `@keyframes`/`animation` (dekking, transform, gloed, rand- en icoonkleur) – per display uit te schakelen onder Dashboard en uiterlijk › Uiterlijk › Animaties, in de schermbeveiliging altijd stil.
 >
 > **Card Style Studio** (visuele editor voor card_mod): achtergrond, verloop, rand, hoeken, icoonkleur en -grootte, accentkleur, drempelkleuren en kopstijl worden native getoond. Nog niet: filters (grijstinten, helderheid, vervaging) en tekstkleur/lettertype.
 >
@@ -42,6 +42,8 @@ HA Panel tekent **213 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 | een optie onder *Partly* staat | werkt ze met de beperking uit de notitie |
 | een optie onder *Ignored* staat | heeft ze geen zin op een wanddisplay en geeft ze geen bevinding |
 | een kaart ontbreekt | open een [kaartverzoek](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) of zie [Kaarten bijdragen](Contributing-Cards.md) |
+
+## In detail
 
 <details>
 <summary>Zo lees je de lijst</summary>

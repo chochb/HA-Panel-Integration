@@ -11,7 +11,7 @@ Los paneles que se construyen solos (el **Resumen** de HA, Áreas, simon42, Graf
 3. Listo. La integración calcula las vistas y las envía a la pantalla.
 
 > [!TIP]
-> Las subpáginas enlazadas desde la vista actual se preparan antes y se abren al instante. Ajuste en *Panel y apariencia › Rendimiento*.
+> Las subpáginas enlazadas desde la vista actual se preparan antes y se abren al instante. Ajuste en *Panel y apariencia › Panel de control*.
 
 ## Casos típicos
 
@@ -22,6 +22,8 @@ Los paneles que se construyen solos (el **Resumen** de HA, Áreas, simon42, Graf
 | tocas un mosaico de área o de resumen | la página se abre temporalmente; desliza a la derecha o toca atrás |
 | una estrategia no puede ejecutarse | su error aparece en la pantalla y en el registro de HA (`custom_components.hapanel.strategy`) |
 | una tarjeta de estrategia tiene opciones que la app no dibuja | aparece como problema, sin reparación (los paneles automáticos no se pueden editar) |
+
+## En detalle
 
 <details>
 <summary>Compatibilidad</summary>

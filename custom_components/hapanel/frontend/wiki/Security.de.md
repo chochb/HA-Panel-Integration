@@ -26,6 +26,8 @@ HA Panel nutzt einen eigenen eingeschränkten Home-Assistant-Benutzer, einen Sch
 | sich eine bekannte ID ohne Schlüssel anmeldet | Reparatur *„Anmeldung ohne gültigen Schlüssel“*; das verbundene Display bleibt verbunden |
 | du ein Display ablehnst | wird es bis zum Neustart von Home Assistant nicht wieder angeboten |
 
+## Im Detail
+
 <details>
 <summary>Home-Assistant-Benutzer und Tokens</summary>
 

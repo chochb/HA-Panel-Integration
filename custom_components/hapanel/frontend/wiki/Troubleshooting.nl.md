@@ -3,10 +3,17 @@
 Zoek je probleem hieronder. Elk antwoord begint met wat je moet doen.
 
 > [!TIP]
-> Kijk eerst in **HA Panel › display › Systeem › Zelftest**, en onder **Systeem › Geschiedenis** wat het display deed en waarom.
+> Kijk eerst in **HA Panel › display › Systeem › Controleren en fouten melden › Zelftest**, en onder **Systeem › Controleren en fouten melden › Geschiedenis** wat het display deed en waarom.
 
 > [!NOTE]
 > Diagnosesensoren van het display (apparaatpagina › Diagnose): systeembelasting, geheugen, app-CPU/-RAM en **Vrije opslag** en **CPU-temperatuur** (attribuut *thermal_status*: none, light, moderate, severe … van Android). Een volle opslag of een hete CPU verklaart veel trage of crashende displays.
+
+<details>
+<summary>Het display verliest steeds de verbinding</summary>
+
+Kijk onder *Instellingen › Systeem › Reparaties*: vanaf 5 onderbrekingen in 24 uur noemt HA Panel de waarschijnlijke oorzaak en wat te doen. Details in [Verbindingsonderbrekingen](Connection-Drops.md).
+
+</details>
 
 <details>
 <summary>De wizard zegt dat het display niet antwoordt op poort 5555</summary>
@@ -67,7 +74,7 @@ Schakel de ESPHome-vermelding van het display uit (*Instellingen › Apparaten &
 <details>
 <summary>Reparatie „adb-toegang op het display toestaan”</summary>
 
-Bevestig „USB-foutopsporing toestaan?” met *Altijd toestaan*. Geen vraag: voer de actie **HA Panel: adb-toegang toestaan** uit. Mislukt een app-update met „USB-foutopsporing is niet toegestaan”, dan is de oorzaak dezelfde: displays kunnen de toestemming vergeten, bijv. na een firmware-update.
+Bevestig „USB-foutopsporing toestaan?” met *Altijd toestaan*. Geen vraag: voer de actie **HA Panel: adb-toegang toestaan** uit. Mislukt een app-update met „USB-foutopsporing is niet toegestaan”, dan is de oorzaak dezelfde: displays kunnen de toestemming vergeten, bijv. na een firmware-update. Bij een app-update of omschakelen wacht HA Panel tot 60 s op jouw *Toestaan* en toont de bijbehorende reparatie.
 
 </details>
 
@@ -100,7 +107,7 @@ Shelly Stargate is een beschermde systeemapp die op de achtergrond blijft draaie
 HA Panel zet bij elke verbinding de automatische helderheid, het automatisch dimmen en het wekken via radar van Stargate
 uit (Shelly-RPC) en zet ze terug wanneer je terugschakelt naar Stargate. De eigen schermtime-out van Android zet het
 één keer uit na de installatie of de overstap naar HA Panel (de oude waarden blijven bewaard en komen terug bij
-terugschakelen of verwijderen). *Automatisch uitschakelen* en de schermbeveiliging van HA Panel nemen het over.
+terugschakelen of verwijderen). *Scherm automatisch uit* en de schermbeveiliging van HA Panel nemen het over.
 
 </details>
 

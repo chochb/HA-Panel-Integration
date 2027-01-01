@@ -103,7 +103,7 @@ def _fmt(seconds: int) -> str:
 def end_data(name: str, timer_id: str, entity_id: str, total: int, edge: bool, lang: str = "en",
              sound: str = "default", ring: str = "short", sound_url: str = "") -> dict[str, Any]:
     """Daten der Ablauf-Mitteilung (Companion-Format + HA-Panel-Erweiterungen)."""
-    # ab 3.2.7b1 (Christoph): abgelaufen = fertig – reine Meldung ohne Tasten; verlängert wird nur der laufende Timer
+    # ab 3.2.7b1: abgelaufen = fertig – reine Meldung ohne Tasten; verlängert wird nur der laufende Timer
     # (Sprache oder Tasten der Live-Aktivität). Antippen/Wegwischen schließt sie, sonst nach 10 min weg.
     data: dict[str, Any] = {
         "tag": end_tag(timer_id), "live_update": True, "importance": "high", "timeout": 600,

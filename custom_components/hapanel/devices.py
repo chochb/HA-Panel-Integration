@@ -100,6 +100,8 @@ class DeviceHub:
         self.archive: dict[str, dict[str, Any]] = {}
         # ab 3.1.0: Modi (modes.py) – Definitionen für alle Displays (gespeichert; None = Vorgaben beim ersten Zugriff)
         self.modes: list[dict[str, Any]] | None = None
+        # ab 3.2.9a18: Benutzer (Personen) als zweite Ebene unter den Modi (None = beim ersten Zugriff aus person.* anlegen)
+        self.persons: list[dict[str, Any]] | None = None
         self.mode_manager: Any = None
         # Einmal-Einrichtungen aus hapanel.install (nur im Speicher): Hash des Schlüssels -> {login, target, at}
         self.setups: dict[str, dict[str, Any]] = {}
@@ -108,6 +110,8 @@ class DeviceHub:
         self.rejected: set[str] = set()
         # ab 3.2.3b3: Wache gegen fremden Force-Stop (revive.py), von async_setup_entry gesetzt
         self.revive: Any = None
+        # ab 3.3.3: Verbindungsanalyse (connwatch.py), von async_setup_entry gesetzt
+        self.conn: Any = None
         self._loaded = False
 
     async def async_load(self) -> None:
@@ -119,6 +123,7 @@ class DeviceHub:
         self.logins = data.get("logins", {})
         self.archive = data.get("archive", {})
         self.modes = data.get("modes")
+        self.persons = data.get("persons")
         # Aufräumen: Schlüssel/Zugänge ohne bekanntes Display (z. B. falsche Kennung aus hapanel.install 0.18.0)
         from . import login
 
@@ -169,7 +174,7 @@ class DeviceHub:
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
     ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
-                    "saver", "density", "screen", "adb_wanted", "adb_port", "adb_minutes", "order", "on_device", "off_device")
+                    "saver", "density", "screen", "adb_wanted", "adb_port", "adb_minutes", "order", "on_device", "off_device", "wizards")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
         saved = {k: dev[k] for k in self.ARCHIVE_KEYS if k in dev}
@@ -181,11 +186,11 @@ class DeviceHub:
 
     async def async_save_now(self) -> None:
         await self._store.async_save({"devices": self.devices, "keys": self.keys, "logins": self.logins, "archive": self.archive,
-                                     "modes": self.modes})
+                                     "modes": self.modes, "persons": self.persons})
 
     def _save(self) -> None:
         self._store.async_delay_save(lambda: {"devices": self.devices, "keys": self.keys, "logins": self.logins,
-                                              "archive": self.archive, "modes": self.modes}, 5)
+                                              "archive": self.archive, "modes": self.modes, "persons": self.persons}, 5)
 
     def set_login(self, dev_id: str, token_id: str) -> None:
         self.logins[dev_id] = token_id
@@ -400,6 +405,7 @@ class DeviceHub:
         if not net.get("mac") and old_mac:
             net["mac"] = old_mac
             entry["network"] = net
+        restored = False
         if is_new:
             # ab 0.53.6: Einstellungen eines früher deinstallierten Displays (gleiche MAC bzw. IP) übernehmen
             for k in (f"mac:{net.get('mac')}" if net.get("mac") else None, f"ip:{net.get('ip')}" if net.get("ip") else None):
@@ -408,8 +414,12 @@ class DeviceHub:
                     for other in [a for a, v in self.archive.items() if v is saved or v == saved]:
                         self.archive.pop(other, None)
                     entry = {**saved, **entry}
+                    restored = True
                     _LOGGER.info("Einstellungen von %s übernommen (%s)", saved.get("name") or "Display", k)
                     break
+        if is_new and not restored:
+            # ab 3.3.3: wirklich neues Display (keine übernommenen Einstellungen) → Grundeinstellungen-Assistent anbieten
+            entry["setup_pending"] = True
         if is_new and "update_channel" not in entry:
             # ab 3.0.0b3: neues Display übernimmt den Update-Kanal der übrigen (gespeicherte Einstellungen gehen vor)
             from .dist import default_channel  # noqa: PLC0415
@@ -429,6 +439,8 @@ class DeviceHub:
         self.online[dev_id] = send
         if self.revive is not None:
             self.revive.back(dev_id)
+        if self.conn is not None:
+            self.conn.back(dev_id)
         self._save()
         self.sync_adb_ports()
         self._sync_sw_version(dev_id, entry.get("app_version"), entry.get("model"))
@@ -840,7 +852,7 @@ class DeviceHub:
 
         send = self.online.get(dev_id)
         dev = self.devices.get(dev_id)
-        if dev is not None and gestures.add_saver_default(dev):
+        if dev is not None and (gestures.add_saver_default(dev) | gestures.move_saver(dev)):
             self._save()
         if send is not None and dev is not None:
             send(gestures.payload(dev))
@@ -853,7 +865,10 @@ class DeviceHub:
         dev = self.devices.get(dev_id)
         if dev is None:
             raise DeviceError("device_unknown", "Unknown display")
-        dev["gesture_combos"] = gestures.normalize(combos)
+        # ab 3.2.9a12: die App kennt nur ihre Dashboard-Gesten – die Schoner-Gesten bleiben erhalten
+        keep = [c for c in gestures.config(dev) if c.get("where") == "saver"] if from_display else []
+        dev["gesture_combos"] = gestures.normalize([*(combos if isinstance(combos, list) else []), *keep])
+        dev["gesture_saver_moved"] = True
         # ab 2.4.7b6: selbst gesetzte Liste gilt, die Schoner-Geste wird danach nicht mehr ergänzt
         dev["gesture_saver_default"] = True
         # Ereignistypen der Entität „Geste“ = Namen der Kombinationen mit Aktion „ha“
@@ -1398,6 +1413,8 @@ class DeviceHub:
             from . import health as health_mod
             self.health[dev_id] = health
             health_mod.async_apply(self.hass, dev_id, display_name(self.hass, dev_id, dev), health)
+            if self.conn is not None and isinstance(health.get("crash"), dict):
+                self.conn.crash(dev_id, health["crash"].get("at"))
         if isinstance(btp, dict):
             # ab 3.2.2b1 (App 3.4.2b3): Schalter „Bluetooth proxy“ am ESPHome-Gerät umgelegt → als Einstellung übernehmen
             want = btp.pop("want", None)
@@ -1413,6 +1430,8 @@ class DeviceHub:
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if isinstance(hw, dict):
             self.hw[dev_id] = {**(self.hw.get(dev_id) or {}), **hw}
+            if self.conn is not None and hw.get("last_drop"):
+                self.conn.app_drop(dev_id, hw.get("last_drop"))
             async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if isinstance(adb, dict):
             # App meldet die Einstellung adb_enabled und ob sie schalten darf; Port prüft die Integration selbst
@@ -1424,7 +1443,11 @@ class DeviceHub:
         if stats is not None or screen is not None:
             if stats is not None:
                 self.stats[dev_id] = stats
+                if self.conn is not None:
+                    self.conn.rssi(dev_id, stats.get("wifi_rssi"))
             if screen is not None:
+                if self.conn is not None and "on" in screen:
+                    self.conn.screen(dev_id, bool(screen.get("on")))
                 # ab 2.4.3b1 (HA-Panel#15): App could not put the display to sleep itself (no goToSleep) – Android's
                 # timeout counts at least 10 s from the last touch, so "off" by touch stayed black with backlight on
                 if screen.get("sleep_adb") and not (self.screen.get(dev_id) or {}).get("sleep_adb") \
@@ -1442,6 +1465,9 @@ class DeviceHub:
 
     def disconnected(self, dev_id: str, send: Callable[[dict[str, Any]], None]) -> None:
         if self.online.get(dev_id) is send:
+            if self.conn is not None:
+                self.conn.screen(dev_id, bool((self.screen.get(dev_id) or {}).get("on")))
+                self.conn.dropped(dev_id)
             self.online.pop(dev_id)
             self.stats.pop(dev_id, None)
             self.screen.pop(dev_id, None)

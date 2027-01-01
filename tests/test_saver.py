@@ -160,12 +160,36 @@ def test_saver_gesture_default_once():
 
     dev: dict = {"hardware": {"gesture_combos": [{"name": "Notfall-Neustart", "seq": "tap1,tap1,tap1,tap1,tap1,down1", "action": "restart"}]}}
     assert gestures.add_saver_default(dev) is True
-    assert [c["seq"] for c in dev["gesture_combos"]] == ["tap1,tap1,tap1,tap1,tap1,down1", "down2"]
+    assert [c["seq"] for c in dev["gesture_combos"] if "where" not in c] == ["tap1,tap1,tap1,tap1,tap1,down1", "down2"]
     dev["gesture_combos"] = dev["gesture_combos"][:1]
     assert gestures.add_saver_default(dev) is False and len(dev["gesture_combos"]) == 1
-    assert [c["seq"] for c in gestures.config({})] == ["tap1,tap1,tap1,tap1,tap1,down1", "down2"]
+    assert [c["seq"] for c in gestures.config({}) if "where" not in c] == ["tap1,tap1,tap1,tap1,tap1,down1", "down2"]
     taken = {"gesture_combos": [{"name": "Radio", "seq": "down2", "action": "ha"}]}
-    assert gestures.add_saver_default(taken) is True and taken["gesture_combos"] == [{"name": "Radio", "seq": "down2", "action": "ha"}]
+    assert gestures.add_saver_default(taken) is True and [c for c in taken["gesture_combos"] if "where" not in c] == [{"name": "Radio", "seq": "down2", "action": "ha"}]
+
+
+def test_gestures_saver_merged():
+    """ab 3.2.9a12: eine Gestenliste für Dashboard und Schoner; alte Schoner-Belegung wird übernommen."""
+    from custom_components.hapanel import gestures
+
+    dev: dict = {"saver": {"gesture_actions": {"left": "ha", "up": "none"}}, "gesture_combos": []}
+    moved = [c for c in gestures.config(dev) if c.get("where") == "saver"]
+    assert [(c["seq"], c["action"]) for c in moved] == [("left1", "ha"), ("right1", "saver_prev"), ("down1", "screen_off"), ("tap1,tap1", "saver_pause")]
+    assert gestures.move_saver(dev) is True and gestures.move_saver(dev) is False and dev["gesture_saver_moved"] is True
+    p = gestures.payload(dev)
+    assert all("where" in c for c in p["saver_gestures"]) and not any(c.get("where") == "saver" for c in p["gestures"])
+    # Regeln: Schoner nur einzelnes Wischen/Doppeltippen, beide nur mit 2–3 Fingern, Schoner-Aktionen nur im Schoner
+    n = gestures.normalize([
+        {"name": "a", "seq": "tap1,tap1,tap1", "action": "ha", "where": "saver"},
+        {"name": "b", "seq": "left1", "action": "toggle", "target": "light.x", "where": "both"},
+        {"name": "c", "seq": "left2", "action": "saver_next", "where": "both"},
+        {"name": "d", "seq": "left2", "action": "toggle", "target": "light.x", "where": "both"},
+        {"name": "e", "seq": "left2", "action": "ha", "where": "saver"},
+        {"name": "f", "seq": "left2", "action": "ha"},
+        {"name": "g", "seq": "left1", "action": "saver_next", "where": "saver"},
+        {"name": "h", "seq": "left1", "action": "ha"},
+    ])
+    assert [c["name"] for c in n] == ["d", "g", "h"]
 
 
 def test_weather_station():
@@ -293,3 +317,19 @@ def test_ambient_video_filter_and_rendition() -> None:
          "small": {"url": "s", "width": 1280, "height": 720}, "tiny": {"url": "t", "width": 960, "height": 540}}
     assert pixabay.pick_rendition(v, 1280)["url"] == "s" and pixabay.pick_rendition(v, 1920)["url"] == "m"
     assert pixabay.pick_rendition(v, 640)["url"] == "t" and pixabay.pick_rendition({}, 1280) is None
+
+
+def test_agenda_lists_without_limit() -> None:
+    """Ab 3.3.0b2: beliebig viele Kalender und To-do-Listen (vorher bis 8)."""
+    cals = [f"calendar.c{i}" for i in range(15)]
+    todos = [f"todo.t{i}" for i in range(12)]
+    cfg = saver.config({"saver": {"agenda_calendars": cals, "agenda_todos": todos}})
+    assert cfg["agenda_calendars"] == cals and cfg["agenda_todos"] == todos
+
+
+def test_person_agenda_lists_without_limit() -> None:
+    """Benutzer-Ebene kappt Kalender/Listen ab 3.3.0b2 ebenfalls nicht mehr."""
+    from custom_components.hapanel import modes
+
+    cals = [f"calendar.c{i}" for i in range(11)]
+    assert modes.normalize_value("agenda_calendars", cals + ["calendar.c0"]) == cals

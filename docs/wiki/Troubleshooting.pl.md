@@ -3,10 +3,17 @@
 Znajdź swój problem poniżej. Każda odpowiedź zaczyna się od tego, co zrobić.
 
 > [!TIP]
-> Najpierw sprawdź **HA Panel › wyświetlacz › System › Autotest**, a w **System › Historia** co i dlaczego zrobił wyświetlacz.
+> Najpierw sprawdź **HA Panel › wyświetlacz › System › Sprawdź i zgłoś błąd › Autotest**, a w **System › Sprawdź i zgłoś błąd › Historia** co i dlaczego zrobił wyświetlacz.
 
 > [!NOTE]
 > Czujniki diagnostyczne wyświetlacza (strona urządzenia › Diagnostyka): obciążenie systemu, pamięć, CPU/RAM aplikacji oraz **Wolna pamięć** i **Temperatura CPU** (atrybut *thermal_status*: none, light, moderate, severe … z Androida). Pełna pamięć lub gorący CPU wyjaśniają wiele wolnych lub zawieszających się wyświetlaczy.
+
+<details>
+<summary>Wyświetlacz raz po raz traci połączenie</summary>
+
+Zajrzyj do *Ustawienia › System › Naprawy*: od 5 zerwań w 24 godziny HA Panel podaje prawdopodobną przyczynę i co zrobić. Szczegóły w [Zerwania połączenia](Connection-Drops.md).
+
+</details>
 
 <details>
 <summary>Kreator mówi, że wyświetlacz nie odpowiada na porcie 5555</summary>
@@ -67,7 +74,7 @@ Wyłącz wpis ESPHome wyświetlacza (*Ustawienia › Urządzenia i usługi › E
 <details>
 <summary>Naprawa „zezwól na dostęp adb na wyświetlaczu”</summary>
 
-Potwierdź „Zezwolić na debugowanie USB?” opcją *Zawsze zezwalaj*. Jeśli się nie pojawia: uruchom akcję **HA Panel: Zezwól na dostęp adb**. Jeśli aktualizacja aplikacji kończy się błędem „debugowanie USB nie jest dozwolone”, przyczyna jest ta sama: wyświetlacze mogą zapomnieć zezwolenie, np. po aktualizacji oprogramowania.
+Potwierdź „Zezwolić na debugowanie USB?” opcją *Zawsze zezwalaj*. Jeśli się nie pojawia: uruchom akcję **HA Panel: Zezwól na dostęp adb**. Jeśli aktualizacja aplikacji kończy się błędem „debugowanie USB nie jest dozwolone”, przyczyna jest ta sama: wyświetlacze mogą zapomnieć zezwolenie, np. po aktualizacji oprogramowania. Podczas aktualizacji aplikacji lub przełączania HA Panel czeka do 60 s na *Zezwól* i pokazuje odpowiednią naprawę.
 
 </details>
 
@@ -100,7 +107,7 @@ Shelly Stargate to chroniona aplikacja systemowa, która działa dalej w tle i s
 HA Panel przy każdym połączeniu wyłącza automatyczną jasność, automatyczne przyciemnianie i budzenie radarem Stargate
 (Shelly RPC) i przywraca je po powrocie do Stargate. Limit czasu ekranu Androida wyłącza jednorazowo po instalacji lub
 przejściu na HA Panel (poprzednie wartości zostają zapisane i wracają po powrocie do Stargate lub odinstalowaniu).
-*Wyłączaj automatycznie* i wygaszacz HA Panel przejmują tę rolę.
+*Ekran wyłącza się automatycznie* i wygaszacz HA Panel przejmują tę rolę.
 
 </details>
 

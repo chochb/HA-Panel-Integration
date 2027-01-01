@@ -2,28 +2,38 @@
 
 Nachrichten, Fortschrittsbalken, Countdowns und Karten an ein Display schicken, wie an die Home-Assistant-Companion-App. Timer per Sprache, Geste oder Automation erscheinen genauso.
 
+![Live-Aktivitäten am Display](../images/wiki/a/a-live.webp)
+
+1. **Live-Aktivität** mit Fortschritt, z. B. die Waschmaschine; derselbe `tag` aktualisiert sie.
+2. **Mitteilung** mit Uhrzeit; Wischen legt sie weg.
+3. **Leuchtrand** oben, z. B. wenn ein Timer abläuft.
+
 ![Eine Live-Aktivität wird weggewischt und läuft als pulsierendes Badge weiter](../images/wiki/live-badges.de.svg)
 
 <a id="quick-start"></a>
+
 ## Einrichten
 
-![Bereich Timer & Live-Aktivitäten in HA Panel](../images/wiki/badges-setup.de.jpg)
+![Bereich Live-Aktivitäten und Badges in HA Panel](../images/wiki/badges-setup.de.jpg)
 
-1. **HA Panel** › Display › Bereich **Timer & Live-Aktivitäten**.
-2. Karte **Timer**: was Tippen auf einen Timer tut, Ton und Mitteilung bei Ende.
-3. Karte **Live-Badges**: Live-Aktivitäten als Leiste oder Badge, nur bei Anwesenheit.
-4. Erste Nachricht mit der Aktion `notify.hapanel_<display>` schicken (mehrere Displays oder Bereiche: `hapanel.notify`):
-   ```yaml
-   action: notify.hapanel_kueche
-   data:
-     title: Haustür
-     message: Es hat geklingelt
-     data:
-       tag: klingel
-       notification_icon: mdi:doorbell
-   ```
-5. Mit demselben `tag` erneut senden = aktualisieren; `message: clear_notification` (mit `tag`) entfernt sie.
-6. Kein YAML? Ein Skript aus der [Blueprint](#blueprint) erstellen.
+1. **HA Panel** › Display › Bereich **Live-Aktivitäten und Badges**.
+2. **Live-Aktivitäten**: Leiste oder Badge, Tippen, nur bei Anwesenheit.
+3. **Badges im Dashboard**: auf welchen Seiten und wo in der Leiste.
+4. **Mitteilungen aus Home Assistant**: fertige Vorlagen für Mitteilung, Türklingel und Frage, ganz ohne YAML ([Blueprints](#blueprint)).
+
+Die erste Nachricht per YAML schickt die Aktion `notify.hapanel_<display>` (mehrere Displays oder Bereiche: `hapanel.notify`):
+
+```yaml
+action: notify.hapanel_kueche
+data:
+  title: Haustür
+  message: Es hat geklingelt
+  data:
+    tag: klingel
+    notification_icon: mdi:doorbell
+```
+
+Mit demselben `tag` erneut senden = aktualisieren; `message: clear_notification` (mit `tag`) entfernt sie. Timer haben einen eigenen Bereich, siehe [Timer](#timers).
 
 Automationen für `notify.mobile_app_*` funktionieren mit wenigen oder ohne Änderungen.
 
@@ -40,8 +50,10 @@ Automationen für `notify.mobile_app_*` funktionieren mit wenigen oder ohne Änd
 | beim Klingeln eine Ansicht oder die Türkamera | `hapanel.navigate` oder `hapanel.show_camera`, siehe [unten](#navigate-camera) |
 | eine Weile Ruhe | Mitteilung halten › stumm, oder ein [Modus](Modes.md) |
 
+## Im Detail
+
+<details><summary>Ansicht oder Kamera aus einer Automation zeigen</summary>
 <a id="navigate-camera"></a>
-## Ansicht oder Kamera aus einer Automation zeigen
 
 Zwei Aktionen (Integration 3.2.9, App 3.4.8) für Displays oder Bereiche. Beide schalten den Bildschirm ein.
 
@@ -64,8 +76,10 @@ data:
 
 Bei `show_camera` bleibt das Dashboard darunter, wie es ist. Tippen auf das Bild schließt es. Ein neuer Aufruf ersetzt das Bild; `notify` mit der Nachricht `clear_notification` und gleichem `tag` schließt es, z. B. wenn die Tür geöffnet wurde. Das Bild kommt wie in Kamerakarten über HLS, also einige Sekunden hinter live.
 
+</details>
+
+<details><summary>Blueprints: ohne YAML</summary>
 <a id="blueprint"></a>
-## Blueprints: ohne YAML
 
 Die Integration bringt diese Blueprints selbst mit (*Einstellungen › Automationen & Szenen › Blueprints*, [öffnen](https://my.home-assistant.io/redirect/blueprints/)):
 
@@ -76,12 +90,14 @@ Die Integration bringt diese Blueprints selbst mit (*Einstellungen › Automatio
 | **HA Panel – Frage an die Displays** | Automation | Frage mit bis zu drei Antworten, jede startet ein Skript |
 | **HA Panel – Timer** | Automation | startet Timer (Taster, Fernbedienung, Uhrzeit) und/oder reagiert auf abgelaufene Timer |
 
-In **HA Panel** steht jeder Blueprint auch dort, wo man ihn braucht: Bereich **Timer & Live-Aktivitäten**, Karte **Blueprints** (Mitteilung, Türklingel, Frage) und Karte **Timer** (Zeile *Blueprint*). Die Zeile zeigt, ob er schon verwendet wird; *Öffnen* führt zu den Blueprints in Home Assistant, *Anzeigen* listet die Automationen oder Skripte, die ihn schon nutzen.
+In **HA Panel** steht jede Vorlage auch dort, wo man sie braucht: Bereich **Live-Aktivitäten und Badges**, Karte **Mitteilungen aus Home Assistant** (Mitteilung, Türklingel, Frage), und Bereich **Timer**, Karte *Timer starten* (Zeile *Aus Automationen*). Die Zeile zeigt, ob sie schon verwendet wird; *Öffnen* führt zu den Blueprints in Home Assistant, *Anzeigen* listet die Automationen oder Skripte, die sie schon nutzen.
 
 Textfelder nehmen Templates, z. B. `{{ states('sensor.waschmaschine_rest') }}`. Blueprint fehlt? Home Assistant neu starten oder [importieren](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fchochb%2FHA-Panel-Integration%2Fmain%2Fcustom_components%2Fhapanel%2Fblueprints%2Fscript%2Fnotify.yaml).
 
+</details>
+
+<details><summary>Live-Aktivitäten</summary>
 <a id="live-activities"></a>
-## Live-Aktivitäten
 
 ```yaml
 action: notify.hapanel_kueche
@@ -108,30 +124,35 @@ data:
 
 Ohne `timeout` und `end_when` endet eine Live-Aktivität 8 Stunden nach dem letzten Update. An mehrere Displays geschickt, entscheidet jedes selbst über die Darstellung (Badge, Schoner, [Anwesenheit](Presence.md)).
 
+</details>
+
+<details><summary>Timer</summary>
 <a id="voice-timers"></a>
 <a id="timers"></a>
-## Timer
 
 Jedes Display hat eine Timer-Liste (`timer_list.<display>_timers`, ab Home Assistant 2026.12). Alle Timer landen dort: Sprache (*„Stell einen Pizza-Timer auf 5 Minuten“*), Geste oder Taste *Timer starten*, die Einstellungsseite am Display, `timer_list.create_timer` und `hapanel.start_timer`. Sie erscheinen auch in Timer-Karten und auf Handys. Ohne Timer-Liste oder Verbindung läuft ein lokaler Timer in der App.
 
-Karten **Timer · Anzeige**, **Timer · Klingeln** und **Timer · Starten** in *Timer & Live-Aktivitäten*:
+![Bereich Timer in HA Panel](../images/wiki/timer-setup.de.jpg)
+
+1. **HA Panel** › Display › Bereich **Timer**.
+2. **Timer starten**: per Sprache, Geste, Taste oder aus Automationen.
+3. **Welche Timer**: Timer anderer Displays und Dienste, wie sie erscheinen, Tippen auf den Timer.
+4. **Am Ende**: Meldung und Leuchtrand, Klingelton, Dauer und Lautstärke, nur klingeln wenn jemand da ist.
+
+Die Einstellungen im Einzelnen:
 
 | Einstellung | Wirkung |
 |---|---|
 | Tippen auf den Timer | *Tasten zeigen* (+5 min, Restzeit, Pause/Fortsetzen, Stopp), *Karte als Pop-up*, *Seite öffnen* oder *Mehr-Infos* |
-| Timer anderer Displays zeigen | gleiche Live-Aktivität mit Displayname; Tasten wirken dort, wo der Timer läuft |
+| Timer anderer Displays | gleiche Live-Aktivität mit Displayname; Tasten wirken dort, wo der Timer läuft |
 | Timer anderer Dienste | Timer, die nicht von HA Panel kommen, z. B. Timer-Helfer, Google-Home- oder Alexa-Timer, Programmende von Geräten; siehe [unten](#timers-of-other-services) |
-| Nur bei Anwesenheit klingeln | für Timer anderer Displays: klingelt hier (und auf dem Lautsprecher dieses Displays) nur, wenn die Anwesenheit des Displays jemanden sieht; sonst kommt die Meldung still und klingelt los, wenn jemand den Raum betritt, solange es noch klingelt. Ohne Anwesenheit: wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer |
-| Eigene Timer: hier nur bei Anwesenheit klingeln | für Timer, die auf diesem Display gestartet wurden: meldet die Anwesenheit hier niemand, bleiben Display und Lautsprecher still – aber nur, wenn mindestens ein anderes Display klingelt, weil dort jemand da ist; sonst klingelt es hier wie immer (Rückfall). Kommt jemand, solange es noch klingelt, klingelt es auch hier. Timer, die die App ohne Home Assistant startet, klingeln hier immer. Ab Werk aus |
-| Raum ansagen | für Timer anderer Displays: der Lautsprecher dieses Displays sagt dazu, wo der Timer lief („Der Timer Pizza in der Küche ist abgelaufen“); Raum = Bereich des Displays, sonst sein Name |
-| Mitteilung bei Timer-Ende | Ablaufmeldung am Display; Bestätigen räumt sie überall ab |
+| Meldung am Display | Ablaufmeldung am Display; Bestätigen räumt sie überall ab; Leuchtrand: der Bildschirmrand pulsiert |
 | Klingelt auf | *Nirgends* (nur die Meldung, z. B. wenn eine Automation den Ton übernimmt), *Display*, *Lautsprecher* (das Display bleibt still; ist der Lautsprecher nicht erreichbar, klingelt das Display) oder *Beide*. Bei *Lautsprecher* und *Beide* darunter der **Lautsprecher** (Vorschlag aus dem Musik-Schoner). Je [Modus](Modes.md) einstellbar (z. B. *Schlafen*: *Nirgends*); ab Werk klingeln Timer in jedem Modus |
 | Klingelton | ein Ton für Display und Lautsprecher: Systemton, Wecker, die Töne des Sprachassistenten, die Klingeltöne **Oxygen … Argon** (Android) und **Voice PE** oder eine **eigene Tondatei** (`/local/…`, `/media/…`). Die Klingeltöne klingen überall gleich; bei den anderen spielt der Lautsprecher einen Gong. *Anhören* spielt ihn ab |
 | Klingeldauer | kurz (3×), 30 s, 1, 2 oder 5 min oder bis zur Bestätigung (höchstens 10 min); Display und Lautsprecher |
-| Leuchtrand am Timer-Ende | der Bildschirmrand pulsiert |
-| Timer-Namen ansagen | der Lautsprecher klingelt und sagt dazu „Der Timer … ist abgelaufen“; das Klingeln wird während der Ansage leiser. Vor dem Klingeln kommt kein Gong von Music Assistant |
+| Ansagen | *Name*: der Lautsprecher klingelt und sagt dazu „Der Timer … ist abgelaufen“; das Klingeln wird während der Ansage leiser. Vor dem Klingeln kommt kein Gong von Music Assistant · *Name + Raum*: für Timer anderer Displays: der Lautsprecher dieses Displays sagt dazu, wo der Timer lief („Der Timer Pizza in der Küche ist abgelaufen“); Raum = Bereich des Displays, sonst sein Name |
+| Nur klingeln, wenn jemand da ist | *Fremde*: für Timer anderer Displays: klingelt hier (und auf dem Lautsprecher dieses Displays) nur, wenn die Anwesenheit des Displays jemanden sieht; sonst kommt die Meldung still und klingelt los, wenn jemand den Raum betritt, solange es noch klingelt. Ohne Anwesenheit: wie eingestellt. Das Display, auf dem der Timer lief, klingelt immer · *Alle*: für Timer, die auf diesem Display gestartet wurden: meldet die Anwesenheit hier niemand, bleiben Display und Lautsprecher still – aber nur, wenn mindestens ein anderes Display klingelt, weil dort jemand da ist; sonst klingelt es hier wie immer (Rückfall). Kommt jemand, solange es noch klingelt, klingelt es auch hier. Timer, die die App ohne Home Assistant startet, klingeln hier immer. Ab Werk aus |
 | Klingellautstärke | Lautstärke des Lautsprechers, solange er klingelt (20–100 %). Danach stellt HA Panel die vorherige Lautstärke wieder her, auch nach Stopp am Display, per Sprache oder Siri; lief Musik, geht sie in der alten Lautstärke weiter. Standard: wie der Player |
-| Starten ohne Sprache | Timer direkt hier starten |
 
 **Klingeln beenden:** Ablaufmeldung an einem Display antippen oder wegwischen, beim Klingeln das Aktivwort oder **„Stopp“** sagen (ohne Aktivwort, wie beim Voice PE) oder den Lautsprecher anhalten – z. B. *„Siri, stopp“* am HomePod. Danach ist es an allen Displays und Lautsprechern still.
 
@@ -148,34 +169,41 @@ Unter **Timer anderer Dienste** wählst du je Display Timer-Entitäten (Timer-He
 | Timer-Helfer `timer.*` | Helfer, Automationen | Pause/Fortsetzen, +5 Min, Restzeit, Stopp |
 | Timer-Liste `timer_list.*` | Voice PE, ESPHome-Satelliten, andere Integrationen (HA ab 2026.12) | was die Liste kann |
 | Timer-Liste im Attribut | Google Home `sensor.<raum>_timers` (`timers`), Alexa Media `sensor.<echo>_next_timer` (`sorted_active`), HOMEii (`timers`) | keine; Google: Stopp |
-| Endzeit oder Restzeit | Zeitstempel-Sensoren (Programmende Geschirrspüler, Backofen), Dauer-Sensoren, Entitäten mit `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | keine; optional eigene Stopp-Aktion. Nur über *Aus Dashboard-Karten übernehmen* |
+| Endzeit oder Restzeit | Zeitstempel-Sensoren (Programmende Geschirrspüler, Backofen), Dauer-Sensoren, Entitäten mit `end_time`, `finishes_at`, `start_time` + `duration`, `remaining` | keine; optional eigene Stopp-Aktion. Nur über *Geräte-Timer suchen* |
 
-**Aus Dashboard-Karten übernehmen** holt diese Entitäten aus deinen Dashboards, samt den Einstellungen der [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Ein Timer gilt als abgelaufen, wenn er zu seiner Endzeit verschwindet oder der Dienst „klingelt“ meldet; verschwindet er vorher, wurde er abgebrochen. Timer-Listen von HA-Panel-Displays stehen hier nicht zur Wahl, die kommen über *Timer anderer Displays zeigen*.
+**Geräte-Timer suchen** holt diese Entitäten aus deinen Dashboards, samt den Einstellungen der [timer-bar-card](https://github.com/rianadon/timer-bar-card) (`active_state`, `pause_state`, `start_time`, `end_time`, `duration`, `remain_time`). Ein Timer gilt als abgelaufen, wenn er zu seiner Endzeit verschwindet oder der Dienst „klingelt“ meldet; verschwindet er vorher, wurde er abgebrochen. Timer-Listen von HA-Panel-Displays stehen hier nicht zur Wahl, die kommen über *Timer anderer Displays zeigen*.
+
+</details>
 
 <!-- help:live-badges -->
+<details><summary>Live-Badges</summary>
 <a id="live-badges"></a>
 
-## Live-Badges
-
 ![Live-Badges](../images/wiki/help/badges.de.svg)
+
+![Live-Aktivität als Badge](../images/wiki/a/a-live-badges.webp)
+
+1. **Als Badge**: dieselbe Aktivität sitzt in der Badge-Leiste (Prozent oder Restzeit).
+2. Die **Badges des Dashboards** bleiben daneben; wo sich Live-Badges einsortieren, stellt *Badges im Dashboard* ein.
 
 Live-Aktivitäten wie Wäsche oder Wiedergabe erscheinen als leuchtende Leisten am Rand. Weggewischt werden sie zu Badges in der Badge-Leiste der Ansicht.
 
 *Einsortieren* legt fest, wo Live-Badges zwischen vorhandenen Badges stehen: links, mittig oder rechts. Alle Ansichten oder ausgewählte. Auf Ansichten ohne Badges entsteht eine Leiste, die ohne Live-Aktivität verschwindet.
 
-<!-- /help:live-badges -->
-
 | Einstellung | Möglichkeiten |
 |---|---|
-| Live-Aktivität zeigen | **Als Leiste** (groß oben, Wischen macht ein Badge daraus) oder **Als Badge** |
-| Nur bei Anwesenheit | ausblenden, solange niemand im Raum ist ([Anwesenheit](Presence.md)) |
+| Zeigen als | **Als Leiste** (groß oben, Wischen macht ein Badge daraus) oder **Als Badge** |
+| Nur zeigen, wenn jemand da ist | ausblenden, solange niemand im Raum ist ([Anwesenheit](Presence.md)) |
 | Im Bildschirmschoner | Live-Aktivitäten als Badges im Schoner; *Modus-Symbol* zeigt den aktiven Modus |
-| Badge-Leiste | Ansichten, Leiste einblenden, Einsortieren |
+| Badges im Dashboard | Ansichten, Leiste einblenden, Einsortieren |
 | Tippen auf ein Badge | **Aktivität öffnen** (Halten öffnet Karte/Entität) oder **Entität öffnen** (umgekehrt) |
 
+</details>
+<!-- /help:live-badges -->
+
+<details><summary>Tippen, Halten und Karten</summary>
 <a id="tap-and-hold"></a>
 <a id="cards"></a>
-## Tippen, Halten und Karten
 
 Eine Regel für Banner, Live-Aktivitäten und Live-Badges: **zuerst `tap_action` / `hold_action`, dann `card`, dann `entity_id`** (Mehr-Infos). Halten eines Banners ohne `hold_action` öffnet das Stumm-Menü.
 
@@ -192,7 +220,7 @@ data:
     entity: camera.haustuer
 ```
 
-## Im Detail
+</details>
 
 <a id="all-fields"></a>
 <details>

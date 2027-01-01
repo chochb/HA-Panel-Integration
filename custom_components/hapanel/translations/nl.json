@@ -333,6 +333,9 @@
           "high": "Hoog",
           "max": "Maximaal"
         }
+      },
+      "person": {
+        "name": "Gebruiker"
       }
     },
     "sensor": {
@@ -867,6 +870,30 @@
     "app_stopped": {
       "title": "{display}: HA Panel draait niet",
       "description": "HA Panel op {display} is sinds {when} niet verbonden en kon niet opnieuw worden gestart: adb op het display is niet bereikbaar. Start HA Panel op het display (of herstart het display) en schakel netwerk-adb in, zodat HA Panel de app de volgende keer zelf kan herstarten."
+    },
+    "conn_update": {
+      "title": "{display}: verbinding valt vaak weg",
+      "description": "HA Panel op {display} verloor de afgelopen {hours} uur {count} keer de verbinding met Home Assistant (laatst: {last}). Meest voorkomende redenen: {reasons}.\n\nHet display draait app {app}. Oudere apps verloren de verbinding na het inschakelen van het scherm, vooral op de Shelly Wall Display X2i; sinds app 3.4.2 controleert HA Panel de verbinding direct na het ontwaken en verbindt binnen seconden opnieuw.\n\n**Aanbeveling:** installeer de HA Panel-app-update voor dit display (verschijnt als update in Home Assistant).\n\nDeze reparatie verdwijnt vanzelf zodra de verbinding weer stabiel is. HA Panel leidt de oorzaak alleen af uit het patroon – het kan niet in je wifi kijken. De diagnose van het display toont elke onderbreking met tijdstip."
+    },
+    "conn_wake": {
+      "title": "{display}: verbinding valt vaak weg",
+      "description": "HA Panel op {display} verloor de afgelopen {hours} uur {count} keer de verbinding met Home Assistant (laatst: {last}). Meest voorkomende redenen: {reasons}.\n\nDe meeste gebeurden kort na het inschakelen van het scherm. Met het scherm uit bespaart de wifi van het display stroom en heeft na het ontwaken even nodig – sommige apparaten (bijv. Shelly Wall Display X2i) verliezen dan de verbinding.\n\n**Aanbevelingen:**\n- Houd de HA Panel-app up-to-date.\n- Controleer het access point bij het display: goed signaal, geen agressieve energiebesparing of band steering voor dit apparaat. Als test kan een netwerk zonder wifi 6 of alleen 2,4 GHz helpen.\n- Stoort een paar seconden zonder waarden na het ontwaken je niet, negeer deze reparatie dan.\n\nDeze reparatie verdwijnt vanzelf zodra de verbinding weer stabiel is. HA Panel leidt de oorzaak alleen af uit het patroon – het kan niet in je wifi kijken. De diagnose van het display toont elke onderbreking met tijdstip."
+    },
+    "conn_signal": {
+      "title": "{display}: verbinding valt vaak weg",
+      "description": "HA Panel op {display} verloor de afgelopen {hours} uur {count} keer de verbinding met Home Assistant (laatst: {last}). Meest voorkomende redenen: {reasons}.\n\nDe meeste gebeurden bij een zwak wifi-signaal op het display (onder −75 dBm).\n\n**Aanbevelingen:**\n- Zet het access point dichterbij of voeg er een toe bij het display.\n- 2,4 GHz komt beter door muren dan 5 GHz.\n- Metalen kozijnen, spiegels en dikke muren tussen display en access point verzwakken het signaal.\n\nDeze reparatie verdwijnt vanzelf zodra de verbinding weer stabiel is. HA Panel leidt de oorzaak alleen af uit het patroon – het kan niet in je wifi kijken. De diagnose van het display toont elke onderbreking met tijdstip."
+    },
+    "conn_network": {
+      "title": "{display}: verbinding valt vaak weg",
+      "description": "HA Panel op {display} verloor de afgelopen {hours} uur {count} keer de verbinding met Home Assistant (laatst: {last}). Meest voorkomende redenen: {reasons}.\n\nDe meeste gebeurden tegelijk ook op andere displays. Dat wijst op het netwerk (router, access point, switch) of een druk Home Assistant, niet op dit display. Herstarts van Home Assistant tellen niet mee.\n\n**Aanbevelingen:**\n- Bekijk het logboek van router/access point op die tijden.\n- Controleer of Home Assistant toen bezig was (back-up, updates, grote database).\n- Controleer de voeding van de netwerkapparaten.\n\nDeze reparatie verdwijnt vanzelf zodra de verbinding weer stabiel is. HA Panel leidt de oorzaak alleen af uit het patroon – het kan niet in je wifi kijken. De diagnose van het display toont elke onderbreking met tijdstip."
+    },
+    "conn_crash": {
+      "title": "{display}: verbinding valt vaak weg",
+      "description": "HA Panel op {display} verloor de afgelopen {hours} uur {count} keer de verbinding met Home Assistant (laatst: {last}). Meest voorkomende redenen: {reasons}.\n\nDe meeste gingen samen met een crash of herstart van de HA Panel-app.\n\n**Aanbeveling:** download de diagnose van het display (Instellingen › Apparaten & diensten › HA Panel › het display › Diagnose downloaden) en meld het probleem (zie *Meer informatie*).\n\nDeze reparatie verdwijnt vanzelf zodra de verbinding weer stabiel is. HA Panel leidt de oorzaak alleen af uit het patroon – het kan niet in je wifi kijken. De diagnose van het display toont elke onderbreking met tijdstip."
+    },
+    "conn_other": {
+      "title": "{display}: verbinding valt vaak weg",
+      "description": "HA Panel op {display} verloor de afgelopen {hours} uur {count} keer de verbinding met Home Assistant (laatst: {last}). Meest voorkomende redenen: {reasons}.\n\nEr is geen duidelijk patroon gevonden (niet na het ontwaken, niet op meerdere displays tegelijk, geen crash, geen zwak signaal).\n\n**Aanbevelingen:**\n- Controleer het wifi-signaal en de voeding van het display.\n- Blijft het gebeuren, download dan de diagnose van het display en meld het probleem (zie *Meer informatie*).\n\nDeze reparatie verdwijnt vanzelf zodra de verbinding weer stabiel is. HA Panel leidt de oorzaak alleen af uit het patroon – het kan niet in je wifi kijken. De diagnose van het display toont elke onderbreking met tijdstip."
     }
   },
   "exceptions": {
@@ -1072,6 +1099,24 @@
         "name": {
           "name": "Naam",
           "description": "Optioneel, bijv. Thee."
+        }
+      }
+    },
+    "set_person": {
+      "name": "Gebruiker instellen",
+      "description": "Wisselt de gebruiker van een of meer displays („Geen gebruiker” = displaystandaard).",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All displays in these areas."
+        },
+        "person": {
+          "name": "Gebruiker",
+          "description": "Naam van de gebruiker, zijn ID of persoonentiteit; none = geen gebruiker."
         }
       }
     },

@@ -6,10 +6,10 @@ Ce que l’écran apporte en plus du tableau de bord : matériel (relais, capteu
 
 ![Zone Matériel dans HA Panel](../images/wiki/hardware-setup.fr.jpg)
 
-1. **HA Panel** › écran › zone **Matériel**.
+1. **HA Panel** › écran › zone **Matériel et présence**, cartes *Relais et entrées*, *Capteurs et caméra*, *Bluetooth*.
 2. **Relais et entrées** : désactiver ce qui n’est pas branché ; ses entités disparaissent.
-3. **Capteurs** : lumière, proximité, température (avec correction), caméra sur les tablettes.
-4. **Autres** : proxy Bluetooth ; ajouter ensuite l’appareil ESPHome que HA découvre.
+3. **Capteurs et caméra** : lumière, proximité, température (avec correction), caméra sur les tablettes.
+4. **Bluetooth** : proxy Bluetooth ; ajouter ensuite l’appareil ESPHome que HA découvre.
 
 ![Zone Assistant vocal dans HA Panel](../images/wiki/voice-setup.fr.jpg)
 
@@ -31,12 +31,13 @@ Ce que l’écran apporte en plus du tableau de bord : matériel (relais, capteu
 | que les réponses commencent plus tôt | un assistant qui diffuse en continu (LLM + TTS en streaming, p. ex. HA Cloud ou Piper) |
 | « Mets un minuteur pâtes de 8 minutes » | fonctionne dès que la voix est activée, voir [Minuteurs](Notifications.fr.md#timers) |
 
+## En détail
+
 <!-- help:hardware -->
+<details><summary>Matériel</summary>
 <a id="hardware"></a>
 
-## Matériel
-
-Le matériel désactivé n’est plus lu et ses entités disparaissent de HA : moins de charge et moins de désordre. Un relais utilisé par le thermostat reste verrouillé.
+Le matériel désactivé n’est plus lu et ses entités disparaissent de HA : moins de charge et moins de désordre. Un relais utilisé par le thermostat reste verrouillé. Chaque ligne indique à quoi sert la fonction en ce moment (p. ex. le capteur de lumière règle la luminosité, touches attribuées).
 
 Les lignes affichées dépendent de l’appareil : les écrans Shelly ont relais, entrée et capteurs (X1 sans proximité, X2 un relais) ; NSPanel Pro Gen1 lumière et proximité, Gen2 en plus 2 relais ; tablettes lumière, proximité et caméra.
 
@@ -44,22 +45,21 @@ Les lignes affichées dépendent de l’appareil : les écrans Shelly ont relais
 
 **Caméra (mouvement)** : la caméra frontale détecte le mouvement sur l’écran même, sans enregistrer ni envoyer d’images. HA reçoit seulement mouvement oui/non ; elle réveille comme la proximité.
 
+</details>
 <!-- /help:hardware -->
 
 <!-- help:voice -->
+<details><summary>Assistant vocal</summary>
 <a id="voice"></a>
-
-## Assistant vocal
 
 L’écran écoute localement le mot d’activation, puis envoie la parole à HA Assist (Paramètres › Assistants vocaux). L’entité *Assistant* de l’écran choisit quel assistant répond.
 
 Une sensibilité plus haute entend une voix plus faible ou plus lointaine, mais se déclenche plus souvent par erreur. *En pause* arrête l’écoute, le son et la lueur sans désactiver la voix ; annonces et minuteurs continuent.
 
-<!-- /help:voice -->
-
 **Haut-parleur** (carte *Sortie*) : réponses vocales et annonces sur un lecteur multimédia au lieu de l’écran, ou en plus. Les questions de suivi fonctionnent : l’écran réécoute dès que le haut-parleur a fini. Vaut pour la voix via HA Panel et via ESPHome. Si le haut-parleur est indisponible, l’écran joue la réponse lui-même. Sur les lecteurs Music Assistant, le **carillon d'annonce** (environ 2 s) peut être désactivé, entièrement avec *Jamais* ou avec *Pas pour les réponses vocales* pour les seules réponses vocales : les réponses commencent alors plus tôt, les annonces gardent leur carillon. La fin des minuteurs a sa propre ligne *Carillon avant la fin du minuteur* dans la carte *Minuteur*.
 
-## En détail
+</details>
+<!-- /help:voice -->
 
 <details>
 <summary>Deuxième mot d’activation, mots personnalisés</summary>

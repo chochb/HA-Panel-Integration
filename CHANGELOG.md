@@ -2,6 +2,106 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.2b3
+
+Beta. Based on 3.3.2b2. Seconds after "screen on" and the Wi-Fi signal in the connection analysis come from app 3.4.10b4 or newer; older apps still work.
+
+### New
+
+- **Connection analysis:** HA Panel keeps the connection drops of every display for 7 days (also across Home Assistant restarts) and guesses the cause from the pattern: shortly after "screen on" (Wi-Fi power saving, e.g. Shelly Wall Display X2i), several displays at once (network or busy Home Assistant), weak Wi-Fi signal, app crash/restart, or no pattern. From 5 drops in 24 hours a **repair** appears for the display with the probable cause and recommendations (app older than 3.4.2: install the app update). It disappears once there are fewer than 3 drops in 24 hours. Home Assistant restarts and app installs/updates do not count. No notification.
+- Diagnostics of a display: new section *connections* (every drop with time, reason, duration, seconds after "screen on", Wi-Fi signal, probable cause). Sensor *Connected*: new attributes *disconnects_24h* and *disconnect_cause*.
+
+### Improvements
+
+- **Basic display settings lead on:** the last page lists the wizards that fit the display under *Continue with*, each with one line on what it is for. *Recommended* marks what the display can do and does not use yet (screensaver, presence, voice assistant); the button at the bottom continues with the first recommended wizard, *Done* closes as before.
+- **Wizard icon in every matching area:** *Overview*, *Dashboard and appearance*, *Screen* and *System* now also carry the wand icon in the head pill; it opens the *Basic display settings* directly at the matching step.
+- **Thermostat temperature sensor:** texts on the configuration page and in the setup wizard no longer name specific manufacturers. The sensor is now simply a "Bluetooth temperature sensor"; the list keeps showing only sensors the display can read itself.
+
+### Fixes
+
+- **Home Assistant 2027.1:** remaining device lookups no longer use the deprecated registry call, the light no longer uses a deprecated constant (no more deprecation warnings in the log).
+
+### Wiki
+
+- New page *Connection drops* (7 languages), entry in *Troubleshooting*. *Thermostat*: new section *Bluetooth sensors* (readable formats, tested devices). *Setup wizards*: *Continue with* and the icon in the areas.
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
+## 3.3.2b2
+
+Beta. Based on 3.3.2b1.
+
+### New
+
+- **Setup wizards** (*Overview › Set up*, wand icon in the head of an area): eight wizards lead step by step through *Basic display settings*, *Screensaver*, *Users and modes*, *Timer*, *Live activities and badges*, *Voice assistant*, *Thermostat and relay* (displays with a relay) and *Presence*. They show the same rows as the areas, every change takes effect at once. On the right: live from the display (the screensaver wizard shows a picture drawn by the display). *Done* lists all steps and can copy the settings to other displays; *Cancel* restores the state from before the wizard.
+- **Wizards explain what a function is for:** every wizard opens with a page *What for?* (picture from the wiki or a small flow, what you get, what you need). Steps show *Why?* below the question, the matching wiki picture (can be folded away) and *Read more in the wiki*, which opens the section in the wiki window; closing it returns to the step.
+- **New displays** offer the basic settings on their own (*Later* dismisses the note).
+- **Back after a link:** when a link inside the settings leads to another area or window, *← Back to “…”* at the top returns to where you came from, including scroll position and an open window or wizard. The browser's back and forward buttons do the same.
+
+### Improvements
+
+- **Icons in the head:** *Set up*, *Reset* and *Help* sit in one pill frame at the top right, icons only in one size and style; the name appears as a tooltip. Card heads use the same pill.
+- **Help tooltip on the heading:** the help text of a card or page appears when hovering (or tapping) the heading; the help icon only says *Help – heading* and opens the detailed help.
+- **Links jump to their target:** links such as *Change in System* (Pixabay API key), *Assign* (buttons) or the list *What presence controls* scroll to the card or row they mean and highlight it, instead of stopping at the top of the page.
+
+### Wiki
+
+- New page *Setup wizards* (7 languages).
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
+## 3.3.2b1
+
+Beta. Based on 3.3.1b1, needs app 3.4.10b1 for the new display settings (older apps use the *Dashboard* tab's values everywhere).
+
+### Improvements
+
+- **On the display with tabs** (*Users and modes › On the display*): the tabs *Dashboard*, *Screensaver* and *Music screensaver* each have their own *Show*, *Show as*, *Shows*, *Also without mode and user*, *Position*, *Placement*, *Size* and *Tap* – e.g. a circle in the dashboard and a badge in the screensaver. Existing settings carry over to all three tabs. *Change* in the screensaver area opens the matching tab.
+- **Apply to:** copies the open tab's settings to another tab or to both. The music screensaver keeps its own position if the copied one is the middle.
+- **Music screensaver:** eight positions – the middle belongs to the cover. Clock, weather and cover make room for the circle.
+- **Screensaver placement:** *In the image* = a field in the grid like clock and weather (as before), *On the edge* = close to the screen edge, the grid field stays free.
+- **Users and modes look like the standard settings:** in a user's or mode's view, *Clock*, *Playback* and *Events & to-dos* are the same rows with *Edit* as in the standard view; the window shows the user's or mode's calendars, lists, players or clock style, everything else is locked. *More settings* only lists values the user or mode really changes.
+- **Locked rows in a user or mode:** the note "applies to all users" or "applies in every mode" is no longer written under each row. The lock next to the name shows it as a tooltip, with where to change it.
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
+## 3.3.1b1
+
+Beta. Based on 3.3.0b1, works with app 3.4.9b1 or newer (no app update needed).
+
+### Improvements
+
+- **On the display in one place** (*Users and modes › On the display*): every setting for the mode and user icon is now in this card, one group per place – *In the dashboard* (position, placement, size), *In the screensaver* (on/off, position, size) and *In the music screensaver* (on/off). *Tap* moved up next to *Shows*. In the screensaver area the rows *Contents › Mode and user* and *Playback › Large view › Mode and user* only show the state; *Change* jumps straight to the matching group and highlights it.
+- **Switcher in the page header**: with a user selected it shows the user's picture, with a mode the mode's icon in its colour ring.
+- **Support HA Panel** is now the first card of the overview.
+- **Events & to-dos on the screensaver**: any number of calendars and to-do lists per display and per user – the limit of 8 each is gone.
+
+## 3.3.0b1
+
+**Make yourself at home** – *Users and modes on every display, a rebuilt settings page and a wiki with pictures.*
+
+Beta. Based on stable 3.2.9. Needs app 3.4.9b1 – please update both: the users, the circle on the display and the shared gesture list only work together.
+
+### New features
+
+- **Users** (*Users and modes › User*): a display can now know who is using it. Take people over from Home Assistant (*People from Home Assistant*, with their picture – or your own picture or an icon) or add your own, e.g. *Guest* or the kids. A user can have their own dashboard, start page after waking, theme and light/dark, zoom, back button and larger tap area, screensaver background, photo source, dashboard page and player, calendars and to-do lists in the screensaver, timer ringtone, voice pipeline, wake words, sounds and speaker, comfort temperature and settings access. The default is *No user* – the display's own settings. *End the user*: never, after the screensaver or when nobody is there. Switching to a user with more rights asks for the PIN.
+- **Switching users and modes**: entity `select.<display>_user`, action `hapanel.set_person`, and the gesture and button actions *Set mode* and *Switch user*. `hapanel.set_mode` works as before.
+- **On the display** (*Users and modes › On the display*): mode and user as a circle – a coloured ring with the mode's icon, the user's picture in the middle – or as a badge at the front of the badge row. Position and size in the dashboard; in the screensaver the circle is a field of the layout (*Screensaver › Contents*) and optionally shown in the music screensaver's large view. *Tap* opens the choice or cycles through. With the default mode and no user nothing is shown, unless *Also without mode and user* is on. Badge rows make room for the circle.
+- **Modes reworked** (*Users and modes › Modes*): each mode opens in a window with name, icon, colour, schedule and displays. What a mode changes is picked area by area in collapsible groups, and many more settings can now follow a mode (screen, screensaver, timer, live activities, voice, thermostat, settings access). Order: default < user < mode. Changing a default setting while a mode is active is kept when the mode ends.
+- **One gesture list** (*Gestures and buttons*): each gesture applies in the dashboard, the screensaver or both, with the same actions everywhere (photo actions only in the screensaver). Screensaver gestures are moved over once. Buttons get one row each and a window for short, double, triple and long press.
+
+### Improvements
+
+- **Settings page rebuilt**: every area as flat cards instead of tiles, the same terms everywhere and wider detail windows with flat sections. The overview shows displays, status, notes, *Current* (screen, active mode and user, screensaver now, restarts) and *Support HA Panel*. Each card has the copy icon right after its title and *Help* at the right edge, which explains the card and opens the wiki; the copy menu lists only what the card shows. With a mode or user selected the page stays as usual – settings the layer cannot change are locked, not hidden.
+- **Areas regrouped**: Screen, Screensaver, Dashboard and appearance, Timer, Live activities and badges, Voice assistant, Gestures and buttons, Thermostat (three cards, saves immediately), Hardware and presence (with a list of what presence controls), Battery, Users and modes, System (Updates, Check and report issues, Access and entities, Remote maintenance, Leave device, plus a page for all displays with language and the Pixabay key).
+- **adb**: an approval waiting on the display is recognised, and updates wait 60 s for *Allow*.
+- **Wiki and help**: all pages follow the new settings page in 7 languages, with collapsible sections, new pictures of every settings card, a numbered legend for the overview and the mode circle on the display. Help chips added for User, On the display, Switch, Current, Buttons, Updates and ESP display.
+
+### Changes
+
+- The mode pill in the page title is replaced by the switcher icon in the header.
+- *Presence* is now part of *Hardware and presence*, *Modes* part of *Users and modes*, and *Timer* and *Live activities and badges* are separate areas. Old links to *Presence* still lead to the right place.
+
 ## 3.2.9
 
 **Who's at the door?** – *Camera and views on command, louder answers, compass and horizon.*

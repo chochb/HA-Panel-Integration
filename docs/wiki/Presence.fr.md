@@ -8,10 +8,10 @@ Un panneau peut savoir si quelqu’un est dans la pièce, et n’afficher alors 
 
 ![Zone Présence dans HA Panel](../images/wiki/presence-setup.fr.jpg)
 
-1. **HA Panel** › panneau › zone **Présence** : activez-la.
+1. **HA Panel** › écran › zone **Matériel et présence**, carte *Présence* : activez-la.
 2. Sous **Capteurs**, choisissez des capteurs de présence ou de mouvement, des personnes, des appareils ou une pièce entière.
 3. Réglez **Absent après** (5 min par défaut ; les détecteurs de mouvement décrochent souvent brièvement).
-4. Facultatif : sous **Écran › Présence**, choisissez ce que fait l’écran quand quelqu’un arrive ou part.
+4. Facultatif : sous **Écran › Réveiller et garder allumé**, choisissez ce que fait l’écran quand quelqu’un arrive ou part.
 
 > [!TIP]
 > Les automatisations peuvent envoyer les activités en direct à **tous** les panneaux. Chaque panneau décide lui-même s’il les affiche.
@@ -25,10 +25,11 @@ Un panneau peut savoir si quelqu’un est dans la pièce, et n’afficher alors 
 | personne pendant *Absent après* | écran de veille ou écran éteint (*En cas d'absence*) |
 | quelqu’un est là | l’écran reste allumé (*Tant que quelqu'un est là* : écran de veille ou tableau de bord) |
 
-<!-- help:sensors -->
-<a id="sensors"></a>
+## En détail
 
-## Présence
+<!-- help:sensors -->
+<details><summary>Présence</summary>
+<a id="sensors"></a>
 
 ![Présence](../images/wiki/help/presence.fr.svg)
 
@@ -36,8 +37,9 @@ Quelqu'un est présent dès qu'un des détecteurs choisis se déclenche : détec
 
 Plus personne signifie : tous les détecteurs éteints pendant plus que « Absent après ». Les détecteurs de mouvement retombent souvent brièvement, d'où le délai.
 
-Ce qui se passe alors se règle à deux endroits : Badges en direct (« seulement en présence ») et Écran › En présence.
+Ce qui se passe alors figure dans la liste *Ce que la présence contrôle* de la même carte : écran, activités en direct et badges, annonces de minuteur, économiseur d’écran. **Modifier** ouvre la zone où cela se règle.
 
+</details>
 <!-- /help:sensors -->
 
 <details>
@@ -48,8 +50,8 @@ Ce qui se passe alors se règle à deux endroits : Badges en direct (« seulemen
 | **Présence** | marche/arrêt | interrupteur dans l’en-tête de la carte |
 | | Capteurs | le sélecteur de cibles de Home Assistant : entités (`binary_sensor` de présence/mouvement/occupation, `person`, `device_tracker`, `input_boolean`, `switch`, `zone`), appareils, pièces, étages ou étiquettes. Appareils, pièces, étages et étiquettes comptent avec leurs capteurs de présence, d’occupation et de mouvement (et les personnes qui y sont ; les trackers réseau et les entrées d’une pièce ne comptent pas). **Exclure une cible** retire des capteurs. Quelqu’un est là si l’un d’eux est `on` / `home` / `occupied` / `detected` / supérieur à 0 |
 | | Absent après | durée sans détection (5 min par défaut) |
-| **Badges en direct** | Activités en direct et badges seulement en cas de présence | activé (par défaut) : sans présence, les activités continuent de manière invisible et apparaissent dès que quelqu’un est là |
-| *Écran* › **Présence** | En cas d'absence | rien (par défaut) / écran de veille / écran éteint (après *Absent après*) |
+| **Activités en direct et badges** | Activités en direct et badges seulement en cas de présence | activé (par défaut) : sans présence, les activités continuent de manière invisible et apparaissent dès que quelqu’un est là |
+| *Écran* › **Réveiller et garder allumé** | En cas d'absence | rien (par défaut) / écran de veille / écran éteint (après *Absent après*) |
 | | Tant que quelqu'un est là | rien (par défaut) / écran de veille / tableau de bord : réveille l’écran et l’y maintient tant que quelqu’un est là |
 
 </details>

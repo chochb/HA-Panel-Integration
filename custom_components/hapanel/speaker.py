@@ -159,16 +159,16 @@ def is_announcing(hass: HomeAssistant, dev_id: str, dev: dict[str, Any] | None) 
     """Läuft gerade eine Ansage (assist_satellite.announce / start_conversation) über den Satelliten dieses Displays –
     HA-Panel-Satellit oder ESPHome-Gerät? Sonst ist es eine Sprachantwort. HA setzt dafür ``_is_announcing``."""
     from homeassistant.components.assist_satellite.const import DATA_COMPONENT
-    from homeassistant.helpers import device_registry as dr
     from homeassistant.helpers import entity_registry as er
 
     from . import esphome_voice
+    from .ha_compat import display_device
 
     component = hass.data.get(DATA_COMPONENT)
     if component is None:
         return False
     devices = set()
-    if (own := dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})) is not None:
+    if (own := display_device(hass, dev_id)) is not None:
         devices.add(own.id)
     if (esp := esphome_voice.esphome_device(hass, dev)) is not None:
         devices.add(esp.id)

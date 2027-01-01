@@ -9,10 +9,9 @@ Het display gaat zelf van **Dashboard** naar **Schermbeveiliging** naar **Uit** 
 ![Gebied Scherm in HA Panel](../images/wiki/screen-setup.nl.jpg)
 
 1. **HA Panel** in de HA-zijbalk › display kiezen › gebied **Scherm**.
-2. **Timing**: het scherm na een tijd **automatisch uitschakelen** (optioneel).
-3. **Wekken**: kiezen wat aanraking, nadering en meldingen doen.
-4. **Aanwezigheid** (optioneel): reageren op mensen in de kamer, zie [Aanwezigheid](Presence.md).
-5. **Helderheid**: vast of volgens de lichtsensor.
+2. **Zonder aanraking**: *Schermbeveiliging na* en optioneel *Scherm automatisch uit*.
+3. **Wekken en wakker houden**: wat aanraking, nadering, meldingen en aanwezigheid doen, zie [Aanwezigheid](Presence.md).
+4. **Helderheid**: automatisch via de lichtsensor of vast.
 
 De schermbeveiliging heeft een eigen gebied, zie [Schermbeveiliging](Screensaver.md). **Systeem › Geschiedenis** toont wat het scherm aan- of uitzette en waarom.
 
@@ -20,61 +19,63 @@ De schermbeveiliging heeft een eigen gebied, zie [Schermbeveiliging](Screensaver
 
 | Ik wil … | Instelling |
 |---|---|
-| dat het scherm donker wordt als niemand het gebruikt | *Timing* › **Automatisch uitschakelen** |
-| de schermbeveiliging als iemand langsloopt | *Wekken* › **Nadering** = Schermbeveiliging |
+| dat het scherm donker wordt als niemand het gebruikt | *Zonder aanraking* › **Scherm automatisch uit** |
+| de schermbeveiliging als iemand langsloopt | *Wekken en wakker houden* › **Nadering** = Schermbeveiliging |
 | het dashboard als de deurbel gaat | automatisering: `light.turn_on` op `light.<display>_screen` |
-| het scherm uit als de kamer leeg is | *Aanwezigheid* of automatisering `light.turn_off` |
-| 's nachts geen zwart scherm, alleen de schermbeveiliging | *Automatisch uitschakelen* uit, schermbeveiliging aan |
+| het scherm uit als de kamer leeg is | *Wekken en wakker houden* of automatisering `light.turn_off` |
+| 's nachts geen zwart scherm, alleen de schermbeveiliging | *Scherm automatisch uit* uit, schermbeveiliging aan |
+
+## In detail
 
 <!-- help:timing -->
+<details><summary>Zonder aanraking</summary>
 <a id="timing"></a>
 
-## Timing
+![Zonder aanraking](../images/wiki/help/timeline.nl.svg)
 
-![Timing](../images/wiki/help/timeline.nl.svg)
+Zonder bediening gaat het display van het dashboard naar de schermbeveiliging en daarna uit. De tijdlijn bovenaan de kaart toont de ingestelde tijden.
 
-In rust doorloopt het display deze fases. Aanraking, nadering of meldingen starten de tijd opnieuw volgens *Wekken*.
+*Schermbeveiliging na*: wachttijd tot de schermbeveiliging (alleen als die aan staat). *Scherm automatisch uit* schakelt daarna uit; *Uit na* telt vanaf het begin van de schermbeveiliging, zonder schermbeveiliging vanaf de laatste aanraking.
 
-*Automatisch uitschakelen* zet het scherm uit na *Tijd tot scherm uit*; met schermbeveiliging telt de tijd vanaf haar start. Automatiseringen kunnen altijd ingrijpen: lamp *Scherm* uit = scherm uit, aan = dashboard; schakelaar *Schermbeveiliging* aan = schermbeveiliging starten en vasthouden.
+Automatiseringen kunnen altijd ingrijpen: lamp *Scherm* uit = scherm uit, aan = dashboard; schakelaar *Schermbeveiliging* aan = schermbeveiliging starten en vasthouden.
 
+</details>
 <!-- /help:timing -->
 
 <!-- help:wake -->
+<details><summary>Wekken en wakker houden</summary>
 <a id="wake"></a>
+<a id="presence"></a>
 
-## Wekken
+![Wekken en wakker houden](../images/wiki/help/wake.nl.svg)
 
-![Wekken](../images/wiki/help/wake.nl.svg)
+![Wekken en wakker houden](../images/wiki/help/presencescreen.nl.svg)
 
-Wat een donker scherm wekt of de schermbeveiliging beëindigt. De wektik activeert niets; vegen werkt meteen.
+Wat een donker scherm wekt of de schermbeveiliging beëindigt. De wekkende tik doet verder niets; vegen werkt meteen.
 
-*Nadering* en *Melding*: **Schermbeveiliging** wekt een donker scherm naar de schermbeveiliging en laat een lopende schermbeveiliging met rust, **Dashboard** beëindigt ook de schermbeveiliging. Belangrijke meldingen tonen altijd het dashboard, meldingen met lage prioriteit wekken nooit.
+*Nadering* en *Melding*: **Schermbeveiliging** wekt een donker scherm naar de schermbeveiliging en laat een lopende schermbeveiliging staan, **Dashboard** beëindigt ook de schermbeveiliging. Belangrijke meldingen tonen altijd het dashboard, onbelangrijke wekken nooit.
 
+Met aanwezigheid (gebied **Hardware en aanwezigheid**): *Zolang er iemand is* = niets, schermbeveiliging (het scherm gaat niet uit) of dashboard (geen schermbeveiliging en niet uit). *Als niemand er is* = niets, schermbeveiliging of scherm uit.
+
+*Na het wekken*: was het scherm langer dan 10 s uit, dan toont het dashboard deze weergave.
+
+</details>
 <!-- /help:wake -->
 
 <!-- help:brightness -->
+<details><summary>Helderheid</summary>
 <a id="brightness"></a>
-
-## Helderheid
 
 ![Helderheid](../images/wiki/help/lux.nl.svg)
 
-Automatische helderheid volgt de lichtsensor: minimum onder de donkerdrempel, vol boven de lichtdrempel, geleidelijk daartussen. Zonder blijft de helderheid vast; verander haar met de lamp *Scherm* in Home Assistant of op het display.
+*Automatische helderheid* volgt de lichtsensor: minimaal tot *Minimaal onder*, volledig vanaf *Volledig boven*, traploos daartussen.
 
+Zonder automatiek geldt de schuif *Helderheid* (1–100 %); die stelt de lamp *Scherm* direct in.
+
+*In de schermbeveiliging*: eigen helderheid zolang de schermbeveiliging loopt; 0 = zoals het dashboard.
+
+</details>
 <!-- /help:brightness -->
-
-<!-- help:presence -->
-<a id="presence"></a>
-
-## Aanwezigheid
-
-![Aanwezigheid](../images/wiki/help/presencescreen.nl.svg)
-
-Als niemand er is: niets, schermbeveiliging of scherm uit. Zolang iemand er is: *Schermbeveiliging* = het scherm gaat niet uit, *Dashboard* = geen schermbeveiliging en niet uit. Aanraking en automatiseringen blijven werken.
-
-<!-- /help:presence -->
-
-## In detail
 
 <details>
 <summary>Entiteiten voor automatiseringen</summary>
@@ -84,7 +85,7 @@ Als niemand er is: niets, schermbeveiliging of scherm uit. Zolang iemand er is: 
 | Lamp *Scherm* (`light.<display>_screen`) | aan = dashboard of schermbeveiliging zichtbaar; helderheid = dashboardhelderheid | vanuit uit: dashboard; een lopende schermbeveiliging blijft | scherm uit |
 | Schakelaar *Schermbeveiliging* (`switch.<display>_screensaver`) | aan = schermbeveiliging zichtbaar | toont de schermbeveiliging nu en **houdt** haar vast | dashboard |
 
-**Vasthouden**: zolang HA de schermbeveiliging heeft aangezet, gaat het scherm niet vanzelf uit. Een aanraking toont het dashboard, na *Tijd tot schermbeveiliging* komt de schermbeveiliging terug. Het vasthouden stopt als HA de schakelaar of de lamp uitzet.
+**Vasthouden**: zolang HA de schermbeveiliging heeft aangezet, gaat het scherm niet vanzelf uit. Een aanraking toont het dashboard, na *Schermbeveiliging na* komt de schermbeveiliging terug. Het vasthouden stopt als HA de schakelaar of de lamp uitzet.
 
 Attributen: `bildschirmschoner` (lamp: schermbeveiliging zichtbaar), `gehalten` (schakelaar: vastgehouden), `ausloeser` (oorzaak van de laatste wijziging: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
 
@@ -110,8 +111,8 @@ actions:
 
 | Gebeurtenis | Effect |
 |---|---|
-| geen aanraking gedurende *Tijd tot schermbeveiliging* | dashboard → schermbeveiliging (als die aan staat) |
-| geen aanraking gedurende *Tijd tot scherm uit* | → uit (alleen met *Automatisch uitschakelen*) |
+| geen aanraking gedurende *Schermbeveiliging na* | dashboard → schermbeveiliging (als die aan staat) |
+| geen aanraking gedurende *Uit na* | → uit (alleen met *Scherm automatisch uit*) |
 | aanraking | dashboard (vanuit uit alleen met *Aanraking* aan) |
 | nadering / melding | wekt naar het gekozen doel; verhoogt de toestand alleen, verlaagt nooit |
 | belangrijke melding (`importance`/`priority` high of max) | altijd dashboard; low/min wekken nooit |

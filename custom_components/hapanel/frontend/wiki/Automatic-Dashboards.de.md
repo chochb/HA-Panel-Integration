@@ -11,7 +11,7 @@ Dashboards, die sich selbst bauen (die HA-**Übersicht**, Bereiche, simon42, Gra
 3. Fertig. Die Integration berechnet die Ansichten und schickt sie ans Display.
 
 > [!TIP]
-> Unterseiten, die die aktuelle Ansicht verlinkt, werden vorab gebaut und öffnen sofort. Einstellbar unter *Dashboard und Aussehen › Leistung*.
+> Unterseiten, die die aktuelle Ansicht verlinkt, werden vorab gebaut und öffnen sofort. Einstellbar unter *Dashboard und Aussehen › Dashboard*.
 
 ## Typische Fälle
 
@@ -22,6 +22,8 @@ Dashboards, die sich selbst bauen (die HA-**Übersicht**, Bereiche, simon42, Gra
 | du eine Bereichs- oder Zusammenfassungs-Kachel tippst | öffnet die Seite vorübergehend; nach rechts wischen oder Zurück tippen |
 | eine Strategie nicht laufen kann | steht ihr Fehler am Display und im HA-Log (`custom_components.hapanel.strategy`) |
 | eine Strategie-Karte Optionen hat, die die App nicht zeichnet | erscheint ein Befund, aber keine Reparatur (automatische Dashboards lassen sich nicht bearbeiten) |
+
+## Im Detail
 
 <details>
 <summary>Kompatibilität</summary>

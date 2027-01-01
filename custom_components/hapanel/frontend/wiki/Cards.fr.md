@@ -6,11 +6,11 @@ HA Panel dessine **213 types de cartes** en natif : cartes Home Assistant, carte
 ## Vérifier votre tableau de bord
 
 1. Attribuez le tableau de bord à un panneau.
-2. Ouvrez **HA Panel** › panneau › **Système › Diagnostic** : *Constats* liste chaque carte ou option que l’app ne dessine pas.
+2. Ouvrez **HA Panel** › panneau › **Système › Vérifier et signaler un problème** : *Constats* liste chaque carte ou option que l’app ne dessine pas.
 3. Cherchez la carte ci-dessous ; remplacez-la (p. ex. par une tuile) ou ignorez le constat.
 
 > [!TIP]
-> Les styles `card_mod` fonctionnent sur toutes les cartes natives (y compris modèles Jinja et styles d’icône). Aussi `@keyframes`/`animation` (opacité, transform, lueur, couleur de bordure et d’icône) – désactivable par écran sous Tableau de bord et apparence › Affichage › Animations, toujours immobile dans l’économiseur.
+> Les styles `card_mod` fonctionnent sur toutes les cartes natives (y compris modèles Jinja et styles d’icône). Aussi `@keyframes`/`animation` (opacité, transform, lueur, couleur de bordure et d’icône) – désactivable par écran sous Tableau de bord et apparence › Apparence › Animations, toujours immobile dans l’économiseur.
 >
 > **Card Style Studio** (éditeur visuel pour card_mod) : fond, dégradé, bordure, coins, couleur et taille d'icône, couleur d'accent, couleurs de seuil et style de titre s'affichent nativement. Pas encore : filtres (niveaux de gris, luminosité, flou) et couleur/police du texte.
 >
@@ -42,6 +42,8 @@ HA Panel dessine **213 types de cartes** en natif : cartes Home Assistant, carte
 | une option est sous *Partly* | elle fonctionne avec la limite indiquée |
 | une option est sous *Ignored* | elle n’a pas de sens sur un écran mural et ne crée pas de constat |
 | une carte manque | ouvrez une [demande de carte](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) ou voyez [Contribuer des cartes](Contributing-Cards.md) |
+
+## En détail
 
 <details>
 <summary>Comment lire la liste</summary>

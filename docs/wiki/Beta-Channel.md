@@ -22,6 +22,8 @@ New versions come out as **beta** first. Choose per display whether it gets beta
 | a stable version is newer than the beta | the beta display gets the stable version |
 | you want to go back | install the stable version via the update entity, or switch to *Stable* and wait for the next release |
 
+## In detail
+
 <details>
 <summary>Where betas come from</summary>
 

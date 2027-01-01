@@ -9,10 +9,9 @@ Il display passa da solo da **Plancia** a **Salvaschermo** a **Spento** e si ria
 ![Area Schermo in HA Panel](../images/wiki/screen-setup.it.jpg)
 
 1. **HA Panel** nella barra laterale di HA › scegliere il display › area **Schermo**.
-2. **Tempistiche**: **spegnere automaticamente** lo schermo dopo un po’ (facoltativo).
-3. **Riattivazione**: scegliere cosa fanno tocco, avvicinamento e notifiche.
-4. **Presenza** (facoltativo): reagire alle persone nella stanza, vedi [Presenza](Presence.md).
-5. **Luminosità**: fissa o secondo il sensore di luce.
+2. **Senza tocco**: *Salvaschermo dopo* e, se serve, *Schermo spento automaticamente*.
+3. **Risvegliare e tenere acceso**: cosa fanno tocco, avvicinamento, notifiche e presenza, vedi [Presenza](Presence.md).
+4. **Luminosità**: automatica dal sensore di luce o fissa.
 
 Il salvaschermo ha una sua area, vedi [Salvaschermo](Screensaver.md). **Sistema › Cronologia** mostra cosa ha acceso o spento lo schermo e perché.
 
@@ -20,61 +19,63 @@ Il salvaschermo ha una sua area, vedi [Salvaschermo](Screensaver.md). **Sistema 
 
 | Voglio … | Impostazione |
 |---|---|
-| che lo schermo si scurisca quando nessuno lo usa | *Tempistiche* › **Spegni automaticamente** |
-| il salvaschermo quando qualcuno passa | *Riattivazione* › **Avvicinamento** = Salvaschermo |
+| che lo schermo si scurisca quando nessuno lo usa | *Senza tocco* › **Schermo spento automaticamente** |
+| il salvaschermo quando qualcuno passa | *Risvegliare e tenere acceso* › **Avvicinamento** = Salvaschermo |
 | la plancia quando suona il campanello | automazione: `light.turn_on` su `light.<display>_screen` |
-| lo schermo spento quando la stanza è vuota | *Presenza* o automazione `light.turn_off` |
-| di notte niente schermo nero, solo il salvaschermo | *Spegni automaticamente* disattivo, salvaschermo attivo |
+| lo schermo spento quando la stanza è vuota | *Risvegliare e tenere acceso* o automazione `light.turn_off` |
+| di notte niente schermo nero, solo il salvaschermo | *Schermo spento automaticamente* disattivo, salvaschermo attivo |
+
+## Nel dettaglio
 
 <!-- help:timing -->
+<details><summary>Senza tocco</summary>
 <a id="timing"></a>
 
-## Tempistiche
+![Senza tocco](../images/wiki/help/timeline.it.svg)
 
-![Tempistiche](../images/wiki/help/timeline.it.svg)
+Senza uso, il display passa dalla plancia al salvaschermo e poi si spegne. La linea temporale in cima alla scheda mostra i tempi impostati.
 
-A riposo il display attraversa queste fasi. Tocco, avvicinamento o notifiche fanno ripartire il tempo secondo *Riattivazione*.
+*Salvaschermo dopo*: attesa fino al salvaschermo (solo se attivo). *Schermo spento automaticamente* spegne poi lo schermo; *Spento dopo* conta dall'inizio del salvaschermo, senza salvaschermo dall'ultimo tocco.
 
-*Spegni automaticamente* spegne lo schermo dopo il *Tempo fino allo spegnimento*; con il salvaschermo il tempo conta dal suo avvio. Le automazioni possono intervenire sempre: luce *Schermo* spenta = schermo spento, accesa = plancia; interruttore *Salvaschermo* acceso = avviare e mantenere il salvaschermo.
+Le automazioni possono intervenire in qualsiasi momento: luce *Schermo* spenta = schermo spento, accesa = plancia; interruttore *Salvaschermo* acceso = avviare e mantenere il salvaschermo.
 
+</details>
 <!-- /help:timing -->
 
 <!-- help:wake -->
+<details><summary>Risvegliare e tenere acceso</summary>
 <a id="wake"></a>
+<a id="presence"></a>
 
-## Riattivazione
+![Risvegliare e tenere acceso](../images/wiki/help/wake.it.svg)
 
-![Riattivazione](../images/wiki/help/wake.it.svg)
+![Risvegliare e tenere acceso](../images/wiki/help/presencescreen.it.svg)
 
-Cosa riattiva uno schermo spento o termina il salvaschermo. Il tocco che riattiva non attiva nulla; gli scorrimenti funzionano subito.
+Cosa risveglia uno schermo spento o termina il salvaschermo. Il tocco di risveglio non attiva nulla; gli scorrimenti agiscono subito.
 
-*Avvicinamento* e *Notifica*: **Salvaschermo** riattiva uno schermo spento sul salvaschermo e lascia stare un salvaschermo in corso, **Plancia** termina anche il salvaschermo. Le notifiche importanti mostrano sempre la plancia, quelle a bassa priorità non riattivano mai il display.
+*Avvicinamento* e *Notifica*: **Salvaschermo** risveglia uno schermo spento sul salvaschermo e lascia attivo quello in corso, **Plancia** termina anche il salvaschermo. Le notifiche importanti mostrano sempre la plancia, quelle secondarie non risvegliano mai.
 
+Con la presenza (area **Hardware e presenza**): *Finché c'è qualcuno* = niente, salvaschermo (lo schermo non si spegne) o plancia (né salvaschermo né spegnimento). *Quando non c'è nessuno* = niente, salvaschermo o schermo spento.
+
+*Dopo il risveglio*: se lo schermo è rimasto spento più di 10 s, la plancia mostra questa vista.
+
+</details>
 <!-- /help:wake -->
 
 <!-- help:brightness -->
+<details><summary>Luminosità</summary>
 <a id="brightness"></a>
-
-## Luminosità
 
 ![Luminosità](../images/wiki/help/lux.it.svg)
 
-La luminosità automatica segue il sensore di luce: minimo sotto la soglia di buio, massimo sopra la soglia di luce, graduale in mezzo. Senza, la luminosità resta fissa; si cambia con la luce *Schermo* in Home Assistant o sul display.
+*Luminosità automatica* segue il sensore di luce: minima fino a *Minimo sotto*, piena da *Massimo sopra*, graduale nel mezzo.
 
+Senza automatico vale il cursore *Luminosità* (1–100 %); imposta direttamente la luce *Schermo*.
+
+*Nello screensaver*: luminosità propria mentre il salvaschermo è attivo; 0 = come la plancia.
+
+</details>
 <!-- /help:brightness -->
-
-<!-- help:presence -->
-<a id="presence"></a>
-
-## Presenza
-
-![Presenza](../images/wiki/help/presencescreen.it.svg)
-
-Quando non c’è nessuno: niente, salvaschermo o schermo spento. Mentre c’è qualcuno: *Salvaschermo* = lo schermo non si spegne, *Plancia* = né salvaschermo né spegnimento. Tocco e automazioni continuano a funzionare.
-
-<!-- /help:presence -->
-
-## Nel dettaglio
 
 <details>
 <summary>Entità per le automazioni</summary>
@@ -84,7 +85,7 @@ Quando non c’è nessuno: niente, salvaschermo o schermo spento. Mentre c’è 
 | Luce *Schermo* (`light.<display>_screen`) | accesa = plancia o salvaschermo visibile; luminosità = luminosità della plancia | da spento: plancia; un salvaschermo in corso resta | schermo spento |
 | Interruttore *Salvaschermo* (`switch.<display>_screensaver`) | acceso = salvaschermo visibile | mostra subito il salvaschermo e lo **mantiene** | plancia |
 
-**Mantenere**: finché HA ha acceso il salvaschermo, lo schermo non si spegne da solo. Un tocco mostra la plancia, dopo il *Tempo fino al salvaschermo* il salvaschermo ritorna. Il mantenimento finisce quando HA spegne l’interruttore o la luce.
+**Mantenere**: finché HA ha acceso il salvaschermo, lo schermo non si spegne da solo. Un tocco mostra la plancia, dopo il *Salvaschermo dopo* il salvaschermo ritorna. Il mantenimento finisce quando HA spegne l’interruttore o la luce.
 
 Attributi: `bildschirmschoner` (luce: salvaschermo visibile), `gehalten` (interruttore: mantenuto), `ausloeser` (causa dell’ultimo cambio: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
 
@@ -110,8 +111,8 @@ actions:
 
 | Evento | Effetto |
 |---|---|
-| nessun tocco per il *Tempo fino al salvaschermo* | plancia → salvaschermo (se attivo) |
-| nessun tocco per il *Tempo fino allo spegnimento* | → spento (solo con *Spegni automaticamente*) |
+| nessun tocco per il *Salvaschermo dopo* | plancia → salvaschermo (se attivo) |
+| nessun tocco per il *Spento dopo* | → spento (solo con *Schermo spento automaticamente*) |
 | tocco | plancia (da spento solo con *Tocco* attivo) |
 | avvicinamento / notifica | riattiva verso la destinazione scelta; alza solo lo stato, non lo abbassa mai |
 | notifica importante (`importance`/`priority` high o max) | sempre la plancia; low/min non riattivano mai |

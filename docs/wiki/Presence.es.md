@@ -8,10 +8,10 @@ Una pantalla puede saber si hay alguien en la habitación y entonces **mostrar a
 
 ![Área Presencia en HA Panel](../images/wiki/presence-setup.es.jpg)
 
-1. **HA Panel** › pantalla › área **Presencia**: actívala.
+1. **HA Panel** › pantalla › área **Hardware y presencia**, tarjeta *Presencia*: actívala.
 2. En **Sensores**, elige sensores de presencia o movimiento, personas, dispositivos o un área entera.
 3. Ajusta **Ausente tras** (5 min por defecto; los sensores de movimiento a menudo caen un momento).
-4. Opcional: en **Pantalla › Presencia**, elige qué hace la pantalla cuando alguien llega o se va.
+4. Opcional: en **Pantalla › Despertar y mantener despierta**, elige qué hace la pantalla cuando alguien llega o se va.
 
 > [!TIP]
 > Las automatizaciones pueden enviar actividades en directo a **todas** las pantallas. Cada pantalla decide si las muestra.
@@ -25,10 +25,11 @@ Una pantalla puede saber si hay alguien en la habitación y entonces **mostrar a
 | no hay nadie durante *Ausente tras* | salvapantallas o pantalla apagada (*Si no hay nadie*) |
 | hay alguien | la pantalla sigue encendida (*Mientras haya alguien*: salvapantallas o panel) |
 
-<!-- help:sensors -->
-<a id="sensors"></a>
+## En detalle
 
-## Presencia
+<!-- help:sensors -->
+<details><summary>Presencia</summary>
+<a id="sensors"></a>
 
 ![Presencia](../images/wiki/help/presence.es.svg)
 
@@ -36,8 +37,9 @@ Hay alguien en cuanto se activa uno de los sensores elegidos: sensor de movimien
 
 Nadie significa: todos los sensores apagados durante más que «Ausente tras». Los sensores de movimiento a menudo caen brevemente, de ahí la espera.
 
-Lo que ocurre entonces se ajusta en dos sitios: Insignias en vivo («solo con presencia») y Pantalla › Con presencia.
+Lo que ocurre entonces aparece en la lista *Qué controla la presencia* de la misma tarjeta: pantalla, actividades en vivo e insignias, avisos de temporizador, salvapantallas. **Cambiar** abre el área donde se ajusta.
 
+</details>
 <!-- /help:sensors -->
 
 <details>
@@ -48,8 +50,8 @@ Lo que ocurre entonces se ajusta en dos sitios: Insignias en vivo («solo con pr
 | **Presencia** | sí/no | interruptor en la cabecera de la tarjeta |
 | | Sensores | el selector de objetivos de Home Assistant: entidades (`binary_sensor` de presencia/movimiento/ocupación, `person`, `device_tracker`, `input_boolean`, `switch`, `zone`), dispositivos, áreas, plantas o etiquetas. Dispositivos, áreas, plantas y etiquetas cuentan con sus sensores de presencia, ocupación y movimiento (y las personas allí; los rastreadores de red y ayudantes de un área no cuentan). **Excluir objetivo** quita sensores. Hay alguien si uno está en `on` / `home` / `occupied` / `detected` / mayor que 0 |
 | | Ausente tras | cuánto tiempo sin detección (5 min por defecto) |
-| **Insignias en vivo** | Actividades en vivo y badges solo con presencia | activado (por defecto): sin presencia las actividades siguen invisibles y aparecen en cuanto hay alguien |
-| *Pantalla* › **Presencia** | Si no hay nadie | nada (por defecto) / salvapantallas / pantalla apagada (tras *Ausente tras*) |
+| **Actividades en directo e insignias** | Actividades en vivo y badges solo con presencia | activado (por defecto): sin presencia las actividades siguen invisibles y aparecen en cuanto hay alguien |
+| *Pantalla* › **Despertar y mantener despierta** | Si no hay nadie | nada (por defecto) / salvapantallas / pantalla apagada (tras *Ausente tras*) |
 | | Mientras haya alguien | nada (por defecto) / salvapantallas / panel: despierta la pantalla y la mantiene ahí mientras hay alguien |
 
 </details>

@@ -6,7 +6,7 @@ Keeps a tablet battery between **20 % and 80 %**, so it does not age from chargi
 
 ## Set it up
 
-1. **HA Panel** › tablet › area **Battery automation**: switch it on.
+1. **HA Panel** › tablet › area **Battery**, card *Battery automation*: switch it on.
 2. Adjust the limits if you like (charging on at ≤ 20 %, off at ≥ 80 %).
 3. Choose **Control charging via**: *Automatic*, *Device* or *Power plug*.
 4. With *Power plug*: pick the plug the power supply is plugged into.
@@ -24,19 +24,21 @@ Keeps a tablet battery between **20 % and 80 %**, so it does not age from chargi
 | the display is disconnected for 10 min (Power plug) | the power plug is turned on (battery empty?) |
 | you turn the automation off | charging is turned back on |
 
-<!-- help:limits -->
-<a id="limits"></a>
+## In detail
 
-## Battery automation
+<!-- help:limits -->
+<details><summary>Battery automation</summary>
+<a id="limits"></a>
 
 ![Battery automation](../images/wiki/help/battery.svg)
 
-For displays with a battery in continuous use (tablets). The battery moves between two limits instead of sitting at 100 % all the time. Below 10 % the display always charges.
+For displays with a battery in continuous use (tablets). The battery moves between two limits instead of sitting at 100 % all the time. Below 10 % the display always charges. The *Battery* card shows the charge level, the limits as a bar and the last switching.
 
 Device: HA Panel turns charging off in the device itself. Android only allows this with root (full system access); most tablets do not have it. Plug: a switchable plug cuts the power supply. Automatic: device if possible, otherwise plug.
 
-Turn on when disconnected: if the display stops reporting (battery empty?), HA turns the plug on after the delay. Turning the automation off turns charging back on.
+If the display stops reporting: if the display stops reporting (battery empty?), HA turns the plug on after the delay. Turning the automation off turns charging back on.
 
+</details>
 <!-- /help:limits -->
 
 <details>

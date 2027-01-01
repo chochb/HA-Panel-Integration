@@ -57,6 +57,9 @@ DEFAULTS: dict[str, Any] = {
     "media_cover": True,     # kleines Cover dazu
     # ab 3.1.5rc2 (HP-149): Ansicht „Musik läuft“ (großes Cover, Titel, Fortschritt, Tasten) statt Foto, solange gespielt wird
     "music_view": False,
+    # ab 3.3.0a5 („wie Live-Aktivitäten“): Symbol „Am Display“ im Schoner (Element der Anordnung) und in der großen Ansicht
+    "who": True,
+    "music_who": False,
     "music_auto": False,     # Schoner startet von selbst, wenn die Wiedergabe beginnt (nur nach Ruhe am Display)
     "music_entities": [],    # ab 3.1.5rc6: welche der Wiedergabe-Entitäten „Musik läuft“ auslösen (leer = alle)
     # ab 3.1.7b2: nur wenn eine dieser Apps läuft (app_name, source oder app_id des Players; leer = jede Wiedergabe)
@@ -112,8 +115,8 @@ DEFAULTS: dict[str, Any] = {
     # ab 3.2.2b5: Termine & To-dos im Schoner (App ab 3.4.2b6):
     # Eintrag sichtbar ab agenda_before Minuten vor Beginn/Fälligkeit bis agenda_after nach dem Ende (until start: nach Beginn);
     # je Eintrag überschreibt [anzeige -1d +2h] / [anzeige immer] in der Beschreibung die Zeiten
-    "agenda_calendars": [],       # calendar.* (bis 8)
-    "agenda_todos": [],           # todo.* (bis 8)
+    "agenda_calendars": [],       # calendar.* (ohne Obergrenze, ab 3.3.0b2)
+    "agenda_todos": [],           # todo.* (ohne Obergrenze, ab 3.3.0b2)
     "agenda_before": 60,          # min
     "agenda_after": 0,            # min
     "agenda_until": "end",        # end | start
@@ -132,7 +135,7 @@ DEFAULTS: dict[str, Any] = {
 GESTURE_KINDS = ("left", "right", "up", "down", "double")
 GESTURE_ACTIONS = ("none", "next", "prev", "pause", "close", "screen_off", "ha")
 NAME_TYPES = ("entity", "device", "area", "floor", "text")
-ELEMENTS = ("clock", "date", "weather", "entities", "media", "agenda")
+ELEMENTS = ("clock", "date", "weather", "entities", "media", "agenda", "who")
 SLOTS = ("tl", "tc", "tr", "ml", "c", "mr", "bl", "bc", "br")
 SIZES = ("s", "m", "l")
 TIME_FORMATS = ("language", "12", "24")
@@ -300,6 +303,8 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
     out["media_cover"] = bool(cfg.get("media_cover", True))
     out["music_view"] = bool(cfg.get("music_view")) and bool(med)
     out["music_auto"] = out["music_view"] and bool(cfg.get("music_auto"))
+    out["who"] = cfg.get("who", True) is not False
+    out["music_who"] = bool(cfg.get("music_who"))
     me = cfg.get("music_entities")
     out["music_entities"] = [e for e in med if isinstance(me, list) and e in me]
     ma = cfg.get("music_apps")
@@ -358,7 +363,7 @@ def normalize(cfg: dict[str, Any]) -> dict[str, Any]:
             e = str(e)
             if e.startswith(dom) and e not in lst:
                 lst.append(e)
-        out[key] = lst[:MAX_ENTITIES]
+        out[key] = lst  # ab 3.3.0b2 ohne Obergrenze
     for key, lo, hi in (("agenda_before", 0, 60 * 24 * 30), ("agenda_after", 0, 60 * 24 * 30),
                         ("agenda_max", 1, 10), ("agenda_days_ahead", 1, 60)):
         out[key] = _clamp(cfg.get(key, DEFAULTS[key]), lo, hi, DEFAULTS[key], key == "agenda_before")

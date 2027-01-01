@@ -6,7 +6,7 @@ Quelque chose ne fonctionne pas ? Un seul fichier nous dit presque tout. Joignez
 
 Paramètres › Appareils et services › HA Panel › votre écran › ⋮ › **Télécharger les diagnostics**.
 
-Raccourci : barre latérale HA Panel › écran › Système › Autotest › **Télécharger les diagnostics** ou **Signaler un problème** (ouvre le formulaire avec vos versions).
+Raccourci : barre latérale HA Panel › écran › Système › Vérifier et signaler un problème › **Diagnostic** ou **Signaler un problème** (ouvre le formulaire avec vos versions).
 
 Le fichier contient les versions, les réglages de l'écran, l'autotest, l'historique (ce qui a allumé ou éteint l'écran et pourquoi), les constats du tableau de bord, le journal de l'app (500 dernières lignes), les rapports de plantage avec trace, l'état de l'écran et du matériel et le rapport matériel.
 

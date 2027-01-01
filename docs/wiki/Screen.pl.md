@@ -9,10 +9,9 @@ Wyświetlacz sam przechodzi z **Dashboardu** do **Wygaszacza ekranu** i do stanu
 ![Obszar Ekran w HA Panel](../images/wiki/screen-setup.pl.jpg)
 
 1. **HA Panel** na pasku bocznym HA › wybierz wyświetlacz › obszar **Ekran**.
-2. **Czasy**: po pewnym czasie **wyłączaj ekran automatycznie** (opcjonalnie).
-3. **Wybudzanie**: wybierz, co robią dotyk, zbliżenie i powiadomienia.
-4. **Obecność** (opcjonalnie): reaguj na osoby w pokoju, zob. [Obecność](Presence.md).
-5. **Jasność**: stała lub według czujnika światła.
+2. **Bez dotyku**: *Wygaszacz po* i opcjonalnie *Ekran wyłącza się automatycznie*.
+3. **Wybudzanie i podtrzymanie**: co robią dotyk, zbliżenie, powiadomienia i obecność, zob. [Obecność](Presence.md).
+4. **Jasność**: automatycznie z czujnika światła lub stała.
 
 Wygaszacz ma własny obszar, zob. [Wygaszacz ekranu](Screensaver.md). **System › Historia** pokazuje, co włączyło lub wyłączyło ekran i dlaczego.
 
@@ -20,61 +19,63 @@ Wygaszacz ma własny obszar, zob. [Wygaszacz ekranu](Screensaver.md). **System �
 
 | Chcę … | Ustawienie |
 |---|---|
-| żeby ekran ciemniał, gdy nikt go nie używa | *Czasy* › **Wyłączaj automatycznie** |
-| wygaszacz, gdy ktoś przechodzi obok | *Wybudzanie* › **Zbliżenie** = Wygaszacz ekranu |
+| żeby ekran ciemniał, gdy nikt go nie używa | *Bez dotyku* › **Ekran wyłącza się automatycznie** |
+| wygaszacz, gdy ktoś przechodzi obok | *Wybudzanie i podtrzymanie* › **Zbliżenie** = Wygaszacz ekranu |
 | dashboard, gdy dzwoni dzwonek | automatyzacja: `light.turn_on` na `light.<wyświetlacz>_screen` |
-| wyłączony ekran, gdy pokój jest pusty | *Obecność* lub automatyzacja `light.turn_off` |
-| w nocy bez czarnego ekranu, tylko wygaszacz | *Wyłączaj automatycznie* wył., wygaszacz wł. |
+| wyłączony ekran, gdy pokój jest pusty | *Wybudzanie i podtrzymanie* lub automatyzacja `light.turn_off` |
+| w nocy bez czarnego ekranu, tylko wygaszacz | *Ekran wyłącza się automatycznie* wył., wygaszacz wł. |
+
+## Szczegóły
 
 <!-- help:timing -->
+<details><summary>Bez dotyku</summary>
 <a id="timing"></a>
 
-## Czasy
+![Bez dotyku](../images/wiki/help/timeline.pl.svg)
 
-![Czasy](../images/wiki/help/timeline.pl.svg)
+Bez obsługi wyświetlacz przechodzi z dashboardu do wygaszacza, a potem się wyłącza. Oś czasu na górze karty pokazuje ustawione czasy.
 
-W spoczynku wyświetlacz przechodzi przez te etapy. Dotyk, zbliżenie lub powiadomienia uruchamiają czas od nowa zgodnie z *Wybudzaniem*.
+*Wygaszacz po*: czas do wygaszacza (tylko gdy wygaszacz jest włączony). *Ekran wyłącza się automatycznie* wyłącza go potem; *Wyłącz po* liczy od startu wygaszacza, bez wygaszacza od ostatniego dotyku.
 
-*Wyłączaj automatycznie* wyłącza ekran po *Czasie do wyłączenia ekranu*; przy wygaszaczu czas liczy się od jego startu. Automatyzacje mogą zawsze zadziałać: światło *Ekran* wył. = ekran wyłączony, wł. = dashboard; przełącznik *Wygaszacz ekranu* wł. = uruchom i trzymaj wygaszacz.
+Automatyzacje mogą zawsze zadziałać: światło *Ekran* wył. = ekran wyłączony, wł. = dashboard; przełącznik *Wygaszacz ekranu* wł. = uruchom i podtrzymaj wygaszacz.
 
+</details>
 <!-- /help:timing -->
 
 <!-- help:wake -->
+<details><summary>Wybudzanie i podtrzymanie</summary>
 <a id="wake"></a>
+<a id="presence"></a>
 
-## Wybudzanie
+![Wybudzanie i podtrzymanie](../images/wiki/help/wake.pl.svg)
 
-![Wybudzanie](../images/wiki/help/wake.pl.svg)
+![Wybudzanie i podtrzymanie](../images/wiki/help/presencescreen.pl.svg)
 
 Co budzi ciemny ekran lub kończy wygaszacz. Budzące dotknięcie niczego nie uruchamia; przesunięcia działają od razu.
 
-*Zbliżenie* i *Powiadomienie*: **Wygaszacz ekranu** budzi ciemny ekran do wygaszacza i nie rusza działającego wygaszacza, **Dashboard** kończy też wygaszacz. Ważne powiadomienia zawsze pokazują dashboard, te o niskim priorytecie nigdy nie budzą wyświetlacza.
+*Zbliżenie* i *Powiadomienie*: **Wygaszacz** budzi ciemny ekran do wygaszacza i nie przerywa działającego, **Dashboard** kończy też wygaszacz. Ważne powiadomienia zawsze pokazują dashboard, mniej ważne nigdy nie budzą.
 
+Z obecnością (obszar **Sprzęt i obecność**): *Dopóki ktoś jest* = nic, wygaszacz (ekran się nie wyłącza) lub dashboard (ani wygaszacz, ani wyłączenie). *Gdy nikogo nie ma* = nic, wygaszacz lub ekran wyłączony.
+
+*Po wybudzeniu*: jeśli ekran był wyłączony dłużej niż 10 s, dashboard pokazuje ten widok.
+
+</details>
 <!-- /help:wake -->
 
 <!-- help:brightness -->
+<details><summary>Jasność</summary>
 <a id="brightness"></a>
-
-## Jasność
 
 ![Jasność](../images/wiki/help/lux.pl.svg)
 
-Automatyczna jasność podąża za czujnikiem światła: minimum poniżej progu ciemności, pełna powyżej progu jasności, płynnie pomiędzy. Bez niej jasność jest stała; zmienia się ją światłem *Ekran* w Home Assistant lub na wyświetlaczu.
+*Automatyczna jasność* podąża za czujnikiem światła: minimum do *Minimum poniżej*, pełna od *Pełna powyżej*, płynnie pomiędzy.
 
+Bez automatyki obowiązuje suwak *Jasność* (1–100 %); ustawia bezpośrednio światło *Ekran*.
+
+*W wygaszaczu*: własna jasność, gdy działa wygaszacz; 0 = jak na dashboardzie.
+
+</details>
 <!-- /help:brightness -->
-
-<!-- help:presence -->
-<a id="presence"></a>
-
-## Obecność
-
-![Obecność](../images/wiki/help/presencescreen.pl.svg)
-
-Gdy nikogo nie ma: nic, wygaszacz lub ekran wyłączony. Gdy ktoś jest: *Wygaszacz ekranu* = ekran się nie wyłącza, *Dashboard* = ani wygaszacz, ani wyłączenie. Dotyk i automatyzacje działają dalej.
-
-<!-- /help:presence -->
-
-## Szczegóły
 
 <details>
 <summary>Encje do automatyzacji</summary>
@@ -110,8 +111,8 @@ actions:
 
 | Zdarzenie | Efekt |
 |---|---|
-| brak dotyku przez *Czas do wygaszacza* | dashboard → wygaszacz (jeśli włączony) |
-| brak dotyku przez *Czas do wyłączenia ekranu* | → wyłączony (tylko z *Wyłączaj automatycznie*) |
+| brak dotyku przez *Wygaszacz po* | dashboard → wygaszacz (jeśli włączony) |
+| brak dotyku przez *Wyłącz po* | → wyłączony (tylko z *Ekran wyłącza się automatycznie*) |
 | dotyk | dashboard (z wyłączonego tylko z włączonym *Dotykiem*) |
 | zbliżenie / powiadomienie | budzi do wybranego celu; tylko podnosi stan, nigdy go nie obniża |
 | ważne powiadomienie (`importance`/`priority` high lub max) | zawsze dashboard; low/min nigdy nie budzą |

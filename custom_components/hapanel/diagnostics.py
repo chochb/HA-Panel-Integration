@@ -86,6 +86,8 @@ async def _display(hass: HomeAssistant, hub: Any, dev_id: str) -> dict[str, Any]
         "dashboard_findings": _findings(hass, dev_id),
         # ab 3.1.3b6 (Int#56): letzte Meldung zu Absturz/sicherem Modus/Kartenfehlern – bleibt auch offline erhalten
         "health": hub.health.get(dev_id),
+        # ab 3.3.3: Verbindungsabbrüche der letzten 7 Tage mit vermuteter Ursache
+        "connections": _connections(hass, dev_id),
     }
     if not online:
         out["app_report"] = _CACHE.get(dev_id) or {"error": "display not connected"}
@@ -120,3 +122,10 @@ async def async_get_device_diagnostics(hass: HomeAssistant, entry: ConfigEntry, 
     if dev_id is None or dev_id not in hub.devices:
         return {"error": "not a HA Panel display"}
     return redact.data(await _display(hass, hub, dev_id))
+
+
+def _connections(hass: HomeAssistant, dev_id: str) -> dict[str, Any] | None:
+    from . import connwatch  # noqa: PLC0415
+
+    watch = connwatch.get(hass)
+    return watch.diagnostics(dev_id) if watch is not None else None

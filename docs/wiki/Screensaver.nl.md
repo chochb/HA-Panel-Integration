@@ -10,41 +10,46 @@ Als niemand het display aanraakt, toont het een klok, foto's of een dashboardpag
 
 1. **HA Panel** in de HA-zijbalk › display kiezen › gebied **Schermbeveiliging**.
 2. **Schermbeveiliging** inschakelen.
-3. **Tijd tot schermbeveiliging** instellen en de inhoud kiezen: **Klok en info**, **Foto's met klok** of **Dashboardweergave**.
-4. Op een tegel tikken om te kiezen wat er verschijnt: **Klok**, **Weer**, **Informatie-entiteiten**, **Afspelen**, **Afspraken en taken**.
+3. **Achtergrond** kiezen: **Zwart**, **Foto's** of **Dashboardweergave**. Wanneer ze start en hoe helder ze is: **Scherm**.
+4. **Voorbeeld › Bekijken** laat het display de schermbeveiliging onzichtbaar opbouwen en een afbeelding sturen. Er wordt niets opgeslagen.
 
-**Voorbeeld › Schermbeveiliging bekijken** laat het display de schermbeveiliging onzichtbaar opbouwen en een afbeelding sturen. Er wordt niets opgeslagen.
+![Kaart Inhoud in het gebied Schermbeveiliging](../images/wiki/saver-content.nl.jpg)
+
+Wat ze toont, bepaal je in de kaart **Inhoud**: tik bij een regel op **Bewerken** voor **Klok**, **Weer**, **Info**, **Afspelen**, **Afspraken en taken**.
 
 ## Typische situaties
 
 | Ik wil … | Instelling |
 |---|---|
-| het weer buiten als beeld | *Foto's met klok* › Foto's › **Weer**, *Bewegend weer* aan |
+| het weer buiten als beeld | *Foto's* › Foto's › **Weer**, *Bewegend weer* aan |
 | rustige videoloops zoals een tv-schermbeveiliging | Foto's › **Ambient** (gratis Pixabay-sleutel) |
 | natuur- of stadsfoto's | Foto's › **Onderwerp** (gratis Pixabay-sleutel) |
 | mijn eigen foto's (HA-media, Immich, Google Photos) | Foto's › **Eigen** › mediamappen |
 | camera's in rust | Foto's › **Afbeeldingsentiteiten** (tot 8, wisselend of als raster) |
-| afspraken en taken | tegel **Afspraken en taken** |
-| grote hoes en knoppen terwijl muziek speelt | tegel **Afspelen** › *Weergave ‘Nu speelt’* |
+| afspraken en taken | Inhoud › **Afspraken en taken** |
+| grote hoes en knoppen terwijl muziek speelt | Inhoud › **Afspelen** › *Grote weergave* › *Weergave ‘Nu speelt’* |
 | de schermbeveiliging vanuit een automatisering | `switch.<display>_screensaver` aan (vastgehouden, zie [Schermbesturing](Screen.md)) |
 
-Op de schermbeveiliging: links/rechts vegen = volgende/vorige foto, omhoog = dashboard, omlaag = scherm uit, dubbeltik = pauze. Aan te passen onder **Gebaren in schermbeveiliging**.
+Op de schermbeveiliging: links/rechts vegen = volgende/vorige foto, omhoog = dashboard, omlaag = scherm uit, dubbeltik = pauze. Aan te passen onder **Tikken en vegen in de schermbeveiliging**.
+
+## In detail
 
 <!-- help:screensaver -->
+<details><summary>Schermbeveiliging</summary>
 <a id="screensaver"></a>
 
-## Schermbeveiliging
+Na de wachttijd vervangt de schermbeveiliging het dashboard. *Achtergrond*: **Zwart** (klok en info op zwart), **Foto's** (klok en info op foto's) of een gedimde **Dashboardweergave**. Een aanraking brengt het dashboard terug.
 
-![Schermbeveiliging](../images/wiki/help/timeline.nl.svg)
+*Weer* geldt voor alles in de schermbeveiliging: weerinfo, weerfoto's en bewegend weer. *Bewegend weer* laat het weer achter een glasplaat spelen. *Voorbeeld › Bekijken* laat het display de schermbeveiliging onzichtbaar opbouwen en een beeld sturen; *Alle foto's* toont de foto's waaruit het kiest.
 
-Na *Tijd tot schermbeveiliging* zonder aanraking vervangt de schermbeveiliging het dashboard. Wanneer het scherm uitgaat, stel je in onder **Scherm › Timing**. Informatie-entiteiten tonen bijvoorbeeld de volgende afspraak of sensorwaarden; mediaspelers verschijnen alleen terwijl ze spelen. ↑/↓ naast een entiteit verandert de volgorde.
+Wanneer de schermbeveiliging start, hoe helder ze is en wanneer het scherm daarna uitgaat: gebied **Scherm**.
 
+</details>
 <!-- /help:screensaver -->
 
 <!-- help:photos -->
+<details><summary>Foto's</summary>
 <a id="photos"></a>
-
-## Foto's
 
 ![Kaart Foto's](../images/wiki/saver-photos.nl.jpg)
 
@@ -54,15 +59,36 @@ Foto's komen uit **één** bron:
 |---|---|
 | Weer | foto's passend bij het huidige weer (HA-Panel-foto's of Pixabay), optioneel met bewegend weer |
 | Onderwerp | Pixabay-foto's over gekozen thema's: natuur, landschap, bergen, zee, bos, bloemen, stad, lucht |
-| Eigen | HA-mediamappen (ook Immich of Google Photos via HA); afbeeldings-URL onder *Meer bronnen* |
+| Eigen | HA-mediamappen (ook Immich of Google Photos via HA); afbeeldings-URL onder *Foto's* |
 | Afbeeldingsentiteiten | tot 8 `image.`- / `camera.`-entiteiten, wisselend of als raster |
 | Ambient | videoloops en/of stilstaande beelden (wolken, zee, bos, bergen, luchtopnamen, sterrenhemel, ruimte, waterval) |
 
-**Afbeeldingswissel**: na een tijd, bij wisseling van tijdstip, bij weerswisseling, vrij te combineren. Zonder trigger blijft de eerste foto staan. **Voorbeeld › Foto’s bekijken** toont de foto's waaruit het display kiest, met de reden (weer, tijdstip, seizoen, onderwerp).
+**Afbeeldingswissel**: na een tijd, bij wisseling van tijdstip, bij weerswisseling, vrij te combineren. Zonder trigger blijft de eerste foto staan. **Voorbeeld › Alle foto's** toont de foto's waaruit het display kiest, met de reden (weer, tijdstip, seizoen, onderwerp).
 
+</details>
 <!-- /help:photos -->
 
-## In detail
+<!-- help:contents -->
+<details><summary>Inhoud</summary>
+<a id="contents"></a>
+
+Per inhoud een regel met samenvatting; **Bewerken** opent de instellingen: *Klok*, *Weer*, *Info* (info-entiteiten), *Afspelen*, *Afspraken en taken*. Mediaspelers verschijnen alleen terwijl ze spelen.
+
+*Live-activiteiten* toont timers en lopende processen ook in de schermbeveiliging (*Eén regel*, *Modus-pictogram*). *Modus en gebruiker* toont of het symbool uit *Gebruikers en modi › Op het display* in de schermbeveiliging verschijnt; je stelt het daar in (*Wijzigen* opent het tabblad *Schermbeveiliging*: tonen, positie, plaatsing, grootte, tikken). *Positie en grootte › Resetten* herstelt de standaard. *Inbrandbeveiliging* verschuift de inhoud elke minuut (alleen OLED).
+
+</details>
+<!-- /help:contents -->
+
+<!-- help:touch -->
+<details><summary>Tikken en vegen in de schermbeveiliging</summary>
+<a id="touch"></a>
+
+*Gebaren* (standaard): links/rechts vegen = volgende/vorige foto, omhoog = dashboard, omlaag = scherm uit, dubbeltikken = pauze. Ze staan nu in de gezamenlijke gebarenlijst: **Vegen en dubbeltikken › Gebaren en knoppen**. Daar heeft de schermbeveiliging alle acties (ook weergave, entiteit, script) en vegen met 2 of 3 vingers; „Alleen gebeurtenis” meldt het gebaar met zijn naam aan de entiteit *Gebaar*.
+
+*Tikken op weer*, *Tikken op media* en *Tikken op live-activiteit* bepalen wat een tik op die inhoud doet. Ernaast tikken beëindigt de schermbeveiliging.
+
+</details>
+<!-- /help:touch -->
 
 <details>
 <summary>Bewegend weer achter glas</summary>
@@ -110,7 +136,7 @@ De dag volgt de zon in 6 fases: nacht, dageraad, zonsopkomst, dag, zonsondergang
 <details>
 <summary>Weer en weerstation</summary>
 
-Tegel **Weer**: de weerentiteit voor foto, animatie en verwachting. Optioneel sensoren van je eigen **weerstation**:
+Inhoud › **Weer**: de weerentiteit voor foto, animatie en verwachting. Optioneel sensoren van je eigen **weerstation**:
 
 | Sensor | Effect |
 |---|---|
@@ -125,12 +151,15 @@ Zolang een sensor niet beschikbaar is, geldt de weerentiteit.
 <details>
 <summary>Afspraken en taken</summary>
 
-Tot 8 agenda's en 8 takenlijsten per display, elke regel met symbool, titel en tijd.
+Onbeperkt aantal agenda's en takenlijsten per display, elke regel met symbool, titel en tijd.
+
+Het venster heeft vijf delen: *Agenda's en lijsten* (ingeklapt, **Wijzigen** toont de keuze), *Weergavetijd* (alleen de rijen die bij de gekozen bronnen passen), *Per agenda / lijst* (één rij per bron, **Wijzigen** opent de eigen waarden), *Weergave* en *Indeling*.
 
 | Instelling | Effect |
 |---|---|
 | Vooraf / achteraf tonen | hoe lang voor de start en na het einde een regel verschijnt (standaard 1 u vooraf) |
 | Tonen tot | *Einde* of *Begin* van de afspraak |
+| Dagen vooruit | hoe ver vooruit afspraken worden geladen (standaard 7) |
 | Achterstallige houden | achterstallige taken blijven tot ze klaar zijn (standaard aan) |
 | Taken zonder datum | standaard uit |
 | Per agenda / lijst | eigen waarden, ook **Alle komende** |
@@ -144,12 +173,15 @@ Een regel in de beschrijving past de tijden voor één item aan: `[show -1d +2h]
 <details>
 <summary>Weergave ‘Nu speelt’</summary>
 
+Het venster **Afspelen** heeft drie tabbladen: *Beide* (spelers, inhoud en hoes – gelden voor widget en grote weergave), *Widget* (indeling van de kleine regel in de schermbeveiliging) en *Grote weergave* (alles hieronder).
+
 Terwijl een gekozen speler speelt, toont de schermbeveiliging een grote hoes, titel, artiest, voortgang en knoppen.
 
 | Instelling | Effect |
 |---|---|
 | Achtergrond | *Hoeskleur* (verloop) of *Schermbeveiligingsfoto* (foto en weer achter glas, *Glas verdonkeren*, *Hoesverloop*) |
 | Positie klok / weer | boven of onder, links, midden of rechts |
+| Modus en gebruiker | alleen de stand; ingesteld in *Gebruikers en modi › Op het display*, tabblad *Muziek-schermbeveiliging* (*Wijzigen* opent het): cirkel op acht plekken (niet in het midden, daar staat de cover), klok, weer, cover en live-badges maken plaats; badge in de badgebalk; standaard uit |
 | Automatisch inschakelen bij afspelen | bij de start van het afspelen (display aan en 10 s niet aangeraakt), standaard uit |
 | Geactiveerd door / Alleen bij apps | welke spelers of apps (bijv. Spotify op Apple TV) hem tonen |
 | Radio, afspeellijst, album | zender, afspeellijst of album bij de hoes als badge of mini-hoes; tikken opent „Media doorzoeken” |
@@ -172,7 +204,7 @@ De gekozen pagina blijft zichtbaar, gedimd.
 <summary>Helderheid, indeling, leesbaarheid</summary>
 
 - **Helderheid schermbeveiliging**: 0 = zoals het dashboard.
-- **Indeling**: positie en grootte van elke inhoud stel je in de tegel in (*Indeling*); kaart **Indeling › Resetten** zet alles terug. **Inbrandbeveiliging** verschuift de inhoud elke minuut (alleen voor OLED).
+- **Indeling**: positie en grootte van elke inhoud stel je in de tegel in (*Indeling*); *Inhoud* › **Positie en grootte › Resetten** zet alles terug. **Inbrandbeveiliging** verschuift de inhoud elke minuut (alleen voor OLED).
 - **Leesbaarheid**: de achtergrond achter klok en info past zich aan lichte foto's aan.
 - **Afbeeldingswissel › Overgang**: overvloeien, overvloeien met langzame zoom, harde snede; 200–5000 ms.
 

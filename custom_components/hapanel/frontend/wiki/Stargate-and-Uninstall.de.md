@@ -9,8 +9,8 @@ Du kannst jederzeit zur Original-App des Geräts zurück, HA Panel deinstalliere
 ![Bereich System in HA Panel](../images/wiki/stargate-setup.de.jpg)
 
 1. In der Seitenleiste **HA Panel** öffnen, Display wählen, Bereich **System**.
-2. Karte *Fernwartung*, Zeile *Zu … wechseln* (z. B. *Zu Shelly Stargate wechseln*, *Zu eWeLink wechseln*): **Umschalten** tippen. Die Original-App wird Startbildschirm; HA Panel bleibt installiert und ruht. Zurück mit **Zu HA Panel wechseln**.
-3. HA Panel entfernen: Karte *Gefahrenzone*, **Deinstallieren** oder, nur Shelly, **Werkseinstellungen** (siehe unten).
+2. Karte *Gerät verlassen*, Zeile *Zu … wechseln* (z. B. *Zu Shelly Stargate wechseln*, *Zu eWeLink wechseln*): **Umschalten** tippen. Die Original-App wird Startbildschirm; HA Panel bleibt installiert und ruht. Zurück mit **Zu HA Panel wechseln**.
+3. HA Panel entfernen: Karte *Gerät verlassen*, **Deinstallieren** oder, nur Shelly, **Werkseinstellungen** (siehe unten).
 
 > [!NOTE]
 > Es ist immer genau eine App Startbildschirm. HA Panel und die Original-App laufen nie nebeneinander im Vordergrund.
@@ -20,19 +20,21 @@ Du kannst jederzeit zur Original-App des Geräts zurück, HA Panel deinstalliere
 | Wenn … | dann … |
 |---|---|
 | du die Original-App wieder ausprobieren willst | **Zu … wechseln**: umkehrbar, Einstellungen bleiben |
-| du HA Panel auf diesem Gerät nicht mehr willst | **Deinstallieren** (Karte *Gefahrenzone*): Einstellungen bleiben für eine spätere Einrichtung |
+| du HA Panel auf diesem Gerät nicht mehr willst | **Deinstallieren** (Karte *Gerät verlassen*): Einstellungen bleiben für eine spätere Einrichtung |
 | ein Shelly-Display wie neu sein soll | **Werkseinstellungen**: Deinstallation + Shelly-Reset, WLAN geht verloren |
 | Automationen HA-Panel-Entitäten nutzen, während Shelly läuft | Reparatur *„&lt;Display&gt; läuft mit Shelly Stargate“* listet sie |
 
-<!-- help:remote-maintenance -->
-<a id="remote-maintenance"></a>
+## Im Detail
 
-## Fernwartung
+<!-- help:remote-maintenance -->
+<details><summary>Fernwartung</summary>
+<a id="remote-maintenance"></a>
 
 adb ist der Wartungszugang über das Netzwerk. HA Panel schaltet es für Installation und Updates kurz selbst ein und danach wieder aus.
 
-HA Panel bleibt installiert und ruht. Zurückschalten geht jederzeit hier, adb bleibt dafür an. Deinstallieren entfernt die App ganz (Gefahrenzone).
+HA Panel bleibt installiert und ruht. Zurückschalten geht jederzeit hier, adb bleibt dafür an. Deinstallieren entfernt die App ganz (Gerät verlassen).
 
+</details>
 <!-- /help:remote-maintenance -->
 
 <details>

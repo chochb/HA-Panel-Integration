@@ -24,7 +24,9 @@ Install the integration once; every display is then set up by a wizard in Home A
 | you installed the app yourself and entered the HA address | the display waits under *Discovered* for approval |
 | port 5555 does not answer | the wizard shows the adb guide for this model |
 | the display asks “Allow USB debugging?” | tick **Always allow from this computer** and tap **Allow** |
-| the self-check shows red items | fix them and click **Check again** (also later under *System › Diagnostics*) |
+| the self-check shows red items | fix them and click **Check again** (also later under *System › Check and report issues › Self-check*) |
+
+## In detail
 
 <details>
 <summary>Requirements</summary>
@@ -96,11 +98,15 @@ right on the NSPanel Pro, battery and camera on tablets.
 
 ![HA Panel page, area Overview](../images/wiki/overview-setup.jpg)
 
-- **Displays** are tabs in the header (on a phone: the pill); drag a tab to change the order, the rest is under *More*.
+1. **Displays** are tabs in the header (on a phone: the pill); drag a tab to change the order, the rest is under *More*.
+2. **Overview** of the display: connection, versions, issues and *Open device*.
+3. **Notices**: settings that are locked by another setting, with *Change*.
+4. **Current**: display on/off, active mode and user, screensaver now, restarts.
+
 - **Areas** on the left in the groups *Display*, *Features* and *Device*, each with a short status; the chosen area on the right.
-- **Overview**: connection, versions and issues, **Notices** (settings that are locked by another setting, with *Change*), **Current** (display on/off, mode, screensaver now, restarts).
-- **Page title**: help, mode pill and ↺ (reset cards of this area).
-- **Copy icon** on every card: copies its settings to other displays; settings that would break something there are left out, *Undo* for 10 minutes.
+- **Support HA Panel** at the bottom of the overview: *Buy me a coffee* and *Sponsor* (GitHub Sponsors), voluntary.
+- **Card header**: the copy icon right after the title copies the card's settings to other displays: only what the card shows right now, named as in the card (settings from its windows grouped by window); settings that would break something there are left out, *Undo* for 10 minutes. *Help* sits at the right edge, explains the card and leads to the wiki.
+- **Page title**: on sub-pages the copy icon after the title; on the right ↺ (reset cards of this area) and *Help*. Mode and user are switched with the icon in the header.
 - **Search** in the header finds every setting with its area. An area can be linked directly, e.g. `/hapanel#screen`.
 
 </details>

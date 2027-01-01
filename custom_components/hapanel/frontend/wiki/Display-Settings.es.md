@@ -2,15 +2,22 @@
 
 Lo que muestra la pantalla y cómo reacciona al tacto: panel, tema, zoom, ventanas emergentes, gestos y botones. Todo se ajusta en Home Assistant; la pantalla tiene además su propia página de ajustes para cambios directamente en la pared.
 
+![Panel en la pantalla](../images/wiki/a/a-dash.webp)
+
+1. **Insignias** arriba, como en HA; las actividades en directo se colocan aquí.
+2. Las **tarjetas** las dibuja HA Panel: tocar alterna, una pulsación larga abre los detalles.
+3. Las **tarjetas grandes** de HACS (aquí multimedia) también funcionan de forma nativa.
+4. **Deslizar** a izquierda o derecha cambia de vista.
+
 ## Configurar
 
 ![Área Panel y apariencia en HA Panel](../images/wiki/dash-setup.es.jpg)
 
 1. **HA Panel** › pantalla › área **Panel y apariencia**.
-2. **Panel de control**: elegir el panel, opcionalmente la **Vista de inicio**, y el aspecto de las ventanas emergentes.
-3. **Apariencia**: claro/oscuro (tema, barra de título y zoom también aparecen aquí si la pantalla los admite).
-4. **Visualización**, **Rendimiento**, **Manejo**: botón atrás, animaciones, páginas precargadas, sonido al tocar, área táctil.
-5. Gestos y botones del marco: área **Gestos y botones**.
+2. **Panel de control**: panel, barra de título, botón atrás (por subvista si hace falta), zoom y páginas precargadas.
+3. **Apariencia**: tema, claro/oscuro (en *Automático* según el sol o la hora) y animaciones.
+
+Debajo siguen las tarjetas **Ventanas emergentes**, **Manejo** y **Contenido web**: aspecto y cierre de las ventanas, sonido al tocar y área táctil, tarjetas iframe y web. La vista de inicio al despertar está en **Pantalla** › *Despertar y mantener despierta*; los gestos y botones del marco, en el área **Gestos y botones**.
 
 En la pantalla: desde la primera vista, deslizar a la derecha o tocar el **engranaje** de la barra de título. Esa página funciona también sin Home Assistant, p. ej. para introducir la dirección de HA.
 
@@ -20,27 +27,28 @@ En la pantalla: desde la primera vista, deslizar a la derecha o tocar el **engra
 |---|---|
 | texto más grande o más pequeño | **Zoom** en pasos de 5 % |
 | sin barra de pestañas | **Barra de título** desactivada; cambiar de vista deslizando |
-| volver a una vista tras apagarse | **Vista de inicio** |
+| volver a una vista tras apagarse | **Al despertar** (Pantalla › *Despertar y mantener despierta*) |
 | apagar la luz deslizando hacia arriba con dos dedos | automatización con el evento *Deslizar* `up_2` (ejemplo abajo) |
 | un gesto secreto | página de ajustes de la pantalla › *Gestos* › grabar y asignar |
 | acertar más fácil los botones pequeños | **Área táctil más grande** *Normal* o *Grande* |
-| que nadie cambie ajustes en la pared | *Sistema* › **Ajustes en la pantalla** (ver abajo) |
+| que nadie cambie ajustes en la pared | *Sistema* › *Acceso y entidades* › **Ajustes en la pantalla** (ver abajo) |
+
+## En detalle
 
 <!-- help:view -->
+<details><summary>Vista y entidades</summary>
 <a id="view"></a>
-
-## Vista y entidades
 
 Cada pantalla se ajusta por separado: arriba se elige la pantalla, luego el área. Los cambios se aplican enseguida; solo el termostato se guarda en bloque. Las áreas visibles dependen del dispositivo.
 
-**Sistema › Opciones de vista** se aplica a este navegador: *Mostrar ayuda* muestra u oculta iconos de información y fichas de ayuda. *Controles de entidad* muestra un icono junto a cada ajuste: tocarlo lo convierte en entidad del dispositivo (para automatizaciones y paneles), tocarlo otra vez la quita. El valor es el mismo donde se cambie.
+**Sistema › Página de HA Panel** se aplica a este navegador: *Mostrar ayuda* muestra u oculta iconos de información y fichas de ayuda. *Controles de entidad* muestra un icono junto a cada ajuste: tocarlo lo convierte en entidad del dispositivo (para automatizaciones y paneles), tocarlo otra vez la quita. El valor es el mismo donde se cambie. *Ofrecer aplicar en otras* pregunta tras un cambio si debe ir también a las pantallas que tenían el mismo valor. *Idioma* fija el idioma de esta página (por defecto: como Home Assistant). La *Clave API de Pixabay* vale para todas las pantallas y trae las fotos del salvapantallas desde Pixabay. *Apoyar HA Panel* enlaza a GitHub Sponsors y Buy Me a Coffee (opcional).
 
+</details>
 <!-- /help:view -->
 
 <!-- help:dashboard -->
+<details><summary>Panel de control</summary>
 <a id="dashboard"></a>
-
-## Panel de control
 
 ![Panel de control](../images/wiki/help/style.es.svg)
 
@@ -48,37 +56,38 @@ El panel y la vista de inicio definen lo que muestra la pantalla; el tema y clar
 
 | Ajuste | Efecto |
 |---|---|
-| **Ventanas emergentes** | cómo se abren las tarjetas como ventana: centrada u hoja desde abajo, tamaño, esquinas, desenfoque, oscurecido, color (tarjeta, tema o fijo), cerrar al tocar fuera, cerrar automáticamente (60 s por defecto). Por tarjeta en YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}` |
+| **Ventanas emergentes** | cómo se abren las tarjetas como ventana: centrada u hoja desde abajo, tamaño, esquinas, desenfoque, oscurecido, color (tarjeta, tema o fijo), *Detrás* oscurecido y desenfocado, *Cerrar* al tocar fuera y tras un tiempo (60 s por defecto). Por tarjeta en YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}` |
 | **Páginas precargadas** | cuántas vistas se preparan en segundo plano (*Automático* se adapta a la memoria del dispositivo) |
 | **Sonido al tocar** | clic en cada toque |
 | **Área táctil más grande** | un toque justo al lado de un elemento pequeño (ficha, insignia, botón) lo alcanza igualmente: *Normal* 48 dp, *Grande* 64 dp, *Apagado* |
 | **Tarjetas iframe** | *Apagado*, *Red local* (por defecto) o *Todas las direcciones*; una vista web solo corre mientras la tarjeta es visible |
 | **Mostrar tarjetas no compatibles en la web** | las tarjetas `custom:` que HA Panel no sabe dibujar aparecen en el frontend real de HA; cuesta memoria y tiempo, solo en pantallas potentes |
 
+</details>
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
+<details><summary>Gestos y botones</summary>
 <a id="gestures"></a>
-
-## Gestos y botones
 
 ![Área Gestos y botones](../images/wiki/gestures-setup.es.jpg)
 
 Los gestos se hacen en la pantalla: tocar, pulsación larga, deslizar, desde el borde, con 1 a 3 dedos. Los botones son los del marco y la entrada de conmutación (SW). La entrada no conmuta ningún relé por sí sola: asígnala aquí, p. ej. *Alternar entidad* con el relé 1.
 
-Cada asignación inicia una acción: función de la app (salvapantallas, pantalla apagada, modo, iniciar temporizador, ajustes …), abrir vista o panel, abrir o alternar entidad, script. *Solo evento a HA (automatización)* solo avisa y decide una automatización. Los botones siempre envían su evento, aunque estén asignados.
+**Una lista para el panel y el salvapantallas:** cada gesto tiene *Se aplica en* Panel, Salvapantallas o Ambos y puede lanzar las mismas acciones en todas partes. En el panel un dedo es el uso normal; allí los gestos necesitan 2 o 3 dedos, el borde o una secuencia. En el salvapantallas un toque simple lo termina; allí los gestos son un deslizamiento simple (1 a 3 dedos) y el doble toque, además de las acciones *Foto siguiente/anterior*, *Pausar/reanudar la presentación* y *Al panel*. El interruptor *Gestos en el salvapantallas* los desactiva todos. Botones: una fila por botón, **Editar** asigna pulsación corta, doble, triple y larga. Los gestos del salvapantallas necesitan la app 3.4.8 o posterior.
+
+Cada asignación inicia una acción: función de la app (salvapantallas, pantalla apagada, modo, usuario, iniciar temporizador, ajustes …), abrir vista o panel, abrir o alternar entidad, script. *Solo evento a HA (automatización)* solo avisa y decide una automatización. Los botones siempre envían su evento, aunque estén asignados.
 
 El reinicio de emergencia (tocar 5×, luego deslizar hacia abajo) viene preasignado y reinicia la app si se cuelga.
 
+</details>
 <!-- /help:gestures -->
-
-## En detalle
 
 <a id="local-settings-access"></a>
 <details>
 <summary>Ajustes en la pantalla (bloqueo, PIN)</summary>
 
-*Sistema › Ajustes en la pantalla* decide cuándo se pueden abrir los ajustes en la pared:
+*Sistema › Acceso y entidades › Ajustes en la pantalla* decide cuándo se pueden abrir los ajustes en la pared:
 
 | Opción | Conectada a HA | Sin conexión |
 |---|---|---|
@@ -104,7 +113,7 @@ Página de ajustes de la pantalla › *Sistema › Mantenimiento y avanzado › 
 
 - **Zoom** es un factor sobre la densidad del sistema Android (100 % = sistema). Cambia el número de columnas de las vistas por secciones como una ventana de navegador más estrecha. X2 y X2i llegan al 170 %.
 - **Deslizar entre vistas**: la página sigue al dedo; soltar tras el 18 % del ancho o con un gesto rápido. Una muesca arriba muestra la vista destino.
-- **Botón atrás en subvistas**: sin barra de título, las subvistas tienen un botón atrás redondo. Desactívalo si el panel tiene los suyos (Bubble Card, navegación M3); **Subvistas › Elegir …** lo ajusta por página.
+- **Botón atrás en subvistas**: sin barra de título, las subvistas tienen un botón atrás redondo. Desactívalo si el panel tiene los suyos (Bubble Card, navegación M3); **Por subvista › Editar** lo ajusta por página.
 - **Animaciones**: `@keyframes` de card_mod, `spin` de button-card, GIF/WebP animados. Desactivadas ahorran energía en pantallas débiles; con el salvapantallas o la pantalla apagada se pausan de todos modos.
 
 </details>
@@ -119,7 +128,7 @@ Página de ajustes de la pantalla › *Sistema › Mantenimiento y avanzado › 
 | Termostato | preajustes, horario, sensor, autónomo sin HA |
 | Notificaciones | notificaciones abiertas, silencio, sonido, posición, direcciones de deslizamiento, barra luminosa, insignias en vivo |
 | Gestos | grabar y asignar gestos |
-| Sistema | conexión y dirección de HA, actualización, reiniciar app, adb, registro, idioma |
+| Sistema | Actualizaciones, Comprobar e informar de errores, Acceso y entidades, Mantenimiento remoto, Dejar el dispositivo; Página de HA Panel (para todas las pantallas) |
 
 </details>
 

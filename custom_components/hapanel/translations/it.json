@@ -333,6 +333,9 @@
           "high": "Alta",
           "max": "Massima"
         }
+      },
+      "person": {
+        "name": "Utente"
       }
     },
     "sensor": {
@@ -867,6 +870,30 @@
     "app_stopped": {
       "title": "{display}: HA Panel non è in esecuzione",
       "description": "HA Panel su {display} è disconnesso dalle {when} e non è stato possibile riavviarlo: adb sul display non è raggiungibile. Avvia HA Panel sul display (o riavvia il display) e attiva adb di rete, così la prossima volta HA Panel potrà riavviare l'app da solo."
+    },
+    "conn_update": {
+      "title": "{display}: la connessione cade spesso",
+      "description": "HA Panel su {display} ha perso la connessione a Home Assistant {count} volte nelle ultime {hours} ore (ultima: {last}). Motivi più frequenti: {reasons}.\n\nIl display usa l'app {app}. Le app più vecchie perdevano la connessione all'accensione dello schermo, soprattutto sullo Shelly Wall Display X2i; dall'app 3.4.2 HA Panel controlla la connessione subito dopo il risveglio e si riconnette in pochi secondi.\n\n**Consiglio:** installa l'aggiornamento dell'app HA Panel per questo display (appare come aggiornamento in Home Assistant).\n\nQuesta riparazione scompare da sola quando la connessione torna stabile. HA Panel deduce la causa solo dallo schema: non può vedere dentro il tuo Wi-Fi. La diagnostica del display elenca ogni interruzione con l'orario."
+    },
+    "conn_wake": {
+      "title": "{display}: la connessione cade spesso",
+      "description": "HA Panel su {display} ha perso la connessione a Home Assistant {count} volte nelle ultime {hours} ore (ultima: {last}). Motivi più frequenti: {reasons}.\n\nLa maggior parte è avvenuta poco dopo l'accensione dello schermo. A schermo spento il Wi-Fi del dispositivo risparmia energia e al risveglio ha bisogno di un attimo: alcuni dispositivi (es. Shelly Wall Display X2i) perdono allora la connessione.\n\n**Consigli:**\n- Tieni aggiornata l'app HA Panel.\n- Controlla l'access point vicino al display: buon segnale, nessun risparmio energetico aggressivo o band steering per questo dispositivo. Come prova può aiutare una rete senza Wi-Fi 6 o solo a 2,4 GHz.\n- Se qualche secondo senza valori al risveglio non ti disturba, ignora questa riparazione.\n\nQuesta riparazione scompare da sola quando la connessione torna stabile. HA Panel deduce la causa solo dallo schema: non può vedere dentro il tuo Wi-Fi. La diagnostica del display elenca ogni interruzione con l'orario."
+    },
+    "conn_signal": {
+      "title": "{display}: la connessione cade spesso",
+      "description": "HA Panel su {display} ha perso la connessione a Home Assistant {count} volte nelle ultime {hours} ore (ultima: {last}). Motivi più frequenti: {reasons}.\n\nLa maggior parte è avvenuta con segnale Wi-Fi debole sul display (sotto −75 dBm).\n\n**Consigli:**\n- Avvicina l'access point o aggiungine uno vicino al display.\n- I 2,4 GHz attraversano i muri meglio dei 5 GHz.\n- Telai metallici, specchi e muri spessi tra display e access point indeboliscono il segnale.\n\nQuesta riparazione scompare da sola quando la connessione torna stabile. HA Panel deduce la causa solo dallo schema: non può vedere dentro il tuo Wi-Fi. La diagnostica del display elenca ogni interruzione con l'orario."
+    },
+    "conn_network": {
+      "title": "{display}: la connessione cade spesso",
+      "description": "HA Panel su {display} ha perso la connessione a Home Assistant {count} volte nelle ultime {hours} ore (ultima: {last}). Motivi più frequenti: {reasons}.\n\nLa maggior parte è avvenuta contemporaneamente anche su altri display. Ciò indica la rete (router, access point, switch) o un Home Assistant occupato, non questo display. I riavvii di Home Assistant non vengono contati.\n\n**Consigli:**\n- Controlla il registro del router/access point a quegli orari.\n- Verifica se Home Assistant era occupato (backup, aggiornamenti, database grande).\n- Controlla l'alimentazione dei dispositivi di rete.\n\nQuesta riparazione scompare da sola quando la connessione torna stabile. HA Panel deduce la causa solo dallo schema: non può vedere dentro il tuo Wi-Fi. La diagnostica del display elenca ogni interruzione con l'orario."
+    },
+    "conn_crash": {
+      "title": "{display}: la connessione cade spesso",
+      "description": "HA Panel su {display} ha perso la connessione a Home Assistant {count} volte nelle ultime {hours} ore (ultima: {last}). Motivi più frequenti: {reasons}.\n\nLa maggior parte è avvenuta insieme a un arresto anomalo o riavvio dell'app HA Panel.\n\n**Consiglio:** scarica la diagnostica del display (Impostazioni › Dispositivi e servizi › HA Panel › il display › Scarica diagnostica) e segnala il problema (vedi *Ulteriori informazioni*).\n\nQuesta riparazione scompare da sola quando la connessione torna stabile. HA Panel deduce la causa solo dallo schema: non può vedere dentro il tuo Wi-Fi. La diagnostica del display elenca ogni interruzione con l'orario."
+    },
+    "conn_other": {
+      "title": "{display}: la connessione cade spesso",
+      "description": "HA Panel su {display} ha perso la connessione a Home Assistant {count} volte nelle ultime {hours} ore (ultima: {last}). Motivi più frequenti: {reasons}.\n\nNon è stato trovato uno schema chiaro (non al risveglio, non su più display insieme, nessun arresto anomalo, nessun segnale debole).\n\n**Consigli:**\n- Controlla il segnale Wi-Fi e l'alimentazione del display.\n- Se continua, scarica la diagnostica del display e segnala il problema (vedi *Ulteriori informazioni*).\n\nQuesta riparazione scompare da sola quando la connessione torna stabile. HA Panel deduce la causa solo dallo schema: non può vedere dentro il tuo Wi-Fi. La diagnostica del display elenca ogni interruzione con l'orario."
     }
   },
   "exceptions": {
@@ -1072,6 +1099,24 @@
         "name": {
           "name": "Nome",
           "description": "Facoltativo, ad es. Tè."
+        }
+      }
+    },
+    "set_person": {
+      "name": "Imposta utente",
+      "description": "Cambia l'utente di uno o più display («Nessun utente» = standard del display).",
+      "fields": {
+        "device_id": {
+          "name": "Displays",
+          "description": "HA Panel displays."
+        },
+        "area_id": {
+          "name": "Areas",
+          "description": "All displays in these areas."
+        },
+        "person": {
+          "name": "Utente",
+          "description": "Nome dell'utente, il suo ID o entità persona; none = nessun utente."
         }
       }
     },

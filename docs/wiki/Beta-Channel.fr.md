@@ -22,6 +22,8 @@ Les nouvelles versions sortent d’abord en **bêta**. Vous choisissez par panne
 | une version stable est plus récente que la bêta | le panneau bêta reçoit la version stable |
 | vous voulez revenir en arrière | installez la version stable via l’entité de mise à jour, ou repassez en *Stable* et attendez la prochaine version |
 
+## En détail
+
 <details>
 <summary>D’où viennent les bêtas</summary>
 

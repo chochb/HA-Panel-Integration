@@ -7,24 +7,34 @@ Wyświetlacz sam steruje ogrzewaniem: mierzy czujnikiem i przełącza swój prze
 ![Obszar Termostat w HA Panel](../images/wiki/thermostat-setup.pl.jpg)
 
 1. **HA Panel** › wyświetlacz › obszar **Termostat**: włącz.
-2. Wybierz **czujnik** (czujnik Bluetooth lub wbudowany) i **Przekaźnik ogrzewania**.
-3. Ustaw **Temperatury** (Komfort, Eko, Noc, Poza domem).
-4. Ustaw **Harmonogram** i zapisz.
+2. **Ogrzewanie i czujnik**: wybierz **przekaźnik** ogrzewania i **czujnik** (czujnik Bluetooth lub wbudowany).
+3. **Harmonogram i temperatury**: ustaw Komfort, Eko, Noc i Poza domem, potem plan tygodnia. Zmiany działają od razu; zapisuje się tylko pierwsze włączenie.
+
+## Czujniki Bluetooth
+<a id="sensors"></a>
+
+Wyświetlacz sam odczytuje czujnik temperatury Bluetooth, bez parowania i bez proxy. Czujnik musi być dodany do Home Assistant i nadawać w jednym z tych formatów:
+
+- **BTHome v2, nieszyfrowany** (integracja HA *BTHome*)
+- **Termometry SwitchBot** (integracja HA *SwitchBot*)
+
+Przetestowano z **Shelly BLU H&T** i **SwitchBot Meter**. Inne czujniki Bluetooth w tych formatach również są zgodne, np. termometry z firmware BTHome. Szyfrowanych czujników BTHome (z kluczem) ani innych formatów wyświetlacz nie odczyta, dlatego lista ich nie pokazuje. Do pierwszego odczytu radiowego wyświetlacz używa wartości z HA.
 
 ## Typowe przypadki
 
 | Chcę … | Ustawienie |
 |---|---|
 | rzadszych kliknięć przekaźnika | większy **Próg przełączania** |
-| wbudowany czujnik pokazuje za ciepło | **Korekta temperatury** w *Sprzęt › Czujniki* |
+| wbudowany czujnik pokazuje za ciepło | **Korekta temperatury** w *Sprzęt i obecność › Czujniki i kamera* |
 | mniej grzać na urlopie | **Poza domem** do odwołania |
 | żeby ogrzewanie działało bez HA | **Samodzielnie bez HA** |
 | ten sam harmonogram na kilku wyświetlaczach | ikona kopiowania na karcie |
 
-<!-- help:thermostat -->
-<a id="thermostat"></a>
+## Szczegóły
 
-## Termostat
+<!-- help:thermostat -->
+<details><summary>Termostat</summary>
+<a id="thermostat"></a>
 
 ![Termostat](../images/wiki/help/thermo.pl.svg)
 
@@ -32,16 +42,16 @@ Wyświetlacz steruje ogrzewaniem lokalnie, nawet bez HA, korzystając z wybraneg
 
 Próg przełączania zapobiega częstemu przełączaniu: większa wartość to rzadsze przełączanie, ale większe wahania temperatury. Ogrzewanie włącza się najwyżej raz na minutę, a wyłącza natychmiast.
 
-Poza domem utrzymuje temperaturę nieobecności do czasu anulowania. Tryb samodzielny po minucie bez HA pokazuje tylko termostat.
+**Tryb pracy** (karta *Teraz*): Harmonogram działa wg planu tygodnia; Komfort, Eko, Noc i Poza domem trzymają swoją temperaturę, aż znów wybierzesz Harmonogram. *Wszystkie nieobecne* i *Wszystkie wg harmonogramu* dotyczą wszystkich wyświetlaczy z termostatem. „Bez HA” po minucie bez HA pokazuje tylko termostat.
 
-**Korekta temperatury** (od −10 do +10 °C) dotyczy wybranego czujnika i tylko termostatu. Dla wbudowanego czujnika lepiej użyć [korekty temperatury w Sprzęt › Czujniki](Features.md#hardware): działa też dla czujnika w HA. Obie się sumują.
+**Korekta temperatury** (od −10 do +10 °C) dotyczy wybranego czujnika i tylko termostatu. Dla wbudowanego czujnika lepiej użyć [korekty temperatury w Sprzęt i obecność › Czujniki i kamera](Features.md#hardware): działa też dla czujnika w HA. Obie się sumują.
 
+</details>
 <!-- /help:thermostat -->
 
 <!-- help:schedule -->
+<details><summary>Harmonogram</summary>
 <a id="schedule"></a>
-
-## Harmonogram
 
 ![Harmonogram](../images/wiki/help/day.pl.svg)
 
@@ -49,6 +59,7 @@ Harmonogram zawiera okresy dla każdego dnia tygodnia (Komfort, Eko, Noc). Poza 
 
 Stuknij dzień lub pasek, aby edytować. Możesz też użyć pomocnika harmonogramu HA z dodatkowymi danymi „preset: comfort|eco|sleep”.
 
-<!-- /help:schedule -->
-
 Ikona kopiowania każdej karty kopiuje harmonogram, temperatury i regulację na inne wyświetlacze (zapisany stan); przekaźnik, czujnik i korekta temperatury zostają przy urządzeniu.
+
+</details>
+<!-- /help:schedule -->

@@ -21,8 +21,21 @@ from __future__ import annotations
 import re
 from typing import Any
 
-# ab 0.61.0b3: „service“ entfällt (Christoph); vorhandene werden beim Laden verworfen
-ACTIONS = ("ha", "restart", "reboot", "settings", "home", "reconnect", "saver", "screen_off", "screen", "mode", "timer", "script", "entity", "toggle", "view", "dashboard")
+# ab 0.61.0b3: „service“ entfällt; vorhandene werden beim Laden verworfen
+ACTIONS = ("ha", "restart", "reboot", "settings", "home", "reconnect", "saver", "screen_off", "screen", "mode", "person", "timer", "script", "entity", "toggle", "view", "dashboard",
+           "saver_next", "saver_prev", "saver_pause", "saver_close")
+# ab 3.2.9a12: eine Gestenliste für Dashboard und Bildschirmschoner. where = dashboard (Standard), saver, both.
+# Im Schoner gibt es nur einzelnes Wischen (1–3 Finger) und Doppeltippen, denn einfaches Tippen weckt immer.
+# „both“ nur mit 2 oder 3 Fingern: mit einem Finger wischen ist im Dashboard normale Bedienung. App ab 3.4.8a1.
+WHERE = ("dashboard", "saver", "both")
+SAVER_ACTIONS = ("saver_next", "saver_prev", "saver_pause", "saver_close")
+SAVER_SEQ = re.compile(r"^((left|right|up|down)[1-3]|tap1,tap1)$")
+BOTH_SEQ = re.compile(r"^(left|right|up|down)[23]$")
+# alte feste Belegung des Schoners (saver.gesture_actions) → Gesten mit where = saver
+SAVER_MOVE = {"next": "saver_next", "prev": "saver_prev", "pause": "saver_pause", "close": "saver_close", "screen_off": "screen_off", "ha": "ha"}
+SAVER_KINDS = (("left", "left1", "Schoner: nach links wischen"), ("right", "right1", "Schoner: nach rechts wischen"),
+               ("up", "up1", "Schoner: nach oben wischen"), ("down", "down1", "Schoner: nach unten wischen"), ("double", "tap1,tap1", "Schoner: doppelt tippen"))
+SAVER_KIND_DEFAULTS = {"left": "next", "right": "prev", "up": "close", "down": "screen_off", "double": "pause"}
 TARGET_ACTIONS = ("script", "entity", "toggle", "view", "dashboard")
 PRESSES = ("short", "double", "triple", "long")
 SOURCE = re.compile(r"^(button_[1-4]|power|input_1)$")
@@ -63,7 +76,15 @@ def _combo(c: Any) -> dict[str, Any] | None:
     if c.get("action") not in ACTIONS and c.get("action") is not None and c.get("action") != "":
         return None
     action = c.get("action") or "ha"
-    out: dict[str, Any] = {"name": name, "seq": ",".join(toks), "action": action}
+    where = c.get("where") if c.get("where") in WHERE else "dashboard"
+    seq_s = ",".join(toks)
+    if where != "dashboard" and not SAVER_SEQ.match(seq_s):
+        return None
+    if where == "both" and not BOTH_SEQ.match(seq_s):
+        return None
+    if action in SAVER_ACTIONS and where != "saver":
+        return None
+    out: dict[str, Any] = {"name": name, "seq": seq_s, "action": action}
     target = str(c.get("target") or "").strip()[:255]
     if action == "script" and not target.startswith("script."):
         return None
@@ -71,6 +92,25 @@ def _combo(c: Any) -> dict[str, Any] | None:
         return None
     if action in TARGET_ACTIONS:
         out["target"] = target
+    if where != "dashboard":
+        out["where"] = where
+    return out
+
+
+def _scopes(c: dict[str, Any]) -> tuple[str, ...]:
+    w = c.get("where", "dashboard")
+    return ("dashboard", "saver") if w == "both" else (w,)
+
+
+def saver_moved(dev: dict[str, Any]) -> list[dict[str, Any]]:
+    """Alte Schoner-Belegung (saver.gesture_actions) als Gesten mit where = saver; „none“ (Schoner beenden) entfällt."""
+    raw = dev.get("saver") if isinstance(dev.get("saver"), dict) else {}
+    ga = raw.get("gesture_actions") if isinstance(raw.get("gesture_actions"), dict) else {}
+    out = []
+    for kind, seq, name in SAVER_KINDS:
+        act = SAVER_MOVE.get(str(ga.get(kind) or SAVER_KIND_DEFAULTS[kind]))
+        if act:
+            out.append({"name": name, "seq": seq, "action": act, "where": "saver"})
     return out
 
 
@@ -132,9 +172,11 @@ def normalize(combos: Any) -> list[dict[str, Any]]:
     seen: set[str] = set()
     for c in combos if isinstance(combos, list) else []:
         n = _combo(c)
-        if n is None or n["seq"] in seen:
+        # gleiche Folge darf es je Ort nur einmal geben (Dashboard und Schoner getrennt)
+        keys = {f"{s}:{n['seq']}" for s in _scopes(n)} if n is not None else set()
+        if n is None or keys & seen:
             continue
-        seen.add(n["seq"])
+        seen |= keys
         out.append(n)
     return out[:MAX_COMBOS]
 
@@ -142,12 +184,27 @@ def normalize(combos: Any) -> list[dict[str, Any]]:
 def config(dev: dict[str, Any]) -> list[dict[str, Any]]:
     stored = dev.get("gesture_combos")
     if isinstance(stored, list):
-        return normalize(stored)
-    hw = dev.get("hardware") if isinstance(dev.get("hardware"), dict) else {}
-    if isinstance(hw.get("gesture_combos"), list):
-        return normalize(hw["gesture_combos"])
-    return normalize(DEFAULTS)
+        base = stored
+    else:
+        hw = dev.get("hardware") if isinstance(dev.get("hardware"), dict) else {}
+        base = hw["gesture_combos"] if isinstance(hw.get("gesture_combos"), list) else DEFAULTS
+    # ab 3.2.9a12: bis die Liste einmal gespeichert ist, steht die alte Schoner-Belegung als Gesten darin
+    if not dev.get("gesture_saver_moved"):
+        base = [*[c for c in base if isinstance(c, dict) and c.get("where") != "saver"], *saver_moved(dev)]
+    return normalize(base)
+
+
+def move_saver(dev: dict[str, Any]) -> bool:
+    """Einmalig die alte Schoner-Belegung in die Liste übernehmen und speichern. True = geändert."""
+    if dev.get("gesture_saver_moved"):
+        return False
+    dev["gesture_combos"] = config(dev)
+    dev["gesture_saver_moved"] = True
+    return True
 
 
 def payload(dev: dict[str, Any]) -> dict[str, Any]:
-    return {"type": "set_gestures", "gestures": config(dev), "keys": keys_config(dev)}
+    """gestures = Dashboard (ältere Apps kennen nur diese Liste), saver_gestures = Schoner (App ab 3.4.8a1)."""
+    combos = config(dev)
+    return {"type": "set_gestures", "gestures": [c for c in combos if c.get("where") != "saver"],
+            "saver_gestures": [c for c in combos if c.get("where") in ("saver", "both")], "keys": keys_config(dev)}

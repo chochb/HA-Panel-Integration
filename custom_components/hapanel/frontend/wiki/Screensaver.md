@@ -10,41 +10,46 @@ When nobody touches the display, it shows a clock, photos or a dashboard page. A
 
 1. **HA Panel** in the HA sidebar › pick the display › area **Screensaver**.
 2. Switch on **Screensaver**.
-3. Set **Time until screensaver** and pick the content: **Clock and infos**, **Photos with clock** or **Dashboard view**.
-4. Tap a tile to choose what is shown: **Clock**, **Weather**, **Information entities**, **Playback**, **Events & to-dos**.
+3. Pick the **Background**: **Black**, **Photos** or **Dashboard view**. When it starts and how bright it is: **Screen**.
+4. **Preview › View** lets the display build the screensaver invisibly and send a picture. Nothing is saved.
 
-**Preview › View screensaver** lets the display build the screensaver invisibly and send a picture. Nothing is saved.
+![Card Contents in the Screensaver area](../images/wiki/saver-content.jpg)
+
+What it shows is set in the card **Contents**: tap **Edit** on a row for **Clock**, **Weather**, **Info**, **Playback**, **Events & to-dos**.
 
 ## Typical setups
 
 | I want … | Setting |
 |---|---|
-| the weather outside as a picture | *Photos with clock* › Photos › **Weather**, *Moving weather* on |
+| the weather outside as a picture | *Photos* › Photos › **Weather**, *Moving weather* on |
 | calm video loops like a TV screensaver | Photos › **Ambient** (free Pixabay key) |
 | nature or city photos | Photos › **Subject** (free Pixabay key) |
 | my own photos (HA media, Immich, Google Photos) | Photos › **Own** › media folders |
 | cameras while idle | Photos › **Image entities** (up to 8, rotating or grid) |
-| appointments and to-dos | tile **Events & to-dos** |
-| large cover and controls while music plays | tile **Playback** › *“Now playing” view* |
+| appointments and to-dos | Contents › **Events & to-dos** |
+| large cover and controls while music plays | Contents › **Playback** › *Large view* › *“Now playing” view* |
 | the screensaver from an automation | `switch.<display>_screensaver` on (held, see [Screen control](Screen.md)) |
 
-On the screensaver: swipe left/right = next/previous photo, up = dashboard, down = screen off, double-tap = pause. Change this under **Gestures in screensaver**.
+On the screensaver: swipe left/right = next/previous photo, up = dashboard, down = screen off, double-tap = pause. Change this under **Tap and swipe in the screensaver**.
+
+## In detail
 
 <!-- help:screensaver -->
+<details><summary>Screensaver</summary>
 <a id="screensaver"></a>
 
-## Screensaver
+After the delay, the screensaver replaces the dashboard. *Background*: **Black** (clock and info on black), **Photos** (clock and info on photos) or a dimmed **Dashboard view**. A touch returns to the dashboard.
 
-![Screensaver](../images/wiki/help/timeline.svg)
+*Weather* applies to everything in the screensaver: weather info, weather photos and moving weather. *Moving weather* plays the weather behind a pane of glass. *Preview › View* lets the display build the screensaver invisibly and send a picture; *All photos* shows the photos it picks from.
 
-After *Time until screensaver* without touch, the screensaver replaces the dashboard. When the screen turns off is set under **Screen › Timing**. Information entities show e.g. the next appointment or sensor values; media players appear only while they play. ↑/↓ next to an entity changes the order.
+When the screensaver starts, how bright it is and when the screen turns off afterwards: area **Screen**.
 
+</details>
 <!-- /help:screensaver -->
 
 <!-- help:photos -->
+<details><summary>Photos</summary>
 <a id="photos"></a>
-
-## Photos
 
 ![Photos card](../images/wiki/saver-photos.jpg)
 
@@ -54,15 +59,36 @@ Photos come from **one** source:
 |---|---|
 | Weather | photos matching the current weather (HA Panel photos or Pixabay), optionally with moving weather |
 | Subject | Pixabay photos on chosen topics: nature, landscape, mountains, sea, forest, flowers, city, sky |
-| Own | HA media folders (also Immich or Google Photos via HA); image URL under *More sources* |
+| Own | HA media folders (also Immich or Google Photos via HA); image URL under *Photos* |
 | Image entities | up to 8 `image.` / `camera.` entities, rotating or as a grid |
 | Ambient | video loops and/or still images (clouds, sea, forest, mountains, aerial views, starry sky, space, waterfall) |
 
-**Image rotation**: after a time, on a time-of-day change, on a weather change, freely combined. Without a trigger the first photo stays. **Preview › View photos** shows the photos the display picks from, with the reason (weather, time of day, season, subject).
+**Image rotation**: after a time, on a time-of-day change, on a weather change, freely combined. Without a trigger the first photo stays. **Preview › All photos** shows the photos the display picks from, with the reason (weather, time of day, season, subject).
 
+</details>
 <!-- /help:photos -->
 
-## In detail
+<!-- help:contents -->
+<details><summary>Contents</summary>
+<a id="contents"></a>
+
+One row per content with a summary; **Edit** opens its settings: *Clock*, *Weather*, *Info* (information entities), *Playback*, *Events & to-dos*. Media players appear only while they play.
+
+*Live activities* shows timers and running processes in the screensaver too (*Single row*, *Mode icon*). *Mode and user* shows whether the icon from *Users and modes › On the display* appears in the screensaver; it is set there (*Change* opens the tab *Screensaver*: show, position, placement, size, tap). *Position and size › Reset* restores the default. *Burn-in protection* shifts the content every minute (OLED only).
+
+</details>
+<!-- /help:contents -->
+
+<!-- help:touch -->
+<details><summary>Tap and swipe in the screensaver</summary>
+<a id="touch"></a>
+
+*Gestures* (default): swipe left/right = next/previous photo, up = dashboard, down = screen off, double-tap = pause. They now live in the shared gesture list: **Swipe and double tap › Gestures and buttons**. There the screensaver gets every action (also view, entity, script) and swipes with 2 or 3 fingers; “Event only” reports the gesture by its name to the *Gesture* entity.
+
+*Tap on weather*, *Tap on media* and *Tap on live activity* set what a tap on that content does. A tap elsewhere ends the screensaver.
+
+</details>
+<!-- /help:touch -->
 
 <details>
 <summary>Moving weather behind glass</summary>
@@ -110,7 +136,7 @@ The day follows the sun in 6 stages: night, dawn, sunrise, day, sunset, dusk. Wi
 <details>
 <summary>Weather and weather station</summary>
 
-Tile **Weather**: the weather entity for photo, animation and forecast. Optionally sensors of your own **weather station**:
+Contents › **Weather**: the weather entity for photo, animation and forecast. Optionally sensors of your own **weather station**:
 
 | Sensor | Effect |
 |---|---|
@@ -125,12 +151,15 @@ While a sensor is unavailable, the weather entity applies.
 <details>
 <summary>Events & to-dos</summary>
 
-Up to 8 calendars and 8 to-do lists per display, each entry with symbol, title and time.
+Any number of calendars and to-do lists per display, each entry with symbol, title and time.
+
+The window has five parts: *Calendars and lists* (collapsed, **Change** shows the selection), *Display time* (only the rows that fit the chosen sources), *Per calendar / list* (one row per source, **Change** opens its own values), *Appearance* and *Layout*.
 
 | Setting | Effect |
 |---|---|
 | Show before / after | how long before the start and after the end an entry shows (default 1 h before) |
 | Show until | *End* or *Start* of the event |
+| Days ahead | how far ahead events are loaded (default 7) |
 | Keep overdue | overdue to-dos stay until done (default on) |
 | To-dos without date | off by default |
 | Per calendar / list | own values, also **All upcoming** |
@@ -144,12 +173,15 @@ A line in the description overrides the times for one entry: `[show -1d +2h]`, `
 <details>
 <summary>“Now playing” view</summary>
 
+The **Playback** window has three tabs: *Both* (players, content and cover – apply to widget and large view), *Widget* (layout of the small row on the screensaver) and *Large view* (everything below).
+
 While a chosen player plays, the screensaver shows a large cover, title, artist, progress and buttons.
 
 | Setting | Effect |
 |---|---|
 | Background | *Cover colour* (gradient) or *Screensaver photo* (photo and weather behind glass, *Darken glass*, *Cover gradient*) |
 | Clock / weather position | top or bottom, left, centre or right |
+| Mode and user | state only; set in *Users and modes › On the display*, tab *Music screensaver* (*Change* opens it): circle in eight positions (not the middle, that is the cover), clock, weather, cover and live badges make room; badge in the badge row; off by default |
 | Turn on automatically when playback starts | when playback starts (display on and untouched for 10 s), off by default |
 | Triggered by / Only for apps | which players or apps (e.g. Spotify on Apple TV) show it |
 | Radio, playlist, album | station, playlist or album at the cover as badge or mini cover; tap opens “Browse media” |
@@ -172,7 +204,7 @@ The chosen page stays visible, dimmed.
 <summary>Brightness, layout, readability</summary>
 
 - **Screensaver brightness**: 0 = same as dashboard.
-- **Layout**: position and size of each content are set in its tile (*Layout*); card **Layout › Reset** restores the default. **Burn-in protection** shifts the content every minute (only for OLED).
+- **Layout**: position and size of each content are set in its tile (*Layout*); *Contents* › **Position and size › Reset** restores the default. **Burn-in protection** shifts the content every minute (only for OLED).
 - **Readability**: the backdrop behind clock and infos adapts to bright photos.
 - **Image rotation › Transition**: crossfade, fade with slow zoom, cut; 200–5000 ms.
 

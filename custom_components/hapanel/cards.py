@@ -37,27 +37,33 @@ BADGE_KEYS = ("enabled", "row", "views", "pos", "mode", "saver", "saver_tap", "b
               "timer_tap", "timer_path", "timer_card")  # ab 3.2.8b3
 
 CARDS: dict[str, dict[str, tuple[str, ...]]] = {
-    "timing": {"settings": ("auto_off", "screen_saver_delay")},
-    "wake": {"settings": ("wake_on_touch", "proximity_action", "notification_action")},
-    "light": {"settings": ("auto_brightness", "lux_dark", "lux_bright")},
-    "saver": {"saver": ("after", "content", "clock", "seconds", "date", "weather", "station_temperature", "station_humidity", "station_rain", "view", "tap_through", "page_weather", "dim", "time_format", "face_style", "border", "ticks", "seconds_motion", "clock_backdrop", "clock_date", "clock_font", "clock_color", "burn_shift",
-                        "gestures", "gesture_actions")},
+    # ab 3.2.9 (Menüs neu): Karten wie in Bildschirm – „Schoner nach“ in Ohne Berührung, „Im Schoner“ in Helligkeit,
+    # „Nach dem Aufwachen“ in Aufwecken und wach halten
+    "timing": {"settings": ("auto_off", "screen_saver_delay"), "saver": ("after",)},
+    "wake": {"settings": ("wake_on_touch", "proximity_action", "notification_action", "home_on_wake", "home_view")},
+    "light": {"settings": ("auto_brightness", "lux_dark", "lux_bright"), "saver": ("dim",)},
+    "saver": {"saver": ("content", "clock", "seconds", "date", "weather", "station_temperature", "station_humidity", "station_rain", "view", "tap_through", "page_weather", "time_format", "face_style", "border", "ticks", "seconds_motion", "clock_backdrop", "clock_date", "clock_font", "clock_color", "burn_shift",
+                        "gestures")},  # gesture_actions ab 3.2.9a12 in der Gestenliste (where=saver)
     "photos": {"saver": ("photo_source", "photos", "photo_entities", "entity_layout", "entity_refresh", "photo_fit", "motif_topics", "ambient_topics", "ambient_kind", "ambient_weather", "ambient_quality", "photo_interval",
                          "change_timer", "change_phase", "change_weather", "photo_transition", "transition_ms", "weather_fx", "weather_source", "backdrop", "backdrop_opacity", "photo_motifs", "photo_season")},
-    "infos": {"saver": ("entities", "media", "media_cover", "music_view", "music_auto", "music_entities", "music_apps", "music_bg", "music_glass", "music_photo_tint", "music_no_cover_photo", "music_clock_pos", "music_weather_pos", "music_badges_pos", "music_source", "music_source_style", "music_source_pos", "music_source_edge", "entity_content", "media_content", "entity_multiline", "entity_names",
+    "infos": {"saver": ("entities", "media", "media_cover", "music_view", "music_who", "music_auto", "music_entities", "music_apps", "music_bg", "music_glass", "music_photo_tint", "music_no_cover_photo", "music_clock_pos", "music_weather_pos", "music_badges_pos", "music_source", "music_source_style", "music_source_pos", "music_source_edge", "entity_content", "media_content", "entity_multiline", "entity_names",
                         "agenda_calendars", "agenda_todos", "agenda_before", "agenda_after", "agenda_until", "agenda_todo_without_due",
                         "agenda_keep_overdue", "agenda_max", "agenda_days_ahead", "agenda_style", "agenda_tap", "agenda_sources")},
-    "layout": {"saver": ("positions", "sizes")},
+    "layout": {"saver": ("positions", "sizes", "who")},
     "gestures": {"gestures": ("list", "keys")},
     "badges": {"badges": BADGE_KEYS},
     "voice": {"voice": ("enabled", "wake_word", "sensitivity", "sound", "tone", "tone_volume", "think_tone", "think_tone_volume", "visual", "color",
                         "wake_word_2", "sensitivity_2", "tone_2", "tone_volume_2", "color_2", "custom_url",
                         "auto_gain", "noise_suppression", "mic_volume", "display_gain_db", "speaker", "speaker_voice", "speaker_chime")},
-    # ab 3.2.7b3: eigene Karte „Timer“ im Bereich Timer & Live-Aktivitäten (Schlüssel bleiben in voice)
+    # ab 3.2.7b3: eigene Karte „Timer“ im Bereich Timer (Schlüssel bleiben in voice)
     "timer": {"voice": ("timer_end", "timer_sound", "timer_sound_url", "timer_ring", "timer_edge", "timer_mirror", "timer_mirror_presence", "timer_origin_presence", "timer_mirror_room", "timer_sources", "speaker_timer", "speaker_timer_kind", "speaker_timer_chime", "speaker_ring_volume")},
     # ab 3.1.5b3: Bereich Dashboard und Aussehen
-    "dash": {"settings": ("dashboard", "home_on_wake", "home_view", "prebuild_pages")},
-    "look": {"settings": ("theme", "theme_mode", "popup", "header", "sub_back", "sub_back_views", "zoom", "animations", "touch_sound", "tap_assist", "web_iframe")},
+    # ab 3.2.9 (Menüs neu): fünf Karten wie auf der Seite – Dashboard, Aussehen, Pop-ups, Bedienung, Webinhalte
+    "dash": {"settings": ("dashboard", "header", "sub_back", "sub_back_views", "zoom", "prebuild_pages")},
+    "look": {"settings": ("theme", "theme_mode", "animations")},
+    "popup": {"settings": ("popup",)},
+    "touch": {"settings": ("touch_sound", "tap_assist")},
+    "web": {"settings": ("web_iframe",)},
 }
 
 # Bewusst nie übertragen (Gerät, Raum, Sicherheit, Hauptschalter, Befehle). tests/test_cards.py prüft, dass jede
@@ -67,7 +73,7 @@ NEVER: dict[str, tuple[str, ...]] = {
                  "adb", "restart_app", "reboot", "reset_ignored", "problems", "bt_proxy", "update_channel", "screen", "saver",
                  "android_settings", "temp_offset", "settings_access", "settings_pin", "app_update", "auto_mode_source",
                  "adb_port"),
-    "saver": ("enabled",),
+    "saver": ("enabled", "gesture_actions"),  # gesture_actions ab 3.2.9a12 in der Gestenliste
     "voice": ("paused",),  # 3.2.6: set by modes (Do not disturb/Sleep), state of this display
 }
 # ab 3.1.5b4: weitere Gruppen, die nur je Abschnitt (ids) übertragen werden – Schlüssel wie im jeweiligen Modul

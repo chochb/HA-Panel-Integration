@@ -3,10 +3,17 @@
 Cerca il tuo problema qui sotto. Ogni risposta inizia con cosa fare.
 
 > [!TIP]
-> Guarda prima **HA Panel › display › Sistema › Autotest**, e in **Sistema › Cronologia** cosa ha fatto il display e perché.
+> Guarda prima **HA Panel › display › Sistema › Controlla e segnala errori › Autotest**, e in **Sistema › Controlla e segnala errori › Cronologia** cosa ha fatto il display e perché.
 
 > [!NOTE]
 > Sensori di diagnostica del display (pagina del dispositivo › Diagnostica): carico di sistema, memoria, CPU/RAM dell’app e **Memoria libera** e **Temperatura CPU** (attributo *thermal_status*: none, light, moderate, severe … da Android). Una memoria piena o una CPU calda spiegano molti display lenti o che si bloccano.
+
+<details>
+<summary>Il display perde la connessione di continuo</summary>
+
+Guarda in *Impostazioni › Sistema › Riparazioni*: da 5 interruzioni in 24 ore HA Panel indica la causa probabile e cosa fare. Dettagli in [Interruzioni di connessione](Connection-Drops.md).
+
+</details>
 
 <details>
 <summary>La procedura dice che il display non risponde sulla porta 5555</summary>
@@ -67,7 +74,7 @@ Disattiva la voce ESPHome del display (*Impostazioni › Dispositivi e servizi �
 <details>
 <summary>Riparazione «consenti l’accesso adb sul display»</summary>
 
-Conferma «Consentire il debug USB?» con *Consenti sempre*. Nessuna richiesta: esegui l’azione **HA Panel: Consenti accesso adb**. Se un aggiornamento dell’app fallisce con «il debug USB non è consentito», la causa è la stessa: i display possono dimenticare il permesso, ad es. dopo un aggiornamento del firmware.
+Conferma «Consentire il debug USB?» con *Consenti sempre*. Nessuna richiesta: esegui l’azione **HA Panel: Consenti accesso adb**. Se un aggiornamento dell’app fallisce con «il debug USB non è consentito», la causa è la stessa: i display possono dimenticare il permesso, ad es. dopo un aggiornamento del firmware. Durante un aggiornamento dell’app o un cambio, HA Panel attende fino a 60 s che tocchi *Consenti* e mostra la riparazione corrispondente.
 
 </details>
 
@@ -100,7 +107,7 @@ Shelly Stargate è un’app di sistema protetta che continua a girare in backgro
 HA Panel disattiva a ogni connessione la luminosità automatica, l’attenuazione automatica e il risveglio via radar di
 Stargate (Shelly RPC) e li ripristina quando torni a Stargate. Il timeout dello schermo di Android lo disattiva una sola
 volta dopo l’installazione o il passaggio a HA Panel (i valori precedenti restano salvati e tornano al ritorno a
-Stargate o alla disinstallazione). *Spegni automaticamente* e il salvaschermo di HA Panel prendono il controllo.
+Stargate o alla disinstallazione). *Schermo spento automaticamente* e il salvaschermo di HA Panel prendono il controllo.
 
 </details>
 

@@ -9,10 +9,9 @@ The display goes from **Dashboard** to **Screensaver** to **Off** by itself and 
 ![Area Screen in HA Panel](../images/wiki/screen-setup.jpg)
 
 1. **HA Panel** in the HA sidebar › pick the display › area **Screen**.
-2. **Timing**: turn the screen **off automatically** after a while (optional).
-3. **Wake-up**: choose what touch, approach and notifications do.
-4. **Presence** (optional): react to people in the room, see [Presence](Presence.md).
-5. **Brightness**: fixed or following the light sensor.
+2. **Without touch**: *Screensaver after* and optionally *Screen off automatically*.
+3. **Wake and keep awake**: what touch, approach, notifications and presence do, see [Presence](Presence.md).
+4. **Brightness**: automatic from the light sensor or fixed.
 
 The screensaver itself has its own area, see [Screensaver](Screensaver.md). **System › History** shows what turned the screen on or off and why.
 
@@ -20,61 +19,63 @@ The screensaver itself has its own area, see [Screensaver](Screensaver.md). **Sy
 
 | I want … | Setting |
 |---|---|
-| the screen to go dark when nobody uses it | *Timing* › **Turn off automatically** |
-| the screensaver when someone walks past | *Wake-up* › **Approach** = Screensaver |
+| the screen to go dark when nobody uses it | *Without touch* › **Screen off automatically** |
+| the screensaver when someone walks past | *Wake and keep awake* › **Approach** = Screensaver |
 | the dashboard when the doorbell rings | automation: `light.turn_on` on `light.<display>_screen` |
-| the screen off when the room is empty | *Presence* or automation `light.turn_off` |
-| no dark screen at night, only the screensaver | *Turn off automatically* off, screensaver on |
+| the screen off when the room is empty | *Wake and keep awake* or automation `light.turn_off` |
+| no dark screen at night, only the screensaver | *Screen off automatically* off, screensaver on |
+
+## In detail
 
 <!-- help:timing -->
+<details><summary>Without touch</summary>
 <a id="timing"></a>
 
-## Timing
+![Without touch](../images/wiki/help/timeline.svg)
 
-![Timing](../images/wiki/help/timeline.svg)
+When nobody uses it, the display goes from the dashboard to the screensaver and then off. The timeline at the top of the card shows the configured times.
 
-When idle, the display goes through these stages. Touch, approach or notifications restart the timer according to *Wake-up*.
+*Screensaver after*: delay until the screensaver (only when the screensaver is on). *Screen off automatically* turns the screen off afterwards; *Off after* counts from the start of the screensaver, without a screensaver from the last touch.
 
-*Turn off automatically* turns the screen off after *Time until screen turns off*; with a screensaver the time counts from its start. Automations can step in at any time: *Screen* light off = screen off, on = dashboard; *Screensaver* switch on = start and hold the screensaver.
+Automations can step in at any time: *Screen* light off = screen off, on = dashboard; *Screensaver* switch on = start and hold the screensaver.
 
+</details>
 <!-- /help:timing -->
 
 <!-- help:wake -->
+<details><summary>Wake and keep awake</summary>
 <a id="wake"></a>
+<a id="presence"></a>
 
-## Wake-up
+![Wake and keep awake](../images/wiki/help/wake.svg)
 
-![Wake-up](../images/wiki/help/wake.svg)
+![Wake and keep awake](../images/wiki/help/presencescreen.svg)
 
-What wakes a dark screen or ends the screensaver. The waking tap does not trigger anything; swipes work right away.
+What wakes a dark screen or ends the screensaver. The waking tap does not trigger anything; swipes work immediately.
 
-*Approach* and *Notification*: **Screensaver** wakes a dark screen to the screensaver and leaves a running screensaver alone, **Dashboard** also ends the screensaver. Important notifications always show the dashboard, low-priority ones never wake the display.
+*Approach* and *Notification*: **Screensaver** wakes a dark screen to the screensaver and leaves a running screensaver alone, **Dashboard** also ends the screensaver. Important notifications always show the dashboard, low-priority ones never wake.
 
+With presence (area **Hardware and presence**): *While someone is there* = nothing, screensaver (the screen does not turn off) or dashboard (neither screensaver nor off). *When nobody is there* = nothing, screensaver or screen off.
+
+*After waking*: if the screen was off for more than 10 s, the dashboard shows this view.
+
+</details>
 <!-- /help:wake -->
 
 <!-- help:brightness -->
+<details><summary>Brightness</summary>
 <a id="brightness"></a>
-
-## Brightness
 
 ![Brightness](../images/wiki/help/lux.svg)
 
-Automatic brightness follows the light sensor: minimum below the dark threshold, full above the bright threshold, smooth in between. Without it the brightness stays fixed; change it with the *Screen* light in Home Assistant or on the display.
+*Automatic brightness* follows the light sensor: minimum up to *Minimum below*, full from *Full above*, smooth in between.
 
+Without automatic brightness, the *Brightness* slider (1–100 %) applies; it sets the *Screen* light directly.
+
+*In the screensaver*: own brightness while the screensaver runs; 0 = same as the dashboard.
+
+</details>
 <!-- /help:brightness -->
-
-<!-- help:presence -->
-<a id="presence"></a>
-
-## Presence
-
-![Presence](../images/wiki/help/presencescreen.svg)
-
-When nobody is there: nothing, screensaver or screen off. While someone is there: *Screensaver* = the screen does not turn off, *Dashboard* = neither screensaver nor off. Touch and automations keep working.
-
-<!-- /help:presence -->
-
-## In detail
 
 <details>
 <summary>Entities for automations</summary>
@@ -84,7 +85,7 @@ When nobody is there: nothing, screensaver or screen off. While someone is there
 | Light *Screen* (`light.<display>_screen`) | on = dashboard or screensaver visible; brightness = dashboard brightness | from off: dashboard; a running screensaver stays | screen off |
 | Switch *Screensaver* (`switch.<display>_screensaver`) | on = screensaver visible | shows the screensaver now and **holds** it | dashboard |
 
-**Hold**: while HA has turned the screensaver on, the screen does not turn off by itself. A touch shows the dashboard, after *Time until screensaver* the screensaver comes back. Holding ends when HA turns the switch or the light off.
+**Hold**: while HA has turned the screensaver on, the screen does not turn off by itself. A touch shows the dashboard, after *Screensaver after* the screensaver comes back. Holding ends when HA turns the switch or the light off.
 
 Attributes: `bildschirmschoner` (light: screensaver visible), `gehalten` (switch: held), `ausloeser` (what caused the last change: `touch`, `proximity`, `notification`, `ha`, `timer`, `app`).
 
@@ -110,8 +111,8 @@ actions:
 
 | Event | Effect |
 |---|---|
-| no touch for *Time until screensaver* | dashboard → screensaver (if on) |
-| no touch for *Time until screen turns off* | → off (only with *Turn off automatically*) |
+| no touch for *Screensaver after* | dashboard → screensaver (if on) |
+| no touch for *Off after* | → off (only with *Screen off automatically*) |
 | touch | dashboard (from off only with *Touch* on) |
 | approach / notification | wakes to the chosen target; only raises the state, never lowers it |
 | important notification (`importance`/`priority` high or max) | always dashboard; low/min never wake |

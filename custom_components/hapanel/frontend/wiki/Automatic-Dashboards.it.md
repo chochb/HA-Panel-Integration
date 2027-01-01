@@ -11,7 +11,7 @@ Le plance che si costruiscono da sole (la **Panoramica** di HA, Aree, simon42, G
 3. Fatto. L’integrazione calcola le viste e le invia al display.
 
 > [!TIP]
-> Le sottopagine collegate alla vista attuale vengono preparate in anticipo e si aprono subito. Regolazione in *Dashboard e aspetto › Prestazioni*.
+> Le sottopagine collegate alla vista attuale vengono preparate in anticipo e si aprono subito. Regolazione in *Dashboard e aspetto › Plancia*.
 
 ## Casi tipici
 
@@ -22,6 +22,8 @@ Le plance che si costruiscono da sole (la **Panoramica** di HA, Aree, simon42, G
 | tocchi un riquadro di area o di riepilogo | la pagina si apre temporaneamente; scorri a destra o tocca indietro |
 | una strategia non può essere eseguita | il suo errore compare sul display e nel registro HA (`custom_components.hapanel.strategy`) |
 | una card di strategia ha opzioni che l’app non disegna | compare come problema, senza riparazione (le plance automatiche non si modificano) |
+
+## Nel dettaglio
 
 <details>
 <summary>Compatibilità</summary>

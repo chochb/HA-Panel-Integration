@@ -47,7 +47,7 @@ WIKI_URL = "https://github.com/chochb/HA-Panel-Integration/wiki/Troubleshooting"
 FRONT = "dumpsys activity activities | grep ResumedActivity | head -n 1"
 # ab 3.2.8 (Int#71): Startweg prüfen/reparieren, wenn die App ihren Selbststart nicht nachweist (takes_over ohne
 # „start“). Am X2 des Melders kam nach dem Neustart die Shelly-App (HOME nicht HA Panel) und die Startmeldung fehlte
-# (Unisoc-Sperre). An Christophs X2 (gleiche Firmware) gilt beides: HOME = HA Panel, Eintrag autolaunch="2".
+# (Unisoc-Sperre). Am Test-X2 (gleiche Firmware) gilt beides: HOME = HA Panel, Eintrag autolaunch="2".
 START_CHECK_WAIT = 30
 START_CHECK_EVERY = 6 * 3600
 HOME_QUERY = "cmd package resolve-activity -a android.intent.action.MAIN -c android.intent.category.HOME"
@@ -187,6 +187,8 @@ class Revive:
             return "failed"
         _LOGGER.warning("HA Panel on %s was not running (stopped from outside) – started it again", host)
         self._issue(REVIVED, dev_id, "app_revived")
+        if getattr(self.hub, "conn", None) is not None:
+            self.hub.conn.crash(dev_id)   # ab 3.3.3: Verbindungsanalyse – Trennung durch gestoppte App
         return "started"
 
     def _issue(self, prefix: str, dev_id: str, key: str) -> None:

@@ -1,161 +1,59 @@
 {
- "Zeitablauf": {
-  "en": {
-   "title": "Timing",
-   "paras": [
-    "When idle, the display progresses through these stages. Touch, approach or notifications reset the timer according to the wake-up settings.",
-    "Screensaver: shows a clock, photos or a dashboard page. Automatic power-off: turns the screen off afterwards; with a screensaver, the delay starts when the screensaver begins.",
-    "Automations can intervene at any time: turn the Screen light off to switch off the screen, or on to show the dashboard; turn the Screensaver switch on to start and hold the screensaver."
-   ]
-  },
-  "de": {
-   "title": "Zeitablauf",
-   "paras": [
-    "Ohne Berührung läuft das Display diese Stufen ab. Jede Berührung, Annäherung oder Mitteilung (je nach „Aufwecken“) setzt die Zeit zurück.",
-    "Bildschirmschoner: zeigt Uhr, Fotos oder eine Dashboard-Seite. Automatisch ausschalten: danach geht der Bildschirm aus; mit Schoner zählt die Zeit ab Beginn des Schoners.",
-    "Automationen können jederzeit eingreifen: Licht „Bildschirm“ aus = Bildschirm aus, an = Dashboard; Schalter „Bildschirmschoner“ an = Schoner sofort und gehalten."
-   ]
-  },
-  "fr": {
-   "title": "Délais",
-   "paras": [
-    "Lorsqu’il est inactif, le panneau passe par ces étapes. Le toucher, l’approche ou les notifications réinitialisent le délai selon les paramètres de réveil.",
-    "Écran de veille : affiche une horloge, des photos ou une page du tableau de bord. Extinction automatique : éteint ensuite l’écran ; avec la veille, le délai commence à son activation.",
-    "Les automatisations peuvent intervenir à tout moment : éteindre la lumière « Écran » éteint l’écran, l’allumer affiche le tableau de bord ; activer l’interrupteur « Écran de veille » démarre et maintient la veille."
-   ]
-  },
-  "nl": {
-   "title": "Timing",
-   "paras": [
-    "Bij inactiviteit doorloopt het display deze fasen. Aanraking, nadering of meldingen resetten de timer volgens de wekinstellingen.",
-    "Schermbeveiliging: toont een klok, foto's of een dashboardpagina. Automatisch uitschakelen: daarna gaat het scherm uit; met schermbeveiliging begint de tijd bij de start van de schermbeveiliging.",
-    "Automatiseringen kunnen altijd ingrijpen: zet het Scherm-licht uit om het scherm uit te schakelen of aan om het dashboard te tonen; zet de Schermbeveiliging-schakelaar aan om de schermbeveiliging direct te starten en vast te houden."
-   ]
-  },
-  "es": {
-   "title": "Temporización",
-   "paras": [
-    "En inactividad, la pantalla pasa por estas fases. El toque, el acercamiento o las notificaciones reinician el temporizador según los ajustes de activación.",
-    "Salvapantallas: muestra un reloj, fotos o una página del panel. Apagado automático: apaga la pantalla después; con salvapantallas, el tiempo empieza a contar cuando comienza el salvapantallas.",
-    "Las automatizaciones pueden intervenir en cualquier momento: apaga la luz Pantalla para apagar la pantalla o enciéndela para mostrar el panel; activa el interruptor Salvapantallas para iniciar y mantener el salvapantallas."
-   ]
-  },
-  "it": {
-   "title": "Tempistiche",
-   "paras": [
-    "In inattività, il display passa attraverso queste fasi. Tocco, avvicinamento o notifiche azzerano il timer in base alle impostazioni di riattivazione.",
-    "Screensaver: mostra un orologio, foto o una pagina della dashboard. Spegnimento automatico: spegne lo schermo dopo il ritardo; con uno screensaver, il ritardo parte all'avvio dello screensaver.",
-    "Le automazioni possono intervenire in qualsiasi momento: spegni la luce Schermo per spegnere lo schermo o accendila per mostrare la dashboard; attiva l'interruttore Screensaver per avviare e mantenere lo screensaver."
-   ]
-  },
-  "pl": {
-   "title": "Czasy",
-   "paras": [
-    "Podczas bezczynności wyświetlacz przechodzi przez te etapy. Dotyk, zbliżenie lub powiadomienia resetują licznik zgodnie z ustawieniami wybudzania.",
-    "Wygaszacz: pokazuje zegar, zdjęcia lub stronę dashboardu. Automatyczne wyłączanie: następnie wyłącza ekran; przy wygaszaczu czas liczony jest od jego uruchomienia.",
-    "Automatyzacje mogą ingerować w każdej chwili: wyłącz światło Ekran, aby wyłączyć ekran, lub włącz je, aby pokazać dashboard; włącz przełącznik Wygaszacz, aby uruchomić i utrzymać wygaszacz."
-   ]
-  }
- },
- "Aufwecken": {
-  "en": {
-   "title": "Wake-up",
-   "paras": [
-    "What wakes a dark screen or exits the screensaver. A tap used to wake the screen does not trigger an action; swipes work immediately.",
-    "Approach and notifications: Screensaver wakes a dark screen to the screensaver and leaves an active screensaver running. Dashboard also dismisses the screensaver. Important notifications always show the dashboard; low-priority notifications never wake the display."
-   ]
-  },
-  "de": {
-   "title": "Aufwecken",
-   "paras": [
-    "Was ein dunkles oder schonendes Display wieder holt. Ein Tippen beim Wecken löst nichts aus; Wischen wirkt sofort.",
-    "Annäherung und Mitteilung: „Bildschirmschoner“ holt den dunklen Bildschirm in den Schoner (ein laufender Schoner bleibt), „Dashboard“ beendet auch den Schoner. Wichtige Mitteilungen wecken immer ins Dashboard, unwichtige nie."
-   ]
-  },
-  "fr": {
-   "title": "Réveil",
-   "paras": [
-    "Ce qui réveille un écran éteint ou en veille. Un appui pour réveiller l’écran ne déclenche aucune action ; le balayage agit immédiatement.",
-    "Approche et notifications : Écran de veille réveille un écran éteint en veille et conserve une veille active. Tableau de bord quitte aussi la veille. Les notifications importantes affichent toujours le tableau de bord ; celles de faible priorité ne réveillent jamais l’écran."
-   ]
-  },
-  "nl": {
-   "title": "Wekken",
-   "paras": [
-    "Wat een donker scherm wekt of de schermbeveiliging beëindigt. Een tik om het scherm te wekken activeert geen actie; vegen werkt direct.",
-    "Nadering en meldingen: Schermbeveiliging wekt een donker scherm naar de schermbeveiliging en laat een actieve schermbeveiliging draaien. Dashboard sluit ook de schermbeveiliging. Belangrijke meldingen tonen altijd het dashboard; minder belangrijke meldingen wekken het display nooit."
-   ]
-  },
-  "es": {
-   "title": "Activación",
-   "paras": [
-    "Qué activa una pantalla apagada o sale del salvapantallas. Un toque para activar la pantalla no dispara ninguna acción; los deslizamientos funcionan de inmediato.",
-    "Acercamiento y notificaciones: Salvapantallas activa una pantalla oscura mostrando el salvapantallas y deja en marcha uno ya activo. Panel de control también cierra el salvapantallas. Las notificaciones importantes siempre muestran el panel de control; las de baja prioridad nunca activan la pantalla."
-   ]
-  },
-  "it": {
-   "title": "Riattivazione",
-   "paras": [
-    "Cosa riattiva uno schermo spento o esce dallo screensaver. Un tocco usato per riattivare lo schermo non attiva alcuna azione; gli scorrimenti funzionano subito.",
-    "Avvicinamento e notifiche: Salvaschermo riattiva lo schermo scuro sul salvaschermo e lascia attivo un salvaschermo in corso. Plancia chiude anche il salvaschermo. Le notifiche importanti mostrano sempre la plancia; quelle a bassa priorità non riattivano mai il display."
-   ]
-  },
-  "pl": {
-   "title": "Wybudzanie",
-   "paras": [
-    "Co wybudza ciemny ekran lub kończy wygaszacz. Dotknięcie wybudzające ekran nie wywołuje akcji; przesunięcia działają od razu.",
-    "Zbliżenie i powiadomienia: Wygaszacz ekranu wybudza ciemny ekran do wygaszacza i pozostawia działający wygaszacz. Dashboard zamyka również wygaszacz. Ważne powiadomienia zawsze pokazują dashboard; powiadomienia o niskim priorytecie nigdy nie wybudzają wyświetlacza."
-   ]
-  }
- },
  "Helligkeit": {
   "en": {
    "title": "Brightness",
    "paras": [
-    "Automatic brightness follows the light sensor: minimum brightness below the dark threshold, full brightness above the bright threshold and gradual adjustment between them.",
-    "Without automatic control, brightness stays fixed. Adjust it using the Screen light in Home Assistant or on the display."
+    "*Automatic brightness* follows the light sensor: minimum up to *Dark below*, full from *Bright above*, smooth in between.",
+    "Without automatic brightness, the *Brightness* slider (1–100 %) applies; it sets the *Screen* light directly.",
+    "*In the screensaver*: own brightness while the screensaver runs; 0 = same as the dashboard."
    ]
   },
   "de": {
    "title": "Helligkeit",
    "paras": [
-    "Automatische Helligkeit folgt dem Lichtsensor des Displays: bis „Dunkel bis“ minimale Helligkeit, ab „Hell ab“ volle, dazwischen stufenlos.",
-    "Ohne Automatik bleibt die Helligkeit fest; einstellen über das Licht „Bildschirm“ in HA oder am Display."
+    "*Automatische Helligkeit* folgt dem Lichtsensor: bis *Dunkel bis* minimale, ab *Hell ab* volle Helligkeit, dazwischen stufenlos.",
+    "Ohne Automatik gilt der Regler *Helligkeit* (1–100 %); er stellt das Licht *Bildschirm* direkt ein.",
+    "*Im Schoner*: eigene Helligkeit, solange der Schoner läuft; 0 = wie im Dashboard."
    ]
   },
   "fr": {
    "title": "Luminosité",
    "paras": [
-    "La luminosité automatique suit le capteur : minimale sous le seuil sombre, maximale au-dessus du seuil lumineux et progressive entre les deux.",
-    "Sans réglage automatique, la luminosité reste fixe. Réglez-la avec la lumière « Écran » dans Home Assistant ou sur l’écran."
+    "*Luminosité automatique* suit le capteur de lumière : minimum jusqu'à *Sombre en dessous de*, pleine à partir de *Lumineux au-dessus de*, progressive entre les deux.",
+    "Sans automatique, le curseur *Luminosité* (1–100 %) s'applique ; il règle directement la lumière *Écran*.",
+    "*Dans l'économiseur* : luminosité propre tant que l'écran de veille tourne ; 0 = comme le tableau de bord."
    ]
   },
   "nl": {
    "title": "Helderheid",
    "paras": [
-    "Automatische helderheid volgt de lichtsensor: minimale helderheid onder de donkerdrempel, volledige helderheid boven de lichtdrempel en geleidelijke aanpassing daartussen.",
-    "Zonder automatische regeling blijft de helderheid vast. Pas deze aan via het Scherm-licht in Home Assistant of op het display."
+    "*Automatische helderheid* volgt de lichtsensor: minimaal tot *Donker onder*, volledig vanaf *Licht boven*, traploos daartussen.",
+    "Zonder automatiek geldt de schuif *Helderheid* (1–100 %); die stelt de lamp *Scherm* direct in.",
+    "*In de schermbeveiliging*: eigen helderheid zolang de schermbeveiliging loopt; 0 = zoals het dashboard."
    ]
   },
   "es": {
    "title": "Brillo",
    "paras": [
-    "El brillo automático sigue al sensor de luz: brillo mínimo por debajo del umbral de oscuridad, brillo máximo por encima del umbral de claridad y ajuste gradual entre ambos.",
-    "Sin control automático, el brillo permanece fijo. Ajústalo con la luz Pantalla en Home Assistant o en la pantalla."
+    "*Brillo automático* sigue al sensor de luz: mínimo hasta *Oscuro por debajo de*, máximo desde *Claro por encima de*, gradual entre ambos.",
+    "Sin automático se aplica el control *Brillo* (1–100 %); ajusta directamente la luz *Pantalla*.",
+    "*En el salvapantallas*: brillo propio mientras está activo; 0 = igual que el panel de control."
    ]
   },
   "it": {
    "title": "Luminosità",
    "paras": [
-    "La luminosità automatica segue il sensore di luminosità: minima sotto la soglia di buio, massima sopra la soglia di luce e regolazione graduale tra le due.",
-    "Senza controllo automatico, la luminosità resta fissa. Regolala con la luce Schermo in Home Assistant o sul display."
+    "*Luminosità automatica* segue il sensore di luce: minima fino a *Buio sotto*, piena da *Luce sopra*, graduale nel mezzo.",
+    "Senza automatico vale il cursore *Luminosità* (1–100 %); imposta direttamente la luce *Schermo*.",
+    "*Nello screensaver*: luminosità propria mentre il salvaschermo è attivo; 0 = come la plancia."
    ]
   },
   "pl": {
    "title": "Jasność",
    "paras": [
-    "Automatyczna jasność podąża za czujnikiem światła: minimalna jasność poniżej progu ciemności, pełna powyżej progu jasności i płynna regulacja pomiędzy nimi.",
-    "Bez automatycznego sterowania jasność pozostaje stała. Zmień ją światłem Ekran w Home Assistant lub na wyświetlaczu."
+    "*Automatyczna jasność* podąża za czujnikiem światła: minimum do *Ciemno poniżej*, pełna od *Jasno powyżej*, płynnie pomiędzy.",
+    "Bez automatyki obowiązuje suwak *Jasność* (1–100 %); ustawia bezpośrednio światło *Ekran*.",
+    "*W wygaszaczu*: własna jasność, gdy działa wygaszacz; 0 = jak na dashboardzie."
    ]
   }
  },
@@ -163,50 +61,57 @@
   "en": {
    "title": "Screensaver",
    "paras": [
-    "After the idle delay, the screensaver replaces the dashboard with a clock, photos or a dashboard view. Touch returns to the dashboard.",
-    "Screen › Timing controls when the screensaver starts and when the screen turns off. Info entities show items such as the next appointment, pending tasks or sensor readings; media players appear only during playback."
+    "After the delay, the screensaver replaces the dashboard. *Background*: **Black** (clock and info on black), **Photos** (clock and info on photos) or a dimmed **Dashboard view**. A touch returns to the dashboard.",
+    "*Weather* applies to everything in the screensaver: weather info, weather photos and moving weather. *Moving weather* plays the weather behind a pane of glass. *Preview › View* lets the display build the screensaver invisibly and send a picture; *All photos* shows the photos it picks from.",
+    "When the screensaver starts, how bright it is and when the screen turns off afterwards: area **Screen**."
    ]
   },
   "de": {
    "title": "Bildschirmschoner",
    "paras": [
-    "Der Schoner ersetzt nach der Wartezeit das Dashboard. Inhalt: Uhr mit Infos, Fotos mit Uhr oder eine eigene Dashboard-Seite. Eine Berührung führt zurück zum Dashboard.",
-    "Wann er kommt und wann der Bildschirm danach ausgeht, steht unter Bildschirm › Zeitablauf. Info-Entitäten zeigen z. B. den nächsten Termin, offene Aufgaben oder Sensorwerte; Mediaplayer erscheinen nur, während etwas spielt."
+    "Der Schoner ersetzt nach der Wartezeit das Dashboard. *Hintergrund*: **Schwarz** (Uhr und Infos auf Schwarz), **Fotos** (Uhr und Infos auf Fotos) oder eine gedimmte **Dashboard-Seite**. Eine Berührung führt zum Dashboard.",
+    "*Wetter* gilt für alles im Schoner: Wetter-Infos, Wetterfotos und bewegtes Wetter. *Bewegtes Wetter* lässt das Wetter hinter einer Glasscheibe spielen. *Vorschau › Ansehen* lässt das Display den Schoner unsichtbar aufbauen und schickt ein Bild; *Alle Fotos* zeigt die Fotos, aus denen es wählt.",
+    "Wann der Schoner kommt, wie hell er ist und wann der Bildschirm danach ausgeht: Bereich **Bildschirm**."
    ]
   },
   "fr": {
    "title": "Écran de veille",
    "paras": [
-    "Après le délai d’inactivité, la veille remplace le tableau de bord par une horloge, des photos ou une vue du tableau de bord. Le toucher ramène au tableau de bord.",
-    "Écran › Délais définit le début de la veille et l’extinction de l’écran. Les entités d’information affichent par exemple le prochain rendez-vous, les tâches ou les mesures ; les lecteurs multimédias apparaissent uniquement pendant la lecture."
+    "Après le délai, l'écran de veille remplace le tableau de bord. *Arrière-plan* : **Noir** (horloge et infos sur noir), **Photos** (horloge et infos sur photos) ou une **Vue du tableau de bord** atténuée. Un contact ramène au tableau de bord.",
+    "*Météo* vaut pour tout l'écran de veille : infos météo, photos météo et météo animée. *Météo animée* fait jouer la météo derrière une vitre. *Aperçu › Voir* fait construire l'écran de veille de façon invisible et envoie une image ; *Toutes les photos* montre les photos parmi lesquelles il choisit.",
+    "Quand l'écran de veille démarre, sa luminosité et quand l'écran s'éteint ensuite : zone **Écran**."
    ]
   },
   "nl": {
    "title": "Schermbeveiliging",
    "paras": [
-    "Na de wachttijd vervangt de schermbeveiliging het dashboard door een klok, foto's of een dashboardweergave. Aanraking keert terug naar het dashboard.",
-    "Scherm › Timing bepaalt wanneer de schermbeveiliging start en wanneer het scherm daarna uitgaat. Info-entiteiten tonen bijvoorbeeld de volgende afspraak, openstaande taken of sensorwaarden; mediaspelers verschijnen alleen tijdens het afspelen."
+    "Na de wachttijd vervangt de schermbeveiliging het dashboard. *Achtergrond*: **Zwart** (klok en info op zwart), **Foto's** (klok en info op foto's) of een gedimde **Dashboardweergave**. Een aanraking brengt het dashboard terug.",
+    "*Weer* geldt voor alles in de schermbeveiliging: weerinfo, weerfoto's en bewegend weer. *Bewegend weer* laat het weer achter een glasplaat spelen. *Voorbeeld › Bekijken* laat het display de schermbeveiliging onzichtbaar opbouwen en een beeld sturen; *Alle foto's* toont de foto's waaruit het kiest.",
+    "Wanneer de schermbeveiliging start, hoe helder ze is en wanneer het scherm daarna uitgaat: gebied **Scherm**."
    ]
   },
   "es": {
    "title": "Salvapantallas",
    "paras": [
-    "Tras el tiempo de inactividad, el salvapantallas sustituye el panel de control por un reloj, fotos o una vista del panel de control. Al tocar se vuelve al panel de control.",
-    "Pantalla › Tiempos controla cuándo se inicia el salvapantallas y cuándo se apaga la pantalla. Las entidades de información muestran elementos como la próxima cita, tareas pendientes o lecturas de sensores; los reproductores multimedia solo aparecen durante la reproducción."
+    "Tras la espera, el salvapantallas sustituye al panel de control. *Fondo*: **Negro** (reloj e info sobre negro), **Fotos** (reloj e info sobre fotos) o una **Vista del panel de control** atenuada. Un toque vuelve al panel.",
+    "*Tiempo* vale para todo el salvapantallas: info del tiempo, fotos del tiempo y tiempo animado. *Tiempo animado* muestra el tiempo tras un cristal. *Vista previa › Ver* hace que la pantalla construya el salvapantallas de forma invisible y envíe una imagen; *Todas las fotos* muestra las fotos entre las que elige.",
+    "Cuándo empieza el salvapantallas, su brillo y cuándo se apaga la pantalla después: área **Pantalla**."
    ]
   },
   "it": {
    "title": "Salvaschermo",
    "paras": [
-    "Dopo il ritardo di inattività, il salvaschermo sostituisce la plancia con un orologio, delle foto o una vista della plancia. Un tocco riporta alla plancia.",
-    "Schermo › Tempi controlla quando parte lo screensaver e quando si spegne lo schermo. Le entità informative mostrano ad esempio il prossimo appuntamento, le attività in sospeso o le letture dei sensori; i lettori multimediali appaiono solo durante la riproduzione."
+    "Dopo l'attesa il salvaschermo sostituisce la plancia. *Sfondo*: **Nero** (orologio e info su nero), **Foto** (orologio e info su foto) o una **Vista della plancia** attenuata. Un tocco riporta alla plancia.",
+    "*Meteo* vale per tutto il salvaschermo: info meteo, foto meteo e meteo animato. *Meteo animato* mostra il meteo dietro un vetro. *Anteprima › Guarda* fa costruire il salvaschermo in modo invisibile e invia un'immagine; *Tutte le foto* mostra le foto tra cui sceglie.",
+    "Quando parte il salvaschermo, quanto è luminoso e quando lo schermo si spegne dopo: area **Schermo**."
    ]
   },
   "pl": {
    "title": "Wygaszacz ekranu",
    "paras": [
-    "Po czasie bezczynności wygaszacz zastępuje dashboard zegarem, zdjęciami lub widokiem dashboardu. Dotyk przywraca dashboard.",
-    "Ekran › Czas określa, kiedy uruchamia się wygaszacz i kiedy ekran się wyłącza. Encje informacyjne pokazują np. następne spotkanie, zadania do wykonania lub odczyty czujników; odtwarzacze multimediów pojawiają się tylko podczas odtwarzania."
+    "Po czasie oczekiwania wygaszacz zastępuje dashboard. *Tło*: **Czarny** (zegar i informacje na czarnym), **Zdjęcia** (zegar i informacje na zdjęciach) lub przyciemniony **Widok dashboardu**. Dotyk wraca do dashboardu.",
+    "*Pogoda* dotyczy całego wygaszacza: informacji, zdjęć pogodowych i ruchomej pogody. *Ruchoma pogoda* pokazuje pogodę za szybą. *Podgląd › Zobacz* każe wyświetlaczowi niewidocznie zbudować wygaszacz i wysłać obraz; *Wszystkie zdjęcia* pokazuje zdjęcia, z których wybiera.",
+    "Kiedy startuje wygaszacz, jaka jest jego jasność i kiedy potem wyłącza się ekran: obszar **Ekran**."
    ]
   }
  },
@@ -541,57 +446,6 @@
     "Ktoś jest obecny, gdy tylko zadziała jeden z wybranych czujników: ruchu, obecności lub zajętości (wł.) albo osoba (w domu). Obszary, piętra, urządzenia i etykiety liczą się ze wszystkimi pasującymi czujnikami; pojedyncze można wykluczyć.",
     "Nikogo nie ma oznacza: wszystkie czujniki wyłączone dłużej niż „Nieobecność po”. Czujniki ruchu często krótko się wyłączają, stąd czas oczekiwania.",
     "Co się wtedy dzieje, ustawiasz w dwóch miejscach: Funkcje › Plakietki na żywo („tylko przy obecności”) i Ekran › Przy obecności."
-   ]
-  }
- },
- "Bei Anwesenheit": {
-  "en": {
-   "title": "Presence",
-   "paras": [
-    "Adds presence to the timing (System › Presence).",
-    "When absent: nothing, screensaver or screen off. While someone is present: “Screensaver” = the screen does not turn off, “Dashboard” = neither screensaver nor off. Touch and automations keep working."
-   ]
-  },
-  "de": {
-   "title": "Bei Anwesenheit",
-   "paras": [
-    "Ergänzt den Zeitablauf um die Anwesenheit (System › Anwesenheit).",
-    "Bei Abwesenheit: nichts, Schoner oder Bildschirm aus. Solange jemand da ist: „Schoner“ = der Bildschirm geht nicht aus, „Dashboard“ = weder Schoner noch aus. Berührung und Automationen wirken weiter."
-   ]
-  },
-  "fr": {
-   "title": "Présence",
-   "paras": [
-    "Ajoute la présence au déroulement (Système › Présence).",
-    "En absence : rien, économiseur ou écran éteint. Tant que quelqu'un est là : « Économiseur » = l'écran ne s'éteint pas, « Tableau de bord » = ni économiseur ni extinction. Le toucher et les automatisations restent actifs."
-   ]
-  },
-  "nl": {
-   "title": "Aanwezigheid",
-   "paras": [
-    "Vult het tijdsverloop aan met aanwezigheid (Systeem › Aanwezigheid).",
-    "Bij afwezigheid: niets, screensaver of scherm uit. Zolang er iemand is: „Screensaver” = het scherm gaat niet uit, „Dashboard” = geen screensaver en niet uit. Aanraken en automatiseringen blijven werken."
-   ]
-  },
-  "es": {
-   "title": "Presencia",
-   "paras": [
-    "Añade la presencia a la secuencia (Sistema › Presencia).",
-    "En ausencia: nada, salvapantallas o pantalla apagada. Mientras haya alguien: «Salvapantallas» = la pantalla no se apaga, «Panel» = ni salvapantallas ni apagado. El toque y las automatizaciones siguen funcionando."
-   ]
-  },
-  "it": {
-   "title": "Presenza",
-   "paras": [
-    "Aggiunge la presenza alla sequenza (Sistema › Presenza).",
-    "In assenza: niente, salvaschermo o schermo spento. Finché c'è qualcuno: «Salvaschermo» = lo schermo non si spegne, «Dashboard» = né salvaschermo né spento. Tocco e automazioni continuano a funzionare."
-   ]
-  },
-  "pl": {
-   "title": "Obecność",
-   "paras": [
-    "Uzupełnia przebieg czasowy o obecność (System › Obecność).",
-    "Przy nieobecności: nic, wygaszacz lub ekran wył. Dopóki ktoś jest: „Wygaszacz” = ekran się nie wyłącza, „Pulpit” = ani wygaszacz, ani wyłączenie. Dotyk i automatyzacje działają dalej."
    ]
   }
  },
@@ -933,6 +787,231 @@
     "System › Widok dotyczy tej przeglądarki: „Pokaż pomoc” pokazuje lub ukrywa ikony informacji, chipy pomocy i wskazówki. „Przełączniki encji” pokazuje przy każdym ustawieniu ikonę „także w urządzeniu”.",
     "Także w urządzeniu: wiele ustawień istnieje najpierw tylko tutaj, bez encji. Dotknięcie ikony tworzy je jako encję (kategoria konfiguracja) w urządzeniu, np. do automatyzacji i pulpitów; kolejne dotknięcie ją usuwa. Wartość jest zawsze ta sama, niezależnie od miejsca zmiany.",
     "„Pokaż wszystko w urządzeniu” tworzy wszystkie dla tego wyświetlacza. „Przywróć domyślne” zostawia jako encje tylko Ekran i Wygaszacz; wartości ustawień się nie zmieniają."
+   ]
+  }
+ },
+ "Ohne Berührung": {
+  "en": {
+   "title": "Without touch",
+   "paras": [
+    "When nobody uses it, the display goes from the dashboard to the screensaver and then off. The timeline at the top of the card shows the configured times.",
+    "*Screensaver after*: delay until the screensaver (only when the screensaver is on). *Screen off automatically* turns the screen off afterwards; *Off after* counts from the start of the screensaver, without a screensaver from the last touch.",
+    "Automations can step in at any time: *Screen* light off = screen off, on = dashboard; *Screensaver* switch on = start and hold the screensaver."
+   ]
+  },
+  "de": {
+   "title": "Ohne Berührung",
+   "paras": [
+    "Ohne Bedienung geht das Display vom Dashboard zum Schoner und dann aus. Die Zeitleiste oben in der Karte zeigt die eingestellten Zeiten.",
+    "*Schoner nach*: Wartezeit bis zum Schoner (nur wenn der Schoner an ist). *Bildschirm automatisch aus* schaltet danach ab; *Aus nach* zählt ab dem Beginn des Schoners, ohne Schoner ab der letzten Berührung.",
+    "Automationen können jederzeit eingreifen: Licht *Bildschirm* aus = Bildschirm aus, an = Dashboard; Schalter *Bildschirmschoner* an = Schoner starten und halten."
+   ]
+  },
+  "fr": {
+   "title": "Sans contact",
+   "paras": [
+    "Sans utilisation, l'écran passe du tableau de bord à l'écran de veille, puis s'éteint. La frise en haut de la carte montre les durées réglées.",
+    "*Écran de veille après* : délai avant l'écran de veille (seulement s'il est activé). *Écran éteint automatiquement* éteint ensuite l'écran ; *Éteint après* compte depuis le début de l'écran de veille, sans écran de veille depuis le dernier contact.",
+    "Les automatisations peuvent intervenir à tout moment : lumière *Écran* éteinte = écran éteint, allumée = tableau de bord ; interrupteur *Écran de veille* activé = démarrer et maintenir l'écran de veille."
+   ]
+  },
+  "nl": {
+   "title": "Zonder aanraking",
+   "paras": [
+    "Zonder bediening gaat het display van het dashboard naar de schermbeveiliging en daarna uit. De tijdlijn bovenaan de kaart toont de ingestelde tijden.",
+    "*Schermbeveiliging na*: wachttijd tot de schermbeveiliging (alleen als die aan staat). *Scherm automatisch uit* schakelt daarna uit; *Uit na* telt vanaf het begin van de schermbeveiliging, zonder schermbeveiliging vanaf de laatste aanraking.",
+    "Automatiseringen kunnen altijd ingrijpen: lamp *Scherm* uit = scherm uit, aan = dashboard; schakelaar *Schermbeveiliging* aan = schermbeveiliging starten en vasthouden."
+   ]
+  },
+  "es": {
+   "title": "Sin tocar",
+   "paras": [
+    "Sin uso, la pantalla pasa del panel de control al salvapantallas y luego se apaga. La línea de tiempo arriba en la tarjeta muestra los tiempos configurados.",
+    "*Salvapantallas tras*: espera hasta el salvapantallas (solo si está activado). *Pantalla apagada automáticamente* apaga después; *Apagar tras* cuenta desde el inicio del salvapantallas, sin salvapantallas desde el último toque.",
+    "Las automatizaciones pueden intervenir en cualquier momento: luz *Pantalla* apagada = pantalla apagada, encendida = panel de control; interruptor *Salvapantallas* encendido = iniciar y mantener el salvapantallas."
+   ]
+  },
+  "it": {
+   "title": "Senza tocco",
+   "paras": [
+    "Senza uso, il display passa dalla plancia al salvaschermo e poi si spegne. La linea temporale in cima alla scheda mostra i tempi impostati.",
+    "*Salvaschermo dopo*: attesa fino al salvaschermo (solo se attivo). *Schermo spento automaticamente* spegne poi lo schermo; *Spento dopo* conta dall'inizio del salvaschermo, senza salvaschermo dall'ultimo tocco.",
+    "Le automazioni possono intervenire in qualsiasi momento: luce *Schermo* spenta = schermo spento, accesa = plancia; interruttore *Salvaschermo* acceso = avviare e mantenere il salvaschermo."
+   ]
+  },
+  "pl": {
+   "title": "Bez dotyku",
+   "paras": [
+    "Bez obsługi wyświetlacz przechodzi z dashboardu do wygaszacza, a potem się wyłącza. Oś czasu na górze karty pokazuje ustawione czasy.",
+    "*Wygaszacz po*: czas do wygaszacza (tylko gdy wygaszacz jest włączony). *Ekran wyłącza się automatycznie* wyłącza go potem; *Wyłącz po* liczy od startu wygaszacza, bez wygaszacza od ostatniego dotyku.",
+    "Automatyzacje mogą zawsze zadziałać: światło *Ekran* wył. = ekran wyłączony, wł. = dashboard; przełącznik *Wygaszacz ekranu* wł. = uruchom i podtrzymaj wygaszacz."
+   ]
+  }
+ },
+ "Aufwecken und wach halten": {
+  "en": {
+   "title": "Wake and keep awake",
+   "paras": [
+    "What wakes a dark screen or ends the screensaver. The waking tap does not trigger anything; swipes work immediately.",
+    "*Approach* and *Notification*: **Screensaver** wakes a dark screen to the screensaver and leaves a running screensaver alone, **Dashboard** also ends the screensaver. Important notifications always show the dashboard, low-priority ones never wake.",
+    "With presence (area **Presence**): *While someone is there* = nothing, screensaver (the screen does not turn off) or dashboard (neither screensaver nor off). *When nobody is there* = nothing, screensaver or screen off.",
+    "*After waking*: if the screen was off for more than 10 s, the dashboard shows this view."
+   ]
+  },
+  "de": {
+   "title": "Aufwecken und wach halten",
+   "paras": [
+    "Was einen dunklen Bildschirm weckt oder den Schoner beendet. Das weckende Tippen löst nichts aus; Wischen wirkt sofort.",
+    "*Annäherung* und *Mitteilung*: **Schoner** weckt einen dunklen Bildschirm zum Schoner und lässt einen laufenden Schoner stehen, **Dashboard** beendet auch den Schoner. Wichtige Mitteilungen zeigen immer das Dashboard, unwichtige wecken nie.",
+    "Mit Anwesenheit (Bereich **Anwesenheit**): *Solange jemand da ist* = nichts, Schoner (der Bildschirm geht nicht aus) oder Dashboard (weder Schoner noch aus). *Wenn niemand da ist* = nichts, Schoner oder Bildschirm aus.",
+    "*Nach dem Aufwachen*: War der Bildschirm länger als 10 s aus, zeigt das Dashboard diese Seite."
+   ]
+  },
+  "fr": {
+   "title": "Réveiller et garder allumé",
+   "paras": [
+    "Ce qui réveille un écran éteint ou termine l'écran de veille. Le toucher de réveil ne déclenche rien ; les balayages agissent tout de suite.",
+    "*Approche* et *Notification* : **Veille** réveille un écran éteint vers l'écran de veille et laisse un écran de veille actif, **Tableau de bord** termine aussi l'écran de veille. Les notifications importantes affichent toujours le tableau de bord, les secondaires ne réveillent jamais.",
+    "Avec la présence (zone **Présence**) : *Tant que quelqu'un est là* = rien, écran de veille (l'écran ne s'éteint pas) ou tableau de bord (ni veille ni extinction). *Quand personne n'est là* = rien, écran de veille ou écran éteint.",
+    "*Après le réveil* : si l'écran était éteint plus de 10 s, le tableau de bord affiche cette vue."
+   ]
+  },
+  "nl": {
+   "title": "Wekken en wakker houden",
+   "paras": [
+    "Wat een donker scherm wekt of de schermbeveiliging beëindigt. De wekkende tik doet verder niets; vegen werkt meteen.",
+    "*Nadering* en *Melding*: **Schermbeveiliging** wekt een donker scherm naar de schermbeveiliging en laat een lopende schermbeveiliging staan, **Dashboard** beëindigt ook de schermbeveiliging. Belangrijke meldingen tonen altijd het dashboard, onbelangrijke wekken nooit.",
+    "Met aanwezigheid (gebied **Aanwezigheid**): *Zolang er iemand is* = niets, schermbeveiliging (het scherm gaat niet uit) of dashboard (geen schermbeveiliging en niet uit). *Als niemand er is* = niets, schermbeveiliging of scherm uit.",
+    "*Na het wekken*: was het scherm langer dan 10 s uit, dan toont het dashboard deze weergave."
+   ]
+  },
+  "es": {
+   "title": "Despertar y mantener despierta",
+   "paras": [
+    "Qué despierta una pantalla apagada o termina el salvapantallas. El toque que despierta no activa nada; deslizar funciona al instante.",
+    "*Acercamiento* y *Notificación*: **Salvapantallas** despierta una pantalla apagada al salvapantallas y deja uno activo, **Panel de control** también termina el salvapantallas. Las notificaciones importantes siempre muestran el panel, las poco importantes nunca despiertan.",
+    "Con presencia (área **Presencia**): *Mientras haya alguien* = nada, salvapantallas (la pantalla no se apaga) o panel de control (ni salvapantallas ni apagado). *Cuando no hay nadie* = nada, salvapantallas o pantalla apagada.",
+    "*Al despertar*: si la pantalla estuvo apagada más de 10 s, el panel muestra esta vista."
+   ]
+  },
+  "it": {
+   "title": "Risvegliare e tenere acceso",
+   "paras": [
+    "Cosa risveglia uno schermo spento o termina il salvaschermo. Il tocco di risveglio non attiva nulla; gli scorrimenti agiscono subito.",
+    "*Avvicinamento* e *Notifica*: **Salvaschermo** risveglia uno schermo spento sul salvaschermo e lascia attivo quello in corso, **Plancia** termina anche il salvaschermo. Le notifiche importanti mostrano sempre la plancia, quelle secondarie non risvegliano mai.",
+    "Con la presenza (area **Presenza**): *Finché c'è qualcuno* = niente, salvaschermo (lo schermo non si spegne) o plancia (né salvaschermo né spegnimento). *Quando non c'è nessuno* = niente, salvaschermo o schermo spento.",
+    "*Dopo il risveglio*: se lo schermo è rimasto spento più di 10 s, la plancia mostra questa vista."
+   ]
+  },
+  "pl": {
+   "title": "Wybudzanie i podtrzymanie",
+   "paras": [
+    "Co budzi ciemny ekran lub kończy wygaszacz. Budzące dotknięcie niczego nie uruchamia; przesunięcia działają od razu.",
+    "*Zbliżenie* i *Powiadomienie*: **Wygaszacz** budzi ciemny ekran do wygaszacza i nie przerywa działającego, **Dashboard** kończy też wygaszacz. Ważne powiadomienia zawsze pokazują dashboard, mniej ważne nigdy nie budzą.",
+    "Z obecnością (obszar **Obecność**): *Dopóki ktoś jest* = nic, wygaszacz (ekran się nie wyłącza) lub dashboard (ani wygaszacz, ani wyłączenie). *Gdy nikogo nie ma* = nic, wygaszacz lub ekran wyłączony.",
+    "*Po wybudzeniu*: jeśli ekran był wyłączony dłużej niż 10 s, dashboard pokazuje ten widok."
+   ]
+  }
+ },
+ "Inhalte": {
+  "en": {
+   "title": "Contents",
+   "paras": [
+    "One row per content with a summary; **Edit** opens its settings: *Clock*, *Weather*, *Info* (information entities), *Playback*, *Events & to-dos*. Media players appear only while they play.",
+    "*Live activities* shows timers and running processes in the screensaver too (*Single row*, *Mode icon*). *Position and size › Reset* restores the default. *Burn-in protection* shifts the content every minute (OLED only)."
+   ]
+  },
+  "de": {
+   "title": "Inhalte",
+   "paras": [
+    "Je Inhalt eine Zeile mit Kurzfassung; **Bearbeiten** öffnet die Einstellungen: *Uhr*, *Wetter*, *Infos* (Info-Entitäten), *Wiedergabe*, *Termine & To-dos*. Mediaplayer erscheinen nur, während sie spielen.",
+    "*Live-Aktivitäten* zeigt Timer und laufende Vorgänge auch im Schoner (*Einzeilig*, *Modus-Symbol*). *Lage und Größe › Zurücksetzen* stellt die Vorgabe her. *Einbrennschutz* verschiebt den Inhalt jede Minute (nur für OLED)."
+   ]
+  },
+  "fr": {
+   "title": "Contenus",
+   "paras": [
+    "Une ligne par contenu avec un résumé ; **Modifier** ouvre ses réglages : *Horloge*, *Météo*, *Infos* (entités d'information), *Lecture*, *Rendez-vous et tâches*. Les lecteurs multimédias n'apparaissent que pendant la lecture.",
+    "*Activités en direct* affiche aussi minuteurs et processus en cours dans l'écran de veille (*Une seule ligne*, *Icône du mode*). *Position et taille › Réinitialiser* rétablit la valeur par défaut. *Protection anti-marquage* déplace le contenu chaque minute (OLED uniquement)."
+   ]
+  },
+  "nl": {
+   "title": "Inhoud",
+   "paras": [
+    "Per inhoud een regel met samenvatting; **Bewerken** opent de instellingen: *Klok*, *Weer*, *Info* (info-entiteiten), *Afspelen*, *Afspraken en taken*. Mediaspelers verschijnen alleen terwijl ze spelen.",
+    "*Live-activiteiten* toont timers en lopende processen ook in de schermbeveiliging (*Eén regel*, *Modus-pictogram*). *Positie en grootte › Resetten* herstelt de standaard. *Inbrandbeveiliging* verschuift de inhoud elke minuut (alleen OLED)."
+   ]
+  },
+  "es": {
+   "title": "Contenido",
+   "paras": [
+    "Una fila por contenido con resumen; **Editar** abre sus ajustes: *Reloj*, *Tiempo*, *Info* (entidades de información), *Reproducción*, *Citas y tareas*. Los reproductores solo aparecen mientras suenan.",
+    "*Actividades en directo* muestra temporizadores y procesos en curso también en el salvapantallas (*Una sola fila*, *Icono del modo*). *Posición y tamaño › Restablecer* recupera el valor por defecto. *Protección contra quemado* desplaza el contenido cada minuto (solo OLED)."
+   ]
+  },
+  "it": {
+   "title": "Contenuti",
+   "paras": [
+    "Una riga per contenuto con riepilogo; **Modifica** apre le impostazioni: *Orologio*, *Meteo*, *Info* (entità informative), *Riproduzione*, *Appuntamenti e attività*. I lettori multimediali compaiono solo durante la riproduzione.",
+    "*Attività live* mostra timer e processi in corso anche nel salvaschermo (*Una riga*, *Icona della modalità*). *Posizione e dimensione › Ripristina* ripristina il predefinito. *Protezione burn-in* sposta il contenuto ogni minuto (solo OLED)."
+   ]
+  },
+  "pl": {
+   "title": "Zawartość",
+   "paras": [
+    "Jeden wiersz na element ze streszczeniem; **Edytuj** otwiera ustawienia: *Zegar*, *Pogoda*, *Informacje* (encje informacyjne), *Odtwarzanie*, *Wydarzenia i zadania*. Odtwarzacze pojawiają się tylko podczas odtwarzania.",
+    "*Aktywności na żywo* pokazuje minutniki i trwające procesy także w wygaszaczu (*Jeden wiersz*, *Ikona trybu*). *Położenie i rozmiar › Resetuj* przywraca domyślne. *Ochrona przed wypaleniem* przesuwa zawartość co minutę (tylko OLED)."
+   ]
+  }
+ },
+ "Tippen und Wischen im Schoner": {
+  "en": {
+   "title": "Tap and swipe in the screensaver",
+   "paras": [
+    "*Gestures* (default): swipe left/right = next/previous photo, up = dashboard, down = screen off, double-tap = pause. Each gesture can be changed; “Send to HA” fires the event entity.",
+    "*Tap on weather*, *Tap on media* and *Tap on live activity* set what a tap on that content does. A tap elsewhere ends the screensaver."
+   ]
+  },
+  "de": {
+   "title": "Tippen und Wischen im Schoner",
+   "paras": [
+    "*Gesten* (ab Werk): links/rechts wischen = nächstes/voriges Foto, hoch = Dashboard, runter = Bildschirm aus, doppelt tippen = Pause. Jede Geste ist frei belegbar; „An HA senden“ löst die Ereignis-Entität aus.",
+    "*Tippen auf Wetter*, *Tippen auf Wiedergabe* und *Tippen auf Live-Aktivität* legen fest, was ein Tippen auf diesen Inhalt tut. Tippen daneben beendet den Schoner."
+   ]
+  },
+  "fr": {
+   "title": "Appuyer et balayer dans l'économiseur",
+   "paras": [
+    "*Gestes* (par défaut) : balayer à gauche/droite = photo suivante/précédente, haut = tableau de bord, bas = écran éteint, double appui = pause. Chaque geste est modifiable ; « Envoyer à HA » déclenche l'entité d'événement.",
+    "*Appui sur la météo*, *Toucher la lecture* et *Appui sur une activité en direct* définissent l'effet d'un appui sur ce contenu. Un appui ailleurs termine l'écran de veille."
+   ]
+  },
+  "nl": {
+   "title": "Tikken en vegen in de schermbeveiliging",
+   "paras": [
+    "*Gebaren* (standaard): links/rechts vegen = volgende/vorige foto, omhoog = dashboard, omlaag = scherm uit, dubbeltikken = pauze. Elk gebaar is vrij in te stellen; „Naar HA sturen” activeert de gebeurtenis-entiteit.",
+    "*Tikken op weer*, *Tikken op media* en *Tikken op live-activiteit* bepalen wat een tik op die inhoud doet. Ernaast tikken beëindigt de schermbeveiliging."
+   ]
+  },
+  "es": {
+   "title": "Tocar y deslizar en el salvapantallas",
+   "paras": [
+    "*Gestos* (por defecto): deslizar a izquierda/derecha = foto siguiente/anterior, arriba = panel de control, abajo = pantalla apagada, doble toque = pausa. Cada gesto se puede cambiar; «Enviar a HA» dispara la entidad de evento.",
+    "*Tocar el tiempo*, *Tocar reproducción* y *Tocar una actividad en directo* definen qué hace un toque sobre ese contenido. Tocar fuera termina el salvapantallas."
+   ]
+  },
+  "it": {
+   "title": "Tocco e scorrimento nello screensaver",
+   "paras": [
+    "*Gesti* (predefiniti): scorrere a sinistra/destra = foto successiva/precedente, su = plancia, giù = schermo spento, doppio tocco = pausa. Ogni gesto è modificabile; «Invia a HA» attiva l'entità evento.",
+    "*Tocco sul meteo*, *Tocco sulla riproduzione* e *Tocco su attività live* stabiliscono cosa fa un tocco su quel contenuto. Un tocco altrove termina il salvaschermo."
+   ]
+  },
+  "pl": {
+   "title": "Dotyk i przesunięcie w wygaszaczu",
+   "paras": [
+    "*Gesty* (domyślnie): w lewo/prawo = następne/poprzednie zdjęcie, w górę = dashboard, w dół = ekran wyłączony, podwójne dotknięcie = pauza. Każdy gest można zmienić; „Wyślij do HA” wyzwala encję zdarzenia.",
+    "*Dotknięcie pogody*, *Dotknięcie odtwarzania* i *Dotknięcie aktywności na żywo* określają, co robi dotknięcie tej zawartości. Dotknięcie obok kończy wygaszacz."
    ]
   }
  }

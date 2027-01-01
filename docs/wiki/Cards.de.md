@@ -6,11 +6,11 @@ HA Panel zeichnet **213 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 ## Dashboard prüfen
 
 1. Das Dashboard einem Display zuweisen.
-2. **HA Panel** › Display › **System › Diagnose** öffnen: *Befunde* listet jede Karte und Option, die die App nicht zeichnet.
+2. **HA Panel** › Display › **System › Prüfen und Fehler melden** öffnen: *Befunde* listet jede Karte und Option, die die App nicht zeichnet.
 3. Die Karte unten nachschlagen; ersetzen (z. B. durch eine Kachel) oder den Befund ignorieren.
 
 > [!TIP]
-> `card_mod`-Stile wirken auf allen nativen Karten (auch Jinja-Templates und Symbolstile). Auch `@keyframes`/`animation` (Deckkraft, Transform, Leuchten, Rahmen- und Symbolfarbe) – je Display unter Dashboard und Aussehen › Anzeige › Animationen abschaltbar, im Bildschirmschoner immer still.
+> `card_mod`-Stile wirken auf allen nativen Karten (auch Jinja-Templates und Symbolstile). Auch `@keyframes`/`animation` (Deckkraft, Transform, Leuchten, Rahmen- und Symbolfarbe) – je Display unter Dashboard und Aussehen › Aussehen › Animationen abschaltbar, im Bildschirmschoner immer still.
 >
 > **Card Style Studio** (visueller Editor für card_mod): Hintergrund, Verlauf, Rahmen, Ecken, Symbolfarbe und -größe, Akzentfarbe, Schwellenfarben und Überschrift-Stil erscheinen nativ. Noch nicht: Filter (Graustufen, Helligkeit, Unschärfe) sowie Schriftfarbe/-art.
 >
@@ -42,6 +42,8 @@ HA Panel zeichnet **213 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 | eine Option unter *Partly* steht | funktioniert sie mit der Einschränkung im Hinweis |
 | eine Option unter *Ignored* steht | ist sie auf einem Wanddisplay sinnlos und erzeugt keinen Befund |
 | eine Karte fehlt | eine [Kartenanfrage](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) öffnen oder [Karten beitragen](Contributing-Cards.md) lesen |
+
+## Im Detail
 
 <details>
 <summary>So liest du die Liste</summary>

@@ -2,15 +2,22 @@
 
 Wat het display toont en hoe het op aanraking reageert: dashboard, thema, zoom, pop-ups, gebaren en knoppen. Alles wordt in Home Assistant ingesteld; het display heeft daarnaast een eigen instellingenpagina voor wijzigingen direct aan de muur.
 
+![Dashboard op het display](../images/wiki/a/a-dash.webp)
+
+1. **Badges** bovenaan, zoals in HA; live-activiteiten voegen zich hier in.
+2. **Kaarten** tekent HA Panel zelf: tikken schakelt, lang drukken opent de details.
+3. **Grote kaarten** uit HACS (hier media) draaien ook native.
+4. **Vegen** naar links of rechts wisselt de weergave.
+
 ## Instellen
 
 ![Gebied Dashboard en uiterlijk in HA Panel](../images/wiki/dash-setup.nl.jpg)
 
 1. **HA Panel** › display › gebied **Dashboard en uiterlijk**.
-2. **Dashboard**: dashboard kiezen, optioneel de **Startweergave**, en hoe pop-ups eruitzien.
-3. **Uiterlijk**: licht/donker (thema, titelbalk en zoom verschijnen hier ook als het display ze ondersteunt).
-4. **Weergave**, **Prestaties**, **Bediening**: terugknop, animaties, vooraf geladen pagina's, aanraakgeluid, aanraakgebied.
-5. Gebaren en de knoppen op de rand: gebied **Gebaren en knoppen**.
+2. **Dashboard**: dashboard, titelbalk, terugknop (per subweergave indien nodig), zoom en vooraf geladen pagina's.
+3. **Uiterlijk**: thema, licht/donker (bij *Automatisch* op basis van zon of tijd) en animaties.
+
+Daaronder volgen de kaarten **Pop-ups**, **Bediening** en **Webinhoud**: hoe pop-ups eruitzien en sluiten, aanraakgeluid en aanraakgebied, iframe- en webkaarten. De startweergave na het wekken staat onder **Scherm** › *Wekken en wakker houden*, gebaren en de knoppen op de rand in het gebied **Gebaren en knoppen**.
 
 Op het display: vanaf de eerste weergave naar rechts vegen of op het **tandwiel** in de titelbalk tikken. Die pagina werkt ook zonder Home Assistant, bijv. om het HA-adres in te voeren.
 
@@ -20,27 +27,28 @@ Op het display: vanaf de eerste weergave naar rechts vegen of op het **tandwiel*
 |---|---|
 | grotere of kleinere tekst | **Zoom** in stappen van 5 % |
 | geen tabbalk | **Titelbalk** uit; weergaven wisselen door te vegen |
-| na het uitschakelen terug naar één weergave | **Startweergave** |
+| na het uitschakelen terug naar één weergave | **Na het wekken** (Scherm › *Wekken en wakker houden*) |
 | met twee vingers omhoog het licht uitzetten | automatisering op de gebeurtenis *Vegen* `up_2` (voorbeeld onderaan) |
 | een geheim gebaar | instellingenpagina van het display › *Gebaren* › opnemen en toewijzen |
 | kleine knoppen makkelijker raken | **Groter aanraakgebied** *Normaal* of *Groot* |
-| dat niemand aan de muur iets verstelt | *Systeem* › **Instellingen op het scherm** (zie onder) |
+| dat niemand aan de muur iets verstelt | *Systeem* › *Toegang en entiteiten* › **Instellingen op het scherm** (zie onder) |
+
+## In detail
 
 <!-- help:view -->
+<details><summary>Weergave en entiteiten</summary>
 <a id="view"></a>
-
-## Weergave en entiteiten
 
 Elk display wordt apart ingesteld: bovenaan het display kiezen, dan het gebied. Wijzigingen gelden meteen; alleen de thermostaat wordt als geheel opgeslagen. Welke gebieden verschijnen, hangt van het apparaat af.
 
-**Systeem › Weergaveopties** geldt voor deze browser: *Hulp tonen* toont of verbergt info-pictogrammen en hulpchips. *Entiteitsbediening* toont naast elke instelling een pictogram: tikken maakt er een entiteit van op het apparaat (voor automatiseringen en dashboards), nog eens tikken verwijdert die. De waarde is dezelfde, waar je hem ook verandert.
+**Systeem › HA Panel-pagina** geldt voor deze browser: *Hulp tonen* toont of verbergt info-pictogrammen en hulpchips. *Entiteitsbediening* toont naast elke instelling een pictogram: tikken maakt er een entiteit van op het apparaat (voor automatiseringen en dashboards), nog eens tikken verwijdert die. De waarde is dezelfde, waar je hem ook verandert. *Aanbieden elders toe te passen* vraagt na een wijziging of die ook naar displays met dezelfde waarde moet. *Taal* stelt de taal van deze pagina in (standaard: zoals Home Assistant). De *Pixabay-API-sleutel* geldt voor alle displays en haalt de foto's voor de schermbeveiliging van Pixabay. *HA Panel steunen* linkt naar GitHub Sponsors en Buy Me a Coffee (vrijwillig).
 
+</details>
 <!-- /help:view -->
 
 <!-- help:dashboard -->
+<details><summary>Dashboard</summary>
 <a id="dashboard"></a>
-
-## Dashboard
 
 ![Dashboard](../images/wiki/help/style.nl.svg)
 
@@ -48,37 +56,38 @@ Dashboard en startweergave bepalen wat het display toont; thema en licht/donker 
 
 | Instelling | Effect |
 |---|---|
-| **Pop-ups** | hoe kaarten als pop-up opengaan: gecentreerd of blad van onderen, grootte, hoeken, vervaging, dimmen, kleur (kaart, thema of vast), sluiten bij tikken ernaast, automatisch sluiten (standaard 60 s). Per kaart in YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}` |
+| **Pop-ups** | hoe kaarten als pop-up opengaan: gecentreerd of blad van onderen, grootte, hoeken, vervaging, dimmen, kleur (kaart, thema of vast), *Erachter* gedimd en vervaagd, *Sluiten* bij tikken ernaast en na een tijd (standaard 60 s). Per kaart in YAML: `hapanel_popup: {position: sheet, blur: 10, color: theme}` |
 | **Vooraf geladen pagina's** | hoeveel weergaven op de achtergrond worden voorbereid (*Automatisch* past bij het geheugen van het apparaat) |
 | **Aanraakgeluid** | klik bij elke tik |
 | **Groter aanraakgebied** | een tik vlak naast een klein element (chip, badge, knop) raakt het toch: *Normaal* 48 dp, *Groot* 64 dp, *Uit* |
 | **iframe-kaarten** | *Uit*, *Thuisnetwerk* (standaard) of *Alle adressen*; een webweergave draait alleen zolang de kaart zichtbaar is |
 | **Niet-ondersteunde kaarten via web tonen** | `custom:`-kaarten die HA Panel niet kan tekenen, verschijnen in de echte HA-frontend; kost geheugen en tijd, alleen op krachtige displays |
 
+</details>
 <!-- /help:dashboard -->
 
 <!-- help:gestures -->
+<details><summary>Gebaren en knoppen</summary>
 <a id="gestures"></a>
-
-## Gebaren en knoppen
 
 ![Gebied Gebaren en knoppen](../images/wiki/gestures-setup.nl.jpg)
 
 Gebaren maak je op het scherm: tikken, lang drukken, vegen, vanaf de rand, met 1 tot 3 vingers. Knoppen zijn de knoppen op de rand en de schakelingang (SW). De ingang schakelt zelf geen relais: hier toewijzen, bijv. *Entiteit schakelen* met relais 1.
 
-Elke toewijzing start een actie: app-functie (schermbeveiliging, scherm uit, modus, timer starten, instellingen …), weergave of dashboard openen, entiteit openen of schakelen, script. *Alleen gebeurtenis naar HA (automatisering)* meldt alleen, een automatisering beslist. Knoppen melden hun gebeurtenis altijd, ook als ze zijn toegewezen.
+**Eén lijst voor dashboard en schermbeveiliging:** elk gebaar heeft *Geldt in* Dashboard, Schermbeveiliging of Beide en kan overal dezelfde acties starten. In het dashboard is één vinger normale bediening; gebaren hebben daar 2 of 3 vingers, de rand of een reeks nodig. In de schermbeveiliging beëindigt een enkele tik hem; gebaren zijn daar één veeg (1 tot 3 vingers) en dubbeltikken, met daarnaast de acties *Volgende/vorige foto*, *Diavoorstelling pauzeren/hervatten* en *Naar dashboard*. De schakelaar *Gebaren in de schermbeveiliging* zet ze allemaal uit. Knoppen: één regel per knop, **Bewerken** wijst kort, dubbel, driedubbel en lang drukken toe. Gebaren in de schermbeveiliging vragen app 3.4.8 of nieuwer.
+
+Elke toewijzing start een actie: app-functie (schermbeveiliging, scherm uit, modus, gebruiker, timer starten, instellingen …), weergave of dashboard openen, entiteit openen of schakelen, script. *Alleen gebeurtenis naar HA (automatisering)* meldt alleen, een automatisering beslist. Knoppen melden hun gebeurtenis altijd, ook als ze zijn toegewezen.
 
 De noodherstart (5× tikken, dan omlaag vegen) is vooraf ingesteld en herstart de app als die vastloopt.
 
+</details>
 <!-- /help:gestures -->
-
-## In detail
 
 <a id="local-settings-access"></a>
 <details>
 <summary>Instellingen op het scherm (vergrendeling, pincode)</summary>
 
-*Systeem › Instellingen op het scherm* bepaalt wanneer de instellingen aan de muur open kunnen:
+*Systeem › Toegang en entiteiten › Instellingen op het scherm* bepaalt wanneer de instellingen aan de muur open kunnen:
 
 | Optie | Verbonden met HA | Zonder verbinding |
 |---|---|---|
@@ -104,7 +113,7 @@ Instellingenpagina van het display › *Systeem › Onderhoud en geavanceerd ›
 
 - **Zoom** is een factor op de Android-systeemdichtheid (100 % = systeem). Hij verandert het aantal kolommen van sectieweergaven zoals een smaller browservenster. X2 en X2i gaan tot 170 %.
 - **Vegen tussen weergaven**: de pagina volgt de vinger; loslaten na 18 % van de breedte of snel vegen. Een inkeping bovenaan toont de doelweergave.
-- **Terugknop op subweergaven**: zonder titelbalk krijgen subweergaven een ronde terugknop. Uitzetten als het dashboard eigen knoppen heeft (Bubble Card, M3-navigatie); **Subweergaven › Kiezen …** stelt het per pagina in.
+- **Terugknop op subweergaven**: zonder titelbalk krijgen subweergaven een ronde terugknop. Uitzetten als het dashboard eigen knoppen heeft (Bubble Card, M3-navigatie); **Per subweergave › Bewerken** stelt het per pagina in.
 - **Animaties**: card_mod-`@keyframes`, button-card `spin`, geanimeerde GIF/WebP. Uit bespaart stroom op zwakke displays; tijdens de schermbeveiliging en bij scherm uit pauzeren ze sowieso.
 
 </details>
@@ -119,7 +128,7 @@ Instellingenpagina van het display › *Systeem › Onderhoud en geavanceerd ›
 | Thermostaat | presets, schema, sensor, zelfstandig zonder HA |
 | Meldingen | open meldingen, dempen, geluid, positie, veegrichtingen, lichtbalk, live-badges |
 | Gebaren | gebaren opnemen en toewijzen |
-| Systeem | verbinding en HA-adres, update, app herstarten, adb, log, taal |
+| Systeem | Updates, Controleren en fouten melden, Toegang en entiteiten, Onderhoud op afstand, Apparaat verlaten; HA Panel-pagina (voor alle displays) |
 
 </details>
 

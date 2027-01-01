@@ -11,7 +11,7 @@ Dashboards die zichzelf bouwen (het HA-**Overzicht**, Ruimtes, simon42, Grafit e
 3. Klaar. De integratie berekent de weergaven en stuurt ze naar het display.
 
 > [!TIP]
-> Subpagina’s die de huidige weergave linkt, worden vooraf gebouwd en openen meteen. Instelbaar onder *Dashboard en uiterlijk › Prestaties*.
+> Subpagina’s die de huidige weergave linkt, worden vooraf gebouwd en openen meteen. Instelbaar onder *Dashboard en uiterlijk › Dashboard*.
 
 ## Typische situaties
 
@@ -22,6 +22,8 @@ Dashboards die zichzelf bouwen (het HA-**Overzicht**, Ruimtes, simon42, Grafit e
 | je op een ruimte- of samenvattingstegel tikt | opent de pagina tijdelijk; veeg naar rechts of tik terug |
 | een strategie niet kan draaien | staat de fout op het display en in het HA-log (`custom_components.hapanel.strategy`) |
 | een strategiekaart opties heeft die de app niet tekent | wordt ze als probleem getoond, zonder reparatie (automatische dashboards kun je niet bewerken) |
+
+## In detail
 
 <details>
 <summary>Compatibiliteit</summary>

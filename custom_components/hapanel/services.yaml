@@ -85,6 +85,24 @@ set_mode:
       required: false
       selector:
         datetime:
+set_person:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: hapanel
+          multiple: true
+    area_id:
+      required: false
+      selector:
+        area:
+          multiple: true
+    person:
+      required: true
+      example: none
+      selector:
+        text:
 start_timer:
   fields:
     device_id:

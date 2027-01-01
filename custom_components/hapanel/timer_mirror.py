@@ -304,15 +304,14 @@ def source_label(hass: HomeAssistant, entity_id: str, name: str = "", total: int
 def room_of(hass: HomeAssistant, dev_id: str) -> str:
     """Raum des Displays (Bereich im Geräteregister), sonst sein Name – für die Ansage „Der Timer … in der Küche …“."""
     from homeassistant.helpers import area_registry as ar
-    from homeassistant.helpers import device_registry as dr
 
-    from .const import DOMAIN
     from .devices import display_name
+    from .ha_compat import device_area_id, display_device
 
     if dev_id.startswith(SOURCE):
         return source_label(hass, dev_id[len(SOURCE):])
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, dev_id)})
-    if device is not None and device.area_id and (area := ar.async_get(hass).async_get_area(device.area_id)):
+    device = display_device(hass, dev_id)
+    if (area_id := device_area_id(hass, device)) and (area := ar.async_get(hass).async_get_area(area_id)):
         return area.name
     return display_name(hass, dev_id)
 

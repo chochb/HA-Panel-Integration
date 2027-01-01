@@ -6,10 +6,10 @@ Ciò che il display offre oltre alla plancia: hardware (relè, sensori, tasti), 
 
 ![Area Hardware in HA Panel](../images/wiki/hardware-setup.it.jpg)
 
-1. **HA Panel** › display › area **Hardware**.
+1. **HA Panel** › display › area **Hardware e presenza**, card *Relè e ingressi*, *Sensori e fotocamera*, *Bluetooth*.
 2. **Relè e ingressi**: disattivare ciò che non è collegato; le sue entità spariscono.
-3. **Sensori**: luce, prossimità, temperatura (con correzione), telecamera sui tablet.
-4. **Altro**: proxy Bluetooth; poi aggiungere il dispositivo ESPHome che HA rileva.
+3. **Sensori e fotocamera**: luce, prossimità, temperatura (con correzione), telecamera sui tablet.
+4. **Bluetooth**: proxy Bluetooth; poi aggiungere il dispositivo ESPHome che HA rileva.
 
 ![Area Assistente vocale in HA Panel](../images/wiki/voice-setup.it.jpg)
 
@@ -31,12 +31,13 @@ Ciò che il display offre oltre alla plancia: hardware (relè, sensori, tasti), 
 | che le risposte inizino prima | un assistente in streaming (LLM + TTS in streaming, p. es. HA Cloud o Piper) |
 | «Imposta un timer pasta di 8 minuti» | funziona appena la voce è attiva, vedi [Timer](Notifications.it.md#timers) |
 
+## Nel dettaglio
+
 <!-- help:hardware -->
+<details><summary>Hardware</summary>
 <a id="hardware"></a>
 
-## Hardware
-
-L’hardware disattivato non viene più letto e le sue entità spariscono da HA: meno carico e meno confusione. Un relè usato dal termostato resta bloccato.
+L’hardware disattivato non viene più letto e le sue entità spariscono da HA: meno carico e meno confusione. Un relè usato dal termostato resta bloccato. Ogni riga mostra a cosa serve ora la funzione (ad es. il sensore di luce regola la luminosità, tasti assegnati).
 
 Le righe dipendono dal dispositivo: i display Shelly hanno relè, ingresso e sensori (X1 senza prossimità, X2 un relè); NSPanel Pro Gen1 luce e prossimità, Gen2 anche 2 relè; tablet luce, prossimità e telecamera.
 
@@ -44,22 +45,21 @@ Le righe dipendono dal dispositivo: i display Shelly hanno relè, ingresso e sen
 
 **Telecamera (movimento)**: la telecamera frontale rileva il movimento sul display stesso, senza salvare né inviare immagini. HA riceve solo movimento sì/no; riattiva come la prossimità.
 
+</details>
 <!-- /help:hardware -->
 
 <!-- help:voice -->
+<details><summary>Assistente vocale</summary>
 <a id="voice"></a>
-
-## Assistente vocale
 
 Il display ascolta localmente la parola di attivazione, poi invia il parlato a HA Assist (Impostazioni › Assistenti vocali). L’entità *Assistente* del display sceglie quale assistente risponde.
 
 Una sensibilità maggiore sente voci più basse o lontane, ma si attiva più spesso per errore. *In pausa* ferma ascolto, suono e luce senza spegnere la voce; annunci e timer continuano.
 
-<!-- /help:voice -->
-
 **Altoparlante** (scheda *Uscita*): risposte vocali e annunci su un lettore multimediale al posto del display, o in aggiunta. Le domande successive funzionano: il display torna ad ascoltare appena l’altoparlante ha finito. Vale per la voce tramite HA Panel e tramite ESPHome. Se l’altoparlante non è raggiungibile, il display riproduce la risposta. Sui lettori Music Assistant il **suono di preavviso** (circa 2 s) si può disattivare, del tutto con *Mai* o con *Non per le risposte vocali* solo per le risposte vocali: le risposte iniziano prima, gli annunci mantengono il suono. La fine dei timer ha una riga propria *Suono prima della fine del timer* nella scheda *Timer*.
 
-## Nel dettaglio
+</details>
+<!-- /help:voice -->
 
 <details>
 <summary>Seconda parola di attivazione, parole personalizzate</summary>

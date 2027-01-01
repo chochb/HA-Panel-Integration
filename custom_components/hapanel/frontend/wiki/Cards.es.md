@@ -6,11 +6,11 @@ HA Panel dibuja **213 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 ## Comprobar tu panel
 
 1. Asigna el panel de control a una pantalla.
-2. Abre **HA Panel** › pantalla › **Sistema › Diagnóstico**: *Hallazgos* lista cada tarjeta u opción que la app no dibuja.
+2. Abre **HA Panel** › pantalla › **Sistema › Comprobar e informar de errores**: *Hallazgos* lista cada tarjeta u opción que la app no dibuja.
 3. Busca la tarjeta abajo; sustitúyela (p. ej. por un mosaico) o ignora el hallazgo.
 
 > [!TIP]
-> Los estilos `card_mod` funcionan en todas las tarjetas nativas (también plantillas Jinja y estilos de icono). También `@keyframes`/`animation` (opacidad, transform, brillo, color de borde e icono) – desactivable por pantalla en Panel y apariencia › Visualización › Animaciones, siempre quieto en el salvapantallas.
+> Los estilos `card_mod` funcionan en todas las tarjetas nativas (también plantillas Jinja y estilos de icono). También `@keyframes`/`animation` (opacidad, transform, brillo, color de borde e icono) – desactivable por pantalla en Panel y apariencia › Apariencia › Animaciones, siempre quieto en el salvapantallas.
 >
 > **Card Style Studio** (editor visual para card_mod): fondo, degradado, borde, esquinas, color y tamaño del icono, color de acento, colores por umbral y estilo de encabezado se muestran de forma nativa. Aún no: filtros (escala de grises, brillo, desenfoque) ni color/tipo de letra.
 >
@@ -42,6 +42,8 @@ HA Panel dibuja **213 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 | una opción está en *Partly* | funciona con la limitación de la nota |
 | una opción está en *Ignored* | no tiene sentido en una pantalla de pared y no genera hallazgo |
 | falta una tarjeta | abre una [solicitud de tarjeta](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) o mira [Contribuir tarjetas](Contributing-Cards.md) |
+
+## En detalle
 
 <details>
 <summary>Cómo leer la lista</summary>

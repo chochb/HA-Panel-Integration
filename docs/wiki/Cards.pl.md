@@ -6,11 +6,11 @@ HA Panel rysuje natywnie **213 typów kart**: karty Home Assistant, popularne ka
 ## Sprawdź swój dashboard
 
 1. Przypisz dashboard do wyświetlacza.
-2. Otwórz **HA Panel** › wyświetlacz › **System › Diagnostyka**: *Ustalenia* wymieniają każdą kartę lub opcję, której aplikacja nie rysuje.
+2. Otwórz **HA Panel** › wyświetlacz › **System › Sprawdź i zgłoś błąd**: *Ustalenia* wymieniają każdą kartę lub opcję, której aplikacja nie rysuje.
 3. Znajdź kartę poniżej; zastąp ją (np. kafelkiem) albo zignoruj ustalenie.
 
 > [!TIP]
-> Style `card_mod` działają na wszystkich natywnych kartach (także szablony Jinja i style ikon). Także `@keyframes`/`animation` (krycie, transform, poświata, kolor ramki i ikony) – do wyłączenia dla każdego wyświetlacza w Dashboard i wygląd › Wyświetlanie › Animacje, w wygaszaczu zawsze nieruchome.
+> Style `card_mod` działają na wszystkich natywnych kartach (także szablony Jinja i style ikon). Także `@keyframes`/`animation` (krycie, transform, poświata, kolor ramki i ikony) – do wyłączenia dla każdego wyświetlacza w Dashboard i wygląd › Wygląd › Animacje, w wygaszaczu zawsze nieruchome.
 >
 > **Card Style Studio** (wizualny edytor card_mod): tło, gradient, obramowanie, narożniki, kolor i rozmiar ikony, kolor akcentu, kolory progowe i styl nagłówka są wyświetlane natywnie. Jeszcze nie: filtry (skala szarości, jasność, rozmycie) oraz kolor/krój czcionki.
 >
@@ -42,6 +42,8 @@ HA Panel rysuje natywnie **213 typów kart**: karty Home Assistant, popularne ka
 | opcja jest w *Partly* | działa z ograniczeniem z uwagi |
 | opcja jest w *Ignored* | nie ma sensu na wyświetlaczu ściennym i nie tworzy ustalenia |
 | brakuje karty | otwórz [prośbę o kartę](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) lub zobacz [Dodawanie kart](Contributing-Cards.md) |
+
+## Szczegóły
 
 <details>
 <summary>Jak czytać listę</summary>

@@ -6,7 +6,7 @@ Something does not work? One file tells us almost everything. Please attach it t
 
 Settings › Devices & services › HA Panel › your display › ⋮ › **Download diagnostics**.
 
-Shortcut: HA Panel sidebar › display › System › Self-check › **Download diagnostics** or **Report a problem** (opens the form with your versions filled in).
+Shortcut: HA Panel sidebar › display › System › Check and report issues › **Diagnostics** or **Report a problem** (opens the form with your versions filled in).
 
 The file contains versions, the display settings, the self-check, the history (what switched the screen and why), dashboard findings, the app log (last 500 lines), crash reports with stack trace, screen and hardware state and the hardware report.
 
