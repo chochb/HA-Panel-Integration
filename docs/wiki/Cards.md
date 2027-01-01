@@ -41,6 +41,7 @@ HA Panel draws **213 card types** natively: Home Assistant cards, popular HACS c
 | a card type is listed below | it is drawn natively, like in the browser |
 | an option is under *Partly* | it works with the limitation in the note |
 | an option is under *Ignored* | it makes no sense on a wall display and causes no finding |
+| a camera's live picture lags a few seconds behind | open the camera full screen, tap the connection badge and choose **WebRTC** (app 3.4.11b3 and later, beta). The picture is then practically live. HLS stays the default. The WebRTC module (a few MB) is downloaded once from GitHub and checked before use. *Compatibility mode* helps with distorted pictures. No talkback |
 | a card is missing | open a [card request](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) or see [Contributing cards](Contributing-Cards.md) |
 
 ## In detail
