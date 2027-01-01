@@ -31,7 +31,7 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
-from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers.event import async_call_later, async_track_time_interval
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
@@ -55,7 +55,8 @@ WAKE_S = 60.0  # Trennung so kurz nach „Bildschirm an“ = Aufwachen
 WEAK_RSSI = -75  # dBm
 FIXED_WAKE = (3, 4, 2)  # App-Version mit dem Aufwach-Fix (3.4.2b2)
 UPDATE_S = 900.0  # Abbrüche so lange vor der Rückkehr mit neuer App-Version gehören zur Installation
-CAUSES = ("crash", "network", "wake", "signal", "other")
+SETTLE_S = 180.0  # so lange nach der Rückkehr muss die App ihren Abbruch gemeldet haben, sonst gilt sie als neu gestartet
+CAUSES = ("crash", "app_restart", "network", "wake", "signal", "other")
 
 
 def _ver(v: Any) -> tuple[int, ...]:
@@ -88,13 +89,18 @@ def parse_at(at: Any) -> float | None:
     return dt.timestamp()
 
 
-def classify(ev: dict[str, Any]) -> str:
+def classify(ev: dict[str, Any], now: float | None = None) -> str:
     if ev.get("restart"):
         return "restart"
     if ev.get("update"):
         return "update"
     if ev.get("crash"):
         return "crash"
+    off = ev.get("off_s")
+    if (ev.get("src") == "ha" and not ev.get("reason") and isinstance(off, (int, float))
+            and (now or time.time()) - ev["t"] - off > SETTLE_S):
+        # ab 3.3.2: HA verlor die Verbindung, die App meldete danach keinen Abbruch → sie (oder das Display) startete neu
+        return "app_restart"
     if ev.get("peers"):
         return "network"
     since = ev.get("since_on")
@@ -237,6 +243,9 @@ class ConnWatch:
                 if t - e["t"] < KEEP_S:
                     e["off_s"] = round(t - e["t"], 1)
                     self._save()
+                    if self.hass.is_running:
+                        # ab 3.3.2: meldet die App bis dahin keinen Abbruch, war es ein Neustart → neu bewerten
+                        async_call_later(self.hass, SETTLE_S + 5, callback(lambda _now, d=dev_id: self._evaluate(d)))
                 break
         # ab 3.3.2b3: mit neuer App-Version zurück = Installation/Update – Abbrüche davor zählen nicht (wie HA-Neustart)
         app = str((self.hub.devices.get(dev_id) or {}).get("app_version") or "")
@@ -308,7 +317,7 @@ class ConnWatch:
     def summary(self, dev_id: str, now: float | None = None) -> dict[str, Any]:
         t = now or time.time()
         recent = [e for e in self.log.get(dev_id) or () if (e.get("t") or 0) >= t - WINDOW_S]
-        causes = Counter(classify(e) for e in recent)
+        causes = Counter(classify(e, t) for e in recent)
         restarts = causes.pop("restart", 0) + causes.pop("update", 0)
         count = sum(causes.values())
         cause = None
@@ -318,11 +327,15 @@ class ConnWatch:
         reasons = Counter(e["reason"] for e in recent if e.get("reason") and classify(e) not in ("restart", "update"))
         offs = [e.get("off_s", e.get("app_off_s")) for e in recent if classify(e) not in ("restart", "update")]
         offs = [o for o in offs if isinstance(o, (int, float))]
-        last = max((e["t"] for e in recent if classify(e) not in ("restart", "update")), default=None)
+        counted = [e for e in recent if classify(e, t) not in ("restart", "update")]
+        last = max((e["t"] for e in counted), default=None)
         return {"count": count, "restarts": restarts, "cause": cause, "causes": dict(causes),
-                "reasons": reasons.most_common(3), "max_off_s": max(offs) if offs else None, "last": last}
+                "reasons": reasons.most_common(3), "max_off_s": max(offs) if offs else None, "last": last,
+                "events": [{**e, "cause": classify(e, t)} for e in counted]}
 
     def _key(self, dev_id: str, cause: str) -> str:
+        if cause == "app_restart":
+            return "conn_crash"
         if cause in ("wake", "other"):
             # App vor dem Aufwach-Fix: erst aktualisieren (ältere Apps melden „Bildschirm an“ bei der Trennung nicht mit)
             v = _ver((self.hub.devices.get(dev_id) or {}).get("app_version"))
@@ -338,7 +351,9 @@ class ConnWatch:
 
             name = display_name(self.hass, dev_id, self.hub.devices.get(dev_id))
             reasons = ", ".join(f"{r} ({n}×)" for r, n in s["reasons"]) or "-"
+            lang = label_lang(self.hass.config.language)
             parts = ", ".join(f"{c} {n}" for c, n in sorted(s["causes"].items(), key=lambda x: -x[1]))
+            pattern, details = describe(s, lang)
             last = dt_util.as_local(dt_util.utc_from_timestamp(s["last"])).strftime("%Y-%m-%d %H:%M") if s["last"] else "?"
             ir.async_create_issue(self.hass, DOMAIN, ISSUE + dev_id, is_fixable=False, is_persistent=False,
                                   severity=ir.IssueSeverity.WARNING, translation_key=self._key(dev_id, s["cause"]),
@@ -346,6 +361,7 @@ class ConnWatch:
                                   translation_placeholders={"display": str(name), "count": str(s["count"]),
                                                             "hours": str(WINDOW_S // 3600), "reasons": reasons,
                                                             "causes": parts, "last": last,
+                                                            "pattern": pattern, "details": details,
                                                             "app": str((self.hub.devices.get(dev_id) or {}).get("app_version") or "?")})
         elif s["count"] < CLEAR_BELOW:
             ir.async_delete_issue(self.hass, DOMAIN, ISSUE + dev_id)
@@ -362,9 +378,60 @@ class ConnWatch:
 
     def diagnostics(self, dev_id: str) -> dict[str, Any]:
         events = [{**e, "cause": classify(e)} for e in self.log.get(dev_id) or ()]
-        return {"summary": self.summary(dev_id), "events": list(reversed(events))[:100]}
+        summary = {k: v for k, v in self.summary(dev_id).items() if k != "events"}
+        return {"summary": summary, "events": list(reversed(events))[:100]}
 
 
 def get(hass: HomeAssistant) -> ConnWatch | None:
     w = hass.data.get(DOMAIN, {}).get("connwatch")
     return w if isinstance(w, ConnWatch) else None
+
+
+# ab 3.3.2: Befund in der Reparatur konkret (Muster + Zeitpunkte); Texte der Ursachen je Sprache
+LABELS: dict[str, dict[str, str]] = {
+    "en": {"crash": "app crashed", "app_restart": "app or display restarted", "network": "several displays at once",
+           "wake": "shortly after screen on", "signal": "weak Wi-Fi", "other": "no pattern", "more": "more"},
+    "de": {"crash": "App abgestürzt", "app_restart": "App oder Display neu gestartet", "network": "mehrere Displays gleichzeitig",
+           "wake": "kurz nach Bildschirm an", "signal": "schwaches WLAN", "other": "kein Muster", "more": "weitere"},
+    "fr": {"crash": "app plantée", "app_restart": "app ou écran redémarré", "network": "plusieurs écrans à la fois",
+           "wake": "peu après l'allumage", "signal": "Wi-Fi faible", "other": "aucun schéma", "more": "autres"},
+    "nl": {"crash": "app gecrasht", "app_restart": "app of display herstart", "network": "meerdere displays tegelijk",
+           "wake": "kort na scherm aan", "signal": "zwakke wifi", "other": "geen patroon", "more": "meer"},
+    "es": {"crash": "la app se cerró", "app_restart": "app o pantalla reiniciada", "network": "varias pantallas a la vez",
+           "wake": "poco después de encender", "signal": "Wi-Fi débil", "other": "sin patrón", "more": "más"},
+    "it": {"crash": "app bloccata", "app_restart": "app o display riavviati", "network": "più display insieme",
+           "wake": "poco dopo l'accensione", "signal": "Wi-Fi debole", "other": "nessuno schema", "more": "altre"},
+    "pl": {"crash": "awaria aplikacji", "app_restart": "restart aplikacji lub wyświetlacza", "network": "kilka wyświetlaczy naraz",
+           "wake": "krótko po włączeniu ekranu", "signal": "słabe Wi-Fi", "other": "brak wzorca", "more": "więcej"},
+    "sk": {"crash": "pád aplikácie", "app_restart": "reštart aplikácie alebo displeja", "network": "viac displejov naraz",
+           "wake": "krátko po zapnutí obrazovky", "signal": "slabá Wi-Fi", "other": "žiadny vzor", "more": "ďalšie"},
+}
+MAX_DETAILS = 8
+
+
+def label_lang(language: str | None) -> str:
+    base = str(language or "en").replace("_", "-").split("-")[0].lower()
+    return base if base in LABELS else "en"
+
+
+def describe(s: dict[str, Any], lang: str) -> tuple[str, str]:
+    """Muster („3× kurz nach Bildschirm an · 2× kein Muster“) und Liste der letzten Abbrüche mit Uhrzeit."""
+    lab = LABELS[lang]
+    pattern = " · ".join(f"{n}× {lab.get(c, c)}" for c, n in sorted(s["causes"].items(), key=lambda x: -x[1])) or "-"
+    lines = []
+    events = sorted(s.get("events") or (), key=lambda e: -e["t"])
+    for e in events[:MAX_DETAILS]:
+        when = dt_util.as_local(dt_util.utc_from_timestamp(e["t"])).strftime("%d.%m. %H:%M")
+        bits = [when]
+        off = e.get("off_s", e.get("app_off_s"))
+        if isinstance(off, (int, float)):
+            bits.append(f"{round(off)} s offline")
+        bits.append(lab.get(e["cause"], e["cause"]))
+        if e.get("reason"):
+            bits.append(str(e["reason"]))
+        if isinstance(e.get("rssi"), (int, float)):
+            bits.append(f"{round(e['rssi'])} dBm")
+        lines.append("- " + " · ".join(bits))
+    if len(events) > MAX_DETAILS:
+        lines.append(f"- … +{len(events) - MAX_DETAILS} {lab['more']}")
+    return pattern, "\n".join(lines) or "-"

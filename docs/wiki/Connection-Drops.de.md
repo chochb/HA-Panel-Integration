@@ -7,6 +7,7 @@ HA Panel beobachtet im Hintergrund die Verbindung jedes Displays zu Home Assista
 - Ab **5 Abbrüchen in 24 Stunden** an einem Display.
 - Sie verschwindet von selbst, sobald es weniger als 3 in 24 Stunden sind.
 - **Neustarts von Home Assistant zählen nicht** (dann verbinden sich alle Displays neu, das ist normal), ebenso wenig Installationen oder Updates der App.
+- Die Reparatur nennt das Muster und die letzten Abbrüche mit Uhrzeit, Dauer, Ursache und Grund.
 
 ## Wahrscheinliche Ursachen
 
@@ -19,6 +20,7 @@ HA Panel schließt die Ursache aus dem Muster der Abbrüche. In dein WLAN sieht 
 | Mehrere Displays gleichzeitig | Netzwerk (Router, Access Point, Switch) oder ausgelastetes Home Assistant | Protokoll von Router/Access Point zu diesen Zeiten, Sicherungen/Updates in HA, Stromversorgung der Netzwerkgeräte |
 | Schwacher WLAN-Empfang (unter −75 dBm) | WLAN-Empfang am Display | Access Point näher oder zusätzlich, 2,4 GHz reicht weiter |
 | App abgestürzt oder neu gestartet | Absturz | Diagnose herunterladen und [Fehler melden](Reporting-Issues.md) |
+| App oder Display neu gestartet (HA verlor die Verbindung, die App meldete danach keinen Abbruch) | Absturz, Neustart von Hand, Neuinstallation, Stromausfall | Selbst neu gestartet? Reparatur ignorieren. Sonst Diagnose + [melden](Reporting-Issues.md) |
 | Kein Muster | unbekannt | WLAN-Empfang und Stromversorgung prüfen; hält es an, Diagnose + Fehler melden |
 
 ## Wo sehe ich die Abbrüche?

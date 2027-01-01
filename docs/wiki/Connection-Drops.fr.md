@@ -7,6 +7,7 @@ HA Panel surveille en arrière-plan la connexion de chaque écran à Home Assist
 - À partir de **5 coupures en 24 heures** sur un écran.
 - Elle disparaît d'elle-même dès qu'il y en a moins de 3 en 24 heures.
 - **Les redémarrages de Home Assistant ne comptent pas** (tous les écrans se reconnectent alors, c'est normal), ni les installations ou mises à jour de l'app.
+- La réparation indique le schéma et les dernières coupures avec heure, durée, cause et raison.
 
 ## Causes probables
 
@@ -19,6 +20,7 @@ HA Panel déduit la cause du schéma des coupures. Il ne voit pas à l'intérieu
 | Plusieurs écrans en même temps | Réseau (routeur, point d'accès, switch) ou Home Assistant surchargé | Journal du routeur/point d'accès, sauvegardes/mises à jour dans HA, alimentation du réseau |
 | Signal Wi-Fi faible (sous −75 dBm) | Réception Wi-Fi à l'écran | Point d'accès plus proche ou supplémentaire, le 2,4 GHz porte plus loin |
 | L'app a planté ou redémarré | Plantage | Télécharger les diagnostics et [signaler le problème](Reporting-Issues.md) |
+| App ou écran redémarré (HA a perdu la connexion, l'app n'a signalé aucune coupure ensuite) | Plantage, redémarrage manuel, réinstallation, coupure de courant | Redémarré vous-même ? Ignorer la réparation. Sinon diagnostics + [signaler](Reporting-Issues.md) |
 | Aucun schéma | inconnue | Vérifier signal Wi-Fi et alimentation ; diagnostics + signalement si cela continue |
 
 ## Où voir les coupures

@@ -7,6 +7,7 @@ HA Panel vigila en segundo plano la conexión de cada pantalla con Home Assistan
 - A partir de **5 cortes en 24 horas** en una pantalla.
 - Desaparece sola cuando hay menos de 3 en 24 horas.
 - **Los reinicios de Home Assistant no cuentan** (todas las pantallas se reconectan entonces, es normal), ni las instalaciones o actualizaciones de la app.
+- La reparación muestra el patrón y los últimos cortes con hora, duración, causa y motivo.
 
 ## Causas probables
 
@@ -19,6 +20,7 @@ HA Panel deduce la causa del patrón de los cortes. No puede ver dentro de tu Wi
 | Varias pantallas a la vez | Red (router, punto de acceso, switch) o Home Assistant ocupado | Registro del router/punto de acceso, copias/actualizaciones en HA, alimentación de la red |
 | Señal Wi-Fi débil (por debajo de −75 dBm) | Recepción Wi-Fi en la pantalla | Punto de acceso más cerca o adicional, 2,4 GHz llega más lejos |
 | La app se cerró o reinició | Cierre inesperado | Descargar diagnósticos y [comunicar el problema](Reporting-Issues.md) |
+| App o pantalla reiniciada (HA perdió la conexión, la app no informó de ningún corte después) | Cierre, reinicio manual, reinstalación, corte de luz | ¿La reiniciaste tú? Ignora la reparación. Si no, diagnósticos + [comunicar](Reporting-Issues.md) |
 | Sin patrón | desconocida | Revisar señal Wi-Fi y alimentación; diagnósticos + aviso si continúa |
 
 ## Dónde ver los cortes

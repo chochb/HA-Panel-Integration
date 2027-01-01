@@ -55,11 +55,13 @@ async def test_wake_repair_and_clear(hass: HomeAssistant) -> None:
         w.screen("bad", True, t - 15)
         w.dropped("bad", t)
         w.back("bad", t + 8)
+        w.app_drop("bad", {"at": t + 1, "reason": "Fehler: timeout"})
         w.screen("bad", False, t + 100)
     assert _issue(hass) is None
     t = now - 100
     w.screen("bad", True, t - 10)
     w.dropped("bad", t)
+    w.app_drop("bad", {"at": t + 1, "reason": "Fehler: timeout"})
     issue = _issue(hass)
     assert issue is not None and issue.translation_key == "conn_wake"
     assert issue.translation_placeholders["count"] == str(connwatch.THRESHOLD)
@@ -151,3 +153,23 @@ async def test_app_update_not_counted(hass: HomeAssistant) -> None:
     w.back("bad", now)
     assert w.summary("bad")["count"] == 0 and _issue(hass) is None
     assert all(connwatch.classify(e) == "update" for e in w.log["bad"])
+
+
+async def test_app_restart_details(hass: HomeAssistant) -> None:
+    """HA verliert die Verbindung, die App meldet keinen Abbruch → App/Display neu gestartet; Reparatur nennt Zeiten."""
+    w = _watch(hass)
+    hass.config.language = "de"
+    now = time.time()
+    for i in range(connwatch.THRESHOLD):
+        t = now - 6000 + i * 300
+        w.dropped("bad", t)
+        w.back("bad", t + 20)
+    assert w.summary("bad")["cause"] == "app_restart"
+    w._evaluate("bad")  # Neubewertung nach SETTLE_S (async_call_later bzw. stündlich)
+    issue = _issue(hass)
+    assert issue is not None and issue.translation_key == "conn_crash"
+    ph = issue.translation_placeholders
+    assert ph["pattern"] == f"{connwatch.THRESHOLD}× App oder Display neu gestartet"
+    assert ph["details"].count("\n") == connwatch.THRESHOLD - 1 and "20 s offline" in ph["details"]
+    # noch frisch (App könnte ihren Abbruch gleich melden) → noch nicht als Neustart gewertet
+    assert connwatch.classify({"t": now, "src": "ha", "off_s": 5}, now + 10) == "other"

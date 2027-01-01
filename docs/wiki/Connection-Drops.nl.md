@@ -7,6 +7,7 @@ HA Panel bewaakt op de achtergrond de verbinding van elk display met Home Assist
 - Vanaf **5 onderbrekingen binnen 24 uur** op één display.
 - Ze verdwijnt vanzelf zodra het er minder dan 3 in 24 uur zijn.
 - **Herstarts van Home Assistant tellen niet mee** (alle displays verbinden dan opnieuw, dat is normaal), net als installaties of updates van de app.
+- De reparatie toont het patroon en de laatste onderbrekingen met tijd, duur, oorzaak en reden.
 
 ## Waarschijnlijke oorzaken
 
@@ -19,6 +20,7 @@ HA Panel leidt de oorzaak af uit het patroon. Het kan niet in je wifi kijken –
 | Meerdere displays tegelijk | Netwerk (router, access point, switch) of een druk Home Assistant | Logboek van router/access point, back-ups/updates in HA, voeding van netwerkapparaten |
 | Zwak wifi-signaal (onder −75 dBm) | Wifi-ontvangst bij het display | Access point dichterbij of extra, 2,4 GHz reikt verder |
 | App gecrasht of herstart | Crash | Diagnose downloaden en [probleem melden](Reporting-Issues.md) |
+| App of display herstart (HA verloor de verbinding, de app meldde daarna geen onderbreking) | Crash, handmatige herstart, herinstallatie, stroomstoring | Zelf herstart? Reparatie negeren. Anders diagnose + [melden](Reporting-Issues.md) |
 | Geen patroon | onbekend | Wifi-signaal en voeding controleren; diagnose + melden als het aanhoudt |
 
 ## Waar zie ik de onderbrekingen?

@@ -7,6 +7,7 @@ HA Panel watches the connection of every display to Home Assistant in the backgr
 - From **5 drops within 24 hours** on one display.
 - It disappears by itself once there are fewer than 3 drops in 24 hours.
 - **Home Assistant restarts do not count** (all displays reconnect then, that is normal), and neither do installs or updates of the app.
+- The repair lists the pattern and the latest drops with time, duration, cause and reason.
 
 ## Probable causes
 
@@ -19,6 +20,7 @@ HA Panel guesses the cause from the pattern of the drops. It cannot look inside 
 | Several displays at the same time | Network (router, access point, switch) or a busy Home Assistant | Router/access point log at these times, backups/updates in HA, power supply of the network devices |
 | Weak Wi-Fi signal (below −75 dBm) | Wi-Fi reception at the display | Access point closer or an additional one, 2.4 GHz reaches further |
 | App crashed or was restarted | Crash | Download the diagnostics and [report the problem](Reporting-Issues.md) |
+| App or display restarted (HA lost the connection, the app reported no drop afterwards) | Crash, restart by hand, reinstall, power cut | Restarted it yourself? Ignore the repair. Otherwise diagnostics + [report](Reporting-Issues.md) |
 | No pattern | unknown | Check Wi-Fi signal and power supply; diagnostics + report if it continues |
 
 ## Where to see the drops

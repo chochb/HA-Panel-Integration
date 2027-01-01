@@ -7,6 +7,7 @@ HA Panel controlla in background la connessione di ogni display a Home Assistant
 - Da **5 interruzioni in 24 ore** su un display.
 - Scompare da sola quando sono meno di 3 in 24 ore.
 - **I riavvii di Home Assistant non contano** (tutti i display si riconnettono, è normale), né le installazioni o gli aggiornamenti dell'app.
+- La riparazione mostra lo schema e le ultime interruzioni con ora, durata, causa e motivo.
 
 ## Cause probabili
 
@@ -19,6 +20,7 @@ HA Panel deduce la causa dallo schema delle interruzioni. Non può vedere dentro
 | Più display contemporaneamente | Rete (router, access point, switch) o Home Assistant occupato | Registro di router/access point, backup/aggiornamenti in HA, alimentazione della rete |
 | Segnale Wi-Fi debole (sotto −75 dBm) | Ricezione Wi-Fi al display | Access point più vicino o aggiuntivo, i 2,4 GHz arrivano più lontano |
 | L'app si è bloccata o riavviata | Arresto anomalo | Scaricare la diagnostica e [segnalare il problema](Reporting-Issues.md) |
+| App o display riavviati (HA ha perso la connessione, l'app non ha segnalato interruzioni dopo) | Arresto, riavvio manuale, reinstallazione, blackout | Riavviato da te? Ignora la riparazione. Altrimenti diagnostica + [segnala](Reporting-Issues.md) |
 | Nessuno schema | sconosciuta | Controllare segnale Wi-Fi e alimentazione; diagnostica + segnalazione se continua |
 
 ## Dove vedere le interruzioni
