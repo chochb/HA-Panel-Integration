@@ -56,7 +56,7 @@ WEAK_RSSI = -75  # dBm
 FIXED_WAKE = (3, 4, 2)  # App-Version mit dem Aufwach-Fix (3.4.2b2)
 UPDATE_S = 900.0  # Abbrüche so lange vor der Rückkehr mit neuer App-Version gehören zur Installation
 SETTLE_S = 180.0  # so lange nach der Rückkehr muss die App ihren Abbruch gemeldet haben, sonst gilt sie als neu gestartet
-CAUSES = ("crash", "app_restart", "network", "wake", "signal", "other")
+CAUSES = ("crash", "app_restart", "roaming", "network", "wake", "signal", "other")
 
 
 def _ver(v: Any) -> tuple[int, ...]:
@@ -101,6 +101,9 @@ def classify(ev: dict[str, Any], now: float | None = None) -> str:
             and (now or time.time()) - ev["t"] - off > SETTLE_S):
         # ab 3.3.2: HA verlor die Verbindung, die App meldete danach keinen Abbruch → sie (oder das Display) startete neu
         return "app_restart"
+    if ev.get("ap") and ev.get("ap_after") and ev["ap"] != ev["ap_after"]:
+        # ab 3.3.3: anderer Access Point nach dem Abbruch (App ab 3.4.11) = Roaming
+        return "roaming"
     if ev.get("peers"):
         return "network"
     since = ev.get("since_on")
@@ -286,6 +289,13 @@ class ConnWatch:
         rssi = drop.get("rssi")
         if isinstance(rssi, (int, float)) and -127 < rssi < 0:
             ev["rssi"] = rssi
+        # ab 3.3.3 (App 3.4.11): Band, Geschwindigkeit, Access Point (Hash) vor und nach dem Abbruch
+        for key in ("band", "link_mbps"):
+            if isinstance(drop.get(key), (int, float)) and drop[key] > 0:
+                ev[key] = drop[key]
+        for key in ("ap", "ap_after"):
+            if isinstance(drop.get(key), str) and 0 < len(drop[key]) <= 16:
+                ev[key] = drop[key]
         if reason:
             ev["reason"] = reason
         if isinstance(off, (int, float)):
@@ -389,21 +399,21 @@ def get(hass: HomeAssistant) -> ConnWatch | None:
 
 # ab 3.3.2: Befund in der Reparatur konkret (Muster + Zeitpunkte); Texte der Ursachen je Sprache
 LABELS: dict[str, dict[str, str]] = {
-    "en": {"crash": "app crashed", "app_restart": "app or display restarted", "network": "several displays at once",
+    "en": {"roaming": "access point changed (roaming)", "crash": "app crashed", "app_restart": "app or display restarted", "network": "several displays at once",
            "wake": "shortly after screen on", "signal": "weak Wi-Fi", "other": "no pattern", "more": "more"},
-    "de": {"crash": "App abgestürzt", "app_restart": "App oder Display neu gestartet", "network": "mehrere Displays gleichzeitig",
+    "de": {"roaming": "Access Point gewechselt (Roaming)", "crash": "App abgestürzt", "app_restart": "App oder Display neu gestartet", "network": "mehrere Displays gleichzeitig",
            "wake": "kurz nach Bildschirm an", "signal": "schwaches WLAN", "other": "kein Muster", "more": "weitere"},
-    "fr": {"crash": "app plantée", "app_restart": "app ou écran redémarré", "network": "plusieurs écrans à la fois",
+    "fr": {"roaming": "point d'accès changé (roaming)", "crash": "app plantée", "app_restart": "app ou écran redémarré", "network": "plusieurs écrans à la fois",
            "wake": "peu après l'allumage", "signal": "Wi-Fi faible", "other": "aucun schéma", "more": "autres"},
-    "nl": {"crash": "app gecrasht", "app_restart": "app of display herstart", "network": "meerdere displays tegelijk",
+    "nl": {"roaming": "access point gewisseld (roaming)", "crash": "app gecrasht", "app_restart": "app of display herstart", "network": "meerdere displays tegelijk",
            "wake": "kort na scherm aan", "signal": "zwakke wifi", "other": "geen patroon", "more": "meer"},
-    "es": {"crash": "la app se cerró", "app_restart": "app o pantalla reiniciada", "network": "varias pantallas a la vez",
+    "es": {"roaming": "cambio de punto de acceso (roaming)", "crash": "la app se cerró", "app_restart": "app o pantalla reiniciada", "network": "varias pantallas a la vez",
            "wake": "poco después de encender", "signal": "Wi-Fi débil", "other": "sin patrón", "more": "más"},
-    "it": {"crash": "app bloccata", "app_restart": "app o display riavviati", "network": "più display insieme",
+    "it": {"roaming": "access point cambiato (roaming)", "crash": "app bloccata", "app_restart": "app o display riavviati", "network": "più display insieme",
            "wake": "poco dopo l'accensione", "signal": "Wi-Fi debole", "other": "nessuno schema", "more": "altre"},
-    "pl": {"crash": "awaria aplikacji", "app_restart": "restart aplikacji lub wyświetlacza", "network": "kilka wyświetlaczy naraz",
+    "pl": {"roaming": "zmiana punktu dostępowego (roaming)", "crash": "awaria aplikacji", "app_restart": "restart aplikacji lub wyświetlacza", "network": "kilka wyświetlaczy naraz",
            "wake": "krótko po włączeniu ekranu", "signal": "słabe Wi-Fi", "other": "brak wzorca", "more": "więcej"},
-    "sk": {"crash": "pád aplikácie", "app_restart": "reštart aplikácie alebo displeja", "network": "viac displejov naraz",
+    "sk": {"roaming": "zmena prístupového bodu (roaming)", "crash": "pád aplikácie", "app_restart": "reštart aplikácie alebo displeja", "network": "viac displejov naraz",
            "wake": "krátko po zapnutí obrazovky", "signal": "slabá Wi-Fi", "other": "žiadny vzor", "more": "ďalšie"},
 }
 MAX_DETAILS = 8
@@ -431,6 +441,8 @@ def describe(s: dict[str, Any], lang: str) -> tuple[str, str]:
             bits.append(str(e["reason"]))
         if isinstance(e.get("rssi"), (int, float)):
             bits.append(f"{round(e['rssi'])} dBm")
+        if isinstance(e.get("band"), (int, float)):
+            bits.append(f"{e['band']:g} GHz")
         lines.append("- " + " · ".join(bits))
     if len(events) > MAX_DETAILS:
         lines.append(f"- … +{len(events) - MAX_DETAILS} {lab['more']}")

@@ -894,6 +894,10 @@
     "conn_other": {
       "title": "{display}: la conexión se corta a menudo",
       "description": "HA Panel en {display} perdió la conexión con Home Assistant {count} veces en las últimas {hours} horas (última: {last}). Motivos más frecuentes: {reasons}.\n\n**Patrón:** {pattern}\n\n**Cortes (más recientes primero):**\n{details}\n\nNo se encontró un patrón claro (no al despertar, no en varias pantallas a la vez, sin cierre inesperado, sin señal débil).\n\n**Recomendaciones:**\n- Revisa la señal Wi-Fi y la alimentación de la pantalla.\n- Si continúa, descarga los diagnósticos de la pantalla y comunica el problema (ver *Más información*).\n- Compara las horas de arriba con lo que pasó entonces: app o pantalla reiniciada, router o punto de acceso reiniciado, corte de luz.\n\nEsta reparación desaparece sola cuando la conexión vuelve a ser estable. HA Panel solo deduce la causa del patrón; no puede ver dentro de tu Wi-Fi. Los diagnósticos de la pantalla listan cada corte con su hora."
+    },
+    "conn_roaming": {
+      "title": "{display}: la conexión se corta a menudo",
+      "description": "HA Panel en {display} perdió la conexión con Home Assistant {count} veces en las últimas {hours} horas (última: {last}). Motivos más frecuentes: {reasons}.\n\n**Patrón:** {pattern}\n\n**Cortes (más recientes primero):**\n{details}\n\nLa mayoría ocurrieron mientras la pantalla cambiaba a otro punto de acceso (roaming): antes del corte estaba conectada a un punto de acceso distinto que después.\n\n**Recomendaciones:**\n- Revisa el Wi-Fi en el lugar de la pantalla: dos puntos de acceso con señal parecida la hacen cambiar una y otra vez.\n- Baja la potencia del punto de acceso más lejano o, como prueba, desactiva el roaming rápido/band steering para este dispositivo.\n- Un punto de acceso fijo para la pantalla (si tu sistema lo permite) evita el cambio.\n\nEsta reparación desaparece sola cuando la conexión vuelve a ser estable. HA Panel solo deduce la causa del patrón; no puede ver dentro de tu Wi-Fi. Los diagnósticos de la pantalla listan cada corte con su hora."
     }
   },
   "exceptions": {

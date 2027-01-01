@@ -894,6 +894,10 @@
     "conn_other": {
       "title": "{display}: la connessione cade spesso",
       "description": "HA Panel su {display} ha perso la connessione a Home Assistant {count} volte nelle ultime {hours} ore (ultima: {last}). Motivi più frequenti: {reasons}.\n\n**Schema:** {pattern}\n\n**Interruzioni (più recenti prima):**\n{details}\n\nNon è stato trovato uno schema chiaro (non al risveglio, non su più display insieme, nessun arresto anomalo, nessun segnale debole).\n\n**Consigli:**\n- Controlla il segnale Wi-Fi e l'alimentazione del display.\n- Se continua, scarica la diagnostica del display e segnala il problema (vedi *Ulteriori informazioni*).\n- Confronta gli orari sopra con ciò che è successo: app o display riavviati, router o access point riavviati, blackout.\n\nQuesta riparazione scompare da sola quando la connessione torna stabile. HA Panel deduce la causa solo dallo schema: non può vedere dentro il tuo Wi-Fi. La diagnostica del display elenca ogni interruzione con l'orario."
+    },
+    "conn_roaming": {
+      "title": "{display}: la connessione cade spesso",
+      "description": "HA Panel su {display} ha perso la connessione a Home Assistant {count} volte nelle ultime {hours} ore (ultima: {last}). Motivi più frequenti: {reasons}.\n\n**Schema:** {pattern}\n\n**Interruzioni (più recenti prima):**\n{details}\n\nLa maggior parte è avvenuta mentre il display passava a un altro access point (roaming): prima dell'interruzione era collegato a un access point diverso da quello dopo.\n\n**Consigli:**\n- Controlla il Wi-Fi nel punto del display: due access point con segnale simile lo fanno passare avanti e indietro.\n- Riduci la potenza dell'access point più lontano o, come prova, disattiva il roaming veloce/band steering per questo dispositivo.\n- Un access point fisso per il display (se il tuo sistema lo consente) evita il cambio.\n\nQuesta riparazione scompare da sola quando la connessione torna stabile. HA Panel deduce la causa solo dallo schema: non può vedere dentro il tuo Wi-Fi. La diagnostica del display elenca ogni interruzione con l'orario."
     }
   },
   "exceptions": {

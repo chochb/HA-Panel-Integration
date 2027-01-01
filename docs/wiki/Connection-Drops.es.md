@@ -18,6 +18,7 @@ HA Panel deduce la causa del patrón de los cortes. No puede ver dentro de tu Wi
 | Poco después de encender la pantalla (en 60 s) | Ahorro de energía Wi-Fi con la pantalla apagada (p. ej. Shelly Wall Display X2i) | Mantener la app actualizada (desde 3.4.2 HA Panel comprueba la conexión nada más despertar); revisar el punto de acceso cercano |
 | App anterior a 3.4.2 | Problema conocido al despertar | Instalar la actualización de la app |
 | Varias pantallas a la vez | Red (router, punto de acceso, switch) o Home Assistant ocupado | Registro del router/punto de acceso, copias/actualizaciones en HA, alimentación de la red |
+| Otro punto de acceso tras el corte (app 3.4.11 o más) | Roaming entre dos puntos de acceso | Revisar el Wi-Fi en la pantalla, bajar la potencia del punto más lejano, roaming rápido/band steering desactivado como prueba |
 | Señal Wi-Fi débil (por debajo de −75 dBm) | Recepción Wi-Fi en la pantalla | Punto de acceso más cerca o adicional, 2,4 GHz llega más lejos |
 | La app se cerró o reinició | Cierre inesperado | Descargar diagnósticos y [comunicar el problema](Reporting-Issues.md) |
 | App o pantalla reiniciada (HA perdió la conexión, la app no informó de ningún corte después) | Cierre, reinicio manual, reinstalación, corte de luz | ¿La reiniciaste tú? Ignora la reparación. Si no, diagnósticos + [comunicar](Reporting-Issues.md) |

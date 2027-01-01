@@ -894,6 +894,10 @@
     "conn_other": {
       "title": "{display}: połączenie często się zrywa",
       "description": "HA Panel na {display} w ciągu ostatnich {hours} godzin stracił połączenie z Home Assistant {count} razy (ostatnio: {last}). Najczęstsze przyczyny: {reasons}.\n\n**Wzorzec:** {pattern}\n\n**Zerwania (najnowsze najpierw):**\n{details}\n\nNie znaleziono wyraźnego wzorca (nie po wybudzeniu, nie na kilku wyświetlaczach naraz, bez awarii, bez słabego sygnału).\n\n**Zalecenia:**\n- Sprawdź sygnał Wi-Fi i zasilanie wyświetlacza.\n- Jeśli to trwa, pobierz diagnostykę wyświetlacza i zgłoś problem (zobacz *Dowiedz się więcej*).\n- Porównaj powyższe godziny z tym, co się wtedy działo: restart aplikacji lub wyświetlacza, restart routera lub punktu dostępowego, zanik zasilania.\n\nTa naprawa zniknie sama, gdy połączenie znów będzie stabilne. HA Panel tylko wnioskuje przyczynę ze wzorca – nie widzi wnętrza Twojej sieci Wi-Fi. Diagnostyka wyświetlacza zawiera każde zerwanie z godziną."
+    },
+    "conn_roaming": {
+      "title": "{display}: połączenie często się zrywa",
+      "description": "HA Panel na {display} w ciągu ostatnich {hours} godzin stracił połączenie z Home Assistant {count} razy (ostatnio: {last}). Najczęstsze przyczyny: {reasons}.\n\n**Wzorzec:** {pattern}\n\n**Zerwania (najnowsze najpierw):**\n{details}\n\nWiększość nastąpiła, gdy wyświetlacz przełączał się na inny punkt dostępowy (roaming): przed zerwaniem był połączony z innym punktem niż po nim.\n\n**Zalecenia:**\n- Sprawdź Wi-Fi w miejscu wyświetlacza: dwa punkty dostępowe o podobnym sygnale powodują przełączanie tam i z powrotem.\n- Zmniejsz moc dalszego punktu dostępowego lub na próbę wyłącz szybki roaming/band steering dla tego urządzenia.\n- Stały punkt dostępowy dla wyświetlacza (jeśli system na to pozwala) zapobiega przełączaniu.\n\nTa naprawa zniknie sama, gdy połączenie znów będzie stabilne. HA Panel tylko wnioskuje przyczynę ze wzorca – nie widzi wnętrza Twojej sieci Wi-Fi. Diagnostyka wyświetlacza zawiera każde zerwanie z godziną."
     }
   },
   "exceptions": {

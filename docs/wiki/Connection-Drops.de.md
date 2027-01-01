@@ -18,6 +18,7 @@ HA Panel schließt die Ursache aus dem Muster der Abbrüche. In dein WLAN sieht 
 | Kurz nach „Bildschirm an“ (innerhalb 60 s) | WLAN-Stromsparen des Displays bei Bildschirm aus (z. B. Shelly Wall Display X2i) | App aktuell halten (ab 3.4.2 prüft HA Panel die Verbindung gleich nach dem Aufwachen und verbindet sich in Sekunden neu); Access Point in der Nähe prüfen |
 | App älter als 3.4.2 | Bekanntes Problem nach dem Aufwachen | App-Update installieren |
 | Mehrere Displays gleichzeitig | Netzwerk (Router, Access Point, Switch) oder ausgelastetes Home Assistant | Protokoll von Router/Access Point zu diesen Zeiten, Sicherungen/Updates in HA, Stromversorgung der Netzwerkgeräte |
+| Anderer Access Point nach dem Abbruch (App ab 3.4.11) | Roaming zwischen zwei Access Points | WLAN am Display prüfen, Sendeleistung des entfernteren Access Points senken, zum Test schnelles Roaming/Band-Steering aus |
 | Schwacher WLAN-Empfang (unter −75 dBm) | WLAN-Empfang am Display | Access Point näher oder zusätzlich, 2,4 GHz reicht weiter |
 | App abgestürzt oder neu gestartet | Absturz | Diagnose herunterladen und [Fehler melden](Reporting-Issues.md) |
 | App oder Display neu gestartet (HA verlor die Verbindung, die App meldete danach keinen Abbruch) | Absturz, Neustart von Hand, Neuinstallation, Stromausfall | Selbst neu gestartet? Reparatur ignorieren. Sonst Diagnose + [melden](Reporting-Issues.md) |

@@ -18,6 +18,7 @@ HA Panel déduit la cause du schéma des coupures. Il ne voit pas à l'intérieu
 | Peu après l'allumage de l'écran (sous 60 s) | Économie d'énergie Wi-Fi de l'écran éteint (p. ex. Shelly Wall Display X2i) | Garder l'app à jour (depuis 3.4.2, HA Panel vérifie la connexion dès le réveil) ; vérifier le point d'accès proche |
 | App antérieure à 3.4.2 | Problème connu au réveil | Installer la mise à jour de l'app |
 | Plusieurs écrans en même temps | Réseau (routeur, point d'accès, switch) ou Home Assistant surchargé | Journal du routeur/point d'accès, sauvegardes/mises à jour dans HA, alimentation du réseau |
+| Autre point d'accès après la coupure (app 3.4.11 ou plus) | Roaming entre deux points d'accès | Vérifier le Wi-Fi à l'écran, baisser la puissance du point d'accès le plus éloigné, roaming rapide/band steering désactivé pour tester |
 | Signal Wi-Fi faible (sous −75 dBm) | Réception Wi-Fi à l'écran | Point d'accès plus proche ou supplémentaire, le 2,4 GHz porte plus loin |
 | L'app a planté ou redémarré | Plantage | Télécharger les diagnostics et [signaler le problème](Reporting-Issues.md) |
 | App ou écran redémarré (HA a perdu la connexion, l'app n'a signalé aucune coupure ensuite) | Plantage, redémarrage manuel, réinstallation, coupure de courant | Redémarré vous-même ? Ignorer la réparation. Sinon diagnostics + [signaler](Reporting-Issues.md) |

@@ -894,6 +894,10 @@
     "conn_other": {
       "title": "{display}: Verbindung bricht oft ab",
       "description": "HA Panel auf {display} hat in den letzten {hours} Stunden {count}-mal die Verbindung zu Home Assistant verloren (zuletzt: {last}). Häufigste Gründe: {reasons}.\n\n**Muster:** {pattern}\n\n**Abbrüche (neueste zuerst):**\n{details}\n\nEs ist kein klares Muster erkennbar (nicht nach dem Aufwachen, nicht an mehreren Displays zugleich, kein Absturz, kein schwacher Empfang).\n\n**Empfehlungen:**\n- WLAN-Empfang und Stromversorgung des Displays prüfen.\n- Hält es an, die Diagnose des Displays herunterladen und das Problem melden (siehe *Mehr erfahren*).\n- Die Zeiten oben mit dem abgleichen, was da passiert ist: App oder Display neu gestartet, Router oder Access Point neu gestartet, Stromausfall.\n\nDiese Reparatur verschwindet von selbst, sobald die Verbindung wieder stabil ist. HA Panel schließt die Ursache nur aus dem Muster – in dein WLAN sieht es nicht hinein. Die Diagnose des Displays listet jeden Abbruch mit Uhrzeit."
+    },
+    "conn_roaming": {
+      "title": "{display}: Verbindung bricht oft ab",
+      "description": "HA Panel auf {display} hat in den letzten {hours} Stunden {count}-mal die Verbindung zu Home Assistant verloren (zuletzt: {last}). Häufigste Gründe: {reasons}.\n\n**Muster:** {pattern}\n\n**Abbrüche (neueste zuerst):**\n{details}\n\nDie meisten passierten, während das Display zu einem anderen Access Point wechselte (Roaming): vor dem Abbruch war es mit einem anderen Access Point verbunden als danach.\n\n**Empfehlungen:**\n- WLAN am Ort des Displays prüfen: zwei Access Points mit ähnlichem Empfang lassen es hin- und herwechseln.\n- Sendeleistung des weiter entfernten Access Points senken oder zum Test schnelles Roaming/Band-Steering für dieses Gerät abschalten.\n- Ein fester Access Point für das Display (falls dein System das anbietet) verhindert den Wechsel.\n\nDiese Reparatur verschwindet von selbst, sobald die Verbindung wieder stabil ist. HA Panel schließt die Ursache nur aus dem Muster – in dein WLAN sieht es nicht hinein. Die Diagnose des Displays listet jeden Abbruch mit Uhrzeit."
     }
   },
   "exceptions": {

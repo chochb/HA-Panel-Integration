@@ -2,6 +2,17 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.3b1
+
+Beta. Based on 3.3.2. The Wi-Fi details need app 3.4.11b1; with older apps everything works as in 3.3.2.
+
+### Improvements
+
+- **Connection analysis, roaming:** the app (3.4.11b1 or newer) reports the Wi-Fi band, link speed and access point before and after every drop. If the display was connected to a different access point afterwards, the drop counts as *roaming*; the repair then names it as the cause and recommends what to check (two access points with a similar signal, transmit power, fast roaming/band steering). The list of drops in the repair also shows the band.
+- Wiki *Connection drops*: new row for roaming (7 languages).
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
 ## 3.3.2
 
 **Happy New Year!** – *Users and modes on every display, setup wizards, a rebuilt settings page and a connection check.*

@@ -894,6 +894,10 @@
     "conn_other": {
       "title": "{display}: connection drops often",
       "description": "HA Panel on {display} lost the connection to Home Assistant {count} times in the last {hours} hours (last: {last}). Most frequent reasons: {reasons}.\n\n**Pattern:** {pattern}\n\n**Drops (newest first):**\n{details}\n\nNo clear pattern was found (not after waking up, not on several displays at once, no crash, no weak signal).\n\n**Recommendations:**\n- Check the Wi-Fi signal and the power supply of the display.\n- If it continues, download the diagnostics of the display and report the problem (see *Learn more*).\n- Compare the times above with what happened then: app or display restarted, router or access point restarted, power cut.\n\nThis repair disappears by itself once the connection is stable again. HA Panel only guesses the cause from the pattern – it cannot see inside your Wi-Fi. The diagnostics of the display list every drop with its time."
+    },
+    "conn_roaming": {
+      "title": "{display}: connection drops often",
+      "description": "HA Panel on {display} lost the connection to Home Assistant {count} times in the last {hours} hours (last: {last}). Most frequent reasons: {reasons}.\n\n**Pattern:** {pattern}\n\n**Drops (newest first):**\n{details}\n\nMost of them happened while the display switched to another access point (roaming): before the drop it was connected to a different access point than afterwards.\n\n**Recommendations:**\n- Check the Wi-Fi at the place of the display: two access points with a similar signal make it switch back and forth.\n- Lower the transmit power of the access point that is further away, or turn off fast roaming/band steering for this device as a test.\n- A fixed access point for the display (if your system offers it) prevents the switch.\n\nThis repair disappears by itself once the connection is stable again. HA Panel only guesses the cause from the pattern – it cannot see inside your Wi-Fi. The diagnostics of the display list every drop with its time."
     }
   },
   "exceptions": {

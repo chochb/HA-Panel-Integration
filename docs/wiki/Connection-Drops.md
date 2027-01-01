@@ -18,6 +18,7 @@ HA Panel guesses the cause from the pattern of the drops. It cannot look inside 
 | Shortly after "screen on" (within 60 s) | Wi-Fi power saving of the display while the screen is off (e.g. Shelly Wall Display X2i) | Keep the app up to date (from 3.4.2 HA Panel checks the connection right after waking up and reconnects within seconds); check the access point near the display |
 | App older than 3.4.2 | Known problem after waking up | Install the app update |
 | Several displays at the same time | Network (router, access point, switch) or a busy Home Assistant | Router/access point log at these times, backups/updates in HA, power supply of the network devices |
+| Different access point after the drop (app 3.4.11 or newer) | Roaming between two access points | Check Wi-Fi at the display, lower the transmit power of the farther access point, fast roaming/band steering off as a test |
 | Weak Wi-Fi signal (below −75 dBm) | Wi-Fi reception at the display | Access point closer or an additional one, 2.4 GHz reaches further |
 | App crashed or was restarted | Crash | Download the diagnostics and [report the problem](Reporting-Issues.md) |
 | App or display restarted (HA lost the connection, the app reported no drop afterwards) | Crash, restart by hand, reinstall, power cut | Restarted it yourself? Ignore the repair. Otherwise diagnostics + [report](Reporting-Issues.md) |

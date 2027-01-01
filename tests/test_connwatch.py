@@ -185,3 +185,18 @@ async def test_selfcheck_item(hass: HomeAssistant) -> None:
     s = w.summary("bad")
     pattern, _ = connwatch.describe(s, "de")
     assert s["count"] == connwatch.THRESHOLD and pattern == f"{connwatch.THRESHOLD}× schwaches WLAN"
+
+
+async def test_roaming(hass: HomeAssistant) -> None:
+    w = _watch(hass)
+    hass.config.language = "de"
+    now = time.time()
+    for i in range(connwatch.THRESHOLD):
+        t = now - 6000 + i * 300
+        w.dropped("bad", t)
+        w.back("bad", t + 6)
+        w.app_drop("bad", {"at": t + 1, "reason": "Fehler: timeout", "band": 5, "link_mbps": 433, "ap": "a1b2c3", "ap_after": "d4e5f6"})
+    issue = _issue(hass)
+    assert issue is not None and issue.translation_key == "conn_roaming"
+    assert "5 GHz" in issue.translation_placeholders["details"]
+    assert "Roaming" in issue.translation_placeholders["pattern"]

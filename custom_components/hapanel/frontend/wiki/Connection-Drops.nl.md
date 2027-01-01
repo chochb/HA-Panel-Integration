@@ -18,6 +18,7 @@ HA Panel leidt de oorzaak af uit het patroon. Het kan niet in je wifi kijken –
 | Kort na "scherm aan" (binnen 60 s) | Wifi-energiebesparing van het display bij scherm uit (bijv. Shelly Wall Display X2i) | App up-to-date houden (vanaf 3.4.2 controleert HA Panel de verbinding direct na het ontwaken); access point in de buurt controleren |
 | App ouder dan 3.4.2 | Bekend probleem na het ontwaken | App-update installeren |
 | Meerdere displays tegelijk | Netwerk (router, access point, switch) of een druk Home Assistant | Logboek van router/access point, back-ups/updates in HA, voeding van netwerkapparaten |
+| Ander access point na de onderbreking (app 3.4.11 of nieuwer) | Roaming tussen twee access points | Wifi bij het display controleren, zendvermogen van het verdere access point verlagen, snel roamen/band steering als test uit |
 | Zwak wifi-signaal (onder −75 dBm) | Wifi-ontvangst bij het display | Access point dichterbij of extra, 2,4 GHz reikt verder |
 | App gecrasht of herstart | Crash | Diagnose downloaden en [probleem melden](Reporting-Issues.md) |
 | App of display herstart (HA verloor de verbinding, de app meldde daarna geen onderbreking) | Crash, handmatige herstart, herinstallatie, stroomstoring | Zelf herstart? Reparatie negeren. Anders diagnose + [melden](Reporting-Issues.md) |

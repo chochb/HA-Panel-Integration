@@ -894,6 +894,10 @@
     "conn_other": {
       "title": "{display}: verbinding valt vaak weg",
       "description": "HA Panel op {display} verloor de afgelopen {hours} uur {count} keer de verbinding met Home Assistant (laatst: {last}). Meest voorkomende redenen: {reasons}.\n\n**Patroon:** {pattern}\n\n**Onderbrekingen (nieuwste eerst):**\n{details}\n\nEr is geen duidelijk patroon gevonden (niet na het ontwaken, niet op meerdere displays tegelijk, geen crash, geen zwak signaal).\n\n**Aanbevelingen:**\n- Controleer het wifi-signaal en de voeding van het display.\n- Blijft het gebeuren, download dan de diagnose van het display en meld het probleem (zie *Meer informatie*).\n- Vergelijk de tijden hierboven met wat er toen gebeurde: app of display herstart, router of access point herstart, stroomstoring.\n\nDeze reparatie verdwijnt vanzelf zodra de verbinding weer stabiel is. HA Panel leidt de oorzaak alleen af uit het patroon – het kan niet in je wifi kijken. De diagnose van het display toont elke onderbreking met tijdstip."
+    },
+    "conn_roaming": {
+      "title": "{display}: verbinding valt vaak weg",
+      "description": "HA Panel op {display} verloor de afgelopen {hours} uur {count} keer de verbinding met Home Assistant (laatst: {last}). Meest voorkomende redenen: {reasons}.\n\n**Patroon:** {pattern}\n\n**Onderbrekingen (nieuwste eerst):**\n{details}\n\nDe meeste gebeurden terwijl het display naar een ander access point wisselde (roaming): vóór de onderbreking was het met een ander access point verbonden dan erna.\n\n**Aanbevelingen:**\n- Controleer de wifi op de plek van het display: twee access points met een vergelijkbaar signaal laten het heen en weer wisselen.\n- Verlaag het zendvermogen van het verder gelegen access point of schakel als test snel roamen/band steering voor dit apparaat uit.\n- Een vast access point voor het display (als je systeem dat biedt) voorkomt het wisselen.\n\nDeze reparatie verdwijnt vanzelf zodra de verbinding weer stabiel is. HA Panel leidt de oorzaak alleen af uit het patroon – het kan niet in je wifi kijken. De diagnose van het display toont elke onderbreking met tijdstip."
     }
   },
   "exceptions": {

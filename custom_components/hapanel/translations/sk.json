@@ -894,6 +894,10 @@
     "conn_other": {
       "title": "{display}: spojenie často vypadáva",
       "description": "HA Panel na {display} za posledných {hours} hodín {count}-krát stratil spojenie s Home Assistant (naposledy: {last}). Najčastejšie dôvody: {reasons}.\n\n**Vzor:** {pattern}\n\n**Výpadky (najnovšie prvé):**\n{details}\n\nNenašiel sa jasný vzor (nie po prebudení, nie na viacerých displejoch naraz, žiadny pád, žiadny slabý signál).\n\n**Odporúčania:**\n- Skontrolujte signál Wi-Fi a napájanie displeja.\n- Ak to pretrváva, stiahnite diagnostiku displeja a nahláste problém (pozri *Viac informácií*).\n- Porovnajte časy vyššie s tým, čo sa vtedy dialo: reštart aplikácie alebo displeja, reštart routera alebo prístupového bodu, výpadok prúdu.\n\nTáto oprava zmizne sama, keď bude spojenie opäť stabilné. HA Panel príčinu len odhaduje zo vzoru – do vašej Wi-Fi nevidí. Diagnostika displeja obsahuje každý výpadok s časom."
+    },
+    "conn_roaming": {
+      "title": "{display}: spojenie často vypadáva",
+      "description": "HA Panel na {display} za posledných {hours} hodín {count}-krát stratil spojenie s Home Assistant (naposledy: {last}). Najčastejšie dôvody: {reasons}.\n\n**Vzor:** {pattern}\n\n**Výpadky (najnovšie prvé):**\n{details}\n\nVäčšina nastala, keď sa displej prepínal na iný prístupový bod (roaming): pred výpadkom bol pripojený k inému prístupovému bodu ako potom.\n\n**Odporúčania:**\n- Skontrolujte Wi-Fi v mieste displeja: dva prístupové body s podobným signálom ho nechajú prepínať tam a späť.\n- Znížte vysielací výkon vzdialenejšieho prístupového bodu alebo na skúšku vypnite rýchly roaming/band steering pre toto zariadenie.\n- Pevný prístupový bod pre displej (ak to váš systém umožňuje) zabráni prepínaniu.\n\nTáto oprava zmizne sama, keď bude spojenie opäť stabilné. HA Panel príčinu len odhaduje zo vzoru – do vašej Wi-Fi nevidí. Diagnostika displeja obsahuje každý výpadok s časom."
     }
   },
   "exceptions": {

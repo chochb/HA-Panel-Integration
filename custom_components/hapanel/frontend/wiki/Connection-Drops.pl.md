@@ -18,6 +18,7 @@ HA Panel wnioskuje przyczynę ze wzorca zerwań. Nie widzi wnętrza Twojej sieci
 | Krótko po włączeniu ekranu (do 60 s) | Oszczędzanie energii Wi-Fi przy wyłączonym ekranie (np. Shelly Wall Display X2i) | Aktualizować aplikację (od 3.4.2 HA Panel sprawdza połączenie zaraz po wybudzeniu); sprawdzić pobliski punkt dostępowy |
 | Aplikacja starsza niż 3.4.2 | Znany problem po wybudzeniu | Zainstalować aktualizację aplikacji |
 | Kilka wyświetlaczy naraz | Sieć (router, punkt dostępowy, switch) lub obciążony Home Assistant | Dziennik routera/punktu dostępowego, kopie/aktualizacje w HA, zasilanie sieci |
+| Inny punkt dostępowy po zerwaniu (aplikacja od 3.4.11) | Roaming między dwoma punktami dostępowymi | Sprawdzić Wi-Fi przy wyświetlaczu, zmniejszyć moc dalszego punktu, na próbę wyłączyć szybki roaming/band steering |
 | Słaby sygnał Wi-Fi (poniżej −75 dBm) | Odbiór Wi-Fi przy wyświetlaczu | Punkt dostępowy bliżej lub dodatkowy, 2,4 GHz sięga dalej |
 | Aplikacja uległa awarii lub restartowi | Awaria | Pobrać diagnostykę i [zgłosić problem](Reporting-Issues.md) |
 | Restart aplikacji lub wyświetlacza (HA straciło połączenie, aplikacja nie zgłosiła potem zerwania) | Awaria, ręczny restart, ponowna instalacja, zanik zasilania | Sam restartowałeś? Zignoruj naprawę. W przeciwnym razie diagnostyka + [zgłoszenie](Reporting-Issues.md) |

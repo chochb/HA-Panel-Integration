@@ -18,6 +18,7 @@ HA Panel deduce la causa dallo schema delle interruzioni. Non può vedere dentro
 | Poco dopo l'accensione dello schermo (entro 60 s) | Risparmio energetico Wi-Fi a schermo spento (es. Shelly Wall Display X2i) | Tenere aggiornata l'app (dalla 3.4.2 HA Panel controlla la connessione subito dopo il risveglio); controllare l'access point vicino |
 | App precedente alla 3.4.2 | Problema noto al risveglio | Installare l'aggiornamento dell'app |
 | Più display contemporaneamente | Rete (router, access point, switch) o Home Assistant occupato | Registro di router/access point, backup/aggiornamenti in HA, alimentazione della rete |
+| Access point diverso dopo l'interruzione (app 3.4.11 o successiva) | Roaming tra due access point | Controllare il Wi-Fi al display, ridurre la potenza dell'access point più lontano, roaming veloce/band steering disattivato come prova |
 | Segnale Wi-Fi debole (sotto −75 dBm) | Ricezione Wi-Fi al display | Access point più vicino o aggiuntivo, i 2,4 GHz arrivano più lontano |
 | L'app si è bloccata o riavviata | Arresto anomalo | Scaricare la diagnostica e [segnalare il problema](Reporting-Issues.md) |
 | App o display riavviati (HA ha perso la connessione, l'app non ha segnalato interruzioni dopo) | Arresto, riavvio manuale, reinstallazione, blackout | Riavviato da te? Ignora la riparazione. Altrimenti diagnostica + [segnala](Reporting-Issues.md) |
