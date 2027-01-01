@@ -10,6 +10,7 @@ Lo que la pantalla aporta además del panel: hardware (relés, sensores, botones
 2. **Relés y entradas**: desactivar lo que no está conectado; sus entidades desaparecen.
 3. **Sensores y cámara**: luz, proximidad, temperatura (con corrección), cámara en tabletas.
 4. **Bluetooth**: proxy Bluetooth; después añadir el dispositivo ESPHome que HA descubre.
+5. **Reproductor de música (Sendspin)**: la pantalla se convierte en un reproductor de Music Assistant.
 
 ![Área Asistente de voz en HA Panel](../images/wiki/voice-setup.es.jpg)
 
@@ -94,5 +95,18 @@ HA Panel cambia solo: su propio satélite y entidades de asistente se eliminan y
 <summary>LED de los botones (Wall Display XL)</summary>
 
 Cada uno de los cuatro botones tiene un LED, *LED del botón 1* … *LED del botón 4* (de arriba abajo), como interruptores en HA, p. ej. para mostrar que una luz o la alarma está activa.
+
+</details>
+
+<details><summary>Reproductor de música (Sendspin)</summary>
+
+Desde la app 3.4.11b2 y la integración 3.3.3b3, la pantalla puede reproducir música de [Music Assistant](https://www.music-assistant.io/) como reproductor **Sendspin**, sincronizada con tus otros reproductores Sendspin.
+
+1. **HA Panel** › pantalla › área **Hardware y presencia** › tarjeta *Reproductor de música (Sendspin)* › **Reproductor de música** activado.
+2. La pantalla encuentra Music Assistant sola. Si no, introduce la dirección en **Servidor**, p. ej. `192.168.1.5:8927`.
+3. **Emparejamiento:** en Music Assistant elige *Emparejar* en el nuevo reproductor e introduce el **token de emparejamiento** de la tarjeta (botón *Copiar*). O activa **Permitir sin emparejar**: cualquier servidor Sendspin de tu red podrá usar la pantalla.
+4. El reproductor aparece en Music Assistant (y como `media_player` en HA) con el nombre de la pantalla.
+
+Mientras el asistente de voz escucha o responde, la música se silencia y vuelve después. El reproductor usa poca memoria (unos 17 MB más en reposo) y no retiene el foco de audio mientras no suena nada. Estado en la pantalla: *Ajustes › Conexión › Reproductor de música*.
 
 </details>

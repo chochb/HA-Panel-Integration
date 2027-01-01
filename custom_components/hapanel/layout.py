@@ -23,6 +23,7 @@ from .ha_compat import display_device
 PANEL_ONLY = (
     "adb", "restart_app", "reboot", "auto_brightness", "wake_on_touch", "screen_saver_delay",
     "lux_dark", "lux_bright", "dashboard", "reset_ignored", "problems", "home_on_wake", "theme_mode", "bt_proxy",
+    "sendspin",  # ab 3.3.3b2: Sendspin-Player (App ab 3.4.11b2)
     "update_channel",  # ab 0.57.0: Beta-Kanal je Display
     "proximity_action",  # ab 0.58.0 (HP-098): ersetzt in der Seitenleiste wake_on_proximity
     # ab 0.59.0 (Bildschirmlogik neu): Automatisch ausschalten, Bei Mitteilung; Steuerung Display (Licht) und
@@ -156,6 +157,8 @@ def _entity(hass: HomeAssistant, hub: Any, dev_id: str, key: str):
         domain, ent = "switch", switch.AdbSwitch(hub, dev_id)
     elif key == "bt_proxy":  # ab 0.54.0 (HP-095)
         domain, ent = "switch", switch.BtProxySwitch(hub, dev_id)
+    elif key == "sendspin":  # ab 3.3.3b2
+        domain, ent = "switch", switch.SendspinSwitch(hub, dev_id)
     elif key in {k for _, k, _ in switch.SCREEN_SWITCHES}:
         setting, _, icon = next(d for d in switch.SCREEN_SWITCHES if d[1] == key)
         domain, ent = "switch", switch.ScreenSwitch(hub, dev_id, setting, key, icon)

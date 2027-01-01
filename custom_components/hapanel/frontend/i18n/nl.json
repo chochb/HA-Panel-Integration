@@ -2162,5 +2162,22 @@
   "Bildschirm und Mitteilungen richten sich danach, ob jemand da ist.": "Scherm en meldingen richten zich naar of er iemand is.",
   "Empfohlen ist, was dieses Display kann und noch nicht nutzt. Alles lässt sich auch später über Übersicht › Einrichten starten.": "Aanbevolen is wat dit display kan en nog niet gebruikt. Alles kan ook later via Overzicht › Instellen worden gestart.",
   "Empfohlen": "Aanbevolen",
-  "Weiter mit „{0}“": "Verder met ‘{0}’"
+  "Weiter mit „{0}“": "Verder met ‘{0}’",
+  "Musik-Player (Sendspin)": "Muziekspeler (Sendspin)",
+  "Braucht App 3.4.11b2 oder neuer.": "Vereist app 3.4.11b2 of nieuwer.",
+  "Display nicht verbunden": "Display niet verbonden",
+  "startet …": "start …",
+  "Musik-Player": "Muziekspeler",
+  "Das Display erscheint in Music Assistant als Sendspin-Player und spielt synchron mit anderen Sendspin-Playern. Während der Sprachassistent zuhört oder antwortet, ist die Musik stumm.": "Het display verschijnt in Music Assistant als Sendspin-speler en speelt synchroon met andere Sendspin-spelers. Muziek is gedempt terwijl de spraakassistent luistert of antwoordt.",
+  "Ohne Kopplung zulassen": "Toestaan zonder koppelen",
+  "An: jeder Sendspin-Server im Heimnetz darf das Display nutzen. Aus: einmal in Music Assistant mit dem Kopplungs-Token verbinden.": "Aan: elke Sendspin-server in het thuisnetwerk mag het display gebruiken. Uit: eenmalig in Music Assistant verbinden met het koppeltoken.",
+  "Kopiert": "Gekopieerd",
+  "Kopieren": "Kopiëren",
+  "Kopplungs-Token": "Koppeltoken",
+  "In Music Assistant beim Player „Koppeln“ wählen und dieses Token eintragen.": "Kies in Music Assistant bij de speler „Koppelen” en vul dit token in.",
+  "Server": "Server",
+  "Leer = automatisch (Music Assistant im Heimnetz finden). Sonst Adresse, z. B. 192.168.1.5:8927.": "Leeg = automatisch (Music Assistant in het thuisnetwerk zoeken). Anders een adres, bijv. 192.168.1.5:8927.",
+  "verbunden mit {0}": "verbonden met {0}",
+  "automatisch": "automatisch",
+  "Musik-Player {0}": "Muziekspeler {0}"
 }

@@ -2162,5 +2162,22 @@
   "Bildschirm und Mitteilungen richten sich danach, ob jemand da ist.": "La pantalla y las notificaciones dependen de si hay alguien.",
   "Empfohlen ist, was dieses Display kann und noch nicht nutzt. Alles lässt sich auch später über Übersicht › Einrichten starten.": "Se recomienda lo que esta pantalla puede hacer y aún no usa. Todo se puede iniciar también más tarde en Resumen › Configurar.",
   "Empfohlen": "Recomendado",
-  "Weiter mit „{0}“": "Continuar con «{0}»"
+  "Weiter mit „{0}“": "Continuar con «{0}»",
+  "Musik-Player (Sendspin)": "Reproductor de música (Sendspin)",
+  "Braucht App 3.4.11b2 oder neuer.": "Requiere la app 3.4.11b2 o posterior.",
+  "Display nicht verbunden": "Pantalla no conectada",
+  "startet …": "iniciando …",
+  "Musik-Player": "Reproductor de música",
+  "Das Display erscheint in Music Assistant als Sendspin-Player und spielt synchron mit anderen Sendspin-Playern. Während der Sprachassistent zuhört oder antwortet, ist die Musik stumm.": "La pantalla aparece en Music Assistant como reproductor Sendspin y suena sincronizada con otros reproductores Sendspin. La música se silencia mientras el asistente de voz escucha o responde.",
+  "Ohne Kopplung zulassen": "Permitir sin emparejar",
+  "An: jeder Sendspin-Server im Heimnetz darf das Display nutzen. Aus: einmal in Music Assistant mit dem Kopplungs-Token verbinden.": "Activado: cualquier servidor Sendspin de la red doméstica puede usar la pantalla. Desactivado: conéctala una vez en Music Assistant con el token de emparejamiento.",
+  "Kopiert": "Copiado",
+  "Kopieren": "Copiar",
+  "Kopplungs-Token": "Token de emparejamiento",
+  "In Music Assistant beim Player „Koppeln“ wählen und dieses Token eintragen.": "En Music Assistant, elige «Emparejar» en el reproductor e introduce este token.",
+  "Server": "Servidor",
+  "Leer = automatisch (Music Assistant im Heimnetz finden). Sonst Adresse, z. B. 192.168.1.5:8927.": "Vacío = automático (buscar Music Assistant en la red doméstica). Si no, una dirección, p. ej. 192.168.1.5:8927.",
+  "verbunden mit {0}": "conectado a {0}",
+  "automatisch": "automático",
+  "Musik-Player {0}": "Reproductor de música {0}"
 }

@@ -10,6 +10,7 @@ Was das Display über das Dashboard hinaus mitbringt: Hardware (Relais, Sensoren
 2. **Relais und Eingänge**: abschalten, was nicht angeschlossen ist; die Entitäten verschwinden.
 3. **Sensoren und Kamera**: Licht, Annäherung, Temperatur (mit Korrektur), Kamera bei Tablets.
 4. **Bluetooth**: Bluetooth-Proxy; danach das gefundene ESPHome-Gerät in HA hinzufügen.
+5. **Musik-Player (Sendspin)**: das Display wird ein Player in Music Assistant.
 
 ![Bereich Sprachassistent in HA Panel](../images/wiki/voice-setup.de.jpg)
 
@@ -96,5 +97,18 @@ HA Panel stellt selbst um: Die eigenen Satellit- und Assistent-Entitäten werden
 <summary>Tasten-LEDs (Wall Display XL)</summary>
 
 Jede der vier Tasten hat eine LED, *Tasten-LED 1* … *Tasten-LED 4* (von oben nach unten), als Schalter in HA, z. B. um zu zeigen, dass ein Licht oder die Alarmanlage an ist.
+
+</details>
+
+<details><summary>Musik-Player (Sendspin)</summary>
+
+Ab App 3.4.11b2 und Integration 3.3.3b3 kann das Display Musik von [Music Assistant](https://www.music-assistant.io/) als **Sendspin**-Player abspielen, synchron mit deinen anderen Sendspin-Playern.
+
+1. **HA Panel** › Display › Bereich **Hardware und Anwesenheit** › Karte *Musik-Player (Sendspin)* › **Musik-Player** an.
+2. Das Display findet Music Assistant selbst. Falls nicht, unter **Server** die Adresse eintragen, z. B. `192.168.1.5:8927`.
+3. **Kopplung:** in Music Assistant beim neuen Player *Koppeln* wählen und das **Kopplungs-Token** von der Karte eintragen (Knopf *Kopieren*). Oder **Ohne Kopplung zulassen** einschalten – dann darf jeder Sendspin-Server im Heimnetz das Display nutzen.
+4. Der Player erscheint in Music Assistant (und als `media_player` in HA) mit dem Namen des Displays.
+
+Während der Sprachassistent zuhört oder antwortet, ist die Musik stumm und kommt danach zurück. Der Player braucht wenig Speicher (im Leerlauf etwa 17 MB mehr) und belegt keinen Audio-Fokus, solange nichts spielt. Status am Display: *Einstellungen › Verbindung › Musik-Player*.
 
 </details>

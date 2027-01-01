@@ -2,6 +2,17 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.3b3
+
+Beta. Based on 3.3.3b2. The music player needs app 3.4.11b2; older apps show a note instead.
+
+### New features
+
+- **Display as music player (Sendspin):** new card *Music player (Sendspin)* under display › *Hardware and presence*. Switch it on and the display joins Music Assistant as a Sendspin player and plays in sync with your other Sendspin players. Music Assistant is found automatically (or enter a server address); pair with the pairing token shown on the card (*Copy*), or allow it without pairing. Status is shown on the card and as attributes of the new switch *Music player (Sendspin)* (only in HA Panel by default, can be shown on the device). While the voice assistant listens or replies, the music is muted. Thanks to swglitch for the idea (HA-Panel#108).
+- Wiki *Features*: music player (7 languages).
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
 ## 3.3.3b2
 
 Beta. Based on 3.3.3b1.

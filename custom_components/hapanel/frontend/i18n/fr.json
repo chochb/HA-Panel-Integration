@@ -2162,5 +2162,22 @@
   "Bildschirm und Mitteilungen richten sich danach, ob jemand da ist.": "L’écran et les notifications s’adaptent à la présence de quelqu’un.",
   "Empfohlen ist, was dieses Display kann und noch nicht nutzt. Alles lässt sich auch später über Übersicht › Einrichten starten.": "Est recommandé ce que cet écran sait faire et n’utilise pas encore. Tout peut aussi être lancé plus tard via Vue d’ensemble › Configurer.",
   "Empfohlen": "Recommandé",
-  "Weiter mit „{0}“": "Continuer avec « {0} »"
+  "Weiter mit „{0}“": "Continuer avec « {0} »",
+  "Musik-Player (Sendspin)": "Lecteur de musique (Sendspin)",
+  "Braucht App 3.4.11b2 oder neuer.": "Nécessite l'app 3.4.11b2 ou plus récente.",
+  "Display nicht verbunden": "Écran non connecté",
+  "startet …": "démarrage …",
+  "Musik-Player": "Lecteur de musique",
+  "Das Display erscheint in Music Assistant als Sendspin-Player und spielt synchron mit anderen Sendspin-Playern. Während der Sprachassistent zuhört oder antwortet, ist die Musik stumm.": "L'écran apparaît dans Music Assistant comme lecteur Sendspin et joue en synchronisation avec les autres lecteurs Sendspin. La musique est coupée pendant que l'assistant vocal écoute ou répond.",
+  "Ohne Kopplung zulassen": "Autoriser sans appairage",
+  "An: jeder Sendspin-Server im Heimnetz darf das Display nutzen. Aus: einmal in Music Assistant mit dem Kopplungs-Token verbinden.": "Activé : tout serveur Sendspin du réseau domestique peut utiliser l'écran. Désactivé : le connecter une fois dans Music Assistant avec le jeton d'appairage.",
+  "Kopiert": "Copié",
+  "Kopieren": "Copier",
+  "Kopplungs-Token": "Jeton d'appairage",
+  "In Music Assistant beim Player „Koppeln“ wählen und dieses Token eintragen.": "Dans Music Assistant, choisissez « Appairer » sur le lecteur et saisissez ce jeton.",
+  "Server": "Serveur",
+  "Leer = automatisch (Music Assistant im Heimnetz finden). Sonst Adresse, z. B. 192.168.1.5:8927.": "Vide = automatique (trouver Music Assistant sur le réseau domestique). Sinon une adresse, p. ex. 192.168.1.5:8927.",
+  "verbunden mit {0}": "connecté à {0}",
+  "automatisch": "automatique",
+  "Musik-Player {0}": "Lecteur de musique {0}"
 }

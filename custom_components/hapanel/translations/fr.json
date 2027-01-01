@@ -430,6 +430,9 @@
       "bt_proxy": {
         "name": "Proxy Bluetooth"
       },
+      "sendspin": {
+        "name": "Lecteur de musique (Sendspin)"
+      },
       "relay": {
         "name": "Relais {n}"
       },
@@ -993,6 +996,9 @@
     },
     "timer_offline": {
       "message": "Aucun des écrans choisis n'est connecté"
+    },
+    "sendspin_server_invalid": {
+      "message": "Adresse de serveur Sendspin non valide."
     }
   },
   "services": {

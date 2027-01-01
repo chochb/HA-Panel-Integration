@@ -10,6 +10,7 @@ Co wyświetlacz daje poza dashboardem: sprzęt (przekaźniki, czujniki, przycisk
 2. **Przekaźniki i wejścia**: wyłącz to, co nie jest podłączone; jego encje znikają.
 3. **Czujniki i kamera**: światło, zbliżenie, temperatura (z korektą), kamera na tabletach.
 4. **Bluetooth**: proxy Bluetooth; potem dodaj urządzenie ESPHome wykryte przez HA.
+5. **Odtwarzacz muzyki (Sendspin)**: wyświetlacz staje się odtwarzaczem w Music Assistant.
 
 ![Obszar Asystent głosowy w HA Panel](../images/wiki/voice-setup.pl.jpg)
 
@@ -94,5 +95,18 @@ HA Panel przełącza się sam: jego satelita i encje asystenta są usuwane, a ic
 <summary>Diody przycisków (Wall Display XL)</summary>
 
 Każdy z czterech przycisków ma diodę, *Dioda przycisku 1* … *Dioda przycisku 4* (od góry), jako przełączniki w HA, np. aby pokazać, że światło lub alarm jest włączone.
+
+</details>
+
+<details><summary>Odtwarzacz muzyki (Sendspin)</summary>
+
+Od aplikacji 3.4.11b2 i integracji 3.3.3b3 wyświetlacz może odtwarzać muzykę z [Music Assistant](https://www.music-assistant.io/) jako odtwarzacz **Sendspin**, synchronicznie z innymi odtwarzaczami Sendspin.
+
+1. **HA Panel** › wyświetlacz › obszar **Sprzęt i obecność** › karta *Odtwarzacz muzyki (Sendspin)* › **Odtwarzacz muzyki** wł.
+2. Wyświetlacz sam znajduje Music Assistant. Jeśli nie, wpisz adres w polu **Serwer**, np. `192.168.1.5:8927`.
+3. **Parowanie:** w Music Assistant wybierz *Paruj* przy nowym odtwarzaczu i wpisz **token parowania** z karty (przycisk *Kopiuj*). Albo włącz **Zezwalaj bez parowania** – wtedy każdy serwer Sendspin w sieci może używać wyświetlacza.
+4. Odtwarzacz pojawia się w Music Assistant (i jako `media_player` w HA) z nazwą wyświetlacza.
+
+Gdy asystent głosowy słucha lub odpowiada, muzyka jest wyciszona i potem wraca. Odtwarzacz zużywa mało pamięci (ok. 17 MB więcej w spoczynku) i nie zajmuje fokusu audio, gdy nic nie gra. Stan na wyświetlaczu: *Ustawienia › Połączenie › Odtwarzacz muzyki*.
 
 </details>

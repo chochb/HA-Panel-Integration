@@ -140,6 +140,8 @@ async def ws_device_subscribe(hass: HomeAssistant, connection: websocket_api.Act
     # Bluetooth-Proxy (ab 0.54.0, App ab 2.13); immer mitgeben, damit ein ausgeschalteter Proxy auch aus bleibt
     if dev:
         result["bt_proxy"] = hub.bt_proxy_config(info["device_id"])
+        # ab 3.3.3b2 (App 3.4.11b2): Sendspin-Player; immer mitgeben, damit ein ausgeschalteter Player aus bleibt
+        result["sendspin"] = hub.sendspin_config(info["device_id"])
     # Modus (ab 3.1.0, App ab 3.1: Chip + Schnellwahl); Änderungen kommen danach als Auftrag op_mode
     if dev:
         from .modes import get_manager
@@ -209,6 +211,8 @@ def ws_device_result(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Optional("hw"): dict,
         # ab App 2.13 (HP-095): Bluetooth-Proxy {enabled, status, port, ads, client, name}
         vol.Optional("bt_proxy"): dict,
+        # ab 3.3.3b2 (App 3.4.11b2): Sendspin-Player {status, server, token}
+        vol.Optional("sendspin"): dict,
         # ab 3.1.3b6 (Int#56, App 3.3.4b7): Absturz, sicherer Modus, fehlerhafte Karten → Reparaturen
         vol.Optional("health"): dict,
         # ab 3.1.8b1 (Int#59, App 3.3.9b2): eigenes Aktivwort {url, ok, name, error}
@@ -223,7 +227,7 @@ async def ws_device_state(hass: HomeAssistant, connection: websocket_api.ActiveC
                                                theme=msg.get("theme"),
                                                stats=msg.get("stats"), screen=msg.get("screen"),
                                                takes_over=msg.get("takes_over"), hardware=msg.get("hardware"),
-                                               adb=msg.get("adb"), hw=msg.get("hw"), bt_proxy=msg.get("bt_proxy"),
+                                               adb=msg.get("adb"), hw=msg.get("hw"), bt_proxy=msg.get("bt_proxy"), sendspin=msg.get("sendspin"),
                                                health=msg.get("health"), voice_custom=msg.get("voice_custom"))
     except LookupError as err:
         _device_error(connection, msg["id"], err)

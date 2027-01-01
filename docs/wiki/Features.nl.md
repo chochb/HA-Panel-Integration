@@ -10,6 +10,7 @@ Wat het display naast het dashboard biedt: hardware (relais, sensoren, knoppen),
 2. **Relais en ingangen**: zet uit wat niet is aangesloten; de entiteiten verdwijnen.
 3. **Sensoren en camera**: licht, nabijheid, temperatuur (met correctie), camera op tablets.
 4. **Bluetooth**: Bluetooth-proxy; voeg daarna het ESPHome-apparaat toe dat HA vindt.
+5. **Muziekspeler (Sendspin)**: het display wordt een speler in Music Assistant.
 
 ![Gebied Spraakassistent in HA Panel](../images/wiki/voice-setup.nl.jpg)
 
@@ -94,5 +95,18 @@ HA Panel schakelt vanzelf om: de eigen satelliet- en assistent-entiteiten worden
 <summary>Knop-LED's (Wall Display XL)</summary>
 
 Elk van de vier knoppen heeft een LED, *Knop-LED 1* … *Knop-LED 4* (van boven naar beneden), als schakelaars in HA, bijv. om te tonen dat een lamp of het alarm aan is.
+
+</details>
+
+<details><summary>Muziekspeler (Sendspin)</summary>
+
+Vanaf app 3.4.11b2 en integratie 3.3.3b3 kan het display muziek van [Music Assistant](https://www.music-assistant.io/) afspelen als **Sendspin**-speler, synchroon met je andere Sendspin-spelers.
+
+1. **HA Panel** › display › gebied **Hardware en aanwezigheid** › kaart *Muziekspeler (Sendspin)* › **Muziekspeler** aan.
+2. Het display vindt Music Assistant zelf. Zo niet, vul het adres in bij **Server**, bijv. `192.168.1.5:8927`.
+3. **Koppelen:** kies in Music Assistant bij de nieuwe speler *Koppelen* en vul het **koppeltoken** van de kaart in (knop *Kopiëren*). Of zet **Toestaan zonder koppelen** aan – dan mag elke Sendspin-server in je netwerk het display gebruiken.
+4. De speler verschijnt in Music Assistant (en als `media_player` in HA) met de naam van het display.
+
+Terwijl de spraakassistent luistert of antwoordt, is de muziek gedempt en komt daarna terug. De speler gebruikt weinig geheugen (in rust ongeveer 17 MB meer) en houdt geen audiofocus vast zolang er niets speelt. Status op het display: *Instellingen › Verbinding › Muziekspeler*.
 
 </details>

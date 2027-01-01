@@ -10,6 +10,7 @@ Ciò che il display offre oltre alla plancia: hardware (relè, sensori, tasti), 
 2. **Relè e ingressi**: disattivare ciò che non è collegato; le sue entità spariscono.
 3. **Sensori e fotocamera**: luce, prossimità, temperatura (con correzione), telecamera sui tablet.
 4. **Bluetooth**: proxy Bluetooth; poi aggiungere il dispositivo ESPHome che HA rileva.
+5. **Lettore musicale (Sendspin)**: il display diventa un lettore in Music Assistant.
 
 ![Area Assistente vocale in HA Panel](../images/wiki/voice-setup.it.jpg)
 
@@ -94,5 +95,18 @@ HA Panel passa da solo: il proprio satellite e le entità assistente vengono rim
 <summary>LED dei tasti (Wall Display XL)</summary>
 
 Ognuno dei quattro tasti ha un LED, *LED pulsante 1* … *LED pulsante 4* (dall’alto in basso), come interruttori in HA, p. es. per mostrare che una luce o l’allarme è attivo.
+
+</details>
+
+<details><summary>Lettore musicale (Sendspin)</summary>
+
+Dall’app 3.4.11b2 e dall’integrazione 3.3.3b3 il display può riprodurre musica da [Music Assistant](https://www.music-assistant.io/) come lettore **Sendspin**, in sincronia con gli altri lettori Sendspin.
+
+1. **HA Panel** › display › area **Hardware e presenza** › card *Lettore musicale (Sendspin)* › **Lettore musicale** attivo.
+2. Il display trova Music Assistant da solo. Altrimenti inserisci l’indirizzo in **Server**, ad es. `192.168.1.5:8927`.
+3. **Associazione:** in Music Assistant scegli *Associa* sul nuovo lettore e inserisci il **token di associazione** mostrato nella scheda (pulsante *Copia*). Oppure attiva **Consenti senza associazione**: qualsiasi server Sendspin della rete potrà usare il display.
+4. Il lettore compare in Music Assistant (e come `media_player` in HA) con il nome del display.
+
+Mentre l’assistente vocale ascolta o risponde, la musica è silenziata e poi torna. Il lettore usa poca memoria (circa 17 MB in più a riposo) e non trattiene il focus audio quando non suona nulla. Stato sul display: *Impostazioni › Connessione › Lettore musicale*.
 
 </details>

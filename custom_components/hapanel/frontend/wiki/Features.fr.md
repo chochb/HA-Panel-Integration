@@ -10,6 +10,7 @@ Ce que l’écran apporte en plus du tableau de bord : matériel (relais, capteu
 2. **Relais et entrées** : désactiver ce qui n’est pas branché ; ses entités disparaissent.
 3. **Capteurs et caméra** : lumière, proximité, température (avec correction), caméra sur les tablettes.
 4. **Bluetooth** : proxy Bluetooth ; ajouter ensuite l’appareil ESPHome que HA découvre.
+5. **Lecteur de musique (Sendspin)** : l’écran devient un lecteur dans Music Assistant.
 
 ![Zone Assistant vocal dans HA Panel](../images/wiki/voice-setup.fr.jpg)
 
@@ -94,5 +95,18 @@ HA Panel bascule tout seul : son propre satellite et ses entités assistant sont
 <summary>LED des boutons (Wall Display XL)</summary>
 
 Chacun des quatre boutons a une LED, *LED du bouton 1* … *LED du bouton 4* (de haut en bas), comme interrupteurs dans HA, p. ex. pour montrer qu’une lumière ou l’alarme est active.
+
+</details>
+
+<details><summary>Lecteur de musique (Sendspin)</summary>
+
+Depuis l’app 3.4.11b2 et l’intégration 3.3.3b3, l’écran peut lire la musique de [Music Assistant](https://www.music-assistant.io/) comme lecteur **Sendspin**, en synchronisation avec vos autres lecteurs Sendspin.
+
+1. **HA Panel** › écran › zone **Matériel et présence** › carte *Lecteur de musique (Sendspin)* › **Lecteur de musique** activé.
+2. L’écran trouve Music Assistant tout seul. Sinon, saisissez l’adresse sous **Serveur**, p. ex. `192.168.1.5:8927`.
+3. **Appairage :** dans Music Assistant, choisissez *Appairer* sur le nouveau lecteur et saisissez le **jeton d’appairage** affiché sur la carte (bouton *Copier*). Ou activez **Autoriser sans appairage** : tout serveur Sendspin du réseau pourra utiliser l’écran.
+4. Le lecteur apparaît dans Music Assistant (et comme `media_player` dans HA) avec le nom de l’écran.
+
+Pendant que l’assistant vocal écoute ou répond, la musique est coupée puis revient. Le lecteur utilise peu de mémoire (environ 17 Mo de plus au repos) et ne garde pas le focus audio tant que rien ne joue. État sur l’écran : *Réglages › Connexion › Lecteur de musique*.
 
 </details>

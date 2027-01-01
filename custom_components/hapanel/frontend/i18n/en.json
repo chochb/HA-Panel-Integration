@@ -2162,5 +2162,22 @@
   "Bildschirm und Mitteilungen richten sich danach, ob jemand da ist.": "Screen and notifications follow whether someone is there.",
   "Empfohlen ist, was dieses Display kann und noch nicht nutzt. Alles lässt sich auch später über Übersicht › Einrichten starten.": "Recommended is what this display can do and does not use yet. Everything can also be started later via Overview › Set up.",
   "Empfohlen": "Recommended",
-  "Weiter mit „{0}“": "Continue with “{0}”"
+  "Weiter mit „{0}“": "Continue with “{0}”",
+  "Musik-Player (Sendspin)": "Music player (Sendspin)",
+  "Braucht App 3.4.11b2 oder neuer.": "Requires app 3.4.11b2 or newer.",
+  "Display nicht verbunden": "Display not connected",
+  "startet …": "starting …",
+  "Musik-Player": "Music player",
+  "Das Display erscheint in Music Assistant als Sendspin-Player und spielt synchron mit anderen Sendspin-Playern. Während der Sprachassistent zuhört oder antwortet, ist die Musik stumm.": "The display appears in Music Assistant as a Sendspin player and plays in sync with other Sendspin players. Music is muted while the voice assistant is listening or replying.",
+  "Ohne Kopplung zulassen": "Allow without pairing",
+  "An: jeder Sendspin-Server im Heimnetz darf das Display nutzen. Aus: einmal in Music Assistant mit dem Kopplungs-Token verbinden.": "On: any Sendspin server on your home network may use the display. Off: connect it once in Music Assistant with the pairing token.",
+  "Kopiert": "Copied",
+  "Kopieren": "Copy",
+  "Kopplungs-Token": "Pairing token",
+  "In Music Assistant beim Player „Koppeln“ wählen und dieses Token eintragen.": "In Music Assistant, choose “Pair” on the player and enter this token.",
+  "Server": "Server",
+  "Leer = automatisch (Music Assistant im Heimnetz finden). Sonst Adresse, z. B. 192.168.1.5:8927.": "Empty = automatic (find Music Assistant on the home network). Otherwise an address, e.g. 192.168.1.5:8927.",
+  "verbunden mit {0}": "connected to {0}",
+  "automatisch": "automatic",
+  "Musik-Player {0}": "Music player {0}"
 }

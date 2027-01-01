@@ -10,6 +10,7 @@ What the display brings beyond the dashboard: hardware (relays, sensors, buttons
 2. **Relays and inputs**: turn off what is not connected; its entities disappear.
 3. **Sensors and camera**: light, proximity, temperature (with correction), camera on tablets.
 4. **Bluetooth**: Bluetooth proxy; afterwards add the ESPHome device HA discovers.
+5. **Music player (Sendspin)**: the display becomes a player in Music Assistant.
 
 ![Area Voice assistant in HA Panel](../images/wiki/voice-setup.jpg)
 
@@ -96,5 +97,18 @@ HA Panel switches over by itself: its own satellite and assistant entities are r
 <summary>Button LEDs (Wall Display XL)</summary>
 
 Each of the four buttons has an LED, *Button 1 LED* … *Button 4 LED* (top to bottom), as switches in HA, e.g. to show that a light or the alarm is on.
+
+</details>
+
+<details><summary>Music player (Sendspin)</summary>
+
+Since app 3.4.11b2 and integration 3.3.3b3 the display can play music from [Music Assistant](https://www.music-assistant.io/) as a **Sendspin** player, in sync with your other Sendspin players.
+
+1. **HA Panel** › display › area **Hardware and presence** › card *Music player (Sendspin)* › **Music player** on.
+2. The display finds Music Assistant on its own. If not, enter the address under **Server**, e.g. `192.168.1.5:8927`.
+3. **Pairing:** in Music Assistant choose *Pair* on the new player and enter the **Pairing token** shown on the card (button *Copy*). Or switch on **Allow without pairing** – then any Sendspin server on your network may use the display.
+4. The player appears in Music Assistant (and as a `media_player` in HA) with the display's name.
+
+While the voice assistant listens or replies, the music is muted and comes back afterwards. The player uses little memory (about 17 MB more while idle) and holds no audio focus while nothing plays. Status on the display: *Settings › Connection › Music player*.
 
 </details>

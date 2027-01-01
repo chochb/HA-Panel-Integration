@@ -20,7 +20,7 @@ from homeassistant.core import HomeAssistant, callback
 
 from . import assist_satellite, battery, cards, daynight, esphome_voice, gestures, layout, presence, saver, speaker, thermostat, wizard
 from .const import DOMAIN, STATIC_URL, is_shelly
-from .devices import DeviceError, display_name, get_hub
+from .devices import DeviceError, display_name, get_hub, sendspin_settings
 from .ha_compat import device_entry_ids, display_device
 
 PANEL_URL = "hapanel"
@@ -30,7 +30,7 @@ PANEL_JS = "hapanel-panel.js"
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
-    for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_thermostat, ws_device_thermostat, ws_device_update,
+    for handler in (ws_config_list, ws_config_trace, ws_config_selfcheck, ws_config_diagnostics, ws_config_profile, ws_config_features, ws_config_sendspin, ws_config_thermostat, ws_device_thermostat, ws_device_update,
                     ws_config_voice, ws_config_voice_preview, ws_config_speaker_test, ws_config_timer_sources, ws_config_saver, ws_config_badges, ws_config_presence, ws_config_battery, ws_device_voice, ws_device_dictate, ws_config_away, ws_config_on_device, ws_config_on_device_all, ws_config_notice_ignore, ws_config_wizard, ws_config_auto_mode,
                     ws_config_setting, ws_device_app, ws_config_order, ws_config_card, ws_config_gestures, ws_config_keys, ws_device_gestures,
                     ws_config_pixabay, ws_device_weather_photos, ws_device_motif_photos, ws_device_ambient_media, ws_config_saver_next, ws_device_photo_ban, ws_config_photo_preview, ws_config_photo_ban, ws_config_saver_preview, ws_device_reboot, ws_modes_get, ws_modes_save, ws_modes_delete,
@@ -116,6 +116,9 @@ def _display(hass: HomeAssistant, hub, dev_id: str) -> dict[str, Any]:
         "speaker_ok": speaker.available(hass, speaker.speaker_of(dev)),
         # ab 3.2.8b9: Zeile „Ankündigungston“ nur bei Music-Assistant-Playern
         "speaker_ma": speaker.is_music_assistant(hass, speaker.speaker_of(dev)),
+        # ab 3.3.3b2: Sendspin-Player (App ab 3.4.11b2 meldet ihn: supported); Token nur hier, nicht als Attribut
+        "sendspin": {**sendspin_settings(dev), "supported": bool(dev.get("sendspin_seen")),
+                     "state": hub.sendspin.get(dev_id) or {}},
         # ab 0.51.0 (HP-091): Entitäten des Displays für die Bereiche Anzeige, Bildschirm, Wartung, Diagnose
         "entities": layout.entities(hass, dev_id),
         # ab 0.51.1: Einstellungen nur der Seitenleiste (ohne Entität) mit Wert und Rahmen
@@ -387,6 +390,24 @@ async def ws_config_features(hass: HomeAssistant, connection: websocket_api.Acti
         await hub.async_set_off(msg["device_id"], msg["off"])
     except DeviceError as err:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, str(err))
+        return
+    connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): "hapanel/config/sendspin", vol.Required("device_id"): str,
+                                  vol.Optional("enabled"): bool, vol.Optional("unpaired"): bool,
+                                  vol.Optional("server"): vol.All(str, vol.Length(max=200))})
+@websocket_api.async_response
+async def ws_config_sendspin(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Sendspin-Player je Display (ab 3.3.3b2): ein/aus, ohne Kopplung zulassen, Server (leer = automatisch)."""
+    hub = get_hub(hass)
+    try:
+        await hub.async_set_sendspin(msg["device_id"], enabled=msg.get("enabled"), unpaired=msg.get("unpaired"),
+                                     server=msg.get("server"))
+    except DeviceError as err:
+        code = websocket_api.ERR_INVALID_FORMAT if err.key == "sendspin_server_invalid" else websocket_api.ERR_NOT_FOUND
+        connection.send_error(msg["id"], code, str(err))
         return
     connection.send_result(msg["id"], _display(hass, hub, msg["device_id"]))
 

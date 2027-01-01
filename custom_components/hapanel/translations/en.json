@@ -430,6 +430,9 @@
       "bt_proxy": {
         "name": "Bluetooth proxy"
       },
+      "sendspin": {
+        "name": "Music player (Sendspin)"
+      },
       "relay": {
         "name": "Relay {n}"
       },
@@ -993,6 +996,9 @@
     },
     "timer_offline": {
       "message": "None of the selected displays is connected"
+    },
+    "sendspin_server_invalid": {
+      "message": "Invalid Sendspin server address."
     }
   },
   "services": {

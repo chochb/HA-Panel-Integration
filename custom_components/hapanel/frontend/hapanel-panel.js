@@ -1817,7 +1817,7 @@ class HaPanelPanel extends HTMLElement {
     return {
       overview: () => this._areaOverview(d), dash: () => this._areaDash(d), screen: () => this._areaScreen(d), saver: () => this._areaSaver(d),
       timer: () => [[...this._timer(d)], []], badges: () => [[...this._liveBadges(d), this._bpCard()], []], voice: () => [[this._voice(d)], []], gestures: () => [[...this._gestures(d)], []],
-      thermostat: () => this._thermostat(d), hardware: () => { const [io, sens, bt] = this._features(d); return [[this._presence(d), io], [sens, bt]]; },
+      thermostat: () => this._thermostat(d), hardware: () => { const [io, sens, bt, music] = this._features(d); return [[this._presence(d), io], [sens, bt, music]]; },
       battery: () => [this._battery(d) || [], []], system: () => this._areaSystem(d), modes: () => this._areaModes(d),
     }[area];
   }
@@ -2436,7 +2436,8 @@ class HaPanelPanel extends HTMLElement {
         return off && sp === "display" ? this._t("klingelt nicht") : this._t("klingelt auf {0}", { display: this._t("Display"), speaker: this._t("Lautsprecher"), both: this._t("Beide") }[sp] || this._t("Display")); })(d.voice || {}),
       badges: on(d.badges?.enabled !== false), voice: on(d.voice?.enabled),
       thermostat: d.thermostat?.enabled ? [d.thermo_state?.current != null ? `${d.thermo_state.current} °C` : null, d.thermo_state?.target != null ? this._t("Soll {0} °C", d.thermo_state.target) : null].filter(Boolean).join(" · ") || this._t("an") : this._t("aus"),
-      hardware: [this._t("Anwesenheit {0}", on(d.presence?.enabled)), this._t("Bluetooth-Proxy {0}", this._txt(d, "bt_proxy") || "–")].join(" · "),
+      hardware: [this._t("Anwesenheit {0}", on(d.presence?.enabled)), this._t("Bluetooth-Proxy {0}", this._txt(d, "bt_proxy") || "–"),
+        d.sendspin?.supported || d.sendspin?.enabled ? this._t("Musik-Player {0}", on(d.sendspin.enabled)) : null].filter(Boolean).join(" · "),
       battery: on(d.battery_auto?.enabled),
       modes: ((md) => (md && md.dev === d.id ? (md.modes.find((m) => m.id === md.states?.[d.id]?.id)?.name || md.standard) : null))(this._modeData),
       system: [this._t("Kanal {0}", this._labels.CHANNEL_LABEL[d.settings?.update_channel?.value] || "–"), `adb ${this._txt(d, "adb") || "–"}`].join(" · "),
@@ -4365,9 +4366,10 @@ class HaPanelPanel extends HTMLElement {
     const bt = this._card(this._t("Bluetooth"));
     const btRow = this._r(d, "bt_proxy");
     if (btRow) bt.content.append(btRow); else bt.content.append(this._el("div", { class: "muted" }, this._t("Dieses Display meldet keinen Bluetooth-Proxy.")));
+    const music = this._sendspinCard(d);
     if (!d.features.length) {
       io.content.append(this._el("div", { class: "muted" }, this._t("Keine abwählbaren Funktionen gemeldet (Display noch nicht verbunden?).")));
-      return [io, null, bt];
+      return [io, null, bt, music];
     }
     const relay = d.thermostat.enabled ? `relay_${(d.thermostat.relay || 0) + 1}` : null;
     const ioF = ["relay_1", "relay_2", "input_1", "buttons"];
@@ -4409,7 +4411,38 @@ class HaPanelPanel extends HTMLElement {
       // ab 3.1.1b6 (HA-Panel#53): Korrektur des eingebauten Temperatursensors direkt unter seinem Schalter
       if (f === "temperature" && on) { const tr = this._r(d, "temp_offset"); if (tr) sens.content.append(this._sub(tr)); }
     }
-    return [d.features.some((f) => ioF.includes(f)) ? io : null, d.features.some((f) => !ioF.includes(f)) ? sens : null, bt];
+    return [d.features.some((f) => ioF.includes(f)) ? io : null, d.features.some((f) => !ioF.includes(f)) ? sens : null, bt, music];
+  }
+
+  // ab 3.3.3b2 (App 3.4.11b2): Display als Sendspin-Player für Music Assistant (synchrone Wiedergabe)
+  _sendspinCard(d) {
+    const ss = d.sendspin || {};
+    const st = ss.state || {};
+    const card = this._card(this._t("Musik-Player (Sendspin)"));
+    if (!ss.supported && !ss.enabled) {
+      card.content.append(this._el("div", { class: "muted" }, this._t("Braucht App 3.4.11b2 oder neuer.")));
+      return card;
+    }
+    const set = (changes) => this._call({ type: "hapanel/config/sendspin", device_id: d.id, ...changes });
+    const status = !ss.enabled ? this._t("aus") : !d.online ? this._t("Display nicht verbunden") : st.status || this._t("startet …");
+    card.content.append(this._row(this._t("Musik-Player"), {
+      help: this._t("Das Display erscheint in Music Assistant als Sendspin-Player und spielt synchron mit anderen Sendspin-Playern. Während der Sprachassistent zuhört oder antwortet, ist die Musik stumm."),
+      status }, this._toggle(ss.enabled, (x) => set({ enabled: x }))));
+    if (!ss.enabled) return card;
+    card.content.append(this._sub(this._row(this._t("Ohne Kopplung zulassen"), {
+      help: this._t("An: jeder Sendspin-Server im Heimnetz darf das Display nutzen. Aus: einmal in Music Assistant mit dem Kopplungs-Token verbinden.") },
+      this._toggle(ss.unpaired, (x) => set({ unpaired: x })))));
+    if (!ss.unpaired && st.token) {
+      const copy = this._el("button", { class: "t", onclick: () => navigator.clipboard?.writeText(st.token).then(() => { copy.textContent = this._t("Kopiert"); }) }, this._t("Kopieren"));
+      card.content.append(this._sub(this._row(this._t("Kopplungs-Token"), {
+        help: this._t("In Music Assistant beim Player „Koppeln“ wählen und dieses Token eintragen."),
+        status: st.token }, copy)));
+    }
+    card.content.append(this._sub(this._row(this._t("Server"), {
+      help: this._t("Leer = automatisch (Music Assistant im Heimnetz finden). Sonst Adresse, z. B. 192.168.1.5:8927."),
+      status: st.server ? this._t("verbunden mit {0}", st.server) : null },
+      this._text(ss.server || "", { placeholder: this._t("automatisch") }, (x) => set({ server: x })))));
+    return card;
   }
 
   // --- Thermostat (HP-083) ---

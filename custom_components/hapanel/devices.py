@@ -57,6 +57,18 @@ SCREEN_SETTINGS = frozenset({"enabled", "delay", "wake_proximity", "proximity_ac
                              "min_brightness", "lux_dark", "lux_bright", "density"})
 
 
+
+# ab 3.3.3b2 (App 3.4.11b2): Sendspin-Player des Displays (Music Assistant). Gespeichert nur Abweichungen.
+SENDSPIN_DEFAULTS: dict[str, Any] = {"enabled": False, "unpaired": False, "server": ""}
+SENDSPIN_SERVER_MAX = 200
+# leer = automatisch (mDNS), sonst host[:port][/pfad] oder ws(s)://…
+SENDSPIN_SERVER_RE = re.compile(r"(wss?://)?([A-Za-z0-9.\-]+|\[[0-9A-Fa-f:.]+\])(:[0-9]{1,5})?(/[A-Za-z0-9._~/\-]*)?")
+
+
+def sendspin_settings(dev: dict[str, Any]) -> dict[str, Any]:
+    saved = dev.get("sendspin") if isinstance(dev.get("sendspin"), dict) else {}
+    return {k: saved[k] if isinstance(saved.get(k), type(d)) else d for k, d in SENDSPIN_DEFAULTS.items()}
+
 class DeviceError(LookupError):
     """Gerät unbekannt oder nicht verbunden. key = Übersetzungsschlüssel (exceptions in strings.json, Frontend err_<key>)."""
 
@@ -84,6 +96,8 @@ class DeviceHub:
         self._sleep_pending: set[str] = set()   # android_sleep_off_later running (ab 3.1.4b8)
         # ab 0.54.0 (HP-095): Zustand des Bluetooth-Proxys je Display (Meldung der App ab 2.13)
         self.bt_proxy: dict[str, dict[str, Any]] = {}
+        # ab 3.3.3b2 (App 3.4.11b2): Zustand des Sendspin-Players je Display {status, server, token} (nur im Speicher)
+        self.sendspin: dict[str, dict[str, Any]] = {}
         # ab 3.1.3b6 (Int#56): letzte „health“-Meldung je Display (sicherer Modus, Kartenfehler), für Diagnose
         self.health: dict[str, dict[str, Any]] = {}
         self.adb_hold: set[str] = set()
@@ -173,7 +187,7 @@ class DeviceHub:
         async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     # Einstellungen, die eine Deinstallation überdauern (ohne Kennung, Hardware, Zugang, Laufzeitdaten)
-    ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
+    ARCHIVE_KEYS = ("auto_mode", "base_theme", "bt_proxy", "sendspin", "header", "mode", "night", "off", "target", "theme", "thermostat", "voice",
                     "saver", "density", "screen", "adb_wanted", "adb_port", "adb_minutes", "order", "on_device", "off_device", "wizards")
 
     def archive_settings(self, dev: dict[str, Any]) -> None:
@@ -256,6 +270,40 @@ class DeviceHub:
         return {"enabled": bool(dev.get("bt_proxy", False)), "name": name,
                 "friendly_name": display_name(self.hass, dev_id, dev, area=False),
                 "mac": ((dev.get("network") or {}).get("mac") or "").upper()}
+
+    def sendspin_config(self, dev_id: str) -> dict[str, Any]:
+        """Auftrag für die App (ab 3.3.3b2, App 3.4.11b2): Sendspin-Player (Music Assistant) ein/aus, Kopplung, Server."""
+        dev = self.devices.get(dev_id) or {}
+        cfg = sendspin_settings(dev)
+        return {**cfg, "name": display_name(self.hass, dev_id, dev, area=False) or "HA Panel"}
+
+    async def async_set_sendspin(self, dev_id: str, **changes: Any) -> None:
+        """Sendspin-Einstellungen ändern (enabled, unpaired, server); verbundenes Display bekommt sie sofort."""
+        await self.async_load()
+        dev = self.devices.get(dev_id)
+        if dev is None:
+            raise DeviceError("device_unknown", "Unknown display")
+        cur = sendspin_settings(dev)
+        for key, value in changes.items():
+            if value is None or key not in SENDSPIN_DEFAULTS:
+                continue
+            if key == "server":
+                value = str(value).strip()[:SENDSPIN_SERVER_MAX]
+                if value and not SENDSPIN_SERVER_RE.fullmatch(value):
+                    raise DeviceError("sendspin_server_invalid", "Invalid Sendspin server")
+            else:
+                value = bool(value)
+            cur[key] = value
+        dev["sendspin"] = {k: v for k, v in cur.items() if v != SENDSPIN_DEFAULTS[k]}
+        if not dev["sendspin"]:
+            dev.pop("sendspin")
+        if not cur["enabled"]:
+            self.sendspin.pop(dev_id, None)
+        self._save()
+        send = self.online.get(dev_id)
+        if send is not None:
+            send({"type": "set_sendspin", **self.sendspin_config(dev_id)})
+        async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
 
     async def async_set_bt_proxy(self, dev_id: str, on: bool) -> None:
         """Bluetooth-Proxy (ESPHome-API) ein/aus (ab 0.54.0, HP-095); verbundenes Display bekommt es sofort."""
@@ -1397,6 +1445,7 @@ class DeviceHub:
         hw = state.pop("hw", None)
         adb = state.pop("adb", None)
         btp = state.pop("bt_proxy", None)
+        ssp = state.pop("sendspin", None)
         health = state.pop("health", None)
         # ab 3.1.8b1 (Int#59, App 3.3.9b2): eigenes Aktivwort geladen? {url, ok, name, error}
         custom = state.pop("voice_custom", None)
@@ -1415,6 +1464,16 @@ class DeviceHub:
             health_mod.async_apply(self.hass, dev_id, display_name(self.hass, dev_id, dev), health)
             if self.conn is not None and isinstance(health.get("crash"), dict):
                 self.conn.crash(dev_id, health["crash"].get("at"))
+        if isinstance(ssp, dict):
+            # ab 3.3.3b2 (App 3.4.11b2): Sendspin-Player meldet Status, Server und Kopplungs-Token
+            st = {"status": str(ssp.get("status") or "")[:80], "server": str(ssp.get("server") or "")[:SENDSPIN_SERVER_MAX],
+                  "token": str(ssp.get("token") or "")[:200]}
+            if not dev.get("sendspin_seen"):
+                dev["sendspin_seen"] = True
+                self._save()
+            if self.sendspin.get(dev_id) != st:
+                self.sendspin[dev_id] = st
+                async_dispatcher_send(self.hass, SIGNAL_DEVICE_UPDATE, dev_id)
         if isinstance(btp, dict):
             # ab 3.2.2b1 (App 3.4.2b3): Schalter „Bluetooth proxy“ am ESPHome-Gerät umgelegt → als Einstellung übernehmen
             want = btp.pop("want", None)
