@@ -2,6 +2,21 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.4b1
+
+Beta. Based on 3.3.3b3. The local controls need app 3.4.12b1; older apps ignore the new settings.
+
+### New features
+
+- **Local controls on the display:** the app's new view for thermostat, relays and local timers (works without Home Assistant). Relay names and icons from HA are sent to the display, and relays can be hidden from the view. New gesture action *Local controls*. The thermostat option *Without HA* now opens the local controls when the connection is lost.
+- Wiki *Display settings*: new structure of the settings on the display and the local controls (7 languages); *Thermostat*, *Modes* and *Notifications* updated.
+
+### Bug fixes
+
+- Wiki copy in HA (*Cards*) was out of sync with the wiki pages.
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
 ## 3.3.3b3
 
 Beta. Based on 3.3.3b2. The music player needs app 3.4.11b2; older apps show a note instead.
