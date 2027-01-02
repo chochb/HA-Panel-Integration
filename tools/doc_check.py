@@ -60,8 +60,36 @@ def anchors(text: str) -> set[str]:
     return a
 
 
+APP: Path | None = None  # HA-Panel checkout (--app): its settings texts count as UI labels too
+
+
+def app_labels() -> dict[str, set[str]]:
+    """Android app strings that the app code really uses (R.string.x), per wiki language.
+
+    The display's own settings page lives in the app, so wiki paths like
+    "System › Advanced › Turn the display off" must be checked against these, not only the panel catalogs.
+    Unused leftovers (e.g. an old card name still in the XML) are ignored on purpose.
+    """
+    out: dict[str, set[str]] = {}
+    if not APP:
+        return out
+    src = APP / "app/src/main"
+    used: set[str] = set()
+    for f in (src / "java").rglob("*.kt"):
+        used |= set(re.findall(r"R\.string\.(\w+)", f.read_text(errors="ignore")))
+    for lang in LANGS:
+        d = src / ("res/values" if lang == "en" else f"res/values-{lang}")
+        vals: set[str] = set()
+        for x in d.glob("*.xml") if d.is_dir() else []:
+            for name, val in re.findall(r'<string name="(\w+)"[^>]*>(.*?)</string>', x.read_text(errors="ignore"), re.S):
+                if name in used:
+                    vals.add(val.strip().strip('"').replace("\\'", "'").lower())
+        out[lang] = vals
+    return out
+
+
 def catalogs() -> dict[str, set[str]]:
-    """UI labels per language (de = catalog keys, others = values)."""
+    """UI labels per language (de = catalog keys, others = values) plus used app strings."""
     out: dict[str, set[str]] = {}
     en = json.loads((FRONT / "i18n/en.json").read_text())
     out["de"] = {k.lower() for k in en}
@@ -71,6 +99,8 @@ def catalogs() -> dict[str, set[str]]:
         f = FRONT / f"i18n/{lang}.json"
         if f.exists():
             out[lang] = {v.lower() for v in json.loads(f.read_text()).values() if isinstance(v, str)}
+    for lang, vals in app_labels().items():
+        out.setdefault(lang, set()).update(vals)
     return out
 
 
@@ -270,6 +300,8 @@ def main() -> int:
     ap.add_argument("--json", type=Path)
     ap.add_argument("--md", type=Path)
     a = ap.parse_args()
+    global APP
+    APP = a.app
     check_wiki()
     check_sync()
     check_panel_links()
