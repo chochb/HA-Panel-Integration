@@ -33,7 +33,7 @@ Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy 
 
 ## 3.3.4b5
 
-Beta. Based on 3.3.4b4. Goes with app 3.4.12b4.
+Beta. Based on 3.3.4b4. Goes with app 3.4.12b5.
 
 ### Bug fixes
 
