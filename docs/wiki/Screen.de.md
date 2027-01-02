@@ -124,7 +124,7 @@ actions:
 
 Shelly-Displays und das NSPanel Pro schalten das Display selbst aus. Andere Tablets dunkeln nur ab, bis du es einmal am Tablet erlaubst:
 
-1. **HA-Panel-Einstellungen › System › Wartung und Erweitert › Display wirklich ausschalten** → Android-Dialog bestätigen (*Bildschirm sperren*, kein adb oder Root).
+1. **HA-Panel-Einstellungen › System › Erweitert › Display wirklich ausschalten** → Android-Dialog bestätigen (*Bildschirm sperren*, kein adb oder Root).
 2. **Akku-Optimierung** dort → *Uneingeschränkt*, damit die Verbindung bei dunklem Display bleibt.
 
 Aufwecken dann per Ein/Aus-Taste, Home Assistant und Näherungssensor, falls vorhanden. Die Kamera-Bewegungserkennung pausiert, solange das Display aus ist.

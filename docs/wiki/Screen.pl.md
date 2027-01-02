@@ -124,7 +124,7 @@ actions:
 
 Wyświetlacze Shelly i NSPanel Pro same wyłączają ekran. Inne tablety tylko go przyciemniają, dopóki raz na tablecie na to nie zezwolisz:
 
-1. **Ustawienia HA Panel › System › Konserwacja i zaawansowane › Naprawdę wyłączaj ekran** → potwierdź okno Androida (*Blokowanie ekranu*, bez adb i roota).
+1. **Ustawienia HA Panel › System › Zaawansowane › Naprawdę wyłączaj ekran** → potwierdź okno Androida (*Blokowanie ekranu*, bez adb i roota).
 2. **Optymalizacja baterii** w tym samym miejscu → *Bez ograniczeń*, aby połączenie trwało przy wyłączonym ekranie.
 
 Potem wybudzanie działa przyciskiem zasilania, z Home Assistant i czujnikiem zbliżeniowym, jeśli jest. Wykrywanie ruchu kamerą jest wstrzymane, gdy ekran jest wyłączony.

@@ -47,9 +47,36 @@ Le automazioni scritte per `notify.mobile_app_*` funzionano con poche o nessuna 
 | che l’attività non copra la plancia | `badge: true` (badge live) |
 | che finisca da sola | `end_when` con gli stati finali |
 | un timer da cucina senza voce | gesto/tasto *Avvia timer*, o `hapanel.start_timer` |
+| una vista o la telecamera della porta quando suonano | `hapanel.navigate` o `hapanel.show_camera`, vedi [sotto](#navigate-camera) |
 | silenzio per un po’ | tenere premuta una notifica › silenzia, o una [modalità](Modes.md) |
 
 ## Nel dettaglio
+
+<details><summary>Mostrare una vista o una telecamera da un’automazione</summary>
+<a id="navigate-camera"></a>
+
+Due azioni (integrazione 3.2.9, app 3.4.8) per display o aree. Entrambe accendono lo schermo.
+
+```yaml
+# apri una vista, dopo 2 minuti torna dove era il display
+action: hapanel.navigate
+data:
+  device_id: <display>
+  path: /dashboard-home/sicurezza   # o solo "sicurezza" per una vista della dashboard del display
+  return_after: "00:02:00"
+
+# telecamera dal vivo a schermo intero sopra la vista attuale
+action: hapanel.show_camera
+data:
+  area_id: ingresso
+  entity_id: camera.campanello
+  duration: "00:02:00"   # facoltativo, senza l’immagine resta fino al tocco
+  tag: porta              # facoltativo
+```
+
+`show_camera` lascia la dashboard com’è sotto. Toccare l’immagine la chiude. Una nuova chiamata sostituisce l’immagine; `notify` con messaggio `clear_notification` e lo stesso `tag` la chiude, ad es. quando la porta è stata aperta. L’immagine arriva via HLS come nelle schede telecamera, quindi qualche secondo dietro il live.
+
+</details>
 
 <details><summary>Blueprint: senza YAML</summary>
 <a id="blueprint"></a>

@@ -47,9 +47,36 @@ Les automatisations écrites pour `notify.mobile_app_*` fonctionnent avec peu ou
 | que l’activité ne cache pas le tableau de bord | `badge: true` (badge en direct) |
 | qu’elle se termine seule | `end_when` avec les états de fin |
 | un minuteur de cuisine sans la voix | geste/bouton *Démarrer un minuteur*, ou `hapanel.start_timer` |
+| une vue ou la caméra de la porte quand on sonne | `hapanel.navigate` ou `hapanel.show_camera`, voir [plus bas](#navigate-camera) |
 | du calme un moment | maintenir une notification › sourdine, ou un [mode](Modes.md) |
 
 ## En détail
+
+<details><summary>Afficher une vue ou une caméra depuis une automatisation</summary>
+<a id="navigate-camera"></a>
+
+Deux actions (intégration 3.2.9, app 3.4.8) pour des écrans ou des pièces. Les deux allument l’écran.
+
+```yaml
+# ouvrir une vue, retour après 2 minutes là où était l’écran
+action: hapanel.navigate
+data:
+  device_id: <écran>
+  path: /dashboard-home/securite   # ou seulement "securite" pour une vue du tableau de bord de l’écran
+  return_after: "00:02:00"
+
+# caméra en direct en plein écran au-dessus de la vue actuelle
+action: hapanel.show_camera
+data:
+  area_id: entree
+  entity_id: camera.sonnette
+  duration: "00:02:00"   # facultatif, sans lui l’image reste jusqu’au toucher
+  tag: porte              # facultatif
+```
+
+`show_camera` laisse le tableau de bord tel quel en dessous. Toucher l’image la ferme. Un nouvel appel remplace l’image ; `notify` avec le message `clear_notification` et le même `tag` la ferme, par ex. quand la porte a été ouverte. L’image arrive en HLS comme dans les cartes caméra, donc avec quelques secondes de retard sur le direct.
+
+</details>
 
 <details><summary>Blueprints : sans YAML</summary>
 <a id="blueprint"></a>

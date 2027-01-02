@@ -104,7 +104,7 @@ Dit geldt voor elke toegang (vegen, tandwiel, gebaren, knoppen) en voor de Andro
 <details>
 <summary>Display herstarten</summary>
 
-Instellingenpagina van het display › *Systeem › Onderhoud en geavanceerd › Display herstarten*, of de gebaar-/knopactie *Display herstarten*. Loopt via lokale adb op het display, dus ook zonder verbinding met Home Assistant. **De eerste keer:** Android vraagt *„USB-foutopsporing toestaan?”*: vink *Altijd toestaan vanaf deze computer* aan en tik één keer op *Toestaan*. *App herstarten* herstart alleen HA Panel.
+Instellingenpagina van het display › *Systeem › Onderhoud › Display herstarten*, of de gebaar-/knopactie *Display herstarten*. Loopt via lokale adb op het display, dus ook zonder verbinding met Home Assistant. **De eerste keer:** Android vraagt *„USB-foutopsporing toestaan?”*: vink *Altijd toestaan vanaf deze computer* aan en tik één keer op *Toestaan*. *App herstarten* herstart alleen HA Panel.
 
 </details>
 

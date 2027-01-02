@@ -47,9 +47,36 @@ Automatyzacje dla `notify.mobile_app_*` działają z niewielkimi zmianami lub be
 | żeby aktywność nie zasłaniała dashboardu | `badge: true` (plakietka na żywo) |
 | żeby kończyła się sama | `end_when` ze stanami końcowymi |
 | minutnik kuchenny bez głosu | gest/przycisk *Uruchom minutnik* lub `hapanel.start_timer` |
+| widok lub kamerę przy drzwiach po dzwonku | `hapanel.navigate` lub `hapanel.show_camera`, zob. [niżej](#navigate-camera) |
 | chwilę spokoju | przytrzymaj powiadomienie › wycisz albo [tryb](Modes.md) |
 
 ## Szczegóły
+
+<details><summary>Widok lub kamera z automatyzacji</summary>
+<a id="navigate-camera"></a>
+
+Dwie akcje (integracja 3.2.9, aplikacja 3.4.8) dla wyświetlaczy lub obszarów. Obie włączają ekran.
+
+```yaml
+# otwórz widok, po 2 minutach powrót tam, gdzie był wyświetlacz
+action: hapanel.navigate
+data:
+  device_id: <wyświetlacz>
+  path: /dashboard-home/bezpieczenstwo   # albo tylko "bezpieczenstwo" dla widoku dashboardu wyświetlacza
+  return_after: "00:02:00"
+
+# obraz kamery na żywo na pełnym ekranie nad bieżącym widokiem
+action: hapanel.show_camera
+data:
+  area_id: korytarz
+  entity_id: camera.dzwonek
+  duration: "00:02:00"   # opcjonalnie, bez tego obraz zostaje do dotknięcia
+  tag: drzwi              # opcjonalnie
+```
+
+`show_camera` zostawia dashboard pod spodem bez zmian. Dotknięcie obrazu go zamyka. Nowe wywołanie zastępuje obraz; `notify` z wiadomością `clear_notification` i tym samym `tag` go zamyka, np. gdy drzwi zostały otwarte. Obraz przychodzi przez HLS jak w kartach kamer, więc kilka sekund za obrazem na żywo.
+
+</details>
 
 <details><summary>Blueprinty: bez YAML</summary>
 <a id="blueprint"></a>
