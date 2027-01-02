@@ -2,7 +2,13 @@
 
 Wenn niemand das Display berührt, zeigt es eine Uhr, Fotos oder eine Dashboard-Seite. Eine Berührung bringt das Dashboard zurück.
 
-![Bildschirmschoner: Uhr, Fotos, Wetter hinter Glas](../images/screens/screensaver.jpg)
+![Bildschirmschoner mit Uhr, Terminen, Wetter und Wiedergabe](../images/wiki/a/a-saver.webp)
+
+1. **Uhr**, hier analog; einstellen unter *Inhalte › Uhr*.
+2. **Termine & To-dos**: Termine und offene To-dos aus den gewählten Kalendern und Listen.
+3. **Wetter** mit Datum; dasselbe Wetter wählt das passende Foto.
+4. **Wiedergabe**: was gerade läuft, mit Cover.
+5. **Fotos** im Hintergrund, hier ein Wetterfoto. Alternativ Schwarz oder eine Dashboard-Seite.
 
 ## Einrichten
 

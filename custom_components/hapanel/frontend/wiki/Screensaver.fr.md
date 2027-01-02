@@ -2,7 +2,13 @@
 
 Quand personne ne touche l’écran, il affiche une horloge, des photos ou une page du tableau de bord. Un toucher ramène le tableau de bord.
 
-![Écran de veille : horloge, photos, météo derrière la vitre](../images/screens/screensaver.jpg)
+![Écran de veille avec horloge, rendez-vous, météo et lecture](../images/wiki/a/a-saver.webp)
+
+1. **Horloge**, ici analogique ; à régler sous *Contenus › Horloge*.
+2. **Rendez-vous et tâches** : rendez-vous et tâches ouvertes des calendriers et listes choisis.
+3. **Météo** avec la date ; la même météo choisit la photo assortie.
+4. **Lecture** : ce qui est en cours, avec la pochette.
+5. **Photos** en arrière-plan, ici une photo météo. Sinon : noir ou une vue du tableau de bord.
 
 ## Mise en place
 

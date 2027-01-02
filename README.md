@@ -68,7 +68,7 @@ Sleep, Do not disturb or your own modes; every user with their own screensaver, 
 </tr>
 </table>
 
-Also: voice assistant with wake word, gestures and buttons, presence, thermostat without HA, battery automation, Bluetooth proxy · [all features](#all-features)
+Also: setup wizards, connection check, voice assistant with wake word, gestures and buttons, presence, thermostat without HA, battery automation, Bluetooth proxy · [all features](#all-features)
 
 ## See it in action
 
@@ -115,7 +115,7 @@ The original app (eWeLink, Shelly, Companion App or launcher) stays installed; y
 <td width="33%" valign="top"><b>1 · Install the integration</b><br>
 Settings › <b>Marketplace</b> (HA 2026.11+) or <b>HACS</b> › add <code>https://github.com/chochb/HA-Panel-Integration</code>, install <b>HA Panel</b>, restart Home Assistant.</td>
 <td width="33%" valign="top"><b>2 · Add the display</b><br>
-Turn on <b>adb over Wi-Fi</b> once (<a href="docs/wiki/Installation.md">how, per device</a>). The display shows up under <b>Discovered</b>; the wizard installs the app and runs a self-check.</td>
+Turn on <b>adb over Wi-Fi</b> once (<a href="docs/wiki/Installation.md">how, per device</a>). The display shows up under <b>Discovered</b>; the wizard installs the app, runs a self-check and offers the basic settings step by step.</td>
 <td width="33%" valign="top"><b>3 · Pick a dashboard</b><br>
 Everything else is on the sidebar page <b>HA Panel</b>, in 8 languages, with the wiki behind <b>Help</b>.</td>
 </tr>
@@ -133,12 +133,15 @@ Details, app source and manual install: [Wiki › Installation](docs/wiki/Instal
 | **Automatic dashboards** | Overview, Areas, [simon42](https://github.com/TheRealSimon42/simon42-dashboard-strategy), [Grafit](https://github.com/dnlbbrg/grafit-cards) and other strategies, computed in HA · [wiki](docs/wiki/Automatic-Dashboards.md) |
 | **Custom cards** | Mushroom, Bubble Card, button-card, all 65 [M3 Cards](docs/wiki/M3-Cards.md), card_mod, UIX Forge and more; iframe cards and, as an option, unsupported cards on the web · [all cards](docs/wiki/Cards.md) |
 | **Screen and screensaver** | off / screensaver / dashboard as entities; clock, photos, weather behind glass, events & to-dos · [screen](docs/wiki/Screen.md) · [screensaver](docs/wiki/Screensaver.md) |
+| **Users and modes** | users with their own dashboard, screensaver, calendars and to-dos, voice and rights; modes such as Sleep or Do not disturb; shown on the display as a circle or badge · [wiki](docs/wiki/Modes.md) |
+| **Setup wizards** | eight step-by-step wizards with pictures, from the basic settings to presence · [wiki](docs/wiki/Setup-Wizards.md) |
 | **Notifications** | Companion App format, live activities with progress, live badges, pop-up cards, [blueprint](docs/wiki/Notifications.md#blueprint) for notifications without YAML · [wiki](docs/wiki/Notifications.md) |
 | **Presence** | show live activities only when someone is in the room · [wiki](docs/wiki/Presence.md) |
 | **Thermostat** | the display switches its relay by schedule, also without HA or Wi-Fi |
 | **Voice** | wake word on the display, Assist satellite, dictation on the keyboard; paused in Do not disturb or Sleep · [modes](docs/wiki/Modes.md) |
 | **Gestures and buttons** | swipes, taps, own gestures and hardware buttons as event entities · [wiki](docs/wiki/Display-Settings.md) |
 | **Dashboard check** | unsupported cards or options show up as issues, with a fix |
+| **Connection check** | connection drops per display with their likely cause; a repair with recommendations when they pile up · [wiki](docs/wiki/Connection-Drops.md) |
 | **Updates and history** | app updates from HA with beta channel, history of what the display did and why · [beta](docs/wiki/Beta-Channel.md) |
 | **Bluetooth proxy** | every display can extend Bluetooth for HA |
 
