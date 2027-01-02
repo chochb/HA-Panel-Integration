@@ -2,7 +2,13 @@
 
 Gdy nikt nie dotyka wyświetlacza, pokazuje on zegar, zdjęcia albo stronę dashboardu. Dotknięcie przywraca dashboard.
 
-![Wygaszacz: zegar, zdjęcia, pogoda za szybą](../images/screens/screensaver.jpg)
+![Wygaszacz z zegarem, wydarzeniami, pogodą i odtwarzaniem](../images/wiki/a/a-saver.webp)
+
+1. **Zegar**, tu analogowy; ustawiasz go w *Zawartość › Zegar*.
+2. **Wydarzenia i zadania**: wydarzenia i otwarte zadania z wybranych kalendarzy i list.
+3. **Pogoda** z datą; ta sama pogoda wybiera pasujące zdjęcie.
+4. **Odtwarzanie**: co teraz gra, z okładką.
+5. **Zdjęcia** w tle, tu zdjęcie pogody. Inaczej: czarne tło lub widok dashboardu.
 
 ## Konfiguracja
 

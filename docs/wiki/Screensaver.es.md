@@ -2,7 +2,13 @@
 
 Cuando nadie toca la pantalla, muestra un reloj, fotos o una página del panel. Un toque devuelve el panel.
 
-![Salvapantallas: reloj, fotos, tiempo tras el cristal](../images/screens/screensaver.jpg)
+![Salvapantallas con reloj, citas, tiempo y reproducción](../images/wiki/a/a-saver.webp)
+
+1. **Reloj**, aquí analógico; se ajusta en *Contenido › Reloj*.
+2. **Citas y tareas**: citas y tareas pendientes de los calendarios y listas elegidos.
+3. **Tiempo** con la fecha; el mismo tiempo elige la foto adecuada.
+4. **Reproducción**: lo que suena ahora, con su carátula.
+5. **Fotos** de fondo, aquí una foto del tiempo. Alternativas: negro o una vista del panel de control.
 
 ## Configurar
 

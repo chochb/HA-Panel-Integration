@@ -2,7 +2,13 @@
 
 Als niemand het display aanraakt, toont het een klok, foto's of een dashboardpagina. Een aanraking brengt het dashboard terug.
 
-![Schermbeveiliging: klok, foto's, weer achter glas](../images/screens/screensaver.jpg)
+![Schermbeveiliging met klok, afspraken, weer en afspelen](../images/wiki/a/a-saver.webp)
+
+1. **Klok**, hier analoog; instellen onder *Inhoud › Klok*.
+2. **Afspraken en taken**: afspraken en open taken uit de gekozen agenda's en lijsten.
+3. **Weer** met de datum; hetzelfde weer kiest de passende foto.
+4. **Afspelen**: wat er nu speelt, met hoes.
+5. **Foto's** op de achtergrond, hier een weerfoto. Anders: zwart of een dashboardweergave.
 
 ## Instellen
 
