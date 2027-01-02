@@ -43,7 +43,7 @@ HA Panel zeichnet **213 Kartentypen** nativ: Home-Assistant-Karten, beliebte HAC
 | ein Kartentyp unten steht | wird er nativ gezeichnet, wie im Browser |
 | eine Option unter *Partly* steht | funktioniert sie mit der Einschränkung im Hinweis |
 | eine Option unter *Ignored* steht | ist sie auf einem Wanddisplay sinnlos und erzeugt keinen Befund |
-| das Live-Bild einer Kamera ein paar Sekunden hinterherhinkt | für das Display [*Kamera-Livebild (WebRTC)*](Display-Settings.de.md#camera-live-view-webrtc) einschalten, dann die Kamera im Vollbild öffnen, auf das Verbindungs-Badge tippen und **WebRTC** wählen (ab App 3.4.12b3, Beta). Das Bild ist dann praktisch live. Standard bleibt HLS. Das WebRTC-Modul (einige MB) wird einmalig von GitHub geladen und vor der Nutzung geprüft. Bei verzerrtem Bild hilft der *Kompatibilitätsmodus*. Kein Gegensprechen |
+| das Live-Bild einer Kamera ein paar Sekunden hinterherhinkt | für das Display [*Kamera-Livebild (WebRTC)*](Display-Settings.de.md#camera-live-view-webrtc) einschalten, dann die Kamera im Vollbild öffnen, auf das Verbindungs-Badge tippen und **WebRTC** wählen (ab App 3.4.12, Beta). Das Bild ist dann praktisch live. Standard bleibt HLS. Das WebRTC-Modul (einige MB) wird einmalig von GitHub geladen und vor der Nutzung geprüft. Bei verzerrtem Bild hilft der *Kompatibilitätsmodus*. Kein Gegensprechen |
 | eine Karte fehlt | eine [Kartenanfrage](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) öffnen oder [Karten beitragen](Contributing-Cards.md) lesen |
 
 ## Im Detail
@@ -58,7 +58,7 @@ Die Liste kommt direkt aus dem App-Code und ist daher auf Englisch.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Aus dem App-Code erzeugt; neueste stabile App-Version: **3.4.10**. Mit *(beta)* markierte Karten gibt es bisher nur im Beta-Kanal.
+Aus dem App-Code erzeugt; neueste stabile App-Version: **3.4.12**. Mit *(beta)* markierte Karten gibt es bisher nur im Beta-Kanal.
 
 </details>
 
@@ -884,7 +884,7 @@ Aus dem App-Code erzeugt; neueste stabile App-Version: **3.4.10**. Mit *(beta)* 
 
 #### `custom:streamline-card`
 
-- **Since:** app 3.4.12b4
+- **Since:** app 3.4.12
 - **Options:** `template`, `variables` – templates from `streamline_templates` of the dashboard and the built-in `example_tile`; `default`, `[[variables]]` and keys ending in `_javascript` (`states`, `user`, `variables`)
 - **Partly:** templates from a `streamline_templates.yaml` file are not loaded; `element` templates (picture elements) are not drawn; `areas` is empty in JavaScript
 

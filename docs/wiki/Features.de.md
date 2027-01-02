@@ -102,7 +102,7 @@ Jede der vier Tasten hat eine LED, *Tasten-LED 1* … *Tasten-LED 4* (von oben n
 
 <details><summary>Musik-Player (Sendspin)</summary>
 
-Ab App 3.4.11b2 und Integration 3.3.3b3 kann das Display Musik von [Music Assistant](https://www.music-assistant.io/) als **Sendspin**-Player abspielen, synchron mit deinen anderen Sendspin-Playern.
+Ab App 3.4.12 und Integration 3.3.4 kann das Display Musik von [Music Assistant](https://www.music-assistant.io/) als **Sendspin**-Player abspielen, synchron mit deinen anderen Sendspin-Playern.
 
 1. **HA Panel** › Display › Bereich **Hardware und Anwesenheit** › Karte *Musik-Player (Sendspin)* › **Musik-Player** an.
 2. Das Display findet Music Assistant selbst. Falls nicht, unter **Server** die Adresse eintragen, z. B. `192.168.1.5:8927`.

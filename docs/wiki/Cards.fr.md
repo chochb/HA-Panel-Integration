@@ -43,7 +43,7 @@ HA Panel dessine **213 types de cartes** en natif : cartes Home Assistant, carte
 | un type de carte figure ci-dessous | il est dessiné en natif, comme dans le navigateur |
 | une option est sous *Partly* | elle fonctionne avec la limite indiquée |
 | une option est sous *Ignored* | elle n’a pas de sens sur un écran mural et ne crée pas de constat |
-| l'image en direct d'une caméra a quelques secondes de retard | activez [*Image en direct de la caméra (WebRTC)*](Display-Settings.fr.md#camera-live-view-webrtc) pour l'écran, puis ouvrez la caméra en plein écran, touchez le badge de connexion et choisissez **WebRTC** (app 3.4.12b3 et plus, bêta). L'image est alors quasiment en direct. HLS reste le mode par défaut. Le module WebRTC (quelques Mo) est téléchargé une fois depuis GitHub et vérifié avant utilisation. Le *mode compatibilité* aide en cas d'image déformée. Pas d'interphone |
+| l'image en direct d'une caméra a quelques secondes de retard | activez [*Image en direct de la caméra (WebRTC)*](Display-Settings.fr.md#camera-live-view-webrtc) pour l'écran, puis ouvrez la caméra en plein écran, touchez le badge de connexion et choisissez **WebRTC** (app 3.4.12 et plus, bêta). L'image est alors quasiment en direct. HLS reste le mode par défaut. Le module WebRTC (quelques Mo) est téléchargé une fois depuis GitHub et vérifié avant utilisation. Le *mode compatibilité* aide en cas d'image déformée. Pas d'interphone |
 | une carte manque | ouvrez une [demande de carte](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) ou voyez [Contribuer des cartes](Contributing-Cards.md) |
 
 ## En détail
@@ -58,7 +58,7 @@ La liste vient directement du code de l’app ; elle est donc en anglais.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Généré depuis le code de l’app ; dernière version stable : **3.4.10**. Les cartes marquées *(beta)* ne sont pour l’instant que dans le canal bêta.
+Généré depuis le code de l’app ; dernière version stable : **3.4.12**. Les cartes marquées *(beta)* ne sont pour l’instant que dans le canal bêta.
 
 </details>
 
@@ -884,7 +884,7 @@ Généré depuis le code de l’app ; dernière version stable : **3.4.10**. Les
 
 #### `custom:streamline-card`
 
-- **Since:** app 3.4.12b4
+- **Since:** app 3.4.12
 - **Options:** `template`, `variables` – templates from `streamline_templates` of the dashboard and the built-in `example_tile`; `default`, `[[variables]]` and keys ending in `_javascript` (`states`, `user`, `variables`)
 - **Partly:** templates from a `streamline_templates.yaml` file are not loaded; `element` templates (picture elements) are not drawn; `areas` is empty in JavaScript
 

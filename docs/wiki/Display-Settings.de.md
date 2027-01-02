@@ -154,7 +154,7 @@ Hin kommst du über die oberste Zeile der Einstellungsseite, die Gesten-/Tastena
 <details>
 <summary>Kamera-Livebild (WebRTC)</summary>
 
-Kameras laufen standardmäßig über HLS: klappt auf jedem Display und in jedem Netz, das Bild ist aber 2–3 Sekunden verzögert. Mit **WebRTC** ist es praktisch live (ab App 3.4.12b3).
+Kameras laufen standardmäßig über HLS: klappt auf jedem Display und in jedem Netz, das Bild ist aber 2–3 Sekunden verzögert. Mit **WebRTC** ist es praktisch live (ab App 3.4.12).
 
 - Einschalten je Display unter *Hardware und Anwesenheit › Kamera-Livebild (WebRTC)*, in der App unter *Einstellungen › Hardware*, mit der Schalter-Entität *Kamera-Livebild (WebRTC)* oder im Assistenten *Display-Grundeinstellungen* (Schritt *Kameras*). Ab Werk aus.
 - Beim Einschalten lädt das Display einmal ein geprüftes Modul aus dem GitHub-Release (7–12 MB, geprüft gegen die Prüfsumme in der App). *Jetzt laden* holt es sofort, sonst kommt es beim ersten Gebrauch.

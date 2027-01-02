@@ -43,7 +43,7 @@ HA Panel tekent **213 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 | een kaarttype hieronder staat | wordt het native getekend, zoals in de browser |
 | een optie onder *Partly* staat | werkt ze met de beperking uit de notitie |
 | een optie onder *Ignored* staat | heeft ze geen zin op een wanddisplay en geeft ze geen bevinding |
-| het livebeeld van een camera een paar seconden achterloopt | schakel [*Live camerabeeld (WebRTC)*](Display-Settings.nl.md#camera-live-view-webrtc) in voor het display, open dan de camera op volledig scherm, tik op het verbindingsbadge en kies **WebRTC** (app 3.4.12b3 en later, bèta). Het beeld is dan vrijwel live. HLS blijft de standaard. De WebRTC-module (een paar MB) wordt één keer van GitHub gedownload en vóór gebruik gecontroleerd. De *compatibiliteitsmodus* helpt bij een vervormd beeld. Geen intercom |
+| het livebeeld van een camera een paar seconden achterloopt | schakel [*Live camerabeeld (WebRTC)*](Display-Settings.nl.md#camera-live-view-webrtc) in voor het display, open dan de camera op volledig scherm, tik op het verbindingsbadge en kies **WebRTC** (app 3.4.12 en later, bèta). Het beeld is dan vrijwel live. HLS blijft de standaard. De WebRTC-module (een paar MB) wordt één keer van GitHub gedownload en vóór gebruik gecontroleerd. De *compatibiliteitsmodus* helpt bij een vervormd beeld. Geen intercom |
 | een kaart ontbreekt | open een [kaartverzoek](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) of zie [Kaarten bijdragen](Contributing-Cards.md) |
 
 ## In detail
@@ -58,7 +58,7 @@ De lijst komt rechtstreeks uit de app-code en is daarom in het Engels.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.4.10**. Kaarten met *(beta)* zitten voorlopig alleen in het bètakanaal.
+Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.4.12**. Kaarten met *(beta)* zitten voorlopig alleen in het bètakanaal.
 
 </details>
 
@@ -884,7 +884,7 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.4.10**. Kaarten m
 
 #### `custom:streamline-card`
 
-- **Since:** app 3.4.12b4
+- **Since:** app 3.4.12
 - **Options:** `template`, `variables` – templates from `streamline_templates` of the dashboard and the built-in `example_tile`; `default`, `[[variables]]` and keys ending in `_javascript` (`states`, `user`, `variables`)
 - **Partly:** templates from a `streamline_templates.yaml` file are not loaded; `element` templates (picture elements) are not drawn; `areas` is empty in JavaScript
 

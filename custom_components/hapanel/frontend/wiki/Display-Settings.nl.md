@@ -148,7 +148,7 @@ Eigen weergave voor alles wat zonder Home Assistant op het display draait: **the
 <details>
 <summary>Live camerabeeld (WebRTC)</summary>
 
-Camera's spelen standaard via HLS: werkt op elk display en netwerk, maar het beeld loopt 2–3 seconden achter. Met **WebRTC** is het vrijwel live (app 3.4.12b3 en nieuwer).
+Camera's spelen standaard via HLS: werkt op elk display en netwerk, maar het beeld loopt 2–3 seconden achter. Met **WebRTC** is het vrijwel live (app 3.4.12 en nieuwer).
 
 - Inschakelen per display onder *Hardware en aanwezigheid › Live camerabeeld (WebRTC)*, in de app onder *Instellingen › Hardware*, met de schakelaar-entiteit *Live camerabeeld (WebRTC)* of in de assistent *Basisinstellingen van het display* (stap *Camera's*). Standaard uit.
 - Bij inschakelen downloadt het display eenmalig een gecontroleerde module uit de GitHub-release (7–12 MB, gecontroleerd met de checksum in de app). *Nu downloaden* haalt hem meteen op, anders komt hij bij het eerste gebruik.

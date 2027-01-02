@@ -100,7 +100,7 @@ Ognuno dei quattro tasti ha un LED, *LED pulsante 1* … *LED pulsante 4* (dall�
 
 <details><summary>Lettore musicale (Sendspin)</summary>
 
-Dall’app 3.4.11b2 e dall’integrazione 3.3.3b3 il display può riprodurre musica da [Music Assistant](https://www.music-assistant.io/) come lettore **Sendspin**, in sincronia con gli altri lettori Sendspin.
+Dall’app 3.4.12 e dall’integrazione 3.3.4 il display può riprodurre musica da [Music Assistant](https://www.music-assistant.io/) come lettore **Sendspin**, in sincronia con gli altri lettori Sendspin.
 
 1. **HA Panel** › display › area **Hardware e presenza** › card *Lettore musicale (Sendspin)* › **Lettore musicale** attivo.
 2. Il display trova Music Assistant da solo. Altrimenti inserisci l’indirizzo in **Server**, ad es. `192.168.1.5:8927`.

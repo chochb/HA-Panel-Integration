@@ -43,7 +43,7 @@ HA Panel dibuja **213 tipos de tarjeta** de forma nativa: tarjetas de Home Assis
 | un tipo de tarjeta aparece abajo | se dibuja de forma nativa, como en el navegador |
 | una opción está en *Partly* | funciona con la limitación de la nota |
 | una opción está en *Ignored* | no tiene sentido en una pantalla de pared y no genera hallazgo |
-| la imagen en directo de una cámara va unos segundos por detrás | activa [*Imagen en vivo de cámara (WebRTC)*](Display-Settings.es.md#camera-live-view-webrtc) para la pantalla, luego abre la cámara a pantalla completa, toca la insignia de conexión y elige **WebRTC** (app 3.4.12b3 o posterior, beta). La imagen pasa a ser prácticamente en directo. HLS sigue siendo el predeterminado. El módulo WebRTC (unos MB) se descarga una vez desde GitHub y se verifica antes de usarlo. El *modo de compatibilidad* ayuda con imágenes distorsionadas. Sin intercomunicador |
+| la imagen en directo de una cámara va unos segundos por detrás | activa [*Imagen en vivo de cámara (WebRTC)*](Display-Settings.es.md#camera-live-view-webrtc) para la pantalla, luego abre la cámara a pantalla completa, toca la insignia de conexión y elige **WebRTC** (app 3.4.12 o posterior, beta). La imagen pasa a ser prácticamente en directo. HLS sigue siendo el predeterminado. El módulo WebRTC (unos MB) se descarga una vez desde GitHub y se verifica antes de usarlo. El *modo de compatibilidad* ayuda con imágenes distorsionadas. Sin intercomunicador |
 | falta una tarjeta | abre una [solicitud de tarjeta](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) o mira [Contribuir tarjetas](Contributing-Cards.md) |
 
 ## En detalle
@@ -58,7 +58,7 @@ La lista sale directamente del código de la app, por eso está en inglés.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Generado a partir del código de la app; última versión estable: **3.4.10**. Las tarjetas marcadas *(beta)* solo están por ahora en el canal beta.
+Generado a partir del código de la app; última versión estable: **3.4.12**. Las tarjetas marcadas *(beta)* solo están por ahora en el canal beta.
 
 </details>
 
@@ -884,7 +884,7 @@ Generado a partir del código de la app; última versión estable: **3.4.10**. L
 
 #### `custom:streamline-card`
 
-- **Since:** app 3.4.12b4
+- **Since:** app 3.4.12
 - **Options:** `template`, `variables` – templates from `streamline_templates` of the dashboard and the built-in `example_tile`; `default`, `[[variables]]` and keys ending in `_javascript` (`states`, `user`, `variables`)
 - **Partly:** templates from a `streamline_templates.yaml` file are not loaded; `element` templates (picture elements) are not drawn; `areas` is empty in JavaScript
 

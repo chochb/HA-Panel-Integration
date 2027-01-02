@@ -43,7 +43,7 @@ HA Panel rysuje natywnie **213 typów kart**: karty Home Assistant, popularne ka
 | typ karty jest na liście poniżej | jest rysowany natywnie, jak w przeglądarce |
 | opcja jest w *Partly* | działa z ograniczeniem z uwagi |
 | opcja jest w *Ignored* | nie ma sensu na wyświetlaczu ściennym i nie tworzy ustalenia |
-| obraz na żywo z kamery opóźnia się o kilka sekund | włącz [*Obraz na żywo z kamery (WebRTC)*](Display-Settings.pl.md#camera-live-view-webrtc) dla wyświetlacza, potem otwórz kamerę na pełnym ekranie, dotknij plakietki połączenia i wybierz **WebRTC** (aplikacja 3.4.12b3 i nowsze, beta). Obraz jest wtedy praktycznie na żywo. Domyślnie pozostaje HLS. Moduł WebRTC (kilka MB) jest pobierany raz z GitHuba i sprawdzany przed użyciem. *Tryb zgodności* pomaga przy zniekształconym obrazie. Bez interkomu |
+| obraz na żywo z kamery opóźnia się o kilka sekund | włącz [*Obraz na żywo z kamery (WebRTC)*](Display-Settings.pl.md#camera-live-view-webrtc) dla wyświetlacza, potem otwórz kamerę na pełnym ekranie, dotknij plakietki połączenia i wybierz **WebRTC** (aplikacja 3.4.12 i nowsze, beta). Obraz jest wtedy praktycznie na żywo. Domyślnie pozostaje HLS. Moduł WebRTC (kilka MB) jest pobierany raz z GitHuba i sprawdzany przed użyciem. *Tryb zgodności* pomaga przy zniekształconym obrazie. Bez interkomu |
 | brakuje karty | otwórz [prośbę o kartę](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) lub zobacz [Dodawanie kart](Contributing-Cards.md) |
 
 ## Szczegóły
@@ -58,7 +58,7 @@ Lista pochodzi wprost z kodu aplikacji, dlatego jest po angielsku.
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.4.10**. Karty oznaczone *(beta)* są na razie tylko w kanale beta.
+Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.4.12**. Karty oznaczone *(beta)* są na razie tylko w kanale beta.
 
 </details>
 
@@ -884,7 +884,7 @@ Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.4.10**. Karty ozna
 
 #### `custom:streamline-card`
 
-- **Since:** app 3.4.12b4
+- **Since:** app 3.4.12
 - **Options:** `template`, `variables` – templates from `streamline_templates` of the dashboard and the built-in `example_tile`; `default`, `[[variables]]` and keys ending in `_javascript` (`states`, `user`, `variables`)
 - **Partly:** templates from a `streamline_templates.yaml` file are not loaded; `element` templates (picture elements) are not drawn; `areas` is empty in JavaScript
 

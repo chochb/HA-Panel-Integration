@@ -43,7 +43,7 @@ HA Panel draws **213 card types** natively: Home Assistant cards, popular HACS c
 | a card type is listed below | it is drawn natively, like in the browser |
 | an option is under *Partly* | it works with the limitation in the note |
 | an option is under *Ignored* | it makes no sense on a wall display and causes no finding |
-| a camera's live picture lags a few seconds behind | turn on [*Camera live view (WebRTC)*](Display-Settings.md#camera-live-view-webrtc) for the display, then open the camera full screen, tap the connection badge and choose **WebRTC** (app 3.4.12b3 and later, beta). The picture is then practically live. HLS stays the default. The WebRTC module (a few MB) is downloaded once from GitHub and checked before use. *Compatibility mode* helps with distorted pictures. No talkback |
+| a camera's live picture lags a few seconds behind | turn on [*Camera live view (WebRTC)*](Display-Settings.md#camera-live-view-webrtc) for the display, then open the camera full screen, tap the connection badge and choose **WebRTC** (app 3.4.12 and later, beta). The picture is then practically live. HLS stays the default. The WebRTC module (a few MB) is downloaded once from GitHub and checked before use. *Compatibility mode* helps with distorted pictures. No talkback |
 | a card is missing | open a [card request](https://github.com/chochb/HA-Panel/issues/new?template=card_request.yml) or see [Contributing cards](Contributing-Cards.md) |
 
 ## In detail
@@ -56,7 +56,7 @@ HA Panel draws **213 card types** natively: Home Assistant cards, popular HACS c
 - **Partly:** supported with a limitation (see note).
 - **Ignored:** keys that make no sense on a wall display (for example browser-only styling); they do not cause a finding.
 
-Generated from the app source; latest stable app version: **3.4.10**. Cards marked *(beta)* are only in the beta channel so far.
+Generated from the app source; latest stable app version: **3.4.12**. Cards marked *(beta)* are only in the beta channel so far.
 
 </details>
 
@@ -882,7 +882,7 @@ Generated from the app source; latest stable app version: **3.4.10**. Cards mark
 
 #### `custom:streamline-card`
 
-- **Since:** app 3.4.12b4
+- **Since:** app 3.4.12
 - **Options:** `template`, `variables` – templates from `streamline_templates` of the dashboard and the built-in `example_tile`; `default`, `[[variables]]` and keys ending in `_javascript` (`states`, `user`, `variables`)
 - **Partly:** templates from a `streamline_templates.yaml` file are not loaded; `element` templates (picture elements) are not drawn; `areas` is empty in JavaScript
 

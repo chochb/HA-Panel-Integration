@@ -154,7 +154,7 @@ Open it from the top row of the settings page, the gesture/button action *Open l
 <details>
 <summary>Camera live view (WebRTC)</summary>
 
-By default cameras play over HLS: works on every display and network, but the picture is 2–3 seconds behind. With **WebRTC** it is practically live (app 3.4.12b3 and later).
+By default cameras play over HLS: works on every display and network, but the picture is 2–3 seconds behind. With **WebRTC** it is practically live (app 3.4.12 and later).
 
 - Turn it on per display under *Hardware and presence › Camera live view (WebRTC)*, in the app under *Settings › Hardware*, with the switch entity *Camera live view (WebRTC)* or in the *Basic display settings* assistant (step *Cameras*). Off by default.
 - When turned on, the display downloads a verified module once from the GitHub release (7–12 MB, checked against the checksum built into the app). *Download now* fetches it right away, otherwise it loads the first time it is needed.

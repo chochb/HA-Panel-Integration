@@ -148,7 +148,7 @@ Osobny widok dla wszystkiego, co działa na wyświetlaczu bez Home Assistant: **
 <details>
 <summary>Obraz na żywo z kamery (WebRTC)</summary>
 
-Domyślnie kamery działają przez HLS: na każdym wyświetlaczu i w każdej sieci, ale obraz jest opóźniony o 2–3 sekundy. Z **WebRTC** jest praktycznie na żywo (aplikacja 3.4.12b3 i nowsze).
+Domyślnie kamery działają przez HLS: na każdym wyświetlaczu i w każdej sieci, ale obraz jest opóźniony o 2–3 sekundy. Z **WebRTC** jest praktycznie na żywo (aplikacja 3.4.12 i nowsze).
 
 - Włączasz dla każdego wyświetlacza w *Sprzęt i obecność › Obraz na żywo z kamery (WebRTC)*, w aplikacji w *Ustawienia › Sprzęt*, encją przełącznika *Obraz na żywo z kamery (WebRTC)* albo w asystencie *Podstawowe ustawienia wyświetlacza* (krok *Kamery*). Domyślnie wyłączone.
 - Po włączeniu wyświetlacz jednorazowo pobiera zweryfikowany moduł z wydania na GitHub (7–12 MB, sprawdzany sumą kontrolną wbudowaną w aplikację). *Pobierz teraz* pobiera go od razu, w przeciwnym razie przy pierwszym użyciu.

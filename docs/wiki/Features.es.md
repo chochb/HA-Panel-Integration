@@ -100,7 +100,7 @@ Cada uno de los cuatro botones tiene un LED, *LED del botón 1* … *LED del bot
 
 <details><summary>Reproductor de música (Sendspin)</summary>
 
-Desde la app 3.4.11b2 y la integración 3.3.3b3, la pantalla puede reproducir música de [Music Assistant](https://www.music-assistant.io/) como reproductor **Sendspin**, sincronizada con tus otros reproductores Sendspin.
+Desde la app 3.4.12 y la integración 3.3.4, la pantalla puede reproducir música de [Music Assistant](https://www.music-assistant.io/) como reproductor **Sendspin**, sincronizada con tus otros reproductores Sendspin.
 
 1. **HA Panel** › pantalla › área **Hardware y presencia** › tarjeta *Reproductor de música (Sendspin)* › **Reproductor de música** activado.
 2. La pantalla encuentra Music Assistant sola. Si no, introduce la dirección en **Servidor**, p. ej. `192.168.1.5:8927`.

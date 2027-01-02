@@ -100,7 +100,7 @@ Chacun des quatre boutons a une LED, *LED du bouton 1* … *LED du bouton 4* (de
 
 <details><summary>Lecteur de musique (Sendspin)</summary>
 
-Depuis l’app 3.4.11b2 et l’intégration 3.3.3b3, l’écran peut lire la musique de [Music Assistant](https://www.music-assistant.io/) comme lecteur **Sendspin**, en synchronisation avec vos autres lecteurs Sendspin.
+Depuis l’app 3.4.12 et l’intégration 3.3.4, l’écran peut lire la musique de [Music Assistant](https://www.music-assistant.io/) comme lecteur **Sendspin**, en synchronisation avec vos autres lecteurs Sendspin.
 
 1. **HA Panel** › écran › zone **Matériel et présence** › carte *Lecteur de musique (Sendspin)* › **Lecteur de musique** activé.
 2. L’écran trouve Music Assistant tout seul. Sinon, saisissez l’adresse sous **Serveur**, p. ex. `192.168.1.5:8927`.

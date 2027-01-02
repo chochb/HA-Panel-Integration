@@ -2,6 +2,35 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.4
+
+*Local controls without Home Assistant, the display as a music player and live camera pictures.*
+
+Stable release of 3.3.3b1–3.3.4b5. Goes with app 3.4.12 – please update both: local controls, the music player and the WebRTC switch need the new app. Older apps keep working with the previous functions.
+
+### New features
+
+- **Local controls on the display:** the app's new view for thermostat, relays and local timers works without Home Assistant. Relay names and icons from HA are sent to the display, relays can be hidden from the view. New gesture action *Local controls*.
+- **When HA is down** (per display, *Hardware and presence › Local controls*): the dashboard stays, or the local controls open after about 2 minutes without Home Assistant – no longer tied to the thermostat, so it also works for displays with only relays or timers. *Turn the screen on for it* is off by default, so a long HA restart no longer wakes the display at night. The old thermostat option is carried over. Also a new step in the *Basic display settings* wizard.
+- **Display as music player (Sendspin):** new card *Music player (Sendspin)* under *Hardware and presence*. The display joins Music Assistant as a Sendspin player and plays in sync with your other Sendspin players. Music Assistant is found automatically (or enter an address); pair with the token shown on the card or allow it without pairing. Status on the card and as attributes of the new switch. While the voice assistant listens or replies, the music is muted. Thanks to swglitch (HA-Panel#108).
+- **Camera live view (WebRTC) per display:** new switch under *Hardware* (entity in the device, off by default). Turning it on loads the checked module on the display, turning it off deletes it; *Load now* and *Delete* handle the module on its own. Displays that already use WebRTC stay on. The *Basic display settings* wizard has a new step *Cameras*.
+
+### Improvements
+
+- **Connection analysis, roaming:** the app reports Wi-Fi band, link speed and access point before and after every drop. A drop with a different access point afterwards counts as *roaming*; the repair names it and says what to check (two access points with a similar signal, transmit power, fast roaming/band steering). The list of drops shows the band.
+- **Wiki:** new structure of the settings on the display, local controls, music player, WebRTC and roaming (7 languages).
+
+### Bug fixes
+
+- **Settings on the display locked although HA showed “Always”:** the integration now sends the access rule (and whether a PIN is set) every time the display connects.
+- **Connection analysis:** restarts right after an app install or update no longer count as connection drops (no more false *Connection drops often* repair).
+- **Xiaomi Vacuum Map Card:** the card's own `conditions` no longer cause a false repair “option „value“ unknown” (HA-Panel#99).
+- **Navigation to the default dashboard:** *Navigate* to `/lovelace/…` or `/map` is no longer reported as “outside the dashboard” (HA-Panel#109). The dashboard check knows the new native `custom:streamline-card` (HA-Panel#111).
+- **Gesture names in your language:** the default gestures showed their German names in every language. Stored names stay, so events and automations keep working.
+- **History:** the last entry under *System* no longer runs together. The thermostat's *Change* button has its button style again. The wiki copy in HA was out of sync with the wiki pages.
+
+Support HA Panel: [GitHub Sponsors](https://github.com/sponsors/chochb) · [Buy Me a Coffee](https://buymeacoffee.com/chochb)
+
 ## 3.3.4b5
 
 Beta. Based on 3.3.4b4. Goes with app 3.4.12b4.

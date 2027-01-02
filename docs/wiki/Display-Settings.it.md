@@ -148,7 +148,7 @@ Vista propria per tutto ciò che funziona sul display senza Home Assistant: **te
 <details>
 <summary>Immagine live della telecamera (WebRTC)</summary>
 
-Per impostazione predefinita le telecamere usano HLS: funziona su ogni display e rete, ma l'immagine è in ritardo di 2–3 secondi. Con **WebRTC** è praticamente live (app 3.4.12b3 e successive).
+Per impostazione predefinita le telecamere usano HLS: funziona su ogni display e rete, ma l'immagine è in ritardo di 2–3 secondi. Con **WebRTC** è praticamente live (app 3.4.12 e successive).
 
 - Si attiva per display in *Hardware e presenza › Immagine live della telecamera (WebRTC)*, nell'app in *Impostazioni › Hardware*, con l'entità interruttore *Immagine live della telecamera (WebRTC)* o nell'assistente *Impostazioni di base del display* (passo *Telecamere*). Disattivato di fabbrica.
 - All'attivazione il display scarica una volta un modulo verificato dalla release GitHub (7–12 MB, controllato con il checksum integrato nell'app). *Scarica ora* lo prende subito, altrimenti arriva al primo utilizzo.

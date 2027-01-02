@@ -100,7 +100,7 @@ Elk van de vier knoppen heeft een LED, *Knop-LED 1* … *Knop-LED 4* (van boven 
 
 <details><summary>Muziekspeler (Sendspin)</summary>
 
-Vanaf app 3.4.11b2 en integratie 3.3.3b3 kan het display muziek van [Music Assistant](https://www.music-assistant.io/) afspelen als **Sendspin**-speler, synchroon met je andere Sendspin-spelers.
+Vanaf app 3.4.12 en integratie 3.3.4 kan het display muziek van [Music Assistant](https://www.music-assistant.io/) afspelen als **Sendspin**-speler, synchroon met je andere Sendspin-spelers.
 
 1. **HA Panel** › display › gebied **Hardware en aanwezigheid** › kaart *Muziekspeler (Sendspin)* › **Muziekspeler** aan.
 2. Het display vindt Music Assistant zelf. Zo niet, vul het adres in bij **Server**, bijv. `192.168.1.5:8927`.

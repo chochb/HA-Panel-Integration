@@ -148,7 +148,7 @@ Vue dédiée à tout ce qui fonctionne sur l’écran sans Home Assistant : **th
 <details>
 <summary>Image en direct de la caméra (WebRTC)</summary>
 
-Par défaut, les caméras passent par HLS : fonctionne sur tout écran et tout réseau, mais l'image a 2 à 3 secondes de retard. Avec **WebRTC**, elle est pratiquement en direct (app 3.4.12b3 et plus).
+Par défaut, les caméras passent par HLS : fonctionne sur tout écran et tout réseau, mais l'image a 2 à 3 secondes de retard. Avec **WebRTC**, elle est pratiquement en direct (app 3.4.12 et plus).
 
 - À activer par écran sous *Matériel et présence › Image en direct de la caméra (WebRTC)*, dans l'app sous *Réglages › Matériel*, avec l'entité interrupteur *Image en direct de la caméra (WebRTC)* ou dans l'assistant *Réglages de base de l’écran* (étape *Caméras*). Désactivé par défaut.
 - À l'activation, l'écran télécharge une fois un module vérifié depuis la version GitHub (7–12 Mo, contrôlé avec la somme de contrôle intégrée à l'app). *Télécharger maintenant* le récupère tout de suite, sinon il arrive à la première utilisation.

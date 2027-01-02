@@ -100,7 +100,7 @@ Każdy z czterech przycisków ma diodę, *Dioda przycisku 1* … *Dioda przycisk
 
 <details><summary>Odtwarzacz muzyki (Sendspin)</summary>
 
-Od aplikacji 3.4.11b2 i integracji 3.3.3b3 wyświetlacz może odtwarzać muzykę z [Music Assistant](https://www.music-assistant.io/) jako odtwarzacz **Sendspin**, synchronicznie z innymi odtwarzaczami Sendspin.
+Od aplikacji 3.4.12 i integracji 3.3.4 wyświetlacz może odtwarzać muzykę z [Music Assistant](https://www.music-assistant.io/) jako odtwarzacz **Sendspin**, synchronicznie z innymi odtwarzaczami Sendspin.
 
 1. **HA Panel** › wyświetlacz › obszar **Sprzęt i obecność** › karta *Odtwarzacz muzyki (Sendspin)* › **Odtwarzacz muzyki** wł.
 2. Wyświetlacz sam znajduje Music Assistant. Jeśli nie, wpisz adres w polu **Serwer**, np. `192.168.1.5:8927`.
