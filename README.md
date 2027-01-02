@@ -68,7 +68,7 @@ Sleep, Do not disturb or your own modes; every user with their own screensaver, 
 </tr>
 </table>
 
-Also: setup wizards, connection check, voice assistant with wake word, gestures and buttons, presence, thermostat without HA, battery automation, Bluetooth proxy · [all features](#all-features)
+Also: setup wizards, connection check, voice assistant with wake word, gestures and buttons, presence, thermostat without HA, battery automation, Bluetooth proxy, music player (Sendspin) · [all features](#all-features)
 
 ## See it in action
 
@@ -129,7 +129,7 @@ Details, app source and manual install: [Wiki › Installation](docs/wiki/Instal
 
 | | |
 |---|---|
-| **Native dashboard** | sections, masonry, badges, conditions, more-info dialogs, live camera, energy, maps; your theme light or dark; swipe between views |
+| **Native dashboard** | sections, masonry, badges, conditions, more-info dialogs, live camera (optionally over WebRTC per display), energy, maps; your theme light or dark; swipe between views |
 | **Automatic dashboards** | Overview, Areas, [simon42](https://github.com/TheRealSimon42/simon42-dashboard-strategy), [Grafit](https://github.com/dnlbbrg/grafit-cards) and other strategies, computed in HA · [wiki](docs/wiki/Automatic-Dashboards.md) |
 | **Custom cards** | Mushroom, Bubble Card, button-card, all 65 [M3 Cards](docs/wiki/M3-Cards.md), card_mod, UIX Forge and more; iframe cards and, as an option, unsupported cards on the web · [all cards](docs/wiki/Cards.md) |
 | **Screen and screensaver** | off / screensaver / dashboard as entities; clock, photos, weather behind glass, events & to-dos · [screen](docs/wiki/Screen.md) · [screensaver](docs/wiki/Screensaver.md) |
@@ -144,6 +144,7 @@ Details, app source and manual install: [Wiki › Installation](docs/wiki/Instal
 | **Connection check** | connection drops per display with their likely cause; a repair with recommendations when they pile up · [wiki](docs/wiki/Connection-Drops.md) |
 | **Updates and history** | app updates from HA with beta channel, history of what the display did and why · [beta](docs/wiki/Beta-Channel.md) |
 | **Bluetooth proxy** | every display can extend Bluetooth for HA |
+| **Music player (Sendspin)** | the display plays music from Music Assistant, in sync with your other Sendspin players · [wiki](docs/wiki/Features.md) |
 
 All settings live on the sidebar page **HA Panel** in Home Assistant, in 8 languages (EN, DE, FR, NL, ES, IT, PL, SK), with a wiki behind
 *Help*. A settings page on the display works even without HA.

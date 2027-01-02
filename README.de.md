@@ -69,7 +69,7 @@ Schlafen, Nicht stören oder eigene Modi; jeder Benutzer mit seinem Schoner, sei
 </tr>
 </table>
 
-Außerdem: Einrichtungs-Assistenten, Verbindungsanalyse, Sprachassistent mit Aktivwort, Gesten und Tasten, Anwesenheit, Thermostat ohne HA, Akkuautomatik, Bluetooth-Proxy · [alle Funktionen](#alle-funktionen)
+Außerdem: Einrichtungs-Assistenten, Verbindungsanalyse, Sprachassistent mit Aktivwort, Gesten und Tasten, Anwesenheit, Thermostat ohne HA, Akkuautomatik, Bluetooth-Proxy, Musik-Player (Sendspin) · [alle Funktionen](#alle-funktionen)
 
 ## So sieht es aus
 
@@ -130,7 +130,7 @@ Details, App-Quelle und manuelle Installation: [Wiki › Installation](docs/wiki
 
 | | |
 |---|---|
-| **Natives Dashboard** | Abschnitte, Masonry, Badges, Bedingungen, Detaildialoge, Live-Kamera, Energie, Karten; dein Theme hell oder dunkel; Wischen zwischen Ansichten |
+| **Natives Dashboard** | Abschnitte, Masonry, Badges, Bedingungen, Detaildialoge, Live-Kamera (auf Wunsch je Display über WebRTC), Energie, Karten; dein Theme hell oder dunkel; Wischen zwischen Ansichten |
 | **Automatische Dashboards** | Übersicht, Bereiche, [simon42](https://github.com/TheRealSimon42/simon42-dashboard-strategy), [Grafit](https://github.com/dnlbbrg/grafit-cards) und andere Strategien, in HA berechnet · [Wiki](docs/wiki/Automatic-Dashboards.de.md) |
 | **Custom Cards** | Mushroom, Bubble Card, button-card, alle 65 [M3 Cards](docs/wiki/M3-Cards.de.md), card_mod, UIX Forge und mehr; iframe-Karten und optional nicht unterstützte Karten im Web · [alle Karten](docs/wiki/Cards.de.md) |
 | **Bildschirm und Schoner** | aus / Schoner / Dashboard als Entitäten; Uhr, Fotos, Wetter hinter Glas, Termine & To-dos · [Bildschirm](docs/wiki/Screen.de.md) · [Schoner](docs/wiki/Screensaver.de.md) |
@@ -145,6 +145,7 @@ Details, App-Quelle und manuelle Installation: [Wiki › Installation](docs/wiki
 | **Verbindungsanalyse** | Verbindungsabbrüche je Display mit vermuteter Ursache; bei Häufung eine Reparatur mit Empfehlungen · [Wiki](docs/wiki/Connection-Drops.de.md) |
 | **Updates und Verlauf** | App-Updates aus HA mit Beta-Kanal, Verlauf, was das Display tat und warum · [Beta](docs/wiki/Beta-Channel.de.md) |
 | **Bluetooth-Proxy** | jedes Display kann Bluetooth für HA erweitern |
+| **Musik-Player (Sendspin)** | das Display spielt Musik aus Music Assistant, synchron mit deinen anderen Sendspin-Playern · [Wiki](docs/wiki/Features.de.md) |
 
 Alle Einstellungen liegen auf der Seitenleisten-Seite **HA Panel** in Home Assistant, in 8 Sprachen (EN, DE, FR, NL, ES, IT, PL, SK), mit einem Wiki
 hinter *Hilfe*. Eine Einstellungsseite am Display funktioniert auch ohne HA.
