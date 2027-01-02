@@ -305,7 +305,10 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     device = await hass_ws_client(hass)
     await device.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
     res = await device.receive_json()
-    assert res["success"] and {k: v for k, v in res["result"].items() if k not in ("bt_proxy", "op_mode")} == {"night": False, "screen": {}, "header": True, "theme": ""}
+    # ab 3.3.4b2: Einstellungszugang immer ausdrücklich im screen; ab 3.3.3b2: Sendspin-Player immer mit (aus = bleibt aus)
+    screen = {"settings_access": "always", "settings_pin_hash": "", "settings_pin_salt": ""}
+    sendspin = {"enabled": False, "unpaired": False, "server": "", "name": "az"}
+    assert res["success"] and {k: v for k, v in res["result"].items() if k not in ("bt_proxy", "op_mode")} == {"night": False, "screen": screen, "header": True, "theme": "", "sendspin": sendspin}
     await hass.async_block_till_done()
     assert not [e for e in hass.states.async_entity_ids("switch") if e.endswith("dunkelmodus") or e.endswith("dark_mode")]
 
@@ -319,7 +322,7 @@ async def test_night_switch(hass: HomeAssistant, hass_ws_client) -> None:
     # neue Anmeldung bekommt den gespeicherten Wert
     device2 = await hass_ws_client(hass)
     await device2.send_json({"id": 1, "type": "hapanel/device/subscribe", "device_id": "az", "app_version": "0.38"})
-    assert {k: v for k, v in (await device2.receive_json())["result"].items() if k not in ("bt_proxy", "op_mode")} == {"night": True, "screen": {}, "header": True, "theme": ""}
+    assert {k: v for k, v in (await device2.receive_json())["result"].items() if k not in ("bt_proxy", "op_mode")} == {"night": True, "screen": screen, "header": True, "theme": "", "sendspin": sendspin}
 
 
 async def test_reset_ignored(hass: HomeAssistant, hass_ws_client) -> None:
