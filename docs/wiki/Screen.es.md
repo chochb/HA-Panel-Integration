@@ -124,7 +124,7 @@ actions:
 
 Las pantallas Shelly y el NSPanel Pro apagan la pantalla por sí mismas. Otras tabletas solo la oscurecen hasta que lo permites una vez en la tableta:
 
-1. **Ajustes de HA Panel › Sistema › Mantenimiento y avanzado › Apagar la pantalla de verdad** → confirmar el diálogo de Android (*Bloquear la pantalla*, sin adb ni root).
+1. **Ajustes de HA Panel › Sistema › Avanzado › Apagar la pantalla de verdad** → confirmar el diálogo de Android (*Bloquear la pantalla*, sin adb ni root).
 2. **Optimización de batería** en el mismo sitio → *Sin restricciones*, para que la conexión siga con la pantalla apagada.
 
 Después se activa con el botón de encendido, Home Assistant y el sensor de proximidad si lo hay. La detección de movimiento por cámara se pausa con la pantalla apagada.

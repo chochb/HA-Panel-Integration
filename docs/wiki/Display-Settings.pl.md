@@ -104,7 +104,7 @@ Dotyczy każdej drogi wejścia (przesunięcie, koło zębate, gesty, przyciski) 
 <details>
 <summary>Uruchom ponownie wyświetlacz</summary>
 
-Strona ustawień wyświetlacza › *System › Konserwacja i zaawansowane › Uruchom ponownie wyświetlacz* lub akcja gestu/przycisku *Uruchom ponownie wyświetlacz*. Działa przez lokalne adb na wyświetlaczu, więc także bez połączenia z Home Assistant. **Za pierwszym razem:** Android pyta *„Zezwolić na debugowanie USB?”*: zaznacz *Zawsze zezwalaj z tego komputera* i raz dotknij *Zezwól*. *Uruchom ponownie aplikację* restartuje tylko HA Panel.
+Strona ustawień wyświetlacza › *System › Konserwacja › Uruchom ponownie wyświetlacz* lub akcja gestu/przycisku *Uruchom ponownie wyświetlacz*. Działa przez lokalne adb na wyświetlaczu, więc także bez połączenia z Home Assistant. **Za pierwszym razem:** Android pyta *„Zezwolić na debugowanie USB?”*: zaznacz *Zawsze zezwalaj z tego komputera* i raz dotknij *Zezwól*. *Uruchom ponownie aplikację* restartuje tylko HA Panel.
 
 </details>
 

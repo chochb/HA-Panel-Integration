@@ -104,7 +104,7 @@ Vale per ogni accesso (scorrimento, ingranaggio, gesti, tasti) e per le impostaz
 <details>
 <summary>Riavviare il display</summary>
 
-Pagina impostazioni del display › *Sistema › Manutenzione e avanzate › Riavvia display*, o l’azione di gesto/tasto *Riavvia display*. Passa per adb locale sul display, quindi anche senza connessione a Home Assistant. **La prima volta:** Android chiede *«Consentire il debug USB?»*: spunta *Consenti sempre da questo computer* e tocca *Consenti* una volta. *Riavvia app* riavvia solo HA Panel.
+Pagina impostazioni del display › *Sistema › Manutenzione › Riavvia display*, o l’azione di gesto/tasto *Riavvia display*. Passa per adb locale sul display, quindi anche senza connessione a Home Assistant. **La prima volta:** Android chiede *«Consentire il debug USB?»*: spunta *Consenti sempre da questo computer* e tocca *Consenti* una volta. *Riavvia app* riavvia solo HA Panel.
 
 </details>
 

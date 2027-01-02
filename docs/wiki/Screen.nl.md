@@ -124,7 +124,7 @@ actions:
 
 Shelly-displays en de NSPanel Pro schakelen het scherm zelf uit. Andere tablets verduisteren het scherm alleen, totdat je het één keer op de tablet toestaat:
 
-1. **HA Panel-instellingen › Systeem › Onderhoud en geavanceerd › Scherm echt uitschakelen** → Android-dialoog bevestigen (*Scherm vergrendelen*, zonder adb of root).
+1. **HA Panel-instellingen › Systeem › Geavanceerd › Scherm echt uitschakelen** → Android-dialoog bevestigen (*Scherm vergrendelen*, zonder adb of root).
 2. **Batterijoptimalisatie** op dezelfde plek → *Onbeperkt*, zodat de verbinding blijft als het scherm uit is.
 
 Wekken werkt daarna met de aan/uit-knop, Home Assistant en de nabijheidssensor als die er is. Bewegingsdetectie met de camera pauzeert zolang het scherm uit is.

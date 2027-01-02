@@ -104,7 +104,7 @@ Cela vaut pour tous les accès (glissement, engrenage, gestes, boutons) et pour 
 <details>
 <summary>Redémarrer l’écran</summary>
 
-Page de réglages de l’écran › *Système › Maintenance et avancé › Redémarrer le panneau*, ou l’action de geste/bouton *Redémarrer le panneau*. Cela passe par adb local sur l’écran, donc aussi sans connexion à Home Assistant. **La première fois :** Android demande *« Autoriser le débogage USB ? »* : cocher *Toujours autoriser depuis cet ordinateur* et toucher une fois *Autoriser*. *Redémarrer l’application* ne redémarre que HA Panel.
+Page de réglages de l’écran › *Système › Maintenance › Redémarrer l’écran*, ou l’action de geste/bouton *Redémarrer l’écran*. Cela passe par adb local sur l’écran, donc aussi sans connexion à Home Assistant. **La première fois :** Android demande *« Autoriser le débogage USB ? »* : cocher *Toujours autoriser depuis cet ordinateur* et toucher une fois *Autoriser*. *Redémarrer l’application* ne redémarre que HA Panel.
 
 </details>
 

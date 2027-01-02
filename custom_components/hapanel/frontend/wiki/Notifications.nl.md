@@ -47,9 +47,36 @@ Automatiseringen voor `notify.mobile_app_*` werken met weinig of geen aanpassing
 | dat de activiteit het dashboard niet bedekt | `badge: true` (live-badge) |
 | dat hij vanzelf eindigt | `end_when` met de eindtoestanden |
 | een keukentimer zonder spraak | gebaar/knop *Timer starten*, of `hapanel.start_timer` |
+| bij aanbellen een weergave of de deurcamera | `hapanel.navigate` of `hapanel.show_camera`, zie [hieronder](#navigate-camera) |
 | even rust | melding vasthouden › dempen, of een [modus](Modes.md) |
 
 ## In detail
+
+<details><summary>Een weergave of camera tonen vanuit een automatisering</summary>
+<a id="navigate-camera"></a>
+
+Twee acties (integratie 3.2.9, app 3.4.8) voor displays of ruimtes. Beide zetten het scherm aan.
+
+```yaml
+# weergave openen, na 2 minuten terug naar waar het display was
+action: hapanel.navigate
+data:
+  device_id: <display>
+  path: /dashboard-home/beveiliging   # of alleen "beveiliging" voor een weergave van het dashboard van het display
+  return_after: "00:02:00"
+
+# live camerabeeld schermvullend over de huidige weergave
+action: hapanel.show_camera
+data:
+  area_id: hal
+  entity_id: camera.deurbel
+  duration: "00:02:00"   # optioneel, zonder blijft het beeld tot aantikken
+  tag: deur              # optioneel
+```
+
+`show_camera` laat het dashboard eronder zoals het is. Op het beeld tikken sluit het. Een nieuwe aanroep vervangt het beeld; `notify` met bericht `clear_notification` en dezelfde `tag` sluit het, bijv. als de deur geopend is. Het beeld komt via HLS zoals in camerakaarten, dus een paar seconden achter live.
+
+</details>
 
 <details><summary>Blueprints: zonder YAML</summary>
 <a id="blueprint"></a>

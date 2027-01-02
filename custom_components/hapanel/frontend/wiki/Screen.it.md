@@ -124,7 +124,7 @@ actions:
 
 I display Shelly e il NSPanel Pro spengono lo schermo da soli. Gli altri tablet lo scuriscono soltanto, finché non lo si consente una volta sul tablet:
 
-1. **Impostazioni HA Panel › Sistema › Manutenzione e avanzate › Spegni davvero il display** → conferma la finestra di Android (*Blocca lo schermo*, senza adb né root).
+1. **Impostazioni HA Panel › Sistema › Avanzate › Spegni davvero il display** → conferma la finestra di Android (*Blocca lo schermo*, senza adb né root).
 2. **Ottimizzazione batteria** nello stesso punto → *Senza restrizioni*, così la connessione resta attiva a display spento.
 
 La riattivazione funziona poi con il tasto di accensione, Home Assistant e il sensore di prossimità se presente. Il rilevamento di movimento con la fotocamera è in pausa a display spento.

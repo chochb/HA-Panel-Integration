@@ -47,9 +47,36 @@ Las automatizaciones para `notify.mobile_app_*` funcionan con pocos o ningún ca
 | que la actividad no tape el panel | `badge: true` (insignia en vivo) |
 | que termine sola | `end_when` con los estados finales |
 | un temporizador de cocina sin voz | gesto/botón *Iniciar temporizador*, o `hapanel.start_timer` |
+| una vista o la cámara de la puerta al sonar el timbre | `hapanel.navigate` o `hapanel.show_camera`, ver [abajo](#navigate-camera) |
 | tranquilidad un rato | mantener una notificación › silenciar, o un [modo](Modes.md) |
 
 ## En detalle
+
+<details><summary>Mostrar una vista o una cámara desde una automatización</summary>
+<a id="navigate-camera"></a>
+
+Dos acciones (integración 3.2.9, app 3.4.8) para pantallas o áreas. Ambas encienden la pantalla.
+
+```yaml
+# abrir una vista, volver a donde estaba la pantalla tras 2 minutos
+action: hapanel.navigate
+data:
+  device_id: <pantalla>
+  path: /dashboard-home/seguridad   # o solo "seguridad" para una vista del panel de la pantalla
+  return_after: "00:02:00"
+
+# cámara en directo a pantalla completa sobre la vista actual
+action: hapanel.show_camera
+data:
+  area_id: pasillo
+  entity_id: camera.timbre
+  duration: "00:02:00"   # opcional, sin él la imagen queda hasta tocarla
+  tag: puerta              # opcional
+```
+
+`show_camera` deja el panel como está debajo. Tocar la imagen la cierra. Una nueva llamada sustituye la imagen; `notify` con el mensaje `clear_notification` y el mismo `tag` la cierra, p. ej. cuando se ha abierto la puerta. La imagen llega por HLS como en las tarjetas de cámara, así que unos segundos por detrás del directo.
+
+</details>
 
 <details><summary>Blueprints: sin YAML</summary>
 <a id="blueprint"></a>

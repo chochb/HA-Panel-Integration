@@ -104,7 +104,7 @@ Vale para cualquier acceso (deslizar, engranaje, gestos, botones) y para los aju
 <details>
 <summary>Reiniciar la pantalla</summary>
 
-Página de ajustes de la pantalla › *Sistema › Mantenimiento y avanzado › Reiniciar pantalla*, o la acción de gesto/botón *Reiniciar pantalla*. Funciona por adb local en la pantalla, así que también sin conexión con Home Assistant. **La primera vez:** Android pregunta *«¿Permitir depuración USB?»*: marca *Permitir siempre desde este ordenador* y toca *Permitir* una vez. *Reiniciar app* solo reinicia HA Panel.
+Página de ajustes de la pantalla › *Sistema › Mantenimiento › Reiniciar pantalla*, o la acción de gesto/botón *Reiniciar pantalla*. Funciona por adb local en la pantalla, así que también sin conexión con Home Assistant. **La primera vez:** Android pregunta *«¿Permitir depuración USB?»*: marca *Permitir siempre desde este ordenador* y toca *Permitir* una vez. *Reiniciar app* solo reinicia HA Panel.
 
 </details>
 
