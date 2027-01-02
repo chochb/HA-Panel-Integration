@@ -25,6 +25,9 @@ try { setVersion(new URL(import.meta.url).searchParams.get("v")); } catch (e) { 
 const HELP_URL = "https://github.com/chochb/HA-Panel-Integration/wiki/Home";
 // ab 2.4.7b10 (HP-131): Wiki liegt in der Integration (frontend/wiki = docs/wiki), Hilfe-Fenster verlinken die passende Seite
 const WIKI_URL = "/hapanel_static/wiki/";
+// Standardnamen der Gesten aus gestures.py (DEFAULTS, SAVER_KINDS), siehe _gName()
+const GESTURE_DEFAULT_NAMES = new Set(["Notfall-Neustart", "Bildschirmschoner", "Schoner: nach links wischen", "Schoner: nach rechts wischen",
+  "Schoner: nach oben wischen", "Schoner: nach unten wischen", "Schoner: doppelt tippen"]);
 const WIKI_GH = "https://github.com/chochb/HA-Panel-Integration/wiki/";
 const WIKI_RAW = "https://raw.githubusercontent.com/chochb/HA-Panel-Integration/main/docs/";
 // ab 3.0.0b10: Hilfe = Wiki-Abschnitt (feste Anker <a id="…">, sprachunabhängig; Inhalte aus tools/wiki_help.json)
@@ -904,6 +907,9 @@ class HaPanelPanel extends HTMLElement {
   }
 
   _t(message, ...values) { return translate(this._language, message, ...values); }
+  // ab 3.3.4b5: Standardnamen der Gesten (gestures.py, gespeichert auf Deutsch) in der Panel-Sprache zeigen.
+  // Nur genau diese Namen, gespeichert bleibt der deutsche Name (Ereignisse und Automationen ändern sich nicht), eigene Namen bleiben wie sie sind.
+  _gName(name) { return GESTURE_DEFAULT_NAMES.has(name) ? this._t(name) : name; }
 
   get _labels() {
     // Neu aufbauen bei anderer Sprache oder sobald ihr Katalog geladen ist
@@ -3176,7 +3182,8 @@ class HaPanelPanel extends HTMLElement {
     } }, armed ? this._t("Wirklich zurücksetzen?") : this._t("Zurücksetzen"));
     c.append(this._row(this._t("Auf Modell-Standard"), { status: this._t("Annäherung, Schoner, Akkuautomatik und Thermostat wie bei der Einrichtung") }, reset));
     const rows = this._traceRows(d);
-    const last = rows && rows.length ? rows[0].textContent.replace(/\s+/g, " ").trim() : null;
+    // ab 3.3.4b5: Zeit, Ereignis und Auslöser mit Trenner (textContent des Rasters klebte sie aneinander)
+    const last = rows && rows.length ? Array.from(rows[0].children).map((x) => x.textContent.replace(/\s+/g, " ").trim()).filter(Boolean).join(" · ") : null;
     c.append(this._row(this._t("Verlauf"), { status: last ? this._t("zuletzt {0}", last) : this._t("Wer oder was hat Bildschirm, Schoner oder Thermostat ausgelöst") },
       this._el("button", { class: "t", onclick: () => this._traceOpen(d) }, this._t("Anzeigen"))));
     // ab 3.0.1b8 (Debug-Strategie Stufe 2): Diagnose-Download (anonymisiert) und GitHub-Formular mit Versionen
@@ -4565,7 +4572,7 @@ class HaPanelPanel extends HTMLElement {
       this._num(t.temp_offset ?? 0, { step: 0.1, min: -10, max: 10, unit: "°C" }, (x) => set("temp_offset", x)))));
     // ab 3.3.4b1: „Bei HA-Ausfall“ ist eine eigene Einstellung (Hardware › Lokale Steuerung), hier nur der Verweis
     h.append(this._row(this._t("Bei HA-Ausfall"), { status: this._offlineLabel(d) },
-      this._el("button", { type: "button", onclick: () => this._goTo("hardware", "c:" + this._t("Lokale Steuerung")) }, this._t("Ändern"))));
+      this._el("button", { type: "button", class: "t", onclick: () => this._goTo("hardware", "c:" + this._t("Lokale Steuerung")) }, this._t("Ändern"))));
     // Karte „Zeitplan und Temperaturen“: Farbpunkte wie die Balken
     const sched = this._card(this._t("Zeitplan und Temperaturen"), { help: this._t("Voreinstellungen, die der Zeitplan und „Abwesend“ verwenden") });
     const sc = sched.content;
@@ -6374,7 +6381,7 @@ class HaPanelPanel extends HTMLElement {
       if (w === "saver") c.append(this._cid(this._row(this._t("Gesten im Schoner"), { help: this._t("Aus: jede Berührung beendet den Schoner, auch Wischen."), lock: gLock?.why, lockGo: gLock?.go },
         this._toggle(saverOn, (on) => saveSaver({ gestures: on }))), "saver.gestures"));
       for (const [g, i] of items) {
-        const r = this._row(g.name, { status: `${this._gLabel(g.seq.split(","))} · ${this._gAct(g)}` },
+        const r = this._row(this._gName(g.name), { status: `${this._gLabel(g.seq.split(","))} · ${this._gAct(g)}` },
           this._el("button", { class: "t", onclick: () => this._gOpen(d, i) }, this._t("Bearbeiten")));
         if (w === "saver" && !saverOn) r.classList.add("off");
         c.append(w === "saver" ? this._sub(r) : r);

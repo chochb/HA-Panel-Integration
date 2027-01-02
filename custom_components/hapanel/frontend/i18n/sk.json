@@ -2212,5 +2212,11 @@
   "WebRTC zeigt Kameras im Vollbild fast ohne Verzögerung (HLS: 2–3 s). Dafür lädt das Display einmal ein geprüftes Modul (7–12 MB) von GitHub.": "WebRTC zobrazuje kamery na celej obrazovke takmer bez oneskorenia (HLS: 2–3 s). Displej na to raz stiahne overený modul (7–12 MB) z GitHubu.",
   "WebRTC {0}": "WebRTC {0}",
   "WebRTC": "WebRTC",
-  "lädt Modul …": "sťahuje sa modul …"
+  "lädt Modul …": "sťahuje sa modul …",
+  "Notfall-Neustart": "Núdzový reštart",
+  "Schoner: nach links wischen": "Šetrič obrazovky: potiahnutie doľava",
+  "Schoner: nach rechts wischen": "Šetrič obrazovky: potiahnutie doprava",
+  "Schoner: nach oben wischen": "Šetrič obrazovky: potiahnutie nahor",
+  "Schoner: nach unten wischen": "Šetrič obrazovky: potiahnutie nadol",
+  "Schoner: doppelt tippen": "Šetrič obrazovky: dvojité ťuknutie"
 }

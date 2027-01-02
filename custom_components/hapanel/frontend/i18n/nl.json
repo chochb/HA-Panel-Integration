@@ -2212,5 +2212,11 @@
   "WebRTC zeigt Kameras im Vollbild fast ohne Verzögerung (HLS: 2–3 s). Dafür lädt das Display einmal ein geprüftes Modul (7–12 MB) von GitHub.": "WebRTC toont camera's schermvullend bijna zonder vertraging (HLS: 2–3 s). Daarvoor downloadt het display eenmalig een gecontroleerde module (7–12 MB) van GitHub.",
   "WebRTC {0}": "WebRTC {0}",
   "WebRTC": "WebRTC",
-  "lädt Modul …": "module wordt gedownload …"
+  "lädt Modul …": "module wordt gedownload …",
+  "Notfall-Neustart": "Noodherstart",
+  "Schoner: nach links wischen": "Schermbeveiliging: naar links vegen",
+  "Schoner: nach rechts wischen": "Schermbeveiliging: naar rechts vegen",
+  "Schoner: nach oben wischen": "Schermbeveiliging: omhoog vegen",
+  "Schoner: nach unten wischen": "Schermbeveiliging: omlaag vegen",
+  "Schoner: doppelt tippen": "Schermbeveiliging: dubbeltikken"
 }

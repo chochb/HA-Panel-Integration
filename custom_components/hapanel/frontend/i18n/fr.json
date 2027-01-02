@@ -2212,5 +2212,11 @@
   "WebRTC zeigt Kameras im Vollbild fast ohne Verzögerung (HLS: 2–3 s). Dafür lädt das Display einmal ein geprüftes Modul (7–12 MB) von GitHub.": "WebRTC affiche les caméras en plein écran presque sans délai (HLS : 2–3 s). Pour cela, l'écran télécharge une fois un module vérifié (7–12 Mo) depuis GitHub.",
   "WebRTC {0}": "WebRTC {0}",
   "WebRTC": "WebRTC",
-  "lädt Modul …": "téléchargement du module …"
+  "lädt Modul …": "téléchargement du module …",
+  "Notfall-Neustart": "Redémarrage d’urgence",
+  "Schoner: nach links wischen": "Écran de veille : balayer à gauche",
+  "Schoner: nach rechts wischen": "Écran de veille : balayer à droite",
+  "Schoner: nach oben wischen": "Écran de veille : balayer vers le haut",
+  "Schoner: nach unten wischen": "Écran de veille : balayer vers le bas",
+  "Schoner: doppelt tippen": "Écran de veille : double appui"
 }

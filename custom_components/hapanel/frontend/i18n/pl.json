@@ -2212,5 +2212,11 @@
   "WebRTC zeigt Kameras im Vollbild fast ohne Verzögerung (HLS: 2–3 s). Dafür lädt das Display einmal ein geprüftes Modul (7–12 MB) von GitHub.": "WebRTC pokazuje kamery na pełnym ekranie niemal bez opóźnienia (HLS: 2–3 s). W tym celu wyświetlacz jednorazowo pobiera zweryfikowany moduł (7–12 MB) z GitHub.",
   "WebRTC {0}": "WebRTC {0}",
   "WebRTC": "WebRTC",
-  "lädt Modul …": "pobieranie modułu …"
+  "lädt Modul …": "pobieranie modułu …",
+  "Notfall-Neustart": "Awaryjny restart",
+  "Schoner: nach links wischen": "Wygaszacz: przesuń w lewo",
+  "Schoner: nach rechts wischen": "Wygaszacz: przesuń w prawo",
+  "Schoner: nach oben wischen": "Wygaszacz: przesuń w górę",
+  "Schoner: nach unten wischen": "Wygaszacz: przesuń w dół",
+  "Schoner: doppelt tippen": "Wygaszacz: podwójne dotknięcie"
 }

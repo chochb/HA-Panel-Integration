@@ -2212,5 +2212,11 @@
   "WebRTC zeigt Kameras im Vollbild fast ohne Verzögerung (HLS: 2–3 s). Dafür lädt das Display einmal ein geprüftes Modul (7–12 MB) von GitHub.": "WebRTC muestra las cámaras a pantalla completa casi sin retraso (HLS: 2–3 s). Para ello la pantalla descarga una vez un módulo verificado (7–12 MB) de GitHub.",
   "WebRTC {0}": "WebRTC {0}",
   "WebRTC": "WebRTC",
-  "lädt Modul …": "descargando módulo …"
+  "lädt Modul …": "descargando módulo …",
+  "Notfall-Neustart": "Reinicio de emergencia",
+  "Schoner: nach links wischen": "Salvapantallas: deslizar a la izquierda",
+  "Schoner: nach rechts wischen": "Salvapantallas: deslizar a la derecha",
+  "Schoner: nach oben wischen": "Salvapantallas: deslizar hacia arriba",
+  "Schoner: nach unten wischen": "Salvapantallas: deslizar hacia abajo",
+  "Schoner: doppelt tippen": "Salvapantallas: doble toque"
 }

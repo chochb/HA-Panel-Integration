@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.4b5
+
+Beta. Based on 3.3.4b4. Goes with app 3.4.12b4.
+
+### Bug fixes
+
+- **Gesture names in your language:** the default gestures (*Emergency restart*, *Screensaver*, *Screensaver: swipe left* …) showed their German names in every language. The settings page now shows them in the page language. The stored name stays the same, so events and automations keep working, and names you gave yourself are shown as they are.
+- **History, last entry:** under System the last entry no longer runs together (time, event and cause now separated by “·”).
+- **Thermostat, “When HA is down”:** the *Change* button had no button style.
+
 ## 3.3.4b4
 
 Beta. Based on 3.3.4b3. Goes with app 3.4.12b4.
