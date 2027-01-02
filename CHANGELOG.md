@@ -2,6 +2,16 @@
 
 App changes: [HA-Panel › CHANGELOG](https://github.com/chochb/HA-Panel/blob/main/CHANGELOG.md).
 
+## 3.3.4b4
+
+Beta. Based on 3.3.4b3. Goes with app 3.4.12b4.
+
+### Bug fixes
+
+- **Xiaomi Vacuum Map Card, false repair:** the card's own `conditions` (entity with `value` / `value_not`) were checked like dashboard conditions and reported “option „value“ unknown”. They are the card's options and no longer reported (HA-Panel#99).
+- **Navigation to the default dashboard:** a *Navigate* action to `/lovelace/…` or `/map` is no longer reported as “outside the dashboard” for app 3.4.12b4 or newer, which opens these dashboards (HA-Panel#109).
+- Dashboard check knows the new native card `custom:streamline-card` from app 3.4.12b4 (HA-Panel#111).
+
 ## 3.3.4b3
 
 Beta. Based on 3.3.4b2. Goes with app 3.4.12b3.

@@ -344,6 +344,9 @@ class Analyzer:
         # ab App 2.35b4: HA-Seiten (Übersicht, Beleuchtung …) und andere Dashboards öffnet das Display vorübergehend
         if parts[0] != self.url_path and (parts[0] in _HA_PANELS or "-" in parts[0]) and _app_key(self.caps.get("app_version")) >= _app_key("2.35b4"):
             return
+        # ab App 3.4.12b4 (HA-Panel#109): auch Dashboards ohne Bindestrich (Standard-Dashboard „lovelace“, „map“)
+        if parts[0] != self.url_path and parts[0] in _DASHBOARDS_NO_DASH and _app_key(self.caps.get("app_version")) >= _app_key("3.4.12b4"):
+            return
         if self.url_path is None or parts[0] != self.url_path:
             node.add(
                 UNSUPPORTED,
@@ -477,6 +480,10 @@ class Analyzer:
             kpath = path + [key]
             if key.endswith("tap_action") or key.endswith("hold_action"):
                 self._action(node, val, kpath, extra)
+            elif key == "conditions" and obj.get("type") in _OWN_CONDITIONS:
+                # ab 3.3.4b4 (HA-Panel#99): eigene Bedingungen der Karte (Xiaomi: entity/attribute/value/value_not),
+                # keine Lovelace-Bedingungen – die Kartenspezifikation der App prüft den Schlüssel selbst
+                continue
             elif key in ("visibility", "conditions"):
                 # ab 3.1.4b3: entity-filter-Bedingungen gelten je Entität (App setzt sie wie HA ein)
                 self._conditions(node, val, kpath, implied_entity=key == "conditions" and obj.get("type") == "entity-filter")
@@ -762,6 +769,10 @@ def _flatten(tree: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 _HA_PANELS = ("home", "light", "climate", "security", "maintenance", "energy")
+# Lovelace-Dashboards, deren Pfad keinen Bindestrich hat (Standard-Dashboard, Karte)
+_DASHBOARDS_NO_DASH = ("lovelace", "map")
+# Karten mit eigenem Format unter `conditions` (keine Lovelace-Bedingungen)
+_OWN_CONDITIONS = ("custom:xiaomi-vacuum-map-card",)
 
 
 def _app_key(v: Any) -> tuple:

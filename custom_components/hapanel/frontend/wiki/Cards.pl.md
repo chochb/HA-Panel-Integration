@@ -20,6 +20,8 @@ HA Panel rysuje natywnie **213 typów kart**: karty Home Assistant, popularne ka
 >
 > **UIX Forge**: `custom:uix-forge` z `forge.mold: card` jest rysowana natywnie. Foundry pochodzi z integracji UIX (*Manage UI foundries*, także `global`/`global_card`) i jest łączona z kartą jak w UIX; Home Assistant renderuje Jinja w elemencie (`{{ config.entity }}`), style UIX działają jak wyżej. Niestosowane: sparks, macros, zagnieżdżone szablony (`<< >>`), inne molds.
 >
+> **Streamline Card**: `custom:streamline-card` jest rysowana natywnie. Wyświetlacz bierze szablony z `streamline_templates` w dashboardzie, wstawia `[[zmienne]]` (`default` i `variables`, jako lista lub obiekt) i oblicza klucze kończące się na `_javascript` z `states`, `user` i `variables` – ponownie, gdy zmieni się odczytana encja. Rozmiar jest rozmiarem wygenerowanej karty. Jeszcze nie: szablony z pliku `streamline_templates.yaml` i szablony `element`.
+>
 > **Daty i godziny** są zgodne z profilem Home Assistant jak w przeglądarce: język, format godziny (12/24 h), format daty (kolejność lub własny), pierwszy dzień tygodnia i strefa czasowa (serwer lub lokalna). Czasy względne („3 minuty temu”, „wczoraj”) używają tych samych progów co HA; znaczniki czasu są odczytywane w każdym wariancie HA (spacja lub `T`, ze strefą lub bez, sama data). Karty HACS i M3 zachowują wygląd oryginalnej karty.
 >
 > **m3-nav-card i card_mod na pozycjach**: reguły dla `.item`, `.item:first-child`, `.item:last-child` i `.item:nth-child(n)` z `background-image: linear-gradient(…)` oraz `background-size`, `background-position` i `background-repeat` są rysowane jak w przeglądarce, np. cienki separator przed ostatnią pozycją. Inne obrazy (`url(…)`, gradienty radialne) nie są odczytywane.
@@ -517,7 +519,7 @@ Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.4.10**. Karty ozna
 </details>
 
 <details>
-<summary>Custom cards (HACS) (62)</summary>
+<summary>Custom cards (HACS) (63)</summary>
 
 #### `custom:advanced-camera-card`
 
@@ -879,6 +881,12 @@ Wygenerowano z kodu aplikacji; najnowsza stabilna wersja: **3.4.10**. Karty ozna
 - **Since:** app 3.4.5
 - **Options:** `title`, `mode`, `cards`, `keep` (`background`, `box_shadow`, `border_radius`, `margin`, `outer_padding`)
 - **Partly:** Cards with their own surface (e.g. M3 Cards) keep their background inside the stack; `--keep-background` is read from the card's `card_mod` or theme
+
+#### `custom:streamline-card`
+
+- **Since:** app 3.4.12b4
+- **Options:** `template`, `variables` – templates from `streamline_templates` of the dashboard and the built-in `example_tile`; `default`, `[[variables]]` and keys ending in `_javascript` (`states`, `user`, `variables`)
+- **Partly:** templates from a `streamline_templates.yaml` file are not loaded; `element` templates (picture elements) are not drawn; `areas` is empty in JavaScript
 
 #### `custom:timer-bar-card`
 

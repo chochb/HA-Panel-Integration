@@ -782,3 +782,25 @@ def test_confirmation_exemptions_by_app_version():
 
     assert len(msgs("3.3.5b5")) == 1
     assert msgs("3.3.5b8") == []
+
+
+def test_navigation_to_default_dashboard_lovelace():
+    """ab 3.3.4b4 (HA-Panel#109): „/lovelace/ansicht“ und „/map“ öffnet die App ab 3.4.12b4 – kein Befund mehr."""
+    caps = copy.deepcopy(CAPS)
+    caps["app_version"] = "3.4.12b4"
+    nav = lambda p: {"type": "button", "tap_action": {"action": "navigate", "navigation_path": p}}
+    cfg = {"views": [{"path": "start", "cards": [nav("/lovelace/muell"), nav("/map")]}]}
+    assert "außerhalb" not in json.dumps(analyze_de(cfg, "db-test", caps), ensure_ascii=False)
+    caps["app_version"] = "3.4.12b3"
+    assert "außerhalb" in json.dumps(analyze_de(cfg, "db-test", caps), ensure_ascii=False)
+
+
+def test_xiaomi_map_conditions_are_card_options():
+    """ab 3.3.4b4 (HA-Panel#99): `conditions` der Xiaomi-Karte (entity/value) sind keine Lovelace-Bedingungen."""
+    caps = copy.deepcopy(CAPS)
+    caps["cards"]["custom:xiaomi-vacuum-map-card"] = {"keys": ["entity", "map_source", "conditions", "additional_presets"]}
+    caps["conditions"][""] = ["entity", "state", "state_not"]   # altes Format wie in der App
+    card = {"type": "custom:xiaomi-vacuum-map-card", "entity": "vacuum.r", "map_source": {"camera": "camera.m"},
+            "conditions": [{"entity": "select.map", "value": "EG"}]}
+    text = json.dumps(analyze_de({"views": [{"path": "v", "cards": [card]}]}, "db-test", caps), ensure_ascii=False)
+    assert "„value“" not in text

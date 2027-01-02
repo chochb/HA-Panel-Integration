@@ -20,6 +20,8 @@ HA Panel tekent **213 kaarttypen** native: Home Assistant-kaarten, populaire HAC
 >
 > **UIX Forge**: `custom:uix-forge` met `forge.mold: card` wordt native getekend. De foundry komt uit de UIX-integratie (*Manage UI foundries*, ook `global`/`global_card`) en wordt zoals bij UIX met de kaart samengevoegd; Home Assistant rendert de Jinja in het element (`{{ config.entity }}`), UIX-stijlen erin werken zoals hierboven. Niet overgenomen: sparks, macros, geneste sjablonen (`<< >>`), andere molds.
 >
+> **Streamline Card**: `custom:streamline-card` wordt native getekend. Het display neemt de sjablonen uit `streamline_templates` in het dashboard, vult `[[variabelen]]` in (`default` en `variables`, als lijst of object) en evalueert sleutels die op `_javascript` eindigen met `states`, `user` en `variables` – opnieuw zodra een gelezen entiteit verandert. De grootte is die van de gegenereerde kaart. Nog niet: sjablonen uit een bestand `streamline_templates.yaml` en `element`-sjablonen.
+>
 > **Datum en tijd** volgen je Home Assistant-profiel zoals de browser: taal, tijdnotatie (12/24 u), datumnotatie (volgorde of eigen), eerste weekdag en tijdzone (server of lokaal). Relatieve tijden ("3 minuten geleden", "gisteren") gebruiken dezelfde drempels als HA; tijdstempels worden in elke HA-schrijfwijze gelezen (spatie of `T`, met of zonder zone, alleen datum). HACS- en M3-kaarten houden het uiterlijk van hun originele kaart.
 >
 > **m3-nav-card en card_mod op de items**: regels voor `.item`, `.item:first-child`, `.item:last-child` en `.item:nth-child(n)` met `background-image: linear-gradient(…)` plus `background-size`, `background-position` en `background-repeat` worden getekend zoals in de browser, bijv. een dunne scheidingslijn voor het laatste item. Andere afbeeldingen (`url(…)`, radiale verlopen) worden niet gelezen.
@@ -517,7 +519,7 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.4.10**. Kaarten m
 </details>
 
 <details>
-<summary>Custom cards (HACS) (62)</summary>
+<summary>Custom cards (HACS) (63)</summary>
 
 #### `custom:advanced-camera-card`
 
@@ -879,6 +881,12 @@ Gegenereerd uit de app-code; nieuwste stabiele app-versie: **3.4.10**. Kaarten m
 - **Since:** app 3.4.5
 - **Options:** `title`, `mode`, `cards`, `keep` (`background`, `box_shadow`, `border_radius`, `margin`, `outer_padding`)
 - **Partly:** Cards with their own surface (e.g. M3 Cards) keep their background inside the stack; `--keep-background` is read from the card's `card_mod` or theme
+
+#### `custom:streamline-card`
+
+- **Since:** app 3.4.12b4
+- **Options:** `template`, `variables` – templates from `streamline_templates` of the dashboard and the built-in `example_tile`; `default`, `[[variables]]` and keys ending in `_javascript` (`states`, `user`, `variables`)
+- **Partly:** templates from a `streamline_templates.yaml` file are not loaded; `element` templates (picture elements) are not drawn; `areas` is empty in JavaScript
 
 #### `custom:timer-bar-card`
 

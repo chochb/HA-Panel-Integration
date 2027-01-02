@@ -20,6 +20,8 @@ HA Panel draws **213 card types** natively: Home Assistant cards, popular HACS c
 >
 > **UIX Forge**: `custom:uix-forge` with `forge.mold: card` is drawn natively. The foundry comes from the UIX integration (*Manage UI foundries*, also `global`/`global_card`) and is merged with the card like UIX does; Jinja in the element (`{{ config.entity }}`) is rendered by Home Assistant, UIX styles in it work as above. Not applied: sparks, macros, nested templates (`<< >>`), other molds.
 >
+> **Streamline Card**: `custom:streamline-card` is drawn natively. The display takes the templates from `streamline_templates` in the dashboard, fills in `[[variables]]` (`default` and `variables`, as a list or an object) and evaluates keys ending in `_javascript` with `states`, `user` and `variables` – again whenever an entity they read changes. The card's size is that of the generated card. Not yet: templates from a `streamline_templates.yaml` file and `element` templates.
+>
 > **Dates and times** follow your Home Assistant profile like the browser: language, time format (12/24 h), date format (order or custom), first weekday and time zone (server or local). Relative times ("3 minutes ago", "yesterday") use the same thresholds as HA; timestamps are read in every HA variant (with space or `T`, with or without zone, date only). HACS and M3 cards keep the look of their original card.
 >
 > **m3-nav-card and card_mod on its entries**: rules for `.item`, `.item:first-child`, `.item:last-child` and `.item:nth-child(n)` with `background-image: linear-gradient(…)` plus `background-size`, `background-position` and `background-repeat` are drawn like in the browser, e.g. a thin divider before the last entry. Other images (`url(…)`, radial gradients) are not read.
@@ -515,7 +517,7 @@ Generated from the app source; latest stable app version: **3.4.10**. Cards mark
 </details>
 
 <details>
-<summary>Custom cards (HACS) (62)</summary>
+<summary>Custom cards (HACS) (63)</summary>
 
 #### `custom:advanced-camera-card`
 
@@ -877,6 +879,12 @@ Generated from the app source; latest stable app version: **3.4.10**. Cards mark
 - **Since:** app 3.4.5
 - **Options:** `title`, `mode`, `cards`, `keep` (`background`, `box_shadow`, `border_radius`, `margin`, `outer_padding`)
 - **Partly:** Cards with their own surface (e.g. M3 Cards) keep their background inside the stack; `--keep-background` is read from the card's `card_mod` or theme
+
+#### `custom:streamline-card`
+
+- **Since:** app 3.4.12b4
+- **Options:** `template`, `variables` – templates from `streamline_templates` of the dashboard and the built-in `example_tile`; `default`, `[[variables]]` and keys ending in `_javascript` (`states`, `user`, `variables`)
+- **Partly:** templates from a `streamline_templates.yaml` file are not loaded; `element` templates (picture elements) are not drawn; `areas` is empty in JavaScript
 
 #### `custom:timer-bar-card`
 
